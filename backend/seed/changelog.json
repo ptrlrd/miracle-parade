@@ -6,6 +6,97 @@
       {
         "date": "2026-12-06",
         "title": {
+          "eng": "Item pages now say where the item comes from, for 782 pieces of furniture, clothing, recipes and materials"
+        },
+        "href": "/data/item-sources"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Shops are split by store (Glenn's Goods, Loomix Mart, Prize Kiosk, Neighbor Wardrobe) with the right currency, restock and seed shelves"
+        },
+        "href": "/data/shops"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Farming guide: how Plump, Strange, Dreamcrown and Radiant Crown crops come about, what raises quality, pests, fertilizers and Farming Skill levels"
+        },
+        "href": "/data/farming"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Cooking: chef levels, proficiency, Miracle Feasts, cookware, meal effects and every dish, with dish type and Base Strength on dish pages"
+        },
+        "href": "/data/cooking"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Starsea Traffic Quiz: all 20 of Harpeno's questions with the right answers and the road sign prizes"
+        },
+        "href": "/data/traffic-quiz"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Bond levels: the Bond Memo for every level, BFF Outfits, Secret Recipes, Neighbor Keepsakes and each neighbor's voyage skills"
+        },
+        "href": "/data/bond-levels"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Outfit sets, furniture sets and dyeable furniture, with the set shown on each piece's page"
+        },
+        "href": "/data/furniture-sets"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Omnidex ranks and collection rewards, and the Omni-Gallery exhibit zone on every creature page"
+        },
+        "href": "/data/omnidex"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Catching: how star ratings and sizes work, with shadow size and catch difficulty on fish pages"
+        },
+        "href": "/data/catching"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Season of Snowfall: seasonal keepsakes, Wonder Keepsakes, Omnidex rewards and Travel Pass prices"
+        },
+        "href": "/data/season-of-snowfall"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Weather types and the winter weather calendar, and every Reaction with how to get it"
+        },
+        "href": "/data/weather"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Neighbor services: Dorjelang's Lucky Hat Box, Rebella's stone guessing, haggling, Trading Racks and the Giftarium"
+        },
+        "href": "/data/neighbor-services"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Daily Footprints, Daily Mingle, Luca Fruits, house and Starboat upgrades, StarDash and MiniCorner levels"
+        },
+        "href": "/data/daily-tasks"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
           "eng": "An \"Add to home screen\" link in the phone menu and footer, and the Data page is grouped into sections"
         },
         "href": "/data"
