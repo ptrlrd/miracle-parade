@@ -27,10 +27,10 @@ export function Notice({
     <p
       role={tone === "error" ? "alert" : "status"}
       className={cn(
-        "rounded-ctl border-l-8 px-3.5 py-2.5 text-small font-bold",
-        tone === "info" && "border-action bg-note",
-        tone === "done" && "border-tag-positive-ink bg-tag-positive text-tag-positive-ink",
-        tone === "error" && "border-tag-warning-ink bg-tag-warning text-tag-warning-ink",
+        "rounded-ctl px-3.5 py-2.5 text-small font-bold",
+        tone === "info" && "bg-note",
+        tone === "done" && "bg-tag-positive text-tag-positive-ink",
+        tone === "error" && "bg-tag-warning text-tag-warning-ink",
         className,
       )}
     >
@@ -130,14 +130,16 @@ function useValueText(): (path: string, value: unknown) => string {
   const t = useTranslations();
   const messages = useMessages();
   const states: Record<string, string> = messages.editor.visibility;
-  const personalities: Record<string, string> = messages.personality;
+  const pronouns: Record<string, string> = messages.pronouns;
+  const galaxies: Record<string, string> = messages.galaxy;
   const languages: Record<string, string> = messages.editor.languages;
   const format = useFormatter();
   return (path, value) => {
     if (value === null || value === undefined || value === "") return t("editor.diff.empty");
     if (typeof value === "boolean") return value ? t("common.yes") : t("common.no");
     if (path === "visibility") return states[String(value)] ?? String(value);
-    if (path === "override.personality") return personalities[String(value)] ?? String(value);
+    if (path === "override.pronouns") return pronouns[String(value)] ?? String(value);
+    if (path === "override.galaxy") return galaxies[String(value)] ?? String(value);
     if (isRecord(value)) {
       if (typeof value.month === "number" && typeof value.day === "number") {
         return format.dateTime(new Date(Date.UTC(2024, value.month - 1, value.day)), {

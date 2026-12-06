@@ -150,7 +150,7 @@ _SAMPLE = {
             "name": {"eng": "Mochi", "jpn": "モチ"},
             "description": {"eng": "Bakes too much."},
             "game": {
-                "personality": "cheerful",
+                "pronouns": "she",
                 "birthday": {"month": 3, "day": 14},
                 "lovedGifts": [ref("critter.starlit-koi"), ref("critter.void-ray")],
                 "likedGifts": [ref("furniture.nebula-throne"), ref("furniture.moon-lamp")],

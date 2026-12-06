@@ -483,7 +483,7 @@ def test_override_values_must_fit_the_field_type_of_the_kind(login, seeded, db):
         ("critter.starlit-koi", {"category": "bug"}),
         ("critter.starlit-koi", {"spawn": []}),
         ("crop.moon-melon", {"regrows": "yes"}),
-        ("neighbor.mochi", {"personality": "angry"}),
+        ("neighbor.mochi", {"pronouns": "angry"}),
         ("neighbor.mochi", {"birthday": {"month": 2, "day": 30}}),
         ("neighbor.mochi", {"birthday": {"month": 3}}),
         ("neighbor.mochi", {"unlock": "plain text"}),
@@ -499,7 +499,8 @@ def test_override_values_must_fit_the_field_type_of_the_kind(login, seeded, db):
     good = [
         ("critter.starlit-koi", {"sellPrice": 0, "rarity": 5}),
         ("crop.moon-melon", {"regrows": True, "growthDays": 6, "seedPrice": 40}),
-        ("neighbor.mochi", {"birthday": {"month": 2, "day": 29}, "personality": "sleepy"}),
+        ("neighbor.mochi", {"birthday": {"month": 2, "day": 29}, "pronouns": "they"}),
+        ("neighbor.mochi", {"galaxy": "hexia"}),
         ("neighbor.mochi", {"unlock": {"eng": "Arrives on day 2."}}),
         ("furniture.moon-lamp", {"size": {"w": 2, "h": 1}, "setTheme": "Moonlit"}),
     ]

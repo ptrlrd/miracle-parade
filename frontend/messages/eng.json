@@ -125,13 +125,14 @@
     "cavern": "Cavern",
     "unknown": "Not recorded"
   },
-  "personality": {
-    "cheerful": "Cheerful",
-    "sleepy": "Sleepy",
-    "bookish": "Bookish",
-    "sporty": "Sporty",
-    "grumpy": "Grumpy",
-    "dreamy": "Dreamy"
+  "pronouns": {
+    "he": "He/him",
+    "she": "She/her",
+    "they": "They/them"
+  },
+  "galaxy": {
+    "hexia": "Hexia Galaxy",
+    "taffeh": "Taffeh Galaxy"
   },
   "relation": {
     "lovedBy": "Loved by",
@@ -407,11 +408,13 @@
       "sortMaterials": "Fewest materials",
       "sortCritters": "Most creatures",
       "sortCrittersFew": "Fewest creatures",
-      "personality": "Personality",
+      "pronouns": "Pronouns",
+      "galaxy": "Galaxy",
       "birthday": "Birthday",
       "birthdayMonth": "Birthday month",
       "loved": "Loves",
       "liked": "Likes",
+      "disliked": "Dislikes",
       "unlock": "How to unlock",
       "type": "Type",
       "rarity": "Rarity",
@@ -440,7 +443,8 @@
     "breadcrumb": "Breadcrumb",
     "details": "Details",
     "notes": "Notes",
-    "personality": "Personality",
+    "pronouns": "Pronouns",
+    "galaxy": "Galaxy",
     "birthday": "Birthday",
     "rarity": "Rarity",
     "type": "Type",
@@ -477,6 +481,7 @@
     "growIn": "Plant in",
     "lovedGifts": "Loved gifts",
     "likedGifts": "Liked gifts",
+    "dislikedGifts": "Disliked gifts",
     "noGifts": "No gift preferences recorded yet.",
     "pager": "More in this category",
     "previous": "Previous",
@@ -511,7 +516,6 @@
       "critter": "The <b>{name}</b> is {type} in <i>Petit Planet</i>.",
       "crop": "<b>{name}</b> is a crop in <i>Petit Planet</i>.",
       "forage": "<b>{name}</b> is a forageable item in <i>Petit Planet</i>.",
-      "neighbor": "<b>{name}</b> is a {personality} neighbor in <i>Petit Planet</i>.",
       "neighborPlain": "<b>{name}</b> is a neighbor in <i>Petit Planet</i>.",
       "furniture": "The <b>{name}</b> is a piece of furniture in <i>Petit Planet</i>, in the {category} category.",
       "recipe": "<b>{name}</b> is a crafting recipe in <i>Petit Planet</i>.",
@@ -592,7 +596,8 @@
       "name": "Name",
       "description": "Description",
       "notes": "Notes",
-      "personality": "Personality",
+      "pronouns": "Pronouns",
+      "galaxy": "Galaxy",
       "birthday": "Birthday",
       "unlock": "How to unlock",
       "rarity": "Rarity",
@@ -773,7 +778,7 @@
     "term": {
       "credit": "Credit miracleparade.com somewhere people can see it.",
       "unofficial": "This is an unofficial fan project. Petit Planet and its names belong to HoYoverse; do not present the data as official.",
-      "noArt": "The API serves names and facts. It does not serve the game's art or its written descriptions.",
+      "noArt": "Entries carry an icon address for the game's small icons, which belong to HoYoverse. The API does not serve the game's written descriptions.",
       "changes": "Paths under /v1 will not change shape without notice. Fields may be added."
     }
   },

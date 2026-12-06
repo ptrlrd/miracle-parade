@@ -75,15 +75,10 @@ export type Rarity = (typeof RARITIES)[number];
 export type HourRange = [start: number, end: number];
 
 
-export const PERSONALITIES = [
-  "cheerful",
-  "sleepy",
-  "bookish",
-  "sporty",
-  "grumpy",
-  "dreamy",
-] as const;
-export type Personality = (typeof PERSONALITIES)[number];
+export const PRONOUNS = ["he", "she", "they"] as const;
+export type Pronouns = (typeof PRONOUNS)[number];
+export const GALAXIES = ["hexia", "taffeh"] as const;
+export type Galaxy = (typeof GALAXIES)[number];
 
 export interface Birthday {
   month: number;
@@ -91,10 +86,12 @@ export interface Birthday {
 }
 
 export interface Neighbor extends EntityBase<"neighbor"> {
-  personality: Field<Personality>;
+  pronouns?: Field<Pronouns>;
+  galaxy?: Field<Galaxy>;
   birthday: Field<Birthday>;
   lovedGifts: EntityRef[];
   likedGifts: EntityRef[];
+  dislikedGifts?: EntityRef[];
   unlock: Field<Localized>;
 }
 

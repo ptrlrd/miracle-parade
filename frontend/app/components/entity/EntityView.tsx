@@ -271,22 +271,17 @@ export async function EntityView({ entity }: { entity: Entity }) {
 
   switch (entity.kind) {
     case "neighbor": {
-      const [loved, liked] = await Promise.all([
+      const [loved, liked, disliked] = await Promise.all([
         resolveRefs(entity.lovedGifts),
         resolveRefs(entity.likedGifts),
+        resolveRefs(entity.dislikedGifts ?? []),
       ]);
-      hasUnknown = isUnknown(entity.birthday, entity.personality, entity.unlock);
-      const personality = entity.personality.value;
-      if (personality) chips.push(<Tag key="personality">{t(`personality.${personality}`)}</Tag>);
-      lead.push(
-        personality
-          ? t.rich("detail.lead.neighbor", {
-              ...rich,
-              name,
-              personality: t(`personality.${personality}`).toLowerCase(),
-            })
-          : t.rich("detail.lead.neighborPlain", { ...rich, name }),
-      );
+      hasUnknown = isUnknown(entity.birthday, entity.unlock);
+      const pronouns = entity.pronouns;
+      const galaxy = entity.galaxy;
+      if (galaxy?.value) chips.push(<Tag key="galaxy">{t(`galaxy.${galaxy.value}`)}</Tag>);
+      if (pronouns?.value) chips.push(<Tag key="pronouns">{t(`pronouns.${pronouns.value}`)}</Tag>);
+      lead.push(t.rich("detail.lead.neighborPlain", { ...rich, name }));
       if (entity.birthday.value) {
         lead.push(
           t("detail.lead.birthday", {
@@ -307,7 +302,12 @@ export async function EntityView({ entity }: { entity: Entity }) {
         {
           title: s.details,
           rows: [
-            { label: s.personality, value: <Value field={entity.personality}>{(value) => t(`personality.${value}`)}</Value> },
+            ...(pronouns?.value
+              ? [{ label: s.pronouns, value: <Value field={pronouns}>{(value) => t(`pronouns.${value}`)}</Value> }]
+              : []),
+            ...(galaxy?.value
+              ? [{ label: s.galaxy, value: <Value field={galaxy}>{(value) => t(`galaxy.${value}`)}</Value> }]
+              : []),
             { label: s.birthday, value: <BirthdayValue field={entity.birthday} /> },
             ...added,
           ],
@@ -317,6 +317,9 @@ export async function EntityView({ entity }: { entity: Entity }) {
           rows: [
             ...(loved.length > 0 ? [{ label: s.lovedGifts, value: <EntityLinks entities={loved} /> }] : []),
             ...(liked.length > 0 ? [{ label: s.likedGifts, value: <EntityLinks entities={liked} /> }] : []),
+            ...(disliked.length > 0
+              ? [{ label: s.dislikedGifts, value: <EntityLinks entities={disliked} /> }]
+              : []),
           ],
         },
       ];
@@ -326,7 +329,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
           title: s.giftsTitle,
           tone: "neighbors",
           body:
-            loved.length + liked.length === 0 ? (
+            loved.length + liked.length + disliked.length === 0 ? (
               quiet(s.noGifts)
             ) : (
               <>
@@ -340,6 +343,12 @@ export async function EntityView({ entity }: { entity: Entity }) {
                   <>
                     <SubHeading count={liked.length}>{s.likedGifts}</SubHeading>
                     <RelRow entities={liked} />
+                  </>
+                )}
+                {disliked.length > 0 && (
+                  <>
+                    <SubHeading count={disliked.length}>{s.dislikedGifts}</SubHeading>
+                    <RelRow entities={disliked} />
                   </>
                 )}
               </>

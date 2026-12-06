@@ -20,7 +20,7 @@ import {
   BIOMES,
   CRITTER_CATEGORIES,
   FURNITURE_CATEGORIES,
-  PERSONALITIES,
+  GALAXIES,
   RARITIES,
   SEASONS,
   WEATHERS,
@@ -35,7 +35,8 @@ import {
   type HourRange,
   type Localized,
   type Neighbor,
-  type Personality,
+  type Galaxy,
+  type Pronouns,
   type Planetoid,
   type Recipe,
   type Season,
@@ -46,7 +47,8 @@ export type BrowseMessageKey =
   | `season.${Season}`
   | `weather.${Weather}`
   | `biome.${Biome}`
-  | `personality.${Personality}`
+  | `pronouns.${Pronouns}`
+  | `galaxy.${Galaxy}`
   | `critterCategory.${CritterCategory}`
   | `kinds.${Entity["kind"]}`
   | "common.unknown"
@@ -178,11 +180,10 @@ const neighbors: DirectoryDef<Neighbor> = {
   segment: "neighbors",
   facets: [
     {
-      key: "personality",
-      label: "personality",
-      options: (ctx) =>
-        PERSONALITIES.map((p) => ({ value: p, label: ctx.t(`personality.${p}`) })),
-      values: (n) => [n.personality.value ?? UNKNOWN],
+      key: "galaxy",
+      label: "galaxy",
+      options: (ctx) => GALAXIES.map((g) => ({ value: g, label: ctx.t(`galaxy.${g}`) })),
+      values: (n) => [n.galaxy?.value ?? UNKNOWN],
     },
     {
       key: "month",
@@ -197,12 +198,19 @@ const neighbors: DirectoryDef<Neighbor> = {
   ],
   fields: [
     {
-      key: "personality",
-      label: "personality",
+      key: "pronouns",
+      label: "pronouns",
       value: (n, ctx) => {
-        const p = n.personality.value;
-        if (p === null) return UNKNOWN_VALUE;
-        return tags(ctx.t(`personality.${p}`));
+        const p = n.pronouns?.value ?? null;
+        return p === null ? NONE : tags(ctx.t(`pronouns.${p}`));
+      },
+    },
+    {
+      key: "galaxy",
+      label: "galaxy",
+      value: (n, ctx) => {
+        const g = n.galaxy?.value ?? null;
+        return g === null ? NONE : tags(ctx.t(`galaxy.${g}`));
       },
     },
     {
@@ -215,21 +223,25 @@ const neighbors: DirectoryDef<Neighbor> = {
     },
     { key: "loved", label: "loved", value: (n, ctx) => links(n.lovedGifts, ctx) },
     { key: "liked", label: "liked", value: (n, ctx) => links(n.likedGifts, ctx) },
+    { key: "disliked", label: "disliked", value: (n, ctx) => links(n.dislikedGifts ?? [], ctx) },
     { key: "unlock", label: "unlock", value: (n, ctx) => localizedField(n.unlock, ctx) },
   ],
   sortValues: {
     birthday: (n) => (n.birthday.value ? n.birthday.value.month * 100 + n.birthday.value.day : null),
   },
   sorts: [{ key: "birthday", label: "sortBirthday", field: "birthday", dir: "asc" }],
-  plate: [{ left: ["personality"] }, { left: ["birthday"] }, { left: ["loved"], draw: "gift" }],
-  preview: { tags: ["personality"], facts: ["birthday", "loved", "liked", "unlock"] },
+  plate: [{ left: ["birthday"] }, { left: ["loved"], draw: "gift" }],
+  preview: {
+    tags: ["galaxy", "pronouns"],
+    facts: ["birthday", "loved", "liked", "disliked", "unlock"],
+  },
   columns: [
-    { field: "personality", stack: true },
+    { field: "galaxy", stack: true },
     { field: "birthday", sortField: "birthday" },
     { field: "loved", stack: true, glyph: "gift" },
     { field: "liked", stack: true, wideOnly: true },
   ],
-  keywords: (n, ctx) => (n.personality.value ? [ctx.t(`personality.${n.personality.value}`)] : []),
+  keywords: (n, ctx) => (n.galaxy?.value ? [ctx.t(`galaxy.${n.galaxy.value}`)] : []),
 };
 
 function galleryType(e: GalleryEntity): GalleryType {

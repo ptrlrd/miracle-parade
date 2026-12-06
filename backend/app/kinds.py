@@ -31,7 +31,8 @@ SECTIONS = ("neighbors", "gallery", "furniture", "recipes", "starsea", "guides")
 SEASONS = ("spring", "summer", "autumn", "winter")
 WEATHERS = ("clear", "rain", "snow", "mist", "starfall")
 BIOMES = ("meadow", "forest", "shore", "desert", "tundra", "cavern", "unknown")
-PERSONALITIES = ("cheerful", "sleepy", "bookish", "sporty", "grumpy", "dreamy")
+PRONOUNS = ("he", "she", "they")
+GALAXIES = ("hexia", "taffeh")
 CRITTER_CATEGORIES = ("fish", "bug", "critter")
 FURNITURE_CATEGORIES = (
     "basic",
@@ -212,10 +213,12 @@ def plain(validate: Validator, default: Any = None) -> FieldSpec:
 
 KIND_FIELDS: dict[str, dict[str, FieldSpec]] = {
     "neighbor": {
-        "personality": fact(one_of(*PERSONALITIES)),
+        "pronouns": fact(one_of(*PRONOUNS)),
+        "galaxy": fact(one_of(*GALAXIES)),
         "birthday": fact(birthday),
         "lovedGifts": plain(list_of(ref()), default=[]),
         "likedGifts": plain(list_of(ref()), default=[]),
+        "dislikedGifts": plain(list_of(ref()), default=[]),
         "unlock": fact(localized, text=True),
     },
     "critter": {

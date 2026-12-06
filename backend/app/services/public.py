@@ -236,8 +236,6 @@ def _search_result(payload: dict[str, Any], locale: str) -> dict[str, Any]:
         art["category"] = payload["category"]
     if payload.get("biome"):
         art["biome"] = payload["biome"]
-    if (payload.get("personality") or {}).get("value"):
-        art["mood"] = payload["personality"]["value"]
     if payload.get("output"):
         art["output"] = payload["output"]
     result = {

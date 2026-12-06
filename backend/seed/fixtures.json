@@ -16,7 +16,6 @@
       },
       "addedInPatch": "0.1",
       "game": {
-        "personality": "cheerful",
         "birthday": {
           "month": 3,
           "day": 14
@@ -61,7 +60,6 @@
       },
       "addedInPatch": "0.1",
       "game": {
-        "personality": "sleepy",
         "birthday": {
           "month": 11,
           "day": 2
@@ -105,7 +103,6 @@
       },
       "addedInPatch": "0.1",
       "game": {
-        "personality": "dreamy",
         "birthday": {
           "month": 4,
           "day": 22
@@ -149,7 +146,6 @@
       },
       "addedInPatch": "0.1",
       "game": {
-        "personality": "grumpy",
         "birthday": {
           "month": 10,
           "day": 9
@@ -193,7 +189,6 @@
       },
       "addedInPatch": "0.1",
       "game": {
-        "personality": "sporty",
         "birthday": {
           "month": 7,
           "day": 5
@@ -238,7 +233,6 @@
       },
       "addedInPatch": "0.1",
       "game": {
-        "personality": "dreamy",
         "birthday": {
           "month": 6,
           "day": 18
@@ -282,7 +276,6 @@
       },
       "addedInPatch": "0.1",
       "game": {
-        "personality": "cheerful",
         "birthday": {
           "month": 5,
           "day": 30
@@ -326,7 +319,6 @@
       },
       "addedInPatch": "0.1",
       "game": {
-        "personality": "bookish",
         "birthday": {
           "month": 1,
           "day": 28
@@ -377,7 +369,6 @@
       },
       "addedInPatch": "0.1",
       "game": {
-        "personality": "bookish",
         "birthday": {
           "month": 12,
           "day": 21
@@ -421,7 +412,6 @@
       },
       "addedInPatch": "0.2",
       "game": {
-        "personality": "cheerful",
         "birthday": {
           "month": 8,
           "day": 12
@@ -508,7 +498,6 @@
       },
       "addedInPatch": "0.2",
       "game": {
-        "personality": "sleepy",
         "lovedGifts": [
           {
             "kind": "forage",

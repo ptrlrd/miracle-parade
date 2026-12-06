@@ -93,7 +93,6 @@ export function artSource(entity: {
   icon?: string;
   category?: string;
   biome?: string;
-  personality?: { value: string | null };
   output?: { kind: EntityKind; id: string };
 }): ArtSource {
   return {
@@ -102,7 +101,6 @@ export function artSource(entity: {
     ...(entity.icon ? { icon: entity.icon } : {}),
     ...(entity.category ? { category: entity.category } : {}),
     ...(entity.biome ? { biome: entity.biome } : {}),
-    ...(entity.personality?.value ? { mood: entity.personality.value } : {}),
     ...(entity.output ? { output: { kind: entity.output.kind, id: entity.output.id } } : {}),
   };
 }

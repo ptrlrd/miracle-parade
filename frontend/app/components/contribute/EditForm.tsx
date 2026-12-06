@@ -10,7 +10,8 @@ import { editorApi, type EditBody, type EditorEntity, type Me, type Revision } f
 import { entityHref, type PageKind } from "@/lib/entity-links";
 import { artSource } from "@/lib/placeholder-art";
 import {
-  PERSONALITIES,
+  GALAXIES,
+  PRONOUNS,
   type EntityKind,
   type Field,
   type Visibility,
@@ -25,7 +26,8 @@ type Control =
   | { type: "rarity" }
   | { type: "bool" }
   | { type: "text" }
-  | { type: "personality" }
+  | { type: "pronouns" }
+  | { type: "galaxy" }
   | { type: "birthday" }
   | { type: "size" }
   | { type: "guideCategory" }
@@ -60,7 +62,8 @@ function isGuide(entry: { kind: string }): boolean {
 const FACTS: Record<PageKind, Fact[]> = {
   guide: [{ field: "category", control: { type: "guideCategory" } }],
   neighbor: [
-    { field: "personality", control: { type: "personality" } },
+    { field: "pronouns", control: { type: "pronouns" } },
+    { field: "galaxy", control: { type: "galaxy" } },
     { field: "birthday", control: { type: "birthday" } },
     UNLOCK,
   ],
@@ -123,7 +126,8 @@ function fromParts(control: Control, parts: Parts): unknown {
     case "bool":
       return texts[0] === "true";
     case "text":
-    case "personality":
+    case "pronouns":
+    case "galaxy":
     case "guideCategory":
       return texts[0];
     case "birthday":
@@ -266,13 +270,24 @@ function FactInput({
           <option value="false">{t("common.no")}</option>
         </Select>
       );
-    case "personality":
+    case "pronouns":
       return (
         <Select aria-label={label} value={parts[""]} onChange={(event) => set("", event.target.value)}>
           <option value="">{t("common.unknown")}</option>
-          {PERSONALITIES.map((value) => (
+          {PRONOUNS.map((value) => (
             <option key={value} value={value}>
-              {t(`personality.${value}`)}
+              {t(`pronouns.${value}`)}
+            </option>
+          ))}
+        </Select>
+      );
+    case "galaxy":
+      return (
+        <Select aria-label={label} value={parts[""]} onChange={(event) => set("", event.target.value)}>
+          <option value="">{t("common.unknown")}</option>
+          {GALAXIES.map((value) => (
+            <option key={value} value={value}>
+              {t(`galaxy.${value}`)}
             </option>
           ))}
         </Select>
