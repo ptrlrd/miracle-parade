@@ -120,7 +120,7 @@ const isUnknown = (...fields: Field<unknown>[]) => fields.some((field) => field.
 
 function Value<T>({ field, children }: { field: Field<T>; children?: (value: T) => ReactNode }) {
   return (
-    <FieldValue field={field} showSource addAffordance={false}>
+    <FieldValue field={field} addAffordance={false}>
       {children}
     </FieldValue>
   );

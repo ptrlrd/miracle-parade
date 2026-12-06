@@ -22,6 +22,7 @@ interface ModalProps {
 
 export default function Modal({ onClose, label, initialFocus, className, children }: ModalProps) {
   const ref = useRef<HTMLDialogElement>(null);
+  const released = useRef(false);
 
   useEffect(() => {
     const dialog = ref.current;
@@ -34,6 +35,10 @@ export default function Modal({ onClose, label, initialFocus, className, childre
     root.style.overflow = "hidden";
     return () => {
       root.style.overflow = overflow;
+      if (dialog.open) {
+        released.current = true;
+        dialog.close();
+      }
       previous?.focus({ preventScroll: true });
     };
   }, [initialFocus]);
@@ -65,7 +70,10 @@ export default function Modal({ onClose, label, initialFocus, className, childre
         e.preventDefault();
         onClose();
       }}
-      onClose={onClose}
+      onClose={() => {
+        if (released.current) released.current = false;
+        else onClose();
+      }}
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}

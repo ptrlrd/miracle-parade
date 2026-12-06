@@ -3,14 +3,12 @@ import { useFormatter, useTranslations } from "next-intl";
 
 import { cn } from "@/lib/cn";
 import type { Field } from "@/types/game-data";
-import { Status } from "./Badge";
 import { UnknownSlip } from "./Unknown";
 
 export interface FieldValueProps<T> {
   field: Field<T>;
   children?: (value: T) => ReactNode;
   suffix?: ReactNode;
-  showSource?: boolean;
   addAffordance?: boolean;
   className?: string;
 }
@@ -19,7 +17,6 @@ export function FieldValue<T>({
   field,
   children,
   suffix,
-  showSource = false,
   addAffordance = true,
   className,
 }: FieldValueProps<T>) {
@@ -57,9 +54,6 @@ export function FieldValue<T>({
         {rendered}
         {suffix}
       </span>
-      {showSource && field.override !== undefined && (
-        <Status kind="curated">{t("curated")}</Status>
-      )}
     </span>
   );
 }

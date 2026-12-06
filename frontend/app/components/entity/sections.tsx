@@ -381,7 +381,7 @@ export function Note({ children, className }: { children: ReactNode; className?:
 export function LocalizedField({ field }: { field: Field<Localized> }) {
   const locale = useLocale() as Locale;
   return (
-    <FieldValue field={field} showSource addAffordance={false}>
+    <FieldValue field={field} addAffordance={false}>
       {(value) => localize(value, locale)}
     </FieldValue>
   );

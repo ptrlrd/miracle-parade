@@ -8,6 +8,7 @@ import { iconButtonClasses } from "@/app/components/ui/Button";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { countdown, secondsUntilReset } from "@/lib/daily-reset";
+import { SITE_ICON } from "@/lib/site";
 import { Icon } from "./icons";
 import LocaleSwitcher from "./LocaleSwitcher";
 import Modal from "./Modal";
@@ -67,7 +68,11 @@ function Menu({ pathname }: { pathname: string | null }) {
                 <LocaleSwitcher compact />
               </span>
             </div>
-            <h2 className="mt-2 text-headline leading-tight">{site("name")}</h2>
+            <h2 className="mt-2 flex items-center gap-2 text-headline leading-tight">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={SITE_ICON} alt="" className="size-9 flex-none object-contain" />
+              {site("name")}
+            </h2>
             <p className="text-fine font-bold text-muted">
               {account.status === "signedIn"
                 ? shell("phoneUser", { name: account.me.user.username })

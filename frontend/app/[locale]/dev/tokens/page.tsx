@@ -195,7 +195,7 @@ export default async function DesignSystemPage() {
             <LeafHeading title="Fields and rows" variant="article" />
             <RuledList>
               <RuledRow label="Sell price">
-                <FieldValue field={critter.sellPrice} showSource />
+                <FieldValue field={critter.sellPrice} />
               </RuledRow>
               <RuledRow label="Unknown value">
                 <FieldValue field={{ value: null }} />
