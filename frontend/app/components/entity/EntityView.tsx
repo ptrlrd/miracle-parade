@@ -11,16 +11,15 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Fragment, type ReactNode } from "react";
-import { DataSectionTable } from "@/app/components/data/DataSectionTable";
-import { getDataMentions } from "@/lib/data-tables";
-import { rowRefs, shownTable } from "@/lib/data-view";
+import { getDataMentions, getDataTable, type DataMention } from "@/lib/data-tables";
+import { DataParts, type DataPartContext } from "@/app/components/entity/data-sections";
+import { rowRefs } from "@/lib/data-view";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { FoundToggle } from "@/app/components/found";
 import { FieldValue, LeafHeading, Markdown, Rarity, Tag, type LeafTone } from "@/app/components/ui";
 import { getBacklinks, listEntities, refOf, resolveRef, resolveRefs } from "@/lib/api";
 import type { BacklinkRelation } from "@/lib/api";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
-import { Link } from "@/i18n/navigation";
 import { splitSections } from "@/lib/markdown";
 import { localize } from "@/lib/localize";
 import type {
@@ -245,6 +244,21 @@ function FactTable({ rows }: { rows: { label: string; value: ReactNode }[] }) {
       </table>
     </div>
   );
+}
+
+const REPEATED_ON_ENTRY = new Set(["creature-trivia", "galaxy-comparison"]);
+
+const ENTRY_TITLES = [
+  "neighbor-routines",
+  "neighbor-homes",
+  "neighbor-stories",
+  "neighbor-requests",
+  "creature-sizes",
+  "islets",
+] as const;
+
+function isEntryTitle(key: string): key is (typeof ENTRY_TITLES)[number] {
+  return (ENTRY_TITLES as readonly string[]).includes(key);
 }
 
 const CRITTER_GROUPS: CritterCategory[] = ["fish", "bug", "critter"];
@@ -881,7 +895,22 @@ export async function EntityView({ entity }: { entity: Entity }) {
       body: <RelRow entities={entities} />,
     });
   }
-  const mentions = await getDataMentions(entity.id);
+  const mentions = (await getDataMentions(entity.id)).filter(
+    (mention) => !REPEATED_ON_ENTRY.has(mention.key),
+  );
+  const routine =
+    entity.kind === "neighbor" ? await getDataTable("neighbor-routines") : null;
+  const ownRoutine = routine?.sections.find(
+    (section) => section.id === `neighbor-${entity.id.split(".")[1]}`,
+  );
+  if (routine && ownRoutine) {
+    mentions.unshift({
+      key: "neighbor-routines",
+      title: routine.title,
+      section: { id: ownRoutine.id, title: entity.name, columns: ownRoutine.columns },
+      rows: ownRoutine.rows,
+    });
+  }
   if (mentions.length > 0) {
     const named = await resolveRefs(
       mentions.flatMap((mention) =>
@@ -889,37 +918,30 @@ export async function EntityView({ entity }: { entity: Entity }) {
       ),
     );
     const byId = new Map<string, Entity>(named.map((other) => [other.id, other]));
-    sections.push({
-      id: "data",
-      title: t("data.onEntry"),
-      tone: "starsea",
-      body: (
-        <div className="flex flex-col gap-4">
-          {mentions.map((mention) => {
-            const own = mention.section.columns.filter((column) =>
-              mention.rows.every((row) => {
-                const cell = row[column.key];
-                return Array.isArray(cell) && cell.length === 1 && cell[0].ref === entity.id;
-              }),
-            );
-            const columns = mention.section.columns.filter((column) => !own.includes(column));
-            const shown = shownTable(columns, mention.rows, locale as Locale, (id) => byId.get(id));
-            return (
-              <div key={`${mention.key}-${mention.section.id}`}>
-                <SubHeading count={mention.rows.length}>
-                  <Link href={`/data/${mention.key}#${mention.section.id}`} className="link">
-                    {localize(mention.title, locale)} · {localize(mention.section.title, locale)}
-                  </Link>
-                </SubHeading>
-                {shown.columns.length > 0 && (
-                  <DataSectionTable columns={shown.columns} rows={shown.rows} lang={HTML_LANG[locale as Locale]} />
-                )}
-              </div>
-            );
-          })}
-        </div>
-      ),
-    });
+    const ctx: DataPartContext = {
+      entity,
+      locale: locale as Locale,
+      lookup: (id) => byId.get(id),
+      number: new Intl.NumberFormat(HTML_LANG[locale as Locale]),
+      words: {
+        anyTime: t("data.anyTime"),
+        chapter: (n) => t("data.chapter", { n }),
+      },
+    };
+    const tables = new Map<string, DataMention[]>();
+    for (const mention of mentions) {
+      tables.set(mention.key, [...(tables.get(mention.key) ?? []), mention]);
+    }
+    for (const [key, parts] of tables) {
+      sections.push({
+        id: `data-${key}`,
+        title: isEntryTitle(key)
+          ? t(`data.entryTitle.${key}`)
+          : localize(parts[0].title, locale),
+        tone: "starsea",
+        body: <DataParts mentions={parts} ctx={ctx} more={() => t("data.seeTable")} />,
+      });
+    }
   }
   if (notes) {
     const written = splitSections(notes);

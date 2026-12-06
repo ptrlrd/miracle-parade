@@ -980,7 +980,18 @@
     "shownSome": "{shown} of {total} rows",
     "noMatch": "Nothing in this table matches.",
     "showMore": "Show more ({count} left)",
-    "onEntry": "In the data tables"
+    "onEntry": "In the data tables",
+    "seeTable": "See the full table",
+    "anyTime": "Any time of day",
+    "chapter": "Chapter {n}",
+    "entryTitle": {
+      "neighbor-routines": "Routine",
+      "neighbor-homes": "Homi Decor",
+      "neighbor-stories": "Story",
+      "neighbor-requests": "Requests",
+      "creature-sizes": "Size",
+      "islets": "Islets"
+    }
   },
   "install": {
     "title": "Keep Miracle Parade on your home screen",
