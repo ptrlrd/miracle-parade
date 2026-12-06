@@ -238,6 +238,23 @@ def test_import_refreshes_a_guide_until_a_person_edits_it(db, login, anon):
     assert anon.get("/api/guide/tips").json()["notes"]["eng"] == "By a person."
 
 
+def test_import_fills_in_a_description_and_never_empties_one(db, anon):
+    row = {
+        "key": "neighbor.9001",
+        "kind": "neighbor",
+        "visibility": "public",
+        "name": {"eng": "Pemberly"},
+        "game": {},
+    }
+    import_data(db, {"format": 1, "entities": [row]})
+    import_data(db, {"format": 1, "entities": [{**row, "description": {"eng": "Runs the shop."}}]})
+    db.commit()
+    assert anon.get("/api/neighbor/pemberly").json()["description"]["eng"] == "Runs the shop."
+    import_data(db, {"format": 1, "entities": [row]})
+    db.commit()
+    assert anon.get("/api/neighbor/pemberly").json()["description"]["eng"] == "Runs the shop."
+
+
 def test_an_extra_row_may_carry_an_https_link():
     row = {"label": {"eng": "Source"}, "value": {"eng": "Official post"}}
     link = "https://example.com/post"

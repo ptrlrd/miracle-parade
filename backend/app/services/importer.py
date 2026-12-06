@@ -262,14 +262,15 @@ def _refresh(session: Session, entity: Entity, row: dict[str, Any], report: Impo
         entity.game_id = row["game_id"]
         changed = True
 
-    if entity.kind == "guide" and not _edited_by_a_person(session, entity):
+    refreshed = ("name", "description", "notes") if entity.kind == "guide" else ("description",)
+    if not _edited_by_a_person(session, entity):
         texts = {
             field: {
                 locale: text
                 for locale, text in row[field].items()
                 if (getattr(entity, field) or {}).get(locale) != text
             }
-            for field in ("name", "description", "notes")
+            for field in refreshed
         }
         texts = {field: changed for field, changed in texts.items() if changed}
         if texts:
