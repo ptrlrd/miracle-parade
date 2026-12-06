@@ -6,6 +6,13 @@
       {
         "date": "2026-12-06",
         "title": {
+          "eng": "New tip: wishlisted Loomix Mart items stay buyable after the shop refreshes"
+        },
+        "href": "/guides/things-the-game-doesnt-tell-you"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
           "eng": "Fish, bug and sea creature pages now have a short description, the scientific name and the first-catch and Radiant catch quotes"
         },
         "href": "/gallery"
