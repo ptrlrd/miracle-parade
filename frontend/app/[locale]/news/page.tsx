@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { getNews, getOfficialPosts } from "@/lib/api";
 import { localize } from "@/lib/localize";
 import { pageMetadata } from "@/lib/seo";
+import { PageData } from "@/app/components/server/PageData";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations();
@@ -67,6 +68,12 @@ export default async function NewsPage() {
     );
   return (
     <div className="container-page pt-5 sm:pt-8">
+      <PageData
+        href="/news"
+        titleKey="nav.news"
+        descriptionKey="news.lead"
+        kind="CollectionPage"
+      />
       <div className="sheet p-4 sm:p-[1.625rem]">
         <header className="max-w-[68ch]">
           <h1>{t("nav.news")}</h1>

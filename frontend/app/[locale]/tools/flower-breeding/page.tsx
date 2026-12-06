@@ -16,6 +16,7 @@ import { hasBreedingPairs, readFlowerBreeding } from "@/lib/flower-breeding";
 import { localize } from "@/lib/localize";
 import { pageMetadata } from "@/lib/seo";
 import { ENTITY_KINDS, type Entity, type EntityKind, type EntityRef } from "@/types/game-data";
+import { PageData } from "@/app/components/server/PageData";
 
 const HOW = ["same", "plant", "water", "helper", "bud", "revert"] as const;
 const REF_BATCH = 150;
@@ -83,6 +84,13 @@ export default async function FlowerBreedingPage() {
 
   return (
     <div className="container-page pt-5 sm:pt-8">
+      <PageData
+        href="/tools/flower-breeding"
+        titleKey="flowers.pageTitle"
+        descriptionKey="flowers.lead"
+        kind="WebApplication"
+        parent={{ href: "/tools", nameKey: "toolsPage.title" }}
+      />
       <div className="sheet section-starsea flex flex-col gap-6 p-3.5 sm:p-[1.625rem]">
         <header>
           <p className="text-fine">

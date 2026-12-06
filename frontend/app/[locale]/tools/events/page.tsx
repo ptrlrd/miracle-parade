@@ -12,6 +12,7 @@ import type { ClockWindow } from "@/lib/event-clock";
 import { localize } from "@/lib/localize";
 import { artSource } from "@/lib/placeholder-art";
 import { pageMetadata } from "@/lib/seo";
+import { PageData } from "@/app/components/server/PageData";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("events");
@@ -63,6 +64,13 @@ export default async function EventClockPage() {
 
   return (
     <div className="container-page pt-5 sm:pt-8">
+      <PageData
+        href="/tools/events"
+        titleKey="events.pageTitle"
+        descriptionKey="events.lead"
+        kind="WebApplication"
+        parent={{ href: "/tools", nameKey: "toolsPage.title" }}
+      />
       <div className="sheet section-starsea flex flex-col gap-6 p-3.5 sm:p-[1.625rem]">
         <header>
           <p className="text-fine">

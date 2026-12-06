@@ -16,6 +16,7 @@ import {
 import { SectionMark } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
+import { PageData } from "@/app/components/server/PageData";
 
 const MAIN = { href: "/dailies", key: "dailies", icon: ListChecks } as const;
 const OTHERS = [
@@ -37,6 +38,12 @@ export default async function ToolsPage() {
   const t = await getTranslations("toolsPage");
   return (
     <div className="container-page pt-5 sm:pt-8">
+      <PageData
+        href="/tools"
+        titleKey="toolsPage.title"
+        descriptionKey="toolsPage.lead"
+        kind="CollectionPage"
+      />
       <div className="sheet section-starsea flex flex-col gap-5 p-3.5 sm:p-[1.625rem]">
         <header>
           <div className="flex items-center gap-2.5">

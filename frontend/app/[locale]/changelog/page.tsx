@@ -6,6 +6,7 @@ import SiteChangeList from "@/app/components/shell/SiteChangeList";
 import { LeafHeading, SectionMark } from "@/app/components/ui";
 import { listSiteChanges, listUpdates } from "@/lib/api";
 import { pageMetadata } from "@/lib/seo";
+import { PageData } from "@/app/components/server/PageData";
 
 const LATEST = 50;
 
@@ -22,6 +23,12 @@ export default async function ChangelogPage() {
   ]);
   return (
     <div className="container-page pt-5 sm:pt-8">
+      <PageData
+        href="/changelog"
+        titleKey="nav.changelog"
+        descriptionKey="changes.lead"
+        kind="WebPage"
+      />
       <div className="sheet section-starsea flex flex-col gap-6 p-3.5 sm:p-[1.625rem]">
         <header>
           <div className="flex items-center gap-2.5">

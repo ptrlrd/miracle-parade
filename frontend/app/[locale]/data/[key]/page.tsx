@@ -16,7 +16,9 @@ import {
   GAME_NAME,
   jsonLd,
   localePath,
-  shareImages,
+  clip,
+  fitTitle,
+  shareMeta,
 } from "@/lib/seo";
 import { buildTimeSlugs, PUBLIC_API_URL } from "@/lib/site";
 import { ENTITY_KINDS, type Entity } from "@/types/game-data";
@@ -40,16 +42,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   ]);
   if (!table) return {};
   const name = localize(table.title, locale);
-  const title = `${name} - ${GAME_NAME}`;
-  const description =
-    localize(table.intro ?? {}, locale) ||
-    t("data.description", { name, count: rowCount(table), game: GAME_NAME });
+  const { title, shown } = fitTitle(name);
+  const counted = t("data.description", { name, count: rowCount(table), game: GAME_NAME });
+  const intro = localize(table.intro ?? {}, locale);
+  const description = clip(intro.length >= 70 ? intro : [intro, counted].filter(Boolean).join(" "));
   const href = `/data/${key}`;
   return {
     title,
     description,
     alternates: alternatesFor(href, locale),
-    openGraph: { title, description, url: localePath(href, locale), images: shareImages() },
+    openGraph: shareMeta(locale, { title: shown, description, href }),
     twitter: { card: "summary_large_image" },
   };
 }

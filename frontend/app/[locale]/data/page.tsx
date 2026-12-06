@@ -7,6 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { listDataTables } from "@/lib/data-tables";
 import { localize } from "@/lib/localize";
 import { pageMetadata } from "@/lib/seo";
+import { PageData } from "@/app/components/server/PageData";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations();
@@ -21,6 +22,12 @@ export default async function DataIndexPage() {
   ]);
   return (
     <div className="container-page pt-5 sm:pt-8">
+      <PageData
+        href="/data"
+        titleKey="nav.data"
+        descriptionKey="data.lead"
+        kind="CollectionPage"
+      />
       <div className="sheet section-starsea p-3.5 sm:p-[1.625rem]">
         <div className="flex items-center gap-2.5">
           <SectionMark tone="starsea" icon={Table2} className="size-8 sm:size-9" />

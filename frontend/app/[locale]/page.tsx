@@ -27,12 +27,20 @@ import { localize } from "@/lib/localize";
 import { artSource } from "@/lib/placeholder-art";
 import { BANNER_GUIDE_SLUG, parseBanners } from "@/lib/banners";
 import { REDEEM_GUIDE_SLUG, redeemCodes, redeemUrl } from "@/lib/redeem-codes";
-import { alternatesFor } from "@/lib/seo";
+import { alternatesFor, shareMeta } from "@/lib/seo";
 import type { Locale } from "@/i18n/locales";
 import type { Entity, EntityRef } from "@/types/game-data";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { alternates: alternatesFor("/", (await getLocale()) as Locale) };
+  const [locale, t] = await Promise.all([getLocale() as Promise<Locale>, getTranslations("site")]);
+  return {
+    alternates: alternatesFor("/", locale),
+    openGraph: shareMeta(locale, {
+      title: `${t("homeTitle")} | ${t("name")}`,
+      description: t("description"),
+      href: "/",
+    }),
+  };
 }
 
 const RECENT_UPDATES = 4;

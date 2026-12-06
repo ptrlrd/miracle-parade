@@ -9,7 +9,7 @@ import { Link } from "@/i18n/navigation";
 import { getGuide } from "@/lib/api";
 import { localize } from "@/lib/localize";
 import { plainText, tableOfContents } from "@/lib/markdown";
-import { absoluteUrl, alternatesFor, GAME_NAME, jsonLd, localePath, shareImages } from "@/lib/seo";
+import { absoluteUrl, alternatesFor, GAME_NAME, jsonLd, localePath, clip, fitTitle, shareMeta } from "@/lib/seo";
 import { buildTimeSlugs } from "@/lib/site";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
@@ -24,21 +24,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!guide) return {};
   const [locale, t] = await Promise.all([getLocale() as Promise<Locale>, getTranslations()]);
   const name = localize(guide.name, locale);
-  const title = `${name} - ${GAME_NAME} ${t("guides.titleSuffix")}`;
-  const description =
-    localize(guide.description, locale) ||
-    plainText(localize(guide.notes, locale)).slice(0, 155);
+  const { title, shown } = fitTitle(name, `${GAME_NAME} ${t("guides.titleSuffix")}`);
+  const description = clip(
+    localize(guide.description, locale) || plainText(localize(guide.notes, locale)).slice(0, 400),
+  );
   const href = `/guides/${guide.slug}`;
   return {
     title,
     description,
     alternates: alternatesFor(href, locale),
     openGraph: {
+      ...shareMeta(locale, { title: shown, description, href }),
       type: "article",
-      title,
-      description,
-      url: localePath(href, locale),
-      images: shareImages(),
       publishedTime: guide.createdAt,
       modifiedTime: guide.updatedAt,
     },

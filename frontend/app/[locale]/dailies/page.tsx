@@ -5,6 +5,7 @@ import { DailyTracker } from "@/app/components/daily/DailyTracker";
 import { SectionMark } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
+import { PageData } from "@/app/components/server/PageData";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("daily");
@@ -15,6 +16,12 @@ export default async function DailiesPage() {
   const t = await getTranslations();
   return (
     <div className="container-page pt-5 sm:pt-8">
+      <PageData
+        href="/dailies"
+        titleKey="daily.pageTitle"
+        descriptionKey="daily.lead"
+        kind="WebApplication"
+      />
       <div className="sheet section-starsea flex flex-col gap-6 p-3.5 sm:p-[1.625rem]">
         <header>
           <p className="text-fine">

@@ -8,7 +8,7 @@ import { HTML_LANG } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { getNews, getNewsItem } from "@/lib/api";
 import { localize } from "@/lib/localize";
-import { absoluteUrl, alternatesFor, GAME_NAME, jsonLd, localePath, shareImages } from "@/lib/seo";
+import { absoluteUrl, alternatesFor, GAME_NAME, jsonLd, localePath, clip, fitTitle, shareMeta } from "@/lib/seo";
 import { buildTimeSlugs } from "@/lib/site";
 
 type Props = { params: Promise<{ locale: string; id: string }> };
@@ -22,9 +22,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const item = await getNewsItem(id);
   if (!item) return {};
   const [locale, t] = await Promise.all([getLocale() as Promise<Locale>, getTranslations()]);
-  const title = `${localize(item.title, locale)} - ${GAME_NAME} ${t("nav.news")}`;
-  const description =
-    localize(item.summary, locale) || t("news.itemDescription", { title: item.officialTitle });
+  const { title, shown } = fitTitle(localize(item.title, locale), `${GAME_NAME} ${t("nav.news")}`);
+  const description = clip(
+    localize(item.summary, locale) || t("news.itemDescription", { title: item.officialTitle }),
+  );
   const href = `/news/${item.id}`;
   return {
     title,
@@ -32,11 +33,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     keywords: item.tags,
     alternates: alternatesFor(href, locale),
     openGraph: {
+      ...shareMeta(locale, { title: shown, description, href }),
       type: "article",
-      title,
-      description,
-      url: localePath(href, locale),
-      images: shareImages(),
       publishedTime: `${item.date}T00:00:00Z`,
       tags: item.tags,
     },

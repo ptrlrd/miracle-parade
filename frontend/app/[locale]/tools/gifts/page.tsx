@@ -18,6 +18,7 @@ import { localize } from "@/lib/localize";
 import { artSource } from "@/lib/placeholder-art";
 import { pageMetadata } from "@/lib/seo";
 import type { Entity, EntityRef, Localized } from "@/types/game-data";
+import { PageData } from "@/app/components/server/PageData";
 
 const REF_BATCH = 150;
 
@@ -79,6 +80,13 @@ export default async function GiftFinderPage() {
 
   return (
     <div className="container-page pt-5 sm:pt-8">
+      <PageData
+        href="/tools/gifts"
+        titleKey="gifts.pageTitle"
+        descriptionKey="gifts.lead"
+        kind="WebApplication"
+        parent={{ href: "/tools", nameKey: "toolsPage.title" }}
+      />
       <div className="sheet section-neighbors flex flex-col gap-6 p-3.5 sm:p-[1.625rem]">
         <header>
           <p className="text-fine">

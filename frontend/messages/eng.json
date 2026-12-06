@@ -11,7 +11,7 @@
     "homeTitle": "Petit Planet Wiki and Database"
   },
   "calendar": {
-    "lead": "Birthdays, seasons and what only shows up at certain times of year.",
+    "lead": "Neighbor birthdays, seasons, crop market windows and the creatures that only show up at certain times of year in Petit Planet.",
     "birthdays": "Birthdays",
     "noBirthdays": "No birthdays",
     "seasons": "Seasons",
@@ -428,7 +428,7 @@
     "directories": {
       "neighbors": {
         "noun": "neighbors",
-        "intro": "Everyone who can move in: birthdays and the gifts they love.",
+        "intro": "Every neighbor who can move to your planet: birthdays, the gifts they love and dislike, voice actors, routines and friendship rewards.",
         "searchPlaceholder": "Search neighbors"
       },
       "gallery": {
@@ -443,12 +443,12 @@
       },
       "clothing": {
         "noun": "items",
-        "intro": "Every piece of clothing by type, with what it sells for.",
+        "intro": "Every piece of clothing by type, with pictures, the set it belongs to, where to get it and what it sells for.",
         "searchPlaceholder": "Search clothing"
       },
       "recipes": {
         "noun": "recipes",
-        "intro": "What every recipe crafts, the materials it needs and how to learn it.",
+        "intro": "Every recipe: what it crafts or cooks, the materials or ingredients it needs and how to learn it.",
         "searchPlaceholder": "Search recipes"
       },
       "starsea": {
@@ -1228,7 +1228,7 @@
     }
   },
   "changes": {
-    "lead": "What has been added and changed on Miracle Parade, newest first.",
+    "lead": "What has been added and changed on Miracle Parade, the Petit Planet wiki, newest first: new pages, tools, data tables and fixes.",
     "siteTitle": "On the site",
     "entriesTitle": "Entry changes"
   }

@@ -1,23 +1,86 @@
 import type { Metadata } from "next";
 import { getLocale } from "next-intl/server";
-import { DEFAULT_LOCALE, HTML_LANG, LOCALES, type Locale } from "@/i18n/locales";
+import {
+  DEFAULT_LOCALE,
+  HTML_LANG,
+  LOCALES,
+  type Locale,
+} from "@/i18n/locales";
 import { fullIcon, SHARE_IMAGE, SITE_URL } from "@/lib/site";
 
 export const GAME_NAME = "Petit Planet";
+export const SITE_NAME = "Miracle Parade";
+
+const OG_LOCALE: Record<Locale, string> = { eng: "en_US", jpn: "ja_JP" };
+const TITLE_ROOM = 62;
+const DESCRIPTION_ROOM = 160;
+
+export function clip(text: string, room = DESCRIPTION_ROOM): string {
+  const flat = text.replace(/\s+/g, " ").trim();
+  if (flat.length <= room) return flat;
+  const cut = flat.slice(0, room);
+  const sentence = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("。"));
+  if (sentence >= room * 0.5) return cut.slice(0, sentence + 1);
+  const word = cut.lastIndexOf(" ");
+  return `${cut.slice(0, word > room * 0.5 ? word : room - 1).replace(/[\s,;:·-]+$/, "")}…`;
+}
+
+export function fitTitle(
+  name: string,
+  tail: string = GAME_NAME,
+): { title: Metadata["title"]; shown: string } {
+  if (name.includes(SITE_NAME)) {
+    const shown = `${name} - ${GAME_NAME} Wiki`;
+    return { title: { absolute: shown }, shown };
+  }
+  const full = `${name} - ${tail}`;
+  if (`${full} | ${SITE_NAME}`.length <= TITLE_ROOM)
+    return { title: full, shown: full };
+  const shown =
+    [full, `${name} - ${GAME_NAME}`].find(
+      (option) => option.length <= TITLE_ROOM,
+    ) ?? name;
+  return { title: { absolute: shown }, shown };
+}
+
+export function shareMeta(
+  locale: Locale,
+  page: {
+    title: string;
+    description: string;
+    href: string;
+    images?: { url: string; width: number; height: number; alt: string }[];
+  },
+) {
+  return {
+    type: "website" as const,
+    siteName: SITE_NAME,
+    locale: OG_LOCALE[locale],
+    title: page.title,
+    description: page.description,
+    url: localePath(page.href, locale),
+    images: page.images ?? shareImages(),
+  };
+}
+
+export function alternatesFor(
+  href: string,
+  locale: Locale,
+): Metadata["alternates"] {
+  return {
+    canonical: localePath(href, locale),
+    languages: {
+      ...Object.fromEntries(
+        LOCALES.map((l) => [HTML_LANG[l], localePath(href, l)]),
+      ),
+      "x-default": localePath(href, DEFAULT_LOCALE),
+    },
+  };
+}
 
 export function localePath(href: string, locale: Locale): string {
   const path = href === "/" ? "" : href;
   return locale === DEFAULT_LOCALE ? path || "/" : `/${locale}${path}`;
-}
-
-export function alternatesFor(href: string, locale: Locale): Metadata["alternates"] {
-  return {
-    canonical: localePath(href, locale),
-    languages: {
-      ...Object.fromEntries(LOCALES.map((l) => [HTML_LANG[l], localePath(href, l)])),
-      "x-default": localePath(href, DEFAULT_LOCALE),
-    },
-  };
 }
 
 export function shareImages() {
@@ -34,7 +97,10 @@ export function shareImages() {
 export function entityShare(icon: string | undefined, name: string) {
   const picture = fullIcon(icon);
   return picture
-    ? { images: [{ url: picture, width: 256, height: 256, alt: name }], card: "summary" as const }
+    ? {
+        images: [{ url: picture, width: 256, height: 256, alt: name }],
+        card: "summary" as const,
+      }
     : { images: shareImages(), card: "summary_large_image" as const };
 }
 
@@ -43,17 +109,13 @@ export async function pageMetadata(
   page: { title: string; description: string },
 ): Promise<Metadata> {
   const locale = (await getLocale()) as Locale;
-  const title = `${page.title} - ${GAME_NAME}`;
+  const { title, shown } = fitTitle(page.title);
+  const description = clip(page.description);
   return {
     title,
-    description: page.description,
+    description,
     alternates: alternatesFor(href, locale),
-    openGraph: {
-      title,
-      description: page.description,
-      url: localePath(href, locale),
-      images: shareImages(),
-    },
+    openGraph: shareMeta(locale, { title: shown, description, href }),
     twitter: { card: "summary_large_image" },
   };
 }

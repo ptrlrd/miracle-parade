@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { PUBLIC_API_URL } from "@/lib/site";
 import { ENTITY_KINDS } from "@/types/game-data";
 import { pageMetadata } from "@/lib/seo";
+import { PageData } from "@/app/components/server/PageData";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("developers");
@@ -37,6 +38,12 @@ export default async function DevelopersPage() {
   const t = await getTranslations("developers");
   return (
     <div className="container-page pt-5 sm:pt-8">
+      <PageData
+        href="/developers"
+        titleKey="developers.title"
+        descriptionKey="developers.lead"
+        kind="WebPage"
+      />
       <div className="sheet p-4 sm:p-[1.625rem]">
         <header className="max-w-[68ch]">
           <h1>{t("title")}</h1>
