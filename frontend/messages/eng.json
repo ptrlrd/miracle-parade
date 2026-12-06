@@ -833,7 +833,7 @@
     "lead": "Miracle Parade keeps as little about you as it can. This is all of it.",
     "reading": {
       "title": "Reading the site",
-      "body": "No account is needed. There are no ads, no trackers and no analytics scripts."
+      "body": "No account is needed and there are no ads. We use Google Tag Manager to load visitor statistics from Google, so we can see which pages are read. Google's scripts may set cookies and receive your network address and basic details about your browser."
     },
     "browser": {
       "title": "Your lists",
@@ -853,7 +853,7 @@
     },
     "none": {
       "title": "Sharing",
-      "body": "We do not sell or share any of this with anyone."
+      "body": "We do not sell anything about you. Visitor statistics are processed by Google as described above; nothing else is shared with anyone."
     },
     "removal": {
       "title": "Removal",
