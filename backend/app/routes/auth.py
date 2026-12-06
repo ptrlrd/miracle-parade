@@ -2,6 +2,7 @@ from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import RedirectResponse, Response
+from pydantic import BaseModel, Field, field_validator
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
@@ -14,12 +15,44 @@ from app.deps import (
     write_limiter,
 )
 from app.discord import DiscordClient, DiscordError, get_discord_client
+from app.kinds import ENTITY_KINDS
 from app.security import new_token, same, sign_oauth_state, sign_session, unsign_oauth_state
 from app.services import auth as auth_service
 
 router = APIRouter(prefix="/api", tags=["auth"])
 
 STATE_COOKIE = "mp_oauth_state"
+MAX_FOUND = 10_000
+MAX_ID = 120
+
+
+class PlanetIn(BaseModel):
+    name: str = Field("", max_length=40)
+    galaxy: str = Field("", max_length=MAX_ID)
+    found: dict[str, str] = Field(default_factory=dict)
+
+    @field_validator("name", "galaxy")
+    @classmethod
+    def _trimmed(cls, value: str) -> str:
+        return value.strip()
+
+    @field_validator("found")
+    @classmethod
+    def _known_kinds(cls, value: dict[str, str]) -> dict[str, str]:
+        if len(value) > MAX_FOUND:
+            raise ValueError("Too many entries.")
+        for entry, kind in value.items():
+            if not entry or len(entry) > MAX_ID or kind not in ENTITY_KINDS:
+                raise ValueError("Unknown entry.")
+        return value
+
+
+def _planet(stored: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "name": stored.get("name", ""),
+        "galaxy": stored.get("galaxy", ""),
+        "found": stored.get("found", {}),
+    }
 
 
 def _safe_next(value: str | None) -> str:
@@ -117,3 +150,22 @@ def me(principal: Principal = Depends(require_principal)) -> dict[str, Any]:
         },
         "csrfToken": principal.session.csrf_token if principal.session else None,
     }
+
+
+@router.get("/auth/planet")
+def planet(principal: Principal = Depends(require_principal)) -> dict[str, Any]:
+    return _planet(principal.user.planet or {})
+
+
+@router.post("/auth/planet")
+def save_planet(
+    body: PlanetIn,
+    request: Request,
+    principal: Principal = Depends(require_principal),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    check_csrf(request, principal)
+    write_limiter.check(f"planet:{principal.user.id}", get_settings().write_rate_limit_per_minute)
+    principal.user.planet = body.model_dump()
+    db.commit()
+    return _planet(principal.user.planet)

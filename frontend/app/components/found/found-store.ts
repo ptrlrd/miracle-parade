@@ -2,7 +2,7 @@ import { useCallback, useMemo, useSyncExternalStore } from "react";
 import type { EntityKind } from "@/types/game-data";
 
 export const FOUND_STORAGE_KEY = "mp-found";
-const FOUND_EVENT = "mp-found-change";
+export const FOUND_EVENT = "mp-found-change";
 
 export type FoundMap = Readonly<Record<string, EntityKind>>;
 
@@ -49,6 +49,11 @@ function write(next: FoundMap): void {
     cachedRaw = undefined;
   }
   window.dispatchEvent(new Event(FOUND_EVENT));
+}
+
+export function replaceFound(next: FoundMap): void {
+  if (JSON.stringify(next) === JSON.stringify(readFound())) return;
+  write({ ...next });
 }
 
 export function setFound(id: string, kind: EntityKind, found: boolean): void {

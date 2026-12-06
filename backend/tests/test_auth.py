@@ -54,7 +54,7 @@ def test_role_is_refreshed_at_each_login(make_client, discord, db):
     assert len(db.scalars(select(User)).all()) == 1
 
 
-def test_only_id_username_avatar_and_role_are_stored(make_client, discord, db):
+def test_sign_in_stores_only_id_username_avatar_and_role(make_client, discord, db):
     discord.register("min", discord_id="d-min", username="min", roles=["role-editor"])
     sign_in(make_client(), "min")
     user = db.scalars(select(User)).one()
@@ -73,7 +73,9 @@ def test_only_id_username_avatar_and_role_are_stored(make_client, discord, db):
         "is_bot",
         "created_at",
         "last_login_at",
+        "planet",
     }
+    assert user.planet == {}
 
 
 def test_session_cookie_flags_and_server_side_storage(make_client, discord, db):
@@ -193,3 +195,29 @@ def test_write_routes_are_rate_limited(login, seeded, monkeypatch):
     ]
     assert codes == [201, 201, 201, 429, 429]
     assert editor.get("/api/editor/edits/mine").status_code == 200
+
+
+def test_planet_is_saved_to_the_account(login, anon):
+    assert anon.get("/api/auth/planet").status_code == 401
+    member = login("member")
+    assert member.get("/api/auth/planet").json() == {"name": "", "galaxy": "", "found": {}}
+    body = {
+        "name": "  Clover Hollow ",
+        "galaxy": "planetoid.hexia",
+        "found": {"neighbor.mochi": "neighbor", "critter.starlit-koi": "critter"},
+    }
+    saved = member.post("/api/auth/planet", json=body)
+    assert saved.status_code == 200 and saved.json()["name"] == "Clover Hollow"
+    assert member.get("/api/auth/planet").json() == {**body, "name": "Clover Hollow"}
+    assert login("editor").get("/api/auth/planet").json()["found"] == {}
+
+
+def test_planet_rejects_bad_input(login):
+    member = login("member")
+    for body in (
+        {"name": "x" * 41},
+        {"found": {"neighbor.mochi": "spaceship"}},
+        {"found": {"": "neighbor"}},
+        {"found": {"x" * 121: "neighbor"}},
+    ):
+        assert member.post("/api/auth/planet", json=body).status_code == 422, body

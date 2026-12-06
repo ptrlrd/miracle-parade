@@ -58,10 +58,26 @@ export function refreshAccount(): Promise<void> {
   return load();
 }
 
+export interface SignOutSteps {
+  before: () => Promise<void>;
+  after: () => void;
+}
+
+let signOutSteps: SignOutSteps | null = null;
+
+export function setSignOutSteps(steps: SignOutSteps | null): void {
+  signOutSteps = steps;
+}
+
 export async function signOut(): Promise<void> {
+  const steps = signOutSteps;
+  let left = false;
   try {
+    await steps?.before();
     await editorApi.signOut();
+    left = true;
   } finally {
+    if (left) steps?.after();
     await load();
   }
 }

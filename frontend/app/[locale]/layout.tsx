@@ -8,6 +8,7 @@ import AppShell from "@/app/components/shell/AppShell";
 import { HTML_LANG, isLocale, LOCALES } from "@/i18n/locales";
 import { messagesFor } from "@/i18n/messages";
 import { jsonLd } from "@/lib/seo";
+import { PlanetSync } from "@/app/components/account/PlanetSync";
 import { SITE_ICON, SITE_URL } from "@/lib/site";
 import { DEFAULT_THEME, THEME_COLOR, THEME_INIT_SCRIPT } from "@/lib/theme";
 
@@ -80,6 +81,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
       </head>
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider locale={locale} messages={messagesFor(locale)} timeZone="UTC">
+          <PlanetSync />
           <AppShell>{children}</AppShell>
         </NextIntlClientProvider>
       </body>

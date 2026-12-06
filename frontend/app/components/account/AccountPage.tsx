@@ -2,18 +2,22 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { useFoundMap, useFoundReady } from "@/app/components/found/found-store";
 import { Button, buttonClasses } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { signInHref } from "@/lib/editor-api";
 import { refreshAccount, signOut, useAccount } from "./account-store";
+import { MyPlanetPanel, type PlanetChoice, type PlanetNeighbor } from "./MyPlanetPanel";
 
-export function AccountPage() {
+export function AccountPage({
+  neighbors,
+  planets,
+}: {
+  neighbors: PlanetNeighbor[];
+  planets: PlanetChoice[];
+}) {
   const t = useTranslations("account");
   const e = useTranslations("editor");
   const account = useAccount({ eager: true });
-  const found = Object.keys(useFoundMap()).length;
-  const ready = useFoundReady();
   const [leaving, setLeaving] = useState(false);
   const me = account.status === "signedIn" ? account.me : null;
 
@@ -69,16 +73,13 @@ export function AccountPage() {
             <li>{t("whatEdit")}</li>
             <li>{t("whatLists")}</li>
           </ul>
-          <p className="rounded-ctl bg-note px-3.5 py-2.5 text-small font-bold">
-            {t("listsNow")}
-          </p>
-          <p className="text-small">{!ready ? "–" : found === 0 ? t("foundNone") : t("foundSome", { count: found })}</p>
           {me && (
             <Link href="/contribute" className="link">
               {t("toContribute")}
             </Link>
           )}
         </div>
+        <MyPlanetPanel neighbors={neighbors} planets={planets} signedIn={me !== null} />
       </div>
     </div>
   );

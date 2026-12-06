@@ -17,6 +17,12 @@ export interface Me {
   csrfToken: string | null;
 }
 
+export interface PlanetProfile {
+  name: string;
+  galaxy: string;
+  found: Record<string, string>;
+}
+
 export type EditorEntity = Entity & {
   localeLocks: Record<string, string[]>;
   pendingEdits: number;
@@ -129,6 +135,8 @@ function query(params: Record<string, string | number | undefined>): string {
 export const editorApi = {
   me: () => call<Me>("GET", "/api/me"),
   signOut: () => call<void>("POST", "/api/auth/logout"),
+  planet: () => call<PlanetProfile>("GET", "/api/auth/planet"),
+  savePlanet: (body: PlanetProfile) => call<PlanetProfile>("POST", "/api/auth/planet", body),
 
   namingQueue: (params: { kind?: EntityKind; limit?: number; offset?: number } = {}) =>
     call<{ total: number; items: EditorEntity[] }>(
