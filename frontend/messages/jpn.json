@@ -829,5 +829,16 @@
     "shownSome": "{total}行中{shown}行",
     "noMatch": "一致する行がありません。",
     "showMore": "もっと見る（残り{count}件）"
+  },
+  "install": {
+    "title": "Miracle Paradeをホーム画面に追加",
+    "lead": "アプリのように開けます。ダウンロードは不要です。",
+    "iosShare": "Safari下部の<b>共有</b> <icon></icon> をタップ",
+    "iosAdd": "<b>ホーム画面に追加</b>を選択",
+    "androidMenu": "ブラウザ上部の<b>メニュー</b> ⋮ をタップ",
+    "androidAdd": "<b>ホーム画面に追加</b>を選択",
+    "later": "あとで",
+    "done": "わかった",
+    "install": "追加する"
   }
 }

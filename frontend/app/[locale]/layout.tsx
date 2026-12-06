@@ -9,7 +9,8 @@ import { HTML_LANG, isLocale, LOCALES } from "@/i18n/locales";
 import { messagesFor } from "@/i18n/messages";
 import { jsonLd, shareImages } from "@/lib/seo";
 import { PlanetSync } from "@/app/components/account/PlanetSync";
-import { SITE_ICON, SITE_URL } from "@/lib/site";
+import { InstallPrompt } from "@/app/components/install/InstallPrompt";
+import { ASSETS_URL, SITE_ICON, SITE_URL } from "@/lib/site";
 import { DEFAULT_THEME, THEME_COLOR, THEME_INIT_SCRIPT } from "@/lib/theme";
 
 const text = Nunito({
@@ -44,7 +45,8 @@ export async function generateMetadata(): Promise<Metadata> {
     description: t("description"),
     openGraph: { type: "website", siteName: t("name"), images: shareImages() },
     twitter: { card: "summary_large_image" },
-    icons: { icon: SITE_ICON, apple: SITE_ICON },
+    icons: { icon: SITE_ICON, apple: `${ASSETS_URL}/app-icon-180.png` },
+    appleWebApp: { capable: true, title: t("name"), statusBarStyle: "black-translucent" },
   };
 }
 
@@ -90,6 +92,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider locale={locale} messages={messagesFor(locale)} timeZone="UTC">
           <PlanetSync />
+          <InstallPrompt />
           <AppShell>{children}</AppShell>
         </NextIntlClientProvider>
       </body>
