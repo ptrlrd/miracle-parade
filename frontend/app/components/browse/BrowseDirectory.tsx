@@ -52,6 +52,8 @@ export interface BrowseDirectoryProps extends BrowseData {
 }
 
 const URL_WRITE_DELAY = 250;
+const CHUNK = 60;
+const LOAD_AHEAD = "1200px 0px";
 
 export function BrowseDirectory(props: BrowseDirectoryProps) {
   return (
@@ -139,6 +141,28 @@ function BrowseView({
     [allItems, state, config, lang, foundMap, foundReady],
   );
   const shownIds = useMemo(() => items.map((item) => item.id), [items]);
+  const stateKey = serializeState(state, config);
+  const [loaded, setLoaded] = useState({ key: stateKey, count: CHUNK });
+  const count = loaded.key === stateKey ? loaded.count : CHUNK;
+  const visible = useMemo(() => items.slice(0, count), [items, count]);
+  const more = count < items.length;
+  const showMore = useCallback(
+    () => setLoaded({ key: stateKey, count: count + CHUNK }),
+    [stateKey, count],
+  );
+  const sentinel = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const node = sentinel.current;
+    if (!node || !more) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) showMore();
+      },
+      { rootMargin: LOAD_AHEAD },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [more, showMore]);
   const sort = config.sorts.find((s) => s.key === state.sort) ?? config.sorts[0];
   const filterCount = activeFilterCount(state);
   const filtered = hasFilters(state);
@@ -326,16 +350,23 @@ function BrowseView({
           <LinkPreviewContext value={linkHandlersFor}>
             {state.view === "list" ? (
               <BrowseTable
-                items={items}
+                items={visible}
                 config={config}
                 handlersFor={handlersFor}
                 sort={sort}
                 onSort={onSortField}
               />
             ) : config.layout === "line" ? (
-              <StarseaLine items={items} config={config} handlersFor={handlersFor} />
+              <StarseaLine items={visible} config={config} handlersFor={handlersFor} />
             ) : (
-              <BrowseGrid items={items} config={config} handlersFor={handlersFor} />
+              <BrowseGrid items={visible} config={config} handlersFor={handlersFor} />
+            )}
+            {more && (
+              <div ref={sentinel} className="flex justify-center pt-1">
+                <Button variant="secondary" onClick={showMore}>
+                  {bs("showMore", { count: items.length - count })}
+                </Button>
+              </div>
             )}
           </LinkPreviewContext>
         )}

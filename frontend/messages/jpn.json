@@ -361,7 +361,8 @@
     "growthDays": "{days, plural, other {#日}}",
     "growthRegrows": "{days, plural, other {#日}}、再収穫可",
     "notCraftable": "クラフト不可",
-    "hours": "{start}〜{end}"
+    "hours": "{start}〜{end}",
+    "showMore": "もっと見る（残り{count}件）"
   },
   "biome": {
     "meadow": "草原",

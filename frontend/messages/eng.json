@@ -452,7 +452,8 @@
       "material": "Uses material",
       "critters": "Creatures",
       "forage": "Forage"
-    }
+    },
+    "showMore": "Show more ({count} left)"
   },
   "detail": {
     "breadcrumb": "Breadcrumb",
