@@ -1,10 +1,53 @@
 import type { ReactNode } from "react";
+import {
+  Armchair,
+  Orbit,
+  ScrollText,
+  Shapes,
+  Sparkles,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
 import { cn } from "@/lib/cn";
 import { TONE_CLASS, type LeafTone } from "./section";
+
+const TONE_ICON: Record<LeafTone, LucideIcon> = {
+  neighbors: Users,
+  gallery: Shapes,
+  furniture: Armchair,
+  recipes: ScrollText,
+  starsea: Orbit,
+  action: Sparkles,
+};
+
+export function SectionMark({
+  tone,
+  icon,
+  className,
+}: {
+  tone: LeafTone;
+  icon?: LucideIcon;
+  className?: string;
+}) {
+  const Glyph = icon ?? TONE_ICON[tone];
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        "flex flex-none items-center justify-center rounded-[0.5rem] bg-section-bright text-ink",
+        TONE_CLASS[tone],
+        className,
+      )}
+    >
+      <Glyph className="size-[62%]" strokeWidth={2.4} />
+    </span>
+  );
+}
 
 export interface LeafHeadingProps {
   title: ReactNode;
   tone?: LeafTone;
+  icon?: LucideIcon;
   variant?: "panel" | "article";
   count?: number;
   action?: ReactNode;
@@ -16,6 +59,7 @@ export interface LeafHeadingProps {
 export function LeafHeading({
   title,
   tone = "gallery",
+  icon,
   variant = "panel",
   count,
   action,
@@ -32,7 +76,7 @@ export function LeafHeading({
         className,
       )}
     >
-      <span aria-hidden className={cn("leaf", TONE_CLASS[tone], !article && "size-[1.625rem]")} />
+      <SectionMark tone={tone} icon={icon} className={article ? "size-[1.75rem]" : "size-[1.625rem]"} />
       <Heading
         id={id}
         className={cn("min-w-0 text-ink", article ? "text-heading" : "text-headline")}

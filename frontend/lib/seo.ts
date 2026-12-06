@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getLocale } from "next-intl/server";
 import { DEFAULT_LOCALE, HTML_LANG, LOCALES, type Locale } from "@/i18n/locales";
-import { SITE_URL } from "@/lib/site";
+import { fullIcon, SHARE_IMAGE, SITE_URL } from "@/lib/site";
 
 export const GAME_NAME = "Petit Planet";
 
@@ -20,15 +20,22 @@ export function alternatesFor(href: string, locale: Locale): Metadata["alternate
   };
 }
 
-export function shareImages(locale: Locale) {
+export function shareImages() {
   return [
     {
-      url: localePath("/opengraph-image", locale),
+      url: SHARE_IMAGE,
       width: 1200,
       height: 630,
-      alt: "Miracle Parade: Petit Planet wiki and database",
+      alt: "Miracle Parade: wiki and community database",
     },
   ];
+}
+
+export function entityShare(icon: string | undefined, name: string) {
+  const picture = fullIcon(icon);
+  return picture
+    ? { images: [{ url: picture, width: 256, height: 256, alt: name }], card: "summary" as const }
+    : { images: shareImages(), card: "summary_large_image" as const };
 }
 
 export async function pageMetadata(
@@ -45,7 +52,7 @@ export async function pageMetadata(
       title,
       description: page.description,
       url: localePath(href, locale),
-      images: shareImages(locale),
+      images: shareImages(),
     },
     twitter: { card: "summary_large_image" },
   };

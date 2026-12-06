@@ -1,3 +1,15 @@
+import {
+  BookOpen,
+  Clock,
+  Gift,
+  Hammer,
+  MapPin,
+  NotebookPen,
+  Sprout,
+  Store,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
 import { Fragment, type ReactNode } from "react";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { FoundToggle } from "@/app/components/found";
@@ -88,6 +100,21 @@ interface Section {
   tone: LeafTone;
   body: ReactNode;
 }
+
+const SECTION_ICON: Record<string, LucideIcon> = {
+  gifts: Gift,
+  meet: MapPin,
+  where: MapPin,
+  when: Clock,
+  grow: Sprout,
+  get: Store,
+  materials: Hammer,
+  makes: Hammer,
+  learn: BookOpen,
+  reach: MapPin,
+  lives: Users,
+  notes: NotebookPen,
+};
 
 const isUnknown = (...fields: Field<unknown>[]) => fields.some((field) => field.value === null);
 
@@ -894,6 +921,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
                   id={`${section.id}-title`}
                   title={section.title}
                   tone={section.tone}
+                  icon={SECTION_ICON[section.id]}
                   variant="article"
                 />
                 {section.body}

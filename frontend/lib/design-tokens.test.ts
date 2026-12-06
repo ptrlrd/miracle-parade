@@ -12,16 +12,6 @@ const HEX = /#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b/g;
 
 const HEX_ALLOWED: Record<string, string[]> = {
   "lib/theme.ts": ["#3b2e27"],
-  "app/[locale]/opengraph-image.tsx": [
-    "#151a5e",
-    "#2f47ad",
-    "#fff8e6",
-    "#ffe9a8",
-    "#fdf6e3",
-    "#45301f",
-    "#1b2270",
-    "#ffc93c",
-  ],
 };
 
 const LEGACY =

@@ -11,7 +11,7 @@ export { Button, buttonClasses, chipClasses, iconButtonClasses, type ButtonStyle
 export { Select, TextInput, inputClasses } from "./Field";
 export { FieldValue, type FieldValueProps } from "./FieldValue";
 export { IconTile, tileTone, type IconTileProps } from "./IconTile";
-export { LeafHeading, type LeafHeadingProps } from "./LeafHeading";
+export { LeafHeading, SectionMark, type LeafHeadingProps } from "./LeafHeading";
 export { Markdown } from "./Markdown";
 export {
   AnyMark,

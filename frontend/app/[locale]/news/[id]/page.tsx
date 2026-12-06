@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title,
       description,
       url: localePath(href, locale),
-      images: shareImages(locale),
+      images: shareImages(),
       publishedTime: `${item.date}T00:00:00Z`,
       tags: item.tags,
     },

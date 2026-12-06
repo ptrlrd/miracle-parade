@@ -3,7 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/locales";
 import { entityHref } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
-import { alternatesFor, GAME_NAME, localePath, shareImages } from "@/lib/seo";
+import { alternatesFor, entityShare, GAME_NAME, localePath } from "@/lib/seo";
 import type { Entity } from "@/types/game-data";
 
 export async function entityMetadata(entity: Entity | null): Promise<Metadata> {
@@ -23,6 +23,7 @@ export async function entityMetadata(entity: Entity | null): Promise<Metadata> {
       .filter(Boolean)
       .join(" ");
   const href = entityHref(entity);
+  const share = entityShare(entity.icon, name);
   return {
     title: `${name} (${kind}) - ${GAME_NAME}`,
     description,
@@ -31,8 +32,8 @@ export async function entityMetadata(entity: Entity | null): Promise<Metadata> {
       title: `${name} (${kind}) - ${GAME_NAME} | ${t("site.name")}`,
       description,
       url: localePath(href, locale as Locale),
-      images: shareImages(locale as Locale),
+      images: share.images,
     },
-    twitter: { card: "summary_large_image" },
+    twitter: { card: share.card },
   };
 }

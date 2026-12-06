@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { Cake, Clock, Compass, HeartHandshake, History } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import DailyReset from "@/app/components/home/DailyReset";
 import { FoundNote } from "@/app/components/home/FoundNote";
@@ -164,7 +165,7 @@ export default async function HomePage() {
 
       <div className="sheet p-3.5 sm:p-[1.625rem]">
         <section aria-labelledby="home-browse">
-          <LeafHeading id="home-browse" title={t("home.browseTitle")} />
+          <LeafHeading id="home-browse" title={t("home.browseTitle")} icon={Compass} />
           <ul className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
             {ROUTE_SEGMENTS.map((segment) => {
               const first = [...bySegment[segment]].sort((a, b) => a.catalogNo - b.catalogNo)[0];
@@ -248,6 +249,7 @@ export default async function HomePage() {
                 id="home-updates"
                 title={t("home.updatesTitle")}
                 tone="starsea"
+                icon={History}
                 action={<ArrowLink href="/changelog">{t("home.allChanges")}</ArrowLink>}
               />
               {updates.length === 0 ? (
@@ -260,17 +262,17 @@ export default async function HomePage() {
 
           <div className="grid content-start gap-4 sm:gap-5">
             <section aria-labelledby="home-reset" className="panel">
-              <LeafHeading id="home-reset" title={t("home.resetTitle")} tone="starsea" />
+              <LeafHeading id="home-reset" title={t("home.resetTitle")} tone="starsea" icon={Clock} />
               <DailyReset />
             </section>
 
             <section aria-labelledby="home-birthday" className="panel">
-              <LeafHeading id="home-birthday" title={t("home.birthdayTitle")} tone="action" />
+              <LeafHeading id="home-birthday" title={t("home.birthdayTitle")} tone="action" icon={Cake} />
               <NextBirthday neighbors={birthdayNeighbors} />
             </section>
 
             <section aria-labelledby="home-help" className="panel">
-              <LeafHeading id="home-help" title={t("home.helpTitle")} />
+              <LeafHeading id="home-help" title={t("home.helpTitle")} icon={HeartHandshake} />
               <p className="text-small leading-normal">
                 {t("home.helpBody")}{" "}
                 {unknownPages > 0

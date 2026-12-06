@@ -386,7 +386,7 @@
     "directories": {
       "neighbors": {
         "noun": "neighbors",
-        "intro": "Everyone who can move in: personalities, birthdays and the gifts they love.",
+        "intro": "Everyone who can move in: birthdays and the gifts they love.",
         "searchPlaceholder": "Search neighbors"
       },
       "gallery": {

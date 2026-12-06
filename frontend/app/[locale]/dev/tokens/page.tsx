@@ -17,6 +17,7 @@ import {
   Tag,
   TextInput,
   UnknownSlip,
+  SectionMark,
 } from "@/app/components/ui";
 import { listEntities, listGallery } from "@/lib/api";
 import { ROUTE_SEGMENTS } from "@/lib/entity-links";
@@ -100,7 +101,7 @@ export default async function DesignSystemPage() {
                   {segment}
                 </span>
                 <span className="flex items-center gap-2">
-                  <span className="leaf" />
+                  <SectionMark tone={segment} className="size-[1.625rem]" />
                   <span className="font-extrabold text-section-text">label text</span>
                 </span>
               </div>

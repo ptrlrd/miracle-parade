@@ -502,16 +502,6 @@ body::after {
   }
 }
 
-@utility leaf {
-  display: block;
-  flex: none;
-  width: 1.375rem;
-  height: 1.375rem;
-  border-radius: 60% 10% 60% 10%;
-  background: var(--section-bright);
-  box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.12);
-}
-
 @utility tile-grid {
   display: grid;
   gap: 0.625rem;
