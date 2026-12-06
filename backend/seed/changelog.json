@@ -6,6 +6,13 @@
       {
         "date": "2026-12-06",
         "title": {
+          "eng": "Starsea Voyage now has a map of each zone: tap an islet to see a picture of it, its tier chances, creatures, specialties and best companions"
+        },
+        "href": "/tools/starsea-voyage"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
           "eng": "Starsea Voyage has a star chart: tap any islet in a zone to see its tier chances, creatures, specialties and best companions"
         },
         "href": "/tools/starsea-voyage"
