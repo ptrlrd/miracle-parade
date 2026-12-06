@@ -248,7 +248,12 @@
     "stubEmptyTools": "No tools are available yet.",
     "changeColumnDate": "Date",
     "changePatch": "Patch {patch}",
-    "searchHint": "Search"
+    "searchHint": "Search",
+    "phoneReset": "Daily reset in {time}",
+    "phoneGuest": "Not signed in",
+    "phoneUser": "Signed in as {name}",
+    "phoneContribute": "Contribute",
+    "phoneAccount": "Your account"
   },
   "notFound": {
     "metaTitle": "Page not found",

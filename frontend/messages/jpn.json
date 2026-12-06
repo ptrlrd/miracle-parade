@@ -151,7 +151,12 @@
     "searchHint": "検索",
     "planned": "予定している内容",
     "meanwhile": "それまでは",
-    "changeColumnDate": "日付"
+    "changeColumnDate": "日付",
+    "phoneReset": "デイリーリセットまで {time}",
+    "phoneGuest": "未ログイン",
+    "phoneUser": "{name}でログイン中",
+    "phoneContribute": "編集に参加",
+    "phoneAccount": "アカウント"
   },
   "kinds": {
     "neighbor": "ご近所さん",

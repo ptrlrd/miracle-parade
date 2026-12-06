@@ -1,38 +1,50 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
+import { useAccount } from "@/app/components/account/account-store";
 import ThemeToggle from "@/app/components/ThemeToggle";
 import { iconButtonClasses } from "@/app/components/ui/Button";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
+import { countdown, secondsUntilReset } from "@/lib/daily-reset";
 import { Icon } from "./icons";
 import LocaleSwitcher from "./LocaleSwitcher";
 import Modal from "./Modal";
-import { COMMUNITY_NAV, DATABASE_NAV, isActive, NAV_ITEMS } from "./nav";
+import { isActive, NAV_ITEMS, NAV_TILE } from "./nav";
 import { useShellStrings } from "./strings";
 
-const ITEMS = [
-  NAV_ITEMS[0],
-  ...DATABASE_NAV.filter((item) => item.key === "clothing"),
-  ...COMMUNITY_NAV,
-];
+const APPS = NAV_ITEMS.filter((item) => item.key !== "home");
+const DOCK =
+  "inline-flex size-11 items-center justify-center rounded-full text-ink transition-colors duration-150 hover:bg-raise";
+
+function subscribeSecond(onChange: () => void): () => void {
+  const timer = window.setInterval(onChange, 1000);
+  return () => window.clearInterval(timer);
+}
+
+const currentSecond = () => Math.floor(Date.now() / 1000);
+const serverNull = () => null;
+
+function ResetClock() {
+  const t = useTranslations("shell");
+  const second = useSyncExternalStore(subscribeSecond, currentSecond, serverNull);
+  if (second === null) return <span />;
+  return (
+    <span className="tabular-nums">
+      {t("phoneReset", { time: countdown(secondsUntilReset(second * 1000)) })}
+    </span>
+  );
+}
 
 function Menu({ pathname }: { pathname: string | null }) {
   const t = useTranslations("nav");
-  const theme = useTranslations("theme");
+  const shell = useTranslations("shell");
+  const site = useTranslations("site");
   const s = useShellStrings();
+  const account = useAccount();
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    if (!open) return;
-    const desktop = window.matchMedia("(min-width: 80rem)");
-    const onChange = () => {
-      if (desktop.matches) setOpen(false);
-    };
-    desktop.addEventListener("change", onChange);
-    return () => desktop.removeEventListener("change", onChange);
-  }, [open]);
+  const close = () => setOpen(false);
 
   return (
     <>
@@ -42,56 +54,65 @@ function Menu({ pathname }: { pathname: string | null }) {
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-label={s.menu}
-        className={cn(iconButtonClasses(), "xl:hidden")}
+        className={iconButtonClasses()}
       >
         <Icon name="menu" />
       </button>
       {open && (
-        <Modal onClose={() => setOpen(false)} label={s.menu} className="items-end justify-center">
-          <div className="sheet max-h-[85dvh] w-full max-w-xl overflow-y-auto rounded-b-none border-b-0 px-4 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-none">
-            <div className="flex items-center justify-between">
-              <h2 className="text-subhead">{s.menu}</h2>
-              <button
-                type="button"
-                onClick={() => setOpen(false)}
-                aria-label={s.close}
-                className={iconButtonClasses()}
-              >
-                <Icon name="close" />
-              </button>
+        <Modal onClose={close} label={s.menu} className="items-end justify-center p-3 sm:items-center">
+          <div className="on-sheet max-h-[92dvh] w-full max-w-[23rem] overflow-y-auto rounded-[2.75rem] border-[6px] border-bar bg-sheet px-5 pt-5 pb-4 text-ink shadow-[0_10px_0_var(--edge)]">
+            <div className="flex items-center justify-between gap-3 text-fine font-extrabold text-muted">
+              <ResetClock />
+              <LocaleSwitcher compact />
             </div>
-            <ul className="mt-2 flex flex-col gap-1.5">
-              {ITEMS.map((item) => {
+            <h2 className="mt-2 text-headline leading-tight">{site("name")}</h2>
+            <p className="text-fine font-bold text-muted">
+              {account.status === "signedIn"
+                ? shell("phoneUser", { name: account.me.user.username })
+                : shell("phoneGuest")}
+            </p>
+            <ul className="mt-4 grid grid-cols-4 gap-x-2 gap-y-3.5">
+              {APPS.map((item) => {
                 const active = isActive(pathname, item.href);
                 return (
-                  <li key={item.key}>
+                  <li key={item.key} className="min-w-0">
                     <Link
                       href={item.href}
-                      onClick={() => setOpen(false)}
+                      onClick={close}
                       aria-current={active ? "page" : undefined}
-                      className={cn(
-                        "flex min-h-12 items-center gap-3 rounded-ctl px-3.5 font-display text-lead font-extrabold",
-                        active ? "bg-action text-action-ink" : "bg-panel text-ink",
-                      )}
+                      className="group/app flex flex-col items-center gap-1.5 rounded-ctl text-center"
                     >
-                      <Icon name={item.key} />
-                      <span className="flex-1">{t(item.key)}</span>
-                      {active ? <Icon name="check" /> : <Icon name="chevron" className="size-4 text-muted" />}
+                      <span
+                        className={cn(
+                          "flex size-[3.75rem] items-center justify-center rounded-[1.25rem] text-ink shadow-[inset_0_-4px_0_rgb(0_0_0/0.12)] transition-transform duration-150 group-hover/app:-translate-y-0.5",
+                          NAV_TILE[item.key],
+                          active && "outline-[3px] outline-offset-2 outline-action-press",
+                        )}
+                      >
+                        <Icon name={item.key} className="size-7" />
+                      </span>
+                      <span className="line-clamp-2 max-w-full font-display text-fine leading-tight font-extrabold">
+                        {t(item.key)}
+                      </span>
                     </Link>
                   </li>
                 );
               })}
             </ul>
-            <div className="mt-3 flex min-h-12 items-center justify-between gap-3 px-1">
-              <span className="flex items-center gap-3">
-                <Icon name="globe" />
-                {t("language")}
-              </span>
-              <LocaleSwitcher />
-            </div>
-            <div className="flex min-h-12 items-center justify-between gap-3 px-1">
-              <span>{theme("label")}</span>
+            <div className="on-bar mt-5 flex items-center justify-between rounded-full bg-bar px-2.5 py-1.5">
+              <Link href="/" onClick={close} aria-label={t("home")} className={DOCK}>
+                <Icon name="home" />
+              </Link>
               <ThemeToggle />
+              <Link href="/contribute" onClick={close} aria-label={shell("phoneContribute")} className={DOCK}>
+                <Icon name="edit" />
+              </Link>
+              <Link href="/account" onClick={close} aria-label={shell("phoneAccount")} className={DOCK}>
+                <Icon name="neighbors" />
+              </Link>
+              <button type="button" onClick={close} aria-label={s.close} className={cn(DOCK, "cursor-pointer")}>
+                <Icon name="close" />
+              </button>
             </div>
           </div>
         </Modal>

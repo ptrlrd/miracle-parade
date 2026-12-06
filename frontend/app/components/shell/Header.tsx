@@ -1,6 +1,5 @@
 import AccountButton, { SignInButton } from "@/app/components/account/AccountButton";
 import SearchTrigger from "@/app/components/search/SearchTrigger";
-import ThemeToggle from "@/app/components/ThemeToggle";
 import { backendUrl } from "@/lib/backend";
 import Brand from "./Brand";
 import HeaderNav from "./HeaderNav";
@@ -17,9 +16,6 @@ export default function Header() {
           <span className="flex-1" />
           <SearchTrigger variant="icon" />
           <LocaleSwitcher compact className="hidden xl:inline-flex" />
-          <span className="hidden xl:inline-flex">
-            <ThemeToggle />
-          </span>
           {backendUrl() && <AccountButton />}
           {backendUrl() && <SignInButton />}
           <MoreMenu />
