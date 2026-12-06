@@ -11,6 +11,7 @@ import {
   dismissInstall,
   installDirectly,
   recordPageView,
+  snoozeInstall,
   useDirectInstall,
   useInstallPrompt,
 } from "./install-store";
@@ -61,10 +62,10 @@ export function InstallPrompt() {
       </div>
       {platform === "android" && direct ? null : (
         <ol className="mt-3 flex flex-col gap-2 text-small font-bold">
-          {platform === "ios" ? (
+          {platform !== "android" ? (
             <>
               <Step number={1}>
-                {t.rich("iosShare", {
+                {t.rich(platform === "ios" ? "iosShare" : "iosShareOther", {
                   b: bold,
                   icon: () => <Share aria-hidden className="mx-0.5 inline size-[1.125rem] align-[-3px]" strokeWidth={2.4} />,
                 })}
@@ -80,7 +81,7 @@ export function InstallPrompt() {
         </ol>
       )}
       <div className="mt-3.5 flex justify-end gap-2">
-        <Button variant="secondary" onClick={dismissInstall}>
+        <Button variant="secondary" onClick={snoozeInstall}>
           {t("later")}
         </Button>
         {platform === "android" && direct ? (

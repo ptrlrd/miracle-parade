@@ -991,6 +991,16 @@
       "neighbor-requests": "Requests",
       "creature-sizes": "Size",
       "islets": "Islets"
+    },
+    "groups": {
+      "neighbors": "Neighbors",
+      "creatures": "Creatures and collecting",
+      "farming": "Farming and cooking",
+      "home": "Home and style",
+      "starsea": "Starsea and seasons",
+      "shops": "Shops and items",
+      "activities": "Things to do",
+      "more": "More"
     }
   },
   "install": {
@@ -1002,7 +1012,9 @@
     "androidAdd": "Choose <b>Add to Home screen</b>",
     "later": "Not now",
     "done": "Got it",
-    "install": "Add it"
+    "install": "Add it",
+    "iosShareOther": "Tap <b>Share</b> <icon></icon> in your browser's address bar or menu",
+    "link": "Add to home screen"
   },
   "daily": {
     "pageTitle": "Daily Tracker",

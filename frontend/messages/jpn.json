@@ -868,6 +868,16 @@
       "neighbor-requests": "リクエスト",
       "creature-sizes": "サイズ",
       "islets": "小島"
+    },
+    "groups": {
+      "neighbors": "ご近所さん",
+      "creatures": "生き物と図鑑",
+      "farming": "農業と料理",
+      "home": "家とおしゃれ",
+      "starsea": "星の海と季節",
+      "shops": "ショップとアイテム",
+      "activities": "やること",
+      "more": "その他"
     }
   },
   "install": {
@@ -879,7 +889,9 @@
     "androidAdd": "<b>ホーム画面に追加</b>を選択",
     "later": "あとで",
     "done": "わかった",
-    "install": "追加する"
+    "install": "追加する",
+    "iosShareOther": "ブラウザのアドレスバーかメニューの<b>共有</b> <icon></icon> をタップ",
+    "link": "ホーム画面に追加"
   },
   "daily": {
     "pageTitle": "デイリートラッカー",

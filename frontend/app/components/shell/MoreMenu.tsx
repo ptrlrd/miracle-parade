@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useAccount } from "@/app/components/account/account-store";
 import ThemeToggle from "@/app/components/ThemeToggle";
 import { iconButtonClasses } from "@/app/components/ui/Button";
+import { InstallLink } from "@/app/components/install/InstallLink";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { useResetHour } from "@/app/components/server/server-store";
@@ -79,6 +80,7 @@ function Menu({ pathname }: { pathname: string | null }) {
                 </Link>
               )}
             </p>
+            <InstallLink onOpen={close} className="link mt-1 block text-fine font-extrabold" />
             <ul className="mt-4 grid grid-cols-4 gap-x-2 gap-y-3.5">
               {APPS.map((item) => {
                 const active = isActive(pathname, item.href);

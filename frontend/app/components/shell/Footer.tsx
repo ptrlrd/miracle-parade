@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { InstallLink } from "@/app/components/install/InstallLink";
 import { Status } from "@/app/components/ui/Badge";
 import { Link } from "@/i18n/navigation";
 import { backendUrl } from "@/lib/backend";
@@ -28,6 +29,9 @@ export default function Footer() {
               </Link>
             </li>
           ))}
+          <li className="empty:hidden">
+            <InstallLink className="link inline-flex min-h-9 items-center" />
+          </li>
         </ul>
       </nav>
     </footer>

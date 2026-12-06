@@ -6,6 +6,13 @@
       {
         "date": "2026-12-06",
         "title": {
+          "eng": "An \"Add to home screen\" link in the phone menu and footer, and the Data page is grouped into sections"
+        },
+        "href": "/data"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
           "eng": "Neighbor, creature and item pages show their extra facts as proper sections: a daily routine strip, letter and story timelines, build steps and Homi Decor requests, with no tables"
         },
         "href": "/neighbors"
