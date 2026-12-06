@@ -96,6 +96,29 @@ def test_only_an_import_lifts_dormant_and_it_leaves_a_revision(db, seeded, login
     assert anon.get("/api/critter/void-ray").status_code == 200
 
 
+def test_import_releases_a_held_entry_unless_an_editor_held_it(db, login, anon):
+    rows = [
+        {"key": "neighbor.new", "kind": "neighbor", "visibility": "held", "name": {"eng": "New"}},
+        {"key": "neighbor.old", "kind": "neighbor", "visibility": "public", "name": {"eng": "Old"}},
+    ]
+    import_data(db, {"format": 1, "entities": rows})
+    db.commit()
+    held = login("editor").post(
+        "/api/editor/entities/neighbor.old/visibility", json={"visibility": "held"}
+    )
+    assert held.status_code == 200
+    public = [{**row, "visibility": "public"} for row in rows]
+    report = import_data(db, {"format": 1, "entities": public})
+    db.commit()
+    assert report.visibility_changes == ["neighbor.new: held -> public"]
+    assert anon.get("/api/neighbor/new").status_code == 200
+    assert anon.get("/api/neighbor/old").status_code == 404
+    again = import_data(db, {"format": 1, "entities": rows})
+    db.commit()
+    assert again.visibility_changes == []
+    assert anon.get("/api/neighbor/new").status_code == 200
+
+
 def test_import_can_mark_an_entity_dormant(db, seeded, anon):
     data = sample()
     next(e for e in data["entities"] if e.get("key") == "crop.moon-melon")["visibility"] = "dormant"

@@ -205,6 +205,22 @@ def _create(session: Session, row: dict[str, Any]) -> None:
     session.flush()
 
 
+def _held_by_an_editor(session: Session, entity: Entity) -> bool:
+    return (
+        session.scalar(
+            select(func.count())
+            .select_from(Revision)
+            .where(
+                Revision.entity_id == entity.id,
+                Revision.author_id.is_not(None),
+                Revision.status == "approved",
+                Revision.patch.has_key("visibility"),
+            )
+        )
+        > 0
+    )
+
+
 def _refresh(session: Session, entity: Entity, row: dict[str, Any], report: ImportReport) -> bool:
     if entity.kind != row["kind"]:
         raise ImportError_(f"{row['key']}: kind changed from {entity.kind} to {row['kind']}")
@@ -218,7 +234,8 @@ def _refresh(session: Session, entity: Entity, row: dict[str, Any], report: Impo
         changed = True
 
     was, wanted = entity.visibility, row["visibility"]
-    if was != wanted and "dormant" in (was, wanted):
+    released = (was, wanted) == ("held", "public") and not _held_by_an_editor(session, entity)
+    if was != wanted and ("dormant" in (was, wanted) or released):
         if wanted == "public" and not (entity.name or {}).get("eng"):
             wanted = "unnamed"
         revision = Revision(
