@@ -990,7 +990,9 @@
       "neighbor-stories": "Story",
       "neighbor-requests": "Requests",
       "creature-sizes": "Size",
-      "islets": "Islets"
+      "islets": "Islets",
+      "furniture-sets": "Rest of the set",
+      "outfit-sets": "Rest of the set"
     },
     "groups": {
       "neighbors": "Neighbors",

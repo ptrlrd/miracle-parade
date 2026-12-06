@@ -200,14 +200,11 @@ export function Infobox({
     <aside
       aria-label={name}
       className={cn(
-        "infobox self-start overflow-hidden rounded-[1.5rem] border-4 border-section bg-paper",
+        "infobox self-start",
         SECTION_CLASS[KIND_SEGMENT[entity.kind]],
         className,
       )}
     >
-      <p className="bg-section px-3 py-2 text-center font-display text-headline leading-tight font-extrabold text-snow">
-        {name}
-      </p>
       <div className="infobox-pic grid place-items-center p-3 sm:p-5">
         <SpecimenArt source={artSource(entity)} label={name} className="size-28 lg:size-[9.375rem]" />
       </div>

@@ -680,34 +680,38 @@ body::after {
   .infobox dl {
     display: grid;
     grid-template-columns: minmax(5.5rem, 34%) minmax(0, 1fr);
+    column-gap: 0.875rem;
     margin: 0;
     font-size: var(--text-small);
   }
   .infobox :is(dt, dd) {
     margin: 0;
-    padding: 0.5rem 0.875rem;
-    border-top: 2px solid var(--panel);
+    padding: 0.4rem 0;
+    border-top: 2px dashed var(--line);
     min-width: 0;
   }
+  .infobox dl > :is(dt, dd):nth-child(-n + 2) {
+    border-top: 0;
+  }
   .infobox dt {
-    background: color-mix(in srgb, var(--section-bright) 12%, var(--paper));
-    color: var(--section-text);
+    color: var(--c-muted);
     font-weight: 800;
   }
   .infobox-sub {
-    background: color-mix(in srgb, var(--section-bright) 26%, var(--paper));
+    margin-top: 0.875rem;
+    padding-bottom: 0.125rem;
+    border-bottom: 3px dotted var(--line);
     color: var(--section-text);
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: var(--text-small);
-    text-align: center;
-    padding: 0.25rem;
+    font-size: var(--text-base, 1rem);
   }
   .infobox-pic {
-    background: linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--section-bright) 34%, var(--paper)),
-      color-mix(in srgb, var(--section-bright) 12%, var(--paper))
+    border-radius: var(--radius-panel);
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--section-bright) 30%, var(--paper)),
+      transparent
     );
   }
 }

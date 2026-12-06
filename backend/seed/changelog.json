@@ -6,6 +6,13 @@
       {
         "date": "2026-12-06",
         "title": {
+          "eng": "Entry pages have a cleaner fact sheet with no boxes or tables, furniture and clothing pages list the rest of their set, and the About, Privacy and Developers pages are in Japanese"
+        },
+        "href": "/furniture"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
           "eng": "Memos (quests): 700 quest titles by neighbor story and planet story, and furniture pages now show the set a piece belongs to"
         },
         "href": "/data/quests"

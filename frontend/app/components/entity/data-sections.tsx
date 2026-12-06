@@ -489,6 +489,29 @@ function RequestedFurniture({
   );
 }
 
+function SetPieces({ mention, ctx }: { mention: DataMention; ctx: DataPartContext }) {
+  const { locale, entity } = ctx;
+  return (
+    <>
+      {mention.rows.map((row, at) => {
+        const others = items(row, "pieces").filter((item) => item.ref !== entity.id);
+        return (
+          <div key={at}>
+            <Label>{text(row, "set", locale)}</Label>
+            <ul className="flex flex-wrap gap-x-4 gap-y-1.5">
+              {others.map((item, n) => (
+                <li key={n}>
+                  <Items list={[item]} ctx={ctx} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      })}
+    </>
+  );
+}
+
 function RuledList({
   mention,
   ctx,
@@ -560,6 +583,8 @@ const LAYOUTS: Record<
   "neighbor-stories/chapters": Stories,
   "friendship/co-build": CoBuild,
   "creature-sizes": SizeRange,
+  "furniture-sets": SetPieces,
+  "outfit-sets": SetPieces,
   "neighbor-homes/requests": DesignRequests,
   "neighbor-homes/furniture": RequestedFurniture,
 };

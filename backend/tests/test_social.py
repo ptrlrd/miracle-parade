@@ -13,11 +13,11 @@ TIMELINE = json.loads(
 )
 STATUSES = TIMELINE["results"]
 OWN_IDS = [
-    "2129531296527323530",
-    "2129516196219203697",
-    "2129410500848943608",
-    "2129048112614248747",
-    "2128670626109890916",
+    "9000000000000000005",
+    "9000000000000000004",
+    "9000000000000000003",
+    "9000000000000000002",
+    "9000000000000000001",
 ]
 
 
@@ -58,22 +58,22 @@ def test_replies_quotes_and_other_accounts_are_left_out():
 def test_a_post_becomes_a_title_an_excerpt_and_a_link():
     posts, _ = merge_posts([], STATUSES)
     first, second = posts[0], posts[1]
-    assert first["url"] == "https://x.com/PetitPlanetGame/status/2129531296527323530"
+    assert first["url"] == "https://x.com/PetitPlanetGame/status/9000000000000000005"
     assert first["publishedAt"] == "2026-12-06T11:00:00Z"
-    assert first["title"] == "Petit Planet Seasonal Creation Event | Creator Incentive Program"
-    assert first["excerpt"].startswith("Publish original Petit Planet videos or image posts")
+    assert first["title"] == "Sample Harvest Fair | Community Showcase"
+    assert first["excerpt"].startswith("Share a picture of your sample garden")
     assert first["excerpt"].endswith("…") and len(first["excerpt"]) <= 220
     assert "\n" not in first["excerpt"] and "#" not in first["excerpt"]
     assert first["hasMedia"] is True
     assert set(first) == {"id", "url", "publishedAt", "title", "excerpt", "hasMedia"}
 
-    assert second["title"] == "PLANET CATALOG | Crafting My Cozy Winter Haven"
+    assert second["title"] == "SAMPLE ALBUM | A Quiet Garden in the Rain"
     assert second["excerpt"] == (
-        "Build your very own snowman, or have a thrilling snowball fight with friends. "
-        "Enjoy the swirling snow on this planet!"
+        "Plant a row of sample flowers, or watch the puddles fill with a friend. "
+        "Enjoy the sample drizzle on this planet!"
     )
 
-    launch = next(p for p in posts if p["id"] == "2129048112614248747")
+    launch = next(p for p in posts if p["id"] == "9000000000000000002")
     assert not launch["excerpt"].rstrip("…").endswith("#PetitPlanetLaunch")
     assert len(launch["title"]) <= 120 and len(launch["excerpt"]) <= 220
 
@@ -94,10 +94,10 @@ def test_the_list_rolls_and_merging_twice_changes_nothing():
     again, report = merge_posts(posts, STATUSES)
     assert again == posts and report == {"added": 0, "updated": 0, "total": 5}
 
-    edited = {**STATUSES[1], "text": "PLANET CATALOG | A New Haven"}
+    edited = {**STATUSES[1], "text": "SAMPLE ALBUM | A New Garden"}
     changed, report = merge_posts(posts, [edited])
     assert report == {"added": 0, "updated": 1, "total": 5}
-    assert changed[1]["title"] == "PLANET CATALOG | A New Haven"
+    assert changed[1]["title"] == "SAMPLE ALBUM | A New Garden"
 
     many = [status(1000 + n, f"Post {n}", when=1700000000 + n) for n in range(70)]
     rolled, report = merge_posts(posts, many)

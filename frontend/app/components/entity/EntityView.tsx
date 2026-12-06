@@ -171,78 +171,63 @@ function WhereTable({
   biomeLabel: (planetoid: Planetoid) => string;
 }) {
   return (
-    <div className="overflow-x-auto rounded-ctl">
-      <table className="wiki-table">
-        <thead>
-          <tr>
-            {head.map((label) => (
-              <th key={label} scope="col">
-                {label}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {planetoids.map((planetoid) => (
-            <tr key={planetoid.id}>
-              <th scope="row" className="font-semibold sm:whitespace-nowrap">
-                <EntityLink entity={planetoid} icon />
-              </th>
-              <td>{biomeLabel(planetoid)}</td>
-              <td className="min-w-28">
+    <ul className="max-w-[35rem]">
+      {planetoids.map((planetoid) => (
+        <li
+          key={planetoid.id}
+          className="border-b-2 border-dashed border-line py-2 first:pt-0 last:border-b-0"
+        >
+          <div className="font-display font-extrabold">
+            <EntityLink entity={planetoid} icon />
+          </div>
+          <dl className="mt-0.5 flex flex-wrap gap-x-4 gap-y-0.5 text-small">
+            <div className="flex gap-1.5">
+              <dt className="font-extrabold text-muted">{head[1]}</dt>
+              <dd>{biomeLabel(planetoid)}</dd>
+            </div>
+            <div className="flex gap-1.5">
+              <dt className="font-extrabold text-muted">{head[2]}</dt>
+              <dd>
                 <LocalizedField field={planetoid.unlock} />
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+              </dd>
+            </div>
+          </dl>
+        </li>
+      ))}
+    </ul>
   );
 }
 
-function MaterialsTable({ materials, head }: { materials: Materials; head: [string, string] }) {
+function MaterialsTable({ materials }: { materials: Materials; head: [string, string] }) {
   return (
-    <div className="max-w-[35rem] overflow-x-auto rounded-ctl">
-      <table className="wiki-table">
-        <thead>
-          <tr>
-            <th scope="col">{head[0]}</th>
-            <th scope="col" className="text-right!">
-              {head[1]}
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {materials.items.map((item) => (
-            <tr key={item.id}>
-              <th scope="row" className="font-semibold">
-                <EntityLink entity={item} icon />
-              </th>
-              <td className="text-right font-extrabold">×{materials.qty[item.id]}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <ul className="max-w-[35rem]">
+      {materials.items.map((item) => (
+        <li
+          key={item.id}
+          className="flex items-center justify-between gap-3 border-b-2 border-dashed border-line py-1.5 first:pt-0 last:border-b-0"
+        >
+          <span className="min-w-0 font-semibold">
+            <EntityLink entity={item} icon />
+          </span>
+          <span className="font-extrabold tabular-nums">×{materials.qty[item.id]}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
 
 function FactTable({ rows }: { rows: { label: string; value: ReactNode }[] }) {
   return (
-    <div className="mt-3 max-w-[35rem] overflow-x-auto rounded-ctl">
-      <table className="wiki-table">
-        <tbody>
-          {rows.map((row) => (
-            <tr key={row.label}>
-              <th scope="row" className="w-2/5 bg-panel! font-display font-extrabold">
-                {row.label}
-              </th>
-              <td>{row.value}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <dl className="mt-3 grid max-w-[35rem] grid-cols-[minmax(5.5rem,34%)_minmax(0,1fr)] gap-x-3.5 text-small">
+      {rows.map((row, at) => (
+        <Fragment key={row.label}>
+          <dt className={`py-1.5 font-extrabold text-muted ${at > 0 ? "border-t-2 border-dashed border-line" : ""}`}>
+            {row.label}
+          </dt>
+          <dd className={`py-1.5 ${at > 0 ? "border-t-2 border-dashed border-line" : ""}`}>{row.value}</dd>
+        </Fragment>
+      ))}
+    </dl>
   );
 }
 
@@ -255,6 +240,8 @@ const ENTRY_TITLES = [
   "neighbor-requests",
   "creature-sizes",
   "islets",
+  "furniture-sets",
+  "outfit-sets",
 ] as const;
 
 function isEntryTitle(key: string): key is (typeof ENTRY_TITLES)[number] {
