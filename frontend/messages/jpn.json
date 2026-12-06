@@ -264,7 +264,10 @@
     "helpTitle": "Wiki に協力する",
     "helpBody": "編集機能はまだ公開されていません。Discord でサインインして不足している情報を追加できるよう準備中です。",
     "helpUnknown": "{count}ページに未記録の値があります。",
-    "helpComplete": "すべてのページの値が記録されています。"
+    "helpComplete": "すべてのページの値が記録されています。",
+    "codesTitle": "交換コード",
+    "codesLead": "コードをタップすると公式サイトで交換できます。",
+    "codesMore": "交換の手順とコードの報告"
   },
   "browse": {
     "searchLabel": "名前で絞り込む",

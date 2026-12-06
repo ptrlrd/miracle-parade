@@ -368,7 +368,10 @@
     "helpTitle": "Help the wiki",
     "helpBody": "Editing is not open yet. Signing in with Discord to fill in missing facts is coming.",
     "helpUnknown": "{count, plural, one {# page still has unknown values.} other {# pages still have unknown values.}}",
-    "helpComplete": "Every page has all its values recorded."
+    "helpComplete": "Every page has all its values recorded.",
+    "codesTitle": "Redeem codes",
+    "codesLead": "Tap a code to redeem it on the official site.",
+    "codesMore": "How redeeming works, and report a code"
   },
   "browse": {
     "searchLabel": "Filter by name",

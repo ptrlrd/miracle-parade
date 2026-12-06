@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Cake, Clock, Compass, HeartHandshake, History } from "lucide-react";
+import { Cake, Clock, Compass, Gift, HeartHandshake, History } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import DailyReset from "@/app/components/home/DailyReset";
 import { FoundNote } from "@/app/components/home/FoundNote";
@@ -12,10 +12,11 @@ import { ChangeList, Icon } from "@/app/components/shell";
 import { COMMUNITY_NAV, NAV_TILE } from "@/app/components/shell/nav";
 import { IconTile, LeafHeading } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
-import { listEntities, listGallery, listUpdates, resolveRefs } from "@/lib/api";
+import { getGuide, listEntities, listGallery, listUpdates, resolveRefs } from "@/lib/api";
 import { entityHref, ROUTE_SEGMENTS, type RouteSegment } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
 import { artSource } from "@/lib/placeholder-art";
+import { REDEEM_GUIDE_SLUG, redeemCodes, redeemUrl } from "@/lib/redeem-codes";
 import { alternatesFor } from "@/lib/seo";
 import type { Locale } from "@/i18n/locales";
 import type { Entity, EntityRef } from "@/types/game-data";
@@ -61,6 +62,8 @@ export default async function HomePage() {
       listEntities("planetoid"),
       listUpdates({ limit: RECENT_UPDATES }),
     ]);
+  const codeGuide = await getGuide(REDEEM_GUIDE_SLUG);
+  const codes = redeemCodes(codeGuide?.notes?.eng ?? "");
 
   const placeNames = async (refs: EntityRef<"planetoid">[]) =>
     (await resolveRefs(refs)).map((planetoid) => localize(planetoid.name, locale));
@@ -267,6 +270,38 @@ export default async function HomePage() {
               <LeafHeading id="home-reset" title={t("home.resetTitle")} tone="starsea" icon={Clock} />
               <DailyReset />
             </section>
+
+            {codes.length > 0 && (
+              <section aria-labelledby="home-codes" className="panel">
+                <LeafHeading
+                  id="home-codes"
+                  title={t("home.codesTitle")}
+                  tone="action"
+                  icon={Gift}
+                  count={codes.length}
+                />
+                <p className="text-fine text-muted">{t("home.codesLead")}</p>
+                <ul className="mt-2.5 flex flex-wrap gap-1.5">
+                  {codes.map((code) => (
+                    <li key={code}>
+                      <a
+                        href={redeemUrl(code, locale as Locale)}
+                        target="_blank"
+                        rel="noopener nofollow"
+                        className="inline-flex min-h-9 items-center rounded-full border-2 border-line bg-chip px-3 font-mono text-fine font-bold tracking-wide text-ink transition-colors duration-150 hover:border-line-strong"
+                      >
+                        {code}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-2.5 text-fine">
+                  <Link href={`/guides/${REDEEM_GUIDE_SLUG}`} className="link">
+                    {t("home.codesMore")}
+                  </Link>
+                </p>
+              </section>
+            )}
 
             <section aria-labelledby="home-birthday" className="panel">
               <LeafHeading id="home-birthday" title={t("home.birthdayTitle")} tone="action" icon={Cake} />
