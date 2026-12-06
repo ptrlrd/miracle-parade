@@ -556,7 +556,7 @@ const LAYOUTS: Record<
   (props: { mention: DataMention; ctx: DataPartContext }) => ReactNode
 > = {
   "neighbor-routines": Routine,
-  "letters/from-neighbors": Letters,
+  letters: Letters,
   "neighbor-stories/chapters": Stories,
   "friendship/co-build": CoBuild,
   "creature-sizes": SizeRange,
