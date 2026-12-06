@@ -17,7 +17,7 @@ export default function Header() {
           <SearchTrigger variant="icon" />
           <LocaleSwitcher compact className="hidden xl:inline-flex" />
           {backendUrl() && <AccountButton className="max-sm:hidden xl:max-2xl:hidden" />}
-          {backendUrl() && <SignInButton />}
+          {backendUrl() && <SignInButton className="max-sm:hidden" />}
           <MoreMenu />
         </div>
       </div>

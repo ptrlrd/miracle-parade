@@ -69,9 +69,13 @@ function Menu({ pathname }: { pathname: string | null }) {
             </div>
             <h2 className="mt-2 text-headline leading-tight">{site("name")}</h2>
             <p className="text-fine font-bold text-muted">
-              {account.status === "signedIn"
-                ? shell("phoneUser", { name: account.me.user.username })
-                : shell("phoneGuest")}
+              {account.status === "signedIn" ? (
+                shell("phoneUser", { name: account.me.user.username })
+              ) : (
+                <Link href="/account" onClick={close} className="link">
+                  {shell("phoneSignIn")}
+                </Link>
+              )}
             </p>
             <ul className="mt-4 grid grid-cols-4 gap-x-2 gap-y-3.5">
               {APPS.map((item) => {

@@ -250,10 +250,10 @@
     "changePatch": "Patch {patch}",
     "searchHint": "Search",
     "phoneReset": "Daily reset in {time}",
-    "phoneGuest": "Not signed in",
     "phoneUser": "Signed in as {name}",
     "phoneContribute": "Contribute",
-    "phoneAccount": "Your account"
+    "phoneAccount": "Your account",
+    "phoneSignIn": "Not signed in. Sign in"
   },
   "notFound": {
     "metaTitle": "Page not found",
