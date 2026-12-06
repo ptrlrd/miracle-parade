@@ -1,9 +1,10 @@
 export const SITE_URL = "https://miracleparade.com";
 export const PUBLIC_API_URL = "https://api.miracleparade.com";
-export const SITE_ICON = "/game/icons/site-icon.png";
-export const SHARE_IMAGE = "/game/icons/share.jpg";
+export const ASSETS_URL = "https://cdn.miracleparade.com/icons";
+export const SITE_ICON = `${ASSETS_URL}/site-icon.png`;
+export const SHARE_IMAGE = `${ASSETS_URL}/share.jpg`;
 
-const ICON_FILE = /^(.*\/game\/icons)\/([^/]+)\.(?:webp|png)$/;
+const ICON_FILE = /^(.*\/icons)\/([^/]+)\.(?:webp|png)$/;
 
 export function fullIcon(icon: string | undefined): string | null {
   const match = icon ? ICON_FILE.exec(icon) : null;

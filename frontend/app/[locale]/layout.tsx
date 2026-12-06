@@ -80,7 +80,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
                 "@type": "Organization",
                 name: "Miracle Parade",
                 url: SITE_URL,
-                logo: `${SITE_URL}${SITE_ICON}`,
+                logo: SITE_ICON,
                 sameAs: ["https://github.com/ptrlrd/miracle-parade"],
               },
             }),

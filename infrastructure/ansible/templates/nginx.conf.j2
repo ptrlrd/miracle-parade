@@ -100,10 +100,7 @@ http {
         }
 
         location = /favicon.ico {
-            alias /var/www/game/icons/site-icon.png;
-            default_type image/png;
-            expires 7d;
-            access_log off;
+            return 302 https://cdn.miracleparade.com/icons/site-icon.png;
         }
 
         location /game/icons/ {
