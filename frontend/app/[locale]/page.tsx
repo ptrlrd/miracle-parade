@@ -363,20 +363,6 @@ export default async function HomePage() {
                   <OngoingBanners banners={banners} />
                 </section>
               )}
-
-              <section aria-labelledby="home-help" className="panel">
-                <LeafHeading
-                  id="home-help"
-                  title={t("home.helpTitle")}
-                  icon={HeartHandshake}
-                />
-                <p className="text-small leading-normal">
-                  {t("home.helpBody")}{" "}
-                  {unknownPages > 0
-                    ? t("home.helpUnknown", { count: unknownPages })
-                    : t("home.helpComplete")}
-                </p>
-              </section>
             </div>
 
             <div className="grid content-start gap-4 sm:gap-5">
@@ -414,6 +400,20 @@ export default async function HomePage() {
                   </p>
                 </section>
               )}
+
+              <section aria-labelledby="home-help" className="panel">
+                <LeafHeading
+                  id="home-help"
+                  title={t("home.helpTitle")}
+                  icon={HeartHandshake}
+                />
+                <p className="text-small leading-normal">
+                  {t("home.helpBody")}{" "}
+                  {unknownPages > 0
+                    ? t("home.helpUnknown", { count: unknownPages })
+                    : t("home.helpComplete")}
+                </p>
+              </section>
             </div>
           </div>
 
