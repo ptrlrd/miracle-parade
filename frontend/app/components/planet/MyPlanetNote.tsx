@@ -16,7 +16,7 @@ export function MyPlanetNote({ planets }: { planets: { id: string; name: string;
   if (!ready || planets.length === 0) return null;
   if (planet && active.includes(planet.id)) return null;
   return (
-    <p className="on-sheet mb-3 rounded-ctl border-l-8 border-action bg-note px-3.5 py-2.5 text-small font-bold text-ink">
+    <p className="on-sheet mb-3 rounded-ctl bg-note px-3.5 py-2.5 text-small font-bold text-ink">
       {planet ? (
         <a href={`${here}?planet=${encodeURIComponent(planet.id)}`} className="link">
           {t("showMine", { name: planet.name })}

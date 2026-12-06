@@ -369,7 +369,7 @@ export function Note({ children, className }: { children: ReactNode; className?:
   return (
     <p
       className={cn(
-        "my-3.5 max-w-[42rem] rounded-ctl border-l-8 border-action bg-note px-3.5 py-2.5 text-small",
+        "my-3.5 max-w-[42rem] rounded-ctl bg-note px-3.5 py-2.5 text-small",
         className,
       )}
     >

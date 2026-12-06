@@ -69,7 +69,7 @@ export function AccountPage() {
             <li>{t("whatEdit")}</li>
             <li>{t("whatLists")}</li>
           </ul>
-          <p className="rounded-ctl border-l-8 border-action bg-note px-3.5 py-2.5 text-small font-bold">
+          <p className="rounded-ctl bg-note px-3.5 py-2.5 text-small font-bold">
             {t("listsNow")}
           </p>
           <p className="text-small">{!ready ? "–" : found === 0 ? t("foundNone") : t("foundSome", { count: found })}</p>

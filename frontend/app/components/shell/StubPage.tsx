@@ -30,7 +30,7 @@ export default function StubPage({ title, lead, empty, children, planned }: Stub
           <h1>{title}</h1>
           <p className="mt-3 text-lead">{lead}</p>
           {empty && (
-            <p className="mt-4 rounded-ctl border-l-8 border-action bg-note px-3.5 py-2.5 text-small font-bold">
+            <p className="mt-4 rounded-ctl bg-note px-3.5 py-2.5 text-small font-bold">
               {empty}
             </p>
           )}

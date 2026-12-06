@@ -58,7 +58,7 @@ export default async function GuidesPage() {
         </header>
 
         {groups.length === 0 ? (
-          <p className="mt-6 rounded-ctl border-l-8 border-action bg-note px-3.5 py-2.5 text-small font-bold">
+          <p className="mt-6 rounded-ctl bg-note px-3.5 py-2.5 text-small font-bold">
             {t("guides.empty")}
           </p>
         ) : (
