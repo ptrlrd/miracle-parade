@@ -7,9 +7,8 @@ import "@/app/globals.css";
 import AppShell from "@/app/components/shell/AppShell";
 import { HTML_LANG, isLocale, LOCALES } from "@/i18n/locales";
 import { messagesFor } from "@/i18n/messages";
-import { jsonLd } from "@/lib/seo";
+import { jsonLd, shareImages } from "@/lib/seo";
 import { PlanetSync } from "@/app/components/account/PlanetSync";
-import { shareImages } from "@/lib/seo";
 import { SITE_ICON, SITE_URL } from "@/lib/site";
 import { DEFAULT_THEME, THEME_COLOR, THEME_INIT_SCRIPT } from "@/lib/theme";
 
