@@ -205,7 +205,7 @@ export default async function HomePage() {
                   <span className="min-w-0">
                     <span className={tileName}>{t(`nav.${item.key}`)}</span>
                     <span className={tileNote}>
-                      {t(`home.tileBlurb.${item.key as "guides" | "tools" | "changelog"}`)}
+                      {t(`home.tileBlurb.${item.key as "data" | "guides" | "tools" | "changelog"}`)}
                     </span>
                   </span>
                 </Link>

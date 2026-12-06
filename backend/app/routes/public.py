@@ -2,7 +2,7 @@ from typing import Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.responses import RedirectResponse
-from sqlalchemy import text
+from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
 from app import metrics
@@ -146,6 +146,29 @@ def news(
     db: Session = Depends(get_session),
 ) -> list[dict[str, Any]]:
     return news_service.list_news(db, limit, since)
+
+
+def _is_table(data: Any) -> bool:
+    return isinstance(data, dict) and isinstance(data.get("sections"), list)
+
+
+@router.get(
+    "/datasets",
+    description="Every data table: its key, title and row count. Fetch one at `/datasets/{key}`.",
+)
+def datasets(db: Session = Depends(get_session)) -> list[dict[str, Any]]:
+    rows = db.scalars(select(Dataset).order_by(Dataset.key)).all()
+    return [
+        {
+            "key": row.key,
+            "title": row.data.get("title", {}),
+            "intro": row.data.get("intro", {}),
+            "rows": sum(len(section.get("rows", [])) for section in row.data["sections"]),
+            "updatedAt": row.updated_at.isoformat(),
+        }
+        for row in rows
+        if _is_table(row.data)
+    ]
 
 
 @router.get(

@@ -83,6 +83,7 @@
     "furniture": "Furniture",
     "recipes": "Recipes",
     "starsea": "Starsea",
+    "data": "Data",
     "guides": "Guides",
     "tools": "Tools",
     "changelog": "Changelog",
@@ -325,7 +326,8 @@
       "news": "Official announcements",
       "guides": "Getting started, tips",
       "tools": "Planner, trackers",
-      "changelog": "What each patch changed"
+      "changelog": "What each patch changed",
+      "data": "Shops, achievements, friendship"
     },
     "neighborsAll": "All {count} neighbors",
     "updatesTitle": "Recent changes",
@@ -858,5 +860,19 @@
       "events": "Events and seasons",
       "other": "Other guides"
     }
+  },
+  "data": {
+    "lead": "Tables taken straight from the released game's data: shop stock and prices, achievements, friendship numbers and more. Every table is also in the public API.",
+    "empty": "No data tables have been added yet.",
+    "rows": "{count, plural, one {# row} other {# rows}}",
+    "description": "{name} in {game}: a table of {count} rows from the released game's data.",
+    "source": "{count, plural, one {# row} other {# rows}}, from the released game's data.",
+    "json": "Get this table as JSON",
+    "sections": "Sections",
+    "filter": "Filter this table",
+    "shownAll": "{total} rows",
+    "shownSome": "{shown} of {total} rows",
+    "noMatch": "Nothing in this table matches.",
+    "showMore": "Show more ({count} left)"
   }
 }

@@ -12,6 +12,8 @@ const PAGES = [
   "/starsea",
   "/calendar",
   "/news",
+  "/data",
+  "/guides",
   "/changelog",
   "/developers",
   "/privacy",
@@ -24,6 +26,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const [segment, slugs] of Object.entries(index?.slugs ?? {})) {
       for (const slug of slugs) paths.push(`/${segment}/${encodeURIComponent(slug)}`);
     }
+    const tables = await backendGet<{ key: string }[]>("/api/datasets");
+    for (const table of tables ?? []) paths.push(`/data/${table.key}`);
   }
   return paths.map((path) => ({
     url: `${SITE_URL}${path}`,

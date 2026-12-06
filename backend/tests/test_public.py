@@ -4,6 +4,7 @@ from sqlalchemy import select
 
 from app.kinds import ENTITY_KINDS
 from app.models import Entity
+from app.services.importer import import_data
 from tests.data import HIDDEN_MARKERS, UNNAMED_KEY
 
 HIDDEN = [
@@ -281,3 +282,17 @@ def test_rate_limits_endpoint_reports_what_is_in_force(anon):
         (3, "minute"),
     ]
     assert body["limits"][3]["per"] == "minute" and body["limits"][3]["counted_by"] == "account"
+
+
+def test_data_tables_are_listed_and_served(db, anon):
+    table = {
+        "title": {"eng": "Achievements"},
+        "intro": {"eng": "Every achievement."},
+        "sections": [{"id": "all", "title": {"eng": "All"}, "columns": [], "rows": [{}, {}]}],
+    }
+    import_data(db, {"format": 1, "entities": [], "datasets": {"achievements": table, "raw": [1]}})
+    db.commit()
+    listed = anon.get("/api/datasets").json()
+    assert [(row["key"], row["rows"]) for row in listed] == [("achievements", 2)]
+    assert listed[0]["title"] == {"eng": "Achievements"}
+    assert anon.get("/api/datasets/achievements").json() == table

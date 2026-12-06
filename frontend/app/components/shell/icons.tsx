@@ -78,6 +78,12 @@ const PATHS: Record<IconName, ReactNode> = {
       <circle cx="16" cy="17" r="2" />
     </>
   ),
+  data: (
+    <>
+      <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
+      <path d="M3.5 10h17M3.5 14.75h17M9.5 10v9.5" />
+    </>
+  ),
   changelog: (
     <>
       <circle cx="12" cy="12" r="8.5" />

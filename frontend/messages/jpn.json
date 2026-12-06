@@ -80,6 +80,7 @@
     "neighbors": "ご近所さん",
     "furniture": "家具",
     "recipes": "レシピ",
+    "data": "データ",
     "guides": "ガイド",
     "tools": "ツール",
     "search": "検索",
@@ -234,7 +235,8 @@
       "news": "公式のお知らせ",
       "guides": "はじめかた、コツ",
       "tools": "プランナー、トラッカー",
-      "changelog": "パッチごとの変更点"
+      "changelog": "パッチごとの変更点",
+      "data": "ショップ、実績、なかよし度"
     },
     "neighborsAll": "ご近所さん全{count}人",
     "updatesTitle": "最近の更新",
@@ -789,5 +791,19 @@
       "events": "イベント・季節",
       "other": "その他のガイド"
     }
+  },
+  "data": {
+    "lead": "リリース版のゲームデータから作った表です。ショップの品ぞろえと価格、実績、なかよし度の数値など。すべて公開APIでも取得できます。",
+    "empty": "データ表はまだありません。",
+    "rows": "{count}行",
+    "description": "{game}の{name}：リリース版データによる{count}行の表。",
+    "source": "{count}行（リリース版のゲームデータより）",
+    "json": "この表をJSONで取得",
+    "sections": "セクション",
+    "filter": "この表を絞り込む",
+    "shownAll": "{total}行",
+    "shownSome": "{total}行中{shown}行",
+    "noMatch": "一致する行がありません。",
+    "showMore": "もっと見る（残り{count}件）"
   }
 }

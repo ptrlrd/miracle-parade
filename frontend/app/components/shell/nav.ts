@@ -33,6 +33,7 @@ export const NAV_TILE: Record<NavItemKey, string> = {
   starsea: "bg-tile-green",
   calendar: "bg-tile-pink",
   news: "bg-tile-coral",
+  data: "bg-tile-green",
   guides: "bg-tile-blue",
   tools: "bg-tile-yellow",
   changelog: "bg-tile-green",

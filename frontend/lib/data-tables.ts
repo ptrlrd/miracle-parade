@@ -1,0 +1,49 @@
+import { backendGet } from "@/lib/backend";
+import type { Localized } from "@/types/game-data";
+
+export type ColumnType = "text" | "number" | "items";
+
+export interface DataColumn {
+  key: string;
+  label: Localized;
+  type: ColumnType;
+}
+
+export interface DataItem {
+  name: Localized;
+  qty?: number;
+  ref?: string;
+}
+
+export type DataCell = Localized | number | DataItem[] | string | null | undefined;
+
+export interface DataSection {
+  id: string;
+  title: Localized;
+  columns: DataColumn[];
+  rows: Record<string, DataCell>[];
+}
+
+export interface DataTable {
+  title: Localized;
+  intro?: Localized;
+  sections: DataSection[];
+}
+
+export interface DataTableSummary {
+  key: string;
+  title: Localized;
+  intro: Localized;
+  rows: number;
+  updatedAt: string;
+}
+
+export async function listDataTables(): Promise<DataTableSummary[]> {
+  return (await backendGet<DataTableSummary[]>("/api/datasets")) ?? [];
+}
+
+export async function getDataTable(key: string): Promise<DataTable | null> {
+  if (!/^[a-z0-9][a-z0-9-]{0,60}$/.test(key)) return null;
+  const table = await backendGet<DataTable>(`/api/datasets/${key}`);
+  return table && Array.isArray(table.sections) ? table : null;
+}

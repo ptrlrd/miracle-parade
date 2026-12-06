@@ -82,6 +82,7 @@ export const NAV_SECTIONS = [
   { key: "starsea", href: "/starsea" },
   { key: "calendar", href: "/calendar" },
   { key: "news", href: "/news" },
+  { key: "data", href: "/data" },
   { key: "guides", href: "/guides" },
   { key: "tools", href: "/tools" },
   { key: "changelog", href: "/changelog" },
