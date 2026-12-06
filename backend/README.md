@@ -2,8 +2,8 @@
 
 The wiki API: FastAPI, SQLAlchemy 2, Alembic, Postgres 17.
 
-The game client has ids, stats and icons but no names or descriptions, so
-editors enter those from what they see in game. Naming is also the release
+Game data arrives through the importer; editors add what the data does not
+carry and correct what is wrong. Naming an unnamed entry is also its release
 check: an entry is public only once its in-game name is confirmed.
 
 ## Run

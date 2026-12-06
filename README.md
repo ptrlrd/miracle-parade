@@ -1,0 +1,299 @@
+# Miracle Parade
+
+A community wiki, database and public API for **Petit Planet**: neighbors, creatures, crops, furniture, recipes, planets, guides and news. English and Japanese.
+
+**Live site**: [miracleparade.com](https://miracleparade.com)
+
+**API**: [api.miracleparade.com/v1](https://api.miracleparade.com/v1) · [interactive docs](https://api.miracleparade.com/docs)
+
+Miracle Parade is an unofficial fan project. It is not affiliated with, endorsed by or sponsored by HoYoverse or miHoYo.
+
+## What It Is
+
+- **A database** of the game's entries with their facts: prices, quality, where and when creatures appear, recipe materials, neighbor birthdays and gifts.
+- **A wiki** on top of it. Signed-in editors correct facts, add notes and sections to any entry, add entries a game update introduced, and write guides. Every change goes through review and is kept in history.
+- **A public, read-only API** for tools, bots and trackers. No key, no sign-in.
+- **A news mirror**: one entry per official announcement, with a link to the official post and, for many, a short summary of ours.
+
+The site serves names and facts. It does not host the game's art or its written descriptions.
+
+## Project Structure
+
+```
+miracle-parade/
+├── backend/                        FastAPI backend
+│   ├── app/
+│   │   ├── main.py                 App entry, CORS, public-API middleware, /metrics
+│   │   ├── config.py               Settings (MP_* environment variables)
+│   │   ├── kinds.py                What each kind of entry looks like: fields and validation
+│   │   ├── models.py               SQLAlchemy models
+│   │   ├── serialize.py            Database rows to API shapes, and what counts as public
+│   │   ├── metrics.py              Prometheus counters
+│   │   ├── cli.py                  Admin commands: import-data, sync-news, create-bot
+│   │   ├── routes/
+│   │   │   ├── public.py           The read API (mounted at /api and /v1)
+│   │   │   ├── editor.py           Editing, review, history
+│   │   │   └── auth.py             Discord sign-in
+│   │   └── services/
+│   │       ├── public.py           Lists, lookups, search, changelog
+│   │       ├── editing.py          The editorial rules
+│   │       ├── importer.py         Idempotent data import
+│   │       ├── news.py             Official news mirror
+│   │       └── auth.py             Sessions, roles, bot keys
+│   ├── alembic/                    Database migrations
+│   ├── seed/                       Sample data and the news seed
+│   └── tests/
+├── frontend/                       Next.js site
+│   ├── app/[locale]/               Pages (see Website Pages)
+│   ├── app/components/             UI, entity pages, contribute screens
+│   ├── lib/                        Data access, SEO, Markdown helpers
+│   ├── messages/                   eng.json, jpn.json
+│   └── fixtures/                   Sample data for running without a backend
+├── infrastructure/ansible/         Playbooks, nginx template, deploy script
+├── alloy/                          Log and metric shipping config
+├── docker-compose.yml              Local development
+├── docker-compose.prod.yml         Production
+└── docker-compose.monitoring.yml   Monitoring agent
+```
+
+## Public Services
+
+| Host | Purpose |
+|---|---|
+| [`miracleparade.com`](https://miracleparade.com) | The website. Sign-in and editing also live here, same origin. |
+| [`api.miracleparade.com`](https://api.miracleparade.com/v1) | The public read-only API (`/v1`) and its docs (`/docs`). |
+
+## Website Pages
+
+| Page | Route | Description |
+|---|---|---|
+| Home | `/` | Search, counts, today's planner, recent changes, next birthday |
+| Neighbors | `/neighbors`, `/neighbors/[slug]` | Birthdays, roles, loved gifts |
+| Omni Gallery | `/gallery`, `/gallery/[slug]` | Fish, insects, shore life, crops and materials, filterable by planet |
+| Furniture | `/furniture`, `/furniture/[slug]` | Categories, size, shop and sell prices, how it is made |
+| Recipes | `/recipes`, `/recipes/[slug]` | Crafting recipes with materials, and dishes with ingredients |
+| Starsea | `/starsea`, `/starsea/[slug]` | The planets, and "this is my planet" |
+| Calendar | `/calendar` | Birthdays by month, season dates, seasonal creatures, crop market |
+| News | `/news`, `/news/[id]` | Every official announcement, one page each |
+| Guides | `/guides`, `/guides/[slug]` | Community-written guides, by category |
+| Changelog | `/changelog` | What changed on the wiki |
+| Developers | `/developers` | API quick start and terms |
+| Privacy | `/privacy` | What the site keeps |
+| Account | `/account` | Discord sign-in |
+| Contribute | `/contribute/...` | Add an entry, write a guide, my edits, review queue, edit form, history |
+
+Japanese pages live under `/jpn`. English is the bare path.
+
+## API Endpoints
+
+Base: `https://api.miracleparade.com/v1`. The always-current list is the OpenAPI spec at `/openapi.json` and the Swagger UI at `/docs`.
+
+| Endpoint | Description | Parameters |
+|---|---|---|
+| `GET /v1` | Index: kinds, locales, where the docs are | |
+| `GET /v1/{kind}` | All public entries of a kind | `q`, `locale`, `category`, `sort`, `limit`, `offset` |
+| `GET /v1/{kind}/{slug}` | One entry. An old slug redirects to the current one | |
+| `GET /v1/{kind}/{id}/backlinks` | Entries that mention this one | |
+| `GET /v1/entities?ids=` | Up to 200 entries by permanent id | `ids` |
+| `GET /v1/search` | Search by name across every kind | `q`, `lang`, `limit` |
+| `GET /v1/updates` | The wiki's changelog, newest first | `limit` |
+| `GET /v1/news` | Official announcements, one entry per official post | `since`, `limit` |
+| `GET /v1/datasets/calendar` | Season dates and crop market windows | |
+| `GET /v1/export` | Every public entry of every kind in one response | |
+| `GET /v1/health` | Liveness | |
+
+Kinds: `neighbor`, `critter`, `crop`, `forage`, `furniture`, `recipe`, `planetoid`, `guide`.
+
+### How it behaves
+
+- **Open**: any origin may call it from a browser. Requests carry no cookies.
+- **Rate limit**: 120 requests a minute per address. Over that, `429` with `Retry-After`. For the whole data set, call `/v1/export` once.
+- **Caching**: answers carry `Cache-Control: public, max-age=60`.
+- **Ids and slugs**: an entry's `id` never changes; its `slug` follows its English name and can move. Store the `id`.
+- **Released content only**: an entry is served once it is public on the wiki.
+
+### Response shape
+
+Text is an object keyed by locale. A fact that editors can correct carries where its value comes from:
+
+```json
+{
+  "id": "critter.41001",
+  "slug": "calico-koi",
+  "kind": "critter",
+  "name": { "eng": "Calico Koi", "jpn": "ニシキゴイ" },
+  "category": "fish",
+  "sellPrice": { "game": 35, "value": 35 },
+  "rarity": { "game": 2, "value": 2 }
+}
+```
+
+`value` is what the wiki shows. When editors have corrected a fact, an `override` key appears beside `game` and `value` follows it. A fact nobody has recorded yet is `{ "value": null }`.
+
+### Localization
+
+| Code | Language |
+|---|---|
+| `eng` | English |
+| `jpn` | 日本語 |
+
+Identifiers, kinds and category values are always English.
+
+### News for bots
+
+`GET /v1/news?since=<publishedAt of the last post you saw>` returns only newer posts, newest first. Each has a stable `id`, the official post's `officialId`, `publishedAt`, `category`, titles per locale, `sourceUrl`, and a `summary` when one has been written.
+
+## Editing
+
+- **Sign-in** is through Discord. Roles in the community server map to reader, editor, senior editor and admin.
+- **An editor's change waits for review**; a senior editor's or admin's is published at once. Every applied change is a revision with its before and after, and can be reverted.
+- **What can be edited**: names, descriptions and notes per language; corrections to facts; release state (senior editors).
+- **Notes are Markdown.** A `## Heading` in an entry's notes becomes a section of its page.
+- **New pages**: guides, and game entries a data update has not brought in yet. A hand-added entry is marked "Community-added" until a data import confirms it, which then takes it over without losing the wiki's text.
+- **Bots** sign in with an API key (`python -m app.cli create-bot`). A bot's edits always wait for review.
+
+## Running Locally
+
+### Prerequisites
+
+- Docker (for Postgres and the backend)
+- Node.js 24+
+
+### Backend
+
+```bash
+docker compose up -d --build
+docker compose exec api alembic upgrade head
+curl http://localhost:8820/api/health
+```
+
+The API runs at **http://localhost:8820** (docs at `/docs`), Postgres at `localhost:5440`.
+
+Load the sample data and the news seed:
+
+```bash
+docker compose exec api python -m app.cli import-data seed/fixtures.json
+docker compose exec api python -m app.cli import-data seed/news.json
+docker compose exec api python -m app.cli sync-news
+```
+
+### Frontend
+
+```bash
+cd frontend
+npm install
+MP_API_URL=http://localhost:8820 npm run dev
+```
+
+The site runs at **http://localhost:3000**. Without `MP_API_URL` it runs on its own built-in sample data, with no backend at all.
+
+### Tests and lint
+
+CI runs the same checks:
+
+```bash
+docker compose exec api pytest
+docker compose exec api ruff check .
+docker compose exec api ruff format --check .
+
+cd frontend
+npm run lint
+npm run typecheck
+npm test
+```
+
+### Environment variables
+
+The public API and the tests need no configuration. Everything is read from `MP_*` variables; `backend/.env.example` lists them with notes.
+
+| Variable | Purpose |
+|---|---|
+| `MP_ENVIRONMENT` | `production` turns on startup safety checks |
+| `MP_DATABASE_URL`, `MP_TEST_DATABASE_URL` | Postgres. The test database's name must end in `_test` |
+| `MP_SECRET_KEY` | Signs session cookies. 32+ random characters in production |
+| `MP_DISCORD_CLIENT_ID`, `MP_DISCORD_CLIENT_SECRET`, `MP_DISCORD_REDIRECT_URI` | Discord sign-in |
+| `MP_DISCORD_GUILD_ID`, `MP_DISCORD_ROLE_ADMIN`, `MP_DISCORD_ROLE_SENIOR_EDITOR`, `MP_DISCORD_ROLE_EDITOR` | Which server roles grant which site roles |
+| `MP_FRONTEND_URL`, `MP_CORS_ORIGINS` | Where sign-in returns to, and who may call with cookies |
+| `MP_COOKIE_SECURE`, `MP_SESSION_TTL_HOURS` | Session cookie settings |
+| `MP_LOCALES` | Locales text may be written in |
+| `MP_CURRENT_PATCH` | Patch label stamped on changelog lines |
+| `MP_WRITE_RATE_LIMIT_PER_MINUTE`, `MP_READ_RATE_LIMIT_PER_MINUTE` | Rate limits for editing and for `/v1` |
+| `MP_PUBLIC_CACHE_SECONDS` | Cache lifetime on `/v1` answers |
+| `MP_SENTRY_DSN` | Error reporting. Empty is off |
+
+The site reads one variable, `MP_API_URL`: the backend's address.
+
+## Data Updates
+
+Game data arrives through the importer:
+
+```bash
+python -m app.cli import-data <file.json>
+```
+
+- The import is idempotent. Run it as often as you like.
+- For an entry that already exists, the game's facts are refreshed and everything editors wrote is kept: names, descriptions, notes, corrections and the page address.
+- If the file has a problem, nothing is written.
+- The data file itself is not part of this repository.
+
+The file format is described by the validation in `backend/app/services/importer.py`.
+
+News is mirrored separately by `python -m app.cli sync-news`, which production runs every half hour.
+
+## Deploying
+
+### CI/CD (GitHub Actions)
+
+`.github/workflows/ci.yml` runs on every push to `main` and every pull request: a secret scan, two guard jobs (no game assets in the repo, no assistant traces), ruff lint and format checks, pytest against a throwaway Postgres, and the site's ESLint, type-check and Vitest. On `main` it then builds and pushes the backend and frontend images to Docker Hub as `:<git sha>` and `:latest`.
+
+The site is built with no backend reachable: pages keep a static frame and read their data when requested.
+
+CI does **not** deploy. Releases are manual.
+
+### Production
+
+One 2 GB machine runs everything from `docker-compose.prod.yml`: Postgres, the backend, the site, the news sync and a daily database dump. nginx runs as a standalone container on a shared Docker network and listens on port 80 behind Cloudflare, which provides HTTPS.
+
+Everything is driven from `infrastructure/ansible`; see [its README](infrastructure/ansible/README.md) for the first deploy, day-to-day playbooks, rollback and the 1Password items it expects.
+
+```bash
+cd infrastructure/ansible
+./bin/op-ansible playbooks/deploy.yml
+./bin/op-ansible playbooks/verify.yml
+```
+
+### Monitoring
+
+- **Metrics**: the backend serves Prometheus metrics at `/metrics`, reachable only by the monitoring server.
+- **Logs and host metrics**: a Grafana Alloy agent (`docker-compose.monitoring.yml`, `alloy/`) ships container logs, the journal, nginx logs, container metrics and host metrics.
+- **Errors**: optional Sentry-compatible reporting on the backend, off unless `MP_SENTRY_DSN` is set.
+
+## SEO
+
+- Every page has a canonical URL and English/Japanese alternates.
+- Titles lead with the game's name; every entry has a description of its own.
+- Structured data: site, breadcrumbs, articles for guides, news articles for news.
+- `/sitemap.xml` lists every public entry, guide and news item in both languages; `/robots.txt` points to it.
+- A share image is drawn by the site itself.
+
+## Roadmap
+
+- Lists saved to accounts, so found marks and the chosen planet follow you between devices
+- Paged list pages
+- Guides and Tools content
+- Liked and disliked gifts, habitat names, plants and crops per planet
+- A Discord bot reading the API
+
+## Tech Stack
+
+- **Backend**: Python 3.13, FastAPI, SQLAlchemy 2, Alembic, Pydantic, Postgres 17
+- **Frontend**: Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4, next-intl
+- **Accounts**: Discord OAuth, server-side sessions, API keys for bots
+- **Observability**: Prometheus metrics, Grafana Alloy, optional Sentry
+- **Infrastructure**: Docker Compose on one machine, nginx behind Cloudflare, GitHub Actions CI, Ansible playbooks with 1Password, manual releases
+
+## License
+
+- **Source code**: no license has been added yet. Until one is, all rights are reserved.
+- **Hosted API**: free to use within the rate limit above. Credit miracleparade.com where people can see it, and do not present the data as official.
+- **Game data** (names and facts about the game): © HoYoverse. Served here as a community reference. Petit Planet and all related names are trademarks of their respective owners.
