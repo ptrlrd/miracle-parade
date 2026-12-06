@@ -6,6 +6,27 @@
       {
         "date": "2026-12-06",
         "title": {
+          "eng": "Five new guides: Vignettes, Home Rating, Beat Boogie, Farming and Cooking"
+        },
+        "href": "/guides"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Japanese: all 13 guides, every neighbor, creature, crop and material description, and every data table intro"
+        },
+        "href": "/jpn"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Items from events and banners that have not started are hidden until they open, and Rainbow Shiner's water is corrected to lowland lake"
+        },
+        "href": "/gallery"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
           "eng": "Entry pages have a cleaner fact sheet with no boxes or tables, furniture and clothing pages list the rest of their set, and the About, Privacy and Developers pages are in Japanese"
         },
         "href": "/furniture"
