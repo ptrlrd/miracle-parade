@@ -1,0 +1,87 @@
+import type { Metadata } from "next";
+import { getLocale, getTranslations } from "next-intl/server";
+import { Hourglass } from "lucide-react";
+import type { TodayNeighbor } from "@/app/components/home/today";
+import { EventClock } from "@/app/components/tools/EventClock";
+import { SectionMark } from "@/app/components/ui";
+import type { Locale } from "@/i18n/locales";
+import { Link } from "@/i18n/navigation";
+import { getCalendar, getGuide, listEntities } from "@/lib/api";
+import { BANNER_GUIDE_SLUG, parseBanners } from "@/lib/banners";
+import type { ClockWindow } from "@/lib/event-clock";
+import { localize } from "@/lib/localize";
+import { artSource } from "@/lib/placeholder-art";
+import { pageMetadata } from "@/lib/seo";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("events");
+  return pageMetadata("/tools/events", { title: t("pageTitle"), description: t("lead") });
+}
+
+export default async function EventClockPage() {
+  const [locale, t, bannerGuide, calendar, neighbors] = await Promise.all([
+    getLocale() as Promise<Locale>,
+    getTranslations(),
+    getGuide(BANNER_GUIDE_SLUG),
+    getCalendar(),
+    listEntities("neighbor"),
+  ]);
+
+  const windows: ClockWindow[] = [
+    ...(calendar?.seasons ?? []).map((row) => ({
+      key: row.start,
+      kind: "season" as const,
+      title: t(`season.${row.season}`),
+      start: row.start,
+      end: row.end,
+    })),
+    ...(calendar?.market ?? []).map((row) => ({
+      key: row.start,
+      kind: "market" as const,
+      title: t("events.marketTitle"),
+      detail: [
+        ...new Set(row.groups.flatMap((group) => group.crops.map((crop) => localize(crop, locale)))),
+      ].join(", "),
+      start: row.start,
+      end: row.end,
+    })),
+  ];
+
+  const birthdayNeighbors: TodayNeighbor[] = neighbors.flatMap((neighbor) =>
+    neighbor.birthday.value
+      ? [
+          {
+            art: artSource(neighbor),
+            slug: neighbor.slug,
+            name: localize(neighbor.name, locale),
+            birthday: neighbor.birthday.value,
+            loves: [],
+          },
+        ]
+      : [],
+  );
+
+  return (
+    <div className="container-page pt-5 sm:pt-8">
+      <div className="sheet section-starsea flex flex-col gap-6 p-3.5 sm:p-[1.625rem]">
+        <header>
+          <p className="text-fine">
+            <Link href="/tools" className="link">
+              {t("nav.tools")}
+            </Link>
+          </p>
+          <div className="mt-1 flex items-center gap-2.5">
+            <SectionMark tone="action" icon={Hourglass} className="size-8 sm:size-9" />
+            <h1>{t("events.title")}</h1>
+          </div>
+          <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("events.lead")}</p>
+        </header>
+        <EventClock
+          banners={parseBanners(bannerGuide?.notes?.eng ?? "")}
+          windows={windows}
+          neighbors={birthdayNeighbors}
+        />
+      </div>
+    </div>
+  );
+}

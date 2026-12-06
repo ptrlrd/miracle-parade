@@ -10,8 +10,10 @@ import { HTML_LANG, isLocale, LOCALES } from "@/i18n/locales";
 import { messagesFor } from "@/i18n/messages";
 import { jsonLd, shareImages } from "@/lib/seo";
 import { PlanetSync } from "@/app/components/account/PlanetSync";
+import { AnalyticsTag } from "@/app/components/analytics/AnalyticsTag";
+import { ConsentBar } from "@/app/components/analytics/ConsentBar";
 import { InstallPrompt } from "@/app/components/install/InstallPrompt";
-import { ASSETS_URL, SITE_ICON, SITE_URL, TAG_MANAGER_SCRIPT } from "@/lib/site";
+import { ASSETS_URL, SITE_ICON, SITE_URL } from "@/lib/site";
 import { DEFAULT_THEME, THEME_COLOR, THEME_INIT_SCRIPT } from "@/lib/theme";
 
 const text = Nunito({
@@ -68,9 +70,6 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
-        {process.env.NODE_ENV === "production" && (
-          <script dangerouslySetInnerHTML={{ __html: TAG_MANAGER_SCRIPT }} />
-        )}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -96,6 +95,8 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider locale={locale} messages={messagesFor(locale)} timeZone="UTC">
           <PlanetSync />
+          {process.env.NODE_ENV === "production" && <AnalyticsTag />}
+          <ConsentBar />
           <Suspense fallback={null}>
             <InstallPrompt />
           </Suspense>

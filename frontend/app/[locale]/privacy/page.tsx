@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { AnalyticsChoice } from "@/app/components/analytics/AnalyticsChoice";
 import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -7,7 +8,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata("/privacy", { title: t("title"), description: t("lead") });
 }
 
-const POINTS = ["reading", "browser", "signIn", "edits", "api", "none", "removal"] as const;
+const POINTS = ["reading", "analytics", "browser", "signIn", "edits", "api", "none", "removal"] as const;
 
 export default async function PrivacyPage() {
   const t = await getTranslations("privacy");
@@ -22,7 +23,14 @@ export default async function PrivacyPage() {
           {POINTS.map((key) => (
             <div key={key}>
               <dt className="font-extrabold">{t(`${key}.title`)}</dt>
-              <dd className="mt-1">{t(`${key}.body`)}</dd>
+              <dd className="mt-1">
+                {t(`${key}.body`)}
+                {key === "analytics" && (
+                  <div id="analytics-choice" className="panel mt-3 scroll-mt-24">
+                    <AnalyticsChoice />
+                  </div>
+                )}
+              </dd>
             </div>
           ))}
         </dl>

@@ -6,8 +6,14 @@ import {
   backendUrl,
   getSlugIndex,
   query as buildQuery,
+  type SlugIndex,
 } from "@/lib/backend";
-import { entityHref, SEGMENT_KINDS, type RouteSegment } from "@/lib/entity-links";
+import {
+  entityHref,
+  ROUTE_SEGMENTS,
+  SEGMENT_KINDS,
+  type RouteSegment,
+} from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
 import { artSource, type ArtSource } from "@/lib/placeholder-art";
 import {
@@ -170,6 +176,26 @@ export async function hasEntityPage(
   if (segment === "guides" || segment === "news") return false;
   return SEGMENT_KINDS[segment].some((kind) =>
     (PUBLIC[kind] as Entity[]).some((e) => e.slug === slug),
+  );
+}
+
+export type SectionCounts = Partial<Record<RouteSegment, number>>;
+
+export async function sectionCounts(): Promise<SectionCounts> {
+  if (remote()) {
+    const index = await backendGet<SlugIndex>("/api/slugs");
+    return Object.fromEntries(
+      ROUTE_SEGMENTS.flatMap((segment) => {
+        const slugs = index?.slugs?.[segment];
+        return Array.isArray(slugs) ? [[segment, slugs.length]] : [];
+      }),
+    );
+  }
+  return Object.fromEntries(
+    ROUTE_SEGMENTS.map((segment) => [
+      segment,
+      SEGMENT_KINDS[segment].reduce((sum, kind) => sum + PUBLIC[kind].length, 0),
+    ]),
   );
 }
 

@@ -3,6 +3,7 @@
 import { useEffect, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Share } from "lucide-react";
+import { useConsentPending } from "@/app/components/analytics/analytics-store";
 import { Button } from "@/app/components/ui";
 import { usePathname } from "@/i18n/navigation";
 import { SITE_ICON } from "@/lib/site";
@@ -30,12 +31,13 @@ export function InstallPrompt() {
   const pathname = usePathname();
   const platform = useInstallPrompt();
   const direct = useDirectInstall();
+  const consentPending = useConsentPending();
 
   useEffect(() => {
     recordPageView();
   }, [pathname]);
 
-  if (!platform) return null;
+  if (!platform || consentPending) return null;
   const bold = (chunks: ReactNode) => <b className="font-extrabold">{chunks}</b>;
 
   return (

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { AccountPage } from "@/app/components/account/AccountPage";
 import type { Locale } from "@/i18n/locales";
-import { listEntities } from "@/lib/api";
+import { listEntities, sectionCounts } from "@/lib/api";
 import { localize } from "@/lib/localize";
 import { artSource } from "@/lib/placeholder-art";
 
@@ -13,9 +13,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Page() {
   const locale = (await getLocale()) as Locale;
-  const [neighbors, planetoids] = await Promise.all([
+  const [neighbors, planetoids, totals] = await Promise.all([
     listEntities("neighbor"),
     listEntities("planetoid"),
+    sectionCounts(),
   ]);
   return (
     <AccountPage
@@ -25,6 +26,7 @@ export default async function Page() {
         art: artSource(neighbor),
       }))}
       planets={planetoids.map((planet) => ({ id: planet.id, name: localize(planet.name, locale) }))}
+      totals={totals}
     />
   );
 }

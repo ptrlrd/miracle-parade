@@ -2,7 +2,7 @@
 
 import { useId } from "react";
 import { useTranslations } from "next-intl";
-import { setFound, useFoundMap, useFoundTally } from "@/app/components/found/found-store";
+import { setFound, useFoundMap } from "@/app/components/found/found-store";
 import {
   PLANET_NAME_MAX,
   setMyPlanet,
@@ -13,7 +13,6 @@ import {
 import { IconTile, Select, TextInput } from "@/app/components/ui";
 import { cn } from "@/lib/cn";
 import type { ArtSource } from "@/lib/placeholder-art";
-import type { EntityKind } from "@/types/game-data";
 
 export interface PlanetNeighbor {
   id: string;
@@ -25,10 +24,6 @@ export interface PlanetChoice {
   id: string;
   name: string;
 }
-
-const GALLERY_KINDS: EntityKind[] = ["critter", "crop", "forage"];
-const FURNITURE_KINDS: EntityKind[] = ["furniture"];
-const RECIPE_KINDS: EntityKind[] = ["recipe"];
 
 export function MyPlanetPanel({
   neighbors,
@@ -42,9 +37,6 @@ export function MyPlanetPanel({
   const name = usePlanetName();
   const galaxy = useMyPlanet();
   const found = useFoundMap();
-  const gallery = useFoundTally(GALLERY_KINDS);
-  const furniture = useFoundTally(FURNITURE_KINDS);
-  const recipes = useFoundTally(RECIPE_KINDS);
   const living = neighbors.filter((neighbor) => neighbor.id in found).length;
 
   return (
@@ -114,15 +106,6 @@ export function MyPlanetPanel({
           </ul>
         </div>
       )}
-
-      <div>
-        <h3>{t("planetFound")}</h3>
-        <ul className="mt-1.5 flex flex-wrap gap-x-5 gap-y-1 text-small tabular-nums">
-          <li>{t("foundGallery", { count: gallery })}</li>
-          <li>{t("foundFurniture", { count: furniture })}</li>
-          <li>{t("foundRecipes", { count: recipes })}</li>
-        </ul>
-      </div>
 
       <p className="rounded-ctl bg-note px-3.5 py-2.5 text-small font-bold">
         {t("savedAccount")}

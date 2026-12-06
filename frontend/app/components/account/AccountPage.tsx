@@ -5,15 +5,19 @@ import { useTranslations } from "next-intl";
 import { Button, buttonClasses } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { signInHref } from "@/lib/editor-api";
+import type { SectionCounts } from "@/lib/api";
 import { refreshAccount, signOut, useAccount } from "./account-store";
+import { CollectionProgress } from "./CollectionProgress";
 import { MyPlanetPanel, type PlanetChoice, type PlanetNeighbor } from "./MyPlanetPanel";
 
 export function AccountPage({
   neighbors,
   planets,
+  totals,
 }: {
   neighbors: PlanetNeighbor[];
   planets: PlanetChoice[];
+  totals: SectionCounts;
 }) {
   const t = useTranslations("account");
   const e = useTranslations("editor");
@@ -80,6 +84,7 @@ export function AccountPage({
           )}
         </div>
         {me && <MyPlanetPanel neighbors={neighbors} planets={planets} />}
+        {me && <CollectionProgress totals={totals} />}
       </div>
     </div>
   );

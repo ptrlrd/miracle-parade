@@ -54,11 +54,13 @@
     "planetNeighbors": "Neighbors on my planet",
     "planetNeighborsCount": "{count} of {total}",
     "planetNeighborsHint": "Tap a neighbor to add or remove them.",
-    "planetFound": "Found so far",
-    "foundGallery": "Omni Gallery: {count}",
-    "foundFurniture": "Furniture: {count}",
-    "foundRecipes": "Recipes: {count}",
-    "savedAccount": "Saved to your account. It follows you to any device you sign in on, and is cleared from this browser when you sign out."
+    "savedAccount": "Saved to your account. It follows you to any device you sign in on, and is cleared from this browser when you sign out.",
+    "progressTitle": "Collection progress",
+    "progressLead": "Everything you have marked as found, out of everything listed on the site.",
+    "progressOverall": "Overall",
+    "progressCount": "{found} of {total}",
+    "progressFound": "{found} found",
+    "progressPercent": "{percent}%"
   },
   "news": {
     "lead": "Every official Petit Planet announcement, newest first, each with a link to the official post. Many also have a short summary of ours.",
@@ -845,7 +847,11 @@
     "lead": "Miracle Parade keeps as little about you as it can. This is all of it.",
     "reading": {
       "title": "Reading the site",
-      "body": "No account is needed and there are no ads. We use Google Tag Manager to load visitor statistics from Google, so we can see which pages are read. Google's scripts may set cookies and receive your network address and basic details about your browser."
+      "body": "No account is needed and there are no ads. We use Google Tag Manager to load visitor statistics from Google Analytics, so we can see which pages are read. When it is loaded, Google's scripts may set cookies and receive your network address and basic details about your browser."
+    },
+    "analytics": {
+      "title": "Analytics choice",
+      "body": "If your browser's time zone is in the European Union, the European Economic Area, the United Kingdom or Switzerland, or we cannot tell where it is, nothing from Google is loaded until you choose Allow in the bar at the bottom of the page. Choose No thanks and it is never loaded. Everywhere else it is loaded unless you turn it off. Your choice is saved in your browser's storage as a single yes or no; it is not sent to us. You can see and change it here, wherever you are."
     },
     "browser": {
       "title": "Your lists",
@@ -865,7 +871,7 @@
     },
     "none": {
       "title": "Sharing",
-      "body": "We do not sell anything about you. Visitor statistics are processed by Google as described above; nothing else is shared with anyone."
+      "body": "We do not sell anything about you. Visitor statistics are processed by Google as described above, and only when analytics is on; nothing else is shared with anyone."
     },
     "removal": {
       "title": "Removal",
@@ -1049,12 +1055,24 @@
   },
   "toolsPage": {
     "title": "Tools",
-    "lead": "Small helpers built on top of the wiki: a daily checklist, a calendar, tables and shortcuts.",
+    "lead": "Small helpers built on top of the wiki: a daily checklist, a flower breeding calculator, a gift finder, an event clock, a calendar, tables and shortcuts.",
     "main": "Start here",
     "items": {
       "dailies": {
         "title": "Daily tracker",
         "body": "Check off what you have done today, add your own tasks, and get a reminder at the daily reset."
+      },
+      "flowers": {
+        "title": "Flower breeding",
+        "body": "Pick a color and see which seeds to buy and what to plant together."
+      },
+      "gifts": {
+        "title": "Gift finder",
+        "body": "What each neighbor loves, likes and dislikes."
+      },
+      "events": {
+        "title": "Event clock",
+        "body": "Countdowns to the daily reset and to what ends next."
       },
       "calendar": {
         "title": "Calendar",
@@ -1073,6 +1091,115 @@
         "body": "Your neighbors and what you have found."
       }
     }
+  },
+  "flowers": {
+    "title": "Flower breeding",
+    "pageTitle": "Flower breeding calculator",
+    "lead": "Pick a flower and the color you want, and see which seeds to buy and what to plant next to what. Or pick two colors you already have and see what they make.",
+    "species": "Flower",
+    "modeLabel": "What do you want to know?",
+    "modeWant": "I want this color",
+    "modeHave": "I have these two",
+    "targetLabel": "Color you want",
+    "pickTarget": "Pick the color you want.",
+    "seedTag": "Sold as seed",
+    "soldAsSeed": "{name} is sold as seed. Buy the seeds and plant them; no breeding needed.",
+    "alsoBred": "It can also be bred:",
+    "unpublished": "Nobody has published how to breed {name} yet.",
+    "recipe": "Recipe {number} of {total}",
+    "step": "Step {number}",
+    "plus": "plus",
+    "gives": "gives",
+    "seedsToBuy": "Seeds to buy",
+    "missingParent": "Nobody has published how to breed {name} yet, so this route only works if you already have one.",
+    "parentA": "First parent",
+    "parentB": "Second parent",
+    "pickColor": "Pick a color",
+    "pickTwo": "Pick two colors to see what they make.",
+    "noPairing": "No pairing is known for these two.",
+    "noPairs": "No breeding pairs yet.",
+    "noPairsSpecies": "Nobody has published breeding pairs for {name} yet.",
+    "howTitle": "How breeding works",
+    "how": {
+      "same": "Only two flowers of the same species breed.",
+      "plant": "Plant the two parents next to each other, with an empty plantable tile beside them.",
+      "water": "Water them every day. The new flower appears on the empty tile the next day.",
+      "helper": "A visitor or a neighbor watering your flowers raises the chance.",
+      "bud": "A bud in one of the parent colors can appear instead of the new color.",
+      "revert": "Rare colors can revert to a parent color after repeated harvesting."
+    },
+    "credit": "The pairs are gathered from community guides.",
+    "fullTable": "See the full table"
+  },
+  "gifts": {
+    "title": "Gift finder",
+    "pageTitle": "Gift finder",
+    "lead": "See what each neighbor loves, likes and dislikes, or look up a gift to find out who wants it.",
+    "viewLabel": "How to look",
+    "byNeighbor": "By neighbor",
+    "byGift": "By gift",
+    "pickNeighbor": "Neighbor",
+    "openPage": "Open {name}'s page",
+    "loved": "Loves",
+    "liked": "Likes",
+    "alsoLikes": "Also likes",
+    "dislikes": "Dislikes",
+    "lovedBy": "Loved by",
+    "likedBy": "Liked by",
+    "dislikedBy": "Disliked by",
+    "search": "Type an item or a taste",
+    "count": "{shown} of {total}",
+    "noMatch": "No gift or taste matches.",
+    "showAll": "Show all ({count} more)",
+    "noData": "No gift data yet",
+    "empty": "No gift tastes have been added yet."
+  },
+  "events": {
+    "title": "Event clock",
+    "pageTitle": "Event clock: countdowns to resets, banners and seasons",
+    "lead": "Everything in the game with a known start or end, soonest first, counted down in your own time zone.",
+    "loading": "Reading your clock...",
+    "listTitle": "Coming up",
+    "dailyReset": "Daily reset",
+    "marketTitle": "Crop market",
+    "kind": {
+      "banner": "Banner",
+      "season": "Season",
+      "market": "Market",
+      "reset": "Reset"
+    },
+    "phase": {
+      "ends": "Ends in",
+      "starts": "Starts in",
+      "next": "Next in"
+    },
+    "more": {
+      "banner": "How Starsea Call works",
+      "season": "Season dates",
+      "market": "Market windows",
+      "reset": "Daily tracker"
+    },
+    "leftDays": "{days}d {hours}h {minutes}m",
+    "leftHours": "{hours}h {minutes}m",
+    "leftMinutes": "{minutes}m",
+    "leftNow": "Under a minute",
+    "localNote": "Times are shown in your device's time zone. Resets, seasons and market windows follow the game server you pick above.",
+    "birthdaysTitle": "Birthdays in the next {days} days",
+    "birthdaysNone": "No neighbor has a birthday in the next {days} days.",
+    "birthdaysAll": "All birthdays on the calendar"
+  },
+  "consent": {
+    "label": "Analytics choice",
+    "body": "This site uses Google Analytics to count visits. Is that OK? Details are on the <link>privacy page</link>.",
+    "allow": "Allow",
+    "decline": "No thanks",
+    "loading": "Reading your setting...",
+    "choiceLabel": "Analytics choice",
+    "statusYes": "Analytics is on in this browser.",
+    "statusNo": "Analytics is off in this browser.",
+    "statusAsk": "You have not chosen yet. Analytics stays off until you allow it.",
+    "statusDefault": "You have not chosen. Analytics is on in this browser unless you turn it off.",
+    "choiceNote": "The choice is kept in this browser only. You can change it here at any time."
   },
   "server": {
     "label": "Server",

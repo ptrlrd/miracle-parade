@@ -3,7 +3,10 @@ import { getTranslations } from "next-intl/server";
 import {
   ArrowRight,
   CalendarDays,
+  Flower2,
+  Gift,
   Globe,
+  Hourglass,
   ListChecks,
   Table2,
   Ticket,
@@ -16,6 +19,9 @@ import { pageMetadata } from "@/lib/seo";
 
 const MAIN = { href: "/dailies", key: "dailies", icon: ListChecks } as const;
 const OTHERS = [
+  { href: "/tools/flower-breeding", key: "flowers", icon: Flower2 },
+  { href: "/tools/gifts", key: "gifts", icon: Gift },
+  { href: "/tools/events", key: "events", icon: Hourglass },
   { href: "/calendar", key: "calendar", icon: CalendarDays },
   { href: "/data", key: "data", icon: Table2 },
   { href: "/guides/redeem-codes", key: "codes", icon: Ticket },
@@ -39,8 +45,8 @@ export default async function ToolsPage() {
           </div>
           <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("lead")}</p>
         </header>
-        <ul className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
-          <li className="sm:col-span-2 lg:col-span-4">
+        <ul className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+          <li className="sm:col-span-2 lg:col-span-3">
             <Link
               href={MAIN.href}
               className="panel flex h-full items-center gap-3.5 transition-transform duration-150 hover:-translate-y-0.5 sm:gap-5 sm:p-5"

@@ -6,6 +6,41 @@
       {
         "date": "2026-12-06",
         "title": {
+          "eng": "Event clock: live countdowns to the daily reset and to when banners, seasons and crop market windows end"
+        },
+        "href": "/tools/events"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Analytics choice: visitors in Europe are asked before Google Analytics loads, and anyone can turn it on or off on the privacy page"
+        },
+        "href": "/privacy"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Flower breeding calculator: pick a color and see the seeds to buy and each step to breed it"
+        },
+        "href": "/tools/flower-breeding"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Gift finder: what each neighbor loves, likes and dislikes, by neighbor or by gift"
+        },
+        "href": "/tools/gifts"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Collection progress on your account page: found and total for every section"
+        },
+        "href": "/account"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
           "eng": "Voice actors on neighbor pages, with a link to each actor's page"
         },
         "href": "/neighbors"
