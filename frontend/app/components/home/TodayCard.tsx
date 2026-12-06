@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useId, useMemo, useSyncExternalStore, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { IconTile, MarkGlyph } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
@@ -121,7 +121,6 @@ export default function TodayCard({ entries }: TodayProps) {
   const today = useVisitorClock();
   const raw = useSyncExternalStore(subscribeStorage, readSaved, serverNull);
   const stored = useMemo(() => parseStoredConditions(raw), [raw]);
-  const [expanded, setExpanded] = useState(false);
 
   const season: Season | null = today ? (stored.season ?? seasonForMonth(today.month)) : null;
   const hour: number | null = today ? (stored.hour ?? today.hour) : null;
@@ -135,7 +134,7 @@ export default function TodayCard({ entries }: TodayProps) {
   const ready = conditions !== null;
   const update = (patch: Partial<StoredConditions>) => saveConditions({ ...stored, ...patch });
   const collapsible = out.length > ROW;
-  const shown = collapsible && !expanded ? out.slice(0, ROW - 1) : out;
+  const shown = collapsible ? out.slice(0, ROW - 1) : out;
   const more = out.length - shown.length;
 
   return (
@@ -244,17 +243,15 @@ export default function TodayCard({ entries }: TodayProps) {
               ))}
               {collapsible && (
                 <li className="min-w-0">
-                  <button
-                    type="button"
-                    aria-expanded={expanded}
-                    onClick={() => setExpanded((value) => !value)}
-                    className="block w-full cursor-pointer rounded-ctl text-center text-micro leading-[1.15] text-ink"
+                  <Link
+                    href={{ pathname: "/gallery", query: { season: season ?? "", weather: weather ?? "" } }}
+                    className="block w-full rounded-ctl text-center text-micro leading-[1.15] text-ink"
                   >
                     <span className="mb-1 flex aspect-square w-full items-center justify-center rounded-ctl border-[3px] border-action-press/40 bg-action font-display text-subhead font-extrabold text-action-ink tabular-nums">
-                      {expanded ? "−" : `+${more}`}
+                      +{more}
                     </span>
-                    {hs(expanded ? "showFewer" : "seeAll")}
-                  </button>
+                    {hs("seeAll")}
+                  </Link>
                 </li>
               )}
             </ul>
