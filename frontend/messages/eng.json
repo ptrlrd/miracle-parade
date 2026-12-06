@@ -865,7 +865,7 @@
     "term": {
       "credit": "Credit miracleparade.com somewhere people can see it.",
       "unofficial": "This is an unofficial fan project. Petit Planet and its names belong to HoYoverse; do not present the data as official.",
-      "noArt": "Entries carry an icon address for the game's small icons, which belong to HoYoverse. The API does not serve the game's written descriptions.",
+      "noArt": "Entries carry an address for the game's icons, which belong to HoYoverse, and some carry a short line quoted from the game. The API does not serve the game's longer written descriptions.",
       "changes": "Paths under /v1 will not change shape without notice. Fields may be added."
     }
   },
