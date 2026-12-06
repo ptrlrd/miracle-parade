@@ -297,7 +297,7 @@ export default async function HomePage() {
                 </ArrowLink>
               }
             />
-            <ul className="grid grid-cols-4 gap-x-2.5 gap-y-3 sm:grid-cols-8 lg:grid-cols-[repeat(auto-fit,minmax(4.25rem,1fr))]">
+            <ul className="grid grid-cols-4 gap-x-2.5 gap-y-3 sm:grid-cols-8 lg:grid-cols-9">
               {neighbors.slice(0, NEIGHBOR_STRIP).map((neighbor, at) => (
                 <li
                   key={neighbor.id}
