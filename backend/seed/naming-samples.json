@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "entities": [
+    {"key": "critter.sample-unnamed-1", "gameId": "sample_90001_cre_fish_a", "kind": "critter", "visibility": "unnamed", "addedInPatch": "0.3",
+     "game": {"category": "fish", "rarity": 3, "sellPrice": 220, "spawn": []}},
+    {"key": "critter.sample-unnamed-2", "gameId": "sample_90002_cre_bug_a", "kind": "critter", "visibility": "unnamed", "addedInPatch": "0.3",
+     "game": {"category": "bug", "rarity": 2, "sellPrice": 90, "spawn": []}},
+    {"key": "furniture.sample-unnamed-1", "gameId": "sample_90003_furn_chair_a", "kind": "furniture", "visibility": "unnamed", "addedInPatch": "0.3",
+     "game": {"category": "seating", "size": {"w": 1, "h": 1}, "sellPrice": 300}},
+    {"key": "crop.sample-unnamed-1", "gameId": "sample_90004_item_crop_a", "kind": "crop", "visibility": "unnamed", "addedInPatch": "0.3",
+     "game": {"seasons": ["summer"], "growthDays": 4, "regrows": false, "seedPrice": 20}}
+  ],
+  "updates": []
+}

@@ -1,0 +1,63 @@
+import { NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
+import { DEFAULT_LOCALE, isLocale } from "@/i18n/locales";
+import { hasEntityPage, movedEntitySlug } from "@/lib/api";
+import { ROUTE_SEGMENTS } from "@/lib/entity-links";
+
+const MISSING_PATH = "/not-found";
+
+const REWRITTEN = "x-mp-rewritten";
+
+const DETAIL_SEGMENTS = [...ROUTE_SEGMENTS, "guides", "news"] as const;
+type DetailSegment = (typeof DETAIL_SEGMENTS)[number];
+const DETAIL = new RegExp(`^/(${DETAIL_SEGMENTS.join("|")})/([^/]+)/?$`);
+
+export async function proxy(req: NextRequest) {
+  const { pathname } = req.nextUrl;
+  const first = pathname.split("/")[1];
+  if (first === DEFAULT_LOCALE) {
+    if (req.headers.get(REWRITTEN)) return NextResponse.next();
+    const url = req.nextUrl.clone();
+    url.pathname = pathname.slice(first.length + 1) || "/";
+    return NextResponse.redirect(url, 308);
+  }
+  const locale = isLocale(first) ? first : DEFAULT_LOCALE;
+  const path = isLocale(first) ? pathname.slice(first.length + 1) || "/" : pathname;
+
+  const detail = DETAIL.exec(path);
+  if (detail && !(await hasEntityPage(detail[1] as DetailSegment, safeDecode(detail[2])))) {
+    const url = req.nextUrl.clone();
+    const moved = await movedEntitySlug(detail[1] as DetailSegment, safeDecode(detail[2]));
+    if (moved) {
+      url.pathname = `${isLocale(first) ? `/${first}` : ""}/${detail[1]}/${moved}`;
+      return NextResponse.redirect(url, 307);
+    }
+    url.pathname = `/${locale}${MISSING_PATH}`;
+    return NextResponse.rewrite(url, rewritten(req));
+  }
+
+  if (isLocale(first)) return NextResponse.next();
+  const url = req.nextUrl.clone();
+  url.pathname = `/${DEFAULT_LOCALE}${pathname === "/" ? "" : pathname}`;
+  return NextResponse.rewrite(url, rewritten(req));
+}
+
+function rewritten(req: NextRequest) {
+  const headers = new Headers(req.headers);
+  headers.set(REWRITTEN, "1");
+  return { request: { headers } };
+}
+
+function safeDecode(value: string): string {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}
+
+export const config = {
+  matcher: [
+    "/((?!api/|_next/|_vercel/|\.well-known/|.*\.(?:ico|png|jpe?g|gif|webp|avif|svg|css|js|map|txt|xml|json|woff2?|ttf|webmanifest)$).*)",
+  ],
+};

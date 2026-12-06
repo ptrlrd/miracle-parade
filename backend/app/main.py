@@ -1,0 +1,93 @@
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from prometheus_fastapi_instrumentator import Instrumentator
+
+from app import metrics
+from app.config import get_settings
+from app.deps import read_limiter
+from app.routes import auth, editor, public
+from app.services.editing import ServiceError
+
+DESCRIPTION = """
+Read-only game data for Petit Planet, as shown on miracleparade.com.
+
+* No key and no sign-in. Any origin may call it from a browser.
+* Rate limited per address (a `429` carries `Retry-After`). For the whole
+  data set, call `/v1/export` once instead of paging through lists.
+* Text fields are objects keyed by locale: `{"eng": "...", "jpn": "..."}`.
+* `id` is the permanent key of an entry; `slug` can change when a name does
+  (old slugs answer with a redirect).
+* Only content that is released in the game is served.
+
+Miracle Parade is an unofficial fan project, not affiliated with HoYoverse.
+Please credit miracleparade.com when you use this data.
+"""
+
+
+def _start_error_reporting(dsn: str, environment: str) -> None:
+    if not dsn:
+        return
+    import sentry_sdk
+
+    sentry_sdk.init(
+        dsn=dsn, environment=environment, send_default_pii=False, traces_sample_rate=0.05
+    )
+
+
+def create_app() -> FastAPI:
+    settings = get_settings()
+    settings.check_production()
+    _start_error_reporting(settings.sentry_dsn, settings.environment)
+    app = FastAPI(
+        title="Miracle Parade API",
+        version="1.0.0",
+        description=DESCRIPTION,
+        redoc_url=None,
+    )
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=settings.cors_origin_list,
+        allow_credentials=True,
+        allow_methods=["GET", "POST"],
+        allow_headers=["content-type", "x-csrf-token", "authorization"],
+    )
+
+    @app.middleware("http")
+    async def public_api(request: Request, call_next):
+        path = request.url.path
+        if not (path == "/v1" or path.startswith("/v1/")):
+            return await call_next(request)
+        peer = request.client.host if request.client else "?"
+        caller = request.headers.get("x-real-ip") or peer
+        try:
+            read_limiter.check(caller, settings.read_rate_limit_per_minute)
+        except HTTPException as exc:
+            metrics.rate_limited.labels(surface="read").inc()
+            response = JSONResponse({"detail": exc.detail}, status_code=429, headers=exc.headers)
+        else:
+            response = await call_next(request)
+            if response.status_code == 200:
+                cache = f"public, max-age={settings.public_cache_seconds}"
+                response.headers["Cache-Control"] = cache
+        response.headers["Access-Control-Allow-Origin"] = "*"
+        if "access-control-allow-credentials" in response.headers:
+            del response.headers["access-control-allow-credentials"]
+        return response
+
+    @app.exception_handler(ServiceError)
+    def service_error(_request: Request, exc: ServiceError) -> JSONResponse:
+        return JSONResponse({"detail": exc.message}, status_code=exc.status)
+
+    app.include_router(auth.router, include_in_schema=False)
+    app.include_router(editor.router, include_in_schema=False)
+    app.include_router(public.router, prefix="/api", include_in_schema=False)
+    app.include_router(public.router, prefix="/v1")
+
+    Instrumentator(
+        excluded_handlers=["/metrics", "/api/health", "/v1/health", "/docs", "/openapi.json"],
+    ).instrument(app).expose(app, endpoint="/metrics", include_in_schema=False)
+    return app
+
+
+app = create_app()

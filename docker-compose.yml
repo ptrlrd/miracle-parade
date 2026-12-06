@@ -1,0 +1,37 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: mp
+      POSTGRES_PASSWORD: mp
+      POSTGRES_DB: miracleparade
+    ports:
+      - "127.0.0.1:5440:5432"
+    volumes:
+      - mp-pgdata:/var/lib/postgresql/data
+      - ./backend/docker/init-test-db.sql:/docker-entrypoint-initdb.d/10-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mp -d miracleparade"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: ./backend
+    env_file:
+      - path: ./backend/.env
+        required: false
+    environment:
+      MP_DATABASE_URL: postgresql+psycopg://mp:mp@db:5432/miracleparade
+      MP_TEST_DATABASE_URL: postgresql+psycopg://mp:mp@db:5432/miracleparade_test
+    ports:
+      - "127.0.0.1:8820:8820"
+    volumes:
+      - ./backend:/srv/backend
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8820 --reload
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  mp-pgdata:

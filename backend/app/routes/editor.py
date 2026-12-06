@@ -1,0 +1,186 @@
+import uuid
+from typing import Any, Literal
+
+from fastapi import APIRouter, Depends, Query
+from pydantic import BaseModel, ConfigDict, Field
+from sqlalchemy.orm import Session
+
+from app import metrics
+from app.db import get_session
+from app.deps import require_actor, require_writer_request
+from app.services import editing
+from app.services.editing import Actor
+
+router = APIRouter(prefix="/api/editor", tags=["editor"])
+
+Status = Literal["pending", "approved", "rejected", "reverted"]
+
+
+def _count(action: str, revision: Any) -> Any:
+    metrics.edits.labels(action=action, kind=metrics.kind_label(revision.entity.kind)).inc()
+    return revision
+
+
+def _sent(revision: Any) -> Any:
+    return _count("published" if revision.status == "approved" else "submitted", revision)
+
+
+class StrictModel(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class EditIn(StrictModel):
+    name: dict[str, str | None] | None = None
+    description: dict[str, str | None] | None = None
+    notes: dict[str, str | None] | None = None
+    override: dict[str, Any] | None = None
+    comment: str = Field("", max_length=editing.MAX_COMMENT)
+
+
+class NoteIn(StrictModel):
+    note: str | None = Field(None, max_length=editing.MAX_COMMENT)
+
+
+class CommentIn(StrictModel):
+    comment: str = Field("", max_length=editing.MAX_COMMENT)
+
+
+class VisibilityIn(StrictModel):
+    visibility: Literal["public", "unnamed", "held", "dormant"]
+    comment: str = Field("", max_length=editing.MAX_COMMENT)
+
+
+@router.get("/naming-queue")
+def naming_queue(
+    kind: str | None = None,
+    limit: int = Query(50, ge=1, le=200),
+    offset: int = Query(0, ge=0),
+    actor: Actor = Depends(require_actor),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    return editing.naming_queue(db, actor, kind, limit, offset)
+
+
+@router.get("/entities/{key}")
+def get_entity(
+    key: str, actor: Actor = Depends(require_actor), db: Session = Depends(get_session)
+) -> dict[str, Any]:
+    return editing.get_entity(db, actor, key)
+
+
+@router.post("/entities/{key}/edits", status_code=201)
+def submit_edit(
+    key: str,
+    body: EditIn,
+    actor: Actor = Depends(require_writer_request),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    raw = body.model_dump(exclude={"comment"}, exclude_none=True)
+    return editing.revision_payload(_sent(editing.submit_edit(db, actor, key, raw, body.comment)))
+
+
+class NewEntryIn(EditIn):
+    kind: str
+    facts: dict[str, Any] | None = None
+
+
+@router.post("/entries", status_code=201)
+def create_entry(
+    body: NewEntryIn,
+    actor: Actor = Depends(require_writer_request),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    raw = body.model_dump(exclude={"comment", "kind", "facts"}, exclude_none=True)
+    entity, revision = editing.create_entry(db, actor, body.kind, raw, body.facts, body.comment)
+    _count("created", _sent(revision))
+    return {"key": entity.key, "revision": editing.revision_payload(revision)}
+
+
+@router.post("/guides", status_code=201)
+def create_guide(
+    body: EditIn,
+    actor: Actor = Depends(require_writer_request),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    raw = body.model_dump(exclude={"comment"}, exclude_none=True)
+    entity, revision = editing.create_guide(db, actor, raw, body.comment)
+    _count("created", _sent(revision))
+    return {"key": entity.key, "revision": editing.revision_payload(revision)}
+
+
+@router.get("/entities/{key}/history")
+def history(
+    key: str, actor: Actor = Depends(require_actor), db: Session = Depends(get_session)
+) -> list[dict[str, Any]]:
+    return editing.history(db, actor, key)
+
+
+@router.post("/entities/{key}/visibility")
+def set_visibility(
+    key: str,
+    body: VisibilityIn,
+    actor: Actor = Depends(require_writer_request),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    revision = editing.set_visibility(db, actor, key, body.visibility, body.comment)
+    return editing.revision_payload(revision)
+
+
+@router.get("/edits/mine")
+def my_edits(
+    status: Status | None = None,
+    limit: int = Query(50, ge=1, le=200),
+    offset: int = Query(0, ge=0),
+    actor: Actor = Depends(require_actor),
+    db: Session = Depends(get_session),
+) -> list[dict[str, Any]]:
+    return editing.my_edits(db, actor, status, limit, offset)
+
+
+@router.get("/review-queue")
+def review_queue(
+    kind: str | None = None,
+    limit: int = Query(50, ge=1, le=200),
+    offset: int = Query(0, ge=0),
+    actor: Actor = Depends(require_actor),
+    db: Session = Depends(get_session),
+) -> list[dict[str, Any]]:
+    return editing.review_queue(db, actor, kind, limit, offset)
+
+
+@router.post("/edits/{revision_id}/approve")
+def approve(
+    revision_id: uuid.UUID,
+    body: NoteIn | None = None,
+    actor: Actor = Depends(require_writer_request),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    note = body.note if body else None
+    return editing.revision_payload(
+        _count("approved", editing.approve(db, actor, revision_id, note))
+    )
+
+
+@router.post("/edits/{revision_id}/reject")
+def reject(
+    revision_id: uuid.UUID,
+    body: NoteIn,
+    actor: Actor = Depends(require_writer_request),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    return editing.revision_payload(
+        _count("rejected", editing.reject(db, actor, revision_id, body.note))
+    )
+
+
+@router.post("/revisions/{revision_id}/revert")
+def revert(
+    revision_id: uuid.UUID,
+    body: CommentIn | None = None,
+    actor: Actor = Depends(require_writer_request),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    comment = body.comment if body else ""
+    return editing.revision_payload(
+        _count("reverted", editing.revert(db, actor, revision_id, comment))
+    )

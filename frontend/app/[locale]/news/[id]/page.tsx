@@ -1,0 +1,160 @@
+import { Suspense } from "react";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { buttonClasses, Tag } from "@/app/components/ui";
+import type { Locale } from "@/i18n/locales";
+import { HTML_LANG } from "@/i18n/locales";
+import { Link } from "@/i18n/navigation";
+import { getNews, getNewsItem } from "@/lib/api";
+import { localize } from "@/lib/localize";
+import { absoluteUrl, alternatesFor, GAME_NAME, jsonLd, localePath, shareImages } from "@/lib/seo";
+import { buildTimeSlugs } from "@/lib/site";
+
+type Props = { params: Promise<{ locale: string; id: string }> };
+
+export function generateStaticParams() {
+  return buildTimeSlugs("id");
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { id } = await params;
+  const item = await getNewsItem(id);
+  if (!item) return {};
+  const [locale, t] = await Promise.all([getLocale() as Promise<Locale>, getTranslations()]);
+  const title = `${localize(item.title, locale)} - ${GAME_NAME} ${t("nav.news")}`;
+  const description =
+    localize(item.summary, locale) || t("news.itemDescription", { title: item.officialTitle });
+  const href = `/news/${item.id}`;
+  return {
+    title,
+    description,
+    keywords: item.tags,
+    alternates: alternatesFor(href, locale),
+    openGraph: {
+      type: "article",
+      title,
+      description,
+      url: localePath(href, locale),
+      images: shareImages(locale),
+      publishedTime: `${item.date}T00:00:00Z`,
+      tags: item.tags,
+    },
+    twitter: { card: "summary_large_image" },
+  };
+}
+
+async function Item({ params }: Props) {
+  const { id } = await params;
+  const [item, all] = await Promise.all([getNewsItem(id), getNews()]);
+  if (!item) notFound();
+  const [t, format, locale] = await Promise.all([
+    getTranslations(),
+    getFormatter(),
+    getLocale() as Promise<Locale>,
+  ]);
+  const title = localize(item.title, locale);
+  const href = `/news/${item.id}`;
+  const others = all.filter((other) => other.id !== item.id).slice(0, 5);
+  const data = [
+    {
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      headline: title,
+      description: localize(item.summary, locale) || undefined,
+      inLanguage: HTML_LANG[locale],
+      datePublished: `${item.date}T00:00:00Z`,
+      keywords: item.tags.join(", "),
+      isBasedOn: item.sourceUrl,
+      publisher: { "@type": "Organization", name: "Miracle Parade", url: absoluteUrl("/") },
+      mainEntityOfPage: absoluteUrl(localePath(href, locale)),
+      about: { "@type": "VideoGame", name: GAME_NAME },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { name: t("seo.home"), path: "/" },
+        { name: t("nav.news"), path: "/news" },
+        { name: title, path: href },
+      ].map((crumb, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: crumb.name,
+        item: absoluteUrl(localePath(crumb.path, locale)),
+      })),
+    },
+  ];
+  return (
+    <article className="sheet p-4 sm:p-[1.625rem]">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(data) }} />
+      <p className="text-small">
+        <Link href="/news" className="link">
+          {t("nav.news")}
+        </Link>
+      </p>
+      <header className="mt-2 max-w-[72ch]">
+        <h1>{title}</h1>
+        <p className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-small text-muted">
+          <Tag>{t(`news.category.${item.category}`)}</Tag>
+          <time dateTime={item.date}>
+            {format.dateTime(new Date(`${item.date}T00:00:00Z`), {
+              dateStyle: "long",
+              timeZone: "UTC",
+            })}
+          </time>
+        </p>
+      </header>
+      {localize(item.summary, locale) ? (
+        <p className="mt-5 max-w-[72ch] text-lead">{localize(item.summary, locale)}</p>
+      ) : (
+        <p className="mt-5 max-w-[72ch] text-muted">{t("news.noSummary")}</p>
+      )}
+
+      <div className="panel mt-6 flex max-w-[72ch] flex-col items-start gap-2.5">
+        <p className="text-small">
+          <b className="font-extrabold">{t("news.official")}:</b> {item.officialTitle}
+        </p>
+        <a href={item.sourceUrl} target="_blank" rel="noopener" className={buttonClasses()}>
+          {t("news.readOfficial")}
+        </a>
+        {item.curated !== false && <p className="text-fine text-muted">{t("news.note")}</p>}
+      </div>
+
+      {item.tags.length > 0 && (
+        <ul className="mt-5 flex flex-wrap gap-1.5">
+          {item.tags.map((tag) => (
+            <li key={tag} className="rounded-full bg-panel-edge px-2 text-fine leading-5 font-bold">
+              {tag}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {others.length > 0 && (
+        <section className="mt-8">
+          <h2 className="text-subhead">{t("news.more")}</h2>
+          <ul className="mt-2 flex flex-col gap-1 text-small">
+            {others.map((other) => (
+              <li key={other.id}>
+                <Link href={`/news/${other.id}`} className="link">
+                  {localize(other.title, locale)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </article>
+  );
+}
+
+export default function NewsItemPage(props: Props) {
+  return (
+    <div className="container-page pt-5 sm:pt-8">
+      <Suspense fallback={<div className="sheet h-80 p-4 motion-safe:animate-pulse" aria-hidden />}>
+        <Item {...props} />
+      </Suspense>
+    </div>
+  );
+}

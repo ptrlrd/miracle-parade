@@ -1,0 +1,31 @@
+import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
+
+const backend = (process.env.MP_API_URL ?? "").replace(/\/+$/, "");
+
+const nextConfig: NextConfig = {
+  async rewrites() {
+    if (!backend) return [];
+    return [
+      { source: "/api/auth/:path*", destination: `${backend}/api/auth/:path*` },
+      { source: "/api/me", destination: `${backend}/api/me` },
+      { source: "/api/editor/:path*", destination: `${backend}/api/editor/:path*` },
+    ];
+  },
+  output: "standalone",
+  cacheComponents: true,
+  partialPrefetching: true,
+  poweredByHeader: false,
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+        as: "*.css",
+      },
+    },
+  },
+};
+
+const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
+
+export default withNextIntl(nextConfig);

@@ -1,0 +1,103 @@
+---
+
+- name: Bootstrap a fresh Miracle Parade origin
+  hosts: prod_origins
+  gather_facts: true
+  become: true
+  tasks:
+    - name: Install docker (Debian/Ubuntu)
+      apt:
+        name:
+          - docker.io
+          - docker-compose-v2
+          - git
+          - rsync
+        state: present
+        update_cache: true
+      when: ansible_os_family == 'Debian'
+
+    - name: Add docker-ce repo (RedHat family)
+      yum_repository:
+        name: docker-ce-stable
+        description: Docker CE Stable
+        baseurl: https://download.docker.com/linux/centos/$releasever/$basearch/stable
+        gpgcheck: true
+        gpgkey: https://download.docker.com/linux/centos/gpg
+        enabled: true
+      when: ansible_os_family == 'RedHat'
+
+    - name: Install docker-ce + tools (RedHat family)
+      dnf:
+        name:
+          - docker-ce
+          - docker-ce-cli
+          - containerd.io
+          - docker-buildx-plugin
+          - docker-compose-plugin
+          - git
+          - rsync
+        state: present
+        allowerasing: true
+      when: ansible_os_family == 'RedHat'
+
+    - name: Enable + start docker
+      systemd:
+        name: docker
+        enabled: true
+        state: started
+
+    - name: Add deploy user to docker group
+      user:
+        name: "{{ ansible_user }}"
+        groups: docker
+        append: true
+
+    - name: Create a 2 GB swap file
+      shell: |
+        fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
+        echo '/swapfile none swap sw 0 0' >> /etc/fstab
+      args:
+        creates: /swapfile
+
+    - name: Ensure working dir exists
+      file:
+        path: "{{ mp_dir }}"
+        state: directory
+        owner: "{{ ansible_user }}"
+        group: "{{ ansible_user }}"
+        mode: '0755'
+
+    - name: Clone the repo (if not already)
+      become_user: "{{ lookup('env', 'MP_REMOTE_USER') }}"
+      git:
+        repo: "{{ mp_repo_url }}"
+        dest: "{{ mp_dir }}"
+        version: main
+        update: false
+
+    - name: Ensure host dirs exist
+      file:
+        path: "{{ item }}"
+        state: directory
+        owner: "{{ ansible_user }}"
+        group: "{{ ansible_user }}"
+        mode: '0755'
+      loop:
+        - "{{ mp_dir }}/backups"
+        - "{{ remote_nginx_dir }}"
+        - "{{ remote_nginx_dir }}/logs"
+
+    - name: Ensure the shared nginx network exists
+      shell: docker network inspect {{ nginx_network }} >/dev/null 2>&1 || docker network create {{ nginx_network }}
+      register: network
+      changed_when: "'Error' not in network.stderr and network.stdout != ''"
+
+    - name: Done, next steps
+      debug:
+        msg: |
+          Host bootstrapped. Now run:
+            ./bin/op-ansible playbooks/sync-secrets.yml
+            ./bin/op-ansible playbooks/sync-config.yml
+            ./bin/op-ansible playbooks/install-autodeploy.yml
+            ./bin/op-ansible playbooks/deploy.yml
+            ./bin/op-ansible playbooks/import-data.yml -e data_file=/path/to/import-release.json

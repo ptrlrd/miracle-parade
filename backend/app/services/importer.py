@@ -1,0 +1,268 @@
+import re
+import uuid
+from dataclasses import dataclass, field
+from datetime import UTC, date, datetime
+from typing import Any
+
+from sqlalchemy import func, select
+from sqlalchemy.orm import Session
+
+from app.kinds import (
+    COMMUNITY_MARK,
+    ENTITY_KINDS,
+    KIND_FIELDS,
+    KIND_SECTION,
+    FieldError,
+    localized,
+    validate_game,
+    validate_override,
+)
+from app.models import CHANGE_TYPES, VISIBILITIES, Dataset, Entity, Revision, Update
+from app.services.editing import _unique_slug, apply_changes, slugify
+
+KEY_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:\-]{0,199}$")
+
+
+class ImportError_(ValueError):
+    pass
+
+
+@dataclass
+class ImportReport:
+    created: int = 0
+    updated: int = 0
+    unchanged: int = 0
+    visibility_changes: list[str] = field(default_factory=list)
+    adopted: list[str] = field(default_factory=list)
+    updates_created: int = 0
+    updates_updated: int = 0
+    datasets: int = 0
+
+    def as_dict(self) -> dict[str, Any]:
+        return self.__dict__.copy()
+
+
+def _texts(row: dict[str, Any], name: str, where: str) -> dict[str, str]:
+    value = row.get(name)
+    if not value:
+        return {}
+    try:
+        return localized(value)
+    except FieldError as exc:
+        raise ImportError_(f"{where}: {name}: {exc}") from None
+
+
+def _clean_row(row: Any, index: int) -> dict[str, Any]:
+    if not isinstance(row, dict):
+        raise ImportError_(f"entities[{index}]: expected an object")
+    game_id = row.get("gameId")
+    key = row.get("key") or game_id
+    where = f"entities[{index}] ({key})"
+    if not isinstance(key, str) or not KEY_PATTERN.match(key):
+        raise ImportError_(f"{where}: needs a 'key' or 'gameId' made of letters, digits, . _ : -")
+    if game_id is not None and not isinstance(game_id, str):
+        raise ImportError_(f"{where}: gameId must be text")
+    kind = row.get("kind")
+    if kind not in ENTITY_KINDS:
+        raise ImportError_(f"{where}: unknown kind '{kind}'")
+    visibility = row.get("visibility", "unnamed")
+    if visibility not in VISIBILITIES:
+        raise ImportError_(f"{where}: unknown visibility '{visibility}'")
+    game = row.get("game") or {}
+    if not isinstance(game, dict):
+        raise ImportError_(f"{where}: game must be an object")
+    override = row.get("override") or {}
+    try:
+        game = validate_game(kind, game)
+        override = {f: validate_override(kind, f, v) for f, v in override.items()}
+    except FieldError as exc:
+        raise ImportError_(f"{where}: {exc}") from None
+    for name, spec in KIND_FIELDS[kind].items():
+        if spec.provenance and isinstance(game.get(name), dict) and "value" in game[name]:
+            raise ImportError_(f"{where}: game.{name} must be the raw value, not a Field")
+    name = _texts(row, "name", where)
+    if visibility == "public" and not name.get("eng"):
+        raise ImportError_(f"{where}: a public entity needs an English name")
+    if visibility == "unnamed" and name.get("eng"):
+        raise ImportError_(f"{where}: an unnamed entity cannot carry an English name")
+    catalog_no = row.get("catalogNo")
+    if catalog_no is not None and (not isinstance(catalog_no, int) or catalog_no < 1):
+        raise ImportError_(f"{where}: catalogNo must be a positive whole number")
+    return {
+        "key": key,
+        "game_id": game_id,
+        "kind": kind,
+        "visibility": visibility,
+        "game": game,
+        "override": override,
+        "name": name,
+        "description": _texts(row, "description", where),
+        "notes": _texts(row, "notes", where),
+        "slug": row.get("slug"),
+        "catalog_no": catalog_no,
+        "added_in_patch": row.get("addedInPatch"),
+        "icon": row.get("icon"),
+    }
+
+
+def _next_catalog_no(session: Session, section: str) -> int:
+    highest = session.scalar(select(func.max(Entity.catalog_no)).where(Entity.section == section))
+    return (highest or 0) + 1
+
+
+def import_data(session: Session, data: Any) -> ImportReport:
+    if not isinstance(data, dict) or data.get("format") != 1:
+        raise ImportError_('expected an object with "format": 1')
+    rows = [_clean_row(row, i) for i, row in enumerate(data.get("entities") or [])]
+    keys = [row["key"] for row in rows]
+    if len(set(keys)) != len(keys):
+        raise ImportError_("duplicate entity keys in the file")
+
+    report = ImportReport()
+    for row in rows:
+        entity = None
+        if row["game_id"]:
+            entity = session.scalar(select(Entity).where(Entity.game_id == row["game_id"]))
+        if entity is None:
+            entity = session.scalar(select(Entity).where(Entity.key == row["key"]))
+        if entity is None and (entity := _hand_made_match(session, row)) is not None:
+            report.adopted.append(f"{entity.key} -> {row['key']}")
+            entity.key = row["key"]
+        if entity is None:
+            _create(session, row)
+            report.created += 1
+        elif _refresh(session, entity, row, report):
+            report.updated += 1
+        else:
+            report.unchanged += 1
+        session.flush()
+
+    for i, item in enumerate(data.get("updates") or []):
+        _import_update(session, item, i, report)
+
+    datasets = data.get("datasets") or {}
+    if not isinstance(datasets, dict):
+        raise ImportError_("datasets must be an object of key -> data")
+    for key, blob in datasets.items():
+        if not KEY_PATTERN.match(key):
+            raise ImportError_(f"datasets: bad key '{key}'")
+        row = session.get(Dataset, key)
+        if row is None:
+            session.add(Dataset(key=key, data=blob))
+            report.datasets += 1
+        elif row.data != blob:
+            row.data = blob
+            report.datasets += 1
+    session.flush()
+    return report
+
+
+def _hand_made_match(session: Session, row: dict[str, Any]) -> Entity | None:
+    english = row["name"].get("eng")
+    if not english or not row["game_id"]:
+        return None
+    return session.scalar(
+        select(Entity).where(
+            Entity.kind == row["kind"],
+            Entity.game_id.is_(None),
+            Entity.key.like(f"{row['kind']}.{COMMUNITY_MARK}%"),
+            func.lower(Entity.name["eng"].astext) == english.lower(),
+        )
+    )
+
+
+def _create(session: Session, row: dict[str, Any]) -> None:
+    section = KIND_SECTION[row["kind"]]
+    catalog_no = row["catalog_no"]
+    if catalog_no is not None:
+        clash = session.scalar(
+            select(Entity.id).where(Entity.section == section, Entity.catalog_no == catalog_no)
+        )
+        if clash:
+            catalog_no = None
+    entity = Entity(
+        id=uuid.uuid4(),
+        key=row["key"],
+        game_id=row["game_id"],
+        kind=row["kind"],
+        section=section,
+        catalog_no=catalog_no or _next_catalog_no(session, section),
+        visibility=row["visibility"],
+        added_in_patch=row["added_in_patch"],
+        icon=row["icon"],
+        name=row["name"],
+        description=row["description"],
+        notes=row["notes"],
+        game=row["game"],
+        override=row["override"],
+        locale_locks={},
+    )
+    english = row["name"].get("eng")
+    wanted = row["slug"] if isinstance(row["slug"], str) and row["slug"] else None
+    if wanted or english:
+        entity.slug = _unique_slug(session, entity, slugify(wanted or english))
+    session.add(entity)
+    session.flush()
+
+
+def _refresh(session: Session, entity: Entity, row: dict[str, Any], report: ImportReport) -> bool:
+    if entity.kind != row["kind"]:
+        raise ImportError_(f"{row['key']}: kind changed from {entity.kind} to {row['kind']}")
+    changed = False
+    for attr in ("game", "added_in_patch", "icon"):
+        if row[attr] is not None and getattr(entity, attr) != row[attr]:
+            setattr(entity, attr, row[attr])
+            changed = True
+    if row["game_id"] and entity.game_id != row["game_id"]:
+        entity.game_id = row["game_id"]
+        changed = True
+
+    was, wanted = entity.visibility, row["visibility"]
+    if was != wanted and "dormant" in (was, wanted):
+        if wanted == "public" and not (entity.name or {}).get("eng"):
+            wanted = "unnamed"
+        revision = Revision(
+            entity_id=entity.id,
+            author_id=None,
+            action="import",
+            status="approved",
+            patch={"visibility": wanted},
+            comment="Release state set by import.",
+            reviewed_at=datetime.now(UTC),
+        )
+        revision.diff = apply_changes(session, entity, revision.patch, source="import")
+        session.add(revision)
+        report.visibility_changes.append(f"{entity.key}: {was} -> {wanted}")
+        changed = True
+    return changed
+
+
+def _import_update(session: Session, item: Any, index: int, report: ImportReport) -> None:
+    where = f"updates[{index}]"
+    if not isinstance(item, dict) or not isinstance(item.get("key"), str):
+        raise ImportError_(f"{where}: needs a 'key'")
+    if item.get("change") not in CHANGE_TYPES:
+        raise ImportError_(f"{where}: unknown change '{item.get('change')}'")
+    try:
+        day = date.fromisoformat(item.get("date", ""))
+        summary = localized(item.get("summary"))
+    except (ValueError, TypeError) as exc:
+        raise ImportError_(f"{where}: {exc}") from None
+    entity = session.scalar(select(Entity).where(Entity.key == item.get("entity")))
+    if entity is None:
+        raise ImportError_(f"{where}: no entity '{item.get('entity')}'")
+    values = {
+        "entity_id": entity.id,
+        "date": day,
+        "patch": str(item.get("patch") or ""),
+        "change": item["change"],
+        "summary": summary,
+    }
+    update = session.scalar(select(Update).where(Update.key == item["key"]))
+    if update is None:
+        session.add(Update(key=item["key"], **values))
+        report.updates_created += 1
+    elif any(getattr(update, name) != value for name, value in values.items()):
+        for name, value in values.items():
+            setattr(update, name, value)
+        report.updates_updated += 1

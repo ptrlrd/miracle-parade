@@ -1,0 +1,441 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import Modal from "@/app/components/shell/Modal";
+import { Icon } from "@/app/components/shell/icons";
+import { NAV_ITEMS, NAV_TILE, type NavItem } from "@/app/components/shell/nav";
+import { useShellStrings } from "@/app/components/shell/strings";
+import { IconTile, Tag } from "@/app/components/ui";
+import { Link, useRouter } from "@/i18n/navigation";
+import type { SearchGroup, SearchResponse, SearchResult } from "@/lib/api";
+import { cn } from "@/lib/cn";
+import {
+  CRITTER_CATEGORIES,
+  FURNITURE_CATEGORIES,
+  type CritterCategory,
+  type FurnitureCategory,
+} from "@/types/game-data";
+import { OPEN_SEARCH_EVENT } from "./events";
+import { clearRecent, readRecent, rememberSearch } from "./recent";
+
+const DEBOUNCE_MS = 150;
+const PER_GROUP = 6;
+const MAX_QUERY = 80;
+const LIST_ID = "global-search-list";
+const optionId = (index: number) => `global-search-option-${index}`;
+
+type Item =
+  | { type: "result"; result: SearchResult }
+  | { type: "recent"; query: string }
+  | { type: "jump"; nav: NavItem };
+
+interface Section {
+  key: string;
+  label: string;
+  start: number;
+  items: Item[];
+}
+
+function isEditable(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  return target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName);
+}
+
+function isCritterCategory(value: string | undefined): value is CritterCategory {
+  return (CRITTER_CATEGORIES as readonly string[]).includes(value ?? "");
+}
+
+function isFurnitureCategory(value: string | undefined): value is FurnitureCategory {
+  return (FURNITURE_CATEGORIES as readonly string[]).includes(value ?? "");
+}
+
+function Highlight({ text, query }: { text: string; query: string }) {
+  const at = query ? text.toLowerCase().indexOf(query.toLowerCase()) : -1;
+  if (at < 0) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, at)}
+      <mark className="rounded-[4px] bg-action/60 px-px font-extrabold text-ink">{text.slice(at, at + query.length)}</mark>
+      {text.slice(at + query.length)}
+    </>
+  );
+}
+
+export default function GlobalSearch() {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    function onKeyDown(e: globalThis.KeyboardEvent) {
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setOpen((value) => !value);
+      } else if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey && !isEditable(e.target)) {
+        e.preventDefault();
+        setOpen(true);
+      }
+    }
+    const onOpen = () => setOpen(true);
+    document.addEventListener("keydown", onKeyDown);
+    window.addEventListener(OPEN_SEARCH_EVENT, onOpen);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener(OPEN_SEARCH_EVENT, onOpen);
+    };
+  }, []);
+
+  const close = useCallback(() => setOpen(false), []);
+  return open ? <SearchDialog onClose={close} /> : null;
+}
+
+function SearchDialog({ onClose }: { onClose: () => void }) {
+  const locale = useLocale();
+  const t = useTranslations();
+  const s = useShellStrings();
+  const router = useRouter();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+
+  const [query, setQuery] = useState("");
+  const [selected, setSelected] = useState(0);
+  const [recent, setRecent] = useState<string[]>(readRecent);
+  const [fetched, setFetched] = useState<{
+    query: string;
+    groups: SearchGroup[];
+    failed: boolean;
+  } | null>(null);
+
+  const trimmed = query.trim();
+  const active = trimmed.length > 0;
+  const loading = active && fetched?.query !== trimmed;
+  const failed = active && !loading && !!fetched?.failed;
+
+  useEffect(() => {
+    if (!active) return;
+    const controller = new AbortController();
+    const timer = setTimeout(() => {
+      const url = `/api/search?q=${encodeURIComponent(trimmed)}&lang=${locale}&limit=${PER_GROUP}`;
+      fetch(url, { signal: controller.signal })
+        .then((response) => {
+          if (!response.ok) throw new Error(`search ${response.status}`);
+          return response.json() as Promise<SearchResponse>;
+        })
+        .then((data) => setFetched({ query: trimmed, groups: data.groups, failed: false }))
+        .catch(() => {
+          if (!controller.signal.aborted) setFetched({ query: trimmed, groups: [], failed: true });
+        });
+    }, DEBOUNCE_MS);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [trimmed, active, locale]);
+
+  const sections = useMemo<Section[]>(() => {
+    const out: Section[] = [];
+    let start = 0;
+    const push = (key: string, label: string, items: Item[]) => {
+      if (items.length === 0) return;
+      out.push({ key, label, start, items });
+      start += items.length;
+    };
+    if (active) {
+      for (const group of fetched?.groups ?? []) {
+        push(
+          group.kind,
+          t(`kindsPlural.${group.kind}`),
+          group.results.map((result) => ({ type: "result", result })),
+        );
+      }
+    } else {
+      push(
+        "recent",
+        s.searchRecent,
+        recent.map((q) => ({ type: "recent", query: q })),
+      );
+      push(
+        "jump",
+        s.searchJump,
+        NAV_ITEMS.map((nav) => ({ type: "jump", nav })),
+      );
+    }
+    return out;
+  }, [active, fetched, recent, s, t]);
+
+  const items = useMemo(() => sections.flatMap((section) => section.items), [sections]);
+  const current = Math.min(selected, Math.max(items.length - 1, 0));
+  const currentItem: Item | undefined = items[current];
+
+  const [enterFor, setEnterFor] = useState<string | null>(null);
+  useEffect(() => {
+    if (enterFor === null || loading) return;
+    if (enterFor !== trimmed) return;
+    const first = items[0];
+    if (first?.type !== "result") return;
+    rememberSearch(trimmed);
+    onClose();
+    router.push(first.result.href);
+  }, [enterFor, loading, trimmed, items, onClose, router]);
+
+  useEffect(() => {
+    listRef.current
+      ?.querySelector<HTMLElement>(`#${optionId(current)}`)
+      ?.scrollIntoView({ block: "nearest" });
+  }, [current]);
+
+  function changeQuery(value: string) {
+    setQuery(value);
+    setSelected(0);
+    setEnterFor(null);
+  }
+
+  function commit() {
+    if (active) rememberSearch(trimmed);
+    onClose();
+  }
+
+  function activate(item: Item) {
+    if (item.type === "recent") {
+      changeQuery(item.query);
+      inputRef.current?.focus();
+      return;
+    }
+    commit();
+    router.push(item.type === "result" ? item.result.href : item.nav.href);
+  }
+
+  function onKeyDown(e: KeyboardEvent<HTMLDivElement>) {
+    if (e.nativeEvent.isComposing) return;
+    const last = items.length - 1;
+    switch (e.key) {
+      case "ArrowDown":
+        e.preventDefault();
+        if (last >= 0) setSelected(current >= last ? 0 : current + 1);
+        break;
+      case "ArrowUp":
+        e.preventDefault();
+        if (last >= 0) setSelected(current <= 0 ? last : current - 1);
+        break;
+      case "Home":
+        if (last >= 0 && active) {
+          e.preventDefault();
+          setSelected(0);
+        }
+        break;
+      case "End":
+        if (last >= 0 && active) {
+          e.preventDefault();
+          setSelected(last);
+        }
+        break;
+      case "Enter":
+        if (e.target instanceof HTMLButtonElement) break;
+        e.preventDefault();
+        if (loading) setEnterFor(trimmed);
+        else if (currentItem) activate(currentItem);
+        break;
+    }
+  }
+
+  const total = items.length;
+  const rowClass = (index: number) =>
+    cn(
+      "flex w-full cursor-pointer items-center gap-3 rounded-ctl px-2.5 py-1.5 text-left outline-none",
+      index === current && "bg-panel ring-2 ring-rule-strong ring-inset",
+    );
+
+  function renderItem(item: Item, index: number) {
+    const common = {
+      id: optionId(index),
+      role: "option" as const,
+      "aria-selected": index === current,
+      tabIndex: -1,
+      onMouseMove: () => setSelected(index),
+      className: rowClass(index),
+    };
+    if (item.type === "recent") {
+      return (
+        <button key={`recent-${item.query}`} type="button" {...common} onClick={() => activate(item)}>
+          <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-panel-edge text-ink">
+            <Icon name="history" />
+          </span>
+          <span className="min-w-0 flex-1 truncate text-small">{item.query}</span>
+        </button>
+      );
+    }
+    if (item.type === "jump") {
+      return (
+        <Link key={`jump-${item.nav.key}`} href={item.nav.href} {...common} onClick={commit}>
+          <span
+            className={cn(
+              "inline-flex size-10 shrink-0 items-center justify-center rounded-[0.875rem] border-[3px] border-snow text-ink",
+              NAV_TILE[item.nav.key],
+            )}
+          >
+            <Icon name={item.nav.key} />
+          </span>
+          <span className="min-w-0 flex-1 truncate font-display text-lead font-extrabold">
+            {t(`nav.${item.nav.key}`)}
+          </span>
+        </Link>
+      );
+    }
+    const { result } = item;
+    return (
+      <Link key={result.id} href={result.href} {...common} onClick={commit}>
+        <IconTile entity={result.art} size="md" className="size-10" />
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-small font-extrabold">
+            <Highlight text={result.name} query={trimmed} />
+          </span>
+          {result.description && (
+            <span className="block truncate text-fine text-muted">{result.description}</span>
+          )}
+        </span>
+        <Tag className="shrink-0">
+          {result.kind === "critter" && isCritterCategory(result.category)
+            ? t(`critterCategory.${result.category}`)
+            : result.kind === "furniture" && isFurnitureCategory(result.category)
+              ? t(`furnitureCategory.${result.category}`)
+              : t(`kinds.${result.kind}`)}
+        </Tag>
+      </Link>
+    );
+  }
+
+  return (
+    <Modal
+      onClose={onClose}
+      label={t("nav.search")}
+      initialFocus={inputRef}
+      className="items-start justify-center sm:px-6 sm:pt-[12vh]"
+    >
+      <div
+        onKeyDown={onKeyDown}
+        className="sheet flex h-dvh w-full flex-col overflow-hidden shadow-pop max-sm:rounded-none max-sm:border-0 sm:h-auto sm:max-h-[72vh] sm:max-w-xl"
+      >
+        <div className="m-2.5 mb-1 flex items-center gap-2 rounded-full border-2 border-line bg-paper py-1 pr-1.5 pl-4 transition-colors duration-150 has-[input:focus-visible]:border-ink">
+          <Icon name="search" className={cn("text-ink", loading && "animate-pulse")} />
+          <input
+            ref={inputRef}
+            type="text"
+            inputMode="search"
+            enterKeyHint="search"
+            value={query}
+            maxLength={MAX_QUERY}
+            onChange={(e) => changeQuery(e.target.value)}
+            placeholder={s.searchPlaceholder}
+            aria-label={t("nav.search")}
+            role="combobox"
+            aria-expanded={total > 0}
+            aria-controls={LIST_ID}
+            aria-activedescendant={currentItem ? optionId(current) : undefined}
+            aria-autocomplete="list"
+            autoComplete="off"
+            autoCapitalize="off"
+            spellCheck={false}
+            className="h-10 min-w-0 flex-1 bg-transparent text-base font-bold text-ink outline-none placeholder:font-semibold placeholder:text-muted"
+          />
+          {query && (
+            <button
+              type="button"
+              onClick={() => {
+                changeQuery("");
+                inputRef.current?.focus();
+              }}
+              aria-label={s.searchClear}
+              className="inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-ink hover:bg-raise"
+            >
+              <Icon name="close" className="size-4" />
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={s.close}
+            className="inline-flex min-h-10 shrink-0 cursor-pointer items-center rounded-full bg-panel-edge px-3 text-fine font-extrabold text-ink hover:brightness-95 sm:min-h-8"
+          >
+            <span className="sm:hidden">{s.cancel}</span>
+            <kbd className="hidden font-sans sm:inline">Esc</kbd>
+          </button>
+        </div>
+
+        {!active && recent.length > 0 && (
+          <div className="flex justify-end px-4 pt-2">
+            <button
+              type="button"
+              onClick={() => {
+                clearRecent();
+                setRecent([]);
+                setSelected(0);
+                inputRef.current?.focus();
+              }}
+              className="link cursor-pointer text-fine"
+            >
+              {s.searchClearRecentLong}
+            </button>
+          </div>
+        )}
+
+        <div
+          ref={listRef}
+          id={LIST_ID}
+          role="listbox"
+          aria-label={t("nav.search")}
+          aria-busy={loading}
+          className={cn(
+            "min-h-0 flex-1 overflow-y-auto overscroll-contain p-2 transition-opacity",
+            loading && total > 0 && "opacity-60",
+          )}
+        >
+          {sections.map((section) => (
+            <div key={section.key} role="group" aria-label={section.label} className="mb-1">
+              <div
+                role="presentation"
+                aria-hidden
+                className="mx-2.5 mt-2 mb-1 border-b-4 border-dotted border-line pb-0.5 font-display text-small font-extrabold text-ink"
+              >
+                {section.label}
+              </div>
+              {section.items.map((item, i) => renderItem(item, section.start + i))}
+            </div>
+          ))}
+
+          {active && !loading && total === 0 && (
+            <div className="px-4 py-10 text-center">
+              <p className="text-small text-ink">
+                {failed ? (
+                  s.searchError
+                ) : (
+                  <>
+                    {s.searchNoResults} <span className="font-extrabold">“{trimmed}”</span>
+                  </>
+                )}
+              </p>
+              {!failed && <p className="mt-1 text-fine text-muted">{s.searchNoResultsHint}</p>}
+            </div>
+          )}
+          {active && loading && total === 0 && (
+            <p className="px-4 py-10 text-center text-sm text-muted">{s.searchLoading}...</p>
+          )}
+        </div>
+
+        <p role="status" aria-live="polite" className="sr-only">
+          {active && !loading ? `${total} ${s.searchResultCount}` : ""}
+        </p>
+
+        <div className="hidden items-center gap-4 border-t-2 border-panel bg-panel/60 px-4 py-2 text-fine text-muted sm:flex">
+          <span>
+            <kbd className="font-sans font-extrabold text-ink">↑↓</kbd> {s.hintNavigate}
+          </span>
+          <span>
+            <kbd className="font-sans font-extrabold text-ink">Enter</kbd> {s.hintOpen}
+          </span>
+          <span>
+            <kbd className="font-sans font-extrabold text-ink">Esc</kbd> {s.hintClose}
+          </span>
+        </div>
+      </div>
+    </Modal>
+  );
+}

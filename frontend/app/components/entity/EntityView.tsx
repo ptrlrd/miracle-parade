@@ -1,0 +1,900 @@
+import { Fragment, type ReactNode } from "react";
+import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { FoundToggle } from "@/app/components/found";
+import { FieldValue, LeafHeading, Markdown, Rarity, Tag, type LeafTone } from "@/app/components/ui";
+import { getBacklinks, listEntities, refOf, resolveRef, resolveRefs } from "@/lib/api";
+import type { BacklinkRelation } from "@/lib/api";
+import { HTML_LANG } from "@/i18n/locales";
+import { splitSections } from "@/lib/markdown";
+import { localize } from "@/lib/localize";
+import type {
+  Birthday,
+  CritterCategory,
+  Entity,
+  Field,
+  HourRange,
+  Planetoid,
+  Recipe,
+  Season,
+  Weather,
+} from "@/types/game-data";
+import {
+  ArticleTabs,
+  Contents,
+  Crumbs,
+  EntityLink,
+  EntityLinks,
+  HourStrip,
+  Infobox,
+  LocalizedField,
+  Note,
+  PrevNext,
+  RelRow,
+  SeasonChips,
+  SeasonWords,
+  TimeWords,
+  UnknownNote,
+  WeatherChips,
+  WeatherWords,
+  hourRange,
+  joinList,
+  useBirthdayFormat,
+  useTypeLabel,
+  type InfoGroup,
+} from "./sections";
+import { detailStrings } from "./strings";
+
+interface Materials {
+  items: Entity[];
+  qty: Record<string, number>;
+}
+
+async function resolveMaterials(recipe: Recipe): Promise<Materials> {
+  const resolved = await Promise.all(recipe.materials.map((m) => resolveRef(m.item)));
+  const items: Entity[] = [];
+  const qty: Record<string, number> = {};
+  recipe.materials.forEach((material, index) => {
+    const item = resolved[index];
+    if (!item) return;
+    items.push(item);
+    qty[item.id] = material.qty;
+  });
+  return { items, qty };
+}
+
+async function getSiblings(entity: Entity): Promise<{ prev: Entity | null; next: Entity | null }> {
+  const all: Entity[] = await listEntities(entity.kind);
+  const index = all.findIndex((e) => e.id === entity.id);
+  if (index < 0) return { prev: null, next: null };
+  return { prev: all[index - 1] ?? null, next: all[index + 1] ?? null };
+}
+
+interface SpawnAnswer {
+  planetoids: Planetoid[];
+  seasons?: readonly Season[];
+  hours?: readonly HourRange[];
+  weather?: readonly Weather[];
+}
+
+interface Group {
+  key: string;
+  title: string;
+  entities: Entity[];
+}
+
+interface Section {
+  id: string;
+  title: string;
+  tone: LeafTone;
+  body: ReactNode;
+}
+
+const isUnknown = (...fields: Field<unknown>[]) => fields.some((field) => field.value === null);
+
+function Value<T>({ field, children }: { field: Field<T>; children?: (value: T) => ReactNode }) {
+  return (
+    <FieldValue field={field} showSource addAffordance={false}>
+      {children}
+    </FieldValue>
+  );
+}
+
+function Price({ field }: { field: Field<number> }) {
+  return <Value field={field} />;
+}
+
+function BirthdayValue({ field }: { field: Field<Birthday> }) {
+  const format = useBirthdayFormat();
+  return <Value field={field}>{(value) => format(value)}</Value>;
+}
+
+function TypeChip({ entity }: { entity: Entity }) {
+  return <Tag>{useTypeLabel(entity)}</Tag>;
+}
+
+function TypeWord({ entity }: { entity: Entity }) {
+  return <>{useTypeLabel(entity)}</>;
+}
+
+function Para({ children }: { children: ReactNode }) {
+  return <p className="mb-3 max-w-[68ch] text-base leading-[1.6] sm:text-lead">{children}</p>;
+}
+
+function SubHeading({ children, count }: { children: ReactNode; count?: number }) {
+  return (
+    <h3 className="mt-4 mb-2 flex items-baseline gap-2 first:mt-0">
+      {children}
+      {count !== undefined && (
+        <span className="font-sans text-fine font-bold text-muted tabular-nums">{count}</span>
+      )}
+    </h3>
+  );
+}
+
+function WhereTable({
+  planetoids,
+  head,
+  biomeLabel,
+}: {
+  planetoids: Planetoid[];
+  head: [string, string, string];
+  biomeLabel: (planetoid: Planetoid) => string;
+}) {
+  return (
+    <div className="overflow-x-auto rounded-ctl">
+      <table className="wiki-table">
+        <thead>
+          <tr>
+            {head.map((label) => (
+              <th key={label} scope="col">
+                {label}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {planetoids.map((planetoid) => (
+            <tr key={planetoid.id}>
+              <th scope="row" className="font-semibold sm:whitespace-nowrap">
+                <EntityLink entity={planetoid} icon />
+              </th>
+              <td>{biomeLabel(planetoid)}</td>
+              <td className="min-w-28">
+                <LocalizedField field={planetoid.unlock} />
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function MaterialsTable({ materials, head }: { materials: Materials; head: [string, string] }) {
+  return (
+    <div className="max-w-[35rem] overflow-x-auto rounded-ctl">
+      <table className="wiki-table">
+        <thead>
+          <tr>
+            <th scope="col">{head[0]}</th>
+            <th scope="col" className="text-right!">
+              {head[1]}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {materials.items.map((item) => (
+            <tr key={item.id}>
+              <th scope="row" className="font-semibold">
+                <EntityLink entity={item} icon />
+              </th>
+              <td className="text-right font-extrabold">×{materials.qty[item.id]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function FactTable({ rows }: { rows: { label: string; value: ReactNode }[] }) {
+  return (
+    <div className="mt-3 max-w-[35rem] overflow-x-auto rounded-ctl">
+      <table className="wiki-table">
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.label}>
+              <th scope="row" className="w-2/5 bg-panel! font-display font-extrabold">
+                {row.label}
+              </th>
+              <td>{row.value}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+const CRITTER_GROUPS: CritterCategory[] = ["fish", "bug", "critter"];
+
+const RELATION_TONE: Record<BacklinkRelation, LeafTone> = {
+  lovedBy: "neighbors",
+  likedBy: "neighbors",
+  usedIn: "recipes",
+  craftedFrom: "recipes",
+  spawnsHere: "gallery",
+  foundHere: "gallery",
+};
+
+export async function EntityView({ entity }: { entity: Entity }) {
+  const [locale, t, format, backlinks, siblings] = await Promise.all([
+    getLocale(),
+    getTranslations(),
+    getFormatter(),
+    getBacklinks(refOf(entity)),
+    getSiblings(entity),
+  ]);
+  const s = detailStrings(locale);
+  const name = localize(entity.name, locale);
+  const description = localize(entity.description, locale);
+  const notes = localize(entity.notes, locale);
+
+  const linked = (relation: BacklinkRelation): Entity[] =>
+    backlinks.find((group) => group.relation === relation)?.entities ?? [];
+
+  let shown: BacklinkRelation[] = ["lovedBy", "likedBy", "usedIn", "craftedFrom"];
+
+  const rich = {
+    b: (chunks: ReactNode) => <b className="font-extrabold">{chunks}</b>,
+    i: (chunks: ReactNode) => <i>{chunks}</i>,
+  };
+  const quiet = (text: string) => <p className="text-muted">{text}</p>;
+  const biomeLabel = (planetoid: Planetoid) => t(`biome.${planetoid.biome}`);
+  const whereHead: [string, string, string] = [t("kinds.planetoid"), s.biome, s.acquisition.planetoid];
+  const added = [
+    ...(entity.extra ?? []).map((row) => ({
+      label: localize(row.label, locale),
+      value: <span className="whitespace-pre-line">{localize(row.value, locale)}</span>,
+    })),
+    ...(entity.addedInPatch
+      ? [{ label: s.added, value: t("shell.changePatch", { patch: entity.addedInPatch }) }]
+      : []),
+  ];
+
+  const chips: ReactNode[] = [<TypeChip key="type" entity={entity} />];
+  if (entity.community) chips.push(<Tag key="community">{t("detail.community")}</Tag>);
+  const lead: ReactNode[] = [];
+  const sections: Section[] = [];
+  let groups: InfoGroup[] = [];
+  let hasUnknown = false;
+
+  switch (entity.kind) {
+    case "neighbor": {
+      const [loved, liked] = await Promise.all([
+        resolveRefs(entity.lovedGifts),
+        resolveRefs(entity.likedGifts),
+      ]);
+      hasUnknown = isUnknown(entity.birthday, entity.personality, entity.unlock);
+      const personality = entity.personality.value;
+      if (personality) chips.push(<Tag key="personality">{t(`personality.${personality}`)}</Tag>);
+      lead.push(
+        personality
+          ? t.rich("detail.lead.neighbor", {
+              ...rich,
+              name,
+              personality: t(`personality.${personality}`).toLowerCase(),
+            })
+          : t.rich("detail.lead.neighborPlain", { ...rich, name }),
+      );
+      if (entity.birthday.value) {
+        lead.push(
+          t("detail.lead.birthday", {
+            date: format.dateTime(new Date(Date.UTC(2024, entity.birthday.value.month - 1, entity.birthday.value.day)), {
+              month: "long",
+              day: "numeric",
+              timeZone: "UTC",
+            }),
+          }),
+        );
+      }
+      if (loved.length > 0) {
+        lead.push(
+          t.rich("detail.lead.loves", { gifts: () => <EntityLinks entities={loved} /> }),
+        );
+      }
+      groups = [
+        {
+          title: s.details,
+          rows: [
+            { label: s.personality, value: <Value field={entity.personality}>{(value) => t(`personality.${value}`)}</Value> },
+            { label: s.birthday, value: <BirthdayValue field={entity.birthday} /> },
+            ...added,
+          ],
+        },
+        {
+          title: s.giftsTitle,
+          rows: [
+            ...(loved.length > 0 ? [{ label: s.lovedGifts, value: <EntityLinks entities={loved} /> }] : []),
+            ...(liked.length > 0 ? [{ label: s.likedGifts, value: <EntityLinks entities={liked} /> }] : []),
+          ],
+        },
+      ];
+      sections.push(
+        {
+          id: "gifts",
+          title: s.giftsTitle,
+          tone: "neighbors",
+          body:
+            loved.length + liked.length === 0 ? (
+              quiet(s.noGifts)
+            ) : (
+              <>
+                {loved.length > 0 && (
+                  <>
+                    <SubHeading count={loved.length}>{s.lovedGifts}</SubHeading>
+                    <RelRow entities={loved} />
+                  </>
+                )}
+                {liked.length > 0 && (
+                  <>
+                    <SubHeading count={liked.length}>{s.likedGifts}</SubHeading>
+                    <RelRow entities={liked} />
+                  </>
+                )}
+              </>
+            ),
+        },
+        {
+          id: "meet",
+          title: s.acquisition.neighbor,
+          tone: "gallery",
+          body: (
+            <Para>
+              <LocalizedField field={entity.unlock} />
+            </Para>
+          ),
+        },
+      );
+      break;
+    }
+
+    case "critter": {
+      const rules: SpawnAnswer[] = await Promise.all(
+        entity.spawn.map(async (rule) => ({
+          planetoids: await resolveRefs(rule.biomes),
+          seasons: rule.seasons,
+          hours: rule.hours,
+          weather: rule.weather,
+        })),
+      );
+      const places = [...new Map(rules.flatMap((rule) => rule.planetoids).map((p) => [p.id, p])).values()];
+      hasUnknown = isUnknown(entity.rarity, entity.sellPrice) || places.some((p) => isUnknown(p.unlock));
+      chips.push(
+        <Tag key="rarity">
+          <Rarity rarity={entity.rarity.value} className="h-3.5" />
+        </Tag>,
+      );
+      lead.push(t.rich("detail.lead.critter", { ...rich, name, type: s.critterNoun[entity.category] }));
+      if (places.length > 0) {
+        lead.push(t.rich("detail.lead.foundOn", { places: () => <EntityLinks entities={places} /> }));
+      }
+      if (entity.sellPrice.value !== null) {
+        lead.push(t("detail.lead.sells", { price: format.number(entity.sellPrice.value) }));
+      }
+      const single = rules.length === 1 ? rules[0] : null;
+      const varies = (
+        <a href="#when" className="link">
+          {s.varies}
+        </a>
+      );
+      groups = [
+        {
+          title: s.details,
+          rows: [
+            { label: s.type, value: <TypeWord entity={entity} /> },
+            { label: s.rarity, value: entity.rarity.value === null ? <Value field={entity.rarity} /> : <Rarity rarity={entity.rarity.value} /> },
+            { label: s.sellPrice, value: <Price field={entity.sellPrice} /> },
+          ],
+        },
+        {
+          title: s.availability,
+          rows: [
+            { label: s.where, value: places.length > 0 ? <EntityLinks entities={places} /> : s.noSpawn },
+            ...(rules.length > 0
+              ? [
+                  { label: s.season, value: single ? <SeasonWords seasons={single.seasons} /> : varies },
+                  { label: s.time, value: single ? <TimeWords hours={single.hours} /> : varies },
+                  { label: s.weather, value: single ? <WeatherWords weather={single.weather} /> : varies },
+                ]
+              : []),
+            ...added,
+          ],
+        },
+      ];
+      sections.push({
+        id: "where",
+        title: s.whereTitle,
+        tone: "gallery",
+        body:
+          places.length === 0 ? (
+            quiet(s.noSpawn)
+          ) : (
+            <WhereTable planetoids={places} head={whereHead} biomeLabel={biomeLabel} />
+          ),
+      });
+      if (rules.length > 0) {
+        sections.push({
+          id: "when",
+          title: s.whenTitle,
+          tone: "starsea",
+          body: rules.map((rule, index) => (
+            <div key={index} className={index > 0 ? "mt-5 border-t-4 border-dotted border-line pt-4" : undefined}>
+              {rules.length > 1 && rule.planetoids.length > 0 && (
+                <p className="mb-2 font-extrabold">
+                  {t.rich("detail.onPlaces", {
+                    places: () =>
+                      joinList(
+                        locale,
+                        rule.planetoids.map((p) => localize(p.name, locale)),
+                      ),
+                  })}
+                </p>
+              )}
+              <div className="flex flex-wrap gap-1.5">
+                <SeasonChips seasons={rule.seasons} />
+              </div>
+              <div className="mt-1.5 flex flex-wrap gap-1.5">
+                <WeatherChips weather={rule.weather} />
+              </div>
+              <HourStrip hours={rule.hours} />
+              <Note>
+                {rule.hours && rule.hours.length > 0
+                  ? t.rich("detail.outDuring", {
+                      ...rich,
+                      ranges: new Intl.ListFormat(HTML_LANG[locale], { type: "conjunction", style: "narrow" })
+                        .format(rule.hours.map(hourRange)),
+                    })
+                  : s.outAllDay}{" "}
+                {rule.weather && rule.weather.length > 0 && rule.weather.length < 4
+                  ? t("detail.onlyWeather", {
+                      weather: rule.weather.map((kind) => t(`weather.${kind}`)).join(", "),
+                    })
+                  : s.anyWeatherNote}
+              </Note>
+            </div>
+          )),
+        });
+      }
+      break;
+    }
+
+    case "crop": {
+      hasUnknown = isUnknown(entity.growthDays, entity.regrows, entity.seedPrice, entity.sellPrice);
+      lead.push(t.rich("detail.lead.crop", { ...rich, name }));
+      if (entity.seasons.length > 0 && entity.seasons.length < 4) {
+        lead.push(
+          t("detail.lead.plantIn", {
+            seasons: new Intl.ListFormat(HTML_LANG[locale], { type: "conjunction" }).format(
+              entity.seasons.map((season) => t(`season.${season}`)),
+            ),
+          }),
+        );
+      }
+      if (entity.sellPrice.value !== null) {
+        lead.push(t("detail.lead.sells", { price: format.number(entity.sellPrice.value) }));
+      }
+      const growth = (
+        <Value field={entity.growthDays}>
+          {(value) => `${value} ${value === 1 ? s.day : s.days}`}
+        </Value>
+      );
+      groups = [
+        {
+          title: s.details,
+          rows: [
+            { label: s.type, value: <TypeWord entity={entity} /> },
+            { label: s.sellPrice, value: <Price field={entity.sellPrice} /> },
+            { label: s.seedPrice, value: <Price field={entity.seedPrice} /> },
+          ],
+        },
+        {
+          title: s.growing,
+          rows: [
+            { label: s.growIn, value: <SeasonWords seasons={entity.seasons} /> },
+            { label: s.growthTime, value: growth },
+            { label: s.regrows, value: <Value field={entity.regrows} /> },
+            ...added,
+          ],
+        },
+      ];
+      sections.push({
+        id: "grow",
+        title: s.acquisition.crop,
+        tone: "gallery",
+        body: (
+          <>
+            <div className="flex flex-wrap gap-1.5">
+              <SeasonChips seasons={entity.seasons} />
+            </div>
+            <FactTable
+              rows={[
+                { label: s.growthTime, value: growth },
+                { label: s.regrows, value: <Value field={entity.regrows} /> },
+                { label: s.seedPrice, value: <Price field={entity.seedPrice} /> },
+                { label: s.sellPrice, value: <Price field={entity.sellPrice} /> },
+              ]}
+            />
+          </>
+        ),
+      });
+      break;
+    }
+
+    case "forage": {
+      const planetoids = await resolveRefs(entity.locations);
+      hasUnknown = isUnknown(entity.sellPrice) || planetoids.some((p) => isUnknown(p.unlock));
+      lead.push(t.rich("detail.lead.forage", { ...rich, name }));
+      if (planetoids.length > 0) {
+        lead.push(t.rich("detail.lead.foundOn", { places: () => <EntityLinks entities={planetoids} /> }));
+      }
+      if (entity.sellPrice.value !== null) {
+        lead.push(t("detail.lead.sells", { price: format.number(entity.sellPrice.value) }));
+      }
+      groups = [
+        {
+          title: s.details,
+          rows: [
+            { label: s.type, value: <TypeWord entity={entity} /> },
+            { label: s.sellPrice, value: <Price field={entity.sellPrice} /> },
+          ],
+        },
+        {
+          title: s.availability,
+          rows: [
+            { label: s.where, value: planetoids.length > 0 ? <EntityLinks entities={planetoids} /> : s.noSpawn },
+            { label: s.season, value: <SeasonWords seasons={entity.seasons} /> },
+            ...added,
+          ],
+        },
+      ];
+      sections.push(
+        {
+          id: "where",
+          title: s.whereTitle,
+          tone: "gallery",
+          body:
+            planetoids.length === 0 ? (
+              quiet(s.noSpawn)
+            ) : (
+              <WhereTable planetoids={planetoids} head={whereHead} biomeLabel={biomeLabel} />
+            ),
+        },
+        {
+          id: "when",
+          title: s.whenTitle,
+          tone: "starsea",
+          body: (
+            <div className="flex flex-wrap gap-1.5">
+              <SeasonChips seasons={entity.seasons} />
+            </div>
+          ),
+        },
+      );
+      break;
+    }
+
+    case "furniture": {
+      const recipes = linked("craftedFrom").filter((e): e is Recipe => e.kind === "recipe");
+      if (entity.recipe) {
+        const own = await resolveRef(entity.recipe);
+        if (own && !recipes.some((recipe) => recipe.id === own.id)) recipes.unshift(own);
+      }
+      const crafting = await Promise.all(
+        recipes.map(async (recipe) => ({ recipe, materials: await resolveMaterials(recipe) })),
+      );
+      shown = shown.filter((relation) => relation !== "craftedFrom");
+      hasUnknown =
+        isUnknown(entity.setTheme, entity.size, entity.sellPrice) ||
+        recipes.some((recipe) => isUnknown(recipe.unlock));
+      const category = s.furnitureCategory[entity.category];
+      chips.push(<Tag key="category">{category}</Tag>);
+      lead.push(t.rich("detail.lead.furniture", { ...rich, name, category: category.toLowerCase() }));
+      if (entity.setTheme.value) lead.push(t("detail.lead.set", { set: entity.setTheme.value }));
+      if (entity.sellPrice.value !== null) {
+        lead.push(t("detail.lead.sells", { price: format.number(entity.sellPrice.value) }));
+      }
+      groups = [
+        {
+          title: s.details,
+          rows: [
+            { label: s.category, value: category },
+            { label: s.set, value: <Value field={entity.setTheme} /> },
+            {
+              label: s.size,
+              value: <Value field={entity.size}>{(value) => `${value.w} × ${value.h} ${s.tiles}`}</Value>,
+            },
+            ...(entity.buyPrice && entity.buyPrice.value !== null
+              ? [{ label: s.buyPrice, value: <Price field={entity.buyPrice} /> }]
+              : []),
+            { label: s.sellPrice, value: <Price field={entity.sellPrice} /> },
+            ...added,
+          ],
+        },
+        {
+          title: s.crafting,
+          rows: recipes.map((recipe) => ({
+            label: t("kinds.recipe"),
+            value: <EntityLink entity={recipe} />,
+          })),
+        },
+      ];
+      sections.push({
+        id: "get",
+        title: s.acquisition.furniture,
+        tone: "furniture",
+        body:
+          crafting.length === 0
+            ? quiet(s.notCraftable)
+            : crafting.map(({ recipe, materials }) => (
+                <Fragment key={recipe.id}>
+                  <SubHeading>
+                    <EntityLink entity={recipe} />
+                  </SubHeading>
+                  {materials.items.length > 0 ? (
+                    <MaterialsTable materials={materials} head={[s.material, s.quantity]} />
+                  ) : (
+                    quiet(s.noMaterials)
+                  )}
+                  <p className="mt-2.5 text-small">
+                    <span className="font-extrabold">{s.learnedFrom}:</span>{" "}
+                    <LocalizedField field={recipe.unlock} />
+                  </p>
+                </Fragment>
+              )),
+      });
+      break;
+    }
+
+    case "recipe": {
+      const [output, materials] = await Promise.all([
+        entity.output ? resolveRef(entity.output) : Promise.resolve(null),
+        resolveMaterials(entity),
+      ]);
+      hasUnknown = isUnknown(entity.unlock);
+      lead.push(t.rich("detail.lead.recipe", { ...rich, name }));
+      if (output) {
+        lead.push(t.rich("detail.lead.makes", { output: () => <EntityLink entity={output} /> }));
+      }
+      groups = [
+        {
+          title: s.details,
+          rows: [
+            { label: s.type, value: <TypeWord entity={entity} /> },
+            ...(output
+              ? [
+                  {
+                    label: s.makes,
+                    value: (
+                      <>
+                        <EntityLink entity={output} />
+                        {entity.outputQty > 1 && <span className="font-extrabold"> ×{entity.outputQty}</span>}
+                      </>
+                    ),
+                  },
+                ]
+              : []),
+            ...(materials.items.length > 0 || output
+              ? [{ label: s.materialCount, value: materials.items.length }]
+              : []),
+            ...added,
+          ],
+        },
+      ];
+      sections.push(
+        ...(materials.items.length > 0 || output
+          ? [
+              {
+                id: "materials",
+                title: s.materialCount,
+                tone: "recipes" as const,
+                body:
+                  materials.items.length > 0 ? (
+                    <MaterialsTable materials={materials} head={[s.material, s.quantity]} />
+                  ) : (
+                    quiet(s.noMaterials)
+                  ),
+              },
+            ]
+          : []),
+        ...(output
+          ? [
+              {
+                id: "makes",
+                title: s.makes,
+                tone: "furniture" as const,
+                body: <RelRow entities={[output]} qty={{ [output.id]: entity.outputQty }} />,
+              },
+            ]
+          : []),
+        {
+          id: "learn",
+          title: s.learnedFrom,
+          tone: "gallery",
+          body: (
+            <Para>
+              <LocalizedField field={entity.unlock} />
+            </Para>
+          ),
+        },
+      );
+      break;
+    }
+
+    case "planetoid": {
+      const critters = linked("spawnsHere");
+      const living: Group[] = [
+        ...CRITTER_GROUPS.map((category) => ({
+          key: category,
+          title: s[`${category}Group`],
+          entities: critters.filter((e) => e.kind === "critter" && e.category === category),
+        })),
+        { key: "forage", title: t("kindsPlural.forage"), entities: linked("foundHere") },
+      ].filter((group) => group.entities.length > 0);
+      const total = living.reduce((sum, group) => sum + group.entities.length, 0);
+      hasUnknown = isUnknown(entity.unlock);
+      const hasBiome = entity.biome !== "unknown";
+      if (hasBiome) chips.push(<Tag key="biome">{t(`biome.${entity.biome}`)}</Tag>);
+      lead.push(
+        hasBiome
+          ? t.rich("detail.lead.planetoid", {
+              ...rich,
+              name,
+              biome: t(`biome.${entity.biome}`).toLowerCase(),
+            })
+          : t.rich("detail.lead.planetoidPlain", { ...rich, name }),
+      );
+      if (total > 0) lead.push(t("detail.lead.lives", { count: total }));
+      groups = [
+        {
+          title: s.details,
+          rows: [
+            { label: s.type, value: <TypeWord entity={entity} /> },
+            ...(hasBiome ? [{ label: s.biome, value: t(`biome.${entity.biome}`) }] : []),
+            ...added,
+          ],
+        },
+        {
+          title: s.livesTitle,
+          rows: living.map((group) => ({ label: group.title, value: group.entities.length })),
+        },
+      ];
+      sections.push(
+        {
+          id: "reach",
+          title: s.acquisition.planetoid,
+          tone: "starsea",
+          body: (
+            <Para>
+              <LocalizedField field={entity.unlock} />
+            </Para>
+          ),
+        },
+        {
+          id: "lives",
+          title: s.livesTitle,
+          tone: "gallery",
+          body:
+            living.length === 0
+              ? quiet(s.nothingLives)
+              : living.map((group) => (
+                  <Fragment key={group.key}>
+                    <SubHeading count={group.entities.length}>{group.title}</SubHeading>
+                    <RelRow entities={group.entities} />
+                  </Fragment>
+                )),
+        },
+      );
+      break;
+    }
+  }
+
+  for (const relation of shown) {
+    const entities = linked(relation);
+    if (entities.length === 0) continue;
+    sections.push({
+      id: `rel-${relation}`,
+      title: t(`relation.${relation}`),
+      tone: RELATION_TONE[relation],
+      body: <RelRow entities={entities} />,
+    });
+  }
+  if (notes) {
+    const written = splitSections(notes);
+    if (written.intro) {
+      sections.push({
+        id: "notes",
+        title: s.notes,
+        tone: "action",
+        body: <Markdown>{written.intro}</Markdown>,
+      });
+    }
+    const taken = new Set(sections.map((section) => section.id));
+    for (const section of written.sections) {
+      let id = section.id;
+      for (let n = 2; taken.has(id); n++) id = `${section.id}-${n}`;
+      taken.add(id);
+      sections.push({
+        id,
+        title: section.title,
+        tone: "action",
+        body: section.body ? <Markdown>{section.body}</Markdown> : null,
+      });
+    }
+  }
+
+  return (
+    <div className="container-page">
+      <Crumbs entity={entity} />
+      <ArticleTabs entity={entity} />
+      <article className="sheet p-3.5 sm:p-[1.625rem]">
+        <div className="grid grid-cols-1 gap-x-7 gap-y-4 lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[auto_1fr]">
+          <header className="min-w-0 lg:col-start-1 lg:row-start-1">
+            <h1>{name}</h1>
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              {chips}
+              <FoundToggle
+                variant="pill"
+                id={entity.id}
+                kind={entity.kind}
+                name={name}
+                className="min-h-9 text-small sm:hidden"
+              />
+            </div>
+          </header>
+
+          <Infobox
+            entity={entity}
+            groups={groups}
+            className="lg:col-start-2 lg:row-span-2 lg:row-start-1"
+          />
+
+          <div className="min-w-0 lg:col-start-1 lg:row-start-2">
+            <Para>
+              {lead.map((sentence, index) => (
+                <Fragment key={index}>
+                  {index > 0 && " "}
+                  {sentence}
+                </Fragment>
+              ))}
+            </Para>
+            {description && <Para>{description}</Para>}
+            {hasUnknown && <UnknownNote className="mb-3" />}
+            {sections.length > 1 && (
+              <Contents items={sections.map(({ id, title }) => ({ id, title }))} />
+            )}
+
+            {sections.map((section) => (
+              <section
+                key={section.id}
+                id={section.id}
+                aria-labelledby={`${section.id}-title`}
+                className="mt-[1.625rem]"
+              >
+                <LeafHeading
+                  id={`${section.id}-title`}
+                  title={section.title}
+                  tone={section.tone}
+                  variant="article"
+                />
+                {section.body}
+              </section>
+            ))}
+
+            <PrevNext prev={siblings.prev} next={siblings.next} />
+          </div>
+        </div>
+      </article>
+    </div>
+  );
+}

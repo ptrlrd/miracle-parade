@@ -1,0 +1,201 @@
+import type { Locale } from "@/i18n/locales";
+
+export type { Locale };
+
+export type Localized = Partial<Record<Locale, string>>;
+
+export interface Field<T> {
+  game?: T;
+  override?: T;
+  value: T | null;
+}
+
+export const ENTITY_KINDS = [
+  "neighbor",
+  "critter",
+  "crop",
+  "forage",
+  "furniture",
+  "recipe",
+  "planetoid",
+] as const;
+export type EntityKind = (typeof ENTITY_KINDS)[number];
+
+export interface EntityRef<K extends EntityKind = EntityKind> {
+  kind: K;
+  id: string;
+}
+
+export const VISIBILITIES = ["public", "unnamed", "held", "dormant"] as const;
+export type Visibility = (typeof VISIBILITIES)[number];
+export type HiddenVisibility = Exclude<Visibility, "public">;
+
+export interface ExtraDetail {
+  label: Localized;
+  value: Localized;
+}
+
+export interface EntityBase<K extends EntityKind = EntityKind> {
+  extra?: ExtraDetail[];
+  id: string;
+  gameId?: string;
+  slug: string;
+  kind: K;
+  catalogNo: number;
+  name: Localized;
+  description: Localized;
+  icon?: string;
+  visibility: Visibility;
+  addedInPatch?: string;
+  notes?: Localized;
+  community?: boolean;
+}
+
+
+export const SEASONS = ["spring", "summer", "autumn", "winter"] as const;
+export type Season = (typeof SEASONS)[number];
+
+export const WEATHERS = ["clear", "rain", "snow", "mist", "starfall"] as const;
+export type Weather = (typeof WEATHERS)[number];
+
+export const BIOMES = [
+  "meadow",
+  "forest",
+  "shore",
+  "desert",
+  "tundra",
+  "cavern",
+  "unknown",
+] as const;
+export type Biome = (typeof BIOMES)[number];
+
+export const RARITIES = [1, 2, 3, 4, 5] as const;
+export type Rarity = (typeof RARITIES)[number];
+
+export type HourRange = [start: number, end: number];
+
+
+export const PERSONALITIES = [
+  "cheerful",
+  "sleepy",
+  "bookish",
+  "sporty",
+  "grumpy",
+  "dreamy",
+] as const;
+export type Personality = (typeof PERSONALITIES)[number];
+
+export interface Birthday {
+  month: number;
+  day: number;
+}
+
+export interface Neighbor extends EntityBase<"neighbor"> {
+  personality: Field<Personality>;
+  birthday: Field<Birthday>;
+  lovedGifts: EntityRef[];
+  likedGifts: EntityRef[];
+  unlock: Field<Localized>;
+}
+
+
+export const CRITTER_CATEGORIES = ["fish", "bug", "critter"] as const;
+export type CritterCategory = (typeof CRITTER_CATEGORIES)[number];
+
+export interface SpawnRule {
+  biomes: EntityRef<"planetoid">[];
+  seasons?: Season[];
+  hours?: HourRange[];
+  weather?: Weather[];
+}
+
+export interface Critter extends EntityBase<"critter"> {
+  category: CritterCategory;
+  rarity: Field<Rarity>;
+  sellPrice: Field<number>;
+  spawn: SpawnRule[];
+}
+
+export interface Crop extends EntityBase<"crop"> {
+  seasons: Season[];
+  growthDays: Field<number>;
+  regrows: Field<boolean>;
+  seedPrice: Field<number>;
+  sellPrice: Field<number>;
+}
+
+export interface Forage extends EntityBase<"forage"> {
+  locations: EntityRef<"planetoid">[];
+  seasons?: Season[];
+  sellPrice: Field<number>;
+}
+
+
+export const FURNITURE_CATEGORIES = [
+  "basic",
+  "functional",
+  "fixtures",
+  "decor",
+  "greenery",
+  "outdoor",
+  "facilities",
+  "plants",
+  "other",
+] as const;
+export type FurnitureCategory = (typeof FURNITURE_CATEGORIES)[number];
+
+export interface Furniture extends EntityBase<"furniture"> {
+  setTheme: Field<string>;
+  category: FurnitureCategory;
+  size: Field<{ w: number; h: number }>;
+  buyPrice?: Field<number>;
+  sellPrice: Field<number>;
+  recipe?: EntityRef<"recipe">;
+}
+
+export interface RecipeMaterial {
+  item: EntityRef;
+  qty: number;
+}
+
+export interface Recipe extends EntityBase<"recipe"> {
+  output?: EntityRef;
+  outputQty: number;
+  materials: RecipeMaterial[];
+  unlock: Field<Localized>;
+}
+
+
+export interface Planetoid extends EntityBase<"planetoid"> {
+  biome: Biome;
+  unlock: Field<Localized>;
+}
+
+
+export interface EntityByKind {
+  neighbor: Neighbor;
+  critter: Critter;
+  crop: Crop;
+  forage: Forage;
+  furniture: Furniture;
+  recipe: Recipe;
+  planetoid: Planetoid;
+}
+export type Entity = EntityByKind[EntityKind];
+
+export const GALLERY_KINDS = ["critter", "crop", "forage"] as const;
+export type GalleryKind = (typeof GALLERY_KINDS)[number];
+export type GalleryEntity = EntityByKind[GalleryKind];
+
+
+export const CHANGE_TYPES = ["added", "updated", "corrected", "verified"] as const;
+export type ChangeType = (typeof CHANGE_TYPES)[number];
+
+export interface UpdateEntry {
+  id: string;
+  date: string;
+  patch: string;
+  entity: EntityRef;
+  change: ChangeType;
+  summary: Localized;
+}

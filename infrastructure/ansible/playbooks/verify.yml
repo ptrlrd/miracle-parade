@@ -1,0 +1,37 @@
+---
+
+- name: Verify the deployment
+  hosts: prod_origins
+  gather_facts: false
+  tasks:
+    - name: Containers and their health
+      become: true
+      command: docker ps --filter name=miracleparade --filter name=web-server --format '{{ '{{' }}.Names{{ '}}' }}  {{ '{{' }}.Status{{ '}}' }}'
+      register: containers
+      changed_when: false
+
+    - name: Show containers
+      debug:
+        msg: "{{ containers.stdout_lines }}"
+
+    - name: Requests through nginx
+      uri:
+        url: "http://127.0.0.1{{ item.path }}"
+        headers:
+          Host: "{{ item.host }}"
+        status_code: "{{ item.status }}"
+        follow_redirects: none
+      loop:
+        - { host: miracleparade.com, path: "/", status: 200 }
+        - { host: miracleparade.com, path: "/gallery", status: 200 }
+        - { host: miracleparade.com, path: "/jpn/guides", status: 200 }
+        - { host: miracleparade.com, path: "/sitemap.xml", status: 200 }
+        - { host: miracleparade.com, path: "/no-such-page", status: 404 }
+        - { host: miracleparade.com, path: "/api/me", status: 401 }
+        - { host: miracleparade.com, path: "/metrics", status: 403 }
+        - { host: www.miracleparade.com, path: "/news", status: 301 }
+        - { host: api.miracleparade.com, path: "/v1/health", status: 200 }
+        - { host: api.miracleparade.com, path: "/v1/critter?limit=1", status: 200 }
+        - { host: api.miracleparade.com, path: "/api/slugs", status: 404 }
+      loop_control:
+        label: "{{ item.host }}{{ item.path }} -> {{ item.status }}"

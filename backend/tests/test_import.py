@@ -1,0 +1,174 @@
+import json
+from pathlib import Path
+
+import pytest
+from sqlalchemy import func, select
+
+from app.models import Entity, Revision, SlugHistory, Update
+from app.services.importer import ImportError_, import_data
+from tests.data import UNNAMED_KEY, sample
+
+
+def snapshot(db) -> list[tuple]:
+    db.expire_all()
+    rows = db.scalars(select(Entity).order_by(Entity.key)).all()
+    return [
+        (
+            e.id,
+            e.key,
+            e.game_id,
+            e.slug,
+            e.catalog_no,
+            e.visibility,
+            json.dumps([e.name, e.description, e.game, e.override], sort_keys=True),
+        )
+        for e in rows
+    ]
+
+
+def count(db, model) -> int:
+    return db.scalar(select(func.count()).select_from(model))
+
+
+def test_import_is_idempotent(db, anon):
+    first = import_data(db, sample())
+    db.commit()
+    assert (first.created, first.updated, first.unchanged) == (12, 0, 0)
+    assert first.updates_created == 3
+    before = snapshot(db)
+    public_before = anon.get("/api/critter").json()
+
+    second = import_data(db, sample())
+    db.commit()
+    assert (second.created, second.updated, second.unchanged) == (0, 0, 12)
+    assert (second.updates_created, second.updates_updated) == (0, 0)
+    assert snapshot(db) == before
+    assert anon.get("/api/critter").json() == public_before
+    assert (count(db, Entity), count(db, Update), count(db, Revision)) == (12, 3, 0)
+    assert count(db, SlugHistory) == 0
+
+
+def test_real_rows_come_in_by_game_id_without_a_name(db, seeded):
+    row = db.scalars(select(Entity).where(Entity.game_id == UNNAMED_KEY)).one()
+    assert (row.key, row.visibility, row.slug, row.name) == (UNNAMED_KEY, "unnamed", None, {})
+    assert row.game == {"category": "fish", "sellPrice": 77, "internalTag": "fish_x"}
+    numbers = db.scalars(select(Entity.catalog_no).where(Entity.section == "gallery")).all()
+    assert sorted(numbers) == [1, 2, 3, 4, 5]
+
+
+def test_reimport_refreshes_facts_but_keeps_editor_work(db, seeded, login, anon):
+    senior = login("senior_editor")
+    senior.post(
+        f"/api/editor/entities/{UNNAMED_KEY}/edits",
+        json={"name": {"eng": "Glass Minnow"}, "override": {"sellPrice": 80}},
+    )
+    data = sample()
+    row = next(e for e in data["entities"] if e.get("gameId") == UNNAMED_KEY)
+    row["game"]["sellPrice"] = 90
+    koi = next(e for e in data["entities"] if e.get("key") == "critter.starlit-koi")
+    koi["name"] = {"eng": "Overwritten?"}
+    report = import_data(db, data)
+    db.commit()
+    assert (report.created, report.updated, report.unchanged) == (0, 1, 11)
+
+    minnow = anon.get("/api/critter/glass-minnow").json()
+    assert minnow["visibility"] == "public"
+    assert minnow["sellPrice"] == {"game": 90, "override": 80, "value": 80}
+    assert anon.get("/api/critter/starlit-koi").json()["name"]["eng"] == "Starlit Koi"
+
+
+def test_only_an_import_lifts_dormant_and_it_leaves_a_revision(db, seeded, login, anon):
+    data = sample()
+    ray = next(e for e in data["entities"] if e.get("key") == "critter.void-ray")
+    ray["visibility"] = "held"
+    report = import_data(db, data)
+    db.commit()
+    assert report.visibility_changes == ["critter.void-ray: dormant -> held"]
+    revision = db.scalars(select(Revision)).one()
+    assert (revision.action, revision.author_id, revision.status) == ("import", None, "approved")
+    assert revision.diff == [{"path": "visibility", "before": "dormant", "after": "held"}]
+    assert anon.get("/api/critter/void-ray").status_code == 404
+    senior = login("senior_editor")
+    released = senior.post(
+        "/api/editor/entities/critter.void-ray/visibility", json={"visibility": "public"}
+    )
+    assert released.status_code == 200
+    assert anon.get("/api/critter/void-ray").status_code == 200
+
+
+def test_import_can_mark_an_entity_dormant(db, seeded, anon):
+    data = sample()
+    next(e for e in data["entities"] if e.get("key") == "crop.moon-melon")["visibility"] = "dormant"
+    import_data(db, data)
+    db.commit()
+    assert anon.get("/api/crop/moon-melon").status_code == 404
+    assert anon.get("/api/crop").json() == []
+
+
+def test_a_lifted_dormant_entity_without_a_name_waits_in_the_naming_queue(db):
+    row = {"gameId": "40001_item_x", "kind": "forage", "visibility": "dormant", "game": {}}
+    import_data(db, {"format": 1, "entities": [row]})
+    report = import_data(db, {"format": 1, "entities": [{**row, "visibility": "unnamed"}]})
+    db.commit()
+    assert report.visibility_changes == ["40001_item_x: dormant -> unnamed"]
+    assert db.scalars(select(Entity)).one().visibility == "unnamed"
+
+
+@pytest.mark.parametrize(
+    "row",
+    [
+        {"kind": "critter", "visibility": "unnamed"},
+        {"key": "x.y", "kind": "dragon"},
+        {"key": "x.y", "kind": "critter", "visibility": "secret"},
+        {"key": "x.y", "kind": "critter", "visibility": "public"},
+        {"key": "x.y", "kind": "critter", "visibility": "unnamed", "name": {"eng": "Named"}},
+        {"key": "x.y", "kind": "critter", "game": {"sellPrice": "cheap"}},
+        {"key": "x.y", "kind": "critter", "game": {"sellPrice": {"game": 1, "value": 1}}},
+        {"key": "x.y", "kind": "critter", "override": {"category": "fish"}},
+        {"key": "bad key!", "kind": "critter"},
+    ],
+)
+def test_invalid_rows_are_refused_and_nothing_is_written(db, row):
+    good = {"key": "crop.ok", "kind": "crop", "visibility": "unnamed", "game": {}}
+    with pytest.raises(ImportError_):
+        import_data(db, {"format": 1, "entities": [good, row]})
+    db.rollback()
+    assert count(db, Entity) == 0
+
+
+def test_exported_frontend_fixtures_import_cleanly_and_leak_nothing(db, anon):
+    path = Path(__file__).parent.parent / "seed" / "fixtures.json"
+    if not path.exists():
+        pytest.skip("run `npm run export:fixtures` in frontend/ first")
+    data = json.loads(path.read_text(encoding="utf-8"))
+    report = import_data(db, data)
+    db.commit()
+    assert report.created == len(data["entities"])
+    again = import_data(db, data)
+    db.commit()
+    assert (again.created, again.updated) == (0, 0)
+    kinds = ["neighbor", "critter", "crop", "forage", "furniture", "recipe", "planetoid"]
+    counts = {kind: len(anon.get(f"/api/{kind}").json()) for kind in kinds}
+    assert counts == {
+        "neighbor": 12,
+        "critter": 18,
+        "crop": 8,
+        "forage": 8,
+        "furniture": 12,
+        "recipe": 10,
+        "planetoid": 6,
+    }
+    assert len(anon.get("/api/updates").json()) == 8
+    urls = [f"/api/{kind}" for kind in kinds] + [
+        "/api/slugs",
+        "/api/updates",
+        "/api/search?q=void&limit=20",
+        "/api/search?q=nebula&limit=20",
+        "/api/planetoid/planetoid.pearl-shoal/backlinks",
+        "/api/entities?ids=critter.void-ray,furniture.nebula-throne",
+    ]
+    for url in urls:
+        body = anon.get(url).json()
+        text = json.dumps(body["groups"] if "search" in url else body, ensure_ascii=False)
+        for marker in ["void-ray", "Void Ray", "nebula-throne", "Nebula Throne"]:
+            assert marker not in text, (marker, url)

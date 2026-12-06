@@ -1,0 +1,2626 @@
+{
+  "format": 1,
+  "entities": [
+    {
+      "key": "neighbor.mochi",
+      "kind": "neighbor",
+      "visibility": "public",
+      "slug": "mochi",
+      "catalogNo": 1,
+      "name": {
+        "eng": "Mochi",
+        "jpn": "モチ"
+      },
+      "description": {
+        "eng": "The first neighbor to greet you. Bakes too much and shares all of it."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "personality": "cheerful",
+        "birthday": {
+          "month": 3,
+          "day": 14
+        },
+        "lovedGifts": [
+          {
+            "kind": "crop",
+            "id": "crop.sugar-turnip"
+          },
+          {
+            "kind": "crop",
+            "id": "crop.puff-wheat"
+          }
+        ],
+        "likedGifts": [
+          {
+            "kind": "crop",
+            "id": "crop.bramble-berry"
+          },
+          {
+            "kind": "furniture",
+            "id": "furniture.cottage-stove"
+          }
+        ],
+        "unlock": {
+          "eng": "Lives in Clover Hollow from the start."
+        }
+      }
+    },
+    {
+      "key": "neighbor.pim",
+      "kind": "neighbor",
+      "visibility": "public",
+      "slug": "pim",
+      "catalogNo": 2,
+      "name": {
+        "eng": "Pim",
+        "jpn": "ピム"
+      },
+      "description": {
+        "eng": "Always halfway through a nap. Knows the best shady spots on every planetoid."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "personality": "sleepy",
+        "birthday": {
+          "month": 11,
+          "day": 2
+        },
+        "lovedGifts": [
+          {
+            "kind": "furniture",
+            "id": "furniture.seaside-hammock"
+          },
+          {
+            "kind": "critter",
+            "id": "critter.lullaby-moth"
+          }
+        ],
+        "likedGifts": [
+          {
+            "kind": "forage",
+            "id": "forage.cotton-tuft"
+          },
+          {
+            "kind": "crop",
+            "id": "crop.moon-melon"
+          }
+        ],
+        "unlock": {
+          "eng": "Lives in Clover Hollow from the start."
+        }
+      }
+    },
+    {
+      "key": "neighbor.juniper",
+      "kind": "neighbor",
+      "visibility": "public",
+      "slug": "juniper",
+      "catalogNo": 3,
+      "name": {
+        "eng": "Juniper"
+      },
+      "description": {
+        "eng": "A patient gardener who names every plant and remembers all of them."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "personality": "dreamy",
+        "birthday": {
+          "month": 4,
+          "day": 22
+        },
+        "lovedGifts": [
+          {
+            "kind": "crop",
+            "id": "crop.moon-melon"
+          },
+          {
+            "kind": "forage",
+            "id": "forage.glow-mushroom"
+          }
+        ],
+        "likedGifts": [
+          {
+            "kind": "crop",
+            "id": "crop.star-carrot"
+          },
+          {
+            "kind": "critter",
+            "id": "critter.honeybell-bee"
+          }
+        ],
+        "unlock": {
+          "eng": "Moves in after you harvest 10 crops."
+        }
+      }
+    },
+    {
+      "key": "neighbor.bracken",
+      "kind": "neighbor",
+      "visibility": "public",
+      "slug": "bracken",
+      "catalogNo": 4,
+      "name": {
+        "eng": "Bracken"
+      },
+      "description": {
+        "eng": "Gruff woodcutter with a soft spot for small birds. Pretends not to like company."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "personality": "grumpy",
+        "birthday": {
+          "month": 10,
+          "day": 9
+        },
+        "lovedGifts": [
+          {
+            "kind": "forage",
+            "id": "forage.pine-resin"
+          },
+          {
+            "kind": "critter",
+            "id": "critter.puffball-sparrow"
+          }
+        ],
+        "likedGifts": [
+          {
+            "kind": "forage",
+            "id": "forage.driftwood"
+          },
+          {
+            "kind": "furniture",
+            "id": "furniture.cottage-chair"
+          }
+        ],
+        "unlock": {
+          "eng": "Meet him on Mossy Reach."
+        }
+      }
+    },
+    {
+      "key": "neighbor.sorrel",
+      "kind": "neighbor",
+      "visibility": "public",
+      "slug": "sorrel",
+      "catalogNo": 5,
+      "name": {
+        "eng": "Sorrel"
+      },
+      "description": {
+        "eng": "Runs laps around the planetoid before breakfast and wants you to join."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "personality": "sporty",
+        "birthday": {
+          "month": 7,
+          "day": 5
+        },
+        "lovedGifts": [
+          {
+            "kind": "crop",
+            "id": "crop.star-carrot"
+          },
+          {
+            "kind": "crop",
+            "id": "crop.honey-corn"
+          }
+        ],
+        "likedGifts": [
+          {
+            "kind": "critter",
+            "id": "critter.tumble-hedgehog"
+          },
+          {
+            "kind": "crop",
+            "id": "crop.sugar-turnip"
+          }
+        ],
+        "unlock": {
+          "eng": "Moves in after the star bridge is repaired."
+        }
+      }
+    },
+    {
+      "key": "neighbor.nilo",
+      "kind": "neighbor",
+      "visibility": "public",
+      "slug": "nilo",
+      "catalogNo": 6,
+      "name": {
+        "eng": "Nilo",
+        "jpn": "ニロ"
+      },
+      "description": {
+        "eng": "A quiet angler who talks to the fish and insists they talk back."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "personality": "dreamy",
+        "birthday": {
+          "month": 6,
+          "day": 18
+        },
+        "lovedGifts": [
+          {
+            "kind": "critter",
+            "id": "critter.starlit-koi"
+          },
+          {
+            "kind": "critter",
+            "id": "critter.comet-carp"
+          }
+        ],
+        "likedGifts": [
+          {
+            "kind": "critter",
+            "id": "critter.moonfin-minnow"
+          },
+          {
+            "kind": "forage",
+            "id": "forage.sea-glass"
+          }
+        ],
+        "unlock": {
+          "eng": "Meet him at the lagoon on Pearl Shoal."
+        }
+      }
+    },
+    {
+      "key": "neighbor.tansy",
+      "kind": "neighbor",
+      "visibility": "public",
+      "slug": "tansy",
+      "catalogNo": 7,
+      "name": {
+        "eng": "Tansy"
+      },
+      "description": {
+        "eng": "Collects bugs, sketches them and lets every one of them go again."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "personality": "cheerful",
+        "birthday": {
+          "month": 5,
+          "day": 30
+        },
+        "lovedGifts": [
+          {
+            "kind": "critter",
+            "id": "critter.aurora-butterfly"
+          },
+          {
+            "kind": "critter",
+            "id": "critter.ember-firefly"
+          }
+        ],
+        "likedGifts": [
+          {
+            "kind": "critter",
+            "id": "critter.dewdrop-ladybug"
+          },
+          {
+            "kind": "critter",
+            "id": "critter.honeybell-bee"
+          }
+        ],
+        "unlock": {
+          "eng": "Moves in after you log 5 bugs in the gallery."
+        }
+      }
+    },
+    {
+      "key": "neighbor.quill",
+      "kind": "neighbor",
+      "visibility": "public",
+      "slug": "quill",
+      "catalogNo": 8,
+      "name": {
+        "eng": "Quill"
+      },
+      "description": {
+        "eng": "Keeps the planetoid's tiny library. Lends books and expects reviews."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "personality": "bookish",
+        "birthday": {
+          "month": 1,
+          "day": 28
+        },
+        "lovedGifts": [
+          {
+            "kind": "furniture",
+            "id": "furniture.cottage-bookshelf"
+          },
+          {
+            "kind": "furniture",
+            "id": "furniture.stargazer-lamp"
+          }
+        ],
+        "likedGifts": [
+          {
+            "kind": "forage",
+            "id": "forage.pine-resin"
+          },
+          {
+            "kind": "crop",
+            "id": "crop.frost-radish"
+          }
+        ],
+        "unlock": {
+          "eng": "Moves in after you place 15 furniture items."
+        }
+      },
+      "override": {
+        "birthday": {
+          "month": 1,
+          "day": 27
+        }
+      }
+    },
+    {
+      "key": "neighbor.odette",
+      "kind": "neighbor",
+      "visibility": "public",
+      "slug": "odette",
+      "catalogNo": 9,
+      "name": {
+        "eng": "Odette",
+        "jpn": "オデット"
+      },
+      "description": {
+        "eng": "An amateur astronomer who stays up all night charting the Starsea."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "personality": "bookish",
+        "birthday": {
+          "month": 12,
+          "day": 21
+        },
+        "lovedGifts": [
+          {
+            "kind": "furniture",
+            "id": "furniture.stargazer-telescope"
+          },
+          {
+            "kind": "forage",
+            "id": "forage.amber-shard"
+          }
+        ],
+        "likedGifts": [
+          {
+            "kind": "critter",
+            "id": "critter.starlit-koi"
+          },
+          {
+            "kind": "forage",
+            "id": "forage.snow-crystal"
+          }
+        ],
+        "unlock": {
+          "eng": "Meet her during the first starfall night."
+        }
+      }
+    },
+    {
+      "key": "neighbor.fennick",
+      "kind": "neighbor",
+      "visibility": "public",
+      "slug": "fennick",
+      "catalogNo": 10,
+      "name": {
+        "eng": "Fennick"
+      },
+      "description": {
+        "eng": "A traveling trader from the dunes with a story for every item in his pack."
+      },
+      "addedInPatch": "0.2",
+      "game": {
+        "personality": "cheerful",
+        "birthday": {
+          "month": 8,
+          "day": 12
+        },
+        "lovedGifts": [
+          {
+            "kind": "forage",
+            "id": "forage.amber-shard"
+          },
+          {
+            "kind": "critter",
+            "id": "critter.dune-gecko"
+          }
+        ],
+        "likedGifts": [
+          {
+            "kind": "critter",
+            "id": "critter.thistle-beetle"
+          },
+          {
+            "kind": "crop",
+            "id": "crop.sun-pumpkin"
+          }
+        ],
+        "unlock": {
+          "eng": "Meet him on Amber Dunes."
+        }
+      }
+    },
+    {
+      "key": "neighbor.marlow",
+      "kind": "neighbor",
+      "visibility": "public",
+      "slug": "marlow",
+      "catalogNo": 11,
+      "name": {
+        "eng": "Marlow"
+      },
+      "description": {
+        "eng": "Beachcomber and tinkerer. Turns whatever washes ashore into something useful."
+      },
+      "addedInPatch": "0.2",
+      "game": {
+        "birthday": {
+          "month": 9,
+          "day": 3
+        },
+        "lovedGifts": [
+          {
+            "kind": "forage",
+            "id": "forage.sea-glass"
+          },
+          {
+            "kind": "furniture",
+            "id": "furniture.shell-chime"
+          }
+        ],
+        "likedGifts": [
+          {
+            "kind": "forage",
+            "id": "forage.driftwood"
+          },
+          {
+            "kind": "critter",
+            "id": "critter.glassy-eel"
+          }
+        ],
+        "unlock": {
+          "eng": "Moves in after you unlock Pearl Shoal."
+        }
+      }
+    },
+    {
+      "key": "neighbor.zuzu",
+      "kind": "neighbor",
+      "visibility": "public",
+      "slug": "zuzu",
+      "catalogNo": 12,
+      "name": {
+        "eng": "Zuzu"
+      },
+      "description": {
+        "eng": "Wears three scarves at once and still says it is not that cold."
+      },
+      "addedInPatch": "0.2",
+      "game": {
+        "personality": "sleepy",
+        "lovedGifts": [
+          {
+            "kind": "forage",
+            "id": "forage.snow-crystal"
+          },
+          {
+            "kind": "critter",
+            "id": "critter.snowcap-owl"
+          }
+        ],
+        "likedGifts": [
+          {
+            "kind": "crop",
+            "id": "crop.frost-radish"
+          },
+          {
+            "kind": "furniture",
+            "id": "furniture.cottage-stove"
+          }
+        ]
+      }
+    },
+    {
+      "key": "critter.moonfin-minnow",
+      "kind": "critter",
+      "visibility": "public",
+      "slug": "moonfin-minnow",
+      "catalogNo": 1,
+      "name": {
+        "eng": "Moonfin Minnow",
+        "jpn": "つきひれメダカ"
+      },
+      "description": {
+        "eng": "A tiny silver fish with a crescent-shaped tail. Swims in friendly schools."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "category": "fish",
+        "rarity": 1,
+        "sellPrice": 30,
+        "spawn": [
+          {
+            "biomes": [
+              {
+                "kind": "planetoid",
+                "id": "planetoid.clover-hollow"
+              },
+              {
+                "kind": "planetoid",
+                "id": "planetoid.mossy-reach"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "critter.pebble-guppy",
+      "kind": "critter",
+      "visibility": "public",
+      "slug": "pebble-guppy",
+      "catalogNo": 2,
+      "name": {
+        "eng": "Pebble Guppy"
+      },
+      "description": {
+        "eng": "Speckled like a river stone and just as easy to overlook."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "category": "fish",
+        "rarity": 1,
+        "sellPrice": 40,
+        "spawn": [
+          {
+            "biomes": [
+              {
+                "kind": "planetoid",
+                "id": "planetoid.clover-hollow"
+              }
+            ],
+            "seasons": [
+              "spring",
+              "summer"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "critter.starlit-koi",
+      "kind": "critter",
+      "visibility": "public",
+      "slug": "starlit-koi",
+      "catalogNo": 3,
+      "name": {
+        "eng": "Starlit Koi",
+        "jpn": "ほしあかりゴイ"
+      },
+      "description": {
+        "eng": "A graceful koi whose scales shimmer like a clear night sky."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "category": "fish",
+        "rarity": 3,
+        "sellPrice": 450,
+        "spawn": [
+          {
+            "biomes": [
+              {
+                "kind": "planetoid",
+                "id": "planetoid.clover-hollow"
+              },
+              {
+                "kind": "planetoid",
+                "id": "planetoid.mossy-reach"
+              }
+            ],
+            "hours": [
+              [
+                19,
+                4
+              ]
+            ],
+            "weather": [
+              "clear",
+              "starfall"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "critter.comet-carp",
+      "kind": "critter",
+      "visibility": "public",
+      "slug": "comet-carp",
+      "catalogNo": 4,
+      "name": {
+        "eng": "Comet Carp"
+      },
+      "description": {
+        "eng": "Leaves a streak of bubbles behind it. Only seems to appear when stars are falling."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "category": "fish",
+        "rarity": 4,
+        "sellPrice": 1200,
+        "spawn": [
+          {
+            "biomes": [
+              {
+                "kind": "planetoid",
+                "id": "planetoid.pearl-shoal"
+              }
+            ],
+            "hours": [
+              [
+                20,
+                3
+              ]
+            ],
+            "weather": [
+              "starfall"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "critter.glassy-eel",
+      "kind": "critter",
+      "visibility": "public",
+      "slug": "glassy-eel",
+      "catalogNo": 5,
+      "name": {
+        "eng": "Glassy Eel"
+      },
+      "description": {
+        "eng": "Almost see-through. You notice its shadow before you notice the eel."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "category": "fish",
+        "rarity": 2,
+        "sellPrice": 180,
+        "spawn": [
+          {
+            "biomes": [
+              {
+                "kind": "planetoid",
+                "id": "planetoid.pearl-shoal"
+              }
+            ],
+            "seasons": [
+              "summer",
+              "autumn"
+            ],
+            "hours": [
+              [
+                16,
+                23
+              ]
+            ]
+          },
+          {
+            "biomes": [
+              {
+                "kind": "planetoid",
+                "id": "planetoid.glimmer-grotto"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "critter.lantern-angler",
+      "kind": "critter",
+      "visibility": "public",
+      "slug": "lantern-angler",
+      "catalogNo": 6,
+      "name": {
+        "eng": "Lantern Angler"
+      },
+      "description": {
+        "eng": "Carries its own little lamp through the dark cave pools."
+      },
+      "addedInPatch": "0.3",
+      "game": {
+        "category": "fish",
+        "rarity": 5,
+        "spawn": [
+          {
+            "biomes": [
+              {
+                "kind": "planetoid",
+                "id": "planetoid.glimmer-grotto"
+              }
+            ],
+            "hours": [
+              [
+                0,
+                6
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "critter.dewdrop-ladybug",
+      "kind": "critter",
+      "visibility": "public",
+      "slug": "dewdrop-ladybug",
+      "catalogNo": 7,
+      "name": {
+        "eng": "Dewdrop Ladybug"
+      },
+      "description": {
+        "eng": "Its spots look like fresh drops of morning dew."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "category": "bug",
+        "rarity": 1,
+        "sellPrice": 25,
+        "spawn": [
+          {
+            "biomes": [
+              {
+                "kind": "planetoid",
+                "id": "planetoid.clover-hollow"
+              }
+            ],
+            "seasons": [
+              "spring",
+              "summer"
+            ],
+            "hours": [
+              [
+                6,
+                12
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "critter.honeybell-bee",
+      "kind": "critter",
+      "visibility": "public",
+      "slug": "honeybell-bee",
+      "catalogNo": 8,
+      "name": {
+        "eng": "Honeybell Bee",
+        "jpn": "ハニーベルバチ"
+      },
+      "description": {
+        "eng": "A round, fuzzy bee that hums a soft bell-like note as it flies."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "category": "bug",
+        "rarity": 2,
+        "sellPrice": 90,
+        "spawn": [
+          {
+            "biomes": [
+              {
+                "kind": "planetoid",
+                "id": "planetoid.clover-hollow"
+              },
+              {
+                "kind": "planetoid",
+                "id": "planetoid.mossy-reach"
+              }
+            ],
+            "seasons": [
+              "spring",
+              "summer"
+            ],
+            "hours": [
+              [
+                8,
+                17
+              ]
+            ],
+            "weather": [
+              "clear"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "critter.lullaby-moth",
+      "kind": "critter",
+      "visibility": "public",
+      "slug": "lullaby-moth",
+      "catalogNo": 9,
+      "name": {
+        "eng": "Lullaby Moth"
+      },
+      "description": {
+        "eng": "Soft grey wings with a pattern like closed eyes. Drawn to lamplight."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "category": "bug",
+        "rarity": 2,
+        "sellPrice": 110,
+        "spawn": [
+          {
+            "biomes": [
+              {
+                "kind": "planetoid",
+                "id": "planetoid.mossy-reach"
+              }
+            ],
+            "hours": [
+              [
+                20,
+                5
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "critter.ember-firefly",
+      "kind": "critter",
+      "visibility": "public",
+      "slug": "ember-firefly",
+      "catalogNo": 10,
+      "name": {
+        "eng": "Ember Firefly"
+      },
+      "description": {
+        "eng": "Glows a warm orange rather than green. Gathers near water on summer nights."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "category": "bug",
+        "rarity": 3,
+        "sellPrice": 300,
+        "spawn": [
+          {
+            "biomes": [
+              {
+                "kind": "planetoid",
+                "id": "planetoid.clover-hollow"
+              },
+              {
+                "kind": "planetoid",
+                "id": "planetoid.pearl-shoal"
+              }
+            ],
+            "seasons": [
+              "summer"
+            ],
+            "hours": [
+              [
+                19,
+                2
+              ]
+            ],
+            "weather": [
+              "clear",
+              "mist"
+            ]
+          }
+        ]
+      },
+      "override": {
+        "sellPrice": 280
+      }
+    },
+    {
+      "key": "critter.thistle-beetle",
+      "kind": "critter",
+      "visibility": "public",
+      "slug": "thistle-beetle",
+      "catalogNo": 11,
+      "name": {
+        "eng": "Thistle Beetle"
+      },
+      "description": {
+        "eng": "A spiky little beetle that rolls into a ball when startled."
+      },
+      "addedInPatch": "0.2",
+      "game": {
+        "category": "bug",
+        "rarity": 2,
+        "sellPrice": 150,
+        "spawn": [
+          {
+            "biomes": [
+              {
+                "kind": "planetoid",
+                "id": "planetoid.amber-dunes"
+              }
+            ],
+            "hours": [
+              [
+                5,
+                10
+              ],
+              [
+                17,
+                21
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "critter.aurora-butterfly",
+      "kind": "critter",
+      "visibility": "public",
+      "slug": "aurora-butterfly",
+      "catalogNo": 12,
+      "name": {
+        "eng": "Aurora Butterfly"
+      },
+      "description": {
+        "eng": "Its wings shift between green and violet as it turns in the cold air."
+      },
+      "addedInPatch": "0.2",
+      "game": {
+        "category": "bug",
+        "rarity": 4,
+        "sellPrice": 900,
+        "spawn": [
+          {
+            "biomes": [
+              {
+                "kind": "planetoid",
+                "id": "planetoid.frostwhistle"
+              }
+            ],
+            "seasons": [
+              "winter"
+            ],
+            "weather": [
+              "clear"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "critter.puffball-sparrow",
+      "kind": "critter",
+      "visibility": "public",
+      "slug": "puffball-sparrow",
+      "catalogNo": 13,
+      "name": {
+        "eng": "Puffball Sparrow",
+        "jpn": "ふわふわスズメ"
+      },
+      "description": {
+        "eng": "More fluff than bird. Hops along fences looking for crumbs."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "category": "critter",
+        "rarity": 1,
+        "sellPrice": 50,
+        "spawn": [
+          {
+            "biomes": [
+              {
+                "kind": "planetoid",
+                "id": "planetoid.clover-hollow"
+              },
+              {
+                "kind": "planetoid",
+                "id": "planetoid.mossy-reach"
+              }
+            ],
+            "hours": [
+              [
+                6,
+                18
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "critter.tumble-hedgehog",
+      "kind": "critter",
+      "visibility": "public",
+      "slug": "tumble-hedgehog",
+      "catalogNo": 14,
+      "name": {
+        "eng": "Tumble Hedgehog"
+      },
+      "description": {
+        "eng": "Curls up and rolls downhill for fun, then walks back up to do it again."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "category": "critter",
+        "rarity": 2,
+        "sellPrice": 160,
+        "spawn": [
+          {
+            "biomes": [
+              {
+                "kind": "planetoid",
+                "id": "planetoid.mossy-reach"
+              }
+            ],
+            "seasons": [
+              "spring",
+              "autumn"
+            ],
+            "hours": [
+              [
+                18,
+                24
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "critter.mosshop-frog",
+      "kind": "critter",
+      "visibility": "public",
+      "slug": "mosshop-frog",
+      "catalogNo": 15,
+      "name": {
+        "eng": "Mosshop Frog"
+      },
+      "description": {
+        "eng": "A small frog with a patch of real moss growing on its back. Loves rain."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "category": "critter",
+        "rarity": 2,
+        "sellPrice": 120,
+        "spawn": [
+          {
+            "biomes": [
+              {
+                "kind": "planetoid",
+                "id": "planetoid.mossy-reach"
+              },
+              {
+                "kind": "planetoid",
+                "id": "planetoid.clover-hollow"
+              }
+            ],
+            "weather": [
+              "rain",
+              "mist"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "critter.dune-gecko",
+      "kind": "critter",
+      "visibility": "public",
+      "slug": "dune-gecko",
+      "catalogNo": 16,
+      "name": {
+        "eng": "Dune Gecko"
+      },
+      "description": {
+        "eng": "Sand-colored and quick. Basks on warm rocks in the afternoon."
+      },
+      "addedInPatch": "0.2",
+      "game": {
+        "category": "critter",
+        "rarity": 3,
+        "sellPrice": 340,
+        "spawn": [
+          {
+            "biomes": [
+              {
+                "kind": "planetoid",
+                "id": "planetoid.amber-dunes"
+              }
+            ],
+            "hours": [
+              [
+                11,
+                17
+              ]
+            ],
+            "weather": [
+              "clear"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "critter.snowcap-owl",
+      "kind": "critter",
+      "visibility": "public",
+      "slug": "snowcap-owl",
+      "catalogNo": 17,
+      "name": {
+        "eng": "Snowcap Owl"
+      },
+      "description": {
+        "eng": "A round white owl that watches travelers from the top of ice pillars."
+      },
+      "addedInPatch": "0.2",
+      "game": {
+        "category": "critter",
+        "sellPrice": 800,
+        "spawn": [
+          {
+            "biomes": [
+              {
+                "kind": "planetoid",
+                "id": "planetoid.frostwhistle"
+              }
+            ],
+            "hours": [
+              [
+                21,
+                5
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "critter.crystal-snail",
+      "kind": "critter",
+      "visibility": "public",
+      "slug": "crystal-snail",
+      "catalogNo": 18,
+      "name": {
+        "eng": "Crystal Snail"
+      },
+      "description": {
+        "eng": "Its shell is a slow-growing crystal. Leaves a faintly glittering trail."
+      },
+      "addedInPatch": "0.3",
+      "game": {
+        "category": "critter",
+        "rarity": 4,
+        "sellPrice": 1000,
+        "spawn": [
+          {
+            "biomes": [
+              {
+                "kind": "planetoid",
+                "id": "planetoid.glimmer-grotto"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "critter.void-ray",
+      "kind": "critter",
+      "visibility": "dormant",
+      "slug": "void-ray",
+      "catalogNo": 19,
+      "name": {
+        "eng": "Void Ray"
+      },
+      "description": {
+        "eng": "Unconfirmed sample entry: a dark ray said to glide between planetoids."
+      },
+      "addedInPatch": "0.4",
+      "game": {
+        "category": "fish",
+        "spawn": [
+          {
+            "biomes": [
+              {
+                "kind": "planetoid",
+                "id": "planetoid.pearl-shoal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "crop.sugar-turnip",
+      "kind": "crop",
+      "visibility": "public",
+      "slug": "sugar-turnip",
+      "catalogNo": 20,
+      "name": {
+        "eng": "Sugar Turnip",
+        "jpn": "さとうカブ"
+      },
+      "description": {
+        "eng": "A round, sweet turnip. Quick to grow and a good first crop."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "seasons": [
+          "spring"
+        ],
+        "growthDays": 3,
+        "regrows": false,
+        "seedPrice": 20,
+        "sellPrice": 55
+      }
+    },
+    {
+      "key": "crop.star-carrot",
+      "kind": "crop",
+      "visibility": "public",
+      "slug": "star-carrot",
+      "catalogNo": 21,
+      "name": {
+        "eng": "Star Carrot"
+      },
+      "description": {
+        "eng": "Slice it and every piece is a tiny star. Crunchy and bright."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "seasons": [
+          "spring",
+          "autumn"
+        ],
+        "growthDays": 4,
+        "regrows": false,
+        "seedPrice": 30,
+        "sellPrice": 75
+      }
+    },
+    {
+      "key": "crop.moon-melon",
+      "kind": "crop",
+      "visibility": "public",
+      "slug": "moon-melon",
+      "catalogNo": 22,
+      "name": {
+        "eng": "Moon Melon",
+        "jpn": "つきメロン"
+      },
+      "description": {
+        "eng": "A pale melon that ripens only under clear night skies."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "seasons": [
+          "summer"
+        ],
+        "growthDays": 8,
+        "regrows": false,
+        "seedPrice": 90,
+        "sellPrice": 320
+      },
+      "override": {
+        "growthDays": 7
+      }
+    },
+    {
+      "key": "crop.puff-wheat",
+      "kind": "crop",
+      "visibility": "public",
+      "slug": "puff-wheat",
+      "catalogNo": 23,
+      "name": {
+        "eng": "Puff Wheat"
+      },
+      "description": {
+        "eng": "Soft, airy grain used in most baking recipes."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "seasons": [
+          "summer",
+          "autumn"
+        ],
+        "growthDays": 5,
+        "regrows": false,
+        "seedPrice": 15,
+        "sellPrice": 40
+      }
+    },
+    {
+      "key": "crop.bramble-berry",
+      "kind": "crop",
+      "visibility": "public",
+      "slug": "bramble-berry",
+      "catalogNo": 24,
+      "name": {
+        "eng": "Bramble Berry"
+      },
+      "description": {
+        "eng": "A tangle of deep purple berries. Keeps producing after the first harvest."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "seasons": [
+          "summer"
+        ],
+        "growthDays": 6,
+        "regrows": true,
+        "seedPrice": 60,
+        "sellPrice": 45
+      }
+    },
+    {
+      "key": "crop.sun-pumpkin",
+      "kind": "crop",
+      "visibility": "public",
+      "slug": "sun-pumpkin",
+      "catalogNo": 25,
+      "name": {
+        "eng": "Sun Pumpkin"
+      },
+      "description": {
+        "eng": "A big golden pumpkin that seems to glow at dusk."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "seasons": [
+          "autumn"
+        ],
+        "growthDays": 9,
+        "regrows": false,
+        "seedPrice": 110,
+        "sellPrice": 400
+      }
+    },
+    {
+      "key": "crop.frost-radish",
+      "kind": "crop",
+      "visibility": "public",
+      "slug": "frost-radish",
+      "catalogNo": 26,
+      "name": {
+        "eng": "Frost Radish"
+      },
+      "description": {
+        "eng": "Grows under snow. Crisp, peppery and ice-cold to the touch."
+      },
+      "addedInPatch": "0.2",
+      "game": {
+        "seasons": [
+          "winter"
+        ],
+        "growthDays": 5,
+        "regrows": false,
+        "sellPrice": 130
+      }
+    },
+    {
+      "key": "crop.honey-corn",
+      "kind": "crop",
+      "visibility": "public",
+      "slug": "honey-corn",
+      "catalogNo": 27,
+      "name": {
+        "eng": "Honey Corn"
+      },
+      "description": {
+        "eng": "Sweet corn with amber kernels. Regrows through the warm months."
+      },
+      "addedInPatch": "0.2",
+      "game": {
+        "seasons": [
+          "summer",
+          "autumn"
+        ],
+        "growthDays": 7,
+        "regrows": true,
+        "seedPrice": 75
+      }
+    },
+    {
+      "key": "forage.driftwood",
+      "kind": "forage",
+      "visibility": "public",
+      "slug": "driftwood",
+      "catalogNo": 28,
+      "name": {
+        "eng": "Driftwood",
+        "jpn": "流木"
+      },
+      "description": {
+        "eng": "Smooth, sun-bleached wood washed up by the tide. A basic crafting material."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "locations": [
+          {
+            "kind": "planetoid",
+            "id": "planetoid.pearl-shoal"
+          },
+          {
+            "kind": "planetoid",
+            "id": "planetoid.clover-hollow"
+          }
+        ],
+        "sellPrice": 15
+      }
+    },
+    {
+      "key": "forage.soft-clay",
+      "kind": "forage",
+      "visibility": "public",
+      "slug": "soft-clay",
+      "catalogNo": 29,
+      "name": {
+        "eng": "Soft Clay"
+      },
+      "description": {
+        "eng": "Cool grey clay dug from riverbanks. Easy to shape, sturdy once fired."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "locations": [
+          {
+            "kind": "planetoid",
+            "id": "planetoid.clover-hollow"
+          },
+          {
+            "kind": "planetoid",
+            "id": "planetoid.glimmer-grotto"
+          }
+        ],
+        "sellPrice": 20
+      }
+    },
+    {
+      "key": "forage.glow-mushroom",
+      "kind": "forage",
+      "visibility": "public",
+      "slug": "glow-mushroom",
+      "catalogNo": 30,
+      "name": {
+        "eng": "Glow Mushroom",
+        "jpn": "ひかりキノコ"
+      },
+      "description": {
+        "eng": "A pale mushroom that gives off a soft blue light at night."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "locations": [
+          {
+            "kind": "planetoid",
+            "id": "planetoid.mossy-reach"
+          },
+          {
+            "kind": "planetoid",
+            "id": "planetoid.glimmer-grotto"
+          }
+        ],
+        "seasons": [
+          "spring",
+          "autumn"
+        ],
+        "sellPrice": 60
+      }
+    },
+    {
+      "key": "forage.pine-resin",
+      "kind": "forage",
+      "visibility": "public",
+      "slug": "pine-resin",
+      "catalogNo": 31,
+      "name": {
+        "eng": "Pine Resin"
+      },
+      "description": {
+        "eng": "Sticky golden sap collected from old trees. Smells like a campfire."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "locations": [
+          {
+            "kind": "planetoid",
+            "id": "planetoid.mossy-reach"
+          }
+        ],
+        "sellPrice": 35
+      }
+    },
+    {
+      "key": "forage.sea-glass",
+      "kind": "forage",
+      "visibility": "public",
+      "slug": "sea-glass",
+      "catalogNo": 32,
+      "name": {
+        "eng": "Sea Glass"
+      },
+      "description": {
+        "eng": "Frosted pebbles of glass polished by the waves. No two are the same color."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "locations": [
+          {
+            "kind": "planetoid",
+            "id": "planetoid.pearl-shoal"
+          }
+        ],
+        "sellPrice": 80
+      }
+    },
+    {
+      "key": "forage.cotton-tuft",
+      "kind": "forage",
+      "visibility": "public",
+      "slug": "cotton-tuft",
+      "catalogNo": 33,
+      "name": {
+        "eng": "Cotton Tuft"
+      },
+      "description": {
+        "eng": "A fluffy white tuft that drifts across open fields on breezy days."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "locations": [
+          {
+            "kind": "planetoid",
+            "id": "planetoid.clover-hollow"
+          },
+          {
+            "kind": "planetoid",
+            "id": "planetoid.amber-dunes"
+          }
+        ],
+        "seasons": [
+          "summer",
+          "autumn"
+        ],
+        "sellPrice": 25
+      }
+    },
+    {
+      "key": "forage.amber-shard",
+      "kind": "forage",
+      "visibility": "public",
+      "slug": "amber-shard",
+      "catalogNo": 34,
+      "name": {
+        "eng": "Amber Shard"
+      },
+      "description": {
+        "eng": "A warm, honey-colored shard found half-buried in the sand."
+      },
+      "addedInPatch": "0.2",
+      "game": {
+        "locations": [
+          {
+            "kind": "planetoid",
+            "id": "planetoid.amber-dunes"
+          }
+        ],
+        "sellPrice": 140
+      }
+    },
+    {
+      "key": "forage.snow-crystal",
+      "kind": "forage",
+      "visibility": "public",
+      "slug": "snow-crystal",
+      "catalogNo": 35,
+      "name": {
+        "eng": "Snow Crystal"
+      },
+      "description": {
+        "eng": "A six-pointed crystal that never melts, even indoors."
+      },
+      "addedInPatch": "0.2",
+      "game": {
+        "locations": [
+          {
+            "kind": "planetoid",
+            "id": "planetoid.frostwhistle"
+          }
+        ],
+        "seasons": [
+          "winter"
+        ]
+      }
+    },
+    {
+      "key": "furniture.stargazer-telescope",
+      "kind": "furniture",
+      "visibility": "public",
+      "slug": "stargazer-telescope",
+      "catalogNo": 1,
+      "name": {
+        "eng": "Stargazer Telescope",
+        "jpn": "ほしみの望遠鏡"
+      },
+      "description": {
+        "eng": "A brass telescope on a wooden tripod. Points at whatever is brightest tonight."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "setTheme": "Stargazer",
+        "category": "decor",
+        "size": {
+          "w": 1,
+          "h": 1
+        },
+        "sellPrice": 600,
+        "recipe": {
+          "kind": "recipe",
+          "id": "recipe.stargazer-telescope-recipe"
+        }
+      }
+    },
+    {
+      "key": "furniture.stargazer-bed",
+      "kind": "furniture",
+      "visibility": "public",
+      "slug": "stargazer-bed",
+      "catalogNo": 2,
+      "name": {
+        "eng": "Stargazer Bed"
+      },
+      "description": {
+        "eng": "A deep blue bed with a canopy stitched with tiny constellations."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "setTheme": "Stargazer",
+        "category": "basic",
+        "size": {
+          "w": 2,
+          "h": 3
+        },
+        "sellPrice": 950,
+        "recipe": {
+          "kind": "recipe",
+          "id": "recipe.stargazer-bed-recipe"
+        }
+      }
+    },
+    {
+      "key": "furniture.stargazer-lamp",
+      "kind": "furniture",
+      "visibility": "public",
+      "slug": "stargazer-lamp",
+      "catalogNo": 3,
+      "name": {
+        "eng": "Stargazer Lamp"
+      },
+      "description": {
+        "eng": "A paper lamp shaped like a crescent moon. Gives a soft, sleepy light."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "setTheme": "Stargazer",
+        "category": "functional",
+        "size": {
+          "w": 1,
+          "h": 1
+        },
+        "sellPrice": 320,
+        "recipe": {
+          "kind": "recipe",
+          "id": "recipe.stargazer-lamp-recipe"
+        }
+      }
+    },
+    {
+      "key": "furniture.stargazer-rug",
+      "kind": "furniture",
+      "visibility": "public",
+      "slug": "stargazer-rug",
+      "catalogNo": 4,
+      "name": {
+        "eng": "Stargazer Rug"
+      },
+      "description": {
+        "eng": "A round woven rug showing the night sky above Clover Hollow."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "setTheme": "Stargazer",
+        "category": "decor",
+        "size": {
+          "w": 3,
+          "h": 3
+        },
+        "sellPrice": 280
+      }
+    },
+    {
+      "key": "furniture.cottage-table",
+      "kind": "furniture",
+      "visibility": "public",
+      "slug": "cottage-table",
+      "catalogNo": 5,
+      "name": {
+        "eng": "Cottage Table",
+        "jpn": "コテージテーブル"
+      },
+      "description": {
+        "eng": "A sturdy wooden table with a scalloped edge and room for four."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "setTheme": "Cottage",
+        "category": "basic",
+        "size": {
+          "w": 2,
+          "h": 2
+        },
+        "sellPrice": 240,
+        "recipe": {
+          "kind": "recipe",
+          "id": "recipe.cottage-table-recipe"
+        }
+      }
+    },
+    {
+      "key": "furniture.cottage-chair",
+      "kind": "furniture",
+      "visibility": "public",
+      "slug": "cottage-chair",
+      "catalogNo": 6,
+      "name": {
+        "eng": "Cottage Chair"
+      },
+      "description": {
+        "eng": "A simple chair with a heart cut into the backrest."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "setTheme": "Cottage",
+        "category": "basic",
+        "size": {
+          "w": 1,
+          "h": 1
+        },
+        "sellPrice": 120,
+        "recipe": {
+          "kind": "recipe",
+          "id": "recipe.cottage-chair-recipe"
+        }
+      }
+    },
+    {
+      "key": "furniture.cottage-bookshelf",
+      "kind": "furniture",
+      "visibility": "public",
+      "slug": "cottage-bookshelf",
+      "catalogNo": 7,
+      "name": {
+        "eng": "Cottage Bookshelf"
+      },
+      "description": {
+        "eng": "Tall shelves crowded with well-read books and a trailing plant."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "setTheme": "Cottage",
+        "category": "basic",
+        "size": {
+          "w": 2,
+          "h": 1
+        },
+        "sellPrice": 380,
+        "recipe": {
+          "kind": "recipe",
+          "id": "recipe.cottage-bookshelf-recipe"
+        }
+      }
+    },
+    {
+      "key": "furniture.cottage-stove",
+      "kind": "furniture",
+      "visibility": "public",
+      "slug": "cottage-stove",
+      "catalogNo": 8,
+      "name": {
+        "eng": "Cottage Stove"
+      },
+      "description": {
+        "eng": "A cast-iron stove that keeps a kettle warm all day."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "setTheme": "Cottage",
+        "category": "functional",
+        "size": {
+          "w": 1,
+          "h": 1
+        },
+        "sellPrice": 520,
+        "recipe": {
+          "kind": "recipe",
+          "id": "recipe.cottage-stove-recipe"
+        }
+      }
+    },
+    {
+      "key": "furniture.seaside-hammock",
+      "kind": "furniture",
+      "visibility": "public",
+      "slug": "seaside-hammock",
+      "catalogNo": 9,
+      "name": {
+        "eng": "Seaside Hammock"
+      },
+      "description": {
+        "eng": "A striped hammock strung between two driftwood posts."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "setTheme": "Seaside",
+        "category": "outdoor",
+        "size": {
+          "w": 3,
+          "h": 1
+        },
+        "sellPrice": 300,
+        "recipe": {
+          "kind": "recipe",
+          "id": "recipe.seaside-hammock-recipe"
+        }
+      }
+    },
+    {
+      "key": "furniture.seaside-lantern",
+      "kind": "furniture",
+      "visibility": "public",
+      "slug": "seaside-lantern",
+      "catalogNo": 10,
+      "name": {
+        "eng": "Seaside Lantern"
+      },
+      "description": {
+        "eng": "A glass lantern with a firefly-warm glow, made for evening walks on the beach."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "setTheme": "Seaside",
+        "category": "functional",
+        "size": {
+          "w": 1,
+          "h": 1
+        },
+        "sellPrice": 260,
+        "recipe": {
+          "kind": "recipe",
+          "id": "recipe.seaside-lantern-recipe"
+        }
+      }
+    },
+    {
+      "key": "furniture.shell-chime",
+      "kind": "furniture",
+      "visibility": "public",
+      "slug": "shell-chime",
+      "catalogNo": 11,
+      "name": {
+        "eng": "Shell Chime"
+      },
+      "description": {
+        "eng": "Strings of sea glass and shells that clink softly in the breeze."
+      },
+      "addedInPatch": "0.2",
+      "game": {
+        "setTheme": "Seaside",
+        "category": "decor",
+        "sellPrice": 210,
+        "recipe": {
+          "kind": "recipe",
+          "id": "recipe.shell-chime-recipe"
+        }
+      }
+    },
+    {
+      "key": "furniture.driftwood-bench",
+      "kind": "furniture",
+      "visibility": "public",
+      "slug": "driftwood-bench",
+      "catalogNo": 12,
+      "name": {
+        "eng": "Driftwood Bench"
+      },
+      "description": {
+        "eng": "A weathered bench wide enough for two neighbors and a picnic basket."
+      },
+      "addedInPatch": "0.2",
+      "game": {
+        "category": "basic",
+        "size": {
+          "w": 2,
+          "h": 1
+        }
+      },
+      "override": {
+        "setTheme": "Seaside"
+      }
+    },
+    {
+      "key": "furniture.nebula-throne",
+      "kind": "furniture",
+      "visibility": "held",
+      "slug": "nebula-throne",
+      "catalogNo": 13,
+      "name": {
+        "eng": "Nebula Throne"
+      },
+      "description": {
+        "eng": "Unconfirmed sample entry: a grand chair rumored for a future furniture set."
+      },
+      "addedInPatch": "0.4",
+      "game": {
+        "category": "basic"
+      }
+    },
+    {
+      "key": "recipe.stargazer-telescope-recipe",
+      "kind": "recipe",
+      "visibility": "public",
+      "slug": "stargazer-telescope-recipe",
+      "catalogNo": 1,
+      "name": {
+        "eng": "Stargazer Telescope Recipe"
+      },
+      "description": {
+        "eng": "Crafting recipe for the Stargazer Telescope."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "output": {
+          "kind": "furniture",
+          "id": "furniture.stargazer-telescope"
+        },
+        "outputQty": 1,
+        "materials": [
+          {
+            "item": {
+              "kind": "forage",
+              "id": "forage.amber-shard"
+            },
+            "qty": 2
+          },
+          {
+            "item": {
+              "kind": "forage",
+              "id": "forage.sea-glass"
+            },
+            "qty": 3
+          },
+          {
+            "item": {
+              "kind": "forage",
+              "id": "forage.driftwood"
+            },
+            "qty": 4
+          }
+        ],
+        "unlock": {
+          "eng": "Gift from Odette at friendship level 4."
+        }
+      }
+    },
+    {
+      "key": "recipe.stargazer-bed-recipe",
+      "kind": "recipe",
+      "visibility": "public",
+      "slug": "stargazer-bed-recipe",
+      "catalogNo": 2,
+      "name": {
+        "eng": "Stargazer Bed Recipe"
+      },
+      "description": {
+        "eng": "Crafting recipe for the Stargazer Bed."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "output": {
+          "kind": "furniture",
+          "id": "furniture.stargazer-bed"
+        },
+        "outputQty": 1,
+        "materials": [
+          {
+            "item": {
+              "kind": "forage",
+              "id": "forage.cotton-tuft"
+            },
+            "qty": 8
+          },
+          {
+            "item": {
+              "kind": "forage",
+              "id": "forage.driftwood"
+            },
+            "qty": 6
+          },
+          {
+            "item": {
+              "kind": "critter",
+              "id": "critter.lullaby-moth"
+            },
+            "qty": 1
+          }
+        ],
+        "unlock": {
+          "eng": "Sold at the workshop after unlocking Mossy Reach."
+        }
+      }
+    },
+    {
+      "key": "recipe.stargazer-lamp-recipe",
+      "kind": "recipe",
+      "visibility": "public",
+      "slug": "stargazer-lamp-recipe",
+      "catalogNo": 3,
+      "name": {
+        "eng": "Stargazer Lamp Recipe"
+      },
+      "description": {
+        "eng": "Crafting recipe for the Stargazer Lamp."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "output": {
+          "kind": "furniture",
+          "id": "furniture.stargazer-lamp"
+        },
+        "outputQty": 1,
+        "materials": [
+          {
+            "item": {
+              "kind": "forage",
+              "id": "forage.glow-mushroom"
+            },
+            "qty": 3
+          },
+          {
+            "item": {
+              "kind": "forage",
+              "id": "forage.soft-clay"
+            },
+            "qty": 2
+          }
+        ],
+        "unlock": {
+          "eng": "Sold at the workshop from the start."
+        }
+      }
+    },
+    {
+      "key": "recipe.cottage-table-recipe",
+      "kind": "recipe",
+      "visibility": "public",
+      "slug": "cottage-table-recipe",
+      "catalogNo": 4,
+      "name": {
+        "eng": "Cottage Table Recipe"
+      },
+      "description": {
+        "eng": "Crafting recipe for the Cottage Table."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "output": {
+          "kind": "furniture",
+          "id": "furniture.cottage-table"
+        },
+        "outputQty": 1,
+        "materials": [
+          {
+            "item": {
+              "kind": "forage",
+              "id": "forage.driftwood"
+            },
+            "qty": 6
+          },
+          {
+            "item": {
+              "kind": "forage",
+              "id": "forage.pine-resin"
+            },
+            "qty": 2
+          }
+        ],
+        "unlock": {
+          "eng": "Known from the start."
+        }
+      }
+    },
+    {
+      "key": "recipe.cottage-chair-recipe",
+      "kind": "recipe",
+      "visibility": "public",
+      "slug": "cottage-chair-recipe",
+      "catalogNo": 5,
+      "name": {
+        "eng": "Cottage Chair Recipe"
+      },
+      "description": {
+        "eng": "Crafting recipe for the Cottage Chair."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "output": {
+          "kind": "furniture",
+          "id": "furniture.cottage-chair"
+        },
+        "outputQty": 1,
+        "materials": [
+          {
+            "item": {
+              "kind": "forage",
+              "id": "forage.driftwood"
+            },
+            "qty": 3
+          },
+          {
+            "item": {
+              "kind": "forage",
+              "id": "forage.pine-resin"
+            },
+            "qty": 1
+          }
+        ],
+        "unlock": {
+          "eng": "Known from the start."
+        }
+      }
+    },
+    {
+      "key": "recipe.cottage-bookshelf-recipe",
+      "kind": "recipe",
+      "visibility": "public",
+      "slug": "cottage-bookshelf-recipe",
+      "catalogNo": 6,
+      "name": {
+        "eng": "Cottage Bookshelf Recipe"
+      },
+      "description": {
+        "eng": "Crafting recipe for the Cottage Bookshelf."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "output": {
+          "kind": "furniture",
+          "id": "furniture.cottage-bookshelf"
+        },
+        "outputQty": 1,
+        "materials": [
+          {
+            "item": {
+              "kind": "forage",
+              "id": "forage.driftwood"
+            },
+            "qty": 8
+          },
+          {
+            "item": {
+              "kind": "forage",
+              "id": "forage.pine-resin"
+            },
+            "qty": 3
+          },
+          {
+            "item": {
+              "kind": "forage",
+              "id": "forage.cotton-tuft"
+            },
+            "qty": 2
+          }
+        ],
+        "unlock": {
+          "eng": "Gift from Quill at friendship level 2."
+        }
+      }
+    },
+    {
+      "key": "recipe.cottage-stove-recipe",
+      "kind": "recipe",
+      "visibility": "public",
+      "slug": "cottage-stove-recipe",
+      "catalogNo": 7,
+      "name": {
+        "eng": "Cottage Stove Recipe"
+      },
+      "description": {
+        "eng": "Crafting recipe for the Cottage Stove."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "output": {
+          "kind": "furniture",
+          "id": "furniture.cottage-stove"
+        },
+        "outputQty": 1,
+        "materials": [
+          {
+            "item": {
+              "kind": "forage",
+              "id": "forage.soft-clay"
+            },
+            "qty": 6
+          },
+          {
+            "item": {
+              "kind": "forage",
+              "id": "forage.amber-shard"
+            },
+            "qty": 1
+          },
+          {
+            "item": {
+              "kind": "crop",
+              "id": "crop.puff-wheat"
+            },
+            "qty": 4
+          }
+        ]
+      }
+    },
+    {
+      "key": "recipe.seaside-hammock-recipe",
+      "kind": "recipe",
+      "visibility": "public",
+      "slug": "seaside-hammock-recipe",
+      "catalogNo": 8,
+      "name": {
+        "eng": "Seaside Hammock Recipe"
+      },
+      "description": {
+        "eng": "Crafting recipe for the Seaside Hammock."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "output": {
+          "kind": "furniture",
+          "id": "furniture.seaside-hammock"
+        },
+        "outputQty": 1,
+        "materials": [
+          {
+            "item": {
+              "kind": "forage",
+              "id": "forage.driftwood"
+            },
+            "qty": 4
+          },
+          {
+            "item": {
+              "kind": "forage",
+              "id": "forage.cotton-tuft"
+            },
+            "qty": 6
+          }
+        ],
+        "unlock": {
+          "eng": "Sold at the workshop after unlocking Pearl Shoal."
+        }
+      }
+    },
+    {
+      "key": "recipe.seaside-lantern-recipe",
+      "kind": "recipe",
+      "visibility": "public",
+      "slug": "seaside-lantern-recipe",
+      "catalogNo": 9,
+      "name": {
+        "eng": "Seaside Lantern Recipe"
+      },
+      "description": {
+        "eng": "Crafting recipe for the Seaside Lantern."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "output": {
+          "kind": "furniture",
+          "id": "furniture.seaside-lantern"
+        },
+        "outputQty": 1,
+        "materials": [
+          {
+            "item": {
+              "kind": "forage",
+              "id": "forage.sea-glass"
+            },
+            "qty": 4
+          },
+          {
+            "item": {
+              "kind": "critter",
+              "id": "critter.ember-firefly"
+            },
+            "qty": 1
+          },
+          {
+            "item": {
+              "kind": "forage",
+              "id": "forage.pine-resin"
+            },
+            "qty": 1
+          }
+        ],
+        "unlock": {
+          "eng": "Found in a message bottle on Pearl Shoal."
+        }
+      }
+    },
+    {
+      "key": "recipe.shell-chime-recipe",
+      "kind": "recipe",
+      "visibility": "public",
+      "slug": "shell-chime-recipe",
+      "catalogNo": 10,
+      "name": {
+        "eng": "Shell Chime Recipe"
+      },
+      "description": {
+        "eng": "Crafting recipe for the Shell Chime."
+      },
+      "addedInPatch": "0.2",
+      "game": {
+        "output": {
+          "kind": "furniture",
+          "id": "furniture.shell-chime"
+        },
+        "outputQty": 1,
+        "materials": [
+          {
+            "item": {
+              "kind": "forage",
+              "id": "forage.sea-glass"
+            },
+            "qty": 5
+          },
+          {
+            "item": {
+              "kind": "forage",
+              "id": "forage.driftwood"
+            },
+            "qty": 1
+          },
+          {
+            "item": {
+              "kind": "forage",
+              "id": "forage.snow-crystal"
+            },
+            "qty": 1
+          }
+        ]
+      }
+    },
+    {
+      "key": "planetoid.clover-hollow",
+      "kind": "planetoid",
+      "visibility": "public",
+      "slug": "clover-hollow",
+      "catalogNo": 1,
+      "name": {
+        "eng": "Clover Hollow",
+        "jpn": "クローバーのくぼ地"
+      },
+      "description": {
+        "eng": "A gentle green starter planetoid with rolling fields, a slow river and room for a first garden."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "biome": "meadow",
+        "unlock": {
+          "eng": "Available from the start."
+        }
+      }
+    },
+    {
+      "key": "planetoid.mossy-reach",
+      "kind": "planetoid",
+      "visibility": "public",
+      "slug": "mossy-reach",
+      "catalogNo": 2,
+      "name": {
+        "eng": "Mossy Reach"
+      },
+      "description": {
+        "eng": "Tall trees and soft moss cover this shaded planetoid. Mushrooms glow along the paths after dark."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "biome": "forest",
+        "unlock": {
+          "eng": "Repair the star bridge in Clover Hollow."
+        }
+      }
+    },
+    {
+      "key": "planetoid.pearl-shoal",
+      "kind": "planetoid",
+      "visibility": "public",
+      "slug": "pearl-shoal",
+      "catalogNo": 3,
+      "name": {
+        "eng": "Pearl Shoal",
+        "jpn": "しんじゅの浅瀬"
+      },
+      "description": {
+        "eng": "A ring of pale beaches around a shallow lagoon. The tide leaves something new on the sand each morning."
+      },
+      "addedInPatch": "0.1",
+      "game": {
+        "biome": "shore",
+        "unlock": {
+          "eng": "Reach friendship level 3 with any neighbor."
+        }
+      }
+    },
+    {
+      "key": "planetoid.amber-dunes",
+      "kind": "planetoid",
+      "visibility": "public",
+      "slug": "amber-dunes",
+      "catalogNo": 4,
+      "name": {
+        "eng": "Amber Dunes"
+      },
+      "description": {
+        "eng": "Warm sand, wind-carved arches and a sky that stays golden for most of the day."
+      },
+      "addedInPatch": "0.2",
+      "game": {
+        "biome": "desert"
+      },
+      "override": {
+        "unlock": {
+          "eng": "Collect 20 gallery entries, then talk to the ferry pilot."
+        }
+      }
+    },
+    {
+      "key": "planetoid.frostwhistle",
+      "kind": "planetoid",
+      "visibility": "public",
+      "slug": "frostwhistle",
+      "catalogNo": 5,
+      "name": {
+        "eng": "Frostwhistle"
+      },
+      "description": {
+        "eng": "A small snowy planetoid where the wind hums through ice pillars. Best visited with a warm drink."
+      },
+      "addedInPatch": "0.2",
+      "game": {
+        "biome": "tundra"
+      }
+    },
+    {
+      "key": "planetoid.glimmer-grotto",
+      "kind": "planetoid",
+      "visibility": "public",
+      "slug": "glimmer-grotto",
+      "catalogNo": 6,
+      "name": {
+        "eng": "Glimmer Grotto"
+      },
+      "description": {
+        "eng": "A hollow planetoid full of crystal caves and underground pools lit from below."
+      },
+      "notes": {
+        "eng": "Sample entry: unlock method is not confirmed yet."
+      },
+      "addedInPatch": "0.3",
+      "game": {
+        "biome": "cavern"
+      }
+    }
+  ],
+  "updates": [
+    {
+      "key": "upd-008",
+      "date": "2026-12-02",
+      "patch": "0.3",
+      "entity": "planetoid.glimmer-grotto",
+      "change": "added",
+      "summary": {
+        "eng": "added with its first spawn tables."
+      }
+    },
+    {
+      "key": "upd-007",
+      "date": "2026-12-02",
+      "patch": "0.3",
+      "entity": "critter.lantern-angler",
+      "change": "added",
+      "summary": {
+        "eng": "added. Sell price still unknown."
+      }
+    },
+    {
+      "key": "upd-006",
+      "date": "2026-11-28",
+      "patch": "0.3",
+      "entity": "critter.crystal-snail",
+      "change": "verified",
+      "summary": {
+        "eng": "rarity and sell price confirmed in game."
+      }
+    },
+    {
+      "key": "upd-005",
+      "date": "2026-11-21",
+      "patch": "0.2",
+      "entity": "critter.ember-firefly",
+      "change": "corrected",
+      "summary": {
+        "eng": "sell price corrected from 300 to 280."
+      }
+    },
+    {
+      "key": "upd-004",
+      "date": "2026-11-19",
+      "patch": "0.2",
+      "entity": "neighbor.quill",
+      "change": "corrected",
+      "summary": {
+        "eng": "birthday corrected to January 27."
+      }
+    },
+    {
+      "key": "upd-003",
+      "date": "2026-11-14",
+      "patch": "0.2",
+      "entity": "crop.moon-melon",
+      "change": "updated",
+      "summary": {
+        "eng": "growth time updated to 7 days."
+      }
+    },
+    {
+      "key": "upd-002",
+      "date": "2026-11-10",
+      "patch": "0.2",
+      "entity": "furniture.shell-chime",
+      "change": "added",
+      "summary": {
+        "eng": "added with its recipe."
+      }
+    },
+    {
+      "key": "upd-001",
+      "date": "2026-11-03",
+      "patch": "0.2",
+      "entity": "neighbor.fennick",
+      "change": "added",
+      "summary": {
+        "eng": "added with gift preferences."
+      }
+    }
+  ]
+}

@@ -1,0 +1,785 @@
+{
+  "site": {
+    "tagline": "Petit Planet のコミュニティ Wiki とデータベース",
+    "description": "Petit Planet の非公式ファンメイド Wiki とデータベース。ご近所さん、生き物、作物、家具、レシピ、小惑星を掲載。",
+    "disclaimer": "Miracle Parade は非公式のファンサイトです。HoYoverse および miHoYo とは一切関係がなく、承認や後援も受けていません。Petit Planet および関連する名称は各権利者の商標です。",
+    "sampleDataNotice": "開発プレビュー: 掲載内容はすべて仮のサンプルデータです。",
+    "developers": "開発者向け・API",
+    "privacy": "プライバシー",
+    "homeTitle": "Petit Planet 攻略Wiki・データベース"
+  },
+  "calendar": {
+    "lead": "誕生日、季節、そして特定の時期にだけ現れるもの。",
+    "birthdays": "誕生日",
+    "noBirthdays": "誕生日なし",
+    "seasons": "季節",
+    "seasonsLead": "ゲーム内スケジュールによる各季節の期間。",
+    "season": "季節",
+    "from": "開始",
+    "to": "終了",
+    "seasonal": "季節限定の生き物",
+    "seasonalLead": "一部の季節にだけ現れる生き物。それ以外は一年中見られます。",
+    "market": "作物マーケット",
+    "marketLead": "各期間の注目作物。",
+    "when": "期間",
+    "crops": "注目作物",
+    "noDates": "サンプルデータには季節とマーケットの日程がありません。"
+  },
+  "planet": {
+    "setMine": "この星に住んでいる",
+    "isMine": "自分の星",
+    "showMine": "{name}で見つかるものだけを表示",
+    "pick": "選んだ星を設定すると、その星で見つかるものだけを表示できます："
+  },
+  "account": {
+    "title": "アカウント",
+    "signIn": "ログイン",
+    "yours": "アカウント（{name}としてログイン中）",
+    "lead": "アカウントはDiscordでひとつだけ。別途の登録はなく、初回ログイン時に作成されます。",
+    "whatTitle": "アカウントでできること",
+    "whatEdit": "Discordサーバーで編集者ロールを得ると、どのページにも編集を提案できます。",
+    "whatLists": "見つけたものや選んだ星などのリストを保存できます。",
+    "listsNow": "現在、リストはログインの有無にかかわらずこのブラウザに保存されます。アカウントへの保存（端末間の同期）はまだ未対応です。",
+    "kept": "保存するのはDiscordの名前とロールだけです。",
+    "foundNone": "このブラウザにはまだ「発見済み」がありません。",
+    "foundSome": "このブラウザで「発見済み」の件数：{count}",
+    "toContribute": "編集ページへ",
+    "unavailable": "現在ログインに接続できません。"
+  },
+  "news": {
+    "lead": "Petit Planet 公式のお知らせをすべて新しい順に掲載。各記事に公式ページへのリンクがあり、一部には短い要約も付けています。",
+    "official": "公式記事",
+    "empty": "まだニュースがありません。",
+    "note": "要約はMiracle Paradeによるものです。日程・ルール・確率は公式記事をご確認ください。",
+    "category": {
+      "news": "ニュース",
+      "event": "イベント",
+      "notice": "お知らせ",
+      "guide": "ガイド"
+    },
+    "readOfficial": "公式記事を読む",
+    "more": "ほかのニュース",
+    "itemDescription": "{title}。Petit Planet 公式のお知らせ（公式記事へのリンク付き）。",
+    "noSummary": "このお知らせの要約はまだありません。詳細は公式記事をご覧ください。"
+  },
+  "nav": {
+    "news": "ニュース",
+    "calendar": "カレンダー",
+    "home": "ホーム",
+    "neighbors": "ご近所さん",
+    "furniture": "家具",
+    "recipes": "レシピ",
+    "guides": "ガイド",
+    "tools": "ツール",
+    "search": "検索",
+    "language": "言語",
+    "gallery": "オムニ図鑑",
+    "starsea": "星の海",
+    "changelog": "更新履歴"
+  },
+  "common": {
+    "unknown": "不明",
+    "addThis": "追加する",
+    "yes": "はい",
+    "no": "いいえ",
+    "viewAll": "すべて見る",
+    "allDay": "終日",
+    "anySeason": "通年",
+    "anyWeather": "天気を問わない",
+    "addThisHint": "この値をご存じですか?投稿機能は近日公開です。",
+    "curated": "手動で確認",
+    "fromGame": "ゲーム内データ",
+    "rarity": "レア度: 5段階中{count}",
+    "rarityUnknown": "レア度不明"
+  },
+  "theme": {
+    "label": "テーマ",
+    "starlight": "スターライト",
+    "daylight": "デイライト",
+    "switchTo": "{theme}テーマに切り替える"
+  },
+  "shell": {
+    "skipToContent": "本文へスキップ",
+    "database": "データベース",
+    "community": "コミュニティ",
+    "more": "その他",
+    "moreTitle": "その他のページ",
+    "close": "閉じる",
+    "cancel": "キャンセル",
+    "searchPlaceholder": "ご近所さん、生き物、家具を検索...",
+    "searchTriggerLong": "Wiki を検索",
+    "searchRecent": "最近の検索",
+    "searchJump": "移動",
+    "comingSoon": "近日公開",
+    "mainNav": "メインナビゲーション",
+    "quickNav": "クイックナビゲーション",
+    "devPreview": "開発プレビュー",
+    "footerExplore": "探す",
+    "footerCommunity": "コミュニティ",
+    "footerMade": "ファンによる、ファンのためのサイト。",
+    "searchClear": "検索をクリア",
+    "searchClearRecentLong": "最近の検索を消去",
+    "searchNoResults": "一致する項目がありません:",
+    "searchNoResultsHint": "短い言葉で試すか、カテゴリから探してみてください。",
+    "searchError": "現在検索を利用できません。もう一度お試しください。",
+    "searchLoading": "検索中",
+    "searchResultCount": "件",
+    "hintNavigate": "移動",
+    "hintOpen": "開く",
+    "hintClose": "閉じる",
+    "browseDatabase": "Wiki を見る",
+    "latestChanges": "最新のデータ更新",
+    "menu": "メニュー",
+    "sections": "セクション",
+    "footerNav": "サイト",
+    "stubEmptyGuides": "公開されたガイドはまだありません。",
+    "stubEmptyTools": "利用できるツールはまだありません。",
+    "changePatch": "パッチ {patch}",
+    "searchHint": "検索",
+    "planned": "予定している内容",
+    "meanwhile": "それまでは",
+    "changeColumnDate": "日付"
+  },
+  "kinds": {
+    "neighbor": "ご近所さん",
+    "critter": "生き物",
+    "crop": "作物",
+    "forage": "採集物",
+    "furniture": "家具",
+    "recipe": "レシピ",
+    "planetoid": "小惑星",
+    "guide": "ガイド"
+  },
+  "kindsPlural": {
+    "neighbor": "ご近所さん",
+    "critter": "生き物",
+    "crop": "作物",
+    "forage": "採集物",
+    "furniture": "家具",
+    "recipe": "レシピ",
+    "planetoid": "小惑星",
+    "guide": "ガイド"
+  },
+  "critterCategory": {
+    "fish": "魚",
+    "bug": "虫",
+    "critter": "動物"
+  },
+  "season": {
+    "spring": "春",
+    "summer": "夏",
+    "autumn": "秋",
+    "winter": "冬"
+  },
+  "weather": {
+    "clear": "晴れ",
+    "rain": "雨",
+    "snow": "雪",
+    "mist": "霧",
+    "starfall": "流星群"
+  },
+  "changeType": {
+    "added": "追加",
+    "updated": "更新",
+    "corrected": "修正",
+    "verified": "確認済み"
+  },
+  "notFound": {
+    "metaTitle": "ページが見つかりません",
+    "title": "星の海で迷子になりました",
+    "body": "このページは存在しないか、まだ確認されていない項目です。",
+    "home": "ホームに戻る",
+    "search": "データベースを検索"
+  },
+  "home": {
+    "heroTitle": "<em>Petit Planet</em>のすべてを、ひとつの場所に。",
+    "heroLead": "Petit Planet のコミュニティ Wiki とデータベース。ご近所さん、生き物、家具、レシピ、スターシーの小惑星まで。",
+    "statArticles": "{count, plural, one {<n>#</n> 記事} other {<n>#</n> 記事}}",
+    "statNeighbors": "{count, plural, one {<n>#</n> ご近所さん} other {<n>#</n> ご近所さん}}",
+    "statGallery": "{count, plural, one {<n>#</n> ギャラリー項目} other {<n>#</n> ギャラリー項目}}",
+    "statPlanetoids": "{count, plural, one {<n>#</n> 小惑星} other {<n>#</n> 小惑星}}",
+    "todayTitle": "今日のあなたの星",
+    "todayLead": "星の季節、天気、時刻を選ぶと、いま出会えるものが分かります。選んだ内容はこの端末に保存されます。",
+    "season": "季節",
+    "time": "時刻",
+    "weather": "天気",
+    "clockFollowing": "端末の時計に合わせています",
+    "useClock": "端末の時計に戻す",
+    "outCount": "いま{count}件に出会えます。",
+    "seeAll": "すべて見る",
+    "showFewer": "たたむ",
+    "noneAvailable": "この条件で出会えるサンプルデータはありません。別の時刻や天気を試してください。",
+    "loading": "星の様子を確認中...",
+    "browseTitle": "Wiki を見る",
+    "pages": "{count}ページ",
+    "foundNote": "発見済み {count}",
+    "tileBlurb": {
+      "neighbors": "贈り物、誕生日",
+      "gallery": "魚、虫、作物",
+      "furniture": "シリーズ、サイズ",
+      "recipes": "素材",
+      "starsea": "環境、生き物",
+      "calendar": "誕生日、季節",
+      "news": "公式のお知らせ",
+      "guides": "はじめかた、コツ",
+      "tools": "プランナー、トラッカー",
+      "changelog": "パッチごとの変更点"
+    },
+    "neighborsAll": "ご近所さん全{count}人",
+    "updatesTitle": "最近の更新",
+    "updatesEmpty": "更新はまだありません。",
+    "allChanges": "すべての更新履歴",
+    "birthdayTitle": "次の誕生日",
+    "birthdayToday": "今日",
+    "birthdayTomorrow": "明日",
+    "birthdayIn": "{days}日後",
+    "loves": "大好き:",
+    "birthdayThen": "その次は{date}の<link>{name}</link>です。",
+    "noBirthdays": "誕生日の記録はまだありません。",
+    "helpTitle": "Wiki に協力する",
+    "helpBody": "編集機能はまだ公開されていません。Discord でサインインして不足している情報を追加できるよう準備中です。",
+    "helpUnknown": "{count}ページに未記録の値があります。",
+    "helpComplete": "すべてのページの値が記録されています。"
+  },
+  "browse": {
+    "searchLabel": "名前で絞り込む",
+    "clearSearch": "検索をクリア",
+    "sortLabel": "並び替え",
+    "viewLabel": "表示",
+    "viewGrid": "グリッド",
+    "viewList": "リスト",
+    "filters": "フィルター",
+    "filtersTitle": "結果を絞り込む",
+    "closeFilters": "フィルターを閉じる",
+    "clearAll": "すべてクリア",
+    "clearGroup": "クリア",
+    "activeFilters": "適用中のフィルター",
+    "searchChip": "検索",
+    "remove": "フィルターを外す",
+    "showResults": "結果を表示",
+    "emptyTitle": "一致する項目がありません",
+    "emptyBody": "フィルターを外すか、別の言葉で検索してみてください。",
+    "nameColumn": "名前",
+    "details": "詳細を見る",
+    "countAll": "{noun} <n>{total}</n>件",
+    "countSome": "{noun} {total}件中 <n>{shown}</n>件",
+    "viewLine": "小惑星ごと",
+    "foundYes": "発見済み",
+    "foundNo": "未発見",
+    "moreOptions": "ほか{count}件",
+    "fewerOptions": "たたむ",
+    "stationEmpty": "まだ記録がありません",
+    "markColumn": "マーク",
+    "directories": {
+      "neighbors": {
+        "noun": "ご近所さん",
+        "intro": "引っ越してくるご近所さんたち。性格、誕生日、大好きな贈り物がわかります。",
+        "searchPlaceholder": "ご近所さんを検索"
+      },
+      "gallery": {
+        "noun": "図鑑",
+        "intro": "魚、虫、動物、作物、採集物のすべて。出現する場所と時期、売値がわかります。",
+        "searchPlaceholder": "オムニ図鑑を検索"
+      },
+      "furniture": {
+        "noun": "家具",
+        "intro": "すべての家具をシリーズとカテゴリ別に。サイズと作り方がわかります。",
+        "searchPlaceholder": "家具を検索"
+      },
+      "recipes": {
+        "noun": "レシピ",
+        "intro": "レシピで作れるもの、必要な素材、覚え方がわかります。",
+        "searchPlaceholder": "レシピを検索"
+      },
+      "starsea": {
+        "noun": "小惑星",
+        "intro": "星の海の小惑星たち。環境、行き方、そこにいる生き物がわかります。",
+        "searchPlaceholder": "小惑星を検索"
+      }
+    },
+    "labels": {
+      "sortCatalog": "標準の並び順",
+      "sortName": "名前順",
+      "found": "発見",
+      "personality": "性格",
+      "birthday": "誕生日",
+      "birthdayMonth": "誕生月",
+      "loved": "大好き",
+      "liked": "好き",
+      "type": "種類",
+      "rarity": "レア度",
+      "buyPrice": "買値",
+      "sellPrice": "売値",
+      "seasons": "季節",
+      "season": "季節",
+      "weather": "天気",
+      "hours": "活動時間",
+      "where": "出現場所",
+      "biome": "環境",
+      "set": "シリーズ",
+      "category": "カテゴリ",
+      "size": "サイズ",
+      "recipe": "レシピ",
+      "materials": "素材",
+      "sortNameDesc": "名前(降順)",
+      "sortPriceHigh": "売値(高い順)",
+      "sortPriceLow": "売値(安い順)",
+      "sortRarityHigh": "レア度(高い順)",
+      "sortRarityLow": "レア度(低い順)",
+      "sortBirthday": "誕生日(1月から)",
+      "sortMaterials": "素材が少ない順",
+      "sortCritters": "生き物が多い順",
+      "sortCrittersFew": "生き物が少ない順",
+      "unlock": "解放方法",
+      "growth": "成長",
+      "craftable": "クラフト可",
+      "crafts": "作れるもの",
+      "material": "使う素材",
+      "critters": "生き物",
+      "forage": "採集物"
+    },
+    "sortedAscending": "昇順で並び替え中",
+    "sortedDescending": "降順で並び替え中",
+    "notApplicable": "該当なし",
+    "growthDays": "{days, plural, other {#日}}",
+    "growthRegrows": "{days, plural, other {#日}}、再収穫可",
+    "notCraftable": "クラフト不可",
+    "hours": "{start}〜{end}"
+  },
+  "biome": {
+    "meadow": "草原",
+    "forest": "森",
+    "shore": "海辺",
+    "desert": "砂漠",
+    "tundra": "雪原",
+    "cavern": "洞窟"
+  },
+  "personality": {
+    "cheerful": "元気",
+    "sleepy": "のんびり",
+    "bookish": "読書家",
+    "sporty": "スポーティ",
+    "grumpy": "気むずかしい",
+    "dreamy": "夢見がち"
+  },
+  "relation": {
+    "lovedBy": "大好きなご近所さん",
+    "likedBy": "好きなご近所さん",
+    "usedIn": "使用するレシピ",
+    "craftedFrom": "作成レシピ",
+    "spawnsHere": "ここに出現する生き物",
+    "foundHere": "ここで採れるもの"
+  },
+  "furnitureCategory": {
+    "basic": "家具・ベーシック",
+    "functional": "機能性",
+    "fixtures": "ハードインテリア",
+    "decor": "インテリア装飾",
+    "greenery": "観葉植物",
+    "outdoor": "屋外",
+    "facilities": "建築・インフラ",
+    "plants": "植物",
+    "other": "その他"
+  },
+  "detail": {
+    "details": "詳細",
+    "notes": "メモ",
+    "personality": "性格",
+    "birthday": "誕生日",
+    "rarity": "レア度",
+    "type": "種類",
+    "category": "カテゴリ",
+    "buyPrice": "買値",
+    "sellPrice": "売値",
+    "set": "シリーズ",
+    "size": "サイズ",
+    "biome": "環境",
+    "season": "季節",
+    "time": "時刻",
+    "weather": "天気",
+    "lovedGifts": "大好きな贈り物",
+    "likedGifts": "好きな贈り物",
+    "previous": "前へ",
+    "next": "次へ",
+    "breadcrumb": "パンくずリスト",
+    "seedPrice": "種の値段",
+    "growthTime": "成長日数",
+    "regrows": "再収穫",
+    "materialCount": "素材",
+    "day": "日",
+    "days": "日",
+    "tiles": "マス",
+    "acquisition": {
+      "neighbor": "出会い方",
+      "critter": "見つかる場所",
+      "crop": "育て方",
+      "forage": "見つかる場所",
+      "furniture": "入手方法",
+      "recipe": "素材",
+      "planetoid": "行き方"
+    },
+    "learnedFrom": "入手元",
+    "makes": "作れるもの",
+    "noSpawn": "場所はまだ記録されていません。",
+    "noMaterials": "素材はまだ記録されていません。",
+    "notCraftable": "このアイテムのレシピはまだ記録されていません。",
+    "growIn": "植える季節",
+    "noGifts": "贈り物の好みはまだ記録されていません。",
+    "pager": "このカテゴリの前後",
+    "where": "場所",
+    "fishGroup": "魚",
+    "bugGroup": "虫",
+    "critterGroup": "動物",
+    "nothingLives": "ここに生息するものはまだ記録されていません。",
+    "unknownNote": "は、まだ記録されていない値です。ゼロや「なし」という意味ではありません。",
+    "tabArticle": "記事",
+    "tabHistory": "履歴",
+    "tabEdit": "編集",
+    "tabPlanned": "準備中、まだ使えません",
+    "contents": "目次",
+    "availability": "出現",
+    "growing": "栽培",
+    "crafting": "クラフト",
+    "giftsTitle": "贈り物",
+    "whereTitle": "見つかる場所",
+    "whenTitle": "出現する時期",
+    "livesTitle": "ここで出会えるもの",
+    "material": "素材",
+    "quantity": "数",
+    "varies": "条件により異なります(下記)",
+    "onPlaces": "<places></places>の場合",
+    "outDuring": "出現する時間帯: <b>{ranges}</b>。",
+    "outAllDay": "一日中出現します。",
+    "onlyWeather": "出現する天気: {weather}のみ。",
+    "anyWeatherNote": "天気を問わず出現します。",
+    "lead": {
+      "critter": "<b>{name}</b>は<i>Petit Planet</i>に登場する{type}です。",
+      "crop": "<b>{name}</b>は<i>Petit Planet</i>に登場する作物です。",
+      "forage": "<b>{name}</b>は<i>Petit Planet</i>に登場する採集物です。",
+      "neighbor": "<b>{name}</b>は<i>Petit Planet</i>に登場する、性格が「{personality}」のご近所さんです。",
+      "neighborPlain": "<b>{name}</b>は<i>Petit Planet</i>に登場するご近所さんです。",
+      "furniture": "<b>{name}</b>は<i>Petit Planet</i>に登場する家具で、カテゴリは「{category}」です。",
+      "recipe": "<b>{name}</b>は<i>Petit Planet</i>に登場するクラフトレシピです。",
+      "planetoid": "<b>{name}</b>は<i>Petit Planet</i>のスターシーにある、環境が「{biome}」の小惑星です。",
+      "planetoidPlain": "<b>{name}</b>は<i>Petit Planet</i>のスターシーにある場所です。",
+      "foundOn": "<places></places>で見つかります。",
+      "sells": "売値は{price}です。",
+      "birthday": "誕生日は{date}です。",
+      "loves": "大好きな贈り物は<gifts></gifts>です。",
+      "plantIn": "{seasons}に植えられます。",
+      "set": "「{set}」シリーズの家具です。",
+      "makes": "<output></output>を作れます。",
+      "lives": "{count}種類の生き物や採集物が記録されています。"
+    },
+    "critterNoun": {
+      "fish": "魚",
+      "bug": "虫",
+      "critter": "動物"
+    },
+    "added": "追加",
+    "community": "コミュニティ追加"
+  },
+  "plate": {
+    "found": "発見済み",
+    "markFoundShort": "発見済みにする",
+    "markFound": "{name}を発見済みにする",
+    "unmarkFound": "{name}は発見済みです。マークを外す",
+    "foundLabel": "発見済み",
+    "planned": "予定"
+  },
+  "stubs": {
+    "guides": {
+      "lead": "あなたの星での暮らしに役立つ、コミュニティ執筆のガイドです。まだメモを集めている段階で、今は棚が空です。",
+      "planned": {
+        "a": {
+          "title": "はじめに",
+          "body": "最初の数日: 何を植え、誰に会い、何のために貯めるべきか。"
+        },
+        "b": {
+          "title": "贈り物ガイド",
+          "body": "ご近所さんごとの大好き・好きな贈り物を、入手場所へのリンクつきで。"
+        },
+        "c": {
+          "title": "季節のチェックリスト",
+          "body": "季節が終わる前に捕る・育てる・採るもの。"
+        }
+      }
+    },
+    "tools": {
+      "lead": "データベースを使った小さな計算機やトラッカーです。元になるデータの確認が済み次第、公開します。",
+      "planned": {
+        "a": {
+          "title": "コレクショントラッカー",
+          "body": "見つけた生き物、作物、家具にチェックを入れて、ブラウザに保存。"
+        },
+        "b": {
+          "title": "クラフト計算機",
+          "body": "作りたい家具を選ぶと、必要な素材をひとつのリストにまとめます。"
+        },
+        "c": {
+          "title": "いま出会えるもの",
+          "body": "季節、天気、時間帯で生き物を絞り込んで、次のおでかけを計画。"
+        }
+      }
+    },
+    "changelog": {
+      "lead": "データベースとゲームの変更点を、パッチごとにたどれる履歴です。完全なタイムラインは準備中です。",
+      "planned": {
+        "a": {
+          "title": "パッチごとの年表",
+          "body": "各バージョンで追加・変更されたものを1ページにまとめます。"
+        },
+        "b": {
+          "title": "項目ごとの履歴",
+          "body": "値がいつ抽出され、手で修正され、ゲーム内で確認されたかが分かります。"
+        },
+        "c": {
+          "title": "フィード",
+          "body": "新しい項目や修正を、見に来なくても追えるようにします。"
+        }
+      }
+    }
+  },
+  "editor": {
+    "title": "編集に参加",
+    "lead": "Miracle Parade はプレイヤーが書いているウィキです。編集者はゲームに表示されるとおりの名前を入力し、データを直し、メモを加えます。",
+    "signIn": "Discordでサインイン",
+    "signInLead": "編集できるのは、Discordサーバーで編集者ロールを持つメンバーです。保存するのはDiscordの名前とロールだけです。",
+    "signOut": "サインアウト",
+    "signedInAs": "<b>{name}</b> としてサインイン中",
+    "accountOf": "編集に参加（{name} としてサインイン中）",
+    "role": {
+      "reader": "閲覧者",
+      "editor": "編集者",
+      "senior_editor": "上級編集者",
+      "admin": "管理者"
+    },
+    "readerTitle": "このアカウントにはまだ編集者ロールがありません。",
+    "readerBody": "編集者ロールはDiscordサーバーで付与されます。付与されたら、ここで一度サインアウトしてからサインインし直してください。",
+    "unavailableTitle": "現在、編集はできません",
+    "unavailableBody": "編集サービスから応答がありませんでした。ウィキのほかの部分は通常どおり使えます。",
+    "retry": "もう一度試す",
+    "loading": "読み込み中…",
+    "unnamed": "名前のない項目",
+    "cancel": "キャンセル",
+    "more": "もっと見る",
+    "nameIn": "{language}の名前",
+    "tabs": {
+      "naming": "名前待ち",
+      "mine": "自分の編集",
+      "review": "レビュー",
+      "guide": "ガイドを書く",
+      "new": "項目を追加"
+    },
+    "errors": {
+      "signedOut": "サインアウトされています。ページを再読み込みして、もう一度サインインしてください。",
+      "tooFast": "短時間に変更が多すぎます。1分待ってからもう一度試してください。",
+      "generic": "うまくいきませんでした。接続を確認して、もう一度試してください。",
+      "noEntry": "項目が選ばれていません。記事かキューからこのページを開いてください。"
+    },
+    "status": {
+      "pending": "レビュー中",
+      "approved": "公開済み",
+      "rejected": "却下",
+      "reverted": "取り消し済み"
+    },
+    "action": {
+      "edit": "編集",
+      "visibility": "公開状態",
+      "revert": "取り消し",
+      "import": "インポート"
+    },
+    "fields": {
+      "name": "名前",
+      "description": "説明",
+      "notes": "メモ",
+      "personality": "性格",
+      "birthday": "誕生日",
+      "unlock": "解放条件",
+      "rarity": "レア度",
+      "buyPrice": "買値",
+      "sellPrice": "売値",
+      "seedPrice": "種の値段",
+      "growthDays": "育つまでの日数",
+      "regrows": "再収穫",
+      "setTheme": "シリーズ",
+      "size": "サイズ",
+      "visibility": "公開状態",
+      "slug": "ページのアドレス",
+      "category": "カテゴリ"
+    },
+    "visibility": {
+      "public": "公開",
+      "unnamed": "名前待ち",
+      "held": "保留",
+      "dormant": "休眠"
+    },
+    "diff": {
+      "empty": "（なし）",
+      "none": "変わる値はありません。",
+      "field": "項目",
+      "before": "変更前",
+      "after": "変更後"
+    },
+    "revision": {
+      "unknownAuthor": "不明",
+      "byline": "{name}、{when}",
+      "bot": "ボットが送信",
+      "summary": "要約：",
+      "reviewNote": "レビュー担当 {name}："
+    },
+    "naming": {
+      "lead": "ここにある項目はゲームファイルにありますが、名前はファイルに入っていません。ゲーム内で見つけて、表示されているとおりに名前を入力してください。英語名が承認されると項目が公開されます。",
+      "comment": "ゲーム内で確認して命名",
+      "gameFile": "ゲームファイル",
+      "inReview": "{count}件の編集がレビュー中",
+      "published": "<link>{name}</link> として公開しました。",
+      "sent": "「{name}」をレビューに送りました。",
+      "publish": "名前を公開",
+      "send": "レビューに送る",
+      "fullForm": "すべての項目",
+      "filter": "種類で絞り込む",
+      "all": "すべて",
+      "empty": "名前待ちの項目はありません。",
+      "count": "{count}件が名前待ちです",
+      "entryId": "項目"
+    },
+    "review": {
+      "lead": "編集者とボットからの編集がここで待っています。承認すると公開され、却下するとあなたのメモが作成者に届きます。",
+      "empty": "レビュー待ちの編集はありません。",
+      "noteLabel": "却下の理由（作成者に表示されます）",
+      "confirmReject": "編集を却下",
+      "approve": "承認",
+      "reject": "却下…",
+      "openEntry": "項目を開く",
+      "approved": "承認しました。{name} の編集を公開しました。",
+      "rejected": "却下しました。{name} の編集は作成者に戻りました。",
+      "seniorOnly": "編集のレビューは上級編集者と管理者だけが行えます。"
+    },
+    "mine": {
+      "lead": "あなたが送った編集を新しい順に表示しています。",
+      "empty": "まだ編集を送っていません。"
+    },
+    "history": {
+      "title": "履歴",
+      "empty": "この項目には変更の記録がありません。",
+      "confirm": "この変更を取り消しますか？",
+      "revert": "取り消す"
+    },
+    "links": {
+      "article": "記事を見る",
+      "edit": "編集",
+      "history": "履歴"
+    },
+    "form": {
+      "title": "項目を編集",
+      "namesTitle": "名前",
+      "namesHelp": "各言語で、ゲームに表示されるとおりに名前を入力してください。英語名はページのアドレスにもなります。",
+      "descriptionHelp": "ゲーム内に表示される、その項目の説明文です。",
+      "notesHelp": "プレイヤーによるヒントや気づき。リリース済みのゲームで実際に確認したことだけを書いてください。",
+      "factsTitle": "データ",
+      "factsHelp": "各欄には、いまウィキに表示されている値が入っています。リリース済みのゲームで違う値を確認したときだけ変更してください。欄を空にするとゲームファイルの値に戻ります。",
+      "corrected": "修正済み",
+      "invalid": "すべての欄を整数で入力してください。",
+      "notInFiles": "ゲームファイルにはありません。",
+      "summary": "何を変更しましたか？どこで確認しましたか？",
+      "summaryHint": "例：1.0 のゲーム内で確認",
+      "publish": "変更を公開",
+      "send": "レビューに送る",
+      "noChanges": "まだ何も変更されていません。",
+      "publishHint": "変更はすぐに公開されます。",
+      "sendHint": "公開前に上級編集者が変更を確認します。",
+      "published": "公開しました。記事は1分以内に更新されます。",
+      "sent": "レビューに送りました。",
+      "pending": "この項目には{count}件の編集がレビュー待ちです。",
+      "month": "月",
+      "day": "日",
+      "monthDay": "月 / 日",
+      "width": "幅",
+      "depth": "奥行き"
+    },
+    "release": {
+      "title": "公開状態",
+      "about": {
+        "public": "この項目は誰でも見られます。",
+        "unnamed": "編集者が英語名を入力するまで非公開です。",
+        "held": "上級編集者がリリース済みのゲームで確認するまで非公開です。",
+        "dormant": "ゲームファイルにはありますが、ゲームで使われていないため、未リリースと思われます。解除できるのはデータのインポートだけです。"
+      },
+      "moveTo": "移動先",
+      "reason": "理由",
+      "apply": "状態を変更",
+      "done": "公開状態を変更しました。"
+    },
+    "languages": {
+      "eng": "英語",
+      "jpn": "日本語"
+    },
+    "guide": {
+      "newTitle": "ガイドを書く",
+      "titleField": "タイトル",
+      "descriptionField": "概要",
+      "notesField": "本文",
+      "detailsTitle": "詳細",
+      "preview": "プレビュー",
+      "sent": "ガイドをレビューに送りました。シニア編集者が承認すると公開されます。",
+      "published": "ガイドを公開しました。",
+      "view": "ガイドを読む",
+      "keepEditing": "編集を続ける"
+    },
+    "add": {
+      "title": "項目を追加",
+      "kind": "種類",
+      "creatureType": "生き物の種類",
+      "choose": "選択…",
+      "needsType": "続けるには生き物の種類を選んでください。",
+      "sent": "項目をレビューに送りました。シニア編集者が承認すると公開されます。",
+      "published": "項目を公開しました。"
+    }
+  },
+  "developers": {
+    "title": "開発者向け",
+    "lead": "Miracle Paradeのデータは、無料で読み取り専用のJSON APIとしても公開しています。キーもログインも不要です。ツールやボット、チェックリストづくりにご利用ください。",
+    "docsLink": "APIリファレンス",
+    "startTitle": "クイックスタート",
+    "startBody": "すべてのアドレスは同じベースURLから始まり、JSONを返します。",
+    "kinds": "種類",
+    "endpointsTitle": "エンドポイント",
+    "rulesTitle": "仕様",
+    "termsTitle": "利用条件"
+  },
+  "privacy": {
+    "title": "プライバシー",
+    "lead": "Miracle Paradeは、あなたに関する情報をできるだけ持ちません。以下がそのすべてです。"
+  },
+  "seo": {
+    "entity": "{name}は『{game}』の{kind}です。",
+    "sells": "売値は{price}。",
+    "more": "入手場所や値段などの詳細は、コミュニティWiki「Miracle Parade」で。",
+    "home": "ホーム"
+  },
+  "guides": {
+    "lead": "プレイヤーが書いて更新している、Petit Planet の攻略ガイド・コツ・チェックリスト。",
+    "write": "ガイドを書く",
+    "empty": "まだガイドは公開されていません。最初の1本を書いてみませんか。",
+    "updated": "{date} 更新",
+    "by": "執筆: {names}",
+    "contents": "目次",
+    "noBody": "このガイドにはまだ本文がありません。",
+    "footer": "ガイドはコミュニティによって書かれています。",
+    "edit": "このガイドを編集",
+    "history": "履歴",
+    "communityTag": "コミュニティ",
+    "note": "編集者ロールがあれば誰でもガイドを書いたり改善したりできます。新しいガイドは公開前にレビューされます。",
+    "titleSuffix": "攻略ガイド",
+    "category": {
+      "basics": "はじめに",
+      "collecting": "コレクション",
+      "money": "お金稼ぎ",
+      "neighbors": "ご近所さん",
+      "decorating": "家具・建築",
+      "events": "イベント・季節",
+      "other": "その他のガイド"
+    }
+  }
+}

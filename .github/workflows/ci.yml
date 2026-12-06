@@ -1,0 +1,254 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}${{ github.ref == 'refs/heads/main' && format('-{0}', github.sha) || '' }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  changes:
+    name: Detect changed areas
+    runs-on: ${{ github.event_name == 'pull_request' && 'ubuntu-latest' || 'self-hosted' }}
+    outputs:
+      frontend: ${{ steps.filter.outputs.frontend }}
+      backend: ${{ steps.filter.outputs.backend }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dorny/paths-filter@f3360c560367c9daf72b88c0e6164162034c5721
+        id: filter
+        with:
+          filters: |
+            frontend:
+              - 'frontend/**'
+            backend:
+              - 'backend/**'
+
+  secrets-check:
+    name: Scan for secrets
+    runs-on: ${{ github.event_name == 'pull_request' && 'ubuntu-latest' || 'self-hosted' }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: TruffleHog secret scan
+        run: |
+          for i in 1 2 3 4 5; do
+            docker pull -q trufflesecurity/trufflehog:3.96.0 && break
+            [ "$i" = 5 ] && exit 1
+            sleep $((i * 15))
+          done
+          docker run --rm -v "$GITHUB_WORKSPACE:/repo:ro" trufflesecurity/trufflehog:3.96.0 \
+            filesystem /repo --only-verified --fail --exclude-detectors=lob
+
+  no-game-assets:
+    name: No game assets in the repo
+    runs-on: ${{ github.event_name == 'pull_request' && 'ubuntu-latest' || 'self-hosted' }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check tracked files
+        run: |
+          found=$(git ls-files 'frontend/public/game/*' 'screenshots/*' | head -20)
+          if [ -n "$found" ]; then
+            echo "::error::These must not be committed:"
+            echo "$found"
+            exit 1
+          fi
+
+  no-assistant-traces:
+    name: No assistant traces
+    runs-on: ${{ github.event_name == 'pull_request' && 'ubuntu-latest' || 'self-hosted' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Check files, contents and commit messages
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+        run: |
+          words="cla""ude|anthro""pic"
+          paths='(^|/)\.cla''ude(/|$)|(^|/)CLA''UDE(\.local)?\.md$|(^|/)AGENTS\.md$|(^|/)\.mcp\.json$|(^|/)\.cursor(/|$)'
+          fail=0
+          found=$(git ls-files | grep -E "$paths" || true)
+          if [ -n "$found" ]; then
+            echo "::error::Assistant files must not be checked in:"; echo "$found"; fail=1
+          fi
+          found=$(git grep -IilE "$words" -- . ':(exclude).githooks' ':(exclude).gitignore' ':(exclude).github/workflows/ci.yml' || true)
+          if [ -n "$found" ]; then
+            echo "::error::These files name an AI assistant:"; echo "$found"; fail=1
+          fi
+          if [ -z "$BASE" ] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            range="$HEAD"
+          else
+            range="$BASE..$HEAD"
+          fi
+          found=$(git log --format='%h %s%n%b' "$range" | grep -EiB1 "$words|generated with \[|🤖" || true)
+          if [ -n "$found" ]; then
+            echo "::error::Commit messages name an AI assistant or carry its attribution:"; echo "$found"; fail=1
+          fi
+          exit $fail
+
+  frontend-lint:
+    name: Frontend lint, type-check & tests
+    runs-on: ${{ github.event_name == 'pull_request' && 'ubuntu-latest' || 'self-hosted' }}
+    needs: changes
+    if: needs.changes.outputs.frontend == 'true'
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - run: npm ci
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: TypeScript type-check
+        run: npm run typecheck
+
+      - name: Vitest
+        run: npm test
+
+  frontend-build:
+    name: Frontend build without the API
+    runs-on: ${{ github.event_name == 'pull_request' && 'ubuntu-latest' || 'self-hosted' }}
+    needs: changes
+    if: github.event_name == 'pull_request' && needs.changes.outputs.frontend == 'true'
+    defaults:
+      run:
+        working-directory: frontend
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      MP_API_URL: http://127.0.0.1:9
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - run: npm ci
+
+      - name: Next build
+        run: npm run build
+
+  backend-lint:
+    name: Backend lint
+    runs-on: ${{ github.event_name == 'pull_request' && 'ubuntu-latest' || 'self-hosted' }}
+    needs: changes
+    if: needs.changes.outputs.backend == 'true'
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Install ruff
+        run: pip install "ruff==0.8.4"
+
+      - name: Ruff lint
+        run: ruff check .
+
+      - name: Ruff format check
+        run: ruff format --check .
+
+  backend-tests:
+    name: Backend tests
+    runs-on: ${{ github.event_name == 'pull_request' && 'ubuntu-latest' || 'self-hosted' }}
+    needs: changes
+    if: needs.changes.outputs.backend == 'true'
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: mp
+          POSTGRES_PASSWORD: mp
+          POSTGRES_DB: miracleparade_test
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U mp -d miracleparade_test"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 20
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      MP_TEST_DATABASE_URL: postgresql+psycopg://mp:mp@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/miracleparade_test
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Pytest
+        run: python -m pytest -q
+
+  build:
+    name: Build & push images
+    runs-on: self-hosted
+    needs: [changes, secrets-check, no-game-assets, no-assistant-traces, frontend-lint, backend-lint, backend-tests]
+    if: >
+      !cancelled() &&
+      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+      needs.secrets-check.result == 'success' &&
+      needs.no-game-assets.result == 'success' &&
+      needs.no-assistant-traces.result == 'success' &&
+      (needs.frontend-lint.result == 'success' || needs.frontend-lint.result == 'skipped') &&
+      (needs.backend-lint.result == 'success' || needs.backend-lint.result == 'skipped') &&
+      (needs.backend-tests.result == 'success' || needs.backend-tests.result == 'skipped') &&
+      (needs.changes.outputs.frontend == 'true' || needs.changes.outputs.backend == 'true')
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v4
+        with:
+          username: ${{ secrets.DOCKERHUB_USER }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build & push backend
+        if: needs.changes.outputs.backend == 'true'
+        uses: docker/build-push-action@v7
+        with:
+          context: ./backend
+          push: true
+          tags: ptrlrd/miracleparade-backend:${{ github.sha }}
+
+      - name: Move backend :latest unless a newer backend image is already pushed
+        if: needs.changes.outputs.backend == 'true'
+        run: .github/scripts/promote-latest.sh ptrlrd/miracleparade-backend backend
+
+      - name: Build & push frontend
+        if: needs.changes.outputs.frontend == 'true'
+        uses: docker/build-push-action@v7
+        with:
+          context: ./frontend
+          file: ./frontend/Dockerfile
+          push: true
+          build-args: |
+            MP_API_URL=http://miracleparade-backend:8820
+          tags: ptrlrd/miracleparade-frontend:${{ github.sha }}
+
+      - name: Move frontend :latest unless a newer frontend image is already pushed
+        if: needs.changes.outputs.frontend == 'true'
+        run: .github/scripts/promote-latest.sh ptrlrd/miracleparade-frontend frontend
+

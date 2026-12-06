@@ -1,0 +1,14 @@
+local_repo: "{{ playbook_dir }}/../../.."
+
+mp_repo_url: https://github.com/ptrlrd/miracle-parade.git
+compose_file: "{{ prod_compose_file }}"
+
+nginx_container: web-server
+nginx_network: nginx_web-network
+remote_nginx_dir: /data/nginx/nginx
+remote_nginx_conf: /data/nginx/nginx/nginx.conf
+
+env_template_path: "{{ playbook_dir }}/../files/.env.tpl"
+remote_env_path: "{{ mp_dir }}/.env"
+
+origin_verify_secret: ""

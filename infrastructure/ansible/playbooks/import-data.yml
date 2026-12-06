@@ -1,0 +1,34 @@
+---
+
+- name: Import a data file
+  hosts: prod_origins
+  gather_facts: false
+  tasks:
+    - name: A file is needed
+      assert:
+        that: data_file is defined
+        fail_msg: "Pass the file: -e data_file=/path/to/file.json"
+
+    - name: Copy the file to the box
+      copy:
+        src: "{{ data_file }}"
+        dest: /tmp/mp-import.json
+        mode: '0600'
+
+    - name: Copy it into the backend container
+      become: true
+      command: docker cp /tmp/mp-import.json miracleparade-backend:/tmp/mp-import.json
+
+    - name: Import
+      become: true
+      command: docker exec miracleparade-backend python -m app.cli import-data /tmp/mp-import.json
+      register: imported
+
+    - name: Report
+      debug:
+        msg: "{{ imported.stdout_lines }}"
+
+    - name: Remove the copies
+      become: true
+      shell: rm -f /tmp/mp-import.json && docker exec -u root miracleparade-backend rm -f /tmp/mp-import.json
+      changed_when: false

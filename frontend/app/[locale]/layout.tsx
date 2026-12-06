@@ -1,0 +1,87 @@
+import type { Metadata, Viewport } from "next";
+import { Baloo_2, Nunito, Zen_Maru_Gothic } from "next/font/google";
+import { notFound } from "next/navigation";
+import { NextIntlClientProvider } from "next-intl";
+import { getTranslations } from "next-intl/server";
+import "@/app/globals.css";
+import AppShell from "@/app/components/shell/AppShell";
+import { HTML_LANG, isLocale, LOCALES } from "@/i18n/locales";
+import { messagesFor } from "@/i18n/messages";
+import { jsonLd } from "@/lib/seo";
+import { SITE_URL } from "@/lib/site";
+import { DEFAULT_THEME, THEME_COLOR, THEME_INIT_SCRIPT } from "@/lib/theme";
+
+const text = Nunito({
+  variable: "--font-text",
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+});
+
+const heading = Baloo_2({
+  variable: "--font-heading",
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+});
+
+const jp = Zen_Maru_Gothic({
+  variable: "--font-jp",
+  weight: ["500", "700", "900"],
+  subsets: ["latin"],
+  preload: false,
+  display: "swap",
+});
+
+export function generateStaticParams() {
+  return LOCALES.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("site");
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { default: `${t("homeTitle")} | ${t("name")}`, template: `%s | ${t("name")}` },
+    description: t("description"),
+    openGraph: { type: "website", siteName: t("name") },
+  };
+}
+
+export const viewport: Viewport = {
+  themeColor: THEME_COLOR[DEFAULT_THEME],
+};
+
+export default async function RootLayout({ children, params }: LayoutProps<"/[locale]">) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  return (
+    <html
+      lang={HTML_LANG[locale]}
+      data-theme={DEFAULT_THEME}
+      data-scroll-behavior="smooth"
+      className={`${text.variable} ${heading.variable} ${jp.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: jsonLd({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: "Miracle Parade",
+              alternateName: "Miracle Parade - Petit Planet Wiki",
+              url: SITE_URL,
+              inLanguage: HTML_LANG[locale],
+              about: { "@type": "VideoGame", name: "Petit Planet", publisher: "HoYoverse" },
+            }),
+          }}
+        />
+      </head>
+      <body className="flex min-h-full flex-col">
+        <NextIntlClientProvider locale={locale} messages={messagesFor(locale)} timeZone="UTC">
+          <AppShell>{children}</AppShell>
+        </NextIntlClientProvider>
+      </body>
+    </html>
+  );
+}

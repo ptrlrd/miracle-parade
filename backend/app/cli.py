@@ -1,0 +1,91 @@
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from app.config import get_settings
+from app.db import SessionLocal
+from app.security import sign_session
+from app.services import auth as auth_service
+from app.services.editing import ALL_SCOPES
+from app.services.importer import ImportError_, import_data
+from app.services.news import NewsSyncError, sync_news
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="python -m app.cli")
+    commands = parser.add_subparsers(dest="command", required=True)
+
+    importing = commands.add_parser("import-data", help="import entities and updates (idempotent)")
+    importing.add_argument("file", type=Path)
+
+    commands.add_parser("sync-news", help="mirror the official news feed, one entry per post")
+
+    bot = commands.add_parser("create-bot", help="create a bot account and print its API key")
+    bot.add_argument("name")
+    bot.add_argument("--role", default="editor")
+    bot.add_argument("--scopes", default=",".join(ALL_SCOPES))
+
+    revoke = commands.add_parser("revoke-bot-keys", help="revoke every key of a bot account")
+    revoke.add_argument("name")
+
+    dev = commands.add_parser(
+        "dev-session",
+        help="development only: sign a local test account in without Discord",
+    )
+    dev.add_argument("username")
+    dev.add_argument("--role", default="editor")
+
+    args = parser.parse_args(argv)
+    with SessionLocal() as session:
+        if args.command == "import-data":
+            try:
+                data = json.loads(args.file.read_text(encoding="utf-8"))
+                report = import_data(session, data)
+            except (ImportError_, json.JSONDecodeError, OSError) as exc:
+                session.rollback()
+                print(f"Import failed, nothing written: {exc}", file=sys.stderr)
+                return 1
+            session.commit()
+            print(json.dumps(report.as_dict(), indent=2))
+        elif args.command == "sync-news":
+            try:
+                report = sync_news(session)
+            except NewsSyncError as exc:
+                session.rollback()
+                print(f"News sync failed, nothing written: {exc}", file=sys.stderr)
+                return 1
+            session.commit()
+            print(json.dumps(report))
+        elif args.command == "create-bot":
+            scopes = tuple(x.strip() for x in args.scopes.split(",") if x.strip())
+            try:
+                user, key = auth_service.create_bot(session, args.name, args.role, scopes)
+            except ValueError as exc:
+                print(str(exc), file=sys.stderr)
+                return 1
+            session.commit()
+            print(f"Bot '{user.username}' ({user.role}), scopes: {', '.join(scopes)}")
+            print("API key (shown once, store it now):")
+            print(key)
+        elif args.command == "revoke-bot-keys":
+            count = auth_service.revoke_keys(session, args.name)
+            session.commit()
+            print(f"Revoked {count} key(s).")
+        elif args.command == "dev-session":
+            if get_settings().environment != "development":
+                print("dev-session only runs with MP_ENVIRONMENT=development.", file=sys.stderr)
+                return 1
+            try:
+                _user, token = auth_service.create_dev_session(session, args.username, args.role)
+            except ValueError as exc:
+                print(str(exc), file=sys.stderr)
+                return 1
+            session.commit()
+            print(f"Signed in '{args.username}' as {args.role}. Set this cookie on the site:")
+            print(f"mp_session={sign_session(token)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

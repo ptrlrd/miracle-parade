@@ -1,0 +1,305 @@
+from collections.abc import Callable
+from dataclasses import dataclass
+from typing import Any
+
+from app.config import get_settings
+
+ENTITY_KINDS = (
+    "neighbor",
+    "critter",
+    "crop",
+    "forage",
+    "furniture",
+    "recipe",
+    "planetoid",
+    "guide",
+)
+WRITTEN_KINDS = ("guide",)
+
+KIND_SECTION = {
+    "neighbor": "neighbors",
+    "critter": "gallery",
+    "crop": "gallery",
+    "forage": "gallery",
+    "furniture": "furniture",
+    "recipe": "recipes",
+    "planetoid": "starsea",
+    "guide": "guides",
+}
+SECTIONS = ("neighbors", "gallery", "furniture", "recipes", "starsea", "guides")
+
+SEASONS = ("spring", "summer", "autumn", "winter")
+WEATHERS = ("clear", "rain", "snow", "mist", "starfall")
+BIOMES = ("meadow", "forest", "shore", "desert", "tundra", "cavern", "unknown")
+PERSONALITIES = ("cheerful", "sleepy", "bookish", "sporty", "grumpy", "dreamy")
+CRITTER_CATEGORIES = ("fish", "bug", "critter")
+FURNITURE_CATEGORIES = (
+    "basic",
+    "functional",
+    "fixtures",
+    "decor",
+    "greenery",
+    "outdoor",
+    "facilities",
+    "plants",
+    "other",
+)
+
+GUIDE_CATEGORIES = (
+    "basics",
+    "collecting",
+    "money",
+    "neighbors",
+    "decorating",
+    "events",
+    "other",
+)
+
+MAX_TEXT = 4000
+MAX_BODY = 60_000
+
+Validator = Callable[[Any], Any]
+
+
+class FieldError(ValueError):
+    pass
+
+
+def _is_int(value: Any) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def integer(minimum: int = 0, maximum: int = 1_000_000_000) -> Validator:
+    def check(value: Any) -> int:
+        if not _is_int(value) or not minimum <= value <= maximum:
+            raise FieldError(f"expected a whole number from {minimum} to {maximum}")
+        return value
+
+    return check
+
+
+def boolean(value: Any) -> bool:
+    if not isinstance(value, bool):
+        raise FieldError("expected true or false")
+    return value
+
+
+def string(value: Any) -> str:
+    if not isinstance(value, str) or not value.strip() or len(value) > MAX_TEXT:
+        raise FieldError(f"expected non-empty text of at most {MAX_TEXT} characters")
+    return value.strip()
+
+
+def one_of(*allowed: Any) -> Validator:
+    def check(value: Any) -> Any:
+        if isinstance(value, bool) or value not in allowed:
+            raise FieldError(f"expected one of {', '.join(map(str, allowed))}")
+        return value
+
+    return check
+
+
+def list_of(item: Validator) -> Validator:
+    def check(value: Any) -> list[Any]:
+        if not isinstance(value, list):
+            raise FieldError("expected a list")
+        return [item(x) for x in value]
+
+    return check
+
+
+def _record(value: Any, required: dict[str, Validator], optional: dict[str, Validator]) -> dict:
+    if not isinstance(value, dict):
+        raise FieldError("expected an object")
+    unknown = set(value) - set(required) - set(optional)
+    if unknown:
+        raise FieldError(f"unexpected keys: {', '.join(sorted(unknown))}")
+    out: dict[str, Any] = {}
+    for key, check in required.items():
+        if key not in value:
+            raise FieldError(f"missing '{key}'")
+        out[key] = _nested(key, check, value[key])
+    for key, check in optional.items():
+        if value.get(key) is not None:
+            out[key] = _nested(key, check, value[key])
+    return out
+
+
+def _nested(key: str, check: Validator, value: Any) -> Any:
+    try:
+        return check(value)
+    except FieldError as exc:
+        raise FieldError(f"{key}: {exc}") from None
+
+
+def record(required: dict[str, Validator], optional: dict[str, Validator] | None = None):
+    return lambda value: _record(value, required, optional or {})
+
+
+def localized(value: Any) -> dict[str, str]:
+    locales = get_settings().locale_list
+    if not isinstance(value, dict) or not value:
+        raise FieldError("expected an object of locale -> text")
+    out = {}
+    for locale, text in value.items():
+        if locale not in locales:
+            raise FieldError(f"unknown locale '{locale}'")
+        out[locale] = string(text)
+    return out
+
+
+def ref(*kinds: str) -> Validator:
+    allowed = kinds or ENTITY_KINDS
+
+    def check(value: Any) -> dict[str, str]:
+        if (
+            not isinstance(value, dict)
+            or set(value) != {"kind", "id"}
+            or value["kind"] not in allowed
+            or not isinstance(value["id"], str)
+            or not value["id"]
+        ):
+            raise FieldError(f"expected a ref {{kind, id}} to: {', '.join(allowed)}")
+        return {"kind": value["kind"], "id": value["id"]}
+
+    return check
+
+
+def hour_range(value: Any) -> list[int]:
+    if (
+        not isinstance(value, list)
+        or len(value) != 2
+        or not all(_is_int(x) and 0 <= x <= 24 for x in value)
+    ):
+        raise FieldError("expected [startHour, endHour] on a 24h clock")
+    return value
+
+
+def birthday(value: Any) -> dict[str, int]:
+    out = _record(value, {"month": integer(1, 12), "day": integer(1, 31)}, {})
+    if out["day"] > (29 if out["month"] == 2 else 30 if out["month"] in (4, 6, 9, 11) else 31):
+        raise FieldError("no such day in that month")
+    return out
+
+
+seasons = list_of(one_of(*SEASONS))
+spawn_rule = record(
+    {"biomes": list_of(ref("planetoid"))},
+    {
+        "seasons": seasons,
+        "hours": list_of(hour_range),
+        "weather": list_of(one_of(*WEATHERS)),
+    },
+)
+material = record({"item": ref(), "qty": integer(1, 9999)})
+
+
+@dataclass(frozen=True)
+class FieldSpec:
+    validate: Validator
+    provenance: bool = False
+    default: Any = None
+    is_localized: bool = False
+
+
+def fact(validate: Validator, *, text: bool = False) -> FieldSpec:
+    return FieldSpec(validate, provenance=True, is_localized=text)
+
+
+def plain(validate: Validator, default: Any = None) -> FieldSpec:
+    return FieldSpec(validate, default=default)
+
+
+KIND_FIELDS: dict[str, dict[str, FieldSpec]] = {
+    "neighbor": {
+        "personality": fact(one_of(*PERSONALITIES)),
+        "birthday": fact(birthday),
+        "lovedGifts": plain(list_of(ref()), default=[]),
+        "likedGifts": plain(list_of(ref()), default=[]),
+        "unlock": fact(localized, text=True),
+    },
+    "critter": {
+        "category": plain(one_of(*CRITTER_CATEGORIES)),
+        "rarity": fact(one_of(1, 2, 3, 4, 5)),
+        "sellPrice": fact(integer()),
+        "spawn": plain(list_of(spawn_rule), default=[]),
+    },
+    "crop": {
+        "seasons": plain(seasons, default=[]),
+        "growthDays": fact(integer(0, 10_000)),
+        "regrows": fact(boolean),
+        "seedPrice": fact(integer()),
+        "sellPrice": fact(integer()),
+    },
+    "forage": {
+        "locations": plain(list_of(ref("planetoid")), default=[]),
+        "seasons": plain(seasons),
+        "sellPrice": fact(integer()),
+    },
+    "furniture": {
+        "setTheme": fact(string),
+        "category": plain(one_of(*FURNITURE_CATEGORIES), default="other"),
+        "size": fact(record({"w": integer(1, 100), "h": integer(1, 100)})),
+        "buyPrice": fact(integer()),
+        "sellPrice": fact(integer()),
+        "recipe": plain(ref("recipe")),
+    },
+    "recipe": {
+        "output": plain(ref()),
+        "outputQty": plain(integer(1, 9999), default=1),
+        "materials": plain(list_of(material), default=[]),
+        "unlock": fact(localized, text=True),
+    },
+    "planetoid": {
+        "biome": plain(one_of(*BIOMES), default="unknown"),
+        "unlock": fact(localized, text=True),
+    },
+    "guide": {
+        "category": fact(one_of(*GUIDE_CATEGORIES)),
+    },
+}
+
+EXTRA = plain(
+    list_of(record({"label": localized, "value": localized})),
+    default=[],
+)
+for _fields in KIND_FIELDS.values():
+    _fields["extra"] = EXTRA
+
+HAND_MADE_FACTS: dict[str, tuple[str, ...]] = {
+    "critter": ("category",),
+    "furniture": ("category",),
+}
+HAND_MADE_REQUIRED: dict[str, tuple[str, ...]] = {"critter": ("category",)}
+COMMUNITY_MARK = "community-"
+
+
+def is_community_key(kind: str, key: str) -> bool:
+    return key.startswith(f"{kind}.{COMMUNITY_MARK}")
+
+
+TEXT_FIELDS = ("name", "description", "notes")
+
+
+def validate_value(kind: str, field: str, value: Any) -> Any:
+    spec = KIND_FIELDS[kind].get(field)
+    if spec is None:
+        raise FieldError(f"'{field}' is not a field of {kind}")
+    return _nested(field, spec.validate, value)
+
+
+def validate_override(kind: str, field: str, value: Any) -> Any:
+    spec = KIND_FIELDS[kind].get(field)
+    if spec is None:
+        raise FieldError(f"'{field}' is not a field of {kind}")
+    if not spec.provenance:
+        raise FieldError(f"'{field}' cannot be overridden: it comes from the game data only")
+    return _nested(field, spec.validate, value)
+
+
+def validate_game(kind: str, game: dict[str, Any]) -> dict[str, Any]:
+    out = dict(game)
+    for field, value in game.items():
+        if field in KIND_FIELDS[kind] and value is not None:
+            out[field] = validate_value(kind, field, value)
+    return out

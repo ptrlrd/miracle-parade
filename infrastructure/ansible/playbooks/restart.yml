@@ -1,0 +1,18 @@
+---
+
+- name: Restart containers
+  hosts: prod_origins
+  gather_facts: false
+  vars:
+    services: backend frontend
+  tasks:
+    - name: Recreate
+      become: true
+      command: docker compose -f {{ compose_file }} up -d --force-recreate --no-build --pull never {{ services }}
+      args:
+        chdir: "{{ mp_dir }}"
+
+    - name: Reload nginx (recreated containers have new addresses)
+      become: true
+      command: docker exec {{ nginx_container }} nginx -s reload
+      failed_when: false

@@ -1,0 +1,186 @@
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join, relative } from "node:path";
+import { describe, expect, it } from "vitest";
+import { THEME_COLOR } from "./theme";
+
+const ROOT = join(__dirname, "..");
+const PALETTE =
+  /(?<![\w-])(?:[a-z-]+:)*(?:text|bg|border(?:-[trblxyse])?|from|to|via|ring|fill|stroke|placeholder|divide|outline|shadow|decoration|accent|caret)-(?:red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|gray|slate|zinc|neutral|stone|black|white)(?:-\d{2,3})(?:\/\d{1,3})?(?![\w-])/g;
+const BLACK_WHITE =
+  /(?<![\w-])(?:[a-z-]+:)*(?:text|bg|border(?:-[trblxyse])?|from|to|via|ring|fill|stroke|divide|outline|decoration)-(?:black|white)(?:\/\d{1,3})?(?![\w-])/g;
+const HEX = /#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b/g;
+
+const HEX_ALLOWED: Record<string, string[]> = {
+  "lib/theme.ts": ["#3b2e27"],
+  "app/[locale]/opengraph-image.tsx": [
+    "#151a5e",
+    "#2f47ad",
+    "#fff8e6",
+    "#ffe9a8",
+    "#fdf6e3",
+    "#45301f",
+    "#1b2270",
+    "#ffc93c",
+  ],
+};
+
+const LEGACY =
+  /(?<![\w-])(?:[a-z-]+:)*(?:(?:text|bg|border(?:-[trblxyse])?|from|to|via|ring|fill|stroke|divide|outline|decoration)-(?:gold|mint|coral|lilac|sky|plate|plate-shade|plate-ink|plate-muted|plate-rule|cover|ground-raised|ground-sunk|well|positive|notice|warning|section-ink|neighbors|gallery|furniture|recipes|starsea)|bg-(?:primary|secondary|card-hover|card)|text-(?:primary|on-accent|board)|(?:border(?:-[trblxyse])?|divide|ring|outline)-(?:soft|strong)|rounded(?:-[trblse]{1,2})?-(?:card|inner|plate|control)|shadow-(?:card|lift|plate|raised|modal)|on-(?:plate|cover|board)|plate-grid(?:-stamp|-standard)?|plate-rise|stamp-in|lift|sparkle)(?:\/\d{1,3})?(?![\w-])/g;
+
+function walk(dir: string, out: string[] = []): string[] {
+  for (const name of readdirSync(dir)) {
+    const p = join(dir, name);
+    if (statSync(p).isDirectory()) walk(p, out);
+    else if (/\.tsx?$/.test(p) && !/\.test\.tsx?$/.test(p)) out.push(p);
+  }
+  return out;
+}
+
+const files = [...walk(join(ROOT, "app")), ...walk(join(ROOT, "lib"))];
+const rel = (f: string) => relative(ROOT, f).replace(/\\/g, "/");
+
+describe("design tokens in components", () => {
+  it("finds files to check", () => {
+    expect(files.length).toBeGreaterThan(5);
+  });
+
+  it("uses token utilities, not raw Tailwind palette classes", () => {
+    const hits: string[] = [];
+    for (const f of files) {
+      const src = readFileSync(f, "utf8");
+      for (const m of [...src.matchAll(PALETTE), ...src.matchAll(BLACK_WHITE)]) {
+        const line = src.slice(0, m.index).split("\n").length;
+        hits.push(`${rel(f)}:${line} ${m[0]}`);
+      }
+    }
+    expect(
+      hits,
+      "Use a token utility (text-ink, bg-panel, text-muted...) instead. See app/globals.css.",
+    ).toEqual([]);
+  });
+
+  it("does not hardcode hex colors", () => {
+    const hits: string[] = [];
+    for (const f of files) {
+      const allowed = HEX_ALLOWED[rel(f)] ?? [];
+      const src = readFileSync(f, "utf8");
+      for (const m of src.matchAll(HEX)) {
+        if (allowed.includes(m[0].toLowerCase())) continue;
+        const line = src.slice(0, m.index).split("\n").length;
+        hits.push(`${rel(f)}:${line} ${m[0]}`);
+      }
+    }
+    expect(hits, "Add a token in app/globals.css instead of a hex color.").toEqual([]);
+  });
+
+  it("keeps the previous look's utilities out", () => {
+    const hits: string[] = [];
+    for (const f of files) {
+      const src = readFileSync(f, "utf8");
+      for (const m of src.matchAll(LEGACY)) {
+        const line = src.slice(0, m.index).split("\n").length;
+        hits.push(`${rel(f)}:${line} ${m[0]}`);
+      }
+    }
+    expect(hits, "Legacy utility. Use the tokens documented in app/globals.css.").toEqual([]);
+  });
+});
+
+
+function parseBlock(css: string, selector: string): Record<string, string> {
+  const start = css.indexOf(`${selector} {`);
+  if (start < 0) throw new Error(`No ${selector} block in globals.css`);
+  const body = css.slice(start, css.indexOf("}", start));
+  const out: Record<string, string> = {};
+  for (const m of body.matchAll(/(--[\w-]+):\s*(#[0-9a-fA-F]{6})\s*;/g)) out[m[1]] = m[2];
+  return out;
+}
+
+function rgb(hex: string): number[] {
+  return [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+}
+
+function luminance(color: number[]): number {
+  const [r, g, b] = color.map((v) => {
+    const c = v / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function contrast(a: number[], b: number[]): number {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+describe("token contrast (WCAG AA)", () => {
+  const css = readFileSync(join(ROOT, "app", "globals.css"), "utf8");
+  const starlight = parseBlock(css, ":root");
+  const daylight = { ...starlight, ...parseBlock(css, ':root[data-theme="daylight"]') };
+
+  const SKY = ["--ground", "--ground-mid", "--ground-low", "--ground-glow"];
+  const PAPER = ["--sheet", "--paper", "--chip", "--panel"];
+  const TEXT_PAIRS: [fg: string[], bg: string[]][] = [
+    [["--ground-ink", "--ground-muted", "--ground-link"], SKY],
+    [["--bar-ink", "--bar-muted"], ["--bar", "--bar-raise"]],
+    [["--sheet-ink", "--sheet-muted", "--sheet-link"], [...PAPER, "--panel-edge", "--note"]],
+    [["--action-ink"], ["--action", "--action-press"]],
+    [
+      ["--snow"],
+      ["--neighbors-deep", "--gallery-deep", "--furniture-deep", "--recipes-deep", "--starsea-deep"],
+    ],
+    [
+      ["--neighbors-text", "--gallery-text", "--furniture-text", "--recipes-text", "--starsea-text"],
+      ["--paper", "--panel"],
+    ],
+    [["--tag-positive-ink"], ["--tag-positive"]],
+    [["--tag-notice-ink"], ["--tag-notice"]],
+    [["--tag-warning-ink"], ["--tag-warning"]],
+    [
+      ["--sheet-ink"],
+      ["--tile", "--tile-pink", "--tile-blue", "--tile-green", "--tile-plum", "--tile-yellow", "--tile-coral"],
+    ],
+  ];
+
+  const UI_PAIRS: [fg: string[], bg: string[]][] = [
+    [["--ground-focus", "--ground-accent", "--ground-rule-strong"], SKY],
+    [["--sheet-ink", "--line-strong"], ["--sheet", "--paper", "--panel"]],
+    [["--action"], ["--bar"]],
+    [["--hour-on"], ["--sheet", "--panel-edge"]],
+  ];
+
+  it("theme-color meta values match --bar", () => {
+    expect(THEME_COLOR.starlight).toBe(starlight["--bar"]);
+    expect(THEME_COLOR.daylight).toBe(daylight["--bar"]);
+  });
+
+  for (const [name, theme] of [
+    ["starlight", starlight],
+    ["daylight", daylight],
+  ] as const) {
+    const check = (pairs: [string[], string[]][], min: number) => {
+      const fails: string[] = [];
+      for (const [fgs, bgs] of pairs) {
+        for (const fg of fgs) {
+          for (const bg of bgs) {
+            if (!theme[fg] || !theme[bg]) {
+              fails.push(`${fg} or ${bg} is not defined`);
+              continue;
+            }
+            const ratio = contrast(rgb(theme[fg]), rgb(theme[bg]));
+            if (ratio < min) fails.push(`${fg} on ${bg}: ${ratio.toFixed(2)}`);
+          }
+        }
+      }
+      return fails;
+    };
+
+    it(`${name}: text on its surface is at least 4.5:1`, () => {
+      expect(check(TEXT_PAIRS, 4.5)).toEqual([]);
+    });
+
+    it(`${name}: focus rings and control outlines are at least 3:1`, () => {
+      expect(check(UI_PAIRS, 3)).toEqual([]);
+    });
+  }
+});

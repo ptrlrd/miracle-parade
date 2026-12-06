@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+paths='(^|/)\.cla''ude(/|$)|(^|/)CLA''UDE(\.local)?\.md$|(^|/)AGENTS\.md$|(^|/)\.mcp\.json$|(^|/)\.cursor(/|$)'
+staged=$(git diff --cached --name-only --diff-filter=ACMR)
+bad=$(printf '%s\n' "$staged" | grep -E "$paths" || true)
+if [ -n "$bad" ]; then
+  echo "commit refused: assistant files must not be checked in:" >&2
+  printf '%s\n' "$bad" >&2
+  exit 1
+fi
+words="cla""ude|anthro""pic"
+hits=$(git diff --cached -U0 --diff-filter=ACMR -- . ':(exclude).githooks' ':(exclude).gitignore' | grep -E '^\+[^+]' | grep -Ei "$words" || true)
+if [ -n "$hits" ]; then
+  echo "commit refused: staged changes name an AI assistant:" >&2
+  printf '%s\n' "$hits" | head -10 >&2
+  exit 1
+fi

@@ -1,0 +1,107 @@
+import type { MarkGlyphName } from "@/app/components/ui";
+import type { ArtSource } from "@/lib/placeholder-art";
+import type { RouteSegment } from "@/lib/entity-links";
+import type { EntityKind, Season, Weather } from "@/types/game-data";
+
+export interface BrowseLink {
+  label: string;
+  href: string;
+  art: ArtSource;
+  qty?: number;
+  kindLabel: string;
+  description: string;
+}
+
+export type BrowseValue =
+  | { type: "text"; text: string; glyph?: MarkGlyphName }
+  | { type: "tags"; tags: string[] }
+  | { type: "rarity"; value: number }
+  | { type: "seasons"; seasons: Season[] }
+  | { type: "weather"; weather: Weather[] }
+  | { type: "links"; links: BrowseLink[] }
+  | { type: "unknown" }
+  | { type: "none" };
+
+export type SortValue = number | string | null;
+
+export interface BrowseItem {
+  id: string;
+  kind: EntityKind;
+  slug: string;
+  href: string;
+  name: string;
+  description: string;
+  art: ArtSource;
+  catalogNo: number;
+  rarity?: number | null;
+  search: string;
+  facets: Record<string, string[]>;
+  sort: Record<string, SortValue>;
+  fields: Record<string, BrowseValue>;
+}
+
+export interface BrowseOption {
+  value: string;
+  label: string;
+  glyph?: MarkGlyphName;
+  rarity?: number;
+}
+
+export interface BrowseFacet {
+  key: string;
+  label: string;
+  options: BrowseOption[];
+}
+
+export interface BrowseSort {
+  key: string;
+  label: string;
+  field: string;
+  dir: "asc" | "desc";
+}
+
+export interface BrowseColumn {
+  field: string;
+  sortField?: string;
+  align?: "left" | "right";
+  stack?: boolean;
+  wideOnly?: boolean;
+  glyph?: MarkGlyphName;
+}
+
+export interface PlateLine {
+  left: string[];
+  right?: string;
+  draw?: MarkGlyphName;
+}
+
+export interface BrowseConfig {
+  segment: RouteSegment;
+  noun: string;
+  searchPlaceholder: string;
+  facets: BrowseFacet[];
+  sorts: BrowseSort[];
+  labels: Record<string, string>;
+  layout: "plates" | "line";
+  plate: PlateLine[];
+  preview: { tags: string[]; facts: string[] };
+  columns: BrowseColumn[];
+  stops?: string[];
+}
+
+export interface BrowseData {
+  config: BrowseConfig;
+  items: BrowseItem[];
+}
+
+export type BrowseViewMode = "grid" | "list";
+
+export type FoundFilter = "all" | "yes" | "no";
+
+export interface BrowseState {
+  q: string;
+  facets: Record<string, string[]>;
+  found: FoundFilter;
+  sort: string;
+  view: BrowseViewMode;
+}

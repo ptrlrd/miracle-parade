@@ -1,0 +1,20 @@
+import type { Metadata } from "next";
+import { EntityRoute } from "@/app/components/entity/EntityRoute";
+import { entityMetadata } from "@/app/components/entity/metadata";
+import { getEntity } from "@/lib/api";
+import { buildTimeSlugs } from "@/lib/site";
+
+type Props = { params: Promise<{ locale: string; slug: string }> };
+
+export function generateStaticParams() {
+  return buildTimeSlugs("slug");
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  return entityMetadata(await getEntity("furniture", slug));
+}
+
+export default function FurniturePage({ params }: Props) {
+  return <EntityRoute lookup={params.then(({ slug }) => getEntity("furniture", slug))} />;
+}

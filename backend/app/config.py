@@ -1,0 +1,59 @@
+from functools import lru_cache
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+DEV_SECRET = "dev-insecure-change-me"
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_prefix="MP_", env_file=".env", extra="ignore")
+
+    environment: str = "development"
+    database_url: str = "postgresql+psycopg://mp:mp@localhost:5440/miracleparade"
+    test_database_url: str = ""
+    secret_key: str = DEV_SECRET
+
+    discord_client_id: str = ""
+    discord_client_secret: str = ""
+    discord_redirect_uri: str = "http://localhost:8820/api/auth/callback"
+    discord_guild_id: str = ""
+    discord_role_admin: str = ""
+    discord_role_senior_editor: str = ""
+    discord_role_editor: str = ""
+
+    frontend_url: str = "http://localhost:3000"
+    cors_origins: str = "http://localhost:3000"
+
+    cookie_secure: bool = False
+    session_ttl_hours: int = 168
+
+    locales: str = "eng,jpn"
+    current_patch: str = ""
+    write_rate_limit_per_minute: int = 30
+    read_rate_limit_per_minute: int = 120
+    sentry_dsn: str = ""
+    public_cache_seconds: int = 60
+
+    @property
+    def locale_list(self) -> list[str]:
+        return [x.strip() for x in self.locales.split(",") if x.strip()]
+
+    @property
+    def cors_origin_list(self) -> list[str]:
+        return [x.strip() for x in self.cors_origins.split(",") if x.strip()]
+
+    def check_production(self) -> None:
+        if self.environment != "production":
+            return
+        problems = []
+        if self.secret_key == DEV_SECRET or len(self.secret_key) < 32:
+            problems.append("MP_SECRET_KEY must be a random string of 32+ characters")
+        if not self.cookie_secure:
+            problems.append("MP_COOKIE_SECURE must be true")
+        if problems:
+            raise RuntimeError("Unsafe production settings: " + "; ".join(problems))
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()

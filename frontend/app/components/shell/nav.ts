@@ -1,0 +1,39 @@
+import { NAV_SECTIONS, ROUTE_SEGMENTS, type NavKey, type RouteSegment } from "@/lib/entity-links";
+
+export type NavItemKey = "home" | NavKey;
+export interface NavItem {
+  key: NavItemKey;
+  href: string;
+}
+
+const HOME: NavItem = { key: "home", href: "/" };
+
+export function isSection(key: string): key is RouteSegment {
+  return (ROUTE_SEGMENTS as readonly string[]).includes(key);
+}
+
+export const DATABASE_NAV = NAV_SECTIONS.filter(
+  (s): s is Extract<(typeof NAV_SECTIONS)[number], { key: RouteSegment }> => isSection(s.key),
+);
+export const COMMUNITY_NAV: NavItem[] = NAV_SECTIONS.filter((s) => !isSection(s.key));
+export const NAV_ITEMS: NavItem[] = [HOME, ...DATABASE_NAV, ...COMMUNITY_NAV];
+
+export function isActive(pathname: string | null, href: string): boolean {
+  if (!pathname) return false;
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+export const NAV_TILE: Record<NavItemKey, string> = {
+  home: "bg-tile-yellow",
+  neighbors: "bg-tile-pink",
+  gallery: "bg-tile-blue",
+  furniture: "bg-tile-plum",
+  recipes: "bg-tile-coral",
+  starsea: "bg-tile-green",
+  calendar: "bg-tile-pink",
+  news: "bg-tile-coral",
+  guides: "bg-tile-blue",
+  tools: "bg-tile-yellow",
+  changelog: "bg-tile-green",
+};

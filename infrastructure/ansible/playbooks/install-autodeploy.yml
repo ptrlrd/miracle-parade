@@ -1,0 +1,24 @@
+---
+
+- name: Install the deploy script
+  hosts: prod_origins
+  gather_facts: false
+  vars:
+    autodeploy_script: /usr/local/bin/miracleparade-autodeploy
+  tasks:
+    - name: Copy autodeploy script
+      become: true
+      copy:
+        src: ../files/autodeploy.sh
+        dest: "{{ autodeploy_script }}"
+        mode: "0755"
+        owner: root
+        group: root
+
+    - name: Summary
+      debug:
+        msg: |
+          Deploy script installed. Deploys are manual.
+          Release:  sudo miracleparade-autodeploy --force   (or playbooks/deploy.yml)
+          Rollback: sudo miracleparade-autodeploy --rollback (or playbooks/rollback.yml)
+          Log:      /var/log/miracleparade-autodeploy.log

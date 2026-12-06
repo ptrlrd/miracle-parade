@@ -1,0 +1,36 @@
+# Secrets and per-machine settings
+.env
+.env.*
+!*.env.example
+!.env.example
+!.env.monitoring.example
+!infrastructure/ansible/files/.env.tpl
+
+# Server data
+backups/
+
+# Rendered from inventory.yml.tpl and 1Password on every run: holds the server's address.
+infrastructure/ansible/inventory.yml
+
+# Screenshots of the local preview: never publish.
+screenshots/
+
+# Python
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+
+# Editors and OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Assistant and agent files: never checked in.
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+.mcp.json
+.cursor/

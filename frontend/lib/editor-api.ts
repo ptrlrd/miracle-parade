@@ -1,0 +1,167 @@
+import type { Entity, EntityKind, Localized, Visibility } from "@/types/game-data";
+
+export type Role = "reader" | "editor" | "senior_editor" | "admin";
+
+export interface Me {
+  user: {
+    id: string;
+    username: string;
+    role: Role;
+    isBot: boolean;
+  };
+  permissions: {
+    edit: boolean;
+    publishDirectly: boolean;
+    review: boolean;
+  };
+  csrfToken: string | null;
+}
+
+export type EditorEntity = Entity & {
+  localeLocks: Record<string, string[]>;
+  pendingEdits: number;
+};
+
+export interface Change {
+  path: string;
+  before: unknown;
+  after: unknown;
+  game?: unknown;
+}
+
+export type RevisionStatus = "pending" | "approved" | "rejected" | "reverted";
+
+export interface RevisionUser {
+  id: string;
+  username: string;
+  isBot: boolean;
+}
+
+export interface Revision {
+  id: string;
+  entity: {
+    id: string;
+    kind: EntityKind;
+    slug: string | null;
+    name: Localized;
+    visibility: Visibility;
+  };
+  action: "edit" | "visibility" | "revert" | "import";
+  status: RevisionStatus;
+  byBot: boolean;
+  author: RevisionUser | null;
+  comment: string;
+  diff: Change[];
+  reviewer: RevisionUser | null;
+  reviewNote: string | null;
+  revertsId: string | null;
+  createdAt: string;
+  reviewedAt: string | null;
+}
+
+export interface EditBody {
+  name?: Record<string, string | null>;
+  description?: Record<string, string | null>;
+  notes?: Record<string, string | null>;
+  override?: Record<string, unknown>;
+  comment?: string;
+}
+
+export class ApiError extends Error {
+  constructor(
+    readonly status: number,
+    message: string,
+  ) {
+    super(message);
+  }
+}
+
+let csrfToken: string | null = null;
+
+export function setCsrfToken(token: string | null): void {
+  csrfToken = token;
+}
+
+async function call<T>(method: "GET" | "POST", path: string, body?: unknown): Promise<T> {
+  const headers: Record<string, string> = { accept: "application/json" };
+  if (method === "POST") {
+    headers["content-type"] = "application/json";
+    if (csrfToken) headers["x-csrf-token"] = csrfToken;
+  }
+  const response = await fetch(path, {
+    method,
+    headers,
+    credentials: "same-origin",
+    cache: "no-store",
+    body: method === "POST" ? JSON.stringify(body ?? {}) : undefined,
+  });
+  if (!response.ok) {
+    let message = "";
+    try {
+      const data: unknown = await response.json();
+      const detail = (data as { detail?: unknown } | null)?.detail;
+      if (typeof detail === "string") message = detail;
+      else if (Array.isArray(detail)) {
+        message = detail
+          .map((item: { msg?: string }) => item?.msg)
+          .filter(Boolean)
+          .join(" ");
+      }
+    } catch {
+    }
+    throw new ApiError(response.status, message);
+  }
+  if (response.status === 204) return undefined as T;
+  return (await response.json()) as T;
+}
+
+const enc = encodeURIComponent;
+
+function query(params: Record<string, string | number | undefined>): string {
+  const search = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) {
+    if (value !== undefined && value !== "") search.set(key, String(value));
+  }
+  const text = search.toString();
+  return text ? `?${text}` : "";
+}
+
+export const editorApi = {
+  me: () => call<Me>("GET", "/api/me"),
+  signOut: () => call<void>("POST", "/api/auth/logout"),
+
+  namingQueue: (params: { kind?: EntityKind; limit?: number; offset?: number } = {}) =>
+    call<{ total: number; items: EditorEntity[] }>(
+      "GET",
+      `/api/editor/naming-queue${query(params)}`,
+    ),
+  entity: (key: string) => call<EditorEntity>("GET", `/api/editor/entities/${enc(key)}`),
+  history: (key: string) => call<Revision[]>("GET", `/api/editor/entities/${enc(key)}/history`),
+  createEntry: (kind: EntityKind, body: EditBody, facts: Record<string, unknown>) =>
+    call<{ key: string; revision: Revision }>("POST", "/api/editor/entries", {
+      ...body,
+      kind,
+      facts,
+    }),
+  createGuide: (body: EditBody) =>
+    call<{ key: string; revision: Revision }>("POST", "/api/editor/guides", body),
+  submitEdit: (key: string, body: EditBody) =>
+    call<Revision>("POST", `/api/editor/entities/${enc(key)}/edits`, body),
+  setVisibility: (key: string, visibility: Visibility, comment: string) =>
+    call<Revision>("POST", `/api/editor/entities/${enc(key)}/visibility`, { visibility, comment }),
+
+  myEdits: (params: { status?: RevisionStatus; limit?: number; offset?: number } = {}) =>
+    call<Revision[]>("GET", `/api/editor/edits/mine${query(params)}`),
+  reviewQueue: (params: { kind?: EntityKind; limit?: number; offset?: number } = {}) =>
+    call<Revision[]>("GET", `/api/editor/review-queue${query(params)}`),
+  approve: (revisionId: string, note?: string) =>
+    call<Revision>("POST", `/api/editor/edits/${enc(revisionId)}/approve`, { note: note || null }),
+  reject: (revisionId: string, note: string) =>
+    call<Revision>("POST", `/api/editor/edits/${enc(revisionId)}/reject`, { note }),
+  revert: (revisionId: string, comment: string) =>
+    call<Revision>("POST", `/api/editor/revisions/${enc(revisionId)}/revert`, { comment }),
+};
+
+export function signInHref(next: string): string {
+  return `/api/auth/login${query({ next })}`;
+}

@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+banned="cla""ude|anthro""pic|generated with \[|🤖"
+if grep -Eiq "$banned" "$1"; then
+  echo "commit refused: the message names an AI assistant or carries its attribution line." >&2
+  echo "Remove it and commit again." >&2
+  exit 1
+fi

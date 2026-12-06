@@ -1,0 +1,397 @@
+import { ALL_ENTITIES, FIXTURES, updates as UPDATE_FIXTURES } from "@/fixtures";
+import { DEFAULT_LOCALE, type Locale } from "@/i18n/locales";
+import {
+  backendGet,
+  backendGetFresh,
+  backendUrl,
+  getSlugIndex,
+  query as buildQuery,
+} from "@/lib/backend";
+import { entityHref, SEGMENT_KINDS, type RouteSegment } from "@/lib/entity-links";
+import { localize } from "@/lib/localize";
+import { artSource, type ArtSource } from "@/lib/placeholder-art";
+import {
+  ENTITY_KINDS,
+  GALLERY_KINDS,
+  type Entity,
+  type EntityByKind,
+  type EntityKind,
+  type EntityRef,
+  type GalleryEntity,
+  type Localized,
+  type Season,
+  type UpdateEntry,
+} from "@/types/game-data";
+
+function remote(): boolean {
+  return backendUrl() !== "";
+}
+
+
+const PUBLIC: { [K in EntityKind]: EntityByKind[K][] } = Object.fromEntries(
+  ENTITY_KINDS.map((kind) => [
+    kind,
+    (FIXTURES[kind] as Entity[]).filter((e) => e.visibility === "public"),
+  ]),
+) as { [K in EntityKind]: EntityByKind[K][] };
+
+const BY_ID = new Map<string, Entity>(
+  ALL_ENTITIES.filter((e) => e.visibility === "public").map((e) => [e.id, e]),
+);
+
+function sameRef(a: EntityRef, b: EntityRef): boolean {
+  return a.kind === b.kind && a.id === b.id;
+}
+
+function normalize(text: string): string {
+  return text.normalize("NFKD").toLowerCase().trim();
+}
+
+
+export interface ListOptions {
+  q?: string;
+  locale?: Locale;
+  category?: string;
+  sort?: "default" | "name";
+  limit?: number;
+  offset?: number;
+}
+
+export interface CalendarData {
+  seasons: { season: Season; start: string; end: string }[];
+  market: {
+    start: string;
+    end: string;
+    groups: { crops: Localized[]; value?: number }[];
+  }[];
+}
+
+export interface NewsItem {
+  id: string;
+  date: string;
+  category: "news" | "event" | "notice" | "guide";
+  title: Localized;
+  summary: Localized;
+  officialTitle: string;
+  sourceUrl: string;
+  tags: string[];
+  publishedAt?: string;
+  curated?: boolean;
+}
+
+export async function getNews(): Promise<NewsItem[]> {
+  if (!remote()) return [];
+  const items = (await backendGet<NewsItem[]>("/api/datasets/news")) ?? [];
+  const stamp = (item: NewsItem) => item.publishedAt ?? item.date;
+  return [...items].sort((a, b) => stamp(b).localeCompare(stamp(a)));
+}
+
+export async function getNewsItem(id: string): Promise<NewsItem | null> {
+  return (await getNews()).find((item) => item.id === id) ?? null;
+}
+
+export async function getCalendar(): Promise<CalendarData | null> {
+  if (!remote()) return null;
+  return backendGet<CalendarData>("/api/datasets/calendar");
+}
+
+export async function listEntities<K extends EntityKind>(
+  kind: K,
+  opts: ListOptions = {},
+): Promise<EntityByKind[K][]> {
+  const locale = opts.locale ?? DEFAULT_LOCALE;
+  if (remote()) {
+    const path = `/api/${kind}${buildQuery({
+      q: opts.q?.trim() || undefined,
+      locale: opts.locale,
+      category: opts.category,
+      sort: opts.sort === "name" ? "name" : undefined,
+      limit: opts.limit,
+      offset: opts.offset || undefined,
+    })}`;
+    return (await backendGet<EntityByKind[K][]>(path)) ?? [];
+  }
+  let rows: Entity[] = PUBLIC[kind];
+  if (opts.category) {
+    rows = rows.filter((e) => "category" in e && e.category === opts.category);
+  }
+  if (opts.q?.trim()) {
+    const q = normalize(opts.q);
+    rows = rows.filter(
+      (e) =>
+        normalize(localize(e.name, locale)).includes(q) ||
+        normalize(localize(e.name, DEFAULT_LOCALE)).includes(q),
+    );
+  }
+  if (opts.sort === "name") {
+    rows = [...rows].sort((a, b) =>
+      localize(a.name, locale).localeCompare(localize(b.name, locale), undefined, {
+        sensitivity: "base",
+      }),
+    );
+  }
+  const start = opts.offset ?? 0;
+  const end = opts.limit === undefined ? undefined : start + opts.limit;
+  return rows.slice(start, end) as EntityByKind[K][];
+}
+
+export async function getEntity<K extends EntityKind>(
+  kind: K,
+  slug: string,
+): Promise<EntityByKind[K] | null> {
+  if (remote()) {
+    return backendGet<EntityByKind[K]>(`/api/${kind}/${encodeURIComponent(slug)}`);
+  }
+  const found = (PUBLIC[kind] as Entity[]).find((e) => e.slug === slug);
+  return (found as EntityByKind[K] | undefined) ?? null;
+}
+
+export async function listGallery(opts: ListOptions = {}): Promise<GalleryEntity[]> {
+  const { limit, offset, ...rest } = opts;
+  const groups = await Promise.all(GALLERY_KINDS.map((kind) => listEntities(kind, rest)));
+  const rows: GalleryEntity[] = groups.flat();
+  const start = offset ?? 0;
+  return rows.slice(start, limit === undefined ? undefined : start + limit);
+}
+
+export async function getGalleryEntity(slug: string): Promise<GalleryEntity | null> {
+  for (const kind of GALLERY_KINDS) {
+    const found = await getEntity(kind, slug);
+    if (found) return found;
+  }
+  return null;
+}
+
+export async function hasEntityPage(
+  segment: RouteSegment | "guides" | "news",
+  slug: string,
+): Promise<boolean> {
+  if (remote()) return (await getSlugIndex()).sets[segment]?.has(slug) ?? false;
+  if (segment === "guides" || segment === "news") return false;
+  return SEGMENT_KINDS[segment].some((kind) =>
+    (PUBLIC[kind] as Entity[]).some((e) => e.slug === slug),
+  );
+}
+
+export async function movedEntitySlug(
+  segment: RouteSegment | "guides" | "news",
+  slug: string,
+): Promise<string | null> {
+  if (!remote()) return null;
+  return (await getSlugIndex()).data.redirects[segment]?.[slug] ?? null;
+}
+
+
+export async function resolveRef<K extends EntityKind>(
+  ref: EntityRef<K>,
+): Promise<EntityByKind[K] | null> {
+  if (remote()) return (await resolveRefs([ref]))[0] ?? null;
+  const found = BY_ID.get(ref.id);
+  return found && found.kind === ref.kind ? (found as EntityByKind[K]) : null;
+}
+
+export async function resolveRefs<K extends EntityKind>(
+  refs: readonly EntityRef<K>[],
+): Promise<EntityByKind[K][]> {
+  if (remote()) {
+    if (refs.length === 0) return [];
+    const ids = refs.map((ref) => encodeURIComponent(ref.id)).join(",");
+    const found = (await backendGet<Entity[]>(`/api/entities?ids=${ids}`)) ?? [];
+    const byId = new Map(found.map((entity) => [entity.id, entity]));
+    return refs.flatMap((ref) => {
+      const entity = byId.get(ref.id);
+      return entity && entity.kind === ref.kind ? [entity as EntityByKind[K]] : [];
+    });
+  }
+  const resolved = await Promise.all(refs.map((ref) => resolveRef(ref)));
+  return resolved.filter((e): e is Awaited<EntityByKind[K]> => e !== null);
+}
+
+export async function hrefForRef(ref: EntityRef): Promise<string | null> {
+  const entity = await resolveRef(ref);
+  return entity ? entityHref(entity) : null;
+}
+
+export function refOf<K extends EntityKind>(entity: { kind: K; id: string }): EntityRef<K> {
+  return { kind: entity.kind, id: entity.id };
+}
+
+
+export const BACKLINK_RELATIONS = [
+  "lovedBy",
+  "likedBy",
+  "usedIn",
+  "craftedFrom",
+  "spawnsHere",
+  "foundHere",
+] as const;
+export type BacklinkRelation = (typeof BACKLINK_RELATIONS)[number];
+
+export interface BacklinkGroup {
+  relation: BacklinkRelation;
+  entities: Entity[];
+}
+
+export async function getBacklinks(ref: EntityRef): Promise<BacklinkGroup[]> {
+  if (remote()) {
+    const path = `/api/${ref.kind}/${encodeURIComponent(ref.id)}/backlinks`;
+    return (await backendGet<BacklinkGroup[]>(path)) ?? [];
+  }
+  const has = (refs: readonly EntityRef[]) => refs.some((r) => sameRef(r, ref));
+  const found: Record<BacklinkRelation, Entity[]> = {
+    lovedBy: PUBLIC.neighbor.filter((n) => has(n.lovedGifts)),
+    likedBy: PUBLIC.neighbor.filter((n) => has(n.likedGifts)),
+    usedIn: PUBLIC.recipe.filter((r) => has(r.materials.map((m) => m.item))),
+    craftedFrom: PUBLIC.recipe.filter((r) => r.output && sameRef(r.output, ref)),
+    spawnsHere: PUBLIC.critter.filter((c) => c.spawn.some((rule) => has(rule.biomes))),
+    foundHere: PUBLIC.forage.filter((f) => has(f.locations)),
+  };
+  return BACKLINK_RELATIONS.map((relation) => ({
+    relation,
+    entities: found[relation],
+  })).filter((group) => group.entities.length > 0);
+}
+
+
+export interface SearchResult {
+  ref: EntityRef;
+  id: string;
+  kind: EntityKind;
+  slug: string;
+  name: string;
+  description: string;
+  href: string;
+  catalogNo: number;
+  art: ArtSource;
+  category?: string;
+  icon?: string;
+}
+
+export interface SearchGroup {
+  kind: EntityKind;
+  results: SearchResult[];
+}
+
+export interface SearchResponse {
+  query: string;
+  locale: Locale;
+  total: number;
+  groups: SearchGroup[];
+}
+
+export interface SearchOptions {
+  perGroup?: number;
+}
+
+function score(entity: Entity, q: string, locale: Locale): number {
+  const names = [localize(entity.name, locale), localize(entity.name, DEFAULT_LOCALE)].map(
+    normalize,
+  );
+  if (names.some((n) => n === q)) return 100;
+  if (names.some((n) => n.startsWith(q))) return 80;
+  if (names.some((n) => n.split(/\s+/).some((word) => word.startsWith(q)))) return 60;
+  if (names.some((n) => n.includes(q))) return 40;
+  const spaceless = [...q].some((char) => char.codePointAt(0)! > 0x24f);
+  if (spaceless ? q.length >= 2 : q.length >= 3) {
+    const description = normalize(localize(entity.description, locale));
+    const hit = spaceless
+      ? description.includes(q)
+      : description.split(/[^\p{L}\p{N}]+/u).some((word) => word.startsWith(q));
+    if (hit) return 10;
+  }
+  return 0;
+}
+
+export async function search(
+  query: string,
+  locale: Locale = DEFAULT_LOCALE,
+  opts: SearchOptions = {},
+): Promise<SearchGroup[]> {
+  const q = normalize(query);
+  if (!q) return [];
+  const perGroup = opts.perGroup ?? 5;
+  if (remote()) {
+    const path = `/api/search${buildQuery({ q: query.trim(), lang: locale, limit: perGroup })}`;
+    return (await backendGetFresh<SearchResponse>(path))?.groups ?? [];
+  }
+  const groups: (SearchGroup & { best: number })[] = [];
+  for (const kind of ENTITY_KINDS) {
+    const hits = (PUBLIC[kind] as Entity[])
+      .map((entity) => ({ entity, points: score(entity, q, locale) }))
+      .filter((hit) => hit.points > 0)
+      .sort((a, b) => b.points - a.points)
+      .slice(0, perGroup);
+    const results = hits.map(({ entity }): SearchResult => ({
+        ref: refOf(entity),
+        id: entity.id,
+        kind: entity.kind,
+        slug: entity.slug,
+        name: localize(entity.name, locale),
+        description: localize(entity.description, locale),
+        href: entityHref(entity),
+        catalogNo: entity.catalogNo,
+        art: artSource(entity),
+        ...("category" in entity ? { category: entity.category } : {}),
+        ...(entity.icon ? { icon: entity.icon } : {}),
+      }));
+    if (results.length > 0) groups.push({ kind, results, best: hits[0].points });
+  }
+  return groups
+    .sort((a, b) => b.best - a.best)
+    .map(({ kind, results }) => ({ kind, results }));
+}
+
+
+export interface UpdateWithEntity extends UpdateEntry {
+  target: Entity;
+}
+
+export async function listUpdates(opts: { limit?: number } = {}): Promise<UpdateWithEntity[]> {
+  if (remote()) {
+    const path = `/api/updates${buildQuery({ limit: opts.limit })}`;
+    return (await backendGet<UpdateWithEntity[]>(path)) ?? [];
+  }
+  const rows: UpdateWithEntity[] = [];
+  for (const update of UPDATE_FIXTURES) {
+    const target = BY_ID.get(update.entity.id);
+    if (target) rows.push({ ...update, target });
+  }
+  rows.sort((a, b) => b.date.localeCompare(a.date));
+  return opts.limit === undefined ? rows : rows.slice(0, opts.limit);
+}
+
+
+export const GUIDE_CATEGORIES = [
+  "basics",
+  "collecting",
+  "money",
+  "neighbors",
+  "decorating",
+  "events",
+  "other",
+] as const;
+export type GuideCategory = (typeof GUIDE_CATEGORIES)[number];
+
+export interface Guide {
+  id: string;
+  slug: string;
+  kind: "guide";
+  name: Localized;
+  description: Localized;
+  notes?: Localized;
+  category: { value: GuideCategory | null };
+  createdAt: string;
+  updatedAt: string;
+  authors: string[];
+}
+
+export async function listGuides(): Promise<Guide[]> {
+  if (!remote()) return [];
+  const guides = (await backendGet<Guide[]>("/api/guide")) ?? [];
+  return [...guides].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+}
+
+export async function getGuide(slug: string): Promise<Guide | null> {
+  if (!remote()) return null;
+  return backendGet<Guide>(`/api/guide/${encodeURIComponent(slug)}`);
+}

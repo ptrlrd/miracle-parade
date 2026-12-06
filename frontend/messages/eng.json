@@ -1,0 +1,845 @@
+{
+  "site": {
+    "name": "Miracle Parade",
+    "tagline": "A community wiki and database for Petit Planet",
+    "description": "Unofficial fan-made wiki and database for Petit Planet: neighbors, creatures, crops, furniture, recipes and planetoids.",
+    "disclaimer": "Miracle Parade is an unofficial fan site. It is not affiliated with, endorsed by or sponsored by HoYoverse or miHoYo. Petit Planet and all related names are trademarks of their respective owners.",
+    "sampleDataNotice": "Development preview: all entries are placeholder sample data.",
+    "developers": "Developers & API",
+    "privacy": "Privacy",
+    "homeTitle": "Petit Planet Wiki and Database"
+  },
+  "calendar": {
+    "lead": "Birthdays, seasons and what only shows up at certain times of year.",
+    "birthdays": "Birthdays",
+    "noBirthdays": "No birthdays",
+    "seasons": "Seasons",
+    "seasonsLead": "The dates each season runs, from the game's own schedule.",
+    "season": "Season",
+    "from": "From",
+    "to": "To",
+    "seasonal": "Seasonal creatures",
+    "seasonalLead": "Creatures that only appear in some seasons. Everything else is around all year.",
+    "market": "Crop market",
+    "marketLead": "The crops featured in each market window.",
+    "when": "When",
+    "crops": "Featured crops",
+    "noDates": "Season and market dates are not loaded on sample data."
+  },
+  "planet": {
+    "setMine": "This is my planet",
+    "isMine": "My planet",
+    "showMine": "Show only what is found on {name}",
+    "pick": "Tell the wiki which planet you chose and it can show only what is found there:"
+  },
+  "account": {
+    "title": "Your account",
+    "signIn": "Sign in",
+    "yours": "Your account, signed in as {name}",
+    "lead": "One account, through Discord. There is no separate registration: the first time you sign in, your account is made.",
+    "whatTitle": "What an account is for",
+    "whatEdit": "Suggesting edits to any page, once you have an editor role in our Discord server.",
+    "whatLists": "Keeping your lists: what you have found, and the planet you chose.",
+    "listsNow": "Your lists are saved in this browser for now, signed in or not. Saving them to your account, so they follow you between devices, is not built yet.",
+    "kept": "We keep your Discord name and your role, nothing else.",
+    "foundNone": "Nothing is marked found in this browser yet.",
+    "foundSome": "Entries marked found in this browser: {count}",
+    "toContribute": "Go to the contribute pages",
+    "unavailable": "Sign-in is not reachable right now."
+  },
+  "news": {
+    "lead": "Every official Petit Planet announcement, newest first, each with a link to the official post. Many also have a short summary of ours.",
+    "official": "Official post",
+    "empty": "No news has been added yet.",
+    "note": "Summaries are written by Miracle Parade. The official posts are the source for dates, rules and rates.",
+    "category": {
+      "news": "News",
+      "event": "Event",
+      "notice": "Notice",
+      "guide": "Guide"
+    },
+    "readOfficial": "Read the official post",
+    "more": "More news",
+    "itemDescription": "{title}. Official Petit Planet announcement, with a link to the full post.",
+    "noSummary": "We have not written a summary of this announcement yet. The official post has the details."
+  },
+  "nav": {
+    "news": "News",
+    "calendar": "Calendar",
+    "home": "Home",
+    "neighbors": "Neighbors",
+    "gallery": "Omni Gallery",
+    "furniture": "Furniture",
+    "recipes": "Recipes",
+    "starsea": "Starsea",
+    "guides": "Guides",
+    "tools": "Tools",
+    "changelog": "Changelog",
+    "search": "Search",
+    "language": "Language"
+  },
+  "kinds": {
+    "neighbor": "Neighbor",
+    "critter": "Creature",
+    "crop": "Crop",
+    "forage": "Forage",
+    "furniture": "Furniture",
+    "recipe": "Recipe",
+    "planetoid": "Planetoid",
+    "guide": "Guide"
+  },
+  "kindsPlural": {
+    "neighbor": "Neighbors",
+    "critter": "Creatures",
+    "crop": "Crops",
+    "forage": "Forage",
+    "furniture": "Furniture",
+    "recipe": "Recipes",
+    "planetoid": "Planetoids",
+    "guide": "Guides"
+  },
+  "critterCategory": {
+    "fish": "Fish",
+    "bug": "Bug",
+    "critter": "Animal"
+  },
+  "season": {
+    "spring": "Spring",
+    "summer": "Summer",
+    "autumn": "Autumn",
+    "winter": "Winter"
+  },
+  "weather": {
+    "clear": "Clear",
+    "rain": "Rain",
+    "snow": "Snow",
+    "mist": "Mist",
+    "starfall": "Starfall"
+  },
+  "biome": {
+    "meadow": "Meadow",
+    "forest": "Forest",
+    "shore": "Shore",
+    "desert": "Desert",
+    "tundra": "Tundra",
+    "cavern": "Cavern",
+    "unknown": "Not recorded"
+  },
+  "personality": {
+    "cheerful": "Cheerful",
+    "sleepy": "Sleepy",
+    "bookish": "Bookish",
+    "sporty": "Sporty",
+    "grumpy": "Grumpy",
+    "dreamy": "Dreamy"
+  },
+  "relation": {
+    "lovedBy": "Loved by",
+    "likedBy": "Liked by",
+    "usedIn": "Used in recipes",
+    "craftedFrom": "Crafted from",
+    "spawnsHere": "Creatures found here",
+    "foundHere": "Forage found here"
+  },
+  "changeType": {
+    "added": "Added",
+    "updated": "Updated",
+    "corrected": "Corrected",
+    "verified": "Verified"
+  },
+  "common": {
+    "unknown": "Unknown",
+    "yes": "Yes",
+    "no": "No",
+    "addThis": "Add this",
+    "addThisHint": "Know this value? Contributions are coming soon.",
+    "curated": "Curated",
+    "fromGame": "From the game",
+    "rarity": "Rarity: {count} of 5",
+    "rarityUnknown": "Rarity unknown",
+    "viewAll": "View all",
+    "allDay": "All day",
+    "anySeason": "Any season",
+    "anyWeather": "Any weather"
+  },
+  "theme": {
+    "label": "Theme",
+    "starlight": "Starlight",
+    "daylight": "Daylight",
+    "switchTo": "Switch to {theme} theme"
+  },
+  "furnitureCategory": {
+    "basic": "Basic Furniture",
+    "functional": "Functional",
+    "fixtures": "Interior Fixtures",
+    "decor": "Decor",
+    "greenery": "Greenery",
+    "outdoor": "Outdoor",
+    "facilities": "Facilities",
+    "plants": "Plants",
+    "other": "Other"
+  },
+  "shell": {
+    "skipToContent": "Skip to content",
+    "mainNav": "Main navigation",
+    "quickNav": "Quick navigation",
+    "database": "Database",
+    "community": "Community",
+    "more": "More",
+    "moreTitle": "More places",
+    "close": "Close",
+    "cancel": "Cancel",
+    "devPreview": "Dev preview",
+    "footerExplore": "Explore",
+    "footerCommunity": "Community",
+    "footerMade": "Made by fans, for fans.",
+    "searchPlaceholder": "Search neighbors, fish, furniture...",
+    "searchTriggerLong": "Search the wiki",
+    "searchClear": "Clear search",
+    "searchRecent": "Recent searches",
+    "searchClearRecentLong": "Clear recent searches",
+    "searchJump": "Jump to",
+    "searchNoResults": "No matches for",
+    "searchNoResultsHint": "Try a shorter word, or browse a category instead.",
+    "searchError": "Search is unavailable right now. Please try again.",
+    "searchLoading": "Searching",
+    "searchResultCount": "results",
+    "hintNavigate": "navigate",
+    "hintOpen": "open",
+    "hintClose": "close",
+    "comingSoon": "Coming soon",
+    "planned": "What is planned",
+    "meanwhile": "In the meantime",
+    "browseDatabase": "Browse the wiki",
+    "latestChanges": "Latest data changes",
+    "menu": "Menu",
+    "sections": "Sections",
+    "footerNav": "Site",
+    "stubEmptyGuides": "No guides have been published yet.",
+    "stubEmptyTools": "No tools are available yet.",
+    "changeColumnDate": "Date",
+    "changePatch": "Patch {patch}",
+    "searchHint": "Search"
+  },
+  "notFound": {
+    "metaTitle": "Page not found",
+    "title": "Lost among the stars",
+    "body": "This page does not exist, or the entry has not been verified yet.",
+    "home": "Back to home",
+    "search": "Search the wiki"
+  },
+  "stubs": {
+    "guides": {
+      "lead": "Friendly, community-written walkthroughs for life on your planet. We are still gathering notes, so this shelf is empty for now.",
+      "planned": {
+        "a": {
+          "title": "Getting started",
+          "body": "Your first days: what to plant, who to meet and what is worth saving up for."
+        },
+        "b": {
+          "title": "Gift guides",
+          "body": "Loved and liked gifts for every neighbor, linked straight to where each item comes from."
+        },
+        "c": {
+          "title": "Seasonal checklists",
+          "body": "What to catch, grow and forage before each season ends."
+        }
+      }
+    },
+    "tools": {
+      "lead": "Small calculators and trackers built on top of the database. They arrive once the data underneath them is verified.",
+      "planned": {
+        "a": {
+          "title": "Collection tracker",
+          "body": "Mark creatures, crops and furniture as found and see what is left, saved in your browser."
+        },
+        "b": {
+          "title": "Crafting calculator",
+          "body": "Pick the furniture you want and get one combined list of materials to gather."
+        },
+        "c": {
+          "title": "What is out right now",
+          "body": "Filter creatures by season, weather and time of day to plan your next trip."
+        }
+      }
+    },
+    "changelog": {
+      "lead": "A full history of what changed in the database and in the game, patch by patch. The complete timeline is on its way.",
+      "planned": {
+        "a": {
+          "title": "Patch timelines",
+          "body": "Everything added or changed in each game version, grouped on one page."
+        },
+        "b": {
+          "title": "Per-entry history",
+          "body": "See when a value came from the game, was corrected by hand or was verified in game."
+        },
+        "c": {
+          "title": "Feeds",
+          "body": "Follow new entries and corrections without checking back by hand."
+        }
+      }
+    }
+  },
+  "home": {
+    "heroTitle": "Everything on your <em>Petit Planet</em>, in one place.",
+    "heroLead": "The community wiki and database for Petit Planet. Neighbors, creatures, furniture, recipes and every planetoid in the Starsea.",
+    "statArticles": "{count, plural, one {<n>#</n> article} other {<n>#</n> articles}}",
+    "statNeighbors": "{count, plural, one {<n>#</n> neighbor} other {<n>#</n> neighbors}}",
+    "statGallery": "{count, plural, one {<n>#</n> gallery entry} other {<n>#</n> gallery entries}}",
+    "statPlanetoids": "{count, plural, one {<n>#</n> planetoid} other {<n>#</n> planetoids}}",
+    "todayTitle": "Today on your planet",
+    "todayLead": "Pick your planet's season, weather and time to see what is out. Your choices stay on this device.",
+    "season": "Season",
+    "time": "Time",
+    "weather": "Weather",
+    "clockFollowing": "Following your clock",
+    "useClock": "Use my clock",
+    "outCount": "{count, plural, one {# entry is} other {# entries are}} out right now.",
+    "seeAll": "See all",
+    "showFewer": "Show fewer",
+    "noneAvailable": "Nothing in the sample data is out under these conditions. Try another time or weather.",
+    "loading": "Checking your planet...",
+    "browseTitle": "Browse the wiki",
+    "pages": "{count, plural, one {# page} other {# pages}}",
+    "foundNote": "{count} found",
+    "tileBlurb": {
+      "neighbors": "gifts, birthdays",
+      "gallery": "fish, bugs, crops",
+      "furniture": "sets, sizes",
+      "recipes": "materials",
+      "starsea": "biomes, spawns",
+      "calendar": "Birthdays, seasons",
+      "news": "Official announcements",
+      "guides": "Getting started, tips",
+      "tools": "Planner, trackers",
+      "changelog": "What each patch changed"
+    },
+    "neighborsAll": "All {count} neighbors",
+    "updatesTitle": "Recent changes",
+    "updatesEmpty": "No changes yet.",
+    "allChanges": "Full changelog",
+    "birthdayTitle": "Next birthday",
+    "birthdayToday": "Today",
+    "birthdayTomorrow": "Tomorrow",
+    "birthdayIn": "in {days} days",
+    "loves": "Loves",
+    "birthdayThen": "After that, <link>{name}</link> on {date}.",
+    "noBirthdays": "No birthdays on record yet.",
+    "helpTitle": "Help the wiki",
+    "helpBody": "Editing is not open yet. Signing in with Discord to fill in missing facts is coming.",
+    "helpUnknown": "{count, plural, one {# page still has unknown values.} other {# pages still have unknown values.}}",
+    "helpComplete": "Every page has all its values recorded."
+  },
+  "browse": {
+    "searchLabel": "Filter by name",
+    "clearSearch": "Clear search",
+    "sortLabel": "Sort",
+    "viewLabel": "View",
+    "viewGrid": "Grid",
+    "viewList": "List",
+    "filters": "Filters",
+    "filtersTitle": "Filter results",
+    "closeFilters": "Close filters",
+    "clearAll": "Clear all",
+    "clearGroup": "Clear",
+    "activeFilters": "Active filters",
+    "searchChip": "Search",
+    "remove": "Remove filter",
+    "showResults": "Show results",
+    "emptyTitle": "Nothing matches yet",
+    "emptyBody": "Try removing a filter or searching for something else.",
+    "nameColumn": "Name",
+    "sortedAscending": "sorted ascending",
+    "sortedDescending": "sorted descending",
+    "notApplicable": "Not applicable",
+    "details": "View details",
+    "countAll": "<n>{total}</n> {noun}",
+    "countSome": "<n>{shown}</n> of {total} {noun}",
+    "growthDays": "{days, plural, one {# day} other {# days}}",
+    "growthRegrows": "{days, plural, one {# day} other {# days}}, regrows",
+    "notCraftable": "Not craftable",
+    "hours": "{start} to {end}",
+    "viewLine": "By planetoid",
+    "foundYes": "Found",
+    "foundNo": "Not found",
+    "moreOptions": "{count} more",
+    "fewerOptions": "Show fewer",
+    "stationEmpty": "Nothing recorded here yet",
+    "markColumn": "Mark",
+    "directories": {
+      "neighbors": {
+        "noun": "neighbors",
+        "intro": "Everyone who can move in: personalities, birthdays and the gifts they love.",
+        "searchPlaceholder": "Search neighbors"
+      },
+      "gallery": {
+        "noun": "entries",
+        "intro": "Every fish, bug, animal, crop and forageable: where and when to find it and what it sells for.",
+        "searchPlaceholder": "Search the Omni Gallery"
+      },
+      "furniture": {
+        "noun": "pieces",
+        "intro": "Every piece of furniture by set and category, with its footprint and how to craft it.",
+        "searchPlaceholder": "Search furniture"
+      },
+      "recipes": {
+        "noun": "recipes",
+        "intro": "What every recipe crafts, the materials it needs and how to learn it.",
+        "searchPlaceholder": "Search recipes"
+      },
+      "starsea": {
+        "noun": "planetoids",
+        "intro": "The planetoids of the Starsea: their biomes, how to reach them and what lives there.",
+        "searchPlaceholder": "Search planetoids"
+      }
+    },
+    "labels": {
+      "sortCatalog": "Default order",
+      "sortName": "Name (A to Z)",
+      "sortNameDesc": "Name (Z to A)",
+      "found": "Found",
+      "sortPriceHigh": "Sell price (high to low)",
+      "sortPriceLow": "Sell price (low to high)",
+      "sortRarityHigh": "Rarity (high to low)",
+      "sortRarityLow": "Rarity (low to high)",
+      "sortBirthday": "Birthday (Jan to Dec)",
+      "sortMaterials": "Fewest materials",
+      "sortCritters": "Most creatures",
+      "sortCrittersFew": "Fewest creatures",
+      "personality": "Personality",
+      "birthday": "Birthday",
+      "birthdayMonth": "Birthday month",
+      "loved": "Loves",
+      "liked": "Likes",
+      "unlock": "How to unlock",
+      "type": "Type",
+      "rarity": "Rarity",
+      "buyPrice": "Shop price",
+      "sellPrice": "Sell price",
+      "seasons": "Seasons",
+      "season": "Season",
+      "weather": "Weather",
+      "hours": "Active hours",
+      "where": "Found on",
+      "biome": "Biome",
+      "growth": "Growth",
+      "set": "Set",
+      "category": "Category",
+      "size": "Size",
+      "recipe": "Recipe",
+      "craftable": "Craftable",
+      "crafts": "Crafts",
+      "materials": "Materials",
+      "material": "Uses material",
+      "critters": "Creatures",
+      "forage": "Forage"
+    }
+  },
+  "detail": {
+    "breadcrumb": "Breadcrumb",
+    "details": "Details",
+    "notes": "Notes",
+    "personality": "Personality",
+    "birthday": "Birthday",
+    "rarity": "Rarity",
+    "type": "Type",
+    "category": "Category",
+    "buyPrice": "Shop price",
+    "sellPrice": "Sell price",
+    "seedPrice": "Seed price",
+    "growthTime": "Growth time",
+    "regrows": "Regrows",
+    "set": "Set",
+    "size": "Size",
+    "biome": "Biome",
+    "materialCount": "Materials",
+    "day": "day",
+    "days": "days",
+    "tiles": "tiles",
+    "acquisition": {
+      "neighbor": "How to meet",
+      "critter": "Where to find",
+      "crop": "How to grow",
+      "forage": "Where to find",
+      "furniture": "How to get",
+      "recipe": "Materials",
+      "planetoid": "How to reach"
+    },
+    "season": "Season",
+    "time": "Time",
+    "weather": "Weather",
+    "learnedFrom": "Learned from",
+    "makes": "Makes",
+    "noSpawn": "No locations recorded yet.",
+    "noMaterials": "No materials recorded yet.",
+    "notCraftable": "No crafting recipe is recorded for this item yet.",
+    "growIn": "Plant in",
+    "lovedGifts": "Loved gifts",
+    "likedGifts": "Liked gifts",
+    "noGifts": "No gift preferences recorded yet.",
+    "pager": "More in this category",
+    "previous": "Previous",
+    "next": "Next",
+    "where": "Where",
+    "fishGroup": "Fish",
+    "bugGroup": "Bugs",
+    "critterGroup": "Animals",
+    "nothingLives": "Nothing is recorded as living here yet.",
+    "unknownNote": "means the value is not recorded yet. It is not zero, and it does not mean none.",
+    "tabArticle": "Article",
+    "tabHistory": "History",
+    "tabEdit": "Edit",
+    "tabPlanned": "planned, not available yet",
+    "contents": "Contents",
+    "availability": "Availability",
+    "growing": "Growing",
+    "crafting": "Crafting",
+    "giftsTitle": "Gifts",
+    "whereTitle": "Where to find it",
+    "whenTitle": "When it appears",
+    "livesTitle": "What lives here",
+    "material": "Material",
+    "quantity": "Quantity",
+    "varies": "Varies, see below",
+    "onPlaces": "On <places></places>",
+    "outDuring": "Out during <b>{ranges}</b>.",
+    "outAllDay": "Out at any time of day.",
+    "onlyWeather": "Only in this weather: {weather}.",
+    "anyWeatherNote": "It appears in any weather.",
+    "lead": {
+      "critter": "The <b>{name}</b> is {type} in <i>Petit Planet</i>.",
+      "crop": "<b>{name}</b> is a crop in <i>Petit Planet</i>.",
+      "forage": "<b>{name}</b> is a forageable item in <i>Petit Planet</i>.",
+      "neighbor": "<b>{name}</b> is a {personality} neighbor in <i>Petit Planet</i>.",
+      "neighborPlain": "<b>{name}</b> is a neighbor in <i>Petit Planet</i>.",
+      "furniture": "The <b>{name}</b> is a piece of furniture in <i>Petit Planet</i>, in the {category} category.",
+      "recipe": "<b>{name}</b> is a crafting recipe in <i>Petit Planet</i>.",
+      "planetoid": "<b>{name}</b> is a {biome} planetoid in the Starsea of <i>Petit Planet</i>.",
+      "planetoidPlain": "<b>{name}</b> is a place in the Starsea of <i>Petit Planet</i>.",
+      "foundOn": "It can be found on <places></places>.",
+      "sells": "It sells for {price}.",
+      "birthday": "Their birthday is {date}.",
+      "loves": "They love <gifts></gifts>.",
+      "plantIn": "It can be planted in {seasons}.",
+      "set": "It belongs to the {set} set.",
+      "makes": "It makes <output></output>.",
+      "lives": "{count, plural, one {# creature or forageable is} other {# creatures and forageables are}} recorded there."
+    },
+    "critterNoun": {
+      "fish": "a fish",
+      "bug": "a bug",
+      "critter": "an animal"
+    },
+    "added": "Added",
+    "community": "Community-added"
+  },
+  "plate": {
+    "found": "Found",
+    "markFoundShort": "Mark found",
+    "markFound": "Mark {name} as found",
+    "unmarkFound": "{name} is marked found. Remove the mark",
+    "foundLabel": "found",
+    "planned": "Planned"
+  },
+  "editor": {
+    "title": "Contribute",
+    "lead": "Miracle Parade is written by its players. Editors enter names as the game shows them, correct facts and add notes.",
+    "signIn": "Sign in with Discord",
+    "signInLead": "Editing is open to members of our Discord server who have an editor role. We keep your Discord name and your role, nothing else.",
+    "signOut": "Sign out",
+    "signedInAs": "Signed in as <b>{name}</b>",
+    "accountOf": "Contribute, signed in as {name}",
+    "role": {
+      "reader": "Reader",
+      "editor": "Editor",
+      "senior_editor": "Senior editor",
+      "admin": "Admin"
+    },
+    "readerTitle": "Your account does not have an editor role yet.",
+    "readerBody": "Editor roles are given in our Discord server. Once you have one, sign out here and sign in again.",
+    "unavailableTitle": "Editing is not available right now",
+    "unavailableBody": "The editing service did not answer. The rest of the wiki works as usual.",
+    "retry": "Try again",
+    "loading": "Loading…",
+    "unnamed": "Unnamed entry",
+    "cancel": "Cancel",
+    "more": "Show more",
+    "nameIn": "{language} name",
+    "tabs": {
+      "naming": "Needs a name",
+      "mine": "My edits",
+      "review": "Review",
+      "guide": "Write a guide",
+      "new": "Add an entry"
+    },
+    "errors": {
+      "signedOut": "You are signed out. Reload the page and sign in again.",
+      "tooFast": "That was a lot of changes in a short time. Wait a minute, then try again.",
+      "generic": "That did not work. Check your connection and try again.",
+      "noEntry": "No entry was chosen. Open this page from an article or a queue."
+    },
+    "status": {
+      "pending": "In review",
+      "approved": "Published",
+      "rejected": "Rejected",
+      "reverted": "Undone"
+    },
+    "action": {
+      "edit": "Edit",
+      "visibility": "Release state",
+      "revert": "Undo",
+      "import": "Import"
+    },
+    "fields": {
+      "name": "Name",
+      "description": "Description",
+      "notes": "Notes",
+      "personality": "Personality",
+      "birthday": "Birthday",
+      "unlock": "How to unlock",
+      "rarity": "Rarity",
+      "buyPrice": "Shop price",
+      "sellPrice": "Sell price",
+      "seedPrice": "Seed price",
+      "growthDays": "Growth time in days",
+      "regrows": "Regrows",
+      "setTheme": "Set",
+      "size": "Size",
+      "visibility": "Release state",
+      "slug": "Page address",
+      "category": "Category"
+    },
+    "visibility": {
+      "public": "Public",
+      "unnamed": "Needs a name",
+      "held": "Held back",
+      "dormant": "Dormant"
+    },
+    "diff": {
+      "empty": "(empty)",
+      "none": "No values change.",
+      "field": "Field",
+      "before": "Before",
+      "after": "After"
+    },
+    "revision": {
+      "unknownAuthor": "someone",
+      "byline": "{name}, {when}",
+      "bot": "sent by a bot",
+      "summary": "Summary:",
+      "reviewNote": "Reviewer {name}:"
+    },
+    "naming": {
+      "lead": "These entries are known to the wiki, but their names are not. Find each one in the game and type its name exactly as the game shows it. An entry goes public once its English name is approved.",
+      "comment": "Named from the game",
+      "gameFile": "Game ID",
+      "inReview": "{count, plural, one {# edit in review} other {# edits in review}}",
+      "published": "Published as <link>{name}</link>.",
+      "sent": "“{name}” was sent for review.",
+      "publish": "Publish name",
+      "send": "Send for review",
+      "fullForm": "All fields",
+      "filter": "Filter by type",
+      "all": "All",
+      "empty": "Nothing is waiting for a name.",
+      "count": "{count, plural, one {# entry needs a name} other {# entries need a name}}",
+      "entryId": "Entry"
+    },
+    "review": {
+      "lead": "Edits from editors and bots wait here. Approving one publishes it; rejecting one sends your note back to its author.",
+      "empty": "No edits are waiting for review.",
+      "noteLabel": "Why it is rejected (the author sees this)",
+      "confirmReject": "Reject edit",
+      "approve": "Approve",
+      "reject": "Reject…",
+      "openEntry": "Open entry",
+      "approved": "Approved: the edit to {name} is published.",
+      "rejected": "Rejected: the edit to {name} went back to its author.",
+      "seniorOnly": "Only senior editors and admins review edits."
+    },
+    "mine": {
+      "lead": "Every edit you have sent, newest first.",
+      "empty": "You have not sent any edits yet."
+    },
+    "history": {
+      "title": "History",
+      "empty": "This entry has no changes on record.",
+      "confirm": "Undo this change?",
+      "revert": "Undo"
+    },
+    "links": {
+      "article": "View article",
+      "edit": "Edit",
+      "history": "History"
+    },
+    "form": {
+      "title": "Edit entry",
+      "namesTitle": "Name",
+      "namesHelp": "Type the name exactly as the game shows it in each language. The English name also sets the page address.",
+      "descriptionHelp": "The game's own description of the entry, as shown in game.",
+      "notesHelp": "Tips and observations from players, from the released game only. Written in Markdown: a line starting with ## adds a new section to the page under that heading, and - starts a list item.",
+      "factsTitle": "Facts",
+      "factsHelp": "Each field shows the value the wiki shows now. Change one only if the released game shows something else; empty a field to go back to the game data.",
+      "corrected": "Corrected",
+      "invalid": "Fill in every part with whole numbers.",
+      "notInFiles": "Not in the game data.",
+      "summary": "What did you change, and where did you see it?",
+      "summaryHint": "For example: checked in game on 1.0",
+      "publish": "Publish changes",
+      "send": "Send for review",
+      "noChanges": "Nothing is changed yet.",
+      "publishHint": "Your changes go live right away.",
+      "sendHint": "A senior editor checks your changes before they go live.",
+      "published": "Published. The article updates within a minute.",
+      "sent": "Sent for review.",
+      "pending": "{count, plural, one {# edit to this entry is} other {# edits to this entry are}} waiting for review.",
+      "month": "Month",
+      "day": "Day",
+      "monthDay": "month / day",
+      "width": "Width",
+      "depth": "Depth"
+    },
+    "release": {
+      "title": "Release state",
+      "about": {
+        "public": "Everyone can see this entry.",
+        "unnamed": "Hidden until an editor enters its English name.",
+        "held": "Hidden until a senior editor confirms it in the released game.",
+        "dormant": "Not available in the game right now. Only a data update can lift this."
+      },
+      "moveTo": "Move to",
+      "reason": "Reason",
+      "apply": "Change state",
+      "done": "Release state changed."
+    },
+    "languages": {
+      "eng": "English",
+      "jpn": "Japanese"
+    },
+    "guide": {
+      "newTitle": "Write a guide",
+      "intro": "A guide is a page of its own: a title, a short summary and the text. Write from what you have seen in the released game, in your own words. Do not paste text or images from the game or from other sites.",
+      "titleField": "Title",
+      "titleHelp": "What a player would search for, such as \"How to make money early\". The English title also sets the page address.",
+      "descriptionField": "Summary",
+      "descriptionHelp": "One or two sentences on what the guide covers. Shown in lists and in search results.",
+      "notesField": "Text",
+      "notesHelp": "Written in Markdown: start a line with ## for a section heading, - for a list item, use **bold**, and [words](/gallery/some-entry) to link to a wiki page. Sections become the table of contents.",
+      "detailsTitle": "Details",
+      "preview": "Preview",
+      "sent": "Your guide was sent for review. It appears on the site once a senior editor approves it.",
+      "published": "Your guide is published.",
+      "view": "Read the guide",
+      "keepEditing": "Keep editing"
+    },
+    "add": {
+      "title": "Add an entry",
+      "intro": "Use this when something is in the released game but not on the wiki yet, such as an item from a new update. Enter its name exactly as the game shows it and only what you have seen in game. The entry is marked \"Community-added\" until the next game data update confirms it.",
+      "kind": "What is it?",
+      "creatureType": "Kind of creature",
+      "choose": "Choose…",
+      "needsType": "Choose the kind of creature to continue.",
+      "sent": "Your entry was sent for review. It appears on the site once a senior editor approves it.",
+      "published": "The entry is published."
+    }
+  },
+  "developers": {
+    "title": "Developers",
+    "lead": "Everything on Miracle Parade is also available as a free, read-only JSON API. No key, no sign-in. Build a tool, a bot or a tracker with it.",
+    "docsLink": "Interactive API reference",
+    "startTitle": "Quick start",
+    "startBody": "Every address starts with the same base and answers with JSON.",
+    "kinds": "Kinds",
+    "endpointsTitle": "Endpoints",
+    "endpoint": {
+      "list": "All entries of a kind. Filters: q, locale, category, sort, limit, offset.",
+      "one": "One entry by its slug. An old slug answers with a redirect to the current one.",
+      "backlinks": "The entries that mention this one.",
+      "byId": "Up to 200 entries by their permanent ids, comma-separated.",
+      "search": "Search by name across every kind.",
+      "updates": "The site's changelog, newest first.",
+      "calendar": "Season dates and crop market windows.",
+      "news": "Every official announcement, one entry per official post, newest first. `since` returns only newer ones.",
+      "export": "Every public entry of every kind in one response."
+    },
+    "rulesTitle": "How it behaves",
+    "rule": {
+      "open": "Any website may call it from the browser. Requests carry no cookies.",
+      "limit": "120 requests a minute per address. Over that, you get a 429 with a Retry-After header.",
+      "cache": "Answers may be cached for a minute. For the whole data set, call the export once instead of paging.",
+      "ids": "An entry's id never changes; its slug can change when its name does. Store the id.",
+      "locales": "Text is an object keyed by locale: eng and jpn.",
+      "released": "Only content that is released in the game is served."
+    },
+    "termsTitle": "Terms",
+    "term": {
+      "credit": "Credit miracleparade.com somewhere people can see it.",
+      "unofficial": "This is an unofficial fan project. Petit Planet and its names belong to HoYoverse; do not present the data as official.",
+      "noArt": "The API serves names and facts. It does not serve the game's art or its written descriptions.",
+      "changes": "Paths under /v1 will not change shape without notice. Fields may be added."
+    }
+  },
+  "privacy": {
+    "title": "Privacy",
+    "lead": "Miracle Parade keeps as little about you as it can. This is all of it.",
+    "reading": {
+      "title": "Reading the site",
+      "body": "No account is needed. There are no ads, no trackers and no analytics scripts."
+    },
+    "browser": {
+      "title": "Your lists",
+      "body": "What you mark as found and the planet you pick are saved in your own browser. They are not sent to us."
+    },
+    "signIn": {
+      "title": "Signing in",
+      "body": "Sign-in goes through Discord. We store your Discord id, username, avatar and your role in our Discord server, and one cookie that keeps you signed in. We never see your password or your email address."
+    },
+    "edits": {
+      "title": "Edits",
+      "body": "Changes you make to the wiki are public and show your Discord username."
+    },
+    "api": {
+      "title": "Rate limits",
+      "body": "To stop abuse, the server counts requests per network address for one minute at a time. Ordinary server logs may also record addresses for a short time."
+    },
+    "none": {
+      "title": "Sharing",
+      "body": "We do not sell or share any of this with anyone."
+    },
+    "removal": {
+      "title": "Removal",
+      "body": "Ask an admin in the Miracle Parade Discord server and your account will be deleted."
+    }
+  },
+  "seo": {
+    "entity": "{name} is a {kind} in {game}.",
+    "sells": "Sells for {price}.",
+    "more": "Where to find it, prices and every detail on Miracle Parade, the community wiki.",
+    "home": "Home"
+  },
+  "guides": {
+    "lead": "Walkthroughs, tips and checklists for Petit Planet, written and kept up to date by players.",
+    "write": "Write a guide",
+    "empty": "No guides have been published yet. Be the first to write one.",
+    "updated": "Updated {date}",
+    "by": "By {names}",
+    "contents": "Contents",
+    "noBody": "This guide has no text in any language yet.",
+    "footer": "Guides are written by the community.",
+    "edit": "Edit this guide",
+    "history": "History",
+    "communityTag": "Community",
+    "note": "Anyone with an editor role can write or improve a guide. New guides are reviewed before they appear.",
+    "titleSuffix": "Guide",
+    "category": {
+      "basics": "Getting started",
+      "collecting": "Collecting",
+      "money": "Making money",
+      "neighbors": "Neighbors",
+      "decorating": "Decorating and building",
+      "events": "Events and seasons",
+      "other": "Other guides"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+import { useTranslations } from "next-intl";
+import { Status } from "@/app/components/ui/Badge";
+import { Link } from "@/i18n/navigation";
+import { backendUrl } from "@/lib/backend";
+import { COMMUNITY_NAV } from "./nav";
+import { useShellStrings } from "./strings";
+
+export default function Footer() {
+  const t = useTranslations();
+  const s = useShellStrings();
+  return (
+    <footer className="container-page flex flex-col items-center gap-3 pt-8 pb-10 text-center text-fine text-muted">
+      <p className="max-w-[62ch]">{t("site.disclaimer")}</p>
+      {!backendUrl() && <Status kind="sample">{t("site.sampleDataNotice")}</Status>}
+      <nav aria-label={s.footerNav}>
+        <ul className="flex flex-wrap justify-center gap-x-5 gap-y-1">
+          {COMMUNITY_NAV.map((item) => (
+            <li key={item.key}>
+              <Link href={item.href} className="link inline-flex min-h-9 items-center">
+                {t(`nav.${item.key}`)}
+              </Link>
+            </li>
+          ))}
+          {(["developers", "privacy"] as const).map((key) => (
+            <li key={key}>
+              <Link href={`/${key}`} className="link inline-flex min-h-9 items-center">
+                {t(`site.${key}`)}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </footer>
+  );
+}

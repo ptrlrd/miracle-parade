@@ -1,0 +1,25 @@
+---
+
+- name: Deploy the latest images
+  hosts: prod_origins
+  gather_facts: false
+  tasks:
+    - name: Run the deploy script
+      become: true
+      command: /usr/local/bin/miracleparade-autodeploy --force
+      register: deploy
+      changed_when: true
+
+    - name: What it did
+      debug:
+        msg: "{{ deploy.stdout_lines }}"
+
+    - name: Backend log tail
+      become: true
+      command: docker logs miracleparade-backend --tail 20
+      register: backend_logs
+      changed_when: false
+
+    - name: Show backend log tail
+      debug:
+        msg: "{{ (backend_logs.stdout_lines + backend_logs.stderr_lines)[-20:] }}"

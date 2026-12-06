@@ -1,0 +1,280 @@
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import { getLocale, getTranslations } from "next-intl/server";
+import { FoundNote } from "@/app/components/home/FoundNote";
+import NextBirthday from "@/app/components/home/NextBirthday";
+import TodayCard from "@/app/components/home/TodayCard";
+import type { TodayEntry, TodayNeighbor } from "@/app/components/home/today";
+import SearchTrigger from "@/app/components/search/SearchTrigger";
+import { ChangeList, Icon } from "@/app/components/shell";
+import { COMMUNITY_NAV, NAV_TILE } from "@/app/components/shell/nav";
+import { IconTile, LeafHeading } from "@/app/components/ui";
+import { Link } from "@/i18n/navigation";
+import { listEntities, listGallery, listUpdates, resolveRefs } from "@/lib/api";
+import { entityHref, ROUTE_SEGMENTS, type RouteSegment } from "@/lib/entity-links";
+import { localize } from "@/lib/localize";
+import { artSource } from "@/lib/placeholder-art";
+import { alternatesFor } from "@/lib/seo";
+import type { Locale } from "@/i18n/locales";
+import type { Entity, EntityRef } from "@/types/game-data";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return { alternates: alternatesFor("/", (await getLocale()) as Locale) };
+}
+
+const RECENT_UPDATES = 4;
+const NEIGHBOR_ROW = 8;
+
+function hasUnknown(entity: Entity): boolean {
+  return Object.values(entity).some(
+    (field) =>
+      typeof field === "object" &&
+      field !== null &&
+      !Array.isArray(field) &&
+      "value" in field &&
+      field.value === null,
+  );
+}
+
+function ArrowLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <Link href={href} className="link inline-flex min-h-8 items-center gap-1">
+      {children}
+      <Icon name="arrow" className="size-3.5" />
+    </Link>
+  );
+}
+
+export default async function HomePage() {
+  const [locale, t] = await Promise.all([getLocale(), getTranslations()]);
+  const [neighbors, critters, forage, gallery, furniture, recipes, planetoids, updates] =
+    await Promise.all([
+      listEntities("neighbor"),
+      listEntities("critter"),
+      listEntities("forage"),
+      listGallery(),
+      listEntities("furniture"),
+      listEntities("recipe"),
+      listEntities("planetoid"),
+      listUpdates({ limit: RECENT_UPDATES }),
+    ]);
+
+  const placeNames = async (refs: EntityRef<"planetoid">[]) =>
+    (await resolveRefs(refs)).map((planetoid) => localize(planetoid.name, locale));
+
+  const entries: TodayEntry[] = [
+    ...(await Promise.all(
+      critters.map(async (critter) => ({
+        art: artSource(critter),
+        kind: critter.kind,
+        slug: critter.slug,
+        name: localize(critter.name, locale),
+        catalogNo: critter.catalogNo,
+        rarity: critter.rarity.value,
+        rules: await Promise.all(
+          critter.spawn.map(async (rule) => ({
+            places: await placeNames(rule.biomes),
+            seasons: rule.seasons,
+            hours: rule.hours,
+            weather: rule.weather,
+          })),
+        ),
+      })),
+    )),
+    ...(await Promise.all(
+      forage.map(async (item) => ({
+        art: artSource(item),
+        kind: item.kind,
+        slug: item.slug,
+        name: localize(item.name, locale),
+        catalogNo: item.catalogNo,
+        rules: [{ places: await placeNames(item.locations), seasons: item.seasons }],
+      })),
+    )),
+  ].sort((a, b) => a.catalogNo - b.catalogNo);
+
+  const birthdayNeighbors: TodayNeighbor[] = (
+    await Promise.all(
+      neighbors.map(async (neighbor) =>
+        neighbor.birthday.value
+          ? {
+              art: artSource(neighbor),
+              slug: neighbor.slug,
+              name: localize(neighbor.name, locale),
+              birthday: neighbor.birthday.value,
+              loves: (await resolveRefs(neighbor.lovedGifts)).map((gift) => ({
+                name: localize(gift.name, locale),
+                href: entityHref(gift),
+              })),
+            }
+          : null,
+      ),
+    )
+  ).filter((neighbor) => neighbor !== null);
+
+  const bySegment: Record<RouteSegment, Entity[]> = {
+    neighbors,
+    gallery,
+    furniture,
+    recipes,
+    starsea: planetoids,
+  };
+  const everything = ROUTE_SEGMENTS.flatMap((segment) => bySegment[segment]);
+  const unknownPages = everything.filter(hasUnknown).length;
+  const figure = (chunks: ReactNode) => (
+    <b className="mr-1 font-display text-subhead font-extrabold text-ink tabular-nums">{chunks}</b>
+  );
+  const stats = [
+    t.rich("home.statArticles", { count: everything.length, n: figure }),
+    t.rich("home.statNeighbors", { count: neighbors.length, n: figure }),
+    t.rich("home.statGallery", { count: gallery.length, n: figure }),
+    t.rich("home.statPlanetoids", { count: planetoids.length, n: figure }),
+  ];
+
+  const tile =
+    "tile tile-lift flex h-full flex-col items-start gap-2 p-3 text-ink sm:flex-row sm:items-center sm:gap-3 sm:p-3.5";
+  const tileName = "block font-display text-lead leading-[1.1] font-extrabold sm:text-subhead";
+  const tileNote = "mt-0.5 block text-fine text-muted";
+
+  return (
+    <div className="container-page">
+      <section
+        aria-labelledby="home-title"
+        className="grid items-center gap-x-[1.875rem] gap-y-6 px-1 pt-7 pb-6 sm:pt-11 sm:pb-[1.875rem] lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]"
+      >
+        <div className="min-w-0">
+          <h1 id="home-title" className="text-hero text-shadow-hero">
+            {t.rich("home.heroTitle", {
+              em: (chunks) => <em className="text-ground-accent not-italic">{chunks}</em>,
+            })}
+          </h1>
+          <p className="mt-3 max-w-[34em] text-base text-muted sm:text-lead">
+            {t("home.heroLead")}
+          </p>
+          <SearchTrigger variant="hero" className="mt-5" />
+          <ul className="mt-[1.125rem] flex flex-wrap gap-x-[1.375rem] gap-y-1 text-small text-muted">
+            {stats.map((stat, index) => (
+              <li key={index}>{stat}</li>
+            ))}
+          </ul>
+        </div>
+        <TodayCard entries={entries} />
+      </section>
+
+      <div className="sheet p-3.5 sm:p-[1.625rem]">
+        <section aria-labelledby="home-browse">
+          <LeafHeading id="home-browse" title={t("home.browseTitle")} />
+          <ul className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
+            {ROUTE_SEGMENTS.map((segment) => {
+              const first = [...bySegment[segment]].sort((a, b) => a.catalogNo - b.catalogNo)[0];
+              return (
+                <li key={segment}>
+                  <Link href={`/${segment}`} className={tile}>
+                    <IconTile
+                      entity={first ? artSource(first) : undefined}
+                      size="lg"
+                      round={false}
+                      tone={NAV_TILE[segment]}
+                      className="max-sm:size-12"
+                    />
+                    <span className="min-w-0">
+                      <span className={tileName}>{t(`nav.${segment}`)}</span>
+                      <span className={tileNote}>
+                        {t("home.pages", { count: bySegment[segment].length })}
+                        <span className="max-sm:hidden">
+                          <span aria-hidden> · </span>
+                          {t(`home.tileBlurb.${segment}`)}
+                        </span>
+                        <FoundNote segment={segment} />
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+            {COMMUNITY_NAV.map((item) => (
+              <li key={item.key}>
+                <Link href={item.href} className={tile}>
+                  <span
+                    className={`inline-flex size-12 shrink-0 items-center justify-center rounded-[0.875rem] border-[3px] border-snow sm:size-[3.75rem] sm:rounded-tile ${NAV_TILE[item.key]}`}
+                  >
+                    <Icon name={item.key} className="size-7 sm:size-8" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className={tileName}>{t(`nav.${item.key}`)}</span>
+                    <span className={tileNote}>
+                      {t(`home.tileBlurb.${item.key as "guides" | "tools" | "changelog"}`)}
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <div className="mt-[1.375rem] grid gap-4 sm:gap-5 lg:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)]">
+          <div className="grid content-start gap-4 sm:gap-5">
+            <section aria-labelledby="home-neighbors" className="panel">
+              <LeafHeading
+                id="home-neighbors"
+                title={t("nav.neighbors")}
+                tone="neighbors"
+                action={
+                  <ArrowLink href="/neighbors">
+                    {t("home.neighborsAll", { count: neighbors.length })}
+                  </ArrowLink>
+                }
+              />
+              <ul className="grid grid-cols-4 gap-x-2.5 gap-y-3 sm:grid-cols-8">
+                {neighbors.slice(0, NEIGHBOR_ROW).map((neighbor) => (
+                  <li key={neighbor.id} className="min-w-0">
+                    <Link
+                      href={entityHref(neighbor)}
+                      className="group/folk block rounded-ctl text-center text-fine font-extrabold text-ink"
+                    >
+                      <IconTile entity={artSource(neighbor)} size="fill" className="mb-1" />
+                      <span className="block truncate group-hover/folk:underline">
+                        {localize(neighbor.name, locale)}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <section aria-labelledby="home-updates" className="panel">
+              <LeafHeading
+                id="home-updates"
+                title={t("home.updatesTitle")}
+                tone="starsea"
+                action={<ArrowLink href="/changelog">{t("home.allChanges")}</ArrowLink>}
+              />
+              {updates.length === 0 ? (
+                <p className="text-muted">{t("home.updatesEmpty")}</p>
+              ) : (
+                <ChangeList updates={updates} />
+              )}
+            </section>
+          </div>
+
+          <div className="grid content-start gap-4 sm:gap-5">
+            <section aria-labelledby="home-birthday" className="panel">
+              <LeafHeading id="home-birthday" title={t("home.birthdayTitle")} tone="action" />
+              <NextBirthday neighbors={birthdayNeighbors} />
+            </section>
+
+            <section aria-labelledby="home-help" className="panel">
+              <LeafHeading id="home-help" title={t("home.helpTitle")} />
+              <p className="text-small leading-normal">
+                {t("home.helpBody")}{" "}
+                {unknownPages > 0
+                  ? t("home.helpUnknown", { count: unknownPages })
+                  : t("home.helpComplete")}
+              </p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

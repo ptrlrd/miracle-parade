@@ -1,0 +1,78 @@
+import { Suspense } from "react";
+import { notFound } from "next/navigation";
+import { getLocale, getTranslations } from "next-intl/server";
+import type { Locale } from "@/i18n/locales";
+import { cn } from "@/lib/cn";
+import { entityHref, KIND_SEGMENT } from "@/lib/entity-links";
+import { localize } from "@/lib/localize";
+import { absoluteUrl, jsonLd, localePath } from "@/lib/seo";
+import type { Entity } from "@/types/game-data";
+import { EntityView } from "./EntityView";
+
+function Bar({ className }: { className: string }) {
+  return <div className={cn("rounded-full bg-panel-edge", className)} />;
+}
+
+export function EntityDetailSkeleton() {
+  return (
+    <div aria-hidden className="container-page">
+      <div className="h-[3.25rem] sm:h-[3.875rem]" />
+      <div className="h-10" />
+      <div className="sheet p-3.5 sm:p-[1.625rem]">
+        <div className="grid gap-x-7 gap-y-4 motion-safe:animate-pulse lg:grid-cols-[minmax(0,1fr)_20rem]">
+          <div className="flex min-w-0 flex-col gap-3">
+            <Bar className="h-10 w-64 max-w-full sm:h-12" />
+            <Bar className="h-7 w-40" />
+            <div className="mt-4 flex flex-col gap-2.5">
+              {["w-full", "w-11/12", "w-2/3"].map((width) => (
+                <Bar key={width} className={cn("h-5", width)} />
+              ))}
+            </div>
+            <div className="mt-6 h-40 rounded-ctl bg-panel" />
+          </div>
+          <div className="h-80 rounded-[1.5rem] bg-panel max-lg:order-first max-lg:h-56" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+async function Resolved({ lookup }: { lookup: Promise<Entity | null> }) {
+  const entity = await lookup;
+  if (!entity) notFound();
+  return (
+    <>
+      <Breadcrumbs entity={entity} />
+      <EntityView entity={entity} />
+    </>
+  );
+}
+
+async function Breadcrumbs({ entity }: { entity: Entity }) {
+  const [locale, t] = await Promise.all([getLocale() as Promise<Locale>, getTranslations()]);
+  const segment = KIND_SEGMENT[entity.kind];
+  const trail = [
+    { name: t("seo.home"), href: "/" },
+    { name: t(`nav.${segment}`), href: `/${segment}` },
+    { name: localize(entity.name, locale), href: entityHref(entity) },
+  ];
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: trail.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: absoluteUrl(localePath(item.href, locale)),
+    })),
+  };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(data) }} />;
+}
+
+export function EntityRoute({ lookup }: { lookup: Promise<Entity | null> }) {
+  return (
+    <Suspense fallback={<EntityDetailSkeleton />}>
+      <Resolved lookup={lookup} />
+    </Suspense>
+  );
+}

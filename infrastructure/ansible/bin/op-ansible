@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+KEY_REF="${MP_SSH_KEY_REF:-op://Miracle Parade/Server/private key}"
+USER_REF="${MP_REMOTE_USER_REF:-op://Miracle Parade/Server/user}"
+
+MP_REMOTE_USER="$(op read "$USER_REF")"
+export MP_REMOTE_USER
+
+TEMP_KEY="$(mktemp -t mp-ansible-key.XXXXXX)"
+chmod 600 "$TEMP_KEY"
+
+cleanup() {
+  if [[ -f "$TEMP_KEY" ]]; then
+    : > "$TEMP_KEY" 2>/dev/null || true
+    rm -f "$TEMP_KEY"
+  fi
+}
+trap cleanup EXIT INT TERM
+
+op read "$KEY_REF" > "$TEMP_KEY"
+
+if ! head -1 "$TEMP_KEY" | grep -q "BEGIN .* PRIVATE KEY"; then
+  echo "Error: content fetched from $KEY_REF does not look like an SSH private key." >&2
+  exit 1
+fi
+
+cd "$(dirname "$0")/.."
+
+if [[ -f inventory.yml.tpl ]]; then
+  op inject --in-file inventory.yml.tpl --out-file inventory.yml --force >/dev/null
+fi
+
+MP_SSH_KEY="$TEMP_KEY" exec ansible-playbook -u "$MP_REMOTE_USER" "$@"

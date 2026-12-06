@@ -1,0 +1,171 @@
+from typing import Any, Literal
+
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from fastapi.responses import RedirectResponse
+from sqlalchemy import text
+from sqlalchemy.orm import Session
+
+from app import metrics
+from app.config import get_settings
+from app.db import get_session
+from app.kinds import ENTITY_KINDS
+from app.models import Dataset
+from app.services import news as news_service
+from app.services import public
+
+router = APIRouter(tags=["public"])
+
+
+def _locale(value: str | None) -> str:
+    return value if value in get_settings().locale_list else public.DEFAULT_LOCALE
+
+
+def _kind(kind: str) -> str:
+    if kind not in ENTITY_KINDS:
+        raise HTTPException(404, "Not found.")
+    return kind
+
+
+@router.get(
+    "",
+    summary="Index",
+    description="What this API serves: the entry kinds, the locales, and where the docs are.",
+)
+def index() -> dict[str, Any]:
+    return {
+        "name": "Miracle Parade API",
+        "version": "v1",
+        "docs": "/docs",
+        "kinds": list(ENTITY_KINDS),
+        "locales": get_settings().locale_list,
+        "datasets": ["calendar", "news"],
+        "news": "/v1/news",
+        "export": "/v1/export",
+    }
+
+
+@router.get("/health")
+def health(db: Session = Depends(get_session)) -> dict[str, str]:
+    db.execute(text("select 1"))
+    return {"status": "ok"}
+
+
+@router.get(
+    "/slugs",
+    description="Every public detail URL per section, and old slugs that moved.",
+)
+def slugs(db: Session = Depends(get_session)) -> dict[str, Any]:
+    return public.slug_index(db)
+
+
+@router.get("/entities")
+def entities(
+    ids: str = Query("", max_length=8000), db: Session = Depends(get_session)
+) -> list[dict[str, Any]]:
+    keys = [x for x in ids.split(",") if x][:200]
+    return public.entities_by_keys(db, keys)
+
+
+@router.get("/search")
+def search(
+    q: str = Query("", max_length=80),
+    lang: str | None = None,
+    limit: int = Query(5, ge=1, le=20),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    locale = _locale(lang)
+    found = public.search(db, q, locale, per_group=limit)
+    if q.strip():
+        outcome = "hit" if found["total"] else "empty"
+        metrics.search_queries.labels(lang=locale, outcome=outcome).inc()
+    return found
+
+
+@router.get("/updates")
+def updates(
+    limit: int | None = Query(None, ge=1, le=500), db: Session = Depends(get_session)
+) -> list[dict[str, Any]]:
+    return public.list_updates(db, limit)
+
+
+@router.get(
+    "/export",
+    description="Every public entry of every kind in one response. Use this instead of "
+    "paging through the lists when you want the whole data set.",
+)
+def export(db: Session = Depends(get_session)) -> dict[str, Any]:
+    metrics.exports.inc()
+    return {kind: public.list_entities(db, kind) for kind in ENTITY_KINDS}
+
+
+@router.get(
+    "/news",
+    description="Every official announcement, newest first, one entry per official post. "
+    "`since` (a date or date-time, as in `publishedAt`) returns only newer ones.",
+)
+def news(
+    limit: int | None = Query(None, ge=1, le=200),
+    since: str | None = Query(None, max_length=40),
+    db: Session = Depends(get_session),
+) -> list[dict[str, Any]]:
+    return news_service.list_news(db, limit, since)
+
+
+@router.get(
+    "/datasets/{key}",
+    response_model=None,
+    description="A named set of game data that is not an entry list, such as `calendar`.",
+)
+def dataset(key: str, db: Session = Depends(get_session)) -> Any:
+    row = db.get(Dataset, key)
+    if row is None:
+        raise HTTPException(404, "Not found.")
+    return row.data
+
+
+@router.get("/{kind}")
+def list_entities(
+    kind: str,
+    request: Request,
+    q: str | None = Query(None, max_length=80),
+    locale: str | None = None,
+    category: str | None = Query(None, max_length=40),
+    sort: Literal["default", "name"] = "default",
+    limit: int | None = Query(None, ge=1, le=1000),
+    offset: int = Query(0, ge=0),
+    db: Session = Depends(get_session),
+) -> list[dict[str, Any]]:
+    metrics.list_views.labels(
+        kind=metrics.kind_label(kind), surface=metrics.surface(request.url.path)
+    ).inc()
+    return public.list_entities(
+        db,
+        _kind(kind),
+        q=q,
+        locale=_locale(locale),
+        category=category,
+        sort=sort,
+        limit=limit,
+        offset=offset,
+    )
+
+
+@router.get("/{kind}/{slug}", response_model=None)
+def get_entity(kind: str, slug: str, request: Request, db: Session = Depends(get_session)):
+    entity = public.get_entity(db, _kind(kind), slug)
+    if entity is not None:
+        metrics.entity_views.labels(kind=kind, surface=metrics.surface(request.url.path)).inc()
+    if entity is None:
+        moved = public.moved_slug(db, kind, slug)
+        if moved:
+            base = request.url.path.rsplit("/", 1)[0]
+            return RedirectResponse(f"{base}/{moved}", status_code=301)
+        raise HTTPException(404, "Not found.")
+    return entity
+
+
+@router.get("/{kind}/{entity_id}/backlinks")
+def backlinks(
+    kind: str, entity_id: str, db: Session = Depends(get_session)
+) -> list[dict[str, Any]]:
+    return public.backlinks(db, _kind(kind), entity_id)

@@ -1,0 +1,16 @@
+import type { RouteSegment } from "@/lib/entity-links";
+
+export const SECTION_CLASS: Record<RouteSegment, string> = {
+  neighbors: "section-neighbors",
+  gallery: "section-gallery",
+  furniture: "section-furniture",
+  recipes: "section-recipes",
+  starsea: "section-starsea",
+};
+
+export type LeafTone = RouteSegment | "action";
+
+export const TONE_CLASS: Record<LeafTone, string> = {
+  ...SECTION_CLASS,
+  action: "section-action",
+};

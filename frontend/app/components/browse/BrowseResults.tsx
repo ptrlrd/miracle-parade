@@ -1,0 +1,315 @@
+"use client";
+
+import { Fragment } from "react";
+import { useTranslations } from "next-intl";
+import { FoundToggle } from "@/app/components/found";
+import {
+  IconTile,
+  MarkGlyph,
+  Rarity,
+  UnknownSlip,
+  type MarkGlyphName,
+} from "@/app/components/ui";
+import { Link } from "@/i18n/navigation";
+import { cn } from "@/lib/cn";
+import { applies, BrowseValueView } from "./BrowseValueView";
+import type { PreviewHandlers } from "./HoverPreview";
+import { SortArrow } from "./icons";
+import type { BrowseConfig, BrowseItem, BrowseLink, BrowseSort, BrowseValue } from "./types";
+
+interface ResultsProps {
+  items: BrowseItem[];
+  config: BrowseConfig;
+  handlersFor: (item: BrowseItem) => PreviewHandlers;
+}
+
+export function TileFacts({ item, config }: { item: BrowseItem; config: BrowseConfig }) {
+  const unknown = useTranslations("common")("unknown");
+  const lines = config.plate
+    .map((line) => ({
+      draw: line.draw,
+      left: line.left.find((key) => applies(item.fields[key])),
+      right: line.right && applies(item.fields[line.right]) ? line.right : undefined,
+    }))
+    .filter((line) => line.left || line.right);
+  if (lines.length === 0) return null;
+  return (
+    <>
+      {lines.map((line, index) => (
+        <div key={index} className="flex min-h-5 items-center justify-between gap-1">
+          {line.left && (
+            <span className="flex min-w-0 flex-1 items-center">
+              <span className="sr-only">{config.labels[line.left]}: </span>
+              <TileValue value={item.fields[line.left]} draw={line.draw} />
+            </span>
+          )}
+          {line.right && (
+            <span className="ml-auto inline-flex shrink-0 items-center font-extrabold text-ink tabular-nums [&_svg]:hidden sm:[&_svg]:block">
+              <span className="sr-only">{config.labels[line.right]}: </span>
+              {item.fields[line.right].type === "unknown" ? (
+                <UnknownSlip className="leading-4!">
+                  <span aria-hidden>?</span>
+                  <span className="sr-only">{unknown}</span>
+                </UnknownSlip>
+              ) : (
+                <BrowseValueView value={item.fields[line.right]} variant="plate" />
+              )}
+            </span>
+          )}
+        </div>
+      ))}
+    </>
+  );
+}
+
+function NamedLinks({ glyph, links }: { glyph: MarkGlyphName; links: BrowseLink[] }) {
+  const names = links.map((link) => link.label).join(", ");
+  return (
+    <span title={names} className="flex min-w-0 items-center gap-1">
+      <MarkGlyph name={glyph} className="size-[13px]!" />
+      <span aria-hidden className="truncate text-ink">
+        {links[0]?.label}
+      </span>
+      {links.length > 1 && (
+        <span aria-hidden className="shrink-0 tabular-nums">
+          +{links.length - 1}
+        </span>
+      )}
+      <span className="sr-only">{names}</span>
+    </span>
+  );
+}
+
+function TileValue({ value, draw }: { value: BrowseValue; draw?: MarkGlyphName }) {
+  if (draw && value.type === "links") return <NamedLinks glyph={draw} links={value.links} />;
+  return <BrowseValueView value={value} variant="plate" className="min-w-0 truncate" />;
+}
+
+export function mainLinkProps(handlers: PreviewHandlers) {
+  return { ...handlers, "data-browse-main": "" };
+}
+
+export function EntityTile({
+  item,
+  config,
+  handlers,
+}: {
+  item: BrowseItem;
+  config: BrowseConfig;
+  handlers: PreviewHandlers;
+}) {
+  return (
+    <div className="tile tile-lift relative flex h-full min-w-0 flex-col p-2 sm:p-2.5">
+      <IconTile
+        entity={item.art}
+        size="fill"
+        round={false}
+        className="aspect-[16/11]! [&>svg]:size-auto! [&>svg]:h-[82%]!"
+      />
+      <div className="flex flex-1 flex-col gap-0.5 px-1 pt-2 pb-0.5">
+        <Link
+          href={item.href}
+          {...mainLinkProps(handlers)}
+          className="line-clamp-2 rounded-[4px] font-display text-lead leading-[1.15] font-extrabold text-ink outline-offset-4 after:absolute after:inset-0 after:rounded-panel"
+        >
+          {item.name}
+        </Link>
+        {item.rarity !== undefined && <Rarity rarity={item.rarity} className="my-0.5 self-start" />}
+        <div className="text-fine text-muted">
+          <TileFacts item={item} config={config} />
+        </div>
+      </div>
+      <FoundToggle
+        id={item.id}
+        kind={item.kind}
+        name={item.name}
+        className="absolute top-1.5 right-1.5 z-10"
+      />
+    </div>
+  );
+}
+
+export function BrowseGrid({ items, config, handlersFor }: ResultsProps) {
+  return (
+    <ul className="tile-grid">
+      {items.map((item) => (
+        <li key={item.id} data-preview-anchor className="min-w-0">
+          <EntityTile item={item} config={config} handlers={handlersFor(item)} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function ownLine(value: BrowseValue): boolean {
+  return value.type === "text" && value.text.length > 24;
+}
+
+function SortHeader({
+  label,
+  field,
+  sort,
+  align,
+  onSort,
+}: {
+  label: string;
+  field: string;
+  sort: BrowseSort | undefined;
+  align?: "left" | "right";
+  onSort: (field: string) => void;
+}) {
+  const bs = useTranslations("browse");
+  const active = sort?.field === field ? sort.dir : null;
+  return (
+    <button
+      type="button"
+      onClick={() => onSort(field)}
+      className={cn(
+        "group/sort inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-[4px] font-extrabold hover:underline",
+        align === "right" && "flex-row-reverse",
+      )}
+    >
+      {label}
+      {active ? (
+        <SortArrow dir={active} />
+      ) : (
+        <SortArrow dir="asc" className="opacity-0 group-hover/sort:opacity-60 group-focus-visible/sort:opacity-60" />
+      )}
+      {active && (
+        <span className="sr-only">
+          {active === "asc" ? bs("sortedAscending") : bs("sortedDescending")}
+        </span>
+      )}
+    </button>
+  );
+}
+
+export function BrowseTable({
+  items,
+  config,
+  handlersFor,
+  sort,
+  onSort,
+}: ResultsProps & { sort: BrowseSort | undefined; onSort: (field: string) => void }) {
+  const bs = useTranslations("browse");
+  const ariaSort = (field: string | undefined) =>
+    field && sort?.field === field
+      ? sort.dir === "asc"
+        ? ("ascending" as const)
+        : ("descending" as const)
+      : undefined;
+  const stacked = config.columns.filter((column) => column.stack && !column.wideOnly);
+  const figures = config.columns.some((column) => !column.stack);
+  return (
+    <div className="overflow-x-auto rounded-ctl">
+      <table className="wiki-table">
+        <thead>
+          <tr>
+            <th scope="col" className="w-10 p-0!">
+              <span className="sr-only">{bs("markColumn")}</span>
+            </th>
+            <th scope="col" aria-sort={ariaSort("name")} className="py-0.5! pl-1!">
+              <SortHeader label={bs("nameColumn")} field="name" sort={sort} onSort={onSort} />
+            </th>
+            {config.columns.map((column) => (
+              <th
+                key={column.field}
+                scope="col"
+                aria-sort={ariaSort(column.sortField)}
+                className={cn(
+                  "py-0.5! whitespace-nowrap",
+                  column.align === "right" && "text-right!",
+                  column.stack && "hidden md:table-cell",
+                )}
+              >
+                {column.sortField ? (
+                  <SortHeader
+                    label={config.labels[column.field]}
+                    field={column.sortField}
+                    sort={sort}
+                    align={column.align}
+                    onSort={onSort}
+                  />
+                ) : (
+                  config.labels[column.field]
+                )}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {items.map((item) => {
+            const second = stacked.filter((column) => applies(item.fields[column.field]));
+            const inline = second.filter((column) => !ownLine(item.fields[column.field]));
+            const long = second.filter((column) => ownLine(item.fields[column.field]));
+            return (
+              <tr key={item.id} {...handlersFor(item)}>
+                <td className="p-0! align-top md:align-middle">
+                  <FoundToggle id={item.id} kind={item.kind} name={item.name} />
+                </td>
+                <th scope="row" className="w-full max-w-0 py-1! pl-1! text-left font-semibold md:w-auto md:max-w-none">
+                  <Link
+                    href={item.href}
+                    data-browse-main
+                    className="group/row flex min-h-9 items-center gap-2.5 rounded-[4px]"
+                  >
+                    <IconTile entity={item.art} size="sm" />
+                    <span className="link min-w-0 truncate group-hover/row:underline md:whitespace-nowrap">
+                      {item.name}
+                    </span>
+                  </Link>
+                  {inline.length > 0 && (
+                    <div
+                      className={cn(
+                        "-mt-1 flex items-center gap-x-1.5 overflow-hidden pb-1.5 pl-[2.875rem] text-fine whitespace-nowrap text-muted md:hidden",
+                        figures && "-mr-16",
+                      )}
+                    >
+                      {inline.map((column, index) => (
+                        <Fragment key={column.field}>
+                          {index > 0 && <span aria-hidden>·</span>}
+                          <span
+                            className={cn(
+                              "inline-flex items-center",
+                              index === inline.length - 1 && index > 0 ? "min-w-0 truncate" : "shrink-0",
+                            )}
+                          >
+                            <span className="sr-only">{config.labels[column.field]}: </span>
+                            {column.glyph && (
+                              <MarkGlyph name={column.glyph} className="mr-1 size-[13px]!" />
+                            )}
+                            <BrowseValueView value={item.fields[column.field]} variant="stack" />
+                          </span>
+                        </Fragment>
+                      ))}
+                    </div>
+                  )}
+                  {long.map((column) => (
+                    <div
+                      key={column.field}
+                      className="-mt-1 truncate pb-1.5 pl-[2.875rem] text-fine text-muted md:hidden"
+                    >
+                      <span className="sr-only">{config.labels[column.field]}: </span>
+                      <BrowseValueView value={item.fields[column.field]} variant="stack" />
+                    </div>
+                  ))}
+                </th>
+                {config.columns.map((column) => (
+                  <td
+                    key={column.field}
+                    className={cn(
+                      column.align === "right" && "text-right font-bold whitespace-nowrap",
+                      column.stack ? "hidden md:table-cell" : "pt-3! align-top md:pt-2! md:align-middle",
+                    )}
+                  >
+                    <BrowseValueView value={item.fields[column.field] ?? { type: "none" }} />
+                  </td>
+                ))}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}

@@ -1,0 +1,78 @@
+import type { Metadata } from "next";
+import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { Tag } from "@/app/components/ui";
+import type { Locale } from "@/i18n/locales";
+import { Link } from "@/i18n/navigation";
+import { getNews } from "@/lib/api";
+import { localize } from "@/lib/localize";
+import { pageMetadata } from "@/lib/seo";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations();
+  return pageMetadata("/news", { title: t("nav.news"), description: t("news.lead") });
+}
+
+export default async function NewsPage() {
+  const t = await getTranslations();
+  const format = await getFormatter();
+  const locale = (await getLocale()) as Locale;
+  const items = await getNews();
+  return (
+    <div className="container-page pt-5 sm:pt-8">
+      <div className="sheet p-4 sm:p-[1.625rem]">
+        <header className="max-w-[68ch]">
+          <h1>{t("nav.news")}</h1>
+          <p className="mt-3 text-lead">{t("news.lead")}</p>
+        </header>
+        {items.length === 0 ? (
+          <p className="mt-6 text-muted">{t("news.empty")}</p>
+        ) : (
+          <ol className="mt-6 flex flex-col gap-3">
+            {items.map((item) => (
+              <li key={item.id} id={item.id}>
+                <article className="panel flex flex-col gap-2">
+                  <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-small text-muted">
+                    <Tag>{t(`news.category.${item.category}`)}</Tag>
+                    <time dateTime={item.date}>
+                      {format.dateTime(new Date(`${item.date}T00:00:00Z`), {
+                        dateStyle: "long",
+                        timeZone: "UTC",
+                      })}
+                    </time>
+                  </p>
+                  <h2 className="text-heading">
+                    <Link href={`/news/${item.id}`} className="link">
+                      {localize(item.title, locale)}
+                    </Link>
+                  </h2>
+                  {localize(item.summary, locale) && (
+                    <p className="max-w-[72ch]">{localize(item.summary, locale)}</p>
+                  )}
+                  <p className="text-small">
+                    <b className="font-extrabold">{t("news.official")}:</b>{" "}
+                    <a href={item.sourceUrl} target="_blank" rel="noopener" className="link">
+                      {item.curated === false ? t("news.readOfficial") : item.officialTitle}
+                    </a>
+                  </p>
+                  {item.tags.length > 0 && (
+                    <ul className="flex flex-wrap gap-1.5">
+                      {item.tags.map((tag) => (
+                        <li
+                          key={tag}
+                          className="rounded-full bg-panel-edge px-2 text-fine leading-5 font-bold"
+                        >
+                          {tag}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </article>
+              </li>
+            ))}
+          </ol>
+        )}
+        <p className="mt-6 text-small text-muted">{t("news.note")}</p>
+      </div>
+    </div>
+  );
+}

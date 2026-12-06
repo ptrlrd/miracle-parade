@@ -1,0 +1,32 @@
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
+import { pageMetadata } from "@/lib/seo";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("privacy");
+  return pageMetadata("/privacy", { title: t("title"), description: t("lead") });
+}
+
+const POINTS = ["reading", "browser", "signIn", "edits", "api", "none", "removal"] as const;
+
+export default async function PrivacyPage() {
+  const t = await getTranslations("privacy");
+  return (
+    <div className="container-page pt-5 sm:pt-8">
+      <div className="sheet p-4 sm:p-[1.625rem]">
+        <header className="max-w-[68ch]">
+          <h1>{t("title")}</h1>
+          <p className="mt-3 text-lead">{t("lead")}</p>
+        </header>
+        <dl className="mt-6 flex max-w-[72ch] flex-col gap-4">
+          {POINTS.map((key) => (
+            <div key={key}>
+              <dt className="font-extrabold">{t(`${key}.title`)}</dt>
+              <dd className="mt-1">{t(`${key}.body`)}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  );
+}

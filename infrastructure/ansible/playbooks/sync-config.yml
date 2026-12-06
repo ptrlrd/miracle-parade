@@ -1,0 +1,64 @@
+---
+
+- name: Sync nginx config
+  hosts: prod_origins
+  gather_facts: false
+  tasks:
+    - name: Fetch metrics-monitor IP from 1Password
+      set_fact:
+        metrics_monitor_ip: "{{ lookup('pipe', 'op read \"op://Miracle Parade/Server/monitor ip\"') }}"
+      no_log: true
+
+    - name: Ensure nginx dirs exist
+      become: true
+      file:
+        path: "{{ item }}"
+        state: directory
+        mode: '0755'
+      loop:
+        - "{{ remote_nginx_dir }}"
+        - "{{ remote_nginx_dir }}/logs"
+
+    - name: Render + push nginx.conf
+      become: true
+      template:
+        src: ../templates/nginx.conf.j2
+        dest: "{{ remote_nginx_conf }}"
+        owner: root
+        group: root
+        mode: '0644'
+      register: nginx_conf
+
+    - name: Ensure the shared nginx network exists
+      become: true
+      shell: docker network inspect {{ nginx_network }} >/dev/null 2>&1 || docker network create {{ nginx_network }}
+      changed_when: false
+
+    - name: Is the nginx container there?
+      become: true
+      command: docker ps -a --filter name=^{{ nginx_container }}$ --format '{{ '{{' }}.Status{{ '}}' }}'
+      register: nginx_state
+      changed_when: false
+
+    - name: Start the nginx container (first time)
+      become: true
+      command: >
+        docker run -d --name {{ nginx_container }} --restart unless-stopped
+        --network {{ nginx_network }} -p 80:80
+        -v {{ remote_nginx_conf }}:/etc/nginx/nginx.conf:ro
+        -v {{ remote_nginx_dir }}/logs:/var/log/nginx
+        -v nginx-cache:/var/cache/nginx
+        --log-opt max-size=10m --log-opt max-file=3
+        nginx:alpine
+      when: nginx_state.stdout == ''
+
+    - name: Check the new config inside the container
+      become: true
+      command: docker exec {{ nginx_container }} nginx -t
+      when: nginx_state.stdout != '' and nginx_conf.changed
+      changed_when: false
+
+    - name: Reload nginx
+      become: true
+      command: docker exec {{ nginx_container }} nginx -s reload
+      when: nginx_state.stdout != '' and nginx_conf.changed

@@ -1,0 +1,26 @@
+---
+
+- name: Install the monitoring agent
+  hosts: prod_origins
+  gather_facts: false
+  tasks:
+    - name: Render .env.monitoring from 1Password
+      become: true
+      copy:
+        content: |
+          LOKI_URL={{ lookup('pipe', 'op read "op://Spire Codex/Monitoring/loki url"') }}
+          PROM_REMOTE_WRITE_URL={{ lookup('pipe', 'op read "op://Spire Codex/Monitoring/prom remote write url"') }}
+          CF_ACCESS_CLIENT_ID={{ lookup('pipe', 'op read "op://Spire Codex/Monitoring/cf access client id"') }}
+          CF_ACCESS_CLIENT_SECRET={{ lookup('pipe', 'op read "op://Spire Codex/Monitoring/cf access client secret"') }}
+          HOST_LABEL=miracleparade
+        dest: "{{ mp_dir }}/.env.monitoring"
+        owner: "{{ ansible_user }}"
+        group: "{{ ansible_user }}"
+        mode: '0600'
+      no_log: true
+
+    - name: Start Alloy
+      become: true
+      command: docker compose -f docker-compose.monitoring.yml --env-file .env.monitoring up -d
+      args:
+        chdir: "{{ mp_dir }}"

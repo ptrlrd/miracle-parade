@@ -1,0 +1,30 @@
+import { SEGMENT_KINDS } from "@/lib/entity-links";
+import type { Entity, EntityByKind, EntityKind } from "@/types/game-data";
+import { critters } from "./critters";
+import { crops } from "./crops";
+import { forage } from "./forage";
+import { furniture } from "./furniture";
+import { neighbors } from "./neighbors";
+import { planetoids } from "./planetoids";
+import { recipes } from "./recipes";
+
+export { updates } from "./updates";
+
+export const FIXTURES: { [K in EntityKind]: EntityByKind[K][] } = {
+  neighbor: neighbors,
+  critter: critters,
+  crop: crops,
+  forage,
+  furniture,
+  recipe: recipes,
+  planetoid: planetoids,
+};
+
+for (const kinds of Object.values(SEGMENT_KINDS)) {
+  let next = 1;
+  for (const kind of kinds) {
+    for (const entity of FIXTURES[kind] as Entity[]) entity.catalogNo = next++;
+  }
+}
+
+export const ALL_ENTITIES: Entity[] = Object.values(FIXTURES).flat();

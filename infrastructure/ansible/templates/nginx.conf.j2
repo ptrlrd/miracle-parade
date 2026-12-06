@@ -1,0 +1,169 @@
+user nginx;
+worker_processes auto;
+pid /run/nginx.pid;
+
+events {
+    worker_connections 768;
+    multi_accept on;
+}
+
+http {
+    sendfile on;
+    tcp_nopush on;
+    tcp_nodelay on;
+    keepalive_timeout 65;
+    types_hash_max_size 2048;
+    server_tokens off;
+
+    proxy_cache_path /var/cache/nginx/pages levels=1:2 keys_zone=pages:10m max_size=256m inactive=10m use_temp_path=off;
+
+    include /etc/nginx/mime.types;
+    default_type application/octet-stream;
+
+    map $remote_addr $log_request {
+        default 1;
+        {{ metrics_monitor_ip }} 0;
+    }
+
+    access_log /var/log/nginx/access.log combined if=$log_request;
+    error_log /var/log/nginx/error.log;
+
+    gzip on;
+    gzip_vary on;
+    gzip_proxied any;
+    gzip_comp_level 6;
+    gzip_types text/plain text/css application/json application/javascript text/xml application/xml application/xml+rss text/javascript image/svg+xml;
+
+    set_real_ip_from 173.245.48.0/20;
+    set_real_ip_from 103.21.244.0/22;
+    set_real_ip_from 103.22.200.0/22;
+    set_real_ip_from 103.31.4.0/22;
+    set_real_ip_from 141.101.64.0/18;
+    set_real_ip_from 108.162.192.0/18;
+    set_real_ip_from 190.93.240.0/20;
+    set_real_ip_from 188.114.96.0/20;
+    set_real_ip_from 197.234.240.0/22;
+    set_real_ip_from 198.41.128.0/17;
+    set_real_ip_from 162.158.0.0/15;
+    set_real_ip_from 104.16.0.0/13;
+    set_real_ip_from 104.24.0.0/14;
+    set_real_ip_from 172.64.0.0/13;
+    set_real_ip_from 131.0.72.0/22;
+    set_real_ip_from 2400:cb00::/32;
+    set_real_ip_from 2606:4700::/32;
+    set_real_ip_from 2803:f800::/32;
+    set_real_ip_from 2405:b500::/32;
+    set_real_ip_from 2405:8100::/32;
+    set_real_ip_from 2a06:98c0::/29;
+    set_real_ip_from 2c0f:f248::/32;
+    real_ip_header CF-Connecting-IP;
+
+{% if origin_verify_secret | default('') %}
+    map $http_x_origin_verify $origin_verify_ok {
+        default 0;
+        "{{ origin_verify_secret }}" 1;
+    }
+{% endif %}
+
+    server {
+        listen 80;
+        server_name miracleparade.com;
+
+        client_max_body_size 2m;
+
+        resolver 127.0.0.11 valid=10s;
+        set $mp_backend http://miracleparade-backend:8820;
+        set $mp_frontend http://miracleparade-frontend:3000;
+
+{% if origin_verify_secret | default('') %}
+        if ($origin_verify_ok = 0) {
+            return 403;
+        }
+{% endif %}
+
+        add_header X-Content-Type-Options nosniff always;
+        add_header Referrer-Policy strict-origin-when-cross-origin always;
+
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header X-MP-Rewritten "";
+
+        location ~ ^/api/(auth/|editor/|me$) {
+            proxy_pass $mp_backend;
+        }
+
+        location = /metrics {
+            allow {{ metrics_monitor_ip }};
+            deny all;
+            proxy_pass $mp_backend;
+        }
+
+        location /api/ {
+            proxy_pass $mp_frontend;
+        }
+
+        location ~ "^/(?:[a-z]{3}/)?(contribute|account)(?:/|$)" {
+            proxy_pass $mp_frontend;
+            proxy_buffering off;
+        }
+
+        location / {
+            proxy_pass $mp_frontend;
+            proxy_cache pages;
+            proxy_cache_key "$scheme$host$request_uri|$http_rsc|$http_next_router_prefetch|$http_next_router_segment_prefetch";
+            proxy_cache_valid 200 1m;
+            proxy_cache_valid 404 1m;
+            proxy_cache_lock on;
+            proxy_cache_lock_timeout 15s;
+            proxy_cache_use_stale error timeout updating http_500 http_502 http_503 http_504;
+            proxy_cache_background_update on;
+            proxy_ignore_headers Cache-Control Expires;
+            add_header X-Cache-Status $upstream_cache_status always;
+        }
+    }
+
+    server {
+        listen 80;
+        server_name www.miracleparade.com;
+        return 301 https://miracleparade.com$request_uri;
+    }
+
+    server {
+        listen 80;
+        server_name api.miracleparade.com;
+
+        resolver 127.0.0.11 valid=10s;
+        set $mp_backend http://miracleparade-backend:8820;
+
+{% if origin_verify_secret | default('') %}
+        if ($origin_verify_ok = 0) {
+            return 403;
+        }
+{% endif %}
+
+        location = / {
+            return 302 https://miracleparade.com/developers;
+        }
+
+        location ~ ^/(v1(/|$)|docs$|openapi\.json$) {
+            proxy_pass $mp_backend;
+            proxy_http_version 1.1;
+            proxy_set_header Host $host;
+            proxy_set_header X-Forwarded-Proto https;
+            proxy_set_header X-Real-IP $remote_addr;
+        }
+
+        location / {
+            return 404;
+        }
+    }
+
+    server {
+        listen 80 default_server;
+        server_name _;
+        return 444;
+    }
+}

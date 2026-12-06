@@ -1,0 +1,283 @@
+import re
+import unicodedata
+from typing import Any
+
+from sqlalchemy import case, func, or_, select
+from sqlalchemy.orm import Session
+
+from app.kinds import ENTITY_KINDS, KIND_SECTION, SECTIONS
+from app.models import Dataset, Entity, SlugHistory, Update
+from app.serialize import public_condition, public_payloads
+
+DEFAULT_LOCALE = "eng"
+
+BACKLINK_RELATIONS = ("lovedBy", "likedBy", "usedIn", "craftedFrom", "spawnsHere", "foundHere")
+
+
+def _like(text: str) -> str:
+    escaped = text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+    return f"%{escaped}%"
+
+
+def _name_in(locale: str) -> Any:
+    return func.coalesce(Entity.name[locale].astext, Entity.name[DEFAULT_LOCALE].astext, "")
+
+
+def list_entities(
+    session: Session,
+    kind: str,
+    *,
+    q: str | None = None,
+    locale: str = DEFAULT_LOCALE,
+    category: str | None = None,
+    sort: str = "default",
+    limit: int | None = None,
+    offset: int = 0,
+) -> list[dict[str, Any]]:
+    query = select(Entity).where(Entity.kind == kind, public_condition())
+    if category:
+        query = query.where(Entity.game["category"].astext == category)
+    if q and q.strip():
+        pattern = _like(q.strip())
+        query = query.where(
+            or_(
+                Entity.name[locale].astext.ilike(pattern, escape="\\"),
+                Entity.name[DEFAULT_LOCALE].astext.ilike(pattern, escape="\\"),
+            )
+        )
+    if sort == "name":
+        query = query.order_by(func.lower(_name_in(locale)), Entity.catalog_no)
+    else:
+        query = query.order_by(Entity.catalog_no)
+    query = query.offset(offset)
+    if limit is not None:
+        query = query.limit(limit)
+    return public_payloads(session, list(session.scalars(query)))
+
+
+def get_entity(session: Session, kind: str, slug: str) -> dict[str, Any] | None:
+    row = session.scalar(
+        select(Entity).where(Entity.kind == kind, Entity.slug == slug, public_condition())
+    )
+    return public_payloads(session, [row])[0] if row else None
+
+
+def moved_slug(session: Session, kind: str, slug: str) -> str | None:
+    return session.scalar(
+        select(Entity.slug)
+        .join(SlugHistory, SlugHistory.entity_id == Entity.id)
+        .where(
+            SlugHistory.section == KIND_SECTION[kind],
+            SlugHistory.slug == slug,
+            Entity.kind == kind,
+            public_condition(),
+        )
+    )
+
+
+def entities_by_keys(session: Session, keys: list[str]) -> list[dict[str, Any]]:
+    if not keys:
+        return []
+    rows = session.scalars(select(Entity).where(Entity.key.in_(keys), public_condition()))
+    by_key = {p["id"]: p for p in public_payloads(session, list(rows))}
+    return [by_key[key] for key in dict.fromkeys(keys) if key in by_key]
+
+
+def slug_index(session: Session) -> dict[str, Any]:
+    slugs: dict[str, list[str]] = {section: [] for section in SECTIONS}
+    for section, slug in session.execute(
+        select(Entity.section, Entity.slug).where(public_condition()).order_by(Entity.catalog_no)
+    ):
+        slugs[section].append(slug)
+    redirects: dict[str, dict[str, str]] = {section: {} for section in SECTIONS}
+    for section, old, new in session.execute(
+        select(SlugHistory.section, SlugHistory.slug, Entity.slug)
+        .join(Entity, SlugHistory.entity_id == Entity.id)
+        .where(public_condition(), SlugHistory.slug != Entity.slug)
+    ):
+        redirects[section][old] = new
+    news = session.get(Dataset, "news")
+    slugs["news"] = [
+        item["id"]
+        for item in (news.data if news and isinstance(news.data, list) else [])
+        if isinstance(item, dict) and isinstance(item.get("id"), str)
+    ]
+    redirects["news"] = {}
+    return {"slugs": slugs, "redirects": redirects}
+
+
+def backlinks(session: Session, kind: str, key: str) -> list[dict[str, Any]]:
+    target = session.scalar(
+        select(Entity.id).where(Entity.key == key, Entity.kind == kind, public_condition())
+    )
+    if target is None:
+        return []
+    ref = {"kind": kind, "id": key}
+    d = Entity.game
+    relations = {
+        "lovedBy": ("neighbor", d["lovedGifts"].contains([ref])),
+        "likedBy": ("neighbor", d["likedGifts"].contains([ref])),
+        "usedIn": ("recipe", d["materials"].contains([{"item": ref}])),
+        "craftedFrom": ("recipe", d["output"].contains(ref)),
+        "spawnsHere": ("critter", d["spawn"].contains([{"biomes": [ref]}])),
+        "foundHere": ("forage", d["locations"].contains([ref])),
+    }
+    groups = []
+    for relation in BACKLINK_RELATIONS:
+        source_kind, condition = relations[relation]
+        rows = session.scalars(
+            select(Entity)
+            .where(Entity.kind == source_kind, condition, public_condition())
+            .order_by(Entity.catalog_no)
+        )
+        entities = public_payloads(session, list(rows))
+        if entities:
+            groups.append({"relation": relation, "entities": entities})
+    return groups
+
+
+SEARCH_CANDIDATES = 500
+
+
+def _normalize(text: str) -> str:
+    return unicodedata.normalize("NFKD", text).lower().strip()
+
+
+def _localize(text: dict[str, str] | None, locale: str) -> str:
+    if not text:
+        return ""
+    return text.get(locale) or text.get(DEFAULT_LOCALE) or next(iter(text.values()), "")
+
+
+def _score(payload: dict[str, Any], q: str, locale: str) -> int:
+    names = [
+        _normalize(_localize(payload["name"], locale)),
+        _normalize(_localize(payload["name"], DEFAULT_LOCALE)),
+    ]
+    if any(n == q for n in names):
+        return 100
+    if any(n.startswith(q) for n in names):
+        return 80
+    if any(word.startswith(q) for n in names for word in n.split()):
+        return 60
+    if any(q in n for n in names):
+        return 40
+    spaceless = any(ord(char) > 0x24F for char in q)
+    if len(q) >= (2 if spaceless else 3):
+        description = _normalize(_localize(payload["description"], locale))
+        if spaceless:
+            hit = q in description
+        else:
+            hit = any(word.startswith(q) for word in re.split(r"[\W_]+", description))
+        if hit:
+            return 10
+    return 0
+
+
+def search(session: Session, query: str, locale: str, per_group: int = 5) -> dict[str, Any]:
+    q = _normalize(query)
+    groups: list[dict[str, Any]] = []
+    if q:
+        pattern = _like(query.strip())
+        in_name = or_(
+            Entity.name[locale].astext.ilike(pattern, escape="\\"),
+            Entity.name[DEFAULT_LOCALE].astext.ilike(pattern, escape="\\"),
+        )
+        rows = session.execute(
+            select(Entity.id, Entity.kind, Entity.name, Entity.description)
+            .where(
+                public_condition(),
+                or_(
+                    in_name,
+                    Entity.description[locale].astext.ilike(pattern, escape="\\"),
+                    Entity.description[DEFAULT_LOCALE].astext.ilike(pattern, escape="\\"),
+                ),
+            )
+            .order_by(case((in_name, 0), else_=1), Entity.catalog_no)
+            .limit(SEARCH_CANDIDATES)
+        )
+        ranked: dict[str, list[tuple[Any, int]]] = {}
+        for entity_id, kind, name, description in rows:
+            score = _score({"name": name, "description": description}, q, locale)
+            if score > 0:
+                ranked.setdefault(kind, []).append((entity_id, score))
+        winners: list[tuple[str, list[tuple[Any, int]]]] = []
+        for kind in ENTITY_KINDS:
+            hits = sorted(ranked.get(kind, []), key=lambda h: -h[1])[:per_group]
+            if hits:
+                winners.append((kind, hits))
+        shown = [entity_id for _, hits in winners for entity_id, _ in hits]
+        entities = list(session.scalars(select(Entity).where(Entity.id.in_(shown))))
+        payloads = dict(
+            zip((e.id for e in entities), public_payloads(session, entities), strict=True)
+        )
+        for kind, hits in winners:
+            groups.append(
+                {
+                    "kind": kind,
+                    "results": [_search_result(payloads[i], locale) for i, _ in hits],
+                    "best": hits[0][1],
+                }
+            )
+        groups.sort(key=lambda g: -g["best"])
+    return {
+        "query": query,
+        "locale": locale,
+        "total": sum(len(g["results"]) for g in groups),
+        "groups": [{"kind": g["kind"], "results": g["results"]} for g in groups],
+    }
+
+
+def _search_result(payload: dict[str, Any], locale: str) -> dict[str, Any]:
+    art: dict[str, Any] = {"id": payload["id"], "kind": payload["kind"]}
+    if payload.get("icon"):
+        art["icon"] = payload["icon"]
+    if payload.get("category"):
+        art["category"] = payload["category"]
+    if payload.get("biome"):
+        art["biome"] = payload["biome"]
+    if (payload.get("personality") or {}).get("value"):
+        art["mood"] = payload["personality"]["value"]
+    if payload.get("output"):
+        art["output"] = payload["output"]
+    result = {
+        "ref": {"kind": payload["kind"], "id": payload["id"]},
+        "id": payload["id"],
+        "kind": payload["kind"],
+        "slug": payload["slug"],
+        "name": _localize(payload["name"], locale),
+        "description": _localize(payload["description"], locale),
+        "href": f"/{KIND_SECTION[payload['kind']]}/{payload['slug']}",
+        "catalogNo": payload["catalogNo"],
+        "art": art,
+    }
+    if payload.get("category"):
+        result["category"] = payload["category"]
+    if payload.get("icon"):
+        result["icon"] = payload["icon"]
+    return result
+
+
+def list_updates(session: Session, limit: int | None = None) -> list[dict[str, Any]]:
+    query = (
+        select(Update, Entity)
+        .join(Entity, Update.entity_id == Entity.id)
+        .where(public_condition())
+        .order_by(Update.date.desc(), Update.created_at.desc(), Update.key.desc())
+    )
+    if limit is not None:
+        query = query.limit(limit)
+    rows = session.execute(query).all()
+    targets = public_payloads(session, [entity for _, entity in rows])
+    return [
+        {
+            "id": update.key or f"upd-{update.id}",
+            "date": update.date.isoformat(),
+            "patch": update.patch,
+            "entity": {"kind": target["kind"], "id": target["id"]},
+            "change": update.change,
+            "summary": update.summary,
+            "target": target,
+        }
+        for (update, _), target in zip(rows, targets, strict=True)
+    ]

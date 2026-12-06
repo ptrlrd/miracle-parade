@@ -1,0 +1,245 @@
+import json
+
+from sqlalchemy import select
+
+from app.kinds import ENTITY_KINDS
+from app.models import Entity
+from tests.data import HIDDEN_MARKERS, UNNAMED_KEY
+
+HIDDEN = [
+    ("critter", "critter.void-ray", "void-ray"),
+    ("planetoid", "planetoid.hidden-moon", "hidden-moon"),
+    ("furniture", "furniture.nebula-throne", "nebula-throne"),
+    ("recipe", "recipe.nebula-throne-recipe", "nebula-throne-recipe"),
+    ("critter", UNNAMED_KEY, UNNAMED_KEY),
+]
+ALL_KEYS = (
+    "planetoid.pearl-shoal,planetoid.hidden-moon,critter.starlit-koi,critter.ember-firefly,"
+    f"critter.void-ray,{UNNAMED_KEY},furniture.moon-lamp,furniture.nebula-throne,"
+    "recipe.moon-lamp-recipe,recipe.nebula-throne-recipe,neighbor.mochi,crop.moon-melon"
+)
+
+
+def crawl(client) -> dict[str, object]:
+    urls = ["/api/slugs", "/api/updates", f"/api/entities?ids={ALL_KEYS}"]
+    for kind in ENTITY_KINDS:
+        urls += [f"/api/{kind}", f"/api/{kind}?sort=name", f"/api/{kind}?q=a"]
+    for kind, key, slug in HIDDEN:
+        urls += [f"/api/{kind}/{slug}", f"/api/{kind}/{key}/backlinks"]
+    for kind, key in [
+        ("planetoid", "planetoid.pearl-shoal"),
+        ("critter", "critter.starlit-koi"),
+        ("furniture", "furniture.moon-lamp"),
+    ]:
+        urls.append(f"/api/{kind}/{key}/backlinks")
+    for term in ["void", "ray", "throne", "nebula", "hidden", "moon", "secret", "a", "30106"]:
+        urls += [f"/api/search?q={term}&lang=eng&limit=20", f"/api/search?q={term}&lang=jpn"]
+    out = {}
+    for url in urls:
+        response = client.get(url)
+        assert response.status_code in (200, 404), (url, response.status_code)
+        out[url] = response.json()
+    return out
+
+
+def assert_no_leak(client) -> None:
+    for url, body in crawl(client).items():
+        text = json.dumps(body, ensure_ascii=False)
+        if url.startswith("/api/search"):
+            text = json.dumps(body["groups"], ensure_ascii=False)
+        for marker in HIDDEN_MARKERS:
+            assert marker not in text, f"{marker!r} leaked through {url}"
+
+
+def test_health(anon):
+    assert anon.get("/api/health").json() == {"status": "ok"}
+
+
+def test_nothing_hidden_leaks_by_any_route(anon, seeded):
+    assert_no_leak(anon)
+
+
+def test_hidden_entities_are_absent_from_each_route(anon, seeded):
+    for kind, key, slug in HIDDEN:
+        assert anon.get(f"/api/{kind}/{slug}").status_code == 404
+        assert all(e["id"] != key for e in anon.get(f"/api/{kind}").json())
+        assert anon.get(f"/api/entities?ids={key}").json() == []
+        assert anon.get(f"/api/{kind}/{key}/backlinks").json() == []
+    index = anon.get("/api/slugs").json()
+    assert index["slugs"] == {
+        "neighbors": ["mochi"],
+        "gallery": ["starlit-koi", "ember-firefly", "moon-melon"],
+        "furniture": ["moon-lamp"],
+        "recipes": ["moon-lamp-recipe"],
+        "starsea": ["pearl-shoal"],
+        "guides": [],
+        "news": [],
+    }
+    updates = anon.get("/api/updates").json()
+    assert [u["id"] for u in updates] == ["upd-001"]
+    assert updates[0]["target"]["id"] == updates[0]["entity"]["id"] == "critter.starlit-koi"
+
+
+def test_refs_to_hidden_entities_are_scrubbed(anon, seeded):
+    mochi = anon.get("/api/neighbor/mochi").json()
+    assert mochi["lovedGifts"] == [{"kind": "critter", "id": "critter.starlit-koi"}]
+    assert mochi["likedGifts"] == [{"kind": "furniture", "id": "furniture.moon-lamp"}]
+    recipe = anon.get("/api/recipe/moon-lamp-recipe").json()
+    assert recipe["materials"] == [
+        {"item": {"kind": "critter", "id": "critter.starlit-koi"}, "qty": 1}
+    ]
+    koi = anon.get("/api/critter/starlit-koi").json()
+    assert koi["spawn"] == [
+        {"biomes": [{"kind": "planetoid", "id": "planetoid.pearl-shoal"}], "hours": [[19, 4]]}
+    ]
+    groups = anon.get("/api/planetoid/planetoid.pearl-shoal/backlinks").json()
+    assert {g["relation"]: [e["slug"] for e in g["entities"]] for g in groups} == {
+        "spawnsHere": ["starlit-koi", "ember-firefly"]
+    }
+
+
+def test_entity_shape_and_value_merge(anon, seeded):
+    firefly = anon.get("/api/critter/ember-firefly").json()
+    assert firefly["sellPrice"] == {"game": 300, "override": 280, "value": 280}
+    assert firefly["rarity"] == {"value": None}
+    koi = anon.get("/api/critter/starlit-koi").json()
+    assert koi["sellPrice"] == {"game": 450, "value": 450}
+    assert koi == {
+        "id": "critter.starlit-koi",
+        "slug": "starlit-koi",
+        "kind": "critter",
+        "catalogNo": koi["catalogNo"],
+        "name": {"eng": "Starlit Koi", "jpn": "ほしあかりゴイ"},
+        "description": {"eng": "A graceful koi whose scales shimmer."},
+        "visibility": "public",
+        "addedInPatch": "0.1",
+        "category": "fish",
+        "rarity": {"game": 3, "value": 3},
+        "sellPrice": {"game": 450, "value": 450},
+        "spawn": koi["spawn"],
+        "extra": [],
+    }
+    melon = anon.get("/api/crop/moon-melon").json()
+    assert melon["regrows"] == {"game": False, "value": False}
+    assert melon["seedPrice"] == {"value": None}
+    lamp = anon.get("/api/furniture/moon-lamp").json()
+    assert lamp["recipe"] == {"kind": "recipe", "id": "recipe.moon-lamp-recipe"}
+    assert lamp["size"]["value"] == {"w": 1, "h": 1}
+
+
+def test_list_filters_sort_and_paging(anon, seeded):
+    assert [e["slug"] for e in anon.get("/api/critter").json()] == ["starlit-koi", "ember-firefly"]
+    assert [e["slug"] for e in anon.get("/api/critter?category=bug").json()] == ["ember-firefly"]
+    assert [e["slug"] for e in anon.get("/api/critter?q=KOI").json()] == ["starlit-koi"]
+    assert [e["slug"] for e in anon.get("/api/critter?q=ほし&locale=jpn").json()] == ["starlit-koi"]
+    by_name = anon.get("/api/critter?sort=name").json()
+    assert [e["slug"] for e in by_name] == ["ember-firefly", "starlit-koi"]
+    assert [e["slug"] for e in anon.get("/api/critter?limit=1&offset=1").json()] == [
+        "ember-firefly"
+    ]
+    assert anon.get("/api/critter?q=100%25").json() == []
+    assert anon.get("/api/nonsense").status_code == 404
+
+
+def test_entities_by_ids_keeps_order(anon, seeded):
+    ids = "crop.moon-melon,critter.void-ray,critter.starlit-koi,crop.nope"
+    assert [e["id"] for e in anon.get(f"/api/entities?ids={ids}").json()] == [
+        "crop.moon-melon",
+        "critter.starlit-koi",
+    ]
+
+
+def test_search_shape_and_ranking(anon, seeded):
+    body = anon.get("/api/search?q=moon&lang=eng").json()
+    assert body["query"] == "moon" and body["locale"] == "eng"
+    assert body["total"] == sum(len(g["results"]) for g in body["groups"])
+    first = body["groups"][0]["results"][0]
+    assert first["name"].lower().startswith("moon")
+    lamp = next(r for g in body["groups"] for r in g["results"] if r["slug"] == "moon-lamp")
+    assert lamp == {
+        "ref": {"kind": "furniture", "id": "furniture.moon-lamp"},
+        "id": "furniture.moon-lamp",
+        "kind": "furniture",
+        "slug": "moon-lamp",
+        "name": "Moon Lamp",
+        "description": "A paper lamp.",
+        "href": "/furniture/moon-lamp",
+        "catalogNo": lamp["catalogNo"],
+        "art": {"id": "furniture.moon-lamp", "kind": "furniture", "category": "functional"},
+        "category": "functional",
+    }
+    japanese = anon.get("/api/search?q=モチ&lang=jpn").json()
+    assert japanese["groups"][0]["results"][0]["name"] == "モチ"
+    assert (
+        anon.get("/api/search?q=mochi&lang=jpn").json()["groups"][0]["results"][0]["name"] == "モチ"
+    )
+    assert anon.get("/api/search?q=%20%20").json()["groups"] == []
+    slugs = [
+        r["slug"] for g in anon.get("/api/search?q=bak").json()["groups"] for r in g["results"]
+    ]
+    assert slugs == ["mochi"]
+
+
+def test_releasing_the_output_releases_its_recipe(anon, seeded, db):
+    throne = db.scalar(select(Entity).where(Entity.key == "furniture.nebula-throne"))
+    throne.visibility = "public"
+    db.commit()
+    assert anon.get("/api/recipe/nebula-throne-recipe").status_code == 200
+    assert anon.get("/api/furniture/nebula-throne").json()["recipe"]["id"] == (
+        "recipe.nebula-throne-recipe"
+    )
+
+
+def test_v1_mirrors_the_public_api_and_is_open(anon, seeded):
+    index = anon.get("/v1").json()
+    assert index["kinds"] == list(ENTITY_KINDS)
+    listed = anon.get("/v1/critter", headers={"Origin": "https://example.org"})
+    assert listed.status_code == 200
+    assert listed.json() == anon.get("/api/critter").json()
+    assert listed.headers["access-control-allow-origin"] == "*"
+    assert "access-control-allow-credentials" not in listed.headers
+    assert listed.headers["cache-control"].startswith("public, max-age=")
+    assert (
+        "access-control-allow-origin"
+        not in anon.get("/api/critter", headers={"Origin": "https://example.org"}).headers
+    )
+
+
+def test_v1_export_holds_only_public_entries(anon, seeded):
+    body = anon.get("/v1/export").json()
+    assert set(body) == set(ENTITY_KINDS)
+    for kind in ENTITY_KINDS:
+        assert body[kind] == anon.get(f"/api/{kind}").json()
+    text = json.dumps(body)
+    for marker in HIDDEN_MARKERS:
+        assert marker not in text
+
+
+def test_v1_is_rate_limited(anon, seeded, monkeypatch):
+    from app.config import get_settings
+
+    monkeypatch.setattr(get_settings(), "read_rate_limit_per_minute", 3)
+    caller = {"X-Real-IP": "203.0.113.9"}
+    codes = [anon.get("/v1/health", headers=caller).status_code for _ in range(5)]
+    assert codes == [200, 200, 200, 429, 429]
+    assert anon.get("/v1/health", headers={"X-Real-IP": "203.0.113.10"}).status_code == 200
+
+
+def test_docs_list_only_v1(anon):
+    paths = anon.get("/openapi.json").json()["paths"]
+    assert paths and all(p.startswith("/v1") for p in paths)
+
+
+def test_metrics_count_by_fixed_labels_only(anon, seeded):
+    anon.get("/v1/critter/starlit-koi")
+    anon.get("/api/critter/starlit-koi")
+    anon.get("/v1/critter/no-such-thing")
+    anon.get("/api/search?q=koi&lang=eng")
+    anon.get("/api/search?q=zzzzzz&lang=eng")
+    text = anon.get("/metrics").text
+    assert 'mp_entity_views_total{kind="critter",surface="v1"}' in text
+    assert 'mp_entity_views_total{kind="critter",surface="site"}' in text
+    assert 'mp_search_queries_total{lang="eng",outcome="hit"}' in text
+    assert 'mp_search_queries_total{lang="eng",outcome="empty"}' in text
+    assert 'handler="/v1/{kind}/{slug}"' in text
+    assert "no-such-thing" not in text and "zzzzzz" not in text and "starlit-koi" not in text

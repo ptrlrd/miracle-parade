@@ -1,0 +1,115 @@
+name: miracleparade
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+services:
+  db:
+    image: postgres:17
+    container_name: miracleparade-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mp
+      POSTGRES_PASSWORD: ${MP_DB_PASSWORD:?set MP_DB_PASSWORD in .env}
+      POSTGRES_DB: miracleparade
+    volumes:
+      - mp-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mp -d miracleparade"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    logging: *logging
+
+  backend:
+    image: ptrlrd/miracleparade-backend:latest
+    container_name: miracleparade-backend
+    restart: unless-stopped
+    environment:
+      MP_ENVIRONMENT: production
+      MP_COOKIE_SECURE: "true"
+      MP_DATABASE_URL: postgresql+psycopg://mp:${MP_DB_PASSWORD}@db:5432/miracleparade
+      MP_SECRET_KEY: ${MP_SECRET_KEY:?set MP_SECRET_KEY in .env}
+      MP_FRONTEND_URL: https://miracleparade.com
+      MP_CORS_ORIGINS: https://miracleparade.com
+      MP_DISCORD_REDIRECT_URI: https://miracleparade.com/api/auth/callback
+      MP_DISCORD_CLIENT_ID: ${MP_DISCORD_CLIENT_ID:-}
+      MP_DISCORD_CLIENT_SECRET: ${MP_DISCORD_CLIENT_SECRET:-}
+      MP_DISCORD_GUILD_ID: ${MP_DISCORD_GUILD_ID:-}
+      MP_DISCORD_ROLE_ADMIN: ${MP_DISCORD_ROLE_ADMIN:-}
+      MP_DISCORD_ROLE_SENIOR_EDITOR: ${MP_DISCORD_ROLE_SENIOR_EDITOR:-}
+      MP_DISCORD_ROLE_EDITOR: ${MP_DISCORD_ROLE_EDITOR:-}
+      MP_CURRENT_PATCH: ${MP_CURRENT_PATCH:-}
+      MP_SENTRY_DSN: ${MP_SENTRY_DSN:-}
+    command: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8820"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8820/api/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    networks:
+      - default
+      - nginx_web-network
+    logging: *logging
+
+  frontend:
+    image: ptrlrd/miracleparade-frontend:latest
+    container_name: miracleparade-frontend
+    restart: unless-stopped
+    environment:
+      MP_API_URL: http://miracleparade-backend:8820
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/robots.txt').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    networks:
+      - default
+      - nginx_web-network
+    logging: *logging
+
+  news-sync:
+    image: ptrlrd/miracleparade-backend:latest
+    container_name: miracleparade-news-sync
+    restart: unless-stopped
+    environment:
+      MP_ENVIRONMENT: production
+      MP_COOKIE_SECURE: "true"
+      MP_DATABASE_URL: postgresql+psycopg://mp:${MP_DB_PASSWORD}@db:5432/miracleparade
+      MP_SECRET_KEY: ${MP_SECRET_KEY}
+    command: sh -c "while true; do python -m app.cli sync-news || true; sleep 1800; done"
+    depends_on:
+      backend:
+        condition: service_healthy
+    logging: *logging
+
+  backup:
+    image: postgres:17
+    container_name: miracleparade-backup
+    restart: unless-stopped
+    environment:
+      PGPASSWORD: ${MP_DB_PASSWORD}
+    volumes:
+      - ./backups:/backups
+      - ./infrastructure/backup.sh:/backup.sh:ro
+    entrypoint: ["sh", "/backup.sh"]
+    depends_on:
+      db:
+        condition: service_healthy
+    logging: *logging
+
+volumes:
+  mp-pgdata:
+
+networks:
+  nginx_web-network:
+    external: true

@@ -1,0 +1,363 @@
+{
+ "format": 1,
+ "entities": [],
+ "datasets": {
+  "news": [
+   {
+    "id": "s1-season-of-snowfall",
+    "date": "2026-12-04",
+    "category": "event",
+    "title": {
+     "eng": "Season of Snowfall creation event: submissions open until January 31",
+     "jpn": "「雪見シーズン」クリエイトイベント：応募は1月31日まで"
+    },
+    "summary": {
+     "eng": "HoYoverse's first seasonal creation event asks players to build a winter planet or make fan art for the Themed Creation Challenge, or to share videos and posts through the Creator Incentive Program. Submissions run December 4, 2026 to January 31, 2027, judging runs February 1 to 21, and results are announced between February 22 and March 1. Prizes include cash, in-game rewards and official merchandise.",
+     "jpn": "HoYoverse初の季節クリエイトイベント。テーマ制作チャレンジでは冬の星づくりやファンアートを、クリエイター支援プログラムでは動画や投稿を募集しています。応募期間は2026年12月4日〜2027年1月31日、審査は2月1日〜21日、結果発表は2月22日〜3月1日。賞金・ゲーム内報酬・公式グッズが用意されています。"
+    },
+    "officialTitle": "Petit Planet Seasonal Creation Event | S1: Season of Snowfall Is Now Live!",
+    "sourceUrl": "https://planet.hoyoverse.com/en-us/news?detail=167638",
+    "tags": [
+     "Season of Snowfall",
+     "Season 1",
+     "creation event",
+     "fan art",
+     "prizes"
+    ]
+   },
+   {
+    "id": "letter-to-planet-tenders",
+    "date": "2026-12-04",
+    "category": "event",
+    "title": {
+     "eng": "Pre-registration rewards: claim them from \"A Letter to Planet Tenders\" by January 3",
+     "jpn": "事前登録報酬：「ホシミビト様へ」で1月3日までに受け取ろう"
+    },
+    "summary": {
+     "eng": "The pre-registration rewards are handed out through the \"A Letter to Planet Tenders\" event, which runs from launch until January 3, 2027, 05:59 (UTC+8). Finish the \"Miracle Parade Station\" story memo to unlock the Event Center, then claim the Sproutling Outfit, 100 Bazaar Jellies, the Bestie Star-Light, 2 Red Star Fireworks, 2 Sweet Specials and 2 Blissful Floral & Fruit Teas. Anything unclaimed when the event ends is sent to your PuffPost Box.",
+     "jpn": "事前登録報酬はイベント「ホシミビト様へ」で配布されます。期間はリリースから2027年1月3日05:59（UTC+8）まで。ストーリーメモ「Miracle Parade Station」（英語版表記）をクリアするとイベントセンターが解放され、報酬を受け取れます。期間内に受け取らなかった報酬は、終了後にパフポストへ届きます。"
+    },
+    "officialTitle": "\"A Letter to Planet Tenders\" Event Details",
+    "sourceUrl": "https://planet.hoyoverse.com/en-us/news?detail=167634",
+    "tags": [
+     "pre-registration rewards",
+     "Sproutling Outfit",
+     "Bazaar Jellies",
+     "Event Center"
+    ]
+   },
+   {
+    "id": "launch-december-2026",
+    "date": "2026-12-04",
+    "category": "news",
+    "title": {
+     "eng": "Petit Planet is out: launched worldwide on December 4, 2026",
+     "jpn": "『Petit Planet』配信開始：2026年12月4日に全世界リリース"
+    },
+    "summary": {
+     "eng": "Petit Planet launched globally on December 4, 2026. The official site lists it on the App Store, Google Play and the Epic Games Store, with the PC version also distributed through HoYoPlay. A Nintendo Switch 2 version is coming in 2027.",
+     "jpn": "『Petit Planet』は2026年12月4日に全世界でリリースされました。公式サイトによると、App Store、Google Play、Epic Games Storeで配信中で、PC版はHoYoPlayでも入手できます。Nintendo Switch 2版は2027年に登場予定です。"
+    },
+    "officialTitle": "Release Date Reveal Trailer | Petit Planet Launches Globally on December 4",
+    "sourceUrl": "https://planet.hoyoverse.com/en-us/news?detail=167135",
+    "tags": [
+     "release date",
+     "launch",
+     "platforms",
+     "Switch 2",
+     "Epic Games Store"
+    ]
+   },
+   {
+    "id": "starsea-call-rates",
+    "date": "2026-12-04",
+    "category": "notice",
+    "title": {
+     "eng": "Starsea Call rates for Season 1: what the odds are",
+     "jpn": "シーズン1「星海の呼び舟」の提供割合まとめ"
+    },
+    "summary": {
+     "eng": "The first Starsea Call banners run December 4, 2026 to January 13, 2027 (05:59 UTC+8) and are drawn with Curio Sea Whistles. On the two Dreamseeker outfit banners a set piece has a 7% base rate (13.57% with the guarantee) and one is guaranteed within 10 calls; each Miracle-quality piece has a 0.035% base rate. On the Floradise furniture banner, Miracle furniture is 1.4% base (2.71% with the guarantee) and Stellar furniture 5.6% (10.85%), with a seasonal Miracle or Stellar piece guaranteed within 10 calls. Duplicates convert to Curio Cloth or Curio Blocks, which carry over to later seasons.",
+     "jpn": "最初の「星海の呼び舟」は2026年12月4日〜2027年1月13日05:59（UTC+8）開催。「夢追う銀河」「夢追う星々」の衣装2種ではセット衣装の基本確率が7%（天井込み13.57%）で、10回以内に1つ確定。「花薫る里」家具ではミラクル家具が基本1.4%（同2.71%）、ステラ家具が5.6%（同10.85%）で、10回以内にどちらかが確定します。重複分は次シーズン以降も使える素材に変換されます。"
+    },
+    "officialTitle": "Petit Planet \"Starsea Call\" Probability Details",
+    "sourceUrl": "https://planet.hoyoverse.com/en-us/news?detail=165795",
+    "tags": [
+     "Starsea Call",
+     "drop rates",
+     "gacha",
+     "Dreamseeker",
+     "Floradise",
+     "Curio Sea Whistle"
+    ]
+   },
+   {
+    "id": "hair-dyeing-rates",
+    "date": "2026-12-04",
+    "category": "notice",
+    "title": {
+     "eng": "Hair dyeing odds: six colors at equal chance, and a rare Resplendent bonus",
+     "jpn": "ヘアカラーの確率：6色は均等、まれに「ルミナス」ボーナス"
+    },
+    "summary": {
+     "eng": "Hair is dyed with flowers for the base color and Spellbubbles for highlights. Each dye has an equal 16.67% chance of giving any of the six colors, and duplicates turn into tags you can trade for a color of your choice. Dyeing with Spellbubbles can also award a Resplendent Chroma Bubble, which holds a special hair color: 0.01% base chance, 1.35% including the guarantee, and guaranteed within 102 draws.",
+     "jpn": "髪はベースカラーを花で、ハイライトをスペルバブルで染めます。どの染料も6色が均等（各16.67%）で、重複は好きな色と交換できるタグになります。スペルバブルで染めると特別な髪色が入ったボーナスが出ることがあり、基本確率は0.01%、天井込みで1.35%、102回以内に確定です。"
+    },
+    "officialTitle": "Petit Planet Hair Dyeing Probability Details",
+    "sourceUrl": "https://planet.hoyoverse.com/en-us/news?detail=167435",
+    "tags": [
+     "hair dyeing",
+     "Spellbubbles",
+     "Resplendent",
+     "appearance",
+     "drop rates"
+    ]
+   },
+   {
+    "id": "limited-starsea-call-dreamseeker",
+    "date": "2026-12-03",
+    "category": "notice",
+    "title": {
+     "eng": "Limited-time Starsea Call: Astral Dreamseeker and Galactic Dreamseeker outfits"
+    },
+    "summary": {
+     "eng": "Two outfit sets, Astral Dreamseeker and Galactic Dreamseeker, are available for a limited time through Starsea Call."
+    },
+    "officialTitle": "Limited-Time Starsea Call: The Astral Dreamseeker and Galactic Dreamseeker outfits are now available for a limited time!",
+    "sourceUrl": "https://planet.hoyoverse.com/en-us/news?detail=167618",
+    "tags": [
+     "Starsea Call",
+     "outfits",
+     "Dreamseeker",
+     "limited time"
+    ]
+   },
+   {
+    "id": "limited-starsea-call-floradise",
+    "date": "2026-12-03",
+    "category": "notice",
+    "title": {
+     "eng": "Limited-time Starsea Call: the Floradise furniture set"
+    },
+    "summary": {
+     "eng": "The Floradise furniture set is available for a limited time through Starsea Call."
+    },
+    "officialTitle": "Limited-Time Starsea Call: Floradise furniture set now available for a limited time!",
+    "sourceUrl": "https://planet.hoyoverse.com/en-us/news?detail=167617",
+    "tags": [
+     "Starsea Call",
+     "furniture",
+     "Floradise",
+     "limited time"
+    ]
+   },
+   {
+    "id": "limited-starsea-call-cloud-waltz",
+    "date": "2026-12-03",
+    "category": "notice",
+    "title": {
+     "eng": "Limited-time Starsea Call: Cloud Waltz and Unfallen Rain outfits"
+    },
+    "summary": {
+     "eng": "The Cloud Waltz and Unfallen Rain outfits are available for a limited time through Starsea Call."
+    },
+    "officialTitle": "Limited-Time Starsea Call: The Cloud Waltz and Unfallen Rain outfits are now available for a limited time!",
+    "sourceUrl": "https://planet.hoyoverse.com/en-us/news?detail=167616",
+    "tags": [
+     "Starsea Call",
+     "outfits",
+     "Cloud Waltz",
+     "Unfallen Rain"
+    ]
+   },
+   {
+    "id": "limited-starsea-call-sprouting-star",
+    "date": "2026-12-03",
+    "category": "notice",
+    "title": {
+     "eng": "Limited-time Starsea Call: the Sprouting Star furniture set"
+    },
+    "summary": {
+     "eng": "The Sprouting Star furniture set is available for a limited time through Starsea Call."
+    },
+    "officialTitle": "Limited-Time Starsea Call: Sprouting Star furniture set now available for a limited time!",
+    "sourceUrl": "https://planet.hoyoverse.com/en-us/news?detail=167615",
+    "tags": [
+     "Starsea Call",
+     "furniture",
+     "Sprouting Star"
+    ]
+   },
+   {
+    "id": "curio-emporium-new-arrivals",
+    "date": "2026-12-03",
+    "category": "notice",
+    "title": {
+     "eng": "New arrivals at the Curio Emporium"
+    },
+    "summary": {
+     "eng": "HoYoverse has posted what is newly on sale at the Curio Emporium, the in-game shop."
+    },
+    "officialTitle": "New Arrivals at the Curio Emporium",
+    "sourceUrl": "https://planet.hoyoverse.com/en-us/news?detail=167613",
+    "tags": [
+     "Curio Emporium",
+     "shop"
+    ]
+   },
+   {
+    "id": "seven-cups-of-tea",
+    "date": "2026-12-03",
+    "category": "event",
+    "title": {
+     "eng": "\"Seven Cups of Tea Beneath the Boughs\" event details"
+    },
+    "summary": {
+     "eng": "Details of the \"Seven Cups of Tea Beneath the Boughs\" event are in the official notice."
+    },
+    "officialTitle": "\"Seven Cups of Tea Beneath the Boughs\" Event Details",
+    "sourceUrl": "https://planet.hoyoverse.com/en-us/news?detail=167612",
+    "tags": [
+     "events",
+     "rewards"
+    ]
+   },
+   {
+    "id": "planet-growth-rewards",
+    "date": "2026-12-03",
+    "category": "event",
+    "title": {
+     "eng": "\"Planet Growth Rewards\" event details"
+    },
+    "summary": {
+     "eng": "Details of the \"Planet Growth Rewards\" event are in the official notice."
+    },
+    "officialTitle": "\"Planet Growth Rewards\" Event Details",
+    "sourceUrl": "https://planet.hoyoverse.com/en-us/news?detail=167611",
+    "tags": [
+     "events",
+     "rewards"
+    ]
+   },
+   {
+    "id": "leaks-statement",
+    "date": "2026-12-03",
+    "category": "notice",
+    "title": {
+     "eng": "HoYoverse statement on unauthorized leaks"
+    },
+    "summary": {
+     "eng": "HoYoverse published a statement on the action it takes against unauthorized leaks and related violations."
+    },
+    "officialTitle": "Petit Planet Statement on Actions Against Unauthorized Leaks and Related Violations",
+    "sourceUrl": "https://planet.hoyoverse.com/en-us/news?detail=167635",
+    "tags": [
+     "leaks",
+     "policy"
+    ]
+   },
+   {
+    "id": "launch-faq",
+    "date": "2026-12-01",
+    "category": "guide",
+    "title": {
+     "eng": "Official launch FAQ"
+    },
+    "summary": {
+     "eng": "HoYoverse's launch FAQ answers common questions about the release."
+    },
+    "officialTitle": "Petit Planet Official Launch FAQ",
+    "sourceUrl": "https://planet.hoyoverse.com/en-us/news?detail=167464",
+    "tags": [
+     "FAQ",
+     "launch"
+    ]
+   },
+   {
+    "id": "recommended-devices",
+    "date": "2026-12-01",
+    "category": "guide",
+    "title": {
+     "eng": "Recommended devices"
+    },
+    "summary": {
+     "eng": "The official list of recommended devices and specifications for playing Petit Planet."
+    },
+    "officialTitle": "Recommended Devices",
+    "sourceUrl": "https://planet.hoyoverse.com/en-us/news?detail=167465",
+    "tags": [
+     "system requirements",
+     "devices"
+    ]
+   },
+   {
+    "id": "pre-download",
+    "date": "2026-12-01",
+    "category": "notice",
+    "title": {
+     "eng": "Pre-download opened on December 1"
+    },
+    "summary": {
+     "eng": "Pre-download became available on December 1, 2026, three days before launch."
+    },
+    "officialTitle": "Petit Planet Pre-Download Is Now Available",
+    "sourceUrl": "https://planet.hoyoverse.com/en-us/news?detail=167463",
+    "tags": [
+     "pre-download",
+     "launch"
+    ]
+   },
+   {
+    "id": "launch-a-planet",
+    "date": "2026-11-01",
+    "category": "event",
+    "title": {
+     "eng": "\"Launch a Planet\" pre-launch event"
+    },
+    "summary": {
+     "eng": "A pre-launch event in which players create their own planet went live on November 1, 2026."
+    },
+    "officialTitle": "\"Launch a Planet\" Event Now Live! Create Your Very Own Planet",
+    "sourceUrl": "https://planet.hoyoverse.com/en-us/news?detail=167105",
+    "tags": [
+     "events",
+     "pre-launch"
+    ]
+   },
+   {
+    "id": "final-beta-end",
+    "date": "2026-10-19",
+    "category": "notice",
+    "title": {
+     "eng": "The Final Beta Test has ended"
+    },
+    "summary": {
+     "eng": "The Final Beta Test ended in October 2026. It began on September 20."
+    },
+    "officialTitle": "The Final Beta Test Has Come to an End. Thank You, Planet Tenders!",
+    "sourceUrl": "https://planet.hoyoverse.com/en-us/news?detail=166918",
+    "tags": [
+     "Final Beta Test",
+     "beta"
+    ]
+   },
+   {
+    "id": "final-beta-start",
+    "date": "2026-09-20",
+    "category": "notice",
+    "title": {
+     "eng": "The Final Beta Test began on September 20"
+    },
+    "summary": {
+     "eng": "The Final Beta Test opened on September 20, 2026."
+    },
+    "officialTitle": "The Final Beta Test Begins Today!",
+    "sourceUrl": "https://planet.hoyoverse.com/en-us/news?detail=166169",
+    "tags": [
+     "Final Beta Test",
+     "beta"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,703 @@
+import type {
+  BrowseColumn,
+  BrowseConfig,
+  BrowseData,
+  BrowseItem,
+  BrowseLink,
+  BrowseOption,
+  BrowseSort,
+  BrowseValue,
+  PlateLine,
+  SortValue,
+} from "@/app/components/browse/types";
+import type { MarkGlyphName } from "@/app/components/ui";
+import { HTML_LANG, type Locale } from "@/i18n/locales";
+import type { Messages } from "@/i18n/messages";
+import { entityHref, type RouteSegment } from "@/lib/entity-links";
+import { localize } from "@/lib/localize";
+import { artSource } from "@/lib/placeholder-art";
+import {
+  BIOMES,
+  CRITTER_CATEGORIES,
+  FURNITURE_CATEGORIES,
+  PERSONALITIES,
+  RARITIES,
+  SEASONS,
+  WEATHERS,
+  type Biome,
+  type CritterCategory,
+  type Entity,
+  type EntityRef,
+  type Field,
+  type Furniture,
+  type FurnitureCategory,
+  type GalleryEntity,
+  type HourRange,
+  type Localized,
+  type Neighbor,
+  type Personality,
+  type Planetoid,
+  type Recipe,
+  type Season,
+  type Weather,
+} from "@/types/game-data";
+
+export type BrowseMessageKey =
+  | `season.${Season}`
+  | `weather.${Weather}`
+  | `biome.${Biome}`
+  | `personality.${Personality}`
+  | `critterCategory.${CritterCategory}`
+  | `kinds.${Entity["kind"]}`
+  | "common.unknown"
+  | "common.yes"
+  | "common.no"
+  | "common.allDay"
+  | "common.anySeason"
+  | "common.anyWeather"
+  | `furnitureCategory.${FurnitureCategory}`
+  | `browse.labels.${BrowseLabelKey}`
+  | `browse.directories.${RouteSegment}.${"noun" | "intro" | "searchPlaceholder"}`
+  | "browse.growthDays"
+  | "browse.growthRegrows"
+  | "browse.notCraftable"
+  | "browse.hours";
+export type Translator = (key: BrowseMessageKey, values?: Record<string, string | number>) => string;
+
+export type BrowseLabelKey = keyof Messages["browse"]["labels"];
+
+export interface BrowseContext {
+  locale: Locale;
+  t: Translator;
+  get: (ref: EntityRef) => Entity | undefined;
+  all: readonly Entity[];
+}
+
+export interface FacetDef<E> {
+  key: string;
+  label: BrowseLabelKey;
+  options: (ctx: BrowseContext, entities: readonly E[]) => BrowseOption[];
+  values: (entity: E, ctx: BrowseContext) => string[];
+}
+
+export interface FieldDef<E> {
+  key: string;
+  label: BrowseLabelKey;
+  value: (entity: E, ctx: BrowseContext) => BrowseValue;
+}
+
+export interface DirectoryDef<E extends Entity> {
+  segment: RouteSegment;
+  facets: FacetDef<E>[];
+  fields: FieldDef<E>[];
+  sortValues: Record<string, (entity: E, ctx: BrowseContext) => SortValue>;
+  sorts: (Omit<BrowseSort, "label"> & { label: BrowseLabelKey })[];
+  layout?: BrowseConfig["layout"];
+  plate: PlateLine[];
+  preview: BrowseConfig["preview"];
+  columns: BrowseColumn[];
+  stops?: string[];
+  rarity?: (entity: E) => number | null | undefined;
+  keywords?: (entity: E, ctx: BrowseContext) => string[];
+}
+
+export const UNKNOWN = "unknown";
+
+const GALLERY_TYPES = [...CRITTER_CATEGORIES, "crop", "forage"] as const;
+type GalleryType = (typeof GALLERY_TYPES)[number];
+
+const NONE: BrowseValue = { type: "none" };
+const UNKNOWN_VALUE: BrowseValue = { type: "unknown" };
+
+const text = (value: string, glyph?: MarkGlyphName): BrowseValue =>
+  glyph ? { type: "text", text: value, glyph } : { type: "text", text: value };
+const tags = (...list: string[]): BrowseValue => ({ type: "tags", tags: list });
+
+function formatNumber(value: number, ctx: BrowseContext): string {
+  return new Intl.NumberFormat(HTML_LANG[ctx.locale]).format(value);
+}
+
+function priceField(field: Field<number>, ctx: BrowseContext): BrowseValue {
+  return field.value === null ? UNKNOWN_VALUE : text(formatNumber(field.value, ctx), "price");
+}
+
+function localizedField(field: Field<Localized>, ctx: BrowseContext): BrowseValue {
+  return field.value === null ? UNKNOWN_VALUE : text(localize(field.value, ctx.locale));
+}
+
+function toLink(ref: EntityRef, ctx: BrowseContext, qty?: number): BrowseLink | null {
+  const target = ctx.get(ref);
+  if (!target) return null;
+  return {
+    label: localize(target.name, ctx.locale),
+    href: entityHref(target),
+    art: artSource(target),
+    ...(qty === undefined ? {} : { qty }),
+    kindLabel: ctx.t(`kinds.${target.kind}`),
+    description: localize(target.description, ctx.locale),
+  };
+}
+
+function links(refs: readonly EntityRef[], ctx: BrowseContext): BrowseValue {
+  const list = refs.map((ref) => toLink(ref, ctx)).filter((l): l is BrowseLink => l !== null);
+  return list.length > 0 ? { type: "links", links: list } : NONE;
+}
+
+function monthName(month: number, ctx: BrowseContext, style: "long" | "short" = "long"): string {
+  return new Intl.DateTimeFormat(HTML_LANG[ctx.locale], { month: style, timeZone: "UTC" }).format(
+    new Date(Date.UTC(2024, month - 1, 1)),
+  );
+}
+
+function formatBirthday(month: number, day: number, ctx: BrowseContext): string {
+  return new Intl.DateTimeFormat(HTML_LANG[ctx.locale], {
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(Date.UTC(2024, month - 1, day)));
+}
+
+function formatHours([start, end]: HourRange, ctx: BrowseContext): string {
+  const hh = (hour: number) => `${String(hour).padStart(2, "0")}:00`;
+  return ctx.t("browse.hours", { start: hh(start), end: hh(end) });
+}
+
+function unique<T>(list: readonly T[]): T[] {
+  return [...new Set(list)];
+}
+
+function seasonOptions(ctx: BrowseContext): BrowseOption[] {
+  return SEASONS.map((s) => ({ value: s, label: ctx.t(`season.${s}`), glyph: s }));
+}
+
+function biomeOptions(ctx: BrowseContext): BrowseOption[] {
+  return BIOMES.map((b) => ({ value: b, label: ctx.t(`biome.${b}`) }));
+}
+
+const neighbors: DirectoryDef<Neighbor> = {
+  segment: "neighbors",
+  facets: [
+    {
+      key: "personality",
+      label: "personality",
+      options: (ctx) =>
+        PERSONALITIES.map((p) => ({ value: p, label: ctx.t(`personality.${p}`) })),
+      values: (n) => [n.personality.value ?? UNKNOWN],
+    },
+    {
+      key: "month",
+      label: "birthdayMonth",
+      options: (ctx) =>
+        Array.from({ length: 12 }, (_, i) => ({
+          value: String(i + 1),
+          label: monthName(i + 1, ctx, "short"),
+        })),
+      values: (n) => [n.birthday.value ? String(n.birthday.value.month) : UNKNOWN],
+    },
+  ],
+  fields: [
+    {
+      key: "personality",
+      label: "personality",
+      value: (n, ctx) => {
+        const p = n.personality.value;
+        if (p === null) return UNKNOWN_VALUE;
+        return tags(ctx.t(`personality.${p}`));
+      },
+    },
+    {
+      key: "birthday",
+      label: "birthday",
+      value: (n, ctx) => {
+        const b = n.birthday.value;
+        return b === null ? UNKNOWN_VALUE : text(formatBirthday(b.month, b.day, ctx), "birthday");
+      },
+    },
+    { key: "loved", label: "loved", value: (n, ctx) => links(n.lovedGifts, ctx) },
+    { key: "liked", label: "liked", value: (n, ctx) => links(n.likedGifts, ctx) },
+    { key: "unlock", label: "unlock", value: (n, ctx) => localizedField(n.unlock, ctx) },
+  ],
+  sortValues: {
+    birthday: (n) => (n.birthday.value ? n.birthday.value.month * 100 + n.birthday.value.day : null),
+  },
+  sorts: [{ key: "birthday", label: "sortBirthday", field: "birthday", dir: "asc" }],
+  plate: [{ left: ["personality"] }, { left: ["birthday"] }, { left: ["loved"], draw: "gift" }],
+  preview: { tags: ["personality"], facts: ["birthday", "loved", "liked", "unlock"] },
+  columns: [
+    { field: "personality", stack: true },
+    { field: "birthday", sortField: "birthday" },
+    { field: "loved", stack: true, glyph: "gift" },
+    { field: "liked", stack: true, wideOnly: true },
+  ],
+  keywords: (n, ctx) => (n.personality.value ? [ctx.t(`personality.${n.personality.value}`)] : []),
+};
+
+function galleryType(e: GalleryEntity): GalleryType {
+  return e.kind === "critter" ? e.category : e.kind;
+}
+
+function galleryTypeLabel(type: GalleryType, ctx: BrowseContext): string {
+  return type === "crop" || type === "forage"
+    ? ctx.t(`kinds.${type}`)
+    : ctx.t(`critterCategory.${type}`);
+}
+
+function gallerySeasons(e: GalleryEntity): Season[] {
+  if (e.kind === "crop") return e.seasons;
+  if (e.kind === "forage") return e.seasons ?? [...SEASONS];
+  return unique(e.spawn.flatMap((rule) => rule.seasons ?? SEASONS));
+}
+
+function galleryWeather(e: GalleryEntity): Weather[] {
+  if (e.kind !== "critter") return [];
+  return unique(e.spawn.flatMap((rule) => rule.weather ?? WEATHERS));
+}
+
+function galleryPlanetoids(e: GalleryEntity): EntityRef<"planetoid">[] {
+  const refs =
+    e.kind === "critter" ? e.spawn.flatMap((rule) => rule.biomes) : e.kind === "forage" ? e.locations : [];
+  const seen = new Set<string>();
+  return refs.filter((ref) => (seen.has(ref.id) ? false : (seen.add(ref.id), true)));
+}
+
+const gallery: DirectoryDef<GalleryEntity> = {
+  segment: "gallery",
+  facets: [
+    {
+      key: "type",
+      label: "type",
+      options: (ctx) =>
+        GALLERY_TYPES.map((type) => ({ value: type, label: galleryTypeLabel(type, ctx) })),
+      values: (e) => [galleryType(e)],
+    },
+    {
+      key: "rarity",
+      label: "rarity",
+      options: () => RARITIES.map((r) => ({ value: String(r), label: String(r), rarity: r })),
+      values: (e) => (e.kind === "critter" ? [e.rarity.value ? String(e.rarity.value) : UNKNOWN] : []),
+    },
+    {
+      key: "season",
+      label: "season",
+      options: seasonOptions,
+      values: gallerySeasons,
+    },
+    {
+      key: "weather",
+      label: "weather",
+      options: (ctx) =>
+        WEATHERS.map((w) => ({ value: w, label: ctx.t(`weather.${w}`), glyph: w })),
+      values: galleryWeather,
+    },
+    {
+      key: "planet",
+      label: "where",
+      options: (ctx) =>
+        ctx.all
+          .filter((p): p is Planetoid => p.kind === "planetoid")
+          .map((p) => ({ value: p.id, label: localize(p.name, ctx.locale) })),
+      values: (e) => galleryPlanetoids(e).map((ref) => ref.id),
+    },
+  ],
+  fields: [
+    {
+      key: "type",
+      label: "type",
+      value: (e, ctx) => tags(galleryTypeLabel(galleryType(e), ctx)),
+    },
+    {
+      key: "rarity",
+      label: "rarity",
+      value: (e) => {
+        if (e.kind !== "critter") return NONE;
+        return e.rarity.value === null ? UNKNOWN_VALUE : { type: "rarity", value: e.rarity.value };
+      },
+    },
+    { key: "price", label: "sellPrice", value: (e, ctx) => priceField(e.sellPrice, ctx) },
+    {
+      key: "seasons",
+      label: "seasons",
+      value: (e) => ({
+        type: "seasons",
+        seasons: SEASONS.filter((s) => gallerySeasons(e).includes(s)),
+      }),
+    },
+    {
+      key: "weather",
+      label: "weather",
+      value: (e) => {
+        if (e.kind !== "critter") return NONE;
+        const weather = galleryWeather(e);
+        return { type: "weather", weather: WEATHERS.filter((w) => weather.includes(w)) };
+      },
+    },
+    {
+      key: "hours",
+      label: "hours",
+      value: (e, ctx) => {
+        if (e.kind !== "critter") return NONE;
+        if (e.spawn.some((rule) => !rule.hours)) return text(ctx.t("common.allDay"), "any");
+        return text(unique(e.spawn.flatMap((rule) => (rule.hours ?? []).map((range) => formatHours(range, ctx)))).join(", "));
+      },
+    },
+    { key: "where", label: "where", value: (e, ctx) => links(galleryPlanetoids(e), ctx) },
+    {
+      key: "growth",
+      label: "growth",
+      value: (e, ctx) => {
+        if (e.kind !== "crop") return NONE;
+        if (e.growthDays.value === null) return UNKNOWN_VALUE;
+        const days = e.growthDays.value;
+        return text(ctx.t(e.regrows.value ? "browse.growthRegrows" : "browse.growthDays", { days }));
+      },
+    },
+  ],
+  sortValues: {
+    price: (e) => e.sellPrice.value,
+    rarity: (e) => (e.kind === "critter" ? e.rarity.value : null),
+  },
+  sorts: [
+    { key: "price-desc", label: "sortPriceHigh", field: "price", dir: "desc" },
+    { key: "price-asc", label: "sortPriceLow", field: "price", dir: "asc" },
+    { key: "rarity-desc", label: "sortRarityHigh", field: "rarity", dir: "desc" },
+    { key: "rarity-asc", label: "sortRarityLow", field: "rarity", dir: "asc" },
+  ],
+  plate: [{ left: ["seasons"], right: "price" }, { left: ["where", "growth"] }],
+  preview: {
+    tags: ["type"],
+    facts: ["price", "seasons", "hours", "weather", "where", "growth"],
+  },
+  columns: [
+    { field: "type", stack: true },
+    { field: "rarity", sortField: "rarity", stack: true },
+    { field: "seasons", stack: true },
+    { field: "where", stack: true },
+    { field: "price", sortField: "price", align: "right" },
+  ],
+  rarity: (e) => (e.kind === "critter" ? e.rarity.value : undefined),
+  keywords: (e, ctx) => [galleryTypeLabel(galleryType(e), ctx)],
+};
+
+const furniture: DirectoryDef<Furniture> = {
+  segment: "furniture",
+  facets: [
+    {
+      key: "set",
+      label: "set",
+      options: (_ctx, entities) =>
+        unique(entities.map((f) => f.setTheme.value).filter((s): s is string => s !== null))
+          .sort()
+          .map((set) => ({ value: set, label: set })),
+      values: (f) => [f.setTheme.value ?? UNKNOWN],
+    },
+    {
+      key: "category",
+      label: "category",
+      options: (ctx) =>
+        FURNITURE_CATEGORIES.map((c) => ({ value: c, label: ctx.t(`furnitureCategory.${c}`) })),
+      values: (f) => [f.category],
+    },
+    {
+      key: "craftable",
+      label: "craftable",
+      options: (ctx) => [
+        { value: "yes", label: ctx.t("common.yes") },
+        { value: "no", label: ctx.t("common.no") },
+      ],
+      values: (f, ctx) => [f.recipe && ctx.get(f.recipe) ? "yes" : "no"],
+    },
+  ],
+  fields: [
+    {
+      key: "category",
+      label: "category",
+      value: (f, ctx) => tags(ctx.t(`furnitureCategory.${f.category}`)),
+    },
+    {
+      key: "set",
+      label: "set",
+      value: (f) => (f.setTheme.value === null ? UNKNOWN_VALUE : tags(f.setTheme.value)),
+    },
+    {
+      key: "size",
+      label: "size",
+      value: (f) => (f.size.value === null ? UNKNOWN_VALUE : text(`${f.size.value.w} × ${f.size.value.h}`)),
+    },
+    { key: "price", label: "sellPrice", value: (f, ctx) => priceField(f.sellPrice, ctx) },
+    {
+      key: "recipe",
+      label: "recipe",
+      value: (f, ctx) => {
+        if (!f.recipe) return text(ctx.t("browse.notCraftable"));
+        const value = links([f.recipe], ctx);
+        return value.type === "none" ? text(ctx.t("browse.notCraftable")) : value;
+      },
+    },
+    {
+      key: "materials",
+      label: "materials",
+      value: (f, ctx) => {
+        const recipe = f.recipe && ctx.get(f.recipe);
+        if (!recipe || recipe.kind !== "recipe") return NONE;
+        return recipeMaterials(recipe, ctx);
+      },
+    },
+  ],
+  sortValues: {
+    price: (f) => f.sellPrice.value,
+  },
+  sorts: [
+    { key: "price-desc", label: "sortPriceHigh", field: "price", dir: "desc" },
+    { key: "price-asc", label: "sortPriceLow", field: "price", dir: "asc" },
+  ],
+  plate: [{ left: ["set"] }, { left: ["size"], right: "price" }],
+  preview: { tags: ["category", "set"], facts: ["price", "size", "recipe", "materials"] },
+  columns: [
+    { field: "set", stack: true },
+    { field: "category", stack: true },
+    { field: "size", stack: true },
+    { field: "recipe", stack: true },
+    { field: "price", sortField: "price", align: "right" },
+  ],
+  keywords: (f, ctx) => [ctx.t(`furnitureCategory.${f.category}`), f.setTheme.value ?? ""],
+};
+
+function recipeMaterials(recipe: Recipe, ctx: BrowseContext): BrowseValue {
+  const list = recipe.materials
+    .map((m) => toLink(m.item, ctx, m.qty))
+    .filter((l): l is BrowseLink => l !== null);
+  return list.length > 0 ? { type: "links", links: list } : NONE;
+}
+
+function recipeSet(recipe: Recipe, ctx: BrowseContext): string | null {
+  const output = recipe.output ? ctx.get(recipe.output) : null;
+  return output?.kind === "furniture" ? output.setTheme.value : null;
+}
+
+const recipes: DirectoryDef<Recipe> = {
+  segment: "recipes",
+  facets: [
+    {
+      key: "material",
+      label: "material",
+      options: (ctx, entities) => {
+        const seen = new Map<string, BrowseOption>();
+        for (const recipe of entities) {
+          for (const { item } of recipe.materials) {
+            const target = ctx.get(item);
+            if (target && !seen.has(target.slug)) {
+              seen.set(target.slug, { value: target.slug, label: localize(target.name, ctx.locale) });
+            }
+          }
+        }
+        return [...seen.values()].sort((a, b) => a.label.localeCompare(b.label, HTML_LANG[ctx.locale]));
+      },
+      values: (recipe, ctx) =>
+        recipe.materials.map((m) => ctx.get(m.item)?.slug).filter((s): s is string => Boolean(s)),
+    },
+    {
+      key: "set",
+      label: "set",
+      options: (ctx, entities) =>
+        unique(entities.map((r) => recipeSet(r, ctx)).filter((s): s is string => s !== null))
+          .sort()
+          .map((set) => ({ value: set, label: set })),
+      values: (recipe, ctx) => {
+        const set = recipeSet(recipe, ctx);
+        return set ? [set] : [];
+      },
+    },
+  ],
+  fields: [
+    {
+      key: "set",
+      label: "set",
+      value: (recipe, ctx) => {
+        const set = recipeSet(recipe, ctx);
+        return set ? tags(set) : NONE;
+      },
+    },
+    {
+      key: "output",
+      label: "crafts",
+      value: (recipe, ctx) => {
+        const link = recipe.output
+          ? toLink(recipe.output, ctx, recipe.outputQty > 1 ? recipe.outputQty : undefined)
+          : null;
+        return link ? { type: "links", links: [link] } : NONE;
+      },
+    },
+    { key: "materials", label: "materials", value: recipeMaterials },
+    { key: "unlock", label: "unlock", value: (recipe, ctx) => localizedField(recipe.unlock, ctx) },
+  ],
+  sortValues: {
+    materials: (recipe) => recipe.materials.reduce((sum, m) => sum + m.qty, 0),
+  },
+  sorts: [{ key: "materials", label: "sortMaterials", field: "materials", dir: "asc" }],
+  plate: [{ left: ["materials"] }],
+  preview: { tags: ["set"], facts: ["output", "materials", "unlock"] },
+  columns: [
+    { field: "output", stack: true },
+    { field: "materials", sortField: "materials", stack: true },
+    { field: "unlock", stack: true },
+  ],
+  keywords: (recipe, ctx) => [
+    ...recipe.materials.map((m) => localize(ctx.get(m.item)?.name, ctx.locale)),
+    recipeSet(recipe, ctx) ?? "",
+  ],
+};
+
+function onPlanetoid(planetoid: Planetoid, kind: "critter" | "forage", ctx: BrowseContext): Entity[] {
+  return ctx.all
+    .filter((e) => {
+      if (e.kind !== kind) return false;
+      const refs = e.kind === "critter" ? e.spawn.flatMap((rule) => rule.biomes) : e.locations;
+      return refs.some((ref) => ref.id === planetoid.id);
+    })
+    .sort((a, b) => a.catalogNo - b.catalogNo);
+}
+
+function countOnPlanetoid(planetoid: Planetoid, kind: "critter" | "forage", ctx: BrowseContext) {
+  return onPlanetoid(planetoid, kind, ctx).length;
+}
+
+const starsea: DirectoryDef<Planetoid> = {
+  segment: "starsea",
+  facets: [
+    {
+      key: "biome",
+      label: "biome",
+      options: biomeOptions,
+      values: (p) => [p.biome],
+    },
+  ],
+  fields: [
+    {
+      key: "biome",
+      label: "biome",
+      value: (p, ctx) => tags(ctx.t(`biome.${p.biome}`)),
+    },
+    {
+      key: "critters",
+      label: "critters",
+      value: (p, ctx) => text(formatNumber(countOnPlanetoid(p, "critter", ctx), ctx)),
+    },
+    {
+      key: "forage",
+      label: "forage",
+      value: (p, ctx) => text(formatNumber(countOnPlanetoid(p, "forage", ctx), ctx)),
+    },
+    { key: "unlock", label: "unlock", value: (p, ctx) => localizedField(p.unlock, ctx) },
+    {
+      key: "critterList",
+      label: "critters",
+      value: (p, ctx) => links(onPlanetoid(p, "critter", ctx), ctx),
+    },
+    {
+      key: "forageList",
+      label: "forage",
+      value: (p, ctx) => links(onPlanetoid(p, "forage", ctx), ctx),
+    },
+  ],
+  sortValues: {
+    critters: (p, ctx) => countOnPlanetoid(p, "critter", ctx),
+  },
+  sorts: [
+    { key: "critters", label: "sortCritters", field: "critters", dir: "desc" },
+    { key: "critters-asc", label: "sortCrittersFew", field: "critters", dir: "asc" },
+  ],
+  layout: "line",
+  plate: [{ left: ["biome"] }],
+  preview: { tags: ["biome"], facts: ["critters", "forage", "unlock"] },
+  columns: [
+    { field: "biome", stack: true },
+    { field: "unlock", stack: true },
+    { field: "critters", sortField: "critters", align: "right" },
+    { field: "forage", align: "right" },
+  ],
+  stops: ["critterList", "forageList"],
+  keywords: (p, ctx) => [ctx.t(`biome.${p.biome}`)],
+};
+
+export interface DirectoryEntities {
+  neighbors: Neighbor;
+  gallery: GalleryEntity;
+  furniture: Furniture;
+  recipes: Recipe;
+  starsea: Planetoid;
+}
+
+export const DIRECTORIES: { [S in RouteSegment]: DirectoryDef<DirectoryEntities[S]> } = {
+  neighbors,
+  gallery,
+  furniture,
+  recipes,
+  starsea,
+};
+
+function normalize(value: string): string {
+  return value.normalize("NFKD").toLowerCase().trim();
+}
+
+export function buildBrowseData<E extends Entity>(
+  def: DirectoryDef<E>,
+  entities: readonly E[],
+  ctx: BrowseContext,
+): BrowseData {
+  const label = (key: BrowseLabelKey) => ctx.t(`browse.labels.${key}`);
+  const items: BrowseItem[] = entities.map((entity) => {
+    const name = localize(entity.name, ctx.locale);
+    const description = localize(entity.description, ctx.locale);
+    const sort: BrowseItem["sort"] = { catalog: entity.catalogNo, name };
+    for (const [field, read] of Object.entries(def.sortValues)) sort[field] = read(entity, ctx);
+    return {
+      id: entity.id,
+      kind: entity.kind,
+      slug: entity.slug,
+      href: entityHref(entity),
+      name,
+      description,
+      art: artSource(entity),
+      catalogNo: entity.catalogNo,
+      ...(def.rarity ? { rarity: def.rarity(entity) } : {}),
+      search: normalize(
+        [...Object.values(entity.name), description, ...(def.keywords?.(entity, ctx) ?? [])].join(" "),
+      ),
+      facets: Object.fromEntries(def.facets.map((f) => [f.key, f.values(entity, ctx)])),
+      sort,
+      fields: Object.fromEntries(def.fields.map((f) => [f.key, f.value(entity, ctx)])),
+    };
+  });
+
+  const facets = def.facets
+    .map((facet) => {
+      const used = new Set(items.flatMap((item) => item.facets[facet.key] ?? []));
+      const options = facet.options(ctx, entities).filter((o) => used.has(o.value));
+      if (used.has(UNKNOWN) && !options.some((o) => o.value === UNKNOWN)) {
+        options.push({ value: UNKNOWN, label: ctx.t("common.unknown") });
+      }
+      return { key: facet.key, label: label(facet.label), options };
+    })
+    .filter((facet) => facet.options.length > 1);
+
+  const config: BrowseConfig = {
+    segment: def.segment,
+    noun: ctx.t(`browse.directories.${def.segment}.noun`),
+    searchPlaceholder: ctx.t(`browse.directories.${def.segment}.searchPlaceholder`),
+    facets,
+    sorts: [
+      { key: "catalog", label: label("sortCatalog"), field: "catalog", dir: "asc" },
+      { key: "name", label: label("sortName"), field: "name", dir: "asc" },
+      { key: "name-desc", label: label("sortNameDesc"), field: "name", dir: "desc" },
+      ...def.sorts.map((sort) => ({ ...sort, label: label(sort.label) })),
+    ],
+    labels: Object.fromEntries(def.fields.map((f) => [f.key, label(f.label)])),
+    layout: def.layout ?? "plates",
+    plate: def.plate,
+    preview: def.preview,
+    columns: def.columns,
+    ...(def.stops ? { stops: def.stops } : {}),
+  };
+
+  return { config, items };
+}
