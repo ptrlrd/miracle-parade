@@ -6,6 +6,83 @@
       {
         "date": "2026-12-06",
         "title": {
+          "eng": "Crop, flower, tree and material pages now have a description, the grade, what it grows from, each growth stage and the first-harvest quote"
+        },
+        "href": "/data/crop-grades"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Crop grades and growth stages: every grade of every crop with prices, and how trees, shrubs and flowers grow and what trees drop when chopped"
+        },
+        "href": "/data/growth-stages"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Vignettes: what each one needs, its placement rules, reward and the creature it attracts, plus the Decorating Skill levels"
+        },
+        "href": "/data/vignettes"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Home Rating: what raises your score, by how much, and the rating each star level needs"
+        },
+        "href": "/data/home-rating"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Starsea Call pools: every item in the six released pools and what each exchange counter sells"
+        },
+        "href": "/data/starsea-call-pools"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Beat Boogie: all 8 songs, the score for each rank and the team score for each Bazaar Jelly payout"
+        },
+        "href": "/data/rhythm-game"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Starsea Islets: all 36 islets by zone with their featured creatures and local specialties, and creature pages now list their islets"
+        },
+        "href": "/data/islets"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Neighbor routines: what each neighbor likes to do, around what time and in what weather"
+        },
+        "href": "/data/neighbor-routines"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Homi Decor: every neighbor design request with the Satisfaction for each star, the furniture asked for and the rewards"
+        },
+        "href": "/data/neighbor-homes"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Letters and neighbor stories: who writes to you, when and with what gift, and the friendship level that unlocks each story chapter"
+        },
+        "href": "/data/letters"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Creature trivia: a one-line fact on 303 fish, insect and shore creature pages"
+        },
+        "href": "/data/creature-trivia"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
           "eng": "New tip: wishlisted Loomix Mart items stay buyable after the shop refreshes"
         },
         "href": "/guides/things-the-game-doesnt-tell-you"
