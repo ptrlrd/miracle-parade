@@ -6,6 +6,27 @@
       {
         "date": "2026-12-06",
         "title": {
+          "eng": "Hexia or Taffeh: a comparison of the two starting galaxies, and each neighbor's galaxy on their page"
+        },
+        "href": "/data/galaxy-comparison"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Neighbors: what each one also likes and dislikes"
+        },
+        "href": "/neighbors"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "A changelog that lists what is new on the site"
+        },
+        "href": "/changelog"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
           "eng": "Daily tracker: tick off your dailies, add your own tasks, and get a reminder at the daily reset"
         },
         "href": "/tools"

@@ -273,10 +273,10 @@ export default async function HomePage() {
                 icon={History}
                 action={<ArrowLink href="/changelog">{t("home.allChanges")}</ArrowLink>}
               />
-              {updates.length > 0 ? (
-                <ChangeList updates={updates} />
-              ) : siteChanges.length > 0 ? (
+              {siteChanges.length > 0 ? (
                 <SiteChangeList changes={siteChanges.slice(0, RECENT_CHANGES)} />
+              ) : updates.length > 0 ? (
+                <ChangeList updates={updates} />
               ) : (
                 <p className="text-muted">{t("home.updatesEmpty")}</p>
               )}
