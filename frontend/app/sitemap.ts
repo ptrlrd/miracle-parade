@@ -8,6 +8,7 @@ const PAGES = [
   "/neighbors",
   "/gallery",
   "/furniture",
+  "/clothing",
   "/recipes",
   "/starsea",
   "/calendar",

@@ -12,8 +12,10 @@ import type { SearchGroup, SearchResponse, SearchResult } from "@/lib/api";
 import { cn } from "@/lib/cn";
 import {
   CRITTER_CATEGORIES,
+  CLOTHING_CATEGORIES,
   FURNITURE_CATEGORIES,
   type CritterCategory,
+  type ClothingCategory,
   type FurnitureCategory,
 } from "@/types/game-data";
 import { OPEN_SEARCH_EVENT } from "./events";
@@ -44,6 +46,10 @@ function isEditable(target: EventTarget | null): boolean {
 
 function isCritterCategory(value: string | undefined): value is CritterCategory {
   return (CRITTER_CATEGORIES as readonly string[]).includes(value ?? "");
+}
+
+function isClothingCategory(value: string | undefined): value is ClothingCategory {
+  return (CLOTHING_CATEGORIES as readonly string[]).includes(value ?? "");
 }
 
 function isFurnitureCategory(value: string | undefined): value is FurnitureCategory {
@@ -297,7 +303,9 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
             ? t(`critterCategory.${result.category}`)
             : result.kind === "furniture" && isFurnitureCategory(result.category)
               ? t(`furnitureCategory.${result.category}`)
-              : t(`kinds.${result.kind}`)}
+              : result.kind === "clothing" && isClothingCategory(result.category)
+                ? t(`clothingCategory.${result.category}`)
+                : t(`kinds.${result.kind}`)}
         </Tag>
       </Link>
     );

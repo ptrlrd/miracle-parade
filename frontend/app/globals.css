@@ -56,6 +56,9 @@
   --furniture-bright: #a67be0;
   --furniture-deep: #7d4fc4;
   --furniture-text: #5f38a3;
+  --clothing-bright: #45bfb2;
+  --clothing-deep: #157a70;
+  --clothing-text: #116359;
   --recipes-bright: #f2815b;
   --recipes-deep: #c2502a;
   --recipes-text: #9c3d1c;
@@ -285,6 +288,11 @@
     --section: var(--furniture-deep);
     --section-bright: var(--furniture-bright);
     --section-text: var(--furniture-text);
+  }
+  .section-clothing {
+    --section: var(--clothing-deep);
+    --section-bright: var(--clothing-bright);
+    --section-text: var(--clothing-text);
   }
   .section-recipes {
     --section: var(--recipes-deep);

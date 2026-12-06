@@ -52,6 +52,7 @@ describe("fixtures", () => {
       crop: 8,
       forage: 8,
       furniture: 12,
+      clothing: 2,
       recipe: 10,
       planetoid: 6,
     });

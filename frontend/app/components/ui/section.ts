@@ -4,6 +4,7 @@ export const SECTION_CLASS: Record<RouteSegment, string> = {
   neighbors: "section-neighbors",
   gallery: "section-gallery",
   furniture: "section-furniture",
+  clothing: "section-clothing",
   recipes: "section-recipes",
   starsea: "section-starsea",
 };

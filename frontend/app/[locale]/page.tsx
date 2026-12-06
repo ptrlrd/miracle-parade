@@ -49,13 +49,14 @@ function ArrowLink({ href, children }: { href: string; children: ReactNode }) {
 
 export default async function HomePage() {
   const [locale, t] = await Promise.all([getLocale(), getTranslations()]);
-  const [neighbors, critters, forage, gallery, furniture, recipes, planetoids, updates] =
+  const [neighbors, critters, forage, gallery, furniture, clothing, recipes, planetoids, updates] =
     await Promise.all([
       listEntities("neighbor"),
       listEntities("critter"),
       listEntities("forage"),
       listGallery(),
       listEntities("furniture"),
+      listEntities("clothing"),
       listEntities("recipe"),
       listEntities("planetoid"),
       listUpdates({ limit: RECENT_UPDATES }),
@@ -118,6 +119,7 @@ export default async function HomePage() {
     neighbors,
     gallery,
     furniture,
+    clothing,
     recipes,
     starsea: planetoids,
   };

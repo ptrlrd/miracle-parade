@@ -174,6 +174,7 @@ const BY_KIND: Record<EntityKind, GlyphName> = {
   crop: "root",
   forage: "mushroom",
   furniture: "vase",
+  clothing: "rug",
   recipe: "sheet",
   planetoid: "planet",
 };

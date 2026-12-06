@@ -79,6 +79,7 @@
     "home": "ホーム",
     "neighbors": "ご近所さん",
     "furniture": "家具",
+    "clothing": "服",
     "recipes": "レシピ",
     "data": "データ",
     "guides": "ガイド",
@@ -158,6 +159,7 @@
     "crop": "作物",
     "forage": "採集物",
     "furniture": "家具",
+    "clothing": "服",
     "recipe": "レシピ",
     "planetoid": "小惑星",
     "guide": "ガイド"
@@ -168,6 +170,7 @@
     "crop": "作物",
     "forage": "採集物",
     "furniture": "家具",
+    "clothing": "服",
     "recipe": "レシピ",
     "planetoid": "小惑星",
     "guide": "ガイド"
@@ -229,6 +232,7 @@
       "neighbors": "贈り物、誕生日",
       "gallery": "魚、虫、作物",
       "furniture": "シリーズ、サイズ",
+      "clothing": "トップス、ぼうし、くつ",
       "recipes": "素材",
       "starsea": "環境、生き物",
       "calendar": "誕生日、季節",
@@ -301,6 +305,11 @@
         "noun": "家具",
         "intro": "すべての家具をシリーズとカテゴリ別に。サイズと作り方がわかります。",
         "searchPlaceholder": "家具を検索"
+      },
+      "clothing": {
+        "noun": "着",
+        "intro": "すべての服を種類別に。売値もわかります。",
+        "searchPlaceholder": "服を検索"
       },
       "recipes": {
         "noun": "レシピ",
@@ -392,6 +401,19 @@
     "plants": "植物",
     "other": "その他"
   },
+  "clothingCategory": {
+    "top": "トップス",
+    "bottom": "ボトムス",
+    "dress": "ワンピース",
+    "shoes": "くつ",
+    "socks": "くつした",
+    "hat": "ぼうし",
+    "accessory": "アクセサリー",
+    "bag": "バッグ",
+    "hair": "ヘアスタイル",
+    "face": "フェイス",
+    "other": "その他"
+  },
   "detail": {
     "details": "詳細",
     "notes": "メモ",
@@ -428,6 +450,7 @@
       "crop": "育て方",
       "forage": "見つかる場所",
       "furniture": "入手方法",
+      "clothing": "入手方法",
       "recipe": "素材",
       "planetoid": "行き方"
     },
@@ -471,6 +494,7 @@
       "forage": "<b>{name}</b>は<i>Petit Planet</i>に登場する採集物です。",
       "neighborPlain": "<b>{name}</b>は<i>Petit Planet</i>に登場するご近所さんです。",
       "furniture": "<b>{name}</b>は<i>Petit Planet</i>に登場する家具で、カテゴリは「{category}」です。",
+      "clothing": "<b>{name}</b>は<i>Petit Planet</i>に登場する服（{category}）です。",
       "recipe": "<b>{name}</b>は<i>Petit Planet</i>に登場するクラフトレシピです。",
       "planetoid": "<b>{name}</b>は<i>Petit Planet</i>のスターシーにある、環境が「{biome}」の小惑星です。",
       "planetoidPlain": "<b>{name}</b>は<i>Petit Planet</i>のスターシーにある場所です。",

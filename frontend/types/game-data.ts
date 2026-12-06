@@ -16,6 +16,7 @@ export const ENTITY_KINDS = [
   "crop",
   "forage",
   "furniture",
+  "clothing",
   "recipe",
   "planetoid",
 ] as const;
@@ -150,6 +151,26 @@ export interface Furniture extends EntityBase<"furniture"> {
   recipe?: EntityRef<"recipe">;
 }
 
+export const CLOTHING_CATEGORIES = [
+  "top",
+  "bottom",
+  "dress",
+  "shoes",
+  "socks",
+  "hat",
+  "accessory",
+  "bag",
+  "hair",
+  "face",
+  "other",
+] as const;
+export type ClothingCategory = (typeof CLOTHING_CATEGORIES)[number];
+
+export interface Clothing extends EntityBase<"clothing"> {
+  category: ClothingCategory;
+  sellPrice: Field<number>;
+}
+
 export interface RecipeMaterial {
   item: EntityRef;
   qty: number;
@@ -175,6 +196,7 @@ export interface EntityByKind {
   crop: Crop;
   forage: Forage;
   furniture: Furniture;
+  clothing: Clothing;
   recipe: Recipe;
   planetoid: Planetoid;
 }

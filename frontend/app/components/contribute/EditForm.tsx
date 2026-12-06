@@ -84,6 +84,7 @@ const FACTS: Record<PageKind, Fact[]> = {
     { field: "buyPrice", control: PRICE },
     { field: "sellPrice", control: PRICE },
   ],
+  clothing: [{ field: "sellPrice", control: PRICE }],
   recipe: [UNLOCK],
   planetoid: [UNLOCK],
 };
@@ -743,6 +744,7 @@ const GAME_KINDS = [
   "crop",
   "forage",
   "furniture",
+  "clothing",
   "recipe",
   "planetoid",
 ] as const satisfies readonly EntityKind[];

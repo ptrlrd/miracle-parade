@@ -71,6 +71,7 @@ def test_hidden_entities_are_absent_from_each_route(anon, seeded):
         "neighbors": ["mochi"],
         "gallery": ["starlit-koi", "ember-firefly", "moon-melon"],
         "furniture": ["moon-lamp"],
+        "clothing": [],
         "recipes": ["moon-lamp-recipe"],
         "starsea": ["pearl-shoal"],
         "guides": [],
@@ -296,3 +297,29 @@ def test_data_tables_are_listed_and_served(db, anon):
     assert [(row["key"], row["rows"]) for row in listed] == [("achievements", 2)]
     assert listed[0]["title"] == {"eng": "Achievements"}
     assert anon.get("/api/datasets/achievements").json() == table
+
+
+def test_clothing_imports_lists_and_has_a_page(db, anon):
+    row = {
+        "key": "clothing.60372",
+        "gameId": "clothing:60372",
+        "kind": "clothing",
+        "visibility": "public",
+        "name": {"eng": "Leaf Tee", "jpn": "リーフT"},
+        "game": {"itemId": 60372, "category": "top", "sellPrice": 120},
+    }
+    held = {**row, "key": "clothing.1", "gameId": "clothing:1", "visibility": "held"}
+    held["name"] = {"eng": "Hidden Hat"}
+    import_data(db, {"format": 1, "entities": [row, held]})
+    db.commit()
+    listed = anon.get("/api/clothing").json()
+    assert [(e["id"], e["category"], e["sellPrice"]["value"]) for e in listed] == [
+        ("clothing.60372", "top", 120)
+    ]
+    assert anon.get("/api/clothing/leaf-tee").json()["name"]["jpn"] == "リーフT"
+    assert anon.get("/api/clothing/hidden-hat").status_code == 404
+    assert anon.get("/api/slugs").json()["slugs"]["clothing"] == ["leaf-tee"]
+    found = anon.get("/api/search?q=leaf&lang=eng").json()
+    assert found["total"] == 1
+    assert found["groups"][0]["results"][0]["href"] == "/clothing/leaf-tee"
+    assert anon.get("/api/clothing?category=top").json()[0]["id"] == "clothing.60372"

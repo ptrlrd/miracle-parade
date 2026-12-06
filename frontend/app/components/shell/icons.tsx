@@ -78,6 +78,9 @@ const PATHS: Record<IconName, ReactNode> = {
       <circle cx="16" cy="17" r="2" />
     </>
   ),
+  clothing: (
+    <path d="M8.5 4 4 6.5l1.8 4L8 9.6V20h8V9.6l2.2.9 1.8-4L15.5 4a3.5 3.5 0 0 1-7 0z" />
+  ),
   data: (
     <>
       <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />

@@ -4,6 +4,7 @@ export const ROUTE_SEGMENTS = [
   "neighbors",
   "gallery",
   "furniture",
+  "clothing",
   "recipes",
   "starsea",
 ] as const;
@@ -17,6 +18,7 @@ export const KIND_SEGMENT: Record<EntityKind, RouteSegment> = {
   crop: "gallery",
   forage: "gallery",
   furniture: "furniture",
+  clothing: "clothing",
   recipe: "recipes",
   planetoid: "starsea",
 };
@@ -25,6 +27,7 @@ export const SEGMENT_KINDS: Record<RouteSegment, EntityKind[]> = {
   neighbors: ["neighbor"],
   gallery: ["critter", "crop", "forage"],
   furniture: ["furniture"],
+  clothing: ["clothing"],
   recipes: ["recipe"],
   starsea: ["planetoid"],
 };
@@ -35,6 +38,7 @@ export const KIND_LABEL: Record<EntityKind, string> = {
   crop: "Crop",
   forage: "Forage",
   furniture: "Furniture",
+  clothing: "Clothing",
   recipe: "Recipe",
   planetoid: "Planetoid",
 };
@@ -45,6 +49,7 @@ export const KIND_LABEL_PLURAL: Record<EntityKind, string> = {
   crop: "Crops",
   forage: "Forage",
   furniture: "Furniture",
+  clothing: "Clothing",
   recipe: "Recipes",
   planetoid: "Planetoids",
 };
@@ -62,6 +67,7 @@ export const SECTION_LETTER: Record<RouteSegment, string> = {
   neighbors: "N",
   gallery: "G",
   furniture: "F",
+  clothing: "C",
   recipes: "R",
   starsea: "S",
 };
@@ -78,6 +84,7 @@ export const NAV_SECTIONS = [
   { key: "neighbors", href: "/neighbors" },
   { key: "gallery", href: "/gallery" },
   { key: "furniture", href: "/furniture" },
+  { key: "clothing", href: "/clothing" },
   { key: "recipes", href: "/recipes" },
   { key: "starsea", href: "/starsea" },
   { key: "calendar", href: "/calendar" },

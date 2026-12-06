@@ -19,6 +19,7 @@ import { artSource } from "@/lib/placeholder-art";
 import {
   BIOMES,
   CRITTER_CATEGORIES,
+  CLOTHING_CATEGORIES,
   FURNITURE_CATEGORIES,
   GALAXIES,
   RARITIES,
@@ -30,6 +31,8 @@ import {
   type EntityRef,
   type Field,
   type Furniture,
+  type Clothing,
+  type ClothingCategory,
   type FurnitureCategory,
   type GalleryEntity,
   type HourRange,
@@ -58,6 +61,7 @@ export type BrowseMessageKey =
   | "common.anySeason"
   | "common.anyWeather"
   | `furnitureCategory.${FurnitureCategory}`
+  | `clothingCategory.${ClothingCategory}`
   | `browse.labels.${BrowseLabelKey}`
   | `browse.directories.${RouteSegment}.${"noun" | "intro" | "searchPlaceholder"}`
   | "browse.growthDays"
@@ -474,6 +478,41 @@ const furniture: DirectoryDef<Furniture> = {
   keywords: (f, ctx) => [ctx.t(`furnitureCategory.${f.category}`), f.setTheme.value ?? ""],
 };
 
+const clothing: DirectoryDef<Clothing> = {
+  segment: "clothing",
+  facets: [
+    {
+      key: "category",
+      label: "category",
+      options: (ctx) =>
+        CLOTHING_CATEGORIES.map((c) => ({ value: c, label: ctx.t(`clothingCategory.${c}`) })),
+      values: (c) => [c.category],
+    },
+  ],
+  fields: [
+    {
+      key: "category",
+      label: "category",
+      value: (c, ctx) => tags(ctx.t(`clothingCategory.${c.category}`)),
+    },
+    { key: "price", label: "sellPrice", value: (c, ctx) => priceField(c.sellPrice, ctx) },
+  ],
+  sortValues: {
+    price: (c) => c.sellPrice.value,
+  },
+  sorts: [
+    { key: "price-desc", label: "sortPriceHigh", field: "price", dir: "desc" },
+    { key: "price-asc", label: "sortPriceLow", field: "price", dir: "asc" },
+  ],
+  plate: [{ left: ["category"], right: "price" }],
+  preview: { tags: ["category"], facts: ["price"] },
+  columns: [
+    { field: "category", stack: true },
+    { field: "price", sortField: "price", align: "right" },
+  ],
+  keywords: (c, ctx) => [ctx.t(`clothingCategory.${c.category}`)],
+};
+
 function recipeMaterials(recipe: Recipe, ctx: BrowseContext): BrowseValue {
   const list = recipe.materials
     .map((m) => toLink(m.item, ctx, m.qty))
@@ -635,6 +674,7 @@ export interface DirectoryEntities {
   neighbors: Neighbor;
   gallery: GalleryEntity;
   furniture: Furniture;
+  clothing: Clothing;
   recipes: Recipe;
   starsea: Planetoid;
 }
@@ -643,6 +683,7 @@ export const DIRECTORIES: { [S in RouteSegment]: DirectoryDef<DirectoryEntities[
   neighbors,
   gallery,
   furniture,
+  clothing,
   recipes,
   starsea,
 };

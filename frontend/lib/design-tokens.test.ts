@@ -117,10 +117,24 @@ describe("token contrast (WCAG AA)", () => {
     [["--action-ink"], ["--action", "--action-press"]],
     [
       ["--snow"],
-      ["--neighbors-deep", "--gallery-deep", "--furniture-deep", "--recipes-deep", "--starsea-deep"],
+      [
+        "--neighbors-deep",
+        "--gallery-deep",
+        "--furniture-deep",
+        "--clothing-deep",
+        "--recipes-deep",
+        "--starsea-deep",
+      ],
     ],
     [
-      ["--neighbors-text", "--gallery-text", "--furniture-text", "--recipes-text", "--starsea-text"],
+      [
+        "--neighbors-text",
+        "--gallery-text",
+        "--furniture-text",
+        "--clothing-text",
+        "--recipes-text",
+        "--starsea-text",
+      ],
       ["--paper", "--panel"],
     ],
     [["--tag-positive-ink"], ["--tag-positive"]],

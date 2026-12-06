@@ -29,6 +29,7 @@ export const NAV_TILE: Record<NavItemKey, string> = {
   neighbors: "bg-tile-pink",
   gallery: "bg-tile-blue",
   furniture: "bg-tile-plum",
+  clothing: "bg-tile-blue",
   recipes: "bg-tile-coral",
   starsea: "bg-tile-green",
   calendar: "bg-tile-pink",

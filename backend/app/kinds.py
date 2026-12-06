@@ -10,6 +10,7 @@ ENTITY_KINDS = (
     "crop",
     "forage",
     "furniture",
+    "clothing",
     "recipe",
     "planetoid",
     "guide",
@@ -22,11 +23,12 @@ KIND_SECTION = {
     "crop": "gallery",
     "forage": "gallery",
     "furniture": "furniture",
+    "clothing": "clothing",
     "recipe": "recipes",
     "planetoid": "starsea",
     "guide": "guides",
 }
-SECTIONS = ("neighbors", "gallery", "furniture", "recipes", "starsea", "guides")
+SECTIONS = ("neighbors", "gallery", "furniture", "clothing", "recipes", "starsea", "guides")
 
 SEASONS = ("spring", "summer", "autumn", "winter")
 WEATHERS = ("clear", "rain", "snow", "mist", "starfall")
@@ -43,6 +45,19 @@ FURNITURE_CATEGORIES = (
     "outdoor",
     "facilities",
     "plants",
+    "other",
+)
+CLOTHING_CATEGORIES = (
+    "top",
+    "bottom",
+    "dress",
+    "shoes",
+    "socks",
+    "hat",
+    "accessory",
+    "bag",
+    "hair",
+    "face",
     "other",
 )
 
@@ -247,6 +262,10 @@ KIND_FIELDS: dict[str, dict[str, FieldSpec]] = {
         "sellPrice": fact(integer()),
         "recipe": plain(ref("recipe")),
     },
+    "clothing": {
+        "category": plain(one_of(*CLOTHING_CATEGORIES), default="other"),
+        "sellPrice": fact(integer()),
+    },
     "recipe": {
         "output": plain(ref()),
         "outputQty": plain(integer(1, 9999), default=1),
@@ -272,6 +291,7 @@ for _fields in KIND_FIELDS.values():
 HAND_MADE_FACTS: dict[str, tuple[str, ...]] = {
     "critter": ("category",),
     "furniture": ("category",),
+    "clothing": ("category",),
 }
 HAND_MADE_REQUIRED: dict[str, tuple[str, ...]] = {"critter": ("category",)}
 COMMUNITY_MARK = "community-"

@@ -81,6 +81,7 @@
     "neighbors": "Neighbors",
     "gallery": "Omni Gallery",
     "furniture": "Furniture",
+    "clothing": "Clothing",
     "recipes": "Recipes",
     "starsea": "Starsea",
     "data": "Data",
@@ -96,6 +97,7 @@
     "crop": "Crop",
     "forage": "Forage",
     "furniture": "Furniture",
+    "clothing": "Clothing",
     "recipe": "Recipe",
     "planetoid": "Planetoid",
     "guide": "Guide"
@@ -106,6 +108,7 @@
     "crop": "Crops",
     "forage": "Forage",
     "furniture": "Furniture",
+    "clothing": "Clothing",
     "recipe": "Recipes",
     "planetoid": "Planetoids",
     "guide": "Guides"
@@ -190,6 +193,19 @@
     "outdoor": "Outdoor",
     "facilities": "Facilities",
     "plants": "Plants",
+    "other": "Other"
+  },
+  "clothingCategory": {
+    "top": "Tops",
+    "bottom": "Bottoms",
+    "dress": "Dresses",
+    "shoes": "Shoes",
+    "socks": "Socks",
+    "hat": "Hats",
+    "accessory": "Accessories",
+    "bag": "Bags",
+    "hair": "Hairstyles",
+    "face": "Face",
     "other": "Other"
   },
   "shell": {
@@ -320,6 +336,7 @@
       "neighbors": "gifts, birthdays",
       "gallery": "fish, bugs, crops",
       "furniture": "sets, sizes",
+      "clothing": "tops, hats, shoes",
       "recipes": "materials",
       "starsea": "biomes, spawns",
       "calendar": "Birthdays, seasons",
@@ -399,6 +416,11 @@
         "noun": "pieces",
         "intro": "Every piece of furniture by set and category, with its footprint and how to craft it.",
         "searchPlaceholder": "Search furniture"
+      },
+      "clothing": {
+        "noun": "items",
+        "intro": "Every piece of clothing by type, with what it sells for.",
+        "searchPlaceholder": "Search clothing"
       },
       "recipes": {
         "noun": "recipes",
@@ -484,6 +506,7 @@
       "crop": "How to grow",
       "forage": "Where to find",
       "furniture": "How to get",
+      "clothing": "How to get",
       "recipe": "Materials",
       "planetoid": "How to reach"
     },
@@ -535,6 +558,7 @@
       "forage": "<b>{name}</b> is a forageable item in <i>Petit Planet</i>.",
       "neighborPlain": "<b>{name}</b> is a neighbor in <i>Petit Planet</i>.",
       "furniture": "The <b>{name}</b> is a piece of furniture in <i>Petit Planet</i>, in the {category} category.",
+      "clothing": "The <b>{name}</b> is a piece of clothing in <i>Petit Planet</i>, in the {category} category.",
       "recipe": "<b>{name}</b> is a crafting recipe in <i>Petit Planet</i>.",
       "planetoid": "<b>{name}</b> is a {biome} planetoid in the Starsea of <i>Petit Planet</i>.",
       "planetoidPlain": "<b>{name}</b> is a place in the Starsea of <i>Petit Planet</i>.",

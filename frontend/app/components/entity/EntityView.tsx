@@ -620,6 +620,27 @@ export async function EntityView({ entity }: { entity: Entity }) {
       break;
     }
 
+    case "clothing": {
+      hasUnknown = isUnknown(entity.sellPrice);
+      const category = s.clothingCategory[entity.category];
+      chips.push(<Tag key="category">{category}</Tag>);
+      lead.push(t.rich("detail.lead.clothing", { ...rich, name, category: category.toLowerCase() }));
+      if (entity.sellPrice.value !== null) {
+        lead.push(t("detail.lead.sells", { price: format.number(entity.sellPrice.value) }));
+      }
+      groups = [
+        {
+          title: s.details,
+          rows: [
+            { label: s.category, value: category },
+            { label: s.sellPrice, value: <Price field={entity.sellPrice} /> },
+            ...added,
+          ],
+        },
+      ];
+      break;
+    }
+
     case "furniture": {
       const recipes = linked("craftedFrom").filter((e): e is Recipe => e.kind === "recipe");
       if (entity.recipe) {
