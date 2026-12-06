@@ -1141,6 +1141,10 @@
       "planet": {
         "title": "My planet",
         "body": "Your neighbors and what you have found."
+      },
+      "voyage": {
+        "title": "Starsea Voyage",
+        "body": "Every islet, its tier chances, what lives there and who to bring."
       }
     }
   },
@@ -1266,5 +1270,23 @@
     "lead": "What has been added and changed on Miracle Parade, the Petit Planet wiki, newest first: new pages, tools, data tables and fixes.",
     "siteTitle": "On the site",
     "entriesTitle": "Entry changes"
+  },
+  "voyage": {
+    "title": "Starsea Voyage",
+    "pageTitle": "Starsea Voyage: every islet, what lives there and who to bring",
+    "lead": "All 36 islets across the three Starsea zones: what kind of place each one is, when it appears, its tier chances, the creatures and specialties it features, and which neighbors are best to bring along.",
+    "note": "Featured creatures and specialties are the ones the game previews on each islet; other everyday creatures can show up too. Tier chances are the odds of each version of an islet appearing, read from the game's data. Companion picks match each neighbor's gathering skill to the islet's kind.",
+    "empty": "The islet list has not been imported yet.",
+    "zones": "Starsea zones",
+    "filter": "Find an islet, creature or item",
+    "allKinds": "All kinds",
+    "noMatch": "No islet in this zone matches.",
+    "tiers": "Tier chances",
+    "tier": "Tier {n}",
+    "creatures": "Featured creatures",
+    "specialties": "Local specialties",
+    "companions": "Best companions for {skill}",
+    "encounters": "Encounter islets",
+    "encountersLead": "Small islets where you can run into a neighbor while voyaging."
   }
 }

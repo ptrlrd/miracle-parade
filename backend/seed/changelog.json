@@ -6,6 +6,13 @@
       {
         "date": "2026-12-06",
         "title": {
+          "eng": "Starsea Voyage: every islet with its tier chances, featured creatures, local specialties and the best neighbors to bring"
+        },
+        "href": "/tools/starsea-voyage"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
           "eng": "Your account page now has tabs, and each collection bar opens to show everything you have found in that section"
         },
         "href": "/account"

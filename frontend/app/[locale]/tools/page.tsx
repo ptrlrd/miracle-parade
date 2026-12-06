@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import {
   ArrowRight,
   CalendarDays,
+  Compass,
   Flower2,
   Gift,
   Globe,
@@ -23,6 +24,7 @@ const OTHERS = [
   { href: "/tools/flower-breeding", key: "flowers", icon: Flower2 },
   { href: "/tools/gifts", key: "gifts", icon: Gift },
   { href: "/tools/events", key: "events", icon: Hourglass },
+  { href: "/tools/starsea-voyage", key: "voyage", icon: Compass },
   { href: "/calendar", key: "calendar", icon: CalendarDays },
   { href: "/data", key: "data", icon: Table2 },
   { href: "/guides/redeem-codes", key: "codes", icon: Ticket },
