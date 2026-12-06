@@ -246,7 +246,7 @@ function FactTable({ rows }: { rows: { label: string; value: ReactNode }[] }) {
   );
 }
 
-const REPEATED_ON_ENTRY = new Set(["creature-trivia", "galaxy-comparison"]);
+const REPEATED_ON_ENTRY = new Set(["creature-trivia", "galaxy-comparison", "quests"]);
 
 const ENTRY_TITLES = [
   "neighbor-routines",
@@ -681,7 +681,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
       );
       shown = shown.filter((relation) => relation !== "craftedFrom");
       hasUnknown =
-        isUnknown(entity.setTheme, entity.size, entity.sellPrice) ||
+        isUnknown(entity.size, entity.sellPrice) ||
         recipes.some((recipe) => isUnknown(recipe.unlock));
       const category = s.furnitureCategory[entity.category];
       chips.push(<Tag key="category">{category}</Tag>);
@@ -695,7 +695,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
           title: s.details,
           rows: [
             { label: s.category, value: category },
-            { label: s.set, value: <Value field={entity.setTheme} /> },
+            ...(entity.setTheme.value ? [{ label: s.set, value: <Value field={entity.setTheme} /> }] : []),
             {
               label: s.size,
               value: <Value field={entity.size}>{(value) => `${value.w} × ${value.h} ${s.tiles}`}</Value>,
