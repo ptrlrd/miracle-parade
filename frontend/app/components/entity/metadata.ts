@@ -13,15 +13,13 @@ export async function entityMetadata(entity: Entity | null): Promise<Metadata> {
   const kind =
     entity.kind === "critter" ? t(`critterCategory.${entity.category}`) : t(`kinds.${entity.kind}`);
   const price = "sellPrice" in entity ? entity.sellPrice.value : null;
-  const description =
-    localize(entity.description, locale) ||
-    [
-      t("seo.entity", { name, kind, game: GAME_NAME }),
-      price ? t("seo.sells", { price }) : "",
-      t("seo.more"),
-    ]
-      .filter(Boolean)
-      .join(" ");
+  const written = localize(entity.description, locale);
+  const description = [
+    t("seo.entity", { name, kind, game: GAME_NAME }),
+    ...(written ? [written] : [price ? t("seo.sells", { price }) : "", t("seo.more")]),
+  ]
+    .filter(Boolean)
+    .join(" ");
   const href = entityHref(entity);
   const share = entityShare(entity.icon, name);
   return {

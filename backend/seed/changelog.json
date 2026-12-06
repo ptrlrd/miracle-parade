@@ -6,6 +6,13 @@
       {
         "date": "2026-12-06",
         "title": {
+          "eng": "Every neighbor page now opens with a short profile of who they are and what they do"
+        },
+        "href": "/neighbors"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
           "eng": "News now lists the official X account's latest posts"
         },
         "href": "/news"
