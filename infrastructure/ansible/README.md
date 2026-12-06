@@ -61,7 +61,17 @@ CI must have pushed both images to Docker Hub before `deploy.yml` (merge to `mai
 | `install-autodeploy.yml` | After editing `files/autodeploy.sh`. |
 | `import-data.yml` | After a game update: load the new data file. |
 
-On the box itself: `sudo miracleparade-autodeploy --force` deploys, `--rollback` rolls back. The log is `/var/log/miracleparade-autodeploy.log`.
+On the box itself, as on the Spire Codex box:
+
+| Command | What it does |
+|---|---|
+| `deploy` | Alias for `~/miracleparade-startup.sh`, which runs `./tools/startup.sh release` in the repo: pull images, recreate backend and frontend, wait for health, reload nginx, even when the commit did not change. |
+| `./tools/startup.sh` | Deploy only if `main` moved. |
+| `./tools/startup.sh rollback` | Put the previous images back without touching git. |
+| `./tools/startup.sh --bypass` | Release by hand: skip the deploy script, leave git alone, pull and recreate in place. |
+| `stats` | Alias for `docker stats --no-stream`. |
+
+The log is `/var/log/miracleparade-autodeploy.log`. `install-autodeploy.yml` installs the script, the shortcut and both aliases.
 
 ## GitHub settings the CI needs
 

@@ -23,7 +23,15 @@ COMPOSE_FILE="${MP_COMPOSE_FILE:-docker-compose.prod.yml}"
 NGINX="${MP_NGINX_CONTAINER:-web-server}"
 
 touch "$LOG"
-log() { echo "[$(date -u +%Y-%m-%dT%H:%M:%SZ)] $*" | tee -a "$LOG"; }
+log() {
+  local line
+  line="[$(date -u +%Y-%m-%dT%H:%M:%SZ)] $*"
+  if [ "${MP_AUTODEPLOY_QUIET:-0}" = "1" ]; then
+    echo "$line" >> "$LOG"
+  else
+    echo "$line" | tee -a "$LOG"
+  fi
+}
 
 cd "$REPO"
 

@@ -15,10 +15,31 @@
         owner: root
         group: root
 
+    - name: Install the deploy shortcut in the login user's home
+      copy:
+        dest: "~/miracleparade-startup.sh"
+        mode: "0755"
+        content: |
+          cd {{ mp_dir }}
+          ./tools/startup.sh release
+          cd ~
+
+    - name: Add shell aliases
+      lineinfile:
+        path: "~/.bashrc"
+        line: "{{ item }}"
+        create: true
+        mode: "0644"
+      loop:
+        - "alias stats='docker stats --no-stream'"
+        - "alias deploy='~/miracleparade-startup.sh'"
+
     - name: Summary
       debug:
         msg: |
           Deploy script installed. Deploys are manual.
-          Release:  sudo miracleparade-autodeploy --force   (or playbooks/deploy.yml)
-          Rollback: sudo miracleparade-autodeploy --rollback (or playbooks/rollback.yml)
-          Log:      /var/log/miracleparade-autodeploy.log
+          On the box:  deploy                          (same as ./tools/startup.sh release)
+                       ./tools/startup.sh rollback
+                       ./tools/startup.sh --bypass
+          From here:   playbooks/deploy.yml, playbooks/rollback.yml
+          Log:         /var/log/miracleparade-autodeploy.log
