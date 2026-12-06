@@ -95,6 +95,21 @@ http {
             proxy_pass $mp_backend;
         }
 
+        location = /favicon.ico {
+            alias /var/www/game/icons/site-icon.png;
+            default_type image/png;
+            expires 7d;
+            access_log off;
+        }
+
+        location /game/icons/ {
+            alias /var/www/game/icons/;
+            expires 7d;
+            access_log off;
+            add_header X-Content-Type-Options nosniff always;
+            add_header Access-Control-Allow-Origin * always;
+        }
+
         location = /metrics {
             allow {{ metrics_monitor_ip }};
             deny all;

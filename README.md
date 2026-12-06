@@ -15,7 +15,7 @@ Miracle Parade is an unofficial fan project. It is not affiliated with, endorsed
 - **A public, read-only API** for tools, bots and trackers. No key, no sign-in.
 - **A news mirror**: one entry per official announcement, with a link to the official post and, for many, a short summary of ours.
 
-The site serves names and facts. It does not host the game's art or its written descriptions.
+The site serves names, facts and the game's small icons for entries the released game shows players. It does not host the game's written descriptions, and no game art is kept in this repository or in the images built from it: icons are files on the server, served by nginx at `/game/icons/`.
 
 ## Project Structure
 

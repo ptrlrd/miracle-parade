@@ -4,6 +4,7 @@ mp_repo_url: https://github.com/ptrlrd/miracle-parade.git
 compose_file: "{{ prod_compose_file }}"
 
 nginx_container: web-server
+remote_icons_dir: /data/miracleparade/icons
 nginx_network: nginx_web-network
 remote_nginx_dir: /data/nginx/nginx
 remote_nginx_conf: /data/nginx/nginx/nginx.conf

@@ -8,7 +8,7 @@ import AppShell from "@/app/components/shell/AppShell";
 import { HTML_LANG, isLocale, LOCALES } from "@/i18n/locales";
 import { messagesFor } from "@/i18n/messages";
 import { jsonLd } from "@/lib/seo";
-import { SITE_URL } from "@/lib/site";
+import { SITE_ICON, SITE_URL } from "@/lib/site";
 import { DEFAULT_THEME, THEME_COLOR, THEME_INIT_SCRIPT } from "@/lib/theme";
 
 const text = Nunito({
@@ -42,6 +42,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: `${t("homeTitle")} | ${t("name")}`, template: `%s | ${t("name")}` },
     description: t("description"),
     openGraph: { type: "website", siteName: t("name") },
+    icons: { icon: SITE_ICON, apple: SITE_ICON },
   };
 }
 

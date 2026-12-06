@@ -1,5 +1,6 @@
 export const SITE_URL = "https://miracleparade.com";
 export const PUBLIC_API_URL = "https://api.miracleparade.com";
+export const SITE_ICON = "/game/icons/site-icon.png";
 
 export const BUILDING = process.env.NEXT_PHASE === "phase-production-build";
 
