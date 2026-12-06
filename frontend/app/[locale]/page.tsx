@@ -1,6 +1,14 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Cake, Clock, Compass, Gift, HeartHandshake, History, Sparkles } from "lucide-react";
+import {
+  Cake,
+  Clock,
+  Compass,
+  Gift,
+  HeartHandshake,
+  History,
+  Sparkles,
+} from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import DailyReset from "@/app/components/home/DailyReset";
 import { FoundNote } from "@/app/components/home/FoundNote";
@@ -22,7 +30,11 @@ import {
   listUpdates,
   resolveRefs,
 } from "@/lib/api";
-import { entityHref, ROUTE_SEGMENTS, type RouteSegment } from "@/lib/entity-links";
+import {
+  entityHref,
+  ROUTE_SEGMENTS,
+  type RouteSegment,
+} from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
 import { artSource } from "@/lib/placeholder-art";
 import { BANNER_GUIDE_SLUG, parseBanners } from "@/lib/banners";
@@ -32,7 +44,10 @@ import type { Locale } from "@/i18n/locales";
 import type { Entity, EntityRef } from "@/types/game-data";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const [locale, t] = await Promise.all([getLocale() as Promise<Locale>, getTranslations("site")]);
+  const [locale, t] = await Promise.all([
+    getLocale() as Promise<Locale>,
+    getTranslations("site"),
+  ]);
   return {
     alternates: alternatesFor("/", locale),
     openGraph: shareMeta(locale, {
@@ -44,8 +59,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const RECENT_UPDATES = 4;
-const RECENT_CHANGES = 6;
+const RECENT_CHANGES = 5;
 const NEIGHBOR_ROW = 8;
+const NEIGHBOR_STRIP = 18;
 
 function hasUnknown(entity: Entity): boolean {
   return Object.values(entity).some(
@@ -69,18 +85,27 @@ function ArrowLink({ href, children }: { href: string; children: ReactNode }) {
 
 export default async function HomePage() {
   const [locale, t] = await Promise.all([getLocale(), getTranslations()]);
-  const [neighbors, critters, forage, gallery, furniture, clothing, recipes, planetoids, updates] =
-    await Promise.all([
-      listEntities("neighbor"),
-      listEntities("critter"),
-      listEntities("forage"),
-      listGallery(),
-      listEntities("furniture"),
-      listEntities("clothing"),
-      listEntities("recipe"),
-      listEntities("planetoid"),
-      listUpdates({ limit: RECENT_UPDATES }),
-    ]);
+  const [
+    neighbors,
+    critters,
+    forage,
+    gallery,
+    furniture,
+    clothing,
+    recipes,
+    planetoids,
+    updates,
+  ] = await Promise.all([
+    listEntities("neighbor"),
+    listEntities("critter"),
+    listEntities("forage"),
+    listGallery(),
+    listEntities("furniture"),
+    listEntities("clothing"),
+    listEntities("recipe"),
+    listEntities("planetoid"),
+    listUpdates({ limit: RECENT_UPDATES }),
+  ]);
   const [codeGuide, bannerGuide, siteChanges] = await Promise.all([
     getGuide(REDEEM_GUIDE_SLUG),
     getGuide(BANNER_GUIDE_SLUG),
@@ -90,7 +115,9 @@ export default async function HomePage() {
   const codes = redeemCodes(codeGuide?.notes?.eng ?? "");
 
   const placeNames = async (refs: EntityRef<"planetoid">[]) =>
-    (await resolveRefs(refs)).map((planetoid) => localize(planetoid.name, locale));
+    (await resolveRefs(refs)).map((planetoid) =>
+      localize(planetoid.name, locale),
+    );
 
   const entries: TodayEntry[] = [
     ...(await Promise.all(
@@ -118,7 +145,9 @@ export default async function HomePage() {
         slug: item.slug,
         name: localize(item.name, locale),
         catalogNo: item.catalogNo,
-        rules: [{ places: await placeNames(item.locations), seasons: item.seasons }],
+        rules: [
+          { places: await placeNames(item.locations), seasons: item.seasons },
+        ],
       })),
     )),
   ].sort((a, b) => a.catalogNo - b.catalogNo);
@@ -153,7 +182,9 @@ export default async function HomePage() {
   const everything = ROUTE_SEGMENTS.flatMap((segment) => bySegment[segment]);
   const unknownPages = everything.filter(hasUnknown).length;
   const figure = (chunks: ReactNode) => (
-    <b className="mr-1 font-display text-subhead font-extrabold text-ink tabular-nums">{chunks}</b>
+    <b className="mr-1 font-display text-subhead font-extrabold text-ink tabular-nums">
+      {chunks}
+    </b>
   );
   const stats = [
     t.rich("home.statArticles", { count: everything.length, n: figure }),
@@ -164,7 +195,8 @@ export default async function HomePage() {
 
   const tile =
     "tile tile-lift flex h-full flex-col items-start gap-2 p-3 text-ink sm:flex-row sm:items-center sm:gap-3 sm:p-3.5";
-  const tileName = "block font-display text-lead leading-[1.1] font-extrabold sm:text-subhead";
+  const tileName =
+    "block font-display text-lead leading-[1.1] font-extrabold sm:text-subhead";
   const tileNote = "mt-0.5 block text-fine text-muted";
 
   return (
@@ -176,7 +208,9 @@ export default async function HomePage() {
         <div className="min-w-0">
           <h1 id="home-title" className="text-hero text-shadow-hero">
             {t.rich("home.heroTitle", {
-              em: (chunks) => <em className="text-ground-accent not-italic">{chunks}</em>,
+              em: (chunks) => (
+                <em className="text-ground-accent not-italic">{chunks}</em>
+              ),
             })}
           </h1>
           <p className="mt-3 max-w-[34em] text-base text-muted sm:text-lead">
@@ -194,10 +228,16 @@ export default async function HomePage() {
 
       <div className="sheet p-3.5 sm:p-[1.625rem]">
         <section aria-labelledby="home-browse">
-          <LeafHeading id="home-browse" title={t("home.browseTitle")} icon={Compass} />
+          <LeafHeading
+            id="home-browse"
+            title={t("home.browseTitle")}
+            icon={Compass}
+          />
           <ul className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
             {ROUTE_SEGMENTS.map((segment) => {
-              const first = [...bySegment[segment]].sort((a, b) => a.catalogNo - b.catalogNo)[0];
+              const first = [...bySegment[segment]].sort(
+                (a, b) => a.catalogNo - b.catalogNo,
+              )[0];
               return (
                 <li key={segment}>
                   <Link href={`/${segment}`} className={tile}>
@@ -234,7 +274,9 @@ export default async function HomePage() {
                   <span className="min-w-0">
                     <span className={tileName}>{t(`nav.${item.key}`)}</span>
                     <span className={tileNote}>
-                      {t(`home.tileBlurb.${item.key as "data" | "guides" | "tools" | "changelog"}`)}
+                      {t(
+                        `home.tileBlurb.${item.key as "data" | "guides" | "tools" | "changelog"}`,
+                      )}
                     </span>
                   </span>
                 </Link>
@@ -243,120 +285,156 @@ export default async function HomePage() {
           </ul>
         </section>
 
-        <div className="mt-[1.375rem] grid gap-4 sm:gap-5 lg:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)]">
-          <div className="grid content-start gap-4 sm:gap-5">
-            <section aria-labelledby="home-neighbors" className="panel">
-              <LeafHeading
-                id="home-neighbors"
-                title={t("nav.neighbors")}
-                tone="neighbors"
-                action={
-                  <ArrowLink href="/neighbors">
-                    {t("home.neighborsAll", { count: neighbors.length })}
-                  </ArrowLink>
-                }
-              />
-              <ul className="grid grid-cols-4 gap-x-2.5 gap-y-3 sm:grid-cols-8">
-                {neighbors.slice(0, NEIGHBOR_ROW).map((neighbor) => (
-                  <li key={neighbor.id} className="min-w-0">
-                    <Link
-                      href={entityHref(neighbor)}
-                      className="group/folk block rounded-ctl text-center text-fine font-extrabold text-ink"
-                    >
-                      <IconTile entity={artSource(neighbor)} size="fill" className="mb-1" />
-                      <span className="block truncate group-hover/folk:underline">
-                        {localize(neighbor.name, locale)}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-
-            <section aria-labelledby="home-updates" className="panel">
-              <LeafHeading
-                id="home-updates"
-                title={t("home.updatesTitle")}
-                tone="starsea"
-                icon={History}
-                action={<ArrowLink href="/changelog">{t("home.allChanges")}</ArrowLink>}
-              />
-              {siteChanges.length > 0 ? (
-                <SiteChangeList changes={siteChanges.slice(0, RECENT_CHANGES)} />
-              ) : updates.length > 0 ? (
-                <ChangeList updates={updates} />
-              ) : (
-                <p className="text-muted">{t("home.updatesEmpty")}</p>
-              )}
-            </section>
-          </div>
-
-          <div className="grid content-start gap-4 sm:gap-5">
-            <section aria-labelledby="home-reset" className="panel">
-              <LeafHeading id="home-reset" title={t("home.resetTitle")} tone="starsea" icon={Clock} />
-              <DailyReset />
-            </section>
-
-            {banners.length > 0 && (
-              <section aria-labelledby="home-banners" className="panel">
-                <LeafHeading
-                  id="home-banners"
-                  title={t("home.bannersTitle")}
-                  tone="neighbors"
-                  icon={Sparkles}
-                  action={<ArrowLink href={`/guides/${BANNER_GUIDE_SLUG}`}>{t("home.bannersMore")}</ArrowLink>}
-                />
-                <OngoingBanners banners={banners} />
-              </section>
-            )}
-
-            {codes.length > 0 && (
-              <section aria-labelledby="home-codes" className="panel">
-                <LeafHeading
-                  id="home-codes"
-                  title={t("home.codesTitle")}
-                  tone="action"
-                  icon={Gift}
-                  count={codes.length}
-                />
-                <p className="text-fine text-muted">{t("home.codesLead")}</p>
-                <ul className="mt-2.5 flex flex-wrap gap-1.5">
-                  {codes.map((code) => (
-                    <li key={code}>
-                      <a
-                        href={redeemUrl(code, locale as Locale)}
-                        target="_blank"
-                        rel="noopener nofollow"
-                        className="inline-flex min-h-9 items-center rounded-full border-2 border-line bg-chip px-3 font-mono text-fine font-bold tracking-wide text-ink transition-colors duration-150 hover:border-line-strong"
-                      >
-                        {code}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-2.5 text-fine">
-                  <Link href={`/guides/${REDEEM_GUIDE_SLUG}`} className="link">
-                    {t("home.codesMore")}
+        <div className="mt-[1.375rem] grid gap-4 sm:gap-5">
+          <section aria-labelledby="home-neighbors" className="panel">
+            <LeafHeading
+              id="home-neighbors"
+              title={t("nav.neighbors")}
+              tone="neighbors"
+              action={
+                <ArrowLink href="/neighbors">
+                  {t("home.neighborsAll", { count: neighbors.length })}
+                </ArrowLink>
+              }
+            />
+            <ul className="grid grid-cols-4 gap-x-2.5 gap-y-3 sm:grid-cols-8 lg:grid-cols-[repeat(auto-fit,minmax(4.25rem,1fr))]">
+              {neighbors.slice(0, NEIGHBOR_STRIP).map((neighbor, at) => (
+                <li
+                  key={neighbor.id}
+                  className={
+                    at < NEIGHBOR_ROW ? "min-w-0" : "min-w-0 max-lg:hidden"
+                  }
+                >
+                  <Link
+                    href={entityHref(neighbor)}
+                    className="group/folk block rounded-ctl text-center text-fine font-extrabold text-ink"
+                  >
+                    <IconTile
+                      entity={artSource(neighbor)}
+                      size="fill"
+                      className="mb-1"
+                    />
+                    <span className="block truncate group-hover/folk:underline">
+                      {localize(neighbor.name, locale)}
+                    </span>
                   </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <div className="grid gap-4 sm:gap-5 lg:grid-cols-3">
+            <div className="grid content-start gap-4 sm:gap-5">
+              <section aria-labelledby="home-reset" className="panel">
+                <LeafHeading
+                  id="home-reset"
+                  title={t("home.resetTitle")}
+                  tone="starsea"
+                  icon={Clock}
+                />
+                <DailyReset />
+              </section>
+
+              <section aria-labelledby="home-birthday" className="panel">
+                <LeafHeading
+                  id="home-birthday"
+                  title={t("home.birthdayTitle")}
+                  tone="action"
+                  icon={Cake}
+                />
+                <NextBirthday neighbors={birthdayNeighbors} />
+              </section>
+            </div>
+
+            <div className="grid content-start gap-4 sm:gap-5">
+              {banners.length > 0 && (
+                <section aria-labelledby="home-banners" className="panel">
+                  <LeafHeading
+                    id="home-banners"
+                    title={t("home.bannersTitle")}
+                    tone="neighbors"
+                    icon={Sparkles}
+                    action={
+                      <ArrowLink href={`/guides/${BANNER_GUIDE_SLUG}`}>
+                        {t("home.bannersMore")}
+                      </ArrowLink>
+                    }
+                  />
+                  <OngoingBanners banners={banners} />
+                </section>
+              )}
+
+              <section aria-labelledby="home-help" className="panel">
+                <LeafHeading
+                  id="home-help"
+                  title={t("home.helpTitle")}
+                  icon={HeartHandshake}
+                />
+                <p className="text-small leading-normal">
+                  {t("home.helpBody")}{" "}
+                  {unknownPages > 0
+                    ? t("home.helpUnknown", { count: unknownPages })
+                    : t("home.helpComplete")}
                 </p>
               </section>
-            )}
+            </div>
 
-            <section aria-labelledby="home-birthday" className="panel">
-              <LeafHeading id="home-birthday" title={t("home.birthdayTitle")} tone="action" icon={Cake} />
-              <NextBirthday neighbors={birthdayNeighbors} />
-            </section>
-
-            <section aria-labelledby="home-help" className="panel">
-              <LeafHeading id="home-help" title={t("home.helpTitle")} icon={HeartHandshake} />
-              <p className="text-small leading-normal">
-                {t("home.helpBody")}{" "}
-                {unknownPages > 0
-                  ? t("home.helpUnknown", { count: unknownPages })
-                  : t("home.helpComplete")}
-              </p>
-            </section>
+            <div className="grid content-start gap-4 sm:gap-5">
+              {codes.length > 0 && (
+                <section aria-labelledby="home-codes" className="panel">
+                  <LeafHeading
+                    id="home-codes"
+                    title={t("home.codesTitle")}
+                    tone="action"
+                    icon={Gift}
+                    count={codes.length}
+                  />
+                  <p className="text-fine text-muted">{t("home.codesLead")}</p>
+                  <ul className="mt-2.5 flex flex-wrap gap-1.5">
+                    {codes.map((code) => (
+                      <li key={code}>
+                        <a
+                          href={redeemUrl(code, locale as Locale)}
+                          target="_blank"
+                          rel="noopener nofollow"
+                          className="inline-flex min-h-9 items-center rounded-full border-2 border-line bg-chip px-3 font-mono text-fine font-bold tracking-wide text-ink transition-colors duration-150 hover:border-line-strong"
+                        >
+                          {code}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-2.5 text-fine">
+                    <Link
+                      href={`/guides/${REDEEM_GUIDE_SLUG}`}
+                      className="link"
+                    >
+                      {t("home.codesMore")}
+                    </Link>
+                  </p>
+                </section>
+              )}
+            </div>
           </div>
+
+          <section aria-labelledby="home-updates" className="panel">
+            <LeafHeading
+              id="home-updates"
+              title={t("home.updatesTitle")}
+              tone="starsea"
+              icon={History}
+              action={
+                <ArrowLink href="/changelog">{t("home.allChanges")}</ArrowLink>
+              }
+            />
+            {siteChanges.length > 0 ? (
+              <SiteChangeList changes={siteChanges.slice(0, RECENT_CHANGES)} />
+            ) : updates.length > 0 ? (
+              <ChangeList updates={updates} />
+            ) : (
+              <p className="text-muted">{t("home.updatesEmpty")}</p>
+            )}
+          </section>
         </div>
       </div>
     </div>

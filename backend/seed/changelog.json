@@ -6,6 +6,13 @@
       {
         "date": "2026-12-06",
         "title": {
+          "eng": "The home page is tidier: every neighbor in one row, then the daily reset, Starsea Call and redeem codes side by side, with recent changes at the bottom"
+        },
+        "href": "/"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
           "eng": "Five new guides: Vignettes, Home Rating, Beat Boogie, Farming and Cooking"
         },
         "href": "/guides"
