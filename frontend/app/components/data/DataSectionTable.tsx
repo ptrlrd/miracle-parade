@@ -61,9 +61,9 @@ export function DataSectionTable({
           </span>
         </div>
       )}
-      <div className="overflow-x-auto rounded-ctl border-2 border-line bg-paper">
-        <table className="w-full min-w-[32rem] border-collapse text-small">
-          <thead>
+      <div className="rounded-ctl border-2 border-line bg-paper sm:overflow-x-auto">
+        <table className="w-full border-collapse text-small max-sm:block sm:min-w-[32rem]">
+          <thead className="max-sm:sr-only">
             <tr className="bg-panel text-left">
               {columns.map((column) => (
                 <th
@@ -76,13 +76,23 @@ export function DataSectionTable({
               ))}
             </tr>
           </thead>
-          <tbody>
+          <tbody className="max-sm:block">
             {shown.map((row, index) => (
-              <tr key={index} className="border-t-2 border-dashed border-line align-top">
+              <tr
+                key={index}
+                className="border-t-2 border-dashed border-line align-top max-sm:block max-sm:px-3 max-sm:py-2.5 max-sm:first:border-t-0"
+              >
                 {row.map((cell, at) => (
                   <td
                     key={columns[at].key}
-                    className={`px-3 py-2 ${columns[at].type === "number" ? "text-right tabular-nums" : ""} ${at === 0 ? "font-bold" : ""}`}
+                    data-label={columns[at].label}
+                    className={`px-3 py-2 max-sm:px-0 max-sm:py-1 ${columns[at].type === "number" ? "tabular-nums sm:text-right" : ""} ${
+                      at === 0
+                        ? "font-bold max-sm:block max-sm:text-base"
+                        : cell === null
+                          ? "max-sm:hidden"
+                          : "max-sm:grid max-sm:grid-cols-[6.5rem_minmax(0,1fr)] max-sm:gap-x-3 max-sm:before:text-fine max-sm:before:font-extrabold max-sm:before:text-muted max-sm:before:content-[attr(data-label)]"
+                    }`}
                   >
                     {cell === null ? (
                       <span className="text-muted">–</span>
