@@ -121,6 +121,7 @@ export default async function StarseaVoyagePage() {
       islets: section.rows.map((row) => ({
         name: read(row.islet),
         kind: read(row.kind),
+        kindKey: english(row.kind),
         unlock: read(row.unlock),
         tiers: [...english(row.tiers).matchAll(/(\d+)%/g)].map((match) =>
           Number(match[1]),

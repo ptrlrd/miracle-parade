@@ -1275,7 +1275,7 @@
     "title": "Starsea Voyage",
     "pageTitle": "Starsea Voyage: every islet, what lives there and who to bring",
     "lead": "All 36 islets across the three Starsea zones: what kind of place each one is, when it appears, its tier chances, the creatures and specialties it features, and which neighbors are best to bring along.",
-    "note": "Featured creatures and specialties are the ones the game previews on each islet; other everyday creatures can show up too. Tier chances are the odds of each version of an islet appearing, read from the game's data. Companion picks match each neighbor's gathering skill to the islet's kind.",
+    "note": "Featured creatures and specialties are the ones the game previews on each islet; other everyday creatures can show up too. An islet appears at one of several tiers of quality, and the tier chances are the odds of each, read from the game's data. Companion picks match each neighbor's gathering skill to the islet's kind.",
     "empty": "The islet list has not been imported yet.",
     "zones": "Starsea zones",
     "filter": "Find an islet, creature or item",
@@ -1287,6 +1287,11 @@
     "specialties": "Local specialties",
     "companions": "Best companions for {skill}",
     "encounters": "Encounter islets",
-    "encountersLead": "Small islets where you can run into a neighbor while voyaging."
+    "encountersLead": "Small islets where you can run into a neighbor while voyaging.",
+    "view": {
+      "chart": "Star chart",
+      "list": "List"
+    },
+    "chartNote": "A star chart of the zone, not a real map: the game places islets at random on every voyage. Tap an islet to see what is on it."
   }
 }

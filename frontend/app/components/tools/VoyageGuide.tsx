@@ -1,6 +1,17 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import {
+  Bug,
+  Fish,
+  Gamepad2,
+  Gem,
+  Shell,
+  Sprout,
+  Trees,
+  Waves,
+  type LucideIcon,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
 import { IconTile, TextInput } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
@@ -16,6 +27,7 @@ export interface VoyageThing {
 export interface VoyageIslet {
   name: string;
   kind: string;
+  kindKey: string;
   unlock: string;
   tiers: number[];
   creatures: VoyageThing[];
@@ -41,6 +53,32 @@ const TIER_TONE = [
   "color-mix(in srgb, var(--starsea-bright) 45%, var(--paper))",
   "var(--starsea-bright)",
   "var(--action)",
+];
+
+const KIND_ICON: Record<string, LucideIcon> = {
+  Ore: Gem,
+  Crop: Sprout,
+  "Saltwater Fish": Waves,
+  "Freshwater Fish": Fish,
+  "Freshwater and Saltwater Fish": Fish,
+  Insect: Bug,
+  "Shore-Dweller": Shell,
+  "Local Specialty": Trees,
+  Gameplay: Gamepad2,
+};
+const SPOTS: [number, number][] = [
+  [13, 17],
+  [33, 9],
+  [53, 19],
+  [72, 8],
+  [88, 22],
+  [78, 45],
+  [58, 39],
+  [38, 49],
+  [17, 44],
+  [14, 74],
+  [41, 80],
+  [68, 73],
 ];
 
 function chip(active: boolean): string {
@@ -175,6 +213,98 @@ function Islet({ islet }: { islet: VoyageIslet }) {
   );
 }
 
+function Chart({
+  islets,
+  dimmed,
+  picked,
+  onPick,
+  label,
+}: {
+  islets: VoyageIslet[];
+  dimmed: (islet: VoyageIslet) => boolean;
+  picked: string | null;
+  onPick: (name: string) => void;
+  label: string;
+}) {
+  const spots = islets.map((_, at) => SPOTS[at % SPOTS.length]);
+  return (
+    <div
+      role="group"
+      aria-label={label}
+      className="relative aspect-[4/5] w-full overflow-hidden rounded-[1.5rem] bg-[radial-gradient(ellipse_at_30%_20%,var(--ground-mid),var(--ground)_70%)] sm:aspect-[16/9]"
+    >
+      <svg
+        aria-hidden
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+        className="absolute inset-0 size-full"
+      >
+        <polyline
+          points={spots.map(([x, y]) => `${x},${y + 4}`).join(" ")}
+          fill="none"
+          stroke="rgb(255 255 255 / 0.28)"
+          strokeWidth="1.5"
+          strokeDasharray="5 6"
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
+      {Array.from({ length: 40 }, (_, at) => (
+        <span
+          key={at}
+          aria-hidden
+          className={cn(
+            "absolute rounded-full bg-snow/60",
+            at % 5 === 0 ? "size-[3px]" : "size-[2px]",
+          )}
+          style={{
+            left: `${(at * 37 + 11) % 100}%`,
+            top: `${(at * 53 + 7) % 100}%`,
+          }}
+        />
+      ))}
+      {islets.map((islet, at) => {
+        const [x, y] = spots[at];
+        const Glyph = KIND_ICON[islet.kindKey] ?? Gem;
+        const active = picked === islet.name;
+        return (
+          <button
+            key={islet.name}
+            type="button"
+            aria-pressed={active}
+            onClick={() => onPick(islet.name)}
+            style={{ left: `${x}%`, top: `${y}%` }}
+            className={cn(
+              "group/spot absolute flex w-[23%] -translate-x-1/2 cursor-pointer flex-col items-center gap-1 text-center transition-opacity duration-150 sm:w-[15%]",
+              dimmed(islet) && "opacity-30",
+            )}
+          >
+            <span
+              className={cn(
+                "flex size-10 items-center justify-center rounded-full border-[3px] text-ink transition-transform duration-150 group-hover/spot:-translate-y-0.5 sm:size-12",
+                active ? "border-snow bg-action" : "border-snow/70 bg-paper",
+              )}
+            >
+              <Glyph
+                aria-hidden
+                className="size-5 sm:size-6"
+                strokeWidth={2.2}
+              />
+            </span>
+            <span
+              className={cn(
+                "line-clamp-2 rounded-md px-1 text-micro leading-[1.15] font-extrabold text-snow",
+                active && "bg-snow/15",
+              )}
+            >
+              {islet.name}
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 export function VoyageGuide({
   zones,
   encounters,
@@ -186,6 +316,8 @@ export function VoyageGuide({
   const [zoneId, setZoneId] = useState(zones[0].id);
   const [kind, setKind] = useState<string | null>(null);
   const [query, setQuery] = useState("");
+  const [view, setView] = useState<"chart" | "list">("chart");
+  const [picked, setPicked] = useState<string | null>(null);
   const zone = zones.find((entry) => entry.id === zoneId) ?? zones[0];
   const kinds = useMemo(
     () => [...new Set(zone.islets.map((islet) => islet.kind))],
@@ -201,6 +333,9 @@ export function VoyageGuide({
           thing.name.toLowerCase().includes(needle),
         )),
   );
+
+  const chosen =
+    zone.islets.find((islet) => islet.name === picked) ?? shown[0] ?? null;
 
   return (
     <div className="flex flex-col gap-4">
@@ -259,7 +394,37 @@ export function VoyageGuide({
         ))}
       </div>
 
-      {shown.length === 0 ? (
+      <div className="flex gap-1.5">
+        {(["chart", "list"] as const).map((entry) => (
+          <button
+            key={entry}
+            type="button"
+            aria-pressed={view === entry}
+            onClick={() => setView(entry)}
+            className={chip(view === entry)}
+          >
+            {t(`view.${entry}`)}
+          </button>
+        ))}
+      </div>
+
+      {view === "chart" ? (
+        <>
+          <Chart
+            islets={zone.islets}
+            dimmed={(islet) => !shown.includes(islet)}
+            picked={chosen?.name ?? null}
+            onPick={setPicked}
+            label={zone.title}
+          />
+          <p className="text-fine text-muted">{t("chartNote")}</p>
+          {chosen && (
+            <ul>
+              <Islet islet={chosen} />
+            </ul>
+          )}
+        </>
+      ) : shown.length === 0 ? (
         <p className="text-muted">{t("noMatch")}</p>
       ) : (
         <ul>
