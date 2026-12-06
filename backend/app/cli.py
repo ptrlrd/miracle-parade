@@ -12,6 +12,7 @@ from app.services import push
 from app.services.editing import ALL_SCOPES
 from app.services.importer import ImportError_, import_data
 from app.services.news import NewsSyncError, sync_news
+from app.services.social import SocialSyncError, sync_posts
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -21,7 +22,7 @@ def main(argv: list[str] | None = None) -> int:
     importing = commands.add_parser("import-data", help="import entities and updates (idempotent)")
     importing.add_argument("file", type=Path)
 
-    commands.add_parser("sync-news", help="mirror the official news feed, one entry per post")
+    commands.add_parser("sync-news", help="mirror the official news feed and the official X posts")
 
     bot = commands.add_parser("create-bot", help="create a bot account and print its API key")
     bot.add_argument("name")
@@ -54,14 +55,22 @@ def main(argv: list[str] | None = None) -> int:
             session.commit()
             print(json.dumps(report.as_dict(), indent=2))
         elif args.command == "sync-news":
-            try:
-                report = sync_news(session)
-            except NewsSyncError as exc:
-                session.rollback()
-                print(f"News sync failed, nothing written: {exc}", file=sys.stderr)
+            sources = (
+                ("news", "News", sync_news, NewsSyncError),
+                ("posts", "Official posts", sync_posts, SocialSyncError),
+            )
+            reports = {}
+            for key, label, sync, error in sources:
+                try:
+                    reports[key] = sync(session)
+                except error as exc:
+                    session.rollback()
+                    print(f"{label} sync failed, nothing written: {exc}", file=sys.stderr)
+                else:
+                    session.commit()
+            print(json.dumps(reports))
+            if len(reports) < len(sources):
                 return 1
-            session.commit()
-            print(json.dumps(report))
         elif args.command == "create-bot":
             scopes = tuple(x.strip() for x in args.scopes.split(",") if x.strip())
             try:

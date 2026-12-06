@@ -96,6 +96,20 @@ export async function getNewsItem(id: string): Promise<NewsItem | null> {
   return (await getNews()).find((item) => item.id === id) ?? null;
 }
 
+export interface OfficialPost {
+  id: string;
+  url: string;
+  publishedAt: string;
+  title: string;
+  excerpt: string;
+  hasMedia: boolean;
+}
+
+export async function getOfficialPosts(limit = 12): Promise<OfficialPost[]> {
+  if (!remote()) return [];
+  return (await backendGet<OfficialPost[]>(`/api/official-posts?limit=${limit}`)) ?? [];
+}
+
 export async function getCalendar(): Promise<CalendarData | null> {
   if (!remote()) return null;
   return backendGet<CalendarData>("/api/datasets/calendar");

@@ -74,6 +74,11 @@
     },
     "readOfficial": "公式記事を読む",
     "more": "ほかのニュース",
+    "posts": {
+      "title": "公式Xアカウントの投稿",
+      "note": "投稿の権利はHoYoverseに帰属します。各投稿からXの元の投稿へ移動できます。",
+      "view": "Xで見る"
+    },
     "itemDescription": "{title}。Petit Planet 公式のお知らせ（公式記事へのリンク付き）。",
     "noSummary": "このお知らせの要約はまだありません。詳細は公式記事をご覧ください。"
   },

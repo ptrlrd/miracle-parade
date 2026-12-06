@@ -12,6 +12,7 @@ from app.kinds import ENTITY_KINDS
 from app.models import Dataset
 from app.services import datatables, public
 from app.services import news as news_service
+from app.services import social as social_service
 
 router = APIRouter(tags=["public"])
 
@@ -38,8 +39,9 @@ def index() -> dict[str, Any]:
         "docs": "/docs",
         "kinds": list(ENTITY_KINDS),
         "locales": get_settings().locale_list,
-        "datasets": ["calendar", "news"],
+        "datasets": ["calendar", "news", "official-posts"],
         "news": "/v1/news",
+        "officialPosts": "/v1/official-posts",
         "export": "/v1/export",
     }
 
@@ -148,6 +150,17 @@ def news(
     db: Session = Depends(get_session),
 ) -> list[dict[str, Any]]:
     return news_service.list_news(db, limit, since)
+
+
+@router.get(
+    "/official-posts",
+    description="The newest posts of the game's official X account, newest first: a title, "
+    "a short excerpt and a link to the post on X. Replies, reposts and quotes are left out.",
+)
+def official_posts(
+    limit: int | None = Query(None, ge=1, le=60), db: Session = Depends(get_session)
+) -> list[dict[str, Any]]:
+    return social_service.list_posts(db, limit)
 
 
 def _is_table(data: Any) -> bool:

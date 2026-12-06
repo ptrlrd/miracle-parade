@@ -75,6 +75,11 @@
     },
     "readOfficial": "Read the official post",
     "more": "More news",
+    "posts": {
+      "title": "From the official X account",
+      "note": "These posts belong to HoYoverse. Each one links to the original on X.",
+      "view": "View on X"
+    },
     "itemDescription": "{title}. Official Petit Planet announcement, with a link to the full post.",
     "noSummary": "We have not written a summary of this announcement yet. The official post has the details."
   },
@@ -823,6 +828,7 @@
       "updates": "The site's changelog, newest first.",
       "calendar": "Season dates and crop market windows.",
       "news": "Every official announcement, one entry per official post, newest first. `since` returns only newer ones.",
+      "officialPosts": "The newest posts of the game's official X account: a title, a short excerpt and a link to the post.",
       "export": "Every public entry of every kind in one response."
     },
     "rulesTitle": "How it behaves",

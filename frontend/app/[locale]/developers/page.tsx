@@ -19,6 +19,7 @@ const ENDPOINTS = [
   ["/updates", "updates"],
   ["/datasets/calendar", "calendar"],
   ["/news?since=&limit=", "news"],
+  ["/official-posts?limit=", "officialPosts"],
   ["/export", "export"],
 ] as const;
 const RULES = ["open", "limit", "cache", "ids", "locales", "released"] as const;

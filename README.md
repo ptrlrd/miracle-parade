@@ -104,6 +104,7 @@ Base: `https://api.miracleparade.com/v1`. The always-current list is the OpenAPI
 | `GET /v1/search` | Search by name across every kind | `q`, `lang`, `limit` |
 | `GET /v1/updates` | The wiki's changelog, newest first | `limit` |
 | `GET /v1/news` | Official announcements, one entry per official post | `since`, `limit` |
+| `GET /v1/official-posts` | The newest posts of the game's official X account: title, excerpt, link | `limit` |
 | `GET /v1/datasets/calendar` | Season dates and crop market windows | |
 | `GET /v1/export` | Every public entry of every kind in one response | |
 | `GET /v1/rate-limits` | The rate limits currently in force | |
@@ -248,7 +249,7 @@ python -m app.cli import-data <file.json>
 
 The file format is described by the validation in `backend/app/services/importer.py`.
 
-News is mirrored separately by `python -m app.cli sync-news`, which production runs every half hour.
+News is mirrored separately by `python -m app.cli sync-news`, which production runs every half hour. The same command keeps the newest 60 posts of the official X account (title, excerpt and link only, no media); if one of the two sources fails, the other is still written.
 
 ## Deploying
 
