@@ -13,7 +13,7 @@ concurrency:
 jobs:
   changes:
     name: Detect changed areas
-    runs-on: ${{ github.event_name == 'pull_request' && 'ubuntu-latest' || 'self-hosted' }}
+    runs-on: ${{ github.event_name == 'pull_request' && 'ubuntu-latest' || vars.MAIN_RUNNER || 'ubuntu-latest' }}
     outputs:
       frontend: ${{ steps.filter.outputs.frontend }}
       backend: ${{ steps.filter.outputs.backend }}
@@ -30,7 +30,7 @@ jobs:
 
   secrets-check:
     name: Scan for secrets
-    runs-on: ${{ github.event_name == 'pull_request' && 'ubuntu-latest' || 'self-hosted' }}
+    runs-on: ${{ github.event_name == 'pull_request' && 'ubuntu-latest' || vars.MAIN_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v7
 
@@ -46,7 +46,7 @@ jobs:
 
   no-game-assets:
     name: No game assets in the repo
-    runs-on: ${{ github.event_name == 'pull_request' && 'ubuntu-latest' || 'self-hosted' }}
+    runs-on: ${{ github.event_name == 'pull_request' && 'ubuntu-latest' || vars.MAIN_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v7
       - name: Check tracked files
@@ -60,7 +60,7 @@ jobs:
 
   no-assistant-traces:
     name: No assistant traces
-    runs-on: ${{ github.event_name == 'pull_request' && 'ubuntu-latest' || 'self-hosted' }}
+    runs-on: ${{ github.event_name == 'pull_request' && 'ubuntu-latest' || vars.MAIN_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -94,7 +94,7 @@ jobs:
 
   frontend-lint:
     name: Frontend lint, type-check & tests
-    runs-on: ${{ github.event_name == 'pull_request' && 'ubuntu-latest' || 'self-hosted' }}
+    runs-on: ${{ github.event_name == 'pull_request' && 'ubuntu-latest' || vars.MAIN_RUNNER || 'ubuntu-latest' }}
     needs: changes
     if: needs.changes.outputs.frontend == 'true'
     defaults:
@@ -120,7 +120,7 @@ jobs:
 
   frontend-build:
     name: Frontend build without the API
-    runs-on: ${{ github.event_name == 'pull_request' && 'ubuntu-latest' || 'self-hosted' }}
+    runs-on: ${{ github.event_name == 'pull_request' && 'ubuntu-latest' || vars.MAIN_RUNNER || 'ubuntu-latest' }}
     needs: changes
     if: github.event_name == 'pull_request' && needs.changes.outputs.frontend == 'true'
     defaults:
@@ -143,7 +143,7 @@ jobs:
 
   backend-lint:
     name: Backend lint
-    runs-on: ${{ github.event_name == 'pull_request' && 'ubuntu-latest' || 'self-hosted' }}
+    runs-on: ${{ github.event_name == 'pull_request' && 'ubuntu-latest' || vars.MAIN_RUNNER || 'ubuntu-latest' }}
     needs: changes
     if: needs.changes.outputs.backend == 'true'
     defaults:
@@ -167,7 +167,7 @@ jobs:
 
   backend-tests:
     name: Backend tests
-    runs-on: ${{ github.event_name == 'pull_request' && 'ubuntu-latest' || 'self-hosted' }}
+    runs-on: ${{ github.event_name == 'pull_request' && 'ubuntu-latest' || vars.MAIN_RUNNER || 'ubuntu-latest' }}
     needs: changes
     if: needs.changes.outputs.backend == 'true'
     services:
@@ -187,8 +187,6 @@ jobs:
     defaults:
       run:
         working-directory: backend
-    env:
-      MP_TEST_DATABASE_URL: postgresql+psycopg://mp:mp@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/miracleparade_test
     steps:
       - uses: actions/checkout@v7
 
@@ -200,11 +198,13 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Pytest
+        env:
+          MP_TEST_DATABASE_URL: postgresql+psycopg://mp:mp@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/miracleparade_test
         run: python -m pytest -q
 
   build:
     name: Build & push images
-    runs-on: self-hosted
+    runs-on: ${{ vars.MAIN_RUNNER || 'ubuntu-latest' }}
     needs: [changes, secrets-check, no-game-assets, no-assistant-traces, frontend-lint, backend-lint, backend-tests]
     if: >
       !cancelled() &&
@@ -219,14 +219,23 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Check Docker Hub credentials
+        id: creds
+        env:
+          HAS_TOKEN: ${{ secrets.DOCKERHUB_TOKEN != '' }}
+        run: |
+          echo "ok=$HAS_TOKEN" >> "$GITHUB_OUTPUT"
+          [ "$HAS_TOKEN" = "true" ] || echo "::warning::DOCKERHUB_USER and DOCKERHUB_TOKEN are not set: images were not built."
+
       - name: Login to Docker Hub
+        if: steps.creds.outputs.ok == 'true'
         uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USER }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Build & push backend
-        if: needs.changes.outputs.backend == 'true'
+        if: steps.creds.outputs.ok == 'true' && needs.changes.outputs.backend == 'true'
         uses: docker/build-push-action@v7
         with:
           context: ./backend
@@ -234,11 +243,11 @@ jobs:
           tags: ptrlrd/miracleparade-backend:${{ github.sha }}
 
       - name: Move backend :latest unless a newer backend image is already pushed
-        if: needs.changes.outputs.backend == 'true'
+        if: steps.creds.outputs.ok == 'true' && needs.changes.outputs.backend == 'true'
         run: .github/scripts/promote-latest.sh ptrlrd/miracleparade-backend backend
 
       - name: Build & push frontend
-        if: needs.changes.outputs.frontend == 'true'
+        if: steps.creds.outputs.ok == 'true' && needs.changes.outputs.frontend == 'true'
         uses: docker/build-push-action@v7
         with:
           context: ./frontend
@@ -249,6 +258,6 @@ jobs:
           tags: ptrlrd/miracleparade-frontend:${{ github.sha }}
 
       - name: Move frontend :latest unless a newer frontend image is already pushed
-        if: needs.changes.outputs.frontend == 'true'
+        if: steps.creds.outputs.ok == 'true' && needs.changes.outputs.frontend == 'true'
         run: .github/scripts/promote-latest.sh ptrlrd/miracleparade-frontend frontend
 
