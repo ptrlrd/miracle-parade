@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import { Baloo_2, Nunito, Zen_Maru_Gothic } from "next/font/google";
 import { notFound } from "next/navigation";
@@ -92,7 +93,9 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider locale={locale} messages={messagesFor(locale)} timeZone="UTC">
           <PlanetSync />
-          <InstallPrompt />
+          <Suspense fallback={null}>
+            <InstallPrompt />
+          </Suspense>
           <AppShell>{children}</AppShell>
         </NextIntlClientProvider>
       </body>
