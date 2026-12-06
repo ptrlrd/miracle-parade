@@ -8,7 +8,7 @@ import { NAV_ITEMS, NAV_TILE, type NavItem } from "@/app/components/shell/nav";
 import { useShellStrings } from "@/app/components/shell/strings";
 import { IconTile, Tag } from "@/app/components/ui";
 import { Link, useRouter } from "@/i18n/navigation";
-import type { SearchGroup, SearchResponse, SearchResult } from "@/lib/api";
+import type { DataHit, SearchGroup, SearchResponse, SearchResult } from "@/lib/api";
 import { cn } from "@/lib/cn";
 import {
   CRITTER_CATEGORIES,
@@ -29,6 +29,7 @@ const optionId = (index: number) => `global-search-option-${index}`;
 
 type Item =
   | { type: "result"; result: SearchResult }
+  | { type: "data"; hit: DataHit }
   | { type: "recent"; query: string }
   | { type: "jump"; nav: NavItem };
 
@@ -108,6 +109,7 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
   const [fetched, setFetched] = useState<{
     query: string;
     groups: SearchGroup[];
+    data: DataHit[];
     failed: boolean;
   } | null>(null);
 
@@ -126,9 +128,9 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
           if (!response.ok) throw new Error(`search ${response.status}`);
           return response.json() as Promise<SearchResponse>;
         })
-        .then((data) => setFetched({ query: trimmed, groups: data.groups, failed: false }))
+        .then((data) => setFetched({ query: trimmed, groups: data.groups, data: data.data ?? [], failed: false }))
         .catch(() => {
-          if (!controller.signal.aborted) setFetched({ query: trimmed, groups: [], failed: true });
+          if (!controller.signal.aborted) setFetched({ query: trimmed, groups: [], data: [], failed: true });
         });
     }, DEBOUNCE_MS);
     return () => {
@@ -153,6 +155,11 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
           group.results.map((result) => ({ type: "result", result })),
         );
       }
+      push(
+        "data",
+        t("nav.data"),
+        (fetched?.data ?? []).map((hit) => ({ type: "data", hit })),
+      );
     } else {
       push(
         "recent",
@@ -207,7 +214,9 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
       return;
     }
     commit();
-    router.push(item.type === "result" ? item.result.href : item.nav.href);
+    router.push(
+      item.type === "result" ? item.result.href : item.type === "data" ? item.hit.href : item.nav.href,
+    );
   }
 
   function onKeyDown(e: KeyboardEvent<HTMLDivElement>) {
@@ -267,6 +276,24 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
           </span>
           <span className="min-w-0 flex-1 truncate text-small">{item.query}</span>
         </button>
+      );
+    }
+    if (item.type === "data") {
+      return (
+        <Link key={`data-${item.hit.href}-${item.hit.name}`} href={item.hit.href} {...common} onClick={commit}>
+          <span
+            className={cn(
+              "inline-flex size-10 shrink-0 items-center justify-center rounded-[0.875rem] border-[3px] border-snow text-ink",
+              NAV_TILE.data,
+            )}
+          >
+            <Icon name="data" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block truncate font-display text-lead font-extrabold">{item.hit.name}</span>
+            <span className="block truncate text-fine text-muted">{item.hit.description}</span>
+          </span>
+        </Link>
       );
     }
     if (item.type === "jump") {

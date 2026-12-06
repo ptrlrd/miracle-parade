@@ -323,3 +323,40 @@ def test_clothing_imports_lists_and_has_a_page(db, anon):
     assert found["total"] == 1
     assert found["groups"][0]["results"][0]["href"] == "/clothing/leaf-tee"
     assert anon.get("/api/clothing?category=top").json()[0]["id"] == "clothing.60372"
+
+
+def test_data_tables_are_searchable_and_linked_from_entries(db, anon, seeded):
+    table = {
+        "title": {"eng": "Shops"},
+        "sections": [
+            {
+                "id": "general",
+                "title": {"eng": "General store"},
+                "columns": [
+                    {"key": "item", "label": {"eng": "Item"}, "type": "items"},
+                    {"key": "price", "label": {"eng": "Price"}, "type": "number"},
+                ],
+                "rows": [
+                    {"item": [{"name": {"eng": "Koi"}, "ref": "critter.starlit-koi"}], "price": 5},
+                    {"item": [{"name": {"eng": "Glow Lamp"}}], "price": 90},
+                ],
+            }
+        ],
+    }
+    import_data(db, {"format": 1, "entities": [], "datasets": {"shops": table}})
+    db.commit()
+    found = anon.get("/api/datasets/mentions/critter.starlit-koi").json()
+    assert [(g["key"], g["section"]["id"], len(g["rows"])) for g in found] == [
+        ("shops", "general", 1)
+    ]
+    assert anon.get("/api/datasets/mentions/critter.nope").json() == []
+    hits = anon.get("/api/search", params={"q": "glow"}).json()["data"]
+    assert hits == [
+        {
+            "key": "shops",
+            "href": "/data/shops#general",
+            "name": "Glow Lamp",
+            "description": "Shops · General store",
+        }
+    ]
+    assert anon.get("/api/search", params={"q": "shop"}).json()["data"][0]["href"] == "/data/shops"

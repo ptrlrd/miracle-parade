@@ -38,6 +38,19 @@ export interface DataTableSummary {
   updatedAt: string;
 }
 
+export interface DataMention {
+  key: string;
+  title: Localized;
+  section: { id: string; title: Localized; columns: DataColumn[] };
+  rows: Record<string, DataCell>[];
+}
+
+export async function getDataMentions(entityId: string): Promise<DataMention[]> {
+  return (
+    (await backendGet<DataMention[]>(`/api/datasets/mentions/${encodeURIComponent(entityId)}`)) ?? []
+  );
+}
+
 export async function listDataTables(): Promise<DataTableSummary[]> {
   return (await backendGet<DataTableSummary[]>("/api/datasets")) ?? [];
 }

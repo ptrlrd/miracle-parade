@@ -11,12 +11,16 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Fragment, type ReactNode } from "react";
+import { DataSectionTable } from "@/app/components/data/DataSectionTable";
+import { getDataMentions } from "@/lib/data-tables";
+import { rowRefs, shownTable } from "@/lib/data-view";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { FoundToggle } from "@/app/components/found";
 import { FieldValue, LeafHeading, Markdown, Rarity, Tag, type LeafTone } from "@/app/components/ui";
 import { getBacklinks, listEntities, refOf, resolveRef, resolveRefs } from "@/lib/api";
 import type { BacklinkRelation } from "@/lib/api";
-import { HTML_LANG } from "@/i18n/locales";
+import { HTML_LANG, type Locale } from "@/i18n/locales";
+import { Link } from "@/i18n/navigation";
 import { splitSections } from "@/lib/markdown";
 import { localize } from "@/lib/localize";
 import type {
@@ -864,6 +868,46 @@ export async function EntityView({ entity }: { entity: Entity }) {
       title: t(`relation.${relation}`),
       tone: RELATION_TONE[relation],
       body: <RelRow entities={entities} />,
+    });
+  }
+  const mentions = await getDataMentions(entity.id);
+  if (mentions.length > 0) {
+    const named = await resolveRefs(
+      mentions.flatMap((mention) =>
+        rowRefs(mention.rows).map((id) => ({ kind: id.split(".")[0] as Entity["kind"], id })),
+      ),
+    );
+    const byId = new Map<string, Entity>(named.map((other) => [other.id, other]));
+    sections.push({
+      id: "data",
+      title: t("data.onEntry"),
+      tone: "starsea",
+      body: (
+        <div className="flex flex-col gap-4">
+          {mentions.map((mention) => {
+            const own = mention.section.columns.filter((column) =>
+              mention.rows.every((row) => {
+                const cell = row[column.key];
+                return Array.isArray(cell) && cell.length === 1 && cell[0].ref === entity.id;
+              }),
+            );
+            const columns = mention.section.columns.filter((column) => !own.includes(column));
+            const shown = shownTable(columns, mention.rows, locale as Locale, (id) => byId.get(id));
+            return (
+              <div key={`${mention.key}-${mention.section.id}`}>
+                <SubHeading count={mention.rows.length}>
+                  <Link href={`/data/${mention.key}#${mention.section.id}`} className="link">
+                    {localize(mention.title, locale)} · {localize(mention.section.title, locale)}
+                  </Link>
+                </SubHeading>
+                {shown.columns.length > 0 && (
+                  <DataSectionTable columns={shown.columns} rows={shown.rows} lang={HTML_LANG[locale as Locale]} />
+                )}
+              </div>
+            );
+          })}
+        </div>
+      ),
     });
   }
   if (notes) {

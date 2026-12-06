@@ -902,7 +902,8 @@
     "shownAll": "{total} rows",
     "shownSome": "{shown} of {total} rows",
     "noMatch": "Nothing in this table matches.",
-    "showMore": "Show more ({count} left)"
+    "showMore": "Show more ({count} left)",
+    "onEntry": "In the data tables"
   },
   "install": {
     "title": "Keep Miracle Parade on your home screen",

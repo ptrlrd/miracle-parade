@@ -2,17 +2,13 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Table2 } from "lucide-react";
-import {
-  DataSectionTable,
-  type ShownCell,
-  type ShownColumn,
-} from "@/app/components/data/DataSectionTable";
+import { DataSectionTable } from "@/app/components/data/DataSectionTable";
 import { LeafHeading, SectionMark } from "@/app/components/ui";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { listEntities } from "@/lib/api";
-import { getDataTable, type DataCell, type DataItem, type DataTable } from "@/lib/data-tables";
-import { entityHref } from "@/lib/entity-links";
+import { getDataTable, type DataTable } from "@/lib/data-tables";
+import { shownTable } from "@/lib/data-view";
 import { localize } from "@/lib/localize";
 import {
   absoluteUrl,
@@ -23,16 +19,12 @@ import {
   shareImages,
 } from "@/lib/seo";
 import { buildTimeSlugs, PUBLIC_API_URL } from "@/lib/site";
-import { ENTITY_KINDS, type Entity, type Localized } from "@/types/game-data";
+import { ENTITY_KINDS, type Entity } from "@/types/game-data";
 
 type Props = PageProps<"/[locale]/data/[key]">;
 
 export function generateStaticParams() {
   return buildTimeSlugs("key");
-}
-
-function isLocalized(cell: DataCell): cell is Localized {
-  return typeof cell === "object" && cell !== null && !Array.isArray(cell);
 }
 
 function rowCount(table: DataTable): number {
@@ -76,35 +68,11 @@ export default async function DataTablePage({ params }: Props) {
   const intro = localize(table.intro ?? {}, locale);
   const url = absoluteUrl(localePath(`/data/${key}`, locale));
 
-  const shownItem = (item: DataItem) => {
-    const entity = item.ref ? byId.get(item.ref) : undefined;
-    return {
-      name: entity ? localize(entity.name, locale) : localize(item.name, locale),
-      ...(item.qty === undefined ? {} : { qty: item.qty }),
-      ...(entity ? { href: entityHref(entity) } : {}),
-      ...(entity?.icon ? { icon: entity.icon } : {}),
-    };
-  };
-  const shownCell = (cell: DataCell): ShownCell => {
-    if (cell === null || cell === undefined || cell === "") return null;
-    if (typeof cell === "number" || typeof cell === "string") return cell;
-    if (Array.isArray(cell)) return cell.length > 0 ? cell.map(shownItem) : null;
-    return isLocalized(cell) ? localize(cell, locale) || null : null;
-  };
-
-  const sections = table.sections.map((section) => {
-    const columns: ShownColumn[] = section.columns.map((column) => ({
-      key: column.key,
-      label: localize(column.label, locale),
-      type: column.type,
-    }));
-    return {
-      id: section.id,
-      title: localize(section.title, locale),
-      columns,
-      rows: section.rows.map((row) => columns.map((column) => shownCell(row[column.key]))),
-    };
-  });
+  const sections = table.sections.map((section) => ({
+    id: section.id,
+    title: localize(section.title, locale),
+    ...shownTable(section.columns, section.rows, locale, (id) => byId.get(id)),
+  }));
 
   const data = [
     {

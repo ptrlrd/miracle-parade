@@ -272,11 +272,25 @@ export interface SearchGroup {
   results: SearchResult[];
 }
 
+export interface DataHit {
+  key: string;
+  href: string;
+  name: string;
+  description: string;
+}
+
 export interface SearchResponse {
   query: string;
   locale: Locale;
   total: number;
   groups: SearchGroup[];
+  data?: DataHit[];
+}
+
+export async function searchData(query: string, locale: Locale): Promise<DataHit[]> {
+  if (!remote() || !query.trim()) return [];
+  const path = `/api/search${buildQuery({ q: query.trim(), lang: locale, limit: 1 })}`;
+  return (await backendGetFresh<SearchResponse>(path))?.data ?? [];
 }
 
 export interface SearchOptions {

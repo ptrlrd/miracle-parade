@@ -833,7 +833,8 @@
     "shownAll": "{total}行",
     "shownSome": "{total}行中{shown}行",
     "noMatch": "一致する行がありません。",
-    "showMore": "もっと見る（残り{count}件）"
+    "showMore": "もっと見る（残り{count}件）",
+    "onEntry": "データ表での記載"
   },
   "install": {
     "title": "Miracle Paradeをホーム画面に追加",

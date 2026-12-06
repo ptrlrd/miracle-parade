@@ -4,21 +4,7 @@ import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button, TextInput } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
-
-export interface ShownItem {
-  name: string;
-  qty?: number;
-  href?: string;
-  icon?: string;
-}
-
-export type ShownCell = string | number | ShownItem[] | null;
-
-export interface ShownColumn {
-  key: string;
-  label: string;
-  type: "text" | "number" | "items";
-}
+import type { ShownCell, ShownColumn } from "@/lib/data-view";
 
 const CHUNK = 50;
 const FILTER_FROM = 12;

@@ -10,8 +10,8 @@ from app.config import get_settings
 from app.db import get_session
 from app.kinds import ENTITY_KINDS
 from app.models import Dataset
+from app.services import datatables, public
 from app.services import news as news_service
-from app.services import public
 
 router = APIRouter(tags=["public"])
 
@@ -112,6 +112,8 @@ def search(
 ) -> dict[str, Any]:
     locale = _locale(lang)
     found = public.search(db, q, locale, per_group=limit)
+    found["data"] = datatables.search(db, q, locale)
+    found["total"] += len(found["data"])
     if q.strip():
         outcome = "hit" if found["total"] else "empty"
         metrics.search_queries.labels(lang=locale, outcome=outcome).inc()
@@ -169,6 +171,14 @@ def datasets(db: Session = Depends(get_session)) -> list[dict[str, Any]]:
         for row in rows
         if _is_table(row.data)
     ]
+
+
+@router.get(
+    "/datasets/mentions/{entity_id}",
+    description="The data table rows that name one entry, grouped by table and section.",
+)
+def dataset_mentions(entity_id: str, db: Session = Depends(get_session)) -> list[dict[str, Any]]:
+    return datatables.mentions(db, entity_id)
 
 
 @router.get(
