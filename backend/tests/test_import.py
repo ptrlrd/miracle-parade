@@ -213,3 +213,25 @@ def test_a_guide_imports_with_a_long_body(db, anon):
     too_long = {**row, "key": "guide.huge", "notes": {"eng": "x" * 60_001}}
     with pytest.raises(ImportError_):
         import_data(db, {"format": 1, "entities": [too_long]})
+
+
+def test_import_refreshes_a_guide_until_a_person_edits_it(db, login, anon):
+    row = {
+        "key": "guide.tips",
+        "kind": "guide",
+        "visibility": "public",
+        "name": {"eng": "Tips"},
+        "notes": {"eng": "First."},
+        "game": {"category": "other"},
+    }
+    import_data(db, {"format": 1, "entities": [row]})
+    import_data(db, {"format": 1, "entities": [{**row, "notes": {"eng": "Second."}}]})
+    db.commit()
+    assert anon.get("/api/guide/tips").json()["notes"]["eng"] == "Second."
+    edited = login("editor").post(
+        "/api/editor/entities/guide.tips/edits", json={"notes": {"eng": "By a person."}}
+    )
+    assert edited.status_code == 201
+    import_data(db, {"format": 1, "entities": [{**row, "notes": {"eng": "Third."}}]})
+    db.commit()
+    assert anon.get("/api/guide/tips").json()["notes"]["eng"] == "By a person."

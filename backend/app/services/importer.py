@@ -235,6 +235,21 @@ def _held_by_an_editor(session: Session, entity: Entity) -> bool:
     )
 
 
+def _edited_by_a_person(session: Session, entity: Entity) -> bool:
+    return (
+        session.scalar(
+            select(func.count())
+            .select_from(Revision)
+            .where(
+                Revision.entity_id == entity.id,
+                Revision.author_id.is_not(None),
+                Revision.status == "approved",
+            )
+        )
+        > 0
+    )
+
+
 def _refresh(session: Session, entity: Entity, row: dict[str, Any], report: ImportReport) -> bool:
     if entity.kind != row["kind"]:
         raise ImportError_(f"{row['key']}: kind changed from {entity.kind} to {row['kind']}")
@@ -246,6 +261,30 @@ def _refresh(session: Session, entity: Entity, row: dict[str, Any], report: Impo
     if row["game_id"] and entity.game_id != row["game_id"]:
         entity.game_id = row["game_id"]
         changed = True
+
+    if entity.kind == "guide" and not _edited_by_a_person(session, entity):
+        texts = {
+            field: {
+                locale: text
+                for locale, text in row[field].items()
+                if (getattr(entity, field) or {}).get(locale) != text
+            }
+            for field in ("name", "description", "notes")
+        }
+        texts = {field: changed for field, changed in texts.items() if changed}
+        if texts:
+            revision = Revision(
+                entity_id=entity.id,
+                author_id=None,
+                action="import",
+                status="approved",
+                patch=texts,
+                comment="Text refreshed by import.",
+                reviewed_at=datetime.now(UTC),
+            )
+            revision.diff = apply_changes(session, entity, texts, source="import")
+            session.add(revision)
+            changed = True
 
     was, wanted = entity.visibility, row["visibility"]
     released = (was, wanted) == ("held", "public") and not _held_by_an_editor(session, entity)
