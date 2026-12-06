@@ -200,7 +200,13 @@ def test_write_routes_are_rate_limited(login, seeded, monkeypatch):
 def test_planet_is_saved_to_the_account(login, anon):
     assert anon.get("/api/auth/planet").status_code == 401
     member = login("member")
-    assert member.get("/api/auth/planet").json() == {"name": "", "galaxy": "", "found": {}}
+    empty = {"day": "", "done": [], "custom": []}
+    assert member.get("/api/auth/planet").json() == {
+        "name": "",
+        "galaxy": "",
+        "found": {},
+        "daily": empty,
+    }
     body = {
         "name": "  Clover Hollow ",
         "galaxy": "planetoid.hexia",
@@ -208,7 +214,11 @@ def test_planet_is_saved_to_the_account(login, anon):
     }
     saved = member.post("/api/auth/planet", json=body)
     assert saved.status_code == 200 and saved.json()["name"] == "Clover Hollow"
-    assert member.get("/api/auth/planet").json() == {**body, "name": "Clover Hollow"}
+    assert member.get("/api/auth/planet").json() == {
+        **body,
+        "name": "Clover Hollow",
+        "daily": empty,
+    }
     assert login("editor").get("/api/auth/planet").json()["found"] == {}
 
 
@@ -221,3 +231,75 @@ def test_planet_rejects_bad_input(login):
         {"found": {"x" * 121: "neighbor"}},
     ):
         assert member.post("/api/auth/planet", json=body).status_code == 422, body
+
+
+def test_daily_list_is_saved_with_the_planet(login):
+    member = login("member")
+    assert member.get("/api/auth/planet").json()["daily"] == {"day": "", "done": [], "custom": []}
+    daily = {"day": "2026-12-06", "done": ["water", "custom:0"], "custom": ["  Feed the koi "]}
+    saved = member.post("/api/auth/planet", json={"daily": daily})
+    assert saved.status_code == 200
+    assert member.get("/api/auth/planet").json()["daily"] == {**daily, "custom": ["Feed the koi"]}
+    for bad in ({"custom": ["x" * 61]}, {"custom": [""]}, {"custom": ["a"] * 21}, {"done": [""]}):
+        assert member.post("/api/auth/planet", json={"daily": bad}).status_code == 422, bad
+
+
+def test_push_subscriptions_and_the_reset_notice(login, anon, db, monkeypatch):
+    from app.config import get_settings
+    from app.models import PushSubscription
+    from app.services import push
+
+    public, private = push.new_keys()
+    member = login("member")
+    sub = {
+        "endpoint": "https://push.test/abc",
+        "p256dh": "k" * 40,
+        "auth": "a" * 16,
+        "locale": "jpn",
+    }
+    assert anon.get("/api/auth/push").status_code == 401
+    assert member.post("/api/auth/push", json=sub).status_code == 503
+
+    monkeypatch.setattr(get_settings(), "vapid_public_key", public)
+    monkeypatch.setattr(get_settings(), "vapid_private_key", private)
+    assert member.get("/api/auth/push").json() == {
+        "available": True,
+        "publicKey": public,
+        "endpoints": [],
+    }
+    assert member.post("/api/auth/push", json=sub).json() == {"subscribed": True}
+    assert member.post("/api/auth/push", json=sub).json() == {"subscribed": True}
+    assert member.post("/api/auth/push", json={**sub, "endpoint": "http://x"}).status_code == 422
+    assert member.get("/api/auth/push").json()["endpoints"] == [sub["endpoint"]]
+
+    gone = {**sub, "endpoint": "https://push.test/gone"}
+    assert login("editor").post("/api/auth/push", json=gone).status_code == 200
+    sent = []
+
+    class Gone:
+        status_code = 410
+
+    def fake(subscription_info, data, **kwargs):
+        if subscription_info["endpoint"].endswith("/gone"):
+            raise push.WebPushException("gone", response=Gone())
+        sent.append((subscription_info["endpoint"], data, kwargs["vapid_claims"]))
+
+    monkeypatch.setattr(push, "webpush", fake)
+    assert push.send_reset(db) == {"sent": 1, "removed": 1, "failed": 0}
+    assert sent[0][0] == sub["endpoint"] and "デイリーリセット" in sent[0][1]
+    assert sent[0][2] == {"sub": "https://miracleparade.com"}
+    assert db.query(PushSubscription).count() == 1
+
+    assert member.post("/api/auth/push/remove", json={"endpoint": sub["endpoint"]}).json() == {
+        "subscribed": False
+    }
+    assert db.query(PushSubscription).count() == 0
+
+
+def test_seconds_until_reset():
+    from datetime import UTC, datetime
+
+    from app.services import push
+
+    assert push.seconds_until_reset(datetime(2026, 12, 6, 10, 59, 0, tzinfo=UTC)) == 60
+    assert push.seconds_until_reset(datetime(2026, 12, 6, 11, 0, 0, tzinfo=UTC)) == 86400

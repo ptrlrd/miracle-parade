@@ -11,3 +11,5 @@ MP_DISCORD_REVIEW_WEBHOOK_URL=op://Miracle Parade/Discord/review webhook url
 # Optional: leave the item fields empty in 1Password to keep these off.
 MP_CURRENT_PATCH=
 MP_SENTRY_DSN=
+MP_VAPID_PUBLIC_KEY=op://Miracle Parade/Web Push/public key
+MP_VAPID_PRIVATE_KEY=op://Miracle Parade/Web Push/private key

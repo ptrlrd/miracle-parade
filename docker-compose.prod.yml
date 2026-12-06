@@ -44,6 +44,8 @@ services:
       MP_DISCORD_REVIEW_WEBHOOK_URL: ${MP_DISCORD_REVIEW_WEBHOOK_URL:-}
       MP_CURRENT_PATCH: ${MP_CURRENT_PATCH:-}
       MP_SENTRY_DSN: ${MP_SENTRY_DSN:-}
+      MP_VAPID_PUBLIC_KEY: ${MP_VAPID_PUBLIC_KEY:-}
+      MP_VAPID_PRIVATE_KEY: ${MP_VAPID_PRIVATE_KEY:-}
     command: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8820"
     depends_on:
       db:
@@ -87,6 +89,23 @@ services:
       MP_DATABASE_URL: postgresql+psycopg://mp:${MP_DB_PASSWORD}@db:5432/miracleparade
       MP_SECRET_KEY: ${MP_SECRET_KEY}
     command: sh -c "while true; do python -m app.cli sync-news || true; sleep 1800; done"
+    depends_on:
+      backend:
+        condition: service_healthy
+    logging: *logging
+
+  reset-push:
+    image: ptrlrd/miracle-parade:backend-latest
+    container_name: miracleparade-reset-push
+    restart: unless-stopped
+    environment:
+      MP_ENVIRONMENT: production
+      MP_COOKIE_SECURE: "true"
+      MP_DATABASE_URL: postgresql+psycopg://mp:${MP_DB_PASSWORD}@db:5432/miracleparade
+      MP_SECRET_KEY: ${MP_SECRET_KEY}
+      MP_VAPID_PUBLIC_KEY: ${MP_VAPID_PUBLIC_KEY:-}
+      MP_VAPID_PRIVATE_KEY: ${MP_VAPID_PRIVATE_KEY:-}
+    command: sh -c "while true; do python -m app.cli reset-push || sleep 60; done"
     depends_on:
       backend:
         condition: service_healthy

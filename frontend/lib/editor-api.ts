@@ -21,6 +21,20 @@ export interface PlanetProfile {
   name: string;
   galaxy: string;
   found: Record<string, string>;
+  daily: { day: string; done: string[]; custom: string[] };
+}
+
+export interface PushState {
+  available: boolean;
+  publicKey: string;
+  endpoints: string[];
+}
+
+export interface PushKeys {
+  endpoint: string;
+  p256dh: string;
+  auth: string;
+  locale: string;
 }
 
 export type EditorEntity = Entity & {
@@ -137,6 +151,10 @@ export const editorApi = {
   signOut: () => call<void>("POST", "/api/auth/logout"),
   planet: () => call<PlanetProfile>("GET", "/api/auth/planet"),
   savePlanet: (body: PlanetProfile) => call<PlanetProfile>("POST", "/api/auth/planet", body),
+  pushState: () => call<PushState>("GET", "/api/auth/push"),
+  pushSubscribe: (body: PushKeys) => call<{ subscribed: boolean }>("POST", "/api/auth/push", body),
+  pushUnsubscribe: (endpoint: string) =>
+    call<{ subscribed: boolean }>("POST", "/api/auth/push/remove", { endpoint }),
 
   namingQueue: (params: { kind?: EntityKind; limit?: number; offset?: number } = {}) =>
     call<{ total: number; items: EditorEntity[] }>(

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { DAILY_EVENT, readDaily, writeDaily } from "@/app/components/daily/daily-store";
 import { FOUND_EVENT, readFound, replaceFound } from "@/app/components/found/found-store";
 import {
   PLANET_EVENT,
@@ -14,6 +15,7 @@ import type { EntityKind } from "@/types/game-data";
 import { setSignOutSteps, useAccount } from "./account-store";
 
 const SYNC_KEY = "mp-sync";
+const EMPTY_DAILY = { day: "", done: [], custom: [] };
 const PUSH_DELAY = 1500;
 
 interface SyncState {
@@ -47,7 +49,12 @@ function forgetSync(): void {
 }
 
 function localProfile(): PlanetProfile {
-  return { name: readPlanetName(), galaxy: readMyPlanet(), found: { ...readFound() } };
+  return {
+    name: readPlanetName(),
+    galaxy: readMyPlanet(),
+    found: { ...readFound() },
+    daily: readDaily(),
+  };
 }
 
 export function PlanetSync() {
@@ -67,6 +74,7 @@ export function PlanetSync() {
       setPlanetName(profile.name);
       setMyPlanet(profile.galaxy);
       replaceFound(profile.found as Record<string, EntityKind>);
+      writeDaily(profile.daily ?? EMPTY_DAILY);
       applying = false;
     };
 
@@ -101,6 +109,11 @@ export function PlanetSync() {
           name: mine.name || server.name,
           galaxy: mine.galaxy || server.galaxy,
           found: { ...server.found, ...mine.found },
+          daily: {
+            day: mine.daily.day || server.daily?.day || "",
+            done: mine.daily.day ? mine.daily.done : (server.daily?.done ?? []),
+            custom: [...new Set([...(server.daily?.custom ?? []), ...mine.daily.custom])].slice(0, 20),
+          },
         });
         writeSync({ user: userId, dirty: true });
         await push();
@@ -118,13 +131,14 @@ export function PlanetSync() {
       },
       after: () => {
         if (readSync()?.dirty) return;
-        apply({ name: "", galaxy: "", found: {} });
+        apply({ name: "", galaxy: "", found: {}, daily: EMPTY_DAILY });
         forgetSync();
       },
     };
 
     window.addEventListener(FOUND_EVENT, onChange);
     window.addEventListener(PLANET_EVENT, onChange);
+    window.addEventListener(DAILY_EVENT, onChange);
     setSignOutSteps(steps);
     void start();
     return () => {
@@ -133,6 +147,7 @@ export function PlanetSync() {
       window.clearTimeout(timer);
       window.removeEventListener(FOUND_EVENT, onChange);
       window.removeEventListener(PLANET_EVENT, onChange);
+      window.removeEventListener(DAILY_EVENT, onChange);
     };
   }, [userId]);
 

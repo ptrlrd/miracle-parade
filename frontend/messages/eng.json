@@ -347,7 +347,7 @@
       "calendar": "Birthdays, seasons",
       "news": "Official announcements",
       "guides": "Getting started, tips",
-      "tools": "Planner, trackers",
+      "tools": "Daily tracker, reminders",
       "changelog": "What each patch changed",
       "data": "Shops, achievements, friendship"
     },
@@ -840,7 +840,7 @@
     },
     "browser": {
       "title": "Your lists",
-      "body": "What you mark as found, your planet's name and the planet you pick are saved to your account so they follow you between devices; nobody else can see them. A copy is kept in your browser while you are signed in and cleared when you sign out."
+      "body": "What you mark as found, your planet's name, the planet you pick and your daily list are saved to your account so they follow you between devices; nobody else can see them. A copy is kept in your browser while you are signed in and cleared when you sign out. If you turn on reset reminders, we store the address your browser gives us for sending notifications to that device, and delete it when you turn them off."
     },
     "signIn": {
       "title": "Signing in",
@@ -918,5 +918,90 @@
     "later": "Not now",
     "done": "Got it",
     "install": "Add it"
+  },
+  "daily": {
+    "pageTitle": "Daily Tracker",
+    "title": "Daily tracker",
+    "lead": "Tick off what you have done today. The list clears itself at the daily reset.",
+    "progress": "Today's progress",
+    "allDone": "All done for today",
+    "resetsIn": "Resets in",
+    "yoursTitle": "Your own tasks",
+    "yoursPlaceholder": "Something you do every day",
+    "add": "Add",
+    "yoursSignIn": "Sign in to add your own tasks to the list.",
+    "yoursFull": "You have {count} of your own tasks, which is the most the list holds.",
+    "signIn": "Sign in",
+    "remove": "Remove {task}",
+    "savedAccount": "Saved to your account, so the list follows you between devices.",
+    "savedBrowser": "Your ticks are kept in this browser. Sign in to keep them on your account.",
+    "alertsTitle": "Reset reminder",
+    "alertsOn": "Turn on reminders",
+    "alertsOff": "Turn off reminders",
+    "alertsSignIn": "Sign in to get a notification when the daily reset happens.",
+    "alerts": {
+      "off": "Get a notification on this device when the daily reset happens.",
+      "on": "Reminders are on for this device. You will get one notification at each daily reset.",
+      "blocked": "Notifications are blocked for this site in your browser settings. Allow them there, then come back.",
+      "unsupported": "This browser cannot show notifications from websites. On an iPhone, add Miracle Parade to your home screen first and open it from there.",
+      "unavailable": "Reminders are not available right now."
+    },
+    "tasks": {
+      "water": {
+        "title": "Water your crops and flowers",
+        "hint": "Daily watering keeps crops growing and gives flowers a chance to breed."
+      },
+      "glenn": {
+        "title": "Check Glenn's Goods",
+        "hint": "See today's stock and sell your spare catches."
+      },
+      "diy": {
+        "title": "Daily DIY for Glenn",
+        "hint": "His daily crafting request."
+      },
+      "stardash": {
+        "title": "StarDash",
+        "hint": "On your Phone."
+      },
+      "neighbors": {
+        "title": "Talk to your neighbors",
+        "hint": "Chat, and give a gift to raise your Bond."
+      },
+      "mors": {
+        "title": "Mors's daily trivia",
+        "hint": "Once your Omni Gallery is built."
+      },
+      "footprints": {
+        "title": "Footprints Journal",
+        "hint": "Finish today's Footprint tasks."
+      },
+      "pass": {
+        "title": "Claim your daily Lucasprouts",
+        "hint": "If you have the Planet Nurturing Pass."
+      },
+      "market": {
+        "title": "Check the crop demand board",
+        "hint": "At the Galactic Bazaar."
+      }
+    },
+    "moreTitle": "More tools",
+    "more": {
+      "calendar": {
+        "title": "Calendar",
+        "body": "Birthdays, seasons and market windows."
+      },
+      "data": {
+        "title": "Data tables",
+        "body": "Shops, achievements, sizes and more."
+      },
+      "codes": {
+        "title": "Redeem codes",
+        "body": "One-tap links to the official redeem page."
+      },
+      "planet": {
+        "title": "My planet",
+        "body": "Your neighbors and what you have found."
+      }
+    }
   }
 }

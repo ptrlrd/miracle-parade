@@ -35,6 +35,9 @@ class Settings(BaseSettings):
     create_rate_limit_per_minute: int = 3
     max_pending_per_member: int = 20
     sentry_dsn: str = ""
+    vapid_public_key: str = ""
+    vapid_private_key: str = ""
+    vapid_subject: str = "https://miracleparade.com"
     public_cache_seconds: int = 60
 
     @property

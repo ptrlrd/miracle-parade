@@ -229,6 +229,7 @@ The public API and the tests need no configuration. Everything is read from `MP_
 | `MP_WRITE_RATE_LIMIT_PER_MINUTE`, `MP_CREATE_RATE_LIMIT_PER_MINUTE` | Rate limits per account for edits, and for new guides and entries |
 | `MP_PUBLIC_CACHE_SECONDS` | Cache lifetime on `/v1` answers |
 | `MP_SENTRY_DSN` | Error reporting. Empty is off |
+| `MP_VAPID_PUBLIC_KEY`, `MP_VAPID_PRIVATE_KEY` | Key pair for daily reset notifications (`python -m app.cli vapid-keys` prints one). Empty is off |
 
 The site reads one variable, `MP_API_URL`: the backend's address.
 

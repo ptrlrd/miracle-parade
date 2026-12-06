@@ -3,6 +3,7 @@ from typing import Any
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import RedirectResponse, Response
 from pydantic import BaseModel, Field, field_validator
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
@@ -16,8 +17,10 @@ from app.deps import (
 )
 from app.discord import DiscordClient, DiscordError, get_discord_client
 from app.kinds import ENTITY_KINDS
+from app.models import PushSubscription
 from app.security import new_token, same, sign_oauth_state, sign_session, unsign_oauth_state
 from app.services import auth as auth_service
+from app.services import push
 
 router = APIRouter(prefix="/api", tags=["auth"])
 
@@ -26,10 +29,43 @@ MAX_FOUND = 10_000
 MAX_ID = 120
 
 
+class DailyIn(BaseModel):
+    day: str = Field("", max_length=10)
+    done: list[str] = Field(default_factory=list, max_length=80)
+    custom: list[str] = Field(default_factory=list, max_length=20)
+
+    @field_validator("done")
+    @classmethod
+    def _short_ids(cls, value: list[str]) -> list[str]:
+        if any(not item or len(item) > 80 for item in value):
+            raise ValueError("Bad task id.")
+        return value
+
+    @field_validator("custom")
+    @classmethod
+    def _short_tasks(cls, value: list[str]) -> list[str]:
+        cleaned = [item.strip() for item in value]
+        if any(not item or len(item) > 60 for item in cleaned):
+            raise ValueError("A task needs 1 to 60 characters.")
+        return cleaned
+
+
+class PushIn(BaseModel):
+    endpoint: str = Field(min_length=10, max_length=1000, pattern=r"^https://")
+    p256dh: str = Field(min_length=10, max_length=200)
+    auth: str = Field(min_length=4, max_length=100)
+    locale: str = Field("eng", max_length=8)
+
+
+class PushOut(BaseModel):
+    endpoint: str = Field(max_length=1000)
+
+
 class PlanetIn(BaseModel):
     name: str = Field("", max_length=40)
     galaxy: str = Field("", max_length=MAX_ID)
     found: dict[str, str] = Field(default_factory=dict)
+    daily: "DailyIn" = Field(default_factory=lambda: DailyIn())
 
     @field_validator("name", "galaxy")
     @classmethod
@@ -52,6 +88,7 @@ def _planet(stored: dict[str, Any]) -> dict[str, Any]:
         "name": stored.get("name", ""),
         "galaxy": stored.get("galaxy", ""),
         "found": stored.get("found", {}),
+        "daily": {"day": "", "done": [], "custom": [], **(stored.get("daily") or {})},
     }
 
 
@@ -169,3 +206,75 @@ def save_planet(
     principal.user.planet = body.model_dump()
     db.commit()
     return _planet(principal.user.planet)
+
+
+MAX_DEVICES = 10
+
+
+@router.get("/auth/push")
+def push_state(
+    principal: Principal = Depends(require_principal), db: Session = Depends(get_session)
+) -> dict[str, Any]:
+    endpoints = db.scalars(
+        select(PushSubscription.endpoint).where(PushSubscription.user_id == principal.user.id)
+    ).all()
+    return {
+        "available": push.enabled(),
+        "publicKey": get_settings().vapid_public_key,
+        "endpoints": list(endpoints),
+    }
+
+
+@router.post("/auth/push")
+def push_subscribe(
+    body: PushIn,
+    request: Request,
+    principal: Principal = Depends(require_principal),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    check_csrf(request, principal)
+    write_limiter.check(f"push:{principal.user.id}", get_settings().write_rate_limit_per_minute)
+    if not push.enabled():
+        raise HTTPException(503, "Notifications are not set up.")
+    existing = db.scalar(select(PushSubscription).where(PushSubscription.endpoint == body.endpoint))
+    mine = db.scalars(
+        select(PushSubscription).where(PushSubscription.user_id == principal.user.id)
+    ).all()
+    if existing is None and len(mine) >= MAX_DEVICES:
+        raise HTTPException(409, "Too many devices. Turn notifications off on one first.")
+    locale = body.locale if body.locale in get_settings().locale_list else "eng"
+    if existing is None:
+        db.add(
+            PushSubscription(
+                user_id=principal.user.id,
+                endpoint=body.endpoint,
+                p256dh=body.p256dh,
+                auth=body.auth,
+                locale=locale,
+            )
+        )
+    else:
+        existing.user_id = principal.user.id
+        existing.p256dh, existing.auth, existing.locale = body.p256dh, body.auth, locale
+    db.commit()
+    return {"subscribed": True}
+
+
+@router.post("/auth/push/remove")
+def push_unsubscribe(
+    body: PushOut,
+    request: Request,
+    principal: Principal = Depends(require_principal),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    check_csrf(request, principal)
+    sub = db.scalar(
+        select(PushSubscription).where(
+            PushSubscription.endpoint == body.endpoint,
+            PushSubscription.user_id == principal.user.id,
+        )
+    )
+    if sub is not None:
+        db.delete(sub)
+        db.commit()
+    return {"subscribed": False}

@@ -117,11 +117,11 @@ else
 fi
 
 log "  deploying $COMPOSE_FILE"
-docker compose -f "$COMPOSE_FILE" pull backend frontend news-sync >> "$LOG" 2>&1
+docker compose -f "$COMPOSE_FILE" pull backend frontend news-sync reset-push >> "$LOG" 2>&1
 keep_previous
 
 docker compose -f "$COMPOSE_FILE" up -d db backup >> "$LOG" 2>&1
-docker compose -f "$COMPOSE_FILE" up -d --force-recreate backend frontend news-sync >> "$LOG" 2>&1
+docker compose -f "$COMPOSE_FILE" up -d --force-recreate backend frontend news-sync reset-push >> "$LOG" 2>&1
 
 for name in miracleparade-backend miracleparade-frontend; do
   if wait_healthy "$name"; then

@@ -61,7 +61,7 @@ IMAGE="ptrlrd/miracle-parade"
 COMPONENTS="backend frontend"
 COMPOSE="docker-compose.prod.yml"
 
-docker compose -f "$COMPOSE" pull backend frontend news-sync
+docker compose -f "$COMPOSE" pull backend frontend news-sync reset-push
 changed=0
 for c in $COMPONENTS; do
     running=$(docker inspect --format '{{.Image}}' "miracleparade-$c" 2>/dev/null || true)
@@ -78,7 +78,7 @@ if [ "$changed" = "1" ]; then
     done
 fi
 docker compose -f "$COMPOSE" up -d db backup
-docker compose -f "$COMPOSE" up -d --force-recreate backend frontend news-sync
+docker compose -f "$COMPOSE" up -d --force-recreate backend frontend news-sync reset-push
 
 for name in miracleparade-backend miracleparade-frontend; do
     for _ in $(seq 1 90); do

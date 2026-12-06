@@ -1,12 +1,14 @@
 import argparse
 import json
 import sys
+import time
 from pathlib import Path
 
 from app.config import get_settings
 from app.db import SessionLocal
 from app.security import sign_session
 from app.services import auth as auth_service
+from app.services import push
 from app.services.editing import ALL_SCOPES
 from app.services.importer import ImportError_, import_data
 from app.services.news import NewsSyncError, sync_news
@@ -29,6 +31,9 @@ def main(argv: list[str] | None = None) -> int:
     revoke = commands.add_parser("revoke-bot-keys", help="revoke every key of a bot account")
     revoke.add_argument("name")
 
+    commands.add_parser("vapid-keys", help="print a new key pair for web push")
+    commands.add_parser("reset-push", help="wait for the daily reset, then notify subscribers")
+    commands.add_parser("send-reset-push", help="notify subscribers of the daily reset now")
     dev = commands.add_parser(
         "dev-session",
         help="development only: sign a local test account in without Discord",
@@ -72,6 +77,14 @@ def main(argv: list[str] | None = None) -> int:
             count = auth_service.revoke_keys(session, args.name)
             session.commit()
             print(f"Revoked {count} key(s).")
+        elif args.command == "vapid-keys":
+            public, private = push.new_keys()
+            print(f"MP_VAPID_PUBLIC_KEY={public}")
+            print(f"MP_VAPID_PRIVATE_KEY={private}")
+        elif args.command in ("reset-push", "send-reset-push"):
+            if args.command == "reset-push":
+                time.sleep(push.seconds_until_reset() + 5)
+            print(json.dumps(push.send_reset(session)))
         elif args.command == "dev-session":
             if get_settings().environment != "development":
                 print("dev-session only runs with MP_ENVIRONMENT=development.", file=sys.stderr)
