@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
+import DailyReset from "@/app/components/home/DailyReset";
 import { FoundNote } from "@/app/components/home/FoundNote";
 import NextBirthday from "@/app/components/home/NextBirthday";
 import TodayCard from "@/app/components/home/TodayCard";
@@ -258,6 +259,11 @@ export default async function HomePage() {
           </div>
 
           <div className="grid content-start gap-4 sm:gap-5">
+            <section aria-labelledby="home-reset" className="panel">
+              <LeafHeading id="home-reset" title={t("home.resetTitle")} tone="starsea" />
+              <DailyReset />
+            </section>
+
             <section aria-labelledby="home-birthday" className="panel">
               <LeafHeading id="home-birthday" title={t("home.birthdayTitle")} tone="action" />
               <NextBirthday neighbors={birthdayNeighbors} />
