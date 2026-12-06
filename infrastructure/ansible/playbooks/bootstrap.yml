@@ -86,7 +86,6 @@
         - "{{ mp_dir }}/backups"
         - "{{ remote_nginx_dir }}"
         - "{{ remote_nginx_dir }}/logs"
-        - "{{ remote_icons_dir }}"
 
     - name: Ensure the shared nginx network exists
       shell: docker network inspect {{ nginx_network }} >/dev/null 2>&1 || docker network create {{ nginx_network }}

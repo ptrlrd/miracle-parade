@@ -103,14 +103,6 @@ http {
             return 302 https://cdn.miracleparade.com/icons/site-icon.png;
         }
 
-        location /game/icons/ {
-            alias /var/www/game/icons/;
-            expires 7d;
-            access_log off;
-            add_header X-Content-Type-Options nosniff always;
-            add_header Access-Control-Allow-Origin * always;
-        }
-
         location = /metrics {
             allow {{ metrics_monitor_ip }};
             deny all;

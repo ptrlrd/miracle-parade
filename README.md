@@ -1,3 +1,9 @@
+<p align="center">
+  <a href="https://miracleparade.com">
+    <img src="https://cdn.miracleparade.com/icons/share.jpg" alt="Miracle Parade: wiki and community database" width="720" />
+  </a>
+</p>
+
 # Miracle Parade
 
 A community wiki, database and public API for **Petit Planet**: neighbors, creatures, crops, furniture, recipes, planets, guides and news. English and Japanese.
