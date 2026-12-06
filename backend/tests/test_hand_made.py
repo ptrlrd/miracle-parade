@@ -11,7 +11,7 @@ ENTRY = {
 
 
 def test_an_editor_can_add_an_entry_and_it_is_reviewed(anon, login, seeded):
-    editor, senior = login("editor"), login("senior_editor")
+    editor, senior = login("member"), login("editor")
     made = editor.post("/api/editor/entries", json=ENTRY)
     assert made.status_code == 201, made.text
     key, revision = made.json()["key"], made.json()["revision"]
@@ -30,9 +30,8 @@ def test_an_editor_can_add_an_entry_and_it_is_reviewed(anon, login, seeded):
 
 
 def test_rules_for_hand_made_entries(login, seeded):
-    editor = login("editor")
+    editor = login("member")
     post = lambda body: editor.post("/api/editor/entries", json=body).status_code  # noqa: E731
-    assert login("reader").post("/api/editor/entries", json=ENTRY).status_code == 403
     assert post({**ENTRY, "kind": "dragon"}) == 422
     assert post({**ENTRY, "name": {"jpn": "ユキガ"}}) == 422
     assert post({**ENTRY, "facts": {}}) == 422
@@ -42,7 +41,7 @@ def test_rules_for_hand_made_entries(login, seeded):
 
 
 def test_an_import_takes_over_a_hand_made_entry(anon, login, seeded, db):
-    senior = login("senior_editor")
+    senior = login("editor")
     key = senior.post("/api/editor/entries", json=ENTRY).json()["key"]
     assert anon.get("/api/critter/snow-moth").json()["community"] is True
 

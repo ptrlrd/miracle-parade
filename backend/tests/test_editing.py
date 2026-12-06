@@ -17,26 +17,24 @@ def entity(db, key: str) -> Entity:
     return db.scalars(select(Entity).where(Entity.key == key)).one()
 
 
-def test_anonymous_and_reader_cannot_write_or_see_editor_views(anon, login, seeded, db):
+def test_anonymous_cannot_write_and_members_can_only_suggest(anon, login, seeded, db):
     edit = {"description": {"eng": "Vandalised."}}
     assert anon.post(f"{KOI}/edits", json=edit).status_code == 401
     assert anon.get("/api/editor/naming-queue").status_code == 401
-    reader = login("reader")
-    assert reader.post(f"{KOI}/edits", json=edit).status_code == 403
-    assert reader.post(f"{KOI}/visibility", json={"visibility": "held"}).status_code == 403
-    for url in ["/api/editor/naming-queue", "/api/editor/review-queue", f"{KOI}/history", KOI]:
-        assert reader.get(url).status_code == 403, url
-    assert db.scalars(select(Revision)).all() == []
+    member = login("member")
+    assert member.post(f"{KOI}/visibility", json={"visibility": "held"}).status_code == 403
+    assert member.get("/api/editor/review-queue").status_code == 403
+    for url in ["/api/editor/naming-queue", f"{KOI}/history", KOI]:
+        assert member.get(url).status_code == 200, url
+    sent = member.post(f"{KOI}/edits", json=edit)
+    assert sent.status_code == 201 and sent.json()["status"] == "pending"
     assert entity(db, "critter.starlit-koi").description["eng"] != "Vandalised."
 
 
 def test_roles_are_enforced_in_the_service_layer_too(seeded, db):
-    reader = editing.Actor(uuid.uuid4(), "reader")
-    with pytest.raises(editing.Forbidden):
-        editing.submit_edit(db, reader, "critter.starlit-koi", {"description": {"eng": "x"}})
-    editor = editing.Actor(uuid.uuid4(), "editor")
+    member = editing.Actor(uuid.uuid4(), "member")
     admin_bot = editing.Actor(uuid.uuid4(), "admin", is_bot=True, scopes=frozenset(["edits:write"]))
-    for actor in (editor, admin_bot):
+    for actor in (member, admin_bot):
         with pytest.raises(editing.Forbidden):
             editing.set_visibility(db, actor, "critter.starlit-koi", "held")
         with pytest.raises(editing.Forbidden):
@@ -49,8 +47,63 @@ def test_roles_are_enforced_in_the_service_layer_too(seeded, db):
             editing.review_queue(db, actor)
 
 
+def test_a_member_cannot_flood_the_review_queue(login, seeded, monkeypatch):
+    from app.config import get_settings
+
+    monkeypatch.setattr(get_settings(), "max_pending_per_member", 2)
+    member = login("member")
+    for n in range(2):
+        sent = member.post(f"{KOI}/edits", json={"description": {"eng": f"Try {n}."}})
+        assert sent.status_code == 201
+    refused = member.post(f"{KOI}/edits", json={"description": {"eng": "Try 3."}})
+    assert refused.status_code == 409
+    editor = login("editor")
+    for n in range(3):
+        sent = editor.post(f"{KOI}/edits", json={"description": {"eng": f"Edit {n}."}})
+        assert sent.status_code == 201 and sent.json()["status"] == "approved"
+
+
+def test_suggestions_and_decisions_are_announced_in_discord(login, seeded, monkeypatch):
+    from app.config import get_settings
+    from app.services import notify
+
+    sent = []
+    monkeypatch.setattr(get_settings(), "discord_review_webhook_url", "https://discord.test/hook")
+    monkeypatch.setattr(notify.httpx, "post", lambda url, json, timeout: sent.append(json) or Ok())
+
+    member, editor = login("member"), login("editor")
+    edit = {"description": {"eng": "Shimmers."}, "comment": "Seen in game @everyone"}
+    revision = member.post(f"{KOI}/edits", json=edit).json()
+    assert len(sent) == 1
+    text = sent[0]["content"]
+    assert "**member** suggested an edit to the critter **Starlit Koi** (description)." in text
+    assert "> Seen in game @everyone" in text and "/contribute/review" in text
+    assert sent[0]["allowed_mentions"] == {"parse": []}
+
+    editor.post(f"{KOI}/edits", json={"notes": {"eng": "Direct."}})
+    assert len(sent) == 1
+
+    editor.post(f"/api/editor/edits/{revision['id']}/approve")
+    assert (
+        "**editor** approved the suggestion by **member** for **Starlit Koi**."
+        in sent[1]["content"]
+    )
+
+    guide = {"name": {"eng": "Fishing Basics"}, "notes": {"eng": "Cast."}}
+    made = member.post("/api/editor/guides", json=guide).json()
+    assert "suggested a new guide **Fishing Basics**" in sent[2]["content"]
+    editor.post(f"/api/editor/edits/{made['revision']['id']}/reject", json={"note": "Too short."})
+    assert "declined the suggestion by **member** for **Fishing Basics**" in sent[3]["content"]
+    assert "> Too short." in sent[3]["content"]
+
+
+class Ok:
+    def raise_for_status(self):
+        return None
+
+
 def test_editor_edit_is_pending_and_invisible_until_approved(anon, login, seeded):
-    editor, senior = login("editor"), login("senior_editor")
+    editor, senior = login("member"), login("editor")
     response = editor.post(
         f"{KOI}/edits",
         json={"description": {"eng": "Shimmers at night."}, "override": {"sellPrice": 500}},
@@ -77,7 +130,7 @@ def test_editor_edit_is_pending_and_invisible_until_approved(anon, login, seeded
     approved = senior.post(f"/api/editor/edits/{revision['id']}/approve", json={"note": "ok"})
     assert approved.status_code == 200
     assert approved.json()["status"] == "approved"
-    assert approved.json()["reviewer"]["username"] == "senior_editor"
+    assert approved.json()["reviewer"]["username"] == "editor"
     public = anon.get("/api/critter/starlit-koi").json()
     assert public["description"]["eng"] == "Shimmers at night."
     assert public["sellPrice"] == {"game": 450, "override": 500, "value": 500}
@@ -88,7 +141,7 @@ def test_editor_edit_is_pending_and_invisible_until_approved(anon, login, seeded
 
 
 def test_rejected_edit_needs_a_note_and_never_goes_live(anon, login, seeded):
-    editor, admin = login("editor"), login("admin")
+    editor, admin = login("member"), login("admin")
     revision = editor.post(f"{KOI}/edits", json={"name": {"eng": "Starlight Koi"}}).json()
     assert admin.post(f"/api/editor/edits/{revision['id']}/reject", json={}).status_code == 422
     rejected = admin.post(
@@ -102,7 +155,7 @@ def test_rejected_edit_needs_a_note_and_never_goes_live(anon, login, seeded):
 
 
 def test_senior_and_admin_edits_are_live_at_once(anon, login, seeded):
-    for role, text in [("senior_editor", "Senior text."), ("admin", "Admin text.")]:
+    for role, text in [("editor", "Senior text."), ("admin", "Admin text.")]:
         user = login(role)
         revision = user.post(
             f"{KOI}/edits", json={"description": {"eng": text}, "comment": "seen in game"}
@@ -114,7 +167,7 @@ def test_senior_and_admin_edits_are_live_at_once(anon, login, seeded):
 
 
 def test_bot_edit_is_always_pending_whatever_its_role(anon, login, make_bot, seeded, db):
-    for role in ["editor", "senior_editor", "admin"]:
+    for role in ["member", "editor", "admin"]:
         bot = make_bot(role=role, name=f"bot-{role}")
         response = bot.post(f"{KOI}/edits", json={"notes": {"eng": f"Note from {role} bot."}})
         assert response.status_code == 201
@@ -125,7 +178,7 @@ def test_bot_edit_is_always_pending_whatever_its_role(anon, login, make_bot, see
         assert bot.post(f"{KOI}/visibility", json={"visibility": "held"}).status_code == 403
         assert bot.get("/api/editor/review-queue").status_code == 403
     assert {r.status for r in db.scalars(select(Revision))} == {"pending"}
-    senior = login("senior_editor")
+    senior = login("editor")
     queue = senior.get("/api/editor/review-queue").json()
     assert len(queue) == 3
     assert senior.post(f"/api/editor/edits/{queue[0]['id']}/approve").status_code == 200
@@ -133,7 +186,7 @@ def test_bot_edit_is_always_pending_whatever_its_role(anon, login, make_bot, see
 
 
 def test_naming_queue_lists_unnamed_entities_with_their_facts(login, seeded):
-    editor = login("editor")
+    editor = login("member")
     queue = editor.get("/api/editor/naming-queue").json()
     assert queue["total"] == 1
     item = queue["items"][0]
@@ -147,7 +200,7 @@ def test_naming_queue_lists_unnamed_entities_with_their_facts(login, seeded):
 
 
 def test_naming_an_unnamed_entity_publishes_it_on_approval(anon, login, seeded):
-    editor, senior = login("editor"), login("senior_editor")
+    editor, senior = login("member"), login("editor")
     revision = editor.post(
         f"{UNNAMED}/edits",
         json={
@@ -178,7 +231,7 @@ def test_naming_an_unnamed_entity_publishes_it_on_approval(anon, login, seeded):
 
 
 def test_a_name_without_english_does_not_publish(anon, login, seeded, db):
-    senior = login("senior_editor")
+    senior = login("editor")
     revision = senior.post(f"{UNNAMED}/edits", json={"name": {"jpn": "ガラスメダカ"}}).json()
     assert revision["status"] == "approved"
     assert entity(db, UNNAMED_KEY).visibility == "unnamed"
@@ -186,7 +239,7 @@ def test_a_name_without_english_does_not_publish(anon, login, seeded, db):
 
 
 def test_dormant_cannot_be_published_by_any_edit(anon, login, seeded, db):
-    editor, senior, admin = login("editor"), login("senior_editor"), login("admin")
+    editor, senior, admin = login("member"), login("editor"), login("admin")
     dormant = "/api/editor/entities/critter.void-ray"
     assert editor.get(dormant).status_code == 404
     assert editor.post(f"{dormant}/edits", json={"name": {"eng": "Void Manta"}}).status_code == 404
@@ -203,7 +256,7 @@ def test_dormant_cannot_be_published_by_any_edit(anon, login, seeded, db):
 
 
 def test_reverting_a_move_to_dormant_cannot_lift_it_either(login, seeded, db):
-    senior = login("senior_editor")
+    senior = login("editor")
     hide = senior.post(f"{KOI}/visibility", json={"visibility": "dormant"}).json()
     assert entity(db, "critter.starlit-koi").visibility == "dormant"
     assert senior.post(f"/api/editor/revisions/{hide['id']}/revert").status_code == 409
@@ -211,7 +264,7 @@ def test_reverting_a_move_to_dormant_cannot_lift_it_either(login, seeded, db):
 
 
 def test_only_senior_and_admin_change_release_state(anon, login, seeded, db):
-    editor, senior = login("editor"), login("senior_editor")
+    editor, senior = login("member"), login("editor")
     throne = "/api/editor/entities/furniture.nebula-throne"
     assert editor.post(f"{KOI}/visibility", json={"visibility": "held"}).status_code == 403
     assert editor.get(throne).status_code == 404
@@ -232,7 +285,7 @@ def test_only_senior_and_admin_change_release_state(anon, login, seeded, db):
 
 
 def test_an_entity_cannot_be_public_without_an_english_name(login, seeded, db):
-    senior, editor = login("senior_editor"), login("editor")
+    senior, editor = login("editor"), login("member")
     response = senior.post(f"{UNNAMED}/visibility", json={"visibility": "public"})
     assert response.status_code == 422
     assert entity(db, UNNAMED_KEY).visibility == "unnamed"
@@ -241,7 +294,7 @@ def test_an_entity_cannot_be_public_without_an_english_name(login, seeded, db):
 
 
 def test_history_lists_every_revision_with_author_time_comment_and_diff(login, seeded):
-    editor, senior = login("editor"), login("senior_editor")
+    editor, senior = login("member"), login("editor")
     first = editor.post(
         f"{KOI}/edits", json={"override": {"sellPrice": 500}, "comment": "checked the shop"}
     ).json()
@@ -249,8 +302,8 @@ def test_history_lists_every_revision_with_author_time_comment_and_diff(login, s
     senior.post(f"{KOI}/edits", json={"notes": {"eng": "Only at night."}})
     history = senior.get(f"{KOI}/history").json()
     assert [(r["action"], r["status"], r["author"]["username"]) for r in history] == [
-        ("edit", "approved", "senior_editor"),
         ("edit", "approved", "editor"),
+        ("edit", "approved", "member"),
     ]
     oldest = history[-1]
     assert oldest["comment"] == "checked the shop" and oldest["createdAt"]
@@ -261,7 +314,7 @@ def test_history_lists_every_revision_with_author_time_comment_and_diff(login, s
 
 
 def test_revert_restores_the_old_state_as_a_new_revision(anon, login, seeded, db):
-    editor, senior = login("editor"), login("senior_editor")
+    editor, senior = login("member"), login("editor")
     edit = senior.post(
         f"{KOI}/edits",
         json={"override": {"sellPrice": 999}, "description": {"eng": "Wrong text."}},
@@ -303,7 +356,7 @@ def test_revert_restores_the_old_state_as_a_new_revision(anon, login, seeded, db
 
 
 def test_reverting_a_naming_takes_the_entity_back_out_of_public(anon, login, seeded, db):
-    senior = login("senior_editor")
+    senior = login("editor")
     naming = senior.post(f"{UNNAMED}/edits", json={"name": {"eng": "Glass Minnow"}}).json()
     assert anon.get("/api/critter/glass-minnow").status_code == 200
     assert senior.post(f"/api/editor/revisions/{naming['id']}/revert").status_code == 200
@@ -315,7 +368,7 @@ def test_reverting_a_naming_takes_the_entity_back_out_of_public(anon, login, see
 
 
 def test_revert_is_refused_when_a_later_revision_touched_the_same_field(login, seeded):
-    senior = login("senior_editor")
+    senior = login("editor")
     first = senior.post(f"{KOI}/edits", json={"override": {"sellPrice": 500}}).json()
     senior.post(f"{KOI}/edits", json={"override": {"sellPrice": 600}})
     assert senior.post(f"/api/editor/revisions/{first['id']}/revert").status_code == 409
@@ -323,13 +376,13 @@ def test_revert_is_refused_when_a_later_revision_touched_the_same_field(login, s
 
 
 def test_a_pending_edit_cannot_be_reverted(login, seeded):
-    editor, senior = login("editor"), login("senior_editor")
+    editor, senior = login("member"), login("editor")
     pending = editor.post(f"{KOI}/edits", json={"notes": {"eng": "x"}}).json()
     assert senior.post(f"/api/editor/revisions/{pending['id']}/revert").status_code == 409
 
 
 def test_human_edit_locks_the_locale_per_field(login, seeded, db):
-    editor, senior = login("editor"), login("senior_editor")
+    editor, senior = login("member"), login("editor")
     assert entity(db, "critter.starlit-koi").locale_locks == {}
     revision = editor.post(
         f"{KOI}/edits", json={"description": {"jpn": "夜空のようなコイ。"}}
@@ -352,7 +405,7 @@ def test_human_edit_locks_the_locale_per_field(login, seeded, db):
 
 
 def test_bot_edits_do_not_lock_and_cannot_overwrite_a_locked_locale(login, make_bot, seeded, db):
-    bot, senior = make_bot(), login("senior_editor")
+    bot, senior = make_bot(), login("editor")
     machine = bot.post(f"{KOI}/edits", json={"description": {"jpn": "機械翻訳。"}}).json()
     assert senior.post(f"/api/editor/edits/{machine['id']}/approve").status_code == 200
     assert entity(db, "critter.starlit-koi").locale_locks == {}
@@ -368,7 +421,7 @@ def test_bot_edits_do_not_lock_and_cannot_overwrite_a_locked_locale(login, make_
 
 
 def test_renaming_changes_the_slug_and_keeps_a_redirect(anon, login, seeded):
-    senior = login("senior_editor")
+    senior = login("editor")
     renamed = senior.post(f"{KOI}/edits", json={"name": {"eng": "Starlight Koi"}}).json()
     assert {"path": "slug", "before": "starlit-koi", "after": "starlight-koi"} in renamed["diff"]
     assert anon.get("/api/critter/starlight-koi").json()["id"] == "critter.starlit-koi"
@@ -395,7 +448,7 @@ def test_renaming_changes_the_slug_and_keeps_a_redirect(anon, login, seeded):
 
 
 def test_slugs_are_unique_within_a_section_including_old_ones(anon, login, seeded):
-    senior = login("senior_editor")
+    senior = login("editor")
     senior.post(f"{KOI}/edits", json={"name": {"eng": "Night Koi"}})
     senior.post(f"{UNNAMED}/edits", json={"name": {"eng": "Starlit Koi"}})
     assert anon.get("/api/critter/starlit-koi-2").json()["gameId"] == UNNAMED_KEY
@@ -407,7 +460,7 @@ def test_slugs_are_unique_within_a_section_including_old_ones(anon, login, seede
 
 
 def test_a_hidden_entitys_old_slug_is_not_a_redirect(anon, login, seeded):
-    senior = login("senior_editor")
+    senior = login("editor")
     senior.post(f"{KOI}/edits", json={"name": {"eng": "Night Koi"}})
     senior.post(f"{KOI}/visibility", json={"visibility": "held"})
     assert anon.get("/api/critter/starlit-koi").status_code == 404
@@ -415,7 +468,7 @@ def test_a_hidden_entitys_old_slug_is_not_a_redirect(anon, login, seeded):
 
 
 def test_override_values_must_fit_the_field_type_of_the_kind(login, seeded, db):
-    senior = login("senior_editor")
+    senior = login("editor")
 
     def status(key: str, body: dict) -> int:
         return senior.post(f"/api/editor/entities/{key}/edits", json=body).status_code
@@ -457,7 +510,7 @@ def test_override_values_must_fit_the_field_type_of_the_kind(login, seeded, db):
 
 
 def test_edit_payload_is_validated(login, seeded):
-    senior = login("senior_editor")
+    senior = login("editor")
     for body in [
         {},
         {"comment": "nothing else"},

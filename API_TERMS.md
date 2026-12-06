@@ -12,8 +12,8 @@ Limits are counted per endpoint, so 300 requests a minute means 300 on each rout
 |---|---|
 | Any endpoint (`/v1/critter`, `/v1/furniture/{slug}`, `/v1/search`, ...) | 300 requests / minute / IP |
 | Data export (`GET /v1/export`) | 10 requests / hour / IP |
-| Guide or entry submission (signed-in editors) | 3 requests / minute / account |
-| Edits (signed-in editors) | 30 requests / minute / account |
+| Guide or entry submission (signed in) | 3 requests / minute / account |
+| Edits (signed in) | 30 requests / minute / account |
 
 Hit a limit and you'll get `429 Too Many Requests` with a `Retry-After` header. Back off and retry. The numbers above may be adjusted at runtime to protect the service; `GET /v1/rate-limits` always returns the limits currently in force.
 

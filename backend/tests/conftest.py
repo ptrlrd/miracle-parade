@@ -9,8 +9,7 @@ os.environ.update(
         "MP_DISCORD_CLIENT_SECRET": "client-secret",
         "MP_DISCORD_GUILD_ID": "guild-1",
         "MP_DISCORD_ROLE_ADMIN": "role-admin",
-        "MP_DISCORD_ROLE_SENIOR_EDITOR": "role-senior,role-senior-2",
-        "MP_DISCORD_ROLE_EDITOR": "role-editor",
+        "MP_DISCORD_ROLE_EDITOR": "role-editor,role-editor-2",
         "MP_FRONTEND_URL": "http://frontend.test",
         "MP_LOCALES": "eng,jpn",
         "MP_CURRENT_PATCH": "",
@@ -42,9 +41,8 @@ from tests.data import sample  # noqa: E402
 
 ROLE_IDS = {
     "admin": ["role-admin"],
-    "senior_editor": ["role-senior"],
     "editor": ["role-editor"],
-    "reader": ["some-other-role"],
+    "member": ["some-other-role"],
 }
 
 
@@ -209,7 +207,7 @@ class Bot:
 
 @pytest.fixture()
 def make_bot(make_client, db):
-    def do(role: str = "editor", name: str = "assistant", scopes=None) -> Bot:
+    def do(role: str = "member", name: str = "assistant", scopes=None) -> Bot:
         kwargs = {"scopes": scopes} if scopes is not None else {}
         _user, key = auth_service.create_bot(db, name, role, **kwargs)
         db.commit()

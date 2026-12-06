@@ -57,7 +57,7 @@ def test_real_rows_come_in_by_game_id_without_a_name(db, seeded):
 
 
 def test_reimport_refreshes_facts_but_keeps_editor_work(db, seeded, login, anon):
-    senior = login("senior_editor")
+    senior = login("editor")
     senior.post(
         f"/api/editor/entities/{UNNAMED_KEY}/edits",
         json={"name": {"eng": "Glass Minnow"}, "override": {"sellPrice": 80}},
@@ -88,7 +88,7 @@ def test_only_an_import_lifts_dormant_and_it_leaves_a_revision(db, seeded, login
     assert (revision.action, revision.author_id, revision.status) == ("import", None, "approved")
     assert revision.diff == [{"path": "visibility", "before": "dormant", "after": "held"}]
     assert anon.get("/api/critter/void-ray").status_code == 404
-    senior = login("senior_editor")
+    senior = login("editor")
     released = senior.post(
         "/api/editor/entities/critter.void-ray/visibility", json={"visibility": "public"}
     )

@@ -111,9 +111,9 @@ def me(principal: Principal = Depends(require_principal)) -> dict[str, Any]:
             "isBot": actor.is_bot,
         },
         "permissions": {
-            "edit": actor.role in ("editor", "senior_editor", "admin"),
-            "publishDirectly": actor.is_senior,
-            "review": actor.is_senior,
+            "edit": True,
+            "publishDirectly": actor.is_reviewer,
+            "review": actor.is_reviewer,
         },
         "csrfToken": principal.session.csrf_token if principal.session else None,
     }

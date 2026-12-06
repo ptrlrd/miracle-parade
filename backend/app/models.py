@@ -18,7 +18,7 @@ from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 VISIBILITIES = ("public", "unnamed", "held", "dormant")
-ROLES = ("reader", "editor", "senior_editor", "admin")
+ROLES = ("member", "editor", "admin")
 REVISION_STATUSES = ("pending", "approved", "rejected", "reverted")
 CHANGE_TYPES = ("added", "updated", "corrected", "verified")
 
@@ -81,7 +81,7 @@ class User(Base):
     discord_id: Mapped[str | None] = mapped_column(Text, unique=True)
     username: Mapped[str] = mapped_column(Text)
     avatar: Mapped[str | None] = mapped_column(Text)
-    role: Mapped[str] = mapped_column(Text, default="reader")
+    role: Mapped[str] = mapped_column(Text, default="member")
     is_bot: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     last_login_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

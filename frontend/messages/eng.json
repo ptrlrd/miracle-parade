@@ -38,7 +38,7 @@
     "yours": "Your account, signed in as {name}",
     "lead": "One account, through Discord. There is no separate registration: the first time you sign in, your account is made.",
     "whatTitle": "What an account is for",
-    "whatEdit": "Suggesting edits to any page, once you have an editor role in our Discord server.",
+    "whatEdit": "Suggesting edits to any page, or a new page. An editor checks each suggestion before it appears.",
     "whatLists": "Keeping your lists: what you have found, and the planet you chose.",
     "listsNow": "Your lists are saved in this browser for now, signed in or not. Saving them to your account, so they follow you between devices, is not built yet.",
     "kept": "We keep your Discord name and your role, nothing else.",
@@ -544,20 +544,17 @@
   },
   "editor": {
     "title": "Contribute",
-    "lead": "Miracle Parade is written by its players. Editors enter names as the game shows them, correct facts and add notes.",
+    "lead": "Miracle Parade is written by its players. Anyone can suggest a correction, a note, a new entry or a guide; editors check suggestions before they go live.",
     "signIn": "Sign in with Discord",
-    "signInLead": "Editing is open to members of our Discord server who have an editor role. We keep your Discord name and your role, nothing else.",
+    "signInLead": "Sign in with Discord to suggest edits. No role is needed. We keep your Discord name and your role, nothing else.",
     "signOut": "Sign out",
     "signedInAs": "Signed in as <b>{name}</b>",
     "accountOf": "Contribute, signed in as {name}",
     "role": {
-      "reader": "Reader",
+      "member": "Member",
       "editor": "Editor",
-      "senior_editor": "Senior editor",
       "admin": "Admin"
     },
-    "readerTitle": "Your account does not have an editor role yet.",
-    "readerBody": "Editor roles are given in our Discord server. Once you have one, sign out here and sign in again.",
     "unavailableTitle": "Editing is not available right now",
     "unavailableBody": "The editing service did not answer. The rest of the wiki works as usual.",
     "retry": "Try again",
@@ -656,7 +653,7 @@
       "openEntry": "Open entry",
       "approved": "Approved: the edit to {name} is published.",
       "rejected": "Rejected: the edit to {name} went back to its author.",
-      "seniorOnly": "Only senior editors and admins review edits."
+      "seniorOnly": "Only editors and admins review suggestions."
     },
     "mine": {
       "lead": "Every edit you have sent, newest first.",
@@ -690,7 +687,7 @@
       "send": "Send for review",
       "noChanges": "Nothing is changed yet.",
       "publishHint": "Your changes go live right away.",
-      "sendHint": "A senior editor checks your changes before they go live.",
+      "sendHint": "An editor checks your changes before they go live.",
       "published": "Published. The article updates within a minute.",
       "sent": "Sent for review.",
       "pending": "{count, plural, one {# edit to this entry is} other {# edits to this entry are}} waiting for review.",
@@ -705,7 +702,7 @@
       "about": {
         "public": "Everyone can see this entry.",
         "unnamed": "Hidden until an editor enters its English name.",
-        "held": "Hidden until a senior editor confirms it in the released game.",
+        "held": "Hidden until an editor confirms it in the released game.",
         "dormant": "Not available in the game right now. Only a data update can lift this."
       },
       "moveTo": "Move to",
@@ -728,7 +725,7 @@
       "notesHelp": "Written in Markdown: start a line with ## for a section heading, - for a list item, use **bold**, and [words](/gallery/some-entry) to link to a wiki page. Sections become the table of contents.",
       "detailsTitle": "Details",
       "preview": "Preview",
-      "sent": "Your guide was sent for review. It appears on the site once a senior editor approves it.",
+      "sent": "Your guide was sent for review. It appears on the site once an editor approves it.",
       "published": "Your guide is published.",
       "view": "Read the guide",
       "keepEditing": "Keep editing"
@@ -740,7 +737,7 @@
       "creatureType": "Kind of creature",
       "choose": "Choose…",
       "needsType": "Choose the kind of creature to continue.",
-      "sent": "Your entry was sent for review. It appears on the site once a senior editor approves it.",
+      "sent": "Your entry was sent for review. It appears on the site once an editor approves it.",
       "published": "The entry is published."
     }
   },
@@ -830,7 +827,7 @@
     "edit": "Edit this guide",
     "history": "History",
     "communityTag": "Community",
-    "note": "Anyone with an editor role can write or improve a guide. New guides are reviewed before they appear.",
+    "note": "Anyone signed in with Discord can write or improve a guide. Suggestions are reviewed by an editor before they appear.",
     "titleSuffix": "Guide",
     "category": {
       "basics": "Getting started",

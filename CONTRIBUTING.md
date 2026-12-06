@@ -4,14 +4,14 @@ Thanks for helping. There are two ways to contribute: to the wiki's content, and
 
 ## Wiki content
 
-No code needed. Sign in on [miracleparade.com](https://miracleparade.com) with Discord; with an editor role in the community server you can:
+No code needed. Sign in on [miracleparade.com](https://miracleparade.com) with Discord, no role required, and you can:
 
 - correct a fact or a name on any entry,
 - add notes and sections to an entry (Markdown),
 - add an entry a game update introduced,
 - write or improve a guide.
 
-An editor's change is reviewed by a senior editor before it appears. Write only what you have seen in the released game, in your own words. Do not paste text or images from the game or from other sites.
+Your suggestion is checked by an editor before it appears; editors' own changes are published at once. Write only what you have seen in the released game, in your own words. Do not paste text or images from the game or from other sites.
 
 ## Code
 

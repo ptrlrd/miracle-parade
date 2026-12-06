@@ -107,8 +107,7 @@ export function ContributeFrame({
     body = (
       <div className="flex max-w-[68ch] flex-col items-start gap-3">
         <AccountLine me={me!} />
-        <Notice>{t("readerTitle")}</Notice>
-        <p>{t("readerBody")}</p>
+        <Notice>{t("unavailableBody")}</Notice>
       </div>
     );
   } else {

@@ -18,8 +18,8 @@ class Settings(BaseSettings):
     discord_redirect_uri: str = "http://localhost:8820/api/auth/callback"
     discord_guild_id: str = ""
     discord_role_admin: str = ""
-    discord_role_senior_editor: str = ""
     discord_role_editor: str = ""
+    discord_review_webhook_url: str = ""
 
     frontend_url: str = "http://localhost:3000"
     cors_origins: str = "http://localhost:3000"
@@ -33,6 +33,7 @@ class Settings(BaseSettings):
     read_rate_limit_per_minute: int = 300
     export_rate_limit_per_hour: int = 10
     create_rate_limit_per_minute: int = 3
+    max_pending_per_member: int = 20
     sentry_dsn: str = ""
     public_cache_seconds: int = 60
 

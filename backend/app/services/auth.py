@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 
 from app.config import Settings, get_settings
 from app.discord import DiscordClient
-from app.models import ApiKey, User, UserSession
+from app.models import ROLES, ApiKey, User, UserSession
 from app.security import new_api_key, new_token, sha256
 from app.services.editing import ALL_SCOPES
 
@@ -20,11 +20,9 @@ def role_for(discord_roles: list[str] | None, settings: Settings | None = None) 
     held = set(discord_roles or [])
     if held & _ids(settings.discord_role_admin):
         return "admin"
-    if held & _ids(settings.discord_role_senior_editor):
-        return "senior_editor"
     if held & _ids(settings.discord_role_editor):
         return "editor"
-    return "reader"
+    return "member"
 
 
 def login_with_discord(session: Session, client: DiscordClient, code: str) -> tuple[User, str, str]:
@@ -62,7 +60,7 @@ def login_with_discord(session: Session, client: DiscordClient, code: str) -> tu
 
 
 def create_dev_session(session: Session, username: str, role: str = "editor") -> tuple[User, str]:
-    if role not in ("reader", "editor", "senior_editor", "admin"):
+    if role not in ROLES:
         raise ValueError(f"unknown role '{role}'")
     discord_id = f"dev:{username}"
     user = session.scalar(select(User).where(User.discord_id == discord_id))
@@ -107,7 +105,7 @@ def api_key_for(session: Session, key: str) -> ApiKey | None:
 def create_bot(
     session: Session, name: str, role: str = "editor", scopes: tuple[str, ...] = ALL_SCOPES
 ) -> tuple[User, str]:
-    if role not in ("reader", "editor", "senior_editor", "admin"):
+    if role not in ROLES:
         raise ValueError(f"unknown role '{role}'")
     unknown = set(scopes) - set(ALL_SCOPES)
     if unknown:

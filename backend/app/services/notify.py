@@ -1,0 +1,71 @@
+import logging
+from typing import Any
+
+import httpx
+
+from app.config import get_settings
+
+logger = logging.getLogger("miracleparade.notify")
+
+FIELD_WORDS = {"name": "name", "description": "description", "notes": "notes", "override": "facts"}
+LIMIT = 300
+
+
+def _clip(text: str, limit: int = LIMIT) -> str:
+    text = " ".join(str(text).split())
+    return text if len(text) <= limit else text[: limit - 1] + "…"
+
+
+def _title(revision: dict[str, Any]) -> str:
+    entity = revision["entity"]
+    name = (entity.get("name") or {}).get("eng")
+    if not name:
+        proposed = next(
+            (c["after"] for c in revision.get("diff") or [] if c["path"] == "name.eng"), None
+        )
+        name = proposed if isinstance(proposed, str) else "an unnamed entry"
+    return _clip(name, 120)
+
+
+def _changed(revision: dict[str, Any]) -> str:
+    fields = []
+    for change in revision.get("diff") or []:
+        word = FIELD_WORDS.get(change["path"].split(".")[0])
+        if word and word not in fields:
+            fields.append(word)
+    return ", ".join(fields) or "details"
+
+
+def review_message(revision: dict[str, Any], frontend_url: str) -> dict[str, Any]:
+    author = (revision.get("author") or {}).get("username") or "someone"
+    entity = revision["entity"]
+    new_page = not (entity.get("name") or {}).get("eng")
+    kind = entity["kind"]
+    title = _title(revision)
+    what = f"a new {kind}" if new_page else f"an edit to the {kind}"
+    lines = [f"**{_clip(author, 80)}** suggested {what} **{title}** ({_changed(revision)})."]
+    if revision.get("comment"):
+        lines.append(f"> {_clip(revision['comment'])}")
+    lines.append(f"Review it: {frontend_url.rstrip('/')}/contribute/review")
+    return {"content": "\n".join(lines), "allowed_mentions": {"parse": []}}
+
+
+def decision_message(revision: dict[str, Any]) -> dict[str, Any]:
+    reviewer = (revision.get("reviewer") or {}).get("username") or "an editor"
+    author = (revision.get("author") or {}).get("username") or "someone"
+    verdict = "approved" if revision["status"] == "approved" else "declined"
+    line = f"**{_clip(reviewer, 80)}** {verdict} the suggestion by **{_clip(author, 80)}** "
+    line += f"for **{_title(revision)}**."
+    if revision["status"] == "rejected" and revision.get("reviewNote"):
+        line += f"\n> {_clip(revision['reviewNote'])}"
+    return {"content": line, "allowed_mentions": {"parse": []}}
+
+
+def send(payload: dict[str, Any]) -> None:
+    url = get_settings().discord_review_webhook_url
+    if not url:
+        return
+    try:
+        httpx.post(url, json=payload, timeout=10).raise_for_status()
+    except httpx.HTTPError as exc:
+        logger.warning("review channel message failed: %s", exc.__class__.__name__)

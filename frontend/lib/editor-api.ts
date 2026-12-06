@@ -1,6 +1,6 @@
 import type { Entity, EntityKind, Localized, Visibility } from "@/types/game-data";
 
-export type Role = "reader" | "editor" | "senior_editor" | "admin";
+export type Role = "member" | "editor" | "admin";
 
 export interface Me {
   user: {

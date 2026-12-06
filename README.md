@@ -146,11 +146,11 @@ Identifiers, kinds and category values are always English.
 
 ## Editing
 
-- **Sign-in** is through Discord. Roles in the community server map to reader, editor, senior editor and admin.
-- **An editor's change waits for review**; a senior editor's or admin's is published at once. Every applied change is a revision with its before and after, and can be reverted.
-- **What can be edited**: names, descriptions and notes per language; corrections to facts; release state (senior editors).
+- **Sign-in** is through Discord. Anyone who signs in is a member; the editor and admin roles come from roles in the community server.
+- **Anyone can suggest**: a member's edit or new page waits for review, and is announced in a channel of the community server. An editor's or admin's change is published at once, and editors approve or decline everyone else's. Every applied change is a revision with its before and after, and can be reverted.
+- **What can be edited**: names, descriptions and notes per language; corrections to facts; release state (editors).
 - **Notes are Markdown.** A `## Heading` in an entry's notes becomes a section of its page.
-- **New pages**: guides, and game entries a data update has not brought in yet. A hand-added entry is marked "Community-added" until a data import confirms it, which then takes it over without losing the wiki's text.
+- **New pages**: anyone can propose a guide, or a game entry a data update has not brought in yet. A hand-added entry is marked "Community-added" until a data import confirms it, which then takes it over without losing the wiki's text.
 - **Bots** sign in with an API key (`python -m app.cli create-bot`). A bot's edits always wait for review.
 
 ## Running Locally
@@ -213,7 +213,8 @@ The public API and the tests need no configuration. Everything is read from `MP_
 | `MP_DATABASE_URL`, `MP_TEST_DATABASE_URL` | Postgres. The test database's name must end in `_test` |
 | `MP_SECRET_KEY` | Signs session cookies. 32+ random characters in production |
 | `MP_DISCORD_CLIENT_ID`, `MP_DISCORD_CLIENT_SECRET`, `MP_DISCORD_REDIRECT_URI` | Discord sign-in |
-| `MP_DISCORD_GUILD_ID`, `MP_DISCORD_ROLE_ADMIN`, `MP_DISCORD_ROLE_SENIOR_EDITOR`, `MP_DISCORD_ROLE_EDITOR` | Which server roles grant which site roles |
+| `MP_DISCORD_GUILD_ID`, `MP_DISCORD_ROLE_ADMIN`, `MP_DISCORD_ROLE_EDITOR` | Which server roles grant the editor and admin roles |
+| `MP_DISCORD_REVIEW_WEBHOOK_URL` | Webhook of the channel where suggestions waiting for review are announced |
 | `MP_FRONTEND_URL`, `MP_CORS_ORIGINS` | Where sign-in returns to, and who may call with cookies |
 | `MP_COOKIE_SECURE`, `MP_SESSION_TTL_HOURS` | Session cookie settings |
 | `MP_LOCALES` | Locales text may be written in |

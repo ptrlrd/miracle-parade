@@ -24,7 +24,7 @@ The references below are the defaults in this folder. Create the items with thes
 | `op://Miracle Parade/Server/monitor ip` | `sync-config.yml` (who may read `/metrics`) |
 | `op://Miracle Parade/Database/password` | `files/.env.tpl` |
 | `op://Miracle Parade/App/secret key` | `files/.env.tpl` (48+ random characters) |
-| `op://Miracle Parade/Discord/...` | `files/.env.tpl` (client id, client secret, guild id, three role ids) |
+| `op://Miracle Parade/Discord/...` | `files/.env.tpl` (client id, client secret, guild id, role admin, role editor, review webhook url) |
 | `op://Spire Codex/Monitoring/...` | `monitoring-install.yml` (Loki URL, remote-write URL, Access service token) |
 
 The `Spire Codex/Monitoring` names are a guess at where those four values live today: check them before running `monitoring-install.yml`.

@@ -11,14 +11,13 @@ GUIDE = {
 }
 
 
-def test_only_writers_can_start_a_guide(anon, login, seeded, db):
+def test_starting_a_guide_needs_a_sign_in(anon, seeded, db):
     assert anon.post("/api/editor/guides", json=GUIDE).status_code == 401
-    assert login("reader").post("/api/editor/guides", json=GUIDE).status_code == 403
     assert db.scalars(select(Entity).where(Entity.kind == "guide")).all() == []
 
 
 def test_an_editors_guide_waits_for_review_then_is_public_everywhere(anon, login, seeded):
-    editor, senior = login("editor"), login("senior_editor")
+    editor, senior = login("member"), login("editor")
     made = editor.post("/api/editor/guides", json=GUIDE)
     assert made.status_code == 201, made.text
     key, revision = made.json()["key"], made.json()["revision"]
@@ -38,7 +37,7 @@ def test_an_editors_guide_waits_for_review_then_is_public_everywhere(anon, login
     assert guide["name"]["eng"] == "Making Money Early"
     assert guide["notes"]["eng"].startswith("## Fishing")
     assert guide["category"]["value"] == "money"
-    assert guide["authors"] == ["editor"]
+    assert guide["authors"] == ["member"]
     assert guide["createdAt"] and guide["updatedAt"]
     assert anon.get("/api/slugs").json()["slugs"]["guides"] == ["making-money-early"]
     found = anon.get("/api/search?q=money&lang=eng").json()
@@ -50,18 +49,18 @@ def test_an_editors_guide_waits_for_review_then_is_public_everywhere(anon, login
     assert senior.post(f"/api/editor/entities/{key}/edits", json=edit).status_code == 201
     guide = anon.get("/api/guide/making-money-early").json()
     assert guide["notes"]["eng"].endswith("Rewritten.")
-    assert guide["authors"] == ["editor", "senior_editor"]
+    assert guide["authors"] == ["member", "editor"]
 
 
-def test_a_senior_editors_guide_is_public_at_once(anon, login, seeded):
-    made = login("senior_editor").post("/api/editor/guides", json=GUIDE)
+def test_a_editors_guide_is_public_at_once(anon, login, seeded):
+    made = login("editor").post("/api/editor/guides", json=GUIDE)
     assert made.json()["revision"]["status"] == "approved"
     assert anon.get("/api/guide/making-money-early").status_code == 200
 
 
 def test_a_rejected_guide_never_appears(anon, login, seeded):
-    made = login("editor").post("/api/editor/guides", json=GUIDE).json()
-    rejected = login("senior_editor").post(
+    made = login("member").post("/api/editor/guides", json=GUIDE).json()
+    rejected = login("editor").post(
         f"/api/editor/edits/{made['revision']['id']}/reject", json={"note": "Too thin."}
     )
     assert rejected.status_code == 200
@@ -70,7 +69,7 @@ def test_a_rejected_guide_never_appears(anon, login, seeded):
 
 
 def test_guide_rules(login, seeded):
-    editor = login("editor")
+    editor = login("member")
     assert editor.post("/api/editor/guides", json={"notes": {"eng": "x"}}).status_code == 422
     untitled = {**GUIDE, "name": {"jpn": "お金"}}
     assert editor.post("/api/editor/guides", json=untitled).status_code == 422
@@ -78,7 +77,7 @@ def test_guide_rules(login, seeded):
     assert editor.post("/api/editor/guides", json=bad).status_code == 422
     huge = {**GUIDE, "notes": {"eng": "x" * 60_001}}
     assert editor.post("/api/editor/guides", json=huge).status_code == 422
-    senior = login("senior_editor")
+    senior = login("editor")
     assert senior.post("/api/editor/guides", json=GUIDE).status_code == 201
     assert senior.post("/api/editor/guides", json=GUIDE).status_code == 201
     slugs = senior.get("/api/slugs").json()["slugs"]["guides"]
@@ -86,11 +85,11 @@ def test_guide_rules(login, seeded):
 
 
 def test_new_pages_are_limited_per_account(login, seeded):
-    senior = login("senior_editor")
+    senior = login("editor")
     for n in range(3):
         made = senior.post("/api/editor/guides", json={**GUIDE, "name": {"eng": f"Guide {n}"}})
         assert made.status_code == 201
     refused = senior.post("/api/editor/guides", json={**GUIDE, "name": {"eng": "Guide 4"}})
     assert refused.status_code == 429
-    other = login("editor").post("/api/editor/guides", json=GUIDE)
+    other = login("member").post("/api/editor/guides", json=GUIDE)
     assert other.status_code == 201

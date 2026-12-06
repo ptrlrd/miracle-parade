@@ -18,9 +18,8 @@ def test_login_redirects_to_discord_with_minimal_scopes():
 def test_callback_maps_guild_roles_to_site_roles(make_client, discord, db):
     cases = {
         "admin": ["role-admin", "role-editor"],
-        "senior_editor": ["role-senior-2"],
-        "editor": ["x", "role-editor"],
-        "reader": ["unrelated"],
+        "editor": ["x", "role-editor-2"],
+        "member": ["unrelated"],
     }
     for expected, roles in cases.items():
         discord.register(expected, discord_id=f"d-{expected}", username=expected, roles=roles)
@@ -35,11 +34,13 @@ def test_callback_maps_guild_roles_to_site_roles(make_client, discord, db):
     assert "fetch_member_roles:guild-1" in discord.calls
 
 
-def test_not_a_guild_member_is_a_reader(make_client, discord):
+def test_not_a_guild_member_is_a_member(make_client, discord):
     discord.register("outsider", discord_id="d-out", username="outsider", roles=None)
     client = make_client()
     assert sign_in(client, "outsider").status_code == 302
-    assert client.get("/api/me").json()["user"]["role"] == "reader"
+    me = client.get("/api/me").json()
+    assert me["user"]["role"] == "member"
+    assert me["permissions"] == {"edit": True, "publishDirectly": False, "review": False}
 
 
 def test_role_is_refreshed_at_each_login(make_client, discord, db):
@@ -49,7 +50,7 @@ def test_role_is_refreshed_at_each_login(make_client, discord, db):
     client = make_client()
     sign_in(client, "pat")
     me = client.get("/api/me").json()["user"]
-    assert (me["role"], me["username"]) == ("reader", "pat-renamed")
+    assert (me["role"], me["username"]) == ("member", "pat-renamed")
     assert len(db.scalars(select(User)).all()) == 1
 
 
@@ -116,7 +117,7 @@ def test_me_requires_sign_in(anon):
 
 
 def test_csrf_is_enforced_on_state_changing_routes(login, seeded):
-    senior = login("senior_editor")
+    senior = login("editor")
     edit = {"description": {"eng": "Changed."}}
     url = "/api/editor/entities/critter.starlit-koi/edits"
     assert senior.client.post(url, json=edit).status_code == 403
@@ -135,7 +136,7 @@ def test_csrf_is_enforced_on_state_changing_routes(login, seeded):
 
 
 def test_csrf_token_of_another_session_is_refused(login, seeded):
-    a, b = login("senior_editor", "a"), login("senior_editor", "b")
+    a, b = login("editor", "a"), login("editor", "b")
     response = a.client.post(
         "/api/editor/entities/critter.starlit-koi/edits",
         json={"description": {"eng": "x"}},
@@ -145,7 +146,7 @@ def test_csrf_token_of_another_session_is_refused(login, seeded):
 
 
 def test_logout_ends_the_session(login, db):
-    user = login("editor")
+    user = login("member")
     assert user.post("/api/auth/logout").status_code == 204
     assert user.get("/api/me").status_code == 401
     assert db.scalars(select(UserSession)).all() == []
@@ -185,7 +186,7 @@ def test_write_routes_are_rate_limited(login, seeded, monkeypatch):
     from app.config import get_settings
 
     monkeypatch.setattr(get_settings(), "write_rate_limit_per_minute", 3)
-    editor = login("editor")
+    editor = login("member")
     url = "/api/editor/entities/critter.starlit-koi/edits"
     codes = [
         editor.post(url, json={"description": {"eng": f"Text {i}"}}).status_code for i in range(5)

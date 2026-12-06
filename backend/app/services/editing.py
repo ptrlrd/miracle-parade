@@ -27,8 +27,7 @@ from app.kinds import (
 from app.models import VISIBILITIES, Entity, Revision, SlugHistory, Update, User
 from app.serialize import entity_payload
 
-WRITER_ROLES = ("editor", "senior_editor", "admin")
-SENIOR_ROLES = ("senior_editor", "admin")
+REVIEWER_ROLES = ("editor", "admin")
 MAX_NAME = 200
 MAX_COMMENT = 1000
 
@@ -69,31 +68,27 @@ class Actor:
     scopes: frozenset[str] = frozenset()
 
     @property
-    def is_senior(self) -> bool:
-        return self.role in SENIOR_ROLES and not self.is_bot
+    def is_reviewer(self) -> bool:
+        return self.role in REVIEWER_ROLES and not self.is_bot
 
 
 def require_reader_of_queue(actor: Actor) -> None:
-    if actor.role not in WRITER_ROLES:
-        raise Forbidden("Editors only.")
     if actor.is_bot and SCOPE_READ not in actor.scopes and SCOPE_WRITE not in actor.scopes:
         raise Forbidden("This API key lacks the queue:read scope.")
 
 
 def require_writer(actor: Actor) -> None:
-    if actor.role not in WRITER_ROLES:
-        raise Forbidden("Editors only.")
     if actor.is_bot and SCOPE_WRITE not in actor.scopes:
         raise Forbidden("This API key lacks the edits:write scope.")
 
 
-def require_senior(actor: Actor) -> None:
-    if not actor.is_senior:
-        raise Forbidden("Senior editors and admins only.")
+def require_reviewer(actor: Actor) -> None:
+    if not actor.is_reviewer:
+        raise Forbidden("Editors and admins only.")
 
 
 def _visible_to(actor: Actor, entity: Entity) -> bool:
-    return actor.is_senior or entity.visibility in ("public", "unnamed")
+    return actor.is_reviewer or entity.visibility in ("public", "unnamed")
 
 
 def _load_entity(session: Session, actor: Actor, key: str, *, lock: bool = False) -> Entity:
@@ -388,6 +383,17 @@ def submit_edit(
         raise Conflict(
             "Locked by a human edit, a bot cannot change: " + ", ".join(sorted(locked)) + "."
         )
+    if not actor.is_reviewer and not actor.is_bot:
+        waiting = session.scalar(
+            select(func.count())
+            .select_from(Revision)
+            .where(Revision.author_id == actor.user_id, Revision.status == "pending")
+        )
+        if waiting >= get_settings().max_pending_per_member:
+            raise Conflict(
+                "You have a lot of suggestions waiting for review. "
+                "Please wait for an editor to look at them before sending more."
+            )
     revision = Revision(
         entity_id=entity.id,
         author_id=actor.user_id,
@@ -399,7 +405,7 @@ def submit_edit(
     )
     session.add(revision)
     session.flush()
-    if actor.is_senior:
+    if actor.is_reviewer:
         _publish(session, revision, entity, actor.user_id)
     return revision
 
@@ -477,7 +483,7 @@ def _lock_entity(session: Session, entity_id: uuid.UUID) -> Entity:
 
 
 def approve(session: Session, actor: Actor, revision_id: uuid.UUID, note: str | None = None):
-    require_senior(actor)
+    require_reviewer(actor)
     revision = _load_revision(session, revision_id)
     if revision.status != "pending":
         raise Conflict(f"This edit is already {revision.status}.")
@@ -487,7 +493,7 @@ def approve(session: Session, actor: Actor, revision_id: uuid.UUID, note: str | 
 
 
 def reject(session: Session, actor: Actor, revision_id: uuid.UUID, note: str | None) -> Revision:
-    require_senior(actor)
+    require_reviewer(actor)
     note = _clean_comment(note)
     if not note:
         raise Invalid("A rejection needs a note for the author.")
@@ -514,7 +520,7 @@ def _current_value(entity: Entity, path: str) -> Any:
 def revert(
     session: Session, actor: Actor, revision_id: uuid.UUID, comment: str | None = None
 ) -> Revision:
-    require_senior(actor)
+    require_reviewer(actor)
     original = _load_revision(session, revision_id)
     if original.status != "approved" or not original.diff:
         raise Conflict("Only an applied revision can be reverted.")
@@ -558,7 +564,7 @@ def revert(
 def set_visibility(
     session: Session, actor: Actor, key: str, visibility: str, comment: str | None = None
 ) -> Revision:
-    require_senior(actor)
+    require_reviewer(actor)
     if visibility not in VISIBILITIES:
         raise Invalid(f"Unknown release state '{visibility}'.")
     entity = _load_entity(session, actor, key, lock=True)
@@ -681,7 +687,7 @@ def my_edits(
 def review_queue(
     session: Session, actor: Actor, kind: str | None = None, limit: int = 50, offset: int = 0
 ) -> list[dict[str, Any]]:
-    require_senior(actor)
+    require_reviewer(actor)
     query = select(Revision).join(Entity).where(Revision.status == "pending")
     if kind:
         query = query.where(Entity.kind == kind)

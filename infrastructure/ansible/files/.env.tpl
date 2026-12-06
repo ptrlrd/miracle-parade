@@ -6,8 +6,8 @@ MP_DISCORD_CLIENT_ID=op://Miracle Parade/Discord/client id
 MP_DISCORD_CLIENT_SECRET=op://Miracle Parade/Discord/client secret
 MP_DISCORD_GUILD_ID=op://Miracle Parade/Discord/guild id
 MP_DISCORD_ROLE_ADMIN=op://Miracle Parade/Discord/role admin
-MP_DISCORD_ROLE_SENIOR_EDITOR=op://Miracle Parade/Discord/role senior editor
 MP_DISCORD_ROLE_EDITOR=op://Miracle Parade/Discord/role editor
+MP_DISCORD_REVIEW_WEBHOOK_URL=op://Miracle Parade/Discord/review webhook url
 # Optional: leave the item fields empty in 1Password to keep these off.
 MP_CURRENT_PATCH=
 MP_SENTRY_DSN=
