@@ -75,6 +75,13 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
               url: SITE_URL,
               inLanguage: HTML_LANG[locale],
               about: { "@type": "VideoGame", name: "Petit Planet", publisher: "HoYoverse" },
+              publisher: {
+                "@type": "Organization",
+                name: "Miracle Parade",
+                url: SITE_URL,
+                logo: `${SITE_URL}${SITE_ICON}`,
+                sameAs: ["https://github.com/ptrlrd/miracle-parade"],
+              },
             }),
           }}
         />

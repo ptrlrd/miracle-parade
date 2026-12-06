@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
+import type { Locale } from "@/i18n/locales";
 import { listEntities } from "@/lib/api";
-import { pageMetadata } from "@/lib/seo";
+import { absoluteUrl, GAME_NAME, jsonLd, localePath, pageMetadata } from "@/lib/seo";
 import {
   buildBrowseData,
   DIRECTORIES,
@@ -43,18 +44,48 @@ export async function browseMetadata(segment: RouteSegment): Promise<Metadata> {
   });
 }
 
+const LISTED = 100;
+
 export interface BrowsePageProps {
   segment: RouteSegment;
 }
 
 export async function BrowsePage({ segment }: BrowsePageProps) {
-  const [t, data] = await Promise.all([getTranslations(), loadBrowseData(segment)]);
+  const [t, locale, data] = await Promise.all([
+    getTranslations(),
+    getLocale() as Promise<Locale>,
+    loadBrowseData(segment),
+  ]);
+  const url = absoluteUrl(localePath(`/${segment}`, locale));
+  const listed = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": url,
+    url,
+    name: `${t(`nav.${segment}`)} - ${GAME_NAME}`,
+    description: t(`browse.directories.${segment}.intro`),
+    isPartOf: { "@type": "WebSite", name: t("site.name"), url: absoluteUrl("/") },
+    about: { "@type": "VideoGame", name: GAME_NAME, publisher: "HoYoverse" },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: data.items.length,
+      itemListElement: data.items.slice(0, LISTED).map((item, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: item.name,
+        url: absoluteUrl(localePath(item.href, locale)),
+      })),
+    },
+  };
   return (
-    <BrowseDirectory
-      config={data.config}
-      items={data.items}
-      title={t(`nav.${segment}`)}
-      intro={t(`browse.directories.${segment}.intro`)}
-    />
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(listed) }} />
+      <BrowseDirectory
+        config={data.config}
+        items={data.items}
+        title={t(`nav.${segment}`)}
+        intro={t(`browse.directories.${segment}.intro`)}
+      />
+    </>
   );
 }

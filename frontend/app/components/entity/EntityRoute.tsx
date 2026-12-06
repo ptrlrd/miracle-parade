@@ -5,7 +5,8 @@ import type { Locale } from "@/i18n/locales";
 import { cn } from "@/lib/cn";
 import { entityHref, KIND_SEGMENT } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
-import { absoluteUrl, jsonLd, localePath } from "@/lib/seo";
+import { absoluteUrl, GAME_NAME, jsonLd, localePath } from "@/lib/seo";
+import { fullIcon } from "@/lib/site";
 import type { Entity } from "@/types/game-data";
 import { EntityView } from "./EntityView";
 
@@ -56,16 +57,45 @@ async function Breadcrumbs({ entity }: { entity: Entity }) {
     { name: t(`nav.${segment}`), href: `/${segment}` },
     { name: localize(entity.name, locale), href: entityHref(entity) },
   ];
-  const data = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: trail.map((item, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: item.name,
-      item: absoluteUrl(localePath(item.href, locale)),
-    })),
-  };
+  const name = localize(entity.name, locale);
+  const url = absoluteUrl(localePath(entityHref(entity), locale));
+  const image = fullIcon(entity.icon);
+  const names = Object.values(entity.name).filter((other) => other && other !== name);
+  const description = localize(entity.description, locale);
+  const game = { "@type": "VideoGame", name: GAME_NAME, publisher: "HoYoverse" };
+  const data = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: trail.map((item, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: item.name,
+        item: absoluteUrl(localePath(item.href, locale)),
+      })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": url,
+      url,
+      name,
+      ...(description ? { description } : {}),
+      ...(image ? { primaryImageOfPage: { "@type": "ImageObject", url: image, width: 256, height: 256 } } : {}),
+      isPartOf: { "@type": "WebSite", name: t("site.name"), url: absoluteUrl("/") },
+      about: game,
+      mainEntity: {
+        "@type": "Thing",
+        name,
+        ...(names.length > 0 ? { alternateName: names } : {}),
+        ...(description ? { description } : {}),
+        ...(image ? { image } : {}),
+        url,
+        additionalType: t(`kinds.${entity.kind}`),
+        subjectOf: game,
+      },
+    },
+  ];
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(data) }} />;
 }
 
