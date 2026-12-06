@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { customId, doneToday, gameDay, parseDaily } from "./daily-store";
+import { gameDay } from "@/lib/daily-reset";
+import { customId, doneToday, parseDaily } from "./daily-store";
 
 const at = (iso: string) => Date.parse(iso);
 

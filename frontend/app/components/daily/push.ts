@@ -44,7 +44,7 @@ export async function pushStatus(): Promise<PushStatus> {
   }
 }
 
-export async function enablePush(locale: string): Promise<PushStatus> {
+export async function enablePush(locale: string, resetHour: number): Promise<PushStatus> {
   if (!supported()) return "unsupported";
   const state = await editorApi.pushState();
   if (!state.available) return "unavailable";
@@ -63,6 +63,7 @@ export async function enablePush(locale: string): Promise<PushStatus> {
     p256dh: encoded(subscription.getKey("p256dh")),
     auth: encoded(subscription.getKey("auth")),
     locale,
+    resetHour,
   });
   return "on";
 }

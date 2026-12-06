@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Cake, Clock, Compass, Gift, HeartHandshake, History } from "lucide-react";
+import { Cake, Clock, Compass, Gift, HeartHandshake, History, Sparkles } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import DailyReset from "@/app/components/home/DailyReset";
 import { FoundNote } from "@/app/components/home/FoundNote";
 import NextBirthday from "@/app/components/home/NextBirthday";
+import OngoingBanners from "@/app/components/home/OngoingBanners";
 import TodayCard from "@/app/components/home/TodayCard";
 import type { TodayEntry, TodayNeighbor } from "@/app/components/home/today";
 import SearchTrigger from "@/app/components/search/SearchTrigger";
@@ -16,6 +17,7 @@ import { getGuide, listEntities, listGallery, listUpdates, resolveRefs } from "@
 import { entityHref, ROUTE_SEGMENTS, type RouteSegment } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
 import { artSource } from "@/lib/placeholder-art";
+import { BANNER_GUIDE_SLUG, parseBanners } from "@/lib/banners";
 import { REDEEM_GUIDE_SLUG, redeemCodes, redeemUrl } from "@/lib/redeem-codes";
 import { alternatesFor } from "@/lib/seo";
 import type { Locale } from "@/i18n/locales";
@@ -62,7 +64,11 @@ export default async function HomePage() {
       listEntities("planetoid"),
       listUpdates({ limit: RECENT_UPDATES }),
     ]);
-  const codeGuide = await getGuide(REDEEM_GUIDE_SLUG);
+  const [codeGuide, bannerGuide] = await Promise.all([
+    getGuide(REDEEM_GUIDE_SLUG),
+    getGuide(BANNER_GUIDE_SLUG),
+  ]);
+  const banners = parseBanners(bannerGuide?.notes?.eng ?? "");
   const codes = redeemCodes(codeGuide?.notes?.eng ?? "");
 
   const placeNames = async (refs: EntityRef<"planetoid">[]) =>
@@ -270,6 +276,19 @@ export default async function HomePage() {
               <LeafHeading id="home-reset" title={t("home.resetTitle")} tone="starsea" icon={Clock} />
               <DailyReset />
             </section>
+
+            {banners.length > 0 && (
+              <section aria-labelledby="home-banners" className="panel">
+                <LeafHeading
+                  id="home-banners"
+                  title={t("home.bannersTitle")}
+                  tone="neighbors"
+                  icon={Sparkles}
+                  action={<ArrowLink href={`/guides/${BANNER_GUIDE_SLUG}`}>{t("home.bannersMore")}</ArrowLink>}
+                />
+                <OngoingBanners banners={banners} />
+              </section>
+            )}
 
             {codes.length > 0 && (
               <section aria-labelledby="home-codes" className="panel">

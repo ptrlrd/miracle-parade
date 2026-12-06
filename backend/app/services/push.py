@@ -14,7 +14,7 @@ from app.models import PushSubscription
 
 log = logging.getLogger(__name__)
 
-RESET_HOUR_UTC = 11
+RESET_HOURS_UTC = (5, 11, 22)
 GONE = (404, 410)
 MESSAGES = {
     "eng": {
@@ -46,20 +46,26 @@ def enabled() -> bool:
     return bool(settings.vapid_public_key and settings.vapid_private_key)
 
 
-def seconds_until_reset(now: datetime | None = None) -> float:
+def next_reset(now: datetime | None = None) -> tuple[float, int]:
     now = now or datetime.now(UTC)
-    target = now.replace(hour=RESET_HOUR_UTC, minute=0, second=0, microsecond=0)
-    if target <= now:
-        target += timedelta(days=1)
-    return (target - now).total_seconds()
+    waits = []
+    for hour in RESET_HOURS_UTC:
+        target = now.replace(hour=hour, minute=0, second=0, microsecond=0)
+        if target <= now:
+            target += timedelta(days=1)
+        waits.append(((target - now).total_seconds(), hour))
+    return min(waits)
 
 
-def send_reset(session: Session) -> dict[str, int]:
+def send_reset(session: Session, hour: int | None = None) -> dict[str, int]:
     settings = get_settings()
     sent = removed = failed = 0
     if not enabled():
         return {"sent": 0, "removed": 0, "failed": 0}
-    for sub in session.scalars(select(PushSubscription)).all():
+    wanted = select(PushSubscription)
+    if hour is not None:
+        wanted = wanted.where(PushSubscription.reset_hour == hour)
+    for sub in session.scalars(wanted).all():
         message = MESSAGES.get(sub.locale, MESSAGES["eng"])
         try:
             webpush(

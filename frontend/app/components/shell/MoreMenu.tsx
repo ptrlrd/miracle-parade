@@ -7,6 +7,7 @@ import ThemeToggle from "@/app/components/ThemeToggle";
 import { iconButtonClasses } from "@/app/components/ui/Button";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
+import { useResetHour } from "@/app/components/server/server-store";
 import { countdown, secondsUntilReset } from "@/lib/daily-reset";
 import { Icon } from "./icons";
 import LocaleSwitcher from "./LocaleSwitcher";
@@ -29,10 +30,11 @@ const serverNull = () => null;
 function ResetClock() {
   const t = useTranslations("shell");
   const second = useSyncExternalStore(subscribeSecond, currentSecond, serverNull);
+  const resetHour = useResetHour();
   if (second === null) return <span />;
   return (
     <span className="tabular-nums">
-      {t("phoneReset", { time: countdown(secondsUntilReset(second * 1000)) })}
+      {t("phoneReset", { time: countdown(secondsUntilReset(second * 1000, resetHour)) })}
     </span>
   );
 }

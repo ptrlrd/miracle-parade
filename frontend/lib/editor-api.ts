@@ -35,6 +35,7 @@ export interface PushKeys {
   p256dh: string;
   auth: string;
   locale: string;
+  resetHour: number;
 }
 
 export type EditorEntity = Entity & {

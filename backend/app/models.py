@@ -116,6 +116,7 @@ class PushSubscription(Base):
     p256dh: Mapped[str] = mapped_column(Text)
     auth: Mapped[str] = mapped_column(Text)
     locale: Mapped[str] = mapped_column(Text, default="eng", server_default=text("'eng'"))
+    reset_hour: Mapped[int] = mapped_column(Integer, default=11, server_default=text("11"))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 

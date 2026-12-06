@@ -7,6 +7,8 @@ import { useAccount } from "@/app/components/account/account-store";
 import { Button, buttonClasses, TextInput } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
+import { ServerPicker } from "@/app/components/server/ServerPicker";
+import { useResetHour } from "@/app/components/server/server-store";
 import { countdown, secondsUntilReset } from "@/lib/daily-reset";
 import {
   addCustomTask,
@@ -120,6 +122,7 @@ function Task({
 function ResetAlerts() {
   const t = useTranslations("daily");
   const locale = useLocale();
+  const resetHour = useResetHour();
   const [status, setStatus] = useState<PushStatus | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -132,6 +135,11 @@ function ResetAlerts() {
       alive = false;
     };
   }, []);
+
+  useEffect(() => {
+    if (status !== "on") return;
+    void enablePush(locale, resetHour).catch(() => undefined);
+  }, [status, locale, resetHour]);
 
   if (status === null) return null;
   const change = (action: () => Promise<PushStatus>) => {
@@ -147,7 +155,7 @@ function ResetAlerts() {
       <p className="font-display text-lead font-extrabold">{t("alertsTitle")}</p>
       <p className="mt-0.5 text-small">{t(`alerts.${status}`)}</p>
       {status === "off" && (
-        <Button className="mt-2.5" disabled={busy} onClick={() => change(() => enablePush(locale))}>
+        <Button className="mt-2.5" disabled={busy} onClick={() => change(() => enablePush(locale, resetHour))}>
           <Bell className="mr-1.5 size-4" strokeWidth={2.6} aria-hidden />
           {t("alertsOn")}
         </Button>
@@ -177,7 +185,8 @@ export function DailyTracker() {
 
   const now = (second ?? 0) * 1000;
   const ready = second !== null;
-  const done = ready ? doneToday(state, now) : [];
+  const resetHour = useResetHour();
+  const done = ready ? doneToday(state, now, resetHour) : [];
   const custom = signedIn ? state.custom : [];
   const ids = [...DEFAULT_TASKS, ...custom.map(customId)];
   const finished = ids.filter((id) => done.includes(id)).length;
@@ -258,8 +267,9 @@ export function DailyTracker() {
             </p>
             <p className="text-fine text-muted">{t("resetsIn")}</p>
             <p role="timer" className="font-display text-headline font-extrabold tabular-nums">
-              {ready ? countdown(secondsUntilReset(now)) : "--:--:--"}
+              {ready ? countdown(secondsUntilReset(now, resetHour)) : "--:--:--"}
             </p>
+            <ServerPicker className="mt-1.5 flex items-center" />
           </div>
         </div>
         {signedIn ? (

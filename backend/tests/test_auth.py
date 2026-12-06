@@ -285,7 +285,11 @@ def test_push_subscriptions_and_the_reset_notice(login, anon, db, monkeypatch):
         sent.append((subscription_info["endpoint"], data, kwargs["vapid_claims"]))
 
     monkeypatch.setattr(push, "webpush", fake)
-    assert push.send_reset(db) == {"sent": 1, "removed": 1, "failed": 0}
+    assert push.send_reset(db, 22) == {"sent": 0, "removed": 0, "failed": 0}
+    assert member.post("/api/auth/push", json={**sub, "resetHour": 7}).status_code == 422
+    assert member.post("/api/auth/push", json={**sub, "resetHour": 22}).status_code == 200
+    assert push.send_reset(db, 11) == {"sent": 0, "removed": 1, "failed": 0}
+    assert push.send_reset(db, 22) == {"sent": 1, "removed": 0, "failed": 0}
     assert sent[0][0] == sub["endpoint"] and "デイリーリセット" in sent[0][1]
     assert sent[0][2] == {"sub": "https://miracleparade.com"}
     assert db.query(PushSubscription).count() == 1
@@ -296,10 +300,11 @@ def test_push_subscriptions_and_the_reset_notice(login, anon, db, monkeypatch):
     assert db.query(PushSubscription).count() == 0
 
 
-def test_seconds_until_reset():
+def test_next_reset_picks_the_nearest_server():
     from datetime import UTC, datetime
 
     from app.services import push
 
-    assert push.seconds_until_reset(datetime(2026, 12, 6, 10, 59, 0, tzinfo=UTC)) == 60
-    assert push.seconds_until_reset(datetime(2026, 12, 6, 11, 0, 0, tzinfo=UTC)) == 86400
+    assert push.next_reset(datetime(2026, 12, 6, 10, 59, 0, tzinfo=UTC)) == (60, 11)
+    assert push.next_reset(datetime(2026, 12, 6, 11, 0, 0, tzinfo=UTC)) == (11 * 3600, 22)
+    assert push.next_reset(datetime(2026, 12, 6, 23, 0, 0, tzinfo=UTC)) == (6 * 3600, 5)

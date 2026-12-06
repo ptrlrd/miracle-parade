@@ -55,6 +55,14 @@ class PushIn(BaseModel):
     p256dh: str = Field(min_length=10, max_length=200)
     auth: str = Field(min_length=4, max_length=100)
     locale: str = Field("eng", max_length=8)
+    reset_hour: int = Field(11, alias="resetHour")
+
+    @field_validator("reset_hour")
+    @classmethod
+    def _a_server_reset(cls, value: int) -> int:
+        if value not in push.RESET_HOURS_UTC:
+            raise ValueError("Unknown reset hour.")
+        return value
 
 
 class PushOut(BaseModel):
@@ -251,11 +259,13 @@ def push_subscribe(
                 p256dh=body.p256dh,
                 auth=body.auth,
                 locale=locale,
+                reset_hour=body.reset_hour,
             )
         )
     else:
         existing.user_id = principal.user.id
         existing.p256dh, existing.auth, existing.locale = body.p256dh, body.auth, locale
+        existing.reset_hour = body.reset_hour
     db.commit()
     return {"subscribed": True}
 

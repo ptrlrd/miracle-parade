@@ -3,6 +3,8 @@
 import { useSyncExternalStore } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
+import { ServerPicker } from "@/app/components/server/ServerPicker";
+import { useResetHour } from "@/app/components/server/server-store";
 import { countdown, nextReset, secondsUntilReset } from "@/lib/daily-reset";
 
 function subscribeSecond(onChange: () => void): () => void {
@@ -17,6 +19,7 @@ export default function DailyReset() {
   const hs = useTranslations("home");
   const locale = useLocale() as Locale;
   const second = useSyncExternalStore(subscribeSecond, currentSecond, serverNull);
+  const resetHour = useResetHour();
 
   if (second === null) return <p className="min-h-16 text-fine text-muted">{hs("loading")}</p>;
 
@@ -25,7 +28,7 @@ export default function DailyReset() {
     hour: "numeric",
     minute: "2-digit",
     timeZoneName: "short",
-  }).format(nextReset(now));
+  }).format(nextReset(now, resetHour));
 
   return (
     <div className="min-h-16">
@@ -34,9 +37,10 @@ export default function DailyReset() {
         aria-label={hs("resetIn")}
         className="font-display text-title leading-none font-extrabold tabular-nums"
       >
-        {countdown(secondsUntilReset(now))}
+        {countdown(secondsUntilReset(now, resetHour))}
       </p>
       <p className="mt-2 text-fine text-muted">{hs("resetAt", { time })}</p>
+      <ServerPicker className="mt-2 flex items-center" />
     </div>
   );
 }

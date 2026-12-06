@@ -253,7 +253,7 @@
     "allChanges": "すべての更新履歴",
     "resetTitle": "デイリーリセット",
     "resetIn": "デイリーリセットまでの時間",
-    "resetAt": "グローバルサーバーは毎日{time}に日付が変わります。",
+    "resetAt": "お使いのサーバーは毎日{time}に日付が変わります。",
     "birthdayTitle": "次の誕生日",
     "birthdayToday": "今日",
     "birthdayTomorrow": "明日",
@@ -267,7 +267,14 @@
     "helpComplete": "すべてのページの値が記録されています。",
     "codesTitle": "交換コード",
     "codesLead": "コードをタップすると公式サイトで交換できます。",
-    "codesMore": "交換の手順とコードの報告"
+    "codesMore": "交換の手順とコードの報告",
+    "bannersTitle": "開催中のスターシーコール",
+    "bannersMore": "仕組み",
+    "bannersNone": "現在開催中の期間限定プールはありません。",
+    "bannerDays": "残り{count}日",
+    "bannerHours": "残り{count}時間",
+    "bannerSoon": "まもなく終了",
+    "bannerUntil": "{date}まで"
   },
   "browse": {
     "searchLabel": "名前で絞り込む",
@@ -878,5 +885,14 @@
       "unavailable": "お知らせは現在利用できません。"
     },
     "moreTitle": "そのほかのツール"
+  },
+  "server": {
+    "label": "サーバー",
+    "names": {
+      "america": "アメリカ",
+      "europe": "ヨーロッパ",
+      "asia": "アジア",
+      "tw": "TW・HK・MO"
+    }
   }
 }

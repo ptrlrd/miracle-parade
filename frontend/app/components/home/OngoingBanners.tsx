@@ -1,0 +1,66 @@
+"use client";
+
+import { useSyncExternalStore } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { useServer } from "@/app/components/server/server-store";
+import { HTML_LANG, type Locale } from "@/i18n/locales";
+import { bannerEnd, type Banner } from "@/lib/banners";
+
+function subscribeMinute(onChange: () => void): () => void {
+  const timer = window.setInterval(onChange, 60_000);
+  return () => window.clearInterval(timer);
+}
+
+const currentMinute = () => Math.floor(Date.now() / 60_000);
+const serverNull = () => null;
+
+export default function OngoingBanners({ banners }: { banners: Banner[] }) {
+  const t = useTranslations("home");
+  const locale = useLocale() as Locale;
+  const server = useServer();
+  const minute = useSyncExternalStore(subscribeMinute, currentMinute, serverNull);
+
+  if (minute === null) return <p className="min-h-16 text-fine text-muted">{t("loading")}</p>;
+  const now = minute * 60_000;
+  const date = new Intl.DateTimeFormat(HTML_LANG[locale], { month: "short", day: "numeric" });
+  const live = banners
+    .map((banner) => ({ banner, end: bannerEnd(banner, server) }))
+    .filter(({ end }) => end > now)
+    .sort((a, b) => a.end - b.end);
+  if (live.length === 0) return <p className="text-small text-muted">{t("bannersNone")}</p>;
+
+  return (
+    <ul className="flex flex-col gap-2">
+      {live.map(({ banner, end }) => {
+        const hours = Math.floor((end - now) / 3_600_000);
+        const left =
+          hours >= 48
+            ? t("bannerDays", { count: Math.floor(hours / 24) })
+            : hours >= 1
+              ? t("bannerHours", { count: hours })
+              : t("bannerSoon");
+        return (
+          <li
+            key={banner.name}
+            className="flex items-center justify-between gap-3 rounded-ctl border-2 border-line bg-paper px-3 py-2"
+          >
+            <span className="min-w-0">
+              <span className="block font-bold">{banner.name}</span>
+              <span className="block text-fine text-muted">{banner.contents}</span>
+            </span>
+            <span className="flex-none text-right">
+              <span
+                className={`block font-display text-lead font-extrabold tabular-nums ${hours < 72 ? "text-tag-warning-ink" : ""}`}
+              >
+                {left}
+              </span>
+              <span className="block text-fine text-muted">
+                {t("bannerUntil", { date: date.format(new Date(end)) })}
+              </span>
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}

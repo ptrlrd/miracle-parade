@@ -82,9 +82,11 @@ def main(argv: list[str] | None = None) -> int:
             print(f"MP_VAPID_PUBLIC_KEY={public}")
             print(f"MP_VAPID_PRIVATE_KEY={private}")
         elif args.command in ("reset-push", "send-reset-push"):
+            hour = None
             if args.command == "reset-push":
-                time.sleep(push.seconds_until_reset() + 5)
-            print(json.dumps(push.send_reset(session)))
+                wait, hour = push.next_reset()
+                time.sleep(wait + 5)
+            print(json.dumps({"hour": hour, **push.send_reset(session, hour)}))
         elif args.command == "dev-session":
             if get_settings().environment != "development":
                 print("dev-session only runs with MP_ENVIRONMENT=development.", file=sys.stderr)

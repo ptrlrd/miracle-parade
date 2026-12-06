@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
-import { RESET_HOUR_UTC } from "@/lib/daily-reset";
+import { readResetHour } from "@/app/components/server/server-store";
+import { gameDay } from "@/lib/daily-reset";
 
 export const DAILY_STORAGE_KEY = "mp-daily";
 export const DAILY_EVENT = "mp-daily-change";
@@ -15,10 +16,6 @@ export interface DailyState {
 const EMPTY: DailyState = Object.freeze({ day: "", done: [], custom: [] }) as DailyState;
 let cachedRaw: string | null | undefined;
 let cached: DailyState = EMPTY;
-
-export function gameDay(nowMs: number): string {
-  return new Date(nowMs - RESET_HOUR_UTC * 3_600_000).toISOString().slice(0, 10);
-}
 
 function strings(value: unknown, limit: number): string[] {
   if (!Array.isArray(value)) return [];
@@ -67,16 +64,17 @@ export function writeDaily(next: DailyState): void {
   window.dispatchEvent(new Event(DAILY_EVENT));
 }
 
-export function doneToday(state: DailyState, nowMs: number): string[] {
-  return state.day === gameDay(nowMs) ? state.done : [];
+export function doneToday(state: DailyState, nowMs: number, resetHour?: number): string[] {
+  return state.day === gameDay(nowMs, resetHour) ? state.done : [];
 }
 
 export function toggleTask(id: string, nowMs: number): void {
   const state = readDaily();
-  const done = doneToday(state, nowMs);
+  const resetHour = readResetHour();
+  const done = doneToday(state, nowMs, resetHour);
   writeDaily({
     ...state,
-    day: gameDay(nowMs),
+    day: gameDay(nowMs, resetHour),
     done: done.includes(id) ? done.filter((other) => other !== id) : [...done, id],
   });
 }
