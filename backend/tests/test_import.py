@@ -195,3 +195,21 @@ def test_exported_frontend_fixtures_import_cleanly_and_leak_nothing(db, anon):
         text = json.dumps(body["groups"] if "search" in url else body, ensure_ascii=False)
         for marker in ["void-ray", "Void Ray", "nebula-throne", "Nebula Throne"]:
             assert marker not in text, (marker, url)
+
+
+def test_a_guide_imports_with_a_long_body(db, anon):
+    body = "## Basics " + "A long answer. " * 1000
+    row = {
+        "key": "guide.long",
+        "kind": "guide",
+        "visibility": "public",
+        "name": {"eng": "Long Guide"},
+        "notes": {"eng": body},
+        "game": {"category": "basics"},
+    }
+    import_data(db, {"format": 1, "entities": [row]})
+    db.commit()
+    assert len(anon.get("/api/guide/long-guide").json()["notes"]["eng"]) > 4000
+    too_long = {**row, "key": "guide.huge", "notes": {"eng": "x" * 60_001}}
+    with pytest.raises(ImportError_):
+        import_data(db, {"format": 1, "entities": [too_long]})

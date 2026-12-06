@@ -7,11 +7,13 @@ from typing import Any
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from app.config import get_settings
 from app.kinds import (
     COMMUNITY_MARK,
     ENTITY_KINDS,
     KIND_FIELDS,
     KIND_SECTION,
+    MAX_BODY,
     FieldError,
     localized,
     validate_game,
@@ -47,9 +49,21 @@ def _texts(row: dict[str, Any], name: str, where: str) -> dict[str, str]:
     if not value:
         return {}
     try:
-        return localized(value)
+        return _body(value) if name == "notes" else localized(value)
     except FieldError as exc:
         raise ImportError_(f"{where}: {name}: {exc}") from None
+
+
+def _body(value: Any) -> dict[str, str]:
+    locales = get_settings().locale_list
+    if not isinstance(value, dict):
+        raise FieldError("expected an object of locale -> text")
+    for locale, text in value.items():
+        if locale not in locales:
+            raise FieldError(f"unknown locale '{locale}'")
+        if not isinstance(text, str) or not text.strip() or len(text) > MAX_BODY:
+            raise FieldError(f"expected non-empty text of at most {MAX_BODY} characters")
+    return {locale: text.strip() for locale, text in value.items()}
 
 
 def _clean_row(row: Any, index: int) -> dict[str, Any]:
