@@ -9,10 +9,14 @@ import { cn } from "@/lib/cn";
 import { Icon } from "./icons";
 import LocaleSwitcher from "./LocaleSwitcher";
 import Modal from "./Modal";
-import { COMMUNITY_NAV, isActive, NAV_ITEMS } from "./nav";
+import { COMMUNITY_NAV, DATABASE_NAV, isActive, NAV_ITEMS } from "./nav";
 import { useShellStrings } from "./strings";
 
-const ITEMS = [NAV_ITEMS[0], ...COMMUNITY_NAV];
+const ITEMS = [
+  NAV_ITEMS[0],
+  ...DATABASE_NAV.filter((item) => item.key === "clothing"),
+  ...COMMUNITY_NAV,
+];
 
 function Menu({ pathname }: { pathname: string | null }) {
   const t = useTranslations("nav");
