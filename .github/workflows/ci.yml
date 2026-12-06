@@ -25,8 +25,10 @@ jobs:
           filters: |
             frontend:
               - 'frontend/**'
+              - '.github/workflows/ci.yml'
             backend:
               - 'backend/**'
+              - '.github/workflows/ci.yml'
 
   secrets-check:
     name: Scan for secrets
