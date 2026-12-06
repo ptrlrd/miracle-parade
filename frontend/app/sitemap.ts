@@ -15,7 +15,10 @@ const PAGES = [
   "/news",
   "/data",
   "/guides",
+  "/tools",
+  "/dailies",
   "/changelog",
+  "/about",
   "/developers",
   "/privacy",
 ];

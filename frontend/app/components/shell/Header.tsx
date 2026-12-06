@@ -1,4 +1,4 @@
-import AccountButton, { SignInButton } from "@/app/components/account/AccountButton";
+import AccountButton, { AccountIconLink, SignInButton } from "@/app/components/account/AccountButton";
 import SearchTrigger from "@/app/components/search/SearchTrigger";
 import { backendUrl } from "@/lib/backend";
 import Brand from "./Brand";
@@ -15,6 +15,7 @@ export default function Header() {
           <HeaderNav />
           <span className="flex-1" />
           <SearchTrigger variant="icon" />
+          {backendUrl() && <AccountIconLink className="sm:hidden" />}
           <LocaleSwitcher compact className="hidden xl:inline-flex" />
           {backendUrl() && <AccountButton className="max-sm:hidden xl:max-2xl:hidden" />}
           {backendUrl() && <SignInButton className="max-sm:hidden" />}

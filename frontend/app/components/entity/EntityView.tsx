@@ -286,7 +286,18 @@ export async function EntityView({ entity }: { entity: Entity }) {
   const added = [
     ...(entity.extra ?? []).map((row) => ({
       label: localize(row.label, locale),
-      value: <span className="whitespace-pre-line">{localize(row.value, locale)}</span>,
+      value: row.href?.startsWith("https://") ? (
+        <a
+          href={row.href}
+          target="_blank"
+          rel="noopener nofollow"
+          className="link whitespace-pre-line"
+        >
+          {localize(row.value, locale)}
+        </a>
+      ) : (
+        <span className="whitespace-pre-line">{localize(row.value, locale)}</span>
+      ),
     })),
     ...(entity.addedInPatch
       ? [{ label: s.added, value: t("shell.changePatch", { patch: entity.addedInPatch }) }]

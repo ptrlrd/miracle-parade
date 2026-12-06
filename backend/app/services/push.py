@@ -73,7 +73,7 @@ def send_reset(session: Session, hour: int | None = None) -> dict[str, int]:
                     "endpoint": sub.endpoint,
                     "keys": {"p256dh": sub.p256dh, "auth": sub.auth},
                 },
-                data=json.dumps({**message, "url": "/tools"}, ensure_ascii=False),
+                data=json.dumps({**message, "url": "/dailies"}, ensure_ascii=False),
                 vapid_private_key=settings.vapid_private_key,
                 vapid_claims={"sub": settings.vapid_subject},
                 ttl=3600,

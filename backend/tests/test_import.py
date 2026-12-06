@@ -4,6 +4,7 @@ from pathlib import Path
 import pytest
 from sqlalchemy import func, select
 
+from app.kinds import FieldError, validate_value
 from app.models import Entity, Revision, SlugHistory, Update
 from app.services.importer import ImportError_, import_data
 from tests.data import UNNAMED_KEY, sample
@@ -235,3 +236,13 @@ def test_import_refreshes_a_guide_until_a_person_edits_it(db, login, anon):
     import_data(db, {"format": 1, "entities": [{**row, "notes": {"eng": "Third."}}]})
     db.commit()
     assert anon.get("/api/guide/tips").json()["notes"]["eng"] == "By a person."
+
+
+def test_an_extra_row_may_carry_an_https_link():
+    row = {"label": {"eng": "Source"}, "value": {"eng": "Official post"}}
+    link = "https://example.com/post"
+    assert validate_value("critter", "extra", [row]) == [row]
+    assert validate_value("critter", "extra", [{**row, "href": link}]) == [{**row, "href": link}]
+    for bad in ("http://example.com", "javascript:alert(1)", "https://x.test/" + "a" * 300, 5, ""):
+        with pytest.raises(FieldError):
+            validate_value("critter", "extra", [{**row, "href": bad}])

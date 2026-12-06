@@ -1,3 +1,5 @@
+import json
+
 from sqlalchemy import select
 
 from app.models import ApiKey, User, UserSession
@@ -291,6 +293,7 @@ def test_push_subscriptions_and_the_reset_notice(login, anon, db, monkeypatch):
     assert push.send_reset(db, 11) == {"sent": 0, "removed": 1, "failed": 0}
     assert push.send_reset(db, 22) == {"sent": 1, "removed": 0, "failed": 0}
     assert sent[0][0] == sub["endpoint"] and "デイリーリセット" in sent[0][1]
+    assert json.loads(sent[0][1])["url"] == "/dailies"
     assert sent[0][2] == {"sub": "https://miracleparade.com"}
     assert db.query(PushSubscription).count() == 1
 

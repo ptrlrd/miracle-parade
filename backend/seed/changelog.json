@@ -6,6 +6,48 @@
       {
         "date": "2026-12-06",
         "title": {
+          "eng": "Voice actors on neighbor pages, with a link to each actor's page"
+        },
+        "href": "/neighbors"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "How to Install Petit Planet on Steam Deck: a step-by-step guide"
+        },
+        "href": "/guides/steam-deck"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Making Friends in the Starsea: a guide to meeting other players"
+        },
+        "href": "/guides/making-friends-in-the-starsea"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Flower breeding: 49 parent pairs and the color each one produces"
+        },
+        "href": "/data/flower-breeding"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "The daily tracker has its own page, and Tools lists every tool on the site"
+        },
+        "href": "/dailies"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "An About page: what Miracle Parade is and why it exists"
+        },
+        "href": "/about"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
           "eng": "Hexia or Taffeh: a comparison of the two starting galaxies, and each neighbor's galaxy on their page"
         },
         "href": "/data/galaxy-comparison"
@@ -27,16 +69,16 @@
       {
         "date": "2026-12-06",
         "title": {
-          "eng": "Daily tracker: tick off your dailies, add your own tasks, and get a reminder at the daily reset"
+          "eng": "Daily tracker: check off your dailies, add your own tasks, and get a reminder at the daily reset"
         },
-        "href": "/tools"
+        "href": "/dailies"
       },
       {
         "date": "2026-12-06",
         "title": {
           "eng": "Reset times now follow your game server (America, Europe, Asia, TW/HK/MO)"
         },
-        "href": "/tools"
+        "href": "/dailies"
       },
       {
         "date": "2026-12-06",
@@ -69,14 +111,14 @@
       {
         "date": "2026-12-06",
         "title": {
-          "eng": "Hair dye: all 45 flower colour combinations, and which dye each flower counts as"
+          "eng": "Hair dye: all 45 flower color combinations, and which dye each flower counts as"
         },
         "href": "/data/hair-dye"
       },
       {
         "date": "2026-12-06",
         "title": {
-          "eng": "Data tables: shops, achievements, titles, friendship, Luca Arbor, crop rules, creature sizes, neighbor requests, currencies and flower colours"
+          "eng": "Data tables: shops, achievements, titles, friendship, Luca Arbor, crop rules, creature sizes, neighbor requests, currencies and flower colors"
         },
         "href": "/data"
       },

@@ -7,6 +7,7 @@
     "sampleDataNotice": "Development preview: all entries are placeholder sample data.",
     "developers": "Developers & API",
     "privacy": "Privacy",
+    "about": "About",
     "homeTitle": "Petit Planet Wiki and Database"
   },
   "calendar": {
@@ -36,6 +37,7 @@
     "title": "Your account",
     "signIn": "Sign in",
     "yours": "Your account, signed in as {name}",
+    "open": "Sign in or open your account",
     "lead": "One account, through Discord. There is no separate registration: the first time you sign in, your account is made. You need one to track your planet, your neighbors and what you have found.",
     "whatTitle": "What an account is for",
     "whatEdit": "Suggesting edits to any page, or a new page. An editor checks each suggestion before it appears.",
@@ -870,6 +872,59 @@
       "body": "Ask an admin in the Miracle Parade Discord server and your account will be deleted."
     }
   },
+  "about": {
+    "title": "About Miracle Parade",
+    "description": "What Miracle Parade is, why it exists, where its numbers come from and how to help. An unofficial community wiki, database and public API for Petit Planet.",
+    "lead": "Miracle Parade is an unofficial community wiki, database and public API for Petit Planet. It is free to read and free to build on.",
+    "whyTitle": "Why it exists",
+    "whyBody": "This site is a digital love letter to my wife, who loves this game. I built it for her, and I keep it open so that everyone else who loves the game can use it too.",
+    "insideTitle": "What is on the site",
+    "inside": {
+      "entries": {
+        "title": "Entries with pictures",
+        "body": "A page for each neighbor, creature, piece of furniture, outfit, recipe and planetoid."
+      },
+      "data": {
+        "title": "Data tables",
+        "body": "Shops, achievements, sizes and other lists you can sort and search."
+      },
+      "guides": {
+        "title": "Guides",
+        "body": "Written by players, for getting started and for the finer points."
+      },
+      "dailies": {
+        "title": "Daily tracker",
+        "body": "A checklist that clears itself at the daily reset."
+      },
+      "calendar": {
+        "title": "Calendar",
+        "body": "Birthdays, seasons and market windows."
+      },
+      "news": {
+        "title": "News",
+        "body": "Announcements about the game, gathered in one place."
+      }
+    },
+    "honestTitle": "How the data is kept honest",
+    "honest": {
+      "numbers": "The numbers come from the released game, not from guesswork.",
+      "tips": "Tips from the community are welcome. The people who play every day know things the numbers do not show.",
+      "edits": "Anyone signed in with Discord can suggest an edit to any page, and an editor reviews each suggestion before it appears.",
+      "changes": "What changes on the site is listed in the <changelog>changelog</changelog>."
+    },
+    "openTitle": "Open API, open code",
+    "openApi": "Everything on the site is also available through a free public API, with no key and no sign-in. The <developers>developer page</developers> explains how to use it.",
+    "openCode": "The code is open on <github>GitHub</github> under a noncommercial license, so you can read it, learn from it and run your own copy.",
+    "helpTitle": "How to help",
+    "help": {
+      "edits": "<contribute>Suggest an edit</contribute> when a page is wrong or missing something.",
+      "guides": "<contribute>Write a guide</contribute> about something you know well.",
+      "issues": "Report a problem by opening an <issues>issue on GitHub</issues>."
+    },
+    "privacyNote": "The site keeps as little about you as it can. The <privacy>privacy page</privacy> lists all of it.",
+    "fanTitle": "A fan site",
+    "fanBody": "Miracle Parade is a fan site and is not affiliated with HoYoverse. Petit Planet, its names and its art belong to them."
+  },
   "seo": {
     "entity": "{name} is a {kind} in {game}.",
     "sells": "Sells for {price}.",
@@ -929,7 +984,7 @@
   "daily": {
     "pageTitle": "Daily Tracker",
     "title": "Daily tracker",
-    "lead": "Tick off what you have done today. The list clears itself at the daily reset.",
+    "lead": "Check off what you have done today. The list clears itself at the daily reset.",
     "progress": "Today's progress",
     "allDone": "All done for today",
     "resetsIn": "Resets in",
@@ -990,9 +1045,17 @@
         "title": "Check the crop demand board",
         "hint": "At the Galactic Bazaar."
       }
-    },
-    "moreTitle": "More tools",
-    "more": {
+    }
+  },
+  "toolsPage": {
+    "title": "Tools",
+    "lead": "Small helpers built on top of the wiki: a daily checklist, a calendar, tables and shortcuts.",
+    "main": "Start here",
+    "items": {
+      "dailies": {
+        "title": "Daily tracker",
+        "body": "Check off what you have done today, add your own tasks, and get a reminder at the daily reset."
+      },
       "calendar": {
         "title": "Calendar",
         "body": "Birthdays, seasons and market windows."

@@ -9,13 +9,13 @@ export default function Brand({ className }: { className?: string }) {
     <Link
       href="/"
       className={cn(
-        "inline-flex shrink-0 items-center gap-[0.42em] rounded-full pr-1 font-display text-subhead leading-none font-extrabold whitespace-nowrap text-sheet xl:text-headline",
+        "inline-flex min-w-0 items-center sm:shrink-0 gap-[0.42em] rounded-full pr-1 font-display text-subhead leading-none font-extrabold whitespace-nowrap text-sheet xl:text-headline",
         className,
       )}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={SITE_ICON} alt="" className="size-7 flex-none object-contain xl:size-8" />
-      {t("name")}
+      <span className="truncate max-[22.4rem]:sr-only">{t("name")}</span>
     </Link>
   );
 }

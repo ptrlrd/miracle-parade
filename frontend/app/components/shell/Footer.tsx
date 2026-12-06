@@ -21,7 +21,7 @@ export default function Footer() {
               </Link>
             </li>
           ))}
-          {(["developers", "privacy"] as const).map((key) => (
+          {(["about", "developers", "privacy"] as const).map((key) => (
             <li key={key}>
               <Link href={`/${key}`} className="link inline-flex min-h-9 items-center">
                 {t(`site.${key}`)}

@@ -1,56 +1,87 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { ListChecks } from "lucide-react";
-import { DailyTracker } from "@/app/components/daily/DailyTracker";
-import { LeafHeading, SectionMark } from "@/app/components/ui";
+import {
+  ArrowRight,
+  CalendarDays,
+  Globe,
+  ListChecks,
+  Table2,
+  Ticket,
+  Wrench,
+  type LucideIcon,
+} from "lucide-react";
+import { SectionMark } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
 
-const MORE = [
-  { href: "/calendar", key: "calendar" },
-  { href: "/data", key: "data" },
-  { href: "/guides/redeem-codes", key: "codes" },
-  { href: "/account", key: "planet" },
-] as const;
+const MAIN = { href: "/dailies", key: "dailies", icon: ListChecks } as const;
+const OTHERS = [
+  { href: "/calendar", key: "calendar", icon: CalendarDays },
+  { href: "/data", key: "data", icon: Table2 },
+  { href: "/guides/redeem-codes", key: "codes", icon: Ticket },
+  { href: "/account", key: "planet", icon: Globe },
+] as const satisfies readonly { href: string; key: string; icon: LucideIcon }[];
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations();
-  return pageMetadata("/tools", { title: t("daily.pageTitle"), description: t("daily.lead") });
+  const t = await getTranslations("toolsPage");
+  return pageMetadata("/tools", { title: t("title"), description: t("lead") });
 }
 
 export default async function ToolsPage() {
-  const t = await getTranslations();
+  const t = await getTranslations("toolsPage");
   return (
     <div className="container-page pt-5 sm:pt-8">
-      <div className="sheet section-starsea flex flex-col gap-6 p-3.5 sm:p-[1.625rem]">
+      <div className="sheet section-starsea flex flex-col gap-5 p-3.5 sm:p-[1.625rem]">
         <header>
           <div className="flex items-center gap-2.5">
-            <SectionMark tone="action" icon={ListChecks} className="size-8 sm:size-9" />
-            <h1>{t("daily.title")}</h1>
+            <SectionMark tone="action" icon={Wrench} className="size-8 sm:size-9" />
+            <h1>{t("title")}</h1>
           </div>
-          <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("daily.lead")}</p>
+          <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("lead")}</p>
         </header>
-        <DailyTracker />
-        <section aria-labelledby="more-tools">
-          <LeafHeading id="more-tools" title={t("daily.moreTitle")} variant="article" />
-          <ul className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
-            {MORE.map((item) => (
-              <li key={item.key}>
-                <Link
-                  href={item.href}
-                  className="panel block h-full transition-transform duration-150 hover:-translate-y-0.5"
-                >
-                  <span className="font-display text-lead font-extrabold text-ink">
-                    {t(`daily.more.${item.key}.title`)}
+        <ul className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+          <li className="sm:col-span-2 lg:col-span-4">
+            <Link
+              href={MAIN.href}
+              className="panel flex h-full items-center gap-3.5 transition-transform duration-150 hover:-translate-y-0.5 sm:gap-5 sm:p-5"
+            >
+              <SectionMark tone="action" icon={MAIN.icon} className="size-12 sm:size-16" />
+              <span className="min-w-0 flex-1">
+                <span className="block text-fine font-extrabold text-muted">{t("main")}</span>
+                <span className="block font-display text-heading font-extrabold text-ink">
+                  {t(`items.${MAIN.key}.title`)}
+                </span>
+                <span className="mt-1 block max-w-[60ch] text-small text-muted sm:text-base">
+                  {t(`items.${MAIN.key}.body`)}
+                </span>
+              </span>
+              <span
+                aria-hidden
+                className="flex size-10 flex-none items-center justify-center rounded-full bg-action text-action-ink"
+              >
+                <ArrowRight className="size-5" strokeWidth={2.6} />
+              </span>
+            </Link>
+          </li>
+          {OTHERS.map((item) => (
+            <li key={item.key}>
+              <Link
+                href={item.href}
+                className="panel flex h-full items-start gap-3 transition-transform duration-150 hover:-translate-y-0.5"
+              >
+                <SectionMark tone="starsea" icon={item.icon} className="size-8" />
+                <span className="min-w-0">
+                  <span className="block font-display text-lead font-extrabold text-ink">
+                    {t(`items.${item.key}.title`)}
                   </span>
                   <span className="mt-1 block text-fine text-muted">
-                    {t(`daily.more.${item.key}.body`)}
+                    {t(`items.${item.key}.body`)}
                   </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );

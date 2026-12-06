@@ -72,6 +72,7 @@ GUIDE_CATEGORIES = (
 )
 
 MAX_TEXT = 4000
+MAX_LINK = 300
 MAX_BODY = 60_000
 
 Validator = Callable[[Any], Any]
@@ -104,6 +105,17 @@ def string(value: Any) -> str:
     if not isinstance(value, str) or not value.strip() or len(value) > MAX_TEXT:
         raise FieldError(f"expected non-empty text of at most {MAX_TEXT} characters")
     return value.strip()
+
+
+def https_link(value: Any) -> str:
+    if (
+        not isinstance(value, str)
+        or not value.startswith("https://")
+        or len(value) > MAX_LINK
+        or any(ch.isspace() for ch in value)
+    ):
+        raise FieldError(f"expected an https:// link of at most {MAX_LINK} characters")
+    return value
 
 
 def one_of(*allowed: Any) -> Validator:
@@ -282,7 +294,7 @@ KIND_FIELDS: dict[str, dict[str, FieldSpec]] = {
 }
 
 EXTRA = plain(
-    list_of(record({"label": localized, "value": localized})),
+    list_of(record({"label": localized, "value": localized}, {"href": https_link})),
     default=[],
 )
 for _fields in KIND_FIELDS.values():

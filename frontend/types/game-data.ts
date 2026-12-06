@@ -34,6 +34,7 @@ export type HiddenVisibility = Exclude<Visibility, "public">;
 export interface ExtraDetail {
   label: Localized;
   value: Localized;
+  href?: string;
 }
 
 export interface EntityBase<K extends EntityKind = EntityKind> {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { UserRound } from "lucide-react";
 import { Icon } from "@/app/components/shell/icons";
 import { iconButtonClasses } from "@/app/components/ui/Button";
 import { Link } from "@/i18n/navigation";
@@ -46,6 +47,31 @@ export function SignInButton({ className }: { className?: string }) {
       )}
     >
       {t("signIn")}
+    </Link>
+  );
+}
+
+export function AccountIconLink({ className }: { className?: string }) {
+  const t = useTranslations("account");
+  const account = useAccount();
+  const name = account.status === "signedIn" ? account.me.user.username : "";
+  const label = name ? t("yours", { name }) : t("open");
+  return (
+    <Link
+      href="/account"
+      aria-label={label}
+      title={label}
+      className={cn(
+        iconButtonClasses(),
+        name && "font-display text-lead font-extrabold uppercase",
+        className,
+      )}
+    >
+      {name ? (
+        <span aria-hidden>{[...name][0]}</span>
+      ) : (
+        <UserRound aria-hidden className="size-5" strokeWidth={2.4} />
+      )}
     </Link>
   );
 }
