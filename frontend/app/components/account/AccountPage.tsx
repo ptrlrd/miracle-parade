@@ -79,7 +79,7 @@ export function AccountPage({
             </Link>
           )}
         </div>
-        <MyPlanetPanel neighbors={neighbors} planets={planets} signedIn={me !== null} />
+        {me && <MyPlanetPanel neighbors={neighbors} planets={planets} />}
       </div>
     </div>
   );

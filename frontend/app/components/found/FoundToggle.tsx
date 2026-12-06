@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useTracking } from "@/app/components/account/tracking";
 import { cn } from "@/lib/cn";
 import type { EntityKind } from "@/types/game-data";
 import { useFound, useFoundAmong, useFoundReady } from "./found-store";
@@ -48,7 +49,9 @@ export interface FoundToggleProps {
 
 export function FoundToggle({ id, kind, name, variant = "dot", className }: FoundToggleProps) {
   const t = useTranslations("plate");
-  const { found, toggle } = useFound(id, kind);
+  const { found, toggle: record } = useFound(id, kind);
+  const track = useTracking();
+  const toggle = () => track(record);
   if (variant === "pill") {
     return (
       <button

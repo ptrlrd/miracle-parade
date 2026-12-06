@@ -33,11 +33,9 @@ const RECIPE_KINDS: EntityKind[] = ["recipe"];
 export function MyPlanetPanel({
   neighbors,
   planets,
-  signedIn,
 }: {
   neighbors: PlanetNeighbor[];
   planets: PlanetChoice[];
-  signedIn: boolean;
 }) {
   const t = useTranslations("account");
   const uid = useId();
@@ -127,7 +125,7 @@ export function MyPlanetPanel({
       </div>
 
       <p className="rounded-ctl bg-note px-3.5 py-2.5 text-small font-bold">
-        {signedIn ? t("savedAccount") : t("savedBrowser")}
+        {t("savedAccount")}
       </p>
     </section>
   );
