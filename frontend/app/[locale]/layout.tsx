@@ -9,6 +9,7 @@ import { HTML_LANG, isLocale, LOCALES } from "@/i18n/locales";
 import { messagesFor } from "@/i18n/messages";
 import { jsonLd } from "@/lib/seo";
 import { PlanetSync } from "@/app/components/account/PlanetSync";
+import { shareImages } from "@/lib/seo";
 import { SITE_ICON, SITE_URL } from "@/lib/site";
 import { DEFAULT_THEME, THEME_COLOR, THEME_INIT_SCRIPT } from "@/lib/theme";
 
@@ -42,7 +43,8 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(SITE_URL),
     title: { default: `${t("homeTitle")} | ${t("name")}`, template: `%s | ${t("name")}` },
     description: t("description"),
-    openGraph: { type: "website", siteName: t("name") },
+    openGraph: { type: "website", siteName: t("name"), images: shareImages() },
+    twitter: { card: "summary_large_image" },
     icons: { icon: SITE_ICON, apple: SITE_ICON },
   };
 }
