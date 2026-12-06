@@ -413,6 +413,9 @@ export default async function HomePage() {
                     ? t("home.helpUnknown", { count: unknownPages })
                     : t("home.helpComplete")}
                 </p>
+              <p className="mt-2 text-small">
+                <ArrowLink href="/contribute">{t("home.helpStart")}</ArrowLink>
+              </p>
               </section>
             </div>
           </div>

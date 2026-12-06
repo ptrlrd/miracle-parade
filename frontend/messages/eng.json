@@ -177,7 +177,7 @@
     "yes": "Yes",
     "no": "No",
     "addThis": "Add this",
-    "addThisHint": "Know this value? Contributions are coming soon.",
+    "addThisHint": "Know this value? Sign in and add it.",
     "curated": "Curated",
     "fromGame": "From the game",
     "rarity": "Rarity: {count} of 5",
@@ -262,7 +262,13 @@
     "phoneUser": "Signed in as {name}",
     "phoneContribute": "Contribute",
     "phoneAccount": "Your account",
-    "phoneSignIn": "Not signed in. Sign in"
+    "phoneSignIn": "Not signed in. Sign in",
+    "menuAbout": "About",
+    "menuApi": "API",
+    "menuKofi": "Ko-fi",
+    "footerKofi": "Support on Ko-fi",
+    "menuDiscord": "Discord",
+    "footerDiscord": "Join the Discord"
   },
   "notFound": {
     "metaTitle": "Page not found",
@@ -375,7 +381,7 @@
     "birthdayThen": "After that, <link>{name}</link> on {date}.",
     "noBirthdays": "No birthdays on record yet.",
     "helpTitle": "Help the wiki",
-    "helpBody": "Editing is not open yet. Signing in with Discord to fill in missing facts is coming.",
+    "helpBody": "Editing is open. Sign in with Discord to fill in missing facts and fix mistakes.",
     "helpUnknown": "{count, plural, one {# page still has unknown values.} other {# pages still have unknown values.}}",
     "helpComplete": "Every page has all its values recorded.",
     "codesTitle": "Redeem codes",
@@ -387,7 +393,8 @@
     "bannerDays": "{count} days left",
     "bannerHours": "{count, plural, one {# hour left} other {# hours left}}",
     "bannerSoon": "Ends within the hour",
-    "bannerUntil": "until {date}"
+    "bannerUntil": "until {date}",
+    "helpStart": "Start contributing"
   },
   "browse": {
     "searchLabel": "Filter by name",

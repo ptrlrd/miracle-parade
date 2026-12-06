@@ -8,15 +8,20 @@ import { iconButtonClasses } from "@/app/components/ui/Button";
 import { InstallLink } from "@/app/components/install/InstallLink";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
+import { DISCORD_URL, KOFI_URL } from "@/lib/site";
 import { useResetHour } from "@/app/components/server/server-store";
 import { countdown, secondsUntilReset } from "@/lib/daily-reset";
-import { Icon } from "./icons";
+import { DiscordIcon, Icon, KofiIcon } from "./icons";
 import LocaleSwitcher from "./LocaleSwitcher";
 import Modal from "./Modal";
 import { isActive, NAV_ITEMS, NAV_TILE } from "./nav";
 import { useShellStrings } from "./strings";
 
 const APPS = NAV_ITEMS.filter((item) => item.key !== "home");
+const PAGES = [
+  { key: "about", href: "/about", icon: "about", label: "menuAbout", tile: "bg-tile-plum" },
+  { key: "api", href: "/developers", icon: "api", label: "menuApi", tile: "bg-tile-green" },
+] as const;
 const DOCK =
   "inline-flex size-11 items-center justify-center rounded-full text-ink transition-colors duration-150 hover:bg-raise";
 
@@ -108,6 +113,64 @@ function Menu({ pathname }: { pathname: string | null }) {
                   </li>
                 );
               })}
+              {PAGES.map((page) => {
+                const active = isActive(pathname, page.href);
+                return (
+                  <li key={page.key} className="min-w-0">
+                    <Link
+                      href={page.href}
+                      onClick={close}
+                      aria-current={active ? "page" : undefined}
+                      className="group/app flex flex-col items-center gap-1.5 rounded-ctl text-center"
+                    >
+                      <span
+                        className={cn(
+                          "flex size-[3.75rem] items-center justify-center rounded-[1.25rem] text-ink shadow-[inset_0_-4px_0_rgb(0_0_0/0.12)] transition-transform duration-150 group-hover/app:-translate-y-0.5",
+                          page.tile,
+                          active && "outline-[3px] outline-offset-2 outline-action-press",
+                        )}
+                      >
+                        <Icon name={page.icon} className="size-7" />
+                      </span>
+                      <span className="line-clamp-2 max-w-full font-display text-fine leading-tight font-extrabold">
+                        {shell(page.label)}
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+              <li className="min-w-0">
+                <a
+                  href={KOFI_URL}
+                  target="_blank"
+                  rel="noopener"
+                  onClick={close}
+                  className="group/app flex flex-col items-center gap-1.5 rounded-ctl text-center"
+                >
+                  <span className={cn("flex size-[3.75rem] items-center justify-center rounded-[1.25rem] text-ink shadow-[inset_0_-4px_0_rgb(0_0_0/0.12)] transition-transform duration-150 group-hover/app:-translate-y-0.5", "bg-tile-coral")}>
+                    <KofiIcon className="size-7" />
+                  </span>
+                  <span className="line-clamp-2 max-w-full font-display text-fine leading-tight font-extrabold">
+                    {shell("menuKofi")}
+                  </span>
+                </a>
+              </li>
+              <li className="min-w-0">
+                <a
+                  href={DISCORD_URL}
+                  target="_blank"
+                  rel="noopener"
+                  onClick={close}
+                  className="group/app flex flex-col items-center gap-1.5 rounded-ctl text-center"
+                >
+                  <span className={cn("flex size-[3.75rem] items-center justify-center rounded-[1.25rem] text-ink shadow-[inset_0_-4px_0_rgb(0_0_0/0.12)] transition-transform duration-150 group-hover/app:-translate-y-0.5", "bg-tile-blue")}>
+                    <DiscordIcon className="size-7" />
+                  </span>
+                  <span className="line-clamp-2 max-w-full font-display text-fine leading-tight font-extrabold">
+                    {shell("menuDiscord")}
+                  </span>
+                </a>
+              </li>
             </ul>
             <div className="on-bar mt-5 flex items-center justify-between rounded-full bg-bar px-2.5 py-1.5">
               <Link href="/" onClick={close} aria-label={t("home")} className={DOCK}>

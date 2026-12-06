@@ -109,7 +109,7 @@
     "allDay": "終日",
     "anySeason": "通年",
     "anyWeather": "天気を問わない",
-    "addThisHint": "この値をご存じですか?投稿機能は近日公開です。",
+    "addThisHint": "この値をご存じですか？サインインして追加できます。",
     "curated": "手動で確認",
     "fromGame": "ゲーム内データ",
     "rarity": "レア度: 5段階中{count}",
@@ -166,7 +166,13 @@
     "phoneUser": "{name}でログイン中",
     "phoneContribute": "編集に参加",
     "phoneAccount": "アカウント",
-    "phoneSignIn": "未ログイン。ログインする"
+    "phoneSignIn": "未ログイン。ログインする",
+    "menuAbout": "このサイトについて",
+    "menuApi": "API",
+    "menuKofi": "Ko-fi",
+    "footerKofi": "Ko-fiで支援する",
+    "menuDiscord": "Discord",
+    "footerDiscord": "Discordに参加する"
   },
   "kinds": {
     "neighbor": "ご近所さん",
@@ -272,7 +278,7 @@
     "birthdayThen": "その次は{date}の<link>{name}</link>です。",
     "noBirthdays": "誕生日の記録はまだありません。",
     "helpTitle": "Wiki に協力する",
-    "helpBody": "編集機能はまだ公開されていません。Discord でサインインして不足している情報を追加できるよう準備中です。",
+    "helpBody": "編集機能を公開しました。Discord でサインインして、不足している情報の追加や間違いの修正ができます。",
     "helpUnknown": "{count}ページに未記録の値があります。",
     "helpComplete": "すべてのページの値が記録されています。",
     "codesTitle": "交換コード",
@@ -284,7 +290,8 @@
     "bannerDays": "残り{count}日",
     "bannerHours": "残り{count}時間",
     "bannerSoon": "まもなく終了",
-    "bannerUntil": "{date}まで"
+    "bannerUntil": "{date}まで",
+    "helpStart": "編集に参加する"
   },
   "browse": {
     "searchLabel": "名前で絞り込む",

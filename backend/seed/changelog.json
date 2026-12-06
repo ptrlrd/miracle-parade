@@ -6,6 +6,13 @@
       {
         "date": "2026-12-06",
         "title": {
+          "eng": "Editing is open: sign in with Discord to fill in missing facts. The menu and footer now link to About, the API, our Discord and Ko-fi"
+        },
+        "href": "/contribute"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
           "eng": "The home page is tidier: every neighbor in one row, then the daily reset, Starsea Call and redeem codes side by side, with recent changes at the bottom"
         },
         "href": "/"

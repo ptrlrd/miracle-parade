@@ -18,3 +18,6 @@ export const BUILDING = process.env.NEXT_PHASE === "phase-production-build";
 export async function buildTimeSlugs<T extends string>(param: T): Promise<Record<T, string>[]> {
   return [{ [param]: "-" } as Record<T, string>];
 }
+
+export const KOFI_URL = "https://ko-fi.com/miracleparade";
+export const DISCORD_URL = "https://discord.gg/gEMDpw6hFD";
