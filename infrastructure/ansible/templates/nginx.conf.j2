@@ -71,6 +71,10 @@ http {
 
         client_max_body_size 2m;
 
+        if ($http_x_forwarded_proto = "http") {
+            return 301 https://$host$request_uri;
+        }
+
         resolver 127.0.0.11 valid=10s;
         set $mp_backend http://miracleparade-backend:8820;
         set $mp_frontend http://miracleparade-frontend:3000;
@@ -149,6 +153,10 @@ http {
     server {
         listen 80;
         server_name api.miracleparade.com;
+
+        if ($http_x_forwarded_proto = "http") {
+            return 301 https://$host$request_uri;
+        }
 
         resolver 127.0.0.11 valid=10s;
         set $mp_backend http://miracleparade-backend:8820;
