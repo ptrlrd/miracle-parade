@@ -1,14 +1,29 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { Button, buttonClasses } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { signInHref } from "@/lib/editor-api";
 import type { SectionCounts } from "@/lib/api";
 import { refreshAccount, signOut, useAccount } from "./account-store";
-import { CollectionProgress } from "./CollectionProgress";
-import { MyPlanetPanel, type PlanetChoice, type PlanetNeighbor } from "./MyPlanetPanel";
+import { cn } from "@/lib/cn";
+import { CollectionList } from "./CollectionList";
+import {
+  MyPlanetPanel,
+  type PlanetChoice,
+  type PlanetNeighbor,
+} from "./MyPlanetPanel";
+
+const TABS = ["collection", "planet", "account"] as const;
+type Tab = (typeof TABS)[number];
+
+function subscribeHash(onChange: () => void): () => void {
+  window.addEventListener("hashchange", onChange);
+  return () => window.removeEventListener("hashchange", onChange);
+}
+
+const readHash = () => window.location.hash.slice(1);
 
 export function AccountPage({
   neighbors,
@@ -23,6 +38,10 @@ export function AccountPage({
   const e = useTranslations("editor");
   const account = useAccount({ eager: true });
   const [leaving, setLeaving] = useState(false);
+  const hash = useSyncExternalStore(subscribeHash, readHash, () => "");
+  const tab: Tab = (TABS as readonly string[]).includes(hash)
+    ? (hash as Tab)
+    : "collection";
   const me = account.status === "signedIn" ? account.me : null;
 
   return (
@@ -59,7 +78,10 @@ export function AccountPage({
               {account.status === "unavailable" ? (
                 <>
                   <p>{t("unavailable")}</p>
-                  <Button variant="secondary" onClick={() => void refreshAccount()}>
+                  <Button
+                    variant="secondary"
+                    onClick={() => void refreshAccount()}
+                  >
                     {e("retry")}
                   </Button>
                 </>
@@ -72,19 +94,65 @@ export function AccountPage({
             </>
           )}
 
-          <h2 className="mt-4">{t("whatTitle")}</h2>
-          <ul className="list-disc space-y-1 pl-5">
-            <li>{t("whatEdit")}</li>
-            <li>{t("whatLists")}</li>
-          </ul>
-          {me && (
-            <Link href="/contribute" className="link">
-              {t("toContribute")}
-            </Link>
+          {!me && (
+            <>
+              <h2 className="mt-4">{t("whatTitle")}</h2>
+              <ul className="list-disc space-y-1 pl-5">
+                <li>{t("whatEdit")}</li>
+                <li>{t("whatLists")}</li>
+              </ul>
+              {me && (
+                <Link href="/contribute" className="link">
+                  {t("toContribute")}
+                </Link>
+              )}
+            </>
           )}
         </div>
-        {me && <MyPlanetPanel neighbors={neighbors} planets={planets} />}
-        {me && <CollectionProgress totals={totals} />}
+        {me && (
+          <>
+            <div
+              role="tablist"
+              aria-label={t("tabsLabel")}
+              className="mt-5 flex flex-wrap gap-1.5 border-b-[3px] border-dotted border-line pb-3"
+            >
+              {TABS.map((key) => (
+                <a
+                  key={key}
+                  href={`#${key}`}
+                  role="tab"
+                  aria-selected={tab === key}
+                  className={cn(
+                    "inline-flex min-h-10 items-center rounded-full border-2 px-4 font-display font-extrabold transition-colors duration-150",
+                    tab === key
+                      ? "border-ink bg-ink text-paper"
+                      : "border-line bg-chip text-ink hover:border-line-strong",
+                  )}
+                >
+                  {t(`tabs.${key}`)}
+                </a>
+              ))}
+            </div>
+            <div className="mt-5">
+              {tab === "account" && (
+                <div className="flex max-w-[68ch] flex-col items-start gap-3">
+                  <h2>{t("whatTitle")}</h2>
+                  <ul className="list-disc space-y-1 pl-5">
+                    <li>{t("whatEdit")}</li>
+                    <li>{t("whatLists")}</li>
+                  </ul>
+                  <Link href="/contribute" className="link">
+                    {t("toContribute")}
+                  </Link>
+                </div>
+              )}
+              {tab === "planet" && (
+                <MyPlanetPanel neighbors={neighbors} planets={planets} />
+              )}
+              {tab === "collection" && <CollectionList totals={totals} />}
+            </div>
+          </>
+        )}
       </div>
     </div>
   );

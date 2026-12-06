@@ -40,7 +40,7 @@ export function MyPlanetPanel({
   const living = neighbors.filter((neighbor) => neighbor.id in found).length;
 
   return (
-    <section aria-labelledby={`${uid}-title`} className="mt-6 flex w-full max-w-[68ch] flex-col gap-4">
+    <section aria-labelledby={`${uid}-title`} className="flex w-full max-w-[68ch] flex-col gap-4">
       <div>
         <h2 id={`${uid}-title`}>{t("planetTitle")}</h2>
         <p className="mt-1 text-small text-muted">{t("planetLead")}</p>

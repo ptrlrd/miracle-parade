@@ -13,7 +13,7 @@ const UNTRACKED: readonly RouteSegment[] = ["starsea"];
 const MIN_SHARE = 0.02;
 const SECTIONS = DATABASE_NAV.filter((section) => !UNTRACKED.includes(section.key));
 
-function Bar({ found, total, label }: { found: number; total: number; label: string }) {
+export function Bar({ found, total, label }: { found: number; total: number; label: string }) {
   const share = total > 0 && found > 0 ? Math.max(MIN_SHARE, Math.min(1, found / total)) : 0;
   return (
     <div
@@ -32,7 +32,7 @@ function Bar({ found, total, label }: { found: number; total: number; label: str
   );
 }
 
-function percent(found: number, total: number): number {
+export function percent(found: number, total: number): number {
   if (total <= 0 || found <= 0) return 0;
   return Math.min(100, Math.max(1, Math.floor((found / total) * 100)));
 }
@@ -58,7 +58,7 @@ export function CollectionProgress({ totals }: { totals: SectionCounts }) {
   );
 
   return (
-    <section aria-labelledby={`${uid}-title`} className="mt-6 flex w-full max-w-[68ch] flex-col gap-3">
+    <section aria-labelledby={`${uid}-title`} className="flex w-full max-w-[68ch] flex-col gap-3">
       <div>
         <h2 id={`${uid}-title`}>{t("account.progressTitle")}</h2>
         <p className="mt-1 text-small text-muted">{t("account.progressLead")}</p>

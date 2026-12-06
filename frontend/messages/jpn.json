@@ -60,7 +60,21 @@
     "progressOverall": "全体",
     "progressCount": "{found} / {total}",
     "progressFound": "{found} 個",
-    "progressPercent": "{percent}%"
+    "progressPercent": "{percent}%",
+    "tabsLabel": "アカウントのセクション",
+    "tabs": {
+      "collection": "コレクション",
+      "planet": "マイプラネット",
+      "account": "アカウント"
+    },
+    "collectionLead": "サイトに掲載されているすべてのうち、「見つけた」とマークしたものです。セクションをタップすると、そこで見つけたものを表示します。",
+    "collectionFilter": "名前で絞り込む",
+    "collectionLoading": "コレクションを読み込み中…",
+    "collectionEmpty": "ここにはまだ見つけたものがありません。",
+    "collectionNoMatch": "その名前に一致する見つけたものはありません。",
+    "collectionBrowse": "{section}を見る",
+    "collectionShow": "表示",
+    "collectionHide": "閉じる"
   },
   "news": {
     "lead": "Petit Planet 公式のお知らせをすべて新しい順に掲載。各記事に公式ページへのリンクがあり、一部には短い要約も付けています。",

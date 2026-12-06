@@ -6,6 +6,13 @@
       {
         "date": "2026-12-06",
         "title": {
+          "eng": "Your account page now has tabs, and each collection bar opens to show everything you have found in that section"
+        },
+        "href": "/account"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
           "eng": "\"See all\" on the home page's Today card now opens the Omni Gallery filtered to your season and weather"
         },
         "href": "/gallery"

@@ -60,7 +60,21 @@
     "progressOverall": "Overall",
     "progressCount": "{found} of {total}",
     "progressFound": "{found} found",
-    "progressPercent": "{percent}%"
+    "progressPercent": "{percent}%",
+    "tabsLabel": "Account sections",
+    "tabs": {
+      "collection": "Collection",
+      "planet": "My planet",
+      "account": "Account"
+    },
+    "collectionLead": "Everything you have marked as found, out of everything listed on the site. Tap a section to see what you have found in it.",
+    "collectionFilter": "Filter by name",
+    "collectionLoading": "Loading your collection…",
+    "collectionEmpty": "Nothing marked as found here yet.",
+    "collectionNoMatch": "Nothing you have found matches that name.",
+    "collectionBrowse": "Browse {section}",
+    "collectionShow": "Show",
+    "collectionHide": "Hide"
   },
   "news": {
     "lead": "Every official Petit Planet announcement, newest first, each with a link to the official post. Many also have a short summary of ours.",
