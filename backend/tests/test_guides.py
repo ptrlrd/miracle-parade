@@ -83,3 +83,14 @@ def test_guide_rules(login, seeded):
     assert senior.post("/api/editor/guides", json=GUIDE).status_code == 201
     slugs = senior.get("/api/slugs").json()["slugs"]["guides"]
     assert len(slugs) == 2 and len(set(slugs)) == 2
+
+
+def test_new_pages_are_limited_per_account(login, seeded):
+    senior = login("senior_editor")
+    for n in range(3):
+        made = senior.post("/api/editor/guides", json={**GUIDE, "name": {"eng": f"Guide {n}"}})
+        assert made.status_code == 201
+    refused = senior.post("/api/editor/guides", json={**GUIDE, "name": {"eng": "Guide 4"}})
+    assert refused.status_code == 429
+    other = login("editor").post("/api/editor/guides", json=GUIDE)
+    assert other.status_code == 201

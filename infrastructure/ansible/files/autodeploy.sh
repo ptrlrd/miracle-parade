@@ -27,29 +27,30 @@ log() { echo "[$(date -u +%Y-%m-%dT%H:%M:%SZ)] $*" | tee -a "$LOG"; }
 
 cd "$REPO"
 
-IMAGES="ptrlrd/miracleparade-backend ptrlrd/miracleparade-frontend"
+IMAGE="ptrlrd/miracle-parade"
+COMPONENTS="backend frontend"
 running_image() {
-  docker inspect --format '{{.Image}}' "${1#ptrlrd/}" 2>/dev/null || true
+  docker inspect --format '{{.Image}}' "miracleparade-$1" 2>/dev/null || true
 }
 keep_previous() {
-  local img running changed=0
-  for img in $IMAGES; do
-    running=$(running_image "$img")
-    if [ -n "$running" ] && [ "$running" != "$(docker image inspect --format '{{.Id}}' "$img:latest" 2>/dev/null || true)" ]; then
+  local c running changed=0
+  for c in $COMPONENTS; do
+    running=$(running_image "$c")
+    if [ -n "$running" ] && [ "$running" != "$(docker image inspect --format '{{.Id}}' "$IMAGE:$c-latest" 2>/dev/null || true)" ]; then
       changed=1
     fi
   done
   if [ "$changed" != "1" ]; then
-    log "  pulled images match the running ones, :previous left as is"
+    log "  pulled images match the running ones, previous pair left as is"
     return 0
   fi
-  for img in $IMAGES; do
-    running=$(running_image "$img")
+  for c in $COMPONENTS; do
+    running=$(running_image "$c")
     if [ -n "$running" ]; then
-      docker tag "$running" "$img:previous" >> "$LOG" 2>&1 || true
+      docker tag "$running" "$IMAGE:$c-previous" >> "$LOG" 2>&1 || true
     fi
   done
-  log "  running images kept as :previous"
+  log "  running images kept as backend-previous and frontend-previous"
 }
 
 wait_healthy() {
@@ -73,20 +74,20 @@ refresh_nginx() {
 }
 
 if [ "$ROLLBACK" = "1" ]; then
-  log "==== rollback to :previous images ===="
-  for img in $IMAGES; do
-    if ! docker image inspect "$img:previous" >/dev/null 2>&1; then
-      log "✗ no $img:previous image on this box, nothing to roll back to"
+  log "==== rollback to the previous images ===="
+  for c in $COMPONENTS; do
+    if ! docker image inspect "$IMAGE:$c-previous" >/dev/null 2>&1; then
+      log "✗ no $IMAGE:$c-previous image on this box, nothing to roll back to"
       exit 1
     fi
-    docker tag "$img:previous" "$img:latest" >> "$LOG" 2>&1
+    docker tag "$IMAGE:$c-previous" "$IMAGE:$c-latest" >> "$LOG" 2>&1
   done
   docker compose -f "$COMPOSE_FILE" up -d --force-recreate --no-build --pull never backend frontend >> "$LOG" 2>&1
   for name in miracleparade-backend miracleparade-frontend; do
     if wait_healthy "$name"; then log "✓ $name ready"; else log "✗ $name not healthy"; fi
   done
   refresh_nginx
-  log "==== rollback done (the next deploy will pull :latest again) ===="
+  log "==== rollback done (the next deploy will pull the latest tags again) ===="
   log "note: a database migration that the newer release ran is not undone by this"
   exit 0
 fi

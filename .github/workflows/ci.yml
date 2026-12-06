@@ -242,11 +242,11 @@ jobs:
         with:
           context: ./backend
           push: true
-          tags: ptrlrd/miracleparade-backend:${{ github.sha }}
+          tags: ptrlrd/miracle-parade:backend-${{ github.sha }}
 
       - name: Move backend :latest unless a newer backend image is already pushed
         if: steps.creds.outputs.ok == 'true' && needs.changes.outputs.backend == 'true'
-        run: .github/scripts/promote-latest.sh ptrlrd/miracleparade-backend backend
+        run: .github/scripts/promote-latest.sh ptrlrd/miracle-parade backend
 
       - name: Build & push frontend
         if: steps.creds.outputs.ok == 'true' && needs.changes.outputs.frontend == 'true'
@@ -257,9 +257,9 @@ jobs:
           push: true
           build-args: |
             MP_API_URL=http://miracleparade-backend:8820
-          tags: ptrlrd/miracleparade-frontend:${{ github.sha }}
+          tags: ptrlrd/miracle-parade:frontend-${{ github.sha }}
 
       - name: Move frontend :latest unless a newer frontend image is already pushed
         if: steps.creds.outputs.ok == 'true' && needs.changes.outputs.frontend == 'true'
-        run: .github/scripts/promote-latest.sh ptrlrd/miracleparade-frontend frontend
+        run: .github/scripts/promote-latest.sh ptrlrd/miracle-parade frontend
 

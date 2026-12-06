@@ -766,7 +766,7 @@
     "rulesTitle": "How it behaves",
     "rule": {
       "open": "Any website may call it from the browser. Requests carry no cookies.",
-      "limit": "120 requests a minute per address. Over that, you get a 429 with a Retry-After header.",
+      "limit": "300 requests a minute per address, counted per endpoint; the full export is 10 an hour. Over a limit, you get a 429 with a Retry-After header.",
       "cache": "Answers may be cached for a minute. For the whole data set, call the export once instead of paging.",
       "ids": "An entry's id never changes; its slug can change when its name does. Store the id.",
       "locales": "Text is an object keyed by locale: eng and jpn.",

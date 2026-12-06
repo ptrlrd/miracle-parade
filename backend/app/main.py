@@ -5,7 +5,8 @@ from prometheus_fastapi_instrumentator import Instrumentator
 
 from app import metrics
 from app.config import get_settings
-from app.deps import read_limiter
+from app.deps import export_limiter, read_limiter
+from app.kinds import ENTITY_KINDS
 from app.routes import auth, editor, public
 from app.services.editing import ServiceError
 
@@ -13,8 +14,9 @@ DESCRIPTION = """
 Read-only game data for Petit Planet, as shown on miracleparade.com.
 
 * No key and no sign-in. Any origin may call it from a browser.
-* Rate limited per address (a `429` carries `Retry-After`). For the whole
-  data set, call `/v1/export` once instead of paging through lists.
+* Rate limited per address and per endpoint (a `429` carries `Retry-After`);
+  `/v1/rate-limits` returns the limits in force. For the whole data set, call
+  `/v1/export` once instead of paging through lists.
 * Text fields are objects keyed by locale: `{"eng": "...", "jpn": "..."}`.
 * `id` is the permanent key of an entry; `slug` can change when a name does
   (old slugs answer with a redirect).
@@ -33,6 +35,31 @@ def _start_error_reporting(dsn: str, environment: str) -> None:
     sentry_sdk.init(
         dsn=dsn, environment=environment, send_default_pii=False, traces_sample_rate=0.05
     )
+
+
+FIXED_ENDPOINTS = (
+    "health",
+    "slugs",
+    "entities",
+    "search",
+    "updates",
+    "news",
+    "export",
+    "datasets",
+    "rate-limits",
+)
+
+
+def endpoint_bucket(path: str) -> str:
+    parts = [part for part in path.split("/") if part][1:]
+    if not parts:
+        return "index"
+    head = parts[0]
+    if head in FIXED_ENDPOINTS:
+        return head
+    if head not in ENTITY_KINDS:
+        return "other"
+    return f"{head}:{min(len(parts), 3)}"
 
 
 def create_app() -> FastAPI:
@@ -61,7 +88,11 @@ def create_app() -> FastAPI:
         peer = request.client.host if request.client else "?"
         caller = request.headers.get("x-real-ip") or peer
         try:
-            read_limiter.check(caller, settings.read_rate_limit_per_minute)
+            read_limiter.check(
+                f"{caller}|{endpoint_bucket(path)}", settings.read_rate_limit_per_minute
+            )
+            if path.rstrip("/") == "/v1/export":
+                export_limiter.check(caller, settings.export_rate_limit_per_hour, window=3600)
         except HTTPException as exc:
             metrics.rate_limited.labels(surface="read").inc()
             response = JSONResponse({"detail": exc.detail}, status_code=429, headers=exc.headers)

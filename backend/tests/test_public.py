@@ -243,3 +243,41 @@ def test_metrics_count_by_fixed_labels_only(anon, seeded):
     assert 'mp_search_queries_total{lang="eng",outcome="empty"}' in text
     assert 'handler="/v1/{kind}/{slug}"' in text
     assert "no-such-thing" not in text and "zzzzzz" not in text and "starlit-koi" not in text
+
+
+def test_v1_limits_are_counted_per_endpoint(anon, seeded, monkeypatch):
+    from app.config import get_settings
+
+    monkeypatch.setattr(get_settings(), "read_rate_limit_per_minute", 2)
+    caller = {"X-Real-IP": "203.0.113.20"}
+    assert [anon.get("/v1/critter", headers=caller).status_code for _ in range(3)] == [
+        200,
+        200,
+        429,
+    ]
+    assert anon.get("/v1/furniture", headers=caller).status_code == 200
+    assert anon.get("/v1/critter/starlit-koi", headers=caller).status_code == 200
+    assert anon.get("/v1/search?q=koi", headers=caller).status_code == 200
+
+
+def test_v1_export_is_limited_per_hour(anon, seeded, monkeypatch):
+    from app.config import get_settings
+
+    monkeypatch.setattr(get_settings(), "export_rate_limit_per_hour", 2)
+    caller = {"X-Real-IP": "203.0.113.21"}
+    codes = [anon.get("/v1/export", headers=caller).status_code for _ in range(3)]
+    assert codes == [200, 200, 429]
+    refused = anon.get("/v1/export", headers=caller)
+    assert int(refused.headers["retry-after"]) > 60
+    assert anon.get("/v1/export", headers={"X-Real-IP": "203.0.113.22"}).status_code == 200
+
+
+def test_rate_limits_endpoint_reports_what_is_in_force(anon):
+    body = anon.get("/v1/rate-limits").json()
+    assert body["per_endpoint"] is True
+    assert [(row["limit"], row["per"]) for row in body["limits"][:3]] == [
+        (300, "minute"),
+        (10, "hour"),
+        (3, "minute"),
+    ]
+    assert body["limits"][3]["per"] == "minute" and body["limits"][3]["counted_by"] == "account"

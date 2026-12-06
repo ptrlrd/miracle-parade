@@ -59,18 +59,23 @@ class RateLimiter:
         self._hits: dict[str, deque[float]] = defaultdict(deque)
         self._lock = threading.Lock()
 
-    def check(self, key: str, limit: int) -> None:
+    def check(self, key: str, limit: int, window: int = 60, record: bool = True) -> None:
         now = time.monotonic()
         with self._lock:
             hits = self._hits[key]
-            while hits and now - hits[0] > 60:
+            while hits and now - hits[0] > window:
                 hits.popleft()
             if len(hits) >= limit:
-                retry = max(1, int(60 - (now - hits[0])) + 1)
+                retry = max(1, int(window - (now - hits[0])) + 1)
                 raise HTTPException(
                     429, "Too many requests. Slow down.", headers={"Retry-After": str(retry)}
                 )
-            hits.append(now)
+            if record:
+                hits.append(now)
+
+    def record(self, key: str) -> None:
+        with self._lock:
+            self._hits[key].append(time.monotonic())
 
     def reset(self) -> None:
         with self._lock:
@@ -79,6 +84,8 @@ class RateLimiter:
 
 write_limiter = RateLimiter()
 read_limiter = RateLimiter()
+export_limiter = RateLimiter()
+create_limiter = RateLimiter()
 
 
 def check_csrf(request: Request, principal: Principal) -> None:

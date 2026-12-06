@@ -44,6 +44,43 @@ def index() -> dict[str, Any]:
     }
 
 
+@router.get(
+    "/rate-limits",
+    description="The rate limits currently in force. Limits are counted per endpoint.",
+)
+def rate_limits() -> dict[str, Any]:
+    settings = get_settings()
+    return {
+        "per_endpoint": True,
+        "limits": [
+            {
+                "endpoint": "any /v1 endpoint",
+                "limit": settings.read_rate_limit_per_minute,
+                "per": "minute",
+                "counted_by": "address",
+            },
+            {
+                "endpoint": "GET /v1/export",
+                "limit": settings.export_rate_limit_per_hour,
+                "per": "hour",
+                "counted_by": "address",
+            },
+            {
+                "endpoint": "new guide or entry",
+                "limit": settings.create_rate_limit_per_minute,
+                "per": "minute",
+                "counted_by": "account",
+            },
+            {
+                "endpoint": "any edit",
+                "limit": settings.write_rate_limit_per_minute,
+                "per": "minute",
+                "counted_by": "account",
+            },
+        ],
+    }
+
+
 @router.get("/health")
 def health(db: Session = Depends(get_session)) -> dict[str, str]:
     db.execute(text("select 1"))

@@ -25,7 +25,7 @@ services:
     logging: *logging
 
   backend:
-    image: ptrlrd/miracleparade-backend:latest
+    image: ptrlrd/miracle-parade:backend-latest
     container_name: miracleparade-backend
     restart: unless-stopped
     environment:
@@ -59,7 +59,7 @@ services:
     logging: *logging
 
   frontend:
-    image: ptrlrd/miracleparade-frontend:latest
+    image: ptrlrd/miracle-parade:frontend-latest
     container_name: miracleparade-frontend
     restart: unless-stopped
     environment:
@@ -78,7 +78,7 @@ services:
     logging: *logging
 
   news-sync:
-    image: ptrlrd/miracleparade-backend:latest
+    image: ptrlrd/miracle-parade:backend-latest
     container_name: miracleparade-news-sync
     restart: unless-stopped
     environment:

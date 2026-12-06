@@ -67,4 +67,4 @@ On the box itself: `sudo miracleparade-autodeploy --force` deploys, `--rollback`
 
 - Secrets `DOCKERHUB_USER` and `DOCKERHUB_TOKEN`.
 - A self-hosted runner with Docker for pushes to `main` (pull requests run on GitHub-hosted runners).
-- Docker Hub repositories `ptrlrd/miracleparade-backend` and `ptrlrd/miracleparade-frontend`.
+- The Docker Hub repository `ptrlrd/miracle-parade` (one repository; tags are `backend-<sha>`, `frontend-<sha>`, `backend-latest`, `frontend-latest`).

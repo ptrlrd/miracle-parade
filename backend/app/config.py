@@ -30,7 +30,9 @@ class Settings(BaseSettings):
     locales: str = "eng,jpn"
     current_patch: str = ""
     write_rate_limit_per_minute: int = 30
-    read_rate_limit_per_minute: int = 120
+    read_rate_limit_per_minute: int = 300
+    export_rate_limit_per_hour: int = 10
+    create_rate_limit_per_minute: int = 3
     sentry_dsn: str = ""
     public_cache_seconds: int = 60
 

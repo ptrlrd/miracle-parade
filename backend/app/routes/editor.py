@@ -6,8 +6,9 @@ from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 
 from app import metrics
+from app.config import get_settings
 from app.db import get_session
-from app.deps import require_actor, require_writer_request
+from app.deps import create_limiter, require_actor, require_writer_request
 from app.services import editing
 from app.services.editing import Actor
 
@@ -23,6 +24,12 @@ def _count(action: str, revision: Any) -> Any:
 
 def _sent(revision: Any) -> Any:
     return _count("published" if revision.status == "approved" else "submitted", revision)
+
+
+def _may_create(actor: Actor) -> None:
+    create_limiter.check(
+        str(actor.user_id), get_settings().create_rate_limit_per_minute, record=False
+    )
 
 
 class StrictModel(BaseModel):
@@ -91,7 +98,9 @@ def create_entry(
     db: Session = Depends(get_session),
 ) -> dict[str, Any]:
     raw = body.model_dump(exclude={"comment", "kind", "facts"}, exclude_none=True)
+    _may_create(actor)
     entity, revision = editing.create_entry(db, actor, body.kind, raw, body.facts, body.comment)
+    create_limiter.record(str(actor.user_id))
     _count("created", _sent(revision))
     return {"key": entity.key, "revision": editing.revision_payload(revision)}
 
@@ -103,7 +112,9 @@ def create_guide(
     db: Session = Depends(get_session),
 ) -> dict[str, Any]:
     raw = body.model_dump(exclude={"comment"}, exclude_none=True)
+    _may_create(actor)
     entity, revision = editing.create_guide(db, actor, raw, body.comment)
+    create_limiter.record(str(actor.user_id))
     _count("created", _sent(revision))
     return {"key": entity.key, "revision": editing.revision_payload(revision)}
 

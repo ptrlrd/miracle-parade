@@ -100,6 +100,7 @@ Base: `https://api.miracleparade.com/v1`. The always-current list is the OpenAPI
 | `GET /v1/news` | Official announcements, one entry per official post | `since`, `limit` |
 | `GET /v1/datasets/calendar` | Season dates and crop market windows | |
 | `GET /v1/export` | Every public entry of every kind in one response | |
+| `GET /v1/rate-limits` | The rate limits currently in force | |
 | `GET /v1/health` | Liveness | |
 
 Kinds: `neighbor`, `critter`, `crop`, `forage`, `furniture`, `recipe`, `planetoid`, `guide`.
@@ -107,7 +108,7 @@ Kinds: `neighbor`, `critter`, `crop`, `forage`, `furniture`, `recipe`, `planetoi
 ### How it behaves
 
 - **Open**: any origin may call it from a browser. Requests carry no cookies.
-- **Rate limit**: 120 requests a minute per address. Over that, `429` with `Retry-After`. For the whole data set, call `/v1/export` once.
+- **Rate limits**: 300 requests a minute per address, counted per endpoint; `/v1/export` is 10 an hour. Over a limit, `429` with `Retry-After`. `GET /v1/rate-limits` returns the limits in force. See [API_TERMS.md](API_TERMS.md).
 - **Caching**: answers carry `Cache-Control: public, max-age=60`.
 - **Ids and slugs**: an entry's `id` never changes; its `slug` follows its English name and can move. Store the `id`.
 - **Released content only**: an entry is served once it is public on the wiki.
@@ -217,7 +218,8 @@ The public API and the tests need no configuration. Everything is read from `MP_
 | `MP_COOKIE_SECURE`, `MP_SESSION_TTL_HOURS` | Session cookie settings |
 | `MP_LOCALES` | Locales text may be written in |
 | `MP_CURRENT_PATCH` | Patch label stamped on changelog lines |
-| `MP_WRITE_RATE_LIMIT_PER_MINUTE`, `MP_READ_RATE_LIMIT_PER_MINUTE` | Rate limits for editing and for `/v1` |
+| `MP_READ_RATE_LIMIT_PER_MINUTE`, `MP_EXPORT_RATE_LIMIT_PER_HOUR` | Rate limits on `/v1`: per endpoint, and for the export |
+| `MP_WRITE_RATE_LIMIT_PER_MINUTE`, `MP_CREATE_RATE_LIMIT_PER_MINUTE` | Rate limits per account for edits, and for new guides and entries |
 | `MP_PUBLIC_CACHE_SECONDS` | Cache lifetime on `/v1` answers |
 | `MP_SENTRY_DSN` | Error reporting. Empty is off |
 
@@ -244,7 +246,7 @@ News is mirrored separately by `python -m app.cli sync-news`, which production r
 
 ### CI/CD (GitHub Actions)
 
-`.github/workflows/ci.yml` runs on every push to `main` and every pull request: a secret scan, two guard jobs (no game assets in the repo, no assistant traces), ruff lint and format checks, pytest against a throwaway Postgres, and the site's ESLint, type-check and Vitest. On `main` it then builds and pushes the backend and frontend images to Docker Hub as `:<git sha>` and `:latest`.
+`.github/workflows/ci.yml` runs on every push to `main` and every pull request: a secret scan, two guard jobs (no game assets in the repo, no assistant traces), ruff lint and format checks, pytest against a throwaway Postgres, and the site's ESLint, type-check and Vitest. On `main` it then builds and pushes the backend and frontend images to the Docker Hub repository `ptrlrd/miracle-parade`, tagged `backend-<git sha>` / `frontend-<git sha>` and `backend-latest` / `frontend-latest`.
 
 The site is built with no backend reachable: pages keep a static frame and read their data when requested.
 
@@ -294,6 +296,8 @@ cd infrastructure/ansible
 
 ## License
 
-- **Source code**: no license has been added yet. Until one is, all rights are reserved.
-- **Hosted API**: free to use within the rate limit above. Credit miracleparade.com where people can see it, and do not present the data as official.
-- **Game data** (names and facts about the game): © HoYoverse. Served here as a community reference. Petit Planet and all related names are trademarks of their respective owners.
+- **Source code**: [PolyForm Noncommercial 1.0.0](LICENSE.md) - free to use, modify, and redistribute for noncommercial purposes. Selling the software is not permitted.
+- **Hosted API**: [API_TERMS.md](API_TERMS.md) - free for any use within the published rate limits; open an issue if you need more.
+- **Game data** (neighbors, creatures, furniture, etc.): © HoYoverse. Served here as a community reference under fair-use / educational terms. Do not use this data to recompile, repackage, or redistribute the game.
+
+Contributions are accepted under the same PolyForm Noncommercial 1.0.0 terms - see [CONTRIBUTING.md](CONTRIBUTING.md#license).

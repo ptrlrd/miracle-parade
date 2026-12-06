@@ -27,7 +27,12 @@ from alembic import command  # noqa: E402
 from alembic.config import Config  # noqa: E402
 from app.config import get_settings  # noqa: E402
 from app.db import get_session  # noqa: E402
-from app.deps import read_limiter, write_limiter  # noqa: E402
+from app.deps import (  # noqa: E402
+    create_limiter,
+    export_limiter,
+    read_limiter,
+    write_limiter,
+)
 from app.discord import get_discord_client  # noqa: E402
 from app.main import app  # noqa: E402
 from app.models import Base  # noqa: E402
@@ -73,6 +78,8 @@ def session_factory(engine):
         connection.execute(text(f"TRUNCATE {tables} RESTART IDENTITY CASCADE"))
     write_limiter.reset()
     read_limiter.reset()
+    export_limiter.reset()
+    create_limiter.reset()
     return sessionmaker(bind=engine, expire_on_commit=False)
 
 
