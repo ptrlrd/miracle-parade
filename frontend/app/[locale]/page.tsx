@@ -10,10 +10,18 @@ import TodayCard from "@/app/components/home/TodayCard";
 import type { TodayEntry, TodayNeighbor } from "@/app/components/home/today";
 import SearchTrigger from "@/app/components/search/SearchTrigger";
 import { ChangeList, Icon } from "@/app/components/shell";
+import SiteChangeList from "@/app/components/shell/SiteChangeList";
 import { COMMUNITY_NAV, NAV_TILE } from "@/app/components/shell/nav";
 import { IconTile, LeafHeading } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
-import { getGuide, listEntities, listGallery, listUpdates, resolveRefs } from "@/lib/api";
+import {
+  getGuide,
+  listEntities,
+  listGallery,
+  listSiteChanges,
+  listUpdates,
+  resolveRefs,
+} from "@/lib/api";
 import { entityHref, ROUTE_SEGMENTS, type RouteSegment } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
 import { artSource } from "@/lib/placeholder-art";
@@ -28,6 +36,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const RECENT_UPDATES = 4;
+const RECENT_CHANGES = 6;
 const NEIGHBOR_ROW = 8;
 
 function hasUnknown(entity: Entity): boolean {
@@ -64,9 +73,10 @@ export default async function HomePage() {
       listEntities("planetoid"),
       listUpdates({ limit: RECENT_UPDATES }),
     ]);
-  const [codeGuide, bannerGuide] = await Promise.all([
+  const [codeGuide, bannerGuide, siteChanges] = await Promise.all([
     getGuide(REDEEM_GUIDE_SLUG),
     getGuide(BANNER_GUIDE_SLUG),
+    listSiteChanges(),
   ]);
   const banners = parseBanners(bannerGuide?.notes?.eng ?? "");
   const codes = redeemCodes(codeGuide?.notes?.eng ?? "");
@@ -263,10 +273,12 @@ export default async function HomePage() {
                 icon={History}
                 action={<ArrowLink href="/changelog">{t("home.allChanges")}</ArrowLink>}
               />
-              {updates.length === 0 ? (
-                <p className="text-muted">{t("home.updatesEmpty")}</p>
-              ) : (
+              {updates.length > 0 ? (
                 <ChangeList updates={updates} />
+              ) : siteChanges.length > 0 ? (
+                <SiteChangeList changes={siteChanges.slice(0, RECENT_CHANGES)} />
+              ) : (
+                <p className="text-muted">{t("home.updatesEmpty")}</p>
               )}
             </section>
           </div>

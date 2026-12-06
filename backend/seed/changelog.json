@@ -1,0 +1,113 @@
+{
+  "format": 1,
+  "entities": [],
+  "datasets": {
+    "site-changes": [
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Daily tracker: tick off your dailies, add your own tasks, and get a reminder at the daily reset"
+        },
+        "href": "/tools"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Reset times now follow your game server (America, Europe, Asia, TW/HK/MO)"
+        },
+        "href": "/tools"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Starsea Call: a home page box with every limited pool and its countdown, and a guide to how the gacha works"
+        },
+        "href": "/guides/starsea-call"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Redeem codes: one-tap links to the official redeem page, on the home page"
+        },
+        "href": "/guides/redeem-codes"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Life Guide: all 210 in-game help questions, answered in plain words"
+        },
+        "href": "/guides/life-guide"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "New guides: How to Earn Dough, Currencies for Genshin, Star Rail and ZZZ Players, and Things the Game Doesn't Tell You"
+        },
+        "href": "/guides"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Hair dye: all 45 flower colour combinations, and which dye each flower counts as"
+        },
+        "href": "/data/hair-dye"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Data tables: shops, achievements, titles, friendship, Luca Arbor, crop rules, creature sizes, neighbor requests, currencies and flower colours"
+        },
+        "href": "/data"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Entry pages now show their rows from the data tables, and search covers the tables"
+        },
+        "href": "/data"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Clothing: 753 items with pictures, prices and where to get them"
+        },
+        "href": "/clothing"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Neighbors: all 17, with pronouns, the nicknames they give you and disliked gifts"
+        },
+        "href": "/neighbors"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "My planet: track your planet, neighbors and collection on your account"
+        },
+        "href": "/account"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "A phone-style menu, and Miracle Parade can be added to your home screen"
+        },
+        "href": "/"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Pictures for every entry, faster lists that load as you scroll, and a daily reset countdown"
+        },
+        "href": "/gallery"
+      },
+      {
+        "date": "2026-12-05",
+        "title": {
+          "eng": "Miracle Parade opens: neighbors, the Omni Gallery, furniture, recipes, the Starsea, a calendar, news and a public API"
+        },
+        "href": "/"
+      }
+    ]
+  }
+}

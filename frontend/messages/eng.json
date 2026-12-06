@@ -1019,5 +1019,10 @@
       "asia": "Asia",
       "tw": "TW, HK, MO"
     }
+  },
+  "changes": {
+    "lead": "What has been added and changed on Miracle Parade, newest first.",
+    "siteTitle": "On the site",
+    "entriesTitle": "Entry changes"
   }
 }

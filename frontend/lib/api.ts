@@ -253,6 +253,18 @@ export async function getBacklinks(ref: EntityRef): Promise<BacklinkGroup[]> {
 }
 
 
+export interface SiteChange {
+  date: string;
+  title: Localized;
+  href?: string;
+}
+
+export async function listSiteChanges(): Promise<SiteChange[]> {
+  if (!remote()) return [];
+  const changes = await backendGet<SiteChange[]>("/api/datasets/site-changes");
+  return Array.isArray(changes) ? changes : [];
+}
+
 export interface SearchResult {
   ref: EntityRef;
   id: string;

@@ -894,5 +894,10 @@
       "asia": "アジア",
       "tw": "TW・HK・MO"
     }
+  },
+  "changes": {
+    "lead": "Miracle Paradeに追加・変更された内容を新しい順に掲載しています。",
+    "siteTitle": "サイトの更新",
+    "entriesTitle": "項目の変更"
   }
 }
