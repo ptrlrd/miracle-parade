@@ -1,7 +1,6 @@
 "use client";
 
 import { Suspense, useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
-import NextLink from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { HTML_LANG, LOCALE_NAMES, LOCALES, type Locale } from "@/i18n/locales";
@@ -11,7 +10,6 @@ import { Icon } from "./icons";
 
 interface SwitcherProps {
   className?: string;
-  onNavigate?: () => void;
 }
 
 const MOVES: Record<string, (index: number, count: number) => number> = {
@@ -23,7 +21,7 @@ const MOVES: Record<string, (index: number, count: number) => number> = {
   End: (_, count) => count - 1,
 };
 
-function LocaleMenu({ pathname, className, onNavigate }: SwitcherProps & { pathname: string }) {
+function LocaleMenu({ pathname, className }: SwitcherProps & { pathname: string }) {
   const locale = useLocale() as Locale;
   const t = useTranslations("nav");
   const [open, setOpen] = useState(false);
@@ -101,23 +99,18 @@ function LocaleMenu({ pathname, className, onNavigate }: SwitcherProps & { pathn
       >
         {LOCALES.map((code) => (
           <li key={code} className="min-w-0">
-            <NextLink
+            <a
               href={getPathname({ href: pathname, locale: code })}
               hrefLang={HTML_LANG[code]}
               lang={HTML_LANG[code]}
-              prefetch={false}
               aria-current={code === locale ? "true" : undefined}
-              onClick={() => {
-                setOpen(false);
-                onNavigate?.();
-              }}
               className={cn(
                 "flex min-h-10 items-center rounded-ctl px-3 text-small font-extrabold transition-colors duration-150",
                 code === locale ? "bg-ink text-surface" : "text-ink hover:bg-raise",
               )}
             >
               <span className="truncate">{LOCALE_NAMES[code]}</span>
-            </NextLink>
+            </a>
           </li>
         ))}
       </ul>
@@ -131,10 +124,10 @@ function CurrentPathMenu(props: SwitcherProps) {
   return <LocaleMenu pathname={query ? `${pathname}?${query}` : pathname} {...props} />;
 }
 
-export default function LocaleSwitcher({ className = "inline-flex", onNavigate }: SwitcherProps) {
+export default function LocaleSwitcher({ className = "inline-flex" }: SwitcherProps) {
   return (
-    <Suspense fallback={<LocaleMenu pathname="/" className={className} onNavigate={onNavigate} />}>
-      <CurrentPathMenu className={className} onNavigate={onNavigate} />
+    <Suspense fallback={<LocaleMenu pathname="/" className={className} />}>
+      <CurrentPathMenu className={className} />
     </Suspense>
   );
 }

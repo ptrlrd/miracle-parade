@@ -71,7 +71,7 @@ function Menu({ pathname }: { pathname: string | null }) {
           <div className="on-sheet max-h-[92dvh] w-full max-w-[23rem] overflow-y-auto rounded-[2.75rem] border-[6px] border-bar bg-sheet px-5 pt-5 pb-4 text-ink shadow-[0_10px_0_var(--edge)]">
             <div className="flex items-center justify-between gap-3 text-fine font-extrabold text-muted">
               <ResetClock />
-              <LocaleSwitcher onNavigate={close} />
+              <LocaleSwitcher />
             </div>
             <h2 className="mt-2 text-headline leading-tight">{site("name")}</h2>
             <p className="text-fine font-bold text-muted">
