@@ -1173,6 +1173,10 @@
       "studio": {
         "title": "Studio de tenues",
         "body": "Essaie des vêtements et des tenues complètes en 3D."
+      },
+      "planner": {
+        "title": "Plan de maison",
+        "body": "Dispose des meubles sur le plan de ta maison et partage-le."
       }
     }
   },
@@ -1357,5 +1361,46 @@
     "hairColor": "Couleur de cheveux",
     "eyeColor": "Couleur des yeux",
     "ownColor": "Couleur personnalisée"
+  },
+  "planner": {
+    "title": "Plan de maison",
+    "pageTitle": "Plan de maison : dispose des meubles sur un plan",
+    "lead": "Prépare une pièce avant de dépenser tes Sous. Choisis ta maison, place des meubles sur la grille de cases, fais-les glisser et pivoter. Le lien dans ta barre d'adresse contient toujours la disposition actuelle, tu peux donc le partager.",
+    "house": "Maison",
+    "level": "Niveau {level}",
+    "rooms": "{count, plural, one {# pièce} other {# pièces}}",
+    "roomList": "Pièces",
+    "room": "Pièce {number}",
+    "roomSize": "Taille de la pièce",
+    "width": "Largeur en cases",
+    "depth": "Profondeur en cases",
+    "sizeNote": "Les tailles des pièces des maisons de niveau 4 et 5 ne sont pas encore répertoriées. Règle chaque pièce d'après ta propre maison.",
+    "gridLabel": "Plan de la pièce, {w} sur {h} cases",
+    "empty": "Cette pièce est vide. Choisis un meuble ci-dessous pour le placer.",
+    "hint": "Touche un meuble pour le sélectionner, puis fais-le glisser pour le déplacer.",
+    "rotate": "Pivoter",
+    "duplicate": "En ajouter un autre",
+    "viewPage": "Ouvrir la page de ce meuble",
+    "remove": "Retirer",
+    "pieces": "{count, plural, one {# meuble} other {# meubles}}",
+    "cost": "Prix en boutique : {price} Sous",
+    "unpriced": "({count, plural, one {# meuble sans} other {# meubles sans}} prix en boutique)",
+    "overlap": "{count, plural, one {# meuble en chevauche un autre} other {# meubles se chevauchent}}",
+    "clearRoom": "Vider la pièce",
+    "copyLink": "Copier le lien",
+    "copied": "Lien copié",
+    "add": "Ajouter un meuble",
+    "search": "Rechercher un meuble",
+    "all": "Tout",
+    "noMatches": "Aucun meuble ne correspond.",
+    "showMore": "Afficher {count} de plus",
+    "viewPlan": "Plan",
+    "stageLabel": "La pièce en 3D",
+    "floor": "Sols",
+    "walls": "Murs",
+    "plain": "Neutre",
+    "rating": "Note de maison estimée : {score}",
+    "ratingNote": "Une estimation à partir des meubles que tu as placés. L’harmonie des styles ne compte pas.",
+    "hint3d": "Fais glisser un meuble pour le déplacer. Fais glisser le sol pour faire tourner la pièce."
   }
 }

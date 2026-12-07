@@ -1159,6 +1159,10 @@
       "studio": {
         "title": "コーデスタジオ",
         "body": "服やコーデセットを3Dで試着。"
+      },
+      "planner": {
+        "title": "ハウスプランナー",
+        "body": "家の間取り図に家具を並べて、そのまま共有できます。"
       }
     }
   },
@@ -1343,5 +1347,46 @@
     "hairColor": "髪の色",
     "eyeColor": "目の色",
     "ownColor": "もとの色"
+  },
+  "planner": {
+    "title": "ハウスプランナー",
+    "pageTitle": "ハウスプランナー：間取り図に家具を配置",
+    "lead": "コインを使う前に、部屋のレイアウトを考えましょう。家を選んで、マス目に家具を置き、ドラッグで動かしたり回転させたりできます。アドレスバーのリンクにはいまのレイアウトが入っているので、そのまま共有できます。",
+    "house": "家",
+    "level": "レベル{level}",
+    "rooms": "{count, plural, other {#部屋}}",
+    "roomList": "部屋",
+    "room": "部屋{number}",
+    "roomSize": "部屋の広さ",
+    "width": "横幅（マス）",
+    "depth": "奥行き（マス）",
+    "sizeNote": "レベル4と5の家の部屋の広さはまだ記録されていません。自分の家に合わせて各部屋を設定してください。",
+    "gridLabel": "間取り図、{w}×{h}マス",
+    "empty": "この部屋は空です。下から家具を選んで置きましょう。",
+    "hint": "家具をタップして選び、ドラッグで動かします。",
+    "rotate": "回転",
+    "duplicate": "もう1つ追加",
+    "viewPage": "この家具のページを開く",
+    "remove": "取り除く",
+    "pieces": "{count, plural, other {#個}}",
+    "cost": "ショップ価格：{price}コイン",
+    "unpriced": "（{count, plural, other {#個}}はショップ価格なし）",
+    "overlap": "{count, plural, other {#個が重なっています}}",
+    "clearRoom": "部屋を空にする",
+    "copyLink": "リンクをコピー",
+    "copied": "コピーしました",
+    "add": "家具を追加",
+    "search": "家具を検索",
+    "all": "すべて",
+    "noMatches": "該当する家具がありません。",
+    "showMore": "あと{count}件を表示",
+    "viewPlan": "間取り図",
+    "stageLabel": "部屋の3D表示",
+    "floor": "床",
+    "walls": "壁",
+    "plain": "無地",
+    "rating": "住宅評価の目安：{score}",
+    "ratingNote": "置いた家具から計算した目安です。スタイルの組み合わせは含まれません。",
+    "hint3d": "家具をドラッグして動かします。床をドラッグすると部屋が回ります。"
   }
 }

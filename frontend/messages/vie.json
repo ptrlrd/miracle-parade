@@ -1173,6 +1173,10 @@
       "studio": {
         "title": "Phòng phối đồ",
         "body": "Mặc thử trang phục và cả bộ trang phục ở dạng 3D."
+      },
+      "planner": {
+        "title": "Lên kế hoạch nhà",
+        "body": "Sắp xếp nội thất trên sơ đồ mặt bằng ngôi nhà của bạn và chia sẻ nó."
       }
     }
   },
@@ -1357,5 +1361,46 @@
     "hairColor": "Màu Tóc",
     "eyeColor": "Màu mắt",
     "ownColor": "Màu tự chọn"
+  },
+  "planner": {
+    "title": "Lên kế hoạch nhà",
+    "pageTitle": "Lên kế hoạch nhà: sắp xếp nội thất trên sơ đồ mặt bằng",
+    "lead": "Lên kế hoạch cho căn phòng trước khi tiêu Xu. Chọn ngôi nhà của bạn, đặt nội thất lên lưới ô, kéo để di chuyển và xoay chúng. Liên kết trên thanh địa chỉ luôn giữ bố cục hiện tại, nên bạn có thể chia sẻ nó.",
+    "house": "Nhà",
+    "level": "Cấp {level}",
+    "rooms": "{count, plural, other {# phòng}}",
+    "roomList": "Phòng",
+    "room": "Phòng {number}",
+    "roomSize": "Kích thước phòng",
+    "width": "Chiều rộng (ô)",
+    "depth": "Chiều sâu (ô)",
+    "sizeNote": "Kích thước phòng của nhà cấp 4 và 5 chưa được ghi lại. Hãy đặt từng phòng cho khớp với ngôi nhà của bạn.",
+    "gridLabel": "Sơ đồ mặt bằng, {w} x {h} ô",
+    "empty": "Phòng này đang trống. Chọn nội thất bên dưới để đặt vào.",
+    "hint": "Chạm vào một món để chọn, rồi kéo để di chuyển.",
+    "rotate": "Xoay",
+    "duplicate": "Thêm một món nữa",
+    "viewPage": "Mở trang của món này",
+    "remove": "Gỡ bỏ",
+    "pieces": "{count, plural, other {# món}}",
+    "cost": "Giá cửa hàng: {price} Xu",
+    "unpriced": "({count, plural, other {# món}} không có giá cửa hàng)",
+    "overlap": "{count, plural, other {# món chồng lên nhau}}",
+    "clearRoom": "Dọn trống phòng",
+    "copyLink": "Sao chép liên kết",
+    "copied": "Đã sao chép liên kết",
+    "add": "Thêm nội thất",
+    "search": "Tìm nội thất",
+    "all": "Tất cả",
+    "noMatches": "Không có nội thất nào phù hợp.",
+    "showMore": "Xem thêm {count}",
+    "viewPlan": "Sơ đồ phòng",
+    "stageLabel": "Căn phòng ở dạng 3D",
+    "floor": "Sàn",
+    "walls": "Tường",
+    "plain": "Để trơn",
+    "rating": "Đánh Giá Nhà ước tính: {score}",
+    "ratingNote": "Con số ước tính từ những món bạn đã đặt. Chưa tính việc phối hợp phong cách.",
+    "hint3d": "Kéo một món để di chuyển. Kéo sàn để xoay căn phòng."
   }
 }

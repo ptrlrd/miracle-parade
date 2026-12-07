@@ -1173,6 +1173,10 @@
       "studio": {
         "title": "穿搭工坊",
         "body": "以 3D 方式试穿服饰和整套套装。"
+      },
+      "planner": {
+        "title": "房屋规划器",
+        "body": "在房屋平面图上摆放家具，并分享你的布局。"
       }
     }
   },
@@ -1357,5 +1361,46 @@
     "hairColor": "发色",
     "eyeColor": "瞳色",
     "ownColor": "原本的颜色"
+  },
+  "planner": {
+    "title": "房屋规划器",
+    "pageTitle": "房屋规划器：在平面图上摆放家具",
+    "lead": "花碎钱之前，先把房间规划好。选择你的房屋，把家具放到格子上，拖动并旋转它们。地址栏中的链接始终保存着当前的布局，方便你分享。",
+    "house": "房屋",
+    "level": "{level} 级",
+    "rooms": "{count, plural, other {# 个房间}}",
+    "roomList": "房间",
+    "room": "房间 {number}",
+    "roomSize": "房间大小",
+    "width": "宽度（格）",
+    "depth": "纵深（格）",
+    "sizeNote": "4 级和 5 级房屋的房间大小尚未收录。请按照你自己的房屋设置每个房间。",
+    "gridLabel": "平面图，{w} × {h} 格",
+    "empty": "这个房间是空的。在下方挑选家具来摆放。",
+    "hint": "点按家具将其选中，然后拖动即可移动。",
+    "rotate": "旋转",
+    "duplicate": "再放一件",
+    "viewPage": "打开这件家具的页面",
+    "remove": "移除",
+    "pieces": "{count, plural, other {# 件}}",
+    "cost": "商店价格：{price} 碎钱",
+    "unpriced": "（{count, plural, other {# 件}}没有商店价格）",
+    "overlap": "{count, plural, other {# 件重叠}}",
+    "clearRoom": "清空房间",
+    "copyLink": "复制链接",
+    "copied": "链接已复制",
+    "add": "添加家具",
+    "search": "搜索家具",
+    "all": "全部",
+    "noMatches": "没有符合的家具。",
+    "showMore": "再显示 {count} 件",
+    "viewPlan": "平面图",
+    "stageLabel": "房间的 3D 视图",
+    "floor": "地板",
+    "walls": "墙面",
+    "plain": "无",
+    "rating": "预估房屋评分：{score}",
+    "ratingNote": "根据你摆放的家具估算，未计入风格搭配。",
+    "hint3d": "拖动家具即可移动，拖动地板可以转动房间。"
   }
 }

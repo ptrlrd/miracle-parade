@@ -1173,6 +1173,10 @@
       "studio": {
         "title": "Kombin stüdyosu",
         "body": "Giysileri ve bütün giysi setlerini 3D olarak dene."
+      },
+      "planner": {
+        "title": "Ev planlayıcı",
+        "body": "Mobilyaları evinin kat planına yerleştir ve paylaş."
       }
     }
   },
@@ -1357,5 +1361,46 @@
     "hairColor": "Saç rengi",
     "eyeColor": "Göz rengi",
     "ownColor": "Kendi rengin"
+  },
+  "planner": {
+    "title": "Ev planlayıcı",
+    "pageTitle": "Ev planlayıcı: mobilyaları kat planına yerleştir",
+    "lead": "Jeton harcamadan önce odanı planla. Evini seç, mobilyaları kare ızgarasına yerleştir, sürükle ve döndür. Adres çubuğundaki bağlantı her zaman o anki düzeni taşır, böylece paylaşabilirsin.",
+    "house": "Ev",
+    "level": "Seviye {level}",
+    "rooms": "{count, plural, other {# oda}}",
+    "roomList": "Odalar",
+    "room": "Oda {number}",
+    "roomSize": "Oda boyutu",
+    "width": "Genişlik (kare)",
+    "depth": "Derinlik (kare)",
+    "sizeNote": "4. ve 5. seviye evlerin oda boyutları henüz kayıtlı değil. Her odayı kendi evine göre ayarla.",
+    "gridLabel": "Kat planı, {w} x {h} kare",
+    "empty": "Bu oda boş. Yerleştirmek için aşağıdan mobilya seç.",
+    "hint": "Seçmek için bir parçaya dokun, sonra taşımak için sürükle.",
+    "rotate": "Döndür",
+    "duplicate": "Bir tane daha ekle",
+    "viewPage": "Bu parçanın sayfasını aç",
+    "remove": "Kaldır",
+    "pieces": "{count, plural, other {# parça}}",
+    "cost": "Mağaza fiyatı: {price} Jeton",
+    "unpriced": "({count, plural, other {# parçanın}} mağaza fiyatı yok)",
+    "overlap": "{count, plural, other {# parça üst üste biniyor}}",
+    "clearRoom": "Odayı boşalt",
+    "copyLink": "Bağlantıyı kopyala",
+    "copied": "Bağlantı kopyalandı",
+    "add": "Mobilya ekle",
+    "search": "Mobilya ara",
+    "all": "Tümü",
+    "noMatches": "Eşleşen mobilya yok.",
+    "showMore": "{count} tane daha göster",
+    "viewPlan": "Kat planı",
+    "stageLabel": "Odanın 3D görünümü",
+    "floor": "Yer Döşemesi",
+    "walls": "Duvar",
+    "plain": "Sade",
+    "rating": "Tahmini Ev Puanlama: {score}",
+    "ratingNote": "Yerleştirdiğin parçalara göre bir tahmin. Stil uyumu hesaba katılmaz.",
+    "hint3d": "Taşımak için bir parçayı sürükle. Odayı döndürmek için zemini sürükle."
   }
 }

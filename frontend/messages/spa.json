@@ -1173,6 +1173,10 @@
       "studio": {
         "title": "Estudio de conjuntos",
         "body": "Pruébate ropa y conjuntos completos en 3D."
+      },
+      "planner": {
+        "title": "Planificador de casa",
+        "body": "Coloca muebles en el plano de tu casa y compártelo."
       }
     }
   },
@@ -1357,5 +1361,46 @@
     "hairColor": "Color de pelo",
     "eyeColor": "Color de ojos",
     "ownColor": "Color propio"
+  },
+  "planner": {
+    "title": "Planificador de casa",
+    "pageTitle": "Planificador de casa: coloca muebles en un plano",
+    "lead": "Planifica una habitación antes de gastar las Monedas. Elige tu casa, coloca muebles en la cuadrícula de casillas, arrástralos y gíralos. El enlace de la barra de direcciones siempre contiene la distribución actual, así que puedes compartirlo.",
+    "house": "Casa",
+    "level": "Nivel {level}",
+    "rooms": "{count, plural, one {# habitación} other {# habitaciones}}",
+    "roomList": "Habitaciones",
+    "room": "Habitación {number}",
+    "roomSize": "Tamaño de la habitación",
+    "width": "Ancho en casillas",
+    "depth": "Fondo en casillas",
+    "sizeNote": "Los tamaños de las habitaciones de las casas de nivel 4 y 5 aún no están registrados. Ajusta cada habitación según tu propia casa.",
+    "gridLabel": "Plano, {w} por {h} casillas",
+    "empty": "Esta habitación está vacía. Elige muebles abajo para colocarlos.",
+    "hint": "Toca un mueble para seleccionarlo y luego arrástralo para moverlo.",
+    "rotate": "Girar",
+    "duplicate": "Añadir otro",
+    "viewPage": "Abrir la página de este mueble",
+    "remove": "Quitar",
+    "pieces": "{count, plural, one {# mueble} other {# muebles}}",
+    "cost": "Precio de tienda: {price} Monedas",
+    "unpriced": "({count, plural, one {# mueble no tiene} other {# muebles no tienen}} precio de tienda)",
+    "overlap": "{count, plural, one {# mueble se superpone} other {# muebles se superponen}}",
+    "clearRoom": "Vaciar habitación",
+    "copyLink": "Copiar enlace",
+    "copied": "Enlace copiado",
+    "add": "Añadir muebles",
+    "search": "Buscar muebles",
+    "all": "Todos",
+    "noMatches": "Ningún mueble coincide.",
+    "showMore": "Mostrar {count} más",
+    "viewPlan": "Plano",
+    "stageLabel": "La habitación en 3D",
+    "floor": "Suelo",
+    "walls": "Paredes",
+    "plain": "Sin decorar",
+    "rating": "Puntuación de la vivienda estimada: {score}",
+    "ratingNote": "Una estimación a partir de los muebles que has colocado. La combinación de estilos no se tiene en cuenta.",
+    "hint3d": "Arrastra un mueble para moverlo. Arrastra el suelo para girar la habitación."
   }
 }

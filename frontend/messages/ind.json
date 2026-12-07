@@ -1173,6 +1173,10 @@
       "studio": {
         "title": "Studio pakaian",
         "body": "Coba pakaian dan seluruh set pakaian dalam 3D."
+      },
+      "planner": {
+        "title": "Perencana rumah",
+        "body": "Tata furnitur di denah rumahmu dan bagikan."
       }
     }
   },
@@ -1357,5 +1361,46 @@
     "hairColor": "Warna rambut",
     "eyeColor": "Warna mata",
     "ownColor": "Warna sendiri"
+  },
+  "planner": {
+    "title": "Perencana rumah",
+    "pageTitle": "Perencana rumah: tata furnitur di atas denah",
+    "lead": "Rencanakan ruangan sebelum membelanjakan Dough. Pilih rumahmu, letakkan furnitur di petak-petak lantai, seret untuk memindahkan dan putar. Tautan di bilah alamatmu selalu memuat tata letak saat ini, jadi kamu bisa membagikannya.",
+    "house": "Rumah",
+    "level": "Level {level}",
+    "rooms": "{count, plural, other {# ruangan}}",
+    "roomList": "Ruangan",
+    "room": "Ruangan {number}",
+    "roomSize": "Ukuran ruangan",
+    "width": "Lebar dalam petak",
+    "depth": "Kedalaman dalam petak",
+    "sizeNote": "Ukuran ruangan untuk rumah level 4 dan 5 belum tercatat. Atur setiap ruangan agar sesuai dengan rumahmu sendiri.",
+    "gridLabel": "Denah, {w} kali {h} petak",
+    "empty": "Ruangan ini kosong. Pilih furnitur di bawah untuk meletakkannya.",
+    "hint": "Ketuk furnitur untuk memilihnya, lalu seret untuk memindahkannya.",
+    "rotate": "Putar",
+    "duplicate": "Tambah satu lagi",
+    "viewPage": "Buka halaman furnitur ini",
+    "remove": "Hapus",
+    "pieces": "{count, plural, other {# furnitur}}",
+    "cost": "Harga toko: {price} Dough",
+    "unpriced": "({count, plural, other {# furnitur}} tidak punya harga toko)",
+    "overlap": "{count, plural, other {# furnitur bertumpuk}}",
+    "clearRoom": "Kosongkan ruangan",
+    "copyLink": "Salin tautan",
+    "copied": "Tautan disalin",
+    "add": "Tambah furnitur",
+    "search": "Cari furnitur",
+    "all": "Semua",
+    "noMatches": "Tidak ada furnitur yang cocok.",
+    "showMore": "Tampilkan {count} lagi",
+    "viewPlan": "Denah",
+    "stageLabel": "Ruangan dalam 3D",
+    "floor": "Lantai",
+    "walls": "Dinding",
+    "plain": "Polos",
+    "rating": "Perkiraan Rating Rumah: {score}",
+    "ratingNote": "Perkiraan dari furnitur yang kamu letakkan. Kecocokan gaya tidak dihitung.",
+    "hint3d": "Seret furnitur untuk memindahkannya. Seret lantai untuk memutar ruangan."
   }
 }

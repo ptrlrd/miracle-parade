@@ -1,0 +1,263 @@
+export type Surface = "floor" | "wall";
+export type Turn = 0 | 1 | 2 | 3;
+
+export interface PlannerPiece {
+  id: string;
+  name: string;
+  slug: string;
+  category: string;
+  w: number;
+  h: number;
+  icon?: string;
+  price?: number;
+  model?: boolean;
+  surface?: Surface;
+  set?: string;
+  colors?: string[];
+  materials?: string[];
+  rarity?: number;
+}
+
+export interface Placed {
+  id: string;
+  x: number;
+  y: number;
+  turn: Turn;
+}
+
+export interface Room {
+  w: number;
+  h: number;
+  items: Placed[];
+  floor?: string;
+  wall?: string;
+}
+
+export interface HousePreset {
+  level: number;
+  rooms: readonly (readonly [w: number, h: number])[];
+  measured: boolean;
+}
+
+export const HOUSES: readonly HousePreset[] = [
+  { level: 1, rooms: [[6, 6]], measured: true },
+  { level: 2, rooms: [[8, 8]], measured: true },
+  { level: 3, rooms: [[10, 10]], measured: true },
+  { level: 4, rooms: [[10, 10], [10, 10]], measured: false },
+  { level: 5, rooms: [[10, 10], [10, 10], [10, 10]], measured: false },
+];
+
+export const MIN_SIDE = 4;
+export const MAX_SIDE = 16;
+export const MAX_ROOMS = 4;
+export const MAX_ITEMS_PER_ROOM = 120;
+export const PLAN_PARAM = "plan";
+
+export type Catalog = ReadonlyMap<string, PlannerPiece>;
+
+export function catalogOf(pieces: readonly PlannerPiece[]): Catalog {
+  return new Map(pieces.map((piece) => [piece.id, piece]));
+}
+
+function side(value: number): number {
+  return Math.min(MAX_SIDE, Math.max(MIN_SIDE, Math.round(value) || MIN_SIDE));
+}
+
+export function emptyRoom(w: number, h: number): Room {
+  return { w: side(w), h: side(h), items: [] };
+}
+
+export function roomsFor(level: number): Room[] {
+  const preset = HOUSES.find((house) => house.level === level) ?? HOUSES[0];
+  return preset.rooms.map(([w, h]) => emptyRoom(w, h));
+}
+
+export function nextTurn(turn: Turn): Turn {
+  return ((turn + 1) % 4) as Turn;
+}
+
+export function footprint(piece: PlannerPiece, turn: Turn): { w: number; h: number } {
+  return turn % 2 === 1 ? { w: piece.h, h: piece.w } : { w: piece.w, h: piece.h };
+}
+
+export function clampInto(room: Room, item: Placed, piece: PlannerPiece): Placed {
+  const size = footprint(piece, item.turn);
+  return {
+    ...item,
+    x: Math.min(Math.max(0, item.x), Math.max(0, room.w - size.w)),
+    y: Math.min(Math.max(0, item.y), Math.max(0, room.h - size.h)),
+  };
+}
+
+function cellsOf(room: Room, catalog: Catalog): Uint16Array {
+  const cells = new Uint16Array(room.w * room.h);
+  for (const item of room.items) {
+    const piece = catalog.get(item.id);
+    if (!piece) continue;
+    const size = footprint(piece, item.turn);
+    for (let y = item.y; y < Math.min(room.h, item.y + size.h); y += 1) {
+      for (let x = item.x; x < Math.min(room.w, item.x + size.w); x += 1) {
+        cells[y * room.w + x] += 1;
+      }
+    }
+  }
+  return cells;
+}
+
+export function overlapping(room: Room, catalog: Catalog): Set<number> {
+  const cells = cellsOf(room, catalog);
+  const hits = new Set<number>();
+  room.items.forEach((item, index) => {
+    const piece = catalog.get(item.id);
+    if (!piece) return;
+    const size = footprint(piece, item.turn);
+    for (let y = item.y; y < Math.min(room.h, item.y + size.h); y += 1) {
+      for (let x = item.x; x < Math.min(room.w, item.x + size.w); x += 1) {
+        if (cells[y * room.w + x] > 1) hits.add(index);
+      }
+    }
+  });
+  return hits;
+}
+
+export function freeSpot(room: Room, catalog: Catalog, piece: PlannerPiece): Placed {
+  const cells = cellsOf(room, catalog);
+  for (const turn of [0, 1] as const) {
+    const size = footprint(piece, turn);
+    for (let y = 0; y + size.h <= room.h; y += 1) {
+      for (let x = 0; x + size.w <= room.w; x += 1) {
+        let clear = true;
+        for (let dy = 0; clear && dy < size.h; dy += 1) {
+          for (let dx = 0; dx < size.w; dx += 1) {
+            if (cells[(y + dy) * room.w + x + dx] > 0) {
+              clear = false;
+              break;
+            }
+          }
+        }
+        if (clear) return { id: piece.id, x, y, turn };
+      }
+    }
+  }
+  return clampInto(room, { id: piece.id, x: 0, y: 0, turn: 0 }, piece);
+}
+
+export function resize(room: Room, w: number, h: number, catalog: Catalog): Room {
+  const next = { ...room, w: side(w), h: side(h) };
+  return {
+    ...next,
+    items: room.items.map((item) => {
+      const piece = catalog.get(item.id);
+      return piece ? clampInto(next, item, piece) : item;
+    }),
+  };
+}
+
+export function encodePlan(rooms: readonly Room[]): string {
+  return rooms
+    .map((room) =>
+      [
+        `${room.w}x${room.h}`,
+        ...(room.floor ? [`f${room.floor}`] : []),
+        ...(room.wall ? [`w${room.wall}`] : []),
+        ...room.items.map((item) => `${item.id}.${item.x}.${item.y}${item.turn ? `.${item.turn}` : ""}`),
+      ].join("-"),
+    )
+    .join("_");
+}
+
+export function decodePlan(text: string | null | undefined, catalog: Catalog): Room[] | null {
+  if (!text) return null;
+  const rooms: Room[] = [];
+  for (const part of text.split("_").slice(0, MAX_ROOMS)) {
+    const [size, ...entries] = part.split("-");
+    const match = /^(\d{1,2})x(\d{1,2})$/.exec(size);
+    if (!match) return null;
+    const room = emptyRoom(Number(match[1]), Number(match[2]));
+    for (const entry of entries) {
+      const covering = /^([fw])([A-Za-z0-9]+)$/.exec(entry);
+      if (covering) {
+        const wanted: Surface = covering[1] === "f" ? "floor" : "wall";
+        if (catalog.get(covering[2])?.surface === wanted) room[wanted] = covering[2];
+        continue;
+      }
+      const found = /^([A-Za-z0-9]+)\.(\d{1,2})\.(\d{1,2})(?:\.([123]))?$/.exec(entry);
+      const piece = found ? catalog.get(found[1]) : undefined;
+      if (!found || !piece || piece.surface || room.items.length >= MAX_ITEMS_PER_ROOM) continue;
+      room.items.push(
+        clampInto(
+          room,
+          { id: piece.id, x: Number(found[2]), y: Number(found[3]), turn: Number(found[4] ?? 0) as Turn },
+          piece,
+        ),
+      );
+    }
+    rooms.push(room);
+  }
+  return rooms.length > 0 ? rooms : null;
+}
+
+export function levelOf(rooms: readonly Room[]): number | null {
+  const match = HOUSES.find(
+    (house) =>
+      house.rooms.length === rooms.length &&
+      (!house.measured || house.rooms.every(([w, h], index) => rooms[index].w === w && rooms[index].h === h)),
+  );
+  return match?.level ?? null;
+}
+
+function placedPieces(rooms: readonly Room[], catalog: Catalog): PlannerPiece[] {
+  return rooms.flatMap((room) =>
+    room.items.flatMap((item) => {
+      const piece = catalog.get(item.id);
+      return piece ? [piece] : [];
+    }),
+  );
+}
+
+export function shopTotal(rooms: readonly Room[], catalog: Catalog): { total: number; unpriced: number } {
+  let total = 0;
+  let unpriced = 0;
+  for (const piece of placedPieces(rooms, catalog)) {
+    if (piece.price === undefined) unpriced += 1;
+    else total += piece.price;
+  }
+  return { total, unpriced };
+}
+
+function tally(values: Iterable<string>): number {
+  const counts = new Map<string, number>();
+  let most = 0;
+  for (const value of values) {
+    const count = (counts.get(value) ?? 0) + 1;
+    counts.set(value, count);
+    if (count > most) most = count;
+  }
+  return most;
+}
+
+function tier(value: number, steps: readonly (readonly [atLeast: number, points: number])[]): number {
+  let points = 0;
+  for (const [atLeast, worth] of steps) if (value >= atLeast) points = worth;
+  return points;
+}
+
+const MATCHING = [[4, 30], [8, 60], [15, 120]] as const;
+
+export function estimateRating(rooms: readonly Room[], catalog: Catalog): number {
+  const pieces = placedPieces(rooms, catalog);
+  const sets = pieces.flatMap((piece) => (piece.set ? [piece.set] : []));
+  const rarity = pieces.reduce((sum, piece) => sum + (piece.rarity ?? 1), 0);
+  const decorations = pieces.filter((piece) => piece.category === "decor").length;
+  return Math.max(
+    0,
+    Math.min(300, pieces.length * 2) +
+      -tier(tally(pieces.map((piece) => piece.id)), [[5, 20], [8, 40]]) +
+      tier(new Set(sets).size, [[3, 20], [5, 40], [7, 85]]) +
+      tier(tally(pieces.flatMap((piece) => piece.colors ?? [])), MATCHING) +
+      tier(tally(pieces.flatMap((piece) => piece.materials ?? [])), MATCHING) +
+      tier(rarity, [[10, 30], [25, 70]]) +
+      tier(decorations, [[4, 15], [8, 30]]) +
+      tier(tally(sets), [[3, 20], [6, 50], [9, 80]]),
+  );
+}

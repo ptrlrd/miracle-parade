@@ -1173,6 +1173,10 @@
       "studio": {
         "title": "의상 스튜디오",
         "body": "의상과 의상 세트 전체를 3D로 입어 보세요."
+      },
+      "planner": {
+        "title": "집 플래너",
+        "body": "집 평면도에 가구를 배치하고 공유해 보세요."
       }
     }
   },
@@ -1357,5 +1361,46 @@
     "hairColor": "헤어 컬러",
     "eyeColor": "눈동자 색",
     "ownColor": "직접 고른 색"
+  },
+  "planner": {
+    "title": "집 플래너",
+    "pageTitle": "집 플래너: 평면도에 가구 배치하기",
+    "lead": "코인을 쓰기 전에 방을 미리 꾸며 보세요. 집을 고르고, 칸 위에 가구를 놓고, 끌어서 옮기거나 회전할 수 있습니다. 주소 표시줄의 링크에 항상 현재 배치가 담겨 있어 그대로 공유할 수 있어요.",
+    "house": "집",
+    "level": "레벨 {level}",
+    "rooms": "{count, plural, other {방 #개}}",
+    "roomList": "방",
+    "room": "방 {number}",
+    "roomSize": "방 크기",
+    "width": "가로(칸)",
+    "depth": "세로(칸)",
+    "sizeNote": "레벨 4와 5 집의 방 크기는 아직 기록되지 않았습니다. 각 방을 내 집에 맞게 설정하세요.",
+    "gridLabel": "평면도, {w}×{h}칸",
+    "empty": "이 방은 비어 있습니다. 아래에서 가구를 골라 배치하세요.",
+    "hint": "가구를 눌러 선택한 다음 끌어서 옮기세요.",
+    "rotate": "회전",
+    "duplicate": "하나 더 추가",
+    "viewPage": "이 가구의 페이지 열기",
+    "remove": "제거",
+    "pieces": "{count, plural, other {가구 #개}}",
+    "cost": "상점 가격: {price} 코인",
+    "unpriced": "({count, plural, other {#개}}는 상점 가격 없음)",
+    "overlap": "{count, plural, other {#개가 겹칩니다}}",
+    "clearRoom": "방 비우기",
+    "copyLink": "링크 복사",
+    "copied": "링크를 복사했습니다",
+    "add": "가구 추가",
+    "search": "가구 검색",
+    "all": "전체",
+    "noMatches": "일치하는 가구가 없습니다.",
+    "showMore": "{count}개 더 보기",
+    "viewPlan": "평면도",
+    "stageLabel": "방의 3D 보기",
+    "floor": "바닥",
+    "walls": "벽",
+    "plain": "기본",
+    "rating": "예상 집 평가: {score}",
+    "ratingNote": "배치한 가구로 계산한 예상치입니다. 스타일 조합은 반영되지 않습니다.",
+    "hint3d": "가구를 끌어서 옮기세요. 바닥을 끌면 방이 회전합니다."
   }
 }
