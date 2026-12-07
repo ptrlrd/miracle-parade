@@ -6,6 +6,41 @@
       {
         "date": "2026-12-06",
         "title": {
+          "eng": "The site now comes in all fifteen languages of the game: pick yours from the language menu at the top"
+        },
+        "href": "/"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Starsea Voyage now has a map of each zone: tap an islet to see a picture of it, its tier chances, creatures, specialties and best companions"
+        },
+        "href": "/tools/starsea-voyage"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Outfit studio: dress a character in any clothes or a whole outfit set in 3D, and share the look as a link"
+        },
+        "href": "/tools/outfit-studio"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Your account has a My character tab: pick your hairstyle, eyes, brows, skin tone and hair and eye color, and try clothes on your own character"
+        },
+        "href": "/account#character"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
+          "eng": "Entry pages with a 3D model have a View in 3D button, and clothing pages a Try it on view"
+        },
+        "href": "/clothing"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
           "eng": "Starsea Voyage has a star chart: tap any islet in a zone to see its tier chances, creatures, specialties and best companions"
         },
         "href": "/tools/starsea-voyage"

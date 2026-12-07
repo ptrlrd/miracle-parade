@@ -246,6 +246,64 @@ def test_daily_list_is_saved_with_the_planet(login):
         assert member.post("/api/auth/planet", json={"daily": bad}).status_code == 422, bad
 
 
+def test_character_is_saved_with_the_planet(login):
+    member = login("member")
+    assert "character" not in member.get("/api/auth/planet").json()
+    character = {"pieces": {"hair": 60205, "eyes": 60000}, "skin": "1"}
+    saved = member.post("/api/auth/planet", json={"name": "Clover Hollow", "character": character})
+    assert saved.status_code == 200 and saved.json()["character"] == character
+    assert member.get("/api/auth/planet").json()["character"] == character
+
+    older_client = member.post("/api/auth/planet", json={"name": "Clover Dell"})
+    assert older_client.json()["name"] == "Clover Dell"
+    assert older_client.json()["character"] == character
+
+    no_skin = member.post("/api/auth/planet", json={"character": {"pieces": {"hair": 60204}}})
+    assert no_skin.json()["character"] == {"pieces": {"hair": 60204}}
+
+    colors = {"pieces": {}, "skin": "3", "hair_color": "6", "eye_color": "12"}
+    assert member.post("/api/auth/planet", json={"character": colors}).json()["character"] == colors
+    only_hair = {"pieces": {"hair": 60204}, "hair_color": "2"}
+    assert member.post("/api/auth/planet", json={"character": only_hair}).json()["character"] == (
+        only_hair
+    )
+
+    cleared = member.post("/api/auth/planet", json={"character": {"pieces": {}}})
+    assert cleared.status_code == 200 and "character" not in cleared.json()
+    assert "character" not in member.get("/api/auth/planet").json()
+    assert "character" not in login("editor").get("/api/auth/planet").json()
+
+
+def test_character_rejects_bad_input(login):
+    member = login("member")
+    for character in (
+        {"pieces": {"Hair": 1}},
+        {"pieces": {"": 1}},
+        {"pieces": {"hair style": 1}},
+        {"pieces": {"x" * 25: 1}},
+        {"pieces": {"hair": 0}},
+        {"pieces": {"hair": -3}},
+        {"pieces": {"hair": 1.5}},
+        {"pieces": {"hair": "60205"}},
+        {"pieces": {"hair": True}},
+        {"pieces": {"hair": 1_000_000_000}},
+        {"pieces": {f"slot{n}": 1 for n in range(25)}},
+        {"pieces": ["hair"]},
+        {"skin": ""},
+        {"skin": "x" * 25},
+        {"skin": "<b>"},
+        {"skin": 3},
+        {"hair_color": ""},
+        {"hair_color": "x" * 25},
+        {"hair_color": 6},
+        {"eye_color": "a b"},
+        {"eye_color": ["1"]},
+    ):
+        body = {"character": character}
+        assert member.post("/api/auth/planet", json=body).status_code == 422, character
+    assert "character" not in member.get("/api/auth/planet").json()
+
+
 def test_push_subscriptions_and_the_reset_notice(login, anon, db, monkeypatch):
     from app.config import get_settings
     from app.models import PushSubscription
@@ -296,6 +354,19 @@ def test_push_subscriptions_and_the_reset_notice(login, anon, db, monkeypatch):
     assert json.loads(sent[0][1])["url"] == "/dailies"
     assert sent[0][2] == {"sub": "https://miracleparade.com"}
     assert db.query(PushSubscription).count() == 1
+
+    french = {**sub, "endpoint": "https://push.test/fr", "locale": "fra", "resetHour": 5}
+    unknown = {**sub, "endpoint": "https://push.test/xx", "locale": "xyz", "resetHour": 5}
+    assert login("admin").post("/api/auth/push", json=french).status_code == 200
+    assert login("editor").post("/api/auth/push", json=unknown).status_code == 200
+    stored = {row.endpoint: row.locale for row in db.query(PushSubscription).all()}
+    assert (stored[french["endpoint"]], stored[unknown["endpoint"]]) == ("fra", "eng")
+    del sent[:]
+    assert push.send_reset(db, 5) == {"sent": 2, "removed": 0, "failed": 0}
+    assert all(json.loads(data)["title"] == "Daily reset" for _, data, _ in sent)
+    for endpoint in (french["endpoint"], unknown["endpoint"]):
+        db.query(PushSubscription).filter(PushSubscription.endpoint == endpoint).delete()
+    db.commit()
 
     assert member.post("/api/auth/push/remove", json={"endpoint": sub["endpoint"]}).json() == {
         "subscribed": False

@@ -7,6 +7,7 @@ import type {
   DataItem,
   DataMention,
 } from "@/lib/data-tables";
+import { clothingNumber, studioHref } from "@/lib/character";
 import { entityHref } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
 import type { Entity, Localized } from "@/types/game-data";
@@ -18,7 +19,7 @@ export interface DataPartContext {
   locale: Locale;
   lookup: (id: string) => Entity | undefined;
   number: Intl.NumberFormat;
-  words: { anyTime: string; chapter: (n: number) => string };
+  words: { anyTime: string; chapter: (n: number) => string; seeSet: string };
 }
 
 const LIST_ROWS = 8;
@@ -494,7 +495,9 @@ function SetPieces({ mention, ctx }: { mention: DataMention; ctx: DataPartContex
   return (
     <>
       {mention.rows.map((row, at) => {
-        const others = items(row, "pieces").filter((item) => item.ref !== entity.id);
+        const pieces = items(row, "pieces");
+        const others = pieces.filter((item) => item.ref !== entity.id);
+        const worn = pieces.flatMap((item) => clothingNumber(item.ref) ?? []);
         return (
           <div key={at}>
             <Label>{text(row, "set", locale)}</Label>
@@ -505,6 +508,13 @@ function SetPieces({ mention, ctx }: { mention: DataMention; ctx: DataPartContex
                 </li>
               ))}
             </ul>
+            {mention.key === "outfit-sets" && worn.length > 0 && (
+              <p className="mt-1.5 text-small">
+                <Link href={studioHref(worn)} className="link">
+                  {ctx.words.seeSet}
+                </Link>
+              </p>
+            )}
           </div>
         );
       })}

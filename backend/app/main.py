@@ -17,7 +17,10 @@ Read-only game data for Petit Planet, as shown on miracleparade.com.
 * Rate limited per address and per endpoint (a `429` carries `Retry-After`);
   `/v1/rate-limits` returns the limits in force. For the whole data set, call
   `/v1/export` once instead of paging through lists.
-* Text fields are objects keyed by locale: `{"eng": "...", "jpn": "..."}`.
+* Text fields are objects keyed by locale, for example
+  `{"eng": "...", "jpn": "...", "fra": "..."}`. The index at `/v1` lists the
+  locale codes. A locale that is missing from a field has no text of its own
+  yet: use `eng` in its place.
 * `id` is the permanent key of an entry; `slug` can change when a name does
   (old slugs answer with a redirect).
 * Only content that is released in the game is served.

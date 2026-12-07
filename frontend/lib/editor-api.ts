@@ -1,3 +1,4 @@
+import type { Look } from "@/lib/character";
 import type { Entity, EntityKind, Localized, Visibility } from "@/types/game-data";
 
 export type Role = "member" | "editor" | "admin";
@@ -22,6 +23,7 @@ export interface PlanetProfile {
   galaxy: string;
   found: Record<string, string>;
   daily: { day: string; done: string[]; custom: string[] };
+  character?: Look;
 }
 
 export interface PushState {

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useEffectEvent, useState, type ReactNode } from
 import { useFormatter, useLocale, useMessages, useTranslations } from "next-intl";
 import { Tag } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
-import { isLocale, type Locale } from "@/i18n/locales";
+import { DEFAULT_LOCALE, isLocale, LOCALES, type Locale } from "@/i18n/locales";
 import { cn } from "@/lib/cn";
 import { ApiError, type Change, type Revision, type RevisionStatus } from "@/lib/editor-api";
 import { entityHref } from "@/lib/entity-links";
@@ -256,5 +256,35 @@ export function RevisionCard({
       )}
       {actions}
     </article>
+  );
+}
+
+export function LocaleFields({
+  filled,
+  className,
+  children,
+}: {
+  filled: (locale: Locale) => boolean;
+  className?: string;
+  children: (locale: Locale) => ReactNode;
+}) {
+  const t = useTranslations("editor");
+  const current = useLocale() as Locale;
+  const [shown] = useState(() =>
+    LOCALES.filter((locale) => locale === DEFAULT_LOCALE || locale === current || filled(locale)),
+  );
+  const rest = LOCALES.filter((locale) => !shown.includes(locale));
+  return (
+    <>
+      <div className={className}>{shown.map(children)}</div>
+      {rest.length > 0 && (
+        <details className="mt-3 w-full">
+          <summary className="cursor-pointer text-fine font-extrabold">
+            {t("moreLanguages", { count: rest.length })}
+          </summary>
+          <div className={cn("mt-3", className)}>{rest.map(children)}</div>
+        </details>
+      )}
+    </>
   );
 }

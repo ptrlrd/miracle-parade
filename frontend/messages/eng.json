@@ -65,6 +65,7 @@
     "tabs": {
       "collection": "Collection",
       "planet": "My planet",
+      "character": "My character",
       "account": "Account"
     },
     "collectionLead": "Everything you have marked as found, out of everything listed on the site. Tap a section to see what you have found in it.",
@@ -74,7 +75,11 @@
     "collectionNoMatch": "Nothing you have found matches that name.",
     "collectionBrowse": "Browse {section}",
     "collectionShow": "Show",
-    "collectionHide": "Hide"
+    "collectionHide": "Hide",
+    "characterTitle": "My character",
+    "characterLead": "Choose the look that makes your character yours. The outfit studio and the try-on view on clothing pages start from it.",
+    "characterStudio": "Open the outfit studio",
+    "characterReset": "Back to the default look"
   },
   "news": {
     "lead": "Every official Petit Planet announcement, newest first, each with a link to the official post. Many also have a short summary of ours.",
@@ -622,7 +627,11 @@
       "critter": "an animal"
     },
     "added": "Added",
-    "community": "Community-added"
+    "community": "Community-added",
+    "view3d": "View in 3D",
+    "viewPicture": "Back to picture",
+    "tryOn": "Try it on",
+    "openStudio": "Open in the outfit studio"
   },
   "plate": {
     "found": "Found",
@@ -653,6 +662,7 @@
     "cancel": "Cancel",
     "more": "Show more",
     "nameIn": "{language} name",
+    "moreLanguages": "More languages ({count})",
     "tabs": {
       "naming": "Needs a name",
       "mine": "My edits",
@@ -803,7 +813,20 @@
     },
     "languages": {
       "eng": "English",
-      "jpn": "Japanese"
+      "chs": "Simplified Chinese",
+      "cht": "Traditional Chinese",
+      "fra": "French",
+      "deu": "German",
+      "spa": "Spanish",
+      "por": "Portuguese",
+      "rus": "Russian",
+      "jpn": "Japanese",
+      "kor": "Korean",
+      "tha": "Thai",
+      "vie": "Vietnamese",
+      "ind": "Indonesian",
+      "tur": "Turkish",
+      "ita": "Italian"
     },
     "guide": {
       "newTitle": "Write a guide",
@@ -865,7 +888,7 @@
     "term": {
       "credit": "Credit miracleparade.com somewhere people can see it.",
       "unofficial": "This is an unofficial fan project. Petit Planet and its names belong to HoYoverse; do not present the data as official.",
-      "noArt": "Entries carry an icon address for the game's small icons, which belong to HoYoverse. The API does not serve the game's written descriptions.",
+      "noArt": "Entries carry an address for the game's icons, which belong to HoYoverse, and some carry a short line quoted from the game. The API does not serve the game's longer written descriptions.",
       "changes": "Paths under /v1 will not change shape without notice. Fields may be added."
     }
   },
@@ -1145,6 +1168,10 @@
       "voyage": {
         "title": "Starsea Voyage",
         "body": "Every islet, its tier chances, what lives there and who to bring."
+      },
+      "studio": {
+        "title": "Outfit studio",
+        "body": "Try on clothes and whole outfit sets in 3D."
       }
     }
   },
@@ -1290,8 +1317,44 @@
     "encountersLead": "Small islets where you can run into a neighbor while voyaging.",
     "view": {
       "chart": "Star chart",
-      "list": "List"
+      "list": "List",
+      "map": "Map"
     },
-    "chartNote": "A star chart of the zone, not a real map: the game places islets at random on every voyage. Tap an islet to see what is on it."
+    "chartNote": "A star chart of the zone, not a real map: the game places islets at random on every voyage. Tap an islet to see what is on it.",
+    "schematic": "Schematic positions: the islets are spaced out inside the zone around your Station, not placed where the game puts them."
+  },
+  "model": {
+    "loading": "Loading the 3D model…",
+    "unavailable": "3D models are not available right now.",
+    "hint": "Drag to turn, scroll or pinch to zoom",
+    "piecesMissing": "{count, plural, one {# piece could not be loaded} other {# pieces could not be loaded}}"
+  },
+  "studio": {
+    "title": "Outfit studio",
+    "pageTitle": "Outfit studio: try on clothes and outfit sets in 3D",
+    "lead": "Dress a character in any clothes on the wiki and turn it around in 3D. Pick piece by piece or put on a whole outfit set in one tap. The link in your address bar always holds the current look, so you can share it.",
+    "stageLabel": "Your character in the chosen outfit",
+    "sets": "Outfit sets",
+    "setsHint": "Tap a set to put on all of its pieces.",
+    "moreSets": "Show {count} more",
+    "fewerSets": "Show fewer",
+    "pieces": "Pieces",
+    "none": "None",
+    "wearing": "Wearing now",
+    "takeOff": "Take off {name}",
+    "reset": "Reset",
+    "copyLink": "Copy link",
+    "copied": "Link copied",
+    "useMine": "Use my character",
+    "makeMine": "Set up my character",
+    "seeSet": "See this set on the character",
+    "onCharacter": "On the character",
+    "look": "Look"
+  },
+  "look": {
+    "skin": "Skin tone",
+    "hairColor": "Hair color",
+    "eyeColor": "Eye color",
+    "ownColor": "Own color"
   }
 }

@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import {
+  Anchor,
   Bug,
   Fish,
   Gamepad2,
@@ -17,6 +18,7 @@ import { IconTile, TextInput } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import type { ArtSource } from "@/lib/placeholder-art";
+import { VOYAGE_ART_URL } from "@/lib/site";
 
 export interface VoyageThing {
   name: string;
@@ -28,6 +30,9 @@ export interface VoyageIslet {
   name: string;
   kind: string;
   kindKey: string;
+  id: number | null;
+  icon: string;
+  spot: [number, number] | null;
   unlock: string;
   tiers: number[];
   creatures: VoyageThing[];
@@ -39,6 +44,7 @@ export interface VoyageIslet {
 export interface VoyageZone {
   id: string;
   title: string;
+  map: { name: string; ratio: number; station: [number, number] } | null;
   islets: VoyageIslet[];
 }
 
@@ -151,6 +157,15 @@ function Islet({ islet }: { islet: VoyageIslet }) {
   const t = useTranslations("voyage");
   return (
     <li className="flex flex-col gap-3 border-b-2 border-dashed border-line py-4 first:pt-0 last:border-b-0">
+      {VOYAGE_ART_URL && islet.id !== null && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={`${VOYAGE_ART_URL}/islet-${islet.id}.webp`}
+          alt={islet.name}
+          loading="lazy"
+          className="aspect-video w-full max-w-xl rounded-[1.25rem] object-cover"
+        />
+      )}
       <div>
         <h3 className="font-display text-subhead font-extrabold">
           {islet.name}
@@ -305,6 +320,104 @@ function Chart({
   );
 }
 
+function ZoneMap({
+  zone,
+  dimmed,
+  picked,
+  onPick,
+  note,
+}: {
+  zone: VoyageZone & {
+    map: { name: string; ratio: number; station: [number, number] };
+  };
+  dimmed: (islet: VoyageIslet) => boolean;
+  picked: string | null;
+  onPick: (name: string) => void;
+  note: string;
+}) {
+  return (
+    <div
+      role="group"
+      aria-label={zone.title}
+      className="relative w-full overflow-hidden rounded-[1.5rem] bg-[radial-gradient(ellipse_at_50%_45%,var(--ground-mid),var(--ground)_75%)] p-[4%]"
+    >
+      {Array.from({ length: 40 }, (_, at) => (
+        <span
+          key={at}
+          aria-hidden
+          className={cn(
+            "absolute rounded-full bg-snow/50",
+            at % 5 === 0 ? "size-[3px]" : "size-[2px]",
+          )}
+          style={{
+            left: `${(at * 37 + 11) % 100}%`,
+            top: `${(at * 53 + 7) % 100}%`,
+          }}
+        />
+      ))}
+      <div
+        className="relative mx-auto w-full max-w-[46rem]"
+        style={{ aspectRatio: zone.map.ratio }}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={`${VOYAGE_ART_URL}/map-${zone.map.name}.webp`}
+          alt=""
+          className="absolute inset-0 size-full object-contain drop-shadow-[0_0_14px_var(--starsea-bright)]"
+        />
+        <span
+          aria-hidden
+          style={{
+            left: `${zone.map.station[0] * 100}%`,
+            top: `${zone.map.station[1] * 100}%`,
+          }}
+          className="absolute flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-action text-action-ink ring-[3px] ring-snow/80 sm:size-9"
+        >
+          <Anchor className="size-[60%]" strokeWidth={2.4} />
+        </span>
+        {zone.islets.map((islet, at) => {
+          const fallback = SPOTS[at % SPOTS.length];
+          const [x, y] = islet.spot ?? [fallback[0] / 100, fallback[1] / 100];
+          const active = picked === islet.name;
+          return (
+            <button
+              key={islet.name}
+              type="button"
+              aria-pressed={active}
+              onClick={() => onPick(islet.name)}
+              style={{ left: `${x * 100}%`, top: `${y * 100}%` }}
+              className={cn(
+                "group/spot absolute flex w-[26%] -translate-x-1/2 -translate-y-1/2 cursor-pointer flex-col items-center text-center transition-opacity duration-150 sm:w-[20%]",
+                dimmed(islet) && "opacity-30",
+              )}
+            >
+              <span
+                className={cn(
+                  "flex size-9 items-center justify-center rounded-full transition-transform duration-150 group-hover/spot:-translate-y-0.5 sm:size-11",
+                  active && "bg-action ring-[3px] ring-snow",
+                )}
+              >
+                {islet.icon ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={`${VOYAGE_ART_URL}/${islet.icon}.png`}
+                    alt=""
+                    className="size-[82%] object-contain drop-shadow-[0_1px_2px_var(--ground)]"
+                  />
+                ) : null}
+              </span>
+              <span className="line-clamp-2 px-0.5 font-display text-fine leading-[1.1] font-extrabold text-snow [text-shadow:0_1px_3px_var(--ground),0_0_8px_var(--ground)] sm:text-small">
+                {islet.name.replace(/ Islet$/, "")}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+      <p className="relative mt-2 text-fine font-bold text-snow/80">{note}</p>
+    </div>
+  );
+}
+
 export function VoyageGuide({
   zones,
   encounters,
@@ -403,21 +516,37 @@ export function VoyageGuide({
             onClick={() => setView(entry)}
             className={chip(view === entry)}
           >
-            {t(`view.${entry}`)}
+            {t(
+              entry === "chart" && VOYAGE_ART_URL
+                ? "view.map"
+                : `view.${entry}`,
+            )}
           </button>
         ))}
       </div>
 
       {view === "chart" ? (
         <>
-          <Chart
-            islets={zone.islets}
-            dimmed={(islet) => !shown.includes(islet)}
-            picked={chosen?.name ?? null}
-            onPick={setPicked}
-            label={zone.title}
-          />
-          <p className="text-fine text-muted">{t("chartNote")}</p>
+          {VOYAGE_ART_URL && zone.map ? (
+            <ZoneMap
+              zone={{ ...zone, map: zone.map }}
+              note={t("schematic")}
+              dimmed={(islet) => !shown.includes(islet)}
+              picked={chosen?.name ?? null}
+              onPick={setPicked}
+            />
+          ) : (
+            <Chart
+              islets={zone.islets}
+              dimmed={(islet) => !shown.includes(islet)}
+              picked={chosen?.name ?? null}
+              onPick={setPicked}
+              label={zone.title}
+            />
+          )}
+          {!(VOYAGE_ART_URL && zone.map) && (
+            <p className="text-fine text-muted">{t("chartNote")}</p>
+          )}
           {chosen && (
             <ul>
               <Islet islet={chosen} />

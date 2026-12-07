@@ -19,7 +19,7 @@ import {
 import { ContributeFrame } from "./ContributeFrame";
 import { EntryId } from "./NamingQueue";
 import { EntryLinks, useEntry } from "./Revisions";
-import { Notice, textareaClasses, useEntryName, useErrorText } from "./shared";
+import { LocaleFields, Notice, textareaClasses, useEntryName, useErrorText } from "./shared";
 
 type Control =
   | { type: "int"; max: number }
@@ -53,7 +53,7 @@ const GUIDE_CATEGORIES = [
   "other",
 ] as const;
 
-const MAX_BODY = 60_000;
+const MAX_BODY = 100_000;
 
 function isGuide(entry: { kind: string }): boolean {
   return entry.kind === "guide";
@@ -324,17 +324,19 @@ function FactInput({
       );
     case "localized":
       return (
-        <span className="flex flex-col gap-2">
-          {LOCALES.map((locale) => (
-            <Labeled key={locale} label={t(`editor.languages.${locale}`)}>
-              <TextInput
-                value={parts[locale]}
-                onChange={(event) => set(locale, event.target.value)}
-                maxLength={1000}
-              />
-            </Labeled>
-          ))}
-        </span>
+        <div>
+          <LocaleFields filled={(locale) => !!parts[locale]} className="flex flex-col gap-2">
+            {(locale) => (
+              <Labeled key={locale} label={t(`editor.languages.${locale}`)}>
+                <TextInput
+                  value={parts[locale]}
+                  onChange={(event) => set(locale, event.target.value)}
+                  maxLength={1000}
+                />
+              </Labeled>
+            )}
+          </LocaleFields>
+        </div>
       );
   }
 }
@@ -464,8 +466,11 @@ function Form({
         <p className="mb-3 max-w-[68ch] text-small">
           {guide ? t("editor.guide.titleHelp") : t("editor.form.namesHelp")}
         </p>
-        <div className="grid gap-3 sm:grid-cols-2">
-          {LOCALES.map((locale) => (
+        <LocaleFields
+          filled={(locale) => !!entry.name?.[locale]}
+          className="grid gap-3 sm:grid-cols-2"
+        >
+          {(locale) => (
             <Labeled
               key={locale}
               label={
@@ -481,8 +486,8 @@ function Form({
                 autoComplete="off"
               />
             </Labeled>
-          ))}
-        </div>
+          )}
+        </LocaleFields>
       </section>
 
       {(["description", "notes"] as const).map((field) => (
@@ -495,8 +500,11 @@ function Form({
           <p className="mb-3 max-w-[68ch] text-small">
             {guide ? t(`editor.guide.${field}Help`) : t(`editor.form.${field}Help`)}
           </p>
-          <div className="grid gap-3 lg:grid-cols-2">
-            {LOCALES.map((locale) => (
+          <LocaleFields
+            filled={(locale) => !!entry[field]?.[locale]}
+            className="grid gap-3 lg:grid-cols-2"
+          >
+            {(locale) => (
               <Labeled key={locale} label={t(`editor.languages.${locale}`)}>
                 <textarea
                   value={draft.texts[field][locale]}
@@ -516,8 +524,8 @@ function Form({
                   </details>
                 )}
               </Labeled>
-            ))}
-          </div>
+            )}
+          </LocaleFields>
         </section>
       ))}
 

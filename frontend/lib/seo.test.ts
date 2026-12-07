@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { clip, fitTitle } from "@/lib/seo";
+import { LOCALES } from "@/i18n/locales";
+import { alternatesFor, clip, fitTitle, localePath, shareMeta } from "@/lib/seo";
 
 describe("clip", () => {
   it("leaves short text alone", () => {
@@ -32,5 +33,34 @@ describe("fitTitle", () => {
 
   it("does not repeat the site name", () => {
     expect(fitTitle("About Miracle Parade").shown).toBe("About Miracle Parade - Petit Planet Wiki");
+  });
+});
+
+describe("language alternates", () => {
+  it("lists every locale and an x-default", () => {
+    const alternates = alternatesFor("/gallery/starlit-koi", "kor")!;
+    const languages = alternates.languages as Record<string, string>;
+    expect(alternates.canonical).toBe("/kor/gallery/starlit-koi");
+    expect(Object.keys(languages)).toHaveLength(LOCALES.length + 1);
+    expect(languages["x-default"]).toBe("/gallery/starlit-koi");
+    expect(languages.en).toBe("/gallery/starlit-koi");
+    expect(languages["zh-Hans"]).toBe("/chs/gallery/starlit-koi");
+    expect(languages["zh-Hant"]).toBe("/cht/gallery/starlit-koi");
+    expect(languages.id).toBe("/ind/gallery/starlit-koi");
+  });
+
+  it("keeps English unprefixed and prefixes the rest", () => {
+    expect(localePath("/", "eng")).toBe("/");
+    expect(LOCALES.filter((locale) => locale !== "eng").map((locale) => localePath("/", locale))).toEqual(
+      LOCALES.filter((locale) => locale !== "eng").map((locale) => `/${locale}`),
+    );
+  });
+
+  it("names the page locale and the others for sharing", () => {
+    const shared = shareMeta("cht", { title: "t", description: "d", href: "/news" });
+    expect(shared.locale).toBe("zh_TW");
+    expect(shared.alternateLocale).toHaveLength(LOCALES.length - 1);
+    expect(shared.alternateLocale).not.toContain("zh_TW");
+    expect(shared.url).toBe("/cht/news");
   });
 });

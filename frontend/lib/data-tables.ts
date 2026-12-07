@@ -1,5 +1,5 @@
-import { backendGet } from "@/lib/backend";
-import type { Localized } from "@/types/game-data";
+import { backendGet, backendUrl } from "@/lib/backend";
+import type { Locale, Localized } from "@/types/game-data";
 
 export type ColumnType = "text" | "number" | "items";
 
@@ -28,6 +28,7 @@ export interface DataTable {
   title: Localized;
   intro?: Localized;
   sections: DataSection[];
+  machine?: Locale[];
 }
 
 export interface DataTableSummary {
@@ -59,4 +60,15 @@ export async function getDataTable(key: string): Promise<DataTable | null> {
   if (!/^[a-z0-9][a-z0-9-]{0,60}$/.test(key)) return null;
   const table = await backendGet<DataTable>(`/api/datasets/${key}`);
   return table && Array.isArray(table.sections) ? table : null;
+}
+
+export async function getModelIndex(): Promise<ReadonlySet<string>> {
+  if (!backendUrl()) return new Set();
+  try {
+    const index = await backendGet<{ entities?: unknown }>("/api/datasets/model-index");
+    const entities = Array.isArray(index?.entities) ? index.entities : [];
+    return new Set(entities.filter((id): id is string => typeof id === "string"));
+  } catch {
+    return new Set();
+  }
 }

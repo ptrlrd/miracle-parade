@@ -3,6 +3,7 @@ from functools import lru_cache
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 DEV_SECRET = "dev-insecure-change-me"
+GAME_LOCALES = "eng,chs,cht,fra,deu,spa,por,rus,jpn,kor,tha,vie,ind,tur,ita"
 
 
 class Settings(BaseSettings):
@@ -27,7 +28,7 @@ class Settings(BaseSettings):
     cookie_secure: bool = False
     session_ttl_hours: int = 168
 
-    locales: str = "eng,jpn"
+    locales: str = GAME_LOCALES
     current_patch: str = ""
     write_rate_limit_per_minute: int = 30
     read_rate_limit_per_minute: int = 300

@@ -24,7 +24,7 @@ Your suggestion is checked by an editor before it appears; editors' own changes 
 ### What to contribute
 
 - **Bug reports**: open an issue with the page or endpoint, what you expected and what happened.
-- **Frontend changes**: pages live in `frontend/app/[locale]`, shared UI in `frontend/app/components`. Every visible string goes in `frontend/messages/eng.json` (and `jpn.json` when you can).
+- **Frontend changes**: pages live in `frontend/app/[locale]`, shared UI in `frontend/app/components`. Every visible string goes in `frontend/messages/eng.json`. A locale file (`frontend/messages/<code>.json`) holds only the strings translated so far; anything missing shows in English. `npm run messages:missing` in `frontend` counts what each locale lacks, `npm run messages:missing -- fra --out todo.json` writes the English text still to translate as a flat `{ "dotted.key": "text" }` file, and `npm run messages:missing -- fra --merge done.json` merges a translated file of the same shape back in, refusing entries whose placeholders or tags differ from English.
 - **API changes**: public routes are in `backend/app/routes/public.py`. A public route needs a `description=` and a test.
 - **Data model changes**: field definitions are in `backend/app/kinds.py` and must stay in step with `frontend/types/game-data.ts`. Schema changes need an Alembic migration.
 

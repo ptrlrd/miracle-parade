@@ -4,6 +4,7 @@ import {
   DEFAULT_LOCALE,
   HTML_LANG,
   LOCALES,
+  OG_LOCALE,
   type Locale,
 } from "@/i18n/locales";
 import { fullIcon, SHARE_IMAGE, SITE_URL } from "@/lib/site";
@@ -11,7 +12,6 @@ import { fullIcon, SHARE_IMAGE, SITE_URL } from "@/lib/site";
 export const GAME_NAME = "Petit Planet";
 export const SITE_NAME = "Miracle Parade";
 
-const OG_LOCALE: Record<Locale, string> = { eng: "en_US", jpn: "ja_JP" };
 const TITLE_ROOM = 62;
 const DESCRIPTION_ROOM = 160;
 
@@ -56,6 +56,7 @@ export function shareMeta(
     type: "website" as const,
     siteName: SITE_NAME,
     locale: OG_LOCALE[locale],
+    alternateLocale: LOCALES.filter((other) => other !== locale).map((other) => OG_LOCALE[other]),
     title: page.title,
     description: page.description,
     url: localePath(page.href, locale),

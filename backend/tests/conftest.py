@@ -11,7 +11,7 @@ os.environ.update(
         "MP_DISCORD_ROLE_ADMIN": "role-admin",
         "MP_DISCORD_ROLE_EDITOR": "role-editor,role-editor-2",
         "MP_FRONTEND_URL": "http://frontend.test",
-        "MP_LOCALES": "eng,jpn",
+        "MP_LOCALES": "eng,chs,cht,fra,deu,spa,por,rus,jpn,kor,tha,vie,ind,tur,ita",
         "MP_CURRENT_PATCH": "",
         "MP_WRITE_RATE_LIMIT_PER_MINUTE": "1000",
     }

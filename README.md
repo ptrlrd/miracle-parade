@@ -6,7 +6,7 @@
 
 # Miracle Parade
 
-A community wiki, database and public API for **Petit Planet**: neighbors, creatures, crops, furniture, recipes, planets, guides and news. English and Japanese.
+A community wiki, database and public API for **Petit Planet**: neighbors, creatures, crops, furniture, recipes, planets, guides and news, in the fifteen languages the game ships.
 
 **Live site**: [miracleparade.com](https://miracleparade.com)
 
@@ -21,7 +21,7 @@ Miracle Parade is an unofficial fan project. It is not affiliated with, endorsed
 - **A public, read-only API** for tools, bots and trackers. No key, no sign-in.
 - **A news mirror**: one entry per official announcement, with a link to the official post and, for many, a short summary of ours.
 
-The site serves names, facts and the game's small icons for entries the released game shows players. It does not host the game's written descriptions, and no game art is kept in this repository or in the images built from it: icons live in a storage bucket served at `cdn.miracleparade.com`.
+The site serves names, facts, a few short in-game lines and some of the game's images (icons, Starsea zone maps and islet pictures) for entries the released game shows players. No game art is kept in this repository or in the images built from it: images live in a storage bucket served at `cdn.miracleparade.com`.
 
 ## Project Structure
 
@@ -53,7 +53,7 @@ miracle-parade/
 │   ├── app/[locale]/               Pages (see Website Pages)
 │   ├── app/components/             UI, entity pages, contribute screens
 │   ├── lib/                        Data access, SEO, Markdown helpers
-│   ├── messages/                   eng.json, jpn.json
+│   ├── messages/                   eng.json and one file per translated locale
 │   └── fixtures/                   Sample data for running without a backend
 ├── infrastructure/ansible/         Playbooks, nginx template, deploy script
 ├── alloy/                          Log and metric shipping config
@@ -88,7 +88,7 @@ miracle-parade/
 | Account | `/account` | Discord sign-in |
 | Contribute | `/contribute/...` | Add an entry, write a guide, my edits, review queue, edit form, history |
 
-Japanese pages live under `/jpn`. English is the bare path.
+English is the bare path. Every other language lives under its code, for example `/jpn` or `/fra`.
 
 ## API Endpoints
 
@@ -143,7 +143,22 @@ Text is an object keyed by locale. A fact that editors can correct carries where
 | Code | Language |
 |---|---|
 | `eng` | English |
+| `chs` | 简体中文 |
+| `cht` | 繁體中文 |
+| `fra` | Français |
+| `deu` | Deutsch |
+| `spa` | Español |
+| `por` | Português |
+| `rus` | Русский |
 | `jpn` | 日本語 |
+| `kor` | 한국어 |
+| `tha` | ไทย |
+| `vie` | Tiếng Việt |
+| `ind` | Bahasa Indonesia |
+| `tur` | Türkçe |
+| `ita` | Italiano |
+
+A text field holds only the locales that have text of their own. Use `eng` for a locale that is missing.
 
 Identifiers, kinds and category values are always English.
 
@@ -281,10 +296,10 @@ cd infrastructure/ansible
 
 ## SEO
 
-- Every page has a canonical URL and English/Japanese alternates.
+- Every page has a canonical URL and an alternate for each of the fifteen languages, plus `x-default`.
 - Titles lead with the game's name; every entry has a description of its own.
 - Structured data: site, breadcrumbs, articles for guides, news articles for news.
-- `/sitemap.xml` lists every public entry, guide and news item in both languages; `/robots.txt` points to it.
+- `/sitemap.xml` is an index of one sitemap per language (`/sitemaps/<code>-<n>.xml`, split before the 50,000 URL limit); together they list every public entry, guide and news item in every language. `/robots.txt` points to the index.
 - A share image is drawn by the site itself.
 
 ## Roadmap

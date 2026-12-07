@@ -1,16 +1,16 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Button, IconTile, Tag, TextInput, chipClasses } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
-import { LOCALES, type Locale } from "@/i18n/locales";
+import { DEFAULT_LOCALE, LOCALES, type Locale } from "@/i18n/locales";
 import { editorApi, type EditorEntity, type Me, type Revision } from "@/lib/editor-api";
 import { entityHref } from "@/lib/entity-links";
 import { artSource } from "@/lib/placeholder-art";
 import { ENTITY_KINDS, type EntityKind } from "@/types/game-data";
 import { ContributeFrame } from "./ContributeFrame";
-import { Notice, useErrorText, useLoad } from "./shared";
+import { LocaleFields, Notice, useErrorText, useLoad } from "./shared";
 
 const PAGE = 30;
 
@@ -32,6 +32,7 @@ function Row({ entry, me }: { entry: EditorEntity; me: Me }) {
   const t = useTranslations("editor");
   const k = useTranslations("kinds");
   const errorText = useErrorText();
+  const locale = useLocale() as Locale;
   const [names, setNames] = useState<Record<Locale, string>>(
     () => Object.fromEntries(LOCALES.map((l) => [l, entry.name[l] ?? ""])) as Record<Locale, string>,
   );
@@ -87,22 +88,33 @@ function Row({ entry, me }: { entry: EditorEntity; me: Me }) {
                     </Link>
                   ),
                 })
-              : t("naming.sent", { name: names.eng.trim() || names.jpn.trim() })}
+              : t("naming.sent", {
+                  name:
+                    names[DEFAULT_LOCALE].trim() ||
+                    names[locale].trim() ||
+                    LOCALES.map((code) => names[code].trim()).find(Boolean) ||
+                    "",
+                })}
           </Notice>
         ) : (
           <form onSubmit={submit} className="flex flex-wrap items-end gap-2.5">
-            {LOCALES.map((locale) => (
-              <label key={locale} className="flex min-w-44 flex-1 flex-col gap-1 text-fine font-extrabold">
-                {t("nameIn", { language: t(`languages.${locale}`) })}
-                <TextInput
-                  value={names[locale]}
-                  onChange={(event) => setNames({ ...names, [locale]: event.target.value })}
-                  maxLength={200}
-                  autoComplete="off"
-                  required={locale === "eng" && !entry.name.eng}
-                />
-              </label>
-            ))}
+            <LocaleFields
+              filled={(code) => !!entry.name[code]}
+              className="flex w-full flex-wrap items-end gap-2.5"
+            >
+              {(code) => (
+                <label key={code} className="flex min-w-44 flex-1 flex-col gap-1 text-fine font-extrabold">
+                  {t("nameIn", { language: t(`languages.${code}`) })}
+                  <TextInput
+                    value={names[code]}
+                    onChange={(event) => setNames({ ...names, [code]: event.target.value })}
+                    maxLength={200}
+                    autoComplete="off"
+                    required={code === DEFAULT_LOCALE && !entry.name[DEFAULT_LOCALE]}
+                  />
+                </label>
+              )}
+            </LocaleFields>
             <Button type="submit" disabled={busy}>
               {me.permissions.publishDirectly ? t("naming.publish") : t("naming.send")}
             </Button>

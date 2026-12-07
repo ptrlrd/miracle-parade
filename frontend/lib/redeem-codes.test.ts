@@ -16,4 +16,8 @@ describe("redeem codes", () => {
     expect(redeemUrl("PTPL1204", "eng")).toBe("https://planet.hoyoverse.com/en-us/redeem?code=PTPL1204");
     expect(redeemUrl("PTPL1204", "jpn")).toBe("https://planet.hoyoverse.com/ja-jp/redeem?code=PTPL1204");
   });
+
+  it("links to the English page for a language with no page of its own listed", () => {
+    expect(redeemUrl("PTPL1204", "kor")).toBe("https://planet.hoyoverse.com/en-us/redeem?code=PTPL1204");
+  });
 });

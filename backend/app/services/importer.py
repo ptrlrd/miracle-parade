@@ -250,6 +250,15 @@ def _edited_by_a_person(session: Session, entity: Entity) -> bool:
     )
 
 
+def _takes(entity: Entity, field: str, locale: str, text: str, refresh: bool) -> bool:
+    current = (getattr(entity, field) or {}).get(locale)
+    if refresh:
+        return current != text
+    if field == "name" and (locale == "eng" or entity.visibility == "unnamed"):
+        return False
+    return not current
+
+
 def _refresh(session: Session, entity: Entity, row: dict[str, Any], report: ImportReport) -> bool:
     if entity.kind != row["kind"]:
         raise ImportError_(f"{row['key']}: kind changed from {entity.kind} to {row['kind']}")
@@ -263,29 +272,29 @@ def _refresh(session: Session, entity: Entity, row: dict[str, Any], report: Impo
         changed = True
 
     refreshed = ("name", "description", "notes") if entity.kind == "guide" else ("description",)
-    if not _edited_by_a_person(session, entity):
-        texts = {
-            field: {
-                locale: text
-                for locale, text in row[field].items()
-                if (getattr(entity, field) or {}).get(locale) != text
-            }
-            for field in refreshed
+    untouched = not _edited_by_a_person(session, entity)
+    texts = {
+        field: {
+            locale: text
+            for locale, text in row[field].items()
+            if _takes(entity, field, locale, text, untouched and field in refreshed)
         }
-        texts = {field: changed for field, changed in texts.items() if changed}
-        if texts:
-            revision = Revision(
-                entity_id=entity.id,
-                author_id=None,
-                action="import",
-                status="approved",
-                patch=texts,
-                comment="Text refreshed by import.",
-                reviewed_at=datetime.now(UTC),
-            )
-            revision.diff = apply_changes(session, entity, texts, source="import")
-            session.add(revision)
-            changed = True
+        for field in ("name", "description", "notes")
+    }
+    texts = {field: changed for field, changed in texts.items() if changed}
+    if texts:
+        revision = Revision(
+            entity_id=entity.id,
+            author_id=None,
+            action="import",
+            status="approved",
+            patch=texts,
+            comment="Text refreshed by import.",
+            reviewed_at=datetime.now(UTC),
+        )
+        revision.diff = apply_changes(session, entity, texts, source="import")
+        session.add(revision)
+        changed = True
 
     was, wanted = entity.visibility, row["visibility"]
     released = (was, wanted) == ("held", "public") and not _held_by_an_editor(session, entity)

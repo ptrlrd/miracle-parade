@@ -73,7 +73,7 @@ GUIDE_CATEGORIES = (
 
 MAX_TEXT = 4000
 MAX_LINK = 300
-MAX_BODY = 60_000
+MAX_BODY = 100_000
 
 Validator = Callable[[Any], Any]
 

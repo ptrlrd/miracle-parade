@@ -1,57 +1,105 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import eng from "@/messages/eng.json";
-import jpn from "@/messages/jpn.json";
+import { catalogProblems, flatten, missingEntries } from "@/scripts/message-catalog.mjs";
+import { DEFAULT_LOCALE, HTML_LANG, isLocale, LOCALE_NAMES, LOCALES, OG_LOCALE } from "./locales";
+import { mergeMessages, messagesFor, type MessageTree } from "./messages";
 
-type Tree = { [key: string]: string | Tree };
-
-function keys(tree: Tree, prefix = ""): string[] {
-  return Object.entries(tree).flatMap(([key, value]) =>
-    typeof value === "string" ? [`${prefix}${key}`] : keys(value, `${prefix}${key}.`),
-  );
-}
-
-function slots(message: string): string[] {
-  return [...message.matchAll(/\{(\w+)|<(\w+)>/g)].map((m) => m[1] ?? m[2]).sort();
-}
-
-function read(tree: Tree, path: string): string {
-  let node: string | Tree = tree;
-  for (const part of path.split(".")) node = (node as Tree)[part];
-  return node as string;
-}
-
+const FOLDER = join(__dirname, "..", "messages");
 const REQUIRED = ["site", "nav", "theme", "home", "kinds", "kindsPlural", "notFound"];
+const FULLY_TRANSLATED_CHROME = ["jpn"];
 
-describe("jpn message catalog", () => {
-  const engKeys = keys(eng);
-  const jpnKeys = new Set(keys(jpn));
-  const missing = engKeys.filter((key) => !jpnKeys.has(key));
+const files = readdirSync(FOLDER).filter((name) => name.endsWith(".json"));
+const catalogs = files
+  .map((name) => name.replace(/\.json$/, ""))
+  .filter((code) => code !== DEFAULT_LOCALE)
+  .map((code) => ({
+    code,
+    catalog: JSON.parse(readFileSync(join(FOLDER, `${code}.json`), "utf8")) as MessageTree,
+  }));
 
-  it("has no keys that English lacks", () => {
-    const known = new Set(engKeys);
-    expect([...jpnKeys].filter((key) => !known.has(key))).toEqual([]);
+describe("locales", () => {
+  it("lists the fifteen game languages, English first", () => {
+    expect(LOCALES).toHaveLength(15);
+    expect(LOCALES[0]).toBe("eng");
+    expect(new Set(LOCALES).size).toBe(15);
   });
 
-  it("fully translates the home page and site chrome", () => {
-    const gaps = missing.filter(
-      (key) => REQUIRED.includes(key.split(".")[0]) && key !== "site.name",
-    );
-    expect(gaps).toEqual([]);
+  it("gives every locale a distinct HTML language, share locale and name", () => {
+    for (const table of [HTML_LANG, OG_LOCALE, LOCALE_NAMES]) {
+      expect(Object.keys(table).sort()).toEqual([...LOCALES].sort());
+      expect(new Set(Object.values(table)).size).toBe(15);
+    }
   });
 
-  it("keeps the same placeholders as English", () => {
-    const bad = [...jpnKeys].filter(
-      (key) => slots(read(jpn, key)).join() !== slots(read(eng, key)).join(),
+  it("has message files only for known locales", () => {
+    expect(files.map((name) => name.replace(/\.json$/, "")).filter((code) => !isLocale(code))).toEqual([]);
+    expect(files).toContain("eng.json");
+  });
+});
+
+describe("English message catalog", () => {
+  it("has well-formed placeholders, plurals and tags", () => {
+    expect(catalogProblems(eng, eng)).toEqual([]);
+  });
+});
+
+describe.each(catalogs)("$code message catalog", ({ code, catalog }) => {
+  const missing = Object.keys(missingEntries(eng, catalog));
+
+  it("has no keys English lacks and keeps placeholders, plurals, selects and tags", () => {
+    expect(catalogProblems(eng, catalog)).toEqual([]);
+  });
+
+  it("has no empty text and no text copied over a group", () => {
+    const source = flatten(eng);
+    const bad = Object.entries(flatten(catalog)).filter(
+      ([key, value]) => typeof value !== "string" || typeof source[key] !== "string" || !value.trim(),
     );
     expect(bad).toEqual([]);
   });
 
-  it("reports what still falls back to English", () => {
-    if (missing.length > 0) {
-      console.info(
-        `jpn.json: ${missing.length} of ${engKeys.length} keys fall back to English:\n  ${missing.join("\n  ")}`,
+  it.runIf(FULLY_TRANSLATED_CHROME.includes(code))(
+    "fully translates the home page and site chrome",
+    () => {
+      const gaps = missing.filter(
+        (key) => REQUIRED.includes(key.split(".")[0]) && key !== "site.name",
       );
+      expect(gaps).toEqual([]);
+    },
+  );
+
+  it("reports what still falls back to English", () => {
+    const total = Object.keys(flatten(eng)).length;
+    if (missing.length > 0) {
+      console.info(`${code}.json: ${missing.length} of ${total} keys fall back to English`);
     }
-    expect(missing.length).toBeLessThan(engKeys.length);
+    expect(missing.length).toBeLessThan(total);
+  });
+});
+
+describe("message loading", () => {
+  it("serves English as it is", async () => {
+    expect(await messagesFor("eng")).toBe(eng);
+  });
+
+  it("fills every key a locale lacks from English", async () => {
+    const japanese = await messagesFor("jpn");
+    expect(Object.keys(flatten(japanese))).toEqual(Object.keys(flatten(eng)));
+    expect(japanese.nav.home).not.toBe(eng.nav.home);
+    expect(japanese.site.name).toBe(eng.site.name);
+  });
+
+  it("serves English for a locale with no file", async () => {
+    const absent = LOCALES.find((code) => !files.includes(`${code}.json`));
+    if (absent) expect(await messagesFor(absent)).toBe(eng);
+  });
+
+  it("ignores empty text, unknown shapes and keeps untouched branches", () => {
+    const base = { a: "A", group: { b: "B", c: "C" } };
+    const merged = mergeMessages(base, { a: "", group: { b: "ベ" }, extra: "x" } as MessageTree);
+    expect(merged).toEqual({ a: "A", group: { b: "ベ", c: "C" } });
+    expect(mergeMessages(base, { group: "flat" } as MessageTree)).toEqual(base);
   });
 });

@@ -487,7 +487,7 @@ def test_override_values_must_fit_the_field_type_of_the_kind(login, seeded, db):
         ("neighbor.mochi", {"birthday": {"month": 2, "day": 30}}),
         ("neighbor.mochi", {"birthday": {"month": 3}}),
         ("neighbor.mochi", {"unlock": "plain text"}),
-        ("neighbor.mochi", {"unlock": {"fra": "Bonjour"}}),
+        ("neighbor.mochi", {"unlock": {"xyz": "Bonjour"}}),
         ("furniture.moon-lamp", {"size": {"w": 1, "h": 0}}),
         ("furniture.moon-lamp", {"size": {"w": 1, "h": 1, "d": 1}}),
         ("furniture.moon-lamp", {"setTheme": ""}),
@@ -515,7 +515,7 @@ def test_edit_payload_is_validated(login, seeded):
     for body in [
         {},
         {"comment": "nothing else"},
-        {"name": {"fra": "Koï"}},
+        {"name": {"xyz": "Koï"}},
         {"name": {"eng": "x" * 201}},
         {"visibility": "public"},
         {"game": {"sellPrice": 1}},
@@ -524,3 +524,32 @@ def test_edit_payload_is_validated(login, seeded):
     ]:
         assert senior.post(f"{KOI}/edits", json=body).status_code == 422, body
     assert senior.post("/api/editor/entities/critter.nope/edits", json={}).status_code == 404
+
+
+def test_edits_take_any_game_locale_and_refuse_others(login, seeded, db):
+    editor, senior = login("member"), login("editor")
+    texts = {"fra": "Carpe étoilée", "chs": "星光锦鲤", "tha": "ปลาคาร์ปแสงดาว"}
+    revision = editor.post(f"{KOI}/edits", json={"name": texts}).json()
+    assert sorted(change["path"] for change in revision["diff"]) == [
+        "name.chs",
+        "name.fra",
+        "name.tha",
+    ]
+    senior.post(f"/api/editor/edits/{revision['id']}/approve")
+    koi = entity(db, "critter.starlit-koi")
+    assert {locale: koi.name[locale] for locale in texts} == texts
+    assert koi.name["eng"] == "Starlit Koi"
+    assert sorted(koi.locale_locks["name"]) == ["chs", "fra", "tha"]
+    assert senior.post(f"{KOI}/edits", json={"name": {"xyz": "Koi"}}).status_code == 422
+    assert senior.post(f"{KOI}/edits", json={"notes": {"en": "Koi"}}).status_code == 422
+    cleared = senior.post(f"{KOI}/edits", json={"name": {"fra": None}}).json()
+    assert cleared["status"] == "approved"
+    assert "fra" not in entity(db, "critter.starlit-koi").name
+
+
+def test_bots_cannot_replace_a_locale_a_person_wrote(login, make_bot, seeded, db):
+    senior, bot = login("editor"), make_bot()
+    senior.post(f"{KOI}/edits", json={"description": {"deu": "Ein Koi wie der Nachthimmel."}})
+    assert bot.post(f"{KOI}/edits", json={"description": {"deu": "Maschine."}}).status_code == 409
+    assert bot.post(f"{KOI}/edits", json={"description": {"ita": "Macchina."}}).status_code == 201
+    assert entity(db, "critter.starlit-koi").description["deu"] == "Ein Koi wie der Nachthimmel."

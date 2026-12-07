@@ -2,11 +2,14 @@ import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
 const backend = (process.env.MP_API_URL ?? "").replace(/\/+$/, "");
+const assets = "https://cdn.miracleparade.com/icons";
 
 const nextConfig: NextConfig = {
   async rewrites() {
-    if (!backend) return [];
+    const models = { source: "/models/:path*", destination: `${assets}/models/:path*` };
+    if (!backend) return [models];
     return [
+      models,
       { source: "/api/auth/:path*", destination: `${backend}/api/auth/:path*` },
       { source: "/api/me", destination: `${backend}/api/me` },
       { source: "/api/editor/:path*", destination: `${backend}/api/editor/:path*` },

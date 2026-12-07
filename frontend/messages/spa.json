@@ -1,0 +1,1360 @@
+{
+  "site": {
+    "name": "Miracle Parade",
+    "tagline": "Una wiki y base de datos comunitaria de Petit Planet",
+    "description": "Wiki y base de datos no oficial de Petit Planet hecha por fans: vecinos, criaturas, cultivos, muebles, recetas y planetoides.",
+    "disclaimer": "Miracle Parade es un sitio de fans no oficial. No está afiliado a HoYoverse ni a miHoYo, ni cuenta con su respaldo o patrocinio. Petit Planet y todos los nombres relacionados son marcas de sus respectivos propietarios.",
+    "sampleDataNotice": "Versión preliminar de desarrollo: todas las entradas son datos de muestra.",
+    "developers": "Desarrolladores y API",
+    "privacy": "Privacidad",
+    "about": "Acerca de",
+    "homeTitle": "Wiki y base de datos de Petit Planet"
+  },
+  "calendar": {
+    "lead": "Cumpleaños de los vecinos, temporadas, periodos del mercado de cultivos y las criaturas que solo aparecen en ciertas épocas del año en Petit Planet.",
+    "birthdays": "Cumpleaños",
+    "noBirthdays": "Sin cumpleaños",
+    "seasons": "Temporadas",
+    "seasonsLead": "Las fechas de cada temporada, según el calendario del propio juego.",
+    "season": "Temporada",
+    "from": "Desde",
+    "to": "Hasta",
+    "seasonal": "Criaturas de temporada",
+    "seasonalLead": "Criaturas que solo aparecen en algunas temporadas. Todas las demás están presentes todo el año.",
+    "market": "Mercado de cultivos",
+    "marketLead": "Los cultivos destacados en cada periodo del mercado.",
+    "when": "Cuándo",
+    "crops": "Cultivos destacados",
+    "noDates": "Las fechas de temporadas y del mercado no se cargan con los datos de muestra."
+  },
+  "planet": {
+    "setMine": "Este es mi planeta",
+    "isMine": "Mi planeta",
+    "showMine": "Mostrar solo lo que se encuentra en {name}",
+    "pick": "Dile a la wiki qué planeta elegiste y podrá mostrarte solo lo que se encuentra allí:"
+  },
+  "account": {
+    "title": "Tu cuenta",
+    "signIn": "Iniciar sesión",
+    "yours": "Tu cuenta, con la sesión iniciada como {name}",
+    "open": "Inicia sesión o abre tu cuenta",
+    "lead": "Una sola cuenta, a través de Discord. No hay un registro aparte: tu cuenta se crea la primera vez que inicias sesión. La necesitas para llevar el registro de tu planeta, tus vecinos y lo que has encontrado.",
+    "whatTitle": "Para qué sirve una cuenta",
+    "whatEdit": "Para sugerir cambios en cualquier página o proponer una página nueva. Un editor revisa cada sugerencia antes de que aparezca.",
+    "whatLists": "Para llevar el registro de tu planeta: su nombre, tus vecinos y lo que has encontrado, en todos los dispositivos donde inicies sesión.",
+    "kept": "Guardamos tu nombre de Discord, tu rol y los datos del planeta que guardes aquí.",
+    "toContribute": "Ir a las páginas para contribuir",
+    "unavailable": "El inicio de sesión no está disponible en este momento.",
+    "planetTitle": "Mi planeta",
+    "planetLead": "Lleva el registro de tu propio planeta. Solo tú puedes ver esto.",
+    "planetName": "Nombre del planeta",
+    "planetNamePlaceholder": "¿Qué nombre le pusiste?",
+    "planetGalaxy": "Galaxia inicial",
+    "planetGalaxyNone": "Sin elegir",
+    "planetNeighbors": "Vecinos en mi planeta",
+    "planetNeighborsCount": "{count} de {total}",
+    "planetNeighborsHint": "Toca un vecino para añadirlo o quitarlo.",
+    "savedAccount": "Guardado en tu cuenta. Te acompaña en cualquier dispositivo donde inicies sesión y se borra de este navegador al cerrar sesión.",
+    "progressTitle": "Progreso de la colección",
+    "progressLead": "Todo lo que has marcado como encontrado, del total que aparece en el sitio.",
+    "progressOverall": "Total",
+    "progressCount": "{found} de {total}",
+    "progressFound": "{found} encontrados",
+    "progressPercent": "{percent} %",
+    "tabsLabel": "Secciones de la cuenta",
+    "tabs": {
+      "collection": "Colección",
+      "planet": "Mi planeta",
+      "character": "Mi personaje",
+      "account": "Cuenta"
+    },
+    "collectionLead": "Todo lo que has marcado como encontrado, del total que aparece en el sitio. Toca una sección para ver lo que has encontrado en ella.",
+    "collectionFilter": "Filtrar por nombre",
+    "collectionLoading": "Cargando tu colección…",
+    "collectionEmpty": "Aquí todavía no hay nada marcado como encontrado.",
+    "collectionNoMatch": "Nada de lo que has encontrado coincide con ese nombre.",
+    "collectionBrowse": "Explorar {section}",
+    "collectionShow": "Mostrar",
+    "collectionHide": "Ocultar",
+    "characterTitle": "Mi personaje",
+    "characterLead": "Elige el aspecto que hace tuyo a tu personaje. El estudio de conjuntos y el probador de las páginas de ropa parten de él.",
+    "characterStudio": "Abrir el estudio de conjuntos",
+    "characterReset": "Volver al aspecto predeterminado"
+  },
+  "news": {
+    "lead": "Todos los anuncios oficiales de Petit Planet, del más reciente al más antiguo, cada uno con un enlace a la publicación oficial. Muchos incluyen además un breve resumen nuestro.",
+    "official": "Publicación oficial",
+    "empty": "Todavía no se han añadido noticias.",
+    "note": "Los resúmenes están escritos por Miracle Parade. Las publicaciones oficiales son la fuente para fechas, reglas y probabilidades.",
+    "category": {
+      "news": "Noticia",
+      "event": "Evento",
+      "notice": "Aviso",
+      "guide": "Guía"
+    },
+    "readOfficial": "Leer la publicación oficial",
+    "more": "Más noticias",
+    "posts": {
+      "title": "De la cuenta oficial de X",
+      "note": "Estas publicaciones pertenecen a HoYoverse. Cada una enlaza a la original en X.",
+      "view": "Ver en X"
+    },
+    "itemDescription": "{title}. Anuncio oficial de Petit Planet, con un enlace a la publicación completa.",
+    "noSummary": "Todavía no hemos escrito un resumen de este anuncio. La publicación oficial tiene los detalles."
+  },
+  "nav": {
+    "news": "Noticias",
+    "calendar": "Calendario",
+    "home": "Inicio",
+    "neighbors": "Vecinos",
+    "gallery": "Omnigalería",
+    "furniture": "Muebles",
+    "clothing": "Ropa",
+    "recipes": "Recetas",
+    "starsea": "Mar de Estrellas",
+    "data": "Datos",
+    "guides": "Guías",
+    "tools": "Herramientas",
+    "changelog": "Cambios",
+    "search": "Buscar",
+    "language": "Idioma"
+  },
+  "kinds": {
+    "neighbor": "Vecino",
+    "critter": "Criatura",
+    "crop": "Cultivo",
+    "forage": "Recolectable",
+    "furniture": "Mueble",
+    "clothing": "Ropa",
+    "recipe": "Receta",
+    "planetoid": "Planetoide",
+    "guide": "Guía"
+  },
+  "kindsPlural": {
+    "neighbor": "Vecinos",
+    "critter": "Criaturas",
+    "crop": "Cultivos",
+    "forage": "Recolectables",
+    "furniture": "Muebles",
+    "clothing": "Ropa",
+    "recipe": "Recetas",
+    "planetoid": "Planetoides",
+    "guide": "Guías"
+  },
+  "critterCategory": {
+    "fish": "Pez",
+    "bug": "Insecto",
+    "critter": "Animal"
+  },
+  "season": {
+    "spring": "Primavera",
+    "summer": "Verano",
+    "autumn": "Otoño",
+    "winter": "Invierno"
+  },
+  "weather": {
+    "clear": "Soleado",
+    "rain": "Lluvia",
+    "snow": "Nieve",
+    "mist": "Niebla",
+    "starfall": "Lluvia de estrellas"
+  },
+  "biome": {
+    "meadow": "Pradera",
+    "forest": "Bosque",
+    "shore": "Costa",
+    "desert": "Desierto",
+    "tundra": "Tundra",
+    "cavern": "Caverna",
+    "unknown": "Sin registrar"
+  },
+  "pronouns": {
+    "he": "Él",
+    "she": "Ella",
+    "they": "Elle"
+  },
+  "galaxy": {
+    "hexia": "Galaxia Hexia",
+    "taffeh": "Galaxia Taffeh"
+  },
+  "relation": {
+    "lovedBy": "Favorito de",
+    "likedBy": "Le gusta a",
+    "usedIn": "Se usa en recetas",
+    "craftedFrom": "Se fabrica con",
+    "spawnsHere": "Criaturas que se encuentran aquí",
+    "foundHere": "Recolectables que se encuentran aquí"
+  },
+  "changeType": {
+    "added": "Añadido",
+    "updated": "Actualizado",
+    "corrected": "Corregido",
+    "verified": "Verificado"
+  },
+  "common": {
+    "unknown": "Desconocido",
+    "yes": "Sí",
+    "no": "No",
+    "addThis": "Añadir esto",
+    "addThisHint": "¿Conoces este valor? Inicia sesión y añádelo.",
+    "curated": "Revisado",
+    "fromGame": "Del juego",
+    "rarity": "Rareza: {count} de 5",
+    "rarityUnknown": "Rareza desconocida",
+    "viewAll": "Ver todo",
+    "allDay": "Todo el día",
+    "anySeason": "Cualquier temporada",
+    "anyWeather": "Cualquier clima"
+  },
+  "theme": {
+    "label": "Tema",
+    "starlight": "Luz estelar",
+    "daylight": "Luz diurna",
+    "switchTo": "Cambiar al tema {theme}"
+  },
+  "furnitureCategory": {
+    "basic": "Mobiliario básico",
+    "functional": "Funcional",
+    "fixtures": "Componentes estructurales",
+    "decor": "Decoración cotidiana",
+    "greenery": "Plantas",
+    "outdoor": "Exterior",
+    "facilities": "Instalaciones",
+    "plants": "Plantas",
+    "other": "Otros"
+  },
+  "clothingCategory": {
+    "top": "Prendas superiores",
+    "bottom": "Prendas inferiores",
+    "dress": "Vestidos",
+    "shoes": "Calzado",
+    "socks": "Calcetines",
+    "hat": "Sombreros",
+    "accessory": "Accesorios",
+    "bag": "Bolsos",
+    "hair": "Peinados",
+    "face": "Rostro",
+    "other": "Otros"
+  },
+  "shell": {
+    "skipToContent": "Saltar al contenido",
+    "mainNav": "Navegación principal",
+    "quickNav": "Navegación rápida",
+    "database": "Base de datos",
+    "community": "Comunidad",
+    "more": "Más",
+    "moreTitle": "Más lugares",
+    "close": "Cerrar",
+    "cancel": "Cancelar",
+    "devPreview": "Versión preliminar",
+    "footerExplore": "Explorar",
+    "footerCommunity": "Comunidad",
+    "footerMade": "Hecho por fans, para fans.",
+    "searchPlaceholder": "Busca vecinos, peces, muebles...",
+    "searchTriggerLong": "Buscar en la wiki",
+    "searchClear": "Borrar búsqueda",
+    "searchRecent": "Búsquedas recientes",
+    "searchClearRecentLong": "Borrar búsquedas recientes",
+    "searchJump": "Ir a",
+    "searchNoResults": "Sin resultados para",
+    "searchNoResultsHint": "Prueba con una palabra más corta o explora una categoría.",
+    "searchError": "La búsqueda no está disponible en este momento. Inténtalo de nuevo.",
+    "searchLoading": "Buscando",
+    "searchResultCount": "resultados",
+    "hintNavigate": "navegar",
+    "hintOpen": "abrir",
+    "hintClose": "cerrar",
+    "comingSoon": "Próximamente",
+    "planned": "Lo que está previsto",
+    "meanwhile": "Mientras tanto",
+    "browseDatabase": "Explorar la wiki",
+    "latestChanges": "Últimos cambios en los datos",
+    "menu": "Menú",
+    "sections": "Secciones",
+    "footerNav": "Sitio",
+    "stubEmptyGuides": "Todavía no se ha publicado ninguna guía.",
+    "stubEmptyTools": "Todavía no hay herramientas disponibles.",
+    "changeColumnDate": "Fecha",
+    "changePatch": "Versión {patch}",
+    "searchHint": "Buscar",
+    "phoneReset": "Reinicio diario en {time}",
+    "phoneUser": "Sesión iniciada como {name}",
+    "phoneContribute": "Contribuir",
+    "phoneAccount": "Tu cuenta",
+    "phoneSignIn": "Sin sesión iniciada. Iniciar sesión",
+    "menuAbout": "Acerca de",
+    "menuApi": "API",
+    "menuKofi": "Ko-fi",
+    "footerKofi": "Apoyar en Ko-fi",
+    "menuDiscord": "Discord",
+    "footerDiscord": "Únete a Discord"
+  },
+  "notFound": {
+    "metaTitle": "Página no encontrada",
+    "title": "Perdido entre las estrellas",
+    "body": "Esta página no existe o la entrada aún no se ha verificado.",
+    "home": "Volver al inicio",
+    "search": "Buscar en la wiki"
+  },
+  "stubs": {
+    "guides": {
+      "lead": "Guías amenas, escritas por la comunidad, para la vida en tu planeta. Todavía estamos reuniendo notas, así que este estante está vacío por ahora.",
+      "planned": {
+        "a": {
+          "title": "Primeros pasos",
+          "body": "Tus primeros días: qué plantar, a quién conocer y para qué vale la pena ahorrar."
+        },
+        "b": {
+          "title": "Guías de regalos",
+          "body": "Los regalos favoritos y los que gustan a cada vecino, con enlace directo al lugar de donde sale cada objeto."
+        },
+        "c": {
+          "title": "Listas de temporada",
+          "body": "Qué atrapar, cultivar y recolectar antes de que termine cada temporada."
+        }
+      }
+    },
+    "tools": {
+      "lead": "Pequeñas calculadoras y registros creados sobre la base de datos. Llegarán cuando los datos en los que se apoyan estén verificados.",
+      "planned": {
+        "a": {
+          "title": "Registro de la colección",
+          "body": "Marca criaturas, cultivos y muebles como encontrados y mira lo que te falta, guardado en tu navegador."
+        },
+        "b": {
+          "title": "Calculadora de fabricación",
+          "body": "Elige los muebles que quieres y obtén una sola lista con todos los materiales que hay que reunir."
+        },
+        "c": {
+          "title": "Qué hay ahora mismo",
+          "body": "Filtra las criaturas por temporada, clima y hora del día para planear tu próxima salida."
+        }
+      }
+    },
+    "changelog": {
+      "lead": "Un historial completo de lo que ha cambiado en la base de datos y en el juego, versión a versión. La cronología completa está en camino.",
+      "planned": {
+        "a": {
+          "title": "Cronología de versiones",
+          "body": "Todo lo añadido o cambiado en cada versión del juego, reunido en una página."
+        },
+        "b": {
+          "title": "Historial por entrada",
+          "body": "Consulta cuándo un valor salió del juego, se corrigió a mano o se verificó en el juego."
+        },
+        "c": {
+          "title": "Fuentes web",
+          "body": "Sigue las entradas nuevas y las correcciones sin tener que volver a comprobarlo a mano."
+        }
+      }
+    }
+  },
+  "home": {
+    "heroTitle": "Todo sobre tu <em>Petit Planet</em>, en un solo lugar.",
+    "heroLead": "La wiki y base de datos comunitaria de Petit Planet. Vecinos, criaturas, muebles, recetas y todos los planetoides del Mar de Estrellas.",
+    "statArticles": "{count, plural, one {<n>#</n> artículo} other {<n>#</n> artículos}}",
+    "statNeighbors": "{count, plural, one {<n>#</n> vecino} other {<n>#</n> vecinos}}",
+    "statGallery": "{count, plural, one {<n>#</n> entrada de la galería} other {<n>#</n> entradas de la galería}}",
+    "statPlanetoids": "{count, plural, one {<n>#</n> planetoide} other {<n>#</n> planetoides}}",
+    "todayTitle": "Hoy en tu planeta",
+    "todayLead": "Elige la temporada, el clima y la hora de tu planeta para ver qué hay disponible. Tus elecciones se quedan en este dispositivo.",
+    "season": "Temporada",
+    "time": "Hora",
+    "weather": "Clima",
+    "clockFollowing": "Siguiendo tu reloj",
+    "useClock": "Usar mi reloj",
+    "outCount": "{count, plural, one {Hay # entrada disponible} other {Hay # entradas disponibles}} ahora mismo.",
+    "seeAll": "Ver todo",
+    "showFewer": "Mostrar menos",
+    "noneAvailable": "Nada de los datos de muestra está disponible en estas condiciones. Prueba con otra hora u otro clima.",
+    "loading": "Revisando tu planeta...",
+    "browseTitle": "Explorar la wiki",
+    "pages": "{count, plural, one {# página} other {# páginas}}",
+    "foundNote": "{count} encontrados",
+    "tileBlurb": {
+      "neighbors": "regalos, cumpleaños",
+      "gallery": "peces, insectos, cultivos",
+      "furniture": "conjuntos, tamaños",
+      "clothing": "prendas, sombreros, calzado",
+      "recipes": "materiales",
+      "starsea": "biomas, apariciones",
+      "calendar": "Cumpleaños, temporadas",
+      "news": "Anuncios oficiales",
+      "guides": "Primeros pasos, consejos",
+      "tools": "Registro diario, recordatorios",
+      "changelog": "Qué cambió en cada versión",
+      "data": "Tiendas, logros, amistad"
+    },
+    "neighborsAll": "Los {count} vecinos",
+    "updatesTitle": "Cambios recientes",
+    "updatesEmpty": "Todavía no hay cambios.",
+    "allChanges": "Registro de cambios completo",
+    "resetTitle": "Reinicio diario",
+    "resetIn": "Tiempo hasta el reinicio diario",
+    "resetAt": "Tu servidor empieza un nuevo día a las {time}, todos los días.",
+    "birthdayTitle": "Próximo cumpleaños",
+    "birthdayToday": "Hoy",
+    "birthdayTomorrow": "Mañana",
+    "birthdayIn": "en {days} días",
+    "loves": "Favoritos",
+    "birthdayThen": "Después, <link>{name}</link>: {date}.",
+    "noBirthdays": "Todavía no hay cumpleaños registrados.",
+    "helpTitle": "Ayuda a la wiki",
+    "helpBody": "La edición está abierta. Inicia sesión con Discord para completar los datos que faltan y corregir errores.",
+    "helpUnknown": "{count, plural, one {# página todavía tiene valores desconocidos.} other {# páginas todavía tienen valores desconocidos.}}",
+    "helpComplete": "Todas las páginas tienen todos sus valores registrados.",
+    "codesTitle": "Códigos de canje",
+    "codesLead": "Toca un código para canjearlo en el sitio oficial.",
+    "codesMore": "Cómo funciona el canje y cómo avisar de un código",
+    "bannersTitle": "Llamada estelar ahora",
+    "bannersMore": "Cómo funciona",
+    "bannersNone": "Ahora mismo no hay ninguna selección limitada activa.",
+    "bannerDays": "Quedan {count} días",
+    "bannerHours": "{count, plural, one {Queda # hora} other {Quedan # horas}}",
+    "bannerSoon": "Termina en menos de una hora",
+    "bannerUntil": "hasta el {date}",
+    "helpStart": "Empezar a contribuir"
+  },
+  "browse": {
+    "searchLabel": "Filtrar por nombre",
+    "clearSearch": "Borrar búsqueda",
+    "sortLabel": "Ordenar",
+    "viewLabel": "Vista",
+    "viewGrid": "Cuadrícula",
+    "viewList": "Lista",
+    "filters": "Filtros",
+    "filtersTitle": "Filtrar resultados",
+    "closeFilters": "Cerrar filtros",
+    "clearAll": "Borrar todo",
+    "clearGroup": "Borrar",
+    "activeFilters": "Filtros activos",
+    "searchChip": "Búsqueda",
+    "remove": "Quitar filtro",
+    "showResults": "Mostrar resultados",
+    "emptyTitle": "Todavía no hay coincidencias",
+    "emptyBody": "Prueba a quitar un filtro o a buscar otra cosa.",
+    "nameColumn": "Nombre",
+    "sortedAscending": "en orden ascendente",
+    "sortedDescending": "en orden descendente",
+    "notApplicable": "No aplica",
+    "details": "Ver detalles",
+    "countAll": "<n>{total}</n> {noun}",
+    "countSome": "<n>{shown}</n> de {total} {noun}",
+    "growthDays": "{days, plural, one {# día} other {# días}}",
+    "growthRegrows": "{days, plural, one {# día} other {# días}}, vuelve a crecer",
+    "notCraftable": "No se puede fabricar",
+    "hours": "De {start} a {end}",
+    "viewLine": "Por planetoide",
+    "foundYes": "Encontrado",
+    "foundNo": "No encontrado",
+    "moreOptions": "{count} más",
+    "fewerOptions": "Mostrar menos",
+    "stationEmpty": "Todavía no hay nada registrado aquí",
+    "markColumn": "Marcar",
+    "directories": {
+      "neighbors": {
+        "noun": "vecinos",
+        "intro": "Todos los vecinos que pueden mudarse a tu planeta: cumpleaños, los regalos que les encantan y los que no les gustan, actores de voz, rutinas y recompensas de amistad.",
+        "searchPlaceholder": "Buscar vecinos"
+      },
+      "gallery": {
+        "noun": "entradas",
+        "intro": "Todos los peces, insectos, animales, cultivos y recolectables: dónde y cuándo encontrarlos y por cuánto se venden.",
+        "searchPlaceholder": "Buscar en la Omnigalería"
+      },
+      "furniture": {
+        "noun": "muebles",
+        "intro": "Todos los muebles por conjunto y categoría, con el espacio que ocupan y cómo fabricarlos.",
+        "searchPlaceholder": "Buscar muebles"
+      },
+      "clothing": {
+        "noun": "prendas",
+        "intro": "Todas las prendas de ropa por tipo, con imágenes, el conjunto al que pertenecen, dónde conseguirlas y por cuánto se venden.",
+        "searchPlaceholder": "Buscar ropa"
+      },
+      "recipes": {
+        "noun": "recetas",
+        "intro": "Todas las recetas: qué se fabrica o se cocina con ellas, los materiales o ingredientes que necesitan y cómo aprenderlas.",
+        "searchPlaceholder": "Buscar recetas"
+      },
+      "starsea": {
+        "noun": "planetoides",
+        "intro": "Los planetoides del Mar de Estrellas: sus biomas, cómo llegar a ellos y qué vive allí.",
+        "searchPlaceholder": "Buscar planetoides"
+      }
+    },
+    "labels": {
+      "sortCatalog": "Orden predeterminado",
+      "sortName": "Nombre (de la A a la Z)",
+      "sortNameDesc": "Nombre (de la Z a la A)",
+      "found": "Encontrado",
+      "sortPriceHigh": "Precio de venta (de mayor a menor)",
+      "sortPriceLow": "Precio de venta (de menor a mayor)",
+      "sortRarityHigh": "Rareza (de mayor a menor)",
+      "sortRarityLow": "Rareza (de menor a mayor)",
+      "sortBirthday": "Cumpleaños (de enero a diciembre)",
+      "sortMaterials": "Menos materiales",
+      "sortCritters": "Más criaturas",
+      "sortCrittersFew": "Menos criaturas",
+      "pronouns": "Pronombres",
+      "galaxy": "Galaxia",
+      "birthday": "Cumpleaños",
+      "birthdayMonth": "Mes de cumpleaños",
+      "loved": "Favoritos",
+      "liked": "Le gusta",
+      "disliked": "No le gusta",
+      "unlock": "Cómo desbloquear",
+      "type": "Tipo",
+      "rarity": "Rareza",
+      "buyPrice": "Precio en tienda",
+      "sellPrice": "Precio de venta",
+      "seasons": "Temporadas",
+      "season": "Temporada",
+      "weather": "Clima",
+      "hours": "Horas de actividad",
+      "where": "Se encuentra en",
+      "biome": "Bioma",
+      "growth": "Crecimiento",
+      "set": "Conjunto",
+      "category": "Categoría",
+      "size": "Tamaño",
+      "recipe": "Receta",
+      "craftable": "Se puede fabricar",
+      "crafts": "Fabrica",
+      "materials": "Materiales",
+      "material": "Usa el material",
+      "critters": "Criaturas",
+      "forage": "Recolectables"
+    },
+    "showMore": "Mostrar más (quedan {count})"
+  },
+  "detail": {
+    "breadcrumb": "Ruta de navegación",
+    "details": "Detalles",
+    "notes": "Notas",
+    "pronouns": "Pronombres",
+    "galaxy": "Galaxia",
+    "birthday": "Cumpleaños",
+    "rarity": "Rareza",
+    "type": "Tipo",
+    "category": "Categoría",
+    "buyPrice": "Precio en tienda",
+    "sellPrice": "Precio de venta",
+    "seedPrice": "Precio de las semillas",
+    "growthTime": "Tiempo de crecimiento",
+    "regrows": "Vuelve a crecer",
+    "set": "Conjunto",
+    "size": "Tamaño",
+    "biome": "Bioma",
+    "materialCount": "Materiales",
+    "day": "día",
+    "days": "días",
+    "tiles": "casillas",
+    "acquisition": {
+      "neighbor": "Cómo conocerlo",
+      "critter": "Dónde encontrarla",
+      "crop": "Cómo cultivarlo",
+      "forage": "Dónde encontrarlo",
+      "furniture": "Cómo conseguirlo",
+      "clothing": "Cómo conseguirla",
+      "recipe": "Materiales",
+      "planetoid": "Cómo llegar"
+    },
+    "season": "Temporada",
+    "time": "Hora",
+    "weather": "Clima",
+    "learnedFrom": "Se aprende con",
+    "makes": "Produce",
+    "noSpawn": "Todavía no hay lugares registrados.",
+    "noMaterials": "Todavía no hay materiales registrados.",
+    "notCraftable": "Todavía no hay ninguna receta de fabricación registrada para este objeto.",
+    "growIn": "Plantar en",
+    "lovedGifts": "Regalos favoritos",
+    "likedGifts": "Regalos que le gustan",
+    "dislikedGifts": "Regalos que no le gustan",
+    "noGifts": "Todavía no hay preferencias de regalos registradas.",
+    "pager": "Más en esta categoría",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "where": "Dónde",
+    "fishGroup": "Peces",
+    "bugGroup": "Insectos",
+    "critterGroup": "Animales",
+    "nothingLives": "Todavía no hay nada registrado que viva aquí.",
+    "unknownNote": "significa que el valor aún no está registrado. No es cero ni quiere decir que no haya ninguno.",
+    "tabArticle": "Artículo",
+    "tabHistory": "Historial",
+    "tabEdit": "Editar",
+    "tabPlanned": "previsto, aún no disponible",
+    "contents": "Contenido",
+    "availability": "Disponibilidad",
+    "growing": "Cultivo",
+    "crafting": "Fabricación",
+    "giftsTitle": "Regalos",
+    "whereTitle": "Dónde encontrarlo",
+    "whenTitle": "Cuándo aparece",
+    "livesTitle": "Qué vive aquí",
+    "material": "Material",
+    "quantity": "Cantidad",
+    "varies": "Varía, consulta más abajo",
+    "onPlaces": "En <places></places>",
+    "outDuring": "Aparece durante <b>{ranges}</b>.",
+    "outAllDay": "Aparece a cualquier hora del día.",
+    "onlyWeather": "Solo con este clima: {weather}.",
+    "anyWeatherNote": "Aparece con cualquier clima.",
+    "lead": {
+      "critter": "<b>{name}</b> es {type} de <i>Petit Planet</i>.",
+      "crop": "<b>{name}</b> es un cultivo de <i>Petit Planet</i>.",
+      "forage": "<b>{name}</b> es un objeto recolectable de <i>Petit Planet</i>.",
+      "neighborPlain": "<b>{name}</b> forma parte de los vecinos de <i>Petit Planet</i>.",
+      "furniture": "<b>{name}</b> es un mueble de <i>Petit Planet</i>, de la categoría {category}.",
+      "clothing": "<b>{name}</b> es una prenda de ropa de <i>Petit Planet</i>, de la categoría {category}.",
+      "recipe": "<b>{name}</b> es una receta de fabricación de <i>Petit Planet</i>.",
+      "planetoid": "<b>{name}</b> es un planetoide de tipo {biome} del Mar de Estrellas de <i>Petit Planet</i>.",
+      "planetoidPlain": "<b>{name}</b> es un lugar del Mar de Estrellas de <i>Petit Planet</i>.",
+      "foundOn": "Se puede encontrar en <places></places>.",
+      "sells": "Se vende por {price}.",
+      "birthday": "Su cumpleaños: {date}.",
+      "loves": "Le encanta recibir <gifts></gifts>.",
+      "plantIn": "Se puede plantar en {seasons}.",
+      "set": "Pertenece al conjunto {set}.",
+      "makes": "Produce <output></output>.",
+      "lives": "{count, plural, one {Hay # criatura o recolectable registrado} other {Hay # criaturas y recolectables registrados}} allí."
+    },
+    "critterNoun": {
+      "fish": "un pez",
+      "bug": "un insecto",
+      "critter": "un animal"
+    },
+    "added": "Añadido",
+    "community": "Añadido por la comunidad",
+    "view3d": "Ver en 3D",
+    "viewPicture": "Volver a la imagen",
+    "tryOn": "Probártelo",
+    "openStudio": "Abrir en el estudio de conjuntos"
+  },
+  "plate": {
+    "found": "Encontrado",
+    "markFoundShort": "Marcar",
+    "markFound": "Marcar {name} como encontrado",
+    "unmarkFound": "{name} está marcado como encontrado. Quitar la marca",
+    "foundLabel": "encontrado",
+    "planned": "Previsto"
+  },
+  "editor": {
+    "title": "Contribuir",
+    "lead": "Miracle Parade lo escriben sus jugadores. Cualquiera puede sugerir una corrección, una nota, una entrada nueva o una guía; los editores revisan las sugerencias antes de publicarlas.",
+    "signIn": "Iniciar sesión con Discord",
+    "signInLead": "Inicia sesión con Discord para sugerir cambios. No hace falta ningún rol. Guardamos tu nombre de Discord, tu rol y los datos del planeta que guardes en la página de tu cuenta.",
+    "signOut": "Cerrar sesión",
+    "signedInAs": "Sesión iniciada como <b>{name}</b>",
+    "accountOf": "Contribuir, con la sesión iniciada como {name}",
+    "role": {
+      "member": "Miembro",
+      "editor": "Editor",
+      "admin": "Administrador"
+    },
+    "unavailableTitle": "La edición no está disponible en este momento",
+    "unavailableBody": "El servicio de edición no respondió. El resto de la wiki funciona con normalidad.",
+    "retry": "Reintentar",
+    "loading": "Cargando…",
+    "unnamed": "Entrada sin nombre",
+    "cancel": "Cancelar",
+    "more": "Mostrar más",
+    "nameIn": "Nombre en {language}",
+    "moreLanguages": "Más idiomas ({count})",
+    "tabs": {
+      "naming": "Falta el nombre",
+      "mine": "Mis ediciones",
+      "review": "Revisión",
+      "guide": "Escribir una guía",
+      "new": "Añadir una entrada"
+    },
+    "errors": {
+      "signedOut": "Se cerró tu sesión. Recarga la página e inicia sesión de nuevo.",
+      "tooFast": "Fueron muchos cambios en poco tiempo. Espera un minuto e inténtalo de nuevo.",
+      "generic": "Eso no funcionó. Revisa tu conexión e inténtalo de nuevo.",
+      "noEntry": "No se eligió ninguna entrada. Abre esta página desde un artículo o una cola."
+    },
+    "status": {
+      "pending": "En revisión",
+      "approved": "Publicada",
+      "rejected": "Rechazada",
+      "reverted": "Deshecha"
+    },
+    "action": {
+      "edit": "Edición",
+      "visibility": "Estado de publicación",
+      "revert": "Deshacer",
+      "import": "Importación"
+    },
+    "fields": {
+      "name": "Nombre",
+      "description": "Descripción",
+      "notes": "Notas",
+      "pronouns": "Pronombres",
+      "galaxy": "Galaxia",
+      "birthday": "Cumpleaños",
+      "unlock": "Cómo desbloquear",
+      "rarity": "Rareza",
+      "buyPrice": "Precio en tienda",
+      "sellPrice": "Precio de venta",
+      "seedPrice": "Precio de las semillas",
+      "growthDays": "Tiempo de crecimiento en días",
+      "regrows": "Vuelve a crecer",
+      "setTheme": "Conjunto",
+      "size": "Tamaño",
+      "visibility": "Estado de publicación",
+      "slug": "Dirección de la página",
+      "category": "Categoría"
+    },
+    "visibility": {
+      "public": "Pública",
+      "unnamed": "Falta el nombre",
+      "held": "Retenida",
+      "dormant": "Inactiva"
+    },
+    "diff": {
+      "empty": "(vacío)",
+      "none": "No cambia ningún valor.",
+      "field": "Campo",
+      "before": "Antes",
+      "after": "Después"
+    },
+    "revision": {
+      "unknownAuthor": "alguien",
+      "byline": "{name}, {when}",
+      "bot": "enviado por un bot",
+      "summary": "Resumen:",
+      "reviewNote": "Revisor {name}:"
+    },
+    "naming": {
+      "lead": "La wiki conoce estas entradas, pero no sus nombres. Busca cada una en el juego y escribe su nombre exactamente como lo muestra el juego. Una entrada se hace pública cuando se aprueba su nombre en inglés.",
+      "comment": "Nombre tomado del juego",
+      "gameFile": "ID del juego",
+      "inReview": "{count, plural, one {# edición en revisión} other {# ediciones en revisión}}",
+      "published": "Publicada como <link>{name}</link>.",
+      "sent": "«{name}» se envió a revisión.",
+      "publish": "Publicar nombre",
+      "send": "Enviar a revisión",
+      "fullForm": "Todos los campos",
+      "filter": "Filtrar por tipo",
+      "all": "Todos",
+      "empty": "No hay nada esperando un nombre.",
+      "count": "{count, plural, one {A # entrada le falta el nombre} other {A # entradas les falta el nombre}}",
+      "entryId": "Entrada"
+    },
+    "review": {
+      "lead": "Las ediciones de editores y bots esperan aquí. Al aprobar una, se publica; al rechazarla, tu nota vuelve a su autor.",
+      "empty": "No hay ediciones esperando revisión.",
+      "noteLabel": "Por qué se rechaza (el autor verá esto)",
+      "confirmReject": "Rechazar edición",
+      "approve": "Aprobar",
+      "reject": "Rechazar…",
+      "openEntry": "Abrir entrada",
+      "approved": "Aprobada: la edición de {name} está publicada.",
+      "rejected": "Rechazada: la edición de {name} volvió a su autor.",
+      "seniorOnly": "Solo los editores y administradores revisan las sugerencias."
+    },
+    "mine": {
+      "lead": "Todas las ediciones que has enviado, de la más reciente a la más antigua.",
+      "empty": "Todavía no has enviado ninguna edición."
+    },
+    "history": {
+      "title": "Historial",
+      "empty": "Esta entrada no tiene cambios registrados.",
+      "confirm": "¿Deshacer este cambio?",
+      "revert": "Deshacer"
+    },
+    "links": {
+      "article": "Ver artículo",
+      "edit": "Editar",
+      "history": "Historial"
+    },
+    "form": {
+      "title": "Editar entrada",
+      "namesTitle": "Nombre",
+      "namesHelp": "Escribe el nombre exactamente como lo muestra el juego en cada idioma. El nombre en inglés también define la dirección de la página.",
+      "descriptionHelp": "La descripción de la entrada que da el propio juego, tal como aparece en él.",
+      "notesHelp": "Consejos y observaciones de los jugadores, solo de la versión publicada del juego. Se escribe en Markdown: una línea que empieza con ## añade a la página una sección nueva con ese título, y - empieza un elemento de lista.",
+      "factsTitle": "Datos",
+      "factsHelp": "Cada campo muestra el valor que la wiki muestra ahora. Cambia uno solo si la versión publicada del juego muestra otra cosa; vacía un campo para volver a los datos del juego.",
+      "corrected": "Corregido",
+      "invalid": "Rellena todas las partes con números enteros.",
+      "notInFiles": "No está en los datos del juego.",
+      "summary": "¿Qué cambiaste y dónde lo viste?",
+      "summaryHint": "Por ejemplo: comprobado en el juego en la 1.0",
+      "publish": "Publicar cambios",
+      "send": "Enviar a revisión",
+      "noChanges": "Todavía no has cambiado nada.",
+      "publishHint": "Tus cambios se publican de inmediato.",
+      "sendHint": "Un editor revisa tus cambios antes de publicarlos.",
+      "published": "Publicado. El artículo se actualiza en menos de un minuto.",
+      "sent": "Enviado a revisión.",
+      "pending": "{count, plural, one {Hay # edición de esta entrada esperando} other {Hay # ediciones de esta entrada esperando}} revisión.",
+      "month": "Mes",
+      "day": "Día",
+      "monthDay": "mes / día",
+      "width": "Ancho",
+      "depth": "Fondo"
+    },
+    "release": {
+      "title": "Estado de publicación",
+      "about": {
+        "public": "Todo el mundo puede ver esta entrada.",
+        "unnamed": "Oculta hasta que un editor introduzca su nombre en inglés.",
+        "held": "Oculta hasta que un editor la confirme en la versión publicada del juego.",
+        "dormant": "No está disponible en el juego en este momento. Solo una actualización de datos puede cambiar esto."
+      },
+      "moveTo": "Mover a",
+      "reason": "Motivo",
+      "apply": "Cambiar estado",
+      "done": "Estado de publicación cambiado."
+    },
+    "languages": {
+      "eng": "Inglés",
+      "chs": "Chino simplificado",
+      "cht": "Chino tradicional",
+      "fra": "Francés",
+      "deu": "Alemán",
+      "spa": "Español",
+      "por": "Portugués",
+      "rus": "Ruso",
+      "jpn": "Japonés",
+      "kor": "Coreano",
+      "tha": "Tailandés",
+      "vie": "Vietnamita",
+      "ind": "Indonesio",
+      "tur": "Turco",
+      "ita": "Italiano"
+    },
+    "guide": {
+      "newTitle": "Escribir una guía",
+      "intro": "Una guía es una página propia: un título, un breve resumen y el texto. Escribe a partir de lo que has visto en la versión publicada del juego, con tus propias palabras. No pegues texto ni imágenes del juego ni de otros sitios.",
+      "titleField": "Título",
+      "titleHelp": "Lo que buscaría un jugador, como \"Cómo ganar dinero al principio\". El título en inglés también define la dirección de la página.",
+      "descriptionField": "Resumen",
+      "descriptionHelp": "Una o dos frases sobre lo que trata la guía. Se muestra en las listas y en los resultados de búsqueda.",
+      "notesField": "Texto",
+      "notesHelp": "Se escribe en Markdown: empieza una línea con ## para un título de sección, con - para un elemento de lista, usa **negrita**, y [palabras](/gallery/some-entry) para enlazar a una página de la wiki. Las secciones forman el índice.",
+      "detailsTitle": "Detalles",
+      "preview": "Vista previa",
+      "sent": "Tu guía se envió a revisión. Aparecerá en el sitio cuando un editor la apruebe.",
+      "published": "Tu guía está publicada.",
+      "view": "Leer la guía",
+      "keepEditing": "Seguir editando"
+    },
+    "add": {
+      "title": "Añadir una entrada",
+      "intro": "Úsalo cuando algo está en la versión publicada del juego pero todavía no en la wiki, como un objeto de una actualización nueva. Escribe su nombre exactamente como lo muestra el juego y solo lo que hayas visto en él. La entrada llevará la marca \"Añadido por la comunidad\" hasta que la próxima actualización de datos del juego la confirme.",
+      "kind": "¿Qué es?",
+      "creatureType": "Tipo de criatura",
+      "choose": "Elegir…",
+      "needsType": "Elige el tipo de criatura para continuar.",
+      "sent": "Tu entrada se envió a revisión. Aparecerá en el sitio cuando un editor la apruebe.",
+      "published": "La entrada está publicada."
+    }
+  },
+  "developers": {
+    "title": "Desarrolladores",
+    "lead": "Todo lo que hay en Miracle Parade también está disponible como una API JSON gratuita y de solo lectura. Sin clave ni inicio de sesión. Crea con ella una herramienta, un bot o un registro.",
+    "docsLink": "Referencia interactiva de la API",
+    "startTitle": "Inicio rápido",
+    "startBody": "Todas las direcciones empiezan con la misma base y responden con JSON.",
+    "kinds": "Tipos",
+    "endpointsTitle": "Endpoints",
+    "endpoint": {
+      "list": "Todas las entradas de un tipo. Filtros: q, locale, category, sort, limit, offset.",
+      "one": "Una entrada por su slug. Un slug antiguo responde con una redirección al actual.",
+      "backlinks": "Las entradas que mencionan a esta.",
+      "byId": "Hasta 200 entradas por sus ids permanentes, separados por comas.",
+      "search": "Búsqueda por nombre en todos los tipos.",
+      "updates": "El registro de cambios del sitio, del más reciente al más antiguo.",
+      "calendar": "Fechas de las temporadas y periodos del mercado de cultivos.",
+      "news": "Todos los anuncios oficiales, una entrada por publicación oficial, del más reciente al más antiguo. `since` devuelve solo los más nuevos.",
+      "officialPosts": "Las publicaciones más recientes de la cuenta oficial del juego en X: un título, un breve extracto y un enlace a la publicación.",
+      "export": "Todas las entradas públicas de todos los tipos en una sola respuesta."
+    },
+    "rulesTitle": "Cómo se comporta",
+    "rule": {
+      "open": "Cualquier sitio web puede llamarla desde el navegador. Las solicitudes no llevan cookies.",
+      "limit": "300 solicitudes por minuto por dirección, contadas por endpoint; la exportación completa, 10 por hora. Si superas un límite, recibes un 429 con una cabecera Retry-After.",
+      "cache": "Las respuestas pueden guardarse en caché durante un minuto. Para el conjunto de datos completo, llama a la exportación una vez en lugar de paginar.",
+      "ids": "El id de una entrada nunca cambia; su slug puede cambiar cuando cambia su nombre. Guarda el id.",
+      "locales": "El texto es un objeto con una clave por idioma: eng y jpn.",
+      "released": "Solo se sirve contenido que ya está publicado en el juego."
+    },
+    "termsTitle": "Condiciones",
+    "term": {
+      "credit": "Da crédito a miracleparade.com en un lugar donde la gente pueda verlo.",
+      "unofficial": "Este es un proyecto de fans no oficial. Petit Planet y sus nombres pertenecen a HoYoverse; no presentes los datos como oficiales.",
+      "noArt": "Las entradas incluyen una dirección de los iconos del juego, que pertenecen a HoYoverse, y algunas incluyen una línea breve citada del juego. La API no ofrece las descripciones escritas más largas del juego.",
+      "changes": "Las rutas bajo /v1 no cambiarán de forma sin previo aviso. Pueden añadirse campos."
+    }
+  },
+  "privacy": {
+    "title": "Privacidad",
+    "lead": "Miracle Parade guarda lo mínimo posible sobre ti. Esto es todo.",
+    "reading": {
+      "title": "Leer el sitio",
+      "body": "No hace falta una cuenta y no hay anuncios. Usamos Google Tag Manager para cargar las estadísticas de visitas de Google Analytics, y así ver qué páginas se leen. Cuando se carga, los scripts de Google pueden establecer cookies y recibir tu dirección de red y datos básicos de tu navegador."
+    },
+    "analytics": {
+      "title": "Preferencia de analíticas",
+      "body": "Si la zona horaria de tu navegador está en la Unión Europea, el Espacio Económico Europeo, el Reino Unido o Suiza, o no podemos saber dónde está, no se carga nada de Google hasta que elijas Permitir en la barra de la parte inferior de la página. Si eliges No, gracias, no se carga nunca. En el resto del mundo se carga a menos que lo desactives. Tu elección se guarda en el almacenamiento de tu navegador como un simple sí o no; no se nos envía. Puedes verla y cambiarla aquí, estés donde estés."
+    },
+    "browser": {
+      "title": "Tus listas",
+      "body": "Lo que marcas como encontrado, el nombre de tu planeta, el planeta que eliges y tu lista diaria se guardan en tu cuenta para que te acompañen de un dispositivo a otro; nadie más puede verlos. Se conserva una copia en tu navegador mientras tienes la sesión iniciada y se borra al cerrarla. Si activas los recordatorios del reinicio, guardamos la dirección que nos da tu navegador para enviar notificaciones a ese dispositivo y la eliminamos cuando los desactivas."
+    },
+    "signIn": {
+      "title": "Inicio de sesión",
+      "body": "El inicio de sesión se hace a través de Discord. Guardamos tu id de Discord, tu nombre de usuario, tu avatar y tu rol en nuestro servidor de Discord, además de una cookie que mantiene tu sesión iniciada. Nunca vemos tu contraseña ni tu dirección de correo electrónico."
+    },
+    "edits": {
+      "title": "Ediciones",
+      "body": "Los cambios que haces en la wiki son públicos y muestran tu nombre de usuario de Discord."
+    },
+    "api": {
+      "title": "Límites de uso",
+      "body": "Para evitar abusos, el servidor cuenta las solicitudes por dirección de red en intervalos de un minuto. Los registros habituales del servidor también pueden guardar direcciones durante poco tiempo."
+    },
+    "none": {
+      "title": "Compartir datos",
+      "body": "No vendemos nada sobre ti. Google procesa las estadísticas de visitas como se describe arriba, y solo cuando las analíticas están activadas; nada más se comparte con nadie."
+    },
+    "removal": {
+      "title": "Eliminación",
+      "body": "Pídeselo a un administrador en el servidor de Discord de Miracle Parade y tu cuenta se eliminará."
+    }
+  },
+  "about": {
+    "title": "Acerca de Miracle Parade",
+    "description": "Qué es Miracle Parade, por qué existe, de dónde salen sus cifras y cómo ayudar. Una wiki comunitaria no oficial, base de datos y API pública de Petit Planet.",
+    "lead": "Miracle Parade es una wiki comunitaria no oficial, base de datos y API pública de Petit Planet. Leerla es gratis, y crear cosas a partir de ella también.",
+    "whyTitle": "Por qué existe",
+    "whyBody": "Este sitio es una carta de amor digital para mi esposa, a quien le encanta este juego. Lo hice para ella y lo mantengo abierto para que también puedan usarlo todas las demás personas que adoran el juego.",
+    "insideTitle": "Qué hay en el sitio",
+    "inside": {
+      "entries": {
+        "title": "Entradas con imágenes",
+        "body": "Una página para cada vecino, criatura, mueble, conjunto, receta y planetoide."
+      },
+      "data": {
+        "title": "Tablas de datos",
+        "body": "Tiendas, logros, tamaños y otras listas que puedes ordenar y consultar."
+      },
+      "guides": {
+        "title": "Guías",
+        "body": "Escritas por jugadores, para empezar y para los detalles más finos."
+      },
+      "dailies": {
+        "title": "Registro diario",
+        "body": "Una lista de tareas que se vacía sola con el reinicio diario."
+      },
+      "calendar": {
+        "title": "Calendario",
+        "body": "Cumpleaños, temporadas y periodos del mercado."
+      },
+      "news": {
+        "title": "Noticias",
+        "body": "Anuncios sobre el juego, reunidos en un solo lugar."
+      }
+    },
+    "honestTitle": "Cómo se mantienen fiables los datos",
+    "honest": {
+      "numbers": "Las cifras salen de la versión publicada del juego, no de suposiciones.",
+      "tips": "Los consejos de la comunidad son bienvenidos. Quienes juegan todos los días saben cosas que las cifras no muestran.",
+      "edits": "Cualquiera que inicie sesión con Discord puede sugerir un cambio en cualquier página, y un editor revisa cada sugerencia antes de que aparezca.",
+      "changes": "Lo que cambia en el sitio se recoge en el <changelog>registro de cambios</changelog>."
+    },
+    "openTitle": "API abierta, código abierto",
+    "openApi": "Todo lo que hay en el sitio también está disponible a través de una API pública y gratuita, sin clave ni inicio de sesión. La <developers>página para desarrolladores</developers> explica cómo usarla.",
+    "openCode": "El código está abierto en <github>GitHub</github> bajo una licencia no comercial, así que puedes leerlo, aprender de él y ejecutar tu propia copia.",
+    "helpTitle": "Cómo ayudar",
+    "help": {
+      "edits": "<contribute>Sugiere un cambio</contribute> cuando una página tenga un error o le falte algo.",
+      "guides": "<contribute>Escribe una guía</contribute> sobre algo que conozcas bien.",
+      "issues": "Informa de un problema abriendo una <issues>incidencia en GitHub</issues>."
+    },
+    "privacyNote": "El sitio guarda lo mínimo posible sobre ti. La <privacy>página de privacidad</privacy> lo detalla todo.",
+    "fanTitle": "Un sitio de fans",
+    "fanBody": "Miracle Parade es un sitio de fans y no está afiliado a HoYoverse. Petit Planet, sus nombres y su arte les pertenecen."
+  },
+  "seo": {
+    "entity": "{name}: {kind} de {game}.",
+    "sells": "Se vende por {price}.",
+    "more": "Dónde encontrarlo, precios y todos los detalles en Miracle Parade, la wiki de la comunidad.",
+    "home": "Inicio"
+  },
+  "guides": {
+    "lead": "Guías paso a paso, consejos y listas para Petit Planet, escritas y mantenidas al día por los jugadores.",
+    "write": "Escribir una guía",
+    "empty": "Todavía no se ha publicado ninguna guía. Anímate a escribir la primera.",
+    "updated": "Actualizada el {date}",
+    "by": "Por {names}",
+    "contents": "Contenido",
+    "noBody": "Esta guía todavía no tiene texto en ningún idioma.",
+    "footer": "Las guías están escritas por la comunidad.",
+    "edit": "Editar esta guía",
+    "history": "Historial",
+    "communityTag": "Comunidad",
+    "note": "Cualquiera que inicie sesión con Discord puede escribir o mejorar una guía. Un editor revisa las sugerencias antes de que aparezcan.",
+    "titleSuffix": "Guía",
+    "category": {
+      "basics": "Primeros pasos",
+      "collecting": "Coleccionismo",
+      "money": "Ganar dinero",
+      "neighbors": "Vecinos",
+      "decorating": "Decoración y construcción",
+      "events": "Eventos y temporadas",
+      "other": "Otras guías"
+    }
+  },
+  "data": {
+    "lead": "Tablas tomadas directamente de los datos de la versión publicada del juego: existencias y precios de las tiendas, logros, cifras de amistad y más. Todas las tablas están también en la API pública.",
+    "empty": "Todavía no se han añadido tablas de datos.",
+    "rows": "{count, plural, one {# fila} other {# filas}}",
+    "description": "{name} en {game}: una tabla de {count} filas con datos de la versión publicada del juego.",
+    "source": "{count, plural, one {# fila} other {# filas}}, de los datos de la versión publicada del juego.",
+    "json": "Obtener esta tabla en JSON",
+    "sections": "Secciones",
+    "filter": "Filtrar esta tabla",
+    "shownAll": "{total} filas",
+    "shownSome": "{shown} de {total} filas",
+    "noMatch": "Nada en esta tabla coincide.",
+    "showMore": "Mostrar más (quedan {count})",
+    "onEntry": "En las tablas de datos",
+    "seeTable": "Ver la tabla completa",
+    "anyTime": "A cualquier hora del día",
+    "chapter": "Capítulo {n}",
+    "entryTitle": {
+      "neighbor-routines": "Rutina",
+      "neighbor-homes": "Decohogar",
+      "neighbor-stories": "Historia",
+      "neighbor-requests": "Peticiones",
+      "creature-sizes": "Tamaño",
+      "islets": "Islastros",
+      "furniture-sets": "Resto del conjunto",
+      "outfit-sets": "Resto del conjunto"
+    },
+    "groups": {
+      "neighbors": "Vecinos",
+      "creatures": "Criaturas y colección",
+      "farming": "Cultivo y cocina",
+      "home": "Hogar y estilo",
+      "starsea": "Mar de Estrellas y temporadas",
+      "shops": "Tiendas y objetos",
+      "activities": "Cosas que hacer",
+      "more": "Más"
+    }
+  },
+  "install": {
+    "title": "Ten Miracle Parade en tu pantalla de inicio",
+    "lead": "Se abre como una aplicación. No hay que descargar nada.",
+    "iosShare": "Toca <b>Compartir</b> <icon></icon> en la parte inferior de Safari",
+    "iosAdd": "Elige <b>Añadir a pantalla de inicio</b>",
+    "androidMenu": "Toca el <b>menú</b> ⋮ en la parte superior de tu navegador",
+    "androidAdd": "Elige <b>Añadir a pantalla de inicio</b>",
+    "later": "Ahora no",
+    "done": "Entendido",
+    "install": "Añadir",
+    "iosShareOther": "Toca <b>Compartir</b> <icon></icon> en la barra de direcciones o en el menú de tu navegador",
+    "link": "Añadir a la pantalla de inicio"
+  },
+  "daily": {
+    "pageTitle": "Registro diario",
+    "title": "Registro diario",
+    "lead": "Marca lo que ya has hecho hoy. La lista se vacía sola con el reinicio diario.",
+    "progress": "Progreso de hoy",
+    "allDone": "Todo hecho por hoy",
+    "resetsIn": "Se reinicia en",
+    "yoursTitle": "Tus propias tareas",
+    "yoursPlaceholder": "Algo que haces todos los días",
+    "add": "Añadir",
+    "yoursSignIn": "Inicia sesión para añadir tus propias tareas a la lista.",
+    "yoursFull": "Tienes {count} tareas propias, que es el máximo que admite la lista.",
+    "signIn": "Iniciar sesión",
+    "remove": "Quitar {task}",
+    "savedAccount": "Guardado en tu cuenta, así la lista te acompaña de un dispositivo a otro.",
+    "savedBrowser": "Tus marcas se guardan en este navegador. Inicia sesión para guardarlas en tu cuenta.",
+    "alertsTitle": "Recordatorio del reinicio",
+    "alertsOn": "Activar recordatorios",
+    "alertsOff": "Desactivar recordatorios",
+    "alertsSignIn": "Inicia sesión para recibir una notificación cuando llegue el reinicio diario.",
+    "alerts": {
+      "off": "Recibe una notificación en este dispositivo cuando llegue el reinicio diario.",
+      "on": "Los recordatorios están activados en este dispositivo. Recibirás una notificación en cada reinicio diario.",
+      "blocked": "Las notificaciones de este sitio están bloqueadas en la configuración de tu navegador. Permítelas allí y luego vuelve.",
+      "unsupported": "Este navegador no puede mostrar notificaciones de sitios web. En un iPhone, añade primero Miracle Parade a tu pantalla de inicio y ábrelo desde allí.",
+      "unavailable": "Los recordatorios no están disponibles en este momento."
+    },
+    "tasks": {
+      "water": {
+        "title": "Riega tus cultivos y flores",
+        "hint": "El riego diario hace que los cultivos sigan creciendo y da a las flores la posibilidad de cruzarse."
+      },
+      "glenn": {
+        "title": "Pasa por La tiendecita de Glenn",
+        "hint": "Mira las existencias de hoy y vende las capturas que te sobren."
+      },
+      "diy": {
+        "title": "Bricolaje diario para Glenn",
+        "hint": "Su encargo diario de fabricación."
+      },
+      "stardash": {
+        "title": "Celestexprés",
+        "hint": "En tu Teléfono."
+      },
+      "neighbors": {
+        "title": "Habla con tus vecinos",
+        "hint": "Charla y haz un regalo para aumentar la Afinidad."
+      },
+      "mors": {
+        "title": "Las preguntas diarias de Mors",
+        "hint": "Cuando hayas construido la Omnigalería."
+      },
+      "footprints": {
+        "title": "Diario de huellas",
+        "hint": "Completa las Huellas de hoy."
+      },
+      "pass": {
+        "title": "Recoge tus Lucabrotes diarios",
+        "hint": "Si tienes la Suscripción de nutrición planetaria."
+      },
+      "market": {
+        "title": "Consulta el tablón de cultivos demandados",
+        "hint": "En el Bazar Galáctico."
+      }
+    }
+  },
+  "toolsPage": {
+    "title": "Herramientas",
+    "lead": "Pequeñas ayudas creadas sobre la wiki: una lista diaria, una calculadora de cruce de flores, un buscador de regalos, un reloj de eventos, un calendario, tablas y accesos directos.",
+    "main": "Empieza aquí",
+    "items": {
+      "dailies": {
+        "title": "Registro diario",
+        "body": "Marca lo que ya has hecho hoy, añade tus propias tareas y recibe un recordatorio con el reinicio diario."
+      },
+      "flowers": {
+        "title": "Cruce de flores",
+        "body": "Elige un color y descubre qué semillas comprar y qué plantar junto."
+      },
+      "gifts": {
+        "title": "Buscador de regalos",
+        "body": "Lo que a cada vecino le encanta, le gusta y no le gusta."
+      },
+      "events": {
+        "title": "Reloj de eventos",
+        "body": "Cuentas atrás hasta el reinicio diario y hasta lo próximo que termina."
+      },
+      "calendar": {
+        "title": "Calendario",
+        "body": "Cumpleaños, temporadas y periodos del mercado."
+      },
+      "data": {
+        "title": "Tablas de datos",
+        "body": "Tiendas, logros, tamaños y más."
+      },
+      "codes": {
+        "title": "Códigos de canje",
+        "body": "Enlaces de un toque a la página oficial de canje."
+      },
+      "planet": {
+        "title": "Mi planeta",
+        "body": "Tus vecinos y lo que has encontrado."
+      },
+      "voyage": {
+        "title": "Viaje por el Mar de Estrellas",
+        "body": "Todos los islastros, sus probabilidades de nivel, qué vive allí y a quién llevar."
+      },
+      "studio": {
+        "title": "Estudio de conjuntos",
+        "body": "Pruébate ropa y conjuntos completos en 3D."
+      }
+    }
+  },
+  "flowers": {
+    "title": "Cruce de flores",
+    "pageTitle": "Calculadora de cruce de flores",
+    "lead": "Elige una flor y el color que quieres, y descubre qué semillas comprar y qué plantar junto a qué. O elige dos colores que ya tienes y mira qué producen.",
+    "species": "Flor",
+    "modeLabel": "¿Qué quieres saber?",
+    "modeWant": "Quiero este color",
+    "modeHave": "Tengo estos dos",
+    "targetLabel": "Color que quieres",
+    "pickTarget": "Elige el color que quieres.",
+    "seedTag": "Se vende como semilla",
+    "soldAsSeed": "{name} se vende como semilla. Compra las semillas y plántalas; no hace falta cruzar nada.",
+    "alsoBred": "También se puede obtener por cruce:",
+    "unpublished": "Nadie ha publicado todavía cómo obtener {name} por cruce.",
+    "recipe": "Receta {number} de {total}",
+    "step": "Paso {number}",
+    "plus": "más",
+    "gives": "da",
+    "seedsToBuy": "Semillas que comprar",
+    "missingParent": "Nadie ha publicado todavía cómo obtener {name} por cruce, así que esta ruta solo sirve si ya tienes una.",
+    "parentA": "Primer progenitor",
+    "parentB": "Segundo progenitor",
+    "pickColor": "Elige un color",
+    "pickTwo": "Elige dos colores para ver qué producen.",
+    "noPairing": "No se conoce ningún cruce para estos dos.",
+    "noPairs": "Todavía no hay parejas de cruce.",
+    "noPairsSpecies": "Nadie ha publicado todavía parejas de cruce para {name}.",
+    "howTitle": "Cómo funciona el cruce",
+    "how": {
+      "same": "Solo se cruzan dos flores de la misma especie.",
+      "plant": "Planta los dos progenitores uno junto al otro, con una casilla cultivable vacía al lado.",
+      "water": "Riégalos todos los días. La flor nueva aparece en la casilla vacía al día siguiente.",
+      "helper": "Si un visitante o un vecino riega tus flores, la probabilidad aumenta.",
+      "bud": "En lugar del color nuevo puede aparecer un capullo de uno de los colores de los progenitores.",
+      "revert": "Los colores raros pueden volver al color de un progenitor tras varias cosechas."
+    },
+    "credit": "Las parejas se han recopilado de guías de la comunidad.",
+    "fullTable": "Ver la tabla completa"
+  },
+  "gifts": {
+    "title": "Buscador de regalos",
+    "pageTitle": "Buscador de regalos",
+    "lead": "Mira lo que a cada vecino le encanta, le gusta y no le gusta, o busca un regalo para saber quién lo quiere.",
+    "viewLabel": "Cómo buscar",
+    "byNeighbor": "Por vecino",
+    "byGift": "Por regalo",
+    "pickNeighbor": "Vecino",
+    "openPage": "Abrir la página de {name}",
+    "loved": "Favoritos",
+    "liked": "Le gusta",
+    "alsoLikes": "También le gusta",
+    "dislikes": "No le gusta",
+    "lovedBy": "Favorito de",
+    "likedBy": "Le gusta a",
+    "dislikedBy": "No le gusta a",
+    "search": "Escribe un objeto o un gusto",
+    "count": "{shown} de {total}",
+    "noMatch": "Ningún regalo ni gusto coincide.",
+    "showAll": "Mostrar todo ({count} más)",
+    "noData": "Todavía no hay datos de regalos",
+    "empty": "Todavía no se han añadido gustos de regalos."
+  },
+  "events": {
+    "title": "Reloj de eventos",
+    "pageTitle": "Reloj de eventos: cuentas atrás para reinicios, banners y temporadas",
+    "lead": "Todo lo que en el juego tiene un inicio o un final conocido, empezando por lo más próximo, con la cuenta atrás en tu propia zona horaria.",
+    "loading": "Leyendo tu reloj...",
+    "listTitle": "Próximamente",
+    "dailyReset": "Reinicio diario",
+    "marketTitle": "Mercado de cultivos",
+    "kind": {
+      "banner": "Banner",
+      "season": "Temporada",
+      "market": "Mercado",
+      "reset": "Reinicio"
+    },
+    "phase": {
+      "ends": "Termina en",
+      "starts": "Empieza en",
+      "next": "El próximo en"
+    },
+    "more": {
+      "banner": "Cómo funciona la Llamada estelar",
+      "season": "Fechas de las temporadas",
+      "market": "Periodos del mercado",
+      "reset": "Registro diario"
+    },
+    "leftDays": "{days} d {hours} h {minutes} min",
+    "leftHours": "{hours} h {minutes} min",
+    "leftMinutes": "{minutes} min",
+    "leftNow": "Menos de un minuto",
+    "localNote": "Las horas se muestran en la zona horaria de tu dispositivo. Los reinicios, las temporadas y los periodos del mercado siguen el servidor del juego que elijas arriba.",
+    "birthdaysTitle": "Cumpleaños en los próximos {days} días",
+    "birthdaysNone": "Ningún vecino cumple años en los próximos {days} días.",
+    "birthdaysAll": "Todos los cumpleaños en el calendario"
+  },
+  "consent": {
+    "label": "Preferencia de analíticas",
+    "body": "Este sitio usa Google Analytics para contar las visitas. ¿Te parece bien? Los detalles están en la <link>página de privacidad</link>.",
+    "allow": "Permitir",
+    "decline": "No, gracias",
+    "loading": "Leyendo tu configuración...",
+    "choiceLabel": "Preferencia de analíticas",
+    "statusYes": "Las analíticas están activadas en este navegador.",
+    "statusNo": "Las analíticas están desactivadas en este navegador.",
+    "statusAsk": "Todavía no has elegido. Las analíticas seguirán desactivadas hasta que las permitas.",
+    "statusDefault": "No has elegido. Las analíticas están activadas en este navegador a menos que las desactives.",
+    "choiceNote": "La elección se guarda solo en este navegador. Puedes cambiarla aquí en cualquier momento."
+  },
+  "server": {
+    "label": "Servidor",
+    "names": {
+      "america": "América",
+      "europe": "Europa",
+      "asia": "Asia",
+      "tw": "TW, HK, MO"
+    }
+  },
+  "changes": {
+    "lead": "Lo que se ha añadido y cambiado en Miracle Parade, la wiki de Petit Planet, del más reciente al más antiguo: páginas nuevas, herramientas, tablas de datos y correcciones.",
+    "siteTitle": "En el sitio",
+    "entriesTitle": "Cambios en las entradas"
+  },
+  "voyage": {
+    "title": "Viaje por el Mar de Estrellas",
+    "pageTitle": "Viaje por el Mar de Estrellas: todos los islastros, qué vive allí y a quién llevar",
+    "lead": "Los 36 islastros de las tres zonas del Mar de Estrellas: qué tipo de lugar es cada uno, cuándo aparece, sus probabilidades de nivel, las criaturas y especialidades que destaca y qué vecinos conviene llevar.",
+    "note": "Las criaturas y especialidades destacadas son las que el juego muestra en la vista previa de cada islastro; también pueden aparecer otras criaturas comunes. Un islastro aparece en uno de varios niveles de calidad, y las probabilidades de nivel son las de cada uno, leídas de los datos del juego. Los acompañantes sugeridos se eligen según la habilidad de recolección de cada vecino y el tipo de islastro.",
+    "empty": "La lista de islastros todavía no se ha importado.",
+    "zones": "Zonas del Mar de Estrellas",
+    "filter": "Busca un islastro, una criatura o un objeto",
+    "allKinds": "Todos los tipos",
+    "noMatch": "Ningún islastro de esta zona coincide.",
+    "tiers": "Probabilidades de nivel",
+    "tier": "Nivel {n}",
+    "creatures": "Criaturas destacadas",
+    "specialties": "Especialidades locales",
+    "companions": "Mejores acompañantes para {skill}",
+    "encounters": "Islastros de encuentro",
+    "encountersLead": "Pequeños islastros donde puedes cruzarte con un vecino durante el viaje.",
+    "view": {
+      "chart": "Carta estelar",
+      "list": "Lista",
+      "map": "Mapa"
+    },
+    "chartNote": "Una carta estelar de la zona, no un mapa real: el juego coloca los islastros al azar en cada viaje. Toca un islastro para ver qué hay en él.",
+    "schematic": "Posiciones esquemáticas: los islastros están repartidos dentro de la zona alrededor de tu Estación, no colocados donde los pone el juego."
+  },
+  "model": {
+    "loading": "Cargando el modelo 3D…",
+    "unavailable": "Los modelos 3D no están disponibles en este momento.",
+    "hint": "Arrastra para girar; desplaza o pellizca para acercar",
+    "piecesMissing": "{count, plural, one {No se pudo cargar # pieza} other {No se pudieron cargar # piezas}}"
+  },
+  "studio": {
+    "title": "Estudio de conjuntos",
+    "pageTitle": "Estudio de conjuntos: pruébate ropa y conjuntos en 3D",
+    "lead": "Viste a un personaje con cualquier prenda de la wiki y gíralo en 3D. Elige pieza por pieza o ponle un conjunto completo de un solo toque. El enlace de la barra de direcciones siempre contiene el aspecto actual, así que puedes compartirlo.",
+    "stageLabel": "Tu personaje con el conjunto elegido",
+    "sets": "Conjuntos de ropa",
+    "setsHint": "Toca un conjunto para ponerte todas sus piezas.",
+    "moreSets": "Mostrar {count} más",
+    "fewerSets": "Mostrar menos",
+    "pieces": "Piezas",
+    "none": "Ninguna",
+    "wearing": "Lleva puesto",
+    "takeOff": "Quitar {name}",
+    "reset": "Restablecer",
+    "copyLink": "Copiar enlace",
+    "copied": "Enlace copiado",
+    "useMine": "Usar mi personaje",
+    "makeMine": "Configurar mi personaje",
+    "seeSet": "Ver este conjunto en el personaje",
+    "onCharacter": "En el personaje",
+    "look": "Aspecto"
+  },
+  "look": {
+    "skin": "Tono de piel",
+    "hairColor": "Color de pelo",
+    "eyeColor": "Color de ojos",
+    "ownColor": "Color propio"
+  }
+}
