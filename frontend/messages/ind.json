@@ -223,6 +223,10 @@
     "plants": "Tanaman",
     "other": "Lainnya"
   },
+  "recipeType": {
+    "crafting": "Kerajinan",
+    "cooking": "Memasak"
+  },
   "clothingCategory": {
     "top": "Atasan",
     "bottom": "Bawahan",

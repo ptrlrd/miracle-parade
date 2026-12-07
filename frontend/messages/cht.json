@@ -223,6 +223,10 @@
     "plants": "植物",
     "other": "其他"
   },
+  "recipeType": {
+    "crafting": "製作",
+    "cooking": "烹飪"
+  },
   "clothingCategory": {
     "top": "上身",
     "bottom": "下身",

@@ -223,6 +223,10 @@
     "plants": "Pflanzen",
     "other": "Sonstiges"
   },
+  "recipeType": {
+    "crafting": "Herstellung",
+    "cooking": "Kochen"
+  },
   "clothingCategory": {
     "top": "Oberteile",
     "bottom": "Unterteile",

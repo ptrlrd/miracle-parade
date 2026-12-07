@@ -223,6 +223,10 @@
     "plants": "Piante",
     "other": "Altro"
   },
+  "recipeType": {
+    "crafting": "Creazione",
+    "cooking": "Cucina"
+  },
   "clothingCategory": {
     "top": "Indumenti superiori",
     "bottom": "Indumenti inferiori",

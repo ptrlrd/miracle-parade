@@ -223,6 +223,10 @@
     "plants": "Растения",
     "other": "Прочее"
   },
+  "recipeType": {
+    "crafting": "Создание",
+    "cooking": "Готовка"
+  },
   "clothingCategory": {
     "top": "Верх",
     "bottom": "Низ",

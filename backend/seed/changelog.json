@@ -6,6 +6,13 @@
       {
         "date": "2026-12-07",
         "title": {
+          "eng": "Recipes: filter the list by cooking or crafting"
+        },
+        "href": "/recipes"
+      },
+      {
+        "date": "2026-12-07",
+        "title": {
           "eng": "Lists load lighter: item pages are fetched when you open them, not ahead of time"
         },
         "href": "/gallery"

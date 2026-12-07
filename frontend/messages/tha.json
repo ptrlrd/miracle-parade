@@ -223,6 +223,10 @@
     "plants": "พืช",
     "other": "อื่นๆ"
   },
+  "recipeType": {
+    "crafting": "การคราฟต์",
+    "cooking": "การทำอาหาร"
+  },
   "clothingCategory": {
     "top": "เสื้อ",
     "bottom": "ส่วนล่าง",
