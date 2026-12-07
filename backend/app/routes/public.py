@@ -2,7 +2,7 @@ from typing import Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.responses import RedirectResponse
-from sqlalchemy import select, text
+from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from app import metrics
@@ -188,26 +188,20 @@ def official_posts(
     return social_service.list_posts(db, limit)
 
 
-def _is_table(data: Any) -> bool:
-    return isinstance(data, dict) and isinstance(data.get("sections"), list)
-
-
 @router.get(
     "/datasets",
     description="Every data table: its key, title and row count. Fetch one at `/datasets/{key}`.",
 )
 def datasets(langs: str | None = LANGS, db: Session = Depends(get_session)) -> list[dict[str, Any]]:
-    rows = db.scalars(select(Dataset).order_by(Dataset.key)).all()
     summaries = [
         {
-            "key": row.key,
-            "title": row.data.get("title", {}),
-            "intro": row.data.get("intro", {}),
-            "rows": sum(len(section.get("rows", [])) for section in row.data["sections"]),
-            "updatedAt": row.updated_at.isoformat(),
+            "key": table.key,
+            "title": table.data.get("title", {}),
+            "intro": table.data.get("intro", {}),
+            "rows": sum(len(section.get("rows", [])) for section in table.data["sections"]),
+            "updatedAt": table.updated_at.isoformat(),
         }
-        for row in rows
-        if _is_table(row.data)
+        for table in datatables.tables(db)
     ]
     return _only(summaries, langs)
 
