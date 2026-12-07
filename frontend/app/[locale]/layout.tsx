@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import { Baloo_2, Nunito, Zen_Maru_Gothic } from "next/font/google";
 import { notFound } from "next/navigation";
@@ -13,7 +12,6 @@ import { jsonLd, shareImages } from "@/lib/seo";
 import { PlanetSync } from "@/app/components/account/PlanetSync";
 import { AnalyticsTag } from "@/app/components/analytics/AnalyticsTag";
 import { ConsentBar } from "@/app/components/analytics/ConsentBar";
-import { InstallPrompt } from "@/app/components/install/InstallPrompt";
 import { ASSETS_URL, SITE_ICON, SITE_URL } from "@/lib/site";
 import { DEFAULT_THEME, THEME_COLOR, THEME_INIT_SCRIPT } from "@/lib/theme";
 
@@ -99,9 +97,6 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
           <PlanetSync />
           {process.env.NODE_ENV === "production" && <AnalyticsTag />}
           <ConsentBar />
-          <Suspense fallback={null}>
-            <InstallPrompt />
-          </Suspense>
           <AppShell>{children}</AppShell>
         </NextIntlClientProvider>
       </body>
