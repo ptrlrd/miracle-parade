@@ -126,6 +126,17 @@ def entities(
     return _only(public.entities_by_keys(db, keys), langs)
 
 
+@router.get(
+    "/search-index",
+    description="Every public entry in one language, in a compact form meant for searching "
+    "in the browser: name, English name when it differs, a short description and its art.",
+)
+def search_index(
+    lang: str | None = None, db: Session = Depends(get_session)
+) -> list[dict[str, Any]]:
+    return public.search_index(db, _locale(lang))
+
+
 @router.get("/search")
 def search(
     q: str = Query("", max_length=80),

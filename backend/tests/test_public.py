@@ -426,3 +426,25 @@ def test_langs_keeps_only_the_asked_locales_and_english(anon, seeded):
     english = anon.get("/api/critter?langs=eng").json()
     assert all(set(row["name"]) <= {"eng"} or len(row["name"]) == 1 for row in english)
     assert anon.get("/api/critter?langs=nope").json() == english
+
+
+def test_search_index_lists_public_entries_in_one_language(anon, seeded):
+    entries = anon.get("/api/search-index?lang=eng").json()
+    slugs = {entry["slug"] for entry in entries}
+    assert "starlit-koi" in slugs
+    assert not {"hidden-moon", "void-ray"} & slugs
+    koi = next(entry for entry in entries if entry["slug"] == "starlit-koi")
+    assert koi["kind"] == "critter" and isinstance(koi["name"], str)
+    assert set(koi) <= {
+        "id",
+        "kind",
+        "slug",
+        "name",
+        "catalogNo",
+        "alt",
+        "description",
+        "icon",
+        "category",
+        "biome",
+        "output",
+    }

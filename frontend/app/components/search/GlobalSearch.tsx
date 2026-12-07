@@ -10,6 +10,7 @@ import { IconTile, Tag } from "@/app/components/ui";
 import { Link, useRouter } from "@/i18n/navigation";
 import type { DataHit, SearchGroup, SearchResponse, SearchResult } from "@/lib/api";
 import { cn } from "@/lib/cn";
+import { loadSearchIndex, searchIndex, type PreparedEntry } from "@/lib/search-index";
 import {
   CRITTER_CATEGORIES,
   CLOTHING_CATEGORIES,
@@ -113,9 +114,31 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
     failed: boolean;
   } | null>(null);
 
+  const [index, setIndex] = useState<PreparedEntry[] | null>(null);
+
+  useEffect(() => {
+    let current = true;
+    loadSearchIndex(locale)
+      .then((entries) => {
+        if (current) setIndex(entries);
+      })
+      .catch(() => {});
+    return () => {
+      current = false;
+    };
+  }, [locale]);
+
   const trimmed = query.trim();
   const active = trimmed.length > 0;
-  const loading = active && fetched?.query !== trimmed;
+  const instant = useMemo(
+    () => (index && active ? searchIndex(index, trimmed, PER_GROUP) : []),
+    [index, active, trimmed],
+  );
+  const groups = useMemo(
+    () => (instant.length > 0 ? instant : (fetched?.groups ?? [])),
+    [instant, fetched],
+  );
+  const loading = active && instant.length === 0 && fetched?.query !== trimmed;
   const failed = active && !loading && !!fetched?.failed;
 
   useEffect(() => {
@@ -148,7 +171,7 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
       start += items.length;
     };
     if (active) {
-      for (const group of fetched?.groups ?? []) {
+      for (const group of groups) {
         push(
           group.kind,
           t(`kindsPlural.${group.kind}`),
@@ -173,7 +196,7 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
       );
     }
     return out;
-  }, [active, fetched, recent, s, t]);
+  }, [active, fetched, groups, recent, s, t]);
 
   const items = useMemo(() => sections.flatMap((section) => section.items), [sections]);
   const current = Math.min(selected, Math.max(items.length - 1, 0));
