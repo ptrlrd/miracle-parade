@@ -1,4 +1,4 @@
-import { backendGet, backendUrl } from "@/lib/backend";
+import { backendGet, backendGetShared, backendUrl } from "@/lib/backend";
 import type { Locale, Localized } from "@/types/game-data";
 
 export type ColumnType = "text" | "number" | "items";
@@ -65,7 +65,7 @@ export async function getDataTable(key: string): Promise<DataTable | null> {
 export async function getModelIndex(): Promise<ReadonlySet<string>> {
   if (!backendUrl()) return new Set();
   try {
-    const index = await backendGet<{ entities?: unknown }>("/api/datasets/model-index");
+    const index = await backendGetShared<{ entities?: unknown }>("/api/datasets/model-index");
     const entities = Array.isArray(index?.entities) ? index.entities : [];
     return new Set(entities.filter((id): id is string => typeof id === "string"));
   } catch {

@@ -22,6 +22,20 @@ def public_condition(entity: Any = Entity) -> Any:
     )
 
 
+def only_locales(value: Any, wanted: tuple[str, ...], known: frozenset[str]) -> Any:
+    if isinstance(value, list):
+        return [only_locales(item, wanted, known) for item in value]
+    if not isinstance(value, dict):
+        return value
+    if value and known.issuperset(value) and all(isinstance(v, str) for v in value.values()):
+        kept = {code: value[code] for code in wanted if code in value}
+        if kept:
+            return kept
+        first = next(iter(value))
+        return {first: value[first]}
+    return {key: only_locales(item, wanted, known) for key, item in value.items()}
+
+
 def is_ref(value: Any) -> bool:
     return isinstance(value, dict) and set(value) == {"kind", "id"}
 

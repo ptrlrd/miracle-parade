@@ -4,6 +4,13 @@
   "datasets": {
     "site-changes": [
       {
+        "date": "2026-12-07",
+        "title": {
+          "eng": "API: add langs to any request to get only the languages you need"
+        },
+        "href": "/developers"
+      },
+      {
         "date": "2026-12-06",
         "title": {
           "eng": "New guide: every currency, where to get it and where to spend it"
