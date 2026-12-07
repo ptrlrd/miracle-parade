@@ -62,6 +62,7 @@ export type BrowseMessageKey =
   | "common.anyWeather"
   | `furnitureCategory.${FurnitureCategory}`
   | `clothingCategory.${ClothingCategory}`
+  | `recipeType.${"crafting" | "cooking"}`
   | `browse.labels.${BrowseLabelKey}`
   | `browse.directories.${RouteSegment}.${"noun" | "intro" | "searchPlaceholder"}`
   | "browse.growthDays"
@@ -525,9 +526,22 @@ function recipeSet(recipe: Recipe, ctx: BrowseContext): string | null {
   return output?.kind === "furniture" ? output.setTheme.value : null;
 }
 
+function recipeType(recipe: Recipe): "cooking" | "crafting" {
+  return /^recipe\.20\d{5}$/.test(recipe.id) ? "cooking" : "crafting";
+}
+
 const recipes: DirectoryDef<Recipe> = {
   segment: "recipes",
   facets: [
+    {
+      key: "type",
+      label: "type",
+      options: (ctx) => [
+        { value: "crafting", label: ctx.t("recipeType.crafting") },
+        { value: "cooking", label: ctx.t("recipeType.cooking") },
+      ],
+      values: (recipe) => [recipeType(recipe)],
+    },
     {
       key: "material",
       label: "material",

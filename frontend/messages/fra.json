@@ -223,6 +223,10 @@
     "plants": "Plantes",
     "other": "Autres"
   },
+  "recipeType": {
+    "crafting": "Fabrication",
+    "cooking": "Cuisine"
+  },
   "clothingCategory": {
     "top": "Hauts",
     "bottom": "Bas",

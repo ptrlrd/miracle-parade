@@ -223,6 +223,10 @@
     "plants": "Plantas",
     "other": "Outros"
   },
+  "recipeType": {
+    "crafting": "Criação",
+    "cooking": "Culinária"
+  },
   "clothingCategory": {
     "top": "Partes de Cima",
     "bottom": "Partes de Baixo",

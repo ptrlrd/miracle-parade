@@ -223,6 +223,10 @@
     "plants": "Bitkiler",
     "other": "Diğer"
   },
+  "recipeType": {
+    "crafting": "Üretim",
+    "cooking": "Yemek pişirme"
+  },
   "clothingCategory": {
     "top": "Üst Giyim",
     "bottom": "Alt Giyim",

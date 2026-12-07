@@ -462,6 +462,10 @@
     "plants": "植物",
     "other": "その他"
   },
+  "recipeType": {
+    "crafting": "クラフト",
+    "cooking": "料理"
+  },
   "clothingCategory": {
     "top": "トップス",
     "bottom": "ボトムス",

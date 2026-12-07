@@ -223,6 +223,10 @@
     "plants": "식물",
     "other": "기타"
   },
+  "recipeType": {
+    "crafting": "제작",
+    "cooking": "요리"
+  },
   "clothingCategory": {
     "top": "상의",
     "bottom": "하의",

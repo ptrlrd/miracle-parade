@@ -223,6 +223,10 @@
     "plants": "Thực Vật",
     "other": "Khác"
   },
+  "recipeType": {
+    "crafting": "Chế tạo",
+    "cooking": "Nấu ăn"
+  },
   "clothingCategory": {
     "top": "Áo",
     "bottom": "Quần/Váy",

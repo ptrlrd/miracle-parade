@@ -223,6 +223,10 @@
     "plants": "Plantas",
     "other": "Otros"
   },
+  "recipeType": {
+    "crafting": "Fabricación",
+    "cooking": "Cocina"
+  },
   "clothingCategory": {
     "top": "Prendas superiores",
     "bottom": "Prendas inferiores",
