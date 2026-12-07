@@ -9,6 +9,7 @@ import { absoluteUrl, GAME_NAME, jsonLd, localePath } from "@/lib/seo";
 import { fullIcon } from "@/lib/site";
 import type { Entity } from "@/types/game-data";
 import { EntityView } from "./EntityView";
+import { entityDescription } from "./metadata";
 
 function Bar({ className }: { className: string }) {
   return <div className={cn("rounded-full bg-panel-edge", className)} />;
@@ -61,7 +62,7 @@ async function Breadcrumbs({ entity }: { entity: Entity }) {
   const url = absoluteUrl(localePath(entityHref(entity), locale));
   const image = fullIcon(entity.icon);
   const names = Object.values(entity.name).filter((other) => other && other !== name);
-  const description = localize(entity.description, locale);
+  const description = await entityDescription(entity, locale);
   const game = { "@type": "VideoGame", name: GAME_NAME, publisher: "HoYoverse" };
   const data = [
     {

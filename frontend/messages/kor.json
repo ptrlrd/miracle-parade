@@ -986,9 +986,6 @@
     "fanBody": "Miracle Parade는 팬 사이트이며 HoYoverse와 제휴 관계가 없습니다. 쁘띠플래닛과 그 명칭, 아트는 HoYoverse의 것입니다."
   },
   "seo": {
-    "entity": "{name}은(는) {game}의 {kind}입니다.",
-    "sells": "판매가는 {price}입니다.",
-    "more": "찾을 수 있는 곳, 가격, 모든 세부 정보를 커뮤니티 위키 Miracle Parade에서 확인하세요.",
     "home": "홈"
   },
   "guides": {

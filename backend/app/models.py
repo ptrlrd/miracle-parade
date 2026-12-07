@@ -193,3 +193,11 @@ class Dataset(Base):
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
     )
+
+
+class SearchSubmission(Base):
+    __tablename__ = "search_submissions"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    submitted_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    url_count: Mapped[int] = mapped_column(Integer)

@@ -4,11 +4,13 @@ import sys
 import time
 from pathlib import Path
 
+import httpx
+
 from app.config import get_settings
 from app.db import SessionLocal
 from app.security import sign_session
 from app.services import auth as auth_service
-from app.services import push
+from app.services import indexnow, push
 from app.services.editing import ALL_SCOPES
 from app.services.importer import ImportError_, import_data
 from app.services.news import NewsSyncError, sync_news
@@ -68,8 +70,15 @@ def main(argv: list[str] | None = None) -> int:
                     print(f"{label} sync failed, nothing written: {exc}", file=sys.stderr)
                 else:
                     session.commit()
+            try:
+                reports["search"] = indexnow.submit_changes(session)
+            except httpx.HTTPError as exc:
+                session.rollback()
+                print(f"Search engine ping failed: {exc}", file=sys.stderr)
+            else:
+                session.commit()
             print(json.dumps(reports))
-            if len(reports) < len(sources):
+            if len(reports) < len(sources) + 1:
                 return 1
         elif args.command == "create-bot":
             scopes = tuple(x.strip() for x in args.scopes.split(",") if x.strip())

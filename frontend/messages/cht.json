@@ -986,9 +986,6 @@
     "fanBody": "Miracle Parade 是粉絲網站，與 HoYoverse 沒有任何關聯。《星布谷地》及其名稱與美術皆屬於 HoYoverse。"
   },
   "seo": {
-    "entity": "{name}是《{game}》中的{kind}。",
-    "sells": "售價為 {price}。",
-    "more": "出沒地點、價格和所有細節，都在社群維基 Miracle Parade。",
     "home": "首頁"
   },
   "guides": {

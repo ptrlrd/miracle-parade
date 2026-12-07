@@ -986,9 +986,6 @@
     "fanBody": "Miracle Parade è un sito di fan e non è affiliato a HoYoverse. Petit Planet, i suoi nomi e le sue immagini appartengono a loro."
   },
   "seo": {
-    "entity": "{name}: {kind} di {game}.",
-    "sells": "Si vende a {price}.",
-    "more": "Dove trovarlo, prezzi e ogni dettaglio su Miracle Parade, la wiki della community.",
     "home": "Home"
   },
   "guides": {

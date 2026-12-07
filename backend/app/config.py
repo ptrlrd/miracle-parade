@@ -40,6 +40,8 @@ class Settings(BaseSettings):
     vapid_private_key: str = ""
     vapid_subject: str = "https://miracleparade.com"
     public_cache_seconds: int = 60
+    site_url: str = "https://miracleparade.com"
+    indexnow_key: str = "b3ee35e866f901de8f1f0507f24bf5be"
 
     @property
     def locale_list(self) -> list[str]:
