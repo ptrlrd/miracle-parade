@@ -6,6 +6,13 @@
       {
         "date": "2026-12-07",
         "title": {
+          "eng": "Lists load lighter: item pages are fetched when you open them, not ahead of time"
+        },
+        "href": "/gallery"
+      },
+      {
+        "date": "2026-12-07",
+        "title": {
           "eng": "API: add langs to any request to get only the languages you need"
         },
         "href": "/developers"
