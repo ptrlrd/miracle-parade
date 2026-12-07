@@ -4,7 +4,6 @@ import { Ban } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { IconTile } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
-import { Link } from "@/i18n/navigation";
 import type { CharacterPiece, CharacterSkin } from "@/lib/character";
 import { cn } from "@/lib/cn";
 import { localize } from "@/lib/localize";
@@ -28,8 +27,8 @@ export function pieceHref(piece: CharacterPiece, wardrobe: Wardrobe): string | n
 
 function tileButton(active: boolean): string {
   return cn(
-    "block w-full cursor-pointer rounded-ctl border-2 p-1 transition-colors duration-150",
-    active ? "border-action-press bg-action" : "border-transparent hover:border-line-strong",
+    "flex h-full w-full cursor-pointer flex-col items-stretch gap-1 rounded-ctl border-2 p-1 text-ink transition-colors duration-150",
+    active ? "border-action-press bg-action text-action-ink" : "border-transparent hover:border-line-strong",
   );
 }
 
@@ -49,7 +48,7 @@ export function PieceGrid({
   const t = useTranslations("studio");
   const locale = useLocale() as Locale;
   return (
-    <ul className="grid grid-cols-4 gap-x-1.5 gap-y-2.5 text-center text-micro leading-[1.15] font-bold sm:grid-cols-6 xl:grid-cols-8">
+    <ul className="grid grid-cols-4 gap-1 text-center text-micro leading-[1.15] font-bold sm:grid-cols-6 xl:grid-cols-8">
       {onClear && (
         <li className="min-w-0">
           <button
@@ -59,42 +58,26 @@ export function PieceGrid({
             className={tileButton(worn === undefined)}
           >
             <IconTile size="fill" className="block" />
-            <span className="sr-only">{t("none")}</span>
+            <span className="line-clamp-2 break-words">{t("none")}</span>
           </button>
-          <span aria-hidden className="mt-1 block text-muted">
-            {t("none")}
-          </span>
         </li>
       )}
-      {pieces.map((piece) => {
-        const name = pieceName(piece, wardrobe, locale);
-        const href = pieceHref(piece, wardrobe);
-        return (
-          <li key={piece.id} className="min-w-0">
-            <button
-              type="button"
-              aria-pressed={worn === piece.id}
-              aria-label={name}
-              onClick={() => onPick(piece.id)}
-              className={tileButton(worn === piece.id)}
-            >
-              <IconTile
-                entity={{ id: piece.ref, kind: "clothing", icon: wardrobe[piece.id]?.icon }}
-                size="fill"
-              />
-            </button>
-            <span className="mt-1 line-clamp-2 break-words">
-              {href ? (
-                <Link href={href} className="link">
-                  {name}
-                </Link>
-              ) : (
-                name
-              )}
-            </span>
-          </li>
-        );
-      })}
+      {pieces.map((piece) => (
+        <li key={piece.id} className="min-w-0">
+          <button
+            type="button"
+            aria-pressed={worn === piece.id}
+            onClick={() => onPick(piece.id)}
+            className={tileButton(worn === piece.id)}
+          >
+            <IconTile
+              entity={{ id: piece.ref, kind: "clothing", icon: wardrobe[piece.id]?.icon }}
+              size="fill"
+            />
+            <span className="line-clamp-2 break-words">{pieceName(piece, wardrobe, locale)}</span>
+          </button>
+        </li>
+      ))}
     </ul>
   );
 }
