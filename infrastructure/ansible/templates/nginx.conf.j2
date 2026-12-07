@@ -72,6 +72,12 @@ http {
         client_max_body_size 2m;
 
         if ($http_x_forwarded_proto = "http") {
+            rewrite ^ /mp-to-https last;
+        }
+
+        location = /mp-to-https {
+            internal;
+            add_header Cache-Control "no-store" always;
             return 301 https://$host$request_uri;
         }
 
@@ -144,6 +150,12 @@ http {
         server_name api.miracleparade.com;
 
         if ($http_x_forwarded_proto = "http") {
+            rewrite ^ /mp-to-https last;
+        }
+
+        location = /mp-to-https {
+            internal;
+            add_header Cache-Control "no-store" always;
             return 301 https://$host$request_uri;
         }
 
