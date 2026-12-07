@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import "@/app/globals.css";
+import "@/lib/page-locale";
 import AppShell from "@/app/components/shell/AppShell";
 import { HTML_LANG, isLocale, PRERENDERED_LOCALES } from "@/i18n/locales";
 import { messagesFor } from "@/i18n/messages";

@@ -20,7 +20,29 @@ async function request<T>(path: string, init?: RequestInit): Promise<T | null> {
   return (await response.json()) as T;
 }
 
+type LocaleSource = () => Promise<string | null>;
+
+let localeSource: LocaleSource | null = null;
+
+export function setPageLocaleSource(source: LocaleSource): void {
+  localeSource = source;
+}
+
+async function pageLocale(): Promise<string | null> {
+  return localeSource ? localeSource() : null;
+}
+
+function inLanguage(path: string, locale: string | null): string {
+  if (!locale || /[?&]langs=/.test(path)) return path;
+  return `${path}${path.includes("?") ? "&" : "?"}langs=${locale}`;
+}
+
 export async function backendGet<T>(path: string): Promise<T | null> {
+  if (BUILDING) await connection();
+  return cachedGet<T>(inLanguage(path, await pageLocale()));
+}
+
+export async function backendGetShared<T>(path: string): Promise<T | null> {
   if (BUILDING) await connection();
   return cachedGet<T>(path);
 }

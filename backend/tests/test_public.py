@@ -411,3 +411,18 @@ def test_names_are_found_in_any_locale_and_text_falls_back_to_english(anon, seed
     by_name = anon.get("/api/critter?sort=name&locale=fra").json()
     assert [e["slug"] for e in by_name] == ["starlit-koi", "ember-firefly"]
     assert anon.get("/v1/export").json()["critter"][0]["name"]["fra"] == "Carpe étoilée"
+
+
+def test_langs_keeps_only_the_asked_locales_and_english(anon, seeded):
+    full = anon.get("/api/critter").json()
+    named = next(row for row in full if len(row["name"]) > 1)
+    other = next(code for code in named["name"] if code != "eng")
+    lean = anon.get(f"/api/critter?langs={other}").json()
+    assert [row["id"] for row in lean] == [row["id"] for row in full]
+    for row in lean:
+        assert set(row["name"]) <= {"eng", other}
+    kept = next(row for row in lean if row["id"] == named["id"])
+    assert kept["name"][other] == named["name"][other]
+    english = anon.get("/api/critter?langs=eng").json()
+    assert all(set(row["name"]) <= {"eng"} or len(row["name"]) == 1 for row in english)
+    assert anon.get("/api/critter?langs=nope").json() == english

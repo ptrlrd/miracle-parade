@@ -2,6 +2,7 @@ import { ALL_ENTITIES, FIXTURES, updates as UPDATE_FIXTURES } from "@/fixtures";
 import { DEFAULT_LOCALE, type Locale } from "@/i18n/locales";
 import {
   backendGet,
+  backendGetShared,
   backendGetFresh,
   backendUrl,
   getSlugIndex,
@@ -197,7 +198,7 @@ export type SectionCounts = Partial<Record<RouteSegment, number>>;
 
 export async function sectionCounts(): Promise<SectionCounts> {
   if (remote()) {
-    const index = await backendGet<SlugIndex>("/api/slugs");
+    const index = await backendGetShared<SlugIndex>("/api/slugs");
     return Object.fromEntries(
       ROUTE_SEGMENTS.flatMap((segment) => {
         const slugs = index?.slugs?.[segment];

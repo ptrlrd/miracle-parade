@@ -1,5 +1,5 @@
 import { LOCALES, isLocale, type Locale } from "@/i18n/locales";
-import { backendGet, backendUrl, type SlugIndex } from "@/lib/backend";
+import { backendGetShared, backendUrl, type SlugIndex } from "@/lib/backend";
 import { localePath } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 
@@ -33,11 +33,11 @@ export const STATIC_PATHS = [
 export async function sitemapPaths(): Promise<string[]> {
   const paths = [...STATIC_PATHS];
   if (!backendUrl()) return paths;
-  const index = await backendGet<SlugIndex>("/api/slugs");
+  const index = await backendGetShared<SlugIndex>("/api/slugs");
   for (const [segment, slugs] of Object.entries(index?.slugs ?? {})) {
     for (const slug of slugs) paths.push(`/${segment}/${encodeURIComponent(slug)}`);
   }
-  const tables = await backendGet<{ key: string }[]>("/api/datasets");
+  const tables = await backendGetShared<{ key: string }[]>("/api/datasets");
   for (const table of tables ?? []) paths.push(`/data/${table.key}`);
   return paths;
 }

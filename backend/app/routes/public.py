@@ -10,6 +10,7 @@ from app.config import get_settings
 from app.db import get_session
 from app.kinds import ENTITY_KINDS
 from app.models import Dataset
+from app.serialize import only_locales
 from app.services import datatables, public
 from app.services import news as news_service
 from app.services import social as social_service
@@ -19,6 +20,24 @@ router = APIRouter(tags=["public"])
 
 def _locale(value: str | None) -> str:
     return value if value in get_settings().locale_list else public.DEFAULT_LOCALE
+
+
+LANGS = Query(
+    None,
+    max_length=80,
+    description="Locale codes, comma separated. Text fields then carry only these locales "
+    "and `eng`, which makes responses much smaller.",
+)
+
+
+def _only(value: Any, langs: str | None) -> Any:
+    if not langs:
+        return value
+    known = get_settings().locale_list
+    wanted = [code for code in dict.fromkeys(langs.split(",")) if code in known]
+    if public.DEFAULT_LOCALE not in wanted:
+        wanted.append(public.DEFAULT_LOCALE)
+    return only_locales(value, tuple(wanted), frozenset(known))
 
 
 def _kind(kind: str) -> str:
@@ -99,10 +118,12 @@ def slugs(db: Session = Depends(get_session)) -> dict[str, Any]:
 
 @router.get("/entities")
 def entities(
-    ids: str = Query("", max_length=8000), db: Session = Depends(get_session)
+    ids: str = Query("", max_length=8000),
+    langs: str | None = LANGS,
+    db: Session = Depends(get_session),
 ) -> list[dict[str, Any]]:
     keys = [x for x in ids.split(",") if x][:200]
-    return public.entities_by_keys(db, keys)
+    return _only(public.entities_by_keys(db, keys), langs)
 
 
 @router.get("/search")
@@ -110,6 +131,7 @@ def search(
     q: str = Query("", max_length=80),
     lang: str | None = None,
     limit: int = Query(5, ge=1, le=20),
+    langs: str | None = LANGS,
     db: Session = Depends(get_session),
 ) -> dict[str, Any]:
     locale = _locale(lang)
@@ -119,14 +141,16 @@ def search(
     if q.strip():
         outcome = "hit" if found["total"] else "empty"
         metrics.search_queries.labels(lang=locale, outcome=outcome).inc()
-    return found
+    return _only(found, langs)
 
 
 @router.get("/updates")
 def updates(
-    limit: int | None = Query(None, ge=1, le=500), db: Session = Depends(get_session)
+    limit: int | None = Query(None, ge=1, le=500),
+    langs: str | None = LANGS,
+    db: Session = Depends(get_session),
 ) -> list[dict[str, Any]]:
-    return public.list_updates(db, limit)
+    return _only(public.list_updates(db, limit), langs)
 
 
 @router.get(
@@ -147,9 +171,10 @@ def export(db: Session = Depends(get_session)) -> dict[str, Any]:
 def news(
     limit: int | None = Query(None, ge=1, le=200),
     since: str | None = Query(None, max_length=40),
+    langs: str | None = LANGS,
     db: Session = Depends(get_session),
 ) -> list[dict[str, Any]]:
-    return news_service.list_news(db, limit, since)
+    return _only(news_service.list_news(db, limit, since), langs)
 
 
 @router.get(
@@ -171,9 +196,9 @@ def _is_table(data: Any) -> bool:
     "/datasets",
     description="Every data table: its key, title and row count. Fetch one at `/datasets/{key}`.",
 )
-def datasets(db: Session = Depends(get_session)) -> list[dict[str, Any]]:
+def datasets(langs: str | None = LANGS, db: Session = Depends(get_session)) -> list[dict[str, Any]]:
     rows = db.scalars(select(Dataset).order_by(Dataset.key)).all()
-    return [
+    summaries = [
         {
             "key": row.key,
             "title": row.data.get("title", {}),
@@ -184,14 +209,17 @@ def datasets(db: Session = Depends(get_session)) -> list[dict[str, Any]]:
         for row in rows
         if _is_table(row.data)
     ]
+    return _only(summaries, langs)
 
 
 @router.get(
     "/datasets/mentions/{entity_id}",
     description="The data table rows that name one entry, grouped by table and section.",
 )
-def dataset_mentions(entity_id: str, db: Session = Depends(get_session)) -> list[dict[str, Any]]:
-    return datatables.mentions(db, entity_id)
+def dataset_mentions(
+    entity_id: str, langs: str | None = LANGS, db: Session = Depends(get_session)
+) -> list[dict[str, Any]]:
+    return _only(datatables.mentions(db, entity_id), langs)
 
 
 @router.get(
@@ -199,11 +227,11 @@ def dataset_mentions(entity_id: str, db: Session = Depends(get_session)) -> list
     response_model=None,
     description="A named set of game data that is not an entry list, such as `calendar`.",
 )
-def dataset(key: str, db: Session = Depends(get_session)) -> Any:
+def dataset(key: str, langs: str | None = LANGS, db: Session = Depends(get_session)) -> Any:
     row = db.get(Dataset, key)
     if row is None:
         raise HTTPException(404, "Not found.")
-    return row.data
+    return _only(row.data, langs)
 
 
 @router.get("/{kind}")
@@ -216,12 +244,13 @@ def list_entities(
     sort: Literal["default", "name"] = "default",
     limit: int | None = Query(None, ge=1, le=1000),
     offset: int = Query(0, ge=0),
+    langs: str | None = LANGS,
     db: Session = Depends(get_session),
 ) -> list[dict[str, Any]]:
     metrics.list_views.labels(
         kind=metrics.kind_label(kind), surface=metrics.surface(request.url.path)
     ).inc()
-    return public.list_entities(
+    found = public.list_entities(
         db,
         _kind(kind),
         q=q,
@@ -231,10 +260,17 @@ def list_entities(
         limit=limit,
         offset=offset,
     )
+    return _only(found, langs)
 
 
 @router.get("/{kind}/{slug}", response_model=None)
-def get_entity(kind: str, slug: str, request: Request, db: Session = Depends(get_session)):
+def get_entity(
+    kind: str,
+    slug: str,
+    request: Request,
+    langs: str | None = LANGS,
+    db: Session = Depends(get_session),
+):
     entity = public.get_entity(db, _kind(kind), slug)
     if entity is not None:
         metrics.entity_views.labels(kind=kind, surface=metrics.surface(request.url.path)).inc()
@@ -242,13 +278,14 @@ def get_entity(kind: str, slug: str, request: Request, db: Session = Depends(get
         moved = public.moved_slug(db, kind, slug)
         if moved:
             base = request.url.path.rsplit("/", 1)[0]
-            return RedirectResponse(f"{base}/{moved}", status_code=301)
+            query = f"?{request.url.query}" if request.url.query else ""
+            return RedirectResponse(f"{base}/{moved}{query}", status_code=301)
         raise HTTPException(404, "Not found.")
-    return entity
+    return _only(entity, langs)
 
 
 @router.get("/{kind}/{entity_id}/backlinks")
 def backlinks(
-    kind: str, entity_id: str, db: Session = Depends(get_session)
+    kind: str, entity_id: str, langs: str | None = LANGS, db: Session = Depends(get_session)
 ) -> list[dict[str, Any]]:
-    return public.backlinks(db, _kind(kind), entity_id)
+    return _only(public.backlinks(db, _kind(kind), entity_id), langs)
