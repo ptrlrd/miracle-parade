@@ -211,7 +211,7 @@ def test_a_guide_imports_with_a_long_body(db, anon):
     import_data(db, {"format": 1, "entities": [row]})
     db.commit()
     assert len(anon.get("/api/guide/long-guide").json()["notes"]["eng"]) > 4000
-    too_long = {**row, "key": "guide.huge", "notes": {"eng": "x" * 60_001}}
+    too_long = {**row, "key": "guide.huge", "notes": {"eng": "x" * 100_001}}
     with pytest.raises(ImportError_):
         import_data(db, {"format": 1, "entities": [too_long]})
 
@@ -289,3 +289,28 @@ def test_import_takes_every_game_locale_and_machine_translation_markers(db, anon
     assert anon.get("/api/datasets/moths").json()["machine"] == ["ita"]
     with pytest.raises(ImportError_):
         import_data(db, {"format": 1, "entities": [{**row, "name": {"eng": "x", "xyz": "y"}}]})
+
+
+def test_reimport_adds_languages_an_entry_lacks_and_replaces_nothing(db, seeded, login, anon):
+    login("editor").post(
+        "/api/editor/entities/critter.starlit-koi/edits",
+        json={"name": {"jpn": "ほしぞらゴイ"}},
+    )
+    data = sample()
+    koi = next(e for e in data["entities"] if e.get("key") == "critter.starlit-koi")
+    koi["name"] = {"eng": "Renamed", "jpn": "べつのなまえ", "fra": "Koï étoilé"}
+    koi["notes"] = {"fra": "Une note."}
+    unnamed = next(e for e in data["entities"] if e.get("gameId") == UNNAMED_KEY)
+    unnamed["name"] = {"fra": "Sans nom"}
+    import_data(db, data)
+    db.commit()
+
+    name = anon.get("/api/critter/starlit-koi").json()["name"]
+    assert (name["eng"], name["jpn"], name["fra"]) == ("Starlit Koi", "ほしぞらゴイ", "Koï étoilé")
+    assert anon.get("/api/critter/starlit-koi").json()["notes"]["fra"] == "Une note."
+    hidden = db.scalars(select(Entity).where(Entity.game_id == UNNAMED_KEY)).one()
+    assert hidden.name == {}
+
+    again = import_data(db, data)
+    db.commit()
+    assert again.updated == 0

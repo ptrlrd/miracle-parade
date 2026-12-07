@@ -75,7 +75,7 @@ def test_guide_rules(login, seeded):
     assert editor.post("/api/editor/guides", json=untitled).status_code == 422
     bad = {**GUIDE, "override": {"category": "cheats"}}
     assert editor.post("/api/editor/guides", json=bad).status_code == 422
-    huge = {**GUIDE, "notes": {"eng": "x" * 60_001}}
+    huge = {**GUIDE, "notes": {"eng": "x" * 100_001}}
     assert editor.post("/api/editor/guides", json=huge).status_code == 422
     senior = login("editor")
     assert senior.post("/api/editor/guides", json=GUIDE).status_code == 201

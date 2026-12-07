@@ -53,7 +53,7 @@ const GUIDE_CATEGORIES = [
   "other",
 ] as const;
 
-const MAX_BODY = 60_000;
+const MAX_BODY = 100_000;
 
 function isGuide(entry: { kind: string }): boolean {
   return entry.kind === "guide";
