@@ -36,11 +36,15 @@ import {
   type LookColor,
   type LookColors,
 } from "@/lib/character";
+import { chipClasses } from "@/app/components/ui";
 import { cn } from "@/lib/cn";
 import { localize } from "@/lib/localize";
 
 const WEAR_EVENT = "mp-wear-change";
-const SETS_SHOWN = 10;
+const SETS_TAB = "sets";
+const LOOK_TAB = "look";
+const STAGE_BUTTON =
+  "pointer-events-auto inline-flex size-10 cursor-pointer items-center justify-center rounded-full border-2 border-line bg-chip text-ink transition-colors duration-150 hover:border-line-strong disabled:cursor-not-allowed disabled:opacity-55";
 
 function subscribeWear(onChange: () => void): () => void {
   window.addEventListener("popstate", onChange);
@@ -62,15 +66,6 @@ function writeLook(ids: number[], colors: LookColors): void {
   window.dispatchEvent(new Event(WEAR_EVENT));
 }
 
-function chip(active: boolean): string {
-  return cn(
-    "inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border-2 px-3 text-fine font-extrabold transition-colors duration-150",
-    active
-      ? "border-ink bg-ink text-paper"
-      : "border-line bg-chip text-ink hover:border-line-strong",
-  );
-}
-
 export function OutfitStudio({ wardrobe }: { wardrobe: Wardrobe }) {
   const t = useTranslations("studio");
   const locale = useLocale() as Locale;
@@ -79,8 +74,7 @@ export function OutfitStudio({ wardrobe }: { wardrobe: Wardrobe }) {
   const saved = useCharacter();
   const search = useSyncExternalStore(subscribeWear, readSearch, () => "");
   const [mine, setMine] = useState(true);
-  const [slotId, setSlotId] = useState<string | null>(null);
-  const [allSets, setAllSets] = useState(false);
+  const [tabId, setTabId] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
   const picks = useMemo(
@@ -111,15 +105,31 @@ export function OutfitStudio({ wardrobe }: { wardrobe: Wardrobe }) {
     <CharacterStage
       look={look}
       label={t("stageLabel")}
-      className="infobox-pic h-[36svh] min-h-56 lg:h-[32rem]"
+      className="infobox-pic h-(--stage-h) lg:h-[32rem]"
     />
   );
   if (!manifest) {
-    return <div className="section-clothing mx-auto w-full max-w-md">{stage}</div>;
+    return (
+      <div className="section-clothing mx-auto w-full max-w-md [--stage-h:max(34svh,14rem)]">
+        {stage}
+      </div>
+    );
   }
 
   const slots = manifest.slots.filter((slot) => (bySlot.get(slot.id)?.length ?? 0) > 0);
-  const slot = slots.find((entry) => entry.id === slotId) ?? slots[0];
+  const tabs = [
+    ...(manifest.sets.length > 0
+      ? [{ id: SETS_TAB, label: t("sets"), count: manifest.sets.length }]
+      : []),
+    { id: LOOK_TAB, label: t("look"), count: undefined },
+    ...slots.map((slot) => ({
+      id: `slot:${slot.id}`,
+      label: localize(slot.label, locale),
+      count: bySlot.get(slot.id)?.length,
+    })),
+  ];
+  const tab = tabs.find((entry) => entry.id === tabId) ?? tabs[0];
+  const slot = slots.find((entry) => `slot:${entry.id}` === tab.id);
   const setPicks = (next: Record<string, number>) =>
     writeLook(idsFromPicks(manifest, next), colors);
   const base = colorsOf(mine ? saved : null);
@@ -131,9 +141,6 @@ export function OutfitStudio({ wardrobe }: { wardrobe: Wardrobe }) {
     writeLook(idsFromPicks(manifest, picks), next);
   };
   const changed = Object.keys(picks).length > 0 || Object.keys(colors).length > 0;
-  const sets = allSets
-    ? manifest.sets
-    : manifest.sets.filter((set, at) => at < SETS_SHOWN || wearsSet(picks, set));
   const share = () => {
     void navigator.clipboard
       ?.writeText(
@@ -150,132 +157,149 @@ export function OutfitStudio({ wardrobe }: { wardrobe: Wardrobe }) {
   };
 
   return (
-    <div className="section-clothing flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] lg:items-start lg:gap-7">
-      <div className="max-lg:contents lg:sticky lg:top-[calc(var(--spacing-header)+1rem)]">
-        <div className="z-10 -mx-3.5 bg-sheet px-3.5 max-lg:sticky max-lg:top-(--spacing-header) sm:-mx-[1.625rem] sm:px-[1.625rem] lg:mx-0 lg:bg-transparent lg:px-0">
+    <div className="section-clothing flex flex-col [--stage-h:max(34svh,14rem)] lg:grid lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] lg:items-start lg:gap-7">
+      <div className="z-10 -mx-3.5 bg-sheet px-3.5 max-lg:sticky max-lg:top-(--spacing-header) sm:-mx-[1.625rem] sm:px-[1.625rem] lg:sticky lg:top-[calc(var(--spacing-header)+1rem)] lg:mx-0 lg:bg-transparent lg:px-0">
+        <div className="relative">
           {stage}
-        </div>
-        <div className="flex flex-wrap items-center gap-1.5 lg:mt-2">
-          {saved ? (
+          <div className="pointer-events-none absolute top-2 right-2 flex flex-col gap-1.5">
+            {saved ? (
+              <button
+                type="button"
+                aria-pressed={mine}
+                aria-label={t("useMine")}
+                title={t("useMine")}
+                onClick={() => setMine(!mine)}
+                className={cn(STAGE_BUTTON, mine && "border-action-press bg-action text-action-ink")}
+              >
+                <UserRound aria-hidden className="size-[1.125rem]" />
+              </button>
+            ) : (
+              <Link
+                href="/account#character"
+                aria-label={t("makeMine")}
+                title={t("makeMine")}
+                className={STAGE_BUTTON}
+              >
+                <UserRound aria-hidden className="size-[1.125rem]" />
+              </Link>
+            )}
             <button
               type="button"
-              aria-pressed={mine}
-              onClick={() => setMine(!mine)}
-              className={chip(mine)}
+              disabled={!changed}
+              aria-label={t("reset")}
+              title={t("reset")}
+              onClick={() => writeLook([], {})}
+              className={STAGE_BUTTON}
             >
-              <UserRound aria-hidden className="size-4" />
-              {t("useMine")}
+              <RotateCcw aria-hidden className="size-[1.125rem]" />
             </button>
-          ) : (
-            <Link href="/account#character" className={chip(false)}>
-              <UserRound aria-hidden className="size-4" />
-              {t("makeMine")}
-            </Link>
-          )}
-          <button
-            type="button"
-            disabled={!changed}
-            onClick={() => writeLook([], {})}
-            className={cn(chip(false), "disabled:cursor-not-allowed disabled:opacity-55")}
-          >
-            <RotateCcw aria-hidden className="size-4" />
-            {t("reset")}
-          </button>
-          <button type="button" onClick={share} className={chip(false)}>
-            {copied ? (
-              <Check aria-hidden className="size-4" />
-            ) : (
-              <Link2 aria-hidden className="size-4" />
+            <button
+              type="button"
+              aria-label={t("copyLink")}
+              title={t("copyLink")}
+              onClick={share}
+              className={STAGE_BUTTON}
+            >
+              {copied ? (
+                <Check aria-hidden className="size-[1.125rem]" />
+              ) : (
+                <Link2 aria-hidden className="size-[1.125rem]" />
+              )}
+            </button>
+          </div>
+          <p
+            role="status"
+            className={cn(
+              "pointer-events-none absolute top-2 right-14 rounded-full bg-ink px-3 py-1 text-fine font-extrabold text-paper transition-opacity duration-150",
+              copied ? "opacity-100" : "opacity-0",
             )}
-            <span role="status">{copied ? t("copied") : t("copyLink")}</span>
-          </button>
+          >
+            {copied ? t("copied") : ""}
+          </p>
         </div>
       </div>
 
-      <div className="flex min-w-0 flex-col gap-5">
-        <section aria-labelledby="studio-look">
-          <h2 id="studio-look" className="mb-2 text-subhead">
-            {t("look")}
-          </h2>
-          <LookPicker manifest={manifest} look={look} onPick={paint} compact />
-        </section>
-        {manifest.sets.length > 0 && (
-          <section aria-labelledby="studio-sets">
-            <h2 id="studio-sets" className="text-subhead">
-              {t("sets")}
-            </h2>
-            <p className="mt-0.5 text-fine text-muted">{t("setsHint")}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              {sets.map((set) => {
-                const active = wearsSet(picks, set);
-                return (
-                  <button
-                    key={set.slug}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => setPicks(wearSet(manifest, picks, set))}
-                    className={chip(active)}
-                  >
-                    {localize(set.name, locale)}
-                  </button>
-                );
-              })}
-              {manifest.sets.length > SETS_SHOWN && (
-                <button
-                  type="button"
-                  aria-expanded={allSets}
-                  onClick={() => setAllSets(!allSets)}
-                  className="link min-h-9 cursor-pointer px-1.5 text-fine"
-                >
-                  {allSets
-                    ? t("fewerSets")
-                    : t("moreSets", { count: manifest.sets.length - sets.length })}
-                </button>
+      <div className="flex min-w-0 flex-col">
+        <div
+          role="tablist"
+          aria-label={t("title")}
+          className="z-10 -mx-3.5 flex gap-1.5 overflow-x-auto bg-sheet px-3.5 py-2.5 [scrollbar-width:none] max-lg:sticky max-lg:top-[calc(var(--spacing-header)+var(--stage-h))] sm:-mx-[1.625rem] sm:px-[1.625rem] lg:mx-0 lg:flex-wrap lg:overflow-visible lg:bg-transparent lg:p-0"
+        >
+          {tabs.map((entry) => (
+            <button
+              key={entry.id}
+              type="button"
+              role="tab"
+              id={`studio-tab-${entry.id}`}
+              aria-selected={entry.id === tab.id}
+              aria-controls="studio-panel"
+              onClick={(event) => {
+                const strip = event.currentTarget.parentElement;
+                setTabId(entry.id);
+                event.currentTarget.scrollIntoView({ inline: "center", block: "nearest" });
+                requestAnimationFrame(() => {
+                  const panel = document.getElementById("studio-panel");
+                  if (!panel || !strip) return;
+                  if (panel.getBoundingClientRect().top < strip.getBoundingClientRect().bottom) {
+                    panel.scrollIntoView({ block: "start" });
+                  }
+                });
+              }}
+              className={cn(chipClasses({ pressed: entry.id === tab.id, roomy: true }), "flex-none")}
+            >
+              {entry.label}
+              {entry.count !== undefined && (
+                <span className="tabular-nums opacity-75">{entry.count}</span>
               )}
-            </div>
-          </section>
-        )}
+            </button>
+          ))}
+        </div>
 
-        {slot && (
-          <section aria-labelledby="studio-pieces">
-            <h2 id="studio-pieces" className="text-subhead">
-              {t("pieces")}
-            </h2>
-            <div role="tablist" aria-label={t("pieces")} className="mt-2 flex flex-wrap gap-1.5">
-              {slots.map((entry) => (
-                <button
-                  key={entry.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={entry.id === slot.id}
-                  onClick={() => setSlotId(entry.id)}
-                  className={chip(entry.id === slot.id)}
-                >
-                  {localize(entry.label, locale)}
-                  <span className="tabular-nums opacity-75">{bySlot.get(entry.id)?.length}</span>
-                </button>
-              ))}
-            </div>
-            <div className="mt-3">
-              <PieceGrid
-                pieces={bySlot.get(slot.id) ?? []}
-                worn={worn.find((piece) => piece.slot === slot.id)?.id}
-                wardrobe={wardrobe}
-                onPick={(id) => setPicks(wear(manifest, picks, id))}
-                onClear={
-                  isOptional(manifest, slot.id)
-                    ? () => setPicks(takeOff(picks, slot.id))
-                    : undefined
-                }
-              />
-            </div>
-          </section>
-        )}
+        <div
+          role="tabpanel"
+          id="studio-panel"
+          aria-labelledby={`studio-tab-${tab.id}`}
+          className="mt-2 min-h-56 scroll-mt-[calc(var(--spacing-header)+var(--stage-h)+4rem)] lg:mt-4 lg:scroll-mt-[calc(var(--spacing-header)+1rem)]"
+        >
+          {tab.id === SETS_TAB && (
+            <>
+              <p className="text-fine text-muted">{t("setsHint")}</p>
+              <div className="mt-2.5 flex flex-wrap gap-1.5">
+                {manifest.sets.map((set) => {
+                  const active = wearsSet(picks, set);
+                  return (
+                    <button
+                      key={set.slug}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setPicks(wearSet(manifest, picks, set))}
+                      className={chipClasses({ pressed: active, roomy: true })}
+                    >
+                      {localize(set.name, locale)}
+                    </button>
+                  );
+                })}
+              </div>
+            </>
+          )}
+          {tab.id === LOOK_TAB && <LookPicker manifest={manifest} look={look} onPick={paint} />}
+          {slot && (
+            <PieceGrid
+              pieces={bySlot.get(slot.id) ?? []}
+              worn={worn.find((piece) => piece.slot === slot.id)?.id}
+              wardrobe={wardrobe}
+              onPick={(id) => setPicks(wear(manifest, picks, id))}
+              onClear={
+                isOptional(manifest, slot.id) ? () => setPicks(takeOff(picks, slot.id)) : undefined
+              }
+            />
+          )}
+        </div>
 
         {worn.length > 0 && (
           <section
             aria-labelledby="studio-wearing"
-            className="border-t-[3px] border-dotted border-line pt-4"
+            className="mt-5 border-t-[3px] border-dotted border-line pt-4"
           >
             <h2 id="studio-wearing" className="text-subhead">
               {t("wearing")}
