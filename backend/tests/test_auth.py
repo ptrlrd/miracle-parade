@@ -382,3 +382,18 @@ def test_next_reset_picks_the_nearest_server():
     assert push.next_reset(datetime(2026, 12, 6, 10, 59, 0, tzinfo=UTC)) == (60, 11)
     assert push.next_reset(datetime(2026, 12, 6, 11, 0, 0, tzinfo=UTC)) == (11 * 3600, 22)
     assert push.next_reset(datetime(2026, 12, 6, 23, 0, 0, tzinfo=UTC)) == (6 * 3600, 5)
+
+
+def test_site_stats_are_for_admins_only(anon, login, seeded):
+    assert anon.get("/api/editor/site-stats").status_code == 401
+    assert login("member").get("/api/editor/site-stats").status_code == 403
+    assert login("editor").get("/api/editor/site-stats").status_code == 403
+    stats = login("admin").get("/api/editor/site-stats")
+    assert stats.status_code == 200, stats.text
+    body = stats.json()
+    assert body["accounts"]["total"] == 3
+    assert body["accounts"]["newToday"] == 3 and body["accounts"]["newThisWeek"] == 3
+    assert body["accounts"]["byRole"] == {"member": 1, "editor": 1, "admin": 1}
+    assert body["accounts"]["withPlanet"] == 0
+    assert body["sessions"] == 3 and body["edits"] == {"pending": 0, "byPeople": 0}
+    assert [day["count"] for day in body["signups"]] == [3]

@@ -149,7 +149,23 @@ function query(params: Record<string, string | number | undefined>): string {
   return text ? `?${text}` : "";
 }
 
+export interface SiteStats {
+  accounts: {
+    total: number;
+    newToday: number;
+    newThisWeek: number;
+    activeThisWeek: number;
+    withPlanet: number;
+    byRole: Partial<Record<Role, number>>;
+  };
+  sessions: number;
+  pushSubscriptions: number;
+  edits: { pending: number; byPeople: number };
+  signups: { date: string; count: number }[];
+}
+
 export const editorApi = {
+  siteStats: () => call<SiteStats>("GET", "/api/editor/site-stats"),
   me: () => call<Me>("GET", "/api/me"),
   signOut: () => call<void>("POST", "/api/auth/logout"),
   planet: () => call<PlanetProfile>("GET", "/api/auth/planet"),
