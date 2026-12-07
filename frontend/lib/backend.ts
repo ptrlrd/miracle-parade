@@ -37,13 +37,25 @@ function inLanguage(path: string, locale: string | null): string {
   return `${path}${path.includes("?") ? "&" : "?"}langs=${locale}`;
 }
 
+async function refreshSoon(): Promise<null> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag(BACKEND_TAG);
+  return null;
+}
+
+async function leaveForTheServer(): Promise<void> {
+  await refreshSoon();
+  await connection();
+}
+
 export async function backendGet<T>(path: string): Promise<T | null> {
-  if (BUILDING) await connection();
+  if (BUILDING) await leaveForTheServer();
   return cachedGet<T>(inLanguage(path, await pageLocale()));
 }
 
 export async function backendGetShared<T>(path: string): Promise<T | null> {
-  if (BUILDING) await connection();
+  if (BUILDING) await leaveForTheServer();
   return cachedGet<T>(path);
 }
 
