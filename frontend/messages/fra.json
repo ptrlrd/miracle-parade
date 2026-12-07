@@ -986,9 +986,6 @@
     "fanBody": "Miracle Parade est un site de fans, sans affiliation avec HoYoverse. P'tite Planète, ses noms et ses illustrations leur appartiennent."
   },
   "seo": {
-    "entity": "{name} : {kind} dans {game}.",
-    "sells": "Se vend {price}.",
-    "more": "Où en trouver, les prix et tous les détails sur Miracle Parade, le wiki communautaire.",
     "home": "Accueil"
   },
   "guides": {

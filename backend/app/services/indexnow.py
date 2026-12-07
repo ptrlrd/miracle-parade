@@ -1,0 +1,72 @@
+import logging
+from collections.abc import Callable
+from datetime import datetime
+from typing import Any
+from urllib.parse import quote, urlsplit
+
+import httpx
+from sqlalchemy import func, select
+from sqlalchemy.orm import Session
+
+from app.config import get_settings
+from app.models import Entity, SearchSubmission
+from app.serialize import public_condition
+
+logger = logging.getLogger("miracleparade.indexnow")
+
+ENDPOINT = "https://api.indexnow.org/indexnow"
+DEFAULT_LOCALE = "eng"
+URLS_PER_REQUEST = 10_000
+
+Sender = Callable[[dict[str, Any]], int]
+
+
+def page_urls(site_url: str, locales: list[str], paths: list[str]) -> list[str]:
+    base = site_url.rstrip("/")
+    return [
+        f"{base}{path}" if locale == DEFAULT_LOCALE else f"{base}/{locale}{path}"
+        for path in paths
+        for locale in locales
+    ]
+
+
+def changed_paths(session: Session, since: datetime | None, until: datetime) -> list[str]:
+    query = select(Entity.section, Entity.slug).where(
+        public_condition(), Entity.updated_at <= until
+    )
+    if since is not None:
+        query = query.where(Entity.updated_at > since)
+    return [
+        f"/{section}/{quote(slug, safe='')}"
+        for section, slug in session.execute(query.order_by(Entity.section, Entity.catalog_no))
+    ]
+
+
+def _send(body: dict[str, Any]) -> int:
+    return httpx.post(ENDPOINT, json=body, timeout=30).status_code
+
+
+def submit_changes(session: Session, send: Sender = _send) -> dict[str, Any]:
+    settings = get_settings()
+    if settings.environment != "production" or not settings.indexnow_key:
+        return {"submitted": 0, "skipped": "off"}
+    until = session.scalar(select(func.now()))
+    since = session.scalar(select(func.max(SearchSubmission.submitted_at)))
+    urls = page_urls(settings.site_url, settings.locale_list, changed_paths(session, since, until))
+    if not urls:
+        return {"submitted": 0}
+    host = urlsplit(settings.site_url).netloc
+    for start in range(0, len(urls), URLS_PER_REQUEST):
+        status = send(
+            {
+                "host": host,
+                "key": settings.indexnow_key,
+                "keyLocation": f"{settings.site_url.rstrip('/')}/{settings.indexnow_key}.txt",
+                "urlList": urls[start : start + URLS_PER_REQUEST],
+            }
+        )
+        if status not in (200, 202):
+            logger.warning("IndexNow answered %s, will retry on the next run", status)
+            return {"submitted": 0, "status": status}
+    session.add(SearchSubmission(submitted_at=until, url_count=len(urls)))
+    return {"submitted": len(urls)}

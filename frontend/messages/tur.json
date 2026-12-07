@@ -986,9 +986,6 @@
     "fanBody": "Miracle Parade bir hayran sitesidir ve HoYoverse ile bağlantılı değildir. Petit Planet, adları ve görselleri onlara aittir."
   },
   "seo": {
-    "entity": "{name}: {game} oyununda {kind}.",
-    "sells": "Satış fiyatı: {price}.",
-    "more": "Nerede bulunur, fiyatlar ve tüm ayrıntılar topluluk vikisi Miracle Parade'de.",
     "home": "Ana sayfa"
   },
   "guides": {

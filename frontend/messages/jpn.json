@@ -972,9 +972,6 @@
     "fanBody": "Miracle Parade はファンサイトであり、HoYoverse とは関係がありません。Petit Planet とその名称、アートは HoYoverse のものです。"
   },
   "seo": {
-    "entity": "{name}は『{game}』の{kind}です。",
-    "sells": "売値は{price}。",
-    "more": "入手場所や値段などの詳細は、コミュニティWiki「Miracle Parade」で。",
     "home": "ホーム"
   },
   "guides": {

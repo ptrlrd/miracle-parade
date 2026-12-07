@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { getLocale, getTranslations } from "next-intl/server";
-import type { Locale } from "@/i18n/locales";
+import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { HTML_LANG, type Locale } from "@/i18n/locales";
+import { resolveRef } from "@/lib/api";
 import { entityHref } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
 import {
@@ -8,38 +9,140 @@ import {
   clip,
   entityShare,
   fitTitle,
-  GAME_NAME,
   shareMeta,
 } from "@/lib/seo";
 import type { Entity } from "@/types/game-data";
 
+const SOURCE_LABELS = new Set(["How to get", "Obtained from"]);
+const IDEOGRAPHIC_STOP: ReadonlySet<Locale> = new Set(["chs", "cht", "jpn"]);
+const ENDS_SENTENCE = /[.!?。！？…]$/;
+const plain = { b: (chunks: string) => chunks, i: (chunks: string) => chunks };
+
+function sentence(text: string, stop: string): string {
+  const flat = text.replace(/\s+/g, " ").trim();
+  return !flat || ENDS_SENTENCE.test(flat) ? flat : `${flat}${stop}`;
+}
+
+async function leadSentences(entity: Entity, name: string, locale: Locale): Promise<string[]> {
+  const [t, format] = await Promise.all([getTranslations(), getFormatter()]);
+  const sells = (price: number | null) =>
+    price === null ? "" : t("detail.lead.sells", { price: format.number(price) });
+  switch (entity.kind) {
+    case "neighbor": {
+      const birthday = entity.birthday.value;
+      return [
+        t.markup("detail.lead.neighborPlain", { ...plain, name }),
+        birthday
+          ? t("detail.lead.birthday", {
+              date: format.dateTime(new Date(Date.UTC(2024, birthday.month - 1, birthday.day)), {
+                month: "long",
+                day: "numeric",
+                timeZone: "UTC",
+              }),
+            })
+          : "",
+      ];
+    }
+    case "critter":
+      return [
+        t.markup("detail.lead.critter", {
+          ...plain,
+          name,
+          type: t(`detail.critterNoun.${entity.category}`),
+        }),
+        sells(entity.sellPrice.value),
+      ];
+    case "crop":
+      return [
+        t.markup("detail.lead.crop", { ...plain, name }),
+        entity.seasons.length > 0 && entity.seasons.length < 4
+          ? t("detail.lead.plantIn", {
+              seasons: new Intl.ListFormat(HTML_LANG[locale], { type: "conjunction" }).format(
+                entity.seasons.map((season) => t(`season.${season}`)),
+              ),
+            })
+          : "",
+        sells(entity.sellPrice.value),
+      ];
+    case "forage":
+      return [t.markup("detail.lead.forage", { ...plain, name }), sells(entity.sellPrice.value)];
+    case "clothing":
+      return [
+        t.markup("detail.lead.clothing", {
+          ...plain,
+          name,
+          category: t(`clothingCategory.${entity.category}`).toLowerCase(),
+        }),
+        sells(entity.sellPrice.value),
+      ];
+    case "furniture": {
+      const buyPrice = entity.buyPrice?.value ?? null;
+      return [
+        t.markup("detail.lead.furniture", {
+          ...plain,
+          name,
+          category: t(`furnitureCategory.${entity.category}`).toLowerCase(),
+        }),
+        entity.setTheme.value ? t("detail.lead.set", { set: entity.setTheme.value }) : "",
+        buyPrice === null ? "" : `${t("detail.buyPrice")}: ${format.number(buyPrice)}`,
+        sells(entity.sellPrice.value),
+      ];
+    }
+    case "recipe": {
+      const output = entity.output ? await resolveRef(entity.output) : null;
+      const made = output ? localize(output.name, locale) : "";
+      return [
+        t.markup("detail.lead.recipe", { ...plain, name }),
+        made ? t.markup("detail.lead.makes", { output: () => made }) : "",
+      ];
+    }
+    case "planetoid":
+      return [
+        entity.biome === "unknown"
+          ? t.markup("detail.lead.planetoidPlain", { ...plain, name })
+          : t.markup("detail.lead.planetoid", {
+              ...plain,
+              name,
+              biome: t(`biome.${entity.biome}`).toLowerCase(),
+            }),
+      ];
+  }
+}
+
+function sourceSentences(entity: Entity, locale: Locale): string[] {
+  return (entity.extra ?? [])
+    .filter((row) => SOURCE_LABELS.has(row.label.eng ?? ""))
+    .map((row) => `${localize(row.label, locale)}: ${localize(row.value, locale)}`);
+}
+
+export async function entityDescription(entity: Entity, locale: Locale): Promise<string> {
+  const name = localize(entity.name, locale);
+  const [first, ...facts] = await leadSentences(entity, name, locale);
+  const written = entity.description[locale] ?? "";
+  const stop = IDEOGRAPHIC_STOP.has(locale) ? "。" : ".";
+  return [first, ...sourceSentences(entity, locale), ...facts, written]
+    .map((text) => sentence(text, stop))
+    .filter(Boolean)
+    .join(" ");
+}
+
 export async function entityMetadata(entity: Entity | null): Promise<Metadata> {
   if (!entity) return {};
-  const [locale, t] = await Promise.all([getLocale(), getTranslations()]);
+  const [locale, t] = await Promise.all([getLocale() as Promise<Locale>, getTranslations()]);
   const name = localize(entity.name, locale);
   const kind =
     entity.kind === "critter"
       ? t(`critterCategory.${entity.category}`)
       : t(`kinds.${entity.kind}`);
-  const price = "sellPrice" in entity ? entity.sellPrice.value : null;
-  const written = localize(entity.description, locale);
-  const description = [
-    t("seo.entity", { name, kind, game: GAME_NAME }),
-    ...(written
-      ? [written]
-      : [price ? t("seo.sells", { price }) : "", t("seo.more")]),
-  ]
-    .filter(Boolean)
-    .join(" ");
-  const summary = clip(description);
+  const summary = clip(await entityDescription(entity, locale));
   const { title, shown } = fitTitle(`${name} (${kind})`);
   const href = entityHref(entity);
   const share = entityShare(entity.icon, name);
   return {
     title,
     description: summary,
-    alternates: alternatesFor(href, locale as Locale),
-    openGraph: shareMeta(locale as Locale, {
+    alternates: alternatesFor(href, locale),
+    openGraph: shareMeta(locale, {
       title: shown,
       description: summary,
       href,
