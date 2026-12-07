@@ -1303,9 +1303,11 @@
     "encountersLead": "Small islets where you can run into a neighbor while voyaging.",
     "view": {
       "chart": "Star chart",
-      "list": "List"
+      "list": "List",
+      "map": "Map"
     },
-    "chartNote": "A star chart of the zone, not a real map: the game places islets at random on every voyage. Tap an islet to see what is on it."
+    "chartNote": "A star chart of the zone, not a real map: the game places islets at random on every voyage. Tap an islet to see what is on it.",
+    "schematic": "Schematic positions: the islets are spaced out inside the zone around your Station, not placed where the game puts them."
   },
   "model": {
     "loading": "Loading the 3D model…",

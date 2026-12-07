@@ -30,6 +30,18 @@ const SKILL_FOR_KIND: Record<string, string> = {
   "Shore-Dweller": "beachcombing",
 };
 const LEVELS = ["Expert", "Enthusiast"];
+const ZONE_MAP: Record<
+  string,
+  { name: string; ratio: number; station: [number, number] }
+> = {
+  "hexia-h83": { name: "hexia", ratio: 1006 / 966, station: [0.4291, 0.5919] },
+  "season-of-snowfall-h84": {
+    name: "saiji01",
+    ratio: 1246 / 1020,
+    station: [0.5164, 0.5683],
+  },
+  "taffeh-t31": { name: "tafa", ratio: 990 / 958, station: [0.3919, 0.6247] },
+};
 const REF_BATCH = 150;
 
 type Row = Record<string, DataCell>;
@@ -118,10 +130,17 @@ export default async function StarseaVoyagePage() {
     .map((section) => ({
       id: section.id,
       title: localize(section.title, locale),
+      map: ZONE_MAP[section.id] ?? null,
       islets: section.rows.map((row) => ({
         name: read(row.islet),
         kind: read(row.kind),
         kindKey: english(row.kind),
+        id: typeof row.id === "number" ? row.id : null,
+        icon: typeof row.icon === "string" ? row.icon : "",
+        spot:
+          typeof row.x === "number" && typeof row.y === "number"
+            ? ([row.x, row.y] as [number, number])
+            : null,
         unlock: read(row.unlock),
         tiers: [...english(row.tiers).matchAll(/(\d+)%/g)].map((match) =>
           Number(match[1]),

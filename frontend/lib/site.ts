@@ -22,3 +22,6 @@ export async function buildTimeSlugs<T extends string>(param: T): Promise<Record
 export const KOFI_URL = "https://ko-fi.com/miracleparade";
 export const DISCORD_URL = "https://discord.gg/gEMDpw6hFD";
 export const MODELS_URL = (process.env.NEXT_PUBLIC_MODELS_URL ?? "/models").replace(/\/+$/, "");
+export const VOYAGE_ART_URL = (
+  process.env.NEXT_PUBLIC_VOYAGE_ART_URL ?? `${ASSETS_URL}/voyage`
+).replace(/\/+$/, "");
