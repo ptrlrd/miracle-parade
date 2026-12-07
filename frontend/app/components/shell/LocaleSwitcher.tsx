@@ -49,6 +49,10 @@ function LocaleMenu({ pathname, className }: SwitcherProps & { pathname: string 
       trigger.current?.focus();
       return;
     }
+    if (event.key === "Tab") {
+      setOpen(false);
+      return;
+    }
     const move = MOVES[event.key];
     if (!move) return;
     const links = [...(list.current?.querySelectorAll<HTMLElement>("a") ?? [])];
@@ -63,11 +67,6 @@ function LocaleMenu({ pathname, className }: SwitcherProps & { pathname: string 
       ref={root}
       className={cn("relative", className)}
       onKeyDown={onKeyDown}
-      onBlur={(event) => {
-        if (open && event.relatedTarget && !root.current?.contains(event.relatedTarget as Node)) {
-          setOpen(false);
-        }
-      }}
     >
       <button
         ref={trigger}
