@@ -34,6 +34,29 @@
     "pick": "Tell the wiki which planet you chose and it can show only what is found there:"
   },
   "account": {
+    "admin": {
+      "title": "Site stats",
+      "lead": "Only admins see this tab. Numbers are live from the database.",
+      "loading": "Loading the numbers…",
+      "failed": "The numbers could not be loaded.",
+      "retry": "Try again",
+      "accounts": "Accounts",
+      "total": "Total accounts",
+      "newToday": "New in the last 24 hours",
+      "newThisWeek": "New in the last 7 days",
+      "activeThisWeek": "Signed in during the last 7 days",
+      "withPlanet": "Saved a planet",
+      "roles": "By role",
+      "activity": "Activity",
+      "sessions": "Open sign-in sessions",
+      "push": "Push notification subscriptions",
+      "pending": "Edits waiting for review",
+      "byPeople": "Approved edits by people",
+      "signups": "Sign-ups by day",
+      "day": "Day",
+      "count": "New accounts",
+      "noSignups": "No sign-ups in the last two weeks."
+    },
     "title": "Your account",
     "signIn": "Sign in",
     "yours": "Your account, signed in as {name}",
@@ -66,7 +89,8 @@
       "collection": "Collection",
       "planet": "My planet",
       "character": "My character",
-      "account": "Account"
+      "account": "Account",
+      "admin": "Site stats"
     },
     "collectionLead": "Everything you have marked as found, out of everything listed on the site. Tap a section to see what you have found in it.",
     "collectionFilter": "Filter by name",

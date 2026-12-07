@@ -11,6 +11,7 @@ import { cn } from "@/lib/cn";
 import { CollectionList } from "./CollectionList";
 import type { Wardrobe } from "@/app/components/character/PiecePicker";
 import { MyCharacterPanel } from "./MyCharacterPanel";
+import { SiteStatsPanel } from "./SiteStatsPanel";
 import {
   MyPlanetPanel,
   type PlanetChoice,
@@ -18,7 +19,8 @@ import {
 } from "./MyPlanetPanel";
 
 const TABS = ["collection", "planet", "character", "account"] as const;
-type Tab = (typeof TABS)[number];
+const ADMIN_TAB = "admin";
+type Tab = (typeof TABS)[number] | typeof ADMIN_TAB;
 
 function subscribeHash(onChange: () => void): () => void {
   window.addEventListener("hashchange", onChange);
@@ -43,10 +45,9 @@ export function AccountPage({
   const account = useAccount({ eager: true });
   const [leaving, setLeaving] = useState(false);
   const hash = useSyncExternalStore(subscribeHash, readHash, () => "");
-  const tab: Tab = (TABS as readonly string[]).includes(hash)
-    ? (hash as Tab)
-    : "collection";
   const me = account.status === "signedIn" ? account.me : null;
+  const tabs: readonly Tab[] = me?.user.role === "admin" ? [...TABS, ADMIN_TAB] : TABS;
+  const tab: Tab = (tabs as readonly string[]).includes(hash) ? (hash as Tab) : "collection";
 
   return (
     <div className="container-page pt-5 sm:pt-8">
@@ -120,7 +121,7 @@ export function AccountPage({
               aria-label={t("tabsLabel")}
               className="mt-5 flex flex-wrap gap-1.5 border-b-[3px] border-dotted border-line pb-3"
             >
-              {TABS.map((key) => (
+              {tabs.map((key) => (
                 <a
                   key={key}
                   href={`#${key}`}
@@ -155,6 +156,7 @@ export function AccountPage({
               )}
               {tab === "character" && <MyCharacterPanel wardrobe={wardrobe} />}
               {tab === "collection" && <CollectionList totals={totals} />}
+              {tab === ADMIN_TAB && <SiteStatsPanel />}
             </div>
           </>
         )}

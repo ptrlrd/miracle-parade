@@ -9,7 +9,7 @@ from app import metrics
 from app.config import get_settings
 from app.db import get_session
 from app.deps import create_limiter, require_actor, require_writer_request
-from app.services import editing, notify
+from app.services import editing, notify, stats
 from app.services.editing import Actor
 
 router = APIRouter(prefix="/api/editor", tags=["editor"])
@@ -69,6 +69,13 @@ class CommentIn(StrictModel):
 class VisibilityIn(StrictModel):
     visibility: Literal["public", "unnamed", "held", "dormant"]
     comment: str = Field("", max_length=editing.MAX_COMMENT)
+
+
+@router.get("/site-stats")
+def site_stats(
+    actor: Actor = Depends(require_actor), db: Session = Depends(get_session)
+) -> dict[str, Any]:
+    return stats.site_stats(db, actor)
 
 
 @router.get("/naming-queue")
