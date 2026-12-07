@@ -1,6 +1,9 @@
+import threading
+from dataclasses import dataclass
+from datetime import datetime
 from typing import Any
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.models import Dataset
@@ -13,9 +16,22 @@ def is_table(data: Any) -> bool:
     return isinstance(data, dict) and isinstance(data.get("sections"), list)
 
 
-def tables(session: Session) -> list[Dataset]:
-    rows = session.scalars(select(Dataset).order_by(Dataset.key)).all()
-    return [row for row in rows if is_table(row.data)]
+@dataclass(frozen=True)
+class Table:
+    key: str
+    data: dict[str, Any]
+    updated_at: datetime
+
+
+@dataclass(frozen=True)
+class Snapshot:
+    version: tuple[Any, ...]
+    tables: list[Table]
+    mentions: dict[str, dict[tuple[int, int], list[dict[str, Any]]]]
+
+
+_snapshot: Snapshot | None = None
+_loading = threading.Lock()
 
 
 def _refs(cell: Any) -> list[str]:
@@ -24,28 +40,60 @@ def _refs(cell: Any) -> list[str]:
     return [item["ref"] for item in cell if isinstance(item, dict) and item.get("ref")]
 
 
+def _version(session: Session) -> tuple[Any, ...]:
+    return tuple(
+        session.execute(select(func.count(Dataset.key), func.max(Dataset.updated_at))).one()
+    )
+
+
+def _build(session: Session, version: tuple[Any, ...]) -> Snapshot:
+    rows = session.scalars(select(Dataset).order_by(Dataset.key)).all()
+    found = [Table(row.key, row.data, row.updated_at) for row in rows if is_table(row.data)]
+    mentions: dict[str, dict[tuple[int, int], list[dict[str, Any]]]] = {}
+    for table_at, table in enumerate(found):
+        for section_at, section in enumerate(table.data["sections"]):
+            for row in section.get("rows", []):
+                named = {ref for cell in row.values() for ref in _refs(cell)}
+                for ref in named:
+                    mentions.setdefault(ref, {}).setdefault((table_at, section_at), []).append(row)
+    return Snapshot(version, found, mentions)
+
+
+def snapshot(session: Session) -> Snapshot:
+    global _snapshot
+    version = _version(session)
+    current = _snapshot
+    if current is not None and current.version == version:
+        return current
+    with _loading:
+        current = _snapshot
+        if current is None or current.version != version:
+            current = _snapshot = _build(session, version)
+    return current
+
+
+def tables(session: Session) -> list[Table]:
+    return snapshot(session).tables
+
+
 def mentions(session: Session, entity_id: str) -> list[dict[str, Any]]:
+    current = snapshot(session)
     out = []
-    for table in tables(session):
-        for section in table.data["sections"]:
-            rows = [
-                row
-                for row in section.get("rows", [])
-                if any(entity_id in _refs(cell) for cell in row.values())
-            ]
-            if rows:
-                out.append(
-                    {
-                        "key": table.key,
-                        "title": table.data.get("title", {}),
-                        "section": {
-                            "id": section.get("id"),
-                            "title": section.get("title", {}),
-                            "columns": section.get("columns", []),
-                        },
-                        "rows": rows,
-                    }
-                )
+    for (table_at, section_at), rows in sorted(current.mentions.get(entity_id, {}).items()):
+        table = current.tables[table_at]
+        section = table.data["sections"][section_at]
+        out.append(
+            {
+                "key": table.key,
+                "title": table.data.get("title", {}),
+                "section": {
+                    "id": section.get("id"),
+                    "title": section.get("title", {}),
+                    "columns": section.get("columns", []),
+                },
+                "rows": rows,
+            }
+        )
     return out
 
 
