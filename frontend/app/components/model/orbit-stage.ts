@@ -7,10 +7,12 @@ import {
   NoToneMapping,
   Object3D,
   PerspectiveCamera,
+  Raycaster,
   Scene,
   SkinnedMesh,
   SRGBColorSpace,
   Texture,
+  Vector2,
   Vector3,
   WebGLRenderer,
   type Material,
@@ -167,6 +169,27 @@ export class OrbitStage {
   readonly invalidate = (): void => {
     this.stale = true;
   };
+
+  get canvas(): HTMLCanvasElement {
+    return this.renderer.domElement;
+  }
+
+  set orbiting(enabled: boolean) {
+    this.controls.enabled = enabled;
+  }
+
+  rayThrough(clientX: number, clientY: number): Raycaster {
+    const box = this.renderer.domElement.getBoundingClientRect();
+    const ray = new Raycaster();
+    ray.setFromCamera(
+      new Vector2(
+        ((clientX - box.left) / box.width) * 2 - 1,
+        -((clientY - box.top) / box.height) * 2 + 1,
+      ),
+      this.camera,
+    );
+    return ray;
+  }
 
   private readonly touched = (): void => {
     this.controls.autoRotate = false;

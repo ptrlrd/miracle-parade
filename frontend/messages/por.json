@@ -1173,6 +1173,10 @@
       "studio": {
         "title": "Estúdio de roupas",
         "body": "Experimente roupas e conjuntos inteiros em 3D."
+      },
+      "planner": {
+        "title": "Planejador de casa",
+        "body": "Disponha móveis na planta da sua casa e compartilhe."
       }
     }
   },
@@ -1357,5 +1361,46 @@
     "hairColor": "Cor do cabelo",
     "eyeColor": "Cor dos olhos",
     "ownColor": "Cor própria"
+  },
+  "planner": {
+    "title": "Planejador de casa",
+    "pageTitle": "Planejador de casa: disponha móveis em uma planta",
+    "lead": "Planeje um cômodo antes de gastar o Dindim. Escolha sua casa, coloque móveis na grade de quadrados, arraste-os e gire-os. O link na barra de endereço sempre guarda a disposição atual, então você pode compartilhá-lo.",
+    "house": "Casa",
+    "level": "Nível {level}",
+    "rooms": "{count, plural, one {# cômodo} other {# cômodos}}",
+    "roomList": "Cômodos",
+    "room": "Cômodo {number}",
+    "roomSize": "Tamanho do cômodo",
+    "width": "Largura em quadrados",
+    "depth": "Profundidade em quadrados",
+    "sizeNote": "Os tamanhos dos cômodos das casas de nível 4 e 5 ainda não foram registrados. Ajuste cada cômodo de acordo com a sua casa.",
+    "gridLabel": "Planta, {w} por {h} quadrados",
+    "empty": "Este cômodo está vazio. Escolha móveis abaixo para colocá-los.",
+    "hint": "Toque em um móvel para selecioná-lo e depois arraste para mover.",
+    "rotate": "Girar",
+    "duplicate": "Adicionar outro",
+    "viewPage": "Abrir a página deste móvel",
+    "remove": "Remover",
+    "pieces": "{count, plural, one {# móvel} other {# móveis}}",
+    "cost": "Preço na loja: {price} Dindim",
+    "unpriced": "({count, plural, one {# móvel não tem} other {# móveis não têm}} preço na loja)",
+    "overlap": "{count, plural, one {# móvel sobreposto} other {# móveis sobrepostos}}",
+    "clearRoom": "Esvaziar cômodo",
+    "copyLink": "Copiar link",
+    "copied": "Link copiado",
+    "add": "Adicionar móveis",
+    "search": "Buscar móveis",
+    "all": "Todos",
+    "noMatches": "Nenhum móvel encontrado.",
+    "showMore": "Mostrar mais {count}",
+    "viewPlan": "Planta",
+    "stageLabel": "O cômodo em 3D",
+    "floor": "Piso",
+    "walls": "Parede",
+    "plain": "Simples",
+    "rating": "Avaliação de Casa estimada: {score}",
+    "ratingNote": "Uma estimativa com base nos móveis que você colocou. A combinação de estilos não é considerada.",
+    "hint3d": "Arraste um móvel para movê-lo. Arraste o piso para girar o cômodo."
   }
 }

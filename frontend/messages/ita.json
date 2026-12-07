@@ -1173,6 +1173,10 @@
       "studio": {
         "title": "Studio dei completi",
         "body": "Prova capi e interi completi in 3D."
+      },
+      "planner": {
+        "title": "Progetta la casa",
+        "body": "Disponi i mobili sulla pianta della tua casa e condividila."
       }
     }
   },
@@ -1357,5 +1361,46 @@
     "hairColor": "Colore dei capelli",
     "eyeColor": "Colore degli occhi",
     "ownColor": "Colore personalizzato"
+  },
+  "planner": {
+    "title": "Progetta la casa",
+    "pageTitle": "Progetta la casa: disponi i mobili su una pianta",
+    "lead": "Progetta una stanza prima di spendere le Monete. Scegli la tua casa, posiziona i mobili sulla griglia di caselle, trascinali e ruotali. Il link nella barra degli indirizzi contiene sempre la disposizione attuale, così puoi condividerlo.",
+    "house": "Casa",
+    "level": "Livello {level}",
+    "rooms": "{count, plural, one {# stanza} other {# stanze}}",
+    "roomList": "Stanze",
+    "room": "Stanza {number}",
+    "roomSize": "Dimensioni della stanza",
+    "width": "Larghezza in caselle",
+    "depth": "Profondità in caselle",
+    "sizeNote": "Le dimensioni delle stanze per le case di livello 4 e 5 non sono ancora registrate. Imposta ogni stanza in base alla tua casa.",
+    "gridLabel": "Pianta, {w} per {h} caselle",
+    "empty": "Questa stanza è vuota. Scegli un mobile qui sotto per posizionarlo.",
+    "hint": "Tocca un mobile per selezionarlo, poi trascinalo per spostarlo.",
+    "rotate": "Ruota",
+    "duplicate": "Aggiungine un altro",
+    "viewPage": "Apri la pagina di questo mobile",
+    "remove": "Rimuovi",
+    "pieces": "{count, plural, one {# mobile} other {# mobili}}",
+    "cost": "Prezzo in negozio: {price} Monete",
+    "unpriced": "({count, plural, one {# mobile non ha} other {# mobili non hanno}} un prezzo in negozio)",
+    "overlap": "{count, plural, one {# mobile si sovrappone} other {# mobili si sovrappongono}}",
+    "clearRoom": "Svuota la stanza",
+    "copyLink": "Copia il link",
+    "copied": "Link copiato",
+    "add": "Aggiungi mobili",
+    "search": "Cerca mobili",
+    "all": "Tutti",
+    "noMatches": "Nessun mobile corrisponde.",
+    "showMore": "Mostra altri {count}",
+    "viewPlan": "Pianta",
+    "stageLabel": "La stanza in 3D",
+    "floor": "Pavimento",
+    "walls": "Muro",
+    "plain": "Semplice",
+    "rating": "Valutazione della casa stimata: {score}",
+    "ratingNote": "Una stima basata sui mobili che hai posizionato. L’abbinamento degli stili non viene conteggiato.",
+    "hint3d": "Trascina un mobile per spostarlo. Trascina il pavimento per ruotare la stanza."
   }
 }

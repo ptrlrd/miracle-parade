@@ -1173,6 +1173,10 @@
       "studio": {
         "title": "Outfit studio",
         "body": "Try on clothes and whole outfit sets in 3D."
+      },
+      "planner": {
+        "title": "House planner",
+        "body": "Lay out furniture on your house's floor plan and share it."
       }
     }
   },
@@ -1357,5 +1361,46 @@
     "hairColor": "Hair color",
     "eyeColor": "Eye color",
     "ownColor": "Own color"
+  },
+  "planner": {
+    "title": "House planner",
+    "pageTitle": "House planner: lay out furniture on a floor plan",
+    "lead": "Plan a room before you spend the Dough. Pick your house, place furniture on the tile grid, drag it around and rotate it. The link in your address bar always holds the current layout, so you can share it.",
+    "house": "House",
+    "level": "Level {level}",
+    "rooms": "{count, plural, one {# room} other {# rooms}}",
+    "roomList": "Rooms",
+    "room": "Room {number}",
+    "roomSize": "Room size",
+    "width": "Width in tiles",
+    "depth": "Depth in tiles",
+    "sizeNote": "Room sizes for house levels 4 and 5 are not recorded yet. Set each room to match your own house.",
+    "gridLabel": "Floor plan, {w} by {h} tiles",
+    "empty": "This room is empty. Pick furniture below to place it.",
+    "hint": "Tap a piece to select it, then drag it to move.",
+    "rotate": "Rotate",
+    "duplicate": "Add another",
+    "viewPage": "Open this piece's page",
+    "remove": "Remove",
+    "pieces": "{count, plural, one {# piece} other {# pieces}}",
+    "cost": "Shop price: {price} Dough",
+    "unpriced": "({count, plural, one {# piece has} other {# pieces have}} no shop price)",
+    "overlap": "{count, plural, one {# piece overlaps} other {# pieces overlap}}",
+    "clearRoom": "Clear room",
+    "copyLink": "Copy link",
+    "copied": "Link copied",
+    "add": "Add furniture",
+    "search": "Search furniture",
+    "all": "All",
+    "noMatches": "No furniture matches.",
+    "showMore": "Show {count} more",
+    "viewPlan": "Floor plan",
+    "stageLabel": "The room in 3D",
+    "floor": "Floor",
+    "walls": "Walls",
+    "plain": "Plain",
+    "rating": "Estimated Home Rating: {score}",
+    "ratingNote": "An estimate from the pieces you placed. Style matching is not counted.",
+    "hint3d": "Drag a piece to move it. Drag the floor to turn the room."
   }
 }

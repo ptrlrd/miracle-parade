@@ -1173,6 +1173,10 @@
       "studio": {
         "title": "Outfit-Studio",
         "body": "Probiere Kleidung und ganze Outfit-Sets in 3D an."
+      },
+      "planner": {
+        "title": "Hausplaner",
+        "body": "Stelle Möbel auf den Grundriss deines Hauses und teile ihn."
       }
     }
   },
@@ -1357,5 +1361,46 @@
     "hairColor": "Haarfarbe",
     "eyeColor": "Augenfarbe",
     "ownColor": "Eigene Farbe"
+  },
+  "planner": {
+    "title": "Hausplaner",
+    "pageTitle": "Hausplaner: Möbel auf einem Grundriss anordnen",
+    "lead": "Plane ein Zimmer, bevor du die Moneten ausgibst. Wähle dein Haus, stelle Möbel auf das Raster, verschiebe und drehe sie. Der Link in deiner Adressleiste enthält immer die aktuelle Einrichtung, sodass du ihn teilen kannst.",
+    "house": "Haus",
+    "level": "Stufe {level}",
+    "rooms": "{count, plural, one {# Zimmer} other {# Zimmer}}",
+    "roomList": "Zimmer",
+    "room": "Zimmer {number}",
+    "roomSize": "Zimmergröße",
+    "width": "Breite in Feldern",
+    "depth": "Tiefe in Feldern",
+    "sizeNote": "Die Zimmergrößen für die Hausstufen 4 und 5 sind noch nicht erfasst. Stelle jedes Zimmer so ein, wie es in deinem Haus ist.",
+    "gridLabel": "Grundriss, {w} mal {h} Felder",
+    "empty": "Dieses Zimmer ist leer. Wähle unten Möbel aus, um sie aufzustellen.",
+    "hint": "Tippe auf ein Möbelstück, um es auszuwählen, und zieh es dann an seinen Platz.",
+    "rotate": "Drehen",
+    "duplicate": "Noch eins hinzufügen",
+    "viewPage": "Seite dieses Möbelstücks öffnen",
+    "remove": "Entfernen",
+    "pieces": "{count, plural, one {# Möbelstück} other {# Möbelstücke}}",
+    "cost": "Ladenpreis: {price} Moneten",
+    "unpriced": "({count, plural, one {# Möbelstück hat} other {# Möbelstücke haben}} keinen Ladenpreis)",
+    "overlap": "{count, plural, one {# Möbelstück überlappt} other {# Möbelstücke überlappen sich}}",
+    "clearRoom": "Zimmer leeren",
+    "copyLink": "Link kopieren",
+    "copied": "Link kopiert",
+    "add": "Möbel hinzufügen",
+    "search": "Möbel suchen",
+    "all": "Alle",
+    "noMatches": "Keine passenden Möbel.",
+    "showMore": "{count} weitere anzeigen",
+    "viewPlan": "Grundriss",
+    "stageLabel": "Der Raum in 3D",
+    "floor": "Bodenbelag",
+    "walls": "Wände",
+    "plain": "Schlicht",
+    "rating": "Geschätzte Hauswertung: {score}",
+    "ratingNote": "Eine Schätzung anhand der Möbelstücke, die du aufgestellt hast. Passende Stile werden nicht mitgezählt.",
+    "hint3d": "Zieh ein Möbelstück, um es zu verschieben. Zieh am Boden, um das Zimmer zu drehen."
   }
 }

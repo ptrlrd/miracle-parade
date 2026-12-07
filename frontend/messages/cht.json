@@ -1173,6 +1173,10 @@
       "studio": {
         "title": "穿搭工作室",
         "body": "以 3D 試穿服裝和整套套裝。"
+      },
+      "planner": {
+        "title": "房屋規劃器",
+        "body": "在房屋平面圖上擺放家具，並分享你的配置。"
       }
     }
   },
@@ -1357,5 +1361,46 @@
     "hairColor": "髮色",
     "eyeColor": "瞳色",
     "ownColor": "自訂顏色"
+  },
+  "planner": {
+    "title": "房屋規劃器",
+    "pageTitle": "房屋規劃器：在平面圖上擺放家具",
+    "lead": "花碎錢之前，先把房間規劃好。選擇你的房屋，把家具放到格子上，拖曳並旋轉它們。網址列中的連結永遠保存著目前的配置，方便你分享。",
+    "house": "房屋",
+    "level": "{level} 級",
+    "rooms": "{count, plural, other {# 個房間}}",
+    "roomList": "房間",
+    "room": "房間 {number}",
+    "roomSize": "房間大小",
+    "width": "寬度（格）",
+    "depth": "深度（格）",
+    "sizeNote": "4 級和 5 級房屋的房間大小尚未收錄。請依照你自己的房屋設定每個房間。",
+    "gridLabel": "平面圖，{w} × {h} 格",
+    "empty": "這個房間是空的。在下方挑選家具來擺放。",
+    "hint": "點一下家具將其選取，然後拖曳即可移動。",
+    "rotate": "旋轉",
+    "duplicate": "再放一件",
+    "viewPage": "開啟這件家具的頁面",
+    "remove": "移除",
+    "pieces": "{count, plural, other {# 件}}",
+    "cost": "商店價格：{price} 碎錢",
+    "unpriced": "（{count, plural, other {# 件}}沒有商店價格）",
+    "overlap": "{count, plural, other {# 件重疊}}",
+    "clearRoom": "清空房間",
+    "copyLink": "複製連結",
+    "copied": "已複製連結",
+    "add": "新增家具",
+    "search": "搜尋家具",
+    "all": "全部",
+    "noMatches": "沒有符合的家具。",
+    "showMore": "再顯示 {count} 件",
+    "viewPlan": "平面圖",
+    "stageLabel": "房間的 3D 檢視",
+    "floor": "地板",
+    "walls": "牆面",
+    "plain": "無",
+    "rating": "預估房屋評分：{score}",
+    "ratingNote": "根據你擺放的家具估算，未計入風格搭配。",
+    "hint3d": "拖曳家具即可移動，拖曳地板可以轉動房間。"
   }
 }
