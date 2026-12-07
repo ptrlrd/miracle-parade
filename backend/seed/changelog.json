@@ -6,6 +6,34 @@
       {
         "date": "2026-12-07",
         "title": {
+          "eng": "Search shows results as you type and forgives small typos"
+        },
+        "href": "/"
+      },
+      {
+        "date": "2026-12-07",
+        "title": {
+          "eng": "New look for buttons: planet green instead of yellow"
+        },
+        "href": "/"
+      },
+      {
+        "date": "2026-12-07",
+        "title": {
+          "eng": "New guide: how Glenn's Goods works, from daily stock to buying on other planets"
+        },
+        "href": "/guides/glenns-goods"
+      },
+      {
+        "date": "2026-12-07",
+        "title": {
+          "eng": "New guide: how to unlock terraforming, with cliffs, rivers and waterfalls"
+        },
+        "href": "/guides/how-to-unlock-terraforming"
+      },
+      {
+        "date": "2026-12-07",
+        "title": {
           "eng": "Outfit studio: Iridescent hair color"
         },
         "href": "/tools/outfit-studio"

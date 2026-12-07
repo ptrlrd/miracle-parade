@@ -8,9 +8,9 @@ export interface ButtonStyle {
 
 const VARIANTS: Record<NonNullable<ButtonStyle["variant"]>, string> = {
   primary:
-    "bg-action text-action-ink shadow-btn hover:brightness-105 active:translate-y-0.5 active:shadow-none",
+    "bg-action text-action-ink hover:brightness-110 active:scale-[0.98] active:bg-action-press active:brightness-100",
   secondary:
-    "border-2 border-line bg-chip text-ink hover:border-line-strong active:translate-y-px",
+    "border-2 border-line bg-chip text-ink hover:border-line-strong active:scale-[0.98]",
   quiet: "text-ink hover:bg-raise active:translate-y-px",
 };
 
@@ -21,7 +21,7 @@ const SIZES: Record<NonNullable<ButtonStyle["size"]>, string> = {
 
 export function buttonClasses({ variant = "primary", size = "md" }: ButtonStyle = {}): string {
   return cn(
-    "inline-flex cursor-pointer items-center justify-center gap-2 rounded-full font-display leading-none font-extrabold whitespace-nowrap transition-[transform,filter,border-color,background-color] duration-150",
+    "inline-flex cursor-pointer items-center justify-center gap-2 rounded-[12px] font-display leading-none font-extrabold whitespace-nowrap transition-[transform,filter,border-color,background-color] duration-150",
     "disabled:cursor-not-allowed disabled:opacity-55",
     VARIANTS[variant],
     SIZES[size],

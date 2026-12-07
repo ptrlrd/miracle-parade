@@ -114,7 +114,9 @@ describe("token contrast (WCAG AA)", () => {
     [["--ground-ink", "--ground-muted", "--ground-link"], SKY],
     [["--bar-ink", "--bar-muted"], ["--bar", "--bar-raise"]],
     [["--sheet-ink", "--sheet-muted", "--sheet-link"], [...PAPER, "--panel-edge", "--note"]],
-    [["--action-ink"], ["--action", "--action-press"]],
+    [["--action-bright-ink"], ["--action-bright", "--action-bright-press"]],
+    [["--action-deep-ink"], ["--action-deep", "--action-deep-press"]],
+    [["--highlight-ink"], ["--highlight", "--highlight-press"]],
     [
       ["--snow"],
       [
@@ -149,7 +151,8 @@ describe("token contrast (WCAG AA)", () => {
   const UI_PAIRS: [fg: string[], bg: string[]][] = [
     [["--ground-focus", "--ground-accent", "--ground-rule-strong"], SKY],
     [["--sheet-ink", "--line-strong"], ["--sheet", "--paper", "--panel"]],
-    [["--action"], ["--bar"]],
+    [["--action-bright", "--highlight"], ["--bar"]],
+    [["--action-deep"], ["--sheet", "--paper", "--panel"]],
     [["--hour-on"], ["--sheet", "--panel-edge"]],
   ];
 

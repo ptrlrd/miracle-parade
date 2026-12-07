@@ -56,7 +56,7 @@ export default function SearchTrigger({ variant = "bar", short, className }: Sea
       >
         <Icon name="search" className="size-5" />
         <span className="min-w-0 flex-1 truncate">{s.searchPlaceholder}</span>
-        <span className="inline-flex min-h-10 items-center rounded-full bg-action px-[1.125rem] font-display text-base leading-none font-extrabold text-action-ink shadow-btn group-hover/search:brightness-105">
+        <span className="inline-flex min-h-10 items-center rounded-full bg-action px-[1.125rem] font-display text-base leading-none font-extrabold text-action-ink group-hover/search:brightness-110">
           {t("search")}
         </span>
       </button>

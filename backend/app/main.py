@@ -45,6 +45,7 @@ FIXED_ENDPOINTS = (
     "slugs",
     "entities",
     "search",
+    "search-index",
     "updates",
     "news",
     "official-posts",

@@ -254,6 +254,40 @@ def _search_result(payload: dict[str, Any], locale: str) -> dict[str, Any]:
     return result
 
 
+INDEX_DESCRIPTION_ROOM = 90
+
+
+def search_index(session: Session, locale: str) -> list[dict[str, Any]]:
+    entities = list(
+        session.scalars(
+            select(Entity).where(public_condition()).order_by(Entity.kind, Entity.catalog_no)
+        )
+    )
+    entries = []
+    for payload in public_payloads(session, entities):
+        name = _localize(payload["name"], locale)
+        english = (payload["name"] or {}).get(DEFAULT_LOCALE)
+        description = " ".join(_localize(payload["description"], locale).split())
+        if len(description) > INDEX_DESCRIPTION_ROOM:
+            description = description[: INDEX_DESCRIPTION_ROOM - 1].rstrip() + "…"
+        entry = {
+            "id": payload["id"],
+            "kind": payload["kind"],
+            "slug": payload["slug"],
+            "name": name,
+            "catalogNo": payload["catalogNo"],
+        }
+        if english and english != name:
+            entry["alt"] = english
+        if description:
+            entry["description"] = description
+        for key in ("icon", "category", "biome", "output"):
+            if payload.get(key):
+                entry[key] = payload[key]
+        entries.append(entry)
+    return entries
+
+
 def list_updates(session: Session, limit: int | None = None) -> list[dict[str, Any]]:
     query = (
         select(Update, Entity)
