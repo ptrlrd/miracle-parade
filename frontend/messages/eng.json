@@ -662,6 +662,7 @@
     "cancel": "Cancel",
     "more": "Show more",
     "nameIn": "{language} name",
+    "moreLanguages": "More languages ({count})",
     "tabs": {
       "naming": "Needs a name",
       "mine": "My edits",
@@ -812,7 +813,20 @@
     },
     "languages": {
       "eng": "English",
-      "jpn": "Japanese"
+      "chs": "Simplified Chinese",
+      "cht": "Traditional Chinese",
+      "fra": "French",
+      "deu": "German",
+      "spa": "Spanish",
+      "por": "Portuguese",
+      "rus": "Russian",
+      "jpn": "Japanese",
+      "kor": "Korean",
+      "tha": "Thai",
+      "vie": "Vietnamese",
+      "ind": "Indonesian",
+      "tur": "Turkish",
+      "ita": "Italian"
     },
     "guide": {
       "newTitle": "Write a guide",

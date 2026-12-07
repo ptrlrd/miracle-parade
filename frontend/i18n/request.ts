@@ -8,7 +8,7 @@ export default getRequestConfig(async () => {
   const locale = isLocale(requested) ? requested : DEFAULT_LOCALE;
   return {
     locale,
-    messages: messagesFor(locale),
+    messages: await messagesFor(locale),
     timeZone: "UTC",
   };
 });

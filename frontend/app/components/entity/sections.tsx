@@ -35,7 +35,7 @@ import {
   type Weather,
 } from "@/types/game-data";
 import { HoverCard } from "./HoverCard";
-import { detailStrings } from "./strings";
+import { useDetailStrings } from "./strings";
 
 export function useTypeLabel(entity: Entity): string {
   const t = useTranslations();
@@ -70,7 +70,7 @@ export const hourRange = ([start, end]: HourRange) => `${hh(start)}–${hh(end)}
 export function Crumbs({ entity }: { entity: Entity }) {
   const locale = useLocale() as Locale;
   const t = useTranslations();
-  const s = detailStrings(locale);
+  const s = useDetailStrings();
   const type = useTypeLabel(entity);
   const segment = KIND_SEGMENT[entity.kind];
   const crumb = "link inline-flex min-h-9 items-center";
@@ -141,7 +141,7 @@ function PlannedTab({ label, hint, slip }: { label: string; hint: string; slip: 
 
 export function ArticleTabs({ entity }: { entity: Entity }) {
   const locale = useLocale() as Locale;
-  const s = detailStrings(locale);
+  const s = useDetailStrings();
   const slip = useTranslations("plate")("planned");
   const live = Boolean(backendUrl());
   const link = cn(TAB, "bg-panel-edge text-ink hover:brightness-105");
@@ -233,7 +233,7 @@ export function Infobox({
 }
 
 export function Contents({ items }: { items: { id: string; title: string }[] }) {
-  const s = detailStrings(useLocale() as Locale);
+  const s = useDetailStrings();
   return (
     <nav aria-label={s.contents} className="my-2 block w-fit max-w-full rounded-[1.125rem] bg-panel px-[1.125rem] py-3 text-small">
       <p className="font-display text-lead font-extrabold">{s.contents}</p>
@@ -394,7 +394,7 @@ export function PreviewBody({ entity }: { entity: Entity }) {
   const t = useTranslations();
   const format = useFormatter();
   const birthday = useBirthdayFormat();
-  const s = detailStrings(locale);
+  const s = useDetailStrings();
   const type = useTypeLabel(entity);
   const description = localize(entity.description, locale);
 
@@ -497,7 +497,7 @@ export function EntityLinks({ entities }: { entities: readonly Entity[] }) {
 }
 
 export function UnknownNote({ className }: { className?: string }) {
-  const s = detailStrings(useLocale() as Locale);
+  const s = useDetailStrings();
   return (
     <p className={cn("text-fine leading-6 text-muted", className)}>
       <UnknownSlip className="mr-1.5 align-baseline" />
@@ -508,7 +508,7 @@ export function UnknownNote({ className }: { className?: string }) {
 
 export function PrevNext({ prev, next }: { prev?: Entity | null; next?: Entity | null }) {
   const locale = useLocale() as Locale;
-  const s = detailStrings(locale);
+  const s = useDetailStrings();
   if (!prev && !next) return null;
   const item =
     "flex min-h-11 min-w-0 items-center gap-2 rounded-full border-2 border-line bg-chip px-3.5 text-small transition-colors duration-150 hover:border-line-strong";

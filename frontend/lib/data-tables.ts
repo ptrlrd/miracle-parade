@@ -1,5 +1,5 @@
 import { backendGet, backendUrl } from "@/lib/backend";
-import type { Localized } from "@/types/game-data";
+import type { Locale, Localized } from "@/types/game-data";
 
 export type ColumnType = "text" | "number" | "items";
 
@@ -28,6 +28,7 @@ export interface DataTable {
   title: Localized;
   intro?: Localized;
   sections: DataSection[];
+  machine?: Locale[];
 }
 
 export interface DataTableSummary {

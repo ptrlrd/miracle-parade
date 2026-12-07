@@ -1,0 +1,1360 @@
+{
+  "site": {
+    "name": "Miracle Parade",
+    "tagline": "《星布谷地》的社群維基與資料庫",
+    "description": "非官方的《星布谷地》粉絲維基與資料庫：友鄰、生物、作物、家具、配方與小行星。",
+    "disclaimer": "Miracle Parade 是非官方的粉絲網站，與 HoYoverse 或 miHoYo 沒有任何關聯，也未獲其認可或贊助。《星布谷地》及所有相關名稱皆為其各自擁有者的商標。",
+    "sampleDataNotice": "開發預覽：所有條目皆為示範用的範例資料。",
+    "developers": "開發者與 API",
+    "privacy": "隱私權",
+    "about": "關於",
+    "homeTitle": "星布谷地維基與資料庫"
+  },
+  "calendar": {
+    "lead": "《星布谷地》的友鄰生日、季節、作物行情時段，以及只在一年中特定時期出現的生物。",
+    "birthdays": "生日",
+    "noBirthdays": "沒有生日",
+    "seasons": "季節",
+    "seasonsLead": "各個季節的起訖日期，取自遊戲本身的時程。",
+    "season": "季節",
+    "from": "開始",
+    "to": "結束",
+    "seasonal": "季節限定生物",
+    "seasonalLead": "只在部分季節出現的生物。其餘的全年都遇得到。",
+    "market": "作物行情",
+    "marketLead": "每個行情時段主打的作物。",
+    "when": "時間",
+    "crops": "主打作物",
+    "noDates": "範例資料中沒有載入季節與行情日期。"
+  },
+  "planet": {
+    "setMine": "這是我的星球",
+    "isMine": "我的星球",
+    "showMine": "只顯示在{name}找得到的內容",
+    "pick": "告訴維基你選了哪顆星球，就能只顯示在那裡找得到的內容："
+  },
+  "account": {
+    "title": "你的帳號",
+    "signIn": "登入",
+    "yours": "你的帳號，目前以 {name} 的身分登入",
+    "open": "登入或開啟你的帳號",
+    "lead": "只要一個帳號，透過 Discord 登入。不需要另外註冊：第一次登入時就會建立帳號。有了帳號才能記錄你的星球、你的友鄰和你找到的東西。",
+    "whatTitle": "帳號可以做什麼",
+    "whatEdit": "對任何頁面提出修改建議，或建議新增頁面。每則建議都會先由編輯檢查後才顯示。",
+    "whatLists": "記錄你的星球：星球名稱、你的友鄰和你找到的東西，在每一台登入的裝置上都看得到。",
+    "kept": "我們會保存你的 Discord 名稱和身分組，以及你在這裡儲存的星球資料。",
+    "toContribute": "前往貢獻頁面",
+    "unavailable": "目前無法連上登入服務。",
+    "planetTitle": "我的星球",
+    "planetLead": "記錄你自己的星球。只有你看得到。",
+    "planetName": "星球名稱",
+    "planetNamePlaceholder": "你幫它取了什麼名字？",
+    "planetGalaxy": "初始星系",
+    "planetGalaxyNone": "尚未選擇",
+    "planetNeighbors": "我星球上的友鄰",
+    "planetNeighborsCount": "{count} / {total}",
+    "planetNeighborsHint": "點一下友鄰即可加入或移除。",
+    "savedAccount": "已儲存到你的帳號。在任何登入的裝置上都看得到，登出時會從這個瀏覽器清除。",
+    "progressTitle": "收集進度",
+    "progressLead": "你標記為已找到的所有項目，相對於網站上列出的全部項目。",
+    "progressOverall": "整體",
+    "progressCount": "{found} / {total}",
+    "progressFound": "已找到 {found} 個",
+    "progressPercent": "{percent}%",
+    "tabsLabel": "帳號分頁",
+    "tabs": {
+      "collection": "收集",
+      "planet": "我的星球",
+      "character": "我的角色",
+      "account": "帳號"
+    },
+    "collectionLead": "你標記為已找到的所有項目，相對於網站上列出的全部項目。點一下分類，就能看到你在其中找到了什麼。",
+    "collectionFilter": "依名稱篩選",
+    "collectionLoading": "正在載入你的收集…",
+    "collectionEmpty": "這裡還沒有標記為已找到的項目。",
+    "collectionNoMatch": "你找到的項目中沒有符合這個名稱的。",
+    "collectionBrowse": "瀏覽{section}",
+    "collectionShow": "顯示",
+    "collectionHide": "隱藏",
+    "characterTitle": "我的角色",
+    "characterLead": "選擇屬於你的角色外觀。穿搭工作室和服裝頁面的試穿畫面都會以它為起點。",
+    "characterStudio": "開啟穿搭工作室",
+    "characterReset": "恢復預設外觀"
+  },
+  "news": {
+    "lead": "《星布谷地》的每一則官方公告，由新到舊排列，並附上官方貼文的連結。許多公告還有我們寫的簡短摘要。",
+    "official": "官方貼文",
+    "empty": "目前還沒有新增任何消息。",
+    "note": "摘要由 Miracle Parade 撰寫。日期、規則與機率請以官方貼文為準。",
+    "category": {
+      "news": "消息",
+      "event": "活動",
+      "notice": "公告",
+      "guide": "攻略"
+    },
+    "readOfficial": "閱讀官方貼文",
+    "more": "更多消息",
+    "posts": {
+      "title": "來自官方 X 帳號",
+      "note": "這些貼文屬於 HoYoverse。每一則都連結到 X 上的原文。",
+      "view": "在 X 上查看"
+    },
+    "itemDescription": "{title}。《星布谷地》官方公告，附完整貼文的連結。",
+    "noSummary": "我們還沒有為這則公告撰寫摘要。詳情請見官方貼文。"
+  },
+  "nav": {
+    "news": "消息",
+    "calendar": "行事曆",
+    "home": "首頁",
+    "neighbors": "友鄰",
+    "gallery": "萬象館",
+    "furniture": "家具",
+    "clothing": "服裝",
+    "recipes": "配方",
+    "starsea": "星海",
+    "data": "資料",
+    "guides": "攻略",
+    "tools": "工具",
+    "changelog": "更新紀錄",
+    "search": "搜尋",
+    "language": "語言"
+  },
+  "kinds": {
+    "neighbor": "友鄰",
+    "critter": "生物",
+    "crop": "作物",
+    "forage": "採摘素材",
+    "furniture": "家具",
+    "clothing": "服裝",
+    "recipe": "配方",
+    "planetoid": "小行星",
+    "guide": "攻略"
+  },
+  "kindsPlural": {
+    "neighbor": "友鄰",
+    "critter": "生物",
+    "crop": "作物",
+    "forage": "採摘素材",
+    "furniture": "家具",
+    "clothing": "服裝",
+    "recipe": "配方",
+    "planetoid": "小行星",
+    "guide": "攻略"
+  },
+  "critterCategory": {
+    "fish": "魚",
+    "bug": "昆蟲",
+    "critter": "動物"
+  },
+  "season": {
+    "spring": "春季",
+    "summer": "夏季",
+    "autumn": "秋季",
+    "winter": "冬季"
+  },
+  "weather": {
+    "clear": "晴天",
+    "rain": "雨",
+    "snow": "雪",
+    "mist": "霧",
+    "starfall": "流星雨"
+  },
+  "biome": {
+    "meadow": "草原",
+    "forest": "森林",
+    "shore": "海岸",
+    "desert": "沙漠",
+    "tundra": "凍原",
+    "cavern": "洞穴",
+    "unknown": "尚未記錄"
+  },
+  "pronouns": {
+    "he": "他",
+    "she": "她",
+    "they": "TA"
+  },
+  "galaxy": {
+    "hexia": "禾夏星系",
+    "taffeh": "塔法星系"
+  },
+  "relation": {
+    "lovedBy": "喜愛這項的友鄰",
+    "likedBy": "有好感的友鄰",
+    "usedIn": "用於配方",
+    "craftedFrom": "製作素材",
+    "spawnsHere": "在這裡出現的生物",
+    "foundHere": "在這裡找得到的採摘素材"
+  },
+  "changeType": {
+    "added": "新增",
+    "updated": "更新",
+    "corrected": "修正",
+    "verified": "已驗證"
+  },
+  "common": {
+    "unknown": "未知",
+    "yes": "是",
+    "no": "否",
+    "addThis": "補上這項",
+    "addThisHint": "知道這個數值嗎？登入後補上吧。",
+    "curated": "人工整理",
+    "fromGame": "來自遊戲",
+    "rarity": "稀有度：{count} / 5",
+    "rarityUnknown": "稀有度未知",
+    "viewAll": "查看全部",
+    "allDay": "全天",
+    "anySeason": "任何季節",
+    "anyWeather": "任何天氣"
+  },
+  "theme": {
+    "label": "主題",
+    "starlight": "星光",
+    "daylight": "日光",
+    "switchTo": "切換為{theme}主題"
+  },
+  "furnitureCategory": {
+    "basic": "基礎家具",
+    "functional": "功能家具",
+    "fixtures": "硬裝",
+    "decor": "日常裝飾",
+    "greenery": "觀賞用植物",
+    "outdoor": "戶外",
+    "facilities": "設施",
+    "plants": "植物",
+    "other": "其他"
+  },
+  "clothingCategory": {
+    "top": "上身",
+    "bottom": "下身",
+    "dress": "連身裙",
+    "shoes": "鞋子",
+    "socks": "襪子",
+    "hat": "帽子",
+    "accessory": "飾品",
+    "bag": "包包",
+    "hair": "髮型",
+    "face": "臉部",
+    "other": "其他"
+  },
+  "shell": {
+    "skipToContent": "跳至主要內容",
+    "mainNav": "主導覽",
+    "quickNav": "快速導覽",
+    "database": "資料庫",
+    "community": "社群",
+    "more": "更多",
+    "moreTitle": "更多去處",
+    "close": "關閉",
+    "cancel": "取消",
+    "devPreview": "開發預覽",
+    "footerExplore": "探索",
+    "footerCommunity": "社群",
+    "footerMade": "由粉絲製作，獻給粉絲。",
+    "searchPlaceholder": "搜尋友鄰、魚、家具...",
+    "searchTriggerLong": "搜尋維基",
+    "searchClear": "清除搜尋",
+    "searchRecent": "最近的搜尋",
+    "searchClearRecentLong": "清除最近的搜尋",
+    "searchJump": "前往",
+    "searchNoResults": "找不到符合的結果：",
+    "searchNoResultsHint": "試試較短的關鍵字，或改為瀏覽分類。",
+    "searchError": "目前無法搜尋，請再試一次。",
+    "searchLoading": "搜尋中",
+    "searchResultCount": "筆結果",
+    "hintNavigate": "移動",
+    "hintOpen": "開啟",
+    "hintClose": "關閉",
+    "comingSoon": "即將推出",
+    "planned": "規劃中的內容",
+    "meanwhile": "在此之前",
+    "browseDatabase": "瀏覽維基",
+    "latestChanges": "最新資料變更",
+    "menu": "選單",
+    "sections": "分類",
+    "footerNav": "網站",
+    "stubEmptyGuides": "目前還沒有發布任何攻略。",
+    "stubEmptyTools": "目前還沒有可用的工具。",
+    "changeColumnDate": "日期",
+    "changePatch": "版本 {patch}",
+    "searchHint": "搜尋",
+    "phoneReset": "距離每日重置還有 {time}",
+    "phoneUser": "目前以 {name} 的身分登入",
+    "phoneContribute": "貢獻",
+    "phoneAccount": "你的帳號",
+    "phoneSignIn": "尚未登入。點此登入",
+    "menuAbout": "關於",
+    "menuApi": "API",
+    "menuKofi": "Ko-fi",
+    "footerKofi": "在 Ko-fi 上贊助",
+    "menuDiscord": "Discord",
+    "footerDiscord": "加入 Discord"
+  },
+  "notFound": {
+    "metaTitle": "找不到頁面",
+    "title": "迷失在群星之間",
+    "body": "這個頁面不存在，或該條目尚未經過驗證。",
+    "home": "回到首頁",
+    "search": "搜尋維基"
+  },
+  "stubs": {
+    "guides": {
+      "lead": "由社群撰寫的親切攻略，陪你在星球上生活。我們還在整理筆記，所以這個書架暫時是空的。",
+      "planned": {
+        "a": {
+          "title": "新手入門",
+          "body": "最初的幾天：該種什麼、該認識誰，以及什麼值得存錢買。"
+        },
+        "b": {
+          "title": "送禮攻略",
+          "body": "每位友鄰喜愛和有好感的禮物，並直接連結到各項物品的取得方式。"
+        },
+        "c": {
+          "title": "季節清單",
+          "body": "每個季節結束前該捕捉、種植和採摘的東西。"
+        }
+      }
+    },
+    "tools": {
+      "lead": "以資料庫為基礎的小型計算機與追蹤工具。等底層資料驗證完成後就會推出。",
+      "planned": {
+        "a": {
+          "title": "收集追蹤器",
+          "body": "把生物、作物和家具標記為已找到，看看還缺什麼，紀錄會存在你的瀏覽器裡。"
+        },
+        "b": {
+          "title": "製作計算機",
+          "body": "選出想要的家具，就能得到一份合併好的待收集素材清單。"
+        },
+        "c": {
+          "title": "現在有什麼出沒",
+          "body": "依季節、天氣和時段篩選生物，規劃下一趟行程。"
+        }
+      }
+    },
+    "changelog": {
+      "lead": "資料庫與遊戲的完整變更歷史，逐版本記錄。完整的時間軸即將推出。",
+      "planned": {
+        "a": {
+          "title": "版本時間軸",
+          "body": "每個遊戲版本新增或變更的所有內容，整理在同一頁。"
+        },
+        "b": {
+          "title": "條目歷史",
+          "body": "查看某個數值是何時取自遊戲、經人工修正，或在遊戲中驗證過。"
+        },
+        "c": {
+          "title": "訂閱",
+          "body": "不必手動回來查看，也能追蹤新條目與修正。"
+        }
+      }
+    }
+  },
+  "home": {
+    "heroTitle": "<em>星布谷地</em>的一切，盡在這裡。",
+    "heroLead": "《星布谷地》的社群維基與資料庫。友鄰、生物、家具、配方，以及星海中的每一顆小行星。",
+    "statArticles": "{count, plural, other {<n>#</n> 篇條目}}",
+    "statNeighbors": "{count, plural, other {<n>#</n> 位友鄰}}",
+    "statGallery": "{count, plural, other {<n>#</n> 筆萬象館條目}}",
+    "statPlanetoids": "{count, plural, other {<n>#</n> 顆小行星}}",
+    "todayTitle": "今天的星球",
+    "todayLead": "選擇你星球的季節、天氣和時間，看看現在有什麼出沒。你的選擇只會保存在這台裝置上。",
+    "season": "季節",
+    "time": "時間",
+    "weather": "天氣",
+    "clockFollowing": "正在跟隨你的時鐘",
+    "useClock": "使用我的時鐘",
+    "outCount": "現在有 {count, plural, other {# 筆條目}}出沒。",
+    "seeAll": "查看全部",
+    "showFewer": "顯示較少",
+    "noneAvailable": "範例資料中沒有在這些條件下出沒的項目。試試其他時間或天氣。",
+    "loading": "正在查看你的星球...",
+    "browseTitle": "瀏覽維基",
+    "pages": "{count, plural, other {# 頁}}",
+    "foundNote": "已找到 {count} 個",
+    "tileBlurb": {
+      "neighbors": "禮物、生日",
+      "gallery": "魚、昆蟲、作物",
+      "furniture": "套組、尺寸",
+      "clothing": "上身、帽子、鞋子",
+      "recipes": "素材",
+      "starsea": "環境、出沒生物",
+      "calendar": "生日、季節",
+      "news": "官方公告",
+      "guides": "新手入門、小技巧",
+      "tools": "每日追蹤、提醒",
+      "changelog": "各版本的變更",
+      "data": "商店、成就、親密度"
+    },
+    "neighborsAll": "全部 {count} 位友鄰",
+    "updatesTitle": "最近變更",
+    "updatesEmpty": "目前還沒有變更。",
+    "allChanges": "完整更新紀錄",
+    "resetTitle": "每日重置",
+    "resetIn": "距離每日重置的時間",
+    "resetAt": "你的伺服器每天在 {time} 開始新的一天。",
+    "birthdayTitle": "下一個生日",
+    "birthdayToday": "今天",
+    "birthdayTomorrow": "明天",
+    "birthdayIn": "{days} 天後",
+    "loves": "喜愛",
+    "birthdayThen": "接下來是 {date} 的<link>{name}</link>。",
+    "noBirthdays": "目前還沒有生日紀錄。",
+    "helpTitle": "幫忙充實維基",
+    "helpBody": "編輯功能已開放。用 Discord 登入，補上缺少的資料並修正錯誤。",
+    "helpUnknown": "{count, plural, other {還有 # 個頁面有未知的數值。}}",
+    "helpComplete": "每個頁面的數值都已記錄完整。",
+    "codesTitle": "兌換碼",
+    "codesLead": "點一下兌換碼，即可前往官方網站兌換。",
+    "codesMore": "兌換方式說明與回報兌換碼",
+    "bannersTitle": "目前的星海喚舟",
+    "bannersMore": "運作方式",
+    "bannersNone": "目前沒有進行中的限定喚舟。",
+    "bannerDays": "剩下 {count} 天",
+    "bannerHours": "{count, plural, other {剩下 # 小時}}",
+    "bannerSoon": "一小時內結束",
+    "bannerUntil": "至 {date}",
+    "helpStart": "開始貢獻"
+  },
+  "browse": {
+    "searchLabel": "依名稱篩選",
+    "clearSearch": "清除搜尋",
+    "sortLabel": "排序",
+    "viewLabel": "檢視",
+    "viewGrid": "格狀",
+    "viewList": "清單",
+    "filters": "篩選",
+    "filtersTitle": "篩選結果",
+    "closeFilters": "關閉篩選",
+    "clearAll": "全部清除",
+    "clearGroup": "清除",
+    "activeFilters": "使用中的篩選條件",
+    "searchChip": "搜尋",
+    "remove": "移除篩選條件",
+    "showResults": "顯示結果",
+    "emptyTitle": "還沒有符合的項目",
+    "emptyBody": "試試移除一個篩選條件，或搜尋其他內容。",
+    "nameColumn": "名稱",
+    "sortedAscending": "遞增排序",
+    "sortedDescending": "遞減排序",
+    "notApplicable": "不適用",
+    "details": "查看詳情",
+    "countAll": "<n>{total}</n> {noun}",
+    "countSome": "<n>{shown}</n> / {total} {noun}",
+    "growthDays": "{days, plural, other {# 天}}",
+    "growthRegrows": "{days, plural, other {# 天}}，可重複收成",
+    "notCraftable": "無法製作",
+    "hours": "{start} 至 {end}",
+    "viewLine": "依小行星",
+    "foundYes": "已找到",
+    "foundNo": "未找到",
+    "moreOptions": "還有 {count} 個",
+    "fewerOptions": "顯示較少",
+    "stationEmpty": "這裡還沒有任何紀錄",
+    "markColumn": "標記",
+    "directories": {
+      "neighbors": {
+        "noun": "位友鄰",
+        "intro": "所有可以搬到你星球的友鄰：生日、喜愛與反感的禮物、配音員、日常作息和親密度獎勵。",
+        "searchPlaceholder": "搜尋友鄰"
+      },
+      "gallery": {
+        "noun": "筆條目",
+        "intro": "所有的魚、昆蟲、動物、作物和採摘素材：在哪裡、什麼時候找得到，以及售價多少。",
+        "searchPlaceholder": "搜尋萬象館"
+      },
+      "furniture": {
+        "noun": "件家具",
+        "intro": "依套組與分類整理的所有家具，附上佔地大小與製作方式。",
+        "searchPlaceholder": "搜尋家具"
+      },
+      "clothing": {
+        "noun": "件服裝",
+        "intro": "依類型整理的所有服裝，附上圖片、所屬套裝、取得方式與售價。",
+        "searchPlaceholder": "搜尋服裝"
+      },
+      "recipes": {
+        "noun": "份配方",
+        "intro": "所有配方：能製作或烹飪出什麼、需要哪些素材或食材，以及如何學會。",
+        "searchPlaceholder": "搜尋配方"
+      },
+      "starsea": {
+        "noun": "顆小行星",
+        "intro": "星海中的小行星：環境、前往方式，以及住在那裡的生物。",
+        "searchPlaceholder": "搜尋小行星"
+      }
+    },
+    "labels": {
+      "sortCatalog": "預設順序",
+      "sortName": "名稱（A 到 Z）",
+      "sortNameDesc": "名稱（Z 到 A）",
+      "found": "已找到",
+      "sortPriceHigh": "售價（高到低）",
+      "sortPriceLow": "售價（低到高）",
+      "sortRarityHigh": "稀有度（高到低）",
+      "sortRarityLow": "稀有度（低到高）",
+      "sortBirthday": "生日（1 月到 12 月）",
+      "sortMaterials": "素材最少",
+      "sortCritters": "生物最多",
+      "sortCrittersFew": "生物最少",
+      "pronouns": "人稱代名詞",
+      "galaxy": "星系",
+      "birthday": "生日",
+      "birthdayMonth": "生日月份",
+      "loved": "喜愛",
+      "liked": "好感",
+      "disliked": "反感",
+      "unlock": "解鎖方式",
+      "type": "類型",
+      "rarity": "稀有度",
+      "buyPrice": "商店價格",
+      "sellPrice": "售價",
+      "seasons": "季節",
+      "season": "季節",
+      "weather": "天氣",
+      "hours": "出沒時間",
+      "where": "出沒地點",
+      "biome": "環境",
+      "growth": "成長",
+      "set": "套組",
+      "category": "分類",
+      "size": "尺寸",
+      "recipe": "配方",
+      "craftable": "可製作",
+      "crafts": "製作成品",
+      "materials": "素材",
+      "material": "使用素材",
+      "critters": "生物",
+      "forage": "採摘素材"
+    },
+    "showMore": "顯示更多（還有 {count} 個）"
+  },
+  "detail": {
+    "breadcrumb": "導覽路徑",
+    "details": "詳細資料",
+    "notes": "備註",
+    "pronouns": "人稱代名詞",
+    "galaxy": "星系",
+    "birthday": "生日",
+    "rarity": "稀有度",
+    "type": "類型",
+    "category": "分類",
+    "buyPrice": "商店價格",
+    "sellPrice": "售價",
+    "seedPrice": "種子價格",
+    "growthTime": "成長時間",
+    "regrows": "可重複收成",
+    "set": "套組",
+    "size": "尺寸",
+    "biome": "環境",
+    "materialCount": "素材",
+    "day": "天",
+    "days": "天",
+    "tiles": "格",
+    "acquisition": {
+      "neighbor": "如何相遇",
+      "critter": "出沒地點",
+      "crop": "種植方式",
+      "forage": "出沒地點",
+      "furniture": "取得方式",
+      "clothing": "取得方式",
+      "recipe": "素材",
+      "planetoid": "前往方式"
+    },
+    "season": "季節",
+    "time": "時間",
+    "weather": "天氣",
+    "learnedFrom": "學習來源",
+    "makes": "成品",
+    "noSpawn": "目前還沒有地點紀錄。",
+    "noMaterials": "目前還沒有素材紀錄。",
+    "notCraftable": "這項物品目前還沒有製作配方的紀錄。",
+    "growIn": "種植季節",
+    "lovedGifts": "喜愛的禮物",
+    "likedGifts": "有好感的禮物",
+    "dislikedGifts": "反感的禮物",
+    "noGifts": "目前還沒有禮物喜好的紀錄。",
+    "pager": "同分類的其他項目",
+    "previous": "上一個",
+    "next": "下一個",
+    "where": "地點",
+    "fishGroup": "魚",
+    "bugGroup": "昆蟲",
+    "critterGroup": "動物",
+    "nothingLives": "目前還沒有生物住在這裡的紀錄。",
+    "unknownNote": "表示這個數值尚未記錄。它不代表零，也不代表沒有。",
+    "tabArticle": "條目",
+    "tabHistory": "歷史",
+    "tabEdit": "編輯",
+    "tabPlanned": "規劃中，尚未開放",
+    "contents": "目錄",
+    "availability": "出沒條件",
+    "growing": "種植",
+    "crafting": "製作",
+    "giftsTitle": "禮物",
+    "whereTitle": "在哪裡找得到",
+    "whenTitle": "什麼時候出現",
+    "livesTitle": "住在這裡的生物",
+    "material": "素材",
+    "quantity": "數量",
+    "varies": "不固定，詳見下方",
+    "onPlaces": "在<places></places>",
+    "outDuring": "出沒時間為 <b>{ranges}</b>。",
+    "outAllDay": "一天中任何時間都會出沒。",
+    "onlyWeather": "只在這種天氣出現：{weather}。",
+    "anyWeatherNote": "任何天氣都會出現。",
+    "lead": {
+      "critter": "<b>{name}</b>是<i>星布谷地</i>中的{type}。",
+      "crop": "<b>{name}</b>是<i>星布谷地</i>中的一種作物。",
+      "forage": "<b>{name}</b>是<i>星布谷地</i>中的一種採摘素材。",
+      "neighborPlain": "<b>{name}</b>是<i>星布谷地</i>中的一位友鄰。",
+      "furniture": "<b>{name}</b>是<i>星布谷地</i>中的一件家具，屬於{category}分類。",
+      "clothing": "<b>{name}</b>是<i>星布谷地</i>中的一件服裝，屬於{category}分類。",
+      "recipe": "<b>{name}</b>是<i>星布谷地</i>中的一份製作配方。",
+      "planetoid": "<b>{name}</b>是<i>星布谷地</i>星海中的一顆{biome}小行星。",
+      "planetoidPlain": "<b>{name}</b>是<i>星布谷地</i>星海中的一個地點。",
+      "foundOn": "可以在<places></places>找到。",
+      "sells": "售價為 {price}。",
+      "birthday": "生日是 {date}。",
+      "loves": "喜愛<gifts></gifts>。",
+      "plantIn": "可以在{seasons}種植。",
+      "set": "屬於{set}套組。",
+      "makes": "可以做出<output></output>。",
+      "lives": "那裡記錄了 {count, plural, other {# 種生物與採摘素材}}。"
+    },
+    "critterNoun": {
+      "fish": "一種魚",
+      "bug": "一種昆蟲",
+      "critter": "一種動物"
+    },
+    "added": "新增",
+    "community": "社群新增",
+    "view3d": "以 3D 檢視",
+    "viewPicture": "回到圖片",
+    "tryOn": "試穿",
+    "openStudio": "在穿搭工作室中開啟"
+  },
+  "plate": {
+    "found": "已找到",
+    "markFoundShort": "標記為已找到",
+    "markFound": "將{name}標記為已找到",
+    "unmarkFound": "{name}已標記為已找到。移除標記",
+    "foundLabel": "已找到",
+    "planned": "規劃中"
+  },
+  "editor": {
+    "title": "貢獻",
+    "lead": "Miracle Parade 由玩家共同撰寫。任何人都可以建議修正、備註、新條目或攻略；編輯會在建議上線前先行檢查。",
+    "signIn": "用 Discord 登入",
+    "signInLead": "用 Discord 登入即可提出修改建議，不需要任何身分組。我們會保存你的 Discord 名稱和身分組，以及你在帳號頁面儲存的星球資料。",
+    "signOut": "登出",
+    "signedInAs": "目前以 <b>{name}</b> 的身分登入",
+    "accountOf": "貢獻，目前以 {name} 的身分登入",
+    "role": {
+      "member": "成員",
+      "editor": "編輯",
+      "admin": "管理員"
+    },
+    "unavailableTitle": "目前無法編輯",
+    "unavailableBody": "編輯服務沒有回應。維基的其他部分仍可正常使用。",
+    "retry": "再試一次",
+    "loading": "載入中…",
+    "unnamed": "未命名條目",
+    "cancel": "取消",
+    "more": "顯示更多",
+    "nameIn": "{language}名稱",
+    "moreLanguages": "更多語言（{count}）",
+    "tabs": {
+      "naming": "待命名",
+      "mine": "我的編輯",
+      "review": "審核",
+      "guide": "撰寫攻略",
+      "new": "新增條目"
+    },
+    "errors": {
+      "signedOut": "你已登出。請重新載入頁面並再次登入。",
+      "tooFast": "短時間內的變更太多了。請等一分鐘後再試。",
+      "generic": "操作沒有成功。請檢查連線後再試一次。",
+      "noEntry": "沒有選擇條目。請從條目頁面或待辦清單開啟此頁。"
+    },
+    "status": {
+      "pending": "審核中",
+      "approved": "已發布",
+      "rejected": "已退回",
+      "reverted": "已復原"
+    },
+    "action": {
+      "edit": "編輯",
+      "visibility": "公開狀態",
+      "revert": "復原",
+      "import": "匯入"
+    },
+    "fields": {
+      "name": "名稱",
+      "description": "說明",
+      "notes": "備註",
+      "pronouns": "人稱代名詞",
+      "galaxy": "星系",
+      "birthday": "生日",
+      "unlock": "解鎖方式",
+      "rarity": "稀有度",
+      "buyPrice": "商店價格",
+      "sellPrice": "售價",
+      "seedPrice": "種子價格",
+      "growthDays": "成長時間（天）",
+      "regrows": "可重複收成",
+      "setTheme": "套組",
+      "size": "尺寸",
+      "visibility": "公開狀態",
+      "slug": "頁面網址",
+      "category": "分類"
+    },
+    "visibility": {
+      "public": "公開",
+      "unnamed": "待命名",
+      "held": "暫緩公開",
+      "dormant": "休眠"
+    },
+    "diff": {
+      "empty": "（空白）",
+      "none": "沒有數值變更。",
+      "field": "欄位",
+      "before": "變更前",
+      "after": "變更後"
+    },
+    "revision": {
+      "unknownAuthor": "某人",
+      "byline": "{name}，{when}",
+      "bot": "由機器人送出",
+      "summary": "摘要：",
+      "reviewNote": "審核者 {name}："
+    },
+    "naming": {
+      "lead": "維基已經知道這些條目，但還不知道它們的名稱。請在遊戲中找到每一項，並依照遊戲顯示的文字原樣輸入名稱。條目的英文名稱通過審核後就會公開。",
+      "comment": "依遊戲內名稱命名",
+      "gameFile": "遊戲 ID",
+      "inReview": "{count, plural, other {# 筆編輯審核中}}",
+      "published": "已發布為<link>{name}</link>。",
+      "sent": "「{name}」已送出審核。",
+      "publish": "發布名稱",
+      "send": "送出審核",
+      "fullForm": "所有欄位",
+      "filter": "依類型篩選",
+      "all": "全部",
+      "empty": "沒有等待命名的條目。",
+      "count": "{count, plural, other {# 筆條目待命名}}",
+      "entryId": "條目"
+    },
+    "review": {
+      "lead": "編輯與機器人送出的編輯會在這裡等待。核准後就會發布；退回時，你的說明會傳回給作者。",
+      "empty": "沒有等待審核的編輯。",
+      "noteLabel": "退回原因（作者會看到）",
+      "confirmReject": "退回編輯",
+      "approve": "核准",
+      "reject": "退回…",
+      "openEntry": "開啟條目",
+      "approved": "已核准：對{name}的編輯已發布。",
+      "rejected": "已退回：對{name}的編輯已退還給作者。",
+      "seniorOnly": "只有編輯和管理員可以審核建議。"
+    },
+    "mine": {
+      "lead": "你送出的所有編輯，由新到舊排列。",
+      "empty": "你還沒有送出任何編輯。"
+    },
+    "history": {
+      "title": "歷史",
+      "empty": "這個條目沒有變更紀錄。",
+      "confirm": "要復原這項變更嗎？",
+      "revert": "復原"
+    },
+    "links": {
+      "article": "查看條目",
+      "edit": "編輯",
+      "history": "歷史"
+    },
+    "form": {
+      "title": "編輯條目",
+      "namesTitle": "名稱",
+      "namesHelp": "請依照遊戲在各語言中顯示的文字原樣輸入名稱。英文名稱也會決定頁面網址。",
+      "descriptionHelp": "遊戲本身對該條目的說明，與遊戲內顯示的相同。",
+      "notesHelp": "玩家的小技巧與觀察，僅限已上線的遊戲內容。以 Markdown 撰寫：以 ## 開頭的一行會在頁面上新增一個以該標題命名的段落，- 則是清單項目的開頭。",
+      "factsTitle": "資料",
+      "factsHelp": "每個欄位顯示的是維基目前顯示的數值。只有在已上線的遊戲顯示不同內容時才修改；清空欄位即可恢復為遊戲資料。",
+      "corrected": "已修正",
+      "invalid": "每個部分都請填入整數。",
+      "notInFiles": "不在遊戲資料中。",
+      "summary": "你修改了什麼？是在哪裡看到的？",
+      "summaryHint": "例如：在 1.0 版遊戲中確認",
+      "publish": "發布變更",
+      "send": "送出審核",
+      "noChanges": "目前還沒有任何變更。",
+      "publishHint": "你的變更會立即上線。",
+      "sendHint": "編輯會在你的變更上線前先行檢查。",
+      "published": "已發布。條目會在一分鐘內更新。",
+      "sent": "已送出審核。",
+      "pending": "{count, plural, other {這個條目有 # 筆編輯}}正在等待審核。",
+      "month": "月",
+      "day": "日",
+      "monthDay": "月 / 日",
+      "width": "寬度",
+      "depth": "深度"
+    },
+    "release": {
+      "title": "公開狀態",
+      "about": {
+        "public": "所有人都看得到這個條目。",
+        "unnamed": "在編輯輸入英文名稱之前不會顯示。",
+        "held": "在編輯於已上線的遊戲中確認之前不會顯示。",
+        "dormant": "目前在遊戲中無法取得。只有資料更新才能解除這個狀態。"
+      },
+      "moveTo": "變更為",
+      "reason": "原因",
+      "apply": "變更狀態",
+      "done": "公開狀態已變更。"
+    },
+    "languages": {
+      "eng": "英文",
+      "chs": "簡體中文",
+      "cht": "繁體中文",
+      "fra": "法文",
+      "deu": "德文",
+      "spa": "西班牙文",
+      "por": "葡萄牙文",
+      "rus": "俄文",
+      "jpn": "日文",
+      "kor": "韓文",
+      "tha": "泰文",
+      "vie": "越南文",
+      "ind": "印尼文",
+      "tur": "土耳其文",
+      "ita": "義大利文"
+    },
+    "guide": {
+      "newTitle": "撰寫攻略",
+      "intro": "攻略是一個獨立的頁面：標題、簡短摘要和正文。請根據你在已上線遊戲中看到的內容，用自己的話撰寫。請勿貼上遊戲或其他網站的文字或圖片。",
+      "titleField": "標題",
+      "titleHelp": "玩家會搜尋的字詞，例如「前期如何賺錢」。英文標題也會決定頁面網址。",
+      "descriptionField": "摘要",
+      "descriptionHelp": "用一兩句話說明攻略的內容。會顯示在清單和搜尋結果中。",
+      "notesField": "正文",
+      "notesHelp": "以 Markdown 撰寫：行首加上 ## 是段落標題，- 是清單項目，用 **粗體** 標示粗體，用 [文字](/gallery/some-entry) 連結到維基頁面。各段落會成為目錄。",
+      "detailsTitle": "詳細資料",
+      "preview": "預覽",
+      "sent": "你的攻略已送出審核。編輯核准後就會顯示在網站上。",
+      "published": "你的攻略已發布。",
+      "view": "閱讀攻略",
+      "keepEditing": "繼續編輯"
+    },
+    "add": {
+      "title": "新增條目",
+      "intro": "當某樣東西已經出現在上線的遊戲中、維基卻還沒有時使用，例如新版本的物品。請依照遊戲顯示的文字原樣輸入名稱，並只填寫你在遊戲中看到的內容。在下一次遊戲資料更新確認之前，該條目會標示為「社群新增」。",
+      "kind": "這是什麼？",
+      "creatureType": "生物種類",
+      "choose": "請選擇…",
+      "needsType": "請選擇生物種類後繼續。",
+      "sent": "你的條目已送出審核。編輯核准後就會顯示在網站上。",
+      "published": "條目已發布。"
+    }
+  },
+  "developers": {
+    "title": "開發者",
+    "lead": "Miracle Parade 上的所有內容也以免費、唯讀的 JSON API 提供。不需要金鑰，也不需要登入。用它來打造工具、機器人或追蹤器吧。",
+    "docsLink": "互動式 API 參考文件",
+    "startTitle": "快速開始",
+    "startBody": "每個網址都以相同的基底開頭，並以 JSON 回應。",
+    "kinds": "種類",
+    "endpointsTitle": "端點",
+    "endpoint": {
+      "list": "某個種類的所有條目。篩選參數：q、locale、category、sort、limit、offset。",
+      "one": "依 slug 取得單一條目。舊的 slug 會以重新導向回應，指向目前的 slug。",
+      "backlinks": "提到這個條目的其他條目。",
+      "byId": "依永久 id 取得最多 200 個條目，以逗號分隔。",
+      "search": "跨所有種類依名稱搜尋。",
+      "updates": "網站的更新紀錄，由新到舊排列。",
+      "calendar": "季節日期與作物行情時段。",
+      "news": "每一則官方公告，每篇官方貼文一個條目，由新到舊排列。`since` 只會回傳較新的項目。",
+      "officialPosts": "遊戲官方 X 帳號的最新貼文：標題、簡短節錄和貼文連結。",
+      "export": "在一次回應中取得所有種類的所有公開條目。"
+    },
+    "rulesTitle": "運作方式",
+    "rule": {
+      "open": "任何網站都可以從瀏覽器呼叫它。請求不會帶有 cookie。",
+      "limit": "每個位址每分鐘 300 次請求，依端點分別計算；完整匯出為每小時 10 次。超過限制時會收到 429，並附上 Retry-After 標頭。",
+      "cache": "回應可能會快取一分鐘。需要整份資料時，請呼叫一次匯出，不要逐頁抓取。",
+      "ids": "條目的 id 永遠不會改變；slug 則可能隨名稱變更。請儲存 id。",
+      "locales": "文字是以語系為鍵的物件：eng 和 jpn。",
+      "released": "只提供遊戲中已上線的內容。"
+    },
+    "termsTitle": "使用條款",
+    "term": {
+      "credit": "請在使用者看得到的地方註明來源 miracleparade.com。",
+      "unofficial": "這是非官方的粉絲專案。《星布谷地》及其名稱屬於 HoYoverse；請勿將這些資料呈現為官方資料。",
+      "noArt": "條目會附上遊戲圖示的網址，這些圖示屬於 HoYoverse；部分條目還會附上一句引自遊戲的短句。API 不提供遊戲中較長的文字說明。",
+      "changes": "/v1 底下的路徑不會在未經通知的情況下改變結構。可能會新增欄位。"
+    }
+  },
+  "privacy": {
+    "title": "隱私權",
+    "lead": "Miracle Parade 盡可能少保存與你有關的資料。以下就是全部。",
+    "reading": {
+      "title": "瀏覽網站",
+      "body": "不需要帳號，也沒有廣告。我們使用 Google Tag Manager 載入 Google Analytics 的訪客統計，以便了解哪些頁面有人閱讀。載入後，Google 的指令碼可能會設定 cookie，並收到你的網路位址和瀏覽器的基本資訊。"
+    },
+    "analytics": {
+      "title": "分析選項",
+      "body": "如果你瀏覽器的時區位於歐盟、歐洲經濟區、英國或瑞士，或是我們無法判斷所在位置，在你於頁面底部的橫列中選擇「允許」之前，不會載入任何來自 Google 的內容。選擇「不用了，謝謝」就永遠不會載入。在其他地區，除非你關閉，否則都會載入。你的選擇會以單純的是或否儲存在瀏覽器的儲存空間中，不會傳送給我們。無論你在哪裡，都可以在這裡查看並變更。"
+    },
+    "browser": {
+      "title": "你的清單",
+      "body": "你標記為已找到的項目、星球名稱、你選擇的星球和每日清單都會儲存到你的帳號，讓它們在不同裝置間同步；其他人都看不到。登入期間，瀏覽器中會保留一份副本，登出時清除。如果你開啟重置提醒，我們會儲存瀏覽器提供給我們、用來向該裝置傳送通知的位址，並在你關閉提醒時刪除。"
+    },
+    "signIn": {
+      "title": "登入",
+      "body": "登入透過 Discord 進行。我們會儲存你的 Discord id、使用者名稱、頭像和你在我們 Discord 伺服器中的身分組，以及一個讓你保持登入的 cookie。我們永遠看不到你的密碼或電子郵件地址。"
+    },
+    "edits": {
+      "title": "編輯",
+      "body": "你對維基所做的變更是公開的，並會顯示你的 Discord 使用者名稱。"
+    },
+    "api": {
+      "title": "速率限制",
+      "body": "為了防止濫用，伺服器會以一分鐘為單位計算每個網路位址的請求數。一般的伺服器記錄也可能短暫記錄位址。"
+    },
+    "none": {
+      "title": "分享",
+      "body": "我們不會出售任何與你有關的資料。訪客統計如上所述由 Google 處理，且僅在分析功能開啟時進行；除此之外不會與任何人分享。"
+    },
+    "removal": {
+      "title": "刪除",
+      "body": "在 Miracle Parade 的 Discord 伺服器中告訴管理員，你的帳號就會被刪除。"
+    }
+  },
+  "about": {
+    "title": "關於 Miracle Parade",
+    "description": "Miracle Parade 是什麼、為什麼存在、數據從哪裡來，以及如何幫忙。一個非官方的《星布谷地》社群維基、資料庫與公開 API。",
+    "lead": "Miracle Parade 是非官方的《星布谷地》社群維基、資料庫與公開 API。可以免費閱讀，也可以免費用來開發。",
+    "whyTitle": "為什麼存在",
+    "whyBody": "這個網站是我寫給妻子的一封數位情書，她很愛這款遊戲。我為她打造了這個網站，並保持開放，讓其他同樣喜愛這款遊戲的人也能使用。",
+    "insideTitle": "網站上有什麼",
+    "inside": {
+      "entries": {
+        "title": "附圖片的條目",
+        "body": "每位友鄰、每種生物、每件家具、每套服裝、每份配方和每顆小行星都有自己的頁面。"
+      },
+      "data": {
+        "title": "資料表",
+        "body": "商店、成就、大小和其他可以排序與搜尋的清單。"
+      },
+      "guides": {
+        "title": "攻略",
+        "body": "由玩家撰寫，從新手入門到進階細節都有。"
+      },
+      "dailies": {
+        "title": "每日追蹤",
+        "body": "一份會在每日重置時自動清空的檢查清單。"
+      },
+      "calendar": {
+        "title": "行事曆",
+        "body": "生日、季節和行情時段。"
+      },
+      "news": {
+        "title": "消息",
+        "body": "遊戲的相關公告，集中在同一個地方。"
+      }
+    },
+    "honestTitle": "如何確保資料可靠",
+    "honest": {
+      "numbers": "數據來自已上線的遊戲，而不是猜測。",
+      "tips": "歡迎社群分享小技巧。每天在玩的人知道數據看不出來的事。",
+      "edits": "任何用 Discord 登入的人都可以對任何頁面提出修改建議，每則建議都會先由編輯審核後才顯示。",
+      "changes": "網站上的變更都列在<changelog>更新紀錄</changelog>中。"
+    },
+    "openTitle": "開放的 API，開放的程式碼",
+    "openApi": "網站上的所有內容也透過免費的公開 API 提供，不需要金鑰，也不需要登入。<developers>開發者頁面</developers>說明了使用方式。",
+    "openCode": "程式碼以非商業授權在 <github>GitHub</github> 上公開，你可以閱讀、從中學習，也可以架設自己的版本。",
+    "helpTitle": "如何幫忙",
+    "help": {
+      "edits": "頁面有錯誤或缺少內容時，請<contribute>提出修改建議</contribute>。",
+      "guides": "針對你熟悉的主題<contribute>撰寫攻略</contribute>。",
+      "issues": "到 <issues>GitHub 開 issue</issues> 回報問題。"
+    },
+    "privacyNote": "網站盡可能少保存與你有關的資料。<privacy>隱私權頁面</privacy>列出了全部內容。",
+    "fanTitle": "粉絲網站",
+    "fanBody": "Miracle Parade 是粉絲網站，與 HoYoverse 沒有任何關聯。《星布谷地》及其名稱與美術皆屬於 HoYoverse。"
+  },
+  "seo": {
+    "entity": "{name}是《{game}》中的{kind}。",
+    "sells": "售價為 {price}。",
+    "more": "出沒地點、價格和所有細節，都在社群維基 Miracle Parade。",
+    "home": "首頁"
+  },
+  "guides": {
+    "lead": "《星布谷地》的攻略、小技巧和檢查清單，由玩家撰寫並持續更新。",
+    "write": "撰寫攻略",
+    "empty": "目前還沒有發布任何攻略。來當第一個撰寫的人吧。",
+    "updated": "更新於 {date}",
+    "by": "作者：{names}",
+    "contents": "目錄",
+    "noBody": "這篇攻略目前在任何語言中都還沒有內容。",
+    "footer": "攻略由社群撰寫。",
+    "edit": "編輯這篇攻略",
+    "history": "歷史",
+    "communityTag": "社群",
+    "note": "任何用 Discord 登入的人都可以撰寫或改善攻略。建議會先由編輯審核後才顯示。",
+    "titleSuffix": "攻略",
+    "category": {
+      "basics": "新手入門",
+      "collecting": "收集",
+      "money": "賺錢",
+      "neighbors": "友鄰",
+      "decorating": "裝飾與建造",
+      "events": "活動與季節",
+      "other": "其他攻略"
+    }
+  },
+  "data": {
+    "lead": "直接取自已上線遊戲資料的表格：商店商品與價格、成就、親密度數值等等。每張表格也都能透過公開 API 取得。",
+    "empty": "目前還沒有新增任何資料表。",
+    "rows": "{count, plural, other {# 列}}",
+    "description": "《{game}》的{name}：一張取自已上線遊戲資料、共 {count} 列的表格。",
+    "source": "{count, plural, other {# 列}}，取自已上線遊戲的資料。",
+    "json": "以 JSON 取得這張表格",
+    "sections": "段落",
+    "filter": "篩選這張表格",
+    "shownAll": "{total} 列",
+    "shownSome": "{shown} / {total} 列",
+    "noMatch": "這張表格中沒有符合的項目。",
+    "showMore": "顯示更多（還有 {count} 列）",
+    "onEntry": "資料表中的內容",
+    "seeTable": "查看完整表格",
+    "anyTime": "一天中任何時間",
+    "chapter": "第 {n} 章",
+    "entryTitle": {
+      "neighbor-routines": "日常作息",
+      "neighbor-homes": "米友家裝",
+      "neighbor-stories": "故事",
+      "neighbor-requests": "委託",
+      "creature-sizes": "大小",
+      "islets": "星嶼",
+      "furniture-sets": "同套組的其他項目",
+      "outfit-sets": "同套裝的其他項目"
+    },
+    "groups": {
+      "neighbors": "友鄰",
+      "creatures": "生物與收集",
+      "farming": "種植與烹飪",
+      "home": "居家與造型",
+      "starsea": "星海與季節",
+      "shops": "商店與物品",
+      "activities": "可以做的事",
+      "more": "更多"
+    }
+  },
+  "install": {
+    "title": "把 Miracle Parade 放到主畫面",
+    "lead": "像 App 一樣開啟，不需要下載任何東西。",
+    "iosShare": "點一下 Safari 底部的<b>分享</b> <icon></icon>",
+    "iosAdd": "選擇<b>加入主畫面</b>",
+    "androidMenu": "點一下瀏覽器上方的<b>選單</b> ⋮",
+    "androidAdd": "選擇<b>新增至主畫面</b>",
+    "later": "暫時不要",
+    "done": "知道了",
+    "install": "加入",
+    "iosShareOther": "點一下瀏覽器網址列或選單中的<b>分享</b> <icon></icon>",
+    "link": "加入主畫面"
+  },
+  "daily": {
+    "pageTitle": "每日追蹤",
+    "title": "每日追蹤",
+    "lead": "把今天做完的事打勾。清單會在每日重置時自動清空。",
+    "progress": "今日進度",
+    "allDone": "今天全部完成了",
+    "resetsIn": "距離重置",
+    "yoursTitle": "你自己的任務",
+    "yoursPlaceholder": "你每天都會做的事",
+    "add": "新增",
+    "yoursSignIn": "登入後即可在清單中加入自己的任務。",
+    "yoursFull": "你已經有 {count} 項自己的任務，這是清單的上限。",
+    "signIn": "登入",
+    "remove": "移除{task}",
+    "savedAccount": "已儲存到你的帳號，清單會在不同裝置間同步。",
+    "savedBrowser": "你的勾選紀錄保存在這個瀏覽器中。登入後即可保存到帳號。",
+    "alertsTitle": "重置提醒",
+    "alertsOn": "開啟提醒",
+    "alertsOff": "關閉提醒",
+    "alertsSignIn": "登入後即可在每日重置時收到通知。",
+    "alerts": {
+      "off": "每日重置時，在這台裝置上收到通知。",
+      "on": "這台裝置已開啟提醒。每次每日重置時你都會收到一則通知。",
+      "blocked": "你的瀏覽器設定封鎖了這個網站的通知。請在設定中允許後再回來。",
+      "unsupported": "這個瀏覽器無法顯示來自網站的通知。在 iPhone 上，請先把 Miracle Parade 加入主畫面，再從主畫面開啟。",
+      "unavailable": "目前無法使用提醒功能。"
+    },
+    "tasks": {
+      "water": {
+        "title": "為作物和花澆水",
+        "hint": "每天澆水能讓作物持續成長，也讓花有機會培育出新花。"
+      },
+      "glenn": {
+        "title": "逛逛格連商店",
+        "hint": "看看今天的商品，並賣掉多餘的收穫。"
+      },
+      "diy": {
+        "title": "格連的每日手工委託",
+        "hint": "他每天的製作委託。"
+      },
+      "stardash": {
+        "title": "星訂單",
+        "hint": "在你的手機上。"
+      },
+      "neighbors": {
+        "title": "和友鄰聊天",
+        "hint": "聊聊天，並送禮物提升親密度。"
+      },
+      "mors": {
+        "title": "墨爾斯的每日知識問答",
+        "hint": "萬象館建好之後。"
+      },
+      "footprints": {
+        "title": "足跡手冊",
+        "hint": "完成今天的足跡任務。"
+      },
+      "pass": {
+        "title": "領取每日的星生露芽",
+        "hint": "如果你有種星月卡。"
+      },
+      "market": {
+        "title": "查看作物收購行情",
+        "hint": "在星空街市。"
+      }
+    }
+  },
+  "toolsPage": {
+    "title": "工具",
+    "lead": "以維基為基礎的小幫手：每日檢查清單、花朵培育計算機、禮物查詢、活動時鐘、行事曆、資料表和捷徑。",
+    "main": "從這裡開始",
+    "items": {
+      "dailies": {
+        "title": "每日追蹤",
+        "body": "把今天做完的事打勾、加入自己的任務，並在每日重置時收到提醒。"
+      },
+      "flowers": {
+        "title": "花朵培育",
+        "body": "選一個顏色，看看該買哪些種子、該把什麼種在一起。"
+      },
+      "gifts": {
+        "title": "禮物查詢",
+        "body": "每位友鄰喜愛、有好感和反感的東西。"
+      },
+      "events": {
+        "title": "活動時鐘",
+        "body": "每日重置與即將結束項目的倒數計時。"
+      },
+      "calendar": {
+        "title": "行事曆",
+        "body": "生日、季節和行情時段。"
+      },
+      "data": {
+        "title": "資料表",
+        "body": "商店、成就、大小等等。"
+      },
+      "codes": {
+        "title": "兌換碼",
+        "body": "一點即達官方兌換頁面的連結。"
+      },
+      "planet": {
+        "title": "我的星球",
+        "body": "你的友鄰和你找到的東西。"
+      },
+      "voyage": {
+        "title": "星海旅行",
+        "body": "每座星嶼、等級機率、住在那裡的生物，以及該帶誰同行。"
+      },
+      "studio": {
+        "title": "穿搭工作室",
+        "body": "以 3D 試穿服裝和整套套裝。"
+      }
+    }
+  },
+  "flowers": {
+    "title": "花朵培育",
+    "pageTitle": "花朵培育計算機",
+    "lead": "選擇一種花和想要的顏色，看看該買哪些種子、該把什麼種在什麼旁邊。或者選擇你已經有的兩種顏色，看看能培育出什麼。",
+    "species": "花",
+    "modeLabel": "你想知道什麼？",
+    "modeWant": "我想要這個顏色",
+    "modeHave": "我有這兩種",
+    "targetLabel": "想要的顏色",
+    "pickTarget": "請選擇想要的顏色。",
+    "seedTag": "以種子販售",
+    "soldAsSeed": "{name}以種子販售。買種子來種就好，不需要培育。",
+    "alsoBred": "也可以透過培育取得：",
+    "unpublished": "還沒有人公開{name}的培育方式。",
+    "recipe": "配方 {number} / {total}",
+    "step": "步驟 {number}",
+    "plus": "加上",
+    "gives": "得到",
+    "seedsToBuy": "要買的種子",
+    "missingParent": "還沒有人公開{name}的培育方式，所以只有在你已經有一株時，這條路線才行得通。",
+    "parentA": "第一株親本",
+    "parentB": "第二株親本",
+    "pickColor": "選擇顏色",
+    "pickTwo": "選擇兩種顏色，看看能培育出什麼。",
+    "noPairing": "這兩種顏色目前沒有已知的配對。",
+    "noPairs": "目前還沒有培育配對。",
+    "noPairsSpecies": "還沒有人公開{name}的培育配對。",
+    "howTitle": "培育的運作方式",
+    "how": {
+      "same": "只有兩株同種的花才能培育。",
+      "plant": "把兩株親本種在相鄰的位置，並在旁邊留一格可種植的空地。",
+      "water": "每天為它們澆水。新的花會在隔天出現在空地上。",
+      "helper": "訪客或友鄰幫你的花澆水可以提高機率。",
+      "bud": "有時長出來的不是新顏色，而是親本其中一種顏色的花苞。",
+      "revert": "稀有顏色在多次採收後可能會變回親本的顏色。"
+    },
+    "credit": "這些配對整理自社群攻略。",
+    "fullTable": "查看完整表格"
+  },
+  "gifts": {
+    "title": "禮物查詢",
+    "pageTitle": "禮物查詢",
+    "lead": "查看每位友鄰喜愛、有好感和反感的東西，或是查詢某樣禮物，看看誰想要。",
+    "viewLabel": "查詢方式",
+    "byNeighbor": "依友鄰",
+    "byGift": "依禮物",
+    "pickNeighbor": "友鄰",
+    "openPage": "開啟{name}的頁面",
+    "loved": "喜愛",
+    "liked": "好感",
+    "alsoLikes": "也有好感",
+    "dislikes": "反感",
+    "lovedBy": "喜愛這項的友鄰",
+    "likedBy": "有好感的友鄰",
+    "dislikedBy": "反感的友鄰",
+    "search": "輸入物品或喜好",
+    "count": "{shown} / {total}",
+    "noMatch": "沒有符合的禮物或喜好。",
+    "showAll": "顯示全部（還有 {count} 個）",
+    "noData": "尚無禮物資料",
+    "empty": "目前還沒有新增任何禮物喜好。"
+  },
+  "events": {
+    "title": "活動時鐘",
+    "pageTitle": "活動時鐘：重置、喚舟與季節的倒數計時",
+    "lead": "遊戲中所有已知開始或結束時間的項目，由近到遠排列，並以你自己的時區倒數。",
+    "loading": "正在讀取你的時鐘...",
+    "listTitle": "即將到來",
+    "dailyReset": "每日重置",
+    "marketTitle": "作物行情",
+    "kind": {
+      "banner": "喚舟",
+      "season": "季節",
+      "market": "行情",
+      "reset": "重置"
+    },
+    "phase": {
+      "ends": "距離結束",
+      "starts": "距離開始",
+      "next": "距離下一次"
+    },
+    "more": {
+      "banner": "星海喚舟的運作方式",
+      "season": "季節日期",
+      "market": "行情時段",
+      "reset": "每日追蹤"
+    },
+    "leftDays": "{days} 天 {hours} 小時 {minutes} 分",
+    "leftHours": "{hours} 小時 {minutes} 分",
+    "leftMinutes": "{minutes} 分",
+    "leftNow": "不到一分鐘",
+    "localNote": "時間以你裝置的時區顯示。重置、季節和行情時段則依照你在上方選擇的遊戲伺服器。",
+    "birthdaysTitle": "未來 {days} 天內的生日",
+    "birthdaysNone": "未來 {days} 天內沒有友鄰過生日。",
+    "birthdaysAll": "行事曆上的所有生日"
+  },
+  "consent": {
+    "label": "分析選項",
+    "body": "本網站使用 Google Analytics 統計造訪次數。可以嗎？詳情請見<link>隱私權頁面</link>。",
+    "allow": "允許",
+    "decline": "不用了，謝謝",
+    "loading": "正在讀取你的設定...",
+    "choiceLabel": "分析選項",
+    "statusYes": "這個瀏覽器已開啟分析功能。",
+    "statusNo": "這個瀏覽器已關閉分析功能。",
+    "statusAsk": "你還沒有做出選擇。在你允許之前，分析功能會保持關閉。",
+    "statusDefault": "你還沒有做出選擇。除非你關閉，否則這個瀏覽器的分析功能是開啟的。",
+    "choiceNote": "這個選擇只會保存在這個瀏覽器中。你隨時可以在這裡變更。"
+  },
+  "server": {
+    "label": "伺服器",
+    "names": {
+      "america": "美洲",
+      "europe": "歐洲",
+      "asia": "亞洲",
+      "tw": "臺港澳"
+    }
+  },
+  "changes": {
+    "lead": "《星布谷地》維基 Miracle Parade 新增與變更的內容，由新到舊排列：新頁面、工具、資料表和修正。",
+    "siteTitle": "網站更新",
+    "entriesTitle": "條目變更"
+  },
+  "voyage": {
+    "title": "星海旅行",
+    "pageTitle": "星海旅行：每座星嶼、住在那裡的生物，以及該帶誰同行",
+    "lead": "三個星海區域中的全部 36 座星嶼：每座星嶼是什麼樣的地方、何時出現、等級機率、主打的生物與特產，以及最適合帶哪些友鄰同行。",
+    "note": "主打生物與特產是遊戲在每座星嶼上預覽的項目；其他常見的生物也可能出現。星嶼會以數種品質等級之一出現，等級機率就是各等級的出現機率，取自遊戲資料。夥伴推薦是依照每位友鄰的採集能力與星嶼種類配對而成。",
+    "empty": "星嶼清單尚未匯入。",
+    "zones": "星海區域",
+    "filter": "尋找星嶼、生物或物品",
+    "allKinds": "所有種類",
+    "noMatch": "這個區域中沒有符合的星嶼。",
+    "tiers": "等級機率",
+    "tier": "等級 {n}",
+    "creatures": "主打生物",
+    "specialties": "星嶼特產",
+    "companions": "最適合{skill}的夥伴",
+    "encounters": "邂逅星嶼",
+    "encountersLead": "旅行途中可能遇見友鄰的小型星嶼。",
+    "view": {
+      "chart": "星圖",
+      "list": "清單",
+      "map": "地圖"
+    },
+    "chartNote": "這是該區域的星圖，不是真正的地圖：遊戲在每次旅行時都會隨機配置星嶼。點一下星嶼，看看上面有什麼。",
+    "schematic": "示意位置：星嶼是在區域內圍繞你的車站平均分布，並非遊戲中的實際位置。"
+  },
+  "model": {
+    "loading": "正在載入 3D 模型…",
+    "unavailable": "目前無法使用 3D 模型。",
+    "hint": "拖曳可旋轉，捲動或雙指縮放可調整大小",
+    "piecesMissing": "{count, plural, other {有 # 個部件無法載入}}"
+  },
+  "studio": {
+    "title": "穿搭工作室",
+    "pageTitle": "穿搭工作室：以 3D 試穿服裝和套裝",
+    "lead": "為角色穿上維基中的任何服裝，並以 3D 旋轉檢視。可以一件一件挑，也可以一鍵穿上整套套裝。網址列中的連結永遠保存著目前的造型，方便你分享。",
+    "stageLabel": "穿著所選服裝的角色",
+    "sets": "套裝",
+    "setsHint": "點一下套裝，即可穿上其中所有單品。",
+    "moreSets": "再顯示 {count} 套",
+    "fewerSets": "顯示較少",
+    "pieces": "單品",
+    "none": "無",
+    "wearing": "目前穿著",
+    "takeOff": "脫下{name}",
+    "reset": "重設",
+    "copyLink": "複製連結",
+    "copied": "已複製連結",
+    "useMine": "使用我的角色",
+    "makeMine": "設定我的角色",
+    "seeSet": "查看角色穿上這套的樣子",
+    "onCharacter": "穿在角色身上",
+    "look": "外觀"
+  },
+  "look": {
+    "skin": "膚色",
+    "hairColor": "髮色",
+    "eyeColor": "瞳色",
+    "ownColor": "自訂顏色"
+  }
+}

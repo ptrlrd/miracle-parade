@@ -2,6 +2,7 @@ import json
 
 from sqlalchemy import select
 
+from app.config import Settings
 from app.kinds import ENTITY_KINDS
 from app.models import Entity
 from app.services.importer import import_data
@@ -360,3 +361,53 @@ def test_data_tables_are_searchable_and_linked_from_entries(db, anon, seeded):
         }
     ]
     assert anon.get("/api/search", params={"q": "shop"}).json()["data"][0]["href"] == "/data/shops"
+
+
+GAME_LOCALES = [
+    "eng",
+    "chs",
+    "cht",
+    "fra",
+    "deu",
+    "spa",
+    "por",
+    "rus",
+    "jpn",
+    "kor",
+    "tha",
+    "vie",
+    "ind",
+    "tur",
+    "ita",
+]
+
+
+def test_every_game_language_is_a_locale(anon, monkeypatch):
+    assert anon.get("/v1").json()["locales"] == GAME_LOCALES
+    monkeypatch.delenv("MP_LOCALES")
+    assert Settings().locale_list == GAME_LOCALES
+    monkeypatch.setenv("MP_LOCALES", "eng, jpn")
+    assert Settings().locale_list == ["eng", "jpn"]
+
+
+def test_names_are_found_in_any_locale_and_text_falls_back_to_english(anon, seeded, db):
+    koi = db.scalar(select(Entity).where(Entity.key == "critter.starlit-koi"))
+    koi.name = {**koi.name, "fra": "Carpe étoilée", "kor": "별빛 잉어"}
+    db.commit()
+
+    def first(query: str, lang: str) -> dict:
+        return anon.get(f"/api/search?q={query}&lang={lang}").json()["groups"][0]["results"][0]
+
+    assert first("carpe", "fra")["name"] == "Carpe étoilée"
+    assert first("carpe", "eng")["name"] == "Starlit Koi"
+    assert first("별빛", "jpn")["name"] == "ほしあかりゴイ"
+    assert first("ほしあかり", "kor")["name"] == "별빛 잉어"
+    german = first("starlit", "deu")
+    assert (german["name"], german["slug"]) == ("Starlit Koi", "starlit-koi")
+    assert anon.get("/api/search?q=starlit&lang=deu").json()["locale"] == "deu"
+    assert anon.get("/api/search?q=starlit&lang=xyz").json()["locale"] == "eng"
+    assert [e["slug"] for e in anon.get("/api/critter?q=étoilée").json()] == ["starlit-koi"]
+    assert [e["slug"] for e in anon.get("/api/critter?q=잉어&locale=tha").json()] == ["starlit-koi"]
+    by_name = anon.get("/api/critter?sort=name&locale=fra").json()
+    assert [e["slug"] for e in by_name] == ["starlit-koi", "ember-firefly"]
+    assert anon.get("/v1/export").json()["critter"][0]["name"]["fra"] == "Carpe étoilée"

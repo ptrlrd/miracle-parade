@@ -1,0 +1,1360 @@
+{
+  "site": {
+    "name": "Miracle Parade",
+    "tagline": "Petit Planet için topluluk vikisi ve veritabanı",
+    "description": "Petit Planet için hayranların hazırladığı, resmi olmayan viki ve veritabanı: komşular, canlılar, mahsuller, mobilyalar, tarifler ve gezegencikler.",
+    "disclaimer": "Miracle Parade resmi olmayan bir hayran sitesidir. HoYoverse veya miHoYo ile bağlantılı değildir; onlar tarafından onaylanmamış ve desteklenmemiştir. Petit Planet ve ilgili tüm adlar, kendi sahiplerinin ticari markalarıdır.",
+    "sampleDataNotice": "Geliştirme önizlemesi: tüm kayıtlar yer tutucu örnek verilerdir.",
+    "developers": "Geliştiriciler ve API",
+    "privacy": "Gizlilik",
+    "about": "Hakkında",
+    "homeTitle": "Petit Planet Vikisi ve Veritabanı"
+  },
+  "calendar": {
+    "lead": "Petit Planet'te komşuların doğum günleri, mevsimler, mahsul pazarı dönemleri ve yılın yalnızca belirli zamanlarında ortaya çıkan canlılar.",
+    "birthdays": "Doğum günleri",
+    "noBirthdays": "Doğum günü yok",
+    "seasons": "Mevsimler",
+    "seasonsLead": "Oyunun kendi takvimine göre her mevsimin tarihleri.",
+    "season": "Mevsim",
+    "from": "Başlangıç",
+    "to": "Bitiş",
+    "seasonal": "Mevsimlik canlılar",
+    "seasonalLead": "Yalnızca bazı mevsimlerde görülen canlılar. Geri kalan her şey yıl boyu ortadadır.",
+    "market": "Mahsul pazarı",
+    "marketLead": "Her pazar döneminde öne çıkan mahsuller.",
+    "when": "Ne zaman",
+    "crops": "Öne çıkan mahsuller",
+    "noDates": "Örnek verilerde mevsim ve pazar tarihleri yüklenmez."
+  },
+  "planet": {
+    "setMine": "Bu benim gezegenim",
+    "isMine": "Gezegenim",
+    "showMine": "Yalnızca {name} gezegeninde bulunanları göster",
+    "pick": "Hangi gezegeni seçtiğini vikiye söyle, sana yalnızca orada bulunanları göstersin:"
+  },
+  "account": {
+    "title": "Hesabın",
+    "signIn": "Oturum aç",
+    "yours": "Hesabın, {name} olarak oturum açıldı",
+    "open": "Oturum aç veya hesabını görüntüle",
+    "lead": "Discord üzerinden tek bir hesap. Ayrıca kayıt olmak gerekmez: ilk kez oturum açtığında hesabın oluşturulur. Gezegenini, komşularını ve bulduklarını takip etmek için bir hesaba ihtiyacın var.",
+    "whatTitle": "Hesap ne işe yarar",
+    "whatEdit": "Herhangi bir sayfa için düzenleme veya yeni bir sayfa önermek. Her öneri yayınlanmadan önce bir editör tarafından kontrol edilir.",
+    "whatLists": "Gezegenini takip etmek: adı, komşuların ve buldukların, oturum açtığın her cihazda.",
+    "kept": "Discord adını, rolünü ve buraya kaydettiğin gezegen bilgilerini saklarız.",
+    "toContribute": "Katkı sayfalarına git",
+    "unavailable": "Oturum açma hizmetine şu anda ulaşılamıyor.",
+    "planetTitle": "Gezegenim",
+    "planetLead": "Kendi gezegenini takip et. Bunu yalnızca sen görebilirsin.",
+    "planetName": "Gezegen adı",
+    "planetNamePlaceholder": "Ona ne ad verdin?",
+    "planetGalaxy": "Başlangıç galaksisi",
+    "planetGalaxyNone": "Seçilmedi",
+    "planetNeighbors": "Gezegenimdeki komşular",
+    "planetNeighborsCount": "{count} / {total}",
+    "planetNeighborsHint": "Eklemek veya çıkarmak için bir komşuya dokun.",
+    "savedAccount": "Hesabına kaydedildi. Oturum açtığın her cihazda seninle gelir ve oturumu kapattığında bu tarayıcıdan silinir.",
+    "progressTitle": "Koleksiyon ilerlemesi",
+    "progressLead": "Sitede listelenen her şeyin içinden bulundu olarak işaretlediklerin.",
+    "progressOverall": "Genel",
+    "progressCount": "{found} / {total}",
+    "progressFound": "{found} bulundu",
+    "progressPercent": "%{percent}",
+    "tabsLabel": "Hesap bölümleri",
+    "tabs": {
+      "collection": "Koleksiyon",
+      "planet": "Gezegenim",
+      "character": "Karakterim",
+      "account": "Hesap"
+    },
+    "collectionLead": "Sitede listelenen her şeyin içinden bulundu olarak işaretlediklerin. Bir bölümde neler bulduğunu görmek için ona dokun.",
+    "collectionFilter": "Ada göre filtrele",
+    "collectionLoading": "Koleksiyonun yükleniyor…",
+    "collectionEmpty": "Burada henüz bulundu olarak işaretlenen bir şey yok.",
+    "collectionNoMatch": "Bulduklarının hiçbiri bu adla eşleşmiyor.",
+    "collectionBrowse": "Göz at: {section}",
+    "collectionShow": "Göster",
+    "collectionHide": "Gizle",
+    "characterTitle": "Karakterim",
+    "characterLead": "Karakterini sana özel kılan görünümü seç. Kombin stüdyosu ve giysi sayfalarındaki deneme görünümü bu görünümle başlar.",
+    "characterStudio": "Kombin stüdyosunu aç",
+    "characterReset": "Varsayılan görünüme dön"
+  },
+  "news": {
+    "lead": "Petit Planet'in tüm resmi duyuruları, en yenisi en üstte; her birinde resmi gönderinin bağlantısı var. Birçoğunda bizim yazdığımız kısa bir özet de bulunur.",
+    "official": "Resmi gönderi",
+    "empty": "Henüz haber eklenmedi.",
+    "note": "Özetleri Miracle Parade yazar. Tarihler, kurallar ve oranlar için kaynak resmi gönderilerdir.",
+    "category": {
+      "news": "Haber",
+      "event": "Etkinlik",
+      "notice": "Duyuru",
+      "guide": "Rehber"
+    },
+    "readOfficial": "Resmi gönderiyi oku",
+    "more": "Diğer haberler",
+    "posts": {
+      "title": "Resmi X hesabından",
+      "note": "Bu gönderiler HoYoverse'e aittir. Her biri X'teki asıl gönderiye bağlanır.",
+      "view": "X'te görüntüle"
+    },
+    "itemDescription": "{title}. Resmi Petit Planet duyurusu, gönderinin tamamına bağlantıyla.",
+    "noSummary": "Bu duyurunun özetini henüz yazmadık. Ayrıntılar resmi gönderide."
+  },
+  "nav": {
+    "news": "Haberler",
+    "calendar": "Takvim",
+    "home": "Ana sayfa",
+    "neighbors": "Komşular",
+    "gallery": "Evrensel Galeri",
+    "furniture": "Mobilya",
+    "clothing": "Giysi",
+    "recipes": "Tarifler",
+    "starsea": "Yıldız Denizi",
+    "data": "Veriler",
+    "guides": "Rehberler",
+    "tools": "Araçlar",
+    "changelog": "Değişiklik günlüğü",
+    "search": "Ara",
+    "language": "Dil"
+  },
+  "kinds": {
+    "neighbor": "Komşu",
+    "critter": "Canlı",
+    "crop": "Mahsul",
+    "forage": "Toplanan Malzeme",
+    "furniture": "Mobilya",
+    "clothing": "Giysi",
+    "recipe": "Tarif",
+    "planetoid": "Gezegencik",
+    "guide": "Rehber"
+  },
+  "kindsPlural": {
+    "neighbor": "Komşular",
+    "critter": "Canlılar",
+    "crop": "Mahsuller",
+    "forage": "Toplanan Malzemeler",
+    "furniture": "Mobilyalar",
+    "clothing": "Giysiler",
+    "recipe": "Tarifler",
+    "planetoid": "Gezegencikler",
+    "guide": "Rehberler"
+  },
+  "critterCategory": {
+    "fish": "Balık",
+    "bug": "Böcek",
+    "critter": "Hayvan"
+  },
+  "season": {
+    "spring": "İlkbahar",
+    "summer": "Yaz",
+    "autumn": "Sonbahar",
+    "winter": "Kış"
+  },
+  "weather": {
+    "clear": "Açık",
+    "rain": "Yağmur",
+    "snow": "Kar",
+    "mist": "Sis",
+    "starfall": "Meteor Yağmuru"
+  },
+  "biome": {
+    "meadow": "Çayır",
+    "forest": "Orman",
+    "shore": "Kıyı",
+    "desert": "Çöl",
+    "tundra": "Tundra",
+    "cavern": "Mağara",
+    "unknown": "Kaydedilmedi"
+  },
+  "pronouns": {
+    "he": "Erkek",
+    "she": "Kadın",
+    "they": "Nötr"
+  },
+  "galaxy": {
+    "hexia": "Hexia Galaksisi",
+    "taffeh": "Taffeh Galaksisi"
+  },
+  "relation": {
+    "lovedBy": "Favorisi olanlar",
+    "likedBy": "Sevenler",
+    "usedIn": "Kullanıldığı tarifler",
+    "craftedFrom": "Üretim malzemeleri",
+    "spawnsHere": "Burada bulunan canlılar",
+    "foundHere": "Burada toplanan malzemeler"
+  },
+  "changeType": {
+    "added": "Eklendi",
+    "updated": "Güncellendi",
+    "corrected": "Düzeltildi",
+    "verified": "Doğrulandı"
+  },
+  "common": {
+    "unknown": "Bilinmiyor",
+    "yes": "Evet",
+    "no": "Hayır",
+    "addThis": "Bunu ekle",
+    "addThisHint": "Bu değeri biliyor musun? Oturum aç ve ekle.",
+    "curated": "Derlenmiş",
+    "fromGame": "Oyundan",
+    "rarity": "Nadirlik: {count} / 5",
+    "rarityUnknown": "Nadirlik bilinmiyor",
+    "viewAll": "Tümünü gör",
+    "allDay": "Tüm gün",
+    "anySeason": "Her mevsim",
+    "anyWeather": "Her hava"
+  },
+  "theme": {
+    "label": "Tema",
+    "starlight": "Yıldız ışığı",
+    "daylight": "Gün ışığı",
+    "switchTo": "{theme} temasına geç"
+  },
+  "furnitureCategory": {
+    "basic": "Temel Mobilya",
+    "functional": "İşlevsel",
+    "fixtures": "İç Mekan Eşyası",
+    "decor": "Dekor ve Aksesuar",
+    "greenery": "Bitki",
+    "outdoor": "Açık Alan",
+    "facilities": "Tesisler",
+    "plants": "Bitkiler",
+    "other": "Diğer"
+  },
+  "clothingCategory": {
+    "top": "Üst Giyim",
+    "bottom": "Alt Giyim",
+    "dress": "Elbise",
+    "shoes": "Ayakkabı",
+    "socks": "Çorap",
+    "hat": "Şapka",
+    "accessory": "Aksesuar",
+    "bag": "Çanta",
+    "hair": "Saç Stili",
+    "face": "Yüz",
+    "other": "Diğer"
+  },
+  "shell": {
+    "skipToContent": "İçeriğe geç",
+    "mainNav": "Ana gezinme",
+    "quickNav": "Hızlı gezinme",
+    "database": "Veritabanı",
+    "community": "Topluluk",
+    "more": "Diğer",
+    "moreTitle": "Diğer yerler",
+    "close": "Kapat",
+    "cancel": "İptal",
+    "devPreview": "Geliştirme önizlemesi",
+    "footerExplore": "Keşfet",
+    "footerCommunity": "Topluluk",
+    "footerMade": "Hayranlardan hayranlara.",
+    "searchPlaceholder": "Komşu, balık, mobilya ara...",
+    "searchTriggerLong": "Vikide ara",
+    "searchClear": "Aramayı temizle",
+    "searchRecent": "Son aramalar",
+    "searchClearRecentLong": "Son aramaları temizle",
+    "searchJump": "Şuraya git",
+    "searchNoResults": "Eşleşme bulunamadı:",
+    "searchNoResultsHint": "Daha kısa bir sözcük dene veya bir kategoriye göz at.",
+    "searchError": "Arama şu anda kullanılamıyor. Lütfen tekrar dene.",
+    "searchLoading": "Aranıyor",
+    "searchResultCount": "sonuç",
+    "hintNavigate": "gezin",
+    "hintOpen": "aç",
+    "hintClose": "kapat",
+    "comingSoon": "Çok yakında",
+    "planned": "Neler planlanıyor",
+    "meanwhile": "Bu arada",
+    "browseDatabase": "Vikiye göz at",
+    "latestChanges": "Son veri değişiklikleri",
+    "menu": "Menü",
+    "sections": "Bölümler",
+    "footerNav": "Site",
+    "stubEmptyGuides": "Henüz yayınlanmış rehber yok.",
+    "stubEmptyTools": "Henüz kullanılabilir araç yok.",
+    "changeColumnDate": "Tarih",
+    "changePatch": "Yama {patch}",
+    "searchHint": "Ara",
+    "phoneReset": "Günlük sıfırlamaya {time}",
+    "phoneUser": "{name} olarak oturum açıldı",
+    "phoneContribute": "Katkıda bulun",
+    "phoneAccount": "Hesabın",
+    "phoneSignIn": "Oturum açılmadı. Oturum aç",
+    "menuAbout": "Hakkında",
+    "menuApi": "API",
+    "menuKofi": "Ko-fi",
+    "footerKofi": "Ko-fi'de destek ol",
+    "menuDiscord": "Discord",
+    "footerDiscord": "Discord'a katıl"
+  },
+  "notFound": {
+    "metaTitle": "Sayfa bulunamadı",
+    "title": "Yıldızların arasında kayboldu",
+    "body": "Bu sayfa yok ya da kayıt henüz doğrulanmadı.",
+    "home": "Ana sayfaya dön",
+    "search": "Vikide ara"
+  },
+  "stubs": {
+    "guides": {
+      "lead": "Gezegenindeki yaşam için topluluğun yazdığı samimi rehberler. Hâlâ not topluyoruz, o yüzden bu raf şimdilik boş.",
+      "planned": {
+        "a": {
+          "title": "Başlarken",
+          "body": "İlk günlerin: ne ekmeli, kimlerle tanışmalı ve ne için para biriktirmeye değer."
+        },
+        "b": {
+          "title": "Hediye rehberleri",
+          "body": "Her komşunun favori ve sevdiği hediyeler, her eşyanın nereden geldiğine doğrudan bağlantıyla."
+        },
+        "c": {
+          "title": "Mevsimlik kontrol listeleri",
+          "body": "Her mevsim bitmeden yakalanacak, yetiştirilecek ve toplanacak şeyler."
+        }
+      }
+    },
+    "tools": {
+      "lead": "Veritabanının üzerine kurulu küçük hesaplayıcılar ve takipçiler. Dayandıkları veriler doğrulanınca gelecekler.",
+      "planned": {
+        "a": {
+          "title": "Koleksiyon takipçisi",
+          "body": "Canlıları, mahsulleri ve mobilyaları bulundu olarak işaretle ve geriye ne kaldığını gör; tarayıcında saklanır."
+        },
+        "b": {
+          "title": "Üretim hesaplayıcı",
+          "body": "İstediğin mobilyaları seç, toplaman gereken malzemelerin tek bir birleşik listesini al."
+        },
+        "c": {
+          "title": "Şu anda neler ortada",
+          "body": "Bir sonraki gezini planlamak için canlıları mevsime, havaya ve günün saatine göre filtrele."
+        }
+      }
+    },
+    "changelog": {
+      "lead": "Veritabanında ve oyunda nelerin değiştiğinin yama yama eksiksiz geçmişi. Zaman çizelgesinin tamamı yolda.",
+      "planned": {
+        "a": {
+          "title": "Yama zaman çizelgeleri",
+          "body": "Her oyun sürümünde eklenen veya değişen her şey, tek sayfada gruplanmış olarak."
+        },
+        "b": {
+          "title": "Kayıt geçmişi",
+          "body": "Bir değerin ne zaman oyundan geldiğini, elle düzeltildiğini veya oyun içinde doğrulandığını gör."
+        },
+        "c": {
+          "title": "Akışlar",
+          "body": "Yeni kayıtları ve düzeltmeleri, elle kontrol etmek zorunda kalmadan takip et."
+        }
+      }
+    }
+  },
+  "home": {
+    "heroTitle": "<em>Petit Planet</em> hakkında her şey tek bir yerde.",
+    "heroLead": "Petit Planet için topluluk vikisi ve veritabanı. Komşular, canlılar, mobilyalar, tarifler ve Yıldız Denizi'ndeki tüm gezegencikler.",
+    "statArticles": "{count, plural, one {<n>#</n> makale} other {<n>#</n> makale}}",
+    "statNeighbors": "{count, plural, one {<n>#</n> komşu} other {<n>#</n> komşu}}",
+    "statGallery": "{count, plural, one {<n>#</n> galeri kaydı} other {<n>#</n> galeri kaydı}}",
+    "statPlanetoids": "{count, plural, one {<n>#</n> gezegencik} other {<n>#</n> gezegencik}}",
+    "todayTitle": "Bugün gezegeninde",
+    "todayLead": "Nelerin ortada olduğunu görmek için gezegeninin mevsimini, havasını ve saatini seç. Seçimlerin bu cihazda kalır.",
+    "season": "Mevsim",
+    "time": "Saat",
+    "weather": "Hava",
+    "clockFollowing": "Saatin takip ediliyor",
+    "useClock": "Saatimi kullan",
+    "outCount": "Şu anda {count, plural, one {# kayıt} other {# kayıt}} ortada.",
+    "seeAll": "Tümünü gör",
+    "showFewer": "Daha az göster",
+    "noneAvailable": "Örnek verilerde bu koşullarda ortada olan bir şey yok. Başka bir saat veya hava dene.",
+    "loading": "Gezegenine bakılıyor...",
+    "browseTitle": "Vikiye göz at",
+    "pages": "{count, plural, one {# sayfa} other {# sayfa}}",
+    "foundNote": "{count} bulundu",
+    "tileBlurb": {
+      "neighbors": "hediyeler, doğum günleri",
+      "gallery": "balıklar, böcekler, mahsuller",
+      "furniture": "setler, boyutlar",
+      "clothing": "üst giyim, şapka, ayakkabı",
+      "recipes": "malzemeler",
+      "starsea": "biyomlar, canlılar",
+      "calendar": "Doğum günleri, mevsimler",
+      "news": "Resmi duyurular",
+      "guides": "Başlangıç, ipuçları",
+      "tools": "Günlük takipçi, hatırlatıcılar",
+      "changelog": "Her yamada neler değişti",
+      "data": "Dükkanlar, başarımlar, arkadaşlık"
+    },
+    "neighborsAll": "{count} komşunun tümü",
+    "updatesTitle": "Son değişiklikler",
+    "updatesEmpty": "Henüz değişiklik yok.",
+    "allChanges": "Tüm değişiklik günlüğü",
+    "resetTitle": "Günlük sıfırlama",
+    "resetIn": "Günlük sıfırlamaya kalan süre",
+    "resetAt": "Sunucun her gün saat {time} olduğunda yeni güne başlar.",
+    "birthdayTitle": "Sıradaki doğum günü",
+    "birthdayToday": "Bugün",
+    "birthdayTomorrow": "Yarın",
+    "birthdayIn": "{days} gün sonra",
+    "loves": "Favorileri",
+    "birthdayThen": "Ondan sonra: <link>{name}</link>, {date}.",
+    "noBirthdays": "Henüz kayıtlı doğum günü yok.",
+    "helpTitle": "Vikiye yardım et",
+    "helpBody": "Düzenleme herkese açık. Eksik bilgileri tamamlamak ve hataları düzeltmek için Discord ile oturum aç.",
+    "helpUnknown": "{count, plural, one {# sayfada hâlâ bilinmeyen değerler var.} other {# sayfada hâlâ bilinmeyen değerler var.}}",
+    "helpComplete": "Her sayfanın tüm değerleri kayıtlı.",
+    "codesTitle": "Hediye kodları",
+    "codesLead": "Resmi sitede kullanmak için bir koda dokun.",
+    "codesMore": "Kodlar nasıl kullanılır ve kod bildir",
+    "bannersTitle": "Şu anki Yıldız Denizi Çağrısı",
+    "bannersMore": "Nasıl çalışır",
+    "bannersNone": "Şu anda süreli bir havuz yok.",
+    "bannerDays": "{count} gün kaldı",
+    "bannerHours": "{count, plural, one {# saat kaldı} other {# saat kaldı}}",
+    "bannerSoon": "Bir saat içinde bitiyor",
+    "bannerUntil": "{date} tarihine kadar",
+    "helpStart": "Katkıda bulunmaya başla"
+  },
+  "browse": {
+    "searchLabel": "Ada göre filtrele",
+    "clearSearch": "Aramayı temizle",
+    "sortLabel": "Sırala",
+    "viewLabel": "Görünüm",
+    "viewGrid": "Izgara",
+    "viewList": "Liste",
+    "filters": "Filtreler",
+    "filtersTitle": "Sonuçları filtrele",
+    "closeFilters": "Filtreleri kapat",
+    "clearAll": "Tümünü temizle",
+    "clearGroup": "Temizle",
+    "activeFilters": "Etkin filtreler",
+    "searchChip": "Arama",
+    "remove": "Filtreyi kaldır",
+    "showResults": "Sonuçları göster",
+    "emptyTitle": "Henüz eşleşen bir şey yok",
+    "emptyBody": "Bir filtreyi kaldırmayı veya başka bir şey aramayı dene.",
+    "nameColumn": "Ad",
+    "sortedAscending": "artan sırada",
+    "sortedDescending": "azalan sırada",
+    "notApplicable": "Geçerli değil",
+    "details": "Ayrıntıları gör",
+    "countAll": "<n>{total}</n> {noun}",
+    "countSome": "{total} {noun} içinden <n>{shown}</n>",
+    "growthDays": "{days, plural, one {# gün} other {# gün}}",
+    "growthRegrows": "{days, plural, one {# gün} other {# gün}}, yeniden büyür",
+    "notCraftable": "Üretilemez",
+    "hours": "{start} - {end}",
+    "viewLine": "Gezegenciğe göre",
+    "foundYes": "Bulundu",
+    "foundNo": "Bulunmadı",
+    "moreOptions": "{count} tane daha",
+    "fewerOptions": "Daha az göster",
+    "stationEmpty": "Burada henüz kayıt yok",
+    "markColumn": "İşaret",
+    "directories": {
+      "neighbors": {
+        "noun": "komşu",
+        "intro": "Gezegenine taşınabilen tüm komşular: doğum günleri, bayıldıkları ve sevmedikleri hediyeler, seslendirmenler, günlük rutinler ve arkadaşlık ödülleri.",
+        "searchPlaceholder": "Komşu ara"
+      },
+      "gallery": {
+        "noun": "kayıt",
+        "intro": "Tüm balıklar, böcekler, hayvanlar, mahsuller ve toplanan malzemeler: nerede ve ne zaman bulunur, kaça satılır.",
+        "searchPlaceholder": "Evrensel Galeri'de ara"
+      },
+      "furniture": {
+        "noun": "parça",
+        "intro": "Set ve kategoriye göre tüm mobilyalar; kapladığı alan ve nasıl üretildiği bilgisiyle.",
+        "searchPlaceholder": "Mobilya ara"
+      },
+      "clothing": {
+        "noun": "ürün",
+        "intro": "Türe göre tüm giysiler; resimleri, ait olduğu set, nereden alınacağı ve satış fiyatıyla.",
+        "searchPlaceholder": "Giysi ara"
+      },
+      "recipes": {
+        "noun": "tarif",
+        "intro": "Tüm tarifler: neyi ürettiği veya pişirdiği, gereken malzemeler ve nasıl öğrenildiği.",
+        "searchPlaceholder": "Tarif ara"
+      },
+      "starsea": {
+        "noun": "gezegencik",
+        "intro": "Yıldız Denizi'nin gezegencikleri: biyomları, onlara nasıl ulaşılacağı ve orada nelerin yaşadığı.",
+        "searchPlaceholder": "Gezegencik ara"
+      }
+    },
+    "labels": {
+      "sortCatalog": "Varsayılan sıra",
+      "sortName": "Ad (A'dan Z'ye)",
+      "sortNameDesc": "Ad (Z'den A'ya)",
+      "found": "Bulundu",
+      "sortPriceHigh": "Satış fiyatı (yüksekten düşüğe)",
+      "sortPriceLow": "Satış fiyatı (düşükten yükseğe)",
+      "sortRarityHigh": "Nadirlik (yüksekten düşüğe)",
+      "sortRarityLow": "Nadirlik (düşükten yükseğe)",
+      "sortBirthday": "Doğum günü (Ocak'tan Aralık'a)",
+      "sortMaterials": "En az malzeme",
+      "sortCritters": "En çok canlı",
+      "sortCrittersFew": "En az canlı",
+      "pronouns": "Zamirler",
+      "galaxy": "Galaksi",
+      "birthday": "Doğum günü",
+      "birthdayMonth": "Doğum ayı",
+      "loved": "Favorileri",
+      "liked": "Sevdikleri",
+      "disliked": "Sevmedikleri",
+      "unlock": "Kilidi nasıl açılır",
+      "type": "Tür",
+      "rarity": "Nadirlik",
+      "buyPrice": "Dükkan fiyatı",
+      "sellPrice": "Satış fiyatı",
+      "seasons": "Mevsimler",
+      "season": "Mevsim",
+      "weather": "Hava",
+      "hours": "Aktif saatler",
+      "where": "Bulunduğu yer",
+      "biome": "Biyom",
+      "growth": "Büyüme",
+      "set": "Set",
+      "category": "Kategori",
+      "size": "Boyut",
+      "recipe": "Tarif",
+      "craftable": "Üretilebilir",
+      "crafts": "Ürettiği",
+      "materials": "Malzemeler",
+      "material": "Kullandığı malzeme",
+      "critters": "Canlılar",
+      "forage": "Toplanan Malzemeler"
+    },
+    "showMore": "Daha fazla göster ({count} kaldı)"
+  },
+  "detail": {
+    "breadcrumb": "Sayfa yolu",
+    "details": "Ayrıntılar",
+    "notes": "Notlar",
+    "pronouns": "Zamirler",
+    "galaxy": "Galaksi",
+    "birthday": "Doğum günü",
+    "rarity": "Nadirlik",
+    "type": "Tür",
+    "category": "Kategori",
+    "buyPrice": "Dükkan fiyatı",
+    "sellPrice": "Satış fiyatı",
+    "seedPrice": "Tohum fiyatı",
+    "growthTime": "Büyüme süresi",
+    "regrows": "Yeniden büyür",
+    "set": "Set",
+    "size": "Boyut",
+    "biome": "Biyom",
+    "materialCount": "Malzemeler",
+    "day": "gün",
+    "days": "gün",
+    "tiles": "kare",
+    "acquisition": {
+      "neighbor": "Nasıl tanışılır",
+      "critter": "Nerede bulunur",
+      "crop": "Nasıl yetiştirilir",
+      "forage": "Nerede bulunur",
+      "furniture": "Nasıl elde edilir",
+      "clothing": "Nasıl elde edilir",
+      "recipe": "Malzemeler",
+      "planetoid": "Nasıl ulaşılır"
+    },
+    "season": "Mevsim",
+    "time": "Saat",
+    "weather": "Hava",
+    "learnedFrom": "Öğrenildiği yer",
+    "makes": "Ürettiği",
+    "noSpawn": "Henüz kayıtlı bir konum yok.",
+    "noMaterials": "Henüz kayıtlı bir malzeme yok.",
+    "notCraftable": "Bu eşya için henüz kayıtlı bir üretim tarifi yok.",
+    "growIn": "Ekim mevsimi",
+    "lovedGifts": "Favori hediyeler",
+    "likedGifts": "Sevdiği hediyeler",
+    "dislikedGifts": "Sevmediği hediyeler",
+    "noGifts": "Henüz kayıtlı bir hediye tercihi yok.",
+    "pager": "Bu kategoride diğerleri",
+    "previous": "Önceki",
+    "next": "Sonraki",
+    "where": "Nerede",
+    "fishGroup": "Balıklar",
+    "bugGroup": "Böcekler",
+    "critterGroup": "Hayvanlar",
+    "nothingLives": "Burada yaşadığı kaydedilen bir şey henüz yok.",
+    "unknownNote": "değerin henüz kaydedilmediğini gösterir. Sıfır demek değildir, hiç yok anlamına da gelmez.",
+    "tabArticle": "Makale",
+    "tabHistory": "Geçmiş",
+    "tabEdit": "Düzenle",
+    "tabPlanned": "planlandı, henüz kullanılamıyor",
+    "contents": "İçindekiler",
+    "availability": "Bulunabilirlik",
+    "growing": "Yetiştirme",
+    "crafting": "Üretim",
+    "giftsTitle": "Hediyeler",
+    "whereTitle": "Nerede bulunur",
+    "whenTitle": "Ne zaman ortaya çıkar",
+    "livesTitle": "Burada neler yaşar",
+    "material": "Malzeme",
+    "quantity": "Miktar",
+    "varies": "Değişir, aşağıya bak",
+    "onPlaces": "Yer: <places></places>",
+    "outDuring": "Ortada olduğu saatler: <b>{ranges}</b>.",
+    "outAllDay": "Günün her saatinde ortadadır.",
+    "onlyWeather": "Yalnızca şu havada: {weather}.",
+    "anyWeatherNote": "Her havada ortaya çıkar.",
+    "lead": {
+      "critter": "<b>{name}</b>, <i>Petit Planet</i> oyununda {type}.",
+      "crop": "<b>{name}</b>, <i>Petit Planet</i> oyununda bir mahsuldür.",
+      "forage": "<b>{name}</b>, <i>Petit Planet</i> oyununda toplanan bir malzemedir.",
+      "neighborPlain": "<b>{name}</b>, <i>Petit Planet</i> oyununda bir komşudur.",
+      "furniture": "<b>{name}</b>, <i>Petit Planet</i> oyununda {category} kategorisinde bir mobilyadır.",
+      "clothing": "<b>{name}</b>, <i>Petit Planet</i> oyununda {category} kategorisinde bir giysidir.",
+      "recipe": "<b>{name}</b>, <i>Petit Planet</i> oyununda bir üretim tarifidir.",
+      "planetoid": "<b>{name}</b>, <i>Petit Planet</i> oyununun Yıldız Denizi'nde bir gezegenciktir; biyomu: {biome}.",
+      "planetoidPlain": "<b>{name}</b>, <i>Petit Planet</i> oyununun Yıldız Denizi'nde bir yerdir.",
+      "foundOn": "Bulunduğu yerler: <places></places>.",
+      "sells": "Satış fiyatı: {price}.",
+      "birthday": "Doğum günü: {date}.",
+      "loves": "Favorileri: <gifts></gifts>.",
+      "plantIn": "Ekim mevsimi: {seasons}.",
+      "set": "{set} setine aittir.",
+      "makes": "Ürettiği: <output></output>.",
+      "lives": "Orada kayıtlı {count, plural, one {# canlı veya toplanan malzeme} other {# canlı ve toplanan malzeme}} var."
+    },
+    "critterNoun": {
+      "fish": "bir balıktır",
+      "bug": "bir böcektir",
+      "critter": "bir hayvandır"
+    },
+    "added": "Eklendi",
+    "community": "Topluluk ekledi",
+    "view3d": "3D görüntüle",
+    "viewPicture": "Resme dön",
+    "tryOn": "Üzerinde dene",
+    "openStudio": "Kombin stüdyosunda aç"
+  },
+  "plate": {
+    "found": "Bulundu",
+    "markFoundShort": "Bulundu işaretle",
+    "markFound": "Bulundu olarak işaretle: {name}",
+    "unmarkFound": "{name} bulundu olarak işaretli. İşareti kaldır",
+    "foundLabel": "bulundu",
+    "planned": "Planlandı"
+  },
+  "editor": {
+    "title": "Katkıda bulun",
+    "lead": "Miracle Parade'i oyuncuları yazar. Herkes bir düzeltme, bir not, yeni bir kayıt veya bir rehber önerebilir; editörler önerileri yayınlanmadan önce kontrol eder.",
+    "signIn": "Discord ile oturum aç",
+    "signInLead": "Düzenleme önermek için Discord ile oturum aç. Herhangi bir rol gerekmez. Discord adını, rolünü ve hesap sayfanda kaydettiğin gezegen bilgilerini saklarız.",
+    "signOut": "Oturumu kapat",
+    "signedInAs": "<b>{name}</b> olarak oturum açıldı",
+    "accountOf": "Katkıda bulun, {name} olarak oturum açıldı",
+    "role": {
+      "member": "Üye",
+      "editor": "Editör",
+      "admin": "Yönetici"
+    },
+    "unavailableTitle": "Düzenleme şu anda kullanılamıyor",
+    "unavailableBody": "Düzenleme hizmeti yanıt vermedi. Vikinin geri kalanı her zamanki gibi çalışıyor.",
+    "retry": "Tekrar dene",
+    "loading": "Yükleniyor…",
+    "unnamed": "Adsız kayıt",
+    "cancel": "İptal",
+    "more": "Daha fazla göster",
+    "nameIn": "{language} adı",
+    "moreLanguages": "Diğer diller ({count})",
+    "tabs": {
+      "naming": "Ad bekleyenler",
+      "mine": "Düzenlemelerim",
+      "review": "İnceleme",
+      "guide": "Rehber yaz",
+      "new": "Kayıt ekle"
+    },
+    "errors": {
+      "signedOut": "Oturumun kapanmış. Sayfayı yenile ve tekrar oturum aç.",
+      "tooFast": "Kısa sürede çok fazla değişiklik yapıldı. Bir dakika bekle, sonra tekrar dene.",
+      "generic": "Bu işe yaramadı. Bağlantını kontrol et ve tekrar dene.",
+      "noEntry": "Hiçbir kayıt seçilmedi. Bu sayfayı bir makaleden veya bir kuyruktan aç."
+    },
+    "status": {
+      "pending": "İncelemede",
+      "approved": "Yayınlandı",
+      "rejected": "Reddedildi",
+      "reverted": "Geri alındı"
+    },
+    "action": {
+      "edit": "Düzenleme",
+      "visibility": "Yayın durumu",
+      "revert": "Geri alma",
+      "import": "İçe aktarma"
+    },
+    "fields": {
+      "name": "Ad",
+      "description": "Açıklama",
+      "notes": "Notlar",
+      "pronouns": "Zamirler",
+      "galaxy": "Galaksi",
+      "birthday": "Doğum günü",
+      "unlock": "Kilidi nasıl açılır",
+      "rarity": "Nadirlik",
+      "buyPrice": "Dükkan fiyatı",
+      "sellPrice": "Satış fiyatı",
+      "seedPrice": "Tohum fiyatı",
+      "growthDays": "Gün olarak büyüme süresi",
+      "regrows": "Yeniden büyür",
+      "setTheme": "Set",
+      "size": "Boyut",
+      "visibility": "Yayın durumu",
+      "slug": "Sayfa adresi",
+      "category": "Kategori"
+    },
+    "visibility": {
+      "public": "Herkese açık",
+      "unnamed": "Ad bekliyor",
+      "held": "Bekletiliyor",
+      "dormant": "Uykuda"
+    },
+    "diff": {
+      "empty": "(boş)",
+      "none": "Hiçbir değer değişmiyor.",
+      "field": "Alan",
+      "before": "Önce",
+      "after": "Sonra"
+    },
+    "revision": {
+      "unknownAuthor": "biri",
+      "byline": "{name}, {when}",
+      "bot": "bir bot gönderdi",
+      "summary": "Özet:",
+      "reviewNote": "İnceleyen {name}:"
+    },
+    "naming": {
+      "lead": "Viki bu kayıtları biliyor ama adlarını bilmiyor. Her birini oyunda bul ve adını tam olarak oyunda göründüğü gibi yaz. Bir kayıt, İngilizce adı onaylanınca herkese açık olur.",
+      "comment": "Adı oyundan alındı",
+      "gameFile": "Oyun kimliği",
+      "inReview": "{count, plural, one {# düzenleme incelemede} other {# düzenleme incelemede}}",
+      "published": "<link>{name}</link> adıyla yayınlandı.",
+      "sent": "“{name}” incelemeye gönderildi.",
+      "publish": "Adı yayınla",
+      "send": "İncelemeye gönder",
+      "fullForm": "Tüm alanlar",
+      "filter": "Türe göre filtrele",
+      "all": "Tümü",
+      "empty": "Ad bekleyen bir şey yok.",
+      "count": "{count, plural, one {# kayıt ad bekliyor} other {# kayıt ad bekliyor}}",
+      "entryId": "Kayıt"
+    },
+    "review": {
+      "lead": "Editörlerden ve botlardan gelen düzenlemeler burada bekler. Birini onaylarsan yayınlanır; reddedersen notun yazarına geri gönderilir.",
+      "empty": "İnceleme bekleyen düzenleme yok.",
+      "noteLabel": "Neden reddedildi (yazar bunu görür)",
+      "confirmReject": "Düzenlemeyi reddet",
+      "approve": "Onayla",
+      "reject": "Reddet…",
+      "openEntry": "Kaydı aç",
+      "approved": "Onaylandı: {name} için yapılan düzenleme yayınlandı.",
+      "rejected": "Reddedildi: {name} için yapılan düzenleme yazarına geri gönderildi.",
+      "seniorOnly": "Önerileri yalnızca editörler ve yöneticiler inceler."
+    },
+    "mine": {
+      "lead": "Gönderdiğin tüm düzenlemeler, en yenisi en üstte.",
+      "empty": "Henüz hiç düzenleme göndermedin."
+    },
+    "history": {
+      "title": "Geçmiş",
+      "empty": "Bu kaydın kayıtlı bir değişikliği yok.",
+      "confirm": "Bu değişiklik geri alınsın mı?",
+      "revert": "Geri al"
+    },
+    "links": {
+      "article": "Makaleyi gör",
+      "edit": "Düzenle",
+      "history": "Geçmiş"
+    },
+    "form": {
+      "title": "Kaydı düzenle",
+      "namesTitle": "Ad",
+      "namesHelp": "Adı her dilde tam olarak oyunda göründüğü gibi yaz. İngilizce ad, sayfa adresini de belirler.",
+      "descriptionHelp": "Oyunun kayıt için kendi açıklaması, oyunda göründüğü gibi.",
+      "notesHelp": "Oyunculardan ipuçları ve gözlemler; yalnızca yayınlanmış oyundan. Markdown ile yazılır: ## ile başlayan bir satır, sayfaya o başlıkla yeni bir bölüm ekler; - ise bir liste öğesi başlatır.",
+      "factsTitle": "Bilgiler",
+      "factsHelp": "Her alan, vikinin şu anda gösterdiği değeri gösterir. Bir alanı yalnızca yayınlanmış oyun başka bir şey gösteriyorsa değiştir; oyun verisine dönmek için alanı boşalt.",
+      "corrected": "Düzeltildi",
+      "invalid": "Her bölümü tam sayılarla doldur.",
+      "notInFiles": "Oyun verisinde yok.",
+      "summary": "Neyi değiştirdin ve bunu nerede gördün?",
+      "summaryHint": "Örneğin: 1.0 sürümünde oyun içinde kontrol edildi",
+      "publish": "Değişiklikleri yayınla",
+      "send": "İncelemeye gönder",
+      "noChanges": "Henüz bir şey değiştirilmedi.",
+      "publishHint": "Değişikliklerin hemen yayına girer.",
+      "sendHint": "Değişikliklerin yayına girmeden önce bir editör tarafından kontrol edilir.",
+      "published": "Yayınlandı. Makale bir dakika içinde güncellenir.",
+      "sent": "İncelemeye gönderildi.",
+      "pending": "Bu kayıt için {count, plural, one {# düzenleme} other {# düzenleme}} inceleme bekliyor.",
+      "month": "Ay",
+      "day": "Gün",
+      "monthDay": "ay / gün",
+      "width": "Genişlik",
+      "depth": "Derinlik"
+    },
+    "release": {
+      "title": "Yayın durumu",
+      "about": {
+        "public": "Bu kaydı herkes görebilir.",
+        "unnamed": "Bir editör İngilizce adını girene kadar gizlidir.",
+        "held": "Bir editör yayınlanmış oyunda doğrulayana kadar gizlidir.",
+        "dormant": "Şu anda oyunda mevcut değil. Bunu yalnızca bir veri güncellemesi kaldırabilir."
+      },
+      "moveTo": "Şuna taşı",
+      "reason": "Gerekçe",
+      "apply": "Durumu değiştir",
+      "done": "Yayın durumu değiştirildi."
+    },
+    "languages": {
+      "eng": "İngilizce",
+      "chs": "Basitleştirilmiş Çince",
+      "cht": "Geleneksel Çince",
+      "fra": "Fransızca",
+      "deu": "Almanca",
+      "spa": "İspanyolca",
+      "por": "Portekizce",
+      "rus": "Rusça",
+      "jpn": "Japonca",
+      "kor": "Korece",
+      "tha": "Tayca",
+      "vie": "Vietnamca",
+      "ind": "Endonezce",
+      "tur": "Türkçe",
+      "ita": "İtalyanca"
+    },
+    "guide": {
+      "newTitle": "Rehber yaz",
+      "intro": "Rehber başlı başına bir sayfadır: bir başlık, kısa bir özet ve metin. Yayınlanmış oyunda gördüklerinden yola çıkarak kendi sözcüklerinle yaz. Oyundan veya başka sitelerden metin ya da görsel yapıştırma.",
+      "titleField": "Başlık",
+      "titleHelp": "Bir oyuncunun arayacağı şey, örneğin \"Oyunun başında nasıl para kazanılır\". İngilizce başlık, sayfa adresini de belirler.",
+      "descriptionField": "Özet",
+      "descriptionHelp": "Rehberin neyi ele aldığına dair bir iki cümle. Listelerde ve arama sonuçlarında gösterilir.",
+      "notesField": "Metin",
+      "notesHelp": "Markdown ile yazılır: bölüm başlığı için satıra ## ile, liste öğesi için - ile başla, **kalın** kullan ve bir viki sayfasına bağlantı vermek için [sözcükler](/gallery/some-entry) yaz. Bölümler içindekiler tablosunu oluşturur.",
+      "detailsTitle": "Ayrıntılar",
+      "preview": "Önizleme",
+      "sent": "Rehberin incelemeye gönderildi. Bir editör onayladığında sitede görünür.",
+      "published": "Rehberin yayınlandı.",
+      "view": "Rehberi oku",
+      "keepEditing": "Düzenlemeye devam et"
+    },
+    "add": {
+      "title": "Kayıt ekle",
+      "intro": "Bunu, yayınlanmış oyunda olan ama vikide henüz bulunmayan bir şey için kullan; örneğin yeni bir güncellemeyle gelen bir eşya. Adını tam olarak oyunda göründüğü gibi ve yalnızca oyunda gördüklerini gir. Kayıt, bir sonraki oyun verisi güncellemesi onu doğrulayana kadar \"Topluluk ekledi\" olarak işaretlenir.",
+      "kind": "Bu nedir?",
+      "creatureType": "Canlı türü",
+      "choose": "Seç…",
+      "needsType": "Devam etmek için canlı türünü seç.",
+      "sent": "Kaydın incelemeye gönderildi. Bir editör onayladığında sitede görünür.",
+      "published": "Kayıt yayınlandı."
+    }
+  },
+  "developers": {
+    "title": "Geliştiriciler",
+    "lead": "Miracle Parade'deki her şey ücretsiz, salt okunur bir JSON API olarak da sunulur. Anahtar yok, oturum açma yok. Onunla bir araç, bir bot veya bir takipçi geliştir.",
+    "docsLink": "Etkileşimli API başvurusu",
+    "startTitle": "Hızlı başlangıç",
+    "startBody": "Her adres aynı kökle başlar ve JSON ile yanıt verir.",
+    "kinds": "Türler",
+    "endpointsTitle": "Uç noktalar",
+    "endpoint": {
+      "list": "Bir türün tüm kayıtları. Filtreler: q, locale, category, sort, limit, offset.",
+      "one": "Slug'ına göre tek bir kayıt. Eski bir slug, güncel olana yönlendirmeyle yanıt verir.",
+      "backlinks": "Bu kayıttan söz eden kayıtlar.",
+      "byId": "Kalıcı kimliklerine göre, virgülle ayrılmış en fazla 200 kayıt.",
+      "search": "Tüm türlerde ada göre arama.",
+      "updates": "Sitenin değişiklik günlüğü, en yenisi en üstte.",
+      "calendar": "Mevsim tarihleri ve mahsul pazarı dönemleri.",
+      "news": "Tüm resmi duyurular, her resmi gönderi için bir kayıt, en yenisi en üstte. `since` yalnızca daha yeni olanları döndürür.",
+      "officialPosts": "Oyunun resmi X hesabının en yeni gönderileri: bir başlık, kısa bir alıntı ve gönderiye bağlantı.",
+      "export": "Her türün herkese açık tüm kayıtları tek bir yanıtta."
+    },
+    "rulesTitle": "Nasıl davranır",
+    "rule": {
+      "open": "Her web sitesi onu tarayıcıdan çağırabilir. İstekler çerez taşımaz.",
+      "limit": "Adres başına dakikada 300 istek, uç nokta başına sayılır; tam dışa aktarım saatte 10'dur. Sınır aşılınca Retry-After başlığıyla bir 429 alırsın.",
+      "cache": "Yanıtlar bir dakika boyunca önbelleğe alınabilir. Tüm veri kümesi için sayfa sayfa gezmek yerine dışa aktarımı bir kez çağır.",
+      "ids": "Bir kaydın kimliği asla değişmez; slug'ı ise adı değiştiğinde değişebilir. Kimliği sakla.",
+      "locales": "Metin, dil koduna göre anahtarlanmış bir nesnedir: eng ve jpn.",
+      "released": "Yalnızca oyunda yayınlanmış içerik sunulur."
+    },
+    "termsTitle": "Koşullar",
+    "term": {
+      "credit": "İnsanların görebileceği bir yerde miracleparade.com adresini kaynak göster.",
+      "unofficial": "Bu, resmi olmayan bir hayran projesidir. Petit Planet ve adları HoYoverse'e aittir; verileri resmiymiş gibi sunma.",
+      "noArt": "Kayıtlar, HoYoverse'e ait olan oyun simgelerinin adresini içerir; bazıları da oyundan alıntılanmış kısa bir satır taşır. API, oyunun daha uzun yazılı açıklamalarını sunmaz.",
+      "changes": "/v1 altındaki yolların biçimi haber verilmeden değişmez. Yeni alanlar eklenebilir."
+    }
+  },
+  "privacy": {
+    "title": "Gizlilik",
+    "lead": "Miracle Parade senin hakkında olabildiğince az şey saklar. Hepsi bundan ibaret.",
+    "reading": {
+      "title": "Siteyi okumak",
+      "body": "Hesap gerekmez ve reklam yoktur. Hangi sayfaların okunduğunu görebilmek için Google Analytics'in ziyaretçi istatistiklerini Google Tag Manager ile yükleriz. Yüklendiğinde Google'ın betikleri çerez yerleştirebilir, ağ adresini ve tarayıcınla ilgili temel bilgileri alabilir."
+    },
+    "analytics": {
+      "title": "Analiz tercihi",
+      "body": "Tarayıcının saat dilimi Avrupa Birliği, Avrupa Ekonomik Alanı, Birleşik Krallık veya İsviçre'deyse ya da nerede olduğunu belirleyemiyorsak, sayfanın altındaki çubukta İzin ver'i seçene kadar Google'dan hiçbir şey yüklenmez. Hayır, teşekkürler'i seçersen hiç yüklenmez. Diğer her yerde, sen kapatmadıkça yüklenir. Tercihin tarayıcının depolama alanına tek bir evet veya hayır olarak kaydedilir; bize gönderilmez. Nerede olursan ol, onu burada görebilir ve değiştirebilirsin."
+    },
+    "browser": {
+      "title": "Listelerin",
+      "body": "Bulundu olarak işaretlediklerin, gezegeninin adı, seçtiğin gezegen ve günlük listen, cihazlar arasında seninle gelsin diye hesabına kaydedilir; başka kimse göremez. Oturumun açıkken bir kopyası tarayıcında tutulur ve oturumu kapattığında silinir. Sıfırlama hatırlatıcılarını açarsan, o cihaza bildirim göndermek için tarayıcının bize verdiği adresi saklarız ve hatırlatıcıları kapattığında sileriz."
+    },
+    "signIn": {
+      "title": "Oturum açma",
+      "body": "Oturum açma Discord üzerinden yapılır. Discord kimliğini, kullanıcı adını, avatarını, Discord sunucumuzdaki rolünü ve oturumunu açık tutan tek bir çerezi saklarız. Parolanı veya e-posta adresini asla görmeyiz."
+    },
+    "edits": {
+      "title": "Düzenlemeler",
+      "body": "Vikide yaptığın değişiklikler herkese açıktır ve Discord kullanıcı adını gösterir."
+    },
+    "api": {
+      "title": "İstek sınırları",
+      "body": "Kötüye kullanımı önlemek için sunucu, ağ adresi başına istekleri birer dakikalık dilimlerle sayar. Olağan sunucu günlükleri de adresleri kısa bir süre kaydedebilir."
+    },
+    "none": {
+      "title": "Paylaşım",
+      "body": "Seninle ilgili hiçbir şeyi satmayız. Ziyaretçi istatistikleri yukarıda anlatıldığı gibi ve yalnızca analiz açıkken Google tarafından işlenir; başka hiçbir şey kimseyle paylaşılmaz."
+    },
+    "removal": {
+      "title": "Silme",
+      "body": "Miracle Parade Discord sunucusunda bir yöneticiye söyle, hesabın silinsin."
+    }
+  },
+  "about": {
+    "title": "Miracle Parade Hakkında",
+    "description": "Miracle Parade nedir, neden var, sayıları nereden gelir ve nasıl yardım edilir. Petit Planet için resmi olmayan bir topluluk vikisi, veritabanı ve herkese açık API.",
+    "lead": "Miracle Parade, Petit Planet için resmi olmayan bir topluluk vikisi, veritabanı ve herkese açık API'dir. Okuması da üzerine bir şeyler geliştirmesi de ücretsizdir.",
+    "whyTitle": "Neden var",
+    "whyBody": "Bu site, bu oyunu çok seven eşime yazılmış dijital bir aşk mektubu. Onu eşim için yaptım; oyunu seven herkes de kullanabilsin diye açık tutuyorum.",
+    "insideTitle": "Sitede neler var",
+    "inside": {
+      "entries": {
+        "title": "Resimli kayıtlar",
+        "body": "Her komşu, canlı, mobilya, giysi, tarif ve gezegencik için bir sayfa."
+      },
+      "data": {
+        "title": "Veri tabloları",
+        "body": "Sıralayıp arayabileceğin dükkanlar, başarımlar, boyutlar ve diğer listeler."
+      },
+      "guides": {
+        "title": "Rehberler",
+        "body": "Oyuncuların yazdığı, hem başlangıç hem de ince ayrıntılar için."
+      },
+      "dailies": {
+        "title": "Günlük takipçi",
+        "body": "Günlük sıfırlamada kendiliğinden temizlenen bir kontrol listesi."
+      },
+      "calendar": {
+        "title": "Takvim",
+        "body": "Doğum günleri, mevsimler ve pazar dönemleri."
+      },
+      "news": {
+        "title": "Haberler",
+        "body": "Oyunla ilgili duyurular, tek bir yerde toplanmış olarak."
+      }
+    },
+    "honestTitle": "Veriler nasıl doğru tutulur",
+    "honest": {
+      "numbers": "Sayılar tahminden değil, yayınlanmış oyundan gelir.",
+      "tips": "Topluluğun ipuçlarına her zaman yer var. Her gün oynayanlar, sayıların göstermediği şeyleri bilir.",
+      "edits": "Discord ile oturum açan herkes herhangi bir sayfa için düzenleme önerebilir; her öneri yayınlanmadan önce bir editör tarafından incelenir.",
+      "changes": "Sitede değişenler <changelog>değişiklik günlüğünde</changelog> listelenir."
+    },
+    "openTitle": "Açık API, açık kod",
+    "openApi": "Sitedeki her şey, anahtar ve oturum açma gerektirmeyen ücretsiz bir herkese açık API üzerinden de sunulur. Nasıl kullanılacağını <developers>geliştirici sayfası</developers> anlatır.",
+    "openCode": "Kod, ticari olmayan bir lisansla <github>GitHub</github> üzerinde açıktır; okuyabilir, ondan öğrenebilir ve kendi kopyanı çalıştırabilirsin.",
+    "helpTitle": "Nasıl yardım edilir",
+    "help": {
+      "edits": "Bir sayfa yanlışsa veya bir şey eksikse <contribute>düzenleme öner</contribute>.",
+      "guides": "İyi bildiğin bir konuda <contribute>rehber yaz</contribute>.",
+      "issues": "Bir sorunu <issues>GitHub'da kayıt açarak</issues> bildir."
+    },
+    "privacyNote": "Site senin hakkında olabildiğince az şey saklar. Hepsi <privacy>gizlilik sayfasında</privacy> listelenir.",
+    "fanTitle": "Bir hayran sitesi",
+    "fanBody": "Miracle Parade bir hayran sitesidir ve HoYoverse ile bağlantılı değildir. Petit Planet, adları ve görselleri onlara aittir."
+  },
+  "seo": {
+    "entity": "{name}: {game} oyununda {kind}.",
+    "sells": "Satış fiyatı: {price}.",
+    "more": "Nerede bulunur, fiyatlar ve tüm ayrıntılar topluluk vikisi Miracle Parade'de.",
+    "home": "Ana sayfa"
+  },
+  "guides": {
+    "lead": "Petit Planet için oyuncuların yazdığı ve güncel tuttuğu rehberler, ipuçları ve kontrol listeleri.",
+    "write": "Rehber yaz",
+    "empty": "Henüz yayınlanmış rehber yok. İlk yazan sen ol.",
+    "updated": "Güncellendi: {date}",
+    "by": "Yazan: {names}",
+    "contents": "İçindekiler",
+    "noBody": "Bu rehberin henüz hiçbir dilde metni yok.",
+    "footer": "Rehberleri topluluk yazar.",
+    "edit": "Bu rehberi düzenle",
+    "history": "Geçmiş",
+    "communityTag": "Topluluk",
+    "note": "Discord ile oturum açan herkes rehber yazabilir veya bir rehberi geliştirebilir. Öneriler yayınlanmadan önce bir editör tarafından incelenir.",
+    "titleSuffix": "Rehber",
+    "category": {
+      "basics": "Başlarken",
+      "collecting": "Koleksiyon",
+      "money": "Para kazanma",
+      "neighbors": "Komşular",
+      "decorating": "Dekorasyon ve inşa",
+      "events": "Etkinlikler ve mevsimler",
+      "other": "Diğer rehberler"
+    }
+  },
+  "data": {
+    "lead": "Doğrudan yayınlanmış oyunun verilerinden alınan tablolar: dükkan ürünleri ve fiyatları, başarımlar, arkadaşlık sayıları ve daha fazlası. Her tablo herkese açık API'de de bulunur.",
+    "empty": "Henüz veri tablosu eklenmedi.",
+    "rows": "{count, plural, one {# satır} other {# satır}}",
+    "description": "{game} oyununda {name}: yayınlanmış oyunun verilerinden {count} satırlık bir tablo.",
+    "source": "{count, plural, one {# satır} other {# satır}}, yayınlanmış oyunun verilerinden.",
+    "json": "Bu tabloyu JSON olarak al",
+    "sections": "Bölümler",
+    "filter": "Bu tabloyu filtrele",
+    "shownAll": "{total} satır",
+    "shownSome": "{total} satırdan {shown}",
+    "noMatch": "Bu tabloda eşleşen bir şey yok.",
+    "showMore": "Daha fazla göster ({count} kaldı)",
+    "onEntry": "Veri tablolarında",
+    "seeTable": "Tablonun tamamını gör",
+    "anyTime": "Günün her saati",
+    "chapter": "Bölüm {n}",
+    "entryTitle": {
+      "neighbor-routines": "Günlük rutin",
+      "neighbor-homes": "Komşu Dizayn",
+      "neighbor-stories": "Hikaye",
+      "neighbor-requests": "İstekler",
+      "creature-sizes": "Boyut",
+      "islets": "Adacıklar",
+      "furniture-sets": "Setin geri kalanı",
+      "outfit-sets": "Setin geri kalanı"
+    },
+    "groups": {
+      "neighbors": "Komşular",
+      "creatures": "Canlılar ve koleksiyon",
+      "farming": "Çiftçilik ve aşçılık",
+      "home": "Ev ve stil",
+      "starsea": "Yıldız Denizi ve mevsimler",
+      "shops": "Dükkanlar ve eşyalar",
+      "activities": "Yapılacak şeyler",
+      "more": "Diğer"
+    }
+  },
+  "install": {
+    "title": "Miracle Parade ana ekranında dursun",
+    "lead": "Uygulama gibi açılır. İndirilecek bir şey yok.",
+    "iosShare": "Safari'nin altındaki <b>Paylaş</b> <icon></icon> düğmesine dokun",
+    "iosAdd": "<b>Ana Ekrana Ekle</b>'yi seç",
+    "androidMenu": "Tarayıcının üstündeki <b>menüye</b> ⋮ dokun",
+    "androidAdd": "<b>Ana ekrana ekle</b>'yi seç",
+    "later": "Şimdi değil",
+    "done": "Anladım",
+    "install": "Ekle",
+    "iosShareOther": "Tarayıcının adres çubuğundaki veya menüsündeki <b>Paylaş</b> <icon></icon> düğmesine dokun",
+    "link": "Ana ekrana ekle"
+  },
+  "daily": {
+    "pageTitle": "Günlük Takipçi",
+    "title": "Günlük takipçi",
+    "lead": "Bugün yaptıklarını işaretle. Liste günlük sıfırlamada kendiliğinden temizlenir.",
+    "progress": "Bugünkü ilerleme",
+    "allDone": "Bugünlük her şey tamam",
+    "resetsIn": "Sıfırlanmasına kalan",
+    "yoursTitle": "Kendi görevlerin",
+    "yoursPlaceholder": "Her gün yaptığın bir şey",
+    "add": "Ekle",
+    "yoursSignIn": "Listeye kendi görevlerini eklemek için oturum aç.",
+    "yoursFull": "{count} kendi görevin var; liste en fazla bu kadarını alır.",
+    "signIn": "Oturum aç",
+    "remove": "Kaldır: {task}",
+    "savedAccount": "Hesabına kaydedildi; liste cihazlar arasında seninle gelir.",
+    "savedBrowser": "İşaretlerin bu tarayıcıda tutuluyor. Hesabında saklamak için oturum aç.",
+    "alertsTitle": "Sıfırlama hatırlatıcısı",
+    "alertsOn": "Hatırlatıcıları aç",
+    "alertsOff": "Hatırlatıcıları kapat",
+    "alertsSignIn": "Günlük sıfırlama olduğunda bildirim almak için oturum aç.",
+    "alerts": {
+      "off": "Günlük sıfırlama olduğunda bu cihazda bildirim al.",
+      "on": "Hatırlatıcılar bu cihaz için açık. Her günlük sıfırlamada bir bildirim alacaksın.",
+      "blocked": "Tarayıcı ayarlarında bu site için bildirimler engellenmiş. Oradan izin ver, sonra geri gel.",
+      "unsupported": "Bu tarayıcı web sitelerinden gelen bildirimleri gösteremiyor. iPhone'da önce Miracle Parade'i ana ekranına ekle ve oradan aç.",
+      "unavailable": "Hatırlatıcılar şu anda kullanılamıyor."
+    },
+    "tasks": {
+      "water": {
+        "title": "Mahsullerini ve çiçeklerini sula",
+        "hint": "Her gün sulamak mahsulleri büyütür ve çiçeklere melezlenme şansı verir."
+      },
+      "glenn": {
+        "title": "Glenn'in Dükkanı'na uğra",
+        "hint": "Bugünün ürünlerine bak ve fazladan yakaladıklarını sat."
+      },
+      "diy": {
+        "title": "Glenn için Günlük Zanaat",
+        "hint": "Onun günlük üretim isteği."
+      },
+      "stardash": {
+        "title": "Yıldız Gurme",
+        "hint": "Telefonunda."
+      },
+      "neighbors": {
+        "title": "Komşularınla konuş",
+        "hint": "Sohbet et ve Yakınlığını artırmak için bir hediye ver."
+      },
+      "mors": {
+        "title": "Mors'un günlük Bilgi Yarışması",
+        "hint": "Evrensel Galeri inşa edildikten sonra."
+      },
+      "footprints": {
+        "title": "Ayak İzi Güncesi",
+        "hint": "Bugünün Ayak İzi görevlerini bitir."
+      },
+      "pass": {
+        "title": "Günlük Luca Filizlerini al",
+        "hint": "Kozmik Bahçıvan Aylık Kartın varsa."
+      },
+      "market": {
+        "title": "Talep Gören Mahsuller panosuna bak",
+        "hint": "Galaktik Çarşı'da."
+      }
+    }
+  },
+  "toolsPage": {
+    "title": "Araçlar",
+    "lead": "Vikinin üzerine kurulu küçük yardımcılar: günlük kontrol listesi, çiçek melezleme hesaplayıcısı, hediye bulucu, etkinlik saati, takvim, tablolar ve kısayollar.",
+    "main": "Buradan başla",
+    "items": {
+      "dailies": {
+        "title": "Günlük takipçi",
+        "body": "Bugün yaptıklarını işaretle, kendi görevlerini ekle ve günlük sıfırlamada hatırlatma al."
+      },
+      "flowers": {
+        "title": "Çiçek melezleme",
+        "body": "Bir renk seç; hangi tohumları alacağını ve neleri yan yana ekeceğini gör."
+      },
+      "gifts": {
+        "title": "Hediye bulucu",
+        "body": "Her komşunun favorileri, sevdikleri ve sevmedikleri."
+      },
+      "events": {
+        "title": "Etkinlik saati",
+        "body": "Günlük sıfırlamaya ve sıradaki bitişe geri sayımlar."
+      },
+      "calendar": {
+        "title": "Takvim",
+        "body": "Doğum günleri, mevsimler ve pazar dönemleri."
+      },
+      "data": {
+        "title": "Veri tabloları",
+        "body": "Dükkanlar, başarımlar, boyutlar ve daha fazlası."
+      },
+      "codes": {
+        "title": "Hediye kodları",
+        "body": "Resmi kod kullanma sayfasına tek dokunuşluk bağlantılar."
+      },
+      "planet": {
+        "title": "Gezegenim",
+        "body": "Komşuların ve buldukların."
+      },
+      "voyage": {
+        "title": "Yıldız Denizi Yolculuğu",
+        "body": "Her adacık, kademe olasılıkları, orada yaşayanlar ve yanına kimi alacağın."
+      },
+      "studio": {
+        "title": "Kombin stüdyosu",
+        "body": "Giysileri ve bütün giysi setlerini 3D olarak dene."
+      }
+    }
+  },
+  "flowers": {
+    "title": "Çiçek melezleme",
+    "pageTitle": "Çiçek melezleme hesaplayıcısı",
+    "lead": "Bir çiçek ve istediğin rengi seç; hangi tohumları alacağını ve neyi neyin yanına ekeceğini gör. Ya da elindeki iki rengi seç ve ne verdiklerine bak.",
+    "species": "Çiçek",
+    "modeLabel": "Ne öğrenmek istiyorsun?",
+    "modeWant": "Bu rengi istiyorum",
+    "modeHave": "Elimde bu ikisi var",
+    "targetLabel": "İstediğin renk",
+    "pickTarget": "İstediğin rengi seç.",
+    "seedTag": "Tohum olarak satılır",
+    "soldAsSeed": "{name} tohum olarak satılır. Tohumları al ve ek; melezleme gerekmez.",
+    "alsoBred": "Melezlemeyle de elde edilebilir:",
+    "unpublished": "{name} için melezleme yolunu henüz kimse yayınlamadı.",
+    "recipe": "Tarif {number} / {total}",
+    "step": "Adım {number}",
+    "plus": "artı",
+    "gives": "verir",
+    "seedsToBuy": "Alınacak tohumlar",
+    "missingParent": "{name} için melezleme yolunu henüz kimse yayınlamadı; bu yüzden bu yol ancak elinde zaten bir tane varsa işe yarar.",
+    "parentA": "Birinci ebeveyn",
+    "parentB": "İkinci ebeveyn",
+    "pickColor": "Bir renk seç",
+    "pickTwo": "Ne verdiklerini görmek için iki renk seç.",
+    "noPairing": "Bu ikisi için bilinen bir eşleşme yok.",
+    "noPairs": "Henüz melezleme çifti yok.",
+    "noPairsSpecies": "{name} için melezleme çiftlerini henüz kimse yayınlamadı.",
+    "howTitle": "Melezleme nasıl çalışır",
+    "how": {
+      "same": "Yalnızca aynı türden iki çiçek melezlenir.",
+      "plant": "İki ebeveyni yan yana ek; yanlarında ekilebilir boş bir kare bırak.",
+      "water": "Onları her gün sula. Yeni çiçek ertesi gün boş karede belirir.",
+      "helper": "Çiçeklerini bir ziyaretçinin veya komşunun sulaması şansı artırır.",
+      "bud": "Yeni renk yerine ebeveyn renklerinden birinde bir tomurcuk çıkabilir.",
+      "revert": "Nadir renkler, tekrar tekrar hasat edildikten sonra bir ebeveyn rengine dönebilir."
+    },
+    "credit": "Çiftler topluluk rehberlerinden derlenmiştir.",
+    "fullTable": "Tablonun tamamını gör"
+  },
+  "gifts": {
+    "title": "Hediye bulucu",
+    "pageTitle": "Hediye bulucu",
+    "lead": "Her komşunun neye bayıldığını, neyi sevdiğini ve sevmediğini gör ya da bir hediyeyi arayıp kimin istediğini öğren.",
+    "viewLabel": "Nasıl bakılsın",
+    "byNeighbor": "Komşuya göre",
+    "byGift": "Hediyeye göre",
+    "pickNeighbor": "Komşu",
+    "openPage": "{name} sayfasını aç",
+    "loved": "Favorileri",
+    "liked": "Sevdikleri",
+    "alsoLikes": "Bunları da sever",
+    "dislikes": "Sevmedikleri",
+    "lovedBy": "Favorisi olanlar",
+    "likedBy": "Sevenler",
+    "dislikedBy": "Sevmeyenler",
+    "search": "Bir eşya veya zevk yaz",
+    "count": "{shown} / {total}",
+    "noMatch": "Eşleşen hediye veya zevk yok.",
+    "showAll": "Tümünü göster ({count} tane daha)",
+    "noData": "Henüz hediye verisi yok",
+    "empty": "Henüz hediye zevki eklenmedi."
+  },
+  "events": {
+    "title": "Etkinlik saati",
+    "pageTitle": "Etkinlik saati: sıfırlamalara, etkinlik havuzlarına ve mevsimlere geri sayım",
+    "lead": "Oyunda başlangıcı veya bitişi bilinen her şey, en yakını en üstte, kendi saat diliminde geri sayımla.",
+    "loading": "Saatin okunuyor...",
+    "listTitle": "Yaklaşanlar",
+    "dailyReset": "Günlük sıfırlama",
+    "marketTitle": "Mahsul pazarı",
+    "kind": {
+      "banner": "Etkinlik havuzu",
+      "season": "Mevsim",
+      "market": "Pazar",
+      "reset": "Sıfırlama"
+    },
+    "phase": {
+      "ends": "Bitmesine",
+      "starts": "Başlamasına",
+      "next": "Sıradakine"
+    },
+    "more": {
+      "banner": "Yıldız Denizi Çağrısı nasıl çalışır",
+      "season": "Mevsim tarihleri",
+      "market": "Pazar dönemleri",
+      "reset": "Günlük takipçi"
+    },
+    "leftDays": "{days} g {hours} sa {minutes} dk",
+    "leftHours": "{hours} sa {minutes} dk",
+    "leftMinutes": "{minutes} dk",
+    "leftNow": "Bir dakikadan az",
+    "localNote": "Saatler cihazının saat diliminde gösterilir. Sıfırlamalar, mevsimler ve pazar dönemleri yukarıda seçtiğin oyun sunucusuna göredir.",
+    "birthdaysTitle": "Önümüzdeki {days} gündeki doğum günleri",
+    "birthdaysNone": "Önümüzdeki {days} gün içinde doğum günü olan komşu yok.",
+    "birthdaysAll": "Takvimdeki tüm doğum günleri"
+  },
+  "consent": {
+    "label": "Analiz tercihi",
+    "body": "Bu site ziyaretleri saymak için Google Analytics kullanır. Senin için uygun mu? Ayrıntılar <link>gizlilik sayfasında</link>.",
+    "allow": "İzin ver",
+    "decline": "Hayır, teşekkürler",
+    "loading": "Ayarın okunuyor...",
+    "choiceLabel": "Analiz tercihi",
+    "statusYes": "Analiz bu tarayıcıda açık.",
+    "statusNo": "Analiz bu tarayıcıda kapalı.",
+    "statusAsk": "Henüz seçim yapmadın. Sen izin verene kadar analiz kapalı kalır.",
+    "statusDefault": "Seçim yapmadın. Sen kapatmadıkça analiz bu tarayıcıda açıktır.",
+    "choiceNote": "Tercih yalnızca bu tarayıcıda saklanır. İstediğin zaman buradan değiştirebilirsin."
+  },
+  "server": {
+    "label": "Sunucu",
+    "names": {
+      "america": "Amerika",
+      "europe": "Avrupa",
+      "asia": "Asya",
+      "tw": "TW, HK, MO"
+    }
+  },
+  "changes": {
+    "lead": "Petit Planet vikisi Miracle Parade'e eklenenler ve değişenler, en yenisi en üstte: yeni sayfalar, araçlar, veri tabloları ve düzeltmeler.",
+    "siteTitle": "Sitede",
+    "entriesTitle": "Kayıt değişiklikleri"
+  },
+  "voyage": {
+    "title": "Yıldız Denizi Yolculuğu",
+    "pageTitle": "Yıldız Denizi Yolculuğu: her adacık, orada yaşayanlar ve yanına kimi almalı",
+    "lead": "Üç Yıldız Denizi bölgesindeki 36 adacığın tümü: her birinin nasıl bir yer olduğu, ne zaman ortaya çıktığı, kademe olasılıkları, öne çıkan canlıları ve yöresel ürünleri ve yanına almak için en uygun komşular.",
+    "note": "Öne çıkan canlılar ve yöresel ürünler, oyunun her adacıkta önizlemede gösterdikleridir; başka sıradan canlılar da görülebilir. Bir adacık birkaç kalite kademesinden birinde ortaya çıkar; kademe olasılıkları, oyunun verisinden okunan her kademenin ihtimalidir. Yoldaş önerileri, her komşunun toplama becerisini adacığın türüyle eşleştirir.",
+    "empty": "Adacık listesi henüz içe aktarılmadı.",
+    "zones": "Yıldız Denizi bölgeleri",
+    "filter": "Adacık, canlı veya eşya bul",
+    "allKinds": "Tüm türler",
+    "noMatch": "Bu bölgede eşleşen adacık yok.",
+    "tiers": "Kademe olasılıkları",
+    "tier": "Kademe {n}",
+    "creatures": "Öne çıkan canlılar",
+    "specialties": "Yöresel Ürünler",
+    "companions": "{skill} için en iyi yoldaşlar",
+    "encounters": "Karşılaşma adacıkları",
+    "encountersLead": "Yolculuk sırasında bir komşuya rastlayabileceğin küçük adacıklar.",
+    "view": {
+      "chart": "Yıldız haritası",
+      "list": "Liste",
+      "map": "Harita"
+    },
+    "chartNote": "Bölgenin bir yıldız haritası, gerçek bir harita değil: oyun adacıkları her yolculukta rastgele yerleştirir. Üzerinde ne olduğunu görmek için bir adacığa dokun.",
+    "schematic": "Şematik konumlar: adacıklar, oyunun koyduğu yerlere değil, bölge içinde İstasyonunun çevresine aralıklı olarak yerleştirilmiştir."
+  },
+  "model": {
+    "loading": "3D model yükleniyor…",
+    "unavailable": "3D modeller şu anda kullanılamıyor.",
+    "hint": "Döndürmek için sürükle, yakınlaştırmak için kaydır veya iki parmağınla sıkıştır",
+    "piecesMissing": "{count, plural, one {# parça yüklenemedi} other {# parça yüklenemedi}}"
+  },
+  "studio": {
+    "title": "Kombin stüdyosu",
+    "pageTitle": "Kombin stüdyosu: giysileri ve giysi setlerini 3D olarak dene",
+    "lead": "Bir karaktere vikideki herhangi bir giysiyi giydir ve onu 3D olarak çevir. Parça parça seç ya da tek dokunuşla bütün bir giysi setini giydir. Adres çubuğundaki bağlantı her zaman o anki görünümü taşır, böylece paylaşabilirsin.",
+    "stageLabel": "Seçilen kombinle karakterin",
+    "sets": "Giysi setleri",
+    "setsHint": "Tüm parçalarını giydirmek için bir sete dokun.",
+    "moreSets": "{count} tane daha göster",
+    "fewerSets": "Daha az göster",
+    "pieces": "Parçalar",
+    "none": "Yok",
+    "wearing": "Şu an üzerinde",
+    "takeOff": "Çıkar: {name}",
+    "reset": "Sıfırla",
+    "copyLink": "Bağlantıyı kopyala",
+    "copied": "Bağlantı kopyalandı",
+    "useMine": "Karakterimi kullan",
+    "makeMine": "Karakterimi ayarla",
+    "seeSet": "Bu seti karakterin üzerinde gör",
+    "onCharacter": "Karakterin üzerinde",
+    "look": "Görünüm"
+  },
+  "look": {
+    "skin": "Ten Rengi",
+    "hairColor": "Saç rengi",
+    "eyeColor": "Göz rengi",
+    "ownColor": "Kendi rengin"
+  }
+}

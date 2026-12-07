@@ -1,0 +1,1360 @@
+{
+  "site": {
+    "name": "Miracle Parade",
+    "tagline": "Wiki và cơ sở dữ liệu cộng đồng về Petit Planet",
+    "description": "Wiki và cơ sở dữ liệu không chính thức do người hâm mộ xây dựng về Petit Planet: hàng xóm, sinh vật, cây trồng, nội thất, công thức và tiểu hành tinh.",
+    "disclaimer": "Miracle Parade là trang web không chính thức của người hâm mộ. Trang không liên kết với HoYoverse hay miHoYo, cũng không được họ xác nhận hay tài trợ. Petit Planet và mọi tên gọi liên quan là nhãn hiệu của chủ sở hữu tương ứng.",
+    "sampleDataNotice": "Bản xem trước đang phát triển: mọi mục đều là dữ liệu mẫu tạm thời.",
+    "developers": "Nhà phát triển & API",
+    "privacy": "Quyền riêng tư",
+    "about": "Giới thiệu",
+    "homeTitle": "Wiki và cơ sở dữ liệu Petit Planet"
+  },
+  "calendar": {
+    "lead": "Sinh nhật hàng xóm, các mùa, đợt thu mua cây trồng và những sinh vật chỉ xuất hiện vào một số thời điểm trong năm ở Petit Planet.",
+    "birthdays": "Sinh nhật",
+    "noBirthdays": "Không có sinh nhật",
+    "seasons": "Các mùa",
+    "seasonsLead": "Ngày bắt đầu và kết thúc của từng mùa, theo lịch của chính trò chơi.",
+    "season": "Mùa",
+    "from": "Từ",
+    "to": "Đến",
+    "seasonal": "Sinh vật theo mùa",
+    "seasonalLead": "Những sinh vật chỉ xuất hiện vào một số mùa. Các loài còn lại có mặt quanh năm.",
+    "market": "Chợ cây trồng",
+    "marketLead": "Các loại cây trồng được thu mua trong từng đợt chợ.",
+    "when": "Thời gian",
+    "crops": "Cây trồng thu mua",
+    "noDates": "Dữ liệu mẫu không có ngày của các mùa và các đợt chợ."
+  },
+  "planet": {
+    "setMine": "Đây là hành tinh của tôi",
+    "isMine": "Hành tinh của tôi",
+    "showMine": "Chỉ hiện những gì có ở {name}",
+    "pick": "Hãy cho wiki biết bạn đã chọn hành tinh nào để chỉ hiện những gì có ở đó:"
+  },
+  "account": {
+    "title": "Tài khoản của bạn",
+    "signIn": "Đăng nhập",
+    "yours": "Tài khoản của bạn, đang đăng nhập với tên {name}",
+    "open": "Đăng nhập hoặc mở tài khoản của bạn",
+    "lead": "Một tài khoản duy nhất, qua Discord. Không cần đăng ký riêng: tài khoản được tạo ngay lần đầu bạn đăng nhập. Bạn cần tài khoản để theo dõi hành tinh, hàng xóm và những gì bạn đã tìm thấy.",
+    "whatTitle": "Tài khoản dùng để làm gì",
+    "whatEdit": "Đề xuất chỉnh sửa cho bất kỳ trang nào, hoặc đề xuất trang mới. Biên tập viên sẽ kiểm tra từng đề xuất trước khi nó xuất hiện.",
+    "whatLists": "Theo dõi hành tinh của bạn: tên hành tinh, hàng xóm và những gì bạn đã tìm thấy, trên mọi thiết bị bạn đăng nhập.",
+    "kept": "Chúng tôi lưu tên Discord và vai trò của bạn, cùng thông tin hành tinh bạn lưu tại đây.",
+    "toContribute": "Đến các trang đóng góp",
+    "unavailable": "Hiện không thể kết nối tới dịch vụ đăng nhập.",
+    "planetTitle": "Hành tinh của tôi",
+    "planetLead": "Theo dõi hành tinh của riêng bạn. Chỉ bạn mới xem được phần này.",
+    "planetName": "Tên hành tinh",
+    "planetNamePlaceholder": "Bạn đã đặt tên nó là gì?",
+    "planetGalaxy": "Thiên hà khởi đầu",
+    "planetGalaxyNone": "Chưa chọn",
+    "planetNeighbors": "Hàng xóm trên hành tinh của tôi",
+    "planetNeighborsCount": "{count} trên {total}",
+    "planetNeighborsHint": "Chạm vào một hàng xóm để thêm hoặc bỏ.",
+    "savedAccount": "Đã lưu vào tài khoản của bạn. Dữ liệu đi theo bạn trên mọi thiết bị bạn đăng nhập và được xóa khỏi trình duyệt này khi bạn đăng xuất.",
+    "progressTitle": "Tiến độ sưu tập",
+    "progressLead": "Mọi thứ bạn đã đánh dấu là đã tìm thấy, so với tất cả những gì có trên trang.",
+    "progressOverall": "Tổng cộng",
+    "progressCount": "{found} trên {total}",
+    "progressFound": "Đã tìm thấy {found}",
+    "progressPercent": "{percent}%",
+    "tabsLabel": "Các mục của tài khoản",
+    "tabs": {
+      "collection": "Bộ sưu tập",
+      "planet": "Hành tinh của tôi",
+      "character": "Nhân vật của tôi",
+      "account": "Tài khoản"
+    },
+    "collectionLead": "Mọi thứ bạn đã đánh dấu là đã tìm thấy, so với tất cả những gì có trên trang. Chạm vào một mục để xem bạn đã tìm thấy gì trong đó.",
+    "collectionFilter": "Lọc theo tên",
+    "collectionLoading": "Đang tải bộ sưu tập của bạn…",
+    "collectionEmpty": "Chưa có gì được đánh dấu là đã tìm thấy ở đây.",
+    "collectionNoMatch": "Không có thứ gì bạn đã tìm thấy khớp với tên đó.",
+    "collectionBrowse": "Xem {section}",
+    "collectionShow": "Hiện",
+    "collectionHide": "Ẩn",
+    "characterTitle": "Nhân vật của tôi",
+    "characterLead": "Chọn diện mạo để nhân vật mang dấu ấn của riêng bạn. Phòng phối đồ và chế độ mặc thử trên các trang trang phục sẽ bắt đầu từ diện mạo này.",
+    "characterStudio": "Mở phòng phối đồ",
+    "characterReset": "Về diện mạo mặc định"
+  },
+  "news": {
+    "lead": "Mọi thông báo chính thức của Petit Planet, mới nhất ở trên cùng, mỗi thông báo đều có liên kết tới bài đăng chính thức. Nhiều thông báo còn có bản tóm tắt ngắn của chúng tôi.",
+    "official": "Bài đăng chính thức",
+    "empty": "Chưa có tin tức nào được thêm.",
+    "note": "Các bản tóm tắt do Miracle Parade viết. Ngày tháng, quy định và tỷ lệ hãy lấy theo bài đăng chính thức.",
+    "category": {
+      "news": "Tin tức",
+      "event": "Sự kiện",
+      "notice": "Thông báo",
+      "guide": "Hướng dẫn"
+    },
+    "readOfficial": "Đọc bài đăng chính thức",
+    "more": "Thêm tin tức",
+    "posts": {
+      "title": "Từ tài khoản X chính thức",
+      "note": "Các bài đăng này thuộc về HoYoverse. Mỗi bài đều dẫn tới bản gốc trên X.",
+      "view": "Xem trên X"
+    },
+    "itemDescription": "{title}. Thông báo chính thức của Petit Planet, kèm liên kết tới bài đăng đầy đủ.",
+    "noSummary": "Chúng tôi chưa viết tóm tắt cho thông báo này. Chi tiết có trong bài đăng chính thức."
+  },
+  "nav": {
+    "news": "Tin tức",
+    "calendar": "Lịch",
+    "home": "Trang chủ",
+    "neighbors": "Hàng xóm",
+    "gallery": "Vạn Tượng Hội Quán",
+    "furniture": "Nội thất",
+    "clothing": "Trang phục",
+    "recipes": "Công thức",
+    "starsea": "Biển Sao",
+    "data": "Dữ liệu",
+    "guides": "Hướng dẫn",
+    "tools": "Công cụ",
+    "changelog": "Nhật ký thay đổi",
+    "search": "Tìm kiếm",
+    "language": "Ngôn ngữ"
+  },
+  "kinds": {
+    "neighbor": "Hàng xóm",
+    "critter": "Sinh vật",
+    "crop": "Cây trồng",
+    "forage": "Vật thu thập",
+    "furniture": "Nội thất",
+    "clothing": "Trang phục",
+    "recipe": "Công thức",
+    "planetoid": "Tiểu hành tinh",
+    "guide": "Hướng dẫn"
+  },
+  "kindsPlural": {
+    "neighbor": "Hàng xóm",
+    "critter": "Sinh vật",
+    "crop": "Cây trồng",
+    "forage": "Vật thu thập",
+    "furniture": "Nội thất",
+    "clothing": "Trang phục",
+    "recipe": "Công thức",
+    "planetoid": "Tiểu hành tinh",
+    "guide": "Hướng dẫn"
+  },
+  "critterCategory": {
+    "fish": "Cá",
+    "bug": "Côn trùng",
+    "critter": "Động vật"
+  },
+  "season": {
+    "spring": "Mùa Xuân",
+    "summer": "Mùa Hè",
+    "autumn": "Mùa Thu",
+    "winter": "Mùa Đông"
+  },
+  "weather": {
+    "clear": "Trời quang",
+    "rain": "Mưa",
+    "snow": "Tuyết",
+    "mist": "Sương Mù",
+    "starfall": "Mưa sao băng"
+  },
+  "biome": {
+    "meadow": "Đồng cỏ",
+    "forest": "Rừng",
+    "shore": "Bờ biển",
+    "desert": "Sa mạc",
+    "tundra": "Lãnh nguyên",
+    "cavern": "Hang động",
+    "unknown": "Chưa ghi nhận"
+  },
+  "pronouns": {
+    "he": "Anh ấy",
+    "she": "Cô ấy",
+    "they": "Họ"
+  },
+  "galaxy": {
+    "hexia": "Thiên Hà Hexia",
+    "taffeh": "Thiên Hà Taffeh"
+  },
+  "relation": {
+    "lovedBy": "Được yêu thích bởi",
+    "likedBy": "Được thích bởi",
+    "usedIn": "Dùng trong công thức",
+    "craftedFrom": "Chế tạo từ",
+    "spawnsHere": "Sinh vật có ở đây",
+    "foundHere": "Vật thu thập có ở đây"
+  },
+  "changeType": {
+    "added": "Đã thêm",
+    "updated": "Đã cập nhật",
+    "corrected": "Đã sửa",
+    "verified": "Đã xác minh"
+  },
+  "common": {
+    "unknown": "Chưa rõ",
+    "yes": "Có",
+    "no": "Không",
+    "addThis": "Thêm thông tin này",
+    "addThisHint": "Bạn biết giá trị này? Hãy đăng nhập và thêm vào.",
+    "curated": "Biên soạn",
+    "fromGame": "Từ trò chơi",
+    "rarity": "Độ hiếm: {count} trên 5",
+    "rarityUnknown": "Chưa rõ độ hiếm",
+    "viewAll": "Xem tất cả",
+    "allDay": "Cả ngày",
+    "anySeason": "Mọi mùa",
+    "anyWeather": "Mọi thời tiết"
+  },
+  "theme": {
+    "label": "Giao diện",
+    "starlight": "Ánh sao",
+    "daylight": "Ban ngày",
+    "switchTo": "Chuyển sang giao diện {theme}"
+  },
+  "furnitureCategory": {
+    "basic": "Nội Thất Cơ Bản",
+    "functional": "Chức Năng",
+    "fixtures": "Nội Thất Liền",
+    "decor": "Đồ Trang Trí & Phụ Kiện",
+    "greenery": "Cây Xanh",
+    "outdoor": "Ngoài Trời",
+    "facilities": "Công Trình",
+    "plants": "Thực Vật",
+    "other": "Khác"
+  },
+  "clothingCategory": {
+    "top": "Áo",
+    "bottom": "Quần/Váy",
+    "dress": "Đầm",
+    "shoes": "Giày",
+    "socks": "Vớ",
+    "hat": "Mũ",
+    "accessory": "Phụ Kiện",
+    "bag": "Túi",
+    "hair": "Kiểu Tóc",
+    "face": "Mặt",
+    "other": "Khác"
+  },
+  "shell": {
+    "skipToContent": "Chuyển đến nội dung",
+    "mainNav": "Điều hướng chính",
+    "quickNav": "Điều hướng nhanh",
+    "database": "Cơ sở dữ liệu",
+    "community": "Cộng đồng",
+    "more": "Thêm",
+    "moreTitle": "Các trang khác",
+    "close": "Đóng",
+    "cancel": "Hủy",
+    "devPreview": "Bản xem trước",
+    "footerExplore": "Khám phá",
+    "footerCommunity": "Cộng đồng",
+    "footerMade": "Do người hâm mộ làm, dành cho người hâm mộ.",
+    "searchPlaceholder": "Tìm hàng xóm, cá, nội thất...",
+    "searchTriggerLong": "Tìm trong wiki",
+    "searchClear": "Xóa nội dung tìm kiếm",
+    "searchRecent": "Tìm kiếm gần đây",
+    "searchClearRecentLong": "Xóa các tìm kiếm gần đây",
+    "searchJump": "Đi tới",
+    "searchNoResults": "Không có kết quả cho",
+    "searchNoResultsHint": "Hãy thử từ ngắn hơn, hoặc duyệt theo danh mục.",
+    "searchError": "Hiện không thể tìm kiếm. Vui lòng thử lại.",
+    "searchLoading": "Đang tìm",
+    "searchResultCount": "kết quả",
+    "hintNavigate": "di chuyển",
+    "hintOpen": "mở",
+    "hintClose": "đóng",
+    "comingSoon": "Sắp ra mắt",
+    "planned": "Những gì đã lên kế hoạch",
+    "meanwhile": "Trong lúc chờ đợi",
+    "browseDatabase": "Duyệt wiki",
+    "latestChanges": "Thay đổi dữ liệu mới nhất",
+    "menu": "Menu",
+    "sections": "Các mục",
+    "footerNav": "Trang web",
+    "stubEmptyGuides": "Chưa có hướng dẫn nào được đăng.",
+    "stubEmptyTools": "Chưa có công cụ nào.",
+    "changeColumnDate": "Ngày",
+    "changePatch": "Phiên bản {patch}",
+    "searchHint": "Tìm kiếm",
+    "phoneReset": "Làm mới hằng ngày sau {time}",
+    "phoneUser": "Đang đăng nhập với tên {name}",
+    "phoneContribute": "Đóng góp",
+    "phoneAccount": "Tài khoản của bạn",
+    "phoneSignIn": "Chưa đăng nhập. Đăng nhập",
+    "menuAbout": "Giới thiệu",
+    "menuApi": "API",
+    "menuKofi": "Ko-fi",
+    "footerKofi": "Ủng hộ trên Ko-fi",
+    "menuDiscord": "Discord",
+    "footerDiscord": "Tham gia Discord"
+  },
+  "notFound": {
+    "metaTitle": "Không tìm thấy trang",
+    "title": "Lạc giữa các vì sao",
+    "body": "Trang này không tồn tại, hoặc mục này chưa được xác minh.",
+    "home": "Về trang chủ",
+    "search": "Tìm trong wiki"
+  },
+  "stubs": {
+    "guides": {
+      "lead": "Những bài hướng dẫn thân thiện do cộng đồng viết về cuộc sống trên hành tinh của bạn. Chúng tôi vẫn đang thu thập ghi chép nên kệ sách này tạm thời còn trống.",
+      "planned": {
+        "a": {
+          "title": "Bắt đầu chơi",
+          "body": "Những ngày đầu tiên: nên trồng gì, gặp ai và thứ gì đáng để dành tiền."
+        },
+        "b": {
+          "title": "Hướng dẫn tặng quà",
+          "body": "Quà yêu thích và quà được thích của từng hàng xóm, dẫn thẳng tới nơi lấy từng món."
+        },
+        "c": {
+          "title": "Danh sách theo mùa",
+          "body": "Những thứ cần bắt, trồng và thu thập trước khi mỗi mùa kết thúc."
+        }
+      }
+    },
+    "tools": {
+      "lead": "Các công cụ tính toán và theo dõi nhỏ dựa trên cơ sở dữ liệu. Chúng sẽ có mặt khi dữ liệu bên dưới được xác minh.",
+      "planned": {
+        "a": {
+          "title": "Theo dõi bộ sưu tập",
+          "body": "Đánh dấu sinh vật, cây trồng và nội thất đã tìm thấy và xem còn thiếu gì, lưu ngay trong trình duyệt."
+        },
+        "b": {
+          "title": "Tính nguyên liệu chế tạo",
+          "body": "Chọn món nội thất bạn muốn và nhận một danh sách nguyên liệu gộp cần thu thập."
+        },
+        "c": {
+          "title": "Đang xuất hiện lúc này",
+          "body": "Lọc sinh vật theo mùa, thời tiết và giờ trong ngày để lên kế hoạch cho chuyến đi tiếp theo."
+        }
+      }
+    },
+    "changelog": {
+      "lead": "Toàn bộ lịch sử thay đổi của cơ sở dữ liệu và của trò chơi, qua từng phiên bản. Dòng thời gian đầy đủ sắp ra mắt.",
+      "planned": {
+        "a": {
+          "title": "Dòng thời gian phiên bản",
+          "body": "Mọi thứ được thêm hoặc thay đổi trong từng phiên bản trò chơi, gom trên một trang."
+        },
+        "b": {
+          "title": "Lịch sử từng mục",
+          "body": "Xem khi nào một giá trị được lấy từ trò chơi, được sửa bằng tay hay được xác minh trong trò chơi."
+        },
+        "c": {
+          "title": "Nguồn cấp",
+          "body": "Theo dõi các mục mới và các chỉnh sửa mà không cần tự quay lại kiểm tra."
+        }
+      }
+    }
+  },
+  "home": {
+    "heroTitle": "Mọi thứ về <em>Petit Planet</em> của bạn, ở cùng một nơi.",
+    "heroLead": "Wiki và cơ sở dữ liệu cộng đồng về Petit Planet. Hàng xóm, sinh vật, nội thất, công thức và mọi tiểu hành tinh trên Biển Sao.",
+    "statArticles": "{count, plural, other {<n>#</n> bài viết}}",
+    "statNeighbors": "{count, plural, other {<n>#</n> hàng xóm}}",
+    "statGallery": "{count, plural, other {<n>#</n> mục hội quán}}",
+    "statPlanetoids": "{count, plural, other {<n>#</n> tiểu hành tinh}}",
+    "todayTitle": "Hôm nay trên hành tinh của bạn",
+    "todayLead": "Chọn mùa, thời tiết và giờ trên hành tinh của bạn để xem những gì đang xuất hiện. Lựa chọn được lưu trên thiết bị này.",
+    "season": "Mùa",
+    "time": "Giờ",
+    "weather": "Thời tiết",
+    "clockFollowing": "Đang theo đồng hồ của bạn",
+    "useClock": "Dùng đồng hồ của tôi",
+    "outCount": "{count, plural, other {# mục}} đang xuất hiện lúc này.",
+    "seeAll": "Xem tất cả",
+    "showFewer": "Thu gọn",
+    "noneAvailable": "Trong dữ liệu mẫu không có gì xuất hiện với các điều kiện này. Hãy thử giờ hoặc thời tiết khác.",
+    "loading": "Đang kiểm tra hành tinh của bạn...",
+    "browseTitle": "Duyệt wiki",
+    "pages": "{count, plural, other {# trang}}",
+    "foundNote": "Đã tìm thấy {count}",
+    "tileBlurb": {
+      "neighbors": "quà tặng, sinh nhật",
+      "gallery": "cá, côn trùng, cây trồng",
+      "furniture": "bộ, kích thước",
+      "clothing": "áo, mũ, giày",
+      "recipes": "nguyên liệu",
+      "starsea": "quần xã, sinh vật",
+      "calendar": "Sinh nhật, các mùa",
+      "news": "Thông báo chính thức",
+      "guides": "Bắt đầu chơi, mẹo",
+      "tools": "Theo dõi hằng ngày, nhắc nhở",
+      "changelog": "Thay đổi của từng phiên bản",
+      "data": "Cửa hàng, thành tựu, độ thân thiết"
+    },
+    "neighborsAll": "Tất cả {count} hàng xóm",
+    "updatesTitle": "Thay đổi gần đây",
+    "updatesEmpty": "Chưa có thay đổi nào.",
+    "allChanges": "Toàn bộ nhật ký thay đổi",
+    "resetTitle": "Làm mới hằng ngày",
+    "resetIn": "Thời gian đến lần làm mới hằng ngày",
+    "resetAt": "Máy chủ của bạn bắt đầu ngày mới lúc {time}, mỗi ngày.",
+    "birthdayTitle": "Sinh nhật sắp tới",
+    "birthdayToday": "Hôm nay",
+    "birthdayTomorrow": "Ngày mai",
+    "birthdayIn": "{days} ngày nữa",
+    "loves": "Yêu thích",
+    "birthdayThen": "Sau đó là <link>{name}</link> vào {date}.",
+    "noBirthdays": "Chưa ghi nhận sinh nhật nào.",
+    "helpTitle": "Giúp đỡ wiki",
+    "helpBody": "Ai cũng có thể chỉnh sửa. Đăng nhập bằng Discord để bổ sung thông tin còn thiếu và sửa lỗi.",
+    "helpUnknown": "{count, plural, other {# trang vẫn còn giá trị chưa rõ.}}",
+    "helpComplete": "Mọi trang đều đã ghi nhận đủ giá trị.",
+    "codesTitle": "Mã đổi",
+    "codesLead": "Chạm vào một mã để đổi trên trang chính thức.",
+    "codesMore": "Cách đổi mã và báo mã mới",
+    "bannersTitle": "Gọi Thuyền hiện tại",
+    "bannersMore": "Cách hoạt động",
+    "bannersNone": "Hiện không có đợt giới hạn nào đang mở.",
+    "bannerDays": "Còn {count} ngày",
+    "bannerHours": "{count, plural, other {Còn # giờ}}",
+    "bannerSoon": "Kết thúc trong vòng một giờ",
+    "bannerUntil": "đến {date}",
+    "helpStart": "Bắt đầu đóng góp"
+  },
+  "browse": {
+    "searchLabel": "Lọc theo tên",
+    "clearSearch": "Xóa nội dung tìm kiếm",
+    "sortLabel": "Sắp xếp",
+    "viewLabel": "Kiểu xem",
+    "viewGrid": "Lưới",
+    "viewList": "Danh sách",
+    "filters": "Bộ lọc",
+    "filtersTitle": "Lọc kết quả",
+    "closeFilters": "Đóng bộ lọc",
+    "clearAll": "Xóa tất cả",
+    "clearGroup": "Xóa",
+    "activeFilters": "Bộ lọc đang dùng",
+    "searchChip": "Tìm kiếm",
+    "remove": "Bỏ bộ lọc",
+    "showResults": "Xem kết quả",
+    "emptyTitle": "Chưa có gì khớp",
+    "emptyBody": "Hãy thử bỏ bớt một bộ lọc hoặc tìm từ khác.",
+    "nameColumn": "Tên",
+    "sortedAscending": "sắp xếp tăng dần",
+    "sortedDescending": "sắp xếp giảm dần",
+    "notApplicable": "Không áp dụng",
+    "details": "Xem chi tiết",
+    "countAll": "<n>{total}</n> {noun}",
+    "countSome": "<n>{shown}</n> trên {total} {noun}",
+    "growthDays": "{days, plural, other {# ngày}}",
+    "growthRegrows": "{days, plural, other {# ngày}}, mọc lại",
+    "notCraftable": "Không chế tạo được",
+    "hours": "{start} đến {end}",
+    "viewLine": "Theo tiểu hành tinh",
+    "foundYes": "Đã tìm thấy",
+    "foundNo": "Chưa tìm thấy",
+    "moreOptions": "Thêm {count}",
+    "fewerOptions": "Thu gọn",
+    "stationEmpty": "Chưa ghi nhận gì ở đây",
+    "markColumn": "Đánh dấu",
+    "directories": {
+      "neighbors": {
+        "noun": "hàng xóm",
+        "intro": "Mọi hàng xóm có thể chuyển đến hành tinh của bạn: sinh nhật, quà họ yêu thích và không thích, diễn viên lồng tiếng, lịch sinh hoạt và phần thưởng thân thiết.",
+        "searchPlaceholder": "Tìm hàng xóm"
+      },
+      "gallery": {
+        "noun": "mục",
+        "intro": "Mọi loài cá, côn trùng, động vật, cây trồng và vật thu thập: tìm ở đâu, khi nào và bán được bao nhiêu.",
+        "searchPlaceholder": "Tìm trong Vạn Tượng Hội Quán"
+      },
+      "furniture": {
+        "noun": "món",
+        "intro": "Mọi món nội thất theo bộ và danh mục, kèm diện tích chiếm chỗ và cách chế tạo.",
+        "searchPlaceholder": "Tìm nội thất"
+      },
+      "clothing": {
+        "noun": "món",
+        "intro": "Mọi món trang phục theo loại, kèm hình ảnh, bộ mà nó thuộc về, nơi lấy và giá bán.",
+        "searchPlaceholder": "Tìm trang phục"
+      },
+      "recipes": {
+        "noun": "công thức",
+        "intro": "Mọi công thức: chế tạo hay nấu ra món gì, cần nguyên liệu nào và học bằng cách nào.",
+        "searchPlaceholder": "Tìm công thức"
+      },
+      "starsea": {
+        "noun": "tiểu hành tinh",
+        "intro": "Các tiểu hành tinh trên Biển Sao: quần xã, cách đến và những gì sinh sống ở đó.",
+        "searchPlaceholder": "Tìm tiểu hành tinh"
+      }
+    },
+    "labels": {
+      "sortCatalog": "Thứ tự mặc định",
+      "sortName": "Tên (A đến Z)",
+      "sortNameDesc": "Tên (Z đến A)",
+      "found": "Đã tìm thấy",
+      "sortPriceHigh": "Giá bán (cao đến thấp)",
+      "sortPriceLow": "Giá bán (thấp đến cao)",
+      "sortRarityHigh": "Độ hiếm (cao đến thấp)",
+      "sortRarityLow": "Độ hiếm (thấp đến cao)",
+      "sortBirthday": "Sinh nhật (tháng 1 đến tháng 12)",
+      "sortMaterials": "Ít nguyên liệu nhất",
+      "sortCritters": "Nhiều sinh vật nhất",
+      "sortCrittersFew": "Ít sinh vật nhất",
+      "pronouns": "Đại từ",
+      "galaxy": "Thiên hà",
+      "birthday": "Sinh nhật",
+      "birthdayMonth": "Tháng sinh nhật",
+      "loved": "Yêu thích",
+      "liked": "Thích",
+      "disliked": "Không thích",
+      "unlock": "Cách mở khóa",
+      "type": "Loại",
+      "rarity": "Độ hiếm",
+      "buyPrice": "Giá cửa hàng",
+      "sellPrice": "Giá bán",
+      "seasons": "Mùa",
+      "season": "Mùa",
+      "weather": "Thời tiết",
+      "hours": "Giờ hoạt động",
+      "where": "Có ở",
+      "biome": "Quần xã",
+      "growth": "Sinh trưởng",
+      "set": "Bộ",
+      "category": "Danh mục",
+      "size": "Kích thước",
+      "recipe": "Công thức",
+      "craftable": "Chế tạo được",
+      "crafts": "Chế tạo ra",
+      "materials": "Nguyên liệu",
+      "material": "Dùng nguyên liệu",
+      "critters": "Sinh vật",
+      "forage": "Vật thu thập"
+    },
+    "showMore": "Xem thêm (còn {count})"
+  },
+  "detail": {
+    "breadcrumb": "Đường dẫn",
+    "details": "Chi tiết",
+    "notes": "Ghi chú",
+    "pronouns": "Đại từ",
+    "galaxy": "Thiên hà",
+    "birthday": "Sinh nhật",
+    "rarity": "Độ hiếm",
+    "type": "Loại",
+    "category": "Danh mục",
+    "buyPrice": "Giá cửa hàng",
+    "sellPrice": "Giá bán",
+    "seedPrice": "Giá hạt giống",
+    "growthTime": "Thời gian sinh trưởng",
+    "regrows": "Mọc lại",
+    "set": "Bộ",
+    "size": "Kích thước",
+    "biome": "Quần xã",
+    "materialCount": "Nguyên liệu",
+    "day": "ngày",
+    "days": "ngày",
+    "tiles": "ô",
+    "acquisition": {
+      "neighbor": "Cách gặp",
+      "critter": "Tìm ở đâu",
+      "crop": "Cách trồng",
+      "forage": "Tìm ở đâu",
+      "furniture": "Cách nhận",
+      "clothing": "Cách nhận",
+      "recipe": "Nguyên liệu",
+      "planetoid": "Cách đến"
+    },
+    "season": "Mùa",
+    "time": "Giờ",
+    "weather": "Thời tiết",
+    "learnedFrom": "Học từ",
+    "makes": "Tạo ra",
+    "noSpawn": "Chưa ghi nhận địa điểm nào.",
+    "noMaterials": "Chưa ghi nhận nguyên liệu nào.",
+    "notCraftable": "Chưa ghi nhận công thức chế tạo nào cho vật phẩm này.",
+    "growIn": "Trồng vào",
+    "lovedGifts": "Quà yêu thích",
+    "likedGifts": "Quà thích",
+    "dislikedGifts": "Quà không thích",
+    "noGifts": "Chưa ghi nhận sở thích quà tặng nào.",
+    "pager": "Thêm trong danh mục này",
+    "previous": "Trước",
+    "next": "Tiếp",
+    "where": "Ở đâu",
+    "fishGroup": "Cá",
+    "bugGroup": "Côn trùng",
+    "critterGroup": "Động vật",
+    "nothingLives": "Chưa ghi nhận loài nào sinh sống ở đây.",
+    "unknownNote": "nghĩa là giá trị chưa được ghi nhận. Đó không phải là số không, cũng không có nghĩa là không có.",
+    "tabArticle": "Bài viết",
+    "tabHistory": "Lịch sử",
+    "tabEdit": "Sửa",
+    "tabPlanned": "đã lên kế hoạch, chưa dùng được",
+    "contents": "Mục lục",
+    "availability": "Thời điểm xuất hiện",
+    "growing": "Trồng trọt",
+    "crafting": "Chế tạo",
+    "giftsTitle": "Quà tặng",
+    "whereTitle": "Tìm ở đâu",
+    "whenTitle": "Khi nào xuất hiện",
+    "livesTitle": "Những gì sống ở đây",
+    "material": "Nguyên liệu",
+    "quantity": "Số lượng",
+    "varies": "Thay đổi, xem bên dưới",
+    "onPlaces": "Tại <places></places>",
+    "outDuring": "Xuất hiện trong khoảng <b>{ranges}</b>.",
+    "outAllDay": "Xuất hiện vào mọi giờ trong ngày.",
+    "onlyWeather": "Chỉ trong thời tiết này: {weather}.",
+    "anyWeatherNote": "Xuất hiện trong mọi thời tiết.",
+    "lead": {
+      "critter": "<b>{name}</b> là {type} trong <i>Petit Planet</i>.",
+      "crop": "<b>{name}</b> là một loại cây trồng trong <i>Petit Planet</i>.",
+      "forage": "<b>{name}</b> là một vật thu thập trong <i>Petit Planet</i>.",
+      "neighborPlain": "<b>{name}</b> là một hàng xóm trong <i>Petit Planet</i>.",
+      "furniture": "<b>{name}</b> là một món nội thất trong <i>Petit Planet</i>, thuộc danh mục {category}.",
+      "clothing": "<b>{name}</b> là một món trang phục trong <i>Petit Planet</i>, thuộc danh mục {category}.",
+      "recipe": "<b>{name}</b> là một công thức chế tạo trong <i>Petit Planet</i>.",
+      "planetoid": "<b>{name}</b> là một tiểu hành tinh thuộc quần xã {biome} trên Biển Sao của <i>Petit Planet</i>.",
+      "planetoidPlain": "<b>{name}</b> là một địa điểm trên Biển Sao của <i>Petit Planet</i>.",
+      "foundOn": "Có thể tìm thấy tại <places></places>.",
+      "sells": "Bán được {price}.",
+      "birthday": "Sinh nhật vào {date}.",
+      "loves": "Yêu thích <gifts></gifts>.",
+      "plantIn": "Có thể trồng vào {seasons}.",
+      "set": "Thuộc bộ {set}.",
+      "makes": "Tạo ra <output></output>.",
+      "lives": "{count, plural, other {# sinh vật và vật thu thập}} được ghi nhận ở đó."
+    },
+    "critterNoun": {
+      "fish": "một loài cá",
+      "bug": "một loài côn trùng",
+      "critter": "một loài động vật"
+    },
+    "added": "Đã thêm",
+    "community": "Cộng đồng thêm",
+    "view3d": "Xem 3D",
+    "viewPicture": "Quay lại hình ảnh",
+    "tryOn": "Mặc thử",
+    "openStudio": "Mở trong phòng phối đồ"
+  },
+  "plate": {
+    "found": "Đã tìm thấy",
+    "markFoundShort": "Đánh dấu đã tìm thấy",
+    "markFound": "Đánh dấu {name} là đã tìm thấy",
+    "unmarkFound": "{name} đã được đánh dấu là đã tìm thấy. Bỏ đánh dấu",
+    "foundLabel": "đã tìm thấy",
+    "planned": "Đã lên kế hoạch"
+  },
+  "editor": {
+    "title": "Đóng góp",
+    "lead": "Miracle Parade do chính người chơi viết nên. Ai cũng có thể đề xuất một chỉnh sửa, một ghi chú, một mục mới hay một bài hướng dẫn; biên tập viên sẽ kiểm tra các đề xuất trước khi chúng được đăng.",
+    "signIn": "Đăng nhập bằng Discord",
+    "signInLead": "Đăng nhập bằng Discord để đề xuất chỉnh sửa. Không cần vai trò nào. Chúng tôi lưu tên Discord và vai trò của bạn, cùng thông tin hành tinh bạn lưu trên trang tài khoản.",
+    "signOut": "Đăng xuất",
+    "signedInAs": "Đang đăng nhập với tên <b>{name}</b>",
+    "accountOf": "Đóng góp, đang đăng nhập với tên {name}",
+    "role": {
+      "member": "Thành viên",
+      "editor": "Biên tập viên",
+      "admin": "Quản trị viên"
+    },
+    "unavailableTitle": "Hiện chưa thể chỉnh sửa",
+    "unavailableBody": "Dịch vụ chỉnh sửa không phản hồi. Phần còn lại của wiki vẫn hoạt động bình thường.",
+    "retry": "Thử lại",
+    "loading": "Đang tải…",
+    "unnamed": "Mục chưa có tên",
+    "cancel": "Hủy",
+    "more": "Xem thêm",
+    "nameIn": "Tên {language}",
+    "moreLanguages": "Thêm ngôn ngữ ({count})",
+    "tabs": {
+      "naming": "Cần đặt tên",
+      "mine": "Chỉnh sửa của tôi",
+      "review": "Duyệt",
+      "guide": "Viết hướng dẫn",
+      "new": "Thêm mục"
+    },
+    "errors": {
+      "signedOut": "Bạn đã đăng xuất. Hãy tải lại trang và đăng nhập lại.",
+      "tooFast": "Có quá nhiều thay đổi trong thời gian ngắn. Hãy đợi một phút rồi thử lại.",
+      "generic": "Thao tác không thành công. Hãy kiểm tra kết nối và thử lại.",
+      "noEntry": "Chưa chọn mục nào. Hãy mở trang này từ một bài viết hoặc một hàng chờ."
+    },
+    "status": {
+      "pending": "Đang duyệt",
+      "approved": "Đã đăng",
+      "rejected": "Bị từ chối",
+      "reverted": "Đã hoàn tác"
+    },
+    "action": {
+      "edit": "Sửa",
+      "visibility": "Trạng thái phát hành",
+      "revert": "Hoàn tác",
+      "import": "Nhập"
+    },
+    "fields": {
+      "name": "Tên",
+      "description": "Mô tả",
+      "notes": "Ghi chú",
+      "pronouns": "Đại từ",
+      "galaxy": "Thiên hà",
+      "birthday": "Sinh nhật",
+      "unlock": "Cách mở khóa",
+      "rarity": "Độ hiếm",
+      "buyPrice": "Giá cửa hàng",
+      "sellPrice": "Giá bán",
+      "seedPrice": "Giá hạt giống",
+      "growthDays": "Thời gian sinh trưởng (ngày)",
+      "regrows": "Mọc lại",
+      "setTheme": "Bộ",
+      "size": "Kích thước",
+      "visibility": "Trạng thái phát hành",
+      "slug": "Địa chỉ trang",
+      "category": "Danh mục"
+    },
+    "visibility": {
+      "public": "Công khai",
+      "unnamed": "Cần đặt tên",
+      "held": "Tạm giữ",
+      "dormant": "Tạm ngưng"
+    },
+    "diff": {
+      "empty": "(trống)",
+      "none": "Không có giá trị nào thay đổi.",
+      "field": "Trường",
+      "before": "Trước",
+      "after": "Sau"
+    },
+    "revision": {
+      "unknownAuthor": "ai đó",
+      "byline": "{name}, {when}",
+      "bot": "do bot gửi",
+      "summary": "Tóm tắt:",
+      "reviewNote": "Người duyệt {name}:"
+    },
+    "naming": {
+      "lead": "Wiki đã biết các mục này nhưng chưa biết tên của chúng. Hãy tìm từng mục trong trò chơi và nhập tên đúng như trò chơi hiển thị. Một mục sẽ được công khai khi tên tiếng Anh của nó được duyệt.",
+      "comment": "Đặt tên theo trò chơi",
+      "gameFile": "ID trong trò chơi",
+      "inReview": "{count, plural, other {# chỉnh sửa đang duyệt}}",
+      "published": "Đã đăng với tên <link>{name}</link>.",
+      "sent": "“{name}” đã được gửi đi duyệt.",
+      "publish": "Đăng tên",
+      "send": "Gửi duyệt",
+      "fullForm": "Tất cả các trường",
+      "filter": "Lọc theo loại",
+      "all": "Tất cả",
+      "empty": "Không có mục nào đang chờ đặt tên.",
+      "count": "{count, plural, other {# mục cần đặt tên}}",
+      "entryId": "Mục"
+    },
+    "review": {
+      "lead": "Các chỉnh sửa từ biên tập viên và bot chờ tại đây. Chấp thuận sẽ đăng chỉnh sửa; từ chối sẽ gửi ghi chú của bạn về cho tác giả.",
+      "empty": "Không có chỉnh sửa nào đang chờ duyệt.",
+      "noteLabel": "Lý do từ chối (tác giả sẽ thấy nội dung này)",
+      "confirmReject": "Từ chối chỉnh sửa",
+      "approve": "Chấp thuận",
+      "reject": "Từ chối…",
+      "openEntry": "Mở mục",
+      "approved": "Đã chấp thuận: chỉnh sửa cho {name} đã được đăng.",
+      "rejected": "Đã từ chối: chỉnh sửa cho {name} đã được gửi lại cho tác giả.",
+      "seniorOnly": "Chỉ biên tập viên và quản trị viên mới duyệt đề xuất."
+    },
+    "mine": {
+      "lead": "Mọi chỉnh sửa bạn đã gửi, mới nhất ở trên cùng.",
+      "empty": "Bạn chưa gửi chỉnh sửa nào."
+    },
+    "history": {
+      "title": "Lịch sử",
+      "empty": "Mục này chưa ghi nhận thay đổi nào.",
+      "confirm": "Hoàn tác thay đổi này?",
+      "revert": "Hoàn tác"
+    },
+    "links": {
+      "article": "Xem bài viết",
+      "edit": "Sửa",
+      "history": "Lịch sử"
+    },
+    "form": {
+      "title": "Sửa mục",
+      "namesTitle": "Tên",
+      "namesHelp": "Nhập tên đúng như trò chơi hiển thị trong từng ngôn ngữ. Tên tiếng Anh cũng quyết định địa chỉ trang.",
+      "descriptionHelp": "Mô tả của chính trò chơi về mục này, như hiển thị trong trò chơi.",
+      "notesHelp": "Mẹo và quan sát của người chơi, chỉ từ bản trò chơi đã phát hành. Viết bằng Markdown: dòng bắt đầu bằng ## thêm một phần mới vào trang dưới tiêu đề đó, còn - bắt đầu một mục danh sách.",
+      "factsTitle": "Thông tin",
+      "factsHelp": "Mỗi trường hiển thị giá trị wiki đang dùng. Chỉ thay đổi khi bản trò chơi đã phát hành hiển thị khác; để trống một trường để quay về dữ liệu trò chơi.",
+      "corrected": "Đã sửa",
+      "invalid": "Hãy điền mọi phần bằng số nguyên.",
+      "notInFiles": "Không có trong dữ liệu trò chơi.",
+      "summary": "Bạn đã thay đổi gì, và bạn thấy điều đó ở đâu?",
+      "summaryHint": "Ví dụ: đã kiểm tra trong trò chơi ở bản 1.0",
+      "publish": "Đăng thay đổi",
+      "send": "Gửi duyệt",
+      "noChanges": "Chưa có gì thay đổi.",
+      "publishHint": "Thay đổi của bạn được đăng ngay.",
+      "sendHint": "Biên tập viên sẽ kiểm tra thay đổi của bạn trước khi đăng.",
+      "published": "Đã đăng. Bài viết sẽ cập nhật trong vòng một phút.",
+      "sent": "Đã gửi duyệt.",
+      "pending": "{count, plural, other {# chỉnh sửa cho mục này}} đang chờ duyệt.",
+      "month": "Tháng",
+      "day": "Ngày",
+      "monthDay": "tháng / ngày",
+      "width": "Chiều rộng",
+      "depth": "Chiều sâu"
+    },
+    "release": {
+      "title": "Trạng thái phát hành",
+      "about": {
+        "public": "Mọi người đều xem được mục này.",
+        "unnamed": "Ẩn cho đến khi biên tập viên nhập tên tiếng Anh.",
+        "held": "Ẩn cho đến khi biên tập viên xác nhận nó có trong bản trò chơi đã phát hành.",
+        "dormant": "Hiện không có trong trò chơi. Chỉ một bản cập nhật dữ liệu mới gỡ được trạng thái này."
+      },
+      "moveTo": "Chuyển sang",
+      "reason": "Lý do",
+      "apply": "Đổi trạng thái",
+      "done": "Đã đổi trạng thái phát hành."
+    },
+    "languages": {
+      "eng": "Tiếng Anh",
+      "chs": "Tiếng Trung giản thể",
+      "cht": "Tiếng Trung phồn thể",
+      "fra": "Tiếng Pháp",
+      "deu": "Tiếng Đức",
+      "spa": "Tiếng Tây Ban Nha",
+      "por": "Tiếng Bồ Đào Nha",
+      "rus": "Tiếng Nga",
+      "jpn": "Tiếng Nhật",
+      "kor": "Tiếng Hàn",
+      "tha": "Tiếng Thái",
+      "vie": "Tiếng Việt",
+      "ind": "Tiếng Indonesia",
+      "tur": "Tiếng Thổ Nhĩ Kỳ",
+      "ita": "Tiếng Ý"
+    },
+    "guide": {
+      "newTitle": "Viết hướng dẫn",
+      "intro": "Mỗi bài hướng dẫn là một trang riêng: tiêu đề, tóm tắt ngắn và nội dung. Hãy viết từ những gì bạn đã thấy trong bản trò chơi đã phát hành, bằng lời của chính bạn. Đừng dán văn bản hay hình ảnh từ trò chơi hoặc từ trang khác.",
+      "titleField": "Tiêu đề",
+      "titleHelp": "Điều người chơi sẽ tìm kiếm, chẳng hạn \"Cách kiếm tiền lúc đầu\". Tiêu đề tiếng Anh cũng quyết định địa chỉ trang.",
+      "descriptionField": "Tóm tắt",
+      "descriptionHelp": "Một hoặc hai câu về nội dung bài hướng dẫn. Hiển thị trong danh sách và kết quả tìm kiếm.",
+      "notesField": "Nội dung",
+      "notesHelp": "Viết bằng Markdown: bắt đầu dòng bằng ## để tạo tiêu đề phần, - để tạo mục danh sách, dùng **in đậm**, và [chữ](/gallery/some-entry) để liên kết tới một trang wiki. Các phần sẽ trở thành mục lục.",
+      "detailsTitle": "Chi tiết",
+      "preview": "Xem trước",
+      "sent": "Bài hướng dẫn của bạn đã được gửi duyệt. Nó sẽ xuất hiện trên trang khi biên tập viên chấp thuận.",
+      "published": "Bài hướng dẫn của bạn đã được đăng.",
+      "view": "Đọc bài hướng dẫn",
+      "keepEditing": "Tiếp tục sửa"
+    },
+    "add": {
+      "title": "Thêm mục",
+      "intro": "Dùng khi có thứ gì đó đã có trong bản trò chơi đã phát hành nhưng chưa có trên wiki, chẳng hạn một vật phẩm từ bản cập nhật mới. Hãy nhập tên đúng như trò chơi hiển thị và chỉ nhập những gì bạn đã thấy trong trò chơi. Mục sẽ mang nhãn \"Cộng đồng thêm\" cho đến khi bản cập nhật dữ liệu trò chơi tiếp theo xác nhận nó.",
+      "kind": "Đây là gì?",
+      "creatureType": "Loại sinh vật",
+      "choose": "Chọn…",
+      "needsType": "Hãy chọn loại sinh vật để tiếp tục.",
+      "sent": "Mục của bạn đã được gửi duyệt. Nó sẽ xuất hiện trên trang khi biên tập viên chấp thuận.",
+      "published": "Mục đã được đăng."
+    }
+  },
+  "developers": {
+    "title": "Nhà phát triển",
+    "lead": "Mọi thứ trên Miracle Parade cũng có sẵn dưới dạng API JSON miễn phí, chỉ đọc. Không cần khóa, không cần đăng nhập. Hãy dùng nó để làm công cụ, bot hay trình theo dõi.",
+    "docsLink": "Tài liệu API tương tác",
+    "startTitle": "Bắt đầu nhanh",
+    "startBody": "Mọi địa chỉ đều bắt đầu bằng cùng một gốc và trả về JSON.",
+    "kinds": "Các loại",
+    "endpointsTitle": "Điểm cuối",
+    "endpoint": {
+      "list": "Mọi mục của một loại. Bộ lọc: q, locale, category, sort, limit, offset.",
+      "one": "Một mục theo slug. Slug cũ sẽ trả về chuyển hướng tới slug hiện tại.",
+      "backlinks": "Các mục có nhắc tới mục này.",
+      "byId": "Tối đa 200 mục theo id cố định, cách nhau bằng dấu phẩy.",
+      "search": "Tìm theo tên trên mọi loại.",
+      "updates": "Nhật ký thay đổi của trang, mới nhất ở trên cùng.",
+      "calendar": "Ngày của các mùa và các đợt chợ cây trồng.",
+      "news": "Mọi thông báo chính thức, mỗi bài đăng chính thức một mục, mới nhất ở trên cùng. `since` chỉ trả về các mục mới hơn.",
+      "officialPosts": "Các bài đăng mới nhất từ tài khoản X chính thức của trò chơi: tiêu đề, đoạn trích ngắn và liên kết tới bài đăng.",
+      "export": "Mọi mục công khai của mọi loại trong một phản hồi."
+    },
+    "rulesTitle": "Cách hoạt động",
+    "rule": {
+      "open": "Mọi trang web đều có thể gọi API từ trình duyệt. Yêu cầu không mang theo cookie.",
+      "limit": "300 yêu cầu mỗi phút cho mỗi địa chỉ, tính riêng từng điểm cuối; bản xuất đầy đủ là 10 lần mỗi giờ. Vượt giới hạn, bạn sẽ nhận mã 429 kèm tiêu đề Retry-After.",
+      "cache": "Phản hồi có thể được lưu đệm trong một phút. Để lấy toàn bộ dữ liệu, hãy gọi bản xuất một lần thay vì phân trang.",
+      "ids": "Id của một mục không bao giờ đổi; slug có thể đổi khi tên đổi. Hãy lưu id.",
+      "locales": "Văn bản là một đối tượng có khóa theo ngôn ngữ: eng và jpn.",
+      "released": "Chỉ phục vụ nội dung đã phát hành trong trò chơi."
+    },
+    "termsTitle": "Điều khoản",
+    "term": {
+      "credit": "Hãy ghi nguồn miracleparade.com ở nơi mọi người nhìn thấy được.",
+      "unofficial": "Đây là dự án không chính thức của người hâm mộ. Petit Planet và các tên gọi của nó thuộc về HoYoverse; đừng trình bày dữ liệu như thể là chính thức.",
+      "noArt": "Các mục có kèm địa chỉ tới biểu tượng của trò chơi, vốn thuộc về HoYoverse, và một số mục có một câu ngắn trích từ trò chơi. API không cung cấp các đoạn mô tả dài hơn của trò chơi.",
+      "changes": "Các đường dẫn dưới /v1 sẽ không đổi cấu trúc mà không báo trước. Có thể có thêm trường mới."
+    }
+  },
+  "privacy": {
+    "title": "Quyền riêng tư",
+    "lead": "Miracle Parade lưu càng ít thông tin về bạn càng tốt. Dưới đây là toàn bộ.",
+    "reading": {
+      "title": "Khi đọc trang",
+      "body": "Không cần tài khoản và không có quảng cáo. Chúng tôi dùng Google Tag Manager để tải số liệu thống kê lượt truy cập từ Google Analytics, nhờ đó biết được trang nào được đọc. Khi được tải, các tập lệnh của Google có thể đặt cookie và nhận địa chỉ mạng cùng thông tin cơ bản về trình duyệt của bạn."
+    },
+    "analytics": {
+      "title": "Lựa chọn về phân tích",
+      "body": "Nếu múi giờ của trình duyệt thuộc Liên minh châu Âu, Khu vực Kinh tế châu Âu, Vương quốc Anh hoặc Thụy Sĩ, hoặc chúng tôi không xác định được múi giờ đó ở đâu, thì không có gì của Google được tải cho đến khi bạn chọn Cho phép trên thanh ở cuối trang. Chọn Không, cảm ơn thì nó sẽ không bao giờ được tải. Ở những nơi khác, nó được tải trừ khi bạn tắt đi. Lựa chọn của bạn được lưu trong bộ nhớ của trình duyệt dưới dạng một giá trị có hoặc không; nó không được gửi cho chúng tôi. Bạn có thể xem và thay đổi lựa chọn tại đây, dù bạn ở đâu."
+    },
+    "browser": {
+      "title": "Danh sách của bạn",
+      "body": "Những gì bạn đánh dấu là đã tìm thấy, tên hành tinh, hành tinh bạn chọn và danh sách hằng ngày của bạn được lưu vào tài khoản để đi theo bạn giữa các thiết bị; không ai khác xem được. Một bản sao được giữ trong trình duyệt khi bạn đang đăng nhập và bị xóa khi bạn đăng xuất. Nếu bạn bật nhắc làm mới, chúng tôi lưu địa chỉ mà trình duyệt cung cấp để gửi thông báo tới thiết bị đó, và xóa nó khi bạn tắt nhắc."
+    },
+    "signIn": {
+      "title": "Đăng nhập",
+      "body": "Việc đăng nhập thực hiện qua Discord. Chúng tôi lưu id Discord, tên người dùng, ảnh đại diện và vai trò của bạn trong máy chủ Discord của chúng tôi, cùng một cookie giữ cho bạn ở trạng thái đăng nhập. Chúng tôi không bao giờ thấy mật khẩu hay địa chỉ email của bạn."
+    },
+    "edits": {
+      "title": "Chỉnh sửa",
+      "body": "Những thay đổi bạn thực hiện trên wiki là công khai và hiển thị tên người dùng Discord của bạn."
+    },
+    "api": {
+      "title": "Giới hạn tần suất",
+      "body": "Để ngăn lạm dụng, máy chủ đếm số yêu cầu theo từng địa chỉ mạng trong mỗi phút. Nhật ký máy chủ thông thường cũng có thể ghi lại địa chỉ trong thời gian ngắn."
+    },
+    "none": {
+      "title": "Chia sẻ",
+      "body": "Chúng tôi không bán bất cứ thông tin gì về bạn. Số liệu thống kê lượt truy cập do Google xử lý như mô tả ở trên, và chỉ khi phân tích được bật; ngoài ra không có gì được chia sẻ với bất kỳ ai."
+    },
+    "removal": {
+      "title": "Xóa dữ liệu",
+      "body": "Hãy nhờ một quản trị viên trong máy chủ Discord của Miracle Parade và tài khoản của bạn sẽ được xóa."
+    }
+  },
+  "about": {
+    "title": "Giới thiệu về Miracle Parade",
+    "description": "Miracle Parade là gì, vì sao nó tồn tại, số liệu đến từ đâu và cách giúp đỡ. Một wiki cộng đồng, cơ sở dữ liệu và API công khai không chính thức về Petit Planet.",
+    "lead": "Miracle Parade là wiki cộng đồng, cơ sở dữ liệu và API công khai không chính thức về Petit Planet. Đọc miễn phí và tự do xây dựng dựa trên đó.",
+    "whyTitle": "Vì sao có trang này",
+    "whyBody": "Trang web này là một bức thư tình kỹ thuật số gửi vợ tôi, người rất yêu trò chơi này. Tôi làm nó cho cô ấy, và tôi để mở để mọi người khác yêu trò chơi cũng có thể dùng.",
+    "insideTitle": "Trên trang có gì",
+    "inside": {
+      "entries": {
+        "title": "Các mục có hình ảnh",
+        "body": "Một trang cho từng hàng xóm, sinh vật, món nội thất, trang phục, công thức và tiểu hành tinh."
+      },
+      "data": {
+        "title": "Bảng dữ liệu",
+        "body": "Cửa hàng, thành tựu, kích thước và các danh sách khác mà bạn có thể sắp xếp và tìm kiếm."
+      },
+      "guides": {
+        "title": "Hướng dẫn",
+        "body": "Do người chơi viết, cho lúc mới bắt đầu và cho cả những chi tiết tinh tế hơn."
+      },
+      "dailies": {
+        "title": "Theo dõi hằng ngày",
+        "body": "Một danh sách việc cần làm tự xóa vào lúc làm mới hằng ngày."
+      },
+      "calendar": {
+        "title": "Lịch",
+        "body": "Sinh nhật, các mùa và các đợt chợ."
+      },
+      "news": {
+        "title": "Tin tức",
+        "body": "Các thông báo về trò chơi, gom về một nơi."
+      }
+    },
+    "honestTitle": "Dữ liệu được giữ trung thực thế nào",
+    "honest": {
+      "numbers": "Các con số đến từ bản trò chơi đã phát hành, không phải từ phỏng đoán.",
+      "tips": "Mẹo từ cộng đồng luôn được chào đón. Những người chơi mỗi ngày biết những điều mà con số không thể hiện.",
+      "edits": "Bất kỳ ai đăng nhập bằng Discord đều có thể đề xuất chỉnh sửa cho bất kỳ trang nào, và biên tập viên sẽ duyệt từng đề xuất trước khi nó xuất hiện.",
+      "changes": "Những thay đổi trên trang được liệt kê trong <changelog>nhật ký thay đổi</changelog>."
+    },
+    "openTitle": "API mở, mã nguồn mở",
+    "openApi": "Mọi thứ trên trang cũng có sẵn qua một API công khai miễn phí, không cần khóa và không cần đăng nhập. <developers>Trang dành cho nhà phát triển</developers> giải thích cách sử dụng.",
+    "openCode": "Mã nguồn được công khai trên <github>GitHub</github> theo giấy phép phi thương mại, nên bạn có thể đọc, học hỏi và chạy bản sao của riêng mình.",
+    "helpTitle": "Cách giúp đỡ",
+    "help": {
+      "edits": "<contribute>Đề xuất chỉnh sửa</contribute> khi một trang bị sai hoặc còn thiếu thông tin.",
+      "guides": "<contribute>Viết hướng dẫn</contribute> về điều bạn hiểu rõ.",
+      "issues": "Báo lỗi bằng cách mở một <issues>issue trên GitHub</issues>."
+    },
+    "privacyNote": "Trang lưu càng ít thông tin về bạn càng tốt. <privacy>Trang quyền riêng tư</privacy> liệt kê toàn bộ.",
+    "fanTitle": "Trang của người hâm mộ",
+    "fanBody": "Miracle Parade là trang của người hâm mộ và không liên kết với HoYoverse. Petit Planet, các tên gọi và hình ảnh của trò chơi thuộc về họ."
+  },
+  "seo": {
+    "entity": "{name} là {kind} trong {game}.",
+    "sells": "Bán được {price}.",
+    "more": "Tìm ở đâu, giá cả và mọi chi tiết trên Miracle Parade, wiki của cộng đồng.",
+    "home": "Trang chủ"
+  },
+  "guides": {
+    "lead": "Bài hướng dẫn, mẹo và danh sách việc cần làm cho Petit Planet, do người chơi viết và cập nhật.",
+    "write": "Viết hướng dẫn",
+    "empty": "Chưa có hướng dẫn nào được đăng. Hãy là người đầu tiên viết.",
+    "updated": "Cập nhật {date}",
+    "by": "Bởi {names}",
+    "contents": "Mục lục",
+    "noBody": "Bài hướng dẫn này chưa có nội dung bằng ngôn ngữ nào.",
+    "footer": "Các bài hướng dẫn do cộng đồng viết.",
+    "edit": "Sửa bài hướng dẫn này",
+    "history": "Lịch sử",
+    "communityTag": "Cộng đồng",
+    "note": "Bất kỳ ai đăng nhập bằng Discord đều có thể viết hoặc cải thiện bài hướng dẫn. Đề xuất được biên tập viên duyệt trước khi xuất hiện.",
+    "titleSuffix": "Hướng dẫn",
+    "category": {
+      "basics": "Bắt đầu chơi",
+      "collecting": "Sưu tập",
+      "money": "Kiếm tiền",
+      "neighbors": "Hàng xóm",
+      "decorating": "Trang trí và xây dựng",
+      "events": "Sự kiện và các mùa",
+      "other": "Hướng dẫn khác"
+    }
+  },
+  "data": {
+    "lead": "Các bảng lấy thẳng từ dữ liệu của bản trò chơi đã phát hành: hàng hóa và giá ở cửa hàng, thành tựu, số liệu thân thiết và nhiều thứ khác. Mọi bảng cũng có trong API công khai.",
+    "empty": "Chưa có bảng dữ liệu nào được thêm.",
+    "rows": "{count, plural, other {# hàng}}",
+    "description": "{name} trong {game}: bảng gồm {count} hàng từ dữ liệu của bản trò chơi đã phát hành.",
+    "source": "{count, plural, other {# hàng}}, từ dữ liệu của bản trò chơi đã phát hành.",
+    "json": "Lấy bảng này dưới dạng JSON",
+    "sections": "Các phần",
+    "filter": "Lọc bảng này",
+    "shownAll": "{total} hàng",
+    "shownSome": "{shown} trên {total} hàng",
+    "noMatch": "Không có gì trong bảng này khớp.",
+    "showMore": "Xem thêm (còn {count})",
+    "onEntry": "Trong các bảng dữ liệu",
+    "seeTable": "Xem toàn bộ bảng",
+    "anyTime": "Mọi giờ trong ngày",
+    "chapter": "Chương {n}",
+    "entryTitle": {
+      "neighbor-routines": "Lịch sinh hoạt",
+      "neighbor-homes": "Trang Trí Homi",
+      "neighbor-stories": "Câu chuyện",
+      "neighbor-requests": "Yêu cầu",
+      "creature-sizes": "Kích thước",
+      "islets": "Đảo Sao",
+      "furniture-sets": "Các món còn lại trong bộ",
+      "outfit-sets": "Các món còn lại trong bộ"
+    },
+    "groups": {
+      "neighbors": "Hàng xóm",
+      "creatures": "Sinh vật và sưu tập",
+      "farming": "Trồng trọt và nấu ăn",
+      "home": "Nhà cửa và phong cách",
+      "starsea": "Biển Sao và các mùa",
+      "shops": "Cửa hàng và vật phẩm",
+      "activities": "Hoạt động",
+      "more": "Khác"
+    }
+  },
+  "install": {
+    "title": "Đưa Miracle Parade lên màn hình chính",
+    "lead": "Mở như một ứng dụng. Không cần tải gì cả.",
+    "iosShare": "Chạm vào <b>Chia sẻ</b> <icon></icon> ở cuối Safari",
+    "iosAdd": "Chọn <b>Thêm vào Màn hình chính</b>",
+    "androidMenu": "Chạm vào <b>menu</b> ⋮ ở đầu trình duyệt",
+    "androidAdd": "Chọn <b>Thêm vào màn hình chính</b>",
+    "later": "Để sau",
+    "done": "Đã hiểu",
+    "install": "Thêm",
+    "iosShareOther": "Chạm vào <b>Chia sẻ</b> <icon></icon> trên thanh địa chỉ hoặc menu của trình duyệt",
+    "link": "Thêm vào màn hình chính"
+  },
+  "daily": {
+    "pageTitle": "Theo dõi hằng ngày",
+    "title": "Theo dõi hằng ngày",
+    "lead": "Đánh dấu những việc bạn đã làm hôm nay. Danh sách tự xóa vào lúc làm mới hằng ngày.",
+    "progress": "Tiến độ hôm nay",
+    "allDone": "Hôm nay đã xong hết",
+    "resetsIn": "Làm mới sau",
+    "yoursTitle": "Việc của riêng bạn",
+    "yoursPlaceholder": "Một việc bạn làm mỗi ngày",
+    "add": "Thêm",
+    "yoursSignIn": "Đăng nhập để thêm việc của riêng bạn vào danh sách.",
+    "yoursFull": "Bạn đã có {count} việc của riêng mình, là số tối đa danh sách chứa được.",
+    "signIn": "Đăng nhập",
+    "remove": "Xóa {task}",
+    "savedAccount": "Đã lưu vào tài khoản của bạn, nên danh sách đi theo bạn giữa các thiết bị.",
+    "savedBrowser": "Các dấu tích được giữ trong trình duyệt này. Đăng nhập để lưu chúng vào tài khoản.",
+    "alertsTitle": "Nhắc làm mới",
+    "alertsOn": "Bật nhắc nhở",
+    "alertsOff": "Tắt nhắc nhở",
+    "alertsSignIn": "Đăng nhập để nhận thông báo khi đến giờ làm mới hằng ngày.",
+    "alerts": {
+      "off": "Nhận thông báo trên thiết bị này khi đến giờ làm mới hằng ngày.",
+      "on": "Đã bật nhắc nhở cho thiết bị này. Bạn sẽ nhận một thông báo vào mỗi lần làm mới hằng ngày.",
+      "blocked": "Thông báo của trang này đang bị chặn trong cài đặt trình duyệt. Hãy cho phép ở đó rồi quay lại.",
+      "unsupported": "Trình duyệt này không hiển thị được thông báo từ trang web. Trên iPhone, trước tiên hãy thêm Miracle Parade vào màn hình chính rồi mở từ đó.",
+      "unavailable": "Hiện chưa dùng được nhắc nhở."
+    },
+    "tasks": {
+      "water": {
+        "title": "Tưới cây trồng và hoa",
+        "hint": "Tưới mỗi ngày giúp cây trồng lớn lên và cho hoa cơ hội lai giống."
+      },
+      "glenn": {
+        "title": "Ghé Tiệm Của Glenn",
+        "hint": "Xem hàng hôm nay và bán những thứ bắt được còn dư."
+      },
+      "diy": {
+        "title": "DIY hằng ngày cho Glenn",
+        "hint": "Yêu cầu chế tạo hằng ngày của anh ấy."
+      },
+      "stardash": {
+        "title": "Đơn Hàng Sao",
+        "hint": "Trên Điện Thoại của bạn."
+      },
+      "neighbors": {
+        "title": "Trò chuyện với hàng xóm",
+        "hint": "Trò chuyện và tặng quà để tăng Độ Thân Thiết."
+      },
+      "mors": {
+        "title": "Hỏi đáp kiến thức hằng ngày của Mors",
+        "hint": "Sau khi Vạn Tượng Hội Quán của bạn được xây xong."
+      },
+      "footprints": {
+        "title": "Sổ Dấu Chân",
+        "hint": "Hoàn thành các nhiệm vụ Dấu Chân hôm nay."
+      },
+      "pass": {
+        "title": "Nhận Mầm Luca hằng ngày",
+        "hint": "Nếu bạn có Thẻ Tháng Ươm Sao."
+      },
+      "market": {
+        "title": "Xem bảng thu mua cây trồng",
+        "hint": "Tại Chợ Phiên Ngân Hà."
+      }
+    }
+  },
+  "toolsPage": {
+    "title": "Công cụ",
+    "lead": "Các trợ thủ nhỏ dựa trên wiki: danh sách hằng ngày, công cụ tính lai hoa, tìm quà tặng, đồng hồ sự kiện, lịch, bảng dữ liệu và lối tắt.",
+    "main": "Bắt đầu từ đây",
+    "items": {
+      "dailies": {
+        "title": "Theo dõi hằng ngày",
+        "body": "Đánh dấu những việc đã làm hôm nay, thêm việc của riêng bạn và nhận nhắc nhở vào lúc làm mới hằng ngày."
+      },
+      "flowers": {
+        "title": "Lai hoa",
+        "body": "Chọn một màu và xem cần mua hạt giống nào, trồng những gì cạnh nhau."
+      },
+      "gifts": {
+        "title": "Tìm quà tặng",
+        "body": "Mỗi hàng xóm yêu thích, thích và không thích gì."
+      },
+      "events": {
+        "title": "Đồng hồ sự kiện",
+        "body": "Đếm ngược tới lần làm mới hằng ngày và tới những gì sắp kết thúc."
+      },
+      "calendar": {
+        "title": "Lịch",
+        "body": "Sinh nhật, các mùa và các đợt chợ."
+      },
+      "data": {
+        "title": "Bảng dữ liệu",
+        "body": "Cửa hàng, thành tựu, kích thước và nhiều thứ khác."
+      },
+      "codes": {
+        "title": "Mã đổi",
+        "body": "Liên kết một chạm tới trang đổi mã chính thức."
+      },
+      "planet": {
+        "title": "Hành tinh của tôi",
+        "body": "Hàng xóm của bạn và những gì bạn đã tìm thấy."
+      },
+      "voyage": {
+        "title": "Du Hành Biển Sao",
+        "body": "Mọi Đảo Sao, tỷ lệ từng bậc, những gì sống ở đó và nên dẫn ai theo."
+      },
+      "studio": {
+        "title": "Phòng phối đồ",
+        "body": "Mặc thử trang phục và cả bộ trang phục ở dạng 3D."
+      }
+    }
+  },
+  "flowers": {
+    "title": "Lai hoa",
+    "pageTitle": "Công cụ tính lai hoa",
+    "lead": "Chọn một loài hoa và màu bạn muốn, rồi xem cần mua hạt giống nào và trồng gì cạnh gì. Hoặc chọn hai màu bạn đã có và xem chúng tạo ra màu nào.",
+    "species": "Loài hoa",
+    "modeLabel": "Bạn muốn biết điều gì?",
+    "modeWant": "Tôi muốn màu này",
+    "modeHave": "Tôi có hai màu này",
+    "targetLabel": "Màu bạn muốn",
+    "pickTarget": "Hãy chọn màu bạn muốn.",
+    "seedTag": "Bán dạng hạt giống",
+    "soldAsSeed": "{name} được bán dạng hạt giống. Chỉ cần mua hạt và trồng; không cần lai.",
+    "alsoBred": "Cũng có thể lai ra:",
+    "unpublished": "Chưa ai công bố cách lai ra {name}.",
+    "recipe": "Cách {number} trên {total}",
+    "step": "Bước {number}",
+    "plus": "cộng",
+    "gives": "cho ra",
+    "seedsToBuy": "Hạt giống cần mua",
+    "missingParent": "Chưa ai công bố cách lai ra {name}, nên cách này chỉ dùng được nếu bạn đã có sẵn một bông.",
+    "parentA": "Cây bố mẹ thứ nhất",
+    "parentB": "Cây bố mẹ thứ hai",
+    "pickColor": "Chọn một màu",
+    "pickTwo": "Chọn hai màu để xem chúng tạo ra màu nào.",
+    "noPairing": "Chưa biết cách ghép nào cho hai màu này.",
+    "noPairs": "Chưa có cặp lai nào.",
+    "noPairsSpecies": "Chưa ai công bố các cặp lai cho {name}.",
+    "howTitle": "Cách lai hoa hoạt động",
+    "how": {
+      "same": "Chỉ hai bông hoa cùng loài mới lai được với nhau.",
+      "plant": "Trồng hai cây bố mẹ cạnh nhau, có một ô trống trồng được ở bên cạnh.",
+      "water": "Tưới chúng mỗi ngày. Hoa mới sẽ xuất hiện trên ô trống vào ngày hôm sau.",
+      "helper": "Khách ghé thăm hoặc hàng xóm tưới hoa giúp bạn sẽ làm tăng tỷ lệ.",
+      "bud": "Có thể mọc ra một nụ mang màu của cây bố mẹ thay vì màu mới.",
+      "revert": "Các màu hiếm có thể trở về màu của cây bố mẹ sau nhiều lần thu hoạch."
+    },
+    "credit": "Các cặp lai được tổng hợp từ hướng dẫn của cộng đồng.",
+    "fullTable": "Xem toàn bộ bảng"
+  },
+  "gifts": {
+    "title": "Tìm quà tặng",
+    "pageTitle": "Tìm quà tặng",
+    "lead": "Xem mỗi hàng xóm yêu thích, thích và không thích gì, hoặc tra một món quà để biết ai muốn nó.",
+    "viewLabel": "Cách xem",
+    "byNeighbor": "Theo hàng xóm",
+    "byGift": "Theo quà",
+    "pickNeighbor": "Hàng xóm",
+    "openPage": "Mở trang của {name}",
+    "loved": "Yêu thích",
+    "liked": "Thích",
+    "alsoLikes": "Cũng thích",
+    "dislikes": "Không thích",
+    "lovedBy": "Được yêu thích bởi",
+    "likedBy": "Được thích bởi",
+    "dislikedBy": "Không được thích bởi",
+    "search": "Nhập một vật phẩm hoặc sở thích",
+    "count": "{shown} trên {total}",
+    "noMatch": "Không có quà hay sở thích nào khớp.",
+    "showAll": "Xem tất cả (thêm {count})",
+    "noData": "Chưa có dữ liệu quà tặng",
+    "empty": "Chưa có sở thích quà tặng nào được thêm."
+  },
+  "events": {
+    "title": "Đồng hồ sự kiện",
+    "pageTitle": "Đồng hồ sự kiện: đếm ngược tới làm mới, banner và các mùa",
+    "lead": "Mọi thứ trong trò chơi có thời điểm bắt đầu hoặc kết thúc đã biết, sớm nhất ở trên cùng, đếm ngược theo múi giờ của bạn.",
+    "loading": "Đang đọc đồng hồ của bạn...",
+    "listTitle": "Sắp diễn ra",
+    "dailyReset": "Làm mới hằng ngày",
+    "marketTitle": "Chợ cây trồng",
+    "kind": {
+      "banner": "Banner",
+      "season": "Mùa",
+      "market": "Chợ",
+      "reset": "Làm mới"
+    },
+    "phase": {
+      "ends": "Kết thúc sau",
+      "starts": "Bắt đầu sau",
+      "next": "Lần tới sau"
+    },
+    "more": {
+      "banner": "Cách Gọi Thuyền hoạt động",
+      "season": "Ngày của các mùa",
+      "market": "Các đợt chợ",
+      "reset": "Theo dõi hằng ngày"
+    },
+    "leftDays": "{days} ngày {hours} giờ {minutes} phút",
+    "leftHours": "{hours} giờ {minutes} phút",
+    "leftMinutes": "{minutes} phút",
+    "leftNow": "Chưa đầy một phút",
+    "localNote": "Thời gian hiển thị theo múi giờ của thiết bị. Làm mới, các mùa và các đợt chợ theo máy chủ trò chơi bạn chọn ở trên.",
+    "birthdaysTitle": "Sinh nhật trong {days} ngày tới",
+    "birthdaysNone": "Không có hàng xóm nào có sinh nhật trong {days} ngày tới.",
+    "birthdaysAll": "Mọi sinh nhật trên lịch"
+  },
+  "consent": {
+    "label": "Lựa chọn về phân tích",
+    "body": "Trang này dùng Google Analytics để đếm lượt truy cập. Bạn đồng ý chứ? Chi tiết có trên <link>trang quyền riêng tư</link>.",
+    "allow": "Cho phép",
+    "decline": "Không, cảm ơn",
+    "loading": "Đang đọc cài đặt của bạn...",
+    "choiceLabel": "Lựa chọn về phân tích",
+    "statusYes": "Phân tích đang bật trong trình duyệt này.",
+    "statusNo": "Phân tích đang tắt trong trình duyệt này.",
+    "statusAsk": "Bạn chưa chọn. Phân tích sẽ tắt cho đến khi bạn cho phép.",
+    "statusDefault": "Bạn chưa chọn. Phân tích đang bật trong trình duyệt này trừ khi bạn tắt đi.",
+    "choiceNote": "Lựa chọn chỉ được lưu trong trình duyệt này. Bạn có thể thay đổi tại đây bất cứ lúc nào."
+  },
+  "server": {
+    "label": "Máy chủ",
+    "names": {
+      "america": "Châu Mỹ",
+      "europe": "Châu Âu",
+      "asia": "Châu Á",
+      "tw": "TW, HK, MO"
+    }
+  },
+  "changes": {
+    "lead": "Những gì đã được thêm và thay đổi trên Miracle Parade, wiki về Petit Planet, mới nhất ở trên cùng: trang mới, công cụ, bảng dữ liệu và các bản sửa lỗi.",
+    "siteTitle": "Trên trang",
+    "entriesTitle": "Thay đổi của các mục"
+  },
+  "voyage": {
+    "title": "Du Hành Biển Sao",
+    "pageTitle": "Du Hành Biển Sao: mọi Đảo Sao, những gì sống ở đó và nên dẫn ai theo",
+    "lead": "Toàn bộ 36 Đảo Sao trên ba vùng Biển Sao: mỗi đảo thuộc loại nào, xuất hiện khi nào, tỷ lệ từng bậc, các sinh vật và đặc sản nổi bật, và nên dẫn theo hàng xóm nào.",
+    "note": "Sinh vật và đặc sản nổi bật là những thứ trò chơi cho xem trước trên mỗi Đảo Sao; các sinh vật thường gặp khác cũng có thể xuất hiện. Mỗi Đảo Sao xuất hiện ở một trong nhiều bậc chất lượng, và tỷ lệ từng bậc là xác suất của mỗi bậc, đọc từ dữ liệu trò chơi. Gợi ý bạn đồng hành ghép kỹ năng thu thập của từng hàng xóm với loại Đảo Sao.",
+    "empty": "Danh sách Đảo Sao chưa được nhập.",
+    "zones": "Các vùng Biển Sao",
+    "filter": "Tìm Đảo Sao, sinh vật hoặc vật phẩm",
+    "allKinds": "Mọi loại",
+    "noMatch": "Không có Đảo Sao nào trong vùng này khớp.",
+    "tiers": "Tỷ lệ từng bậc",
+    "tier": "Bậc {n}",
+    "creatures": "Sinh vật nổi bật",
+    "specialties": "Đặc sản địa phương",
+    "companions": "Bạn đồng hành tốt nhất cho {skill}",
+    "encounters": "Đảo Sao gặp gỡ",
+    "encountersLead": "Những Đảo Sao nhỏ nơi bạn có thể tình cờ gặp một hàng xóm khi du hành.",
+    "view": {
+      "chart": "Bản đồ sao",
+      "list": "Danh sách",
+      "map": "Bản đồ"
+    },
+    "chartNote": "Đây là bản đồ sao của vùng, không phải bản đồ thật: trò chơi đặt các Đảo Sao ngẫu nhiên trong mỗi chuyến du hành. Chạm vào một Đảo Sao để xem trên đó có gì.",
+    "schematic": "Vị trí mang tính sơ đồ: các Đảo Sao được dàn đều trong vùng quanh Nhà Ga của bạn, không đặt đúng nơi trò chơi đặt chúng."
+  },
+  "model": {
+    "loading": "Đang tải mô hình 3D…",
+    "unavailable": "Hiện chưa xem được mô hình 3D.",
+    "hint": "Kéo để xoay, cuộn hoặc chụm ngón tay để thu phóng",
+    "piecesMissing": "{count, plural, other {Không tải được # món}}"
+  },
+  "studio": {
+    "title": "Phòng phối đồ",
+    "pageTitle": "Phòng phối đồ: mặc thử trang phục và bộ trang phục ở dạng 3D",
+    "lead": "Mặc cho nhân vật bất kỳ trang phục nào trên wiki và xoay xem ở dạng 3D. Chọn từng món hoặc mặc cả bộ trang phục chỉ với một chạm. Liên kết trên thanh địa chỉ luôn giữ diện mạo hiện tại, nên bạn có thể chia sẻ nó.",
+    "stageLabel": "Nhân vật của bạn trong bộ đồ đã chọn",
+    "sets": "Bộ trang phục",
+    "setsHint": "Chạm vào một bộ để mặc tất cả các món của bộ đó.",
+    "moreSets": "Xem thêm {count}",
+    "fewerSets": "Thu gọn",
+    "pieces": "Từng món",
+    "none": "Không có",
+    "wearing": "Đang mặc",
+    "takeOff": "Cởi {name}",
+    "reset": "Đặt lại",
+    "copyLink": "Sao chép liên kết",
+    "copied": "Đã sao chép liên kết",
+    "useMine": "Dùng nhân vật của tôi",
+    "makeMine": "Thiết lập nhân vật của tôi",
+    "seeSet": "Xem bộ này trên nhân vật",
+    "onCharacter": "Trên nhân vật",
+    "look": "Diện mạo"
+  },
+  "look": {
+    "skin": "Màu Da",
+    "hairColor": "Màu Tóc",
+    "eyeColor": "Màu mắt",
+    "ownColor": "Màu tự chọn"
+  }
+}

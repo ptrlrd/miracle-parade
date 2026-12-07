@@ -51,6 +51,7 @@ export interface EntityBase<K extends EntityKind = EntityKind> {
   addedInPatch?: string;
   notes?: Localized;
   community?: boolean;
+  machine?: string[];
 }
 
 

@@ -6,7 +6,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import "@/app/globals.css";
 import AppShell from "@/app/components/shell/AppShell";
-import { HTML_LANG, isLocale, LOCALES } from "@/i18n/locales";
+import { HTML_LANG, isLocale, PRERENDERED_LOCALES } from "@/i18n/locales";
 import { messagesFor } from "@/i18n/messages";
 import { jsonLd, shareImages } from "@/lib/seo";
 import { PlanetSync } from "@/app/components/account/PlanetSync";
@@ -37,7 +37,7 @@ const jp = Zen_Maru_Gothic({
 });
 
 export function generateStaticParams() {
-  return LOCALES.map((locale) => ({ locale }));
+  return PRERENDERED_LOCALES.map((locale) => ({ locale }));
 }
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -60,6 +60,7 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children, params }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
+  const messages = await messagesFor(locale);
   return (
     <html
       lang={HTML_LANG[locale]}
@@ -93,7 +94,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
         />
       </head>
       <body className="flex min-h-full flex-col">
-        <NextIntlClientProvider locale={locale} messages={messagesFor(locale)} timeZone="UTC">
+        <NextIntlClientProvider locale={locale} messages={messages} timeZone="UTC">
           <PlanetSync />
           {process.env.NODE_ENV === "production" && <AnalyticsTag />}
           <ConsentBar />

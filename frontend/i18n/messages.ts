@@ -1,25 +1,39 @@
 import eng from "@/messages/eng.json";
-import jpn from "@/messages/jpn.json";
-import type { Locale } from "./locales";
+import { DEFAULT_LOCALE, type Locale } from "./locales";
 
 export type Messages = typeof eng;
-type Tree = { [key: string]: string | Tree };
+export type MessageTree = { [key: string]: string | MessageTree };
 
-function merge(base: Tree, over: Tree): Tree {
-  const out: Tree = { ...base };
+export function mergeMessages(base: MessageTree, over: MessageTree): MessageTree {
+  const out: MessageTree = { ...base };
   for (const [key, value] of Object.entries(over)) {
     const current = out[key];
-    out[key] =
-      typeof value === "object" && typeof current === "object" ? merge(current, value) : value;
+    if (typeof value === "object" && typeof current === "object") {
+      out[key] = mergeMessages(current, value);
+    } else if (typeof value === typeof current && value !== "") {
+      out[key] = value;
+    }
   }
   return out;
 }
 
-const CATALOGS: Record<Locale, Messages> = {
-  eng,
-  jpn: merge(eng, jpn) as Messages,
-};
+const catalogs = new Map<Locale, Promise<Messages>>();
 
-export function messagesFor(locale: Locale): Messages {
-  return CATALOGS[locale];
+async function load(locale: Locale): Promise<Messages> {
+  try {
+    const own = (await import(`@/messages/${locale}.json`)).default as MessageTree;
+    return mergeMessages(eng, own) as Messages;
+  } catch {
+    return eng;
+  }
+}
+
+export function messagesFor(locale: Locale): Promise<Messages> {
+  if (locale === DEFAULT_LOCALE) return Promise.resolve(eng);
+  let catalog = catalogs.get(locale);
+  if (!catalog) {
+    catalog = load(locale);
+    catalogs.set(locale, catalog);
+  }
+  return catalog;
 }

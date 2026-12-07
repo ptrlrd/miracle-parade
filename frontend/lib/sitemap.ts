@@ -1,0 +1,82 @@
+import { LOCALES, isLocale, type Locale } from "@/i18n/locales";
+import { backendGet, backendUrl, type SlugIndex } from "@/lib/backend";
+import { localePath } from "@/lib/seo";
+import { SITE_URL } from "@/lib/site";
+
+export const URLS_PER_FILE = 40_000;
+
+export const STATIC_PATHS = [
+  "/",
+  "/neighbors",
+  "/gallery",
+  "/furniture",
+  "/clothing",
+  "/recipes",
+  "/starsea",
+  "/calendar",
+  "/news",
+  "/data",
+  "/guides",
+  "/tools",
+  "/dailies",
+  "/tools/flower-breeding",
+  "/tools/gifts",
+  "/tools/events",
+  "/tools/starsea-voyage",
+  "/tools/outfit-studio",
+  "/changelog",
+  "/about",
+  "/developers",
+  "/privacy",
+];
+
+export async function sitemapPaths(): Promise<string[]> {
+  const paths = [...STATIC_PATHS];
+  if (!backendUrl()) return paths;
+  const index = await backendGet<SlugIndex>("/api/slugs");
+  for (const [segment, slugs] of Object.entries(index?.slugs ?? {})) {
+    for (const slug of slugs) paths.push(`/${segment}/${encodeURIComponent(slug)}`);
+  }
+  const tables = await backendGet<{ key: string }[]>("/api/datasets");
+  for (const table of tables ?? []) paths.push(`/data/${table.key}`);
+  return paths;
+}
+
+export function sitemapFiles(pathCount: number): string[] {
+  const parts = Math.max(1, Math.ceil(pathCount / URLS_PER_FILE));
+  return LOCALES.flatMap((locale) =>
+    Array.from({ length: parts }, (_, part) => `${locale}-${part + 1}.xml`),
+  );
+}
+
+export function parseSitemapFile(file: string): { locale: Locale; part: number } | null {
+  const match = /^([a-z]{3})-([1-9]\d{0,3})\.xml$/.exec(file);
+  if (!match || !isLocale(match[1])) return null;
+  return { locale: match[1], part: Number(match[2]) };
+}
+
+function escapeXml(text: string): string {
+  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+export function sitemapIndexXml(pathCount: number): string {
+  const entries = sitemapFiles(pathCount)
+    .map((file) => `<sitemap><loc>${SITE_URL}/sitemaps/${file}</loc></sitemap>`)
+    .join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</sitemapindex>\n`;
+}
+
+export function sitemapXml(paths: string[], locale: Locale, part: number): string | null {
+  const start = (part - 1) * URLS_PER_FILE;
+  const chunk = paths.slice(start, start + URLS_PER_FILE);
+  if (chunk.length === 0) return null;
+  const entries = chunk
+    .map((path) => `<url><loc>${escapeXml(`${SITE_URL}${localePath(path, locale)}`)}</loc></url>`)
+    .join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
+}
+
+export const SITEMAP_HEADERS = {
+  "Content-Type": "application/xml; charset=utf-8",
+  "Cache-Control": "public, max-age=3600, s-maxage=3600",
+};

@@ -216,6 +216,7 @@ Every text and surface pair in `lib/design-tokens.test.ts` meets WCAG AA (4.5:1)
 - **Baloo 2** (`font-display`), weight 800: `h1` to `h3`, the wordmark, nav pills, buttons, tile names, table headers, infobox headers.
 - **Nunito** (`font-sans`), base weight 600, bold 700 to 800 for emphasis and chips.
 - **Zen Maru Gothic** follows both for Japanese, loaded in on-demand slices. Japanese headings break between phrases.
+- Chinese (both scripts), Korean and Thai use the reader's system font for their script after the two Latin fonts, at base weight 500 because those fonts have no 600. Russian headings fall to Nunito, which has Cyrillic; Baloo 2 does not. Any element with its own `lang` gets the stack for that language.
 - Tables, definition lists, times and `kbd` use tabular figures.
 
 Roles, all as `text-*` utilities: hero (home headline only), title (`h1`), heading (article `h2`), headline (panel and card headings, the wordmark), subhead (`h3`, tile names), lead (1.0625rem), body, small (0.9375rem), fine (0.84375rem), micro (0.75rem). Components use these steps, not literal sizes. Prose is capped near 68ch.

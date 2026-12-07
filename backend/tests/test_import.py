@@ -263,3 +263,29 @@ def test_an_extra_row_may_carry_an_https_link():
     for bad in ("http://example.com", "javascript:alert(1)", "https://x.test/" + "a" * 300, 5, ""):
         with pytest.raises(FieldError):
             validate_value("critter", "extra", [{**row, "href": bad}])
+
+
+def test_import_takes_every_game_locale_and_machine_translation_markers(db, anon):
+    row = {
+        "key": "critter.frost-moth",
+        "kind": "critter",
+        "visibility": "public",
+        "name": {"eng": "Frost Moth", "fra": "Papillon de givre", "kor": "서리 나방"},
+        "description": {"eng": "A pale moth.", "deu": "Ein blasser Falter."},
+        "game": {"category": "bug", "machine": ["description.deu"]},
+    }
+    table = {
+        "title": {"eng": "Moths", "ita": "Falene"},
+        "machine": ["ita"],
+        "sections": [{"id": "all", "title": {"eng": "All"}, "columns": [], "rows": [{}]}],
+    }
+    import_data(db, {"format": 1, "entities": [row], "datasets": {"moths": table}})
+    db.commit()
+    moth = anon.get("/api/critter/frost-moth").json()
+    assert moth["name"] == row["name"] and moth["description"] == row["description"]
+    assert db.scalar(select(Entity).where(Entity.key == row["key"])).game["machine"] == [
+        "description.deu"
+    ]
+    assert anon.get("/api/datasets/moths").json()["machine"] == ["ita"]
+    with pytest.raises(ImportError_):
+        import_data(db, {"format": 1, "entities": [{**row, "name": {"eng": "x", "xyz": "y"}}]})

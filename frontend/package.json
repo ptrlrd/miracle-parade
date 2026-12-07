@@ -10,6 +10,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "export:fixtures": "node scripts/export-fixtures.mjs",
+    "messages:missing": "node scripts/missing-messages.mjs",
     "prepare": "git -C .. config core.hooksPath .githooks || true"
   },
   "dependencies": {

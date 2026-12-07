@@ -19,7 +19,8 @@ import {
 } from "@/lib/data-tables";
 import { DataParts, type DataPartContext } from "@/app/components/entity/data-sections";
 import { rowRefs } from "@/lib/data-view";
-import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { getFormatter, getLocale, getMessages, getTranslations } from "next-intl/server";
+import type { Messages } from "@/i18n/messages";
 import { FoundToggle } from "@/app/components/found";
 import { FieldValue, LeafHeading, Markdown, Rarity, Tag, type LeafTone } from "@/app/components/ui";
 import { getBacklinks, listEntities, refOf, resolveRef, resolveRefs } from "@/lib/api";
@@ -265,14 +266,15 @@ const RELATION_TONE: Record<BacklinkRelation, LeafTone> = {
 };
 
 export async function EntityView({ entity }: { entity: Entity }) {
-  const [locale, t, format, backlinks, siblings] = await Promise.all([
+  const [locale, messages, t, format, backlinks, siblings] = await Promise.all([
     getLocale(),
+    getMessages(),
     getTranslations(),
     getFormatter(),
     getBacklinks(refOf(entity)),
     getSiblings(entity),
   ]);
-  const s = detailStrings(locale);
+  const s = detailStrings(messages as Messages);
   const name = localize(entity.name, locale);
   const description = localize(entity.description, locale);
   const notes = localize(entity.notes, locale);

@@ -336,6 +336,10 @@ body {
   overflow-x: clip;
 }
 
+:is(:lang(zh), :lang(ko), :lang(th)) body {
+  font-weight: 500;
+}
+
 body::before,
 body::after {
   content: "";
@@ -391,6 +395,75 @@ body::after {
     word-break: auto-phrase;
     line-height: 1.2;
     letter-spacing: 0;
+  }
+
+  :is(:lang(zh), :lang(ko)) :is(h1, h2, h3) {
+    line-height: 1.2;
+    letter-spacing: 0;
+  }
+
+  :lang(ko) :is(h1, h2, h3, p, li) {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  :is(:lang(th), :lang(vi)) :is(h1, h2, h3) {
+    line-height: 1.3;
+    letter-spacing: 0;
+  }
+
+  :is(:lang(en), :lang(fr), :lang(de), :lang(es), :lang(pt), :lang(vi), :lang(id), :lang(tr), :lang(it), :lang(ja)) {
+    --font-sans:
+      var(--font-text), var(--font-jp), "Hiragino Maru Gothic ProN", "Hiragino Sans",
+      "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+    --font-display:
+      var(--font-heading), var(--font-jp), var(--font-text), "Hiragino Maru Gothic ProN",
+      "Yu Gothic UI", system-ui, sans-serif;
+  }
+
+  :lang(ru) {
+    --font-sans: var(--font-text), system-ui, "Segoe UI", sans-serif;
+    --font-display: var(--font-heading), var(--font-text), system-ui, "Segoe UI", sans-serif;
+  }
+
+  :lang(zh-Hans) {
+    --font-sans:
+      var(--font-text), "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC",
+      "Noto Sans SC", "Source Han Sans SC", system-ui, sans-serif;
+    --font-display:
+      var(--font-heading), "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei",
+      "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", system-ui, sans-serif;
+  }
+
+  :lang(zh-Hant) {
+    --font-sans:
+      var(--font-text), "PingFang TC", "Microsoft JhengHei UI", "Microsoft JhengHei",
+      "Noto Sans CJK TC", "Noto Sans TC", "Source Han Sans TC", system-ui, sans-serif;
+    --font-display:
+      var(--font-heading), "PingFang TC", "Microsoft JhengHei UI", "Microsoft JhengHei",
+      "Noto Sans CJK TC", "Noto Sans TC", "Source Han Sans TC", system-ui, sans-serif;
+  }
+
+  :lang(ko) {
+    --font-sans:
+      var(--font-text), "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR",
+      system-ui, sans-serif;
+    --font-display:
+      var(--font-heading), "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR",
+      "Noto Sans KR", system-ui, sans-serif;
+  }
+
+  :lang(th) {
+    --font-sans:
+      var(--font-text), "Thonburi", "Leelawadee UI", "Noto Sans Thai", "Noto Sans Thai UI",
+      "Tahoma", system-ui, sans-serif;
+    --font-display:
+      var(--font-heading), "Thonburi", "Leelawadee UI", "Noto Sans Thai", "Noto Sans Thai UI",
+      "Tahoma", system-ui, sans-serif;
+  }
+
+  [lang]:not(html) {
+    font-family: var(--font-sans);
   }
 
   p {

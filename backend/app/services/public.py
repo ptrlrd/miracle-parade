@@ -5,6 +5,7 @@ from typing import Any
 from sqlalchemy import case, func, or_, select
 from sqlalchemy.orm import Session
 
+from app.config import get_settings
 from app.kinds import ENTITY_KINDS, KIND_SECTION, SECTIONS
 from app.models import Dataset, Entity, SlugHistory, Update
 from app.serialize import public_condition, public_payloads
@@ -17,6 +18,15 @@ BACKLINK_RELATIONS = ("lovedBy", "likedBy", "usedIn", "craftedFrom", "spawnsHere
 def _like(text: str) -> str:
     escaped = text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
     return f"%{escaped}%"
+
+
+def _any_name_like(pattern: str) -> Any:
+    return or_(
+        *(
+            Entity.name[locale].astext.ilike(pattern, escape="\\")
+            for locale in get_settings().locale_list
+        )
+    )
 
 
 def _name_in(locale: str) -> Any:
@@ -38,13 +48,7 @@ def list_entities(
     if category:
         query = query.where(Entity.game["category"].astext == category)
     if q and q.strip():
-        pattern = _like(q.strip())
-        query = query.where(
-            or_(
-                Entity.name[locale].astext.ilike(pattern, escape="\\"),
-                Entity.name[DEFAULT_LOCALE].astext.ilike(pattern, escape="\\"),
-            )
-        )
+        query = query.where(_any_name_like(_like(q.strip())))
     if sort == "name":
         query = query.order_by(func.lower(_name_in(locale)), Entity.catalog_no)
     else:
@@ -150,10 +154,7 @@ def _localize(text: dict[str, str] | None, locale: str) -> str:
 
 
 def _score(payload: dict[str, Any], q: str, locale: str) -> int:
-    names = [
-        _normalize(_localize(payload["name"], locale)),
-        _normalize(_localize(payload["name"], DEFAULT_LOCALE)),
-    ]
+    names = [_normalize(name) for name in (payload["name"] or {}).values() if name]
     if any(n == q for n in names):
         return 100
     if any(n.startswith(q) for n in names):
@@ -179,10 +180,7 @@ def search(session: Session, query: str, locale: str, per_group: int = 5) -> dic
     groups: list[dict[str, Any]] = []
     if q:
         pattern = _like(query.strip())
-        in_name = or_(
-            Entity.name[locale].astext.ilike(pattern, escape="\\"),
-            Entity.name[DEFAULT_LOCALE].astext.ilike(pattern, escape="\\"),
-        )
+        in_name = _any_name_like(pattern)
         rows = session.execute(
             select(Entity.id, Entity.kind, Entity.name, Entity.description)
             .where(

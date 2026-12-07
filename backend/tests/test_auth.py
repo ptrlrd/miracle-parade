@@ -355,6 +355,19 @@ def test_push_subscriptions_and_the_reset_notice(login, anon, db, monkeypatch):
     assert sent[0][2] == {"sub": "https://miracleparade.com"}
     assert db.query(PushSubscription).count() == 1
 
+    french = {**sub, "endpoint": "https://push.test/fr", "locale": "fra", "resetHour": 5}
+    unknown = {**sub, "endpoint": "https://push.test/xx", "locale": "xyz", "resetHour": 5}
+    assert login("admin").post("/api/auth/push", json=french).status_code == 200
+    assert login("editor").post("/api/auth/push", json=unknown).status_code == 200
+    stored = {row.endpoint: row.locale for row in db.query(PushSubscription).all()}
+    assert (stored[french["endpoint"]], stored[unknown["endpoint"]]) == ("fra", "eng")
+    del sent[:]
+    assert push.send_reset(db, 5) == {"sent": 2, "removed": 0, "failed": 0}
+    assert all(json.loads(data)["title"] == "Daily reset" for _, data, _ in sent)
+    for endpoint in (french["endpoint"], unknown["endpoint"]):
+        db.query(PushSubscription).filter(PushSubscription.endpoint == endpoint).delete()
+    db.commit()
+
     assert member.post("/api/auth/push/remove", json={"endpoint": sub["endpoint"]}).json() == {
         "subscribed": False
     }
