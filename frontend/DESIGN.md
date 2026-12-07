@@ -2,9 +2,12 @@
 name: Miracle Parade
 description: An unofficial game wiki for a tiny planet. Cream paper sheets on a starry sky, under a brown menu bar.
 colors:
-  action-yellow: "#ffc93c"
-  action-yellow-edge: "#f5ae1b"
-  action-ink: "#3b2e27"
+  action-green: "#2f7d49"
+  action-green-press: "#25663b"
+  action-ink: "#ffffff"
+  action-green-bright: "#58b25a"
+  action-bright-ink: "#0b2413"
+  highlight-yellow: "#ffc93c"
   bar: "#3b2e27"
   bar-raise: "#54433a"
   bar-ink: "#f4ead2"
@@ -122,7 +125,7 @@ spacing:
   tabbar: "64px"
 components:
   button-primary:
-    backgroundColor: "{colors.action-yellow}"
+    backgroundColor: "{colors.action-green}"
     textColor: "{colors.action-ink}"
     rounded: "{rounded.pill}"
     padding: "0 18px"
@@ -140,10 +143,10 @@ components:
     padding: "0 11px"
     height: "32px"
   chip-selected:
-    backgroundColor: "{colors.action-yellow}"
+    backgroundColor: "{colors.action-green}"
     textColor: "{colors.action-ink}"
   nav-pill-current:
-    backgroundColor: "{colors.action-yellow}"
+    backgroundColor: "{colors.action-green}"
     textColor: "{colors.action-ink}"
     rounded: "{rounded.pill}"
     height: "38px"
@@ -179,7 +182,7 @@ The approved static mock is the source of truth for this look. The system it rep
 
 **Key characteristics**
 - Cream sheets on the sky; oat panels on the sheets; nothing else is a container.
-- One yellow for pressing and for "this one": buttons, the current nav pill, a selected chip, the found mark.
+- One green, the planet's, for pressing and for "this one": buttons, the current nav pill, a selected chip, the found mark. Yellow is only a highlight: the hero's accent word, search matches, text selection, map markers.
 - Baloo 2 for headings, navigation and buttons; Nunito for text. Japanese uses Zen Maru Gothic for both.
 - Solid drop edges instead of blurred shadows.
 - Original drawn art on pastel rounded tiles; neighbors in round portraits.
@@ -197,7 +200,7 @@ Tokens live in `app/globals.css` and are named by purpose. Components use token 
 A surface sets the contextual utilities for everything inside it: `text-ink`, `text-muted`, `border-rule`, `border-rule-strong`, `bg-raise`, `outline-focus` and the `link` utility. The page is sky; the `sheet` utility and the `on-sheet` / `on-bar` classes switch context.
 
 ### Action
-`--action` yellow with `--action-ink`, and `--action-press` as its solid drop edge and border.
+`--action` green with `--action-ink`, and `--action-press` for the pressed state and borders. On sheets and in Daylight it is the deep green with white text; on the sky and the menu bar it is the bright green with dark text. `--highlight` is the yellow, never a control.
 
 ### Section hues
 Each database section has three values, set by `section-<key>`: a bright hue (the mock's; leaf markers, tints), a deep hue that carries white text (infobox header and border) and a dark text hue for labels on tinted paper. Neighbors pink, Omni Gallery leaf green, Furniture plum, Recipes coral, Starsea blue.
@@ -231,7 +234,7 @@ One centred column, about 1240px of content, with a fluid gutter. The bar is sti
 
 ## Elevation and shape
 
-Depth is a solid offset edge with no blur: `shadow-sheet` (10px), `shadow-drop` (6px), `shadow-btn` (4px, yellow edge), `shadow-bar`. Tiles carry a 4 to 5px bottom border instead. Only the search modal and hover cards add a soft shadow (`shadow-pop`).
+Depth is a solid offset edge with no blur: `shadow-sheet` (10px), `shadow-drop` (6px), `shadow-bar`. Tiles carry a 4 to 5px bottom border instead. Only the search modal and hover cards add a soft shadow (`shadow-pop`).
 
 Radii are large: sheets 30px (22px on phones), panels 22px, art tiles 20px, tables and controls 16px, tags 8px. Buttons, chips, inputs and nav pills are full pills. A dashed border always means "not recorded yet" or "planned".
 
@@ -239,7 +242,7 @@ Radii are large: sheets 30px (22px on phones), panels 22px, art tiles 20px, tabl
 
 - **Sheet** (`sheet` utility) and **panel** / **tile** utilities.
 - **LeafHeading**: a heading with the leaf marker; `panel` variant for panels, `article` variant on a dotted rule. The leaf takes a section hue or the action yellow.
-- **Buttons** (`buttonClasses`): primary yellow pill with a drop edge, secondary cream pill, quiet. Round icon buttons.
+- **Buttons** (`buttonClasses`): primary flat green with 12px corners, secondary cream, quiet. Pressing darkens and shrinks slightly. Round icon buttons.
 - **Chips** (`chipClasses`): cream pill with a line border; selected is yellow with a tick. Used for filters and for the planner's radio groups. **Tag** is the static chip; **Badge** a filled count.
 - **IconTile**: art on a pastel tile; round for neighbors.
 - **EntityTile** (directory grid) and **RelTile** (related entries, with a hover card).

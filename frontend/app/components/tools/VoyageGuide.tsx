@@ -296,7 +296,7 @@ function Chart({
             <span
               className={cn(
                 "flex size-10 items-center justify-center rounded-full border-[3px] text-ink transition-transform duration-150 group-hover/spot:-translate-y-0.5 sm:size-12",
-                active ? "border-snow bg-action" : "border-snow/70 bg-paper",
+                active ? "border-snow bg-highlight" : "border-snow/70 bg-paper",
               )}
             >
               <Glyph
@@ -371,7 +371,7 @@ function ZoneMap({
             left: `${zone.map.station[0] * 100}%`,
             top: `${zone.map.station[1] * 100}%`,
           }}
-          className="absolute flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-action text-action-ink ring-[3px] ring-snow/80 sm:size-9"
+          className="absolute flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-highlight text-highlight-ink ring-[3px] ring-snow/80 sm:size-9"
         >
           <Anchor className="size-[60%]" strokeWidth={2.4} />
         </span>
@@ -394,7 +394,7 @@ function ZoneMap({
               <span
                 className={cn(
                   "flex size-9 items-center justify-center rounded-full transition-transform duration-150 group-hover/spot:-translate-y-0.5 sm:size-11",
-                  active && "bg-action ring-[3px] ring-snow",
+                  active && "bg-highlight ring-[3px] ring-snow",
                 )}
               >
                 {islet.icon ? (

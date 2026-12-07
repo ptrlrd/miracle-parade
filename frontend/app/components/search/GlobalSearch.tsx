@@ -63,7 +63,7 @@ function Highlight({ text, query }: { text: string; query: string }) {
   return (
     <>
       {text.slice(0, at)}
-      <mark className="rounded-[4px] bg-action/60 px-px font-extrabold text-ink">{text.slice(at, at + query.length)}</mark>
+      <mark className="rounded-[4px] bg-highlight/60 px-px font-extrabold text-ink">{text.slice(at, at + query.length)}</mark>
       {text.slice(at + query.length)}
     </>
   );
