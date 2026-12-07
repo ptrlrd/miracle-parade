@@ -1,8 +1,9 @@
+import re
 from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import RedirectResponse, Response
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, StrictInt, field_validator
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -27,6 +28,11 @@ router = APIRouter(prefix="/api", tags=["auth"])
 STATE_COOKIE = "mp_oauth_state"
 MAX_FOUND = 10_000
 MAX_ID = 120
+MAX_SLOTS = 24
+MAX_PIECE_ID = 999_999_999
+CHOICE = r"^[A-Za-z0-9_-]+$"
+CHARACTER_CHOICES = ("skin", "hair_color", "eye_color")
+SLOT_NAME = re.compile(r"[a-z][a-z0-9_-]{0,23}")
 
 
 class DailyIn(BaseModel):
@@ -48,6 +54,25 @@ class DailyIn(BaseModel):
         if any(not item or len(item) > 60 for item in cleaned):
             raise ValueError("A task needs 1 to 60 characters.")
         return cleaned
+
+
+class CharacterIn(BaseModel):
+    pieces: dict[str, StrictInt] = Field(default_factory=dict)
+    skin: str | None = Field(None, min_length=1, max_length=24, pattern=CHOICE)
+    hair_color: str | None = Field(None, min_length=1, max_length=24, pattern=CHOICE)
+    eye_color: str | None = Field(None, min_length=1, max_length=24, pattern=CHOICE)
+
+    @field_validator("pieces")
+    @classmethod
+    def _worn_pieces(cls, value: dict[str, int]) -> dict[str, int]:
+        if len(value) > MAX_SLOTS:
+            raise ValueError("Too many slots.")
+        for slot, piece in value.items():
+            if not SLOT_NAME.fullmatch(slot):
+                raise ValueError("Unknown slot.")
+            if not 0 < piece <= MAX_PIECE_ID:
+                raise ValueError("Unknown piece.")
+        return value
 
 
 class PushIn(BaseModel):
@@ -74,6 +99,7 @@ class PlanetIn(BaseModel):
     galaxy: str = Field("", max_length=MAX_ID)
     found: dict[str, str] = Field(default_factory=dict)
     daily: "DailyIn" = Field(default_factory=lambda: DailyIn())
+    character: CharacterIn | None = None
 
     @field_validator("name", "galaxy")
     @classmethod
@@ -92,12 +118,17 @@ class PlanetIn(BaseModel):
 
 
 def _planet(stored: dict[str, Any]) -> dict[str, Any]:
-    return {
+    profile = {
         "name": stored.get("name", ""),
         "galaxy": stored.get("galaxy", ""),
         "found": stored.get("found", {}),
         "daily": {"day": "", "done": [], "custom": [], **(stored.get("daily") or {})},
     }
+    character = stored.get("character")
+    choices = {key: character[key] for key in CHARACTER_CHOICES if (character or {}).get(key)}
+    if character and (character.get("pieces") or choices):
+        profile["character"] = {"pieces": character.get("pieces") or {}, **choices}
+    return profile
 
 
 def _safe_next(value: str | None) -> str:
@@ -211,7 +242,11 @@ def save_planet(
 ) -> dict[str, Any]:
     check_csrf(request, principal)
     write_limiter.check(f"planet:{principal.user.id}", get_settings().write_rate_limit_per_minute)
-    principal.user.planet = body.model_dump()
+    kept = (principal.user.planet or {}).get("character")
+    principal.user.planet = {
+        **body.model_dump(exclude={"character"}),
+        "character": body.character.model_dump(exclude_none=True) if body.character else kept,
+    }
     db.commit()
     return _planet(principal.user.planet)
 

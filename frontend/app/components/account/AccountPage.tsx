@@ -9,13 +9,15 @@ import type { SectionCounts } from "@/lib/api";
 import { refreshAccount, signOut, useAccount } from "./account-store";
 import { cn } from "@/lib/cn";
 import { CollectionList } from "./CollectionList";
+import type { Wardrobe } from "@/app/components/character/PiecePicker";
+import { MyCharacterPanel } from "./MyCharacterPanel";
 import {
   MyPlanetPanel,
   type PlanetChoice,
   type PlanetNeighbor,
 } from "./MyPlanetPanel";
 
-const TABS = ["collection", "planet", "account"] as const;
+const TABS = ["collection", "planet", "character", "account"] as const;
 type Tab = (typeof TABS)[number];
 
 function subscribeHash(onChange: () => void): () => void {
@@ -29,10 +31,12 @@ export function AccountPage({
   neighbors,
   planets,
   totals,
+  wardrobe,
 }: {
   neighbors: PlanetNeighbor[];
   planets: PlanetChoice[];
   totals: SectionCounts;
+  wardrobe: Wardrobe;
 }) {
   const t = useTranslations("account");
   const e = useTranslations("editor");
@@ -149,6 +153,7 @@ export function AccountPage({
               {tab === "planet" && (
                 <MyPlanetPanel neighbors={neighbors} planets={planets} />
               )}
+              {tab === "character" && <MyCharacterPanel wardrobe={wardrobe} />}
               {tab === "collection" && <CollectionList totals={totals} />}
             </div>
           </>

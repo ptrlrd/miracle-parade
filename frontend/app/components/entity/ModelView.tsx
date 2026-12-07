@@ -1,0 +1,83 @@
+"use client";
+
+import { useState, type ReactNode } from "react";
+import { useTranslations } from "next-intl";
+import { Box, Image as ImageIcon, Shirt } from "lucide-react";
+import { useCharacter } from "@/app/components/character/character-store";
+import { useCharacterManifest } from "@/app/components/character/manifest-store";
+import { CharacterStage } from "@/app/components/model/CharacterStage";
+import { ModelCanvas } from "@/app/components/model/ModelCanvas";
+import { Link } from "@/i18n/navigation";
+import { clothingNumber, mergeLooks, picksFromIds, studioHref } from "@/lib/character";
+import { MODELS_URL } from "@/lib/site";
+
+type View = "picture" | "model" | "worn";
+
+const CHIP =
+  "inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border-2 border-line bg-chip px-3 text-fine font-extrabold text-ink transition-colors duration-150 hover:border-line-strong";
+
+export function ModelView({
+  id,
+  label,
+  hasModel,
+  children,
+}: {
+  id: string;
+  label: string;
+  hasModel: boolean;
+  children: ReactNode;
+}) {
+  const t = useTranslations("detail");
+  const [view, setView] = useState<View>("picture");
+  const pieceId = MODELS_URL ? clothingNumber(id) : null;
+  const source = useCharacterManifest(pieceId !== null);
+  const saved = useCharacter();
+  const manifest = source.status === "ready" ? source.manifest : null;
+  const wearable = pieceId !== null && manifest !== null && String(pieceId) in manifest.pieces;
+  const model = hasModel && Boolean(MODELS_URL);
+  const views: View[] = [...(model ? ["model" as const] : []), ...(wearable ? ["worn" as const] : [])];
+  const shown = views.includes(view) ? view : "picture";
+
+  return (
+    <div className="flex w-full flex-col items-center gap-2">
+      {shown === "model" ? (
+        <ModelCanvas src={`${MODELS_URL}/e/${id}.glb`} label={label} className="h-64" />
+      ) : shown === "worn" && manifest && pieceId ? (
+        <CharacterStage
+          look={mergeLooks(manifest, saved, picksFromIds(manifest, [pieceId]))}
+          label={label}
+          className="h-80"
+        />
+      ) : (
+        children
+      )}
+      {views.length > 0 && (
+        <div className="flex flex-wrap justify-center gap-1.5">
+          {shown !== "picture" && (
+            <button type="button" onClick={() => setView("picture")} className={CHIP}>
+              <ImageIcon aria-hidden className="size-4" />
+              {t("viewPicture")}
+            </button>
+          )}
+          {model && shown !== "model" && (
+            <button type="button" onClick={() => setView("model")} className={CHIP}>
+              <Box aria-hidden className="size-4" />
+              {t("view3d")}
+            </button>
+          )}
+          {wearable && shown !== "worn" && (
+            <button type="button" onClick={() => setView("worn")} className={CHIP}>
+              <Shirt aria-hidden className="size-4" />
+              {t("tryOn")}
+            </button>
+          )}
+        </div>
+      )}
+      {shown === "worn" && pieceId && (
+        <Link href={studioHref([pieceId])} className="link text-fine">
+          {t("openStudio")}
+        </Link>
+      )}
+    </div>
+  );
+}

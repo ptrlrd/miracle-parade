@@ -1,6 +1,11 @@
 "use client";
 
 import { useEffect } from "react";
+import {
+  CHARACTER_EVENT,
+  readCharacter,
+  setCharacter,
+} from "@/app/components/character/character-store";
 import { DAILY_EVENT, readDaily, writeDaily } from "@/app/components/daily/daily-store";
 import { FOUND_EVENT, readFound, replaceFound } from "@/app/components/found/found-store";
 import {
@@ -10,6 +15,7 @@ import {
   setMyPlanet,
   setPlanetName,
 } from "@/app/components/planet/my-planet";
+import { EMPTY_LOOK } from "@/lib/character";
 import { editorApi, type PlanetProfile } from "@/lib/editor-api";
 import type { EntityKind } from "@/types/game-data";
 import { setSignOutSteps, useAccount } from "./account-store";
@@ -54,6 +60,7 @@ function localProfile(): PlanetProfile {
     galaxy: readMyPlanet(),
     found: { ...readFound() },
     daily: readDaily(),
+    character: readCharacter() ?? EMPTY_LOOK,
   };
 }
 
@@ -75,6 +82,7 @@ export function PlanetSync() {
       setMyPlanet(profile.galaxy);
       replaceFound(profile.found as Record<string, EntityKind>);
       writeDaily(profile.daily ?? EMPTY_DAILY);
+      setCharacter(profile.character ?? null);
       applying = false;
     };
 
@@ -114,6 +122,7 @@ export function PlanetSync() {
             done: mine.daily.day ? mine.daily.done : (server.daily?.done ?? []),
             custom: [...new Set([...(server.daily?.custom ?? []), ...mine.daily.custom])].slice(0, 20),
           },
+          character: readCharacter() ?? server.character,
         });
         writeSync({ user: userId, dirty: true });
         await push();
@@ -139,6 +148,7 @@ export function PlanetSync() {
     window.addEventListener(FOUND_EVENT, onChange);
     window.addEventListener(PLANET_EVENT, onChange);
     window.addEventListener(DAILY_EVENT, onChange);
+    window.addEventListener(CHARACTER_EVENT, onChange);
     setSignOutSteps(steps);
     void start();
     return () => {
@@ -148,6 +158,7 @@ export function PlanetSync() {
       window.removeEventListener(FOUND_EVENT, onChange);
       window.removeEventListener(PLANET_EVENT, onChange);
       window.removeEventListener(DAILY_EVENT, onChange);
+      window.removeEventListener(CHARACTER_EVENT, onChange);
     };
   }, [userId]);
 

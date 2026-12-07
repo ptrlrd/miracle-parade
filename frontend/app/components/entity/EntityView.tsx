@@ -11,7 +11,12 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Fragment, type ReactNode } from "react";
-import { getDataMentions, getDataTable, type DataMention } from "@/lib/data-tables";
+import {
+  getDataMentions,
+  getDataTable,
+  getModelIndex,
+  type DataMention,
+} from "@/lib/data-tables";
 import { DataParts, type DataPartContext } from "@/app/components/entity/data-sections";
 import { rowRefs } from "@/lib/data-view";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
@@ -913,6 +918,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
       words: {
         anyTime: t("data.anyTime"),
         chapter: (n) => t("data.chapter", { n }),
+        seeSet: t("studio.seeSet"),
       },
     };
     const tables = new Map<string, DataMention[]>();
@@ -977,6 +983,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
           <Infobox
             entity={entity}
             groups={groups}
+            hasModel={(await getModelIndex()).has(entity.id)}
             className="lg:col-start-2 lg:row-span-2 lg:row-start-1"
           />
 

@@ -21,6 +21,7 @@ const PAGES = [
   "/tools/gifts",
   "/tools/events",
   "/tools/starsea-voyage",
+  "/tools/outfit-studio",
   "/changelog",
   "/about",
   "/developers",

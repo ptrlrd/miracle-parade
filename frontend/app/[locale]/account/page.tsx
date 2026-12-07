@@ -5,6 +5,9 @@ import type { Locale } from "@/i18n/locales";
 import { listEntities, sectionCounts } from "@/lib/api";
 import { localize } from "@/lib/localize";
 import { artSource } from "@/lib/placeholder-art";
+import { getWardrobe } from "@/lib/wardrobe";
+
+const BODY_LOOK_CATEGORIES = ["hair", "face", "other"];
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("account");
@@ -13,10 +16,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Page() {
   const locale = (await getLocale()) as Locale;
-  const [neighbors, planetoids, totals] = await Promise.all([
+  const [neighbors, planetoids, totals, wardrobe] = await Promise.all([
     listEntities("neighbor"),
     listEntities("planetoid"),
     sectionCounts(),
+    getWardrobe(locale, BODY_LOOK_CATEGORIES),
   ]);
   return (
     <AccountPage
@@ -27,6 +31,7 @@ export default async function Page() {
       }))}
       planets={planetoids.map((planet) => ({ id: planet.id, name: localize(planet.name, locale) }))}
       totals={totals}
+      wardrobe={wardrobe}
     />
   );
 }

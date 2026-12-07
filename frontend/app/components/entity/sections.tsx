@@ -1,3 +1,4 @@
+import { ModelView } from "./ModelView";
 import { EditTab, HistoryTab } from "@/app/components/contribute/ArticleTabLinks";
 import { backendUrl } from "@/lib/backend";
 import { Fragment, type ReactNode } from "react";
@@ -188,10 +189,12 @@ export interface InfoGroup {
 export function Infobox({
   entity,
   groups,
+  hasModel = false,
   className,
 }: {
   entity: Entity;
   groups: InfoGroup[];
+  hasModel?: boolean;
   className?: string;
 }) {
   const locale = useLocale() as Locale;
@@ -206,7 +209,9 @@ export function Infobox({
       )}
     >
       <div className="infobox-pic grid place-items-center p-3 sm:p-5">
-        <SpecimenArt source={artSource(entity)} label={name} className="size-28 lg:size-[9.375rem]" />
+        <ModelView id={entity.id} label={name} hasModel={hasModel}>
+          <SpecimenArt source={artSource(entity)} label={name} className="size-28 lg:size-[9.375rem]" />
+        </ModelView>
       </div>
       {groups
         .filter((group) => group.rows.length > 0)

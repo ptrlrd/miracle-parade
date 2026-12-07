@@ -7,6 +7,7 @@ import { LeafHeading, SectionMark } from "@/app/components/ui";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { listEntities } from "@/lib/api";
+import { clothingNumber, studioHref } from "@/lib/character";
 import { getDataTable, type DataTable } from "@/lib/data-tables";
 import { shownTable } from "@/lib/data-view";
 import { localize } from "@/lib/localize";
@@ -24,6 +25,8 @@ import { buildTimeSlugs, PUBLIC_API_URL } from "@/lib/site";
 import { ENTITY_KINDS, type Entity } from "@/types/game-data";
 
 type Props = PageProps<"/[locale]/data/[key]">;
+
+const OUTFIT_SETS = "outfit-sets";
 
 export function generateStaticParams() {
   return buildTimeSlugs("key");
@@ -70,11 +73,20 @@ export default async function DataTablePage({ params }: Props) {
   const intro = localize(table.intro ?? {}, locale);
   const url = absoluteUrl(localePath(`/data/${key}`, locale));
 
-  const sections = table.sections.map((section) => ({
-    id: section.id,
-    title: localize(section.title, locale),
-    ...shownTable(section.columns, section.rows, locale, (id) => byId.get(id)),
-  }));
+  const sections = table.sections.map((section) => {
+    const shown = shownTable(section.columns, section.rows, locale, (id) => byId.get(id));
+    if (key === OUTFIT_SETS) {
+      shown.columns.push({ key: "studio", label: t("studio.onCharacter"), type: "items" });
+      shown.rows.forEach((row, at) => {
+        const pieces = section.rows[at].pieces;
+        const worn = (Array.isArray(pieces) ? pieces : []).flatMap(
+          (item) => clothingNumber(item.ref) ?? [],
+        );
+        row.push(worn.length > 0 ? [{ name: t("studio.seeSet"), href: studioHref(worn) }] : null);
+      });
+    }
+    return { id: section.id, title: localize(section.title, locale), ...shown };
+  });
 
   const data = [
     {

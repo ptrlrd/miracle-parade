@@ -246,6 +246,64 @@ def test_daily_list_is_saved_with_the_planet(login):
         assert member.post("/api/auth/planet", json={"daily": bad}).status_code == 422, bad
 
 
+def test_character_is_saved_with_the_planet(login):
+    member = login("member")
+    assert "character" not in member.get("/api/auth/planet").json()
+    character = {"pieces": {"hair": 60205, "eyes": 60000}, "skin": "1"}
+    saved = member.post("/api/auth/planet", json={"name": "Clover Hollow", "character": character})
+    assert saved.status_code == 200 and saved.json()["character"] == character
+    assert member.get("/api/auth/planet").json()["character"] == character
+
+    older_client = member.post("/api/auth/planet", json={"name": "Clover Dell"})
+    assert older_client.json()["name"] == "Clover Dell"
+    assert older_client.json()["character"] == character
+
+    no_skin = member.post("/api/auth/planet", json={"character": {"pieces": {"hair": 60204}}})
+    assert no_skin.json()["character"] == {"pieces": {"hair": 60204}}
+
+    colors = {"pieces": {}, "skin": "3", "hair_color": "6", "eye_color": "12"}
+    assert member.post("/api/auth/planet", json={"character": colors}).json()["character"] == colors
+    only_hair = {"pieces": {"hair": 60204}, "hair_color": "2"}
+    assert member.post("/api/auth/planet", json={"character": only_hair}).json()["character"] == (
+        only_hair
+    )
+
+    cleared = member.post("/api/auth/planet", json={"character": {"pieces": {}}})
+    assert cleared.status_code == 200 and "character" not in cleared.json()
+    assert "character" not in member.get("/api/auth/planet").json()
+    assert "character" not in login("editor").get("/api/auth/planet").json()
+
+
+def test_character_rejects_bad_input(login):
+    member = login("member")
+    for character in (
+        {"pieces": {"Hair": 1}},
+        {"pieces": {"": 1}},
+        {"pieces": {"hair style": 1}},
+        {"pieces": {"x" * 25: 1}},
+        {"pieces": {"hair": 0}},
+        {"pieces": {"hair": -3}},
+        {"pieces": {"hair": 1.5}},
+        {"pieces": {"hair": "60205"}},
+        {"pieces": {"hair": True}},
+        {"pieces": {"hair": 1_000_000_000}},
+        {"pieces": {f"slot{n}": 1 for n in range(25)}},
+        {"pieces": ["hair"]},
+        {"skin": ""},
+        {"skin": "x" * 25},
+        {"skin": "<b>"},
+        {"skin": 3},
+        {"hair_color": ""},
+        {"hair_color": "x" * 25},
+        {"hair_color": 6},
+        {"eye_color": "a b"},
+        {"eye_color": ["1"]},
+    ):
+        body = {"character": character}
+        assert member.post("/api/auth/planet", json=body).status_code == 422, character
+    assert "character" not in member.get("/api/auth/planet").json()
+
+
 def test_push_subscriptions_and_the_reset_notice(login, anon, db, monkeypatch):
     from app.config import get_settings
     from app.models import PushSubscription
