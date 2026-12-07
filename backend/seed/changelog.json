@@ -6,6 +6,13 @@
       {
         "date": "2026-12-06",
         "title": {
+          "eng": "New guide: every currency, where to get it and where to spend it"
+        },
+        "href": "/guides/every-currency"
+      },
+      {
+        "date": "2026-12-06",
+        "title": {
           "eng": "The site now comes in all fifteen languages of the game: pick yours from the language menu at the top"
         },
         "href": "/"
