@@ -1,0 +1,101 @@
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
+import { Bot } from "lucide-react";
+import { PageData } from "@/app/components/server/PageData";
+import { SectionMark, buttonClasses } from "@/app/components/ui";
+import { Link } from "@/i18n/navigation";
+import { pageMetadata } from "@/lib/seo";
+import { DISCORD_URL, MOBAI_INVITE_URL } from "@/lib/site";
+
+const LOOKUPS = ["lookup", "neighbor", "creature", "item", "furniture", "clothing", "recipe", "guide"] as const;
+const TIMELY = ["catchnow", "market", "birthdays", "codes", "reset", "news"] as const;
+const EXTRAS = ["official", "moderation", "community"] as const;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("discordBot");
+  return pageMetadata("/tools/discord-bot", { title: t("pageTitle"), description: t("lead") });
+}
+
+export default async function DiscordBotPage() {
+  const t = await getTranslations();
+
+  return (
+    <div className="container-page pt-5 sm:pt-8">
+      <PageData
+        href="/tools/discord-bot"
+        titleKey="discordBot.pageTitle"
+        descriptionKey="discordBot.lead"
+        kind="WebApplication"
+        parent={{ href: "/tools", nameKey: "toolsPage.title" }}
+      />
+      <div className="sheet section-starsea flex flex-col gap-4 p-3.5 sm:gap-5 sm:p-[1.625rem]">
+        <header>
+          <p className="text-fine">
+            <Link href="/tools" className="link">
+              {t("nav.tools")}
+            </Link>
+          </p>
+          <div className="mt-1 flex items-center gap-2.5">
+            <SectionMark tone="starsea" icon={Bot} className="size-8 sm:size-9" />
+            <h1>{t("discordBot.title")}</h1>
+          </div>
+          <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("discordBot.lead")}</p>
+          <div className="mt-4 flex flex-wrap gap-2.5">
+            <a href={MOBAI_INVITE_URL} target="_blank" rel="noopener noreferrer" className={buttonClasses()}>
+              {t("discordBot.add")}
+            </a>
+            <a
+              href={DISCORD_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonClasses({ variant: "secondary" })}
+            >
+              {t("discordBot.join")}
+            </a>
+          </div>
+          <p className="mt-2 max-w-[68ch] text-fine text-muted">{t("discordBot.addNote")}</p>
+        </header>
+
+        <section className="panel">
+          <h2>{t("discordBot.lookupsTitle")}</h2>
+          <p className="mt-1 max-w-[68ch] text-small">{t("discordBot.lookupsLead")}</p>
+          <dl className="mt-2">
+            {LOOKUPS.map((key) => (
+              <div key={key} className="flex flex-col gap-0.5 border-b-2 border-dashed border-rule py-2 sm:flex-row sm:gap-4">
+                <dt className="shrink-0 font-bold text-ink sm:w-32">
+                  <code>/{key}</code>
+                </dt>
+                <dd className="min-w-0 text-small">{t(`discordBot.commands.${key}`)}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section className="panel">
+          <h2>{t("discordBot.timelyTitle")}</h2>
+          <dl className="mt-2">
+            {TIMELY.map((key) => (
+              <div key={key} className="flex flex-col gap-0.5 border-b-2 border-dashed border-rule py-2 sm:flex-row sm:gap-4">
+                <dt className="shrink-0 font-bold text-ink sm:w-32">
+                  <code>/{key}</code>
+                </dt>
+                <dd className="min-w-0 text-small">{t(`discordBot.commands.${key}`)}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section className="panel">
+          <h2>{t("discordBot.extrasTitle")}</h2>
+          <ul className="mt-2 flex max-w-[68ch] list-disc flex-col gap-1.5 pl-5 text-small">
+            {EXTRAS.map((key) => (
+              <li key={key}>{t(`discordBot.extras.${key}`)}</li>
+            ))}
+          </ul>
+        </section>
+
+        <p className="max-w-[68ch] text-fine text-muted">{t("discordBot.unofficial")}</p>
+      </div>
+    </div>
+  );
+}

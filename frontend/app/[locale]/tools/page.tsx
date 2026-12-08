@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import {
   ArrowRight,
+  Bot,
   CalendarDays,
   Coins,
   Compass,
@@ -39,6 +40,7 @@ const OTHERS = [
   { href: "/tools/gifts", key: "gifts", icon: Gift },
   { href: "/tools/events", key: "events", icon: Hourglass },
   { href: "/tools/friend-board", key: "friends", icon: UserPlus },
+  { href: "/tools/discord-bot", key: "discord", icon: Bot },
   { href: "/tools/starsea-voyage", key: "voyage", icon: Compass },
   { href: "/tools/starsea-call-tracker", key: "calls", icon: Sparkles },
   { href: "/tools/luca-arbor-planner", key: "arbor", icon: TreeDeciduous },

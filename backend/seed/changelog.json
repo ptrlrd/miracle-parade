@@ -6,6 +6,13 @@
       {
         "date": "2026-12-08",
         "title": {
+          "eng": "New: Mobai, a Discord bot that looks up the wiki in your server"
+        },
+        "href": "/tools/discord-bot"
+      },
+      {
+        "date": "2026-12-08",
+        "title": {
           "eng": "Recipe finder: six dishes no longer ask for a made-up Veggie Meat Dish ingredient"
         },
         "href": "/tools/recipe-finder"

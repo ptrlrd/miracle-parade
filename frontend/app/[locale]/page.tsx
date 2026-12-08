@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import {
+  Bot,
   Cake,
   Clock,
   Compass,
+  CookingPot,
   Fish,
   Gift,
   HeartHandshake,
@@ -76,6 +78,8 @@ const HOME_TOOLS = [
   { href: "/tools/item-finder", key: "finder", icon: PackageSearch, tone: "recipes" },
   { href: "/tools/gifts", key: "gifts", icon: Gift, tone: "neighbors" },
   { href: "/dailies", key: "dailies", icon: ListChecks, tone: "action" },
+  { href: "/tools/recipe-finder", key: "recipeFinder", icon: CookingPot, tone: "recipes" },
+  { href: "/tools/discord-bot", key: "discord", icon: Bot, tone: "starsea" },
 ] as const;
 
 function hasUnknown(entity: Entity): boolean {
