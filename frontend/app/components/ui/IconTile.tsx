@@ -51,6 +51,8 @@ export function tileTone(source: ArtSource): string {
       return "bg-tile-yellow";
     case "planetoid":
       return "bg-tile-green";
+    case "currency":
+      return "bg-tile-yellow";
   }
 }
 

@@ -76,3 +76,14 @@ def test_icon_index_filters_by_group_and_language(anon, db, seeded):
 def test_icon_index_works_without_the_extra_table(anon, seeded):
     assert anon.get("/v1/icons?group=currency").json() == []
     assert anon.get("/v1/icons").status_code == 200
+
+
+def test_icon_index_merges_a_table_row_into_the_entry_with_the_same_picture(anon, db, seeded):
+    koi = db.scalar(select(Entity).where(Entity.slug == "starlit-koi"))
+    koi.icon = f"{CDN}/currency/dough.webp"
+    add_icon_table(db)
+
+    icons = anon.get("/v1/icons").json()
+    same = [icon for icon in icons if icon["url"] == f"{CDN}/currency/dough.webp"]
+    assert [icon["id"] for icon in same] == [koi.key]
+    assert same[0]["full"] == f"{CDN}/currency/dough.png"

@@ -7,6 +7,7 @@ export const SECTION_CLASS: Record<RouteSegment, string> = {
   clothing: "section-clothing",
   recipes: "section-recipes",
   starsea: "section-starsea",
+  currencies: "section-currencies",
 };
 
 export type LeafTone = RouteSegment | "action";

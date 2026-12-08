@@ -11,7 +11,7 @@ import type { SectionCounts } from "@/lib/api";
 import { SEGMENT_KINDS, type RouteSegment } from "@/lib/entity-links";
 import { Bar, percent } from "./CollectionProgress";
 
-const UNTRACKED: readonly RouteSegment[] = ["starsea"];
+const UNTRACKED: readonly RouteSegment[] = ["starsea", "currencies"];
 const SECTIONS = DATABASE_NAV.filter(
   (section) => !UNTRACKED.includes(section.key),
 );

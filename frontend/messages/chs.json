@@ -112,6 +112,7 @@
     "clothing": "服饰",
     "recipes": "配方",
     "starsea": "星海",
+    "currencies": "货币",
     "data": "数据",
     "guides": "攻略",
     "tools": "工具",
@@ -128,6 +129,7 @@
     "clothing": "服饰",
     "recipe": "配方",
     "planetoid": "小行星",
+    "currency": "货币",
     "guide": "攻略"
   },
   "kindsPlural": {
@@ -139,6 +141,7 @@
     "clothing": "服饰",
     "recipe": "配方",
     "planetoid": "小行星",
+    "currency": "货币",
     "guide": "攻略"
   },
   "critterCategory": {
@@ -382,6 +385,7 @@
       "clothing": "上装、帽子、鞋子",
       "recipes": "材料",
       "starsea": "地貌、出没生物",
+      "currencies": "商店、兑换比例",
       "calendar": "生日、季节",
       "news": "官方公告",
       "guides": "新手入门、小技巧",

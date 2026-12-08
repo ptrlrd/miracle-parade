@@ -1,6 +1,7 @@
 import { SEGMENT_KINDS } from "@/lib/entity-links";
 import type { Entity, EntityByKind, EntityKind } from "@/types/game-data";
 import { clothing } from "./clothing";
+import { currencies } from "./currencies";
 import { critters } from "./critters";
 import { crops } from "./crops";
 import { forage } from "./forage";
@@ -20,6 +21,7 @@ export const FIXTURES: { [K in EntityKind]: EntityByKind[K][] } = {
   clothing,
   recipe: recipes,
   planetoid: planetoids,
+  currency: currencies,
 };
 
 for (const kinds of Object.values(SEGMENT_KINDS)) {

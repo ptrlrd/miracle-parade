@@ -671,6 +671,12 @@ export async function EntityView({ entity }: { entity: Entity }) {
       break;
     }
 
+    case "currency": {
+      lead.push(t.rich("detail.lead.currency", { ...rich, name }));
+      groups = added.length > 0 ? [{ title: s.details, rows: added }] : [];
+      break;
+    }
+
     case "furniture": {
       const recipes = linked("craftedFrom").filter((e): e is Recipe => e.kind === "recipe");
       if (entity.recipe) {

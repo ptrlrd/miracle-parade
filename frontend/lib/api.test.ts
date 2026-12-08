@@ -55,6 +55,7 @@ describe("fixtures", () => {
       clothing: 2,
       recipe: 10,
       planetoid: 6,
+      currency: 2,
     });
   });
 

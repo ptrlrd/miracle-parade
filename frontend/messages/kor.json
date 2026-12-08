@@ -112,6 +112,7 @@
     "clothing": "의상",
     "recipes": "레시피",
     "starsea": "별바다",
+    "currencies": "재화",
     "data": "데이터",
     "guides": "가이드",
     "tools": "도구",
@@ -128,6 +129,7 @@
     "clothing": "의상",
     "recipe": "레시피",
     "planetoid": "소행성",
+    "currency": "재화",
     "guide": "가이드"
   },
   "kindsPlural": {
@@ -139,6 +141,7 @@
     "clothing": "의상",
     "recipe": "레시피",
     "planetoid": "소행성",
+    "currency": "재화",
     "guide": "가이드"
   },
   "critterCategory": {
@@ -382,6 +385,7 @@
       "clothing": "상의, 모자, 신발",
       "recipes": "재료",
       "starsea": "지형, 출현 생물",
+      "currencies": "상점, 교환 비율",
       "calendar": "생일, 계절",
       "news": "공식 공지",
       "guides": "시작하기, 팁",

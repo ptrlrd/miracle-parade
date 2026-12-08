@@ -9,7 +9,7 @@ import { Link } from "@/i18n/navigation";
 import type { SectionCounts } from "@/lib/api";
 import { SEGMENT_KINDS, type RouteSegment } from "@/lib/entity-links";
 
-const UNTRACKED: readonly RouteSegment[] = ["starsea"];
+const UNTRACKED: readonly RouteSegment[] = ["starsea", "currencies"];
 const MIN_SHARE = 0.02;
 const SECTIONS = DATABASE_NAV.filter((section) => !UNTRACKED.includes(section.key));
 

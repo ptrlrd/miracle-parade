@@ -112,6 +112,7 @@
     "clothing": "Trang phục",
     "recipes": "Công thức",
     "starsea": "Biển Sao",
+    "currencies": "Tiền tệ",
     "data": "Dữ liệu",
     "guides": "Hướng dẫn",
     "tools": "Công cụ",
@@ -128,6 +129,7 @@
     "clothing": "Trang phục",
     "recipe": "Công thức",
     "planetoid": "Tiểu hành tinh",
+    "currency": "Tiền tệ",
     "guide": "Hướng dẫn"
   },
   "kindsPlural": {
@@ -139,6 +141,7 @@
     "clothing": "Trang phục",
     "recipe": "Công thức",
     "planetoid": "Tiểu hành tinh",
+    "currency": "Tiền tệ",
     "guide": "Hướng dẫn"
   },
   "critterCategory": {
@@ -382,6 +385,7 @@
       "clothing": "áo, mũ, giày",
       "recipes": "nguyên liệu",
       "starsea": "quần xã, sinh vật",
+      "currencies": "cửa hàng, tỷ giá quy đổi",
       "calendar": "Sinh nhật, các mùa",
       "news": "Thông báo chính thức",
       "guides": "Bắt đầu chơi, mẹo",

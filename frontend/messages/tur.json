@@ -112,6 +112,7 @@
     "clothing": "Giysi",
     "recipes": "Tarifler",
     "starsea": "Yıldız Denizi",
+    "currencies": "Para Birimleri",
     "data": "Veriler",
     "guides": "Rehberler",
     "tools": "Araçlar",
@@ -128,6 +129,7 @@
     "clothing": "Giysi",
     "recipe": "Tarif",
     "planetoid": "Gezegencik",
+    "currency": "Para Birimi",
     "guide": "Rehber"
   },
   "kindsPlural": {
@@ -139,6 +141,7 @@
     "clothing": "Giysiler",
     "recipe": "Tarifler",
     "planetoid": "Gezegencikler",
+    "currency": "Para Birimleri",
     "guide": "Rehberler"
   },
   "critterCategory": {
@@ -382,6 +385,7 @@
       "clothing": "üst giyim, şapka, ayakkabı",
       "recipes": "malzemeler",
       "starsea": "biyomlar, canlılar",
+      "currencies": "dükkânlar, takas oranları",
       "calendar": "Doğum günleri, mevsimler",
       "news": "Resmi duyurular",
       "guides": "Başlangıç, ipuçları",

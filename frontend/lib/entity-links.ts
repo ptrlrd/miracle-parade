@@ -7,6 +7,7 @@ export const ROUTE_SEGMENTS = [
   "clothing",
   "recipes",
   "starsea",
+  "currencies",
 ] as const;
 export type RouteSegment = (typeof ROUTE_SEGMENTS)[number];
 
@@ -21,6 +22,7 @@ export const KIND_SEGMENT: Record<EntityKind, RouteSegment> = {
   clothing: "clothing",
   recipe: "recipes",
   planetoid: "starsea",
+  currency: "currencies",
 };
 
 export const SEGMENT_KINDS: Record<RouteSegment, EntityKind[]> = {
@@ -30,6 +32,7 @@ export const SEGMENT_KINDS: Record<RouteSegment, EntityKind[]> = {
   clothing: ["clothing"],
   recipes: ["recipe"],
   starsea: ["planetoid"],
+  currencies: ["currency"],
 };
 
 export const KIND_LABEL: Record<EntityKind, string> = {
@@ -41,6 +44,7 @@ export const KIND_LABEL: Record<EntityKind, string> = {
   clothing: "Clothing",
   recipe: "Recipe",
   planetoid: "Planetoid",
+  currency: "Currency",
 };
 
 export const KIND_LABEL_PLURAL: Record<EntityKind, string> = {
@@ -52,6 +56,7 @@ export const KIND_LABEL_PLURAL: Record<EntityKind, string> = {
   clothing: "Clothing",
   recipe: "Recipes",
   planetoid: "Planetoids",
+  currency: "Currencies",
 };
 
 export function kindHref(kind: EntityKind): string {
@@ -70,6 +75,7 @@ export const SECTION_LETTER: Record<RouteSegment, string> = {
   clothing: "C",
   recipes: "R",
   starsea: "S",
+  currencies: "M",
 };
 
 export function catalogLabel(catalogNo: number): string {
@@ -87,6 +93,7 @@ export const NAV_SECTIONS = [
   { key: "clothing", href: "/clothing" },
   { key: "recipes", href: "/recipes" },
   { key: "starsea", href: "/starsea" },
+  { key: "currencies", href: "/currencies" },
   { key: "calendar", href: "/calendar" },
   { key: "news", href: "/news" },
   { key: "data", href: "/data" },

@@ -13,6 +13,7 @@ export const STATIC_PATHS = [
   "/clothing",
   "/recipes",
   "/starsea",
+  "/currencies",
   "/calendar",
   "/news",
   "/data",

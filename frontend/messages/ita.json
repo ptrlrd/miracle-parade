@@ -112,6 +112,7 @@
     "clothing": "Abbigliamento",
     "recipes": "Ricette",
     "starsea": "Mare Stellare",
+    "currencies": "Valute",
     "data": "Dati",
     "guides": "Guide",
     "tools": "Strumenti",
@@ -128,6 +129,7 @@
     "clothing": "Abbigliamento",
     "recipe": "Ricetta",
     "planetoid": "Planetoide",
+    "currency": "Valuta",
     "guide": "Guida"
   },
   "kindsPlural": {
@@ -139,6 +141,7 @@
     "clothing": "Abbigliamento",
     "recipe": "Ricette",
     "planetoid": "Planetoidi",
+    "currency": "Valute",
     "guide": "Guide"
   },
   "critterCategory": {
@@ -382,6 +385,7 @@
       "clothing": "maglie, cappelli, scarpe",
       "recipes": "materiali",
       "starsea": "biomi, creature",
+      "currencies": "negozi, tassi di cambio",
       "calendar": "Compleanni, stagioni",
       "news": "Annunci ufficiali",
       "guides": "Primi passi, consigli",

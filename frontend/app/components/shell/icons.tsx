@@ -80,6 +80,12 @@ const PATHS: Record<IconName, ReactNode> = {
       <circle cx="16" cy="17" r="2" />
     </>
   ),
+  currencies: (
+    <>
+      <circle cx="9" cy="9.5" r="5.5" />
+      <path d="M14.2 7.6a5.5 5.5 0 1 1-6.6 6.6" transform="translate(1.5 1.5)" />
+    </>
+  ),
   clothing: (
     <path d="M8.5 4 4 6.5l1.8 4L8 9.6V20h8V9.6l2.2.9 1.8-4L15.5 4a3.5 3.5 0 0 1-7 0z" />
   ),

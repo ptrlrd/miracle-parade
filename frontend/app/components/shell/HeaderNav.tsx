@@ -9,7 +9,7 @@ import { useShellStrings } from "./strings";
 
 const BAR_ITEMS = NAV_ITEMS.filter(
   (item) =>
-    item.key !== "home" && item.key !== "clothing" && item.key !== "guides" && item.key !== "tools" && item.key !== "changelog",
+    item.key !== "home" && item.key !== "clothing" && item.key !== "currencies" && item.key !== "guides" && item.key !== "tools" && item.key !== "changelog",
 );
 
 function Links({ pathname }: { pathname: string | null }) {

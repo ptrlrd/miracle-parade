@@ -112,6 +112,7 @@
     "clothing": "Kleidung",
     "recipes": "Rezepte",
     "starsea": "Sternenmeer",
+    "currencies": "Währungen",
     "data": "Daten",
     "guides": "Guides",
     "tools": "Tools",
@@ -128,6 +129,7 @@
     "clothing": "Kleidungsstück",
     "recipe": "Rezept",
     "planetoid": "Planetoid",
+    "currency": "Währung",
     "guide": "Guide"
   },
   "kindsPlural": {
@@ -139,6 +141,7 @@
     "clothing": "Kleidung",
     "recipe": "Rezepte",
     "planetoid": "Planetoiden",
+    "currency": "Währungen",
     "guide": "Guides"
   },
   "critterCategory": {
@@ -382,6 +385,7 @@
       "clothing": "Oberteile, Hüte, Schuhe",
       "recipes": "Materialien",
       "starsea": "Biome, Vorkommen",
+      "currencies": "Läden, Wechselkurse",
       "calendar": "Geburtstage, Saisons",
       "news": "Offizielle Ankündigungen",
       "guides": "Erste Schritte, Tipps",

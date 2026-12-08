@@ -33,6 +33,7 @@ import {
   type Furniture,
   type Clothing,
   type ClothingCategory,
+  type Currency,
   type FurnitureCategory,
   type GalleryEntity,
   type HourRange,
@@ -110,6 +111,7 @@ export interface DirectoryDef<E extends Entity> {
 }
 
 export const UNKNOWN = "unknown";
+export const SPENT_AT = "Where you spend it";
 
 const GALLERY_TYPES = [...CRITTER_CATEGORIES, "crop", "forage"] as const;
 type GalleryType = (typeof GALLERY_TYPES)[number];
@@ -698,6 +700,26 @@ const starsea: DirectoryDef<Planetoid> = {
   keywords: (p, ctx) => [ctx.t(`biome.${p.biome}`)],
 };
 
+const currencies: DirectoryDef<Currency> = {
+  segment: "currencies",
+  facets: [],
+  fields: [
+    {
+      key: "where",
+      label: "where",
+      value: (c, ctx) => {
+        const row = c.extra?.find((detail) => detail.label.eng === SPENT_AT);
+        return row ? text(localize(row.value, ctx.locale)) : NONE;
+      },
+    },
+  ],
+  sortValues: {},
+  sorts: [],
+  plate: [{ left: ["where"] }],
+  preview: { tags: [], facts: ["where"] },
+  columns: [{ field: "where", stack: true }],
+};
+
 export interface DirectoryEntities {
   neighbors: Neighbor;
   gallery: GalleryEntity;
@@ -705,6 +727,7 @@ export interface DirectoryEntities {
   clothing: Clothing;
   recipes: Recipe;
   starsea: Planetoid;
+  currencies: Currency;
 }
 
 export const DIRECTORIES: { [S in RouteSegment]: DirectoryDef<DirectoryEntities[S]> } = {
@@ -714,6 +737,7 @@ export const DIRECTORIES: { [S in RouteSegment]: DirectoryDef<DirectoryEntities[
   clothing,
   recipes,
   starsea,
+  currencies,
 };
 
 function normalize(value: string): string {

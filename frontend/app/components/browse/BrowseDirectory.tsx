@@ -239,9 +239,11 @@ function BrowseView({
           </div>
           <p role="status" className="flex shrink-0 flex-wrap items-center gap-1.5 text-small">
             <Badge className="px-2.5 py-0.5 text-small">{countText}</Badge>
-            <Badge className="px-2.5 py-0.5 text-small">
-              <FoundCount ids={shownIds} /> {plate("foundLabel")}
-            </Badge>
+            {config.segment !== "currencies" && (
+              <Badge className="px-2.5 py-0.5 text-small">
+                <FoundCount ids={shownIds} /> {plate("foundLabel")}
+              </Badge>
+            )}
           </p>
         </header>
 

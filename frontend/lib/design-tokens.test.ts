@@ -126,6 +126,7 @@ describe("token contrast (WCAG AA)", () => {
         "--clothing-deep",
         "--recipes-deep",
         "--starsea-deep",
+        "--currencies-deep",
       ],
     ],
     [
@@ -136,6 +137,7 @@ describe("token contrast (WCAG AA)", () => {
         "--clothing-text",
         "--recipes-text",
         "--starsea-text",
+        "--currencies-text",
       ],
       ["--paper", "--panel"],
     ],

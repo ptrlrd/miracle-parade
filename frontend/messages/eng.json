@@ -168,6 +168,7 @@
     "clothing": "Clothing",
     "recipes": "Recipes",
     "starsea": "Starsea",
+    "currencies": "Currencies",
     "data": "Data",
     "guides": "Guides",
     "tools": "Tools",
@@ -184,6 +185,7 @@
     "clothing": "Clothing",
     "recipe": "Recipe",
     "planetoid": "Planetoid",
+    "currency": "Currency",
     "guide": "Guide"
   },
   "kindsPlural": {
@@ -195,6 +197,7 @@
     "clothing": "Clothing",
     "recipe": "Recipes",
     "planetoid": "Planetoids",
+    "currency": "Currencies",
     "guide": "Guides"
   },
   "critterCategory": {
@@ -438,6 +441,7 @@
       "clothing": "tops, hats, shoes",
       "recipes": "materials",
       "starsea": "biomes, spawns",
+      "currencies": "shops, exchange rates",
       "calendar": "Birthdays, seasons",
       "news": "Official announcements",
       "guides": "Getting started, tips",
@@ -541,6 +545,11 @@
         "noun": "planetoids",
         "intro": "The planetoids of the Starsea: their biomes, how to reach them and what lives there.",
         "searchPlaceholder": "Search planetoids"
+      },
+      "currencies": {
+        "noun": "currencies",
+        "intro": "Every currency in Petit Planet: what it is, where you spend it and what it exchanges for.",
+        "searchPlaceholder": "Search currencies"
       }
     },
     "labels": {
@@ -618,7 +627,8 @@
       "furniture": "How to get",
       "clothing": "How to get",
       "recipe": "Materials",
-      "planetoid": "How to reach"
+      "planetoid": "How to reach",
+      "currency": "How to get"
     },
     "season": "Season",
     "time": "Time",
@@ -673,6 +683,7 @@
       "dish": "<b>{name}</b> is a dish you can cook in <i>Petit Planet</i>.",
       "planetoid": "<b>{name}</b> is a {biome} planetoid in the Starsea of <i>Petit Planet</i>.",
       "planetoidPlain": "<b>{name}</b> is a place in the Starsea of <i>Petit Planet</i>.",
+      "currency": "<b>{name}</b> is a currency in <i>Petit Planet</i>.",
       "foundOn": "It can be found on <places></places>.",
       "sells": "It sells for {price}.",
       "birthday": "Their birthday is {date}.",

@@ -112,6 +112,7 @@ export default async function HomePage() {
     clothing,
     recipes,
     planetoids,
+    currencies,
     updates,
   ] = await Promise.all([
     listEntities("neighbor"),
@@ -120,6 +121,7 @@ export default async function HomePage() {
     listEntities("clothing"),
     listEntities("recipe"),
     listEntities("planetoid"),
+    listEntities("currency"),
     listUpdates({ limit: RECENT_UPDATES }),
   ]);
   const [codeGuide, bannerGuide, siteChanges] = await Promise.all([
@@ -158,6 +160,7 @@ export default async function HomePage() {
     clothing,
     recipes,
     starsea: planetoids,
+    currencies,
   };
   const everything = ROUTE_SEGMENTS.flatMap((segment) => bySegment[segment]);
   const unknownPages = everything.filter(hasUnknown).length;

@@ -112,6 +112,7 @@
     "clothing": "Pakaian",
     "recipes": "Resep",
     "starsea": "Starsea",
+    "currencies": "Mata Uang",
     "data": "Data",
     "guides": "Panduan",
     "tools": "Alat",
@@ -128,6 +129,7 @@
     "clothing": "Pakaian",
     "recipe": "Resep",
     "planetoid": "Planetoid",
+    "currency": "Mata Uang",
     "guide": "Panduan"
   },
   "kindsPlural": {
@@ -139,6 +141,7 @@
     "clothing": "Pakaian",
     "recipe": "Resep",
     "planetoid": "Planetoid",
+    "currency": "Mata Uang",
     "guide": "Panduan"
   },
   "critterCategory": {
@@ -382,6 +385,7 @@
       "clothing": "atasan, topi, sepatu",
       "recipes": "material",
       "starsea": "bioma, kemunculan",
+      "currencies": "toko, nilai tukar",
       "calendar": "Ulang tahun, musim",
       "news": "Pengumuman resmi",
       "guides": "Memulai, tips",
