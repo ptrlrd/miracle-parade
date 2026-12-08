@@ -902,7 +902,7 @@
     },
     "add": {
       "title": "Thêm mục",
-      "intro": "Dùng khi có thứ gì đó đã có trong bản trò chơi đã phát hành nhưng chưa có trên wiki, chẳng hạn một vật phẩm từ bản cập nhật mới. Hãy nhập tên đúng như trò chơi hiển thị và chỉ nhập những gì bạn đã thấy trong trò chơi. Mục sẽ mang nhãn \"Cộng đồng thêm\" cho đến khi bản cập nhật dữ liệu trò chơi tiếp theo xác nhận nó.",
+      "intro": "Dùng khi có thứ gì đó đã có trong bản trò chơi đã phát hành nhưng chưa có trên wiki, chẳng hạn một vật phẩm từ bản cập nhật mới. Hãy nhập tên đúng như trò chơi hiển thị và chỉ nhập những gì bạn đã thấy trong trò chơi.",
       "kind": "Đây là gì?",
       "creatureType": "Loại sinh vật",
       "choose": "Chọn…",

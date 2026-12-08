@@ -902,7 +902,7 @@
     },
     "add": {
       "title": "Ajouter une entrée",
-      "intro": "À utiliser quand quelque chose existe dans le jeu publié mais pas encore sur le wiki, par exemple un objet d'une nouvelle mise à jour. Saisis son nom exactement comme le jeu l'affiche, et uniquement ce que tu as vu en jeu. L'entrée porte la mention « Ajout de la communauté » jusqu'à ce que la prochaine mise à jour des données du jeu la confirme.",
+      "intro": "À utiliser quand quelque chose existe dans le jeu publié mais pas encore sur le wiki, par exemple un objet d'une nouvelle mise à jour. Saisis son nom exactement comme le jeu l'affiche, et uniquement ce que tu as vu en jeu.",
       "kind": "De quoi s'agit-il ?",
       "creatureType": "Type de créature",
       "choose": "Choisir…",

@@ -1057,7 +1057,7 @@
     },
     "add": {
       "title": "Add an entry",
-      "intro": "Use this when something is in the released game but not on the wiki yet, such as an item from a new update. Enter its name exactly as the game shows it and only what you have seen in game. The entry is marked \"Community-added\" until the next game data update confirms it.",
+      "intro": "Use this when something is in the released game but not on the wiki yet, such as an item from a new update. Enter its name exactly as the game shows it and only what you have seen in game.",
       "kind": "What is it?",
       "creatureType": "Kind of creature",
       "choose": "Choose…",

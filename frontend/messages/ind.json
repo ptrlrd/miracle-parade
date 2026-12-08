@@ -902,7 +902,7 @@
     },
     "add": {
       "title": "Tambah entri",
-      "intro": "Gunakan ini jika ada sesuatu di game yang sudah dirilis tetapi belum ada di wiki, misalnya item dari pembaruan baru. Masukkan namanya persis seperti yang ditampilkan game dan hanya apa yang kamu lihat di dalam game. Entri ditandai \"Ditambahkan komunitas\" sampai pembaruan data game berikutnya mengonfirmasinya.",
+      "intro": "Gunakan ini jika ada sesuatu di game yang sudah dirilis tetapi belum ada di wiki, misalnya item dari pembaruan baru. Masukkan namanya persis seperti yang ditampilkan game dan hanya apa yang kamu lihat di dalam game.",
       "kind": "Ini apa?",
       "creatureType": "Jenis hewan",
       "choose": "Pilih…",
