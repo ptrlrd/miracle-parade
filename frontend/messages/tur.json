@@ -115,6 +115,7 @@
     "starsea": "Yıldız Denizi",
     "currencies": "Para Birimleri",
     "shops": "Dükkânlar ve Para Birimleri",
+    "systems": "Sistemler",
     "data": "Veriler",
     "guides": "Rehberler",
     "tools": "Araçlar",
@@ -432,6 +433,7 @@
       "guides": "Başlangıç, ipuçları",
       "tools": "Günlük takipçi, hatırlatıcılar",
       "changelog": "Her yamada neler değişti",
+      "systems": "Oyunun her bölümü nasıl işler",
       "data": "Dükkanlar, başarımlar, arkadaşlık"
     },
     "neighborsAll": "{count} komşunun tümü",
@@ -1219,6 +1221,10 @@
         "title": "Veri tabloları",
         "body": "Dükkanlar, başarımlar, boyutlar ve daha fazlası."
       },
+      "systems": {
+        "title": "Oyun sistemleri",
+        "body": "Oyunun her bölümü; rehberleri, araçları ve tablolarıyla."
+      },
       "codes": {
         "title": "Hediye kodları",
         "body": "Resmi kod kullanma sayfasına tek dokunuşluk bağlantılar."
@@ -1270,6 +1276,90 @@
       "recipeFinder": {
         "title": "Tarif bulucu",
         "body": "Elindekileri seç; ne pişirebileceğini ya da üretebileceğini ve nelerde tek bir malzemenin eksik olduğunu gör."
+      }
+    }
+  },
+  "systems": {
+    "lead": "Oyunun her bölümü için bir sayfa: nasıl işlediği, onu anlatan rehberler, ilgili hesaplayıcılar ve takipçiler ile arkasındaki veri tabloları.",
+    "guides": "Rehberler",
+    "tools": "Hesaplayıcılar ve takipçiler",
+    "sections": "Veritabanında",
+    "tables": "Veri tabloları",
+    "partOf": "İlgili sistem:",
+    "fromData": "Bu tabloları oyun sistemine göre gör",
+    "count": {
+      "tables": "{count, plural, one {# tablo} other {# tablo}}",
+      "guides": "{count, plural, one {# rehber} other {# rehber}}",
+      "tools": "{count, plural, one {# araç} other {# araç}}"
+    },
+    "items": {
+      "catching": {
+        "name": "Yakalama",
+        "blurb": "Balık tutma, böcek yakalama ve kıyı canlıları."
+      },
+      "omni-gallery": {
+        "name": "Evrensel Galeri ve Keşif Günlüğü",
+        "blurb": "Evrensel Galeri'ye canlı bağışlama ve Keşif Günlüğü'nü doldurma."
+      },
+      "farming": {
+        "name": "Çiftçilik",
+        "blurb": "Mahsuller, ağaçlar ve gübre."
+      },
+      "flowers": {
+        "name": "Çiçekler",
+        "blurb": "Çiçek melezleme ve renkler."
+      },
+      "cooking": {
+        "name": "Aşçılık",
+        "blurb": "Yemek pişirme ve yemekler."
+      },
+      "crafting": {
+        "name": "Üretim",
+        "blurb": "Mobilya üretimi ve gereken malzemeler."
+      },
+      "neighbors": {
+        "name": "Komşular",
+        "blurb": "Arkadaşlık, hediyeler, istekler, rutinler ve yadigarlar."
+      },
+      "home": {
+        "name": "Ev",
+        "blurb": "Ev yükseltmeleri, Ev Puanlama, peyzaj ve mobilya boyama."
+      },
+      "appearance": {
+        "name": "Görünüm",
+        "blurb": "Kıyafetler, saç modelleri ve saç boyası."
+      },
+      "starsea-voyage": {
+        "name": "Yıldız Denizi Yolculuğu",
+        "blurb": "Yıldız Denizi'nde yolculuk, adacıklar ve yol arkadaşları."
+      },
+      "starsea-call": {
+        "name": "Yıldız Denizi Çağrısı",
+        "blurb": "Yıldız Denizi Çağrısı havuzları, çekilişler ve takas."
+      },
+      "luca-arbor": {
+        "name": "Luca Ağacı",
+        "blurb": "Luca Ağacı, seviyeleri ve Luca Meyveleri."
+      },
+      "weather-and-seasons": {
+        "name": "Hava ve mevsimler",
+        "blurb": "Hava durumu, mevsimler ve mevsimlik etkinlikler."
+      },
+      "money": {
+        "name": "Para ve dükkânlar",
+        "blurb": "Jeton, diğer para birimleri ve dükkânlar."
+      },
+      "archiboos": {
+        "name": "Archiboolar",
+        "blurb": "Archiboolar ve onlarla alınan Komşu Yadigarları."
+      },
+      "galactic-bazaar": {
+        "name": "Galaktik Çarşı",
+        "blurb": "Ritim oyunu, sınav ve Ödül Noktası."
+      },
+      "progress": {
+        "name": "İlerleme",
+        "blurb": "Görevler, günlük görevler, başarımlar, unvanlar, dereceler ve tepkiler."
       }
     }
   },

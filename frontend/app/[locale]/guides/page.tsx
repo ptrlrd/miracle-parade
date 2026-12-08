@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { GuideCard } from "@/app/components/guides/GuideCard";
 import { buttonClasses, LeafHeading, Tag } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { GUIDE_CATEGORIES, listGuides, type Guide } from "@/lib/api";
-import { localize } from "@/lib/localize";
 import { pageMetadata } from "@/lib/seo";
 import { PageData } from "@/app/components/server/PageData";
 
@@ -29,19 +29,13 @@ export default async function GuidesPage() {
 
   const card = (guide: Guide) => (
     <li key={guide.id}>
-      <article className="panel flex h-full flex-col gap-1.5">
-        <h3 className="text-subhead">
-          <Link href={`/guides/${guide.slug}`} className="link">
-            {localize(guide.name, locale)}
-          </Link>
-        </h3>
-        <p className="text-small">{localize(guide.description, locale)}</p>
-        <p className="mt-auto pt-1 text-fine text-muted">
-          {t("guides.updated", {
-            date: format.dateTime(new Date(guide.updatedAt), { dateStyle: "medium", timeZone: "UTC" }),
-          })}
-        </p>
-      </article>
+      <GuideCard
+        guide={guide}
+        locale={locale}
+        updated={t("guides.updated", {
+          date: format.dateTime(new Date(guide.updatedAt), { dateStyle: "medium", timeZone: "UTC" }),
+        })}
+      />
     </li>
   );
 

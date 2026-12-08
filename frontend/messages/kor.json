@@ -115,6 +115,7 @@
     "starsea": "별바다",
     "currencies": "재화",
     "shops": "상점과 재화",
+    "systems": "시스템",
     "data": "데이터",
     "guides": "가이드",
     "tools": "도구",
@@ -432,6 +433,7 @@
       "guides": "시작하기, 팁",
       "tools": "일일 체크리스트, 알림",
       "changelog": "패치별 변경 내용",
+      "systems": "게임의 각 요소가 돌아가는 방식",
       "data": "상점, 업적, 친밀도"
     },
     "neighborsAll": "이웃 {count}명 모두 보기",
@@ -1219,6 +1221,10 @@
         "title": "데이터 표",
         "body": "상점, 업적, 크기 등."
       },
+      "systems": {
+        "title": "게임 시스템",
+        "body": "게임의 요소별로 가이드, 도구, 표를 모았어요."
+      },
       "codes": {
         "title": "교환 코드",
         "body": "공식 교환 페이지로 한 번에 가는 링크."
@@ -1270,6 +1276,90 @@
       "recipeFinder": {
         "title": "레시피 찾기",
         "body": "가진 것을 고르면 요리하거나 제작할 수 있는 것과 재료 하나가 모자란 것을 보여 줍니다."
+      }
+    }
+  },
+  "systems": {
+    "lead": "게임의 요소마다 한 페이지씩 정리했습니다. 작동 방식, 관련 가이드, 계산기와 기록 도구, 바탕이 되는 데이터 표를 한곳에서 볼 수 있어요.",
+    "guides": "가이드",
+    "tools": "계산기와 기록 도구",
+    "sections": "데이터베이스에서",
+    "tables": "데이터 표",
+    "partOf": "관련 시스템:",
+    "fromData": "게임 시스템별로 표 보기",
+    "count": {
+      "tables": "{count, plural, one {표 #개} other {표 #개}}",
+      "guides": "{count, plural, one {가이드 #개} other {가이드 #개}}",
+      "tools": "{count, plural, one {도구 #개} other {도구 #개}}"
+    },
+    "items": {
+      "catching": {
+        "name": "포획",
+        "blurb": "낚시, 곤충 채집, 해변 생물."
+      },
+      "omni-gallery": {
+        "name": "만물 박물관과 만물 아카이브",
+        "blurb": "만물 박물관에 생물을 기증하고 만물 아카이브를 채우기."
+      },
+      "farming": {
+        "name": "농사",
+        "blurb": "작물, 나무, 비료."
+      },
+      "flowers": {
+        "name": "꽃",
+        "blurb": "꽃 교배와 꽃 색."
+      },
+      "cooking": {
+        "name": "요리",
+        "blurb": "요리와 음식."
+      },
+      "crafting": {
+        "name": "제작",
+        "blurb": "가구 제작과 필요한 재료."
+      },
+      "neighbors": {
+        "name": "이웃",
+        "blurb": "친밀도, 선물, 부탁, 일과, 기념 선물."
+      },
+      "home": {
+        "name": "집",
+        "blurb": "집 업그레이드, 집 평가, 보금자리, 가구 염색."
+      },
+      "appearance": {
+        "name": "외모",
+        "blurb": "의상, 헤어스타일, 머리 염색."
+      },
+      "starsea-voyage": {
+        "name": "별바다 여행",
+        "blurb": "별바다 항해, 아일랜드, 동행."
+      },
+      "starsea-call": {
+        "name": "별바다를 부르는 배",
+        "blurb": "별바다를 부르는 배의 풀, 뽑기, 교환."
+      },
+      "luca-arbor": {
+        "name": "루카 나무",
+        "blurb": "루카 나무와 레벨, 루카 열매."
+      },
+      "weather-and-seasons": {
+        "name": "날씨와 계절",
+        "blurb": "날씨, 계절, 시즌 이벤트."
+      },
+      "money": {
+        "name": "재화와 상점",
+        "blurb": "코인, 그 밖의 재화, 상점."
+      },
+      "archiboos": {
+        "name": "아키보",
+        "blurb": "아키보와 아키보로 받는 이웃 기념 선물."
+      },
+      "galactic-bazaar": {
+        "name": "은하 마켓",
+        "blurb": "리듬 게임, 퀴즈, 경품 교환소."
+      },
+      "progress": {
+        "name": "진행도",
+        "blurb": "퀘스트, 일일 임무, 업적, 칭호, 등급, 모션."
       }
     }
   },

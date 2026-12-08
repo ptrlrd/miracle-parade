@@ -115,6 +115,7 @@
     "starsea": "Mar de Estrellas",
     "currencies": "Monedas",
     "shops": "Tiendas y monedas",
+    "systems": "Sistemas",
     "data": "Datos",
     "guides": "Guías",
     "tools": "Herramientas",
@@ -432,6 +433,7 @@
       "guides": "Primeros pasos, consejos",
       "tools": "Registro diario, recordatorios",
       "changelog": "Qué cambió en cada versión",
+      "systems": "Cómo funciona cada parte del juego",
       "data": "Tiendas, logros, amistad"
     },
     "neighborsAll": "Los {count} vecinos",
@@ -1219,6 +1221,10 @@
         "title": "Tablas de datos",
         "body": "Tiendas, logros, tamaños y más."
       },
+      "systems": {
+        "title": "Sistemas del juego",
+        "body": "Cada parte del juego con sus guías, herramientas y tablas."
+      },
       "codes": {
         "title": "Códigos de canje",
         "body": "Enlaces de un toque a la página oficial de canje."
@@ -1270,6 +1276,90 @@
       "recipeFinder": {
         "title": "Buscador de recetas",
         "body": "Elige lo que tienes y mira qué puedes cocinar o fabricar, y a qué le falta un solo ingrediente."
+      }
+    }
+  },
+  "systems": {
+    "lead": "Una página para cada parte del juego: cómo funciona, las guías que la explican, sus calculadoras y registros, y las tablas de datos en las que se basa.",
+    "guides": "Guías",
+    "tools": "Calculadoras y registros",
+    "sections": "En la base de datos",
+    "tables": "Tablas de datos",
+    "partOf": "Forma parte de:",
+    "fromData": "Ver estas tablas por sistema del juego",
+    "count": {
+      "tables": "{count, plural, one {# tabla} other {# tablas}}",
+      "guides": "{count, plural, one {# guía} other {# guías}}",
+      "tools": "{count, plural, one {# herramienta} other {# herramientas}}"
+    },
+    "items": {
+      "catching": {
+        "name": "Captura",
+        "blurb": "Pesca, caza de insectos y criaturas de la orilla."
+      },
+      "omni-gallery": {
+        "name": "Omnigalería y Omnipedia",
+        "blurb": "Donar criaturas a la Omnigalería y completar la Omnipedia."
+      },
+      "farming": {
+        "name": "Cultivo",
+        "blurb": "Cultivos, árboles y fertilizante."
+      },
+      "flowers": {
+        "name": "Flores",
+        "blurb": "Cruce de flores y colores."
+      },
+      "cooking": {
+        "name": "Cocina",
+        "blurb": "Cocina y platos."
+      },
+      "crafting": {
+        "name": "Fabricación",
+        "blurb": "Fabricar muebles y reunir los materiales."
+      },
+      "neighbors": {
+        "name": "Vecinos",
+        "blurb": "Amistad, regalos, peticiones, rutinas y recuerdos."
+      },
+      "home": {
+        "name": "Hogar",
+        "blurb": "Mejoras de la casa, puntuación de la vivienda, escenas y tinte de muebles."
+      },
+      "appearance": {
+        "name": "Apariencia",
+        "blurb": "Conjuntos de ropa, peinados y tinte para el pelo."
+      },
+      "starsea-voyage": {
+        "name": "Viaje por el Mar de Estrellas",
+        "blurb": "Navegar por el Mar de Estrellas, islastros y compañeros."
+      },
+      "starsea-call": {
+        "name": "Llamada estelar",
+        "blurb": "Los fondos de Llamada estelar, las tiradas y los canjes."
+      },
+      "luca-arbor": {
+        "name": "Árbol Luca",
+        "blurb": "El Árbol Luca, sus niveles y los Frutos Luca."
+      },
+      "weather-and-seasons": {
+        "name": "Clima y temporadas",
+        "blurb": "Clima, temporadas y eventos de temporada."
+      },
+      "money": {
+        "name": "Dinero y tiendas",
+        "blurb": "Las Monedas, las demás divisas y las tiendas."
+      },
+      "archiboos": {
+        "name": "Archibús",
+        "blurb": "Los Archibús y los recuerdos vecinales que se consiguen con ellos."
+      },
+      "galactic-bazaar": {
+        "name": "Bazar Galáctico",
+        "blurb": "Juego de ritmo, cuestionario y quiosco de premios."
+      },
+      "progress": {
+        "name": "Progreso",
+        "blurb": "Misiones, tareas diarias, logros, títulos, rangos y reacciones."
       }
     }
   },

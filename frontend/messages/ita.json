@@ -115,6 +115,7 @@
     "starsea": "Mare Stellare",
     "currencies": "Valute",
     "shops": "Negozi e valute",
+    "systems": "Sistemi",
     "data": "Dati",
     "guides": "Guide",
     "tools": "Strumenti",
@@ -432,6 +433,7 @@
       "guides": "Primi passi, consigli",
       "tools": "Tracker giornaliero, promemoria",
       "changelog": "Cosa è cambiato in ogni patch",
+      "systems": "Come funziona ogni parte del gioco",
       "data": "Negozi, obiettivi, amicizia"
     },
     "neighborsAll": "Tutti i {count} vicini",
@@ -1219,6 +1221,10 @@
         "title": "Tabelle di dati",
         "body": "Negozi, obiettivi, dimensioni e altro."
       },
+      "systems": {
+        "title": "Sistemi di gioco",
+        "body": "Ogni parte del gioco con le sue guide, i suoi strumenti e le sue tabelle."
+      },
       "codes": {
         "title": "Codici di riscatto",
         "body": "Link che con un tocco portano alla pagina di riscatto ufficiale."
@@ -1270,6 +1276,90 @@
       "recipeFinder": {
         "title": "Cerca ricette",
         "body": "Scegli ciò che hai e guarda cosa puoi cucinare o creare, e a cosa manca un solo ingrediente."
+      }
+    }
+  },
+  "systems": {
+    "lead": "Una pagina per ogni parte del gioco: come funziona, le guide che la spiegano, i calcolatori e i tracker dedicati e le tabelle di dati su cui si basa.",
+    "guides": "Guide",
+    "tools": "Calcolatori e tracker",
+    "sections": "Nel database",
+    "tables": "Tabelle di dati",
+    "partOf": "Fa parte di:",
+    "fromData": "Sfoglia queste tabelle per sistema di gioco",
+    "count": {
+      "tables": "{count, plural, one {# tabella} other {# tabelle}}",
+      "guides": "{count, plural, one {# guida} other {# guide}}",
+      "tools": "{count, plural, one {# strumento} other {# strumenti}}"
+    },
+    "items": {
+      "catching": {
+        "name": "Cattura",
+        "blurb": "Pesca, caccia agli insetti e creature della riva."
+      },
+      "omni-gallery": {
+        "name": "Omnigalleria e Omnidex",
+        "blurb": "Donare creature all'Omnigalleria e completare l'Omnidex."
+      },
+      "farming": {
+        "name": "Coltivazione",
+        "blurb": "Colture, alberi e fertilizzante."
+      },
+      "flowers": {
+        "name": "Fiori",
+        "blurb": "Incroci dei fiori e colori."
+      },
+      "cooking": {
+        "name": "Cucina",
+        "blurb": "Cucina e piatti."
+      },
+      "crafting": {
+        "name": "Creazione",
+        "blurb": "Creare l'arredamento e procurarsi i materiali."
+      },
+      "neighbors": {
+        "name": "Vicini",
+        "blurb": "Amicizia, regali, richieste, abitudini e regali commemorativi."
+      },
+      "home": {
+        "name": "Casa",
+        "blurb": "Potenziamenti della casa, valutazione della casa, ambientazioni e tintura dell'arredamento."
+      },
+      "appearance": {
+        "name": "Aspetto",
+        "blurb": "Abiti, acconciature e tinta per capelli."
+      },
+      "starsea-voyage": {
+        "name": "Viaggio nel Mare Stellare",
+        "blurb": "Navigare nel Mare Stellare, isolette e compagni."
+      },
+      "starsea-call": {
+        "name": "Richiamo del Mare Stellare",
+        "blurb": "Le selezioni del Richiamo del Mare Stellare, le estrazioni e gli scambi."
+      },
+      "luca-arbor": {
+        "name": "Albero di Lua",
+        "blurb": "L'Albero di Lua, i suoi livelli e i Frutti di Lua."
+      },
+      "weather-and-seasons": {
+        "name": "Meteo e stagioni",
+        "blurb": "Meteo, stagioni ed eventi stagionali."
+      },
+      "money": {
+        "name": "Denaro e negozi",
+        "blurb": "Le Monete, le altre valute e i negozi."
+      },
+      "archiboos": {
+        "name": "Archibù",
+        "blurb": "Gli Archibù e i regali commemorativi dei vicini che permettono di ottenere."
+      },
+      "galactic-bazaar": {
+        "name": "Bazar Galattico",
+        "blurb": "Gioco musicale, quiz e Chiosco dei Premi."
+      },
+      "progress": {
+        "name": "Progressi",
+        "blurb": "Missioni, compiti giornalieri, obiettivi, titoli, gradi e reazioni."
       }
     }
   },

@@ -115,6 +115,7 @@
     "starsea": "Mer stellaire",
     "currencies": "Monnaies",
     "shops": "Boutiques et monnaies",
+    "systems": "Systèmes",
     "data": "Données",
     "guides": "Guides",
     "tools": "Outils",
@@ -432,6 +433,7 @@
       "guides": "Bien débuter, astuces",
       "tools": "Suivi quotidien, rappels",
       "changelog": "Les changements de chaque version",
+      "systems": "Comment fonctionne chaque partie du jeu",
       "data": "Boutiques, succès, amitié"
     },
     "neighborsAll": "Les {count} voisins",
@@ -1219,6 +1221,10 @@
         "title": "Tableaux de données",
         "body": "Boutiques, succès, tailles et plus encore."
       },
+      "systems": {
+        "title": "Systèmes de jeu",
+        "body": "Chaque partie du jeu avec ses guides, ses outils et ses tableaux."
+      },
       "codes": {
         "title": "Codes d'échange",
         "body": "Des liens directs vers la page d'échange officielle."
@@ -1270,6 +1276,90 @@
       "recipeFinder": {
         "title": "Recherche de recettes",
         "body": "Choisis ce que tu as et vois ce que tu peux cuisiner ou fabriquer, et ce à quoi il manque un seul ingrédient."
+      }
+    }
+  },
+  "systems": {
+    "lead": "Une page pour chaque partie du jeu : son fonctionnement, les guides qui l'expliquent, les calculateurs et suivis qui vont avec, et les tableaux de données sur lesquels elle repose.",
+    "guides": "Guides",
+    "tools": "Calculateurs et suivis",
+    "sections": "Dans la base de données",
+    "tables": "Tableaux de données",
+    "partOf": "Fait partie de :",
+    "fromData": "Parcourir ces tableaux par système de jeu",
+    "count": {
+      "tables": "{count, plural, one {# tableau} other {# tableaux}}",
+      "guides": "{count, plural, one {# guide} other {# guides}}",
+      "tools": "{count, plural, one {# outil} other {# outils}}"
+    },
+    "items": {
+      "catching": {
+        "name": "Capture",
+        "blurb": "Pêche, chasse aux insectes et créatures du rivage."
+      },
+      "omni-gallery": {
+        "name": "Omni-galerie et Omnidex",
+        "blurb": "Donner des créatures à l'Omni-galerie et remplir l'Omnidex."
+      },
+      "farming": {
+        "name": "Agriculture",
+        "blurb": "Cultures, arbres et engrais."
+      },
+      "flowers": {
+        "name": "Fleurs",
+        "blurb": "Croisement de fleurs et couleurs."
+      },
+      "cooking": {
+        "name": "Cuisine",
+        "blurb": "Cuisine et plats."
+      },
+      "crafting": {
+        "name": "Fabrication",
+        "blurb": "Fabriquer du mobilier et réunir les matériaux."
+      },
+      "neighbors": {
+        "name": "Voisins",
+        "blurb": "Amitié, cadeaux, demandes, habitudes et souvenirs."
+      },
+      "home": {
+        "name": "Maison",
+        "blurb": "Améliorations de la maison, note de maison, espaces et teinture du mobilier."
+      },
+      "appearance": {
+        "name": "Apparence",
+        "blurb": "Tenues, coiffures et teinture capillaire."
+      },
+      "starsea-voyage": {
+        "name": "Voyage stellaire",
+        "blurb": "Naviguer sur la Mer stellaire, îlots et compagnons."
+      },
+      "starsea-call": {
+        "name": "Appel stellaire",
+        "blurb": "Les réserves de l'Appel stellaire, les tirages et les échanges."
+      },
+      "luca-arbor": {
+        "name": "Arbre de Luca",
+        "blurb": "L'Arbre de Luca, ses niveaux et les Fruits de Luca."
+      },
+      "weather-and-seasons": {
+        "name": "Météo et saisons",
+        "blurb": "Météo, saisons et événements saisonniers."
+      },
+      "money": {
+        "name": "Argent et boutiques",
+        "blurb": "Les Sous, les autres monnaies et les boutiques."
+      },
+      "archiboos": {
+        "name": "Archibous",
+        "blurb": "Les Archibous et les souvenirs de voisin qu'ils permettent d'obtenir."
+      },
+      "galactic-bazaar": {
+        "name": "Bazar galactique",
+        "blurb": "Jeu de rythme, quiz et kiosque à prix."
+      },
+      "progress": {
+        "name": "Progression",
+        "blurb": "Quêtes, tâches quotidiennes, succès, titres, rangs et réactions."
       }
     }
   },

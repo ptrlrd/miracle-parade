@@ -3,6 +3,7 @@ import type { NextRequest } from "next/server";
 import { DEFAULT_LOCALE, isLocale } from "@/i18n/locales";
 import { hasEntityPage, movedEntitySlug } from "@/lib/api";
 import { ROUTE_SEGMENTS } from "@/lib/entity-links";
+import { findSystem } from "@/lib/systems";
 
 const MISSING_PATH = "/not-found";
 
@@ -11,6 +12,7 @@ const REWRITTEN = "x-mp-rewritten";
 const DETAIL_SEGMENTS = [...ROUTE_SEGMENTS, "guides", "news"] as const;
 type DetailSegment = (typeof DETAIL_SEGMENTS)[number];
 const DETAIL = new RegExp(`^/(${DETAIL_SEGMENTS.join("|")})/([^/]+)/?$`);
+const SYSTEM = /^\/systems\/([^/]+)\/?$/;
 
 export async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
@@ -32,6 +34,13 @@ export async function proxy(req: NextRequest) {
       url.pathname = `${isLocale(first) ? `/${first}` : ""}/${detail[1]}/${moved}`;
       return NextResponse.redirect(url, 307);
     }
+    url.pathname = `/${locale}${MISSING_PATH}`;
+    return NextResponse.rewrite(url, rewritten(req));
+  }
+
+  const system = SYSTEM.exec(path);
+  if (system && !findSystem(safeDecode(system[1]))) {
+    const url = req.nextUrl.clone();
     url.pathname = `/${locale}${MISSING_PATH}`;
     return NextResponse.rewrite(url, rewritten(req));
   }

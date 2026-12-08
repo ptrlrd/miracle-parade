@@ -1,58 +1,12 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import {
-  ArrowRight,
-  Bot,
-  CalendarDays,
-  Coins,
-  Compass,
-  CookingPot,
-  Fish,
-  Flower2,
-  Gift,
-  Globe,
-  Hammer,
-  Hourglass,
-  House,
-  ListChecks,
-  PackageSearch,
-  Shirt,
-  Sparkles,
-  Table2,
-  UserPlus,
-  Ticket,
-  TreeDeciduous,
-  Wrench,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowRight, Wrench } from "lucide-react";
+import { ToolCard } from "@/app/components/tools/ToolCard";
 import { SectionMark } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
-import { MOBAI_ICON_URL } from "@/lib/site";
+import { MAIN_TOOL as MAIN, OTHER_TOOLS as OTHERS } from "@/lib/tool-links";
 import { PageData } from "@/app/components/server/PageData";
-
-const MAIN = { href: "/dailies", key: "dailies", icon: ListChecks } as const;
-const OTHERS = [
-  { href: "/tools/catch-now", key: "catch", icon: Fish },
-  { href: "/tools/item-finder", key: "finder", icon: PackageSearch },
-  { href: "/tools/profit-calculator", key: "profit", icon: Coins },
-  { href: "/tools/crafting-calculator", key: "crafting", icon: Hammer },
-  { href: "/tools/flower-breeding", key: "flowers", icon: Flower2 },
-  { href: "/tools/gifts", key: "gifts", icon: Gift },
-  { href: "/tools/events", key: "events", icon: Hourglass },
-  { href: "/tools/friend-board", key: "friends", icon: UserPlus },
-  { href: "/tools/discord-bot", key: "discord", icon: Bot },
-  { href: "/tools/starsea-voyage", key: "voyage", icon: Compass },
-  { href: "/tools/starsea-call-tracker", key: "calls", icon: Sparkles },
-  { href: "/tools/luca-arbor-planner", key: "arbor", icon: TreeDeciduous },
-  { href: "/tools/recipe-finder", key: "recipeFinder", icon: CookingPot },
-  { href: "/tools/outfit-studio", key: "studio", icon: Shirt },
-  { href: "/tools/house-planner", key: "planner", icon: House },
-  { href: "/calendar", key: "calendar", icon: CalendarDays },
-  { href: "/data", key: "data", icon: Table2 },
-  { href: "/guides/redeem-codes", key: "codes", icon: Ticket },
-  { href: "/account", key: "planet", icon: Globe },
-] as const satisfies readonly { href: string; key: string; icon: LucideIcon }[];
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("toolsPage");
@@ -103,33 +57,11 @@ export default async function ToolsPage() {
           </li>
           {OTHERS.map((item) => (
             <li key={item.key}>
-              <Link
-                href={item.href}
-                className="panel flex h-full items-start gap-3 transition-transform duration-150 hover:-translate-y-0.5"
-              >
-                {item.key === "discord" ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={MOBAI_ICON_URL}
-                    alt=""
-                    width={100}
-                    height={100}
-                    loading="lazy"
-                    decoding="async"
-                    className="size-8 flex-none object-contain"
-                  />
-                ) : (
-                  <SectionMark tone="starsea" icon={item.icon} className="size-8" />
-                )}
-                <span className="min-w-0">
-                  <span className="block font-display text-lead font-extrabold text-ink">
-                    {t(`items.${item.key}.title`)}
-                  </span>
-                  <span className="mt-1 block text-fine text-muted">
-                    {t(`items.${item.key}.body`)}
-                  </span>
-                </span>
-              </Link>
+              <ToolCard
+                tool={item}
+                title={t(`items.${item.key}.title`)}
+                body={t(`items.${item.key}.body`)}
+              />
             </li>
           ))}
         </ul>

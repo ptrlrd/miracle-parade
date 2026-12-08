@@ -115,6 +115,7 @@
     "starsea": "Biển Sao",
     "currencies": "Tiền tệ",
     "shops": "Cửa hàng và tiền tệ",
+    "systems": "Hệ thống",
     "data": "Dữ liệu",
     "guides": "Hướng dẫn",
     "tools": "Công cụ",
@@ -432,6 +433,7 @@
       "guides": "Bắt đầu chơi, mẹo",
       "tools": "Theo dõi hằng ngày, nhắc nhở",
       "changelog": "Thay đổi của từng phiên bản",
+      "systems": "Từng phần của trò chơi hoạt động ra sao",
       "data": "Cửa hàng, thành tựu, độ thân thiết"
     },
     "neighborsAll": "Tất cả {count} hàng xóm",
@@ -1219,6 +1221,10 @@
         "title": "Bảng dữ liệu",
         "body": "Cửa hàng, thành tựu, kích thước và nhiều thứ khác."
       },
+      "systems": {
+        "title": "Hệ thống trò chơi",
+        "body": "Từng phần của trò chơi kèm hướng dẫn, công cụ và bảng dữ liệu."
+      },
       "codes": {
         "title": "Mã đổi",
         "body": "Liên kết một chạm tới trang đổi mã chính thức."
@@ -1270,6 +1276,90 @@
       "recipeFinder": {
         "title": "Tìm công thức",
         "body": "Chọn những gì bạn có để xem có thể nấu hay chế tạo món gì, và món nào chỉ còn thiếu một nguyên liệu."
+      }
+    }
+  },
+  "systems": {
+    "lead": "Mỗi phần của trò chơi có một trang riêng: cách hoạt động, các hướng dẫn liên quan, công cụ tính và theo dõi, cùng các bảng dữ liệu đứng sau.",
+    "guides": "Hướng dẫn",
+    "tools": "Công cụ tính và theo dõi",
+    "sections": "Trong cơ sở dữ liệu",
+    "tables": "Bảng dữ liệu",
+    "partOf": "Thuộc về:",
+    "fromData": "Xem các bảng này theo hệ thống trò chơi",
+    "count": {
+      "tables": "{count, plural, other {# bảng}}",
+      "guides": "{count, plural, other {# hướng dẫn}}",
+      "tools": "{count, plural, other {# công cụ}}"
+    },
+    "items": {
+      "catching": {
+        "name": "Bắt sinh vật",
+        "blurb": "Câu cá, bắt côn trùng và sinh vật ven bờ."
+      },
+      "omni-gallery": {
+        "name": "Vạn Tượng Hội Quán và Bộ Sưu Tập",
+        "blurb": "Tặng sinh vật cho Vạn Tượng Hội Quán và hoàn thành Bộ Sưu Tập."
+      },
+      "farming": {
+        "name": "Trồng trọt",
+        "blurb": "Cây trồng, cây thân gỗ và phân bón."
+      },
+      "flowers": {
+        "name": "Hoa",
+        "blurb": "Lai hoa và màu hoa."
+      },
+      "cooking": {
+        "name": "Nấu ăn",
+        "blurb": "Nấu ăn và các món ăn."
+      },
+      "crafting": {
+        "name": "Chế tạo",
+        "blurb": "Chế tạo nội thất và nguyên liệu cần có."
+      },
+      "neighbors": {
+        "name": "Hàng xóm",
+        "blurb": "Độ thân thiết, quà tặng, yêu cầu, thói quen và quà kỷ niệm."
+      },
+      "home": {
+        "name": "Nhà cửa",
+        "blurb": "Nâng cấp nhà, Đánh Giá Nhà, Không Gian Sống và nhuộm màu nội thất."
+      },
+      "appearance": {
+        "name": "Ngoại hình",
+        "blurb": "Trang phục, kiểu tóc và thuốc nhuộm tóc."
+      },
+      "starsea-voyage": {
+        "name": "Du Hành Biển Sao",
+        "blurb": "Đi thuyền trên Biển Sao, Đảo Sao và bạn đồng hành."
+      },
+      "starsea-call": {
+        "name": "Gọi Thuyền",
+        "blurb": "Các kho Gọi Thuyền, lượt gọi và quầy đổi."
+      },
+      "luca-arbor": {
+        "name": "Cây Luca",
+        "blurb": "Cây Luca, các cấp của cây và Quả Luca."
+      },
+      "weather-and-seasons": {
+        "name": "Thời tiết và các mùa",
+        "blurb": "Thời tiết, các mùa và sự kiện theo mùa."
+      },
+      "money": {
+        "name": "Tiền và cửa hàng",
+        "blurb": "Xu, các loại tiền tệ khác và cửa hàng."
+      },
+      "archiboos": {
+        "name": "Archiboo",
+        "blurb": "Archiboo và Quà Kỷ Niệm Hàng Xóm đổi được bằng chúng."
+      },
+      "galactic-bazaar": {
+        "name": "Chợ Phiên Ngân Hà",
+        "blurb": "Trò chơi âm nhạc, đố vui và điểm đổi thưởng."
+      },
+      "progress": {
+        "name": "Tiến trình",
+        "blurb": "Nhiệm vụ, nhiệm vụ hằng ngày, thành tựu, danh hiệu, hạng và động tác biểu cảm."
       }
     }
   },

@@ -115,6 +115,7 @@
     "starsea": "Sternenmeer",
     "currencies": "Währungen",
     "shops": "Läden & Währungen",
+    "systems": "Systeme",
     "data": "Daten",
     "guides": "Guides",
     "tools": "Tools",
@@ -432,6 +433,7 @@
       "guides": "Erste Schritte, Tipps",
       "tools": "Tages-Tracker, Erinnerungen",
       "changelog": "Was jeder Patch geändert hat",
+      "systems": "Wie jeder Teil des Spiels funktioniert",
       "data": "Läden, Erfolge, Freundschaft"
     },
     "neighborsAll": "Alle {count} Nachbarn",
@@ -1219,6 +1221,10 @@
         "title": "Datentabellen",
         "body": "Läden, Erfolge, Größen und mehr."
       },
+      "systems": {
+        "title": "Spielsysteme",
+        "body": "Jeder Teil des Spiels mit seinen Guides, Tools und Tabellen."
+      },
       "codes": {
         "title": "Gutscheincodes",
         "body": "Mit einem Tipp zur offiziellen Einlöseseite."
@@ -1270,6 +1276,90 @@
       "recipeFinder": {
         "title": "Rezeptfinder",
         "body": "Wähle, was du hast, und sieh, was du kochen oder herstellen kannst und wo nur eine Zutat fehlt."
+      }
+    }
+  },
+  "systems": {
+    "lead": "Eine Seite für jeden Teil des Spiels: wie er funktioniert, die Guides dazu, die passenden Rechner und Tracker und die Datentabellen dahinter.",
+    "guides": "Guides",
+    "tools": "Rechner und Tracker",
+    "sections": "In der Datenbank",
+    "tables": "Datentabellen",
+    "partOf": "Gehört zu:",
+    "fromData": "Diese Tabellen nach Spielsystem ansehen",
+    "count": {
+      "tables": "{count, plural, one {# Tabelle} other {# Tabellen}}",
+      "guides": "{count, plural, one {# Guide} other {# Guides}}",
+      "tools": "{count, plural, one {# Tool} other {# Tools}}"
+    },
+    "items": {
+      "catching": {
+        "name": "Fangen",
+        "blurb": "Angeln, Insektenfang und Lebewesen am Strand."
+      },
+      "omni-gallery": {
+        "name": "Omni-Galerie und Omnidex",
+        "blurb": "Lebewesen an die Omni-Galerie spenden und den Omnidex füllen."
+      },
+      "farming": {
+        "name": "Anbau",
+        "blurb": "Feldfrüchte, Bäume und Dünger."
+      },
+      "flowers": {
+        "name": "Blumen",
+        "blurb": "Blumenzucht und Farben."
+      },
+      "cooking": {
+        "name": "Kochen",
+        "blurb": "Kochen und Gerichte."
+      },
+      "crafting": {
+        "name": "Herstellung",
+        "blurb": "Möbel herstellen und die Materialien dafür."
+      },
+      "neighbors": {
+        "name": "Nachbarn",
+        "blurb": "Freundschaft, Geschenke, Bitten, Gewohnheiten und Andenken."
+      },
+      "home": {
+        "name": "Zuhause",
+        "blurb": "Haus-Upgrades, Hauswertung, Szenen und Möbelfärbung."
+      },
+      "appearance": {
+        "name": "Aussehen",
+        "blurb": "Outfits, Frisuren und Haarfärbung."
+      },
+      "starsea-voyage": {
+        "name": "Sternenreise",
+        "blurb": "Fahrten über das Sternenmeer, Sterneninseln und Begleiter."
+      },
+      "starsea-call": {
+        "name": "Ruf des Sternenmeers",
+        "blurb": "Pools, Ziehungen und Tausch im Ruf des Sternenmeers."
+      },
+      "luca-arbor": {
+        "name": "Luca-Baum",
+        "blurb": "Der Luca-Baum, seine Stufen und die Luca-Früchte."
+      },
+      "weather-and-seasons": {
+        "name": "Wetter und Saisons",
+        "blurb": "Wetter, Saisons und saisonale Events."
+      },
+      "money": {
+        "name": "Geld und Läden",
+        "blurb": "Moneten, die anderen Währungen und die Läden."
+      },
+      "archiboos": {
+        "name": "Archiboos",
+        "blurb": "Archiboos und die Nachbar-Andenken, die es dafür gibt."
+      },
+      "galactic-bazaar": {
+        "name": "Galaktischer Basar",
+        "blurb": "Rhythmusspiel, Quiz und Preiskiosk."
+      },
+      "progress": {
+        "name": "Fortschritt",
+        "blurb": "Aufträge, tägliche Aufgaben, Erfolge, Titel, Ränge und Reaktionen."
       }
     }
   },
