@@ -1215,13 +1215,32 @@
     "how": {
       "same": "Solo se cruzan dos flores de la misma especie.",
       "plant": "Planta los dos progenitores uno junto al otro, con una casilla cultivable vacía al lado.",
-      "water": "Riégalos todos los días. La flor nueva aparece en la casilla vacía al día siguiente.",
+      "water": "Riégalos todos los días. Puede aparecer una flor nueva en la casilla vacía al día siguiente.",
       "helper": "Si un visitante o un vecino riega tus flores, la probabilidad aumenta.",
       "bud": "En lugar del color nuevo puede aparecer un capullo de uno de los colores de los progenitores.",
       "revert": "Los colores raros pueden volver al color de un progenitor tras varias cosechas."
     },
     "credit": "Las parejas se han recopilado de guías de la comunidad.",
-    "fullTable": "Ver la tabla completa"
+    "fullTable": "Ver la tabla completa",
+    "faqTitle": "Preguntas",
+    "faq": {
+      "random": {
+        "q": "¿El cruce de flores es aleatorio?",
+        "a": "Sí. Cada día, una pareja regada tiene una probabilidad de producir una flor nueva, no una garantía. La propia ayuda del juego dice que una flor nueva puede crecer al comenzar un nuevo día."
+      },
+      "limit": {
+        "q": "¿Hay un límite de 10 flores nuevas al día?",
+        "a": "El texto del juego no indica ninguno. Los jugadores cuentan que solo unas 10 flores de un planeta pueden cruzarse cada día, pero las fuentes no coinciden y nadie lo ha confirmado. Toma el 10 como un dato aportado por jugadores."
+      },
+      "pairs": {
+        "q": "¿Cuántas parejas debería plantar?",
+        "a": "Más de las que necesitas. No todas las parejas producen una flor cada día, así que las parejas de más te dan más oportunidades. Si el límite de 10 al día del que se habla es real, plantar más de 10 parejas es la forma de alcanzarlo. Deja una casilla vacía junto a cada pareja."
+      },
+      "odds": {
+        "q": "¿Qué probabilidad hay de obtener un color nuevo?",
+        "a": "No se han publicado cifras oficiales. Si un visitante o un vecino riega tus flores, aumenta la probabilidad de obtener un color nuevo."
+      }
+    }
   },
   "gifts": {
     "title": "Buscador de regalos",

@@ -1215,13 +1215,32 @@
     "how": {
       "same": "Es kreuzen sich nur zwei Blumen derselben Art.",
       "plant": "Pflanze die beiden Elternblumen nebeneinander, mit einem freien bepflanzbaren Feld daneben.",
-      "water": "Gieße sie jeden Tag. Die neue Blume erscheint am nächsten Tag auf dem freien Feld.",
+      "water": "Gieße sie jeden Tag. Am nächsten Tag kann auf dem freien Feld eine neue Blume erscheinen.",
       "helper": "Wenn ein Besucher oder ein Nachbar deine Blumen gießt, steigt die Chance.",
       "bud": "Statt der neuen Farbe kann auch eine Knospe in einer der Elternfarben erscheinen.",
       "revert": "Seltene Farben können nach mehrmaligem Ernten wieder zu einer Elternfarbe werden."
     },
     "credit": "Die Paare sind aus Community-Guides zusammengetragen.",
-    "fullTable": "Ganze Tabelle ansehen"
+    "fullTable": "Ganze Tabelle ansehen",
+    "faqTitle": "Fragen",
+    "faq": {
+      "random": {
+        "q": "Ist die Blumenzucht zufällig?",
+        "a": "Ja. Ein gegossenes Paar hat jeden Tag eine Chance auf eine neue Blume, aber keine Garantie. In der Hilfe des Spiels steht, dass zu Beginn eines neuen Tages eine neue Blume wachsen kann."
+      },
+      "limit": {
+        "q": "Gibt es eine Grenze von 10 neuen Blumen pro Tag?",
+        "a": "Im Text des Spiels steht keine. Spieler berichten, dass sich auf einem Planeten pro Tag nur etwa 10 Blumen kreuzen können, aber die Quellen widersprechen sich und niemand hat es bestätigt. Betrachte die 10 als Spielerbericht."
+      },
+      "pairs": {
+        "q": "Wie viele Paare soll ich pflanzen?",
+        "a": "Mehr, als du brauchst. Nicht jedes Paar bringt jeden Tag eine Blume hervor, also geben dir zusätzliche Paare mehr Chancen. Falls die berichtete Grenze von 10 pro Tag stimmt, erreichst du sie, indem du mehr als 10 Paare pflanzt. Lass neben jedem Paar ein freies Feld."
+      },
+      "odds": {
+        "q": "Wie hoch ist die Chance auf eine neue Farbe?",
+        "a": "Offizielle Zahlen wurden nicht veröffentlicht. Wenn ein Besucher oder ein Nachbar deine Blumen gießt, steigt die Chance auf eine neue Farbe."
+      }
+    }
   },
   "gifts": {
     "title": "Geschenkfinder",

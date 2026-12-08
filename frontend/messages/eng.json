@@ -1251,13 +1251,32 @@
     "how": {
       "same": "Only two flowers of the same species breed.",
       "plant": "Plant the two parents next to each other, with an empty plantable tile beside them.",
-      "water": "Water them every day. The new flower appears on the empty tile the next day.",
+      "water": "Water them every day. A new flower may appear on the empty tile the next day.",
       "helper": "A visitor or a neighbor watering your flowers raises the chance.",
       "bud": "A bud in one of the parent colors can appear instead of the new color.",
       "revert": "Rare colors can revert to a parent color after repeated harvesting."
     },
     "credit": "The pairs are gathered from community guides.",
-    "fullTable": "See the full table"
+    "fullTable": "See the full table",
+    "faqTitle": "Questions",
+    "faq": {
+      "random": {
+        "q": "Is flower breeding random?",
+        "a": "Yes. Each day a watered pair has a chance to produce a new flower, not a guarantee. The game's own help says a new flower may grow at the start of a new day."
+      },
+      "limit": {
+        "q": "Is there a limit of 10 new flowers a day?",
+        "a": "The game's text does not state one. Players report that only about 10 flowers on a planet can breed each day, but sources disagree and nobody has confirmed it. Treat 10 as a player report."
+      },
+      "pairs": {
+        "q": "How many pairs should I plant?",
+        "a": "More than you need. Not every pair produces a flower each day, so extra pairs give you more chances. If the reported limit of 10 a day is real, planting more than 10 pairs is how you reach it. Leave an empty tile beside every pair."
+      },
+      "odds": {
+        "q": "What are the odds of a new color?",
+        "a": "No official numbers have been published. Having a visitor or a Neighbor water your flowers raises the chance of a new color."
+      }
+    }
   },
   "gifts": {
     "title": "Gift finder",

@@ -1215,13 +1215,32 @@
     "how": {
       "same": "Yalnızca aynı türden iki çiçek melezlenir.",
       "plant": "İki ebeveyni yan yana ek; yanlarında ekilebilir boş bir kare bırak.",
-      "water": "Onları her gün sula. Yeni çiçek ertesi gün boş karede belirir.",
+      "water": "Onları her gün sula. Ertesi gün boş karede yeni bir çiçek belirebilir.",
       "helper": "Çiçeklerini bir ziyaretçinin veya komşunun sulaması şansı artırır.",
       "bud": "Yeni renk yerine ebeveyn renklerinden birinde bir tomurcuk çıkabilir.",
       "revert": "Nadir renkler, tekrar tekrar hasat edildikten sonra bir ebeveyn rengine dönebilir."
     },
     "credit": "Çiftler topluluk rehberlerinden derlenmiştir.",
-    "fullTable": "Tablonun tamamını gör"
+    "fullTable": "Tablonun tamamını gör",
+    "faqTitle": "Sorular",
+    "faq": {
+      "random": {
+        "q": "Çiçek melezleme rastgele mi?",
+        "a": "Evet. Sulanan bir çiftin her gün yeni bir çiçek verme şansı vardır, ama bu garanti değildir. Oyunun kendi yardım metni, yeni bir günün başında yeni bir çiçeğin büyüyebileceğini söyler."
+      },
+      "limit": {
+        "q": "Günde 10 yeni çiçek sınırı var mı?",
+        "a": "Oyunun metninde böyle bir sınır belirtilmiyor. Oyuncular, bir gezegende günde yalnızca yaklaşık 10 çiçeğin melezlenebildiğini bildiriyor, ama kaynaklar birbiriyle çelişiyor ve bunu kimse doğrulamadı. 10 sayısını bir oyuncu bildirimi olarak gör."
+      },
+      "pairs": {
+        "q": "Kaç çift ekmeliyim?",
+        "a": "İhtiyacın olandan fazla. Her çift her gün çiçek vermez, bu yüzden fazladan çiftler sana daha çok şans verir. Bildirilen günde 10 sınırı gerçekse, ona ulaşmanın yolu 10'dan fazla çift ekmektir. Her çiftin yanında boş bir kare bırak."
+      },
+      "odds": {
+        "q": "Yeni bir renk çıkma şansı nedir?",
+        "a": "Resmi bir sayı yayınlanmadı. Çiçeklerini bir ziyaretçinin veya komşunun sulaması, yeni bir renk çıkma şansını artırır."
+      }
+    }
   },
   "gifts": {
     "title": "Hediye bulucu",

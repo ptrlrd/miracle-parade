@@ -1215,13 +1215,32 @@
     "how": {
       "same": "Si incrociano solo due fiori della stessa specie.",
       "plant": "Pianta i due genitori uno accanto all'altro, con una casella coltivabile vuota lì vicino.",
-      "water": "Innaffiali ogni giorno. Il nuovo fiore compare sulla casella vuota il giorno dopo.",
+      "water": "Innaffiali ogni giorno. Un nuovo fiore può comparire sulla casella vuota il giorno dopo.",
       "helper": "Se un visitatore o un vicino innaffia i tuoi fiori, la probabilità aumenta.",
       "bud": "Al posto del nuovo colore può comparire un bocciolo in uno dei colori dei genitori.",
       "revert": "Dopo ripetute raccolte, i colori rari possono tornare al colore di un genitore."
     },
     "credit": "Le coppie sono raccolte dalle guide della community.",
-    "fullTable": "Vedi la tabella completa"
+    "fullTable": "Vedi la tabella completa",
+    "faqTitle": "Domande",
+    "faq": {
+      "random": {
+        "q": "Gli incroci dei fiori sono casuali?",
+        "a": "Sì. Ogni giorno una coppia innaffiata ha una possibilità di produrre un nuovo fiore, non una garanzia. La guida stessa del gioco dice che un nuovo fiore può crescere all'inizio di un nuovo giorno."
+      },
+      "limit": {
+        "q": "C'è un limite di 10 nuovi fiori al giorno?",
+        "a": "Il testo del gioco non ne indica nessuno. I giocatori riferiscono che su un pianeta solo circa 10 fiori al giorno possono incrociarsi, ma le fonti non concordano e nessuno l'ha confermato. Considera il 10 come una segnalazione dei giocatori."
+      },
+      "pairs": {
+        "q": "Quante coppie dovrei piantare?",
+        "a": "Più di quante te ne servono. Non tutte le coppie producono un fiore ogni giorno, quindi le coppie in più ti danno più possibilità. Se il limite segnalato di 10 al giorno è reale, piantare più di 10 coppie è il modo per raggiungerlo. Lascia una casella vuota accanto a ogni coppia."
+      },
+      "odds": {
+        "q": "Che probabilità c'è di ottenere un nuovo colore?",
+        "a": "Non sono stati pubblicati numeri ufficiali. Far innaffiare i tuoi fiori da un visitatore o da un vicino aumenta la probabilità di ottenere un nuovo colore."
+      }
+    }
   },
   "gifts": {
     "title": "Cerca-regali",

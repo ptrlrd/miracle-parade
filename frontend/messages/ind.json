@@ -1215,13 +1215,32 @@
     "how": {
       "same": "Hanya dua bunga dari spesies yang sama yang bisa berbiak.",
       "plant": "Tanam kedua induk bersebelahan, dengan satu petak tanam kosong di sampingnya.",
-      "water": "Siram setiap hari. Bunga baru muncul di petak kosong itu keesokan harinya.",
+      "water": "Siram setiap hari. Bunga baru bisa muncul di petak kosong itu keesokan harinya.",
       "helper": "Pengunjung atau Tetangga yang menyiram bungamu menaikkan peluangnya.",
       "bud": "Kuncup dengan salah satu warna induk bisa muncul menggantikan warna baru.",
       "revert": "Warna langka bisa kembali ke warna induk setelah dipanen berulang kali."
     },
     "credit": "Pasangan-pasangan ini dikumpulkan dari panduan komunitas.",
-    "fullTable": "Lihat tabel lengkap"
+    "fullTable": "Lihat tabel lengkap",
+    "faqTitle": "Pertanyaan",
+    "faq": {
+      "random": {
+        "q": "Apakah budidaya bunga itu acak?",
+        "a": "Ya. Setiap hari, pasangan yang disiram punya peluang menghasilkan bunga baru, bukan jaminan. Bantuan di dalam game sendiri menyebutkan bahwa bunga baru bisa tumbuh di awal hari yang baru."
+      },
+      "limit": {
+        "q": "Apakah ada batas 10 bunga baru per hari?",
+        "a": "Teks game tidak menyebutkan batas seperti itu. Pemain melaporkan bahwa hanya sekitar 10 bunga di satu planet yang bisa berbiak setiap hari, tetapi sumber-sumbernya tidak sepakat dan belum ada yang memastikannya. Anggap angka 10 sebagai laporan pemain."
+      },
+      "pairs": {
+        "q": "Berapa pasangan yang sebaiknya kutanam?",
+        "a": "Lebih banyak dari yang kamu butuhkan. Tidak semua pasangan menghasilkan bunga setiap hari, jadi pasangan tambahan memberimu lebih banyak peluang. Kalau batas 10 per hari yang dilaporkan itu benar, menanam lebih dari 10 pasangan adalah cara untuk mencapainya. Sisakan satu petak kosong di samping setiap pasangan."
+      },
+      "odds": {
+        "q": "Berapa peluang mendapat warna baru?",
+        "a": "Belum ada angka resmi yang dipublikasikan. Meminta pengunjung atau Tetangga menyiram bungamu menaikkan peluang mendapat warna baru."
+      }
+    }
   },
   "gifts": {
     "title": "Pencari hadiah",

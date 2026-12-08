@@ -14,11 +14,13 @@ import { getDataTable } from "@/lib/data-tables";
 import { entityHref } from "@/lib/entity-links";
 import { hasBreedingPairs, readFlowerBreeding } from "@/lib/flower-breeding";
 import { localize } from "@/lib/localize";
-import { pageMetadata } from "@/lib/seo";
+import { faqPageData } from "@/lib/markdown";
+import { jsonLd, pageMetadata } from "@/lib/seo";
 import { ENTITY_KINDS, type Entity, type EntityKind, type EntityRef } from "@/types/game-data";
 import { PageData } from "@/app/components/server/PageData";
 
 const HOW = ["same", "plant", "water", "helper", "bud", "revert"] as const;
+const QUESTIONS = ["random", "limit", "pairs", "odds"] as const;
 const REF_BATCH = 150;
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -130,6 +132,47 @@ export default async function FlowerBreedingPage() {
               {t("flowers.fullTable")}
             </Link>
           </p>
+        </section>
+
+        <section aria-labelledby="breeding-questions">
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: jsonLd(
+                faqPageData(
+                  QUESTIONS.map((key) => ({
+                    question: t(`flowers.faq.${key}.q`),
+                    answer: t(`flowers.faq.${key}.a`),
+                  })),
+                ),
+              ),
+            }}
+          />
+          <LeafHeading
+            id="breeding-questions"
+            title={t("flowers.faqTitle")}
+            tone="starsea"
+            icon={Flower2}
+            variant="article"
+          />
+          <ul className="grid max-w-[72ch] gap-2">
+            {QUESTIONS.map((key) => (
+              <li key={key}>
+                <details className="panel group">
+                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 font-display text-subhead font-extrabold [&::-webkit-details-marker]:hidden">
+                    <span>{t(`flowers.faq.${key}.q`)}</span>
+                    <span
+                      aria-hidden
+                      className="shrink-0 text-muted transition-transform group-open:rotate-45 motion-reduce:transition-none"
+                    >
+                      +
+                    </span>
+                  </summary>
+                  <p className="mt-2 pb-1">{t(`flowers.faq.${key}.a`)}</p>
+                </details>
+              </li>
+            ))}
+          </ul>
         </section>
       </div>
     </div>
