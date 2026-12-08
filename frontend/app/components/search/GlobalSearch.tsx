@@ -25,13 +25,17 @@ import {
   type FurnitureCategory,
   type ItemCategory,
 } from "@/types/game-data";
-import { OPEN_SEARCH_EVENT } from "./events";
+import { OPEN_SEARCH_EVENT, type SearchAnchor, type SearchRequest } from "./events";
 import { clearRecent, readRecent, rememberSearch } from "./recent";
 
 const DEBOUNCE_MS = 150;
 const PER_GROUP = 6;
 const MAX_QUERY = 80;
 const LIST_ID = "global-search-list";
+const ANCHOR_INSET = 12;
+const ANCHOR_MIN_WIDTH = 448;
+const ANCHOR_MIN_VIEWPORT = 640;
+const VIEWPORT_MARGIN = 8;
 const optionId = (index: number) => `global-search-option-${index}`;
 
 type Item =
@@ -81,20 +85,31 @@ function Highlight({ text, query }: { text: string; query: string }) {
   );
 }
 
+function anchoredFrame(anchor: SearchAnchor | undefined): { top: number; left: number; width: number } | null {
+  if (!anchor || window.innerWidth < ANCHOR_MIN_VIEWPORT) return null;
+  const width = Math.min(
+    Math.max(anchor.width + ANCHOR_INSET * 2, ANCHOR_MIN_WIDTH),
+    window.innerWidth - VIEWPORT_MARGIN * 2,
+  );
+  const centered = anchor.left + anchor.width / 2 - width / 2;
+  const left = Math.min(Math.max(centered, VIEWPORT_MARGIN), window.innerWidth - width - VIEWPORT_MARGIN);
+  return { top: Math.max(anchor.top - ANCHOR_INSET, VIEWPORT_MARGIN), left, width };
+}
+
 export default function GlobalSearch() {
-  const [open, setOpen] = useState(false);
+  const [request, setRequest] = useState<SearchRequest | null>(null);
 
   useEffect(() => {
     function onKeyDown(e: globalThis.KeyboardEvent) {
       if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setOpen((value) => !value);
+        setRequest((value) => (value ? null : {}));
       } else if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey && !isEditable(e.target)) {
         e.preventDefault();
-        setOpen(true);
+        setRequest({});
       }
     }
-    const onOpen = () => setOpen(true);
+    const onOpen = (event: Event) => setRequest((event as CustomEvent<SearchRequest>).detail ?? {});
     document.addEventListener("keydown", onKeyDown);
     window.addEventListener(OPEN_SEARCH_EVENT, onOpen);
     return () => {
@@ -103,11 +118,11 @@ export default function GlobalSearch() {
     };
   }, []);
 
-  const close = useCallback(() => setOpen(false), []);
-  return open ? <SearchDialog onClose={close} /> : null;
+  const close = useCallback(() => setRequest(null), []);
+  return request ? <SearchDialog request={request} onClose={close} /> : null;
 }
 
-function SearchDialog({ onClose }: { onClose: () => void }) {
+function SearchDialog({ request, onClose }: { request: SearchRequest; onClose: () => void }) {
   const locale = useLocale();
   const t = useTranslations();
   const s = useShellStrings();
@@ -115,7 +130,8 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
 
-  const [query, setQuery] = useState("");
+  const [frame] = useState(() => anchoredFrame(request.anchor));
+  const [query, setQuery] = useState(() => (request.seed ?? "").slice(0, MAX_QUERY));
   const [selected, setSelected] = useState(0);
   const [recent, setRecent] = useState<string[]>(readRecent);
   const [fetched, setFetched] = useState<{
@@ -139,6 +155,11 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
       current = false;
     };
   }, [locale]);
+
+  useEffect(() => {
+    const input = inputRef.current;
+    input?.setSelectionRange(input.value.length, input.value.length);
+  }, []);
 
   const trimmed = query.trim();
   const active = trimmed.length > 0;
@@ -415,11 +436,28 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
       onClose={onClose}
       label={t("nav.search")}
       initialFocus={inputRef}
-      className="items-start justify-center sm:px-6 sm:pt-[12vh]"
+      scrim={frame ? "bg-scrim/25" : undefined}
+      className={frame ? "items-start justify-start" : "items-start justify-center sm:px-6 sm:pt-[12vh]"}
     >
       <div
         onKeyDown={onKeyDown}
-        className="sheet flex h-dvh w-full flex-col overflow-hidden shadow-pop max-sm:rounded-none max-sm:border-0 sm:h-auto sm:max-h-[72vh] sm:max-w-xl"
+        style={
+          frame
+            ? {
+                position: "absolute",
+                top: frame.top,
+                left: frame.left,
+                width: frame.width,
+                maxHeight: `calc(100dvh - ${frame.top + VIEWPORT_MARGIN}px)`,
+              }
+            : undefined
+        }
+        className={cn(
+          "sheet flex w-full flex-col overflow-hidden shadow-pop",
+          frame
+            ? "h-auto"
+            : "h-dvh max-sm:rounded-none max-sm:border-0 sm:h-auto sm:max-h-[72vh] sm:max-w-xl",
+        )}
       >
         <div className="m-2.5 mb-1 flex items-center gap-2 rounded-full border-2 border-line bg-paper py-1 pr-1.5 pl-4 transition-colors duration-150 has-[input:focus-visible]:border-ink">
           <Icon name="search" className={cn("text-ink", loading && "animate-pulse")} />

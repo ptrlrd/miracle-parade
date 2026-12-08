@@ -17,10 +17,18 @@ interface ModalProps {
   label: string;
   initialFocus?: RefObject<HTMLElement | null>;
   className?: string;
+  scrim?: string;
   children: ReactNode;
 }
 
-export default function Modal({ onClose, label, initialFocus, className, children }: ModalProps) {
+export default function Modal({
+  onClose,
+  label,
+  initialFocus,
+  className,
+  scrim = "bg-scrim/70",
+  children,
+}: ModalProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const released = useRef(false);
 
@@ -78,7 +86,8 @@ export default function Modal({ onClose, label, initialFocus, className, childre
         if (e.target === e.currentTarget) onClose();
       }}
       className={cn(
-        "fixed inset-0 z-50 m-0 size-full max-h-none max-w-none bg-scrim/70 p-0 text-ink open:flex",
+        "fixed inset-0 z-50 m-0 size-full max-h-none max-w-none p-0 text-ink open:flex",
+        scrim,
         className,
       )}
     >
