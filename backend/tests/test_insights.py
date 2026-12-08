@@ -13,6 +13,8 @@ def pulse(client, **body):
         ("/", "/"),
         ("/furniture/diy-bench?from=search#top", "/furniture/diy-bench"),
         ("/Tools/House-Planner", "/tools/house-planner"),
+        ("/starsea-call/lantern-night", "/starsea-call/lantern-night"),
+        ("/tools/starsea-call-tracker", "/tools/starsea-call-tracker"),
         ("/tools/house-planner?plan=8x8-1385.0.0", "/tools/house-planner"),
         ("/guides/%E3%81%82", "/guides/%e3%81%82"),
         ("/wp-admin/setup.php", None),

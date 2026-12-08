@@ -132,6 +132,7 @@
     "planetoid": "Gezegencik",
     "currency": "Para Birimi",
     "shop": "Dükkân",
+    "banner": "Yıldız Denizi Çağrısı havuzu",
     "guide": "Rehber"
   },
   "kindsPlural": {
@@ -145,6 +146,7 @@
     "planetoid": "Gezegencikler",
     "currency": "Para Birimleri",
     "shop": "Dükkânlar",
+    "banner": "Yıldız Denizi Çağrısı havuzları",
     "guide": "Rehberler"
   },
   "critterCategory": {
@@ -182,6 +184,11 @@
   "galaxy": {
     "hexia": "Hexia Galaksisi",
     "taffeh": "Taffeh Galaksisi"
+  },
+  "bannerStatus": {
+    "current": "Güncel",
+    "permanent": "Kalıcı",
+    "past": "Geçmiş"
   },
   "relation": {
     "lovedBy": "Favorisi olanlar",
@@ -464,7 +471,9 @@
     "markColumn": "İşaret",
     "sectionTabs": {
       "shops": "Dükkânlar",
-      "currencies": "Para Birimleri"
+      "currencies": "Para Birimleri",
+      "starsea": "Yıldız Denizi",
+      "starsea-call": "Yıldız Denizi Çağrısı"
     },
     "directories": {
       "neighbors": {

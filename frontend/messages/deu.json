@@ -132,6 +132,7 @@
     "planetoid": "Planetoid",
     "currency": "Währung",
     "shop": "Laden",
+    "banner": "Pool im Ruf des Sternenmeers",
     "guide": "Guide"
   },
   "kindsPlural": {
@@ -145,6 +146,7 @@
     "planetoid": "Planetoiden",
     "currency": "Währungen",
     "shop": "Läden",
+    "banner": "Pools im Ruf des Sternenmeers",
     "guide": "Guides"
   },
   "critterCategory": {
@@ -182,6 +184,11 @@
   "galaxy": {
     "hexia": "Hexia-Galaxie",
     "taffeh": "Taffeh-Galaxie"
+  },
+  "bannerStatus": {
+    "current": "Aktuell",
+    "permanent": "Dauerhaft",
+    "past": "Vergangen"
   },
   "relation": {
     "lovedBy": "Geliebt von",
@@ -464,7 +471,9 @@
     "markColumn": "Markieren",
     "sectionTabs": {
       "shops": "Läden",
-      "currencies": "Währungen"
+      "currencies": "Währungen",
+      "starsea": "Sternenmeer",
+      "starsea-call": "Ruf des Sternenmeers"
     },
     "directories": {
       "neighbors": {

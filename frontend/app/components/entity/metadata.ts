@@ -89,6 +89,8 @@ async function leadSentences(entity: Entity, name: string, locale: Locale): Prom
       return [t.markup("detail.lead.currency", { ...plain, name })];
     case "shop":
       return [t.markup("detail.lead.shop", { ...plain, name })];
+    case "banner":
+      return [t.markup("detail.lead.banner", { ...plain, name })];
     case "furniture": {
       const buyPrice = entity.buyPrice?.value ?? null;
       return [

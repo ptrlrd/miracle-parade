@@ -132,6 +132,7 @@
     "planetoid": "Planetoid",
     "currency": "Mata Uang",
     "shop": "Toko",
+    "banner": "Kumpulan Starsea Call",
     "guide": "Panduan"
   },
   "kindsPlural": {
@@ -145,6 +146,7 @@
     "planetoid": "Planetoid",
     "currency": "Mata Uang",
     "shop": "Toko",
+    "banner": "Kumpulan Starsea Call",
     "guide": "Panduan"
   },
   "critterCategory": {
@@ -182,6 +184,11 @@
   "galaxy": {
     "hexia": "Galaksi Hexia",
     "taffeh": "Galaksi Taffeh"
+  },
+  "bannerStatus": {
+    "current": "Saat ini",
+    "permanent": "Permanen",
+    "past": "Sudah lewat"
   },
   "relation": {
     "lovedBy": "Disukai oleh",
@@ -464,7 +471,9 @@
     "markColumn": "Tanda",
     "sectionTabs": {
       "shops": "Toko",
-      "currencies": "Mata Uang"
+      "currencies": "Mata Uang",
+      "starsea": "Starsea",
+      "starsea-call": "Starsea Call"
     },
     "directories": {
       "neighbors": {

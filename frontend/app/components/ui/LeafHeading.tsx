@@ -23,6 +23,7 @@ const TONE_ICON: Record<LeafTone, LucideIcon> = {
   starsea: Orbit,
   currencies: Coins,
   shops: Store,
+  "starsea-call": Orbit,
   action: Sparkles,
 };
 

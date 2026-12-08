@@ -93,7 +93,7 @@ Public, no sign-in, released entries only:
 | | |
 |---|---|
 | `GET /api/health` | liveness + database |
-| `GET /api/{kind}?q=&locale=&category=&sort=&limit=&offset=` | list (kind: neighbor, critter, crop, forage, furniture, clothing, recipe, planetoid, currency, shop) |
+| `GET /api/{kind}?q=&locale=&category=&sort=&limit=&offset=` | list (kind: neighbor, critter, crop, forage, furniture, clothing, recipe, planetoid, currency, shop, banner) |
 | `GET /api/{kind}/{slug}` | one entry; 301 to the new slug if it moved |
 | `GET /api/entities?ids=a,b` | resolve refs |
 | `GET /api/{kind}/{id}/backlinks` | what references an entry |

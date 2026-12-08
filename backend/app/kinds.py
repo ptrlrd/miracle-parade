@@ -15,6 +15,7 @@ ENTITY_KINDS = (
     "planetoid",
     "currency",
     "shop",
+    "banner",
     "guide",
 )
 WRITTEN_KINDS = ("guide",)
@@ -30,6 +31,7 @@ KIND_SECTION = {
     "planetoid": "starsea",
     "currency": "currencies",
     "shop": "shops",
+    "banner": "starsea-call",
     "guide": "guides",
 }
 SECTIONS = (
@@ -41,6 +43,7 @@ SECTIONS = (
     "starsea",
     "currencies",
     "shops",
+    "starsea-call",
     "guides",
 )
 
@@ -307,6 +310,12 @@ KIND_FIELDS: dict[str, dict[str, FieldSpec]] = {
         "keeper": plain(ref("neighbor")),
         "currencies": plain(list_of(ref("currency")), default=[]),
         "stock": plain(record({"table": string, "prefix": string})),
+    },
+    "banner": {
+        "currencies": plain(list_of(ref("currency")), default=[]),
+        "tables": plain(list_of(record({"table": string, "section": string})), default=[]),
+        "featured": plain(list_of(ref()), default=[]),
+        "status": plain(one_of("current", "past", "permanent"), default="current"),
     },
     "guide": {
         "category": fact(one_of(*GUIDE_CATEGORIES)),

@@ -132,6 +132,7 @@
     "planetoid": "小行星",
     "currency": "货币",
     "shop": "商店",
+    "banner": "星海唤舟奖池",
     "guide": "攻略"
   },
   "kindsPlural": {
@@ -145,6 +146,7 @@
     "planetoid": "小行星",
     "currency": "货币",
     "shop": "商店",
+    "banner": "星海唤舟奖池",
     "guide": "攻略"
   },
   "critterCategory": {
@@ -182,6 +184,11 @@
   "galaxy": {
     "hexia": "禾夏星系",
     "taffeh": "塔法星系"
+  },
+  "bannerStatus": {
+    "current": "当前",
+    "permanent": "常驻",
+    "past": "往期"
   },
   "relation": {
     "lovedBy": "喜爱它的友邻",
@@ -464,7 +471,9 @@
     "markColumn": "标记",
     "sectionTabs": {
       "shops": "商店",
-      "currencies": "货币"
+      "currencies": "货币",
+      "starsea": "星海",
+      "starsea-call": "星海唤舟"
     },
     "directories": {
       "neighbors": {

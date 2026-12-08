@@ -30,6 +30,7 @@ import type { BacklinkRelation } from "@/lib/api";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { splitSections } from "@/lib/markdown";
+import { bannerParts } from "@/lib/banner-tables";
 import { BOND_QUESTS_ANCHOR } from "@/lib/item-finder";
 import { localize } from "@/lib/localize";
 import { shelfTitle, shopShelves } from "@/lib/shop-stock";
@@ -277,6 +278,8 @@ const RELATION_TONE: Record<BacklinkRelation, LeafTone> = {
   foundHere: "gallery",
   runs: "shops",
   acceptedAt: "shops",
+  spentOn: "starsea-call",
+  featuredIn: "starsea-call",
 };
 
 export async function EntityView({ entity }: { entity: Entity }) {
@@ -303,6 +306,8 @@ export async function EntityView({ entity }: { entity: Entity }) {
     "craftedFrom",
     "runs",
     "acceptedAt",
+    "spentOn",
+    "featuredIn",
   ];
 
   const rich = {
@@ -757,6 +762,86 @@ export async function EntityView({ entity }: { entity: Entity }) {
               </p>
             </>
           ),
+        });
+      }
+      break;
+    }
+
+    case "banner": {
+      const tableKeys = [...new Set(entity.tables.map((pick) => pick.table))];
+      const [costs, featured, loaded] = await Promise.all([
+        resolveRefs(entity.currencies),
+        resolveRefs(entity.featured),
+        Promise.all(tableKeys.map((key) => getDataTable(key))),
+      ]);
+      const parts = bannerParts(
+        entity.tables,
+        new Map(tableKeys.map((key, at) => [key, loaded[at]])),
+      );
+      const status = t(`bannerStatus.${entity.status}`);
+      chips.push(<Tag key="status">{status}</Tag>);
+      lead.push(
+        t.rich("detail.lead.banner", { ...rich, name }),
+        t.rich("detail.lead.bannerTracker", {
+          tracker: t("starseaCall.title"),
+          link: (chunks: ReactNode) => (
+            <Link href="/tools/starsea-call-tracker" className="link">
+              {chunks}
+            </Link>
+          ),
+        }),
+      );
+      groups = [
+        {
+          title: s.details,
+          rows: [
+            ...(costs.length > 0 ? [{ label: s.costs, value: <EntityLinks entities={costs} /> }] : []),
+            { label: s.status, value: status },
+            ...added,
+          ],
+        },
+      ];
+      if (featured.length > 0) {
+        sections.push({
+          id: "featured",
+          title: s.featured,
+          tone: "starsea-call",
+          body: <RelRow entities={featured} />,
+        });
+      }
+      if (parts.length > 0) {
+        const lists = await Promise.all(ENTITY_KINDS.map((kind) => listEntities(kind)));
+        const byId = new Map<string, Entity>(lists.flat().map((other) => [other.id, other]));
+        const fullTables = [...new Set(parts.map((part) => part.table))];
+        parts.forEach(({ section }, at) => {
+          const shown = shownTable(section.columns, section.rows, locale as Locale, (id) =>
+            byId.get(id),
+          );
+          sections.push({
+            id: section.id,
+            title: localize(section.title, locale),
+            tone: "starsea-call",
+            body: (
+              <>
+                <p className="mb-2 text-fine font-bold text-muted tabular-nums">
+                  {t("data.rows", { count: section.rows.length })}
+                </p>
+                <DataSectionTable
+                  columns={shown.columns}
+                  rows={shown.rows}
+                  lang={HTML_LANG[locale as Locale]}
+                />
+                {at === parts.length - 1 &&
+                  fullTables.map((table) => (
+                    <p key={table} className="mt-3 text-small">
+                      <Link href={`/data/${table}`} className="link font-extrabold">
+                        {t("data.seeTable")}
+                      </Link>
+                    </p>
+                  ))}
+              </>
+            ),
+          });
         });
       }
       break;

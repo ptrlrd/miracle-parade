@@ -132,6 +132,7 @@
     "planetoid": "ดาวเคราะห์น้อย",
     "currency": "สกุลเงิน",
     "shop": "ร้านค้า",
+    "banner": "ตู้อัญเชิญเรือ",
     "guide": "คู่มือ"
   },
   "kindsPlural": {
@@ -145,6 +146,7 @@
     "planetoid": "ดาวเคราะห์น้อย",
     "currency": "สกุลเงิน",
     "shop": "ร้านค้า",
+    "banner": "ตู้อัญเชิญเรือ",
     "guide": "คู่มือ"
   },
   "critterCategory": {
@@ -182,6 +184,11 @@
   "galaxy": {
     "hexia": "กาแล็กซีเหอเซี่ย",
     "taffeh": "กาแล็กซีทัฟเฟ่"
+  },
+  "bannerStatus": {
+    "current": "ปัจจุบัน",
+    "permanent": "ถาวร",
+    "past": "ที่ผ่านมา"
   },
   "relation": {
     "lovedBy": "ผู้ที่ชอบมาก",
@@ -464,7 +471,9 @@
     "markColumn": "ทำเครื่องหมาย",
     "sectionTabs": {
       "shops": "ร้านค้า",
-      "currencies": "สกุลเงิน"
+      "currencies": "สกุลเงิน",
+      "starsea": "ทะเลดาว",
+      "starsea-call": "อัญเชิญเรือ"
     },
     "directories": {
       "neighbors": {

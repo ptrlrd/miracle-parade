@@ -55,6 +55,8 @@ export function tileTone(source: ArtSource): string {
       return "bg-tile-yellow";
     case "shop":
       return "bg-tile-pink";
+    case "banner":
+      return "bg-tile-green";
   }
 }
 

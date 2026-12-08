@@ -132,6 +132,7 @@
     "planetoid": "Planetoide",
     "currency": "Moneda",
     "shop": "Tienda",
+    "banner": "Fondo de Llamada estelar",
     "guide": "Guía"
   },
   "kindsPlural": {
@@ -145,6 +146,7 @@
     "planetoid": "Planetoides",
     "currency": "Monedas",
     "shop": "Tiendas",
+    "banner": "Fondos de Llamada estelar",
     "guide": "Guías"
   },
   "critterCategory": {
@@ -182,6 +184,11 @@
   "galaxy": {
     "hexia": "Galaxia Hexia",
     "taffeh": "Galaxia Taffeh"
+  },
+  "bannerStatus": {
+    "current": "Actual",
+    "permanent": "Permanente",
+    "past": "Pasado"
   },
   "relation": {
     "lovedBy": "Favorito de",
@@ -464,7 +471,9 @@
     "markColumn": "Marcar",
     "sectionTabs": {
       "shops": "Tiendas",
-      "currencies": "Monedas"
+      "currencies": "Monedas",
+      "starsea": "Mar de Estrellas",
+      "starsea-call": "Llamada estelar"
     },
     "directories": {
       "neighbors": {

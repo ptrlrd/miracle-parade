@@ -132,6 +132,7 @@
     "planetoid": "Planetoide",
     "currency": "Valuta",
     "shop": "Negozio",
+    "banner": "Selezione del Richiamo del Mare Stellare",
     "guide": "Guida"
   },
   "kindsPlural": {
@@ -145,6 +146,7 @@
     "planetoid": "Planetoidi",
     "currency": "Valute",
     "shop": "Negozi",
+    "banner": "Selezioni del Richiamo del Mare Stellare",
     "guide": "Guide"
   },
   "critterCategory": {
@@ -182,6 +184,11 @@
   "galaxy": {
     "hexia": "Galassia di Hexia",
     "taffeh": "Galassia di Taffeh"
+  },
+  "bannerStatus": {
+    "current": "In corso",
+    "permanent": "Permanente",
+    "past": "Passato"
   },
   "relation": {
     "lovedBy": "Adorato da",
@@ -464,7 +471,9 @@
     "markColumn": "Segna",
     "sectionTabs": {
       "shops": "Negozi",
-      "currencies": "Valute"
+      "currencies": "Valute",
+      "starsea": "Mare Stellare",
+      "starsea-call": "Richiamo del Mare Stellare"
     },
     "directories": {
       "neighbors": {

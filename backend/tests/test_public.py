@@ -77,6 +77,7 @@ def test_hidden_entities_are_absent_from_each_route(anon, seeded):
         "starsea": ["pearl-shoal"],
         "currencies": [],
         "shops": [],
+        "starsea-call": [],
         "guides": [],
         "news": [],
     }
@@ -173,6 +174,99 @@ def test_a_currency_links_back_to_the_shops_that_take_it(anon, db, seeded):
         "acceptedAt": ["corner-store"]
     }
     assert "acceptedAt" not in relations(anon, "/api/neighbor/neighbor.mochi/backlinks")
+
+
+BANNER_ROWS = [
+    SHOP_ROWS[0],
+    {
+        "key": "banner.lantern-night",
+        "kind": "banner",
+        "visibility": "public",
+        "slug": "lantern-night",
+        "name": {"eng": "Lantern Night"},
+        "description": {"eng": "A pool of paper lamps."},
+        "game": {
+            "currencies": [{"kind": "currency", "id": "currency.moon-coin"}],
+            "tables": [
+                {"table": "starsea-call-pools", "section": "pool-1"},
+                {"table": "starsea-call-pools", "section": "exchange-1"},
+            ],
+            "featured": [
+                {"kind": "furniture", "id": "furniture.moon-lamp"},
+                {"kind": "furniture", "id": "furniture.nebula-throne"},
+            ],
+            "status": "permanent",
+        },
+    },
+    {
+        "key": "banner.first-light",
+        "kind": "banner",
+        "visibility": "public",
+        "slug": "first-light",
+        "name": {"eng": "First Light"},
+        "description": {"eng": "The opening pool."},
+        "game": {},
+    },
+    {
+        "key": "banner.unannounced",
+        "kind": "banner",
+        "visibility": "held",
+        "slug": "unannounced",
+        "name": {"eng": "Unannounced"},
+        "description": {"eng": "Not confirmed yet."},
+        "game": {
+            "currencies": [{"kind": "currency", "id": "currency.moon-coin"}],
+            "featured": [{"kind": "furniture", "id": "furniture.moon-lamp"}],
+        },
+    },
+]
+
+
+def test_a_banner_carries_its_cost_tables_featured_items_and_status(anon, db, seeded):
+    import_data(db, {"format": 1, "entities": BANNER_ROWS})
+    db.commit()
+
+    banner = anon.get("/api/banner/lantern-night").json()
+    assert banner["currencies"] == [{"kind": "currency", "id": "currency.moon-coin"}]
+    assert banner["tables"] == [
+        {"table": "starsea-call-pools", "section": "pool-1"},
+        {"table": "starsea-call-pools", "section": "exchange-1"},
+    ]
+    assert banner["featured"] == [{"kind": "furniture", "id": "furniture.moon-lamp"}]
+    assert banner["status"] == "permanent"
+    assert [e["slug"] for e in anon.get("/api/banner").json()] == ["lantern-night", "first-light"]
+    assert anon.get("/api/slugs").json()["slugs"]["starsea-call"] == [
+        "lantern-night",
+        "first-light",
+    ]
+
+
+def test_a_banner_with_no_facts_is_current_and_empty(anon, db, seeded):
+    import_data(db, {"format": 1, "entities": BANNER_ROWS})
+    db.commit()
+
+    banner = anon.get("/api/banner/first-light").json()
+    assert banner["status"] == "current"
+    assert banner["currencies"] == banner["tables"] == banner["featured"] == []
+
+
+def test_an_item_links_back_to_the_banners_that_feature_it(anon, db, seeded):
+    import_data(db, {"format": 1, "entities": BANNER_ROWS})
+    db.commit()
+
+    links = relations(anon, "/api/furniture/furniture.moon-lamp/backlinks")
+    assert links["featuredIn"] == ["lantern-night"]
+    assert "featuredIn" not in relations(anon, "/api/currency/currency.moon-coin/backlinks")
+
+
+def test_a_currency_links_back_to_the_banners_that_cost_it(anon, db, seeded):
+    import_data(db, {"format": 1, "entities": BANNER_ROWS})
+    db.commit()
+
+    assert relations(anon, "/api/currency/currency.moon-coin/backlinks") == {
+        "spentOn": ["lantern-night"]
+    }
+    assert "spentOn" not in relations(anon, "/api/furniture/furniture.moon-lamp/backlinks")
 
 
 def test_entity_shape_and_value_merge(anon, seeded):

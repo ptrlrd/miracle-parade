@@ -17,6 +17,7 @@ import { entityHref, type RouteSegment } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
 import { artSource } from "@/lib/placeholder-art";
 import {
+  BANNER_STATUSES,
   BIOMES,
   CRITTER_CATEGORIES,
   CLOTHING_CATEGORIES,
@@ -25,6 +26,8 @@ import {
   RARITIES,
   SEASONS,
   WEATHERS,
+  type Banner,
+  type BannerStatus,
   type Biome,
   type CritterCategory,
   type Entity,
@@ -54,6 +57,7 @@ export type BrowseMessageKey =
   | `biome.${Biome}`
   | `pronouns.${Pronouns}`
   | `galaxy.${Galaxy}`
+  | `bannerStatus.${BannerStatus}`
   | `critterCategory.${CritterCategory}`
   | `kinds.${Entity["kind"]}`
   | "common.unknown"
@@ -746,6 +750,46 @@ const shops: DirectoryDef<Shop> = {
     ),
 };
 
+const CATALOG_SPAN = 1_000_000;
+
+const banners: DirectoryDef<Banner> = {
+  segment: "starsea-call",
+  facets: [
+    {
+      key: "status",
+      label: "status",
+      options: (ctx) =>
+        BANNER_STATUSES.map((status) => ({ value: status, label: ctx.t(`bannerStatus.${status}`) })),
+      values: (banner) => [banner.status],
+    },
+  ],
+  fields: [
+    {
+      key: "status",
+      label: "status",
+      value: (banner, ctx) => tags(ctx.t(`bannerStatus.${banner.status}`)),
+    },
+    { key: "cost", label: "cost", value: (banner, ctx) => links(banner.currencies, ctx) },
+  ],
+  sortValues: {
+    catalog: (banner) =>
+      BANNER_STATUSES.indexOf(banner.status) * CATALOG_SPAN + banner.catalogNo,
+  },
+  sorts: [],
+  plate: [{ left: ["status"] }, { left: ["cost"] }],
+  preview: { tags: ["status"], facts: ["cost"] },
+  columns: [
+    { field: "status", stack: true },
+    { field: "cost", stack: true },
+  ],
+  keywords: (banner, ctx) => [
+    ctx.t(`bannerStatus.${banner.status}`),
+    ...[...banner.currencies, ...banner.featured].map((ref) =>
+      localize(ctx.get(ref)?.name, ctx.locale),
+    ),
+  ],
+};
+
 export interface DirectoryEntities {
   neighbors: Neighbor;
   gallery: GalleryEntity;
@@ -755,6 +799,7 @@ export interface DirectoryEntities {
   starsea: Planetoid;
   currencies: Currency;
   shops: Shop;
+  "starsea-call": Banner;
 }
 
 export const DIRECTORIES: { [S in RouteSegment]: DirectoryDef<DirectoryEntities[S]> } = {
@@ -766,6 +811,7 @@ export const DIRECTORIES: { [S in RouteSegment]: DirectoryDef<DirectoryEntities[
   starsea,
   currencies,
   shops,
+  "starsea-call": banners,
 };
 
 function normalize(value: string): string {
