@@ -32,6 +32,7 @@ export const STATIC_PATHS = [
   "/tools/friend-board",
   "/tools/starsea-call-tracker",
   "/tools/luca-arbor-planner",
+  "/tools/recipe-finder",
   "/changelog",
   "/about",
   "/developers",

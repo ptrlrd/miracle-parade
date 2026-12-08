@@ -7,6 +7,7 @@ import { getDataTable, type DataCell, type DataTable } from "@/lib/data-tables";
 import { localize } from "@/lib/localize";
 import { ARBOR_TABLE, buildArborData, type ArborData } from "@/lib/luca-arbor";
 import { buildSellables, type Sellable } from "@/lib/profit";
+import { buildRecipeFinder, COOKING_TABLE, type RecipeFinderData } from "@/lib/recipe-finder";
 import {
   buildCosts,
   buildPools,
@@ -85,4 +86,21 @@ export async function getStarseaCallData(
 
 export async function getArborData(locale: Locale): Promise<ArborData> {
   return buildArborData(await tableIfReachable(ARBOR_TABLE), locale);
+}
+
+export async function getRecipeFinderData(locale: Locale): Promise<RecipeFinderData> {
+  const [recipes, critters, crops, forage, furniture, cooking] = await Promise.all([
+    listEntities("recipe"),
+    listEntities("critter"),
+    listEntities("crop"),
+    listEntities("forage"),
+    listEntities("furniture"),
+    tableIfReachable(COOKING_TABLE),
+  ]);
+  return buildRecipeFinder({
+    recipes,
+    entities: [...critters, ...crops, ...forage, ...furniture],
+    cooking,
+    locale,
+  });
 }
