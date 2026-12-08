@@ -19,6 +19,7 @@ import {
   Table2,
   UserPlus,
   Ticket,
+  TreeDeciduous,
   Wrench,
   type LucideIcon,
 } from "lucide-react";
@@ -39,6 +40,7 @@ const OTHERS = [
   { href: "/tools/friend-board", key: "friends", icon: UserPlus },
   { href: "/tools/starsea-voyage", key: "voyage", icon: Compass },
   { href: "/tools/starsea-call-tracker", key: "calls", icon: Sparkles },
+  { href: "/tools/luca-arbor-planner", key: "arbor", icon: TreeDeciduous },
   { href: "/tools/outfit-studio", key: "studio", icon: Shirt },
   { href: "/tools/house-planner", key: "planner", icon: House },
   { href: "/calendar", key: "calendar", icon: CalendarDays },

@@ -1229,6 +1229,10 @@
       "calls": {
         "title": "Starsea Call tracker",
         "body": "Count your calls per pool, see the next guarantee and what you still need."
+      },
+      "arbor": {
+        "title": "Luca Arbor planner",
+        "body": "How much Luca to your next unlock, and every level on the way."
       }
     }
   },
@@ -1781,5 +1785,43 @@
     "complete": "You own every piece in this pool. Any further call turns into {currency}.",
     "guideLink": "How Starsea Call works",
     "tableLink": "Every pool and its exchange counter"
+  },
+  "lucaArbor": {
+    "title": "Luca Arbor planner",
+    "pageTitle": "Luca Arbor planner: how much Luca to your next unlock",
+    "lead": "Mark the Luca Arbor level you have reached, pick the unlock you are working toward, and see how much Luca it takes and every level on the way. Your progress stays in this browser.",
+    "unavailable": "The Luca Arbor data cannot be loaded right now. Try again in a little while.",
+    "luca": "Luca",
+    "amount": "{amount} {currency}",
+    "free": "Free",
+    "either": " or ",
+    "level": "Level {level}",
+    "levelNamed": "Level {level} · {name}",
+    "plan": "Your plan",
+    "reached": "Level you have reached",
+    "private": "Saved in this browser only.",
+    "goal": "Level you are working toward",
+    "goalTag": "Goal",
+    "needed": "Still needed",
+    "levelsToGo": "{count, plural, one {# level to grow} other {# levels to grow}} to reach level {level}",
+    "perDay": "{currency} you earn a day",
+    "perDayPlaceholder": "Your own number",
+    "perDayHint": "Type what you usually earn in a day to see how long it takes.",
+    "days": "{count, plural, =0 {You have enough already} one {About # day} other {About # days}}",
+    "daysNote": "Some levels also wait for a story Memo or the next daily reset, so it can take longer.",
+    "spent": "Grown so far",
+    "wholeTree": "The whole tree",
+    "complete": "Your Luca Arbor is fully grown. There is nothing left to plan.",
+    "highlights": "Highlights ahead",
+    "highlightsNote": "Tap one to make it your goal. The amount is what it takes from where you are.",
+    "atLevels": "{count, plural, one {Level {levels}} other {Levels {levels}}}",
+    "steps": "Every level up to level {level}",
+    "running": "{amount} in total",
+    "galaxyNote": "Your planet grows the one that belongs to its galaxy.",
+    "tree": "The whole tree",
+    "treeNote": "Tap the level your Arbor has reached. Everything up to it is ticked off.",
+    "levelsNote": "Level numbers follow how players count them, which differs a little from the order of the growth tree.",
+    "guideLink": "Luca Arbor levels guide",
+    "tableLink": "Luca Arbor table"
   }
 }

@@ -5,6 +5,7 @@ import { BANNER_GUIDE_SLUG, parseBanners, type Banner } from "@/lib/banners";
 import { buildCraftData, SHOP_CURRENCY, type CraftData } from "@/lib/crafting";
 import { getDataTable, type DataCell, type DataTable } from "@/lib/data-tables";
 import { localize } from "@/lib/localize";
+import { ARBOR_TABLE, buildArborData, type ArborData } from "@/lib/luca-arbor";
 import { buildSellables, type Sellable } from "@/lib/profit";
 import {
   buildCosts,
@@ -80,4 +81,8 @@ export async function getStarseaCallData(
     costs: buildCosts(currencies, locale),
     banners: parseBanners(guide?.notes?.eng ?? ""),
   };
+}
+
+export async function getArborData(locale: Locale): Promise<ArborData> {
+  return buildArborData(await tableIfReachable(ARBOR_TABLE), locale);
 }
