@@ -1225,6 +1225,10 @@
       "friends": {
         "title": "Friend board",
         "body": "Share your Star Code and find players to add on your server."
+      },
+      "calls": {
+        "title": "Starsea Call tracker",
+        "body": "Count your calls per pool, see the next guarantee and what you still need."
       }
     }
   },
@@ -1706,5 +1710,76 @@
     "remove": "Remove",
     "removeYes": "Yes, remove it",
     "removeFailed": "The card could not be removed. Try again."
+  },
+  "starseaCall": {
+    "title": "Starsea Call tracker",
+    "pageTitle": "Starsea Call tracker: count your calls and plan what to get",
+    "lead": "Count your Starsea Call pulls pool by pool, see what they cost and when the next guarantee is due, and work out what you still need. Everything you enter stays in this browser.",
+    "pools": "Pool",
+    "unavailable": "The pool data cannot be loaded right now. Try again in a little while.",
+    "kinds": {
+      "direct": "Gives pieces directly",
+      "payout": "Pays out {currency}"
+    },
+    "whistles": {
+      "curio": "Curio Sea Whistle",
+      "sea": "Sea Whistle"
+    },
+    "sprout": "Lucasprout",
+    "costEach": "1 {whistle} per call",
+    "amount": "{amount} {currency}",
+    "ends": "Ends {date} · {left}",
+    "ended": "Ended {date}",
+    "noEnd": "End date not listed",
+    "endLoading": "Checking the end date…",
+    "daysLeft": "{count} days left",
+    "hoursLeft": "{count, plural, one {# hour left} other {# hours left}}",
+    "soon": "within the hour",
+    "callsMade": "{count, plural, one {call made} other {calls made}}",
+    "addLabel": "{count, plural, one {Log # call} other {Log # calls}}",
+    "undo": "Undo",
+    "spent": "{whistle} spent",
+    "worth": "Worth at the exchange",
+    "worthNote": "One {whistle} costs {price} at the in-game exchange. Whistles you got for free are counted too.",
+    "guarantee": "Guarantee",
+    "guarantees": {
+      "outfit": "At least one piece of the outfit set within every {calls} calls.",
+      "furniture": "One Miracle or Stellar piece of furniture every {calls} calls.",
+      "payout": "A bundle of {amount} {currency} or more at least once every {calls} calls."
+    },
+    "noGuarantee": "No guarantee is stated for this pool.",
+    "since": "Calls since the guaranteed result",
+    "sinceLess": "One call fewer since the guaranteed result",
+    "sinceMore": "One call more since the guaranteed result",
+    "within": "{count, plural, one {Guaranteed on your next call} other {Guaranteed within # more calls}}",
+    "gotIt": "Got it on my last call",
+    "counterNote": "The counter starts over by itself on call {calls}. If the guaranteed result came sooner, tap the button or set the number yourself.",
+    "private": "Saved in this browser only.",
+    "clearCalls": "Reset this pool's count",
+    "saving": "What you are saving for",
+    "pick": "Pick the pieces you want from this pool's exchange counter.",
+    "held": "{currency} you hold",
+    "heldShared": "Used for every pool that pays out {currency}.",
+    "noExchange": "No exchange counter is on record for this pool.",
+    "picked": "{count, plural, =0 {Nothing picked yet} one {# piece picked} other {# pieces picked}}",
+    "stillNeeded": "Still needed",
+    "estimate": "Estimated calls",
+    "estimateCalls": "{count, plural, =0 {none} other {about #}}",
+    "estimateWorth": "Those calls at the exchange",
+    "enough": "You hold enough {currency} for everything you picked.",
+    "averageNote": "This is an average, not a promise. One call pays about {average} {currency}, worked out from the Chance column of the pools table. It leaves out the guaranteed bundle every {calls} calls, so the true average should be a little better. Your own luck will differ.",
+    "noOdds": "Odds for this pool are not published, so there is no estimate of how many calls it takes.",
+    "collection": "Pieces you own",
+    "ownedCount": "{owned} of {total} owned",
+    "tickHint": "Tick what you already have, from a call or from the exchange counter. The price on the right is what a missing piece costs there. A piece you already own turns into {currency} instead, and each row says how much.",
+    "pieceDetail": "{quality} · duplicate gives {amount}",
+    "owned": "Owned",
+    "noPrice": "No price on record",
+    "missing": "{count, plural, =0 {Nothing is missing} one {# piece missing} other {# pieces missing}}",
+    "missingCost": "Buying every missing piece at the exchange counter costs {price}.",
+    "unpricedNote": "{count, plural, one {# missing piece has} other {# missing pieces have}} no exchange price on record and {count, plural, one {is} other {are}} left out.",
+    "complete": "You own every piece in this pool. Any further call turns into {currency}.",
+    "guideLink": "How Starsea Call works",
+    "tableLink": "Every pool and its exchange counter"
   }
 }

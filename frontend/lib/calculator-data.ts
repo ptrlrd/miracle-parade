@@ -1,10 +1,19 @@
 import type { Locale } from "@/i18n/locales";
-import { listEntities } from "@/lib/api";
+import { getGuide, listEntities } from "@/lib/api";
 import { backendUrl } from "@/lib/backend";
+import { BANNER_GUIDE_SLUG, parseBanners, type Banner } from "@/lib/banners";
 import { buildCraftData, SHOP_CURRENCY, type CraftData } from "@/lib/crafting";
 import { getDataTable, type DataCell, type DataTable } from "@/lib/data-tables";
 import { localize } from "@/lib/localize";
 import { buildSellables, type Sellable } from "@/lib/profit";
+import {
+  buildCosts,
+  buildPools,
+  CURRENCIES_TABLE,
+  POOLS_TABLE,
+  type CallCosts,
+  type CallPool,
+} from "@/lib/starsea-call";
 import type { Localized } from "@/types/game-data";
 
 async function tableIfReachable(key: string): Promise<DataTable | null> {
@@ -48,7 +57,7 @@ function currencyName(cell: DataCell): Localized | undefined {
 }
 
 export async function getShopCurrencyName(locale: Locale): Promise<string | null> {
-  const table = await tableIfReachable("currencies");
+  const table = await tableIfReachable(CURRENCIES_TABLE);
   for (const section of table?.sections ?? []) {
     for (const row of section.rows) {
       const name = currencyName(row.name);
@@ -56,4 +65,19 @@ export async function getShopCurrencyName(locale: Locale): Promise<string | null
     }
   }
   return null;
+}
+
+export async function getStarseaCallData(
+  locale: Locale,
+): Promise<{ pools: CallPool[]; costs: CallCosts; banners: Banner[] }> {
+  const [pools, currencies, guide] = await Promise.all([
+    tableIfReachable(POOLS_TABLE),
+    tableIfReachable(CURRENCIES_TABLE),
+    getGuide(BANNER_GUIDE_SLUG),
+  ]);
+  return {
+    pools: buildPools(pools, locale),
+    costs: buildCosts(currencies, locale),
+    banners: parseBanners(guide?.notes?.eng ?? ""),
+  };
 }
