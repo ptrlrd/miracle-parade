@@ -2,12 +2,15 @@
 
 import { useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import { chipClasses, MarkGlyph, Rarity } from "@/app/components/ui";
+import { hourLabel } from "@/app/components/home/today";
+import { chipClasses, MarkGlyph, Rarity, Select } from "@/app/components/ui";
 import { cn } from "@/lib/cn";
 import { CheckIcon, ChevronIcon } from "./icons";
-import type { BrowseConfig, BrowseOption, BrowseState, FoundFilter } from "./types";
+import { HOUR_NOW, resolveHour } from "./state";
+import type { BrowseConfig, BrowseOption, BrowseState, FoundFilter, HourFilter } from "./types";
 
 const VISIBLE_OPTIONS = 8;
+const DAY_HOURS = Array.from({ length: 24 }, (_, hour) => hour);
 
 export interface FacetPanelProps {
   config: BrowseConfig;
@@ -15,6 +18,8 @@ export interface FacetPanelProps {
   counts: Record<string, Record<string, number>>;
   onToggle: (facet: string, value: string) => void;
   onFound: (value: Exclude<FoundFilter, "all">) => void;
+  onHour: (hour: HourFilter) => void;
+  clockHour: number | null;
   onClearFacet: (facet: string) => void;
   layout: "band" | "sheet";
   idPrefix: string;
@@ -131,11 +136,16 @@ export function FacetPanel({
   counts,
   onToggle,
   onFound,
+  onHour,
+  clockHour,
   onClearFacet,
   layout,
   idPrefix,
 }: FacetPanelProps) {
   const bs = useTranslations("browse");
+  const bh = useTranslations("browseHour");
+  const following = state.hour === HOUR_NOW;
+  const shownHour = resolveHour(state.hour, clockHour);
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const roomy = layout === "sheet";
   return (
@@ -181,6 +191,41 @@ export function FacetPanel({
           </Group>
         );
       })}
+      {config.hourFilter && (
+        <Group
+          id={`${idPrefix}-hour`}
+          label={bh("label")}
+          layout={layout}
+          picked={state.hour === null ? 0 : 1}
+          onClear={() => onHour(null)}
+          hiddenCount={0}
+          expanded={false}
+          onExpand={() => {}}
+        >
+          <Chip
+            pressed={following}
+            count={undefined}
+            roomy={roomy}
+            onClick={() => onHour(following ? null : HOUR_NOW)}
+          >
+            {bh("now")}
+          </Chip>
+          <Select
+            aria-label={bh("pick")}
+            value={shownHour === null ? "" : String(shownHour)}
+            onChange={(event) =>
+              onHour(event.target.value === "" ? null : Number(event.target.value))
+            }
+          >
+            <option value="">{bh("any")}</option>
+            {DAY_HOURS.map((hour) => (
+              <option key={hour} value={hour}>
+                {hourLabel(hour)}
+              </option>
+            ))}
+          </Select>
+        </Group>
+      )}
       <Group
         id={`${idPrefix}-found`}
         label={bs("labels.found")}

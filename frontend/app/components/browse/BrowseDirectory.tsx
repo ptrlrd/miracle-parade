@@ -14,6 +14,8 @@ import {
 } from "react";
 import { FoundCount } from "@/app/components/found";
 import { useFoundMap, useFoundReady } from "@/app/components/found/found-store";
+import { useVisitorClock } from "@/app/components/home/clock";
+import { hourLabel } from "@/app/components/home/today";
 import {
   Badge,
   Button,
@@ -38,13 +40,21 @@ import {
   clearFilters,
   hasFilters,
   nextSortForField,
+  HOUR_NOW,
   parseState,
   serializeState,
+  setHour,
   setView,
   toggleFacet,
   toggleFound,
 } from "./state";
-import type { BrowseConfig, BrowseData, BrowseState, BrowseViewMode } from "./types";
+import type {
+  BrowseConfig,
+  BrowseData,
+  BrowseState,
+  BrowseViewMode,
+  HourFilter,
+} from "./types";
 
 export interface BrowseDirectoryProps extends BrowseData {
   title: string;
@@ -81,9 +91,11 @@ function BrowseView({
   search,
 }: BrowseDirectoryProps & { search: string }) {
   const bs = useTranslations("browse");
+  const bh = useTranslations("browseHour");
   const plate = useTranslations("plate");
   const lang = HTML_LANG[useLocale()];
   const uid = useId();
+  const clockHour = useVisitorClock()?.hour ?? null;
   const [state, setState] = useState<BrowseState>(() => parseState(search, config));
   const [seen, setSeen] = useState(search);
   const [written, setWritten] = useState<string[]>([]);
@@ -137,8 +149,15 @@ function BrowseView({
   const foundReady = useFoundReady();
   const { items, counts } = useMemo(
     () =>
-      applyState(allItems, state, config, lang, foundReady ? (id) => id in foundMap : undefined),
-    [allItems, state, config, lang, foundMap, foundReady],
+      applyState(
+        allItems,
+        state,
+        config,
+        lang,
+        foundReady ? (id) => id in foundMap : undefined,
+        clockHour,
+      ),
+    [allItems, state, config, lang, foundMap, foundReady, clockHour],
   );
   const shownIds = useMemo(() => items.map((item) => item.id), [items]);
   const stateKey = serializeState(state, config);
@@ -184,6 +203,7 @@ function BrowseView({
 
   const onToggle = (facet: string, value: string) => commit(toggleFacet(state, facet, value));
   const onFound = (value: "yes" | "no") => commit(toggleFound(state, value));
+  const onHour = (hour: HourFilter) => commit(setHour(state, hour));
   const onClearFacet = (facet: string) => commit(clearFacet(state, facet));
   const onClearAll = () => commit(clearFilters(state));
   const onSortField = (field: string) => {
@@ -198,6 +218,8 @@ function BrowseView({
       counts={counts}
       onToggle={onToggle}
       onFound={onFound}
+      onHour={onHour}
+      clockHour={clockHour}
       onClearFacet={onClearFacet}
       layout={layout}
       idPrefix={`${uid}${layout}`}
@@ -319,6 +341,16 @@ function BrowseView({
                   />
                 </li>
               )),
+            )}
+            {state.hour !== null && (
+              <li className="lg:hidden">
+                <ActiveChip
+                  label={`${bh("label")}: ${
+                    state.hour === HOUR_NOW ? bh("now") : hourLabel(state.hour)
+                  }`}
+                  onRemove={() => onHour(null)}
+                />
+              </li>
             )}
             {state.found !== "all" && (
               <li className="lg:hidden">

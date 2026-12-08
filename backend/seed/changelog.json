@@ -6,6 +6,20 @@
       {
         "date": "2026-12-07",
         "title": {
+          "eng": "Omni Gallery: filter by time of day to see what is out at any hour or right now"
+        },
+        "href": "/gallery"
+      },
+      {
+        "date": "2026-12-07",
+        "title": {
+          "eng": "Home page: shortcuts to the Outfit studio and the House planner"
+        },
+        "href": "/"
+      },
+      {
+        "date": "2026-12-07",
+        "title": {
           "eng": "New tool: what's out right now, with every fish, bug and animal for your hour, season and weather"
         },
         "href": "/tools/catch-now"

@@ -1446,5 +1446,11 @@
     "anyTime": "Any time",
     "none": "Nothing recorded is out under these conditions. Try another time, season or weather.",
     "note": "Entries with a time, season or weather limit come first. Where the game data gives no limit, the entry is listed as any time."
+  },
+  "browseHour": {
+    "label": "Time",
+    "any": "Any time",
+    "now": "Right now",
+    "pick": "Hour of the day"
   }
 }

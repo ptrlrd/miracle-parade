@@ -1,9 +1,34 @@
-import type { BrowseConfig, BrowseItem, BrowseState, BrowseViewMode, FoundFilter } from "./types";
+import { hourInRange } from "@/app/components/home/today";
+import type {
+  BrowseConfig,
+  BrowseItem,
+  BrowseState,
+  BrowseViewMode,
+  FoundFilter,
+  HourFilter,
+} from "./types";
 
-const RESERVED = new Set(["q", "sort", "view", "found"]);
+const RESERVED = new Set(["q", "sort", "view", "found", "hour"]);
+const HOURS_IN_DAY = 24;
+export const HOUR_NOW = "now";
+
+export function parseHour(raw: string | null): HourFilter {
+  if (raw === HOUR_NOW) return HOUR_NOW;
+  if (raw === null || !/^\d{1,2}$/.test(raw)) return null;
+  const hour = Number(raw);
+  return hour < HOURS_IN_DAY ? hour : null;
+}
+
+export function resolveHour(filter: HourFilter, clockHour: number | null): number | null {
+  return filter === HOUR_NOW ? clockHour : filter;
+}
+
+export function outAtHour(item: Pick<BrowseItem, "hours">, hour: number): boolean {
+  return !item.hours?.length || item.hours.some((range) => hourInRange(hour, range));
+}
 
 export function defaultState(config: BrowseConfig): BrowseState {
-  return { q: "", facets: {}, found: "all", sort: config.sorts[0]?.key ?? "catalog", view: "grid" };
+  return { q: "", facets: {}, found: "all", hour: null, sort: config.sorts[0]?.key ?? "catalog", view: "grid" };
 }
 
 export function parseState(search: string, config: BrowseConfig): BrowseState {
@@ -15,6 +40,7 @@ export function parseState(search: string, config: BrowseConfig): BrowseState {
   if (params.get("view") === "list") state.view = "list";
   const found = params.get("found");
   if (found === "yes" || found === "no") state.found = found;
+  if (config.hourFilter) state.hour = parseHour(params.get("hour"));
   for (const facet of config.facets) {
     if (RESERVED.has(facet.key)) continue;
     const allowed = new Set(facet.options.map((o) => o.value));
@@ -32,6 +58,7 @@ export function serializeState(state: BrowseState, config: BrowseConfig): string
     for (const value of state.facets[facet.key] ?? []) params.append(facet.key, value);
   }
   if (state.found !== "all") params.set("found", state.found);
+  if (config.hourFilter && state.hour !== null) params.set("hour", String(state.hour));
   if (state.sort !== (config.sorts[0]?.key ?? "catalog")) params.set("sort", state.sort);
   if (state.view !== "grid") params.set("view", state.view);
   return params.toString();
@@ -53,11 +80,15 @@ export function clearFacet(state: BrowseState, key: string): BrowseState {
 }
 
 export function clearFilters(state: BrowseState): BrowseState {
-  return { ...state, q: "", facets: {}, found: "all" };
+  return { ...state, q: "", facets: {}, found: "all", hour: null };
 }
 
 export function toggleFound(state: BrowseState, value: Exclude<FoundFilter, "all">): BrowseState {
   return { ...state, found: state.found === value ? "all" : value };
+}
+
+export function setHour(state: BrowseState, hour: HourFilter): BrowseState {
+  return { ...state, hour };
 }
 
 export function setView(state: BrowseState, view: BrowseViewMode): BrowseState {
@@ -67,7 +98,8 @@ export function setView(state: BrowseState, view: BrowseViewMode): BrowseState {
 export function activeFilterCount(state: BrowseState): number {
   return (
     Object.values(state.facets).reduce((sum, values) => sum + values.length, 0) +
-    (state.found === "all" ? 0 : 1)
+    (state.found === "all" ? 0 : 1) +
+    (state.hour === null ? 0 : 1)
   );
 }
 
@@ -114,9 +146,13 @@ export function applyState(
   config: BrowseConfig,
   lang = "en",
   isFound?: (id: string) => boolean,
+  clockHour: number | null = null,
 ): BrowseResult {
   const tokens = normalize(state.q).split(/\s+/).filter(Boolean);
-  const byQuery = all.filter((item) => matchesQuery(item, tokens));
+  const hour = config.hourFilter ? resolveHour(state.hour, clockHour) : null;
+  const byQuery = all.filter(
+    (item) => matchesQuery(item, tokens) && (hour === null || outAtHour(item, hour)),
+  );
   const foundOk = (item: BrowseItem) =>
     !isFound || state.found === "all" || isFound(item.id) === (state.found === "yes");
 

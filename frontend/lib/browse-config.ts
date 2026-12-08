@@ -105,6 +105,7 @@ export interface DirectoryDef<E extends Entity> {
   columns: BrowseColumn[];
   stops?: string[];
   rarity?: (entity: E) => number | null | undefined;
+  hours?: (entity: E) => HourRange[] | null;
   keywords?: (entity: E, ctx: BrowseContext) => string[];
 }
 
@@ -277,6 +278,18 @@ function galleryPlanetoids(e: GalleryEntity): EntityRef<"planetoid">[] {
   return refs.filter((ref) => (seen.has(ref.id) ? false : (seen.add(ref.id), true)));
 }
 
+export function galleryHours(e: GalleryEntity): HourRange[] | null {
+  if (e.kind !== "critter" || e.spawn.length === 0) return null;
+  if (e.spawn.some((rule) => !rule.hours?.length)) return null;
+  const seen = new Set<string>();
+  return e.spawn
+    .flatMap((rule) => rule.hours ?? [])
+    .filter((range) => {
+      const key = range.join("-");
+      return seen.has(key) ? false : (seen.add(key), true);
+    });
+}
+
 const gallery: DirectoryDef<GalleryEntity> = {
   segment: "gallery",
   facets: [
@@ -392,6 +405,7 @@ const gallery: DirectoryDef<GalleryEntity> = {
     { field: "price", sortField: "price", align: "right" },
   ],
   rarity: (e) => (e.kind === "critter" ? e.rarity.value : undefined),
+  hours: galleryHours,
   keywords: (e, ctx) => [galleryTypeLabel(galleryType(e), ctx)],
 };
 
@@ -716,6 +730,7 @@ export function buildBrowseData<E extends Entity>(
     const name = localize(entity.name, ctx.locale);
     const description = localize(entity.description, ctx.locale);
     const sort: BrowseItem["sort"] = { catalog: entity.catalogNo, name };
+    const hours = def.hours?.(entity) ?? null;
     for (const [field, read] of Object.entries(def.sortValues)) sort[field] = read(entity, ctx);
     return {
       id: entity.id,
@@ -727,6 +742,7 @@ export function buildBrowseData<E extends Entity>(
       art: artSource(entity),
       catalogNo: entity.catalogNo,
       ...(def.rarity ? { rarity: def.rarity(entity) } : {}),
+      ...(hours ? { hours } : {}),
       search: normalize(
         [...Object.values(entity.name), description, ...(def.keywords?.(entity, ctx) ?? [])].join(" "),
       ),
@@ -764,6 +780,7 @@ export function buildBrowseData<E extends Entity>(
     preview: def.preview,
     columns: def.columns,
     ...(def.stops ? { stops: def.stops } : {}),
+    ...(items.some((item) => item.hours) ? { hourFilter: true } : {}),
   };
 
   return { config, items };
