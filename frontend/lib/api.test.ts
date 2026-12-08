@@ -57,6 +57,7 @@ describe("fixtures", () => {
       planetoid: 6,
       currency: 2,
       shop: 2,
+      banner: 2,
     });
   });
 
@@ -218,10 +219,24 @@ describe("getBacklinks", () => {
   });
 
   it("finds the shops that take a currency", async () => {
-    expect(await slugs(ref("currency", "moon-coin"))).toEqual({
-      acceptedAt: ["corner-store", "fair-stall"],
-    });
-    expect(await slugs(ref("currency", "tide-token"))).toEqual({ acceptedAt: ["fair-stall"] });
+    expect((await slugs(ref("currency", "moon-coin"))).acceptedAt).toEqual([
+      "corner-store",
+      "fair-stall",
+    ]);
+    expect((await slugs(ref("currency", "tide-token"))).acceptedAt).toEqual(["fair-stall"]);
+  });
+
+  it("finds the Starsea Call pools a currency is spent on", async () => {
+    expect((await slugs(ref("currency", "moon-coin"))).spentOn).toEqual(["quiet-harbor"]);
+    expect((await slugs(ref("currency", "tide-token"))).spentOn).toEqual(["lantern-tide"]);
+  });
+
+  it("finds the Starsea Call pools that feature an item", async () => {
+    expect((await slugs(ref("clothing", "moonbeam-cap"))).featuredIn).toEqual(["lantern-tide"]);
+    expect((await slugs(ref("furniture", "stargazer-telescope"))).featuredIn).toEqual([
+      "quiet-harbor",
+    ]);
+    expect((await slugs(ref("neighbor", "mochi"))).featuredIn).toBeUndefined();
   });
 
   it("returns no groups for an entity nothing references", async () => {

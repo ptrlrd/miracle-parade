@@ -132,6 +132,7 @@
     "planetoid": "Planetoide",
     "currency": "Moeda",
     "shop": "Loja",
+    "banner": "Sorteio do Chamado do Mar Estelar",
     "guide": "Guia"
   },
   "kindsPlural": {
@@ -145,6 +146,7 @@
     "planetoid": "Planetoides",
     "currency": "Moedas",
     "shop": "Lojas",
+    "banner": "Sorteios do Chamado do Mar Estelar",
     "guide": "Guias"
   },
   "critterCategory": {
@@ -182,6 +184,11 @@
   "galaxy": {
     "hexia": "Galáxia Hexia",
     "taffeh": "Galáxia Taffeh"
+  },
+  "bannerStatus": {
+    "current": "Atual",
+    "permanent": "Permanente",
+    "past": "Encerrado"
   },
   "relation": {
     "lovedBy": "Favorito de",
@@ -464,7 +471,9 @@
     "markColumn": "Marcar",
     "sectionTabs": {
       "shops": "Lojas",
-      "currencies": "Moedas"
+      "currencies": "Moedas",
+      "starsea": "Mar Estelar",
+      "starsea-call": "Chamado do Mar Estelar"
     },
     "directories": {
       "neighbors": {

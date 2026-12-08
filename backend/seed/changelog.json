@@ -6,6 +6,13 @@
       {
         "date": "2026-12-08",
         "title": {
+          "eng": "Starsea Call pools now have their own pages with what a call can give and the exchange counter"
+        },
+        "href": "/starsea-call"
+      },
+      {
+        "date": "2026-12-08",
+        "title": {
           "eng": "Shops now have their own pages with everything they stock, next to Currencies"
         },
         "href": "/shops"

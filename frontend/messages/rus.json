@@ -132,6 +132,7 @@
     "planetoid": "Планетоид",
     "currency": "Валюта",
     "shop": "Магазин",
+    "banner": "Набор Астрального призыва",
     "guide": "Гайд"
   },
   "kindsPlural": {
@@ -145,6 +146,7 @@
     "planetoid": "Планетоиды",
     "currency": "Валюты",
     "shop": "Магазины",
+    "banner": "Наборы Астрального призыва",
     "guide": "Гайды"
   },
   "critterCategory": {
@@ -182,6 +184,11 @@
   "galaxy": {
     "hexia": "Галактика Хэся",
     "taffeh": "Галактика Тафис"
+  },
+  "bannerStatus": {
+    "current": "Текущий",
+    "permanent": "Постоянный",
+    "past": "Прошедший"
   },
   "relation": {
     "lovedBy": "Кто любит",
@@ -464,7 +471,9 @@
     "markColumn": "Отметка",
     "sectionTabs": {
       "shops": "Магазины",
-      "currencies": "Валюты"
+      "currencies": "Валюты",
+      "starsea": "Звёздное море",
+      "starsea-call": "Астральный призыв"
     },
     "directories": {
       "neighbors": {

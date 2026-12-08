@@ -15,6 +15,7 @@ export const STATIC_PATHS = [
   "/starsea",
   "/currencies",
   "/shops",
+  "/starsea-call",
   "/calendar",
   "/news",
   "/data",

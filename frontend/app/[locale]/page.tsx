@@ -41,9 +41,8 @@ import {
 } from "@/lib/api";
 import {
   entityHref,
-  isShopTab,
   ROUTE_SEGMENTS,
-  SHOP_TABS,
+  sectionTabs,
   type RouteSegment,
 } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
@@ -116,6 +115,7 @@ export default async function HomePage() {
     planetoids,
     currencies,
     shops,
+    callPools,
     updates,
   ] = await Promise.all([
     listEntities("neighbor"),
@@ -126,6 +126,7 @@ export default async function HomePage() {
     listEntities("planetoid"),
     listEntities("currency"),
     listEntities("shop"),
+    listEntities("banner"),
     listUpdates({ limit: RECENT_UPDATES }),
   ]);
   const [codeGuide, bannerGuide, siteChanges] = await Promise.all([
@@ -166,6 +167,7 @@ export default async function HomePage() {
     starsea: planetoids,
     currencies,
     shops,
+    "starsea-call": callPools,
   };
   const everything = ROUTE_SEGMENTS.flatMap((segment) => bySegment[segment]);
   const unknownPages = everything.filter(hasUnknown).length;
@@ -223,7 +225,7 @@ export default async function HomePage() {
           />
           <ul className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
             {DATABASE_NAV.map(({ key: segment }) => {
-              const listed = (isShopTab(segment) ? SHOP_TABS : [segment]).flatMap(
+              const listed = (sectionTabs(segment) ?? [segment]).flatMap(
                 (part) => bySegment[part],
               );
               const first =

@@ -132,6 +132,7 @@
     "planetoid": "Tiểu hành tinh",
     "currency": "Tiền tệ",
     "shop": "Cửa hàng",
+    "banner": "Kho Gọi Thuyền",
     "guide": "Hướng dẫn"
   },
   "kindsPlural": {
@@ -145,6 +146,7 @@
     "planetoid": "Tiểu hành tinh",
     "currency": "Tiền tệ",
     "shop": "Cửa hàng",
+    "banner": "Các kho Gọi Thuyền",
     "guide": "Hướng dẫn"
   },
   "critterCategory": {
@@ -182,6 +184,11 @@
   "galaxy": {
     "hexia": "Thiên Hà Hexia",
     "taffeh": "Thiên Hà Taffeh"
+  },
+  "bannerStatus": {
+    "current": "Hiện tại",
+    "permanent": "Thường trực",
+    "past": "Đã qua"
   },
   "relation": {
     "lovedBy": "Được yêu thích bởi",
@@ -464,7 +471,9 @@
     "markColumn": "Đánh dấu",
     "sectionTabs": {
       "shops": "Cửa hàng",
-      "currencies": "Tiền tệ"
+      "currencies": "Tiền tệ",
+      "starsea": "Biển Sao",
+      "starsea-call": "Gọi Thuyền"
     },
     "directories": {
       "neighbors": {

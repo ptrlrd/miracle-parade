@@ -206,6 +206,7 @@
     "planetoid": "小惑星",
     "currency": "通貨",
     "shop": "ショップ",
+    "banner": "星海の呼び舟のラインナップ",
     "guide": "ガイド"
   },
   "kindsPlural": {
@@ -219,6 +220,7 @@
     "planetoid": "小惑星",
     "currency": "通貨",
     "shop": "ショップ",
+    "banner": "星海の呼び舟のラインナップ",
     "guide": "ガイド"
   },
   "critterCategory": {
@@ -350,7 +352,9 @@
     "markColumn": "マーク",
     "sectionTabs": {
       "shops": "ショップ",
-      "currencies": "通貨"
+      "currencies": "通貨",
+      "starsea": "星の海",
+      "starsea-call": "星海の呼び舟"
     },
     "directories": {
       "neighbors": {
@@ -392,6 +396,11 @@
         "noun": "店",
         "intro": "プチプラネットのすべてのショップ。店主、使える通貨、品ぞろえがわかります。",
         "searchPlaceholder": "ショップを検索"
+      },
+      "starsea-call": {
+        "noun": "ラインナップ",
+        "intro": "プチプラネットの星海の呼び舟のすべてのラインナップ。出るもの、必要な笛、交換所の内容がわかります。",
+        "searchPlaceholder": "ラインナップを検索"
       }
     },
     "labels": {
@@ -437,7 +446,9 @@
       "critters": "生き物",
       "forage": "採集物",
       "keeper": "店主",
-      "currencies": "通貨"
+      "currencies": "通貨",
+      "status": "状態",
+      "cost": "必要なもの"
     },
     "sortedAscending": "昇順で並び替え中",
     "sortedDescending": "降順で並び替え中",
@@ -466,6 +477,11 @@
     "hexia": "ヘシャ星系",
     "taffeh": "タファ星系"
   },
+  "bannerStatus": {
+    "current": "開催中",
+    "permanent": "常設",
+    "past": "終了"
+  },
   "relation": {
     "lovedBy": "大好きなご近所さん",
     "likedBy": "好きなご近所さん",
@@ -474,7 +490,9 @@
     "spawnsHere": "ここに出現する生き物",
     "foundHere": "ここで採れるもの",
     "runs": "営んでいるショップ",
-    "acceptedAt": "使えるショップ"
+    "acceptedAt": "使えるショップ",
+    "spentOn": "使える星海の呼び舟",
+    "featuredIn": "ピックアップされている星海の呼び舟"
   },
   "furnitureCategory": {
     "basic": "家具・ベーシック",
@@ -574,6 +592,9 @@
     "keeper": "店主",
     "currency": "通貨",
     "stock": "品ぞろえ",
+    "costs": "必要なもの",
+    "status": "状態",
+    "featured": "ピックアップ",
     "material": "素材",
     "quantity": "数",
     "varies": "条件により異なります(下記)",
@@ -595,6 +616,8 @@
       "planetoidPlain": "<b>{name}</b>は<i>Petit Planet</i>のスターシーにある場所です。",
       "currency": "<b>{name}</b>は<i>プチプラネット</i>の通貨です。",
       "shop": "<b>{name}</b>は<i>プチプラネット</i>のショップです。",
+      "banner": "<b>{name}</b>は<i>プチプラネット</i>の星海の呼び舟のラインナップです。",
+      "bannerTracker": "回数は<link>{tracker}</link>で記録できます。",
       "foundOn": "<places></places>で見つかります。",
       "sells": "売値は{price}です。",
       "birthday": "誕生日は{date}です。",

@@ -21,6 +21,7 @@ export const ENTITY_KINDS = [
   "planetoid",
   "currency",
   "shop",
+  "banner",
 ] as const;
 export type EntityKind = (typeof ENTITY_KINDS)[number];
 
@@ -206,6 +207,21 @@ export interface Shop extends EntityBase<"shop"> {
   stock?: ShopStock;
 }
 
+export const BANNER_STATUSES = ["current", "permanent", "past"] as const;
+export type BannerStatus = (typeof BANNER_STATUSES)[number];
+
+export interface BannerTable {
+  table: string;
+  section: string;
+}
+
+export interface Banner extends EntityBase<"banner"> {
+  currencies: EntityRef<"currency">[];
+  tables: BannerTable[];
+  featured: EntityRef[];
+  status: BannerStatus;
+}
+
 export interface EntityByKind {
   neighbor: Neighbor;
   critter: Critter;
@@ -217,6 +233,7 @@ export interface EntityByKind {
   planetoid: Planetoid;
   currency: Currency;
   shop: Shop;
+  banner: Banner;
 }
 export type Entity = EntityByKind[EntityKind];
 

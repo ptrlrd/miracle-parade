@@ -132,6 +132,7 @@
     "planetoid": "소행성",
     "currency": "재화",
     "shop": "상점",
+    "banner": "별바다를 부르는 배 풀",
     "guide": "가이드"
   },
   "kindsPlural": {
@@ -145,6 +146,7 @@
     "planetoid": "소행성",
     "currency": "재화",
     "shop": "상점",
+    "banner": "별바다를 부르는 배 풀",
     "guide": "가이드"
   },
   "critterCategory": {
@@ -182,6 +184,11 @@
   "galaxy": {
     "hexia": "헤샤 은하계",
     "taffeh": "타파 은하계"
+  },
+  "bannerStatus": {
+    "current": "진행 중",
+    "permanent": "상시",
+    "past": "종료"
   },
   "relation": {
     "lovedBy": "아주 좋아하는 이웃",
@@ -464,7 +471,9 @@
     "markColumn": "표시",
     "sectionTabs": {
       "shops": "상점",
-      "currencies": "재화"
+      "currencies": "재화",
+      "starsea": "별바다",
+      "starsea-call": "별바다를 부르는 배"
     },
     "directories": {
       "neighbors": {

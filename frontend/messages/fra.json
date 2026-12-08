@@ -132,6 +132,7 @@
     "planetoid": "Planétoïde",
     "currency": "Monnaie",
     "shop": "Boutique",
+    "banner": "Réserve d'Appel stellaire",
     "guide": "Guide"
   },
   "kindsPlural": {
@@ -145,6 +146,7 @@
     "planetoid": "Planétoïdes",
     "currency": "Monnaies",
     "shop": "Boutiques",
+    "banner": "Réserves d'Appel stellaire",
     "guide": "Guides"
   },
   "critterCategory": {
@@ -182,6 +184,11 @@
   "galaxy": {
     "hexia": "Galaxie de Hexia",
     "taffeh": "Galaxie de Taffeh"
+  },
+  "bannerStatus": {
+    "current": "En cours",
+    "permanent": "Permanent",
+    "past": "Passé"
   },
   "relation": {
     "lovedBy": "Adoré par",
@@ -464,7 +471,9 @@
     "markColumn": "Marquer",
     "sectionTabs": {
       "shops": "Boutiques",
-      "currencies": "Monnaies"
+      "currencies": "Monnaies",
+      "starsea": "Mer stellaire",
+      "starsea-call": "Appel stellaire"
     },
     "directories": {
       "neighbors": {

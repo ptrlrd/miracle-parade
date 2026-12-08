@@ -188,6 +188,7 @@
     "planetoid": "Planetoid",
     "currency": "Currency",
     "shop": "Shop",
+    "banner": "Starsea Call pool",
     "guide": "Guide"
   },
   "kindsPlural": {
@@ -201,6 +202,7 @@
     "planetoid": "Planetoids",
     "currency": "Currencies",
     "shop": "Shops",
+    "banner": "Starsea Call pools",
     "guide": "Guides"
   },
   "critterCategory": {
@@ -239,6 +241,11 @@
     "hexia": "Hexia Galaxy",
     "taffeh": "Taffeh Galaxy"
   },
+  "bannerStatus": {
+    "current": "Current",
+    "permanent": "Permanent",
+    "past": "Past"
+  },
   "relation": {
     "lovedBy": "Loved by",
     "likedBy": "Liked by",
@@ -247,7 +254,9 @@
     "spawnsHere": "Creatures found here",
     "foundHere": "Forage found here",
     "runs": "Runs",
-    "acceptedAt": "Shops that take it"
+    "acceptedAt": "Shops that take it",
+    "spentOn": "Starsea Call pools that cost it",
+    "featuredIn": "Featured in Starsea Call"
   },
   "changeType": {
     "added": "Added",
@@ -522,7 +531,9 @@
     "markColumn": "Mark",
     "sectionTabs": {
       "shops": "Shops",
-      "currencies": "Currencies"
+      "currencies": "Currencies",
+      "starsea": "Starsea",
+      "starsea-call": "Starsea Call"
     },
     "directories": {
       "neighbors": {
@@ -564,6 +575,11 @@
         "noun": "shops",
         "intro": "Every shop in Petit Planet: who keeps it, which currency it takes and everything it stocks.",
         "searchPlaceholder": "Search shops"
+      },
+      "starsea-call": {
+        "noun": "pools",
+        "intro": "Every Starsea Call pool in Petit Planet: what a call can give, which whistle it costs and what the exchange counter trades.",
+        "searchPlaceholder": "Search Starsea Call pools"
       }
     },
     "labels": {
@@ -609,7 +625,9 @@
       "critters": "Creatures",
       "forage": "Forage",
       "keeper": "Keeper",
-      "currencies": "Currency"
+      "currencies": "Currency",
+      "status": "Status",
+      "cost": "Costs"
     },
     "showMore": "Show more ({count} left)"
   },
@@ -683,6 +701,9 @@
     "keeper": "Keeper",
     "currency": "Currency",
     "stock": "Stock",
+    "costs": "Costs",
+    "status": "Status",
+    "featured": "Featured",
     "material": "Material",
     "quantity": "Quantity",
     "varies": "Varies, see below",
@@ -704,6 +725,8 @@
       "planetoidPlain": "<b>{name}</b> is a place in the Starsea of <i>Petit Planet</i>.",
       "currency": "<b>{name}</b> is a currency in <i>Petit Planet</i>.",
       "shop": "<b>{name}</b> is a shop in <i>Petit Planet</i>.",
+      "banner": "<b>{name}</b> is a Starsea Call pool in <i>Petit Planet</i>.",
+      "bannerTracker": "Count your calls with the <link>{tracker}</link>.",
       "foundOn": "It can be found on <places></places>.",
       "sells": "It sells for {price}.",
       "birthday": "Their birthday is {date}.",

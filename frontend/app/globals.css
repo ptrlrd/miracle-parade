@@ -341,6 +341,11 @@
     --section-bright: var(--shops-bright);
     --section-text: var(--shops-text);
   }
+  .section-starsea-call {
+    --section: var(--starsea-deep);
+    --section-bright: var(--starsea-bright);
+    --section-text: var(--starsea-text);
+  }
   .section-action {
     --section: var(--highlight-press);
     --section-bright: var(--highlight-press);

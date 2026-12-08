@@ -9,6 +9,7 @@ export const ROUTE_SEGMENTS = [
   "starsea",
   "currencies",
   "shops",
+  "starsea-call",
 ] as const;
 export type RouteSegment = (typeof ROUTE_SEGMENTS)[number];
 
@@ -25,6 +26,7 @@ export const KIND_SEGMENT: Record<EntityKind, RouteSegment> = {
   planetoid: "starsea",
   currency: "currencies",
   shop: "shops",
+  banner: "starsea-call",
 };
 
 export const SEGMENT_KINDS: Record<RouteSegment, EntityKind[]> = {
@@ -36,6 +38,7 @@ export const SEGMENT_KINDS: Record<RouteSegment, EntityKind[]> = {
   starsea: ["planetoid"],
   currencies: ["currency"],
   shops: ["shop"],
+  "starsea-call": ["banner"],
 };
 
 export const KIND_LABEL: Record<EntityKind, string> = {
@@ -49,6 +52,7 @@ export const KIND_LABEL: Record<EntityKind, string> = {
   planetoid: "Planetoid",
   currency: "Currency",
   shop: "Shop",
+  banner: "Starsea Call pool",
 };
 
 export const KIND_LABEL_PLURAL: Record<EntityKind, string> = {
@@ -62,25 +66,38 @@ export const KIND_LABEL_PLURAL: Record<EntityKind, string> = {
   planetoid: "Planetoids",
   currency: "Currencies",
   shop: "Shops",
+  banner: "Starsea Call pools",
 };
 
-export const UNCOLLECTED_SEGMENTS: readonly RouteSegment[] = ["currencies", "shops"];
+export const UNCOLLECTED_SEGMENTS: readonly RouteSegment[] = [
+  "currencies",
+  "shops",
+  "starsea-call",
+];
 export const UNCOLLECTED_KINDS: readonly EntityKind[] = UNCOLLECTED_SEGMENTS.flatMap(
   (segment) => SEGMENT_KINDS[segment],
 );
 export const UNTRACKED_SEGMENTS: readonly RouteSegment[] = ["starsea", ...UNCOLLECTED_SEGMENTS];
 
-export const SHOP_TABS = ["shops", "currencies"] as const satisfies readonly RouteSegment[];
-export type ShopTab = (typeof SHOP_TABS)[number];
+export const SECTION_TAB_GROUPS = [
+  ["shops", "currencies"],
+  ["starsea", "starsea-call"],
+] as const satisfies readonly (readonly RouteSegment[])[];
+export type SectionTabGroup = (typeof SECTION_TAB_GROUPS)[number];
 
-export function isShopTab(segment: RouteSegment): segment is ShopTab {
-  return (SHOP_TABS as readonly RouteSegment[]).includes(segment);
+export function sectionTabs(segment: RouteSegment): SectionTabGroup | undefined {
+  return SECTION_TAB_GROUPS.find((group) => (group as readonly RouteSegment[]).includes(segment));
 }
 
 export function sectionTitleKey(
   segment: RouteSegment,
-): `nav.${Exclude<RouteSegment, "shops">}` | "kindsPlural.shop" {
-  return segment === "shops" ? "kindsPlural.shop" : `nav.${segment}`;
+):
+  | `nav.${Exclude<RouteSegment, "shops" | "starsea-call">}`
+  | "kindsPlural.shop"
+  | "browse.sectionTabs.starsea-call" {
+  if (segment === "shops") return "kindsPlural.shop";
+  if (segment === "starsea-call") return "browse.sectionTabs.starsea-call";
+  return `nav.${segment}`;
 }
 
 export function kindHref(kind: EntityKind): string {
@@ -101,6 +118,7 @@ export const SECTION_LETTER: Record<RouteSegment, string> = {
   starsea: "S",
   currencies: "M",
   shops: "H",
+  "starsea-call": "B",
 };
 
 export function catalogLabel(catalogNo: number): string {
