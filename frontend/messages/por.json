@@ -902,7 +902,7 @@
     },
     "add": {
       "title": "Adicionar uma entrada",
-      "intro": "Use isto quando algo está no jogo lançado mas ainda não na wiki, como um item de uma nova atualização. Informe o nome exatamente como o jogo mostra e só o que você viu no jogo. A entrada fica marcada como \"Adicionado pela comunidade\" até que a próxima atualização dos dados do jogo a confirme.",
+      "intro": "Use isto quando algo está no jogo lançado mas ainda não na wiki, como um item de uma nova atualização. Informe o nome exatamente como o jogo mostra e só o que você viu no jogo.",
       "kind": "O que é?",
       "creatureType": "Tipo de criatura",
       "choose": "Escolha…",

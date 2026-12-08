@@ -902,7 +902,7 @@
     },
     "add": {
       "title": "Aggiungi una voce",
-      "intro": "Usa questa pagina quando qualcosa è nel gioco pubblicato ma non ancora nella wiki, per esempio un oggetto di un nuovo aggiornamento. Inserisci il nome esattamente come lo mostra il gioco e solo ciò che hai visto in gioco. La voce resta segnata come \"Aggiunta dalla community\" finché il prossimo aggiornamento dei dati di gioco non la conferma.",
+      "intro": "Usa questa pagina quando qualcosa è nel gioco pubblicato ma non ancora nella wiki, per esempio un oggetto di un nuovo aggiornamento. Inserisci il nome esattamente come lo mostra il gioco e solo ciò che hai visto in gioco.",
       "kind": "Che cos'è?",
       "creatureType": "Tipo di creatura",
       "choose": "Scegli…",

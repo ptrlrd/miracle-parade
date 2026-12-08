@@ -902,7 +902,7 @@
     },
     "add": {
       "title": "Kayıt ekle",
-      "intro": "Bunu, yayınlanmış oyunda olan ama vikide henüz bulunmayan bir şey için kullan; örneğin yeni bir güncellemeyle gelen bir eşya. Adını tam olarak oyunda göründüğü gibi ve yalnızca oyunda gördüklerini gir. Kayıt, bir sonraki oyun verisi güncellemesi onu doğrulayana kadar \"Topluluk ekledi\" olarak işaretlenir.",
+      "intro": "Bunu, yayınlanmış oyunda olan ama vikide henüz bulunmayan bir şey için kullan; örneğin yeni bir güncellemeyle gelen bir eşya. Adını tam olarak oyunda göründüğü gibi ve yalnızca oyunda gördüklerini gir.",
       "kind": "Bu nedir?",
       "creatureType": "Canlı türü",
       "choose": "Seç…",

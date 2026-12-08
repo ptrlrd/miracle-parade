@@ -902,7 +902,7 @@
     },
     "add": {
       "title": "Eintrag hinzufügen",
-      "intro": "Nutze das, wenn etwas im veröffentlichten Spiel ist, aber noch nicht im Wiki, etwa ein Gegenstand aus einem neuen Update. Gib den Namen genau so ein, wie das Spiel ihn anzeigt, und nur das, was du im Spiel gesehen hast. Der Eintrag ist als „Von der Community ergänzt“ markiert, bis das nächste Spieldaten-Update ihn bestätigt.",
+      "intro": "Nutze das, wenn etwas im veröffentlichten Spiel ist, aber noch nicht im Wiki, etwa ein Gegenstand aus einem neuen Update. Gib den Namen genau so ein, wie das Spiel ihn anzeigt, und nur das, was du im Spiel gesehen hast.",
       "kind": "Was ist es?",
       "creatureType": "Art des Lebewesens",
       "choose": "Auswählen …",
