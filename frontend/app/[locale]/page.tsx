@@ -30,6 +30,7 @@ import SiteChangeList from "@/app/components/shell/SiteChangeList";
 import { COMMUNITY_NAV, NAV_TILE } from "@/app/components/shell/nav";
 import { IconTile, LeafHeading, SectionMark } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
+import { MOBAI_ICON_URL } from "@/lib/site";
 import {
   getGuide,
   listEntities,
@@ -280,11 +281,24 @@ export default async function HomePage() {
             {HOME_TOOLS.map((tool) => (
               <li key={tool.key}>
                 <Link href={tool.href} className={tile}>
-                  <SectionMark
-                    tone={tool.tone}
-                    icon={tool.icon}
-                    className="size-12 rounded-[0.875rem] sm:size-[3.75rem] sm:rounded-tile"
-                  />
+                  {tool.key === "discord" ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={MOBAI_ICON_URL}
+                      alt=""
+                      width={100}
+                      height={100}
+                      loading="lazy"
+                      decoding="async"
+                      className="size-12 flex-none object-contain sm:size-[3.75rem]"
+                    />
+                  ) : (
+                    <SectionMark
+                      tone={tool.tone}
+                      icon={tool.icon}
+                      className="size-12 rounded-[0.875rem] sm:size-[3.75rem] sm:rounded-tile"
+                    />
+                  )}
                   <span className="min-w-0">
                     <span className={tileName}>{t(`toolsPage.items.${tool.key}.title`)}</span>
                     <span className={`${tileNote} line-clamp-2`}>

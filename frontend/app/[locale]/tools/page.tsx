@@ -28,6 +28,7 @@ import {
 import { SectionMark } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
+import { MOBAI_ICON_URL } from "@/lib/site";
 import { PageData } from "@/app/components/server/PageData";
 
 const MAIN = { href: "/dailies", key: "dailies", icon: ListChecks } as const;
@@ -106,7 +107,20 @@ export default async function ToolsPage() {
                 href={item.href}
                 className="panel flex h-full items-start gap-3 transition-transform duration-150 hover:-translate-y-0.5"
               >
-                <SectionMark tone="starsea" icon={item.icon} className="size-8" />
+                {item.key === "discord" ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={MOBAI_ICON_URL}
+                    alt=""
+                    width={100}
+                    height={100}
+                    loading="lazy"
+                    decoding="async"
+                    className="size-8 flex-none object-contain"
+                  />
+                ) : (
+                  <SectionMark tone="starsea" icon={item.icon} className="size-8" />
+                )}
                 <span className="min-w-0">
                   <span className="block font-display text-lead font-extrabold text-ink">
                     {t(`items.${item.key}.title`)}

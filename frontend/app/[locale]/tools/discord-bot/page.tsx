@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { Bot } from "lucide-react";
 import { PageData } from "@/app/components/server/PageData";
-import { SectionMark, buttonClasses } from "@/app/components/ui";
+import { buttonClasses } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
-import { DISCORD_URL, MOBAI_INVITE_URL } from "@/lib/site";
+import { DISCORD_URL, MOBAI_ICON_URL, MOBAI_INVITE_URL } from "@/lib/site";
 
 const LOOKUPS = ["lookup", "neighbor", "creature", "item", "furniture", "clothing", "recipe", "guide"] as const;
 const TIMELY = ["catchnow", "market", "birthdays", "codes", "reset", "news"] as const;
@@ -36,7 +35,15 @@ export default async function DiscordBotPage() {
             </Link>
           </p>
           <div className="mt-1 flex items-center gap-2.5">
-            <SectionMark tone="starsea" icon={Bot} className="size-8 sm:size-9" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={MOBAI_ICON_URL}
+              alt=""
+              width={100}
+              height={100}
+              decoding="async"
+              className="size-12 flex-none object-contain sm:size-14"
+            />
             <h1>{t("discordBot.title")}</h1>
           </div>
           <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("discordBot.lead")}</p>
