@@ -8,7 +8,8 @@ import { HTML_LANG } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { getGuide } from "@/lib/api";
 import { localize } from "@/lib/localize";
-import { plainText, tableOfContents } from "@/lib/markdown";
+import { faqPageData, plainText, splitFaq, tableOfContents } from "@/lib/markdown";
+import type { FaqSection } from "@/lib/markdown";
 import { absoluteUrl, alternatesFor, GAME_NAME, jsonLd, localePath, clip, fitTitle, shareMeta } from "@/lib/seo";
 import { buildTimeSlugs } from "@/lib/site";
 
@@ -43,6 +44,37 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+function FaqBlock({ faq }: { faq: FaqSection }) {
+  return (
+    <section aria-labelledby={faq.id} className="mt-8 max-w-[72ch]">
+      <h2 id={faq.id} className="scroll-mt-20">
+        {faq.title}
+      </h2>
+      {faq.intro && <Markdown className="mt-3">{faq.intro}</Markdown>}
+      {faq.items.length > 0 && (
+        <ul className="mt-4 flex flex-col gap-2.5">
+          {faq.items.map((item, index) => (
+            <li key={index}>
+              <details className="panel group">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-subhead font-display font-extrabold [&::-webkit-details-marker]:hidden">
+                  <span>{item.question}</span>
+                  <span
+                    aria-hidden
+                    className="shrink-0 text-muted transition-transform group-open:rotate-45 motion-reduce:transition-none"
+                  >
+                    +
+                  </span>
+                </summary>
+                <Markdown className="mt-2 pb-1">{item.answer}</Markdown>
+              </details>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
 async function Article({ params }: Props) {
   const { slug } = await params;
   const guide = await getGuide(slug);
@@ -56,6 +88,7 @@ async function Article({ params }: Props) {
   const summary = localize(guide.description, locale);
   const body = localize(guide.notes, locale);
   const toc = tableOfContents(body);
+  const { before, faq, after } = splitFaq(body);
   const href = `/guides/${guide.slug}`;
   const category = guide.category.value;
   const day = (iso: string) =>
@@ -88,6 +121,7 @@ async function Article({ params }: Props) {
         item: absoluteUrl(localePath(item.path, locale)),
       })),
     },
+    ...(faq && faq.items.length > 0 ? [faqPageData(faq.items)] : []),
   ];
   return (
     <article className="sheet p-4 sm:p-[1.625rem]">
@@ -128,7 +162,13 @@ async function Article({ params }: Props) {
         </nav>
       )}
 
-      {body ? (
+      {faq ? (
+        <>
+          {before && <Markdown className="mt-6">{before}</Markdown>}
+          <FaqBlock faq={faq} />
+          {after && <Markdown className="mt-8">{after}</Markdown>}
+        </>
+      ) : body ? (
         <Markdown className="mt-6">{body}</Markdown>
       ) : (
         <p className="mt-6 text-muted">{t("guides.noBody")}</p>
