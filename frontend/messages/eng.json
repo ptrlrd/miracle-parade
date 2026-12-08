@@ -1246,6 +1246,10 @@
         "title": "Friend board",
         "body": "Share your Star Code and find players to add on your server."
       },
+      "discord": {
+        "title": "Discord bot",
+        "body": "Add Mobai to your server to look up anything from the wiki in chat."
+      },
       "calls": {
         "title": "Starsea Call tracker",
         "body": "Count your calls per pool, see the next guarantee and what you still need."
@@ -1911,5 +1915,39 @@
     },
     "noReady": "Nothing yet with only what you picked.",
     "noAlmost": "Nothing is exactly one away."
+  },
+  "discordBot": {
+    "pageTitle": "Mobai, a Petit Planet Discord Bot",
+    "title": "Mobai, the Discord bot",
+    "lead": "Mobai brings the Miracle Parade wiki into your Discord server. Look up Neighbors, creatures, furniture, recipes and guides with a slash command, see what you can catch this hour, and get official Petit Planet news posted to a channel.",
+    "add": "Add Mobai to your server",
+    "join": "Join our Discord",
+    "addNote": "Adding the bot needs the Manage Server permission on the server you pick. Questions or ideas for it are welcome in our Discord.",
+    "lookupsTitle": "Lookup commands",
+    "lookupsLead": "Start typing a name and Discord suggests matches. Every answer is a short card that links to the full page here.",
+    "timelyTitle": "What is happening now",
+    "extrasTitle": "Also included",
+    "commands": {
+      "lookup": "Search everything on the wiki at once.",
+      "neighbor": "A Neighbor's galaxy, birthday, how to meet them and the gifts they love.",
+      "creature": "A fish, insect or shore-dweller: rarity, sell price, and the hours and places it appears.",
+      "item": "A crop, fruit or material, with its sell price and where it comes from.",
+      "furniture": "A furniture piece: size, prices, set and the recipe that makes it.",
+      "clothing": "A clothing piece and how to get it.",
+      "recipe": "What a cooking or crafting recipe makes and what it needs.",
+      "guide": "Find a guide by its title.",
+      "catchnow": "Creatures you can catch at this hour on your server, rarest first.",
+      "market": "The crops featured in the current Greenmarket window.",
+      "birthdays": "The next Neighbor birthdays.",
+      "codes": "Redeem codes players have reported, each linking to the official redeem page.",
+      "reset": "How long until the daily reset on your server.",
+      "news": "The latest official Petit Planet news."
+    },
+    "extras": {
+      "official": "Official news in a channel: new HoYoverse announcements and official Petit Planet posts, sent to the news channel you choose.",
+      "moderation": "Moderation tools for server staff: warnings, automod, audit logs, and welcome messages.",
+      "community": "Polls, reminders, suggestions and scheduled announcements."
+    },
+    "unofficial": "Mobai is an unofficial fan project and is not affiliated with HoYoverse. Its game data comes from the public Miracle Parade API."
   }
 }
