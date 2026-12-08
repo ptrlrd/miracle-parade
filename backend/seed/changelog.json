@@ -4,6 +4,13 @@
   "datasets": {
     "site-changes": [
       {
+        "date": "2026-12-08",
+        "title": {
+          "eng": "New tool: Starsea Call tracker, to count your calls, see the next guarantee and plan what to get"
+        },
+        "href": "/tools/starsea-call-tracker"
+      },
+      {
         "date": "2026-12-07",
         "title": {
           "eng": "New tool: friend board, to share your Star Code and find players to add"
