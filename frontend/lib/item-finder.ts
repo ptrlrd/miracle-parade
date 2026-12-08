@@ -173,7 +173,7 @@ export function requestSubjects(request: string, details: string): string[] {
 }
 
 export function ingredientGroups(text: string): string[][] {
-  return text
+  const groups = text
     .split("+")
     .map((part) =>
       part
@@ -182,6 +182,13 @@ export function ingredientGroups(text: string): string[][] {
         .filter(Boolean),
     )
     .filter((group) => group.length > 0);
+  const joined = new Map(
+    groups.filter((group) => group.length > 1).map((group) => [group.join(" "), group] as const),
+  );
+  return groups.flatMap((group) => {
+    const parts = group.length === 1 ? joined.get(group[0]) : undefined;
+    return parts ? parts.map((name) => [name]) : [group];
+  });
 }
 
 export function buildFinderIndex({ entities, tables, locale, formatNumber }: FinderInput): FinderItem[] {

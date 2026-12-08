@@ -6,6 +6,13 @@
       {
         "date": "2026-12-08",
         "title": {
+          "eng": "Recipe finder: six dishes no longer ask for a made-up Veggie Meat Dish ingredient"
+        },
+        "href": "/tools/recipe-finder"
+      },
+      {
+        "date": "2026-12-08",
+        "title": {
           "eng": "New guide: your first week, day by day, with what unlocks when and where the story waits"
         },
         "href": "/guides/first-week-walkthrough"
