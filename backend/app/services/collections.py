@@ -1,20 +1,49 @@
+from datetime import UTC, datetime
 from typing import Any
 
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.models import Entity, User
+from app.models import BotReport, Entity, User
 from app.services.editing import SCOPE_COLLECTIONS, Actor, Forbidden
 
 TRACKED_KINDS = ("neighbor", "critter", "crop", "forage", "furniture", "clothing", "recipe")
 LOOKUPS_PER_MINUTE = 120
+REPORTS_PER_MINUTE = 6
+REPORT_STALE_MINUTES = 30
+
+
+def _require_discord_bot(actor: Actor) -> None:
+    if not actor.is_bot or SCOPE_COLLECTIONS not in actor.scopes:
+        raise Forbidden("This key cannot do that.")
+
+
+def save_report(session: Session, actor: Actor, name: str, data: dict[str, Any]) -> None:
+    _require_discord_bot(actor)
+    report = session.get(BotReport, name)
+    if report is None:
+        report = BotReport(name=name)
+        session.add(report)
+    report.data = data
+    report.reported_at = datetime.now(UTC)
+
+
+def latest_report(session: Session, name: str) -> dict[str, Any] | None:
+    report = session.get(BotReport, name)
+    if report is None:
+        return None
+    age = (datetime.now(UTC) - report.reported_at).total_seconds() / 60
+    return {
+        **report.data,
+        "reportedAt": report.reported_at.isoformat(),
+        "stale": age > REPORT_STALE_MINUTES,
+    }
 
 
 def collection_for_discord(
     session: Session, actor: Actor, discord_id: str
 ) -> dict[str, Any] | None:
-    if not actor.is_bot or SCOPE_COLLECTIONS not in actor.scopes:
-        raise Forbidden("This key cannot read collections.")
+    _require_discord_bot(actor)
     user = session.scalar(select(User).where(User.discord_id == discord_id, User.is_bot.is_(False)))
     if user is None:
         return None

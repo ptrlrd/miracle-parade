@@ -5,7 +5,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.models import PushSubscription, Revision, User, UserSession
-from app.services import insights
+from app.services import collections, insights
 from app.services.editing import Actor, Forbidden
 
 SIGNUP_DAYS = 14
@@ -63,4 +63,5 @@ def site_stats(session: Session, actor: Actor) -> dict[str, Any]:
         },
         "signups": [{"date": str(date), "count": count} for date, count in signups],
         "insights": insights.report(session),
+        "discordBot": collections.latest_report(session, "mobai"),
     }

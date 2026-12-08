@@ -214,6 +214,45 @@ export function SiteStatsPanel() {
             />
             <p className="mt-3 text-fine text-muted">{t("countNote")}</p>
           </section>
+          <section>
+            <h3 className="mb-1.5">{t("bot")}</h3>
+            {stats.discordBot ? (
+              <>
+                <RuledList>
+                  <RuledRow label={t("botServers")}>{format.number(stats.discordBot.servers)}</RuledRow>
+                  <RuledRow label={t("botMembers")}>{format.number(stats.discordBot.members)}</RuledRow>
+                  <RuledRow label={t("botCommandsDay")}>{format.number(stats.discordBot.commandsDay)}</RuledRow>
+                  <RuledRow label={t("botCommandsWeek")}>{format.number(stats.discordBot.commandsWeek)}</RuledRow>
+                  <RuledRow label={t("botReported")}>
+                    {format.dateTime(new Date(stats.discordBot.reportedAt), {
+                      dateStyle: "medium",
+                      timeStyle: "short",
+                    })}
+                  </RuledRow>
+                </RuledList>
+                {stats.discordBot.stale && <p className="mt-2 text-small font-bold">{t("botStale")}</p>}
+                <CountTable
+                  caption={t("botLargest")}
+                  head={[t("botServer"), t("botMembers")]}
+                  rows={stats.discordBot.largestServers.map((row) => [
+                    <span key={row.name} className="break-all">
+                      {row.name}
+                    </span>,
+                    format.number(row.members),
+                  ])}
+                  empty={t("botNone")}
+                />
+                <CountTable
+                  caption={t("botTopCommands")}
+                  head={[t("botCommand"), t("searched")]}
+                  rows={stats.discordBot.topCommands.map(([name, count]) => [`/${name}`, format.number(count)])}
+                  empty={t("botNone")}
+                />
+              </>
+            ) : (
+              <p className="text-small text-muted">{t("botNone")}</p>
+            )}
+          </section>
         </>
       )}
     </div>

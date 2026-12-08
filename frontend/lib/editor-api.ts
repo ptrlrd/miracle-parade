@@ -170,6 +170,21 @@ export interface SiteStats {
     languages: { lang: string; views: number }[];
     searches: { week: number; top: SearchTotal[]; empty: SearchTotal[] };
   };
+  discordBot: BotReport | null;
+}
+
+export interface BotReport {
+  servers: number;
+  members: number;
+  commandsDay: number;
+  commandsWeek: number;
+  topCommands: [string, number][];
+  largestServers: { name: string; members: number }[];
+  latencyMs: number;
+  startedAt: string;
+  version: string;
+  reportedAt: string;
+  stale: boolean;
 }
 
 export interface SearchTotal {

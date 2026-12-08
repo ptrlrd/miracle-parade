@@ -239,3 +239,13 @@ class SearchDay(Base):
     searches: Mapped[int] = mapped_column(Integer, default=0)
     empty: Mapped[int] = mapped_column(Integer, default=0)
     clicked: Mapped[int] = mapped_column(Integer, default=0)
+
+
+class BotReport(Base):
+    __tablename__ = "bot_reports"
+
+    name: Mapped[str] = mapped_column(Text, primary_key=True)
+    data: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict)
+    reported_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
