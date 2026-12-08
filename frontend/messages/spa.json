@@ -930,6 +930,10 @@
     "removal": {
       "title": "Eliminación",
       "body": "Pídeselo a un administrador en el servidor de Discord de Miracle Parade y tu cuenta se eliminará."
+    },
+    "friendCard": {
+      "title": "Tablón de amigos",
+      "body": "Una tarjeta de amigo guarda lo que escribes en ella y es pública hasta que caduca o la eliminas."
     }
   },
   "about": {
@@ -1193,6 +1197,10 @@
       "crafting": {
         "title": "Calculadora de fabricación",
         "body": "Elige muebles, un conjunto entero o platos y obtén una sola lista con todos los materiales que necesitas."
+      },
+      "friends": {
+        "title": "Tablón de amigos",
+        "body": "Comparte tu código estelar y encuentra jugadores para añadir en tu servidor."
       }
     }
   },
@@ -1604,5 +1612,75 @@
     "noMatch": "No hay coincidencias. Revisa la ortografía o prueba con un nombre más corto.",
     "showMore": "Mostrar {count} más",
     "note": "Los ingredientes de los platos aparecen tal como los nombra el juego, así que un ingrediente general como Fruta o Verduras significa cualquier objeto de ese tipo."
+  },
+  "friendBoard": {
+    "title": "Tablón de amigos",
+    "pageTitle": "Códigos de amigo de Petit Planet: comparte tu código estelar y encuentra jugadores para añadir",
+    "lead": "Publica tu código estelar para que otros jugadores puedan añadirte o visitar tu planeta, y encuentra jugadores en tu servidor. Para leer el tablón no hace falta cuenta.",
+    "rulesTitle": "Reglas del tablón",
+    "rules": {
+      "one": "Una tarjeta por cuenta. Si publicas otra vez, se reemplaza.",
+      "expires": "Una tarjeta se retira 14 días después de la última vez que la guardaste. Guárdala de nuevo para mantenerla.",
+      "links": "Sin enlaces, direcciones web ni menciones con @.",
+      "kind": "Sé amable. Las tarjetas que no lo son se quitan.",
+      "shown": "Una tarjeta muestra solo lo que escribes en ella, nunca tu nombre de Discord."
+    },
+    "yours": "Tu tarjeta",
+    "checking": "Comprobando tu cuenta…",
+    "signInLead": "Inicia sesión con Discord para publicar tu tarjeta. Tu nombre de Discord nunca se muestra en el tablón.",
+    "signIn": "Iniciar sesión con Discord",
+    "unavailable": "El inicio de sesión no está disponible en este momento, así que no se pueden publicar tarjetas.",
+    "starCode": "Código estelar",
+    "starCodeHint": "El código que otros jugadores introducen en el juego para añadirte o visitarte.",
+    "name": "Nombre en el juego (opcional)",
+    "server": "Servidor",
+    "chooseServer": "Elige un servidor",
+    "galaxy": "Galaxia",
+    "chooseGalaxy": "Elige una galaxia",
+    "note": "Nota (opcional)",
+    "notePlaceholder": "¿Qué estás buscando?",
+    "post": "Publicar mi tarjeta",
+    "update": "Actualizar mi tarjeta",
+    "saving": "Guardando…",
+    "delete": "Eliminar mi tarjeta",
+    "deleteYes": "Sí, eliminarla",
+    "keep": "Conservarla",
+    "saved": "Tu tarjeta está en el tablón.",
+    "deleted": "Tu tarjeta se eliminó.",
+    "expires": "En el tablón hasta el {date}. Guárdala de nuevo para mantenerla más tiempo.",
+    "errors": {
+      "code": "Un código estelar tiene de 4 a 24 letras, dígitos o guiones.",
+      "server": "Elige tu servidor.",
+      "galaxy": "Elige tu galaxia.",
+      "nameLong": "El nombre puede tener hasta 20 caracteres.",
+      "noteLong": "La nota puede tener hasta 120 caracteres.",
+      "characters": "Los nombres y las notas no pueden tener caracteres ocultos ni de control.",
+      "mention": "Los nombres y las notas no pueden tener menciones con @.",
+      "link": "Los nombres y las notas no pueden tener enlaces ni direcciones web.",
+      "slow": "Guardaste demasiadas veces. Espera un minuto e inténtalo de nuevo.",
+      "signedOut": "Se cerró tu sesión. Inicia sesión de nuevo para guardar.",
+      "refused": "La tarjeta no se aceptó. Revísala e inténtalo de nuevo.",
+      "failed": "Algo salió mal. Inténtalo de nuevo."
+    },
+    "board": "Tarjetas",
+    "filterServer": "Servidor",
+    "allServers": "Todos los servidores",
+    "filterGalaxy": "Galaxia",
+    "allGalaxies": "Todas las galaxias",
+    "count": "{count, plural, one {# tarjeta} other {# tarjetas}}",
+    "capped": "Se muestran las {count} tarjetas más recientes.",
+    "loading": "Cargando tarjetas…",
+    "empty": "Aún no hay tarjetas aquí. Publica la primera.",
+    "emptyFiltered": "Ninguna tarjeta coincide. Prueba con otro servidor u otra galaxia.",
+    "unreachable": "El tablón no está disponible en este momento.",
+    "retry": "Reintentar",
+    "noName": "Jugador sin nombre",
+    "mine": "Tuya",
+    "posted": "Publicada: {date}",
+    "copy": "Copiar el código estelar {code}",
+    "copied": "Copiado",
+    "remove": "Quitar",
+    "removeYes": "Sí, quitarla",
+    "removeFailed": "No se pudo quitar la tarjeta. Inténtalo de nuevo."
   }
 }

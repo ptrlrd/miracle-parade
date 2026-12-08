@@ -930,6 +930,10 @@
     "removal": {
       "title": "Silme",
       "body": "Miracle Parade Discord sunucusunda bir yöneticiye söyle, hesabın silinsin."
+    },
+    "friendCard": {
+      "title": "Arkadaş panosu",
+      "body": "Arkadaş kartı, üzerine yazdıklarını saklar ve süresi dolana ya da sen silene kadar herkese açıktır."
     }
   },
   "about": {
@@ -1193,6 +1197,10 @@
       "crafting": {
         "title": "Üretim hesaplayıcı",
         "body": "Mobilya, bütün bir set veya yemek seç; gereken tüm malzemeleri tek bir listede gör."
+      },
+      "friends": {
+        "title": "Arkadaş panosu",
+        "body": "Yıldız Kodunu paylaş ve sunucunda ekleyebileceğin oyuncuları bul."
       }
     }
   },
@@ -1604,5 +1612,75 @@
     "noMatch": "Eşleşen bir şey yok. Yazımı kontrol et veya daha kısa bir ad dene.",
     "showMore": "{count} tane daha göster",
     "note": "Yemek malzemeleri oyundaki adlarıyla listelenir; bu yüzden Meyve veya Sebze gibi genel bir malzeme, o türden herhangi bir eşya anlamına gelir."
+  },
+  "friendBoard": {
+    "title": "Arkadaş panosu",
+    "pageTitle": "Petit Planet arkadaş kodları: Yıldız Kodunu paylaş ve ekleyebileceğin oyuncuları bul",
+    "lead": "Diğer oyuncuların seni ekleyebilmesi veya gezegenini ziyaret edebilmesi için Yıldız Kodunu paylaş ve sunucundaki oyuncuları bul. Panoyu okumak için hesap gerekmez.",
+    "rulesTitle": "Pano kuralları",
+    "rules": {
+      "one": "Hesap başına bir kart. Yeniden paylaşırsan eskisinin yerini alır.",
+      "expires": "Kart, son kaydettiğinden 14 gün sonra panodan kalkar. Panoda kalması için tekrar kaydet.",
+      "links": "Bağlantı, web adresi veya @ ile bahsetme yok.",
+      "kind": "Nazik ol. Nazik olmayan kartlar kaldırılır.",
+      "shown": "Kart yalnızca üzerine yazdıklarını gösterir, Discord adını asla göstermez."
+    },
+    "yours": "Kartın",
+    "checking": "Hesabın kontrol ediliyor…",
+    "signInLead": "Kartını paylaşmak için Discord ile oturum aç. Discord adın panoda asla gösterilmez.",
+    "signIn": "Discord ile oturum aç",
+    "unavailable": "Oturum açma hizmetine şu anda ulaşılamıyor, bu yüzden kart paylaşılamıyor.",
+    "starCode": "Yıldız Kodu",
+    "starCodeHint": "Diğer oyuncuların seni eklemek veya ziyaret etmek için oyunda girdiği kod.",
+    "name": "Oyun içi ad (isteğe bağlı)",
+    "server": "Sunucu",
+    "chooseServer": "Sunucu seç",
+    "galaxy": "Galaksi",
+    "chooseGalaxy": "Galaksi seç",
+    "note": "Not (isteğe bağlı)",
+    "notePlaceholder": "Ne arıyorsun?",
+    "post": "Kartımı paylaş",
+    "update": "Kartımı güncelle",
+    "saving": "Kaydediliyor…",
+    "delete": "Kartımı sil",
+    "deleteYes": "Evet, sil",
+    "keep": "Kalsın",
+    "saved": "Kartın panoda.",
+    "deleted": "Kartın silindi.",
+    "expires": "{date} tarihine kadar panoda. Daha uzun kalması için tekrar kaydet.",
+    "errors": {
+      "code": "Yıldız Kodu 4 ila 24 harf, rakam veya tireden oluşur.",
+      "server": "Sunucunu seç.",
+      "galaxy": "Galaksini seç.",
+      "nameLong": "Ad en fazla 20 karakter olabilir.",
+      "noteLong": "Not en fazla 120 karakter olabilir.",
+      "characters": "Adlarda ve notlarda gizli karakterler veya kontrol karakterleri olamaz.",
+      "mention": "Adlarda ve notlarda @ ile bahsetme olamaz.",
+      "link": "Adlarda ve notlarda bağlantı veya web adresi olamaz.",
+      "slow": "Çok fazla kaydettin. Bir dakika bekle, sonra tekrar dene.",
+      "signedOut": "Oturumun kapanmış. Kaydetmek için tekrar oturum aç.",
+      "refused": "Kart kabul edilmedi. Kontrol et ve tekrar dene.",
+      "failed": "Bir şeyler ters gitti. Tekrar dene."
+    },
+    "board": "Kartlar",
+    "filterServer": "Sunucu",
+    "allServers": "Tüm sunucular",
+    "filterGalaxy": "Galaksi",
+    "allGalaxies": "Tüm galaksiler",
+    "count": "{count, plural, other {# kart}}",
+    "capped": "En yeni {count} kart gösteriliyor.",
+    "loading": "Kartlar yükleniyor…",
+    "empty": "Burada henüz kart yok. İlk paylaşan sen ol.",
+    "emptyFiltered": "Eşleşen kart yok. Başka bir sunucu veya galaksi dene.",
+    "unreachable": "Panoya şu anda ulaşılamıyor.",
+    "retry": "Tekrar dene",
+    "noName": "Adsız oyuncu",
+    "mine": "Senin",
+    "posted": "Paylaşıldı: {date}",
+    "copy": "Yıldız Kodunu kopyala: {code}",
+    "copied": "Kopyalandı",
+    "remove": "Kaldır",
+    "removeYes": "Evet, kaldır",
+    "removeFailed": "Kart kaldırılamadı. Tekrar dene."
   }
 }

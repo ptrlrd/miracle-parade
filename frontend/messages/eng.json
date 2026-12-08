@@ -943,6 +943,10 @@
       "title": "Edits",
       "body": "Changes you make to the wiki are public and show your Discord username."
     },
+    "friendCard": {
+      "title": "Friend board",
+      "body": "A friend card stores what you type on it and is public until it expires or you delete it."
+    },
     "api": {
       "title": "Rate limits",
       "body": "To stop abuse, the server counts requests per network address for one minute at a time. Ordinary server logs may also record addresses for a short time."
@@ -1217,6 +1221,10 @@
       "crafting": {
         "title": "Crafting calculator",
         "body": "Pick furniture, a whole set or dishes and get one list of every material you need."
+      },
+      "friends": {
+        "title": "Friend board",
+        "body": "Share your Star Code and find players to add on your server."
       }
     }
   },
@@ -1628,5 +1636,75 @@
     "noMatch": "Nothing matches. Check the spelling or try a shorter name.",
     "showMore": "Show {count} more",
     "note": "Dish ingredients are listed the way the game names them, so a broad ingredient such as Fruit or Vegetables means any item of that kind."
+  },
+  "friendBoard": {
+    "title": "Friend board",
+    "pageTitle": "Petit Planet friend codes: share your Star Code and find players to add",
+    "lead": "Post your Star Code so other players can add you or visit your planet, and find players on your server. Reading the board needs no account.",
+    "rulesTitle": "Board rules",
+    "rules": {
+      "one": "One card per account. Posting again replaces it.",
+      "expires": "A card comes down 14 days after you last saved it. Save it again to keep it up.",
+      "links": "No links, web addresses or @ mentions.",
+      "kind": "Be kind. Cards that are not get removed.",
+      "shown": "A card shows only what you type on it, never your Discord name."
+    },
+    "yours": "Your card",
+    "checking": "Checking your account…",
+    "signInLead": "Sign in with Discord to post your card. Your Discord name is never shown on the board.",
+    "signIn": "Sign in with Discord",
+    "unavailable": "Sign-in is not reachable right now, so cards cannot be posted.",
+    "starCode": "Star Code",
+    "starCodeHint": "The code other players enter in the game to add or visit you.",
+    "name": "In-game name (optional)",
+    "server": "Server",
+    "chooseServer": "Choose a server",
+    "galaxy": "Galaxy",
+    "chooseGalaxy": "Choose a galaxy",
+    "note": "Note (optional)",
+    "notePlaceholder": "What are you looking for?",
+    "post": "Post my card",
+    "update": "Update my card",
+    "saving": "Saving…",
+    "delete": "Delete my card",
+    "deleteYes": "Yes, delete it",
+    "keep": "Keep it",
+    "saved": "Your card is on the board.",
+    "deleted": "Your card was deleted.",
+    "expires": "On the board until {date}. Save it again to keep it longer.",
+    "errors": {
+      "code": "A Star Code is 4 to 24 letters, digits or dashes.",
+      "server": "Choose your server.",
+      "galaxy": "Choose your galaxy.",
+      "nameLong": "The name can be up to 20 characters.",
+      "noteLong": "The note can be up to 120 characters.",
+      "characters": "Names and notes cannot have hidden or control characters.",
+      "mention": "Names and notes cannot have @ mentions.",
+      "link": "Names and notes cannot have links or web addresses.",
+      "slow": "Too many saves. Wait a minute and try again.",
+      "signedOut": "You are signed out. Sign in again to save.",
+      "refused": "The card was not accepted. Check it and try again.",
+      "failed": "Something went wrong. Try again."
+    },
+    "board": "Cards",
+    "filterServer": "Server",
+    "allServers": "All servers",
+    "filterGalaxy": "Galaxy",
+    "allGalaxies": "All galaxies",
+    "count": "{count, plural, one {# card} other {# cards}}",
+    "capped": "Showing the {count} newest cards.",
+    "loading": "Loading cards…",
+    "empty": "No cards here yet. Be the first to post one.",
+    "emptyFiltered": "No cards match. Try another server or galaxy.",
+    "unreachable": "The board is not reachable right now.",
+    "retry": "Try again",
+    "noName": "Unnamed player",
+    "mine": "Yours",
+    "posted": "Posted {date}",
+    "copy": "Copy Star Code {code}",
+    "copied": "Copied",
+    "remove": "Remove",
+    "removeYes": "Yes, remove it",
+    "removeFailed": "The card could not be removed. Try again."
   }
 }
