@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { DEFAULT_LOCALE, isLocale } from "@/i18n/locales";
-import { hasEntityPage, movedEntitySlug } from "@/lib/api";
+import { hasCommunitySection, hasEntityPage, movedEntitySlug } from "@/lib/api";
+import { COMMUNITY_ROOT } from "@/lib/community";
 import { ROUTE_SEGMENTS } from "@/lib/entity-links";
 import { findSystem } from "@/lib/systems";
 
@@ -13,6 +14,7 @@ const DETAIL_SEGMENTS = [...ROUTE_SEGMENTS, "guides", "news"] as const;
 type DetailSegment = (typeof DETAIL_SEGMENTS)[number];
 const DETAIL = new RegExp(`^/(${DETAIL_SEGMENTS.join("|")})/([^/]+)/?$`);
 const SYSTEM = /^\/systems\/([^/]+)\/?$/;
+const COMMUNITY = new RegExp(`^${COMMUNITY_ROOT}/([^/]+)(?:/([^/]+))?/?$`);
 
 export async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
@@ -36,6 +38,23 @@ export async function proxy(req: NextRequest) {
     }
     url.pathname = `/${locale}${MISSING_PATH}`;
     return NextResponse.rewrite(url, rewritten(req));
+  }
+
+  const community = COMMUNITY.exec(path);
+  if (community) {
+    const section = safeDecode(community[1]);
+    const indexed = community[2] ? `${section}/${safeDecode(community[2])}` : null;
+    const known = indexed ? await hasEntityPage("wiki", indexed) : await hasCommunitySection(section);
+    if (!known) {
+      const url = req.nextUrl.clone();
+      const moved = indexed ? await movedEntitySlug("wiki", indexed) : null;
+      if (moved) {
+        url.pathname = `${isLocale(first) ? `/${first}` : ""}${COMMUNITY_ROOT}/${moved}`;
+        return NextResponse.redirect(url, 307);
+      }
+      url.pathname = `/${locale}${MISSING_PATH}`;
+      return NextResponse.rewrite(url, rewritten(req));
+    }
   }
 
   const system = SYSTEM.exec(path);

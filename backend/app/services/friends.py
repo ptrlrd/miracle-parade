@@ -1,6 +1,5 @@
 import logging
 import re
-import unicodedata
 import uuid
 from datetime import UTC, datetime, timedelta
 from typing import Any
@@ -9,6 +8,7 @@ from sqlalchemy import delete, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
+from app import plaintext
 from app.models import FriendCard
 from app.services.editing import Actor, Forbidden, Invalid, NotFound
 from app.services.stats import require_admin
@@ -24,16 +24,6 @@ NOTE_MAX = 120
 SAVES_PER_MINUTE = 5
 
 STAR_CODE = re.compile(r"[A-Z0-9][A-Z0-9-]{2,22}[A-Z0-9]")
-TLDS = (
-    "com|net|org|gg|io|me|co|xyz|ru|cn|jp|kr|de|fr|uk|tv|ly|app|dev|info|link|site|top|club|"
-    "shop|online|biz|cc|to|us|eu|tw|hk|id|vn|th|br|es|it|tr|in|live|fun|vip|page|store"
-)
-LINK = re.compile(rf"https?:|://|www\.|discord\.gg|discord\.com|[a-z0-9]\.(?:{TLDS})(?![a-z0-9])")
-HIDDEN_CATEGORIES = ("Cc", "Cf", "Zl", "Zp", "Co", "Cs", "Cn")
-STACKED_MARKS = re.compile(
-    "[\u0300-\u036f\u0483-\u0489\u1ab0-\u1aff\u1dc0-\u1dff\u20d0-\u20ff\ufe20-\ufe2f]{2,}"
-)
-DOT_LOOKALIKES = str.maketrans(dict.fromkeys("\u3002\uff61\u2024\u00b7\u2027", "."))
 
 
 def clean_star_code(value: str) -> str:
@@ -44,16 +34,13 @@ def clean_star_code(value: str) -> str:
 
 
 def clean_text(value: str, limit: int, label: str) -> str:
-    text = " ".join(unicodedata.normalize("NFKC", value).split())
-    hidden = any(unicodedata.category(char) in HIDDEN_CATEGORIES for char in text)
-    if hidden or STACKED_MARKS.search(text):
+    text = plaintext.tidy(value)
+    if plaintext.has_unusable_characters(text):
         raise Invalid(f"The {label} has characters that cannot be used.")
     if len(text) > limit:
         raise Invalid(f"The {label} can be up to {limit} characters.")
-    if "@" in text:
-        raise Invalid(f"The {label} cannot have an @ mention.")
-    if LINK.search(text.lower().translate(DOT_LOOKALIKES)):
-        raise Invalid(f"The {label} cannot have a link or a web address.")
+    if objection := plaintext.contact_objection(text):
+        raise Invalid(f"The {label} {objection}.")
     return text
 
 

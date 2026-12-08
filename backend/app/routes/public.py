@@ -61,6 +61,7 @@ def index() -> dict[str, Any]:
         "datasets": ["calendar", "news", "official-posts"],
         "news": "/v1/news",
         "officialPosts": "/v1/official-posts",
+        "communitySections": "/v1/community-sections",
         "export": "/v1/export",
     }
 
@@ -214,6 +215,16 @@ def official_posts(
 
 
 @router.get(
+    "/community-sections",
+    description="The sections started by contributors, oldest first: `slug`, `name` and "
+    "`count`, the number of public pages in it. A section exists once it has one public "
+    "page. List its pages with `/page?section={slug}`.",
+)
+def community_sections(db: Session = Depends(get_session)) -> list[dict[str, Any]]:
+    return public.community_sections(db)
+
+
+@router.get(
     "/datasets",
     description="Every data table: its key, title and row count. Fetch one at `/datasets/{key}`.",
 )
@@ -260,6 +271,11 @@ def list_entities(
     q: str | None = Query(None, max_length=80),
     locale: str | None = None,
     category: str | None = Query(None, max_length=40),
+    section: str | None = Query(
+        None,
+        max_length=40,
+        description="For `page` only: the slug of one community section.",
+    ),
     sort: Literal["default", "name"] = "default",
     limit: int | None = Query(None, ge=1, le=1000),
     offset: int = Query(0, ge=0),
@@ -275,6 +291,7 @@ def list_entities(
         q=q,
         locale=_locale(locale),
         category=category,
+        section=section,
         sort=sort,
         limit=limit,
         offset=offset,

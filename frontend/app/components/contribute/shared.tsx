@@ -209,8 +209,9 @@ export function RevisionCard({
   const entryName = useEntryName();
   const { entity } = revision;
   const proposed = revision.diff.find((change) => change.path === "name.eng")?.after;
+  const written = entity.kind === "guide" || entity.kind === "page";
   const name =
-    (entity.kind as string) === "guide" && !entity.name?.eng && typeof proposed === "string"
+    written && !entity.name?.eng && typeof proposed === "string"
       ? proposed
       : entryName(entity.name);
   const when = format.dateTime(new Date(revision.createdAt), {
@@ -224,7 +225,7 @@ export function RevisionCard({
         {showEntry && (
           <h3 className="mr-1 min-w-0 text-subhead break-words">
             {entity.visibility === "public" && entity.slug ? (
-              <Link href={entityHref({ kind: entity.kind, slug: entity.slug })} className="link">
+              <Link href={entityHref({ ...entity, slug: entity.slug })} className="link">
                 {name}
               </Link>
             ) : (
@@ -233,6 +234,7 @@ export function RevisionCard({
           </h3>
         )}
         {showEntry && <Tag>{k(entity.kind)}</Tag>}
+        {entity.section && <Tag>{t("add.inSection", { section: entity.section })}</Tag>}
         {revision.action !== "edit" && <Tag>{t(`action.${revision.action}`)}</Tag>}
         <StatusChip status={revision.status} />
         <span className="text-fine text-muted">

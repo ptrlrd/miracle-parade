@@ -9,6 +9,7 @@ import {
   query as buildQuery,
   type SlugIndex,
 } from "@/lib/backend";
+import { readCommunitySections, sectionSlugsIn, type CommunitySection } from "@/lib/community";
 import {
   entityHref,
   ROUTE_SEGMENTS,
@@ -183,12 +184,11 @@ export async function getGalleryEntity(slug: string): Promise<GalleryEntity | nu
   return null;
 }
 
-export async function hasEntityPage(
-  segment: RouteSegment | "guides" | "news",
-  slug: string,
-): Promise<boolean> {
+export type DetailSegment = RouteSegment | "guides" | "news" | "wiki";
+
+export async function hasEntityPage(segment: DetailSegment, slug: string): Promise<boolean> {
   if (remote()) return (await getSlugIndex()).sets[segment]?.has(slug) ?? false;
-  if (segment === "guides" || segment === "news") return false;
+  if (segment === "guides" || segment === "news" || segment === "wiki") return false;
   return SEGMENT_KINDS[segment].some((kind) =>
     (PUBLIC[kind] as Entity[]).some((e) => e.slug === slug),
   );
@@ -214,12 +214,14 @@ export async function sectionCounts(): Promise<SectionCounts> {
   );
 }
 
-export async function movedEntitySlug(
-  segment: RouteSegment | "guides" | "news",
-  slug: string,
-): Promise<string | null> {
+export async function movedEntitySlug(segment: DetailSegment, slug: string): Promise<string | null> {
   if (!remote()) return null;
   return (await getSlugIndex()).data.redirects[segment]?.[slug] ?? null;
+}
+
+export async function hasCommunitySection(slug: string): Promise<boolean> {
+  if (!remote()) return false;
+  return sectionSlugsIn((await getSlugIndex()).data.slugs.wiki ?? []).includes(slug);
 }
 
 
@@ -477,4 +479,44 @@ export async function listGuides(): Promise<Guide[]> {
 export async function getGuide(slug: string): Promise<Guide | null> {
   if (!remote()) return null;
   return backendGet<Guide>(`/api/guide/${encodeURIComponent(slug)}`);
+}
+
+
+export interface CommunityPage {
+  id: string;
+  slug: string;
+  kind: "page";
+  name: Localized;
+  description: Localized;
+  notes?: Localized;
+  section: string;
+  sectionSlug: string;
+  createdAt: string;
+  updatedAt: string;
+  authors: string[];
+}
+
+export async function listCommunitySections(
+  opts: { fresh?: boolean } = {},
+): Promise<CommunitySection[]> {
+  if (!remote()) return [];
+  const get = opts.fresh ? backendGetFresh : backendGetShared;
+  try {
+    return readCommunitySections(await get("/api/community-sections"));
+  } catch {
+    return [];
+  }
+}
+
+export async function listCommunityPages(section: string): Promise<CommunityPage[]> {
+  if (!remote()) return [];
+  const path = `/api/page${buildQuery({ section })}`;
+  const pages = (await backendGet<CommunityPage[]>(path)) ?? [];
+  return [...pages].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+}
+
+export async function getCommunityPage(section: string, slug: string): Promise<CommunityPage | null> {
+  if (!remote()) return null;
+  const page = await backendGet<CommunityPage>(`/api/page/${encodeURIComponent(slug)}`);
+  return page && page.sectionSlug === section ? page : null;
 }

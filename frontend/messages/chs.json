@@ -125,7 +125,8 @@
     "tools": "工具",
     "changelog": "更新日志",
     "search": "搜索",
-    "language": "语言"
+    "language": "语言",
+    "wiki": "社区页面"
   },
   "kinds": {
     "neighbor": "友邻",
@@ -143,7 +144,8 @@
     "outfit-set": "服装套装",
     "item": "道具",
     "islet": "星屿",
-    "guide": "攻略"
+    "guide": "攻略",
+    "page": "社区页面"
   },
   "kindsPlural": {
     "neighbor": "友邻",
@@ -161,7 +163,8 @@
     "outfit-set": "服装套装",
     "item": "道具",
     "islet": "星屿",
-    "guide": "攻略"
+    "guide": "攻略",
+    "page": "社区页面"
   },
   "critterCategory": {
     "fish": "鱼",
@@ -908,7 +911,14 @@
       "choose": "请选择…",
       "needsType": "请先选择生物种类再继续。",
       "sent": "你的条目已提交审核。编辑通过后就会显示在站点上。",
-      "published": "条目已发布。"
+      "published": "条目已发布。",
+      "somethingElse": "其他（社区页面）",
+      "section": "版块",
+      "newSection": "创建新版块…",
+      "sectionName": "新版块的名称",
+      "sectionHint": "新版块的第一个页面经编辑通过后，版块就会显示在站点上。",
+      "needsSection": "请选择一个版块，或为新版块命名：2 到 40 个字符，且至少包含一个英文字母或数字。",
+      "inSection": "版块：{section}"
     }
   },
   "developers": {
@@ -2007,5 +2017,18 @@
     },
     "noReady": "仅凭你选的东西还做不出什么。",
     "noAlmost": "没有刚好只差一种的。"
+  },
+  "wiki": {
+    "lead": "由玩家创建的版块，用来收录其他版块没有涵盖的内容。登录后任何人都可以添加页面或创建新版块。",
+    "empty": "还没有人创建社区版块。来创建第一个吧。",
+    "add": "添加页面",
+    "note": "任何使用 Discord 登录的人都可以添加或完善页面。建议经编辑审核后才会显示。",
+    "tileBlurb": "由玩家创建",
+    "sectionLead": "关于“{section}”的社区页面，由玩家撰写并持续更新。",
+    "search": "搜索这个版块",
+    "noMatches": "没有符合搜索的页面。",
+    "noBody": "这个页面还没有任何语言的正文。",
+    "footer": "社区页面由玩家撰写。",
+    "edit": "编辑这个页面"
   }
 }

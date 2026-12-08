@@ -1,4 +1,5 @@
 import type { SearchGroup, SearchResult } from "@/lib/api";
+import { COMMUNITY_ROOT, communityPageHref } from "@/lib/community";
 import type { EntityKind } from "@/types/game-data";
 
 export interface IndexEntry {
@@ -13,6 +14,7 @@ export interface IndexEntry {
   category?: string;
   biome?: string;
   output?: { kind: EntityKind; id: string };
+  sectionSlug?: string;
 }
 
 export interface PreparedEntry {
@@ -119,6 +121,13 @@ function typoPoints(item: PreparedEntry, q: string, limit: number): number {
   return hit ? TYPO : 0;
 }
 
+function entryHref(entry: IndexEntry): string {
+  if ((entry.kind as string) === "page") {
+    return entry.sectionSlug ? communityPageHref(entry.sectionSlug, entry.slug) : COMMUNITY_ROOT;
+  }
+  return `/${SECTION[entry.kind]}/${encodeURIComponent(entry.slug)}`;
+}
+
 function toResult(entry: IndexEntry): SearchResult {
   return {
     ref: { kind: entry.kind, id: entry.id },
@@ -127,7 +136,7 @@ function toResult(entry: IndexEntry): SearchResult {
     slug: entry.slug,
     name: entry.name,
     description: entry.description ?? "",
-    href: `/${SECTION[entry.kind]}/${encodeURIComponent(entry.slug)}`,
+    href: entryHref(entry),
     catalogNo: entry.catalogNo,
     art: {
       id: entry.id,

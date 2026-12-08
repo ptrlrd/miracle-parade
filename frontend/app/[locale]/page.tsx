@@ -34,6 +34,7 @@ import { Link } from "@/i18n/navigation";
 import { MOBAI_ICON_URL } from "@/lib/site";
 import {
   getGuide,
+  listCommunitySections,
   listEntities,
   listGallery,
   listSiteChanges,
@@ -45,6 +46,7 @@ import {
   ROUTE_SEGMENTS,
   type RouteSegment,
 } from "@/lib/entity-links";
+import { communitySectionHref } from "@/lib/community";
 import { localize } from "@/lib/localize";
 import { getTodayEntries } from "@/lib/today-entries";
 import { artSource } from "@/lib/placeholder-art";
@@ -142,6 +144,7 @@ export default async function HomePage() {
     getGuide(BANNER_GUIDE_SLUG),
     listSiteChanges(),
   ]);
+  const communitySections = await listCommunitySections();
   const banners = parseBanners(bannerGuide?.notes?.eng ?? "");
   const codes = redeemCodes(codeGuide?.notes?.eng ?? "");
 
@@ -275,6 +278,26 @@ export default async function HomePage() {
                       {t(
                         `home.tileBlurb.${item.key as "systems" | "data" | "guides" | "tools" | "changelog"}`,
                       )}
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+            {communitySections.map((section) => (
+              <li key={`community-${section.slug}`}>
+                <Link href={communitySectionHref(section.slug)} className={tile}>
+                  <SectionArt
+                    section="community"
+                    className="size-12 rounded-[0.875rem] sm:size-[3.75rem] sm:rounded-tile"
+                  />
+                  <span className="min-w-0">
+                    <span className={`${tileName} break-words`}>{section.name}</span>
+                    <span className={tileNote}>
+                      {t("home.pages", { count: section.count })}
+                      <span className="max-sm:hidden">
+                        <span aria-hidden> · </span>
+                        {t("wiki.tileBlurb")}
+                      </span>
                     </span>
                   </span>
                 </Link>

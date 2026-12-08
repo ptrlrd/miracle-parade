@@ -125,7 +125,8 @@
     "tools": "Công cụ",
     "changelog": "Nhật ký thay đổi",
     "search": "Tìm kiếm",
-    "language": "Ngôn ngữ"
+    "language": "Ngôn ngữ",
+    "wiki": "Trang cộng đồng"
   },
   "kinds": {
     "neighbor": "Hàng xóm",
@@ -143,7 +144,8 @@
     "outfit-set": "Bộ trang phục",
     "item": "Vật phẩm",
     "islet": "Đảo Sao",
-    "guide": "Hướng dẫn"
+    "guide": "Hướng dẫn",
+    "page": "Trang cộng đồng"
   },
   "kindsPlural": {
     "neighbor": "Hàng xóm",
@@ -161,7 +163,8 @@
     "outfit-set": "Bộ trang phục",
     "item": "Vật phẩm",
     "islet": "Đảo Sao",
-    "guide": "Hướng dẫn"
+    "guide": "Hướng dẫn",
+    "page": "Trang cộng đồng"
   },
   "critterCategory": {
     "fish": "Cá",
@@ -908,7 +911,14 @@
       "choose": "Chọn…",
       "needsType": "Hãy chọn loại sinh vật để tiếp tục.",
       "sent": "Mục của bạn đã được gửi duyệt. Nó sẽ xuất hiện trên trang khi biên tập viên chấp thuận.",
-      "published": "Mục đã được đăng."
+      "published": "Mục đã được đăng.",
+      "somethingElse": "Thứ khác (trang cộng đồng)",
+      "section": "Mục",
+      "newSection": "Lập một mục mới…",
+      "sectionName": "Tên của mục mới",
+      "sectionHint": "Mục mới sẽ xuất hiện trên trang khi biên tập viên chấp thuận trang đầu tiên của mục.",
+      "needsSection": "Hãy chọn một mục hoặc đặt tên cho mục mới: từ 2 đến 40 ký tự, có ít nhất một chữ cái không dấu hoặc một chữ số.",
+      "inSection": "Mục: {section}"
     }
   },
   "developers": {
@@ -2007,5 +2017,18 @@
     },
     "noReady": "Chưa có gì làm được chỉ với những thứ bạn đã chọn.",
     "noAlmost": "Không có gì thiếu đúng một thứ."
+  },
+  "wiki": {
+    "lead": "Các mục do người chơi lập ra, dành cho mọi thứ mà những mục khác chưa có. Ai đã đăng nhập cũng có thể thêm trang hoặc lập một mục mới.",
+    "empty": "Chưa có mục cộng đồng nào. Hãy là người đầu tiên lập một mục.",
+    "add": "Thêm trang",
+    "note": "Bất kỳ ai đăng nhập bằng Discord đều có thể thêm trang hoặc cải thiện trang. Đề xuất được biên tập viên duyệt trước khi xuất hiện.",
+    "tileBlurb": "Do người chơi lập",
+    "sectionLead": "Các trang cộng đồng về {section}, do người chơi viết và cập nhật.",
+    "search": "Tìm trong mục này",
+    "noMatches": "Không có trang nào khớp với tìm kiếm đó.",
+    "noBody": "Trang này chưa có nội dung bằng ngôn ngữ nào.",
+    "footer": "Các trang cộng đồng do người chơi viết.",
+    "edit": "Sửa trang này"
   }
 }

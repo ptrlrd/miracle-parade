@@ -49,6 +49,7 @@ FIXED_ENDPOINTS = (
     "updates",
     "news",
     "official-posts",
+    "community-sections",
     "export",
     "datasets",
     "rate-limits",

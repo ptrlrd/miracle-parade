@@ -1,5 +1,6 @@
 import { LOCALES, isLocale, type Locale } from "@/i18n/locales";
 import { backendGetShared, backendUrl, type SlugIndex } from "@/lib/backend";
+import { COMMUNITY_ROOT, communitySectionHref, sectionSlugsIn } from "@/lib/community";
 import { localePath } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import { systemPaths } from "@/lib/systems";
@@ -26,6 +27,7 @@ export const STATIC_PATHS = [
   ...systemPaths(),
   "/data",
   "/guides",
+  COMMUNITY_ROOT,
   "/tools",
   "/dailies",
   "/tools/catch-now",
@@ -50,13 +52,24 @@ export const STATIC_PATHS = [
   "/privacy",
 ];
 
+export function detailPaths(slugs: SlugIndex["slugs"]): string[] {
+  const paths: string[] = [];
+  for (const [segment, listed] of Object.entries(slugs)) {
+    if (`/${segment}` === COMMUNITY_ROOT) {
+      for (const section of sectionSlugsIn(listed)) paths.push(communitySectionHref(section));
+    }
+    for (const slug of listed) {
+      paths.push(`/${segment}/${slug.split("/").map(encodeURIComponent).join("/")}`);
+    }
+  }
+  return paths;
+}
+
 export async function sitemapPaths(): Promise<string[]> {
   const paths = [...STATIC_PATHS];
   if (!backendUrl()) return paths;
   const index = await backendGetShared<SlugIndex>("/api/slugs");
-  for (const [segment, slugs] of Object.entries(index?.slugs ?? {})) {
-    for (const slug of slugs) paths.push(`/${segment}/${encodeURIComponent(slug)}`);
-  }
+  paths.push(...detailPaths(index?.slugs ?? {}));
   const tables = await backendGetShared<{ key: string }[]>("/api/datasets");
   for (const table of tables ?? []) paths.push(`/data/${table.key}`);
   return paths;

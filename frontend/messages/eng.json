@@ -181,7 +181,8 @@
     "tools": "Tools",
     "changelog": "Changelog",
     "search": "Search",
-    "language": "Language"
+    "language": "Language",
+    "wiki": "Community pages"
   },
   "kinds": {
     "neighbor": "Neighbor",
@@ -199,7 +200,8 @@
     "outfit-set": "Outfit set",
     "item": "Item",
     "islet": "Islet",
-    "guide": "Guide"
+    "guide": "Guide",
+    "page": "Community page"
   },
   "kindsPlural": {
     "neighbor": "Neighbors",
@@ -217,7 +219,8 @@
     "outfit-set": "Outfit sets",
     "item": "Items",
     "islet": "Islets",
-    "guide": "Guides"
+    "guide": "Guides",
+    "page": "Community pages"
   },
   "critterCategory": {
     "fish": "Fish",
@@ -1063,7 +1066,14 @@
       "choose": "Choose…",
       "needsType": "Choose the kind of creature to continue.",
       "sent": "Your entry was sent for review. It appears on the site once an editor approves it.",
-      "published": "The entry is published."
+      "published": "The entry is published.",
+      "somethingElse": "Something else (community page)",
+      "section": "Section",
+      "newSection": "Start a new section…",
+      "sectionName": "Name of the new section",
+      "sectionHint": "A new section appears on the site once an editor approves its first page.",
+      "needsSection": "Choose a section, or name the new one: 2 to 40 characters with at least one English letter or digit.",
+      "inSection": "Section: {section}"
     }
   },
   "developers": {
@@ -2245,5 +2255,18 @@
       "currency": "Currencies",
       "ui": "Interface"
     }
+  },
+  "wiki": {
+    "lead": "Sections started by players, for everything the other sections do not cover. Anyone signed in can add a page or start a new section.",
+    "empty": "No community section has been started yet. Be the first to start one.",
+    "add": "Add a page",
+    "note": "Anyone signed in with Discord can add a page or improve one. Suggestions are reviewed by an editor before they appear.",
+    "tileBlurb": "Started by players",
+    "sectionLead": "Community pages about {section}, written and kept up to date by players.",
+    "search": "Search this section",
+    "noMatches": "No page matches that search.",
+    "noBody": "This page has no text in any language yet.",
+    "footer": "Community pages are written by players.",
+    "edit": "Edit this page"
   }
 }

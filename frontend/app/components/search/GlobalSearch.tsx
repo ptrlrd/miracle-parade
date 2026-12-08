@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { useCommunitySections } from "@/app/components/shell/community-sections";
 import Modal from "@/app/components/shell/Modal";
 import { Icon } from "@/app/components/shell/icons";
 import { NAV_ITEMS, NAV_TILE, type NavItem } from "@/app/components/shell/nav";
@@ -11,6 +12,7 @@ import { IconTile, Tag } from "@/app/components/ui";
 import { Link, useRouter } from "@/i18n/navigation";
 import type { DataHit, SearchGroup, SearchResponse, SearchResult } from "@/lib/api";
 import { cn } from "@/lib/cn";
+import { communitySectionHref, type CommunitySection } from "@/lib/community";
 import { countSearch } from "@/lib/pulse";
 import { loadSearchIndex, searchIndex, type PreparedEntry } from "@/lib/search-index";
 import {
@@ -36,7 +38,8 @@ type Item =
   | { type: "result"; result: SearchResult }
   | { type: "data"; hit: DataHit }
   | { type: "recent"; query: string }
-  | { type: "jump"; nav: NavItem };
+  | { type: "jump"; nav: NavItem }
+  | { type: "community"; section: CommunitySection };
 
 interface Section {
   key: string;
@@ -123,6 +126,7 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
   } | null>(null);
 
   const [index, setIndex] = useState<PreparedEntry[] | null>(null);
+  const communitySections = useCommunitySections();
 
   useEffect(() => {
     let current = true;
@@ -200,11 +204,14 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
       push(
         "jump",
         s.searchJump,
-        NAV_ITEMS.map((nav) => ({ type: "jump", nav })),
+        [
+          ...NAV_ITEMS.map((nav): Item => ({ type: "jump", nav })),
+          ...communitySections.map((section): Item => ({ type: "community", section })),
+        ],
       );
     }
     return out;
-  }, [active, fetched, groups, recent, s, t]);
+  }, [active, communitySections, fetched, groups, recent, s, t]);
 
   const items = useMemo(() => sections.flatMap((section) => section.items), [sections]);
   const current = Math.min(selected, Math.max(items.length - 1, 0));
@@ -264,7 +271,13 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
     }
     commit();
     router.push(
-      item.type === "result" ? item.result.href : item.type === "data" ? item.hit.href : item.nav.href,
+      item.type === "result"
+        ? item.result.href
+        : item.type === "data"
+          ? item.hit.href
+          : item.type === "community"
+            ? communitySectionHref(item.section.slug)
+            : item.nav.href,
     );
   }
 
@@ -351,6 +364,21 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
           <SectionArt section={item.nav.key} className="size-10 rounded-[0.875rem]" />
           <span className="min-w-0 flex-1 truncate font-display text-lead font-extrabold">
             {t(`nav.${item.nav.key}`)}
+          </span>
+        </Link>
+      );
+    }
+    if (item.type === "community") {
+      return (
+        <Link
+          key={`community-${item.section.slug}`}
+          href={communitySectionHref(item.section.slug)}
+          {...common}
+          onClick={commit}
+        >
+          <SectionArt section="community" className="size-10 rounded-[0.875rem]" />
+          <span className="min-w-0 flex-1 truncate font-display text-lead font-extrabold">
+            {item.section.name}
           </span>
         </Link>
       );

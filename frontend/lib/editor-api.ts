@@ -1,5 +1,6 @@
 import type { Look } from "@/lib/character";
 import type { FriendCardFields } from "@/lib/friend-card";
+import type { PageKind } from "@/lib/entity-links";
 import type { Entity, EntityKind, Localized, Visibility } from "@/types/game-data";
 
 export type Role = "member" | "editor" | "admin";
@@ -65,10 +66,12 @@ export interface Revision {
   id: string;
   entity: {
     id: string;
-    kind: EntityKind;
+    kind: PageKind;
     slug: string | null;
     name: Localized;
     visibility: Visibility;
+    section?: string;
+    sectionSlug?: string;
   };
   action: "edit" | "visibility" | "revert" | "import";
   status: RevisionStatus;
@@ -229,7 +232,7 @@ export const editorApi = {
     ),
   entity: (key: string) => call<EditorEntity>("GET", `/api/editor/entities/${enc(key)}`),
   history: (key: string) => call<Revision[]>("GET", `/api/editor/entities/${enc(key)}/history`),
-  createEntry: (kind: EntityKind, body: EditBody, facts: Record<string, unknown>) =>
+  createEntry: (kind: EntityKind | "page", body: EditBody, facts: Record<string, unknown>) =>
     call<{ key: string; revision: Revision }>("POST", "/api/editor/entries", {
       ...body,
       kind,

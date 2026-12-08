@@ -125,7 +125,8 @@
     "tools": "Tools",
     "changelog": "Änderungen",
     "search": "Suche",
-    "language": "Sprache"
+    "language": "Sprache",
+    "wiki": "Community-Seiten"
   },
   "kinds": {
     "neighbor": "Nachbar",
@@ -143,7 +144,8 @@
     "outfit-set": "Outfit-Set",
     "item": "Gegenstand",
     "islet": "Sterneninsel",
-    "guide": "Guide"
+    "guide": "Guide",
+    "page": "Community-Seite"
   },
   "kindsPlural": {
     "neighbor": "Nachbarn",
@@ -161,7 +163,8 @@
     "outfit-set": "Outfit-Sets",
     "item": "Gegenstände",
     "islet": "Sterneninseln",
-    "guide": "Guides"
+    "guide": "Guides",
+    "page": "Community-Seiten"
   },
   "critterCategory": {
     "fish": "Fisch",
@@ -908,7 +911,14 @@
       "choose": "Auswählen …",
       "needsType": "Wähle die Art des Lebewesens, um fortzufahren.",
       "sent": "Dein Eintrag wurde zur Prüfung gesendet. Er erscheint auf der Seite, sobald ein Editor ihn freigibt.",
-      "published": "Der Eintrag ist veröffentlicht."
+      "published": "Der Eintrag ist veröffentlicht.",
+      "somethingElse": "Etwas anderes (Community-Seite)",
+      "section": "Bereich",
+      "newSection": "Neuen Bereich starten …",
+      "sectionName": "Name des neuen Bereichs",
+      "sectionHint": "Ein neuer Bereich erscheint auf der Seite, sobald ein Editor seine erste Seite freigibt.",
+      "needsSection": "Wähle einen Bereich oder gib dem neuen einen Namen: 2 bis 40 Zeichen mit mindestens einem Buchstaben von A bis Z oder einer Ziffer.",
+      "inSection": "Bereich: {section}"
     }
   },
   "developers": {
@@ -2007,5 +2017,18 @@
     },
     "noReady": "Noch nichts nur mit dem, was du ausgewählt hast.",
     "noAlmost": "Bei nichts fehlt genau eines."
+  },
+  "wiki": {
+    "lead": "Von Spielern gestartete Bereiche für alles, was die anderen Bereiche nicht abdecken. Jeder, der angemeldet ist, kann eine Seite hinzufügen oder einen neuen Bereich starten.",
+    "empty": "Es wurde noch kein Community-Bereich gestartet. Starte den ersten.",
+    "add": "Seite hinzufügen",
+    "note": "Jeder, der mit Discord angemeldet ist, kann eine Seite hinzufügen oder verbessern. Vorschläge werden von einem Editor geprüft, bevor sie erscheinen.",
+    "tileBlurb": "Von Spielern gestartet",
+    "sectionLead": "Community-Seiten zu {section}, von Spielern geschrieben und aktuell gehalten.",
+    "search": "Diesen Bereich durchsuchen",
+    "noMatches": "Keine Seite passt zu dieser Suche.",
+    "noBody": "Diese Seite hat noch in keiner Sprache einen Text.",
+    "footer": "Community-Seiten werden von Spielern geschrieben.",
+    "edit": "Diese Seite bearbeiten"
   }
 }

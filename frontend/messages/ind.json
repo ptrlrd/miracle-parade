@@ -125,7 +125,8 @@
     "tools": "Alat",
     "changelog": "Catatan perubahan",
     "search": "Cari",
-    "language": "Bahasa"
+    "language": "Bahasa",
+    "wiki": "Halaman komunitas"
   },
   "kinds": {
     "neighbor": "Tetangga",
@@ -143,7 +144,8 @@
     "outfit-set": "Set pakaian",
     "item": "Item",
     "islet": "Islet",
-    "guide": "Panduan"
+    "guide": "Panduan",
+    "page": "Halaman komunitas"
   },
   "kindsPlural": {
     "neighbor": "Tetangga",
@@ -161,7 +163,8 @@
     "outfit-set": "Set pakaian",
     "item": "Item",
     "islet": "Islet",
-    "guide": "Panduan"
+    "guide": "Panduan",
+    "page": "Halaman komunitas"
   },
   "critterCategory": {
     "fish": "Ikan",
@@ -908,7 +911,14 @@
       "choose": "Pilih…",
       "needsType": "Pilih jenis hewan untuk melanjutkan.",
       "sent": "Entrimu dikirim untuk ditinjau. Entri muncul di situs setelah disetujui editor.",
-      "published": "Entri sudah diterbitkan."
+      "published": "Entri sudah diterbitkan.",
+      "somethingElse": "Yang lain (halaman komunitas)",
+      "section": "Bagian",
+      "newSection": "Mulai bagian baru…",
+      "sectionName": "Nama bagian baru",
+      "sectionHint": "Bagian baru muncul di situs setelah halaman pertamanya disetujui editor.",
+      "needsSection": "Pilih bagian, atau beri nama bagian baru: 2 sampai 40 karakter dengan setidaknya satu huruf Latin atau angka.",
+      "inSection": "Bagian: {section}"
     }
   },
   "developers": {
@@ -2007,5 +2017,18 @@
     },
     "noReady": "Belum ada yang bisa dibuat hanya dengan yang kamu pilih.",
     "noAlmost": "Tidak ada yang kurang tepat satu."
+  },
+  "wiki": {
+    "lead": "Bagian yang dibuat oleh para pemain, untuk segala hal yang belum tercakup di bagian lain. Siapa pun yang sudah masuk bisa menambah halaman atau memulai bagian baru.",
+    "empty": "Belum ada bagian komunitas. Jadilah yang pertama memulainya.",
+    "add": "Tambah halaman",
+    "note": "Siapa pun yang masuk dengan Discord bisa menambah atau memperbaiki halaman. Usulan ditinjau oleh editor sebelum ditampilkan.",
+    "tileBlurb": "Dibuat oleh pemain",
+    "sectionLead": "Halaman komunitas tentang {section}, ditulis dan terus diperbarui oleh para pemain.",
+    "search": "Cari di bagian ini",
+    "noMatches": "Tidak ada halaman yang cocok dengan pencarian itu.",
+    "noBody": "Halaman ini belum punya teks dalam bahasa apa pun.",
+    "footer": "Halaman komunitas ditulis oleh para pemain.",
+    "edit": "Sunting halaman ini"
   }
 }

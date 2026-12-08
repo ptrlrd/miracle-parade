@@ -125,7 +125,8 @@
     "tools": "Strumenti",
     "changelog": "Registro modifiche",
     "search": "Cerca",
-    "language": "Lingua"
+    "language": "Lingua",
+    "wiki": "Pagine della community"
   },
   "kinds": {
     "neighbor": "Vicino",
@@ -143,7 +144,8 @@
     "outfit-set": "Set di abiti",
     "item": "Oggetto",
     "islet": "Isoletta",
-    "guide": "Guida"
+    "guide": "Guida",
+    "page": "Pagina della community"
   },
   "kindsPlural": {
     "neighbor": "Vicini",
@@ -161,7 +163,8 @@
     "outfit-set": "Set di abiti",
     "item": "Oggetti",
     "islet": "Isolette",
-    "guide": "Guide"
+    "guide": "Guide",
+    "page": "Pagine della community"
   },
   "critterCategory": {
     "fish": "Pesce",
@@ -908,7 +911,14 @@
       "choose": "Scegli…",
       "needsType": "Scegli il tipo di creatura per continuare.",
       "sent": "La tua voce è stata inviata per la revisione. Apparirà sul sito quando un editor l'avrà approvata.",
-      "published": "La voce è pubblicata."
+      "published": "La voce è pubblicata.",
+      "somethingElse": "Qualcos'altro (pagina della community)",
+      "section": "Sezione",
+      "newSection": "Avvia una nuova sezione…",
+      "sectionName": "Nome della nuova sezione",
+      "sectionHint": "Una nuova sezione appare sul sito quando un editor avrà approvato la sua prima pagina.",
+      "needsSection": "Scegli una sezione oppure dai un nome a quella nuova: da 2 a 40 caratteri, con almeno una lettera non accentata o una cifra.",
+      "inSection": "Sezione: {section}"
     }
   },
   "developers": {
@@ -2007,5 +2017,18 @@
     },
     "noReady": "Ancora niente con solo ciò che hai scelto.",
     "noAlmost": "A niente manca esattamente un elemento."
+  },
+  "wiki": {
+    "lead": "Sezioni avviate da chi gioca, per tutto ciò che le altre sezioni non coprono. Chiunque abbia effettuato l'accesso può aggiungere una pagina o avviare una nuova sezione.",
+    "empty": "Non è ancora stata avviata nessuna sezione della community. Avvia tu la prima.",
+    "add": "Aggiungi una pagina",
+    "note": "Chiunque abbia effettuato l'accesso con Discord può aggiungere una pagina o migliorarne una. Le proposte vengono esaminate da un editor prima di apparire.",
+    "tileBlurb": "Avviata da chi gioca",
+    "sectionLead": "Pagine della community su {section}, scritte e tenute aggiornate dai giocatori.",
+    "search": "Cerca in questa sezione",
+    "noMatches": "Nessuna pagina corrisponde a questa ricerca.",
+    "noBody": "Questa pagina non ha ancora testo in nessuna lingua.",
+    "footer": "Le pagine della community sono scritte dai giocatori.",
+    "edit": "Modifica questa pagina"
   }
 }
