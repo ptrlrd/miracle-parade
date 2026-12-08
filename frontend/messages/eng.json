@@ -167,6 +167,7 @@
     "furniture": "Furniture",
     "clothing": "Clothing",
     "recipes": "Recipes",
+    "items": "Items",
     "starsea": "Starsea",
     "currencies": "Currencies",
     "shops": "Shops & Currencies",
@@ -191,6 +192,7 @@
     "banner": "Starsea Call pool",
     "furniture-set": "Furniture set",
     "outfit-set": "Outfit set",
+    "item": "Item",
     "guide": "Guide"
   },
   "kindsPlural": {
@@ -207,6 +209,7 @@
     "banner": "Starsea Call pools",
     "furniture-set": "Furniture sets",
     "outfit-set": "Outfit sets",
+    "item": "Items",
     "guide": "Guides"
   },
   "critterCategory": {
@@ -261,7 +264,8 @@
     "acceptedAt": "Shops that take it",
     "spentOn": "Starsea Call pools that cost it",
     "featuredIn": "Featured in Starsea Call",
-    "partOf": "Part of set"
+    "partOf": "Part of set",
+    "containedIn": "Comes in"
   },
   "changeType": {
     "added": "Added",
@@ -316,6 +320,14 @@
     "bag": "Bags",
     "hair": "Hairstyles",
     "face": "Face",
+    "other": "Other"
+  },
+  "itemCategory": {
+    "tool": "Tool",
+    "consumable": "Consumable",
+    "farming": "Farming supply",
+    "gift-box": "Gift box",
+    "blueprint": "Blueprint",
     "other": "Other"
   },
   "shell": {
@@ -459,6 +471,7 @@
       "furniture": "sets, sizes",
       "clothing": "tops, hats, shoes",
       "recipes": "materials",
+      "items": "tools, gift boxes, blueprints",
       "starsea": "biomes, spawns",
       "shops": "stock, prices, currencies",
       "calendar": "Birthdays, seasons",
@@ -600,6 +613,11 @@
         "noun": "sets",
         "intro": "Every outfit set in Petit Planet, with every piece that belongs to it.",
         "searchPlaceholder": "Search outfit sets"
+      },
+      "items": {
+        "noun": "items",
+        "intro": "Every tool, gift box, blueprint and farming supply in Petit Planet, with its price and what it holds.",
+        "searchPlaceholder": "Search items"
       }
     },
     "labels": {
@@ -731,6 +749,8 @@
     "pieces": "Pieces",
     "pieceCount": "Number of pieces",
     "totalPrice": "Total shop price",
+    "holds": "What's inside",
+    "related": "Related",
     "material": "Material",
     "quantity": "Quantity",
     "varies": "Varies, see below",
@@ -756,6 +776,14 @@
       "bannerTracker": "Count your calls with the <link>{tracker}</link>.",
       "furniture-set": "<b>{name}</b> is a furniture set of {count, plural, one {# piece} other {# pieces}} in <i>Petit Planet</i>.",
       "outfit-set": "<b>{name}</b> is an outfit set of {count, plural, one {# piece} other {# pieces}} in <i>Petit Planet</i>.",
+      "item": {
+        "tool": "The <b>{name}</b> is a tool in <i>Petit Planet</i>.",
+        "consumable": "The <b>{name}</b> is a consumable item in <i>Petit Planet</i>.",
+        "farming": "The <b>{name}</b> is a farming supply in <i>Petit Planet</i>.",
+        "gift-box": "The <b>{name}</b> is a gift box in <i>Petit Planet</i>.",
+        "blueprint": "The <b>{name}</b> is a party blueprint in <i>Petit Planet</i>.",
+        "other": "The <b>{name}</b> is an item in <i>Petit Planet</i>."
+      },
       "foundOn": "It can be found on <places></places>.",
       "sells": "It sells for {price}.",
       "birthday": "Their birthday is {date}.",

@@ -18,6 +18,7 @@ ENTITY_KINDS = (
     "banner",
     "furniture-set",
     "outfit-set",
+    "item",
     "guide",
 )
 WRITTEN_KINDS = ("guide",)
@@ -36,6 +37,7 @@ KIND_SECTION = {
     "banner": "starsea-call",
     "furniture-set": "furniture-sets",
     "outfit-set": "outfit-sets",
+    "item": "items",
     "guide": "guides",
 }
 SECTIONS = (
@@ -50,6 +52,7 @@ SECTIONS = (
     "starsea-call",
     "furniture-sets",
     "outfit-sets",
+    "items",
     "guides",
 )
 
@@ -83,6 +86,7 @@ CLOTHING_CATEGORIES = (
     "face",
     "other",
 )
+ITEM_CATEGORIES = ("tool", "consumable", "farming", "gift-box", "blueprint", "other")
 
 GUIDE_CATEGORIES = (
     "basics",
@@ -329,6 +333,13 @@ KIND_FIELDS: dict[str, dict[str, FieldSpec]] = {
     "outfit-set": {
         "pieces": plain(list_of(ref()), default=[]),
     },
+    "item": {
+        "category": plain(one_of(*ITEM_CATEGORIES), default="other"),
+        "sellPrice": fact(integer()),
+        "buyPrice": fact(integer()),
+        "contents": plain(list_of(material), default=[]),
+        "related": plain(list_of(ref()), default=[]),
+    },
     "guide": {
         "category": fact(one_of(*GUIDE_CATEGORIES)),
     },
@@ -345,6 +356,7 @@ HAND_MADE_FACTS: dict[str, tuple[str, ...]] = {
     "critter": ("category",),
     "furniture": ("category",),
     "clothing": ("category",),
+    "item": ("category",),
 }
 HAND_MADE_REQUIRED: dict[str, tuple[str, ...]] = {"critter": ("category",)}
 COMMUNITY_MARK = "community-"

@@ -5,6 +5,8 @@ import type {
   BannerStatus,
   FurnitureSet,
   GalleryEntity,
+  Item,
+  ItemCategory,
   SpawnRule,
 } from "@/types/game-data";
 import { buildBrowseData, DIRECTORIES, galleryHours, type BrowseContext } from "./browse-config";
@@ -140,5 +142,59 @@ describe("set lists", () => {
       "/furniture/large-3",
       "/furniture/large-4",
     ]);
+  });
+});
+
+function item(slug: string, category: ItemCategory, sell: number | null, buy: number | null): Item {
+  return {
+    id: `item.${slug}`,
+    slug,
+    kind: "item",
+    catalogNo: 0,
+    name: { eng: slug },
+    description: { eng: "" },
+    visibility: "public",
+    category,
+    sellPrice: { value: sell },
+    buyPrice: { value: buy },
+    contents: [],
+    related: [],
+  };
+}
+
+describe("item list", () => {
+  const ctx: BrowseContext = { locale: "eng", t: (key) => key, get: () => undefined, all: [] };
+  const { config, items } = buildBrowseData(
+    DIRECTORIES.items,
+    [
+      item("spade", "tool", 150, 600),
+      item("crate", "gift-box", null, null),
+      item("plan", "blueprint", 40, null),
+    ],
+    ctx,
+  );
+
+  it("filters by category and sorts by sell price", () => {
+    expect(config.facets.map((facet) => facet.key)).toEqual(["category"]);
+    expect(config.facets[0].options.map((option) => option.value)).toEqual([
+      "tool",
+      "gift-box",
+      "blueprint",
+    ]);
+    const sorted = (sort: string) =>
+      applyState(items, { ...defaultState(config), sort }, config).items.map((entry) => entry.slug);
+    expect(sorted("price-desc").slice(0, 2)).toEqual(["spade", "plan"]);
+    expect(sorted("price-asc").slice(0, 2)).toEqual(["plan", "spade"]);
+    expect(config.layout).toBe("plates");
+  });
+
+  it("shows the category, the sell price and a shop price only when one is known", () => {
+    const spade = items.find((entry) => entry.slug === "spade");
+    expect(spade?.fields.category).toEqual({ type: "tags", tags: ["itemCategory.tool"] });
+    expect(spade?.fields.price).toEqual({ type: "text", text: "150", glyph: "price" });
+    expect(spade?.fields.buy).toEqual({ type: "text", text: "600", glyph: "price" });
+    const crate = items.find((entry) => entry.slug === "crate");
+    expect(crate?.fields.price).toEqual({ type: "unknown" });
+    expect(crate?.fields.buy).toEqual({ type: "none" });
   });
 });

@@ -86,6 +86,14 @@ async function leadSentences(entity: Entity, name: string, locale: Locale): Prom
         }),
         sells(entity.sellPrice.value),
       ];
+    case "item": {
+      const buyPrice = entity.buyPrice.value;
+      return [
+        t.markup(`detail.lead.item.${entity.category}`, { ...plain, name }),
+        buyPrice === null ? "" : `${t("detail.buyPrice")}: ${format.number(buyPrice)}`,
+        sells(entity.sellPrice.value),
+      ];
+    }
     case "currency":
       return [t.markup("detail.lead.currency", { ...plain, name })];
     case "shop":
@@ -214,7 +222,13 @@ async function craftedFrom(entity: Entity, locale: Locale, label: string): Promi
   return parts.every(Boolean) ? `${label}: ${parts.join(", ")}` : "";
 }
 
-const WITH_SOURCES: ReadonlySet<Entity["kind"]> = new Set(["furniture", "clothing", "recipe", "forage"]);
+const WITH_SOURCES: ReadonlySet<Entity["kind"]> = new Set([
+  "furniture",
+  "clothing",
+  "recipe",
+  "forage",
+  "item",
+]);
 
 async function obtainedSentences(entity: Entity, locale: Locale): Promise<string[]> {
   if (!WITH_SOURCES.has(entity.kind)) return [];

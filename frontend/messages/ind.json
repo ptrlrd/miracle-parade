@@ -111,6 +111,7 @@
     "furniture": "Furnitur",
     "clothing": "Pakaian",
     "recipes": "Resep",
+    "items": "Item",
     "starsea": "Starsea",
     "currencies": "Mata Uang",
     "shops": "Toko & Mata Uang",
@@ -135,6 +136,7 @@
     "banner": "Kumpulan Starsea Call",
     "furniture-set": "Set furnitur",
     "outfit-set": "Set pakaian",
+    "item": "Item",
     "guide": "Panduan"
   },
   "kindsPlural": {
@@ -151,6 +153,7 @@
     "banner": "Kumpulan Starsea Call",
     "furniture-set": "Set furnitur",
     "outfit-set": "Set pakaian",
+    "item": "Item",
     "guide": "Panduan"
   },
   "critterCategory": {
@@ -255,6 +258,14 @@
     "bag": "Tas",
     "hair": "Gaya Rambut",
     "face": "Wajah",
+    "other": "Lainnya"
+  },
+  "itemCategory": {
+    "tool": "Alat",
+    "consumable": "Barang habis pakai",
+    "farming": "Perlengkapan bertani",
+    "gift-box": "Kotak hadiah",
+    "blueprint": "Cetak biru",
     "other": "Lainnya"
   },
   "shell": {
@@ -398,6 +409,7 @@
       "furniture": "set, ukuran",
       "clothing": "atasan, topi, sepatu",
       "recipes": "material",
+      "items": "alat, kotak hadiah, cetak biru",
       "starsea": "bioma, kemunculan",
       "shops": "barang, harga, mata uang",
       "calendar": "Ulang tahun, musim",

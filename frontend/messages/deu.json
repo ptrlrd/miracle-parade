@@ -111,6 +111,7 @@
     "furniture": "Möbel",
     "clothing": "Kleidung",
     "recipes": "Rezepte",
+    "items": "Gegenstände",
     "starsea": "Sternenmeer",
     "currencies": "Währungen",
     "shops": "Läden & Währungen",
@@ -135,6 +136,7 @@
     "banner": "Pool im Ruf des Sternenmeers",
     "furniture-set": "Möbelset",
     "outfit-set": "Outfit-Set",
+    "item": "Gegenstand",
     "guide": "Guide"
   },
   "kindsPlural": {
@@ -151,6 +153,7 @@
     "banner": "Pools im Ruf des Sternenmeers",
     "furniture-set": "Möbelsets",
     "outfit-set": "Outfit-Sets",
+    "item": "Gegenstände",
     "guide": "Guides"
   },
   "critterCategory": {
@@ -255,6 +258,14 @@
     "bag": "Taschen",
     "hair": "Frisuren",
     "face": "Gesicht",
+    "other": "Sonstiges"
+  },
+  "itemCategory": {
+    "tool": "Werkzeug",
+    "consumable": "Verbrauchsgegenstand",
+    "farming": "Farmbedarf",
+    "gift-box": "Geschenkbox",
+    "blueprint": "Bauplan",
     "other": "Sonstiges"
   },
   "shell": {
@@ -398,6 +409,7 @@
       "furniture": "Sets, Größen",
       "clothing": "Oberteile, Hüte, Schuhe",
       "recipes": "Materialien",
+      "items": "Werkzeuge, Geschenkboxen, Baupläne",
       "starsea": "Biome, Vorkommen",
       "shops": "Sortiment, Preise, Währungen",
       "calendar": "Geburtstage, Saisons",

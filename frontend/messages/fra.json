@@ -111,6 +111,7 @@
     "furniture": "Mobilier",
     "clothing": "Vêtements",
     "recipes": "Recettes",
+    "items": "Objets",
     "starsea": "Mer stellaire",
     "currencies": "Monnaies",
     "shops": "Boutiques et monnaies",
@@ -135,6 +136,7 @@
     "banner": "Réserve d'Appel stellaire",
     "furniture-set": "Ensemble de mobilier",
     "outfit-set": "Ensemble de tenues",
+    "item": "Objet",
     "guide": "Guide"
   },
   "kindsPlural": {
@@ -151,6 +153,7 @@
     "banner": "Réserves d'Appel stellaire",
     "furniture-set": "Ensembles de mobilier",
     "outfit-set": "Ensembles de tenues",
+    "item": "Objets",
     "guide": "Guides"
   },
   "critterCategory": {
@@ -255,6 +258,14 @@
     "bag": "Sacs",
     "hair": "Coiffures",
     "face": "Visage",
+    "other": "Autres"
+  },
+  "itemCategory": {
+    "tool": "Outil",
+    "consumable": "Consommable",
+    "farming": "Fourniture agricole",
+    "gift-box": "Coffret cadeau",
+    "blueprint": "Plan",
     "other": "Autres"
   },
   "shell": {
@@ -398,6 +409,7 @@
       "furniture": "ensembles, tailles",
       "clothing": "hauts, chapeaux, chaussures",
       "recipes": "matériaux",
+      "items": "outils, coffrets cadeaux, plans",
       "starsea": "biomes, apparitions",
       "shops": "articles, prix, monnaies",
       "calendar": "Anniversaires, saisons",

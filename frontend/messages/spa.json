@@ -111,6 +111,7 @@
     "furniture": "Muebles",
     "clothing": "Ropa",
     "recipes": "Recetas",
+    "items": "Objetos",
     "starsea": "Mar de Estrellas",
     "currencies": "Monedas",
     "shops": "Tiendas y monedas",
@@ -135,6 +136,7 @@
     "banner": "Fondo de Llamada estelar",
     "furniture-set": "Conjunto de muebles",
     "outfit-set": "Conjunto de ropa",
+    "item": "Objeto",
     "guide": "Guía"
   },
   "kindsPlural": {
@@ -151,6 +153,7 @@
     "banner": "Fondos de Llamada estelar",
     "furniture-set": "Conjuntos de muebles",
     "outfit-set": "Conjuntos de ropa",
+    "item": "Objetos",
     "guide": "Guías"
   },
   "critterCategory": {
@@ -255,6 +258,14 @@
     "bag": "Bolsos",
     "hair": "Peinados",
     "face": "Rostro",
+    "other": "Otros"
+  },
+  "itemCategory": {
+    "tool": "Herramienta",
+    "consumable": "Consumible",
+    "farming": "Suministro agrícola",
+    "gift-box": "Caja de regalo",
+    "blueprint": "Plano",
     "other": "Otros"
   },
   "shell": {
@@ -398,6 +409,7 @@
       "furniture": "conjuntos, tamaños",
       "clothing": "prendas, sombreros, calzado",
       "recipes": "materiales",
+      "items": "herramientas, cajas de regalo, planos",
       "starsea": "biomas, apariciones",
       "shops": "artículos, precios, monedas",
       "calendar": "Cumpleaños, temporadas",

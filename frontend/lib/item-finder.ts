@@ -119,7 +119,15 @@ const TABLE_RULES: TableRule[] = [
   { table: "reactions", column: "cost", type: "cost" },
 ];
 
-const ITEM_KINDS: EntityKind[] = ["crop", "forage", "critter", "furniture", "clothing", "recipe"];
+const ITEM_KINDS: EntityKind[] = [
+  "crop",
+  "forage",
+  "critter",
+  "furniture",
+  "clothing",
+  "recipe",
+  "item",
+];
 const SOURCE_NOTES = new Set([
   "obtained from",
   "how to get",

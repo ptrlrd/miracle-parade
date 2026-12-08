@@ -118,6 +118,7 @@ export default async function HomePage() {
     callPools,
     furnitureSets,
     outfitSets,
+    items,
     updates,
   ] = await Promise.all([
     listEntities("neighbor"),
@@ -131,6 +132,7 @@ export default async function HomePage() {
     listEntities("banner"),
     listEntities("furniture-set"),
     listEntities("outfit-set"),
+    listEntities("item"),
     listUpdates({ limit: RECENT_UPDATES }),
   ]);
   const [codeGuide, bannerGuide, siteChanges] = await Promise.all([
@@ -174,6 +176,7 @@ export default async function HomePage() {
     "starsea-call": callPools,
     "furniture-sets": furnitureSets,
     "outfit-sets": outfitSets,
+    items,
   };
   const everything = ROUTE_SEGMENTS.flatMap((segment) => bySegment[segment]);
   const unknownPages = everything.filter(hasUnknown).length;

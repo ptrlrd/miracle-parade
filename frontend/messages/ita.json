@@ -111,6 +111,7 @@
     "furniture": "Arredamento",
     "clothing": "Abbigliamento",
     "recipes": "Ricette",
+    "items": "Oggetti",
     "starsea": "Mare Stellare",
     "currencies": "Valute",
     "shops": "Negozi e valute",
@@ -135,6 +136,7 @@
     "banner": "Selezione del Richiamo del Mare Stellare",
     "furniture-set": "Set arredamento",
     "outfit-set": "Set di abiti",
+    "item": "Oggetto",
     "guide": "Guida"
   },
   "kindsPlural": {
@@ -151,6 +153,7 @@
     "banner": "Selezioni del Richiamo del Mare Stellare",
     "furniture-set": "Set arredamento",
     "outfit-set": "Set di abiti",
+    "item": "Oggetti",
     "guide": "Guide"
   },
   "critterCategory": {
@@ -255,6 +258,14 @@
     "bag": "Borse",
     "hair": "Acconciature",
     "face": "Viso",
+    "other": "Altro"
+  },
+  "itemCategory": {
+    "tool": "Attrezzo",
+    "consumable": "Consumabile",
+    "farming": "Articolo agricolo",
+    "gift-box": "Scatola regalo",
+    "blueprint": "Progetto",
     "other": "Altro"
   },
   "shell": {
@@ -398,6 +409,7 @@
       "furniture": "set, dimensioni",
       "clothing": "maglie, cappelli, scarpe",
       "recipes": "materiali",
+      "items": "attrezzi, scatole regalo, progetti",
       "starsea": "biomi, creature",
       "shops": "articoli, prezzi, valute",
       "calendar": "Compleanni, stagioni",

@@ -49,6 +49,15 @@ describe("section tabs", () => {
     expect(keys).not.toContain("outfit-sets");
   });
 
+  it("gives Items its own entry and tile, with no tabs", () => {
+    expect(DATABASE_NAV.map((item) => item.key as string)).toContain("items");
+    expect(sectionTabs("items")).toBeUndefined();
+    expect(tileSegments("items")).toEqual(["items"]);
+    expect(sectionTitleKey("items")).toBe("nav.items");
+    expect(isActive("/items/copper-trowel", "/items")).toBe(true);
+    expect(isActive("/tools/item-finder", "/items")).toBe(false);
+  });
+
   it("titles the Starsea Call list with its own name", () => {
     expect(sectionTitleKey("starsea-call")).toBe("browse.sectionTabs.starsea-call");
     expect(sectionTitleKey("starsea")).toBe("nav.starsea");

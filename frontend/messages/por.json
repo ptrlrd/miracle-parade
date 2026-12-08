@@ -111,6 +111,7 @@
     "furniture": "Móveis",
     "clothing": "Roupas",
     "recipes": "Receitas",
+    "items": "Itens",
     "starsea": "Mar Estelar",
     "currencies": "Moedas",
     "shops": "Lojas e moedas",
@@ -135,6 +136,7 @@
     "banner": "Sorteio do Chamado do Mar Estelar",
     "furniture-set": "Conjunto de móveis",
     "outfit-set": "Conjunto de roupas",
+    "item": "Item",
     "guide": "Guia"
   },
   "kindsPlural": {
@@ -151,6 +153,7 @@
     "banner": "Sorteios do Chamado do Mar Estelar",
     "furniture-set": "Conjuntos de móveis",
     "outfit-set": "Conjuntos de roupas",
+    "item": "Itens",
     "guide": "Guias"
   },
   "critterCategory": {
@@ -255,6 +258,14 @@
     "bag": "Bolsas",
     "hair": "Penteados",
     "face": "Rosto",
+    "other": "Outros"
+  },
+  "itemCategory": {
+    "tool": "Ferramenta",
+    "consumable": "Consumível",
+    "farming": "Suprimento agrícola",
+    "gift-box": "Caixa de presente",
+    "blueprint": "Projeto",
     "other": "Outros"
   },
   "shell": {
@@ -398,6 +409,7 @@
       "furniture": "conjuntos, tamanhos",
       "clothing": "partes de cima, chapéus, sapatos",
       "recipes": "materiais",
+      "items": "ferramentas, caixas de presente, projetos",
       "starsea": "biomas, aparições",
       "shops": "itens, preços, moedas",
       "calendar": "Aniversários, estações",

@@ -110,6 +110,7 @@
     "furniture": "家具",
     "clothing": "服",
     "recipes": "レシピ",
+    "items": "アイテム",
     "data": "データ",
     "guides": "ガイド",
     "tools": "ツール",
@@ -209,6 +210,7 @@
     "banner": "星海の呼び舟のラインナップ",
     "furniture-set": "家具セット",
     "outfit-set": "コーデセット",
+    "item": "アイテム",
     "guide": "ガイド"
   },
   "kindsPlural": {
@@ -225,6 +227,7 @@
     "banner": "星海の呼び舟のラインナップ",
     "furniture-set": "家具セット",
     "outfit-set": "コーデセット",
+    "item": "アイテム",
     "guide": "ガイド"
   },
   "critterCategory": {
@@ -286,6 +289,7 @@
       "furniture": "シリーズ、サイズ",
       "clothing": "トップス、ぼうし、くつ",
       "recipes": "素材",
+      "items": "道具、ギフトボックス、設計図",
       "starsea": "環境、生き物",
       "shops": "品ぞろえ、価格、通貨",
       "calendar": "誕生日、季節",
@@ -419,6 +423,11 @@
         "noun": "セット",
         "intro": "プチプラネットのすべてのコーデセット。セットに含まれる服がすべてわかります。",
         "searchPlaceholder": "コーデセットを検索"
+      },
+      "items": {
+        "noun": "個",
+        "intro": "プチプラネットのすべての道具、ギフトボックス、設計図、農業用品。価格と中身がわかります。",
+        "searchPlaceholder": "アイテムを検索"
       }
     },
     "labels": {
@@ -516,7 +525,8 @@
     "acceptedAt": "使えるショップ",
     "spentOn": "使える星海の呼び舟",
     "featuredIn": "ピックアップされている星海の呼び舟",
-    "partOf": "含まれるセット"
+    "partOf": "含まれるセット",
+    "containedIn": "入っているアイテム"
   },
   "furnitureCategory": {
     "basic": "家具・ベーシック",
@@ -544,6 +554,14 @@
     "bag": "バッグ",
     "hair": "ヘアスタイル",
     "face": "フェイス",
+    "other": "その他"
+  },
+  "itemCategory": {
+    "tool": "道具",
+    "consumable": "消耗品",
+    "farming": "農業用品",
+    "gift-box": "ギフトボックス",
+    "blueprint": "設計図",
     "other": "その他"
   },
   "detail": {
@@ -622,6 +640,8 @@
     "pieces": "セットの内容",
     "pieceCount": "点数",
     "totalPrice": "買値の合計",
+    "holds": "中身",
+    "related": "関連アイテム",
     "material": "素材",
     "quantity": "数",
     "varies": "条件により異なります(下記)",
@@ -647,6 +667,14 @@
       "bannerTracker": "回数は<link>{tracker}</link>で記録できます。",
       "furniture-set": "<b>{name}</b>は<i>プチプラネット</i>の家具セットで、{count, plural, other {#点}}の家具があります。",
       "outfit-set": "<b>{name}</b>は<i>プチプラネット</i>のコーデセットで、{count, plural, other {#点}}のアイテムがあります。",
+      "item": {
+        "tool": "<b>{name}</b>は<i>プチプラネット</i>の道具です。",
+        "consumable": "<b>{name}</b>は<i>プチプラネット</i>の消耗品です。",
+        "farming": "<b>{name}</b>は<i>プチプラネット</i>の農業用品です。",
+        "gift-box": "<b>{name}</b>は<i>プチプラネット</i>のギフトボックスです。",
+        "blueprint": "<b>{name}</b>は<i>プチプラネット</i>のパーティーの設計図です。",
+        "other": "<b>{name}</b>は<i>プチプラネット</i>のアイテムです。"
+      },
       "foundOn": "<places></places>で見つかります。",
       "sells": "売値は{price}です。",
       "birthday": "誕生日は{date}です。",
