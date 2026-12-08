@@ -23,6 +23,7 @@ import {
   CLOTHING_CATEGORIES,
   FURNITURE_CATEGORIES,
   GALAXIES,
+  ITEM_CATEGORIES,
   RARITIES,
   SEASONS,
   WEATHERS,
@@ -41,6 +42,8 @@ import {
   type FurnitureCategory,
   type GalleryEntity,
   type HourRange,
+  type Item,
+  type ItemCategory,
   type Localized,
   type Neighbor,
   type OutfitSet,
@@ -70,6 +73,7 @@ export type BrowseMessageKey =
   | "common.anyWeather"
   | `furnitureCategory.${FurnitureCategory}`
   | `clothingCategory.${ClothingCategory}`
+  | `itemCategory.${ItemCategory}`
   | `recipeType.${"crafting" | "cooking"}`
   | `browse.labels.${BrowseLabelKey}`
   | `browse.directories.${RouteSegment}.${"noun" | "intro" | "searchPlaceholder"}`
@@ -538,6 +542,47 @@ const clothing: DirectoryDef<Clothing> = {
   keywords: (c, ctx) => [ctx.t(`clothingCategory.${c.category}`)],
 };
 
+const items: DirectoryDef<Item> = {
+  segment: "items",
+  facets: [
+    {
+      key: "category",
+      label: "category",
+      options: (ctx) =>
+        ITEM_CATEGORIES.map((c) => ({ value: c, label: ctx.t(`itemCategory.${c}`) })),
+      values: (i) => [i.category],
+    },
+  ],
+  fields: [
+    {
+      key: "category",
+      label: "category",
+      value: (i, ctx) => tags(ctx.t(`itemCategory.${i.category}`)),
+    },
+    { key: "price", label: "sellPrice", value: (i, ctx) => priceField(i.sellPrice, ctx) },
+    {
+      key: "buy",
+      label: "buyPrice",
+      value: (i, ctx) => (i.buyPrice.value === null ? NONE : priceField(i.buyPrice, ctx)),
+    },
+  ],
+  sortValues: {
+    price: (i) => i.sellPrice.value,
+  },
+  sorts: [
+    { key: "price-desc", label: "sortPriceHigh", field: "price", dir: "desc" },
+    { key: "price-asc", label: "sortPriceLow", field: "price", dir: "asc" },
+  ],
+  plate: [{ left: ["category"], right: "price" }],
+  preview: { tags: ["category"], facts: ["price", "buy"] },
+  columns: [
+    { field: "category", stack: true },
+    { field: "buy", align: "right" },
+    { field: "price", sortField: "price", align: "right" },
+  ],
+  keywords: (i, ctx) => [ctx.t(`itemCategory.${i.category}`)],
+};
+
 function recipeMaterials(recipe: Recipe, ctx: BrowseContext): BrowseValue {
   const list = recipe.materials
     .map((m) => toLink(m.item, ctx, m.qty))
@@ -840,6 +885,7 @@ export interface DirectoryEntities {
   "starsea-call": Banner;
   "furniture-sets": FurnitureSet;
   "outfit-sets": OutfitSet;
+  items: Item;
 }
 
 export const DIRECTORIES: { [S in RouteSegment]: DirectoryDef<DirectoryEntities[S]> } = {
@@ -854,6 +900,7 @@ export const DIRECTORIES: { [S in RouteSegment]: DirectoryDef<DirectoryEntities[
   "starsea-call": banners,
   "furniture-sets": setDirectory<FurnitureSet>("furniture-sets"),
   "outfit-sets": setDirectory<OutfitSet>("outfit-sets"),
+  items,
 };
 
 function normalize(value: string): string {

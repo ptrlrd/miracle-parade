@@ -24,6 +24,7 @@ BACKLINK_RELATIONS = (
     "spentOn",
     "featuredIn",
     "partOf",
+    "containedIn",
 )
 
 
@@ -142,6 +143,7 @@ def backlinks(session: Session, kind: str, key: str) -> list[dict[str, Any]]:
         "spentOn": (("banner",), d["currencies"].contains([ref])),
         "featuredIn": (("banner",), d["featured"].contains([ref])),
         "partOf": (("furniture-set", "outfit-set"), d["pieces"].contains([ref])),
+        "containedIn": (("item",), d["contents"].contains([{"item": ref}])),
     }
     groups = []
     for relation in BACKLINK_RELATIONS:

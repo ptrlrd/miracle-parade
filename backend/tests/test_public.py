@@ -81,6 +81,7 @@ def test_hidden_entities_are_absent_from_each_route(anon, seeded):
         "starsea-call": [],
         "furniture-sets": [],
         "outfit-sets": [],
+        "items": [],
         "guides": [],
         "news": [],
     }
@@ -377,6 +378,124 @@ def test_a_set_cannot_list_something_that_is_not_an_entry(db, seeded):
     row = {**SET_ROWS[4], "game": {"pieces": [{"kind": "wardrobe", "id": "clothing.stage-cap"}]}}
     with pytest.raises(ImportError_, match="pieces"):
         import_data(db, {"format": 1, "entities": [row]})
+
+
+ITEM_ROWS = [
+    {
+        "key": "item.tin-shovel",
+        "kind": "item",
+        "visibility": "public",
+        "slug": "tin-shovel",
+        "name": {"eng": "Tin Shovel"},
+        "description": {"eng": "A light shovel for soft ground."},
+        "game": {"category": "tool", "sellPrice": 120, "buyPrice": 480},
+    },
+    {
+        "key": "item.lamp-crate",
+        "kind": "item",
+        "visibility": "public",
+        "slug": "lamp-crate",
+        "name": {"eng": "Lamp Crate"},
+        "description": {"eng": "A crate with a lamp and something to dig with."},
+        "game": {
+            "category": "gift-box",
+            "contents": [
+                {"item": {"kind": "furniture", "id": "furniture.moon-lamp"}, "qty": 1},
+                {"item": {"kind": "item", "id": "item.tin-shovel"}, "qty": 2},
+            ],
+            "related": [{"kind": "item", "id": "item.tin-shovel"}],
+        },
+    },
+    {
+        "key": "item.sealed-crate",
+        "kind": "item",
+        "visibility": "held",
+        "slug": "sealed-crate",
+        "name": {"eng": "Sealed Crate"},
+        "description": {"eng": "Not confirmed yet."},
+        "game": {
+            "contents": [{"item": {"kind": "furniture", "id": "furniture.moon-lamp"}, "qty": 1}]
+        },
+    },
+    {
+        "key": "recipe.tin-shovel-recipe",
+        "kind": "recipe",
+        "visibility": "public",
+        "slug": "tin-shovel-recipe",
+        "name": {"eng": "Tin Shovel Recipe"},
+        "description": {"eng": "How to make a tin shovel."},
+        "game": {"output": {"kind": "item", "id": "item.tin-shovel"}},
+    },
+    {
+        "key": "recipe.crate-lantern-recipe",
+        "kind": "recipe",
+        "visibility": "public",
+        "slug": "crate-lantern-recipe",
+        "name": {"eng": "Crate Lantern Recipe"},
+        "description": {"eng": "A lantern made from a crate."},
+        "game": {
+            "output": {"kind": "furniture", "id": "furniture.moon-lamp"},
+            "materials": [{"item": {"kind": "item", "id": "item.lamp-crate"}, "qty": 1}],
+        },
+    },
+]
+
+
+def test_an_item_carries_its_category_prices_contents_and_related(anon, db, seeded):
+    import_data(db, {"format": 1, "entities": ITEM_ROWS})
+    db.commit()
+
+    shovel = anon.get("/api/item/tin-shovel").json()
+    assert shovel["id"] == "item.tin-shovel"
+    assert shovel["kind"] == "item"
+    assert shovel["category"] == "tool"
+    assert shovel["sellPrice"] == {"game": 120, "value": 120}
+    assert shovel["buyPrice"] == {"game": 480, "value": 480}
+    assert shovel["contents"] == shovel["related"] == []
+    crate = anon.get("/api/item/lamp-crate").json()
+    assert crate["category"] == "gift-box"
+    assert crate["sellPrice"] == {"value": None}
+    assert crate["contents"] == [
+        {"item": {"kind": "furniture", "id": "furniture.moon-lamp"}, "qty": 1},
+        {"item": {"kind": "item", "id": "item.tin-shovel"}, "qty": 2},
+    ]
+    assert crate["related"] == [{"kind": "item", "id": "item.tin-shovel"}]
+    assert [e["slug"] for e in anon.get("/api/item").json()] == ["tin-shovel", "lamp-crate"]
+    assert [e["slug"] for e in anon.get("/api/item?category=gift-box").json()] == ["lamp-crate"]
+    assert anon.get("/api/slugs").json()["slugs"]["items"] == ["tin-shovel", "lamp-crate"]
+    assert anon.get("/api/item/sealed-crate").status_code == 404
+
+
+def test_an_entry_links_back_to_the_items_that_contain_it(anon, db, seeded):
+    import_data(db, {"format": 1, "entities": ITEM_ROWS})
+    db.commit()
+
+    assert relations(anon, "/api/furniture/furniture.moon-lamp/backlinks")["containedIn"] == [
+        "lamp-crate"
+    ]
+    assert relations(anon, "/api/item/item.tin-shovel/backlinks") == {
+        "craftedFrom": ["tin-shovel-recipe"],
+        "containedIn": ["lamp-crate"],
+    }
+    assert "containedIn" not in relations(anon, "/api/furniture/furniture.nebula-throne/backlinks")
+
+
+def test_an_item_links_back_to_the_recipes_that_use_it(anon, db, seeded):
+    import_data(db, {"format": 1, "entities": ITEM_ROWS})
+    db.commit()
+
+    assert relations(anon, "/api/item/item.lamp-crate/backlinks") == {
+        "usedIn": ["crate-lantern-recipe"]
+    }
+
+
+def test_an_item_cannot_have_an_unknown_category_or_malformed_contents(db, seeded):
+    odd = {**ITEM_ROWS[0], "game": {"category": "weapon"}}
+    with pytest.raises(ImportError_, match="category"):
+        import_data(db, {"format": 1, "entities": [odd]})
+    loose = {**ITEM_ROWS[1], "game": {"contents": [{"kind": "item", "id": "item.tin-shovel"}]}}
+    with pytest.raises(ImportError_, match="contents"):
+        import_data(db, {"format": 1, "entities": [loose]})
 
 
 def test_entity_shape_and_value_merge(anon, seeded):

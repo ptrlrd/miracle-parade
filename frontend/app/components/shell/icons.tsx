@@ -48,6 +48,12 @@ const PATHS: Record<IconName, ReactNode> = {
       <path d="M14 3v5h5M9 13h6M9 17h4" />
     </>
   ),
+  items: (
+    <>
+      <path d="M6 11a6 6 0 0 1 12 0v8a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1z" />
+      <path d="M10 5.300V4.500a2 2 0 0 1 4 0v.800M9 14h6v3H9z" />
+    </>
+  ),
   starsea: (
     <>
       <circle cx="12" cy="12" r="5" />

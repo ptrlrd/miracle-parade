@@ -4,6 +4,7 @@ import type { Messages } from "@/i18n/messages";
 export type DetailStrings = Messages["detail"] & {
   furnitureCategory: Messages["furnitureCategory"];
   clothingCategory: Messages["clothingCategory"];
+  itemCategory: Messages["itemCategory"];
 };
 
 export function detailStrings(messages: Messages): DetailStrings {
@@ -11,6 +12,7 @@ export function detailStrings(messages: Messages): DetailStrings {
     ...messages.detail,
     furnitureCategory: messages.furnitureCategory,
     clothingCategory: messages.clothingCategory,
+    itemCategory: messages.itemCategory,
   };
 }
 

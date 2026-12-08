@@ -81,6 +81,9 @@
   --shops-bright: #d66fc4;
   --shops-deep: #a23a8f;
   --shops-text: #842c74;
+  --items-bright: #8aa3b8;
+  --items-deep: #4d6b84;
+  --items-text: #3d566b;
   --snow: #ffffff;
 
   --tag-positive: #d9f0cf;
@@ -355,6 +358,11 @@
     --section: var(--clothing-deep);
     --section-bright: var(--clothing-bright);
     --section-text: var(--clothing-text);
+  }
+  .section-items {
+    --section: var(--items-deep);
+    --section-bright: var(--items-bright);
+    --section-text: var(--items-text);
   }
   .section-action {
     --section: var(--highlight-press);

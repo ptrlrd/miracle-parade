@@ -111,6 +111,7 @@
     "furniture": "가구",
     "clothing": "의상",
     "recipes": "레시피",
+    "items": "아이템",
     "starsea": "별바다",
     "currencies": "재화",
     "shops": "상점과 재화",
@@ -135,6 +136,7 @@
     "banner": "별바다를 부르는 배 풀",
     "furniture-set": "가구 세트",
     "outfit-set": "의상 세트",
+    "item": "아이템",
     "guide": "가이드"
   },
   "kindsPlural": {
@@ -151,6 +153,7 @@
     "banner": "별바다를 부르는 배 풀",
     "furniture-set": "가구 세트",
     "outfit-set": "의상 세트",
+    "item": "아이템",
     "guide": "가이드"
   },
   "critterCategory": {
@@ -255,6 +258,14 @@
     "bag": "가방",
     "hair": "헤어스타일",
     "face": "얼굴",
+    "other": "기타"
+  },
+  "itemCategory": {
+    "tool": "도구",
+    "consumable": "소모품",
+    "farming": "농사 용품",
+    "gift-box": "선물 상자",
+    "blueprint": "설계도",
     "other": "기타"
   },
   "shell": {
@@ -398,6 +409,7 @@
       "furniture": "세트, 크기",
       "clothing": "상의, 모자, 신발",
       "recipes": "재료",
+      "items": "도구, 선물 상자, 설계도",
       "starsea": "지형, 출현 생물",
       "shops": "판매 품목, 가격, 재화",
       "calendar": "생일, 계절",

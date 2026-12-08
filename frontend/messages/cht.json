@@ -111,6 +111,7 @@
     "furniture": "家具",
     "clothing": "服裝",
     "recipes": "配方",
+    "items": "道具",
     "starsea": "星海",
     "currencies": "貨幣",
     "shops": "商店與貨幣",
@@ -135,6 +136,7 @@
     "banner": "星海喚舟獎池",
     "furniture-set": "家具套組",
     "outfit-set": "服飾套組",
+    "item": "道具",
     "guide": "攻略"
   },
   "kindsPlural": {
@@ -151,6 +153,7 @@
     "banner": "星海喚舟獎池",
     "furniture-set": "家具套組",
     "outfit-set": "服飾套組",
+    "item": "道具",
     "guide": "攻略"
   },
   "critterCategory": {
@@ -255,6 +258,14 @@
     "bag": "包包",
     "hair": "髮型",
     "face": "臉部",
+    "other": "其他"
+  },
+  "itemCategory": {
+    "tool": "工具",
+    "consumable": "消耗品",
+    "farming": "農用品",
+    "gift-box": "禮盒",
+    "blueprint": "藍圖",
     "other": "其他"
   },
   "shell": {
@@ -398,6 +409,7 @@
       "furniture": "套組、尺寸",
       "clothing": "上身、帽子、鞋子",
       "recipes": "素材",
+      "items": "工具、禮盒、藍圖",
       "starsea": "環境、出沒生物",
       "shops": "商品、價格、貨幣",
       "calendar": "生日、季節",

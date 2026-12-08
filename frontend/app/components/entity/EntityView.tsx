@@ -45,6 +45,7 @@ import type {
   HourRange,
   Planetoid,
   Recipe,
+  RecipeMaterial,
   Season,
   Weather,
 } from "@/types/game-data";
@@ -80,11 +81,11 @@ interface Materials {
   qty: Record<string, number>;
 }
 
-async function resolveMaterials(recipe: Recipe): Promise<Materials> {
-  const resolved = await Promise.all(recipe.materials.map((m) => resolveRef(m.item)));
+async function resolveMaterials(list: readonly RecipeMaterial[]): Promise<Materials> {
+  const resolved = await Promise.all(list.map((m) => resolveRef(m.item)));
   const items: Entity[] = [];
   const qty: Record<string, number> = {};
-  recipe.materials.forEach((material, index) => {
+  list.forEach((material, index) => {
     const item = resolved[index];
     if (!item) return;
     items.push(item);
@@ -272,6 +273,7 @@ const REQUESTED_KINDS = ["crop", "forage"] as const;
 const CRITTER_GROUPS: CritterCategory[] = ["fish", "bug", "critter"];
 
 const RELATION_TONE: Record<Exclude<BacklinkRelation, "partOf">, LeafTone> = {
+  containedIn: "items",
   lovedBy: "neighbors",
   likedBy: "neighbors",
   usedIn: "recipes",
@@ -311,6 +313,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
     "spentOn",
     "featuredIn",
     "partOf",
+    "containedIn",
   ];
 
   const rich = {
@@ -693,6 +696,50 @@ export async function EntityView({ entity }: { entity: Entity }) {
       break;
     }
 
+    case "item": {
+      const [held, related] = await Promise.all([
+        resolveMaterials(entity.contents),
+        resolveRefs(entity.related),
+      ]);
+      hasUnknown = isUnknown(entity.sellPrice);
+      const category = s.itemCategory[entity.category];
+      chips.push(<Tag key="category">{category}</Tag>);
+      lead.push(t.rich(`detail.lead.item.${entity.category}`, { ...rich, name }));
+      if (entity.sellPrice.value !== null) {
+        lead.push(t("detail.lead.sells", { price: format.number(entity.sellPrice.value) }));
+      }
+      groups = [
+        {
+          title: s.details,
+          rows: [
+            { label: s.category, value: category },
+            ...(entity.buyPrice.value !== null
+              ? [{ label: s.buyPrice, value: <Price field={entity.buyPrice} /> }]
+              : []),
+            { label: s.sellPrice, value: <Price field={entity.sellPrice} /> },
+            ...added,
+          ],
+        },
+      ];
+      if (held.items.length > 0) {
+        sections.push({
+          id: "holds",
+          title: s.holds,
+          tone: "items",
+          body: <MaterialsTable materials={held} head={[s.material, s.quantity]} />,
+        });
+      }
+      if (related.length > 0) {
+        sections.push({
+          id: "related",
+          title: s.related,
+          tone: "items",
+          body: <RelRow entities={related} />,
+        });
+      }
+      break;
+    }
+
     case "currency": {
       lead.push(t.rich("detail.lead.currency", { ...rich, name }));
       groups = added.length > 0 ? [{ title: s.details, rows: added }] : [];
@@ -883,7 +930,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
         if (own && !recipes.some((recipe) => recipe.id === own.id)) recipes.unshift(own);
       }
       const crafting = await Promise.all(
-        recipes.map(async (recipe) => ({ recipe, materials: await resolveMaterials(recipe) })),
+        recipes.map(async (recipe) => ({ recipe, materials: await resolveMaterials(recipe.materials) })),
       );
       shown = shown.filter((relation) => relation !== "craftedFrom");
       hasUnknown =
@@ -961,7 +1008,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
     case "recipe": {
       const [output, materials] = await Promise.all([
         entity.output ? resolveRef(entity.output) : Promise.resolve(null),
-        resolveMaterials(entity),
+        resolveMaterials(entity.materials),
       ]);
       hasUnknown = isUnknown(entity.unlock);
       lead.push(t.rich(isDish(entity) ? "detail.lead.dish" : "detail.lead.recipe", { ...rich, name }));

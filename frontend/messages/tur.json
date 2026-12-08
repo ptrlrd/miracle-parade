@@ -111,6 +111,7 @@
     "furniture": "Mobilya",
     "clothing": "Giysi",
     "recipes": "Tarifler",
+    "items": "Eşyalar",
     "starsea": "Yıldız Denizi",
     "currencies": "Para Birimleri",
     "shops": "Dükkânlar ve Para Birimleri",
@@ -135,6 +136,7 @@
     "banner": "Yıldız Denizi Çağrısı havuzu",
     "furniture-set": "Mobilya seti",
     "outfit-set": "Giysi seti",
+    "item": "Eşya",
     "guide": "Rehber"
   },
   "kindsPlural": {
@@ -151,6 +153,7 @@
     "banner": "Yıldız Denizi Çağrısı havuzları",
     "furniture-set": "Mobilya setleri",
     "outfit-set": "Giysi setleri",
+    "item": "Eşyalar",
     "guide": "Rehberler"
   },
   "critterCategory": {
@@ -255,6 +258,14 @@
     "bag": "Çanta",
     "hair": "Saç Stili",
     "face": "Yüz",
+    "other": "Diğer"
+  },
+  "itemCategory": {
+    "tool": "Alet",
+    "consumable": "Sarf malzemesi",
+    "farming": "Tarım malzemesi",
+    "gift-box": "Hediye kutusu",
+    "blueprint": "Plan",
     "other": "Diğer"
   },
   "shell": {
@@ -398,6 +409,7 @@
       "furniture": "setler, boyutlar",
       "clothing": "üst giyim, şapka, ayakkabı",
       "recipes": "malzemeler",
+      "items": "aletler, hediye kutuları, planlar",
       "starsea": "biyomlar, canlılar",
       "shops": "ürünler, fiyatlar, para birimleri",
       "calendar": "Doğum günleri, mevsimler",

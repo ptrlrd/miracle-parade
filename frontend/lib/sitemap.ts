@@ -18,6 +18,7 @@ export const STATIC_PATHS = [
   "/starsea-call",
   "/furniture-sets",
   "/outfit-sets",
+  "/items",
   "/calendar",
   "/news",
   "/data",

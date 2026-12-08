@@ -6,6 +6,13 @@
       {
         "date": "2026-12-08",
         "title": {
+          "eng": "New section: Items, with pages for tools, gift boxes, blueprints and farming supplies"
+        },
+        "href": "/items"
+      },
+      {
+        "date": "2026-12-08",
+        "title": {
           "eng": "Furniture sets and outfit sets now have their own pages listing every piece"
         },
         "href": "/furniture-sets"

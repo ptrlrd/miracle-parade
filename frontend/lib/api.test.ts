@@ -60,6 +60,7 @@ describe("fixtures", () => {
       banner: 2,
       "furniture-set": 1,
       "outfit-set": 1,
+      item: 3,
     });
   });
 
@@ -246,6 +247,14 @@ describe("getBacklinks", () => {
     expect((await slugs(ref("clothing", "clover-tee"))).partOf).toEqual(["clover-stroll"]);
     expect((await slugs(ref("furniture", "cottage-stove"))).partOf).toBeUndefined();
     expect(await getBacklinks(ref("furniture-set", "stargazer"))).toEqual([]);
+  });
+
+  it("finds the items an entry comes in", async () => {
+    expect((await slugs(ref("furniture", "cottage-chair"))).containedIn).toEqual([
+      "housewarming-gift-box",
+    ]);
+    expect((await slugs(ref("furniture", "cottage-stove"))).containedIn).toBeUndefined();
+    expect(await getBacklinks(ref("item", "housewarming-gift-box"))).toEqual([]);
   });
 
   it("returns no groups for an entity nothing references", async () => {

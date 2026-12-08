@@ -182,6 +182,7 @@ const BY_KIND: Record<EntityKind, GlyphName> = {
   banner: "planet",
   "furniture-set": "vase",
   "outfit-set": "rug",
+  item: "lantern",
 };
 
 type Pair = [a: ArtColor, b: ArtColor];

@@ -111,6 +111,7 @@
     "furniture": "Nội thất",
     "clothing": "Trang phục",
     "recipes": "Công thức",
+    "items": "Vật phẩm",
     "starsea": "Biển Sao",
     "currencies": "Tiền tệ",
     "shops": "Cửa hàng và tiền tệ",
@@ -135,6 +136,7 @@
     "banner": "Kho Gọi Thuyền",
     "furniture-set": "Bộ nội thất",
     "outfit-set": "Bộ trang phục",
+    "item": "Vật phẩm",
     "guide": "Hướng dẫn"
   },
   "kindsPlural": {
@@ -151,6 +153,7 @@
     "banner": "Các kho Gọi Thuyền",
     "furniture-set": "Bộ nội thất",
     "outfit-set": "Bộ trang phục",
+    "item": "Vật phẩm",
     "guide": "Hướng dẫn"
   },
   "critterCategory": {
@@ -255,6 +258,14 @@
     "bag": "Túi",
     "hair": "Kiểu Tóc",
     "face": "Mặt",
+    "other": "Khác"
+  },
+  "itemCategory": {
+    "tool": "Công cụ",
+    "consumable": "Vật phẩm tiêu hao",
+    "farming": "Vật tư nông trại",
+    "gift-box": "Hộp quà",
+    "blueprint": "Bản thiết kế",
     "other": "Khác"
   },
   "shell": {
@@ -398,6 +409,7 @@
       "furniture": "bộ, kích thước",
       "clothing": "áo, mũ, giày",
       "recipes": "nguyên liệu",
+      "items": "công cụ, hộp quà, bản thiết kế",
       "starsea": "quần xã, sinh vật",
       "shops": "mặt hàng, giá, tiền tệ",
       "calendar": "Sinh nhật, các mùa",

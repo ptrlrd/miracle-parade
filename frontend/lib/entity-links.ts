@@ -12,6 +12,7 @@ export const ROUTE_SEGMENTS = [
   "starsea-call",
   "furniture-sets",
   "outfit-sets",
+  "items",
 ] as const;
 export type RouteSegment = (typeof ROUTE_SEGMENTS)[number];
 
@@ -31,6 +32,7 @@ export const KIND_SEGMENT: Record<EntityKind, RouteSegment> = {
   banner: "starsea-call",
   "furniture-set": "furniture-sets",
   "outfit-set": "outfit-sets",
+  item: "items",
 };
 
 export const SEGMENT_KINDS: Record<RouteSegment, EntityKind[]> = {
@@ -45,6 +47,7 @@ export const SEGMENT_KINDS: Record<RouteSegment, EntityKind[]> = {
   "starsea-call": ["banner"],
   "furniture-sets": ["furniture-set"],
   "outfit-sets": ["outfit-set"],
+  items: ["item"],
 };
 
 export const KIND_LABEL: Record<EntityKind, string> = {
@@ -61,6 +64,7 @@ export const KIND_LABEL: Record<EntityKind, string> = {
   banner: "Starsea Call pool",
   "furniture-set": "Furniture set",
   "outfit-set": "Outfit set",
+  item: "Item",
 };
 
 export const KIND_LABEL_PLURAL: Record<EntityKind, string> = {
@@ -77,6 +81,7 @@ export const KIND_LABEL_PLURAL: Record<EntityKind, string> = {
   banner: "Starsea Call pools",
   "furniture-set": "Furniture sets",
   "outfit-set": "Outfit sets",
+  item: "Items",
 };
 
 export const UNCOLLECTED_SEGMENTS: readonly RouteSegment[] = [
@@ -85,6 +90,7 @@ export const UNCOLLECTED_SEGMENTS: readonly RouteSegment[] = [
   "starsea-call",
   "furniture-sets",
   "outfit-sets",
+  "items",
 ];
 export const UNCOLLECTED_KINDS: readonly EntityKind[] = UNCOLLECTED_SEGMENTS.flatMap(
   (segment) => SEGMENT_KINDS[segment],
@@ -147,6 +153,7 @@ export const SECTION_LETTER: Record<RouteSegment, string> = {
   "starsea-call": "B",
   "furniture-sets": "FS",
   "outfit-sets": "OS",
+  items: "I",
 };
 
 export function catalogLabel(catalogNo: number): string {
@@ -163,6 +170,7 @@ export const NAV_SECTIONS = [
   { key: "furniture", href: "/furniture" },
   { key: "clothing", href: "/clothing" },
   { key: "recipes", href: "/recipes" },
+  { key: "items", href: "/items" },
   { key: "starsea", href: "/starsea" },
   { key: "shops", href: "/shops" },
   { key: "calendar", href: "/calendar" },

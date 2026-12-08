@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import {
   Armchair,
+  Backpack,
   Orbit,
   ScrollText,
   Shapes,
@@ -26,6 +27,7 @@ const TONE_ICON: Record<LeafTone, LucideIcon> = {
   "starsea-call": Orbit,
   "furniture-sets": Armchair,
   "outfit-sets": Shirt,
+  items: Backpack,
   action: Sparkles,
 };
 

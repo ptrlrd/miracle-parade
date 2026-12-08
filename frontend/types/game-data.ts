@@ -24,6 +24,7 @@ export const ENTITY_KINDS = [
   "banner",
   "furniture-set",
   "outfit-set",
+  "item",
 ] as const;
 export type EntityKind = (typeof ENTITY_KINDS)[number];
 
@@ -232,6 +233,24 @@ export interface OutfitSet extends EntityBase<"outfit-set"> {
   pieces: EntityRef[];
 }
 
+export const ITEM_CATEGORIES = [
+  "tool",
+  "consumable",
+  "farming",
+  "gift-box",
+  "blueprint",
+  "other",
+] as const;
+export type ItemCategory = (typeof ITEM_CATEGORIES)[number];
+
+export interface Item extends EntityBase<"item"> {
+  category: ItemCategory;
+  sellPrice: Field<number>;
+  buyPrice: Field<number>;
+  contents: RecipeMaterial[];
+  related: EntityRef[];
+}
+
 export interface EntityByKind {
   neighbor: Neighbor;
   critter: Critter;
@@ -246,6 +265,7 @@ export interface EntityByKind {
   banner: Banner;
   "furniture-set": FurnitureSet;
   "outfit-set": OutfitSet;
+  item: Item;
 }
 export type Entity = EntityByKind[EntityKind];
 
