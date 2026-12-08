@@ -13,8 +13,11 @@ export default function Header() {
         <div className="on-bar relative flex min-h-header items-center gap-1.5 rounded-b-[1.375rem] bg-bar py-2 pr-2.5 pl-3.5 shadow-bar xl:rounded-b-[1.625rem] xl:px-[1.125rem]">
           <Brand className="xl:mr-2.5" />
           <HeaderNav />
-          <span className="flex-1" />
-          <SearchTrigger variant="icon" />
+          <div className="flex min-w-0 flex-1 justify-center px-2 max-md:hidden">
+            <SearchTrigger variant="bar" large className="flex w-full max-w-[34rem]" />
+          </div>
+          <span className="flex-1 md:hidden" />
+          <SearchTrigger variant="icon" className="md:hidden" />
           {backendUrl() && <AccountIconLink className="sm:hidden" />}
           <LocaleSwitcher className="hidden xl:inline-flex" />
           {backendUrl() && <AccountButton className="max-sm:hidden xl:max-2xl:hidden" />}
