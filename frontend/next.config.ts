@@ -13,6 +13,7 @@ const nextConfig: NextConfig = {
       { source: "/api/auth/:path*", destination: `${backend}/api/auth/:path*` },
       { source: "/api/me", destination: `${backend}/api/me` },
       { source: "/api/editor/:path*", destination: `${backend}/api/editor/:path*` },
+      { source: "/api/friends/:path*", destination: `${backend}/api/friends/:path*` },
     ];
   },
   output: "standalone",

@@ -201,3 +201,21 @@ class SearchSubmission(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     submitted_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     url_count: Mapped[int] = mapped_column(Integer)
+
+
+class FriendCard(Base):
+    __tablename__ = "friend_cards"
+    __table_args__ = (Index("ix_friend_cards_listing", "expires_at", "saved_at"),)
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=_uuid)
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), unique=True
+    )
+    star_code: Mapped[str] = mapped_column(Text)
+    name: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    server: Mapped[str] = mapped_column(Text)
+    galaxy: Mapped[str] = mapped_column(Text)
+    note: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    saved_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))

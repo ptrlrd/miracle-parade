@@ -61,6 +61,18 @@ def decision_message(revision: dict[str, Any]) -> dict[str, Any]:
     return {"content": line, "allowed_mentions": {"parse": []}}
 
 
+def friend_card_message(card: dict[str, Any], frontend_url: str) -> dict[str, Any]:
+    name = _clip(card["name"], 40) or "no name"
+    lines = [
+        f"Friend card saved: **{name}** ({card['server']}, {card['galaxy']}), "
+        f"Star Code `{_clip(card['starCode'], 30)}`."
+    ]
+    if card["note"]:
+        lines.append(f"> {_clip(card['note'])}")
+    lines.append(f"See the board: {frontend_url.rstrip('/')}/tools/friend-board")
+    return {"content": "\n".join(lines), "allowed_mentions": {"parse": []}}
+
+
 def send(payload: dict[str, Any]) -> None:
     url = get_settings().discord_review_webhook_url
     if not url:

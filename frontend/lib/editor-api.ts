@@ -1,4 +1,5 @@
 import type { Look } from "@/lib/character";
+import type { FriendCardFields } from "@/lib/friend-card";
 import type { Entity, EntityKind, Localized, Visibility } from "@/types/game-data";
 
 export type Role = "member" | "editor" | "admin";
@@ -164,7 +165,24 @@ export interface SiteStats {
   signups: { date: string; count: number }[];
 }
 
+export interface FriendCard extends FriendCardFields {
+  id: string;
+  postedOn: string;
+}
+
+export interface OwnFriendCard extends FriendCard {
+  expiresOn: string;
+}
+
 export const editorApi = {
+  friendCards: (params: { server?: string; galaxy?: string } = {}) =>
+    call<{ cards: FriendCard[]; limit: number }>("GET", `/api/friends/cards${query(params)}`),
+  myFriendCard: () => call<{ card: OwnFriendCard | null }>("GET", "/api/friends/mine"),
+  saveFriendCard: (body: FriendCardFields) =>
+    call<{ card: OwnFriendCard }>("POST", "/api/friends/mine", body),
+  deleteFriendCard: () => call<{ card: null }>("POST", "/api/friends/mine/delete"),
+  removeFriendCard: (cardId: string) =>
+    call<{ removed: string }>("POST", `/api/friends/cards/${enc(cardId)}/remove`),
   siteStats: () => call<SiteStats>("GET", "/api/editor/site-stats"),
   me: () => call<Me>("GET", "/api/me"),
   signOut: () => call<void>("POST", "/api/auth/logout"),
