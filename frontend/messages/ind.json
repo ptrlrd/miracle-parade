@@ -126,7 +126,16 @@
     "changelog": "Catatan perubahan",
     "search": "Cari",
     "language": "Bahasa",
-    "wiki": "Halaman komunitas"
+    "wiki": "Halaman komunitas",
+    "browse": "Jelajahi",
+    "groups": {
+      "collect": "Koleksi",
+      "style": "Rumah & gaya",
+      "explore": "Eksplorasi",
+      "learn": "Pelajari",
+      "updates": "Kabar terbaru",
+      "community": "Komunitas"
+    }
   },
   "kinds": {
     "neighbor": "Tetangga",

@@ -126,7 +126,16 @@
     "starsea-call": "星海の呼び舟",
     "shops": "ショップ",
     "changelog": "更新履歴",
-    "wiki": "コミュニティページ"
+    "wiki": "コミュニティページ",
+    "browse": "さがす",
+    "groups": {
+      "collect": "あつめる",
+      "style": "家とおしゃれ",
+      "explore": "探検",
+      "learn": "しくみを知る",
+      "updates": "最新情報",
+      "community": "コミュニティ"
+    }
   },
   "common": {
     "unknown": "不明",

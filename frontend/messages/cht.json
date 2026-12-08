@@ -126,7 +126,16 @@
     "changelog": "更新紀錄",
     "search": "搜尋",
     "language": "語言",
-    "wiki": "社群頁面"
+    "wiki": "社群頁面",
+    "browse": "瀏覽",
+    "groups": {
+      "collect": "收集",
+      "style": "家居與穿搭",
+      "explore": "探索",
+      "learn": "了解玩法",
+      "updates": "最新動態",
+      "community": "社群"
+    }
   },
   "kinds": {
     "neighbor": "友鄰",

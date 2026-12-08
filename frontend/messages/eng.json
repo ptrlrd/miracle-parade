@@ -182,7 +182,16 @@
     "changelog": "Changelog",
     "search": "Search",
     "language": "Language",
-    "wiki": "Community pages"
+    "wiki": "Community pages",
+    "browse": "Browse",
+    "groups": {
+      "collect": "Collect",
+      "style": "Home & style",
+      "explore": "Explore",
+      "learn": "Learn",
+      "updates": "Keep up",
+      "community": "Community"
+    }
   },
   "kinds": {
     "neighbor": "Neighbor",

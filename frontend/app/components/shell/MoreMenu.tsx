@@ -54,7 +54,7 @@ function CommunityApps({ pathname, onOpen }: { pathname: string | null; onOpen: 
     const href = communitySectionHref(section.slug);
     const active = isActive(pathname, href);
     return (
-      <li key={`community-${section.slug}`} className="min-w-0">
+      <li key={`community-${section.slug}`} className="min-w-0 lg:hidden">
         <Link
           href={href}
           onClick={onOpen}
@@ -120,7 +120,7 @@ function Menu({ pathname }: { pathname: string | null }) {
               {APPS.map((item) => {
                 const active = isActive(pathname, item.href);
                 return (
-                  <li key={item.key} className="min-w-0">
+                  <li key={item.key} className="min-w-0 lg:hidden">
                     <Link
                       href={item.href}
                       onClick={close}

@@ -126,7 +126,16 @@
     "changelog": "Histórico de mudanças",
     "search": "Buscar",
     "language": "Idioma",
-    "wiki": "Páginas da comunidade"
+    "wiki": "Páginas da comunidade",
+    "browse": "Explorar",
+    "groups": {
+      "collect": "Colecionar",
+      "style": "Casa e estilo",
+      "explore": "Descobrir",
+      "learn": "Aprender",
+      "updates": "Novidades",
+      "community": "Comunidade"
+    }
   },
   "kinds": {
     "neighbor": "Vizinho",
