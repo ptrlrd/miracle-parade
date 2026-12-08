@@ -137,6 +137,7 @@
     "furniture-set": "ชุดเฟอร์นิเจอร์",
     "outfit-set": "เซ็ตเครื่องแต่งกาย",
     "item": "ไอเทม",
+    "islet": "เกาะดวงดาว",
     "guide": "คู่มือ"
   },
   "kindsPlural": {
@@ -154,6 +155,7 @@
     "furniture-set": "ชุดเฟอร์นิเจอร์",
     "outfit-set": "เซ็ตเครื่องแต่งกาย",
     "item": "ไอเทม",
+    "islet": "เกาะดวงดาว",
     "guide": "คู่มือ"
   },
   "critterCategory": {
@@ -266,6 +268,19 @@
     "farming": "อุปกรณ์การเกษตร",
     "gift-box": "กล่องของขวัญ",
     "blueprint": "พิมพ์เขียว",
+    "other": "อื่นๆ"
+  },
+  "isletType": {
+    "ore": "แร่",
+    "crop": "พืชผล",
+    "specialty": "ของขึ้นชื่อประจำถิ่น",
+    "saltwater-fish": "ปลาทะเล",
+    "freshwater-fish": "ปลาน้ำจืด",
+    "mixed-fish": "ปลาน้ำจืดและปลาทะเล",
+    "insect": "แมลง",
+    "shore": "สัตว์ทะเลชายฝั่ง",
+    "gameplay": "เกมเพลย์",
+    "encounter": "พบพาน",
     "other": "อื่นๆ"
   },
   "shell": {
@@ -489,6 +504,7 @@
       "shops": "ร้านค้า",
       "currencies": "สกุลเงิน",
       "starsea": "ทะเลดาว",
+      "islets": "เกาะดวงดาว",
       "starsea-call": "อัญเชิญเรือ",
       "furniture": "เฟอร์นิเจอร์",
       "furniture-sets": "เซ็ต",

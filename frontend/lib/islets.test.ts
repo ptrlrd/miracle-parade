@@ -1,0 +1,62 @@
+import { describe, expect, it } from "vitest";
+import type { DataTable } from "@/lib/data-tables";
+import type { Entity, Islet } from "@/types/game-data";
+import { isletPage, isletsWithoutRow, rowIsletName, rowsWithoutPage, zoneSection } from "./islets";
+
+function islet(name: string): Islet {
+  return {
+    id: `islet.${name}`,
+    slug: name,
+    kind: "islet",
+    catalogNo: 1,
+    name: { eng: name },
+    description: { eng: "" },
+    visibility: "public",
+    type: "other",
+    unlock: { value: null },
+    creatures: [],
+    specialties: [],
+  };
+}
+
+const row = (name: string) => ({ islet: { eng: name, jpn: "しま" }, unlock: { eng: "Later" } });
+
+describe("isletPage", () => {
+  const pages: Entity[] = [islet("Ashen Ore Islet"), islet("Snowmine Islet")];
+
+  it("finds the islet by its English name whatever the spacing and case", () => {
+    expect(isletPage(pages, " ashen ore islet ")?.slug).toBe("Ashen Ore Islet");
+    expect(isletPage(pages, "Orchard Islet")).toBeUndefined();
+    expect(isletPage(pages, undefined)).toBeUndefined();
+    expect(isletPage(pages, "")).toBeUndefined();
+  });
+
+  it("reads the English islet name of a table row", () => {
+    expect(rowIsletName(row("Snowmine Islet"))).toBe("Snowmine Islet");
+    expect(rowIsletName({ islet: "Snowmine Islet" })).toBeUndefined();
+    expect(rowIsletName({})).toBeUndefined();
+  });
+
+  it("splits islets and rows by whether the other side names them", () => {
+    const rows = [row("Snowmine Islet"), row("Orchard Islet")];
+    expect(isletsWithoutRow(pages, rows).map((page) => page.slug)).toEqual(["Ashen Ore Islet"]);
+    expect(rowsWithoutPage(rows, pages).map(rowIsletName)).toEqual(["Orchard Islet"]);
+    expect(isletsWithoutRow(pages, [])).toEqual(pages);
+    expect(rowsWithoutPage(rows, [])).toEqual(rows);
+  });
+});
+
+describe("zoneSection", () => {
+  const section = (id: string) => ({ id, title: { eng: id }, columns: [], rows: [] });
+  const table: DataTable = { title: { eng: "Islets" }, sections: [section("north"), section("south")] };
+
+  it("finds the section an islet's zone names", () => {
+    expect(zoneSection(table, { table: "islets", section: "south" })?.id).toBe("south");
+  });
+
+  it("has nothing when the table did not load, the section is gone or no zone is set", () => {
+    expect(zoneSection(null, { table: "islets", section: "south" })).toBeUndefined();
+    expect(zoneSection(table, { table: "islets", section: "east" })).toBeUndefined();
+    expect(zoneSection(table, undefined)).toBeUndefined();
+  });
+});

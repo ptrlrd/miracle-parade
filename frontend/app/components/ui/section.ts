@@ -13,6 +13,7 @@ export const SECTION_CLASS: Record<RouteSegment, string> = {
   "furniture-sets": "section-furniture-sets",
   "outfit-sets": "section-outfit-sets",
   items: "section-items",
+  islets: "section-islets",
 };
 
 export type LeafTone = RouteSegment | "action";

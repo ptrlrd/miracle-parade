@@ -193,6 +193,7 @@
     "furniture-set": "Furniture set",
     "outfit-set": "Outfit set",
     "item": "Item",
+    "islet": "Islet",
     "guide": "Guide"
   },
   "kindsPlural": {
@@ -210,6 +211,7 @@
     "furniture-set": "Furniture sets",
     "outfit-set": "Outfit sets",
     "item": "Items",
+    "islet": "Islets",
     "guide": "Guides"
   },
   "critterCategory": {
@@ -265,7 +267,9 @@
     "spentOn": "Starsea Call pools that cost it",
     "featuredIn": "Featured in Starsea Call",
     "partOf": "Part of set",
-    "containedIn": "Comes in"
+    "containedIn": "Comes in",
+    "onIslets": "Found on islets",
+    "encounterAt": "Encounter islet"
   },
   "changeType": {
     "added": "Added",
@@ -328,6 +332,19 @@
     "farming": "Farming supply",
     "gift-box": "Gift box",
     "blueprint": "Blueprint",
+    "other": "Other"
+  },
+  "isletType": {
+    "ore": "Ore",
+    "crop": "Crop",
+    "specialty": "Local specialty",
+    "saltwater-fish": "Saltwater fish",
+    "freshwater-fish": "Freshwater fish",
+    "mixed-fish": "Freshwater and saltwater fish",
+    "insect": "Insect",
+    "shore": "Shore-dweller",
+    "gameplay": "Gameplay",
+    "encounter": "Encounter",
     "other": "Other"
   },
   "shell": {
@@ -552,6 +569,7 @@
       "shops": "Shops",
       "currencies": "Currencies",
       "starsea": "Starsea",
+      "islets": "Islets",
       "starsea-call": "Starsea Call",
       "furniture": "Furniture",
       "furniture-sets": "Sets",
@@ -618,6 +636,11 @@
         "noun": "items",
         "intro": "Every tool, gift box, blueprint and farming supply in Petit Planet, with its price and what it holds.",
         "searchPlaceholder": "Search items"
+      },
+      "islets": {
+        "noun": "islets",
+        "intro": "Every islet of the Starsea in Petit Planet: what kind of place it is, when it appears, and the creatures and specialties found there.",
+        "searchPlaceholder": "Search islets"
       }
     },
     "labels": {
@@ -751,6 +774,7 @@
     "totalPrice": "Total shop price",
     "holds": "What's inside",
     "related": "Related",
+    "zone": "Zone",
     "material": "Material",
     "quantity": "Quantity",
     "varies": "Varies, see below",
@@ -784,6 +808,21 @@
         "blueprint": "The <b>{name}</b> is a party blueprint in <i>Petit Planet</i>.",
         "other": "The <b>{name}</b> is an item in <i>Petit Planet</i>."
       },
+      "islet": {
+        "ore": "<b>{name}</b> is an ore islet in the Starsea of <i>Petit Planet</i>.",
+        "crop": "<b>{name}</b> is a crop islet in the Starsea of <i>Petit Planet</i>.",
+        "specialty": "<b>{name}</b> is a local specialty islet in the Starsea of <i>Petit Planet</i>.",
+        "saltwater-fish": "<b>{name}</b> is a saltwater fish islet in the Starsea of <i>Petit Planet</i>.",
+        "freshwater-fish": "<b>{name}</b> is a freshwater fish islet in the Starsea of <i>Petit Planet</i>.",
+        "mixed-fish": "<b>{name}</b> is a freshwater and saltwater fish islet in the Starsea of <i>Petit Planet</i>.",
+        "insect": "<b>{name}</b> is an insect islet in the Starsea of <i>Petit Planet</i>.",
+        "shore": "<b>{name}</b> is a shore-dweller islet in the Starsea of <i>Petit Planet</i>.",
+        "gameplay": "<b>{name}</b> is a gameplay islet in the Starsea of <i>Petit Planet</i>.",
+        "encounter": "<b>{name}</b> is an encounter islet in the Starsea of <i>Petit Planet</i>.",
+        "other": "<b>{name}</b> is an islet in the Starsea of <i>Petit Planet</i>."
+      },
+      "isletEncounter": "<b>{name}</b> is an encounter islet in the Starsea of <i>Petit Planet</i>, where you meet <neighbor></neighbor>.",
+      "isletVoyage": "Plan a trip there with the <link>{tool}</link> guide.",
       "foundOn": "It can be found on <places></places>.",
       "sells": "It sells for {price}.",
       "birthday": "Their birthday is {date}.",

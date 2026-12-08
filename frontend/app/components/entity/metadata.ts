@@ -100,6 +100,16 @@ async function leadSentences(entity: Entity, name: string, locale: Locale): Prom
       return [t.markup("detail.lead.shop", { ...plain, name })];
     case "banner":
       return [t.markup("detail.lead.banner", { ...plain, name })];
+    case "islet": {
+      const neighbor =
+        entity.type === "encounter" && entity.neighbor ? await resolveRef(entity.neighbor) : null;
+      const met = neighbor ? localize(neighbor.name, locale) : "";
+      return [
+        met
+          ? t.markup("detail.lead.isletEncounter", { ...plain, name, neighbor: () => met })
+          : t.markup(`detail.lead.islet.${entity.type}`, { ...plain, name }),
+      ];
+    }
     case "furniture-set":
     case "outfit-set": {
       const pieces = await resolveRefs(entity.pieces);

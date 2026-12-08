@@ -137,6 +137,7 @@
     "furniture-set": "Комплект мебели",
     "outfit-set": "Комплект одежды",
     "item": "Предмет",
+    "islet": "Островок",
     "guide": "Гайд"
   },
   "kindsPlural": {
@@ -154,6 +155,7 @@
     "furniture-set": "Комплекты мебели",
     "outfit-set": "Комплекты одежды",
     "item": "Предметы",
+    "islet": "Островки",
     "guide": "Гайды"
   },
   "critterCategory": {
@@ -266,6 +268,19 @@
     "farming": "Товар для фермы",
     "gift-box": "Подарочная коробка",
     "blueprint": "Чертёж",
+    "other": "Прочее"
+  },
+  "isletType": {
+    "ore": "Жеода",
+    "crop": "Культурное растение",
+    "specialty": "Местная диковинка",
+    "saltwater-fish": "Морская рыба",
+    "freshwater-fish": "Речная рыба",
+    "mixed-fish": "Речная и морская рыба",
+    "insect": "Насекомое",
+    "shore": "Прибрежное существо",
+    "gameplay": "Игровой процесс",
+    "encounter": "Встреча",
     "other": "Прочее"
   },
   "shell": {
@@ -489,6 +504,7 @@
       "shops": "Магазины",
       "currencies": "Валюты",
       "starsea": "Звёздное море",
+      "islets": "Островки",
       "starsea-call": "Астральный призыв",
       "furniture": "Мебель",
       "furniture-sets": "Комплекты",

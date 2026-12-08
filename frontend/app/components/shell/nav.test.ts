@@ -10,6 +10,8 @@ describe("isActive", () => {
     expect(isActive("/starsea/pearl-shoal", "/starsea")).toBe(true);
     expect(isActive("/starsea-call", "/starsea")).toBe(true);
     expect(isActive("/starsea-call/lantern-tide", "/starsea")).toBe(true);
+    expect(isActive("/islets", "/starsea")).toBe(true);
+    expect(isActive("/islets/minnow-shallows", "/starsea")).toBe(true);
     expect(isActive("/furniture-sets", "/furniture")).toBe(true);
     expect(isActive("/furniture-sets/stargazer", "/furniture")).toBe(true);
     expect(isActive("/outfit-sets/clover-stroll", "/clothing")).toBe(true);
@@ -21,14 +23,16 @@ describe("isActive", () => {
     expect(isActive("/tools/starsea-call-tracker", "/tools")).toBe(true);
     expect(isActive("/starsea-voyage", "/starsea")).toBe(false);
     expect(isActive("/starsea-call", "/shops")).toBe(false);
+    expect(isActive("/islets", "/shops")).toBe(false);
   });
 });
 
 describe("section tabs", () => {
   it("groups a section with the sections sharing its navigation entry", () => {
     expect(sectionTabs("currencies")).toEqual(["shops", "currencies"]);
-    expect(sectionTabs("starsea")).toEqual(["starsea", "starsea-call"]);
-    expect(sectionTabs("starsea-call")).toEqual(["starsea", "starsea-call"]);
+    expect(sectionTabs("starsea")).toEqual(["starsea", "islets", "starsea-call"]);
+    expect(sectionTabs("islets")).toEqual(["starsea", "islets", "starsea-call"]);
+    expect(sectionTabs("starsea-call")).toEqual(["starsea", "islets", "starsea-call"]);
     expect(sectionTabs("furniture")).toEqual(["furniture", "furniture-sets"]);
     expect(sectionTabs("outfit-sets")).toEqual(["clothing", "outfit-sets"]);
     expect(sectionTabs("recipes")).toBeUndefined();
@@ -36,15 +40,16 @@ describe("section tabs", () => {
 
   it("counts every tab on the home tile only for the groups that ask for it", () => {
     expect(tileSegments("shops")).toEqual(["shops", "currencies"]);
-    expect(tileSegments("starsea")).toEqual(["starsea", "starsea-call"]);
+    expect(tileSegments("starsea")).toEqual(["starsea", "islets", "starsea-call"]);
     expect(tileSegments("furniture")).toEqual(["furniture"]);
     expect(tileSegments("clothing")).toEqual(["clothing"]);
     expect(tileSegments("recipes")).toEqual(["recipes"]);
   });
 
-  it("adds no navigation entry for Starsea Call or the set lists", () => {
+  it("adds no navigation entry for Starsea Call, islets or the set lists", () => {
     const keys = DATABASE_NAV.map((item) => item.key as string);
     expect(keys).not.toContain("starsea-call");
+    expect(keys).not.toContain("islets");
     expect(keys).not.toContain("furniture-sets");
     expect(keys).not.toContain("outfit-sets");
   });
@@ -61,6 +66,10 @@ describe("section tabs", () => {
   it("titles the Starsea Call list with its own name", () => {
     expect(sectionTitleKey("starsea-call")).toBe("browse.sectionTabs.starsea-call");
     expect(sectionTitleKey("starsea")).toBe("nav.starsea");
+  });
+
+  it("titles the islet list with the plural kind name", () => {
+    expect(sectionTitleKey("islets")).toBe("kindsPlural.islet");
   });
 
   it("titles the set lists with the plural kind names", () => {

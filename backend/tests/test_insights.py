@@ -18,6 +18,7 @@ def pulse(client, **body):
         ("/furniture-sets/moonlit-room", "/furniture-sets/moonlit-room"),
         ("/outfit-sets/stage-night", "/outfit-sets/stage-night"),
         ("/items/tin-shovel", "/items/tin-shovel"),
+        ("/islets/ember-reef", "/islets/ember-reef"),
         ("/tools/house-planner?plan=8x8-1385.0.0", "/tools/house-planner"),
         ("/guides/%E3%81%82", "/guides/%e3%81%82"),
         ("/wp-admin/setup.php", None),

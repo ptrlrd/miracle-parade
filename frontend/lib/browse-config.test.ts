@@ -4,7 +4,10 @@ import type {
   Banner,
   BannerStatus,
   FurnitureSet,
+  Galaxy,
   GalleryEntity,
+  Islet,
+  IsletType,
   Item,
   ItemCategory,
   SpawnRule,
@@ -161,6 +164,62 @@ function item(slug: string, category: ItemCategory, sell: number | null, buy: nu
     related: [],
   };
 }
+
+function islet(slug: string, type: IsletType, creatures: number, galaxy?: Galaxy): Islet {
+  return {
+    id: `islet.${slug}`,
+    slug,
+    kind: "islet",
+    catalogNo: 0,
+    name: { eng: slug },
+    description: { eng: "" },
+    visibility: "public",
+    type,
+    unlock: { value: galaxy ? { eng: "From the start" } : null },
+    creatures: Array.from({ length: creatures }, (_, at) => ({
+      kind: "critter" as const,
+      id: `critter.${slug}-${at}`,
+    })),
+    specialties: [],
+    ...(galaxy ? { galaxy } : {}),
+  };
+}
+
+describe("islet list", () => {
+  const ctx: BrowseContext = { locale: "eng", t: (key) => key, get: () => undefined, all: [] };
+  const { config, items } = buildBrowseData(
+    DIRECTORIES.islets,
+    [
+      islet("mine", "ore", 2, "hexia"),
+      islet("reef", "saltwater-fish", 5, "taffeh"),
+      islet("pier", "encounter", 0),
+    ],
+    ctx,
+  );
+
+  it("filters by type and galaxy and sorts by the number of creatures", () => {
+    expect(config.facets.map((facet) => facet.key)).toEqual(["type", "galaxy"]);
+    expect(config.facets[0].options.map((option) => option.value)).toEqual([
+      "ore",
+      "saltwater-fish",
+      "encounter",
+    ]);
+    const listed = applyState(items, { ...defaultState(config), sort: "critters" }, config).items;
+    expect(listed.map((entry) => entry.slug)).toEqual(["reef", "mine", "pier"]);
+    expect(config.layout).toBe("plates");
+  });
+
+  it("shows the type, the galaxy when one is set, the unlock text and the creature count", () => {
+    const mine = items.find((entry) => entry.slug === "mine");
+    expect(mine?.fields.type).toEqual({ type: "tags", tags: ["isletType.ore"] });
+    expect(mine?.fields.galaxy).toEqual({ type: "tags", tags: ["galaxy.hexia"] });
+    expect(mine?.fields.unlock).toEqual({ type: "text", text: "From the start" });
+    expect(mine?.fields.critters).toEqual({ type: "text", text: "2" });
+    const pier = items.find((entry) => entry.slug === "pier");
+    expect(pier?.fields.galaxy).toEqual({ type: "none" });
+    expect(pier?.fields.unlock).toEqual({ type: "unknown" });
+  });
+});
 
 describe("item list", () => {
   const ctx: BrowseContext = { locale: "eng", t: (key) => key, get: () => undefined, all: [] };

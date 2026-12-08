@@ -364,6 +364,11 @@
     --section-bright: var(--items-bright);
     --section-text: var(--items-text);
   }
+  .section-islets {
+    --section: var(--starsea-deep);
+    --section-bright: var(--starsea-bright);
+    --section-text: var(--starsea-text);
+  }
   .section-action {
     --section: var(--highlight-press);
     --section-bright: var(--highlight-press);

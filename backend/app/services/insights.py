@@ -29,6 +29,7 @@ SECTIONS = frozenset(
         "furniture-sets",
         "outfit-sets",
         "items",
+        "islets",
         "guides",
         "news",
         "data",

@@ -19,6 +19,7 @@ ENTITY_KINDS = (
     "furniture-set",
     "outfit-set",
     "item",
+    "islet",
     "guide",
 )
 WRITTEN_KINDS = ("guide",)
@@ -38,6 +39,7 @@ KIND_SECTION = {
     "furniture-set": "furniture-sets",
     "outfit-set": "outfit-sets",
     "item": "items",
+    "islet": "islets",
     "guide": "guides",
 }
 SECTIONS = (
@@ -53,6 +55,7 @@ SECTIONS = (
     "furniture-sets",
     "outfit-sets",
     "items",
+    "islets",
     "guides",
 )
 
@@ -87,6 +90,19 @@ CLOTHING_CATEGORIES = (
     "other",
 )
 ITEM_CATEGORIES = ("tool", "consumable", "farming", "gift-box", "blueprint", "other")
+ISLET_TYPES = (
+    "ore",
+    "crop",
+    "specialty",
+    "saltwater-fish",
+    "freshwater-fish",
+    "mixed-fish",
+    "insect",
+    "shore",
+    "gameplay",
+    "encounter",
+    "other",
+)
 
 GUIDE_CATEGORIES = (
     "basics",
@@ -339,6 +355,16 @@ KIND_FIELDS: dict[str, dict[str, FieldSpec]] = {
         "buyPrice": fact(integer()),
         "contents": plain(list_of(material), default=[]),
         "related": plain(list_of(ref()), default=[]),
+    },
+    "islet": {
+        "zone": plain(record({"table": string, "section": string})),
+        "galaxy": plain(one_of(*GALAXIES)),
+        "type": plain(one_of(*ISLET_TYPES), default="other"),
+        "unlock": fact(localized, text=True),
+        "tiers": plain(localized),
+        "creatures": plain(list_of(ref()), default=[]),
+        "specialties": plain(list_of(ref()), default=[]),
+        "neighbor": plain(ref("neighbor")),
     },
     "guide": {
         "category": fact(one_of(*GUIDE_CATEGORIES)),

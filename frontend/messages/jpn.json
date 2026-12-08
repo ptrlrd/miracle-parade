@@ -211,6 +211,7 @@
     "furniture-set": "家具セット",
     "outfit-set": "コーデセット",
     "item": "アイテム",
+    "islet": "スターランド",
     "guide": "ガイド"
   },
   "kindsPlural": {
@@ -228,6 +229,7 @@
     "furniture-set": "家具セット",
     "outfit-set": "コーデセット",
     "item": "アイテム",
+    "islet": "スターランド",
     "guide": "ガイド"
   },
   "critterCategory": {
@@ -362,6 +364,7 @@
       "shops": "ショップ",
       "currencies": "通貨",
       "starsea": "星の海",
+      "islets": "スターランド",
       "starsea-call": "星海の呼び舟",
       "furniture": "家具",
       "furniture-sets": "セット",
@@ -428,6 +431,11 @@
         "noun": "個",
         "intro": "プチプラネットのすべての道具、ギフトボックス、設計図、農業用品。価格と中身がわかります。",
         "searchPlaceholder": "アイテムを検索"
+      },
+      "islets": {
+        "noun": "スターランド",
+        "intro": "星の海のすべてのスターランド。種類、出現条件、そこで見つかる生き物や特産がわかります。",
+        "searchPlaceholder": "スターランドを検索"
       }
     },
     "labels": {
@@ -526,7 +534,9 @@
     "spentOn": "使える星海の呼び舟",
     "featuredIn": "ピックアップされている星海の呼び舟",
     "partOf": "含まれるセット",
-    "containedIn": "入っているアイテム"
+    "containedIn": "入っているアイテム",
+    "onIslets": "見つかるスターランド",
+    "encounterAt": "出会いのスターランド"
   },
   "furnitureCategory": {
     "basic": "家具・ベーシック",
@@ -562,6 +572,19 @@
     "farming": "農業用品",
     "gift-box": "ギフトボックス",
     "blueprint": "設計図",
+    "other": "その他"
+  },
+  "isletType": {
+    "ore": "鉱石",
+    "crop": "作物",
+    "specialty": "特産",
+    "saltwater-fish": "海魚",
+    "freshwater-fish": "川魚",
+    "mixed-fish": "川魚と海魚",
+    "insect": "昆虫",
+    "shore": "沿岸生物",
+    "gameplay": "遊び方",
+    "encounter": "出会い",
     "other": "その他"
   },
   "detail": {
@@ -642,6 +665,7 @@
     "totalPrice": "買値の合計",
     "holds": "中身",
     "related": "関連アイテム",
+    "zone": "星域",
     "material": "素材",
     "quantity": "数",
     "varies": "条件により異なります(下記)",
@@ -675,6 +699,21 @@
         "blueprint": "<b>{name}</b>は<i>プチプラネット</i>のパーティーの設計図です。",
         "other": "<b>{name}</b>は<i>プチプラネット</i>のアイテムです。"
       },
+      "islet": {
+        "ore": "<b>{name}</b>は<i>プチプラネット</i>の星の海にある鉱石のスターランドです。",
+        "crop": "<b>{name}</b>は<i>プチプラネット</i>の星の海にある作物のスターランドです。",
+        "specialty": "<b>{name}</b>は<i>プチプラネット</i>の星の海にある特産のスターランドです。",
+        "saltwater-fish": "<b>{name}</b>は<i>プチプラネット</i>の星の海にある海魚のスターランドです。",
+        "freshwater-fish": "<b>{name}</b>は<i>プチプラネット</i>の星の海にある川魚のスターランドです。",
+        "mixed-fish": "<b>{name}</b>は<i>プチプラネット</i>の星の海にある川魚と海魚のスターランドです。",
+        "insect": "<b>{name}</b>は<i>プチプラネット</i>の星の海にある昆虫のスターランドです。",
+        "shore": "<b>{name}</b>は<i>プチプラネット</i>の星の海にある沿岸生物のスターランドです。",
+        "gameplay": "<b>{name}</b>は<i>プチプラネット</i>の星の海にある遊び方のスターランドです。",
+        "encounter": "<b>{name}</b>は<i>プチプラネット</i>の星の海にある出会いのスターランドです。",
+        "other": "<b>{name}</b>は<i>プチプラネット</i>の星の海にあるスターランドです。"
+      },
+      "isletEncounter": "<b>{name}</b>は<i>プチプラネット</i>の星の海にある出会いのスターランドで、<neighbor></neighbor>に会えます。",
+      "isletVoyage": "<link>{tool}</link>で旅の計画を立てられます。",
       "foundOn": "<places></places>で見つかります。",
       "sells": "売値は{price}です。",
       "birthday": "誕生日は{date}です。",

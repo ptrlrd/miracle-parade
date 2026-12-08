@@ -137,6 +137,7 @@
     "furniture-set": "Conjunto de muebles",
     "outfit-set": "Conjunto de ropa",
     "item": "Objeto",
+    "islet": "Islastro",
     "guide": "Guía"
   },
   "kindsPlural": {
@@ -154,6 +155,7 @@
     "furniture-set": "Conjuntos de muebles",
     "outfit-set": "Conjuntos de ropa",
     "item": "Objetos",
+    "islet": "Islastros",
     "guide": "Guías"
   },
   "critterCategory": {
@@ -266,6 +268,19 @@
     "farming": "Suministro agrícola",
     "gift-box": "Caja de regalo",
     "blueprint": "Plano",
+    "other": "Otros"
+  },
+  "isletType": {
+    "ore": "Mena",
+    "crop": "Cultivo",
+    "specialty": "Especialidad local",
+    "saltwater-fish": "Pez de agua salada",
+    "freshwater-fish": "Pez de agua dulce",
+    "mixed-fish": "Peces de agua dulce y peces de agua salada",
+    "insect": "Insecto",
+    "shore": "Criatura costera",
+    "gameplay": "Modo de juego",
+    "encounter": "Encuentro",
     "other": "Otros"
   },
   "shell": {
@@ -489,6 +504,7 @@
       "shops": "Tiendas",
       "currencies": "Monedas",
       "starsea": "Mar de Estrellas",
+      "islets": "Islastros",
       "starsea-call": "Llamada estelar",
       "furniture": "Muebles",
       "furniture-sets": "Conjuntos",

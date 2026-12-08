@@ -137,6 +137,7 @@
     "furniture-set": "가구 세트",
     "outfit-set": "의상 세트",
     "item": "아이템",
+    "islet": "아일랜드",
     "guide": "가이드"
   },
   "kindsPlural": {
@@ -154,6 +155,7 @@
     "furniture-set": "가구 세트",
     "outfit-set": "의상 세트",
     "item": "아이템",
+    "islet": "아일랜드",
     "guide": "가이드"
   },
   "critterCategory": {
@@ -266,6 +268,19 @@
     "farming": "농사 용품",
     "gift-box": "선물 상자",
     "blueprint": "설계도",
+    "other": "기타"
+  },
+  "isletType": {
+    "ore": "광석",
+    "crop": "작물",
+    "specialty": "특산물",
+    "saltwater-fish": "바닷물고기",
+    "freshwater-fish": "민물고기",
+    "mixed-fish": "민물고기와 바닷물고기",
+    "insect": "곤충",
+    "shore": "해안 생물",
+    "gameplay": "플레이",
+    "encounter": "만남",
     "other": "기타"
   },
   "shell": {
@@ -489,6 +504,7 @@
       "shops": "상점",
       "currencies": "재화",
       "starsea": "별바다",
+      "islets": "아일랜드",
       "starsea-call": "별바다를 부르는 배",
       "furniture": "가구",
       "furniture-sets": "세트",
