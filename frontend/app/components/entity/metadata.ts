@@ -14,6 +14,15 @@ import {
 import type { Entity } from "@/types/game-data";
 
 const SOURCE_LABELS = new Set(["How to get", "Obtained from"]);
+const DISH_LABELS = ["Ingredients", "Dish type", "Cooked in", "Base Strength"];
+
+export function isDish(entity: Entity): boolean {
+  return (
+    entity.kind === "recipe" &&
+    entity.materials.length === 0 &&
+    (entity.extra ?? []).some((row) => row.label.eng === "Ingredients")
+  );
+}
 const IDEOGRAPHIC_STOP: ReadonlySet<Locale> = new Set(["chs", "cht", "jpn"]);
 const ENDS_SENTENCE = /[.!?。！？…]$/;
 const plain = { b: (chunks: string) => chunks, i: (chunks: string) => chunks };
@@ -92,7 +101,7 @@ async function leadSentences(entity: Entity, name: string, locale: Locale): Prom
       const output = entity.output ? await resolveRef(entity.output) : null;
       const made = output ? localize(output.name, locale) : "";
       return [
-        t.markup("detail.lead.recipe", { ...plain, name }),
+        t.markup(isDish(entity) ? "detail.lead.dish" : "detail.lead.recipe", { ...plain, name }),
         made ? t.markup("detail.lead.makes", { output: () => made }) : "",
       ];
     }
@@ -110,9 +119,13 @@ async function leadSentences(entity: Entity, name: string, locale: Locale): Prom
 }
 
 function sourceSentences(entity: Entity, locale: Locale): string[] {
-  return (entity.extra ?? [])
-    .filter((row) => SOURCE_LABELS.has(row.label.eng ?? ""))
-    .map((row) => `${localize(row.label, locale)}: ${localize(row.value, locale)}`);
+  const rows = entity.extra ?? [];
+  const dish = isDish(entity)
+    ? DISH_LABELS.flatMap((label) => rows.filter((row) => row.label.eng === label))
+    : [];
+  return [...dish, ...rows.filter((row) => SOURCE_LABELS.has(row.label.eng ?? ""))].map(
+    (row) => `${localize(row.label, locale)}: ${localize(row.value, locale)}`,
+  );
 }
 
 export async function entityDescription(entity: Entity, locale: Locale): Promise<string> {

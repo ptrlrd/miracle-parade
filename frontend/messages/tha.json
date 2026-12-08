@@ -614,6 +614,7 @@
       "furniture": "<b>{name}</b> เป็นเฟอร์นิเจอร์ใน <i>Petit Planet</i> อยู่ในหมวดหมู่ {category}",
       "clothing": "<b>{name}</b> เป็นเสื้อผ้าใน <i>Petit Planet</i> อยู่ในหมวดหมู่ {category}",
       "recipe": "<b>{name}</b> เป็นสูตรสร้างใน <i>Petit Planet</i>",
+      "dish": "<b>{name}</b> เป็นอาหารที่ทำได้ใน <i>Petit Planet</i>",
       "planetoid": "<b>{name}</b> เป็นดาวเคราะห์น้อยแบบ{biome}ในทะเลดาวของ <i>Petit Planet</i>",
       "planetoidPlain": "<b>{name}</b> เป็นสถานที่ในทะเลดาวของ <i>Petit Planet</i>",
       "foundOn": "พบได้ที่ <places></places>",

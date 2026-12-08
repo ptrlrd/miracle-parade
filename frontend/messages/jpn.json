@@ -561,6 +561,7 @@
       "furniture": "<b>{name}</b>は<i>Petit Planet</i>に登場する家具で、カテゴリは「{category}」です。",
       "clothing": "<b>{name}</b>は<i>Petit Planet</i>に登場する服（{category}）です。",
       "recipe": "<b>{name}</b>は<i>Petit Planet</i>に登場するクラフトレシピです。",
+      "dish": "<b>{name}</b>は<i>Petit Planet</i>で作れる料理です。",
       "planetoid": "<b>{name}</b>は<i>Petit Planet</i>のスターシーにある、環境が「{biome}」の小惑星です。",
       "planetoidPlain": "<b>{name}</b>は<i>Petit Planet</i>のスターシーにある場所です。",
       "foundOn": "<places></places>で見つかります。",

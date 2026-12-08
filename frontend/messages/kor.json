@@ -614,6 +614,7 @@
       "furniture": "<b>{name}</b>은(는) <i>쁘띠플래닛</i>의 가구로, {category} 카테고리에 속합니다.",
       "clothing": "<b>{name}</b>은(는) <i>쁘띠플래닛</i>의 의상으로, {category} 카테고리에 속합니다.",
       "recipe": "<b>{name}</b>은(는) <i>쁘띠플래닛</i>의 제작 레시피입니다.",
+      "dish": "<b>{name}</b>은(는) <i>쁘띠플래닛</i>에서 만들 수 있는 요리입니다.",
       "planetoid": "<b>{name}</b>은(는) <i>쁘띠플래닛</i>의 별바다에 있는 {biome} 소행성입니다.",
       "planetoidPlain": "<b>{name}</b>은(는) <i>쁘띠플래닛</i>의 별바다에 있는 장소입니다.",
       "foundOn": "<places></places>에서 찾을 수 있습니다.",

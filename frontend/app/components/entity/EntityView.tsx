@@ -65,6 +65,7 @@ import {
   useTypeLabel,
   type InfoGroup,
 } from "./sections";
+import { isDish } from "./metadata";
 import { detailStrings } from "./strings";
 
 interface Materials {
@@ -748,7 +749,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
         resolveMaterials(entity),
       ]);
       hasUnknown = isUnknown(entity.unlock);
-      lead.push(t.rich("detail.lead.recipe", { ...rich, name }));
+      lead.push(t.rich(isDish(entity) ? "detail.lead.dish" : "detail.lead.recipe", { ...rich, name }));
       if (output) {
         lead.push(t.rich("detail.lead.makes", { output: () => <EntityLink entity={output} /> }));
       }
