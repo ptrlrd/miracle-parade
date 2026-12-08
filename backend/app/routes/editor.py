@@ -1,15 +1,15 @@
 import uuid
 from typing import Any, Literal
 
-from fastapi import APIRouter, BackgroundTasks, Depends, Query
+from fastapi import APIRouter, BackgroundTasks, Depends, Query, Request
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 
 from app import metrics
 from app.config import get_settings
 from app.db import get_session
-from app.deps import create_limiter, require_actor, require_writer_request
-from app.services import editing, notify, stats
+from app.deps import create_limiter, read_limiter, require_actor, require_writer_request
+from app.services import editing, insights, notify, stats
 from app.services.editing import Actor
 
 router = APIRouter(prefix="/api/editor", tags=["editor"])
@@ -69,6 +69,34 @@ class CommentIn(StrictModel):
 class VisibilityIn(StrictModel):
     visibility: Literal["public", "unnamed", "held", "dormant"]
     comment: str = Field("", max_length=editing.MAX_COMMENT)
+
+
+PULSES_PER_MINUTE = 90
+
+
+class PulseIn(StrictModel):
+    kind: Literal["view", "search"]
+    lang: str = Field("eng", max_length=8)
+    path: str = Field("", max_length=300)
+    query: str = Field("", max_length=200)
+    results: int = Field(0, ge=0, le=100000)
+    clicked: bool = False
+
+
+@router.post(
+    "/pulse",
+    status_code=204,
+    description="Anonymous usage counts: one page opened, or one search finished. "
+    "Stored only as daily totals, with nothing that identifies the visitor.",
+)
+def pulse(body: PulseIn, request: Request, db: Session = Depends(get_session)) -> None:
+    peer = request.client.host if request.client else "?"
+    caller = request.headers.get("x-real-ip") or peer
+    read_limiter.check(f"{caller}|pulse", PULSES_PER_MINUTE)
+    if body.kind == "view":
+        insights.record_view(db, body.path, body.lang)
+    else:
+        insights.record_search(db, body.query, body.lang, body.results, body.clicked)
 
 
 @router.get("/site-stats")

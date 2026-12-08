@@ -901,7 +901,7 @@
     "lead": "Miracle Parade menyimpan sesedikit mungkin tentang dirimu. Inilah semuanya.",
     "reading": {
       "title": "Membaca situs",
-      "body": "Tidak perlu akun dan tidak ada iklan. Kami memakai Google Tag Manager untuk memuat statistik pengunjung dari Google Analytics, supaya kami tahu halaman mana yang dibaca. Saat dimuat, skrip Google bisa memasang cookie serta menerima alamat jaringanmu dan detail dasar tentang browsermu."
+      "body": "Tidak perlu akun dan tidak ada iklan. Kami memakai Google Tag Manager untuk memuat statistik pengunjung dari Google Analytics, supaya kami tahu halaman mana yang dibaca. Saat dimuat, skrip Google bisa memasang cookie serta menerima alamat jaringanmu dan detail dasar tentang browsermu. Situs ini sendiri juga menyimpan dua total harian: berapa kali setiap halaman dibuka, dan kata apa saja yang dicari. Tidak ada apa pun yang mengidentifikasi dirimu yang disimpan bersamanya, tidak ada cookie, akun, atau alamat jaringan."
     },
     "analytics": {
       "title": "Pilihan analitik",

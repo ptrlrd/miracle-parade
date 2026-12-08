@@ -901,7 +901,7 @@
     "lead": "Miracle Parade lưu càng ít thông tin về bạn càng tốt. Dưới đây là toàn bộ.",
     "reading": {
       "title": "Khi đọc trang",
-      "body": "Không cần tài khoản và không có quảng cáo. Chúng tôi dùng Google Tag Manager để tải số liệu thống kê lượt truy cập từ Google Analytics, nhờ đó biết được trang nào được đọc. Khi được tải, các tập lệnh của Google có thể đặt cookie và nhận địa chỉ mạng cùng thông tin cơ bản về trình duyệt của bạn."
+      "body": "Không cần tài khoản và không có quảng cáo. Chúng tôi dùng Google Tag Manager để tải số liệu thống kê lượt truy cập từ Google Analytics, nhờ đó biết được trang nào được đọc. Khi được tải, các tập lệnh của Google có thể đặt cookie và nhận địa chỉ mạng cùng thông tin cơ bản về trình duyệt của bạn. Bản thân trang web cũng lưu hai tổng số hằng ngày: mỗi trang được mở bao nhiêu lần và những từ nào được tìm kiếm. Không có gì nhận dạng bạn được lưu cùng với chúng, không cookie, tài khoản hay địa chỉ mạng."
     },
     "analytics": {
       "title": "Lựa chọn về phân tích",

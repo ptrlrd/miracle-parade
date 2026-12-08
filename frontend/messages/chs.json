@@ -901,7 +901,7 @@
     "lead": "Miracle Parade 尽可能少地保存与你有关的信息。以下就是全部。",
     "reading": {
       "title": "浏览站点",
-      "body": "无需账号，也没有广告。我们使用 Google Tag Manager 加载 Google Analytics 的访客统计，以便了解哪些页面有人阅读。加载后，Google 的脚本可能会设置 cookie，并获取你的网络地址和浏览器的基本信息。"
+      "body": "无需账号，也没有广告。我们使用 Google Tag Manager 加载 Google Analytics 的访客统计，以便了解哪些页面有人阅读。加载后，Google 的脚本可能会设置 cookie，并获取你的网络地址和浏览器的基本信息。站点本身还会保存两项每日总数：每个页面被打开的次数，以及被搜索过的词语。这些总数不会附带保存任何能识别你身份的信息，没有 cookie、账号或网络地址。"
     },
     "analytics": {
       "title": "统计分析选项",

@@ -901,7 +901,7 @@
     "lead": "Miracle Parade senin hakkında olabildiğince az şey saklar. Hepsi bundan ibaret.",
     "reading": {
       "title": "Siteyi okumak",
-      "body": "Hesap gerekmez ve reklam yoktur. Hangi sayfaların okunduğunu görebilmek için Google Analytics'in ziyaretçi istatistiklerini Google Tag Manager ile yükleriz. Yüklendiğinde Google'ın betikleri çerez yerleştirebilir, ağ adresini ve tarayıcınla ilgili temel bilgileri alabilir."
+      "body": "Hesap gerekmez ve reklam yoktur. Hangi sayfaların okunduğunu görebilmek için Google Analytics'in ziyaretçi istatistiklerini Google Tag Manager ile yükleriz. Yüklendiğinde Google'ın betikleri çerez yerleştirebilir, ağ adresini ve tarayıcınla ilgili temel bilgileri alabilir. Sitenin kendisi de iki günlük toplam tutar: her sayfanın kaç kez açıldığı ve hangi kelimelerin arandığı. Bunlarla birlikte seni tanımlayan hiçbir şey saklanmaz; ne çerez, ne hesap, ne de ağ adresi."
     },
     "analytics": {
       "title": "Analiz tercihi",
