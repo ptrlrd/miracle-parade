@@ -163,6 +163,20 @@ export interface SiteStats {
   pushSubscriptions: number;
   edits: { pending: number; byPeople: number };
   signups: { date: string; count: number }[];
+  insights: {
+    days: number;
+    views: { today: number; week: number; byDay: { date: string; count: number }[] };
+    pages: { path: string; views: number }[];
+    languages: { lang: string; views: number }[];
+    searches: { week: number; top: SearchTotal[]; empty: SearchTotal[] };
+  };
+}
+
+export interface SearchTotal {
+  query: string;
+  searches: number;
+  empty: number;
+  clicked: number;
 }
 
 export interface FriendCard extends FriendCardFields {

@@ -1,9 +1,10 @@
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 
 import GlobalSearch from "@/app/components/search/GlobalSearch";
 import BottomNav from "./BottomNav";
 import Footer from "./Footer";
 import Header from "./Header";
+import PageCounter from "./PageCounter";
 import { useShellStrings } from "./strings";
 
 export default function AppShell({ children }: { children: ReactNode }) {
@@ -23,6 +24,9 @@ export default function AppShell({ children }: { children: ReactNode }) {
       <Footer />
       <BottomNav />
       <GlobalSearch />
+      <Suspense fallback={null}>
+        <PageCounter />
+      </Suspense>
     </div>
   );
 }

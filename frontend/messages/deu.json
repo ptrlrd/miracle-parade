@@ -901,7 +901,7 @@
     "lead": "Miracle Parade speichert so wenig über dich wie möglich. Das hier ist alles.",
     "reading": {
       "title": "Die Seite lesen",
-      "body": "Du brauchst kein Konto, und es gibt keine Werbung. Wir nutzen Google Tag Manager, um Besucherstatistiken von Google Analytics zu laden, damit wir sehen, welche Seiten gelesen werden. Wenn das geladen ist, können die Skripte von Google Cookies setzen und deine Netzwerkadresse sowie grundlegende Angaben zu deinem Browser erhalten."
+      "body": "Du brauchst kein Konto, und es gibt keine Werbung. Wir nutzen Google Tag Manager, um Besucherstatistiken von Google Analytics zu laden, damit wir sehen, welche Seiten gelesen werden. Wenn das geladen ist, können die Skripte von Google Cookies setzen und deine Netzwerkadresse sowie grundlegende Angaben zu deinem Browser erhalten. Die Seite selbst führt außerdem zwei Tagessummen: wie oft jede Seite geöffnet wurde und nach welchen Wörtern gesucht wurde. Nichts, was dich identifiziert, wird mit ihnen gespeichert, kein Cookie, kein Konto und keine Netzwerkadresse. Wenn du „Nein danke“ gewählt hast oder dein Browser das Signal Do Not Track oder Global Privacy Control sendet, werden deine Besuche auch in diesen Summen nicht mitgezählt."
     },
     "analytics": {
       "title": "Analyse-Einstellung",

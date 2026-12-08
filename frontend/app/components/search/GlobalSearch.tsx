@@ -10,6 +10,7 @@ import { IconTile, Tag } from "@/app/components/ui";
 import { Link, useRouter } from "@/i18n/navigation";
 import type { DataHit, SearchGroup, SearchResponse, SearchResult } from "@/lib/api";
 import { cn } from "@/lib/cn";
+import { countSearch } from "@/lib/pulse";
 import { loadSearchIndex, searchIndex, type PreparedEntry } from "@/lib/search-index";
 import {
   CRITTER_CATEGORIES,
@@ -202,6 +203,7 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
   const current = Math.min(selected, Math.max(items.length - 1, 0));
   const currentItem: Item | undefined = items[current];
 
+  const settled = useRef<{ query: string; found: number } | null>(null);
   const [enterFor, setEnterFor] = useState<string | null>(null);
   useEffect(() => {
     if (enterFor === null || loading) return;
@@ -209,9 +211,22 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
     const first = items[0];
     if (first?.type !== "result") return;
     rememberSearch(trimmed);
+    settled.current = null;
+    countSearch(trimmed, locale, items.length, true);
     onClose();
     router.push(first.result.href);
-  }, [enterFor, loading, trimmed, items, onClose, router]);
+  }, [enterFor, loading, trimmed, items, onClose, router, locale]);
+
+  useEffect(() => {
+    settled.current = active && !loading ? { query: trimmed, found: items.length } : null;
+  }, [active, loading, trimmed, items]);
+  useEffect(
+    () => () => {
+      const left = settled.current;
+      if (left && left.found === 0) countSearch(left.query, locale, 0, false);
+    },
+    [locale],
+  );
 
   useEffect(() => {
     listRef.current
@@ -226,7 +241,11 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
   }
 
   function commit() {
-    if (active) rememberSearch(trimmed);
+    if (active) {
+      rememberSearch(trimmed);
+      countSearch(trimmed, locale, items.length, true);
+      settled.current = null;
+    }
     onClose();
   }
 

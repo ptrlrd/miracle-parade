@@ -55,7 +55,27 @@
       "signups": "Sign-ups by day",
       "day": "Day",
       "count": "New accounts",
-      "noSignups": "No sign-ups in the last two weeks."
+      "noSignups": "No sign-ups in the last two weeks.",
+      "visits": "Visits",
+      "viewsToday": "Pages opened today",
+      "viewsWeek": "Pages opened in the last 7 days",
+      "viewsByDay": "Pages opened by day",
+      "views": "Opened",
+      "topPages": "Most visited pages, last 7 days",
+      "page": "Page",
+      "noViews": "No page counts yet.",
+      "languages": "By language, last 7 days",
+      "language": "Language",
+      "searches": "Searches, last 7 days",
+      "searchesWeek": "Searches finished",
+      "topSearches": "Most searched",
+      "emptySearches": "Searched with no results",
+      "query": "Search",
+      "searched": "Times",
+      "picked": "Picked a result",
+      "cameUpEmpty": "No results",
+      "noSearches": "No searches counted yet.",
+      "countNote": "Counts are daily totals with nothing that identifies a visitor. Visitors who declined analytics or send a Do Not Track signal are not counted, so real numbers are higher."
     },
     "title": "Your account",
     "signIn": "Sign in",
@@ -925,7 +945,7 @@
     "lead": "Miracle Parade keeps as little about you as it can. This is all of it.",
     "reading": {
       "title": "Reading the site",
-      "body": "No account is needed and there are no ads. We use Google Tag Manager to load visitor statistics from Google Analytics, so we can see which pages are read. When it is loaded, Google's scripts may set cookies and receive your network address and basic details about your browser."
+      "body": "No account is needed and there are no ads. We use Google Tag Manager to load visitor statistics from Google Analytics, so we can see which pages are read. When it is loaded, Google's scripts may set cookies and receive your network address and basic details about your browser. The site itself also keeps two daily totals: how many times each page was opened, and which words were searched for. Nothing that identifies you is stored with them, no cookie, account or network address. If you chose No thanks, or your browser sends a Do Not Track or Global Privacy Control signal, your visits are left out of these totals too."
     },
     "analytics": {
       "title": "Analytics choice",

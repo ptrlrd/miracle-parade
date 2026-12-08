@@ -901,7 +901,7 @@
     "lead": "Miracle Parade conserva su di te il meno possibile. Ecco tutto.",
     "reading": {
       "title": "Leggere il sito",
-      "body": "Non serve un account e non ci sono pubblicità. Usiamo Google Tag Manager per caricare le statistiche sui visitatori di Google Analytics, così possiamo vedere quali pagine vengono lette. Quando è caricato, gli script di Google possono impostare cookie e ricevere il tuo indirizzo di rete e dati di base sul tuo browser."
+      "body": "Non serve un account e non ci sono pubblicità. Usiamo Google Tag Manager per caricare le statistiche sui visitatori di Google Analytics, così possiamo vedere quali pagine vengono lette. Quando è caricato, gli script di Google possono impostare cookie e ricevere il tuo indirizzo di rete e dati di base sul tuo browser. Il sito stesso conserva anche due totali giornalieri: quante volte è stata aperta ciascuna pagina e quali parole sono state cercate. Insieme a questi non viene conservato nulla che ti identifichi, nessun cookie, account o indirizzo di rete. Se hai scelto No, grazie, oppure il tuo browser invia un segnale Do Not Track o Global Privacy Control, anche le tue visite restano escluse da questi totali."
     },
     "analytics": {
       "title": "Scelta sulle statistiche",
