@@ -5,14 +5,17 @@ import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { communitySectionHref } from "@/lib/community";
+import { DISCORD_URL, KOFI_URL } from "@/lib/site";
 import { useCommunitySections } from "./community-sections";
-import { Icon } from "./icons";
+import { DiscordIcon, Icon, KofiIcon } from "./icons";
 import { isActive, NAV_GROUPS, NAV_ITEMS } from "./nav";
 import { SectionArt } from "./SectionArt";
 
 const ROW =
   "flex items-center gap-2.5 rounded-ctl p-1.5 font-display text-base leading-tight font-extrabold text-ink transition-colors duration-150 hover:bg-raise";
 const ROW_ACTIVE = "bg-raise outline-[3px] outline-action-press";
+const MARK =
+  "flex size-10 shrink-0 items-center justify-center rounded-[0.75rem] text-ink shadow-[inset_0_-3px_0_rgb(0_0_0/0.12)]";
 const HEADING = "mb-1.5 px-1.5 text-fine font-extrabold tracking-wide text-muted uppercase";
 
 function CommunityGroup({ pathname, onOpen }: { pathname: string | null; onOpen: () => void }) {
@@ -40,6 +43,56 @@ function CommunityGroup({ pathname, onOpen }: { pathname: string | null; onOpen:
             </li>
           );
         })}
+      </ul>
+    </li>
+  );
+}
+
+function SiteGroup({ pathname, onOpen }: { pathname: string | null; onOpen: () => void }) {
+  const site = useTranslations("site");
+  const shell = useTranslations("shell");
+  const pages = [
+    { href: "/about", icon: "about", label: shell("menuAbout"), tile: "bg-tile-plum" },
+    { href: "/developers", icon: "api", label: shell("menuApi"), tile: "bg-tile-green" },
+  ] as const;
+  return (
+    <li className="min-w-0">
+      <p className={HEADING}>{site("name")}</p>
+      <ul className="flex flex-col gap-0.5">
+        {pages.map((page) => {
+          const active = isActive(pathname, page.href);
+          return (
+            <li key={page.href}>
+              <Link
+                href={page.href}
+                onClick={onOpen}
+                aria-current={active ? "page" : undefined}
+                className={cn(ROW, active && ROW_ACTIVE)}
+              >
+                <span className={cn(MARK, page.tile)}>
+                  <Icon name={page.icon} className="size-5" />
+                </span>
+                <span className="min-w-0">{page.label}</span>
+              </Link>
+            </li>
+          );
+        })}
+        <li>
+          <a href={KOFI_URL} target="_blank" rel="noopener" onClick={onOpen} className={ROW}>
+            <span className={cn(MARK, "bg-tile-coral")}>
+              <KofiIcon className="size-5" />
+            </span>
+            <span className="min-w-0">{shell("menuKofi")}</span>
+          </a>
+        </li>
+        <li>
+          <a href={DISCORD_URL} target="_blank" rel="noopener" onClick={onOpen} className={ROW}>
+            <span className={cn(MARK, "bg-tile-blue")}>
+              <DiscordIcon className="size-5" />
+            </span>
+            <span className="min-w-0">{shell("menuDiscord")}</span>
+          </a>
+        </li>
       </ul>
     </li>
   );
@@ -122,6 +175,7 @@ function Browse({ pathname }: { pathname: string | null }) {
               </li>
             ))}
             <CommunityGroup pathname={pathname} onOpen={close} />
+            <SiteGroup pathname={pathname} onOpen={close} />
           </ul>
         </nav>
       )}

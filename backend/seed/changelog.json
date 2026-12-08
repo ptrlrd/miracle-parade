@@ -6,6 +6,13 @@
       {
         "date": "2026-12-08",
         "title": {
+          "eng": "The Browse menu now also lists About, API, Ko-fi and Discord, and the menu button shows every section again on all screen sizes"
+        },
+        "href": "/"
+      },
+      {
+        "date": "2026-12-08",
+        "title": {
           "eng": "The top bar now has one Browse button that opens every section in one grouped menu, replacing the row of links"
         },
         "href": "/"
