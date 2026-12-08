@@ -901,7 +901,7 @@
     "lead": "Miracle Parade 盡可能少保存與你有關的資料。以下就是全部。",
     "reading": {
       "title": "瀏覽網站",
-      "body": "不需要帳號，也沒有廣告。我們使用 Google Tag Manager 載入 Google Analytics 的訪客統計，以便了解哪些頁面有人閱讀。載入後，Google 的指令碼可能會設定 cookie，並收到你的網路位址和瀏覽器的基本資訊。網站本身也會保存兩項每日總數：每個頁面被開啟的次數，以及被搜尋過的字詞。這些總數不會連同儲存任何能識別你身分的資料，沒有 cookie、帳號或網路位址。如果你選擇了「不用了，謝謝」，或是你的瀏覽器傳送了 Do Not Track 或 Global Privacy Control 訊號，你的造訪同樣不會計入這些總數。"
+      "body": "不需要帳號，也沒有廣告。我們使用 Google Tag Manager 載入 Google Analytics 的訪客統計，以便了解哪些頁面有人閱讀。載入後，Google 的指令碼可能會設定 cookie，並收到你的網路位址和瀏覽器的基本資訊。網站本身也會保存兩項每日總數：每個頁面被開啟的次數，以及被搜尋過的字詞。這些總數不會連同儲存任何能識別你身分的資料，沒有 cookie、帳號或網路位址。"
     },
     "analytics": {
       "title": "分析選項",

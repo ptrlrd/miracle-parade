@@ -1,31 +1,6 @@
-import { ANALYTICS_KEY, parseChoice } from "@/lib/analytics-consent";
-
 const ENDPOINT = "/api/editor/pulse";
 
-interface PrivacySignals {
-  globalPrivacyControl?: boolean;
-  doNotTrack?: string | null;
-}
-
-export function countingAllowed(storedChoice: string | null, signals: PrivacySignals): boolean {
-  if (parseChoice(storedChoice) === "no") return false;
-  if (signals.globalPrivacyControl === true) return false;
-  return signals.doNotTrack !== "1";
-}
-
-function allowedHere(): boolean {
-  try {
-    return countingAllowed(
-      window.localStorage.getItem(ANALYTICS_KEY),
-      navigator as Navigator & PrivacySignals,
-    );
-  } catch {
-    return false;
-  }
-}
-
 function send(body: Record<string, string | number | boolean>): void {
-  if (!allowedHere()) return;
   void fetch(ENDPOINT, {
     method: "POST",
     headers: { "content-type": "application/json" },
