@@ -1174,6 +1174,10 @@
         "title": "Phòng phối đồ",
         "body": "Mặc thử trang phục và cả bộ trang phục ở dạng 3D."
       },
+      "catch": {
+        "title": "Đang xuất hiện lúc này",
+        "body": "Cá, côn trùng, động vật và vật thu thập bạn có thể tìm thấy vào giờ, mùa và thời tiết này."
+      },
       "planner": {
         "title": "Lên kế hoạch nhà",
         "body": "Sắp xếp nội thất trên sơ đồ mặt bằng ngôi nhà của bạn và chia sẻ nó."
@@ -1402,5 +1406,21 @@
     "rating": "Đánh Giá Nhà ước tính: {score}",
     "ratingNote": "Con số ước tính từ những món bạn đã đặt. Chưa tính việc phối hợp phong cách.",
     "hint3d": "Kéo một món để di chuyển. Kéo sàn để xoay căn phòng."
+  },
+  "catch": {
+    "title": "Đang xuất hiện lúc này",
+    "pageTitle": "Bây giờ bắt được gì? Cá, côn trùng và động vật theo giờ, mùa và thời tiết",
+    "lead": "Đặt mùa, thời tiết và giờ trên hành tinh của bạn để xem mọi loài cá, côn trùng, động vật và vật thu thập có thể tìm thấy lúc này, và ở đâu. Giờ chạy theo đồng hồ của bạn cho đến khi bạn thay đổi.",
+    "show": "Hiển thị",
+    "all": "Tất cả",
+    "groups": {
+      "fish": "Cá",
+      "bug": "Côn trùng",
+      "critter": "Động vật",
+      "forage": "Vật thu thập"
+    },
+    "anyTime": "Mọi lúc",
+    "none": "Không có mục nào đã ghi nhận xuất hiện với các điều kiện này. Hãy thử giờ, mùa hoặc thời tiết khác.",
+    "note": "Các mục có giới hạn về giờ, mùa hoặc thời tiết được xếp trước. Khi dữ liệu trò chơi không ghi giới hạn nào, mục đó được ghi là mọi lúc."
   }
 }

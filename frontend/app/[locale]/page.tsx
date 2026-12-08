@@ -15,7 +15,7 @@ import { FoundNote } from "@/app/components/home/FoundNote";
 import NextBirthday from "@/app/components/home/NextBirthday";
 import OngoingBanners from "@/app/components/home/OngoingBanners";
 import TodayCard from "@/app/components/home/TodayCard";
-import type { TodayEntry, TodayNeighbor } from "@/app/components/home/today";
+import type { TodayNeighbor } from "@/app/components/home/today";
 import SearchTrigger from "@/app/components/search/SearchTrigger";
 import { ChangeList, Icon } from "@/app/components/shell";
 import SiteChangeList from "@/app/components/shell/SiteChangeList";
@@ -36,12 +36,13 @@ import {
   type RouteSegment,
 } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
+import { getTodayEntries } from "@/lib/today-entries";
 import { artSource } from "@/lib/placeholder-art";
 import { BANNER_GUIDE_SLUG, parseBanners } from "@/lib/banners";
 import { REDEEM_GUIDE_SLUG, redeemCodes, redeemUrl } from "@/lib/redeem-codes";
 import { alternatesFor, shareMeta } from "@/lib/seo";
 import type { Locale } from "@/i18n/locales";
-import type { Entity, EntityRef } from "@/types/game-data";
+import type { Entity } from "@/types/game-data";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [locale, t] = await Promise.all([
@@ -87,8 +88,6 @@ export default async function HomePage() {
   const [locale, t] = await Promise.all([getLocale(), getTranslations()]);
   const [
     neighbors,
-    critters,
-    forage,
     gallery,
     furniture,
     clothing,
@@ -97,8 +96,6 @@ export default async function HomePage() {
     updates,
   ] = await Promise.all([
     listEntities("neighbor"),
-    listEntities("critter"),
-    listEntities("forage"),
     listGallery(),
     listEntities("furniture"),
     listEntities("clothing"),
@@ -114,43 +111,7 @@ export default async function HomePage() {
   const banners = parseBanners(bannerGuide?.notes?.eng ?? "");
   const codes = redeemCodes(codeGuide?.notes?.eng ?? "");
 
-  const placeNames = async (refs: EntityRef<"planetoid">[]) =>
-    (await resolveRefs(refs)).map((planetoid) =>
-      localize(planetoid.name, locale),
-    );
-
-  const entries: TodayEntry[] = [
-    ...(await Promise.all(
-      critters.map(async (critter) => ({
-        art: artSource(critter),
-        kind: critter.kind,
-        slug: critter.slug,
-        name: localize(critter.name, locale),
-        catalogNo: critter.catalogNo,
-        rarity: critter.rarity.value,
-        rules: await Promise.all(
-          critter.spawn.map(async (rule) => ({
-            places: await placeNames(rule.biomes),
-            seasons: rule.seasons,
-            hours: rule.hours,
-            weather: rule.weather,
-          })),
-        ),
-      })),
-    )),
-    ...(await Promise.all(
-      forage.map(async (item) => ({
-        art: artSource(item),
-        kind: item.kind,
-        slug: item.slug,
-        name: localize(item.name, locale),
-        catalogNo: item.catalogNo,
-        rules: [
-          { places: await placeNames(item.locations), seasons: item.seasons },
-        ],
-      })),
-    )),
-  ].sort((a, b) => a.catalogNo - b.catalogNo);
+  const entries = await getTodayEntries(locale as Locale);
 
   const birthdayNeighbors: TodayNeighbor[] = (
     await Promise.all(

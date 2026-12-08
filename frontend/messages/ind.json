@@ -1174,6 +1174,10 @@
         "title": "Studio pakaian",
         "body": "Coba pakaian dan seluruh set pakaian dalam 3D."
       },
+      "catch": {
+        "title": "Yang sedang muncul sekarang",
+        "body": "Ikan, serangga, satwa, dan temuan alam yang bisa kamu temukan pada jam, musim, dan cuaca ini."
+      },
       "planner": {
         "title": "Perencana rumah",
         "body": "Tata furnitur di denah rumahmu dan bagikan."
@@ -1402,5 +1406,21 @@
     "rating": "Perkiraan Rating Rumah: {score}",
     "ratingNote": "Perkiraan dari furnitur yang kamu letakkan. Kecocokan gaya tidak dihitung.",
     "hint3d": "Seret furnitur untuk memindahkannya. Seret lantai untuk memutar ruangan."
+  },
+  "catch": {
+    "title": "Yang sedang muncul sekarang",
+    "pageTitle": "Apa yang bisa ditangkap sekarang? Ikan, serangga, dan satwa menurut waktu, musim, dan cuaca",
+    "lead": "Atur musim, cuaca, dan waktu di planetmu untuk melihat semua ikan, serangga, satwa, dan temuan alam yang bisa kamu temukan sekarang, beserta tempatnya. Waktunya mengikuti jam perangkatmu sampai kamu mengubahnya.",
+    "show": "Tampilkan",
+    "all": "Semua",
+    "groups": {
+      "fish": "Ikan",
+      "bug": "Serangga",
+      "critter": "Satwa",
+      "forage": "Temuan Alam"
+    },
+    "anyTime": "Kapan saja",
+    "none": "Tidak ada entri tercatat yang muncul dalam kondisi ini. Coba waktu, musim, atau cuaca lain.",
+    "note": "Entri dengan batasan waktu, musim, atau cuaca ditampilkan lebih dulu. Jika data game tidak mencantumkan batasan, entri ditandai kapan saja."
   }
 }

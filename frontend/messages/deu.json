@@ -1174,6 +1174,10 @@
         "title": "Outfit-Studio",
         "body": "Probiere Kleidung und ganze Outfit-Sets in 3D an."
       },
+      "catch": {
+        "title": "Was gerade unterwegs ist",
+        "body": "Fische, Insekten, Tiere und Sammelbares, die du zu dieser Uhrzeit, Saison und bei diesem Wetter findest."
+      },
       "planner": {
         "title": "Hausplaner",
         "body": "Stelle Möbel auf den Grundriss deines Hauses und teile ihn."
@@ -1402,5 +1406,21 @@
     "rating": "Geschätzte Hauswertung: {score}",
     "ratingNote": "Eine Schätzung anhand der Möbelstücke, die du aufgestellt hast. Passende Stile werden nicht mitgezählt.",
     "hint3d": "Zieh ein Möbelstück, um es zu verschieben. Zieh am Boden, um das Zimmer zu drehen."
+  },
+  "catch": {
+    "title": "Was gerade unterwegs ist",
+    "pageTitle": "Was kann ich gerade fangen? Fische, Insekten und Tiere nach Uhrzeit, Saison und Wetter",
+    "lead": "Stelle Saison, Wetter und Uhrzeit deines Planeten ein und sieh alle Fische, Insekten, Tiere und Sammelbares, die du gerade finden kannst, und wo. Die Uhrzeit folgt deiner Uhr, bis du sie änderst.",
+    "show": "Anzeigen",
+    "all": "Alle",
+    "groups": {
+      "fish": "Fische",
+      "bug": "Insekten",
+      "critter": "Tiere",
+      "forage": "Sammelbares"
+    },
+    "anyTime": "Jederzeit",
+    "none": "Von den erfassten Einträgen ist unter diesen Bedingungen nichts unterwegs. Versuch es mit einer anderen Uhrzeit, Saison oder anderem Wetter.",
+    "note": "Einträge mit einer Beschränkung auf Uhrzeit, Saison oder Wetter stehen zuerst. Wo die Spieldaten keine Beschränkung nennen, steht der Eintrag unter jederzeit."
   }
 }

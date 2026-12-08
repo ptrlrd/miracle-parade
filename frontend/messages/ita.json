@@ -1174,6 +1174,10 @@
         "title": "Studio dei completi",
         "body": "Prova capi e interi completi in 3D."
       },
+      "catch": {
+        "title": "Cosa c'è in giro adesso",
+        "body": "Pesci, insetti, animali e materiali raccoglibili che puoi trovare a quest'ora, in questa stagione e con questo meteo."
+      },
       "planner": {
         "title": "Progetta la casa",
         "body": "Disponi i mobili sulla pianta della tua casa e condividila."
@@ -1402,5 +1406,21 @@
     "rating": "Valutazione della casa stimata: {score}",
     "ratingNote": "Una stima basata sui mobili che hai posizionato. L’abbinamento degli stili non viene conteggiato.",
     "hint3d": "Trascina un mobile per spostarlo. Trascina il pavimento per ruotare la stanza."
+  },
+  "catch": {
+    "title": "Cosa c'è in giro adesso",
+    "pageTitle": "Cosa posso catturare adesso? Pesci, insetti e animali per ora, stagione e meteo",
+    "lead": "Imposta stagione, meteo e ora del tuo pianeta per vedere tutti i pesci, gli insetti, gli animali e i materiali raccoglibili che puoi trovare adesso, e dove. L'ora segue il tuo orologio finché non la cambi.",
+    "show": "Mostra",
+    "all": "Tutto",
+    "groups": {
+      "fish": "Pesci",
+      "bug": "Insetti",
+      "critter": "Animali",
+      "forage": "Materiali raccoglibili"
+    },
+    "anyTime": "A qualsiasi ora",
+    "none": "Tra le voci registrate non c'è nulla in giro con queste condizioni. Prova un'altra ora, un'altra stagione o un altro meteo.",
+    "note": "Le voci con un limite di ora, stagione o meteo vengono per prime. Dove i dati di gioco non indicano limiti, la voce è segnata come a qualsiasi ora."
   }
 }

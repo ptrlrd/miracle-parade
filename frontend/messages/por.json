@@ -1174,6 +1174,10 @@
         "title": "Estúdio de roupas",
         "body": "Experimente roupas e conjuntos inteiros em 3D."
       },
+      "catch": {
+        "title": "O que aparece agora",
+        "body": "Peixes, insetos, animais e itens de coleta que você encontra neste horário, estação e clima."
+      },
       "planner": {
         "title": "Planejador de casa",
         "body": "Disponha móveis na planta da sua casa e compartilhe."
@@ -1402,5 +1406,21 @@
     "rating": "Avaliação de Casa estimada: {score}",
     "ratingNote": "Uma estimativa com base nos móveis que você colocou. A combinação de estilos não é considerada.",
     "hint3d": "Arraste um móvel para movê-lo. Arraste o piso para girar o cômodo."
+  },
+  "catch": {
+    "title": "O que aparece agora",
+    "pageTitle": "O que dá para pegar agora? Peixes, insetos e animais por horário, estação e clima",
+    "lead": "Ajuste a estação, o clima e o horário do seu planeta para ver todos os peixes, insetos, animais e itens de coleta que você encontra agora, e onde. O horário acompanha o seu relógio até você mudar.",
+    "show": "Mostrar",
+    "all": "Tudo",
+    "groups": {
+      "fish": "Peixes",
+      "bug": "Insetos",
+      "critter": "Animais",
+      "forage": "Itens de coleta"
+    },
+    "anyTime": "Qualquer horário",
+    "none": "Nada do que está registrado aparece nessas condições. Tente outro horário, estação ou clima.",
+    "note": "As entradas com limite de horário, estação ou clima vêm primeiro. Quando os dados do jogo não indicam limite, a entrada aparece como qualquer horário."
   }
 }
