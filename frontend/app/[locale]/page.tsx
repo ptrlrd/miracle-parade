@@ -42,7 +42,6 @@ import {
 import {
   entityHref,
   ROUTE_SEGMENTS,
-  tileSegments,
   type RouteSegment,
 } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
@@ -237,9 +236,8 @@ export default async function HomePage() {
           />
           <ul className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
             {DATABASE_NAV.map(({ key: segment }) => {
-              const listed = tileSegments(segment).flatMap((part) => bySegment[part]);
-              const first =
-                [...bySegment[segment]].sort((a, b) => a.catalogNo - b.catalogNo)[0] ?? listed[0];
+              const listed = bySegment[segment];
+              const first = [...listed].sort((a, b) => a.catalogNo - b.catalogNo)[0];
               return (
                 <li key={segment}>
                   <Link href={`/${segment}`} className={tile}>
@@ -254,10 +252,12 @@ export default async function HomePage() {
                       <span className={tileName}>{t(`nav.${segment}`)}</span>
                       <span className={tileNote}>
                         {t("home.pages", { count: listed.length })}
-                        <span className="max-sm:hidden">
-                          <span aria-hidden> · </span>
-                          {t(`home.tileBlurb.${segment}`)}
-                        </span>
+                        {t.has(`home.tileBlurb.${segment}`) ? (
+                          <span className="max-sm:hidden">
+                            <span aria-hidden> · </span>
+                            {t(`home.tileBlurb.${segment}`)}
+                          </span>
+                        ) : null}
                         <FoundNote segment={segment} />
                       </span>
                     </span>

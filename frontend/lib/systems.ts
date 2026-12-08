@@ -22,7 +22,6 @@ import {
   NAV_SECTIONS,
   ROUTE_SEGMENTS,
   SEGMENT_KINDS,
-  sectionTabs,
   sectionTitleKey,
   type NavKey,
   type RouteSegment,
@@ -266,10 +265,9 @@ function isRouteSegment(segment: string): segment is RouteSegment {
 export function sectionLink(href: SectionHref): SectionLink {
   const [segment, slug] = href.slice(1).split("/");
   if (!isRouteSegment(segment)) return { href, icon: "calendar", titleKey: "nav.calendar" };
-  const lead: string = sectionTabs(segment)?.[0] ?? segment;
   return {
     href,
-    icon: NAV_SECTIONS.find((item) => item.key === lead)?.key,
+    icon: NAV_SECTIONS.find((item) => item.key === segment)?.key,
     titleKey: sectionTitleKey(segment),
     ...(slug ? { entity: { kind: SEGMENT_KINDS[segment][0], slug } } : {}),
   };

@@ -108,7 +108,9 @@
     "home": "ホーム",
     "neighbors": "ご近所さん",
     "furniture": "家具",
+    "furniture-sets": "家具セット",
     "clothing": "服",
+    "outfit-sets": "コーデセット",
     "recipes": "レシピ",
     "items": "アイテム",
     "systems": "システム",
@@ -120,7 +122,9 @@
     "gallery": "オムニ図鑑",
     "starsea": "星の海",
     "currencies": "通貨",
-    "shops": "ショップと通貨",
+    "islets": "スターランド",
+    "starsea-call": "星海の呼び舟",
+    "shops": "ショップ",
     "changelog": "更新履歴"
   },
   "common": {
@@ -294,14 +298,19 @@
       "recipes": "素材",
       "items": "道具、ギフトボックス、設計図",
       "starsea": "環境、生き物",
-      "shops": "品ぞろえ、価格、通貨",
+      "shops": "品ぞろえ、価格",
       "calendar": "誕生日、季節",
       "news": "公式のお知らせ",
       "guides": "はじめかた、コツ",
       "tools": "デイリートラッカー、お知らせ",
       "changelog": "パッチごとの変更点",
       "systems": "ゲームの各要素のしくみ",
-      "data": "ショップ、実績、なかよし度"
+      "data": "ショップ、実績、なかよし度",
+      "currencies": "入手先と使い道",
+      "starsea-call": "プール、ガチャ、交換",
+      "islets": "生き物、特産品",
+      "furniture-sets": "セットの家具一覧",
+      "outfit-sets": "セットの衣装一覧"
     },
     "neighborsAll": "ご近所さん全{count}人",
     "updatesTitle": "最近の更新",
@@ -362,17 +371,6 @@
     "fewerOptions": "たたむ",
     "stationEmpty": "まだ記録がありません",
     "markColumn": "マーク",
-    "sectionTabs": {
-      "shops": "ショップ",
-      "currencies": "通貨",
-      "starsea": "星の海",
-      "islets": "スターランド",
-      "starsea-call": "星海の呼び舟",
-      "furniture": "家具",
-      "furniture-sets": "セット",
-      "clothing": "服",
-      "outfit-sets": "セット"
-    },
     "directories": {
       "neighbors": {
         "noun": "ご近所さん",

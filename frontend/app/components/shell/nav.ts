@@ -1,7 +1,6 @@
 import {
   NAV_SECTIONS,
   ROUTE_SEGMENTS,
-  SECTION_TAB_GROUPS,
   type NavKey,
   type RouteSegment,
 } from "@/lib/entity-links";
@@ -24,16 +23,10 @@ export const DATABASE_NAV = NAV_SECTIONS.filter(
 export const COMMUNITY_NAV: NavItem[] = NAV_SECTIONS.filter((s) => !isSection(s.key));
 export const NAV_ITEMS: NavItem[] = [HOME, ...DATABASE_NAV, ...COMMUNITY_NAV];
 
-const ALSO_UNDER: Record<string, readonly string[]> = Object.fromEntries(
-  SECTION_TAB_GROUPS.map((group) => [`/${group[0]}`, group.map((segment) => `/${segment}`)]),
-);
-
 export function isActive(pathname: string | null, href: string): boolean {
   if (!pathname) return false;
   if (href === "/") return pathname === "/";
-  return (ALSO_UNDER[href] ?? [href]).some(
-    (under) => pathname === under || pathname.startsWith(`${under}/`),
-  );
+  return pathname === href || pathname.startsWith(`${href}/`);
 }
 
 export const NAV_TILE: Record<NavItemKey, string> = {
@@ -41,11 +34,16 @@ export const NAV_TILE: Record<NavItemKey, string> = {
   neighbors: "bg-tile-pink",
   gallery: "bg-tile-blue",
   furniture: "bg-tile-plum",
+  "furniture-sets": "bg-tile-coral",
   clothing: "bg-tile-blue",
+  "outfit-sets": "bg-tile-green",
   recipes: "bg-tile-coral",
   items: "bg-tile-yellow",
   starsea: "bg-tile-green",
+  islets: "bg-tile-blue",
+  "starsea-call": "bg-tile-plum",
   shops: "bg-tile-pink",
+  currencies: "bg-tile-yellow",
   calendar: "bg-tile-pink",
   news: "bg-tile-coral",
   systems: "bg-tile-plum",

@@ -137,11 +137,11 @@ describe("section links", () => {
       icon: "gallery",
       titleKey: "nav.gallery",
     });
-    expect(sectionLink("/islets")).toMatchObject({ icon: "starsea", titleKey: "kindsPlural.islet" });
-    expect(sectionLink("/currencies")).toMatchObject({ icon: "shops", titleKey: "nav.currencies" });
+    expect(sectionLink("/islets")).toMatchObject({ icon: "islets", titleKey: "nav.islets" });
+    expect(sectionLink("/currencies")).toMatchObject({ icon: "currencies", titleKey: "nav.currencies" });
     expect(sectionLink("/outfit-sets")).toMatchObject({
-      icon: "clothing",
-      titleKey: "kindsPlural.outfit-set",
+      icon: "outfit-sets",
+      titleKey: "nav.outfit-sets",
     });
     expect(sectionLink("/calendar")).toEqual({
       href: "/calendar",

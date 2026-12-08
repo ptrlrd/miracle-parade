@@ -6,6 +6,13 @@
       {
         "date": "2026-12-08",
         "title": {
+          "eng": "Shops, Currencies, Islets, Starsea Call, Furniture sets and Outfit sets each have their own menu entry now instead of sitting as tabs under another section"
+        },
+        "href": "/shops"
+      },
+      {
+        "date": "2026-12-08",
+        "title": {
           "eng": "New section: Systems, a page for each part of the game with its guides, tools and reference tables in one place"
         },
         "href": "/systems"
