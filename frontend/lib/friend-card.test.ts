@@ -82,6 +82,9 @@ describe("friend card", () => {
     expect(refusal({ note: "hidden\u202etext" })).toBe("note:characters");
     expect(refusal({ note: "bell\u0007" })).toBe("note:characters");
     expect(refusal({ name: "zero\u200bwidth" })).toBe("name:characters");
+    expect(refusal({ name: "join\u200der" })).toBe("name:characters");
+    expect(refusal({ note: "za\u0301\u0302\u0303lgo" })).toBe("note:characters");
+    expect(refusal({ note: "visit mochi\u3002com" })).toBe("note:link");
   });
 
   it("collapses line breaks and runs of spaces", () => {

@@ -176,13 +176,13 @@ export interface OwnFriendCard extends FriendCard {
 
 export const editorApi = {
   friendCards: (params: { server?: string; galaxy?: string } = {}) =>
-    call<{ cards: FriendCard[]; limit: number }>("GET", `/api/friends/cards${query(params)}`),
-  myFriendCard: () => call<{ card: OwnFriendCard | null }>("GET", "/api/friends/mine"),
+    call<{ cards: FriendCard[]; limit: number }>("GET", `/api/editor/friends/cards${query(params)}`),
+  myFriendCard: () => call<{ card: OwnFriendCard | null }>("GET", "/api/editor/friends/mine"),
   saveFriendCard: (body: FriendCardFields) =>
-    call<{ card: OwnFriendCard }>("POST", "/api/friends/mine", body),
-  deleteFriendCard: () => call<{ card: null }>("POST", "/api/friends/mine/delete"),
+    call<{ card: OwnFriendCard }>("POST", "/api/editor/friends/mine", body),
+  deleteFriendCard: () => call<{ card: null }>("POST", "/api/editor/friends/mine/delete"),
   removeFriendCard: (cardId: string) =>
-    call<{ removed: string }>("POST", `/api/friends/cards/${enc(cardId)}/remove`),
+    call<{ removed: string }>("POST", `/api/editor/friends/cards/${enc(cardId)}/remove`),
   siteStats: () => call<SiteStats>("GET", "/api/editor/site-stats"),
   me: () => call<Me>("GET", "/api/me"),
   signOut: () => call<void>("POST", "/api/auth/logout"),

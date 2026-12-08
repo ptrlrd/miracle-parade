@@ -47,7 +47,10 @@ const TLDS =
 const LINK = new RegExp(
   `https?:|://|www\\.|discord\\.gg|discord\\.com|[a-z0-9]\\.(?:${TLDS})(?![a-z0-9])`,
 );
-const HIDDEN = /[\p{Cc}\p{Zl}\p{Zp}\p{Co}\p{Cs}\u200b\u200e\u200f\u202a-\u202e\u2066-\u2069\ufeff]/u;
+const HIDDEN = /[\p{Cc}\p{Cf}\p{Zl}\p{Zp}\p{Co}\p{Cs}\p{Cn}]/u;
+const STACKED_MARKS =
+  /[\u0300-\u036f\u0483-\u0489\u1ab0-\u1aff\u1dc0-\u1dff\u20d0-\u20ff\ufe20-\ufe2f]{2,}/u;
+const DOT_LOOKALIKES = /[\u3002\uff61\u2024\u00b7\u2027]/gu;
 
 export function isFriendGalaxy(value: unknown): value is FriendGalaxy {
   return (FRIEND_GALAXIES as readonly unknown[]).includes(value);
@@ -67,11 +70,11 @@ export function textLength(value: string): number {
 }
 
 export function looksLikeLink(value: string): boolean {
-  return LINK.test(value.toLowerCase());
+  return LINK.test(value.toLowerCase().replace(DOT_LOOKALIKES, "."));
 }
 
 function textError(text: string, limit: number, tooLong: FriendCardError): FriendCardError | null {
-  if (HIDDEN.test(text)) return "characters";
+  if (HIDDEN.test(text) || STACKED_MARKS.test(text)) return "characters";
   if (textLength(text) > limit) return tooLong;
   if (text.includes("@")) return "mention";
   if (looksLikeLink(text)) return "link";

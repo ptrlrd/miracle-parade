@@ -29,8 +29,11 @@ TLDS = (
     "shop|online|biz|cc|to|us|eu|tw|hk|id|vn|th|br|es|it|tr|in|live|fun|vip|page|store"
 )
 LINK = re.compile(rf"https?:|://|www\.|discord\.gg|discord\.com|[a-z0-9]\.(?:{TLDS})(?![a-z0-9])")
-HIDDEN = frozenset("\u200b\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069\ufeff")
-HIDDEN_CATEGORIES = ("Cc", "Zl", "Zp", "Co", "Cs")
+HIDDEN_CATEGORIES = ("Cc", "Cf", "Zl", "Zp", "Co", "Cs", "Cn")
+STACKED_MARKS = re.compile(
+    "[\u0300-\u036f\u0483-\u0489\u1ab0-\u1aff\u1dc0-\u1dff\u20d0-\u20ff\ufe20-\ufe2f]{2,}"
+)
+DOT_LOOKALIKES = str.maketrans(dict.fromkeys("\u3002\uff61\u2024\u00b7\u2027", "."))
 
 
 def clean_star_code(value: str) -> str:
@@ -42,13 +45,14 @@ def clean_star_code(value: str) -> str:
 
 def clean_text(value: str, limit: int, label: str) -> str:
     text = " ".join(unicodedata.normalize("NFKC", value).split())
-    if any(char in HIDDEN or unicodedata.category(char) in HIDDEN_CATEGORIES for char in text):
+    hidden = any(unicodedata.category(char) in HIDDEN_CATEGORIES for char in text)
+    if hidden or STACKED_MARKS.search(text):
         raise Invalid(f"The {label} has characters that cannot be used.")
     if len(text) > limit:
         raise Invalid(f"The {label} can be up to {limit} characters.")
     if "@" in text:
         raise Invalid(f"The {label} cannot have an @ mention.")
-    if LINK.search(text.lower()):
+    if LINK.search(text.lower().translate(DOT_LOOKALIKES)):
         raise Invalid(f"The {label} cannot have a link or a web address.")
     return text
 

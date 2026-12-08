@@ -11,7 +11,7 @@ from app.deps import read_limiter, require_actor, require_writer_request, write_
 from app.services import friends, notify
 from app.services.editing import Actor
 
-router = APIRouter(prefix="/api/friends", tags=["friends"])
+router = APIRouter(prefix="/api/editor/friends", tags=["friends"])
 
 Server = Literal["america", "europe", "asia", "tw"]
 Galaxy = Literal["hexia", "taffeh"]

@@ -19,26 +19,26 @@ PUBLIC_FIELDS = {"id", "starCode", "name", "server", "galaxy", "note", "postedOn
 
 
 def post_card(who, **changes):
-    return who.post("/api/friends/mine", json={**CARD, **changes})
+    return who.post("/api/editor/friends/mine", json={**CARD, **changes})
 
 
 def listed(client, **params):
-    response = client.get("/api/friends/cards", params=params)
+    response = client.get("/api/editor/friends/cards", params=params)
     assert response.status_code == 200, response.text
     return response.json()["cards"]
 
 
 def test_anonymous_can_read_but_not_post(anon):
     assert listed(anon) == []
-    assert anon.get("/api/friends/mine").status_code == 401
-    assert anon.post("/api/friends/mine", json=CARD).status_code == 401
-    assert anon.post("/api/friends/mine/delete").status_code == 401
+    assert anon.get("/api/editor/friends/mine").status_code == 401
+    assert anon.post("/api/editor/friends/mine", json=CARD).status_code == 401
+    assert anon.post("/api/editor/friends/mine/delete").status_code == 401
     assert listed(anon) == []
 
 
 def test_member_posts_a_card_and_sees_it(login, anon):
     member = login("member")
-    assert member.get("/api/friends/mine").json() == {"card": None}
+    assert member.get("/api/editor/friends/mine").json() == {"card": None}
     saved = post_card(member, starCode="  abcd-1234 ", name="  Mochi  ")
     assert saved.status_code == 200, saved.text
     card = saved.json()["card"]
@@ -47,7 +47,7 @@ def test_member_posts_a_card_and_sees_it(login, anon):
     assert card["name"] == "Mochi"
     assert card["postedOn"] == today.isoformat()
     assert card["expiresOn"] == (today + timedelta(days=friends.CARD_DAYS)).isoformat()
-    assert member.get("/api/friends/mine").json()["card"] == card
+    assert member.get("/api/editor/friends/mine").json()["card"] == card
     public = listed(anon)
     assert [entry["id"] for entry in public] == [card["id"]]
     assert public[0]["note"] == CARD["note"]
@@ -66,8 +66,8 @@ def test_posting_again_replaces_the_card(login, anon, db):
 
 def test_posting_requires_the_csrf_token(login, anon):
     member = login("member")
-    assert member.client.post("/api/friends/mine", json=CARD).status_code == 403
-    assert member.client.post("/api/friends/mine/delete").status_code == 403
+    assert member.client.post("/api/editor/friends/mine", json=CARD).status_code == 403
+    assert member.client.post("/api/editor/friends/mine/delete").status_code == 403
     assert listed(anon) == []
 
 
@@ -98,6 +98,10 @@ def test_posting_requires_the_csrf_token(login, anon):
         {"note": "hidden\u202etext"},
         {"note": "bell\u0007"},
         {"name": "zero\u200bwidth"},
+        {"name": "join\u200der"},
+        {"note": "soft\u00adhyphen"},
+        {"note": "za\u0301\u0302\u0303lgo"},
+        {"note": "visit mochi\u3002com"},
         {"server": "moon"},
         {"server": ""},
         {"galaxy": "andromeda"},
@@ -115,7 +119,7 @@ def test_required_fields(login):
     member = login("member")
     for field in ("starCode", "server", "galaxy"):
         body = {key: value for key, value in CARD.items() if key != field}
-        assert member.post("/api/friends/mine", json=body).status_code == 422
+        assert member.post("/api/editor/friends/mine", json=body).status_code == 422
 
 
 def test_text_is_tidied_and_ordinary_punctuation_is_fine(login):
@@ -135,7 +139,7 @@ def test_expired_cards_are_hidden_and_saving_renews(login, anon, db):
     db.execute(update(FriendCard).values(expires_at=past))
     db.commit()
     assert listed(anon) == []
-    assert member.get("/api/friends/mine").json() == {"card": None}
+    assert member.get("/api/editor/friends/mine").json() == {"card": None}
     renewed = post_card(member).json()["card"]
     assert [entry["id"] for entry in listed(anon)] == [renewed["id"]]
 
@@ -164,8 +168,8 @@ def test_filters_and_order(login, anon, db):
     assert [card["name"] for card in listed(anon, galaxy="hexia")] == ["ben", "ann"]
     assert [card["name"] for card in listed(anon, server="europe", galaxy="hexia")] == ["ann"]
     assert listed(anon, server="tw") == []
-    assert anon.get("/api/friends/cards", params={"server": "moon"}).status_code == 422
-    assert anon.get("/api/friends/cards", params={"galaxy": "moon"}).status_code == 422
+    assert anon.get("/api/editor/friends/cards", params={"server": "moon"}).status_code == 422
+    assert anon.get("/api/editor/friends/cards", params={"galaxy": "moon"}).status_code == 422
 
 
 def test_the_list_is_capped(login, anon, db, monkeypatch):
@@ -179,7 +183,7 @@ def test_public_payload_has_no_account_details(login, anon, db):
     member = login("member", "secret-discord-name")
     post_card(member)
     user = db.scalars(select(User)).one()
-    response = anon.get("/api/friends/cards")
+    response = anon.get("/api/editor/friends/cards")
     assert set(response.json()["cards"][0]) == PUBLIC_FIELDS
     assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", response.json()["cards"][0]["postedOn"])
     for secret in (str(user.id), user.discord_id, user.username, user.avatar):
@@ -193,43 +197,43 @@ def test_public_payload_has_no_account_details(login, anon, db):
 def test_owner_deletes_their_card(login, anon):
     member = login("member")
     post_card(member)
-    deleted = member.post("/api/friends/mine/delete")
+    deleted = member.post("/api/editor/friends/mine/delete")
     assert deleted.status_code == 200 and deleted.json() == {"card": None}
     assert listed(anon) == []
-    assert member.get("/api/friends/mine").json() == {"card": None}
-    assert member.post("/api/friends/mine/delete").status_code == 200
+    assert member.get("/api/editor/friends/mine").json() == {"card": None}
+    assert member.post("/api/editor/friends/mine/delete").status_code == 200
 
 
 def test_admin_removes_another_accounts_card(login, anon, db, caplog):
     card = post_card(login("member")).json()["card"]
     admin = login("admin")
-    assert admin.client.post(f"/api/friends/cards/{card['id']}/remove").status_code == 403
+    assert admin.client.post(f"/api/editor/friends/cards/{card['id']}/remove").status_code == 403
     with caplog.at_level(logging.WARNING, logger="miracleparade.friends"):
-        removed = admin.post(f"/api/friends/cards/{card['id']}/remove")
+        removed = admin.post(f"/api/editor/friends/cards/{card['id']}/remove")
     assert removed.status_code == 200, removed.text
     assert listed(anon) == []
     admin_id = db.scalar(select(User.id).where(User.username == "admin"))
     assert card["id"] in caplog.text and str(admin_id) in caplog.text
-    assert admin.post(f"/api/friends/cards/{card['id']}/remove").status_code == 404
+    assert admin.post(f"/api/editor/friends/cards/{card['id']}/remove").status_code == 404
 
 
 def test_only_admins_remove_other_cards(login, anon, make_bot):
     card = post_card(login("member", "owner")).json()["card"]
-    url = f"/api/friends/cards/{card['id']}/remove"
+    url = f"/api/editor/friends/cards/{card['id']}/remove"
     assert anon.post(url).status_code == 401
     assert login("member", "other").post(url).status_code == 403
     assert login("editor").post(url).status_code == 403
     assert make_bot(role="admin").post(url).status_code == 403
     other = login("member", "third")
-    assert other.post("/api/friends/mine/delete").status_code == 200
+    assert other.post("/api/editor/friends/mine/delete").status_code == 200
     assert [entry["id"] for entry in listed(anon)] == [card["id"]]
 
 
 def test_bot_keys_cannot_post(make_bot, anon):
     bot = make_bot(role="editor")
-    assert bot.post("/api/friends/mine", json=CARD).status_code == 403
-    assert bot.get("/api/friends/mine").status_code == 403
-    assert bot.post("/api/friends/mine/delete").status_code == 403
+    assert bot.post("/api/editor/friends/mine", json=CARD).status_code == 403
+    assert bot.get("/api/editor/friends/mine").status_code == 403
+    assert bot.post("/api/editor/friends/mine/delete").status_code == 403
     assert listed(anon) == []
 
 
@@ -251,7 +255,7 @@ def test_a_saved_card_is_announced_for_moderation(login, monkeypatch):
     assert "http://frontend.test/tools/friend-board" in content
     assert sent[0]["allowed_mentions"] == {"parse": []}
     post_card(member, note="see www.example.com")
-    member.post("/api/friends/mine/delete")
+    member.post("/api/editor/friends/mine/delete")
     assert len(sent) == 1
 
 
