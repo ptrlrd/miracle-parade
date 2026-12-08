@@ -9,6 +9,7 @@ import type {
 } from "@/lib/data-tables";
 import { clothingNumber, studioHref } from "@/lib/character";
 import { entityHref } from "@/lib/entity-links";
+import { isletPage, rowIsletName } from "@/lib/islets";
 import { requestSubjects } from "@/lib/item-finder";
 import { localize } from "@/lib/localize";
 import { setPage } from "@/lib/sets";
@@ -22,6 +23,7 @@ export interface DataPartContext {
   lookup: (id: string) => Entity | undefined;
   named?: (englishName: string) => Entity | undefined;
   sets?: readonly Entity[];
+  islets?: readonly Entity[];
   number: Intl.NumberFormat;
   words: { anyTime: string; chapter: (n: number) => string; seeSet: string };
 }
@@ -415,9 +417,16 @@ function IsletNames({
     <Words>
       {mention.rows.map((row, at) => {
         const unlock = text(row, "unlock", locale);
+        const page = isletPage(ctx.islets ?? [], rowIsletName(row));
         return (
           <li key={at}>
-            {text(row, "islet", locale)}
+            {page ? (
+              <Link href={entityHref(page)} className="link">
+                {text(row, "islet", locale)}
+              </Link>
+            ) : (
+              text(row, "islet", locale)
+            )}
             {unlock && unlock !== usual && (
               <span className="ml-1.5 font-normal text-muted">{unlock}</span>
             )}

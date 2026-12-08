@@ -13,6 +13,7 @@ export const ROUTE_SEGMENTS = [
   "furniture-sets",
   "outfit-sets",
   "items",
+  "islets",
 ] as const;
 export type RouteSegment = (typeof ROUTE_SEGMENTS)[number];
 
@@ -33,6 +34,7 @@ export const KIND_SEGMENT: Record<EntityKind, RouteSegment> = {
   "furniture-set": "furniture-sets",
   "outfit-set": "outfit-sets",
   item: "items",
+  islet: "islets",
 };
 
 export const SEGMENT_KINDS: Record<RouteSegment, EntityKind[]> = {
@@ -48,6 +50,7 @@ export const SEGMENT_KINDS: Record<RouteSegment, EntityKind[]> = {
   "furniture-sets": ["furniture-set"],
   "outfit-sets": ["outfit-set"],
   items: ["item"],
+  islets: ["islet"],
 };
 
 export const KIND_LABEL: Record<EntityKind, string> = {
@@ -65,6 +68,7 @@ export const KIND_LABEL: Record<EntityKind, string> = {
   "furniture-set": "Furniture set",
   "outfit-set": "Outfit set",
   item: "Item",
+  islet: "Islet",
 };
 
 export const KIND_LABEL_PLURAL: Record<EntityKind, string> = {
@@ -82,6 +86,7 @@ export const KIND_LABEL_PLURAL: Record<EntityKind, string> = {
   "furniture-set": "Furniture sets",
   "outfit-set": "Outfit sets",
   item: "Items",
+  islet: "Islets",
 };
 
 export const UNCOLLECTED_SEGMENTS: readonly RouteSegment[] = [
@@ -91,6 +96,7 @@ export const UNCOLLECTED_SEGMENTS: readonly RouteSegment[] = [
   "furniture-sets",
   "outfit-sets",
   "items",
+  "islets",
 ];
 export const UNCOLLECTED_KINDS: readonly EntityKind[] = UNCOLLECTED_SEGMENTS.flatMap(
   (segment) => SEGMENT_KINDS[segment],
@@ -99,7 +105,7 @@ export const UNTRACKED_SEGMENTS: readonly RouteSegment[] = ["starsea", ...UNCOLL
 
 export const SECTION_TAB_GROUPS = [
   ["shops", "currencies"],
-  ["starsea", "starsea-call"],
+  ["starsea", "islets", "starsea-call"],
   ["furniture", "furniture-sets"],
   ["clothing", "outfit-sets"],
 ] as const satisfies readonly (readonly RouteSegment[])[];
@@ -120,15 +126,17 @@ type SetSegment = "furniture-sets" | "outfit-sets";
 export function sectionTitleKey(
   segment: RouteSegment,
 ):
-  | `nav.${Exclude<RouteSegment, "shops" | "starsea-call" | SetSegment>}`
+  | `nav.${Exclude<RouteSegment, "shops" | "starsea-call" | "islets" | SetSegment>}`
   | "kindsPlural.shop"
   | "kindsPlural.furniture-set"
   | "kindsPlural.outfit-set"
+  | "kindsPlural.islet"
   | "browse.sectionTabs.starsea-call" {
   if (segment === "shops") return "kindsPlural.shop";
   if (segment === "starsea-call") return "browse.sectionTabs.starsea-call";
   if (segment === "furniture-sets") return "kindsPlural.furniture-set";
   if (segment === "outfit-sets") return "kindsPlural.outfit-set";
+  if (segment === "islets") return "kindsPlural.islet";
   return `nav.${segment}`;
 }
 
@@ -154,6 +162,7 @@ export const SECTION_LETTER: Record<RouteSegment, string> = {
   "furniture-sets": "FS",
   "outfit-sets": "OS",
   items: "I",
+  islets: "IS",
 };
 
 export function catalogLabel(catalogNo: number): string {

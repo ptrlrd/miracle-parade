@@ -23,6 +23,7 @@ import {
   CLOTHING_CATEGORIES,
   FURNITURE_CATEGORIES,
   GALAXIES,
+  ISLET_TYPES,
   ITEM_CATEGORIES,
   RARITIES,
   SEASONS,
@@ -42,6 +43,8 @@ import {
   type FurnitureCategory,
   type GalleryEntity,
   type HourRange,
+  type Islet,
+  type IsletType,
   type Item,
   type ItemCategory,
   type Localized,
@@ -74,6 +77,7 @@ export type BrowseMessageKey =
   | `furnitureCategory.${FurnitureCategory}`
   | `clothingCategory.${ClothingCategory}`
   | `itemCategory.${ItemCategory}`
+  | `isletType.${IsletType}`
   | `recipeType.${"crafting" | "cooking"}`
   | `browse.labels.${BrowseLabelKey}`
   | `browse.directories.${RouteSegment}.${"noun" | "intro" | "searchPlaceholder"}`
@@ -873,6 +877,64 @@ function setDirectory<E extends FurnitureSet | OutfitSet>(
   };
 }
 
+const islets: DirectoryDef<Islet> = {
+  segment: "islets",
+  facets: [
+    {
+      key: "type",
+      label: "type",
+      options: (ctx) =>
+        ISLET_TYPES.map((type) => ({ value: type, label: ctx.t(`isletType.${type}`) })),
+      values: (islet) => [islet.type],
+    },
+    {
+      key: "galaxy",
+      label: "galaxy",
+      options: (ctx) => GALAXIES.map((g) => ({ value: g, label: ctx.t(`galaxy.${g}`) })),
+      values: (islet) => [islet.galaxy ?? UNKNOWN],
+    },
+  ],
+  fields: [
+    {
+      key: "type",
+      label: "type",
+      value: (islet, ctx) => tags(ctx.t(`isletType.${islet.type}`)),
+    },
+    {
+      key: "galaxy",
+      label: "galaxy",
+      value: (islet, ctx) => (islet.galaxy ? tags(ctx.t(`galaxy.${islet.galaxy}`)) : NONE),
+    },
+    { key: "unlock", label: "unlock", value: (islet, ctx) => localizedField(islet.unlock, ctx) },
+    {
+      key: "critters",
+      label: "critters",
+      value: (islet, ctx) => text(formatNumber(islet.creatures.length, ctx)),
+    },
+  ],
+  sortValues: {
+    critters: (islet) => islet.creatures.length,
+  },
+  sorts: [{ key: "critters", label: "sortCritters", field: "critters", dir: "desc" }],
+  plate: [{ left: ["type"] }, { left: ["galaxy"] }],
+  preview: { tags: ["type", "galaxy"], facts: ["critters", "unlock"] },
+  columns: [
+    { field: "type", stack: true },
+    { field: "galaxy", stack: true },
+    { field: "unlock", stack: true },
+    { field: "critters", sortField: "critters", align: "right" },
+  ],
+  keywords: (islet, ctx) => [
+    ctx.t(`isletType.${islet.type}`),
+    ...(islet.galaxy ? [ctx.t(`galaxy.${islet.galaxy}`)] : []),
+    ...[
+      ...islet.creatures,
+      ...islet.specialties,
+      ...(islet.neighbor ? [islet.neighbor] : []),
+    ].map((ref) => localize(ctx.get(ref)?.name, ctx.locale)),
+  ],
+};
+
 export interface DirectoryEntities {
   neighbors: Neighbor;
   gallery: GalleryEntity;
@@ -886,6 +948,7 @@ export interface DirectoryEntities {
   "furniture-sets": FurnitureSet;
   "outfit-sets": OutfitSet;
   items: Item;
+  islets: Islet;
 }
 
 export const DIRECTORIES: { [S in RouteSegment]: DirectoryDef<DirectoryEntities[S]> } = {
@@ -901,6 +964,7 @@ export const DIRECTORIES: { [S in RouteSegment]: DirectoryDef<DirectoryEntities[
   "furniture-sets": setDirectory<FurnitureSet>("furniture-sets"),
   "outfit-sets": setDirectory<OutfitSet>("outfit-sets"),
   items,
+  islets,
 };
 
 function normalize(value: string): string {

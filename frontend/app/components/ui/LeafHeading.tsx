@@ -28,6 +28,7 @@ const TONE_ICON: Record<LeafTone, LucideIcon> = {
   "furniture-sets": Armchair,
   "outfit-sets": Shirt,
   items: Backpack,
+  islets: Orbit,
   action: Sparkles,
 };
 

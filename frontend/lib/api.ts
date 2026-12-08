@@ -271,6 +271,8 @@ export const BACKLINK_RELATIONS = [
   "featuredIn",
   "partOf",
   "containedIn",
+  "onIslets",
+  "encounterAt",
 ] as const;
 export type BacklinkRelation = (typeof BACKLINK_RELATIONS)[number];
 
@@ -298,6 +300,8 @@ export async function getBacklinks(ref: EntityRef): Promise<BacklinkGroup[]> {
     featuredIn: PUBLIC.banner.filter((banner) => has(banner.featured)),
     partOf: [...PUBLIC["furniture-set"], ...PUBLIC["outfit-set"]].filter((set) => has(set.pieces)),
     containedIn: PUBLIC.item.filter((item) => has(item.contents.map((held) => held.item))),
+    onIslets: PUBLIC.islet.filter((islet) => has(islet.creatures) || has(islet.specialties)),
+    encounterAt: PUBLIC.islet.filter((islet) => islet.neighbor && sameRef(islet.neighbor, ref)),
   };
   return BACKLINK_RELATIONS.map((relation) => ({
     relation,

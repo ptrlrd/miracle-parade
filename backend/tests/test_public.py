@@ -82,6 +82,7 @@ def test_hidden_entities_are_absent_from_each_route(anon, seeded):
         "furniture-sets": [],
         "outfit-sets": [],
         "items": [],
+        "islets": [],
         "guides": [],
         "news": [],
     }
@@ -496,6 +497,152 @@ def test_an_item_cannot_have_an_unknown_category_or_malformed_contents(db, seede
     loose = {**ITEM_ROWS[1], "game": {"contents": [{"kind": "item", "id": "item.tin-shovel"}]}}
     with pytest.raises(ImportError_, match="contents"):
         import_data(db, {"format": 1, "entities": [loose]})
+
+
+ISLET_ROWS = [
+    {
+        "key": "islet.ember-reef",
+        "kind": "islet",
+        "visibility": "public",
+        "slug": "ember-reef",
+        "name": {"eng": "Ember Reef"},
+        "description": {"eng": "A warm reef where koi gather."},
+        "game": {
+            "zone": {"table": "islets", "section": "zone-1"},
+            "galaxy": "hexia",
+            "type": "saltwater-fish",
+            "unlock": {"eng": "Sail past the first lighthouse."},
+            "tiers": {"eng": "Tier 1: 80%, Tier 2: 20%"},
+            "creatures": [
+                {"kind": "critter", "id": "critter.starlit-koi"},
+                {"kind": "critter", "id": "critter.void-ray"},
+            ],
+            "specialties": [{"kind": "crop", "id": "crop.moon-melon"}],
+        },
+    },
+    {
+        "key": "islet.melon-key",
+        "kind": "islet",
+        "visibility": "public",
+        "slug": "melon-key",
+        "name": {"eng": "Melon Key"},
+        "description": {"eng": "A sandbar with a melon patch."},
+        "game": {"type": "crop", "specialties": [{"kind": "crop", "id": "crop.moon-melon"}]},
+    },
+    {
+        "key": "islet.mochi-landing",
+        "kind": "islet",
+        "visibility": "public",
+        "slug": "mochi-landing",
+        "name": {"eng": "Mochi Landing"},
+        "description": {"eng": "Somebody is waiting on the pier."},
+        "game": {"type": "encounter", "neighbor": {"kind": "neighbor", "id": "neighbor.mochi"}},
+    },
+    {
+        "key": "islet.drifting-rock",
+        "kind": "islet",
+        "visibility": "public",
+        "slug": "drifting-rock",
+        "name": {"eng": "Drifting Rock"},
+        "description": {"eng": "Nothing is known about it."},
+        "game": {},
+    },
+    {
+        "key": "islet.sunken-pier",
+        "kind": "islet",
+        "visibility": "held",
+        "slug": "sunken-pier",
+        "name": {"eng": "Sunken Pier"},
+        "description": {"eng": "Not confirmed yet."},
+        "game": {
+            "type": "encounter",
+            "creatures": [{"kind": "critter", "id": "critter.starlit-koi"}],
+            "neighbor": {"kind": "neighbor", "id": "neighbor.mochi"},
+        },
+    },
+]
+
+
+def test_an_islet_carries_its_zone_type_unlock_and_what_lives_there(anon, db, seeded):
+    import_data(db, {"format": 1, "entities": ISLET_ROWS})
+    db.commit()
+
+    reef = anon.get("/api/islet/ember-reef").json()
+    assert reef["id"] == "islet.ember-reef"
+    assert reef["kind"] == "islet"
+    assert reef["zone"] == {"table": "islets", "section": "zone-1"}
+    assert reef["galaxy"] == "hexia"
+    assert reef["type"] == "saltwater-fish"
+    assert reef["unlock"]["value"] == {"eng": "Sail past the first lighthouse."}
+    assert reef["tiers"] == {"eng": "Tier 1: 80%, Tier 2: 20%"}
+    assert reef["creatures"] == [{"kind": "critter", "id": "critter.starlit-koi"}]
+    assert reef["specialties"] == [{"kind": "crop", "id": "crop.moon-melon"}]
+    assert "neighbor" not in reef
+    landing = anon.get("/api/islet/mochi-landing").json()
+    assert landing["type"] == "encounter"
+    assert landing["neighbor"] == {"kind": "neighbor", "id": "neighbor.mochi"}
+    assert [e["slug"] for e in anon.get("/api/islet").json()] == [
+        "ember-reef",
+        "melon-key",
+        "mochi-landing",
+        "drifting-rock",
+    ]
+    assert anon.get("/api/slugs").json()["slugs"]["islets"] == [
+        "ember-reef",
+        "melon-key",
+        "mochi-landing",
+        "drifting-rock",
+    ]
+    assert anon.get("/api/islet/sunken-pier").status_code == 404
+
+
+def test_an_islet_with_no_facts_is_of_no_particular_type_and_empty(anon, db, seeded):
+    import_data(db, {"format": 1, "entities": ISLET_ROWS})
+    db.commit()
+
+    rock = anon.get("/api/islet/drifting-rock").json()
+    assert rock["type"] == "other"
+    assert rock["creatures"] == rock["specialties"] == []
+    assert rock["unlock"] == {"value": None}
+    assert "zone" not in rock
+    assert "galaxy" not in rock
+    assert "tiers" not in rock
+
+
+def test_an_entry_links_back_to_the_islets_it_is_found_on(anon, db, seeded):
+    import_data(db, {"format": 1, "entities": ISLET_ROWS})
+    db.commit()
+
+    assert relations(anon, "/api/critter/critter.starlit-koi/backlinks")["onIslets"] == [
+        "ember-reef"
+    ]
+    assert relations(anon, "/api/crop/crop.moon-melon/backlinks") == {
+        "onIslets": ["ember-reef", "melon-key"]
+    }
+    assert "onIslets" not in relations(anon, "/api/critter/critter.ember-firefly/backlinks")
+    assert "onIslets" not in relations(anon, "/api/neighbor/neighbor.mochi/backlinks")
+
+
+def test_a_neighbor_links_back_to_the_islet_they_are_met_on(anon, db, seeded):
+    import_data(db, {"format": 1, "entities": ISLET_ROWS})
+    db.commit()
+
+    assert relations(anon, "/api/neighbor/neighbor.mochi/backlinks")["encounterAt"] == [
+        "mochi-landing"
+    ]
+    assert "encounterAt" not in relations(anon, "/api/critter/critter.starlit-koi/backlinks")
+
+
+def test_an_islet_cannot_have_an_unknown_type_or_meet_something_that_is_no_neighbor(db, seeded):
+    odd = {**ISLET_ROWS[1], "game": {"type": "volcano"}}
+    with pytest.raises(ImportError_, match="type"):
+        import_data(db, {"format": 1, "entities": [odd]})
+    crowd = {
+        **ISLET_ROWS[2],
+        "game": {"neighbor": {"kind": "critter", "id": "critter.starlit-koi"}},
+    }
+    with pytest.raises(ImportError_, match="neighbor"):
+        import_data(db, {"format": 1, "entities": [crowd]})
 
 
 def test_entity_shape_and_value_merge(anon, seeded):

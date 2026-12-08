@@ -137,6 +137,7 @@
     "furniture-set": "家具套组",
     "outfit-set": "服装套装",
     "item": "道具",
+    "islet": "星屿",
     "guide": "攻略"
   },
   "kindsPlural": {
@@ -154,6 +155,7 @@
     "furniture-set": "家具套组",
     "outfit-set": "服装套装",
     "item": "道具",
+    "islet": "星屿",
     "guide": "攻略"
   },
   "critterCategory": {
@@ -266,6 +268,19 @@
     "farming": "农用品",
     "gift-box": "礼盒",
     "blueprint": "蓝图",
+    "other": "其他"
+  },
+  "isletType": {
+    "ore": "矿石",
+    "crop": "作物",
+    "specialty": "特产",
+    "saltwater-fish": "海鱼",
+    "freshwater-fish": "河鱼",
+    "mixed-fish": "河鱼和海鱼",
+    "insect": "昆虫",
+    "shore": "赶海生物",
+    "gameplay": "玩法",
+    "encounter": "邂逅",
     "other": "其他"
   },
   "shell": {
@@ -489,6 +504,7 @@
       "shops": "商店",
       "currencies": "货币",
       "starsea": "星海",
+      "islets": "星屿",
       "starsea-call": "星海唤舟",
       "furniture": "家具",
       "furniture-sets": "套装",

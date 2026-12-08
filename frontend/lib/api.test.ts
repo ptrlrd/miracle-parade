@@ -61,6 +61,7 @@ describe("fixtures", () => {
       "furniture-set": 1,
       "outfit-set": 1,
       item: 3,
+      islet: 2,
     });
   });
 
@@ -255,6 +256,19 @@ describe("getBacklinks", () => {
     ]);
     expect((await slugs(ref("furniture", "cottage-stove"))).containedIn).toBeUndefined();
     expect(await getBacklinks(ref("item", "housewarming-gift-box"))).toEqual([]);
+  });
+
+  it("finds the islets a creature or specialty is found on", async () => {
+    expect((await slugs(ref("critter", "pebble-guppy"))).onIslets).toEqual(["minnow-shallows"]);
+    expect((await slugs(ref("crop", "sugar-turnip"))).onIslets).toEqual(["minnow-shallows"]);
+    expect((await slugs(ref("critter", "starlit-koi"))).onIslets).toBeUndefined();
+    expect((await slugs(ref("neighbor", "pim"))).onIslets).toBeUndefined();
+  });
+
+  it("finds the islet a neighbor is met on", async () => {
+    expect((await slugs(ref("neighbor", "pim"))).encounterAt).toEqual(["pim-landing"]);
+    expect((await slugs(ref("critter", "pebble-guppy"))).encounterAt).toBeUndefined();
+    expect(await getBacklinks(ref("islet", "minnow-shallows"))).toEqual([]);
   });
 
   it("returns no groups for an entity nothing references", async () => {

@@ -6,6 +6,13 @@
       {
         "date": "2026-12-08",
         "title": {
+          "eng": "Every Starsea islet now has its own page with the creatures and specialties found there"
+        },
+        "href": "/islets"
+      },
+      {
+        "date": "2026-12-08",
+        "title": {
           "eng": "New section: Items, with pages for tools, gift boxes, blueprints and farming supplies"
         },
         "href": "/items"

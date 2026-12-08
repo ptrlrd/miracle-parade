@@ -37,6 +37,7 @@ const SECTION: Record<string, string> = {
   "furniture-set": "furniture-sets",
   "outfit-set": "outfit-sets",
   item: "items",
+  islet: "islets",
   guide: "guides",
 };
 

@@ -31,6 +31,7 @@ import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { splitSections } from "@/lib/markdown";
 import { bannerParts } from "@/lib/banner-tables";
+import { isletsWithoutRow, rowsWithoutPage, zoneSection } from "@/lib/islets";
 import { BOND_QUESTS_ANCHOR } from "@/lib/item-finder";
 import { KIND_SEGMENT } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
@@ -284,6 +285,8 @@ const RELATION_TONE: Record<Exclude<BacklinkRelation, "partOf">, LeafTone> = {
   acceptedAt: "shops",
   spentOn: "starsea-call",
   featuredIn: "starsea-call",
+  onIslets: "islets",
+  encounterAt: "islets",
 };
 
 export async function EntityView({ entity }: { entity: Entity }) {
@@ -314,6 +317,8 @@ export async function EntityView({ entity }: { entity: Entity }) {
     "featuredIn",
     "partOf",
     "containedIn",
+    "onIslets",
+    "encounterAt",
   ];
 
   const rich = {
@@ -897,6 +902,75 @@ export async function EntityView({ entity }: { entity: Entity }) {
       break;
     }
 
+    case "islet": {
+      const [creatures, specialties, neighbor, table] = await Promise.all([
+        resolveRefs(entity.creatures),
+        resolveRefs(entity.specialties),
+        entity.neighbor ? resolveRef(entity.neighbor) : null,
+        entity.zone ? getDataTable(entity.zone.table) : null,
+      ]);
+      const zone = zoneSection(table, entity.zone);
+      const type = t(`isletType.${entity.type}`);
+      const voyage = (chunks: ReactNode) => (
+        <Link href="/tools/starsea-voyage" className="link">
+          {chunks}
+        </Link>
+      );
+      hasUnknown = isUnknown(entity.unlock);
+      if (entity.type !== "other") chips.push(<Tag key="isletType">{type}</Tag>);
+      if (entity.galaxy) chips.push(<Tag key="galaxy">{t(`galaxy.${entity.galaxy}`)}</Tag>);
+      lead.push(
+        entity.type === "encounter" && neighbor
+          ? t.rich("detail.lead.isletEncounter", {
+              ...rich,
+              name,
+              neighbor: () => <EntityLink entity={neighbor} />,
+            })
+          : t.rich(`detail.lead.islet.${entity.type}`, { ...rich, name }),
+        t.rich("detail.lead.isletVoyage", { tool: t("voyage.title"), link: voyage }),
+      );
+      groups = [
+        {
+          title: s.details,
+          rows: [
+            { label: s.type, value: type },
+            ...(entity.galaxy ? [{ label: s.galaxy, value: t(`galaxy.${entity.galaxy}`) }] : []),
+            ...(zone ? [{ label: s.zone, value: voyage(localize(zone.title, locale)) }] : []),
+            { label: t("browse.labels.unlock"), value: <LocalizedField field={entity.unlock} /> },
+            ...(entity.tiers
+              ? [{ label: t("voyage.tiers"), value: localize(entity.tiers, locale) }]
+              : []),
+            ...added,
+          ],
+        },
+      ];
+      if (neighbor) {
+        sections.push({
+          id: "neighbor",
+          title: t("kinds.neighbor"),
+          tone: "neighbors",
+          body: <RelRow entities={[neighbor]} />,
+        });
+      }
+      if (creatures.length > 0) {
+        sections.push({
+          id: "creatures",
+          title: t("voyage.creatures"),
+          tone: "gallery",
+          body: <RelRow entities={creatures} />,
+        });
+      }
+      if (specialties.length > 0) {
+        sections.push({
+          id: "specialties",
+          title: t("voyage.specialties"),
+          tone: "islets",
+          body: <RelRow entities={specialties} />,
+        });
+      }
+      break;
+    }
+
     case "furniture-set":
     case "outfit-set": {
       const pieces = await resolveRefs(entity.pieces);
@@ -1148,8 +1222,21 @@ export async function EntityView({ entity }: { entity: Entity }) {
     }
   }
 
+  const onIslets = linked("onIslets");
+  const namesIslets = entity.kind === "critter";
+  const mentions = (await getDataMentions(entity.id))
+    .filter((mention) => !REPEATED_ON_ENTRY.has(mention.key))
+    .flatMap((mention) => {
+      if (mention.key !== "islets" || namesIslets) return [mention];
+      const rows = rowsWithoutPage(mention.rows, [...onIslets, ...linked("encounterAt")]);
+      return rows.length > 0 ? [{ ...mention, rows }] : [];
+    });
+  const isletRows = mentions.filter((mention) => mention.key === "islets").flatMap((mention) => mention.rows);
   for (const relation of shown) {
-    const entities = linked(relation);
+    const entities =
+      relation === "onIslets" && namesIslets
+        ? isletsWithoutRow(onIslets, isletRows)
+        : linked(relation);
     if (entities.length === 0) continue;
     sections.push({
       id: `rel-${relation}`,
@@ -1158,9 +1245,6 @@ export async function EntityView({ entity }: { entity: Entity }) {
       body: <RelRow entities={entities} />,
     });
   }
-  const mentions = (await getDataMentions(entity.id)).filter(
-    (mention) => !REPEATED_ON_ENTRY.has(mention.key),
-  );
   const routine =
     entity.kind === "neighbor" ? await getDataTable("neighbor-routines") : null;
   const ownRoutine = routine?.sections.find(
@@ -1196,6 +1280,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
       lookup: (id) => byId.get(id),
       named: (englishName) => byName.get(englishName),
       sets: linked("partOf"),
+      islets: onIslets,
       number: new Intl.NumberFormat(HTML_LANG[locale as Locale]),
       words: {
         anyTime: t("data.anyTime"),

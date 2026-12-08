@@ -119,6 +119,7 @@ export default async function HomePage() {
     furnitureSets,
     outfitSets,
     items,
+    islets,
     updates,
   ] = await Promise.all([
     listEntities("neighbor"),
@@ -133,6 +134,7 @@ export default async function HomePage() {
     listEntities("furniture-set"),
     listEntities("outfit-set"),
     listEntities("item"),
+    listEntities("islet"),
     listUpdates({ limit: RECENT_UPDATES }),
   ]);
   const [codeGuide, bannerGuide, siteChanges] = await Promise.all([
@@ -177,6 +179,7 @@ export default async function HomePage() {
     "furniture-sets": furnitureSets,
     "outfit-sets": outfitSets,
     items,
+    islets,
   };
   const everything = ROUTE_SEGMENTS.flatMap((segment) => bySegment[segment]);
   const unknownPages = everything.filter(hasUnknown).length;

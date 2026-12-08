@@ -25,6 +25,7 @@ export const ENTITY_KINDS = [
   "furniture-set",
   "outfit-set",
   "item",
+  "islet",
 ] as const;
 export type EntityKind = (typeof ENTITY_KINDS)[number];
 
@@ -251,6 +252,37 @@ export interface Item extends EntityBase<"item"> {
   related: EntityRef[];
 }
 
+export const ISLET_TYPES = [
+  "ore",
+  "crop",
+  "specialty",
+  "saltwater-fish",
+  "freshwater-fish",
+  "mixed-fish",
+  "insect",
+  "shore",
+  "gameplay",
+  "encounter",
+  "other",
+] as const;
+export type IsletType = (typeof ISLET_TYPES)[number];
+
+export interface IsletZone {
+  table: string;
+  section: string;
+}
+
+export interface Islet extends EntityBase<"islet"> {
+  zone?: IsletZone;
+  galaxy?: Galaxy;
+  type: IsletType;
+  unlock: Field<Localized>;
+  tiers?: Localized;
+  creatures: EntityRef[];
+  specialties: EntityRef[];
+  neighbor?: EntityRef<"neighbor">;
+}
+
 export interface EntityByKind {
   neighbor: Neighbor;
   critter: Critter;
@@ -266,6 +298,7 @@ export interface EntityByKind {
   "furniture-set": FurnitureSet;
   "outfit-set": OutfitSet;
   item: Item;
+  islet: Islet;
 }
 export type Entity = EntityByKind[EntityKind];
 
