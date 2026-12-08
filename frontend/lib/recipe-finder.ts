@@ -1,0 +1,342 @@
+import type { Locale } from "@/i18n/locales";
+import type { DataCell, DataItem, DataTable } from "@/lib/data-tables";
+import { entityHref } from "@/lib/entity-links";
+import { ingredientGroups } from "@/lib/item-finder";
+import { localize } from "@/lib/localize";
+import { dishPrices, shortKey } from "@/lib/profit";
+import { normalizeQuery } from "@/lib/search-index";
+import type { Entity, EntityKind, ExtraDetail, Localized, Recipe } from "@/types/game-data";
+
+export const RECIPE_MODES = ["cooking", "crafting"] as const;
+export type RecipeMode = (typeof RECIPE_MODES)[number];
+
+export const RECIPE_SORTS = ["match", "price", "strength", "name"] as const;
+export type RecipeSort = (typeof RECIPE_SORTS)[number];
+
+export const MAX_HELD_QTY = 999;
+export const MAX_HELD_KINDS = 400;
+export const COOKING_TABLE = "cooking";
+
+const INGREDIENTS = "ingredients";
+const DISHES_SECTION = "dishes";
+const NAMED_KINDS: EntityKind[] = ["crop", "forage", "critter"];
+
+export interface FinderIngredient {
+  key: string;
+  name: string;
+  modes: RecipeMode[];
+  uses: number;
+  kind?: EntityKind;
+  category?: string;
+  icon?: string;
+}
+
+export interface RecipeNeed {
+  options: string[];
+  qty: number;
+}
+
+export interface FinderRecipe {
+  key: string;
+  name: string;
+  mode: RecipeMode;
+  href: string;
+  kind: EntityKind;
+  icon?: string;
+  needs: RecipeNeed[];
+  chef?: number;
+  strength?: number;
+  price?: number;
+}
+
+export interface RecipeFinderData {
+  recipes: FinderRecipe[];
+  ingredients: FinderIngredient[];
+}
+
+export interface FinderState {
+  held: Record<string, number>;
+  counting: boolean;
+  mode: RecipeMode;
+  chef: number | null;
+  sort: RecipeSort;
+}
+
+export const EMPTY_FINDER: FinderState = {
+  held: {},
+  counting: false,
+  mode: "cooking",
+  chef: null,
+  sort: "match",
+};
+
+export interface MissingNeed {
+  need: RecipeNeed;
+  short: number;
+}
+
+export interface RecipeMatch {
+  recipe: FinderRecipe;
+  met: number;
+  missing: MissingNeed[];
+}
+
+export interface FinderResults {
+  ready: RecipeMatch[];
+  almost: RecipeMatch[];
+}
+
+function extraValue(extra: readonly ExtraDetail[] | undefined, label: string): Localized | undefined {
+  return extra?.find((row) => (row.label.eng ?? "").trim().toLowerCase() === label)?.value;
+}
+
+function cellItems(cell: DataCell): DataItem[] {
+  return Array.isArray(cell) ? cell : [];
+}
+
+function known(value: unknown): number | undefined {
+  return typeof value === "number" && Number.isFinite(value) ? value : undefined;
+}
+
+interface DishFacts {
+  chef?: number;
+  strength?: number;
+}
+
+export function dishFacts(cooking: DataTable | null | undefined): Map<string, DishFacts> {
+  const facts = new Map<string, DishFacts>();
+  const section = cooking?.sections.find((each) => each.id === DISHES_SECTION);
+  for (const row of section?.rows ?? []) {
+    const chef = known(row.chef);
+    const strength = known(row.strength);
+    for (const dish of cellItems(row.dish)) {
+      if (!dish.ref || facts.has(dish.ref)) continue;
+      facts.set(dish.ref, {
+        ...(chef === undefined ? {} : { chef }),
+        ...(strength === undefined ? {} : { strength }),
+      });
+    }
+  }
+  return facts;
+}
+
+export interface RecipeFinderInput {
+  recipes: readonly Recipe[];
+  entities: readonly Entity[];
+  cooking: DataTable | null | undefined;
+  locale: Locale;
+}
+
+export function buildRecipeFinder(input: RecipeFinderInput): RecipeFinderData {
+  const { locale } = input;
+  const byId = new Map(input.entities.map((entity) => [entity.id, entity]));
+  const named = new Map<string, Entity>();
+  for (const entity of input.entities) {
+    const plain = normalizeQuery(entity.name.eng ?? "");
+    if (plain && NAMED_KINDS.includes(entity.kind) && !named.has(plain)) named.set(plain, entity);
+  }
+  const prices = dishPrices(input.cooking);
+  const facts = dishFacts(input.cooking);
+  const ingredients = new Map<string, FinderIngredient>();
+
+  const count = (key: string, mode: RecipeMode, fresh: () => Omit<FinderIngredient, "key" | "modes" | "uses">) => {
+    const held = ingredients.get(key) ?? { key, ...fresh(), modes: [], uses: 0 };
+    if (!held.modes.includes(mode)) held.modes.push(mode);
+    held.uses += 1;
+    ingredients.set(key, held);
+    return key;
+  };
+  const countEntity = (entity: Entity, mode: RecipeMode) =>
+    count(entity.id, mode, () => ({
+      name: localize(entity.name, locale),
+      kind: entity.kind,
+      ...("category" in entity && entity.category ? { category: entity.category } : {}),
+      ...(entity.icon ? { icon: entity.icon } : {}),
+    }));
+  const countPlain = (english: string, shown: string, mode: RecipeMode) => {
+    const plain = normalizeQuery(english);
+    const entity = named.get(plain);
+    return entity ? countEntity(entity, mode) : count(`name:${plain}`, mode, () => ({ name: shown }));
+  };
+
+  const recipes: FinderRecipe[] = [];
+  for (const recipe of input.recipes) {
+    const made = recipe.output ? byId.get(recipe.output.id) : undefined;
+    const shown = made ?? recipe;
+    const icon = shown.icon ?? recipe.icon;
+    const described = {
+      key: shortKey(recipe.id),
+      name: localize(shown.name, locale),
+      href: entityHref(recipe),
+      kind: shown.kind,
+      ...(icon ? { icon } : {}),
+    };
+    if (recipe.materials.length > 0) {
+      const totals = new Map<string, number>();
+      let complete = true;
+      for (const material of recipe.materials) {
+        const entity = byId.get(material.item.id);
+        if (!entity || !(material.qty > 0)) {
+          complete = false;
+          break;
+        }
+        totals.set(entity.id, (totals.get(entity.id) ?? 0) + material.qty);
+      }
+      if (!complete) continue;
+      for (const id of totals.keys()) countEntity(byId.get(id)!, "crafting");
+      const price = made && "sellPrice" in made ? known(made.sellPrice?.value) : undefined;
+      recipes.push({
+        ...described,
+        mode: "crafting",
+        needs: [...totals].map(([key, qty]) => ({ options: [key], qty })),
+        ...(price === undefined ? {} : { price }),
+      });
+      continue;
+    }
+    const listed = extraValue(recipe.extra, INGREDIENTS);
+    const english = ingredientGroups(listed?.eng ?? "");
+    if (english.length === 0) continue;
+    const local = ingredientGroups(localize(listed, locale));
+    const aligned =
+      local.length === english.length &&
+      local.every((group, at) => group.length === english[at].length);
+    const needs = new Map<string, RecipeNeed>();
+    english.forEach((group, at) => {
+      const options = [
+        ...new Set(
+          group.map((name, option) => countPlain(name, aligned ? local[at][option] : name, "cooking")),
+        ),
+      ].sort();
+      const id = options.join("|");
+      const need = needs.get(id);
+      if (need) need.qty += 1;
+      else needs.set(id, { options, qty: 1 });
+    });
+    const price = prices.get(recipe.id);
+    recipes.push({
+      ...described,
+      mode: "cooking",
+      needs: [...needs.values()],
+      ...facts.get(recipe.id),
+      ...(price === undefined ? {} : { price }),
+    });
+  }
+
+  return {
+    recipes,
+    ingredients: [...ingredients.values()].sort(
+      (a, b) => b.uses - a.uses || a.name.localeCompare(b.name),
+    ),
+  };
+}
+
+export function chefLevels(recipes: readonly FinderRecipe[]): number[] {
+  const levels = new Set<number>();
+  for (const recipe of recipes) if (recipe.chef !== undefined) levels.add(recipe.chef);
+  return [...levels].sort((a, b) => a - b);
+}
+
+function heldQty(value: unknown): number {
+  if (typeof value !== "number" || !Number.isFinite(value)) return 0;
+  return Math.min(MAX_HELD_QTY, Math.max(0, Math.floor(value)));
+}
+
+export function parseFinderState(raw: string | null): FinderState {
+  if (!raw) return EMPTY_FINDER;
+  try {
+    const data = JSON.parse(raw) as Partial<Record<keyof FinderState, unknown>> | null;
+    if (!data || typeof data !== "object") return EMPTY_FINDER;
+    const held: Record<string, number> = {};
+    if (data.held && typeof data.held === "object") {
+      for (const [key, value] of Object.entries(data.held).slice(0, MAX_HELD_KINDS)) {
+        const qty = heldQty(value);
+        if (qty > 0) held[key] = qty;
+      }
+    }
+    const chef = heldQty(data.chef);
+    return {
+      held,
+      counting: data.counting === true,
+      mode: RECIPE_MODES.find((mode) => mode === data.mode) ?? EMPTY_FINDER.mode,
+      chef: chef > 0 ? chef : null,
+      sort: RECIPE_SORTS.find((sort) => sort === data.sort) ?? EMPTY_FINDER.sort,
+    };
+  } catch {
+    return EMPTY_FINDER;
+  }
+}
+
+export function toggleHeld(held: Readonly<Record<string, number>>, key: string): Record<string, number> {
+  const next = { ...held };
+  if (next[key]) delete next[key];
+  else if (Object.keys(next).length < MAX_HELD_KINDS) next[key] = 1;
+  return next;
+}
+
+export function setHeldQty(
+  held: Readonly<Record<string, number>>,
+  key: string,
+  qty: number,
+): Record<string, number> {
+  return key in held ? { ...held, [key]: Math.max(1, heldQty(qty)) } : { ...held };
+}
+
+export function matchRecipe(
+  recipe: FinderRecipe,
+  held: Readonly<Record<string, number>>,
+  counting: boolean,
+): RecipeMatch {
+  const missing: MissingNeed[] = [];
+  if (!counting) {
+    for (const need of recipe.needs) {
+      if (!need.options.some((key) => (held[key] ?? 0) > 0)) missing.push({ need, short: need.qty });
+    }
+    return { recipe, met: recipe.needs.length - missing.length, missing };
+  }
+  const left = new Map<string, number>();
+  for (const need of recipe.needs) {
+    for (const key of need.options) left.set(key, held[key] ?? 0);
+  }
+  const ordered = [...recipe.needs].sort((a, b) => a.options.length - b.options.length);
+  for (const need of ordered) {
+    let short = need.qty;
+    const richest = [...need.options].sort((a, b) => left.get(b)! - left.get(a)!);
+    for (const key of richest) {
+      const taken = Math.min(short, left.get(key)!);
+      left.set(key, left.get(key)! - taken);
+      short -= taken;
+    }
+    if (short > 0) missing.push({ need, short });
+  }
+  return { recipe, met: recipe.needs.length - missing.length, missing };
+}
+
+export interface FinderQuery {
+  mode: RecipeMode;
+  held: Readonly<Record<string, number>>;
+  counting: boolean;
+  chef: number | null;
+  sort: RecipeSort;
+}
+
+function sortValue(recipe: FinderRecipe, sort: RecipeSort): number {
+  const value = sort === "price" ? recipe.price : sort === "strength" ? recipe.strength : undefined;
+  return value ?? -1;
+}
+
+export function findRecipes(recipes: readonly FinderRecipe[], query: FinderQuery): FinderResults {
+  const ready: RecipeMatch[] = [];
+  const almost: RecipeMatch[] = [];
+  for (const recipe of recipes) {
+    if (recipe.mode !== query.mode) continue;
+    if (query.mode === "cooking" && query.chef !== null && (recipe.chef ?? 0) > query.chef) continue;
+    const match = matchRecipe(recipe, query.held, query.counting);
+    if (match.missing.length === 0) ready.push(match);
+    else if (match.missing.length === 1 && match.met > 0) almost.push(match);
+  }
+  const order = (a: RecipeMatch, b: RecipeMatch) =>
+    (query.sort === "name" ? 0 : sortValue(b.recipe, query.sort) - sortValue(a.recipe, query.sort)) ||
+    (query.sort === "match" ? b.met - a.met : 0) ||
+    a.recipe.name.localeCompare(b.recipe.name);
+  return { ready: ready.sort(order), almost: almost.sort(order) };
+}
