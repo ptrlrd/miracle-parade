@@ -91,7 +91,7 @@ export default async function DataTablePage({ params }: Props) {
   const data = [
     {
       "@context": "https://schema.org",
-      "@type": "Dataset",
+      "@type": "WebPage",
       "@id": url,
       url,
       name: `${name} - ${GAME_NAME}`,
@@ -99,13 +99,6 @@ export default async function DataTablePage({ params }: Props) {
       isAccessibleForFree: true,
       creator: { "@type": "Organization", name: t("site.name"), url: absoluteUrl("/") },
       about: { "@type": "VideoGame", name: GAME_NAME, publisher: "HoYoverse" },
-      distribution: [
-        {
-          "@type": "DataDownload",
-          encodingFormat: "application/json",
-          contentUrl: `${PUBLIC_API_URL}/v1/datasets/${key}`,
-        },
-      ],
     },
     {
       "@context": "https://schema.org",
