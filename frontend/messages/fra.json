@@ -1174,6 +1174,10 @@
         "title": "Studio de tenues",
         "body": "Essaie des vêtements et des tenues complètes en 3D."
       },
+      "catch": {
+        "title": "De sortie en ce moment",
+        "body": "Poissons, insectes, animaux et cueillette à trouver à cette heure, en cette saison et par cette météo."
+      },
       "planner": {
         "title": "Plan de maison",
         "body": "Dispose des meubles sur le plan de ta maison et partage-le."
@@ -1402,5 +1406,21 @@
     "rating": "Note de maison estimée : {score}",
     "ratingNote": "Une estimation à partir des meubles que tu as placés. L’harmonie des styles ne compte pas.",
     "hint3d": "Fais glisser un meuble pour le déplacer. Fais glisser le sol pour faire tourner la pièce."
+  },
+  "catch": {
+    "title": "De sortie en ce moment",
+    "pageTitle": "Que puis-je attraper en ce moment ? Poissons, insectes et animaux selon l'heure, la saison et la météo",
+    "lead": "Règle la saison, la météo et l'heure de ta planète pour voir tous les poissons, insectes, animaux et objets de cueillette à trouver en ce moment, et où. L'heure suit ton horloge tant que tu ne la changes pas.",
+    "show": "Afficher",
+    "all": "Tout",
+    "groups": {
+      "fish": "Poissons",
+      "bug": "Insectes",
+      "critter": "Animaux",
+      "forage": "Cueillette"
+    },
+    "anyTime": "À toute heure",
+    "none": "Rien de ce qui est répertorié n'est de sortie dans ces conditions. Essaie une autre heure, une autre saison ou une autre météo.",
+    "note": "Les entrées limitées à une heure, une saison ou une météo passent en premier. Quand les données du jeu n'indiquent aucune limite, l'entrée est notée à toute heure."
   }
 }

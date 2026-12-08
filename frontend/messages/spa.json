@@ -1174,6 +1174,10 @@
         "title": "Estudio de conjuntos",
         "body": "Pruébate ropa y conjuntos completos en 3D."
       },
+      "catch": {
+        "title": "Qué hay ahora mismo",
+        "body": "Peces, insectos, animales y recolectables que puedes encontrar a esta hora, en esta temporada y con este clima."
+      },
       "planner": {
         "title": "Planificador de casa",
         "body": "Coloca muebles en el plano de tu casa y compártelo."
@@ -1402,5 +1406,21 @@
     "rating": "Puntuación de la vivienda estimada: {score}",
     "ratingNote": "Una estimación a partir de los muebles que has colocado. La combinación de estilos no se tiene en cuenta.",
     "hint3d": "Arrastra un mueble para moverlo. Arrastra el suelo para girar la habitación."
+  },
+  "catch": {
+    "title": "Qué hay ahora mismo",
+    "pageTitle": "¿Qué puedo atrapar ahora mismo? Peces, insectos y animales según la hora, la temporada y el clima",
+    "lead": "Ajusta la temporada, el clima y la hora de tu planeta para ver todos los peces, insectos, animales y recolectables que puedes encontrar ahora mismo, y dónde. La hora sigue tu reloj hasta que la cambies.",
+    "show": "Mostrar",
+    "all": "Todo",
+    "groups": {
+      "fish": "Peces",
+      "bug": "Insectos",
+      "critter": "Animales",
+      "forage": "Recolectables"
+    },
+    "anyTime": "A cualquier hora",
+    "none": "Nada de lo registrado está disponible en estas condiciones. Prueba con otra hora, otra temporada u otro clima.",
+    "note": "Las entradas con un límite de hora, temporada o clima aparecen primero. Cuando los datos del juego no indican ningún límite, la entrada figura como a cualquier hora."
   }
 }

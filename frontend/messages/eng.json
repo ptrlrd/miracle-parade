@@ -1198,6 +1198,10 @@
         "title": "Outfit studio",
         "body": "Try on clothes and whole outfit sets in 3D."
       },
+      "catch": {
+        "title": "What's out right now",
+        "body": "Fish, bugs, animals and forage you can find at this hour, season and weather."
+      },
       "planner": {
         "title": "House planner",
         "body": "Lay out furniture on your house's floor plan and share it."
@@ -1426,5 +1430,21 @@
     "rating": "Estimated Home Rating: {score}",
     "ratingNote": "An estimate from the pieces you placed. Style matching is not counted.",
     "hint3d": "Drag a piece to move it. Drag the floor to turn the room."
+  },
+  "catch": {
+    "title": "What's out right now",
+    "pageTitle": "What can I catch right now? Fish, bugs and animals by time, season and weather",
+    "lead": "Set your planet's season, weather and time to see every fish, bug, animal and forageable you can find right now, and where. It follows your clock until you change it.",
+    "show": "Show",
+    "all": "All",
+    "groups": {
+      "fish": "Fish",
+      "bug": "Bugs",
+      "critter": "Animals",
+      "forage": "Forage"
+    },
+    "anyTime": "Any time",
+    "none": "Nothing recorded is out under these conditions. Try another time, season or weather.",
+    "note": "Entries with a time, season or weather limit come first. Where the game data gives no limit, the entry is listed as any time."
   }
 }

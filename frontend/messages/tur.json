@@ -1174,6 +1174,10 @@
         "title": "Kombin stüdyosu",
         "body": "Giysileri ve bütün giysi setlerini 3D olarak dene."
       },
+      "catch": {
+        "title": "Şu an ortada neler var",
+        "body": "Bu saatte, mevsimde ve havada bulabileceğin balıklar, böcekler, hayvanlar ve toplanan malzemeler."
+      },
       "planner": {
         "title": "Ev planlayıcı",
         "body": "Mobilyaları evinin kat planına yerleştir ve paylaş."
@@ -1402,5 +1406,21 @@
     "rating": "Tahmini Ev Puanlama: {score}",
     "ratingNote": "Yerleştirdiğin parçalara göre bir tahmin. Stil uyumu hesaba katılmaz.",
     "hint3d": "Taşımak için bir parçayı sürükle. Odayı döndürmek için zemini sürükle."
+  },
+  "catch": {
+    "title": "Şu an ortada neler var",
+    "pageTitle": "Şu an ne yakalayabilirim? Saate, mevsime ve havaya göre balıklar, böcekler ve hayvanlar",
+    "lead": "Şu an bulabileceğin bütün balıkları, böcekleri, hayvanları ve toplanan malzemeleri yerleriyle birlikte görmek için gezegeninin mevsimini, havasını ve saatini ayarla. Sen değiştirene kadar saat, cihazının saatini izler.",
+    "show": "Göster",
+    "all": "Tümü",
+    "groups": {
+      "fish": "Balıklar",
+      "bug": "Böcekler",
+      "critter": "Hayvanlar",
+      "forage": "Toplanan Malzemeler"
+    },
+    "anyTime": "Her zaman",
+    "none": "Kayıtlı olanlardan bu koşullarda ortada olan bir şey yok. Başka bir saat, mevsim veya hava dene.",
+    "note": "Saat, mevsim veya hava sınırı olan kayıtlar önce gelir. Oyun verileri bir sınır belirtmiyorsa kayıt her zaman olarak gösterilir."
   }
 }

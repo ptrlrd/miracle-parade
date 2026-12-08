@@ -4,6 +4,7 @@ import {
   ArrowRight,
   CalendarDays,
   Compass,
+  Fish,
   Flower2,
   Gift,
   Globe,
@@ -23,6 +24,7 @@ import { PageData } from "@/app/components/server/PageData";
 
 const MAIN = { href: "/dailies", key: "dailies", icon: ListChecks } as const;
 const OTHERS = [
+  { href: "/tools/catch-now", key: "catch", icon: Fish },
   { href: "/tools/flower-breeding", key: "flowers", icon: Flower2 },
   { href: "/tools/gifts", key: "gifts", icon: Gift },
   { href: "/tools/events", key: "events", icon: Hourglass },
