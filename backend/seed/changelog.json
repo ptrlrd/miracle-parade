@@ -6,6 +6,13 @@
       {
         "date": "2026-12-08",
         "title": {
+          "eng": "The top bar now has one Browse button that opens every section in one grouped menu, replacing the row of links"
+        },
+        "href": "/"
+      },
+      {
+        "date": "2026-12-08",
+        "title": {
           "eng": "Contributors can now start a new section: pick 'Something else' on Add an entry, name the section, and it appears on the site once its first page is approved"
         },
         "href": "/contribute/new"

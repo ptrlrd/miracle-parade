@@ -10,7 +10,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-30">
       <div className="container-page">
-        <div className="on-bar flex min-h-header items-center gap-1.5 rounded-b-[1.375rem] bg-bar py-2 pr-2.5 pl-3.5 shadow-bar xl:rounded-b-[1.625rem] xl:px-[1.125rem]">
+        <div className="on-bar relative flex min-h-header items-center gap-1.5 rounded-b-[1.375rem] bg-bar py-2 pr-2.5 pl-3.5 shadow-bar xl:rounded-b-[1.625rem] xl:px-[1.125rem]">
           <Brand className="xl:mr-2.5" />
           <HeaderNav />
           <span className="flex-1" />

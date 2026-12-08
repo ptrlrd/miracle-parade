@@ -126,7 +126,16 @@
     "changelog": "변경 기록",
     "search": "검색",
     "language": "언어",
-    "wiki": "커뮤니티 페이지"
+    "wiki": "커뮤니티 페이지",
+    "browse": "둘러보기",
+    "groups": {
+      "collect": "수집",
+      "style": "집과 스타일",
+      "explore": "탐험",
+      "learn": "알아보기",
+      "updates": "새 소식",
+      "community": "커뮤니티"
+    }
   },
   "kinds": {
     "neighbor": "이웃",

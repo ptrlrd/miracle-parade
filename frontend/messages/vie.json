@@ -126,7 +126,16 @@
     "changelog": "Nhật ký thay đổi",
     "search": "Tìm kiếm",
     "language": "Ngôn ngữ",
-    "wiki": "Trang cộng đồng"
+    "wiki": "Trang cộng đồng",
+    "browse": "Duyệt",
+    "groups": {
+      "collect": "Sưu tầm",
+      "style": "Nhà và phong cách",
+      "explore": "Khám phá",
+      "learn": "Tìm hiểu",
+      "updates": "Tin mới",
+      "community": "Cộng đồng"
+    }
   },
   "kinds": {
     "neighbor": "Hàng xóm",

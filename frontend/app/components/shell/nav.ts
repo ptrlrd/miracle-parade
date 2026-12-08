@@ -23,6 +23,14 @@ export const DATABASE_NAV = NAV_SECTIONS.filter(
 export const COMMUNITY_NAV: NavItem[] = NAV_SECTIONS.filter((s) => !isSection(s.key));
 export const NAV_ITEMS: NavItem[] = [HOME, ...DATABASE_NAV, ...COMMUNITY_NAV];
 
+export const NAV_GROUPS = [
+  { key: "collect", items: ["neighbors", "gallery", "recipes", "items"] },
+  { key: "style", items: ["furniture", "furniture-sets", "clothing", "outfit-sets"] },
+  { key: "explore", items: ["starsea", "islets", "starsea-call", "shops", "currencies"] },
+  { key: "learn", items: ["systems", "guides", "data", "tools"] },
+  { key: "updates", items: ["calendar", "news", "changelog"] },
+] as const satisfies readonly { key: string; items: readonly NavKey[] }[];
+
 export function isActive(pathname: string | null, href: string): boolean {
   if (!pathname) return false;
   if (href === "/") return pathname === "/";

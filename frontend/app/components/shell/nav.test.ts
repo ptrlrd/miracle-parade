@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ROUTE_SEGMENTS, sectionTitleKey } from "@/lib/entity-links";
-import { DATABASE_NAV, isActive } from "./nav";
+import { DATABASE_NAV, isActive, NAV_GROUPS, NAV_ITEMS } from "./nav";
 
 describe("isActive", () => {
   it("lights an entry up on its own list and pages only", () => {
@@ -34,6 +34,12 @@ describe("sections", () => {
     const keys = DATABASE_NAV.map((item) => item.key as string);
     expect([...keys].sort()).toEqual([...ROUTE_SEGMENTS].sort());
     expect(new Set(keys).size).toBe(keys.length);
+  });
+
+  it("lists every navigation entry once in the browse menu groups", () => {
+    const grouped = NAV_GROUPS.flatMap((group) => [...group.items] as string[]);
+    const entries = NAV_ITEMS.map((item) => item.key as string).filter((key) => key !== "home");
+    expect([...grouped].sort()).toEqual([...entries].sort());
   });
 
   it("titles every section with its navigation name", () => {

@@ -126,7 +126,16 @@
     "changelog": "更新日志",
     "search": "搜索",
     "language": "语言",
-    "wiki": "社区页面"
+    "wiki": "社区页面",
+    "browse": "浏览",
+    "groups": {
+      "collect": "收集",
+      "style": "家居与穿搭",
+      "explore": "探索",
+      "learn": "了解玩法",
+      "updates": "最新动态",
+      "community": "社区"
+    }
   },
   "kinds": {
     "neighbor": "友邻",

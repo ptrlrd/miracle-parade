@@ -126,7 +126,16 @@
     "changelog": "Değişiklik günlüğü",
     "search": "Ara",
     "language": "Dil",
-    "wiki": "Topluluk sayfaları"
+    "wiki": "Topluluk sayfaları",
+    "browse": "Göz at",
+    "groups": {
+      "collect": "Topla",
+      "style": "Ev ve stil",
+      "explore": "Keşfet",
+      "learn": "Öğren",
+      "updates": "Güncel",
+      "community": "Topluluk"
+    }
   },
   "kinds": {
     "neighbor": "Komşu",
