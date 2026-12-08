@@ -27,7 +27,8 @@ import type { TodayNeighbor } from "@/app/components/home/today";
 import SearchTrigger from "@/app/components/search/SearchTrigger";
 import { ChangeList, Icon } from "@/app/components/shell";
 import SiteChangeList from "@/app/components/shell/SiteChangeList";
-import { COMMUNITY_NAV, DATABASE_NAV, NAV_TILE } from "@/app/components/shell/nav";
+import { COMMUNITY_NAV, DATABASE_NAV } from "@/app/components/shell/nav";
+import { SectionArt } from "@/app/components/shell/SectionArt";
 import { IconTile, LeafHeading, SectionMark } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { MOBAI_ICON_URL } from "@/lib/site";
@@ -237,16 +238,12 @@ export default async function HomePage() {
           <ul className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
             {DATABASE_NAV.map(({ key: segment }) => {
               const listed = bySegment[segment];
-              const first = [...listed].sort((a, b) => a.catalogNo - b.catalogNo)[0];
               return (
                 <li key={segment}>
                   <Link href={`/${segment}`} className={tile}>
-                    <IconTile
-                      entity={first ? artSource(first) : undefined}
-                      size="lg"
-                      round={false}
-                      tone={NAV_TILE[segment]}
-                      className="max-sm:size-12"
+                    <SectionArt
+                      section={segment}
+                      className="size-12 rounded-[0.875rem] sm:size-[3.75rem] sm:rounded-tile"
                     />
                     <span className="min-w-0">
                       <span className={tileName}>{t(`nav.${segment}`)}</span>
@@ -268,11 +265,10 @@ export default async function HomePage() {
             {COMMUNITY_NAV.map((item) => (
               <li key={item.key}>
                 <Link href={item.href} className={tile}>
-                  <span
-                    className={`inline-flex size-12 shrink-0 items-center justify-center rounded-[0.875rem] border-[3px] border-snow sm:size-[3.75rem] sm:rounded-tile ${NAV_TILE[item.key]}`}
-                  >
-                    <Icon name={item.key} className="size-7 sm:size-8" />
-                  </span>
+                  <SectionArt
+                    section={item.key}
+                    className="size-12 rounded-[0.875rem] sm:size-[3.75rem] sm:rounded-tile"
+                  />
                   <span className="min-w-0">
                     <span className={tileName}>{t(`nav.${item.key}`)}</span>
                     <span className={tileNote}>

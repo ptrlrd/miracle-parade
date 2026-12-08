@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import Modal from "@/app/components/shell/Modal";
 import { Icon } from "@/app/components/shell/icons";
 import { NAV_ITEMS, NAV_TILE, type NavItem } from "@/app/components/shell/nav";
+import { SectionArt } from "@/app/components/shell/SectionArt";
 import { useShellStrings } from "@/app/components/shell/strings";
 import { IconTile, Tag } from "@/app/components/ui";
 import { Link, useRouter } from "@/i18n/navigation";
@@ -347,14 +348,7 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
     if (item.type === "jump") {
       return (
         <Link key={`jump-${item.nav.key}`} href={item.nav.href} {...common} onClick={commit}>
-          <span
-            className={cn(
-              "inline-flex size-10 shrink-0 items-center justify-center rounded-[0.875rem] border-[3px] border-snow text-ink",
-              NAV_TILE[item.nav.key],
-            )}
-          >
-            <Icon name={item.nav.key} />
-          </span>
+          <SectionArt section={item.nav.key} className="size-10 rounded-[0.875rem]" />
           <span className="min-w-0 flex-1 truncate font-display text-lead font-extrabold">
             {t(`nav.${item.nav.key}`)}
           </span>

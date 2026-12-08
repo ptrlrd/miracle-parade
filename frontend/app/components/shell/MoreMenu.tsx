@@ -14,7 +14,8 @@ import { countdown, secondsUntilReset } from "@/lib/daily-reset";
 import { DiscordIcon, Icon, KofiIcon } from "./icons";
 import LocaleSwitcher from "./LocaleSwitcher";
 import Modal from "./Modal";
-import { isActive, NAV_ITEMS, NAV_TILE } from "./nav";
+import { isActive, NAV_ITEMS } from "./nav";
+import { SectionArt } from "./SectionArt";
 import { useShellStrings } from "./strings";
 
 const APPS = NAV_ITEMS.filter((item) => item.key !== "home");
@@ -95,15 +96,13 @@ function Menu({ pathname }: { pathname: string | null }) {
                       aria-current={active ? "page" : undefined}
                       className="group/app flex flex-col items-center gap-1.5 rounded-ctl text-center"
                     >
-                      <span
+                      <SectionArt
+                        section={item.key}
                         className={cn(
-                          "flex size-[3.75rem] items-center justify-center rounded-[1.25rem] text-ink shadow-[inset_0_-4px_0_rgb(0_0_0/0.12)] transition-transform duration-150 group-hover/app:-translate-y-0.5",
-                          NAV_TILE[item.key],
+                          "size-[3.75rem] rounded-[1.25rem] transition-transform duration-150 group-hover/app:-translate-y-0.5",
                           active && "outline-[3px] outline-offset-2 outline-action-press",
                         )}
-                      >
-                        <Icon name={item.key} className="size-7" />
-                      </span>
+                      />
                       <span className="line-clamp-2 max-w-full font-display text-fine leading-tight font-extrabold">
                         {t(item.key)}
                       </span>
