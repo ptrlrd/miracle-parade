@@ -6,6 +6,20 @@
       {
         "date": "2026-12-07",
         "title": {
+          "eng": "New tool: crafting calculator, one list of every material for the furniture, sets and dishes you pick"
+        },
+        "href": "/tools/crafting-calculator"
+      },
+      {
+        "date": "2026-12-07",
+        "title": {
+          "eng": "New tool: profit calculator, what your catch, crops, forage and dishes sell for with the Greenmarket rate"
+        },
+        "href": "/tools/profit-calculator"
+      },
+      {
+        "date": "2026-12-07",
+        "title": {
           "eng": "Home page: a Tools section with the outfit studio, house planner and more"
         },
         "href": "/"

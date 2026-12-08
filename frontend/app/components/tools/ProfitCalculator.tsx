@@ -1,0 +1,424 @@
+"use client";
+
+import { useCallback, useId, useMemo, useState } from "react";
+import { useFormatter, useTranslations } from "next-intl";
+import { Plus, Star, X } from "lucide-react";
+import {
+  CopyLinkButton,
+  QuantityStepper,
+  roundButtonClasses,
+  useAddressState,
+} from "@/app/components/tools/calculator-parts";
+import {
+  Badge,
+  IconTile,
+  Tag,
+  TextInput,
+  UnknownSlip,
+  buttonClasses,
+  chipClasses,
+} from "@/app/components/ui";
+import { Link } from "@/i18n/navigation";
+import { cn } from "@/lib/cn";
+import {
+  EMPTY_SALE,
+  MARKET_BASE,
+  MARKET_MAX,
+  MARKET_MIN,
+  MARKET_STEP,
+  MAX_SALE_QTY,
+  SELL_CATEGORIES,
+  STAR_GRADES,
+  addToSale,
+  basePrice,
+  bestSellers,
+  clampMarket,
+  matchNames,
+  prepareNames,
+  readSale,
+  removeFromSale,
+  sellCatalogOf,
+  setSaleQty,
+  setSaleStars,
+  summarizeSale,
+  writeSale,
+  type Sale,
+  type SaleRow,
+  type SellCategory,
+  type Sellable,
+} from "@/lib/profit";
+
+const PAGE = 12;
+const TOP_PER_CATEGORY = 5;
+const MARKET_PRESETS = [MARKET_MIN, MARKET_BASE, 150, MARKET_MAX];
+const ADD_ANCHOR = "add-items";
+
+type View = "all" | "best";
+
+function artOf(item: Sellable) {
+  return {
+    id: item.key,
+    kind: item.kind,
+    ...(item.icon ? { icon: item.icon } : {}),
+    ...(item.kind === "critter" ? { category: item.category } : {}),
+  };
+}
+
+function PickRow({
+  item,
+  held,
+  price,
+  onAdd,
+}: {
+  item: Sellable;
+  held: number;
+  price: string | null;
+  onAdd: () => void;
+}) {
+  const t = useTranslations("profit");
+  return (
+    <li className="flex min-h-14 items-center gap-2.5 rounded-ctl border-2 border-line bg-paper px-2.5 py-1.5">
+      <IconTile entity={artOf(item)} size="sm" />
+      <span className="min-w-0 flex-1">
+        <span className="block leading-tight font-extrabold">{item.name}</span>
+        <span className="flex flex-wrap items-center gap-x-1.5 text-fine text-muted">
+          {t(`categories.${item.category}`)}
+          <span aria-hidden>·</span>
+          {price ?? <UnknownSlip>{t("noPrice")}</UnknownSlip>}
+        </span>
+      </span>
+      {held > 0 && <Badge aria-label={t("inList", { count: held })}>×{held}</Badge>}
+      <button
+        type="button"
+        onClick={onAdd}
+        aria-label={t("addNamed", { name: item.name })}
+        className={roundButtonClasses()}
+      >
+        <Plus aria-hidden className="size-4" strokeWidth={3} />
+      </button>
+    </li>
+  );
+}
+
+export function ProfitCalculator({ items, currency }: { items: Sellable[]; currency: string | null }) {
+  const t = useTranslations("profit");
+  const format = useFormatter();
+  const uid = useId();
+  const catalog = useMemo(() => sellCatalogOf(items), [items]);
+  const read = useCallback((params: URLSearchParams) => readSale(params, catalog), [catalog]);
+  const { value: sale, change, link } = useAddressState<Sale>(read, writeSale);
+
+  const [view, setView] = useState<View>("all");
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState<SellCategory | null>(null);
+  const [shown, setShown] = useState(PAGE);
+
+  const coin = currency ?? t("dough");
+  const money = (amount: number) => t("amount", { amount: format.number(amount), currency: coin });
+  const summary = useMemo(() => summarizeSale(sale, catalog), [sale, catalog]);
+  const index = useMemo(() => prepareNames(items), [items]);
+  const offered = useMemo(
+    () => SELL_CATEGORIES.filter((key) => items.some((item) => item.category === key)),
+    [items],
+  );
+  const matches = useMemo(
+    () => matchNames(index, query, (item) => category === null || item.category === category),
+    [index, query, category],
+  );
+  const top = useMemo(() => bestSellers(items, TOP_PER_CATEGORY), [items]);
+  const heldQty = (key: string) => sale.lines.find((line) => line.key === key)?.qty ?? 0;
+
+  const listPrice = (item: Sellable): string | null => {
+    if (item.price === undefined) return null;
+    const best = item.starPrices?.[item.starPrices.length - 1];
+    return best !== undefined && best !== item.price
+      ? t("priceRange", { low: format.number(item.price), high: money(best) })
+      : money(item.price);
+  };
+
+  const lineLabels = (name: string) => ({
+    less: t("less", { name }),
+    more: t("more", { name }),
+    amount: t("quantity", { name }),
+  });
+
+  const saleRow = ({ line, item, unit, total }: SaleRow) => (
+    <li key={line.key} className="rounded-ctl border-2 border-line bg-paper p-2.5">
+      <div className="flex items-center gap-2.5">
+        <IconTile entity={artOf(item)} size="sm" />
+        <span className="min-w-0 flex-1">
+          <Link href={item.href} className="link block leading-tight font-extrabold">
+            {item.name}
+          </Link>
+          <span className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-fine text-muted">
+            {unit === undefined ? (
+              <UnknownSlip>{t("noPrice")}</UnknownSlip>
+            ) : (
+              t("each", { price: money(unit) })
+            )}
+            {item.market && (
+              <Tag className="bg-tag-positive text-tag-positive-ink">
+                {t("marketTag", { percent: sale.market })}
+              </Tag>
+            )}
+            {item.category === "crop" && !item.market && <Tag wrap>{t("noMarket")}</Tag>}
+          </span>
+        </span>
+        <button
+          type="button"
+          onClick={() => change((current) => removeFromSale(current, line.key))}
+          aria-label={t("remove", { name: item.name })}
+          className={roundButtonClasses()}
+        >
+          <X aria-hidden className="size-4" strokeWidth={3} />
+        </button>
+      </div>
+      {item.starPrices && (
+        <div
+          role="group"
+          aria-label={t("starsFor", { name: item.name })}
+          className="mt-2 flex flex-wrap gap-1.5"
+        >
+          {STAR_GRADES.slice(0, item.starPrices.length).map((stars) => (
+            <button
+              key={stars}
+              type="button"
+              aria-pressed={line.stars === stars}
+              aria-label={t("stars", { count: stars })}
+              onClick={() => change((current) => setSaleStars(current, line.key, stars))}
+              className={chipClasses({ pressed: line.stars === stars })}
+            >
+              <span aria-hidden className="inline-flex">
+                {Array.from({ length: stars }, (_, at) => (
+                  <Star key={at} className="size-3.5 fill-current" strokeWidth={0} />
+                ))}
+              </span>
+              <span className="tabular-nums">{format.number(basePrice(item, stars) ?? 0)}</span>
+            </button>
+          ))}
+        </div>
+      )}
+      <div className="mt-2 flex items-center justify-between gap-3">
+        <QuantityStepper
+          value={line.qty}
+          max={MAX_SALE_QTY}
+          onChange={(qty) => change((current) => setSaleQty(current, line.key, qty))}
+          labels={lineLabels(item.name)}
+        />
+        <span className="min-w-0 text-right font-display text-lead font-extrabold tabular-nums">
+          {total === undefined ? <UnknownSlip /> : money(total)}
+        </span>
+      </div>
+    </li>
+  );
+
+  return (
+    <div className="grid gap-4 lg:grid-cols-2 lg:items-start lg:gap-6">
+      <div className="flex min-w-0 flex-col gap-4">
+        <section className="panel flex flex-col gap-3" aria-labelledby={`${uid}-total`}>
+          <div>
+            <h2 id={`${uid}-total`} className="font-display text-lead font-extrabold">
+              {t("total")}
+            </h2>
+            <p
+              aria-live="polite"
+              className="font-display text-title leading-none font-extrabold tabular-nums"
+            >
+              {money(summary.total)}
+            </p>
+            <p className="mt-1 text-small text-muted">
+              {t("pieces", { count: summary.pieces, kinds: summary.rows.length })}
+            </p>
+            {summary.unknownPieces > 0 && (
+              <p className="mt-2 rounded-ctl bg-note px-3 py-2 text-small font-bold">
+                {t("unknownNote", { count: summary.unknownPieces })}
+              </p>
+            )}
+          </div>
+
+          <div className="border-t-2 border-dashed border-line pt-3">
+            <label htmlFor={`${uid}-market`} className="flex items-baseline justify-between gap-3">
+              <span className="font-extrabold">{t("market")}</span>
+              <output htmlFor={`${uid}-market`} className="font-display text-lead font-extrabold tabular-nums">
+                {t("percent", { percent: sale.market })}
+              </output>
+            </label>
+            <input
+              id={`${uid}-market`}
+              type="range"
+              min={MARKET_MIN}
+              max={MARKET_MAX}
+              step={MARKET_STEP}
+              value={sale.market}
+              onChange={(event) => {
+                const market = clampMarket(Number(event.target.value));
+                change((current) => ({ ...current, market }));
+              }}
+              className="mt-1 h-10 w-full cursor-pointer accent-action"
+            />
+            <div className="flex flex-wrap gap-1.5" role="group" aria-label={t("marketPresets")}>
+              {MARKET_PRESETS.map((percent) => (
+                <button
+                  key={percent}
+                  type="button"
+                  aria-pressed={sale.market === percent}
+                  onClick={() => change((current) => ({ ...current, market: percent }))}
+                  className={chipClasses({ pressed: sale.market === percent })}
+                >
+                  {t("percent", { percent })}
+                </button>
+              ))}
+            </div>
+            <p className="mt-2 text-fine text-muted">{t("marketNote")}</p>
+          </div>
+        </section>
+
+        <section aria-labelledby={`${uid}-list`} className="flex flex-col gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <h2 id={`${uid}-list`} className="min-w-0 flex-1 font-display text-lead font-extrabold">
+              {t("yourItems")}
+            </h2>
+            {summary.rows.length > 0 && (
+              <>
+                <CopyLinkButton link={link} label={t("copyLink")} copiedLabel={t("copied")} />
+                <button
+                  type="button"
+                  onClick={() => change((current) => ({ ...EMPTY_SALE, market: current.market }))}
+                  className={buttonClasses({ variant: "secondary", size: "sm" })}
+                >
+                  {t("clear")}
+                </button>
+              </>
+            )}
+          </div>
+          {summary.rows.length === 0 ? (
+            <p className="rounded-ctl border-2 border-dashed border-rule-strong px-3 py-3 text-small text-muted">
+              {t("empty")}{" "}
+              <a href={`#${ADD_ANCHOR}`} className="link lg:hidden">
+                {t("jumpToAdd")}
+              </a>
+            </p>
+          ) : (
+            <ul className="flex flex-col gap-2">{summary.rows.map(saleRow)}</ul>
+          )}
+        </section>
+      </div>
+
+      <section id={ADD_ANCHOR} aria-labelledby={`${uid}-add`} className="flex min-w-0 scroll-mt-20 flex-col gap-3">
+        <h2 id={`${uid}-add`} className="font-display text-lead font-extrabold">
+          {t("add")}
+        </h2>
+        <div className="flex flex-wrap gap-1.5" role="group" aria-label={t("view")}>
+          {(["all", "best"] as const).map((key) => (
+            <button
+              key={key}
+              type="button"
+              aria-pressed={view === key}
+              onClick={() => setView(key)}
+              className={chipClasses({ pressed: view === key, roomy: true })}
+            >
+              {t(`views.${key}`)}
+            </button>
+          ))}
+        </div>
+
+        {view === "all" ? (
+          <>
+            <TextInput
+              type="search"
+              value={query}
+              onChange={(event) => {
+                setQuery(event.target.value);
+                setShown(PAGE);
+              }}
+              placeholder={t("search")}
+              aria-label={t("search")}
+              autoComplete="off"
+              autoCapitalize="none"
+              spellCheck={false}
+              enterKeyHint="search"
+            />
+            <div className="flex flex-wrap gap-1.5" role="group" aria-label={t("category")}>
+              <button
+                type="button"
+                aria-pressed={category === null}
+                onClick={() => {
+                  setCategory(null);
+                  setShown(PAGE);
+                }}
+                className={chipClasses({ pressed: category === null })}
+              >
+                {t("allCategories")}
+              </button>
+              {offered.map((key) => (
+                <button
+                  key={key}
+                  type="button"
+                  aria-pressed={category === key}
+                  onClick={() => {
+                    setCategory(key);
+                    setShown(PAGE);
+                  }}
+                  className={chipClasses({ pressed: category === key })}
+                >
+                  {t(`categories.${key}`)}
+                </button>
+              ))}
+            </div>
+            <p role="status" className="text-fine text-muted tabular-nums">
+              {t("count", { count: matches.length })}
+            </p>
+            {matches.length === 0 ? (
+              <p className="rounded-ctl bg-note px-3.5 py-2.5 font-bold">{t("noMatch")}</p>
+            ) : (
+              <ul className="flex flex-col gap-1.5">
+                {matches.slice(0, shown).map((item) => (
+                  <PickRow
+                    key={item.key}
+                    item={item}
+                    held={heldQty(item.key)}
+                    price={listPrice(item)}
+                    onAdd={() => change((current) => addToSale(current, item.key))}
+                  />
+                ))}
+              </ul>
+            )}
+            {matches.length > shown && (
+              <button
+                type="button"
+                onClick={() => setShown((count) => count + PAGE * 2)}
+                className={cn(chipClasses({ roomy: true }), "self-start")}
+              >
+                {t("showMore", { count: matches.length - shown })}
+              </button>
+            )}
+          </>
+        ) : top.length === 0 ? (
+          <p className="rounded-ctl bg-note px-3.5 py-2.5 font-bold">{t("noMatch")}</p>
+        ) : (
+          <>
+            <p className="text-fine text-muted">{t("bestNote")}</p>
+            {top.map((group) => (
+              <section key={group.category} className="panel">
+                <h3 className="font-display text-lead font-extrabold">
+                  {t(`categories.${group.category}`)}
+                </h3>
+                <ol className="mt-2 flex flex-col gap-1.5">
+                  {group.items.map((item) => (
+                    <PickRow
+                      key={item.key}
+                      item={item}
+                      held={heldQty(item.key)}
+                      price={listPrice(item)}
+                      onAdd={() => change((current) => addToSale(current, item.key))}
+                    />
+                  ))}
+                </ol>
+              </section>
+            ))}
+          </>
+        )}
+      </section>
+    </div>
+  );
+}
