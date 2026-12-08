@@ -967,6 +967,10 @@
       "title": "Friend board",
       "body": "A friend card stores what you type on it and is public until it expires or you delete it."
     },
+    "discordBot": {
+      "title": "The Discord bot",
+      "body": "If you use the /collection command of Mobai, our Discord bot, the bot asks this site for the collection totals of the account signed in with your Discord user, and shows them only to you unless you choose to share them in the channel. It receives counts, not the list of what you marked, and nobody else can look up your totals."
+    },
     "api": {
       "title": "Rate limits",
       "body": "To stop abuse, the server counts requests per network address for one minute at a time. Ordinary server logs may also record addresses for a short time."

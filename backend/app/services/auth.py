@@ -8,7 +8,7 @@ from app.config import Settings, get_settings
 from app.discord import DiscordClient
 from app.models import ROLES, ApiKey, User, UserSession
 from app.security import new_api_key, new_token, sha256
-from app.services.editing import ALL_SCOPES
+from app.services.editing import ALL_SCOPES, KNOWN_SCOPES
 
 
 def _ids(value: str) -> set[str]:
@@ -107,7 +107,7 @@ def create_bot(
 ) -> tuple[User, str]:
     if role not in ROLES:
         raise ValueError(f"unknown role '{role}'")
-    unknown = set(scopes) - set(ALL_SCOPES)
+    unknown = set(scopes) - set(KNOWN_SCOPES)
     if unknown:
         raise ValueError(f"unknown scopes: {', '.join(sorted(unknown))}")
     user = session.scalar(select(User).where(User.username == name, User.is_bot.is_(True)))

@@ -34,6 +34,8 @@ MAX_COMMENT = 1000
 SCOPE_READ = "queue:read"
 SCOPE_WRITE = "edits:write"
 ALL_SCOPES = (SCOPE_READ, SCOPE_WRITE)
+SCOPE_COLLECTIONS = "collections:read"
+KNOWN_SCOPES = (*ALL_SCOPES, SCOPE_COLLECTIONS)
 
 
 class ServiceError(Exception):

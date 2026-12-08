@@ -1,7 +1,7 @@
 import uuid
 from typing import Any, Literal
 
-from fastapi import APIRouter, BackgroundTasks, Depends, Query, Request
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Path, Query, Request
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 
@@ -9,7 +9,7 @@ from app import metrics
 from app.config import get_settings
 from app.db import get_session
 from app.deps import create_limiter, read_limiter, require_actor, require_writer_request
-from app.services import editing, insights, notify, stats
+from app.services import collections, editing, insights, notify, stats
 from app.services.editing import Actor
 
 router = APIRouter(prefix="/api/editor", tags=["editor"])
@@ -97,6 +97,23 @@ def pulse(body: PulseIn, request: Request, db: Session = Depends(get_session)) -
         insights.record_view(db, body.path, body.lang)
     else:
         insights.record_search(db, body.query, body.lang, body.results, body.clicked)
+
+
+@router.get(
+    "/collections/discord/{discord_id}",
+    description="Collection totals for the account signed in with one Discord user. "
+    "Only API keys with the collections:read scope may ask.",
+)
+def discord_collection(
+    discord_id: str = Path(pattern=r"^[A-Za-z0-9_-]{2,40}$"),
+    actor: Actor = Depends(require_actor),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    read_limiter.check(f"collections:{actor.user_id}", collections.LOOKUPS_PER_MINUTE)
+    found = collections.collection_for_discord(db, actor, discord_id)
+    if found is None:
+        raise HTTPException(404, "No account for that Discord user.")
+    return found
 
 
 @router.get("/site-stats")
