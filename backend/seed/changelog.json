@@ -6,6 +6,13 @@
       {
         "date": "2026-12-07",
         "title": {
+          "eng": "Home page: a Tools section with the outfit studio, house planner and more"
+        },
+        "href": "/"
+      },
+      {
+        "date": "2026-12-07",
+        "title": {
           "eng": "Neighbors: Bond quests and requests in one section, with every request and quantity shown"
         },
         "href": "/neighbors"

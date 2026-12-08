@@ -4,12 +4,16 @@ import {
   Cake,
   Clock,
   Compass,
+  Fish,
   Gift,
   HeartHandshake,
   History,
   House,
+  ListChecks,
+  PackageSearch,
   Shirt,
   Sparkles,
+  Wrench,
 } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import DailyReset from "@/app/components/home/DailyReset";
@@ -65,9 +69,13 @@ const RECENT_UPDATES = 4;
 const RECENT_CHANGES = 5;
 const NEIGHBOR_ROW = 8;
 const NEIGHBOR_STRIP = 18;
-const HERO_TOOLS = [
-  { href: "/tools/outfit-studio", key: "studio", icon: Shirt },
-  { href: "/tools/house-planner", key: "planner", icon: House },
+const HOME_TOOLS = [
+  { href: "/tools/outfit-studio", key: "studio", icon: Shirt, tone: "clothing" },
+  { href: "/tools/house-planner", key: "planner", icon: House, tone: "furniture" },
+  { href: "/tools/catch-now", key: "catch", icon: Fish, tone: "gallery" },
+  { href: "/tools/item-finder", key: "finder", icon: PackageSearch, tone: "recipes" },
+  { href: "/tools/gifts", key: "gifts", icon: Gift, tone: "neighbors" },
+  { href: "/dailies", key: "dailies", icon: ListChecks, tone: "action" },
 ] as const;
 
 function hasUnknown(entity: Entity): boolean {
@@ -184,26 +192,6 @@ export default async function HomePage() {
             {t("home.heroLead")}
           </p>
           <SearchTrigger variant="hero" className="mt-5" />
-          <ul className="mt-3 grid max-w-[35rem] grid-cols-2 gap-2 sm:gap-2.5">
-            {HERO_TOOLS.map((tool) => (
-              <li key={tool.key} className="min-w-0">
-                <Link
-                  href={tool.href}
-                  className="on-sheet flex h-full items-center gap-2 rounded-ctl border-4 border-sheet-border bg-sheet p-1.5 text-ink shadow-drop transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-0.5 sm:gap-2.5 sm:p-2"
-                >
-                  <SectionMark tone="starsea" icon={tool.icon} className="size-8 sm:size-9" />
-                  <span className="min-w-0">
-                    <span className="block font-display text-small leading-tight font-extrabold sm:text-base">
-                      {t(`${tool.key}.title`)}
-                    </span>
-                    <span className="mt-0.5 block text-fine leading-snug text-muted max-sm:hidden">
-                      {t(`toolsPage.items.${tool.key}.body`)}
-                    </span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
           <ul className="mt-[1.125rem] flex flex-wrap gap-x-[1.375rem] gap-y-1 text-small text-muted">
             {stats.map((stat, index) => (
               <li key={index}>{stat}</li>
@@ -264,6 +252,39 @@ export default async function HomePage() {
                       {t(
                         `home.tileBlurb.${item.key as "data" | "guides" | "tools" | "changelog"}`,
                       )}
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section aria-labelledby="home-tools" className="mt-[1.375rem]">
+          <LeafHeading
+            id="home-tools"
+            title={t("nav.tools")}
+            tone="action"
+            icon={Wrench}
+            action={
+              <Link href="/tools" className="link text-small font-extrabold">
+                {t("common.viewAll")}
+              </Link>
+            }
+          />
+          <ul className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-3">
+            {HOME_TOOLS.map((tool) => (
+              <li key={tool.key}>
+                <Link href={tool.href} className={tile}>
+                  <SectionMark
+                    tone={tool.tone}
+                    icon={tool.icon}
+                    className="size-12 rounded-[0.875rem] sm:size-[3.75rem] sm:rounded-tile"
+                  />
+                  <span className="min-w-0">
+                    <span className={tileName}>{t(`toolsPage.items.${tool.key}.title`)}</span>
+                    <span className={`${tileNote} line-clamp-2`}>
+                      {t(`toolsPage.items.${tool.key}.body`)}
                     </span>
                   </span>
                 </Link>
