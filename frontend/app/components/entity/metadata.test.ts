@@ -4,7 +4,7 @@ vi.mock("next-intl/server", () => ({}));
 vi.mock("@/lib/api", () => ({}));
 vi.mock("@/lib/data-tables", () => ({}));
 
-import { shopSentence } from "./metadata";
+import { shopSentence, tableSentences } from "./metadata";
 
 const shelf = (id: string, title: Record<string, string>, row: Record<string, unknown>) => ({
   key: "shops",
@@ -34,5 +34,45 @@ describe("shop sentence in page summaries", () => {
     const vignette = { ...shelf("story", { eng: "Story" }, {}), key: "vignettes" };
     expect(shopSentence([vignette] as never, "Sold at", "eng", number)).toBe("");
     expect(shopSentence([], "Sold at", "eng", number)).toBe("");
+  });
+});
+
+describe("table sources in page summaries", () => {
+  const mention = (key: string, title: string, id: string, part: string) => ({
+    key,
+    title: { eng: title },
+    section: { id, title: { eng: part }, columns: [] },
+    rows: [],
+  });
+
+  it("names the pool or reward table an item comes from", () => {
+    const mentions = [
+      mention("outfit-sets", "Outfit sets", "sets", "Sets"),
+      mention("starsea-call-pools", "Starsea Call pools", "exchange-10003", "Floradise exchange"),
+      mention("starsea-call-pools", "Starsea Call pools", "pool-10003", "Floradise"),
+      mention("neighbor-keepsakes", "Neighbor Keepsakes", "keepsakes", "Neighbor Keepsakes"),
+      mention("traffic-quiz", "Starsea Traffic Quiz", "prizes", "Prizes"),
+    ];
+    expect(tableSentences(mentions as never, "eng")).toEqual([
+      "Starsea Call pools: Floradise",
+      "Neighbor Keepsakes",
+    ]);
+  });
+
+  it("falls back to the exchange counter when the item is not in the pool itself", () => {
+    const mentions = [
+      mention("starsea-call-pools", "Starsea Call pools", "exchange-10003", "Floradise exchange"),
+    ];
+    expect(tableSentences(mentions as never, "eng")).toEqual([
+      "Starsea Call pools: Floradise exchange",
+    ]);
+  });
+
+  it("ignores tables that do not say how to get an item", () => {
+    const mentions = [
+      mention("growth-stages", "Growth stages", "flowers", "Flowers"),
+      mention("traffic-quiz", "Starsea Traffic Quiz", "questions", "Questions and answers"),
+    ];
+    expect(tableSentences(mentions as never, "eng")).toEqual([]);
   });
 });

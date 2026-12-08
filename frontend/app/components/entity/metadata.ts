@@ -154,28 +154,76 @@ export function shopSentence(
   return `${label}: ${shop}${cost}`;
 }
 
-async function soldAt(entity: Entity, locale: Locale): Promise<string> {
-  if (entity.kind !== "furniture" && entity.kind !== "clothing") return "";
+const SOURCE_SECTIONS: Record<string, RegExp> = {
+  "starsea-call-pools": /^(pool|exchange)-/,
+  "neighbor-keepsakes": /./,
+  "season-of-snowfall": /keepsakes$/,
+  "traffic-quiz": /^prizes$/,
+  "rhythm-game": /^after-limit$/,
+  "bond-levels": /^bff-gifts$/,
+  islets: /./,
+};
+const MAX_TABLE_SOURCES = 2;
+const DRAWN_FROM_POOL = /^pool-/;
+const POOL_EXCHANGE = /^exchange-/;
+
+export function tableSentences(
+  mentions: Awaited<ReturnType<typeof getDataMentions>>,
+  locale: Locale,
+): string[] {
+  const found = new Set<string>();
+  const drawn = mentions.some((mention) => DRAWN_FROM_POOL.test(mention.section.id));
+  for (const mention of mentions) {
+    if (!SOURCE_SECTIONS[mention.key]?.test(mention.section.id)) continue;
+    if (drawn && POOL_EXCHANGE.test(mention.section.id)) continue;
+    const table = localize(mention.title, locale);
+    const part = localize(mention.section.title, locale);
+    if (table) found.add(part && part !== table ? `${table}: ${part}` : table);
+  }
+  return [...found].slice(0, MAX_TABLE_SOURCES);
+}
+
+async function craftedFrom(entity: Entity, locale: Locale, label: string): Promise<string> {
+  if (entity.kind !== "furniture" || !entity.recipe) return "";
+  const recipe = await resolveRef(entity.recipe);
+  if (!recipe || recipe.kind !== "recipe" || recipe.materials.length === 0) return "";
+  const parts = await Promise.all(
+    recipe.materials.map(async (material) => {
+      const item = await resolveRef(material.item);
+      return item ? `${material.qty} × ${localize(item.name, locale)}` : "";
+    }),
+  );
+  return parts.every(Boolean) ? `${label}: ${parts.join(", ")}` : "";
+}
+
+const WITH_SOURCES: ReadonlySet<Entity["kind"]> = new Set(["furniture", "clothing", "recipe", "forage"]);
+
+async function obtainedSentences(entity: Entity, locale: Locale): Promise<string[]> {
+  if (!WITH_SOURCES.has(entity.kind)) return [];
   const [t, format, mentions] = await Promise.all([
     getTranslations(),
     getFormatter(),
     getDataMentions(entity.id),
   ]);
-  return shopSentence(mentions, t("itemFinder.types.shop"), locale, (value) => format.number(value));
+  return [
+    shopSentence(mentions, t("itemFinder.types.shop"), locale, (value) => format.number(value)),
+    await craftedFrom(entity, locale, t("itemFinder.types.craft")),
+    ...tableSentences(mentions, locale),
+  ];
 }
 
 export async function entityDescription(entity: Entity, locale: Locale): Promise<string> {
   const name = localize(entity.name, locale);
-  const [[first, ...all], shop, t] = await Promise.all([
+  const [[first, ...all], [shop, ...obtained], t] = await Promise.all([
     leadSentences(entity, name, locale),
-    soldAt(entity, locale),
+    obtainedSentences(entity, locale).then((found) => (found.length > 0 ? found : [""])),
     getTranslations(),
   ]);
   const shopPrice = `${t("detail.buyPrice")}:`;
   const facts = shop ? all.filter((fact) => !fact.startsWith(shopPrice)) : all;
   const written = entity.description[locale] ?? "";
   const stop = IDEOGRAPHIC_STOP.has(locale) ? "。" : ".";
-  return [first, shop, ...sourceSentences(entity, locale), ...facts, written]
+  return [first, shop, ...obtained, ...sourceSentences(entity, locale), ...facts, written]
     .map((text) => sentence(text, stop))
     .filter(Boolean)
     .join(" ");
