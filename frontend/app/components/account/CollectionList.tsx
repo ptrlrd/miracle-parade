@@ -8,12 +8,11 @@ import { DATABASE_NAV } from "@/app/components/shell/nav";
 import { IconTile, SectionMark, TextInput } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import type { SectionCounts } from "@/lib/api";
-import { SEGMENT_KINDS, type RouteSegment } from "@/lib/entity-links";
+import { SEGMENT_KINDS, UNTRACKED_SEGMENTS, type RouteSegment } from "@/lib/entity-links";
 import { Bar, percent } from "./CollectionProgress";
 
-const UNTRACKED: readonly RouteSegment[] = ["starsea", "currencies"];
 const SECTIONS = DATABASE_NAV.filter(
-  (section) => !UNTRACKED.includes(section.key),
+  (section) => !UNTRACKED_SEGMENTS.includes(section.key),
 );
 const CHUNK = 60;
 const FILTER_FROM = 13;

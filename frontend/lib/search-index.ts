@@ -32,6 +32,7 @@ const SECTION: Record<string, string> = {
   recipe: "recipes",
   planetoid: "starsea",
   currency: "currencies",
+  shop: "shops",
   guide: "guides",
 };
 

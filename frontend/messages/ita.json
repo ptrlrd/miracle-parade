@@ -113,6 +113,7 @@
     "recipes": "Ricette",
     "starsea": "Mare Stellare",
     "currencies": "Valute",
+    "shops": "Negozi e valute",
     "data": "Dati",
     "guides": "Guide",
     "tools": "Strumenti",
@@ -130,6 +131,7 @@
     "recipe": "Ricetta",
     "planetoid": "Planetoide",
     "currency": "Valuta",
+    "shop": "Negozio",
     "guide": "Guida"
   },
   "kindsPlural": {
@@ -142,6 +144,7 @@
     "recipe": "Ricette",
     "planetoid": "Planetoidi",
     "currency": "Valute",
+    "shop": "Negozi",
     "guide": "Guide"
   },
   "critterCategory": {
@@ -385,7 +388,7 @@
       "clothing": "maglie, cappelli, scarpe",
       "recipes": "materiali",
       "starsea": "biomi, creature",
-      "currencies": "negozi, tassi di cambio",
+      "shops": "articoli, prezzi, valute",
       "calendar": "Compleanni, stagioni",
       "news": "Annunci ufficiali",
       "guides": "Primi passi, consigli",
@@ -459,6 +462,10 @@
     "fewerOptions": "Mostra meno",
     "stationEmpty": "Qui non è ancora registrato nulla",
     "markColumn": "Segna",
+    "sectionTabs": {
+      "shops": "Negozi",
+      "currencies": "Valute"
+    },
     "directories": {
       "neighbors": {
         "noun": "vicini",

@@ -113,6 +113,7 @@
     "recipes": "Resep",
     "starsea": "Starsea",
     "currencies": "Mata Uang",
+    "shops": "Toko & Mata Uang",
     "data": "Data",
     "guides": "Panduan",
     "tools": "Alat",
@@ -130,6 +131,7 @@
     "recipe": "Resep",
     "planetoid": "Planetoid",
     "currency": "Mata Uang",
+    "shop": "Toko",
     "guide": "Panduan"
   },
   "kindsPlural": {
@@ -142,6 +144,7 @@
     "recipe": "Resep",
     "planetoid": "Planetoid",
     "currency": "Mata Uang",
+    "shop": "Toko",
     "guide": "Panduan"
   },
   "critterCategory": {
@@ -385,7 +388,7 @@
       "clothing": "atasan, topi, sepatu",
       "recipes": "material",
       "starsea": "bioma, kemunculan",
-      "currencies": "toko, nilai tukar",
+      "shops": "barang, harga, mata uang",
       "calendar": "Ulang tahun, musim",
       "news": "Pengumuman resmi",
       "guides": "Memulai, tips",
@@ -459,6 +462,10 @@
     "fewerOptions": "Tampilkan lebih sedikit",
     "stationEmpty": "Belum ada yang tercatat di sini",
     "markColumn": "Tanda",
+    "sectionTabs": {
+      "shops": "Toko",
+      "currencies": "Mata Uang"
+    },
     "directories": {
       "neighbors": {
         "noun": "Tetangga",

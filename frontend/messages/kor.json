@@ -113,6 +113,7 @@
     "recipes": "레시피",
     "starsea": "별바다",
     "currencies": "재화",
+    "shops": "상점과 재화",
     "data": "데이터",
     "guides": "가이드",
     "tools": "도구",
@@ -130,6 +131,7 @@
     "recipe": "레시피",
     "planetoid": "소행성",
     "currency": "재화",
+    "shop": "상점",
     "guide": "가이드"
   },
   "kindsPlural": {
@@ -142,6 +144,7 @@
     "recipe": "레시피",
     "planetoid": "소행성",
     "currency": "재화",
+    "shop": "상점",
     "guide": "가이드"
   },
   "critterCategory": {
@@ -385,7 +388,7 @@
       "clothing": "상의, 모자, 신발",
       "recipes": "재료",
       "starsea": "지형, 출현 생물",
-      "currencies": "상점, 교환 비율",
+      "shops": "판매 품목, 가격, 재화",
       "calendar": "생일, 계절",
       "news": "공식 공지",
       "guides": "시작하기, 팁",
@@ -459,6 +462,10 @@
     "fewerOptions": "간략히 보기",
     "stationEmpty": "아직 여기에 기록된 것이 없습니다",
     "markColumn": "표시",
+    "sectionTabs": {
+      "shops": "상점",
+      "currencies": "재화"
+    },
     "directories": {
       "neighbors": {
         "noun": "이웃",

@@ -12,7 +12,16 @@ from app.serialize import public_condition, public_payloads
 
 DEFAULT_LOCALE = "eng"
 
-BACKLINK_RELATIONS = ("lovedBy", "likedBy", "usedIn", "craftedFrom", "spawnsHere", "foundHere")
+BACKLINK_RELATIONS = (
+    "lovedBy",
+    "likedBy",
+    "usedIn",
+    "craftedFrom",
+    "spawnsHere",
+    "foundHere",
+    "runs",
+    "acceptedAt",
+)
 
 
 def _like(text: str) -> str:
@@ -125,6 +134,8 @@ def backlinks(session: Session, kind: str, key: str) -> list[dict[str, Any]]:
         "craftedFrom": ("recipe", d["output"].contains(ref)),
         "spawnsHere": ("critter", d["spawn"].contains([{"biomes": [ref]}])),
         "foundHere": ("forage", d["locations"].contains([ref])),
+        "runs": ("shop", d["keeper"].contains(ref)),
+        "acceptedAt": ("shop", d["currencies"].contains([ref])),
     }
     groups = []
     for relation in BACKLINK_RELATIONS:

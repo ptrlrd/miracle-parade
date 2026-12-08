@@ -7,6 +7,7 @@ import {
   Shirt,
   Coins,
   Sparkles,
+  Store,
   Users,
   type LucideIcon,
 } from "lucide-react";
@@ -21,6 +22,7 @@ const TONE_ICON: Record<LeafTone, LucideIcon> = {
   recipes: ScrollText,
   starsea: Orbit,
   currencies: Coins,
+  shops: Store,
   action: Sparkles,
 };
 

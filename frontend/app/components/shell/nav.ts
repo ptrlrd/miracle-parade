@@ -1,4 +1,10 @@
-import { NAV_SECTIONS, ROUTE_SEGMENTS, type NavKey, type RouteSegment } from "@/lib/entity-links";
+import {
+  NAV_SECTIONS,
+  ROUTE_SEGMENTS,
+  SHOP_TABS,
+  type NavKey,
+  type RouteSegment,
+} from "@/lib/entity-links";
 
 export type NavItemKey = "home" | NavKey;
 export interface NavItem {
@@ -18,10 +24,16 @@ export const DATABASE_NAV = NAV_SECTIONS.filter(
 export const COMMUNITY_NAV: NavItem[] = NAV_SECTIONS.filter((s) => !isSection(s.key));
 export const NAV_ITEMS: NavItem[] = [HOME, ...DATABASE_NAV, ...COMMUNITY_NAV];
 
+const ALSO_UNDER: Record<string, readonly string[]> = {
+  "/shops": SHOP_TABS.map((segment) => `/${segment}`),
+};
+
 export function isActive(pathname: string | null, href: string): boolean {
   if (!pathname) return false;
   if (href === "/") return pathname === "/";
-  return pathname === href || pathname.startsWith(`${href}/`);
+  return (ALSO_UNDER[href] ?? [href]).some(
+    (under) => pathname === under || pathname.startsWith(`${under}/`),
+  );
 }
 
 export const NAV_TILE: Record<NavItemKey, string> = {
@@ -32,7 +44,7 @@ export const NAV_TILE: Record<NavItemKey, string> = {
   clothing: "bg-tile-blue",
   recipes: "bg-tile-coral",
   starsea: "bg-tile-green",
-  currencies: "bg-tile-yellow",
+  shops: "bg-tile-pink",
   calendar: "bg-tile-pink",
   news: "bg-tile-coral",
   data: "bg-tile-green",

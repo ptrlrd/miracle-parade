@@ -76,6 +76,7 @@ def test_hidden_entities_are_absent_from_each_route(anon, seeded):
         "recipes": ["moon-lamp-recipe"],
         "starsea": ["pearl-shoal"],
         "currencies": [],
+        "shops": [],
         "guides": [],
         "news": [],
     }
@@ -100,6 +101,78 @@ def test_refs_to_hidden_entities_are_scrubbed(anon, seeded):
     assert {g["relation"]: [e["slug"] for e in g["entities"]] for g in groups} == {
         "spawnsHere": ["starlit-koi", "ember-firefly"]
     }
+
+
+SHOP_ROWS = [
+    {
+        "key": "currency.moon-coin",
+        "kind": "currency",
+        "visibility": "public",
+        "slug": "moon-coin",
+        "name": {"eng": "Moon Coin"},
+        "description": {"eng": "The everyday coin."},
+        "game": {},
+    },
+    {
+        "key": "shop.corner-store",
+        "kind": "shop",
+        "visibility": "public",
+        "slug": "corner-store",
+        "name": {"eng": "Corner Store"},
+        "description": {"eng": "A little bit of everything."},
+        "game": {
+            "keeper": {"kind": "neighbor", "id": "neighbor.mochi"},
+            "currencies": [{"kind": "currency", "id": "currency.moon-coin"}],
+            "stock": {"table": "shops", "prefix": "corner-"},
+        },
+    },
+    {
+        "key": "shop.back-room",
+        "kind": "shop",
+        "visibility": "held",
+        "slug": "back-room",
+        "name": {"eng": "Back Room"},
+        "description": {"eng": "Not confirmed yet."},
+        "game": {
+            "keeper": {"kind": "neighbor", "id": "neighbor.mochi"},
+            "currencies": [{"kind": "currency", "id": "currency.moon-coin"}],
+        },
+    },
+]
+
+
+def relations(client, url: str) -> dict[str, list[str]]:
+    return {g["relation"]: [e["slug"] for e in g["entities"]] for g in client.get(url).json()}
+
+
+def test_a_shop_carries_its_keeper_currencies_and_stock(anon, db, seeded):
+    import_data(db, {"format": 1, "entities": SHOP_ROWS})
+    db.commit()
+
+    shop = anon.get("/api/shop/corner-store").json()
+    assert shop["keeper"] == {"kind": "neighbor", "id": "neighbor.mochi"}
+    assert shop["currencies"] == [{"kind": "currency", "id": "currency.moon-coin"}]
+    assert shop["stock"] == {"table": "shops", "prefix": "corner-"}
+    assert [e["slug"] for e in anon.get("/api/shop").json()] == ["corner-store"]
+    assert anon.get("/api/slugs").json()["slugs"]["shops"] == ["corner-store"]
+
+
+def test_a_neighbor_links_back_to_the_shops_they_run(anon, db, seeded):
+    import_data(db, {"format": 1, "entities": SHOP_ROWS})
+    db.commit()
+
+    assert relations(anon, "/api/neighbor/neighbor.mochi/backlinks")["runs"] == ["corner-store"]
+    assert "runs" not in relations(anon, "/api/currency/currency.moon-coin/backlinks")
+
+
+def test_a_currency_links_back_to_the_shops_that_take_it(anon, db, seeded):
+    import_data(db, {"format": 1, "entities": SHOP_ROWS})
+    db.commit()
+
+    assert relations(anon, "/api/currency/currency.moon-coin/backlinks") == {
+        "acceptedAt": ["corner-store"]
+    }
+    assert "acceptedAt" not in relations(anon, "/api/neighbor/neighbor.mochi/backlinks")
 
 
 def test_entity_shape_and_value_merge(anon, seeded):

@@ -9,7 +9,7 @@ import {
   type BrowseContext,
   type DirectoryDef,
 } from "@/lib/browse-config";
-import { SEGMENT_KINDS, type RouteSegment } from "@/lib/entity-links";
+import { sectionTitleKey, SEGMENT_KINDS, type RouteSegment } from "@/lib/entity-links";
 import { ENTITY_KINDS, type Entity } from "@/types/game-data";
 import { BrowseDirectory } from "./BrowseDirectory";
 import type { BrowseData } from "./types";
@@ -39,7 +39,7 @@ export async function loadBrowseData(segment: RouteSegment): Promise<BrowseData>
 export async function browseMetadata(segment: RouteSegment): Promise<Metadata> {
   const t = await getTranslations();
   return pageMetadata(`/${segment}`, {
-    title: t(`nav.${segment}`),
+    title: t(sectionTitleKey(segment)),
     description: t(`browse.directories.${segment}.intro`),
   });
 }
@@ -62,7 +62,7 @@ export async function BrowsePage({ segment }: BrowsePageProps) {
     "@type": "CollectionPage",
     "@id": url,
     url,
-    name: `${t(`nav.${segment}`)} - ${GAME_NAME}`,
+    name: `${t(sectionTitleKey(segment))} - ${GAME_NAME}`,
     description: t(`browse.directories.${segment}.intro`),
     isPartOf: { "@type": "WebSite", name: t("site.name"), url: absoluteUrl("/") },
     about: { "@type": "VideoGame", name: GAME_NAME, publisher: "HoYoverse" },
@@ -83,7 +83,7 @@ export async function BrowsePage({ segment }: BrowsePageProps) {
       <BrowseDirectory
         config={data.config}
         items={data.items}
-        title={t(`nav.${segment}`)}
+        title={t(sectionTitleKey(segment))}
         intro={t(`browse.directories.${segment}.intro`)}
       />
     </>

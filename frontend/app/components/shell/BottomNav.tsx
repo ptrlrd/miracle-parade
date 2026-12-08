@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
+import { UNCOLLECTED_SEGMENTS } from "@/lib/entity-links";
 import { Icon } from "./icons";
 import { DATABASE_NAV, isActive } from "./nav";
 import { useShellStrings } from "./strings";
@@ -15,7 +16,7 @@ function Tabs({ pathname }: { pathname: string | null }) {
     <nav aria-label={s.sections} className="fixed inset-x-0 bottom-0 z-30 xl:hidden">
       <div className="on-bar mx-auto max-w-2xl rounded-t-[1.375rem] bg-bar px-1.5 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_0_var(--bar-edge)]">
         <ul className="grid grid-cols-5">
-          {DATABASE_NAV.filter((item) => item.key !== "clothing" && item.key !== "currencies").map((item) => {
+          {DATABASE_NAV.filter((item) => item.key !== "clothing" && !UNCOLLECTED_SEGMENTS.includes(item.key)).map((item) => {
             const active = isActive(pathname, item.href);
             return (
               <li key={item.key} className="flex h-tabbar items-center">

@@ -78,6 +78,9 @@
   --currencies-bright: #d99a1c;
   --currencies-deep: #8a5a00;
   --currencies-text: #744b00;
+  --shops-bright: #d66fc4;
+  --shops-deep: #a23a8f;
+  --shops-text: #842c74;
   --snow: #ffffff;
 
   --tag-positive: #d9f0cf;
@@ -332,6 +335,11 @@
     --section: var(--currencies-deep);
     --section-bright: var(--currencies-bright);
     --section-text: var(--currencies-text);
+  }
+  .section-shops {
+    --section: var(--shops-deep);
+    --section-bright: var(--shops-bright);
+    --section-text: var(--shops-text);
   }
   .section-action {
     --section: var(--highlight-press);

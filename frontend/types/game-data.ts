@@ -20,6 +20,7 @@ export const ENTITY_KINDS = [
   "recipe",
   "planetoid",
   "currency",
+  "shop",
 ] as const;
 export type EntityKind = (typeof ENTITY_KINDS)[number];
 
@@ -194,6 +195,17 @@ export interface Planetoid extends EntityBase<"planetoid"> {
 
 export type Currency = EntityBase<"currency">;
 
+export interface ShopStock {
+  table: string;
+  prefix: string;
+}
+
+export interface Shop extends EntityBase<"shop"> {
+  keeper?: EntityRef<"neighbor">;
+  currencies: EntityRef<"currency">[];
+  stock?: ShopStock;
+}
+
 export interface EntityByKind {
   neighbor: Neighbor;
   critter: Critter;
@@ -204,6 +216,7 @@ export interface EntityByKind {
   recipe: Recipe;
   planetoid: Planetoid;
   currency: Currency;
+  shop: Shop;
 }
 export type Entity = EntityByKind[EntityKind];
 

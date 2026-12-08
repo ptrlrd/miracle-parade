@@ -56,6 +56,7 @@ describe("fixtures", () => {
       recipe: 10,
       planetoid: 6,
       currency: 2,
+      shop: 2,
     });
   });
 
@@ -212,8 +213,19 @@ describe("getBacklinks", () => {
     expect(links.foundHere).toEqual(["driftwood", "sea-glass"]);
   });
 
+  it("finds the shops a neighbor runs", async () => {
+    expect(await slugs(ref("neighbor", "mochi"))).toEqual({ runs: ["corner-store"] });
+  });
+
+  it("finds the shops that take a currency", async () => {
+    expect(await slugs(ref("currency", "moon-coin"))).toEqual({
+      acceptedAt: ["corner-store", "fair-stall"],
+    });
+    expect(await slugs(ref("currency", "tide-token"))).toEqual({ acceptedAt: ["fair-stall"] });
+  });
+
   it("returns no groups for an entity nothing references", async () => {
-    expect(await getBacklinks(ref("neighbor", "mochi"))).toEqual([]);
+    expect(await getBacklinks(ref("neighbor", "zuzu"))).toEqual([]);
   });
 });
 

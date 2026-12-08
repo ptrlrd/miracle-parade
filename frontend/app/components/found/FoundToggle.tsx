@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useTracking } from "@/app/components/account/tracking";
 import { cn } from "@/lib/cn";
+import { UNCOLLECTED_KINDS } from "@/lib/entity-links";
 import type { EntityKind } from "@/types/game-data";
 import { useFound, useFoundAmong, useFoundReady } from "./found-store";
 
@@ -52,7 +53,7 @@ export function FoundToggle({ id, kind, name, variant = "dot", className }: Foun
   const { found, toggle: record } = useFound(id, kind);
   const track = useTracking();
   const toggle = () => track(record);
-  if (kind === "currency") return null;
+  if (UNCOLLECTED_KINDS.includes(kind)) return null;
   if (variant === "pill") {
     return (
       <button

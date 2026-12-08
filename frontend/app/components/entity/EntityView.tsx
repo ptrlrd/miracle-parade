@@ -18,8 +18,9 @@ import {
   getModelIndex,
   type DataMention,
 } from "@/lib/data-tables";
+import { DataSectionTable } from "@/app/components/data/DataSectionTable";
 import { DataParts, type DataPartContext } from "@/app/components/entity/data-sections";
-import { rowRefs } from "@/lib/data-view";
+import { rowRefs, shownTable } from "@/lib/data-view";
 import { getFormatter, getLocale, getMessages, getTranslations } from "next-intl/server";
 import type { Messages } from "@/i18n/messages";
 import { FoundToggle } from "@/app/components/found";
@@ -27,9 +28,12 @@ import { FieldValue, LeafHeading, Markdown, Rarity, Tag, type LeafTone } from "@
 import { getBacklinks, listEntities, refOf, resolveRef, resolveRefs } from "@/lib/api";
 import type { BacklinkRelation } from "@/lib/api";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
+import { Link } from "@/i18n/navigation";
 import { splitSections } from "@/lib/markdown";
 import { BOND_QUESTS_ANCHOR } from "@/lib/item-finder";
 import { localize } from "@/lib/localize";
+import { shelfTitle, shopShelves } from "@/lib/shop-stock";
+import { ENTITY_KINDS } from "@/types/game-data";
 import type {
   Birthday,
   CritterCategory,
@@ -127,6 +131,7 @@ const SECTION_ICON: Record<string, LucideIcon> = {
   reach: MapPin,
   lives: Users,
   notes: NotebookPen,
+  stock: Store,
 };
 
 const isUnknown = (...fields: Field<unknown>[]) => fields.some((field) => field.value === null);
@@ -270,6 +275,8 @@ const RELATION_TONE: Record<BacklinkRelation, LeafTone> = {
   craftedFrom: "recipes",
   spawnsHere: "gallery",
   foundHere: "gallery",
+  runs: "shops",
+  acceptedAt: "shops",
 };
 
 export async function EntityView({ entity }: { entity: Entity }) {
@@ -289,7 +296,14 @@ export async function EntityView({ entity }: { entity: Entity }) {
   const linked = (relation: BacklinkRelation): Entity[] =>
     backlinks.find((group) => group.relation === relation)?.entities ?? [];
 
-  let shown: BacklinkRelation[] = ["lovedBy", "likedBy", "usedIn", "craftedFrom"];
+  let shown: BacklinkRelation[] = [
+    "lovedBy",
+    "likedBy",
+    "usedIn",
+    "craftedFrom",
+    "runs",
+    "acceptedAt",
+  ];
 
   const rich = {
     b: (chunks: ReactNode) => <b className="font-extrabold">{chunks}</b>,
@@ -674,6 +688,77 @@ export async function EntityView({ entity }: { entity: Entity }) {
     case "currency": {
       lead.push(t.rich("detail.lead.currency", { ...rich, name }));
       groups = added.length > 0 ? [{ title: s.details, rows: added }] : [];
+      break;
+    }
+
+    case "shop": {
+      const [keeper, accepted, table] = await Promise.all([
+        entity.keeper ? resolveRef(entity.keeper) : null,
+        resolveRefs(entity.currencies),
+        entity.stock ? getDataTable(entity.stock.table) : null,
+      ]);
+      const shelves = shopShelves(table, entity.stock);
+      lead.push(t.rich("detail.lead.shop", { ...rich, name }));
+      const rows = [
+        ...(keeper ? [{ label: s.keeper, value: <EntityLink entity={keeper} /> }] : []),
+        ...(accepted.length > 0
+          ? [{ label: s.currency, value: <EntityLinks entities={accepted} /> }]
+          : []),
+        ...added,
+      ];
+      groups = rows.length > 0 ? [{ title: s.details, rows }] : [];
+      if (entity.stock && shelves.length > 0) {
+        const lists = await Promise.all(ENTITY_KINDS.map((kind) => listEntities(kind)));
+        const byId = new Map<string, Entity>(lists.flat().map((other) => [other.id, other]));
+        sections.push({
+          id: "stock",
+          title: s.stock,
+          tone: "shops",
+          body: (
+            <>
+              <ul className="flex flex-col gap-2.5">
+                {shelves.map((shelf, at) => {
+                  const shown = shownTable(shelf.columns, shelf.rows, locale as Locale, (id) =>
+                    byId.get(id),
+                  );
+                  return (
+                    <li key={shelf.id}>
+                      <details name="shelf" open={at === 0} className="panel group">
+                        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 font-display text-subhead font-extrabold [&::-webkit-details-marker]:hidden">
+                          <span className="flex min-w-0 flex-wrap items-baseline gap-x-2">
+                            {shelfTitle(localize(shelf.title, locale))}
+                            <span className="font-sans text-fine font-bold text-muted tabular-nums">
+                              {t("data.rows", { count: shelf.rows.length })}
+                            </span>
+                          </span>
+                          <span
+                            aria-hidden
+                            className="shrink-0 text-muted transition-transform group-open:rotate-45 motion-reduce:transition-none"
+                          >
+                            +
+                          </span>
+                        </summary>
+                        <div className="mt-2 pb-1">
+                          <DataSectionTable
+                            columns={shown.columns}
+                            rows={shown.rows}
+                            lang={HTML_LANG[locale as Locale]}
+                          />
+                        </div>
+                      </details>
+                    </li>
+                  );
+                })}
+              </ul>
+              <p className="mt-3 text-small">
+                <Link href={`/data/${entity.stock.table}`} className="link font-extrabold">
+                  {t("data.seeTable")}
+                </Link>
+              </p>
+            </>
+          ),
+        });
+      }
       break;
     }
 
