@@ -6,6 +6,20 @@
       {
         "date": "2026-12-08",
         "title": {
+          "eng": "New guide: the Miracle Parade Broadcast Studio, with the Trixie Memos that unlock it and where to get its materials"
+        },
+        "href": "/guides/miracle-parade-broadcast-studio"
+      },
+      {
+        "date": "2026-12-08",
+        "title": {
+          "eng": "Furniture and clothing pages now say which shop sells the piece, and dishes list their ingredients up front"
+        },
+        "href": "/furniture"
+      },
+      {
+        "date": "2026-12-08",
+        "title": {
           "eng": "New: Mobai, a Discord bot that looks up the wiki in your server"
         },
         "href": "/tools/discord-bot"
