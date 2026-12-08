@@ -614,6 +614,7 @@
       "furniture": "<b>{name}</b> adalah furnitur di <i>Petit Planet</i>, dalam kategori {category}.",
       "clothing": "<b>{name}</b> adalah pakaian di <i>Petit Planet</i>, dalam kategori {category}.",
       "recipe": "<b>{name}</b> adalah resep kreasi di <i>Petit Planet</i>.",
+      "dish": "<b>{name}</b> adalah hidangan yang bisa kamu masak di <i>Petit Planet</i>.",
       "planetoid": "<b>{name}</b> adalah planetoid berbioma {biome} di Starsea dalam <i>Petit Planet</i>.",
       "planetoidPlain": "<b>{name}</b> adalah sebuah tempat di Starsea dalam <i>Petit Planet</i>.",
       "foundOn": "Bisa ditemukan di <places></places>.",

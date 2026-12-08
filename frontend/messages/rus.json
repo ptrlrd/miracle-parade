@@ -614,6 +614,7 @@
       "furniture": "<b>{name}</b> — мебель в <i>Petit Planet</i>, категория «{category}».",
       "clothing": "<b>{name}</b> — одежда в <i>Petit Planet</i>, категория «{category}».",
       "recipe": "<b>{name}</b> — рецепт изготовления в <i>Petit Planet</i>.",
+      "dish": "<b>{name}</b> — блюдо, которое можно приготовить в <i>Petit Planet</i>.",
       "planetoid": "<b>{name}</b> — планетоид в Звёздном море <i>Petit Planet</i>, биом: {biome}.",
       "planetoidPlain": "<b>{name}</b> — место в Звёздном море <i>Petit Planet</i>.",
       "foundOn": "Где встречается: <places></places>.",

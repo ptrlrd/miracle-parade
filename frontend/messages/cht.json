@@ -614,6 +614,7 @@
       "furniture": "<b>{name}</b>是<i>星布谷地</i>中的一件家具，屬於{category}分類。",
       "clothing": "<b>{name}</b>是<i>星布谷地</i>中的一件服裝，屬於{category}分類。",
       "recipe": "<b>{name}</b>是<i>星布谷地</i>中的一份製作配方。",
+      "dish": "<b>{name}</b>是<i>星布谷地</i>中可以烹飪的一道料理。",
       "planetoid": "<b>{name}</b>是<i>星布谷地</i>星海中的一顆{biome}小行星。",
       "planetoidPlain": "<b>{name}</b>是<i>星布谷地</i>星海中的一個地點。",
       "foundOn": "可以在<places></places>找到。",

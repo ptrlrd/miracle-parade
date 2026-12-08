@@ -614,6 +614,7 @@
       "furniture": "<b>{name}</b>, <i>Petit Planet</i> oyununda {category} kategorisinde bir mobilyadır.",
       "clothing": "<b>{name}</b>, <i>Petit Planet</i> oyununda {category} kategorisinde bir giysidir.",
       "recipe": "<b>{name}</b>, <i>Petit Planet</i> oyununda bir üretim tarifidir.",
+      "dish": "<b>{name}</b>, <i>Petit Planet</i> oyununda pişirebileceğin bir yemektir.",
       "planetoid": "<b>{name}</b>, <i>Petit Planet</i> oyununun Yıldız Denizi'nde bir gezegenciktir; biyomu: {biome}.",
       "planetoidPlain": "<b>{name}</b>, <i>Petit Planet</i> oyununun Yıldız Denizi'nde bir yerdir.",
       "foundOn": "Bulunduğu yerler: <places></places>.",

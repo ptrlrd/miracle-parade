@@ -614,6 +614,7 @@
       "furniture": "<b>{name}</b> è un elemento d'arredo di <i>Petit Planet</i>, della categoria {category}.",
       "clothing": "<b>{name}</b> è un capo di abbigliamento di <i>Petit Planet</i>, della categoria {category}.",
       "recipe": "<b>{name}</b> è una ricetta di creazione di <i>Petit Planet</i>.",
+      "dish": "<b>{name}</b> è un piatto che puoi cucinare in <i>Petit Planet</i>.",
       "planetoid": "<b>{name}</b> è un planetoide di tipo {biome} nel Mare Stellare di <i>Petit Planet</i>.",
       "planetoidPlain": "<b>{name}</b> è un luogo nel Mare Stellare di <i>Petit Planet</i>.",
       "foundOn": "Si trova su <places></places>.",

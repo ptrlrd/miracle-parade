@@ -670,6 +670,7 @@
       "furniture": "The <b>{name}</b> is a piece of furniture in <i>Petit Planet</i>, in the {category} category.",
       "clothing": "The <b>{name}</b> is a piece of clothing in <i>Petit Planet</i>, in the {category} category.",
       "recipe": "<b>{name}</b> is a crafting recipe in <i>Petit Planet</i>.",
+      "dish": "<b>{name}</b> is a dish you can cook in <i>Petit Planet</i>.",
       "planetoid": "<b>{name}</b> is a {biome} planetoid in the Starsea of <i>Petit Planet</i>.",
       "planetoidPlain": "<b>{name}</b> is a place in the Starsea of <i>Petit Planet</i>.",
       "foundOn": "It can be found on <places></places>.",
