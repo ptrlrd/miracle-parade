@@ -55,7 +55,7 @@ function FaqBlock({ faq }: { faq: FaqSection }) {
         <ul className="mt-4 flex flex-col gap-2.5">
           {faq.items.map((item, index) => (
             <li key={index}>
-              <details className="panel group">
+              <details name="faq" className="panel group">
                 <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-subhead font-display font-extrabold [&::-webkit-details-marker]:hidden">
                   <span>{item.question}</span>
                   <span

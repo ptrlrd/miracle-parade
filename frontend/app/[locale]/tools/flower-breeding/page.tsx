@@ -158,7 +158,7 @@ export default async function FlowerBreedingPage() {
           <ul className="grid max-w-[72ch] gap-2">
             {QUESTIONS.map((key) => (
               <li key={key}>
-                <details className="panel group">
+                <details name="faq" className="panel group">
                   <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 font-display text-subhead font-extrabold [&::-webkit-details-marker]:hidden">
                     <span>{t(`flowers.faq.${key}.q`)}</span>
                     <span
