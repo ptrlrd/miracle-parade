@@ -4,12 +4,16 @@ import {
   clearFilters,
   defaultState,
   nextSortForField,
+  outAtHour,
+  parseHour,
   parseState,
+  resolveHour,
   serializeState,
+  setHour,
   toggleFacet,
   toggleFound,
 } from "./state";
-import type { BrowseConfig, BrowseItem } from "./types";
+import type { BrowseConfig, BrowseItem, BrowseState } from "./types";
 
 const config: BrowseConfig = {
   segment: "gallery",
@@ -93,6 +97,7 @@ describe("browse URL state", () => {
       q: "ko",
       facets: { type: ["fish", "bug"], season: ["winter"] },
       found: "no",
+      hour: null,
       sort: "name",
       view: "list",
     });
@@ -232,5 +237,86 @@ describe("browse sorting", () => {
     expect(nextSortForField(config, "price-asc", "price")).toBe("price-desc");
     expect(nextSortForField(config, "price-desc", "price")).toBe("price-asc");
     expect(nextSortForField(config, "catalog", "nope")).toBeNull();
+  });
+});
+
+describe("browse hour filter", () => {
+  const timed: BrowseConfig = { ...config, hourFilter: true };
+  const night = { ...item(4, "Snakehead", "fish", ["winter"], 700), hours: [[18, 6]] as [number, number][] };
+  const morning = { ...item(5, "Skipper", "bug", ["spring"], 60), hours: [[6, 12]] as [number, number][] };
+  const split = {
+    ...item(6, "Owl", "bug", ["winter"], 300),
+    hours: [
+      [4, 7],
+      [20, 23],
+    ] as [number, number][],
+  };
+  const pool = [...items, night, morning, split];
+  const at = (hour: BrowseState["hour"], clockHour: number | null = null, base = defaultState(timed)) =>
+    applyState(pool, setHour(base, hour), timed, "en", undefined, clockHour).items.map((i) => i.name);
+
+  it("reads only whole hours of the day and the live clock keyword", () => {
+    expect(parseHour("0")).toBe(0);
+    expect(parseHour("23")).toBe(23);
+    expect(parseHour("now")).toBe("now");
+    for (const raw of [null, "", "24", "-1", "1.5", "noon", "007"]) expect(parseHour(raw)).toBeNull();
+  });
+
+  it("treats a range that wraps past midnight as one night", () => {
+    expect(outAtHour(night, 12)).toBe(false);
+    expect(outAtHour(night, 18)).toBe(true);
+    expect(outAtHour(night, 23)).toBe(true);
+    expect(outAtHour(night, 0)).toBe(true);
+    expect(outAtHour(night, 5)).toBe(true);
+    expect(outAtHour(night, 6)).toBe(false);
+  });
+
+  it("keeps entries with no hours under every hour", () => {
+    for (let hour = 0; hour < 24; hour += 1) {
+      expect(outAtHour({}, hour)).toBe(true);
+      expect(outAtHour({ hours: [] }, hour)).toBe(true);
+      expect(at(hour)).toEqual(expect.arrayContaining(["Koi", "Angler", "Moth", "Beetle"]));
+    }
+  });
+
+  it("hides timed entries outside their hours", () => {
+    expect(at(null)).toHaveLength(7);
+    expect(at(12)).toEqual(["Koi", "Angler", "Moth", "Beetle"]);
+    expect(at(22)).toEqual(["Koi", "Angler", "Moth", "Beetle", "Snakehead", "Owl"]);
+    expect(at(6)).toEqual(["Koi", "Angler", "Moth", "Beetle", "Skipper", "Owl"]);
+  });
+
+  it("follows the visitor clock and shows everything until the clock is known", () => {
+    expect(resolveHour("now", 9)).toBe(9);
+    expect(resolveHour("now", null)).toBeNull();
+    expect(resolveHour(3, 9)).toBe(3);
+    expect(at("now", 9)).toEqual(["Koi", "Angler", "Moth", "Beetle", "Skipper"]);
+    expect(at("now")).toHaveLength(7);
+  });
+
+  it("works together with facets, search and their counts", () => {
+    const fish = toggleFacet(defaultState(timed), "type", "fish");
+    expect(at(12, null, fish)).toEqual(["Koi", "Angler"]);
+    expect(at(20, null, fish)).toEqual(["Koi", "Angler", "Snakehead"]);
+    expect(at(20, null, { ...defaultState(timed), q: "owl" })).toEqual(["Owl"]);
+    const { counts } = applyState(pool, setHour(fish, 12), timed);
+    expect(counts.type).toEqual({ fish: 2, bug: 2 });
+    expect(counts.season).toEqual({ spring: 1, winter: 2 });
+  });
+
+  it("round-trips through the query string and clears with the other filters", () => {
+    const state = parseState("type=fish&hour=18&sort=name", timed);
+    expect(state.hour).toBe(18);
+    expect(serializeState(state, timed)).toBe("type=fish&hour=18&sort=name");
+    expect(serializeState(parseState("hour=now", timed), timed)).toBe("hour=now");
+    expect(serializeState(parseState("hour=0", timed), timed)).toBe("hour=0");
+    expect(parseState("hour=31", timed).hour).toBeNull();
+    expect(clearFilters(state).hour).toBeNull();
+  });
+
+  it("ignores the hour on directories with no timed entries", () => {
+    expect(parseState("hour=18", config).hour).toBeNull();
+    expect(serializeState(setHour(defaultState(config), 18), config)).toBe("");
+    expect(applyState(pool, setHour(defaultState(config), 12), config).items).toHaveLength(7);
   });
 });

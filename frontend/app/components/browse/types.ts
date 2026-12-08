@@ -1,7 +1,7 @@
 import type { MarkGlyphName } from "@/app/components/ui";
 import type { ArtSource } from "@/lib/placeholder-art";
 import type { RouteSegment } from "@/lib/entity-links";
-import type { EntityKind, Season, Weather } from "@/types/game-data";
+import type { EntityKind, HourRange, Season, Weather } from "@/types/game-data";
 
 export interface BrowseLink {
   label: string;
@@ -35,6 +35,7 @@ export interface BrowseItem {
   catalogNo: number;
   rarity?: number | null;
   search: string;
+  hours?: HourRange[];
   facets: Record<string, string[]>;
   sort: Record<string, SortValue>;
   fields: Record<string, BrowseValue>;
@@ -87,6 +88,7 @@ export interface BrowseConfig {
   preview: { tags: string[]; facts: string[] };
   columns: BrowseColumn[];
   stops?: string[];
+  hourFilter?: boolean;
 }
 
 export interface BrowseData {
@@ -98,10 +100,13 @@ export type BrowseViewMode = "grid" | "list";
 
 export type FoundFilter = "all" | "yes" | "no";
 
+export type HourFilter = number | "now" | null;
+
 export interface BrowseState {
   q: string;
   facets: Record<string, string[]>;
   found: FoundFilter;
+  hour: HourFilter;
   sort: string;
   view: BrowseViewMode;
 }
