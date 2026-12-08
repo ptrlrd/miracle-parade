@@ -137,6 +137,20 @@ def search_index(
     return public.search_index(db, _locale(lang))
 
 
+@router.get(
+    "/icons",
+    description="Every public picture on the CDN with its name: entry icons, plus currency "
+    "and interface icons. `url` is the small WebP, `full` the larger PNG when there is one. "
+    "Filter with `group` (an entry kind, `currency` or `ui`).",
+)
+def icons(
+    lang: str | None = None,
+    group: str | None = Query(None, max_length=40),
+    db: Session = Depends(get_session),
+) -> list[dict[str, Any]]:
+    return public.icons(db, _locale(lang), group)
+
+
 @router.get("/search")
 def search(
     q: str = Query("", max_length=80),

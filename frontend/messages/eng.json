@@ -920,6 +920,7 @@
     "title": "Developers",
     "lead": "Everything on Miracle Parade is also available as a free, read-only JSON API. No key, no sign-in. Build a tool, a bot or a tracker with it.",
     "docsLink": "Interactive API reference",
+    "iconsLink": "Icon index: every picture and its link",
     "startTitle": "Quick start",
     "startBody": "Every address starts with the same base and answers with JSON.",
     "kinds": "Kinds",
@@ -930,6 +931,7 @@
       "backlinks": "The entries that mention this one.",
       "byId": "Up to 200 entries by their permanent ids, comma-separated.",
       "search": "Search by name across every kind.",
+      "icons": "Every picture on the CDN with its name and link, including currency icons and the rating star.",
       "updates": "The site's changelog, newest first.",
       "calendar": "Season dates and crop market windows.",
       "news": "Every official announcement, one entry per official post, newest first. `since` returns only newer ones.",
@@ -1969,5 +1971,24 @@
       "community": "Polls, reminders, suggestions and scheduled announcements."
     },
     "unofficial": "Mobai is an unofficial fan project and is not affiliated with HoYoverse. Its game data comes from the public Miracle Parade API."
+  },
+  "iconIndex": {
+    "pageTitle": "Icon Index for Developers",
+    "title": "Icon index",
+    "lead": "Every picture this site serves, with its name and its link: icons for entries, currencies and the rating star. Use them in a bot, an overlay or a tool. The same list is in the API.",
+    "terms": "Small pictures are 100 pixel WebP files; where a larger PNG exists it is offered too. The art belongs to HoYoverse. Link to these files rather than copying them, and credit Miracle Parade.",
+    "loading": "Loading the icons…",
+    "failed": "The icons could not be loaded. Try again in a moment.",
+    "all": "All",
+    "search": "Search by name",
+    "count": "{count, plural, one {# icon} other {# icons}}",
+    "copy": "Copy link",
+    "copyFull": "Copy large",
+    "copied": "Copied",
+    "more": "Show more ({count} left)",
+    "groups": {
+      "currency": "Currencies",
+      "ui": "Interface"
+    }
   }
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { PUBLIC_API_URL } from "@/lib/site";
 import { ENTITY_KINDS } from "@/types/game-data";
+import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
 import { PageData } from "@/app/components/server/PageData";
 
@@ -17,6 +18,7 @@ const ENDPOINTS = [
   ["/{kind}/{id}/backlinks", "backlinks"],
   ["/entities?ids=", "byId"],
   ["/search?q=&lang=", "search"],
+  ["/icons?group=&lang=", "icons"],
   ["/updates", "updates"],
   ["/datasets/calendar", "calendar"],
   ["/news?since=&limit=", "news"],
@@ -52,6 +54,11 @@ export default async function DevelopersPage() {
             <a href={`${PUBLIC_API_URL}/docs`} className="link font-extrabold">
               {t("docsLink")}
             </a>
+          </p>
+          <p className="mt-2">
+            <Link href="/developers/icons" className="link font-extrabold">
+              {t("iconsLink")}
+            </Link>
           </p>
         </header>
 

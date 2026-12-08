@@ -288,6 +288,53 @@ def search_index(session: Session, locale: str) -> list[dict[str, Any]]:
     return entries
 
 
+ICON_TABLE = "icons"
+FULL_SIZE = ("/icons/", "/icons/full/")
+
+
+def _full_size(url: str) -> str | None:
+    small, full = FULL_SIZE
+    if small not in url or full in url or "." not in url.rsplit("/", 1)[-1]:
+        return None
+    return url.replace(small, full, 1).rsplit(".", 1)[0] + ".png"
+
+
+def icons(session: Session, locale: str, group: str | None = None) -> list[dict[str, Any]]:
+    found = []
+    for entry in search_index(session, locale):
+        if not entry.get("icon"):
+            continue
+        icon = {
+            "id": entry["id"],
+            "group": entry["kind"],
+            "name": entry["name"],
+            "url": entry["icon"],
+            "page": {"kind": entry["kind"], "slug": entry["slug"]},
+        }
+        full = _full_size(entry["icon"])
+        if full:
+            icon["full"] = full
+        found.append(icon)
+    table = session.get(Dataset, ICON_TABLE)
+    sections = (table.data or {}).get("sections", []) if table else []
+    for section in sections:
+        for row in section.get("rows", []):
+            url = row.get("icon")
+            if not isinstance(url, str) or not url:
+                continue
+            name = row.get("name")
+            icon = {
+                "id": f"{section.get('id')}.{row.get('id')}",
+                "group": str(section.get("id")),
+                "name": _localize(name, locale) if isinstance(name, dict) else str(name or ""),
+                "url": url,
+            }
+            if isinstance(row.get("full"), str) and row["full"]:
+                icon["full"] = row["full"]
+            found.append(icon)
+    return [icon for icon in found if group is None or icon["group"] == group]
+
+
 def list_updates(session: Session, limit: int | None = None) -> list[dict[str, Any]]:
     query = (
         select(Update, Entity)
