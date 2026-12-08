@@ -1,0 +1,38 @@
+import { describe, expect, it, vi } from "vitest";
+
+vi.mock("next-intl/server", () => ({}));
+vi.mock("@/lib/api", () => ({}));
+vi.mock("@/lib/data-tables", () => ({}));
+
+import { shopSentence } from "./metadata";
+
+const shelf = (id: string, title: Record<string, string>, row: Record<string, unknown>) => ({
+  key: "shops",
+  title: { eng: "Shops" },
+  section: { id, title, columns: [] },
+  rows: [row],
+});
+const number = (value: number) => value.toLocaleString("en-US");
+
+describe("shop sentence in page summaries", () => {
+  it("names the shop and the price", () => {
+    const mentions = [
+      shelf("glenn-offers", { eng: "Glenn's Goods: Temporary half-price offers" }, { price: 210 }),
+      shelf(
+        "glenn-home-goods",
+        { eng: "Glenn's Goods: Home goods and decor", jpn: "グレンの雑貨店：雑貨とデコ" },
+        { price: 1420, currency: { eng: "Dough", jpn: "ドウ" } },
+      ),
+    ];
+    expect(shopSentence(mentions as never, "Sold at", "eng", number)).toBe(
+      "Sold at: Glenn's Goods (1,420 Dough)",
+    );
+    expect(shopSentence(mentions as never, "販売", "jpn", number)).toBe("販売: グレンの雑貨店 (1,420 ドウ)");
+  });
+
+  it("says nothing when no shop sells it", () => {
+    const vignette = { ...shelf("story", { eng: "Story" }, {}), key: "vignettes" };
+    expect(shopSentence([vignette] as never, "Sold at", "eng", number)).toBe("");
+    expect(shopSentence([], "Sold at", "eng", number)).toBe("");
+  });
+});
