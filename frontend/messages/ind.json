@@ -930,6 +930,10 @@
     "removal": {
       "title": "Penghapusan",
       "body": "Minta kepada admin di server Discord Miracle Parade dan akunmu akan dihapus."
+    },
+    "friendCard": {
+      "title": "Papan teman",
+      "body": "Kartu teman menyimpan apa yang kamu ketik di dalamnya dan bersifat publik sampai kedaluwarsa atau kamu hapus."
     }
   },
   "about": {
@@ -1193,6 +1197,10 @@
       "crafting": {
         "title": "Kalkulator kreasi",
         "body": "Pilih furnitur, satu set utuh, atau hidangan dan dapatkan satu daftar berisi semua material yang kamu butuhkan."
+      },
+      "friends": {
+        "title": "Papan teman",
+        "body": "Bagikan Star Code-mu dan temukan pemain untuk ditambahkan di servermu."
       }
     }
   },
@@ -1604,5 +1612,75 @@
     "noMatch": "Tidak ada yang cocok. Periksa ejaannya atau coba nama yang lebih pendek.",
     "showMore": "Tampilkan {count} lagi",
     "note": "Bahan hidangan ditulis sesuai nama dalam game, jadi bahan umum seperti Buah atau Sayur berarti item apa pun dari jenis itu."
+  },
+  "friendBoard": {
+    "title": "Papan teman",
+    "pageTitle": "Kode teman Petit Planet: bagikan Star Code-mu dan temukan pemain untuk ditambahkan",
+    "lead": "Posting Star Code-mu supaya pemain lain bisa menambahkanmu atau mengunjungi planetmu, dan temukan pemain di servermu. Membaca papan tidak perlu akun.",
+    "rulesTitle": "Aturan papan",
+    "rules": {
+      "one": "Satu kartu per akun. Memposting lagi akan menggantinya.",
+      "expires": "Kartu diturunkan 14 hari setelah terakhir kali kamu menyimpannya. Simpan lagi supaya tetap tampil.",
+      "links": "Tidak boleh ada tautan, alamat web, atau sebutan @.",
+      "kind": "Bersikaplah ramah. Kartu yang tidak ramah akan dihapus.",
+      "shown": "Kartu hanya menampilkan apa yang kamu ketik di dalamnya, tidak pernah nama Discord-mu."
+    },
+    "yours": "Kartumu",
+    "checking": "Memeriksa akunmu…",
+    "signInLead": "Masuk dengan Discord untuk memposting kartumu. Nama Discord-mu tidak pernah ditampilkan di papan.",
+    "signIn": "Masuk dengan Discord",
+    "unavailable": "Layanan masuk sedang tidak bisa dijangkau, jadi kartu belum bisa diposting.",
+    "starCode": "Star Code",
+    "starCodeHint": "Kode yang dimasukkan pemain lain di dalam game untuk menambahkan atau mengunjungimu.",
+    "name": "Nama dalam game (opsional)",
+    "server": "Server",
+    "chooseServer": "Pilih server",
+    "galaxy": "Galaksi",
+    "chooseGalaxy": "Pilih galaksi",
+    "note": "Catatan (opsional)",
+    "notePlaceholder": "Kamu sedang mencari apa?",
+    "post": "Posting kartuku",
+    "update": "Perbarui kartuku",
+    "saving": "Menyimpan…",
+    "delete": "Hapus kartuku",
+    "deleteYes": "Ya, hapus",
+    "keep": "Biarkan",
+    "saved": "Kartumu sudah ada di papan.",
+    "deleted": "Kartumu sudah dihapus.",
+    "expires": "Tampil di papan sampai {date}. Simpan lagi supaya tampil lebih lama.",
+    "errors": {
+      "code": "Star Code terdiri dari 4 sampai 24 huruf, angka, atau tanda hubung.",
+      "server": "Pilih servermu.",
+      "galaxy": "Pilih galaksimu.",
+      "nameLong": "Nama maksimal 20 karakter.",
+      "noteLong": "Catatan maksimal 120 karakter.",
+      "characters": "Nama dan catatan tidak boleh berisi karakter tersembunyi atau karakter kontrol.",
+      "mention": "Nama dan catatan tidak boleh berisi sebutan @.",
+      "link": "Nama dan catatan tidak boleh berisi tautan atau alamat web.",
+      "slow": "Terlalu sering menyimpan. Tunggu sebentar, lalu coba lagi.",
+      "signedOut": "Kamu sudah keluar. Masuk lagi untuk menyimpan.",
+      "refused": "Kartu tidak diterima. Periksa lalu coba lagi.",
+      "failed": "Terjadi kesalahan. Coba lagi."
+    },
+    "board": "Kartu",
+    "filterServer": "Server",
+    "allServers": "Semua server",
+    "filterGalaxy": "Galaksi",
+    "allGalaxies": "Semua galaksi",
+    "count": "{count, plural, other {# kartu}}",
+    "capped": "Menampilkan {count} kartu terbaru.",
+    "loading": "Memuat kartu…",
+    "empty": "Belum ada kartu di sini. Jadilah yang pertama memposting.",
+    "emptyFiltered": "Tidak ada kartu yang cocok. Coba server atau galaksi lain.",
+    "unreachable": "Papan sedang tidak bisa dijangkau.",
+    "retry": "Coba lagi",
+    "noName": "Pemain tanpa nama",
+    "mine": "Milikmu",
+    "posted": "Diposting {date}",
+    "copy": "Salin Star Code {code}",
+    "copied": "Disalin",
+    "remove": "Hapus",
+    "removeYes": "Ya, hapus",
+    "removeFailed": "Kartu tidak bisa dihapus. Coba lagi."
   }
 }

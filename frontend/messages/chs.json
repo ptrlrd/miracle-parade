@@ -930,6 +930,10 @@
     "removal": {
       "title": "删除",
       "body": "在 Miracle Parade 的 Discord 服务器中联系管理员，你的账号就会被删除。"
+    },
+    "friendCard": {
+      "title": "好友板",
+      "body": "好友名片会保存你在上面填写的内容，在过期或被你删除之前都是公开的。"
     }
   },
   "about": {
@@ -1193,6 +1197,10 @@
       "crafting": {
         "title": "制作计算器",
         "body": "挑选家具、整套套组或菜肴，得到一份所需全部材料的清单。"
+      },
+      "friends": {
+        "title": "好友板",
+        "body": "分享你的星空码，寻找同服务器的玩家加好友。"
       }
     }
   },
@@ -1604,5 +1612,75 @@
     "noMatch": "没有匹配的内容。检查一下拼写，或者试试更短的名称。",
     "showMore": "再显示 {count} 个",
     "note": "菜肴的食材按游戏中的名称列出，因此像水果或蔬菜这样的大类食材，指的是该类中的任意物品。"
+  },
+  "friendBoard": {
+    "title": "好友板",
+    "pageTitle": "《星布谷地》好友码：分享你的星空码，寻找可以添加的玩家",
+    "lead": "发布你的星空码，让其他玩家加你为好友或拜访你的星球，也可以寻找同服务器的玩家。浏览好友板不需要账号。",
+    "rulesTitle": "发布规则",
+    "rules": {
+      "one": "每个账号一张名片。再次发布会替换原来的名片。",
+      "expires": "名片会在你最后一次保存的 14 天后下架。再保存一次即可继续展示。",
+      "links": "不能包含链接、网址或 @ 提及。",
+      "kind": "请友善待人。不友善的名片会被移除。",
+      "shown": "名片只显示你填写的内容，绝不会显示你的 Discord 名称。"
+    },
+    "yours": "你的名片",
+    "checking": "正在检查你的账号…",
+    "signInLead": "使用 Discord 登录即可发布名片。好友板上绝不会显示你的 Discord 名称。",
+    "signIn": "使用 Discord 登录",
+    "unavailable": "暂时无法登录，因此无法发布名片。",
+    "starCode": "星空码",
+    "starCodeHint": "其他玩家在游戏中输入这个编码，就能加你为好友或拜访你。",
+    "name": "游戏内名称（可选）",
+    "server": "服务器",
+    "chooseServer": "选择服务器",
+    "galaxy": "星系",
+    "chooseGalaxy": "选择星系",
+    "note": "留言（可选）",
+    "notePlaceholder": "你在找什么？",
+    "post": "发布我的名片",
+    "update": "更新我的名片",
+    "saving": "保存中…",
+    "delete": "删除我的名片",
+    "deleteYes": "是，删除",
+    "keep": "保留",
+    "saved": "你的名片已在好友板上。",
+    "deleted": "你的名片已删除。",
+    "expires": "展示到 {date}。再保存一次可以延长展示时间。",
+    "errors": {
+      "code": "星空码为 4 到 24 个字母、数字或短横线。",
+      "server": "请选择你的服务器。",
+      "galaxy": "请选择你的星系。",
+      "nameLong": "名称最多 20 个字符。",
+      "noteLong": "留言最多 120 个字符。",
+      "characters": "名称和留言不能包含隐藏字符或控制字符。",
+      "mention": "名称和留言不能包含 @ 提及。",
+      "link": "名称和留言不能包含链接或网址。",
+      "slow": "保存太频繁了。请等一分钟再试。",
+      "signedOut": "你已退出登录。请重新登录后再保存。",
+      "refused": "名片未被接受。请检查后重试。",
+      "failed": "出了点问题。请重试。"
+    },
+    "board": "名片",
+    "filterServer": "服务器",
+    "allServers": "全部服务器",
+    "filterGalaxy": "星系",
+    "allGalaxies": "全部星系",
+    "count": "{count, plural, other {# 张名片}}",
+    "capped": "显示最新的 {count} 张名片。",
+    "loading": "正在加载名片…",
+    "empty": "这里还没有名片。来发布第一张吧。",
+    "emptyFiltered": "没有符合的名片。试试其他服务器或星系。",
+    "unreachable": "暂时无法连接好友板。",
+    "retry": "重试",
+    "noName": "未命名玩家",
+    "mine": "你的",
+    "posted": "发布于 {date}",
+    "copy": "复制星空码 {code}",
+    "copied": "已复制",
+    "remove": "移除",
+    "removeYes": "是，移除",
+    "removeFailed": "无法移除这张名片。请重试。"
   }
 }

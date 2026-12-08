@@ -930,6 +930,10 @@
     "removal": {
       "title": "Xóa dữ liệu",
       "body": "Hãy nhờ một quản trị viên trong máy chủ Discord của Miracle Parade và tài khoản của bạn sẽ được xóa."
+    },
+    "friendCard": {
+      "title": "Bảng kết bạn",
+      "body": "Thẻ kết bạn lưu những gì bạn nhập vào và ở chế độ công khai cho đến khi hết hạn hoặc bạn xóa nó."
     }
   },
   "about": {
@@ -1193,6 +1197,10 @@
       "crafting": {
         "title": "Tính nguyên liệu chế tạo",
         "body": "Chọn nội thất, cả một bộ hoặc món ăn để nhận một danh sách gồm mọi nguyên liệu bạn cần."
+      },
+      "friends": {
+        "title": "Bảng kết bạn",
+        "body": "Chia sẻ Mã Trời Sao và tìm người chơi để kết bạn trên máy chủ của bạn."
       }
     }
   },
@@ -1604,5 +1612,75 @@
     "noMatch": "Không có gì khớp. Hãy kiểm tra chính tả hoặc thử tên ngắn hơn.",
     "showMore": "Xem thêm {count}",
     "note": "Nguyên liệu của món ăn được ghi theo đúng tên trong trò chơi, nên một nguyên liệu chung như Quả hoặc Rau Củ nghĩa là bất kỳ vật phẩm nào thuộc loại đó."
+  },
+  "friendBoard": {
+    "title": "Bảng kết bạn",
+    "pageTitle": "Mã kết bạn Petit Planet: chia sẻ Mã Trời Sao và tìm người chơi để kết bạn",
+    "lead": "Đăng Mã Trời Sao để người chơi khác có thể kết bạn hoặc ghé thăm hành tinh của bạn, và tìm người chơi trên máy chủ của bạn. Xem bảng không cần tài khoản.",
+    "rulesTitle": "Quy định của bảng",
+    "rules": {
+      "one": "Mỗi tài khoản một thẻ. Đăng lại sẽ thay thế thẻ cũ.",
+      "expires": "Thẻ sẽ được gỡ xuống sau 14 ngày kể từ lần lưu gần nhất. Hãy lưu lại để giữ thẻ trên bảng.",
+      "links": "Không dùng liên kết, địa chỉ web hay nhắc tên bằng @.",
+      "kind": "Hãy cư xử tử tế. Thẻ không tử tế sẽ bị gỡ bỏ.",
+      "shown": "Thẻ chỉ hiển thị những gì bạn nhập vào, không bao giờ hiển thị tên Discord của bạn."
+    },
+    "yours": "Thẻ của bạn",
+    "checking": "Đang kiểm tra tài khoản của bạn…",
+    "signInLead": "Đăng nhập bằng Discord để đăng thẻ. Tên Discord của bạn không bao giờ hiển thị trên bảng.",
+    "signIn": "Đăng nhập bằng Discord",
+    "unavailable": "Hiện không thể kết nối tới dịch vụ đăng nhập nên chưa thể đăng thẻ.",
+    "starCode": "Mã Trời Sao",
+    "starCodeHint": "Mã mà người chơi khác nhập trong trò chơi để kết bạn hoặc ghé thăm bạn.",
+    "name": "Tên trong trò chơi (không bắt buộc)",
+    "server": "Máy chủ",
+    "chooseServer": "Chọn máy chủ",
+    "galaxy": "Thiên hà",
+    "chooseGalaxy": "Chọn thiên hà",
+    "note": "Ghi chú (không bắt buộc)",
+    "notePlaceholder": "Bạn đang tìm gì?",
+    "post": "Đăng thẻ của tôi",
+    "update": "Cập nhật thẻ của tôi",
+    "saving": "Đang lưu…",
+    "delete": "Xóa thẻ của tôi",
+    "deleteYes": "Có, xóa đi",
+    "keep": "Giữ lại",
+    "saved": "Thẻ của bạn đã có trên bảng.",
+    "deleted": "Thẻ của bạn đã được xóa.",
+    "expires": "Hiển thị trên bảng đến {date}. Hãy lưu lại để giữ thẻ lâu hơn.",
+    "errors": {
+      "code": "Mã Trời Sao gồm 4 đến 24 chữ cái, chữ số hoặc dấu gạch ngang.",
+      "server": "Hãy chọn máy chủ của bạn.",
+      "galaxy": "Hãy chọn thiên hà của bạn.",
+      "nameLong": "Tên dài tối đa 20 ký tự.",
+      "noteLong": "Ghi chú dài tối đa 120 ký tự.",
+      "characters": "Tên và ghi chú không được chứa ký tự ẩn hoặc ký tự điều khiển.",
+      "mention": "Tên và ghi chú không được chứa nhắc tên bằng @.",
+      "link": "Tên và ghi chú không được chứa liên kết hoặc địa chỉ web.",
+      "slow": "Bạn lưu quá nhiều lần. Hãy đợi một phút rồi thử lại.",
+      "signedOut": "Bạn đã đăng xuất. Hãy đăng nhập lại để lưu.",
+      "refused": "Thẻ không được chấp nhận. Hãy kiểm tra và thử lại.",
+      "failed": "Đã xảy ra lỗi. Hãy thử lại."
+    },
+    "board": "Thẻ",
+    "filterServer": "Máy chủ",
+    "allServers": "Tất cả máy chủ",
+    "filterGalaxy": "Thiên hà",
+    "allGalaxies": "Tất cả thiên hà",
+    "count": "{count, plural, other {# thẻ}}",
+    "capped": "Đang hiển thị {count} thẻ mới nhất.",
+    "loading": "Đang tải thẻ…",
+    "empty": "Chưa có thẻ nào ở đây. Hãy là người đầu tiên đăng thẻ.",
+    "emptyFiltered": "Không có thẻ nào phù hợp. Hãy thử máy chủ hoặc thiên hà khác.",
+    "unreachable": "Hiện không thể kết nối tới bảng.",
+    "retry": "Thử lại",
+    "noName": "Người chơi chưa đặt tên",
+    "mine": "Của bạn",
+    "posted": "Đăng ngày {date}",
+    "copy": "Sao chép Mã Trời Sao {code}",
+    "copied": "Đã sao chép",
+    "remove": "Gỡ bỏ",
+    "removeYes": "Có, gỡ bỏ",
+    "removeFailed": "Không thể gỡ bỏ thẻ. Hãy thử lại."
   }
 }

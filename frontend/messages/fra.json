@@ -930,6 +930,10 @@
     "removal": {
       "title": "Suppression",
       "body": "Demande à un admin sur le serveur Discord de Miracle Parade et ton compte sera supprimé."
+    },
+    "friendCard": {
+      "title": "Tableau des amis",
+      "body": "Une carte d'ami conserve ce que tu y écris et reste publique jusqu'à son expiration ou jusqu'à ce que tu la supprimes."
     }
   },
   "about": {
@@ -1193,6 +1197,10 @@
       "crafting": {
         "title": "Calculateur de fabrication",
         "body": "Choisis des meubles, un ensemble entier ou des plats et obtiens une seule liste de tous les matériaux nécessaires."
+      },
+      "friends": {
+        "title": "Tableau des amis",
+        "body": "Partage ton code stellaire et trouve des joueurs à ajouter sur ton serveur."
       }
     }
   },
@@ -1604,5 +1612,75 @@
     "noMatch": "Aucun résultat. Vérifie l'orthographe ou essaie un nom plus court.",
     "showMore": "Afficher {count} de plus",
     "note": "Les ingrédients des plats sont listés tels que le jeu les nomme : un ingrédient général comme Fruit ou Légumes désigne n'importe quel objet de ce type."
+  },
+  "friendBoard": {
+    "title": "Tableau des amis",
+    "pageTitle": "Codes d'ami P'tite Planète : partage ton code stellaire et trouve des joueurs à ajouter",
+    "lead": "Publie ton code stellaire pour que d'autres joueurs puissent t'ajouter ou visiter ta planète, et trouve des joueurs sur ton serveur. Aucun compte n'est nécessaire pour lire le tableau.",
+    "rulesTitle": "Règles du tableau",
+    "rules": {
+      "one": "Une carte par compte. Publier à nouveau la remplace.",
+      "expires": "Une carte est retirée 14 jours après ton dernier enregistrement. Enregistre-la de nouveau pour la garder affichée.",
+      "links": "Pas de liens, d'adresses web ni de mentions @.",
+      "kind": "Sois bienveillant. Les cartes qui ne le sont pas sont retirées.",
+      "shown": "Une carte n'affiche que ce que tu y écris, jamais ton nom Discord."
+    },
+    "yours": "Ta carte",
+    "checking": "Vérification de ton compte…",
+    "signInLead": "Connecte-toi avec Discord pour publier ta carte. Ton nom Discord n'est jamais affiché sur le tableau.",
+    "signIn": "Se connecter avec Discord",
+    "unavailable": "La connexion est indisponible pour le moment, les cartes ne peuvent donc pas être publiées.",
+    "starCode": "Code stellaire",
+    "starCodeHint": "Le code que les autres joueurs saisissent dans le jeu pour t'ajouter ou te rendre visite.",
+    "name": "Nom en jeu (facultatif)",
+    "server": "Serveur",
+    "chooseServer": "Choisis un serveur",
+    "galaxy": "Galaxie",
+    "chooseGalaxy": "Choisis une galaxie",
+    "note": "Note (facultatif)",
+    "notePlaceholder": "Que recherches-tu ?",
+    "post": "Publier ma carte",
+    "update": "Mettre à jour ma carte",
+    "saving": "Enregistrement…",
+    "delete": "Supprimer ma carte",
+    "deleteYes": "Oui, la supprimer",
+    "keep": "La garder",
+    "saved": "Ta carte est sur le tableau.",
+    "deleted": "Ta carte a été supprimée.",
+    "expires": "Sur le tableau jusqu'au {date}. Enregistre-la de nouveau pour la garder plus longtemps.",
+    "errors": {
+      "code": "Un code stellaire compte 4 à 24 lettres, chiffres ou tirets.",
+      "server": "Choisis ton serveur.",
+      "galaxy": "Choisis ta galaxie.",
+      "nameLong": "Le nom peut compter jusqu'à 20 caractères.",
+      "noteLong": "La note peut compter jusqu'à 120 caractères.",
+      "characters": "Les noms et les notes ne peuvent pas contenir de caractères masqués ou de contrôle.",
+      "mention": "Les noms et les notes ne peuvent pas contenir de mentions @.",
+      "link": "Les noms et les notes ne peuvent pas contenir de liens ni d'adresses web.",
+      "slow": "Trop d'enregistrements. Attends une minute, puis réessaie.",
+      "signedOut": "Tu n'es plus connecté. Reconnecte-toi pour enregistrer.",
+      "refused": "La carte n'a pas été acceptée. Vérifie-la et réessaie.",
+      "failed": "Une erreur s'est produite. Réessaie."
+    },
+    "board": "Cartes",
+    "filterServer": "Serveur",
+    "allServers": "Tous les serveurs",
+    "filterGalaxy": "Galaxie",
+    "allGalaxies": "Toutes les galaxies",
+    "count": "{count, plural, one {# carte} other {# cartes}}",
+    "capped": "Affichage des {count} cartes les plus récentes.",
+    "loading": "Chargement des cartes…",
+    "empty": "Aucune carte ici pour l'instant. Publie la première.",
+    "emptyFiltered": "Aucune carte ne correspond. Essaie un autre serveur ou une autre galaxie.",
+    "unreachable": "Le tableau est indisponible pour le moment.",
+    "retry": "Réessayer",
+    "noName": "Joueur sans nom",
+    "mine": "La tienne",
+    "posted": "Publiée : {date}",
+    "copy": "Copier le code stellaire {code}",
+    "copied": "Copié",
+    "remove": "Retirer",
+    "removeYes": "Oui, la retirer",
+    "removeFailed": "La carte n'a pas pu être retirée. Réessaie."
   }
 }

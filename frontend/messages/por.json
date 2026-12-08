@@ -930,6 +930,10 @@
     "removal": {
       "title": "Remoção",
       "body": "Peça a um administrador no servidor do Miracle Parade no Discord e sua conta será apagada."
+    },
+    "friendCard": {
+      "title": "Mural de amigos",
+      "body": "Um cartão de amigo guarda o que você escreve nele e fica público até expirar ou até você apagá-lo."
     }
   },
   "about": {
@@ -1193,6 +1197,10 @@
       "crafting": {
         "title": "Calculadora de fabricação",
         "body": "Escolha móveis, um conjunto inteiro ou pratos e receba uma lista única com todos os materiais necessários."
+      },
+      "friends": {
+        "title": "Mural de amigos",
+        "body": "Compartilhe seu Código Estelar e encontre jogadores para adicionar no seu servidor."
       }
     }
   },
@@ -1604,5 +1612,75 @@
     "noMatch": "Nada encontrado. Confira a grafia ou tente um nome mais curto.",
     "showMore": "Mostrar mais {count}",
     "note": "Os ingredientes dos pratos aparecem como o jogo os chama, então um ingrediente amplo como Fruta ou Vegetais significa qualquer item desse tipo."
+  },
+  "friendBoard": {
+    "title": "Mural de amigos",
+    "pageTitle": "Códigos de amigo de Petit Planet: compartilhe seu Código Estelar e encontre jogadores para adicionar",
+    "lead": "Publique seu Código Estelar para que outros jogadores possam adicionar você ou visitar seu planeta, e encontre jogadores no seu servidor. Não é preciso ter conta para ler o mural.",
+    "rulesTitle": "Regras do mural",
+    "rules": {
+      "one": "Um cartão por conta. Publicar de novo substitui o anterior.",
+      "expires": "Um cartão sai do mural 14 dias depois da última vez que você o salvou. Salve de novo para mantê-lo.",
+      "links": "Nada de links, endereços da web ou menções com @.",
+      "kind": "Seja gentil. Cartões que não forem são removidos.",
+      "shown": "Um cartão mostra só o que você escreve nele, nunca seu nome no Discord."
+    },
+    "yours": "Seu cartão",
+    "checking": "Verificando sua conta…",
+    "signInLead": "Entre com o Discord para publicar seu cartão. Seu nome no Discord nunca aparece no mural.",
+    "signIn": "Entrar com o Discord",
+    "unavailable": "O login não está disponível no momento, então não dá para publicar cartões.",
+    "starCode": "Código Estelar",
+    "starCodeHint": "O código que outros jogadores digitam no jogo para adicionar ou visitar você.",
+    "name": "Nome no jogo (opcional)",
+    "server": "Servidor",
+    "chooseServer": "Escolha um servidor",
+    "galaxy": "Galáxia",
+    "chooseGalaxy": "Escolha uma galáxia",
+    "note": "Recado (opcional)",
+    "notePlaceholder": "O que você está procurando?",
+    "post": "Publicar meu cartão",
+    "update": "Atualizar meu cartão",
+    "saving": "Salvando…",
+    "delete": "Apagar meu cartão",
+    "deleteYes": "Sim, apagar",
+    "keep": "Manter",
+    "saved": "Seu cartão está no mural.",
+    "deleted": "Seu cartão foi apagado.",
+    "expires": "No mural até {date}. Salve de novo para mantê-lo por mais tempo.",
+    "errors": {
+      "code": "Um Código Estelar tem de 4 a 24 letras, números ou hifens.",
+      "server": "Escolha seu servidor.",
+      "galaxy": "Escolha sua galáxia.",
+      "nameLong": "O nome pode ter até 20 caracteres.",
+      "noteLong": "O recado pode ter até 120 caracteres.",
+      "characters": "Nomes e recados não podem ter caracteres ocultos ou de controle.",
+      "mention": "Nomes e recados não podem ter menções com @.",
+      "link": "Nomes e recados não podem ter links ou endereços da web.",
+      "slow": "Você salvou vezes demais. Espere um minuto e tente de novo.",
+      "signedOut": "Você saiu da conta. Entre de novo para salvar.",
+      "refused": "O cartão não foi aceito. Confira e tente de novo.",
+      "failed": "Algo deu errado. Tente de novo."
+    },
+    "board": "Cartões",
+    "filterServer": "Servidor",
+    "allServers": "Todos os servidores",
+    "filterGalaxy": "Galáxia",
+    "allGalaxies": "Todas as galáxias",
+    "count": "{count, plural, one {# cartão} other {# cartões}}",
+    "capped": "Mostrando os {count} cartões mais recentes.",
+    "loading": "Carregando cartões…",
+    "empty": "Ainda não há cartões aqui. Publique o primeiro.",
+    "emptyFiltered": "Nenhum cartão encontrado. Tente outro servidor ou outra galáxia.",
+    "unreachable": "O mural não está disponível no momento.",
+    "retry": "Tentar de novo",
+    "noName": "Jogador sem nome",
+    "mine": "Seu",
+    "posted": "Publicado: {date}",
+    "copy": "Copiar o Código Estelar {code}",
+    "copied": "Copiado",
+    "remove": "Remover",
+    "removeYes": "Sim, remover",
+    "removeFailed": "Não foi possível remover o cartão. Tente de novo."
   }
 }

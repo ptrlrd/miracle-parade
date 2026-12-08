@@ -930,6 +930,10 @@
     "removal": {
       "title": "Löschung",
       "body": "Frag einen Admin auf dem Discord-Server von Miracle Parade, und dein Konto wird gelöscht."
+    },
+    "friendCard": {
+      "title": "Freunde-Pinnwand",
+      "body": "Eine Freundeskarte speichert, was du darauf schreibst, und ist öffentlich, bis sie abläuft oder du sie löschst."
     }
   },
   "about": {
@@ -1193,6 +1197,10 @@
       "crafting": {
         "title": "Herstellungsrechner",
         "body": "Wähle Möbel, ein ganzes Set oder Gerichte und erhalte eine Liste aller Materialien, die du brauchst."
+      },
+      "friends": {
+        "title": "Freunde-Pinnwand",
+        "body": "Teile deinen Sternencode und finde Spieler auf deinem Server."
       }
     }
   },
@@ -1604,5 +1612,75 @@
     "noMatch": "Keine Treffer. Prüfe die Schreibweise oder versuch es mit einem kürzeren Namen.",
     "showMore": "{count} weitere anzeigen",
     "note": "Die Zutaten der Gerichte sind so aufgeführt, wie das Spiel sie nennt. Eine allgemeine Zutat wie Frucht oder Gemüse steht also für jeden Gegenstand dieser Art."
+  },
+  "friendBoard": {
+    "title": "Freunde-Pinnwand",
+    "pageTitle": "Petit Planet Freundescodes: Sternencode teilen und Spieler zum Hinzufügen finden",
+    "lead": "Poste deinen Sternencode, damit andere Spieler dich hinzufügen oder deinen Planeten besuchen können, und finde Spieler auf deinem Server. Zum Lesen der Pinnwand brauchst du kein Konto.",
+    "rulesTitle": "Regeln der Pinnwand",
+    "rules": {
+      "one": "Eine Karte pro Konto. Wenn du erneut postest, wird sie ersetzt.",
+      "expires": "Eine Karte verschwindet 14 Tage nach dem letzten Speichern. Speichere sie erneut, damit sie bleibt.",
+      "links": "Keine Links, Webadressen oder @-Erwähnungen.",
+      "kind": "Sei freundlich. Unfreundliche Karten werden entfernt.",
+      "shown": "Eine Karte zeigt nur, was du darauf schreibst, nie deinen Discord-Namen."
+    },
+    "yours": "Deine Karte",
+    "checking": "Dein Konto wird geprüft …",
+    "signInLead": "Melde dich mit Discord an, um deine Karte zu posten. Dein Discord-Name wird auf der Pinnwand nie angezeigt.",
+    "signIn": "Mit Discord anmelden",
+    "unavailable": "Die Anmeldung ist gerade nicht erreichbar, deshalb können keine Karten gepostet werden.",
+    "starCode": "Sternencode",
+    "starCodeHint": "Der Code, den andere Spieler im Spiel eingeben, um dich hinzuzufügen oder zu besuchen.",
+    "name": "Name im Spiel (optional)",
+    "server": "Server",
+    "chooseServer": "Server wählen",
+    "galaxy": "Galaxie",
+    "chooseGalaxy": "Galaxie wählen",
+    "note": "Notiz (optional)",
+    "notePlaceholder": "Wonach suchst du?",
+    "post": "Meine Karte posten",
+    "update": "Meine Karte aktualisieren",
+    "saving": "Wird gespeichert …",
+    "delete": "Meine Karte löschen",
+    "deleteYes": "Ja, löschen",
+    "keep": "Behalten",
+    "saved": "Deine Karte hängt an der Pinnwand.",
+    "deleted": "Deine Karte wurde gelöscht.",
+    "expires": "An der Pinnwand bis {date}. Speichere sie erneut, damit sie länger bleibt.",
+    "errors": {
+      "code": "Ein Sternencode besteht aus 4 bis 24 Buchstaben, Ziffern oder Bindestrichen.",
+      "server": "Wähle deinen Server.",
+      "galaxy": "Wähle deine Galaxie.",
+      "nameLong": "Der Name darf höchstens 20 Zeichen lang sein.",
+      "noteLong": "Die Notiz darf höchstens 120 Zeichen lang sein.",
+      "characters": "Namen und Notizen dürfen keine versteckten Zeichen oder Steuerzeichen enthalten.",
+      "mention": "Namen und Notizen dürfen keine @-Erwähnungen enthalten.",
+      "link": "Namen und Notizen dürfen keine Links oder Webadressen enthalten.",
+      "slow": "Zu oft gespeichert. Warte eine Minute und versuch es dann noch einmal.",
+      "signedOut": "Du bist abgemeldet. Melde dich wieder an, um zu speichern.",
+      "refused": "Die Karte wurde nicht angenommen. Prüfe sie und versuch es noch einmal.",
+      "failed": "Etwas ist schiefgegangen. Versuch es noch einmal."
+    },
+    "board": "Karten",
+    "filterServer": "Server",
+    "allServers": "Alle Server",
+    "filterGalaxy": "Galaxie",
+    "allGalaxies": "Alle Galaxien",
+    "count": "{count, plural, one {# Karte} other {# Karten}}",
+    "capped": "Die {count} neuesten Karten werden angezeigt.",
+    "loading": "Karten werden geladen …",
+    "empty": "Hier gibt es noch keine Karten. Poste die erste.",
+    "emptyFiltered": "Keine passenden Karten. Probier einen anderen Server oder eine andere Galaxie.",
+    "unreachable": "Die Pinnwand ist gerade nicht erreichbar.",
+    "retry": "Erneut versuchen",
+    "noName": "Unbenannter Spieler",
+    "mine": "Deine",
+    "posted": "Gepostet: {date}",
+    "copy": "Sternencode {code} kopieren",
+    "copied": "Kopiert",
+    "remove": "Entfernen",
+    "removeYes": "Ja, entfernen",
+    "removeFailed": "Die Karte konnte nicht entfernt werden. Versuch es noch einmal."
   }
 }

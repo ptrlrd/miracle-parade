@@ -930,6 +930,10 @@
     "removal": {
       "title": "Cancellazione",
       "body": "Chiedi a un admin nel server Discord di Miracle Parade e il tuo account verrà eliminato."
+    },
+    "friendCard": {
+      "title": "Bacheca amici",
+      "body": "Una scheda amico conserva ciò che ci scrivi ed è pubblica finché non scade o non la elimini."
     }
   },
   "about": {
@@ -1193,6 +1197,10 @@
       "crafting": {
         "title": "Calcolatore di creazione",
         "body": "Scegli mobili, un set intero o piatti e ottieni un'unica lista di tutti i materiali che ti servono."
+      },
+      "friends": {
+        "title": "Bacheca amici",
+        "body": "Condividi il tuo Codice stellare e trova giocatori da aggiungere sul tuo server."
       }
     }
   },
@@ -1604,5 +1612,75 @@
     "noMatch": "Nessun risultato. Controlla l'ortografia o prova un nome più corto.",
     "showMore": "Mostra altri {count}",
     "note": "Gli ingredienti dei piatti sono elencati come li chiama il gioco, quindi un ingrediente generico come Frutta o Verdure indica qualsiasi oggetto di quel tipo."
+  },
+  "friendBoard": {
+    "title": "Bacheca amici",
+    "pageTitle": "Codici amico di Petit Planet: condividi il tuo Codice stellare e trova giocatori da aggiungere",
+    "lead": "Pubblica il tuo Codice stellare perché gli altri giocatori possano aggiungerti o visitare il tuo pianeta, e trova giocatori sul tuo server. Per leggere la bacheca non serve un account.",
+    "rulesTitle": "Regole della bacheca",
+    "rules": {
+      "one": "Una scheda per account. Pubblicando di nuovo la sostituisci.",
+      "expires": "Una scheda viene tolta 14 giorni dopo l'ultimo salvataggio. Salvala di nuovo per tenerla in bacheca.",
+      "links": "Niente link, indirizzi web o menzioni con @.",
+      "kind": "Sii gentile. Le schede che non lo sono vengono rimosse.",
+      "shown": "Una scheda mostra solo ciò che ci scrivi, mai il tuo nome Discord."
+    },
+    "yours": "La tua scheda",
+    "checking": "Controllo del tuo account…",
+    "signInLead": "Accedi con Discord per pubblicare la tua scheda. Il tuo nome Discord non viene mai mostrato in bacheca.",
+    "signIn": "Accedi con Discord",
+    "unavailable": "In questo momento l'accesso non è raggiungibile, quindi non si possono pubblicare schede.",
+    "starCode": "Codice stellare",
+    "starCodeHint": "Il codice che gli altri giocatori inseriscono nel gioco per aggiungerti o farti visita.",
+    "name": "Nome nel gioco (facoltativo)",
+    "server": "Server",
+    "chooseServer": "Scegli un server",
+    "galaxy": "Galassia",
+    "chooseGalaxy": "Scegli una galassia",
+    "note": "Nota (facoltativa)",
+    "notePlaceholder": "Che cosa cerchi?",
+    "post": "Pubblica la mia scheda",
+    "update": "Aggiorna la mia scheda",
+    "saving": "Salvataggio…",
+    "delete": "Elimina la mia scheda",
+    "deleteYes": "Sì, eliminala",
+    "keep": "Tienila",
+    "saved": "La tua scheda è in bacheca.",
+    "deleted": "La tua scheda è stata eliminata.",
+    "expires": "In bacheca fino al {date}. Salvala di nuovo per tenerla più a lungo.",
+    "errors": {
+      "code": "Un Codice stellare ha da 4 a 24 lettere, cifre o trattini.",
+      "server": "Scegli il tuo server.",
+      "galaxy": "Scegli la tua galassia.",
+      "nameLong": "Il nome può avere al massimo 20 caratteri.",
+      "noteLong": "La nota può avere al massimo 120 caratteri.",
+      "characters": "Nomi e note non possono contenere caratteri nascosti o di controllo.",
+      "mention": "Nomi e note non possono contenere menzioni con @.",
+      "link": "Nomi e note non possono contenere link o indirizzi web.",
+      "slow": "Troppi salvataggi. Aspetta un minuto e riprova.",
+      "signedOut": "Non hai più effettuato l'accesso. Accedi di nuovo per salvare.",
+      "refused": "La scheda non è stata accettata. Controllala e riprova.",
+      "failed": "Qualcosa è andato storto. Riprova."
+    },
+    "board": "Schede",
+    "filterServer": "Server",
+    "allServers": "Tutti i server",
+    "filterGalaxy": "Galassia",
+    "allGalaxies": "Tutte le galassie",
+    "count": "{count, plural, one {# scheda} other {# schede}}",
+    "capped": "Sono mostrate le {count} schede più recenti.",
+    "loading": "Caricamento delle schede…",
+    "empty": "Qui non ci sono ancora schede. Pubblica la prima.",
+    "emptyFiltered": "Nessuna scheda corrisponde. Prova un altro server o un'altra galassia.",
+    "unreachable": "In questo momento la bacheca non è raggiungibile.",
+    "retry": "Riprova",
+    "noName": "Giocatore senza nome",
+    "mine": "Tua",
+    "posted": "Pubblicata: {date}",
+    "copy": "Copia il Codice stellare {code}",
+    "copied": "Copiato",
+    "remove": "Rimuovi",
+    "removeYes": "Sì, rimuovila",
+    "removeFailed": "Non è stato possibile rimuovere la scheda. Riprova."
   }
 }
