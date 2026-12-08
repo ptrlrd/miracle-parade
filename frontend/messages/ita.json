@@ -1181,6 +1181,14 @@
       "planner": {
         "title": "Progetta la casa",
         "body": "Disponi i mobili sulla pianta della tua casa e condividila."
+      },
+      "profit": {
+        "title": "Calcolatore di guadagni",
+        "body": "Somma quanto valgono le tue catture, colture, materiali raccoglibili e piatti, con la quotazione del Mercato giornaliero per le colture."
+      },
+      "crafting": {
+        "title": "Calcolatore di creazione",
+        "body": "Scegli mobili, un set intero o piatti e ottieni un'unica lista di tutti i materiali che ti servono."
       }
     }
   },
@@ -1441,5 +1449,101 @@
     "anyTime": "A qualsiasi ora",
     "none": "Tra le voci registrate non c'è nulla in giro con queste condizioni. Prova un'altra ora, un'altra stagione o un altro meteo.",
     "note": "Le voci con un limite di ora, stagione o meteo vengono per prime. Dove i dati di gioco non indicano limiti, la voce è segnata come a qualsiasi ora."
+  },
+  "profit": {
+    "title": "Calcolatore di guadagni",
+    "pageTitle": "Calcolatore di guadagni: a quanto si vendono catture, colture e piatti",
+    "lead": "Scegli ciò che hai, imposta la quantità e scopri a quanto si vende il tutto. Le creature valgono di più con più stelle, e la quotazione del Mercato giornaliero cambia il valore delle colture. Il link nella barra degli indirizzi contiene sempre la tua lista, così puoi condividerlo.",
+    "dough": "Monete",
+    "amount": "{amount} {currency}",
+    "total": "Totale",
+    "pieces": "{count, plural, =0 {Ancora niente da vendere} one {# oggetto da vendere} other {# oggetti da vendere}}",
+    "unknownNote": "{count, plural, one {# oggetto non ha un prezzo di vendita registrato ed è escluso} other {# oggetti non hanno un prezzo di vendita registrato e sono esclusi}} dal totale.",
+    "market": "Quotazione del Mercato giornaliero per le colture",
+    "percent": "{percent}%",
+    "marketPresets": "Quotazioni comuni",
+    "marketNote": "Il Mercato giornaliero paga una coltura tra la metà e il doppio del prezzo base. Imposta qui la quotazione di oggi. Cambia solo le colture che hanno un prezzo del Mercato giornaliero registrato; tutto il resto resta al prezzo base.",
+    "marketTag": "Mercato giornaliero {percent}%",
+    "noMarket": "Nessun prezzo del Mercato giornaliero registrato, contato al prezzo base",
+    "yourItems": "I tuoi oggetti",
+    "empty": "Ancora niente qui. Aggiungi ciò che hai dalla lista degli oggetti.",
+    "jumpToAdd": "Vai alla lista",
+    "copyLink": "Copia il link",
+    "copied": "Link copiato",
+    "clear": "Svuota",
+    "each": "{price} l'uno",
+    "noPrice": "Nessun prezzo registrato",
+    "priceRange": "Da {low} a {high}",
+    "stars": "{count, plural, one {# stella} other {# stelle}}",
+    "starsFor": "Stelle di {name}",
+    "quantity": "Quantità di {name}",
+    "less": "Uno in meno: {name}",
+    "more": "Uno in più: {name}",
+    "remove": "Rimuovi {name}",
+    "add": "Aggiungi oggetti",
+    "addNamed": "Aggiungi {name}",
+    "inList": "{count} nella tua lista",
+    "view": "Mostra",
+    "views": {
+      "all": "Tutti gli oggetti",
+      "best": "I più redditizi"
+    },
+    "search": "Cerca qualcosa da vendere",
+    "category": "Categoria",
+    "allCategories": "Tutto",
+    "categories": {
+      "fish": "Pesci",
+      "bug": "Insetti",
+      "critter": "Animali",
+      "crop": "Colture",
+      "forage": "Materiali raccoglibili",
+      "dish": "Piatti",
+      "furniture": "Arredamento"
+    },
+    "count": "{count, plural, one {# oggetto} other {# oggetti}}",
+    "noMatch": "Nessun risultato. Controlla l'ortografia o prova un nome più corto.",
+    "showMore": "Mostra altri {count}",
+    "bestNote": "I cinque oggetti con il prezzo di vendita base più alto in ogni categoria. Le creature sono ordinate in base al prezzo a una stella."
+  },
+  "crafting": {
+    "title": "Calcolatore di creazione",
+    "pageTitle": "Calcolatore di creazione: tutti i materiali per i tuoi mobili e piatti",
+    "lead": "Scegli i mobili e i piatti che vuoi creare, imposta la quantità e ottieni un'unica lista di tutti i materiali che ti servono. Puoi aggiungere un intero set di mobili in una volta. Il link nella barra degli indirizzi contiene sempre la tua lista, così puoi condividerlo.",
+    "dough": "Monete",
+    "amount": "{amount} {currency}",
+    "yourList": "La tua lista",
+    "empty": "Ancora niente qui. Aggiungi dalla lista qualcosa da creare.",
+    "jumpToAdd": "Vai alla lista",
+    "copyLink": "Copia il link",
+    "copied": "Link copiato",
+    "clear": "Svuota",
+    "quantity": "Quantità di {name}",
+    "less": "Uno in meno: {name}",
+    "more": "Uno in più: {name}",
+    "remove": "Rimuovi {name}",
+    "materials": "Materiali necessari",
+    "noMaterials": "I tuoi materiali compaiono qui quando aggiungi qualcosa da creare.",
+    "crafted": "{count, plural, one {Per # oggetto da creare} other {Per # oggetti da creare}}",
+    "shopTotal": "Prezzo in negozio dei materiali venduti nei negozi: {price}",
+    "notSold": "{count, plural, one {# materiale non è venduto in nessun negozio registrato e va raccolto} other {# materiali non sono venduti in nessun negozio registrato e vanno raccolti}}.",
+    "noneSold": "Nessun negozio registrato vende questi materiali, quindi non c'è un prezzo in negozio da sommare. Vanno raccolti.",
+    "add": "Aggiungi cose da creare",
+    "addNamed": "Aggiungi {name}",
+    "inList": "{count} nella tua lista",
+    "addSet": "Aggiungi un intero set di mobili",
+    "addPieces": "{count, plural, one {Aggiungi # mobile} other {Aggiungi # mobili}}",
+    "setNote": "{count} dei {size} mobili di questo set hanno una ricetta di creazione registrata.",
+    "search": "Cerca qualcosa da creare",
+    "type": "Tipo",
+    "allTypes": "Tutto",
+    "types": {
+      "furniture": "Arredamento",
+      "dish": "Piatti",
+      "other": "Altre Carte ispirazione"
+    },
+    "count": "{count, plural, one {# ricetta} other {# ricette}}",
+    "noMatch": "Nessun risultato. Controlla l'ortografia o prova un nome più corto.",
+    "showMore": "Mostra altri {count}",
+    "note": "Gli ingredienti dei piatti sono elencati come li chiama il gioco, quindi un ingrediente generico come Frutta o Verdure indica qualsiasi oggetto di quel tipo."
   }
 }

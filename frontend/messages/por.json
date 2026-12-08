@@ -1181,6 +1181,14 @@
       "planner": {
         "title": "Planejador de casa",
         "body": "Disponha móveis na planta da sua casa e compartilhe."
+      },
+      "profit": {
+        "title": "Calculadora de lucro",
+        "body": "Some quanto rendem suas capturas, plantações, itens de coleta e pratos, com a cotação da Feira Verde para as plantações."
+      },
+      "crafting": {
+        "title": "Calculadora de fabricação",
+        "body": "Escolha móveis, um conjunto inteiro ou pratos e receba uma lista única com todos os materiais necessários."
       }
     }
   },
@@ -1441,5 +1449,101 @@
     "anyTime": "Qualquer horário",
     "none": "Nada do que está registrado aparece nessas condições. Tente outro horário, estação ou clima.",
     "note": "As entradas com limite de horário, estação ou clima vêm primeiro. Quando os dados do jogo não indicam limite, a entrada aparece como qualquer horário."
+  },
+  "profit": {
+    "title": "Calculadora de lucro",
+    "pageTitle": "Calculadora de lucro: por quanto vendem suas capturas, plantações e pratos",
+    "lead": "Escolha o que você tem, defina a quantidade e veja por quanto tudo é vendido. As criaturas valem mais com mais estrelas, e a cotação da Feira Verde muda o valor das plantações. O link na barra de endereço sempre guarda a sua lista, então você pode compartilhá-lo.",
+    "dough": "Dindim",
+    "amount": "{amount} {currency}",
+    "total": "Total",
+    "pieces": "{count, plural, =0 {Nada para vender ainda} one {# item para vender} other {# itens para vender}}",
+    "unknownNote": "{count, plural, one {# item não tem preço de venda registrado e fica} other {# itens não têm preço de venda registrado e ficam}} fora do total.",
+    "market": "Cotação da Feira Verde para plantações",
+    "percent": "{percent}%",
+    "marketPresets": "Cotações comuns",
+    "marketNote": "A Feira Verde paga entre a metade e o dobro do preço base de uma plantação. Defina aqui a cotação de hoje. Ela só muda as plantações que têm um preço da Feira Verde registrado; todo o resto fica no preço base.",
+    "marketTag": "Feira Verde {percent}%",
+    "noMarket": "Sem preço da Feira Verde registrado, contado pelo preço base",
+    "yourItems": "Seus itens",
+    "empty": "Nada aqui ainda. Adicione o que você tem pela lista de itens.",
+    "jumpToAdd": "Ir para a lista",
+    "copyLink": "Copiar link",
+    "copied": "Link copiado",
+    "clear": "Limpar",
+    "each": "{price} cada",
+    "noPrice": "Sem preço registrado",
+    "priceRange": "{low} a {high}",
+    "stars": "{count, plural, one {# estrela} other {# estrelas}}",
+    "starsFor": "Estrelas de {name}",
+    "quantity": "Quantidade de {name}",
+    "less": "Um a menos de {name}",
+    "more": "Um a mais de {name}",
+    "remove": "Remover {name}",
+    "add": "Adicionar itens",
+    "addNamed": "Adicionar {name}",
+    "inList": "{count} na sua lista",
+    "view": "Mostrar",
+    "views": {
+      "all": "Todos os itens",
+      "best": "Mais valiosos"
+    },
+    "search": "Busque algo para vender",
+    "category": "Categoria",
+    "allCategories": "Tudo",
+    "categories": {
+      "fish": "Peixes",
+      "bug": "Insetos",
+      "critter": "Animais",
+      "crop": "Plantações",
+      "forage": "Itens de coleta",
+      "dish": "Pratos",
+      "furniture": "Móveis"
+    },
+    "count": "{count, plural, one {# item} other {# itens}}",
+    "noMatch": "Nada encontrado. Confira a grafia ou tente um nome mais curto.",
+    "showMore": "Mostrar mais {count}",
+    "bestNote": "Os cinco itens com o maior preço de venda base em cada categoria. As criaturas são ordenadas pelo preço com uma estrela."
+  },
+  "crafting": {
+    "title": "Calculadora de fabricação",
+    "pageTitle": "Calculadora de fabricação: todos os materiais para seus móveis e pratos",
+    "lead": "Escolha os móveis e pratos que você quer fazer, defina a quantidade e receba uma lista única com todos os materiais necessários. Você pode adicionar um conjunto de móveis inteiro de uma vez. O link na barra de endereço sempre guarda a sua lista, então você pode compartilhá-lo.",
+    "dough": "Dindim",
+    "amount": "{amount} {currency}",
+    "yourList": "Sua lista",
+    "empty": "Nada aqui ainda. Adicione algo para fabricar pela lista.",
+    "jumpToAdd": "Ir para a lista",
+    "copyLink": "Copiar link",
+    "copied": "Link copiado",
+    "clear": "Limpar",
+    "quantity": "Quantidade de {name}",
+    "less": "Um a menos de {name}",
+    "more": "Um a mais de {name}",
+    "remove": "Remover {name}",
+    "materials": "Materiais necessários",
+    "noMaterials": "Seus materiais aparecem aqui assim que você adicionar algo para fabricar.",
+    "crafted": "{count, plural, one {Para fabricar # item} other {Para fabricar # itens}}",
+    "shopTotal": "Preço na loja dos materiais vendidos em lojas: {price}",
+    "notSold": "{count, plural, one {# material não é vendido em nenhuma loja registrada e precisa ser coletado} other {# materiais não são vendidos em nenhuma loja registrada e precisam ser coletados}}.",
+    "noneSold": "Nenhuma loja registrada vende esses materiais, então não há preço na loja para somar. Eles precisam ser coletados.",
+    "add": "Adicionar coisas para fabricar",
+    "addNamed": "Adicionar {name}",
+    "inList": "{count} na sua lista",
+    "addSet": "Adicionar um conjunto de móveis inteiro",
+    "addPieces": "{count, plural, one {Adicionar # móvel} other {Adicionar # móveis}}",
+    "setNote": "{count} dos {size} móveis deste conjunto têm uma receita de fabricação registrada.",
+    "search": "Busque algo para fabricar",
+    "type": "Tipo",
+    "allTypes": "Tudo",
+    "types": {
+      "furniture": "Móveis",
+      "dish": "Pratos",
+      "other": "Outros InspiraCards"
+    },
+    "count": "{count, plural, one {# receita} other {# receitas}}",
+    "noMatch": "Nada encontrado. Confira a grafia ou tente um nome mais curto.",
+    "showMore": "Mostrar mais {count}",
+    "note": "Os ingredientes dos pratos aparecem como o jogo os chama, então um ingrediente amplo como Fruta ou Vegetais significa qualquer item desse tipo."
   }
 }

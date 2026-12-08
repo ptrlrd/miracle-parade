@@ -1181,6 +1181,14 @@
       "planner": {
         "title": "Lên kế hoạch nhà",
         "body": "Sắp xếp nội thất trên sơ đồ mặt bằng ngôi nhà của bạn và chia sẻ nó."
+      },
+      "profit": {
+        "title": "Tính tiền bán hàng",
+        "body": "Cộng tiền bán những gì bạn bắt được, cây trồng, vật thu thập và món ăn, kèm tỷ giá Chợ Xanh cho cây trồng."
+      },
+      "crafting": {
+        "title": "Tính nguyên liệu chế tạo",
+        "body": "Chọn nội thất, cả một bộ hoặc món ăn để nhận một danh sách gồm mọi nguyên liệu bạn cần."
       }
     }
   },
@@ -1441,5 +1449,101 @@
     "anyTime": "Mọi lúc",
     "none": "Không có mục nào đã ghi nhận xuất hiện với các điều kiện này. Hãy thử giờ, mùa hoặc thời tiết khác.",
     "note": "Các mục có giới hạn về giờ, mùa hoặc thời tiết được xếp trước. Khi dữ liệu trò chơi không ghi giới hạn nào, mục đó được ghi là mọi lúc."
+  },
+  "profit": {
+    "title": "Tính tiền bán hàng",
+    "pageTitle": "Tính tiền bán hàng: sinh vật bắt được, cây trồng và món ăn bán được bao nhiêu",
+    "lead": "Chọn những gì bạn có, đặt số lượng và xem tất cả bán được bao nhiêu. Sinh vật càng nhiều sao càng bán được giá, còn tỷ giá Chợ Xanh làm thay đổi giá trị cây trồng. Liên kết trên thanh địa chỉ luôn giữ danh sách của bạn, nên bạn có thể chia sẻ nó.",
+    "dough": "Xu",
+    "amount": "{amount} {currency}",
+    "total": "Tổng",
+    "pieces": "{count, plural, =0 {Chưa có gì để bán} other {# món để bán}}",
+    "unknownNote": "{count, plural, other {# món}} chưa ghi nhận giá bán nên không được tính vào tổng.",
+    "market": "Tỷ giá Chợ Xanh cho cây trồng",
+    "percent": "{percent}%",
+    "marketPresets": "Tỷ giá thường gặp",
+    "marketNote": "Chợ Xanh trả từ một nửa đến gấp đôi giá gốc cho một loại cây trồng. Đặt tỷ giá hôm nay tại đây. Nó chỉ thay đổi những cây trồng đã ghi nhận giá Chợ Xanh; mọi thứ khác vẫn giữ giá gốc.",
+    "marketTag": "Chợ Xanh {percent}%",
+    "noMarket": "Chưa ghi nhận giá Chợ Xanh, tính theo giá gốc",
+    "yourItems": "Vật phẩm của bạn",
+    "empty": "Chưa có gì ở đây. Thêm những gì bạn có từ danh sách vật phẩm.",
+    "jumpToAdd": "Đến danh sách",
+    "copyLink": "Sao chép liên kết",
+    "copied": "Đã sao chép liên kết",
+    "clear": "Xóa",
+    "each": "{price} mỗi món",
+    "noPrice": "Chưa ghi nhận giá",
+    "priceRange": "{low} đến {high}",
+    "stars": "{count, plural, other {# sao}}",
+    "starsFor": "Số sao của {name}",
+    "quantity": "Số lượng {name}",
+    "less": "Bớt một {name}",
+    "more": "Thêm một {name}",
+    "remove": "Gỡ bỏ {name}",
+    "add": "Thêm vật phẩm",
+    "addNamed": "Thêm {name}",
+    "inList": "{count} trong danh sách của bạn",
+    "view": "Hiển thị",
+    "views": {
+      "all": "Tất cả vật phẩm",
+      "best": "Bán được giá nhất"
+    },
+    "search": "Tìm thứ để bán",
+    "category": "Danh mục",
+    "allCategories": "Tất cả",
+    "categories": {
+      "fish": "Cá",
+      "bug": "Côn trùng",
+      "critter": "Động vật",
+      "crop": "Cây trồng",
+      "forage": "Vật thu thập",
+      "dish": "Món ăn",
+      "furniture": "Nội thất"
+    },
+    "count": "{count, plural, other {# vật phẩm}}",
+    "noMatch": "Không có gì khớp. Hãy kiểm tra chính tả hoặc thử tên ngắn hơn.",
+    "showMore": "Xem thêm {count}",
+    "bestNote": "Năm vật phẩm có giá bán gốc cao nhất trong mỗi danh mục. Sinh vật được xếp hạng theo giá một sao."
+  },
+  "crafting": {
+    "title": "Tính nguyên liệu chế tạo",
+    "pageTitle": "Tính nguyên liệu chế tạo: mọi nguyên liệu cho nội thất và món ăn của bạn",
+    "lead": "Chọn nội thất và món ăn bạn muốn làm, đặt số lượng và nhận một danh sách gồm mọi nguyên liệu bạn cần. Bạn có thể thêm cả một bộ nội thất cùng lúc. Liên kết trên thanh địa chỉ luôn giữ danh sách của bạn, nên bạn có thể chia sẻ nó.",
+    "dough": "Xu",
+    "amount": "{amount} {currency}",
+    "yourList": "Danh sách của bạn",
+    "empty": "Chưa có gì ở đây. Thêm thứ cần chế tạo từ danh sách.",
+    "jumpToAdd": "Đến danh sách",
+    "copyLink": "Sao chép liên kết",
+    "copied": "Đã sao chép liên kết",
+    "clear": "Xóa",
+    "quantity": "Số lượng {name}",
+    "less": "Bớt một {name}",
+    "more": "Thêm một {name}",
+    "remove": "Gỡ bỏ {name}",
+    "materials": "Nguyên liệu cần có",
+    "noMaterials": "Nguyên liệu sẽ hiện ở đây khi bạn thêm thứ cần chế tạo.",
+    "crafted": "{count, plural, other {Để chế tạo # món}}",
+    "shopTotal": "Giá cửa hàng của những nguyên liệu có bán ở cửa hàng: {price}",
+    "notSold": "{count, plural, other {# nguyên liệu}} chưa ghi nhận cửa hàng nào bán và phải tự thu thập.",
+    "noneSold": "Chưa ghi nhận cửa hàng nào bán các nguyên liệu này, nên không có giá cửa hàng để cộng. Bạn phải tự thu thập chúng.",
+    "add": "Thêm thứ cần chế tạo",
+    "addNamed": "Thêm {name}",
+    "inList": "{count} trong danh sách của bạn",
+    "addSet": "Thêm cả một bộ nội thất",
+    "addPieces": "{count, plural, other {Thêm # món}}",
+    "setNote": "{count} trong số {size} món của bộ này đã ghi nhận công thức chế tạo.",
+    "search": "Tìm thứ cần chế tạo",
+    "type": "Loại",
+    "allTypes": "Tất cả",
+    "types": {
+      "furniture": "Nội thất",
+      "dish": "Món ăn",
+      "other": "Thẻ Tạo khác"
+    },
+    "count": "{count, plural, other {# công thức}}",
+    "noMatch": "Không có gì khớp. Hãy kiểm tra chính tả hoặc thử tên ngắn hơn.",
+    "showMore": "Xem thêm {count}",
+    "note": "Nguyên liệu của món ăn được ghi theo đúng tên trong trò chơi, nên một nguyên liệu chung như Quả hoặc Rau Củ nghĩa là bất kỳ vật phẩm nào thuộc loại đó."
   }
 }

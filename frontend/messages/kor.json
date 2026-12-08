@@ -1181,6 +1181,14 @@
       "planner": {
         "title": "집 플래너",
         "body": "집 평면도에 가구를 배치하고 공유해 보세요."
+      },
+      "profit": {
+        "title": "수익 계산기",
+        "body": "잡은 생물, 작물, 채집 재료, 요리의 판매가를 합산해 보세요. 작물은 채소 시장 시세로 계산할 수 있어요."
+      },
+      "crafting": {
+        "title": "제작 계산기",
+        "body": "가구, 세트 전체 또는 요리를 고르면 필요한 재료를 하나의 목록으로 보여 줍니다."
       }
     }
   },
@@ -1441,5 +1449,101 @@
     "anyTime": "언제든지",
     "none": "기록된 항목 중 이 조건에서 만날 수 있는 것이 없습니다. 다른 시간, 계절 또는 날씨를 골라 보세요.",
     "note": "시간, 계절, 날씨 제한이 있는 항목이 먼저 나옵니다. 게임 데이터에 제한이 없는 항목은 언제든지로 표시됩니다."
+  },
+  "profit": {
+    "title": "수익 계산기",
+    "pageTitle": "수익 계산기: 잡은 생물, 작물, 요리의 판매가",
+    "lead": "가진 것을 고르고 수량을 정하면 모두 얼마에 팔리는지 볼 수 있어요. 생물은 별이 많을수록 비싸게 팔리고, 채소 시장 시세에 따라 작물의 가치가 달라집니다. 주소 표시줄의 링크에 항상 내 목록이 담겨 있어 그대로 공유할 수 있어요.",
+    "dough": "코인",
+    "amount": "{amount} {currency}",
+    "total": "합계",
+    "pieces": "{count, plural, =0 {아직 팔 것이 없습니다} other {팔 물건 #개}}",
+    "unknownNote": "{count, plural, other {#개}}는 기록된 판매가가 없어 합계에서 제외되었습니다.",
+    "market": "작물 채소 시장 시세",
+    "percent": "{percent}%",
+    "marketPresets": "자주 쓰는 시세",
+    "marketNote": "채소 시장은 작물을 기본 가격의 절반에서 두 배 사이로 매입합니다. 오늘의 시세를 여기에 설정하세요. 채소 시장 가격이 기록된 작물에만 적용되며, 나머지는 기본 가격 그대로입니다.",
+    "marketTag": "채소 시장 {percent}%",
+    "noMarket": "기록된 채소 시장 가격이 없어 기본 가격으로 계산",
+    "yourItems": "내 아이템",
+    "empty": "아직 아무것도 없습니다. 아이템 목록에서 가진 것을 추가하세요.",
+    "jumpToAdd": "목록으로 이동",
+    "copyLink": "링크 복사",
+    "copied": "링크를 복사했습니다",
+    "clear": "비우기",
+    "each": "개당 {price}",
+    "noPrice": "기록된 가격 없음",
+    "priceRange": "{low}~{high}",
+    "stars": "{count, plural, other {별 #개}}",
+    "starsFor": "{name}의 별",
+    "quantity": "{name} 수량",
+    "less": "{name} 하나 줄이기",
+    "more": "{name} 하나 늘리기",
+    "remove": "{name} 제거",
+    "add": "아이템 추가",
+    "addNamed": "{name} 추가",
+    "inList": "내 목록에 {count}개",
+    "view": "표시",
+    "views": {
+      "all": "모든 아이템",
+      "best": "비싸게 팔리는 것"
+    },
+    "search": "팔 물건 검색",
+    "category": "카테고리",
+    "allCategories": "전체",
+    "categories": {
+      "fish": "물고기",
+      "bug": "곤충",
+      "critter": "동물",
+      "crop": "작물",
+      "forage": "채집 재료",
+      "dish": "요리",
+      "furniture": "가구"
+    },
+    "count": "{count, plural, other {아이템 #개}}",
+    "noMatch": "일치하는 것이 없습니다. 철자를 확인하거나 더 짧은 이름으로 검색해 보세요.",
+    "showMore": "{count}개 더 보기",
+    "bestNote": "카테고리별로 기본 판매가가 가장 높은 아이템 다섯 개입니다. 생물은 별 1개 가격을 기준으로 순위를 매깁니다."
+  },
+  "crafting": {
+    "title": "제작 계산기",
+    "pageTitle": "제작 계산기: 가구와 요리에 필요한 모든 재료",
+    "lead": "만들고 싶은 가구와 요리를 고르고 수량을 정하면 필요한 재료를 하나의 목록으로 보여 줍니다. 가구 세트 전체를 한 번에 추가할 수도 있어요. 주소 표시줄의 링크에 항상 내 목록이 담겨 있어 그대로 공유할 수 있어요.",
+    "dough": "코인",
+    "amount": "{amount} {currency}",
+    "yourList": "내 목록",
+    "empty": "아직 아무것도 없습니다. 목록에서 제작할 것을 추가하세요.",
+    "jumpToAdd": "목록으로 이동",
+    "copyLink": "링크 복사",
+    "copied": "링크를 복사했습니다",
+    "clear": "비우기",
+    "quantity": "{name} 수량",
+    "less": "{name} 하나 줄이기",
+    "more": "{name} 하나 늘리기",
+    "remove": "{name} 제거",
+    "materials": "필요한 재료",
+    "noMaterials": "제작할 것을 추가하면 필요한 재료가 여기에 표시됩니다.",
+    "crafted": "{count, plural, other {#개 제작 기준}}",
+    "shopTotal": "상점에서 파는 재료의 상점 가격: {price}",
+    "notSold": "{count, plural, other {재료 #종}}은 기록된 상점에서 팔지 않아 직접 모아야 합니다.",
+    "noneSold": "이 재료를 파는 상점 기록이 없어 합산할 상점 가격이 없습니다. 직접 모아야 합니다.",
+    "add": "제작할 것 추가",
+    "addNamed": "{name} 추가",
+    "inList": "내 목록에 {count}개",
+    "addSet": "가구 세트 전체 추가",
+    "addPieces": "{count, plural, other {#개 추가}}",
+    "setNote": "이 세트의 {size}개 중 {count}개에 제작 레시피가 기록되어 있습니다.",
+    "search": "제작할 것 검색",
+    "type": "종류",
+    "allTypes": "전체",
+    "types": {
+      "furniture": "가구",
+      "dish": "요리",
+      "other": "기타 아이디어 카드"
+    },
+    "count": "{count, plural, other {레시피 #개}}",
+    "noMatch": "일치하는 것이 없습니다. 철자를 확인하거나 더 짧은 이름으로 검색해 보세요.",
+    "showMore": "{count}개 더 보기",
+    "note": "요리 재료는 게임에 표시된 이름 그대로 나옵니다. 과일이나 야채 같은 넓은 범위의 재료는 그 종류의 아이템이면 무엇이든 된다는 뜻이에요."
   }
 }

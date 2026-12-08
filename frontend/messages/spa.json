@@ -1181,6 +1181,14 @@
       "planner": {
         "title": "Planificador de casa",
         "body": "Coloca muebles en el plano de tu casa y compártelo."
+      },
+      "profit": {
+        "title": "Calculadora de ganancias",
+        "body": "Suma lo que valen tus capturas, cultivos, recolectables y platos, con la cotización del mercado verde para los cultivos."
+      },
+      "crafting": {
+        "title": "Calculadora de fabricación",
+        "body": "Elige muebles, un conjunto entero o platos y obtén una sola lista con todos los materiales que necesitas."
       }
     }
   },
@@ -1441,5 +1449,101 @@
     "anyTime": "A cualquier hora",
     "none": "Nada de lo registrado está disponible en estas condiciones. Prueba con otra hora, otra temporada u otro clima.",
     "note": "Las entradas con un límite de hora, temporada o clima aparecen primero. Cuando los datos del juego no indican ningún límite, la entrada figura como a cualquier hora."
+  },
+  "profit": {
+    "title": "Calculadora de ganancias",
+    "pageTitle": "Calculadora de ganancias: por cuánto se venden tus capturas, cultivos y platos",
+    "lead": "Elige lo que tienes, indica la cantidad y mira por cuánto se vende todo. Las criaturas se venden por más cuantas más estrellas tienen, y la cotización del mercado verde cambia lo que valen los cultivos. El enlace de la barra de direcciones siempre contiene tu lista, así que puedes compartirlo.",
+    "dough": "Monedas",
+    "amount": "{amount} {currency}",
+    "total": "Total",
+    "pieces": "{count, plural, =0 {Todavía no hay nada que vender} one {# objeto para vender} other {# objetos para vender}}",
+    "unknownNote": "{count, plural, one {# objeto no tiene precio de venta registrado y queda} other {# objetos no tienen precio de venta registrado y quedan}} fuera del total.",
+    "market": "Cotización del mercado verde para los cultivos",
+    "percent": "{percent} %",
+    "marketPresets": "Cotizaciones habituales",
+    "marketNote": "El mercado verde paga por un cultivo entre la mitad y el doble de su precio base. Indica aquí la cotización de hoy. Solo cambia los cultivos que tienen un precio de mercado verde registrado; todo lo demás se queda en su precio base.",
+    "marketTag": "Mercado verde {percent} %",
+    "noMarket": "Sin precio de mercado verde registrado, se cuenta al precio base",
+    "yourItems": "Tus objetos",
+    "empty": "Todavía no hay nada aquí. Añade lo que tienes desde la lista de objetos.",
+    "jumpToAdd": "Ir a la lista",
+    "copyLink": "Copiar enlace",
+    "copied": "Enlace copiado",
+    "clear": "Vaciar",
+    "each": "{price} cada uno",
+    "noPrice": "Sin precio registrado",
+    "priceRange": "De {low} a {high}",
+    "stars": "{count, plural, one {# estrella} other {# estrellas}}",
+    "starsFor": "Estrellas de {name}",
+    "quantity": "Cantidad de {name}",
+    "less": "Uno menos de {name}",
+    "more": "Uno más de {name}",
+    "remove": "Quitar {name}",
+    "add": "Añadir objetos",
+    "addNamed": "Añadir {name}",
+    "inList": "{count} en tu lista",
+    "view": "Mostrar",
+    "views": {
+      "all": "Todos los objetos",
+      "best": "Los que más valen"
+    },
+    "search": "Busca algo para vender",
+    "category": "Categoría",
+    "allCategories": "Todo",
+    "categories": {
+      "fish": "Peces",
+      "bug": "Insectos",
+      "critter": "Animales",
+      "crop": "Cultivos",
+      "forage": "Recolectables",
+      "dish": "Platos",
+      "furniture": "Muebles"
+    },
+    "count": "{count, plural, one {# objeto} other {# objetos}}",
+    "noMatch": "No hay coincidencias. Revisa la ortografía o prueba con un nombre más corto.",
+    "showMore": "Mostrar {count} más",
+    "bestNote": "Los cinco objetos con el precio de venta base más alto de cada categoría. Las criaturas se ordenan por su precio con una estrella."
+  },
+  "crafting": {
+    "title": "Calculadora de fabricación",
+    "pageTitle": "Calculadora de fabricación: todos los materiales para tus muebles y platos",
+    "lead": "Elige los muebles y platos que quieres hacer, indica la cantidad y obtén una sola lista con todos los materiales que necesitas. Puedes añadir un conjunto de muebles entero de una vez. El enlace de la barra de direcciones siempre contiene tu lista, así que puedes compartirlo.",
+    "dough": "Monedas",
+    "amount": "{amount} {currency}",
+    "yourList": "Tu lista",
+    "empty": "Todavía no hay nada aquí. Añade algo para fabricar desde la lista.",
+    "jumpToAdd": "Ir a la lista",
+    "copyLink": "Copiar enlace",
+    "copied": "Enlace copiado",
+    "clear": "Vaciar",
+    "quantity": "Cantidad de {name}",
+    "less": "Uno menos de {name}",
+    "more": "Uno más de {name}",
+    "remove": "Quitar {name}",
+    "materials": "Materiales necesarios",
+    "noMaterials": "Tus materiales aparecerán aquí cuando añadas algo para fabricar.",
+    "crafted": "{count, plural, one {Para fabricar # objeto} other {Para fabricar # objetos}}",
+    "shopTotal": "Precio en tienda de los materiales que se venden en tiendas: {price}",
+    "notSold": "{count, plural, one {# material no se vende en ninguna tienda registrada y hay que recolectarlo} other {# materiales no se venden en ninguna tienda registrada y hay que recolectarlos}}.",
+    "noneSold": "Ninguna tienda registrada vende estos materiales, así que no hay precio en tienda que sumar. Hay que recolectarlos.",
+    "add": "Añadir cosas para fabricar",
+    "addNamed": "Añadir {name}",
+    "inList": "{count} en tu lista",
+    "addSet": "Añadir un conjunto de muebles entero",
+    "addPieces": "{count, plural, one {Añadir # mueble} other {Añadir # muebles}}",
+    "setNote": "{count} de los {size} muebles de este conjunto tienen una receta de fabricación registrada.",
+    "search": "Busca algo para fabricar",
+    "type": "Tipo",
+    "allTypes": "Todo",
+    "types": {
+      "furniture": "Muebles",
+      "dish": "Platos",
+      "other": "Otras inspotarjetas"
+    },
+    "count": "{count, plural, one {# receta} other {# recetas}}",
+    "noMatch": "No hay coincidencias. Revisa la ortografía o prueba con un nombre más corto.",
+    "showMore": "Mostrar {count} más",
+    "note": "Los ingredientes de los platos aparecen tal como los nombra el juego, así que un ingrediente general como Fruta o Verduras significa cualquier objeto de ese tipo."
   }
 }
