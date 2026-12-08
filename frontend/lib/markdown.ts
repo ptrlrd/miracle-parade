@@ -13,16 +13,42 @@ export interface TocEntry {
   title: string;
 }
 
+const FAQ_MARKER = /\s*\{#faq\}\s*$/i;
+const FAQ_TITLES = new Set(["faq", "questions", "frequently asked questions"]);
+
+interface HeadingLine {
+  level: number;
+  title: string;
+  faq: boolean;
+}
+
+function inlineText(text: string): string {
+  return text.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/[*_`]/g, "");
+}
+
+function headingLine(line: string): HeadingLine | null {
+  const match = /^(#{1,6})\s+(.+?)\s*#*\s*$/.exec(line);
+  if (!match) return null;
+  const level = match[1].length;
+  const marked = level === 2 && FAQ_MARKER.test(match[2]);
+  const title = inlineText(marked ? match[2].replace(FAQ_MARKER, "") : match[2]).trim();
+  if (!title) return null;
+  return { level, title, faq: marked || (level <= 2 && FAQ_TITLES.has(title.toLowerCase())) };
+}
+
+function togglesFence(line: string): boolean {
+  return /^\s*(```|~~~)/.test(line);
+}
+
 export function tableOfContents(markdown: string): TocEntry[] {
   const out: TocEntry[] = [];
   let fenced = false;
   for (const line of markdown.split("\n")) {
-    if (/^\s*(```|~~~)/.test(line)) fenced = !fenced;
+    if (togglesFence(line)) fenced = !fenced;
     if (fenced) continue;
-    const match = /^#{1,2}\s+(.+?)\s*#*\s*$/.exec(line);
-    if (!match) continue;
-    const title = match[1].replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/[*_`]/g, "");
-    out.push({ id: headingId(title), title });
+    const heading = headingLine(line);
+    if (!heading || heading.level > 2) continue;
+    out.push({ id: headingId(heading.title), title: heading.title });
   }
   return out;
 }
@@ -46,7 +72,7 @@ export function splitSections(markdown: string): { intro: string; sections: Mark
   const sections: (MarkdownSection & { lines: string[] })[] = [];
   let fenced = false;
   for (const line of markdown.split("\n")) {
-    if (/^\s*(```|~~~)/.test(line)) fenced = !fenced;
+    if (togglesFence(line)) fenced = !fenced;
     const heading = fenced ? null : tableOfContents(line)[0];
     if (heading) sections.push({ ...heading, body: "", lines: [] });
     else (sections.at(-1)?.lines ?? intro).push(line);
@@ -56,6 +82,73 @@ export function splitSections(markdown: string): { intro: string; sections: Mark
     sections: sections.map(({ lines, ...section }) => ({
       ...section,
       body: lines.join("\n").trim(),
+    })),
+  };
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface FaqSection extends TocEntry {
+  intro: string;
+  items: FaqItem[];
+}
+
+export interface FaqSplit {
+  before: string;
+  faq: FaqSection | null;
+  after: string;
+}
+
+export function splitFaq(markdown: string): FaqSplit {
+  const before: string[] = [];
+  const intro: string[] = [];
+  const after: string[] = [];
+  const items: { question: string; lines: string[] }[] = [];
+  let found: TocEntry | null = null;
+  let closed = false;
+  let fenced = false;
+  for (const line of markdown.split("\n")) {
+    if (togglesFence(line)) fenced = !fenced;
+    const heading = fenced || closed ? null : headingLine(line);
+    if (!found) {
+      if (heading?.faq) found = { id: headingId(heading.title), title: heading.title };
+      else before.push(line);
+    } else if (closed) {
+      after.push(line);
+    } else if (heading && heading.level <= 2) {
+      closed = true;
+      after.push(line);
+    } else if (heading?.level === 3) {
+      items.push({ question: heading.title, lines: [] });
+    } else {
+      (items.at(-1)?.lines ?? intro).push(line);
+    }
+  }
+  if (!found) return { before: markdown, faq: null, after: "" };
+  return {
+    before: before.join("\n").trim(),
+    faq: {
+      ...found,
+      intro: intro.join("\n").trim(),
+      items: items
+        .map(({ question, lines }) => ({ question, answer: lines.join("\n").trim() }))
+        .filter((item) => item.answer),
+    },
+    after: after.join("\n").trim(),
+  };
+}
+
+export function faqPageData(items: FaqItem[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: plainText(item.answer) },
     })),
   };
 }

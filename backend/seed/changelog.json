@@ -6,6 +6,13 @@
       {
         "date": "2026-12-07",
         "title": {
+          "eng": "Guides: frequently asked questions open as tap-to-expand answers"
+        },
+        "href": "/guides"
+      },
+      {
+        "date": "2026-12-07",
+        "title": {
           "eng": "Omni Gallery: filter by time of day to see what is out at any hour or right now"
         },
         "href": "/gallery"

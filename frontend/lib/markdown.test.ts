@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { headingId, splitSections, tableOfContents } from "./markdown";
+import { faqPageData, headingId, splitFaq, splitSections, tableOfContents } from "./markdown";
 
 describe("markdown helpers", () => {
   it("makes anchors from headings, Japanese included", () => {
@@ -25,5 +25,113 @@ describe("markdown helpers", () => {
       ],
     });
     expect(splitSections("Just a note.")).toEqual({ intro: "Just a note.", sections: [] });
+  });
+
+  it("leaves a text without a FAQ section untouched", () => {
+    const text = "Intro.\n\n## Steps\n\n### One\n\nDo it.\n\n## Can I ask?\n\nYes.";
+    expect(splitFaq(text)).toEqual({ before: text, faq: null, after: "" });
+  });
+
+  it("reads the questions and answers of a FAQ section and keeps the text around it", () => {
+    const text = [
+      "Intro.",
+      "",
+      "## Steps",
+      "",
+      "### One",
+      "",
+      "Do it.",
+      "",
+      "## FAQ",
+      "",
+      "Short answers.",
+      "",
+      "### When does it **open**?",
+      "",
+      "At [level 23](/data/luca-arbor).",
+      "",
+      "- One",
+      "- Two",
+      "",
+      "### Is it free?",
+      "Yes.",
+      "",
+      "#### Detail",
+      "",
+      "Always.",
+      "",
+      "### Unanswered?",
+      "",
+      "## After",
+      "",
+      "### Not a question",
+      "",
+      "Tail.",
+    ].join("\n");
+    expect(splitFaq(text)).toEqual({
+      before: "Intro.\n\n## Steps\n\n### One\n\nDo it.",
+      faq: {
+        id: "faq",
+        title: "FAQ",
+        intro: "Short answers.",
+        items: [
+          {
+            question: "When does it open?",
+            answer: "At [level 23](/data/luca-arbor).\n\n- One\n- Two",
+          },
+          { question: "Is it free?", answer: "Yes.\n\n#### Detail\n\nAlways." },
+        ],
+      },
+      after: "## After\n\n### Not a question\n\nTail.",
+    });
+  });
+
+  it("recognizes the FAQ headings in any case and at either top level", () => {
+    for (const heading of ["## faq", "# FAQ", "## Questions", "## Frequently Asked Questions ##"]) {
+      expect(splitFaq(`${heading}\n\n### Q?\n\nA.`).faq?.items).toEqual([
+        { question: "Q?", answer: "A." },
+      ]);
+    }
+    expect(splitFaq("### FAQ\n\nText.").faq).toBeNull();
+    expect(splitFaq("## Questions about fish\n\n### Q?\n\nA.").faq).toBeNull();
+  });
+
+  it("takes any level-2 heading that ends with the marker and hides the marker", () => {
+    const text = "## よくある質問 {#faq}\n\n### いつ?\n\n朝。";
+    expect(splitFaq(text).faq).toEqual({
+      id: "よくある質問",
+      title: "よくある質問",
+      intro: "",
+      items: [{ question: "いつ?", answer: "朝。" }],
+    });
+    expect(tableOfContents(text)).toEqual([{ id: "よくある質問", title: "よくある質問" }]);
+    expect(splitSections(text).sections[0].title).toBe("よくある質問");
+    expect(splitFaq("### Deep {#faq}\n\nText.").faq).toBeNull();
+  });
+
+  it("ignores headings inside code fences and only takes the first FAQ section", () => {
+    const text = "```\n## FAQ\n```\n\n## FAQ\n\n### Q?\n\n```\n### not a question\n## nor a heading\n```\n\n## Questions\n\n### Later?\n\nNo.";
+    const split = splitFaq(text);
+    expect(split.before).toBe("```\n## FAQ\n```");
+    expect(split.faq?.items).toEqual([
+      { question: "Q?", answer: "```\n### not a question\n## nor a heading\n```" },
+    ]);
+    expect(split.after).toBe("## Questions\n\n### Later?\n\nNo.");
+  });
+
+  it("builds FAQPage data with plain-text answers", () => {
+    expect(
+      faqPageData([{ question: "When?", answer: "At **dawn**, see [the table](/data/x).\n\n- Daily" }]),
+    ).toEqual({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "When?",
+          acceptedAnswer: { "@type": "Answer", text: "At dawn, see the table. Daily" },
+        },
+      ],
+    });
   });
 });
