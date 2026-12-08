@@ -6,6 +6,20 @@
       {
         "date": "2026-12-08",
         "title": {
+          "eng": "New guide: your first week, day by day, with what unlocks when and where the story waits"
+        },
+        "href": "/guides/first-week-walkthrough"
+      },
+      {
+        "date": "2026-12-08",
+        "title": {
+          "eng": "New guide: Bazaar Peel Palooza walkthrough, with all six check-ins, rewards and the launch event deadlines"
+        },
+        "href": "/guides/current-event-walkthrough"
+      },
+      {
+        "date": "2026-12-08",
+        "title": {
           "eng": "Guide questions now open one at a time: opening one closes the last"
         },
         "href": "/guides"
