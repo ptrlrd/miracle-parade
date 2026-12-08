@@ -1182,6 +1182,10 @@
         "title": "Ev planlayıcı",
         "body": "Mobilyaları evinin kat planına yerleştir ve paylaş."
       },
+      "finder": {
+        "title": "Eşya bulucu",
+        "body": "Herhangi bir eşyayı yaz, nereden geldiğini ve ne işe yaradığını gör."
+      },
       "profit": {
         "title": "Kazanç hesaplayıcı",
         "body": "Yakaladıklarının, mahsullerinin, toplanan malzemelerinin ve yemeklerinin satış değerini topla; mahsuller için Organik Pazar oranıyla."
@@ -1449,6 +1453,61 @@
     "anyTime": "Her zaman",
     "none": "Kayıtlı olanlardan bu koşullarda ortada olan bir şey yok. Başka bir saat, mevsim veya hava dene.",
     "note": "Saat, mevsim veya hava sınırı olan kayıtlar önce gelir. Oyun verileri bir sınır belirtmiyorsa kayıt her zaman olarak gösterilir."
+  },
+  "browseHour": {
+    "label": "Saat",
+    "any": "Her zaman",
+    "now": "Şu anda",
+    "pick": "Günün saati"
+  },
+  "itemFinder": {
+    "title": "Eşya bulucu",
+    "pageTitle": "Eşya bulucu: her eşya nereden alınır ve ne işe yarar",
+    "lead": "Bir malzemenin, yemek malzemesinin, ekinin, canlının, mobilyanın veya giysinin adını yaz; nereden geldiğini ve ne işe yaradığını gör: dükkanlar ve fiyatlar, üretim tarifleri, ödüller, komşuların favori hediyeleri ve onu isteyen istekler.",
+    "search": "Bir eşya adı yaz",
+    "loading": "Eşya listesi yükleniyor…",
+    "failed": "Eşya listesi yüklenemedi.",
+    "retry": "Tekrar dene",
+    "tryThese": "En çok kullanılan malzemeler",
+    "count": "{count, plural, one {# eşleşme} other {# eşleşme}}",
+    "noMatch": "\"{query}\" ile eşleşen eşya yok. Yazımı kontrol et veya daha kısa bir ad dene.",
+    "sources": "Nereden gelir",
+    "uses": "Ne işe yarar",
+    "noSources": "Veriler bu eşya için bir kaynak belirtmiyor.",
+    "noUses": "Veriler bu eşya için bir kullanım belirtmiyor.",
+    "sourceCount": "{count, plural, one {# kaynak} other {# kaynak}}",
+    "useCount": "{count, plural, one {# kullanım} other {# kullanım}}",
+    "openPage": "{name} sayfasını aç",
+    "plain": "Eşya",
+    "showMore": "{count} tane daha göster",
+    "materials": "Malzemeler",
+    "find": "{name} ara",
+    "note": "Bu sitedeki kayıtlardan ve veri tablolarından derlendi. Veriler bir eşya hakkında bir şey söylemiyorsa hiçbir şey gösterilmez; yani boş bir liste, eşyanın kaynağı veya kullanımı olmadığı anlamına gelmez.",
+    "types": {
+      "shop": "Satıldığı yer",
+      "craft": "Şunlardan üretilir",
+      "cook": "Şunlarla pişirilir",
+      "pool": "Yıldız Denizi Çağrısı",
+      "reward": "Ödül",
+      "chance": "Şansa bağlı",
+      "breed": "Çiçek melezleme",
+      "note": "Not",
+      "recipe": "Şunun malzemesi",
+      "dish": "Şunun yemek malzemesi",
+      "teaches": "Öğrettiği",
+      "loved": "Favorisi olanlar",
+      "liked": "Sevenler",
+      "disliked": "Sevmeyenler",
+      "request": "İsteyenler",
+      "cost": "Şuna harcanır",
+      "parent": "Melezlenince verir",
+      "vignette": "Peyzaj parçası"
+    }
+  },
+  "bondQuests": {
+    "title": "Yakınlık Notları ve istekler",
+    "intro": "Her Yakınlık seviyesi bir Yakınlık Notu tamamlanınca açılır; bunlar da {name} adlı komşunun yol boyunca senden getirmeni veya yapmanı istediği şeyler. Veriler hangi isteğin hangi seviyeye ait olduğunu söylemiyor.",
+    "homes": "Komşu Dizayn istekleri için gereken mobilyalar aşağıda listelenir."
   },
   "profit": {
     "title": "Kazanç hesaplayıcı",

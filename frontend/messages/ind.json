@@ -1182,6 +1182,10 @@
         "title": "Perencana rumah",
         "body": "Tata furnitur di denah rumahmu dan bagikan."
       },
+      "finder": {
+        "title": "Pencari item",
+        "body": "Ketik item apa saja untuk melihat asalnya dan kegunaannya."
+      },
       "profit": {
         "title": "Kalkulator keuntungan",
         "body": "Jumlahkan harga jual tangkapan, tanaman panen, temuan alam, dan hidanganmu, dengan kurs Greenmarket untuk tanaman panen."
@@ -1449,6 +1453,61 @@
     "anyTime": "Kapan saja",
     "none": "Tidak ada entri tercatat yang muncul dalam kondisi ini. Coba waktu, musim, atau cuaca lain.",
     "note": "Entri dengan batasan waktu, musim, atau cuaca ditampilkan lebih dulu. Jika data game tidak mencantumkan batasan, entri ditandai kapan saja."
+  },
+  "browseHour": {
+    "label": "Waktu",
+    "any": "Kapan saja",
+    "now": "Sekarang",
+    "pick": "Jam dalam sehari"
+  },
+  "itemFinder": {
+    "title": "Pencari item",
+    "pageTitle": "Pencari item: cara mendapatkan item apa saja dan kegunaannya",
+    "lead": "Ketik nama material, bahan masakan, tanaman, makhluk, furnitur, atau pakaian untuk melihat asalnya dan kegunaannya: toko dan harga, resep kreasi, hadiah, hadiah yang disukai Tetangga, dan permintaan yang membutuhkannya.",
+    "search": "Ketik nama item",
+    "loading": "Memuat daftar item…",
+    "failed": "Daftar item tidak bisa dimuat.",
+    "retry": "Coba lagi",
+    "tryThese": "Material yang paling sering dipakai",
+    "count": "{count, plural, other {# hasil}}",
+    "noMatch": "Tidak ada item yang cocok dengan \"{query}\". Periksa ejaannya atau coba nama yang lebih pendek.",
+    "sources": "Asalnya",
+    "uses": "Kegunaannya",
+    "noSources": "Data tidak mencantumkan sumber untuk item ini.",
+    "noUses": "Data tidak mencantumkan kegunaan untuk item ini.",
+    "sourceCount": "{count, plural, other {# sumber}}",
+    "useCount": "{count, plural, other {# kegunaan}}",
+    "openPage": "Buka halaman {name}",
+    "plain": "Item",
+    "showMore": "Tampilkan {count} lagi",
+    "materials": "Material",
+    "find": "Cari {name}",
+    "note": "Disusun dari entri dan tabel data di situs ini. Jika data tidak menyebut apa pun tentang sebuah item, tidak ada yang ditampilkan, jadi daftar kosong tidak berarti item itu tidak punya sumber atau kegunaan.",
+    "types": {
+      "shop": "Dijual di",
+      "craft": "Dibuat dari",
+      "cook": "Dimasak dengan",
+      "pool": "Starsea Call",
+      "reward": "Hadiah",
+      "chance": "Peluang",
+      "breed": "Budidaya Bunga",
+      "note": "Catatan",
+      "recipe": "Material untuk",
+      "dish": "Bahan untuk",
+      "teaches": "Mengajarkan",
+      "loved": "Disukai oleh",
+      "liked": "Disenangi oleh",
+      "disliked": "Tidak disukai oleh",
+      "request": "Diminta oleh",
+      "cost": "Dipakai untuk membayar",
+      "parent": "Disilangkan menjadi",
+      "vignette": "Bagian Vignette"
+    }
+  },
+  "bondQuests": {
+    "title": "Misi Level Persahabatan dan permintaan",
+    "intro": "Setiap Level Persahabatan terbuka setelah satu Misi Level Persahabatan, dan inilah hal-hal yang diminta {name} untuk kamu bawa atau lakukan sepanjang jalan. Data tidak menyebutkan permintaan mana untuk level yang mana.",
+    "homes": "Furnitur untuk permintaan Homi Decor mereka tercantum di bagian bawah."
   },
   "profit": {
     "title": "Kalkulator keuntungan",

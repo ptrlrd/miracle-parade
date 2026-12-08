@@ -73,7 +73,7 @@ function Fact({ fact, onFind }: { fact: FinderFact; onFind: (name: string) => vo
                 type="button"
                 onClick={() => onFind(part.name)}
                 aria-label={t("find", { name: part.name })}
-                className={chipClasses()}
+                className={chipClasses({ roomy: true })}
               >
                 {part.name}
                 <span className="tabular-nums opacity-80">×{format.number(part.qty)}</span>
@@ -119,7 +119,7 @@ function FactGroup({
         </ul>
       )}
       {shown.length < ordered.length && (
-        <button type="button" onClick={() => setAll(true)} className={cn(chipClasses(), "mt-2")}>
+        <button type="button" onClick={() => setAll(true)} className={cn(chipClasses({ roomy: true }), "mt-2")}>
           {t("showMore", { count: ordered.length - shown.length })}
         </button>
       )}

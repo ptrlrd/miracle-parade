@@ -1182,6 +1182,10 @@
         "title": "Plan de maison",
         "body": "Dispose des meubles sur le plan de ta maison et partage-le."
       },
+      "finder": {
+        "title": "Recherche d'objets",
+        "body": "Saisis n'importe quel objet pour voir d'où il vient et à quoi il sert."
+      },
       "profit": {
         "title": "Calculateur de gains",
         "body": "Additionne ce que rapportent tes prises, cultures, cueillettes et plats, avec le cours de la bourse verte pour les cultures."
@@ -1449,6 +1453,61 @@
     "anyTime": "À toute heure",
     "none": "Rien de ce qui est répertorié n'est de sortie dans ces conditions. Essaie une autre heure, une autre saison ou une autre météo.",
     "note": "Les entrées limitées à une heure, une saison ou une météo passent en premier. Quand les données du jeu n'indiquent aucune limite, l'entrée est notée à toute heure."
+  },
+  "browseHour": {
+    "label": "Heure",
+    "any": "À toute heure",
+    "now": "En ce moment",
+    "pick": "Heure de la journée"
+  },
+  "itemFinder": {
+    "title": "Recherche d'objets",
+    "pageTitle": "Recherche d'objets : où trouver chaque objet et à quoi il sert",
+    "lead": "Saisis le nom d'un matériau, d'un ingrédient, d'une culture, d'une créature, d'un meuble ou d'un vêtement pour voir d'où il vient et à quoi il sert : boutiques et prix, recettes de fabrication, récompenses, cadeaux adorés des voisins et demandes qui le réclament.",
+    "search": "Saisis le nom d'un objet",
+    "loading": "Chargement de la liste des objets…",
+    "failed": "La liste des objets n'a pas pu être chargée.",
+    "retry": "Réessayer",
+    "tryThese": "Matériaux les plus utilisés",
+    "count": "{count, plural, one {# résultat} other {# résultats}}",
+    "noMatch": "Aucun objet ne correspond à « {query} ». Vérifie l'orthographe ou essaie un nom plus court.",
+    "sources": "D'où il vient",
+    "uses": "À quoi il sert",
+    "noSources": "Les données n'indiquent aucune provenance pour cet objet.",
+    "noUses": "Les données n'indiquent aucune utilisation pour cet objet.",
+    "sourceCount": "{count, plural, one {# provenance} other {# provenances}}",
+    "useCount": "{count, plural, one {# utilisation} other {# utilisations}}",
+    "openPage": "Ouvrir la page de {name}",
+    "plain": "Objet",
+    "showMore": "Afficher {count} de plus",
+    "materials": "Matériaux",
+    "find": "Rechercher {name}",
+    "note": "Établi à partir des fiches et des tableaux de données de ce site. Quand les données ne disent rien d'un objet, rien n'est affiché : une liste vide ne veut donc pas dire que l'objet n'a ni provenance ni utilisation.",
+    "types": {
+      "shop": "En vente chez",
+      "craft": "Fabriqué avec",
+      "cook": "Cuisiné avec",
+      "pool": "Appel stellaire",
+      "reward": "Récompense",
+      "chance": "Avec de la chance",
+      "breed": "Croisement de fleurs",
+      "note": "Remarque",
+      "recipe": "Matériau pour",
+      "dish": "Ingrédient de",
+      "teaches": "Enseigne",
+      "loved": "Adoré par",
+      "liked": "Aimé par",
+      "disliked": "Pas aimé par",
+      "request": "Demandé par",
+      "cost": "Dépensé pour",
+      "parent": "Donne par croisement",
+      "vignette": "Élément d'Espace"
+    }
+  },
+  "bondQuests": {
+    "title": "Quêtes de lien et demandes",
+    "intro": "Chaque niveau de lien s'ouvre après une Quête de lien, et voici ce que {name} te demande d'apporter ou de faire en chemin. Les données ne précisent pas quelle demande correspond à quel niveau.",
+    "homes": "Les meubles de ses demandes de Déco-maison sont listés plus bas."
   },
   "profit": {
     "title": "Calculateur de gains",

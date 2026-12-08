@@ -1182,6 +1182,10 @@
         "title": "Planejador de casa",
         "body": "Disponha móveis na planta da sua casa e compartilhe."
       },
+      "finder": {
+        "title": "Localizador de itens",
+        "body": "Digite qualquer item para ver de onde ele vem e para que serve."
+      },
       "profit": {
         "title": "Calculadora de lucro",
         "body": "Some quanto rendem suas capturas, plantações, itens de coleta e pratos, com a cotação da Feira Verde para as plantações."
@@ -1449,6 +1453,61 @@
     "anyTime": "Qualquer horário",
     "none": "Nada do que está registrado aparece nessas condições. Tente outro horário, estação ou clima.",
     "note": "As entradas com limite de horário, estação ou clima vêm primeiro. Quando os dados do jogo não indicam limite, a entrada aparece como qualquer horário."
+  },
+  "browseHour": {
+    "label": "Horário",
+    "any": "Qualquer horário",
+    "now": "Agora",
+    "pick": "Hora do dia"
+  },
+  "itemFinder": {
+    "title": "Localizador de itens",
+    "pageTitle": "Localizador de itens: onde conseguir qualquer item e para que ele serve",
+    "lead": "Digite o nome de um material, ingrediente, cultivo, criatura, móvel ou roupa para ver de onde vem e para que serve: lojas e preços, receitas de fabricação, recompensas, presentes favoritos dos vizinhos e pedidos que precisam dele.",
+    "search": "Digite o nome de um item",
+    "loading": "Carregando a lista de itens…",
+    "failed": "Não foi possível carregar a lista de itens.",
+    "retry": "Tentar de novo",
+    "tryThese": "Materiais mais usados",
+    "count": "{count, plural, one {# resultado} other {# resultados}}",
+    "noMatch": "Nenhum item corresponde a \"{query}\". Confira a grafia ou tente um nome mais curto.",
+    "sources": "De onde vem",
+    "uses": "Para que serve",
+    "noSources": "Os dados não listam nenhuma origem para este item.",
+    "noUses": "Os dados não listam nenhum uso para este item.",
+    "sourceCount": "{count, plural, one {# origem} other {# origens}}",
+    "useCount": "{count, plural, one {# uso} other {# usos}}",
+    "openPage": "Abrir a página de {name}",
+    "plain": "Item",
+    "showMore": "Mostrar mais {count}",
+    "materials": "Materiais",
+    "find": "Buscar {name}",
+    "note": "Feito a partir das fichas e das tabelas de dados deste site. Quando os dados não dizem nada sobre um item, nada é mostrado, então uma lista vazia não quer dizer que o item não tem origem ou uso.",
+    "types": {
+      "shop": "À venda em",
+      "craft": "Fabricado com",
+      "cook": "Cozinhado com",
+      "pool": "Chamado do Mar Estelar",
+      "reward": "Recompensa",
+      "chance": "Por sorte",
+      "breed": "Cruzamento de flores",
+      "note": "Observação",
+      "recipe": "Material para",
+      "dish": "Ingrediente de",
+      "teaches": "Ensina",
+      "loved": "Favorito de",
+      "liked": "Curtido por",
+      "disliked": "Não curtido por",
+      "request": "Pedido por",
+      "cost": "Gasto em",
+      "parent": "Gera por cruzamento",
+      "vignette": "Peça de Recanto"
+    }
+  },
+  "bondQuests": {
+    "title": "Tarefas de Afinidade e pedidos",
+    "intro": "Cada nível de Afinidade abre depois de uma Tarefa de Afinidade, e estas são as coisas que {name} pede para você trazer ou fazer pelo caminho. Os dados não dizem qual pedido pertence a qual nível.",
+    "homes": "Os móveis dos pedidos de Mi Decora estão listados mais abaixo."
   },
   "profit": {
     "title": "Calculadora de lucro",
