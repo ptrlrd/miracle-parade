@@ -26,6 +26,7 @@ export const STATIC_PATHS = [
   "/tools/starsea-voyage",
   "/tools/outfit-studio",
   "/tools/house-planner",
+  "/tools/item-finder",
   "/changelog",
   "/about",
   "/developers",

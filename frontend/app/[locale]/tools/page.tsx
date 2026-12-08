@@ -11,6 +11,7 @@ import {
   Hourglass,
   House,
   ListChecks,
+  PackageSearch,
   Shirt,
   Table2,
   Ticket,
@@ -25,6 +26,7 @@ import { PageData } from "@/app/components/server/PageData";
 const MAIN = { href: "/dailies", key: "dailies", icon: ListChecks } as const;
 const OTHERS = [
   { href: "/tools/catch-now", key: "catch", icon: Fish },
+  { href: "/tools/item-finder", key: "finder", icon: PackageSearch },
   { href: "/tools/flower-breeding", key: "flowers", icon: Flower2 },
   { href: "/tools/gifts", key: "gifts", icon: Gift },
   { href: "/tools/events", key: "events", icon: Hourglass },

@@ -6,6 +6,20 @@
       {
         "date": "2026-12-07",
         "title": {
+          "eng": "Neighbors: Bond quests and requests in one section, with every request and quantity shown"
+        },
+        "href": "/neighbors"
+      },
+      {
+        "date": "2026-12-07",
+        "title": {
+          "eng": "New tool: item finder, to see where any item comes from and what it is used for"
+        },
+        "href": "/tools/item-finder"
+      },
+      {
+        "date": "2026-12-07",
+        "title": {
           "eng": "Guides: frequently asked questions open as tap-to-expand answers"
         },
         "href": "/guides"
