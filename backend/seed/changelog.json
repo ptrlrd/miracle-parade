@@ -6,6 +6,41 @@
       {
         "date": "2026-12-07",
         "title": {
+          "eng": "New guide: Luca Arbor levels, with every unlock, cost and how to level faster"
+        },
+        "href": "/guides/luca-arbor-levels"
+      },
+      {
+        "date": "2026-12-07",
+        "title": {
+          "eng": "New guide: choices you cannot undo, and mistakes to avoid on day one"
+        },
+        "href": "/guides/things-you-cannot-undo"
+      },
+      {
+        "date": "2026-12-07",
+        "title": {
+          "eng": "New guide: how to invite Neighbors to live on your planet"
+        },
+        "href": "/guides/inviting-neighbors"
+      },
+      {
+        "date": "2026-12-07",
+        "title": {
+          "eng": "New guide: house upgrades, with every size, cost and Home Rating needed"
+        },
+        "href": "/guides/house-upgrades"
+      },
+      {
+        "date": "2026-12-07",
+        "title": {
+          "eng": "Starsea Call guide: a plain-language short version and answers to common questions"
+        },
+        "href": "/guides/starsea-call"
+      },
+      {
+        "date": "2026-12-07",
+        "title": {
           "eng": "Flower breeding: answers on randomness, the reported daily limit and how many pairs to plant"
         },
         "href": "/tools/flower-breeding"

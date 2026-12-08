@@ -1181,6 +1181,14 @@
       "planner": {
         "title": "房屋规划器",
         "body": "在房屋平面图上摆放家具，并分享你的布局。"
+      },
+      "profit": {
+        "title": "收益计算器",
+        "body": "把捕获的生物、作物、采集物和菜肴的售价加起来，作物可按菜市行情计算。"
+      },
+      "crafting": {
+        "title": "制作计算器",
+        "body": "挑选家具、整套套组或菜肴，得到一份所需全部材料的清单。"
       }
     }
   },
@@ -1441,5 +1449,101 @@
     "anyTime": "任何时间",
     "none": "已收录的内容中没有在这些条件下出现的。换个时间、季节或天气试试。",
     "note": "有时间、季节或天气限制的条目排在前面。游戏数据没有给出限制的条目，会标为任何时间。"
+  },
+  "profit": {
+    "title": "收益计算器",
+    "pageTitle": "收益计算器：捕获的生物、作物和菜肴能卖多少",
+    "lead": "选出你手头的东西，设好数量，看看一共能卖多少。生物的星级越高，卖得越贵；菜市行情会改变作物的价值。地址栏中的链接始终保存着你的清单，方便你分享。",
+    "dough": "碎钱",
+    "amount": "{amount} {currency}",
+    "total": "合计",
+    "pieces": "{count, plural, =0 {还没有要卖的东西} other {# 件待售}}",
+    "unknownNote": "{count, plural, other {# 件}}没有售价记录，未计入合计。",
+    "market": "作物的菜市行情",
+    "percent": "{percent}%",
+    "marketPresets": "常用行情",
+    "marketNote": "菜市收购作物的价格在基础价的一半到两倍之间。在这里设置今天的行情。它只影响有菜市价格记录的作物，其他物品仍按基础价计算。",
+    "marketTag": "菜市 {percent}%",
+    "noMarket": "没有菜市价格记录，按基础价计算",
+    "yourItems": "你的物品",
+    "empty": "这里还什么都没有。从物品列表中添加你手头的东西。",
+    "jumpToAdd": "前往列表",
+    "copyLink": "复制链接",
+    "copied": "链接已复制",
+    "clear": "清空",
+    "each": "每件 {price}",
+    "noPrice": "没有价格记录",
+    "priceRange": "{low} 至 {high}",
+    "stars": "{count, plural, other {# 星}}",
+    "starsFor": "{name}的星级",
+    "quantity": "{name}的数量",
+    "less": "{name}减少一件",
+    "more": "{name}增加一件",
+    "remove": "移除{name}",
+    "add": "添加物品",
+    "addNamed": "添加{name}",
+    "inList": "清单中已有 {count} 件",
+    "view": "显示",
+    "views": {
+      "all": "全部物品",
+      "best": "最值钱的"
+    },
+    "search": "搜索要卖的东西",
+    "category": "分类",
+    "allCategories": "全部",
+    "categories": {
+      "fish": "鱼",
+      "bug": "昆虫",
+      "critter": "动物",
+      "crop": "作物",
+      "forage": "采集物",
+      "dish": "菜肴",
+      "furniture": "家具"
+    },
+    "count": "{count, plural, other {# 件物品}}",
+    "noMatch": "没有匹配的内容。检查一下拼写，或者试试更短的名称。",
+    "showMore": "再显示 {count} 件",
+    "bestNote": "每个分类中基础售价最高的五件物品。生物按一星售价排名。"
+  },
+  "crafting": {
+    "title": "制作计算器",
+    "pageTitle": "制作计算器：家具和菜肴所需的全部材料",
+    "lead": "挑选你想制作的家具和菜肴，设好数量，得到一份所需全部材料的清单。你可以一次添加一整套家具套组。地址栏中的链接始终保存着你的清单，方便你分享。",
+    "dough": "碎钱",
+    "amount": "{amount} {currency}",
+    "yourList": "你的清单",
+    "empty": "这里还什么都没有。从列表中添加要制作的东西。",
+    "jumpToAdd": "前往列表",
+    "copyLink": "复制链接",
+    "copied": "链接已复制",
+    "clear": "清空",
+    "quantity": "{name}的数量",
+    "less": "{name}减少一件",
+    "more": "{name}增加一件",
+    "remove": "移除{name}",
+    "materials": "所需材料",
+    "noMaterials": "添加要制作的东西后，所需材料会显示在这里。",
+    "crafted": "{count, plural, other {制作 # 件所需}}",
+    "shopTotal": "商店有售的材料的商店价格：{price}",
+    "notSold": "{count, plural, other {# 种材料}}没有商店出售的记录，需要自行采集。",
+    "noneSold": "这些材料都没有商店出售的记录，因此没有可合计的商店价格。它们需要自行采集。",
+    "add": "添加要制作的东西",
+    "addNamed": "添加{name}",
+    "inList": "清单中已有 {count} 件",
+    "addSet": "添加一整套家具套组",
+    "addPieces": "{count, plural, other {添加 # 件}}",
+    "setNote": "这个套组的 {size} 件中，有 {count} 件有制作配方记录。",
+    "search": "搜索要制作的东西",
+    "type": "类型",
+    "allTypes": "全部",
+    "types": {
+      "furniture": "家具",
+      "dish": "菜肴",
+      "other": "其他创想卡"
+    },
+    "count": "{count, plural, other {# 个配方}}",
+    "noMatch": "没有匹配的内容。检查一下拼写，或者试试更短的名称。",
+    "showMore": "再显示 {count} 个",
+    "note": "菜肴的食材按游戏中的名称列出，因此像水果或蔬菜这样的大类食材，指的是该类中的任意物品。"
   }
 }

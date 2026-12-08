@@ -1181,6 +1181,14 @@
       "planner": {
         "title": "Perencana rumah",
         "body": "Tata furnitur di denah rumahmu dan bagikan."
+      },
+      "profit": {
+        "title": "Kalkulator keuntungan",
+        "body": "Jumlahkan harga jual tangkapan, tanaman panen, temuan alam, dan hidanganmu, dengan kurs Greenmarket untuk tanaman panen."
+      },
+      "crafting": {
+        "title": "Kalkulator kreasi",
+        "body": "Pilih furnitur, satu set utuh, atau hidangan dan dapatkan satu daftar berisi semua material yang kamu butuhkan."
       }
     }
   },
@@ -1441,5 +1449,101 @@
     "anyTime": "Kapan saja",
     "none": "Tidak ada entri tercatat yang muncul dalam kondisi ini. Coba waktu, musim, atau cuaca lain.",
     "note": "Entri dengan batasan waktu, musim, atau cuaca ditampilkan lebih dulu. Jika data game tidak mencantumkan batasan, entri ditandai kapan saja."
+  },
+  "profit": {
+    "title": "Kalkulator keuntungan",
+    "pageTitle": "Kalkulator keuntungan: harga jual tangkapan, tanaman panen, dan hidanganmu",
+    "lead": "Pilih apa yang kamu punya, atur jumlahnya, dan lihat berapa harga jual semuanya. Hewan dijual lebih mahal jika bintangnya lebih banyak, dan kurs Greenmarket mengubah nilai tanaman panen. Tautan di bilah alamatmu selalu memuat daftarmu, jadi kamu bisa membagikannya.",
+    "dough": "Dough",
+    "amount": "{amount} {currency}",
+    "total": "Total",
+    "pieces": "{count, plural, =0 {Belum ada yang dijual} other {# item untuk dijual}}",
+    "unknownNote": "{count, plural, other {# item}} belum punya harga jual yang tercatat dan tidak masuk dalam total.",
+    "market": "Kurs Greenmarket untuk tanaman panen",
+    "percent": "{percent}%",
+    "marketPresets": "Kurs umum",
+    "marketNote": "Greenmarket membayar antara setengah hingga dua kali harga dasar untuk satu tanaman panen. Atur kurs hari ini di sini. Kurs ini hanya mengubah tanaman panen yang punya harga Greenmarket tercatat; yang lain tetap memakai harga dasarnya.",
+    "marketTag": "Greenmarket {percent}%",
+    "noMarket": "Belum ada harga Greenmarket yang tercatat, dihitung dengan harga dasar",
+    "yourItems": "Item milikmu",
+    "empty": "Belum ada apa-apa di sini. Tambahkan apa yang kamu punya dari daftar item.",
+    "jumpToAdd": "Ke daftar",
+    "copyLink": "Salin tautan",
+    "copied": "Tautan disalin",
+    "clear": "Kosongkan",
+    "each": "{price} per item",
+    "noPrice": "Belum ada harga yang tercatat",
+    "priceRange": "{low} sampai {high}",
+    "stars": "{count, plural, other {# bintang}}",
+    "starsFor": "Bintang {name}",
+    "quantity": "Jumlah {name}",
+    "less": "Kurangi satu {name}",
+    "more": "Tambah satu {name}",
+    "remove": "Hapus {name}",
+    "add": "Tambah item",
+    "addNamed": "Tambah {name}",
+    "inList": "{count} di daftarmu",
+    "view": "Tampilkan",
+    "views": {
+      "all": "Semua item",
+      "best": "Harga jual tertinggi"
+    },
+    "search": "Cari sesuatu untuk dijual",
+    "category": "Kategori",
+    "allCategories": "Semua",
+    "categories": {
+      "fish": "Ikan",
+      "bug": "Serangga",
+      "critter": "Satwa",
+      "crop": "Tanaman Panen",
+      "forage": "Temuan Alam",
+      "dish": "Hidangan",
+      "furniture": "Furnitur"
+    },
+    "count": "{count, plural, other {# item}}",
+    "noMatch": "Tidak ada yang cocok. Periksa ejaannya atau coba nama yang lebih pendek.",
+    "showMore": "Tampilkan {count} lagi",
+    "bestNote": "Lima item dengan harga jual dasar tertinggi di setiap kategori. Hewan diurutkan menurut harga bintang satunya."
+  },
+  "crafting": {
+    "title": "Kalkulator kreasi",
+    "pageTitle": "Kalkulator kreasi: semua material untuk furnitur dan hidanganmu",
+    "lead": "Pilih furnitur dan hidangan yang ingin kamu buat, atur jumlahnya, dan dapatkan satu daftar berisi semua material yang kamu butuhkan. Kamu bisa menambahkan satu set furnitur utuh sekaligus. Tautan di bilah alamatmu selalu memuat daftarmu, jadi kamu bisa membagikannya.",
+    "dough": "Dough",
+    "amount": "{amount} {currency}",
+    "yourList": "Daftarmu",
+    "empty": "Belum ada apa-apa di sini. Tambahkan sesuatu untuk dibuat dari daftar.",
+    "jumpToAdd": "Ke daftar",
+    "copyLink": "Salin tautan",
+    "copied": "Tautan disalin",
+    "clear": "Kosongkan",
+    "quantity": "Jumlah {name}",
+    "less": "Kurangi satu {name}",
+    "more": "Tambah satu {name}",
+    "remove": "Hapus {name}",
+    "materials": "Material yang dibutuhkan",
+    "noMaterials": "Materialmu muncul di sini setelah kamu menambahkan sesuatu untuk dibuat.",
+    "crafted": "{count, plural, other {Untuk membuat # item}}",
+    "shopTotal": "Harga toko untuk material yang dijual di toko: {price}",
+    "notSold": "{count, plural, other {# material}} tidak dijual di toko mana pun yang tercatat dan harus dikumpulkan.",
+    "noneSold": "Tidak ada toko tercatat yang menjual material ini, jadi tidak ada harga toko untuk dijumlahkan. Semuanya harus dikumpulkan.",
+    "add": "Tambah yang ingin dibuat",
+    "addNamed": "Tambah {name}",
+    "inList": "{count} di daftarmu",
+    "addSet": "Tambah satu set furnitur utuh",
+    "addPieces": "{count, plural, other {Tambah # furnitur}}",
+    "setNote": "{count} dari {size} furnitur di set ini punya resep kreasi yang tercatat.",
+    "search": "Cari sesuatu untuk dibuat",
+    "type": "Tipe",
+    "allTypes": "Semua",
+    "types": {
+      "furniture": "Furnitur",
+      "dish": "Hidangan",
+      "other": "Inspo Card lainnya"
+    },
+    "count": "{count, plural, other {# resep}}",
+    "noMatch": "Tidak ada yang cocok. Periksa ejaannya atau coba nama yang lebih pendek.",
+    "showMore": "Tampilkan {count} lagi",
+    "note": "Bahan hidangan ditulis sesuai nama dalam game, jadi bahan umum seperti Buah atau Sayur berarti item apa pun dari jenis itu."
   }
 }

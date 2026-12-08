@@ -1181,6 +1181,14 @@
       "planner": {
         "title": "Ev planlayıcı",
         "body": "Mobilyaları evinin kat planına yerleştir ve paylaş."
+      },
+      "profit": {
+        "title": "Kazanç hesaplayıcı",
+        "body": "Yakaladıklarının, mahsullerinin, toplanan malzemelerinin ve yemeklerinin satış değerini topla; mahsuller için Organik Pazar oranıyla."
+      },
+      "crafting": {
+        "title": "Üretim hesaplayıcı",
+        "body": "Mobilya, bütün bir set veya yemek seç; gereken tüm malzemeleri tek bir listede gör."
       }
     }
   },
@@ -1441,5 +1449,101 @@
     "anyTime": "Her zaman",
     "none": "Kayıtlı olanlardan bu koşullarda ortada olan bir şey yok. Başka bir saat, mevsim veya hava dene.",
     "note": "Saat, mevsim veya hava sınırı olan kayıtlar önce gelir. Oyun verileri bir sınır belirtmiyorsa kayıt her zaman olarak gösterilir."
+  },
+  "profit": {
+    "title": "Kazanç hesaplayıcı",
+    "pageTitle": "Kazanç hesaplayıcı: yakaladıkların, mahsullerin ve yemeklerin kaça satılır",
+    "lead": "Elindekileri seç, adetlerini gir ve hepsinin kaça satıldığını gör. Canlılar yıldızı arttıkça daha pahalıya satılır, Organik Pazar oranı ise mahsullerin değerini değiştirir. Adres çubuğundaki bağlantı her zaman listeni taşır, böylece paylaşabilirsin.",
+    "dough": "Jeton",
+    "amount": "{amount} {currency}",
+    "total": "Toplam",
+    "pieces": "{count, plural, =0 {Henüz satılacak bir şey yok} other {Satılacak # eşya}}",
+    "unknownNote": "{count, plural, other {# eşyanın}} kayıtlı satış fiyatı yok ve toplama dahil edilmedi.",
+    "market": "Mahsuller için Organik Pazar oranı",
+    "percent": "%{percent}",
+    "marketPresets": "Sık kullanılan oranlar",
+    "marketNote": "Organik Pazar bir mahsule taban fiyatının yarısı ile iki katı arasında ödeme yapar. Bugünün oranını buradan ayarla. Yalnızca kayıtlı bir Organik Pazar fiyatı olan mahsulleri değiştirir; geri kalan her şey taban fiyatında kalır.",
+    "marketTag": "Organik Pazar %{percent}",
+    "noMarket": "Kayıtlı Organik Pazar fiyatı yok, taban fiyatından hesaplandı",
+    "yourItems": "Eşyaların",
+    "empty": "Burada henüz bir şey yok. Elindekileri eşya listesinden ekle.",
+    "jumpToAdd": "Listeye git",
+    "copyLink": "Bağlantıyı kopyala",
+    "copied": "Bağlantı kopyalandı",
+    "clear": "Temizle",
+    "each": "Tanesi {price}",
+    "noPrice": "Kayıtlı fiyat yok",
+    "priceRange": "{low} - {high}",
+    "stars": "{count, plural, other {# yıldız}}",
+    "starsFor": "{name} için yıldız sayısı",
+    "quantity": "{name} adedi",
+    "less": "{name}: bir azalt",
+    "more": "{name}: bir artır",
+    "remove": "{name}: kaldır",
+    "add": "Eşya ekle",
+    "addNamed": "{name} ekle",
+    "inList": "Listende {count} tane",
+    "view": "Göster",
+    "views": {
+      "all": "Tüm eşyalar",
+      "best": "En çok kazandıranlar"
+    },
+    "search": "Satılacak bir şey ara",
+    "category": "Kategori",
+    "allCategories": "Tümü",
+    "categories": {
+      "fish": "Balıklar",
+      "bug": "Böcekler",
+      "critter": "Hayvanlar",
+      "crop": "Mahsuller",
+      "forage": "Toplanan Malzemeler",
+      "dish": "Yemekler",
+      "furniture": "Mobilyalar"
+    },
+    "count": "{count, plural, other {# eşya}}",
+    "noMatch": "Eşleşen bir şey yok. Yazımı kontrol et veya daha kısa bir ad dene.",
+    "showMore": "{count} tane daha göster",
+    "bestNote": "Her kategoride taban satış fiyatı en yüksek beş eşya. Canlılar tek yıldızlı fiyatlarına göre sıralanır."
+  },
+  "crafting": {
+    "title": "Üretim hesaplayıcı",
+    "pageTitle": "Üretim hesaplayıcı: mobilyaların ve yemeklerin için gereken tüm malzemeler",
+    "lead": "Yapmak istediğin mobilyaları ve yemekleri seç, adetlerini gir ve gereken tüm malzemeleri tek bir listede gör. Bütün bir mobilya setini tek seferde ekleyebilirsin. Adres çubuğundaki bağlantı her zaman listeni taşır, böylece paylaşabilirsin.",
+    "dough": "Jeton",
+    "amount": "{amount} {currency}",
+    "yourList": "Listen",
+    "empty": "Burada henüz bir şey yok. Listeden üretilecek bir şey ekle.",
+    "jumpToAdd": "Listeye git",
+    "copyLink": "Bağlantıyı kopyala",
+    "copied": "Bağlantı kopyalandı",
+    "clear": "Temizle",
+    "quantity": "{name} adedi",
+    "less": "{name}: bir azalt",
+    "more": "{name}: bir artır",
+    "remove": "{name}: kaldır",
+    "materials": "Gereken malzemeler",
+    "noMaterials": "Üretilecek bir şey eklediğinde malzemelerin burada görünür.",
+    "crafted": "{count, plural, other {Üretilecek # parça için}}",
+    "shopTotal": "Dükkanlarda satılan malzemelerin dükkan fiyatı: {price}",
+    "notSold": "{count, plural, other {# malzeme}} kayıtlı hiçbir dükkanda satılmıyor ve toplanması gerekiyor.",
+    "noneSold": "Kayıtlı hiçbir dükkan bu malzemeleri satmıyor, bu yüzden toplanacak bir dükkan fiyatı yok. Malzemelerin toplanması gerekiyor.",
+    "add": "Üretilecek şeyler ekle",
+    "addNamed": "{name} ekle",
+    "inList": "Listende {count} tane",
+    "addSet": "Bütün bir mobilya seti ekle",
+    "addPieces": "{count, plural, other {# parça ekle}}",
+    "setNote": "Bu setteki {size} parçadan {count} tanesinin kayıtlı bir üretim tarifi var.",
+    "search": "Üretilecek bir şey ara",
+    "type": "Tür",
+    "allTypes": "Tümü",
+    "types": {
+      "furniture": "Mobilyalar",
+      "dish": "Yemekler",
+      "other": "Diğer İlham Kartları"
+    },
+    "count": "{count, plural, other {# tarif}}",
+    "noMatch": "Eşleşen bir şey yok. Yazımı kontrol et veya daha kısa bir ad dene.",
+    "showMore": "{count} tane daha göster",
+    "note": "Yemek malzemeleri oyundaki adlarıyla listelenir; bu yüzden Meyve veya Sebze gibi genel bir malzeme, o türden herhangi bir eşya anlamına gelir."
   }
 }

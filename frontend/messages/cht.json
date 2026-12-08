@@ -1181,6 +1181,14 @@
       "planner": {
         "title": "房屋規劃器",
         "body": "在房屋平面圖上擺放家具，並分享你的配置。"
+      },
+      "profit": {
+        "title": "收益計算機",
+        "body": "把捕獲的生物、作物、採摘素材和料理的售價加起來，作物可依農市行情計算。"
+      },
+      "crafting": {
+        "title": "製作計算機",
+        "body": "挑選家具、整套套組或料理，得到一份所需全部素材的清單。"
       }
     }
   },
@@ -1441,5 +1449,101 @@
     "anyTime": "任何時間",
     "none": "已收錄的項目中沒有在這些條件下出沒的。試試其他時間、季節或天氣。",
     "note": "有時間、季節或天氣限制的項目排在前面。遊戲資料沒有標示限制的項目，會列為任何時間。"
+  },
+  "profit": {
+    "title": "收益計算機",
+    "pageTitle": "收益計算機：捕獲的生物、作物和料理能賣多少",
+    "lead": "選出你手邊的東西，設定數量，看看總共能賣多少。生物的星級越高，賣得越貴；農市行情會改變作物的價值。網址列中的連結永遠保存著你的清單，方便你分享。",
+    "dough": "碎錢",
+    "amount": "{amount} {currency}",
+    "total": "合計",
+    "pieces": "{count, plural, =0 {還沒有要賣的東西} other {# 件待售}}",
+    "unknownNote": "{count, plural, other {# 件}}沒有售價紀錄，未計入合計。",
+    "market": "作物的農市行情",
+    "percent": "{percent}%",
+    "marketPresets": "常用行情",
+    "marketNote": "農市收購作物的價格介於基礎價的一半到兩倍之間。在這裡設定今天的行情。它只影響有農市價格紀錄的作物，其他物品仍以基礎價計算。",
+    "marketTag": "農市 {percent}%",
+    "noMarket": "沒有農市價格紀錄，以基礎價計算",
+    "yourItems": "你的物品",
+    "empty": "這裡還什麼都沒有。從物品列表中加入你手邊的東西。",
+    "jumpToAdd": "前往列表",
+    "copyLink": "複製連結",
+    "copied": "已複製連結",
+    "clear": "清空",
+    "each": "每件 {price}",
+    "noPrice": "沒有價格紀錄",
+    "priceRange": "{low} 至 {high}",
+    "stars": "{count, plural, other {# 星}}",
+    "starsFor": "{name}的星級",
+    "quantity": "{name}的數量",
+    "less": "{name}減少一件",
+    "more": "{name}增加一件",
+    "remove": "移除{name}",
+    "add": "新增物品",
+    "addNamed": "新增{name}",
+    "inList": "清單中已有 {count} 件",
+    "view": "顯示",
+    "views": {
+      "all": "全部物品",
+      "best": "最值錢的"
+    },
+    "search": "搜尋要賣的東西",
+    "category": "分類",
+    "allCategories": "全部",
+    "categories": {
+      "fish": "魚",
+      "bug": "昆蟲",
+      "critter": "動物",
+      "crop": "作物",
+      "forage": "採摘素材",
+      "dish": "料理",
+      "furniture": "家具"
+    },
+    "count": "{count, plural, other {# 件物品}}",
+    "noMatch": "沒有符合的項目。檢查一下拼字，或試試更短的名稱。",
+    "showMore": "再顯示 {count} 件",
+    "bestNote": "每個分類中基礎售價最高的五件物品。生物依一星售價排名。"
+  },
+  "crafting": {
+    "title": "製作計算機",
+    "pageTitle": "製作計算機：家具和料理所需的全部素材",
+    "lead": "挑選你想製作的家具和料理，設定數量，得到一份所需全部素材的清單。你可以一次加入一整套家具套組。網址列中的連結永遠保存著你的清單，方便你分享。",
+    "dough": "碎錢",
+    "amount": "{amount} {currency}",
+    "yourList": "你的清單",
+    "empty": "這裡還什麼都沒有。從列表中加入要製作的東西。",
+    "jumpToAdd": "前往列表",
+    "copyLink": "複製連結",
+    "copied": "已複製連結",
+    "clear": "清空",
+    "quantity": "{name}的數量",
+    "less": "{name}減少一件",
+    "more": "{name}增加一件",
+    "remove": "移除{name}",
+    "materials": "所需素材",
+    "noMaterials": "加入要製作的東西後，所需素材會顯示在這裡。",
+    "crafted": "{count, plural, other {製作 # 件所需}}",
+    "shopTotal": "商店有售的素材的商店價格：{price}",
+    "notSold": "{count, plural, other {# 種素材}}沒有商店販售的紀錄，需要自行採集。",
+    "noneSold": "這些素材都沒有商店販售的紀錄，因此沒有可合計的商店價格。它們需要自行採集。",
+    "add": "新增要製作的東西",
+    "addNamed": "新增{name}",
+    "inList": "清單中已有 {count} 件",
+    "addSet": "加入一整套家具套組",
+    "addPieces": "{count, plural, other {加入 # 件}}",
+    "setNote": "這個套組的 {size} 件中，有 {count} 件有製作配方紀錄。",
+    "search": "搜尋要製作的東西",
+    "type": "類型",
+    "allTypes": "全部",
+    "types": {
+      "furniture": "家具",
+      "dish": "料理",
+      "other": "其他創想卡"
+    },
+    "count": "{count, plural, other {# 份配方}}",
+    "noMatch": "沒有符合的項目。檢查一下拼字，或試試更短的名稱。",
+    "showMore": "再顯示 {count} 份",
+    "note": "料理的食材依遊戲中的名稱列出，因此像水果或蔬菜這樣的大類食材，指的是該類中的任何物品。"
   }
 }

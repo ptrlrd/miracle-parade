@@ -1181,6 +1181,14 @@
       "planner": {
         "title": "Plan de maison",
         "body": "Dispose des meubles sur le plan de ta maison et partage-le."
+      },
+      "profit": {
+        "title": "Calculateur de gains",
+        "body": "Additionne ce que rapportent tes prises, cultures, cueillettes et plats, avec le cours de la bourse verte pour les cultures."
+      },
+      "crafting": {
+        "title": "Calculateur de fabrication",
+        "body": "Choisis des meubles, un ensemble entier ou des plats et obtiens une seule liste de tous les matériaux nécessaires."
       }
     }
   },
@@ -1441,5 +1449,101 @@
     "anyTime": "À toute heure",
     "none": "Rien de ce qui est répertorié n'est de sortie dans ces conditions. Essaie une autre heure, une autre saison ou une autre météo.",
     "note": "Les entrées limitées à une heure, une saison ou une météo passent en premier. Quand les données du jeu n'indiquent aucune limite, l'entrée est notée à toute heure."
+  },
+  "profit": {
+    "title": "Calculateur de gains",
+    "pageTitle": "Calculateur de gains : ce que rapportent tes prises, cultures et plats",
+    "lead": "Choisis ce que tu as, indique les quantités et vois ce que le tout rapporte. Les créatures se vendent plus cher avec plus d'étoiles, et le cours de la bourse verte change la valeur des cultures. Le lien dans ta barre d'adresse contient toujours ta liste, tu peux donc le partager.",
+    "dough": "Sous",
+    "amount": "{amount} {currency}",
+    "total": "Total",
+    "pieces": "{count, plural, =0 {Rien à vendre pour l'instant} one {# objet à vendre} other {# objets à vendre}}",
+    "unknownNote": "{count, plural, one {# objet sans prix de vente enregistré n'est pas compté} other {# objets sans prix de vente enregistré ne sont pas comptés}} dans le total.",
+    "market": "Cours de la bourse verte pour les cultures",
+    "percent": "{percent} %",
+    "marketPresets": "Cours courants",
+    "marketNote": "La bourse verte paie une culture entre la moitié et le double de son prix de base. Indique ici le cours du jour. Il ne change que les cultures qui ont un prix de bourse verte enregistré ; tout le reste garde son prix de base.",
+    "marketTag": "Bourse verte {percent} %",
+    "noMarket": "Aucun prix de bourse verte enregistré, compté au prix de base",
+    "yourItems": "Tes objets",
+    "empty": "Rien ici pour l'instant. Ajoute ce que tu as depuis la liste des objets.",
+    "jumpToAdd": "Aller à la liste",
+    "copyLink": "Copier le lien",
+    "copied": "Lien copié",
+    "clear": "Vider",
+    "each": "{price} l'unité",
+    "noPrice": "Aucun prix enregistré",
+    "priceRange": "{low} à {high}",
+    "stars": "{count, plural, one {# étoile} other {# étoiles}}",
+    "starsFor": "Étoiles de {name}",
+    "quantity": "Quantité de {name}",
+    "less": "Un de moins : {name}",
+    "more": "Un de plus : {name}",
+    "remove": "Retirer {name}",
+    "add": "Ajouter des objets",
+    "addNamed": "Ajouter {name}",
+    "inList": "{count} dans ta liste",
+    "view": "Afficher",
+    "views": {
+      "all": "Tous les objets",
+      "best": "Meilleures ventes"
+    },
+    "search": "Rechercher quelque chose à vendre",
+    "category": "Catégorie",
+    "allCategories": "Tout",
+    "categories": {
+      "fish": "Poissons",
+      "bug": "Insectes",
+      "critter": "Animaux",
+      "crop": "Cultures",
+      "forage": "Cueillette",
+      "dish": "Plats",
+      "furniture": "Mobilier"
+    },
+    "count": "{count, plural, one {# objet} other {# objets}}",
+    "noMatch": "Aucun résultat. Vérifie l'orthographe ou essaie un nom plus court.",
+    "showMore": "Afficher {count} de plus",
+    "bestNote": "Les cinq objets au prix de vente de base le plus élevé dans chaque catégorie. Les créatures sont classées d'après leur prix à une étoile."
+  },
+  "crafting": {
+    "title": "Calculateur de fabrication",
+    "pageTitle": "Calculateur de fabrication : tous les matériaux pour tes meubles et tes plats",
+    "lead": "Choisis les meubles et les plats que tu veux fabriquer, indique les quantités et obtiens une seule liste de tous les matériaux nécessaires. Tu peux ajouter un ensemble de mobilier entier d'un coup. Le lien dans ta barre d'adresse contient toujours ta liste, tu peux donc le partager.",
+    "dough": "Sous",
+    "amount": "{amount} {currency}",
+    "yourList": "Ta liste",
+    "empty": "Rien ici pour l'instant. Ajoute quelque chose à fabriquer depuis la liste.",
+    "jumpToAdd": "Aller à la liste",
+    "copyLink": "Copier le lien",
+    "copied": "Lien copié",
+    "clear": "Vider",
+    "quantity": "Quantité de {name}",
+    "less": "Un de moins : {name}",
+    "more": "Un de plus : {name}",
+    "remove": "Retirer {name}",
+    "materials": "Matériaux nécessaires",
+    "noMaterials": "Tes matériaux s'affichent ici dès que tu ajoutes quelque chose à fabriquer.",
+    "crafted": "{count, plural, one {Pour # objet à fabriquer} other {Pour # objets à fabriquer}}",
+    "shopTotal": "Prix en boutique des matériaux vendus en boutique : {price}",
+    "notSold": "{count, plural, one {# matériau n'est vendu dans aucune boutique répertoriée et doit être récolté} other {# matériaux ne sont vendus dans aucune boutique répertoriée et doivent être récoltés}}.",
+    "noneSold": "Aucune boutique répertoriée ne vend ces matériaux, il n'y a donc pas de prix en boutique à additionner. Il faut les récolter.",
+    "add": "Ajouter des objets à fabriquer",
+    "addNamed": "Ajouter {name}",
+    "inList": "{count} dans ta liste",
+    "addSet": "Ajouter un ensemble de mobilier entier",
+    "addPieces": "{count, plural, one {Ajouter # meuble} other {Ajouter # meubles}}",
+    "setNote": "{count} des {size} meubles de cet ensemble ont une recette de fabrication enregistrée.",
+    "search": "Rechercher quelque chose à fabriquer",
+    "type": "Type",
+    "allTypes": "Tout",
+    "types": {
+      "furniture": "Mobilier",
+      "dish": "Plats",
+      "other": "Autres cartes d'inspi"
+    },
+    "count": "{count, plural, one {# recette} other {# recettes}}",
+    "noMatch": "Aucun résultat. Vérifie l'orthographe ou essaie un nom plus court.",
+    "showMore": "Afficher {count} de plus",
+    "note": "Les ingrédients des plats sont listés tels que le jeu les nomme : un ingrédient général comme Fruit ou Légumes désigne n'importe quel objet de ce type."
   }
 }
