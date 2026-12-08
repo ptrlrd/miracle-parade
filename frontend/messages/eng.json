@@ -1209,6 +1209,14 @@
       "finder": {
         "title": "Item finder",
         "body": "Type any item to see where it comes from and what it is used for."
+      },
+      "profit": {
+        "title": "Profit calculator",
+        "body": "Add up what your catch, crops, forage and dishes sell for, with the Greenmarket rate for crops."
+      },
+      "crafting": {
+        "title": "Crafting calculator",
+        "body": "Pick furniture, a whole set or dishes and get one list of every material you need."
       }
     }
   },
@@ -1505,5 +1513,101 @@
     "title": "Bond quests and requests",
     "intro": "Each Bond level opens after one Bond Memo story task, and these are the things {name} asks you to bring or do along the way. The data does not say which request belongs to which level.",
     "homes": "The furniture for their Homi Decor requests is listed further down."
+  },
+  "profit": {
+    "title": "Profit calculator",
+    "pageTitle": "Profit calculator: what your catch, crops and dishes sell for",
+    "lead": "Pick what you have, set how many, and see what it all sells for. Creatures sell for more with more stars, and the Greenmarket rate changes what crops are worth. The link in your address bar always holds your list, so you can share it.",
+    "dough": "Dough",
+    "amount": "{amount} {currency}",
+    "total": "Total",
+    "pieces": "{count, plural, =0 {Nothing to sell yet} one {# item to sell} other {# items to sell}}",
+    "unknownNote": "{count, plural, one {# item has} other {# items have}} no sell price on record and are left out of the total.",
+    "market": "Greenmarket rate for crops",
+    "percent": "{percent}%",
+    "marketPresets": "Common rates",
+    "marketNote": "The Greenmarket pays between half and double the base price for a crop. Set today's rate here. It changes only crops that have a Greenmarket price on record; everything else stays at its base price.",
+    "marketTag": "Greenmarket {percent}%",
+    "noMarket": "No Greenmarket price on record, counted at base price",
+    "yourItems": "Your items",
+    "empty": "Nothing here yet. Add what you have from the list of items.",
+    "jumpToAdd": "Go to the list",
+    "copyLink": "Copy link",
+    "copied": "Link copied",
+    "clear": "Clear",
+    "each": "{price} each",
+    "noPrice": "No price on record",
+    "priceRange": "{low} to {high}",
+    "stars": "{count, plural, one {# star} other {# stars}}",
+    "starsFor": "Stars of {name}",
+    "quantity": "How many of {name}",
+    "less": "One fewer of {name}",
+    "more": "One more of {name}",
+    "remove": "Remove {name}",
+    "add": "Add items",
+    "addNamed": "Add {name}",
+    "inList": "{count} in your list",
+    "view": "Show",
+    "views": {
+      "all": "All items",
+      "best": "Best sellers"
+    },
+    "search": "Search for something to sell",
+    "category": "Category",
+    "allCategories": "All",
+    "categories": {
+      "fish": "Fish",
+      "bug": "Bugs",
+      "critter": "Animals",
+      "crop": "Crops",
+      "forage": "Forage",
+      "dish": "Dishes",
+      "furniture": "Furniture"
+    },
+    "count": "{count, plural, one {# item} other {# items}}",
+    "noMatch": "Nothing matches. Check the spelling or try a shorter name.",
+    "showMore": "Show {count} more",
+    "bestNote": "The five items with the highest base sell price in each category. Creatures are ranked by their one-star price."
+  },
+  "crafting": {
+    "title": "Crafting calculator",
+    "pageTitle": "Crafting calculator: every material for your furniture and dishes",
+    "lead": "Pick the furniture and dishes you want to make, set how many, and get one list of every material you need. You can add a whole furniture set at once. The link in your address bar always holds your list, so you can share it.",
+    "dough": "Dough",
+    "amount": "{amount} {currency}",
+    "yourList": "Your list",
+    "empty": "Nothing here yet. Add something to craft from the list.",
+    "jumpToAdd": "Go to the list",
+    "copyLink": "Copy link",
+    "copied": "Link copied",
+    "clear": "Clear",
+    "quantity": "How many of {name}",
+    "less": "One fewer of {name}",
+    "more": "One more of {name}",
+    "remove": "Remove {name}",
+    "materials": "Materials needed",
+    "noMaterials": "Your materials show up here once you add something to craft.",
+    "crafted": "{count, plural, one {For # thing to make} other {For # things to make}}",
+    "shopTotal": "Shop price for the materials a shop sells: {price}",
+    "notSold": "{count, plural, one {# material is} other {# materials are}} not sold in any shop on record and have to be gathered.",
+    "noneSold": "No shop on record sells any of these materials, so there is no shop price to add up. They have to be gathered.",
+    "add": "Add things to craft",
+    "addNamed": "Add {name}",
+    "inList": "{count} in your list",
+    "addSet": "Add a whole furniture set",
+    "addPieces": "{count, plural, one {Add # piece} other {Add # pieces}}",
+    "setNote": "{count} of the {size} pieces in this set have a crafting recipe on record.",
+    "search": "Search for something to craft",
+    "type": "Type",
+    "allTypes": "All",
+    "types": {
+      "furniture": "Furniture",
+      "dish": "Dishes",
+      "other": "Other Inspo Cards"
+    },
+    "count": "{count, plural, one {# recipe} other {# recipes}}",
+    "noMatch": "Nothing matches. Check the spelling or try a shorter name.",
+    "showMore": "Show {count} more",
+    "note": "Dish ingredients are listed the way the game names them, so a broad ingredient such as Fruit or Vegetables means any item of that kind."
   }
 }

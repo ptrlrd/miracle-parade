@@ -3,11 +3,13 @@ import { getTranslations } from "next-intl/server";
 import {
   ArrowRight,
   CalendarDays,
+  Coins,
   Compass,
   Fish,
   Flower2,
   Gift,
   Globe,
+  Hammer,
   Hourglass,
   House,
   ListChecks,
@@ -27,6 +29,8 @@ const MAIN = { href: "/dailies", key: "dailies", icon: ListChecks } as const;
 const OTHERS = [
   { href: "/tools/catch-now", key: "catch", icon: Fish },
   { href: "/tools/item-finder", key: "finder", icon: PackageSearch },
+  { href: "/tools/profit-calculator", key: "profit", icon: Coins },
+  { href: "/tools/crafting-calculator", key: "crafting", icon: Hammer },
   { href: "/tools/flower-breeding", key: "flowers", icon: Flower2 },
   { href: "/tools/gifts", key: "gifts", icon: Gift },
   { href: "/tools/events", key: "events", icon: Hourglass },
