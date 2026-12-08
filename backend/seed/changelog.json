@@ -6,6 +6,13 @@
       {
         "date": "2026-12-08",
         "title": {
+          "eng": "The phone menu keeps its bottom bar in place while the icons scroll, with an arrow showing when there is more below"
+        },
+        "href": "/"
+      },
+      {
+        "date": "2026-12-08",
+        "title": {
           "eng": "Search bars now work in place: click one and type, and results open right under it. The top bar has a full-width search box, and Ctrl+K or Cmd+K still opens the search pop-up"
         },
         "href": "/"

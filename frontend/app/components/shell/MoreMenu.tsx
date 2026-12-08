@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useState, useSyncExternalStore } from "react";
+import { Suspense, useCallback, useRef, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { useAccount } from "@/app/components/account/account-store";
 import ThemeToggle from "@/app/components/ThemeToggle";
@@ -85,6 +85,18 @@ function Menu({ pathname }: { pathname: string | null }) {
   const account = useAccount();
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
+  const observer = useRef<ResizeObserver | null>(null);
+  const [more, setMore] = useState(false);
+  const measure = (list: HTMLElement) =>
+    setMore(list.scrollHeight - list.scrollTop - list.clientHeight > 8);
+  const apps = useCallback((list: HTMLDivElement | null) => {
+    observer.current?.disconnect();
+    observer.current = null;
+    if (!list) return;
+    observer.current = new ResizeObserver(() => measure(list));
+    observer.current.observe(list);
+    if (list.firstElementChild) observer.current.observe(list.firstElementChild);
+  }, []);
 
   return (
     <>
@@ -100,7 +112,7 @@ function Menu({ pathname }: { pathname: string | null }) {
       </button>
       {open && (
         <Modal onClose={close} label={s.menu} className="items-end justify-center p-3 sm:items-center">
-          <div className="on-sheet max-h-[92dvh] w-full max-w-[23rem] overflow-y-auto rounded-[2.75rem] border-[6px] border-bar bg-sheet px-5 pt-5 pb-4 text-ink shadow-[0_10px_0_var(--edge)]">
+          <div className="on-sheet flex max-h-[92dvh] w-full max-w-[23rem] flex-col rounded-[2.75rem] border-[6px] border-bar bg-sheet px-5 pt-5 pb-4 text-ink shadow-[0_10px_0_var(--edge)]">
             <div className="flex items-center justify-between gap-3 text-fine font-extrabold text-muted">
               <ResetClock />
               <LocaleSwitcher />
@@ -115,8 +127,14 @@ function Menu({ pathname }: { pathname: string | null }) {
                 </Link>
               )}
             </p>
-            <InstallLink onOpen={close} className="link mt-1 block text-fine font-extrabold" />
-            <ul className="mt-4 grid grid-cols-4 gap-x-2 gap-y-3.5">
+            <InstallLink onOpen={close} className="link mt-1 block self-start text-left text-fine font-extrabold" />
+            <div className="relative mt-3 flex min-h-0 flex-1 flex-col">
+              <div
+                ref={apps}
+                onScroll={(event) => measure(event.currentTarget)}
+                className="-mx-2 min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pt-1 pb-2"
+              >
+            <ul className="grid grid-cols-4 gap-x-2 gap-y-3.5">
               {APPS.map((item) => {
                 const active = isActive(pathname, item.href);
                 return (
@@ -201,7 +219,19 @@ function Menu({ pathname }: { pathname: string | null }) {
                 </a>
               </li>
             </ul>
-            <div className="on-bar mt-5 flex items-center justify-between rounded-full bg-bar px-2.5 py-1.5">
+              </div>
+              {more && (
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center bg-gradient-to-t from-sheet to-transparent pt-8 pb-0.5"
+                >
+                  <span className="flex size-8 animate-bounce items-center justify-center rounded-full bg-bar text-snow shadow-drop">
+                    <Icon name="chevron" className="size-4 rotate-90" />
+                  </span>
+                </span>
+              )}
+            </div>
+            <div className="on-bar mt-3 flex shrink-0 items-center justify-between rounded-full bg-bar px-2.5 py-1.5">
               <Link href="/" onClick={close} aria-label={t("home")} className={DOCK}>
                 <Icon name="home" />
               </Link>
