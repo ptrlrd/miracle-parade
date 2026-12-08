@@ -1182,6 +1182,10 @@
         "title": "Progetta la casa",
         "body": "Disponi i mobili sulla pianta della tua casa e condividila."
       },
+      "finder": {
+        "title": "Cerca oggetti",
+        "body": "Scrivi un oggetto qualsiasi per vedere da dove viene e a cosa serve."
+      },
       "profit": {
         "title": "Calcolatore di guadagni",
         "body": "Somma quanto valgono le tue catture, colture, materiali raccoglibili e piatti, con la quotazione del Mercato giornaliero per le colture."
@@ -1449,6 +1453,61 @@
     "anyTime": "A qualsiasi ora",
     "none": "Tra le voci registrate non c'è nulla in giro con queste condizioni. Prova un'altra ora, un'altra stagione o un altro meteo.",
     "note": "Le voci con un limite di ora, stagione o meteo vengono per prime. Dove i dati di gioco non indicano limiti, la voce è segnata come a qualsiasi ora."
+  },
+  "browseHour": {
+    "label": "Ora",
+    "any": "A qualsiasi ora",
+    "now": "Adesso",
+    "pick": "Ora del giorno"
+  },
+  "itemFinder": {
+    "title": "Cerca oggetti",
+    "pageTitle": "Cerca oggetti: dove trovare ogni oggetto e a cosa serve",
+    "lead": "Scrivi il nome di un materiale, un ingrediente, una coltura, una creatura, un mobile o un capo di abbigliamento per vedere da dove viene e a cosa serve: negozi e prezzi, ricette di creazione, ricompense, regali adorati dai vicini e richieste che lo chiedono.",
+    "search": "Scrivi il nome di un oggetto",
+    "loading": "Caricamento dell'elenco degli oggetti…",
+    "failed": "Non è stato possibile caricare l'elenco degli oggetti.",
+    "retry": "Riprova",
+    "tryThese": "Materiali più usati",
+    "count": "{count, plural, one {# risultato} other {# risultati}}",
+    "noMatch": "Nessun oggetto corrisponde a \"{query}\". Controlla l'ortografia o prova un nome più corto.",
+    "sources": "Da dove viene",
+    "uses": "A cosa serve",
+    "noSources": "I dati non indicano nessuna provenienza per questo oggetto.",
+    "noUses": "I dati non indicano nessun uso per questo oggetto.",
+    "sourceCount": "{count, plural, one {# provenienza} other {# provenienze}}",
+    "useCount": "{count, plural, one {# uso} other {# usi}}",
+    "openPage": "Apri la pagina di {name}",
+    "plain": "Oggetto",
+    "showMore": "Mostra altri {count}",
+    "materials": "Materiali",
+    "find": "Cerca {name}",
+    "note": "Ricavato dalle schede e dalle tabelle di dati di questo sito. Dove i dati non dicono nulla su un oggetto non viene mostrato nulla, quindi un elenco vuoto non significa che l'oggetto non abbia provenienza o uso.",
+    "types": {
+      "shop": "In vendita da",
+      "craft": "Creato con",
+      "cook": "Cucinato con",
+      "pool": "Richiamo del Mare Stellare",
+      "reward": "Ricompensa",
+      "chance": "Con un po' di fortuna",
+      "breed": "Incroci dei fiori",
+      "note": "Nota",
+      "recipe": "Materiale per",
+      "dish": "Ingrediente di",
+      "teaches": "Insegna",
+      "loved": "Adorato da",
+      "liked": "Gradito da",
+      "disliked": "Non gradito da",
+      "request": "Richiesto da",
+      "cost": "Speso per",
+      "parent": "Dà per incrocio",
+      "vignette": "Elemento di Ambientazione"
+    }
+  },
+  "bondQuests": {
+    "title": "Missioni Legame e richieste",
+    "intro": "Ogni livello di Legame si apre dopo una Missione Legame, e queste sono le cose che {name} ti chiede di portare o di fare lungo il percorso. I dati non dicono quale richiesta appartiene a quale livello.",
+    "homes": "I mobili per le sue richieste di Deco Casa sono elencati più in basso."
   },
   "profit": {
     "title": "Calcolatore di guadagni",

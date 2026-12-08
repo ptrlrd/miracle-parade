@@ -1182,6 +1182,10 @@
         "title": "Lên kế hoạch nhà",
         "body": "Sắp xếp nội thất trên sơ đồ mặt bằng ngôi nhà của bạn và chia sẻ nó."
       },
+      "finder": {
+        "title": "Tìm vật phẩm",
+        "body": "Nhập bất kỳ vật phẩm nào để xem nó đến từ đâu và dùng để làm gì."
+      },
       "profit": {
         "title": "Tính tiền bán hàng",
         "body": "Cộng tiền bán những gì bạn bắt được, cây trồng, vật thu thập và món ăn, kèm tỷ giá Chợ Xanh cho cây trồng."
@@ -1449,6 +1453,61 @@
     "anyTime": "Mọi lúc",
     "none": "Không có mục nào đã ghi nhận xuất hiện với các điều kiện này. Hãy thử giờ, mùa hoặc thời tiết khác.",
     "note": "Các mục có giới hạn về giờ, mùa hoặc thời tiết được xếp trước. Khi dữ liệu trò chơi không ghi giới hạn nào, mục đó được ghi là mọi lúc."
+  },
+  "browseHour": {
+    "label": "Thời gian",
+    "any": "Mọi lúc",
+    "now": "Ngay lúc này",
+    "pick": "Giờ trong ngày"
+  },
+  "itemFinder": {
+    "title": "Tìm vật phẩm",
+    "pageTitle": "Tìm vật phẩm: nơi lấy từng vật phẩm và công dụng của nó",
+    "lead": "Nhập tên nguyên liệu, nguyên liệu nấu ăn, cây trồng, sinh vật, nội thất hoặc trang phục để xem nó đến từ đâu và dùng để làm gì: cửa hàng và giá, công thức chế tạo, phần thưởng, quà hàng xóm yêu thích và các yêu cầu cần đến nó.",
+    "search": "Nhập tên vật phẩm",
+    "loading": "Đang tải danh sách vật phẩm…",
+    "failed": "Không tải được danh sách vật phẩm.",
+    "retry": "Thử lại",
+    "tryThese": "Nguyên liệu dùng nhiều nhất",
+    "count": "{count, plural, other {# kết quả}}",
+    "noMatch": "Không có vật phẩm nào khớp với \"{query}\". Hãy kiểm tra chính tả hoặc thử tên ngắn hơn.",
+    "sources": "Đến từ đâu",
+    "uses": "Dùng để làm gì",
+    "noSources": "Dữ liệu không ghi nguồn nào cho vật phẩm này.",
+    "noUses": "Dữ liệu không ghi công dụng nào cho vật phẩm này.",
+    "sourceCount": "{count, plural, other {# nguồn}}",
+    "useCount": "{count, plural, other {# công dụng}}",
+    "openPage": "Mở trang của {name}",
+    "plain": "Vật phẩm",
+    "showMore": "Xem thêm {count}",
+    "materials": "Nguyên liệu",
+    "find": "Tìm {name}",
+    "note": "Được tổng hợp từ các mục và bảng dữ liệu trên trang này. Khi dữ liệu không nói gì về một vật phẩm thì không có gì được hiển thị, nên danh sách trống không có nghĩa là vật phẩm đó không có nguồn hay công dụng.",
+    "types": {
+      "shop": "Bán tại",
+      "craft": "Chế tạo từ",
+      "cook": "Nấu bằng",
+      "pool": "Gọi Thuyền",
+      "reward": "Phần thưởng",
+      "chance": "Theo tỉ lệ",
+      "breed": "Lai hoa",
+      "note": "Ghi chú",
+      "recipe": "Nguyên liệu cho",
+      "dish": "Nguyên liệu nấu",
+      "teaches": "Dạy",
+      "loved": "Được yêu thích bởi",
+      "liked": "Được thích bởi",
+      "disliked": "Không được thích bởi",
+      "request": "Được yêu cầu bởi",
+      "cost": "Dùng để đổi",
+      "parent": "Lai ra",
+      "vignette": "Món trong Không Gian Sống"
+    }
+  },
+  "bondQuests": {
+    "title": "Nhiệm Vụ Độ Thân Thiết và yêu cầu",
+    "intro": "Mỗi cấp Độ Thân Thiết mở ra sau một Nhiệm Vụ Độ Thân Thiết, và đây là những thứ {name} nhờ bạn mang đến hoặc làm trên đường đi. Dữ liệu không cho biết yêu cầu nào thuộc cấp nào.",
+    "homes": "Nội thất cho các yêu cầu Trang Trí Homi của họ được liệt kê ở phía dưới."
   },
   "profit": {
     "title": "Tính tiền bán hàng",

@@ -270,7 +270,7 @@ export function decodeSale(text: string | null | undefined, catalog: SellCatalog
     const item = found ? catalog.get(found[1]) : undefined;
     if (!found || !item || lines.length >= MAX_SALE_LINES) continue;
     if (lines.some((line) => line.key === item.key)) continue;
-    const stars = item.starPrices ? (Number(found[3] ?? 1) as Stars) : 1;
+    const stars = Math.min(Number(found[3] ?? 1), item.starPrices?.length ?? 1) as Stars;
     lines.push({ key: item.key, qty: clampQty(Number(found[2])), stars });
   }
   return lines;

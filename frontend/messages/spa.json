@@ -1182,6 +1182,10 @@
         "title": "Planificador de casa",
         "body": "Coloca muebles en el plano de tu casa y compártelo."
       },
+      "finder": {
+        "title": "Buscador de objetos",
+        "body": "Escribe cualquier objeto para ver de dónde sale y para qué sirve."
+      },
       "profit": {
         "title": "Calculadora de ganancias",
         "body": "Suma lo que valen tus capturas, cultivos, recolectables y platos, con la cotización del mercado verde para los cultivos."
@@ -1449,6 +1453,61 @@
     "anyTime": "A cualquier hora",
     "none": "Nada de lo registrado está disponible en estas condiciones. Prueba con otra hora, otra temporada u otro clima.",
     "note": "Las entradas con un límite de hora, temporada o clima aparecen primero. Cuando los datos del juego no indican ningún límite, la entrada figura como a cualquier hora."
+  },
+  "browseHour": {
+    "label": "Hora",
+    "any": "A cualquier hora",
+    "now": "Ahora mismo",
+    "pick": "Hora del día"
+  },
+  "itemFinder": {
+    "title": "Buscador de objetos",
+    "pageTitle": "Buscador de objetos: dónde conseguir cualquier objeto y para qué sirve",
+    "lead": "Escribe el nombre de un material, ingrediente, cultivo, criatura, mueble o prenda para ver de dónde sale y para qué sirve: tiendas y precios, recetas de fabricación, recompensas, regalos favoritos de los vecinos y peticiones que lo piden.",
+    "search": "Escribe el nombre de un objeto",
+    "loading": "Cargando la lista de objetos…",
+    "failed": "No se ha podido cargar la lista de objetos.",
+    "retry": "Reintentar",
+    "tryThese": "Materiales más usados",
+    "count": "{count, plural, one {# coincidencia} other {# coincidencias}}",
+    "noMatch": "Ningún objeto coincide con «{query}». Revisa la ortografía o prueba con un nombre más corto.",
+    "sources": "De dónde sale",
+    "uses": "Para qué sirve",
+    "noSources": "Los datos no indican ningún origen para este objeto.",
+    "noUses": "Los datos no indican ningún uso para este objeto.",
+    "sourceCount": "{count, plural, one {# origen} other {# orígenes}}",
+    "useCount": "{count, plural, one {# uso} other {# usos}}",
+    "openPage": "Abrir la página de {name}",
+    "plain": "Objeto",
+    "showMore": "Mostrar {count} más",
+    "materials": "Materiales",
+    "find": "Buscar {name}",
+    "note": "Elaborado a partir de las fichas y las tablas de datos de este sitio. Cuando los datos no dicen nada de un objeto, no se muestra nada, así que una lista vacía no significa que el objeto no tenga origen ni uso.",
+    "types": {
+      "shop": "A la venta en",
+      "craft": "Se fabrica con",
+      "cook": "Se cocina con",
+      "pool": "Llamada estelar",
+      "reward": "Recompensa",
+      "chance": "Por azar",
+      "breed": "Cruce de flores",
+      "note": "Nota",
+      "recipe": "Material para",
+      "dish": "Ingrediente de",
+      "teaches": "Enseña",
+      "loved": "Favorito de",
+      "liked": "Le gusta a",
+      "disliked": "No le gusta a",
+      "request": "Lo pide",
+      "cost": "Se gasta en",
+      "parent": "Da al cruzarse",
+      "vignette": "Pieza de escena"
+    }
+  },
+  "bondQuests": {
+    "title": "Misiones de afinidad y peticiones",
+    "intro": "Cada nivel de afinidad se abre tras una Misión de afinidad, y estas son las cosas que {name} te pide que traigas o hagas por el camino. Los datos no dicen qué petición corresponde a cada nivel.",
+    "homes": "Los muebles para sus peticiones de Decohogar aparecen más abajo."
   },
   "profit": {
     "title": "Calculadora de ganancias",

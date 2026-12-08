@@ -170,11 +170,11 @@ export function CraftingCalculator({ data, currency }: { data: CraftData; curren
             </h2>
             {lines.length > 0 && (
               <>
-                <CopyLinkButton link={link} label={t("copyLink")} copiedLabel={t("copied")} />
+                <CopyLinkButton link={link} label={t("copyLink")} copiedLabel={t("copied")} className="min-h-10" />
                 <button
                   type="button"
                   onClick={() => change(() => [])}
-                  className={buttonClasses({ variant: "secondary", size: "sm" })}
+                  className={cn(buttonClasses({ variant: "secondary", size: "sm" }), "min-h-10")}
                 >
                   {t("clear")}
                 </button>
@@ -296,7 +296,7 @@ export function CraftingCalculator({ data, currency }: { data: CraftData; curren
                 setType(null);
                 setShown(PAGE);
               }}
-              className={chipClasses({ pressed: type === null })}
+              className={chipClasses({ pressed: type === null, roomy: true })}
             >
               {t("allTypes")}
             </button>
@@ -309,7 +309,7 @@ export function CraftingCalculator({ data, currency }: { data: CraftData; curren
                   setType(key);
                   setShown(PAGE);
                 }}
-                className={chipClasses({ pressed: type === key })}
+                className={chipClasses({ pressed: type === key, roomy: true })}
               >
                 {t(`types.${key}`)}
               </button>

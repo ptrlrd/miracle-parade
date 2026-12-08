@@ -184,15 +184,15 @@ export function ProfitCalculator({ items, currency }: { items: Sellable[]; curre
               key={stars}
               type="button"
               aria-pressed={line.stars === stars}
-              aria-label={t("stars", { count: stars })}
               onClick={() => change((current) => setSaleStars(current, line.key, stars))}
-              className={chipClasses({ pressed: line.stars === stars })}
+              className={chipClasses({ pressed: line.stars === stars, roomy: true })}
             >
               <span aria-hidden className="inline-flex">
                 {Array.from({ length: stars }, (_, at) => (
                   <Star key={at} className="size-3.5 fill-current" strokeWidth={0} />
                 ))}
               </span>
+              <span className="sr-only">{t("stars", { count: stars })} </span>
               <span className="tabular-nums">{format.number(basePrice(item, stars) ?? 0)}</span>
             </button>
           ))}
@@ -263,7 +263,7 @@ export function ProfitCalculator({ items, currency }: { items: Sellable[]; curre
                   type="button"
                   aria-pressed={sale.market === percent}
                   onClick={() => change((current) => ({ ...current, market: percent }))}
-                  className={chipClasses({ pressed: sale.market === percent })}
+                  className={chipClasses({ pressed: sale.market === percent, roomy: true })}
                 >
                   {t("percent", { percent })}
                 </button>
@@ -280,11 +280,11 @@ export function ProfitCalculator({ items, currency }: { items: Sellable[]; curre
             </h2>
             {summary.rows.length > 0 && (
               <>
-                <CopyLinkButton link={link} label={t("copyLink")} copiedLabel={t("copied")} />
+                <CopyLinkButton link={link} label={t("copyLink")} copiedLabel={t("copied")} className="min-h-10" />
                 <button
                   type="button"
                   onClick={() => change((current) => ({ ...EMPTY_SALE, market: current.market }))}
-                  className={buttonClasses({ variant: "secondary", size: "sm" })}
+                  className={cn(buttonClasses({ variant: "secondary", size: "sm" }), "min-h-10")}
                 >
                   {t("clear")}
                 </button>
@@ -346,7 +346,7 @@ export function ProfitCalculator({ items, currency }: { items: Sellable[]; curre
                   setCategory(null);
                   setShown(PAGE);
                 }}
-                className={chipClasses({ pressed: category === null })}
+                className={chipClasses({ pressed: category === null, roomy: true })}
               >
                 {t("allCategories")}
               </button>
@@ -359,7 +359,7 @@ export function ProfitCalculator({ items, currency }: { items: Sellable[]; curre
                     setCategory(key);
                     setShown(PAGE);
                   }}
-                  className={chipClasses({ pressed: category === key })}
+                  className={chipClasses({ pressed: category === key, roomy: true })}
                 >
                   {t(`categories.${key}`)}
                 </button>
