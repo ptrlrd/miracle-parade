@@ -1215,13 +1215,32 @@
     "how": {
       "same": "Seules deux fleurs de la même espèce se croisent.",
       "plant": "Plante les deux parents côte à côte, avec une case cultivable vide à côté d'eux.",
-      "water": "Arrose-les chaque jour. La nouvelle fleur apparaît sur la case vide le lendemain.",
+      "water": "Arrose-les chaque jour. Une nouvelle fleur peut apparaître sur la case vide le lendemain.",
       "helper": "Un visiteur ou un voisin qui arrose tes fleurs augmente les chances.",
       "bud": "Un bouton de la couleur d'un des parents peut apparaître à la place de la nouvelle couleur.",
       "revert": "Les couleurs rares peuvent revenir à la couleur d'un parent après plusieurs récoltes."
     },
     "credit": "Les paires sont rassemblées à partir de guides de la communauté.",
-    "fullTable": "Voir le tableau complet"
+    "fullTable": "Voir le tableau complet",
+    "faqTitle": "Questions",
+    "faq": {
+      "random": {
+        "q": "Le croisement de fleurs est-il aléatoire ?",
+        "a": "Oui. Chaque jour, une paire arrosée a une chance de donner une nouvelle fleur, sans garantie. L'aide du jeu indique elle-même qu'une nouvelle fleur peut pousser au début d'une nouvelle journée."
+      },
+      "limit": {
+        "q": "Y a-t-il une limite de 10 nouvelles fleurs par jour ?",
+        "a": "Le texte du jeu n'en mentionne aucune. Des joueurs rapportent que seules une dizaine de fleurs par planète peuvent se croiser chaque jour, mais les sources ne sont pas d'accord et personne ne l'a confirmé. Considère ce chiffre de 10 comme un témoignage de joueurs."
+      },
+      "pairs": {
+        "q": "Combien de paires faut-il planter ?",
+        "a": "Plus qu'il ne t'en faut. Toutes les paires ne donnent pas une fleur chaque jour, donc des paires en plus te donnent plus de chances. Si la limite rapportée de 10 par jour est réelle, c'est en plantant plus de 10 paires que tu l'atteins. Laisse une case vide à côté de chaque paire."
+      },
+      "odds": {
+        "q": "Quelles sont les chances d'obtenir une nouvelle couleur ?",
+        "a": "Aucun chiffre officiel n'a été publié. Faire arroser tes fleurs par un visiteur ou un voisin augmente les chances d'obtenir une nouvelle couleur."
+      }
+    }
   },
   "gifts": {
     "title": "Guide des cadeaux",

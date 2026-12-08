@@ -1215,13 +1215,32 @@
     "how": {
       "same": "Só duas flores da mesma espécie cruzam.",
       "plant": "Plante as duas flores-mãe lado a lado, com um espaço plantável vazio ao lado delas.",
-      "water": "Regue-as todos os dias. A nova flor aparece no espaço vazio no dia seguinte.",
+      "water": "Regue-as todos os dias. Uma nova flor pode aparecer no espaço vazio no dia seguinte.",
       "helper": "Um visitante ou um vizinho regando suas flores aumenta a chance.",
       "bud": "Pode aparecer um botão em uma das cores das flores-mãe em vez da cor nova.",
       "revert": "Cores raras podem voltar a uma das cores das flores-mãe depois de várias colheitas."
     },
     "credit": "Os pares foram reunidos de guias da comunidade.",
-    "fullTable": "Ver a tabela completa"
+    "fullTable": "Ver a tabela completa",
+    "faqTitle": "Perguntas",
+    "faq": {
+      "random": {
+        "q": "O cruzamento de flores é aleatório?",
+        "a": "Sim. A cada dia, um par regado tem uma chance de gerar uma nova flor, não uma garantia. A própria ajuda do jogo diz que uma nova flor pode crescer no começo de um novo dia."
+      },
+      "limit": {
+        "q": "Existe um limite de 10 flores novas por dia?",
+        "a": "O texto do jogo não menciona nenhum. Jogadores relatam que só cerca de 10 flores de um planeta podem cruzar por dia, mas as fontes divergem e ninguém confirmou. Trate o 10 como um relato de jogadores."
+      },
+      "pairs": {
+        "q": "Quantos pares devo plantar?",
+        "a": "Mais do que você precisa. Nem todo par gera uma flor todo dia, então pares extras dão mais chances. Se o limite relatado de 10 por dia for real, plantar mais de 10 pares é o jeito de alcançá-lo. Deixe um espaço vazio ao lado de cada par."
+      },
+      "odds": {
+        "q": "Qual é a chance de sair uma cor nova?",
+        "a": "Nenhum número oficial foi publicado. Ter um visitante ou um vizinho regando suas flores aumenta a chance de uma cor nova."
+      }
+    }
   },
   "gifts": {
     "title": "Buscador de presentes",

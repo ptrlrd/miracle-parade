@@ -1215,13 +1215,32 @@
     "how": {
       "same": "Chỉ hai bông hoa cùng loài mới lai được với nhau.",
       "plant": "Trồng hai cây bố mẹ cạnh nhau, có một ô trống trồng được ở bên cạnh.",
-      "water": "Tưới chúng mỗi ngày. Hoa mới sẽ xuất hiện trên ô trống vào ngày hôm sau.",
+      "water": "Tưới chúng mỗi ngày. Hoa mới có thể xuất hiện trên ô trống vào ngày hôm sau.",
       "helper": "Khách ghé thăm hoặc hàng xóm tưới hoa giúp bạn sẽ làm tăng tỷ lệ.",
       "bud": "Có thể mọc ra một nụ mang màu của cây bố mẹ thay vì màu mới.",
       "revert": "Các màu hiếm có thể trở về màu của cây bố mẹ sau nhiều lần thu hoạch."
     },
     "credit": "Các cặp lai được tổng hợp từ hướng dẫn của cộng đồng.",
-    "fullTable": "Xem toàn bộ bảng"
+    "fullTable": "Xem toàn bộ bảng",
+    "faqTitle": "Câu hỏi thường gặp",
+    "faq": {
+      "random": {
+        "q": "Lai hoa có ngẫu nhiên không?",
+        "a": "Có. Mỗi ngày, một cặp đã được tưới có cơ hội tạo ra hoa mới, chứ không chắc chắn. Phần trợ giúp trong game cũng nói rằng hoa mới có thể mọc khi bắt đầu một ngày mới."
+      },
+      "limit": {
+        "q": "Có giới hạn 10 hoa mới mỗi ngày không?",
+        "a": "Văn bản trong game không nêu giới hạn nào. Người chơi cho biết mỗi ngày chỉ khoảng 10 bông hoa trên một hành tinh có thể lai, nhưng các nguồn không thống nhất và chưa ai xác nhận. Hãy coi con số 10 là thông tin do người chơi báo lại."
+      },
+      "pairs": {
+        "q": "Nên trồng bao nhiêu cặp?",
+        "a": "Nhiều hơn số bạn cần. Không phải cặp nào cũng tạo ra hoa mỗi ngày, nên trồng thêm cặp sẽ cho bạn thêm cơ hội. Nếu giới hạn 10 hoa mỗi ngày như người chơi báo lại là có thật, thì trồng hơn 10 cặp là cách để đạt tới giới hạn đó. Hãy để một ô trống bên cạnh mỗi cặp."
+      },
+      "odds": {
+        "q": "Tỷ lệ ra màu mới là bao nhiêu?",
+        "a": "Chưa có con số chính thức nào được công bố. Nhờ khách ghé thăm hoặc hàng xóm tưới hoa giúp bạn sẽ làm tăng tỷ lệ ra màu mới."
+      }
+    }
   },
   "gifts": {
     "title": "Tìm quà tặng",

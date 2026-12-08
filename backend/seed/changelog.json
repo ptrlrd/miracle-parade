@@ -6,6 +6,13 @@
       {
         "date": "2026-12-07",
         "title": {
+          "eng": "Flower breeding: answers on randomness, the reported daily limit and how many pairs to plant"
+        },
+        "href": "/tools/flower-breeding"
+      },
+      {
+        "date": "2026-12-07",
+        "title": {
           "eng": "New tool: crafting calculator, one list of every material for the furniture, sets and dishes you pick"
         },
         "href": "/tools/crafting-calculator"
