@@ -1201,6 +1201,18 @@
       "friends": {
         "title": "Papan teman",
         "body": "Bagikan Star Code-mu dan temukan pemain untuk ditambahkan di servermu."
+      },
+      "calls": {
+        "title": "Pelacak Starsea Call",
+        "body": "Hitung undianmu per pool, lihat jaminan berikutnya dan apa yang masih kamu butuhkan."
+      },
+      "arbor": {
+        "title": "Perencana Luca Arbor",
+        "body": "Berapa Luca lagi sampai pembukaan berikutnya, dan setiap level di sepanjang jalan."
+      },
+      "recipeFinder": {
+        "title": "Pencari resep",
+        "body": "Pilih apa yang kamu punya dan lihat apa yang bisa kamu masak atau buat, dan apa yang kurang satu bahan saja."
       }
     }
   },
@@ -1682,5 +1694,178 @@
     "remove": "Hapus",
     "removeYes": "Ya, hapus",
     "removeFailed": "Kartu tidak bisa dihapus. Coba lagi."
+  },
+  "starseaCall": {
+    "title": "Pelacak Starsea Call",
+    "pageTitle": "Pelacak Starsea Call: hitung undianmu dan rencanakan apa yang mau didapat",
+    "lead": "Hitung undian Starsea Call-mu pool demi pool, lihat biayanya dan kapan jaminan berikutnya tiba, lalu hitung apa yang masih kamu butuhkan. Semua yang kamu masukkan tetap di browser ini.",
+    "pools": "Pool",
+    "unavailable": "Data pool sedang tidak bisa dimuat. Coba lagi sebentar lagi.",
+    "kinds": {
+      "direct": "Langsung memberikan barang",
+      "payout": "Memberikan {currency}"
+    },
+    "whistles": {
+      "curio": "Curio Sea Whistle",
+      "sea": "Sea Whistle"
+    },
+    "sprout": "Lucasprout",
+    "costEach": "1 {whistle} per undian",
+    "amount": "{amount} {currency}",
+    "ends": "Berakhir {date} · {left}",
+    "ended": "Berakhir pada {date}",
+    "noEnd": "Tanggal berakhir tidak tercantum",
+    "endLoading": "Memeriksa tanggal berakhir…",
+    "daysLeft": "{count} hari lagi",
+    "hoursLeft": "{count, plural, other {# jam lagi}}",
+    "soon": "dalam satu jam",
+    "callsMade": "{count, plural, other {undian dilakukan}}",
+    "addLabel": "{count, plural, other {Catat # undian}}",
+    "undo": "Batalkan",
+    "spent": "{whistle} terpakai",
+    "worth": "Nilai di penukaran",
+    "worthNote": "Satu {whistle} berharga {price} di penukaran dalam game. Whistle yang kamu dapat gratis juga dihitung.",
+    "guarantee": "Jaminan",
+    "guarantees": {
+      "outfit": "Setidaknya satu barang dari set pakaian dalam setiap {calls} undian.",
+      "furniture": "Satu furnitur berkualitas Miracle atau Stellar setiap {calls} undian.",
+      "payout": "Satu paket berisi {amount} {currency} atau lebih setidaknya sekali setiap {calls} undian."
+    },
+    "noGuarantee": "Tidak ada jaminan yang disebutkan untuk pool ini.",
+    "since": "Undian sejak hasil yang dijamin",
+    "sinceLess": "Kurangi satu undian sejak hasil yang dijamin",
+    "sinceMore": "Tambah satu undian sejak hasil yang dijamin",
+    "within": "{count, plural, =1 {Dijamin pada undian berikutnya} other {Dijamin dalam # undian lagi}}",
+    "gotIt": "Dapat di undian terakhirku",
+    "counterNote": "Penghitung mulai lagi dengan sendirinya pada undian ke-{calls}. Kalau hasil yang dijamin datang lebih cepat, ketuk tombolnya atau atur sendiri angkanya.",
+    "private": "Hanya disimpan di browser ini.",
+    "clearCalls": "Reset hitungan pool ini",
+    "saving": "Yang sedang kamu kumpulkan",
+    "pick": "Pilih barang yang kamu inginkan dari konter penukaran pool ini.",
+    "held": "{currency} yang kamu punya",
+    "heldShared": "Dipakai untuk setiap pool yang memberikan {currency}.",
+    "noExchange": "Belum ada konter penukaran yang tercatat untuk pool ini.",
+    "picked": "{count, plural, =0 {Belum ada yang dipilih} other {# barang dipilih}}",
+    "stillNeeded": "Masih dibutuhkan",
+    "estimate": "Perkiraan undian",
+    "estimateCalls": "{count, plural, =0 {tidak ada} other {sekitar #}}",
+    "estimateWorth": "Nilai undian itu di penukaran",
+    "enough": "Kamu punya cukup {currency} untuk semua yang kamu pilih.",
+    "averageNote": "Ini rata-rata, bukan janji. Satu undian memberikan sekitar {average} {currency}, dihitung dari kolom Peluang pada tabel pool. Paket yang dijamin setiap {calls} undian tidak dimasukkan, jadi rata-rata sebenarnya seharusnya sedikit lebih baik. Keberuntunganmu sendiri akan berbeda.",
+    "noOdds": "Peluang untuk pool ini tidak dipublikasikan, jadi tidak ada perkiraan berapa undian yang dibutuhkan.",
+    "collection": "Barang yang kamu miliki",
+    "ownedCount": "{owned} dari {total} dimiliki",
+    "tickHint": "Centang apa yang sudah kamu punya, dari undian atau dari konter penukaran. Harga di sebelah kanan adalah harga barang yang belum kamu punya di sana. Barang yang sudah kamu miliki berubah menjadi {currency}, dan setiap baris menyebutkan jumlahnya.",
+    "pieceDetail": "{quality} · duplikat memberikan {amount}",
+    "owned": "Dimiliki",
+    "noPrice": "Belum ada harga yang tercatat",
+    "missing": "{count, plural, =0 {Tidak ada yang kurang} other {Kurang # barang}}",
+    "missingCost": "Membeli semua barang yang kurang di konter penukaran membutuhkan {price}.",
+    "unpricedNote": "{count, plural, other {# barang yang kurang}} belum punya harga penukaran yang tercatat dan tidak dihitung.",
+    "complete": "Kamu memiliki semua barang di pool ini. Setiap undian berikutnya berubah menjadi {currency}.",
+    "guideLink": "Cara kerja Starsea Call",
+    "tableLink": "Semua pool dan konter penukarannya"
+  },
+  "lucaArbor": {
+    "title": "Perencana Luca Arbor",
+    "pageTitle": "Perencana Luca Arbor: berapa Luca lagi sampai pembukaan berikutnya",
+    "lead": "Tandai level yang sudah dicapai Luca Arbor-mu, pilih pembukaan yang kamu tuju, dan lihat berapa Luca yang dibutuhkan serta setiap level di sepanjang jalan. Progresmu tetap di browser ini.",
+    "unavailable": "Data Luca Arbor sedang tidak bisa dimuat. Coba lagi sebentar lagi.",
+    "luca": "Luca",
+    "amount": "{amount} {currency}",
+    "free": "Gratis",
+    "either": " atau ",
+    "level": "Level {level}",
+    "levelNamed": "Level {level} · {name}",
+    "plan": "Rencanamu",
+    "reached": "Level yang sudah kamu capai",
+    "private": "Hanya disimpan di browser ini.",
+    "goal": "Level yang kamu tuju",
+    "goalTag": "Tujuan",
+    "needed": "Masih dibutuhkan",
+    "levelsToGo": "{count, plural, other {# level lagi untuk ditumbuhkan}} sampai level {level}",
+    "perDay": "{currency} yang kamu dapat per hari",
+    "perDayPlaceholder": "Angkamu sendiri",
+    "perDayHint": "Ketik berapa yang biasanya kamu dapat dalam sehari untuk melihat berapa lama waktunya.",
+    "days": "{count, plural, =0 {Kamu sudah punya cukup} other {Sekitar # hari}}",
+    "daysNote": "Beberapa level juga menunggu misi cerita atau reset harian berikutnya, jadi bisa lebih lama.",
+    "spent": "Terpakai sejauh ini",
+    "wholeTree": "Seluruh pohon",
+    "complete": "Luca Arbor-mu sudah tumbuh penuh. Tidak ada lagi yang perlu direncanakan.",
+    "highlights": "Sorotan di depan",
+    "highlightsNote": "Ketuk salah satu untuk menjadikannya tujuanmu. Jumlahnya adalah yang dibutuhkan dari posisimu sekarang.",
+    "atLevels": "{count, plural, other {Level {levels}}}",
+    "steps": "Setiap level sampai level {level}",
+    "running": "Total {amount}",
+    "galaxyNote": "Planetmu menumbuhkan yang sesuai dengan galaksinya.",
+    "tree": "Seluruh pohon",
+    "treeNote": "Ketuk level yang sudah dicapai Arbor-mu. Semua level sebelumnya ikut dicentang.",
+    "levelsNote": "Nomor level mengikuti cara pemain menghitungnya, yang sedikit berbeda dari urutan pohon pertumbuhan.",
+    "guideLink": "Panduan level Luca Arbor",
+    "tableLink": "Tabel Luca Arbor"
+  },
+  "recipeFinder": {
+    "title": "Pencari resep",
+    "pageTitle": "Pencari resep: apa yang bisa kamu masak atau buat dengan apa yang kamu punya",
+    "lead": "Pilih bahan yang kamu punya dan lihat hidangan mana yang bisa kamu masak sekarang dan mana yang kurang satu bahan. Beralih ke kerajinan untuk melakukan hal yang sama dengan material. Pilihanmu tetap di browser ini.",
+    "unavailable": "Data resep sedang tidak bisa dimuat. Coba lagi sebentar lagi.",
+    "dough": "Dough",
+    "mode": "Jenis resep",
+    "pick": {
+      "cooking": "Bahan yang kamu punya",
+      "crafting": "Material yang kamu punya"
+    },
+    "pickNote": {
+      "cooking": "Ketuk apa yang kamu punya. Resep menyebut beberapa bahan sebagai kelompok, seperti Buah atau Ikan: centang kelompoknya kalau kamu punya sesuatu yang termasuk di dalamnya.",
+      "crafting": "Ketuk apa yang kamu punya. Material yang paling sering dipakai muncul lebih dulu."
+    },
+    "search": {
+      "cooking": "Cari bahan",
+      "crafting": "Cari material"
+    },
+    "noIngredient": "Tidak ada yang bernama itu.",
+    "showMore": "Tampilkan {count} lagi",
+    "picked": "{count, plural, =0 {Belum ada yang dipilih} other {# dipilih}}",
+    "counting": "Hitung jumlah",
+    "countingNote": "Atur berapa banyak yang kamu punya untuk masing-masing. Resep baru dianggap siap kalau kamu punya cukup untuk setiap slot. Hanya disimpan di browser ini.",
+    "private": "Hanya disimpan di browser ini.",
+    "clear": "Kosongkan",
+    "less": "Kurangi satu {name}",
+    "more": "Tambah satu {name}",
+    "quantity": "Jumlah {name}",
+    "remove": "Hapus {name}",
+    "either": " atau ",
+    "times": "{name} ×{count}",
+    "missing": "Kurang: {name}",
+    "missingQty": "Kurang: {count} {name} lagi",
+    "chef": "Level Chef-mu",
+    "anyChef": "Level Chef apa pun",
+    "chefLevel": "Level Chef {level}",
+    "chefNote": "Hidangan tanpa Level Chef yang tercatat tetap ada di daftar.",
+    "chefFrom": "Mulai Level Chef {level}",
+    "strength": "Energi {amount}",
+    "sells": "Harga jual {amount} {currency}",
+    "sort": "Urutkan menurut",
+    "sorts": {
+      "match": "Paling cocok",
+      "price": "Harga jual",
+      "strength": "Energi",
+      "name": "Nama"
+    },
+    "empty": {
+      "cooking": "Pilih satu bahan untuk melihat apa yang bisa kamu masak.",
+      "crafting": "Pilih satu material untuk melihat apa yang bisa kamu buat."
+    },
+    "jumpToPick": "Ke daftar",
+    "ready": {
+      "cooking": "Bisa kamu masak sekarang ({count})",
+      "crafting": "Bisa kamu buat sekarang ({count})"
+    },
+    "almost": {
+      "cooking": "Kurang satu bahan ({count})",
+      "crafting": "Kurang satu material ({count})"
+    },
+    "noReady": "Belum ada yang bisa dibuat hanya dengan yang kamu pilih.",
+    "noAlmost": "Tidak ada yang kurang tepat satu."
   }
 }
