@@ -44,8 +44,10 @@ export function tileTone(source: ArtSource): string {
     case "forage":
       return "bg-tile-coral";
     case "furniture":
+    case "furniture-set":
       return "bg-tile-plum";
     case "clothing":
+    case "outfit-set":
       return "bg-tile-blue";
     case "recipe":
       return "bg-tile-yellow";

@@ -207,6 +207,8 @@
     "currency": "通貨",
     "shop": "ショップ",
     "banner": "星海の呼び舟のラインナップ",
+    "furniture-set": "家具セット",
+    "outfit-set": "コーデセット",
     "guide": "ガイド"
   },
   "kindsPlural": {
@@ -221,6 +223,8 @@
     "currency": "通貨",
     "shop": "ショップ",
     "banner": "星海の呼び舟のラインナップ",
+    "furniture-set": "家具セット",
+    "outfit-set": "コーデセット",
     "guide": "ガイド"
   },
   "critterCategory": {
@@ -354,7 +358,11 @@
       "shops": "ショップ",
       "currencies": "通貨",
       "starsea": "星の海",
-      "starsea-call": "星海の呼び舟"
+      "starsea-call": "星海の呼び舟",
+      "furniture": "家具",
+      "furniture-sets": "セット",
+      "clothing": "服",
+      "outfit-sets": "セット"
     },
     "directories": {
       "neighbors": {
@@ -401,6 +409,16 @@
         "noun": "ラインナップ",
         "intro": "プチプラネットの星海の呼び舟のすべてのラインナップ。出るもの、必要な笛、交換所の内容がわかります。",
         "searchPlaceholder": "ラインナップを検索"
+      },
+      "furniture-sets": {
+        "noun": "セット",
+        "intro": "プチプラネットのすべての家具セット。セットに含まれる家具がすべてわかります。",
+        "searchPlaceholder": "家具セットを検索"
+      },
+      "outfit-sets": {
+        "noun": "セット",
+        "intro": "プチプラネットのすべてのコーデセット。セットに含まれる服がすべてわかります。",
+        "searchPlaceholder": "コーデセットを検索"
       }
     },
     "labels": {
@@ -438,6 +456,8 @@
       "sortMaterials": "素材が少ない順",
       "sortCritters": "生き物が多い順",
       "sortCrittersFew": "生き物が少ない順",
+      "sortPieces": "点数が多い順",
+      "sortPiecesFew": "点数が少ない順",
       "unlock": "解放方法",
       "growth": "成長",
       "craftable": "クラフト可",
@@ -448,13 +468,16 @@
       "keeper": "店主",
       "currencies": "通貨",
       "status": "状態",
-      "cost": "必要なもの"
+      "cost": "必要なもの",
+      "pieceCount": "点数",
+      "pieceList": "セットの内容"
     },
     "sortedAscending": "昇順で並び替え中",
     "sortedDescending": "降順で並び替え中",
     "notApplicable": "該当なし",
     "growthDays": "{days, plural, other {#日}}",
     "growthRegrows": "{days, plural, other {#日}}、再収穫可",
+    "pieceCount": "{count, plural, other {#点}}",
     "notCraftable": "クラフト不可",
     "hours": "{start}〜{end}",
     "showMore": "もっと見る（残り{count}件）"
@@ -492,7 +515,8 @@
     "runs": "営んでいるショップ",
     "acceptedAt": "使えるショップ",
     "spentOn": "使える星海の呼び舟",
-    "featuredIn": "ピックアップされている星海の呼び舟"
+    "featuredIn": "ピックアップされている星海の呼び舟",
+    "partOf": "含まれるセット"
   },
   "furnitureCategory": {
     "basic": "家具・ベーシック",
@@ -595,6 +619,9 @@
     "costs": "必要なもの",
     "status": "状態",
     "featured": "ピックアップ",
+    "pieces": "セットの内容",
+    "pieceCount": "点数",
+    "totalPrice": "買値の合計",
     "material": "素材",
     "quantity": "数",
     "varies": "条件により異なります(下記)",
@@ -618,6 +645,8 @@
       "shop": "<b>{name}</b>は<i>プチプラネット</i>のショップです。",
       "banner": "<b>{name}</b>は<i>プチプラネット</i>の星海の呼び舟のラインナップです。",
       "bannerTracker": "回数は<link>{tracker}</link>で記録できます。",
+      "furniture-set": "<b>{name}</b>は<i>プチプラネット</i>の家具セットで、{count, plural, other {#点}}の家具があります。",
+      "outfit-set": "<b>{name}</b>は<i>プチプラネット</i>のコーデセットで、{count, plural, other {#点}}のアイテムがあります。",
       "foundOn": "<places></places>で見つかります。",
       "sells": "売値は{price}です。",
       "birthday": "誕生日は{date}です。",

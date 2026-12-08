@@ -269,6 +269,7 @@ export const BACKLINK_RELATIONS = [
   "acceptedAt",
   "spentOn",
   "featuredIn",
+  "partOf",
 ] as const;
 export type BacklinkRelation = (typeof BACKLINK_RELATIONS)[number];
 
@@ -294,6 +295,7 @@ export async function getBacklinks(ref: EntityRef): Promise<BacklinkGroup[]> {
     acceptedAt: PUBLIC.shop.filter((shop) => has(shop.currencies)),
     spentOn: PUBLIC.banner.filter((banner) => has(banner.currencies)),
     featuredIn: PUBLIC.banner.filter((banner) => has(banner.featured)),
+    partOf: [...PUBLIC["furniture-set"], ...PUBLIC["outfit-set"]].filter((set) => has(set.pieces)),
   };
   return BACKLINK_RELATIONS.map((relation) => ({
     relation,

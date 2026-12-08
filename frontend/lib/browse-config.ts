@@ -34,6 +34,7 @@ import {
   type EntityRef,
   type Field,
   type Furniture,
+  type FurnitureSet,
   type Clothing,
   type ClothingCategory,
   type Currency,
@@ -42,6 +43,7 @@ import {
   type HourRange,
   type Localized,
   type Neighbor,
+  type OutfitSet,
   type Galaxy,
   type Pronouns,
   type Planetoid,
@@ -73,6 +75,7 @@ export type BrowseMessageKey =
   | `browse.directories.${RouteSegment}.${"noun" | "intro" | "searchPlaceholder"}`
   | "browse.growthDays"
   | "browse.growthRegrows"
+  | "browse.pieceCount"
   | "browse.notCraftable"
   | "browse.hours";
 export type Translator = (key: BrowseMessageKey, values?: Record<string, string | number>) => string;
@@ -790,6 +793,41 @@ const banners: DirectoryDef<Banner> = {
   ],
 };
 
+const PIECES_LISTED = 4;
+
+function setDirectory<E extends FurnitureSet | OutfitSet>(
+  segment: "furniture-sets" | "outfit-sets",
+): DirectoryDef<E> {
+  return {
+    segment,
+    facets: [],
+    fields: [
+      {
+        key: "count",
+        label: "pieceCount",
+        value: (set, ctx) => text(ctx.t("browse.pieceCount", { count: set.pieces.length })),
+      },
+      {
+        key: "pieces",
+        label: "pieceList",
+        value: (set, ctx) => links(set.pieces.slice(0, PIECES_LISTED), ctx),
+      },
+    ],
+    sortValues: { pieces: (set) => set.pieces.length },
+    sorts: [
+      { key: "pieces", label: "sortPieces", field: "pieces", dir: "desc" },
+      { key: "pieces-asc", label: "sortPiecesFew", field: "pieces", dir: "asc" },
+    ],
+    plate: [{ left: ["count"] }, { left: ["pieces"] }],
+    preview: { tags: [], facts: ["count", "pieces"] },
+    columns: [
+      { field: "count", sortField: "pieces" },
+      { field: "pieces", stack: true },
+    ],
+    keywords: (set, ctx) => set.pieces.map((ref) => localize(ctx.get(ref)?.name, ctx.locale)),
+  };
+}
+
 export interface DirectoryEntities {
   neighbors: Neighbor;
   gallery: GalleryEntity;
@@ -800,6 +838,8 @@ export interface DirectoryEntities {
   currencies: Currency;
   shops: Shop;
   "starsea-call": Banner;
+  "furniture-sets": FurnitureSet;
+  "outfit-sets": OutfitSet;
 }
 
 export const DIRECTORIES: { [S in RouteSegment]: DirectoryDef<DirectoryEntities[S]> } = {
@@ -812,6 +852,8 @@ export const DIRECTORIES: { [S in RouteSegment]: DirectoryDef<DirectoryEntities[
   currencies,
   shops,
   "starsea-call": banners,
+  "furniture-sets": setDirectory<FurnitureSet>("furniture-sets"),
+  "outfit-sets": setDirectory<OutfitSet>("outfit-sets"),
 };
 
 function normalize(value: string): string {

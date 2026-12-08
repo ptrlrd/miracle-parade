@@ -346,6 +346,16 @@
     --section-bright: var(--starsea-bright);
     --section-text: var(--starsea-text);
   }
+  .section-furniture-sets {
+    --section: var(--furniture-deep);
+    --section-bright: var(--furniture-bright);
+    --section-text: var(--furniture-text);
+  }
+  .section-outfit-sets {
+    --section: var(--clothing-deep);
+    --section-bright: var(--clothing-bright);
+    --section-text: var(--clothing-text);
+  }
   .section-action {
     --section: var(--highlight-press);
     --section-bright: var(--highlight-press);

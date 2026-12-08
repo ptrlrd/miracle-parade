@@ -24,6 +24,8 @@ const TONE_ICON: Record<LeafTone, LucideIcon> = {
   currencies: Coins,
   shops: Store,
   "starsea-call": Orbit,
+  "furniture-sets": Armchair,
+  "outfit-sets": Shirt,
   action: Sparkles,
 };
 

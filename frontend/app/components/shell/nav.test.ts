@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sectionTabs, sectionTitleKey } from "@/lib/entity-links";
+import { sectionTabs, sectionTitleKey, tileSegments } from "@/lib/entity-links";
 import { DATABASE_NAV, isActive } from "./nav";
 
 describe("isActive", () => {
@@ -10,6 +10,10 @@ describe("isActive", () => {
     expect(isActive("/starsea/pearl-shoal", "/starsea")).toBe(true);
     expect(isActive("/starsea-call", "/starsea")).toBe(true);
     expect(isActive("/starsea-call/lantern-tide", "/starsea")).toBe(true);
+    expect(isActive("/furniture-sets", "/furniture")).toBe(true);
+    expect(isActive("/furniture-sets/stargazer", "/furniture")).toBe(true);
+    expect(isActive("/outfit-sets/clover-stroll", "/clothing")).toBe(true);
+    expect(isActive("/outfit-sets", "/furniture")).toBe(false);
   });
 
   it("does not light Starsea up for the tracker tool or a lookalike path", () => {
@@ -25,15 +29,34 @@ describe("section tabs", () => {
     expect(sectionTabs("currencies")).toEqual(["shops", "currencies"]);
     expect(sectionTabs("starsea")).toEqual(["starsea", "starsea-call"]);
     expect(sectionTabs("starsea-call")).toEqual(["starsea", "starsea-call"]);
-    expect(sectionTabs("furniture")).toBeUndefined();
+    expect(sectionTabs("furniture")).toEqual(["furniture", "furniture-sets"]);
+    expect(sectionTabs("outfit-sets")).toEqual(["clothing", "outfit-sets"]);
+    expect(sectionTabs("recipes")).toBeUndefined();
   });
 
-  it("adds no navigation entry for Starsea Call", () => {
-    expect(DATABASE_NAV.map((item) => item.key as string)).not.toContain("starsea-call");
+  it("counts every tab on the home tile only for the groups that ask for it", () => {
+    expect(tileSegments("shops")).toEqual(["shops", "currencies"]);
+    expect(tileSegments("starsea")).toEqual(["starsea", "starsea-call"]);
+    expect(tileSegments("furniture")).toEqual(["furniture"]);
+    expect(tileSegments("clothing")).toEqual(["clothing"]);
+    expect(tileSegments("recipes")).toEqual(["recipes"]);
+  });
+
+  it("adds no navigation entry for Starsea Call or the set lists", () => {
+    const keys = DATABASE_NAV.map((item) => item.key as string);
+    expect(keys).not.toContain("starsea-call");
+    expect(keys).not.toContain("furniture-sets");
+    expect(keys).not.toContain("outfit-sets");
   });
 
   it("titles the Starsea Call list with its own name", () => {
     expect(sectionTitleKey("starsea-call")).toBe("browse.sectionTabs.starsea-call");
     expect(sectionTitleKey("starsea")).toBe("nav.starsea");
+  });
+
+  it("titles the set lists with the plural kind names", () => {
+    expect(sectionTitleKey("furniture-sets")).toBe("kindsPlural.furniture-set");
+    expect(sectionTitleKey("outfit-sets")).toBe("kindsPlural.outfit-set");
+    expect(sectionTitleKey("furniture")).toBe("nav.furniture");
   });
 });

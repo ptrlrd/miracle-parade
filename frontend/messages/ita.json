@@ -133,6 +133,8 @@
     "currency": "Valuta",
     "shop": "Negozio",
     "banner": "Selezione del Richiamo del Mare Stellare",
+    "furniture-set": "Set arredamento",
+    "outfit-set": "Set di abiti",
     "guide": "Guida"
   },
   "kindsPlural": {
@@ -147,6 +149,8 @@
     "currency": "Valute",
     "shop": "Negozi",
     "banner": "Selezioni del Richiamo del Mare Stellare",
+    "furniture-set": "Set arredamento",
+    "outfit-set": "Set di abiti",
     "guide": "Guide"
   },
   "critterCategory": {
@@ -473,7 +477,11 @@
       "shops": "Negozi",
       "currencies": "Valute",
       "starsea": "Mare Stellare",
-      "starsea-call": "Richiamo del Mare Stellare"
+      "starsea-call": "Richiamo del Mare Stellare",
+      "furniture": "Arredamento",
+      "furniture-sets": "Set",
+      "clothing": "Abbigliamento",
+      "outfit-sets": "Set"
     },
     "directories": {
       "neighbors": {

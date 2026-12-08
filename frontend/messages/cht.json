@@ -133,6 +133,8 @@
     "currency": "貨幣",
     "shop": "商店",
     "banner": "星海喚舟獎池",
+    "furniture-set": "家具套組",
+    "outfit-set": "服飾套組",
     "guide": "攻略"
   },
   "kindsPlural": {
@@ -147,6 +149,8 @@
     "currency": "貨幣",
     "shop": "商店",
     "banner": "星海喚舟獎池",
+    "furniture-set": "家具套組",
+    "outfit-set": "服飾套組",
     "guide": "攻略"
   },
   "critterCategory": {
@@ -473,7 +477,11 @@
       "shops": "商店",
       "currencies": "貨幣",
       "starsea": "星海",
-      "starsea-call": "星海喚舟"
+      "starsea-call": "星海喚舟",
+      "furniture": "家具",
+      "furniture-sets": "套組",
+      "clothing": "服裝",
+      "outfit-sets": "套組"
     },
     "directories": {
       "neighbors": {

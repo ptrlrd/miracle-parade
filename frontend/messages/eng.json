@@ -189,6 +189,8 @@
     "currency": "Currency",
     "shop": "Shop",
     "banner": "Starsea Call pool",
+    "furniture-set": "Furniture set",
+    "outfit-set": "Outfit set",
     "guide": "Guide"
   },
   "kindsPlural": {
@@ -203,6 +205,8 @@
     "currency": "Currencies",
     "shop": "Shops",
     "banner": "Starsea Call pools",
+    "furniture-set": "Furniture sets",
+    "outfit-set": "Outfit sets",
     "guide": "Guides"
   },
   "critterCategory": {
@@ -256,7 +260,8 @@
     "runs": "Runs",
     "acceptedAt": "Shops that take it",
     "spentOn": "Starsea Call pools that cost it",
-    "featuredIn": "Featured in Starsea Call"
+    "featuredIn": "Featured in Starsea Call",
+    "partOf": "Part of set"
   },
   "changeType": {
     "added": "Added",
@@ -520,6 +525,7 @@
     "countSome": "<n>{shown}</n> of {total} {noun}",
     "growthDays": "{days, plural, one {# day} other {# days}}",
     "growthRegrows": "{days, plural, one {# day} other {# days}}, regrows",
+    "pieceCount": "{count, plural, one {# piece} other {# pieces}}",
     "notCraftable": "Not craftable",
     "hours": "{start} to {end}",
     "viewLine": "By planetoid",
@@ -533,7 +539,11 @@
       "shops": "Shops",
       "currencies": "Currencies",
       "starsea": "Starsea",
-      "starsea-call": "Starsea Call"
+      "starsea-call": "Starsea Call",
+      "furniture": "Furniture",
+      "furniture-sets": "Sets",
+      "clothing": "Clothing",
+      "outfit-sets": "Sets"
     },
     "directories": {
       "neighbors": {
@@ -580,6 +590,16 @@
         "noun": "pools",
         "intro": "Every Starsea Call pool in Petit Planet: what a call can give, which whistle it costs and what the exchange counter trades.",
         "searchPlaceholder": "Search Starsea Call pools"
+      },
+      "furniture-sets": {
+        "noun": "sets",
+        "intro": "Every furniture set in Petit Planet, with every piece that belongs to it.",
+        "searchPlaceholder": "Search furniture sets"
+      },
+      "outfit-sets": {
+        "noun": "sets",
+        "intro": "Every outfit set in Petit Planet, with every piece that belongs to it.",
+        "searchPlaceholder": "Search outfit sets"
       }
     },
     "labels": {
@@ -595,6 +615,8 @@
       "sortMaterials": "Fewest materials",
       "sortCritters": "Most creatures",
       "sortCrittersFew": "Fewest creatures",
+      "sortPieces": "Most pieces",
+      "sortPiecesFew": "Fewest pieces",
       "pronouns": "Pronouns",
       "galaxy": "Galaxy",
       "birthday": "Birthday",
@@ -627,7 +649,9 @@
       "keeper": "Keeper",
       "currencies": "Currency",
       "status": "Status",
-      "cost": "Costs"
+      "cost": "Costs",
+      "pieceCount": "Pieces",
+      "pieceList": "Pieces in the set"
     },
     "showMore": "Show more ({count} left)"
   },
@@ -704,6 +728,9 @@
     "costs": "Costs",
     "status": "Status",
     "featured": "Featured",
+    "pieces": "Pieces",
+    "pieceCount": "Number of pieces",
+    "totalPrice": "Total shop price",
     "material": "Material",
     "quantity": "Quantity",
     "varies": "Varies, see below",
@@ -727,6 +754,8 @@
       "shop": "<b>{name}</b> is a shop in <i>Petit Planet</i>.",
       "banner": "<b>{name}</b> is a Starsea Call pool in <i>Petit Planet</i>.",
       "bannerTracker": "Count your calls with the <link>{tracker}</link>.",
+      "furniture-set": "<b>{name}</b> is a furniture set of {count, plural, one {# piece} other {# pieces}} in <i>Petit Planet</i>.",
+      "outfit-set": "<b>{name}</b> is an outfit set of {count, plural, one {# piece} other {# pieces}} in <i>Petit Planet</i>.",
       "foundOn": "It can be found on <places></places>.",
       "sells": "It sells for {price}.",
       "birthday": "Their birthday is {date}.",

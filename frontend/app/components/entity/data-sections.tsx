@@ -11,6 +11,7 @@ import { clothingNumber, studioHref } from "@/lib/character";
 import { entityHref } from "@/lib/entity-links";
 import { requestSubjects } from "@/lib/item-finder";
 import { localize } from "@/lib/localize";
+import { setPage } from "@/lib/sets";
 import type { Entity, Localized } from "@/types/game-data";
 
 type Row = Record<string, DataCell>;
@@ -20,6 +21,7 @@ export interface DataPartContext {
   locale: Locale;
   lookup: (id: string) => Entity | undefined;
   named?: (englishName: string) => Entity | undefined;
+  sets?: readonly Entity[];
   number: Intl.NumberFormat;
   words: { anyTime: string; chapter: (n: number) => string; seeSet: string };
 }
@@ -583,9 +585,24 @@ function SetPieces({ mention, ctx }: { mention: DataMention; ctx: DataPartContex
         const pieces = items(row, "pieces");
         const others = pieces.filter((item) => item.ref !== entity.id);
         const worn = pieces.flatMap((item) => clothingNumber(item.ref) ?? []);
+        const named = row.set;
+        const page = setPage(
+          ctx.sets ?? [],
+          mention.key === "outfit-sets" ? "outfit-set" : "furniture-set",
+          isLocalized(named) ? named.eng : undefined,
+          mention.rows.length === 1,
+        );
         return (
           <div key={at}>
-            <Label>{text(row, "set", locale)}</Label>
+            <Label>
+              {page ? (
+                <Link href={entityHref(page)} className="link">
+                  {text(row, "set", locale)}
+                </Link>
+              ) : (
+                text(row, "set", locale)
+              )}
+            </Label>
             <ul className="flex flex-wrap gap-x-4 gap-y-1.5">
               {others.map((item, n) => (
                 <li key={n}>

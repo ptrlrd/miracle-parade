@@ -133,6 +133,8 @@
     "currency": "Währung",
     "shop": "Laden",
     "banner": "Pool im Ruf des Sternenmeers",
+    "furniture-set": "Möbelset",
+    "outfit-set": "Outfit-Set",
     "guide": "Guide"
   },
   "kindsPlural": {
@@ -147,6 +149,8 @@
     "currency": "Währungen",
     "shop": "Läden",
     "banner": "Pools im Ruf des Sternenmeers",
+    "furniture-set": "Möbelsets",
+    "outfit-set": "Outfit-Sets",
     "guide": "Guides"
   },
   "critterCategory": {
@@ -473,7 +477,11 @@
       "shops": "Läden",
       "currencies": "Währungen",
       "starsea": "Sternenmeer",
-      "starsea-call": "Ruf des Sternenmeers"
+      "starsea-call": "Ruf des Sternenmeers",
+      "furniture": "Möbel",
+      "furniture-sets": "Sets",
+      "clothing": "Kleidung",
+      "outfit-sets": "Sets"
     },
     "directories": {
       "neighbors": {

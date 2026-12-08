@@ -180,6 +180,8 @@ const BY_KIND: Record<EntityKind, GlyphName> = {
   currency: "shard",
   shop: "shelf",
   banner: "planet",
+  "furniture-set": "vase",
+  "outfit-set": "rug",
 };
 
 type Pair = [a: ArtColor, b: ArtColor];

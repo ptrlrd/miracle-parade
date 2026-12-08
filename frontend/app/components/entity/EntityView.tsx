@@ -32,7 +32,9 @@ import { Link } from "@/i18n/navigation";
 import { splitSections } from "@/lib/markdown";
 import { bannerParts } from "@/lib/banner-tables";
 import { BOND_QUESTS_ANCHOR } from "@/lib/item-finder";
+import { KIND_SEGMENT } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
+import { buyTotal, setPage } from "@/lib/sets";
 import { shelfTitle, shopShelves } from "@/lib/shop-stock";
 import { ENTITY_KINDS } from "@/types/game-data";
 import type {
@@ -269,7 +271,7 @@ const REQUESTED_KINDS = ["crop", "forage"] as const;
 
 const CRITTER_GROUPS: CritterCategory[] = ["fish", "bug", "critter"];
 
-const RELATION_TONE: Record<BacklinkRelation, LeafTone> = {
+const RELATION_TONE: Record<Exclude<BacklinkRelation, "partOf">, LeafTone> = {
   lovedBy: "neighbors",
   likedBy: "neighbors",
   usedIn: "recipes",
@@ -308,6 +310,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
     "acceptedAt",
     "spentOn",
     "featuredIn",
+    "partOf",
   ];
 
   const rich = {
@@ -847,6 +850,32 @@ export async function EntityView({ entity }: { entity: Entity }) {
       break;
     }
 
+    case "furniture-set":
+    case "outfit-set": {
+      const pieces = await resolveRefs(entity.pieces);
+      const total = entity.kind === "furniture-set" ? buyTotal(pieces) : null;
+      lead.push(t.rich(`detail.lead.${entity.kind}`, { ...rich, name, count: pieces.length }));
+      groups = [
+        {
+          title: s.details,
+          rows: [
+            { label: s.pieceCount, value: format.number(pieces.length) },
+            ...(total !== null ? [{ label: s.totalPrice, value: format.number(total) }] : []),
+            ...added,
+          ],
+        },
+      ];
+      if (pieces.length > 0) {
+        sections.push({
+          id: "pieces",
+          title: s.pieces,
+          tone: KIND_SEGMENT[entity.kind],
+          body: <RelRow entities={pieces} />,
+        });
+      }
+      break;
+    }
+
     case "furniture": {
       const recipes = linked("craftedFrom").filter((e): e is Recipe => e.kind === "recipe");
       if (entity.recipe) {
@@ -861,6 +890,12 @@ export async function EntityView({ entity }: { entity: Entity }) {
         isUnknown(entity.size, entity.sellPrice) ||
         recipes.some((recipe) => isUnknown(recipe.unlock));
       const category = s.furnitureCategory[entity.category];
+      const ownSet = setPage(
+        linked("partOf"),
+        "furniture-set",
+        entity.setTheme.value ?? undefined,
+        true,
+      );
       chips.push(<Tag key="category">{category}</Tag>);
       lead.push(t.rich("detail.lead.furniture", { ...rich, name, category: category.toLowerCase() }));
       if (entity.setTheme.value) lead.push(t("detail.lead.set", { set: entity.setTheme.value }));
@@ -872,7 +907,11 @@ export async function EntityView({ entity }: { entity: Entity }) {
           title: s.details,
           rows: [
             { label: s.category, value: category },
-            ...(entity.setTheme.value ? [{ label: s.set, value: <Value field={entity.setTheme} /> }] : []),
+            ...(ownSet
+              ? [{ label: s.set, value: <EntityLink entity={ownSet} /> }]
+              : entity.setTheme.value
+                ? [{ label: s.set, value: <Value field={entity.setTheme} /> }]
+                : []),
             {
               label: s.size,
               value: <Value field={entity.size}>{(value) => `${value.w} × ${value.h} ${s.tiles}`}</Value>,
@@ -1068,7 +1107,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
     sections.push({
       id: `rel-${relation}`,
       title: t(`relation.${relation}`),
-      tone: RELATION_TONE[relation],
+      tone: relation === "partOf" ? KIND_SEGMENT[entities[0].kind] : RELATION_TONE[relation],
       body: <RelRow entities={entities} />,
     });
   }
@@ -1109,6 +1148,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
       locale: locale as Locale,
       lookup: (id) => byId.get(id),
       named: (englishName) => byName.get(englishName),
+      sets: linked("partOf"),
       number: new Intl.NumberFormat(HTML_LANG[locale as Locale]),
       words: {
         anyTime: t("data.anyTime"),

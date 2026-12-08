@@ -58,6 +58,8 @@ describe("fixtures", () => {
       currency: 2,
       shop: 2,
       banner: 2,
+      "furniture-set": 1,
+      "outfit-set": 1,
     });
   });
 
@@ -239,6 +241,13 @@ describe("getBacklinks", () => {
     expect((await slugs(ref("neighbor", "mochi"))).featuredIn).toBeUndefined();
   });
 
+  it("finds the sets a piece is part of", async () => {
+    expect((await slugs(ref("furniture", "stargazer-rug"))).partOf).toEqual(["stargazer"]);
+    expect((await slugs(ref("clothing", "clover-tee"))).partOf).toEqual(["clover-stroll"]);
+    expect((await slugs(ref("furniture", "cottage-stove"))).partOf).toBeUndefined();
+    expect(await getBacklinks(ref("furniture-set", "stargazer"))).toEqual([]);
+  });
+
   it("returns no groups for an entity nothing references", async () => {
     expect(await getBacklinks(ref("neighbor", "zuzu"))).toEqual([]);
   });
@@ -247,8 +256,12 @@ describe("getBacklinks", () => {
 describe("search", () => {
   it("groups results by kind with hrefs", async () => {
     const groups = await search("stargazer", "eng");
-    expect(groups.map((g) => g.kind)).toEqual(["furniture", "recipe"]);
+    expect(groups.map((g) => g.kind)).toEqual(["furniture-set", "furniture", "recipe"]);
     expect(groups[0].results[0]).toMatchObject({
+      kind: "furniture-set",
+      href: "/furniture-sets/stargazer",
+    });
+    expect(groups[1].results[0]).toMatchObject({
       kind: "furniture",
       href: expect.stringMatching(/^\/furniture\/stargazer-/),
     });

@@ -42,7 +42,7 @@ import {
 import {
   entityHref,
   ROUTE_SEGMENTS,
-  sectionTabs,
+  tileSegments,
   type RouteSegment,
 } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
@@ -116,6 +116,8 @@ export default async function HomePage() {
     currencies,
     shops,
     callPools,
+    furnitureSets,
+    outfitSets,
     updates,
   ] = await Promise.all([
     listEntities("neighbor"),
@@ -127,6 +129,8 @@ export default async function HomePage() {
     listEntities("currency"),
     listEntities("shop"),
     listEntities("banner"),
+    listEntities("furniture-set"),
+    listEntities("outfit-set"),
     listUpdates({ limit: RECENT_UPDATES }),
   ]);
   const [codeGuide, bannerGuide, siteChanges] = await Promise.all([
@@ -168,6 +172,8 @@ export default async function HomePage() {
     currencies,
     shops,
     "starsea-call": callPools,
+    "furniture-sets": furnitureSets,
+    "outfit-sets": outfitSets,
   };
   const everything = ROUTE_SEGMENTS.flatMap((segment) => bySegment[segment]);
   const unknownPages = everything.filter(hasUnknown).length;
@@ -225,9 +231,7 @@ export default async function HomePage() {
           />
           <ul className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
             {DATABASE_NAV.map(({ key: segment }) => {
-              const listed = (sectionTabs(segment) ?? [segment]).flatMap(
-                (part) => bySegment[part],
-              );
+              const listed = tileSegments(segment).flatMap((part) => bySegment[part]);
               const first =
                 [...bySegment[segment]].sort((a, b) => a.catalogNo - b.catalogNo)[0] ?? listed[0];
               return (

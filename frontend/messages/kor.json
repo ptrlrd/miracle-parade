@@ -133,6 +133,8 @@
     "currency": "재화",
     "shop": "상점",
     "banner": "별바다를 부르는 배 풀",
+    "furniture-set": "가구 세트",
+    "outfit-set": "의상 세트",
     "guide": "가이드"
   },
   "kindsPlural": {
@@ -147,6 +149,8 @@
     "currency": "재화",
     "shop": "상점",
     "banner": "별바다를 부르는 배 풀",
+    "furniture-set": "가구 세트",
+    "outfit-set": "의상 세트",
     "guide": "가이드"
   },
   "critterCategory": {
@@ -473,7 +477,11 @@
       "shops": "상점",
       "currencies": "재화",
       "starsea": "별바다",
-      "starsea-call": "별바다를 부르는 배"
+      "starsea-call": "별바다를 부르는 배",
+      "furniture": "가구",
+      "furniture-sets": "세트",
+      "clothing": "의상",
+      "outfit-sets": "세트"
     },
     "directories": {
       "neighbors": {
