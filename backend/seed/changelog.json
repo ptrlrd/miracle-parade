@@ -6,6 +6,13 @@
       {
         "date": "2026-12-08",
         "title": {
+          "eng": "Furniture sets and outfit sets now have their own pages listing every piece"
+        },
+        "href": "/furniture-sets"
+      },
+      {
+        "date": "2026-12-08",
+        "title": {
           "eng": "Starsea Call pools now have their own pages with what a call can give and the exchange counter"
         },
         "href": "/starsea-call"

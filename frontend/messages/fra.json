@@ -133,6 +133,8 @@
     "currency": "Monnaie",
     "shop": "Boutique",
     "banner": "Réserve d'Appel stellaire",
+    "furniture-set": "Ensemble de mobilier",
+    "outfit-set": "Ensemble de tenues",
     "guide": "Guide"
   },
   "kindsPlural": {
@@ -147,6 +149,8 @@
     "currency": "Monnaies",
     "shop": "Boutiques",
     "banner": "Réserves d'Appel stellaire",
+    "furniture-set": "Ensembles de mobilier",
+    "outfit-set": "Ensembles de tenues",
     "guide": "Guides"
   },
   "critterCategory": {
@@ -473,7 +477,11 @@
       "shops": "Boutiques",
       "currencies": "Monnaies",
       "starsea": "Mer stellaire",
-      "starsea-call": "Appel stellaire"
+      "starsea-call": "Appel stellaire",
+      "furniture": "Mobilier",
+      "furniture-sets": "Ensembles",
+      "clothing": "Vêtements",
+      "outfit-sets": "Ensembles"
     },
     "directories": {
       "neighbors": {

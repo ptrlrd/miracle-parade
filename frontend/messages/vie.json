@@ -133,6 +133,8 @@
     "currency": "Tiền tệ",
     "shop": "Cửa hàng",
     "banner": "Kho Gọi Thuyền",
+    "furniture-set": "Bộ nội thất",
+    "outfit-set": "Bộ trang phục",
     "guide": "Hướng dẫn"
   },
   "kindsPlural": {
@@ -147,6 +149,8 @@
     "currency": "Tiền tệ",
     "shop": "Cửa hàng",
     "banner": "Các kho Gọi Thuyền",
+    "furniture-set": "Bộ nội thất",
+    "outfit-set": "Bộ trang phục",
     "guide": "Hướng dẫn"
   },
   "critterCategory": {
@@ -473,7 +477,11 @@
       "shops": "Cửa hàng",
       "currencies": "Tiền tệ",
       "starsea": "Biển Sao",
-      "starsea-call": "Gọi Thuyền"
+      "starsea-call": "Gọi Thuyền",
+      "furniture": "Nội thất",
+      "furniture-sets": "Bộ",
+      "clothing": "Trang phục",
+      "outfit-sets": "Bộ"
     },
     "directories": {
       "neighbors": {

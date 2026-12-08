@@ -16,6 +16,8 @@ ENTITY_KINDS = (
     "currency",
     "shop",
     "banner",
+    "furniture-set",
+    "outfit-set",
     "guide",
 )
 WRITTEN_KINDS = ("guide",)
@@ -32,6 +34,8 @@ KIND_SECTION = {
     "currency": "currencies",
     "shop": "shops",
     "banner": "starsea-call",
+    "furniture-set": "furniture-sets",
+    "outfit-set": "outfit-sets",
     "guide": "guides",
 }
 SECTIONS = (
@@ -44,6 +48,8 @@ SECTIONS = (
     "currencies",
     "shops",
     "starsea-call",
+    "furniture-sets",
+    "outfit-sets",
     "guides",
 )
 
@@ -316,6 +322,12 @@ KIND_FIELDS: dict[str, dict[str, FieldSpec]] = {
         "tables": plain(list_of(record({"table": string, "section": string})), default=[]),
         "featured": plain(list_of(ref()), default=[]),
         "status": plain(one_of("current", "past", "permanent"), default="current"),
+    },
+    "furniture-set": {
+        "pieces": plain(list_of(ref()), default=[]),
+    },
+    "outfit-set": {
+        "pieces": plain(list_of(ref()), default=[]),
     },
     "guide": {
         "category": fact(one_of(*GUIDE_CATEGORIES)),

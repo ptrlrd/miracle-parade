@@ -26,6 +26,8 @@ SECTIONS = frozenset(
         "currencies",
         "shops",
         "starsea-call",
+        "furniture-sets",
+        "outfit-sets",
         "guides",
         "news",
         "data",

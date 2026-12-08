@@ -133,6 +133,8 @@
     "currency": "Moeda",
     "shop": "Loja",
     "banner": "Sorteio do Chamado do Mar Estelar",
+    "furniture-set": "Conjunto de móveis",
+    "outfit-set": "Conjunto de roupas",
     "guide": "Guia"
   },
   "kindsPlural": {
@@ -147,6 +149,8 @@
     "currency": "Moedas",
     "shop": "Lojas",
     "banner": "Sorteios do Chamado do Mar Estelar",
+    "furniture-set": "Conjuntos de móveis",
+    "outfit-set": "Conjuntos de roupas",
     "guide": "Guias"
   },
   "critterCategory": {
@@ -473,7 +477,11 @@
       "shops": "Lojas",
       "currencies": "Moedas",
       "starsea": "Mar Estelar",
-      "starsea-call": "Chamado do Mar Estelar"
+      "starsea-call": "Chamado do Mar Estelar",
+      "furniture": "Móveis",
+      "furniture-sets": "Conjuntos",
+      "clothing": "Roupas",
+      "outfit-sets": "Conjuntos"
     },
     "directories": {
       "neighbors": {

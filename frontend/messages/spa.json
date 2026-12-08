@@ -133,6 +133,8 @@
     "currency": "Moneda",
     "shop": "Tienda",
     "banner": "Fondo de Llamada estelar",
+    "furniture-set": "Conjunto de muebles",
+    "outfit-set": "Conjunto de ropa",
     "guide": "Guía"
   },
   "kindsPlural": {
@@ -147,6 +149,8 @@
     "currency": "Monedas",
     "shop": "Tiendas",
     "banner": "Fondos de Llamada estelar",
+    "furniture-set": "Conjuntos de muebles",
+    "outfit-set": "Conjuntos de ropa",
     "guide": "Guías"
   },
   "critterCategory": {
@@ -473,7 +477,11 @@
       "shops": "Tiendas",
       "currencies": "Monedas",
       "starsea": "Mar de Estrellas",
-      "starsea-call": "Llamada estelar"
+      "starsea-call": "Llamada estelar",
+      "furniture": "Muebles",
+      "furniture-sets": "Conjuntos",
+      "clothing": "Ropa",
+      "outfit-sets": "Conjuntos"
     },
     "directories": {
       "neighbors": {

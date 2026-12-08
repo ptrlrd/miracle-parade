@@ -133,6 +133,8 @@
     "currency": "Para Birimi",
     "shop": "Dükkân",
     "banner": "Yıldız Denizi Çağrısı havuzu",
+    "furniture-set": "Mobilya seti",
+    "outfit-set": "Giysi seti",
     "guide": "Rehber"
   },
   "kindsPlural": {
@@ -147,6 +149,8 @@
     "currency": "Para Birimleri",
     "shop": "Dükkânlar",
     "banner": "Yıldız Denizi Çağrısı havuzları",
+    "furniture-set": "Mobilya setleri",
+    "outfit-set": "Giysi setleri",
     "guide": "Rehberler"
   },
   "critterCategory": {
@@ -473,7 +477,11 @@
       "shops": "Dükkânlar",
       "currencies": "Para Birimleri",
       "starsea": "Yıldız Denizi",
-      "starsea-call": "Yıldız Denizi Çağrısı"
+      "starsea-call": "Yıldız Denizi Çağrısı",
+      "furniture": "Mobilya",
+      "furniture-sets": "Setler",
+      "clothing": "Giysi",
+      "outfit-sets": "Setler"
     },
     "directories": {
       "neighbors": {

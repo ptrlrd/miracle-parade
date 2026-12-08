@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { applyState, defaultState } from "@/app/components/browse/state";
-import type { Banner, BannerStatus, GalleryEntity, SpawnRule } from "@/types/game-data";
+import type {
+  Banner,
+  BannerStatus,
+  FurnitureSet,
+  GalleryEntity,
+  SpawnRule,
+} from "@/types/game-data";
 import { buildBrowseData, DIRECTORIES, galleryHours, type BrowseContext } from "./browse-config";
 
 function critter(spawn: Partial<SpawnRule>[]): GalleryEntity {
@@ -80,6 +86,59 @@ describe("Starsea Call list", () => {
       "current",
       "permanent",
       "past",
+    ]);
+  });
+});
+
+function furnitureSet(slug: string, catalogNo: number, pieces: number): FurnitureSet {
+  return {
+    id: `furniture-set.${slug}`,
+    slug,
+    kind: "furniture-set",
+    catalogNo,
+    name: { eng: slug },
+    description: { eng: "" },
+    visibility: "public",
+    pieces: Array.from({ length: pieces }, (_, at) => ({
+      kind: "furniture",
+      id: `furniture.${slug}-${at + 1}`,
+    })),
+  };
+}
+
+describe("set lists", () => {
+  const ctx: BrowseContext = {
+    locale: "eng",
+    t: (key, values) => (values ? `${key}:${values.count}` : key),
+    get: (ref) =>
+      ({ id: ref.id, kind: ref.kind, slug: ref.id.split(".")[1], name: { eng: ref.id } }) as never,
+    all: [],
+  };
+  const { config, items } = buildBrowseData(
+    DIRECTORIES["furniture-sets"],
+    [furnitureSet("small", 1, 2), furnitureSet("large", 2, 6), furnitureSet("middle", 3, 4)],
+    ctx,
+  );
+
+  it("lists in catalog order by default and sorts by number of pieces", () => {
+    const sorted = (sort: string) =>
+      applyState(items, { ...defaultState(config), sort }, config).items.map((item) => item.slug);
+    expect(sorted(defaultState(config).sort)).toEqual(["small", "large", "middle"]);
+    expect(sorted("pieces")).toEqual(["large", "middle", "small"]);
+    expect(sorted("pieces-asc")).toEqual(["small", "middle", "large"]);
+    expect(config.facets).toEqual([]);
+    expect(config.layout).toBe("plates");
+  });
+
+  it("shows the number of pieces and links the first few", () => {
+    const large = items.find((item) => item.slug === "large");
+    expect(large?.fields.count).toEqual({ type: "text", text: "browse.pieceCount:6" });
+    const listed = large?.fields.pieces;
+    expect(listed?.type === "links" && listed.links.map((link) => link.href)).toEqual([
+      "/furniture/large-1",
+      "/furniture/large-2",
+      "/furniture/large-3",
+      "/furniture/large-4",
     ]);
   });
 });

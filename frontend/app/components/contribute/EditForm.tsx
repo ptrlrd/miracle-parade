@@ -90,6 +90,8 @@ const FACTS: Record<PageKind, Fact[]> = {
   currency: [],
   shop: [],
   banner: [],
+  "furniture-set": [],
+  "outfit-set": [],
 };
 
 type Parts = Record<string, string>;
@@ -761,6 +763,8 @@ const GAME_KINDS = [
   "currency",
   "shop",
   "banner",
+  "furniture-set",
+  "outfit-set",
 ] as const satisfies readonly EntityKind[];
 
 function blankEntry(kind: EntityKind): EditorEntity {

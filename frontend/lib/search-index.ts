@@ -34,6 +34,8 @@ const SECTION: Record<string, string> = {
   currency: "currencies",
   shop: "shops",
   banner: "starsea-call",
+  "furniture-set": "furniture-sets",
+  "outfit-set": "outfit-sets",
   guide: "guides",
 };
 

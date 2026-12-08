@@ -133,6 +133,8 @@
     "currency": "Mata Uang",
     "shop": "Toko",
     "banner": "Kumpulan Starsea Call",
+    "furniture-set": "Set furnitur",
+    "outfit-set": "Set pakaian",
     "guide": "Panduan"
   },
   "kindsPlural": {
@@ -147,6 +149,8 @@
     "currency": "Mata Uang",
     "shop": "Toko",
     "banner": "Kumpulan Starsea Call",
+    "furniture-set": "Set furnitur",
+    "outfit-set": "Set pakaian",
     "guide": "Panduan"
   },
   "critterCategory": {
@@ -473,7 +477,11 @@
       "shops": "Toko",
       "currencies": "Mata Uang",
       "starsea": "Starsea",
-      "starsea-call": "Starsea Call"
+      "starsea-call": "Starsea Call",
+      "furniture": "Furnitur",
+      "furniture-sets": "Set",
+      "clothing": "Pakaian",
+      "outfit-sets": "Set"
     },
     "directories": {
       "neighbors": {

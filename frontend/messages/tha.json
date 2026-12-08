@@ -133,6 +133,8 @@
     "currency": "สกุลเงิน",
     "shop": "ร้านค้า",
     "banner": "ตู้อัญเชิญเรือ",
+    "furniture-set": "ชุดเฟอร์นิเจอร์",
+    "outfit-set": "เซ็ตเครื่องแต่งกาย",
     "guide": "คู่มือ"
   },
   "kindsPlural": {
@@ -147,6 +149,8 @@
     "currency": "สกุลเงิน",
     "shop": "ร้านค้า",
     "banner": "ตู้อัญเชิญเรือ",
+    "furniture-set": "ชุดเฟอร์นิเจอร์",
+    "outfit-set": "เซ็ตเครื่องแต่งกาย",
     "guide": "คู่มือ"
   },
   "critterCategory": {
@@ -473,7 +477,11 @@
       "shops": "ร้านค้า",
       "currencies": "สกุลเงิน",
       "starsea": "ทะเลดาว",
-      "starsea-call": "อัญเชิญเรือ"
+      "starsea-call": "อัญเชิญเรือ",
+      "furniture": "เฟอร์นิเจอร์",
+      "furniture-sets": "เซ็ต",
+      "clothing": "เสื้อผ้า",
+      "outfit-sets": "เซ็ต"
     },
     "directories": {
       "neighbors": {

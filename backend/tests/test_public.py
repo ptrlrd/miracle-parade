@@ -1,11 +1,12 @@
 import json
 
+import pytest
 from sqlalchemy import select
 
 from app.config import Settings
 from app.kinds import ENTITY_KINDS
 from app.models import Entity
-from app.services.importer import import_data
+from app.services.importer import ImportError_, import_data
 from tests.data import HIDDEN_MARKERS, UNNAMED_KEY
 
 HIDDEN = [
@@ -78,6 +79,8 @@ def test_hidden_entities_are_absent_from_each_route(anon, seeded):
         "currencies": [],
         "shops": [],
         "starsea-call": [],
+        "furniture-sets": [],
+        "outfit-sets": [],
         "guides": [],
         "news": [],
     }
@@ -267,6 +270,113 @@ def test_a_currency_links_back_to_the_banners_that_cost_it(anon, db, seeded):
         "spentOn": ["lantern-night"]
     }
     assert "spentOn" not in relations(anon, "/api/furniture/furniture.moon-lamp/backlinks")
+
+
+SET_ROWS = [
+    {
+        "key": "clothing.stage-cap",
+        "kind": "clothing",
+        "visibility": "public",
+        "slug": "stage-cap",
+        "name": {"eng": "Stage Cap"},
+        "description": {"eng": "A cap for the spotlight."},
+        "game": {"category": "hat"},
+    },
+    {
+        "key": "furniture-set.moonlit-room",
+        "kind": "furniture-set",
+        "visibility": "public",
+        "slug": "moonlit-room",
+        "name": {"eng": "Moonlit Room"},
+        "description": {"eng": "Lamps and seats for a quiet night."},
+        "game": {
+            "pieces": [
+                {"kind": "furniture", "id": "furniture.moon-lamp"},
+                {"kind": "furniture", "id": "furniture.nebula-throne"},
+            ],
+        },
+    },
+    {
+        "key": "furniture-set.empty-room",
+        "kind": "furniture-set",
+        "visibility": "public",
+        "slug": "empty-room",
+        "name": {"eng": "Empty Room"},
+        "description": {"eng": "Nothing in it yet."},
+        "game": {},
+    },
+    {
+        "key": "furniture-set.unannounced-room",
+        "kind": "furniture-set",
+        "visibility": "held",
+        "slug": "unannounced-room",
+        "name": {"eng": "Unannounced Room"},
+        "description": {"eng": "Not confirmed yet."},
+        "game": {"pieces": [{"kind": "furniture", "id": "furniture.moon-lamp"}]},
+    },
+    {
+        "key": "outfit-set.stage-night",
+        "kind": "outfit-set",
+        "visibility": "public",
+        "slug": "stage-night",
+        "name": {"eng": "Stage Night"},
+        "description": {"eng": "An outfit for the spotlight."},
+        "game": {"pieces": [{"kind": "clothing", "id": "clothing.stage-cap"}]},
+    },
+]
+
+
+def test_a_set_carries_its_public_pieces_in_order(anon, db, seeded):
+    import_data(db, {"format": 1, "entities": SET_ROWS})
+    db.commit()
+
+    room = anon.get("/api/furniture-set/moonlit-room").json()
+    assert room["id"] == "furniture-set.moonlit-room"
+    assert room["kind"] == "furniture-set"
+    assert room["pieces"] == [{"kind": "furniture", "id": "furniture.moon-lamp"}]
+    assert anon.get("/api/furniture-set/empty-room").json()["pieces"] == []
+    outfit = anon.get("/api/outfit-set/stage-night").json()
+    assert outfit["pieces"] == [{"kind": "clothing", "id": "clothing.stage-cap"}]
+    assert [e["slug"] for e in anon.get("/api/furniture-set").json()] == [
+        "moonlit-room",
+        "empty-room",
+    ]
+    assert [e["slug"] for e in anon.get("/api/outfit-set").json()] == ["stage-night"]
+    slugs = anon.get("/api/slugs").json()["slugs"]
+    assert slugs["furniture-sets"] == ["moonlit-room", "empty-room"]
+    assert slugs["outfit-sets"] == ["stage-night"]
+    assert anon.get("/api/furniture-set/unannounced-room").status_code == 404
+
+
+def test_sets_resolve_by_their_hyphenated_keys(anon, db, seeded):
+    import_data(db, {"format": 1, "entities": SET_ROWS})
+    db.commit()
+
+    found = anon.get("/api/entities?ids=outfit-set.stage-night,furniture-set.moonlit-room").json()
+    assert [(e["kind"], e["slug"]) for e in found] == [
+        ("outfit-set", "stage-night"),
+        ("furniture-set", "moonlit-room"),
+    ]
+    assert anon.get("/api/furniture-set/furniture-set.moonlit-room/backlinks").json() == []
+
+
+def test_a_piece_links_back_to_the_sets_it_is_part_of(anon, db, seeded):
+    import_data(db, {"format": 1, "entities": SET_ROWS})
+    db.commit()
+
+    assert relations(anon, "/api/furniture/furniture.moon-lamp/backlinks")["partOf"] == [
+        "moonlit-room"
+    ]
+    assert relations(anon, "/api/clothing/clothing.stage-cap/backlinks") == {
+        "partOf": ["stage-night"]
+    }
+    assert "partOf" not in relations(anon, "/api/neighbor/neighbor.mochi/backlinks")
+
+
+def test_a_set_cannot_list_something_that_is_not_an_entry(db, seeded):
+    row = {**SET_ROWS[4], "game": {"pieces": [{"kind": "wardrobe", "id": "clothing.stage-cap"}]}}
+    with pytest.raises(ImportError_, match="pieces"):
+        import_data(db, {"format": 1, "entities": [row]})
 
 
 def test_entity_shape_and_value_merge(anon, seeded):

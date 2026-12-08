@@ -23,6 +23,7 @@ BACKLINK_RELATIONS = (
     "acceptedAt",
     "spentOn",
     "featuredIn",
+    "partOf",
 )
 
 
@@ -130,23 +131,24 @@ def backlinks(session: Session, kind: str, key: str) -> list[dict[str, Any]]:
     ref = {"kind": kind, "id": key}
     d = Entity.game
     relations = {
-        "lovedBy": ("neighbor", d["lovedGifts"].contains([ref])),
-        "likedBy": ("neighbor", d["likedGifts"].contains([ref])),
-        "usedIn": ("recipe", d["materials"].contains([{"item": ref}])),
-        "craftedFrom": ("recipe", d["output"].contains(ref)),
-        "spawnsHere": ("critter", d["spawn"].contains([{"biomes": [ref]}])),
-        "foundHere": ("forage", d["locations"].contains([ref])),
-        "runs": ("shop", d["keeper"].contains(ref)),
-        "acceptedAt": ("shop", d["currencies"].contains([ref])),
-        "spentOn": ("banner", d["currencies"].contains([ref])),
-        "featuredIn": ("banner", d["featured"].contains([ref])),
+        "lovedBy": (("neighbor",), d["lovedGifts"].contains([ref])),
+        "likedBy": (("neighbor",), d["likedGifts"].contains([ref])),
+        "usedIn": (("recipe",), d["materials"].contains([{"item": ref}])),
+        "craftedFrom": (("recipe",), d["output"].contains(ref)),
+        "spawnsHere": (("critter",), d["spawn"].contains([{"biomes": [ref]}])),
+        "foundHere": (("forage",), d["locations"].contains([ref])),
+        "runs": (("shop",), d["keeper"].contains(ref)),
+        "acceptedAt": (("shop",), d["currencies"].contains([ref])),
+        "spentOn": (("banner",), d["currencies"].contains([ref])),
+        "featuredIn": (("banner",), d["featured"].contains([ref])),
+        "partOf": (("furniture-set", "outfit-set"), d["pieces"].contains([ref])),
     }
     groups = []
     for relation in BACKLINK_RELATIONS:
-        source_kind, condition = relations[relation]
+        source_kinds, condition = relations[relation]
         rows = session.scalars(
             select(Entity)
-            .where(Entity.kind == source_kind, condition, public_condition())
+            .where(Entity.kind.in_(source_kinds), condition, public_condition())
             .order_by(Entity.catalog_no)
         )
         entities = public_payloads(session, list(rows))

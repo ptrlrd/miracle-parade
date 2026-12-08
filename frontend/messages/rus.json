@@ -133,6 +133,8 @@
     "currency": "Валюта",
     "shop": "Магазин",
     "banner": "Набор Астрального призыва",
+    "furniture-set": "Комплект мебели",
+    "outfit-set": "Комплект одежды",
     "guide": "Гайд"
   },
   "kindsPlural": {
@@ -147,6 +149,8 @@
     "currency": "Валюты",
     "shop": "Магазины",
     "banner": "Наборы Астрального призыва",
+    "furniture-set": "Комплекты мебели",
+    "outfit-set": "Комплекты одежды",
     "guide": "Гайды"
   },
   "critterCategory": {
@@ -473,7 +477,11 @@
       "shops": "Магазины",
       "currencies": "Валюты",
       "starsea": "Звёздное море",
-      "starsea-call": "Астральный призыв"
+      "starsea-call": "Астральный призыв",
+      "furniture": "Мебель",
+      "furniture-sets": "Комплекты",
+      "clothing": "Одежда",
+      "outfit-sets": "Комплекты"
     },
     "directories": {
       "neighbors": {

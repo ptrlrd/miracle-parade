@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
-import { resolveRef } from "@/lib/api";
+import { resolveRef, resolveRefs } from "@/lib/api";
 import { getDataMentions } from "@/lib/data-tables";
 import { entityHref } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
@@ -24,6 +24,7 @@ export function isDish(entity: Entity): boolean {
     (entity.extra ?? []).some((row) => row.label.eng === "Ingredients")
   );
 }
+const PIECES_NAMED = 4;
 const IDEOGRAPHIC_STOP: ReadonlySet<Locale> = new Set(["chs", "cht", "jpn"]);
 const ENDS_SENTENCE = /[.!?。！？…]$/;
 const plain = { b: (chunks: string) => chunks, i: (chunks: string) => chunks };
@@ -91,6 +92,15 @@ async function leadSentences(entity: Entity, name: string, locale: Locale): Prom
       return [t.markup("detail.lead.shop", { ...plain, name })];
     case "banner":
       return [t.markup("detail.lead.banner", { ...plain, name })];
+    case "furniture-set":
+    case "outfit-set": {
+      const pieces = await resolveRefs(entity.pieces);
+      const named = pieces.slice(0, PIECES_NAMED).map((piece) => localize(piece.name, locale));
+      return [
+        t.markup(`detail.lead.${entity.kind}`, { ...plain, name, count: pieces.length }),
+        named.length > 0 ? `${t("detail.pieces")}: ${named.join(", ")}` : "",
+      ];
+    }
     case "furniture": {
       const buyPrice = entity.buyPrice?.value ?? null;
       return [
