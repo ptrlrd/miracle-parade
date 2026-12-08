@@ -7,7 +7,16 @@ import { pageMetadata } from "@/lib/seo";
 import { DISCORD_URL, MOBAI_DASHBOARD_URL, MOBAI_ICON_URL, MOBAI_INVITE_URL } from "@/lib/site";
 
 const LOOKUPS = ["lookup", "neighbor", "creature", "item", "furniture", "clothing", "recipe", "guide"] as const;
-const TIMELY = ["catchnow", "market", "birthdays", "codes", "reset", "news"] as const;
+const TIMELY = [
+  "collection",
+  "catchnow",
+  "market",
+  "birthdays",
+  "codes",
+  "reset",
+  "news",
+  "newschannel",
+] as const;
 const EXTRAS = ["official", "moderation", "community"] as const;
 
 export async function generateMetadata(): Promise<Metadata> {
