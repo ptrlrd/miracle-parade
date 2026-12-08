@@ -1,3 +1,4 @@
+import { COMMUNITY_ROOT, communityPageHref } from "@/lib/community";
 import type { EntityKind } from "@/types/game-data";
 
 export const ROUTE_SEGMENTS = [
@@ -17,7 +18,13 @@ export const ROUTE_SEGMENTS = [
 ] as const;
 export type RouteSegment = (typeof ROUTE_SEGMENTS)[number];
 
-export type PageKind = EntityKind | "guide";
+export type PageKind = EntityKind | "guide" | "page";
+
+export interface PageLink {
+  kind: PageKind;
+  slug: string;
+  sectionSlug?: string;
+}
 
 export const KIND_SEGMENT: Record<EntityKind, RouteSegment> = {
   neighbor: "neighbors",
@@ -111,8 +118,11 @@ export function kindHref(kind: EntityKind): string {
   return `/${KIND_SEGMENT[kind]}`;
 }
 
-export function entityHref(entity: { kind: PageKind; slug: string }): string {
+export function entityHref(entity: PageLink): string {
   if (entity.kind === "guide") return `/guides/${entity.slug}`;
+  if (entity.kind === "page") {
+    return entity.sectionSlug ? communityPageHref(entity.sectionSlug, entity.slug) : COMMUNITY_ROOT;
+  }
   return `/${KIND_SEGMENT[entity.kind]}/${entity.slug}`;
 }
 

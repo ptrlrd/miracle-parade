@@ -7,6 +7,13 @@ import { Link } from "@/i18n/navigation";
 import { LOCALES } from "@/i18n/locales";
 import type { Messages } from "@/i18n/messages";
 import { editorApi, type EditBody, type EditorEntity, type Me, type Revision } from "@/lib/editor-api";
+import { useCommunitySections } from "@/app/components/shell/community-sections";
+import {
+  isSectionName,
+  SECTION_NAME_MAX,
+  sectionNamed,
+  tidySectionName,
+} from "@/lib/community";
 import { entityHref, type PageKind } from "@/lib/entity-links";
 import { artSource } from "@/lib/placeholder-art";
 import {
@@ -56,11 +63,12 @@ const GUIDE_CATEGORIES = [
 const MAX_BODY = 100_000;
 
 function isGuide(entry: { kind: string }): boolean {
-  return entry.kind === "guide";
+  return entry.kind === "guide" || entry.kind === "page";
 }
 
 const FACTS: Record<PageKind, Fact[]> = {
   guide: [{ field: "category", control: { type: "guideCategory" } }],
+  page: [],
   neighbor: [
     { field: "pronouns", control: { type: "pronouns" } },
     { field: "galaxy", control: { type: "galaxy" } },
@@ -619,7 +627,7 @@ function Form({
             {saved.status === "approved" ? t("editor.form.published") : t("editor.form.sent")}{" "}
             {saved.status === "approved" && saved.entity.visibility === "public" && saved.entity.slug ? (
               <Link
-                href={entityHref({ kind: saved.entity.kind, slug: saved.entity.slug })}
+                href={entityHref({ ...saved.entity, slug: saved.entity.slug })}
                 className="underline"
               >
                 {t("editor.links.article")}
@@ -639,6 +647,11 @@ function Form({
   );
 }
 
+function sectionOf(entry: EditorEntity): string {
+  const section = (entry as { section?: unknown }).section;
+  return typeof section === "string" ? section : "";
+}
+
 function EditBody_({ me }: { me: Me }) {
   const t = useTranslations();
   const entryName = useEntryName();
@@ -654,6 +667,9 @@ function EditBody_({ me }: { me: Me }) {
           <h2 className="break-words">{entryName(entry.name)}</h2>
           <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-small">
             <Tag>{t(`kinds.${entry.kind}`)}</Tag>
+            {sectionOf(entry) && (
+              <Tag>{t("editor.add.inSection", { section: sectionOf(entry) })}</Tag>
+            )}
             <Tag>{t(`editor.visibility.${entry.visibility}`)}</Tag>
             <EntryLinks entry={entry} current="edit" />
           </p>
@@ -774,7 +790,11 @@ const GAME_KINDS = [
   "islet",
 ] as const satisfies readonly EntityKind[];
 
-function blankEntry(kind: EntityKind): EditorEntity {
+const COMMUNITY_PAGE = "page";
+const NEW_SECTION = "+";
+type NewKind = EntityKind | typeof COMMUNITY_PAGE;
+
+function blankEntry(kind: NewKind): EditorEntity {
   return {
     id: "",
     slug: "",
@@ -790,8 +810,11 @@ function blankEntry(kind: EntityKind): EditorEntity {
 
 function NewEntryBody({ me }: { me: Me }) {
   const t = useTranslations();
-  const [kind, setKind] = useState<EntityKind>("critter");
+  const [kind, setKind] = useState<NewKind>("critter");
   const [category, setCategory] = useState("");
+  const sections = useCommunitySections();
+  const [pickedSection, setPickedSection] = useState("");
+  const [typedSection, setTypedSection] = useState("");
   const [made, setMade] = useState<{ revision: Revision; key: string } | null>(null);
   if (made) {
     const { revision, key } = made;
@@ -802,7 +825,7 @@ function NewEntryBody({ me }: { me: Me }) {
         <p className="flex flex-wrap gap-3">
           {live ? (
             <Link
-              href={entityHref({ kind: revision.entity.kind, slug: revision.entity.slug! })}
+              href={entityHref({ ...revision.entity, slug: revision.entity.slug! })}
               className={buttonClasses()}
             >
               {t("editor.links.article")}
@@ -823,7 +846,21 @@ function NewEntryBody({ me }: { me: Me }) {
     );
   }
   const needsCategory = kind === "critter";
-  const facts = needsCategory && category ? { category } : {};
+  const needsSection = kind === COMMUNITY_PAGE;
+  const startsSection = needsSection && (sections.length === 0 || pickedSection === NEW_SECTION);
+  const typedName = tidySectionName(typedSection);
+  const sectionName = !needsSection
+    ? ""
+    : startsSection
+      ? isSectionName(typedName)
+        ? (sectionNamed(sections, typedName)?.name ?? typedName)
+        : ""
+      : (sections.find((section) => section.slug === pickedSection)?.name ?? "");
+  const facts: Record<string, string> = needsSection
+    ? { section: sectionName }
+    : needsCategory && category
+      ? { category }
+      : {};
   return (
     <>
       <p className="mb-5 max-w-[68ch]">{t("editor.add.intro")}</p>
@@ -832,7 +869,7 @@ function NewEntryBody({ me }: { me: Me }) {
           <Select
             value={kind}
             onChange={(event) => {
-              setKind(event.target.value as EntityKind);
+              setKind(event.target.value as NewKind);
               setCategory("");
             }}
           >
@@ -841,8 +878,33 @@ function NewEntryBody({ me }: { me: Me }) {
                 {t(`kinds.${value}`)}
               </option>
             ))}
+            <option value={COMMUNITY_PAGE}>{t("editor.add.somethingElse")}</option>
           </Select>
         </Labeled>
+        {needsSection && sections.length > 0 && (
+          <Labeled label={t("editor.add.section")}>
+            <Select value={pickedSection} onChange={(event) => setPickedSection(event.target.value)}>
+              <option value="">{t("editor.add.choose")}</option>
+              {sections.map((section) => (
+                <option key={section.slug} value={section.slug}>
+                  {section.name}
+                </option>
+              ))}
+              <option value={NEW_SECTION}>{t("editor.add.newSection")}</option>
+            </Select>
+          </Labeled>
+        )}
+        {startsSection && (
+          <Labeled label={t("editor.add.sectionName")} className="max-w-sm flex-1 basis-60">
+            <TextInput
+              value={typedSection}
+              onChange={(event) => setTypedSection(event.target.value)}
+              maxLength={SECTION_NAME_MAX}
+              autoComplete="off"
+            />
+            <span className="font-normal text-muted">{t("editor.add.sectionHint")}</span>
+          </Labeled>
+        )}
         {needsCategory && (
           <Labeled label={t("editor.add.creatureType")}>
             <Select value={category} onChange={(event) => setCategory(event.target.value)}>
@@ -858,6 +920,8 @@ function NewEntryBody({ me }: { me: Me }) {
       </div>
       {needsCategory && !category ? (
         <Notice>{t("editor.add.needsType")}</Notice>
+      ) : needsSection && !sectionName ? (
+        <Notice>{t("editor.add.needsSection")}</Notice>
       ) : (
         <Form
           key={kind}

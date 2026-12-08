@@ -125,7 +125,8 @@
     "tools": "Outils",
     "changelog": "Journal des modifications",
     "search": "Rechercher",
-    "language": "Langue"
+    "language": "Langue",
+    "wiki": "Pages communautaires"
   },
   "kinds": {
     "neighbor": "Voisin",
@@ -143,7 +144,8 @@
     "outfit-set": "Ensemble de tenues",
     "item": "Objet",
     "islet": "Îlot",
-    "guide": "Guide"
+    "guide": "Guide",
+    "page": "Page communautaire"
   },
   "kindsPlural": {
     "neighbor": "Voisins",
@@ -161,7 +163,8 @@
     "outfit-set": "Ensembles de tenues",
     "item": "Objets",
     "islet": "Îlots",
-    "guide": "Guides"
+    "guide": "Guides",
+    "page": "Pages communautaires"
   },
   "critterCategory": {
     "fish": "Poisson",
@@ -908,7 +911,14 @@
       "choose": "Choisir…",
       "needsType": "Choisis le type de créature pour continuer.",
       "sent": "Ton entrée a été envoyée en relecture. Elle apparaîtra sur le site une fois approuvée par un éditeur.",
-      "published": "L'entrée est publiée."
+      "published": "L'entrée est publiée.",
+      "somethingElse": "Autre chose (page communautaire)",
+      "section": "Section",
+      "newSection": "Lancer une nouvelle section…",
+      "sectionName": "Nom de la nouvelle section",
+      "sectionHint": "Une nouvelle section apparaît sur le site une fois sa première page approuvée par un éditeur.",
+      "needsSection": "Choisis une section, ou donne un nom à la nouvelle : 2 à 40 caractères, avec au moins une lettre non accentuée ou un chiffre.",
+      "inSection": "Section : {section}"
     }
   },
   "developers": {
@@ -2007,5 +2017,18 @@
     },
     "noReady": "Rien pour l'instant avec seulement ce que tu as choisi.",
     "noAlmost": "Rien à exactement un élément près."
+  },
+  "wiki": {
+    "lead": "Des sections lancées par les joueurs, pour tout ce que les autres sections ne couvrent pas. Toute personne connectée peut ajouter une page ou lancer une nouvelle section.",
+    "empty": "Aucune section communautaire n'a encore été lancée. Lance la toute première.",
+    "add": "Ajouter une page",
+    "note": "Toute personne connectée avec Discord peut ajouter une page ou en améliorer une. Les propositions sont relues par un éditeur avant d'apparaître.",
+    "tileBlurb": "Lancée par les joueurs",
+    "sectionLead": "Pages communautaires sur {section}, écrites et tenues à jour par les joueurs.",
+    "search": "Rechercher dans cette section",
+    "noMatches": "Aucune page ne correspond à cette recherche.",
+    "noBody": "Cette page n'a encore de texte dans aucune langue.",
+    "footer": "Les pages communautaires sont écrites par les joueurs.",
+    "edit": "Modifier cette page"
   }
 }

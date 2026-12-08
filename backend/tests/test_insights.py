@@ -19,6 +19,8 @@ def pulse(client, **body):
         ("/outfit-sets/stage-night", "/outfit-sets/stage-night"),
         ("/items/tin-shovel", "/items/tin-shovel"),
         ("/islets/ember-reef", "/islets/ember-reef"),
+        ("/wiki", "/wiki"),
+        ("/wiki/emotes/waving-hello", "/wiki/emotes/waving-hello"),
         ("/systems", "/systems"),
         ("/systems/farming", "/systems/farming"),
         ("/tools/house-planner?plan=8x8-1385.0.0", "/tools/house-planner"),

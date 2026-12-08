@@ -84,6 +84,7 @@ def test_hidden_entities_are_absent_from_each_route(anon, seeded):
         "items": [],
         "islets": [],
         "guides": [],
+        "wiki": [],
         "news": [],
     }
     updates = anon.get("/api/updates").json()

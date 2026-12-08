@@ -2,11 +2,13 @@ import { cn } from "@/lib/cn";
 import { ASSETS_URL } from "@/lib/site";
 import type { NavItemKey } from "./nav";
 
-export function sectionArtUrl(section: NavItemKey): string {
+export type ArtKey = NavItemKey | "community";
+
+export function sectionArtUrl(section: ArtKey): string {
   return `${ASSETS_URL}/nav/${section}.webp`;
 }
 
-export function SectionArt({ section, className }: { section: NavItemKey; className?: string }) {
+export function SectionArt({ section, className }: { section: ArtKey; className?: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img

@@ -8,9 +8,11 @@ import { iconButtonClasses } from "@/app/components/ui/Button";
 import { InstallLink } from "@/app/components/install/InstallLink";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
+import { communitySectionHref } from "@/lib/community";
 import { DISCORD_URL, KOFI_URL } from "@/lib/site";
 import { useResetHour } from "@/app/components/server/server-store";
 import { countdown, secondsUntilReset } from "@/lib/daily-reset";
+import { useCommunitySections } from "./community-sections";
 import { DiscordIcon, Icon, KofiIcon } from "./icons";
 import LocaleSwitcher from "./LocaleSwitcher";
 import Modal from "./Modal";
@@ -44,6 +46,35 @@ function ResetClock() {
       {t("phoneReset", { time: countdown(secondsUntilReset(second * 1000, resetHour)) })}
     </span>
   );
+}
+
+function CommunityApps({ pathname, onOpen }: { pathname: string | null; onOpen: () => void }) {
+  const sections = useCommunitySections();
+  return sections.map((section) => {
+    const href = communitySectionHref(section.slug);
+    const active = isActive(pathname, href);
+    return (
+      <li key={`community-${section.slug}`} className="min-w-0">
+        <Link
+          href={href}
+          onClick={onOpen}
+          aria-current={active ? "page" : undefined}
+          className="group/app flex flex-col items-center gap-1.5 rounded-ctl text-center"
+        >
+          <SectionArt
+            section="community"
+            className={cn(
+              "size-[3.75rem] rounded-[1.25rem] transition-transform duration-150 group-hover/app:-translate-y-0.5",
+              active && "outline-[3px] outline-offset-2 outline-action-press",
+            )}
+          />
+          <span className="line-clamp-2 max-w-full font-display text-fine leading-tight font-extrabold break-words">
+            {section.name}
+          </span>
+        </Link>
+      </li>
+    );
+  });
 }
 
 function Menu({ pathname }: { pathname: string | null }) {
@@ -110,6 +141,7 @@ function Menu({ pathname }: { pathname: string | null }) {
                   </li>
                 );
               })}
+              <CommunityApps pathname={pathname} onOpen={close} />
               {PAGES.map((page) => {
                 const active = isActive(pathname, page.href);
                 return (

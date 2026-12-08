@@ -1,5 +1,4 @@
 import re
-import unicodedata
 import uuid
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -11,6 +10,7 @@ from sqlalchemy.orm import Session
 from app.config import get_settings
 from app.kinds import (
     COMMUNITY_MARK,
+    COMMUNITY_PAGE,
     ENTITY_KINDS,
     HAND_MADE_FACTS,
     HAND_MADE_REQUIRED,
@@ -21,6 +21,7 @@ from app.kinds import (
     TEXT_FIELDS,
     WRITTEN_KINDS,
     FieldError,
+    slugify,
     validate_override,
     validate_value,
 )
@@ -101,11 +102,6 @@ def _load_entity(session: Session, actor: Actor, key: str, *, lock: bool = False
     if entity is None or not _visible_to(actor, entity):
         raise NotFound("No such entry.")
     return entity
-
-
-def slugify(name: str) -> str:
-    ascii_name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
-    return re.sub(r"[^a-z0-9]+", "-", ascii_name.lower()).strip("-")
 
 
 def normalize_patch(kind: str, raw: dict[str, Any]) -> dict[str, Any]:
@@ -430,7 +426,7 @@ def create_entry(
         raise Invalid("The English name needs at least one letter or digit.")
     written = kind in WRITTEN_KINDS
     seed: dict[str, Any] = {}
-    allowed = () if written else HAND_MADE_FACTS.get(kind, ())
+    allowed = HAND_MADE_FACTS.get(kind, ())
     for field, value in (facts or {}).items():
         if field not in allowed:
             raise Invalid(f"facts.{field}: cannot be set when adding a {kind} by hand")
@@ -608,15 +604,19 @@ def _diff_for_display(entity: Entity, diff: list[dict[str, Any]]) -> list[dict[s
 
 def revision_payload(revision: Revision) -> dict[str, Any]:
     entity = revision.entity
+    described = {
+        "id": entity.key,
+        "kind": entity.kind,
+        "slug": entity.slug,
+        "name": entity.name,
+        "visibility": entity.visibility,
+    }
+    if entity.kind == COMMUNITY_PAGE:
+        described["section"] = entity.game.get("section") or ""
+        described["sectionSlug"] = slugify(described["section"])
     return {
         "id": str(revision.id),
-        "entity": {
-            "id": entity.key,
-            "kind": entity.kind,
-            "slug": entity.slug,
-            "name": entity.name,
-            "visibility": entity.visibility,
-        },
+        "entity": described,
         "action": revision.action,
         "status": revision.status,
         "byBot": revision.by_bot,

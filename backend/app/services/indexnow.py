@@ -9,6 +9,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
+from app.kinds import entity_path
 from app.models import Entity, SearchSubmission
 from app.serialize import public_condition
 
@@ -31,14 +32,14 @@ def page_urls(site_url: str, locales: list[str], paths: list[str]) -> list[str]:
 
 
 def changed_paths(session: Session, since: datetime | None, until: datetime) -> list[str]:
-    query = select(Entity.section, Entity.slug).where(
+    query = select(Entity.kind, Entity.slug, Entity.game).where(
         public_condition(), Entity.updated_at <= until
     )
     if since is not None:
         query = query.where(Entity.updated_at > since)
     return [
-        f"/{section}/{quote(slug, safe='')}"
-        for section, slug in session.execute(query.order_by(Entity.section, Entity.catalog_no))
+        entity_path(kind, quote(slug, safe=""), game)
+        for kind, slug, game in session.execute(query.order_by(Entity.section, Entity.catalog_no))
     ]
 
 

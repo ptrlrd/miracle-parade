@@ -3,7 +3,7 @@ from typing import Any
 from sqlalchemy import and_, exists, or_, select
 from sqlalchemy.orm import Session, aliased
 
-from app.kinds import KIND_FIELDS, WRITTEN_KINDS, is_community_key
+from app.kinds import COMMUNITY_PAGE, KIND_FIELDS, WRITTEN_KINDS, is_community_key, slugify
 from app.models import Entity, Revision, User
 
 _DROP = object()
@@ -114,6 +114,8 @@ def entity_payload(entity: Entity, public_keys: set[str] | None) -> dict[str, An
                 value = [rule for rule in value if rule.get("biomes")]
         if value is not None and value is not _DROP:
             out[name] = value
+    if entity.kind == COMMUNITY_PAGE:
+        out["sectionSlug"] = slugify(out.get("section") or "")
     return out
 
 

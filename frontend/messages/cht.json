@@ -125,7 +125,8 @@
     "tools": "工具",
     "changelog": "更新紀錄",
     "search": "搜尋",
-    "language": "語言"
+    "language": "語言",
+    "wiki": "社群頁面"
   },
   "kinds": {
     "neighbor": "友鄰",
@@ -143,7 +144,8 @@
     "outfit-set": "服飾套組",
     "item": "道具",
     "islet": "星嶼",
-    "guide": "攻略"
+    "guide": "攻略",
+    "page": "社群頁面"
   },
   "kindsPlural": {
     "neighbor": "友鄰",
@@ -161,7 +163,8 @@
     "outfit-set": "服飾套組",
     "item": "道具",
     "islet": "星嶼",
-    "guide": "攻略"
+    "guide": "攻略",
+    "page": "社群頁面"
   },
   "critterCategory": {
     "fish": "魚",
@@ -908,7 +911,14 @@
       "choose": "請選擇…",
       "needsType": "請選擇生物種類後繼續。",
       "sent": "你的條目已送出審核。編輯核准後就會顯示在網站上。",
-      "published": "條目已發布。"
+      "published": "條目已發布。",
+      "somethingElse": "其他（社群頁面）",
+      "section": "專區",
+      "newSection": "建立新專區…",
+      "sectionName": "新專區的名稱",
+      "sectionHint": "新專區的第一個頁面經編輯核准後，專區就會顯示在網站上。",
+      "needsSection": "請選擇一個專區，或為新專區命名：2 到 40 個字元，且至少包含一個英文字母或數字。",
+      "inSection": "專區：{section}"
     }
   },
   "developers": {
@@ -2007,5 +2017,18 @@
     },
     "noReady": "只靠你選的東西還做不出什麼。",
     "noAlmost": "沒有剛好只差一種的。"
+  },
+  "wiki": {
+    "lead": "由玩家建立的專區，用來收錄其他專區沒有涵蓋的內容。登入後任何人都可以新增頁面或建立新專區。",
+    "empty": "目前還沒有人建立社群專區。來建立第一個吧。",
+    "add": "新增頁面",
+    "note": "任何用 Discord 登入的人都可以新增或改善頁面。建議會先由編輯審核後才顯示。",
+    "tileBlurb": "由玩家建立",
+    "sectionLead": "關於「{section}」的社群頁面，由玩家撰寫並持續更新。",
+    "search": "搜尋這個專區",
+    "noMatches": "沒有符合搜尋的頁面。",
+    "noBody": "這個頁面目前在任何語言中都還沒有內容。",
+    "footer": "社群頁面由玩家撰寫。",
+    "edit": "編輯這個頁面"
   }
 }

@@ -125,7 +125,8 @@
     "tools": "Araçlar",
     "changelog": "Değişiklik günlüğü",
     "search": "Ara",
-    "language": "Dil"
+    "language": "Dil",
+    "wiki": "Topluluk sayfaları"
   },
   "kinds": {
     "neighbor": "Komşu",
@@ -143,7 +144,8 @@
     "outfit-set": "Giysi seti",
     "item": "Eşya",
     "islet": "Adacık",
-    "guide": "Rehber"
+    "guide": "Rehber",
+    "page": "Topluluk sayfası"
   },
   "kindsPlural": {
     "neighbor": "Komşular",
@@ -161,7 +163,8 @@
     "outfit-set": "Giysi setleri",
     "item": "Eşyalar",
     "islet": "Adacıklar",
-    "guide": "Rehberler"
+    "guide": "Rehberler",
+    "page": "Topluluk sayfaları"
   },
   "critterCategory": {
     "fish": "Balık",
@@ -908,7 +911,14 @@
       "choose": "Seç…",
       "needsType": "Devam etmek için canlı türünü seç.",
       "sent": "Kaydın incelemeye gönderildi. Bir editör onayladığında sitede görünür.",
-      "published": "Kayıt yayınlandı."
+      "published": "Kayıt yayınlandı.",
+      "somethingElse": "Başka bir şey (topluluk sayfası)",
+      "section": "Bölüm",
+      "newSection": "Yeni bir bölüm başlat…",
+      "sectionName": "Yeni bölümün adı",
+      "sectionHint": "Yeni bölüm, ilk sayfasını bir editör onayladığında sitede görünür.",
+      "needsSection": "Bir bölüm seç ya da yenisine ad ver: 2 ile 40 karakter arasında, en az bir İngilizce harf veya rakam içermeli.",
+      "inSection": "Bölüm: {section}"
     }
   },
   "developers": {
@@ -2007,5 +2017,18 @@
     },
     "noReady": "Yalnızca seçtiklerinle henüz yapılabilecek bir şey yok.",
     "noAlmost": "Tam olarak bir eksiği olan yok."
+  },
+  "wiki": {
+    "lead": "Diğer bölümlerin kapsamadığı her şey için oyuncuların başlattığı bölümler. Oturum açan herkes sayfa ekleyebilir veya yeni bir bölüm başlatabilir.",
+    "empty": "Henüz bir topluluk bölümü başlatılmadı. İlk başlatan sen ol.",
+    "add": "Sayfa ekle",
+    "note": "Discord ile oturum açan herkes sayfa ekleyebilir veya bir sayfayı geliştirebilir. Öneriler yayınlanmadan önce bir editör tarafından incelenir.",
+    "tileBlurb": "Oyuncular başlattı",
+    "sectionLead": "{section} hakkında, oyuncuların yazdığı ve güncel tuttuğu topluluk sayfaları.",
+    "search": "Bu bölümde ara",
+    "noMatches": "Bu aramayla eşleşen sayfa yok.",
+    "noBody": "Bu sayfanın henüz hiçbir dilde metni yok.",
+    "footer": "Topluluk sayfalarını oyuncular yazar.",
+    "edit": "Bu sayfayı düzenle"
   }
 }

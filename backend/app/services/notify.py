@@ -43,7 +43,8 @@ def review_message(revision: dict[str, Any], frontend_url: str) -> dict[str, Any
     kind = entity["kind"]
     title = _title(revision)
     what = f"a new {kind}" if new_page else f"an edit to the {kind}"
-    lines = [f"**{_clip(author, 80)}** suggested {what} **{title}** ({_changed(revision)})."]
+    where = f" in the section **{_clip(entity['section'], 60)}**" if entity.get("section") else ""
+    lines = [f"**{_clip(author, 80)}** suggested {what} **{title}**{where} ({_changed(revision)})."]
     if revision.get("comment"):
         lines.append(f"> {_clip(revision['comment'])}")
     lines.append(f"Review it: {frontend_url.rstrip('/')}/contribute/review")

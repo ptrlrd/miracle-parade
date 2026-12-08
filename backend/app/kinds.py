@@ -1,7 +1,10 @@
+import re
+import unicodedata
 from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
 
+from app import plaintext
 from app.config import get_settings
 
 ENTITY_KINDS = (
@@ -21,8 +24,11 @@ ENTITY_KINDS = (
     "item",
     "islet",
     "guide",
+    "page",
 )
-WRITTEN_KINDS = ("guide",)
+WRITTEN_KINDS = ("guide", "page")
+COMMUNITY_PAGE = "page"
+COMMUNITY_ROOT = "wiki"
 
 KIND_SECTION = {
     "neighbor": "neighbors",
@@ -41,6 +47,7 @@ KIND_SECTION = {
     "item": "items",
     "islet": "islets",
     "guide": "guides",
+    COMMUNITY_PAGE: COMMUNITY_ROOT,
 }
 SECTIONS = (
     "neighbors",
@@ -57,6 +64,7 @@ SECTIONS = (
     "items",
     "islets",
     "guides",
+    COMMUNITY_ROOT,
 )
 
 SEASONS = ("spring", "summer", "autumn", "winter")
@@ -117,12 +125,25 @@ GUIDE_CATEGORIES = (
 MAX_TEXT = 4000
 MAX_LINK = 300
 MAX_BODY = 100_000
+SECTION_NAME_MIN = 2
+SECTION_NAME_MAX = 40
 
 Validator = Callable[[Any], Any]
 
 
 class FieldError(ValueError):
     pass
+
+
+def slugify(name: str) -> str:
+    ascii_name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", ascii_name.lower()).strip("-")
+
+
+def entity_path(kind: str, slug: str, game: dict[str, Any] | None = None) -> str:
+    if kind == COMMUNITY_PAGE:
+        return f"/{COMMUNITY_ROOT}/{slugify((game or {}).get('section') or '')}/{slug}"
+    return f"/{KIND_SECTION[kind]}/{slug}"
 
 
 def _is_int(value: Any) -> bool:
@@ -148,6 +169,21 @@ def string(value: Any) -> str:
     if not isinstance(value, str) or not value.strip() or len(value) > MAX_TEXT:
         raise FieldError(f"expected non-empty text of at most {MAX_TEXT} characters")
     return value.strip()
+
+
+def section_name(value: Any) -> str:
+    if not isinstance(value, str):
+        raise FieldError("expected text")
+    name = plaintext.tidy(value)
+    if not SECTION_NAME_MIN <= len(name) <= SECTION_NAME_MAX:
+        raise FieldError(f"expected a name of {SECTION_NAME_MIN} to {SECTION_NAME_MAX} characters")
+    if plaintext.has_unusable_characters(name):
+        raise FieldError("has characters that cannot be used")
+    if objection := plaintext.contact_objection(name):
+        raise FieldError(objection)
+    if not slugify(name):
+        raise FieldError("needs at least one English letter or digit")
+    return name
 
 
 def https_link(value: Any) -> str:
@@ -369,6 +405,9 @@ KIND_FIELDS: dict[str, dict[str, FieldSpec]] = {
     "guide": {
         "category": fact(one_of(*GUIDE_CATEGORIES)),
     },
+    COMMUNITY_PAGE: {
+        "section": plain(section_name),
+    },
 }
 
 EXTRA = plain(
@@ -383,8 +422,12 @@ HAND_MADE_FACTS: dict[str, tuple[str, ...]] = {
     "furniture": ("category",),
     "clothing": ("category",),
     "item": ("category",),
+    COMMUNITY_PAGE: ("section",),
 }
-HAND_MADE_REQUIRED: dict[str, tuple[str, ...]] = {"critter": ("category",)}
+HAND_MADE_REQUIRED: dict[str, tuple[str, ...]] = {
+    "critter": ("category",),
+    COMMUNITY_PAGE: ("section",),
+}
 COMMUNITY_MARK = "community-"
 
 

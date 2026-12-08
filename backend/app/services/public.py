@@ -6,7 +6,15 @@ from sqlalchemy import case, func, or_, select
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
-from app.kinds import ENTITY_KINDS, KIND_SECTION, SECTIONS
+from app.kinds import (
+    COMMUNITY_PAGE,
+    COMMUNITY_ROOT,
+    ENTITY_KINDS,
+    KIND_SECTION,
+    SECTIONS,
+    entity_path,
+    slugify,
+)
 from app.models import Dataset, Entity, SlugHistory, Update
 from app.serialize import public_condition, public_payloads
 
@@ -48,6 +56,27 @@ def _name_in(locale: str) -> Any:
     return func.coalesce(Entity.name[locale].astext, Entity.name[DEFAULT_LOCALE].astext, "")
 
 
+def _typed_section_names(session: Session) -> list[str]:
+    return [
+        name
+        for name in session.scalars(
+            select(Entity.game["section"].astext)
+            .where(Entity.kind == COMMUNITY_PAGE, public_condition())
+            .order_by(Entity.created_at, Entity.catalog_no)
+        )
+        if name
+    ]
+
+
+def community_sections(session: Session) -> list[dict[str, Any]]:
+    sections: dict[str, dict[str, Any]] = {}
+    for name in _typed_section_names(session):
+        slug = slugify(name)
+        section = sections.setdefault(slug, {"slug": slug, "name": name, "count": 0})
+        section["count"] += 1
+    return list(sections.values())
+
+
 def list_entities(
     session: Session,
     kind: str,
@@ -55,6 +84,7 @@ def list_entities(
     q: str | None = None,
     locale: str = DEFAULT_LOCALE,
     category: str | None = None,
+    section: str | None = None,
     sort: str = "default",
     limit: int | None = None,
     offset: int = 0,
@@ -62,6 +92,9 @@ def list_entities(
     query = select(Entity).where(Entity.kind == kind, public_condition())
     if category:
         query = query.where(Entity.game["category"].astext == category)
+    if section and kind == COMMUNITY_PAGE:
+        typed = {name for name in _typed_section_names(session) if slugify(name) == section}
+        query = query.where(Entity.game["section"].astext.in_(sorted(typed)))
     if q and q.strip():
         query = query.where(_any_name_like(_like(q.strip())))
     if sort == "name":
@@ -102,19 +135,26 @@ def entities_by_keys(session: Session, keys: list[str]) -> list[dict[str, Any]]:
     return [by_key[key] for key in dict.fromkeys(keys) if key in by_key]
 
 
+def _indexed_slug(section: str, slug: str, typed_section: str | None) -> str:
+    return f"{slugify(typed_section or '')}/{slug}" if section == COMMUNITY_ROOT else slug
+
+
 def slug_index(session: Session) -> dict[str, Any]:
+    typed_section = Entity.game["section"].astext
     slugs: dict[str, list[str]] = {section: [] for section in SECTIONS}
-    for section, slug in session.execute(
-        select(Entity.section, Entity.slug).where(public_condition()).order_by(Entity.catalog_no)
+    for section, slug, typed in session.execute(
+        select(Entity.section, Entity.slug, typed_section)
+        .where(public_condition())
+        .order_by(Entity.catalog_no)
     ):
-        slugs[section].append(slug)
+        slugs[section].append(_indexed_slug(section, slug, typed))
     redirects: dict[str, dict[str, str]] = {section: {} for section in SECTIONS}
-    for section, old, new in session.execute(
-        select(SlugHistory.section, SlugHistory.slug, Entity.slug)
+    for section, old, new, typed in session.execute(
+        select(SlugHistory.section, SlugHistory.slug, Entity.slug, typed_section)
         .join(Entity, SlugHistory.entity_id == Entity.id)
         .where(public_condition(), SlugHistory.slug != Entity.slug)
     ):
-        redirects[section][old] = new
+        redirects[section][_indexed_slug(section, old, typed)] = _indexed_slug(section, new, typed)
     news = session.get(Dataset, "news")
     slugs["news"] = [
         item["id"]
@@ -269,7 +309,7 @@ def _search_result(payload: dict[str, Any], locale: str) -> dict[str, Any]:
         "slug": payload["slug"],
         "name": _localize(payload["name"], locale),
         "description": _localize(payload["description"], locale),
-        "href": f"/{KIND_SECTION[payload['kind']]}/{payload['slug']}",
+        "href": entity_path(payload["kind"], payload["slug"], payload),
         "catalogNo": payload["catalogNo"],
         "art": art,
     }
@@ -277,6 +317,8 @@ def _search_result(payload: dict[str, Any], locale: str) -> dict[str, Any]:
         result["category"] = payload["category"]
     if payload.get("icon"):
         result["icon"] = payload["icon"]
+    if payload.get("sectionSlug"):
+        result["sectionSlug"] = payload["sectionSlug"]
     return result
 
 
@@ -307,7 +349,7 @@ def search_index(session: Session, locale: str) -> list[dict[str, Any]]:
             entry["alt"] = english
         if description:
             entry["description"] = description
-        for key in ("icon", "category", "biome", "output"):
+        for key in ("icon", "category", "biome", "output", "sectionSlug"):
             if payload.get(key):
                 entry[key] = payload[key]
         entries.append(entry)

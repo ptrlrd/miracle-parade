@@ -125,7 +125,8 @@
     "tools": "Herramientas",
     "changelog": "Cambios",
     "search": "Buscar",
-    "language": "Idioma"
+    "language": "Idioma",
+    "wiki": "Páginas de la comunidad"
   },
   "kinds": {
     "neighbor": "Vecino",
@@ -143,7 +144,8 @@
     "outfit-set": "Conjunto de ropa",
     "item": "Objeto",
     "islet": "Islastro",
-    "guide": "Guía"
+    "guide": "Guía",
+    "page": "Página de la comunidad"
   },
   "kindsPlural": {
     "neighbor": "Vecinos",
@@ -161,7 +163,8 @@
     "outfit-set": "Conjuntos de ropa",
     "item": "Objetos",
     "islet": "Islastros",
-    "guide": "Guías"
+    "guide": "Guías",
+    "page": "Páginas de la comunidad"
   },
   "critterCategory": {
     "fish": "Pez",
@@ -908,7 +911,14 @@
       "choose": "Elegir…",
       "needsType": "Elige el tipo de criatura para continuar.",
       "sent": "Tu entrada se envió a revisión. Aparecerá en el sitio cuando un editor la apruebe.",
-      "published": "La entrada está publicada."
+      "published": "La entrada está publicada.",
+      "somethingElse": "Otra cosa (página de la comunidad)",
+      "section": "Sección",
+      "newSection": "Crear una sección nueva…",
+      "sectionName": "Nombre de la sección nueva",
+      "sectionHint": "Una sección nueva aparece en el sitio cuando un editor aprueba su primera página.",
+      "needsSection": "Elige una sección o ponle nombre a la nueva: de 2 a 40 caracteres, con al menos una letra sin tilde o un número.",
+      "inSection": "Sección: {section}"
     }
   },
   "developers": {
@@ -2007,5 +2017,18 @@
     },
     "noReady": "Todavía nada solo con lo que has elegido.",
     "noAlmost": "No hay nada a exactamente uno de distancia."
+  },
+  "wiki": {
+    "lead": "Secciones creadas por los jugadores para todo lo que las demás secciones no cubren. Cualquiera que haya iniciado sesión puede añadir una página o crear una sección nueva.",
+    "empty": "Todavía no se ha creado ninguna sección de la comunidad. Anímate a crear la primera.",
+    "add": "Añadir una página",
+    "note": "Cualquiera que inicie sesión con Discord puede añadir una página o mejorar una. Un editor revisa las sugerencias antes de que aparezcan.",
+    "tileBlurb": "Creada por los jugadores",
+    "sectionLead": "Páginas de la comunidad sobre {section}, escritas y mantenidas al día por los jugadores.",
+    "search": "Buscar en esta sección",
+    "noMatches": "Ninguna página coincide con esa búsqueda.",
+    "noBody": "Esta página todavía no tiene texto en ningún idioma.",
+    "footer": "Las páginas de la comunidad están escritas por los jugadores.",
+    "edit": "Editar esta página"
   }
 }
