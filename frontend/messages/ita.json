@@ -1201,6 +1201,18 @@
       "friends": {
         "title": "Bacheca amici",
         "body": "Condividi il tuo Codice stellare e trova giocatori da aggiungere sul tuo server."
+      },
+      "calls": {
+        "title": "Tracker del Richiamo del Mare Stellare",
+        "body": "Conta le tue estrazioni per selezione e guarda la prossima garanzia e cosa ti manca ancora."
+      },
+      "arbor": {
+        "title": "Pianifica l'Albero di Lua",
+        "body": "Quanta Lua serve per il tuo prossimo sblocco, e ogni livello lungo il percorso."
+      },
+      "recipeFinder": {
+        "title": "Cerca ricette",
+        "body": "Scegli ciò che hai e guarda cosa puoi cucinare o creare, e a cosa manca un solo ingrediente."
       }
     }
   },
@@ -1682,5 +1694,178 @@
     "remove": "Rimuovi",
     "removeYes": "Sì, rimuovila",
     "removeFailed": "Non è stato possibile rimuovere la scheda. Riprova."
+  },
+  "starseaCall": {
+    "title": "Tracker del Richiamo del Mare Stellare",
+    "pageTitle": "Tracker del Richiamo del Mare Stellare: conta le estrazioni e pianifica cosa ottenere",
+    "lead": "Conta le tue estrazioni del Richiamo del Mare Stellare selezione per selezione, guarda quanto costano e quando arriva la prossima garanzia, e calcola cosa ti serve ancora. Tutto ciò che inserisci resta in questo browser.",
+    "pools": "Selezione",
+    "unavailable": "In questo momento non è possibile caricare i dati delle selezioni. Riprova tra poco.",
+    "kinds": {
+      "direct": "Dà direttamente i pezzi",
+      "payout": "Dà {currency}"
+    },
+    "whistles": {
+      "curio": "Fischietto marino delle Curiosità",
+      "sea": "Fischietto marino"
+    },
+    "sprout": "Germoglio di Lua",
+    "costEach": "1 {whistle} per estrazione",
+    "amount": "{amount} {currency}",
+    "ends": "Termina il {date} · {left}",
+    "ended": "Terminata il {date}",
+    "noEnd": "Data di fine non indicata",
+    "endLoading": "Controllo della data di fine…",
+    "daysLeft": "giorni rimasti: {count}",
+    "hoursLeft": "{count, plural, one {manca # ora} other {mancano # ore}}",
+    "soon": "entro un'ora",
+    "callsMade": "{count, plural, one {estrazione fatta} other {estrazioni fatte}}",
+    "addLabel": "{count, plural, one {Registra # estrazione} other {Registra # estrazioni}}",
+    "undo": "Annulla",
+    "spent": "Speso: {whistle}",
+    "worth": "Valore allo scambio",
+    "worthNote": "Un {whistle} costa {price} allo scambio nel gioco. Contano anche i fischietti che hai ottenuto gratis.",
+    "guarantee": "Garanzia",
+    "guarantees": {
+      "outfit": "Almeno un pezzo del set di abiti ogni {calls} estrazioni.",
+      "furniture": "Un mobile di qualità Miracolo o Stellare ogni {calls} estrazioni.",
+      "payout": "Un pacchetto da {amount} o più di {currency} almeno una volta ogni {calls} estrazioni."
+    },
+    "noGuarantee": "Per questa selezione non è indicata alcuna garanzia.",
+    "since": "Estrazioni dal risultato garantito",
+    "sinceLess": "Un'estrazione in meno dal risultato garantito",
+    "sinceMore": "Un'estrazione in più dal risultato garantito",
+    "within": "{count, plural, one {Garantito alla prossima estrazione} other {Garantito entro altre # estrazioni}}",
+    "gotIt": "Ottenuto all'ultima estrazione",
+    "counterNote": "Il contatore riparte da solo all'estrazione {calls}. Se il risultato garantito è arrivato prima, tocca il pulsante o imposta tu il numero.",
+    "private": "Salvato solo in questo browser.",
+    "clearCalls": "Azzera il conteggio di questa selezione",
+    "saving": "Per cosa stai risparmiando",
+    "pick": "Scegli i pezzi che vuoi dal banco di scambio di questa selezione.",
+    "held": "Quanto possiedi: {currency}",
+    "heldShared": "Vale per tutte le selezioni che danno {currency}.",
+    "noExchange": "Per questa selezione non è registrato alcun banco di scambio.",
+    "picked": "{count, plural, =0 {Ancora niente di scelto} one {# pezzo scelto} other {# pezzi scelti}}",
+    "stillNeeded": "Manca ancora",
+    "estimate": "Estrazioni stimate",
+    "estimateCalls": "{count, plural, =0 {nessuna} other {circa #}}",
+    "estimateWorth": "Valore di quelle estrazioni allo scambio",
+    "enough": "Possiedi abbastanza ({currency}) per tutto ciò che hai scelto.",
+    "averageNote": "È una media, non una promessa. Un'estrazione dà circa {average} di {currency}, calcolato dalla colonna Probabilità della tabella delle selezioni. Non include il pacchetto garantito ogni {calls} estrazioni, quindi la media reale dovrebbe essere un po' migliore. La tua fortuna sarà diversa.",
+    "noOdds": "Le probabilità di questa selezione non sono pubblicate, quindi non c'è una stima di quante estrazioni servono.",
+    "collection": "Pezzi che possiedi",
+    "ownedCount": "{owned} su {total} posseduti",
+    "tickHint": "Spunta ciò che hai già, da un'estrazione o dal banco di scambio. Il prezzo a destra è quanto costa lì un pezzo mancante. Un pezzo che possiedi già si trasforma invece in {currency}, e ogni riga dice quanto.",
+    "pieceDetail": "{quality} · il doppione dà {amount}",
+    "owned": "Posseduto",
+    "noPrice": "Nessun prezzo registrato",
+    "missing": "{count, plural, =0 {Non manca niente} one {Manca # pezzo} other {Mancano # pezzi}}",
+    "missingCost": "Comprare tutti i pezzi mancanti al banco di scambio costa {price}.",
+    "unpricedNote": "{count, plural, one {# pezzo mancante non ha un prezzo di scambio registrato ed è escluso} other {# pezzi mancanti non hanno un prezzo di scambio registrato e sono esclusi}}.",
+    "complete": "Possiedi tutti i pezzi di questa selezione. Ogni altra estrazione si trasforma in {currency}.",
+    "guideLink": "Come funziona il Richiamo del Mare Stellare",
+    "tableLink": "Tutte le selezioni e il loro banco di scambio"
+  },
+  "lucaArbor": {
+    "title": "Pianifica l'Albero di Lua",
+    "pageTitle": "Pianifica l'Albero di Lua: quanta Lua serve per il tuo prossimo sblocco",
+    "lead": "Segna il livello raggiunto dal tuo Albero di Lua, scegli lo sblocco a cui punti e guarda quanta Lua serve e ogni livello lungo il percorso. I tuoi progressi restano in questo browser.",
+    "unavailable": "In questo momento non è possibile caricare i dati dell'Albero di Lua. Riprova tra poco.",
+    "luca": "Lua",
+    "amount": "{amount} {currency}",
+    "free": "Gratis",
+    "either": " o ",
+    "level": "Livello {level}",
+    "levelNamed": "Livello {level} · {name}",
+    "plan": "Il tuo piano",
+    "reached": "Livello raggiunto",
+    "private": "Salvato solo in questo browser.",
+    "goal": "Livello a cui punti",
+    "goalTag": "Obiettivo",
+    "needed": "Manca ancora",
+    "levelsToGo": "{count, plural, one {# livello da far crescere} other {# livelli da far crescere}} per arrivare al livello {level}",
+    "perDay": "Quanto guadagni al giorno ({currency})",
+    "perDayPlaceholder": "Il tuo numero",
+    "perDayHint": "Scrivi quanto guadagni di solito in un giorno per vedere quanto tempo serve.",
+    "days": "{count, plural, =0 {Hai già abbastanza} one {Circa # giorno} other {Circa # giorni}}",
+    "daysNote": "Alcuni livelli aspettano anche una missione della storia o il prossimo reset giornaliero, quindi può volerci di più.",
+    "spent": "Speso finora",
+    "wholeTree": "L'albero intero",
+    "complete": "Il tuo Albero di Lua è cresciuto del tutto. Non resta niente da pianificare.",
+    "highlights": "Punti salienti in arrivo",
+    "highlightsNote": "Toccane uno per farne il tuo obiettivo. La quantità è quella che serve da dove sei ora.",
+    "atLevels": "{count, plural, one {Livello {levels}} other {Livelli {levels}}}",
+    "steps": "Ogni livello fino al livello {level}",
+    "running": "{amount} in totale",
+    "galaxyNote": "Il tuo pianeta fa crescere quello che appartiene alla sua galassia.",
+    "tree": "L'albero intero",
+    "treeNote": "Tocca il livello raggiunto dal tuo Albero. Tutto ciò che viene prima è spuntato.",
+    "levelsNote": "I numeri dei livelli seguono il modo in cui li contano i giocatori, che differisce un po' dall'ordine dell'albero di crescita.",
+    "guideLink": "Guida ai livelli dell'Albero di Lua",
+    "tableLink": "Tabella dell'Albero di Lua"
+  },
+  "recipeFinder": {
+    "title": "Cerca ricette",
+    "pageTitle": "Cerca ricette: cosa puoi cucinare o creare con ciò che hai",
+    "lead": "Scegli gli ingredienti che hai e guarda quali piatti puoi cucinare subito e a quali manca un solo ingrediente. Passa alla creazione per fare lo stesso con i materiali. Le tue scelte restano in questo browser.",
+    "unavailable": "In questo momento non è possibile caricare i dati delle ricette. Riprova tra poco.",
+    "dough": "Monete",
+    "mode": "Tipo di ricetta",
+    "pick": {
+      "cooking": "Ingredienti che hai",
+      "crafting": "Materiali che hai"
+    },
+    "pickNote": {
+      "cooking": "Tocca ciò che hai. Le ricette indicano alcuni ingredienti come gruppo, per esempio Frutta o Pesce: spunta il gruppo quando hai qualcosa che ne fa parte.",
+      "crafting": "Tocca ciò che hai. I materiali più usati vengono per primi."
+    },
+    "search": {
+      "cooking": "Cerca ingredienti",
+      "crafting": "Cerca materiali"
+    },
+    "noIngredient": "Niente con quel nome.",
+    "showMore": "Mostra altri {count}",
+    "picked": "{count, plural, =0 {Ancora niente di scelto} one {# scelto} other {# scelti}}",
+    "counting": "Conta le quantità",
+    "countingNote": "Imposta quanti ne hai di ciascuno. Una ricetta conta come pronta solo quando ne hai abbastanza per ogni spazio. Salvato solo in questo browser.",
+    "private": "Salvato solo in questo browser.",
+    "clear": "Svuota",
+    "less": "Uno in meno: {name}",
+    "more": "Uno in più: {name}",
+    "quantity": "Quantità di {name}",
+    "remove": "Rimuovi {name}",
+    "either": " o ",
+    "times": "{name} ×{count}",
+    "missing": "Manca: {name}",
+    "missingQty": "Manca: altri {count} di {name}",
+    "chef": "Il tuo Livello di Cucina",
+    "anyChef": "Qualsiasi Livello di Cucina",
+    "chefLevel": "Livello di Cucina {level}",
+    "chefNote": "I piatti senza un Livello di Cucina registrato restano nella lista.",
+    "chefFrom": "Dal Livello di Cucina {level}",
+    "strength": "Energia {amount}",
+    "sells": "Si vende a {amount} {currency}",
+    "sort": "Ordina per",
+    "sorts": {
+      "match": "Migliore corrispondenza",
+      "price": "Prezzo di vendita",
+      "strength": "Energia",
+      "name": "Nome"
+    },
+    "empty": {
+      "cooking": "Scegli un ingrediente per vedere cosa puoi cucinare.",
+      "crafting": "Scegli un materiale per vedere cosa puoi creare."
+    },
+    "jumpToPick": "Vai alla lista",
+    "ready": {
+      "cooking": "Puoi cucinare subito ({count})",
+      "crafting": "Puoi creare subito ({count})"
+    },
+    "almost": {
+      "cooking": "Manca un ingrediente ({count})",
+      "crafting": "Manca un materiale ({count})"
+    },
+    "noReady": "Ancora niente con solo ciò che hai scelto.",
+    "noAlmost": "A niente manca esattamente un elemento."
   }
 }

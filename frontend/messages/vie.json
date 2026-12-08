@@ -1201,6 +1201,18 @@
       "friends": {
         "title": "Bảng kết bạn",
         "body": "Chia sẻ Mã Trời Sao và tìm người chơi để kết bạn trên máy chủ của bạn."
+      },
+      "calls": {
+        "title": "Theo dõi Gọi Thuyền",
+        "body": "Đếm số lượt rút theo từng kho, xem lần bảo đảm kế tiếp và những gì bạn còn thiếu."
+      },
+      "arbor": {
+        "title": "Lên kế hoạch Cây Luca",
+        "body": "Còn cần bao nhiêu Luca cho lần mở khóa kế tiếp, cùng mọi cấp trên đường đi."
+      },
+      "recipeFinder": {
+        "title": "Tìm công thức",
+        "body": "Chọn những gì bạn có để xem có thể nấu hay chế tạo món gì, và món nào chỉ còn thiếu một nguyên liệu."
       }
     }
   },
@@ -1682,5 +1694,178 @@
     "remove": "Gỡ bỏ",
     "removeYes": "Có, gỡ bỏ",
     "removeFailed": "Không thể gỡ bỏ thẻ. Hãy thử lại."
+  },
+  "starseaCall": {
+    "title": "Theo dõi Gọi Thuyền",
+    "pageTitle": "Theo dõi Gọi Thuyền: đếm lượt rút và lên kế hoạch cho thứ bạn muốn",
+    "lead": "Đếm số lượt rút Gọi Thuyền theo từng kho, xem chúng tốn bao nhiêu và khi nào đến lần bảo đảm kế tiếp, rồi tính những gì bạn còn cần. Mọi thứ bạn nhập chỉ nằm trong trình duyệt này.",
+    "pools": "Kho",
+    "unavailable": "Hiện không tải được dữ liệu kho. Hãy thử lại sau ít phút.",
+    "kinds": {
+      "direct": "Cho trực tiếp các món",
+      "payout": "Trả {currency}"
+    },
+    "whistles": {
+      "curio": "Còi Biển Kỳ Vật",
+      "sea": "Còi Biển Nhỏ"
+    },
+    "sprout": "Mầm Luca",
+    "costEach": "1 {whistle} mỗi lượt rút",
+    "amount": "{amount} {currency}",
+    "ends": "Kết thúc {date} · {left}",
+    "ended": "Đã kết thúc {date}",
+    "noEnd": "Chưa có ngày kết thúc",
+    "endLoading": "Đang kiểm tra ngày kết thúc…",
+    "daysLeft": "còn {count} ngày",
+    "hoursLeft": "{count, plural, other {còn # giờ}}",
+    "soon": "trong vòng một giờ",
+    "callsMade": "{count, plural, other {lượt đã rút}}",
+    "addLabel": "{count, plural, other {Ghi # lượt rút}}",
+    "undo": "Hoàn tác",
+    "spent": "{whistle} đã dùng",
+    "worth": "Giá trị theo giá đổi",
+    "worthNote": "Một {whistle} có giá {price} khi đổi trong trò chơi. Còi bạn nhận miễn phí cũng được tính.",
+    "guarantee": "Bảo đảm",
+    "guarantees": {
+      "outfit": "Ít nhất một món của bộ trang phục trong mỗi {calls} lượt rút.",
+      "furniture": "Một món nội thất phẩm chất Kỳ Tích hoặc Đặc Biệt mỗi {calls} lượt rút.",
+      "payout": "Một gói từ {amount} {currency} trở lên ít nhất một lần trong mỗi {calls} lượt rút."
+    },
+    "noGuarantee": "Kho này không nêu bảo đảm nào.",
+    "since": "Số lượt rút kể từ kết quả bảo đảm",
+    "sinceLess": "Bớt một lượt rút kể từ kết quả bảo đảm",
+    "sinceMore": "Thêm một lượt rút kể từ kết quả bảo đảm",
+    "within": "{count, plural, =1 {Bảo đảm ở lượt rút kế tiếp} other {Bảo đảm trong # lượt rút nữa}}",
+    "gotIt": "Đã nhận ở lượt rút vừa rồi",
+    "counterNote": "Bộ đếm tự bắt đầu lại ở lượt rút thứ {calls}. Nếu kết quả bảo đảm đến sớm hơn, hãy chạm nút hoặc tự đặt con số.",
+    "private": "Chỉ lưu trong trình duyệt này.",
+    "clearCalls": "Đặt lại số đếm của kho này",
+    "saving": "Thứ bạn đang để dành",
+    "pick": "Chọn những món bạn muốn từ quầy đổi của kho này.",
+    "held": "{currency} bạn đang có",
+    "heldShared": "Dùng chung cho mọi kho trả {currency}.",
+    "noExchange": "Chưa ghi nhận quầy đổi nào cho kho này.",
+    "picked": "{count, plural, =0 {Chưa chọn gì} other {Đã chọn # món}}",
+    "stillNeeded": "Còn cần",
+    "estimate": "Số lượt rút ước tính",
+    "estimateCalls": "{count, plural, =0 {không cần} other {khoảng #}}",
+    "estimateWorth": "Giá trị các lượt rút đó theo giá đổi",
+    "enough": "Bạn có đủ {currency} cho mọi thứ đã chọn.",
+    "averageNote": "Đây là mức trung bình, không phải lời hứa. Một lượt rút trả khoảng {average} {currency}, tính từ cột Tỷ lệ của bảng các kho. Con số này chưa tính gói bảo đảm mỗi {calls} lượt rút, nên mức trung bình thật sẽ nhỉnh hơn một chút. Vận may của riêng bạn sẽ khác.",
+    "noOdds": "Tỷ lệ của kho này không được công bố nên không có ước tính số lượt rút cần thiết.",
+    "collection": "Những món bạn có",
+    "ownedCount": "Đã có {owned}/{total}",
+    "tickHint": "Đánh dấu những gì bạn đã có, từ lượt rút hay từ quầy đổi. Giá bên phải là giá của một món còn thiếu tại quầy. Món bạn đã có sẽ biến thành {currency}, và mỗi dòng cho biết là bao nhiêu.",
+    "pieceDetail": "{quality} · món trùng cho {amount}",
+    "owned": "Đã có",
+    "noPrice": "Chưa ghi nhận giá",
+    "missing": "{count, plural, =0 {Không thiếu gì} other {Thiếu # món}}",
+    "missingCost": "Mua mọi món còn thiếu tại quầy đổi tốn {price}.",
+    "unpricedNote": "{count, plural, other {# món còn thiếu}} chưa ghi nhận giá đổi nên không được tính.",
+    "complete": "Bạn đã có mọi món trong kho này. Mọi lượt rút thêm sẽ biến thành {currency}.",
+    "guideLink": "Cách Gọi Thuyền hoạt động",
+    "tableLink": "Mọi kho và quầy đổi của chúng"
+  },
+  "lucaArbor": {
+    "title": "Lên kế hoạch Cây Luca",
+    "pageTitle": "Lên kế hoạch Cây Luca: còn cần bao nhiêu Luca cho lần mở khóa kế tiếp",
+    "lead": "Đánh dấu cấp Cây Luca bạn đã đạt, chọn lần mở khóa bạn đang hướng tới và xem cần bao nhiêu Luca cùng mọi cấp trên đường đi. Tiến độ của bạn chỉ nằm trong trình duyệt này.",
+    "unavailable": "Hiện không tải được dữ liệu Cây Luca. Hãy thử lại sau ít phút.",
+    "luca": "Luca",
+    "amount": "{amount} {currency}",
+    "free": "Miễn phí",
+    "either": " hoặc ",
+    "level": "Cấp {level}",
+    "levelNamed": "Cấp {level} · {name}",
+    "plan": "Kế hoạch của bạn",
+    "reached": "Cấp bạn đã đạt",
+    "private": "Chỉ lưu trong trình duyệt này.",
+    "goal": "Cấp bạn đang hướng tới",
+    "goalTag": "Mục tiêu",
+    "needed": "Còn cần",
+    "levelsToGo": "{count, plural, other {Còn # cấp phải lớn}} để đạt cấp {level}",
+    "perDay": "{currency} bạn kiếm mỗi ngày",
+    "perDayPlaceholder": "Con số của bạn",
+    "perDayHint": "Nhập lượng bạn thường kiếm trong một ngày để xem mất bao lâu.",
+    "days": "{count, plural, =0 {Bạn đã có đủ} other {Khoảng # ngày}}",
+    "daysNote": "Một số cấp còn phải chờ nhiệm vụ cốt truyện hoặc lần làm mới hằng ngày kế tiếp, nên có thể lâu hơn.",
+    "spent": "Đã dùng đến nay",
+    "wholeTree": "Toàn bộ cây",
+    "complete": "Cây Luca của bạn đã lớn hết cỡ. Không còn gì để lên kế hoạch.",
+    "highlights": "Điểm nhấn phía trước",
+    "highlightsNote": "Chạm vào một mục để đặt làm mục tiêu. Con số là lượng cần tính từ vị trí hiện tại của bạn.",
+    "atLevels": "{count, plural, other {Cấp {levels}}}",
+    "steps": "Mọi cấp cho đến cấp {level}",
+    "running": "Tổng cộng {amount}",
+    "galaxyNote": "Hành tinh của bạn trồng loại thuộc về thiên hà của nó.",
+    "tree": "Toàn bộ cây",
+    "treeNote": "Chạm vào cấp mà Cây của bạn đã đạt. Mọi cấp trước đó đều được đánh dấu.",
+    "levelsNote": "Số cấp theo cách người chơi đếm, hơi khác với thứ tự của cây tăng trưởng.",
+    "guideLink": "Hướng dẫn các cấp Cây Luca",
+    "tableLink": "Bảng Cây Luca"
+  },
+  "recipeFinder": {
+    "title": "Tìm công thức",
+    "pageTitle": "Tìm công thức: nấu hay chế tạo được gì với những thứ bạn có",
+    "lead": "Chọn những nguyên liệu nấu ăn bạn có để xem món nào nấu được ngay và món nào chỉ còn thiếu một nguyên liệu. Chuyển sang chế tạo để làm tương tự với nguyên liệu chế tạo. Lựa chọn của bạn chỉ nằm trong trình duyệt này.",
+    "unavailable": "Hiện không tải được dữ liệu công thức. Hãy thử lại sau ít phút.",
+    "dough": "Xu",
+    "mode": "Loại công thức",
+    "pick": {
+      "cooking": "Nguyên liệu nấu ăn bạn có",
+      "crafting": "Nguyên liệu chế tạo bạn có"
+    },
+    "pickNote": {
+      "cooking": "Chạm vào những gì bạn có. Công thức gọi một số nguyên liệu theo nhóm, như Trái cây hay Cá: hãy đánh dấu nhóm khi bạn có thứ thuộc nhóm đó.",
+      "crafting": "Chạm vào những gì bạn có. Nguyên liệu dùng nhiều nhất xếp trước."
+    },
+    "search": {
+      "cooking": "Tìm nguyên liệu nấu ăn",
+      "crafting": "Tìm nguyên liệu chế tạo"
+    },
+    "noIngredient": "Không có gì mang tên đó.",
+    "showMore": "Xem thêm {count}",
+    "picked": "{count, plural, =0 {Chưa chọn gì} other {Đã chọn #}}",
+    "counting": "Đếm số lượng",
+    "countingNote": "Đặt số lượng bạn có cho từng thứ. Công thức chỉ được tính là sẵn sàng khi bạn có đủ cho mọi ô. Chỉ lưu trong trình duyệt này.",
+    "private": "Chỉ lưu trong trình duyệt này.",
+    "clear": "Xóa",
+    "less": "Bớt một {name}",
+    "more": "Thêm một {name}",
+    "quantity": "Số lượng {name}",
+    "remove": "Gỡ bỏ {name}",
+    "either": " hoặc ",
+    "times": "{name} ×{count}",
+    "missing": "Thiếu: {name}",
+    "missingQty": "Thiếu: {count} {name} nữa",
+    "chef": "Cấp Đầu Bếp của bạn",
+    "anyChef": "Mọi Cấp Đầu Bếp",
+    "chefLevel": "Cấp Đầu Bếp {level}",
+    "chefNote": "Món chưa ghi nhận Cấp Đầu Bếp vẫn ở lại trong danh sách.",
+    "chefFrom": "Từ Cấp Đầu Bếp {level}",
+    "strength": "Sức Mạnh {amount}",
+    "sells": "Bán được {amount} {currency}",
+    "sort": "Sắp xếp theo",
+    "sorts": {
+      "match": "Khớp nhất",
+      "price": "Giá bán",
+      "strength": "Sức Mạnh",
+      "name": "Tên"
+    },
+    "empty": {
+      "cooking": "Chọn một nguyên liệu để xem bạn nấu được gì.",
+      "crafting": "Chọn một nguyên liệu để xem bạn chế tạo được gì."
+    },
+    "jumpToPick": "Đến danh sách",
+    "ready": {
+      "cooking": "Nấu được ngay ({count})",
+      "crafting": "Chế tạo được ngay ({count})"
+    },
+    "almost": {
+      "cooking": "Thiếu một nguyên liệu ({count})",
+      "crafting": "Thiếu một nguyên liệu ({count})"
+    },
+    "noReady": "Chưa có gì làm được chỉ với những thứ bạn đã chọn.",
+    "noAlmost": "Không có gì thiếu đúng một thứ."
   }
 }

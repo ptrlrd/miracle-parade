@@ -1201,6 +1201,18 @@
       "friends": {
         "title": "친구 게시판",
         "body": "별하늘 코드를 공유하고 같은 서버에서 친구로 추가할 플레이어를 찾아보세요."
+      },
+      "calls": {
+        "title": "별바다를 부르는 배 기록",
+        "body": "풀별로 뽑기 횟수를 세고, 다음 확정과 아직 필요한 것을 확인하세요."
+      },
+      "arbor": {
+        "title": "루카 나무 플래너",
+        "body": "다음 해금까지 필요한 루카와 그 사이의 모든 레벨을 보여 줍니다."
+      },
+      "recipeFinder": {
+        "title": "레시피 찾기",
+        "body": "가진 것을 고르면 요리하거나 제작할 수 있는 것과 재료 하나가 모자란 것을 보여 줍니다."
       }
     }
   },
@@ -1682,5 +1694,178 @@
     "remove": "제거",
     "removeYes": "네, 제거합니다",
     "removeFailed": "카드를 제거하지 못했습니다. 다시 시도해 주세요."
+  },
+  "starseaCall": {
+    "title": "별바다를 부르는 배 기록",
+    "pageTitle": "별바다를 부르는 배 기록: 뽑기 횟수를 세고 얻을 것을 계획하세요",
+    "lead": "별바다를 부르는 배 뽑기 횟수를 풀별로 세고, 든 비용과 다음 확정 시점, 아직 필요한 것을 확인하세요. 입력한 내용은 이 브라우저에만 보관됩니다.",
+    "pools": "풀",
+    "unavailable": "지금은 풀 데이터를 불러올 수 없습니다. 잠시 후 다시 시도해 주세요.",
+    "kinds": {
+      "direct": "구성품을 바로 지급",
+      "payout": "{currency} 지급"
+    },
+    "whistles": {
+      "curio": "큐리오 바다 호루라기",
+      "sea": "바다 호루라기"
+    },
+    "sprout": "루아",
+    "costEach": "뽑기 1회에 {whistle} 1개",
+    "amount": "{amount} {currency}",
+    "ends": "{date} 종료 · {left}",
+    "ended": "{date} 종료됨",
+    "noEnd": "종료일 정보 없음",
+    "endLoading": "종료일 확인 중…",
+    "daysLeft": "{count}일 남음",
+    "hoursLeft": "{count, plural, other {#시간 남음}}",
+    "soon": "1시간 이내",
+    "callsMade": "{count, plural, other {뽑기 횟수}}",
+    "addLabel": "{count, plural, other {뽑기 #회 기록}}",
+    "undo": "되돌리기",
+    "spent": "사용한 {whistle}",
+    "worth": "교환 가격 기준 가치",
+    "worthNote": "{whistle} 1개는 게임 내 교환에서 {price}입니다. 무료로 얻은 것도 함께 계산됩니다.",
+    "guarantee": "확정",
+    "guarantees": {
+      "outfit": "{calls}회 뽑기마다 의상 세트 구성품이 1개 이상 나옵니다.",
+      "furniture": "{calls}회 뽑기마다 미라클 또는 스페셜 가구가 1개 나옵니다.",
+      "payout": "{calls}회 뽑기마다 적어도 한 번은 {currency} {amount}개 이상의 묶음이 나옵니다."
+    },
+    "noGuarantee": "이 풀에는 안내된 확정이 없습니다.",
+    "since": "확정 결과 이후 뽑기 횟수",
+    "sinceLess": "확정 이후 뽑기 횟수 1회 줄이기",
+    "sinceMore": "확정 이후 뽑기 횟수 1회 늘리기",
+    "within": "{count, plural, =1 {다음 뽑기에서 확정} other {앞으로 #회 안에 확정}}",
+    "gotIt": "방금 뽑기에서 확정이 나왔어요",
+    "counterNote": "카운터는 {calls}번째 뽑기에서 저절로 처음으로 돌아갑니다. 확정 결과가 더 일찍 나왔다면 버튼을 누르거나 숫자를 직접 설정하세요.",
+    "private": "이 브라우저에만 저장됩니다.",
+    "clearCalls": "이 풀의 횟수 초기화",
+    "saving": "모으는 목표",
+    "pick": "이 풀의 교환소에서 원하는 구성품을 고르세요.",
+    "held": "보유한 {currency}",
+    "heldShared": "{currency}을(를) 지급하는 모든 풀에 함께 쓰입니다.",
+    "noExchange": "이 풀은 기록된 교환소가 없습니다.",
+    "picked": "{count, plural, =0 {아직 고른 것이 없습니다} other {#개 선택}}",
+    "stillNeeded": "아직 필요한 양",
+    "estimate": "예상 뽑기 횟수",
+    "estimateCalls": "{count, plural, =0 {없음} other {약 #회}}",
+    "estimateWorth": "그 뽑기의 교환 가격 기준 가치",
+    "enough": "고른 것을 모두 얻기에 충분한 {currency}을(를) 보유하고 있습니다.",
+    "averageNote": "이것은 평균이며 보장이 아닙니다. 뽑기 1회에 {currency} 약 {average}개가 나오며, 풀 표의 확률 열로 계산한 값입니다. {calls}회마다 나오는 확정 묶음은 빠져 있어 실제 평균은 조금 더 좋을 것입니다. 실제 결과는 운에 따라 달라집니다.",
+    "noOdds": "이 풀의 확률은 공개되지 않아 필요한 뽑기 횟수를 추정할 수 없습니다.",
+    "collection": "보유한 구성품",
+    "ownedCount": "{total}개 중 {owned}개 보유",
+    "tickHint": "뽑기로 얻었든 교환소에서 얻었든 이미 가진 것에 체크하세요. 오른쪽 가격은 없는 구성품의 교환소 가격입니다. 이미 가진 구성품은 대신 {currency}(으)로 바뀌며, 각 줄에 그 양이 적혀 있습니다.",
+    "pieceDetail": "{quality} · 중복 시 {amount}",
+    "owned": "보유",
+    "noPrice": "기록된 가격 없음",
+    "missing": "{count, plural, =0 {없는 것이 없습니다} other {#개 미보유}}",
+    "missingCost": "없는 구성품을 모두 교환소에서 사려면 {price}이(가) 듭니다.",
+    "unpricedNote": "{count, plural, other {없는 구성품 #개}}는 기록된 교환 가격이 없어 제외되었습니다.",
+    "complete": "이 풀의 구성품을 모두 가지고 있습니다. 앞으로의 뽑기는 모두 {currency}(으)로 바뀝니다.",
+    "guideLink": "별바다를 부르는 배 이용 방법",
+    "tableLink": "모든 풀과 교환소"
+  },
+  "lucaArbor": {
+    "title": "루카 나무 플래너",
+    "pageTitle": "루카 나무 플래너: 다음 해금까지 필요한 루카",
+    "lead": "루카 나무가 도달한 레벨을 표시하고 목표로 하는 해금을 고르면, 필요한 루카와 그 사이의 모든 레벨을 볼 수 있습니다. 진행 상황은 이 브라우저에만 보관됩니다.",
+    "unavailable": "지금은 루카 나무 데이터를 불러올 수 없습니다. 잠시 후 다시 시도해 주세요.",
+    "luca": "루카",
+    "amount": "{amount} {currency}",
+    "free": "무료",
+    "either": " 또는 ",
+    "level": "레벨 {level}",
+    "levelNamed": "레벨 {level} · {name}",
+    "plan": "나의 계획",
+    "reached": "도달한 레벨",
+    "private": "이 브라우저에만 저장됩니다.",
+    "goal": "목표 레벨",
+    "goalTag": "목표",
+    "needed": "아직 필요한 양",
+    "levelsToGo": "레벨 {level}까지 {count, plural, other {#레벨 더 성장}}",
+    "perDay": "하루에 얻는 {currency}",
+    "perDayPlaceholder": "나의 수치",
+    "perDayHint": "평소 하루에 얻는 양을 입력하면 얼마나 걸리는지 볼 수 있습니다.",
+    "days": "{count, plural, =0 {이미 충분합니다} other {약 #일}}",
+    "daysNote": "일부 레벨은 스토리 임무나 다음 일일 초기화도 기다려야 해서 더 오래 걸릴 수 있습니다.",
+    "spent": "지금까지 성장에 쓴 양",
+    "wholeTree": "나무 전체",
+    "complete": "루카 나무가 끝까지 자랐습니다. 더 계획할 것이 없습니다.",
+    "highlights": "앞으로의 주요 해금",
+    "highlightsNote": "하나를 누르면 목표로 설정됩니다. 표시된 양은 지금 레벨에서 필요한 양입니다.",
+    "atLevels": "{count, plural, other {레벨 {levels}}}",
+    "steps": "레벨 {level}까지의 모든 레벨",
+    "running": "누적 {amount}",
+    "galaxyNote": "내 행성에서는 소속 은하계에 해당하는 것이 자랍니다.",
+    "tree": "나무 전체",
+    "treeNote": "루카 나무가 도달한 레벨을 누르세요. 그 레벨까지 모두 체크됩니다.",
+    "levelsNote": "레벨 번호는 플레이어들이 세는 방식을 따르며, 성장 트리의 순서와 조금 다릅니다.",
+    "guideLink": "루카 나무 레벨 가이드",
+    "tableLink": "루카 나무 표"
+  },
+  "recipeFinder": {
+    "title": "레시피 찾기",
+    "pageTitle": "레시피 찾기: 가진 것으로 요리하거나 제작할 수 있는 것",
+    "lead": "가진 식재료를 고르면 지금 바로 만들 수 있는 요리와 식재료 하나가 모자란 요리를 볼 수 있습니다. 제작으로 바꾸면 재료로도 똑같이 찾을 수 있습니다. 고른 내용은 이 브라우저에만 보관됩니다.",
+    "unavailable": "지금은 레시피 데이터를 불러올 수 없습니다. 잠시 후 다시 시도해 주세요.",
+    "dough": "코인",
+    "mode": "레시피 종류",
+    "pick": {
+      "cooking": "가진 식재료",
+      "crafting": "가진 재료"
+    },
+    "pickNote": {
+      "cooking": "가진 것을 누르세요. 레시피는 일부 식재료를 과일이나 생선 같은 묶음으로 표시합니다. 그 묶음에 해당하는 것을 가지고 있으면 묶음에 체크하세요.",
+      "crafting": "가진 것을 누르세요. 가장 많이 쓰는 재료가 먼저 나옵니다."
+    },
+    "search": {
+      "cooking": "식재료 검색",
+      "crafting": "재료 검색"
+    },
+    "noIngredient": "그런 이름은 없습니다.",
+    "showMore": "{count}개 더 보기",
+    "picked": "{count, plural, =0 {아직 고른 것이 없습니다} other {#개 선택}}",
+    "counting": "수량 세기",
+    "countingNote": "각각 몇 개 가지고 있는지 설정하세요. 모든 칸에 필요한 만큼 있을 때만 만들 수 있는 레시피로 표시됩니다. 이 브라우저에만 저장됩니다.",
+    "private": "이 브라우저에만 저장됩니다.",
+    "clear": "비우기",
+    "less": "{name} 하나 줄이기",
+    "more": "{name} 하나 늘리기",
+    "quantity": "{name} 수량",
+    "remove": "{name} 제거",
+    "either": " 또는 ",
+    "times": "{name} ×{count}",
+    "missing": "부족: {name}",
+    "missingQty": "부족: {name} {count}개 더",
+    "chef": "나의 요리 레벨",
+    "anyChef": "모든 요리 레벨",
+    "chefLevel": "요리 레벨 {level}",
+    "chefNote": "요리 레벨 기록이 없는 요리는 목록에 그대로 남습니다.",
+    "chefFrom": "요리 레벨 {level}부터",
+    "strength": "스태미나 {amount}",
+    "sells": "판매가 {amount} {currency}",
+    "sort": "정렬 기준",
+    "sorts": {
+      "match": "일치 순",
+      "price": "판매가",
+      "strength": "스태미나",
+      "name": "이름"
+    },
+    "empty": {
+      "cooking": "식재료를 고르면 만들 수 있는 요리를 볼 수 있습니다.",
+      "crafting": "재료를 고르면 제작할 수 있는 것을 볼 수 있습니다."
+    },
+    "jumpToPick": "목록으로 이동",
+    "ready": {
+      "cooking": "지금 요리할 수 있음 ({count})",
+      "crafting": "지금 제작할 수 있음 ({count})"
+    },
+    "almost": {
+      "cooking": "식재료 하나 부족 ({count})",
+      "crafting": "재료 하나 부족 ({count})"
+    },
+    "noReady": "고른 것만으로는 아직 만들 수 있는 것이 없습니다.",
+    "noAlmost": "딱 하나만 모자란 것은 없습니다."
   }
 }

@@ -1201,6 +1201,18 @@
       "friends": {
         "title": "好友佈告欄",
         "body": "分享你的星空碼，尋找同伺服器的玩家加好友。"
+      },
+      "calls": {
+        "title": "星海喚舟追蹤器",
+        "body": "依獎池記錄抽取次數，查看下一次保底和還缺什麼。"
+      },
+      "arbor": {
+        "title": "露卡樹規劃器",
+        "body": "距離下一個解鎖還需要多少露卡，以及途中的每一級。"
+      },
+      "recipeFinder": {
+        "title": "配方查詢",
+        "body": "選出你手邊有的東西，看看能烹飪或製作什麼，以及哪些只差一種食材。"
       }
     }
   },
@@ -1682,5 +1694,178 @@
     "remove": "移除",
     "removeYes": "是，移除",
     "removeFailed": "無法移除這張名片。請再試一次。"
+  },
+  "starseaCall": {
+    "title": "星海喚舟追蹤器",
+    "pageTitle": "星海喚舟追蹤器：統計抽取次數，規劃想要的東西",
+    "lead": "依獎池統計你的星海喚舟抽取次數，查看花費和下一次保底何時到來，並算出還需要什麼。你輸入的內容只會保存在這個瀏覽器中。",
+    "pools": "獎池",
+    "unavailable": "目前無法載入獎池資料。請稍後再試。",
+    "kinds": {
+      "direct": "直接給物件",
+      "payout": "給{currency}"
+    },
+    "whistles": {
+      "curio": "奇物海哨",
+      "sea": "小海哨"
+    },
+    "sprout": "露芽",
+    "costEach": "每抽一次要 1 個{whistle}",
+    "amount": "{amount} {currency}",
+    "ends": "{date} 結束 · {left}",
+    "ended": "已於 {date} 結束",
+    "noEnd": "未列出結束日期",
+    "endLoading": "正在查詢結束日期…",
+    "daysLeft": "還剩 {count} 天",
+    "hoursLeft": "{count, plural, other {還剩 # 小時}}",
+    "soon": "不到一小時",
+    "callsMade": "{count, plural, other {已抽次數}}",
+    "addLabel": "{count, plural, other {記錄 # 抽}}",
+    "undo": "復原",
+    "spent": "已花費的{whistle}",
+    "worth": "依兌換價換算",
+    "worthNote": "在遊戲內兌換 1 個{whistle}需要 {price}。免費取得的海哨也計算在內。",
+    "guarantee": "保底",
+    "guarantees": {
+      "outfit": "每 {calls} 抽內至少獲得一件套裝物件。",
+      "furniture": "每 {calls} 抽獲得一件奇蹟或特等家具。",
+      "payout": "每 {calls} 抽至少出一次 {amount} 個以上的{currency}。"
+    },
+    "noGuarantee": "這個獎池沒有說明保底。",
+    "since": "保底結果之後的抽取次數",
+    "sinceLess": "保底後的抽取次數減一",
+    "sinceMore": "保底後的抽取次數加一",
+    "within": "{count, plural, =1 {下一抽必定保底} other {再抽 # 次內必定保底}}",
+    "gotIt": "上一抽出了保底",
+    "counterNote": "計數會在第 {calls} 抽時自動重新開始。如果保底結果提前出現，請點一下按鈕或自行設定數字。",
+    "private": "只會保存在這個瀏覽器中。",
+    "clearCalls": "重設這個獎池的計數",
+    "saving": "你想存的東西",
+    "pick": "從這個獎池的兌換處選出你想要的物件。",
+    "held": "你持有的{currency}",
+    "heldShared": "適用於所有給{currency}的獎池。",
+    "noExchange": "這個獎池沒有兌換處的紀錄。",
+    "picked": "{count, plural, =0 {還沒有選擇} other {已選 # 件}}",
+    "stillNeeded": "還需要",
+    "estimate": "預估抽取次數",
+    "estimateCalls": "{count, plural, =0 {不用再抽} other {約 # 抽}}",
+    "estimateWorth": "這些抽數依兌換價換算",
+    "enough": "你持有的{currency}足夠兌換你選的全部物件。",
+    "averageNote": "這是平均值，不是保證。每抽平均給約 {average} 個{currency}，依獎池表格的「機率」欄位算出。其中沒有計入每 {calls} 抽的保底組合，所以實際平均值應該會稍高一些。你自己的運氣會有所不同。",
+    "noOdds": "這個獎池沒有公布機率，因此無法估算需要抽幾次。",
+    "collection": "你擁有的物件",
+    "ownedCount": "已擁有 {owned}/{total}",
+    "tickHint": "把你已經擁有的物件打勾，不論是抽到的還是在兌換處換的。右側的價格是缺少的物件在兌換處的價格。已擁有的物件再次抽到會轉換成{currency}，每一列都標明了數量。",
+    "pieceDetail": "{quality} · 重複時給 {amount}",
+    "owned": "已擁有",
+    "noPrice": "沒有價格紀錄",
+    "missing": "{count, plural, =0 {一件不缺} other {缺 # 件}}",
+    "missingCost": "在兌換處換齊所有缺少的物件需要 {price}。",
+    "unpricedNote": "{count, plural, other {# 件缺少的物件}}沒有兌換價格紀錄，未計入。",
+    "complete": "你已擁有這個獎池的全部物件。之後的每一抽都會轉換成{currency}。",
+    "guideLink": "星海喚舟的運作方式",
+    "tableLink": "所有獎池及其兌換處"
+  },
+  "lucaArbor": {
+    "title": "露卡樹規劃器",
+    "pageTitle": "露卡樹規劃器：距離下一個解鎖還需要多少露卡",
+    "lead": "標記你的露卡樹已達到的等級，選出你想要的解鎖，查看需要多少露卡以及途中的每一級。進度只會保存在這個瀏覽器中。",
+    "unavailable": "目前無法載入露卡樹資料。請稍後再試。",
+    "luca": "露卡",
+    "amount": "{amount} {currency}",
+    "free": "免費",
+    "either": "或",
+    "level": "{level} 級",
+    "levelNamed": "{level} 級 · {name}",
+    "plan": "你的計畫",
+    "reached": "已達到的等級",
+    "private": "只會保存在這個瀏覽器中。",
+    "goal": "目標等級",
+    "goalTag": "目標",
+    "needed": "還需要",
+    "levelsToGo": "到 {level} 級{count, plural, other {還要成長 # 級}}",
+    "perDay": "每天獲得的{currency}",
+    "perDayPlaceholder": "你自己的數字",
+    "perDayHint": "輸入你平常一天能獲得多少，看看需要多久。",
+    "days": "{count, plural, =0 {你已經存夠了} other {約 # 天}}",
+    "daysNote": "有些等級還要等劇情任務或下一次每日重置，所以可能更久。",
+    "spent": "目前已投入",
+    "wholeTree": "整棵樹",
+    "complete": "你的露卡樹已完全長成，沒有需要規劃的了。",
+    "highlights": "接下來的重點",
+    "highlightsNote": "點一下其中一項即可設為目標。數量是從你目前等級算起所需的量。",
+    "atLevels": "{count, plural, other {{levels} 級}}",
+    "steps": "到 {level} 級為止的每一級",
+    "running": "累計 {amount}",
+    "galaxyNote": "你的星球會培育屬於所在星系的那一種。",
+    "tree": "整棵樹",
+    "treeNote": "點一下你的露卡樹已達到的等級。在此之前的等級都會打勾。",
+    "levelsNote": "等級編號依玩家的習慣計算，與成長樹的順序略有不同。",
+    "guideLink": "露卡樹等級指南",
+    "tableLink": "露卡樹表格"
+  },
+  "recipeFinder": {
+    "title": "配方查詢",
+    "pageTitle": "配方查詢：用手邊的東西能烹飪或製作什麼",
+    "lead": "選出你擁有的食材，看看現在能烹飪哪些料理、哪些只差一種食材。切換到製作，即可用素材做同樣的查詢。你的選擇只會保存在這個瀏覽器中。",
+    "unavailable": "目前無法載入配方資料。請稍後再試。",
+    "dough": "碎錢",
+    "mode": "配方類型",
+    "pick": {
+      "cooking": "你擁有的食材",
+      "crafting": "你擁有的素材"
+    },
+    "pickNote": {
+      "cooking": "點一下你擁有的東西。配方會把部分食材歸為一類，例如水果或魚：手邊有屬於該類的東西時，把該類打勾即可。",
+      "crafting": "點一下你擁有的東西。最常用的素材排在前面。"
+    },
+    "search": {
+      "cooking": "搜尋食材",
+      "crafting": "搜尋素材"
+    },
+    "noIngredient": "沒有這個名稱的東西。",
+    "showMore": "再顯示 {count} 件",
+    "picked": "{count, plural, =0 {還沒有選擇} other {已選 # 種}}",
+    "counting": "計算數量",
+    "countingNote": "設定每種持有的數量。只有每個欄位的數量都足夠時，配方才算可以製作。只會保存在這個瀏覽器中。",
+    "private": "只會保存在這個瀏覽器中。",
+    "clear": "清空",
+    "less": "{name}減少一件",
+    "more": "{name}增加一件",
+    "quantity": "{name}的數量",
+    "remove": "移除{name}",
+    "either": "或",
+    "times": "{name} ×{count}",
+    "missing": "缺少：{name}",
+    "missingQty": "缺少：還需 {count} 個{name}",
+    "chef": "你的廚師等級",
+    "anyChef": "不限廚師等級",
+    "chefLevel": "廚師等級 {level}",
+    "chefNote": "沒有廚師等級紀錄的料理會保留在列表中。",
+    "chefFrom": "廚師等級 {level} 起",
+    "strength": "體力 {amount}",
+    "sells": "售價 {amount} {currency}",
+    "sort": "排序方式",
+    "sorts": {
+      "match": "最符合",
+      "price": "售價",
+      "strength": "體力",
+      "name": "名稱"
+    },
+    "empty": {
+      "cooking": "選一種食材，看看你能烹飪什麼。",
+      "crafting": "選一種素材，看看你能製作什麼。"
+    },
+    "jumpToPick": "前往列表",
+    "ready": {
+      "cooking": "現在可以烹飪（{count}）",
+      "crafting": "現在可以製作（{count}）"
+    },
+    "almost": {
+      "cooking": "只差一種食材（{count}）",
+      "crafting": "只差一種素材（{count}）"
+    },
+    "noReady": "只靠你選的東西還做不出什麼。",
+    "noAlmost": "沒有剛好只差一種的。"
   }
 }

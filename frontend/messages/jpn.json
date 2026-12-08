@@ -1187,6 +1187,18 @@
       "friends": {
         "title": "フレンド掲示板",
         "body": "星空コードを共有して、同じサーバーのフレンドを探せます。"
+      },
+      "calls": {
+        "title": "スターシーコールトラッカー",
+        "body": "プールごとに回数を数えて、次の確定と足りないものを確認できます。"
+      },
+      "arbor": {
+        "title": "ルカの樹プランナー",
+        "body": "次の解放までに必要なルカと、そこまでの各レベルがわかります。"
+      },
+      "recipeFinder": {
+        "title": "レシピ検索",
+        "body": "持っているものを選ぶと、作れる料理やクラフト、あと食材1つで作れるものがわかります。"
       }
     }
   },
@@ -1668,5 +1680,178 @@
     "remove": "取り除く",
     "removeYes": "はい、取り除く",
     "removeFailed": "カードを取り除けませんでした。もう一度試してください。"
+  },
+  "starseaCall": {
+    "title": "スターシーコールトラッカー",
+    "pageTitle": "スターシーコールトラッカー：回数を数えて、欲しいものを計画",
+    "lead": "スターシーコールを引いた回数をプールごとに数えて、かかったコストや次の確定までの回数、あと必要なものを確認できます。入力した内容はこのブラウザにのみ保存されます。",
+    "pools": "プール",
+    "unavailable": "現在プールのデータを読み込めません。しばらくしてからもう一度お試しください。",
+    "kinds": {
+      "direct": "アイテムが直接出る",
+      "payout": "{currency}が出る"
+    },
+    "whistles": {
+      "curio": "キュリオの海笛",
+      "sea": "海笛"
+    },
+    "sprout": "ルカの芽",
+    "costEach": "1回につき{whistle}1個",
+    "amount": "{amount}{currency}",
+    "ends": "{date}に終了 · {left}",
+    "ended": "{date}に終了",
+    "noEnd": "終了日は未掲載",
+    "endLoading": "終了日を確認中…",
+    "daysLeft": "残り{count}日",
+    "hoursLeft": "{count, plural, other {残り#時間}}",
+    "soon": "1時間以内",
+    "callsMade": "{count, plural, other {引いた回数}}",
+    "addLabel": "{count, plural, other {#回分を記録}}",
+    "undo": "取り消す",
+    "spent": "使った{whistle}",
+    "worth": "交換価格での換算",
+    "worthNote": "{whistle}1個はゲーム内の交換で{price}かかります。無料で手に入れた分も含めて数えています。",
+    "guarantee": "確定",
+    "guarantees": {
+      "outfit": "{calls}回ごとに衣装セットのアイテムが1つ以上出ます。",
+      "furniture": "{calls}回ごとにミラクルまたはステラの家具が1つ出ます。",
+      "payout": "{calls}回ごとに1回以上、{currency}{amount}個以上のまとまりが出ます。"
+    },
+    "noGuarantee": "このプールには確定の記載がありません。",
+    "since": "確定の結果が出てからの回数",
+    "sinceLess": "確定後の回数を1回減らす",
+    "sinceMore": "確定後の回数を1回増やす",
+    "within": "{count, plural, =1 {次の1回で確定} other {あと#回以内に確定}}",
+    "gotIt": "前回で確定が出た",
+    "counterNote": "カウンターは{calls}回目で自動的に最初に戻ります。確定の結果が早く出たときは、ボタンをタップするか、数字を自分で設定してください。",
+    "private": "このブラウザにのみ保存されます。",
+    "clearCalls": "このプールの回数をリセット",
+    "saving": "目標にしているもの",
+    "pick": "このプールの交換所から欲しいアイテムを選んでください。",
+    "held": "持っている{currency}",
+    "heldShared": "{currency}が出るすべてのプールで共通です。",
+    "noExchange": "このプールの交換所は記録がありません。",
+    "picked": "{count, plural, =0 {まだ何も選んでいません} other {#個を選択中}}",
+    "stillNeeded": "あと必要な数",
+    "estimate": "必要な回数の目安",
+    "estimateCalls": "{count, plural, =0 {なし} other {約#回}}",
+    "estimateWorth": "その回数分の交換価格",
+    "enough": "選んだものすべてに足りる{currency}を持っています。",
+    "averageNote": "これは平均であり、保証ではありません。1回あたり約{average}個の{currency}が出る計算で、プールの表の確率の列から算出しています。{calls}回ごとの確定のまとまりは含めていないため、実際の平均はもう少し良くなるはずです。結果は運によって変わります。",
+    "noOdds": "このプールの確率は公開されていないため、必要な回数の目安は出せません。",
+    "collection": "持っているアイテム",
+    "ownedCount": "{total}個中{owned}個を所持",
+    "tickHint": "コールで出たものも交換所で手に入れたものも、すでに持っているアイテムにチェックを入れてください。右側の価格は、持っていないアイテムの交換所での価格です。すでに持っているアイテムが出ると{currency}に変わり、その数は各行に表示されます。",
+    "pieceDetail": "{quality} · 重複で{amount}",
+    "owned": "所持",
+    "noPrice": "価格の記録なし",
+    "missing": "{count, plural, =0 {不足なし} other {#個が未入手}}",
+    "missingCost": "未入手のアイテムをすべて交換所で交換すると{price}かかります。",
+    "unpricedNote": "{count, plural, other {未入手の#個}}は交換価格の記録がないため、含まれていません。",
+    "complete": "このプールのアイテムをすべて持っています。今後のコールはすべて{currency}に変わります。",
+    "guideLink": "スターシーコールの仕組み",
+    "tableLink": "すべてのプールと交換所"
+  },
+  "lucaArbor": {
+    "title": "ルカの樹プランナー",
+    "pageTitle": "ルカの樹プランナー：次の解放までに必要なルカ",
+    "lead": "ルカの樹の現在のレベルを選び、目指す解放を選ぶと、必要なルカとそこまでの各レベルがわかります。進行状況はこのブラウザにのみ保存されます。",
+    "unavailable": "現在ルカの樹のデータを読み込めません。しばらくしてからもう一度お試しください。",
+    "luca": "ルカ",
+    "amount": "{amount}{currency}",
+    "free": "無料",
+    "either": "または",
+    "level": "レベル{level}",
+    "levelNamed": "レベル{level} · {name}",
+    "plan": "あなたのプラン",
+    "reached": "現在のレベル",
+    "private": "このブラウザにのみ保存されます。",
+    "goal": "目指すレベル",
+    "goalTag": "目標",
+    "needed": "あと必要な数",
+    "levelsToGo": "レベル{level}まで{count, plural, other {あと#レベル}}",
+    "perDay": "1日に手に入る{currency}",
+    "perDayPlaceholder": "自分の数字",
+    "perDayHint": "普段1日に手に入る量を入力すると、かかる日数がわかります。",
+    "days": "{count, plural, =0 {もう足りています} other {約#日}}",
+    "daysNote": "ストーリーのクエストや次のデイリーリセットを待つレベルもあるため、もっとかかることがあります。",
+    "spent": "これまでに使った分",
+    "wholeTree": "樹の全体",
+    "complete": "ルカの樹は最後まで育っています。計画するものはもうありません。",
+    "highlights": "この先の注目ポイント",
+    "highlightsNote": "タップすると目標に設定できます。数字は現在のレベルから必要な量です。",
+    "atLevels": "{count, plural, other {レベル{levels}}}",
+    "steps": "レベル{level}までの各レベル",
+    "running": "合計{amount}",
+    "galaxyNote": "あなたの惑星では、その銀河のものが育ちます。",
+    "tree": "樹の全体",
+    "treeNote": "ルカの樹の現在のレベルをタップしてください。そこまでのレベルすべてにチェックが入ります。",
+    "levelsNote": "レベルの番号はプレイヤーの数え方に合わせているため、成長ツリーの順番とは少し異なります。",
+    "guideLink": "ルカの樹のレベルガイド",
+    "tableLink": "ルカの樹の一覧表"
+  },
+  "recipeFinder": {
+    "title": "レシピ検索",
+    "pageTitle": "レシピ検索：持っているもので作れる料理とクラフト",
+    "lead": "持っている食材を選ぶと、今すぐ作れる料理と、あと食材1つで作れる料理がわかります。クラフトに切り替えると、素材でも同じように調べられます。選んだ内容はこのブラウザにのみ保存されます。",
+    "unavailable": "現在レシピのデータを読み込めません。しばらくしてからもう一度お試しください。",
+    "dough": "コイン",
+    "mode": "レシピの種類",
+    "pick": {
+      "cooking": "持っている食材",
+      "crafting": "持っている素材"
+    },
+    "pickNote": {
+      "cooking": "持っているものをタップしてください。レシピによっては、果物や魚のようにグループで食材を指定します。そのグループに当てはまるものを持っていれば、グループにチェックを入れてください。",
+      "crafting": "持っているものをタップしてください。よく使う素材から順に並んでいます。"
+    },
+    "search": {
+      "cooking": "食材を検索",
+      "crafting": "素材を検索"
+    },
+    "noIngredient": "その名前のものはありません。",
+    "showMore": "あと{count}件を表示",
+    "picked": "{count, plural, =0 {まだ何も選んでいません} other {#件を選択中}}",
+    "counting": "個数を数える",
+    "countingNote": "それぞれの所持数を設定します。すべての枠に必要な数がそろったときだけ、作れるレシピとして表示されます。このブラウザにのみ保存されます。",
+    "private": "このブラウザにのみ保存されます。",
+    "clear": "クリア",
+    "less": "{name}を1つ減らす",
+    "more": "{name}を1つ増やす",
+    "quantity": "{name}の個数",
+    "remove": "{name}を取り除く",
+    "either": "または",
+    "times": "{name} ×{count}",
+    "missing": "不足：{name}",
+    "missingQty": "不足：{name}があと{count}個",
+    "chef": "あなたのシェフLv.",
+    "anyChef": "シェフLv.を問わない",
+    "chefLevel": "シェフLv.{level}",
+    "chefNote": "シェフLv.の記録がない料理はリストに残ります。",
+    "chefFrom": "シェフLv.{level}から",
+    "strength": "スタミナ{amount}",
+    "sells": "売値 {amount} {currency}",
+    "sort": "並べ替え",
+    "sorts": {
+      "match": "一致度が高い順",
+      "price": "売値",
+      "strength": "スタミナ",
+      "name": "名前"
+    },
+    "empty": {
+      "cooking": "食材を選ぶと、作れる料理が表示されます。",
+      "crafting": "素材を選ぶと、クラフトできるものが表示されます。"
+    },
+    "jumpToPick": "リストへ移動",
+    "ready": {
+      "cooking": "今すぐ作れる料理（{count}）",
+      "crafting": "今すぐクラフトできるもの（{count}）"
+    },
+    "almost": {
+      "cooking": "あと食材1つ（{count}）",
+      "crafting": "あと素材1つ（{count}）"
+    },
+    "noReady": "選んだものだけで作れるものはまだありません。",
+    "noAlmost": "ちょうどあと1つで作れるものはありません。"
   }
 }

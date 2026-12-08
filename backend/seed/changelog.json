@@ -6,6 +6,20 @@
       {
         "date": "2026-12-08",
         "title": {
+          "eng": "New tool: recipe finder, to see what you can cook or craft with what you have"
+        },
+        "href": "/tools/recipe-finder"
+      },
+      {
+        "date": "2026-12-08",
+        "title": {
+          "eng": "New tool: Luca Arbor planner, to see how much Luca your next unlock takes"
+        },
+        "href": "/tools/luca-arbor-planner"
+      },
+      {
+        "date": "2026-12-08",
+        "title": {
           "eng": "New tool: Starsea Call tracker, to count your calls, see the next guarantee and plan what to get"
         },
         "href": "/tools/starsea-call-tracker"

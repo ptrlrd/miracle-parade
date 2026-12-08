@@ -1201,6 +1201,18 @@
       "friends": {
         "title": "Freunde-Pinnwand",
         "body": "Teile deinen Sternencode und finde Spieler auf deinem Server."
+      },
+      "calls": {
+        "title": "Tracker für den Ruf des Sternenmeers",
+        "body": "Zähle deine Ziehungen pro Pool und sieh die nächste Garantie und was dir noch fehlt."
+      },
+      "arbor": {
+        "title": "Luca-Baum-Planer",
+        "body": "Wie viel Luca bis zu deiner nächsten Freischaltung, und jede Stufe auf dem Weg."
+      },
+      "recipeFinder": {
+        "title": "Rezeptfinder",
+        "body": "Wähle, was du hast, und sieh, was du kochen oder herstellen kannst und wo nur eine Zutat fehlt."
       }
     }
   },
@@ -1682,5 +1694,178 @@
     "remove": "Entfernen",
     "removeYes": "Ja, entfernen",
     "removeFailed": "Die Karte konnte nicht entfernt werden. Versuch es noch einmal."
+  },
+  "starseaCall": {
+    "title": "Tracker für den Ruf des Sternenmeers",
+    "pageTitle": "Tracker für den Ruf des Sternenmeers: Ziehungen zählen und planen, was du holen willst",
+    "lead": "Zähle deine Ziehungen im Ruf des Sternenmeers Pool für Pool, sieh, was sie kosten und wann die nächste Garantie fällig ist, und rechne aus, was du noch brauchst. Alles, was du eingibst, bleibt in diesem Browser.",
+    "pools": "Pool",
+    "unavailable": "Die Pool-Daten können gerade nicht geladen werden. Versuch es in Kürze noch einmal.",
+    "kinds": {
+      "direct": "Gibt Teile direkt",
+      "payout": "Gibt {currency}"
+    },
+    "whistles": {
+      "curio": "Kuriose Seepfeife",
+      "sea": "Seepfeife"
+    },
+    "sprout": "Luca-Knospe",
+    "costEach": "1 {whistle} pro Ziehung",
+    "amount": "{amount} {currency}",
+    "ends": "Endet am {date} · {left}",
+    "ended": "Endete am {date}",
+    "noEnd": "Enddatum nicht angegeben",
+    "endLoading": "Enddatum wird geprüft…",
+    "daysLeft": "Tage übrig: {count}",
+    "hoursLeft": "{count, plural, one {noch # Stunde} other {noch # Stunden}}",
+    "soon": "in weniger als einer Stunde",
+    "callsMade": "{count, plural, one {Ziehung gemacht} other {Ziehungen gemacht}}",
+    "addLabel": "{count, plural, one {# Ziehung eintragen} other {# Ziehungen eintragen}}",
+    "undo": "Rückgängig",
+    "spent": "Ausgegeben: {whistle}",
+    "worth": "Wert beim Tausch",
+    "worthNote": "1 × {whistle} kostet beim Tausch im Spiel {price}. Pfeifen, die du gratis bekommen hast, zählen auch mit.",
+    "guarantee": "Garantie",
+    "guarantees": {
+      "outfit": "Mindestens ein Teil des Outfit-Sets innerhalb von je {calls} Ziehungen.",
+      "furniture": "Ein Möbelstück der Qualität Wunder oder Stellar alle {calls} Ziehungen.",
+      "payout": "Mindestens einmal alle {calls} Ziehungen ein Bündel von {amount} {currency} oder mehr."
+    },
+    "noGuarantee": "Für diesen Pool ist keine Garantie angegeben.",
+    "since": "Ziehungen seit dem garantierten Ergebnis",
+    "sinceLess": "Eine Ziehung weniger seit dem garantierten Ergebnis",
+    "sinceMore": "Eine Ziehung mehr seit dem garantierten Ergebnis",
+    "within": "{count, plural, one {Garantiert bei deiner nächsten Ziehung} other {Garantiert innerhalb von # weiteren Ziehungen}}",
+    "gotIt": "Bei meiner letzten Ziehung bekommen",
+    "counterNote": "Der Zähler beginnt bei Ziehung {calls} von selbst neu. Kam das garantierte Ergebnis früher, tippe auf die Schaltfläche oder stell die Zahl selbst ein.",
+    "private": "Nur in diesem Browser gespeichert.",
+    "clearCalls": "Zähler dieses Pools zurücksetzen",
+    "saving": "Worauf du sparst",
+    "pick": "Wähle die Teile, die du vom Tauschschalter dieses Pools haben möchtest.",
+    "held": "Dein Bestand: {currency}",
+    "heldShared": "Gilt für jeden Pool, der {currency} gibt.",
+    "noExchange": "Für diesen Pool ist kein Tauschschalter erfasst.",
+    "picked": "{count, plural, =0 {Noch nichts ausgewählt} one {# Teil ausgewählt} other {# Teile ausgewählt}}",
+    "stillNeeded": "Fehlt noch",
+    "estimate": "Geschätzte Ziehungen",
+    "estimateCalls": "{count, plural, =0 {keine} other {etwa #}}",
+    "estimateWorth": "Wert dieser Ziehungen beim Tausch",
+    "enough": "Dein Bestand ({currency}) reicht für alles, was du ausgewählt hast.",
+    "averageNote": "Das ist ein Durchschnitt, kein Versprechen. Eine Ziehung gibt etwa {average} × {currency}, berechnet aus der Spalte Chance der Pool-Tabelle. Das garantierte Bündel alle {calls} Ziehungen ist nicht eingerechnet, der wahre Durchschnitt dürfte also etwas besser sein. Dein eigenes Glück wird abweichen.",
+    "noOdds": "Die Chancen für diesen Pool sind nicht veröffentlicht, deshalb gibt es keine Schätzung, wie viele Ziehungen nötig sind.",
+    "collection": "Teile, die du besitzt",
+    "ownedCount": "{owned} von {total} im Besitz",
+    "tickHint": "Hake ab, was du schon hast, ob aus einer Ziehung oder vom Tauschschalter. Der Preis rechts ist das, was ein fehlendes Teil dort kostet. Ein Teil, das du schon besitzt, wird stattdessen zu {currency}, und jede Zeile sagt, wie viel.",
+    "pieceDetail": "{quality} · Duplikat gibt {amount}",
+    "owned": "Im Besitz",
+    "noPrice": "Kein Preis erfasst",
+    "missing": "{count, plural, =0 {Es fehlt nichts} one {# Teil fehlt} other {# Teile fehlen}}",
+    "missingCost": "Alle fehlenden Teile am Tauschschalter zu kaufen kostet {price}.",
+    "unpricedNote": "{count, plural, one {# fehlendes Teil hat keinen erfassten Tauschpreis und zählt nicht mit} other {# fehlende Teile haben keinen erfassten Tauschpreis und zählen nicht mit}}.",
+    "complete": "Du besitzt jedes Teil in diesem Pool. Jede weitere Ziehung wird zu {currency}.",
+    "guideLink": "So funktioniert der Ruf des Sternenmeers",
+    "tableLink": "Alle Pools und ihre Tauschschalter"
+  },
+  "lucaArbor": {
+    "title": "Luca-Baum-Planer",
+    "pageTitle": "Luca-Baum-Planer: wie viel Luca bis zu deiner nächsten Freischaltung",
+    "lead": "Markiere die Stufe, die dein Luca-Baum erreicht hat, wähle die Freischaltung, auf die du hinarbeitest, und sieh, wie viel Luca sie kostet, samt jeder Stufe auf dem Weg. Dein Fortschritt bleibt in diesem Browser.",
+    "unavailable": "Die Daten zum Luca-Baum können gerade nicht geladen werden. Versuch es in Kürze noch einmal.",
+    "luca": "Luca",
+    "amount": "{amount} {currency}",
+    "free": "Kostenlos",
+    "either": " oder ",
+    "level": "Stufe {level}",
+    "levelNamed": "Stufe {level} · {name}",
+    "plan": "Dein Plan",
+    "reached": "Erreichte Stufe",
+    "private": "Nur in diesem Browser gespeichert.",
+    "goal": "Angestrebte Stufe",
+    "goalTag": "Ziel",
+    "needed": "Fehlt noch",
+    "levelsToGo": "{count, plural, one {Noch # Stufe wachsen} other {Noch # Stufen wachsen}} bis Stufe {level}",
+    "perDay": "Was du pro Tag verdienst ({currency})",
+    "perDayPlaceholder": "Deine eigene Zahl",
+    "perDayHint": "Gib ein, was du normalerweise an einem Tag verdienst, um zu sehen, wie lange es dauert.",
+    "days": "{count, plural, =0 {Du hast schon genug} one {Etwa # Tag} other {Etwa # Tage}}",
+    "daysNote": "Manche Stufen warten außerdem auf einen Story-Auftrag oder den nächsten Tageswechsel, es kann also länger dauern.",
+    "spent": "Bisher ausgegeben",
+    "wholeTree": "Der ganze Baum",
+    "complete": "Dein Luca-Baum ist ausgewachsen. Es gibt nichts mehr zu planen.",
+    "highlights": "Höhepunkte, die noch kommen",
+    "highlightsNote": "Tippe auf einen, um ihn zu deinem Ziel zu machen. Der Betrag gilt von deinem jetzigen Stand aus.",
+    "atLevels": "{count, plural, one {Stufe {levels}} other {Stufen {levels}}}",
+    "steps": "Jede Stufe bis Stufe {level}",
+    "running": "{amount} insgesamt",
+    "galaxyNote": "Dein Planet lässt den wachsen, der zu seiner Galaxie gehört.",
+    "tree": "Der ganze Baum",
+    "treeNote": "Tippe auf die Stufe, die dein Baum erreicht hat. Alles bis dahin wird abgehakt.",
+    "levelsNote": "Die Stufennummern folgen der Zählweise der Spieler, die etwas von der Reihenfolge des Wachstumsbaums abweicht.",
+    "guideLink": "Guide zu den Stufen des Luca-Baums",
+    "tableLink": "Tabelle zum Luca-Baum"
+  },
+  "recipeFinder": {
+    "title": "Rezeptfinder",
+    "pageTitle": "Rezeptfinder: was du mit dem, was du hast, kochen oder herstellen kannst",
+    "lead": "Wähle die Zutaten, die du hast, und sieh, welche Gerichte du sofort kochen kannst und bei welchen nur eine Zutat fehlt. Wechsle zur Herstellung, um dasselbe mit Materialien zu tun. Deine Auswahl bleibt in diesem Browser.",
+    "unavailable": "Die Rezeptdaten können gerade nicht geladen werden. Versuch es in Kürze noch einmal.",
+    "dough": "Moneten",
+    "mode": "Art des Rezepts",
+    "pick": {
+      "cooking": "Zutaten, die du hast",
+      "crafting": "Materialien, die du hast"
+    },
+    "pickNote": {
+      "cooking": "Tippe an, was du hast. Rezepte nennen manche Zutaten als Gruppe, etwa Obst oder Fisch: Hake die Gruppe ab, wenn du etwas hast, das dazu zählt.",
+      "crafting": "Tippe an, was du hast. Die meistgenutzten Materialien stehen vorn."
+    },
+    "search": {
+      "cooking": "Zutaten suchen",
+      "crafting": "Materialien suchen"
+    },
+    "noIngredient": "Nichts mit diesem Namen.",
+    "showMore": "{count} weitere anzeigen",
+    "picked": "{count, plural, =0 {Noch nichts ausgewählt} other {# ausgewählt}}",
+    "counting": "Mengen zählen",
+    "countingNote": "Stell ein, wie viel du von jedem hast. Ein Rezept gilt nur dann als bereit, wenn du für jeden Platz genug hast. Nur in diesem Browser gespeichert.",
+    "private": "Nur in diesem Browser gespeichert.",
+    "clear": "Leeren",
+    "less": "Eins weniger: {name}",
+    "more": "Eins mehr: {name}",
+    "quantity": "Anzahl von {name}",
+    "remove": "{name} entfernen",
+    "either": " oder ",
+    "times": "{name} ×{count}",
+    "missing": "Fehlt: {name}",
+    "missingQty": "Fehlt: noch {count} × {name}",
+    "chef": "Deine Kochstufe",
+    "anyChef": "Jede Kochstufe",
+    "chefLevel": "Kochstufe {level}",
+    "chefNote": "Gerichte ohne erfasste Kochstufe bleiben in der Liste.",
+    "chefFrom": "Ab Kochstufe {level}",
+    "strength": "Kraft {amount}",
+    "sells": "Verkaufspreis: {amount} {currency}",
+    "sort": "Sortieren nach",
+    "sorts": {
+      "match": "Beste Übereinstimmung",
+      "price": "Verkaufspreis",
+      "strength": "Kraft",
+      "name": "Name"
+    },
+    "empty": {
+      "cooking": "Wähle eine Zutat, um zu sehen, was du kochen kannst.",
+      "crafting": "Wähle ein Material, um zu sehen, was du herstellen kannst."
+    },
+    "jumpToPick": "Zur Liste",
+    "ready": {
+      "cooking": "Kannst du jetzt kochen ({count})",
+      "crafting": "Kannst du jetzt herstellen ({count})"
+    },
+    "almost": {
+      "cooking": "Eine Zutat fehlt ({count})",
+      "crafting": "Ein Material fehlt ({count})"
+    },
+    "noReady": "Noch nichts nur mit dem, was du ausgewählt hast.",
+    "noAlmost": "Bei nichts fehlt genau eines."
   }
 }
