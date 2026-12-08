@@ -6,6 +6,13 @@
       {
         "date": "2026-12-08",
         "title": {
+          "eng": "New section: Currencies, with a page for each one showing where you get it and where you spend it"
+        },
+        "href": "/currencies"
+      },
+      {
+        "date": "2026-12-08",
+        "title": {
           "eng": "For developers: an icon index with every picture and its link, including currency icons and the rating star"
         },
         "href": "/developers/icons"

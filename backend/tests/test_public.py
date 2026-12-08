@@ -75,6 +75,7 @@ def test_hidden_entities_are_absent_from_each_route(anon, seeded):
         "clothing": [],
         "recipes": ["moon-lamp-recipe"],
         "starsea": ["pearl-shoal"],
+        "currencies": [],
         "guides": [],
         "news": [],
     }

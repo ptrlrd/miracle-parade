@@ -75,6 +75,9 @@
   --starsea-bright: #4f7fe6;
   --starsea-deep: #2f62cf;
   --starsea-text: #2a4fae;
+  --currencies-bright: #d99a1c;
+  --currencies-deep: #8a5a00;
+  --currencies-text: #744b00;
   --snow: #ffffff;
 
   --tag-positive: #d9f0cf;
@@ -324,6 +327,11 @@
     --section: var(--starsea-deep);
     --section-bright: var(--starsea-bright);
     --section-text: var(--starsea-text);
+  }
+  .section-currencies {
+    --section: var(--currencies-deep);
+    --section-bright: var(--currencies-bright);
+    --section-text: var(--currencies-text);
   }
   .section-action {
     --section: var(--highlight-press);

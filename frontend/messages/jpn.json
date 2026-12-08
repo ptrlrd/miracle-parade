@@ -117,6 +117,7 @@
     "language": "言語",
     "gallery": "オムニ図鑑",
     "starsea": "星の海",
+    "currencies": "通貨",
     "changelog": "更新履歴"
   },
   "common": {
@@ -202,6 +203,7 @@
     "clothing": "服",
     "recipe": "レシピ",
     "planetoid": "小惑星",
+    "currency": "通貨",
     "guide": "ガイド"
   },
   "kindsPlural": {
@@ -213,6 +215,7 @@
     "clothing": "服",
     "recipe": "レシピ",
     "planetoid": "小惑星",
+    "currency": "通貨",
     "guide": "ガイド"
   },
   "critterCategory": {
@@ -275,6 +278,7 @@
       "clothing": "トップス、ぼうし、くつ",
       "recipes": "素材",
       "starsea": "環境、生き物",
+      "currencies": "ショップ、交換レート",
       "calendar": "誕生日、季節",
       "news": "公式のお知らせ",
       "guides": "はじめかた、コツ",
@@ -371,6 +375,11 @@
         "noun": "小惑星",
         "intro": "星の海の小惑星たち。環境、行き方、そこにいる生き物がわかります。",
         "searchPlaceholder": "小惑星を検索"
+      },
+      "currencies": {
+        "noun": "種",
+        "intro": "プチプラネットのすべての通貨。使い道、使える場所、交換先がわかります。",
+        "searchPlaceholder": "通貨を検索"
       }
     },
     "labels": {
@@ -517,7 +526,8 @@
       "furniture": "入手方法",
       "clothing": "入手方法",
       "recipe": "素材",
-      "planetoid": "行き方"
+      "planetoid": "行き方",
+      "currency": "入手方法"
     },
     "learnedFrom": "入手元",
     "makes": "作れるもの",
@@ -564,6 +574,7 @@
       "dish": "<b>{name}</b>は<i>Petit Planet</i>で作れる料理です。",
       "planetoid": "<b>{name}</b>は<i>Petit Planet</i>のスターシーにある、環境が「{biome}」の小惑星です。",
       "planetoidPlain": "<b>{name}</b>は<i>Petit Planet</i>のスターシーにある場所です。",
+      "currency": "<b>{name}</b>は<i>プチプラネット</i>の通貨です。",
       "foundOn": "<places></places>で見つかります。",
       "sells": "売値は{price}です。",
       "birthday": "誕生日は{date}です。",

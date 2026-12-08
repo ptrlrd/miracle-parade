@@ -15,7 +15,7 @@ function Tabs({ pathname }: { pathname: string | null }) {
     <nav aria-label={s.sections} className="fixed inset-x-0 bottom-0 z-30 xl:hidden">
       <div className="on-bar mx-auto max-w-2xl rounded-t-[1.375rem] bg-bar px-1.5 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_0_var(--bar-edge)]">
         <ul className="grid grid-cols-5">
-          {DATABASE_NAV.filter((item) => item.key !== "clothing").map((item) => {
+          {DATABASE_NAV.filter((item) => item.key !== "clothing" && item.key !== "currencies").map((item) => {
             const active = isActive(pathname, item.href);
             return (
               <li key={item.key} className="flex h-tabbar items-center">

@@ -19,6 +19,7 @@ export const ENTITY_KINDS = [
   "clothing",
   "recipe",
   "planetoid",
+  "currency",
 ] as const;
 export type EntityKind = (typeof ENTITY_KINDS)[number];
 
@@ -191,6 +192,7 @@ export interface Planetoid extends EntityBase<"planetoid"> {
   unlock: Field<Localized>;
 }
 
+export type Currency = EntityBase<"currency">;
 
 export interface EntityByKind {
   neighbor: Neighbor;
@@ -201,6 +203,7 @@ export interface EntityByKind {
   clothing: Clothing;
   recipe: Recipe;
   planetoid: Planetoid;
+  currency: Currency;
 }
 export type Entity = EntityByKind[EntityKind];
 

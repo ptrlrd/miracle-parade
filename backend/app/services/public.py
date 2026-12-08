@@ -315,12 +315,19 @@ def icons(session: Session, locale: str, group: str | None = None) -> list[dict[
         if full:
             icon["full"] = full
         found.append(icon)
+    by_url = {icon["url"]: icon for icon in found}
     table = session.get(Dataset, ICON_TABLE)
     sections = (table.data or {}).get("sections", []) if table else []
     for section in sections:
         for row in section.get("rows", []):
             url = row.get("icon")
             if not isinstance(url, str) or not url:
+                continue
+            full = row.get("full") if isinstance(row.get("full"), str) else None
+            shown = by_url.get(url)
+            if shown:
+                if full:
+                    shown["full"] = full
                 continue
             name = row.get("name")
             icon = {
@@ -329,8 +336,8 @@ def icons(session: Session, locale: str, group: str | None = None) -> list[dict[
                 "name": _localize(name, locale) if isinstance(name, dict) else str(name or ""),
                 "url": url,
             }
-            if isinstance(row.get("full"), str) and row["full"]:
-                icon["full"] = row["full"]
+            if full:
+                icon["full"] = full
             found.append(icon)
     return [icon for icon in found if group is None or icon["group"] == group]
 

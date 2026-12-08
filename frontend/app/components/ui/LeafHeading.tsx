@@ -5,6 +5,7 @@ import {
   ScrollText,
   Shapes,
   Shirt,
+  Coins,
   Sparkles,
   Users,
   type LucideIcon,
@@ -19,6 +20,7 @@ const TONE_ICON: Record<LeafTone, LucideIcon> = {
   clothing: Shirt,
   recipes: ScrollText,
   starsea: Orbit,
+  currencies: Coins,
   action: Sparkles,
 };
 

@@ -226,28 +226,30 @@ export function FacetPanel({
           </Select>
         </Group>
       )}
-      <Group
-        id={`${idPrefix}-found`}
-        label={bs("labels.found")}
-        layout={layout}
-        picked={state.found === "all" ? 0 : 1}
-        onClear={() => state.found !== "all" && onFound(state.found)}
-        hiddenCount={0}
-        expanded={false}
-        onExpand={() => {}}
-      >
-        {(["yes", "no"] as const).map((value) => (
-          <Chip
-            key={value}
-            pressed={state.found === value}
-            count={counts.found?.[value]}
-            roomy={roomy}
-            onClick={() => onFound(value)}
-          >
-            {bs(value === "yes" ? "foundYes" : "foundNo")}
-          </Chip>
-        ))}
-      </Group>
+      {config.segment !== "currencies" && (
+        <Group
+          id={`${idPrefix}-found`}
+          label={bs("labels.found")}
+          layout={layout}
+          picked={state.found === "all" ? 0 : 1}
+          onClear={() => state.found !== "all" && onFound(state.found)}
+          hiddenCount={0}
+          expanded={false}
+          onExpand={() => {}}
+        >
+          {(["yes", "no"] as const).map((value) => (
+            <Chip
+              key={value}
+              pressed={state.found === value}
+              count={counts.found?.[value]}
+              roomy={roomy}
+              onClick={() => onFound(value)}
+            >
+              {bs(value === "yes" ? "foundYes" : "foundNo")}
+            </Chip>
+          ))}
+        </Group>
+      )}
     </div>
   );
 }

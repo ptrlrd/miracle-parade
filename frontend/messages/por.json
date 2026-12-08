@@ -112,6 +112,7 @@
     "clothing": "Roupas",
     "recipes": "Receitas",
     "starsea": "Mar Estelar",
+    "currencies": "Moedas",
     "data": "Dados",
     "guides": "Guias",
     "tools": "Ferramentas",
@@ -128,6 +129,7 @@
     "clothing": "Roupa",
     "recipe": "Receita",
     "planetoid": "Planetoide",
+    "currency": "Moeda",
     "guide": "Guia"
   },
   "kindsPlural": {
@@ -139,6 +141,7 @@
     "clothing": "Roupas",
     "recipe": "Receitas",
     "planetoid": "Planetoides",
+    "currency": "Moedas",
     "guide": "Guias"
   },
   "critterCategory": {
@@ -382,6 +385,7 @@
       "clothing": "partes de cima, chapéus, sapatos",
       "recipes": "materiais",
       "starsea": "biomas, aparições",
+      "currencies": "lojas, taxas de câmbio",
       "calendar": "Aniversários, estações",
       "news": "Anúncios oficiais",
       "guides": "Primeiros passos, dicas",

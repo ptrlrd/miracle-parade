@@ -13,6 +13,7 @@ ENTITY_KINDS = (
     "clothing",
     "recipe",
     "planetoid",
+    "currency",
     "guide",
 )
 WRITTEN_KINDS = ("guide",)
@@ -26,9 +27,19 @@ KIND_SECTION = {
     "clothing": "clothing",
     "recipe": "recipes",
     "planetoid": "starsea",
+    "currency": "currencies",
     "guide": "guides",
 }
-SECTIONS = ("neighbors", "gallery", "furniture", "clothing", "recipes", "starsea", "guides")
+SECTIONS = (
+    "neighbors",
+    "gallery",
+    "furniture",
+    "clothing",
+    "recipes",
+    "starsea",
+    "currencies",
+    "guides",
+)
 
 SEASONS = ("spring", "summer", "autumn", "winter")
 WEATHERS = ("clear", "rain", "snow", "mist", "starfall")
@@ -288,6 +299,7 @@ KIND_FIELDS: dict[str, dict[str, FieldSpec]] = {
         "biome": plain(one_of(*BIOMES), default="unknown"),
         "unlock": fact(localized, text=True),
     },
+    "currency": {},
     "guide": {
         "category": fact(one_of(*GUIDE_CATEGORIES)),
     },

@@ -52,6 +52,7 @@ export function FoundToggle({ id, kind, name, variant = "dot", className }: Foun
   const { found, toggle: record } = useFound(id, kind);
   const track = useTracking();
   const toggle = () => track(record);
+  if (kind === "currency") return null;
   if (variant === "pill") {
     return (
       <button
