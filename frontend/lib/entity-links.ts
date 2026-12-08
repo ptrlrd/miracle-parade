@@ -103,40 +103,7 @@ export const UNCOLLECTED_KINDS: readonly EntityKind[] = UNCOLLECTED_SEGMENTS.fla
 );
 export const UNTRACKED_SEGMENTS: readonly RouteSegment[] = ["starsea", ...UNCOLLECTED_SEGMENTS];
 
-export const SECTION_TAB_GROUPS = [
-  ["shops", "currencies"],
-  ["starsea", "islets", "starsea-call"],
-  ["furniture", "furniture-sets"],
-  ["clothing", "outfit-sets"],
-] as const satisfies readonly (readonly RouteSegment[])[];
-export type SectionTabGroup = (typeof SECTION_TAB_GROUPS)[number];
-
-export const TILE_COUNTS_EVERY_TAB: readonly RouteSegment[] = ["shops", "starsea"];
-
-export function sectionTabs(segment: RouteSegment): SectionTabGroup | undefined {
-  return SECTION_TAB_GROUPS.find((group) => (group as readonly RouteSegment[]).includes(segment));
-}
-
-export function tileSegments(segment: RouteSegment): readonly RouteSegment[] {
-  return (TILE_COUNTS_EVERY_TAB.includes(segment) && sectionTabs(segment)) || [segment];
-}
-
-type SetSegment = "furniture-sets" | "outfit-sets";
-
-export function sectionTitleKey(
-  segment: RouteSegment,
-):
-  | `nav.${Exclude<RouteSegment, "shops" | "starsea-call" | "islets" | SetSegment>}`
-  | "kindsPlural.shop"
-  | "kindsPlural.furniture-set"
-  | "kindsPlural.outfit-set"
-  | "kindsPlural.islet"
-  | "browse.sectionTabs.starsea-call" {
-  if (segment === "shops") return "kindsPlural.shop";
-  if (segment === "starsea-call") return "browse.sectionTabs.starsea-call";
-  if (segment === "furniture-sets") return "kindsPlural.furniture-set";
-  if (segment === "outfit-sets") return "kindsPlural.outfit-set";
-  if (segment === "islets") return "kindsPlural.islet";
+export function sectionTitleKey(segment: RouteSegment): `nav.${RouteSegment}` {
   return `nav.${segment}`;
 }
 
@@ -177,11 +144,16 @@ export const NAV_SECTIONS = [
   { key: "neighbors", href: "/neighbors" },
   { key: "gallery", href: "/gallery" },
   { key: "furniture", href: "/furniture" },
+  { key: "furniture-sets", href: "/furniture-sets" },
   { key: "clothing", href: "/clothing" },
+  { key: "outfit-sets", href: "/outfit-sets" },
   { key: "recipes", href: "/recipes" },
   { key: "items", href: "/items" },
   { key: "starsea", href: "/starsea" },
+  { key: "islets", href: "/islets" },
+  { key: "starsea-call", href: "/starsea-call" },
   { key: "shops", href: "/shops" },
+  { key: "currencies", href: "/currencies" },
   { key: "calendar", href: "/calendar" },
   { key: "news", href: "/news" },
   { key: "systems", href: "/systems" },
