@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { resolveRef } from "@/lib/api";
+import { getDataMentions } from "@/lib/data-tables";
 import { entityHref } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
 import {
@@ -128,12 +129,53 @@ function sourceSentences(entity: Entity, locale: Locale): string[] {
   );
 }
 
+const SHOP_TABLE = "shops";
+const SHOP_NAME_END = /[:：]/;
+const PASSING_OFFER = /offer/;
+
+export function shopSentence(
+  mentions: Awaited<ReturnType<typeof getDataMentions>>,
+  label: string,
+  locale: Locale,
+  formatNumber: (value: number) => string,
+): string {
+  const shelf = mentions.find(
+    (mention) => mention.key === SHOP_TABLE && !PASSING_OFFER.test(mention.section.id),
+  );
+  if (!shelf) return "";
+  const shop = localize(shelf.section.title, locale).split(SHOP_NAME_END)[0].trim();
+  if (!shop) return "";
+  const { price, currency } = shelf.rows[0] ?? {};
+  const money =
+    typeof currency === "object" && currency !== null && !Array.isArray(currency)
+      ? localize(currency as Parameters<typeof localize>[0], locale)
+      : "";
+  const cost = typeof price === "number" && money ? ` (${formatNumber(price)} ${money})` : "";
+  return `${label}: ${shop}${cost}`;
+}
+
+async function soldAt(entity: Entity, locale: Locale): Promise<string> {
+  if (entity.kind !== "furniture" && entity.kind !== "clothing") return "";
+  const [t, format, mentions] = await Promise.all([
+    getTranslations(),
+    getFormatter(),
+    getDataMentions(entity.id),
+  ]);
+  return shopSentence(mentions, t("itemFinder.types.shop"), locale, (value) => format.number(value));
+}
+
 export async function entityDescription(entity: Entity, locale: Locale): Promise<string> {
   const name = localize(entity.name, locale);
-  const [first, ...facts] = await leadSentences(entity, name, locale);
+  const [[first, ...all], shop, t] = await Promise.all([
+    leadSentences(entity, name, locale),
+    soldAt(entity, locale),
+    getTranslations(),
+  ]);
+  const shopPrice = `${t("detail.buyPrice")}:`;
+  const facts = shop ? all.filter((fact) => !fact.startsWith(shopPrice)) : all;
   const written = entity.description[locale] ?? "";
   const stop = IDEOGRAPHIC_STOP.has(locale) ? "。" : ".";
-  return [first, ...sourceSentences(entity, locale), ...facts, written]
+  return [first, shop, ...sourceSentences(entity, locale), ...facts, written]
     .map((text) => sentence(text, stop))
     .filter(Boolean)
     .join(" ");
