@@ -9,6 +9,7 @@ import type {
 } from "@/lib/data-tables";
 import { clothingNumber, studioHref } from "@/lib/character";
 import { entityHref } from "@/lib/entity-links";
+import { requestSubjects } from "@/lib/item-finder";
 import { localize } from "@/lib/localize";
 import type { Entity, Localized } from "@/types/game-data";
 
@@ -18,6 +19,7 @@ export interface DataPartContext {
   entity: Entity;
   locale: Locale;
   lookup: (id: string) => Entity | undefined;
+  named?: (englishName: string) => Entity | undefined;
   number: Intl.NumberFormat;
   words: { anyTime: string; chapter: (n: number) => string; seeSet: string };
 }
@@ -60,7 +62,15 @@ function grouped<T>(rows: T[], keyOf: (row: T) => string): [string, T[]][] {
   return [...groups];
 }
 
-function Items({ list, ctx }: { list: DataItem[]; ctx: DataPartContext }) {
+function Items({
+  list,
+  ctx,
+  everyQty = false,
+}: {
+  list: DataItem[];
+  ctx: DataPartContext;
+  everyQty?: boolean;
+}) {
   return (
     <>
       {list.map((item, at) => {
@@ -90,7 +100,7 @@ function Items({ list, ctx }: { list: DataItem[]; ctx: DataPartContext }) {
             ) : (
               name
             )}
-            {item.qty !== undefined && item.qty !== 1 && (
+            {item.qty !== undefined && (everyQty || item.qty !== 1) && (
               <span className="text-muted tabular-nums">
                 ×{ctx.number.format(item.qty)}
               </span>
@@ -475,7 +485,7 @@ function RequestedFurniture({
           <ul className="flex flex-col gap-1">
             {rows.map((row, at) => (
               <li key={at}>
-                <Items list={items(row, "furniture")} ctx={ctx} />
+                <Items list={items(row, "furniture")} ctx={ctx} everyQty />
                 {figure(row, "bonus") !== null && (
                   <span className="ml-2 text-muted tabular-nums">
                     +{ctx.number.format(figure(row, "bonus") ?? 0)}
@@ -487,6 +497,81 @@ function RequestedFurniture({
         </div>
       ))}
     </>
+  );
+}
+
+function BondMemos({ mention, ctx }: { mention: DataMention; ctx: DataPartContext }) {
+  const { locale } = ctx;
+  const level = label(mention.section.columns, "level", locale);
+  return (
+    <Timeline
+      entries={mention.rows.map((row) => ({
+        when: `${level} ${ctx.number.format(figure(row, "level") ?? 0)}`,
+        what: <span className="font-bold">{text(row, "memo", locale)}</span>,
+      }))}
+    />
+  );
+}
+
+function BffGifts({ mention, ctx }: { mention: DataMention; ctx: DataPartContext }) {
+  const columns = mention.section.columns.filter(
+    (column) => column.type === "items" && column.key !== "neighbor",
+  );
+  return (
+    <>
+      {mention.rows.map((row, at) => (
+        <dl key={at} className="flex flex-col gap-1.5">
+          {columns.map((column) => {
+            const list = items(row, column.key);
+            return list.length === 0 ? null : (
+              <div key={column.key} className="flex flex-wrap items-baseline gap-x-2.5">
+                <dt className="text-fine font-extrabold text-(--accent-text)">
+                  {localize(column.label, ctx.locale)}
+                </dt>
+                <dd className="min-w-0 font-bold">
+                  <Items list={list} ctx={ctx} />
+                </dd>
+              </div>
+            );
+          })}
+        </dl>
+      ))}
+    </>
+  );
+}
+
+function NeighborRequests({ mention, ctx }: { mention: DataMention; ctx: DataPartContext }) {
+  const { locale } = ctx;
+  const english = "eng" as Locale;
+  const asked = grouped(
+    mention.rows,
+    (row) => `${text(row, "request", locale)}|${text(row, "details", locale)}`,
+  ).map(([, rows]) => rows[0]);
+  return (
+    <ul>
+      {asked.map((row, at) => {
+        const request = text(row, "request", locale);
+        const wanted = requestSubjects(text(row, "request", english), text(row, "details", english))
+          .map((name) => ctx.named?.(name))
+          .find(Boolean);
+        const linked = wanted ? localize(wanted.name, locale) : "";
+        const facts = [text(row, "details", locale), text(row, "category", locale)].filter(
+          (fact, n, all) => fact && fact !== request && fact !== linked && all.indexOf(fact) === n,
+        );
+        return (
+          <li
+            key={at}
+            className="border-b-2 border-dashed border-line py-2 first:pt-0 last:border-b-0"
+          >
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <span className="font-display font-extrabold">{request}</span>
+              {wanted && <Items list={[{ name: wanted.name, ref: wanted.id }]} ctx={ctx} />}
+            </div>
+            {facts.length > 0 && <div className="text-small text-muted">{facts.join(" · ")}</div>}
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
@@ -597,6 +682,9 @@ const LAYOUTS: Record<
   "outfit-sets": SetPieces,
   "neighbor-homes/requests": DesignRequests,
   "neighbor-homes/furniture": RequestedFurniture,
+  "bond-levels/bond-memos": BondMemos,
+  "bond-levels/bff-gifts": BffGifts,
+  "neighbor-requests": NeighborRequests,
 };
 
 function layoutFor(mention: DataMention, entity: Entity) {
@@ -617,11 +705,14 @@ export function DataParts({
   mentions,
   ctx,
   more,
+  intro,
 }: {
   mentions: DataMention[];
   ctx: DataPartContext;
   more: (mention: DataMention) => string;
+  intro?: ReactNode;
 }) {
+  const tables = [...new Map(mentions.map((mention) => [mention.key, mention])).values()];
   const tone = ACCENT[ctx.entity.kind] ?? "starsea";
   const accent = {
     "--accent": `var(--${tone}-deep)`,
@@ -629,6 +720,7 @@ export function DataParts({
   } as CSSProperties;
   return (
     <div className="flex flex-col gap-1" style={accent}>
+      {intro}
       {mentions.map((mention) => {
         const Layout = layoutFor(mention, ctx.entity);
         return (
@@ -642,10 +734,12 @@ export function DataParts({
           </div>
         );
       })}
-      <p className="mt-2 text-fine">
-        <Link href={`/data/${mentions[0].key}`} className="link">
-          {more(mentions[0])}
-        </Link>
+      <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-fine">
+        {tables.map((table) => (
+          <Link key={table.key} href={`/data/${table.key}`} className="link">
+            {tables.length > 1 ? localize(table.title, ctx.locale) : more(table)}
+          </Link>
+        ))}
       </p>
     </div>
   );

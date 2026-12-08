@@ -3,6 +3,7 @@ import {
   Clock,
   Gift,
   Hammer,
+  HeartHandshake,
   MapPin,
   NotebookPen,
   Sprout,
@@ -27,6 +28,7 @@ import { getBacklinks, listEntities, refOf, resolveRef, resolveRefs } from "@/li
 import type { BacklinkRelation } from "@/lib/api";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { splitSections } from "@/lib/markdown";
+import { BOND_QUESTS_ANCHOR } from "@/lib/item-finder";
 import { localize } from "@/lib/localize";
 import type {
   Birthday,
@@ -112,6 +114,7 @@ interface Section {
 
 const SECTION_ICON: Record<string, LucideIcon> = {
   gifts: Gift,
+  [BOND_QUESTS_ANCHOR]: HeartHandshake,
   meet: MapPin,
   where: MapPin,
   when: Clock,
@@ -253,6 +256,9 @@ const ENTRY_TITLES = [
 function isEntryTitle(key: string): key is (typeof ENTRY_TITLES)[number] {
   return (ENTRY_TITLES as readonly string[]).includes(key);
 }
+
+const BOND_QUEST_TABLES = new Set(["bond-levels", "neighbor-requests"]);
+const REQUESTED_KINDS = ["crop", "forage"] as const;
 
 const CRITTER_GROUPS: CritterCategory[] = ["fish", "bug", "critter"];
 
@@ -912,10 +918,20 @@ export async function EntityView({ entity }: { entity: Entity }) {
       ),
     );
     const byId = new Map<string, Entity>(named.map((other) => [other.id, other]));
+    const byName = new Map<string, Entity>();
+    if (mentions.some((mention) => mention.key === "neighbor-requests")) {
+      const requestable = await Promise.all(REQUESTED_KINDS.map((kind) => listEntities(kind)));
+      for (const other of requestable.flat()) {
+        const plain = (other.name.eng ?? "").toLowerCase();
+        if (plain && !byName.has(plain)) byName.set(plain, other);
+        byId.set(other.id, other);
+      }
+    }
     const ctx: DataPartContext = {
       entity,
       locale: locale as Locale,
       lookup: (id) => byId.get(id),
+      named: (englishName) => byName.get(englishName),
       number: new Intl.NumberFormat(HTML_LANG[locale as Locale]),
       words: {
         anyTime: t("data.anyTime"),
@@ -925,9 +941,38 @@ export async function EntityView({ entity }: { entity: Entity }) {
     };
     const tables = new Map<string, DataMention[]>();
     for (const mention of mentions) {
-      tables.set(mention.key, [...(tables.get(mention.key) ?? []), mention]);
+      const group = BOND_QUEST_TABLES.has(mention.key) ? BOND_QUESTS_ANCHOR : mention.key;
+      tables.set(group, [...(tables.get(group) ?? []), mention]);
     }
     for (const [key, parts] of tables) {
+      if (key === BOND_QUESTS_ANCHOR) {
+        sections.push({
+          id: BOND_QUESTS_ANCHOR,
+          title: t("bondQuests.title"),
+          tone: "neighbors",
+          body: (
+            <DataParts
+              mentions={parts}
+              ctx={ctx}
+              more={() => t("data.seeTable")}
+              intro={
+                <p className="mb-2 max-w-[68ch] text-small text-muted">
+                  {t("bondQuests.intro", { name })}
+                  {tables.has("neighbor-homes") && (
+                    <>
+                      {" "}
+                      <a href="#data-neighbor-homes" className="link">
+                        {t("bondQuests.homes")}
+                      </a>
+                    </>
+                  )}
+                </p>
+              }
+            />
+          ),
+        });
+        continue;
+      }
       sections.push({
         id: `data-${key}`,
         title: isEntryTitle(key)

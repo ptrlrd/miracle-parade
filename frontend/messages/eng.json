@@ -1205,6 +1205,10 @@
       "planner": {
         "title": "House planner",
         "body": "Lay out furniture on your house's floor plan and share it."
+      },
+      "finder": {
+        "title": "Item finder",
+        "body": "Type any item to see where it comes from and what it is used for."
       }
     }
   },
@@ -1452,5 +1456,54 @@
     "any": "Any time",
     "now": "Right now",
     "pick": "Hour of the day"
+  },
+  "itemFinder": {
+    "title": "Item finder",
+    "pageTitle": "Item finder: where to get any item and what it is used for",
+    "lead": "Type the name of a material, ingredient, crop, creature, piece of furniture or clothing to see where it comes from and what it is used for: shops and prices, crafting recipes, rewards, gifts neighbors love and requests that ask for it.",
+    "search": "Type an item name",
+    "loading": "Loading the item list…",
+    "failed": "The item list could not be loaded.",
+    "retry": "Try again",
+    "tryThese": "Most used materials",
+    "count": "{count, plural, one {# match} other {# matches}}",
+    "noMatch": "No item matches \"{query}\". Check the spelling or try a shorter name.",
+    "sources": "Where it comes from",
+    "uses": "What it is used for",
+    "noSources": "The data lists no source for this item.",
+    "noUses": "The data lists no use for this item.",
+    "sourceCount": "{count, plural, one {# source} other {# sources}}",
+    "useCount": "{count, plural, one {# use} other {# uses}}",
+    "openPage": "Open the page for {name}",
+    "plain": "Item",
+    "showMore": "Show {count} more",
+    "materials": "Materials",
+    "find": "Find {name}",
+    "note": "Built from the entries and data tables on this site. Where the data says nothing about an item, nothing is shown, so an empty list does not mean the item has no source or use.",
+    "types": {
+      "shop": "Sold at",
+      "craft": "Crafted from",
+      "cook": "Cooked with",
+      "pool": "Starsea Call",
+      "reward": "Reward",
+      "chance": "By chance",
+      "breed": "Flower breeding",
+      "note": "Note",
+      "recipe": "Material for",
+      "dish": "Ingredient in",
+      "teaches": "Teaches",
+      "loved": "Loved by",
+      "liked": "Liked by",
+      "disliked": "Disliked by",
+      "request": "Asked for by",
+      "cost": "Spent on",
+      "parent": "Breeds into",
+      "vignette": "Vignette piece"
+    }
+  },
+  "bondQuests": {
+    "title": "Bond quests and requests",
+    "intro": "Each Bond level opens after one Bond Memo story task, and these are the things {name} asks you to bring or do along the way. The data does not say which request belongs to which level.",
+    "homes": "The furniture for their Homi Decor requests is listed further down."
   }
 }
