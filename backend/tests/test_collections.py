@@ -56,3 +56,39 @@ def test_a_collections_key_cannot_edit(make_bot, seeded):
     bot = make_bot(name="mobai", scopes=(SCOPE_COLLECTIONS,))
     assert bot.get("/api/editor/naming-queue").status_code == 403
     assert bot.get("/api/editor/site-stats").status_code == 403
+
+
+REPORT = {
+    "servers": 3,
+    "members": 1200,
+    "commandsDay": 41,
+    "commandsWeek": 230,
+    "topCommands": [["lookup", 90], ["catchnow", 60]],
+    "largestServers": [{"name": "Dawntreaders", "members": 900}],
+    "latencyMs": 68.8,
+    "startedAt": "2026-12-08T05:51:39+00:00",
+    "version": "57ef614",
+}
+
+
+def test_the_bot_reports_its_usage_and_admins_see_it(login, make_bot, anon, seeded):
+    admin = login("admin")
+    assert admin.get("/api/editor/site-stats").json()["discordBot"] is None
+
+    bot = make_bot(name="mobai", scopes=(SCOPE_COLLECTIONS,))
+    assert bot.post("/api/editor/bot-report", json=REPORT).status_code == 204
+    assert bot.post("/api/editor/bot-report", json=REPORT | {"servers": 4}).status_code == 204
+
+    shown = admin.get("/api/editor/site-stats").json()["discordBot"]
+    assert shown["servers"] == 4
+    assert shown["commandsWeek"] == 230
+    assert shown["largestServers"] == [{"name": "Dawntreaders", "members": 900}]
+    assert shown["stale"] is False and shown["reportedAt"]
+
+
+def test_only_the_discord_bot_key_may_report(login, make_bot, anon, seeded):
+    assert anon.post("/api/editor/bot-report", json=REPORT).status_code == 401
+    assert make_bot(name="editorbot").post("/api/editor/bot-report", json=REPORT).status_code == 403
+    bot = make_bot(name="mobai", scopes=(SCOPE_COLLECTIONS,))
+    assert bot.post("/api/editor/bot-report", json=REPORT | {"token": "x"}).status_code == 422
+    assert bot.post("/api/editor/bot-report", json=REPORT | {"servers": -1}).status_code == 422

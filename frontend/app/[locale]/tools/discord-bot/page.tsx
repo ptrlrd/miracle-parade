@@ -4,7 +4,7 @@ import { PageData } from "@/app/components/server/PageData";
 import { buttonClasses } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
-import { DISCORD_URL, MOBAI_ICON_URL, MOBAI_INVITE_URL } from "@/lib/site";
+import { DISCORD_URL, MOBAI_DASHBOARD_URL, MOBAI_ICON_URL, MOBAI_INVITE_URL } from "@/lib/site";
 
 const LOOKUPS = ["lookup", "neighbor", "creature", "item", "furniture", "clothing", "recipe", "guide"] as const;
 const TIMELY = ["catchnow", "market", "birthdays", "codes", "reset", "news"] as const;
@@ -58,6 +58,14 @@ export default async function DiscordBotPage() {
               className={buttonClasses({ variant: "secondary" })}
             >
               {t("discordBot.join")}
+            </a>
+            <a
+              href={MOBAI_DASHBOARD_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonClasses({ variant: "secondary" })}
+            >
+              {t("discordBot.dashboard")}
             </a>
           </div>
           <p className="mt-2 max-w-[68ch] text-fine text-muted">{t("discordBot.addNote")}</p>

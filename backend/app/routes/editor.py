@@ -116,6 +116,43 @@ def discord_collection(
     return found
 
 
+class BotServerIn(StrictModel):
+    name: str = Field(max_length=120)
+    members: int = Field(0, ge=0, le=50_000_000)
+
+
+class BotReportIn(StrictModel):
+    servers: int = Field(ge=0, le=10_000_000)
+    members: int = Field(0, ge=0, le=2_000_000_000)
+    commands_day: int = Field(0, ge=0, le=100_000_000, alias="commandsDay")
+    commands_week: int = Field(0, ge=0, le=1_000_000_000, alias="commandsWeek")
+    top_commands: list[tuple[str, int]] = Field(
+        default_factory=list, max_length=10, alias="topCommands"
+    )
+    largest_servers: list[BotServerIn] = Field(
+        default_factory=list, max_length=10, alias="largestServers"
+    )
+    latency_ms: float = Field(0, ge=0, le=600_000, alias="latencyMs")
+    started_at: str = Field("", max_length=40, alias="startedAt")
+    version: str = Field("", max_length=64)
+
+
+@router.post(
+    "/bot-report",
+    status_code=204,
+    description="The Discord bot's own usage summary, shown to admins. "
+    "Only API keys with the collections:read scope may send it.",
+)
+def bot_report(
+    body: BotReportIn,
+    actor: Actor = Depends(require_actor),
+    db: Session = Depends(get_session),
+) -> None:
+    read_limiter.check(f"bot-report:{actor.user_id}", collections.REPORTS_PER_MINUTE)
+    collections.save_report(db, actor, "mobai", body.model_dump(by_alias=True))
+    db.commit()
+
+
 @router.get("/site-stats")
 def site_stats(
     actor: Actor = Depends(require_actor), db: Session = Depends(get_session)
