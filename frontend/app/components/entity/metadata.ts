@@ -162,6 +162,8 @@ const SOURCE_SECTIONS: Record<string, RegExp> = {
   "rhythm-game": /^after-limit$/,
   "bond-levels": /^bff-gifts$/,
   islets: /./,
+  "growth-stages": /^(chopping|trees)$/,
+  "crop-grades": /./,
 };
 const MAX_TABLE_SOURCES = 2;
 const DRAWN_FROM_POOL = /^pool-/;
