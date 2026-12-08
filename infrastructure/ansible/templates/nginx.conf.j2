@@ -186,6 +186,40 @@ http {
     }
 
     server {
+        listen 80;
+        server_name mobai.miracleparade.com;
+
+        if ($http_x_forwarded_proto = "http") {
+            rewrite ^ /mp-to-https last;
+        }
+
+        location = /mp-to-https {
+            internal;
+            add_header Cache-Control "no-store" always;
+            return 301 https://$host$request_uri;
+        }
+
+        resolver 127.0.0.11 valid=10s;
+        set $mobai_dashboard http://mobai:9999;
+
+{% if origin_verify_secret | default('') %}
+        if ($origin_verify_ok = 0) {
+            return 403;
+        }
+{% endif %}
+
+        location / {
+            proxy_pass $mobai_dashboard;
+            proxy_http_version 1.1;
+            proxy_set_header Host $host;
+            proxy_set_header X-Forwarded-Proto https;
+            proxy_set_header X-Real-IP $remote_addr;
+            add_header Cache-Control "no-store" always;
+            add_header X-Robots-Tag "noindex" always;
+        }
+    }
+
+    server {
         listen 80 default_server;
         server_name _;
         return 444;
