@@ -45,8 +45,8 @@ export function LucaArborPlanner({ levels, currency }: ArborData) {
   }
 
   const coin = currency ?? t("luca");
-  const luca = (amount: number) =>
-    amount === 0 ? t("free") : t("amount", { amount: format.number(amount), currency: coin });
+  const sum = (amount: number) => t("amount", { amount: format.number(amount), currency: coin });
+  const luca = (amount: number) => (amount === 0 ? t("free") : sum(amount));
   const nameOf = (level: ArborLevel) =>
     level.options.map((option) => option.name).join(t("either"));
   const unlockOf = (level: ArborLevel) =>
@@ -104,7 +104,7 @@ export function LucaArborPlanner({ levels, currency }: ArborData) {
               <div aria-live="polite" className="border-t-2 border-dashed border-line pt-3">
                 <p className="font-extrabold">{t("needed")}</p>
                 <p className="font-display text-title leading-none font-extrabold tabular-nums">
-                  {luca(plan.luca)}
+                  {sum(plan.luca)}
                 </p>
                 <p className="mt-1 text-small text-muted">
                   {t("levelsToGo", { count: plan.steps.length, level: goal })}
@@ -141,8 +141,8 @@ export function LucaArborPlanner({ levels, currency }: ArborData) {
           )}
 
           <RuledList>
-            <RuledRow label={t("spent")}>{luca(spent)}</RuledRow>
-            <RuledRow label={t("wholeTree")}>{luca(total)}</RuledRow>
+            <RuledRow label={t("spent")}>{sum(spent)}</RuledRow>
+            <RuledRow label={t("wholeTree")}>{sum(total)}</RuledRow>
           </RuledList>
         </section>
 
@@ -179,7 +179,7 @@ export function LucaArborPlanner({ levels, currency }: ArborData) {
                         </span>
                       </span>
                       <span className="flex-none text-right text-small font-extrabold tabular-nums">
-                        {luca(planTo(levels, reached, first.level).luca)}
+                        {sum(planTo(levels, reached, first.level).luca)}
                       </span>
                     </button>
                   </li>

@@ -1201,6 +1201,18 @@
       "friends": {
         "title": "Arkadaş panosu",
         "body": "Yıldız Kodunu paylaş ve sunucunda ekleyebileceğin oyuncuları bul."
+      },
+      "calls": {
+        "title": "Yıldız Denizi Çağrısı takipçisi",
+        "body": "Çekilişlerini havuz havuz say, sıradaki garantiyi ve hâlâ neye ihtiyacın olduğunu gör."
+      },
+      "arbor": {
+        "title": "Luca Ağacı planlayıcı",
+        "body": "Sıradaki kilidi açmak için ne kadar Luca gerektiğini ve yoldaki her seviyeyi gör."
+      },
+      "recipeFinder": {
+        "title": "Tarif bulucu",
+        "body": "Elindekileri seç; ne pişirebileceğini ya da üretebileceğini ve nelerde tek bir malzemenin eksik olduğunu gör."
       }
     }
   },
@@ -1682,5 +1694,178 @@
     "remove": "Kaldır",
     "removeYes": "Evet, kaldır",
     "removeFailed": "Kart kaldırılamadı. Tekrar dene."
+  },
+  "starseaCall": {
+    "title": "Yıldız Denizi Çağrısı takipçisi",
+    "pageTitle": "Yıldız Denizi Çağrısı takipçisi: çekilişlerini say ve ne alacağını planla",
+    "lead": "Yıldız Denizi Çağrısı çekilişlerini havuz havuz say, neye mal olduklarını ve sıradaki garantinin ne zaman geleceğini gör, hâlâ neye ihtiyacın olduğunu hesapla. Girdiğin her şey bu tarayıcıda kalır.",
+    "pools": "Havuz",
+    "unavailable": "Havuz verileri şu anda yüklenemiyor. Biraz sonra tekrar dene.",
+    "kinds": {
+      "direct": "Parçaları doğrudan verir",
+      "payout": "Verdiği şey: {currency}"
+    },
+    "whistles": {
+      "curio": "Antika Deniz Düdüğü",
+      "sea": "Deniz Düdüğü"
+    },
+    "sprout": "Luca Filizi",
+    "costEach": "Çekiliş başına 1 {whistle}",
+    "amount": "{amount} {currency}",
+    "ends": "Bitiş: {date} · {left}",
+    "ended": "Bitti: {date}",
+    "noEnd": "Bitiş tarihi belirtilmemiş",
+    "endLoading": "Bitiş tarihi kontrol ediliyor…",
+    "daysLeft": "{count} gün kaldı",
+    "hoursLeft": "{count, plural, other {# saat kaldı}}",
+    "soon": "bir saat içinde",
+    "callsMade": "{count, plural, other {yapılan çekiliş}}",
+    "addLabel": "{count, plural, other {# çekiliş kaydet}}",
+    "undo": "Geri al",
+    "spent": "Harcanan: {whistle}",
+    "worth": "Takastaki değeri",
+    "worthNote": "1 {whistle} oyun içi takasta {price} tutar. Bedavaya aldığın düdükler de sayılır.",
+    "guarantee": "Garanti",
+    "guarantees": {
+      "outfit": "Her {calls} çekilişte kıyafet setinden en az bir parça.",
+      "furniture": "Her {calls} çekilişte bir Mucizevi veya Olağanüstü mobilya.",
+      "payout": "Her {calls} çekilişte en az bir kez {amount} veya daha fazlalık bir paket ({currency})."
+    },
+    "noGuarantee": "Bu havuz için bir garanti belirtilmemiş.",
+    "since": "Garantili sonuçtan beri yapılan çekilişler",
+    "sinceLess": "Garantili sonuçtan beri bir çekiliş az",
+    "sinceMore": "Garantili sonuçtan beri bir çekiliş fazla",
+    "within": "{count, plural, one {Sıradaki çekilişinde garanti} other {En geç # çekiliş içinde garanti}}",
+    "gotIt": "Son çekilişimde çıktı",
+    "counterNote": "Sayaç {calls}. çekilişte kendiliğinden baştan başlar. Garantili sonuç daha erken geldiyse düğmeye dokun ya da sayıyı kendin ayarla.",
+    "private": "Yalnızca bu tarayıcıda saklanır.",
+    "clearCalls": "Bu havuzun sayımını sıfırla",
+    "saving": "Ne için biriktiriyorsun",
+    "pick": "Bu havuzun takas tezgâhından istediğin parçaları seç.",
+    "held": "Elindeki miktar: {currency}",
+    "heldShared": "Şunu veren her havuz için kullanılır: {currency}.",
+    "noExchange": "Bu havuz için kayıtlı bir takas tezgâhı yok.",
+    "picked": "{count, plural, =0 {Henüz bir şey seçilmedi} other {# parça seçildi}}",
+    "stillNeeded": "Hâlâ gereken",
+    "estimate": "Tahmini çekiliş",
+    "estimateCalls": "{count, plural, =0 {yok} other {yaklaşık #}}",
+    "estimateWorth": "Bu çekilişlerin takastaki değeri",
+    "enough": "Seçtiğin her şey için elinde yeterince var ({currency}).",
+    "averageNote": "Bu bir ortalamadır, söz değil. Bir çekiliş ortalama {average} verir ({currency}); havuzlar tablosunun Şans sütunundan hesaplanmıştır. Her {calls} çekilişteki garantili paket hesaba katılmadığı için gerçek ortalama biraz daha iyi olmalı. Senin şansın farklı olacaktır.",
+    "noOdds": "Bu havuzun oranları yayınlanmadığı için kaç çekiliş gerektiğine dair bir tahmin yok.",
+    "collection": "Sahip olduğun parçalar",
+    "ownedCount": "{total} parçadan {owned} tanesi sende",
+    "tickHint": "Çekilişten ya da takas tezgâhından, zaten sahip olduklarını işaretle. Sağdaki fiyat, eksik bir parçanın orada kaça mal olduğudur. Zaten sahip olduğun bir parça bunun yerine şuna dönüşür: {currency}. Her satır ne kadar olduğunu söyler.",
+    "pieceDetail": "{quality} · tekrar gelirse {amount} verir",
+    "owned": "Sende var",
+    "noPrice": "Kayıtlı fiyat yok",
+    "missing": "{count, plural, =0 {Eksik yok} other {# parça eksik}}",
+    "missingCost": "Eksik tüm parçaları takas tezgâhından almak {price} tutar.",
+    "unpricedNote": "{count, plural, other {# eksik parçanın}} kayıtlı takas fiyatı yok ve hesaba katılmadı.",
+    "complete": "Bu havuzdaki her parçaya sahipsin. Bundan sonraki her çekiliş şuna dönüşür: {currency}.",
+    "guideLink": "Yıldız Denizi Çağrısı nasıl çalışır",
+    "tableLink": "Tüm havuzlar ve takas tezgâhları"
+  },
+  "lucaArbor": {
+    "title": "Luca Ağacı planlayıcı",
+    "pageTitle": "Luca Ağacı planlayıcı: sıradaki kilidi açmak için ne kadar Luca gerekiyor",
+    "lead": "Luca Ağacının ulaştığı seviyeyi işaretle, hedeflediğin kilidi seç; ne kadar Luca gerektiğini ve yoldaki her seviyeyi gör. İlerlemen bu tarayıcıda kalır.",
+    "unavailable": "Luca Ağacı verileri şu anda yüklenemiyor. Biraz sonra tekrar dene.",
+    "luca": "Luca",
+    "amount": "{amount} {currency}",
+    "free": "Ücretsiz",
+    "either": " veya ",
+    "level": "Seviye {level}",
+    "levelNamed": "Seviye {level} · {name}",
+    "plan": "Planın",
+    "reached": "Ulaştığın seviye",
+    "private": "Yalnızca bu tarayıcıda saklanır.",
+    "goal": "Hedeflediğin seviye",
+    "goalTag": "Hedef",
+    "needed": "Hâlâ gereken",
+    "levelsToGo": "{level}. seviyeye ulaşmak için {count, plural, other {büyütülecek # seviye}}",
+    "perDay": "Günde kazandığın miktar ({currency})",
+    "perDayPlaceholder": "Kendi sayın",
+    "perDayHint": "Ne kadar süreceğini görmek için genelde bir günde ne kadar kazandığını yaz.",
+    "days": "{count, plural, =0 {Zaten yeterince var} other {Yaklaşık # gün}}",
+    "daysNote": "Bazı seviyeler ayrıca bir hikâye görevini ya da sıradaki günlük sıfırlamayı bekler, bu yüzden daha uzun sürebilir.",
+    "spent": "Şimdiye kadar harcanan",
+    "wholeTree": "Ağacın tamamı",
+    "complete": "Luca Ağacın tamamen büyüdü. Planlanacak bir şey kalmadı.",
+    "highlights": "Önündeki öne çıkanlar",
+    "highlightsNote": "Hedefin yapmak için birine dokun. Miktar, bulunduğun yerden itibaren gerekendir.",
+    "atLevels": "{count, plural, other {Seviye {levels}}}",
+    "steps": "{level}. seviyeye kadar her seviye",
+    "running": "Toplam {amount}",
+    "galaxyNote": "Gezegenin, kendi galaksisine ait olanı büyütür.",
+    "tree": "Ağacın tamamı",
+    "treeNote": "Ağacının ulaştığı seviyeye dokun. Oraya kadar olan her şey işaretlenir.",
+    "levelsNote": "Seviye numaraları oyuncuların sayma biçimini izler; bu, büyüme ağacının sırasından biraz farklıdır.",
+    "guideLink": "Luca Ağacı seviyeleri rehberi",
+    "tableLink": "Luca Ağacı tablosu"
+  },
+  "recipeFinder": {
+    "title": "Tarif bulucu",
+    "pageTitle": "Tarif bulucu: elindekilerle ne pişirebilir ya da üretebilirsin",
+    "lead": "Elindeki yemek malzemelerini seç; hangi yemekleri hemen pişirebileceğini ve hangilerinde tek bir malzemenin eksik olduğunu gör. Aynısını üretim malzemeleriyle yapmak için üretime geç. Seçimlerin bu tarayıcıda kalır.",
+    "unavailable": "Tarif verileri şu anda yüklenemiyor. Biraz sonra tekrar dene.",
+    "dough": "Jeton",
+    "mode": "Tarif türü",
+    "pick": {
+      "cooking": "Elindeki yemek malzemeleri",
+      "crafting": "Elindeki üretim malzemeleri"
+    },
+    "pickNote": {
+      "cooking": "Elindekilere dokun. Tarifler bazı malzemeleri Meyve ya da Balık gibi bir grup olarak adlandırır: o gruba giren bir şeyin varsa grubu işaretle.",
+      "crafting": "Elindekilere dokun. En çok kullanılan malzemeler önce gelir."
+    },
+    "search": {
+      "cooking": "Yemek malzemesi ara",
+      "crafting": "Üretim malzemesi ara"
+    },
+    "noIngredient": "Bu adda bir şey yok.",
+    "showMore": "{count} tane daha göster",
+    "picked": "{count, plural, =0 {Henüz bir şey seçilmedi} other {# seçildi}}",
+    "counting": "Miktarları say",
+    "countingNote": "Her birinden kaç tane olduğunu ayarla. Bir tarif ancak her yuva için yeterince malzemen olduğunda hazır sayılır. Yalnızca bu tarayıcıda saklanır.",
+    "private": "Yalnızca bu tarayıcıda saklanır.",
+    "clear": "Temizle",
+    "less": "{name}: bir azalt",
+    "more": "{name}: bir artır",
+    "quantity": "{name} adedi",
+    "remove": "{name}: kaldır",
+    "either": " veya ",
+    "times": "{name} ×{count}",
+    "missing": "Eksik: {name}",
+    "missingQty": "Eksik: {count} tane daha {name}",
+    "chef": "Aşçı Seviyen",
+    "anyChef": "Herhangi bir Aşçı Seviyesi",
+    "chefLevel": "Aşçı Seviyesi {level}",
+    "chefNote": "Kayıtlı Aşçı Seviyesi olmayan yemekler listede kalır.",
+    "chefFrom": "Aşçı Seviyesi {level} ve üzeri",
+    "strength": "Güç {amount}",
+    "sells": "Satış fiyatı: {amount} {currency}",
+    "sort": "Sıralama ölçütü",
+    "sorts": {
+      "match": "En iyi eşleşme",
+      "price": "Satış fiyatı",
+      "strength": "Güç",
+      "name": "Ad"
+    },
+    "empty": {
+      "cooking": "Ne pişirebileceğini görmek için bir malzeme seç.",
+      "crafting": "Ne üretebileceğini görmek için bir malzeme seç."
+    },
+    "jumpToPick": "Listeye git",
+    "ready": {
+      "cooking": "Şimdi pişirebilirsin ({count})",
+      "crafting": "Şimdi üretebilirsin ({count})"
+    },
+    "almost": {
+      "cooking": "Bir malzeme eksik ({count})",
+      "crafting": "Bir malzeme eksik ({count})"
+    },
+    "noReady": "Yalnızca seçtiklerinle henüz yapılabilecek bir şey yok.",
+    "noAlmost": "Tam olarak bir eksiği olan yok."
   }
 }

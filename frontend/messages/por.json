@@ -1201,6 +1201,18 @@
       "friends": {
         "title": "Mural de amigos",
         "body": "Compartilhe seu Código Estelar e encontre jogadores para adicionar no seu servidor."
+      },
+      "calls": {
+        "title": "Rastreador do Chamado do Mar Estelar",
+        "body": "Conte seus chamados por sorteio e veja a próxima garantia e o que ainda falta."
+      },
+      "arbor": {
+        "title": "Planejador da Árvore Luca",
+        "body": "Quanto Luca falta para o seu próximo desbloqueio, e cada nível no caminho."
+      },
+      "recipeFinder": {
+        "title": "Buscador de receitas",
+        "body": "Escolha o que você tem e veja o que dá para cozinhar ou fabricar, e o que está a um ingrediente de distância."
       }
     }
   },
@@ -1682,5 +1694,178 @@
     "remove": "Remover",
     "removeYes": "Sim, remover",
     "removeFailed": "Não foi possível remover o cartão. Tente de novo."
+  },
+  "starseaCall": {
+    "title": "Rastreador do Chamado do Mar Estelar",
+    "pageTitle": "Rastreador do Chamado do Mar Estelar: conte seus chamados e planeje o que conseguir",
+    "lead": "Conte seus chamados do Chamado do Mar Estelar sorteio por sorteio, veja quanto custam e quando vem a próxima garantia, e calcule o que ainda falta. Tudo o que você digita fica neste navegador.",
+    "pools": "Sorteio",
+    "unavailable": "Não foi possível carregar os dados dos sorteios agora. Tente de novo daqui a pouco.",
+    "kinds": {
+      "direct": "Dá as peças diretamente",
+      "payout": "Rende {currency}"
+    },
+    "whistles": {
+      "curio": "Apito Estelar",
+      "sea": "Apito Marítimo"
+    },
+    "sprout": "Broto de Luca",
+    "costEach": "1 {whistle} por chamado",
+    "amount": "{amount} {currency}",
+    "ends": "Termina em {date} · {left}",
+    "ended": "Terminou em {date}",
+    "noEnd": "Data de término não informada",
+    "endLoading": "Verificando a data de término…",
+    "daysLeft": "dias restantes: {count}",
+    "hoursLeft": "{count, plural, one {falta # hora} other {faltam # horas}}",
+    "soon": "em menos de uma hora",
+    "callsMade": "{count, plural, one {chamado feito} other {chamados feitos}}",
+    "addLabel": "{count, plural, one {Registrar # chamado} other {Registrar # chamados}}",
+    "undo": "Desfazer",
+    "spent": "Gasto: {whistle}",
+    "worth": "Valor na troca",
+    "worthNote": "Um {whistle} custa {price} na troca do jogo. Os apitos que você ganhou de graça também entram na conta.",
+    "guarantee": "Garantia",
+    "guarantees": {
+      "outfit": "Pelo menos uma peça do conjunto de roupa a cada {calls} chamados.",
+      "furniture": "Um móvel de qualidade Milagre ou Especial a cada {calls} chamados.",
+      "payout": "Um lote de {amount} ou mais de {currency} pelo menos uma vez a cada {calls} chamados."
+    },
+    "noGuarantee": "Nenhuma garantia é informada para este sorteio.",
+    "since": "Chamados desde o resultado garantido",
+    "sinceLess": "Um chamado a menos desde o resultado garantido",
+    "sinceMore": "Um chamado a mais desde o resultado garantido",
+    "within": "{count, plural, one {Garantido no seu próximo chamado} other {Garantido em até # chamados}}",
+    "gotIt": "Saiu no meu último chamado",
+    "counterNote": "O contador recomeça sozinho no chamado {calls}. Se o resultado garantido veio antes, toque no botão ou ajuste o número você mesmo.",
+    "private": "Salvo só neste navegador.",
+    "clearCalls": "Zerar a contagem deste sorteio",
+    "saving": "Para o que você está juntando",
+    "pick": "Escolha as peças que você quer do balcão de trocas deste sorteio.",
+    "held": "O que você tem: {currency}",
+    "heldShared": "Vale para todos os sorteios que rendem {currency}.",
+    "noExchange": "Não há balcão de trocas registrado para este sorteio.",
+    "picked": "{count, plural, =0 {Nada escolhido ainda} one {# peça escolhida} other {# peças escolhidas}}",
+    "stillNeeded": "Ainda falta",
+    "estimate": "Chamados estimados",
+    "estimateCalls": "{count, plural, =0 {nenhum} other {cerca de #}}",
+    "estimateWorth": "Valor desses chamados na troca",
+    "enough": "Você tem o suficiente ({currency}) para tudo o que escolheu.",
+    "averageNote": "Isto é uma média, não uma promessa. Um chamado rende cerca de {average} de {currency}, calculado pela coluna Chance da tabela de sorteios. O lote garantido a cada {calls} chamados fica de fora, então a média real deve ser um pouco melhor. A sua sorte vai variar.",
+    "noOdds": "As chances deste sorteio não são divulgadas, então não há estimativa de quantos chamados são necessários.",
+    "collection": "Peças que você tem",
+    "ownedCount": "{owned} de {total} obtidas",
+    "tickHint": "Marque o que você já tem, de um chamado ou do balcão de trocas. O preço à direita é quanto custa lá uma peça que falta. Uma peça que você já tem vira {currency}, e cada linha diz quanto.",
+    "pieceDetail": "{quality} · repetida rende {amount}",
+    "owned": "Tenho",
+    "noPrice": "Sem preço registrado",
+    "missing": "{count, plural, =0 {Não falta nada} one {Falta # peça} other {Faltam # peças}}",
+    "missingCost": "Comprar todas as peças que faltam no balcão de trocas custa {price}.",
+    "unpricedNote": "{count, plural, one {# peça que falta não tem preço de troca registrado e fica de fora} other {# peças que faltam não têm preço de troca registrado e ficam de fora}}.",
+    "complete": "Você tem todas as peças deste sorteio. Qualquer novo chamado vira {currency}.",
+    "guideLink": "Como funciona o Chamado do Mar Estelar",
+    "tableLink": "Todos os sorteios e seus balcões de trocas"
+  },
+  "lucaArbor": {
+    "title": "Planejador da Árvore Luca",
+    "pageTitle": "Planejador da Árvore Luca: quanto Luca falta para o seu próximo desbloqueio",
+    "lead": "Marque o nível que a sua Árvore Luca alcançou, escolha o desbloqueio que você busca e veja quanto Luca é preciso e cada nível no caminho. Seu progresso fica neste navegador.",
+    "unavailable": "Não foi possível carregar os dados da Árvore Luca agora. Tente de novo daqui a pouco.",
+    "luca": "Luca",
+    "amount": "{amount} {currency}",
+    "free": "Grátis",
+    "either": " ou ",
+    "level": "Nível {level}",
+    "levelNamed": "Nível {level} · {name}",
+    "plan": "Seu plano",
+    "reached": "Nível que você alcançou",
+    "private": "Salvo só neste navegador.",
+    "goal": "Nível que você busca",
+    "goalTag": "Meta",
+    "needed": "Ainda falta",
+    "levelsToGo": "{count, plural, one {# nível para crescer} other {# níveis para crescer}} até chegar ao nível {level}",
+    "perDay": "O que você ganha por dia ({currency})",
+    "perDayPlaceholder": "Seu próprio número",
+    "perDayHint": "Digite quanto você costuma ganhar em um dia para ver quanto tempo leva.",
+    "days": "{count, plural, =0 {Você já tem o suficiente} one {Cerca de # dia} other {Cerca de # dias}}",
+    "daysNote": "Alguns níveis também esperam uma tarefa da história ou o próximo reinício diário, então pode demorar mais.",
+    "spent": "Gasto até agora",
+    "wholeTree": "A árvore inteira",
+    "complete": "Sua Árvore Luca está totalmente crescida. Não há mais nada para planejar.",
+    "highlights": "Destaques pela frente",
+    "highlightsNote": "Toque em um para torná-lo sua meta. A quantia é o que falta a partir de onde você está.",
+    "atLevels": "{count, plural, one {Nível {levels}} other {Níveis {levels}}}",
+    "steps": "Cada nível até o nível {level}",
+    "running": "{amount} no total",
+    "galaxyNote": "Seu planeta faz crescer o que pertence à galáxia dele.",
+    "tree": "A árvore inteira",
+    "treeNote": "Toque no nível que a sua Árvore alcançou. Tudo até ele fica marcado.",
+    "levelsNote": "Os números dos níveis seguem o jeito como os jogadores contam, que difere um pouco da ordem da árvore de crescimento.",
+    "guideLink": "Guia de níveis da Árvore Luca",
+    "tableLink": "Tabela da Árvore Luca"
+  },
+  "recipeFinder": {
+    "title": "Buscador de receitas",
+    "pageTitle": "Buscador de receitas: o que dá para cozinhar ou fabricar com o que você tem",
+    "lead": "Escolha os ingredientes que você tem e veja quais pratos dá para cozinhar agora e quais estão a um ingrediente de distância. Mude para fabricação para fazer o mesmo com materiais. Suas escolhas ficam neste navegador.",
+    "unavailable": "Não foi possível carregar os dados das receitas agora. Tente de novo daqui a pouco.",
+    "dough": "Dindim",
+    "mode": "Tipo de receita",
+    "pick": {
+      "cooking": "Ingredientes que você tem",
+      "crafting": "Materiais que você tem"
+    },
+    "pickNote": {
+      "cooking": "Toque no que você tem. As receitas citam alguns ingredientes como grupo, por exemplo Fruta ou Peixe: marque o grupo quando tiver algo que conte como um.",
+      "crafting": "Toque no que você tem. Os materiais mais usados vêm primeiro."
+    },
+    "search": {
+      "cooking": "Buscar ingredientes",
+      "crafting": "Buscar materiais"
+    },
+    "noIngredient": "Nada com esse nome.",
+    "showMore": "Mostrar mais {count}",
+    "picked": "{count, plural, =0 {Nada escolhido ainda} one {# escolhido} other {# escolhidos}}",
+    "counting": "Contar quantidades",
+    "countingNote": "Defina quantos de cada você tem. Uma receita só conta como pronta quando você tem o bastante para cada espaço. Salvo só neste navegador.",
+    "private": "Salvo só neste navegador.",
+    "clear": "Limpar",
+    "less": "Um a menos de {name}",
+    "more": "Um a mais de {name}",
+    "quantity": "Quantidade de {name}",
+    "remove": "Remover {name}",
+    "either": " ou ",
+    "times": "{name} ×{count}",
+    "missing": "Falta: {name}",
+    "missingQty": "Falta: mais {count} de {name}",
+    "chef": "Seu Nível de culinária",
+    "anyChef": "Qualquer Nível de culinária",
+    "chefLevel": "Nível de culinária {level}",
+    "chefNote": "Pratos sem Nível de culinária registrado continuam na lista.",
+    "chefFrom": "A partir do Nível de culinária {level}",
+    "strength": "Força {amount}",
+    "sells": "É vendido por {amount} {currency}",
+    "sort": "Ordenar por",
+    "sorts": {
+      "match": "Melhor combinação",
+      "price": "Preço de venda",
+      "strength": "Força",
+      "name": "Nome"
+    },
+    "empty": {
+      "cooking": "Escolha um ingrediente para ver o que dá para cozinhar.",
+      "crafting": "Escolha um material para ver o que dá para fabricar."
+    },
+    "jumpToPick": "Ir para a lista",
+    "ready": {
+      "cooking": "Dá para cozinhar agora ({count})",
+      "crafting": "Dá para fabricar agora ({count})"
+    },
+    "almost": {
+      "cooking": "Falta um ingrediente ({count})",
+      "crafting": "Falta um material ({count})"
+    },
+    "noReady": "Nada ainda só com o que você escolheu.",
+    "noAlmost": "Nada está a exatamente um de distância."
   }
 }
