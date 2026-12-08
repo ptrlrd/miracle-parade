@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Table2 } from "lucide-react";
+import { DataTableCard } from "@/app/components/data/DataTableCard";
 import { SectionMark } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { listDataTables, type DataTableSummary } from "@/lib/data-tables";
-import { localize } from "@/lib/localize";
 import { pageMetadata } from "@/lib/seo";
 import { PageData } from "@/app/components/server/PageData";
 
@@ -116,6 +116,11 @@ export default async function DataIndexPage() {
           <h1>{t("nav.data")}</h1>
         </div>
         <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("data.lead")}</p>
+        <p className="mt-2 text-small">
+          <Link href="/systems" className="link">
+            {t("systems.fromData")}
+          </Link>
+        </p>
         {tables.length === 0 ? (
           <p className="mt-5 text-muted">{t("data.empty")}</p>
         ) : (
@@ -138,18 +143,11 @@ export default async function DataIndexPage() {
                 <ul className="mt-2.5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
                   {group.tables.map((table) => (
                     <li key={table.key}>
-                      <Link
-                        href={`/data/${table.key}`}
-                        className="panel block h-full transition-transform duration-150 hover:-translate-y-0.5"
-                      >
-                        <span className="font-display text-subhead font-extrabold text-ink">
-                          {localize(table.title, locale)}
-                        </span>
-                        <span className="mt-1 block text-fine text-muted">
-                          {t("data.rows", { count: table.rows })}
-                        </span>
-                        <span className="mt-1.5 block text-small">{localize(table.intro, locale)}</span>
-                      </Link>
+                      <DataTableCard
+                        table={table}
+                        locale={locale}
+                        rows={t("data.rows", { count: table.rows })}
+                      />
                     </li>
                   ))}
                 </ul>

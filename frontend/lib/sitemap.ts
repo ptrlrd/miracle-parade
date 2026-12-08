@@ -2,6 +2,7 @@ import { LOCALES, isLocale, type Locale } from "@/i18n/locales";
 import { backendGetShared, backendUrl, type SlugIndex } from "@/lib/backend";
 import { localePath } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
+import { systemPaths } from "@/lib/systems";
 
 export const URLS_PER_FILE = 40_000;
 
@@ -22,6 +23,7 @@ export const STATIC_PATHS = [
   "/islets",
   "/calendar",
   "/news",
+  ...systemPaths(),
   "/data",
   "/guides",
   "/tools",

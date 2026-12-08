@@ -115,6 +115,7 @@
     "starsea": "Starsea",
     "currencies": "Mata Uang",
     "shops": "Toko & Mata Uang",
+    "systems": "Sistem",
     "data": "Data",
     "guides": "Panduan",
     "tools": "Alat",
@@ -432,6 +433,7 @@
       "guides": "Memulai, tips",
       "tools": "Pelacak harian, pengingat",
       "changelog": "Perubahan di setiap patch",
+      "systems": "Cara kerja setiap bagian game",
       "data": "Toko, pencapaian, persahabatan"
     },
     "neighborsAll": "Semua {count} Tetangga",
@@ -1219,6 +1221,10 @@
         "title": "Tabel data",
         "body": "Toko, pencapaian, ukuran, dan lainnya."
       },
+      "systems": {
+        "title": "Sistem game",
+        "body": "Setiap bagian game beserta panduan, alat, dan tabelnya."
+      },
       "codes": {
         "title": "Kode Penukaran",
         "body": "Tautan sekali ketuk ke halaman penukaran resmi."
@@ -1270,6 +1276,90 @@
       "recipeFinder": {
         "title": "Pencari resep",
         "body": "Pilih apa yang kamu punya dan lihat apa yang bisa kamu masak atau buat, dan apa yang kurang satu bahan saja."
+      }
+    }
+  },
+  "systems": {
+    "lead": "Satu halaman untuk setiap bagian game: cara kerjanya, panduan yang menjelaskannya, kalkulator dan pelacaknya, serta tabel data di baliknya.",
+    "guides": "Panduan",
+    "tools": "Kalkulator dan pelacak",
+    "sections": "Di database",
+    "tables": "Tabel data",
+    "partOf": "Bagian dari:",
+    "fromData": "Lihat tabel ini per sistem game",
+    "count": {
+      "tables": "{count, plural, other {# tabel}}",
+      "guides": "{count, plural, other {# panduan}}",
+      "tools": "{count, plural, other {# alat}}"
+    },
+    "items": {
+      "catching": {
+        "name": "Menangkap",
+        "blurb": "Memancing, menangkap serangga, dan hewan pantai."
+      },
+      "omni-gallery": {
+        "name": "Omni-Gallery dan Omnidex",
+        "blurb": "Menyumbang hewan ke Omni-Gallery dan mengisi Omnidex."
+      },
+      "farming": {
+        "name": "Bertani",
+        "blurb": "Tanaman panen, pohon, dan pupuk."
+      },
+      "flowers": {
+        "name": "Bunga",
+        "blurb": "Budidaya bunga dan warnanya."
+      },
+      "cooking": {
+        "name": "Memasak",
+        "blurb": "Memasak dan hidangan."
+      },
+      "crafting": {
+        "name": "Kreasi",
+        "blurb": "Membuat furnitur dan material yang dibutuhkan."
+      },
+      "neighbors": {
+        "name": "Tetangga",
+        "blurb": "Persahabatan, hadiah, permintaan, rutinitas, dan kenang-kenangan."
+      },
+      "home": {
+        "name": "Rumah",
+        "blurb": "Peningkatan rumah, Rating Rumah, Vignette, dan pewarnaan furnitur."
+      },
+      "appearance": {
+        "name": "Penampilan",
+        "blurb": "Pakaian, gaya rambut, dan pewarna rambut."
+      },
+      "starsea-voyage": {
+        "name": "Starsea Voyage",
+        "blurb": "Berlayar di Starsea, Islet, dan pendamping."
+      },
+      "starsea-call": {
+        "name": "Starsea Call",
+        "blurb": "Kumpulan Starsea Call, undian, dan penukaran."
+      },
+      "luca-arbor": {
+        "name": "Luca Arbor",
+        "blurb": "Luca Arbor, levelnya, dan Luca Fruit."
+      },
+      "weather-and-seasons": {
+        "name": "Cuaca dan musim",
+        "blurb": "Cuaca, musim, dan event musiman."
+      },
+      "money": {
+        "name": "Uang dan toko",
+        "blurb": "Dough, mata uang lainnya, dan toko."
+      },
+      "archiboos": {
+        "name": "Archiboo",
+        "blurb": "Archiboo dan Kenang-Kenangan Tetangga yang didapat darinya."
+      },
+      "galactic-bazaar": {
+        "name": "Galactic Bazaar",
+        "blurb": "Game ritme, kuis, dan Prize Kiosk."
+      },
+      "progress": {
+        "name": "Progres",
+        "blurb": "Misi, tugas harian, pencapaian, gelar, peringkat, dan reaksi."
       }
     }
   },

@@ -171,6 +171,7 @@
     "starsea": "Starsea",
     "currencies": "Currencies",
     "shops": "Shops & Currencies",
+    "systems": "Systems",
     "data": "Data",
     "guides": "Guides",
     "tools": "Tools",
@@ -496,6 +497,7 @@
       "guides": "Getting started, tips",
       "tools": "Daily tracker, reminders",
       "changelog": "What each patch changed",
+      "systems": "How each part of the game works",
       "data": "Shops, achievements, friendship"
     },
     "neighborsAll": "All {count} neighbors",
@@ -1375,6 +1377,10 @@
         "title": "Data tables",
         "body": "Shops, achievements, sizes and more."
       },
+      "systems": {
+        "title": "Game systems",
+        "body": "Each part of the game with its guides, tools and tables."
+      },
       "codes": {
         "title": "Redeem codes",
         "body": "One-tap links to the official redeem page."
@@ -1430,6 +1436,107 @@
       "recipeFinder": {
         "title": "Recipe finder",
         "body": "Pick what you have and see what you can cook or craft, and what is one ingredient short."
+      }
+    }
+  },
+  "systems": {
+    "lead": "One page for each part of the game: how it works, the guides that teach it, the calculators and trackers for it, and the reference tables behind it.",
+    "guides": "Guides",
+    "tools": "Calculators and trackers",
+    "sections": "In the database",
+    "tables": "Reference tables",
+    "partOf": "Part of:",
+    "fromData": "Browse these tables by game system",
+    "count": {
+      "tables": "{count, plural, one {# table} other {# tables}}",
+      "guides": "{count, plural, one {# guide} other {# guides}}",
+      "tools": "{count, plural, one {# tool} other {# tools}}"
+    },
+    "items": {
+      "catching": {
+        "name": "Catching",
+        "blurb": "Fishing, bug catching and shore creatures.",
+        "body": "Which fish, insects and shore creatures are out depends on the hour, the season and the weather. Every catch gets a star rating of 1 to 3 from where its size falls between that creature's smallest and largest size, and most catches come out near the smallest. Fish also differ in how big their shadow is and how hard they are to land, while insects and shore creatures have a difficulty rating by kind."
+      },
+      "omni-gallery": {
+        "name": "Omni-Gallery and Omnidex",
+        "blurb": "Donating creatures to the Omni-Gallery and filling the Omnidex.",
+        "body": "The Omni-Gallery is the museum run by Mors, where the creatures you catch can be donated and go on display in the Aquarium or the Insectarium. The Omnidex is the collection book: every new creature, plant, dish, furniture piece and garment you obtain adds an entry and raises your Omnidex score. That score sets your archivist rank, and each category pays out rewards at fixed entry counts."
+      },
+      "farming": {
+        "name": "Farming",
+        "blurb": "Crops, trees, fertilizer and the Composter.",
+        "body": "Crops are harvested in grades, from Stunted and Regular up to Plump, Strange, Dreamcrown and the Radiant Crown colors. Watering, neighboring crops, pests and fertilizer add points at each growth stage, and the totals set the odds of each grade. Fertilizer is made in the Composter, and Farming Skill levels unlock the better grades and the three fertilizers."
+      },
+      "flowers": {
+        "name": "Flowers",
+        "blurb": "Flower breeding and colors.",
+        "body": "Two flowers of the same species can breed a new color. Some colors are sold as seed, and the rest can only be bred from other colors. The flower breeding calculator shows which seeds to buy and what to plant together for the color you want."
+      },
+      "cooking": {
+        "name": "Cooking",
+        "blurb": "Cooking and dishes.",
+        "body": "Dishes are cooked at the Cooking Counter. You have a Chef Level and a separate proficiency for each dish, and every dish type has its own Miracle Feast. Meals can also give effects, which the cooking table lists where the game names them."
+      },
+      "crafting": {
+        "name": "Crafting",
+        "blurb": "DIY crafting and Inspo Cards.",
+        "body": "Every Inspo Card holds the recipe for one piece of furniture and shows which materials it takes. With the materials in hand, you craft the piece at a DIY Bench. The InspoBox on your Phone stores your Inspo Cards and lets you browse sets, preview designs and check how to get them."
+      },
+      "neighbors": {
+        "name": "Neighbors",
+        "blurb": "Friendship, gifts, requests, routines and Keepsakes.",
+        "body": "Your Bond with a Neighbor goes from level 1 to level 8. Each step needs one thing done first: meeting the Neighbor again in the Starsea for level 2, then one Bond Memo story task per level, and level 8 makes the Neighbor your BFF. Along the way Neighbors have gift tastes, requests, daily routines, a four-chapter Story and Keepsakes of their own."
+      },
+      "home": {
+        "name": "Home",
+        "blurb": "House upgrades, Home Rating, Vignettes and furniture dyeing.",
+        "body": "Bigger houses are ordered from Housing Services on Loomix Mart, and each one also raises how much your Storage holds. Once your house is a Small Cottage you can ask for a Home Rating, which looks at the furniture inside: how much there is, how well colors, styles and materials match, how rare it is and which sets it comes from. Higher star levels are needed to order bigger houses, and furniture you own can be recolored with Color Cans at the DIY Bench."
+      },
+      "appearance": {
+        "name": "Appearance",
+        "blurb": "Outfits, hairstyles and hair dye.",
+        "body": "The wardrobe groups clothing pieces into named sets, and some sets come with hairstyles and eye styles. At the Spellbound Salon, pairs of flowers are exchanged for hair dye: flowers dye the base color and Spellbubbles dye the highlight color. The outfit studio lets you try on clothes and whole outfit sets in 3D."
+      },
+      "starsea-voyage": {
+        "name": "Starsea Voyage",
+        "blurb": "Sailing the Starsea, Islets and companions.",
+        "body": "Islets are the small islands you land on during a Starsea Voyage. Each of the three Starsea zones holds twelve of them, and you need a Star Anchor to dock at one. Every Islet has its own featured creatures and local specialties, and the Neighbors you bring along each have their own gathering skills."
+      },
+      "starsea-call": {
+        "name": "Starsea Call",
+        "blurb": "The Starsea Call gacha: pools, draws and exchange counters.",
+        "body": "The Starsea Call is the game's gacha. Some pools cost 1 Curio Sea Whistle per draw and give set pieces directly, with duplicates turning into Curio Cloth or Curio Blocks. The others cost 1 Sea Whistle per draw and pay out Yarn or Blocks to trade for pieces at the pool's exchange counter, with a bundle of 20 or more at least once every 10 draws."
+      },
+      "luca-arbor": {
+        "name": "Luca Arbor",
+        "blurb": "The Luca Arbor, its levels and Luca Fruits.",
+        "body": "The Luca Arbor grows through 43 progression nodes, each bought with Luca and each unlocking something new on your planet. Luca Fruits are placed in the slots of the Luca Arbor to restyle part of the planet: its grass, rivers, beaches, cliffs, reefs or sky. Only one fruit of each kind of change can be active at a time, and many come from a Neighbor's Keepsakes."
+      },
+      "weather-and-seasons": {
+        "name": "Weather and seasons",
+        "blurb": "Weather, seasons and seasonal events.",
+        "body": "The Weather Clock on your planet shows the weather and the Weather Forecast. Each day the game picks one kind of day, and that sets the weather hour by hour. Wonder Seasons such as the Season of Snowfall bring their own Starsea zone, seasonal Neighbors and Keepsakes."
+      },
+      "money": {
+        "name": "Money and shops",
+        "blurb": "Dough, the other currencies and shops.",
+        "body": "Dough is the everyday money: you earn it by selling what you catch, grow and cook, and it pays for almost everything at Glenn's Goods. Other shops take their own currency: Loomix Mart takes Footprints, the Prize Kiosk at the Galactic Bazaar takes Bazaar Jelly and the Neighbor Wardrobe takes Neighbor Outfit Tokens. A shelf on daily rotation shows only a few of its listed items each day."
+      },
+      "archiboos": {
+        "name": "Archiboos",
+        "blurb": "Archiboos and the Neighbor Keepsakes they buy.",
+        "body": "Archiboos are given to Neighbors in exchange for Keepsakes. In Starcove you send them to a Neighbor's Planette to raise its Growth Stage; each stage returns a Keepsake, and the last stage gives that Neighbor's Luca Fruit. White Archiboos are the most common kind, while Snowspring Archiboos come from the Season of Snowfall's Daily Footprints and go to that season's Neighbors."
+      },
+      "galactic-bazaar": {
+        "name": "Galactic Bazaar",
+        "blurb": "Rhythm game, quiz and Prize Kiosk.",
+        "body": "Every Galactic Bazaar activity pays Bazaar Jelly, up to a daily limit, and the Prize Kiosk near the stage trades it for handy items, Bazaar clothing, instruments and furniture. Beat Boogie, the rhythm game hosted by Aleo on the Bazaar stage, is open daily from 19:00 to 07:00 and pays by the team's total score, so playing with others pays more. Harpeno's Starsea Traffic Quiz asks one question a day once your Bond with her reaches Lv. 6."
+      },
+      "progress": {
+        "name": "Progress",
+        "blurb": "Quests, daily tasks, achievements, titles, ranks and reactions.",
+        "body": "Quests are called Memos, and they run through each neighbor's story and the planet's story. Daily Footprints in the Footprints Journal hand out one set of four tasks a day, and a game day runs from 06:00 to 05:59. Achievements, titles, skill ranks and Reactions are the longer goals, each listed with how it is earned."
       }
     }
   },

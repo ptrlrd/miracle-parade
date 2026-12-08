@@ -115,6 +115,7 @@
     "starsea": "星海",
     "currencies": "货币",
     "shops": "商店与货币",
+    "systems": "玩法",
     "data": "数据",
     "guides": "攻略",
     "tools": "工具",
@@ -432,6 +433,7 @@
       "guides": "新手入门、小技巧",
       "tools": "每日清单、提醒",
       "changelog": "各版本的变更",
+      "systems": "游戏各部分的玩法",
       "data": "商店、成就、亲密度"
     },
     "neighborsAll": "全部 {count} 位友邻",
@@ -1219,6 +1221,10 @@
         "title": "数据表",
         "body": "商店、成就、尺寸等等。"
       },
+      "systems": {
+        "title": "玩法系统",
+        "body": "按玩法整理的攻略、工具和数据表。"
+      },
       "codes": {
         "title": "兑换码",
         "body": "一键前往官方兑换页面的链接。"
@@ -1270,6 +1276,90 @@
       "recipeFinder": {
         "title": "配方查找",
         "body": "选出你手头有的东西，看看能烹饪或制作什么，以及哪些只差一种食材。"
+      }
+    }
+  },
+  "systems": {
+    "lead": "游戏的每个玩法各有一页：玩法说明、相关攻略、计算器与记录工具，以及背后的数据表。",
+    "guides": "攻略",
+    "tools": "计算器与记录工具",
+    "sections": "资料库中的相关栏目",
+    "tables": "数据表",
+    "partOf": "所属玩法：",
+    "fromData": "按玩法查看这些表格",
+    "count": {
+      "tables": "{count, plural, other {# 张表格}}",
+      "guides": "{count, plural, other {# 篇攻略}}",
+      "tools": "{count, plural, other {# 个工具}}"
+    },
+    "items": {
+      "catching": {
+        "name": "捕捉",
+        "blurb": "钓鱼、捕虫和海边生物。"
+      },
+      "omni-gallery": {
+        "name": "万象馆与万象收藏",
+        "blurb": "向万象馆捐赠生物，填满万象收藏。"
+      },
+      "farming": {
+        "name": "种植",
+        "blurb": "作物、树木和肥料。"
+      },
+      "flowers": {
+        "name": "花朵",
+        "blurb": "花朵培育与花色。"
+      },
+      "cooking": {
+        "name": "烹饪",
+        "blurb": "烹饪与料理。"
+      },
+      "crafting": {
+        "name": "制作",
+        "blurb": "制作家具与所需材料。"
+      },
+      "neighbors": {
+        "name": "友邻",
+        "blurb": "好感、礼物、请求、日常和纪念礼。"
+      },
+      "home": {
+        "name": "家园",
+        "blurb": "房屋升级、房屋评分、小栖地和家具染色。"
+      },
+      "appearance": {
+        "name": "穿搭",
+        "blurb": "服装、发型和染发。"
+      },
+      "starsea-voyage": {
+        "name": "星海旅行",
+        "blurb": "在星海航行、星屿和同伴。"
+      },
+      "starsea-call": {
+        "name": "星海唤舟",
+        "blurb": "星海唤舟的奖池、抽取与兑换。"
+      },
+      "luca-arbor": {
+        "name": "露卡树",
+        "blurb": "露卡树、它的等级和露卡果实。"
+      },
+      "weather-and-seasons": {
+        "name": "天气与季节",
+        "blurb": "天气、季节和季节活动。"
+      },
+      "money": {
+        "name": "货币与商店",
+        "blurb": "碎钱、其他货币和商店。"
+      },
+      "archiboos": {
+        "name": "阿奇宝",
+        "blurb": "阿奇宝，以及能用它换到的友邻纪念礼。"
+      },
+      "galactic-bazaar": {
+        "name": "星空街市",
+        "blurb": "节奏游戏、问答和奖品兑换处。"
+      },
+      "progress": {
+        "name": "进度",
+        "blurb": "任务、每日任务、成就、称号、等级和表情动作。"
       }
     }
   },

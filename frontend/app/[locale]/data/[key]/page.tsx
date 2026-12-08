@@ -22,6 +22,7 @@ import {
   shareMeta,
 } from "@/lib/seo";
 import { buildTimeSlugs, PUBLIC_API_URL } from "@/lib/site";
+import { systemsForTable } from "@/lib/systems";
 import { ENTITY_KINDS, type Entity } from "@/types/game-data";
 
 type Props = PageProps<"/[locale]/data/[key]">;
@@ -72,6 +73,7 @@ export default async function DataTablePage({ params }: Props) {
   const name = localize(table.title, locale);
   const intro = localize(table.intro ?? {}, locale);
   const url = absoluteUrl(localePath(`/data/${key}`, locale));
+  const partOf = systemsForTable(key);
 
   const sections = table.sections.map((section) => {
     const shown = shownTable(section.columns, section.rows, locale, (id) => byId.get(id));
@@ -131,6 +133,16 @@ export default async function DataTablePage({ params }: Props) {
             <h1>{name}</h1>
           </div>
           {intro && <p className="mt-2 max-w-[68ch] text-small sm:text-base">{intro}</p>}
+          {partOf.length > 0 && (
+            <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-fine">
+              <span className="text-muted">{t("systems.partOf")}</span>
+              {partOf.map((system) => (
+                <Link key={system.slug} href={`/systems/${system.slug}`} className="link">
+                  {t(`systems.items.${system.slug}.name`)}
+                </Link>
+              ))}
+            </p>
+          )}
           <p className="mt-2 text-fine text-muted">
             {t("data.source", { count: rowCount(table) })}{" "}
             <a href={`${PUBLIC_API_URL}/v1/datasets/${key}`} className="link">

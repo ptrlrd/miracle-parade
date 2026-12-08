@@ -32,6 +32,7 @@ SECTIONS = frozenset(
         "islets",
         "guides",
         "news",
+        "systems",
         "data",
         "tools",
         "calendar",

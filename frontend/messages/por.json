@@ -115,6 +115,7 @@
     "starsea": "Mar Estelar",
     "currencies": "Moedas",
     "shops": "Lojas e moedas",
+    "systems": "Sistemas",
     "data": "Dados",
     "guides": "Guias",
     "tools": "Ferramentas",
@@ -432,6 +433,7 @@
       "guides": "Primeiros passos, dicas",
       "tools": "Rastreador diário, lembretes",
       "changelog": "O que cada versão mudou",
+      "systems": "Como funciona cada parte do jogo",
       "data": "Lojas, conquistas, amizade"
     },
     "neighborsAll": "Todos os {count} vizinhos",
@@ -1219,6 +1221,10 @@
         "title": "Tabelas de dados",
         "body": "Lojas, conquistas, tamanhos e mais."
       },
+      "systems": {
+        "title": "Sistemas do jogo",
+        "body": "Cada parte do jogo com seus guias, ferramentas e tabelas."
+      },
       "codes": {
         "title": "Códigos de resgate",
         "body": "Links de um toque para a página oficial de resgate."
@@ -1270,6 +1276,90 @@
       "recipeFinder": {
         "title": "Buscador de receitas",
         "body": "Escolha o que você tem e veja o que dá para cozinhar ou fabricar, e o que está a um ingrediente de distância."
+      }
+    }
+  },
+  "systems": {
+    "lead": "Uma página para cada parte do jogo: como funciona, os guias que a explicam, as calculadoras e os rastreadores dela e as tabelas de dados por trás.",
+    "guides": "Guias",
+    "tools": "Calculadoras e rastreadores",
+    "sections": "No banco de dados",
+    "tables": "Tabelas de dados",
+    "partOf": "Faz parte de:",
+    "fromData": "Ver estas tabelas por sistema do jogo",
+    "count": {
+      "tables": "{count, plural, one {# tabela} other {# tabelas}}",
+      "guides": "{count, plural, one {# guia} other {# guias}}",
+      "tools": "{count, plural, one {# ferramenta} other {# ferramentas}}"
+    },
+    "items": {
+      "catching": {
+        "name": "Captura",
+        "blurb": "Pesca, caça a insetos e criaturas da praia."
+      },
+      "omni-gallery": {
+        "name": "Omnigaleria e Omnifólio",
+        "blurb": "Doar criaturas à Omnigaleria e completar o Omnifólio."
+      },
+      "farming": {
+        "name": "Cultivo",
+        "blurb": "Plantações, árvores e fertilizante."
+      },
+      "flowers": {
+        "name": "Flores",
+        "blurb": "Cruzamento de flores e cores."
+      },
+      "cooking": {
+        "name": "Culinária",
+        "blurb": "Culinária e pratos."
+      },
+      "crafting": {
+        "name": "Fabricação",
+        "blurb": "Fabricar móveis e juntar os materiais."
+      },
+      "neighbors": {
+        "name": "Vizinhos",
+        "blurb": "Amizade, presentes, pedidos, rotinas e lembranças."
+      },
+      "home": {
+        "name": "Casa",
+        "blurb": "Aprimoramentos da casa, Avaliação de Casa, recantos e tingimento de móveis."
+      },
+      "appearance": {
+        "name": "Aparência",
+        "blurb": "Roupas, penteados e tintura de cabelo."
+      },
+      "starsea-voyage": {
+        "name": "Passeio Estelar",
+        "blurb": "Navegar pelo Mar Estelar, astroilhas e companheiros."
+      },
+      "starsea-call": {
+        "name": "Chamado do Mar Estelar",
+        "blurb": "Os sorteios do Chamado do Mar Estelar, as tiragens e as trocas."
+      },
+      "luca-arbor": {
+        "name": "Árvore Luca",
+        "blurb": "A Árvore Luca, seus níveis e as Frutas Luca."
+      },
+      "weather-and-seasons": {
+        "name": "Clima e estações",
+        "blurb": "Clima, estações e eventos sazonais."
+      },
+      "money": {
+        "name": "Dinheiro e lojas",
+        "blurb": "Dindim, as outras moedas e as lojas."
+      },
+      "archiboos": {
+        "name": "Archiboos",
+        "blurb": "Os Archiboos e as lembranças de vizinhos que eles rendem."
+      },
+      "galactic-bazaar": {
+        "name": "Bazar Galáctico",
+        "blurb": "Jogo de ritmo, quiz e quiosque de prêmios."
+      },
+      "progress": {
+        "name": "Progresso",
+        "blurb": "Missões, tarefas diárias, conquistas, títulos, classes e ações."
       }
     }
   },
