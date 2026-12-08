@@ -113,6 +113,7 @@
     "recipes": "Recettes",
     "starsea": "Mer stellaire",
     "currencies": "Monnaies",
+    "shops": "Boutiques et monnaies",
     "data": "Données",
     "guides": "Guides",
     "tools": "Outils",
@@ -130,6 +131,7 @@
     "recipe": "Recette",
     "planetoid": "Planétoïde",
     "currency": "Monnaie",
+    "shop": "Boutique",
     "guide": "Guide"
   },
   "kindsPlural": {
@@ -142,6 +144,7 @@
     "recipe": "Recettes",
     "planetoid": "Planétoïdes",
     "currency": "Monnaies",
+    "shop": "Boutiques",
     "guide": "Guides"
   },
   "critterCategory": {
@@ -385,7 +388,7 @@
       "clothing": "hauts, chapeaux, chaussures",
       "recipes": "matériaux",
       "starsea": "biomes, apparitions",
-      "currencies": "boutiques, taux de change",
+      "shops": "articles, prix, monnaies",
       "calendar": "Anniversaires, saisons",
       "news": "Annonces officielles",
       "guides": "Bien débuter, astuces",
@@ -459,6 +462,10 @@
     "fewerOptions": "Afficher moins",
     "stationEmpty": "Rien d'enregistré ici pour l'instant",
     "markColumn": "Marquer",
+    "sectionTabs": {
+      "shops": "Boutiques",
+      "currencies": "Monnaies"
+    },
     "directories": {
       "neighbors": {
         "noun": "voisins",

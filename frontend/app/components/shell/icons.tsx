@@ -80,10 +80,10 @@ const PATHS: Record<IconName, ReactNode> = {
       <circle cx="16" cy="17" r="2" />
     </>
   ),
-  currencies: (
+  shops: (
     <>
-      <circle cx="9" cy="9.5" r="5.5" />
-      <path d="M14.2 7.6a5.5 5.5 0 1 1-6.6 6.6" transform="translate(1.5 1.5)" />
+      <path d="M4 9 5.5 4h13L20 9a2.67 2.67 0 0 1-5.33 0 2.67 2.67 0 0 1-5.34 0A2.67 2.67 0 0 1 4 9z" />
+      <path d="M5.5 13.5V19a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-5.5M10 20v-4.5h4V20" />
     </>
   ),
   clothing: (

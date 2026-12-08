@@ -113,6 +113,7 @@
     "recipes": "Tarifler",
     "starsea": "Yıldız Denizi",
     "currencies": "Para Birimleri",
+    "shops": "Dükkânlar ve Para Birimleri",
     "data": "Veriler",
     "guides": "Rehberler",
     "tools": "Araçlar",
@@ -130,6 +131,7 @@
     "recipe": "Tarif",
     "planetoid": "Gezegencik",
     "currency": "Para Birimi",
+    "shop": "Dükkân",
     "guide": "Rehber"
   },
   "kindsPlural": {
@@ -142,6 +144,7 @@
     "recipe": "Tarifler",
     "planetoid": "Gezegencikler",
     "currency": "Para Birimleri",
+    "shop": "Dükkânlar",
     "guide": "Rehberler"
   },
   "critterCategory": {
@@ -385,7 +388,7 @@
       "clothing": "üst giyim, şapka, ayakkabı",
       "recipes": "malzemeler",
       "starsea": "biyomlar, canlılar",
-      "currencies": "dükkânlar, takas oranları",
+      "shops": "ürünler, fiyatlar, para birimleri",
       "calendar": "Doğum günleri, mevsimler",
       "news": "Resmi duyurular",
       "guides": "Başlangıç, ipuçları",
@@ -459,6 +462,10 @@
     "fewerOptions": "Daha az göster",
     "stationEmpty": "Burada henüz kayıt yok",
     "markColumn": "İşaret",
+    "sectionTabs": {
+      "shops": "Dükkânlar",
+      "currencies": "Para Birimleri"
+    },
     "directories": {
       "neighbors": {
         "noun": "komşu",

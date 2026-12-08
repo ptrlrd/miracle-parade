@@ -28,10 +28,12 @@ import {
 } from "@/app/components/ui";
 import { HTML_LANG } from "@/i18n/locales";
 import { cn } from "@/lib/cn";
+import { UNCOLLECTED_SEGMENTS } from "@/lib/entity-links";
 import { BrowseGrid, BrowseTable } from "./BrowseResults";
 import { FacetPanel } from "./FacetPanel";
 import { HoverPreview, LinkPreviewContext, useHoverPreview } from "./HoverPreview";
 import { CloseIcon, FilterIcon, GridIcon, LineIcon, ListIcon, SearchIcon } from "./icons";
+import { SectionTabs } from "./SectionTabs";
 import { StarseaLine } from "./StarseaLine";
 import {
   activeFilterCount,
@@ -228,6 +230,7 @@ function BrowseView({
 
   return (
     <div className="container-page pt-5 sm:pt-8">
+      <SectionTabs segment={config.segment} />
       <div className={cn("sheet flex flex-col gap-4 p-3.5 sm:p-[1.625rem]", SECTION_CLASS[config.segment])}>
         <header className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
           <div className="min-w-0">
@@ -239,7 +242,7 @@ function BrowseView({
           </div>
           <p role="status" className="flex shrink-0 flex-wrap items-center gap-1.5 text-small">
             <Badge className="px-2.5 py-0.5 text-small">{countText}</Badge>
-            {config.segment !== "currencies" && (
+            {!UNCOLLECTED_SEGMENTS.includes(config.segment) && (
               <Badge className="px-2.5 py-0.5 text-small">
                 <FoundCount ids={shownIds} /> {plate("foundLabel")}
               </Badge>

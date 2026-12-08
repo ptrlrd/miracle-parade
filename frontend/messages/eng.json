@@ -169,6 +169,7 @@
     "recipes": "Recipes",
     "starsea": "Starsea",
     "currencies": "Currencies",
+    "shops": "Shops & Currencies",
     "data": "Data",
     "guides": "Guides",
     "tools": "Tools",
@@ -186,6 +187,7 @@
     "recipe": "Recipe",
     "planetoid": "Planetoid",
     "currency": "Currency",
+    "shop": "Shop",
     "guide": "Guide"
   },
   "kindsPlural": {
@@ -198,6 +200,7 @@
     "recipe": "Recipes",
     "planetoid": "Planetoids",
     "currency": "Currencies",
+    "shop": "Shops",
     "guide": "Guides"
   },
   "critterCategory": {
@@ -242,7 +245,9 @@
     "usedIn": "Used in recipes",
     "craftedFrom": "Crafted from",
     "spawnsHere": "Creatures found here",
-    "foundHere": "Forage found here"
+    "foundHere": "Forage found here",
+    "runs": "Runs",
+    "acceptedAt": "Shops that take it"
   },
   "changeType": {
     "added": "Added",
@@ -441,7 +446,7 @@
       "clothing": "tops, hats, shoes",
       "recipes": "materials",
       "starsea": "biomes, spawns",
-      "currencies": "shops, exchange rates",
+      "shops": "stock, prices, currencies",
       "calendar": "Birthdays, seasons",
       "news": "Official announcements",
       "guides": "Getting started, tips",
@@ -515,6 +520,10 @@
     "fewerOptions": "Show fewer",
     "stationEmpty": "Nothing recorded here yet",
     "markColumn": "Mark",
+    "sectionTabs": {
+      "shops": "Shops",
+      "currencies": "Currencies"
+    },
     "directories": {
       "neighbors": {
         "noun": "neighbors",
@@ -550,6 +559,11 @@
         "noun": "currencies",
         "intro": "Every currency in Petit Planet: what it is, where you spend it and what it exchanges for.",
         "searchPlaceholder": "Search currencies"
+      },
+      "shops": {
+        "noun": "shops",
+        "intro": "Every shop in Petit Planet: who keeps it, which currency it takes and everything it stocks.",
+        "searchPlaceholder": "Search shops"
       }
     },
     "labels": {
@@ -593,7 +607,9 @@
       "materials": "Materials",
       "material": "Uses material",
       "critters": "Creatures",
-      "forage": "Forage"
+      "forage": "Forage",
+      "keeper": "Keeper",
+      "currencies": "Currency"
     },
     "showMore": "Show more ({count} left)"
   },
@@ -664,6 +680,9 @@
     "whereTitle": "Where to find it",
     "whenTitle": "When it appears",
     "livesTitle": "What lives here",
+    "keeper": "Keeper",
+    "currency": "Currency",
+    "stock": "Stock",
     "material": "Material",
     "quantity": "Quantity",
     "varies": "Varies, see below",
@@ -684,6 +703,7 @@
       "planetoid": "<b>{name}</b> is a {biome} planetoid in the Starsea of <i>Petit Planet</i>.",
       "planetoidPlain": "<b>{name}</b> is a place in the Starsea of <i>Petit Planet</i>.",
       "currency": "<b>{name}</b> is a currency in <i>Petit Planet</i>.",
+      "shop": "<b>{name}</b> is a shop in <i>Petit Planet</i>.",
       "foundOn": "It can be found on <places></places>.",
       "sells": "It sells for {price}.",
       "birthday": "Their birthday is {date}.",

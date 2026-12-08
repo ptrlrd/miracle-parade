@@ -118,6 +118,7 @@
     "gallery": "オムニ図鑑",
     "starsea": "星の海",
     "currencies": "通貨",
+    "shops": "ショップと通貨",
     "changelog": "更新履歴"
   },
   "common": {
@@ -204,6 +205,7 @@
     "recipe": "レシピ",
     "planetoid": "小惑星",
     "currency": "通貨",
+    "shop": "ショップ",
     "guide": "ガイド"
   },
   "kindsPlural": {
@@ -216,6 +218,7 @@
     "recipe": "レシピ",
     "planetoid": "小惑星",
     "currency": "通貨",
+    "shop": "ショップ",
     "guide": "ガイド"
   },
   "critterCategory": {
@@ -278,7 +281,7 @@
       "clothing": "トップス、ぼうし、くつ",
       "recipes": "素材",
       "starsea": "環境、生き物",
-      "currencies": "ショップ、交換レート",
+      "shops": "品ぞろえ、価格、通貨",
       "calendar": "誕生日、季節",
       "news": "公式のお知らせ",
       "guides": "はじめかた、コツ",
@@ -345,6 +348,10 @@
     "fewerOptions": "たたむ",
     "stationEmpty": "まだ記録がありません",
     "markColumn": "マーク",
+    "sectionTabs": {
+      "shops": "ショップ",
+      "currencies": "通貨"
+    },
     "directories": {
       "neighbors": {
         "noun": "ご近所さん",
@@ -380,6 +387,11 @@
         "noun": "種",
         "intro": "プチプラネットのすべての通貨。使い道、使える場所、交換先がわかります。",
         "searchPlaceholder": "通貨を検索"
+      },
+      "shops": {
+        "noun": "店",
+        "intro": "プチプラネットのすべてのショップ。店主、使える通貨、品ぞろえがわかります。",
+        "searchPlaceholder": "ショップを検索"
       }
     },
     "labels": {
@@ -423,7 +435,9 @@
       "crafts": "作れるもの",
       "material": "使う素材",
       "critters": "生き物",
-      "forage": "採集物"
+      "forage": "採集物",
+      "keeper": "店主",
+      "currencies": "通貨"
     },
     "sortedAscending": "昇順で並び替え中",
     "sortedDescending": "降順で並び替え中",
@@ -458,7 +472,9 @@
     "usedIn": "使用するレシピ",
     "craftedFrom": "作成レシピ",
     "spawnsHere": "ここに出現する生き物",
-    "foundHere": "ここで採れるもの"
+    "foundHere": "ここで採れるもの",
+    "runs": "営んでいるショップ",
+    "acceptedAt": "使えるショップ"
   },
   "furnitureCategory": {
     "basic": "家具・ベーシック",
@@ -555,6 +571,9 @@
     "whereTitle": "見つかる場所",
     "whenTitle": "出現する時期",
     "livesTitle": "ここで出会えるもの",
+    "keeper": "店主",
+    "currency": "通貨",
+    "stock": "品ぞろえ",
     "material": "素材",
     "quantity": "数",
     "varies": "条件により異なります(下記)",
@@ -575,6 +594,7 @@
       "planetoid": "<b>{name}</b>は<i>Petit Planet</i>のスターシーにある、環境が「{biome}」の小惑星です。",
       "planetoidPlain": "<b>{name}</b>は<i>Petit Planet</i>のスターシーにある場所です。",
       "currency": "<b>{name}</b>は<i>プチプラネット</i>の通貨です。",
+      "shop": "<b>{name}</b>は<i>プチプラネット</i>のショップです。",
       "foundOn": "<places></places>で見つかります。",
       "sells": "売値は{price}です。",
       "birthday": "誕生日は{date}です。",

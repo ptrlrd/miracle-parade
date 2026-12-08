@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { hourLabel } from "@/app/components/home/today";
 import { chipClasses, MarkGlyph, Rarity, Select } from "@/app/components/ui";
 import { cn } from "@/lib/cn";
+import { UNCOLLECTED_SEGMENTS } from "@/lib/entity-links";
 import { CheckIcon, ChevronIcon } from "./icons";
 import { HOUR_NOW, resolveHour } from "./state";
 import type { BrowseConfig, BrowseOption, BrowseState, FoundFilter, HourFilter } from "./types";
@@ -226,7 +227,7 @@ export function FacetPanel({
           </Select>
         </Group>
       )}
-      {config.segment !== "currencies" && (
+      {!UNCOLLECTED_SEGMENTS.includes(config.segment) && (
         <Group
           id={`${idPrefix}-found`}
           label={bs("labels.found")}

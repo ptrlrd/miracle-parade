@@ -265,6 +265,8 @@ export const BACKLINK_RELATIONS = [
   "craftedFrom",
   "spawnsHere",
   "foundHere",
+  "runs",
+  "acceptedAt",
 ] as const;
 export type BacklinkRelation = (typeof BACKLINK_RELATIONS)[number];
 
@@ -286,6 +288,8 @@ export async function getBacklinks(ref: EntityRef): Promise<BacklinkGroup[]> {
     craftedFrom: PUBLIC.recipe.filter((r) => r.output && sameRef(r.output, ref)),
     spawnsHere: PUBLIC.critter.filter((c) => c.spawn.some((rule) => has(rule.biomes))),
     foundHere: PUBLIC.forage.filter((f) => has(f.locations)),
+    runs: PUBLIC.shop.filter((shop) => shop.keeper && sameRef(shop.keeper, ref)),
+    acceptedAt: PUBLIC.shop.filter((shop) => has(shop.currencies)),
   };
   return BACKLINK_RELATIONS.map((relation) => ({
     relation,

@@ -8,6 +8,7 @@ export const ROUTE_SEGMENTS = [
   "recipes",
   "starsea",
   "currencies",
+  "shops",
 ] as const;
 export type RouteSegment = (typeof ROUTE_SEGMENTS)[number];
 
@@ -23,6 +24,7 @@ export const KIND_SEGMENT: Record<EntityKind, RouteSegment> = {
   recipe: "recipes",
   planetoid: "starsea",
   currency: "currencies",
+  shop: "shops",
 };
 
 export const SEGMENT_KINDS: Record<RouteSegment, EntityKind[]> = {
@@ -33,6 +35,7 @@ export const SEGMENT_KINDS: Record<RouteSegment, EntityKind[]> = {
   recipes: ["recipe"],
   starsea: ["planetoid"],
   currencies: ["currency"],
+  shops: ["shop"],
 };
 
 export const KIND_LABEL: Record<EntityKind, string> = {
@@ -45,6 +48,7 @@ export const KIND_LABEL: Record<EntityKind, string> = {
   recipe: "Recipe",
   planetoid: "Planetoid",
   currency: "Currency",
+  shop: "Shop",
 };
 
 export const KIND_LABEL_PLURAL: Record<EntityKind, string> = {
@@ -57,7 +61,27 @@ export const KIND_LABEL_PLURAL: Record<EntityKind, string> = {
   recipe: "Recipes",
   planetoid: "Planetoids",
   currency: "Currencies",
+  shop: "Shops",
 };
+
+export const UNCOLLECTED_SEGMENTS: readonly RouteSegment[] = ["currencies", "shops"];
+export const UNCOLLECTED_KINDS: readonly EntityKind[] = UNCOLLECTED_SEGMENTS.flatMap(
+  (segment) => SEGMENT_KINDS[segment],
+);
+export const UNTRACKED_SEGMENTS: readonly RouteSegment[] = ["starsea", ...UNCOLLECTED_SEGMENTS];
+
+export const SHOP_TABS = ["shops", "currencies"] as const satisfies readonly RouteSegment[];
+export type ShopTab = (typeof SHOP_TABS)[number];
+
+export function isShopTab(segment: RouteSegment): segment is ShopTab {
+  return (SHOP_TABS as readonly RouteSegment[]).includes(segment);
+}
+
+export function sectionTitleKey(
+  segment: RouteSegment,
+): `nav.${Exclude<RouteSegment, "shops">}` | "kindsPlural.shop" {
+  return segment === "shops" ? "kindsPlural.shop" : `nav.${segment}`;
+}
 
 export function kindHref(kind: EntityKind): string {
   return `/${KIND_SEGMENT[kind]}`;
@@ -76,6 +100,7 @@ export const SECTION_LETTER: Record<RouteSegment, string> = {
   recipes: "R",
   starsea: "S",
   currencies: "M",
+  shops: "H",
 };
 
 export function catalogLabel(catalogNo: number): string {
@@ -93,7 +118,7 @@ export const NAV_SECTIONS = [
   { key: "clothing", href: "/clothing" },
   { key: "recipes", href: "/recipes" },
   { key: "starsea", href: "/starsea" },
-  { key: "currencies", href: "/currencies" },
+  { key: "shops", href: "/shops" },
   { key: "calendar", href: "/calendar" },
   { key: "news", href: "/news" },
   { key: "data", href: "/data" },

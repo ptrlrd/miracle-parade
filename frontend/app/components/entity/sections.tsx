@@ -20,7 +20,7 @@ import {
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
-import { entityHref, KIND_SEGMENT, kindHref } from "@/lib/entity-links";
+import { entityHref, KIND_SEGMENT, kindHref, sectionTitleKey } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
 import { artSource } from "@/lib/placeholder-art";
 import {
@@ -90,7 +90,7 @@ export function Crumbs({ entity }: { entity: Entity }) {
         {sep}
         <li className="shrink-0">
           <Link href={kindHref(entity.kind)} className={crumb}>
-            {t(`nav.${segment}`)}
+            {t(sectionTitleKey(segment))}
           </Link>
         </li>
         {segment === "gallery" && (

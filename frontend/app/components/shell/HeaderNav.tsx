@@ -4,12 +4,14 @@ import { Suspense } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
+import { UNCOLLECTED_SEGMENTS } from "@/lib/entity-links";
 import { isActive, NAV_ITEMS } from "./nav";
 import { useShellStrings } from "./strings";
 
+const UNCOLLECTED: readonly string[] = UNCOLLECTED_SEGMENTS;
 const BAR_ITEMS = NAV_ITEMS.filter(
   (item) =>
-    item.key !== "home" && item.key !== "clothing" && item.key !== "currencies" && item.key !== "guides" && item.key !== "tools" && item.key !== "changelog",
+    item.key !== "home" && item.key !== "clothing" && !UNCOLLECTED.includes(item.key) && item.key !== "guides" && item.key !== "tools" && item.key !== "changelog",
 );
 
 function Links({ pathname }: { pathname: string | null }) {

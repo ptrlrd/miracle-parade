@@ -9,6 +9,7 @@ import { furniture } from "./furniture";
 import { neighbors } from "./neighbors";
 import { planetoids } from "./planetoids";
 import { recipes } from "./recipes";
+import { shops } from "./shops";
 
 export { updates } from "./updates";
 
@@ -22,6 +23,7 @@ export const FIXTURES: { [K in EntityKind]: EntityByKind[K][] } = {
   recipe: recipes,
   planetoid: planetoids,
   currency: currencies,
+  shop: shops,
 };
 
 for (const kinds of Object.values(SEGMENT_KINDS)) {

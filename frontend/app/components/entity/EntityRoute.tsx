@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/locales";
 import { cn } from "@/lib/cn";
-import { entityHref, KIND_SEGMENT } from "@/lib/entity-links";
+import { entityHref, KIND_SEGMENT, sectionTitleKey } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
 import { absoluteUrl, GAME_NAME, jsonLd, localePath } from "@/lib/seo";
 import { fullIcon } from "@/lib/site";
@@ -55,7 +55,7 @@ async function Breadcrumbs({ entity }: { entity: Entity }) {
   const segment = KIND_SEGMENT[entity.kind];
   const trail = [
     { name: t("seo.home"), href: "/" },
-    { name: t(`nav.${segment}`), href: `/${segment}` },
+    { name: t(sectionTitleKey(segment)), href: `/${segment}` },
     { name: localize(entity.name, locale), href: entityHref(entity) },
   ];
   const name = localize(entity.name, locale);

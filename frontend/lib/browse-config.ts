@@ -44,6 +44,7 @@ import {
   type Planetoid,
   type Recipe,
   type Season,
+  type Shop,
   type Weather,
 } from "@/types/game-data";
 
@@ -720,6 +721,31 @@ const currencies: DirectoryDef<Currency> = {
   columns: [{ field: "where", stack: true }],
 };
 
+const shops: DirectoryDef<Shop> = {
+  segment: "shops",
+  facets: [],
+  fields: [
+    {
+      key: "keeper",
+      label: "keeper",
+      value: (shop, ctx) => (shop.keeper ? links([shop.keeper], ctx) : NONE),
+    },
+    { key: "currencies", label: "currencies", value: (shop, ctx) => links(shop.currencies, ctx) },
+  ],
+  sortValues: {},
+  sorts: [],
+  plate: [{ left: ["keeper"] }, { left: ["currencies"] }],
+  preview: { tags: [], facts: ["keeper", "currencies"] },
+  columns: [
+    { field: "keeper", stack: true },
+    { field: "currencies", stack: true },
+  ],
+  keywords: (shop, ctx) =>
+    [...(shop.keeper ? [shop.keeper] : []), ...shop.currencies].map((ref) =>
+      localize(ctx.get(ref)?.name, ctx.locale),
+    ),
+};
+
 export interface DirectoryEntities {
   neighbors: Neighbor;
   gallery: GalleryEntity;
@@ -728,6 +754,7 @@ export interface DirectoryEntities {
   recipes: Recipe;
   starsea: Planetoid;
   currencies: Currency;
+  shops: Shop;
 }
 
 export const DIRECTORIES: { [S in RouteSegment]: DirectoryDef<DirectoryEntities[S]> } = {
@@ -738,6 +765,7 @@ export const DIRECTORIES: { [S in RouteSegment]: DirectoryDef<DirectoryEntities[
   recipes,
   starsea,
   currencies,
+  shops,
 };
 
 function normalize(value: string): string {

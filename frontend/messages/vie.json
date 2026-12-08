@@ -113,6 +113,7 @@
     "recipes": "Công thức",
     "starsea": "Biển Sao",
     "currencies": "Tiền tệ",
+    "shops": "Cửa hàng và tiền tệ",
     "data": "Dữ liệu",
     "guides": "Hướng dẫn",
     "tools": "Công cụ",
@@ -130,6 +131,7 @@
     "recipe": "Công thức",
     "planetoid": "Tiểu hành tinh",
     "currency": "Tiền tệ",
+    "shop": "Cửa hàng",
     "guide": "Hướng dẫn"
   },
   "kindsPlural": {
@@ -142,6 +144,7 @@
     "recipe": "Công thức",
     "planetoid": "Tiểu hành tinh",
     "currency": "Tiền tệ",
+    "shop": "Cửa hàng",
     "guide": "Hướng dẫn"
   },
   "critterCategory": {
@@ -385,7 +388,7 @@
       "clothing": "áo, mũ, giày",
       "recipes": "nguyên liệu",
       "starsea": "quần xã, sinh vật",
-      "currencies": "cửa hàng, tỷ giá quy đổi",
+      "shops": "mặt hàng, giá, tiền tệ",
       "calendar": "Sinh nhật, các mùa",
       "news": "Thông báo chính thức",
       "guides": "Bắt đầu chơi, mẹo",
@@ -459,6 +462,10 @@
     "fewerOptions": "Thu gọn",
     "stationEmpty": "Chưa ghi nhận gì ở đây",
     "markColumn": "Đánh dấu",
+    "sectionTabs": {
+      "shops": "Cửa hàng",
+      "currencies": "Tiền tệ"
+    },
     "directories": {
       "neighbors": {
         "noun": "hàng xóm",

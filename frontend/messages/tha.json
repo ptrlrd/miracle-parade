@@ -113,6 +113,7 @@
     "recipes": "สูตร",
     "starsea": "ทะเลดาว",
     "currencies": "สกุลเงิน",
+    "shops": "ร้านค้าและสกุลเงิน",
     "data": "ข้อมูล",
     "guides": "คู่มือ",
     "tools": "เครื่องมือ",
@@ -130,6 +131,7 @@
     "recipe": "สูตร",
     "planetoid": "ดาวเคราะห์น้อย",
     "currency": "สกุลเงิน",
+    "shop": "ร้านค้า",
     "guide": "คู่มือ"
   },
   "kindsPlural": {
@@ -142,6 +144,7 @@
     "recipe": "สูตร",
     "planetoid": "ดาวเคราะห์น้อย",
     "currency": "สกุลเงิน",
+    "shop": "ร้านค้า",
     "guide": "คู่มือ"
   },
   "critterCategory": {
@@ -385,7 +388,7 @@
       "clothing": "เสื้อ หมวก รองเท้า",
       "recipes": "วัสดุ",
       "starsea": "ภูมิประเทศ สิ่งที่ปรากฏ",
-      "currencies": "ร้านค้า, อัตราแลกเปลี่ยน",
+      "shops": "สินค้า, ราคา, สกุลเงิน",
       "calendar": "วันเกิด ฤดูกาล",
       "news": "ประกาศทางการ",
       "guides": "เริ่มต้นเล่น เคล็ดลับ",
@@ -459,6 +462,10 @@
     "fewerOptions": "แสดงน้อยลง",
     "stationEmpty": "ที่นี่ยังไม่มีบันทึก",
     "markColumn": "ทำเครื่องหมาย",
+    "sectionTabs": {
+      "shops": "ร้านค้า",
+      "currencies": "สกุลเงิน"
+    },
     "directories": {
       "neighbors": {
         "noun": "คน",

@@ -113,6 +113,7 @@
     "recipes": "配方",
     "starsea": "星海",
     "currencies": "貨幣",
+    "shops": "商店與貨幣",
     "data": "資料",
     "guides": "攻略",
     "tools": "工具",
@@ -130,6 +131,7 @@
     "recipe": "配方",
     "planetoid": "小行星",
     "currency": "貨幣",
+    "shop": "商店",
     "guide": "攻略"
   },
   "kindsPlural": {
@@ -142,6 +144,7 @@
     "recipe": "配方",
     "planetoid": "小行星",
     "currency": "貨幣",
+    "shop": "商店",
     "guide": "攻略"
   },
   "critterCategory": {
@@ -385,7 +388,7 @@
       "clothing": "上身、帽子、鞋子",
       "recipes": "素材",
       "starsea": "環境、出沒生物",
-      "currencies": "商店、兌換比例",
+      "shops": "商品、價格、貨幣",
       "calendar": "生日、季節",
       "news": "官方公告",
       "guides": "新手入門、小技巧",
@@ -459,6 +462,10 @@
     "fewerOptions": "顯示較少",
     "stationEmpty": "這裡還沒有任何紀錄",
     "markColumn": "標記",
+    "sectionTabs": {
+      "shops": "商店",
+      "currencies": "貨幣"
+    },
     "directories": {
       "neighbors": {
         "noun": "位友鄰",

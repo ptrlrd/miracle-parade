@@ -7,11 +7,10 @@ import { DATABASE_NAV } from "@/app/components/shell/nav";
 import { SectionMark } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import type { SectionCounts } from "@/lib/api";
-import { SEGMENT_KINDS, type RouteSegment } from "@/lib/entity-links";
+import { SEGMENT_KINDS, UNTRACKED_SEGMENTS } from "@/lib/entity-links";
 
-const UNTRACKED: readonly RouteSegment[] = ["starsea", "currencies"];
 const MIN_SHARE = 0.02;
-const SECTIONS = DATABASE_NAV.filter((section) => !UNTRACKED.includes(section.key));
+const SECTIONS = DATABASE_NAV.filter((section) => !UNTRACKED_SEGMENTS.includes(section.key));
 
 export function Bar({ found, total, label }: { found: number; total: number; label: string }) {
   const share = total > 0 && found > 0 ? Math.max(MIN_SHARE, Math.min(1, found / total)) : 0;

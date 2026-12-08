@@ -27,7 +27,7 @@ import type { TodayNeighbor } from "@/app/components/home/today";
 import SearchTrigger from "@/app/components/search/SearchTrigger";
 import { ChangeList, Icon } from "@/app/components/shell";
 import SiteChangeList from "@/app/components/shell/SiteChangeList";
-import { COMMUNITY_NAV, NAV_TILE } from "@/app/components/shell/nav";
+import { COMMUNITY_NAV, DATABASE_NAV, NAV_TILE } from "@/app/components/shell/nav";
 import { IconTile, LeafHeading, SectionMark } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { MOBAI_ICON_URL } from "@/lib/site";
@@ -41,7 +41,9 @@ import {
 } from "@/lib/api";
 import {
   entityHref,
+  isShopTab,
   ROUTE_SEGMENTS,
+  SHOP_TABS,
   type RouteSegment,
 } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
@@ -113,6 +115,7 @@ export default async function HomePage() {
     recipes,
     planetoids,
     currencies,
+    shops,
     updates,
   ] = await Promise.all([
     listEntities("neighbor"),
@@ -122,6 +125,7 @@ export default async function HomePage() {
     listEntities("recipe"),
     listEntities("planetoid"),
     listEntities("currency"),
+    listEntities("shop"),
     listUpdates({ limit: RECENT_UPDATES }),
   ]);
   const [codeGuide, bannerGuide, siteChanges] = await Promise.all([
@@ -161,6 +165,7 @@ export default async function HomePage() {
     recipes,
     starsea: planetoids,
     currencies,
+    shops,
   };
   const everything = ROUTE_SEGMENTS.flatMap((segment) => bySegment[segment]);
   const unknownPages = everything.filter(hasUnknown).length;
@@ -217,10 +222,12 @@ export default async function HomePage() {
             icon={Compass}
           />
           <ul className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
-            {ROUTE_SEGMENTS.map((segment) => {
-              const first = [...bySegment[segment]].sort(
-                (a, b) => a.catalogNo - b.catalogNo,
-              )[0];
+            {DATABASE_NAV.map(({ key: segment }) => {
+              const listed = (isShopTab(segment) ? SHOP_TABS : [segment]).flatMap(
+                (part) => bySegment[part],
+              );
+              const first =
+                [...bySegment[segment]].sort((a, b) => a.catalogNo - b.catalogNo)[0] ?? listed[0];
               return (
                 <li key={segment}>
                   <Link href={`/${segment}`} className={tile}>
@@ -234,7 +241,7 @@ export default async function HomePage() {
                     <span className="min-w-0">
                       <span className={tileName}>{t(`nav.${segment}`)}</span>
                       <span className={tileNote}>
-                        {t("home.pages", { count: bySegment[segment].length })}
+                        {t("home.pages", { count: listed.length })}
                         <span className="max-sm:hidden">
                           <span aria-hidden> · </span>
                           {t(`home.tileBlurb.${segment}`)}

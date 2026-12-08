@@ -113,6 +113,7 @@
     "recipes": "Rezepte",
     "starsea": "Sternenmeer",
     "currencies": "Währungen",
+    "shops": "Läden & Währungen",
     "data": "Daten",
     "guides": "Guides",
     "tools": "Tools",
@@ -130,6 +131,7 @@
     "recipe": "Rezept",
     "planetoid": "Planetoid",
     "currency": "Währung",
+    "shop": "Laden",
     "guide": "Guide"
   },
   "kindsPlural": {
@@ -142,6 +144,7 @@
     "recipe": "Rezepte",
     "planetoid": "Planetoiden",
     "currency": "Währungen",
+    "shop": "Läden",
     "guide": "Guides"
   },
   "critterCategory": {
@@ -385,7 +388,7 @@
       "clothing": "Oberteile, Hüte, Schuhe",
       "recipes": "Materialien",
       "starsea": "Biome, Vorkommen",
-      "currencies": "Läden, Wechselkurse",
+      "shops": "Sortiment, Preise, Währungen",
       "calendar": "Geburtstage, Saisons",
       "news": "Offizielle Ankündigungen",
       "guides": "Erste Schritte, Tipps",
@@ -459,6 +462,10 @@
     "fewerOptions": "Weniger anzeigen",
     "stationEmpty": "Hier ist noch nichts erfasst",
     "markColumn": "Markieren",
+    "sectionTabs": {
+      "shops": "Läden",
+      "currencies": "Währungen"
+    },
     "directories": {
       "neighbors": {
         "noun": "Nachbarn",
