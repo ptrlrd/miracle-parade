@@ -6,6 +6,13 @@
       {
         "date": "2026-12-09",
         "title": {
+          "eng": "The privacy page now says how your optional player name, UID, server and Star Code are kept"
+        },
+        "href": "/privacy"
+      },
+      {
+        "date": "2026-12-09",
+        "title": {
           "eng": "Your account can keep your player name, UID, server and Star Code, and fills them in when you list your planet"
         },
         "href": "/account"

@@ -42,7 +42,7 @@
     "whatTitle": "Hesap ne işe yarar",
     "whatEdit": "Herhangi bir sayfa için düzenleme veya yeni bir sayfa önermek. Her öneri yayınlanmadan önce bir editör tarafından kontrol edilir.",
     "whatLists": "Gezegenini takip etmek: adı, komşuların ve buldukların, oturum açtığın her cihazda.",
-    "kept": "Discord adını, rolünü ve buraya kaydettiğin gezegen bilgilerini saklarız.",
+    "kept": "Discord adını, rolünü ve buraya kaydettiğin gezegen bilgilerini saklarız. Oyuncu adını, UID'ni, sunucunu veya Yıldız Kodunu kaydedersen bunları da saklarız ve yalnızca sen görebilirsin.",
     "toContribute": "Katkı sayfalarına git",
     "unavailable": "Oturum açma hizmetine şu anda ulaşılamıyor.",
     "planetTitle": "Gezegenim",
@@ -1000,6 +1000,10 @@
     "browser": {
       "title": "Listelerin",
       "body": "Bulundu olarak işaretlediklerin, gezegeninin adı, seçtiğin gezegen ve günlük listen, cihazlar arasında seninle gelsin diye hesabına kaydedilir; başka kimse göremez. Oturumun açıkken bir kopyası tarayıcında tutulur ve oturumu kapattığında silinir. Sıfırlama hatırlatıcılarını açarsan, o cihaza bildirim göndermek için tarayıcının bize verdiği adresi saklarız ve hatırlatıcıları kapattığında sileriz."
+    },
+    "player": {
+      "title": "Oyun içi bilgilerin",
+      "body": "Oyuncu adı, UID, sunucu ve Yıldız Kodu isteğe bağlıdır. Bunları hesap sayfanda veya Discord botumuz Mobai'nin /profile komutuyla kaydedersen hesabınla birlikte saklanır ve yalnızca sen görebilirsin. Buraya hiç giriş yapmadan Discord'dan kaydedersen hesabın Discord kimliğin ve kullanıcı adınla oluşturulur. Formu boşaltmak bunları siler."
     },
     "signIn": {
       "title": "Oturum açma",

@@ -2,15 +2,22 @@ import uuid
 from typing import Any, Literal
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Path, Query, Request
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from sqlalchemy.orm import Session
 
 from app import metrics
 from app.config import get_settings
 from app.db import get_session
-from app.deps import create_limiter, read_limiter, require_actor, require_writer_request
-from app.services import collections, editing, insights, notify, stats
-from app.services.editing import Actor
+from app.deps import (
+    create_limiter,
+    read_limiter,
+    require_actor,
+    require_writer_request,
+    write_limiter,
+)
+from app.routes.auth import PlayerIn
+from app.services import collections, editing, insights, notify, players, stats
+from app.services.editing import Actor, Invalid
 
 router = APIRouter(prefix="/api/editor", tags=["editor"])
 
@@ -114,6 +121,65 @@ def discord_collection(
     if found is None:
         raise HTTPException(404, "No account for that Discord user.")
     return found
+
+
+DISCORD_ID = r"^[A-Za-z0-9_-]{2,40}$"
+
+
+class DiscordPlayerIn(BaseModel):
+    username: str = Field("", max_length=players.USERNAME_MAX)
+    player: PlayerIn = Field(default_factory=lambda: PlayerIn())
+
+
+def _readable(wrong: ValidationError) -> str:
+    first = wrong.errors()[0]
+    message = str(first.get("msg", "")).removeprefix("Value error, ")
+    field = ".".join(str(part) for part in first.get("loc", ()))
+    return message if "ctx" in first and "error" in first["ctx"] else f"{field}: {message}"
+
+
+@router.get(
+    "/players/discord/{discord_id}",
+    description="The in-game details one Discord user saved. "
+    "Only API keys with the profile:write scope may ask.",
+)
+def discord_player(
+    discord_id: str = Path(pattern=DISCORD_ID),
+    actor: Actor = Depends(require_actor),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    players.require_profile_bot(actor)
+    read_limiter.check(f"players:{actor.user_id}", players.LOOKUPS_PER_MINUTE)
+    return players.player_for_discord(db, actor, discord_id)
+
+
+@router.post(
+    "/players/discord/{discord_id}",
+    description="Save the in-game details of one Discord user, making their account when needed. "
+    "Only API keys with the profile:write scope may save.",
+)
+def save_discord_player(
+    body: dict[str, Any],
+    discord_id: str = Path(pattern=DISCORD_ID),
+    actor: Actor = Depends(require_actor),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    players.require_profile_bot(actor)
+    write_limiter.check(f"players:{discord_id}", players.SAVES_PER_MINUTE)
+    try:
+        checked = DiscordPlayerIn.model_validate(body)
+    except ValidationError as wrong:
+        raise Invalid(_readable(wrong)) from wrong
+    username = checked.username.strip() or discord_id
+    saved = players.save_for_discord(
+        db,
+        actor,
+        discord_id,
+        username=username,
+        player=checked.player.model_dump(by_alias=True),
+    )
+    db.commit()
+    return saved
 
 
 class BotServerIn(StrictModel):

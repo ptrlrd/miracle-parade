@@ -21,7 +21,7 @@ from app.kinds import ENTITY_KINDS
 from app.models import PushSubscription
 from app.security import new_token, same, sign_oauth_state, sign_session, unsign_oauth_state
 from app.services import auth as auth_service
-from app.services import friends, push
+from app.services import friends, players, push
 from app.services.editing import Invalid
 
 router = APIRouter(prefix="/api", tags=["auth"])
@@ -165,9 +165,6 @@ class PlanetIn(BaseModel):
         return value
 
 
-PLAYER_FIELDS = ("name", "uid", "server", "starCode")
-
-
 def _planet(stored: dict[str, Any]) -> dict[str, Any]:
     profile = {
         "name": stored.get("name", ""),
@@ -179,9 +176,9 @@ def _planet(stored: dict[str, Any]) -> dict[str, Any]:
     choices = {key: character[key] for key in CHARACTER_CHOICES if (character or {}).get(key)}
     if character and (character.get("pieces") or choices):
         profile["character"] = {"pieces": character.get("pieces") or {}, **choices}
-    player = stored.get("player")
+    player = players.stored_player(stored)
     if player:
-        profile["player"] = {key: player.get(key, "") for key in PLAYER_FIELDS}
+        profile["player"] = player
     return profile
 
 
@@ -306,9 +303,7 @@ def save_planet(
         ),
     }
     player = body.player.model_dump(by_alias=True) if body.player else stored.get("player")
-    if player and any(player.values()):
-        planet["player"] = player
-    principal.user.planet = planet
+    principal.user.planet = players.with_player(planet, player)
     db.commit()
     return _planet(principal.user.planet)
 

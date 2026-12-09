@@ -42,7 +42,7 @@
     "whatTitle": "Wofür ein Konto gut ist",
     "whatEdit": "Änderungen an jeder Seite oder eine neue Seite vorschlagen. Ein Editor prüft jeden Vorschlag, bevor er erscheint.",
     "whatLists": "Deinen Planeten festhalten: seinen Namen, deine Nachbarn und deine Funde, auf jedem Gerät, auf dem du dich anmeldest.",
-    "kept": "Wir speichern deinen Discord-Namen, deine Rolle und die Planetendaten, die du hier sicherst.",
+    "kept": "Wir speichern deinen Discord-Namen, deine Rolle und die Planetendaten, die du hier sicherst. Wenn du deinen Spielernamen, deine UID, deinen Server oder deinen Sternencode sicherst, speichern wir auch diese, und nur du kannst sie sehen.",
     "toContribute": "Zu den Mitmach-Seiten",
     "unavailable": "Die Anmeldung ist gerade nicht erreichbar.",
     "planetTitle": "Mein Planet",
@@ -1000,6 +1000,10 @@
     "browser": {
       "title": "Deine Listen",
       "body": "Was du als gefunden markierst, der Name deines Planeten, der Planet, den du wählst, und deine Tagesliste werden in deinem Konto gespeichert, damit sie dich von Gerät zu Gerät begleiten; niemand sonst kann sie sehen. Solange du angemeldet bist, liegt eine Kopie in deinem Browser, die beim Abmelden gelöscht wird. Wenn du Erinnerungen zum Tageswechsel einschaltest, speichern wir die Adresse, die dein Browser uns zum Senden von Benachrichtigungen an dieses Gerät gibt, und löschen sie, wenn du sie wieder ausschaltest."
+    },
+    "player": {
+      "title": "Deine Angaben im Spiel",
+      "body": "Spielername, UID, Server und Sternencode sind freiwillig. Wenn du sie auf deiner Kontoseite oder mit dem Befehl /profile von Mobai, unserem Discord-Bot, sicherst, werden sie mit deinem Konto gespeichert, und nur du kannst sie sehen. Sicherst du sie über Discord, bevor du dich hier angemeldet hast, wird dein Konto aus deiner Discord-ID und deinem Benutzernamen angelegt. Leerst du das Formular, werden sie entfernt."
     },
     "signIn": {
       "title": "Anmeldung",

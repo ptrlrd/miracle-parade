@@ -42,7 +42,7 @@
     "whatTitle": "Para que serve a conta",
     "whatEdit": "Sugerir edições em qualquer página, ou uma página nova. Um editor confere cada sugestão antes de ela aparecer.",
     "whatLists": "Acompanhar seu planeta: o nome dele, seus vizinhos e o que você já encontrou, em todos os dispositivos em que você entrar.",
-    "kept": "Guardamos seu nome e seu cargo no Discord e os dados do planeta que você salvar aqui.",
+    "kept": "Guardamos seu nome e seu cargo no Discord e os dados do planeta que você salvar aqui. Se você salvar seu nome de jogador, UID, servidor ou Código Estelar, eles também são guardados, e só você pode vê-los.",
     "toContribute": "Ir para as páginas de contribuição",
     "unavailable": "O login não está disponível no momento.",
     "planetTitle": "Meu planeta",
@@ -1000,6 +1000,10 @@
     "browser": {
       "title": "Suas listas",
       "body": "O que você marca como encontrado, o nome do seu planeta, o planeta que você escolhe e sua lista diária ficam salvos na sua conta para acompanhar você entre dispositivos; ninguém mais pode vê-los. Uma cópia fica no seu navegador enquanto você está conectado e é apagada quando você sai. Se você ativar os lembretes de reinício, guardamos o endereço que seu navegador nos dá para enviar notificações àquele dispositivo e o apagamos quando você desativa os lembretes."
+    },
+    "player": {
+      "title": "Seus dados no jogo",
+      "body": "Nome de jogador, UID, servidor e Código Estelar são opcionais. Se você os salvar, na página da sua conta ou com o comando /profile do Mobai, nosso bot do Discord, eles ficam guardados com a sua conta e só você pode vê-los. Salvá-los pelo Discord antes de entrar aqui cria sua conta a partir do seu ID e nome de usuário do Discord. Limpar o formulário os remove."
     },
     "signIn": {
       "title": "Ao entrar",
