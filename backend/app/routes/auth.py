@@ -87,6 +87,12 @@ class PlayerIn(BaseModel):
     uid: str = Field("", max_length=20)
     server: str = Field("", max_length=20)
     star_code: str = Field("", alias="starCode", max_length=60)
+    neighbor: str = Field("", max_length=MAX_ID)
+
+    @field_validator("neighbor")
+    @classmethod
+    def _an_id(cls, value: str) -> str:
+        return value.strip()
 
     @field_validator("name")
     @classmethod
@@ -141,8 +147,11 @@ class PushOut(BaseModel):
     endpoint: str = Field(max_length=1000)
 
 
+PLANET_NAME_MAX = 40
+
+
 class PlanetIn(BaseModel):
-    name: str = Field("", max_length=40)
+    name: str = Field("", max_length=PLANET_NAME_MAX)
     galaxy: str = Field("", max_length=MAX_ID)
     found: dict[str, str] = Field(default_factory=dict)
     daily: "DailyIn" = Field(default_factory=lambda: DailyIn())
@@ -303,6 +312,8 @@ def save_planet(
         ),
     }
     player = body.player.model_dump(by_alias=True) if body.player else stored.get("player")
+    if body.player:
+        players.check_neighbor(db, player)
     principal.user.planet = players.with_player(planet, player)
     db.commit()
     return _planet(principal.user.planet)

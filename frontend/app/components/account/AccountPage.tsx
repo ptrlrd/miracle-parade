@@ -144,7 +144,7 @@ export function AccountPage({
             <div className="mt-5">
               {tab === "account" && (
                 <div className="flex flex-col gap-6">
-                  <PlayerForm />
+                  <PlayerForm neighbors={neighbors} />
                   <div className="flex max-w-[68ch] flex-col items-start gap-3">
                     <h2>{t("whatTitle")}</h2>
                     <ul className="list-disc space-y-1 pl-5">

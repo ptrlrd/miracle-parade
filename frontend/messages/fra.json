@@ -42,7 +42,7 @@
     "whatTitle": "À quoi sert un compte",
     "whatEdit": "Proposer des modifications sur n'importe quelle page, ou une nouvelle page. Un éditeur vérifie chaque proposition avant qu'elle apparaisse.",
     "whatLists": "Suivre ta planète : son nom, tes voisins et ce que tu as trouvé, sur tous les appareils où tu te connectes.",
-    "kept": "Nous conservons ton nom Discord, ton rôle et les informations de planète que tu enregistres ici. Si tu enregistres ton nom de joueur, ton UID, ton serveur ou ton code stellaire, nous les conservons aussi, et toi seul peux les voir.",
+    "kept": "Nous conservons ton nom Discord, ton rôle et les informations de planète que tu enregistres ici. Si tu enregistres ton nom de joueur, ton UID, ton serveur, ton code stellaire ou ton voisin préféré, nous les conservons aussi, et toi seul peux les voir.",
     "toContribute": "Aller aux pages de contribution",
     "unavailable": "La connexion est indisponible pour le moment.",
     "planetTitle": "Ma planète",
@@ -90,6 +90,8 @@
       "serverNone": "Non défini",
       "starCode": "Code stellaire",
       "starCodeHint": "De 4 à 24 lettres, chiffres ou tirets.",
+      "neighbor": "Voisin préféré",
+      "neighborNone": "Aucun",
       "save": "Enregistrer",
       "saved": "Enregistré."
     }
@@ -1003,7 +1005,7 @@
     },
     "player": {
       "title": "Tes informations en jeu",
-      "body": "Ton nom de joueur, ton UID, ton serveur et ton code stellaire sont facultatifs. Si tu les enregistres, sur ta page de compte ou avec la commande /profile de Mobai, notre bot Discord, ils sont conservés avec ton compte et toi seul peux les voir. Les enregistrer depuis Discord avant de t'être connecté ici crée ton compte à partir de ton identifiant et de ton nom d'utilisateur Discord. Vider le formulaire les supprime."
+      "body": "Ton nom de joueur, ton UID, ton serveur, ton code stellaire et ton voisin préféré sont facultatifs. Si tu les enregistres, sur ta page de compte ou avec la commande /profile de Mobai, notre bot Discord, ils sont conservés avec ton compte et toi seul peux les voir. Les enregistrer depuis Discord avant de t'être connecté ici crée ton compte à partir de ton identifiant et de ton nom d'utilisateur Discord. Vider le formulaire les supprime."
     },
     "signIn": {
       "title": "Connexion",

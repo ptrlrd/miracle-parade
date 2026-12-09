@@ -399,7 +399,13 @@ def test_site_stats_are_for_admins_only(anon, login, seeded):
     assert [day["count"] for day in body["signups"]] == [3]
 
 
-PLAYER = {"name": "Mochi", "uid": "600123456", "server": "asia", "starCode": "ABCD-1234"}
+PLAYER = {
+    "name": "Mochi",
+    "uid": "600123456",
+    "server": "asia",
+    "starCode": "ABCD-1234",
+    "neighbor": "",
+}
 
 
 def test_player_details_are_saved_with_the_planet(login):
@@ -412,7 +418,13 @@ def test_player_details_are_saved_with_the_planet(login):
     assert "player" not in login("editor").get("/api/auth/planet").json()
 
     partial = member.post("/api/auth/planet", json={"player": {"uid": "123456"}})
-    assert partial.json()["player"] == {"name": "", "uid": "123456", "server": "", "starCode": ""}
+    assert partial.json()["player"] == {
+        "name": "",
+        "uid": "123456",
+        "server": "",
+        "starCode": "",
+        "neighbor": "",
+    }
 
 
 def test_player_details_are_kept_when_a_save_leaves_them_out(login):

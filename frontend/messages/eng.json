@@ -142,7 +142,7 @@
     "whatTitle": "What an account is for",
     "whatEdit": "Suggesting edits to any page, or a new page. An editor checks each suggestion before it appears.",
     "whatLists": "Tracking your planet: its name, your neighbors and what you have found, on every device you sign in on.",
-    "kept": "We keep your Discord name and your role, and the planet details you save here. If you save your player name, UID, server or Star Code, those are kept too, and only you can see them.",
+    "kept": "We keep your Discord name and your role, and the planet details you save here. If you save your player name, UID, server, Star Code or favorite neighbor, those are kept too, and only you can see them.",
     "toContribute": "Go to the contribute pages",
     "unavailable": "Sign-in is not reachable right now.",
     "planetTitle": "My planet",
@@ -192,6 +192,8 @@
       "serverNone": "Not set",
       "starCode": "Star Code",
       "starCodeHint": "4 to 24 letters, digits or dashes.",
+      "neighbor": "Favorite neighbor",
+      "neighborNone": "None",
       "save": "Save",
       "saved": "Saved."
     }
@@ -1206,7 +1208,7 @@
     },
     "player": {
       "title": "Your in-game details",
-      "body": "Your player name, UID, server and Star Code are optional. If you save them, on your account page or with the /profile command of Mobai, our Discord bot, they are stored with your account and only you can see them. Saving them from Discord before you have signed in here creates your account from your Discord id and username. Clearing the form removes them."
+      "body": "Your player name, UID, server, Star Code and favorite neighbor are optional. If you save them, on your account page or with the /profile command of Mobai, our Discord bot, they are stored with your account and only you can see them. Saving them from Discord before you have signed in here creates your account from your Discord id and username. Clearing the form removes them."
     },
     "signIn": {
       "title": "Signing in",

@@ -42,7 +42,7 @@
     "whatTitle": "Para que serve a conta",
     "whatEdit": "Sugerir edições em qualquer página, ou uma página nova. Um editor confere cada sugestão antes de ela aparecer.",
     "whatLists": "Acompanhar seu planeta: o nome dele, seus vizinhos e o que você já encontrou, em todos os dispositivos em que você entrar.",
-    "kept": "Guardamos seu nome e seu cargo no Discord e os dados do planeta que você salvar aqui. Se você salvar seu nome de jogador, UID, servidor ou Código Estelar, eles também são guardados, e só você pode vê-los.",
+    "kept": "Guardamos seu nome e seu cargo no Discord e os dados do planeta que você salvar aqui. Se você salvar seu nome de jogador, UID, servidor, Código Estelar ou vizinho favorito, eles também são guardados, e só você pode vê-los.",
     "toContribute": "Ir para as páginas de contribuição",
     "unavailable": "O login não está disponível no momento.",
     "planetTitle": "Meu planeta",
@@ -90,6 +90,8 @@
       "serverNone": "Não definido",
       "starCode": "Código Estelar",
       "starCodeHint": "De 4 a 24 letras, dígitos ou hifens.",
+      "neighbor": "Vizinho favorito",
+      "neighborNone": "Nenhum",
       "save": "Salvar",
       "saved": "Salvo."
     }
@@ -1003,7 +1005,7 @@
     },
     "player": {
       "title": "Seus dados no jogo",
-      "body": "Nome de jogador, UID, servidor e Código Estelar são opcionais. Se você os salvar, na página da sua conta ou com o comando /profile do Mobai, nosso bot do Discord, eles ficam guardados com a sua conta e só você pode vê-los. Salvá-los pelo Discord antes de entrar aqui cria sua conta a partir do seu ID e nome de usuário do Discord. Limpar o formulário os remove."
+      "body": "Nome de jogador, UID, servidor, Código Estelar e vizinho favorito são opcionais. Se você os salvar, na página da sua conta ou com o comando /profile do Mobai, nosso bot do Discord, eles ficam guardados com a sua conta e só você pode vê-los. Salvá-los pelo Discord antes de entrar aqui cria sua conta a partir do seu ID e nome de usuário do Discord. Limpar o formulário os remove."
     },
     "signIn": {
       "title": "Ao entrar",

@@ -2,7 +2,7 @@ import uuid
 from typing import Any, Literal
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Path, Query, Request
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 from sqlalchemy.orm import Session
 
 from app import metrics
@@ -15,7 +15,7 @@ from app.deps import (
     require_writer_request,
     write_limiter,
 )
-from app.routes.auth import PlayerIn
+from app.routes.auth import PLANET_NAME_MAX, PlayerIn
 from app.services import collections, editing, insights, notify, players, stats
 from app.services.editing import Actor, Invalid
 
@@ -127,8 +127,16 @@ DISCORD_ID = r"^[A-Za-z0-9_-]{2,40}$"
 
 
 class DiscordPlayerIn(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+
     username: str = Field("", max_length=players.USERNAME_MAX)
     player: PlayerIn = Field(default_factory=lambda: PlayerIn())
+    planet_name: str | None = Field(None, alias="planetName", max_length=PLANET_NAME_MAX)
+
+    @field_validator("planet_name")
+    @classmethod
+    def _trimmed(cls, value: str | None) -> str | None:
+        return value.strip() if value is not None else None
 
 
 def _readable(wrong: ValidationError) -> str:
@@ -177,6 +185,7 @@ def save_discord_player(
         discord_id,
         username=username,
         player=checked.player.model_dump(by_alias=True),
+        planet_name=checked.planet_name,
     )
     db.commit()
     return saved
