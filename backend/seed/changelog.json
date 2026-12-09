@@ -4,6 +4,13 @@
   "datasets": {
     "site-changes": [
       {
+        "date": "2026-12-09",
+        "title": {
+          "eng": "New guide: the Planetmaker trick for gathering flowers, saplings and resources in one spot"
+        },
+        "href": "/guides/planetmaker-gathering"
+      },
+      {
         "date": "2026-12-08",
         "title": {
           "eng": "The Discord bot page now lists Mobai's Market commands, /currency and /help"
