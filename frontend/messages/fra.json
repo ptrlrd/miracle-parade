@@ -42,7 +42,7 @@
     "whatTitle": "À quoi sert un compte",
     "whatEdit": "Proposer des modifications sur n'importe quelle page, ou une nouvelle page. Un éditeur vérifie chaque proposition avant qu'elle apparaisse.",
     "whatLists": "Suivre ta planète : son nom, tes voisins et ce que tu as trouvé, sur tous les appareils où tu te connectes.",
-    "kept": "Nous conservons ton nom Discord, ton rôle et les informations de planète que tu enregistres ici.",
+    "kept": "Nous conservons ton nom Discord, ton rôle et les informations de planète que tu enregistres ici. Si tu enregistres ton nom de joueur, ton UID, ton serveur ou ton code stellaire, nous les conservons aussi, et toi seul peux les voir.",
     "toContribute": "Aller aux pages de contribution",
     "unavailable": "La connexion est indisponible pour le moment.",
     "planetTitle": "Ma planète",
@@ -1000,6 +1000,10 @@
     "browser": {
       "title": "Tes listes",
       "body": "Ce que tu marques comme trouvé, le nom de ta planète, la planète que tu choisis et ta liste quotidienne sont enregistrés sur ton compte pour te suivre d'un appareil à l'autre ; personne d'autre ne peut les voir. Une copie est conservée dans ton navigateur tant que tu es connecté et effacée à la déconnexion. Si tu actives les rappels de réinitialisation, nous stockons l'adresse fournie par ton navigateur pour envoyer des notifications à cet appareil, et nous la supprimons quand tu les désactives."
+    },
+    "player": {
+      "title": "Tes informations en jeu",
+      "body": "Ton nom de joueur, ton UID, ton serveur et ton code stellaire sont facultatifs. Si tu les enregistres, sur ta page de compte ou avec la commande /profile de Mobai, notre bot Discord, ils sont conservés avec ton compte et toi seul peux les voir. Les enregistrer depuis Discord avant de t'être connecté ici crée ton compte à partir de ton identifiant et de ton nom d'utilisateur Discord. Vider le formulaire les supprime."
     },
     "signIn": {
       "title": "Connexion",

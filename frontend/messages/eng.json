@@ -142,7 +142,7 @@
     "whatTitle": "What an account is for",
     "whatEdit": "Suggesting edits to any page, or a new page. An editor checks each suggestion before it appears.",
     "whatLists": "Tracking your planet: its name, your neighbors and what you have found, on every device you sign in on.",
-    "kept": "We keep your Discord name and your role, and the planet details you save here.",
+    "kept": "We keep your Discord name and your role, and the planet details you save here. If you save your player name, UID, server or Star Code, those are kept too, and only you can see them.",
     "toContribute": "Go to the contribute pages",
     "unavailable": "Sign-in is not reachable right now.",
     "planetTitle": "My planet",
@@ -1203,6 +1203,10 @@
     "browser": {
       "title": "Your lists",
       "body": "What you mark as found, your planet's name, the planet you pick and your daily list are saved to your account so they follow you between devices; nobody else can see them. A copy is kept in your browser while you are signed in and cleared when you sign out. If you turn on reset reminders, we store the address your browser gives us for sending notifications to that device, and delete it when you turn them off."
+    },
+    "player": {
+      "title": "Your in-game details",
+      "body": "Your player name, UID, server and Star Code are optional. If you save them, on your account page or with the /profile command of Mobai, our Discord bot, they are stored with your account and only you can see them. Saving them from Discord before you have signed in here creates your account from your Discord id and username. Clearing the form removes them."
     },
     "signIn": {
       "title": "Signing in",

@@ -42,7 +42,7 @@
     "whatTitle": "Kegunaan akun",
     "whatEdit": "Mengusulkan suntingan untuk halaman mana pun, atau halaman baru. Editor memeriksa setiap usulan sebelum ditampilkan.",
     "whatLists": "Mencatat planetmu: namanya, Tetanggamu, dan apa saja yang sudah kamu temukan, di setiap perangkat tempat kamu masuk.",
-    "kept": "Kami menyimpan nama Discord dan peranmu, serta detail planet yang kamu simpan di sini.",
+    "kept": "Kami menyimpan nama Discord dan peranmu, serta detail planet yang kamu simpan di sini. Jika kamu menyimpan nama pemain, UID, server, atau Star Code, itu juga kami simpan, dan hanya kamu yang bisa melihatnya.",
     "toContribute": "Buka halaman kontribusi",
     "unavailable": "Layanan masuk sedang tidak bisa dijangkau.",
     "planetTitle": "Planetku",
@@ -1000,6 +1000,10 @@
     "browser": {
       "title": "Daftarmu",
       "body": "Apa yang kamu tandai ditemukan, nama planetmu, planet yang kamu pilih, dan daftar harianmu disimpan di akunmu supaya ikut berpindah antarperangkat; tidak ada orang lain yang bisa melihatnya. Satu salinan disimpan di browsermu selama kamu masuk dan dihapus saat kamu keluar. Jika kamu menyalakan pengingat reset, kami menyimpan alamat yang diberikan browsermu untuk mengirim notifikasi ke perangkat itu, dan menghapusnya saat kamu mematikannya."
+    },
+    "player": {
+      "title": "Detail dalam game milikmu",
+      "body": "Nama pemain, UID, server, dan Star Code bersifat opsional. Jika kamu menyimpannya, di halaman akun atau dengan perintah /profile dari Mobai, bot Discord kami, semuanya disimpan bersama akunmu dan hanya kamu yang bisa melihatnya. Menyimpannya dari Discord sebelum kamu pernah masuk di sini akan membuat akunmu dari ID dan nama pengguna Discord-mu. Mengosongkan formulir akan menghapusnya."
     },
     "signIn": {
       "title": "Masuk",

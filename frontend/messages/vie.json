@@ -42,7 +42,7 @@
     "whatTitle": "Tài khoản dùng để làm gì",
     "whatEdit": "Đề xuất chỉnh sửa cho bất kỳ trang nào, hoặc đề xuất trang mới. Biên tập viên sẽ kiểm tra từng đề xuất trước khi nó xuất hiện.",
     "whatLists": "Theo dõi hành tinh của bạn: tên hành tinh, hàng xóm và những gì bạn đã tìm thấy, trên mọi thiết bị bạn đăng nhập.",
-    "kept": "Chúng tôi lưu tên Discord và vai trò của bạn, cùng thông tin hành tinh bạn lưu tại đây.",
+    "kept": "Chúng tôi lưu tên Discord và vai trò của bạn, cùng thông tin hành tinh bạn lưu tại đây. Nếu bạn lưu tên người chơi, UID, máy chủ hoặc Mã Trời Sao, chúng tôi cũng lưu những thông tin đó và chỉ bạn mới xem được.",
     "toContribute": "Đến các trang đóng góp",
     "unavailable": "Hiện không thể kết nối tới dịch vụ đăng nhập.",
     "planetTitle": "Hành tinh của tôi",
@@ -1000,6 +1000,10 @@
     "browser": {
       "title": "Danh sách của bạn",
       "body": "Những gì bạn đánh dấu là đã tìm thấy, tên hành tinh, hành tinh bạn chọn và danh sách hằng ngày của bạn được lưu vào tài khoản để đi theo bạn giữa các thiết bị; không ai khác xem được. Một bản sao được giữ trong trình duyệt khi bạn đang đăng nhập và bị xóa khi bạn đăng xuất. Nếu bạn bật nhắc làm mới, chúng tôi lưu địa chỉ mà trình duyệt cung cấp để gửi thông báo tới thiết bị đó, và xóa nó khi bạn tắt nhắc."
+    },
+    "player": {
+      "title": "Thông tin trong game của bạn",
+      "body": "Tên người chơi, UID, máy chủ và Mã Trời Sao đều không bắt buộc. Nếu bạn lưu chúng, trên trang tài khoản hoặc bằng lệnh /profile của Mobai, bot Discord của chúng tôi, chúng được lưu cùng tài khoản của bạn và chỉ bạn mới xem được. Nếu lưu từ Discord trước khi từng đăng nhập tại đây, tài khoản của bạn sẽ được tạo từ ID và tên người dùng Discord. Xóa trống biểu mẫu sẽ gỡ bỏ chúng."
     },
     "signIn": {
       "title": "Đăng nhập",
