@@ -10,7 +10,7 @@ const REPORTED_MAX = 200;
 const CHANGE_EVENT = "mp-market-change";
 const MINUTE_MS = 60_000;
 
-export const HOME_CARDS = ["today", "market"] as const;
+export const HOME_CARDS = ["market", "today"] as const;
 export type HomeCard = (typeof HOME_CARDS)[number];
 
 const memory = new Map<string, string>();
@@ -54,7 +54,7 @@ export function saveMarketMemory(next: MarketMemory): void {
 
 export function useHomeCard(): HomeCard {
   const saved = useSyncExternalStore(subscribe, () => read(HOME_CARD_KEY), serverNull);
-  return saved === "market" ? "market" : "today";
+  return saved === "today" ? "today" : "market";
 }
 
 export function saveHomeCard(card: HomeCard): void {
