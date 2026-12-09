@@ -18,7 +18,9 @@ import {
 import { EMPTY_LOOK } from "@/lib/character";
 import { editorApi, type PlanetProfile } from "@/lib/editor-api";
 import type { EntityKind } from "@/types/game-data";
+import { EMPTY_PLAYER, mergePlayer } from "@/lib/player-profile";
 import { setSignOutSteps, useAccount } from "./account-store";
+import { PLAYER_EVENT, readPlayer, setPlayer } from "./player-store";
 
 const SYNC_KEY = "mp-sync";
 const EMPTY_DAILY = { day: "", done: [], custom: [] };
@@ -61,6 +63,7 @@ function localProfile(): PlanetProfile {
     found: { ...readFound() },
     daily: readDaily(),
     character: readCharacter() ?? EMPTY_LOOK,
+    player: readPlayer(),
   };
 }
 
@@ -83,6 +86,7 @@ export function PlanetSync() {
       replaceFound(profile.found as Record<string, EntityKind>);
       writeDaily(profile.daily ?? EMPTY_DAILY);
       setCharacter(profile.character ?? null);
+      setPlayer(profile.player);
       applying = false;
     };
 
@@ -123,6 +127,7 @@ export function PlanetSync() {
             custom: [...new Set([...(server.daily?.custom ?? []), ...mine.daily.custom])].slice(0, 20),
           },
           character: readCharacter() ?? server.character,
+          player: mergePlayer(mine.player ?? EMPTY_PLAYER, server.player ?? EMPTY_PLAYER),
         });
         writeSync({ user: userId, dirty: true });
         await push();
@@ -149,6 +154,7 @@ export function PlanetSync() {
     window.addEventListener(PLANET_EVENT, onChange);
     window.addEventListener(DAILY_EVENT, onChange);
     window.addEventListener(CHARACTER_EVENT, onChange);
+    window.addEventListener(PLAYER_EVENT, onChange);
     setSignOutSteps(steps);
     void start();
     return () => {
@@ -159,6 +165,7 @@ export function PlanetSync() {
       window.removeEventListener(PLANET_EVENT, onChange);
       window.removeEventListener(DAILY_EVENT, onChange);
       window.removeEventListener(CHARACTER_EVENT, onChange);
+      window.removeEventListener(PLAYER_EVENT, onChange);
     };
   }, [userId]);
 

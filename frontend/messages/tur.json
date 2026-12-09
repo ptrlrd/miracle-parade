@@ -79,7 +79,20 @@
     "characterTitle": "Karakterim",
     "characterLead": "Karakterini sana özel kılan görünümü seç. Kombin stüdyosu ve giysi sayfalarındaki deneme görünümü bu görünümle başlar.",
     "characterStudio": "Kombin stüdyosunu aç",
-    "characterReset": "Varsayılan görünüme dön"
+    "characterReset": "Varsayılan görünüme dön",
+    "player": {
+      "title": "Oyundaki bilgilerin",
+      "lead": "Her alan isteğe bağlıdır ve buraya yazdıklarını yalnızca sen görebilirsin. Gezegenini Pazar'da listelediğinde veya arkadaş kartı eklediğinde sunucun ve Yıldız Kodun senin için doldurulur.",
+      "name": "Oyuncu adı",
+      "uid": "UID",
+      "uidHint": "Yalnızca rakam, 6 ila 12 hane.",
+      "server": "Sunucu",
+      "serverNone": "Ayarlanmadı",
+      "starCode": "Yıldız Kodu",
+      "starCodeHint": "4 ila 24 harf, rakam veya tire.",
+      "save": "Kaydet",
+      "saved": "Kaydedildi."
+    }
   },
   "news": {
     "lead": "Petit Planet'in tüm resmi duyuruları, en yenisi en üstte; her birinde resmi gönderinin bağlantısı var. Birçoğunda bizim yazdığımız kısa bir özet de bulunur.",

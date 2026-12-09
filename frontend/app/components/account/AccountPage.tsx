@@ -12,6 +12,7 @@ import { CollectionList } from "./CollectionList";
 import type { Wardrobe } from "@/app/components/character/PiecePicker";
 import { MyCharacterPanel } from "./MyCharacterPanel";
 import { MarketAdminPanel } from "./MarketAdminPanel";
+import { PlayerForm } from "./PlayerForm";
 import { SiteStatsPanel } from "./SiteStatsPanel";
 import {
   MyPlanetPanel,
@@ -142,15 +143,18 @@ export function AccountPage({
             </div>
             <div className="mt-5">
               {tab === "account" && (
-                <div className="flex max-w-[68ch] flex-col items-start gap-3">
-                  <h2>{t("whatTitle")}</h2>
-                  <ul className="list-disc space-y-1 pl-5">
-                    <li>{t("whatEdit")}</li>
-                    <li>{t("whatLists")}</li>
-                  </ul>
-                  <Link href="/contribute" className="link">
-                    {t("toContribute")}
-                  </Link>
+                <div className="flex flex-col gap-6">
+                  <PlayerForm />
+                  <div className="flex max-w-[68ch] flex-col items-start gap-3">
+                    <h2>{t("whatTitle")}</h2>
+                    <ul className="list-disc space-y-1 pl-5">
+                      <li>{t("whatEdit")}</li>
+                      <li>{t("whatLists")}</li>
+                    </ul>
+                    <Link href="/contribute" className="link">
+                      {t("toContribute")}
+                    </Link>
+                  </div>
                 </div>
               )}
               {tab === "planet" && (

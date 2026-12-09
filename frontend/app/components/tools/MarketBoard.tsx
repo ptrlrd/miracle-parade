@@ -33,7 +33,9 @@ import {
   useMinuteClock,
 } from "@/app/components/tools/market-store";
 import { Badge, Button, IconTile, Select, Status, Tag, chipClasses } from "@/app/components/ui";
+import { usePlayer } from "@/app/components/account/player-store";
 import type { Locale } from "@/i18n/locales";
+import type { PlayerProfile } from "@/lib/player-profile";
 import { Link, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { SERVERS, isServer, type GameServer } from "@/lib/daily-reset";
@@ -150,6 +152,7 @@ function draftOf(
   own: OwnMarketListing | null,
   memory: MarketMemory,
   friend: OwnFriendCard | null,
+  player: PlayerProfile,
   server: GameServer,
 ): MarketDraft {
   if (own) {
@@ -165,8 +168,8 @@ function draftOf(
     };
   }
   return {
-    starCode: memory.starCode || friend?.starCode || "",
-    server: memory.server || friend?.server || server,
+    starCode: memory.starCode || player.starCode || friend?.starCode || "",
+    server: memory.server || player.server || friend?.server || server,
     name: memory.name || friend?.name || "",
     prices: {},
     goods: [],
@@ -418,6 +421,7 @@ export function MarketBoard({
   const age = useAge(now);
   const saveErrorText = useSaveErrorText();
   const memory = useMarketMemory();
+  const player = usePlayer();
   const account = useAccount({ eager: true });
   const me = account.status === "signedIn" ? account.me.user : null;
   const userId = me?.id ?? null;
@@ -862,7 +866,7 @@ export function MarketBoard({
         <MarketListSheet
           key={`${mine?.listing?.id ?? "new"}:${formReady}`}
           catalog={catalog}
-          initial={draftOf(mine?.listing ?? null, memory, friendCard?.card ?? null, server)}
+          initial={draftOf(mine?.listing ?? null, memory, friendCard?.card ?? null, player, server)}
           ready={formReady}
           updating={Boolean(mine?.listing)}
           recent={memory.recent}

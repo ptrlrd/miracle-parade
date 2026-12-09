@@ -3,7 +3,7 @@ from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import RedirectResponse, Response
-from pydantic import BaseModel, Field, StrictInt, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, field_validator
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -21,7 +21,8 @@ from app.kinds import ENTITY_KINDS
 from app.models import PushSubscription
 from app.security import new_token, same, sign_oauth_state, sign_session, unsign_oauth_state
 from app.services import auth as auth_service
-from app.services import push
+from app.services import friends, push
+from app.services.editing import Invalid
 
 router = APIRouter(prefix="/api", tags=["auth"])
 
@@ -75,6 +76,52 @@ class CharacterIn(BaseModel):
         return value
 
 
+PLAYER_NAME_MAX = 24
+PLAYER_UID = re.compile(r"\d{6,12}")
+
+
+class PlayerIn(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+
+    name: str = Field("", max_length=80)
+    uid: str = Field("", max_length=20)
+    server: str = Field("", max_length=20)
+    star_code: str = Field("", alias="starCode", max_length=60)
+
+    @field_validator("name")
+    @classmethod
+    def _a_short_name(cls, value: str) -> str:
+        try:
+            return friends.clean_text(value, PLAYER_NAME_MAX, "player name")
+        except Invalid as wrong:
+            raise ValueError(str(wrong)) from wrong
+
+    @field_validator("uid")
+    @classmethod
+    def _digits(cls, value: str) -> str:
+        uid = value.strip()
+        if uid and not PLAYER_UID.fullmatch(uid):
+            raise ValueError("A UID is 6 to 12 digits.")
+        return uid
+
+    @field_validator("server")
+    @classmethod
+    def _a_server(cls, value: str) -> str:
+        if value and value not in friends.SERVERS:
+            raise ValueError("Unknown server.")
+        return value
+
+    @field_validator("star_code")
+    @classmethod
+    def _a_star_code(cls, value: str) -> str:
+        if not value.strip():
+            return ""
+        try:
+            return friends.clean_star_code(value)
+        except Invalid as wrong:
+            raise ValueError(str(wrong)) from wrong
+
+
 class PushIn(BaseModel):
     endpoint: str = Field(min_length=10, max_length=1000, pattern=r"^https://")
     p256dh: str = Field(min_length=10, max_length=200)
@@ -100,6 +147,7 @@ class PlanetIn(BaseModel):
     found: dict[str, str] = Field(default_factory=dict)
     daily: "DailyIn" = Field(default_factory=lambda: DailyIn())
     character: CharacterIn | None = None
+    player: PlayerIn | None = None
 
     @field_validator("name", "galaxy")
     @classmethod
@@ -117,6 +165,9 @@ class PlanetIn(BaseModel):
         return value
 
 
+PLAYER_FIELDS = ("name", "uid", "server", "starCode")
+
+
 def _planet(stored: dict[str, Any]) -> dict[str, Any]:
     profile = {
         "name": stored.get("name", ""),
@@ -128,6 +179,9 @@ def _planet(stored: dict[str, Any]) -> dict[str, Any]:
     choices = {key: character[key] for key in CHARACTER_CHOICES if (character or {}).get(key)}
     if character and (character.get("pieces") or choices):
         profile["character"] = {"pieces": character.get("pieces") or {}, **choices}
+    player = stored.get("player")
+    if player:
+        profile["player"] = {key: player.get(key, "") for key in PLAYER_FIELDS}
     return profile
 
 
@@ -242,11 +296,19 @@ def save_planet(
 ) -> dict[str, Any]:
     check_csrf(request, principal)
     write_limiter.check(f"planet:{principal.user.id}", get_settings().write_rate_limit_per_minute)
-    kept = (principal.user.planet or {}).get("character")
-    principal.user.planet = {
-        **body.model_dump(exclude={"character"}),
-        "character": body.character.model_dump(exclude_none=True) if body.character else kept,
+    stored = principal.user.planet or {}
+    planet = {
+        **body.model_dump(exclude={"character", "player"}),
+        "character": (
+            body.character.model_dump(exclude_none=True)
+            if body.character
+            else stored.get("character")
+        ),
     }
+    player = body.player.model_dump(by_alias=True) if body.player else stored.get("player")
+    if player and any(player.values()):
+        planet["player"] = player
+    principal.user.planet = planet
     db.commit()
     return _planet(principal.user.planet)
 

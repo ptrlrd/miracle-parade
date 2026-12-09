@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState, type FormEvent } from "react";
+import { readPlayer } from "@/app/components/account/player-store";
 import { useFormatter, useTranslations } from "next-intl";
 import { Check, Copy, Trash2 } from "lucide-react";
 import { useAccount } from "@/app/components/account/account-store";
@@ -179,7 +180,11 @@ function OwnCardForm({
   const galaxyName = useTranslations("galaxy");
   const day = useDay();
   const uid = useId();
-  const [draft, setDraft] = useState<FriendCardDraft>(card ? draftOf(card) : EMPTY);
+  const [draft, setDraft] = useState<FriendCardDraft>(() => {
+    if (card) return draftOf(card);
+    const player = readPlayer();
+    return { ...EMPTY, starCode: player.starCode, server: player.server };
+  });
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<FormNotice | null>(null);
 
