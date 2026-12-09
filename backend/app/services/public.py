@@ -1,5 +1,8 @@
+import json
 import re
+import threading
 import unicodedata
+from dataclasses import dataclass, field
 from typing import Any
 
 from sqlalchemy import case, func, or_, select
@@ -325,35 +328,109 @@ def _search_result(payload: dict[str, Any], locale: str) -> dict[str, Any]:
 INDEX_DESCRIPTION_ROOM = 90
 
 
-def search_index(session: Session, locale: str) -> list[dict[str, Any]]:
+INDEX_EXTRAS = ("icon", "category", "biome", "output", "sectionSlug")
+
+
+@dataclass
+class _SearchIndex:
+    version: tuple[Any, ...]
+    rows: list[dict[str, Any]]
+    entries: dict[str, list[dict[str, Any]]] = field(default_factory=dict)
+    bodies: dict[str, bytes] = field(default_factory=dict)
+
+
+_search_index: _SearchIndex | None = None
+_indexing = threading.Lock()
+
+
+def _index_version(session: Session) -> tuple[Any, ...]:
+    return tuple(
+        session.execute(
+            select(
+                func.count(Entity.id),
+                func.max(Entity.updated_at),
+                func.sum(func.extract("epoch", Entity.updated_at)),
+            )
+        ).one()
+    )
+
+
+def _index_rows(session: Session) -> list[dict[str, Any]]:
     entities = list(
         session.scalars(
             select(Entity).where(public_condition()).order_by(Entity.kind, Entity.catalog_no)
         )
     )
-    entries = []
-    for payload in public_payloads(session, entities):
-        name = _localize(payload["name"], locale)
-        english = (payload["name"] or {}).get(DEFAULT_LOCALE)
-        description = " ".join(_localize(payload["description"], locale).split())
-        if len(description) > INDEX_DESCRIPTION_ROOM:
-            description = description[: INDEX_DESCRIPTION_ROOM - 1].rstrip() + "…"
-        entry = {
+    return [
+        {
             "id": payload["id"],
             "kind": payload["kind"],
             "slug": payload["slug"],
-            "name": name,
+            "name": payload["name"],
             "catalogNo": payload["catalogNo"],
+            "description": payload["description"],
+            "extras": {key: payload[key] for key in INDEX_EXTRAS if payload.get(key)},
+        }
+        for payload in public_payloads(session, entities)
+    ]
+
+
+def _index_entries(rows: list[dict[str, Any]], locale: str) -> list[dict[str, Any]]:
+    entries = []
+    for row in rows:
+        name = _localize(row["name"], locale)
+        english = (row["name"] or {}).get(DEFAULT_LOCALE)
+        description = " ".join(_localize(row["description"], locale).split())
+        if len(description) > INDEX_DESCRIPTION_ROOM:
+            description = description[: INDEX_DESCRIPTION_ROOM - 1].rstrip() + "…"
+        entry = {
+            "id": row["id"],
+            "kind": row["kind"],
+            "slug": row["slug"],
+            "name": name,
+            "catalogNo": row["catalogNo"],
         }
         if english and english != name:
             entry["alt"] = english
         if description:
             entry["description"] = description
-        for key in ("icon", "category", "biome", "output", "sectionSlug"):
-            if payload.get(key):
-                entry[key] = payload[key]
+        entry.update(row["extras"])
         entries.append(entry)
     return entries
+
+
+def _current_index(session: Session) -> _SearchIndex:
+    global _search_index
+    version = _index_version(session)
+    current = _search_index
+    if current is not None and current.version == version:
+        return current
+    with _indexing:
+        current = _search_index
+        if current is None or current.version != version:
+            current = _search_index = _SearchIndex(version, _index_rows(session))
+    return current
+
+
+def search_index(session: Session, locale: str) -> list[dict[str, Any]]:
+    index = _current_index(session)
+    entries = index.entries.get(locale)
+    if entries is None:
+        entries = index.entries[locale] = _index_entries(index.rows, locale)
+    return entries
+
+
+def search_index_body(session: Session, locale: str) -> bytes:
+    index = _current_index(session)
+    body = index.bodies.get(locale)
+    if body is None:
+        entries = index.entries.get(locale)
+        if entries is None:
+            entries = index.entries[locale] = _index_entries(index.rows, locale)
+        body = index.bodies[locale] = json.dumps(
+            entries, ensure_ascii=False, allow_nan=False, separators=(",", ":")
+        ).encode()
+    return body
 
 
 ICON_TABLE = "icons"

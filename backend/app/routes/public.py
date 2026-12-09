@@ -1,7 +1,7 @@
 from typing import Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
-from fastapi.responses import RedirectResponse
+from fastapi.responses import RedirectResponse, Response
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
@@ -131,11 +131,10 @@ def entities(
     "/search-index",
     description="Every public entry in one language, in a compact form meant for searching "
     "in the browser: name, English name when it differs, a short description and its art.",
+    response_model=list[dict[str, Any]],
 )
-def search_index(
-    lang: str | None = None, db: Session = Depends(get_session)
-) -> list[dict[str, Any]]:
-    return public.search_index(db, _locale(lang))
+def search_index(lang: str | None = None, db: Session = Depends(get_session)) -> Response:
+    return Response(public.search_index_body(db, _locale(lang)), media_type="application/json")
 
 
 @router.get(
