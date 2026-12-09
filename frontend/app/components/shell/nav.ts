@@ -26,7 +26,7 @@ export const NAV_ITEMS: NavItem[] = [HOME, ...DATABASE_NAV, ...COMMUNITY_NAV];
 export const NAV_GROUPS = [
   { key: "collect", items: ["neighbors", "gallery", "recipes", "items"] },
   { key: "style", items: ["furniture", "furniture-sets", "clothing", "outfit-sets"] },
-  { key: "explore", items: ["starsea", "islets", "starsea-call", "shops", "currencies"] },
+  { key: "explore", items: ["starsea", "islets", "starsea-call", "shops", "market", "currencies"] },
   { key: "learn", items: ["systems", "guides", "data", "tools"] },
   { key: "updates", items: ["calendar", "news", "changelog"] },
 ] as const satisfies readonly { key: string; items: readonly NavKey[] }[];
@@ -51,6 +51,7 @@ export const NAV_TILE: Record<NavItemKey, string> = {
   islets: "bg-tile-blue",
   "starsea-call": "bg-tile-plum",
   shops: "bg-tile-pink",
+  market: "bg-tile-green",
   currencies: "bg-tile-yellow",
   calendar: "bg-tile-pink",
   news: "bg-tile-coral",

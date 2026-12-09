@@ -175,6 +175,7 @@
     "islets": "Islets",
     "starsea-call": "Starsea Call",
     "shops": "Shops",
+    "market": "Market",
     "systems": "Systems",
     "data": "Data",
     "guides": "Guides",
@@ -245,9 +246,7 @@
   "weather": {
     "clear": "Clear",
     "rain": "Rain",
-    "snow": "Snow",
-    "mist": "Mist",
-    "starfall": "Starfall"
+    "snow": "Snow"
   },
   "biome": {
     "meadow": "Meadow",
@@ -513,6 +512,7 @@
       "items": "tools, gift boxes, blueprints",
       "starsea": "biomes, spawns",
       "shops": "stock, prices",
+      "market": "Crop prices, shop finds",
       "calendar": "Birthdays, seasons",
       "news": "Official announcements",
       "guides": "Getting started, tips",
@@ -2064,7 +2064,7 @@
       "lead": "Post your Greenmarket prices and the best of today's Glenn's Goods so other players can visit. No account needed, and your listing stays up for 24 hours.",
       "open": "Share your planet",
       "cropsTitle": "Greenmarket prices",
-      "cropsHint": "Tap the crops you want to list and type the price your Greenmarket pays right now. Prices change at 12:00 and 20:00 server time.",
+      "cropsHint": "Tap the crops your Greenmarket is buying and type what it pays for a regular one right now. Prices change at 12:00 and 20:00 server time.",
       "cropsSearch": "Search crops",
       "noCatalog": "The crop and item lists are not reachable right now.",
       "goodsTitle": "Glenn's Goods today",
@@ -2105,6 +2105,9 @@
       "unreachable": "The market board is not reachable right now.",
       "pricesChangeIn": "Prices change in {hours} h {minutes} min",
       "restocksIn": "Restocks in {hours} h {minutes} min",
+      "wanted": "Wanted this week",
+      "wants": "This week's market wants: {crops}.",
+      "wantsOther": "On other planets: {crops}.",
       "emptyCrops": "No crop prices posted for this server since the last price change. Be the first to share yours.",
       "emptyGoods": "No Glenn's Goods stock posted for this server today. Be the first to share yours.",
       "noMatch": "Nothing posted matches.",

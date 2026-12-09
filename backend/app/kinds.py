@@ -68,7 +68,7 @@ SECTIONS = (
 )
 
 SEASONS = ("spring", "summer", "autumn", "winter")
-WEATHERS = ("clear", "rain", "snow", "mist", "starfall")
+WEATHERS = ("clear", "rain", "snow")
 BIOMES = ("meadow", "forest", "shore", "desert", "tundra", "cavern", "unknown")
 PRONOUNS = ("he", "she", "they")
 GALAXIES = ("hexia", "taffeh")

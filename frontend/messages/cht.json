@@ -119,6 +119,7 @@
     "islets": "星嶼",
     "starsea-call": "星海喚舟",
     "shops": "商店",
+    "market": "行情",
     "systems": "玩法",
     "data": "資料",
     "guides": "攻略",
@@ -189,9 +190,7 @@
   "weather": {
     "clear": "晴天",
     "rain": "雨",
-    "snow": "雪",
-    "mist": "霧",
-    "starfall": "流星雨"
+    "snow": "雪"
   },
   "biome": {
     "meadow": "草原",
@@ -449,6 +448,7 @@
       "items": "工具、禮盒、藍圖",
       "starsea": "環境、出沒生物",
       "shops": "商品、價格、貨幣",
+      "market": "作物價格、商店貨品",
       "calendar": "生日、季節",
       "news": "官方公告",
       "guides": "新手入門、小技巧",
@@ -1882,7 +1882,7 @@
       "lead": "發布你的農市價格和今天格連商店裡最值得買的商品，讓其他玩家來拜訪。不需要帳號，資訊會保留24小時。",
       "open": "分享你的星球",
       "cropsTitle": "農市價格",
-      "cropsHint": "點選要發布的作物，並填寫你的農市現在的收購價。價格會在伺服器時間12:00和20:00變動。",
+      "cropsHint": "點選你的農市正在收購的作物，並填寫普通品質現在的收購價。價格會在伺服器時間12:00和20:00變動。",
       "cropsSearch": "搜尋作物",
       "noCatalog": "暫時無法取得作物和商品清單。",
       "goodsTitle": "今天的格連商店",
@@ -1923,6 +1923,9 @@
       "unreachable": "暫時無法連上行情佈告欄。",
       "pricesChangeIn": "{hours}小時{minutes}分鐘後價格變動",
       "restocksIn": "{hours}小時{minutes}分鐘後補貨",
+      "wanted": "本週收購",
+      "wants": "本週農市收購：{crops}。",
+      "wantsOther": "其他星球：{crops}。",
       "emptyCrops": "自上次價格變動以來，這個伺服器還沒有人發布作物價格。來當第一個分享的人吧。",
       "emptyGoods": "今天這個伺服器還沒有人發布格連商店的貨品。來當第一個分享的人吧。",
       "noMatch": "沒有符合的發布內容。",

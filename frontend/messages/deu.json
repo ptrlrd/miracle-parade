@@ -119,6 +119,7 @@
     "islets": "Sterneninseln",
     "starsea-call": "Ruf des Sternenmeers",
     "shops": "Läden",
+    "market": "Markt",
     "systems": "Systeme",
     "data": "Daten",
     "guides": "Guides",
@@ -189,9 +190,7 @@
   "weather": {
     "clear": "Sonnig",
     "rain": "Regen",
-    "snow": "Schnee",
-    "mist": "Nebel",
-    "starfall": "Meteorschauer"
+    "snow": "Schnee"
   },
   "biome": {
     "meadow": "Wiese",
@@ -449,6 +448,7 @@
       "items": "Werkzeuge, Geschenkboxen, Baupläne",
       "starsea": "Biome, Vorkommen",
       "shops": "Sortiment, Preise, Währungen",
+      "market": "Erntepreise, Ladenfunde",
       "calendar": "Geburtstage, Saisons",
       "news": "Offizielle Ankündigungen",
       "guides": "Erste Schritte, Tipps",
@@ -1882,7 +1882,7 @@
       "lead": "Poste deine Bauernmarkt-Preise und das Beste aus Glenns Glänzenden Gütern von heute, damit andere Spieler vorbeikommen können. Kein Konto nötig, und dein Eintrag bleibt 24 Stunden sichtbar.",
       "open": "Teile deinen Planeten",
       "cropsTitle": "Bauernmarkt-Preise",
-      "cropsHint": "Tippe die Feldfrüchte an, die du eintragen möchtest, und gib den Preis ein, den dein Bauernmarkt gerade zahlt. Die Preise ändern sich um 12:00 und 20:00 Uhr Serverzeit.",
+      "cropsHint": "Tippe die Feldfrüchte an, die dein Bauernmarkt ankauft, und gib ein, was er gerade für die normale Güte zahlt. Die Preise ändern sich um 12:00 und 20:00 Uhr Serverzeit.",
       "cropsSearch": "Feldfrüchte suchen",
       "noCatalog": "Die Listen der Feldfrüchte und Artikel sind gerade nicht erreichbar.",
       "goodsTitle": "Glenns Glänzende Güter heute",
@@ -1923,6 +1923,9 @@
       "unreachable": "Das Marktbrett ist gerade nicht erreichbar.",
       "pricesChangeIn": "Preise ändern sich in {hours} Std. {minutes} Min.",
       "restocksIn": "Neue Ware in {hours} Std. {minutes} Min.",
+      "wanted": "Diese Woche gefragt",
+      "wants": "Der Markt sucht diese Woche: {crops}.",
+      "wantsOther": "Auf anderen Planeten: {crops}.",
       "emptyCrops": "Seit der letzten Preisänderung wurden für diesen Server keine Feldfruchtpreise gepostet. Teile deine als Erster.",
       "emptyGoods": "Für diesen Server wurde heute kein Angebot von Glenns Glänzenden Gütern gepostet. Teile deins als Erster.",
       "noMatch": "Kein Eintrag passt.",

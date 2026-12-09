@@ -119,6 +119,7 @@
     "islets": "Đảo Sao",
     "starsea-call": "Gọi Thuyền",
     "shops": "Cửa hàng",
+    "market": "Chợ",
     "systems": "Hệ thống",
     "data": "Dữ liệu",
     "guides": "Hướng dẫn",
@@ -189,9 +190,7 @@
   "weather": {
     "clear": "Trời quang",
     "rain": "Mưa",
-    "snow": "Tuyết",
-    "mist": "Sương Mù",
-    "starfall": "Mưa sao băng"
+    "snow": "Tuyết"
   },
   "biome": {
     "meadow": "Đồng cỏ",
@@ -449,6 +448,7 @@
       "items": "công cụ, hộp quà, bản thiết kế",
       "starsea": "quần xã, sinh vật",
       "shops": "mặt hàng, giá, tiền tệ",
+      "market": "Giá cây trồng, hàng trong tiệm",
       "calendar": "Sinh nhật, các mùa",
       "news": "Thông báo chính thức",
       "guides": "Bắt đầu chơi, mẹo",
@@ -1882,7 +1882,7 @@
       "lead": "Đăng giá Chợ Xanh và những món đáng mua nhất ở Tiệm Của Glenn hôm nay để người chơi khác ghé thăm. Không cần tài khoản, và tin đăng được giữ trong 24 giờ.",
       "open": "Chia sẻ hành tinh của bạn",
       "cropsTitle": "Giá Chợ Xanh",
-      "cropsHint": "Chạm vào những cây trồng bạn muốn đăng và nhập giá Chợ Xanh của bạn đang thu mua. Giá thay đổi lúc 12:00 và 20:00 theo giờ máy chủ.",
+      "cropsHint": "Chạm vào những cây trồng Chợ Xanh của bạn đang thu mua và nhập giá thu mua hiện tại cho hạng thường. Giá thay đổi lúc 12:00 và 20:00 theo giờ máy chủ.",
       "cropsSearch": "Tìm cây trồng",
       "noCatalog": "Hiện không truy cập được danh sách cây trồng và vật phẩm.",
       "goodsTitle": "Tiệm Của Glenn hôm nay",
@@ -1923,6 +1923,9 @@
       "unreachable": "Hiện không truy cập được bảng chợ.",
       "pricesChangeIn": "Giá thay đổi sau {hours} giờ {minutes} phút",
       "restocksIn": "Đổi hàng sau {hours} giờ {minutes} phút",
+      "wanted": "Thu mua tuần này",
+      "wants": "Tuần này chợ thu mua: {crops}.",
+      "wantsOther": "Ở các hành tinh khác: {crops}.",
       "emptyCrops": "Chưa có giá cây trồng nào được đăng cho máy chủ này kể từ lần đổi giá gần nhất. Hãy là người đầu tiên chia sẻ.",
       "emptyGoods": "Hôm nay chưa có ai đăng hàng của Tiệm Của Glenn cho máy chủ này. Hãy là người đầu tiên chia sẻ.",
       "noMatch": "Không có tin đăng nào khớp.",

@@ -12,7 +12,7 @@ from sqlalchemy import delete, or_, select
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
-from app.models import Entity, MarketListing
+from app.models import Dataset, Entity, MarketListing
 from app.security import new_token, sha256
 from app.serialize import public_condition
 from app.services import datatables
@@ -39,9 +39,9 @@ BOT_SAVES_PER_MINUTE = 120
 DAY_SECONDS = 86400
 TOKEN_MAX = 200
 
-CROP_KINDS = ("crop", "forage")
-PRICE_RANGE_LABEL = "greenmarket price range"
-PRICE_RANGE = re.compile(r"(\d[\d,]*)\s*[–—-]\s*(\d[\d,]*)")
+CROP_TABLE = "greenmarket-crops"
+CROP_KEY = re.compile(r"[a-z0-9][a-z0-9-]{0,39}")
+CALENDAR_KEY = "calendar"
 SHOP_TABLE = "shops"
 SHOP_SECTION_PREFIX = "glenn-"
 SHOP_OFFERS_SECTION = "glenn-offers"
@@ -59,6 +59,31 @@ class Owner:
         if self.user_id is not None:
             return "account"
         return "bot reference" if self.ref_hash is not None else "edit token"
+
+
+@dataclass(frozen=True)
+class Crop:
+    key: str
+    name: dict[str, str]
+    base: int | None
+    low: int
+    high: int
+    entity: str | None
+
+
+@dataclass(frozen=True)
+class Period:
+    start: datetime
+    end: datetime
+    groups: tuple[tuple[str, ...], ...]
+
+
+@dataclass(frozen=True)
+class MarketData:
+    version: tuple[Any, ...]
+    crops: dict[str, Crop]
+    shop: dict[str, int | None]
+    periods: tuple[Period, ...]
 
 
 @dataclass(frozen=True)
@@ -122,32 +147,83 @@ def last_price_change(server: str, now: datetime | None = None) -> datetime:
     return last_turn(server, PRICE_CHANGE_LOCAL_HOURS, now or datetime.now(UTC))
 
 
-def price_range(entity: Entity) -> tuple[int, int] | None:
-    for fact in entity.game.get("extra") or []:
-        label = ((fact.get("label") or {}).get("eng") or "").strip().lower()
-        if label != PRICE_RANGE_LABEL:
+def _whole(value: Any) -> int | None:
+    return value if isinstance(value, int) and not isinstance(value, bool) else None
+
+
+def _read_crop(row: dict[str, Any]) -> Crop | None:
+    key, low, high = row.get("key"), _whole(row.get("min")), _whole(row.get("max"))
+    cell = row.get("crop")
+    named = cell[0] if isinstance(cell, list) and cell and isinstance(cell[0], dict) else {}
+    name = named.get("name")
+    if not isinstance(key, str) or not CROP_KEY.fullmatch(key):
+        return None
+    if not isinstance(name, dict) or not isinstance(name.get("eng"), str) or not name["eng"]:
+        return None
+    if low is None or high is None or not 0 < low <= high:
+        return None
+    ref = named.get("ref")
+    return Crop(
+        key, name, _whole(row.get("base")), low, high, ref if isinstance(ref, str) else None
+    )
+
+
+def _read_crops(snapshot: datatables.Snapshot) -> dict[str, Crop]:
+    table = next((each for each in snapshot.tables if each.key == CROP_TABLE), None)
+    crops: dict[str, Crop] = {}
+    for section in table.data["sections"] if table else []:
+        for row in section.get("rows", []):
+            crop = _read_crop(row) if isinstance(row, dict) else None
+            if crop and crop.key not in crops:
+                crops[crop.key] = crop
+    return crops
+
+
+def _local_time(value: Any) -> datetime | None:
+    try:
+        moment = datetime.fromisoformat(value) if isinstance(value, str) else None
+    except ValueError:
+        return None
+    return moment.replace(tzinfo=None) if moment else None
+
+
+def _read_periods(calendar: Any, crops: dict[str, Crop]) -> tuple[Period, ...]:
+    by_source = {crop.name["chs"]: crop.key for crop in crops.values() if crop.name.get("chs")}
+    by_english = {crop.name["eng"].strip().lower(): crop.key for crop in crops.values()}
+
+    def key_of(name: Any) -> str | None:
+        if not isinstance(name, dict):
+            return None
+        english = name.get("eng")
+        return by_source.get(name.get("chs")) or (
+            by_english.get(english.strip().lower()) if isinstance(english, str) else None
+        )
+
+    windows = calendar.get("market") if isinstance(calendar, dict) else None
+    periods = []
+    for window in windows if isinstance(windows, list) else []:
+        if not isinstance(window, dict):
             continue
-        found = PRICE_RANGE.search((fact.get("value") or {}).get("eng") or "")
-        if found:
-            low, high = (int(part.replace(",", "")) for part in found.groups())
-            return (low, high) if low <= high else None
-    return None
+        start, end = _local_time(window.get("start")), _local_time(window.get("end"))
+        if start is None or end is None:
+            continue
+        groups: list[tuple[str, ...]] = []
+        listed = window.get("groups")
+        for group in listed if isinstance(listed, list) else []:
+            names = group.get("crops") if isinstance(group, dict) else None
+            keys = tuple(
+                dict.fromkeys(
+                    key for key in map(key_of, names if isinstance(names, list) else []) if key
+                )
+            )
+            if keys and keys not in groups:
+                groups.append(keys)
+        periods.append(Period(start, end, tuple(groups)))
+    return tuple(periods)
 
 
-def _crops(session: Session, keys: set[str] | None = None) -> list[tuple[Entity, tuple[int, int]]]:
-    query = select(Entity).where(Entity.kind.in_(CROP_KINDS), public_condition())
-    if keys is not None:
-        query = query.where(Entity.key.in_(keys))
-    ranged = []
-    for entity in session.scalars(query.order_by(Entity.catalog_no, Entity.key)):
-        bounds = price_range(entity)
-        if bounds:
-            ranged.append((entity, bounds))
-    return ranged
-
-
-_shop_pool: tuple[tuple[Any, ...], dict[str, int | None]] | None = None
-_shop_pool_loading = threading.Lock()
+_market_data: MarketData | None = None
+_market_data_loading = threading.Lock()
 
 
 def _always_stocked(row: dict[str, Any]) -> bool:
@@ -177,17 +253,37 @@ def _read_shop_pool(snapshot: datatables.Snapshot) -> dict[str, int | None]:
     return pool
 
 
-def shop_pool(session: Session) -> dict[str, int | None]:
-    global _shop_pool
+def market_data(session: Session) -> MarketData:
+    global _market_data
     snapshot = datatables.snapshot(session)
-    current = _shop_pool
-    if current is not None and current[0] == snapshot.version:
-        return current[1]
-    with _shop_pool_loading:
-        current = _shop_pool
-        if current is None or current[0] != snapshot.version:
-            current = _shop_pool = (snapshot.version, _read_shop_pool(snapshot))
-    return current[1]
+    current = _market_data
+    if current is not None and current.version == snapshot.version:
+        return current
+    with _market_data_loading:
+        current = _market_data
+        if current is None or current.version != snapshot.version:
+            crops = _read_crops(snapshot)
+            calendar = session.get(Dataset, CALENDAR_KEY)
+            current = _market_data = MarketData(
+                snapshot.version,
+                crops,
+                _read_shop_pool(snapshot),
+                _read_periods(calendar.data if calendar else None, crops),
+            )
+    return current
+
+
+def shop_pool(session: Session) -> dict[str, int | None]:
+    return market_data(session).shop
+
+
+def wanted_groups(data: MarketData, server: str, now: datetime | None = None) -> list[list[str]]:
+    now = now or datetime.now(UTC)
+    local = (now.astimezone(UTC) + timedelta(hours=SERVER_UTC_OFFSET[server])).replace(tzinfo=None)
+    for period in data.periods:
+        if period.start <= local <= period.end:
+            return [list(group) for group in period.groups]
+    return []
 
 
 def _public_entities(session: Session, keys: set[str]) -> dict[str, Entity]:
@@ -197,28 +293,50 @@ def _public_entities(session: Session, keys: set[str]) -> dict[str, Entity]:
     return {entity.key: entity for entity in rows}
 
 
-def catalog(session: Session) -> dict[str, Any]:
-    pool = shop_pool(session)
-    sold = _public_entities(session, set(pool))
+def _crop_entity(entities: dict[str, Entity], crop: Crop) -> dict[str, Any] | None:
+    entity = entities.get(crop.entity) if crop.entity else None
+    if entity is None:
+        return None
+    described: dict[str, Any] = {"id": entity.key, "kind": entity.kind, "slug": entity.slug or ""}
+    if entity.icon:
+        described["icon"] = entity.icon
+    return described
+
+
+def _crop_payload(entities: dict[str, Entity], crop: Crop) -> dict[str, Any]:
     return {
-        "crops": [
-            {"id": entity.key, "min": low, "max": high} for entity, (low, high) in _crops(session)
-        ],
-        "shop": [{"id": key, "price": price} for key, price in pool.items() if key in sold],
+        "id": crop.key,
+        "name": crop.name,
+        "entity": _crop_entity(entities, crop),
+        "base": crop.base,
+        "min": crop.low,
+        "max": crop.high,
+    }
+
+
+def _crop_entities(session: Session, crops: list[Crop]) -> dict[str, Entity]:
+    return _public_entities(session, {crop.entity for crop in crops if crop.entity})
+
+
+def catalog(session: Session) -> dict[str, Any]:
+    data = market_data(session)
+    sold = _public_entities(session, set(data.shop))
+    crops = list(data.crops.values())
+    entities = _crop_entities(session, crops)
+    return {
+        "crops": [_crop_payload(entities, crop) for crop in crops],
+        "shop": [{"id": key, "price": price} for key, price in data.shop.items() if key in sold],
         "limits": {"crops": MAX_CROPS, "shop": MAX_SHOP_ITEMS, "hours": LISTING_HOURS},
         "servers": {
             server: {
                 "utcOffset": offset,
                 "resetHours": list(RESET_LOCAL_HOURS),
                 "priceChangeHours": list(PRICE_CHANGE_LOCAL_HOURS),
+                "wanted": wanted_groups(data, server),
             }
             for server, offset in SERVER_UTC_OFFSET.items()
         },
     }
-
-
-def _name_of(entity: Entity | None, key: str) -> str:
-    return ((entity.name or {}).get("eng") if entity else None) or key
 
 
 def _checked_crops(session: Session, crops: list[tuple[str, int]]) -> list[dict[str, Any]]:
@@ -227,15 +345,16 @@ def _checked_crops(session: Session, crops: list[tuple[str, int]]) -> list[dict[
     keys = [key for key, _price in crops]
     if len(set(keys)) != len(keys):
         raise Invalid("Each crop can be listed once.")
-    ranges = {entity.key: (entity, bounds) for entity, bounds in _crops(session, set(keys))}
+    known = market_data(session).crops
     checked = []
     for key, price in crops:
-        if key not in ranges:
+        crop = known.get(key)
+        if crop is None:
             raise Invalid(f"'{key}' is not a crop the Greenmarket buys.")
-        entity, (low, high) = ranges[key]
-        if not low <= price <= high:
+        if not crop.low <= price <= crop.high:
             raise Invalid(
-                f"The Greenmarket pays {low} to {high} for {_name_of(entity, key)}, not {price}."
+                f"The Greenmarket pays {crop.low} to {crop.high} for {crop.name['eng']}, "
+                f"not {price}."
             )
         checked.append({"id": key, "price": price})
     return checked
@@ -335,29 +454,40 @@ def _shop_is_current(listing: MarketListing, now: datetime) -> bool:
     return listing.saved_at >= last_reset(listing.server, now)
 
 
-def _prices_are_current(listing: MarketListing, now: datetime) -> bool:
-    return listing.saved_at >= last_price_change(listing.server, now)
+def _current_crops(
+    listing: MarketListing, known: dict[str, Crop], now: datetime
+) -> list[dict[str, Any]]:
+    if listing.saved_at < last_price_change(listing.server, now):
+        return []
+    return [
+        {"id": crop["id"], "price": crop["price"]}
+        for crop in listing.crops
+        if isinstance(crop, dict) and crop.get("id") in known and _whole(crop.get("price"))
+    ]
 
 
-def listing_payload(listing: MarketListing, now: datetime | None = None) -> dict[str, Any]:
+def listing_payload(
+    listing: MarketListing, known: dict[str, Crop], now: datetime | None = None
+) -> dict[str, Any]:
     now = now or datetime.now(UTC)
     return {
         "id": str(listing.id),
         "starCode": listing.star_code,
         "name": listing.name,
         "server": listing.server,
-        "crops": listing.crops if _prices_are_current(listing, now) else [],
+        "crops": _current_crops(listing, known, now),
         "shop": listing.shop if _shop_is_current(listing, now) else [],
         "savedAt": _stamp(listing.saved_at),
         "expiresAt": _stamp(listing.expires_at),
     }
 
 
-def own_payload(listing: MarketListing) -> dict[str, Any]:
+def own_payload(session: Session, listing: MarketListing) -> dict[str, Any]:
     now = datetime.now(UTC)
+    payload = listing_payload(listing, market_data(session).crops, now)
     return {
-        **listing_payload(listing, now),
-        "cropsExpired": bool(listing.crops) and not _prices_are_current(listing, now),
+        **payload,
+        "cropsExpired": bool(listing.crops) and not payload["crops"],
         "shopExpired": bool(listing.shop) and not _shop_is_current(listing, now),
     }
 
@@ -385,9 +515,10 @@ def list_listings(
     query = _live(session, server, now)
     if since is not None:
         query = query.where(MarketListing.saved_at > since)
+    known = market_data(session).crops
     listings = []
     for listing in session.scalars(query.limit(SCAN_LIMIT)):
-        payload = listing_payload(listing, now)
+        payload = listing_payload(listing, known, now)
         if entity is None or _mentions(payload, entity):
             listings.append(payload)
         if len(listings) >= limit:
@@ -428,43 +559,47 @@ def _described(entity: Entity) -> dict[str, Any]:
 
 def board(session: Session, server: str) -> dict[str, Any]:
     now = datetime.now(UTC)
+    data = market_data(session)
     reset = last_reset(server, now)
-    priced = last_price_change(server, now)
     listings = _newest_per_planet(session, server, now)
     paying: dict[str, list[dict[str, Any]]] = {}
     selling: dict[str, list[dict[str, Any]]] = {}
     for listing in listings:
-        for crop in listing.crops if listing.saved_at >= priced else []:
+        for crop in _current_crops(listing, data.crops, now):
             paying.setdefault(crop["id"], []).append({**_planet(listing), "price": crop["price"]})
         if listing.saved_at >= reset:
             for key in listing.shop:
                 selling.setdefault(key, []).append(_planet(listing))
 
-    ranges = {entity.key: (entity, bounds) for entity, bounds in _crops(session, set(paying))}
+    groups = wanted_groups(data, server, now)
+    wanted = {key for group in groups for key in group}
+    entities = _crop_entities(session, [data.crops[key] for key in paying])
     crops = []
     for key, offers in paying.items():
-        if key not in ranges:
-            continue
-        entity, (low, high) = ranges[key]
         offers.sort(key=lambda offer: -offer["price"])
         crops.append(
             {
-                **_described(entity),
-                "min": low,
-                "max": high,
+                **_crop_payload(entities, data.crops[key]),
+                "wanted": key in wanted,
                 "best": offers[0]["price"],
                 "planets": len(offers),
                 "offers": offers[:CROP_OFFERS],
             }
         )
-    crops.sort(key=lambda crop: (-crop["best"] / max(crop["max"], 1), -crop["best"], crop["id"]))
+    crops.sort(
+        key=lambda crop: (
+            not crop["wanted"],
+            -crop["best"] / crop["max"],
+            -crop["best"],
+            crop["id"],
+        )
+    )
 
-    pool = shop_pool(session)
-    sold = _public_entities(session, {key for key in selling if key in pool})
+    sold = _public_entities(session, {key for key in selling if key in data.shop})
     shop = [
         {
             **_described(sold[key]),
-            "price": pool[key],
+            "price": data.shop[key],
             "planets": len(offers),
             "offers": offers[:SHOP_OFFERS],
         }
@@ -475,11 +610,12 @@ def board(session: Session, server: str) -> dict[str, Any]:
     return {
         "server": server,
         "now": _stamp(now),
-        "cropsSince": _stamp(priced),
+        "cropsSince": _stamp(last_price_change(server, now)),
         "cropsUntil": _stamp(next_turn(server, PRICE_CHANGE_LOCAL_HOURS, now)),
         "shopSince": _stamp(reset),
         "shopUntil": _stamp(next_turn(server, RESET_LOCAL_HOURS, now)),
         "planets": len(listings),
+        "wanted": groups,
         "crops": crops,
         "shop": shop,
     }

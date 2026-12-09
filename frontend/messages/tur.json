@@ -119,6 +119,7 @@
     "islets": "Adacıklar",
     "starsea-call": "Yıldız Denizi Çağrısı",
     "shops": "Dükkânlar",
+    "market": "Pazar",
     "systems": "Sistemler",
     "data": "Veriler",
     "guides": "Rehberler",
@@ -189,9 +190,7 @@
   "weather": {
     "clear": "Açık",
     "rain": "Yağmur",
-    "snow": "Kar",
-    "mist": "Sis",
-    "starfall": "Meteor Yağmuru"
+    "snow": "Kar"
   },
   "biome": {
     "meadow": "Çayır",
@@ -449,6 +448,7 @@
       "items": "aletler, hediye kutuları, planlar",
       "starsea": "biyomlar, canlılar",
       "shops": "ürünler, fiyatlar, para birimleri",
+      "market": "Mahsul fiyatları, dükkan fırsatları",
       "calendar": "Doğum günleri, mevsimler",
       "news": "Resmi duyurular",
       "guides": "Başlangıç, ipuçları",
@@ -1882,7 +1882,7 @@
       "lead": "Organik Pazar fiyatlarını ve bugünkü Glenn'in Dükkanı'nın en iyilerini paylaş ki diğer oyuncular seni ziyaret edebilsin. Hesap gerekmez ve ilanın 24 saat yayında kalır.",
       "open": "Gezegenini paylaş",
       "cropsTitle": "Organik Pazar fiyatları",
-      "cropsHint": "Listelemek istediğin mahsullere dokun ve Organik Pazar'ının şu anda ödediği fiyatı yaz. Fiyatlar sunucu saatiyle 12:00 ve 20:00'de değişir.",
+      "cropsHint": "Organik Pazar'ının satın aldığı mahsullere dokun ve normal kalite için şu anda ödediği fiyatı yaz. Fiyatlar sunucu saatiyle 12:00 ve 20:00'de değişir.",
       "cropsSearch": "Mahsul ara",
       "noCatalog": "Mahsul ve eşya listelerine şu anda ulaşılamıyor.",
       "goodsTitle": "Bugün Glenn'in Dükkanı",
@@ -1923,6 +1923,9 @@
       "unreachable": "Pazar panosuna şu anda ulaşılamıyor.",
       "pricesChangeIn": "Fiyatlar {hours} sa {minutes} dk sonra değişecek",
       "restocksIn": "Stok {hours} sa {minutes} dk sonra yenilenecek",
+      "wanted": "Bu hafta aranan",
+      "wants": "Bu hafta pazarın aradıkları: {crops}.",
+      "wantsOther": "Diğer gezegenlerde: {crops}.",
       "emptyCrops": "Son fiyat değişiminden beri bu sunucu için mahsul fiyatı paylaşılmadı. İlk paylaşan sen ol.",
       "emptyGoods": "Bugün bu sunucu için Glenn'in Dükkanı stoğu paylaşılmadı. İlk paylaşan sen ol.",
       "noMatch": "Eşleşen ilan yok.",

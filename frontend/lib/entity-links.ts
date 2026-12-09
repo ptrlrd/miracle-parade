@@ -163,6 +163,7 @@ export const NAV_SECTIONS = [
   { key: "islets", href: "/islets" },
   { key: "starsea-call", href: "/starsea-call" },
   { key: "shops", href: "/shops" },
+  { key: "market", href: "/market" },
   { key: "currencies", href: "/currencies" },
   { key: "calendar", href: "/calendar" },
   { key: "news", href: "/news" },

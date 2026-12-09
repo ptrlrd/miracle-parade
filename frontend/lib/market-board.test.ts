@@ -8,7 +8,6 @@ import {
   RESET_LOCAL_HOURS,
   buildMarketCatalog,
   checkMarketDraft,
-  greenmarketRange,
   lastTurn,
   marketItemHref,
   nextTurn,
@@ -16,13 +15,57 @@ import {
   readMarketAddress,
   rememberGoods,
   timeLeft,
+  wantedFirst,
+  wantedGroups,
   writeMarketAddress,
   type MarketCatalog,
   type MarketDraft,
 } from "./market-board";
 
-const range = (text: string) => [
-  { label: { eng: "Greenmarket price range" }, value: { eng: text } },
+const species = (key: string, name: Record<string, string>, min: number, max: number, ref?: string) => ({
+  key,
+  crop: [{ name, ...(ref ? { ref } : {}) }],
+  base: min * 2,
+  min,
+  max,
+});
+
+const CROPS: DataTable = {
+  title: { eng: "Greenmarket crops" },
+  sections: [
+    {
+      id: "crops",
+      title: { eng: "Crops" },
+      columns: [],
+      rows: [
+        species("tomato", { eng: "Tomato", jpn: "トマト", chs: "番茄" }, 12, 48, "crop.tomato"),
+        species("rice", { eng: "Rice", chs: "水稻" }, 6, 24),
+        species("wheat", { eng: "Wheat" }, 6, 24, "forage.wheat"),
+        species("melon", { eng: "Melon" }, 12, 48, "crop.unlisted"),
+        species("Bad Key", { eng: "Bad" }, 1, 2),
+        species("upside-down", { eng: "Odd" }, 9, 2),
+        { key: "nameless", crop: [], min: 1, max: 2 },
+        species("tomato", { eng: "Tomato again" }, 1, 2),
+      ],
+    },
+  ],
+};
+
+const WANTED = [
+  {
+    start: "2026-11-30T06:00:00",
+    end: "2026-12-07T05:59:59",
+    groups: [{ crops: [{ eng: "Melon" }], value: 50 }],
+  },
+  {
+    start: "2026-12-07T06:00:00",
+    end: "2026-12-14T05:59:59",
+    groups: [
+      { crops: [{ chs: "水稻", eng: "Paddy" }, { eng: " wheat " }, { eng: "Unknown" }], value: 50 },
+      { crops: [{ eng: "Rice" }, { eng: "Tomato" }], value: 50 },
+      { crops: [{ eng: "Rice" }, { eng: "Tomato" }], value: 50 },
+    ],
+  },
 ];
 
 const row = (ref: string, price: number, restocks: string) => ({
@@ -66,10 +109,16 @@ const SHOPS: DataTable = {
 };
 
 const CATALOG: MarketCatalog = buildMarketCatalog({
-  growable: [
-    { id: "crop.tomato", kind: "crop", name: { eng: "Tomato", jpn: "トマト" }, extra: range("12–48 Dough") },
-    { id: "forage.wheat", kind: "forage", name: { eng: "Wheat" }, extra: range("6-24 Dough") },
-    { id: "crop.melon", kind: "crop", name: { eng: "Melon" } },
+  crops: CROPS,
+  grown: [
+    {
+      id: "crop.tomato",
+      kind: "crop",
+      slug: "tomato",
+      name: { eng: "Tomato" },
+      icon: "https://cdn.test/tomato.webp",
+    },
+    { id: "forage.wheat", kind: "forage", slug: "wheat", name: { eng: "Wheat" } },
   ],
   stocked: [
     { id: "furniture.lamp", kind: "furniture", name: { eng: "Lamp" }, icon: "https://cdn.test/lamp.webp" },
@@ -78,6 +127,7 @@ const CATALOG: MarketCatalog = buildMarketCatalog({
     { id: "clothing.hat", kind: "clothing", name: { eng: "Hat" } },
   ],
   shops: SHOPS,
+  wanted: WANTED,
   locale: "jpn",
 });
 
@@ -85,21 +135,59 @@ const DRAFT: MarketDraft = {
   starCode: " abcd-1234 ",
   server: "europe",
   name: "  Mochi ",
-  prices: { "crop.tomato": "40" },
+  prices: { "tomato": "40" },
   goods: ["furniture.lamp"],
 };
 
 describe("the market catalog", () => {
-  it("reads the Greenmarket range of a crop", () => {
-    expect(greenmarketRange(range("1,200–4,800 Dough"))).toEqual({ min: 1200, max: 4800 });
-    expect(greenmarketRange(range("soon"))).toBeNull();
-    expect(greenmarketRange(undefined)).toBeNull();
+  it("lists one crop per species, with its wiki entry when there is one", () => {
+    expect(CATALOG.crops).toEqual([
+      {
+        id: "tomato",
+        name: "トマト",
+        min: 12,
+        max: 48,
+        entity: { id: "crop.tomato", kind: "crop", slug: "tomato", icon: "https://cdn.test/tomato.webp" },
+      },
+      { id: "rice", name: "Rice", min: 6, max: 24 },
+      { id: "wheat", name: "Wheat", min: 6, max: 24, entity: { id: "forage.wheat", kind: "forage", slug: "wheat" } },
+      { id: "melon", name: "Melon", min: 12, max: 48 },
+    ]);
   });
 
-  it("lists crops with a range, in the visitor's language", () => {
-    expect(CATALOG.crops).toEqual([
-      { id: "crop.tomato", name: "トマト", kind: "crop", min: 12, max: 48 },
-      { id: "forage.wheat", name: "Wheat", kind: "forage", min: 6, max: 24 },
+  it("reads the wanted crops of each period as species keys", () => {
+    expect(CATALOG.periods).toEqual([
+      { start: "2026-11-30T06:00:00", end: "2026-12-07T05:59:59", groups: [["melon"]] },
+      {
+        start: "2026-12-07T06:00:00",
+        end: "2026-12-14T05:59:59",
+        groups: [
+          ["rice", "wheat"],
+          ["rice", "tomato"],
+        ],
+      },
+    ]);
+  });
+
+  it("finds this week's wanted crops in server time", () => {
+    const opensInAsia = Date.UTC(2026, 11, 6, 22, 0);
+    expect(wantedGroups(CATALOG.periods, "asia", opensInAsia)).toEqual([
+      ["rice", "wheat"],
+      ["rice", "tomato"],
+    ]);
+    expect(wantedGroups(CATALOG.periods, "europe", opensInAsia)).toEqual([["melon"]]);
+    expect(wantedGroups(CATALOG.periods, "america", Date.UTC(2026, 11, 14, 11, 0))).toEqual([]);
+    expect(wantedGroups([], "asia", opensInAsia)).toEqual([]);
+  });
+
+  it("puts wanted crops first and keeps the rest in order", () => {
+    const ordered = wantedFirst(CATALOG.crops, [["wheat", "rice"], ["melon"]]);
+    expect(ordered.map((crop) => crop.id)).toEqual(["rice", "wheat", "melon", "tomato"]);
+    expect(wantedFirst(CATALOG.crops, []).map((crop) => crop.id)).toEqual([
+      "tomato",
+      "rice",
+      "wheat",
+      "melon",
     ]);
   });
 
@@ -118,10 +206,16 @@ describe("the market catalog", () => {
   });
 
   it("is empty when the backend gave nothing", () => {
-    expect(buildMarketCatalog({ growable: [], stocked: [], shops: null, locale: "eng" })).toEqual({
-      crops: [],
-      goods: [],
-    });
+    expect(
+      buildMarketCatalog({
+        crops: null,
+        grown: [],
+        stocked: [],
+        shops: null,
+        wanted: null,
+        locale: "eng",
+      }),
+    ).toEqual({ crops: [], goods: [], periods: [] });
   });
 });
 
@@ -161,7 +255,7 @@ describe("a listing draft", () => {
         starCode: "ABCD-1234",
         server: "europe",
         name: "Mochi",
-        crops: [{ id: "crop.tomato", price: 40 }],
+        crops: [{ id: "tomato", price: 40 }],
         shop: ["furniture.lamp"],
       },
     });
@@ -181,20 +275,20 @@ describe("a listing draft", () => {
     expect(refusal({ name: "M".repeat(21) })).toBe("nameLong");
     expect(refusal({ name: "@mochi" })).toBe("mention");
     expect(refusal({ name: "mochi.gg" })).toBe("link");
-    expect(refusal({ prices: { "crop.tomato": "" } })).toBe("priceMissing");
-    expect(refusal({ prices: { "crop.tomato": "11" } })).toBe("priceRange");
-    expect(refusal({ prices: { "crop.tomato": "49" } })).toBe("priceRange");
+    expect(refusal({ prices: { "tomato": "" } })).toBe("priceMissing");
+    expect(refusal({ prices: { "tomato": "11" } })).toBe("priceRange");
+    expect(refusal({ prices: { "tomato": "49" } })).toBe("priceRange");
     expect(refusal({ prices: {}, goods: [] })).toBe("empty");
-    expect(refusal({ prices: { "crop.melon": "20" }, goods: [] })).toBe("empty");
+    expect(refusal({ prices: { "crop.tomato": "20" }, goods: [] })).toBe("empty");
   });
 
   it("names the crop whose price is wrong", () => {
-    const result = checkMarketDraft({ ...DRAFT, prices: { "forage.wheat": "25" } }, CATALOG);
-    expect(!result.ok && result.crop?.id).toBe("forage.wheat");
+    const result = checkMarketDraft({ ...DRAFT, prices: { "wheat": "25" } }, CATALOG);
+    expect(!result.ok && result.crop?.id).toBe("wheat");
   });
 
   it("takes the edges of the range", () => {
-    expect(refusal({ prices: { "crop.tomato": "12", "forage.wheat": "24" } })).toBeNull();
+    expect(refusal({ prices: { "tomato": "12", "wheat": "24" } })).toBeNull();
   });
 
   it("allows at most the capped number of shop items", () => {
@@ -246,24 +340,34 @@ describe("what the browser remembers", () => {
 });
 
 describe("the board address", () => {
-  it("round-trips the view, the item and the open form", () => {
+  it("round-trips the view, the item, the server and the open form", () => {
     const params = new URLSearchParams();
-    writeMarketAddress(params, { view: "goods", item: "furniture.lamp", share: true });
-    expect(params.toString()).toBe("view=goods&item=furniture.lamp&share=1");
-    expect(readMarketAddress(params)).toEqual({ view: "goods", item: "furniture.lamp", share: true });
-    writeMarketAddress(params, { view: "crops", item: null, share: false });
+    writeMarketAddress(params, { view: "goods", item: "furniture.lamp", share: true, server: "asia" });
+    expect(params.toString()).toBe("view=goods&item=furniture.lamp&share=1&server=asia");
+    expect(readMarketAddress(params)).toEqual({
+      view: "goods",
+      item: "furniture.lamp",
+      share: true,
+      server: "asia",
+    });
+    writeMarketAddress(params, { view: "crops", item: null, share: false, server: null });
     expect(params.toString()).toBe("");
   });
 
   it("ignores values it does not know", () => {
-    const params = new URLSearchParams("view=moon&item=<b>&share=yes");
-    expect(readMarketAddress(params)).toEqual({ view: "crops", item: null, share: false });
+    const params = new URLSearchParams("view=moon&item=<b>&share=yes&server=moon");
+    expect(readMarketAddress(params)).toEqual({
+      view: "crops",
+      item: null,
+      share: false,
+      server: null,
+    });
   });
 
-  it("links to one item", () => {
-    expect(marketItemHref("crops", "crop.tomato")).toBe("/tools/market-board?item=crop.tomato");
-    expect(marketItemHref("goods", "furniture.lamp")).toBe(
-      "/tools/market-board?view=goods&item=furniture.lamp",
+  it("links to one item on one server", () => {
+    expect(marketItemHref("crops", "rice", "asia")).toBe("/market?item=rice&server=asia");
+    expect(marketItemHref("goods", "furniture.lamp", "europe")).toBe(
+      "/market?view=goods&item=furniture.lamp&server=europe",
     );
   });
 });

@@ -6,9 +6,16 @@
       {
         "date": "2026-12-08",
         "title": {
+          "eng": "The Market has its own page in the menu, and crop prices are now posted per crop: Rice, Pepper, Corn, Potato and the rest can be listed, with this week's wanted crops shown first"
+        },
+        "href": "/market"
+      },
+      {
+        "date": "2026-12-08",
+        "title": {
           "eng": "New market board: see which planets pay the most for crops at the Greenmarket and what their Glenn's Goods sells today, copy the Star Code and visit. Share your own planet in a minute with no account, and switch the home page card to Today's market for a quick look"
         },
-        "href": "/tools/market-board"
+        "href": "/market"
       },
       {
         "date": "2026-12-08",

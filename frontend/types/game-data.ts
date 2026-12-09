@@ -65,7 +65,7 @@ export interface EntityBase<K extends EntityKind = EntityKind> {
 export const SEASONS = ["spring", "summer", "autumn", "winter"] as const;
 export type Season = (typeof SEASONS)[number];
 
-export const WEATHERS = ["clear", "rain", "snow", "mist", "starfall"] as const;
+export const WEATHERS = ["clear", "rain", "snow"] as const;
 export type Weather = (typeof WEATHERS)[number];
 
 export const BIOMES = [

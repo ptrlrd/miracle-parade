@@ -22,13 +22,22 @@ const ROWS = 3;
 
 interface Row {
   id: string;
-  kind: EntityKind;
   name: Localized;
-  icon?: string;
+  art?: { id: string; kind: EntityKind; icon?: string };
   note: string;
 }
 
-function Column({ title, view, rows }: { title: string; view: MarketView; rows: Row[] }) {
+function Column({
+  title,
+  view,
+  server,
+  rows,
+}: {
+  title: string;
+  view: MarketView;
+  server: GameServer;
+  rows: Row[];
+}) {
   const hs = useTranslations("home");
   const locale = useLocale() as Locale;
   return (
@@ -41,13 +50,10 @@ function Column({ title, view, rows }: { title: string; view: MarketView; rows: 
           {rows.map((row) => (
             <li key={row.id}>
               <Link
-                href={marketItemHref(view, row.id)}
+                href={marketItemHref(view, row.id, server)}
                 className="group/row flex h-11 items-center gap-1.5 rounded-ctl text-ink"
               >
-                <IconTile
-                  entity={{ id: row.id, kind: row.kind, ...(row.icon ? { icon: row.icon } : {}) }}
-                  size="sm"
-                />
+                <IconTile entity={row.art} size="sm" />
                 <span className="min-w-0 flex-1 leading-tight">
                   <span className="block truncate text-fine font-extrabold group-hover/row:underline">
                     {localize(row.name, locale)}
@@ -96,11 +102,15 @@ export default function MarketToday({ active }: { active: boolean }) {
   const settled = loaded !== null && loaded.server === server;
   const data = settled ? loaded.data : null;
   const crops: Row[] = (data?.crops ?? []).slice(0, ROWS).map((entry) => ({
-    ...entry,
+    id: entry.id,
+    name: entry.name,
+    ...(entry.entity ? { art: entry.entity } : {}),
     note: pt("amount", { amount: format.number(entry.best), currency: pt("dough") }),
   }));
   const goods: Row[] = (data?.shop ?? []).slice(0, ROWS).map((entry) => ({
-    ...entry,
+    id: entry.id,
+    name: entry.name,
+    art: { id: entry.id, kind: entry.kind, ...(entry.icon ? { icon: entry.icon } : {}) },
     note: mt("board.planets", { count: entry.planets }),
   }));
   const nothing = crops.length === 0 && goods.length === 0;
@@ -116,8 +126,8 @@ export default function MarketToday({ active }: { active: boolean }) {
           <p className="text-small">{data ? hs("marketEmpty") : mt("board.unreachable")}</p>
         ) : (
           <div className="grid grid-cols-2 gap-x-2.5">
-            <Column title={mt("views.crops")} view="crops" rows={crops} />
-            <Column title={mt("views.goods")} view="goods" rows={goods} />
+            <Column title={mt("views.crops")} view="crops" server={server} rows={crops} />
+            <Column title={mt("views.goods")} view="goods" server={server} rows={goods} />
           </div>
         )}
       </div>

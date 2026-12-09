@@ -145,7 +145,7 @@ def mine(
 ) -> dict[str, Any]:
     _limit_reads(request)
     listing = market.live_listing(db, _owners(request, principal, owner_ref))
-    return {"listing": market.own_payload(listing) if listing else None}
+    return {"listing": market.own_payload(db, listing) if listing else None}
 
 
 def _limit_account_saves(request: Request, principal: Principal) -> None:
@@ -204,7 +204,7 @@ def save(
         issued, owner = market.new_token_owner()
     listing = market.store_listing(db, owner, checked)
     market.delete_listings(db, adopted)
-    return {"listing": market.own_payload(listing), "token": issued}
+    return {"listing": market.own_payload(db, listing), "token": issued}
 
 
 @router.post("/mine/delete")
