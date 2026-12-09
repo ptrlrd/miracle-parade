@@ -237,6 +237,7 @@ The public API and the tests need no configuration. Everything is read from `MP_
 | `MP_DISCORD_CLIENT_ID`, `MP_DISCORD_CLIENT_SECRET`, `MP_DISCORD_REDIRECT_URI` | Discord sign-in |
 | `MP_DISCORD_GUILD_ID`, `MP_DISCORD_ROLE_ADMIN`, `MP_DISCORD_ROLE_EDITOR` | Which server roles grant the editor and admin roles |
 | `MP_DISCORD_REVIEW_WEBHOOK_URL` | Webhook of the channel where suggestions waiting for review are announced |
+| `MP_DISCORD_MARKET_WEBHOOK_URL` | Optional. Webhook that hears about reported market listings. Empty by default: reports are then only read by a bot through the report feed |
 | `MP_FRONTEND_URL`, `MP_CORS_ORIGINS` | Where sign-in returns to, and who may call with cookies |
 | `MP_COOKIE_SECURE`, `MP_SESSION_TTL_HOURS` | Session cookie settings |
 | `MP_LOCALES` | Locales text may be written in |

@@ -130,7 +130,7 @@ export function ConfirmButton({
         size="sm"
         disabled={disabled}
         onClick={() => setAsking(true)}
-        className={danger ? "section-recipes text-section-text" : undefined}
+        className={danger ? "text-danger" : undefined}
       >
         <Trash2 aria-hidden className="size-4" strokeWidth={2.6} />
         {label}
@@ -533,6 +533,7 @@ export function FriendBoard() {
                 {admin && (
                   <div>
                     <ConfirmButton
+                      danger
                       label={t("remove")}
                       confirmLabel={t("removeYes")}
                       cancelLabel={t("keep")}

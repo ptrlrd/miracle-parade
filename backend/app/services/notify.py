@@ -106,11 +106,18 @@ def market_report_message(report: dict[str, Any], frontend_url: str) -> dict[str
     return {"content": "\n".join(lines), "allowed_mentions": {"parse": []}}
 
 
-def send(payload: dict[str, Any]) -> None:
-    url = get_settings().discord_review_webhook_url
+def _post(url: str, payload: dict[str, Any], channel: str) -> None:
     if not url:
         return
     try:
         httpx.post(url, json=payload, timeout=10).raise_for_status()
     except httpx.HTTPError as exc:
-        logger.warning("review channel message failed: %s", exc.__class__.__name__)
+        logger.warning("%s channel message failed: %s", channel, exc.__class__.__name__)
+
+
+def send(payload: dict[str, Any]) -> None:
+    _post(get_settings().discord_review_webhook_url, payload, "review")
+
+
+def send_market(payload: dict[str, Any]) -> None:
+    _post(get_settings().discord_market_webhook_url, payload, "market")

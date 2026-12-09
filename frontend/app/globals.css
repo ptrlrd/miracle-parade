@@ -93,6 +93,8 @@
   --tag-warning: #ffe9a8;
   --tag-warning-ink: #7a5200;
 
+  --danger: #c41c2b;
+
   --tile: #fffaf0;
   --tile-pink: #ffe1ea;
   --tile-blue: #dcebff;
@@ -206,6 +208,7 @@
   --color-tag-notice-ink: var(--tag-notice-ink);
   --color-tag-warning: var(--tag-warning);
   --color-tag-warning-ink: var(--tag-warning-ink);
+  --color-danger: var(--danger);
 
   --color-tile: var(--tile);
   --color-tile-pink: var(--tile-pink);

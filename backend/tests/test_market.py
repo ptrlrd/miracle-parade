@@ -4,6 +4,7 @@ from datetime import UTC, datetime, timedelta
 import pytest
 from sqlalchemy import select, update
 
+from app.config import get_settings
 from app.models import MarketListing, MarketObservation, MarketReport, User
 from app.services import market, notify, push
 from app.services.editing import SCOPE_COLLECTIONS, SCOPE_MARKET
@@ -1130,7 +1131,7 @@ def report(who, listing_id, ip=None, **body):
 @pytest.fixture()
 def sent(monkeypatch):
     messages = []
-    monkeypatch.setattr(notify, "send", messages.append)
+    monkeypatch.setattr(notify, "send_market", messages.append)
     return messages
 
 
@@ -1455,3 +1456,119 @@ def test_only_admins_open_the_dashboard(anon, login, make_bot, stocked):
     empty = login("admin").get(f"{BASE}/dashboard")
     assert empty.status_code == 200
     assert (empty.json()["points"], empty.json()["daily"], empty.json()["goods"]) == ([], [], [])
+
+
+def feed(bot, **params):
+    response = bot.get(f"{BASE}/reports/feed", params=params)
+    assert response.status_code == 200, response.text
+    return response.json()
+
+
+def test_only_market_bots_read_the_report_feed(anon, login, make_bot, stocked):
+    url = f"{BASE}/reports/feed"
+    assert anon.get(url).status_code == 401
+    assert login("member").get(url).status_code == 403
+    assert login("admin").get(url).status_code == 403
+    assert make_bot(name="reader", scopes=("queue:read",)).get(url).status_code == 403
+    assert make_bot(name="writer", scopes=("edits:write",)).get(url).status_code == 403
+    bot = make_bot(name="mobai", scopes=("market:write",))
+    assert bot.get(url).status_code == 200
+    assert bot.get(url, params={"limit": 0}).status_code == 422
+    assert bot.get(url, params={"limit": 101}).status_code == 422
+    assert bot.get(url, params={"since": "yesterday"}).status_code == 422
+
+
+def test_the_report_feed_starts_at_the_cursor(anon, make_bot, db, stocked, sent):
+    bot = make_bot(name="mobai", scopes=("market:write",))
+    listing = post(anon, ip="10.0.0.1", name="Mochi").json()["listing"]
+    assert report(anon, listing["id"], ip="10.0.0.2").status_code == 200
+    first = feed(bot)
+    assert first["reports"] == [] and first["more"] is False
+    assert datetime.fromisoformat(first["now"]) <= datetime.now(UTC)
+
+    assert (
+        report(anon, listing["id"], ip="10.0.0.3", reason="bad_code", note="no planet").status_code
+        == 200
+    )
+    told = bot.post(
+        f"{BASE}/listings/{listing['id']}/report",
+        json={"reason": "offensive_name", "ownerRef": "4242424242"},
+    )
+    assert told.status_code == 200, told.text
+    body = feed(bot, since=first["now"])
+    assert [(entry["reason"], entry["source"]) for entry in body["reports"]] == [
+        ("bad_code", "site"),
+        ("offensive_name", "bot"),
+    ]
+    site = body["reports"][0]
+    stored = db.scalars(select(MarketReport).where(MarketReport.reason == "bad_code")).one()
+    assert site == {
+        "id": str(stored.id),
+        "createdAt": stored.created_at.isoformat(),
+        "reason": "bad_code",
+        "note": "no planet",
+        "source": "site",
+        "listing": {
+            "id": listing["id"],
+            "starCode": "ABCD-1234",
+            "server": "europe",
+            "name": "Mochi",
+            "crops": site["listing"]["crops"],
+            "shop": site["listing"]["shop"],
+            "savedAt": site["listing"]["savedAt"],
+        },
+        "reports": 3,
+        "hidden": True,
+    }
+    assert site["listing"]["crops"] and all(
+        isinstance(line, str) for line in site["listing"]["crops"]
+    )
+    assert site["listing"]["shop"] and all(
+        isinstance(line, str) for line in site["listing"]["shop"]
+    )
+    assert feed(bot, since=body["now"])["reports"] == []
+
+    text = bot.get(f"{BASE}/reports/feed", params={"since": first["now"]}).text
+    for secret in ("10.0.0.3", "4242424242", "reporter", stored.reporter_hash, "ownerRef"):
+        assert secret not in text
+
+
+def test_the_report_feed_pages_oldest_first(anon, make_bot, db, stocked, sent):
+    bot = make_bot(name="mobai", scopes=("market:write",))
+    start = feed(bot)["now"]
+    listing = post(anon, ip="10.0.0.1").json()["listing"]
+    other = post(anon, ip="10.0.0.9", starCode="OTHER-001").json()["listing"]
+    for at, target in enumerate((listing, other, listing)):
+        assert report(anon, target["id"], ip=f"10.6.0.{at}", note=f"n{at}").status_code == 200
+    page = feed(bot, since=start, limit=2)
+    assert [entry["note"] for entry in page["reports"]] == ["n0", "n1"]
+    assert page["more"] is True and page["now"] == page["reports"][-1]["createdAt"]
+    assert [entry["reports"] for entry in page["reports"]] == [2, 1]
+    assert not any(entry["hidden"] for entry in page["reports"])
+    rest = feed(bot, since=page["now"], limit=2)
+    assert [entry["note"] for entry in rest["reports"]] == ["n2"] and rest["more"] is False
+    assert feed(bot, since=rest["now"])["reports"] == []
+
+
+def test_reports_reach_a_webhook_only_when_the_market_one_is_set(anon, stocked, monkeypatch):
+    calls = []
+
+    class Reply:
+        def raise_for_status(self):
+            return None
+
+    def fake(url, json, timeout):
+        calls.append((url, json))
+        return Reply()
+
+    monkeypatch.setattr(notify.httpx, "post", fake)
+    monkeypatch.setattr(get_settings(), "discord_review_webhook_url", "https://discord.test/review")
+    monkeypatch.setattr(get_settings(), "discord_market_webhook_url", "")
+    listing = post(anon, ip="10.0.0.1").json()["listing"]
+    assert report(anon, listing["id"], ip="10.0.0.2").status_code == 200
+    assert calls == []
+
+    monkeypatch.setattr(get_settings(), "discord_market_webhook_url", "https://discord.test/market")
+    assert report(anon, listing["id"], ip="10.0.0.3").status_code == 200
+    assert [url for url, _payload in calls] == ["https://discord.test/market"]
+    assert "Market listing reported" in calls[0][1]["content"]

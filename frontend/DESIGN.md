@@ -47,6 +47,7 @@ colors:
   tag-positive: "#d9f0cf"
   tag-notice: "#dbe6ff"
   tag-warning: "#ffe9a8"
+  danger: "#c41c2b"
   tile-pink: "#ffe1ea"
   tile-blue: "#dcebff"
   tile-green: "#dff3d6"
@@ -207,6 +208,9 @@ Each database section has three values, set by `section-<key>`: a bright hue (th
 
 ### Status tags
 Small filled pills that describe the state of data: green (added), blue (verified, curated), yellow (updated, corrected, sample). The word carries the meaning.
+
+### Danger
+`--danger` is the one red, for controls that report or take something down: the Report flag on market listings and admin Remove buttons. It is text and icon color on the sheet surfaces (`--sheet`, `--paper`, `--chip`, `--panel`), the same in both themes because sheets are; it is never a fill and never used on the sky or the bar.
 
 ### Tiles and art
 Art sits on six pastels (`--tile-pink`, `-blue`, `-green`, `-plum`, `-yellow`, `-coral`) with a white edge. `tileTone()` picks one per type; neighbors spread over all six. Drawings keep their own fixed fills (`--art-*`) and one brown ink.
