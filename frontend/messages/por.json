@@ -1039,6 +1039,10 @@
       "title": "Mural de trocas",
       "body": "Um anúncio de troca guarda o item, a quantidade, o preço, o servidor, o Código Estelar e a nota que você publica, e fica público até expirar depois de 7 dias ou você excluí-lo. Seu nome no Discord não aparece nele."
     },
+    "questions": {
+      "title": "Perguntas",
+      "body": "Uma pergunta ou resposta guarda o texto que você escreve e fica pública, com seu nome de usuário do Discord ao lado, até você excluí-la. Excluir uma pergunta também exclui as respostas abaixo dela."
+    },
     "catchRecords": {
       "title": "Maiores capturas",
       "body": "Um recorde de captura guarda a criatura, o tamanho e se o seu nome deve aparecer. Se você escolher mostrar, seu nome de usuário do Discord aparece ao lado do recorde; caso contrário, ele é exibido como anônimo. Você pode excluir seus recordes quando quiser."
@@ -1329,6 +1333,10 @@
       "tradeBoard": {
         "title": "Mural de trocas",
         "body": "O que os jogadores vendem e procuram, com os Códigos Estelares para falar com eles."
+      },
+      "questions": {
+        "title": "Perguntas",
+        "body": "Pergunte sobre o jogo a outros jogadores e responda as perguntas deles."
       },
       "market": {
         "title": "Mural do mercado",
@@ -2013,6 +2021,41 @@
     "priceEach": "{price} {coin} cada",
     "noPrice": "Preço não informado",
     "removeFailed": "Não foi possível remover o anúncio. Tente de novo."
+  },
+  "questions": {
+    "title": "Perguntas",
+    "pageTitle": "Petit Planet: perguntas e respostas entre jogadores",
+    "lead": "Pergunte sobre o jogo a outros jogadores e ajude a responder as perguntas deles. Ler não exige conta.",
+    "rules": {
+      "plain": "Somente texto simples. Nada de links, endereços da web ou menções com @.",
+      "name": "Seu nome do Discord aparece ao lado do que você escreve."
+    },
+    "ask": "Fazer uma pergunta",
+    "titleLabel": "Pergunta",
+    "bodyLabel": "Detalhes",
+    "post": "Publicar pergunta",
+    "signInAsk": "Entre com o Discord para fazer uma pergunta. Seu nome do Discord aparece ao lado dela.",
+    "signInReply": "Entre com o Discord para responder. Seu nome do Discord aparece ao lado da resposta.",
+    "search": "Buscar perguntas",
+    "loading": "Carregando…",
+    "empty": "Nenhuma pergunta ainda. Faça a primeira.",
+    "emptySearch": "Nenhuma pergunta corresponde a essas palavras.",
+    "askedBy": "Perguntado por {name} em {date}",
+    "replies": "{count, plural, =0 {Sem respostas} one {# resposta} other {# respostas}}",
+    "more": "Mostrar mais",
+    "back": "Todas as perguntas",
+    "replyLabel": "Sua resposta",
+    "reply": "Publicar resposta",
+    "noReplies": "Nenhuma resposta ainda. Seja o primeiro a ajudar.",
+    "notFound": "Esta pergunta não existe ou foi removida.",
+    "deleteFailed": "Não foi possível excluir. Tente de novo.",
+    "fullThread": "Esta pergunta não comporta mais respostas.",
+    "errors": {
+      "title": "Escreva sua pergunta.",
+      "titleLong": "A pergunta pode ter até 100 caracteres.",
+      "body": "Escreva algum texto.",
+      "bodyLong": "O texto pode ter até 1.000 caracteres."
+    }
   },
   "catchRecords": {
     "title": "Maiores capturas",

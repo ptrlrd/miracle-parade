@@ -1039,6 +1039,10 @@
       "title": "Tablón de intercambios",
       "body": "Una publicación de intercambio guarda el objeto, la cantidad, el precio, el servidor, el código estelar y la nota que publicas, y es pública hasta que caduca a los 7 días o la borras. Tu nombre de Discord no se muestra en ella."
     },
+    "questions": {
+      "title": "Preguntas",
+      "body": "Una pregunta o respuesta guarda el texto que escribes y es pública, con tu nombre de usuario de Discord al lado, hasta que la borras. Borrar una pregunta borra también las respuestas que tiene debajo."
+    },
     "catchRecords": {
       "title": "Mayores capturas",
       "body": "Un récord de captura guarda la criatura, el tamaño y si quieres mostrar tu nombre. Si eliges mostrarlo, tu nombre de usuario de Discord aparece junto al récord; si no, se muestra como anónimo. Puedes borrar tus récords cuando quieras."
@@ -1329,6 +1333,10 @@
       "tradeBoard": {
         "title": "Tablón de intercambios",
         "body": "Lo que los jugadores venden y buscan, con los códigos estelares para contactarlos."
+      },
+      "questions": {
+        "title": "Preguntas",
+        "body": "Pregunta a otros jugadores sobre el juego y responde a sus preguntas."
       },
       "market": {
         "title": "Tablón del mercado",
@@ -2013,6 +2021,41 @@
     "priceEach": "{price} {coin} cada uno",
     "noPrice": "Precio no indicado",
     "removeFailed": "No se pudo quitar la publicación. Inténtalo de nuevo."
+  },
+  "questions": {
+    "title": "Preguntas",
+    "pageTitle": "Petit Planet: preguntas y respuestas entre jugadores",
+    "lead": "Pregunta a otros jugadores sobre el juego y ayuda a responder sus preguntas. Leer no requiere cuenta.",
+    "rules": {
+      "plain": "Solo texto sin formato. Nada de enlaces, direcciones web ni menciones con @.",
+      "name": "Tu nombre de Discord se muestra junto a lo que escribes."
+    },
+    "ask": "Hacer una pregunta",
+    "titleLabel": "Pregunta",
+    "bodyLabel": "Detalles",
+    "post": "Publicar pregunta",
+    "signInAsk": "Inicia sesión con Discord para preguntar. Tu nombre de Discord se muestra al lado.",
+    "signInReply": "Inicia sesión con Discord para responder. Tu nombre de Discord se muestra junto a tu respuesta.",
+    "search": "Buscar preguntas",
+    "loading": "Cargando…",
+    "empty": "Aún no hay preguntas. Haz la primera.",
+    "emptySearch": "Ninguna pregunta coincide con esas palabras.",
+    "askedBy": "Preguntado por {name} el {date}",
+    "replies": "{count, plural, =0 {Sin respuestas} one {# respuesta} other {# respuestas}}",
+    "more": "Mostrar más",
+    "back": "Todas las preguntas",
+    "replyLabel": "Tu respuesta",
+    "reply": "Publicar respuesta",
+    "noReplies": "Aún no hay respuestas. Sé el primero en ayudar.",
+    "notFound": "Esta pregunta no existe o fue retirada.",
+    "deleteFailed": "No se pudo borrar. Inténtalo de nuevo.",
+    "fullThread": "Esta pregunta ya no admite más respuestas.",
+    "errors": {
+      "title": "Escribe tu pregunta.",
+      "titleLong": "La pregunta puede tener hasta 100 caracteres.",
+      "body": "Escribe algo de texto.",
+      "bodyLong": "El texto puede tener hasta 1000 caracteres."
+    }
   },
   "catchRecords": {
     "title": "Mayores capturas",

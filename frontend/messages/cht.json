@@ -1039,6 +1039,10 @@
       "title": "交易看板",
       "body": "交易登記會保存你發布的物品、數量、價格、伺服器、星空碼和備註，在 7 天後過期或你刪除之前公開可見。登記上不會顯示你的 Discord 名稱。"
     },
+    "questions": {
+      "title": "問答",
+      "body": "問題和回覆會保存你寫的文字，並連同你的 Discord 使用者名稱公開顯示，直到你刪除為止。刪除問題也會刪除其下的回覆。"
+    },
     "catchRecords": {
       "title": "最大捕獲紀錄",
       "body": "捕獲紀錄會保存生物、體型以及是否顯示你的名稱。如果選擇顯示，紀錄旁會出現你的 Discord 使用者名稱；否則以匿名顯示。你可以隨時刪除自己的紀錄。"
@@ -1329,6 +1333,10 @@
       "tradeBoard": {
         "title": "交易看板",
         "body": "玩家出售和徵求的物品，並附聯絡用的星空碼。"
+      },
+      "questions": {
+        "title": "問答",
+        "body": "向其他玩家提問並解答他們的問題。"
       },
       "market": {
         "title": "行情佈告欄",
@@ -2013,6 +2021,41 @@
     "priceEach": "單價 {price} {coin}",
     "noPrice": "未填寫價格",
     "removeFailed": "無法移除這則登記，請再試一次。"
+  },
+  "questions": {
+    "title": "問答",
+    "pageTitle": "Petit Planet 玩家問答",
+    "lead": "向其他玩家提問，也可以幫忙解答別人的問題。瀏覽不需要帳號。",
+    "rules": {
+      "plain": "僅限純文字。不能有連結、網址或 @ 提及。",
+      "name": "你寫的內容旁會顯示你的 Discord 名稱。"
+    },
+    "ask": "提問",
+    "titleLabel": "問題",
+    "bodyLabel": "詳細說明",
+    "post": "發布問題",
+    "signInAsk": "使用 Discord 登入即可提問。問題旁會顯示你的 Discord 名稱。",
+    "signInReply": "使用 Discord 登入即可回覆。回覆旁會顯示你的 Discord 名稱。",
+    "search": "搜尋問題",
+    "loading": "載入中…",
+    "empty": "還沒有問題，來提第一個吧。",
+    "emptySearch": "沒有符合這些字詞的問題。",
+    "askedBy": "{name} 於 {date} 提問",
+    "replies": "{count, plural, =0 {尚無回覆} other {# 則回覆}}",
+    "more": "顯示更多",
+    "back": "所有問題",
+    "replyLabel": "你的回覆",
+    "reply": "發布回覆",
+    "noReplies": "還沒有回覆，來幫忙解答吧。",
+    "notFound": "這個問題不存在或已被移除。",
+    "deleteFailed": "無法刪除，請再試一次。",
+    "fullThread": "這個問題的回覆已達上限。",
+    "errors": {
+      "title": "請填寫你的問題。",
+      "titleLong": "問題最多 100 個字元。",
+      "body": "請填寫內容。",
+      "bodyLong": "內容最多 1,000 個字元。"
+    }
   },
   "catchRecords": {
     "title": "最大捕獲紀錄",

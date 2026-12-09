@@ -1039,6 +1039,10 @@
       "title": "Tauschbrett",
       "body": "Ein Tauschangebot speichert Gegenstand, Menge, Preis, Server, Sternencode und Notiz, die du einträgst, und ist öffentlich, bis es nach 7 Tagen abläuft oder du es löschst. Dein Discord-Name wird darauf nicht gezeigt."
     },
+    "questions": {
+      "title": "Fragen",
+      "body": "Eine Frage oder Antwort speichert den Text, den du schreibst, und ist mit deinem Discord-Benutzernamen öffentlich, bis du sie löschst. Wird eine Frage gelöscht, verschwinden auch die Antworten darunter."
+    },
     "catchRecords": {
       "title": "Größte Fänge",
       "body": "Ein Fangrekord speichert das Lebewesen, die Größe und ob dein Name gezeigt werden soll. Wenn du das wählst, steht dein Discord-Benutzername neben dem Rekord; sonst erscheint er als anonym. Du kannst deine Rekorde jederzeit löschen."
@@ -1329,6 +1333,10 @@
       "tradeBoard": {
         "title": "Tauschbrett",
         "body": "Was Spieler verkaufen und suchen, mit den Sternencodes, um sie zu erreichen."
+      },
+      "questions": {
+        "title": "Fragen",
+        "body": "Frag andere Spieler zum Spiel und beantworte ihre Fragen."
       },
       "market": {
         "title": "Marktbrett",
@@ -2013,6 +2021,41 @@
     "priceEach": "{price} {coin} pro Stück",
     "noPrice": "Kein Preis angegeben",
     "removeFailed": "Das Angebot konnte nicht entfernt werden. Versuch es noch einmal."
+  },
+  "questions": {
+    "title": "Fragen",
+    "pageTitle": "Petit Planet: Fragen und Antworten von Spielern",
+    "lead": "Frag andere Spieler zum Spiel und hilf mit, ihre Fragen zu beantworten. Lesen geht ohne Konto.",
+    "rules": {
+      "plain": "Nur einfacher Text. Keine Links, Webadressen oder @-Erwähnungen.",
+      "name": "Dein Discord-Name steht neben dem, was du schreibst."
+    },
+    "ask": "Frage stellen",
+    "titleLabel": "Frage",
+    "bodyLabel": "Einzelheiten",
+    "post": "Frage posten",
+    "signInAsk": "Melde dich mit Discord an, um eine Frage zu stellen. Dein Discord-Name steht daneben.",
+    "signInReply": "Melde dich mit Discord an, um zu antworten. Dein Discord-Name steht neben deiner Antwort.",
+    "search": "Fragen durchsuchen",
+    "loading": "Wird geladen…",
+    "empty": "Noch keine Fragen. Stell die erste.",
+    "emptySearch": "Keine Frage passt zu diesen Wörtern.",
+    "askedBy": "Gefragt von {name} am {date}",
+    "replies": "{count, plural, =0 {Keine Antworten} one {# Antwort} other {# Antworten}}",
+    "more": "Mehr anzeigen",
+    "back": "Alle Fragen",
+    "replyLabel": "Deine Antwort",
+    "reply": "Antwort posten",
+    "noReplies": "Noch keine Antworten. Hilf als Erster.",
+    "notFound": "Diese Frage gibt es nicht, oder sie wurde entfernt.",
+    "deleteFailed": "Das konnte nicht gelöscht werden. Versuch es noch einmal.",
+    "fullThread": "Diese Frage hat so viele Antworten, wie sie fassen kann.",
+    "errors": {
+      "title": "Schreib deine Frage.",
+      "titleLong": "Die Frage darf bis zu 100 Zeichen lang sein.",
+      "body": "Schreib etwas Text.",
+      "bodyLong": "Der Text darf bis zu 1.000 Zeichen lang sein."
+    }
   },
   "catchRecords": {
     "title": "Größte Fänge",

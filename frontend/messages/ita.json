@@ -1039,6 +1039,10 @@
       "title": "Bacheca scambi",
       "body": "Un annuncio di scambio conserva l'oggetto, la quantità, il prezzo, il server, il Codice stellare e la nota che pubblichi, ed è pubblico finché non scade dopo 7 giorni o non lo elimini. Il tuo nome Discord non viene mostrato."
     },
+    "questions": {
+      "title": "Domande",
+      "body": "Una domanda o una risposta conserva il testo che scrivi ed è pubblica, con il tuo nome utente Discord accanto, finché non la elimini. Eliminare una domanda elimina anche le risposte sottostanti."
+    },
     "catchRecords": {
       "title": "Catture più grandi",
       "body": "Un record di cattura conserva la creatura, la dimensione e la scelta di mostrare o meno il tuo nome. Se scegli di mostrarlo, il tuo nome utente Discord compare accanto al record; altrimenti è mostrato come anonimo. Puoi eliminare i tuoi record in qualsiasi momento."
@@ -1329,6 +1333,10 @@
       "tradeBoard": {
         "title": "Bacheca scambi",
         "body": "Ciò che i giocatori vendono e cercano, con i Codici stellari per contattarli."
+      },
+      "questions": {
+        "title": "Domande",
+        "body": "Fai domande sul gioco agli altri giocatori e rispondi alle loro."
       },
       "market": {
         "title": "Bacheca del mercato",
@@ -2013,6 +2021,41 @@
     "priceEach": "{price} {coin} l'uno",
     "noPrice": "Prezzo non indicato",
     "removeFailed": "Non è stato possibile rimuovere l'annuncio. Riprova."
+  },
+  "questions": {
+    "title": "Domande",
+    "pageTitle": "Petit Planet: domande e risposte tra giocatori",
+    "lead": "Fai domande sul gioco agli altri giocatori e aiuta a rispondere alle loro. Per leggere non serve un account.",
+    "rules": {
+      "plain": "Solo testo semplice. Niente link, indirizzi web o menzioni @.",
+      "name": "Il tuo nome Discord compare accanto a ciò che scrivi."
+    },
+    "ask": "Fai una domanda",
+    "titleLabel": "Domanda",
+    "bodyLabel": "Dettagli",
+    "post": "Pubblica la domanda",
+    "signInAsk": "Accedi con Discord per fare una domanda. Il tuo nome Discord compare accanto.",
+    "signInReply": "Accedi con Discord per rispondere. Il tuo nome Discord compare accanto alla risposta.",
+    "search": "Cerca tra le domande",
+    "loading": "Caricamento…",
+    "empty": "Ancora nessuna domanda. Fai la prima.",
+    "emptySearch": "Nessuna domanda corrisponde a queste parole.",
+    "askedBy": "Chiesto da {name} il {date}",
+    "replies": "{count, plural, =0 {Nessuna risposta} one {# risposta} other {# risposte}}",
+    "more": "Mostra altre",
+    "back": "Tutte le domande",
+    "replyLabel": "La tua risposta",
+    "reply": "Pubblica la risposta",
+    "noReplies": "Ancora nessuna risposta. Aiuta tu per primo.",
+    "notFound": "Questa domanda non esiste o è stata rimossa.",
+    "deleteFailed": "Non è stato possibile eliminare. Riprova.",
+    "fullThread": "Questa domanda non può ricevere altre risposte.",
+    "errors": {
+      "title": "Scrivi la tua domanda.",
+      "titleLong": "La domanda può avere fino a 100 caratteri.",
+      "body": "Scrivi del testo.",
+      "bodyLong": "Il testo può avere fino a 1.000 caratteri."
+    }
   },
   "catchRecords": {
     "title": "Catture più grandi",

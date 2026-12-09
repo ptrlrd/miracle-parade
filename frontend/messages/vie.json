@@ -1039,6 +1039,10 @@
       "title": "Bảng trao đổi",
       "body": "Bài trao đổi lưu vật phẩm, số lượng, giá, máy chủ, Mã Trời Sao và ghi chú bạn đăng, và được công khai cho đến khi hết hạn sau 7 ngày hoặc bạn xóa. Tên Discord của bạn không hiển thị trên bài."
     },
+    "questions": {
+      "title": "Hỏi đáp",
+      "body": "Câu hỏi hoặc câu trả lời lưu nội dung bạn viết và được công khai kèm tên người dùng Discord của bạn cho đến khi bạn xóa. Xóa câu hỏi cũng xóa các câu trả lời bên dưới."
+    },
     "catchRecords": {
       "title": "Kỷ lục bắt được lớn nhất",
       "body": "Kỷ lục bắt được lưu sinh vật, kích thước và lựa chọn có hiện tên bạn hay không. Nếu bạn chọn hiện, tên người dùng Discord của bạn xuất hiện bên cạnh kỷ lục; nếu không, kỷ lục được hiển thị là ẩn danh. Bạn có thể xóa kỷ lục của mình bất cứ lúc nào."
@@ -1329,6 +1333,10 @@
       "tradeBoard": {
         "title": "Bảng trao đổi",
         "body": "Những thứ người chơi đang bán và đang tìm, kèm Mã Trời Sao để liên hệ."
+      },
+      "questions": {
+        "title": "Hỏi đáp",
+        "body": "Hỏi người chơi khác về game và trả lời câu hỏi của họ."
       },
       "market": {
         "title": "Bảng chợ",
@@ -2013,6 +2021,41 @@
     "priceEach": "{price} {coin} mỗi cái",
     "noPrice": "Chưa ghi giá",
     "removeFailed": "Không gỡ được bài đăng. Hãy thử lại."
+  },
+  "questions": {
+    "title": "Hỏi đáp",
+    "pageTitle": "Petit Planet: hỏi đáp giữa người chơi",
+    "lead": "Hỏi người chơi khác về game và giúp trả lời câu hỏi của họ. Đọc không cần tài khoản.",
+    "rules": {
+      "plain": "Chỉ dùng văn bản thường. Không có liên kết, địa chỉ web hay nhắc tên bằng @.",
+      "name": "Tên Discord của bạn hiển thị bên cạnh những gì bạn viết."
+    },
+    "ask": "Đặt câu hỏi",
+    "titleLabel": "Câu hỏi",
+    "bodyLabel": "Chi tiết",
+    "post": "Đăng câu hỏi",
+    "signInAsk": "Đăng nhập bằng Discord để đặt câu hỏi. Tên Discord của bạn hiển thị bên cạnh.",
+    "signInReply": "Đăng nhập bằng Discord để trả lời. Tên Discord của bạn hiển thị bên cạnh câu trả lời.",
+    "search": "Tìm câu hỏi",
+    "loading": "Đang tải…",
+    "empty": "Chưa có câu hỏi nào. Hãy hỏi câu đầu tiên.",
+    "emptySearch": "Không có câu hỏi nào khớp với những từ đó.",
+    "askedBy": "{name} hỏi vào {date}",
+    "replies": "{count, plural, =0 {Chưa có trả lời} other {# trả lời}}",
+    "more": "Xem thêm",
+    "back": "Tất cả câu hỏi",
+    "replyLabel": "Câu trả lời của bạn",
+    "reply": "Đăng trả lời",
+    "noReplies": "Chưa có trả lời. Hãy là người đầu tiên giúp.",
+    "notFound": "Câu hỏi này không tồn tại hoặc đã bị gỡ.",
+    "deleteFailed": "Không xóa được. Hãy thử lại.",
+    "fullThread": "Câu hỏi này không nhận thêm trả lời nữa.",
+    "errors": {
+      "title": "Hãy viết câu hỏi của bạn.",
+      "titleLong": "Câu hỏi dài tối đa 100 ký tự.",
+      "body": "Hãy viết nội dung.",
+      "bodyLong": "Nội dung dài tối đa 1.000 ký tự."
+    }
   },
   "catchRecords": {
     "title": "Kỷ lục bắt được lớn nhất",

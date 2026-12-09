@@ -1039,6 +1039,10 @@
       "title": "Papan tukar",
       "body": "Daftar tukar menyimpan barang, jumlah, harga, server, Star Code, dan catatan yang kamu kirim, dan bersifat publik sampai kedaluwarsa setelah 7 hari atau kamu hapus. Nama Discord-mu tidak ditampilkan."
     },
+    "questions": {
+      "title": "Tanya jawab",
+      "body": "Pertanyaan atau balasan menyimpan teks yang kamu tulis dan bersifat publik dengan nama pengguna Discord-mu di sampingnya sampai kamu menghapusnya. Menghapus pertanyaan juga menghapus balasan di bawahnya."
+    },
     "catchRecords": {
       "title": "Tangkapan terbesar",
       "body": "Rekor tangkapan menyimpan hewan, ukuran, dan pilihan apakah namamu ditampilkan. Jika kamu memilih menampilkannya, nama pengguna Discord-mu muncul di samping rekor; jika tidak, rekor ditampilkan sebagai anonim. Kamu bisa menghapus rekormu kapan saja."
@@ -1329,6 +1333,10 @@
       "tradeBoard": {
         "title": "Papan tukar",
         "body": "Barang yang dijual dan dicari pemain, lengkap dengan Star Code untuk menghubungi mereka."
+      },
+      "questions": {
+        "title": "Tanya jawab",
+        "body": "Tanyakan soal game kepada pemain lain dan jawab pertanyaan mereka."
       },
       "market": {
         "title": "Papan pasar",
@@ -2013,6 +2021,41 @@
     "priceEach": "{price} {coin} per buah",
     "noPrice": "Harga tidak dicantumkan",
     "removeFailed": "Daftar tidak bisa dihapus. Coba lagi."
+  },
+  "questions": {
+    "title": "Tanya jawab",
+    "pageTitle": "Petit Planet: tanya jawab antarpemain",
+    "lead": "Tanyakan soal game kepada pemain lain dan bantu jawab pertanyaan mereka. Membaca tidak perlu akun.",
+    "rules": {
+      "plain": "Hanya teks biasa. Tidak boleh ada tautan, alamat web, atau @.",
+      "name": "Nama Discord-mu ditampilkan di samping tulisanmu."
+    },
+    "ask": "Ajukan pertanyaan",
+    "titleLabel": "Pertanyaan",
+    "bodyLabel": "Rincian",
+    "post": "Kirim pertanyaan",
+    "signInAsk": "Masuk dengan Discord untuk bertanya. Nama Discord-mu ditampilkan di sampingnya.",
+    "signInReply": "Masuk dengan Discord untuk membalas. Nama Discord-mu ditampilkan di samping balasanmu.",
+    "search": "Cari pertanyaan",
+    "loading": "Memuat…",
+    "empty": "Belum ada pertanyaan. Ajukan yang pertama.",
+    "emptySearch": "Tidak ada pertanyaan yang cocok dengan kata itu.",
+    "askedBy": "Ditanyakan oleh {name} pada {date}",
+    "replies": "{count, plural, =0 {Belum ada balasan} other {# balasan}}",
+    "more": "Tampilkan lagi",
+    "back": "Semua pertanyaan",
+    "replyLabel": "Balasanmu",
+    "reply": "Kirim balasan",
+    "noReplies": "Belum ada balasan. Jadilah yang pertama membantu.",
+    "notFound": "Pertanyaan ini tidak ada atau sudah dihapus.",
+    "deleteFailed": "Tidak bisa dihapus. Coba lagi.",
+    "fullThread": "Pertanyaan ini sudah tidak bisa menerima balasan lagi.",
+    "errors": {
+      "title": "Tulis pertanyaanmu.",
+      "titleLong": "Pertanyaan maksimal 100 karakter.",
+      "body": "Tulis isinya.",
+      "bodyLong": "Teks maksimal 1.000 karakter."
+    }
   },
   "catchRecords": {
     "title": "Tangkapan terbesar",

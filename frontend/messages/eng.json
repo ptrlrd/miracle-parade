@@ -1230,6 +1230,10 @@
       "title": "Trading board",
       "body": "A trade listing stores the item, quantity, price, server, Star Code and note you post, and is public until it expires after 7 days or you delete it. Your Discord name is not shown on it."
     },
+    "questions": {
+      "title": "Questions",
+      "body": "A question or reply stores the text you write and is public with your Discord username beside it until you delete it. Deleting a question also deletes the replies under it."
+    },
     "catchRecords": {
       "title": "Biggest catches",
       "body": "A catch record stores the creature, the size and whether to show your name. If you choose to show it, your Discord username appears beside the record; otherwise the record is shown as anonymous. You can delete your records at any time."
@@ -1536,6 +1540,10 @@
       "tradeBoard": {
         "title": "Trading board",
         "body": "What players are selling and looking for, with the Star Codes to reach them."
+      },
+      "questions": {
+        "title": "Questions",
+        "body": "Ask other players about the game and answer their questions."
       },
       "market": {
         "title": "Market board",
@@ -2241,6 +2249,41 @@
     "priceEach": "{price} {coin} each",
     "noPrice": "Price not given",
     "removeFailed": "The listing could not be removed. Try again."
+  },
+  "questions": {
+    "title": "Questions",
+    "pageTitle": "Petit Planet questions and answers from players",
+    "lead": "Ask other players about the game and help answer their questions. Reading needs no account.",
+    "rules": {
+      "plain": "Plain text only. No links, web addresses or @ mentions.",
+      "name": "Your Discord name is shown beside what you write."
+    },
+    "ask": "Ask a question",
+    "titleLabel": "Question",
+    "bodyLabel": "Details",
+    "post": "Post question",
+    "signInAsk": "Sign in with Discord to ask a question. Your Discord name is shown beside it.",
+    "signInReply": "Sign in with Discord to reply. Your Discord name is shown beside your reply.",
+    "search": "Search questions",
+    "loading": "Loading…",
+    "empty": "No questions yet. Ask the first one.",
+    "emptySearch": "No question matches those words.",
+    "askedBy": "Asked by {name} on {date}",
+    "replies": "{count, plural, =0 {No replies} one {# reply} other {# replies}}",
+    "more": "Show more",
+    "back": "All questions",
+    "replyLabel": "Your reply",
+    "reply": "Post reply",
+    "noReplies": "No replies yet. Be the first to help.",
+    "notFound": "This question does not exist or was removed.",
+    "deleteFailed": "That could not be deleted. Try again.",
+    "fullThread": "This question has as many replies as it can hold.",
+    "errors": {
+      "title": "Write your question.",
+      "titleLong": "The question can be up to 100 characters.",
+      "body": "Write some text.",
+      "bodyLong": "The text can be up to 1,000 characters."
+    }
   },
   "catchRecords": {
     "title": "Biggest catches",

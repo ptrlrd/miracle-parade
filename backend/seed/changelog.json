@@ -6,6 +6,13 @@
       {
         "date": "2026-12-09",
         "title": {
+          "eng": "New Questions board: ask other players about the game and answer theirs"
+        },
+        "href": "/tools/questions"
+      },
+      {
+        "date": "2026-12-09",
+        "title": {
           "eng": "New Trading board: list items you are selling or looking for"
         },
         "href": "/tools/trade-board"
