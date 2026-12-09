@@ -422,6 +422,11 @@
     "statPlanetoids": "{count, plural, one {<n>#</n> planetoide} other {<n>#</n> planetoidi}}",
     "todayTitle": "Oggi sul tuo pianeta",
     "todayLead": "Scegli stagione, meteo e ora del tuo pianeta per vedere cosa c'è in giro. Le tue scelte restano su questo dispositivo.",
+    "cardSwitch": "Vista della scheda",
+    "marketTitle": "Il mercato di oggi",
+    "marketLead": "I migliori prezzi delle colture e gli oggetti del negozio più segnalati dai giocatori del tuo server.",
+    "marketEmpty": "Non c'è ancora nulla per questo server. Condividi il tuo pianeta e fai da apripista.",
+    "marketNone": "Ancora niente",
     "season": "Stagione",
     "time": "Ora",
     "weather": "Meteo",
@@ -1005,6 +1010,10 @@
     "friendCard": {
       "title": "Bacheca amici",
       "body": "Una scheda amico conserva ciò che ci scrivi ed è pubblica finché non scade o non la elimini."
+    },
+    "marketBoard": {
+      "title": "Bacheca del mercato",
+      "body": "Un annuncio del mercato conserva il Codice stellare, il server, il nome, i prezzi delle colture e gli oggetti del negozio che pubblichi, ed è pubblico finché non scade dopo 24 ore o non lo rimuovi. Per pubblicare non serve un account: il tuo browser conserva una chiave di modifica del tuo annuncio, e noi ne salviamo solo una copia cifrata."
     }
   },
   "about": {
@@ -1276,6 +1285,10 @@
       "friends": {
         "title": "Bacheca amici",
         "body": "Condividi il tuo Codice stellare e trova giocatori da aggiungere sul tuo server."
+      },
+      "market": {
+        "title": "Bacheca del mercato",
+        "body": "Trova i pianeti che pagano di più le colture e quelli che vendono gli oggetti del Negozio di Glenn che cerchi, e condividi il tuo."
       },
       "calls": {
         "title": "Tracker del Richiamo del Mare Stellare",
@@ -1853,6 +1866,75 @@
     "remove": "Rimuovi",
     "removeYes": "Sì, rimuovila",
     "removeFailed": "Non è stato possibile rimuovere la scheda. Riprova."
+  },
+  "marketBoard": {
+    "title": "Bacheca del mercato",
+    "pageTitle": "Bacheca del mercato di Petit Planet: prezzi delle colture al Mercato giornaliero e assortimento del Negozio di Glenn per Codice stellare",
+    "lead": "Scopri quali pianeti pagano di più le colture al Mercato giornaliero in questo momento e cosa vende oggi il loro Negozio di Glenn, poi visitali con il Codice stellare. Condividere il tuo pianeta richiede un minuto e nessun account.",
+    "visitHint": "Inserisci un Codice stellare nel gioco per visitare quel pianeta. Vendite e acquisti sugli altri pianeti hanno limiti giornalieri.",
+    "viewLegend": "Negozio",
+    "views": {
+      "crops": "Mercato giornaliero",
+      "goods": "Negozio di Glenn"
+    },
+    "share": {
+      "title": "Condividi il tuo pianeta",
+      "lead": "Pubblica i prezzi del tuo Mercato giornaliero e il meglio del Negozio di Glenn di oggi, così gli altri giocatori possono venire a trovarti. Non serve un account e il tuo annuncio resta visibile per 24 ore.",
+      "open": "Condividi il tuo pianeta",
+      "cropsTitle": "Prezzi del Mercato giornaliero",
+      "cropsHint": "Tocca le colture da inserire e scrivi il prezzo che il tuo Mercato giornaliero paga in questo momento. I prezzi cambiano alle 12:00 e alle 20:00, ora del server.",
+      "cropsSearch": "Cerca colture",
+      "noCatalog": "Gli elenchi di colture e oggetti non sono raggiungibili in questo momento.",
+      "goodsTitle": "Il Negozio di Glenn oggi",
+      "goodsHint": "Aggiungi gli oggetti per cui vale il viaggio. Non serve elencare tutto.",
+      "goodsCount": "{count}/{max}",
+      "goodsSearch": "Cerca oggetti del Negozio di Glenn",
+      "recent": "Scelti di recente",
+      "noMatch": "Nessun oggetto corrisponde. Controlla come è scritto o prova un nome più corto.",
+      "showMore": "Mostra altri",
+      "addNamed": "Aggiungi {name}",
+      "removeNamed": "Rimuovi {name}",
+      "post": "Pubblica il mio annuncio",
+      "update": "Aggiorna il mio annuncio",
+      "cancel": "Annulla",
+      "saved": "Il tuo pianeta resta in bacheca per 24 ore.",
+      "deleted": "Il tuo annuncio è stato rimosso.",
+      "remembered": "Il tuo Codice stellare, il server e una chiave di modifica del tuo annuncio restano su questo dispositivo, così il prossimo aggiornamento è veloce.",
+      "errors": {
+        "priceMissing": "Scrivi il prezzo di {name}.",
+        "priceRange": "Il prezzo di {name} deve essere compreso tra {min} e {max}.",
+        "empty": "Aggiungi almeno un prezzo di coltura o un oggetto del negozio.",
+        "tooMany": "Puoi elencare fino a {max} oggetti del negozio.",
+        "refused": "L'annuncio non è stato accettato. Controllalo e riprova."
+      }
+    },
+    "own": {
+      "title": "Il tuo annuncio",
+      "summary": "Prezzi delle colture: {crops} · Oggetti del negozio: {goods}",
+      "cropsExpired": "I prezzi del Mercato giornaliero sono cambiati da quando hai pubblicato. Aggiorna il tuo annuncio per mostrarli di nuovo.",
+      "shopExpired": "Il Negozio di Glenn si è rifornito da quando hai pubblicato. Aggiorna il tuo annuncio con gli oggetti di oggi.",
+      "remove": "Rimuovi il mio annuncio"
+    },
+    "board": {
+      "title": "Il mercato di oggi",
+      "planets": "{count, plural, one {# pianeta} other {# pianeti}}",
+      "refresh": "Aggiorna",
+      "loading": "Caricamento del mercato…",
+      "unreachable": "La bacheca del mercato non è raggiungibile in questo momento.",
+      "pricesChangeIn": "I prezzi cambiano tra {hours} h {minutes} min",
+      "restocksIn": "Rifornimento tra {hours} h {minutes} min",
+      "emptyCrops": "Nessun prezzo delle colture pubblicato per questo server dall'ultimo cambio dei prezzi. Condividi i tuoi per primo.",
+      "emptyGoods": "Oggi nessun assortimento del Negozio di Glenn pubblicato per questo server. Condividi il tuo per primo.",
+      "noMatch": "Nessun annuncio corrisponde.",
+      "showEverything": "Mostra tutto",
+      "searchGoods": "Cerca tra gli oggetti di oggi",
+      "range": "Paga {min}–{max}",
+      "best": "Prezzo migliore",
+      "topPrice": "Prezzo massimo",
+      "showAll": "Mostra tutti e {count}",
+      "showFewer": "Mostra meno",
+      "removeFailed": "Non è stato possibile rimuovere l'annuncio. Riprova."
+    }
   },
   "starseaCall": {
     "title": "Tracker del Richiamo del Mare Stellare",

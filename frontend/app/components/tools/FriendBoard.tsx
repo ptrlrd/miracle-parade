@@ -77,7 +77,7 @@ async function copyText(text: string): Promise<boolean> {
   }
 }
 
-function CopyCode({ code }: { code: string }) {
+export function CopyCode({ code }: { code: string }) {
   const t = useTranslations("friendBoard");
   const [copied, setCopied] = useState(false);
 
@@ -107,7 +107,7 @@ function CopyCode({ code }: { code: string }) {
   );
 }
 
-function ConfirmButton({
+export function ConfirmButton({
   label,
   confirmLabel,
   cancelLabel,

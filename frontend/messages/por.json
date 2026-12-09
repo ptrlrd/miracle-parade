@@ -422,6 +422,11 @@
     "statPlanetoids": "{count, plural, one {<n>#</n> planetoide} other {<n>#</n> planetoides}}",
     "todayTitle": "Hoje no seu planeta",
     "todayLead": "Escolha a estação, o clima e o horário do seu planeta para ver o que aparece. Suas escolhas ficam neste dispositivo.",
+    "cardSwitch": "Exibição do cartão",
+    "marketTitle": "Mercado de hoje",
+    "marketLead": "Os melhores preços de plantações e os itens de loja mais anunciados pelos jogadores do seu servidor.",
+    "marketEmpty": "Ainda não há nada publicado para este servidor. Compartilhe seu planeta e seja o primeiro.",
+    "marketNone": "Nada ainda",
     "season": "Estação",
     "time": "Horário",
     "weather": "Clima",
@@ -1005,6 +1010,10 @@
     "friendCard": {
       "title": "Mural de amigos",
       "body": "Um cartão de amigo guarda o que você escreve nele e fica público até expirar ou até você apagá-lo."
+    },
+    "marketBoard": {
+      "title": "Mural do mercado",
+      "body": "Um anúncio do mercado guarda o Código Estelar, o servidor, o nome, os preços das plantações e os itens de loja que você publica, e fica público até expirar após 24 horas ou até você removê-lo. Publicar não exige conta: seu navegador guarda uma chave de edição do seu anúncio, e nós armazenamos apenas uma cópia embaralhada dessa chave."
     }
   },
   "about": {
@@ -1276,6 +1285,10 @@
       "friends": {
         "title": "Mural de amigos",
         "body": "Compartilhe seu Código Estelar e encontre jogadores para adicionar no seu servidor."
+      },
+      "market": {
+        "title": "Mural do mercado",
+        "body": "Encontre os planetas que pagam mais pelas plantações e os que vendem os itens da Loja do Glenn que você procura, e compartilhe o seu."
       },
       "calls": {
         "title": "Rastreador do Chamado do Mar Estelar",
@@ -1853,6 +1866,75 @@
     "remove": "Remover",
     "removeYes": "Sim, remover",
     "removeFailed": "Não foi possível remover o cartão. Tente de novo."
+  },
+  "marketBoard": {
+    "title": "Mural do mercado",
+    "pageTitle": "Mural do mercado de Petit Planet: preços de plantações na Feira Verde e estoque da Loja do Glenn por Código Estelar",
+    "lead": "Veja quais planetas pagam mais pelas plantações na Feira Verde agora e o que a Loja do Glenn deles vende hoje, e visite-os com o Código Estelar. Compartilhar seu planeta leva um minuto e não exige conta.",
+    "visitHint": "Digite um Código Estelar no jogo para visitar o planeta. Vendas e compras em outros planetas têm limites diários.",
+    "viewLegend": "Loja",
+    "views": {
+      "crops": "Feira Verde",
+      "goods": "Loja do Glenn"
+    },
+    "share": {
+      "title": "Compartilhe seu planeta",
+      "lead": "Publique os preços da sua Feira Verde e o melhor da Loja do Glenn de hoje para que outros jogadores visitem você. Não precisa de conta, e seu anúncio fica no ar por 24 horas.",
+      "open": "Compartilhe seu planeta",
+      "cropsTitle": "Preços da Feira Verde",
+      "cropsHint": "Toque nas plantações que quer anunciar e digite o preço que sua Feira Verde paga agora. Os preços mudam às 12:00 e às 20:00, no horário do servidor.",
+      "cropsSearch": "Buscar plantações",
+      "noCatalog": "As listas de plantações e itens não estão acessíveis no momento.",
+      "goodsTitle": "Loja do Glenn hoje",
+      "goodsHint": "Adicione os itens que valem a viagem. Não é preciso listar tudo.",
+      "goodsCount": "{count}/{max}",
+      "goodsSearch": "Buscar itens da Loja do Glenn",
+      "recent": "Escolhas recentes",
+      "noMatch": "Nenhum item corresponde. Confira a grafia ou tente um nome mais curto.",
+      "showMore": "Mostrar mais",
+      "addNamed": "Adicionar {name}",
+      "removeNamed": "Remover {name}",
+      "post": "Publicar meu anúncio",
+      "update": "Atualizar meu anúncio",
+      "cancel": "Cancelar",
+      "saved": "Seu planeta fica no mural por 24 horas.",
+      "deleted": "Seu anúncio foi removido.",
+      "remembered": "Seu Código Estelar, seu servidor e uma chave de edição do seu anúncio ficam neste dispositivo, para que a próxima atualização seja rápida.",
+      "errors": {
+        "priceMissing": "Digite o preço de {name}.",
+        "priceRange": "O preço de {name} deve ficar entre {min} e {max}.",
+        "empty": "Adicione pelo menos um preço de plantação ou um item de loja.",
+        "tooMany": "Você pode listar até {max} itens de loja.",
+        "refused": "O anúncio não foi aceito. Confira e tente de novo."
+      }
+    },
+    "own": {
+      "title": "Seu anúncio",
+      "summary": "Preços de plantações: {crops} · Itens de loja: {goods}",
+      "cropsExpired": "Os preços da Feira Verde mudaram desde que você publicou. Atualize seu anúncio para que voltem a aparecer.",
+      "shopExpired": "A Loja do Glenn foi reabastecida desde que você publicou. Atualize seu anúncio com os itens de hoje.",
+      "remove": "Remover meu anúncio"
+    },
+    "board": {
+      "title": "Mercado de hoje",
+      "planets": "{count, plural, one {# planeta} other {# planetas}}",
+      "refresh": "Atualizar",
+      "loading": "Carregando o mercado…",
+      "unreachable": "O mural do mercado não está acessível no momento.",
+      "pricesChangeIn": "Os preços mudam em {hours} h {minutes} min",
+      "restocksIn": "Reabastece em {hours} h {minutes} min",
+      "emptyCrops": "Nenhum preço de plantação publicado para este servidor desde a última mudança de preços. Seja o primeiro a compartilhar os seus.",
+      "emptyGoods": "Nenhum estoque da Loja do Glenn publicado para este servidor hoje. Seja o primeiro a compartilhar o seu.",
+      "noMatch": "Nenhum anúncio corresponde.",
+      "showEverything": "Mostrar tudo",
+      "searchGoods": "Buscar nos itens de hoje",
+      "range": "Paga {min}–{max}",
+      "best": "Melhor preço",
+      "topPrice": "Preço máximo",
+      "showAll": "Mostrar todos os {count}",
+      "showFewer": "Mostrar menos",
+      "removeFailed": "Não foi possível remover o anúncio. Tente de novo."
+    }
   },
   "starseaCall": {
     "title": "Rastreador do Chamado do Mar Estelar",

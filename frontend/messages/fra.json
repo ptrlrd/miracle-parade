@@ -422,6 +422,11 @@
     "statPlanetoids": "{count, plural, one {<n>#</n> planétoïde} other {<n>#</n> planétoïdes}}",
     "todayTitle": "Aujourd'hui sur ta planète",
     "todayLead": "Choisis la saison, la météo et l'heure de ta planète pour voir ce qui est de sortie. Tes choix restent sur cet appareil.",
+    "cardSwitch": "Affichage de la carte",
+    "marketTitle": "Le marché du jour",
+    "marketLead": "Les meilleurs prix des cultures et les articles de boutique les plus signalés par les joueurs de ton serveur.",
+    "marketEmpty": "Rien n'a encore été publié pour ce serveur. Partage ta planète pour ouvrir le bal.",
+    "marketNone": "Rien pour l'instant",
     "season": "Saison",
     "time": "Heure",
     "weather": "Météo",
@@ -1005,6 +1010,10 @@
     "friendCard": {
       "title": "Tableau des amis",
       "body": "Une carte d'ami conserve ce que tu y écris et reste publique jusqu'à son expiration ou jusqu'à ce que tu la supprimes."
+    },
+    "marketBoard": {
+      "title": "Tableau du marché",
+      "body": "Une annonce du marché conserve le code stellaire, le serveur, le nom, les prix des cultures et les articles de boutique que tu publies, et reste publique jusqu'à son expiration au bout de 24 heures ou jusqu'à ce que tu la retires. Publier ne demande aucun compte : ton navigateur garde une clé de modification pour ton annonce, et nous n'en conservons qu'une copie brouillée."
     }
   },
   "about": {
@@ -1276,6 +1285,10 @@
       "friends": {
         "title": "Tableau des amis",
         "body": "Partage ton code stellaire et trouve des joueurs à ajouter sur ton serveur."
+      },
+      "market": {
+        "title": "Tableau du marché",
+        "body": "Trouve les planètes qui paient le mieux les cultures et celles qui vendent les articles de la Boutique de Glenn que tu cherches, et partage la tienne."
       },
       "calls": {
         "title": "Suivi de l'Appel stellaire",
@@ -1853,6 +1866,75 @@
     "remove": "Retirer",
     "removeYes": "Oui, la retirer",
     "removeFailed": "La carte n'a pas pu être retirée. Réessaie."
+  },
+  "marketBoard": {
+    "title": "Tableau du marché",
+    "pageTitle": "Tableau du marché P'tite Planète : prix des cultures à la bourse verte et stock de la Boutique de Glenn par code stellaire",
+    "lead": "Découvre quelles planètes paient le mieux les cultures à la bourse verte en ce moment et ce que vend leur Boutique de Glenn aujourd'hui, puis rends-leur visite avec le code stellaire. Partager ta planète prend une minute et ne demande aucun compte.",
+    "visitHint": "Saisis un code stellaire dans le jeu pour visiter la planète. Les ventes et les achats sur les autres planètes ont des limites quotidiennes.",
+    "viewLegend": "Boutique",
+    "views": {
+      "crops": "Bourse verte",
+      "goods": "Boutique de Glenn"
+    },
+    "share": {
+      "title": "Partage ta planète",
+      "lead": "Publie les prix de ta bourse verte et le meilleur de ta Boutique de Glenn du jour pour que d'autres joueurs viennent te voir. Aucun compte requis, et ton annonce reste en ligne 24 heures.",
+      "open": "Partage ta planète",
+      "cropsTitle": "Prix de la bourse verte",
+      "cropsHint": "Touche les cultures à annoncer et saisis le prix que paie ta bourse verte en ce moment. Les prix changent à 12:00 et à 20:00, heure du serveur.",
+      "cropsSearch": "Rechercher des cultures",
+      "noCatalog": "Les listes des cultures et des articles sont inaccessibles pour le moment.",
+      "goodsTitle": "La Boutique de Glenn aujourd'hui",
+      "goodsHint": "Ajoute les articles qui valent le déplacement. Inutile de tout lister.",
+      "goodsCount": "{count}/{max}",
+      "goodsSearch": "Rechercher des articles de la Boutique de Glenn",
+      "recent": "Choix récents",
+      "noMatch": "Aucun article ne correspond. Vérifie l'orthographe ou essaie un nom plus court.",
+      "showMore": "Afficher plus",
+      "addNamed": "Ajouter {name}",
+      "removeNamed": "Retirer {name}",
+      "post": "Publier mon annonce",
+      "update": "Mettre à jour mon annonce",
+      "cancel": "Annuler",
+      "saved": "Ta planète est sur le tableau pendant 24 heures.",
+      "deleted": "Ton annonce a été retirée.",
+      "remembered": "Ton code stellaire, ton serveur et une clé de modification pour ton annonce restent sur cet appareil, pour que la prochaine mise à jour soit rapide.",
+      "errors": {
+        "priceMissing": "Saisis le prix pour {name}.",
+        "priceRange": "Le prix pour {name} doit être compris entre {min} et {max}.",
+        "empty": "Ajoute au moins un prix de culture ou un article de boutique.",
+        "tooMany": "Tu peux lister jusqu'à {max} articles de boutique.",
+        "refused": "L'annonce n'a pas été acceptée. Vérifie-la et réessaie."
+      }
+    },
+    "own": {
+      "title": "Ton annonce",
+      "summary": "Prix des cultures : {crops} · Articles de boutique : {goods}",
+      "cropsExpired": "Les prix de la bourse verte ont changé depuis ta publication. Mets ton annonce à jour pour les afficher de nouveau.",
+      "shopExpired": "La Boutique de Glenn a été réapprovisionnée depuis ta publication. Mets ton annonce à jour avec les articles du jour.",
+      "remove": "Retirer mon annonce"
+    },
+    "board": {
+      "title": "Le marché du jour",
+      "planets": "{count, plural, one {# planète} other {# planètes}}",
+      "refresh": "Actualiser",
+      "loading": "Chargement du marché…",
+      "unreachable": "Le tableau du marché est inaccessible pour le moment.",
+      "pricesChangeIn": "Changement des prix dans {hours} h {minutes} min",
+      "restocksIn": "Réapprovisionnement dans {hours} h {minutes} min",
+      "emptyCrops": "Aucun prix de culture publié pour ce serveur depuis le dernier changement de prix. Partage les tiens en premier.",
+      "emptyGoods": "Aucun stock de la Boutique de Glenn publié pour ce serveur aujourd'hui. Partage le tien en premier.",
+      "noMatch": "Aucune annonce ne correspond.",
+      "showEverything": "Tout afficher",
+      "searchGoods": "Rechercher dans les articles du jour",
+      "range": "Paie {min}–{max}",
+      "best": "Meilleur prix",
+      "topPrice": "Prix maximum",
+      "showAll": "Afficher les {count}",
+      "showFewer": "Afficher moins",
+      "removeFailed": "L'annonce n'a pas pu être retirée. Réessaie."
+    }
   },
   "starseaCall": {
     "title": "Suivi de l'Appel stellaire",

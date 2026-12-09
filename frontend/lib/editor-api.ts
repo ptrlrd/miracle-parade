@@ -1,5 +1,6 @@
 import type { Look } from "@/lib/character";
 import type { FriendCardFields } from "@/lib/friend-card";
+import type { MarketListingFields } from "@/lib/market-board";
 import type { PageKind } from "@/lib/entity-links";
 import type { Entity, EntityKind, Localized, Visibility } from "@/types/game-data";
 
@@ -109,8 +110,13 @@ export function setCsrfToken(token: string | null): void {
   csrfToken = token;
 }
 
-async function call<T>(method: "GET" | "POST", path: string, body?: unknown): Promise<T> {
-  const headers: Record<string, string> = { accept: "application/json" };
+async function call<T>(
+  method: "GET" | "POST",
+  path: string,
+  body?: unknown,
+  extraHeaders: Record<string, string> = {},
+): Promise<T> {
+  const headers: Record<string, string> = { accept: "application/json", ...extraHeaders };
   if (method === "POST") {
     headers["content-type"] = "application/json";
     if (csrfToken) headers["x-csrf-token"] = csrfToken;
@@ -206,7 +212,85 @@ export interface OwnFriendCard extends FriendCard {
   expiresOn: string;
 }
 
+export interface MarketPlanet {
+  listingId: string;
+  starCode: string;
+  name: string;
+  savedAt: string;
+}
+
+export interface MarketPricedPlanet extends MarketPlanet {
+  price: number;
+}
+
+interface MarketEntry {
+  id: string;
+  kind: EntityKind;
+  slug: string;
+  name: Localized;
+  icon?: string;
+  planets: number;
+}
+
+export interface MarketCropEntry extends MarketEntry {
+  min: number;
+  max: number;
+  best: number;
+  offers: MarketPricedPlanet[];
+}
+
+export interface MarketShopEntry extends MarketEntry {
+  price: number | null;
+  offers: MarketPlanet[];
+}
+
+export interface MarketBoardData {
+  server: string;
+  now: string;
+  cropsSince: string;
+  cropsUntil: string;
+  shopSince: string;
+  shopUntil: string;
+  planets: number;
+  crops: MarketCropEntry[];
+  shop: MarketShopEntry[];
+}
+
+export interface OwnMarketListing extends MarketListingFields {
+  id: string;
+  savedAt: string;
+  expiresAt: string;
+  cropsExpired: boolean;
+  shopExpired: boolean;
+}
+
+const MARKET_TOKEN_HEADER = "x-market-token";
+
+function marketToken(token: string): Record<string, string> {
+  return token ? { [MARKET_TOKEN_HEADER]: token } : {};
+}
+
 export const editorApi = {
+  marketBoard: (server: string, locale: string) =>
+    call<MarketBoardData>("GET", `/api/editor/market/board${query({ server, langs: locale })}`),
+  myMarketListing: (token: string) =>
+    call<{ listing: OwnMarketListing | null }>(
+      "GET",
+      "/api/editor/market/mine",
+      undefined,
+      marketToken(token),
+    ),
+  saveMarketListing: (body: MarketListingFields, token: string) =>
+    call<{ listing: OwnMarketListing; token: string | null }>(
+      "POST",
+      "/api/editor/market/mine",
+      body,
+      marketToken(token),
+    ),
+  deleteMarketListing: (token: string) =>
+    call<{ listing: null }>("POST", "/api/editor/market/mine/delete", {}, marketToken(token)),
+  removeMarketListing: (listingId: string) =>
+    call<{ removed: string }>("POST", `/api/editor/market/listings/${enc(listingId)}/remove`),
   friendCards: (params: { server?: string; galaxy?: string } = {}) =>
     call<{ cards: FriendCard[]; limit: number }>("GET", `/api/editor/friends/cards${query(params)}`),
   myFriendCard: () => call<{ card: OwnFriendCard | null }>("GET", "/api/editor/friends/mine"),

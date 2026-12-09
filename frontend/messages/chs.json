@@ -422,6 +422,11 @@
     "statPlanetoids": "{count, plural, other {<n>#</n> 颗小行星}}",
     "todayTitle": "今天的星球",
     "todayLead": "选择你星球上的季节、天气和时间，看看现在能遇到什么。你的选择只保存在这台设备上。",
+    "cardSwitch": "卡片显示",
+    "marketTitle": "今日行情",
+    "marketLead": "玩家为你的服务器发布的最高作物价格和上架最多的商店商品。",
+    "marketEmpty": "这个服务器还没有人发布。分享你的星球，成为第一个吧。",
+    "marketNone": "暂无",
     "season": "季节",
     "time": "时间",
     "weather": "天气",
@@ -1005,6 +1010,10 @@
     "friendCard": {
       "title": "好友板",
       "body": "好友名片会保存你在上面填写的内容，在过期或被你删除之前都是公开的。"
+    },
+    "marketBoard": {
+      "title": "行情板",
+      "body": "行情信息会保存你发布的星空码、服务器、名字、作物价格和商店商品，在24小时后过期或被你移除之前都是公开的。发布无需账号：你的浏览器会保存这条信息的编辑密钥，我们只保存该密钥经过处理后的副本。"
     }
   },
   "about": {
@@ -1276,6 +1285,10 @@
       "friends": {
         "title": "好友板",
         "body": "分享你的星空码，寻找同服务器的玩家加好友。"
+      },
+      "market": {
+        "title": "行情板",
+        "body": "查找作物收购价最高的星球，以及正在出售你想要的格连商店商品的星球，也可以分享你自己的星球。"
       },
       "calls": {
         "title": "星海唤舟记录",
@@ -1853,6 +1866,75 @@
     "remove": "移除",
     "removeYes": "是，移除",
     "removeFailed": "无法移除这张名片。请重试。"
+  },
+  "marketBoard": {
+    "title": "行情板",
+    "pageTitle": "《星布谷地》行情板：按星空码查看菜市作物价格和格连商店货品",
+    "lead": "看看现在哪些星球的菜市作物收购价最高、它们的格连商店今天卖什么，然后用星空码前往。分享自己的星球只需一分钟，无需账号。",
+    "visitHint": "在游戏中输入星空码即可拜访该星球。在其他星球出售和购买都有每日上限。",
+    "viewLegend": "商店",
+    "views": {
+      "crops": "菜市",
+      "goods": "格连商店"
+    },
+    "share": {
+      "title": "分享你的星球",
+      "lead": "发布你的菜市价格和今天格连商店里最值得买的商品，让其他玩家来拜访。无需账号，信息会保留24小时。",
+      "open": "分享你的星球",
+      "cropsTitle": "菜市价格",
+      "cropsHint": "点选要发布的作物，并填写你的菜市现在的收购价。价格会在服务器时间12:00和20:00变动。",
+      "cropsSearch": "搜索作物",
+      "noCatalog": "暂时无法获取作物和商品列表。",
+      "goodsTitle": "今天的格连商店",
+      "goodsHint": "添加值得专程来买的商品，不必全部列出。",
+      "goodsCount": "{count}/{max}",
+      "goodsSearch": "搜索格连商店商品",
+      "recent": "最近选过",
+      "noMatch": "没有匹配的商品。请检查拼写，或换个更短的名字试试。",
+      "showMore": "显示更多",
+      "addNamed": "添加{name}",
+      "removeNamed": "移除{name}",
+      "post": "发布我的信息",
+      "update": "更新我的信息",
+      "cancel": "取消",
+      "saved": "你的星球已上榜，保留24小时。",
+      "deleted": "你的信息已移除。",
+      "remembered": "你的星空码、服务器和这条信息的编辑密钥会保存在此设备上，方便下次快速更新。",
+      "errors": {
+        "priceMissing": "请填写{name}的价格。",
+        "priceRange": "{name}的价格必须在{min}到{max}之间。",
+        "empty": "请至少添加一个作物价格或一件商店商品。",
+        "tooMany": "最多可以列出{max}件商店商品。",
+        "refused": "信息未被接受。请检查后重试。"
+      }
+    },
+    "own": {
+      "title": "你的信息",
+      "summary": "作物价格：{crops} · 商店商品：{goods}",
+      "cropsExpired": "你发布之后菜市价格已经变动。更新你的信息即可重新显示。",
+      "shopExpired": "你发布之后格连商店已经补货。更新你的信息以显示今天的商品。",
+      "remove": "移除我的信息"
+    },
+    "board": {
+      "title": "今日行情",
+      "planets": "{count, plural, other {#个星球}}",
+      "refresh": "刷新",
+      "loading": "正在加载行情…",
+      "unreachable": "暂时无法访问行情板。",
+      "pricesChangeIn": "{hours}小时{minutes}分钟后价格变动",
+      "restocksIn": "{hours}小时{minutes}分钟后补货",
+      "emptyCrops": "自上次价格变动以来，这个服务器还没有人发布作物价格。来做第一个分享的人吧。",
+      "emptyGoods": "今天这个服务器还没有人发布格连商店的货品。来做第一个分享的人吧。",
+      "noMatch": "没有匹配的发布内容。",
+      "showEverything": "显示全部",
+      "searchGoods": "搜索今天的商品",
+      "range": "收购价 {min}–{max}",
+      "best": "最高价",
+      "topPrice": "顶价",
+      "showAll": "显示全部{count}个",
+      "showFewer": "收起",
+      "removeFailed": "无法移除这条信息。请重试。"
+    }
   },
   "starseaCall": {
     "title": "星海唤舟记录",

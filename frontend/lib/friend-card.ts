@@ -73,7 +73,7 @@ export function looksLikeLink(value: string): boolean {
   return LINK.test(value.toLowerCase().replace(DOT_LOOKALIKES, "."));
 }
 
-function textError(text: string, limit: number, tooLong: FriendCardError): FriendCardError | null {
+export function textError(text: string, limit: number, tooLong: FriendCardError): FriendCardError | null {
   if (HIDDEN.test(text) || STACKED_MARKS.test(text)) return "characters";
   if (textLength(text) > limit) return tooLong;
   if (text.includes("@")) return "mention";

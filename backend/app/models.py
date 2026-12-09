@@ -4,6 +4,7 @@ from typing import Any
 
 from sqlalchemy import (
     Boolean,
+    CheckConstraint,
     Date,
     DateTime,
     ForeignKey,
@@ -216,6 +217,32 @@ class FriendCard(Base):
     server: Mapped[str] = mapped_column(Text)
     galaxy: Mapped[str] = mapped_column(Text)
     note: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    saved_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class MarketListing(Base):
+    __tablename__ = "market_listings"
+    __table_args__ = (
+        CheckConstraint(
+            "num_nonnulls(user_id, token_hash, owner_ref_hash) = 1",
+            name="ck_market_listings_one_owner",
+        ),
+        Index("ix_market_listings_board", "server", "expires_at", "saved_at"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=_uuid)
+    user_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), unique=True
+    )
+    token_hash: Mapped[str | None] = mapped_column(Text, unique=True)
+    owner_ref_hash: Mapped[str | None] = mapped_column(Text, unique=True)
+    star_code: Mapped[str] = mapped_column(Text)
+    server: Mapped[str] = mapped_column(Text)
+    name: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    crops: Mapped[list[dict[str, Any]]] = mapped_column(JSONB, default=list)
+    shop: Mapped[list[str]] = mapped_column(JSONB, default=list)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     saved_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
