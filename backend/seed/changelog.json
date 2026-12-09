@@ -13,6 +13,20 @@
       {
         "date": "2026-12-08",
         "title": {
+          "eng": "Nine more guides: weather and snow, trading and gifting, Star Anchors, islet health, best friends, changing clothes and hair, Lucasprouts, tree sap and wood, and noodles"
+        },
+        "href": "/guides"
+      },
+      {
+        "date": "2026-12-08",
+        "title": {
+          "eng": "The daily reset and beginner guides now give the Star Anchor numbers: two free, then three a day for 300 Footprints each"
+        },
+        "href": "/guides/daily-reset-time"
+      },
+      {
+        "date": "2026-12-08",
+        "title": {
           "eng": "New market board: see which planets pay the most for crops at the Greenmarket and what their Glenn's Goods sells today, copy the Star Code and visit. Share your own planet in a minute with no account, and switch the home page card to Today's market for a quick look"
         },
         "href": "/market"
