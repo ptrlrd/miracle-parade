@@ -425,7 +425,7 @@
     "cardSwitch": "Exibição do cartão",
     "marketTitle": "Mercado de hoje",
     "marketLead": "Os melhores preços de plantações e os itens de loja mais anunciados pelos jogadores do seu servidor.",
-    "marketEmpty": "Ainda não há nada publicado para este servidor. Compartilhe seu planeta e seja o primeiro.",
+    "marketEmpty": "Ainda não há nada publicado para este servidor. Anuncie seu planeta e seja o primeiro.",
     "marketNone": "Nada ainda",
     "season": "Estação",
     "time": "Horário",
@@ -1289,7 +1289,7 @@
       },
       "market": {
         "title": "Mural do mercado",
-        "body": "Encontre os planetas que pagam mais pelas plantações e os que vendem os itens da Loja do Glenn que você procura, e compartilhe o seu."
+        "body": "Encontre os planetas que pagam mais pelas plantações e os que vendem os itens da Loja do Glenn que você procura, e anuncie o seu."
       },
       "calls": {
         "title": "Rastreador do Chamado do Mar Estelar",
@@ -1871,7 +1871,7 @@
   "marketBoard": {
     "title": "Mural do mercado",
     "pageTitle": "Mural do mercado de Petit Planet: preços de plantações na Feira Verde e estoque da Loja do Glenn por Código Estelar",
-    "lead": "Veja quais planetas pagam mais pelas plantações na Feira Verde agora e o que a Loja do Glenn deles vende hoje, e visite-os com o Código Estelar. Compartilhar seu planeta leva um minuto e não exige conta.",
+    "lead": "Veja quais planetas pagam mais pelas plantações na Feira Verde agora e o que a Loja do Glenn deles vende hoje, e visite-os com o Código Estelar. Anunciar seu planeta leva um minuto e não exige conta.",
     "visitHint": "Digite um Código Estelar no jogo para visitar o planeta. Vendas e compras em outros planetas têm limites diários.",
     "viewLegend": "Loja",
     "views": {
@@ -1887,16 +1887,16 @@
       "everything": "Buscar em todo o mercado"
     },
     "share": {
-      "title": "Compartilhe seu planeta",
+      "title": "Anuncie seu planeta",
       "lead": "Publique os preços da sua Feira Verde e o melhor da Loja do Glenn de hoje para que outros jogadores visitem você. Não precisa de conta, e seu anúncio fica no ar por 24 horas.",
-      "open": "Compartilhe seu planeta",
+      "open": "Anuncie seu planeta",
       "cropsTitle": "Preços da Feira Verde",
       "cropsHint": "Digite quanto sua Feira Verde paga agora pela qualidade normal. Os preços mudam às 12:00 e às 20:00, no horário do servidor.",
       "cropsSearch": "Buscar plantações",
       "whichGroup": "Quais três a sua feira procura?",
       "needed": "Falta o preço",
-      "missing": "Adicione o preço de {crops} para compartilhar os preços da sua Feira Verde.",
-      "shopOnly": "Vai compartilhar só itens de loja? Deixe estes campos vazios.",
+      "missing": "Adicione o preço de {crops} para anunciar os preços da sua Feira Verde.",
+      "shopOnly": "Vai anunciar só itens de loja? Deixe estes campos vazios.",
       "noCatalog": "As listas de plantações e itens não estão acessíveis no momento.",
       "goodsTitle": "Loja do Glenn hoje",
       "goodsHint": "Adicione os itens que valem a viagem. Não é preciso listar tudo.",
@@ -1907,7 +1907,7 @@
       "showMore": "Mostrar mais",
       "addNamed": "Adicionar {name}",
       "removeNamed": "Remover {name}",
-      "post": "Publicar meu anúncio",
+      "post": "Anunciar meu planeta",
       "update": "Atualizar meu anúncio",
       "cancel": "Cancelar",
       "saved": "Seu planeta fica no mural por 24 horas.",
@@ -1939,8 +1939,8 @@
       "wanted": "Procurado esta semana",
       "wants": "Esta semana a feira procura: {crops}.",
       "wantsOther": "Em outros planetas: {crops}.",
-      "emptyCrops": "Nenhum preço de plantação publicado para este servidor desde a última mudança de preços. Seja o primeiro a compartilhar os seus.",
-      "emptyGoods": "Nenhum estoque da Loja do Glenn publicado para este servidor hoje. Seja o primeiro a compartilhar o seu.",
+      "emptyCrops": "Nenhum preço de plantação publicado para este servidor desde a última mudança de preços. Seja o primeiro a anunciar os seus.",
+      "emptyGoods": "Nenhum estoque da Loja do Glenn publicado para este servidor hoje. Seja o primeiro a anunciar o seu.",
       "notPosted": "Ninguém publicou {name} neste servidor hoje.",
       "showEverything": "Mostrar tudo",
       "range": "Paga {min}–{max}",

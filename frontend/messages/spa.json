@@ -425,7 +425,7 @@
     "cardSwitch": "Vista de la tarjeta",
     "marketTitle": "El mercado de hoy",
     "marketLead": "Los mejores precios de cultivos y los artículos de tienda más anunciados por los jugadores de tu servidor.",
-    "marketEmpty": "Todavía no hay nada publicado para este servidor. Comparte tu planeta y estrena el tablón.",
+    "marketEmpty": "Todavía no hay nada publicado para este servidor. Anuncia tu planeta y estrena el tablón.",
     "marketNone": "Nada todavía",
     "season": "Temporada",
     "time": "Hora",
@@ -1289,7 +1289,7 @@
       },
       "market": {
         "title": "Tablón del mercado",
-        "body": "Encuentra los planetas que más pagan por los cultivos y los que venden los artículos de La tiendecita de Glenn que buscas, y comparte el tuyo."
+        "body": "Encuentra los planetas que más pagan por los cultivos y los que venden los artículos de La tiendecita de Glenn que buscas, y anuncia el tuyo."
       },
       "calls": {
         "title": "Registro de Llamada estelar",
@@ -1871,7 +1871,7 @@
   "marketBoard": {
     "title": "Tablón del mercado",
     "pageTitle": "Tablón del mercado de Petit Planet: precios de cultivos del mercado verde y existencias de La tiendecita de Glenn por código estelar",
-    "lead": "Mira qué planetas pagan más por los cultivos en el mercado verde ahora mismo y qué vende hoy su tiendecita de Glenn, y visítalos con el código estelar. Compartir tu planeta lleva un minuto y no requiere cuenta.",
+    "lead": "Mira qué planetas pagan más por los cultivos en el mercado verde ahora mismo y qué vende hoy su tiendecita de Glenn, y visítalos con el código estelar. Anunciar tu planeta lleva un minuto y no requiere cuenta.",
     "visitHint": "Introduce un código estelar en el juego para visitar ese planeta. Las ventas y las compras en otros planetas tienen límites diarios.",
     "viewLegend": "Tienda",
     "views": {
@@ -1887,16 +1887,16 @@
       "everything": "Buscar en todo el mercado"
     },
     "share": {
-      "title": "Comparte tu planeta",
+      "title": "Anuncia tu planeta",
       "lead": "Publica los precios de tu mercado verde y lo mejor de La tiendecita de Glenn de hoy para que otros jugadores te visiten. No hace falta cuenta, y tu anuncio permanece 24 horas.",
-      "open": "Comparte tu planeta",
+      "open": "Anuncia tu planeta",
       "cropsTitle": "Precios del mercado verde",
       "cropsHint": "Escribe lo que tu mercado verde paga ahora mismo por la calidad normal. Los precios cambian a las 12:00 y a las 20:00, hora del servidor.",
       "cropsSearch": "Buscar cultivos",
       "whichGroup": "¿Qué tres busca tu mercado?",
       "needed": "Falta el precio",
-      "missing": "Añade el precio de {crops} para compartir los precios de tu mercado verde.",
-      "shopOnly": "¿Solo compartes artículos de tienda? Deja estos campos vacíos.",
+      "missing": "Añade el precio de {crops} para anunciar los precios de tu mercado verde.",
+      "shopOnly": "¿Solo anuncias artículos de tienda? Deja estos campos vacíos.",
       "noCatalog": "Las listas de cultivos y artículos no están disponibles en este momento.",
       "goodsTitle": "La tiendecita de Glenn hoy",
       "goodsHint": "Añade los artículos que merecen el viaje. No hace falta que lo pongas todo.",
@@ -1907,7 +1907,7 @@
       "showMore": "Mostrar más",
       "addNamed": "Añadir {name}",
       "removeNamed": "Quitar {name}",
-      "post": "Publicar mi anuncio",
+      "post": "Anunciar mi planeta",
       "update": "Actualizar mi anuncio",
       "cancel": "Cancelar",
       "saved": "Tu planeta estará en el tablón durante 24 horas.",
@@ -1939,8 +1939,8 @@
       "wanted": "Se busca esta semana",
       "wants": "Esta semana el mercado busca: {crops}.",
       "wantsOther": "En otros planetas: {crops}.",
-      "emptyCrops": "No hay precios de cultivos publicados para este servidor desde el último cambio de precios. Comparte los tuyos antes que nadie.",
-      "emptyGoods": "Hoy no hay existencias de La tiendecita de Glenn publicadas para este servidor. Comparte las tuyas antes que nadie.",
+      "emptyCrops": "No hay precios de cultivos publicados para este servidor desde el último cambio de precios. Anuncia los tuyos antes que nadie.",
+      "emptyGoods": "Hoy no hay existencias de La tiendecita de Glenn publicadas para este servidor. Anuncia las tuyas antes que nadie.",
       "notPosted": "Hoy nadie ha publicado {name} en este servidor.",
       "showEverything": "Mostrar todo",
       "range": "Paga {min}–{max}",

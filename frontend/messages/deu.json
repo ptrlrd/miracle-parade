@@ -425,7 +425,7 @@
     "cardSwitch": "Kartenansicht",
     "marketTitle": "Markt von heute",
     "marketLead": "Die besten Feldfruchtpreise und die am häufigsten gemeldeten Ladenartikel, die Spieler für deinen Server gepostet haben.",
-    "marketEmpty": "Für diesen Server wurde noch nichts gepostet. Teile deinen Planeten und sei der Erste.",
+    "marketEmpty": "Für diesen Server wurde noch nichts gepostet. Trag deinen Planeten ein und sei der Erste.",
     "marketNone": "Noch nichts",
     "season": "Saison",
     "time": "Uhrzeit",
@@ -1289,7 +1289,7 @@
       },
       "market": {
         "title": "Marktbrett",
-        "body": "Finde die Planeten, die am meisten für Feldfrüchte zahlen und die gesuchten Artikel aus Glenns Glänzenden Gütern verkaufen, und teile deinen eigenen."
+        "body": "Finde die Planeten, die am meisten für Feldfrüchte zahlen und die gesuchten Artikel aus Glenns Glänzenden Gütern verkaufen, und trag deinen eigenen ein."
       },
       "calls": {
         "title": "Tracker für den Ruf des Sternenmeers",
@@ -1871,7 +1871,7 @@
   "marketBoard": {
     "title": "Marktbrett",
     "pageTitle": "Petit Planet Marktbrett: Bauernmarkt-Preise und Angebot von Glenns Glänzenden Gütern per Sternencode",
-    "lead": "Sieh nach, welche Planeten gerade am Bauernmarkt am meisten für Feldfrüchte zahlen und was es heute bei Glenns Glänzenden Gütern gibt, und reise mit dem Sternencode hin. Deinen eigenen Planeten zu teilen dauert eine Minute und braucht kein Konto.",
+    "lead": "Sieh nach, welche Planeten gerade am Bauernmarkt am meisten für Feldfrüchte zahlen und was es heute bei Glenns Glänzenden Gütern gibt, und reise mit dem Sternencode hin. Deinen eigenen Planeten einzutragen dauert eine Minute und braucht kein Konto.",
     "visitHint": "Gib im Spiel einen Sternencode ein, um den Planeten zu besuchen. Für Verkäufe und Käufe auf anderen Planeten gelten Tageslimits.",
     "viewLegend": "Laden",
     "views": {
@@ -1887,16 +1887,16 @@
       "everything": "Den ganzen Markt durchsuchen"
     },
     "share": {
-      "title": "Teile deinen Planeten",
+      "title": "Trag deinen Planeten ein",
       "lead": "Poste deine Bauernmarkt-Preise und das Beste aus Glenns Glänzenden Gütern von heute, damit andere Spieler vorbeikommen können. Kein Konto nötig, und dein Eintrag bleibt 24 Stunden sichtbar.",
-      "open": "Teile deinen Planeten",
+      "open": "Trag deinen Planeten ein",
       "cropsTitle": "Bauernmarkt-Preise",
       "cropsHint": "Gib ein, was dein Bauernmarkt gerade für die normale Güte zahlt. Die Preise ändern sich um 12:00 und 20:00 Uhr Serverzeit.",
       "cropsSearch": "Feldfrüchte suchen",
       "whichGroup": "Welche drei sucht dein Markt?",
       "needed": "Preis fehlt",
-      "missing": "Gib noch den Preis für {crops} ein, um deine Bauernmarkt-Preise zu teilen.",
-      "shopOnly": "Nur Ladenartikel teilen? Lass diese Felder leer.",
+      "missing": "Gib noch den Preis für {crops} ein, um deine Bauernmarkt-Preise einzutragen.",
+      "shopOnly": "Nur Ladenartikel eintragen? Lass diese Felder leer.",
       "noCatalog": "Die Listen der Feldfrüchte und Artikel sind gerade nicht erreichbar.",
       "goodsTitle": "Glenns Glänzende Güter heute",
       "goodsHint": "Füge die Artikel hinzu, für die sich die Reise lohnt. Du musst nicht alles auflisten.",
@@ -1907,7 +1907,7 @@
       "showMore": "Mehr anzeigen",
       "addNamed": "{name} hinzufügen",
       "removeNamed": "{name} entfernen",
-      "post": "Meinen Eintrag posten",
+      "post": "Meinen Planeten eintragen",
       "update": "Meinen Eintrag aktualisieren",
       "cancel": "Abbrechen",
       "saved": "Dein Planet steht 24 Stunden auf dem Brett.",
@@ -1939,8 +1939,8 @@
       "wanted": "Diese Woche gefragt",
       "wants": "Der Markt sucht diese Woche: {crops}.",
       "wantsOther": "Auf anderen Planeten: {crops}.",
-      "emptyCrops": "Seit der letzten Preisänderung wurden für diesen Server keine Feldfruchtpreise gepostet. Teile deine als Erster.",
-      "emptyGoods": "Für diesen Server wurde heute kein Angebot von Glenns Glänzenden Gütern gepostet. Teile deins als Erster.",
+      "emptyCrops": "Seit der letzten Preisänderung wurden für diesen Server keine Feldfruchtpreise gepostet. Trag deine als Erster ein.",
+      "emptyGoods": "Für diesen Server wurde heute kein Angebot von Glenns Glänzenden Gütern gepostet. Trag deins als Erster ein.",
       "notPosted": "Heute hat auf diesem Server niemand {name} gepostet.",
       "showEverything": "Alles anzeigen",
       "range": "Zahlt {min}–{max}",

@@ -490,7 +490,7 @@
     "cardSwitch": "Card view",
     "marketTitle": "Today's market",
     "marketLead": "The best crop prices and the most listed shop items players posted for your server.",
-    "marketEmpty": "Nothing is posted for this server yet. Share your planet to be the first.",
+    "marketEmpty": "Nothing is posted for this server yet. List your planet to be the first.",
     "marketNone": "None yet",
     "season": "Season",
     "time": "Time",
@@ -1451,7 +1451,7 @@
       },
       "market": {
         "title": "Market board",
-        "body": "Find the planets paying the most for crops and selling the Glenn's Goods items you want, and share your own."
+        "body": "Find the planets paying the most for crops and selling the Glenn's Goods items you want, and list your own."
       },
       "discord": {
         "title": "Discord bot",
@@ -2054,7 +2054,7 @@
   "marketBoard": {
     "title": "Market board",
     "pageTitle": "Petit Planet market board: Greenmarket crop prices and Glenn's Goods stock by Star Code",
-    "lead": "See which planets pay the most for crops at the Greenmarket right now and what their Glenn's Goods is selling today, then visit with the Star Code. Sharing your own planet takes a minute and needs no account.",
+    "lead": "See which planets pay the most for crops at the Greenmarket right now and what their Glenn's Goods is selling today, then visit with the Star Code. Listing your own planet takes a minute and needs no account.",
     "visitHint": "Enter a Star Code in the game to visit that planet. Selling and buying on other planets have daily limits.",
     "viewLegend": "Shop",
     "views": {
@@ -2070,16 +2070,16 @@
       "everything": "Search the whole market"
     },
     "share": {
-      "title": "Share your planet",
-      "lead": "Post your Greenmarket prices and the best of today's Glenn's Goods so other players can visit. No account needed, and your listing stays up for 24 hours.",
-      "open": "Share your planet",
+      "title": "List your planet",
+      "lead": "List your Greenmarket prices and the best of today's Glenn's Goods so other players can visit. No account needed, and your listing stays up for 24 hours.",
+      "open": "List your planet",
       "cropsTitle": "Greenmarket prices",
       "cropsHint": "Type what your Greenmarket pays for a regular one right now. Prices change at 12:00 and 20:00 server time.",
       "cropsSearch": "Search crops",
       "whichGroup": "Which three does your market want?",
       "needed": "Price needed",
-      "missing": "Add the price for {crops} to share your Greenmarket prices.",
-      "shopOnly": "Only sharing shop items? Leave these empty.",
+      "missing": "Add the price for {crops} to list your Greenmarket prices.",
+      "shopOnly": "Only listing shop items? Leave these empty.",
       "noCatalog": "The crop and item lists are not reachable right now.",
       "goodsTitle": "Glenn's Goods today",
       "goodsHint": "Add the items worth the trip. You do not need to list everything.",
@@ -2090,7 +2090,7 @@
       "showMore": "Show more",
       "addNamed": "Add {name}",
       "removeNamed": "Remove {name}",
-      "post": "Post my listing",
+      "post": "List my planet",
       "update": "Update my listing",
       "cancel": "Cancel",
       "saved": "Your planet is on the board for 24 hours.",
@@ -2122,8 +2122,8 @@
       "wanted": "Wanted this week",
       "wants": "This week's market wants: {crops}.",
       "wantsOther": "On other planets: {crops}.",
-      "emptyCrops": "No crop prices posted for this server since the last price change. Be the first to share yours.",
-      "emptyGoods": "No Glenn's Goods stock posted for this server today. Be the first to share yours.",
+      "emptyCrops": "No crop prices posted for this server since the last price change. Be the first to list yours.",
+      "emptyGoods": "No Glenn's Goods stock posted for this server today. Be the first to list yours.",
       "notPosted": "Nobody has posted {name} on this server today.",
       "showEverything": "Show everything",
       "range": "Pays {min}–{max}",

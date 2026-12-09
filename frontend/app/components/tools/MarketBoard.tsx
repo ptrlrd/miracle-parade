@@ -55,6 +55,7 @@ import {
   PRICE_CHANGE_LOCAL_HOURS,
   RESET_LOCAL_HOURS,
   SHARE_ANCHOR,
+  SHARE_ANCHORS,
   buildMarketSearch,
   checkMarketDraft,
   closestGroup,
@@ -104,10 +105,16 @@ function useShareHash(): { open: boolean; clear: () => void } {
     () => window.location.hash,
     () => "",
   );
+  const open = SHARE_ANCHORS.includes(hash);
+  useEffect(() => {
+    if (open && hash !== `#${SHARE_ANCHOR}`) {
+      document.getElementById(SHARE_ANCHOR)?.scrollIntoView();
+    }
+  }, [open, hash]);
   return {
-    open: hash === `#${SHARE_ANCHOR}`,
+    open,
     clear: () => {
-      if (window.location.hash !== `#${SHARE_ANCHOR}`) return;
+      if (!SHARE_ANCHORS.includes(window.location.hash)) return;
       const { pathname, search } = window.location;
       window.history.replaceState(window.history.state, "", `${pathname}${search}`);
       window.dispatchEvent(new Event(HASH_EVENT));

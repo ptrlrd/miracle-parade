@@ -425,7 +425,7 @@
     "cardSwitch": "Kart görünümü",
     "marketTitle": "Bugünün pazarı",
     "marketLead": "Sunucundaki oyuncuların paylaştığı en iyi mahsul fiyatları ve en çok ilan edilen dükkan eşyaları.",
-    "marketEmpty": "Bu sunucu için henüz bir şey paylaşılmadı. Gezegenini paylaş, ilk sen ol.",
+    "marketEmpty": "Bu sunucu için henüz bir şey paylaşılmadı. Gezegenini listele, ilk sen ol.",
     "marketNone": "Henüz yok",
     "season": "Mevsim",
     "time": "Saat",
@@ -1289,7 +1289,7 @@
       },
       "market": {
         "title": "Pazar panosu",
-        "body": "Mahsullere en çok ödeyen ve aradığın Glenn'in Dükkanı eşyalarını satan gezegenleri bul, kendi gezegenini de paylaş."
+        "body": "Mahsullere en çok ödeyen ve aradığın Glenn'in Dükkanı eşyalarını satan gezegenleri bul, kendi gezegenini de listele."
       },
       "calls": {
         "title": "Yıldız Denizi Çağrısı takipçisi",
@@ -1871,7 +1871,7 @@
   "marketBoard": {
     "title": "Pazar panosu",
     "pageTitle": "Petit Planet pazar panosu: Yıldız Koduyla Organik Pazar mahsul fiyatları ve Glenn'in Dükkanı stoğu",
-    "lead": "Şu anda hangi gezegenlerin Organik Pazar'da mahsullere en çok ödediğini ve Glenn'in Dükkanı'nda bugün ne satıldığını gör, sonra Yıldız Koduyla ziyaret et. Kendi gezegenini paylaşmak bir dakika sürer ve hesap gerektirmez.",
+    "lead": "Şu anda hangi gezegenlerin Organik Pazar'da mahsullere en çok ödediğini ve Glenn'in Dükkanı'nda bugün ne satıldığını gör, sonra Yıldız Koduyla ziyaret et. Kendi gezegenini listelemek bir dakika sürer ve hesap gerektirmez.",
     "visitHint": "Bir gezegeni ziyaret etmek için oyunda Yıldız Kodunu gir. Başka gezegenlerdeki satışların ve alışverişlerin günlük sınırları vardır.",
     "viewLegend": "Dükkan",
     "views": {
@@ -1887,16 +1887,16 @@
       "everything": "Tüm pazarda ara"
     },
     "share": {
-      "title": "Gezegenini paylaş",
-      "lead": "Organik Pazar fiyatlarını ve bugünkü Glenn'in Dükkanı'nın en iyilerini paylaş ki diğer oyuncular seni ziyaret edebilsin. Hesap gerekmez ve ilanın 24 saat yayında kalır.",
-      "open": "Gezegenini paylaş",
+      "title": "Gezegenini listele",
+      "lead": "Organik Pazar fiyatlarını ve bugünkü Glenn'in Dükkanı'nın en iyilerini listele ki diğer oyuncular seni ziyaret edebilsin. Hesap gerekmez ve ilanın 24 saat yayında kalır.",
+      "open": "Gezegenini listele",
       "cropsTitle": "Organik Pazar fiyatları",
       "cropsHint": "Organik Pazar'ının normal kalite için şu anda ödediği fiyatı yaz. Fiyatlar sunucu saatiyle 12:00 ve 20:00'de değişir.",
       "cropsSearch": "Mahsul ara",
       "whichGroup": "Pazarın hangi üçünü arıyor?",
       "needed": "Fiyat gerekli",
-      "missing": "Organik Pazar fiyatlarını paylaşmak için {crops} fiyatını da ekle.",
-      "shopOnly": "Yalnızca dükkan eşyası mı paylaşıyorsun? Bu alanları boş bırak.",
+      "missing": "Organik Pazar fiyatlarını listelemek için {crops} fiyatını da ekle.",
+      "shopOnly": "Yalnızca dükkan eşyası mı listeliyorsun? Bu alanları boş bırak.",
       "noCatalog": "Mahsul ve eşya listelerine şu anda ulaşılamıyor.",
       "goodsTitle": "Bugün Glenn'in Dükkanı",
       "goodsHint": "Yolculuğa değecek eşyaları ekle. Her şeyi listelemen gerekmez.",
@@ -1907,7 +1907,7 @@
       "showMore": "Daha fazla göster",
       "addNamed": "{name} ekle",
       "removeNamed": "{name} kaldır",
-      "post": "İlanımı paylaş",
+      "post": "Gezegenimi listele",
       "update": "İlanımı güncelle",
       "cancel": "Vazgeç",
       "saved": "Gezegenin 24 saat boyunca panoda.",
@@ -1939,8 +1939,8 @@
       "wanted": "Bu hafta aranan",
       "wants": "Bu hafta pazarın aradıkları: {crops}.",
       "wantsOther": "Diğer gezegenlerde: {crops}.",
-      "emptyCrops": "Son fiyat değişiminden beri bu sunucu için mahsul fiyatı paylaşılmadı. İlk paylaşan sen ol.",
-      "emptyGoods": "Bugün bu sunucu için Glenn'in Dükkanı stoğu paylaşılmadı. İlk paylaşan sen ol.",
+      "emptyCrops": "Son fiyat değişiminden beri bu sunucu için mahsul fiyatı paylaşılmadı. İlk listeleyen sen ol.",
+      "emptyGoods": "Bugün bu sunucu için Glenn'in Dükkanı stoğu paylaşılmadı. İlk listeleyen sen ol.",
       "notPosted": "Bugün bu sunucuda kimse {name} paylaşmadı.",
       "showEverything": "Tümünü göster",
       "range": "{min}–{max} öder",

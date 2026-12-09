@@ -425,7 +425,7 @@
     "cardSwitch": "Affichage de la carte",
     "marketTitle": "Le marché du jour",
     "marketLead": "Les meilleurs prix des cultures et les articles de boutique les plus signalés par les joueurs de ton serveur.",
-    "marketEmpty": "Rien n'a encore été publié pour ce serveur. Partage ta planète pour ouvrir le bal.",
+    "marketEmpty": "Rien n'a encore été publié pour ce serveur. Inscris ta planète pour ouvrir le bal.",
     "marketNone": "Rien pour l'instant",
     "season": "Saison",
     "time": "Heure",
@@ -1289,7 +1289,7 @@
       },
       "market": {
         "title": "Tableau du marché",
-        "body": "Trouve les planètes qui paient le mieux les cultures et celles qui vendent les articles de la Boutique de Glenn que tu cherches, et partage la tienne."
+        "body": "Trouve les planètes qui paient le mieux les cultures et celles qui vendent les articles de la Boutique de Glenn que tu cherches, et inscris la tienne."
       },
       "calls": {
         "title": "Suivi de l'Appel stellaire",
@@ -1871,7 +1871,7 @@
   "marketBoard": {
     "title": "Tableau du marché",
     "pageTitle": "Tableau du marché P'tite Planète : prix des cultures à la bourse verte et stock de la Boutique de Glenn par code stellaire",
-    "lead": "Découvre quelles planètes paient le mieux les cultures à la bourse verte en ce moment et ce que vend leur Boutique de Glenn aujourd'hui, puis rends-leur visite avec le code stellaire. Partager ta planète prend une minute et ne demande aucun compte.",
+    "lead": "Découvre quelles planètes paient le mieux les cultures à la bourse verte en ce moment et ce que vend leur Boutique de Glenn aujourd'hui, puis rends-leur visite avec le code stellaire. Inscrire ta planète prend une minute et ne demande aucun compte.",
     "visitHint": "Saisis un code stellaire dans le jeu pour visiter la planète. Les ventes et les achats sur les autres planètes ont des limites quotidiennes.",
     "viewLegend": "Boutique",
     "views": {
@@ -1887,16 +1887,16 @@
       "everything": "Rechercher dans tout le marché"
     },
     "share": {
-      "title": "Partage ta planète",
+      "title": "Inscris ta planète",
       "lead": "Publie les prix de ta bourse verte et le meilleur de ta Boutique de Glenn du jour pour que d'autres joueurs viennent te voir. Aucun compte requis, et ton annonce reste en ligne 24 heures.",
-      "open": "Partage ta planète",
+      "open": "Inscris ta planète",
       "cropsTitle": "Prix de la bourse verte",
       "cropsHint": "Saisis ce que ta bourse verte paie en ce moment pour la qualité normale. Les prix changent à 12:00 et à 20:00, heure du serveur.",
       "cropsSearch": "Rechercher des cultures",
       "whichGroup": "Quelles sont les trois que ton marché recherche ?",
       "needed": "Prix requis",
-      "missing": "Ajoute le prix pour {crops} pour partager les prix de ta bourse verte.",
-      "shopOnly": "Tu ne partages que des articles de boutique ? Laisse ces champs vides.",
+      "missing": "Ajoute le prix pour {crops} pour inscrire les prix de ta bourse verte.",
+      "shopOnly": "Tu n'inscris que des articles de boutique ? Laisse ces champs vides.",
       "noCatalog": "Les listes des cultures et des articles sont inaccessibles pour le moment.",
       "goodsTitle": "La Boutique de Glenn aujourd'hui",
       "goodsHint": "Ajoute les articles qui valent le déplacement. Inutile de tout lister.",
@@ -1907,7 +1907,7 @@
       "showMore": "Afficher plus",
       "addNamed": "Ajouter {name}",
       "removeNamed": "Retirer {name}",
-      "post": "Publier mon annonce",
+      "post": "Inscrire ma planète",
       "update": "Mettre à jour mon annonce",
       "cancel": "Annuler",
       "saved": "Ta planète est sur le tableau pendant 24 heures.",
@@ -1939,8 +1939,8 @@
       "wanted": "Recherché cette semaine",
       "wants": "Cette semaine, le marché recherche : {crops}.",
       "wantsOther": "Sur d'autres planètes : {crops}.",
-      "emptyCrops": "Aucun prix de culture publié pour ce serveur depuis le dernier changement de prix. Partage les tiens en premier.",
-      "emptyGoods": "Aucun stock de la Boutique de Glenn publié pour ce serveur aujourd'hui. Partage le tien en premier.",
+      "emptyCrops": "Aucun prix de culture publié pour ce serveur depuis le dernier changement de prix. Inscris les tiens en premier.",
+      "emptyGoods": "Aucun stock de la Boutique de Glenn publié pour ce serveur aujourd'hui. Inscris le tien en premier.",
       "notPosted": "Personne n'a publié {name} sur ce serveur aujourd'hui.",
       "showEverything": "Tout afficher",
       "range": "Paie {min}–{max}",

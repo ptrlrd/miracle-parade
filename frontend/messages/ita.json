@@ -425,7 +425,7 @@
     "cardSwitch": "Vista della scheda",
     "marketTitle": "Il mercato di oggi",
     "marketLead": "I migliori prezzi delle colture e gli oggetti del negozio più segnalati dai giocatori del tuo server.",
-    "marketEmpty": "Non c'è ancora nulla per questo server. Condividi il tuo pianeta e fai da apripista.",
+    "marketEmpty": "Non c'è ancora nulla per questo server. Inserisci il tuo pianeta e fai da apripista.",
     "marketNone": "Ancora niente",
     "season": "Stagione",
     "time": "Ora",
@@ -1289,7 +1289,7 @@
       },
       "market": {
         "title": "Bacheca del mercato",
-        "body": "Trova i pianeti che pagano di più le colture e quelli che vendono gli oggetti del Negozio di Glenn che cerchi, e condividi il tuo."
+        "body": "Trova i pianeti che pagano di più le colture e quelli che vendono gli oggetti del Negozio di Glenn che cerchi, e inserisci il tuo."
       },
       "calls": {
         "title": "Tracker del Richiamo del Mare Stellare",
@@ -1871,7 +1871,7 @@
   "marketBoard": {
     "title": "Bacheca del mercato",
     "pageTitle": "Bacheca del mercato di Petit Planet: prezzi delle colture al Mercato giornaliero e assortimento del Negozio di Glenn per Codice stellare",
-    "lead": "Scopri quali pianeti pagano di più le colture al Mercato giornaliero in questo momento e cosa vende oggi il loro Negozio di Glenn, poi visitali con il Codice stellare. Condividere il tuo pianeta richiede un minuto e nessun account.",
+    "lead": "Scopri quali pianeti pagano di più le colture al Mercato giornaliero in questo momento e cosa vende oggi il loro Negozio di Glenn, poi visitali con il Codice stellare. Inserire il tuo pianeta richiede un minuto e nessun account.",
     "visitHint": "Inserisci un Codice stellare nel gioco per visitare quel pianeta. Vendite e acquisti sugli altri pianeti hanno limiti giornalieri.",
     "viewLegend": "Negozio",
     "views": {
@@ -1887,16 +1887,16 @@
       "everything": "Cerca in tutto il mercato"
     },
     "share": {
-      "title": "Condividi il tuo pianeta",
+      "title": "Inserisci il tuo pianeta",
       "lead": "Pubblica i prezzi del tuo Mercato giornaliero e il meglio del Negozio di Glenn di oggi, così gli altri giocatori possono venire a trovarti. Non serve un account e il tuo annuncio resta visibile per 24 ore.",
-      "open": "Condividi il tuo pianeta",
+      "open": "Inserisci il tuo pianeta",
       "cropsTitle": "Prezzi del Mercato giornaliero",
       "cropsHint": "Scrivi quanto paga in questo momento il tuo Mercato giornaliero per la qualità normale. I prezzi cambiano alle 12:00 e alle 20:00, ora del server.",
       "cropsSearch": "Cerca colture",
       "whichGroup": "Quali tre cerca il tuo mercato?",
       "needed": "Prezzo mancante",
-      "missing": "Aggiungi il prezzo di {crops} per condividere i prezzi del tuo Mercato giornaliero.",
-      "shopOnly": "Condividi solo oggetti del negozio? Lascia vuoti questi campi.",
+      "missing": "Aggiungi il prezzo di {crops} per inserire i prezzi del tuo Mercato giornaliero.",
+      "shopOnly": "Inserisci solo oggetti del negozio? Lascia vuoti questi campi.",
       "noCatalog": "Gli elenchi di colture e oggetti non sono raggiungibili in questo momento.",
       "goodsTitle": "Il Negozio di Glenn oggi",
       "goodsHint": "Aggiungi gli oggetti per cui vale il viaggio. Non serve elencare tutto.",
@@ -1907,7 +1907,7 @@
       "showMore": "Mostra altri",
       "addNamed": "Aggiungi {name}",
       "removeNamed": "Rimuovi {name}",
-      "post": "Pubblica il mio annuncio",
+      "post": "Inserisci il mio pianeta",
       "update": "Aggiorna il mio annuncio",
       "cancel": "Annulla",
       "saved": "Il tuo pianeta resta in bacheca per 24 ore.",
@@ -1939,8 +1939,8 @@
       "wanted": "Richiesto questa settimana",
       "wants": "Questa settimana il mercato cerca: {crops}.",
       "wantsOther": "Su altri pianeti: {crops}.",
-      "emptyCrops": "Nessun prezzo delle colture pubblicato per questo server dall'ultimo cambio dei prezzi. Condividi i tuoi per primo.",
-      "emptyGoods": "Oggi nessun assortimento del Negozio di Glenn pubblicato per questo server. Condividi il tuo per primo.",
+      "emptyCrops": "Nessun prezzo delle colture pubblicato per questo server dall'ultimo cambio dei prezzi. Inserisci i tuoi per primo.",
+      "emptyGoods": "Oggi nessun assortimento del Negozio di Glenn pubblicato per questo server. Inserisci il tuo per primo.",
       "notPosted": "Oggi nessuno ha pubblicato {name} su questo server.",
       "showEverything": "Mostra tutto",
       "range": "Paga {min}–{max}",
