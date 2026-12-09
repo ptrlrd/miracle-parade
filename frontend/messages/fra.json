@@ -1035,6 +1035,10 @@
       "title": "Codes et groupes",
       "body": "Une publication sur le tableau Codes et groupes conserve ce que tu y écris et reste publique jusqu'à son expiration ou sa suppression."
     },
+    "tradeBoard": {
+      "title": "Tableau d'échanges",
+      "body": "Une annonce d'échange conserve l'objet, la quantité, le prix, le serveur, le code stellaire et la note que tu publies, et reste publique jusqu'à son expiration après 7 jours ou sa suppression. Ton nom Discord n'y apparaît pas."
+    },
     "catchRecords": {
       "title": "Plus grosses prises",
       "body": "Un record de prise conserve la créature, la taille et le choix d'afficher ou non ton nom. Si tu choisis de l'afficher, ton nom d'utilisateur Discord apparaît à côté du record ; sinon il est affiché comme anonyme. Tu peux supprimer tes records à tout moment."
@@ -1321,6 +1325,10 @@
       "codeBoard": {
         "title": "Codes et groupes",
         "body": "Codes de plan, invitations d'événement et recherches de groupe des autres joueurs."
+      },
+      "tradeBoard": {
+        "title": "Tableau d'échanges",
+        "body": "Ce que les joueurs vendent et recherchent, avec les codes stellaires pour les joindre."
       },
       "market": {
         "title": "Tableau du marché",
@@ -1965,6 +1973,46 @@
     "removeFailed": "La publication n'a pas pu être retirée. Réessaie.",
     "toFriends": "Tu cherches des joueurs à ajouter ? Va voir le tableau des amis.",
     "fromFriends": "Les codes de plan, invitations et recherches de groupe sont sur le tableau Codes et groupes."
+  },
+  "tradeBoard": {
+    "title": "Tableau d'échanges",
+    "pageTitle": "Petit Planet, tableau d'échanges : objets vendus et recherchés par les joueurs",
+    "lead": "Indique ce que tu vends ou ce que tu cherches, et trouve des joueurs avec qui échanger sur ton serveur. La lecture ne demande aucun compte.",
+    "toMarket": "Pour les prix des cultures du jour et le stock de la Boutique de Glenn, va voir le Marché.",
+    "rules": {
+      "cap": "Jusqu'à 5 annonces de vente et 5 de recherche par compte.",
+      "expires": "Une annonce disparaît 7 jours après sa publication. Supprime-la plus tôt une fois l'échange fait."
+    },
+    "kinds": {
+      "sell": "Vente",
+      "wanted": "Recherche"
+    },
+    "yours": {
+      "sell": "Proposer un objet à vendre",
+      "wanted": "Indiquer un objet recherché"
+    },
+    "item": "Objet",
+    "noMatch": "Aucun objet de ce nom.",
+    "noIndex": "La liste des objets n'a pas pu être chargée. Recharge la page et réessaie.",
+    "quantity": "Quantité",
+    "price": "Prix unitaire en {coin} (facultatif)",
+    "post": "Publier",
+    "saved": "Ton annonce est sur le tableau.",
+    "errors": {
+      "item": "Choisis d'abord un objet.",
+      "quantity": "La quantité est un nombre entier de 1 à 9 999.",
+      "price": "Le prix est un nombre entier, ou laisse le champ vide."
+    },
+    "used": "Tes annonces : {used} sur {max}",
+    "filterItem": "Nom de l'objet",
+    "count": "{count, plural, one {# annonce} other {# annonces}}",
+    "capped": "Affichage des {count} annonces les plus récentes.",
+    "loading": "Chargement des annonces…",
+    "empty": "Rien ici pour l'instant. Sois le premier.",
+    "emptyFiltered": "Aucune annonce ne correspond. Essaie un autre serveur ou objet.",
+    "priceEach": "{price} {coin} l'unité",
+    "noPrice": "Prix non indiqué",
+    "removeFailed": "L'annonce n'a pas pu être retirée. Réessaie."
   },
   "catchRecords": {
     "title": "Plus grosses prises",

@@ -91,6 +91,20 @@ def community_post_message(post: dict[str, Any], frontend_url: str) -> dict[str,
     return {"content": "\n".join(lines), "allowed_mentions": {"parse": []}}
 
 
+def trade_listing_message(listing: dict[str, Any], frontend_url: str) -> dict[str, Any]:
+    label = "Selling" if listing["kind"] == "sell" else "Wanted"
+    name = _plain((listing["item"]["name"] or {}).get("eng") or listing["item"]["id"], 60)
+    price = f", {listing['price']} each" if listing["price"] else ""
+    lines = [
+        f"Trade listing saved ({label}): **{name}** x{listing['quantity']}{price} "
+        f"({listing['server']}), Star Code `{_plain(listing['starCode'], 30)}`."
+    ]
+    if listing["note"]:
+        lines.append(f"> {_plain(listing['note'])}")
+    lines.append(f"See the board: {frontend_url.rstrip('/')}/tools/trade-board")
+    return {"content": "\n".join(lines), "allowed_mentions": {"parse": []}}
+
+
 REPORT_REASONS = {
     "wrong_price": "wrong price",
     "wrong_items": "wrong items",

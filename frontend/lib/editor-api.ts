@@ -5,6 +5,7 @@ import type { MarketDashboard } from "@/lib/market-admin";
 import type { PlayerProfile } from "@/lib/player-profile";
 import type { MarketEntity, MarketListingFields } from "@/lib/market-board";
 import type { PageKind } from "@/lib/entity-links";
+import type { TradeFields, TradeKind } from "@/lib/trade";
 import type { Entity, EntityKind, Localized, Visibility } from "@/types/game-data";
 
 export type Role = "member" | "editor" | "admin";
@@ -216,6 +217,22 @@ export interface OwnFriendCard extends FriendCard {
   expiresOn: string;
 }
 
+export interface TradeListing {
+  id: string;
+  kind: TradeKind;
+  item: { id: string; kind: string; slug: string; name: Localized; icon: string | null };
+  quantity: number;
+  price: number | null;
+  server: string;
+  starCode: string;
+  note: string;
+  postedOn: string;
+}
+
+export interface OwnTradeListing extends TradeListing {
+  expiresOn: string;
+}
+
 export interface CatchEntry {
   id: string;
   sizeCm: number;
@@ -378,6 +395,16 @@ export const editorApi = {
   deleteFriendCard: () => call<{ card: null }>("POST", "/api/editor/friends/mine/delete"),
   removeFriendCard: (cardId: string) =>
     call<{ removed: string }>("POST", `/api/editor/friends/cards/${enc(cardId)}/remove`),
+  tradeListings: (params: { kind?: string; server?: string; q?: string } = {}) =>
+    call<{ listings: TradeListing[]; limit: number }>("GET", `/api/editor/trades/list${query(params)}`),
+  myTradeListings: () =>
+    call<{ listings: OwnTradeListing[]; perKind: number }>("GET", "/api/editor/trades/mine"),
+  addTradeListing: (body: TradeFields) =>
+    call<{ listing: OwnTradeListing }>("POST", "/api/editor/trades/mine", body),
+  deleteTradeListing: (listingId: string) =>
+    call<{ deleted: string }>("POST", `/api/editor/trades/mine/${enc(listingId)}/delete`),
+  removeTradeListing: (listingId: string) =>
+    call<{ removed: string }>("POST", `/api/editor/trades/${enc(listingId)}/remove`),
   topCatches: (params: { category?: string } = {}) =>
     call<{ records: TopCatch[] }>("GET", `/api/editor/records/top${query(params)}`),
   creatureCatches: (creature: string) =>

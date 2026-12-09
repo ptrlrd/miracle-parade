@@ -6,6 +6,13 @@
       {
         "date": "2026-12-09",
         "title": {
+          "eng": "New Trading board: list items you are selling or looking for"
+        },
+        "href": "/tools/trade-board"
+      },
+      {
+        "date": "2026-12-09",
+        "title": {
           "eng": "New Biggest catches rankings: record your largest fish, bugs and animals"
         },
         "href": "/tools/catch-records"

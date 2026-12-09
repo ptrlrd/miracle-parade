@@ -1,4 +1,5 @@
 import {
+  ArrowLeftRight,
   Bot,
   CalendarDays,
   Cog,
@@ -38,6 +39,7 @@ export const OTHER_TOOLS = [
   { href: "/tools/events", key: "events", icon: Hourglass },
   { href: "/tools/friend-board", key: "friends", icon: UserPlus },
   { href: "/tools/code-board", key: "codeBoard", icon: Megaphone },
+  { href: "/tools/trade-board", key: "tradeBoard", icon: ArrowLeftRight },
   { href: "/market", key: "market", icon: Store },
   { href: "/tools/discord-bot", key: "discord", icon: Bot },
   { href: "/tools/starsea-voyage", key: "voyage", icon: Compass },

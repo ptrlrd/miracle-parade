@@ -1035,6 +1035,10 @@
       "title": "Codici e gruppi",
       "body": "Un post sulla bacheca Codici e gruppi conserva ciò che scrivi ed è pubblico finché non scade o non lo elimini."
     },
+    "tradeBoard": {
+      "title": "Bacheca scambi",
+      "body": "Un annuncio di scambio conserva l'oggetto, la quantità, il prezzo, il server, il Codice stellare e la nota che pubblichi, ed è pubblico finché non scade dopo 7 giorni o non lo elimini. Il tuo nome Discord non viene mostrato."
+    },
     "catchRecords": {
       "title": "Catture più grandi",
       "body": "Un record di cattura conserva la creatura, la dimensione e la scelta di mostrare o meno il tuo nome. Se scegli di mostrarlo, il tuo nome utente Discord compare accanto al record; altrimenti è mostrato come anonimo. Puoi eliminare i tuoi record in qualsiasi momento."
@@ -1321,6 +1325,10 @@
       "codeBoard": {
         "title": "Codici e gruppi",
         "body": "Codici progetto, inviti agli eventi e ricerche di gruppo degli altri giocatori."
+      },
+      "tradeBoard": {
+        "title": "Bacheca scambi",
+        "body": "Ciò che i giocatori vendono e cercano, con i Codici stellari per contattarli."
       },
       "market": {
         "title": "Bacheca del mercato",
@@ -1965,6 +1973,46 @@
     "removeFailed": "Non è stato possibile rimuovere il post. Riprova.",
     "toFriends": "Cerchi giocatori da aggiungere? Vai alla bacheca amici.",
     "fromFriends": "Codici progetto, inviti e ricerche di gruppo sono nella bacheca Codici e gruppi."
+  },
+  "tradeBoard": {
+    "title": "Bacheca scambi",
+    "pageTitle": "Bacheca scambi di Petit Planet: oggetti che i giocatori vendono e cercano",
+    "lead": "Inserisci ciò che vendi o ciò che cerchi e trova giocatori con cui scambiare sul tuo server. Per leggere non serve un account.",
+    "toMarket": "Per i prezzi delle colture di oggi e l'assortimento del Negozio di Glenn, vai al Mercato.",
+    "rules": {
+      "cap": "Fino a 5 annunci di vendita e 5 di ricerca per account.",
+      "expires": "Un annuncio sparisce 7 giorni dopo la pubblicazione. Eliminalo prima se lo scambio è concluso."
+    },
+    "kinds": {
+      "sell": "Vendo",
+      "wanted": "Cerco"
+    },
+    "yours": {
+      "sell": "Inserisci qualcosa da vendere",
+      "wanted": "Inserisci qualcosa che cerchi"
+    },
+    "item": "Oggetto",
+    "noMatch": "Nessun oggetto con questo nome.",
+    "noIndex": "Non è stato possibile caricare l'elenco degli oggetti. Ricarica la pagina e riprova.",
+    "quantity": "Quantità",
+    "price": "Prezzo unitario in {coin} (facoltativo)",
+    "post": "Pubblica",
+    "saved": "Il tuo annuncio è sulla bacheca.",
+    "errors": {
+      "item": "Scegli prima un oggetto.",
+      "quantity": "La quantità è un numero intero da 1 a 9.999.",
+      "price": "Il prezzo è un numero intero, oppure lascia vuoto."
+    },
+    "used": "I tuoi annunci: {used} di {max}",
+    "filterItem": "Nome dell'oggetto",
+    "count": "{count, plural, one {# annuncio} other {# annunci}}",
+    "capped": "Vengono mostrati i {count} annunci più recenti.",
+    "loading": "Caricamento degli annunci…",
+    "empty": "Qui non c'è ancora niente. Pubblica tu per primo.",
+    "emptyFiltered": "Nessun annuncio corrisponde. Prova un altro server o oggetto.",
+    "priceEach": "{price} {coin} l'uno",
+    "noPrice": "Prezzo non indicato",
+    "removeFailed": "Non è stato possibile rimuovere l'annuncio. Riprova."
   },
   "catchRecords": {
     "title": "Catture più grandi",

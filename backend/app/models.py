@@ -264,6 +264,29 @@ class CatchRecord(Base):
     saved_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 
+class TradeListing(Base):
+    __tablename__ = "trade_listings"
+    __table_args__ = (
+        CheckConstraint("kind IN ('sell', 'wanted')", name="ck_trade_listings_kind"),
+        CheckConstraint("quantity > 0", name="ck_trade_listings_quantity"),
+        Index("ix_trade_listings_board", "kind", "expires_at", "saved_at"),
+        Index("ix_trade_listings_owner", "user_id", "kind"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=_uuid)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    kind: Mapped[str] = mapped_column(Text)
+    item: Mapped[str] = mapped_column(Text)
+    quantity: Mapped[int] = mapped_column(Integer)
+    price: Mapped[int | None] = mapped_column(Integer)
+    server: Mapped[str] = mapped_column(Text)
+    star_code: Mapped[str] = mapped_column(Text)
+    note: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    saved_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
 class MarketListing(Base):
     __tablename__ = "market_listings"
     __table_args__ = (

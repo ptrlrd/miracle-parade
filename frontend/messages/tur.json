@@ -1035,6 +1035,10 @@
       "title": "Kodlar ve gruplar",
       "body": "Kodlar ve gruplar panosundaki bir gönderi, yazdıklarını saklar ve süresi dolana ya da sen silene kadar herkese açıktır."
     },
+    "tradeBoard": {
+      "title": "Takas panosu",
+      "body": "Bir takas ilanı, paylaştığın eşyayı, adedi, fiyatı, sunucuyu, Yıldız Kodunu ve notu saklar ve 7 gün sonra süresi dolana ya da sen silene kadar herkese açıktır. Discord adın ilanda gösterilmez."
+    },
     "catchRecords": {
       "title": "En büyük avlar",
       "body": "Bir av rekoru canlıyı, boyutu ve adının gösterilip gösterilmeyeceğini saklar. Göstermeyi seçersen Discord kullanıcı adın rekorun yanında görünür; seçmezsen rekor anonim olarak gösterilir. Rekorlarını istediğin zaman silebilirsin."
@@ -1321,6 +1325,10 @@
       "codeBoard": {
         "title": "Kodlar ve gruplar",
         "body": "Diğer oyunculardan plan kodları, etkinlik davetleri ve takım arama gönderileri."
+      },
+      "tradeBoard": {
+        "title": "Takas panosu",
+        "body": "Oyuncuların sattığı ve aradığı eşyalar, onlara ulaşmak için Yıldız Kodlarıyla."
       },
       "market": {
         "title": "Pazar panosu",
@@ -1965,6 +1973,46 @@
     "removeFailed": "Gönderi kaldırılamadı. Tekrar dene.",
     "toFriends": "Eklenecek oyuncu mu arıyorsun? Arkadaş panosuna bak.",
     "fromFriends": "Plan kodları, etkinlik davetleri ve takım arama gönderileri Kodlar ve gruplar panosunda."
+  },
+  "tradeBoard": {
+    "title": "Takas panosu",
+    "pageTitle": "Petit Planet takas panosu: oyuncuların sattığı ve aradığı eşyalar",
+    "lead": "Sattığın ya da aradığın şeyi listele ve sunucunda takas yapacak oyuncular bul. Panoyu okumak için hesap gerekmez.",
+    "toMarket": "Bugünün mahsul fiyatları ve Glenn'in Dükkanı stoğu için Pazar'a bak.",
+    "rules": {
+      "cap": "Hesap başına en fazla 5 satış ve 5 arama ilanı.",
+      "expires": "Bir ilan, paylaşıldıktan 7 gün sonra kaldırılır. Takas bittiyse daha erken sil."
+    },
+    "kinds": {
+      "sell": "Satıyorum",
+      "wanted": "Arıyorum"
+    },
+    "yours": {
+      "sell": "Satılık bir şey listele",
+      "wanted": "Aradığın bir şeyi listele"
+    },
+    "item": "Eşya",
+    "noMatch": "Bu adda bir eşya yok.",
+    "noIndex": "Eşya listesi yüklenemedi. Sayfayı yenileyip tekrar dene.",
+    "quantity": "Adet",
+    "price": "Birim fiyat, {coin} (isteğe bağlı)",
+    "post": "Listele",
+    "saved": "İlanın panoda.",
+    "errors": {
+      "item": "Önce bir eşya seç.",
+      "quantity": "Adet 1 ile 9.999 arasında bir tam sayıdır.",
+      "price": "Fiyat bir tam sayıdır ya da boş bırakılır."
+    },
+    "used": "İlanların: {used}/{max}",
+    "filterItem": "Eşya adı",
+    "count": "{count, plural, one {# ilan} other {# ilan}}",
+    "capped": "En yeni {count} ilan gösteriliyor.",
+    "loading": "İlanlar yükleniyor…",
+    "empty": "Burada henüz bir şey yok. İlk paylaşan sen ol.",
+    "emptyFiltered": "Eşleşen ilan yok. Başka bir sunucu ya da eşya dene.",
+    "priceEach": "Tanesi {price} {coin}",
+    "noPrice": "Fiyat belirtilmemiş",
+    "removeFailed": "İlan kaldırılamadı. Tekrar dene."
   },
   "catchRecords": {
     "title": "En büyük avlar",

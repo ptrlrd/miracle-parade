@@ -1226,6 +1226,10 @@
       "title": "Codes and groups",
       "body": "A post on the Codes and groups board stores what you type on it and is public until it expires or you delete it."
     },
+    "tradeBoard": {
+      "title": "Trading board",
+      "body": "A trade listing stores the item, quantity, price, server, Star Code and note you post, and is public until it expires after 7 days or you delete it. Your Discord name is not shown on it."
+    },
     "catchRecords": {
       "title": "Biggest catches",
       "body": "A catch record stores the creature, the size and whether to show your name. If you choose to show it, your Discord username appears beside the record; otherwise the record is shown as anonymous. You can delete your records at any time."
@@ -1528,6 +1532,10 @@
       "codeBoard": {
         "title": "Codes and groups",
         "body": "Blueprint codes, event invites and team-up posts from other players."
+      },
+      "tradeBoard": {
+        "title": "Trading board",
+        "body": "What players are selling and looking for, with the Star Codes to reach them."
       },
       "market": {
         "title": "Market board",
@@ -2193,6 +2201,46 @@
     "removeFailed": "The post could not be removed. Try again.",
     "toFriends": "Looking for players to add? See the Friend board.",
     "fromFriends": "Blueprint codes, event invites and team-ups are on the Codes and groups board."
+  },
+  "tradeBoard": {
+    "title": "Trading board",
+    "pageTitle": "Petit Planet trading board: items players are selling and looking for",
+    "lead": "List what you are selling or what you are looking for, and find players to trade with on your server. Reading the board needs no account.",
+    "toMarket": "For today's crop prices and Glenn's Goods stock, see the Market.",
+    "rules": {
+      "cap": "Up to 5 selling and 5 wanted listings per account.",
+      "expires": "A listing comes down 7 days after you post it. Delete it sooner once the trade is done."
+    },
+    "kinds": {
+      "sell": "Selling",
+      "wanted": "Wanted"
+    },
+    "yours": {
+      "sell": "List something to sell",
+      "wanted": "List something you want"
+    },
+    "item": "Item",
+    "noMatch": "No item by that name.",
+    "noIndex": "The item list could not be loaded. Reload the page and try again.",
+    "quantity": "Quantity",
+    "price": "Price each in {coin} (optional)",
+    "post": "List it",
+    "saved": "Your listing is on the board.",
+    "errors": {
+      "item": "Choose an item first.",
+      "quantity": "The quantity is a whole number from 1 to 9,999.",
+      "price": "The price is a whole number, or leave it empty."
+    },
+    "used": "Your listings: {used} of {max}",
+    "filterItem": "Item name",
+    "count": "{count, plural, one {# listing} other {# listings}}",
+    "capped": "Showing the {count} newest listings.",
+    "loading": "Loading listings…",
+    "empty": "Nothing listed here yet. Be the first.",
+    "emptyFiltered": "No listings match. Try another server or item.",
+    "priceEach": "{price} {coin} each",
+    "noPrice": "Price not given",
+    "removeFailed": "The listing could not be removed. Try again."
   },
   "catchRecords": {
     "title": "Biggest catches",
