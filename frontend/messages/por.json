@@ -1035,6 +1035,10 @@
       "title": "Códigos e grupos",
       "body": "Uma publicação no mural Códigos e grupos guarda o que você digita e fica pública até expirar ou você excluí-la."
     },
+    "catchRecords": {
+      "title": "Maiores capturas",
+      "body": "Um recorde de captura guarda a criatura, o tamanho e se o seu nome deve aparecer. Se você escolher mostrar, seu nome de usuário do Discord aparece ao lado do recorde; caso contrário, ele é exibido como anônimo. Você pode excluir seus recordes quando quiser."
+    },
     "marketBoard": {
       "title": "Mural do mercado",
       "body": "Um anúncio do mercado guarda o Código Estelar, o servidor, o nome, os preços das plantações e os itens de loja que você publica, e fica público até expirar após 24 horas ou até você removê-lo. Publicar não exige conta: seu navegador guarda uma chave de edição do seu anúncio, e nós armazenamos apenas uma cópia embaralhada dessa chave. Os preços e itens publicados também são guardados sem o Código Estelar nem o nome, para que a evolução dos preços possa ser estudada depois. Uma denúncia de anúncio guarda o motivo e a nota que você informar e uma chave embaralhada que evita denúncias repetidas, não o seu endereço nem o seu nome, e é apagada com o anúncio."
@@ -1289,6 +1293,10 @@
       "catch": {
         "title": "O que aparece agora",
         "body": "Peixes, insetos, animais e itens de coleta que você encontra neste horário, estação e clima."
+      },
+      "catchRecords": {
+        "title": "Maiores capturas",
+        "body": "Os maiores peixes, insetos e animais registrados pelos jogadores."
       },
       "planner": {
         "title": "Planejador de casa",
@@ -1957,6 +1965,61 @@
     "removeFailed": "Não foi possível remover a publicação. Tente de novo.",
     "toFriends": "Procurando jogadores para adicionar? Veja o mural de amigos.",
     "fromFriends": "Códigos de projeto, convites de evento e buscas de grupo ficam no mural Códigos e grupos."
+  },
+  "catchRecords": {
+    "title": "Maiores capturas",
+    "pageTitle": "Petit Planet: recordes das maiores capturas de peixes, insetos e animais",
+    "lead": "Os maiores peixes, insetos e animais registrados pelos jogadores, com um ranking por criatura. Ler não exige conta.",
+    "rulesTitle": "Como os recordes funcionam",
+    "rules": {
+      "best": "Só a sua melhor captura de cada criatura fica guardada. Uma menor não a substitui.",
+      "range": "Quando a faixa de tamanho de uma criatura é conhecida, um tamanho fora dela não é aceito.",
+      "name": "Mostre seu nome do Discord ao lado do recorde ou publique como anônimo. Você pode mudar isso quando quiser registrando de novo.",
+      "honest": "Registre o que você realmente capturou. Recordes que parecem inventados são removidos."
+    },
+    "yours": "Registrar uma captura",
+    "unavailable": "O login não está acessível agora, então não é possível registrar capturas.",
+    "signInLead": "Entre com o Discord para registrar uma captura. Você escolhe se o seu nome aparece.",
+    "creature": "Criatura",
+    "creaturePlaceholder": "Buscar por nome",
+    "matches": "Criaturas encontradas",
+    "noMatch": "Nenhuma criatura com esse nome.",
+    "change": "Trocar",
+    "size": "Tamanho em cm",
+    "sizeHint": "No máximo duas casas decimais, por exemplo 42,75.",
+    "sizeRange": "Entre {min} e {max} cm, no máximo duas casas decimais.",
+    "anonymous": "Publicar como anônimo",
+    "submit": "Registrar",
+    "saved": "Registrado: {name}, {size} cm.",
+    "kept": "Sua melhor captura de {name} continua sendo {size} cm.",
+    "errors": {
+      "creature": "Escolha uma criatura primeiro.",
+      "size": "Digite o tamanho em centímetros.",
+      "decimals": "Use no máximo duas casas decimais.",
+      "tooBig": "O maior tamanho desta criatura é {size} cm.",
+      "tooSmall": "O menor tamanho desta criatura é {size} cm.",
+      "refused": "O recorde não foi aceito. Confira e tente de novo."
+    },
+    "mine": "{count, plural, one {Seu # recorde} other {Seus # recordes}}",
+    "delete": "Excluir",
+    "board": "Recordes",
+    "count": "{count, plural, one {# criatura} other {# criaturas}}",
+    "filter": "Mostrar",
+    "all": "Todos",
+    "loading": "Carregando recordes…",
+    "empty": "Nenhuma captura registrada aqui ainda. Seja o primeiro.",
+    "showTop": "Mostrar o top 10",
+    "hideTop": "Ocultar o top 10",
+    "cm": "{size} cm",
+    "anonymousName": "Anônimo",
+    "removeFailed": "Não foi possível remover o recorde. Tente de novo.",
+    "biggest": "Maior captura registrada: {size} cm",
+    "biggestBy": "Maior captura registrada: {size} cm por {name}",
+    "categories": {
+      "fish": "Peixes",
+      "bug": "Insetos",
+      "critter": "Animais"
+    }
   },
   "marketBoard": {
     "title": "Mural do mercado",

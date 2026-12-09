@@ -1035,6 +1035,10 @@
       "title": "Kode dan grup",
       "body": "Kiriman di papan Kode dan grup menyimpan apa yang kamu tulis dan bersifat publik sampai kedaluwarsa atau kamu hapus."
     },
+    "catchRecords": {
+      "title": "Tangkapan terbesar",
+      "body": "Rekor tangkapan menyimpan hewan, ukuran, dan pilihan apakah namamu ditampilkan. Jika kamu memilih menampilkannya, nama pengguna Discord-mu muncul di samping rekor; jika tidak, rekor ditampilkan sebagai anonim. Kamu bisa menghapus rekormu kapan saja."
+    },
     "marketBoard": {
       "title": "Papan pasar",
       "body": "Postingan pasar menyimpan Star Code, server, nama, harga tanaman panen, dan barang toko yang kamu posting, dan bersifat publik sampai kedaluwarsa setelah 24 jam atau kamu hapus. Memposting tidak perlu akun: browsermu menyimpan kunci edit untuk postinganmu, dan kami hanya menyimpan salinan teracak dari kunci itu. Harga dan barang toko yang diposting juga disimpan tanpa Star Code atau nama, agar tren harga bisa dipelajari nanti. Laporan atas sebuah postingan menyimpan alasan dan catatan yang kamu berikan serta kunci teracak untuk mencegah laporan berulang, bukan alamat atau namamu, dan dihapus bersama postingannya."
@@ -1289,6 +1293,10 @@
       "catch": {
         "title": "Yang sedang muncul sekarang",
         "body": "Ikan, serangga, satwa, dan temuan alam yang bisa kamu temukan pada jam, musim, dan cuaca ini."
+      },
+      "catchRecords": {
+        "title": "Tangkapan terbesar",
+        "body": "Ikan, serangga, dan hewan terbesar yang dicatat para pemain."
       },
       "planner": {
         "title": "Perencana rumah",
@@ -1957,6 +1965,61 @@
     "removeFailed": "Kiriman tidak bisa dihapus. Coba lagi.",
     "toFriends": "Mencari pemain untuk ditambahkan? Lihat papan teman.",
     "fromFriends": "Kode cetak biru, undangan event, dan ajakan main bareng ada di papan Kode dan grup."
+  },
+  "catchRecords": {
+    "title": "Tangkapan terbesar",
+    "pageTitle": "Petit Planet: rekor tangkapan terbesar untuk ikan, serangga, dan hewan",
+    "lead": "Ikan, serangga, dan hewan terbesar yang dicatat para pemain, dengan satu peringkat untuk tiap hewan. Membaca tidak perlu akun.",
+    "rulesTitle": "Cara kerja rekor",
+    "rules": {
+      "best": "Hanya tangkapan terbaikmu untuk tiap hewan yang disimpan. Tangkapan yang lebih kecil tidak menggantikannya.",
+      "range": "Jika rentang ukuran suatu hewan diketahui, ukuran di luar rentang itu tidak diterima.",
+      "name": "Tampilkan nama Discord-mu di samping rekor, atau kirim sebagai anonim. Kamu bisa mengubahnya kapan saja dengan mencatat lagi.",
+      "honest": "Catat apa yang benar-benar kamu tangkap. Rekor yang tampak dibuat-buat akan dihapus."
+    },
+    "yours": "Catat tangkapan",
+    "unavailable": "Layanan masuk sedang tidak bisa dijangkau, jadi tangkapan belum bisa dicatat.",
+    "signInLead": "Masuk dengan Discord untuk mencatat tangkapan. Kamu yang memilih apakah namamu ditampilkan.",
+    "creature": "Hewan",
+    "creaturePlaceholder": "Cari berdasarkan nama",
+    "matches": "Hewan yang cocok",
+    "noMatch": "Tidak ada hewan dengan nama itu.",
+    "change": "Ganti",
+    "size": "Ukuran dalam cm",
+    "sizeHint": "Maksimal dua angka desimal, misalnya 42,75.",
+    "sizeRange": "Antara {min} dan {max} cm, maksimal dua angka desimal.",
+    "anonymous": "Kirim sebagai anonim",
+    "submit": "Catat",
+    "saved": "Tercatat: {name}, {size} cm.",
+    "kept": "Rekor terbaikmu untuk {name} tetap {size} cm.",
+    "errors": {
+      "creature": "Pilih hewan terlebih dahulu.",
+      "size": "Masukkan ukuran dalam sentimeter.",
+      "decimals": "Gunakan maksimal dua angka desimal.",
+      "tooBig": "Ukuran terbesar hewan ini adalah {size} cm.",
+      "tooSmall": "Ukuran terkecil hewan ini adalah {size} cm.",
+      "refused": "Rekor tidak diterima. Periksa lalu coba lagi."
+    },
+    "mine": "{count, plural, other {# rekormu}}",
+    "delete": "Hapus",
+    "board": "Rekor",
+    "count": "{count, plural, other {# hewan}}",
+    "filter": "Tampilkan",
+    "all": "Semua",
+    "loading": "Memuat rekor…",
+    "empty": "Belum ada tangkapan yang dicatat di sini. Jadilah yang pertama.",
+    "showTop": "Tampilkan 10 besar",
+    "hideTop": "Sembunyikan 10 besar",
+    "cm": "{size} cm",
+    "anonymousName": "Anonim",
+    "removeFailed": "Rekor tidak bisa dihapus. Coba lagi.",
+    "biggest": "Rekor terbesar: {size} cm",
+    "biggestBy": "Rekor terbesar: {size} cm oleh {name}",
+    "categories": {
+      "fish": "Ikan",
+      "bug": "Serangga",
+      "critter": "Satwa"
+    }
   },
   "marketBoard": {
     "title": "Papan pasar",

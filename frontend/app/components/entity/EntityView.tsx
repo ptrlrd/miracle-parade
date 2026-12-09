@@ -23,6 +23,7 @@ import { DataParts, type DataPartContext } from "@/app/components/entity/data-se
 import { rowRefs, shownTable } from "@/lib/data-view";
 import { getFormatter, getLocale, getMessages, getTranslations } from "next-intl/server";
 import type { Messages } from "@/i18n/messages";
+import { BiggestCatch } from "@/app/components/entity/BiggestCatch";
 import { FoundToggle } from "@/app/components/found";
 import { FieldValue, LeafHeading, Markdown, Rarity, Tag, type LeafTone } from "@/app/components/ui";
 import { getBacklinks, listEntities, refOf, resolveRef, resolveRefs } from "@/lib/api";
@@ -1374,6 +1375,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
                 className="min-h-9 text-small sm:hidden"
               />
             </div>
+            {entity.kind === "critter" && <BiggestCatch creature={entity.id} />}
           </header>
 
           <Infobox

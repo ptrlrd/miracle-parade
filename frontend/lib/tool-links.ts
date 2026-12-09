@@ -21,6 +21,7 @@ import {
   Table2,
   Ticket,
   TreeDeciduous,
+  Trophy,
   UserPlus,
   type LucideIcon,
 } from "lucide-react";
@@ -28,6 +29,7 @@ import {
 export const MAIN_TOOL = { href: "/dailies", key: "dailies", icon: ListChecks } as const;
 export const OTHER_TOOLS = [
   { href: "/tools/catch-now", key: "catch", icon: Fish },
+  { href: "/tools/catch-records", key: "catchRecords", icon: Trophy },
   { href: "/tools/item-finder", key: "finder", icon: PackageSearch },
   { href: "/tools/profit-calculator", key: "profit", icon: Coins },
   { href: "/tools/crafting-calculator", key: "crafting", icon: Hammer },

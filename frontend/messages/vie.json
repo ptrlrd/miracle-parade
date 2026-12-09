@@ -1035,6 +1035,10 @@
       "title": "Mã và nhóm",
       "body": "Bài đăng trên bảng Mã và nhóm lưu những gì bạn nhập và được công khai cho đến khi hết hạn hoặc bạn xóa."
     },
+    "catchRecords": {
+      "title": "Kỷ lục bắt được lớn nhất",
+      "body": "Kỷ lục bắt được lưu sinh vật, kích thước và lựa chọn có hiện tên bạn hay không. Nếu bạn chọn hiện, tên người dùng Discord của bạn xuất hiện bên cạnh kỷ lục; nếu không, kỷ lục được hiển thị là ẩn danh. Bạn có thể xóa kỷ lục của mình bất cứ lúc nào."
+    },
     "marketBoard": {
       "title": "Bảng chợ",
       "body": "Tin đăng trên chợ lưu Mã Trời Sao, máy chủ, tên, giá cây trồng và vật phẩm cửa hàng mà bạn đăng, và ở chế độ công khai cho đến khi hết hạn sau 24 giờ hoặc bạn gỡ bỏ. Đăng tin không cần tài khoản: trình duyệt của bạn giữ một khóa chỉnh sửa cho tin đăng, còn chúng tôi chỉ lưu bản đã mã hóa của khóa đó. Giá và vật phẩm cửa hàng đã đăng cũng được lưu lại mà không kèm Mã Trời Sao hay tên, để sau này có thể nghiên cứu xu hướng giá. Báo cáo về một tin đăng lưu lý do và ghi chú bạn nhập cùng một khóa đã mã hóa để tránh báo cáo trùng, không lưu địa chỉ hay tên của bạn, và bị xóa cùng với tin đăng."
@@ -1289,6 +1293,10 @@
       "catch": {
         "title": "Đang xuất hiện lúc này",
         "body": "Cá, côn trùng, động vật và vật thu thập bạn có thể tìm thấy vào giờ, mùa và thời tiết này."
+      },
+      "catchRecords": {
+        "title": "Kỷ lục bắt được lớn nhất",
+        "body": "Những con cá, côn trùng và động vật lớn nhất mà người chơi đã ghi lại."
       },
       "planner": {
         "title": "Lên kế hoạch nhà",
@@ -1957,6 +1965,61 @@
     "removeFailed": "Không gỡ được bài đăng. Hãy thử lại.",
     "toFriends": "Tìm người chơi để kết bạn? Xem bảng kết bạn.",
     "fromFriends": "Mã bản thiết kế, lời mời sự kiện và bài tìm nhóm nằm ở bảng Mã và nhóm."
+  },
+  "catchRecords": {
+    "title": "Kỷ lục bắt được lớn nhất",
+    "pageTitle": "Petit Planet: kỷ lục kích thước lớn nhất của cá, côn trùng và động vật",
+    "lead": "Những con cá, côn trùng và động vật lớn nhất mà người chơi đã ghi lại, mỗi sinh vật một bảng xếp hạng. Đọc không cần tài khoản.",
+    "rulesTitle": "Cách tính kỷ lục",
+    "rules": {
+      "best": "Mỗi sinh vật chỉ giữ lại thành tích tốt nhất của bạn. Con nhỏ hơn không thay thế nó.",
+      "range": "Nếu đã biết khoảng kích thước của sinh vật, kích thước nằm ngoài khoảng đó sẽ không được nhận.",
+      "name": "Hiện tên Discord của bạn bên cạnh kỷ lục, hoặc đăng ẩn danh. Bạn có thể đổi bất cứ lúc nào bằng cách ghi lại.",
+      "honest": "Hãy ghi đúng những gì bạn bắt được. Kỷ lục trông như bịa sẽ bị gỡ."
+    },
+    "yours": "Ghi một lần bắt",
+    "unavailable": "Hiện không kết nối được đăng nhập nên chưa thể ghi kỷ lục.",
+    "signInLead": "Đăng nhập bằng Discord để ghi một lần bắt. Bạn tự chọn có hiện tên hay không.",
+    "creature": "Sinh vật",
+    "creaturePlaceholder": "Tìm theo tên",
+    "matches": "Sinh vật phù hợp",
+    "noMatch": "Không có sinh vật nào tên như vậy.",
+    "change": "Đổi",
+    "size": "Kích thước (cm)",
+    "sizeHint": "Tối đa hai chữ số thập phân, ví dụ 42,75.",
+    "sizeRange": "Từ {min} đến {max} cm, tối đa hai chữ số thập phân.",
+    "anonymous": "Đăng ẩn danh",
+    "submit": "Ghi lại",
+    "saved": "Đã ghi: {name}, {size} cm.",
+    "kept": "Thành tích tốt nhất của bạn với {name} vẫn là {size} cm.",
+    "errors": {
+      "creature": "Hãy chọn một sinh vật trước.",
+      "size": "Nhập kích thước theo xăng-ti-mét.",
+      "decimals": "Dùng tối đa hai chữ số thập phân.",
+      "tooBig": "Sinh vật này lớn nhất là {size} cm.",
+      "tooSmall": "Sinh vật này nhỏ nhất là {size} cm.",
+      "refused": "Kỷ lục không được nhận. Hãy kiểm tra và thử lại."
+    },
+    "mine": "{count, plural, other {# kỷ lục của bạn}}",
+    "delete": "Xóa",
+    "board": "Kỷ lục",
+    "count": "{count, plural, other {# sinh vật}}",
+    "filter": "Hiển thị",
+    "all": "Tất cả",
+    "loading": "Đang tải kỷ lục…",
+    "empty": "Chưa có lần bắt nào được ghi ở đây. Hãy là người đầu tiên.",
+    "showTop": "Xem top 10",
+    "hideTop": "Ẩn top 10",
+    "cm": "{size} cm",
+    "anonymousName": "Ẩn danh",
+    "removeFailed": "Không gỡ được kỷ lục. Hãy thử lại.",
+    "biggest": "Kỷ lục lớn nhất: {size} cm",
+    "biggestBy": "Kỷ lục lớn nhất: {size} cm của {name}",
+    "categories": {
+      "fish": "Cá",
+      "bug": "Côn trùng",
+      "critter": "Động vật"
+    }
   },
   "marketBoard": {
     "title": "Bảng chợ",

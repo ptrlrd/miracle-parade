@@ -1035,6 +1035,10 @@
       "title": "Kodlar ve gruplar",
       "body": "Kodlar ve gruplar panosundaki bir gönderi, yazdıklarını saklar ve süresi dolana ya da sen silene kadar herkese açıktır."
     },
+    "catchRecords": {
+      "title": "En büyük avlar",
+      "body": "Bir av rekoru canlıyı, boyutu ve adının gösterilip gösterilmeyeceğini saklar. Göstermeyi seçersen Discord kullanıcı adın rekorun yanında görünür; seçmezsen rekor anonim olarak gösterilir. Rekorlarını istediğin zaman silebilirsin."
+    },
     "marketBoard": {
       "title": "Pazar panosu",
       "body": "Pazar ilanı, paylaştığın Yıldız Kodunu, sunucuyu, adı, mahsul fiyatlarını ve dükkan eşyalarını saklar; 24 saat sonra süresi dolana ya da sen kaldırana kadar herkese açıktır. Paylaşmak için hesap gerekmez: tarayıcın ilanın için bir düzenleme anahtarı saklar, biz ise bu anahtarın yalnızca karıştırılmış bir kopyasını tutarız. Paylaşılan fiyatlar ve dükkan eşyaları, fiyat eğilimleri ileride incelenebilsin diye Yıldız Kodu ve ad olmadan da saklanır. Bir ilan bildirimi, verdiğin nedeni ve notu ve tekrar bildirimi önleyen karıştırılmış bir anahtarı saklar; adresini ya da adını saklamaz ve ilanla birlikte silinir."
@@ -1289,6 +1293,10 @@
       "catch": {
         "title": "Şu an ortada neler var",
         "body": "Bu saatte, mevsimde ve havada bulabileceğin balıklar, böcekler, hayvanlar ve toplanan malzemeler."
+      },
+      "catchRecords": {
+        "title": "En büyük avlar",
+        "body": "Oyuncuların kaydettiği en büyük balıklar, böcekler ve hayvanlar."
       },
       "planner": {
         "title": "Ev planlayıcı",
@@ -1957,6 +1965,61 @@
     "removeFailed": "Gönderi kaldırılamadı. Tekrar dene.",
     "toFriends": "Eklenecek oyuncu mu arıyorsun? Arkadaş panosuna bak.",
     "fromFriends": "Plan kodları, etkinlik davetleri ve takım arama gönderileri Kodlar ve gruplar panosunda."
+  },
+  "catchRecords": {
+    "title": "En büyük avlar",
+    "pageTitle": "Petit Planet: balık, böcek ve hayvanlarda en büyük av rekorları",
+    "lead": "Oyuncuların kaydettiği en büyük balıklar, böcekler ve hayvanlar; her canlı için ayrı sıralama. Okumak için hesap gerekmez.",
+    "rulesTitle": "Rekorlar nasıl işler",
+    "rules": {
+      "best": "Her canlı için yalnızca en iyi avın saklanır. Daha küçük bir av onun yerini almaz.",
+      "range": "Bir canlının boyut aralığı biliniyorsa, bunun dışındaki bir boyut kabul edilmez.",
+      "name": "Discord adını rekorun yanında göster ya da anonim olarak paylaş. Yeniden kaydederek bunu istediğin zaman değiştirebilirsin.",
+      "honest": "Gerçekten yakaladığını kaydet. Uydurma görünen rekorlar kaldırılır."
+    },
+    "yours": "Av kaydet",
+    "unavailable": "Giriş şu anda kullanılamıyor, bu yüzden av kaydedilemiyor.",
+    "signInLead": "Av kaydetmek için Discord ile giriş yap. Adının gösterilip gösterilmeyeceğine sen karar verirsin.",
+    "creature": "Canlı",
+    "creaturePlaceholder": "Ada göre ara",
+    "matches": "Eşleşen canlılar",
+    "noMatch": "Bu adda bir canlı yok.",
+    "change": "Değiştir",
+    "size": "Boyut (cm)",
+    "sizeHint": "En fazla iki ondalık basamak, örneğin 42,75.",
+    "sizeRange": "{min} ile {max} cm arasında, en fazla iki ondalık basamak.",
+    "anonymous": "Anonim olarak paylaş",
+    "submit": "Kaydet",
+    "saved": "Kaydedildi: {name}, {size} cm.",
+    "kept": "{name} için en iyi avın hâlâ {size} cm.",
+    "errors": {
+      "creature": "Önce bir canlı seç.",
+      "size": "Boyutu santimetre olarak gir.",
+      "decimals": "En fazla iki ondalık basamak kullan.",
+      "tooBig": "Bu canlı en fazla {size} cm olur.",
+      "tooSmall": "Bu canlı en az {size} cm olur.",
+      "refused": "Rekor kabul edilmedi. Kontrol edip tekrar dene."
+    },
+    "mine": "{count, plural, one {# rekorun} other {# rekorun}}",
+    "delete": "Sil",
+    "board": "Rekorlar",
+    "count": "{count, plural, one {# canlı} other {# canlı}}",
+    "filter": "Göster",
+    "all": "Tümü",
+    "loading": "Rekorlar yükleniyor…",
+    "empty": "Burada henüz kayıtlı av yok. İlk sen ol.",
+    "showTop": "İlk 10'u göster",
+    "hideTop": "İlk 10'u gizle",
+    "cm": "{size} cm",
+    "anonymousName": "Anonim",
+    "removeFailed": "Rekor kaldırılamadı. Tekrar dene.",
+    "biggest": "Kaydedilen en büyük av: {size} cm",
+    "biggestBy": "Kaydedilen en büyük av: {size} cm, {name}",
+    "categories": {
+      "fish": "Balıklar",
+      "bug": "Böcekler",
+      "critter": "Hayvanlar"
+    }
   },
   "marketBoard": {
     "title": "Pazar panosu",
