@@ -1524,6 +1524,12 @@
       "europe": "유럽",
       "asia": "아시아",
       "tw": "TW, HK, MO"
+    },
+    "short": {
+      "america": "아메리카",
+      "europe": "유럽",
+      "asia": "아시아",
+      "tw": "TW"
     }
   },
   "changes": {
@@ -1871,6 +1877,8 @@
   "marketBoard": {
     "title": "시세 게시판",
     "pageTitle": "쁘띠플래닛 시세 게시판: 별하늘 코드로 보는 채소 시장 작물 가격과 글렌 상점 상품",
+    "short": "플레이어 플래닛의 오늘 작물 가격과 상점 상품.",
+    "about": "이용 방법",
     "lead": "지금 채소 시장에서 작물을 가장 비싸게 사 주는 플래닛과 오늘 글렌 상점에서 파는 상품을 확인하고, 별하늘 코드로 방문해 보세요. 내 플래닛 등록는 1분이면 되고 계정도 필요 없습니다.",
     "visitHint": "게임에서 별하늘 코드를 입력하면 해당 플래닛을 방문할 수 있습니다. 다른 플래닛에서의 판매와 구매에는 하루 한도가 있습니다.",
     "viewLegend": "상점",
@@ -1888,7 +1896,6 @@
     },
     "share": {
       "title": "내 플래닛 등록하기",
-      "lead": "채소 시장 가격과 오늘 글렌 상점의 추천 상품을 올려 다른 플레이어가 방문할 수 있게 해 보세요. 계정이 필요 없고, 게시글은 24시간 동안 유지됩니다.",
       "open": "내 플래닛 등록하기",
       "cropsTitle": "채소 시장 가격",
       "cropsHint": "보통 등급의 현재 매입가를 입력하세요. 가격은 서버 시간 12:00와 20:00에 바뀝니다.",
@@ -1943,14 +1950,41 @@
       "emptyCrops": "마지막 가격 변동 이후 이 서버에 올라온 작물 가격이 없습니다. 가장 먼저 등록해 보세요.",
       "emptyGoods": "오늘 이 서버에 올라온 글렌 상점 상품이 없습니다. 가장 먼저 등록해 보세요.",
       "notPosted": "오늘 이 서버에는 {name}을(를) 올린 사람이 없습니다.",
-      "showEverything": "전체 보기",
       "range": "매입가 {min}~{max}",
       "best": "최고가",
       "from": "{price}부터",
       "topPrice": "상한가",
-      "showAll": "{count}개 모두 보기",
-      "showFewer": "접기",
-      "removeFailed": "게시글을 제거하지 못했습니다. 다시 시도하세요."
+      "removeFailed": "게시글을 제거하지 못했습니다. 다시 시도하세요.",
+      "items": "{count, plural, other {상품 #개}}"
+    },
+    "filters": {
+      "label": "종류",
+      "all": "전체"
+    },
+    "sort": {
+      "label": "정렬",
+      "listed": "많이 올라온 순",
+      "cheapest": "낮은 가격순",
+      "newest": "최신순"
+    },
+    "sheet": {
+      "copy": "복사",
+      "page": "{name} 페이지 보기",
+      "sellers": "{count, plural, other {오늘 플래닛 #곳에서 판매 중}}",
+      "buyers": "{count, plural, other {플래닛 #곳이 가격을 등록}}"
+    },
+    "crops": {
+      "noPrice": "가격 없음",
+      "others": "다른 작물"
+    },
+    "form": {
+      "step": "{total}단계 중 {step}단계",
+      "planet": "내 플래닛",
+      "back": "이전",
+      "next": "다음",
+      "lower": "{name} 가격 내리기",
+      "raise": "{name} 가격 올리기",
+      "otherCrops": "다른 작물 추가"
     }
   },
   "starseaCall": {

@@ -582,3 +582,54 @@ export function searchMarket(
 export const SHARE_ANCHOR = "list";
 export const SHARE_ANCHORS: readonly string[] = [`#${SHARE_ANCHOR}`, "#share"];
 export const MARKET_SHARE_HREF = `${MARKET_PATH}#${SHARE_ANCHOR}`;
+
+export const GOOD_SORTS = ["listed", "cheapest", "newest"] as const;
+export type GoodSort = (typeof GOOD_SORTS)[number];
+
+interface SortableGood {
+  id: string;
+  price: number | null;
+  best: number | null;
+  planets: number;
+  offers: readonly { savedAt: string }[];
+}
+
+function newestOffer(good: SortableGood): number {
+  return good.offers.reduce((latest, offer) => Math.max(latest, Date.parse(offer.savedAt) || 0), 0);
+}
+
+function cheapestPrice(good: SortableGood): number {
+  return good.best ?? good.price ?? Number.POSITIVE_INFINITY;
+}
+
+export function sortGoods<T extends SortableGood>(goods: readonly T[], sort: GoodSort): T[] {
+  const byId = (a: T, b: T) => a.id.localeCompare(b.id);
+  if (sort === "cheapest") {
+    return [...goods].sort((a, b) => cheapestPrice(a) - cheapestPrice(b) || byId(a, b));
+  }
+  if (sort === "newest") {
+    return [...goods].sort((a, b) => newestOffer(b) - newestOffer(a) || byId(a, b));
+  }
+  return [...goods].sort((a, b) => b.planets - a.planets || byId(a, b));
+}
+
+export function goodKinds(goods: readonly { kind: EntityKind }[]): EntityKind[] {
+  return [...new Set(goods.map((good) => good.kind))];
+}
+
+export function meterPosition(price: number, min: number, max: number): number {
+  if (max <= min) return 1;
+  return Math.min(1, Math.max(0, (price - min) / (max - min)));
+}
+
+export function stepPrice(typed: string | undefined, crop: MarketCrop, delta: 1 | -1): string {
+  const text = (typed ?? "").trim();
+  if (!/^\d{1,7}$/.test(text)) return String(delta > 0 ? crop.min : crop.max);
+  return String(Math.min(crop.max, Math.max(crop.min, Number(text) + delta)));
+}
+
+export function planetStepError(draft: MarketDraft): MarketDraftError | null {
+  if (!cleanStarCode(draft.starCode)) return "code";
+  if (!isServer(draft.server)) return "server";
+  return textError(tidyText(draft.name), FRIEND_NAME_MAX, "nameLong") as MarketDraftError | null;
+}

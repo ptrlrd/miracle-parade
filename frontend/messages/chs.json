@@ -1524,6 +1524,12 @@
       "europe": "欧服",
       "asia": "亚服",
       "tw": "港澳台服"
+    },
+    "short": {
+      "america": "美洲",
+      "europe": "欧洲",
+      "asia": "亚洲",
+      "tw": "港澳台"
     }
   },
   "changes": {
@@ -1871,6 +1877,8 @@
   "marketBoard": {
     "title": "行情板",
     "pageTitle": "《星布谷地》行情板：按星空码查看菜市作物价格和格连商店货品",
+    "short": "玩家星球上今天的作物价格和商店货品。",
+    "about": "使用说明",
     "lead": "看看现在哪些星球的菜市作物收购价最高、它们的格连商店今天卖什么，然后用星空码前往。登记自己的星球只需一分钟，无需账号。",
     "visitHint": "在游戏中输入星空码即可拜访该星球。在其他星球出售和购买都有每日上限。",
     "viewLegend": "商店",
@@ -1888,7 +1896,6 @@
     },
     "share": {
       "title": "登记你的星球",
-      "lead": "发布你的菜市价格和今天格连商店里最值得买的商品，让其他玩家来拜访。无需账号，信息会保留24小时。",
       "open": "登记你的星球",
       "cropsTitle": "菜市价格",
       "cropsHint": "填写普通品质现在的收购价。价格会在服务器时间12:00和20:00变动。",
@@ -1943,14 +1950,41 @@
       "emptyCrops": "自上次价格变动以来，这个服务器还没有人发布作物价格。来做第一个登记的人吧。",
       "emptyGoods": "今天这个服务器还没有人发布格连商店的货品。来做第一个登记的人吧。",
       "notPosted": "今天这个服务器还没有人发布{name}。",
-      "showEverything": "显示全部",
       "range": "收购价 {min}–{max}",
       "best": "最高价",
       "from": "{price}起",
       "topPrice": "顶价",
-      "showAll": "显示全部{count}个",
-      "showFewer": "收起",
-      "removeFailed": "无法移除这条信息。请重试。"
+      "removeFailed": "无法移除这条信息。请重试。",
+      "items": "{count, plural, other {#件商品}}"
+    },
+    "filters": {
+      "label": "类别",
+      "all": "全部"
+    },
+    "sort": {
+      "label": "排序",
+      "listed": "上架最多",
+      "cheapest": "最便宜",
+      "newest": "最新"
+    },
+    "sheet": {
+      "copy": "复制",
+      "page": "查看{name}的页面",
+      "sellers": "{count, plural, other {今天有#个星球在卖}}",
+      "buyers": "{count, plural, other {#个星球登记了价格}}"
+    },
+    "crops": {
+      "noPrice": "暂无价格",
+      "others": "其他作物"
+    },
+    "form": {
+      "step": "第{step}步，共{total}步",
+      "planet": "你的星球",
+      "back": "上一步",
+      "next": "下一步",
+      "lower": "降低{name}的价格",
+      "raise": "提高{name}的价格",
+      "otherCrops": "添加其他作物"
     }
   },
   "starseaCall": {

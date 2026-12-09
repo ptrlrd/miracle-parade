@@ -11,7 +11,12 @@ import {
   closestGroup,
   cropArt,
   cropPriceFits,
+  goodKinds,
   goodPriceCeiling,
+  meterPosition,
+  planetStepError,
+  sortGoods,
+  stepPrice,
   missingWanted,
   lastTurn,
   buildMarketSearch,
@@ -613,5 +618,62 @@ describe("shop item prices in a draft", () => {
     });
     expect(searchMarket(index, "sofa")[0]).toMatchObject({ best: 450, planets: 2 });
     expect(searchMarket(index, "lamp")[0].best).toBeUndefined();
+  });
+});
+
+describe("the goods grid", () => {
+  const good = (id: string, planets: number, best: number | null, price: number | null, at: string) => ({
+    id,
+    kind: "furniture" as const,
+    price,
+    best,
+    planets,
+    offers: [{ savedAt: at }],
+  });
+  const goods = [
+    good("a", 1, null, 300, "2026-12-08T10:00:00+00:00"),
+    good("b", 3, 250, 900, "2026-12-08T09:00:00+00:00"),
+    good("c", 3, null, null, "2026-12-08T12:00:00+00:00"),
+    { ...good("d", 2, 40, 50, "2026-12-08T11:00:00+00:00"), kind: "clothing" as const },
+  ];
+  const order = (sort: "listed" | "cheapest" | "newest") => sortGoods(goods, sort).map((each) => each.id);
+
+  it("sorts by planets, by the lowest known price, or by the latest listing", () => {
+    expect(order("listed")).toEqual(["b", "c", "d", "a"]);
+    expect(order("cheapest")).toEqual(["d", "b", "a", "c"]);
+    expect(order("newest")).toEqual(["c", "d", "a", "b"]);
+  });
+
+  it("lists the kinds that are on sale", () => {
+    expect(goodKinds(goods)).toEqual(["furniture", "clothing"]);
+    expect(goodKinds([])).toEqual([]);
+  });
+});
+
+describe("crop price helpers", () => {
+  const [tomato] = CATALOG.crops;
+
+  it("places a price between the lowest and the highest", () => {
+    expect(meterPosition(12, 12, 48)).toBe(0);
+    expect(meterPosition(48, 12, 48)).toBe(1);
+    expect(meterPosition(30, 12, 48)).toBe(0.5);
+    expect(meterPosition(99, 12, 48)).toBe(1);
+    expect(meterPosition(5, 5, 5)).toBe(1);
+  });
+
+  it("steps a price inside the range", () => {
+    expect(stepPrice("", tomato, 1)).toBe("12");
+    expect(stepPrice(undefined, tomato, -1)).toBe("48");
+    expect(stepPrice("20", tomato, 1)).toBe("21");
+    expect(stepPrice("48", tomato, 1)).toBe("48");
+    expect(stepPrice("12", tomato, -1)).toBe("12");
+    expect(stepPrice("900", tomato, -1)).toBe("48");
+  });
+
+  it("checks the planet step on its own", () => {
+    expect(planetStepError(DRAFT)).toBeNull();
+    expect(planetStepError({ ...DRAFT, starCode: "abc" })).toBe("code");
+    expect(planetStepError({ ...DRAFT, server: "" })).toBe("server");
+    expect(planetStepError({ ...DRAFT, name: "@mochi" })).toBe("mention");
   });
 });

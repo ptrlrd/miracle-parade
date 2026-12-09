@@ -28,15 +28,17 @@ export default async function MarketBoardPage() {
         descriptionKey="marketBoard.lead"
         kind="WebApplication"
       />
-      <div className="sheet section-gallery flex flex-col gap-4 p-3.5 sm:gap-5 sm:p-[1.625rem]">
-        <header>
-          <div className="flex items-center gap-2.5">
-            <SectionMark tone="gallery" icon={Store} className="size-8 sm:size-9" />
-            <h1>{t("marketBoard.title")}</h1>
-          </div>
-          <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("marketBoard.lead")}</p>
-        </header>
-        <MarketBoard catalog={catalog} currency={currency} />
+      <div className="sheet section-gallery p-3.5 sm:p-[1.625rem]">
+        <MarketBoard
+          catalog={catalog}
+          currency={currency}
+          heading={
+            <div className="flex items-center gap-2.5">
+              <SectionMark tone="gallery" icon={Store} className="size-8 max-[380px]:hidden sm:size-9" />
+              <h1>{t("nav.market")}</h1>
+            </div>
+          }
+        />
       </div>
     </div>
   );

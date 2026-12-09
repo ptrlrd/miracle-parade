@@ -6,6 +6,13 @@
       {
         "date": "2026-12-08",
         "title": {
+          "eng": "The Market page is rebuilt for phones: the market is on the first screen, Glenn's Goods is a picture grid with filters and sorting, tapping an item opens its planets with big Copy buttons, and listing your planet is three short steps"
+        },
+        "href": "/market"
+      },
+      {
+        "date": "2026-12-08",
+        "title": {
           "eng": "Market listings can now give the price of each Glenn's Goods item, and the board shows the cheapest posted price with the usual price crossed out when it is a discount. Every listing now includes this week's three Greenmarket prices"
         },
         "href": "/market"

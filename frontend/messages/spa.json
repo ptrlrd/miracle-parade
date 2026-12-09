@@ -1524,6 +1524,12 @@
       "europe": "Europa",
       "asia": "Asia",
       "tw": "TW, HK, MO"
+    },
+    "short": {
+      "america": "América",
+      "europe": "Europa",
+      "asia": "Asia",
+      "tw": "TW"
     }
   },
   "changes": {
@@ -1871,6 +1877,8 @@
   "marketBoard": {
     "title": "Tablón del mercado",
     "pageTitle": "Tablón del mercado de Petit Planet: precios de cultivos del mercado verde y existencias de La tiendecita de Glenn por código estelar",
+    "short": "Precios de cultivos y existencias de tienda de hoy en los planetas de otros jugadores.",
+    "about": "Cómo funciona",
     "lead": "Mira qué planetas pagan más por los cultivos en el mercado verde ahora mismo y qué vende hoy su tiendecita de Glenn, y visítalos con el código estelar. Anunciar tu planeta lleva un minuto y no requiere cuenta.",
     "visitHint": "Introduce un código estelar en el juego para visitar ese planeta. Las ventas y las compras en otros planetas tienen límites diarios.",
     "viewLegend": "Tienda",
@@ -1888,7 +1896,6 @@
     },
     "share": {
       "title": "Anuncia tu planeta",
-      "lead": "Publica los precios de tu mercado verde y lo mejor de La tiendecita de Glenn de hoy para que otros jugadores te visiten. No hace falta cuenta, y tu anuncio permanece 24 horas.",
       "open": "Anuncia tu planeta",
       "cropsTitle": "Precios del mercado verde",
       "cropsHint": "Escribe lo que tu mercado verde paga ahora mismo por la calidad normal. Los precios cambian a las 12:00 y a las 20:00, hora del servidor.",
@@ -1943,14 +1950,41 @@
       "emptyCrops": "No hay precios de cultivos publicados para este servidor desde el último cambio de precios. Anuncia los tuyos antes que nadie.",
       "emptyGoods": "Hoy no hay existencias de La tiendecita de Glenn publicadas para este servidor. Anuncia las tuyas antes que nadie.",
       "notPosted": "Hoy nadie ha publicado {name} en este servidor.",
-      "showEverything": "Mostrar todo",
       "range": "Paga {min}–{max}",
       "best": "Mejor precio",
       "from": "Desde {price}",
       "topPrice": "Precio máximo",
-      "showAll": "Mostrar los {count}",
-      "showFewer": "Mostrar menos",
-      "removeFailed": "No se ha podido quitar el anuncio. Inténtalo de nuevo."
+      "removeFailed": "No se ha podido quitar el anuncio. Inténtalo de nuevo.",
+      "items": "{count, plural, one {# artículo} other {# artículos}}"
+    },
+    "filters": {
+      "label": "Tipo",
+      "all": "Todo"
+    },
+    "sort": {
+      "label": "Orden",
+      "listed": "Más anunciados",
+      "cheapest": "Más baratos",
+      "newest": "Más recientes"
+    },
+    "sheet": {
+      "copy": "Copiar",
+      "page": "{name} en la wiki",
+      "sellers": "{count, plural, one {# planeta lo vende hoy} other {# planetas lo venden hoy}}",
+      "buyers": "{count, plural, one {# planeta ha anunciado un precio} other {# planetas han anunciado un precio}}"
+    },
+    "crops": {
+      "noPrice": "Aún sin precio",
+      "others": "Otros cultivos"
+    },
+    "form": {
+      "step": "Paso {step} de {total}",
+      "planet": "Tu planeta",
+      "back": "Atrás",
+      "next": "Siguiente",
+      "lower": "Bajar el precio de {name}",
+      "raise": "Subir el precio de {name}",
+      "otherCrops": "Añadir otro cultivo"
     }
   },
   "starseaCall": {

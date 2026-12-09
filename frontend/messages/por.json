@@ -1524,6 +1524,12 @@
       "europe": "Europa",
       "asia": "Ásia",
       "tw": "TW, HK, MO"
+    },
+    "short": {
+      "america": "América",
+      "europe": "Europa",
+      "asia": "Ásia",
+      "tw": "TW"
     }
   },
   "changes": {
@@ -1871,6 +1877,8 @@
   "marketBoard": {
     "title": "Mural do mercado",
     "pageTitle": "Mural do mercado de Petit Planet: preços de plantações na Feira Verde e estoque da Loja do Glenn por Código Estelar",
+    "short": "Preços de plantações e estoque de loja de hoje nos planetas de outros jogadores.",
+    "about": "Como funciona",
     "lead": "Veja quais planetas pagam mais pelas plantações na Feira Verde agora e o que a Loja do Glenn deles vende hoje, e visite-os com o Código Estelar. Anunciar seu planeta leva um minuto e não exige conta.",
     "visitHint": "Digite um Código Estelar no jogo para visitar o planeta. Vendas e compras em outros planetas têm limites diários.",
     "viewLegend": "Loja",
@@ -1888,7 +1896,6 @@
     },
     "share": {
       "title": "Anuncie seu planeta",
-      "lead": "Publique os preços da sua Feira Verde e o melhor da Loja do Glenn de hoje para que outros jogadores visitem você. Não precisa de conta, e seu anúncio fica no ar por 24 horas.",
       "open": "Anuncie seu planeta",
       "cropsTitle": "Preços da Feira Verde",
       "cropsHint": "Digite quanto sua Feira Verde paga agora pela qualidade normal. Os preços mudam às 12:00 e às 20:00, no horário do servidor.",
@@ -1943,14 +1950,41 @@
       "emptyCrops": "Nenhum preço de plantação publicado para este servidor desde a última mudança de preços. Seja o primeiro a anunciar os seus.",
       "emptyGoods": "Nenhum estoque da Loja do Glenn publicado para este servidor hoje. Seja o primeiro a anunciar o seu.",
       "notPosted": "Ninguém publicou {name} neste servidor hoje.",
-      "showEverything": "Mostrar tudo",
       "range": "Paga {min}–{max}",
       "best": "Melhor preço",
       "from": "A partir de {price}",
       "topPrice": "Preço máximo",
-      "showAll": "Mostrar todos os {count}",
-      "showFewer": "Mostrar menos",
-      "removeFailed": "Não foi possível remover o anúncio. Tente de novo."
+      "removeFailed": "Não foi possível remover o anúncio. Tente de novo.",
+      "items": "{count, plural, one {# item} other {# itens}}"
+    },
+    "filters": {
+      "label": "Tipo",
+      "all": "Tudo"
+    },
+    "sort": {
+      "label": "Ordem",
+      "listed": "Mais anunciados",
+      "cheapest": "Mais baratos",
+      "newest": "Mais recentes"
+    },
+    "sheet": {
+      "copy": "Copiar",
+      "page": "{name} na wiki",
+      "sellers": "{count, plural, one {# planeta vende hoje} other {# planetas vendem hoje}}",
+      "buyers": "{count, plural, one {# planeta anunciou um preço} other {# planetas anunciaram um preço}}"
+    },
+    "crops": {
+      "noPrice": "Ainda sem preço",
+      "others": "Outras plantações"
+    },
+    "form": {
+      "step": "Passo {step} de {total}",
+      "planet": "Seu planeta",
+      "back": "Voltar",
+      "next": "Avançar",
+      "lower": "Baixar o preço de {name}",
+      "raise": "Aumentar o preço de {name}",
+      "otherCrops": "Adicionar outra plantação"
     }
   },
   "starseaCall": {

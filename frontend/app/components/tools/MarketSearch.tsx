@@ -125,7 +125,7 @@ export function MarketSearch({
           spellCheck={false}
           className={cn(
             "min-w-0 flex-1 bg-transparent text-base font-bold text-ink outline-none placeholder:font-semibold placeholder:text-muted",
-            compact ? "h-9 sm:text-small" : "h-10",
+            compact ? "h-10 sm:text-small" : "h-10",
           )}
         />
         {query && (

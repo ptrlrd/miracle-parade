@@ -103,13 +103,15 @@ export default function MarketToday({ active }: { active: boolean }) {
     };
   }, [active, server, locale]);
 
+  const money = (amount: number) =>
+    pt("amount", { amount: format.number(amount), currency: pt("dough") });
   const settled = loaded !== null && loaded.server === server;
   const data = settled ? loaded.data : null;
   const crops: Row[] = (data?.crops ?? []).slice(0, ROWS).map((entry) => ({
     id: entry.id,
     name: entry.name,
     art: cropArt(entry),
-    note: pt("amount", { amount: format.number(entry.best), currency: pt("dough") }),
+    note: money(entry.best),
   }));
   const goods: Row[] = (data?.shop ?? []).slice(0, ROWS).map((entry) => ({
     id: entry.id,
@@ -126,8 +128,6 @@ export default function MarketToday({ active }: { active: boolean }) {
     () => buildMarketSearch({ crops: data?.crops ?? [], goods: data?.shop ?? [], locale }),
     [data, locale],
   );
-  const money = (amount: number) =>
-    pt("amount", { amount: format.number(amount), currency: pt("dough") });
 
   return (
     <>
