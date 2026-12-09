@@ -2198,5 +2198,17 @@
     "noBody": "Trang này chưa có nội dung bằng ngôn ngữ nào.",
     "footer": "Các trang cộng đồng do người chơi viết.",
     "edit": "Sửa trang này"
+  },
+  "discordBot": {
+    "commands": {
+      "marketBrowse": "Giá Chợ Xanh và hàng của Tiệm Của Glenn hôm nay, theo máy chủ hoặc theo vật phẩm, kèm Mã Trời Sao.",
+      "marketList": "Đăng hành tinh của bạn từ Discord: Mã Trời Sao và ba giá cây trồng của tuần này. Sau đó có các nút để cập nhật giá, thêm hoặc bớt hàng cửa hàng, hoặc gỡ bài đăng. Với tùy chọn item, tên hàng của Tiệm Của Glenn hiện ra khi bạn gõ.",
+      "marketAlert": "add, list hoặc remove: tin nhắn riêng khi có hành tinh đăng vật phẩm bạn cần, hoặc cây trồng từ mức giá của bạn trở lên. Tối đa 10 thông báo.",
+      "marketCrops": "Các cây trồng Chợ Xanh đang thu mua trong kỳ hiện tại.",
+      "currency": "Một loại tiền tệ và công dụng của nó.",
+      "help": "Những gì Mobai làm được, cùng biểu mẫu để nhờ trợ giúp hoặc báo lỗi, gửi tới nhóm quản trị trang."
+    },
+    "marketTitle": "Lệnh Chợ",
+    "marketLead": "<market>Chợ</market> trên Discord: hôm nay hành tinh của người chơi thu mua và bán gì, kèm Mã Trời Sao để ghé thăm."
   }
 }

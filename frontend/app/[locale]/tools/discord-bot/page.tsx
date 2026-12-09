@@ -6,17 +6,28 @@ import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
 import { DISCORD_URL, MOBAI_DASHBOARD_URL, MOBAI_ICON_URL, MOBAI_INVITE_URL } from "@/lib/site";
 
-const LOOKUPS = ["lookup", "neighbor", "creature", "item", "furniture", "clothing", "recipe", "guide"] as const;
-const TIMELY = [
-  "collection",
-  "catchnow",
-  "market",
-  "birthdays",
-  "codes",
-  "reset",
-  "news",
-  "newschannel",
-] as const;
+type Command = { key: string; text: string };
+
+const named = (keys: readonly string[]): Command[] => keys.map((key) => ({ key, text: `/${key}` }));
+
+const LOOKUPS = named([
+  "lookup",
+  "neighbor",
+  "creature",
+  "item",
+  "furniture",
+  "clothing",
+  "recipe",
+  "guide",
+  "currency",
+]);
+const MARKET: Command[] = [
+  { key: "marketBrowse", text: "/market browse" },
+  { key: "marketList", text: "/market list" },
+  { key: "marketAlert", text: "/market alert" },
+  { key: "marketCrops", text: "/market crops" },
+];
+const TIMELY = named(["collection", "catchnow", "birthdays", "codes", "reset", "news", "help", "newschannel"]);
 const EXTRAS = ["official", "moderation", "community"] as const;
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -24,8 +35,25 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata("/tools/discord-bot", { title: t("pageTitle"), description: t("lead") });
 }
 
+function CommandList({ commands, describe }: { commands: Command[]; describe: (key: string) => string }) {
+  return (
+    <dl className="mt-2">
+      {commands.map(({ key, text }) => (
+        <div key={key} className="flex flex-col gap-0.5 border-b-2 border-dashed border-rule py-2 sm:flex-row sm:gap-4">
+          <dt className="shrink-0 font-bold text-ink sm:w-40">
+            <code className="whitespace-nowrap">{text}</code>
+          </dt>
+          <dd className="min-w-0 text-small">{describe(key)}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 export default async function DiscordBotPage() {
   const t = await getTranslations();
+  const commandText = await getTranslations("discordBot.commands");
+  const describe = (key: string) => commandText(key as Parameters<typeof commandText>[0]);
 
   return (
     <div className="container-page pt-5 sm:pt-8">
@@ -83,30 +111,26 @@ export default async function DiscordBotPage() {
         <section className="panel">
           <h2>{t("discordBot.lookupsTitle")}</h2>
           <p className="mt-1 max-w-[68ch] text-small">{t("discordBot.lookupsLead")}</p>
-          <dl className="mt-2">
-            {LOOKUPS.map((key) => (
-              <div key={key} className="flex flex-col gap-0.5 border-b-2 border-dashed border-rule py-2 sm:flex-row sm:gap-4">
-                <dt className="shrink-0 font-bold text-ink sm:w-32">
-                  <code>/{key}</code>
-                </dt>
-                <dd className="min-w-0 text-small">{t(`discordBot.commands.${key}`)}</dd>
-              </div>
-            ))}
-          </dl>
+          <CommandList commands={LOOKUPS} describe={describe} />
+        </section>
+
+        <section className="panel">
+          <h2>{t("discordBot.marketTitle")}</h2>
+          <p className="mt-1 max-w-[68ch] text-small">
+            {t.rich("discordBot.marketLead", {
+              market: (chunks) => (
+                <Link href="/market" className="link">
+                  {chunks}
+                </Link>
+              ),
+            })}
+          </p>
+          <CommandList commands={MARKET} describe={describe} />
         </section>
 
         <section className="panel">
           <h2>{t("discordBot.timelyTitle")}</h2>
-          <dl className="mt-2">
-            {TIMELY.map((key) => (
-              <div key={key} className="flex flex-col gap-0.5 border-b-2 border-dashed border-rule py-2 sm:flex-row sm:gap-4">
-                <dt className="shrink-0 font-bold text-ink sm:w-32">
-                  <code>/{key}</code>
-                </dt>
-                <dd className="min-w-0 text-small">{t(`discordBot.commands.${key}`)}</dd>
-              </div>
-            ))}
-          </dl>
+          <CommandList commands={TIMELY} describe={describe} />
         </section>
 
         <section className="panel">

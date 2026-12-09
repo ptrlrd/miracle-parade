@@ -2198,5 +2198,17 @@
     "noBody": "Esta página ainda não tem texto em nenhum idioma.",
     "footer": "As páginas da comunidade são escritas por jogadores.",
     "edit": "Editar esta página"
+  },
+  "discordBot": {
+    "commands": {
+      "marketBrowse": "Os preços de hoje da Feira Verde e o estoque da Loja do Glenn, por servidor ou por item, com Códigos Estelares.",
+      "marketList": "Anuncie seu planeta pelo Discord: seu Código Estelar e os três preços de plantações desta semana. Depois, botões permitem atualizar preços, adicionar ou remover itens da loja, ou retirar o anúncio. Com a opção item, os nomes da Loja do Glenn aparecem enquanto você digita.",
+      "marketAlert": "add, list ou remove: uma mensagem direta quando um planeta anuncia um item que você quer, ou uma plantação pelo seu preço ou mais. Até 10 alertas.",
+      "marketCrops": "As plantações procuradas pela Feira Verde no período atual.",
+      "currency": "Uma moeda e para que ela serve.",
+      "help": "O que o Mobai faz, além de um formulário para pedir ajuda ou relatar um problema, enviado à equipe do site."
+    },
+    "marketTitle": "Comandos do Mercado",
+    "marketLead": "O <market>Mercado</market> no Discord: o que os planetas dos jogadores pagam e vendem hoje, com os Códigos Estelares para visitá-los."
   }
 }
