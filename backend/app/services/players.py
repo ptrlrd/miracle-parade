@@ -3,10 +3,11 @@ from typing import Any
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.models import User
-from app.services.editing import SCOPE_PROFILE, Actor, Forbidden
+from app.models import Entity, User
+from app.serialize import public_condition
+from app.services.editing import SCOPE_PROFILE, Actor, Forbidden, Invalid
 
-PLAYER_FIELDS = ("name", "uid", "server", "starCode")
+PLAYER_FIELDS = ("name", "uid", "server", "starCode", "neighbor")
 SAVES_PER_MINUTE = 6
 LOOKUPS_PER_MINUTE = 120
 USERNAME_MAX = 80
@@ -31,12 +32,28 @@ def with_player(planet: dict[str, Any] | None, player: dict[str, str] | None) ->
     return kept
 
 
+def check_neighbor(session: Session, player: dict[str, str] | None) -> None:
+    key = (player or {}).get("neighbor")
+    if not key:
+        return
+    known = session.scalar(
+        select(Entity.id).where(Entity.key == key, Entity.kind == "neighbor", public_condition())
+    )
+    if known is None:
+        raise Invalid("Pick a neighbor from the list.")
+
+
 def _person(session: Session, discord_id: str) -> User | None:
     return session.scalar(select(User).where(User.discord_id == discord_id, User.is_bot.is_(False)))
 
 
 def _answer(user: User | None) -> dict[str, Any]:
-    return {"exists": user is not None, "player": stored_player(user.planet) if user else None}
+    planet = (user.planet or {}) if user else {}
+    return {
+        "exists": user is not None,
+        "player": stored_player(planet),
+        "planetName": planet.get("name") or "",
+    }
 
 
 def player_for_discord(session: Session, actor: Actor, discord_id: str) -> dict[str, Any]:
@@ -45,13 +62,23 @@ def player_for_discord(session: Session, actor: Actor, discord_id: str) -> dict[
 
 
 def save_for_discord(
-    session: Session, actor: Actor, discord_id: str, *, username: str, player: dict[str, str]
+    session: Session,
+    actor: Actor,
+    discord_id: str,
+    *,
+    username: str,
+    player: dict[str, str],
+    planet_name: str | None = None,
 ) -> dict[str, Any]:
     require_profile_bot(actor)
+    check_neighbor(session, player)
     user = _person(session, discord_id)
     if user is None:
         user = User(discord_id=discord_id, username=username, role="member", planet={})
         session.add(user)
-    user.planet = with_player(user.planet, player)
+    planet = with_player(user.planet, player)
+    if planet_name is not None:
+        planet["name"] = planet_name
+    user.planet = planet
     session.flush()
     return _answer(user)

@@ -42,7 +42,7 @@
     "whatTitle": "A cosa serve un account",
     "whatEdit": "Proporre modifiche a qualsiasi pagina, o una pagina nuova. Un editor controlla ogni proposta prima che venga pubblicata.",
     "whatLists": "Tenere traccia del tuo pianeta: il suo nome, i tuoi vicini e ciò che hai trovato, su ogni dispositivo da cui accedi.",
-    "kept": "Conserviamo il tuo nome Discord e il tuo ruolo, più i dettagli del pianeta che salvi qui. Se salvi il tuo nome giocatore, UID, server o Codice stellare, conserviamo anche quelli, e solo tu puoi vederli.",
+    "kept": "Conserviamo il tuo nome Discord e il tuo ruolo, più i dettagli del pianeta che salvi qui. Se salvi il tuo nome giocatore, UID, server, Codice stellare o vicino preferito, conserviamo anche quelli, e solo tu puoi vederli.",
     "toContribute": "Vai alle pagine per contribuire",
     "unavailable": "In questo momento l'accesso non è raggiungibile.",
     "planetTitle": "Il mio pianeta",
@@ -90,6 +90,8 @@
       "serverNone": "Non impostato",
       "starCode": "Codice stellare",
       "starCodeHint": "Da 4 a 24 lettere, cifre o trattini.",
+      "neighbor": "Vicino preferito",
+      "neighborNone": "Nessuno",
       "save": "Salva",
       "saved": "Salvato."
     }
@@ -1003,7 +1005,7 @@
     },
     "player": {
       "title": "I tuoi dati di gioco",
-      "body": "Nome giocatore, UID, server e Codice stellare sono facoltativi. Se li salvi, nella pagina del tuo account o con il comando /profile di Mobai, il nostro bot Discord, vengono conservati con il tuo account e solo tu puoi vederli. Salvarli da Discord prima di aver effettuato l'accesso qui crea il tuo account a partire dal tuo ID e nome utente Discord. Svuotare il modulo li rimuove."
+      "body": "Nome giocatore, UID, server, Codice stellare e vicino preferito sono facoltativi. Se li salvi, nella pagina del tuo account o con il comando /profile di Mobai, il nostro bot Discord, vengono conservati con il tuo account e solo tu puoi vederli. Salvarli da Discord prima di aver effettuato l'accesso qui crea il tuo account a partire dal tuo ID e nome utente Discord. Svuotare il modulo li rimuove."
     },
     "signIn": {
       "title": "Accesso",

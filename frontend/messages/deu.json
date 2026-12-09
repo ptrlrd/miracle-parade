@@ -42,7 +42,7 @@
     "whatTitle": "Wofür ein Konto gut ist",
     "whatEdit": "Änderungen an jeder Seite oder eine neue Seite vorschlagen. Ein Editor prüft jeden Vorschlag, bevor er erscheint.",
     "whatLists": "Deinen Planeten festhalten: seinen Namen, deine Nachbarn und deine Funde, auf jedem Gerät, auf dem du dich anmeldest.",
-    "kept": "Wir speichern deinen Discord-Namen, deine Rolle und die Planetendaten, die du hier sicherst. Wenn du deinen Spielernamen, deine UID, deinen Server oder deinen Sternencode sicherst, speichern wir auch diese, und nur du kannst sie sehen.",
+    "kept": "Wir speichern deinen Discord-Namen, deine Rolle und die Planetendaten, die du hier sicherst. Wenn du deinen Spielernamen, deine UID, deinen Server, deinen Sternencode oder deinen Lieblingsnachbarn sicherst, speichern wir auch diese, und nur du kannst sie sehen.",
     "toContribute": "Zu den Mitmach-Seiten",
     "unavailable": "Die Anmeldung ist gerade nicht erreichbar.",
     "planetTitle": "Mein Planet",
@@ -90,6 +90,8 @@
       "serverNone": "Nicht festgelegt",
       "starCode": "Sternencode",
       "starCodeHint": "4 bis 24 Buchstaben, Ziffern oder Bindestriche.",
+      "neighbor": "Lieblingsnachbar",
+      "neighborNone": "Keiner",
       "save": "Speichern",
       "saved": "Gespeichert."
     }
@@ -1003,7 +1005,7 @@
     },
     "player": {
       "title": "Deine Angaben im Spiel",
-      "body": "Spielername, UID, Server und Sternencode sind freiwillig. Wenn du sie auf deiner Kontoseite oder mit dem Befehl /profile von Mobai, unserem Discord-Bot, sicherst, werden sie mit deinem Konto gespeichert, und nur du kannst sie sehen. Sicherst du sie über Discord, bevor du dich hier angemeldet hast, wird dein Konto aus deiner Discord-ID und deinem Benutzernamen angelegt. Leerst du das Formular, werden sie entfernt."
+      "body": "Spielername, UID, Server, Sternencode und Lieblingsnachbar sind freiwillig. Wenn du sie auf deiner Kontoseite oder mit dem Befehl /profile von Mobai, unserem Discord-Bot, sicherst, werden sie mit deinem Konto gespeichert, und nur du kannst sie sehen. Sicherst du sie über Discord, bevor du dich hier angemeldet hast, wird dein Konto aus deiner Discord-ID und deinem Benutzernamen angelegt. Leerst du das Formular, werden sie entfernt."
     },
     "signIn": {
       "title": "Anmeldung",

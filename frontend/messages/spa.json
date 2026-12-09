@@ -42,7 +42,7 @@
     "whatTitle": "Para qué sirve una cuenta",
     "whatEdit": "Para sugerir cambios en cualquier página o proponer una página nueva. Un editor revisa cada sugerencia antes de que aparezca.",
     "whatLists": "Para llevar el registro de tu planeta: su nombre, tus vecinos y lo que has encontrado, en todos los dispositivos donde inicies sesión.",
-    "kept": "Guardamos tu nombre de Discord, tu rol y los datos del planeta que guardes aquí. Si guardas tu nombre de jugador, UID, servidor o código estelar, también los guardamos, y solo tú puedes verlos.",
+    "kept": "Guardamos tu nombre de Discord, tu rol y los datos del planeta que guardes aquí. Si guardas tu nombre de jugador, UID, servidor, código estelar o vecino favorito, también los guardamos, y solo tú puedes verlos.",
     "toContribute": "Ir a las páginas para contribuir",
     "unavailable": "El inicio de sesión no está disponible en este momento.",
     "planetTitle": "Mi planeta",
@@ -90,6 +90,8 @@
       "serverNone": "Sin definir",
       "starCode": "Código estelar",
       "starCodeHint": "De 4 a 24 letras, dígitos o guiones.",
+      "neighbor": "Vecino favorito",
+      "neighborNone": "Ninguno",
       "save": "Guardar",
       "saved": "Guardado."
     }
@@ -1003,7 +1005,7 @@
     },
     "player": {
       "title": "Tus datos en el juego",
-      "body": "Tu nombre de jugador, UID, servidor y código estelar son opcionales. Si los guardas, en la página de tu cuenta o con el comando /profile de Mobai, nuestro bot de Discord, se guardan con tu cuenta y solo tú puedes verlos. Guardarlos desde Discord antes de haber iniciado sesión aquí crea tu cuenta a partir de tu ID y nombre de usuario de Discord. Vaciar el formulario los elimina."
+      "body": "Tu nombre de jugador, UID, servidor, código estelar y vecino favorito son opcionales. Si los guardas, en la página de tu cuenta o con el comando /profile de Mobai, nuestro bot de Discord, se guardan con tu cuenta y solo tú puedes verlos. Guardarlos desde Discord antes de haber iniciado sesión aquí crea tu cuenta a partir de tu ID y nombre de usuario de Discord. Vaciar el formulario los elimina."
     },
     "signIn": {
       "title": "Inicio de sesión",
