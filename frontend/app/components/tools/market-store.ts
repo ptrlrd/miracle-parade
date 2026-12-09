@@ -5,6 +5,8 @@ import { parseMarketMemory, type MarketMemory } from "@/lib/market-board";
 
 const MEMORY_KEY = "mp-market";
 const HOME_CARD_KEY = "mp-home-card";
+const REPORTED_KEY = "mp-market-reported";
+const REPORTED_MAX = 200;
 const CHANGE_EVENT = "mp-market-change";
 const MINUTE_MS = 60_000;
 
@@ -68,4 +70,23 @@ const currentMinute = () => Math.floor(Date.now() / MINUTE_MS) * MINUTE_MS;
 
 export function useMinuteClock(): number | null {
   return useSyncExternalStore(subscribeMinute, currentMinute, serverNull);
+}
+
+function parseReported(raw: string | null): string[] {
+  try {
+    const data: unknown = JSON.parse(raw ?? "[]");
+    return Array.isArray(data) ? data.filter((id): id is string => typeof id === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+export function useReported(): ReadonlySet<string> {
+  const raw = useSyncExternalStore(subscribe, () => read(REPORTED_KEY) ?? "", serverNull);
+  return useMemo(() => new Set(parseReported(raw)), [raw]);
+}
+
+export function markReported(listingId: string): void {
+  const known = parseReported(read(REPORTED_KEY)).filter((id) => id !== listingId);
+  write(REPORTED_KEY, JSON.stringify([listingId, ...known].slice(0, REPORTED_MAX)));
 }

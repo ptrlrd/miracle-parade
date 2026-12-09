@@ -1014,7 +1014,7 @@
     },
     "marketBoard": {
       "title": "Bảng chợ",
-      "body": "Tin đăng trên chợ lưu Mã Trời Sao, máy chủ, tên, giá cây trồng và vật phẩm cửa hàng mà bạn đăng, và ở chế độ công khai cho đến khi hết hạn sau 24 giờ hoặc bạn gỡ bỏ. Đăng tin không cần tài khoản: trình duyệt của bạn giữ một khóa chỉnh sửa cho tin đăng, còn chúng tôi chỉ lưu bản đã mã hóa của khóa đó. Giá và vật phẩm cửa hàng đã đăng cũng được lưu lại mà không kèm Mã Trời Sao hay tên, để sau này có thể nghiên cứu xu hướng giá."
+      "body": "Tin đăng trên chợ lưu Mã Trời Sao, máy chủ, tên, giá cây trồng và vật phẩm cửa hàng mà bạn đăng, và ở chế độ công khai cho đến khi hết hạn sau 24 giờ hoặc bạn gỡ bỏ. Đăng tin không cần tài khoản: trình duyệt của bạn giữ một khóa chỉnh sửa cho tin đăng, còn chúng tôi chỉ lưu bản đã mã hóa của khóa đó. Giá và vật phẩm cửa hàng đã đăng cũng được lưu lại mà không kèm Mã Trời Sao hay tên, để sau này có thể nghiên cứu xu hướng giá. Báo cáo về một tin đăng lưu lý do và ghi chú bạn nhập cùng một khóa đã mã hóa để tránh báo cáo trùng, không lưu địa chỉ hay tên của bạn, và bị xóa cùng với tin đăng."
     }
   },
   "about": {
@@ -1934,7 +1934,8 @@
       "summary": "Giá cây trồng: {crops} · Vật phẩm cửa hàng: {goods}",
       "cropsExpired": "Giá Chợ Xanh đã thay đổi kể từ khi bạn đăng. Hãy cập nhật tin đăng để hiển thị lại.",
       "shopExpired": "Tiệm Của Glenn đã đổi hàng kể từ khi bạn đăng. Hãy cập nhật tin đăng để hiển thị hàng hôm nay.",
-      "remove": "Gỡ tin của tôi"
+      "remove": "Gỡ tin của tôi",
+      "hidden": "Tin đăng của bạn đang bị ẩn trong khi người kiểm duyệt xem xét các báo cáo."
     },
     "board": {
       "title": "Chợ hôm nay",
@@ -1985,6 +1986,30 @@
       "lower": "Giảm giá {name}",
       "raise": "Tăng giá {name}",
       "otherCrops": "Thêm cây trồng khác"
+    },
+    "report": {
+      "open": "Báo cáo tin đăng này",
+      "legend": "Có vấn đề gì?",
+      "reasons": {
+        "wrong_price": "Giá sai",
+        "wrong_items": "Vật phẩm cửa hàng sai",
+        "bad_code": "Mã Trời Sao không dùng được",
+        "offensive_name": "Tên phản cảm",
+        "other": "Lý do khác"
+      },
+      "note": "Ghi chú (không bắt buộc)",
+      "send": "Gửi báo cáo",
+      "pick": "Hãy chọn vấn đề.",
+      "thanks": "Cảm ơn, đã báo cáo",
+      "done": "Đã báo cáo",
+      "slow": "Quá nhiều báo cáo. Hãy thử lại sau.",
+      "admin": {
+        "title": "Báo cáo",
+        "empty": "Không có báo cáo nào đang chờ.",
+        "dismiss": "Bỏ qua báo cáo",
+        "hidden": "Đang ẩn",
+        "count": "{count, plural, other {# báo cáo}}"
+      }
     }
   },
   "starseaCall": {

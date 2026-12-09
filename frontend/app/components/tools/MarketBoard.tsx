@@ -18,6 +18,7 @@ import { useAddressState } from "@/app/components/tools/calculator-parts";
 import { ConfirmButton } from "@/app/components/tools/FriendBoard";
 import { MarketItemSheet } from "@/app/components/tools/MarketItemSheet";
 import { MarketListSheet } from "@/app/components/tools/MarketListSheet";
+import { MarketReportsPanel } from "@/app/components/tools/MarketReport";
 import {
   GridSkeleton,
   PriceFrom,
@@ -661,6 +662,7 @@ export function MarketBoard({
           </p>
           {mine.listing.cropsExpired && <Notice>{t("own.cropsExpired")}</Notice>}
           {mine.listing.shopExpired && <Notice>{t("own.shopExpired")}</Notice>}
+          {mine.listing.hidden && <Notice>{t("own.hidden")}</Notice>}
           <div>
             <ConfirmButton
               label={t("own.remove")}
@@ -731,6 +733,8 @@ export function MarketBoard({
           <RefreshCw aria-hidden className={cn("size-4", waiting && "animate-spin")} strokeWidth={2.6} />
         </button>
       </div>
+
+      {admin && <MarketReportsPanel stamp={stamp} onChanged={reload} />}
 
       {!loaded && (view === "goods" ? <GridSkeleton /> : <RowSkeleton />)}
       {failed && (

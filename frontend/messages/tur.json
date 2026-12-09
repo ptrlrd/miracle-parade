@@ -1014,7 +1014,7 @@
     },
     "marketBoard": {
       "title": "Pazar panosu",
-      "body": "Pazar ilanı, paylaştığın Yıldız Kodunu, sunucuyu, adı, mahsul fiyatlarını ve dükkan eşyalarını saklar; 24 saat sonra süresi dolana ya da sen kaldırana kadar herkese açıktır. Paylaşmak için hesap gerekmez: tarayıcın ilanın için bir düzenleme anahtarı saklar, biz ise bu anahtarın yalnızca karıştırılmış bir kopyasını tutarız. Paylaşılan fiyatlar ve dükkan eşyaları, fiyat eğilimleri ileride incelenebilsin diye Yıldız Kodu ve ad olmadan da saklanır."
+      "body": "Pazar ilanı, paylaştığın Yıldız Kodunu, sunucuyu, adı, mahsul fiyatlarını ve dükkan eşyalarını saklar; 24 saat sonra süresi dolana ya da sen kaldırana kadar herkese açıktır. Paylaşmak için hesap gerekmez: tarayıcın ilanın için bir düzenleme anahtarı saklar, biz ise bu anahtarın yalnızca karıştırılmış bir kopyasını tutarız. Paylaşılan fiyatlar ve dükkan eşyaları, fiyat eğilimleri ileride incelenebilsin diye Yıldız Kodu ve ad olmadan da saklanır. Bir ilan bildirimi, verdiğin nedeni ve notu ve tekrar bildirimi önleyen karıştırılmış bir anahtarı saklar; adresini ya da adını saklamaz ve ilanla birlikte silinir."
     }
   },
   "about": {
@@ -1934,7 +1934,8 @@
       "summary": "Mahsul fiyatları: {crops} · Dükkan eşyaları: {goods}",
       "cropsExpired": "Sen paylaştıktan sonra Organik Pazar fiyatları değişti. Yeniden görünmeleri için ilanını güncelle.",
       "shopExpired": "Sen paylaştıktan sonra Glenn'in Dükkanı'nın stoğu yenilendi. Bugünün eşyalarını göstermek için ilanını güncelle.",
-      "remove": "İlanımı kaldır"
+      "remove": "İlanımı kaldır",
+      "hidden": "Bir moderatör bildirimleri incelerken ilanın gizlendi."
     },
     "board": {
       "title": "Bugünün pazarı",
@@ -1985,6 +1986,30 @@
       "lower": "{name} fiyatını düşür",
       "raise": "{name} fiyatını artır",
       "otherCrops": "Başka mahsul ekle"
+    },
+    "report": {
+      "open": "Bu ilanı bildir",
+      "legend": "Sorun ne?",
+      "reasons": {
+        "wrong_price": "Bir fiyat yanlış",
+        "wrong_items": "Dükkan eşyaları yanlış",
+        "bad_code": "Yıldız Kodu çalışmıyor",
+        "offensive_name": "Ad uygunsuz",
+        "other": "Başka bir şey"
+      },
+      "note": "Not (isteğe bağlı)",
+      "send": "Bildirimi gönder",
+      "pick": "Sorunu seç.",
+      "thanks": "Teşekkürler, bildirildi",
+      "done": "Bildirildi",
+      "slow": "Çok fazla bildirim. Daha sonra yeniden dene.",
+      "admin": {
+        "title": "Bildirimler",
+        "empty": "Açık bildirim yok.",
+        "dismiss": "Bildirimleri kapat",
+        "hidden": "Gizli",
+        "count": "{count, plural, other {# bildirim}}"
+      }
     }
   },
   "starseaCall": {

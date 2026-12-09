@@ -1014,7 +1014,7 @@
     },
     "marketBoard": {
       "title": "Tablón del mercado",
-      "body": "Un anuncio del mercado guarda el código estelar, el servidor, el nombre, los precios de cultivos y los artículos de tienda que publicas, y es público hasta que caduca a las 24 horas o lo quitas. Para publicar no hace falta cuenta: tu navegador guarda una clave de edición de tu anuncio, y nosotros solo conservamos una copia cifrada de esa clave. Los precios y artículos publicados también se conservan sin el código estelar ni el nombre, para poder estudiar más adelante la evolución de los precios."
+      "body": "Un anuncio del mercado guarda el código estelar, el servidor, el nombre, los precios de cultivos y los artículos de tienda que publicas, y es público hasta que caduca a las 24 horas o lo quitas. Para publicar no hace falta cuenta: tu navegador guarda una clave de edición de tu anuncio, y nosotros solo conservamos una copia cifrada de esa clave. Los precios y artículos publicados también se conservan sin el código estelar ni el nombre, para poder estudiar más adelante la evolución de los precios. Una denuncia de un anuncio guarda el motivo y la nota que indiques y una clave cifrada que evita denuncias repetidas, no tu dirección ni tu nombre, y se borra con el anuncio."
     }
   },
   "about": {
@@ -1934,7 +1934,8 @@
       "summary": "Precios de cultivos: {crops} · Artículos de tienda: {goods}",
       "cropsExpired": "Los precios del mercado verde han cambiado desde que publicaste. Actualiza tu anuncio para que vuelvan a mostrarse.",
       "shopExpired": "La tiendecita de Glenn se ha reabastecido desde que publicaste. Actualiza tu anuncio con los artículos de hoy.",
-      "remove": "Quitar mi anuncio"
+      "remove": "Quitar mi anuncio",
+      "hidden": "Tu anuncio está oculto mientras un moderador revisa las denuncias."
     },
     "board": {
       "title": "El mercado de hoy",
@@ -1985,6 +1986,30 @@
       "lower": "Bajar el precio de {name}",
       "raise": "Subir el precio de {name}",
       "otherCrops": "Añadir otro cultivo"
+    },
+    "report": {
+      "open": "Denunciar este anuncio",
+      "legend": "¿Qué está mal?",
+      "reasons": {
+        "wrong_price": "Un precio es incorrecto",
+        "wrong_items": "Los artículos de tienda son incorrectos",
+        "bad_code": "El código estelar no funciona",
+        "offensive_name": "El nombre es ofensivo",
+        "other": "Otra cosa"
+      },
+      "note": "Nota (opcional)",
+      "send": "Enviar denuncia",
+      "pick": "Elige qué está mal.",
+      "thanks": "Gracias, denunciado",
+      "done": "Denunciado",
+      "slow": "Demasiadas denuncias. Inténtalo más tarde.",
+      "admin": {
+        "title": "Denuncias",
+        "empty": "No hay denuncias pendientes.",
+        "dismiss": "Descartar denuncias",
+        "hidden": "Oculto",
+        "count": "{count, plural, one {# denuncia} other {# denuncias}}"
+      }
     }
   },
   "starseaCall": {

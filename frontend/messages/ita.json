@@ -1014,7 +1014,7 @@
     },
     "marketBoard": {
       "title": "Bacheca del mercato",
-      "body": "Un annuncio del mercato conserva il Codice stellare, il server, il nome, i prezzi delle colture e gli oggetti del negozio che pubblichi, ed è pubblico finché non scade dopo 24 ore o non lo rimuovi. Per pubblicare non serve un account: il tuo browser conserva una chiave di modifica del tuo annuncio, e noi ne salviamo solo una copia cifrata. I prezzi e gli oggetti pubblicati vengono conservati anche senza Codice stellare né nome, per poter studiare in seguito l'andamento dei prezzi."
+      "body": "Un annuncio del mercato conserva il Codice stellare, il server, il nome, i prezzi delle colture e gli oggetti del negozio che pubblichi, ed è pubblico finché non scade dopo 24 ore o non lo rimuovi. Per pubblicare non serve un account: il tuo browser conserva una chiave di modifica del tuo annuncio, e noi ne salviamo solo una copia cifrata. I prezzi e gli oggetti pubblicati vengono conservati anche senza Codice stellare né nome, per poter studiare in seguito l'andamento dei prezzi. Una segnalazione di un annuncio conserva il motivo e la nota che indichi e una chiave cifrata che evita segnalazioni ripetute, non il tuo indirizzo né il tuo nome, e viene eliminata con l'annuncio."
     }
   },
   "about": {
@@ -1934,7 +1934,8 @@
       "summary": "Prezzi delle colture: {crops} · Oggetti del negozio: {goods}",
       "cropsExpired": "I prezzi del Mercato giornaliero sono cambiati da quando hai pubblicato. Aggiorna il tuo annuncio per mostrarli di nuovo.",
       "shopExpired": "Il Negozio di Glenn si è rifornito da quando hai pubblicato. Aggiorna il tuo annuncio con gli oggetti di oggi.",
-      "remove": "Rimuovi il mio annuncio"
+      "remove": "Rimuovi il mio annuncio",
+      "hidden": "Il tuo annuncio è nascosto mentre un moderatore esamina le segnalazioni."
     },
     "board": {
       "title": "Il mercato di oggi",
@@ -1985,6 +1986,30 @@
       "lower": "Abbassa il prezzo di {name}",
       "raise": "Alza il prezzo di {name}",
       "otherCrops": "Aggiungi un'altra coltura"
+    },
+    "report": {
+      "open": "Segnala questo annuncio",
+      "legend": "Cosa non va?",
+      "reasons": {
+        "wrong_price": "Un prezzo è sbagliato",
+        "wrong_items": "Gli oggetti del negozio sono sbagliati",
+        "bad_code": "Il Codice stellare non funziona",
+        "offensive_name": "Il nome è offensivo",
+        "other": "Altro"
+      },
+      "note": "Nota (facoltativa)",
+      "send": "Invia segnalazione",
+      "pick": "Scegli cosa non va.",
+      "thanks": "Grazie, segnalato",
+      "done": "Segnalato",
+      "slow": "Troppe segnalazioni. Riprova più tardi.",
+      "admin": {
+        "title": "Segnalazioni",
+        "empty": "Nessuna segnalazione aperta.",
+        "dismiss": "Archivia le segnalazioni",
+        "hidden": "Nascosto",
+        "count": "{count, plural, one {# segnalazione} other {# segnalazioni}}"
+      }
     }
   },
   "starseaCall": {

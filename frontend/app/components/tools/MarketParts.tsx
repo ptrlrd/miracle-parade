@@ -4,6 +4,7 @@ import { useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Check, Copy, type LucideIcon } from "lucide-react";
 import { ConfirmButton, copyText } from "@/app/components/tools/FriendBoard";
+import { ReportButton, ReportForm } from "@/app/components/tools/MarketReport";
 import { Status } from "@/app/components/ui";
 import { cn } from "@/lib/cn";
 import { meterPosition } from "@/lib/market-board";
@@ -138,6 +139,7 @@ export function StarCodeRow({
   const t = useTranslations("marketBoard.sheet");
   const fb = useTranslations("friendBoard");
   const [copied, setCopied] = useState(false);
+  const [reporting, setReporting] = useState(false);
 
   async function copy() {
     const done = await copyText(offer.starCode);
@@ -173,7 +175,7 @@ export function StarCodeRow({
       <span role="status" aria-live="polite" className="sr-only">
         {copied ? fb("copied") : ""}
       </span>
-      <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5 px-1 text-fine text-muted">
+      <span className="flex min-h-11 flex-wrap items-center gap-x-2 gap-y-0.5 pl-1 text-fine text-muted">
         {price}
         {offer.name && <span className="font-bold break-words text-ink">{offer.name}</span>}
         <span>{age}</span>
@@ -186,7 +188,22 @@ export function StarCodeRow({
             onConfirm={() => onRemove(offer.listingId)}
           />
         )}
+        {!mine && (
+          <ReportButton
+            listingId={offer.listingId}
+            controls={`report-${offer.listingId}`}
+            open={reporting}
+            onToggle={() => setReporting(!reporting)}
+          />
+        )}
       </span>
+      {reporting && (
+        <ReportForm
+          id={`report-${offer.listingId}`}
+          listingId={offer.listingId}
+          onClose={() => setReporting(false)}
+        />
+      )}
     </li>
   );
 }

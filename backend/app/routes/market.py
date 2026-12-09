@@ -2,7 +2,7 @@ import uuid
 from datetime import UTC, datetime
 from typing import Any, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, Request
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 
@@ -18,7 +18,7 @@ from app.deps import (
     write_limiter,
 )
 from app.serialize import only_locales
-from app.services import market
+from app.services import market, notify
 from app.services.editing import Actor, Forbidden
 
 router = APIRouter(prefix="/api/editor/market", tags=["market"])
@@ -49,6 +49,12 @@ class ListingIn(StrictModel):
     name: str = Field("", max_length=200)
     crops: list[CropIn] = Field(default_factory=list, max_length=200)
     shop: list[str | ShopItemIn] = Field(default_factory=list, max_length=200)
+    owner_ref: str | None = Field(None, alias="ownerRef", pattern=OWNER_REF)
+
+
+class ReportIn(StrictModel):
+    reason: Literal["wrong_price", "wrong_items", "bad_code", "offensive_name", "other"]
+    note: str = Field("", max_length=600)
     owner_ref: str | None = Field(None, alias="ownerRef", pattern=OWNER_REF)
 
 
@@ -266,3 +272,56 @@ def history(
         until=_aware(until),
         limit=limit,
     )
+
+
+@router.post("/listings/{listing_id}/report")
+def report(
+    listing_id: uuid.UUID,
+    body: ReportIn,
+    request: Request,
+    tasks: BackgroundTasks,
+    principal: Principal | None = Depends(get_principal),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    if principal is not None and principal.actor.is_bot:
+        owner = _bot_owner(principal, body.owner_ref)
+        reporter = f"ref:{body.owner_ref}"
+    elif body.owner_ref is not None:
+        raise Forbidden("Only API keys send an ownerRef.")
+    elif principal is not None:
+        check_csrf(request, principal)
+        reporter = f"user:{principal.actor.user_id}"
+    else:
+        reporter = f"ip:{_caller(request)}"
+    key = market.reporter_hash(reporter)
+    write_limiter.check(f"market-report:{key}", market.REPORTS_PER_MINUTE)
+    write_limiter.check(
+        f"market-report-day:{key}", market.REPORTS_PER_DAY, window=market.DAY_SECONDS
+    )
+    owners = (
+        [owner]
+        if principal is not None and principal.actor.is_bot
+        else _owners(request, principal, None)
+    )
+    summary = market.report_listing(
+        db, listing_id, reporter=reporter, owners=owners, reason=body.reason, note=body.note
+    )
+    tasks.add_task(notify.send, notify.market_report_message(summary, get_settings().frontend_url))
+    return {"reported": str(listing_id)}
+
+
+@router.get("/reports")
+def reports(
+    actor: Actor = Depends(require_actor), db: Session = Depends(get_session)
+) -> dict[str, Any]:
+    return market.open_reports(db, actor)
+
+
+@router.post("/listings/{listing_id}/dismiss-reports")
+def dismiss_reports(
+    listing_id: uuid.UUID,
+    actor: Actor = Depends(require_writer_request),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    market.dismiss_reports(db, actor, listing_id)
+    return {"dismissed": str(listing_id)}

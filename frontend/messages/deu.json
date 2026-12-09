@@ -1014,7 +1014,7 @@
     },
     "marketBoard": {
       "title": "Marktbrett",
-      "body": "Ein Markteintrag speichert den Sternencode, den Server, den Namen, die Feldfruchtpreise und die Ladenartikel, die du postest, und ist öffentlich, bis er nach 24 Stunden abläuft oder du ihn entfernst. Zum Posten brauchst du kein Konto: Dein Browser bewahrt einen Bearbeitungsschlüssel für deinen Eintrag auf, und wir speichern nur eine verschlüsselte Kopie dieses Schlüssels. Gepostete Preise und Ladenartikel werden außerdem ohne Sternencode und Namen aufbewahrt, damit sich Preisverläufe später auswerten lassen."
+      "body": "Ein Markteintrag speichert den Sternencode, den Server, den Namen, die Feldfruchtpreise und die Ladenartikel, die du postest, und ist öffentlich, bis er nach 24 Stunden abläuft oder du ihn entfernst. Zum Posten brauchst du kein Konto: Dein Browser bewahrt einen Bearbeitungsschlüssel für deinen Eintrag auf, und wir speichern nur eine verschlüsselte Kopie dieses Schlüssels. Gepostete Preise und Ladenartikel werden außerdem ohne Sternencode und Namen aufbewahrt, damit sich Preisverläufe später auswerten lassen. Eine Meldung zu einem Eintrag speichert den angegebenen Grund, die Notiz und einen verschlüsselten Schlüssel gegen Mehrfachmeldungen, nicht deine Adresse oder deinen Namen, und wird mit dem Eintrag gelöscht."
     }
   },
   "about": {
@@ -1934,7 +1934,8 @@
       "summary": "Feldfruchtpreise: {crops} · Ladenartikel: {goods}",
       "cropsExpired": "Die Bauernmarkt-Preise haben sich seit deinem Post geändert. Aktualisiere deinen Eintrag, damit sie wieder erscheinen.",
       "shopExpired": "Glenns Glänzende Güter hat seit deinem Post neue Ware bekommen. Aktualisiere deinen Eintrag mit den Artikeln von heute.",
-      "remove": "Meinen Eintrag entfernen"
+      "remove": "Meinen Eintrag entfernen",
+      "hidden": "Dein Eintrag ist ausgeblendet, bis ein Moderator die Meldungen geprüft hat."
     },
     "board": {
       "title": "Markt von heute",
@@ -1985,6 +1986,30 @@
       "lower": "Preis für {name} senken",
       "raise": "Preis für {name} erhöhen",
       "otherCrops": "Weitere Feldfrucht hinzufügen"
+    },
+    "report": {
+      "open": "Diesen Eintrag melden",
+      "legend": "Was stimmt nicht?",
+      "reasons": {
+        "wrong_price": "Ein Preis ist falsch",
+        "wrong_items": "Die Ladenartikel stimmen nicht",
+        "bad_code": "Der Sternencode funktioniert nicht",
+        "offensive_name": "Der Name ist anstößig",
+        "other": "Etwas anderes"
+      },
+      "note": "Notiz (optional)",
+      "send": "Meldung senden",
+      "pick": "Wähle aus, was nicht stimmt.",
+      "thanks": "Danke, gemeldet",
+      "done": "Gemeldet",
+      "slow": "Zu viele Meldungen. Versuche es später noch einmal.",
+      "admin": {
+        "title": "Meldungen",
+        "empty": "Keine offenen Meldungen.",
+        "dismiss": "Meldungen verwerfen",
+        "hidden": "Ausgeblendet",
+        "count": "{count, plural, one {# Meldung} other {# Meldungen}}"
+      }
     }
   },
   "starseaCall": {
