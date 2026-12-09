@@ -1524,6 +1524,12 @@
       "europe": "Eropa",
       "asia": "Asia",
       "tw": "TW, HK, MO"
+    },
+    "short": {
+      "america": "Amerika",
+      "europe": "Eropa",
+      "asia": "Asia",
+      "tw": "TW"
     }
   },
   "changes": {
@@ -1871,6 +1877,8 @@
   "marketBoard": {
     "title": "Papan pasar",
     "pageTitle": "Papan pasar Petit Planet: harga tanaman panen Greenmarket dan stok Glenn's Goods berdasarkan Star Code",
+    "short": "Harga tanaman panen dan stok toko hari ini di planet para pemain.",
+    "about": "Cara kerjanya",
     "lead": "Lihat planet mana yang saat ini membayar paling mahal untuk tanaman panen di Greenmarket dan apa yang dijual Glenn's Goods mereka hari ini, lalu kunjungi dengan Star Code. Memdaftarkan planetmu hanya butuh semenit dan tidak perlu akun.",
     "visitHint": "Masukkan Star Code di dalam game untuk mengunjungi planet itu. Penjualan dan pembelian di planet lain memiliki batas harian.",
     "viewLegend": "Toko",
@@ -1888,7 +1896,6 @@
     },
     "share": {
       "title": "Daftarkan planetmu",
-      "lead": "Posting harga Greenmarket-mu dan barang terbaik Glenn's Goods hari ini agar pemain lain bisa berkunjung. Tidak perlu akun, dan postinganmu bertahan 24 jam.",
       "open": "Daftarkan planetmu",
       "cropsTitle": "Harga Greenmarket",
       "cropsHint": "Ketik harga yang dibayar Greenmarket-mu saat ini untuk tingkat biasa. Harga berubah pukul 12:00 dan 20:00 waktu server.",
@@ -1943,14 +1950,41 @@
       "emptyCrops": "Belum ada harga tanaman panen yang diposting untuk server ini sejak perubahan harga terakhir. Jadilah yang pertama mendaftarkan.",
       "emptyGoods": "Belum ada stok Glenn's Goods yang diposting untuk server ini hari ini. Jadilah yang pertama mendaftarkan.",
       "notPosted": "Hari ini belum ada yang memposting {name} di server ini.",
-      "showEverything": "Tampilkan semua",
       "range": "Membayar {min}–{max}",
       "best": "Harga terbaik",
       "from": "Mulai {price}",
       "topPrice": "Harga tertinggi",
-      "showAll": "Tampilkan semua {count}",
-      "showFewer": "Tampilkan lebih sedikit",
-      "removeFailed": "Postingan tidak dapat dihapus. Coba lagi."
+      "removeFailed": "Postingan tidak dapat dihapus. Coba lagi.",
+      "items": "{count, plural, other {# barang}}"
+    },
+    "filters": {
+      "label": "Jenis",
+      "all": "Semua"
+    },
+    "sort": {
+      "label": "Urutkan",
+      "listed": "Paling banyak",
+      "cheapest": "Termurah",
+      "newest": "Terbaru"
+    },
+    "sheet": {
+      "copy": "Salin",
+      "page": "{name} di wiki",
+      "sellers": "{count, plural, other {# planet menjualnya hari ini}}",
+      "buyers": "{count, plural, other {# planet mendaftarkan harga}}"
+    },
+    "crops": {
+      "noPrice": "Belum ada harga",
+      "others": "Tanaman panen lain"
+    },
+    "form": {
+      "step": "Langkah {step} dari {total}",
+      "planet": "Planetmu",
+      "back": "Kembali",
+      "next": "Lanjut",
+      "lower": "Turunkan harga {name}",
+      "raise": "Naikkan harga {name}",
+      "otherCrops": "Tambah tanaman panen lain"
     }
   },
   "starseaCall": {

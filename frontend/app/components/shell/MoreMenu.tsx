@@ -155,11 +155,12 @@ function Menu({ pathname }: { pathname: string | null }) {
                           )}
                         />
                         {isNew(item.key) && (
-                          <NewBadge label={t("new")} className="absolute -top-1.5 -right-3" />
+                          <NewBadge decorative label={t("new")} className="absolute -top-1.5 -right-3" />
                         )}
                       </span>
                       <span className="line-clamp-2 max-w-full font-display text-fine leading-tight font-extrabold">
                         {t(item.key)}
+                        {isNew(item.key) && <span className="sr-only">, {t("new")}</span>}
                       </span>
                     </Link>
                   </li>

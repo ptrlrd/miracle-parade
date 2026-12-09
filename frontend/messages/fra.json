@@ -1524,6 +1524,12 @@
       "europe": "Europe",
       "asia": "Asie",
       "tw": "TW, HK, MO"
+    },
+    "short": {
+      "america": "Amérique",
+      "europe": "Europe",
+      "asia": "Asie",
+      "tw": "TW"
     }
   },
   "changes": {
@@ -1871,6 +1877,8 @@
   "marketBoard": {
     "title": "Tableau du marché",
     "pageTitle": "Tableau du marché P'tite Planète : prix des cultures à la bourse verte et stock de la Boutique de Glenn par code stellaire",
+    "short": "Les prix des cultures et les stocks de boutique du jour sur les planètes des joueurs.",
+    "about": "Comment ça marche",
     "lead": "Découvre quelles planètes paient le mieux les cultures à la bourse verte en ce moment et ce que vend leur Boutique de Glenn aujourd'hui, puis rends-leur visite avec le code stellaire. Inscrire ta planète prend une minute et ne demande aucun compte.",
     "visitHint": "Saisis un code stellaire dans le jeu pour visiter la planète. Les ventes et les achats sur les autres planètes ont des limites quotidiennes.",
     "viewLegend": "Boutique",
@@ -1888,7 +1896,6 @@
     },
     "share": {
       "title": "Inscris ta planète",
-      "lead": "Publie les prix de ta bourse verte et le meilleur de ta Boutique de Glenn du jour pour que d'autres joueurs viennent te voir. Aucun compte requis, et ton annonce reste en ligne 24 heures.",
       "open": "Inscris ta planète",
       "cropsTitle": "Prix de la bourse verte",
       "cropsHint": "Saisis ce que ta bourse verte paie en ce moment pour la qualité normale. Les prix changent à 12:00 et à 20:00, heure du serveur.",
@@ -1943,14 +1950,41 @@
       "emptyCrops": "Aucun prix de culture publié pour ce serveur depuis le dernier changement de prix. Inscris les tiens en premier.",
       "emptyGoods": "Aucun stock de la Boutique de Glenn publié pour ce serveur aujourd'hui. Inscris le tien en premier.",
       "notPosted": "Personne n'a publié {name} sur ce serveur aujourd'hui.",
-      "showEverything": "Tout afficher",
       "range": "Paie {min}–{max}",
       "best": "Meilleur prix",
       "from": "Dès {price}",
       "topPrice": "Prix maximum",
-      "showAll": "Afficher les {count}",
-      "showFewer": "Afficher moins",
-      "removeFailed": "L'annonce n'a pas pu être retirée. Réessaie."
+      "removeFailed": "L'annonce n'a pas pu être retirée. Réessaie.",
+      "items": "{count, plural, one {# article} other {# articles}}"
+    },
+    "filters": {
+      "label": "Type",
+      "all": "Tout"
+    },
+    "sort": {
+      "label": "Tri",
+      "listed": "Les plus listés",
+      "cheapest": "Les moins chers",
+      "newest": "Les plus récents"
+    },
+    "sheet": {
+      "copy": "Copier",
+      "page": "{name} sur le wiki",
+      "sellers": "{count, plural, one {# planète le vend aujourd'hui} other {# planètes le vendent aujourd'hui}}",
+      "buyers": "{count, plural, one {# planète a inscrit un prix} other {# planètes ont inscrit un prix}}"
+    },
+    "crops": {
+      "noPrice": "Pas encore de prix",
+      "others": "Autres cultures"
+    },
+    "form": {
+      "step": "Étape {step} sur {total}",
+      "planet": "Ta planète",
+      "back": "Retour",
+      "next": "Suivant",
+      "lower": "Baisser le prix de {name}",
+      "raise": "Augmenter le prix de {name}",
+      "otherCrops": "Ajouter une autre culture"
     }
   },
   "starseaCall": {

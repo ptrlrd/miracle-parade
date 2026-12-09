@@ -1524,6 +1524,12 @@
       "europe": "Châu Âu",
       "asia": "Châu Á",
       "tw": "TW, HK, MO"
+    },
+    "short": {
+      "america": "Châu Mỹ",
+      "europe": "Châu Âu",
+      "asia": "Châu Á",
+      "tw": "TW"
     }
   },
   "changes": {
@@ -1871,6 +1877,8 @@
   "marketBoard": {
     "title": "Bảng chợ",
     "pageTitle": "Bảng chợ Petit Planet: giá cây trồng ở Chợ Xanh và hàng của Tiệm Của Glenn theo Mã Trời Sao",
+    "short": "Giá cây trồng và hàng cửa hàng hôm nay trên hành tinh của người chơi.",
+    "about": "Cách hoạt động",
     "lead": "Xem hành tinh nào đang thu mua cây trồng giá cao nhất ở Chợ Xanh và Tiệm Của Glenn của họ bán gì hôm nay, rồi ghé thăm bằng Mã Trời Sao. Đăng hành tinh của bạn chỉ mất một phút và không cần tài khoản.",
     "visitHint": "Nhập Mã Trời Sao trong trò chơi để ghé thăm hành tinh đó. Việc bán và mua trên hành tinh khác có giới hạn mỗi ngày.",
     "viewLegend": "Cửa hàng",
@@ -1888,7 +1896,6 @@
     },
     "share": {
       "title": "Đăng hành tinh của bạn",
-      "lead": "Đăng giá Chợ Xanh và những món đáng mua nhất ở Tiệm Của Glenn hôm nay để người chơi khác ghé thăm. Không cần tài khoản, và tin đăng được giữ trong 24 giờ.",
       "open": "Đăng hành tinh của bạn",
       "cropsTitle": "Giá Chợ Xanh",
       "cropsHint": "Nhập giá Chợ Xanh của bạn đang thu mua cho hạng thường. Giá thay đổi lúc 12:00 và 20:00 theo giờ máy chủ.",
@@ -1943,14 +1950,41 @@
       "emptyCrops": "Chưa có giá cây trồng nào được đăng cho máy chủ này kể từ lần đổi giá gần nhất. Hãy là người đầu tiên đăng.",
       "emptyGoods": "Hôm nay chưa có ai đăng hàng của Tiệm Của Glenn cho máy chủ này. Hãy là người đầu tiên đăng.",
       "notPosted": "Hôm nay chưa ai đăng {name} trên máy chủ này.",
-      "showEverything": "Hiện tất cả",
       "range": "Thu mua {min}–{max}",
       "best": "Giá tốt nhất",
       "from": "Từ {price}",
       "topPrice": "Giá tối đa",
-      "showAll": "Hiện cả {count}",
-      "showFewer": "Thu gọn",
-      "removeFailed": "Không gỡ được tin đăng. Hãy thử lại."
+      "removeFailed": "Không gỡ được tin đăng. Hãy thử lại.",
+      "items": "{count, plural, other {# vật phẩm}}"
+    },
+    "filters": {
+      "label": "Loại",
+      "all": "Tất cả"
+    },
+    "sort": {
+      "label": "Sắp xếp",
+      "listed": "Đăng nhiều nhất",
+      "cheapest": "Rẻ nhất",
+      "newest": "Mới nhất"
+    },
+    "sheet": {
+      "copy": "Sao chép",
+      "page": "Xem trang {name}",
+      "sellers": "{count, plural, other {# hành tinh bán hôm nay}}",
+      "buyers": "{count, plural, other {# hành tinh đã đăng giá}}"
+    },
+    "crops": {
+      "noPrice": "Chưa có giá",
+      "others": "Cây trồng khác"
+    },
+    "form": {
+      "step": "Bước {step}/{total}",
+      "planet": "Hành tinh của bạn",
+      "back": "Quay lại",
+      "next": "Tiếp",
+      "lower": "Giảm giá {name}",
+      "raise": "Tăng giá {name}",
+      "otherCrops": "Thêm cây trồng khác"
     }
   },
   "starseaCall": {

@@ -1524,6 +1524,12 @@
       "europe": "Europa",
       "asia": "Asien",
       "tw": "TW, HK, MO"
+    },
+    "short": {
+      "america": "Amerika",
+      "europe": "Europa",
+      "asia": "Asien",
+      "tw": "TW"
     }
   },
   "changes": {
@@ -1871,6 +1877,8 @@
   "marketBoard": {
     "title": "Marktbrett",
     "pageTitle": "Petit Planet Marktbrett: Bauernmarkt-Preise und Angebot von Glenns Glänzenden Gütern per Sternencode",
+    "short": "Heutige Erntepreise und Ladenangebote auf den Planeten anderer Spieler.",
+    "about": "So funktioniert es",
     "lead": "Sieh nach, welche Planeten gerade am Bauernmarkt am meisten für Feldfrüchte zahlen und was es heute bei Glenns Glänzenden Gütern gibt, und reise mit dem Sternencode hin. Deinen eigenen Planeten einzutragen dauert eine Minute und braucht kein Konto.",
     "visitHint": "Gib im Spiel einen Sternencode ein, um den Planeten zu besuchen. Für Verkäufe und Käufe auf anderen Planeten gelten Tageslimits.",
     "viewLegend": "Laden",
@@ -1888,7 +1896,6 @@
     },
     "share": {
       "title": "Trag deinen Planeten ein",
-      "lead": "Poste deine Bauernmarkt-Preise und das Beste aus Glenns Glänzenden Gütern von heute, damit andere Spieler vorbeikommen können. Kein Konto nötig, und dein Eintrag bleibt 24 Stunden sichtbar.",
       "open": "Trag deinen Planeten ein",
       "cropsTitle": "Bauernmarkt-Preise",
       "cropsHint": "Gib ein, was dein Bauernmarkt gerade für die normale Güte zahlt. Die Preise ändern sich um 12:00 und 20:00 Uhr Serverzeit.",
@@ -1943,14 +1950,41 @@
       "emptyCrops": "Seit der letzten Preisänderung wurden für diesen Server keine Feldfruchtpreise gepostet. Trag deine als Erster ein.",
       "emptyGoods": "Für diesen Server wurde heute kein Angebot von Glenns Glänzenden Gütern gepostet. Trag deins als Erster ein.",
       "notPosted": "Heute hat auf diesem Server niemand {name} gepostet.",
-      "showEverything": "Alles anzeigen",
       "range": "Zahlt {min}–{max}",
       "best": "Bester Preis",
       "from": "Ab {price}",
       "topPrice": "Höchstpreis",
-      "showAll": "Alle {count} anzeigen",
-      "showFewer": "Weniger anzeigen",
-      "removeFailed": "Der Eintrag konnte nicht entfernt werden. Versuche es erneut."
+      "removeFailed": "Der Eintrag konnte nicht entfernt werden. Versuche es erneut.",
+      "items": "{count, plural, one {# Artikel} other {# Artikel}}"
+    },
+    "filters": {
+      "label": "Art",
+      "all": "Alle"
+    },
+    "sort": {
+      "label": "Sortierung",
+      "listed": "Am häufigsten",
+      "cheapest": "Günstigste",
+      "newest": "Neueste"
+    },
+    "sheet": {
+      "copy": "Kopieren",
+      "page": "{name} im Wiki",
+      "sellers": "{count, plural, one {# Planet verkauft es heute} other {# Planeten verkaufen es heute}}",
+      "buyers": "{count, plural, one {# Planet hat einen Preis eingetragen} other {# Planeten haben einen Preis eingetragen}}"
+    },
+    "crops": {
+      "noPrice": "Noch kein Preis",
+      "others": "Weitere Feldfrüchte"
+    },
+    "form": {
+      "step": "Schritt {step} von {total}",
+      "planet": "Dein Planet",
+      "back": "Zurück",
+      "next": "Weiter",
+      "lower": "Preis für {name} senken",
+      "raise": "Preis für {name} erhöhen",
+      "otherCrops": "Weitere Feldfrucht hinzufügen"
     }
   },
   "starseaCall": {

@@ -1707,6 +1707,12 @@
       "europe": "Europe",
       "asia": "Asia",
       "tw": "TW, HK, MO"
+    },
+    "short": {
+      "america": "America",
+      "europe": "Europe",
+      "asia": "Asia",
+      "tw": "TW"
     }
   },
   "changes": {
@@ -2054,6 +2060,8 @@
   "marketBoard": {
     "title": "Market board",
     "pageTitle": "Petit Planet market board: Greenmarket crop prices and Glenn's Goods stock by Star Code",
+    "short": "Today's crop prices and shop stock on players' planets.",
+    "about": "How it works",
     "lead": "See which planets pay the most for crops at the Greenmarket right now and what their Glenn's Goods is selling today, then visit with the Star Code. Listing your own planet takes a minute and needs no account.",
     "visitHint": "Enter a Star Code in the game to visit that planet. Selling and buying on other planets have daily limits.",
     "viewLegend": "Shop",
@@ -2071,7 +2079,6 @@
     },
     "share": {
       "title": "List your planet",
-      "lead": "List your Greenmarket prices and the best of today's Glenn's Goods so other players can visit. No account needed, and your listing stays up for 24 hours.",
       "open": "List your planet",
       "cropsTitle": "Greenmarket prices",
       "cropsHint": "Type what your Greenmarket pays for a regular one right now. Prices change at 12:00 and 20:00 server time.",
@@ -2126,14 +2133,41 @@
       "emptyCrops": "No crop prices posted for this server since the last price change. Be the first to list yours.",
       "emptyGoods": "No Glenn's Goods stock posted for this server today. Be the first to list yours.",
       "notPosted": "Nobody has posted {name} on this server today.",
-      "showEverything": "Show everything",
       "range": "Pays {min}–{max}",
       "best": "Best price",
       "from": "From {price}",
       "topPrice": "Top price",
-      "showAll": "Show all {count}",
-      "showFewer": "Show fewer",
-      "removeFailed": "The listing could not be removed. Try again."
+      "removeFailed": "The listing could not be removed. Try again.",
+      "items": "{count, plural, one {# item} other {# items}}"
+    },
+    "filters": {
+      "label": "Item kind",
+      "all": "All"
+    },
+    "sort": {
+      "label": "Sort",
+      "listed": "Most listed",
+      "cheapest": "Cheapest",
+      "newest": "Newest"
+    },
+    "sheet": {
+      "copy": "Copy",
+      "page": "{name} on the wiki",
+      "sellers": "{count, plural, one {# planet sells it today} other {# planets sell it today}}",
+      "buyers": "{count, plural, one {# planet listed a price} other {# planets listed a price}}"
+    },
+    "crops": {
+      "noPrice": "No price yet",
+      "others": "Other crops"
+    },
+    "form": {
+      "step": "Step {step} of {total}",
+      "planet": "Your planet",
+      "back": "Back",
+      "next": "Next",
+      "lower": "Lower the price of {name}",
+      "raise": "Raise the price of {name}",
+      "otherCrops": "Add another crop"
     }
   },
   "starseaCall": {

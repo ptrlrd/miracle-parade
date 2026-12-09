@@ -1524,6 +1524,12 @@
       "europe": "Avrupa",
       "asia": "Asya",
       "tw": "TW, HK, MO"
+    },
+    "short": {
+      "america": "Amerika",
+      "europe": "Avrupa",
+      "asia": "Asya",
+      "tw": "TW"
     }
   },
   "changes": {
@@ -1871,6 +1877,8 @@
   "marketBoard": {
     "title": "Pazar panosu",
     "pageTitle": "Petit Planet pazar panosu: Yıldız Koduyla Organik Pazar mahsul fiyatları ve Glenn'in Dükkanı stoğu",
+    "short": "Oyuncuların gezegenlerinde bugünün mahsul fiyatları ve dükkan stoğu.",
+    "about": "Nasıl çalışır",
     "lead": "Şu anda hangi gezegenlerin Organik Pazar'da mahsullere en çok ödediğini ve Glenn'in Dükkanı'nda bugün ne satıldığını gör, sonra Yıldız Koduyla ziyaret et. Kendi gezegenini listelemek bir dakika sürer ve hesap gerektirmez.",
     "visitHint": "Bir gezegeni ziyaret etmek için oyunda Yıldız Kodunu gir. Başka gezegenlerdeki satışların ve alışverişlerin günlük sınırları vardır.",
     "viewLegend": "Dükkan",
@@ -1888,7 +1896,6 @@
     },
     "share": {
       "title": "Gezegenini listele",
-      "lead": "Organik Pazar fiyatlarını ve bugünkü Glenn'in Dükkanı'nın en iyilerini listele ki diğer oyuncular seni ziyaret edebilsin. Hesap gerekmez ve ilanın 24 saat yayında kalır.",
       "open": "Gezegenini listele",
       "cropsTitle": "Organik Pazar fiyatları",
       "cropsHint": "Organik Pazar'ının normal kalite için şu anda ödediği fiyatı yaz. Fiyatlar sunucu saatiyle 12:00 ve 20:00'de değişir.",
@@ -1943,14 +1950,41 @@
       "emptyCrops": "Son fiyat değişiminden beri bu sunucu için mahsul fiyatı paylaşılmadı. İlk listeleyen sen ol.",
       "emptyGoods": "Bugün bu sunucu için Glenn'in Dükkanı stoğu paylaşılmadı. İlk listeleyen sen ol.",
       "notPosted": "Bugün bu sunucuda kimse {name} paylaşmadı.",
-      "showEverything": "Tümünü göster",
       "range": "{min}–{max} öder",
       "best": "En iyi fiyat",
       "from": "{price} fiyatından itibaren",
       "topPrice": "Tavan fiyat",
-      "showAll": "{count} ilanın tümünü göster",
-      "showFewer": "Daha az göster",
-      "removeFailed": "İlan kaldırılamadı. Yeniden dene."
+      "removeFailed": "İlan kaldırılamadı. Yeniden dene.",
+      "items": "{count, plural, other {# eşya}}"
+    },
+    "filters": {
+      "label": "Tür",
+      "all": "Tümü"
+    },
+    "sort": {
+      "label": "Sırala",
+      "listed": "En çok listelenen",
+      "cheapest": "En ucuz",
+      "newest": "En yeni"
+    },
+    "sheet": {
+      "copy": "Kopyala",
+      "page": "Wiki'de {name}",
+      "sellers": "{count, plural, other {Bugün # gezegen satıyor}}",
+      "buyers": "{count, plural, other {# gezegen fiyat listeledi}}"
+    },
+    "crops": {
+      "noPrice": "Henüz fiyat yok",
+      "others": "Diğer mahsuller"
+    },
+    "form": {
+      "step": "Adım {step}/{total}",
+      "planet": "Gezegenin",
+      "back": "Geri",
+      "next": "İleri",
+      "lower": "{name} fiyatını düşür",
+      "raise": "{name} fiyatını artır",
+      "otherCrops": "Başka mahsul ekle"
     }
   },
   "starseaCall": {

@@ -1524,6 +1524,12 @@
       "europe": "歐洲",
       "asia": "亞洲",
       "tw": "臺港澳"
+    },
+    "short": {
+      "america": "美洲",
+      "europe": "歐洲",
+      "asia": "亞洲",
+      "tw": "港澳台"
     }
   },
   "changes": {
@@ -1871,6 +1877,8 @@
   "marketBoard": {
     "title": "行情佈告欄",
     "pageTitle": "《星布谷地》行情佈告欄：依星空碼查看農市作物價格和格連商店貨品",
+    "short": "玩家星球上今天的作物價格和商店貨品。",
+    "about": "使用說明",
     "lead": "看看現在哪些星球的農市作物收購價最高、它們的格連商店今天賣什麼，然後用星空碼前往。登記自己的星球只要一分鐘，不需要帳號。",
     "visitHint": "在遊戲中輸入星空碼即可拜訪該星球。在其他星球販售和購買都有每日上限。",
     "viewLegend": "商店",
@@ -1888,7 +1896,6 @@
     },
     "share": {
       "title": "登記你的星球",
-      "lead": "發布你的農市價格和今天格連商店裡最值得買的商品，讓其他玩家來拜訪。不需要帳號，資訊會保留24小時。",
       "open": "登記你的星球",
       "cropsTitle": "農市價格",
       "cropsHint": "填寫普通品質現在的收購價。價格會在伺服器時間12:00和20:00變動。",
@@ -1943,14 +1950,41 @@
       "emptyCrops": "自上次價格變動以來，這個伺服器還沒有人發布作物價格。來當第一個登記的人吧。",
       "emptyGoods": "今天這個伺服器還沒有人發布格連商店的貨品。來當第一個登記的人吧。",
       "notPosted": "今天這個伺服器還沒有人發布{name}。",
-      "showEverything": "顯示全部",
       "range": "收購價 {min}–{max}",
       "best": "最高價",
       "from": "{price}起",
       "topPrice": "頂價",
-      "showAll": "顯示全部{count}個",
-      "showFewer": "收合",
-      "removeFailed": "無法移除這則資訊。請再試一次。"
+      "removeFailed": "無法移除這則資訊。請再試一次。",
+      "items": "{count, plural, other {#件商品}}"
+    },
+    "filters": {
+      "label": "類別",
+      "all": "全部"
+    },
+    "sort": {
+      "label": "排序",
+      "listed": "上架最多",
+      "cheapest": "最便宜",
+      "newest": "最新"
+    },
+    "sheet": {
+      "copy": "複製",
+      "page": "查看{name}的頁面",
+      "sellers": "{count, plural, other {今天有#個星球在賣}}",
+      "buyers": "{count, plural, other {#個星球登記了價格}}"
+    },
+    "crops": {
+      "noPrice": "尚無價格",
+      "others": "其他作物"
+    },
+    "form": {
+      "step": "第{step}步，共{total}步",
+      "planet": "你的星球",
+      "back": "上一步",
+      "next": "下一步",
+      "lower": "降低{name}的價格",
+      "raise": "提高{name}的價格",
+      "otherCrops": "加入其他作物"
     }
   },
   "starseaCall": {

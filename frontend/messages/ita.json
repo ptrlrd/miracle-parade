@@ -1524,6 +1524,12 @@
       "europe": "Europa",
       "asia": "Asia",
       "tw": "TW, HK, MO"
+    },
+    "short": {
+      "america": "America",
+      "europe": "Europa",
+      "asia": "Asia",
+      "tw": "TW"
     }
   },
   "changes": {
@@ -1871,6 +1877,8 @@
   "marketBoard": {
     "title": "Bacheca del mercato",
     "pageTitle": "Bacheca del mercato di Petit Planet: prezzi delle colture al Mercato giornaliero e assortimento del Negozio di Glenn per Codice stellare",
+    "short": "Prezzi delle colture e assortimento dei negozi di oggi sui pianeti degli altri giocatori.",
+    "about": "Come funziona",
     "lead": "Scopri quali pianeti pagano di più le colture al Mercato giornaliero in questo momento e cosa vende oggi il loro Negozio di Glenn, poi visitali con il Codice stellare. Inserire il tuo pianeta richiede un minuto e nessun account.",
     "visitHint": "Inserisci un Codice stellare nel gioco per visitare quel pianeta. Vendite e acquisti sugli altri pianeti hanno limiti giornalieri.",
     "viewLegend": "Negozio",
@@ -1888,7 +1896,6 @@
     },
     "share": {
       "title": "Inserisci il tuo pianeta",
-      "lead": "Pubblica i prezzi del tuo Mercato giornaliero e il meglio del Negozio di Glenn di oggi, così gli altri giocatori possono venire a trovarti. Non serve un account e il tuo annuncio resta visibile per 24 ore.",
       "open": "Inserisci il tuo pianeta",
       "cropsTitle": "Prezzi del Mercato giornaliero",
       "cropsHint": "Scrivi quanto paga in questo momento il tuo Mercato giornaliero per la qualità normale. I prezzi cambiano alle 12:00 e alle 20:00, ora del server.",
@@ -1943,14 +1950,41 @@
       "emptyCrops": "Nessun prezzo delle colture pubblicato per questo server dall'ultimo cambio dei prezzi. Inserisci i tuoi per primo.",
       "emptyGoods": "Oggi nessun assortimento del Negozio di Glenn pubblicato per questo server. Inserisci il tuo per primo.",
       "notPosted": "Oggi nessuno ha pubblicato {name} su questo server.",
-      "showEverything": "Mostra tutto",
       "range": "Paga {min}–{max}",
       "best": "Prezzo migliore",
       "from": "Da {price}",
       "topPrice": "Prezzo massimo",
-      "showAll": "Mostra tutti e {count}",
-      "showFewer": "Mostra meno",
-      "removeFailed": "Non è stato possibile rimuovere l'annuncio. Riprova."
+      "removeFailed": "Non è stato possibile rimuovere l'annuncio. Riprova.",
+      "items": "{count, plural, one {# oggetto} other {# oggetti}}"
+    },
+    "filters": {
+      "label": "Tipo",
+      "all": "Tutto"
+    },
+    "sort": {
+      "label": "Ordina",
+      "listed": "Più inseriti",
+      "cheapest": "Più economici",
+      "newest": "Più recenti"
+    },
+    "sheet": {
+      "copy": "Copia",
+      "page": "{name} sulla wiki",
+      "sellers": "{count, plural, one {# pianeta lo vende oggi} other {# pianeti lo vendono oggi}}",
+      "buyers": "{count, plural, one {# pianeta ha inserito un prezzo} other {# pianeti hanno inserito un prezzo}}"
+    },
+    "crops": {
+      "noPrice": "Ancora nessun prezzo",
+      "others": "Altre colture"
+    },
+    "form": {
+      "step": "Passo {step} di {total}",
+      "planet": "Il tuo pianeta",
+      "back": "Indietro",
+      "next": "Avanti",
+      "lower": "Abbassa il prezzo di {name}",
+      "raise": "Alza il prezzo di {name}",
+      "otherCrops": "Aggiungi un'altra coltura"
     }
   },
   "starseaCall": {
