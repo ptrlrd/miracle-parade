@@ -79,7 +79,20 @@
     "characterTitle": "Nhân vật của tôi",
     "characterLead": "Chọn diện mạo để nhân vật mang dấu ấn của riêng bạn. Phòng phối đồ và chế độ mặc thử trên các trang trang phục sẽ bắt đầu từ diện mạo này.",
     "characterStudio": "Mở phòng phối đồ",
-    "characterReset": "Về diện mạo mặc định"
+    "characterReset": "Về diện mạo mặc định",
+    "player": {
+      "title": "Về bạn trong game",
+      "lead": "Mọi ô đều không bắt buộc, và chỉ bạn mới thấy những gì bạn nhập ở đây. Máy chủ và Mã Trời Sao của bạn sẽ được điền sẵn khi bạn đăng hành tinh lên Chợ hoặc thêm thẻ bạn bè.",
+      "name": "Tên người chơi",
+      "uid": "UID",
+      "uidHint": "Chỉ gồm chữ số, từ 6 đến 12.",
+      "server": "Máy chủ",
+      "serverNone": "Chưa đặt",
+      "starCode": "Mã Trời Sao",
+      "starCodeHint": "Từ 4 đến 24 chữ cái, chữ số hoặc dấu gạch ngang.",
+      "save": "Lưu",
+      "saved": "Đã lưu."
+    }
   },
   "news": {
     "lead": "Mọi thông báo chính thức của Petit Planet, mới nhất ở trên cùng, mỗi thông báo đều có liên kết tới bài đăng chính thức. Nhiều thông báo còn có bản tóm tắt ngắn của chúng tôi.",

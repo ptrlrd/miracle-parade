@@ -397,3 +397,54 @@ def test_site_stats_are_for_admins_only(anon, login, seeded):
     assert body["accounts"]["withPlanet"] == 0
     assert body["sessions"] == 3 and body["edits"] == {"pending": 0, "byPeople": 0}
     assert [day["count"] for day in body["signups"]] == [3]
+
+
+PLAYER = {"name": "Mochi", "uid": "600123456", "server": "asia", "starCode": "ABCD-1234"}
+
+
+def test_player_details_are_saved_with_the_planet(login):
+    member = login("member")
+    assert "player" not in member.get("/api/auth/planet").json()
+    sent = {"name": "  Mochi ", "uid": " 600123456 ", "server": "asia", "starCode": " abcd-1234 "}
+    saved = member.post("/api/auth/planet", json={"name": "Clover Hollow", "player": sent})
+    assert saved.status_code == 200 and saved.json()["player"] == PLAYER
+    assert member.get("/api/auth/planet").json()["player"] == PLAYER
+    assert "player" not in login("editor").get("/api/auth/planet").json()
+
+    partial = member.post("/api/auth/planet", json={"player": {"uid": "123456"}})
+    assert partial.json()["player"] == {"name": "", "uid": "123456", "server": "", "starCode": ""}
+
+
+def test_player_details_are_kept_when_a_save_leaves_them_out(login):
+    member = login("member")
+    member.post("/api/auth/planet", json={"player": PLAYER})
+    older_client = member.post("/api/auth/planet", json={"name": "Clover Dell"})
+    assert older_client.json()["name"] == "Clover Dell"
+    assert older_client.json()["player"] == PLAYER
+    assert member.post("/api/auth/planet", json={"player": None}).json()["player"] == PLAYER
+
+
+def test_an_empty_player_clears_the_details(login, db):
+    member = login("member")
+    member.post("/api/auth/planet", json={"player": PLAYER})
+    cleared = member.post("/api/auth/planet", json={"name": "Clover Hollow", "player": {}})
+    assert cleared.status_code == 200 and "player" not in cleared.json()
+    assert "player" not in member.get("/api/auth/planet").json()
+    blank = {"name": " ", "uid": "", "server": "", "starCode": "  "}
+    member.post("/api/auth/planet", json={"player": PLAYER})
+    assert "player" not in member.post("/api/auth/planet", json={"player": blank}).json()
+
+
+def test_player_details_reject_bad_input(login):
+    member = login("member")
+    for bad in (
+        {"name": "x" * 25},
+        {"uid": "12345"},
+        {"uid": "1234567890123"},
+        {"uid": "12a456"},
+        {"server": "moon"},
+        {"starCode": "a!"},
+        {"starCode": "x" * 30},
+    ):
+        assert member.post("/api/auth/planet", json={"player": bad}).status_code == 422, bad
+    assert "player" not in member.get("/api/auth/planet").json()

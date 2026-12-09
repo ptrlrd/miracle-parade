@@ -1,0 +1,129 @@
+"use client";
+
+import { useId, useState, type FormEvent } from "react";
+import { useTranslations } from "next-intl";
+import { Button, Select, TextInput } from "@/app/components/ui";
+import { SERVERS } from "@/lib/daily-reset";
+import {
+  PLAYER_NAME_MAX,
+  checkPlayerDraft,
+  type PlayerField,
+  type PlayerProfile,
+} from "@/lib/player-profile";
+import { setPlayer, usePlayer } from "./player-store";
+
+type Draft = Record<keyof PlayerProfile, string>;
+
+export function PlayerForm() {
+  const t = useTranslations("account.player");
+  const serverName = useTranslations("server.names");
+  const uid = useId();
+  const player = usePlayer();
+  const [edit, setEdit] = useState<{ base: PlayerProfile; draft: Draft } | null>(null);
+  const [wrong, setWrong] = useState<PlayerField | null>(null);
+  const [saved, setSaved] = useState(false);
+  const draft: Draft = edit && edit.base === player ? edit.draft : player;
+  const labelClasses = "flex min-w-0 flex-col gap-1 text-small font-bold";
+
+  const set = (field: keyof PlayerProfile) => (event: { target: { value: string } }) => {
+    setEdit({ base: player, draft: { ...draft, [field]: event.target.value } });
+    setSaved(false);
+    if (wrong === field) setWrong(null);
+  };
+
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    const checked = checkPlayerDraft(draft);
+    if (!checked.ok) {
+      setWrong(checked.field);
+      setSaved(false);
+      return;
+    }
+    setPlayer(checked.player);
+    setEdit(null);
+    setWrong(null);
+    setSaved(true);
+  };
+
+  return (
+    <form
+      onSubmit={submit}
+      noValidate
+      aria-labelledby={`${uid}-title`}
+      className="panel flex w-full max-w-[44rem] flex-col gap-3"
+    >
+      <div>
+        <h2 id={`${uid}-title`}>{t("title")}</h2>
+        <p className="mt-1 max-w-[68ch] text-small text-muted">{t("lead")}</p>
+      </div>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <label className={labelClasses}>
+          {t("name")}
+          <TextInput value={draft.name} onChange={set("name")} maxLength={PLAYER_NAME_MAX} autoComplete="off" />
+        </label>
+        <label className={labelClasses}>
+          {t("uid")}
+          <TextInput
+            value={draft.uid}
+            onChange={set("uid")}
+            inputMode="numeric"
+            pattern="[0-9]*"
+            maxLength={12}
+            autoComplete="off"
+            spellCheck={false}
+            aria-invalid={wrong === "uid"}
+            aria-describedby={`${uid}-uid-hint`}
+          />
+          <span
+            id={`${uid}-uid-hint`}
+            role={wrong === "uid" ? "alert" : undefined}
+            className={wrong === "uid" ? "text-fine font-bold text-danger" : "text-fine font-normal text-muted"}
+          >
+            {t("uidHint")}
+          </span>
+        </label>
+        <label className={labelClasses}>
+          {t("server")}
+          <Select value={draft.server} onChange={set("server")}>
+            <option value="">{t("serverNone")}</option>
+            {SERVERS.map((server) => (
+              <option key={server} value={server}>
+                {serverName(server)}
+              </option>
+            ))}
+          </Select>
+        </label>
+        <label className={labelClasses}>
+          {t("starCode")}
+          <TextInput
+            value={draft.starCode}
+            onChange={set("starCode")}
+            maxLength={40}
+            autoComplete="off"
+            autoCapitalize="characters"
+            spellCheck={false}
+            aria-invalid={wrong === "starCode"}
+            aria-describedby={`${uid}-code-hint`}
+          />
+          <span
+            id={`${uid}-code-hint`}
+            role={wrong === "starCode" ? "alert" : undefined}
+            className={
+              wrong === "starCode" ? "text-fine font-bold text-danger" : "text-fine font-normal text-muted"
+            }
+          >
+            {t("starCodeHint")}
+          </span>
+        </label>
+      </div>
+      <div className="flex flex-wrap items-center gap-3">
+        <Button type="submit" className="min-h-11">
+          {t("save")}
+        </Button>
+        <span role="status" className="text-small text-muted">
+          {saved ? t("saved") : ""}
+        </span>
+      </div>
+    </form>
+  );
+}

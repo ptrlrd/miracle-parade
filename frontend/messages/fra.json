@@ -79,7 +79,20 @@
     "characterTitle": "Mon personnage",
     "characterLead": "Choisis l'apparence qui rend ton personnage unique. Le studio de tenues et l'essayage sur les pages de vêtements partent de celle-ci.",
     "characterStudio": "Ouvrir le studio de tenues",
-    "characterReset": "Revenir à l'apparence par défaut"
+    "characterReset": "Revenir à l'apparence par défaut",
+    "player": {
+      "title": "À propos de vous dans le jeu",
+      "lead": "Chaque champ est facultatif, et vous seul voyez ce que vous saisissez ici. Votre serveur et votre code stellaire sont préremplis quand vous inscrivez votre planète au Marché ou ajoutez une carte d'ami.",
+      "name": "Nom de joueur",
+      "uid": "UID",
+      "uidHint": "Chiffres uniquement, de 6 à 12.",
+      "server": "Serveur",
+      "serverNone": "Non défini",
+      "starCode": "Code stellaire",
+      "starCodeHint": "De 4 à 24 lettres, chiffres ou tirets.",
+      "save": "Enregistrer",
+      "saved": "Enregistré."
+    }
   },
   "news": {
     "lead": "Toutes les annonces officielles de P'tite Planète, les plus récentes en premier, chacune avec un lien vers la publication officielle. Beaucoup ont aussi un court résumé rédigé par nos soins.",

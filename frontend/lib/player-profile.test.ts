@@ -1,0 +1,53 @@
+import { describe, expect, it } from "vitest";
+import {
+  EMPTY_PLAYER,
+  checkPlayerDraft,
+  mergePlayer,
+  playerIsEmpty,
+  readPlayerProfile,
+  samePlayer,
+} from "./player-profile";
+
+describe("player profile", () => {
+  it("reads a stored profile and drops what is not valid", () => {
+    expect(readPlayerProfile(null)).toEqual(EMPTY_PLAYER);
+    expect(readPlayerProfile("x")).toEqual(EMPTY_PLAYER);
+    expect(
+      readPlayerProfile({ name: "  Mochi   Star ", uid: "123456789", server: "asia", starCode: "abcd-1234" }),
+    ).toEqual({ name: "Mochi Star", uid: "123456789", server: "asia", starCode: "ABCD-1234" });
+    expect(readPlayerProfile({ name: 5, uid: "12ab", server: "moon", starCode: "!" })).toEqual(EMPTY_PLAYER);
+    expect(readPlayerProfile({ name: "x".repeat(40) }).name).toHaveLength(24);
+  });
+
+  it("checks a draft before it is saved", () => {
+    const blank = { name: "", uid: "", server: "", starCode: "" };
+    expect(checkPlayerDraft(blank)).toEqual({ ok: true, player: EMPTY_PLAYER });
+    expect(checkPlayerDraft({ ...blank, uid: "12345" })).toEqual({ ok: false, field: "uid" });
+    expect(checkPlayerDraft({ ...blank, uid: "1234567890123" })).toEqual({ ok: false, field: "uid" });
+    expect(checkPlayerDraft({ ...blank, uid: "12 3456" })).toEqual({ ok: false, field: "uid" });
+    expect(checkPlayerDraft({ ...blank, starCode: "a!" })).toEqual({ ok: false, field: "starCode" });
+    expect(
+      checkPlayerDraft({ name: " Kiki ", uid: " 600123456 ", server: "europe", starCode: " qaqd-6fyb " }),
+    ).toEqual({
+      ok: true,
+      player: { name: "Kiki", uid: "600123456", server: "europe", starCode: "QAQD-6FYB" },
+    });
+    expect(checkPlayerDraft({ ...blank, server: "moon" })).toEqual({ ok: true, player: EMPTY_PLAYER });
+  });
+
+  it("knows empty and equal profiles", () => {
+    expect(playerIsEmpty(EMPTY_PLAYER)).toBe(true);
+    expect(playerIsEmpty({ ...EMPTY_PLAYER, server: "tw" })).toBe(false);
+    expect(samePlayer(EMPTY_PLAYER, { ...EMPTY_PLAYER })).toBe(true);
+    expect(samePlayer(EMPTY_PLAYER, { ...EMPTY_PLAYER, uid: "123456" })).toBe(false);
+  });
+
+  it("fills gaps on this device from the account", () => {
+    expect(
+      mergePlayer(
+        { name: "Kiki", uid: "", server: "", starCode: "MINE-0001" },
+        { name: "Old", uid: "123456", server: "asia", starCode: "ACCT-0001" },
+      ),
+    ).toEqual({ name: "Kiki", uid: "123456", server: "asia", starCode: "MINE-0001" });
+  });
+});

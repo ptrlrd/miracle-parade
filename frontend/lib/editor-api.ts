@@ -1,6 +1,7 @@
 import type { Look } from "@/lib/character";
 import type { FriendCardFields } from "@/lib/friend-card";
 import type { MarketDashboard } from "@/lib/market-admin";
+import type { PlayerProfile } from "@/lib/player-profile";
 import type { MarketEntity, MarketListingFields } from "@/lib/market-board";
 import type { PageKind } from "@/lib/entity-links";
 import type { Entity, EntityKind, Localized, Visibility } from "@/types/game-data";
@@ -28,6 +29,7 @@ export interface PlanetProfile {
   found: Record<string, string>;
   daily: { day: string; done: string[]; custom: string[] };
   character?: Look;
+  player?: PlayerProfile;
 }
 
 export interface PushState {

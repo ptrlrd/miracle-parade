@@ -79,7 +79,20 @@
     "characterTitle": "Karakterku",
     "characterLead": "Pilih tampilan yang menjadikan karakter ini milikmu. Studio pakaian dan tampilan coba pakai di halaman pakaian berangkat dari tampilan ini.",
     "characterStudio": "Buka studio pakaian",
-    "characterReset": "Kembali ke tampilan bawaan"
+    "characterReset": "Kembali ke tampilan bawaan",
+    "player": {
+      "title": "Tentang kamu di dalam game",
+      "lead": "Semua kolom opsional, dan hanya kamu yang bisa melihat isinya. Server dan Star Code-mu akan terisi otomatis saat kamu mendaftarkan planet di Pasar atau menambahkan kartu teman.",
+      "name": "Nama pemain",
+      "uid": "UID",
+      "uidHint": "Hanya angka, 6 sampai 12 digit.",
+      "server": "Server",
+      "serverNone": "Belum diatur",
+      "starCode": "Star Code",
+      "starCodeHint": "4 sampai 24 huruf, angka, atau tanda hubung.",
+      "save": "Simpan",
+      "saved": "Tersimpan."
+    }
   },
   "news": {
     "lead": "Semua pengumuman resmi Petit Planet, dari yang terbaru, masing-masing dengan tautan ke postingan resminya. Banyak juga yang dilengkapi ringkasan singkat dari kami.",

@@ -181,7 +181,20 @@
     "characterTitle": "My character",
     "characterLead": "Choose the look that makes your character yours. The outfit studio and the try-on view on clothing pages start from it.",
     "characterStudio": "Open the outfit studio",
-    "characterReset": "Back to the default look"
+    "characterReset": "Back to the default look",
+    "player": {
+      "title": "About you in the game",
+      "lead": "Every field is optional, and only you can see what you enter here. Your server and Star Code are filled in for you when you list your planet on the Market or add a friend card.",
+      "name": "Player name",
+      "uid": "UID",
+      "uidHint": "Digits only, 6 to 12.",
+      "server": "Server",
+      "serverNone": "Not set",
+      "starCode": "Star Code",
+      "starCodeHint": "4 to 24 letters, digits or dashes.",
+      "save": "Save",
+      "saved": "Saved."
+    }
   },
   "news": {
     "lead": "Every official Petit Planet announcement, newest first, each with a link to the official post. Many also have a short summary of ours.",

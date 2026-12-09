@@ -79,7 +79,20 @@
     "characterTitle": "Meu personagem",
     "characterLead": "Escolha o visual que deixa o personagem com a sua cara. O estúdio de roupas e o provador nas páginas de roupas partem dele.",
     "characterStudio": "Abrir o estúdio de roupas",
-    "characterReset": "Voltar ao visual padrão"
+    "characterReset": "Voltar ao visual padrão",
+    "player": {
+      "title": "Sobre você no jogo",
+      "lead": "Todos os campos são opcionais, e só você vê o que preencher aqui. Seu servidor e seu Código Estelar são preenchidos para você ao anunciar seu planeta no Mercado ou adicionar um cartão de amigo.",
+      "name": "Nome do jogador",
+      "uid": "UID",
+      "uidHint": "Apenas dígitos, de 6 a 12.",
+      "server": "Servidor",
+      "serverNone": "Não definido",
+      "starCode": "Código Estelar",
+      "starCodeHint": "De 4 a 24 letras, dígitos ou hifens.",
+      "save": "Salvar",
+      "saved": "Salvo."
+    }
   },
   "news": {
     "lead": "Todos os anúncios oficiais de Petit Planet, do mais recente ao mais antigo, cada um com link para a publicação oficial. Muitos também têm um resumo nosso.",

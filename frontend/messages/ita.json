@@ -79,7 +79,20 @@
     "characterTitle": "Il mio personaggio",
     "characterLead": "Scegli l'aspetto che rende tuo il personaggio. Lo studio dei completi e la prova dei capi nelle pagine dell'abbigliamento partono da qui.",
     "characterStudio": "Apri lo studio dei completi",
-    "characterReset": "Torna all'aspetto predefinito"
+    "characterReset": "Torna all'aspetto predefinito",
+    "player": {
+      "title": "Su di te nel gioco",
+      "lead": "Ogni campo è facoltativo e solo tu puoi vedere ciò che inserisci qui. Il tuo server e il tuo Codice stellare vengono compilati per te quando inserisci il tuo pianeta nel Mercato o aggiungi una scheda amico.",
+      "name": "Nome giocatore",
+      "uid": "UID",
+      "uidHint": "Solo cifre, da 6 a 12.",
+      "server": "Server",
+      "serverNone": "Non impostato",
+      "starCode": "Codice stellare",
+      "starCodeHint": "Da 4 a 24 lettere, cifre o trattini.",
+      "save": "Salva",
+      "saved": "Salvato."
+    }
   },
   "news": {
     "lead": "Tutti gli annunci ufficiali di Petit Planet, dal più recente, ciascuno con il link al post ufficiale. Molti hanno anche un nostro breve riassunto.",

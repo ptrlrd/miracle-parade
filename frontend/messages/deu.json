@@ -79,7 +79,20 @@
     "characterTitle": "Meine Figur",
     "characterLead": "Wähle das Aussehen, das deine Figur zu deiner macht. Das Outfit-Studio und die Anprobe auf den Kleidungsseiten gehen davon aus.",
     "characterStudio": "Outfit-Studio öffnen",
-    "characterReset": "Zurück zum Standardaussehen"
+    "characterReset": "Zurück zum Standardaussehen",
+    "player": {
+      "title": "Über dich im Spiel",
+      "lead": "Jedes Feld ist freiwillig, und nur du siehst, was du hier einträgst. Dein Server und dein Sternencode werden für dich ausgefüllt, wenn du deinen Planeten auf dem Markt einträgst oder eine Freundeskarte anlegst.",
+      "name": "Spielername",
+      "uid": "UID",
+      "uidHint": "Nur Ziffern, 6 bis 12.",
+      "server": "Server",
+      "serverNone": "Nicht festgelegt",
+      "starCode": "Sternencode",
+      "starCodeHint": "4 bis 24 Buchstaben, Ziffern oder Bindestriche.",
+      "save": "Speichern",
+      "saved": "Gespeichert."
+    }
   },
   "news": {
     "lead": "Alle offiziellen Ankündigungen zu Petit Planet, die neuesten zuerst, jeweils mit Link zum offiziellen Beitrag. Zu vielen gibt es auch eine kurze Zusammenfassung von uns.",

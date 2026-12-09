@@ -79,7 +79,20 @@
     "characterTitle": "我的角色",
     "characterLead": "選擇屬於你的角色外觀。穿搭工作室和服裝頁面的試穿畫面都會以它為起點。",
     "characterStudio": "開啟穿搭工作室",
-    "characterReset": "恢復預設外觀"
+    "characterReset": "恢復預設外觀",
+    "player": {
+      "title": "你在遊戲中的資訊",
+      "lead": "每一項都可以不填，填寫的內容只有你自己看得到。在行情登記星球或新增好友卡時，會自動填入你的伺服器和星空碼。",
+      "name": "玩家名稱",
+      "uid": "UID",
+      "uidHint": "僅限數字，6 到 12 位。",
+      "server": "伺服器",
+      "serverNone": "未設定",
+      "starCode": "星空碼",
+      "starCodeHint": "4 到 24 個字母、數字或連字號。",
+      "save": "儲存",
+      "saved": "已儲存。"
+    }
   },
   "news": {
     "lead": "《星布谷地》的每一則官方公告，由新到舊排列，並附上官方貼文的連結。許多公告還有我們寫的簡短摘要。",
