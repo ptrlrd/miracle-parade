@@ -60,6 +60,8 @@ import {
   checkMarketDraft,
   closestGroup,
   cropArt,
+  cropPriceFits,
+  goodPriceCeiling,
   missingWanted,
   nextTurn,
   readMarketAddress,
@@ -304,8 +306,16 @@ function GoodCard({
         <IconTile entity={artOf(entry)} size="sm" />
         <span className="min-w-0 flex-1">
           <span className="block leading-tight font-extrabold break-words">{name}</span>
-          <span className="block text-fine text-muted tabular-nums">
-            {entry.price === null ? "" : tools.money(entry.price)}
+          <span className="flex flex-wrap items-baseline gap-x-1.5 text-fine text-muted tabular-nums">
+            {entry.best !== null && (
+              <b className="text-ink">{t("from", { price: tools.money(entry.best) })}</b>
+            )}
+            {entry.price !== null &&
+              (entry.best === null ? (
+                tools.money(entry.price)
+              ) : entry.best < entry.price ? (
+                <s>{tools.money(entry.price)}</s>
+              ) : null)}
           </span>
         </span>
         <Badge>{t("planets", { count: entry.planets })}</Badge>
@@ -322,6 +332,11 @@ function GoodCard({
               <PlanetRow
                 key={offer.listingId}
                 planet={offer}
+                detail={
+                  offer.price === null ? undefined : (
+                    <b className="text-ink tabular-nums">{tools.money(offer.price)}</b>
+                  )
+                }
                 age={tools.age(offer.savedAt)}
                 mine={offer.listingId === tools.ownId}
                 admin={tools.admin}
@@ -353,6 +368,9 @@ function draftOf(
       name: own.name,
       prices: Object.fromEntries(own.crops.map((crop) => [crop.id, String(crop.price)])),
       goods: own.shop,
+      goodPrices: Object.fromEntries(
+        Object.entries(own.shopPrices ?? {}).map(([id, price]) => [id, String(price)]),
+      ),
     };
   }
   return {
@@ -361,6 +379,7 @@ function draftOf(
     name: memory.name || friend?.name || "",
     prices: {},
     goods: [],
+    goodPrices: {},
   };
 }
 
@@ -447,6 +466,11 @@ function ShareForm({
     setDraft({ ...draft, prices });
   }
 
+  const unfit = wantedCrops.filter(
+    (crop) => (draft.prices[crop.id] ?? "").trim() !== "" && !cropPriceFits(crop, draft.prices[crop.id]),
+  );
+  const blocked = missing.length > 0 || unfit.length > 0;
+
   const priceRow = (crop: MarketCrop, needed: boolean, removable: boolean) => (
     <li
       key={crop.id}
@@ -473,8 +497,10 @@ function ShareForm({
         autoComplete="off"
         placeholder={`${crop.min}–${crop.max}`}
         value={draft.prices[crop.id] ?? ""}
+        required={!removable}
+        aria-required={!removable}
         aria-invalid={needed || undefined}
-        aria-describedby={needed ? `${uid}-${crop.id}-needed` : undefined}
+        aria-describedby={removable ? undefined : `${uid}-${crop.id}-needed`}
         onChange={(event) => setPrice(crop, event.target.value, removable)}
         className="h-10 w-24 min-w-0 rounded-full border-2 border-line bg-paper px-2 text-center text-base font-extrabold text-ink tabular-nums placeholder:font-normal placeholder:text-muted hover:border-line-strong"
       />
@@ -488,9 +514,14 @@ function ShareForm({
           <X aria-hidden className="size-4" strokeWidth={3} />
         </button>
       )}
-      {needed && (
-        <span id={`${uid}-${crop.id}-needed`} className="w-full text-fine font-bold">
-          {t("needed")}
+      {!removable && (
+        <span
+          id={`${uid}-${crop.id}-needed`}
+          className={cn("w-full text-fine", needed ? "font-bold" : "text-muted")}
+        >
+          {needed
+            ? t("errors.priceRange", { name: crop.name, min: crop.min, max: crop.max })
+            : t("required")}
         </span>
       )}
     </li>
@@ -508,7 +539,11 @@ function ShareForm({
 
   function addGood(good: MarketGood) {
     if (full || draft.goods.includes(good.id)) return;
-    setDraft({ ...draft, goods: [...draft.goods, good.id] });
+    setDraft({
+      ...draft,
+      goods: [...draft.goods, good.id],
+      goodPrices: { ...draft.goodPrices, [good.id]: good.price ? String(good.price) : "" },
+    });
   }
 
   async function submit(event: FormEvent) {
@@ -520,6 +555,13 @@ function ShareForm({
       let text: string;
       if (error === "priceMissing" || error === "priceRange") text = t(`errors.${error}`, priced);
       else if (error === "wantedMissing") text = missingText(check.missing ?? []);
+      else if (error === "goodPrice") {
+        const good = check.good;
+        text = t("errors.goodPrice", {
+          name: good?.name ?? "",
+          max: good ? goodPriceCeiling(good) : 0,
+        });
+      }
       else if (error === "empty") text = t("errors.empty");
       else if (error === "tooMany") text = t("errors.tooMany", { max: MAX_MARKET_GOODS });
       else text = fb(`errors.${error}`);
@@ -643,10 +685,9 @@ function ShareForm({
             <p className="text-fine font-extrabold">{board("wanted")}</p>
             <ul className="grid gap-2 sm:grid-cols-3">
               {wantedCrops.map((crop) =>
-                priceRow(crop, missing.some((each) => each.id === crop.id), false),
+                priceRow(crop, unfit.some((each) => each.id === crop.id), false),
               )}
             </ul>
-            <p className="text-fine text-muted">{t("shopOnly")}</p>
           </>
         )}
         {(!guided || allCrops) && otherCrops.length > CROP_PAGE && (
@@ -709,20 +750,43 @@ function ShareForm({
         </legend>
         <p className="text-fine text-muted">{t("goodsHint")}</p>
         {picked.length > 0 && (
-          <ul className="flex flex-wrap gap-1.5">
+          <ul className="grid gap-2 sm:grid-cols-2">
             {picked.map((good) => (
-              <li key={good.id}>
+              <li
+                key={good.id}
+                className="flex min-h-14 items-center gap-2.5 rounded-ctl border-2 border-line bg-paper px-2.5 py-1.5"
+              >
+                <IconTile entity={artOf(good)} size="sm" />
+                <span className="min-w-0 flex-1 leading-tight font-extrabold break-words">
+                  {good.name}
+                </span>
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  pattern="[0-9]*"
+                  autoComplete="off"
+                  aria-label={t("goodPrice", { name: good.name })}
+                  value={draft.goodPrices[good.id] ?? ""}
+                  onChange={(event) =>
+                    setDraft({
+                      ...draft,
+                      goodPrices: {
+                        ...draft.goodPrices,
+                        [good.id]: event.target.value.replace(/\D/g, "").slice(0, 7),
+                      },
+                    })
+                  }
+                  className="h-10 w-24 min-w-0 rounded-full border-2 border-line bg-paper px-2 text-center text-base font-extrabold text-ink tabular-nums hover:border-line-strong"
+                />
                 <button
                   type="button"
                   onClick={() =>
                     setDraft({ ...draft, goods: draft.goods.filter((id) => id !== good.id) })
                   }
                   aria-label={t("removeNamed", { name: good.name })}
-                  className={cn(chipClasses({ pressed: true, roomy: true }), "pl-1.5")}
+                  className={roundButtonClasses()}
                 >
-                  <IconTile entity={artOf(good)} size="xs" />
-                  {good.name}
-                  <X aria-hidden className="size-3.5" strokeWidth={3} />
+                  <X aria-hidden className="size-4" strokeWidth={3} />
                 </button>
               </li>
             ))}
@@ -789,7 +853,7 @@ function ShareForm({
         {missing.length > 0 ? missingText(missing) : ""}
       </p>
       <div className="flex flex-wrap items-center gap-2">
-        <Button type="submit" disabled={busy || missing.length > 0} aria-describedby={`${uid}-missing`}>
+        <Button type="submit" disabled={busy || blocked} aria-describedby={`${uid}-missing`}>
           {busy ? fb("saving") : updating ? t("update") : t("post")}
         </Button>
         <Button variant="quiet" disabled={busy} onClick={onCancel}>
@@ -922,7 +986,10 @@ export function MarketBoard({
         server: saved.listing.server,
         name: saved.listing.name,
         token: kept,
-        recent: rememberGoods(memory.recent, listing.shop),
+        recent: rememberGoods(
+          memory.recent,
+          listing.shop.map((item) => (typeof item === "string" ? item : item.id)),
+        ),
       });
       setOwn({ key: `${userId ?? ""}|${kept}`, listing: saved.listing });
       setNotice({ tone: "done", text: t("share.saved") });

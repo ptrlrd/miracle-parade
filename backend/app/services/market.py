@@ -29,6 +29,8 @@ RESET_LOCAL_HOURS = (6,)
 PRICE_CHANGE_LOCAL_HOURS = (12, 20)
 MAX_CROPS = 60
 MAX_SHOP_ITEMS = 40
+SHOP_PRICE_MAX = 9_999_999
+SHOP_PRICE_FACTOR = 2
 LIST_LIMIT = 100
 SCAN_LIMIT = 2000
 CROP_OFFERS = 10
@@ -100,7 +102,7 @@ class CheckedListing:
     server: str
     name: str
     crops: list[dict[str, Any]]
-    shop: list[str]
+    shop: list[Any]
 
 
 def account_owner(user_id: uuid.UUID) -> Owner:
@@ -382,17 +384,41 @@ def _checked_crops(session: Session, crops: list[tuple[str, int]]) -> list[dict[
     return checked
 
 
-def _checked_shop(session: Session, shop: list[str]) -> list[str]:
+def shop_price_ceiling(catalog_price: int | None) -> int:
+    return catalog_price * SHOP_PRICE_FACTOR if catalog_price else SHOP_PRICE_MAX
+
+
+def _checked_shop(session: Session, shop: list[tuple[str, int | None]]) -> list[Any]:
     if len(shop) > MAX_SHOP_ITEMS:
         raise Invalid(f"A listing can have up to {MAX_SHOP_ITEMS} shop items.")
-    if len(set(shop)) != len(shop):
+    keys = [key for key, _price in shop]
+    if len(set(keys)) != len(keys):
         raise Invalid("Each shop item can be listed once.")
     pool = shop_pool(session)
-    sold = _public_entities(session, {key for key in shop if key in pool})
-    for key in shop:
+    sold = _public_entities(session, {key for key in keys if key in pool})
+    checked: list[Any] = []
+    for key, price in shop:
         if key not in sold:
             raise Invalid(f"'{key}' is not in the daily stock of Glenn's Goods.")
-    return list(shop)
+        if price is None:
+            checked.append(key)
+            continue
+        ceiling = shop_price_ceiling(pool[key])
+        if not 1 <= price <= ceiling:
+            name = (sold[key].name or {}).get("eng") or key
+            raise Invalid(f"The price for {name} must be between 1 and {ceiling}, not {price}.")
+        checked.append({"id": key, "price": price})
+    return checked
+
+
+def _stock(listing: MarketListing) -> list[tuple[str, int | None]]:
+    stock: list[tuple[str, int | None]] = []
+    for entry in listing.shop or []:
+        if isinstance(entry, str):
+            stock.append((entry, None))
+        elif isinstance(entry, dict) and isinstance(entry.get("id"), str):
+            stock.append((entry["id"], _whole(entry.get("price"))))
+    return stock
 
 
 def _series(words: list[str]) -> str:
@@ -402,7 +428,7 @@ def _series(words: list[str]) -> str:
 def _require_wanted(data: MarketData, server: str, crops: list[dict[str, Any]]) -> None:
     groups = wanted_groups(data, server)
     listed = {crop["id"] for crop in crops}
-    if not listed or not groups or any(listed.issuperset(group) for group in groups):
+    if not groups or any(listed.issuperset(group) for group in groups):
         return
 
     def names(keys: list[str]) -> str:
@@ -411,6 +437,8 @@ def _require_wanted(data: MarketData, server: str, crops: list[dict[str, Any]]) 
     closest = max(groups, key=lambda group: len(listed.intersection(group)))
     missing = [key for key in closest if key not in listed]
     wants = " or ".join(names(group) for group in groups)
+    if not any(listed.intersection(group) for group in groups):
+        raise Invalid(f"Add the prices for {wants}: every listing needs this week's market prices.")
     raise Invalid(f"Add the price for {names(missing)} too: this week's market wants {wants}.")
 
 
@@ -421,7 +449,7 @@ def check_listing(
     server: str,
     name: str,
     crops: list[tuple[str, int]],
-    shop: list[str],
+    shop: list[tuple[str, int | None]],
 ) -> CheckedListing:
     if server not in SERVERS:
         raise Invalid("Pick a server.")
@@ -432,9 +460,9 @@ def check_listing(
         crops=_checked_crops(session, crops),
         shop=_checked_shop(session, shop),
     )
+    _require_wanted(market_data(session), server, checked.crops)
     if not checked.crops and not checked.shop:
         raise Invalid("Add at least one crop price or shop item.")
-    _require_wanted(market_data(session), server, checked.crops)
     return checked
 
 
@@ -495,7 +523,7 @@ def _record_history(session: Session, listing: MarketListing) -> None:
     server, seen = listing.server, listing.saved_at
     priced, stocked = last_price_change(server, seen), last_reset(server, seen)
     sightings = [("crop", crop["id"], crop["price"], priced) for crop in listing.crops]
-    sightings += [("shop", key, None, stocked) for key in listing.shop]
+    sightings += [("shop", key, price, stocked) for key, price in _stock(listing)]
     if not sightings:
         return
     planet = planet_hash(server, listing.star_code)
@@ -650,13 +678,15 @@ def listing_payload(
     listing: MarketListing, known: dict[str, Crop], now: datetime | None = None
 ) -> dict[str, Any]:
     now = now or datetime.now(UTC)
+    stock = _stock(listing) if _shop_is_current(listing, now) else []
     return {
         "id": str(listing.id),
         "starCode": listing.star_code,
         "name": listing.name,
         "server": listing.server,
         "crops": _current_crops(listing, known, now),
-        "shop": listing.shop if _shop_is_current(listing, now) else [],
+        "shop": [key for key, _price in stock],
+        "shopPrices": {key: price for key, price in stock if price is not None},
         "savedAt": _stamp(listing.saved_at),
         "expiresAt": _stamp(listing.expires_at),
     }
@@ -748,8 +778,8 @@ def board(session: Session, server: str) -> dict[str, Any]:
         for crop in _current_crops(listing, data.crops, now):
             paying.setdefault(crop["id"], []).append({**_planet(listing), "price": crop["price"]})
         if listing.saved_at >= reset:
-            for key in listing.shop:
-                selling.setdefault(key, []).append(_planet(listing))
+            for key, price in _stock(listing):
+                selling.setdefault(key, []).append({**_planet(listing), "price": price})
 
     groups = wanted_groups(data, server, now)
     wanted = {key for group in groups for key in group}
@@ -776,16 +806,20 @@ def board(session: Session, server: str) -> dict[str, Any]:
     )
 
     sold = _public_entities(session, {key for key in selling if key in data.shop})
-    shop = [
-        {
-            **_described(sold[key]),
-            "price": data.shop[key],
-            "planets": len(offers),
-            "offers": offers[:SHOP_OFFERS],
-        }
-        for key, offers in selling.items()
-        if key in sold
-    ]
+    shop = []
+    for key, offers in selling.items():
+        if key not in sold:
+            continue
+        offers.sort(key=lambda offer: (offer["price"] is None, offer["price"] or 0))
+        shop.append(
+            {
+                **_described(sold[key]),
+                "price": data.shop[key],
+                "best": offers[0]["price"],
+                "planets": len(offers),
+                "offers": offers[:SHOP_OFFERS],
+            }
+        )
     shop.sort(key=lambda item: (-item["planets"], item["id"]))
     return {
         "server": server,

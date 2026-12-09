@@ -10,6 +10,8 @@ import {
   checkMarketDraft,
   closestGroup,
   cropArt,
+  cropPriceFits,
+  goodPriceCeiling,
   missingWanted,
   lastTurn,
   buildMarketSearch,
@@ -143,8 +145,9 @@ const DRAFT: MarketDraft = {
   starCode: " abcd-1234 ",
   server: "europe",
   name: "  Mochi ",
-  prices: { "tomato": "40" },
+  prices: { tomato: "40" },
   goods: ["furniture.lamp"],
+  goodPrices: {},
 };
 
 describe("the market catalog", () => {
@@ -516,12 +519,13 @@ describe("this week's wanted crops in a draft", () => {
   const missing = (prices: Record<string, string>) =>
     missingWanted(draft(prices), CATALOG, wanted).map((crop) => crop.id);
 
-  it("asks for nothing while no crop price is given", () => {
-    expect(missing({})).toEqual([]);
-    expect(checkMarketDraft(draft({}), CATALOG, wanted).ok).toBe(true);
+  it("asks for every wanted crop, even on a listing with shop items only", () => {
+    expect(missing({})).toEqual(["tomato", "rice", "wheat"]);
+    const result = checkMarketDraft(draft({}), CATALOG, wanted);
+    expect(!result.ok && result.error).toBe("wantedMissing");
   });
 
-  it("asks for the rest once one price is given", () => {
+  it("asks for the rest when some are given", () => {
     expect(missing({ rice: "9" })).toEqual(["tomato", "wheat"]);
     expect(missing({ rice: "9", wheat: " " })).toEqual(["tomato", "wheat"]);
     expect(missing({ melon: "20" })).toEqual(["tomato", "rice", "wheat"]);
@@ -556,5 +560,58 @@ describe("this week's wanted crops in a draft", () => {
     expect(closestGroup(groups, { tomato: "20" })).toBe(1);
     expect(closestGroup(groups, { rice: "9" })).toBe(0);
     expect(closestGroup([], { rice: "9" })).toBe(0);
+  });
+});
+
+describe("shop item prices in a draft", () => {
+  const priced = (goodPrices: Record<string, string>, goods = ["furniture.lamp", "furniture.sofa"]) =>
+    checkMarketDraft({ ...DRAFT, goods, goodPrices }, CATALOG);
+
+  it("sends the id alone when no price is given and the pair when one is", () => {
+    const result = priced({ "furniture.lamp": " 250 ", "furniture.sofa": "" });
+    expect(result.ok && result.listing.shop).toEqual([
+      { id: "furniture.lamp", price: 250 },
+      "furniture.sofa",
+    ]);
+    const plain = priced({});
+    expect(plain.ok && plain.listing.shop).toEqual(["furniture.lamp", "furniture.sofa"]);
+  });
+
+  it("allows 1 up to twice the usual price", () => {
+    expect(goodPriceCeiling({ price: 300 })).toBe(600);
+    expect(goodPriceCeiling({})).toBe(9_999_999);
+    expect(priced({ "furniture.lamp": "1", "furniture.sofa": "1800" }).ok).toBe(true);
+    for (const bad of ["0", "601", "abc", "12.5"]) {
+      const result = priced({ "furniture.lamp": bad });
+      expect(!result.ok && result.error, bad).toBe("goodPrice");
+      expect(!result.ok && result.good?.id).toBe("furniture.lamp");
+    }
+  });
+
+  it("ignores prices of items that are not picked", () => {
+    const result = priced({ "furniture.sofa": "5000" }, ["furniture.lamp"]);
+    expect(result.ok && result.listing.shop).toEqual(["furniture.lamp"]);
+  });
+
+  it("checks a crop price against its range", () => {
+    const [tomato] = CATALOG.crops;
+    expect(cropPriceFits(tomato, "12")).toBe(true);
+    expect(cropPriceFits(tomato, " 48 ")).toBe(true);
+    expect(cropPriceFits(tomato, "49")).toBe(false);
+    expect(cropPriceFits(tomato, "")).toBe(false);
+    expect(cropPriceFits(tomato, undefined)).toBe(false);
+  });
+
+  it("shows the cheapest posted price of a shop item in search", () => {
+    const index = buildMarketSearch({
+      crops: [],
+      goods: [
+        { id: "furniture.sofa", kind: "furniture", name: { eng: "Sofa" }, best: 450, planets: 2 },
+        { id: "furniture.lamp", kind: "furniture", name: { eng: "Lamp" }, best: null, planets: 1 },
+      ],
+      locale: "eng",
+    });
+    expect(searchMarket(index, "sofa")[0]).toMatchObject({ best: 450, planets: 2 });
+    expect(searchMarket(index, "lamp")[0].best).toBeUndefined();
   });
 });

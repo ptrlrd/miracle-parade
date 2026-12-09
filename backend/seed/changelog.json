@@ -6,6 +6,13 @@
       {
         "date": "2026-12-08",
         "title": {
+          "eng": "Market listings can now give the price of each Glenn's Goods item, and the board shows the cheapest posted price with the usual price crossed out when it is a discount. Every listing now includes this week's three Greenmarket prices"
+        },
+        "href": "/market"
+      },
+      {
+        "date": "2026-12-08",
+        "title": {
           "eng": "The Market has a search bar: type a crop or a Glenn's Goods item to see which planets posted it today, on the Market page and on the home page card. Sharing Greenmarket prices now asks for all three of this week's wanted crops"
         },
         "href": "/market"

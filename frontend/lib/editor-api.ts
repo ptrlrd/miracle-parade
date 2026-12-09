@@ -240,8 +240,9 @@ export interface MarketCropEntry {
 export interface MarketShopEntry extends MarketEntity {
   name: Localized;
   price: number | null;
+  best: number | null;
   planets: number;
-  offers: MarketPlanet[];
+  offers: (MarketPlanet & { price: number | null })[];
 }
 
 export interface MarketBoardData {
@@ -257,8 +258,10 @@ export interface MarketBoardData {
   shop: MarketShopEntry[];
 }
 
-export interface OwnMarketListing extends MarketListingFields {
+export interface OwnMarketListing extends Omit<MarketListingFields, "shop"> {
   id: string;
+  shop: string[];
+  shopPrices: Record<string, number>;
   savedAt: string;
   expiresAt: string;
   cropsExpired: boolean;

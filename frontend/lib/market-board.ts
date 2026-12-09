@@ -17,6 +17,7 @@ export const MAX_MARKET_CROPS = 60;
 export const MAX_MARKET_GOODS = 40;
 export const MAX_RECENT_GOODS = 12;
 export const MAX_MARKET_QUERY = 60;
+export const MAX_GOOD_PRICE = 9_999_999;
 export const MARKET_SEARCH_LIMIT = 8;
 export const PRICE_CHANGE_LOCAL_HOURS = [12, 20] as const;
 export const RESET_LOCAL_HOURS = [RESET_LOCAL_HOUR] as const;
@@ -264,16 +265,35 @@ export interface MarketDraft {
   name: string;
   prices: Record<string, string>;
   goods: string[];
+  goodPrices: Record<string, string>;
 }
 
-export const EMPTY_DRAFT: MarketDraft = { starCode: "", server: "", name: "", prices: {}, goods: [] };
+export const EMPTY_DRAFT: MarketDraft = {
+  starCode: "",
+  server: "",
+  name: "",
+  prices: {},
+  goods: [],
+  goodPrices: {},
+};
+
+export type MarketShopItem = string | { id: string; price: number };
+
+export function goodPriceCeiling(good: { price?: number }): number {
+  return good.price ? good.price * 2 : MAX_GOOD_PRICE;
+}
+
+export function cropPriceFits(crop: MarketCrop, typed: string | undefined): boolean {
+  const text = (typed ?? "").trim();
+  return /^\d{1,7}$/.test(text) && Number(text) >= crop.min && Number(text) <= crop.max;
+}
 
 export interface MarketListingFields {
   starCode: string;
   server: GameServer;
   name: string;
   crops: { id: string; price: number }[];
-  shop: string[];
+  shop: MarketShopItem[];
 }
 
 export type MarketDraftError =
@@ -286,12 +306,19 @@ export type MarketDraftError =
   | "priceMissing"
   | "priceRange"
   | "tooMany"
+  | "goodPrice"
   | "wantedMissing"
   | "empty";
 
 export type MarketDraftCheck =
   | { ok: true; listing: MarketListingFields }
-  | { ok: false; error: MarketDraftError; crop?: MarketCrop; missing?: MarketCrop[] };
+  | {
+      ok: false;
+      error: MarketDraftError;
+      crop?: MarketCrop;
+      good?: MarketGood;
+      missing?: MarketCrop[];
+    };
 
 export function missingWanted(
   draft: MarketDraft,
@@ -299,8 +326,6 @@ export function missingWanted(
   required: readonly string[],
 ): MarketCrop[] {
   const priced = (id: string) => (draft.prices[id] ?? "").trim() !== "";
-  const sharing = catalog.crops.some((crop) => draft.prices[crop.id] !== undefined);
-  if (!sharing) return [];
   return catalog.crops.filter((crop) => required.includes(crop.id) && !priced(crop.id));
 }
 
@@ -335,8 +360,20 @@ export function checkMarketDraft(
     if (price < crop.min || price > crop.max) return { ok: false, error: "priceRange", crop };
     crops.push({ id: crop.id, price });
   }
-  const sold = new Set(catalog.goods.map((good) => good.id));
-  const shop = [...new Set(draft.goods)].filter((id) => sold.has(id));
+  const sold = new Map(catalog.goods.map((good) => [good.id, good]));
+  const shop: MarketShopItem[] = [];
+  for (const id of new Set(draft.goods)) {
+    const good = sold.get(id);
+    if (!good) continue;
+    const typed = (draft.goodPrices[id] ?? "").trim();
+    if (typed === "") {
+      shop.push(id);
+      continue;
+    }
+    const price = /^\d{1,7}$/.test(typed) ? Number(typed) : 0;
+    if (price < 1 || price > goodPriceCeiling(good)) return { ok: false, error: "goodPrice", good };
+    shop.push({ id, price });
+  }
   if (crops.length > MAX_MARKET_CROPS || shop.length > MAX_MARKET_GOODS) {
     return { ok: false, error: "tooMany" };
   }
@@ -460,6 +497,7 @@ interface PostedGood {
   kind: EntityKind;
   icon?: string;
   name: Localized;
+  best?: number | null;
   planets: number;
 }
 
@@ -507,6 +545,7 @@ export function buildMarketSearch(input: {
         name: localize(good.name, locale),
         art: artOf(good),
         posted: true,
+        ...(typeof good.best === "number" ? { best: good.best } : {}),
         planets: good.planets,
       },
       good.name.eng,
