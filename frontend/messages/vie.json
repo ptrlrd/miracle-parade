@@ -1877,6 +1877,14 @@
       "crops": "Chợ Xanh",
       "goods": "Tiệm Của Glenn"
     },
+    "search": {
+      "label": "Tìm trong chợ hôm nay",
+      "placeholder": "Tìm cây trồng và vật phẩm cửa hàng",
+      "notPosted": "Hôm nay chưa ai đăng",
+      "none": "Không có gì trong chợ khớp.",
+      "count": "{count, plural, other {# kết quả}}",
+      "everything": "Tìm trong toàn bộ chợ"
+    },
     "share": {
       "title": "Chia sẻ hành tinh của bạn",
       "lead": "Đăng giá Chợ Xanh và những món đáng mua nhất ở Tiệm Của Glenn hôm nay để người chơi khác ghé thăm. Không cần tài khoản, và tin đăng được giữ trong 24 giờ.",
@@ -1928,9 +1936,8 @@
       "wantsOther": "Ở các hành tinh khác: {crops}.",
       "emptyCrops": "Chưa có giá cây trồng nào được đăng cho máy chủ này kể từ lần đổi giá gần nhất. Hãy là người đầu tiên chia sẻ.",
       "emptyGoods": "Hôm nay chưa có ai đăng hàng của Tiệm Của Glenn cho máy chủ này. Hãy là người đầu tiên chia sẻ.",
-      "noMatch": "Không có tin đăng nào khớp.",
+      "notPosted": "Hôm nay chưa ai đăng {name} trên máy chủ này.",
       "showEverything": "Hiện tất cả",
-      "searchGoods": "Tìm trong hàng hôm nay",
       "range": "Thu mua {min}–{max}",
       "best": "Giá tốt nhất",
       "topPrice": "Giá tối đa",

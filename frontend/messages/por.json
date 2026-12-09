@@ -1877,6 +1877,14 @@
       "crops": "Feira Verde",
       "goods": "Loja do Glenn"
     },
+    "search": {
+      "label": "Buscar no mercado de hoje",
+      "placeholder": "Buscar plantações e itens de loja",
+      "notPosted": "Não publicado hoje",
+      "none": "Nada no mercado corresponde.",
+      "count": "{count, plural, one {# resultado} other {# resultados}}",
+      "everything": "Buscar em todo o mercado"
+    },
     "share": {
       "title": "Compartilhe seu planeta",
       "lead": "Publique os preços da sua Feira Verde e o melhor da Loja do Glenn de hoje para que outros jogadores visitem você. Não precisa de conta, e seu anúncio fica no ar por 24 horas.",
@@ -1928,9 +1936,8 @@
       "wantsOther": "Em outros planetas: {crops}.",
       "emptyCrops": "Nenhum preço de plantação publicado para este servidor desde a última mudança de preços. Seja o primeiro a compartilhar os seus.",
       "emptyGoods": "Nenhum estoque da Loja do Glenn publicado para este servidor hoje. Seja o primeiro a compartilhar o seu.",
-      "noMatch": "Nenhum anúncio corresponde.",
+      "notPosted": "Ninguém publicou {name} neste servidor hoje.",
       "showEverything": "Mostrar tudo",
-      "searchGoods": "Buscar nos itens de hoje",
       "range": "Paga {min}–{max}",
       "best": "Melhor preço",
       "topPrice": "Preço máximo",

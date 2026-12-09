@@ -16,6 +16,7 @@ import { Notice } from "@/app/components/contribute/shared";
 import { setServer, useServer } from "@/app/components/server/server-store";
 import { roundButtonClasses, useAddressState } from "@/app/components/tools/calculator-parts";
 import { ConfirmButton, CopyCode } from "@/app/components/tools/FriendBoard";
+import { MarketSearch } from "@/app/components/tools/MarketSearch";
 import {
   saveMarketMemory,
   useMarketMemory,
@@ -54,6 +55,7 @@ import {
   PRICE_CHANGE_LOCAL_HOURS,
   RESET_LOCAL_HOURS,
   SHARE_ANCHOR,
+  buildMarketSearch,
   checkMarketDraft,
   nextTurn,
   readMarketAddress,
@@ -768,7 +770,6 @@ export function MarketBoard({
   const [own, setOwn] = useState<{ key: string; listing: OwnMarketListing | null } | null>(null);
   const [friend, setFriend] = useState<{ userId: string; card: OwnFriendCard | null } | null>(null);
   const [openGood, setOpenGood] = useState<string | null>(null);
-  const [goodsQuery, setGoodsQuery] = useState("");
   const [notice, setNotice] = useState<FormNotice | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -895,14 +896,17 @@ export function MarketBoard({
     onRemove: removeListing,
   };
 
-  const goodsIndex = useMemo(
-    () => prepareNames((data?.shop ?? []).map((entry) => ({ entry, name: localize(entry.name, locale) }))),
-    [data, locale],
+  const searchIndex = useMemo(
+    () =>
+      buildMarketSearch({ crops: data?.crops ?? [], goods: data?.shop ?? [], catalog, locale }),
+    [data, catalog, locale],
   );
   const crops = (data?.crops ?? []).filter((entry) => !address.item || entry.id === address.item);
-  const goods = matchNames(goodsIndex, goodsQuery)
-    .map((hit) => hit.entry)
-    .filter((entry) => !address.item || entry.id === address.item);
+  const goods = (data?.shop ?? []).filter((entry) => !address.item || entry.id === address.item);
+  const soughtName = address.item
+    ? ((view === "crops" ? catalog.crops : catalog.goods).find((each) => each.id === address.item)
+        ?.name ?? address.item)
+    : "";
   const shownEntries = view === "crops" ? crops.length : goods.length;
   const totalEntries = view === "crops" ? (data?.crops.length ?? 0) : (data?.shop.length ?? 0);
   const sharing = address.share || shareHash.open;
@@ -987,6 +991,27 @@ export function MarketBoard({
             </span>
           )}
         </div>
+        <MarketSearch
+          index={searchIndex}
+          initialQuery={address.query}
+          money={money}
+          onType={() => {
+            if (address.query) change((current) => ({ ...current, query: "" }));
+          }}
+          onChoose={(hit) => {
+            setOpenGood(null);
+            change((current) => ({ ...current, view: hit.view, item: hit.id, query: "" }));
+          }}
+          footer={(_query, hits) =>
+            hits.some((hit) => !hit.posted) && !sharing ? (
+              <p className="border-t-2 border-line px-1.5 pt-2 pb-1 text-fine">
+                <a href={`#${SHARE_ANCHOR}`} onClick={openShare} className="link font-extrabold">
+                  {t("share.open")}
+                </a>
+              </p>
+            ) : null
+          }
+        />
         <p className="max-w-[68ch] text-fine text-muted">{t("visitHint")}</p>
 
         <div role="group" aria-label={fb("server")} className="flex flex-wrap gap-1.5">
@@ -1041,17 +1066,6 @@ export function MarketBoard({
           </p>
         )}
 
-        {view === "goods" && data && data.shop.length > 0 && !address.item && (
-          <TextInput
-            type="search"
-            value={goodsQuery}
-            onChange={(event) => setGoodsQuery(event.target.value)}
-            placeholder={t("board.searchGoods")}
-            aria-label={t("board.searchGoods")}
-            autoComplete="off"
-            className="sm:max-w-[24rem]"
-          />
-        )}
         {address.item && (
           <div>
             <Button
@@ -1083,13 +1097,13 @@ export function MarketBoard({
         {data && shownEntries === 0 && (
           <div className="flex flex-col items-start gap-2.5">
             <p className="max-w-[60ch] text-small text-muted">
-              {totalEntries > 0
-                ? t("board.noMatch")
+              {address.item
+                ? t("board.notPosted", { name: soughtName })
                 : view === "crops"
                   ? t("board.emptyCrops")
                   : t("board.emptyGoods")}
             </p>
-            {totalEntries === 0 && !sharing && (
+            {(totalEntries === 0 || address.item) && !sharing && (
               <a href={`#${SHARE_ANCHOR}`} onClick={openShare} className="link text-small font-extrabold">
                 {t("share.open")}
               </a>

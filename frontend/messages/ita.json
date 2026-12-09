@@ -1877,6 +1877,14 @@
       "crops": "Mercato giornaliero",
       "goods": "Negozio di Glenn"
     },
+    "search": {
+      "label": "Cerca nel mercato di oggi",
+      "placeholder": "Cerca colture e oggetti del negozio",
+      "notPosted": "Non pubblicato oggi",
+      "none": "Nessuna corrispondenza sul mercato.",
+      "count": "{count, plural, one {# risultato} other {# risultati}}",
+      "everything": "Cerca in tutto il mercato"
+    },
     "share": {
       "title": "Condividi il tuo pianeta",
       "lead": "Pubblica i prezzi del tuo Mercato giornaliero e il meglio del Negozio di Glenn di oggi, così gli altri giocatori possono venire a trovarti. Non serve un account e il tuo annuncio resta visibile per 24 ore.",
@@ -1928,9 +1936,8 @@
       "wantsOther": "Su altri pianeti: {crops}.",
       "emptyCrops": "Nessun prezzo delle colture pubblicato per questo server dall'ultimo cambio dei prezzi. Condividi i tuoi per primo.",
       "emptyGoods": "Oggi nessun assortimento del Negozio di Glenn pubblicato per questo server. Condividi il tuo per primo.",
-      "noMatch": "Nessun annuncio corrisponde.",
+      "notPosted": "Oggi nessuno ha pubblicato {name} su questo server.",
       "showEverything": "Mostra tutto",
-      "searchGoods": "Cerca tra gli oggetti di oggi",
       "range": "Paga {min}–{max}",
       "best": "Prezzo migliore",
       "topPrice": "Prezzo massimo",

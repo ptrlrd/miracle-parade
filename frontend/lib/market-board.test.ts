@@ -9,11 +9,14 @@ import {
   buildMarketCatalog,
   checkMarketDraft,
   lastTurn,
+  buildMarketSearch,
   marketItemHref,
+  marketSearchHref,
   nextTurn,
   parseMarketMemory,
   readMarketAddress,
   rememberGoods,
+  searchMarket,
   timeLeft,
   wantedFirst,
   wantedGroups,
@@ -145,6 +148,7 @@ describe("the market catalog", () => {
       {
         id: "tomato",
         name: "トマト",
+        english: "Tomato",
         min: 12,
         max: 48,
         entity: { id: "crop.tomato", kind: "crop", slug: "tomato", icon: "https://cdn.test/tomato.webp" },
@@ -342,15 +346,24 @@ describe("what the browser remembers", () => {
 describe("the board address", () => {
   it("round-trips the view, the item, the server and the open form", () => {
     const params = new URLSearchParams();
-    writeMarketAddress(params, { view: "goods", item: "furniture.lamp", share: true, server: "asia" });
-    expect(params.toString()).toBe("view=goods&item=furniture.lamp&share=1&server=asia");
+    writeMarketAddress(params, {
+      view: "goods",
+      item: "furniture.lamp",
+      share: true,
+      server: "asia",
+      query: "sweet bear",
+    });
+    expect(params.toString()).toBe(
+      "view=goods&item=furniture.lamp&share=1&server=asia&q=sweet+bear",
+    );
     expect(readMarketAddress(params)).toEqual({
       view: "goods",
       item: "furniture.lamp",
       share: true,
       server: "asia",
+      query: "sweet bear",
     });
-    writeMarketAddress(params, { view: "crops", item: null, share: false, server: null });
+    writeMarketAddress(params, { view: "crops", item: null, share: false, server: null, query: "" });
     expect(params.toString()).toBe("");
   });
 
@@ -361,7 +374,13 @@ describe("the board address", () => {
       item: null,
       share: false,
       server: null,
+      query: "",
     });
+    expect(readMarketAddress(new URLSearchParams(`q=${"x".repeat(90)}`)).query).toHaveLength(60);
+  });
+
+  it("links to a search on one server", () => {
+    expect(marketSearchHref("corn dog", "tw")).toBe("/market?server=tw&q=corn+dog");
   });
 
   it("links to one item on one server", () => {
@@ -369,5 +388,88 @@ describe("the board address", () => {
     expect(marketItemHref("goods", "furniture.lamp", "europe")).toBe(
       "/market?view=goods&item=furniture.lamp&server=europe",
     );
+  });
+});
+
+describe("searching today's market", () => {
+  const index = buildMarketSearch({
+    crops: [
+      {
+        id: "rice",
+        name: { eng: "Rice", jpn: "イネ" },
+        entity: null,
+        best: 21,
+        planets: 2,
+      },
+    ],
+    goods: [
+      {
+        id: "furniture.sofa",
+        kind: "furniture",
+        icon: "https://cdn.test/sofa.webp",
+        name: { eng: "Sofa", jpn: "ソファ" },
+        planets: 3,
+      },
+      { id: "furniture.cafe", kind: "furniture", name: { eng: "Café Table" }, planets: 1 },
+    ],
+    catalog: CATALOG,
+    locale: "jpn",
+  });
+  const found = (query: string) => searchMarket(index, query).map((hit) => `${hit.view}:${hit.id}`);
+
+  it("finds crops and shop items together, in the visitor's language or English", () => {
+    expect(found("イネ")).toEqual(["crops:rice"]);
+    expect(found("rice")).toEqual(["crops:rice"]);
+    expect(found("ソファ")).toEqual(["goods:furniture.sofa"]);
+    expect(found("so")).toEqual(["goods:furniture.sofa"]);
+  });
+
+  it("ignores case and accents", () => {
+    expect(found("CAFE tab")).toEqual(["goods:furniture.cafe"]);
+    expect(found("café")).toEqual(["goods:furniture.cafe"]);
+  });
+
+  it("describes a posted hit with its price or planet count", () => {
+    expect(searchMarket(index, "rice")[0]).toEqual({
+      view: "crops",
+      id: "rice",
+      name: "イネ",
+      posted: true,
+      best: 21,
+      planets: 2,
+    });
+    expect(searchMarket(index, "sofa")[0]).toEqual({
+      view: "goods",
+      id: "furniture.sofa",
+      name: "ソファ",
+      art: { id: "furniture.sofa", kind: "furniture", icon: "https://cdn.test/sofa.webp" },
+      posted: true,
+      planets: 3,
+    });
+  });
+
+  it("still matches catalog items nobody posted, after the posted ones", () => {
+    expect(found("トマト")).toEqual(["crops:tomato"]);
+    expect(searchMarket(index, "tomato")[0]).toMatchObject({ posted: false, name: "トマト" });
+    expect(found("lamp")).toEqual(["goods:furniture.lamp"]);
+    expect(found("a")).toEqual([
+      "goods:furniture.sofa",
+      "goods:furniture.cafe",
+      "crops:tomato",
+      "crops:wheat",
+      "goods:furniture.lamp",
+    ]);
+  });
+
+  it("lists each item once, caps the list and returns nothing for an empty query", () => {
+    expect(found("sofa")).toHaveLength(1);
+    expect(searchMarket(index, "a", 2)).toHaveLength(2);
+    expect(found("  ")).toEqual([]);
+    expect(found("zzz")).toEqual([]);
+  });
+
+  it("works without a catalog", () => {
+    const posted = buildMarketSearch({ crops: [], goods: [], locale: "eng" });
+    expect(searchMarket(posted, "rice")).toEqual([]);
   });
 });

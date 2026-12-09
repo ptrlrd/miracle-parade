@@ -1877,6 +1877,14 @@
       "crops": "Bourse verte",
       "goods": "Boutique de Glenn"
     },
+    "search": {
+      "label": "Rechercher dans le marché du jour",
+      "placeholder": "Rechercher des cultures et des articles",
+      "notPosted": "Pas publié aujourd'hui",
+      "none": "Rien ne correspond sur le marché.",
+      "count": "{count, plural, one {# résultat} other {# résultats}}",
+      "everything": "Rechercher dans tout le marché"
+    },
     "share": {
       "title": "Partage ta planète",
       "lead": "Publie les prix de ta bourse verte et le meilleur de ta Boutique de Glenn du jour pour que d'autres joueurs viennent te voir. Aucun compte requis, et ton annonce reste en ligne 24 heures.",
@@ -1928,9 +1936,8 @@
       "wantsOther": "Sur d'autres planètes : {crops}.",
       "emptyCrops": "Aucun prix de culture publié pour ce serveur depuis le dernier changement de prix. Partage les tiens en premier.",
       "emptyGoods": "Aucun stock de la Boutique de Glenn publié pour ce serveur aujourd'hui. Partage le tien en premier.",
-      "noMatch": "Aucune annonce ne correspond.",
+      "notPosted": "Personne n'a publié {name} sur ce serveur aujourd'hui.",
       "showEverything": "Tout afficher",
-      "searchGoods": "Rechercher dans les articles du jour",
       "range": "Paie {min}–{max}",
       "best": "Meilleur prix",
       "topPrice": "Prix maximum",

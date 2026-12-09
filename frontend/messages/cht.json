@@ -1877,6 +1877,14 @@
       "crops": "農市",
       "goods": "格連商店"
     },
+    "search": {
+      "label": "搜尋今日行情",
+      "placeholder": "搜尋作物和商店商品",
+      "notPosted": "今天無人發布",
+      "none": "行情中沒有符合的內容。",
+      "count": "{count, plural, other {#筆結果}}",
+      "everything": "搜尋全部行情"
+    },
     "share": {
       "title": "分享你的星球",
       "lead": "發布你的農市價格和今天格連商店裡最值得買的商品，讓其他玩家來拜訪。不需要帳號，資訊會保留24小時。",
@@ -1928,9 +1936,8 @@
       "wantsOther": "其他星球：{crops}。",
       "emptyCrops": "自上次價格變動以來，這個伺服器還沒有人發布作物價格。來當第一個分享的人吧。",
       "emptyGoods": "今天這個伺服器還沒有人發布格連商店的貨品。來當第一個分享的人吧。",
-      "noMatch": "沒有符合的發布內容。",
+      "notPosted": "今天這個伺服器還沒有人發布{name}。",
       "showEverything": "顯示全部",
-      "searchGoods": "搜尋今天的商品",
       "range": "收購價 {min}–{max}",
       "best": "最高價",
       "topPrice": "頂價",

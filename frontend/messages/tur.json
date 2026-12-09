@@ -1877,6 +1877,14 @@
       "crops": "Organik Pazar",
       "goods": "Glenn'in Dükkanı"
     },
+    "search": {
+      "label": "Bugünün pazarında ara",
+      "placeholder": "Mahsul ve dükkan eşyası ara",
+      "notPosted": "Bugün paylaşılmadı",
+      "none": "Pazarda eşleşen bir şey yok.",
+      "count": "{count, plural, other {# sonuç}}",
+      "everything": "Tüm pazarda ara"
+    },
     "share": {
       "title": "Gezegenini paylaş",
       "lead": "Organik Pazar fiyatlarını ve bugünkü Glenn'in Dükkanı'nın en iyilerini paylaş ki diğer oyuncular seni ziyaret edebilsin. Hesap gerekmez ve ilanın 24 saat yayında kalır.",
@@ -1928,9 +1936,8 @@
       "wantsOther": "Diğer gezegenlerde: {crops}.",
       "emptyCrops": "Son fiyat değişiminden beri bu sunucu için mahsul fiyatı paylaşılmadı. İlk paylaşan sen ol.",
       "emptyGoods": "Bugün bu sunucu için Glenn'in Dükkanı stoğu paylaşılmadı. İlk paylaşan sen ol.",
-      "noMatch": "Eşleşen ilan yok.",
+      "notPosted": "Bugün bu sunucuda kimse {name} paylaşmadı.",
       "showEverything": "Tümünü göster",
-      "searchGoods": "Bugünün eşyalarında ara",
       "range": "{min}–{max} öder",
       "best": "En iyi fiyat",
       "topPrice": "Tavan fiyat",

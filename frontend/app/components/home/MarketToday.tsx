@@ -1,19 +1,22 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { ServerPicker } from "@/app/components/server/ServerPicker";
 import { useServer } from "@/app/components/server/server-store";
+import { MarketSearch } from "@/app/components/tools/MarketSearch";
 import { IconTile } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
-import { Link } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import type { GameServer } from "@/lib/daily-reset";
 import { editorApi, type MarketBoardData } from "@/lib/editor-api";
 import { localize } from "@/lib/localize";
 import {
   MARKET_PATH,
   MARKET_SHARE_HREF,
+  buildMarketSearch,
   marketItemHref,
+  marketSearchHref,
   type MarketView,
 } from "@/lib/market-board";
 import type { EntityKind, Localized } from "@/types/game-data";
@@ -114,11 +117,33 @@ export default function MarketToday({ active }: { active: boolean }) {
     note: mt("board.planets", { count: entry.planets }),
   }));
   const nothing = crops.length === 0 && goods.length === 0;
+  const router = useRouter();
+  const searchIndex = useMemo(
+    () => buildMarketSearch({ crops: data?.crops ?? [], goods: data?.shop ?? [], locale }),
+    [data, locale],
+  );
+  const money = (amount: number) =>
+    pt("amount", { amount: format.number(amount), currency: pt("dough") });
 
   return (
     <>
-      <p className="mt-1 text-fine text-muted">{hs("marketLead")}</p>
-      <ServerPicker className="mt-2.5 flex items-center" />
+      <p className="sr-only">{hs("marketLead")}</p>
+      <ServerPicker className="mt-1 flex items-center" />
+      <div className="mt-2">
+        <MarketSearch
+          compact
+          index={searchIndex}
+          money={money}
+          onChoose={(hit) => router.push(marketItemHref(hit.view, hit.id, server))}
+          footer={(query) => (
+            <p className="border-t-2 border-line px-1.5 pt-2 pb-1 text-fine">
+              <Link href={marketSearchHref(query, server)} className="link font-extrabold">
+                {mt("search.everything")}
+              </Link>
+            </p>
+          )}
+        />
+      </div>
       <div aria-live="polite" aria-busy={!settled} className="mt-2.5 min-h-[10.5rem]">
         {!settled ? (
           <p className="text-fine text-muted">{mt("board.loading")}</p>

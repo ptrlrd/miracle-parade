@@ -4,6 +4,8 @@ import type { DataTable } from "@/lib/data-tables";
 import { serverTime } from "@/lib/event-clock";
 import { FRIEND_NAME_MAX, cleanStarCode, textError, tidyText } from "@/lib/friend-card";
 import { localize } from "@/lib/localize";
+import { matchNames, type NamedEntry } from "@/lib/profit";
+import { normalizeQuery } from "@/lib/search-index";
 import { shelfTitle } from "@/lib/shop-stock";
 import type { EntityKind, Localized } from "@/types/game-data";
 
@@ -14,6 +16,8 @@ export type MarketView = (typeof MARKET_VIEWS)[number];
 export const MAX_MARKET_CROPS = 60;
 export const MAX_MARKET_GOODS = 40;
 export const MAX_RECENT_GOODS = 12;
+export const MAX_MARKET_QUERY = 60;
+export const MARKET_SEARCH_LIMIT = 8;
 export const PRICE_CHANGE_LOCAL_HOURS = [12, 20] as const;
 export const RESET_LOCAL_HOURS = [RESET_LOCAL_HOUR] as const;
 
@@ -33,6 +37,7 @@ export interface MarketEntity {
 export interface MarketCrop {
   id: string;
   name: string;
+  english?: string;
   min: number;
   max: number;
   entity?: MarketEntity;
@@ -41,6 +46,7 @@ export interface MarketCrop {
 export interface MarketGood {
   id: string;
   name: string;
+  english?: string;
   kind: EntityKind;
   icon?: string;
   price?: number;
@@ -78,6 +84,11 @@ interface WantedWindow {
   groups: { crops: Localized[] }[];
 }
 
+function namesOf(name: Localized, locale: Locale): { name: string; english?: string } {
+  const local = localize(name, locale);
+  return { name: local, ...(name.eng && name.eng !== local ? { english: name.eng } : {}) };
+}
+
 function readCrops(
   table: DataTable | null | undefined,
   grown: ReadonlyMap<string, Grown>,
@@ -95,7 +106,7 @@ function readCrops(
       const entity = named.ref ? grown.get(named.ref) : undefined;
       crops.set(key, {
         id: key,
-        name: localize(named.name, locale),
+        ...namesOf(named.name, locale),
         min,
         max,
         ...(entity
@@ -191,7 +202,7 @@ export function buildMarketCatalog(input: {
         if (!entity || goods.has(entity.id)) continue;
         goods.set(entity.id, {
           id: entity.id,
-          name: localize(entity.name, locale),
+          ...namesOf(entity.name, locale),
           kind: entity.kind,
           ...(entity.icon ? { icon: entity.icon } : {}),
           ...(typeof row.price === "number" ? { price: row.price } : {}),
@@ -337,6 +348,7 @@ export interface MarketAddress {
   item: string | null;
   share: boolean;
   server: GameServer | null;
+  query: string;
 }
 
 export function readMarketAddress(params: URLSearchParams): MarketAddress {
@@ -348,6 +360,7 @@ export function readMarketAddress(params: URLSearchParams): MarketAddress {
     item: item && /^[A-Za-z0-9._-]{1,80}$/.test(item) ? item : null,
     share: params.get("share") === "1",
     server: isServer(server) ? server : null,
+    query: (params.get("q") ?? "").trim().slice(0, MAX_MARKET_QUERY),
   };
 }
 
@@ -360,12 +373,121 @@ export function writeMarketAddress(params: URLSearchParams, address: MarketAddre
   else params.delete("share");
   if (address.server) params.set("server", address.server);
   else params.delete("server");
+  if (address.query) params.set("q", address.query);
+  else params.delete("q");
 }
 
 export function marketItemHref(view: MarketView, id: string, server: GameServer): string {
   const params = new URLSearchParams();
-  writeMarketAddress(params, { view, item: id, share: false, server });
+  writeMarketAddress(params, { view, item: id, share: false, server, query: "" });
   return `${MARKET_PATH}?${params.toString()}`;
+}
+
+export function marketSearchHref(query: string, server: GameServer): string {
+  const params = new URLSearchParams();
+  writeMarketAddress(params, { view: "crops", item: null, share: false, server, query });
+  return `${MARKET_PATH}?${params.toString()}`;
+}
+
+export interface MarketHit {
+  view: MarketView;
+  id: string;
+  name: string;
+  art?: { id: string; kind: EntityKind; icon?: string };
+  posted: boolean;
+  best?: number;
+  planets?: number;
+}
+
+export type MarketSearchIndex = readonly NamedEntry<MarketHit>[];
+
+interface PostedCrop {
+  id: string;
+  name: Localized;
+  entity: MarketEntity | null;
+  best: number;
+  planets: number;
+}
+
+interface PostedGood {
+  id: string;
+  kind: EntityKind;
+  icon?: string;
+  name: Localized;
+  planets: number;
+}
+
+function artOf(item: { id: string; kind: EntityKind; icon?: string }): MarketHit["art"] {
+  return { id: item.id, kind: item.kind, ...(item.icon ? { icon: item.icon } : {}) };
+}
+
+export function buildMarketSearch(input: {
+  crops: readonly PostedCrop[];
+  goods: readonly PostedGood[];
+  catalog?: MarketCatalog;
+  locale: Locale;
+}): NamedEntry<MarketHit>[] {
+  const { locale } = input;
+  const entries = new Map<string, NamedEntry<MarketHit>>();
+  const add = (item: MarketHit, english: string | undefined) => {
+    const key = `${item.view}:${item.id}`;
+    if (!entries.has(key)) {
+      entries.set(key, { item, name: normalizeQuery(`${item.name} ${english ?? ""}`) });
+    }
+  };
+  for (const crop of input.crops) {
+    add(
+      {
+        view: "crops",
+        id: crop.id,
+        name: localize(crop.name, locale),
+        ...(crop.entity ? { art: artOf(crop.entity) } : {}),
+        posted: true,
+        best: crop.best,
+        planets: crop.planets,
+      },
+      crop.name.eng,
+    );
+  }
+  for (const good of input.goods) {
+    add(
+      {
+        view: "goods",
+        id: good.id,
+        name: localize(good.name, locale),
+        art: artOf(good),
+        posted: true,
+        planets: good.planets,
+      },
+      good.name.eng,
+    );
+  }
+  for (const crop of input.catalog?.crops ?? []) {
+    add(
+      {
+        view: "crops",
+        id: crop.id,
+        name: crop.name,
+        ...(crop.entity ? { art: artOf(crop.entity) } : {}),
+        posted: false,
+      },
+      crop.english,
+    );
+  }
+  for (const good of input.catalog?.goods ?? []) {
+    add({ view: "goods", id: good.id, name: good.name, art: artOf(good), posted: false }, good.english);
+  }
+  return [...entries.values()];
+}
+
+export function searchMarket(
+  index: MarketSearchIndex,
+  query: string,
+  limit: number = MARKET_SEARCH_LIMIT,
+): MarketHit[] {
+  if (!normalizeQuery(query)) return [];
+  const hits = matchNames(index, query);
+  return [...hits.filter((hit) => hit.posted), ...hits.filter((hit) => !hit.posted)].slice(0, limit);
 }
 
 export const SHARE_ANCHOR = "share";

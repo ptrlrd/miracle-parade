@@ -1877,6 +1877,14 @@
       "crops": "Mercado verde",
       "goods": "La tiendecita de Glenn"
     },
+    "search": {
+      "label": "Buscar en el mercado de hoy",
+      "placeholder": "Buscar cultivos y artículos de tienda",
+      "notPosted": "Sin publicar hoy",
+      "none": "Nada coincide en el mercado.",
+      "count": "{count, plural, one {# resultado} other {# resultados}}",
+      "everything": "Buscar en todo el mercado"
+    },
     "share": {
       "title": "Comparte tu planeta",
       "lead": "Publica los precios de tu mercado verde y lo mejor de La tiendecita de Glenn de hoy para que otros jugadores te visiten. No hace falta cuenta, y tu anuncio permanece 24 horas.",
@@ -1928,9 +1936,8 @@
       "wantsOther": "En otros planetas: {crops}.",
       "emptyCrops": "No hay precios de cultivos publicados para este servidor desde el último cambio de precios. Comparte los tuyos antes que nadie.",
       "emptyGoods": "Hoy no hay existencias de La tiendecita de Glenn publicadas para este servidor. Comparte las tuyas antes que nadie.",
-      "noMatch": "Ningún anuncio coincide.",
+      "notPosted": "Hoy nadie ha publicado {name} en este servidor.",
       "showEverything": "Mostrar todo",
-      "searchGoods": "Buscar entre los artículos de hoy",
       "range": "Paga {min}–{max}",
       "best": "Mejor precio",
       "topPrice": "Precio máximo",
