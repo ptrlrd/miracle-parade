@@ -831,7 +831,7 @@ body::after {
   .infobox :is(dt, dd) {
     margin: 0;
     padding: 0.4rem 0;
-    border-top: 2px dashed var(--line);
+    border-top: 2px dashed var(--panel-edge);
     min-width: 0;
   }
   .infobox dl > :is(dt, dd):nth-child(-n + 2) {
@@ -844,7 +844,7 @@ body::after {
   .infobox-sub {
     margin-top: 0.875rem;
     padding-bottom: 0.125rem;
-    border-bottom: 3px dotted var(--line);
+    border-bottom: 3px dotted var(--panel-edge);
     color: var(--section-text);
     font-family: var(--font-display);
     font-weight: 800;

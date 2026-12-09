@@ -141,27 +141,77 @@ function Words({ children }: { children: ReactNode }) {
   );
 }
 
-function Timeline({
-  entries,
+interface PartColumn {
+  label: string;
+  show?: ReactNode;
+  number?: boolean;
+}
+
+function PartTable({
+  columns,
+  rows,
 }: {
-  entries: { when: string; what: ReactNode }[];
+  columns: PartColumn[];
+  rows: ReactNode[][];
 }) {
+  const headed = columns.some((column) => column.label);
   return (
-    <ol className="ml-1.5 border-l-[3px] border-line pl-4">
-      {entries.map((entry, at) => (
-        <li key={at} className="relative pb-3 last:pb-0">
-          <span
-            aria-hidden
-            className="absolute top-1.5 -left-[1.5rem] size-3 rounded-full border-[3px] border-(--accent) bg-paper"
-          />
-          <p className="text-fine font-extrabold text-(--accent-text)">
-            {entry.when}
-          </p>
-          <div>{entry.what}</div>
-        </li>
-      ))}
-    </ol>
+    <div className="rounded-ctl border-2 border-line bg-paper sm:overflow-x-auto">
+      <table className="w-full border-collapse text-small max-sm:block">
+        {headed && (
+          <thead className="max-sm:sr-only">
+            <tr className="bg-panel text-left">
+              {columns.map((column, at) => (
+                <th
+                  key={at}
+                  scope="col"
+                  className={`px-3 py-2 font-display font-extrabold whitespace-nowrap ${column.number ? "text-right" : ""}`}
+                >
+                  {column.show ?? column.label}
+                </th>
+              ))}
+            </tr>
+          </thead>
+        )}
+        <tbody className="max-sm:block">
+          {rows.map((row, index) => (
+            <tr
+              key={index}
+              className="border-t-2 border-dashed border-line align-top first:border-t-0 max-sm:block max-sm:px-3 max-sm:py-2.5"
+            >
+              {row.map((cell, at) => {
+                const column = columns[at];
+                const empty = cell === null || cell === undefined || cell === "";
+                const Cell = at === 0 ? "th" : "td";
+                return (
+                  <Cell
+                    key={at}
+                    scope={at === 0 ? "row" : undefined}
+                    data-label={column.label}
+                    className={`px-3 py-2 text-left max-sm:px-0 max-sm:py-1 ${column.number ? "tabular-nums sm:text-right" : ""} ${
+                      at === 0
+                        ? "font-bold max-sm:block max-sm:text-base"
+                        : empty
+                          ? "font-normal max-sm:hidden"
+                          : column.label
+                            ? "font-normal max-sm:grid max-sm:grid-cols-[6.5rem_minmax(0,1fr)] max-sm:gap-x-3 max-sm:before:text-fine max-sm:before:font-extrabold max-sm:before:text-muted max-sm:before:content-[attr(data-label)]"
+                            : "font-normal max-sm:block"
+                    }`}
+                  >
+                    {empty ? <span className="text-muted">–</span> : cell}
+                  </Cell>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
+}
+
+function listed(list: DataItem[], ctx: DataPartContext, everyQty = false): ReactNode {
+  return list.length > 0 ? <Items list={list} ctx={ctx} everyQty={everyQty} /> : null;
 }
 
 function windowsOf(hours: string): [number, number][] {
@@ -281,27 +331,17 @@ function Letters({
   ctx: DataPartContext;
 }) {
   const { locale } = ctx;
-  const entries = grouped(mention.rows, (row) => text(row, "when", locale)).map(
-    ([when, rows]) => ({
-      when,
-      what: (
-        <ul>
-          {rows.map((row, at) => (
-            <li key={at}>
-              {text(row, "subject", locale)}
-              {items(row, "gift").length > 0 && (
-                <span className="text-muted">
-                  {" · "}
-                  <Items list={items(row, "gift")} ctx={ctx} />
-                </span>
-              )}
-            </li>
-          ))}
-        </ul>
-      ),
-    }),
+  const columns = mention.section.columns;
+  return (
+    <PartTable
+      columns={["when", "subject", "gift"].map((key) => ({ label: label(columns, key, locale) }))}
+      rows={mention.rows.map((row) => [
+        text(row, "when", locale),
+        text(row, "subject", locale),
+        listed(items(row, "gift"), ctx),
+      ])}
+    />
   );
-  return <Timeline entries={entries} />;
 }
 
 function Stories({
@@ -312,44 +352,19 @@ function Stories({
   ctx: DataPartContext;
 }) {
   const { locale } = ctx;
+  const columns = mention.section.columns;
   return (
-    <Timeline
-      entries={mention.rows.map((row) => ({
-        when: text(row, "unlock", locale),
-        what: (
-          <>
-            <span className="text-muted">
-              {ctx.words.chapter(figure(row, "chapter") ?? 0)}
-            </span>{" "}
-            <span className="font-bold">{text(row, "title", locale)}</span>
-            {items(row, "reward").length > 0 && (
-              <span className="text-muted">
-                {" · "}
-                <Items list={items(row, "reward")} ctx={ctx} />
-              </span>
-            )}
-          </>
-        ),
+    <PartTable
+      columns={["title", "chapter", "unlock", "reward"].map((key) => ({
+        label: label(columns, key, locale),
       }))}
+      rows={mention.rows.map((row) => [
+        text(row, "title", locale),
+        ctx.words.chapter(figure(row, "chapter") ?? 0),
+        text(row, "unlock", locale),
+        listed(items(row, "reward"), ctx),
+      ])}
     />
-  );
-}
-
-function Steps({ children }: { children: ReactNode[] }) {
-  return (
-    <ol className="flex flex-col gap-1.5">
-      {children.map((child, at) => (
-        <li
-          key={at}
-          className="grid grid-cols-[1.6rem_minmax(0,1fr)] items-start gap-2"
-        >
-          <span className="grid size-[1.6rem] place-items-center rounded-full bg-ink font-display text-fine font-extrabold text-paper">
-            {at + 1}
-          </span>
-          <span className="pt-0.5">{child}</span>
-        </li>
-      ))}
-    </ol>
   );
 }
 
@@ -361,28 +376,20 @@ function CoBuild({
   ctx: DataPartContext;
 }) {
   const { locale } = ctx;
-  const builds = grouped(mention.rows, (row) =>
-    String(figure(row, "house") ?? ""),
-  );
+  const columns = mention.section.columns;
   return (
-    <>
-      {builds.map(([house, rows]) => (
-        <div key={house}>
-          <Label>
-            {label(mention.section.columns, "house", locale)} {house}
-          </Label>
-          <Steps>
-            {rows.map((row, at) => (
-              <span key={at}>
-                <span className="font-bold">{text(row, "action", locale)}</span>
-                <span className="text-muted">{" · "}</span>
-                <Items list={items(row, "cost")} ctx={ctx} />
-              </span>
-            ))}
-          </Steps>
-        </div>
-      ))}
-    </>
+    <PartTable
+      columns={[
+        { label: label(columns, "action", locale) },
+        { label: label(columns, "house", locale), number: true },
+        { label: label(columns, "cost", locale) },
+      ]}
+      rows={mention.rows.map((row) => [
+        text(row, "action", locale),
+        figure(row, "house") === null ? null : ctx.number.format(figure(row, "house") ?? 0),
+        listed(items(row, "cost"), ctx),
+      ])}
+    />
   );
 }
 
@@ -445,34 +452,35 @@ function DesignRequests({
   ctx: DataPartContext;
 }) {
   const { locale } = ctx;
+  const columns = mention.section.columns;
+  const stars = [1, 2, 3, 4, 5].filter((count) =>
+    mention.rows.some((row) => figure(row, `s${count}`) !== null),
+  );
   return (
-    <>
-      {mention.rows.map((row, at) => (
-        <div key={at} className="mt-3 first:mt-0">
-          <Label>{text(row, "request", locale)}</Label>
-          <p className="text-muted">{text(row, "opens", locale)}</p>
-          <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1 tabular-nums">
-            {[1, 2, 3, 4, 5].map((stars) => {
-              const need = figure(row, `s${stars}`);
-              return need === null ? null : (
-                <li key={stars}>
-                  <span
-                    className="font-extrabold text-(--accent-text)"
-                    aria-hidden
-                  >
-                    {stars}★
-                  </span>
-                  <span className="sr-only">
-                    {label(mention.section.columns, `s${stars}`, locale)}
-                  </span>{" "}
-                  <span className="font-bold">{ctx.number.format(need)}</span>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      ))}
-    </>
+    <PartTable
+      columns={[
+        { label: label(columns, "request", locale) },
+        { label: label(columns, "opens", locale) },
+        ...stars.map((count) => ({
+          label: label(columns, `s${count}`, locale),
+          show: (
+            <>
+              <span aria-hidden>{count}★</span>
+              <span className="sr-only">{label(columns, `s${count}`, locale)}</span>
+            </>
+          ),
+          number: true,
+        })),
+      ]}
+      rows={mention.rows.map((row) => [
+        text(row, "request", locale),
+        text(row, "opens", locale),
+        ...stars.map((count) => {
+          const need = figure(row, `s${count}`);
+          return need === null ? null : ctx.number.format(need);
+        }),
+      ])}
+    />
   );
 }
 
@@ -484,42 +492,38 @@ function RequestedFurniture({
   ctx: DataPartContext;
 }) {
   const { locale } = ctx;
-  const lists = grouped(
-    mention.rows,
-    (row) => `${text(row, "request", locale)} · ${text(row, "group", locale)}`,
-  );
+  const columns = mention.section.columns;
   return (
-    <>
-      {lists.map(([title, rows]) => (
-        <div key={title}>
-          <Label>{title}</Label>
-          <ul className="flex flex-col gap-1">
-            {rows.map((row, at) => (
-              <li key={at}>
-                <Items list={items(row, "furniture")} ctx={ctx} everyQty />
-                {figure(row, "bonus") !== null && (
-                  <span className="ml-2 text-muted tabular-nums">
-                    +{ctx.number.format(figure(row, "bonus") ?? 0)}
-                  </span>
-                )}
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </>
+    <PartTable
+      columns={[
+        { label: label(columns, "request", locale) },
+        { label: label(columns, "group", locale) },
+        { label: label(columns, "furniture", locale) },
+        { label: label(columns, "bonus", locale), number: true },
+      ]}
+      rows={mention.rows.map((row) => [
+        text(row, "request", locale),
+        text(row, "group", locale),
+        listed(items(row, "furniture"), ctx, true),
+        figure(row, "bonus") === null ? null : `+${ctx.number.format(figure(row, "bonus") ?? 0)}`,
+      ])}
+    />
   );
 }
 
 function BondMemos({ mention, ctx }: { mention: DataMention; ctx: DataPartContext }) {
   const { locale } = ctx;
-  const level = label(mention.section.columns, "level", locale);
+  const columns = mention.section.columns;
   return (
-    <Timeline
-      entries={mention.rows.map((row) => ({
-        when: `${level} ${ctx.number.format(figure(row, "level") ?? 0)}`,
-        what: <span className="font-bold">{text(row, "memo", locale)}</span>,
-      }))}
+    <PartTable
+      columns={[
+        { label: label(columns, "level", locale), number: true },
+        { label: label(columns, "memo", locale) },
+      ]}
+      rows={mention.rows.map((row) => [
+        ctx.number.format(figure(row, "level") ?? 0),
+        text(row, "memo", locale),
+      ])}
     />
   );
 }
@@ -528,61 +532,47 @@ function BffGifts({ mention, ctx }: { mention: DataMention; ctx: DataPartContext
   const columns = mention.section.columns.filter(
     (column) => column.type === "items" && column.key !== "neighbor",
   );
-  return (
-    <>
-      {mention.rows.map((row, at) => (
-        <dl key={at} className="flex flex-col gap-1.5">
-          {columns.map((column) => {
-            const list = items(row, column.key);
-            return list.length === 0 ? null : (
-              <div key={column.key} className="flex flex-wrap items-baseline gap-x-2.5">
-                <dt className="text-fine font-extrabold text-(--accent-text)">
-                  {localize(column.label, ctx.locale)}
-                </dt>
-                <dd className="min-w-0 font-bold">
-                  <Items list={list} ctx={ctx} />
-                </dd>
-              </div>
-            );
-          })}
-        </dl>
-      ))}
-    </>
+  const rows = mention.rows.flatMap((row) =>
+    columns.flatMap((column) => {
+      const list = items(row, column.key);
+      return list.length === 0
+        ? []
+        : [[localize(column.label, ctx.locale), <Items key={column.key} list={list} ctx={ctx} />]];
+    }),
   );
+  return rows.length > 0 ? <PartTable columns={[{ label: "" }, { label: "" }]} rows={rows} /> : null;
 }
 
 function NeighborRequests({ mention, ctx }: { mention: DataMention; ctx: DataPartContext }) {
   const { locale } = ctx;
   const english = "eng" as Locale;
+  const columns = mention.section.columns;
   const asked = grouped(
     mention.rows,
     (row) => `${text(row, "request", locale)}|${text(row, "details", locale)}`,
   ).map(([, rows]) => rows[0]);
   return (
-    <ul>
-      {asked.map((row, at) => {
+    <PartTable
+      columns={["request", "details", "category"].map((key) => ({
+        label: label(columns, key, locale),
+      }))}
+      rows={asked.map((row) => {
         const request = text(row, "request", locale);
         const wanted = requestSubjects(text(row, "request", english), text(row, "details", english))
           .map((name) => ctx.named?.(name))
           .find(Boolean);
-        const linked = wanted ? localize(wanted.name, locale) : "";
-        const facts = [text(row, "details", locale), text(row, "category", locale)].filter(
-          (fact, n, all) => fact && fact !== request && fact !== linked && all.indexOf(fact) === n,
-        );
-        return (
-          <li
-            key={at}
-            className="border-b-2 border-dashed border-line py-2 first:pt-0 last:border-b-0"
-          >
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <span className="font-display font-extrabold">{request}</span>
-              {wanted && <Items list={[{ name: wanted.name, ref: wanted.id }]} ctx={ctx} />}
-            </div>
-            {facts.length > 0 && <div className="text-small text-muted">{facts.join(" · ")}</div>}
-          </li>
-        );
+        const details = text(row, "details", locale);
+        return [
+          request,
+          wanted ? (
+            <Items list={[{ name: wanted.name, ref: wanted.id }]} ctx={ctx} />
+          ) : details === request ? null : (
+            details
+          ),
+          text(row, "category", locale),
+        ];
       })}
-    </ul>
+    />
   );
 }
 
@@ -641,57 +631,39 @@ function RuledList({
   ctx: DataPartContext;
 }) {
   const { locale, entity } = ctx;
+  const rows = mention.rows.slice(0, LIST_ROWS);
+  const filled = (row: Row, column: DataColumn) =>
+    column.type === "items"
+      ? items(row, column.key).length > 0
+      : column.type === "number"
+        ? figure(row, column.key) !== null
+        : text(row, column.key, locale) !== "";
   const columns = mention.section.columns.filter(
     (column) =>
+      rows.some((row) => filled(row, column)) &&
       !mention.rows.every((row) =>
         items(row, column.key).some((item) => item.ref === entity.id),
       ),
   );
   const lead = columns.find((column) => column.type !== "number") ?? columns[0];
   if (!lead) return null;
-  const rest = columns.filter((column) => column !== lead);
+  const ordered = [lead, ...columns.filter((column) => column !== lead)];
   const cell = (row: Row, column: DataColumn): ReactNode => {
-    if (column.type === "items") {
-      const list = items(row, column.key);
-      return list.length > 0 ? <Items list={list} ctx={ctx} /> : null;
-    }
+    if (column.type === "items") return listed(items(row, column.key), ctx);
     if (column.type === "number") {
       const value = figure(row, column.key);
-      return value === null
-        ? null
-        : `${localize(column.label, locale)} ${ctx.number.format(value)}`;
+      return value === null ? null : ctx.number.format(value);
     }
     return text(row, column.key, locale) || null;
   };
   return (
-    <ul>
-      {mention.rows.slice(0, LIST_ROWS).map((row, at) => {
-        const facts = rest
-          .map((column) => ({ key: column.key, value: cell(row, column) }))
-          .filter(
-            (fact) =>
-              fact.value !== null && fact.value !== text(row, lead.key, locale),
-          );
-        return (
-          <li
-            key={at}
-            className="border-b-2 border-dashed border-line py-2 first:pt-0 last:border-b-0"
-          >
-            <div className="font-display font-extrabold">{cell(row, lead)}</div>
-            {facts.length > 0 && (
-              <div className="text-small text-muted">
-                {facts.map((fact, n) => (
-                  <span key={fact.key}>
-                    {n > 0 && " · "}
-                    {fact.value}
-                  </span>
-                ))}
-              </div>
-            )}
-          </li>
-        );
-      })}
-    </ul>
+    <PartTable
+      columns={ordered.map((column) => ({
+        label: localize(column.label, locale),
+        number: column.type === "number",
+      }))}
+      rows={rows.map((row) => ordered.map((column) => cell(row, column)))}
+    />
   );
 }
 
@@ -747,10 +719,10 @@ export function DataParts({
   return (
     <div className="flex flex-col gap-1" style={accent}>
       {intro}
-      {mentions.map((mention) => {
+      {mentions.map((mention, at) => {
         const Layout = layoutFor(mention, ctx.entity);
         return (
-          <div key={`${mention.key}-${mention.section.id}`}>
+          <div key={`${mention.key}-${mention.section.id}`} className={at > 0 ? "mt-4" : undefined}>
             {mentions.length > 1 && (
               <PartHeading>
                 {localize(mention.section.title, ctx.locale)}

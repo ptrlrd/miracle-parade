@@ -203,7 +203,7 @@ export function Infobox({
     <aside
       aria-label={name}
       className={cn(
-        "infobox self-start",
+        "infobox self-start rounded-[1.125rem] bg-panel px-[1.125rem] pt-2 pb-3",
         SECTION_CLASS[KIND_SEGMENT[entity.kind]],
         className,
       )}

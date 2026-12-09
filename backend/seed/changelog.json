@@ -6,6 +6,13 @@
       {
         "date": "2026-12-09",
         "title": {
+          "eng": "Entry pages show bond levels, requests, letters and other lists as tables, and the details box has its own background"
+        },
+        "href": "/neighbors/yunguo"
+      },
+      {
+        "date": "2026-12-09",
+        "title": {
           "eng": "You can pick a favorite neighbor in the in-game details on your account"
         },
         "href": "/account"
