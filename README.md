@@ -238,6 +238,9 @@ The public API and the tests need no configuration. Everything is read from `MP_
 | `MP_DISCORD_GUILD_ID`, `MP_DISCORD_ROLE_ADMIN`, `MP_DISCORD_ROLE_EDITOR` | Which server roles grant the editor and admin roles |
 | `MP_DISCORD_REVIEW_WEBHOOK_URL` | Webhook of the channel where suggestions waiting for review are announced |
 | `MP_DISCORD_MARKET_WEBHOOK_URL` | Optional. Webhook that hears about reported market listings. Empty by default: reports are then only read by a bot through the report feed |
+| `MP_STORAGE_BACKEND` | Where uploaded planet images go: `local` (a folder, development only) or `s3` (any S3-compatible store, such as R2). In production uploads stay off until `s3` is fully set |
+| `MP_STORAGE_LOCAL_DIR` | Folder for the `local` backend |
+| `MP_STORAGE_S3_ENDPOINT`, `MP_STORAGE_S3_BUCKET`, `MP_STORAGE_S3_ACCESS_KEY_ID`, `MP_STORAGE_S3_SECRET_ACCESS_KEY`, `MP_STORAGE_S3_REGION` | The `s3` backend: endpoint URL without the bucket, bucket name, key pair, and region (`auto` for R2) |
 | `MP_FRONTEND_URL`, `MP_CORS_ORIGINS` | Where sign-in returns to, and who may call with cookies |
 | `MP_COOKIE_SECURE`, `MP_SESSION_TTL_HOURS` | Session cookie settings |
 | `MP_LOCALES` | Locales text may be written in |

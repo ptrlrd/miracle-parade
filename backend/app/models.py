@@ -310,6 +310,30 @@ class QuestionReply(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 
+class PlanetShare(Base):
+    __tablename__ = "planet_shares"
+    __table_args__ = (
+        CheckConstraint("status IN ('pending', 'approved')", name="ck_planet_shares_status"),
+        Index("ix_planet_shares_gallery", "status", "approved_at"),
+        Index("ix_planet_shares_owner", "user_id"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=_uuid)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    title: Mapped[str] = mapped_column(Text)
+    note: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    server: Mapped[str] = mapped_column(Text)
+    anonymous: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"))
+    status: Mapped[str] = mapped_column(Text, default="pending", server_default=text("'pending'"))
+    extension: Mapped[str] = mapped_column(Text)
+    content_type: Mapped[str] = mapped_column(Text)
+    size_bytes: Mapped[int] = mapped_column(Integer)
+    width: Mapped[int] = mapped_column(Integer)
+    height: Mapped[int] = mapped_column(Integer)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    approved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
 class MarketListing(Base):
     __tablename__ = "market_listings"
     __table_args__ = (

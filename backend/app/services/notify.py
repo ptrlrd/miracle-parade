@@ -123,6 +123,18 @@ def question_reply_message(reply: dict[str, Any], frontend_url: str) -> dict[str
     return {"content": "\n".join(lines), "allowed_mentions": {"parse": []}}
 
 
+def planet_share_message(share: dict[str, Any], frontend_url: str) -> dict[str, Any]:
+    lines = [
+        f"Planet share waiting for approval from {_plain(share.get('uploader') or '?', 40)}: "
+        f"**{_plain(share['title'], 60)}** ({share['server']}, {share['width']}x{share['height']} "
+        f"{share['format']})."
+    ]
+    if share["note"]:
+        lines.append(f"> {_plain(share['note'])}")
+    lines.append(f"Review: {frontend_url.rstrip('/')}/account#admin")
+    return {"content": "\n".join(lines), "allowed_mentions": {"parse": []}}
+
+
 REPORT_REASONS = {
     "wrong_price": "wrong price",
     "wrong_items": "wrong items",

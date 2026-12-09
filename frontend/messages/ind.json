@@ -1043,6 +1043,10 @@
       "title": "Tanya jawab",
       "body": "Pertanyaan atau balasan menyimpan teks yang kamu tulis dan bersifat publik dengan nama pengguna Discord-mu di sampingnya sampai kamu menghapusnya. Menghapus pertanyaan juga menghapus balasan di bawahnya."
     },
+    "planetGallery": {
+      "title": "Galeri planet",
+      "body": "Planet yang dibagikan menyimpan gambar yang kamu unggah, pratinjau dan gambar kecil yang dibuat darinya, serta judul, catatan, dan server yang kamu isi. Tim situs memeriksanya sebelum tampil untuk umum. Setelah disetujui, berkas asli ditawarkan kepada semua orang sebagai unduhan persis seperti saat diunggah, jadi unggah hanya planetmu sendiri dan buang dulu apa pun yang tidak ingin ada di dalam berkas. Nama pengguna Discord-mu ditampilkan kecuali kamu memilih anonim. Menghapus planet yang dibagikan juga menghapus berkasnya."
+    },
     "catchRecords": {
       "title": "Tangkapan terbesar",
       "body": "Rekor tangkapan menyimpan hewan, ukuran, dan pilihan apakah namamu ditampilkan. Jika kamu memilih menampilkannya, nama pengguna Discord-mu muncul di samping rekor; jika tidak, rekor ditampilkan sebagai anonim. Kamu bisa menghapus rekormu kapan saja."
@@ -1337,6 +1341,10 @@
       "questions": {
         "title": "Tanya jawab",
         "body": "Tanyakan soal game kepada pemain lain dan jawab pertanyaan mereka."
+      },
+      "planetGallery": {
+        "title": "Galeri planet",
+        "body": "Planet buatan pemain lain, lengkap dengan gambar untuk diimpor ke dalam game."
       },
       "market": {
         "title": "Papan pasar",
@@ -2055,6 +2063,52 @@
       "titleLong": "Pertanyaan maksimal 100 karakter.",
       "body": "Tulis isinya.",
       "bodyLong": "Teks maksimal 1.000 karakter."
+    }
+  },
+  "planetGallery": {
+    "title": "Galeri planet",
+    "pageTitle": "Galeri planet Petit Planet: planet yang dibagikan pemain",
+    "lead": "Lihat planet buatan pemain lain dan unduh gambarnya untuk diimpor ke dalam game, atau bagikan planetmu sendiri. Melihat tidak perlu akun.",
+    "rulesTitle": "Sebelum membagikan",
+    "rules": {
+      "own": "Unggah hanya gambar planetmu sendiri.",
+      "review": "Setiap unggahan diperiksa tim situs sebelum muncul di galeri.",
+      "download": "Berkas asli ditawarkan kepada semua orang sebagai unduhan, persis seperti yang kamu unggah.",
+      "cap": "Maksimal 3 planet per akun. Hapus satu untuk membagikan yang lain."
+    },
+    "share": "Bagikan planetmu",
+    "signInLead": "Masuk dengan Discord untuk membagikan planetmu. Kamu yang memilih apakah namamu ditampilkan.",
+    "unavailable": "Berbagi planet sedang tidak tersedia.",
+    "full": "Kamu sudah membagikan {count} planet, batas maksimal. Hapus satu untuk membagikan yang lain.",
+    "mine": "Planetmu: {used} dari {max}",
+    "waiting": "Menunggu pemeriksaan",
+    "approved": "Ada di galeri",
+    "file": "Gambar planet",
+    "fileHint": "PNG, JPEG, atau WebP, maksimal 8 MB. Gunakan berkas persis seperti yang disimpan game.",
+    "titleLabel": "Judul",
+    "upload": "Bagikan",
+    "uploading": "Mengunggah…",
+    "saved": "Terunggah. Planetmu akan muncul di galeri setelah diperiksa tim situs.",
+    "gallery": "Galeri",
+    "count": "{count, plural, other {# planet}}",
+    "loading": "Memuat…",
+    "empty": "Belum ada planet yang dibagikan. Jadilah yang pertama.",
+    "emptyFiltered": "Belum ada planet dari server itu.",
+    "back": "Semua planet",
+    "notFound": "Planet ini tidak ada atau sudah dihapus.",
+    "sharedBy": "Dibagikan oleh {name} pada {date}",
+    "previewAlt": "Planet: {title}",
+    "download": "Unduh berkas asli",
+    "downloadNote": "{format}, {width} × {height}, {size}. Ini berkas yang diunggah pemain, tanpa perubahan.",
+    "approve": "Setujui",
+    "deleteFailed": "Tidak berhasil. Coba lagi.",
+    "errors": {
+      "file": "Pilih berkas gambar.",
+      "fileType": "Gambar harus berupa berkas PNG, JPEG, atau WebP.",
+      "fileSize": "Gambar maksimal 8 MB.",
+      "title": "Beri judul untuk planetmu.",
+      "titleLong": "Judul maksimal 60 karakter.",
+      "planetNoteLong": "Catatan maksimal 200 karakter."
     }
   },
   "catchRecords": {

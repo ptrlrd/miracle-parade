@@ -196,6 +196,20 @@
       "neighborNone": "None",
       "save": "Save",
       "saved": "Saved."
+    },
+    "planetQueue": {
+      "title": "Planet shares waiting for review",
+      "lead": "Uploads stay private until approved. Check that it is a planet image and nothing else.",
+      "loading": "Loading the queue…",
+      "failed": "The queue could not be loaded.",
+      "actionFailed": "That did not work. Try again.",
+      "empty": "Nothing is waiting.",
+      "details": "{uploader} · {server} · {format}, {width} × {height}, {size}",
+      "anonymous": "posts as anonymous",
+      "approve": "Approve",
+      "remove": "Remove",
+      "removeYes": "Yes, remove it",
+      "keep": "Keep it"
     }
   },
   "news": {
@@ -1234,6 +1248,10 @@
       "title": "Questions",
       "body": "A question or reply stores the text you write and is public with your Discord username beside it until you delete it. Deleting a question also deletes the replies under it."
     },
+    "planetGallery": {
+      "title": "Planet gallery",
+      "body": "A planet share stores the image you upload, a preview and thumbnail made from it, and the title, note and server you give. The site team reviews it before it is public. Once approved, the original file is offered to everyone as a download, exactly as uploaded, so only upload your own planet and remove anything you do not want in the file first. Your Discord username is shown unless you post as anonymous. Deleting a share deletes its files."
+    },
     "catchRecords": {
       "title": "Biggest catches",
       "body": "A catch record stores the creature, the size and whether to show your name. If you choose to show it, your Discord username appears beside the record; otherwise the record is shown as anonymous. You can delete your records at any time."
@@ -1544,6 +1562,10 @@
       "questions": {
         "title": "Questions",
         "body": "Ask other players about the game and answer their questions."
+      },
+      "planetGallery": {
+        "title": "Planet gallery",
+        "body": "Planets other players have built, with the image to import in the game."
       },
       "market": {
         "title": "Market board",
@@ -2283,6 +2305,52 @@
       "titleLong": "The question can be up to 100 characters.",
       "body": "Write some text.",
       "bodyLong": "The text can be up to 1,000 characters."
+    }
+  },
+  "planetGallery": {
+    "title": "Planet gallery",
+    "pageTitle": "Petit Planet planet gallery: builds shared by players",
+    "lead": "Browse planets other players have built and download their image to import in the game, or share your own. Browsing needs no account.",
+    "rulesTitle": "Before you share",
+    "rules": {
+      "own": "Only upload an image of your own planet.",
+      "review": "Every upload is checked by the site team before it appears in the gallery.",
+      "download": "The original file is offered to everyone as a download, exactly as you uploaded it.",
+      "cap": "Up to 3 planets per account. Delete one to share another."
+    },
+    "share": "Share your planet",
+    "signInLead": "Sign in with Discord to share your planet. You choose whether your name is shown.",
+    "unavailable": "Planet sharing is not available right now.",
+    "full": "You are sharing {count} planets, the most allowed. Delete one to share another.",
+    "mine": "Your planets: {used} of {max}",
+    "waiting": "Waiting for review",
+    "approved": "In the gallery",
+    "file": "Planet image",
+    "fileHint": "PNG, JPEG or WebP, up to 8 MB. Use the file exactly as the game saved it.",
+    "titleLabel": "Title",
+    "upload": "Share it",
+    "uploading": "Uploading…",
+    "saved": "Uploaded. It will appear in the gallery once the site team has checked it.",
+    "gallery": "Gallery",
+    "count": "{count, plural, one {# planet} other {# planets}}",
+    "loading": "Loading…",
+    "empty": "No planets shared yet. Be the first.",
+    "emptyFiltered": "No planets from that server yet.",
+    "back": "All planets",
+    "notFound": "This planet does not exist or was removed.",
+    "sharedBy": "Shared by {name} on {date}",
+    "previewAlt": "Planet: {title}",
+    "download": "Download original",
+    "downloadNote": "{format}, {width} × {height}, {size}. This is the file the player uploaded, unchanged.",
+    "approve": "Approve",
+    "deleteFailed": "That could not be done. Try again.",
+    "errors": {
+      "file": "Choose an image file.",
+      "fileType": "The image must be a PNG, JPEG or WebP file.",
+      "fileSize": "The image can be up to 8 MB.",
+      "title": "Give your planet a title.",
+      "titleLong": "The title can be up to 60 characters.",
+      "planetNoteLong": "The note can be up to 200 characters."
     }
   },
   "catchRecords": {

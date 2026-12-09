@@ -12,6 +12,7 @@ from app.routes import (
     editor,
     friends,
     market,
+    planet_shares,
     posts,
     public,
     questions,
@@ -134,6 +135,7 @@ def create_app() -> FastAPI:
     app.include_router(records.router, include_in_schema=False)
     app.include_router(trades.router, include_in_schema=False)
     app.include_router(questions.router, include_in_schema=False)
+    app.include_router(planet_shares.router, include_in_schema=False)
     app.include_router(public.router, prefix="/api", include_in_schema=False)
     app.include_router(public.router, prefix="/v1")
 

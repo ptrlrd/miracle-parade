@@ -34,3 +34,4 @@ CLAUDE.local.md
 AGENTS.md
 .mcp.json
 .cursor/
+backend/var/

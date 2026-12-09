@@ -1043,6 +1043,10 @@
       "title": "Fragen",
       "body": "Eine Frage oder Antwort speichert den Text, den du schreibst, und ist mit deinem Discord-Benutzernamen öffentlich, bis du sie löschst. Wird eine Frage gelöscht, verschwinden auch die Antworten darunter."
     },
+    "planetGallery": {
+      "title": "Planetengalerie",
+      "body": "Ein geteilter Planet speichert das Bild, das du hochlädst, eine daraus erzeugte Vorschau und ein Vorschaubild sowie Titel, Notiz und Server, die du angibst. Das Team der Website prüft ihn, bevor er öffentlich ist. Nach der Freigabe wird die Originaldatei allen zum Download angeboten, genau so, wie sie hochgeladen wurde; lade also nur deinen eigenen Planeten hoch und entferne vorher alles, was nicht in der Datei stehen soll. Dein Discord-Benutzername wird gezeigt, außer du teilst anonym. Wird ein geteilter Planet gelöscht, werden auch seine Dateien gelöscht."
+    },
     "catchRecords": {
       "title": "Größte Fänge",
       "body": "Ein Fangrekord speichert das Lebewesen, die Größe und ob dein Name gezeigt werden soll. Wenn du das wählst, steht dein Discord-Benutzername neben dem Rekord; sonst erscheint er als anonym. Du kannst deine Rekorde jederzeit löschen."
@@ -1337,6 +1341,10 @@
       "questions": {
         "title": "Fragen",
         "body": "Frag andere Spieler zum Spiel und beantworte ihre Fragen."
+      },
+      "planetGallery": {
+        "title": "Planetengalerie",
+        "body": "Planeten, die andere Spieler gebaut haben, mit dem Bild zum Importieren ins Spiel."
       },
       "market": {
         "title": "Marktbrett",
@@ -2055,6 +2063,52 @@
       "titleLong": "Die Frage darf bis zu 100 Zeichen lang sein.",
       "body": "Schreib etwas Text.",
       "bodyLong": "Der Text darf bis zu 1.000 Zeichen lang sein."
+    }
+  },
+  "planetGallery": {
+    "title": "Planetengalerie",
+    "pageTitle": "Petit Planet Planetengalerie: von Spielern geteilte Planeten",
+    "lead": "Sieh dir Planeten an, die andere Spieler gebaut haben, und lade ihr Bild herunter, um es ins Spiel zu importieren, oder teile deinen eigenen. Ansehen geht ohne Konto.",
+    "rulesTitle": "Bevor du teilst",
+    "rules": {
+      "own": "Lade nur ein Bild deines eigenen Planeten hoch.",
+      "review": "Jeder Upload wird vom Team der Website geprüft, bevor er in der Galerie erscheint.",
+      "download": "Die Originaldatei wird allen zum Download angeboten, genau so, wie du sie hochgeladen hast.",
+      "cap": "Bis zu 3 Planeten pro Konto. Lösch einen, um einen weiteren zu teilen."
+    },
+    "share": "Deinen Planeten teilen",
+    "signInLead": "Melde dich mit Discord an, um deinen Planeten zu teilen. Du entscheidest, ob dein Name gezeigt wird.",
+    "unavailable": "Das Teilen von Planeten ist gerade nicht verfügbar.",
+    "full": "Du teilst {count} Planeten, mehr geht nicht. Lösch einen, um einen weiteren zu teilen.",
+    "mine": "Deine Planeten: {used} von {max}",
+    "waiting": "Wartet auf Prüfung",
+    "approved": "In der Galerie",
+    "file": "Planetenbild",
+    "fileHint": "PNG, JPEG oder WebP, bis 8 MB. Nimm die Datei genau so, wie das Spiel sie gespeichert hat.",
+    "titleLabel": "Titel",
+    "upload": "Teilen",
+    "uploading": "Wird hochgeladen…",
+    "saved": "Hochgeladen. Es erscheint in der Galerie, sobald das Team es geprüft hat.",
+    "gallery": "Galerie",
+    "count": "{count, plural, one {# Planet} other {# Planeten}}",
+    "loading": "Wird geladen…",
+    "empty": "Noch keine Planeten geteilt. Mach den Anfang.",
+    "emptyFiltered": "Noch keine Planeten von diesem Server.",
+    "back": "Alle Planeten",
+    "notFound": "Diesen Planeten gibt es nicht, oder er wurde entfernt.",
+    "sharedBy": "Geteilt von {name} am {date}",
+    "previewAlt": "Planet: {title}",
+    "download": "Original herunterladen",
+    "downloadNote": "{format}, {width} × {height}, {size}. Das ist die Datei, die der Spieler hochgeladen hat, unverändert.",
+    "approve": "Freigeben",
+    "deleteFailed": "Das hat nicht geklappt. Versuch es noch einmal.",
+    "errors": {
+      "file": "Wähle eine Bilddatei.",
+      "fileType": "Das Bild muss eine PNG-, JPEG- oder WebP-Datei sein.",
+      "fileSize": "Das Bild darf bis zu 8 MB groß sein.",
+      "title": "Gib deinem Planeten einen Titel.",
+      "titleLong": "Der Titel darf bis zu 60 Zeichen lang sein.",
+      "planetNoteLong": "Die Notiz darf bis zu 200 Zeichen lang sein."
     }
   },
   "catchRecords": {

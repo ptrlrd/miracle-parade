@@ -1043,6 +1043,10 @@
       "title": "Sorular",
       "body": "Bir soru ya da cevap yazdığın metni saklar ve sen silene kadar Discord kullanıcı adınla birlikte herkese açıktır. Bir soruyu silmek altındaki cevapları da siler."
     },
+    "planetGallery": {
+      "title": "Gezegen galerisi",
+      "body": "Bir gezegen paylaşımı, yüklediğin görseli, ondan üretilen önizleme ve küçük resmi, ayrıca verdiğin başlığı, notu ve sunucuyu saklar. Herkese açılmadan önce site ekibi inceler. Onaylandıktan sonra özgün dosya, yüklendiği haliyle herkese indirme olarak sunulur; bu yüzden yalnızca kendi gezegenini yükle ve dosyada olmasını istemediğin şeyleri önceden çıkar. Anonim paylaşmadığın sürece Discord kullanıcı adın gösterilir. Bir paylaşımı silmek dosyalarını da siler."
+    },
     "catchRecords": {
       "title": "En büyük avlar",
       "body": "Bir av rekoru canlıyı, boyutu ve adının gösterilip gösterilmeyeceğini saklar. Göstermeyi seçersen Discord kullanıcı adın rekorun yanında görünür; seçmezsen rekor anonim olarak gösterilir. Rekorlarını istediğin zaman silebilirsin."
@@ -1337,6 +1341,10 @@
       "questions": {
         "title": "Sorular",
         "body": "Oyunla ilgili diğer oyunculara soru sor ve onların sorularını cevapla."
+      },
+      "planetGallery": {
+        "title": "Gezegen galerisi",
+        "body": "Diğer oyuncuların kurduğu gezegenler ve oyuna aktarılacak görselleri."
       },
       "market": {
         "title": "Pazar panosu",
@@ -2055,6 +2063,52 @@
       "titleLong": "Soru en fazla 100 karakter olabilir.",
       "body": "Bir şeyler yaz.",
       "bodyLong": "Metin en fazla 1.000 karakter olabilir."
+    }
+  },
+  "planetGallery": {
+    "title": "Gezegen galerisi",
+    "pageTitle": "Petit Planet gezegen galerisi: oyuncuların paylaştığı gezegenler",
+    "lead": "Diğer oyuncuların kurduğu gezegenlere göz at ve oyuna aktarmak için görsellerini indir ya da kendi gezegenini paylaş. Göz atmak için hesap gerekmez.",
+    "rulesTitle": "Paylaşmadan önce",
+    "rules": {
+      "own": "Yalnızca kendi gezegeninin görselini yükle.",
+      "review": "Her yükleme, galeride görünmeden önce site ekibi tarafından kontrol edilir.",
+      "download": "Özgün dosya, yüklediğin haliyle herkese indirme olarak sunulur.",
+      "cap": "Hesap başına en fazla 3 gezegen. Başka bir gezegen paylaşmak için birini sil."
+    },
+    "share": "Gezegenini paylaş",
+    "signInLead": "Gezegenini paylaşmak için Discord ile giriş yap. Adının gösterilip gösterilmeyeceğine sen karar verirsin.",
+    "unavailable": "Gezegen paylaşımı şu anda kullanılamıyor.",
+    "full": "En fazla sayıda, {count} gezegen paylaşıyorsun. Başka bir gezegen paylaşmak için birini sil.",
+    "mine": "Gezegenlerin: {used}/{max}",
+    "waiting": "İnceleme bekliyor",
+    "approved": "Galeride",
+    "file": "Gezegen görseli",
+    "fileHint": "PNG, JPEG veya WebP, en fazla 8 MB. Dosyayı oyunun kaydettiği haliyle kullan.",
+    "titleLabel": "Başlık",
+    "upload": "Paylaş",
+    "uploading": "Yükleniyor…",
+    "saved": "Yüklendi. Site ekibi kontrol ettikten sonra galeride görünecek.",
+    "gallery": "Galeri",
+    "count": "{count, plural, one {# gezegen} other {# gezegen}}",
+    "loading": "Yükleniyor…",
+    "empty": "Henüz paylaşılan gezegen yok. İlk sen ol.",
+    "emptyFiltered": "Bu sunucudan henüz gezegen yok.",
+    "back": "Tüm gezegenler",
+    "notFound": "Bu gezegen yok ya da kaldırılmış.",
+    "sharedBy": "{name} paylaştı, {date}",
+    "previewAlt": "Gezegen: {title}",
+    "download": "Özgün dosyayı indir",
+    "downloadNote": "{format}, {width} × {height}, {size}. Oyuncunun yüklediği dosyadır, değiştirilmemiştir.",
+    "approve": "Onayla",
+    "deleteFailed": "İşlem yapılamadı. Tekrar dene.",
+    "errors": {
+      "file": "Bir görsel dosyası seç.",
+      "fileType": "Görsel PNG, JPEG veya WebP dosyası olmalı.",
+      "fileSize": "Görsel en fazla 8 MB olabilir.",
+      "title": "Gezegenine bir başlık ver.",
+      "titleLong": "Başlık en fazla 60 karakter olabilir.",
+      "planetNoteLong": "Not en fazla 200 karakter olabilir."
     }
   },
   "catchRecords": {

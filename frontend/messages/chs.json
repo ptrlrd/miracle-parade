@@ -1043,6 +1043,10 @@
       "title": "问答",
       "body": "问题和回复会保存你写的文字，并连同你的 Discord 用户名公开显示，直到你删除为止。删除问题也会删除其下的回复。"
     },
+    "planetGallery": {
+      "title": "星球画廊",
+      "body": "星球分享会保存你上传的图片、由它生成的预览图和缩略图，以及你填写的标题、备注和服务器。公开之前会由网站团队审核。通过后，原始文件会按上传的原样提供给所有人下载，因此请只上传你自己的星球，并事先去掉文件中不想公开的内容。除非选择匿名，否则会显示你的 Discord 用户名。删除分享会同时删除其文件。"
+    },
     "catchRecords": {
       "title": "最大捕获纪录",
       "body": "捕获纪录会保存生物、尺寸以及是否显示你的名称。如果选择显示，纪录旁会出现你的 Discord 用户名；否则以匿名显示。你可以随时删除自己的纪录。"
@@ -1337,6 +1341,10 @@
       "questions": {
         "title": "问答",
         "body": "向其他玩家提问并解答他们的问题。"
+      },
+      "planetGallery": {
+        "title": "星球画廊",
+        "body": "其他玩家建造的星球，以及可导入游戏的图片。"
       },
       "market": {
         "title": "行情板",
@@ -2055,6 +2063,52 @@
       "titleLong": "问题最多 100 个字符。",
       "body": "请填写内容。",
       "bodyLong": "内容最多 1,000 个字符。"
+    }
+  },
+  "planetGallery": {
+    "title": "星球画廊",
+    "pageTitle": "Petit Planet 星球画廊：玩家分享的星球",
+    "lead": "浏览其他玩家建造的星球，下载可导入游戏的图片，或分享你自己的星球。浏览无需账号。",
+    "rulesTitle": "分享之前",
+    "rules": {
+      "own": "只能上传你自己星球的图片。",
+      "review": "每次上传都会先由网站团队检查，之后才会出现在画廊中。",
+      "download": "原始文件会按你上传的原样提供给所有人下载。",
+      "cap": "每个账号最多分享 3 个星球。删除一个后才能再分享。"
+    },
+    "share": "分享你的星球",
+    "signInLead": "使用 Discord 登录即可分享星球。是否显示名称由你决定。",
+    "unavailable": "目前无法使用星球分享。",
+    "full": "你已分享 {count} 个星球，达到上限。删除一个后才能再分享。",
+    "mine": "你的星球：{used}/{max}",
+    "waiting": "等待审核",
+    "approved": "已在画廊中",
+    "file": "星球图片",
+    "fileHint": "PNG、JPEG 或 WebP，最大 8 MB。请直接使用游戏保存的原文件。",
+    "titleLabel": "标题",
+    "upload": "分享",
+    "uploading": "正在上传…",
+    "saved": "已上传。网站团队检查后会出现在画廊中。",
+    "gallery": "画廊",
+    "count": "{count, plural, other {# 个星球}}",
+    "loading": "加载中…",
+    "empty": "还没有人分享星球，来做第一个吧。",
+    "emptyFiltered": "该服务器还没有星球。",
+    "back": "全部星球",
+    "notFound": "该星球不存在或已被移除。",
+    "sharedBy": "{name} 于 {date} 分享",
+    "previewAlt": "星球：{title}",
+    "download": "下载原始文件",
+    "downloadNote": "{format}，{width} × {height}，{size}。这是玩家上传的原文件，未作改动。",
+    "approve": "通过",
+    "deleteFailed": "操作失败，请重试。",
+    "errors": {
+      "file": "请选择图片文件。",
+      "fileType": "图片必须是 PNG、JPEG 或 WebP 文件。",
+      "fileSize": "图片最大 8 MB。",
+      "title": "请为你的星球填写标题。",
+      "titleLong": "标题最多 60 个字符。",
+      "planetNoteLong": "备注最多 200 个字符。"
     }
   },
   "catchRecords": {

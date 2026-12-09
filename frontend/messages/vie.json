@@ -1043,6 +1043,10 @@
       "title": "Hỏi đáp",
       "body": "Câu hỏi hoặc câu trả lời lưu nội dung bạn viết và được công khai kèm tên người dùng Discord của bạn cho đến khi bạn xóa. Xóa câu hỏi cũng xóa các câu trả lời bên dưới."
     },
+    "planetGallery": {
+      "title": "Thư viện hành tinh",
+      "body": "Một hành tinh được chia sẻ lưu ảnh bạn tải lên, ảnh xem trước và ảnh thu nhỏ tạo từ ảnh đó, cùng tiêu đề, ghi chú và máy chủ bạn nhập. Nhóm quản trị trang kiểm tra trước khi công khai. Sau khi được duyệt, tệp gốc được cung cấp cho mọi người tải về đúng như lúc tải lên, vì vậy chỉ tải lên hành tinh của chính bạn và bỏ trước những gì bạn không muốn có trong tệp. Tên người dùng Discord của bạn được hiển thị trừ khi bạn đăng ẩn danh. Xóa bài chia sẻ cũng xóa các tệp của nó."
+    },
     "catchRecords": {
       "title": "Kỷ lục bắt được lớn nhất",
       "body": "Kỷ lục bắt được lưu sinh vật, kích thước và lựa chọn có hiện tên bạn hay không. Nếu bạn chọn hiện, tên người dùng Discord của bạn xuất hiện bên cạnh kỷ lục; nếu không, kỷ lục được hiển thị là ẩn danh. Bạn có thể xóa kỷ lục của mình bất cứ lúc nào."
@@ -1337,6 +1341,10 @@
       "questions": {
         "title": "Hỏi đáp",
         "body": "Hỏi người chơi khác về game và trả lời câu hỏi của họ."
+      },
+      "planetGallery": {
+        "title": "Thư viện hành tinh",
+        "body": "Các hành tinh người chơi khác đã xây, kèm ảnh để nhập vào game."
       },
       "market": {
         "title": "Bảng chợ",
@@ -2055,6 +2063,52 @@
       "titleLong": "Câu hỏi dài tối đa 100 ký tự.",
       "body": "Hãy viết nội dung.",
       "bodyLong": "Nội dung dài tối đa 1.000 ký tự."
+    }
+  },
+  "planetGallery": {
+    "title": "Thư viện hành tinh",
+    "pageTitle": "Thư viện hành tinh Petit Planet: các hành tinh người chơi chia sẻ",
+    "lead": "Xem các hành tinh người chơi khác đã xây và tải ảnh về để nhập vào game, hoặc chia sẻ hành tinh của bạn. Xem không cần tài khoản.",
+    "rulesTitle": "Trước khi chia sẻ",
+    "rules": {
+      "own": "Chỉ tải lên ảnh hành tinh của chính bạn.",
+      "review": "Mỗi lượt tải lên đều được nhóm quản trị trang kiểm tra trước khi xuất hiện trong thư viện.",
+      "download": "Tệp gốc được cung cấp cho mọi người tải về, đúng như bạn đã tải lên.",
+      "cap": "Mỗi tài khoản tối đa 3 hành tinh. Xóa một cái để chia sẻ cái khác."
+    },
+    "share": "Chia sẻ hành tinh của bạn",
+    "signInLead": "Đăng nhập bằng Discord để chia sẻ hành tinh. Bạn tự chọn có hiện tên hay không.",
+    "unavailable": "Hiện chưa thể chia sẻ hành tinh.",
+    "full": "Bạn đang chia sẻ {count} hành tinh, đã đạt tối đa. Xóa một cái để chia sẻ cái khác.",
+    "mine": "Hành tinh của bạn: {used}/{max}",
+    "waiting": "Đang chờ duyệt",
+    "approved": "Đã có trong thư viện",
+    "file": "Ảnh hành tinh",
+    "fileHint": "PNG, JPEG hoặc WebP, tối đa 8 MB. Hãy dùng đúng tệp mà game đã lưu.",
+    "titleLabel": "Tiêu đề",
+    "upload": "Chia sẻ",
+    "uploading": "Đang tải lên…",
+    "saved": "Đã tải lên. Hành tinh sẽ xuất hiện trong thư viện sau khi nhóm quản trị kiểm tra.",
+    "gallery": "Thư viện",
+    "count": "{count, plural, other {# hành tinh}}",
+    "loading": "Đang tải…",
+    "empty": "Chưa có hành tinh nào được chia sẻ. Hãy là người đầu tiên.",
+    "emptyFiltered": "Chưa có hành tinh nào từ máy chủ đó.",
+    "back": "Tất cả hành tinh",
+    "notFound": "Hành tinh này không tồn tại hoặc đã bị gỡ.",
+    "sharedBy": "{name} chia sẻ vào {date}",
+    "previewAlt": "Hành tinh: {title}",
+    "download": "Tải tệp gốc",
+    "downloadNote": "{format}, {width} × {height}, {size}. Đây là tệp người chơi đã tải lên, không thay đổi.",
+    "approve": "Duyệt",
+    "deleteFailed": "Không thực hiện được. Hãy thử lại.",
+    "errors": {
+      "file": "Hãy chọn một tệp ảnh.",
+      "fileType": "Ảnh phải là tệp PNG, JPEG hoặc WebP.",
+      "fileSize": "Ảnh tối đa 8 MB.",
+      "title": "Hãy đặt tiêu đề cho hành tinh.",
+      "titleLong": "Tiêu đề dài tối đa 60 ký tự.",
+      "planetNoteLong": "Ghi chú dài tối đa 200 ký tự."
     }
   },
   "catchRecords": {

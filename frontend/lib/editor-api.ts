@@ -153,6 +153,31 @@ async function call<T>(
   return (await response.json()) as T;
 }
 
+async function send<T>(path: string, file: Blob): Promise<T> {
+  const headers: Record<string, string> = {
+    accept: "application/json",
+    "content-type": file.type || "application/octet-stream",
+  };
+  if (csrfToken) headers["x-csrf-token"] = csrfToken;
+  const response = await fetch(path, {
+    method: "POST",
+    headers,
+    credentials: "same-origin",
+    cache: "no-store",
+    body: file,
+  });
+  if (!response.ok) {
+    let message = "";
+    try {
+      const detail = ((await response.json()) as { detail?: unknown } | null)?.detail;
+      if (typeof detail === "string") message = detail;
+    } catch {
+    }
+    throw new ApiError(response.status, message);
+  }
+  return (await response.json()) as T;
+}
+
 const enc = encodeURIComponent;
 
 function query(params: Record<string, string | number | undefined>): string {
@@ -215,6 +240,33 @@ export interface FriendCard extends FriendCardFields {
 
 export interface OwnFriendCard extends FriendCard {
   expiresOn: string;
+}
+
+export interface PlanetShare {
+  id: string;
+  title: string;
+  note: string;
+  server: string;
+  name: string | null;
+  sharedOn: string;
+  width: number;
+  height: number;
+  bytes: number;
+  format: string;
+}
+
+export interface OwnPlanetShare extends PlanetShare {
+  status: "pending" | "approved";
+  anonymous: boolean;
+}
+
+export interface QueuedPlanetShare extends OwnPlanetShare {
+  uploader: string | null;
+}
+
+export interface PlanetShareDetail extends PlanetShare {
+  status: "pending" | "approved";
+  mine: boolean;
 }
 
 export interface QuestionSummary {
@@ -418,6 +470,31 @@ export const editorApi = {
   deleteFriendCard: () => call<{ card: null }>("POST", "/api/editor/friends/mine/delete"),
   removeFriendCard: (cardId: string) =>
     call<{ removed: string }>("POST", `/api/editor/friends/cards/${enc(cardId)}/remove`),
+  planetShares: (params: { server?: string } = {}) =>
+    call<{ shares: PlanetShare[]; limit: number }>("GET", `/api/editor/planets/list${query(params)}`),
+  planetShare: (id: string) => call<PlanetShareDetail>("GET", `/api/editor/planets/${enc(id)}`),
+  myPlanetShares: () =>
+    call<{ shares: OwnPlanetShare[]; max: number; available: boolean }>("GET", "/api/editor/planets/mine"),
+  planetShareQueue: () => call<{ shares: QueuedPlanetShare[] }>("GET", "/api/editor/planets/queue"),
+  uploadPlanetShare: (
+    file: Blob,
+    details: { title: string; note: string; server: string; anonymous: boolean },
+  ) =>
+    send<{ share: OwnPlanetShare }>(
+      `/api/editor/planets/upload${query({
+        title: details.title,
+        note: details.note || undefined,
+        server: details.server,
+        anonymous: details.anonymous ? "true" : undefined,
+      })}`,
+      file,
+    ),
+  deletePlanetShare: (id: string) =>
+    call<{ deleted: string }>("POST", `/api/editor/planets/${enc(id)}/delete`),
+  approvePlanetShare: (id: string) =>
+    call<{ share: OwnPlanetShare }>("POST", `/api/editor/planets/${enc(id)}/approve`),
+  removePlanetShare: (id: string) =>
+    call<{ removed: string }>("POST", `/api/editor/planets/${enc(id)}/remove`),
   questions: (params: { q?: string; offset?: number } = {}) =>
     call<{ questions: QuestionSummary[]; more: boolean; page: number }>(
       "GET",

@@ -6,6 +6,13 @@
       {
         "date": "2026-12-09",
         "title": {
+          "eng": "New Planet gallery: share your planet build and download others to import in the game"
+        },
+        "href": "/tools/planet-gallery"
+      },
+      {
+        "date": "2026-12-09",
+        "title": {
           "eng": "New Questions board: ask other players about the game and answer theirs"
         },
         "href": "/tools/questions"
