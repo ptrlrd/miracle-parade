@@ -1031,6 +1031,10 @@
       "title": "Tableau des amis",
       "body": "Une carte d'ami conserve ce que tu y écris et reste publique jusqu'à son expiration ou jusqu'à ce que tu la supprimes."
     },
+    "codeBoard": {
+      "title": "Codes et groupes",
+      "body": "Une publication sur le tableau Codes et groupes conserve ce que tu y écris et reste publique jusqu'à son expiration ou sa suppression."
+    },
     "marketBoard": {
       "title": "Tableau du marché",
       "body": "Une annonce du marché conserve le code stellaire, le serveur, le nom, les prix des cultures et les articles de boutique que tu publies, et reste publique jusqu'à son expiration au bout de 24 heures ou jusqu'à ce que tu la retires. Publier ne demande aucun compte : ton navigateur garde une clé de modification pour ton annonce, et nous n'en conservons qu'une copie brouillée. Les prix et les articles publiés sont aussi conservés sans le code stellaire ni le nom, afin de pouvoir étudier l'évolution des prix plus tard. Un signalement d'annonce conserve le motif et la note que tu donnes ainsi qu'une clé brouillée qui évite les doublons, pas ton adresse ni ton nom, et il est supprimé avec l'annonce."
@@ -1305,6 +1309,10 @@
       "friends": {
         "title": "Tableau des amis",
         "body": "Partage ton code stellaire et trouve des joueurs à ajouter sur ton serveur."
+      },
+      "codeBoard": {
+        "title": "Codes et groupes",
+        "body": "Codes de plan, invitations d'événement et recherches de groupe des autres joueurs."
       },
       "market": {
         "title": "Tableau du marché",
@@ -1892,6 +1900,63 @@
     "remove": "Retirer",
     "removeYes": "Oui, la retirer",
     "removeFailed": "La carte n'a pas pu être retirée. Réessaie."
+  },
+  "codeBoard": {
+    "title": "Codes et groupes",
+    "pageTitle": "Petit Planet : codes de plan, invitations d'événement et recherche de groupe",
+    "lead": "Partage un code de plan, une invitation à un événement ou un appel à coéquipiers, et découvre ce que les autres joueurs ont publié. La lecture ne demande aucun compte.",
+    "rules": {
+      "one": "Une publication de chaque type par compte. Publier à nouveau la remplace.",
+      "expires": "Les codes de plan restent 30 jours et les recherches de groupe 7 jours. Les invitations disparaissent après leur date de fin, ou après 14 jours si aucune n'est indiquée.",
+      "links": "Seul le champ d'invitation accepte un lien, et il doit commencer par https://. Aucun lien ni mention @ ailleurs.",
+      "shown": "Une publication n'affiche que ce que tu y écris, jamais ton nom Discord."
+    },
+    "kinds": {
+      "blueprint": "Codes de plan",
+      "event": "Invitations",
+      "team": "Groupes"
+    },
+    "kindLabel": "Type de publication",
+    "yours": {
+      "blueprint": "Ton code de plan",
+      "event": "Ton invitation",
+      "team": "Ta recherche de groupe"
+    },
+    "signInLead": "Connecte-toi avec Discord pour publier. Ton nom Discord n'apparaît jamais sur le tableau.",
+    "name": {
+      "blueprint": "Nom du plan",
+      "event": "Nom de l'événement",
+      "team": "But du groupe"
+    },
+    "code": "Code de plan",
+    "codeHint": "De 4 à 40 lettres, chiffres ou tirets.",
+    "invite": "Lien ou code d'invitation",
+    "inviteHint": "Un lien commençant par https://, ou le code à saisir dans le jeu.",
+    "endsOn": "Se termine le (facultatif)",
+    "post": "Publier",
+    "update": "Mettre à jour ma publication",
+    "delete": "Supprimer ma publication",
+    "saved": "Ta publication est sur le tableau.",
+    "deleted": "Ta publication a été supprimée.",
+    "expires": "Sur le tableau jusqu'au {date}.",
+    "errors": {
+      "title": "Donne un nom à la publication.",
+      "titleLong": "Le nom peut faire jusqu'à 60 caractères.",
+      "code": "Un code fait de 4 à 40 lettres, chiffres ou tirets.",
+      "invite": "Saisis un lien commençant par https://, ou un code de 4 à 40 lettres, chiffres ou tirets.",
+      "date": "La date de fin doit être aujourd'hui ou plus tard, et au plus dans 90 jours."
+    },
+    "count": "{count, plural, one {# publication} other {# publications}}",
+    "capped": "Affichage des {count} publications les plus récentes.",
+    "loading": "Chargement des publications…",
+    "empty": "Rien ici pour l'instant. Sois le premier.",
+    "emptyFiltered": "Aucune publication ne correspond. Essaie un autre serveur.",
+    "openLink": "Ouvrir le lien d'invitation :",
+    "ends": "Fin le {date}",
+    "copy": "Copier le code {code}",
+    "removeFailed": "La publication n'a pas pu être retirée. Réessaie.",
+    "toFriends": "Tu cherches des joueurs à ajouter ? Va voir le tableau des amis.",
+    "fromFriends": "Les codes de plan, invitations et recherches de groupe sont sur le tableau Codes et groupes."
   },
   "marketBoard": {
     "title": "Tableau du marché",

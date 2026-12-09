@@ -222,6 +222,29 @@ class FriendCard(Base):
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 
+class CommunityPost(Base):
+    __tablename__ = "community_posts"
+    __table_args__ = (
+        UniqueConstraint("user_id", "kind", name="uq_community_posts_owner_kind"),
+        CheckConstraint("kind IN ('blueprint', 'event', 'team')", name="ck_community_posts_kind"),
+        Index("ix_community_posts_listing", "kind", "expires_at", "saved_at"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=_uuid)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    kind: Mapped[str] = mapped_column(Text)
+    title: Mapped[str] = mapped_column(Text)
+    code: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    link: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    server: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    star_code: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    note: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    ends_on: Mapped[date | None] = mapped_column(Date)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    saved_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
 class MarketListing(Base):
     __tablename__ = "market_listings"
     __table_args__ = (

@@ -1031,6 +1031,10 @@
       "title": "Papan teman",
       "body": "Kartu teman menyimpan apa yang kamu ketik di dalamnya dan bersifat publik sampai kedaluwarsa atau kamu hapus."
     },
+    "codeBoard": {
+      "title": "Kode dan grup",
+      "body": "Kiriman di papan Kode dan grup menyimpan apa yang kamu tulis dan bersifat publik sampai kedaluwarsa atau kamu hapus."
+    },
     "marketBoard": {
       "title": "Papan pasar",
       "body": "Postingan pasar menyimpan Star Code, server, nama, harga tanaman panen, dan barang toko yang kamu posting, dan bersifat publik sampai kedaluwarsa setelah 24 jam atau kamu hapus. Memposting tidak perlu akun: browsermu menyimpan kunci edit untuk postinganmu, dan kami hanya menyimpan salinan teracak dari kunci itu. Harga dan barang toko yang diposting juga disimpan tanpa Star Code atau nama, agar tren harga bisa dipelajari nanti. Laporan atas sebuah postingan menyimpan alasan dan catatan yang kamu berikan serta kunci teracak untuk mencegah laporan berulang, bukan alamat atau namamu, dan dihapus bersama postingannya."
@@ -1305,6 +1309,10 @@
       "friends": {
         "title": "Papan teman",
         "body": "Bagikan Star Code-mu dan temukan pemain untuk ditambahkan di servermu."
+      },
+      "codeBoard": {
+        "title": "Kode dan grup",
+        "body": "Kode cetak biru, undangan event, dan ajakan main bareng dari pemain lain."
       },
       "market": {
         "title": "Papan pasar",
@@ -1892,6 +1900,63 @@
     "remove": "Hapus",
     "removeYes": "Ya, hapus",
     "removeFailed": "Kartu tidak bisa dihapus. Coba lagi."
+  },
+  "codeBoard": {
+    "title": "Kode dan grup",
+    "pageTitle": "Petit Planet: kode cetak biru, undangan event, dan ajakan main bareng",
+    "lead": "Bagikan kode cetak biru, undangan event, atau ajakan mencari teman main, dan lihat kiriman pemain lain. Membaca papan tidak perlu akun.",
+    "rules": {
+      "one": "Satu kiriman per jenis untuk tiap akun. Mengirim lagi akan menggantinya.",
+      "expires": "Kode cetak biru tampil 30 hari dan ajakan main bareng 7 hari. Undangan event turun setelah tanggal berakhirnya, atau setelah 14 hari jika tidak diisi.",
+      "links": "Hanya kolom undangan event yang menerima tautan, dan harus diawali https://. Tidak boleh ada tautan atau @ di tempat lain.",
+      "shown": "Kiriman hanya menampilkan apa yang kamu tulis, tidak pernah nama Discord-mu."
+    },
+    "kinds": {
+      "blueprint": "Kode cetak biru",
+      "event": "Undangan event",
+      "team": "Main bareng"
+    },
+    "kindLabel": "Jenis kiriman",
+    "yours": {
+      "blueprint": "Kode cetak birumu",
+      "event": "Undangan event-mu",
+      "team": "Ajakan main barengmu"
+    },
+    "signInLead": "Masuk dengan Discord untuk mengirim. Nama Discord-mu tidak pernah ditampilkan di papan.",
+    "name": {
+      "blueprint": "Nama cetak biru",
+      "event": "Nama event",
+      "team": "Tujuan grup"
+    },
+    "code": "Kode cetak biru",
+    "codeHint": "4 sampai 40 huruf, angka, atau tanda hubung.",
+    "invite": "Tautan atau kode undangan",
+    "inviteHint": "Tautan yang diawali https://, atau kode yang dimasukkan di dalam game.",
+    "endsOn": "Berakhir pada (opsional)",
+    "post": "Kirim",
+    "update": "Perbarui kirimanku",
+    "delete": "Hapus kirimanku",
+    "saved": "Kirimanmu sudah ada di papan.",
+    "deleted": "Kirimanmu sudah dihapus.",
+    "expires": "Tampil di papan sampai {date}.",
+    "errors": {
+      "title": "Beri nama kirimanmu.",
+      "titleLong": "Nama maksimal 60 karakter.",
+      "code": "Kode terdiri dari 4 sampai 40 huruf, angka, atau tanda hubung.",
+      "invite": "Masukkan tautan yang diawali https://, atau kode 4 sampai 40 huruf, angka, atau tanda hubung.",
+      "date": "Tanggal berakhir harus hari ini atau setelahnya, paling lama 90 hari ke depan."
+    },
+    "count": "{count, plural, other {# kiriman}}",
+    "capped": "Menampilkan {count} kiriman terbaru.",
+    "loading": "Memuat kiriman…",
+    "empty": "Belum ada kiriman di sini. Jadilah yang pertama.",
+    "emptyFiltered": "Tidak ada kiriman yang cocok. Coba server lain.",
+    "openLink": "Buka tautan undangan:",
+    "ends": "Berakhir {date}",
+    "copy": "Salin kode {code}",
+    "removeFailed": "Kiriman tidak bisa dihapus. Coba lagi.",
+    "toFriends": "Mencari pemain untuk ditambahkan? Lihat papan teman.",
+    "fromFriends": "Kode cetak biru, undangan event, dan ajakan main bareng ada di papan Kode dan grup."
   },
   "marketBoard": {
     "title": "Papan pasar",

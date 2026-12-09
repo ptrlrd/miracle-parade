@@ -1031,6 +1031,10 @@
       "title": "Arkadaş panosu",
       "body": "Arkadaş kartı, üzerine yazdıklarını saklar ve süresi dolana ya da sen silene kadar herkese açıktır."
     },
+    "codeBoard": {
+      "title": "Kodlar ve gruplar",
+      "body": "Kodlar ve gruplar panosundaki bir gönderi, yazdıklarını saklar ve süresi dolana ya da sen silene kadar herkese açıktır."
+    },
     "marketBoard": {
       "title": "Pazar panosu",
       "body": "Pazar ilanı, paylaştığın Yıldız Kodunu, sunucuyu, adı, mahsul fiyatlarını ve dükkan eşyalarını saklar; 24 saat sonra süresi dolana ya da sen kaldırana kadar herkese açıktır. Paylaşmak için hesap gerekmez: tarayıcın ilanın için bir düzenleme anahtarı saklar, biz ise bu anahtarın yalnızca karıştırılmış bir kopyasını tutarız. Paylaşılan fiyatlar ve dükkan eşyaları, fiyat eğilimleri ileride incelenebilsin diye Yıldız Kodu ve ad olmadan da saklanır. Bir ilan bildirimi, verdiğin nedeni ve notu ve tekrar bildirimi önleyen karıştırılmış bir anahtarı saklar; adresini ya da adını saklamaz ve ilanla birlikte silinir."
@@ -1305,6 +1309,10 @@
       "friends": {
         "title": "Arkadaş panosu",
         "body": "Yıldız Kodunu paylaş ve sunucunda ekleyebileceğin oyuncuları bul."
+      },
+      "codeBoard": {
+        "title": "Kodlar ve gruplar",
+        "body": "Diğer oyunculardan plan kodları, etkinlik davetleri ve takım arama gönderileri."
       },
       "market": {
         "title": "Pazar panosu",
@@ -1892,6 +1900,63 @@
     "remove": "Kaldır",
     "removeYes": "Evet, kaldır",
     "removeFailed": "Kart kaldırılamadı. Tekrar dene."
+  },
+  "codeBoard": {
+    "title": "Kodlar ve gruplar",
+    "pageTitle": "Petit Planet: plan kodları, etkinlik davetleri ve takım arama",
+    "lead": "Bir plan kodu, etkinlik daveti ya da takım arkadaşı çağrısı paylaş ve diğer oyuncuların paylaşımlarına bak. Panoyu okumak için hesap gerekmez.",
+    "rules": {
+      "one": "Her hesap, her türden tek bir gönderi paylaşabilir. Yeniden paylaşmak öncekinin yerini alır.",
+      "expires": "Plan kodları 30 gün, takım arama gönderileri 7 gün kalır. Etkinlik davetleri bitiş tarihinden sonra, tarih verilmemişse 14 gün sonra kaldırılır.",
+      "links": "Yalnızca etkinlik daveti alanına bağlantı yazılabilir ve https:// ile başlamalıdır. Başka hiçbir yerde bağlantı veya @ bahsetmesi olamaz.",
+      "shown": "Gönderide yalnızca yazdıkların görünür, Discord adın asla görünmez."
+    },
+    "kinds": {
+      "blueprint": "Plan kodları",
+      "event": "Etkinlik davetleri",
+      "team": "Takım arama"
+    },
+    "kindLabel": "Gönderi türü",
+    "yours": {
+      "blueprint": "Plan kodun",
+      "event": "Etkinlik davetin",
+      "team": "Takım arama gönderin"
+    },
+    "signInLead": "Paylaşmak için Discord ile giriş yap. Discord adın panoda asla gösterilmez.",
+    "name": {
+      "blueprint": "Plan adı",
+      "event": "Etkinlik adı",
+      "team": "Grup ne için"
+    },
+    "code": "Plan kodu",
+    "codeHint": "4 ila 40 harf, rakam veya tire.",
+    "invite": "Bağlantı veya davet kodu",
+    "inviteHint": "https:// ile başlayan bir bağlantı ya da oyunda girilen kod.",
+    "endsOn": "Bitiş tarihi (isteğe bağlı)",
+    "post": "Paylaş",
+    "update": "Gönderimi güncelle",
+    "delete": "Gönderimi sil",
+    "saved": "Gönderin panoda.",
+    "deleted": "Gönderin silindi.",
+    "expires": "{date} tarihine kadar panoda.",
+    "errors": {
+      "title": "Gönderiye bir ad ver.",
+      "titleLong": "Ad en fazla 60 karakter olabilir.",
+      "code": "Kod 4 ila 40 harf, rakam veya tireden oluşur.",
+      "invite": "https:// ile başlayan bir bağlantı ya da 4 ila 40 harf, rakam veya tireden oluşan bir kod gir.",
+      "date": "Bitiş tarihi bugün veya sonrası olmalı ve en fazla 90 gün ileride olabilir."
+    },
+    "count": "{count, plural, one {# gönderi} other {# gönderi}}",
+    "capped": "En yeni {count} gönderi gösteriliyor.",
+    "loading": "Gönderiler yükleniyor…",
+    "empty": "Burada henüz bir şey yok. İlk paylaşan sen ol.",
+    "emptyFiltered": "Eşleşen gönderi yok. Başka bir sunucu dene.",
+    "openLink": "Davet bağlantısını aç:",
+    "ends": "{date} tarihinde bitiyor",
+    "copy": "{code} kodunu kopyala",
+    "removeFailed": "Gönderi kaldırılamadı. Tekrar dene.",
+    "toFriends": "Eklenecek oyuncu mu arıyorsun? Arkadaş panosuna bak.",
+    "fromFriends": "Plan kodları, etkinlik davetleri ve takım arama gönderileri Kodlar ve gruplar panosunda."
   },
   "marketBoard": {
     "title": "Pazar panosu",
