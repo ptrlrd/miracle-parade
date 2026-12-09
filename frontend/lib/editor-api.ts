@@ -266,6 +266,28 @@ export interface OwnMarketListing extends Omit<MarketListingFields, "shop"> {
   expiresAt: string;
   cropsExpired: boolean;
   shopExpired: boolean;
+  hidden: boolean;
+}
+
+export const MARKET_REPORT_REASONS = [
+  "wrong_price",
+  "wrong_items",
+  "bad_code",
+  "offensive_name",
+  "other",
+] as const;
+export type MarketReportReason = (typeof MARKET_REPORT_REASONS)[number];
+
+export interface ReportedListing {
+  listingId: string;
+  starCode: string;
+  server: string;
+  name: string;
+  crops: string[];
+  shop: string[];
+  savedAt: string;
+  hidden: boolean;
+  reports: { reason: MarketReportReason; note: string; createdAt: string }[];
 }
 
 const MARKET_TOKEN_HEADER = "x-market-token";
@@ -293,6 +315,19 @@ export const editorApi = {
     ),
   deleteMarketListing: (token: string) =>
     call<{ listing: null }>("POST", "/api/editor/market/mine/delete", {}, marketToken(token)),
+  reportMarketListing: (listingId: string, body: { reason: MarketReportReason; note: string }) =>
+    call<{ reported: string }>(
+      "POST",
+      `/api/editor/market/listings/${enc(listingId)}/report`,
+      body,
+    ),
+  marketReports: () =>
+    call<{ listings: ReportedListing[]; hideAt: number }>("GET", "/api/editor/market/reports"),
+  dismissMarketReports: (listingId: string) =>
+    call<{ dismissed: string }>(
+      "POST",
+      `/api/editor/market/listings/${enc(listingId)}/dismiss-reports`,
+    ),
   removeMarketListing: (listingId: string) =>
     call<{ removed: string }>("POST", `/api/editor/market/listings/${enc(listingId)}/remove`),
   friendCards: (params: { server?: string; galaxy?: string } = {}) =>

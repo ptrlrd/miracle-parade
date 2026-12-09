@@ -1014,7 +1014,7 @@
     },
     "marketBoard": {
       "title": "Tableau du marché",
-      "body": "Une annonce du marché conserve le code stellaire, le serveur, le nom, les prix des cultures et les articles de boutique que tu publies, et reste publique jusqu'à son expiration au bout de 24 heures ou jusqu'à ce que tu la retires. Publier ne demande aucun compte : ton navigateur garde une clé de modification pour ton annonce, et nous n'en conservons qu'une copie brouillée. Les prix et les articles publiés sont aussi conservés sans le code stellaire ni le nom, afin de pouvoir étudier l'évolution des prix plus tard."
+      "body": "Une annonce du marché conserve le code stellaire, le serveur, le nom, les prix des cultures et les articles de boutique que tu publies, et reste publique jusqu'à son expiration au bout de 24 heures ou jusqu'à ce que tu la retires. Publier ne demande aucun compte : ton navigateur garde une clé de modification pour ton annonce, et nous n'en conservons qu'une copie brouillée. Les prix et les articles publiés sont aussi conservés sans le code stellaire ni le nom, afin de pouvoir étudier l'évolution des prix plus tard. Un signalement d'annonce conserve le motif et la note que tu donnes ainsi qu'une clé brouillée qui évite les doublons, pas ton adresse ni ton nom, et il est supprimé avec l'annonce."
     }
   },
   "about": {
@@ -1934,7 +1934,8 @@
       "summary": "Prix des cultures : {crops} · Articles de boutique : {goods}",
       "cropsExpired": "Les prix de la bourse verte ont changé depuis ta publication. Mets ton annonce à jour pour les afficher de nouveau.",
       "shopExpired": "La Boutique de Glenn a été réapprovisionnée depuis ta publication. Mets ton annonce à jour avec les articles du jour.",
-      "remove": "Retirer mon annonce"
+      "remove": "Retirer mon annonce",
+      "hidden": "Ton annonce est masquée pendant qu'un modérateur examine les signalements."
     },
     "board": {
       "title": "Le marché du jour",
@@ -1985,6 +1986,30 @@
       "lower": "Baisser le prix de {name}",
       "raise": "Augmenter le prix de {name}",
       "otherCrops": "Ajouter une autre culture"
+    },
+    "report": {
+      "open": "Signaler cette annonce",
+      "legend": "Quel est le problème ?",
+      "reasons": {
+        "wrong_price": "Un prix est faux",
+        "wrong_items": "Les articles de boutique sont faux",
+        "bad_code": "Le code stellaire ne fonctionne pas",
+        "offensive_name": "Le nom est offensant",
+        "other": "Autre chose"
+      },
+      "note": "Note (facultatif)",
+      "send": "Envoyer le signalement",
+      "pick": "Choisis ce qui ne va pas.",
+      "thanks": "Merci, c'est signalé",
+      "done": "Signalé",
+      "slow": "Trop de signalements. Réessaie plus tard.",
+      "admin": {
+        "title": "Signalements",
+        "empty": "Aucun signalement en attente.",
+        "dismiss": "Rejeter les signalements",
+        "hidden": "Masquée",
+        "count": "{count, plural, one {# signalement} other {# signalements}}"
+      }
     }
   },
   "starseaCall": {

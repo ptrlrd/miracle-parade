@@ -74,6 +74,38 @@ def friend_card_message(card: dict[str, Any], frontend_url: str) -> dict[str, An
     return {"content": "\n".join(lines), "allowed_mentions": {"parse": []}}
 
 
+REPORT_REASONS = {
+    "wrong_price": "wrong price",
+    "wrong_items": "wrong items",
+    "bad_code": "Star Code does not work",
+    "offensive_name": "offensive name",
+    "other": "other",
+}
+
+
+def _plain(text: str, limit: int = LIMIT) -> str:
+    return _clip(text, limit).replace("`", "'").replace("@", "@\u200b")
+
+
+def market_report_message(report: dict[str, Any], frontend_url: str) -> dict[str, Any]:
+    name = _plain(report["name"], 40) or "no name"
+    reason = REPORT_REASONS.get(report["reason"], "other")
+    lines = [
+        f"Market listing reported ({reason}): **{name}** ({report['server']}), "
+        f"Star Code `{_plain(report['starCode'], 30)}`."
+    ]
+    if report["note"]:
+        lines.append(f"> {_plain(report['note'])}")
+    if report["crops"]:
+        lines.append(f"Crops: {_plain(', '.join(report['crops']), 400)}")
+    if report["shop"]:
+        lines.append(f"Shop: {_plain(', '.join(report['shop']), 600)}")
+    state = "hidden until an admin reviews it" if report["hidden"] else "still visible"
+    lines.append(f"Reports: {report['reports']} ({state}).")
+    lines.append(f"Review: {frontend_url.rstrip('/')}/market#reports")
+    return {"content": "\n".join(lines), "allowed_mentions": {"parse": []}}
+
+
 def send(payload: dict[str, Any]) -> None:
     url = get_settings().discord_review_webhook_url
     if not url:

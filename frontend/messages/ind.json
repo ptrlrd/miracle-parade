@@ -1014,7 +1014,7 @@
     },
     "marketBoard": {
       "title": "Papan pasar",
-      "body": "Postingan pasar menyimpan Star Code, server, nama, harga tanaman panen, dan barang toko yang kamu posting, dan bersifat publik sampai kedaluwarsa setelah 24 jam atau kamu hapus. Memposting tidak perlu akun: browsermu menyimpan kunci edit untuk postinganmu, dan kami hanya menyimpan salinan teracak dari kunci itu. Harga dan barang toko yang diposting juga disimpan tanpa Star Code atau nama, agar tren harga bisa dipelajari nanti."
+      "body": "Postingan pasar menyimpan Star Code, server, nama, harga tanaman panen, dan barang toko yang kamu posting, dan bersifat publik sampai kedaluwarsa setelah 24 jam atau kamu hapus. Memposting tidak perlu akun: browsermu menyimpan kunci edit untuk postinganmu, dan kami hanya menyimpan salinan teracak dari kunci itu. Harga dan barang toko yang diposting juga disimpan tanpa Star Code atau nama, agar tren harga bisa dipelajari nanti. Laporan atas sebuah postingan menyimpan alasan dan catatan yang kamu berikan serta kunci teracak untuk mencegah laporan berulang, bukan alamat atau namamu, dan dihapus bersama postingannya."
     }
   },
   "about": {
@@ -1934,7 +1934,8 @@
       "summary": "Harga tanaman panen: {crops} · Barang toko: {goods}",
       "cropsExpired": "Harga Greenmarket sudah berubah sejak kamu memposting. Perbarui postinganmu agar tampil lagi.",
       "shopExpired": "Glenn's Goods sudah berganti stok sejak kamu memposting. Perbarui postinganmu untuk menampilkan barang hari ini.",
-      "remove": "Hapus postinganku"
+      "remove": "Hapus postinganku",
+      "hidden": "Postinganmu disembunyikan selama moderator meninjau laporan."
     },
     "board": {
       "title": "Pasar hari ini",
@@ -1985,6 +1986,30 @@
       "lower": "Turunkan harga {name}",
       "raise": "Naikkan harga {name}",
       "otherCrops": "Tambah tanaman panen lain"
+    },
+    "report": {
+      "open": "Laporkan postingan ini",
+      "legend": "Apa yang salah?",
+      "reasons": {
+        "wrong_price": "Harganya salah",
+        "wrong_items": "Barang tokonya salah",
+        "bad_code": "Star Code tidak berfungsi",
+        "offensive_name": "Namanya tidak pantas",
+        "other": "Lainnya"
+      },
+      "note": "Catatan (opsional)",
+      "send": "Kirim laporan",
+      "pick": "Pilih apa yang salah.",
+      "thanks": "Terima kasih, sudah dilaporkan",
+      "done": "Dilaporkan",
+      "slow": "Terlalu banyak laporan. Coba lagi nanti.",
+      "admin": {
+        "title": "Laporan",
+        "empty": "Tidak ada laporan terbuka.",
+        "dismiss": "Tolak laporan",
+        "hidden": "Disembunyikan",
+        "count": "{count, plural, other {# laporan}}"
+      }
     }
   },
   "starseaCall": {

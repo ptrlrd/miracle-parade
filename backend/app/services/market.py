@@ -13,11 +13,18 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
-from app.models import Dataset, Entity, MarketListing, MarketObservation
+from app.models import Dataset, Entity, MarketListing, MarketObservation, MarketReport
 from app.security import new_token, sha256
 from app.serialize import public_condition
 from app.services import datatables
-from app.services.editing import SCOPE_MARKET, Actor, Forbidden, Invalid, NotFound
+from app.services.editing import (
+    SCOPE_MARKET,
+    Actor,
+    Conflict,
+    Forbidden,
+    Invalid,
+    NotFound,
+)
 from app.services.friends import NAME_MAX, SERVERS, clean_star_code, clean_text
 from app.services.stats import require_admin
 
@@ -52,6 +59,12 @@ ALWAYS_STOCKED = "always in stock"
 ICON_PREFIX = "https://cdn.miracleparade.com/"
 ICON_MAX = 300
 HISTORY_KINDS = ("crop", "shop")
+REPORT_REASONS = ("wrong_price", "wrong_items", "bad_code", "offensive_name", "other")
+REPORT_NOTE_MAX = 200
+REPORTS_TO_HIDE = 3
+REPORTS_PER_MINUTE = 5
+REPORTS_PER_DAY = 20
+REPORT_LIST_LIMIT = 200
 HISTORY_LIMIT = 1000
 HISTORY_MAX = 5000
 HISTORY_WINDOWS = 2000
@@ -697,13 +710,24 @@ def own_payload(session: Session, listing: MarketListing) -> dict[str, Any]:
     payload = listing_payload(listing, market_data(session).crops, now)
     return {
         **payload,
+        "hidden": report_count(session, listing.id) >= REPORTS_TO_HIDE,
         "cropsExpired": bool(listing.crops) and not payload["crops"],
         "shopExpired": bool(listing.shop) and not _shop_is_current(listing, now),
     }
 
 
+def _hidden_listings() -> Any:
+    return (
+        select(MarketReport.listing_id)
+        .group_by(MarketReport.listing_id)
+        .having(func.count() >= REPORTS_TO_HIDE)
+    )
+
+
 def _live(session: Session, server: str | None, now: datetime) -> Any:
-    query = select(MarketListing).where(MarketListing.expires_at > now)
+    query = select(MarketListing).where(
+        MarketListing.expires_at > now, MarketListing.id.not_in(_hidden_listings())
+    )
     if server:
         query = query.where(MarketListing.server == server)
     return query.order_by(MarketListing.saved_at.desc(), MarketListing.id)
@@ -852,6 +876,144 @@ def remove_listing(session: Session, actor: Actor, listing_id: uuid.UUID) -> Non
         star_code,
         owner.kind,
         account,
+        actor.user_id,
+        datetime.now(UTC).isoformat(timespec="seconds"),
+    )
+
+
+def reporter_hash(key: str) -> str:
+    secret = get_settings().secret_key.encode()
+    return hmac.new(secret, f"market-report:{key}".encode(), hashlib.sha256).hexdigest()
+
+
+def report_count(session: Session, listing_id: uuid.UUID) -> int:
+    return (
+        session.scalar(
+            select(func.count())
+            .select_from(MarketReport)
+            .where(MarketReport.listing_id == listing_id)
+        )
+        or 0
+    )
+
+
+def _reportable(session: Session, listing_id: uuid.UUID) -> MarketListing:
+    listing = session.get(MarketListing, listing_id)
+    if listing is None or listing.expires_at <= datetime.now(UTC):
+        raise NotFound("No such listing.")
+    return listing
+
+
+def _item_names(session: Session, listing: MarketListing) -> tuple[list[str], list[str]]:
+    data = market_data(session)
+    stock = _stock(listing)
+    sold = _public_entities(session, {key for key, _price in stock})
+    crops = [
+        f"{data.crops[crop['id']].name['eng']} {crop['price']}"
+        for crop in listing.crops
+        if isinstance(crop, dict) and crop.get("id") in data.crops
+    ]
+    shop = [
+        ((sold[key].name or {}).get("eng") or key) + (f" {price}" if price is not None else "")
+        for key, price in stock
+        if key in sold
+    ]
+    return crops, shop
+
+
+def report_listing(
+    session: Session,
+    listing_id: uuid.UUID,
+    *,
+    reporter: str,
+    owners: list[Owner],
+    reason: str,
+    note: str,
+) -> dict[str, Any]:
+    if reason not in REPORT_REASONS:
+        raise Invalid("Pick a reason.")
+    cleaned = clean_text(note, REPORT_NOTE_MAX, "note")
+    listing = _reportable(session, listing_id)
+    mine = Owner(listing.user_id, listing.token_hash, listing.owner_ref_hash)
+    if mine in owners:
+        raise Invalid("You cannot report your own listing.")
+    key = reporter_hash(reporter)
+    known = session.scalar(
+        select(MarketReport.id).where(
+            MarketReport.listing_id == listing_id, MarketReport.reporter_hash == key
+        )
+    )
+    if known is not None:
+        raise Conflict("You already reported this listing.")
+    session.add(
+        MarketReport(
+            id=uuid.uuid4(),
+            listing_id=listing_id,
+            reason=reason,
+            note=cleaned,
+            reporter_hash=key,
+            created_at=datetime.now(UTC),
+        )
+    )
+    session.flush()
+    count = report_count(session, listing_id)
+    crops, shop = _item_names(session, listing)
+    return {
+        "listingId": str(listing.id),
+        "reason": reason,
+        "note": cleaned,
+        "starCode": listing.star_code,
+        "server": listing.server,
+        "name": listing.name,
+        "crops": crops,
+        "shop": shop,
+        "reports": count,
+        "hidden": count >= REPORTS_TO_HIDE,
+    }
+
+
+def open_reports(session: Session, actor: Actor) -> dict[str, Any]:
+    require_admin(actor)
+    now = datetime.now(UTC)
+    rows = session.execute(
+        select(MarketReport, MarketListing)
+        .join(MarketListing, MarketListing.id == MarketReport.listing_id)
+        .where(MarketListing.expires_at > now)
+        .order_by(MarketReport.created_at.desc())
+        .limit(REPORT_LIST_LIMIT)
+    ).all()
+    grouped: dict[uuid.UUID, dict[str, Any]] = {}
+    for report, listing in rows:
+        entry = grouped.get(listing.id)
+        if entry is None:
+            crops, shop = _item_names(session, listing)
+            entry = grouped[listing.id] = {
+                "listingId": str(listing.id),
+                "starCode": listing.star_code,
+                "server": listing.server,
+                "name": listing.name,
+                "crops": crops,
+                "shop": shop,
+                "savedAt": _stamp(listing.saved_at),
+                "reports": [],
+            }
+        entry["reports"].append(
+            {"reason": report.reason, "note": report.note, "createdAt": _stamp(report.created_at)}
+        )
+    listings = list(grouped.values())
+    for entry in listings:
+        entry["hidden"] = len(entry["reports"]) >= REPORTS_TO_HIDE
+    return {"listings": listings, "hideAt": REPORTS_TO_HIDE}
+
+
+def dismiss_reports(session: Session, actor: Actor, listing_id: uuid.UUID) -> None:
+    require_admin(actor)
+    if session.get(MarketListing, listing_id) is None:
+        raise NotFound("No such listing.")
+    session.execute(delete(MarketReport).where(MarketReport.listing_id == listing_id))
+    logger.warning(
+        "reports on market listing %s dismissed by admin %s at %s",
+        listing_id,
         actor.user_id,
         datetime.now(UTC).isoformat(timespec="seconds"),
     )

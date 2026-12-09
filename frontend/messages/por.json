@@ -1014,7 +1014,7 @@
     },
     "marketBoard": {
       "title": "Mural do mercado",
-      "body": "Um anúncio do mercado guarda o Código Estelar, o servidor, o nome, os preços das plantações e os itens de loja que você publica, e fica público até expirar após 24 horas ou até você removê-lo. Publicar não exige conta: seu navegador guarda uma chave de edição do seu anúncio, e nós armazenamos apenas uma cópia embaralhada dessa chave. Os preços e itens publicados também são guardados sem o Código Estelar nem o nome, para que a evolução dos preços possa ser estudada depois."
+      "body": "Um anúncio do mercado guarda o Código Estelar, o servidor, o nome, os preços das plantações e os itens de loja que você publica, e fica público até expirar após 24 horas ou até você removê-lo. Publicar não exige conta: seu navegador guarda uma chave de edição do seu anúncio, e nós armazenamos apenas uma cópia embaralhada dessa chave. Os preços e itens publicados também são guardados sem o Código Estelar nem o nome, para que a evolução dos preços possa ser estudada depois. Uma denúncia de anúncio guarda o motivo e a nota que você informar e uma chave embaralhada que evita denúncias repetidas, não o seu endereço nem o seu nome, e é apagada com o anúncio."
     }
   },
   "about": {
@@ -1934,7 +1934,8 @@
       "summary": "Preços de plantações: {crops} · Itens de loja: {goods}",
       "cropsExpired": "Os preços da Feira Verde mudaram desde que você publicou. Atualize seu anúncio para que voltem a aparecer.",
       "shopExpired": "A Loja do Glenn foi reabastecida desde que você publicou. Atualize seu anúncio com os itens de hoje.",
-      "remove": "Remover meu anúncio"
+      "remove": "Remover meu anúncio",
+      "hidden": "Seu anúncio está oculto enquanto um moderador analisa as denúncias."
     },
     "board": {
       "title": "Mercado de hoje",
@@ -1985,6 +1986,30 @@
       "lower": "Baixar o preço de {name}",
       "raise": "Aumentar o preço de {name}",
       "otherCrops": "Adicionar outra plantação"
+    },
+    "report": {
+      "open": "Denunciar este anúncio",
+      "legend": "O que está errado?",
+      "reasons": {
+        "wrong_price": "Um preço está errado",
+        "wrong_items": "Os itens de loja estão errados",
+        "bad_code": "O Código Estelar não funciona",
+        "offensive_name": "O nome é ofensivo",
+        "other": "Outra coisa"
+      },
+      "note": "Nota (opcional)",
+      "send": "Enviar denúncia",
+      "pick": "Escolha o que está errado.",
+      "thanks": "Obrigado, denunciado",
+      "done": "Denunciado",
+      "slow": "Denúncias demais. Tente de novo mais tarde.",
+      "admin": {
+        "title": "Denúncias",
+        "empty": "Nenhuma denúncia pendente.",
+        "dismiss": "Descartar denúncias",
+        "hidden": "Oculto",
+        "count": "{count, plural, one {# denúncia} other {# denúncias}}"
+      }
     }
   },
   "starseaCall": {

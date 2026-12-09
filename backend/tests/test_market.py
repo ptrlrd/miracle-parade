@@ -4,8 +4,8 @@ from datetime import UTC, datetime, timedelta
 import pytest
 from sqlalchemy import select, update
 
-from app.models import MarketListing, MarketObservation, User
-from app.services import market, push
+from app.models import MarketListing, MarketObservation, MarketReport, User
+from app.services import market, notify, push
 from app.services.editing import SCOPE_COLLECTIONS, SCOPE_MARKET
 from app.services.importer import import_data
 
@@ -1117,3 +1117,234 @@ def test_history_records_the_posted_shop_price(anon, db, stocked):
         ("europe", "shop", "furniture.star-lamp", 250),
         ("europe", "crop", "tomato", 40),
     ]
+
+
+def report(who, listing_id, ip=None, **body):
+    payload = {"reason": "wrong_price", **body}
+    url = f"{BASE}/listings/{listing_id}/report"
+    if ip:
+        return who.post(url, json=payload, headers={"X-Real-IP": ip})
+    return who.post(url, json=payload)
+
+
+@pytest.fixture()
+def sent(monkeypatch):
+    messages = []
+    monkeypatch.setattr(notify, "send", messages.append)
+    return messages
+
+
+def test_anyone_reports_a_listing_and_the_channel_hears(anon, db, stocked, sent):
+    listing = post(anon, ip="10.0.0.1", name="Mochi").json()["listing"]
+    done = report(
+        anon, listing["id"], ip="10.0.0.2", reason="bad_code", note="  Code  does not work "
+    )
+    assert done.status_code == 200, done.text
+    assert done.json() == {"reported": listing["id"]}
+    stored = db.scalars(select(MarketReport)).one()
+    assert (stored.reason, stored.note) == ("bad_code", "Code does not work")
+    assert stored.reporter_hash == market.reporter_hash("ip:10.0.0.2")
+    assert "10.0.0.2" not in stored.reporter_hash
+    assert len(listed(anon)) == 1
+
+    assert len(sent) == 1
+    content = sent[0]["content"]
+    for part in (
+        "Star Code does not work",
+        "ABCD-1234",
+        "Mochi",
+        "europe",
+        "Code does not work",
+        "Tomato 40",
+        "Star Lamp",
+        "Reports: 1 (still visible)",
+        "http://frontend.test/market#reports",
+    ):
+        assert part in content, part
+    assert sent[0]["allowed_mentions"] == {"parse": []}
+    assert "10.0.0.2" not in content and stored.reporter_hash not in content
+
+
+def test_report_message_neutralizes_mentions_and_clips():
+    message = notify.market_report_message(
+        {
+            "reason": "offensive_name",
+            "note": "@everyone look `here`",
+            "starCode": "ABCD-1234",
+            "server": "asia",
+            "name": "@here",
+            "crops": [],
+            "shop": ["Lamp 300"] * 200,
+            "reports": 3,
+            "hidden": True,
+        },
+        "https://site.test/",
+    )
+    content = message["content"]
+    assert "@everyone" not in content and "@here" not in content
+    assert "offensive name" in content and "hidden until an admin reviews it" in content
+    assert "Crops:" not in content and len(content) < 1500
+    assert content.endswith("https://site.test/market#reports")
+    assert message["allowed_mentions"] == {"parse": []}
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        {"reason": "boring"},
+        {"reason": ""},
+        {"note": "n" * 201},
+        {"note": "see www.example.com"},
+        {"note": "ping @mochi"},
+        {"extra": "field"},
+        {"ownerRef": "1234567890"},
+    ],
+)
+def test_bad_reports_are_refused(anon, db, stocked, sent, body):
+    listing = post(anon, ip="10.0.0.1").json()["listing"]
+    response = report(anon, listing["id"], ip="10.0.0.2", **body)
+    assert response.status_code in (403, 422), response.text
+    assert db.scalars(select(MarketReport)).all() == [] and sent == []
+
+
+def test_a_reporter_reports_a_listing_once_and_not_their_own(anon, login, db, stocked, sent):
+    saved = post(anon, ip="10.0.0.1").json()
+    listing = saved["listing"]
+    own = anon.post(
+        f"{BASE}/listings/{listing['id']}/report",
+        json={"reason": "other"},
+        headers={TOKEN: saved["token"], "X-Real-IP": "10.0.0.9"},
+    )
+    assert own.status_code == 422 and "your own" in own.json()["detail"]
+
+    assert report(anon, listing["id"], ip="10.0.0.2").status_code == 200
+    again = report(anon, listing["id"], ip="10.0.0.2", reason="other")
+    assert again.status_code == 409 and "already" in again.json()["detail"]
+
+    member = login("member")
+    assert (
+        member.client.post(
+            f"{BASE}/listings/{listing['id']}/report", json={"reason": "other"}
+        ).status_code
+        == 403
+    )
+    assert report(member, listing["id"]).status_code == 200
+    assert report(member, listing["id"]).status_code == 409
+    mine = post(member, starCode="MINE-0001").json()["listing"]
+    assert report(member, mine["id"]).status_code == 422
+    assert len(db.scalars(select(MarketReport)).all()) == 2 and len(sent) == 2
+
+    missing = "00000000-0000-0000-0000-000000000000"
+    assert report(anon, missing, ip="10.0.0.3").status_code == 404
+    db.execute(update(MarketListing).values(expires_at=datetime.now(UTC) - timedelta(minutes=1)))
+    db.commit()
+    assert report(anon, listing["id"], ip="10.0.0.4").status_code == 404
+
+
+def test_reports_are_rate_limited(anon, stocked, sent, monkeypatch):
+    ids = [
+        post(anon, ip=f"10.0.1.{at}", starCode=f"CODE-{at:04d}").json()["listing"]["id"]
+        for at in range(4)
+    ]
+    monkeypatch.setattr(market, "REPORTS_PER_MINUTE", 2)
+    codes = [report(anon, listing_id, ip="10.9.9.9").status_code for listing_id in ids[:3]]
+    assert codes == [200, 200, 429]
+    assert report(anon, ids[0], ip="10.9.9.8").status_code == 200
+
+    monkeypatch.setattr(market, "REPORTS_PER_MINUTE", 100)
+    monkeypatch.setattr(market, "REPORTS_PER_DAY", 1)
+    assert report(anon, ids[1], ip="10.9.9.7").status_code == 200
+    capped = report(anon, ids[2], ip="10.9.9.7")
+    assert capped.status_code == 429 and int(capped.headers["retry-after"]) > 3600
+
+
+def test_three_reporters_hide_a_listing_until_an_admin_acts(anon, login, db, stocked, sent):
+    saved = post(anon, ip="10.0.0.1").json()
+    listing = saved["listing"]
+    other = post(anon, ip="10.0.0.5", starCode="OTHER-1").json()["listing"]
+    for at in (2, 3):
+        assert report(anon, listing["id"], ip=f"10.0.0.{at}").status_code == 200
+    assert len(listed(anon)) == 2 and board(anon)["planets"] == 2
+    assert mine(anon, saved["token"])["hidden"] is False
+    assert report(anon, listing["id"], ip="10.0.0.4").status_code == 200
+
+    assert [entry["id"] for entry in listed(anon)] == [other["id"]]
+    assert board(anon)["planets"] == 1
+    assert listed(anon, entity="tomato") == [listed(anon)[0]]
+    own = mine(anon, saved["token"])
+    assert own["hidden"] is True and own["starCode"] == "ABCD-1234"
+    assert "Reports: 3 (hidden until an admin reviews it)" in sent[-1]["content"]
+    assert "hidden" not in listed(anon)[0]
+
+    admin = login("admin")
+    open_now = admin.get(f"{BASE}/reports")
+    assert open_now.status_code == 200, open_now.text
+    body = open_now.json()
+    assert body["hideAt"] == 3 and len(body["listings"]) == 1
+    entry = body["listings"][0]
+    assert (entry["listingId"], entry["starCode"], entry["hidden"]) == (
+        listing["id"],
+        "ABCD-1234",
+        True,
+    )
+    assert entry["crops"] == ["Tomato 40"] and entry["shop"] == ["Star Lamp"]
+    assert len(entry["reports"]) == 3
+    assert set(entry["reports"][0]) == {"reason", "note", "createdAt"}
+    for secret in ("10.0.0.2", market.reporter_hash("ip:10.0.0.2")):
+        assert secret not in open_now.text
+
+    url = f"{BASE}/listings/{listing['id']}/dismiss-reports"
+    assert admin.client.post(url).status_code == 403
+    assert admin.post(url).json() == {"dismissed": listing["id"]}
+    assert len(listed(anon)) == 2 and mine(anon, saved["token"])["hidden"] is False
+    assert admin.get(f"{BASE}/reports").json()["listings"] == []
+    assert report(anon, listing["id"], ip="10.0.0.2").status_code == 200
+
+
+def test_removing_or_expiring_a_listing_clears_its_reports(anon, login, db, stocked, sent):
+    first = post(anon, ip="10.0.0.1").json()["listing"]
+    second = post(anon, ip="10.0.0.2", starCode="SECOND-1").json()["listing"]
+    report(anon, first["id"], ip="10.0.0.8")
+    report(anon, second["id"], ip="10.0.0.8")
+    assert login("admin").post(f"{BASE}/listings/{first['id']}/remove").status_code == 200
+    assert [row.listing_id for row in db.scalars(select(MarketReport))] == [
+        db.scalars(select(MarketListing.id)).one()
+    ]
+    db.execute(update(MarketListing).values(expires_at=datetime.now(UTC) - timedelta(minutes=1)))
+    db.commit()
+    post(anon, ip="10.0.0.3", starCode="THIRD-1")
+    assert db.scalars(select(MarketReport)).all() == []
+
+
+def test_only_admins_see_and_dismiss_reports(anon, login, make_bot, stocked, sent):
+    listing = post(anon, ip="10.0.0.1").json()["listing"]
+    report(anon, listing["id"], ip="10.0.0.2")
+    url = f"{BASE}/listings/{listing['id']}/dismiss-reports"
+    assert anon.get(f"{BASE}/reports").status_code == 401
+    assert anon.post(url).status_code == 401
+    for who in (login("member"), login("editor"), make_bot(role="admin")):
+        assert who.get(f"{BASE}/reports").status_code == 403
+        assert who.post(url).status_code == 403
+    missing = "00000000-0000-0000-0000-000000000000"
+    assert (
+        login("admin", "boss").post(f"{BASE}/listings/{missing}/dismiss-reports").status_code == 404
+    )
+
+
+def test_a_bot_reports_for_a_person(make_bot, anon, db, stocked, sent):
+    bot = make_bot(name="mobai", scopes=(SCOPE_MARKET,))
+    listing = post(anon, ip="10.0.0.1").json()["listing"]
+    url = f"{BASE}/listings/{listing['id']}/report"
+    assert bot.post(url, json={"reason": "other"}).status_code == 403
+    assert bot.post(url, json={"reason": "other", "ownerRef": "111"}).status_code == 200
+    assert bot.post(url, json={"reason": "other", "ownerRef": "111"}).status_code == 409
+    assert bot.post(url, json={"reason": "other", "ownerRef": "222"}).status_code == 200
+    hashes = {row.reporter_hash for row in db.scalars(select(MarketReport))}
+    assert hashes == {market.reporter_hash("ref:111"), market.reporter_hash("ref:222")}
+    assert all("111" not in each for each in hashes)
+
+    theirs = bot.post(f"{BASE}/mine", json={**LISTING, "starCode": "BOT-0001", "ownerRef": "333"})
+    own_url = f"{BASE}/listings/{theirs.json()['listing']['id']}/report"
+    assert bot.post(own_url, json={"reason": "other", "ownerRef": "333"}).status_code == 422
+    unscoped = make_bot(name="reader", scopes=(SCOPE_COLLECTIONS,))
+    assert unscoped.post(url, json={"reason": "other", "ownerRef": "444"}).status_code == 403

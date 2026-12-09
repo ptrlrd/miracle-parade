@@ -1160,7 +1160,7 @@
     },
     "marketBoard": {
       "title": "Market board",
-      "body": "A market listing stores the Star Code, server, name, crop prices and shop items you post, and is public until it expires after 24 hours or you remove it. Posting needs no account: your browser keeps an edit key for your listing, and we store only a scrambled copy of that key. Posted prices and shop items are also kept without the Star Code or name, so price trends can be studied later."
+      "body": "A market listing stores the Star Code, server, name, crop prices and shop items you post, and is public until it expires after 24 hours or you remove it. Posting needs no account: your browser keeps an edit key for your listing, and we store only a scrambled copy of that key. Posted prices and shop items are also kept without the Star Code or name, so price trends can be studied later. A report on a listing stores the reason and note you give and a scrambled key that stops repeat reports, not your address or name, and is deleted with the listing."
     },
     "discordBot": {
       "title": "The Discord bot",
@@ -2117,7 +2117,8 @@
       "summary": "Crop prices: {crops} · Shop items: {goods}",
       "cropsExpired": "Greenmarket prices have changed since you posted. Update your listing to show them again.",
       "shopExpired": "Glenn's Goods has restocked since you posted. Update your listing to show today's items.",
-      "remove": "Remove my listing"
+      "remove": "Remove my listing",
+      "hidden": "Your listing is hidden while a moderator reviews reports on it."
     },
     "board": {
       "title": "Today's market",
@@ -2168,6 +2169,30 @@
       "lower": "Lower the price of {name}",
       "raise": "Raise the price of {name}",
       "otherCrops": "Add another crop"
+    },
+    "report": {
+      "open": "Report this listing",
+      "legend": "What is wrong?",
+      "reasons": {
+        "wrong_price": "A price is wrong",
+        "wrong_items": "The shop items are wrong",
+        "bad_code": "The Star Code does not work",
+        "offensive_name": "The name is offensive",
+        "other": "Something else"
+      },
+      "note": "Note (optional)",
+      "send": "Send report",
+      "pick": "Choose what is wrong.",
+      "thanks": "Thanks, reported",
+      "done": "Reported",
+      "slow": "Too many reports. Try again later.",
+      "admin": {
+        "title": "Reports",
+        "empty": "No open reports.",
+        "dismiss": "Dismiss reports",
+        "hidden": "Hidden",
+        "count": "{count, plural, one {# report} other {# reports}}"
+      }
     }
   },
   "starseaCall": {
