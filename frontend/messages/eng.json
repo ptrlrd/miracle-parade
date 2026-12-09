@@ -1226,6 +1226,10 @@
       "title": "Codes and groups",
       "body": "A post on the Codes and groups board stores what you type on it and is public until it expires or you delete it."
     },
+    "catchRecords": {
+      "title": "Biggest catches",
+      "body": "A catch record stores the creature, the size and whether to show your name. If you choose to show it, your Discord username appears beside the record; otherwise the record is shown as anonymous. You can delete your records at any time."
+    },
     "marketBoard": {
       "title": "Market board",
       "body": "A market listing stores the Star Code, server, name, crop prices and shop items you post, and is public until it expires after 24 hours or you remove it. Posting needs no account: your browser keeps an edit key for your listing, and we store only a scrambled copy of that key. Posted prices and shop items are also kept without the Star Code or name, so price trends can be studied later. A report on a listing stores the reason and note you give and a scrambled key that stops repeat reports, not your address or name, and is deleted with the listing."
@@ -1496,6 +1500,10 @@
       "catch": {
         "title": "What's out right now",
         "body": "Fish, bugs, animals and forage you can find at this hour, season and weather."
+      },
+      "catchRecords": {
+        "title": "Biggest catches",
+        "body": "The biggest fish, bugs and animals players have recorded."
       },
       "planner": {
         "title": "House planner",
@@ -2185,6 +2193,61 @@
     "removeFailed": "The post could not be removed. Try again.",
     "toFriends": "Looking for players to add? See the Friend board.",
     "fromFriends": "Blueprint codes, event invites and team-ups are on the Codes and groups board."
+  },
+  "catchRecords": {
+    "title": "Biggest catches",
+    "pageTitle": "Petit Planet biggest catch records for fish, bugs and animals",
+    "lead": "The biggest fish, bugs and animals players have recorded, one ranking per creature. Reading needs no account.",
+    "rulesTitle": "How records work",
+    "rules": {
+      "best": "Only your best catch of each creature is kept. A smaller one does not replace it.",
+      "range": "Where the size range of a creature is known, a size outside it is not accepted.",
+      "name": "Show your Discord name beside the record, or post it as anonymous. You can change that any time by recording again.",
+      "honest": "Record what you really caught. Records that look made up get removed."
+    },
+    "yours": "Record a catch",
+    "unavailable": "Sign-in is not reachable right now, so catches cannot be recorded.",
+    "signInLead": "Sign in with Discord to record a catch. You choose whether your name is shown.",
+    "creature": "Creature",
+    "creaturePlaceholder": "Search by name",
+    "matches": "Matching creatures",
+    "noMatch": "No creature by that name.",
+    "change": "Change",
+    "size": "Size in cm",
+    "sizeHint": "Up to two decimals, for example 42.75.",
+    "sizeRange": "Between {min} and {max} cm, up to two decimals.",
+    "anonymous": "Post as anonymous",
+    "submit": "Record it",
+    "saved": "Recorded: {name}, {size} cm.",
+    "kept": "Your best {name} is still {size} cm.",
+    "errors": {
+      "creature": "Choose a creature first.",
+      "size": "Enter the size in centimeters.",
+      "decimals": "Use two decimals at most.",
+      "tooBig": "The biggest this creature gets is {size} cm.",
+      "tooSmall": "The smallest this creature gets is {size} cm.",
+      "refused": "The record was not accepted. Check it and try again."
+    },
+    "mine": "{count, plural, one {Your # record} other {Your # records}}",
+    "delete": "Delete",
+    "board": "Records",
+    "count": "{count, plural, one {# creature} other {# creatures}}",
+    "filter": "Show",
+    "all": "All",
+    "loading": "Loading records…",
+    "empty": "No catches recorded here yet. Be the first.",
+    "showTop": "Show the top 10",
+    "hideTop": "Hide the top 10",
+    "cm": "{size} cm",
+    "anonymousName": "Anonymous",
+    "removeFailed": "The record could not be removed. Try again.",
+    "biggest": "Biggest recorded: {size} cm",
+    "biggestBy": "Biggest recorded: {size} cm by {name}",
+    "categories": {
+      "fish": "Fish",
+      "bug": "Bugs",
+      "critter": "Animals"
+    }
   },
   "marketBoard": {
     "title": "Market board",

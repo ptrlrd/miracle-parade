@@ -216,6 +216,31 @@ export interface OwnFriendCard extends FriendCard {
   expiresOn: string;
 }
 
+export interface CatchEntry {
+  id: string;
+  sizeCm: number;
+  name: string | null;
+  caughtOn: string;
+}
+
+export interface TopCatch extends CatchEntry {
+  creature: { id: string; slug: string; name: Localized; category: string; icon: string | null };
+}
+
+export interface CreatureCatches {
+  creature: TopCatch["creature"];
+  range: { min: number; max: number } | null;
+  records: CatchEntry[];
+}
+
+export interface OwnCatch {
+  id: string;
+  creature: string;
+  sizeCm: number;
+  anonymous: boolean;
+  caughtOn: string;
+}
+
 export interface CommunityPost extends PostFields {
   id: string;
   postedOn: string;
@@ -353,6 +378,17 @@ export const editorApi = {
   deleteFriendCard: () => call<{ card: null }>("POST", "/api/editor/friends/mine/delete"),
   removeFriendCard: (cardId: string) =>
     call<{ removed: string }>("POST", `/api/editor/friends/cards/${enc(cardId)}/remove`),
+  topCatches: (params: { category?: string } = {}) =>
+    call<{ records: TopCatch[] }>("GET", `/api/editor/records/top${query(params)}`),
+  creatureCatches: (creature: string) =>
+    call<CreatureCatches>("GET", `/api/editor/records/creature/${enc(creature)}`),
+  myCatches: () => call<{ records: OwnCatch[] }>("GET", "/api/editor/records/mine"),
+  saveCatch: (body: { creature: string; sizeCm: number; anonymous: boolean }) =>
+    call<{ record: OwnCatch; improved: boolean }>("POST", "/api/editor/records/mine", body),
+  deleteCatch: (creature: string) =>
+    call<{ record: null }>("POST", "/api/editor/records/mine/delete", { creature }),
+  removeCatch: (recordId: string) =>
+    call<{ removed: string }>("POST", `/api/editor/records/${enc(recordId)}/remove`),
   communityPosts: (params: { kind?: string; server?: string } = {}) =>
     call<{ posts: CommunityPost[]; limit: number }>("GET", `/api/editor/posts/list${query(params)}`),
   myCommunityPosts: () =>

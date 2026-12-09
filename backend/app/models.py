@@ -1,5 +1,6 @@
 import uuid
 from datetime import date, datetime
+from decimal import Decimal
 from typing import Any
 
 from sqlalchemy import (
@@ -10,6 +11,7 @@ from sqlalchemy import (
     ForeignKey,
     Index,
     Integer,
+    Numeric,
     Text,
     UniqueConstraint,
     func,
@@ -243,6 +245,23 @@ class CommunityPost(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     saved_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class CatchRecord(Base):
+    __tablename__ = "catch_records"
+    __table_args__ = (
+        UniqueConstraint("user_id", "creature", name="uq_catch_records_owner_creature"),
+        CheckConstraint("size_cm > 0", name="ck_catch_records_size"),
+        Index("ix_catch_records_ranking", "creature", "size_cm"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=_uuid)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    creature: Mapped[str] = mapped_column(Text)
+    size_cm: Mapped[Decimal] = mapped_column(Numeric(6, 2))
+    anonymous: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    saved_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 
 class MarketListing(Base):

@@ -1035,6 +1035,10 @@
       "title": "Codes und Gruppen",
       "body": "Ein Beitrag auf dem Brett „Codes und Gruppen“ speichert, was du eintippst, und ist öffentlich, bis er abläuft oder du ihn löschst."
     },
+    "catchRecords": {
+      "title": "Größte Fänge",
+      "body": "Ein Fangrekord speichert das Lebewesen, die Größe und ob dein Name gezeigt werden soll. Wenn du das wählst, steht dein Discord-Benutzername neben dem Rekord; sonst erscheint er als anonym. Du kannst deine Rekorde jederzeit löschen."
+    },
     "marketBoard": {
       "title": "Marktbrett",
       "body": "Ein Markteintrag speichert den Sternencode, den Server, den Namen, die Feldfruchtpreise und die Ladenartikel, die du postest, und ist öffentlich, bis er nach 24 Stunden abläuft oder du ihn entfernst. Zum Posten brauchst du kein Konto: Dein Browser bewahrt einen Bearbeitungsschlüssel für deinen Eintrag auf, und wir speichern nur eine verschlüsselte Kopie dieses Schlüssels. Gepostete Preise und Ladenartikel werden außerdem ohne Sternencode und Namen aufbewahrt, damit sich Preisverläufe später auswerten lassen. Eine Meldung zu einem Eintrag speichert den angegebenen Grund, die Notiz und einen verschlüsselten Schlüssel gegen Mehrfachmeldungen, nicht deine Adresse oder deinen Namen, und wird mit dem Eintrag gelöscht."
@@ -1289,6 +1293,10 @@
       "catch": {
         "title": "Was gerade unterwegs ist",
         "body": "Fische, Insekten, Tiere und Sammelbares, die du zu dieser Uhrzeit, Saison und bei diesem Wetter findest."
+      },
+      "catchRecords": {
+        "title": "Größte Fänge",
+        "body": "Die größten Fische, Insekten und Tiere, die Spieler eingetragen haben."
       },
       "planner": {
         "title": "Hausplaner",
@@ -1957,6 +1965,61 @@
     "removeFailed": "Der Beitrag konnte nicht entfernt werden. Versuch es noch einmal.",
     "toFriends": "Du suchst Spieler zum Hinzufügen? Schau aufs Freundesbrett.",
     "fromFriends": "Bauplan-Codes, Event-Einladungen und Gruppensuchen stehen auf dem Brett „Codes und Gruppen“."
+  },
+  "catchRecords": {
+    "title": "Größte Fänge",
+    "pageTitle": "Petit Planet: Rekorde der größten Fänge bei Fischen, Insekten und Tieren",
+    "lead": "Die größten Fische, Insekten und Tiere, die Spieler eingetragen haben, mit einer Rangliste je Lebewesen. Lesen geht ohne Konto.",
+    "rulesTitle": "So funktionieren Rekorde",
+    "rules": {
+      "best": "Von jedem Lebewesen bleibt nur dein bester Fang. Ein kleinerer ersetzt ihn nicht.",
+      "range": "Ist die Größenspanne eines Lebewesens bekannt, wird eine Größe außerhalb davon nicht angenommen.",
+      "name": "Zeig deinen Discord-Namen neben dem Rekord oder trag ihn anonym ein. Das kannst du jederzeit ändern, indem du erneut einträgst.",
+      "honest": "Trag ein, was du wirklich gefangen hast. Rekorde, die erfunden wirken, werden entfernt."
+    },
+    "yours": "Fang eintragen",
+    "unavailable": "Die Anmeldung ist gerade nicht erreichbar, daher können keine Fänge eingetragen werden.",
+    "signInLead": "Melde dich mit Discord an, um einen Fang einzutragen. Du entscheidest, ob dein Name gezeigt wird.",
+    "creature": "Lebewesen",
+    "creaturePlaceholder": "Nach Namen suchen",
+    "matches": "Passende Lebewesen",
+    "noMatch": "Kein Lebewesen mit diesem Namen.",
+    "change": "Ändern",
+    "size": "Größe in cm",
+    "sizeHint": "Höchstens zwei Nachkommastellen, zum Beispiel 42,75.",
+    "sizeRange": "Zwischen {min} und {max} cm, höchstens zwei Nachkommastellen.",
+    "anonymous": "Anonym eintragen",
+    "submit": "Eintragen",
+    "saved": "Eingetragen: {name}, {size} cm.",
+    "kept": "Dein bester Fang bei {name} bleibt {size} cm.",
+    "errors": {
+      "creature": "Wähle zuerst ein Lebewesen.",
+      "size": "Gib die Größe in Zentimetern ein.",
+      "decimals": "Verwende höchstens zwei Nachkommastellen.",
+      "tooBig": "Dieses Lebewesen wird höchstens {size} cm groß.",
+      "tooSmall": "Dieses Lebewesen ist mindestens {size} cm groß.",
+      "refused": "Der Rekord wurde nicht angenommen. Prüf ihn und versuch es noch einmal."
+    },
+    "mine": "{count, plural, one {Dein # Rekord} other {Deine # Rekorde}}",
+    "delete": "Löschen",
+    "board": "Rekorde",
+    "count": "{count, plural, one {# Lebewesen} other {# Lebewesen}}",
+    "filter": "Anzeigen",
+    "all": "Alle",
+    "loading": "Rekorde werden geladen…",
+    "empty": "Hier ist noch kein Fang eingetragen. Mach den Anfang.",
+    "showTop": "Top 10 anzeigen",
+    "hideTop": "Top 10 ausblenden",
+    "cm": "{size} cm",
+    "anonymousName": "Anonym",
+    "removeFailed": "Der Rekord konnte nicht entfernt werden. Versuch es noch einmal.",
+    "biggest": "Größter eingetragener Fang: {size} cm",
+    "biggestBy": "Größter eingetragener Fang: {size} cm von {name}",
+    "categories": {
+      "fish": "Fische",
+      "bug": "Insekten",
+      "critter": "Tiere"
+    }
   },
   "marketBoard": {
     "title": "Marktbrett",
