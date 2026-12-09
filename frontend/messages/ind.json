@@ -2198,5 +2198,17 @@
     "noBody": "Halaman ini belum punya teks dalam bahasa apa pun.",
     "footer": "Halaman komunitas ditulis oleh para pemain.",
     "edit": "Sunting halaman ini"
+  },
+  "discordBot": {
+    "commands": {
+      "marketBrowse": "Harga Greenmarket dan stok Glenn's Goods hari ini, per server atau per barang, dengan Star Code.",
+      "marketList": "Daftarkan planetmu dari Discord: Star Code dan tiga harga tanaman minggu ini. Setelah itu ada tombol untuk memperbarui harga, menambah atau menghapus barang toko, atau menarik daftarmu. Dengan opsi item, nama barang Glenn's Goods muncul saat kamu mengetik.",
+      "marketAlert": "add, list, atau remove: pesan langsung saat ada planet yang mendaftarkan barang yang kamu cari, atau tanaman dengan harga sama atau di atas hargamu. Maksimal 10 pengingat.",
+      "marketCrops": "Tanaman yang dicari Greenmarket pada periode ini.",
+      "currency": "Sebuah mata uang dan kegunaannya.",
+      "help": "Apa saja yang bisa dilakukan Mobai, serta formulir untuk meminta bantuan atau melaporkan masalah kepada tim situs."
+    },
+    "marketTitle": "Perintah Pasar",
+    "marketLead": "<market>Pasar</market> di Discord: harga beli dan barang jualan planet para pemain hari ini, lengkap dengan Star Code untuk berkunjung."
   }
 }
