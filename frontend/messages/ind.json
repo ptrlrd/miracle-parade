@@ -119,6 +119,7 @@
     "islets": "Islet",
     "starsea-call": "Starsea Call",
     "shops": "Toko",
+    "market": "Pasar",
     "systems": "Sistem",
     "data": "Data",
     "guides": "Panduan",
@@ -189,9 +190,7 @@
   "weather": {
     "clear": "Cerah",
     "rain": "Hujan",
-    "snow": "Salju",
-    "mist": "Kabut",
-    "starfall": "Hujan Bintang"
+    "snow": "Salju"
   },
   "biome": {
     "meadow": "Padang Rumput",
@@ -449,6 +448,7 @@
       "items": "alat, kotak hadiah, cetak biru",
       "starsea": "bioma, kemunculan",
       "shops": "barang, harga, mata uang",
+      "market": "Harga panen, barang toko",
       "calendar": "Ulang tahun, musim",
       "news": "Pengumuman resmi",
       "guides": "Memulai, tips",
@@ -1882,7 +1882,7 @@
       "lead": "Posting harga Greenmarket-mu dan barang terbaik Glenn's Goods hari ini agar pemain lain bisa berkunjung. Tidak perlu akun, dan postinganmu bertahan 24 jam.",
       "open": "Bagikan planetmu",
       "cropsTitle": "Harga Greenmarket",
-      "cropsHint": "Ketuk tanaman panen yang ingin kamu cantumkan dan ketik harga yang dibayar Greenmarket-mu saat ini. Harga berubah pukul 12:00 dan 20:00 waktu server.",
+      "cropsHint": "Ketuk tanaman panen yang sedang dibeli Greenmarket-mu dan ketik harga yang dibayarnya saat ini untuk tingkat biasa. Harga berubah pukul 12:00 dan 20:00 waktu server.",
       "cropsSearch": "Cari tanaman panen",
       "noCatalog": "Daftar tanaman panen dan barang sedang tidak dapat dijangkau.",
       "goodsTitle": "Glenn's Goods hari ini",
@@ -1923,6 +1923,9 @@
       "unreachable": "Papan pasar sedang tidak dapat dijangkau.",
       "pricesChangeIn": "Harga berubah dalam {hours} jam {minutes} menit",
       "restocksIn": "Stok berganti dalam {hours} jam {minutes} menit",
+      "wanted": "Dicari minggu ini",
+      "wants": "Minggu ini pasar mencari: {crops}.",
+      "wantsOther": "Di planet lain: {crops}.",
       "emptyCrops": "Belum ada harga tanaman panen yang diposting untuk server ini sejak perubahan harga terakhir. Jadilah yang pertama membagikan.",
       "emptyGoods": "Belum ada stok Glenn's Goods yang diposting untuk server ini hari ini. Jadilah yang pertama membagikan.",
       "noMatch": "Tidak ada postingan yang cocok.",

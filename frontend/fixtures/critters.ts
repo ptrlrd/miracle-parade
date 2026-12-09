@@ -39,7 +39,7 @@ export const critters: Critter[] = [
     category: "fish",
     rarity: known(3),
     sellPrice: known(450),
-    spawn: [{ biomes: [clover, mossy], hours: [[19, 4]], weather: ["clear", "starfall"] }],
+    spawn: [{ biomes: [clover, mossy], hours: [[19, 4]], weather: ["clear"] }],
   },
   {
     ...base("critter", "comet-carp", {
@@ -50,7 +50,7 @@ export const critters: Critter[] = [
     category: "fish",
     rarity: known(4),
     sellPrice: known(1200),
-    spawn: [{ biomes: [pearl], hours: [[20, 3]], weather: ["starfall"] }],
+    spawn: [{ biomes: [pearl], hours: [[20, 3]], weather: ["snow"] }],
   },
   {
     ...base("critter", "glassy-eel", {
@@ -127,7 +127,7 @@ export const critters: Critter[] = [
         biomes: [clover, pearl],
         seasons: ["summer"],
         hours: [[19, 2]],
-        weather: ["clear", "mist"],
+        weather: ["clear", "snow"],
       },
     ],
   },
@@ -190,7 +190,7 @@ export const critters: Critter[] = [
     category: "critter",
     rarity: known(2),
     sellPrice: known(120),
-    spawn: [{ biomes: [mossy, clover], weather: ["rain", "mist"] }],
+    spawn: [{ biomes: [mossy, clover], weather: ["rain"] }],
   },
   {
     ...base("critter", "dune-gecko", {

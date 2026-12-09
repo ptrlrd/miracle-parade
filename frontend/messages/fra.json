@@ -119,6 +119,7 @@
     "islets": "Îlots",
     "starsea-call": "Appel stellaire",
     "shops": "Boutiques",
+    "market": "Marché",
     "systems": "Systèmes",
     "data": "Données",
     "guides": "Guides",
@@ -189,9 +190,7 @@
   "weather": {
     "clear": "Ensoleillé",
     "rain": "Pluie",
-    "snow": "Neige",
-    "mist": "Brume",
-    "starfall": "Pluie de météores"
+    "snow": "Neige"
   },
   "biome": {
     "meadow": "Prairie",
@@ -449,6 +448,7 @@
       "items": "outils, coffrets cadeaux, plans",
       "starsea": "biomes, apparitions",
       "shops": "articles, prix, monnaies",
+      "market": "Prix des cultures, trouvailles",
       "calendar": "Anniversaires, saisons",
       "news": "Annonces officielles",
       "guides": "Bien débuter, astuces",
@@ -1882,7 +1882,7 @@
       "lead": "Publie les prix de ta bourse verte et le meilleur de ta Boutique de Glenn du jour pour que d'autres joueurs viennent te voir. Aucun compte requis, et ton annonce reste en ligne 24 heures.",
       "open": "Partage ta planète",
       "cropsTitle": "Prix de la bourse verte",
-      "cropsHint": "Touche les cultures à annoncer et saisis le prix que paie ta bourse verte en ce moment. Les prix changent à 12:00 et à 20:00, heure du serveur.",
+      "cropsHint": "Touche les cultures que ta bourse verte achète et saisis ce qu'elle paie en ce moment pour la qualité normale. Les prix changent à 12:00 et à 20:00, heure du serveur.",
       "cropsSearch": "Rechercher des cultures",
       "noCatalog": "Les listes des cultures et des articles sont inaccessibles pour le moment.",
       "goodsTitle": "La Boutique de Glenn aujourd'hui",
@@ -1923,6 +1923,9 @@
       "unreachable": "Le tableau du marché est inaccessible pour le moment.",
       "pricesChangeIn": "Changement des prix dans {hours} h {minutes} min",
       "restocksIn": "Réapprovisionnement dans {hours} h {minutes} min",
+      "wanted": "Recherché cette semaine",
+      "wants": "Cette semaine, le marché recherche : {crops}.",
+      "wantsOther": "Sur d'autres planètes : {crops}.",
       "emptyCrops": "Aucun prix de culture publié pour ce serveur depuis le dernier changement de prix. Partage les tiens en premier.",
       "emptyGoods": "Aucun stock de la Boutique de Glenn publié pour ce serveur aujourd'hui. Partage le tien en premier.",
       "noMatch": "Aucune annonce ne correspond.",

@@ -624,8 +624,7 @@
               ]
             ],
             "weather": [
-              "clear",
-              "starfall"
+              "clear"
             ]
           }
         ]
@@ -663,7 +662,7 @@
               ]
             ],
             "weather": [
-              "starfall"
+              "snow"
             ]
           }
         ]
@@ -911,7 +910,7 @@
             ],
             "weather": [
               "clear",
-              "mist"
+              "snow"
             ]
           }
         ]
@@ -1103,8 +1102,7 @@
               }
             ],
             "weather": [
-              "rain",
-              "mist"
+              "rain"
             ]
           }
         ]

@@ -1,12 +1,13 @@
 import type { Locale } from "@/i18n/locales";
 import { RESET_LOCAL_HOUR, SERVER_UTC_OFFSET, isServer, type GameServer } from "@/lib/daily-reset";
 import type { DataTable } from "@/lib/data-tables";
+import { serverTime } from "@/lib/event-clock";
 import { FRIEND_NAME_MAX, cleanStarCode, textError, tidyText } from "@/lib/friend-card";
 import { localize } from "@/lib/localize";
 import { shelfTitle } from "@/lib/shop-stock";
-import type { EntityKind, ExtraDetail, Localized } from "@/types/game-data";
+import type { EntityKind, Localized } from "@/types/game-data";
 
-export const MARKET_PATH = "/tools/market-board";
+export const MARKET_PATH = "/market";
 export const MARKET_VIEWS = ["crops", "goods"] as const;
 export type MarketView = (typeof MARKET_VIEWS)[number];
 
@@ -16,20 +17,25 @@ export const MAX_RECENT_GOODS = 12;
 export const PRICE_CHANGE_LOCAL_HOURS = [12, 20] as const;
 export const RESET_LOCAL_HOURS = [RESET_LOCAL_HOUR] as const;
 
-const PRICE_RANGE_LABEL = "greenmarket price range";
-const PRICE_RANGE = /(\d[\d,]*)\s*[–—-]\s*(\d[\d,]*)/;
+const CROP_KEY = /^[a-z0-9][a-z0-9-]{0,39}$/;
 const SHOP_TABLE_PREFIX = "glenn-";
 const ALWAYS_STOCKED = "always in stock";
 const HOUR_MS = 3_600_000;
 const DAY_MS = 24 * HOUR_MS;
 
+export interface MarketEntity {
+  id: string;
+  kind: EntityKind;
+  slug: string;
+  icon?: string;
+}
+
 export interface MarketCrop {
   id: string;
   name: string;
-  kind: EntityKind;
-  icon?: string;
   min: number;
   max: number;
+  entity?: MarketEntity;
 }
 
 export interface MarketGood {
@@ -41,31 +47,113 @@ export interface MarketGood {
   shelf: string;
 }
 
+export interface MarketPeriod {
+  start: string;
+  end: string;
+  groups: string[][];
+}
+
 export interface MarketCatalog {
   crops: MarketCrop[];
   goods: MarketGood[];
+  periods: MarketPeriod[];
 }
 
-export const EMPTY_CATALOG: MarketCatalog = { crops: [], goods: [] };
+export const EMPTY_CATALOG: MarketCatalog = { crops: [], goods: [], periods: [] };
 
 interface Listed {
   id: string;
   kind: EntityKind;
   name: Localized;
   icon?: string;
-  extra?: ExtraDetail[];
 }
 
-export function greenmarketRange(
-  extra: readonly ExtraDetail[] | undefined,
-): { min: number; max: number } | null {
-  const fact = extra?.find(
-    (row) => (row.label.eng ?? "").trim().toLowerCase() === PRICE_RANGE_LABEL,
+interface Grown extends Listed {
+  slug: string;
+}
+
+interface WantedWindow {
+  start: string;
+  end: string;
+  groups: { crops: Localized[] }[];
+}
+
+function readCrops(
+  table: DataTable | null | undefined,
+  grown: ReadonlyMap<string, Grown>,
+  locale: Locale,
+): { crops: MarketCrop[]; names: Map<string, string> } {
+  const crops = new Map<string, MarketCrop>();
+  const names = new Map<string, string>();
+  for (const section of table?.sections ?? []) {
+    for (const row of section.rows) {
+      const { key, min, max } = row;
+      const named = Array.isArray(row.crop) ? row.crop[0] : undefined;
+      if (typeof key !== "string" || !CROP_KEY.test(key) || crops.has(key)) continue;
+      if (!named?.name?.eng || typeof min !== "number" || typeof max !== "number") continue;
+      if (!(min > 0 && min <= max)) continue;
+      const entity = named.ref ? grown.get(named.ref) : undefined;
+      crops.set(key, {
+        id: key,
+        name: localize(named.name, locale),
+        min,
+        max,
+        ...(entity
+          ? {
+              entity: {
+                id: entity.id,
+                kind: entity.kind,
+                slug: entity.slug,
+                ...(entity.icon ? { icon: entity.icon } : {}),
+              },
+            }
+          : {}),
+      });
+      if (named.name.chs) names.set(`chs:${named.name.chs}`, key);
+      names.set(`eng:${named.name.eng.trim().toLowerCase()}`, key);
+    }
+  }
+  return { crops: [...crops.values()], names };
+}
+
+function readPeriods(
+  windows: readonly WantedWindow[] | null | undefined,
+  names: ReadonlyMap<string, string>,
+): MarketPeriod[] {
+  const keyOf = (name: Localized) =>
+    (name.chs ? names.get(`chs:${name.chs}`) : undefined) ??
+    names.get(`eng:${(name.eng ?? "").trim().toLowerCase()}`);
+  return (windows ?? []).map((window) => {
+    const groups: string[][] = [];
+    for (const group of window.groups ?? []) {
+      const keys = [...new Set((group.crops ?? []).flatMap((name) => keyOf(name) ?? []))];
+      if (keys.length > 0 && !groups.some((held) => held.join() === keys.join())) groups.push(keys);
+    }
+    return { start: window.start, end: window.end, groups };
+  });
+}
+
+export function wantedGroups(
+  periods: readonly MarketPeriod[],
+  server: GameServer,
+  nowMs: number,
+): string[][] {
+  const current = periods.find(
+    (period) =>
+      serverTime(period.start, server) <= nowMs && nowMs <= serverTime(period.end, server),
   );
-  const found = PRICE_RANGE.exec(fact?.value.eng ?? "");
-  if (!found) return null;
-  const [min, max] = [found[1], found[2]].map((part) => Number(part.replace(/,/g, "")));
-  return min <= max ? { min, max } : null;
+  return current?.groups ?? [];
+}
+
+export function wantedFirst<T extends { id: string }>(
+  crops: readonly T[],
+  groups: readonly (readonly string[])[],
+): T[] {
+  const wanted = new Set(groups.flat());
+  return [
+    ...crops.filter((crop) => wanted.has(crop.id)),
+    ...crops.filter((crop) => !wanted.has(crop.id)),
+  ];
 }
 
 function alwaysStocked(restocks: unknown): boolean {
@@ -75,24 +163,19 @@ function alwaysStocked(restocks: unknown): boolean {
 }
 
 export function buildMarketCatalog(input: {
-  growable: readonly Listed[];
+  crops: DataTable | null | undefined;
+  grown: readonly Grown[];
   stocked: readonly Listed[];
   shops: DataTable | null | undefined;
+  wanted: readonly WantedWindow[] | null | undefined;
   locale: Locale;
 }): MarketCatalog {
   const { locale } = input;
-  const crops: MarketCrop[] = [];
-  for (const entity of input.growable) {
-    const range = greenmarketRange(entity.extra);
-    if (!range) continue;
-    crops.push({
-      id: entity.id,
-      name: localize(entity.name, locale),
-      kind: entity.kind,
-      ...(entity.icon ? { icon: entity.icon } : {}),
-      ...range,
-    });
-  }
+  const { crops, names } = readCrops(
+    input.crops,
+    new Map(input.grown.map((entity) => [entity.id, entity])),
+    locale,
+  );
 
   const known = new Map(input.stocked.map((entity) => [entity.id, entity]));
   const goods = new Map<string, MarketGood>();
@@ -117,7 +200,7 @@ export function buildMarketCatalog(input: {
       }
     }
   }
-  return { crops, goods: [...goods.values()] };
+  return { crops, goods: [...goods.values()], periods: readPeriods(input.wanted, names) };
 }
 
 export function lastTurn(server: GameServer, localHours: readonly number[], nowMs: number): number {
@@ -253,15 +336,18 @@ export interface MarketAddress {
   view: MarketView;
   item: string | null;
   share: boolean;
+  server: GameServer | null;
 }
 
 export function readMarketAddress(params: URLSearchParams): MarketAddress {
   const view = params.get("view");
   const item = params.get("item");
+  const server = params.get("server");
   return {
     view: view === "goods" ? "goods" : "crops",
     item: item && /^[A-Za-z0-9._-]{1,80}$/.test(item) ? item : null,
     share: params.get("share") === "1",
+    server: isServer(server) ? server : null,
   };
 }
 
@@ -272,12 +358,15 @@ export function writeMarketAddress(params: URLSearchParams, address: MarketAddre
   else params.delete("item");
   if (address.share) params.set("share", "1");
   else params.delete("share");
+  if (address.server) params.set("server", address.server);
+  else params.delete("server");
 }
 
-export function marketItemHref(view: MarketView, id: string): string {
+export function marketItemHref(view: MarketView, id: string, server: GameServer): string {
   const params = new URLSearchParams();
-  writeMarketAddress(params, { view, item: id, share: false });
+  writeMarketAddress(params, { view, item: id, share: false, server });
   return `${MARKET_PATH}?${params.toString()}`;
 }
 
-export const MARKET_SHARE_HREF = `${MARKET_PATH}?share=1#share`;
+export const SHARE_ANCHOR = "share";
+export const MARKET_SHARE_HREF = `${MARKET_PATH}#${SHARE_ANCHOR}`;

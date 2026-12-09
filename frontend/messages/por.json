@@ -119,6 +119,7 @@
     "islets": "Astroilhas",
     "starsea-call": "Chamado do Mar Estelar",
     "shops": "Lojas",
+    "market": "Mercado",
     "systems": "Sistemas",
     "data": "Dados",
     "guides": "Guias",
@@ -189,9 +190,7 @@
   "weather": {
     "clear": "Ensolarado",
     "rain": "Chuva",
-    "snow": "Neve",
-    "mist": "Névoa",
-    "starfall": "Chuva de Meteoros"
+    "snow": "Neve"
   },
   "biome": {
     "meadow": "Campina",
@@ -449,6 +448,7 @@
       "items": "ferramentas, caixas de presente, projetos",
       "starsea": "biomas, aparições",
       "shops": "itens, preços, moedas",
+      "market": "Preços de plantações, achados",
       "calendar": "Aniversários, estações",
       "news": "Anúncios oficiais",
       "guides": "Primeiros passos, dicas",
@@ -1882,7 +1882,7 @@
       "lead": "Publique os preços da sua Feira Verde e o melhor da Loja do Glenn de hoje para que outros jogadores visitem você. Não precisa de conta, e seu anúncio fica no ar por 24 horas.",
       "open": "Compartilhe seu planeta",
       "cropsTitle": "Preços da Feira Verde",
-      "cropsHint": "Toque nas plantações que quer anunciar e digite o preço que sua Feira Verde paga agora. Os preços mudam às 12:00 e às 20:00, no horário do servidor.",
+      "cropsHint": "Toque nas plantações que sua Feira Verde está comprando e digite quanto ela paga agora pela qualidade normal. Os preços mudam às 12:00 e às 20:00, no horário do servidor.",
       "cropsSearch": "Buscar plantações",
       "noCatalog": "As listas de plantações e itens não estão acessíveis no momento.",
       "goodsTitle": "Loja do Glenn hoje",
@@ -1923,6 +1923,9 @@
       "unreachable": "O mural do mercado não está acessível no momento.",
       "pricesChangeIn": "Os preços mudam em {hours} h {minutes} min",
       "restocksIn": "Reabastece em {hours} h {minutes} min",
+      "wanted": "Procurado esta semana",
+      "wants": "Esta semana a feira procura: {crops}.",
+      "wantsOther": "Em outros planetas: {crops}.",
       "emptyCrops": "Nenhum preço de plantação publicado para este servidor desde a última mudança de preços. Seja o primeiro a compartilhar os seus.",
       "emptyGoods": "Nenhum estoque da Loja do Glenn publicado para este servidor hoje. Seja o primeiro a compartilhar o seu.",
       "noMatch": "Nenhum anúncio corresponde.",

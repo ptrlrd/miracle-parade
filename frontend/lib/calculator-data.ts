@@ -1,5 +1,5 @@
 import type { Locale } from "@/i18n/locales";
-import { getGuide, listEntities } from "@/lib/api";
+import { getCalendar, getGuide, listEntities } from "@/lib/api";
 import { backendUrl } from "@/lib/backend";
 import { BANNER_GUIDE_SLUG, parseBanners, type Banner } from "@/lib/banners";
 import { buildCraftData, SHOP_CURRENCY, type CraftData } from "@/lib/crafting";
@@ -86,17 +86,21 @@ export async function getStarseaCallData(
 }
 
 export async function getMarketCatalog(locale: Locale): Promise<MarketCatalog> {
-  const [crops, forage, furniture, clothing, shops] = await Promise.all([
+  const [grownCrops, forage, furniture, clothing, shops, crops, calendar] = await Promise.all([
     listEntities("crop"),
     listEntities("forage"),
     listEntities("furniture"),
     listEntities("clothing"),
     tableIfReachable("shops"),
+    tableIfReachable("greenmarket-crops"),
+    getCalendar(),
   ]);
   return buildMarketCatalog({
-    growable: [...crops, ...forage],
+    crops,
+    grown: [...grownCrops, ...forage],
     stocked: [...furniture, ...clothing],
     shops,
+    wanted: calendar?.market,
     locale,
   });
 }

@@ -119,6 +119,7 @@
     "islets": "Islastros",
     "starsea-call": "Llamada estelar",
     "shops": "Tiendas",
+    "market": "Mercado",
     "systems": "Sistemas",
     "data": "Datos",
     "guides": "Guías",
@@ -189,9 +190,7 @@
   "weather": {
     "clear": "Soleado",
     "rain": "Lluvia",
-    "snow": "Nieve",
-    "mist": "Niebla",
-    "starfall": "Lluvia de estrellas"
+    "snow": "Nieve"
   },
   "biome": {
     "meadow": "Pradera",
@@ -449,6 +448,7 @@
       "items": "herramientas, cajas de regalo, planos",
       "starsea": "biomas, apariciones",
       "shops": "artículos, precios, monedas",
+      "market": "Precios de cultivos, hallazgos",
       "calendar": "Cumpleaños, temporadas",
       "news": "Anuncios oficiales",
       "guides": "Primeros pasos, consejos",
@@ -1882,7 +1882,7 @@
       "lead": "Publica los precios de tu mercado verde y lo mejor de La tiendecita de Glenn de hoy para que otros jugadores te visiten. No hace falta cuenta, y tu anuncio permanece 24 horas.",
       "open": "Comparte tu planeta",
       "cropsTitle": "Precios del mercado verde",
-      "cropsHint": "Toca los cultivos que quieres anunciar y escribe el precio que paga tu mercado verde ahora mismo. Los precios cambian a las 12:00 y a las 20:00, hora del servidor.",
+      "cropsHint": "Toca los cultivos que compra tu mercado verde y escribe lo que paga ahora mismo por la calidad normal. Los precios cambian a las 12:00 y a las 20:00, hora del servidor.",
       "cropsSearch": "Buscar cultivos",
       "noCatalog": "Las listas de cultivos y artículos no están disponibles en este momento.",
       "goodsTitle": "La tiendecita de Glenn hoy",
@@ -1923,6 +1923,9 @@
       "unreachable": "El tablón del mercado no está disponible en este momento.",
       "pricesChangeIn": "Los precios cambian en {hours} h {minutes} min",
       "restocksIn": "Reabastecimiento en {hours} h {minutes} min",
+      "wanted": "Se busca esta semana",
+      "wants": "Esta semana el mercado busca: {crops}.",
+      "wantsOther": "En otros planetas: {crops}.",
       "emptyCrops": "No hay precios de cultivos publicados para este servidor desde el último cambio de precios. Comparte los tuyos antes que nadie.",
       "emptyGoods": "Hoy no hay existencias de La tiendecita de Glenn publicadas para este servidor. Comparte las tuyas antes que nadie.",
       "noMatch": "Ningún anuncio coincide.",

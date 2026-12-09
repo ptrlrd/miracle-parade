@@ -1,6 +1,6 @@
 import type { Look } from "@/lib/character";
 import type { FriendCardFields } from "@/lib/friend-card";
-import type { MarketListingFields } from "@/lib/market-board";
+import type { MarketEntity, MarketListingFields } from "@/lib/market-board";
 import type { PageKind } from "@/lib/entity-links";
 import type { Entity, EntityKind, Localized, Visibility } from "@/types/game-data";
 
@@ -223,24 +223,23 @@ export interface MarketPricedPlanet extends MarketPlanet {
   price: number;
 }
 
-interface MarketEntry {
+export interface MarketCropEntry {
   id: string;
-  kind: EntityKind;
-  slug: string;
   name: Localized;
-  icon?: string;
-  planets: number;
-}
-
-export interface MarketCropEntry extends MarketEntry {
+  entity: MarketEntity | null;
+  base: number | null;
   min: number;
   max: number;
+  wanted: boolean;
   best: number;
+  planets: number;
   offers: MarketPricedPlanet[];
 }
 
-export interface MarketShopEntry extends MarketEntry {
+export interface MarketShopEntry extends MarketEntity {
+  name: Localized;
   price: number | null;
+  planets: number;
   offers: MarketPlanet[];
 }
 
@@ -252,6 +251,7 @@ export interface MarketBoardData {
   shopSince: string;
   shopUntil: string;
   planets: number;
+  wanted: string[][];
   crops: MarketCropEntry[];
   shop: MarketShopEntry[];
 }

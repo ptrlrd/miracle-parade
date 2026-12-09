@@ -1,6 +1,14 @@
 "use client";
 
-import { useEffect, useId, useMemo, useState, type FormEvent, type ReactNode } from "react";
+import {
+  useEffect,
+  useId,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+  type FormEvent,
+  type ReactNode,
+} from "react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { ChevronDown, Plus, RefreshCw, X } from "lucide-react";
 import { useAccount } from "@/app/components/account/account-store";
@@ -45,11 +53,14 @@ import {
   MAX_MARKET_GOODS,
   PRICE_CHANGE_LOCAL_HOURS,
   RESET_LOCAL_HOURS,
+  SHARE_ANCHOR,
   checkMarketDraft,
   nextTurn,
   readMarketAddress,
   rememberGoods,
   timeLeft,
+  wantedFirst,
+  wantedGroups,
   writeMarketAddress,
   type MarketAddress,
   type MarketCatalog,
@@ -65,15 +76,38 @@ import type { EntityKind } from "@/types/game-data";
 const OFFERS_SHOWN = 3;
 const PICKER_PAGE = 8;
 const CROP_PAGE = 12;
-const SHARE_ANCHOR = "share";
+const HASH_EVENT = "hashchange";
 
 interface FormNotice {
   tone: "done" | "error";
   text: string;
 }
 
-function artOf(item: { id: string; kind: EntityKind; icon?: string }) {
+function artOf(item: { id: string; kind: EntityKind; icon?: string } | null | undefined) {
+  if (!item) return undefined;
   return { id: item.id, kind: item.kind, ...(item.icon ? { icon: item.icon } : {}) };
+}
+
+function subscribeHash(onChange: () => void): () => void {
+  window.addEventListener(HASH_EVENT, onChange);
+  return () => window.removeEventListener(HASH_EVENT, onChange);
+}
+
+function useShareHash(): { open: boolean; clear: () => void } {
+  const hash = useSyncExternalStore(
+    subscribeHash,
+    () => window.location.hash,
+    () => "",
+  );
+  return {
+    open: hash === `#${SHARE_ANCHOR}`,
+    clear: () => {
+      if (window.location.hash !== `#${SHARE_ANCHOR}`) return;
+      const { pathname, search } = window.location;
+      window.history.replaceState(window.history.state, "", `${pathname}${search}`);
+      window.dispatchEvent(new Event(HASH_EVENT));
+    },
+  };
 }
 
 function useMoney(currency: string | null): (amount: number) => string {
@@ -176,11 +210,18 @@ function CropCard({ entry, tools }: { entry: MarketCropEntry; tools: RowTools })
   return (
     <li className="flex min-w-0 flex-col gap-2 rounded-ctl border-2 border-line bg-paper p-2.5">
       <div className="flex items-center gap-2.5">
-        <IconTile entity={artOf(entry)} size="sm" />
+        <IconTile entity={artOf(entry.entity)} size="sm" />
         <span className="min-w-0 flex-1">
-          <Link href={entityHref(entry)} className="link block leading-tight font-extrabold">
-            {name}
-          </Link>
+          <span className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+            {entry.entity ? (
+              <Link href={entityHref(entry.entity)} className="link leading-tight font-extrabold">
+                {name}
+              </Link>
+            ) : (
+              <span className="leading-tight font-extrabold">{name}</span>
+            )}
+            {entry.wanted && <Status kind="verified">{t("wanted")}</Status>}
+          </span>
           <span className="block text-fine text-muted tabular-nums">
             {t("range", { min: entry.min, max: entry.max })}
           </span>
@@ -356,12 +397,22 @@ function ShareForm({
   const remembered = recent
     .flatMap((id) => goodsById.get(id) ?? [])
     .filter((good) => !draft.goods.includes(good.id));
-  const cropIndex = useMemo(() => prepareNames(catalog.crops), [catalog.crops]);
-  const cropMatches = useMemo(() => matchNames(cropIndex, cropQuery), [cropIndex, cropQuery]);
-  const cropChips =
-    allCrops || cropQuery.trim() !== "" ? cropMatches : cropMatches.slice(0, CROP_PAGE);
-  const pickedCrops = catalog.crops.filter((crop) => draft.prices[crop.id] !== undefined);
   const draftServer = isServer(draft.server) ? draft.server : null;
+  const wanted = useMemo(
+    () =>
+      draftServer && now !== null ? wantedGroups(catalog.periods, draftServer, now).flat() : [],
+    [catalog.periods, draftServer, now],
+  );
+  const cropIndex = useMemo(
+    () => prepareNames(wantedFirst(catalog.crops, [wanted])),
+    [catalog.crops, wanted],
+  );
+  const cropMatches = useMemo(() => matchNames(cropIndex, cropQuery), [cropIndex, cropQuery]);
+  const wantedCount = catalog.crops.filter((crop) => wanted.includes(crop.id)).length;
+  const cropPage = wantedCount > 0 ? wantedCount : CROP_PAGE;
+  const cropChips =
+    allCrops || cropQuery.trim() !== "" ? cropMatches : cropMatches.slice(0, cropPage);
+  const pickedCrops = catalog.crops.filter((crop) => draft.prices[crop.id] !== undefined);
 
   const set = (field: "starCode" | "server" | "name") => (event: { target: { value: string } }) =>
     setDraft({ ...draft, [field]: event.target.value });
@@ -479,6 +530,9 @@ function ShareForm({
           )}
         </p>
         {catalog.crops.length === 0 && <p className="text-small text-muted">{t("noCatalog")}</p>}
+        {wantedCount > 0 && cropQuery.trim() === "" && (
+          <p className="text-fine font-extrabold">{board("wanted")}</p>
+        )}
         {catalog.crops.length > CROP_PAGE && (
           <TextInput
             type="search"
@@ -507,12 +561,12 @@ function ShareForm({
                 onClick={() => toggleCrop(crop)}
                 className={cn(chipClasses({ pressed, roomy: true }), "pl-1.5")}
               >
-                <IconTile entity={artOf(crop)} size="xs" />
+                <IconTile entity={artOf(crop.entity)} size="xs" />
                 {crop.name}
               </button>
             );
           })}
-          {cropQuery.trim() === "" && catalog.crops.length > CROP_PAGE && (
+          {cropQuery.trim() === "" && catalog.crops.length > cropPage && (
             <Button
               variant="quiet"
               size="sm"
@@ -530,7 +584,7 @@ function ShareForm({
                 key={crop.id}
                 className="flex min-h-14 items-center gap-2.5 rounded-ctl border-2 border-line bg-paper px-2.5 py-1.5"
               >
-                <IconTile entity={artOf(crop)} size="sm" />
+                <IconTile entity={artOf(crop.entity)} size="sm" />
                 <label
                   htmlFor={`${uid}-${crop.id}`}
                   className="min-w-0 flex-1 leading-tight font-extrabold break-words"
@@ -689,7 +743,8 @@ export function MarketBoard({
   const serverName = useTranslations("server.names");
   const locale = useLocale() as Locale;
   const uid = useId();
-  const server = useServer();
+  const remembered = useServer();
+  const format = useFormatter();
   const now = useMinuteClock();
   const money = useMoney(currency);
   const age = useAge(now);
@@ -706,6 +761,8 @@ export function MarketBoard({
     readMarketAddress,
     writeMarketAddress,
   );
+  const server = address.server ?? remembered;
+  const shareHash = useShareHash();
   const [stamp, setStamp] = useState(0);
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [own, setOwn] = useState<{ key: string; listing: OwnMarketListing | null } | null>(null);
@@ -764,6 +821,14 @@ export function MarketBoard({
   }, [userId]);
 
   const reload = () => setStamp((value) => value + 1);
+  const pickServer = (id: GameServer) => {
+    setServer(id);
+    change((current) => ({ ...current, server: null }));
+  };
+  const closeShare = () => {
+    shareHash.clear();
+    change((current) => ({ ...current, share: false }));
+  };
   const mine = own && own.key === ownerKey ? own : null;
   const friendCard = friend && friend.userId === userId ? friend : null;
   const formReady = mine !== null && memory !== null && (!userId || friendCard !== null);
@@ -787,8 +852,8 @@ export function MarketBoard({
       });
       setOwn({ key: `${userId ?? ""}|${kept}`, listing: saved.listing });
       setNotice({ tone: "done", text: t("share.saved") });
-      change((current) => ({ ...current, share: false }));
-      if (isServer(saved.listing.server)) setServer(saved.listing.server);
+      closeShare();
+      if (isServer(saved.listing.server)) pickServer(saved.listing.server);
       reload();
       return null;
     } catch (error) {
@@ -840,7 +905,11 @@ export function MarketBoard({
     .filter((entry) => !address.item || entry.id === address.item);
   const shownEntries = view === "crops" ? crops.length : goods.length;
   const totalEntries = view === "crops" ? (data?.crops.length ?? 0) : (data?.shop.length ?? 0);
-  const sharing = address.share;
+  const sharing = address.share || shareHash.open;
+  const cropNames = new Map(catalog.crops.map((crop) => [crop.id, crop.name]));
+  const wantedNow = (now === null ? [] : wantedGroups(catalog.periods, server, now))
+    .map((group) => group.flatMap((id) => cropNames.get(id) ?? []))
+    .filter((group) => group.length > 0);
   const openShare = () => {
     setNotice(null);
     change((current) => ({ ...current, share: true }));
@@ -904,7 +973,7 @@ export function MarketBoard({
             recent={memory.recent}
             now={now}
             onSubmit={saveListing}
-            onCancel={() => change((current) => ({ ...current, share: false }))}
+            onCancel={closeShare}
           />
         )}
       </section>
@@ -926,7 +995,7 @@ export function MarketBoard({
               key={id}
               type="button"
               aria-pressed={server === id}
-              onClick={() => setServer(id)}
+              onClick={() => pickServer(id)}
               className={chipClasses({ pressed: server === id, roomy: true })}
             >
               {serverName(id)}
@@ -960,6 +1029,17 @@ export function MarketBoard({
           now={now}
           messageKey={view === "crops" ? "pricesChangeIn" : "restocksIn"}
         />
+        {view === "crops" && wantedNow.length > 0 && (
+          <p className="max-w-[68ch] text-small">
+            {t("board.wants", { crops: format.list(wantedNow[0], { type: "conjunction" }) })}
+            {wantedNow.slice(1).map((group) => (
+              <span key={group.join()}>
+                {" "}
+                {t("board.wantsOther", { crops: format.list(group, { type: "conjunction" }) })}
+              </span>
+            ))}
+          </p>
+        )}
 
         {view === "goods" && data && data.shop.length > 0 && !address.item && (
           <TextInput

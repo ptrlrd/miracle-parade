@@ -15,6 +15,16 @@ const nextConfig: NextConfig = {
       { source: "/api/editor/:path*", destination: `${backend}/api/editor/:path*` },
     ];
   },
+  async redirects() {
+    return [
+      { source: "/tools/market-board", destination: "/market", permanent: true },
+      {
+        source: "/:locale([a-z]{3})/tools/market-board",
+        destination: "/:locale/market",
+        permanent: true,
+      },
+    ];
+  },
   output: "standalone",
   cacheComponents: true,
   partialPrefetching: true,

@@ -92,6 +92,12 @@ const PATHS: Record<IconName, ReactNode> = {
       <path d="M5.5 13.5V19a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-5.5M10 20v-4.5h4V20" />
     </>
   ),
+  market: (
+    <>
+      <path d="M4 20V10M9 20V5M14 20v-8M19 20V8" />
+      <path d="M3 20h18" />
+    </>
+  ),
   clothing: (
     <path d="M8.5 4 4 6.5l1.8 4L8 9.6V20h8V9.6l2.2.9 1.8-4L15.5 4a3.5 3.5 0 0 1-7 0z" />
   ),

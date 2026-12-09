@@ -15,28 +15,37 @@ LISTING = {
     "starCode": "abcd-1234",
     "server": "europe",
     "name": "Mochi",
-    "crops": [{"id": "crop.tomato", "price": 40}],
+    "crops": [{"id": "tomato", "price": 40}],
     "shop": ["furniture.star-lamp"],
 }
 PUBLIC_FIELDS = {"id", "starCode", "name", "server", "crops", "shop", "savedAt", "expiresAt"}
 
 
-def priced(key, name, low_high, kind="crop", visibility="public"):
-    extra = (
-        [
-            {"label": {"eng": "Greenmarket price range"}, "value": {"eng": f"{low_high} Dough"}},
-        ]
-        if low_high
-        else []
-    )
+def grown(key, name, visibility="public"):
     return {
         "key": key,
-        "kind": kind,
+        "kind": key.split(".")[0],
         "visibility": visibility,
         "slug": key.split(".")[1],
-        "name": {"eng": name, "jpn": f"{name}のなまえ"},
+        "name": {"eng": name},
         "description": {"eng": f"{name}."},
-        "game": {"extra": extra},
+        "icon": f"https://cdn.example.com/icons/{key}.webp",
+        "game": {},
+    }
+
+
+def species(key, name, low, high, ref=None):
+    cell = {"name": {"eng": name, "jpn": f"{name}のなまえ", "chs": f"{name}-chs"}}
+    if ref:
+        cell["ref"] = ref
+    return {"key": key, "crop": [cell], "base": low * 2, "min": low, "max": high}
+
+
+def wanted_period(start, end, *groups):
+    return {
+        "start": start,
+        "end": end,
+        "groups": [{"crops": [{"eng": name} for name in group], "value": 50} for group in groups],
     }
 
 
@@ -68,11 +77,10 @@ def section(section_id, rows):
 MARKET_DATA = {
     "format": 1,
     "entities": [
-        priced("crop.tomato", "Tomato", "12–48"),
-        priced("crop.pumpkin", "Pumpkin", "25–100"),
-        priced("forage.wheat", "Wheat", "6–24", kind="forage"),
-        priced("crop.moon-melon", "Moon Melon", None),
-        priced("crop.secret-berry", "Secret Berry", "10–40", visibility="held"),
+        grown("crop.tomato", "Tomato"),
+        grown("forage.wheat", "Wheat"),
+        grown("crop.moon-melon", "Moon Melon"),
+        grown("crop.secret-berry", "Secret Berry", visibility="held"),
         sold("furniture.star-lamp", "Star Lamp"),
         sold("furniture.cloud-sofa", "Cloud Sofa"),
         sold("clothing.straw-hat", "Straw Hat"),
@@ -81,6 +89,42 @@ MARKET_DATA = {
         sold("furniture.prize-rug", "Prize Rug"),
     ],
     "datasets": {
+        "greenmarket-crops": {
+            "title": {"eng": "Greenmarket crops"},
+            "sections": [
+                section(
+                    "crops",
+                    [
+                        species("tomato", "Tomato", 12, 48, "crop.tomato"),
+                        species("pumpkin", "Pumpkin", 25, 100),
+                        species("wheat", "Wheat", 6, 24, "forage.wheat"),
+                        species("berry", "Secret Berry", 10, 40, "crop.secret-berry"),
+                        {"key": "Bad Key", "crop": [{"name": {"eng": "Bad"}}], "min": 1, "max": 2},
+                        {
+                            "key": "upside-down",
+                            "crop": [{"name": {"eng": "Odd"}}],
+                            "min": 9,
+                            "max": 2,
+                        },
+                        {"key": "nameless", "crop": [], "min": 1, "max": 2},
+                    ],
+                )
+            ],
+        },
+        "calendar": {
+            "seasons": [],
+            "market": [
+                wanted_period("2020-01-01T06:00:00", "2020-01-08T05:59:59", ["Pumpkin"]),
+                wanted_period(
+                    "2020-01-08T06:00:00",
+                    "2999-01-01T05:59:59",
+                    ["Wheat", "Pumpkin", "Unknown Crop"],
+                    ["Wheat", "Tomato"],
+                    ["Wheat", "Tomato"],
+                ),
+                {"start": "soon", "end": "later", "groups": []},
+            ],
+        },
         "shops": {
             "title": {"eng": "Shops"},
             "sections": [
@@ -97,7 +141,7 @@ MARKET_DATA = {
                 section("glenn-supplies", [row("furniture.seed-shelf", 10, "Always in stock")]),
                 section("prize-kiosk-84", [row("furniture.prize-rug", 60)]),
             ],
-        }
+        },
     },
 }
 
@@ -155,7 +199,7 @@ def test_a_visitor_posts_without_an_account_and_gets_a_token_once(anon, db, stoc
     token, listing = body["token"], body["listing"]
     assert len(token) >= 32
     assert listing["starCode"] == "ABCD-1234" and listing["name"] == "Mochi"
-    assert listing["crops"] == [{"id": "crop.tomato", "price": 40}]
+    assert listing["crops"] == [{"id": "tomato", "price": 40}]
     assert listing["shop"] == ["furniture.star-lamp"]
     saved_at = datetime.fromisoformat(listing["savedAt"])
     assert datetime.fromisoformat(listing["expiresAt"]) - saved_at == timedelta(hours=24)
@@ -298,22 +342,24 @@ def test_bots_need_the_scope_and_an_owner_reference(make_bot, login, anon, stock
         ({"name": "zero​width"}, "characters"),
         ({"note": "free text"}, None),
         ({"crops": [], "shop": []}, "at least one"),
-        ({"crops": [{"id": "crop.tomato", "price": 11}]}, "12 to 48 for Tomato"),
-        ({"crops": [{"id": "crop.tomato", "price": 49}]}, "12 to 48 for Tomato"),
-        ({"crops": [{"id": "crop.tomato", "price": -1}]}, None),
-        ({"crops": [{"id": "crop.tomato", "price": 20.5}]}, None),
-        ({"crops": [{"id": "crop.tomato"}]}, None),
-        ({"crops": [{"id": "crop.tomato", "price": 20, "note": "x"}]}, None),
+        ({"crops": [{"id": "tomato", "price": 11}]}, "12 to 48 for Tomato"),
+        ({"crops": [{"id": "tomato", "price": 49}]}, "12 to 48 for Tomato"),
+        ({"crops": [{"id": "tomato", "price": -1}]}, None),
+        ({"crops": [{"id": "tomato", "price": 20.5}]}, None),
+        ({"crops": [{"id": "tomato"}]}, None),
+        ({"crops": [{"id": "tomato", "price": 20, "note": "x"}]}, None),
         ({"crops": [{"id": "crop.moon-melon", "price": 20}]}, "not a crop the Greenmarket buys"),
-        ({"crops": [{"id": "crop.secret-berry", "price": 20}]}, "not a crop the Greenmarket"),
+        ({"crops": [{"id": "crop.tomato", "price": 20}]}, "not a crop the Greenmarket buys"),
+        ({"crops": [{"id": "Bad Key", "price": 1}]}, "not a crop the Greenmarket buys"),
+        ({"crops": [{"id": "upside-down", "price": 5}]}, "not a crop the Greenmarket buys"),
         ({"crops": [{"id": "crop.nothing", "price": 20}]}, "not a crop the Greenmarket buys"),
         ({"crops": [{"id": "furniture.star-lamp", "price": 20}]}, "not a crop the Greenmarket"),
-        ({"crops": [{"id": "crop.tomato", "price": 20}] * 2}, "once"),
+        ({"crops": [{"id": "tomato", "price": 20}] * 2}, "once"),
         ({"shop": ["furniture.nothing"]}, "not in the daily stock"),
         ({"shop": ["furniture.hidden-throne"]}, "not in the daily stock"),
         ({"shop": ["furniture.seed-shelf"]}, "not in the daily stock"),
         ({"shop": ["furniture.prize-rug"]}, "not in the daily stock"),
-        ({"shop": ["crop.tomato"]}, "not in the daily stock"),
+        ({"shop": ["tomato"]}, "not in the daily stock"),
         ({"shop": ["furniture.star-lamp", "furniture.star-lamp"]}, "once"),
         ({"shop": ["<b>hello</b>"]}, "not in the daily stock"),
         ({"shop": [{"id": "furniture.star-lamp"}]}, None),
@@ -330,7 +376,7 @@ def test_bad_listings_are_refused(anon, stocked, changes, message):
 def test_list_sizes_are_capped(anon, stocked, monkeypatch):
     monkeypatch.setattr(market, "MAX_CROPS", 1)
     monkeypatch.setattr(market, "MAX_SHOP_ITEMS", 1)
-    crops = [{"id": "crop.tomato", "price": 20}, {"id": "crop.pumpkin", "price": 30}]
+    crops = [{"id": "tomato", "price": 20}, {"id": "pumpkin", "price": 30}]
     too_many_crops = post(anon, crops=crops)
     assert too_many_crops.status_code == 422 and "up to 1 crop" in too_many_crops.json()["detail"]
     too_many_items = post(anon, shop=["furniture.star-lamp", "clothing.straw-hat"])
@@ -341,9 +387,9 @@ def test_list_sizes_are_capped(anon, stocked, monkeypatch):
 
 def test_range_edges_forage_crops_and_offer_items_are_accepted(anon, stocked):
     crops = [
-        {"id": "crop.tomato", "price": 12},
-        {"id": "crop.pumpkin", "price": 100},
-        {"id": "forage.wheat", "price": 24},
+        {"id": "tomato", "price": 12},
+        {"id": "pumpkin", "price": 100},
+        {"id": "wheat", "price": 24},
     ]
     shop = ["furniture.cloud-sofa", "clothing.straw-hat"]
     saved = post(anon, crops=crops, shop=shop)
@@ -356,11 +402,23 @@ def test_range_edges_forage_crops_and_offer_items_are_accepted(anon, stocked):
 
 def test_the_catalog_lists_what_can_be_posted(anon, stocked):
     catalog = anon.get(f"{BASE}/catalog").json()
-    assert {crop["id"]: (crop["min"], crop["max"]) for crop in catalog["crops"]} == {
-        "crop.tomato": (12, 48),
-        "crop.pumpkin": (25, 100),
-        "forage.wheat": (6, 24),
+    assert [crop["id"] for crop in catalog["crops"]] == ["tomato", "pumpkin", "wheat", "berry"]
+    tomato, pumpkin, _wheat, berry = catalog["crops"]
+    assert tomato == {
+        "id": "tomato",
+        "name": {"eng": "Tomato", "jpn": "Tomatoのなまえ", "chs": "Tomato-chs"},
+        "entity": {
+            "id": "crop.tomato",
+            "kind": "crop",
+            "slug": "tomato",
+            "icon": "https://cdn.example.com/icons/crop.tomato.webp",
+        },
+        "base": 24,
+        "min": 12,
+        "max": 48,
     }
+    assert pumpkin["entity"] is None and (pumpkin["min"], pumpkin["max"]) == (25, 100)
+    assert berry["entity"] is None
     assert {item["id"]: item["price"] for item in catalog["shop"]} == {
         "furniture.star-lamp": 300,
         "furniture.cloud-sofa": 900,
@@ -371,6 +429,7 @@ def test_the_catalog_lists_what_can_be_posted(anon, stocked):
         "utcOffset": 1,
         "resetHours": [6],
         "priceChangeHours": [12, 20],
+        "wanted": [["wheat", "pumpkin"], ["wheat", "tomato"]],
     }
 
 
@@ -429,7 +488,7 @@ def test_shop_stock_goes_stale_at_the_daily_reset(anon, db, stocked, monkeypatch
     assert [entry["starCode"] for entry in listed(anon, entity="clothing.straw-hat")] == [
         "NEW-PLANET"
     ]
-    assert len(listed(anon, entity="crop.tomato")) == 2
+    assert len(listed(anon, entity="tomato")) == 2
 
     today = board(anon)
     assert today["planets"] == 2
@@ -443,15 +502,15 @@ def test_shop_stock_goes_stale_at_the_daily_reset(anon, db, stocked, monkeypatch
 def test_crop_prices_go_stale_at_the_next_price_change(anon, db, stocked, monkeypatch):
     pin_turns(monkeypatch, reset_ago=timedelta(hours=10), prices_ago=timedelta(hours=2))
     old = post(anon, ip="10.0.0.1", starCode="OLD-PLANET").json()
-    post(anon, ip="10.0.0.2", starCode="NEW-PLANET", crops=[{"id": "crop.pumpkin", "price": 90}])
+    post(anon, ip="10.0.0.2", starCode="NEW-PLANET", crops=[{"id": "pumpkin", "price": 90}])
     age(db, old["listing"]["id"], hours=3)
 
     by_code = {entry["starCode"]: entry for entry in listed(anon)}
     assert by_code["OLD-PLANET"]["crops"] == []
     assert by_code["OLD-PLANET"]["shop"] == ["furniture.star-lamp"]
-    assert listed(anon, entity="crop.tomato") == []
+    assert listed(anon, entity="tomato") == []
     today = board(anon)
-    assert [crop["id"] for crop in today["crops"]] == ["crop.pumpkin"]
+    assert [crop["id"] for crop in today["crops"]] == ["pumpkin"]
     assert today["shop"][0]["planets"] == 2
     own = mine(anon, old["token"])
     assert own["cropsExpired"] is True and own["shopExpired"] is False
@@ -464,9 +523,9 @@ def test_the_board_ranks_prices_and_counts_planets(anon, db, stocked):
         ("CCCC-3", "", 12, []),
     ]
     for index, (code, name, price, shop) in enumerate(posts):
-        crops = [{"id": "crop.tomato", "price": price}]
+        crops = [{"id": "tomato", "price": price}]
         if index == 0:
-            crops.append({"id": "crop.pumpkin", "price": 50})
+            crops.append({"id": "pumpkin", "price": 50})
         assert post(anon, ip=f"10.0.0.{index}", starCode=code, name=name, crops=crops, shop=shop)
     post(anon, ip="10.0.0.7", server="asia", starCode="ASIA-1")
 
@@ -477,14 +536,17 @@ def test_the_board_ranks_prices_and_counts_planets(anon, db, stocked):
     assert today["cropsSince"] < today["now"] < today["cropsUntil"]
     assert today["shopSince"] < today["now"] < today["shopUntil"]
 
+    assert today["wanted"] == [["wheat", "pumpkin"], ["wheat", "tomato"]]
     tomato, pumpkin = today["crops"]
-    assert (tomato["id"], tomato["best"], tomato["planets"]) == ("crop.tomato", 48, 3)
-    assert (tomato["min"], tomato["max"], tomato["kind"], tomato["slug"]) == (
-        12,
-        48,
-        "crop",
-        "tomato",
-    )
+    assert (tomato["id"], tomato["best"], tomato["planets"]) == ("tomato", 48, 3)
+    assert (tomato["min"], tomato["max"], tomato["base"], tomato["wanted"]) == (12, 48, 24, True)
+    assert tomato["entity"] == {
+        "id": "crop.tomato",
+        "kind": "crop",
+        "slug": "tomato",
+        "icon": "https://cdn.example.com/icons/crop.tomato.webp",
+    }
+    assert pumpkin["entity"] is None and pumpkin["wanted"] is True
     assert tomato["name"] == {"jpn": "Tomatoのなまえ", "eng": "Tomato"}
     assert [(offer["starCode"], offer["price"]) for offer in tomato["offers"]] == [
         ("BBBB-2", 48),
@@ -492,7 +554,7 @@ def test_the_board_ranks_prices_and_counts_planets(anon, db, stocked):
         ("CCCC-3", 12),
     ]
     assert set(tomato["offers"][0]) == {"listingId", "starCode", "name", "savedAt", "price"}
-    assert (pumpkin["id"], pumpkin["best"], pumpkin["planets"]) == ("crop.pumpkin", 50, 1)
+    assert (pumpkin["id"], pumpkin["best"], pumpkin["planets"]) == ("pumpkin", 50, 1)
 
     lamp, sofa = today["shop"]
     assert (lamp["id"], lamp["price"], lamp["planets"]) == ("furniture.star-lamp", 300, 2)
@@ -508,8 +570,8 @@ def test_the_board_ranks_prices_and_counts_planets(anon, db, stocked):
 
 
 def test_the_board_counts_a_planet_once(anon, login, stocked):
-    post(anon, ip="10.0.0.1", crops=[{"id": "crop.tomato", "price": 20}])
-    post(login("member"), crops=[{"id": "crop.tomato", "price": 44}])
+    post(anon, ip="10.0.0.1", crops=[{"id": "tomato", "price": 20}])
+    post(login("member"), crops=[{"id": "tomato", "price": 44}])
     assert len(listed(anon)) == 2
     today = board(anon)
     assert today["planets"] == 1
@@ -613,3 +675,78 @@ def test_reads_are_not_cached_publicly(anon, stocked):
         response = anon.get(f"{BASE}/{path}")
         assert response.status_code == 200
         assert "public" not in response.headers.get("cache-control", "")
+
+
+def test_wanted_crops_follow_the_calendar_and_sort_first(anon, db, stocked):
+    calendar = {
+        "seasons": [],
+        "market": [wanted_period("2020-01-01T06:00:00", "2999-01-01T05:59:59", ["Wheat"])],
+    }
+    import_data(db, {"format": 1, "entities": [], "datasets": {"calendar": calendar}})
+    db.commit()
+    crops = [{"id": "tomato", "price": 48}, {"id": "wheat", "price": 6}]
+    assert post(anon, crops=crops).status_code == 200
+    today = board(anon)
+    assert today["wanted"] == [["wheat"]]
+    assert [(crop["id"], crop["wanted"]) for crop in today["crops"]] == [
+        ("wheat", True),
+        ("tomato", False),
+    ]
+
+
+def test_the_wanted_period_is_read_in_server_time():
+    crops = {"wheat": market.Crop("wheat", {"eng": "Wheat"}, 12, 6, 24, None)}
+    calendar = {
+        "market": [wanted_period("2026-12-07T06:00:00", "2026-12-14T05:59:59", ["Wheat"])],
+    }
+    data = market.MarketData((), crops, {}, market._read_periods(calendar, crops))
+    opens_in_asia = datetime(2026, 12, 6, 22, 0, tzinfo=UTC)
+    assert market.wanted_groups(data, "asia", opens_in_asia) == [["wheat"]]
+    assert market.wanted_groups(data, "europe", opens_in_asia) == []
+    assert market.wanted_groups(data, "europe", datetime(2026, 12, 7, 5, 0, tzinfo=UTC)) == [
+        ["wheat"]
+    ]
+    assert market.wanted_groups(data, "america", datetime(2026, 12, 14, 11, 0, tzinfo=UTC)) == []
+    assert market._read_periods(None, crops) == ()
+    assert market._read_periods({"market": "soon"}, crops) == ()
+
+
+def test_listings_saved_with_old_crop_ids_are_ignored(anon, db, stocked):
+    saved = post(anon).json()
+    old = [{"id": "crop.tomato", "price": 40}, {"id": "tomato", "price": 30}, "junk", {"id": 3}]
+    db.execute(update(MarketListing).values(crops=old))
+    db.commit()
+    assert listed(anon)[0]["crops"] == [{"id": "tomato", "price": 30}]
+    assert listed(anon, entity="crop.tomato") == []
+    today = board(anon)
+    assert [(crop["id"], crop["best"]) for crop in today["crops"]] == [("tomato", 30)]
+    assert mine(anon, saved["token"])["crops"] == [{"id": "tomato", "price": 30}]
+    db.execute(update(MarketListing).values(crops=[{"id": "crop.tomato", "price": 40}]))
+    db.commit()
+    assert board(anon)["crops"] == []
+    own = mine(anon, saved["token"])
+    assert own["crops"] == [] and own["cropsExpired"] is True
+
+
+def test_without_the_crop_dataset_the_catalog_is_empty(anon, db):
+    data = {
+        "format": 1,
+        "entities": MARKET_DATA["entities"],
+        "datasets": {"shops": MARKET_DATA["datasets"]["shops"]},
+    }
+    import_data(db, data)
+    db.commit()
+    catalog = anon.get(f"{BASE}/catalog")
+    assert catalog.status_code == 200, catalog.text
+    assert catalog.json()["crops"] == []
+    assert catalog.json()["servers"]["asia"]["wanted"] == []
+    refused = post(anon)
+    assert refused.status_code == 422 and "not a crop" in refused.json()["detail"]
+    assert post(anon, crops=[]).status_code == 200
+    today = board(anon)
+    assert (today["crops"], today["wanted"], len(today["shop"])) == ([], [], 1)
+
+
+def test_an_empty_database_still_answers(anon):
+    assert anon.get(f"{BASE}/catalog").json()["crops"] == []
+    assert board(anon)["planets"] == 0

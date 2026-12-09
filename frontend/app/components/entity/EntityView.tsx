@@ -37,7 +37,7 @@ import { KIND_SEGMENT } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
 import { buyTotal, setPage } from "@/lib/sets";
 import { shelfTitle, shopShelves } from "@/lib/shop-stock";
-import { ENTITY_KINDS } from "@/types/game-data";
+import { ENTITY_KINDS, WEATHERS } from "@/types/game-data";
 import type {
   Birthday,
   CritterCategory,
@@ -552,7 +552,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
                         .format(rule.hours.map(hourRange)),
                     })
                   : s.outAllDay}{" "}
-                {rule.weather && rule.weather.length > 0 && rule.weather.length < 4
+                {rule.weather && rule.weather.length > 0 && rule.weather.length < WEATHERS.length
                   ? t("detail.onlyWeather", {
                       weather: rule.weather.map((kind) => t(`weather.${kind}`)).join(", "),
                     })

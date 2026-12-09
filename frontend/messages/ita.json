@@ -119,6 +119,7 @@
     "islets": "Isolette",
     "starsea-call": "Richiamo del Mare Stellare",
     "shops": "Negozi",
+    "market": "Mercato",
     "systems": "Sistemi",
     "data": "Dati",
     "guides": "Guide",
@@ -189,9 +190,7 @@
   "weather": {
     "clear": "Soleggiato",
     "rain": "Pioggia",
-    "snow": "Neve",
-    "mist": "Nebbia",
-    "starfall": "Pioggia di stelle"
+    "snow": "Neve"
   },
   "biome": {
     "meadow": "Prato",
@@ -449,6 +448,7 @@
       "items": "attrezzi, scatole regalo, progetti",
       "starsea": "biomi, creature",
       "shops": "articoli, prezzi, valute",
+      "market": "Prezzi delle colture, occasioni",
       "calendar": "Compleanni, stagioni",
       "news": "Annunci ufficiali",
       "guides": "Primi passi, consigli",
@@ -1882,7 +1882,7 @@
       "lead": "Pubblica i prezzi del tuo Mercato giornaliero e il meglio del Negozio di Glenn di oggi, così gli altri giocatori possono venire a trovarti. Non serve un account e il tuo annuncio resta visibile per 24 ore.",
       "open": "Condividi il tuo pianeta",
       "cropsTitle": "Prezzi del Mercato giornaliero",
-      "cropsHint": "Tocca le colture da inserire e scrivi il prezzo che il tuo Mercato giornaliero paga in questo momento. I prezzi cambiano alle 12:00 e alle 20:00, ora del server.",
+      "cropsHint": "Tocca le colture che il tuo Mercato giornaliero acquista e scrivi quanto paga in questo momento per la qualità normale. I prezzi cambiano alle 12:00 e alle 20:00, ora del server.",
       "cropsSearch": "Cerca colture",
       "noCatalog": "Gli elenchi di colture e oggetti non sono raggiungibili in questo momento.",
       "goodsTitle": "Il Negozio di Glenn oggi",
@@ -1923,6 +1923,9 @@
       "unreachable": "La bacheca del mercato non è raggiungibile in questo momento.",
       "pricesChangeIn": "I prezzi cambiano tra {hours} h {minutes} min",
       "restocksIn": "Rifornimento tra {hours} h {minutes} min",
+      "wanted": "Richiesto questa settimana",
+      "wants": "Questa settimana il mercato cerca: {crops}.",
+      "wantsOther": "Su altri pianeti: {crops}.",
       "emptyCrops": "Nessun prezzo delle colture pubblicato per questo server dall'ultimo cambio dei prezzi. Condividi i tuoi per primo.",
       "emptyGoods": "Oggi nessun assortimento del Negozio di Glenn pubblicato per questo server. Condividi il tuo per primo.",
       "noMatch": "Nessun annuncio corrisponde.",
