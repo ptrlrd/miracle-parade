@@ -425,7 +425,7 @@
     "cardSwitch": "Chế độ xem thẻ",
     "marketTitle": "Chợ hôm nay",
     "marketLead": "Giá cây trồng tốt nhất và các vật phẩm cửa hàng được đăng nhiều nhất từ người chơi trên máy chủ của bạn.",
-    "marketEmpty": "Máy chủ này chưa có tin đăng nào. Hãy chia sẻ hành tinh của bạn để là người đầu tiên.",
+    "marketEmpty": "Máy chủ này chưa có tin đăng nào. Hãy đăng hành tinh của bạn để là người đầu tiên.",
     "marketNone": "Chưa có",
     "season": "Mùa",
     "time": "Giờ",
@@ -1289,7 +1289,7 @@
       },
       "market": {
         "title": "Bảng chợ",
-        "body": "Tìm những hành tinh thu mua cây trồng giá cao nhất và đang bán món đồ Tiệm Của Glenn bạn cần, rồi chia sẻ hành tinh của bạn."
+        "body": "Tìm những hành tinh thu mua cây trồng giá cao nhất và đang bán món đồ Tiệm Của Glenn bạn cần, rồi đăng hành tinh của bạn."
       },
       "calls": {
         "title": "Theo dõi Gọi Thuyền",
@@ -1871,7 +1871,7 @@
   "marketBoard": {
     "title": "Bảng chợ",
     "pageTitle": "Bảng chợ Petit Planet: giá cây trồng ở Chợ Xanh và hàng của Tiệm Của Glenn theo Mã Trời Sao",
-    "lead": "Xem hành tinh nào đang thu mua cây trồng giá cao nhất ở Chợ Xanh và Tiệm Của Glenn của họ bán gì hôm nay, rồi ghé thăm bằng Mã Trời Sao. Chia sẻ hành tinh của bạn chỉ mất một phút và không cần tài khoản.",
+    "lead": "Xem hành tinh nào đang thu mua cây trồng giá cao nhất ở Chợ Xanh và Tiệm Của Glenn của họ bán gì hôm nay, rồi ghé thăm bằng Mã Trời Sao. Đăng hành tinh của bạn chỉ mất một phút và không cần tài khoản.",
     "visitHint": "Nhập Mã Trời Sao trong trò chơi để ghé thăm hành tinh đó. Việc bán và mua trên hành tinh khác có giới hạn mỗi ngày.",
     "viewLegend": "Cửa hàng",
     "views": {
@@ -1887,16 +1887,16 @@
       "everything": "Tìm trong toàn bộ chợ"
     },
     "share": {
-      "title": "Chia sẻ hành tinh của bạn",
+      "title": "Đăng hành tinh của bạn",
       "lead": "Đăng giá Chợ Xanh và những món đáng mua nhất ở Tiệm Của Glenn hôm nay để người chơi khác ghé thăm. Không cần tài khoản, và tin đăng được giữ trong 24 giờ.",
-      "open": "Chia sẻ hành tinh của bạn",
+      "open": "Đăng hành tinh của bạn",
       "cropsTitle": "Giá Chợ Xanh",
       "cropsHint": "Nhập giá Chợ Xanh của bạn đang thu mua cho hạng thường. Giá thay đổi lúc 12:00 và 20:00 theo giờ máy chủ.",
       "cropsSearch": "Tìm cây trồng",
       "whichGroup": "Chợ của bạn thu mua ba loại nào?",
       "needed": "Cần nhập giá",
-      "missing": "Hãy thêm giá của {crops} để chia sẻ giá Chợ Xanh của bạn.",
-      "shopOnly": "Chỉ chia sẻ vật phẩm cửa hàng? Hãy để trống các ô này.",
+      "missing": "Hãy thêm giá của {crops} để đăng giá Chợ Xanh của bạn.",
+      "shopOnly": "Chỉ đăng vật phẩm cửa hàng? Hãy để trống các ô này.",
       "noCatalog": "Hiện không truy cập được danh sách cây trồng và vật phẩm.",
       "goodsTitle": "Tiệm Của Glenn hôm nay",
       "goodsHint": "Thêm những món đáng để ghé qua. Bạn không cần liệt kê hết.",
@@ -1907,7 +1907,7 @@
       "showMore": "Hiện thêm",
       "addNamed": "Thêm {name}",
       "removeNamed": "Gỡ {name}",
-      "post": "Đăng tin của tôi",
+      "post": "Đăng hành tinh của tôi",
       "update": "Cập nhật tin của tôi",
       "cancel": "Hủy",
       "saved": "Hành tinh của bạn có mặt trên bảng trong 24 giờ.",
@@ -1939,8 +1939,8 @@
       "wanted": "Thu mua tuần này",
       "wants": "Tuần này chợ thu mua: {crops}.",
       "wantsOther": "Ở các hành tinh khác: {crops}.",
-      "emptyCrops": "Chưa có giá cây trồng nào được đăng cho máy chủ này kể từ lần đổi giá gần nhất. Hãy là người đầu tiên chia sẻ.",
-      "emptyGoods": "Hôm nay chưa có ai đăng hàng của Tiệm Của Glenn cho máy chủ này. Hãy là người đầu tiên chia sẻ.",
+      "emptyCrops": "Chưa có giá cây trồng nào được đăng cho máy chủ này kể từ lần đổi giá gần nhất. Hãy là người đầu tiên đăng.",
+      "emptyGoods": "Hôm nay chưa có ai đăng hàng của Tiệm Của Glenn cho máy chủ này. Hãy là người đầu tiên đăng.",
       "notPosted": "Hôm nay chưa ai đăng {name} trên máy chủ này.",
       "showEverything": "Hiện tất cả",
       "range": "Thu mua {min}–{max}",

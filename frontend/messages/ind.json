@@ -425,7 +425,7 @@
     "cardSwitch": "Tampilan kartu",
     "marketTitle": "Pasar hari ini",
     "marketLead": "Harga tanaman panen terbaik dan barang toko yang paling banyak diposting pemain di servermu.",
-    "marketEmpty": "Belum ada postingan untuk server ini. Bagikan planetmu dan jadilah yang pertama.",
+    "marketEmpty": "Belum ada postingan untuk server ini. Daftarkan planetmu dan jadilah yang pertama.",
     "marketNone": "Belum ada",
     "season": "Musim",
     "time": "Waktu",
@@ -1289,7 +1289,7 @@
       },
       "market": {
         "title": "Papan pasar",
-        "body": "Temukan planet yang membayar paling mahal untuk tanaman panen dan yang menjual barang Glenn's Goods incaranmu, lalu bagikan planetmu sendiri."
+        "body": "Temukan planet yang membayar paling mahal untuk tanaman panen dan yang menjual barang Glenn's Goods incaranmu, lalu daftarkan planetmu sendiri."
       },
       "calls": {
         "title": "Pelacak Starsea Call",
@@ -1871,7 +1871,7 @@
   "marketBoard": {
     "title": "Papan pasar",
     "pageTitle": "Papan pasar Petit Planet: harga tanaman panen Greenmarket dan stok Glenn's Goods berdasarkan Star Code",
-    "lead": "Lihat planet mana yang saat ini membayar paling mahal untuk tanaman panen di Greenmarket dan apa yang dijual Glenn's Goods mereka hari ini, lalu kunjungi dengan Star Code. Membagikan planetmu hanya butuh semenit dan tidak perlu akun.",
+    "lead": "Lihat planet mana yang saat ini membayar paling mahal untuk tanaman panen di Greenmarket dan apa yang dijual Glenn's Goods mereka hari ini, lalu kunjungi dengan Star Code. Memdaftarkan planetmu hanya butuh semenit dan tidak perlu akun.",
     "visitHint": "Masukkan Star Code di dalam game untuk mengunjungi planet itu. Penjualan dan pembelian di planet lain memiliki batas harian.",
     "viewLegend": "Toko",
     "views": {
@@ -1887,16 +1887,16 @@
       "everything": "Cari di seluruh pasar"
     },
     "share": {
-      "title": "Bagikan planetmu",
+      "title": "Daftarkan planetmu",
       "lead": "Posting harga Greenmarket-mu dan barang terbaik Glenn's Goods hari ini agar pemain lain bisa berkunjung. Tidak perlu akun, dan postinganmu bertahan 24 jam.",
-      "open": "Bagikan planetmu",
+      "open": "Daftarkan planetmu",
       "cropsTitle": "Harga Greenmarket",
       "cropsHint": "Ketik harga yang dibayar Greenmarket-mu saat ini untuk tingkat biasa. Harga berubah pukul 12:00 dan 20:00 waktu server.",
       "cropsSearch": "Cari tanaman panen",
       "whichGroup": "Tiga tanaman mana yang dicari pasarmu?",
       "needed": "Harga diperlukan",
-      "missing": "Tambahkan harga {crops} untuk membagikan harga Greenmarket-mu.",
-      "shopOnly": "Hanya membagikan barang toko? Biarkan kolom ini kosong.",
+      "missing": "Tambahkan harga {crops} untuk mendaftarkan harga Greenmarket-mu.",
+      "shopOnly": "Hanya mendaftarkan barang toko? Biarkan kolom ini kosong.",
       "noCatalog": "Daftar tanaman panen dan barang sedang tidak dapat dijangkau.",
       "goodsTitle": "Glenn's Goods hari ini",
       "goodsHint": "Tambahkan barang yang layak didatangi. Kamu tidak perlu mencantumkan semuanya.",
@@ -1907,7 +1907,7 @@
       "showMore": "Tampilkan lagi",
       "addNamed": "Tambahkan {name}",
       "removeNamed": "Hapus {name}",
-      "post": "Posting planetku",
+      "post": "Daftarkan planetku",
       "update": "Perbarui postinganku",
       "cancel": "Batal",
       "saved": "Planetmu tampil di papan selama 24 jam.",
@@ -1939,8 +1939,8 @@
       "wanted": "Dicari minggu ini",
       "wants": "Minggu ini pasar mencari: {crops}.",
       "wantsOther": "Di planet lain: {crops}.",
-      "emptyCrops": "Belum ada harga tanaman panen yang diposting untuk server ini sejak perubahan harga terakhir. Jadilah yang pertama membagikan.",
-      "emptyGoods": "Belum ada stok Glenn's Goods yang diposting untuk server ini hari ini. Jadilah yang pertama membagikan.",
+      "emptyCrops": "Belum ada harga tanaman panen yang diposting untuk server ini sejak perubahan harga terakhir. Jadilah yang pertama mendaftarkan.",
+      "emptyGoods": "Belum ada stok Glenn's Goods yang diposting untuk server ini hari ini. Jadilah yang pertama mendaftarkan.",
       "notPosted": "Hari ini belum ada yang memposting {name} di server ini.",
       "showEverything": "Tampilkan semua",
       "range": "Membayar {min}–{max}",

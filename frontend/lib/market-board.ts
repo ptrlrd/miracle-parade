@@ -540,5 +540,6 @@ export function searchMarket(
   return [...hits.filter((hit) => hit.posted), ...hits.filter((hit) => !hit.posted)].slice(0, limit);
 }
 
-export const SHARE_ANCHOR = "share";
+export const SHARE_ANCHOR = "list";
+export const SHARE_ANCHORS: readonly string[] = [`#${SHARE_ANCHOR}`, "#share"];
 export const MARKET_SHARE_HREF = `${MARKET_PATH}#${SHARE_ANCHOR}`;
