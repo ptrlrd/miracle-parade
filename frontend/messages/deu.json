@@ -1035,6 +1035,10 @@
       "title": "Codes und Gruppen",
       "body": "Ein Beitrag auf dem Brett „Codes und Gruppen“ speichert, was du eintippst, und ist öffentlich, bis er abläuft oder du ihn löschst."
     },
+    "tradeBoard": {
+      "title": "Tauschbrett",
+      "body": "Ein Tauschangebot speichert Gegenstand, Menge, Preis, Server, Sternencode und Notiz, die du einträgst, und ist öffentlich, bis es nach 7 Tagen abläuft oder du es löschst. Dein Discord-Name wird darauf nicht gezeigt."
+    },
     "catchRecords": {
       "title": "Größte Fänge",
       "body": "Ein Fangrekord speichert das Lebewesen, die Größe und ob dein Name gezeigt werden soll. Wenn du das wählst, steht dein Discord-Benutzername neben dem Rekord; sonst erscheint er als anonym. Du kannst deine Rekorde jederzeit löschen."
@@ -1321,6 +1325,10 @@
       "codeBoard": {
         "title": "Codes und Gruppen",
         "body": "Bauplan-Codes, Event-Einladungen und Gruppensuchen anderer Spieler."
+      },
+      "tradeBoard": {
+        "title": "Tauschbrett",
+        "body": "Was Spieler verkaufen und suchen, mit den Sternencodes, um sie zu erreichen."
       },
       "market": {
         "title": "Marktbrett",
@@ -1965,6 +1973,46 @@
     "removeFailed": "Der Beitrag konnte nicht entfernt werden. Versuch es noch einmal.",
     "toFriends": "Du suchst Spieler zum Hinzufügen? Schau aufs Freundesbrett.",
     "fromFriends": "Bauplan-Codes, Event-Einladungen und Gruppensuchen stehen auf dem Brett „Codes und Gruppen“."
+  },
+  "tradeBoard": {
+    "title": "Tauschbrett",
+    "pageTitle": "Petit Planet Tauschbrett: Gegenstände, die Spieler verkaufen und suchen",
+    "lead": "Trag ein, was du verkaufst oder suchst, und finde Tauschpartner auf deinem Server. Lesen geht ohne Konto.",
+    "toMarket": "Die heutigen Erntepreise und das Angebot von Glenns Glänzende Güter findest du auf dem Markt.",
+    "rules": {
+      "cap": "Bis zu 5 Verkaufs- und 5 Suchangebote pro Konto.",
+      "expires": "Ein Angebot verschwindet 7 Tage nach dem Eintragen. Lösch es früher, wenn der Tausch erledigt ist."
+    },
+    "kinds": {
+      "sell": "Verkaufe",
+      "wanted": "Suche"
+    },
+    "yours": {
+      "sell": "Etwas zum Verkauf eintragen",
+      "wanted": "Etwas Gesuchtes eintragen"
+    },
+    "item": "Gegenstand",
+    "noMatch": "Kein Gegenstand mit diesem Namen.",
+    "noIndex": "Die Gegenstandsliste konnte nicht geladen werden. Lade die Seite neu und versuch es noch einmal.",
+    "quantity": "Menge",
+    "price": "Stückpreis in {coin} (optional)",
+    "post": "Eintragen",
+    "saved": "Dein Angebot steht auf dem Brett.",
+    "errors": {
+      "item": "Wähle zuerst einen Gegenstand.",
+      "quantity": "Die Menge ist eine ganze Zahl von 1 bis 9.999.",
+      "price": "Der Preis ist eine ganze Zahl, oder lass das Feld leer."
+    },
+    "used": "Deine Angebote: {used} von {max}",
+    "filterItem": "Name des Gegenstands",
+    "count": "{count, plural, one {# Angebot} other {# Angebote}}",
+    "capped": "Die {count} neuesten Angebote werden angezeigt.",
+    "loading": "Angebote werden geladen…",
+    "empty": "Hier gibt es noch nichts. Mach den Anfang.",
+    "emptyFiltered": "Keine passenden Angebote. Versuch einen anderen Server oder Gegenstand.",
+    "priceEach": "{price} {coin} pro Stück",
+    "noPrice": "Kein Preis angegeben",
+    "removeFailed": "Das Angebot konnte nicht entfernt werden. Versuch es noch einmal."
   },
   "catchRecords": {
     "title": "Größte Fänge",

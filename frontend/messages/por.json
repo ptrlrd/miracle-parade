@@ -1035,6 +1035,10 @@
       "title": "Códigos e grupos",
       "body": "Uma publicação no mural Códigos e grupos guarda o que você digita e fica pública até expirar ou você excluí-la."
     },
+    "tradeBoard": {
+      "title": "Mural de trocas",
+      "body": "Um anúncio de troca guarda o item, a quantidade, o preço, o servidor, o Código Estelar e a nota que você publica, e fica público até expirar depois de 7 dias ou você excluí-lo. Seu nome no Discord não aparece nele."
+    },
     "catchRecords": {
       "title": "Maiores capturas",
       "body": "Um recorde de captura guarda a criatura, o tamanho e se o seu nome deve aparecer. Se você escolher mostrar, seu nome de usuário do Discord aparece ao lado do recorde; caso contrário, ele é exibido como anônimo. Você pode excluir seus recordes quando quiser."
@@ -1321,6 +1325,10 @@
       "codeBoard": {
         "title": "Códigos e grupos",
         "body": "Códigos de projeto, convites de evento e buscas de grupo de outros jogadores."
+      },
+      "tradeBoard": {
+        "title": "Mural de trocas",
+        "body": "O que os jogadores vendem e procuram, com os Códigos Estelares para falar com eles."
       },
       "market": {
         "title": "Mural do mercado",
@@ -1965,6 +1973,46 @@
     "removeFailed": "Não foi possível remover a publicação. Tente de novo.",
     "toFriends": "Procurando jogadores para adicionar? Veja o mural de amigos.",
     "fromFriends": "Códigos de projeto, convites de evento e buscas de grupo ficam no mural Códigos e grupos."
+  },
+  "tradeBoard": {
+    "title": "Mural de trocas",
+    "pageTitle": "Mural de trocas de Petit Planet: itens que os jogadores vendem e procuram",
+    "lead": "Anuncie o que você vende ou procura e encontre jogadores para trocar no seu servidor. Ler o mural não exige conta.",
+    "toMarket": "Para os preços de plantações de hoje e o estoque da Loja do Glenn, veja o Mercado.",
+    "rules": {
+      "cap": "Até 5 anúncios de venda e 5 de procura por conta.",
+      "expires": "Um anúncio sai 7 dias depois de publicado. Exclua antes se a troca já foi feita."
+    },
+    "kinds": {
+      "sell": "Vendo",
+      "wanted": "Procuro"
+    },
+    "yours": {
+      "sell": "Anunciar algo para vender",
+      "wanted": "Anunciar algo que procuro"
+    },
+    "item": "Item",
+    "noMatch": "Nenhum item com esse nome.",
+    "noIndex": "Não foi possível carregar a lista de itens. Recarregue a página e tente de novo.",
+    "quantity": "Quantidade",
+    "price": "Preço por unidade em {coin} (opcional)",
+    "post": "Anunciar",
+    "saved": "Seu anúncio está no mural.",
+    "errors": {
+      "item": "Escolha um item primeiro.",
+      "quantity": "A quantidade é um número inteiro de 1 a 9.999.",
+      "price": "O preço é um número inteiro, ou deixe em branco."
+    },
+    "used": "Seus anúncios: {used} de {max}",
+    "filterItem": "Nome do item",
+    "count": "{count, plural, one {# anúncio} other {# anúncios}}",
+    "capped": "Mostrando os {count} anúncios mais recentes.",
+    "loading": "Carregando anúncios…",
+    "empty": "Nada por aqui ainda. Seja o primeiro.",
+    "emptyFiltered": "Nenhum anúncio corresponde. Tente outro servidor ou item.",
+    "priceEach": "{price} {coin} cada",
+    "noPrice": "Preço não informado",
+    "removeFailed": "Não foi possível remover o anúncio. Tente de novo."
   },
   "catchRecords": {
     "title": "Maiores capturas",

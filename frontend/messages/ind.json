@@ -1035,6 +1035,10 @@
       "title": "Kode dan grup",
       "body": "Kiriman di papan Kode dan grup menyimpan apa yang kamu tulis dan bersifat publik sampai kedaluwarsa atau kamu hapus."
     },
+    "tradeBoard": {
+      "title": "Papan tukar",
+      "body": "Daftar tukar menyimpan barang, jumlah, harga, server, Star Code, dan catatan yang kamu kirim, dan bersifat publik sampai kedaluwarsa setelah 7 hari atau kamu hapus. Nama Discord-mu tidak ditampilkan."
+    },
     "catchRecords": {
       "title": "Tangkapan terbesar",
       "body": "Rekor tangkapan menyimpan hewan, ukuran, dan pilihan apakah namamu ditampilkan. Jika kamu memilih menampilkannya, nama pengguna Discord-mu muncul di samping rekor; jika tidak, rekor ditampilkan sebagai anonim. Kamu bisa menghapus rekormu kapan saja."
@@ -1321,6 +1325,10 @@
       "codeBoard": {
         "title": "Kode dan grup",
         "body": "Kode cetak biru, undangan event, dan ajakan main bareng dari pemain lain."
+      },
+      "tradeBoard": {
+        "title": "Papan tukar",
+        "body": "Barang yang dijual dan dicari pemain, lengkap dengan Star Code untuk menghubungi mereka."
       },
       "market": {
         "title": "Papan pasar",
@@ -1965,6 +1973,46 @@
     "removeFailed": "Kiriman tidak bisa dihapus. Coba lagi.",
     "toFriends": "Mencari pemain untuk ditambahkan? Lihat papan teman.",
     "fromFriends": "Kode cetak biru, undangan event, dan ajakan main bareng ada di papan Kode dan grup."
+  },
+  "tradeBoard": {
+    "title": "Papan tukar",
+    "pageTitle": "Papan tukar Petit Planet: barang yang dijual dan dicari pemain",
+    "lead": "Daftarkan barang yang kamu jual atau cari, dan temukan pemain untuk bertukar di servermu. Membaca papan tidak perlu akun.",
+    "toMarket": "Untuk harga tanaman hari ini dan stok Glenn's Goods, lihat Pasar.",
+    "rules": {
+      "cap": "Maksimal 5 daftar jual dan 5 daftar cari per akun.",
+      "expires": "Daftar turun 7 hari setelah dikirim. Hapus lebih cepat jika pertukaran sudah selesai."
+    },
+    "kinds": {
+      "sell": "Dijual",
+      "wanted": "Dicari"
+    },
+    "yours": {
+      "sell": "Daftarkan barang untuk dijual",
+      "wanted": "Daftarkan barang yang dicari"
+    },
+    "item": "Barang",
+    "noMatch": "Tidak ada barang dengan nama itu.",
+    "noIndex": "Daftar barang tidak bisa dimuat. Muat ulang halaman lalu coba lagi.",
+    "quantity": "Jumlah",
+    "price": "Harga satuan dalam {coin} (opsional)",
+    "post": "Daftarkan",
+    "saved": "Daftarmu sudah ada di papan.",
+    "errors": {
+      "item": "Pilih barang terlebih dahulu.",
+      "quantity": "Jumlah berupa bilangan bulat dari 1 sampai 9.999.",
+      "price": "Harga berupa bilangan bulat, atau kosongkan."
+    },
+    "used": "Daftarmu: {used} dari {max}",
+    "filterItem": "Nama barang",
+    "count": "{count, plural, other {# daftar}}",
+    "capped": "Menampilkan {count} daftar terbaru.",
+    "loading": "Memuat daftar…",
+    "empty": "Belum ada daftar di sini. Jadilah yang pertama.",
+    "emptyFiltered": "Tidak ada daftar yang cocok. Coba server atau barang lain.",
+    "priceEach": "{price} {coin} per buah",
+    "noPrice": "Harga tidak dicantumkan",
+    "removeFailed": "Daftar tidak bisa dihapus. Coba lagi."
   },
   "catchRecords": {
     "title": "Tangkapan terbesar",

@@ -1035,6 +1035,10 @@
       "title": "Códigos y grupos",
       "body": "Una publicación en el tablón Códigos y grupos guarda lo que escribes y es pública hasta que caduca o la borras."
     },
+    "tradeBoard": {
+      "title": "Tablón de intercambios",
+      "body": "Una publicación de intercambio guarda el objeto, la cantidad, el precio, el servidor, el código estelar y la nota que publicas, y es pública hasta que caduca a los 7 días o la borras. Tu nombre de Discord no se muestra en ella."
+    },
     "catchRecords": {
       "title": "Mayores capturas",
       "body": "Un récord de captura guarda la criatura, el tamaño y si quieres mostrar tu nombre. Si eliges mostrarlo, tu nombre de usuario de Discord aparece junto al récord; si no, se muestra como anónimo. Puedes borrar tus récords cuando quieras."
@@ -1321,6 +1325,10 @@
       "codeBoard": {
         "title": "Códigos y grupos",
         "body": "Códigos de plano, invitaciones a eventos y búsquedas de grupo de otros jugadores."
+      },
+      "tradeBoard": {
+        "title": "Tablón de intercambios",
+        "body": "Lo que los jugadores venden y buscan, con los códigos estelares para contactarlos."
       },
       "market": {
         "title": "Tablón del mercado",
@@ -1965,6 +1973,46 @@
     "removeFailed": "No se pudo quitar la publicación. Inténtalo de nuevo.",
     "toFriends": "¿Buscas jugadores para añadir? Mira el tablón de amigos.",
     "fromFriends": "Los códigos de plano, invitaciones y búsquedas de grupo están en el tablón Códigos y grupos."
+  },
+  "tradeBoard": {
+    "title": "Tablón de intercambios",
+    "pageTitle": "Tablón de intercambios de Petit Planet: objetos que los jugadores venden y buscan",
+    "lead": "Publica lo que vendes o lo que buscas y encuentra jugadores con quien intercambiar en tu servidor. Leer el tablón no requiere cuenta.",
+    "toMarket": "Para los precios de cultivos de hoy y las existencias de La tiendecita de Glenn, mira el Mercado.",
+    "rules": {
+      "cap": "Hasta 5 publicaciones de venta y 5 de búsqueda por cuenta.",
+      "expires": "Una publicación se retira 7 días después de publicarla. Bórrala antes si el intercambio ya está hecho."
+    },
+    "kinds": {
+      "sell": "Vendo",
+      "wanted": "Busco"
+    },
+    "yours": {
+      "sell": "Publicar algo para vender",
+      "wanted": "Publicar algo que buscas"
+    },
+    "item": "Objeto",
+    "noMatch": "No hay ningún objeto con ese nombre.",
+    "noIndex": "No se pudo cargar la lista de objetos. Recarga la página e inténtalo de nuevo.",
+    "quantity": "Cantidad",
+    "price": "Precio por unidad en {coin} (opcional)",
+    "post": "Publicar",
+    "saved": "Tu publicación está en el tablón.",
+    "errors": {
+      "item": "Elige primero un objeto.",
+      "quantity": "La cantidad es un número entero de 1 a 9999.",
+      "price": "El precio es un número entero, o déjalo vacío."
+    },
+    "used": "Tus publicaciones: {used} de {max}",
+    "filterItem": "Nombre del objeto",
+    "count": "{count, plural, one {# publicación} other {# publicaciones}}",
+    "capped": "Se muestran las {count} publicaciones más recientes.",
+    "loading": "Cargando publicaciones…",
+    "empty": "Aún no hay nada aquí. Sé el primero.",
+    "emptyFiltered": "Ninguna publicación coincide. Prueba con otro servidor u objeto.",
+    "priceEach": "{price} {coin} cada uno",
+    "noPrice": "Precio no indicado",
+    "removeFailed": "No se pudo quitar la publicación. Inténtalo de nuevo."
   },
   "catchRecords": {
     "title": "Mayores capturas",

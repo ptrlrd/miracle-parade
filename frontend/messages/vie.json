@@ -1035,6 +1035,10 @@
       "title": "Mã và nhóm",
       "body": "Bài đăng trên bảng Mã và nhóm lưu những gì bạn nhập và được công khai cho đến khi hết hạn hoặc bạn xóa."
     },
+    "tradeBoard": {
+      "title": "Bảng trao đổi",
+      "body": "Bài trao đổi lưu vật phẩm, số lượng, giá, máy chủ, Mã Trời Sao và ghi chú bạn đăng, và được công khai cho đến khi hết hạn sau 7 ngày hoặc bạn xóa. Tên Discord của bạn không hiển thị trên bài."
+    },
     "catchRecords": {
       "title": "Kỷ lục bắt được lớn nhất",
       "body": "Kỷ lục bắt được lưu sinh vật, kích thước và lựa chọn có hiện tên bạn hay không. Nếu bạn chọn hiện, tên người dùng Discord của bạn xuất hiện bên cạnh kỷ lục; nếu không, kỷ lục được hiển thị là ẩn danh. Bạn có thể xóa kỷ lục của mình bất cứ lúc nào."
@@ -1321,6 +1325,10 @@
       "codeBoard": {
         "title": "Mã và nhóm",
         "body": "Mã bản thiết kế, lời mời sự kiện và bài tìm nhóm từ người chơi khác."
+      },
+      "tradeBoard": {
+        "title": "Bảng trao đổi",
+        "body": "Những thứ người chơi đang bán và đang tìm, kèm Mã Trời Sao để liên hệ."
       },
       "market": {
         "title": "Bảng chợ",
@@ -1965,6 +1973,46 @@
     "removeFailed": "Không gỡ được bài đăng. Hãy thử lại.",
     "toFriends": "Tìm người chơi để kết bạn? Xem bảng kết bạn.",
     "fromFriends": "Mã bản thiết kế, lời mời sự kiện và bài tìm nhóm nằm ở bảng Mã và nhóm."
+  },
+  "tradeBoard": {
+    "title": "Bảng trao đổi",
+    "pageTitle": "Bảng trao đổi Petit Planet: vật phẩm người chơi đang bán và đang tìm",
+    "lead": "Đăng thứ bạn bán hoặc đang tìm, và tìm người chơi để trao đổi trên máy chủ của bạn. Đọc bảng không cần tài khoản.",
+    "toMarket": "Giá cây trồng hôm nay và hàng của Tiệm Của Glenn có ở Chợ.",
+    "rules": {
+      "cap": "Mỗi tài khoản tối đa 5 bài bán và 5 bài tìm mua.",
+      "expires": "Bài đăng được gỡ sau 7 ngày. Hãy xóa sớm hơn khi đã trao đổi xong."
+    },
+    "kinds": {
+      "sell": "Bán",
+      "wanted": "Tìm mua"
+    },
+    "yours": {
+      "sell": "Đăng thứ muốn bán",
+      "wanted": "Đăng thứ đang tìm"
+    },
+    "item": "Vật phẩm",
+    "noMatch": "Không có vật phẩm nào tên như vậy.",
+    "noIndex": "Không tải được danh sách vật phẩm. Hãy tải lại trang rồi thử lại.",
+    "quantity": "Số lượng",
+    "price": "Giá mỗi cái tính bằng {coin} (không bắt buộc)",
+    "post": "Đăng",
+    "saved": "Bài của bạn đã lên bảng.",
+    "errors": {
+      "item": "Hãy chọn một vật phẩm trước.",
+      "quantity": "Số lượng là số nguyên từ 1 đến 9.999.",
+      "price": "Giá là số nguyên, hoặc để trống."
+    },
+    "used": "Bài của bạn: {used}/{max}",
+    "filterItem": "Tên vật phẩm",
+    "count": "{count, plural, other {# bài đăng}}",
+    "capped": "Đang hiển thị {count} bài mới nhất.",
+    "loading": "Đang tải bài đăng…",
+    "empty": "Chưa có bài nào ở đây. Hãy là người đầu tiên.",
+    "emptyFiltered": "Không có bài phù hợp. Thử máy chủ hoặc vật phẩm khác.",
+    "priceEach": "{price} {coin} mỗi cái",
+    "noPrice": "Chưa ghi giá",
+    "removeFailed": "Không gỡ được bài đăng. Hãy thử lại."
   },
   "catchRecords": {
     "title": "Kỷ lục bắt được lớn nhất",
