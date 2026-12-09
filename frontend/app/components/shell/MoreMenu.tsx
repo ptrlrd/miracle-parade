@@ -146,18 +146,20 @@ function Menu({ pathname }: { pathname: string | null }) {
                       aria-current={active ? "page" : undefined}
                       className="group/app flex flex-col items-center gap-1.5 rounded-ctl text-center"
                     >
-                      <SectionArt
-                        section={item.key}
-                        className={cn(
-                          "size-[3.75rem] rounded-[1.25rem] transition-transform duration-150 group-hover/app:-translate-y-0.5",
-                          active && "outline-[3px] outline-offset-2 outline-action-press",
+                      <span className="relative">
+                        <SectionArt
+                          section={item.key}
+                          className={cn(
+                            "size-[3.75rem] rounded-[1.25rem] transition-transform duration-150 group-hover/app:-translate-y-0.5",
+                            active && "outline-[3px] outline-offset-2 outline-action-press",
+                          )}
+                        />
+                        {isNew(item.key) && (
+                          <NewBadge label={t("new")} className="absolute -top-1.5 -right-3" />
                         )}
-                      />
+                      </span>
                       <span className="line-clamp-2 max-w-full font-display text-fine leading-tight font-extrabold">
                         {t(item.key)}
-                        {isNew(item.key) && (
-                          <NewBadge label={t("new")} className="ml-1 align-middle" />
-                        )}
                       </span>
                     </Link>
                   </li>
