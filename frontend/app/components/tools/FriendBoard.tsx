@@ -112,18 +112,26 @@ export function ConfirmButton({
   confirmLabel,
   cancelLabel,
   disabled,
+  danger = false,
   onConfirm,
 }: {
   label: string;
   confirmLabel: string;
   cancelLabel: string;
   disabled?: boolean;
+  danger?: boolean;
   onConfirm: () => void;
 }) {
   const [asking, setAsking] = useState(false);
   if (!asking) {
     return (
-      <Button variant="quiet" size="sm" disabled={disabled} onClick={() => setAsking(true)}>
+      <Button
+        variant="quiet"
+        size="sm"
+        disabled={disabled}
+        onClick={() => setAsking(true)}
+        className={danger ? "section-recipes text-section-text" : undefined}
+      >
         <Trash2 aria-hidden className="size-4" strokeWidth={2.6} />
         {label}
       </Button>

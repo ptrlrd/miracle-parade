@@ -11,6 +11,7 @@ import { cn } from "@/lib/cn";
 import { CollectionList } from "./CollectionList";
 import type { Wardrobe } from "@/app/components/character/PiecePicker";
 import { MyCharacterPanel } from "./MyCharacterPanel";
+import { MarketAdminPanel } from "./MarketAdminPanel";
 import { SiteStatsPanel } from "./SiteStatsPanel";
 import {
   MyPlanetPanel,
@@ -20,7 +21,8 @@ import {
 
 const TABS = ["collection", "planet", "character", "account"] as const;
 const ADMIN_TAB = "admin";
-type Tab = (typeof TABS)[number] | typeof ADMIN_TAB;
+const MARKET_TAB = "market";
+type Tab = (typeof TABS)[number] | typeof ADMIN_TAB | typeof MARKET_TAB;
 
 function subscribeHash(onChange: () => void): () => void {
   window.addEventListener("hashchange", onChange);
@@ -46,7 +48,7 @@ export function AccountPage({
   const [leaving, setLeaving] = useState(false);
   const hash = useSyncExternalStore(subscribeHash, readHash, () => "");
   const me = account.status === "signedIn" ? account.me : null;
-  const tabs: readonly Tab[] = me?.user.role === "admin" ? [...TABS, ADMIN_TAB] : TABS;
+  const tabs: readonly Tab[] = me?.user.role === "admin" ? [...TABS, ADMIN_TAB, MARKET_TAB] : TABS;
   const tab: Tab = (tabs as readonly string[]).includes(hash) ? (hash as Tab) : "collection";
 
   return (
@@ -157,6 +159,7 @@ export function AccountPage({
               {tab === "character" && <MyCharacterPanel wardrobe={wardrobe} />}
               {tab === "collection" && <CollectionList totals={totals} />}
               {tab === ADMIN_TAB && <SiteStatsPanel />}
+              {tab === MARKET_TAB && <MarketAdminPanel />}
             </div>
           </>
         )}

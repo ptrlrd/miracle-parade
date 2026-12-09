@@ -1989,6 +1989,7 @@
     },
     "report": {
       "open": "Denunciar este anuncio",
+      "short": "Denunciar",
       "legend": "¿Qué está mal?",
       "reasons": {
         "wrong_price": "Un precio es incorrecto",

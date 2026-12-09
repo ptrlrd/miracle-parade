@@ -65,6 +65,9 @@ REPORTS_TO_HIDE = 3
 REPORTS_PER_MINUTE = 5
 REPORTS_PER_DAY = 20
 REPORT_LIST_LIMIT = 200
+DASHBOARD_RANGES = (7, 30, 0)
+DASHBOARD_GOODS = 12
+DASHBOARD_POINTS = 400
 HISTORY_LIMIT = 1000
 HISTORY_MAX = 5000
 HISTORY_WINDOWS = 2000
@@ -1017,3 +1020,134 @@ def dismiss_reports(session: Session, actor: Actor, listing_id: uuid.UUID) -> No
         actor.user_id,
         datetime.now(UTC).isoformat(timespec="seconds"),
     )
+
+
+def _price_points(
+    session: Session, server: str, item: str, since: datetime | None
+) -> list[dict[str, Any]]:
+    median = func.percentile_cont(0.5).within_group(MarketObservation.price)
+    wanted = [
+        MarketObservation.kind == "crop",
+        MarketObservation.server == server,
+        MarketObservation.item == item,
+    ]
+    if since is not None:
+        wanted.append(MarketObservation.window_start >= since)
+    rows = session.execute(
+        select(
+            MarketObservation.window_start,
+            func.min(MarketObservation.price),
+            median,
+            func.max(MarketObservation.price),
+            func.count(),
+        )
+        .where(*wanted)
+        .group_by(MarketObservation.window_start)
+        .order_by(MarketObservation.window_start.desc())
+        .limit(DASHBOARD_POINTS)
+    ).all()
+    return [
+        {
+            "window": _stamp(window),
+            "min": low,
+            "median": float(middle),
+            "max": high,
+            "planets": planets,
+        }
+        for window, low, middle, high, planets in reversed(rows)
+    ]
+
+
+def dashboard(
+    session: Session, actor: Actor, *, server: str, crop: str | None, days: int
+) -> dict[str, Any]:
+    require_admin(actor)
+    if server not in SERVERS:
+        raise Invalid("Pick a server.")
+    if days not in DASHBOARD_RANGES:
+        raise Invalid("Pick a range of 7 days, 30 days or all.")
+    now = datetime.now(UTC)
+    since = now - timedelta(days=days) if days else None
+    data = market_data(session)
+    groups = wanted_groups(data, server, now)
+    wanted = list(dict.fromkeys(key for group in groups for key in group))
+    chosen = crop if crop in data.crops else (wanted[0] if wanted else next(iter(data.crops), None))
+
+    live = dict(
+        session.execute(
+            select(MarketListing.server, func.count())
+            .where(MarketListing.expires_at > now)
+            .group_by(MarketListing.server)
+        ).all()
+    )
+    reported = session.execute(
+        select(MarketReport.listing_id, func.count())
+        .join(MarketListing, MarketListing.id == MarketReport.listing_id)
+        .where(MarketListing.expires_at > now)
+        .group_by(MarketReport.listing_id)
+    ).all()
+    recent = session.scalar(
+        select(func.count(func.distinct(MarketObservation.planet_hash))).where(
+            MarketObservation.observed_at >= now - timedelta(hours=LISTING_HOURS)
+        )
+    )
+
+    day = func.date(func.timezone("UTC", MarketObservation.observed_at))
+    ranged = [MarketObservation.observed_at >= since] if since is not None else []
+    per_day: dict[str, dict[str, int]] = {}
+    for when, place, planets in session.execute(
+        select(
+            day, MarketObservation.server, func.count(func.distinct(MarketObservation.planet_hash))
+        )
+        .where(*ranged)
+        .group_by(day, MarketObservation.server)
+        .order_by(day)
+    ):
+        per_day.setdefault(when.isoformat(), {})[place] = planets
+
+    sold = session.execute(
+        select(
+            MarketObservation.item,
+            func.count(),
+            func.avg(MarketObservation.price),
+            func.count(MarketObservation.price),
+        )
+        .where(MarketObservation.kind == "shop", MarketObservation.server == server, *ranged)
+        .group_by(MarketObservation.item)
+        .order_by(func.count().desc(), MarketObservation.item)
+        .limit(DASHBOARD_GOODS)
+    ).all()
+    entities = _public_entities(session, {item for item, *_rest in sold})
+
+    return {
+        "now": _stamp(now),
+        "server": server,
+        "days": days,
+        "headline": {
+            "live": {place: int(live.get(place, 0)) for place in SERVERS},
+            "planetsLastDay": int(recent or 0),
+            "openReports": len(reported),
+            "hidden": sum(1 for _listing, count in reported if count >= REPORTS_TO_HIDE),
+        },
+        "crops": [{"id": key, "name": each.name} for key, each in data.crops.items()],
+        "crop": chosen,
+        "points": _price_points(session, server, chosen, since) if chosen else [],
+        "wanted": [
+            {"item": key, "points": _price_points(session, server, key, since)} for key in wanted
+        ],
+        "daily": [
+            {"day": when, "planets": {place: counts.get(place, 0) for place in SERVERS}}
+            for when, counts in per_day.items()
+        ],
+        "goods": [
+            {
+                "item": item,
+                "name": entities[item].name if item in entities else {"eng": item},
+                "sightings": sightings,
+                "priced": priced,
+                "average": round(float(average), 1) if average is not None else None,
+                "catalog": data.shop.get(item),
+            }
+            for item, sightings, average, priced in sold
+        ],
+    }

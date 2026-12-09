@@ -1989,6 +1989,7 @@
     },
     "report": {
       "open": "Laporkan postingan ini",
+      "short": "Laporkan",
       "legend": "Apa yang salah?",
       "reasons": {
         "wrong_price": "Harganya salah",

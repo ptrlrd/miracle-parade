@@ -1989,6 +1989,7 @@
     },
     "report": {
       "open": "Segnala questo annuncio",
+      "short": "Segnala",
       "legend": "Cosa non va?",
       "reasons": {
         "wrong_price": "Un prezzo è sbagliato",

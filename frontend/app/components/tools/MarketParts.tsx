@@ -182,6 +182,7 @@ export function StarCodeRow({
         {mine && <Status kind="added">{fb("mine")}</Status>}
         {admin && (
           <ConfirmButton
+            danger
             label={fb("remove")}
             confirmLabel={fb("removeYes")}
             cancelLabel={fb("keep")}

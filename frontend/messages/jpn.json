@@ -66,7 +66,8 @@
       "collection": "コレクション",
       "planet": "マイプラネット",
       "character": "マイキャラクター",
-      "account": "アカウント"
+      "account": "アカウント",
+      "market": "マーケット"
     },
     "collectionLead": "サイトに掲載されているすべてのうち、「見つけた」とマークしたものです。セクションをタップすると、そこで見つけたものを表示します。",
     "collectionFilter": "名前で絞り込む",
@@ -2091,6 +2092,7 @@
     },
     "report": {
       "open": "この投稿を報告",
+      "short": "報告",
       "legend": "何が問題ですか？",
       "reasons": {
         "wrong_price": "価格が違う",
@@ -2110,7 +2112,8 @@
         "empty": "未処理の報告はありません。",
         "dismiss": "報告を取り下げる",
         "hidden": "非表示",
-        "count": "{count, plural, other {#件の報告}}"
+        "count": "{count, plural, other {#件の報告}}",
+        "openLink": "{count, plural, other {未処理の報告がある投稿が#件}}"
       }
     }
   },

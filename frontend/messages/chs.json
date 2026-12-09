@@ -1989,6 +1989,7 @@
     },
     "report": {
       "open": "举报这条信息",
+      "short": "举报",
       "legend": "哪里有问题？",
       "reasons": {
         "wrong_price": "价格不对",

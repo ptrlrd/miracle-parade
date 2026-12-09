@@ -18,7 +18,6 @@ import { useAddressState } from "@/app/components/tools/calculator-parts";
 import { ConfirmButton } from "@/app/components/tools/FriendBoard";
 import { MarketItemSheet } from "@/app/components/tools/MarketItemSheet";
 import { MarketListSheet } from "@/app/components/tools/MarketListSheet";
-import { MarketReportsPanel } from "@/app/components/tools/MarketReport";
 import {
   GridSkeleton,
   PriceFrom,
@@ -35,6 +34,7 @@ import {
 } from "@/app/components/tools/market-store";
 import { Badge, Button, IconTile, Select, Status, Tag, chipClasses } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
+import { Link, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { SERVERS, isServer, type GameServer } from "@/lib/daily-reset";
 import {
@@ -438,6 +438,28 @@ export function MarketBoard({
   const [notice, setNotice] = useState<FormNotice | null>(null);
   const [busy, setBusy] = useState(false);
   const [sort, setSort] = useState<GoodSort>("listed");
+  const [openReports, setOpenReports] = useState<number | null>(null);
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!admin) return;
+    if (window.location.hash === "#reports") {
+      router.replace("/account#market");
+      return;
+    }
+    let current = true;
+    editorApi
+      .marketReports()
+      .then((found) => {
+        if (current) setOpenReports(found.listings.length);
+      })
+      .catch(() => {
+        if (current) setOpenReports(null);
+      });
+    return () => {
+      current = false;
+    };
+  }, [admin, stamp, router]);
 
   useEffect(() => {
     let current = true;
@@ -734,7 +756,13 @@ export function MarketBoard({
         </button>
       </div>
 
-      {admin && <MarketReportsPanel stamp={stamp} onChanged={reload} />}
+      {admin && openReports !== null && openReports > 0 && (
+        <p className="text-small">
+          <Link href="/account#market" className="link">
+            {t("report.admin.openLink", { count: openReports })}
+          </Link>
+        </p>
+      )}
 
       {!loaded && (view === "goods" ? <GridSkeleton /> : <RowSkeleton />)}
       {failed && (

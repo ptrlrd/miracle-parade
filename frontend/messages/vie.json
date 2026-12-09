@@ -1989,6 +1989,7 @@
     },
     "report": {
       "open": "Báo cáo tin đăng này",
+      "short": "Báo cáo",
       "legend": "Có vấn đề gì?",
       "reasons": {
         "wrong_price": "Giá sai",
