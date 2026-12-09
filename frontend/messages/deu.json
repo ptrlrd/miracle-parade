@@ -120,6 +120,7 @@
     "starsea-call": "Ruf des Sternenmeers",
     "shops": "Läden",
     "market": "Markt",
+    "new": "Neu",
     "systems": "Systeme",
     "data": "Daten",
     "guides": "Guides",
@@ -1013,7 +1014,7 @@
     },
     "marketBoard": {
       "title": "Marktbrett",
-      "body": "Ein Markteintrag speichert den Sternencode, den Server, den Namen, die Feldfruchtpreise und die Ladenartikel, die du postest, und ist öffentlich, bis er nach 24 Stunden abläuft oder du ihn entfernst. Zum Posten brauchst du kein Konto: Dein Browser bewahrt einen Bearbeitungsschlüssel für deinen Eintrag auf, und wir speichern nur eine verschlüsselte Kopie dieses Schlüssels."
+      "body": "Ein Markteintrag speichert den Sternencode, den Server, den Namen, die Feldfruchtpreise und die Ladenartikel, die du postest, und ist öffentlich, bis er nach 24 Stunden abläuft oder du ihn entfernst. Zum Posten brauchst du kein Konto: Dein Browser bewahrt einen Bearbeitungsschlüssel für deinen Eintrag auf, und wir speichern nur eine verschlüsselte Kopie dieses Schlüssels. Gepostete Preise und Ladenartikel werden außerdem ohne Sternencode und Namen aufbewahrt, damit sich Preisverläufe später auswerten lassen."
     }
   },
   "about": {
@@ -1877,13 +1878,25 @@
       "crops": "Bauernmarkt",
       "goods": "Glenns Glänzende Güter"
     },
+    "search": {
+      "label": "Markt von heute durchsuchen",
+      "placeholder": "Feldfrüchte und Ladenartikel suchen",
+      "notPosted": "Heute nicht gepostet",
+      "none": "Nichts auf dem Markt passt.",
+      "count": "{count, plural, one {# Ergebnis} other {# Ergebnisse}}",
+      "everything": "Den ganzen Markt durchsuchen"
+    },
     "share": {
       "title": "Teile deinen Planeten",
       "lead": "Poste deine Bauernmarkt-Preise und das Beste aus Glenns Glänzenden Gütern von heute, damit andere Spieler vorbeikommen können. Kein Konto nötig, und dein Eintrag bleibt 24 Stunden sichtbar.",
       "open": "Teile deinen Planeten",
       "cropsTitle": "Bauernmarkt-Preise",
-      "cropsHint": "Tippe die Feldfrüchte an, die dein Bauernmarkt ankauft, und gib ein, was er gerade für die normale Güte zahlt. Die Preise ändern sich um 12:00 und 20:00 Uhr Serverzeit.",
+      "cropsHint": "Gib ein, was dein Bauernmarkt gerade für die normale Güte zahlt. Die Preise ändern sich um 12:00 und 20:00 Uhr Serverzeit.",
       "cropsSearch": "Feldfrüchte suchen",
+      "whichGroup": "Welche drei sucht dein Markt?",
+      "needed": "Preis fehlt",
+      "missing": "Gib noch den Preis für {crops} ein, um deine Bauernmarkt-Preise zu teilen.",
+      "shopOnly": "Nur Ladenartikel teilen? Lass diese Felder leer.",
       "noCatalog": "Die Listen der Feldfrüchte und Artikel sind gerade nicht erreichbar.",
       "goodsTitle": "Glenns Glänzende Güter heute",
       "goodsHint": "Füge die Artikel hinzu, für die sich die Reise lohnt. Du musst nicht alles auflisten.",
@@ -1928,9 +1941,8 @@
       "wantsOther": "Auf anderen Planeten: {crops}.",
       "emptyCrops": "Seit der letzten Preisänderung wurden für diesen Server keine Feldfruchtpreise gepostet. Teile deine als Erster.",
       "emptyGoods": "Für diesen Server wurde heute kein Angebot von Glenns Glänzenden Gütern gepostet. Teile deins als Erster.",
-      "noMatch": "Kein Eintrag passt.",
+      "notPosted": "Heute hat auf diesem Server niemand {name} gepostet.",
       "showEverything": "Alles anzeigen",
-      "searchGoods": "Artikel von heute suchen",
       "range": "Zahlt {min}–{max}",
       "best": "Bester Preis",
       "topPrice": "Höchstpreis",

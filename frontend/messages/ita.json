@@ -120,6 +120,7 @@
     "starsea-call": "Richiamo del Mare Stellare",
     "shops": "Negozi",
     "market": "Mercato",
+    "new": "Novità",
     "systems": "Sistemi",
     "data": "Dati",
     "guides": "Guide",
@@ -1013,7 +1014,7 @@
     },
     "marketBoard": {
       "title": "Bacheca del mercato",
-      "body": "Un annuncio del mercato conserva il Codice stellare, il server, il nome, i prezzi delle colture e gli oggetti del negozio che pubblichi, ed è pubblico finché non scade dopo 24 ore o non lo rimuovi. Per pubblicare non serve un account: il tuo browser conserva una chiave di modifica del tuo annuncio, e noi ne salviamo solo una copia cifrata."
+      "body": "Un annuncio del mercato conserva il Codice stellare, il server, il nome, i prezzi delle colture e gli oggetti del negozio che pubblichi, ed è pubblico finché non scade dopo 24 ore o non lo rimuovi. Per pubblicare non serve un account: il tuo browser conserva una chiave di modifica del tuo annuncio, e noi ne salviamo solo una copia cifrata. I prezzi e gli oggetti pubblicati vengono conservati anche senza Codice stellare né nome, per poter studiare in seguito l'andamento dei prezzi."
     }
   },
   "about": {
@@ -1877,13 +1878,25 @@
       "crops": "Mercato giornaliero",
       "goods": "Negozio di Glenn"
     },
+    "search": {
+      "label": "Cerca nel mercato di oggi",
+      "placeholder": "Cerca colture e oggetti del negozio",
+      "notPosted": "Non pubblicato oggi",
+      "none": "Nessuna corrispondenza sul mercato.",
+      "count": "{count, plural, one {# risultato} other {# risultati}}",
+      "everything": "Cerca in tutto il mercato"
+    },
     "share": {
       "title": "Condividi il tuo pianeta",
       "lead": "Pubblica i prezzi del tuo Mercato giornaliero e il meglio del Negozio di Glenn di oggi, così gli altri giocatori possono venire a trovarti. Non serve un account e il tuo annuncio resta visibile per 24 ore.",
       "open": "Condividi il tuo pianeta",
       "cropsTitle": "Prezzi del Mercato giornaliero",
-      "cropsHint": "Tocca le colture che il tuo Mercato giornaliero acquista e scrivi quanto paga in questo momento per la qualità normale. I prezzi cambiano alle 12:00 e alle 20:00, ora del server.",
+      "cropsHint": "Scrivi quanto paga in questo momento il tuo Mercato giornaliero per la qualità normale. I prezzi cambiano alle 12:00 e alle 20:00, ora del server.",
       "cropsSearch": "Cerca colture",
+      "whichGroup": "Quali tre cerca il tuo mercato?",
+      "needed": "Prezzo mancante",
+      "missing": "Aggiungi il prezzo di {crops} per condividere i prezzi del tuo Mercato giornaliero.",
+      "shopOnly": "Condividi solo oggetti del negozio? Lascia vuoti questi campi.",
       "noCatalog": "Gli elenchi di colture e oggetti non sono raggiungibili in questo momento.",
       "goodsTitle": "Il Negozio di Glenn oggi",
       "goodsHint": "Aggiungi gli oggetti per cui vale il viaggio. Non serve elencare tutto.",
@@ -1928,9 +1941,8 @@
       "wantsOther": "Su altri pianeti: {crops}.",
       "emptyCrops": "Nessun prezzo delle colture pubblicato per questo server dall'ultimo cambio dei prezzi. Condividi i tuoi per primo.",
       "emptyGoods": "Oggi nessun assortimento del Negozio di Glenn pubblicato per questo server. Condividi il tuo per primo.",
-      "noMatch": "Nessun annuncio corrisponde.",
+      "notPosted": "Oggi nessuno ha pubblicato {name} su questo server.",
       "showEverything": "Mostra tutto",
-      "searchGoods": "Cerca tra gli oggetti di oggi",
       "range": "Paga {min}–{max}",
       "best": "Prezzo migliore",
       "topPrice": "Prezzo massimo",

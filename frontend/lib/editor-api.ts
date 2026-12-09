@@ -227,6 +227,7 @@ export interface MarketCropEntry {
   id: string;
   name: Localized;
   entity: MarketEntity | null;
+  icon: string | null;
   base: number | null;
   min: number;
   max: number;

@@ -248,6 +248,32 @@ class MarketListing(Base):
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 
+class MarketObservation(Base):
+    __tablename__ = "market_history"
+    __table_args__ = (
+        UniqueConstraint(
+            "server",
+            "kind",
+            "item",
+            "window_start",
+            "planet_hash",
+            name="uq_market_history_sighting",
+        ),
+        CheckConstraint("kind in ('crop', 'shop')", name="ck_market_history_kind"),
+        Index("ix_market_history_item", "server", "kind", "item", "window_start"),
+        Index("ix_market_history_observed", "observed_at"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=_uuid)
+    server: Mapped[str] = mapped_column(Text)
+    kind: Mapped[str] = mapped_column(Text)
+    item: Mapped[str] = mapped_column(Text)
+    price: Mapped[int | None] = mapped_column(Integer)
+    window_start: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    planet_hash: Mapped[str] = mapped_column(Text)
+    observed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
 class PageViewDay(Base):
     __tablename__ = "page_view_days"
 

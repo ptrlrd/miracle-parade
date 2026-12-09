@@ -16,7 +16,8 @@ import { useCommunitySections } from "./community-sections";
 import { DiscordIcon, Icon, KofiIcon } from "./icons";
 import LocaleSwitcher from "./LocaleSwitcher";
 import Modal from "./Modal";
-import { isActive, NAV_ITEMS } from "./nav";
+import { isActive, isNew, NAV_ITEMS } from "./nav";
+import { NewBadge } from "./NewBadge";
 import { SectionArt } from "./SectionArt";
 import { useShellStrings } from "./strings";
 
@@ -154,6 +155,9 @@ function Menu({ pathname }: { pathname: string | null }) {
                       />
                       <span className="line-clamp-2 max-w-full font-display text-fine leading-tight font-extrabold">
                         {t(item.key)}
+                        {isNew(item.key) && (
+                          <NewBadge label={t("new")} className="ml-1 align-middle" />
+                        )}
                       </span>
                     </Link>
                   </li>

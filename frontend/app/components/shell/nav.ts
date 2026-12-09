@@ -31,6 +31,12 @@ export const NAV_GROUPS = [
   { key: "updates", items: ["calendar", "news", "changelog"] },
 ] as const satisfies readonly { key: string; items: readonly NavKey[] }[];
 
+export const NEW_SECTIONS: readonly NavItemKey[] = ["market"];
+
+export function isNew(key: NavItemKey): boolean {
+  return NEW_SECTIONS.includes(key);
+}
+
 export function isActive(pathname: string | null, href: string): boolean {
   if (!pathname) return false;
   if (href === "/") return pathname === "/";

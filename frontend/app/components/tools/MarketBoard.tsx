@@ -16,6 +16,7 @@ import { Notice } from "@/app/components/contribute/shared";
 import { setServer, useServer } from "@/app/components/server/server-store";
 import { roundButtonClasses, useAddressState } from "@/app/components/tools/calculator-parts";
 import { ConfirmButton, CopyCode } from "@/app/components/tools/FriendBoard";
+import { MarketSearch } from "@/app/components/tools/MarketSearch";
 import {
   saveMarketMemory,
   useMarketMemory,
@@ -54,18 +55,22 @@ import {
   PRICE_CHANGE_LOCAL_HOURS,
   RESET_LOCAL_HOURS,
   SHARE_ANCHOR,
+  buildMarketSearch,
   checkMarketDraft,
+  closestGroup,
+  cropArt,
+  missingWanted,
   nextTurn,
   readMarketAddress,
   rememberGoods,
   timeLeft,
-  wantedFirst,
   wantedGroups,
   writeMarketAddress,
   type MarketAddress,
   type MarketCatalog,
   type MarketCrop,
   type MarketDraft,
+  type MarketListingFields,
   type MarketGood,
   type MarketMemory,
   type MarketView,
@@ -210,7 +215,7 @@ function CropCard({ entry, tools }: { entry: MarketCropEntry; tools: RowTools })
   return (
     <li className="flex min-w-0 flex-col gap-2 rounded-ctl border-2 border-line bg-paper p-2.5">
       <div className="flex items-center gap-2.5">
-        <IconTile entity={artOf(entry.entity)} size="sm" />
+        <IconTile entity={cropArt(entry)} size="sm" />
         <span className="min-w-0 flex-1">
           <span className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
             {entry.entity ? (
@@ -366,15 +371,17 @@ function ShareForm({
   updating: boolean;
   recent: readonly string[];
   now: number | null;
-  onSubmit: (draft: MarketDraft) => Promise<string | null>;
+  onSubmit: (listing: MarketListingFields) => Promise<string | null>;
   onCancel: () => void;
 }) {
   const t = useTranslations("marketBoard.share");
   const board = useTranslations("marketBoard.board");
   const fb = useTranslations("friendBoard");
   const serverName = useTranslations("server.names");
+  const format = useFormatter();
   const uid = useId();
   const [draft, setDraft] = useState<MarketDraft>(initial);
+  const [groupAt, setGroupAt] = useState<number | null>(null);
   const [query, setQuery] = useState("");
   const [shown, setShown] = useState(PICKER_PAGE);
   const [cropQuery, setCropQuery] = useState("");
@@ -398,21 +405,89 @@ function ShareForm({
     .flatMap((id) => goodsById.get(id) ?? [])
     .filter((good) => !draft.goods.includes(good.id));
   const draftServer = isServer(draft.server) ? draft.server : null;
-  const wanted = useMemo(
-    () =>
-      draftServer && now !== null ? wantedGroups(catalog.periods, draftServer, now).flat() : [],
+  const groups = useMemo(
+    () => (draftServer && now !== null ? wantedGroups(catalog.periods, draftServer, now) : []),
     [catalog.periods, draftServer, now],
   );
-  const cropIndex = useMemo(
-    () => prepareNames(wantedFirst(catalog.crops, [wanted])),
-    [catalog.crops, wanted],
+  const chosen = Math.min(groupAt ?? closestGroup(groups, initial.prices), groups.length - 1);
+  const group = useMemo(() => groups[chosen] ?? [], [groups, chosen]);
+  const wantedCrops = catalog.crops.filter((crop) => group.includes(crop.id));
+  const otherCrops = useMemo(
+    () => catalog.crops.filter((crop) => !group.includes(crop.id)),
+    [catalog.crops, group],
   );
+  const cropIndex = useMemo(() => prepareNames(otherCrops), [otherCrops]);
   const cropMatches = useMemo(() => matchNames(cropIndex, cropQuery), [cropIndex, cropQuery]);
-  const wantedCount = catalog.crops.filter((crop) => wanted.includes(crop.id)).length;
-  const cropPage = wantedCount > 0 ? wantedCount : CROP_PAGE;
+  const guided = wantedCrops.length > 0;
+  const cropPage = guided ? 0 : CROP_PAGE;
   const cropChips =
     allCrops || cropQuery.trim() !== "" ? cropMatches : cropMatches.slice(0, cropPage);
-  const pickedCrops = catalog.crops.filter((crop) => draft.prices[crop.id] !== undefined);
+  const pickedCrops = otherCrops.filter((crop) => draft.prices[crop.id] !== undefined);
+  const missing = missingWanted(draft, catalog, group);
+  const cropNames = (ids: readonly string[]) =>
+    format.list(
+      catalog.crops.filter((crop) => ids.includes(crop.id)).map((crop) => crop.name),
+      { type: "conjunction" },
+    );
+  const missingText = (crops: readonly MarketCrop[]) =>
+    t("missing", { crops: cropNames(crops.map((crop) => crop.id)) });
+
+  function setPrice(crop: MarketCrop, typed: string, keepEmpty: boolean) {
+    const prices = { ...draft.prices };
+    const value = typed.replace(/\D/g, "").slice(0, 7);
+    if (value === "" && !keepEmpty) delete prices[crop.id];
+    else prices[crop.id] = value;
+    setDraft({ ...draft, prices });
+  }
+
+  const priceRow = (crop: MarketCrop, needed: boolean, removable: boolean) => (
+    <li
+      key={crop.id}
+      className={cn(
+        "flex min-h-14 flex-wrap items-center gap-x-2.5 gap-y-1 rounded-ctl border-2 bg-paper px-2.5 py-1.5",
+        needed ? "border-tag-warning-ink" : "border-line",
+      )}
+    >
+      <IconTile entity={cropArt(crop)} size="sm" />
+      <label
+        htmlFor={`${uid}-${crop.id}`}
+        className="min-w-0 flex-1 leading-tight font-extrabold break-words"
+      >
+        {crop.name}
+        <span className="block text-fine font-normal text-muted tabular-nums">
+          {crop.min}–{crop.max}
+        </span>
+      </label>
+      <input
+        id={`${uid}-${crop.id}`}
+        type="text"
+        inputMode="numeric"
+        pattern="[0-9]*"
+        autoComplete="off"
+        placeholder={`${crop.min}–${crop.max}`}
+        value={draft.prices[crop.id] ?? ""}
+        aria-invalid={needed || undefined}
+        aria-describedby={needed ? `${uid}-${crop.id}-needed` : undefined}
+        onChange={(event) => setPrice(crop, event.target.value, removable)}
+        className="h-10 w-24 min-w-0 rounded-full border-2 border-line bg-paper px-2 text-center text-base font-extrabold text-ink tabular-nums placeholder:font-normal placeholder:text-muted hover:border-line-strong"
+      />
+      {removable && (
+        <button
+          type="button"
+          onClick={() => toggleCrop(crop)}
+          aria-label={t("removeNamed", { name: crop.name })}
+          className={roundButtonClasses()}
+        >
+          <X aria-hidden className="size-4" strokeWidth={3} />
+        </button>
+      )}
+      {needed && (
+        <span id={`${uid}-${crop.id}-needed`} className="w-full text-fine font-bold">
+          {t("needed")}
+        </span>
+      )}
+    </li>
+  );
 
   const set = (field: "starCode" | "server" | "name") => (event: { target: { value: string } }) =>
     setDraft({ ...draft, [field]: event.target.value });
@@ -431,22 +506,21 @@ function ShareForm({
 
   async function submit(event: FormEvent) {
     event.preventDefault();
-    const check = checkMarketDraft(draft, catalog);
+    const check = checkMarketDraft(draft, catalog, group);
     if (!check.ok) {
       const { error, crop } = check;
-      const text =
-        error === "priceMissing" || error === "priceRange"
-          ? t(`errors.${error}`, { name: crop?.name ?? "", min: crop?.min ?? 0, max: crop?.max ?? 0 })
-          : error === "empty"
-            ? t("errors.empty")
-            : error === "tooMany"
-              ? t("errors.tooMany", { max: MAX_MARKET_GOODS })
-              : fb(`errors.${error}`);
+      const priced = { name: crop?.name ?? "", min: crop?.min ?? 0, max: crop?.max ?? 0 };
+      let text: string;
+      if (error === "priceMissing" || error === "priceRange") text = t(`errors.${error}`, priced);
+      else if (error === "wantedMissing") text = missingText(check.missing ?? []);
+      else if (error === "empty") text = t("errors.empty");
+      else if (error === "tooMany") text = t("errors.tooMany", { max: MAX_MARKET_GOODS });
+      else text = fb(`errors.${error}`);
       setNotice({ tone: "error", text });
       return;
     }
     setBusy(true);
-    const failure = await onSubmit(draft);
+    const failure = await onSubmit(check.listing);
     setBusy(false);
     if (failure) setNotice({ tone: "error", text: failure });
   }
@@ -530,10 +604,45 @@ function ShareForm({
           )}
         </p>
         {catalog.crops.length === 0 && <p className="text-small text-muted">{t("noCatalog")}</p>}
-        {wantedCount > 0 && cropQuery.trim() === "" && (
-          <p className="text-fine font-extrabold">{board("wanted")}</p>
+        {groups.length > 1 && (
+          <fieldset className="flex min-w-0 flex-col gap-1.5">
+            <legend className="text-fine font-extrabold">{t("whichGroup")}</legend>
+            <div className="flex flex-wrap gap-1.5">
+              {groups.map((each, at) => (
+                <label
+                  key={each.join()}
+                  className={cn(
+                    chipClasses({ roomy: true }),
+                    "has-[:checked]:border-action-press has-[:checked]:bg-action has-[:checked]:text-action-ink",
+                    "has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus",
+                    "h-auto min-h-10 py-1 whitespace-normal",
+                  )}
+                >
+                  <input
+                    type="radio"
+                    name={`${uid}-group`}
+                    checked={chosen === at}
+                    onChange={() => setGroupAt(at)}
+                    className="sr-only"
+                  />
+                  {cropNames(each)}
+                </label>
+              ))}
+            </div>
+          </fieldset>
         )}
-        {catalog.crops.length > CROP_PAGE && (
+        {guided && (
+          <>
+            <p className="text-fine font-extrabold">{board("wanted")}</p>
+            <ul className="grid gap-2 sm:grid-cols-3">
+              {wantedCrops.map((crop) =>
+                priceRow(crop, missing.some((each) => each.id === crop.id), false),
+              )}
+            </ul>
+            <p className="text-fine text-muted">{t("shopOnly")}</p>
+          </>
+        )}
+        {(!guided || allCrops) && otherCrops.length > CROP_PAGE && (
           <TextInput
             type="search"
             value={cropQuery}
@@ -547,7 +656,7 @@ function ShareForm({
             }}
           />
         )}
-        {catalog.crops.length > 0 && cropChips.length === 0 && (
+        {otherCrops.length > 0 && cropQuery.trim() !== "" && cropChips.length === 0 && (
           <p className="text-small text-muted">{t("noMatch")}</p>
         )}
         <div className="flex flex-wrap items-center gap-1.5">
@@ -561,12 +670,12 @@ function ShareForm({
                 onClick={() => toggleCrop(crop)}
                 className={cn(chipClasses({ pressed, roomy: true }), "pl-1.5")}
               >
-                <IconTile entity={artOf(crop.entity)} size="xs" />
+                <IconTile entity={cropArt(crop)} size="xs" />
                 {crop.name}
               </button>
             );
           })}
-          {cropQuery.trim() === "" && catalog.crops.length > cropPage && (
+          {cropQuery.trim() === "" && otherCrops.length > cropPage && (
             <Button
               variant="quiet"
               size="sm"
@@ -579,50 +688,7 @@ function ShareForm({
         </div>
         {pickedCrops.length > 0 && (
           <ul className="grid gap-2 sm:grid-cols-2">
-            {pickedCrops.map((crop) => (
-              <li
-                key={crop.id}
-                className="flex min-h-14 items-center gap-2.5 rounded-ctl border-2 border-line bg-paper px-2.5 py-1.5"
-              >
-                <IconTile entity={artOf(crop.entity)} size="sm" />
-                <label
-                  htmlFor={`${uid}-${crop.id}`}
-                  className="min-w-0 flex-1 leading-tight font-extrabold break-words"
-                >
-                  {crop.name}
-                  <span className="block text-fine font-normal text-muted tabular-nums">
-                    {crop.min}–{crop.max}
-                  </span>
-                </label>
-                <input
-                  id={`${uid}-${crop.id}`}
-                  type="text"
-                  inputMode="numeric"
-                  pattern="[0-9]*"
-                  autoComplete="off"
-                  placeholder={`${crop.min}–${crop.max}`}
-                  value={draft.prices[crop.id]}
-                  onChange={(event) =>
-                    setDraft({
-                      ...draft,
-                      prices: {
-                        ...draft.prices,
-                        [crop.id]: event.target.value.replace(/\D/g, "").slice(0, 7),
-                      },
-                    })
-                  }
-                  className="h-10 w-24 min-w-0 rounded-full border-2 border-line bg-paper px-2 text-center text-base font-extrabold text-ink tabular-nums placeholder:font-normal placeholder:text-muted hover:border-line-strong"
-                />
-                <button
-                  type="button"
-                  onClick={() => toggleCrop(crop)}
-                  aria-label={t("removeNamed", { name: crop.name })}
-                  className={roundButtonClasses()}
-                >
-                  <X aria-hidden className="size-4" strokeWidth={3} />
-                </button>
-              </li>
-            ))}
+            {pickedCrops.map((crop) => priceRow(crop, false, true))}
           </ul>
         )}
       </fieldset>
@@ -712,8 +778,11 @@ function ShareForm({
       </fieldset>
 
       {notice && <Notice tone={notice.tone}>{notice.text}</Notice>}
+      <p id={`${uid}-missing`} role="status" className="text-small font-bold empty:hidden">
+        {missing.length > 0 ? missingText(missing) : ""}
+      </p>
       <div className="flex flex-wrap items-center gap-2">
-        <Button type="submit" disabled={busy}>
+        <Button type="submit" disabled={busy || missing.length > 0} aria-describedby={`${uid}-missing`}>
           {busy ? fb("saving") : updating ? t("update") : t("post")}
         </Button>
         <Button variant="quiet" disabled={busy} onClick={onCancel}>
@@ -768,7 +837,6 @@ export function MarketBoard({
   const [own, setOwn] = useState<{ key: string; listing: OwnMarketListing | null } | null>(null);
   const [friend, setFriend] = useState<{ userId: string; card: OwnFriendCard | null } | null>(null);
   const [openGood, setOpenGood] = useState<string | null>(null);
-  const [goodsQuery, setGoodsQuery] = useState("");
   const [notice, setNotice] = useState<FormNotice | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -837,18 +905,17 @@ export function MarketBoard({
   const failed = loaded !== null && !waiting && loaded.data === null;
   const view = address.view;
 
-  async function saveListing(draft: MarketDraft): Promise<string | null> {
-    const check = checkMarketDraft(draft, catalog);
-    if (!check.ok || !memory || ownerKey === null) return fb("errors.failed");
+  async function saveListing(listing: MarketListingFields): Promise<string | null> {
+    if (!memory || ownerKey === null) return fb("errors.failed");
     try {
-      const saved = await editorApi.saveMarketListing(check.listing, token);
+      const saved = await editorApi.saveMarketListing(listing, token);
       const kept = userId ? "" : (saved.token ?? token);
       saveMarketMemory({
         starCode: saved.listing.starCode,
         server: saved.listing.server,
         name: saved.listing.name,
         token: kept,
-        recent: rememberGoods(memory.recent, check.listing.shop),
+        recent: rememberGoods(memory.recent, listing.shop),
       });
       setOwn({ key: `${userId ?? ""}|${kept}`, listing: saved.listing });
       setNotice({ tone: "done", text: t("share.saved") });
@@ -895,14 +962,17 @@ export function MarketBoard({
     onRemove: removeListing,
   };
 
-  const goodsIndex = useMemo(
-    () => prepareNames((data?.shop ?? []).map((entry) => ({ entry, name: localize(entry.name, locale) }))),
-    [data, locale],
+  const searchIndex = useMemo(
+    () =>
+      buildMarketSearch({ crops: data?.crops ?? [], goods: data?.shop ?? [], catalog, locale }),
+    [data, catalog, locale],
   );
   const crops = (data?.crops ?? []).filter((entry) => !address.item || entry.id === address.item);
-  const goods = matchNames(goodsIndex, goodsQuery)
-    .map((hit) => hit.entry)
-    .filter((entry) => !address.item || entry.id === address.item);
+  const goods = (data?.shop ?? []).filter((entry) => !address.item || entry.id === address.item);
+  const soughtName = address.item
+    ? ((view === "crops" ? catalog.crops : catalog.goods).find((each) => each.id === address.item)
+        ?.name ?? address.item)
+    : "";
   const shownEntries = view === "crops" ? crops.length : goods.length;
   const totalEntries = view === "crops" ? (data?.crops.length ?? 0) : (data?.shop.length ?? 0);
   const sharing = address.share || shareHash.open;
@@ -987,6 +1057,27 @@ export function MarketBoard({
             </span>
           )}
         </div>
+        <MarketSearch
+          index={searchIndex}
+          initialQuery={address.query}
+          money={money}
+          onType={() => {
+            if (address.query) change((current) => ({ ...current, query: "" }));
+          }}
+          onChoose={(hit) => {
+            setOpenGood(null);
+            change((current) => ({ ...current, view: hit.view, item: hit.id, query: "" }));
+          }}
+          footer={(_query, hits) =>
+            hits.some((hit) => !hit.posted) && !sharing ? (
+              <p className="border-t-2 border-line px-1.5 pt-2 pb-1 text-fine">
+                <a href={`#${SHARE_ANCHOR}`} onClick={openShare} className="link font-extrabold">
+                  {t("share.open")}
+                </a>
+              </p>
+            ) : null
+          }
+        />
         <p className="max-w-[68ch] text-fine text-muted">{t("visitHint")}</p>
 
         <div role="group" aria-label={fb("server")} className="flex flex-wrap gap-1.5">
@@ -1041,17 +1132,6 @@ export function MarketBoard({
           </p>
         )}
 
-        {view === "goods" && data && data.shop.length > 0 && !address.item && (
-          <TextInput
-            type="search"
-            value={goodsQuery}
-            onChange={(event) => setGoodsQuery(event.target.value)}
-            placeholder={t("board.searchGoods")}
-            aria-label={t("board.searchGoods")}
-            autoComplete="off"
-            className="sm:max-w-[24rem]"
-          />
-        )}
         {address.item && (
           <div>
             <Button
@@ -1083,13 +1163,13 @@ export function MarketBoard({
         {data && shownEntries === 0 && (
           <div className="flex flex-col items-start gap-2.5">
             <p className="max-w-[60ch] text-small text-muted">
-              {totalEntries > 0
-                ? t("board.noMatch")
+              {address.item
+                ? t("board.notPosted", { name: soughtName })
                 : view === "crops"
                   ? t("board.emptyCrops")
                   : t("board.emptyGoods")}
             </p>
-            {totalEntries === 0 && !sharing && (
+            {(totalEntries === 0 || address.item) && !sharing && (
               <a href={`#${SHARE_ANCHOR}`} onClick={openShare} className="link text-small font-extrabold">
                 {t("share.open")}
               </a>

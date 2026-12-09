@@ -120,6 +120,7 @@
     "starsea-call": "Chamado do Mar Estelar",
     "shops": "Lojas",
     "market": "Mercado",
+    "new": "Novo",
     "systems": "Sistemas",
     "data": "Dados",
     "guides": "Guias",
@@ -1013,7 +1014,7 @@
     },
     "marketBoard": {
       "title": "Mural do mercado",
-      "body": "Um anúncio do mercado guarda o Código Estelar, o servidor, o nome, os preços das plantações e os itens de loja que você publica, e fica público até expirar após 24 horas ou até você removê-lo. Publicar não exige conta: seu navegador guarda uma chave de edição do seu anúncio, e nós armazenamos apenas uma cópia embaralhada dessa chave."
+      "body": "Um anúncio do mercado guarda o Código Estelar, o servidor, o nome, os preços das plantações e os itens de loja que você publica, e fica público até expirar após 24 horas ou até você removê-lo. Publicar não exige conta: seu navegador guarda uma chave de edição do seu anúncio, e nós armazenamos apenas uma cópia embaralhada dessa chave. Os preços e itens publicados também são guardados sem o Código Estelar nem o nome, para que a evolução dos preços possa ser estudada depois."
     }
   },
   "about": {
@@ -1877,13 +1878,25 @@
       "crops": "Feira Verde",
       "goods": "Loja do Glenn"
     },
+    "search": {
+      "label": "Buscar no mercado de hoje",
+      "placeholder": "Buscar plantações e itens de loja",
+      "notPosted": "Não publicado hoje",
+      "none": "Nada no mercado corresponde.",
+      "count": "{count, plural, one {# resultado} other {# resultados}}",
+      "everything": "Buscar em todo o mercado"
+    },
     "share": {
       "title": "Compartilhe seu planeta",
       "lead": "Publique os preços da sua Feira Verde e o melhor da Loja do Glenn de hoje para que outros jogadores visitem você. Não precisa de conta, e seu anúncio fica no ar por 24 horas.",
       "open": "Compartilhe seu planeta",
       "cropsTitle": "Preços da Feira Verde",
-      "cropsHint": "Toque nas plantações que sua Feira Verde está comprando e digite quanto ela paga agora pela qualidade normal. Os preços mudam às 12:00 e às 20:00, no horário do servidor.",
+      "cropsHint": "Digite quanto sua Feira Verde paga agora pela qualidade normal. Os preços mudam às 12:00 e às 20:00, no horário do servidor.",
       "cropsSearch": "Buscar plantações",
+      "whichGroup": "Quais três a sua feira procura?",
+      "needed": "Falta o preço",
+      "missing": "Adicione o preço de {crops} para compartilhar os preços da sua Feira Verde.",
+      "shopOnly": "Vai compartilhar só itens de loja? Deixe estes campos vazios.",
       "noCatalog": "As listas de plantações e itens não estão acessíveis no momento.",
       "goodsTitle": "Loja do Glenn hoje",
       "goodsHint": "Adicione os itens que valem a viagem. Não é preciso listar tudo.",
@@ -1928,9 +1941,8 @@
       "wantsOther": "Em outros planetas: {crops}.",
       "emptyCrops": "Nenhum preço de plantação publicado para este servidor desde a última mudança de preços. Seja o primeiro a compartilhar os seus.",
       "emptyGoods": "Nenhum estoque da Loja do Glenn publicado para este servidor hoje. Seja o primeiro a compartilhar o seu.",
-      "noMatch": "Nenhum anúncio corresponde.",
+      "notPosted": "Ninguém publicou {name} neste servidor hoje.",
       "showEverything": "Mostrar tudo",
-      "searchGoods": "Buscar nos itens de hoje",
       "range": "Paga {min}–{max}",
       "best": "Melhor preço",
       "topPrice": "Preço máximo",

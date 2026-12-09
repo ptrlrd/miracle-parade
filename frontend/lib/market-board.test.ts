@@ -8,12 +8,18 @@ import {
   RESET_LOCAL_HOURS,
   buildMarketCatalog,
   checkMarketDraft,
+  closestGroup,
+  cropArt,
+  missingWanted,
   lastTurn,
+  buildMarketSearch,
   marketItemHref,
+  marketSearchHref,
   nextTurn,
   parseMarketMemory,
   readMarketAddress,
   rememberGoods,
+  searchMarket,
   timeLeft,
   wantedFirst,
   wantedGroups,
@@ -21,6 +27,8 @@ import {
   type MarketCatalog,
   type MarketDraft,
 } from "./market-board";
+
+const RICE_ICON = "https://cdn.miracleparade.com/icons/market/rice.webp";
 
 const species = (key: string, name: Record<string, string>, min: number, max: number, ref?: string) => ({
   key,
@@ -39,9 +47,9 @@ const CROPS: DataTable = {
       columns: [],
       rows: [
         species("tomato", { eng: "Tomato", jpn: "トマト", chs: "番茄" }, 12, 48, "crop.tomato"),
-        species("rice", { eng: "Rice", chs: "水稻" }, 6, 24),
+        { ...species("rice", { eng: "Rice", chs: "水稻" }, 6, 24), icon: RICE_ICON },
         species("wheat", { eng: "Wheat" }, 6, 24, "forage.wheat"),
-        species("melon", { eng: "Melon" }, 12, 48, "crop.unlisted"),
+        { ...species("melon", { eng: "Melon" }, 12, 48), icon: "https://elsewhere.test/melon.webp" },
         species("Bad Key", { eng: "Bad" }, 1, 2),
         species("upside-down", { eng: "Odd" }, 9, 2),
         { key: "nameless", crop: [], min: 1, max: 2 },
@@ -145,11 +153,13 @@ describe("the market catalog", () => {
       {
         id: "tomato",
         name: "トマト",
+        english: "Tomato",
         min: 12,
         max: 48,
         entity: { id: "crop.tomato", kind: "crop", slug: "tomato", icon: "https://cdn.test/tomato.webp" },
+        icon: "https://cdn.test/tomato.webp",
       },
-      { id: "rice", name: "Rice", min: 6, max: 24 },
+      { id: "rice", name: "Rice", min: 6, max: 24, icon: RICE_ICON },
       { id: "wheat", name: "Wheat", min: 6, max: 24, entity: { id: "forage.wheat", kind: "forage", slug: "wheat" } },
       { id: "melon", name: "Melon", min: 12, max: 48 },
     ]);
@@ -342,15 +352,24 @@ describe("what the browser remembers", () => {
 describe("the board address", () => {
   it("round-trips the view, the item, the server and the open form", () => {
     const params = new URLSearchParams();
-    writeMarketAddress(params, { view: "goods", item: "furniture.lamp", share: true, server: "asia" });
-    expect(params.toString()).toBe("view=goods&item=furniture.lamp&share=1&server=asia");
+    writeMarketAddress(params, {
+      view: "goods",
+      item: "furniture.lamp",
+      share: true,
+      server: "asia",
+      query: "sweet bear",
+    });
+    expect(params.toString()).toBe(
+      "view=goods&item=furniture.lamp&share=1&server=asia&q=sweet+bear",
+    );
     expect(readMarketAddress(params)).toEqual({
       view: "goods",
       item: "furniture.lamp",
       share: true,
       server: "asia",
+      query: "sweet bear",
     });
-    writeMarketAddress(params, { view: "crops", item: null, share: false, server: null });
+    writeMarketAddress(params, { view: "crops", item: null, share: false, server: null, query: "" });
     expect(params.toString()).toBe("");
   });
 
@@ -361,7 +380,13 @@ describe("the board address", () => {
       item: null,
       share: false,
       server: null,
+      query: "",
     });
+    expect(readMarketAddress(new URLSearchParams(`q=${"x".repeat(90)}`)).query).toHaveLength(60);
+  });
+
+  it("links to a search on one server", () => {
+    expect(marketSearchHref("corn dog", "tw")).toBe("/market?server=tw&q=corn+dog");
   });
 
   it("links to one item on one server", () => {
@@ -369,5 +394,167 @@ describe("the board address", () => {
     expect(marketItemHref("goods", "furniture.lamp", "europe")).toBe(
       "/market?view=goods&item=furniture.lamp&server=europe",
     );
+  });
+});
+
+describe("searching today's market", () => {
+  const index = buildMarketSearch({
+    crops: [
+      {
+        id: "rice",
+        name: { eng: "Rice", jpn: "イネ" },
+        entity: null,
+        best: 21,
+        planets: 2,
+      },
+    ],
+    goods: [
+      {
+        id: "furniture.sofa",
+        kind: "furniture",
+        icon: "https://cdn.test/sofa.webp",
+        name: { eng: "Sofa", jpn: "ソファ" },
+        planets: 3,
+      },
+      { id: "furniture.cafe", kind: "furniture", name: { eng: "Café Table" }, planets: 1 },
+    ],
+    catalog: CATALOG,
+    locale: "jpn",
+  });
+  const found = (query: string) => searchMarket(index, query).map((hit) => `${hit.view}:${hit.id}`);
+
+  it("finds crops and shop items together, in the visitor's language or English", () => {
+    expect(found("イネ")).toEqual(["crops:rice"]);
+    expect(found("rice")).toEqual(["crops:rice"]);
+    expect(found("ソファ")).toEqual(["goods:furniture.sofa"]);
+    expect(found("so")).toEqual(["goods:furniture.sofa"]);
+  });
+
+  it("ignores case and accents", () => {
+    expect(found("CAFE tab")).toEqual(["goods:furniture.cafe"]);
+    expect(found("café")).toEqual(["goods:furniture.cafe"]);
+  });
+
+  it("describes a posted hit with its price or planet count", () => {
+    expect(searchMarket(index, "rice")[0]).toEqual({
+      view: "crops",
+      id: "rice",
+      name: "イネ",
+      posted: true,
+      best: 21,
+      planets: 2,
+    });
+    expect(searchMarket(index, "sofa")[0]).toEqual({
+      view: "goods",
+      id: "furniture.sofa",
+      name: "ソファ",
+      art: { id: "furniture.sofa", kind: "furniture", icon: "https://cdn.test/sofa.webp" },
+      posted: true,
+      planets: 3,
+    });
+  });
+
+  it("still matches catalog items nobody posted, after the posted ones", () => {
+    expect(found("トマト")).toEqual(["crops:tomato"]);
+    expect(searchMarket(index, "tomato")[0]).toMatchObject({ posted: false, name: "トマト" });
+    expect(found("lamp")).toEqual(["goods:furniture.lamp"]);
+    expect(found("a")).toEqual([
+      "goods:furniture.sofa",
+      "goods:furniture.cafe",
+      "crops:tomato",
+      "crops:wheat",
+      "goods:furniture.lamp",
+    ]);
+  });
+
+  it("lists each item once, caps the list and returns nothing for an empty query", () => {
+    expect(found("sofa")).toHaveLength(1);
+    expect(searchMarket(index, "a", 2)).toHaveLength(2);
+    expect(found("  ")).toEqual([]);
+    expect(found("zzz")).toEqual([]);
+  });
+
+  it("works without a catalog", () => {
+    const posted = buildMarketSearch({ crops: [], goods: [], locale: "eng" });
+    expect(searchMarket(posted, "rice")).toEqual([]);
+  });
+});
+
+describe("crop pictures", () => {
+  const [tomato, rice, wheat, melon] = CATALOG.crops;
+
+  it("uses the wiki entry's picture, then the crop's own, then none", () => {
+    expect(cropArt(tomato)).toEqual({
+      id: "crop.tomato",
+      kind: "crop",
+      icon: "https://cdn.test/tomato.webp",
+    });
+    expect(cropArt(rice)).toEqual({ id: "rice", kind: "crop", icon: RICE_ICON });
+    expect(cropArt(wheat)).toEqual({ id: "forage.wheat", kind: "forage" });
+    expect(cropArt(melon)).toBeUndefined();
+  });
+
+  it("takes a posted crop's picture from the board", () => {
+    expect(cropArt({ id: "rice", entity: null, icon: RICE_ICON })).toEqual({
+      id: "rice",
+      kind: "crop",
+      icon: RICE_ICON,
+    });
+    expect(cropArt({ id: "rice", entity: null, icon: null })).toBeUndefined();
+  });
+
+  it("shows the picture in search results", () => {
+    const index = buildMarketSearch({ crops: [], goods: [], catalog: CATALOG, locale: "eng" });
+    expect(searchMarket(index, "rice")[0].art).toEqual({ id: "rice", kind: "crop", icon: RICE_ICON });
+    expect(searchMarket(index, "melon")[0].art).toBeUndefined();
+  });
+});
+
+describe("this week's wanted crops in a draft", () => {
+  const wanted = ["rice", "wheat", "tomato"];
+  const draft = (prices: Record<string, string>): MarketDraft => ({ ...DRAFT, prices });
+  const missing = (prices: Record<string, string>) =>
+    missingWanted(draft(prices), CATALOG, wanted).map((crop) => crop.id);
+
+  it("asks for nothing while no crop price is given", () => {
+    expect(missing({})).toEqual([]);
+    expect(checkMarketDraft(draft({}), CATALOG, wanted).ok).toBe(true);
+  });
+
+  it("asks for the rest once one price is given", () => {
+    expect(missing({ rice: "9" })).toEqual(["tomato", "wheat"]);
+    expect(missing({ rice: "9", wheat: " " })).toEqual(["tomato", "wheat"]);
+    expect(missing({ melon: "20" })).toEqual(["tomato", "rice", "wheat"]);
+    const result = checkMarketDraft(draft({ rice: "9", tomato: "20" }), CATALOG, wanted);
+    expect(!result.ok && result.error).toBe("wantedMissing");
+    expect(!result.ok && result.missing?.map((crop) => crop.id)).toEqual(["wheat"]);
+  });
+
+  it("accepts all three, with extras", () => {
+    const prices = { rice: "9", wheat: "12", tomato: "20", melon: "30" };
+    expect(missing(prices)).toEqual([]);
+    const result = checkMarketDraft(draft(prices), CATALOG, wanted);
+    expect(result.ok && result.listing.crops.map((crop) => crop.id)).toEqual([
+      "tomato",
+      "rice",
+      "wheat",
+      "melon",
+    ]);
+  });
+
+  it("asks for nothing when the server has no wanted crops", () => {
+    expect(checkMarketDraft(draft({ rice: "9" }), CATALOG, []).ok).toBe(true);
+    expect(checkMarketDraft(draft({ rice: "9" }), CATALOG).ok).toBe(true);
+  });
+
+  it("starts on the group a saved listing fits best", () => {
+    const groups = [
+      ["rice", "wheat"],
+      ["rice", "tomato"],
+    ];
+    expect(closestGroup(groups, {})).toBe(0);
+    expect(closestGroup(groups, { tomato: "20" })).toBe(1);
+    expect(closestGroup(groups, { rice: "9" })).toBe(0);
+    expect(closestGroup([], { rice: "9" })).toBe(0);
   });
 });
