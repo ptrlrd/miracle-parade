@@ -6,6 +6,34 @@
       {
         "date": "2026-12-08",
         "title": {
+          "eng": "New guide: neighbor gift guide, with every Neighbor's loved, liked and disliked gifts and the cheapest ones to give"
+        },
+        "href": "/guides/neighbor-gift-guide"
+      },
+      {
+        "date": "2026-12-08",
+        "title": {
+          "eng": "New guide: beginner guide, a day 1 checklist with what unlocks in your first week"
+        },
+        "href": "/guides/beginner-guide"
+      },
+      {
+        "date": "2026-12-08",
+        "title": {
+          "eng": "New guide: daily reset time for every server, what resets, and what changes at other hours"
+        },
+        "href": "/guides/daily-reset-time"
+      },
+      {
+        "date": "2026-12-08",
+        "title": {
+          "eng": "The Friendship data page no longer shows a gift values table that turned out to be compost data"
+        },
+        "href": "/data/friendship"
+      },
+      {
+        "date": "2026-12-08",
+        "title": {
           "eng": "The phone menu keeps its bottom bar in place while the icons scroll, with an arrow showing when there is more below"
         },
         "href": "/"
