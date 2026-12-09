@@ -65,6 +65,9 @@ REPORTS_TO_HIDE = 3
 REPORTS_PER_MINUTE = 5
 REPORTS_PER_DAY = 20
 REPORT_LIST_LIMIT = 200
+REPORT_FEED_LIMIT = 50
+REPORT_FEED_MAX = 100
+REPORT_SOURCES = ("site", "bot")
 DASHBOARD_RANGES = (7, 30, 0)
 DASHBOARD_GOODS = 12
 DASHBOARD_POINTS = 400
@@ -932,7 +935,10 @@ def report_listing(
     owners: list[Owner],
     reason: str,
     note: str,
+    source: str = "site",
 ) -> dict[str, Any]:
+    if source not in REPORT_SOURCES:
+        raise Invalid("Unknown report source.")
     if reason not in REPORT_REASONS:
         raise Invalid("Pick a reason.")
     cleaned = clean_text(note, REPORT_NOTE_MAX, "note")
@@ -955,6 +961,7 @@ def report_listing(
             reason=reason,
             note=cleaned,
             reporter_hash=key,
+            source=source,
             created_at=datetime.now(UTC),
         )
     )
@@ -973,6 +980,56 @@ def report_listing(
         "reports": count,
         "hidden": count >= REPORTS_TO_HIDE,
     }
+
+
+def report_feed(
+    session: Session, actor: Actor, *, since: datetime | None, limit: int
+) -> dict[str, Any]:
+    if not actor.is_bot:
+        raise Forbidden("Only API keys read the report feed.")
+    require_market_bot(actor)
+    now = datetime.now(UTC)
+    if since is None:
+        return {"reports": [], "now": _stamp(now), "more": False}
+    rows = session.execute(
+        select(MarketReport, MarketListing)
+        .join(MarketListing, MarketListing.id == MarketReport.listing_id)
+        .where(MarketReport.created_at > since, MarketReport.created_at <= now)
+        .order_by(MarketReport.created_at, MarketReport.id)
+        .limit(limit + 1)
+    ).all()
+    more = len(rows) > limit
+    rows = rows[:limit]
+    counts: dict[uuid.UUID, int] = {}
+    listings: dict[uuid.UUID, dict[str, Any]] = {}
+    entries = []
+    for report, listing in rows:
+        if listing.id not in listings:
+            crops, shop = _item_names(session, listing)
+            counts[listing.id] = report_count(session, listing.id)
+            listings[listing.id] = {
+                "id": str(listing.id),
+                "starCode": listing.star_code,
+                "server": listing.server,
+                "name": listing.name,
+                "crops": crops,
+                "shop": shop,
+                "savedAt": _stamp(listing.saved_at),
+            }
+        entries.append(
+            {
+                "id": str(report.id),
+                "createdAt": _stamp(report.created_at),
+                "reason": report.reason,
+                "note": report.note,
+                "source": report.source,
+                "listing": listings[listing.id],
+                "reports": counts[listing.id],
+                "hidden": counts[listing.id] >= REPORTS_TO_HIDE,
+            }
+        )
+    cursor = rows[-1][0].created_at if more else now
+    return {"reports": entries, "now": _stamp(cursor), "more": more}
 
 
 def open_reports(session: Session, actor: Actor) -> dict[str, Any]:

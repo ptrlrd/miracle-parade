@@ -303,11 +303,30 @@ def report(
         if principal is not None and principal.actor.is_bot
         else _owners(request, principal, None)
     )
+    by_bot = principal is not None and principal.actor.is_bot
     summary = market.report_listing(
-        db, listing_id, reporter=reporter, owners=owners, reason=body.reason, note=body.note
+        db,
+        listing_id,
+        reporter=reporter,
+        owners=owners,
+        reason=body.reason,
+        note=body.note,
+        source="bot" if by_bot else "site",
     )
-    tasks.add_task(notify.send, notify.market_report_message(summary, get_settings().frontend_url))
+    tasks.add_task(
+        notify.send_market, notify.market_report_message(summary, get_settings().frontend_url)
+    )
     return {"reported": str(listing_id)}
+
+
+@router.get("/reports/feed")
+def report_feed(
+    since: datetime | None = None,
+    limit: int = Query(market.REPORT_FEED_LIMIT, ge=1, le=market.REPORT_FEED_MAX),
+    actor: Actor = Depends(require_actor),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    return market.report_feed(db, actor, since=_aware(since), limit=limit)
 
 
 @router.get("/reports")

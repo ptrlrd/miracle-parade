@@ -278,6 +278,7 @@ class MarketReport(Base):
     __tablename__ = "market_reports"
     __table_args__ = (
         UniqueConstraint("listing_id", "reporter_hash", name="uq_market_reports_reporter"),
+        CheckConstraint("source IN ('site', 'bot')", name="ck_market_reports_source"),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=_uuid)
@@ -287,7 +288,8 @@ class MarketReport(Base):
     reason: Mapped[str] = mapped_column(Text)
     note: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
     reporter_hash: Mapped[str] = mapped_column(Text)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    source: Mapped[str] = mapped_column(Text, default="site", server_default=text("'site'"))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
 
 
 class PageViewDay(Base):

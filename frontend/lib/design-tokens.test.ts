@@ -148,6 +148,7 @@ describe("token contrast (WCAG AA)", () => {
     [["--tag-positive-ink"], ["--tag-positive"]],
     [["--tag-notice-ink"], ["--tag-notice"]],
     [["--tag-warning-ink"], ["--tag-warning"]],
+    [["--danger"], PAPER],
     [
       ["--sheet-ink"],
       ["--tile", "--tile-pink", "--tile-blue", "--tile-green", "--tile-plum", "--tile-yellow", "--tile-coral"],

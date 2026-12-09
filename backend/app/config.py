@@ -21,6 +21,7 @@ class Settings(BaseSettings):
     discord_role_admin: str = ""
     discord_role_editor: str = ""
     discord_review_webhook_url: str = ""
+    discord_market_webhook_url: str = ""
 
     frontend_url: str = "http://localhost:3000"
     cors_origins: str = "http://localhost:3000"
