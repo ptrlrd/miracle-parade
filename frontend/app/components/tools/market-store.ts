@@ -1,0 +1,71 @@
+"use client";
+
+import { useMemo, useSyncExternalStore } from "react";
+import { parseMarketMemory, type MarketMemory } from "@/lib/market-board";
+
+const MEMORY_KEY = "mp-market";
+const HOME_CARD_KEY = "mp-home-card";
+const CHANGE_EVENT = "mp-market-change";
+const MINUTE_MS = 60_000;
+
+export const HOME_CARDS = ["today", "market"] as const;
+export type HomeCard = (typeof HOME_CARDS)[number];
+
+const memory = new Map<string, string>();
+
+function read(key: string): string | null {
+  try {
+    return window.localStorage.getItem(key) ?? memory.get(key) ?? null;
+  } catch {
+    return memory.get(key) ?? null;
+  }
+}
+
+function write(key: string, value: string): void {
+  memory.set(key, value);
+  try {
+    window.localStorage.setItem(key, value);
+  } catch {
+  }
+  window.dispatchEvent(new Event(CHANGE_EVENT));
+}
+
+function subscribe(onChange: () => void): () => void {
+  window.addEventListener("storage", onChange);
+  window.addEventListener(CHANGE_EVENT, onChange);
+  return () => {
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener(CHANGE_EVENT, onChange);
+  };
+}
+
+const serverNull = () => null;
+
+export function useMarketMemory(): MarketMemory | null {
+  const raw = useSyncExternalStore(subscribe, () => read(MEMORY_KEY) ?? "", serverNull);
+  return useMemo(() => (raw === null ? null : parseMarketMemory(raw)), [raw]);
+}
+
+export function saveMarketMemory(next: MarketMemory): void {
+  write(MEMORY_KEY, JSON.stringify(next));
+}
+
+export function useHomeCard(): HomeCard {
+  const saved = useSyncExternalStore(subscribe, () => read(HOME_CARD_KEY), serverNull);
+  return saved === "market" ? "market" : "today";
+}
+
+export function saveHomeCard(card: HomeCard): void {
+  write(HOME_CARD_KEY, card);
+}
+
+function subscribeMinute(onChange: () => void): () => void {
+  const timer = window.setInterval(onChange, MINUTE_MS / 2);
+  return () => window.clearInterval(timer);
+}
+
+const currentMinute = () => Math.floor(Date.now() / MINUTE_MS) * MINUTE_MS;
+
+export function useMinuteClock(): number | null {
+  return useSyncExternalStore(subscribeMinute, currentMinute, serverNull);
+}

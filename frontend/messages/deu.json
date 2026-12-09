@@ -422,6 +422,11 @@
     "statPlanetoids": "{count, plural, one {<n>#</n> Planetoid} other {<n>#</n> Planetoiden}}",
     "todayTitle": "Heute auf deinem Planeten",
     "todayLead": "Wähle Saison, Wetter und Uhrzeit deines Planeten und sieh, was gerade unterwegs ist. Deine Auswahl bleibt auf diesem Gerät.",
+    "cardSwitch": "Kartenansicht",
+    "marketTitle": "Markt von heute",
+    "marketLead": "Die besten Feldfruchtpreise und die am häufigsten gemeldeten Ladenartikel, die Spieler für deinen Server gepostet haben.",
+    "marketEmpty": "Für diesen Server wurde noch nichts gepostet. Teile deinen Planeten und sei der Erste.",
+    "marketNone": "Noch nichts",
     "season": "Saison",
     "time": "Uhrzeit",
     "weather": "Wetter",
@@ -1005,6 +1010,10 @@
     "friendCard": {
       "title": "Freunde-Pinnwand",
       "body": "Eine Freundeskarte speichert, was du darauf schreibst, und ist öffentlich, bis sie abläuft oder du sie löschst."
+    },
+    "marketBoard": {
+      "title": "Marktbrett",
+      "body": "Ein Markteintrag speichert den Sternencode, den Server, den Namen, die Feldfruchtpreise und die Ladenartikel, die du postest, und ist öffentlich, bis er nach 24 Stunden abläuft oder du ihn entfernst. Zum Posten brauchst du kein Konto: Dein Browser bewahrt einen Bearbeitungsschlüssel für deinen Eintrag auf, und wir speichern nur eine verschlüsselte Kopie dieses Schlüssels."
     }
   },
   "about": {
@@ -1276,6 +1285,10 @@
       "friends": {
         "title": "Freunde-Pinnwand",
         "body": "Teile deinen Sternencode und finde Spieler auf deinem Server."
+      },
+      "market": {
+        "title": "Marktbrett",
+        "body": "Finde die Planeten, die am meisten für Feldfrüchte zahlen und die gesuchten Artikel aus Glenns Glänzenden Gütern verkaufen, und teile deinen eigenen."
       },
       "calls": {
         "title": "Tracker für den Ruf des Sternenmeers",
@@ -1853,6 +1866,75 @@
     "remove": "Entfernen",
     "removeYes": "Ja, entfernen",
     "removeFailed": "Die Karte konnte nicht entfernt werden. Versuch es noch einmal."
+  },
+  "marketBoard": {
+    "title": "Marktbrett",
+    "pageTitle": "Petit Planet Marktbrett: Bauernmarkt-Preise und Angebot von Glenns Glänzenden Gütern per Sternencode",
+    "lead": "Sieh nach, welche Planeten gerade am Bauernmarkt am meisten für Feldfrüchte zahlen und was es heute bei Glenns Glänzenden Gütern gibt, und reise mit dem Sternencode hin. Deinen eigenen Planeten zu teilen dauert eine Minute und braucht kein Konto.",
+    "visitHint": "Gib im Spiel einen Sternencode ein, um den Planeten zu besuchen. Für Verkäufe und Käufe auf anderen Planeten gelten Tageslimits.",
+    "viewLegend": "Laden",
+    "views": {
+      "crops": "Bauernmarkt",
+      "goods": "Glenns Glänzende Güter"
+    },
+    "share": {
+      "title": "Teile deinen Planeten",
+      "lead": "Poste deine Bauernmarkt-Preise und das Beste aus Glenns Glänzenden Gütern von heute, damit andere Spieler vorbeikommen können. Kein Konto nötig, und dein Eintrag bleibt 24 Stunden sichtbar.",
+      "open": "Teile deinen Planeten",
+      "cropsTitle": "Bauernmarkt-Preise",
+      "cropsHint": "Tippe die Feldfrüchte an, die du eintragen möchtest, und gib den Preis ein, den dein Bauernmarkt gerade zahlt. Die Preise ändern sich um 12:00 und 20:00 Uhr Serverzeit.",
+      "cropsSearch": "Feldfrüchte suchen",
+      "noCatalog": "Die Listen der Feldfrüchte und Artikel sind gerade nicht erreichbar.",
+      "goodsTitle": "Glenns Glänzende Güter heute",
+      "goodsHint": "Füge die Artikel hinzu, für die sich die Reise lohnt. Du musst nicht alles auflisten.",
+      "goodsCount": "{count}/{max}",
+      "goodsSearch": "Artikel aus Glenns Glänzenden Gütern suchen",
+      "recent": "Zuletzt gewählt",
+      "noMatch": "Kein Artikel passt. Prüfe die Schreibweise oder versuche einen kürzeren Namen.",
+      "showMore": "Mehr anzeigen",
+      "addNamed": "{name} hinzufügen",
+      "removeNamed": "{name} entfernen",
+      "post": "Meinen Eintrag posten",
+      "update": "Meinen Eintrag aktualisieren",
+      "cancel": "Abbrechen",
+      "saved": "Dein Planet steht 24 Stunden auf dem Brett.",
+      "deleted": "Dein Eintrag wurde entfernt.",
+      "remembered": "Dein Sternencode, dein Server und ein Bearbeitungsschlüssel für deinen Eintrag bleiben auf diesem Gerät, damit die nächste Aktualisierung schnell geht.",
+      "errors": {
+        "priceMissing": "Gib den Preis für {name} ein.",
+        "priceRange": "Der Preis für {name} muss zwischen {min} und {max} liegen.",
+        "empty": "Füge mindestens einen Feldfruchtpreis oder einen Ladenartikel hinzu.",
+        "tooMany": "Du kannst bis zu {max} Ladenartikel auflisten.",
+        "refused": "Der Eintrag wurde nicht angenommen. Prüfe ihn und versuche es erneut."
+      }
+    },
+    "own": {
+      "title": "Dein Eintrag",
+      "summary": "Feldfruchtpreise: {crops} · Ladenartikel: {goods}",
+      "cropsExpired": "Die Bauernmarkt-Preise haben sich seit deinem Post geändert. Aktualisiere deinen Eintrag, damit sie wieder erscheinen.",
+      "shopExpired": "Glenns Glänzende Güter hat seit deinem Post neue Ware bekommen. Aktualisiere deinen Eintrag mit den Artikeln von heute.",
+      "remove": "Meinen Eintrag entfernen"
+    },
+    "board": {
+      "title": "Markt von heute",
+      "planets": "{count, plural, one {# Planet} other {# Planeten}}",
+      "refresh": "Aktualisieren",
+      "loading": "Markt wird geladen…",
+      "unreachable": "Das Marktbrett ist gerade nicht erreichbar.",
+      "pricesChangeIn": "Preise ändern sich in {hours} Std. {minutes} Min.",
+      "restocksIn": "Neue Ware in {hours} Std. {minutes} Min.",
+      "emptyCrops": "Seit der letzten Preisänderung wurden für diesen Server keine Feldfruchtpreise gepostet. Teile deine als Erster.",
+      "emptyGoods": "Für diesen Server wurde heute kein Angebot von Glenns Glänzenden Gütern gepostet. Teile deins als Erster.",
+      "noMatch": "Kein Eintrag passt.",
+      "showEverything": "Alles anzeigen",
+      "searchGoods": "Artikel von heute suchen",
+      "range": "Zahlt {min}–{max}",
+      "best": "Bester Preis",
+      "topPrice": "Höchstpreis",
+      "showAll": "Alle {count} anzeigen",
+      "showFewer": "Weniger anzeigen",
+      "removeFailed": "Der Eintrag konnte nicht entfernt werden. Versuche es erneut."
+    }
   },
   "starseaCall": {
     "title": "Tracker für den Ruf des Sternenmeers",

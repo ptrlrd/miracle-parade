@@ -486,6 +486,11 @@
     "statPlanetoids": "{count, plural, one {<n>#</n> planetoid} other {<n>#</n> planetoids}}",
     "todayTitle": "Today on your planet",
     "todayLead": "Pick your planet's season, weather and time to see what is out. Your choices stay on this device.",
+    "cardSwitch": "Card view",
+    "marketTitle": "Today's market",
+    "marketLead": "The best crop prices and the most listed shop items players posted for your server.",
+    "marketEmpty": "Nothing is posted for this server yet. Share your planet to be the first.",
+    "marketNone": "None yet",
     "season": "Season",
     "time": "Time",
     "weather": "Weather",
@@ -1151,6 +1156,10 @@
       "title": "Friend board",
       "body": "A friend card stores what you type on it and is public until it expires or you delete it."
     },
+    "marketBoard": {
+      "title": "Market board",
+      "body": "A market listing stores the Star Code, server, name, crop prices and shop items you post, and is public until it expires after 24 hours or you remove it. Posting needs no account: your browser keeps an edit key for your listing, and we store only a scrambled copy of that key."
+    },
     "discordBot": {
       "title": "The Discord bot",
       "body": "If you use the /collection command of Mobai, our Discord bot, the bot asks this site for the collection totals of the account signed in with your Discord user, and shows them only to you unless you choose to share them in the channel. It receives counts, not the list of what you marked, and nobody else can look up your totals."
@@ -1437,6 +1446,10 @@
       "friends": {
         "title": "Friend board",
         "body": "Share your Star Code and find players to add on your server."
+      },
+      "market": {
+        "title": "Market board",
+        "body": "Find the planets paying the most for crops and selling the Glenn's Goods items you want, and share your own."
       },
       "discord": {
         "title": "Discord bot",
@@ -2035,6 +2048,75 @@
     "remove": "Remove",
     "removeYes": "Yes, remove it",
     "removeFailed": "The card could not be removed. Try again."
+  },
+  "marketBoard": {
+    "title": "Market board",
+    "pageTitle": "Petit Planet market board: Greenmarket crop prices and Glenn's Goods stock by Star Code",
+    "lead": "See which planets pay the most for crops at the Greenmarket right now and what their Glenn's Goods is selling today, then visit with the Star Code. Sharing your own planet takes a minute and needs no account.",
+    "visitHint": "Enter a Star Code in the game to visit that planet. Selling and buying on other planets have daily limits.",
+    "viewLegend": "Shop",
+    "views": {
+      "crops": "Greenmarket",
+      "goods": "Glenn's Goods"
+    },
+    "share": {
+      "title": "Share your planet",
+      "lead": "Post your Greenmarket prices and the best of today's Glenn's Goods so other players can visit. No account needed, and your listing stays up for 24 hours.",
+      "open": "Share your planet",
+      "cropsTitle": "Greenmarket prices",
+      "cropsHint": "Tap the crops you want to list and type the price your Greenmarket pays right now. Prices change at 12:00 and 20:00 server time.",
+      "cropsSearch": "Search crops",
+      "noCatalog": "The crop and item lists are not reachable right now.",
+      "goodsTitle": "Glenn's Goods today",
+      "goodsHint": "Add the items worth the trip. You do not need to list everything.",
+      "goodsCount": "{count}/{max}",
+      "goodsSearch": "Search Glenn's Goods items",
+      "recent": "Recent picks",
+      "noMatch": "No item matches. Check the spelling or try a shorter name.",
+      "showMore": "Show more",
+      "addNamed": "Add {name}",
+      "removeNamed": "Remove {name}",
+      "post": "Post my listing",
+      "update": "Update my listing",
+      "cancel": "Cancel",
+      "saved": "Your planet is on the board for 24 hours.",
+      "deleted": "Your listing was removed.",
+      "remembered": "Your Star Code, server and an edit key for your listing stay on this device, so the next update is quick.",
+      "errors": {
+        "priceMissing": "Type the price for {name}.",
+        "priceRange": "The price for {name} must be between {min} and {max}.",
+        "empty": "Add at least one crop price or shop item.",
+        "tooMany": "You can list up to {max} shop items.",
+        "refused": "The listing was not accepted. Check it and try again."
+      }
+    },
+    "own": {
+      "title": "Your listing",
+      "summary": "Crop prices: {crops} · Shop items: {goods}",
+      "cropsExpired": "Greenmarket prices have changed since you posted. Update your listing to show them again.",
+      "shopExpired": "Glenn's Goods has restocked since you posted. Update your listing to show today's items.",
+      "remove": "Remove my listing"
+    },
+    "board": {
+      "title": "Today's market",
+      "planets": "{count, plural, one {# planet} other {# planets}}",
+      "refresh": "Refresh",
+      "loading": "Loading the market…",
+      "unreachable": "The market board is not reachable right now.",
+      "pricesChangeIn": "Prices change in {hours} h {minutes} min",
+      "restocksIn": "Restocks in {hours} h {minutes} min",
+      "emptyCrops": "No crop prices posted for this server since the last price change. Be the first to share yours.",
+      "emptyGoods": "No Glenn's Goods stock posted for this server today. Be the first to share yours.",
+      "noMatch": "Nothing posted matches.",
+      "showEverything": "Show everything",
+      "searchGoods": "Search today's items",
+      "range": "Pays {min}–{max}",
+      "best": "Best price",
+      "topPrice": "Top price",
+      "showAll": "Show all {count}",
+      "showFewer": "Show fewer",
+      "removeFailed": "The listing could not be removed. Try again."
+    }
   },
   "starseaCall": {
     "title": "Starsea Call tracker",

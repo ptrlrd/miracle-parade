@@ -422,6 +422,11 @@
     "statPlanetoids": "{count, plural, one {<n>#</n> planetoide} other {<n>#</n> planetoides}}",
     "todayTitle": "Hoy en tu planeta",
     "todayLead": "Elige la temporada, el clima y la hora de tu planeta para ver qué hay disponible. Tus elecciones se quedan en este dispositivo.",
+    "cardSwitch": "Vista de la tarjeta",
+    "marketTitle": "El mercado de hoy",
+    "marketLead": "Los mejores precios de cultivos y los artículos de tienda más anunciados por los jugadores de tu servidor.",
+    "marketEmpty": "Todavía no hay nada publicado para este servidor. Comparte tu planeta y estrena el tablón.",
+    "marketNone": "Nada todavía",
     "season": "Temporada",
     "time": "Hora",
     "weather": "Clima",
@@ -1005,6 +1010,10 @@
     "friendCard": {
       "title": "Tablón de amigos",
       "body": "Una tarjeta de amigo guarda lo que escribes en ella y es pública hasta que caduca o la eliminas."
+    },
+    "marketBoard": {
+      "title": "Tablón del mercado",
+      "body": "Un anuncio del mercado guarda el código estelar, el servidor, el nombre, los precios de cultivos y los artículos de tienda que publicas, y es público hasta que caduca a las 24 horas o lo quitas. Para publicar no hace falta cuenta: tu navegador guarda una clave de edición de tu anuncio, y nosotros solo conservamos una copia cifrada de esa clave."
     }
   },
   "about": {
@@ -1276,6 +1285,10 @@
       "friends": {
         "title": "Tablón de amigos",
         "body": "Comparte tu código estelar y encuentra jugadores para añadir en tu servidor."
+      },
+      "market": {
+        "title": "Tablón del mercado",
+        "body": "Encuentra los planetas que más pagan por los cultivos y los que venden los artículos de La tiendecita de Glenn que buscas, y comparte el tuyo."
       },
       "calls": {
         "title": "Registro de Llamada estelar",
@@ -1853,6 +1866,75 @@
     "remove": "Quitar",
     "removeYes": "Sí, quitarla",
     "removeFailed": "No se pudo quitar la tarjeta. Inténtalo de nuevo."
+  },
+  "marketBoard": {
+    "title": "Tablón del mercado",
+    "pageTitle": "Tablón del mercado de Petit Planet: precios de cultivos del mercado verde y existencias de La tiendecita de Glenn por código estelar",
+    "lead": "Mira qué planetas pagan más por los cultivos en el mercado verde ahora mismo y qué vende hoy su tiendecita de Glenn, y visítalos con el código estelar. Compartir tu planeta lleva un minuto y no requiere cuenta.",
+    "visitHint": "Introduce un código estelar en el juego para visitar ese planeta. Las ventas y las compras en otros planetas tienen límites diarios.",
+    "viewLegend": "Tienda",
+    "views": {
+      "crops": "Mercado verde",
+      "goods": "La tiendecita de Glenn"
+    },
+    "share": {
+      "title": "Comparte tu planeta",
+      "lead": "Publica los precios de tu mercado verde y lo mejor de La tiendecita de Glenn de hoy para que otros jugadores te visiten. No hace falta cuenta, y tu anuncio permanece 24 horas.",
+      "open": "Comparte tu planeta",
+      "cropsTitle": "Precios del mercado verde",
+      "cropsHint": "Toca los cultivos que quieres anunciar y escribe el precio que paga tu mercado verde ahora mismo. Los precios cambian a las 12:00 y a las 20:00, hora del servidor.",
+      "cropsSearch": "Buscar cultivos",
+      "noCatalog": "Las listas de cultivos y artículos no están disponibles en este momento.",
+      "goodsTitle": "La tiendecita de Glenn hoy",
+      "goodsHint": "Añade los artículos que merecen el viaje. No hace falta que lo pongas todo.",
+      "goodsCount": "{count}/{max}",
+      "goodsSearch": "Buscar artículos de La tiendecita de Glenn",
+      "recent": "Elegidos hace poco",
+      "noMatch": "Ningún artículo coincide. Revisa cómo está escrito o prueba con un nombre más corto.",
+      "showMore": "Mostrar más",
+      "addNamed": "Añadir {name}",
+      "removeNamed": "Quitar {name}",
+      "post": "Publicar mi anuncio",
+      "update": "Actualizar mi anuncio",
+      "cancel": "Cancelar",
+      "saved": "Tu planeta estará en el tablón durante 24 horas.",
+      "deleted": "Tu anuncio se ha quitado.",
+      "remembered": "Tu código estelar, tu servidor y una clave de edición de tu anuncio se quedan en este dispositivo para que la próxima actualización sea rápida.",
+      "errors": {
+        "priceMissing": "Escribe el precio de {name}.",
+        "priceRange": "El precio de {name} debe estar entre {min} y {max}.",
+        "empty": "Añade al menos un precio de cultivo o un artículo de tienda.",
+        "tooMany": "Puedes anunciar hasta {max} artículos de tienda.",
+        "refused": "El anuncio no se ha aceptado. Revísalo e inténtalo de nuevo."
+      }
+    },
+    "own": {
+      "title": "Tu anuncio",
+      "summary": "Precios de cultivos: {crops} · Artículos de tienda: {goods}",
+      "cropsExpired": "Los precios del mercado verde han cambiado desde que publicaste. Actualiza tu anuncio para que vuelvan a mostrarse.",
+      "shopExpired": "La tiendecita de Glenn se ha reabastecido desde que publicaste. Actualiza tu anuncio con los artículos de hoy.",
+      "remove": "Quitar mi anuncio"
+    },
+    "board": {
+      "title": "El mercado de hoy",
+      "planets": "{count, plural, one {# planeta} other {# planetas}}",
+      "refresh": "Actualizar",
+      "loading": "Cargando el mercado…",
+      "unreachable": "El tablón del mercado no está disponible en este momento.",
+      "pricesChangeIn": "Los precios cambian en {hours} h {minutes} min",
+      "restocksIn": "Reabastecimiento en {hours} h {minutes} min",
+      "emptyCrops": "No hay precios de cultivos publicados para este servidor desde el último cambio de precios. Comparte los tuyos antes que nadie.",
+      "emptyGoods": "Hoy no hay existencias de La tiendecita de Glenn publicadas para este servidor. Comparte las tuyas antes que nadie.",
+      "noMatch": "Ningún anuncio coincide.",
+      "showEverything": "Mostrar todo",
+      "searchGoods": "Buscar entre los artículos de hoy",
+      "range": "Paga {min}–{max}",
+      "best": "Mejor precio",
+      "topPrice": "Precio máximo",
+      "showAll": "Mostrar los {count}",
+      "showFewer": "Mostrar menos",
+      "removeFailed": "No se ha podido quitar el anuncio. Inténtalo de nuevo."
+    }
   },
   "starseaCall": {
     "title": "Registro de Llamada estelar",

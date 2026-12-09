@@ -36,7 +36,8 @@ SCOPE_READ = "queue:read"
 SCOPE_WRITE = "edits:write"
 ALL_SCOPES = (SCOPE_READ, SCOPE_WRITE)
 SCOPE_COLLECTIONS = "collections:read"
-KNOWN_SCOPES = (*ALL_SCOPES, SCOPE_COLLECTIONS)
+SCOPE_MARKET = "market:write"
+KNOWN_SCOPES = (*ALL_SCOPES, SCOPE_COLLECTIONS, SCOPE_MARKET)
 
 
 class ServiceError(Exception):

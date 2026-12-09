@@ -6,6 +6,13 @@
       {
         "date": "2026-12-08",
         "title": {
+          "eng": "New market board: see which planets pay the most for crops at the Greenmarket and what their Glenn's Goods sells today, copy the Star Code and visit. Share your own planet in a minute with no account, and switch the home page card to Today's market for a quick look"
+        },
+        "href": "/tools/market-board"
+      },
+      {
+        "date": "2026-12-08",
+        "title": {
           "eng": "New guide: neighbor gift guide, with every Neighbor's loved, liked and disliked gifts and the cheapest ones to give"
         },
         "href": "/guides/neighbor-gift-guide"

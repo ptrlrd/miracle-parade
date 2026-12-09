@@ -6,6 +6,7 @@ import { buildCraftData, SHOP_CURRENCY, type CraftData } from "@/lib/crafting";
 import { getDataTable, type DataCell, type DataTable } from "@/lib/data-tables";
 import { localize } from "@/lib/localize";
 import { ARBOR_TABLE, buildArborData, type ArborData } from "@/lib/luca-arbor";
+import { buildMarketCatalog, type MarketCatalog } from "@/lib/market-board";
 import { buildSellables, type Sellable } from "@/lib/profit";
 import { buildRecipeFinder, COOKING_TABLE, type RecipeFinderData } from "@/lib/recipe-finder";
 import {
@@ -82,6 +83,22 @@ export async function getStarseaCallData(
     costs: buildCosts(currencies, locale),
     banners: parseBanners(guide?.notes?.eng ?? ""),
   };
+}
+
+export async function getMarketCatalog(locale: Locale): Promise<MarketCatalog> {
+  const [crops, forage, furniture, clothing, shops] = await Promise.all([
+    listEntities("crop"),
+    listEntities("forage"),
+    listEntities("furniture"),
+    listEntities("clothing"),
+    tableIfReachable("shops"),
+  ]);
+  return buildMarketCatalog({
+    growable: [...crops, ...forage],
+    stocked: [...furniture, ...clothing],
+    shops,
+    locale,
+  });
 }
 
 export async function getArborData(locale: Locale): Promise<ArborData> {

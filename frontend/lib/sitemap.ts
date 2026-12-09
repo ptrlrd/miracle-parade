@@ -41,6 +41,7 @@ export const STATIC_PATHS = [
   "/tools/profit-calculator",
   "/tools/crafting-calculator",
   "/tools/friend-board",
+  "/tools/market-board",
   "/tools/discord-bot",
   "/developers/icons",
   "/tools/starsea-call-tracker",

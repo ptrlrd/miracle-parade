@@ -422,6 +422,11 @@
     "statPlanetoids": "{count, plural, other {<n>#</n> planetoid}}",
     "todayTitle": "Hari ini di planetmu",
     "todayLead": "Pilih musim, cuaca, dan waktu di planetmu untuk melihat apa saja yang sedang muncul. Pilihanmu tersimpan di perangkat ini.",
+    "cardSwitch": "Tampilan kartu",
+    "marketTitle": "Pasar hari ini",
+    "marketLead": "Harga tanaman panen terbaik dan barang toko yang paling banyak diposting pemain di servermu.",
+    "marketEmpty": "Belum ada postingan untuk server ini. Bagikan planetmu dan jadilah yang pertama.",
+    "marketNone": "Belum ada",
     "season": "Musim",
     "time": "Waktu",
     "weather": "Cuaca",
@@ -1005,6 +1010,10 @@
     "friendCard": {
       "title": "Papan teman",
       "body": "Kartu teman menyimpan apa yang kamu ketik di dalamnya dan bersifat publik sampai kedaluwarsa atau kamu hapus."
+    },
+    "marketBoard": {
+      "title": "Papan pasar",
+      "body": "Postingan pasar menyimpan Star Code, server, nama, harga tanaman panen, dan barang toko yang kamu posting, dan bersifat publik sampai kedaluwarsa setelah 24 jam atau kamu hapus. Memposting tidak perlu akun: browsermu menyimpan kunci edit untuk postinganmu, dan kami hanya menyimpan salinan teracak dari kunci itu."
     }
   },
   "about": {
@@ -1276,6 +1285,10 @@
       "friends": {
         "title": "Papan teman",
         "body": "Bagikan Star Code-mu dan temukan pemain untuk ditambahkan di servermu."
+      },
+      "market": {
+        "title": "Papan pasar",
+        "body": "Temukan planet yang membayar paling mahal untuk tanaman panen dan yang menjual barang Glenn's Goods incaranmu, lalu bagikan planetmu sendiri."
       },
       "calls": {
         "title": "Pelacak Starsea Call",
@@ -1853,6 +1866,75 @@
     "remove": "Hapus",
     "removeYes": "Ya, hapus",
     "removeFailed": "Kartu tidak bisa dihapus. Coba lagi."
+  },
+  "marketBoard": {
+    "title": "Papan pasar",
+    "pageTitle": "Papan pasar Petit Planet: harga tanaman panen Greenmarket dan stok Glenn's Goods berdasarkan Star Code",
+    "lead": "Lihat planet mana yang saat ini membayar paling mahal untuk tanaman panen di Greenmarket dan apa yang dijual Glenn's Goods mereka hari ini, lalu kunjungi dengan Star Code. Membagikan planetmu hanya butuh semenit dan tidak perlu akun.",
+    "visitHint": "Masukkan Star Code di dalam game untuk mengunjungi planet itu. Penjualan dan pembelian di planet lain memiliki batas harian.",
+    "viewLegend": "Toko",
+    "views": {
+      "crops": "Greenmarket",
+      "goods": "Glenn's Goods"
+    },
+    "share": {
+      "title": "Bagikan planetmu",
+      "lead": "Posting harga Greenmarket-mu dan barang terbaik Glenn's Goods hari ini agar pemain lain bisa berkunjung. Tidak perlu akun, dan postinganmu bertahan 24 jam.",
+      "open": "Bagikan planetmu",
+      "cropsTitle": "Harga Greenmarket",
+      "cropsHint": "Ketuk tanaman panen yang ingin kamu cantumkan dan ketik harga yang dibayar Greenmarket-mu saat ini. Harga berubah pukul 12:00 dan 20:00 waktu server.",
+      "cropsSearch": "Cari tanaman panen",
+      "noCatalog": "Daftar tanaman panen dan barang sedang tidak dapat dijangkau.",
+      "goodsTitle": "Glenn's Goods hari ini",
+      "goodsHint": "Tambahkan barang yang layak didatangi. Kamu tidak perlu mencantumkan semuanya.",
+      "goodsCount": "{count}/{max}",
+      "goodsSearch": "Cari barang Glenn's Goods",
+      "recent": "Pilihan terakhir",
+      "noMatch": "Tidak ada barang yang cocok. Periksa ejaannya atau coba nama yang lebih pendek.",
+      "showMore": "Tampilkan lagi",
+      "addNamed": "Tambahkan {name}",
+      "removeNamed": "Hapus {name}",
+      "post": "Posting planetku",
+      "update": "Perbarui postinganku",
+      "cancel": "Batal",
+      "saved": "Planetmu tampil di papan selama 24 jam.",
+      "deleted": "Postinganmu sudah dihapus.",
+      "remembered": "Star Code, server, dan kunci edit postinganmu disimpan di perangkat ini agar pembaruan berikutnya cepat.",
+      "errors": {
+        "priceMissing": "Ketik harga untuk {name}.",
+        "priceRange": "Harga {name} harus antara {min} dan {max}.",
+        "empty": "Tambahkan setidaknya satu harga tanaman panen atau satu barang toko.",
+        "tooMany": "Kamu bisa mencantumkan hingga {max} barang toko.",
+        "refused": "Postingan tidak diterima. Periksa lalu coba lagi."
+      }
+    },
+    "own": {
+      "title": "Postinganmu",
+      "summary": "Harga tanaman panen: {crops} · Barang toko: {goods}",
+      "cropsExpired": "Harga Greenmarket sudah berubah sejak kamu memposting. Perbarui postinganmu agar tampil lagi.",
+      "shopExpired": "Glenn's Goods sudah berganti stok sejak kamu memposting. Perbarui postinganmu untuk menampilkan barang hari ini.",
+      "remove": "Hapus postinganku"
+    },
+    "board": {
+      "title": "Pasar hari ini",
+      "planets": "{count, plural, other {# planet}}",
+      "refresh": "Segarkan",
+      "loading": "Memuat pasar…",
+      "unreachable": "Papan pasar sedang tidak dapat dijangkau.",
+      "pricesChangeIn": "Harga berubah dalam {hours} jam {minutes} menit",
+      "restocksIn": "Stok berganti dalam {hours} jam {minutes} menit",
+      "emptyCrops": "Belum ada harga tanaman panen yang diposting untuk server ini sejak perubahan harga terakhir. Jadilah yang pertama membagikan.",
+      "emptyGoods": "Belum ada stok Glenn's Goods yang diposting untuk server ini hari ini. Jadilah yang pertama membagikan.",
+      "noMatch": "Tidak ada postingan yang cocok.",
+      "showEverything": "Tampilkan semua",
+      "searchGoods": "Cari barang hari ini",
+      "range": "Membayar {min}–{max}",
+      "best": "Harga terbaik",
+      "topPrice": "Harga tertinggi",
+      "showAll": "Tampilkan semua {count}",
+      "showFewer": "Tampilkan lebih sedikit",
+      "removeFailed": "Postingan tidak dapat dihapus. Coba lagi."
+    }
   },
   "starseaCall": {
     "title": "Pelacak Starsea Call",

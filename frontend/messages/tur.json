@@ -422,6 +422,11 @@
     "statPlanetoids": "{count, plural, one {<n>#</n> gezegencik} other {<n>#</n> gezegencik}}",
     "todayTitle": "Bugün gezegeninde",
     "todayLead": "Nelerin ortada olduğunu görmek için gezegeninin mevsimini, havasını ve saatini seç. Seçimlerin bu cihazda kalır.",
+    "cardSwitch": "Kart görünümü",
+    "marketTitle": "Bugünün pazarı",
+    "marketLead": "Sunucundaki oyuncuların paylaştığı en iyi mahsul fiyatları ve en çok ilan edilen dükkan eşyaları.",
+    "marketEmpty": "Bu sunucu için henüz bir şey paylaşılmadı. Gezegenini paylaş, ilk sen ol.",
+    "marketNone": "Henüz yok",
     "season": "Mevsim",
     "time": "Saat",
     "weather": "Hava",
@@ -1005,6 +1010,10 @@
     "friendCard": {
       "title": "Arkadaş panosu",
       "body": "Arkadaş kartı, üzerine yazdıklarını saklar ve süresi dolana ya da sen silene kadar herkese açıktır."
+    },
+    "marketBoard": {
+      "title": "Pazar panosu",
+      "body": "Pazar ilanı, paylaştığın Yıldız Kodunu, sunucuyu, adı, mahsul fiyatlarını ve dükkan eşyalarını saklar; 24 saat sonra süresi dolana ya da sen kaldırana kadar herkese açıktır. Paylaşmak için hesap gerekmez: tarayıcın ilanın için bir düzenleme anahtarı saklar, biz ise bu anahtarın yalnızca karıştırılmış bir kopyasını tutarız."
     }
   },
   "about": {
@@ -1276,6 +1285,10 @@
       "friends": {
         "title": "Arkadaş panosu",
         "body": "Yıldız Kodunu paylaş ve sunucunda ekleyebileceğin oyuncuları bul."
+      },
+      "market": {
+        "title": "Pazar panosu",
+        "body": "Mahsullere en çok ödeyen ve aradığın Glenn'in Dükkanı eşyalarını satan gezegenleri bul, kendi gezegenini de paylaş."
       },
       "calls": {
         "title": "Yıldız Denizi Çağrısı takipçisi",
@@ -1853,6 +1866,75 @@
     "remove": "Kaldır",
     "removeYes": "Evet, kaldır",
     "removeFailed": "Kart kaldırılamadı. Tekrar dene."
+  },
+  "marketBoard": {
+    "title": "Pazar panosu",
+    "pageTitle": "Petit Planet pazar panosu: Yıldız Koduyla Organik Pazar mahsul fiyatları ve Glenn'in Dükkanı stoğu",
+    "lead": "Şu anda hangi gezegenlerin Organik Pazar'da mahsullere en çok ödediğini ve Glenn'in Dükkanı'nda bugün ne satıldığını gör, sonra Yıldız Koduyla ziyaret et. Kendi gezegenini paylaşmak bir dakika sürer ve hesap gerektirmez.",
+    "visitHint": "Bir gezegeni ziyaret etmek için oyunda Yıldız Kodunu gir. Başka gezegenlerdeki satışların ve alışverişlerin günlük sınırları vardır.",
+    "viewLegend": "Dükkan",
+    "views": {
+      "crops": "Organik Pazar",
+      "goods": "Glenn'in Dükkanı"
+    },
+    "share": {
+      "title": "Gezegenini paylaş",
+      "lead": "Organik Pazar fiyatlarını ve bugünkü Glenn'in Dükkanı'nın en iyilerini paylaş ki diğer oyuncular seni ziyaret edebilsin. Hesap gerekmez ve ilanın 24 saat yayında kalır.",
+      "open": "Gezegenini paylaş",
+      "cropsTitle": "Organik Pazar fiyatları",
+      "cropsHint": "Listelemek istediğin mahsullere dokun ve Organik Pazar'ının şu anda ödediği fiyatı yaz. Fiyatlar sunucu saatiyle 12:00 ve 20:00'de değişir.",
+      "cropsSearch": "Mahsul ara",
+      "noCatalog": "Mahsul ve eşya listelerine şu anda ulaşılamıyor.",
+      "goodsTitle": "Bugün Glenn'in Dükkanı",
+      "goodsHint": "Yolculuğa değecek eşyaları ekle. Her şeyi listelemen gerekmez.",
+      "goodsCount": "{count}/{max}",
+      "goodsSearch": "Glenn'in Dükkanı eşyalarında ara",
+      "recent": "Son seçilenler",
+      "noMatch": "Eşleşen eşya yok. Yazımı kontrol et ya da daha kısa bir ad dene.",
+      "showMore": "Daha fazla göster",
+      "addNamed": "{name} ekle",
+      "removeNamed": "{name} kaldır",
+      "post": "İlanımı paylaş",
+      "update": "İlanımı güncelle",
+      "cancel": "Vazgeç",
+      "saved": "Gezegenin 24 saat boyunca panoda.",
+      "deleted": "İlanın kaldırıldı.",
+      "remembered": "Yıldız Kodun, sunucun ve ilanının düzenleme anahtarı bu cihazda kalır; böylece bir sonraki güncelleme hızlı olur.",
+      "errors": {
+        "priceMissing": "{name} için fiyatı yaz.",
+        "priceRange": "{name} fiyatı {min} ile {max} arasında olmalı.",
+        "empty": "En az bir mahsul fiyatı ya da bir dükkan eşyası ekle.",
+        "tooMany": "En fazla {max} dükkan eşyası listeleyebilirsin.",
+        "refused": "İlan kabul edilmedi. Kontrol edip yeniden dene."
+      }
+    },
+    "own": {
+      "title": "İlanın",
+      "summary": "Mahsul fiyatları: {crops} · Dükkan eşyaları: {goods}",
+      "cropsExpired": "Sen paylaştıktan sonra Organik Pazar fiyatları değişti. Yeniden görünmeleri için ilanını güncelle.",
+      "shopExpired": "Sen paylaştıktan sonra Glenn'in Dükkanı'nın stoğu yenilendi. Bugünün eşyalarını göstermek için ilanını güncelle.",
+      "remove": "İlanımı kaldır"
+    },
+    "board": {
+      "title": "Bugünün pazarı",
+      "planets": "{count, plural, other {# gezegen}}",
+      "refresh": "Yenile",
+      "loading": "Pazar yükleniyor…",
+      "unreachable": "Pazar panosuna şu anda ulaşılamıyor.",
+      "pricesChangeIn": "Fiyatlar {hours} sa {minutes} dk sonra değişecek",
+      "restocksIn": "Stok {hours} sa {minutes} dk sonra yenilenecek",
+      "emptyCrops": "Son fiyat değişiminden beri bu sunucu için mahsul fiyatı paylaşılmadı. İlk paylaşan sen ol.",
+      "emptyGoods": "Bugün bu sunucu için Glenn'in Dükkanı stoğu paylaşılmadı. İlk paylaşan sen ol.",
+      "noMatch": "Eşleşen ilan yok.",
+      "showEverything": "Tümünü göster",
+      "searchGoods": "Bugünün eşyalarında ara",
+      "range": "{min}–{max} öder",
+      "best": "En iyi fiyat",
+      "topPrice": "Tavan fiyat",
+      "showAll": "{count} ilanın tümünü göster",
+      "showFewer": "Daha az göster",
+      "removeFailed": "İlan kaldırılamadı. Yeniden dene."
+    }
   },
   "starseaCall": {
     "title": "Yıldız Denizi Çağrısı takipçisi",
