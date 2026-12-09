@@ -1989,6 +1989,7 @@
     },
     "report": {
       "open": "이 게시글 신고",
+      "short": "신고",
       "legend": "무엇이 문제인가요?",
       "reasons": {
         "wrong_price": "가격이 틀려요",

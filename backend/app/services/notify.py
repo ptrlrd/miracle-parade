@@ -102,7 +102,7 @@ def market_report_message(report: dict[str, Any], frontend_url: str) -> dict[str
         lines.append(f"Shop: {_plain(', '.join(report['shop']), 600)}")
     state = "hidden until an admin reviews it" if report["hidden"] else "still visible"
     lines.append(f"Reports: {report['reports']} ({state}).")
-    lines.append(f"Review: {frontend_url.rstrip('/')}/market#reports")
+    lines.append(f"Review: {frontend_url.rstrip('/')}/account#market")
     return {"content": "\n".join(lines), "allowed_mentions": {"parse": []}}
 
 

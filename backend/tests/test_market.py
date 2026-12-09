@@ -1158,7 +1158,7 @@ def test_anyone_reports_a_listing_and_the_channel_hears(anon, db, stocked, sent)
         "Tomato 40",
         "Star Lamp",
         "Reports: 1 (still visible)",
-        "http://frontend.test/market#reports",
+        "http://frontend.test/account#market",
     ):
         assert part in content, part
     assert sent[0]["allowed_mentions"] == {"parse": []}
@@ -1184,7 +1184,7 @@ def test_report_message_neutralizes_mentions_and_clips():
     assert "@everyone" not in content and "@here" not in content
     assert "offensive name" in content and "hidden until an admin reviews it" in content
     assert "Crops:" not in content and len(content) < 1500
-    assert content.endswith("https://site.test/market#reports")
+    assert content.endswith("https://site.test/account#market")
     assert message["allowed_mentions"] == {"parse": []}
 
 
@@ -1348,3 +1348,110 @@ def test_a_bot_reports_for_a_person(make_bot, anon, db, stocked, sent):
     assert bot.post(own_url, json={"reason": "other", "ownerRef": "333"}).status_code == 422
     unscoped = make_bot(name="reader", scopes=(SCOPE_COLLECTIONS,))
     assert unscoped.post(url, json={"reason": "other", "ownerRef": "444"}).status_code == 403
+
+
+def observe(db, server, kind, item, price, window, planet, seen=None):
+    db.add(
+        MarketObservation(
+            server=server,
+            kind=kind,
+            item=item,
+            price=price,
+            window_start=window,
+            planet_hash=planet,
+            observed_at=seen or window + timedelta(minutes=5),
+        )
+    )
+
+
+def test_the_dashboard_aggregates_price_windows(anon, login, db, stocked):
+    open_market(db)
+    now = datetime.now(UTC).replace(microsecond=0)
+    first, second, old = now - timedelta(days=2), now - timedelta(days=1), now - timedelta(days=20)
+    for planet, price in (("p1", 20), ("p2", 30), ("p3", 46)):
+        observe(db, "europe", "crop", "tomato", price, first, planet)
+    for planet, price in (("p1", 12), ("p2", 14)):
+        observe(db, "europe", "crop", "tomato", price, second, planet)
+    observe(db, "europe", "crop", "tomato", 48, old, "p9")
+    observe(db, "europe", "crop", "wheat", 10, first, "p1")
+    observe(db, "asia", "crop", "tomato", 40, first, "p5")
+    db.commit()
+    admin = login("admin")
+
+    def board_of(**params):
+        response = admin.get(f"{BASE}/dashboard", params={"server": "europe", **params})
+        assert response.status_code == 200, response.text
+        return response.json()
+
+    week = board_of(crop="tomato", days=7)
+    assert (week["server"], week["crop"], week["days"]) == ("europe", "tomato", 7)
+    assert week["points"] == [
+        {"window": first.isoformat(), "min": 20, "median": 30.0, "max": 46, "planets": 3},
+        {"window": second.isoformat(), "min": 12, "median": 13.0, "max": 14, "planets": 2},
+    ]
+    assert [point["max"] for point in board_of(crop="tomato", days=30)["points"]] == [48, 46, 14]
+    assert len(board_of(crop="tomato", days=0)["points"]) == 3
+
+    assert [entry["item"] for entry in week["wanted"]] == ["wheat", "pumpkin", "tomato"]
+    wheat, pumpkin, tomato = week["wanted"]
+    assert wheat["points"] == [
+        {"window": first.isoformat(), "min": 10, "median": 10.0, "max": 10, "planets": 1}
+    ]
+    assert pumpkin["points"] == [] and tomato["points"] == week["points"]
+    assert board_of(days=7)["crop"] == "wheat"
+    assert board_of(crop="crop.nothing", days=7)["crop"] == "wheat"
+    assert {crop["id"] for crop in week["crops"]} == {"tomato", "pumpkin", "wheat", "berry"}
+    assert week["crops"][0]["name"]["eng"] == "Tomato"
+    assert admin.get(f"{BASE}/dashboard", params={"days": 5}).status_code == 422
+    assert admin.get(f"{BASE}/dashboard", params={"server": "moon"}).status_code == 422
+
+
+def test_the_dashboard_counts_days_goods_and_headlines(anon, login, db, stocked, sent):
+    now = datetime.now(UTC).replace(microsecond=0)
+    day_one, day_two = now - timedelta(days=3), now - timedelta(days=2)
+    for planet in ("p1", "p2"):
+        observe(db, "europe", "shop", "furniture.star-lamp", 250, day_one, planet, seen=day_one)
+    observe(db, "europe", "shop", "furniture.star-lamp", None, day_two, "p1", seen=day_two)
+    observe(db, "europe", "shop", "clothing.straw-hat", 200, day_two, "p3", seen=day_two)
+    observe(db, "asia", "shop", "clothing.straw-hat", 100, day_two, "p4", seen=day_two)
+    observe(db, "europe", "crop", "tomato", 20, day_one, "p1", seen=day_one)
+    db.commit()
+    first = post(anon, ip="10.0.0.1").json()["listing"]
+    post(anon, ip="10.0.0.2", starCode="SECOND-1")
+    post(anon, ip="10.0.0.3", starCode="ASIA-0001", server="asia")
+    for at in range(3):
+        assert report(anon, first["id"], ip=f"10.5.0.{at}").status_code == 200
+
+    body = login("admin").get(f"{BASE}/dashboard", params={"server": "europe", "days": 30}).json()
+    assert body["headline"] == {
+        "live": {"america": 0, "europe": 2, "asia": 1, "tw": 0},
+        "planetsLastDay": 3,
+        "openReports": 1,
+        "hidden": 1,
+    }
+    days = {entry["day"]: entry["planets"] for entry in body["daily"]}
+    assert days[day_one.date().isoformat()] == {"america": 0, "europe": 2, "asia": 0, "tw": 0}
+    assert days[day_two.date().isoformat()] == {"america": 0, "europe": 2, "asia": 1, "tw": 0}
+    assert days[now.date().isoformat()]["europe"] == 2
+
+    lamp, hat = body["goods"]
+    assert (lamp["item"], lamp["sightings"], lamp["priced"]) == ("furniture.star-lamp", 5, 2)
+    assert (lamp["average"], lamp["catalog"], lamp["name"]["eng"]) == (250.0, 300, "Star Lamp")
+    assert (hat["item"], hat["sightings"], hat["average"], hat["catalog"]) == (
+        "clothing.straw-hat",
+        1,
+        200.0,
+        230,
+    )
+    text = login("admin", "second").get(f"{BASE}/dashboard").text
+    assert "planet_hash" not in text and market.planet_hash("europe", "ABCD-1234") not in text
+
+
+def test_only_admins_open_the_dashboard(anon, login, make_bot, stocked):
+    assert anon.get(f"{BASE}/dashboard").status_code == 401
+    assert login("member").get(f"{BASE}/dashboard").status_code == 403
+    assert login("editor").get(f"{BASE}/dashboard").status_code == 403
+    assert make_bot(role="admin").get(f"{BASE}/dashboard").status_code == 403
+    empty = login("admin").get(f"{BASE}/dashboard")
+    assert empty.status_code == 200
+    assert (empty.json()["points"], empty.json()["daily"], empty.json()["goods"]) == ([], [], [])

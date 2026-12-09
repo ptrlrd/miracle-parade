@@ -90,6 +90,50 @@
       "botNone": "Nothing reported yet.",
       "countNote": "Counts are daily totals with nothing that identifies a visitor."
     },
+    "market": {
+      "title": "Market",
+      "lead": "Only admins see this tab. Prices and counts come from the private history of listings, which keeps no Star Codes or names.",
+      "crop": "Crop",
+      "range": "Range",
+      "ranges": {
+        "days": "{count} days",
+        "all": "All"
+      },
+      "tiles": {
+        "live": "Live listings",
+        "lastDay": "Planets listed in the last 24 hours",
+        "openReports": "Listings with open reports",
+        "hidden": "Hidden listings"
+      },
+      "priceTitle": "{crop} price on {server} ({coin})",
+      "priceNote": "One point per price window, 12:00 and 20:00 server time. The line is the median, the band runs from the lowest to the highest posted price, and the bars below count the planets that posted.",
+      "chartLabel": "Price per window",
+      "readout": "{when} · median {median} · {min}–{max} · {planets, plural, one {# planet} other {# planets}}",
+      "wantedTitle": "This week's wanted crops",
+      "dailyTitle": "Planets listing per day",
+      "dailyNote": "Distinct planets that posted on each day (UTC), stacked by server. Listings themselves are deleted after 24 hours, so this is counted from the history.",
+      "planetsCount": "{count, plural, one {# planet} other {# planets}}",
+      "goodsTitle": "Most listed Glenn's Goods items on {server}",
+      "goodsNote": "Counted once per planet per day. The average is over listings that gave a price.",
+      "goodsCount": "{count, plural, one {# listing} other {# listings}}",
+      "goodsAverage": "average {average} {coin}",
+      "goodsUsual": "usual {usual} {coin}",
+      "goodsNoPrice": "no posted price",
+      "showData": "Show data",
+      "cols": {
+        "window": "Window (server time)",
+        "min": "Lowest",
+        "median": "Median",
+        "max": "Highest",
+        "planets": "Planets",
+        "day": "Day (UTC)",
+        "total": "Total"
+      },
+      "empty": "No prices recorded for this crop in this range yet.",
+      "sparse": "Only one price window so far. The line appears once there are two.",
+      "emptyDaily": "No listings recorded in this range yet.",
+      "emptyGoods": "No shop items recorded in this range yet."
+    },
     "title": "Your account",
     "signIn": "Sign in",
     "yours": "Your account, signed in as {name}",
@@ -123,7 +167,8 @@
       "planet": "My planet",
       "character": "My character",
       "account": "Account",
-      "admin": "Site stats"
+      "admin": "Site stats",
+      "market": "Market"
     },
     "collectionLead": "Everything you have marked as found, out of everything listed on the site. Tap a section to see what you have found in it.",
     "collectionFilter": "Filter by name",
@@ -2172,6 +2217,7 @@
     },
     "report": {
       "open": "Report this listing",
+      "short": "Report",
       "legend": "What is wrong?",
       "reasons": {
         "wrong_price": "A price is wrong",
@@ -2191,7 +2237,8 @@
         "empty": "No open reports.",
         "dismiss": "Dismiss reports",
         "hidden": "Hidden",
-        "count": "{count, plural, one {# report} other {# reports}}"
+        "count": "{count, plural, one {# report} other {# reports}}",
+        "openLink": "{count, plural, one {# listing has open reports} other {# listings have open reports}}"
       }
     }
   },

@@ -167,13 +167,17 @@ export function ReportButton({
         aria-controls={controls}
         aria-label={reported ? t("done") : t("open")}
         title={reported ? t("done") : t("open")}
-        className="ml-auto inline-flex size-11 flex-none cursor-pointer items-center justify-center rounded-full text-muted transition-colors duration-150 hover:bg-raise hover:text-ink disabled:cursor-default disabled:hover:bg-transparent"
+        className={cn(
+          "ml-auto inline-flex min-h-11 min-w-11 flex-none cursor-pointer items-center justify-center gap-1.5 rounded-full px-2.5 text-fine font-extrabold transition-colors duration-150 hover:bg-raise disabled:cursor-default disabled:hover:bg-transparent",
+          reported ? "text-muted" : "section-recipes text-section-text",
+        )}
       >
         {reported ? (
           <Check aria-hidden className="size-4" strokeWidth={3} />
         ) : (
-          <Flag aria-hidden className="size-4" strokeWidth={2.4} />
+          <Flag aria-hidden className="size-[1.125rem]" strokeWidth={2.6} />
         )}
+        {!reported && <span className="max-sm:hidden">{t("short")}</span>}
       </button>
     </>
   );
@@ -216,7 +220,7 @@ export function MarketReportsPanel({ stamp, onChanged }: { stamp: number; onChan
 
   if (loaded === null) return null;
   return (
-    <section id="reports" aria-labelledby={`${uid}-reports`} className="panel flex scroll-mt-24 flex-col gap-2.5">
+    <section aria-labelledby={`${uid}-reports`} className="panel flex flex-col gap-2.5">
       <h2 id={`${uid}-reports`} className="text-subhead">
         {t("admin.title")}
       </h2>
@@ -261,6 +265,7 @@ export function MarketReportsPanel({ stamp, onChanged }: { stamp: number; onChan
                 {t("admin.dismiss")}
               </Button>
               <ConfirmButton
+                danger
                 label={fb("remove")}
                 confirmLabel={fb("removeYes")}
                 cancelLabel={fb("keep")}

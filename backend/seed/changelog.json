@@ -6,6 +6,41 @@
       {
         "date": "2026-12-08",
         "title": {
+          "eng": "The Report flag on market listings is now red so it is easier to find"
+        },
+        "href": "/market"
+      },
+      {
+        "date": "2026-12-08",
+        "title": {
+          "eng": "New pages: 68 paths, floors, wallpapers, bridges and ramps, 24 flowers, plus Meat, Egg, Milk and Star Anchor"
+        },
+        "href": "/furniture"
+      },
+      {
+        "date": "2026-12-08",
+        "title": {
+          "eng": "Recipe pages now list fixed ingredients such as Meat, Egg and Milk, and say when a slot needs a Rare or Stellar ingredient"
+        },
+        "href": "/recipes"
+      },
+      {
+        "date": "2026-12-08",
+        "title": {
+          "eng": "Rice, Potato, Pepper, Corn, Cucumber, Carrot and Eggplant have their own pages, one for every grade"
+        },
+        "href": "/gallery/rice"
+      },
+      {
+        "date": "2026-12-08",
+        "title": {
+          "eng": "Data fixes: Star Anchor listings on the Shops page, a corrected hair dye rule, and Lucasprout rewards for every Luca Arbor level"
+        },
+        "href": "/data/luca-arbor"
+      },
+      {
+        "date": "2026-12-08",
+        "title": {
           "eng": "The home page card now opens on Today's market, with Today on your planet one tap away"
         },
         "href": "/"

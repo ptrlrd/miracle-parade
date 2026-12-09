@@ -1989,6 +1989,7 @@
     },
     "report": {
       "open": "檢舉這則資訊",
+      "short": "檢舉",
       "legend": "哪裡有問題？",
       "reasons": {
         "wrong_price": "價格不對",

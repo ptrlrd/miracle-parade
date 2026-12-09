@@ -325,3 +325,14 @@ def dismiss_reports(
 ) -> dict[str, Any]:
     market.dismiss_reports(db, actor, listing_id)
     return {"dismissed": str(listing_id)}
+
+
+@router.get("/dashboard")
+def dashboard(
+    server: Server = "america",
+    crop: str | None = Query(None, pattern=ENTITY_ID),
+    days: int = Query(30, ge=0, le=30),
+    actor: Actor = Depends(require_actor),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    return market.dashboard(db, actor, server=server, crop=crop, days=days)

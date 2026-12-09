@@ -1989,6 +1989,7 @@
     },
     "report": {
       "open": "Bu ilanı bildir",
+      "short": "Bildir",
       "legend": "Sorun ne?",
       "reasons": {
         "wrong_price": "Bir fiyat yanlış",

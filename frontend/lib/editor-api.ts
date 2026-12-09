@@ -1,5 +1,6 @@
 import type { Look } from "@/lib/character";
 import type { FriendCardFields } from "@/lib/friend-card";
+import type { MarketDashboard } from "@/lib/market-admin";
 import type { MarketEntity, MarketListingFields } from "@/lib/market-board";
 import type { PageKind } from "@/lib/entity-links";
 import type { Entity, EntityKind, Localized, Visibility } from "@/types/game-data";
@@ -321,6 +322,8 @@ export const editorApi = {
       `/api/editor/market/listings/${enc(listingId)}/report`,
       body,
     ),
+  marketDashboard: (params: { server: string; crop: string; days: number }) =>
+    call<MarketDashboard>("GET", `/api/editor/market/dashboard${query(params)}`),
   marketReports: () =>
     call<{ listings: ReportedListing[]; hideAt: number }>("GET", "/api/editor/market/reports"),
   dismissMarketReports: (listingId: string) =>

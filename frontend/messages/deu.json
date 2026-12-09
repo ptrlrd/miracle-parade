@@ -1989,6 +1989,7 @@
     },
     "report": {
       "open": "Diesen Eintrag melden",
+      "short": "Melden",
       "legend": "Was stimmt nicht?",
       "reasons": {
         "wrong_price": "Ein Preis ist falsch",
