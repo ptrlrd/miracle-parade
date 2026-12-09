@@ -1,11 +1,13 @@
 import json
+from datetime import timedelta
 
 import pytest
-from sqlalchemy import select
+from sqlalchemy import select, update
 
 from app.config import Settings
 from app.kinds import ENTITY_KINDS
 from app.models import Entity
+from app.services import public as public_service
 from app.services.importer import ImportError_, import_data
 from tests.data import HIDDEN_MARKERS, UNNAMED_KEY
 
@@ -993,3 +995,79 @@ def test_search_index_lists_public_entries_in_one_language(anon, seeded):
         "biome",
         "output",
     }
+
+
+def index_of(anon, lang="eng"):
+    response = anon.get(f"/v1/search-index?lang={lang}")
+    assert response.status_code == 200 and response.headers["content-type"] == "application/json"
+    return response.json()
+
+
+def test_search_index_is_built_once_and_reused(anon, seeded, monkeypatch):
+    builds = []
+    build = public_service._index_rows
+    monkeypatch.setattr(
+        public_service, "_index_rows", lambda session: builds.append(1) or build(session)
+    )
+    first = index_of(anon)
+    assert index_of(anon) == first and index_of(anon) == first
+    japanese = index_of(anon, "jpn")
+    assert index_of(anon, "jpn") == japanese
+    assert [entry["id"] for entry in japanese] == [entry["id"] for entry in first]
+    assert len(builds) == 1
+    assert anon.get("/api/search-index?lang=eng").json() == first
+    assert anon.get("/v1/icons").status_code == 200
+    assert len(builds) == 1
+
+
+def test_search_index_keeps_each_language_apart(anon, db, seeded):
+    koi = db.scalars(select(Entity).where(Entity.slug == "starlit-koi")).one()
+    koi.name = {**koi.name, "jpn": "ほしあかりのコイ"}
+    db.commit()
+    english = {entry["slug"]: entry for entry in index_of(anon)}
+    japanese = {entry["slug"]: entry for entry in index_of(anon, "jpn")}
+    assert japanese["starlit-koi"]["name"] == "ほしあかりのコイ"
+    assert japanese["starlit-koi"]["alt"] == english["starlit-koi"]["name"]
+    assert "alt" not in english["starlit-koi"]
+    assert {entry["slug"]: entry for entry in index_of(anon)} == english
+
+
+def test_search_index_drops_an_entry_as_soon_as_it_is_held(anon, db, seeded):
+    assert "starlit-koi" in {entry["slug"] for entry in index_of(anon)}
+    assert "starlit-koi" in {entry["slug"] for entry in index_of(anon, "jpn")}
+    koi = db.scalars(select(Entity).where(Entity.slug == "starlit-koi")).one()
+    koi.visibility = "held"
+    db.commit()
+    for lang in ("eng", "jpn"):
+        slugs = {entry["slug"] for entry in index_of(anon, lang)}
+        assert "starlit-koi" not in slugs and not {"hidden-moon", "void-ray"} & slugs
+    koi.visibility = "public"
+    db.commit()
+    assert "starlit-koi" in {entry["slug"] for entry in index_of(anon)}
+
+
+def test_search_index_picks_up_edits_and_removals(anon, db, seeded):
+    before = index_of(anon)
+    koi = db.scalars(select(Entity).where(Entity.slug == "starlit-koi")).one()
+    koi.name = {**koi.name, "eng": "Moonlit Koi"}
+    db.commit()
+    renamed = {entry["slug"]: entry["name"] for entry in index_of(anon)}
+    assert renamed["starlit-koi"] == "Moonlit Koi"
+    db.delete(koi)
+    db.commit()
+    after = index_of(anon)
+    assert len(after) == len(before) - 1 and "starlit-koi" not in {entry["slug"] for entry in after}
+
+
+def test_search_index_version_changes_with_any_row(db, seeded):
+    first = public_service._index_version(db)
+    assert public_service._index_version(db) == first
+    oldest = db.scalars(select(Entity).order_by(Entity.updated_at, Entity.key).limit(1)).one()
+    db.execute(
+        update(Entity)
+        .where(Entity.id == oldest.id)
+        .values(updated_at=oldest.updated_at - timedelta(seconds=5))
+    )
+    db.commit()
+    changed = public_service._index_version(db)
+    assert changed != first and changed[:2] == first[:2]
