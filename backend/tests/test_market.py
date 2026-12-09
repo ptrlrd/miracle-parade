@@ -18,7 +18,17 @@ LISTING = {
     "crops": [{"id": "tomato", "price": 40}],
     "shop": ["furniture.star-lamp"],
 }
-PUBLIC_FIELDS = {"id", "starCode", "name", "server", "crops", "shop", "savedAt", "expiresAt"}
+PUBLIC_FIELDS = {
+    "id",
+    "starCode",
+    "name",
+    "server",
+    "crops",
+    "shop",
+    "shopPrices",
+    "savedAt",
+    "expiresAt",
+}
 
 
 def grown(key, name, visibility="public"):
@@ -382,7 +392,6 @@ def test_bots_need_the_scope_and_an_owner_reference(make_bot, login, anon, stock
         ({"shop": ["tomato"]}, "not in the daily stock"),
         ({"shop": ["furniture.star-lamp", "furniture.star-lamp"]}, "once"),
         ({"shop": ["<b>hello</b>"]}, "not in the daily stock"),
-        ({"shop": [{"id": "furniture.star-lamp"}]}, None),
     ],
 )
 def test_bad_listings_are_refused(anon, stocked, changes, message):
@@ -553,7 +562,8 @@ def test_the_board_ranks_prices_and_counts_planets(anon, db, stocked):
         if index == 0:
             crops.append({"id": "pumpkin", "price": 50})
         assert post(anon, ip=f"10.0.0.{index}", starCode=code, name=name, crops=crops, shop=shop)
-    assert post(anon, ip="10.0.0.7", server="asia", starCode="ASIA-1", crops=[])
+    asia = [{"id": "tomato", "price": 20}, {"id": "wheat", "price": 6}]
+    assert post(anon, ip="10.0.0.7", server="asia", starCode="ASIA-1", crops=asia)
 
     today = board(anon, langs="jpn")
     assert today["server"] == "europe" and today["planets"] == 3
@@ -588,7 +598,8 @@ def test_the_board_ranks_prices_and_counts_planets(anon, db, stocked):
     assert (lamp["id"], lamp["price"], lamp["planets"]) == ("furniture.star-lamp", 300, 2)
     assert (sofa["id"], sofa["price"], sofa["planets"]) == ("furniture.cloud-sofa", 900, 1)
     assert {offer["starCode"] for offer in lamp["offers"]} == {"AAAA-1", "BBBB-2"}
-    assert set(lamp["offers"][0]) == {"listingId", "starCode", "name", "savedAt"}
+    assert set(lamp["offers"][0]) == {"listingId", "starCode", "name", "savedAt", "price"}
+    assert lamp["best"] is None and lamp["offers"][0]["price"] is None
 
     assert board(anon, server="asia")["planets"] == 1
     empty = board(anon, server="tw")
@@ -799,7 +810,15 @@ def test_sharing_prices_needs_every_wanted_crop_of_one_group(anon, db, stocked):
     assert post(anon, ip="10.0.0.1", crops=[tomato, wheat]).status_code == 200
     assert post(anon, ip="10.0.0.2", crops=[wheat, pumpkin]).status_code == 200
     assert post(anon, ip="10.0.0.3", crops=[pumpkin, tomato, wheat]).status_code == 200
-    assert post(anon, ip="10.0.0.4", crops=[]).status_code == 200
+
+    shop_only = post(anon, ip="10.0.0.4", crops=[])
+    assert shop_only.status_code == 422
+    assert shop_only.json()["detail"] == (
+        "Add the prices for Wheat and Pumpkin or Wheat and Tomato: "
+        "every listing needs this week's market prices."
+    )
+    nothing = post(anon, ip="10.0.0.4", crops=[], shop=[])
+    assert nothing.json()["detail"] == shop_only.json()["detail"]
 
 
 def test_the_missing_crop_message_names_them_all(anon, db, stocked):
@@ -823,7 +842,11 @@ def test_the_missing_crop_message_names_them_all(anon, db, stocked):
     )
     extra_only = post(anon, crops=[{"id": "berry", "price": 20}])
     assert extra_only.status_code == 422
-    assert "Tomato, Pumpkin and Wheat too" in extra_only.json()["detail"]
+    assert extra_only.json()["detail"] == (
+        "Add the prices for Tomato, Pumpkin and Wheat: "
+        "every listing needs this week's market prices."
+    )
+    assert post(anon, crops=[]).json()["detail"] == extra_only.json()["detail"]
 
 
 def test_stored_listings_are_left_alone_when_the_wanted_crops_change(anon, db, stocked):
@@ -982,3 +1005,115 @@ def test_history_does_not_leak_into_public_answers(anon, db, stocked):
         assert "planet_hash" not in response.text and "cropWindows" not in response.text
     assert anon.get("/v1/market-history").status_code == 404
     assert anon.get("/v1/datasets/market-history").status_code == 404
+
+
+def test_without_a_running_period_a_shop_only_listing_is_fine(anon, stocked):
+    assert post(anon, crops=[]).status_code == 200
+    nothing = post(anon, ip="10.0.0.2", crops=[], shop=[])
+    assert nothing.status_code == 422 and "at least one" in nothing.json()["detail"]
+
+
+def test_shop_items_take_an_optional_price_in_either_shape(anon, db, stocked):
+    shop = [
+        "furniture.star-lamp",
+        {"id": "furniture.cloud-sofa", "price": 450},
+        {"id": "clothing.straw-hat"},
+    ]
+    saved = post(anon, shop=shop)
+    assert saved.status_code == 200, saved.text
+    listing = saved.json()["listing"]
+    assert listing["shop"] == ["furniture.star-lamp", "furniture.cloud-sofa", "clothing.straw-hat"]
+    assert listing["shopPrices"] == {"furniture.cloud-sofa": 450}
+    public = listed(anon)[0]
+    assert public["shop"] == listing["shop"] and public["shopPrices"] == listing["shopPrices"]
+    assert mine(anon, saved.json()["token"])["shopPrices"] == {"furniture.cloud-sofa": 450}
+    assert [entry["id"] for entry in listed(anon, entity="furniture.cloud-sofa")] == [listing["id"]]
+
+    plain = post(anon, ip="10.0.0.2", starCode="PLAIN-1")
+    assert plain.json()["listing"]["shop"] == ["furniture.star-lamp"]
+    assert plain.json()["listing"]["shopPrices"] == {}
+
+
+@pytest.mark.parametrize(
+    ("shop", "message"),
+    [
+        ([{"id": "furniture.star-lamp", "price": 0}], "between 1 and 600, not 0"),
+        ([{"id": "furniture.star-lamp", "price": -5}], "between 1 and 600"),
+        (
+            [{"id": "furniture.star-lamp", "price": 601}],
+            "The price for Star Lamp must be between 1",
+        ),
+        ([{"id": "furniture.cloud-sofa", "price": 1801}], "between 1 and 1800"),
+        ([{"id": "furniture.star-lamp", "price": 20.5}], None),
+        ([{"id": "furniture.star-lamp", "price": "cheap"}], None),
+        ([{"id": "furniture.star-lamp", "price": 10, "note": "x"}], None),
+        ([{"price": 10}], None),
+        ([{"id": "furniture.nothing", "price": 10}], "not in the daily stock"),
+        (["furniture.star-lamp", {"id": "furniture.star-lamp", "price": 10}], "once"),
+    ],
+)
+def test_bad_shop_prices_are_refused(anon, stocked, shop, message):
+    response = post(anon, shop=shop)
+    assert response.status_code == 422, response.text
+    if message:
+        assert message in response.json()["detail"]
+    assert listed(anon) == []
+
+
+def test_shop_price_edges_are_accepted(anon, stocked):
+    shop = [
+        {"id": "furniture.star-lamp", "price": 1},
+        {"id": "furniture.cloud-sofa", "price": 1800},
+    ]
+    assert post(anon, shop=shop).status_code == 200
+    assert market.shop_price_ceiling(None) == market.SHOP_PRICE_MAX
+    assert market.shop_price_ceiling(300) == 600
+
+
+def test_the_board_sorts_shop_offers_cheapest_first(anon, db, stocked):
+    prices = [("AAAA-1", 300), ("BBBB-2", None), ("CCCC-3", 150), ("DDDD-4", 150)]
+    for index, (code, price) in enumerate(prices):
+        item = {"id": "furniture.star-lamp", "price": price} if price else "furniture.star-lamp"
+        saved = post(anon, ip=f"10.0.0.{index}", starCode=code, shop=[item, "clothing.straw-hat"])
+        age(db, saved.json()["listing"]["id"], minutes=10 - index)
+    hat, lamp = sorted(board(anon)["shop"], key=lambda item: item["id"])
+    assert (lamp["price"], lamp["best"], lamp["planets"]) == (300, 150, 4)
+    assert [(offer["starCode"], offer["price"]) for offer in lamp["offers"]] == [
+        ("DDDD-4", 150),
+        ("CCCC-3", 150),
+        ("AAAA-1", 300),
+        ("BBBB-2", None),
+    ]
+    assert (hat["price"], hat["best"]) == (230, None)
+    assert [offer["starCode"] for offer in hat["offers"]] == [
+        "DDDD-4",
+        "CCCC-3",
+        "BBBB-2",
+        "AAAA-1",
+    ]
+
+
+def test_old_shop_rows_and_stale_stock_still_read(anon, db, stocked, monkeypatch):
+    saved = post(anon, shop=[{"id": "furniture.star-lamp", "price": 250}]).json()
+    db.execute(
+        update(MarketListing).values(
+            shop=["clothing.straw-hat", {"id": "furniture.star-lamp", "price": 250}, 7, {"id": 3}]
+        )
+    )
+    db.commit()
+    entry = listed(anon)[0]
+    assert entry["shop"] == ["clothing.straw-hat", "furniture.star-lamp"]
+    assert entry["shopPrices"] == {"furniture.star-lamp": 250}
+    pin_turns(monkeypatch, reset_ago=timedelta(0), prices_ago=timedelta(hours=20))
+    age(db, saved["listing"]["id"], hours=1)
+    stale = mine(anon, saved["token"])
+    assert stale["shop"] == [] and stale["shopPrices"] == {} and stale["shopExpired"] is True
+
+
+def test_history_records_the_posted_shop_price(anon, db, stocked):
+    post(anon, shop=["clothing.straw-hat", {"id": "furniture.star-lamp", "price": 250}])
+    assert history_rows(db) == [
+        ("europe", "shop", "clothing.straw-hat", None),
+        ("europe", "shop", "furniture.star-lamp", 250),
+        ("europe", "crop", "tomato", 40),
+    ]

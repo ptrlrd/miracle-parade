@@ -115,7 +115,10 @@ export default function MarketToday({ active }: { active: boolean }) {
     id: entry.id,
     name: entry.name,
     art: { id: entry.id, kind: entry.kind, ...(entry.icon ? { icon: entry.icon } : {}) },
-    note: mt("board.planets", { count: entry.planets }),
+    note:
+      entry.best === null
+        ? mt("board.planets", { count: entry.planets })
+        : mt("board.from", { price: money(entry.best) }),
   }));
   const nothing = crops.length === 0 && goods.length === 0;
   const router = useRouter();

@@ -77,8 +77,10 @@ export function MarketSearch({
 
   const note = (hit: MarketHit) => {
     if (!hit.posted) return t("search.notPosted");
-    if (hit.best !== undefined) return money(hit.best);
-    return t("board.planets", { count: hit.planets ?? 0 });
+    const planets = t("board.planets", { count: hit.planets ?? 0 });
+    if (hit.best === undefined) return planets;
+    if (hit.view === "crops") return money(hit.best);
+    return `${t("board.from", { price: money(hit.best) })} · ${planets}`;
   };
 
   return (

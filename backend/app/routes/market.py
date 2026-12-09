@@ -38,12 +38,17 @@ class CropIn(StrictModel):
     price: int = Field(ge=0, le=10_000_000)
 
 
+class ShopItemIn(StrictModel):
+    id: str = Field(max_length=80)
+    price: int | None = Field(None, ge=-10_000_000, le=100_000_000)
+
+
 class ListingIn(StrictModel):
     star_code: str = Field(alias="starCode", max_length=60)
     server: Server
     name: str = Field("", max_length=200)
     crops: list[CropIn] = Field(default_factory=list, max_length=200)
-    shop: list[str] = Field(default_factory=list, max_length=200)
+    shop: list[str | ShopItemIn] = Field(default_factory=list, max_length=200)
     owner_ref: str | None = Field(None, alias="ownerRef", pattern=OWNER_REF)
 
 
@@ -192,7 +197,9 @@ def save(
         server=body.server,
         name=body.name,
         crops=[(crop.id, crop.price) for crop in body.crops],
-        shop=body.shop,
+        shop=[
+            (item, None) if isinstance(item, str) else (item.id, item.price) for item in body.shop
+        ],
     )
     if owner is None or (principal is None and market.find_listing(db, owner) is None):
         write_limiter.check(
