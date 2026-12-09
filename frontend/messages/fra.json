@@ -2211,5 +2211,17 @@
     "noBody": "Cette page n'a encore de texte dans aucune langue.",
     "footer": "Les pages communautaires sont écrites par les joueurs.",
     "edit": "Modifier cette page"
+  },
+  "discordBot": {
+    "commands": {
+      "marketBrowse": "Les prix du jour de la bourse verte et le stock de la Boutique de Glenn, par serveur ou par objet, avec les codes stellaires.",
+      "marketList": "Inscrivez votre planète depuis Discord : votre code stellaire et les trois prix de cultures de la semaine. Des boutons permettent ensuite de mettre à jour les prix, d'ajouter ou de retirer des articles de boutique, ou de retirer l'annonce. Avec l'option item, les noms de la Boutique de Glenn s'affichent pendant la saisie.",
+      "marketAlert": "add, list ou remove : un message privé quand une planète propose un objet que vous cherchez, ou une culture à votre prix ou plus. Jusqu'à 10 alertes.",
+      "marketCrops": "Les cultures recherchées par la bourse verte pendant la période en cours.",
+      "currency": "Une monnaie et son usage.",
+      "help": "Ce que Mobai sait faire, plus un formulaire pour demander de l'aide ou signaler un problème, envoyé à l'équipe du site."
+    },
+    "marketTitle": "Commandes du Marché",
+    "marketLead": "Le <market>Marché</market> dans Discord : ce que les planètes des joueurs paient et vendent aujourd'hui, avec les codes stellaires pour s'y rendre."
   }
 }

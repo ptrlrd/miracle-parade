@@ -2431,13 +2431,15 @@
   "discordBot": {
     "pageTitle": "Mobai, a Petit Planet Discord Bot",
     "title": "Mobai, the Discord bot",
-    "lead": "Mobai brings the Miracle Parade wiki into your Discord server. Look up Neighbors, creatures, furniture, recipes and guides with a slash command, see what you can catch this hour, and get official Petit Planet news posted to a channel.",
+    "lead": "Mobai brings the Miracle Parade wiki into your Discord server. Look up Neighbors, creatures, furniture, recipes and guides with a slash command, see what you can catch this hour, browse the Market and list your planet, and get official Petit Planet news posted to a channel.",
     "add": "Add Mobai to your server",
     "join": "Join our Discord",
     "dashboard": "Open the dashboard",
     "addNote": "Adding the bot needs the Manage Server permission on the server you pick. To try the commands first, join our Discord, where Mobai is already running. After adding it, your server's staff sign in to the dashboard with Discord to pick a news channel and turn features on or off.",
     "lookupsTitle": "Lookup commands",
     "lookupsLead": "Start typing a name and Discord suggests matches. Every answer is a short card that links to the full page here.",
+    "marketTitle": "Market commands",
+    "marketLead": "The <market>Market</market> in Discord: what players' planets pay and sell today, with the Star Codes to visit them.",
     "timelyTitle": "Your progress and what is happening now",
     "extrasTitle": "Also included",
     "commands": {
@@ -2450,13 +2452,18 @@
       "recipe": "What a cooking or crafting recipe makes and what it needs.",
       "guide": "Find a guide by its title.",
       "catchnow": "Creatures you can catch at this hour on your server, rarest first.",
-      "market": "The crops featured in the current Greenmarket window.",
       "birthdays": "The next Neighbor birthdays.",
       "codes": "Redeem codes players have reported, each linking to the official redeem page.",
       "reset": "How long until the daily reset on your server.",
       "news": "The latest official Petit Planet news.",
       "collection": "Your own collection progress as bars, from the account you sign in to this site with. Only you see it unless you choose to share it.",
-      "newschannel": "For server staff: choose the channel where official news is posted automatically as it comes out."
+      "newschannel": "For server staff: choose the channel where official news is posted automatically as it comes out.",
+      "marketBrowse": "Today's Greenmarket prices and Glenn's Goods stock, by server or by item, with Star Codes.",
+      "marketList": "List your planet from Discord: your Star Code and this week's three crop prices. Buttons then let you update prices, add or remove shop items, or take the listing down. With the item option, Glenn's Goods names appear as you type.",
+      "marketAlert": "add, list or remove: a DM when a planet lists an item you want, or a crop at or above your price. Up to 10 alerts.",
+      "marketCrops": "The crops featured in the current Greenmarket window.",
+      "currency": "A currency and what it is used for.",
+      "help": "What Mobai can do, plus a form to ask for help or report a problem, sent to the site team."
     },
     "extras": {
       "official": "Official news in a channel: new HoYoverse announcements and official Petit Planet posts, sent to the channel you set with /newschannel.",

@@ -2211,5 +2211,17 @@
     "noBody": "Bu sayfanın henüz hiçbir dilde metni yok.",
     "footer": "Topluluk sayfalarını oyuncular yazar.",
     "edit": "Bu sayfayı düzenle"
+  },
+  "discordBot": {
+    "commands": {
+      "marketBrowse": "Bugünün Organik Pazar fiyatları ve Glenn'in Dükkanı stoğu, sunucuya veya eşyaya göre, Yıldız Kodlarıyla.",
+      "marketList": "Gezegenini Discord'dan listele: Yıldız Kodun ve bu haftanın üç mahsul fiyatı. Ardından düğmelerle fiyatları güncelleyebilir, dükkan ürünü ekleyip çıkarabilir veya listeni kaldırabilirsin. item seçeneğiyle Glenn'in Dükkanı ürün adları yazarken önerilir.",
+      "marketAlert": "add, list veya remove: bir gezegen istediğin eşyayı ya da belirlediğin fiyat ve üzerindeki bir mahsulü listelediğinde özel mesaj alırsın. En fazla 10 uyarı.",
+      "marketCrops": "Organik Pazar'ın bu dönemde aradığı mahsuller.",
+      "currency": "Bir para birimi ve ne işe yaradığı.",
+      "help": "Mobai'nin neler yapabildiği ve site ekibine yardım isteği ya da sorun bildirimi göndermek için bir form."
+    },
+    "marketTitle": "Pazar komutları",
+    "marketLead": "Discord'da <market>Pazar</market>: oyuncuların gezegenlerinin bugün ne ödediği ve ne sattığı, ziyaret için Yıldız Kodlarıyla birlikte."
   }
 }

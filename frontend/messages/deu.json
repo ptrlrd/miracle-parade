@@ -2211,5 +2211,17 @@
     "noBody": "Diese Seite hat noch in keiner Sprache einen Text.",
     "footer": "Community-Seiten werden von Spielern geschrieben.",
     "edit": "Diese Seite bearbeiten"
+  },
+  "discordBot": {
+    "commands": {
+      "marketBrowse": "Die heutigen Bauernmarkt-Preise und das Angebot von Glenns Glänzende Güter, nach Server oder Gegenstand, mit Sternencodes.",
+      "marketList": "Trage deinen Planeten von Discord aus ein: dein Sternencode und die drei Erntepreise dieser Woche. Danach kannst du per Knopf Preise aktualisieren, Ladenartikel hinzufügen oder entfernen oder den Eintrag zurückziehen. Mit der Option item erscheinen die Namen aus Glenns Glänzende Güter beim Tippen.",
+      "marketAlert": "add, list oder remove: eine Direktnachricht, wenn ein Planet einen gesuchten Gegenstand einträgt oder eine Ernte deinen Preis erreicht. Bis zu 10 Benachrichtigungen.",
+      "marketCrops": "Die Ernten, die der Bauernmarkt im aktuellen Zeitraum sucht.",
+      "currency": "Eine Währung und wofür sie verwendet wird.",
+      "help": "Was Mobai kann, dazu ein Formular, um Hilfe zu erbitten oder ein Problem zu melden; es geht an das Team der Website."
+    },
+    "marketTitle": "Markt-Befehle",
+    "marketLead": "Der <market>Markt</market> in Discord: was die Planeten anderer Spieler heute zahlen und verkaufen, mit den Sternencodes für einen Besuch."
   }
 }
