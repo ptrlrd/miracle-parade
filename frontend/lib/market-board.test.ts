@@ -8,6 +8,9 @@ import {
   RESET_LOCAL_HOURS,
   buildMarketCatalog,
   checkMarketDraft,
+  closestGroup,
+  cropArt,
+  missingWanted,
   lastTurn,
   buildMarketSearch,
   marketItemHref,
@@ -24,6 +27,8 @@ import {
   type MarketCatalog,
   type MarketDraft,
 } from "./market-board";
+
+const RICE_ICON = "https://cdn.miracleparade.com/icons/market/rice.webp";
 
 const species = (key: string, name: Record<string, string>, min: number, max: number, ref?: string) => ({
   key,
@@ -42,9 +47,9 @@ const CROPS: DataTable = {
       columns: [],
       rows: [
         species("tomato", { eng: "Tomato", jpn: "トマト", chs: "番茄" }, 12, 48, "crop.tomato"),
-        species("rice", { eng: "Rice", chs: "水稻" }, 6, 24),
+        { ...species("rice", { eng: "Rice", chs: "水稻" }, 6, 24), icon: RICE_ICON },
         species("wheat", { eng: "Wheat" }, 6, 24, "forage.wheat"),
-        species("melon", { eng: "Melon" }, 12, 48, "crop.unlisted"),
+        { ...species("melon", { eng: "Melon" }, 12, 48), icon: "https://elsewhere.test/melon.webp" },
         species("Bad Key", { eng: "Bad" }, 1, 2),
         species("upside-down", { eng: "Odd" }, 9, 2),
         { key: "nameless", crop: [], min: 1, max: 2 },
@@ -152,8 +157,9 @@ describe("the market catalog", () => {
         min: 12,
         max: 48,
         entity: { id: "crop.tomato", kind: "crop", slug: "tomato", icon: "https://cdn.test/tomato.webp" },
+        icon: "https://cdn.test/tomato.webp",
       },
-      { id: "rice", name: "Rice", min: 6, max: 24 },
+      { id: "rice", name: "Rice", min: 6, max: 24, icon: RICE_ICON },
       { id: "wheat", name: "Wheat", min: 6, max: 24, entity: { id: "forage.wheat", kind: "forage", slug: "wheat" } },
       { id: "melon", name: "Melon", min: 12, max: 48 },
     ]);
@@ -471,5 +477,84 @@ describe("searching today's market", () => {
   it("works without a catalog", () => {
     const posted = buildMarketSearch({ crops: [], goods: [], locale: "eng" });
     expect(searchMarket(posted, "rice")).toEqual([]);
+  });
+});
+
+describe("crop pictures", () => {
+  const [tomato, rice, wheat, melon] = CATALOG.crops;
+
+  it("uses the wiki entry's picture, then the crop's own, then none", () => {
+    expect(cropArt(tomato)).toEqual({
+      id: "crop.tomato",
+      kind: "crop",
+      icon: "https://cdn.test/tomato.webp",
+    });
+    expect(cropArt(rice)).toEqual({ id: "rice", kind: "crop", icon: RICE_ICON });
+    expect(cropArt(wheat)).toEqual({ id: "forage.wheat", kind: "forage" });
+    expect(cropArt(melon)).toBeUndefined();
+  });
+
+  it("takes a posted crop's picture from the board", () => {
+    expect(cropArt({ id: "rice", entity: null, icon: RICE_ICON })).toEqual({
+      id: "rice",
+      kind: "crop",
+      icon: RICE_ICON,
+    });
+    expect(cropArt({ id: "rice", entity: null, icon: null })).toBeUndefined();
+  });
+
+  it("shows the picture in search results", () => {
+    const index = buildMarketSearch({ crops: [], goods: [], catalog: CATALOG, locale: "eng" });
+    expect(searchMarket(index, "rice")[0].art).toEqual({ id: "rice", kind: "crop", icon: RICE_ICON });
+    expect(searchMarket(index, "melon")[0].art).toBeUndefined();
+  });
+});
+
+describe("this week's wanted crops in a draft", () => {
+  const wanted = ["rice", "wheat", "tomato"];
+  const draft = (prices: Record<string, string>): MarketDraft => ({ ...DRAFT, prices });
+  const missing = (prices: Record<string, string>) =>
+    missingWanted(draft(prices), CATALOG, wanted).map((crop) => crop.id);
+
+  it("asks for nothing while no crop price is given", () => {
+    expect(missing({})).toEqual([]);
+    expect(checkMarketDraft(draft({}), CATALOG, wanted).ok).toBe(true);
+  });
+
+  it("asks for the rest once one price is given", () => {
+    expect(missing({ rice: "9" })).toEqual(["tomato", "wheat"]);
+    expect(missing({ rice: "9", wheat: " " })).toEqual(["tomato", "wheat"]);
+    expect(missing({ melon: "20" })).toEqual(["tomato", "rice", "wheat"]);
+    const result = checkMarketDraft(draft({ rice: "9", tomato: "20" }), CATALOG, wanted);
+    expect(!result.ok && result.error).toBe("wantedMissing");
+    expect(!result.ok && result.missing?.map((crop) => crop.id)).toEqual(["wheat"]);
+  });
+
+  it("accepts all three, with extras", () => {
+    const prices = { rice: "9", wheat: "12", tomato: "20", melon: "30" };
+    expect(missing(prices)).toEqual([]);
+    const result = checkMarketDraft(draft(prices), CATALOG, wanted);
+    expect(result.ok && result.listing.crops.map((crop) => crop.id)).toEqual([
+      "tomato",
+      "rice",
+      "wheat",
+      "melon",
+    ]);
+  });
+
+  it("asks for nothing when the server has no wanted crops", () => {
+    expect(checkMarketDraft(draft({ rice: "9" }), CATALOG, []).ok).toBe(true);
+    expect(checkMarketDraft(draft({ rice: "9" }), CATALOG).ok).toBe(true);
+  });
+
+  it("starts on the group a saved listing fits best", () => {
+    const groups = [
+      ["rice", "wheat"],
+      ["rice", "tomato"],
+    ];
+    expect(closestGroup(groups, {})).toBe(0);
+    expect(closestGroup(groups, { tomato: "20" })).toBe(1);
+    expect(closestGroup(groups, { rice: "9" })).toBe(0);
+    expect(closestGroup([], { rice: "9" })).toBe(0);
   });
 });

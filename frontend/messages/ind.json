@@ -120,6 +120,7 @@
     "starsea-call": "Starsea Call",
     "shops": "Toko",
     "market": "Pasar",
+    "new": "Baru",
     "systems": "Sistem",
     "data": "Data",
     "guides": "Panduan",
@@ -1013,7 +1014,7 @@
     },
     "marketBoard": {
       "title": "Papan pasar",
-      "body": "Postingan pasar menyimpan Star Code, server, nama, harga tanaman panen, dan barang toko yang kamu posting, dan bersifat publik sampai kedaluwarsa setelah 24 jam atau kamu hapus. Memposting tidak perlu akun: browsermu menyimpan kunci edit untuk postinganmu, dan kami hanya menyimpan salinan teracak dari kunci itu."
+      "body": "Postingan pasar menyimpan Star Code, server, nama, harga tanaman panen, dan barang toko yang kamu posting, dan bersifat publik sampai kedaluwarsa setelah 24 jam atau kamu hapus. Memposting tidak perlu akun: browsermu menyimpan kunci edit untuk postinganmu, dan kami hanya menyimpan salinan teracak dari kunci itu. Harga dan barang toko yang diposting juga disimpan tanpa Star Code atau nama, agar tren harga bisa dipelajari nanti."
     }
   },
   "about": {
@@ -1890,8 +1891,12 @@
       "lead": "Posting harga Greenmarket-mu dan barang terbaik Glenn's Goods hari ini agar pemain lain bisa berkunjung. Tidak perlu akun, dan postinganmu bertahan 24 jam.",
       "open": "Bagikan planetmu",
       "cropsTitle": "Harga Greenmarket",
-      "cropsHint": "Ketuk tanaman panen yang sedang dibeli Greenmarket-mu dan ketik harga yang dibayarnya saat ini untuk tingkat biasa. Harga berubah pukul 12:00 dan 20:00 waktu server.",
+      "cropsHint": "Ketik harga yang dibayar Greenmarket-mu saat ini untuk tingkat biasa. Harga berubah pukul 12:00 dan 20:00 waktu server.",
       "cropsSearch": "Cari tanaman panen",
+      "whichGroup": "Tiga tanaman mana yang dicari pasarmu?",
+      "needed": "Harga diperlukan",
+      "missing": "Tambahkan harga {crops} untuk membagikan harga Greenmarket-mu.",
+      "shopOnly": "Hanya membagikan barang toko? Biarkan kolom ini kosong.",
       "noCatalog": "Daftar tanaman panen dan barang sedang tidak dapat dijangkau.",
       "goodsTitle": "Glenn's Goods hari ini",
       "goodsHint": "Tambahkan barang yang layak didatangi. Kamu tidak perlu mencantumkan semuanya.",

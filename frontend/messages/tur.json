@@ -120,6 +120,7 @@
     "starsea-call": "Yıldız Denizi Çağrısı",
     "shops": "Dükkânlar",
     "market": "Pazar",
+    "new": "Yeni",
     "systems": "Sistemler",
     "data": "Veriler",
     "guides": "Rehberler",
@@ -1013,7 +1014,7 @@
     },
     "marketBoard": {
       "title": "Pazar panosu",
-      "body": "Pazar ilanı, paylaştığın Yıldız Kodunu, sunucuyu, adı, mahsul fiyatlarını ve dükkan eşyalarını saklar; 24 saat sonra süresi dolana ya da sen kaldırana kadar herkese açıktır. Paylaşmak için hesap gerekmez: tarayıcın ilanın için bir düzenleme anahtarı saklar, biz ise bu anahtarın yalnızca karıştırılmış bir kopyasını tutarız."
+      "body": "Pazar ilanı, paylaştığın Yıldız Kodunu, sunucuyu, adı, mahsul fiyatlarını ve dükkan eşyalarını saklar; 24 saat sonra süresi dolana ya da sen kaldırana kadar herkese açıktır. Paylaşmak için hesap gerekmez: tarayıcın ilanın için bir düzenleme anahtarı saklar, biz ise bu anahtarın yalnızca karıştırılmış bir kopyasını tutarız. Paylaşılan fiyatlar ve dükkan eşyaları, fiyat eğilimleri ileride incelenebilsin diye Yıldız Kodu ve ad olmadan da saklanır."
     }
   },
   "about": {
@@ -1890,8 +1891,12 @@
       "lead": "Organik Pazar fiyatlarını ve bugünkü Glenn'in Dükkanı'nın en iyilerini paylaş ki diğer oyuncular seni ziyaret edebilsin. Hesap gerekmez ve ilanın 24 saat yayında kalır.",
       "open": "Gezegenini paylaş",
       "cropsTitle": "Organik Pazar fiyatları",
-      "cropsHint": "Organik Pazar'ının satın aldığı mahsullere dokun ve normal kalite için şu anda ödediği fiyatı yaz. Fiyatlar sunucu saatiyle 12:00 ve 20:00'de değişir.",
+      "cropsHint": "Organik Pazar'ının normal kalite için şu anda ödediği fiyatı yaz. Fiyatlar sunucu saatiyle 12:00 ve 20:00'de değişir.",
       "cropsSearch": "Mahsul ara",
+      "whichGroup": "Pazarın hangi üçünü arıyor?",
+      "needed": "Fiyat gerekli",
+      "missing": "Organik Pazar fiyatlarını paylaşmak için {crops} fiyatını da ekle.",
+      "shopOnly": "Yalnızca dükkan eşyası mı paylaşıyorsun? Bu alanları boş bırak.",
       "noCatalog": "Mahsul ve eşya listelerine şu anda ulaşılamıyor.",
       "goodsTitle": "Bugün Glenn'in Dükkanı",
       "goodsHint": "Yolculuğa değecek eşyaları ekle. Her şeyi listelemen gerekmez.",

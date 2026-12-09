@@ -22,6 +22,7 @@ export const PRICE_CHANGE_LOCAL_HOURS = [12, 20] as const;
 export const RESET_LOCAL_HOURS = [RESET_LOCAL_HOUR] as const;
 
 const CROP_KEY = /^[a-z0-9][a-z0-9-]{0,39}$/;
+const ICON_PREFIX = "https://cdn.miracleparade.com/";
 const SHOP_TABLE_PREFIX = "glenn-";
 const ALWAYS_STOCKED = "always in stock";
 const HOUR_MS = 3_600_000;
@@ -41,6 +42,7 @@ export interface MarketCrop {
   min: number;
   max: number;
   entity?: MarketEntity;
+  icon?: string;
 }
 
 export interface MarketGood {
@@ -89,6 +91,21 @@ function namesOf(name: Localized, locale: Locale): { name: string; english?: str
   return { name: local, ...(name.eng && name.eng !== local ? { english: name.eng } : {}) };
 }
 
+function ownIcon(value: unknown): string | undefined {
+  if (typeof value !== "string" || value.length > 300 || /\s/.test(value)) return undefined;
+  return value.startsWith(ICON_PREFIX) ? value : undefined;
+}
+
+export function cropArt(crop: {
+  id: string;
+  entity?: MarketEntity | null;
+  icon?: string | null;
+}): { id: string; kind: EntityKind; icon?: string } | undefined {
+  const icon = crop.entity?.icon ?? crop.icon;
+  if (crop.entity) return { id: crop.entity.id, kind: crop.entity.kind, ...(icon ? { icon } : {}) };
+  return icon ? { id: crop.id, kind: "crop", icon } : undefined;
+}
+
 function readCrops(
   table: DataTable | null | undefined,
   grown: ReadonlyMap<string, Grown>,
@@ -104,6 +121,7 @@ function readCrops(
       if (!named?.name?.eng || typeof min !== "number" || typeof max !== "number") continue;
       if (!(min > 0 && min <= max)) continue;
       const entity = named.ref ? grown.get(named.ref) : undefined;
+      const icon = entity?.icon ?? ownIcon(row.icon);
       crops.set(key, {
         id: key,
         ...namesOf(named.name, locale),
@@ -119,6 +137,7 @@ function readCrops(
               },
             }
           : {}),
+        ...(icon ? { icon } : {}),
       });
       if (named.name.chs) names.set(`chs:${named.name.chs}`, key);
       names.set(`eng:${named.name.eng.trim().toLowerCase()}`, key);
@@ -267,13 +286,37 @@ export type MarketDraftError =
   | "priceMissing"
   | "priceRange"
   | "tooMany"
+  | "wantedMissing"
   | "empty";
 
 export type MarketDraftCheck =
   | { ok: true; listing: MarketListingFields }
-  | { ok: false; error: MarketDraftError; crop?: MarketCrop };
+  | { ok: false; error: MarketDraftError; crop?: MarketCrop; missing?: MarketCrop[] };
 
-export function checkMarketDraft(draft: MarketDraft, catalog: MarketCatalog): MarketDraftCheck {
+export function missingWanted(
+  draft: MarketDraft,
+  catalog: MarketCatalog,
+  required: readonly string[],
+): MarketCrop[] {
+  const priced = (id: string) => (draft.prices[id] ?? "").trim() !== "";
+  const sharing = catalog.crops.some((crop) => draft.prices[crop.id] !== undefined);
+  if (!sharing) return [];
+  return catalog.crops.filter((crop) => required.includes(crop.id) && !priced(crop.id));
+}
+
+export function closestGroup(
+  groups: readonly (readonly string[])[],
+  prices: Readonly<Record<string, string>>,
+): number {
+  const overlap = groups.map((group) => group.filter((id) => prices[id] !== undefined).length);
+  return Math.max(0, overlap.indexOf(Math.max(...overlap, 0)));
+}
+
+export function checkMarketDraft(
+  draft: MarketDraft,
+  catalog: MarketCatalog,
+  required: readonly string[] = [],
+): MarketDraftCheck {
   const starCode = cleanStarCode(draft.starCode);
   if (!starCode) return { ok: false, error: "code" };
   if (!isServer(draft.server)) return { ok: false, error: "server" };
@@ -281,6 +324,8 @@ export function checkMarketDraft(draft: MarketDraft, catalog: MarketCatalog): Ma
   const nameError = textError(name, FRIEND_NAME_MAX, "nameLong");
   if (nameError) return { ok: false, error: nameError as MarketDraftError };
 
+  const missing = missingWanted(draft, catalog, required);
+  if (missing.length > 0) return { ok: false, error: "wantedMissing", missing };
   const crops: MarketListingFields["crops"] = [];
   for (const crop of catalog.crops) {
     const typed = draft.prices[crop.id];
@@ -405,6 +450,7 @@ interface PostedCrop {
   id: string;
   name: Localized;
   entity: MarketEntity | null;
+  icon?: string | null;
   best: number;
   planets: number;
 }
@@ -415,6 +461,10 @@ interface PostedGood {
   icon?: string;
   name: Localized;
   planets: number;
+}
+
+function optionalArt(art: MarketHit["art"]): { art?: MarketHit["art"] } {
+  return art ? { art } : {};
 }
 
 function artOf(item: { id: string; kind: EntityKind; icon?: string }): MarketHit["art"] {
@@ -441,7 +491,7 @@ export function buildMarketSearch(input: {
         view: "crops",
         id: crop.id,
         name: localize(crop.name, locale),
-        ...(crop.entity ? { art: artOf(crop.entity) } : {}),
+        ...optionalArt(cropArt(crop)),
         posted: true,
         best: crop.best,
         planets: crop.planets,
@@ -468,7 +518,7 @@ export function buildMarketSearch(input: {
         view: "crops",
         id: crop.id,
         name: crop.name,
-        ...(crop.entity ? { art: artOf(crop.entity) } : {}),
+        ...optionalArt(cropArt(crop)),
         posted: false,
       },
       crop.english,

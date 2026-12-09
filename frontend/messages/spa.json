@@ -120,6 +120,7 @@
     "starsea-call": "Llamada estelar",
     "shops": "Tiendas",
     "market": "Mercado",
+    "new": "Nuevo",
     "systems": "Sistemas",
     "data": "Datos",
     "guides": "Guías",
@@ -1013,7 +1014,7 @@
     },
     "marketBoard": {
       "title": "Tablón del mercado",
-      "body": "Un anuncio del mercado guarda el código estelar, el servidor, el nombre, los precios de cultivos y los artículos de tienda que publicas, y es público hasta que caduca a las 24 horas o lo quitas. Para publicar no hace falta cuenta: tu navegador guarda una clave de edición de tu anuncio, y nosotros solo conservamos una copia cifrada de esa clave."
+      "body": "Un anuncio del mercado guarda el código estelar, el servidor, el nombre, los precios de cultivos y los artículos de tienda que publicas, y es público hasta que caduca a las 24 horas o lo quitas. Para publicar no hace falta cuenta: tu navegador guarda una clave de edición de tu anuncio, y nosotros solo conservamos una copia cifrada de esa clave. Los precios y artículos publicados también se conservan sin el código estelar ni el nombre, para poder estudiar más adelante la evolución de los precios."
     }
   },
   "about": {
@@ -1890,8 +1891,12 @@
       "lead": "Publica los precios de tu mercado verde y lo mejor de La tiendecita de Glenn de hoy para que otros jugadores te visiten. No hace falta cuenta, y tu anuncio permanece 24 horas.",
       "open": "Comparte tu planeta",
       "cropsTitle": "Precios del mercado verde",
-      "cropsHint": "Toca los cultivos que compra tu mercado verde y escribe lo que paga ahora mismo por la calidad normal. Los precios cambian a las 12:00 y a las 20:00, hora del servidor.",
+      "cropsHint": "Escribe lo que tu mercado verde paga ahora mismo por la calidad normal. Los precios cambian a las 12:00 y a las 20:00, hora del servidor.",
       "cropsSearch": "Buscar cultivos",
+      "whichGroup": "¿Qué tres busca tu mercado?",
+      "needed": "Falta el precio",
+      "missing": "Añade el precio de {crops} para compartir los precios de tu mercado verde.",
+      "shopOnly": "¿Solo compartes artículos de tienda? Deja estos campos vacíos.",
       "noCatalog": "Las listas de cultivos y artículos no están disponibles en este momento.",
       "goodsTitle": "La tiendecita de Glenn hoy",
       "goodsHint": "Añade los artículos que merecen el viaje. No hace falta que lo pongas todo.",

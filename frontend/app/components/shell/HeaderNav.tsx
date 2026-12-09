@@ -8,7 +8,8 @@ import { communitySectionHref } from "@/lib/community";
 import { DISCORD_URL, KOFI_URL } from "@/lib/site";
 import { useCommunitySections } from "./community-sections";
 import { DiscordIcon, Icon, KofiIcon } from "./icons";
-import { isActive, NAV_GROUPS, NAV_ITEMS } from "./nav";
+import { isActive, isNew, NAV_GROUPS, NAV_ITEMS } from "./nav";
+import { NewBadge } from "./NewBadge";
 import { SectionArt } from "./SectionArt";
 
 const ROW =
@@ -167,6 +168,7 @@ function Browse({ pathname }: { pathname: string | null }) {
                         >
                           <SectionArt section={key} className="size-10 rounded-[0.75rem]" />
                           <span className="min-w-0">{t(key)}</span>
+                          {isNew(key) && <NewBadge label={t("new")} />}
                         </Link>
                       </li>
                     );
@@ -183,14 +185,43 @@ function Browse({ pathname }: { pathname: string | null }) {
   );
 }
 
-function ActiveBrowse() {
-  return <Browse pathname={usePathname()} />;
+const MARKET = NAV_ITEMS.find((item) => item.key === "market")!;
+
+function MarketLink({ pathname }: { pathname: string | null }) {
+  const t = useTranslations("nav");
+  const active = isActive(pathname, MARKET.href);
+  return (
+    <Link
+      href={MARKET.href}
+      aria-current={active ? "page" : undefined}
+      className={cn(
+        "hidden min-h-[2.375rem] items-center gap-1.5 rounded-full px-3.5 font-display text-base leading-none font-extrabold whitespace-nowrap text-ink transition-colors duration-150 hover:bg-raise lg:flex",
+        active && "bg-raise",
+      )}
+    >
+      {t("market")}
+      {isNew(MARKET.key) && <NewBadge label={t("new")} />}
+    </Link>
+  );
+}
+
+function Links({ pathname }: { pathname: string | null }) {
+  return (
+    <>
+      <Browse pathname={pathname} />
+      <MarketLink pathname={pathname} />
+    </>
+  );
+}
+
+function ActiveLinks() {
+  return <Links pathname={usePathname()} />;
 }
 
 export default function HeaderNav() {
   return (
-    <Suspense fallback={<Browse pathname={null} />}>
-      <ActiveBrowse />
+    <Suspense fallback={<Links pathname={null} />}>
+      <ActiveLinks />
     </Suspense>
   );
 }

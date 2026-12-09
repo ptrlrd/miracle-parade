@@ -15,6 +15,7 @@ import {
   MARKET_PATH,
   MARKET_SHARE_HREF,
   buildMarketSearch,
+  cropArt,
   marketItemHref,
   marketSearchHref,
   type MarketView,
@@ -107,7 +108,7 @@ export default function MarketToday({ active }: { active: boolean }) {
   const crops: Row[] = (data?.crops ?? []).slice(0, ROWS).map((entry) => ({
     id: entry.id,
     name: entry.name,
-    ...(entry.entity ? { art: entry.entity } : {}),
+    art: cropArt(entry),
     note: pt("amount", { amount: format.number(entry.best), currency: pt("dough") }),
   }));
   const goods: Row[] = (data?.shop ?? []).slice(0, ROWS).map((entry) => ({

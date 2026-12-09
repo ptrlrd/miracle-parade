@@ -8,11 +8,12 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
-from sqlalchemy import delete, or_, select
+from sqlalchemy import and_, delete, func, or_, select
+from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
-from app.models import Dataset, Entity, MarketListing
+from app.models import Dataset, Entity, MarketListing, MarketObservation
 from app.security import new_token, sha256
 from app.serialize import public_condition
 from app.services import datatables
@@ -46,6 +47,12 @@ SHOP_TABLE = "shops"
 SHOP_SECTION_PREFIX = "glenn-"
 SHOP_OFFERS_SECTION = "glenn-offers"
 ALWAYS_STOCKED = "always in stock"
+ICON_PREFIX = "https://cdn.miracleparade.com/"
+ICON_MAX = 300
+HISTORY_KINDS = ("crop", "shop")
+HISTORY_LIMIT = 1000
+HISTORY_MAX = 5000
+HISTORY_WINDOWS = 2000
 
 
 @dataclass(frozen=True)
@@ -69,6 +76,7 @@ class Crop:
     low: int
     high: int
     entity: str | None
+    icon: str | None = None
 
 
 @dataclass(frozen=True)
@@ -151,6 +159,12 @@ def _whole(value: Any) -> int | None:
     return value if isinstance(value, int) and not isinstance(value, bool) else None
 
 
+def _own_icon(value: Any) -> str | None:
+    if not isinstance(value, str) or len(value) > ICON_MAX or not value.startswith(ICON_PREFIX):
+        return None
+    return value if value.isprintable() and " " not in value else None
+
+
 def _read_crop(row: dict[str, Any]) -> Crop | None:
     key, low, high = row.get("key"), _whole(row.get("min")), _whole(row.get("max"))
     cell = row.get("crop")
@@ -164,7 +178,13 @@ def _read_crop(row: dict[str, Any]) -> Crop | None:
         return None
     ref = named.get("ref")
     return Crop(
-        key, name, _whole(row.get("base")), low, high, ref if isinstance(ref, str) else None
+        key,
+        name,
+        _whole(row.get("base")),
+        low,
+        high,
+        ref if isinstance(ref, str) else None,
+        _own_icon(row.get("icon")),
     )
 
 
@@ -304,10 +324,12 @@ def _crop_entity(entities: dict[str, Entity], crop: Crop) -> dict[str, Any] | No
 
 
 def _crop_payload(entities: dict[str, Entity], crop: Crop) -> dict[str, Any]:
+    entity = _crop_entity(entities, crop)
     return {
         "id": crop.key,
         "name": crop.name,
-        "entity": _crop_entity(entities, crop),
+        "entity": entity,
+        "icon": (entity or {}).get("icon") or crop.icon,
         "base": crop.base,
         "min": crop.low,
         "max": crop.high,
@@ -373,6 +395,25 @@ def _checked_shop(session: Session, shop: list[str]) -> list[str]:
     return list(shop)
 
 
+def _series(words: list[str]) -> str:
+    return words[0] if len(words) == 1 else f"{', '.join(words[:-1])} and {words[-1]}"
+
+
+def _require_wanted(data: MarketData, server: str, crops: list[dict[str, Any]]) -> None:
+    groups = wanted_groups(data, server)
+    listed = {crop["id"] for crop in crops}
+    if not listed or not groups or any(listed.issuperset(group) for group in groups):
+        return
+
+    def names(keys: list[str]) -> str:
+        return _series([data.crops[key].name["eng"] for key in keys])
+
+    closest = max(groups, key=lambda group: len(listed.intersection(group)))
+    missing = [key for key in closest if key not in listed]
+    wants = " or ".join(names(group) for group in groups)
+    raise Invalid(f"Add the price for {names(missing)} too: this week's market wants {wants}.")
+
+
 def check_listing(
     session: Session,
     *,
@@ -393,6 +434,7 @@ def check_listing(
     )
     if not checked.crops and not checked.shop:
         raise Invalid("Add at least one crop price or shop item.")
+    _require_wanted(market_data(session), server, checked.crops)
     return checked
 
 
@@ -438,7 +480,145 @@ def store_listing(session: Session, owner: Owner, checked: CheckedListing) -> Ma
     listing.saved_at = now
     listing.expires_at = now + timedelta(hours=LISTING_HOURS)
     session.flush()
+    _record_history(session, listing)
     return listing
+
+
+def planet_hash(server: str, star_code: str) -> str:
+    secret = get_settings().secret_key.encode()
+    return hmac.new(
+        secret, f"market-planet:{server}:{star_code}".encode(), hashlib.sha256
+    ).hexdigest()
+
+
+def _record_history(session: Session, listing: MarketListing) -> None:
+    server, seen = listing.server, listing.saved_at
+    priced, stocked = last_price_change(server, seen), last_reset(server, seen)
+    sightings = [("crop", crop["id"], crop["price"], priced) for crop in listing.crops]
+    sightings += [("shop", key, None, stocked) for key in listing.shop]
+    if not sightings:
+        return
+    planet = planet_hash(server, listing.star_code)
+    rows = insert(MarketObservation).values(
+        [
+            {
+                "id": uuid.uuid4(),
+                "server": server,
+                "kind": kind,
+                "item": item,
+                "price": price,
+                "window_start": window,
+                "planet_hash": planet,
+                "observed_at": seen,
+            }
+            for kind, item, price, window in sightings
+        ]
+    )
+    session.execute(
+        rows.on_conflict_do_update(
+            constraint="uq_market_history_sighting",
+            set_={"price": rows.excluded.price, "observed_at": rows.excluded.observed_at},
+        )
+    )
+
+
+def _forget_current_history(session: Session, server: str, star_code: str) -> None:
+    now = datetime.now(UTC)
+    current = or_(
+        and_(
+            MarketObservation.kind == "crop",
+            MarketObservation.window_start == last_price_change(server, now),
+        ),
+        and_(
+            MarketObservation.kind == "shop",
+            MarketObservation.window_start == last_reset(server, now),
+        ),
+    )
+    session.execute(
+        delete(MarketObservation).where(
+            MarketObservation.server == server,
+            MarketObservation.planet_hash == planet_hash(server, star_code),
+            current,
+        )
+    )
+
+
+def history(
+    session: Session,
+    actor: Actor,
+    *,
+    server: str | None = None,
+    kind: str | None = None,
+    item: str | None = None,
+    since: datetime | None = None,
+    until: datetime | None = None,
+    limit: int = HISTORY_LIMIT,
+) -> dict[str, Any]:
+    require_admin(actor)
+    wanted = []
+    if server:
+        wanted.append(MarketObservation.server == server)
+    if kind:
+        wanted.append(MarketObservation.kind == kind)
+    if item:
+        wanted.append(MarketObservation.item == item)
+    if since is not None:
+        wanted.append(MarketObservation.observed_at >= since)
+    if until is not None:
+        wanted.append(MarketObservation.observed_at <= until)
+
+    found = session.scalars(
+        select(MarketObservation)
+        .where(*wanted)
+        .order_by(MarketObservation.observed_at.desc(), MarketObservation.id)
+        .limit(limit + 1)
+    ).all()
+    median = func.percentile_cont(0.5).within_group(MarketObservation.price)
+    windows = session.execute(
+        select(
+            MarketObservation.server,
+            MarketObservation.item,
+            MarketObservation.window_start,
+            func.min(MarketObservation.price),
+            median,
+            func.max(MarketObservation.price),
+            func.count(),
+        )
+        .where(*wanted, MarketObservation.kind == "crop")
+        .group_by(MarketObservation.server, MarketObservation.item, MarketObservation.window_start)
+        .order_by(
+            MarketObservation.window_start.desc(), MarketObservation.server, MarketObservation.item
+        )
+        .limit(HISTORY_WINDOWS)
+    ).all()
+    return {
+        "rows": [
+            {
+                "server": row.server,
+                "kind": row.kind,
+                "item": row.item,
+                "price": row.price,
+                "window": _stamp(row.window_start),
+                "observedAt": _stamp(row.observed_at),
+                "planet": row.planet_hash[:16],
+            }
+            for row in found[:limit]
+        ],
+        "limit": limit,
+        "more": len(found) > limit,
+        "cropWindows": [
+            {
+                "server": place,
+                "item": crop,
+                "window": _stamp(window),
+                "min": low,
+                "median": float(middle),
+                "max": high,
+                "planets": planets,
+            }
+            for place, crop, window, low, middle, high, planets in windows
+        ],
+    }
 
 
 def delete_listings(session: Session, owners: list[Owner]) -> None:
@@ -629,6 +809,7 @@ def remove_listing(session: Session, actor: Actor, listing_id: uuid.UUID) -> Non
     owner = Owner(listing.user_id, listing.token_hash, listing.owner_ref_hash)
     account = f" {listing.user_id}" if listing.user_id else ""
     star_code = listing.star_code
+    _forget_current_history(session, listing.server, star_code)
     session.delete(listing)
     session.flush()
     logger.warning(

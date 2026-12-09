@@ -4,7 +4,7 @@ from datetime import UTC, datetime, timedelta
 import pytest
 from sqlalchemy import select, update
 
-from app.models import MarketListing, User
+from app.models import MarketListing, MarketObservation, User
 from app.services import market, push
 from app.services.editing import SCOPE_COLLECTIONS, SCOPE_MARKET
 from app.services.importer import import_data
@@ -34,11 +34,12 @@ def grown(key, name, visibility="public"):
     }
 
 
-def species(key, name, low, high, ref=None):
+def species(key, name, low, high, ref=None, icon=None):
     cell = {"name": {"eng": name, "jpn": f"{name}のなまえ", "chs": f"{name}-chs"}}
     if ref:
         cell["ref"] = ref
-    return {"key": key, "crop": [cell], "base": low * 2, "min": low, "max": high}
+    crop = {"key": key, "crop": [cell], "base": low * 2, "min": low, "max": high}
+    return {**crop, "icon": icon} if icon else crop
 
 
 def wanted_period(start, end, *groups):
@@ -74,6 +75,20 @@ def section(section_id, rows):
     return {"id": section_id, "title": {"eng": section_id}, "columns": [], "rows": rows}
 
 
+PUMPKIN_ICON = "https://cdn.miracleparade.com/icons/market/pumpkin.webp"
+WANTED_NOW = {
+    "seasons": [],
+    "market": [
+        wanted_period(
+            "2020-01-08T06:00:00",
+            "2999-01-01T05:59:59",
+            ["Wheat", "Pumpkin", "Unknown Crop"],
+            ["Wheat", "Tomato"],
+            ["Wheat", "Tomato"],
+        ),
+    ],
+}
+
 MARKET_DATA = {
     "format": 1,
     "entities": [
@@ -96,9 +111,16 @@ MARKET_DATA = {
                     "crops",
                     [
                         species("tomato", "Tomato", 12, 48, "crop.tomato"),
-                        species("pumpkin", "Pumpkin", 25, 100),
-                        species("wheat", "Wheat", 6, 24, "forage.wheat"),
-                        species("berry", "Secret Berry", 10, 40, "crop.secret-berry"),
+                        species("pumpkin", "Pumpkin", 25, 100, icon=PUMPKIN_ICON),
+                        species("wheat", "Wheat", 6, 24, "forage.wheat", icon=PUMPKIN_ICON),
+                        species(
+                            "berry",
+                            "Secret Berry",
+                            10,
+                            40,
+                            "crop.secret-berry",
+                            icon="https://elsewhere.example.com/icons/berry.webp",
+                        ),
                         {"key": "Bad Key", "crop": [{"name": {"eng": "Bad"}}], "min": 1, "max": 2},
                         {
                             "key": "upside-down",
@@ -115,13 +137,6 @@ MARKET_DATA = {
             "seasons": [],
             "market": [
                 wanted_period("2020-01-01T06:00:00", "2020-01-08T05:59:59", ["Pumpkin"]),
-                wanted_period(
-                    "2020-01-08T06:00:00",
-                    "2999-01-01T05:59:59",
-                    ["Wheat", "Pumpkin", "Unknown Crop"],
-                    ["Wheat", "Tomato"],
-                    ["Wheat", "Tomato"],
-                ),
                 {"start": "soon", "end": "later", "groups": []},
             ],
         },
@@ -149,6 +164,11 @@ MARKET_DATA = {
 @pytest.fixture()
 def stocked(db):
     import_data(db, MARKET_DATA)
+    db.commit()
+
+
+def open_market(db, calendar=WANTED_NOW):
+    import_data(db, {"format": 1, "entities": [], "datasets": {"calendar": calendar}})
     db.commit()
 
 
@@ -400,7 +420,9 @@ def test_range_edges_forage_crops_and_offer_items_are_accepted(anon, stocked):
     assert post(anon, ip="10.0.0.8", shop=[]).status_code == 200
 
 
-def test_the_catalog_lists_what_can_be_posted(anon, stocked):
+def test_the_catalog_lists_what_can_be_posted(anon, db, stocked):
+    assert anon.get(f"{BASE}/catalog").json()["servers"]["europe"]["wanted"] == []
+    open_market(db)
     catalog = anon.get(f"{BASE}/catalog").json()
     assert [crop["id"] for crop in catalog["crops"]] == ["tomato", "pumpkin", "wheat", "berry"]
     tomato, pumpkin, _wheat, berry = catalog["crops"]
@@ -413,12 +435,15 @@ def test_the_catalog_lists_what_can_be_posted(anon, stocked):
             "slug": "tomato",
             "icon": "https://cdn.example.com/icons/crop.tomato.webp",
         },
+        "icon": "https://cdn.example.com/icons/crop.tomato.webp",
         "base": 24,
         "min": 12,
         "max": 48,
     }
     assert pumpkin["entity"] is None and (pumpkin["min"], pumpkin["max"]) == (25, 100)
-    assert berry["entity"] is None
+    assert pumpkin["icon"] == PUMPKIN_ICON
+    assert _wheat["icon"] == "https://cdn.example.com/icons/forage.wheat.webp"
+    assert berry["entity"] is None and berry["icon"] is None
     assert {item["id"]: item["price"] for item in catalog["shop"]} == {
         "furniture.star-lamp": 300,
         "furniture.cloud-sofa": 900,
@@ -522,12 +547,13 @@ def test_the_board_ranks_prices_and_counts_planets(anon, db, stocked):
         ("BBBB-2", "Ben", 48, ["furniture.star-lamp", "furniture.cloud-sofa"]),
         ("CCCC-3", "", 12, []),
     ]
+    open_market(db)
     for index, (code, name, price, shop) in enumerate(posts):
-        crops = [{"id": "tomato", "price": price}]
+        crops = [{"id": "tomato", "price": price}, {"id": "wheat", "price": 6}]
         if index == 0:
             crops.append({"id": "pumpkin", "price": 50})
         assert post(anon, ip=f"10.0.0.{index}", starCode=code, name=name, crops=crops, shop=shop)
-    post(anon, ip="10.0.0.7", server="asia", starCode="ASIA-1")
+    assert post(anon, ip="10.0.0.7", server="asia", starCode="ASIA-1", crops=[])
 
     today = board(anon, langs="jpn")
     assert today["server"] == "europe" and today["planets"] == 3
@@ -537,7 +563,9 @@ def test_the_board_ranks_prices_and_counts_planets(anon, db, stocked):
     assert today["shopSince"] < today["now"] < today["shopUntil"]
 
     assert today["wanted"] == [["wheat", "pumpkin"], ["wheat", "tomato"]]
-    tomato, pumpkin = today["crops"]
+    tomato, pumpkin, wheat = today["crops"]
+    assert (wheat["id"], wheat["best"], wheat["planets"]) == ("wheat", 6, 3)
+    assert (tomato["icon"], pumpkin["icon"]) == (tomato["entity"]["icon"], PUMPKIN_ICON)
     assert (tomato["id"], tomato["best"], tomato["planets"]) == ("tomato", 48, 3)
     assert (tomato["min"], tomato["max"], tomato["base"], tomato["wanted"]) == (12, 48, 24, True)
     assert tomato["entity"] == {
@@ -682,8 +710,7 @@ def test_wanted_crops_follow_the_calendar_and_sort_first(anon, db, stocked):
         "seasons": [],
         "market": [wanted_period("2020-01-01T06:00:00", "2999-01-01T05:59:59", ["Wheat"])],
     }
-    import_data(db, {"format": 1, "entities": [], "datasets": {"calendar": calendar}})
-    db.commit()
+    open_market(db, calendar)
     crops = [{"id": "tomato", "price": 48}, {"id": "wheat", "price": 6}]
     assert post(anon, crops=crops).status_code == 200
     today = board(anon)
@@ -750,3 +777,208 @@ def test_without_the_crop_dataset_the_catalog_is_empty(anon, db):
 def test_an_empty_database_still_answers(anon):
     assert anon.get(f"{BASE}/catalog").json()["crops"] == []
     assert board(anon)["planets"] == 0
+
+
+def test_sharing_prices_needs_every_wanted_crop_of_one_group(anon, db, stocked):
+    open_market(db)
+    tomato = {"id": "tomato", "price": 40}
+    wheat = {"id": "wheat", "price": 12}
+    pumpkin = {"id": "pumpkin", "price": 60}
+
+    alone = post(anon, crops=[tomato])
+    assert alone.status_code == 422
+    assert alone.json()["detail"] == (
+        "Add the price for Wheat too: "
+        "this week's market wants Wheat and Pumpkin or Wheat and Tomato."
+    )
+    shared = post(anon, crops=[wheat])
+    assert shared.status_code == 422
+    assert shared.json()["detail"].startswith("Add the price for Pumpkin too: ")
+    assert listed(anon) == []
+
+    assert post(anon, ip="10.0.0.1", crops=[tomato, wheat]).status_code == 200
+    assert post(anon, ip="10.0.0.2", crops=[wheat, pumpkin]).status_code == 200
+    assert post(anon, ip="10.0.0.3", crops=[pumpkin, tomato, wheat]).status_code == 200
+    assert post(anon, ip="10.0.0.4", crops=[]).status_code == 200
+
+
+def test_the_missing_crop_message_names_them_all(anon, db, stocked):
+    calendar = {
+        "seasons": [],
+        "market": [
+            wanted_period(
+                "2020-01-01T06:00:00", "2999-01-01T05:59:59", ["Tomato", "Pumpkin", "Wheat"]
+            )
+        ],
+    }
+    open_market(db, calendar)
+    one = post(anon, crops=[{"id": "pumpkin", "price": 60}])
+    assert one.json()["detail"] == (
+        "Add the price for Tomato and Wheat too: "
+        "this week's market wants Tomato, Pumpkin and Wheat."
+    )
+    two = post(anon, crops=[{"id": "pumpkin", "price": 60}, {"id": "tomato", "price": 20}])
+    assert two.json()["detail"] == (
+        "Add the price for Wheat too: this week's market wants Tomato, Pumpkin and Wheat."
+    )
+    extra_only = post(anon, crops=[{"id": "berry", "price": 20}])
+    assert extra_only.status_code == 422
+    assert "Tomato, Pumpkin and Wheat too" in extra_only.json()["detail"]
+
+
+def test_stored_listings_are_left_alone_when_the_wanted_crops_change(anon, db, stocked):
+    saved = post(anon).json()
+    open_market(db)
+    assert listed(anon)[0]["crops"] == LISTING["crops"]
+    assert mine(anon, saved["token"])["crops"] == LISTING["crops"]
+    assert post(anon, token=saved["token"]).status_code == 422
+
+
+def history_rows(db):
+    rows = db.scalars(select(MarketObservation).order_by(MarketObservation.item)).all()
+    return [(row.server, row.kind, row.item, row.price) for row in rows]
+
+
+def test_a_save_is_recorded_in_the_history_without_the_star_code(anon, db, stocked):
+    saved = post(anon, name="Mochi").json()
+    assert history_rows(db) == [
+        ("europe", "shop", "furniture.star-lamp", None),
+        ("europe", "crop", "tomato", 40),
+    ]
+    crop, shop = db.scalars(select(MarketObservation).order_by(MarketObservation.kind)).all()
+    now = datetime.now(UTC)
+    assert crop.window_start == market.last_price_change("europe", now)
+    assert shop.window_start == market.last_reset("europe", now)
+    assert crop.planet_hash == shop.planet_hash == market.planet_hash("europe", "ABCD-1234")
+    assert crop.planet_hash != market.planet_hash("asia", "ABCD-1234")
+    stored = " ".join(
+        str(value)
+        for row in (crop, shop)
+        for value in (row.server, row.kind, row.item, row.planet_hash)
+    )
+    for secret in ("ABCD-1234", "Mochi", saved["token"]):
+        assert secret not in stored
+
+
+def test_history_keeps_one_row_per_planet_item_and_window(anon, db, stocked, monkeypatch):
+    token = post(anon).json()["token"]
+    post(anon, token=token, crops=[{"id": "tomato", "price": 44}])
+    post(anon, ip="10.0.0.2", crops=[{"id": "tomato", "price": 41}], shop=[])
+    assert history_rows(db) == [
+        ("europe", "shop", "furniture.star-lamp", None),
+        ("europe", "crop", "tomato", 41),
+    ]
+    post(anon, ip="10.0.0.3", starCode="OTHER-1", crops=[{"id": "tomato", "price": 20}], shop=[])
+    assert len(history_rows(db)) == 3
+
+    later = datetime.now(UTC) + timedelta(hours=9)
+    monkeypatch.setattr(market, "last_price_change", lambda server, at=None: later)
+    monkeypatch.setattr(market, "last_reset", lambda server, at=None: later)
+    post(anon, token=token, crops=[{"id": "tomato", "price": 30}])
+    rows = history_rows(db)
+    assert len(rows) == 5
+    assert sorted(price for _, kind, _, price in rows if kind == "crop") == [20, 30, 41]
+    assert sum(1 for _, kind, _, _ in rows if kind == "shop") == 2
+
+
+def test_history_survives_delete_and_expiry_but_not_an_admin_removal(anon, login, db, stocked):
+    kept = post(anon, ip="10.0.0.1").json()
+    junk = post(anon, ip="10.0.0.2", starCode="JUNK-0001").json()
+    assert len(history_rows(db)) == 4
+    removed = login("admin").post(f"{BASE}/listings/{junk['listing']['id']}/remove")
+    assert removed.status_code == 200, removed.text
+    rows = db.scalars(select(MarketObservation)).all()
+    assert len(rows) == 2
+    assert {row.planet_hash for row in rows} == {market.planet_hash("europe", "ABCD-1234")}
+
+    anon.post(f"{BASE}/mine/delete", headers={TOKEN: kept["token"]})
+    assert listed(anon) == [] and len(history_rows(db)) == 2
+    post(anon, ip="10.0.0.3", starCode="THIRD-0001", crops=[], shop=["clothing.straw-hat"])
+    db.execute(update(MarketListing).values(expires_at=datetime.now(UTC) - timedelta(hours=1)))
+    db.commit()
+    post(anon, ip="10.0.0.4", starCode="FOURTH-001", crops=[], shop=["clothing.straw-hat"])
+    assert len(db.scalars(select(MarketListing)).all()) == 1
+    assert len(history_rows(db)) == 4
+
+
+def test_admins_read_the_history_with_filters_and_crop_windows(anon, login, db, stocked):
+    post(anon, ip="10.0.0.1", starCode="AAAA-1", crops=[{"id": "tomato", "price": 20}])
+    post(anon, ip="10.0.0.2", starCode="BBBB-2", crops=[{"id": "tomato", "price": 40}])
+    post(anon, ip="10.0.0.3", starCode="CCCC-3", crops=[{"id": "tomato", "price": 45}], shop=[])
+    post(
+        anon, ip="10.0.0.4", starCode="DDDD-4", server="asia", crops=[], shop=["clothing.straw-hat"]
+    )
+    admin = login("admin")
+
+    everything = admin.get(f"{BASE}/history")
+    assert everything.status_code == 200, everything.text
+    body = everything.json()
+    assert len(body["rows"]) == 6 and body["more"] is False
+    assert body["limit"] == market.HISTORY_LIMIT
+    assert set(body["rows"][0]) == {
+        "server",
+        "kind",
+        "item",
+        "price",
+        "window",
+        "observedAt",
+        "planet",
+    }
+    assert all(len(row["planet"]) == 16 for row in body["rows"])
+    for secret in ("AAAA-1", "BBBB-2", "Mochi"):
+        assert secret not in everything.text
+    assert body["cropWindows"] == [
+        {
+            "server": "europe",
+            "item": "tomato",
+            "window": market.last_price_change("europe").isoformat(),
+            "min": 20,
+            "median": 40.0,
+            "max": 45,
+            "planets": 3,
+        }
+    ]
+
+    def rows(**params):
+        return admin.get(f"{BASE}/history", params=params).json()
+
+    assert len(rows(server="asia")["rows"]) == 1 and rows(server="asia")["cropWindows"] == []
+    assert {row["kind"] for row in rows(kind="shop")["rows"]} == {"shop"}
+    assert len(rows(kind="crop", item="tomato")["rows"]) == 3
+    assert rows(item="pumpkin")["rows"] == []
+    capped = rows(limit=2)
+    assert len(capped["rows"]) == 2 and capped["more"] is True
+    assert capped["cropWindows"][0]["planets"] == 3
+    tomorrow = (datetime.now(UTC) + timedelta(days=1)).isoformat()
+    yesterday = (datetime.now(UTC) - timedelta(days=1)).isoformat()
+    assert rows(**{"from": tomorrow})["rows"] == []
+    assert rows(to=yesterday)["rows"] == []
+    assert len(rows(**{"from": yesterday, "to": tomorrow})["rows"]) == 6
+    assert admin.get(f"{BASE}/history", params={"kind": "gem"}).status_code == 422
+    assert admin.get(f"{BASE}/history", params={"limit": 100000}).status_code == 422
+
+
+def test_only_admins_read_the_history(anon, login, make_bot, stocked):
+    post(anon)
+    assert anon.get(f"{BASE}/history").status_code == 401
+    assert login("member").get(f"{BASE}/history").status_code == 403
+    assert login("editor").get(f"{BASE}/history").status_code == 403
+    assert make_bot(role="admin").get(f"{BASE}/history").status_code == 403
+    assert make_bot(name="mobai", scopes=(SCOPE_MARKET,)).get(f"{BASE}/history").status_code == 403
+
+
+def test_history_does_not_leak_into_public_answers(anon, db, stocked):
+    post(anon)
+    planet = market.planet_hash("europe", "ABCD-1234")
+    public = [
+        anon.get(f"{BASE}/catalog"),
+        anon.get(f"{BASE}/listings"),
+        anon.get(f"{BASE}/board", params={"server": "europe"}),
+        anon.get("/v1"),
+    ]
+    for response in public:
+        assert response.status_code == 200
+        assert planet not in response.text and planet[:16] not in response.text
+        assert "planet_hash" not in response.text and "cropWindows" not in response.text
+    assert anon.get("/v1/market-history").status_code == 404
+    assert anon.get("/v1/datasets/market-history").status_code == 404

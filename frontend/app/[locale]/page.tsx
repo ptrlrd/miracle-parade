@@ -27,7 +27,8 @@ import type { TodayNeighbor } from "@/app/components/home/today";
 import SearchTrigger from "@/app/components/search/SearchTrigger";
 import { ChangeList, Icon } from "@/app/components/shell";
 import SiteChangeList from "@/app/components/shell/SiteChangeList";
-import { COMMUNITY_NAV, DATABASE_NAV } from "@/app/components/shell/nav";
+import { COMMUNITY_NAV, DATABASE_NAV, isNew } from "@/app/components/shell/nav";
+import { NewBadge } from "@/app/components/shell/NewBadge";
 import { SectionArt } from "@/app/components/shell/SectionArt";
 import { IconTile, LeafHeading, SectionMark } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
@@ -273,7 +274,12 @@ export default async function HomePage() {
                     className="size-12 rounded-[0.875rem] sm:size-[3.75rem] sm:rounded-tile"
                   />
                   <span className="min-w-0">
-                    <span className={tileName}>{t(`nav.${item.key}`)}</span>
+                    <span className={tileName}>
+                      {t(`nav.${item.key}`)}
+                      {isNew(item.key) && (
+                        <NewBadge label={t("nav.new")} className="ml-1.5 align-middle" />
+                      )}
+                    </span>
                     <span className={tileNote}>
                       {t(
                         `home.tileBlurb.${item.key as "market" | "systems" | "data" | "guides" | "tools" | "changelog"}`,

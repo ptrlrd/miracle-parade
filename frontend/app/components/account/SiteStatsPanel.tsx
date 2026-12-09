@@ -104,6 +104,11 @@ export function SiteStatsPanel() {
       <div>
         <h2>{t("title")}</h2>
         <p className="mt-1 text-small text-muted">{t("lead")}</p>
+        <p className="mt-1 text-small">
+          <a href="/api/editor/market/history" target="_blank" rel="noopener" className="link">
+            {t("marketHistory")}
+          </a>
+        </p>
       </div>
       {!result && <p role="status">{t("loading")}</p>}
       {result && !stats && (

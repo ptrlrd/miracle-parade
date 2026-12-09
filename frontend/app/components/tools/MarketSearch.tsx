@@ -169,7 +169,7 @@ export function MarketSearch({
               <span className="min-w-0 flex-1 leading-tight">
                 <span
                   className={cn(
-                    "block truncate text-small font-extrabold",
+                    "line-clamp-2 text-small font-extrabold break-words",
                     !hit.posted && "text-muted",
                   )}
                 >

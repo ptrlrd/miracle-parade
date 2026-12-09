@@ -37,6 +37,7 @@
     "admin": {
       "title": "Site stats",
       "lead": "Only admins see this tab. Numbers are live from the database.",
+      "marketHistory": "Market price history (JSON)",
       "loading": "Loading the numbers…",
       "failed": "The numbers could not be loaded.",
       "retry": "Try again",
@@ -176,6 +177,7 @@
     "starsea-call": "Starsea Call",
     "shops": "Shops",
     "market": "Market",
+    "new": "New",
     "systems": "Systems",
     "data": "Data",
     "guides": "Guides",
@@ -1158,7 +1160,7 @@
     },
     "marketBoard": {
       "title": "Market board",
-      "body": "A market listing stores the Star Code, server, name, crop prices and shop items you post, and is public until it expires after 24 hours or you remove it. Posting needs no account: your browser keeps an edit key for your listing, and we store only a scrambled copy of that key."
+      "body": "A market listing stores the Star Code, server, name, crop prices and shop items you post, and is public until it expires after 24 hours or you remove it. Posting needs no account: your browser keeps an edit key for your listing, and we store only a scrambled copy of that key. Posted prices and shop items are also kept without the Star Code or name, so price trends can be studied later."
     },
     "discordBot": {
       "title": "The Discord bot",
@@ -2072,8 +2074,12 @@
       "lead": "Post your Greenmarket prices and the best of today's Glenn's Goods so other players can visit. No account needed, and your listing stays up for 24 hours.",
       "open": "Share your planet",
       "cropsTitle": "Greenmarket prices",
-      "cropsHint": "Tap the crops your Greenmarket is buying and type what it pays for a regular one right now. Prices change at 12:00 and 20:00 server time.",
+      "cropsHint": "Type what your Greenmarket pays for a regular one right now. Prices change at 12:00 and 20:00 server time.",
       "cropsSearch": "Search crops",
+      "whichGroup": "Which three does your market want?",
+      "needed": "Price needed",
+      "missing": "Add the price for {crops} to share your Greenmarket prices.",
+      "shopOnly": "Only sharing shop items? Leave these empty.",
       "noCatalog": "The crop and item lists are not reachable right now.",
       "goodsTitle": "Glenn's Goods today",
       "goodsHint": "Add the items worth the trip. You do not need to list everything.",

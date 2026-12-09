@@ -13,6 +13,7 @@ from app.deps import (
     check_csrf,
     get_principal,
     read_limiter,
+    require_actor,
     require_writer_request,
     write_limiter,
 )
@@ -115,9 +116,7 @@ def listings(
     db: Session = Depends(get_session),
 ) -> dict[str, Any]:
     _limit_reads(request)
-    if since is not None and since.tzinfo is None:
-        since = since.replace(tzinfo=UTC)
-    return market.list_listings(db, server=server, entity=entity, since=since, limit=limit)
+    return market.list_listings(db, server=server, entity=entity, since=_aware(since), limit=limit)
 
 
 @router.get(
@@ -233,3 +232,30 @@ def remove(
 ) -> dict[str, Any]:
     market.remove_listing(db, actor, listing_id)
     return {"removed": str(listing_id)}
+
+
+def _aware(moment: datetime | None) -> datetime | None:
+    return moment.replace(tzinfo=UTC) if moment is not None and moment.tzinfo is None else moment
+
+
+@router.get("/history")
+def history(
+    server: Server | None = None,
+    kind: Literal["crop", "shop"] | None = None,
+    item: str | None = Query(None, pattern=ENTITY_ID),
+    since: datetime | None = Query(None, alias="from"),
+    until: datetime | None = Query(None, alias="to"),
+    limit: int = Query(market.HISTORY_LIMIT, ge=1, le=market.HISTORY_MAX),
+    actor: Actor = Depends(require_actor),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    return market.history(
+        db,
+        actor,
+        server=server,
+        kind=kind,
+        item=item,
+        since=_aware(since),
+        until=_aware(until),
+        limit=limit,
+    )

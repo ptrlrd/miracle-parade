@@ -120,6 +120,7 @@
     "starsea-call": "Gọi Thuyền",
     "shops": "Cửa hàng",
     "market": "Chợ",
+    "new": "Mới",
     "systems": "Hệ thống",
     "data": "Dữ liệu",
     "guides": "Hướng dẫn",
@@ -1013,7 +1014,7 @@
     },
     "marketBoard": {
       "title": "Bảng chợ",
-      "body": "Tin đăng trên chợ lưu Mã Trời Sao, máy chủ, tên, giá cây trồng và vật phẩm cửa hàng mà bạn đăng, và ở chế độ công khai cho đến khi hết hạn sau 24 giờ hoặc bạn gỡ bỏ. Đăng tin không cần tài khoản: trình duyệt của bạn giữ một khóa chỉnh sửa cho tin đăng, còn chúng tôi chỉ lưu bản đã mã hóa của khóa đó."
+      "body": "Tin đăng trên chợ lưu Mã Trời Sao, máy chủ, tên, giá cây trồng và vật phẩm cửa hàng mà bạn đăng, và ở chế độ công khai cho đến khi hết hạn sau 24 giờ hoặc bạn gỡ bỏ. Đăng tin không cần tài khoản: trình duyệt của bạn giữ một khóa chỉnh sửa cho tin đăng, còn chúng tôi chỉ lưu bản đã mã hóa của khóa đó. Giá và vật phẩm cửa hàng đã đăng cũng được lưu lại mà không kèm Mã Trời Sao hay tên, để sau này có thể nghiên cứu xu hướng giá."
     }
   },
   "about": {
@@ -1890,8 +1891,12 @@
       "lead": "Đăng giá Chợ Xanh và những món đáng mua nhất ở Tiệm Của Glenn hôm nay để người chơi khác ghé thăm. Không cần tài khoản, và tin đăng được giữ trong 24 giờ.",
       "open": "Chia sẻ hành tinh của bạn",
       "cropsTitle": "Giá Chợ Xanh",
-      "cropsHint": "Chạm vào những cây trồng Chợ Xanh của bạn đang thu mua và nhập giá thu mua hiện tại cho hạng thường. Giá thay đổi lúc 12:00 và 20:00 theo giờ máy chủ.",
+      "cropsHint": "Nhập giá Chợ Xanh của bạn đang thu mua cho hạng thường. Giá thay đổi lúc 12:00 và 20:00 theo giờ máy chủ.",
       "cropsSearch": "Tìm cây trồng",
+      "whichGroup": "Chợ của bạn thu mua ba loại nào?",
+      "needed": "Cần nhập giá",
+      "missing": "Hãy thêm giá của {crops} để chia sẻ giá Chợ Xanh của bạn.",
+      "shopOnly": "Chỉ chia sẻ vật phẩm cửa hàng? Hãy để trống các ô này.",
       "noCatalog": "Hiện không truy cập được danh sách cây trồng và vật phẩm.",
       "goodsTitle": "Tiệm Của Glenn hôm nay",
       "goodsHint": "Thêm những món đáng để ghé qua. Bạn không cần liệt kê hết.",
