@@ -105,6 +105,24 @@ def trade_listing_message(listing: dict[str, Any], frontend_url: str) -> dict[st
     return {"content": "\n".join(lines), "allowed_mentions": {"parse": []}}
 
 
+def question_message(question: dict[str, Any], frontend_url: str) -> dict[str, Any]:
+    lines = [
+        f"Question asked by {_plain(question['author'], 40)}: **{_plain(question['title'], 100)}**",
+        f"> {_plain(question['body'], 300)}",
+        f"Read it: {frontend_url.rstrip('/')}/tools/questions/{question['id']}",
+    ]
+    return {"content": "\n".join(lines), "allowed_mentions": {"parse": []}}
+
+
+def question_reply_message(reply: dict[str, Any], frontend_url: str) -> dict[str, Any]:
+    lines = [
+        f"Reply by {_plain(reply['author'], 40)} on **{_plain(reply['questionTitle'], 100)}**",
+        f"> {_plain(reply['body'], 300)}",
+        f"Read it: {frontend_url.rstrip('/')}/tools/questions/{reply['questionId']}",
+    ]
+    return {"content": "\n".join(lines), "allowed_mentions": {"parse": []}}
+
+
 REPORT_REASONS = {
     "wrong_price": "wrong price",
     "wrong_items": "wrong items",

@@ -217,6 +217,29 @@ export interface OwnFriendCard extends FriendCard {
   expiresOn: string;
 }
 
+export interface QuestionSummary {
+  id: string;
+  title: string;
+  author: string;
+  askedAt: string;
+  activeAt: string;
+  replies: number;
+}
+
+export interface QuestionReplyEntry {
+  id: string;
+  body: string;
+  author: string;
+  postedAt: string;
+  mine: boolean;
+}
+
+export interface QuestionThread {
+  question: QuestionSummary & { body: string; mine: boolean };
+  replies: QuestionReplyEntry[];
+  full: boolean;
+}
+
 export interface TradeListing {
   id: string;
   kind: TradeKind;
@@ -395,6 +418,20 @@ export const editorApi = {
   deleteFriendCard: () => call<{ card: null }>("POST", "/api/editor/friends/mine/delete"),
   removeFriendCard: (cardId: string) =>
     call<{ removed: string }>("POST", `/api/editor/friends/cards/${enc(cardId)}/remove`),
+  questions: (params: { q?: string; offset?: number } = {}) =>
+    call<{ questions: QuestionSummary[]; more: boolean; page: number }>(
+      "GET",
+      `/api/editor/questions/list${query(params)}`,
+    ),
+  question: (id: string) => call<QuestionThread>("GET", `/api/editor/questions/${enc(id)}`),
+  askQuestion: (body: { title: string; body: string }) =>
+    call<{ question: QuestionSummary & { body: string } }>("POST", "/api/editor/questions/ask", body),
+  replyToQuestion: (id: string, body: string) =>
+    call<{ reply: QuestionReplyEntry }>("POST", `/api/editor/questions/${enc(id)}/replies`, { body }),
+  deleteQuestion: (id: string) =>
+    call<{ deleted: string }>("POST", `/api/editor/questions/${enc(id)}/delete`),
+  deleteQuestionReply: (id: string) =>
+    call<{ deleted: string }>("POST", `/api/editor/questions/replies/${enc(id)}/delete`),
   tradeListings: (params: { kind?: string; server?: string; q?: string } = {}) =>
     call<{ listings: TradeListing[]; limit: number }>("GET", `/api/editor/trades/list${query(params)}`),
   myTradeListings: () =>

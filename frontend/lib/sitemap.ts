@@ -44,6 +44,7 @@ export const STATIC_PATHS = [
   "/tools/friend-board",
   "/tools/code-board",
   "/tools/trade-board",
+  "/tools/questions",
   "/tools/catch-records",
   "/tools/discord-bot",
   "/developers/icons",

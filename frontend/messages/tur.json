@@ -1039,6 +1039,10 @@
       "title": "Takas panosu",
       "body": "Bir takas ilanı, paylaştığın eşyayı, adedi, fiyatı, sunucuyu, Yıldız Kodunu ve notu saklar ve 7 gün sonra süresi dolana ya da sen silene kadar herkese açıktır. Discord adın ilanda gösterilmez."
     },
+    "questions": {
+      "title": "Sorular",
+      "body": "Bir soru ya da cevap yazdığın metni saklar ve sen silene kadar Discord kullanıcı adınla birlikte herkese açıktır. Bir soruyu silmek altındaki cevapları da siler."
+    },
     "catchRecords": {
       "title": "En büyük avlar",
       "body": "Bir av rekoru canlıyı, boyutu ve adının gösterilip gösterilmeyeceğini saklar. Göstermeyi seçersen Discord kullanıcı adın rekorun yanında görünür; seçmezsen rekor anonim olarak gösterilir. Rekorlarını istediğin zaman silebilirsin."
@@ -1329,6 +1333,10 @@
       "tradeBoard": {
         "title": "Takas panosu",
         "body": "Oyuncuların sattığı ve aradığı eşyalar, onlara ulaşmak için Yıldız Kodlarıyla."
+      },
+      "questions": {
+        "title": "Sorular",
+        "body": "Oyunla ilgili diğer oyunculara soru sor ve onların sorularını cevapla."
       },
       "market": {
         "title": "Pazar panosu",
@@ -2013,6 +2021,41 @@
     "priceEach": "Tanesi {price} {coin}",
     "noPrice": "Fiyat belirtilmemiş",
     "removeFailed": "İlan kaldırılamadı. Tekrar dene."
+  },
+  "questions": {
+    "title": "Sorular",
+    "pageTitle": "Petit Planet: oyunculardan sorular ve cevaplar",
+    "lead": "Oyunla ilgili diğer oyunculara soru sor ve onların sorularını cevaplamaya yardım et. Okumak için hesap gerekmez.",
+    "rules": {
+      "plain": "Yalnızca düz metin. Bağlantı, web adresi veya @ bahsetmesi olamaz.",
+      "name": "Yazdıklarının yanında Discord adın gösterilir."
+    },
+    "ask": "Soru sor",
+    "titleLabel": "Soru",
+    "bodyLabel": "Ayrıntılar",
+    "post": "Soruyu paylaş",
+    "signInAsk": "Soru sormak için Discord ile giriş yap. Discord adın sorunun yanında gösterilir.",
+    "signInReply": "Cevap yazmak için Discord ile giriş yap. Discord adın cevabının yanında gösterilir.",
+    "search": "Sorularda ara",
+    "loading": "Yükleniyor…",
+    "empty": "Henüz soru yok. İlk soruyu sen sor.",
+    "emptySearch": "Bu kelimelerle eşleşen soru yok.",
+    "askedBy": "{name} sordu, {date}",
+    "replies": "{count, plural, =0 {Cevap yok} one {# cevap} other {# cevap}}",
+    "more": "Daha fazla göster",
+    "back": "Tüm sorular",
+    "replyLabel": "Cevabın",
+    "reply": "Cevabı paylaş",
+    "noReplies": "Henüz cevap yok. İlk yardım eden sen ol.",
+    "notFound": "Bu soru yok ya da kaldırılmış.",
+    "deleteFailed": "Silinemedi. Tekrar dene.",
+    "fullThread": "Bu soru daha fazla cevap alamıyor.",
+    "errors": {
+      "title": "Sorunu yaz.",
+      "titleLong": "Soru en fazla 100 karakter olabilir.",
+      "body": "Bir şeyler yaz.",
+      "bodyLong": "Metin en fazla 1.000 karakter olabilir."
+    }
   },
   "catchRecords": {
     "title": "En büyük avlar",

@@ -7,7 +7,17 @@ from app import metrics
 from app.config import get_settings
 from app.deps import export_limiter, read_limiter
 from app.kinds import ENTITY_KINDS
-from app.routes import auth, editor, friends, market, posts, public, records, trades
+from app.routes import (
+    auth,
+    editor,
+    friends,
+    market,
+    posts,
+    public,
+    questions,
+    records,
+    trades,
+)
 from app.services.editing import ServiceError
 
 DESCRIPTION = """
@@ -123,6 +133,7 @@ def create_app() -> FastAPI:
     app.include_router(posts.router, include_in_schema=False)
     app.include_router(records.router, include_in_schema=False)
     app.include_router(trades.router, include_in_schema=False)
+    app.include_router(questions.router, include_in_schema=False)
     app.include_router(public.router, prefix="/api", include_in_schema=False)
     app.include_router(public.router, prefix="/v1")
 

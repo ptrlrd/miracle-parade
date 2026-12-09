@@ -1039,6 +1039,10 @@
       "title": "Tableau d'échanges",
       "body": "Une annonce d'échange conserve l'objet, la quantité, le prix, le serveur, le code stellaire et la note que tu publies, et reste publique jusqu'à son expiration après 7 jours ou sa suppression. Ton nom Discord n'y apparaît pas."
     },
+    "questions": {
+      "title": "Questions",
+      "body": "Une question ou une réponse conserve le texte que tu écris et reste publique, avec ton nom d'utilisateur Discord à côté, jusqu'à ce que tu la supprimes. Supprimer une question supprime aussi les réponses qui s'y trouvent."
+    },
     "catchRecords": {
       "title": "Plus grosses prises",
       "body": "Un record de prise conserve la créature, la taille et le choix d'afficher ou non ton nom. Si tu choisis de l'afficher, ton nom d'utilisateur Discord apparaît à côté du record ; sinon il est affiché comme anonyme. Tu peux supprimer tes records à tout moment."
@@ -1329,6 +1333,10 @@
       "tradeBoard": {
         "title": "Tableau d'échanges",
         "body": "Ce que les joueurs vendent et recherchent, avec les codes stellaires pour les joindre."
+      },
+      "questions": {
+        "title": "Questions",
+        "body": "Pose tes questions sur le jeu aux autres joueurs et réponds aux leurs."
       },
       "market": {
         "title": "Tableau du marché",
@@ -2013,6 +2021,41 @@
     "priceEach": "{price} {coin} l'unité",
     "noPrice": "Prix non indiqué",
     "removeFailed": "L'annonce n'a pas pu être retirée. Réessaie."
+  },
+  "questions": {
+    "title": "Questions",
+    "pageTitle": "Petit Planet : questions et réponses entre joueurs",
+    "lead": "Pose tes questions sur le jeu aux autres joueurs et aide à répondre aux leurs. La lecture ne demande aucun compte.",
+    "rules": {
+      "plain": "Texte simple uniquement. Pas de liens, d'adresses web ni de mentions @.",
+      "name": "Ton nom Discord est affiché à côté de ce que tu écris."
+    },
+    "ask": "Poser une question",
+    "titleLabel": "Question",
+    "bodyLabel": "Détails",
+    "post": "Publier la question",
+    "signInAsk": "Connecte-toi avec Discord pour poser une question. Ton nom Discord s'affiche à côté.",
+    "signInReply": "Connecte-toi avec Discord pour répondre. Ton nom Discord s'affiche à côté de ta réponse.",
+    "search": "Rechercher une question",
+    "loading": "Chargement…",
+    "empty": "Aucune question pour l'instant. Pose la première.",
+    "emptySearch": "Aucune question ne correspond à ces mots.",
+    "askedBy": "Posée par {name} le {date}",
+    "replies": "{count, plural, =0 {Aucune réponse} one {# réponse} other {# réponses}}",
+    "more": "Afficher plus",
+    "back": "Toutes les questions",
+    "replyLabel": "Ta réponse",
+    "reply": "Publier la réponse",
+    "noReplies": "Pas encore de réponse. Sois le premier à aider.",
+    "notFound": "Cette question n'existe pas ou a été retirée.",
+    "deleteFailed": "La suppression a échoué. Réessaie.",
+    "fullThread": "Cette question ne peut plus recevoir de réponses.",
+    "errors": {
+      "title": "Écris ta question.",
+      "titleLong": "La question peut faire jusqu'à 100 caractères.",
+      "body": "Écris un peu de texte.",
+      "bodyLong": "Le texte peut faire jusqu'à 1 000 caractères."
+    }
   },
   "catchRecords": {
     "title": "Plus grosses prises",
