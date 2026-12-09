@@ -1,5 +1,6 @@
 import type { Look } from "@/lib/character";
 import type { FriendCardFields } from "@/lib/friend-card";
+import type { PostFields, PostKind } from "@/lib/code-post";
 import type { MarketDashboard } from "@/lib/market-admin";
 import type { PlayerProfile } from "@/lib/player-profile";
 import type { MarketEntity, MarketListingFields } from "@/lib/market-board";
@@ -215,6 +216,15 @@ export interface OwnFriendCard extends FriendCard {
   expiresOn: string;
 }
 
+export interface CommunityPost extends PostFields {
+  id: string;
+  postedOn: string;
+}
+
+export interface OwnCommunityPost extends CommunityPost {
+  expiresOn: string;
+}
+
 export interface MarketPlanet {
   listingId: string;
   starCode: string;
@@ -343,6 +353,16 @@ export const editorApi = {
   deleteFriendCard: () => call<{ card: null }>("POST", "/api/editor/friends/mine/delete"),
   removeFriendCard: (cardId: string) =>
     call<{ removed: string }>("POST", `/api/editor/friends/cards/${enc(cardId)}/remove`),
+  communityPosts: (params: { kind?: string; server?: string } = {}) =>
+    call<{ posts: CommunityPost[]; limit: number }>("GET", `/api/editor/posts/list${query(params)}`),
+  myCommunityPosts: () =>
+    call<{ posts: Partial<Record<PostKind, OwnCommunityPost | null>> }>("GET", "/api/editor/posts/mine"),
+  saveCommunityPost: (body: PostFields) =>
+    call<{ post: OwnCommunityPost }>("POST", "/api/editor/posts/mine", body),
+  deleteCommunityPost: (kind: PostKind) =>
+    call<{ post: null }>("POST", "/api/editor/posts/mine/delete", { kind }),
+  removeCommunityPost: (postId: string) =>
+    call<{ removed: string }>("POST", `/api/editor/posts/${enc(postId)}/remove`),
   siteStats: () => call<SiteStats>("GET", "/api/editor/site-stats"),
   me: () => call<Me>("GET", "/api/me"),
   signOut: () => call<void>("POST", "/api/auth/logout"),

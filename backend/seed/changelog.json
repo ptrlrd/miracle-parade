@@ -6,6 +6,13 @@
       {
         "date": "2026-12-09",
         "title": {
+          "eng": "New Codes and groups board for blueprint codes, event invites and team-up posts"
+        },
+        "href": "/tools/code-board"
+      },
+      {
+        "date": "2026-12-09",
+        "title": {
           "eng": "Entry pages show bond levels, requests, letters and other lists as tables, and the details box has its own background"
         },
         "href": "/neighbors/yunguo"

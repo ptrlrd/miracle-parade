@@ -1031,6 +1031,10 @@
       "title": "Mural de amigos",
       "body": "Um cartão de amigo guarda o que você escreve nele e fica público até expirar ou até você apagá-lo."
     },
+    "codeBoard": {
+      "title": "Códigos e grupos",
+      "body": "Uma publicação no mural Códigos e grupos guarda o que você digita e fica pública até expirar ou você excluí-la."
+    },
     "marketBoard": {
       "title": "Mural do mercado",
       "body": "Um anúncio do mercado guarda o Código Estelar, o servidor, o nome, os preços das plantações e os itens de loja que você publica, e fica público até expirar após 24 horas ou até você removê-lo. Publicar não exige conta: seu navegador guarda uma chave de edição do seu anúncio, e nós armazenamos apenas uma cópia embaralhada dessa chave. Os preços e itens publicados também são guardados sem o Código Estelar nem o nome, para que a evolução dos preços possa ser estudada depois. Uma denúncia de anúncio guarda o motivo e a nota que você informar e uma chave embaralhada que evita denúncias repetidas, não o seu endereço nem o seu nome, e é apagada com o anúncio."
@@ -1305,6 +1309,10 @@
       "friends": {
         "title": "Mural de amigos",
         "body": "Compartilhe seu Código Estelar e encontre jogadores para adicionar no seu servidor."
+      },
+      "codeBoard": {
+        "title": "Códigos e grupos",
+        "body": "Códigos de projeto, convites de evento e buscas de grupo de outros jogadores."
       },
       "market": {
         "title": "Mural do mercado",
@@ -1892,6 +1900,63 @@
     "remove": "Remover",
     "removeYes": "Sim, remover",
     "removeFailed": "Não foi possível remover o cartão. Tente de novo."
+  },
+  "codeBoard": {
+    "title": "Códigos e grupos",
+    "pageTitle": "Petit Planet: códigos de projeto, convites de evento e busca de grupo",
+    "lead": "Compartilhe um código de projeto, um convite de evento ou um chamado para jogar junto, e veja o que outros jogadores publicaram. Ler o mural não exige conta.",
+    "rules": {
+      "one": "Uma publicação de cada tipo por conta. Publicar de novo substitui a anterior.",
+      "expires": "Códigos de projeto ficam 30 dias e buscas de grupo 7 dias. Convites de evento saem depois da data de término, ou depois de 14 dias se nenhuma for informada.",
+      "links": "Só o campo de convite aceita link, e ele precisa começar com https://. Nada de links ou menções com @ em outros lugares.",
+      "shown": "A publicação mostra só o que você digita, nunca seu nome no Discord."
+    },
+    "kinds": {
+      "blueprint": "Códigos de projeto",
+      "event": "Convites de evento",
+      "team": "Grupos"
+    },
+    "kindLabel": "Tipo de publicação",
+    "yours": {
+      "blueprint": "Seu código de projeto",
+      "event": "Seu convite de evento",
+      "team": "Sua busca de grupo"
+    },
+    "signInLead": "Entre com o Discord para publicar. Seu nome no Discord nunca aparece no mural.",
+    "name": {
+      "blueprint": "Nome do projeto",
+      "event": "Nome do evento",
+      "team": "Para que é o grupo"
+    },
+    "code": "Código de projeto",
+    "codeHint": "De 4 a 40 letras, dígitos ou hifens.",
+    "invite": "Link ou código de convite",
+    "inviteHint": "Um link começando com https://, ou o código que se digita no jogo.",
+    "endsOn": "Termina em (opcional)",
+    "post": "Publicar",
+    "update": "Atualizar minha publicação",
+    "delete": "Excluir minha publicação",
+    "saved": "Sua publicação está no mural.",
+    "deleted": "Sua publicação foi excluída.",
+    "expires": "No mural até {date}.",
+    "errors": {
+      "title": "Dê um nome à publicação.",
+      "titleLong": "O nome pode ter até 60 caracteres.",
+      "code": "Um código tem de 4 a 40 letras, dígitos ou hifens.",
+      "invite": "Digite um link começando com https://, ou um código de 4 a 40 letras, dígitos ou hifens.",
+      "date": "A data de término precisa ser hoje ou depois, no máximo 90 dias à frente."
+    },
+    "count": "{count, plural, one {# publicação} other {# publicações}}",
+    "capped": "Mostrando as {count} publicações mais recentes.",
+    "loading": "Carregando publicações…",
+    "empty": "Nada por aqui ainda. Seja o primeiro.",
+    "emptyFiltered": "Nenhuma publicação corresponde. Tente outro servidor.",
+    "openLink": "Abrir o link do convite:",
+    "ends": "Termina em {date}",
+    "copy": "Copiar o código {code}",
+    "removeFailed": "Não foi possível remover a publicação. Tente de novo.",
+    "toFriends": "Procurando jogadores para adicionar? Veja o mural de amigos.",
+    "fromFriends": "Códigos de projeto, convites de evento e buscas de grupo ficam no mural Códigos e grupos."
   },
   "marketBoard": {
     "title": "Mural do mercado",

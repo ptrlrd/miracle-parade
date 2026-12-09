@@ -1031,6 +1031,10 @@
       "title": "Tablón de amigos",
       "body": "Una tarjeta de amigo guarda lo que escribes en ella y es pública hasta que caduca o la eliminas."
     },
+    "codeBoard": {
+      "title": "Códigos y grupos",
+      "body": "Una publicación en el tablón Códigos y grupos guarda lo que escribes y es pública hasta que caduca o la borras."
+    },
     "marketBoard": {
       "title": "Tablón del mercado",
       "body": "Un anuncio del mercado guarda el código estelar, el servidor, el nombre, los precios de cultivos y los artículos de tienda que publicas, y es público hasta que caduca a las 24 horas o lo quitas. Para publicar no hace falta cuenta: tu navegador guarda una clave de edición de tu anuncio, y nosotros solo conservamos una copia cifrada de esa clave. Los precios y artículos publicados también se conservan sin el código estelar ni el nombre, para poder estudiar más adelante la evolución de los precios. Una denuncia de un anuncio guarda el motivo y la nota que indiques y una clave cifrada que evita denuncias repetidas, no tu dirección ni tu nombre, y se borra con el anuncio."
@@ -1305,6 +1309,10 @@
       "friends": {
         "title": "Tablón de amigos",
         "body": "Comparte tu código estelar y encuentra jugadores para añadir en tu servidor."
+      },
+      "codeBoard": {
+        "title": "Códigos y grupos",
+        "body": "Códigos de plano, invitaciones a eventos y búsquedas de grupo de otros jugadores."
       },
       "market": {
         "title": "Tablón del mercado",
@@ -1892,6 +1900,63 @@
     "remove": "Quitar",
     "removeYes": "Sí, quitarla",
     "removeFailed": "No se pudo quitar la tarjeta. Inténtalo de nuevo."
+  },
+  "codeBoard": {
+    "title": "Códigos y grupos",
+    "pageTitle": "Petit Planet: códigos de plano, invitaciones a eventos y búsqueda de grupo",
+    "lead": "Comparte un código de plano, una invitación a un evento o una búsqueda de compañeros, y mira lo que han publicado otros jugadores. Leer el tablón no requiere cuenta.",
+    "rules": {
+      "one": "Una publicación de cada tipo por cuenta. Publicar de nuevo la sustituye.",
+      "expires": "Los códigos de plano duran 30 días y las búsquedas de grupo 7 días. Las invitaciones se retiran tras su fecha de fin, o a los 14 días si no se indica ninguna.",
+      "links": "Solo el campo de invitación admite un enlace, y debe empezar por https://. Nada de enlaces ni menciones con @ en otros campos.",
+      "shown": "Una publicación solo muestra lo que escribes, nunca tu nombre de Discord."
+    },
+    "kinds": {
+      "blueprint": "Códigos de plano",
+      "event": "Invitaciones",
+      "team": "Grupos"
+    },
+    "kindLabel": "Tipo de publicación",
+    "yours": {
+      "blueprint": "Tu código de plano",
+      "event": "Tu invitación",
+      "team": "Tu búsqueda de grupo"
+    },
+    "signInLead": "Inicia sesión con Discord para publicar. Tu nombre de Discord nunca se muestra en el tablón.",
+    "name": {
+      "blueprint": "Nombre del plano",
+      "event": "Nombre del evento",
+      "team": "Para qué es el grupo"
+    },
+    "code": "Código de plano",
+    "codeHint": "De 4 a 40 letras, dígitos o guiones.",
+    "invite": "Enlace o código de invitación",
+    "inviteHint": "Un enlace que empiece por https://, o el código que se introduce en el juego.",
+    "endsOn": "Termina el (opcional)",
+    "post": "Publicar",
+    "update": "Actualizar mi publicación",
+    "delete": "Borrar mi publicación",
+    "saved": "Tu publicación está en el tablón.",
+    "deleted": "Tu publicación se ha borrado.",
+    "expires": "En el tablón hasta el {date}.",
+    "errors": {
+      "title": "Ponle un nombre a la publicación.",
+      "titleLong": "El nombre puede tener hasta 60 caracteres.",
+      "code": "Un código tiene de 4 a 40 letras, dígitos o guiones.",
+      "invite": "Escribe un enlace que empiece por https://, o un código de 4 a 40 letras, dígitos o guiones.",
+      "date": "La fecha de fin debe ser hoy o posterior, y como mucho dentro de 90 días."
+    },
+    "count": "{count, plural, one {# publicación} other {# publicaciones}}",
+    "capped": "Se muestran las {count} publicaciones más recientes.",
+    "loading": "Cargando publicaciones…",
+    "empty": "Aún no hay nada aquí. Sé el primero.",
+    "emptyFiltered": "Ninguna publicación coincide. Prueba con otro servidor.",
+    "openLink": "Abrir el enlace de invitación:",
+    "ends": "Termina el {date}",
+    "copy": "Copiar el código {code}",
+    "removeFailed": "No se pudo quitar la publicación. Inténtalo de nuevo.",
+    "toFriends": "¿Buscas jugadores para añadir? Mira el tablón de amigos.",
+    "fromFriends": "Los códigos de plano, invitaciones y búsquedas de grupo están en el tablón Códigos y grupos."
   },
   "marketBoard": {
     "title": "Tablón del mercado",

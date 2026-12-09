@@ -74,6 +74,23 @@ def friend_card_message(card: dict[str, Any], frontend_url: str) -> dict[str, An
     return {"content": "\n".join(lines), "allowed_mentions": {"parse": []}}
 
 
+POST_KINDS = {"blueprint": "Blueprint code", "event": "Event invite", "team": "Team-up post"}
+
+
+def community_post_message(post: dict[str, Any], frontend_url: str) -> dict[str, Any]:
+    lines = [f"{POST_KINDS.get(post['kind'], 'Post')} saved: **{_plain(post['title'], 60)}**."]
+    if post["code"]:
+        lines.append(f"Code `{_plain(post['code'], 40)}`.")
+    if post["link"]:
+        lines.append(f"Link: <{_plain(post['link'], 200)}>")
+    if post["starCode"]:
+        lines.append(f"{post['server']}, Star Code `{_plain(post['starCode'], 30)}`.")
+    if post["note"]:
+        lines.append(f"> {_plain(post['note'])}")
+    lines.append(f"See the board: {frontend_url.rstrip('/')}/tools/code-board")
+    return {"content": "\n".join(lines), "allowed_mentions": {"parse": []}}
+
+
 REPORT_REASONS = {
     "wrong_price": "wrong price",
     "wrong_items": "wrong items",

@@ -1031,6 +1031,10 @@
       "title": "Bacheca amici",
       "body": "Una scheda amico conserva ciò che ci scrivi ed è pubblica finché non scade o non la elimini."
     },
+    "codeBoard": {
+      "title": "Codici e gruppi",
+      "body": "Un post sulla bacheca Codici e gruppi conserva ciò che scrivi ed è pubblico finché non scade o non lo elimini."
+    },
     "marketBoard": {
       "title": "Bacheca del mercato",
       "body": "Un annuncio del mercato conserva il Codice stellare, il server, il nome, i prezzi delle colture e gli oggetti del negozio che pubblichi, ed è pubblico finché non scade dopo 24 ore o non lo rimuovi. Per pubblicare non serve un account: il tuo browser conserva una chiave di modifica del tuo annuncio, e noi ne salviamo solo una copia cifrata. I prezzi e gli oggetti pubblicati vengono conservati anche senza Codice stellare né nome, per poter studiare in seguito l'andamento dei prezzi. Una segnalazione di un annuncio conserva il motivo e la nota che indichi e una chiave cifrata che evita segnalazioni ripetute, non il tuo indirizzo né il tuo nome, e viene eliminata con l'annuncio."
@@ -1305,6 +1309,10 @@
       "friends": {
         "title": "Bacheca amici",
         "body": "Condividi il tuo Codice stellare e trova giocatori da aggiungere sul tuo server."
+      },
+      "codeBoard": {
+        "title": "Codici e gruppi",
+        "body": "Codici progetto, inviti agli eventi e ricerche di gruppo degli altri giocatori."
       },
       "market": {
         "title": "Bacheca del mercato",
@@ -1892,6 +1900,63 @@
     "remove": "Rimuovi",
     "removeYes": "Sì, rimuovila",
     "removeFailed": "Non è stato possibile rimuovere la scheda. Riprova."
+  },
+  "codeBoard": {
+    "title": "Codici e gruppi",
+    "pageTitle": "Petit Planet: codici progetto, inviti agli eventi e ricerca di gruppo",
+    "lead": "Condividi un codice progetto, un invito a un evento o una ricerca di compagni, e guarda cosa hanno pubblicato gli altri giocatori. Per leggere non serve un account.",
+    "rules": {
+      "one": "Un post per tipo per ogni account. Pubblicare di nuovo lo sostituisce.",
+      "expires": "I codici progetto restano 30 giorni e le ricerche di gruppo 7 giorni. Gli inviti spariscono dopo la data di fine, o dopo 14 giorni se non è indicata.",
+      "links": "Solo il campo dell'invito accetta un link, e deve iniziare con https://. Niente link o menzioni @ altrove.",
+      "shown": "Un post mostra solo ciò che scrivi, mai il tuo nome Discord."
+    },
+    "kinds": {
+      "blueprint": "Codici progetto",
+      "event": "Inviti agli eventi",
+      "team": "Gruppi"
+    },
+    "kindLabel": "Tipo di post",
+    "yours": {
+      "blueprint": "Il tuo codice progetto",
+      "event": "Il tuo invito",
+      "team": "La tua ricerca di gruppo"
+    },
+    "signInLead": "Accedi con Discord per pubblicare. Il tuo nome Discord non compare mai sulla bacheca.",
+    "name": {
+      "blueprint": "Nome del progetto",
+      "event": "Nome dell'evento",
+      "team": "A cosa serve il gruppo"
+    },
+    "code": "Codice progetto",
+    "codeHint": "Da 4 a 40 lettere, cifre o trattini.",
+    "invite": "Link o codice invito",
+    "inviteHint": "Un link che inizia con https://, o il codice da inserire nel gioco.",
+    "endsOn": "Termina il (facoltativo)",
+    "post": "Pubblica",
+    "update": "Aggiorna il mio post",
+    "delete": "Elimina il mio post",
+    "saved": "Il tuo post è sulla bacheca.",
+    "deleted": "Il tuo post è stato eliminato.",
+    "expires": "Sulla bacheca fino al {date}.",
+    "errors": {
+      "title": "Dai un nome al post.",
+      "titleLong": "Il nome può avere fino a 60 caratteri.",
+      "code": "Un codice ha da 4 a 40 lettere, cifre o trattini.",
+      "invite": "Inserisci un link che inizia con https://, o un codice da 4 a 40 lettere, cifre o trattini.",
+      "date": "La data di fine deve essere oggi o successiva, al massimo tra 90 giorni."
+    },
+    "count": "{count, plural, one {# post} other {# post}}",
+    "capped": "Vengono mostrati i {count} post più recenti.",
+    "loading": "Caricamento dei post…",
+    "empty": "Qui non c'è ancora niente. Pubblica tu per primo.",
+    "emptyFiltered": "Nessun post corrisponde. Prova un altro server.",
+    "openLink": "Apri il link d'invito:",
+    "ends": "Termina il {date}",
+    "copy": "Copia il codice {code}",
+    "removeFailed": "Non è stato possibile rimuovere il post. Riprova.",
+    "toFriends": "Cerchi giocatori da aggiungere? Vai alla bacheca amici.",
+    "fromFriends": "Codici progetto, inviti e ricerche di gruppo sono nella bacheca Codici e gruppi."
   },
   "marketBoard": {
     "title": "Bacheca del mercato",

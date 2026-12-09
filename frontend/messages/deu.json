@@ -1031,6 +1031,10 @@
       "title": "Freunde-Pinnwand",
       "body": "Eine Freundeskarte speichert, was du darauf schreibst, und ist öffentlich, bis sie abläuft oder du sie löschst."
     },
+    "codeBoard": {
+      "title": "Codes und Gruppen",
+      "body": "Ein Beitrag auf dem Brett „Codes und Gruppen“ speichert, was du eintippst, und ist öffentlich, bis er abläuft oder du ihn löschst."
+    },
     "marketBoard": {
       "title": "Marktbrett",
       "body": "Ein Markteintrag speichert den Sternencode, den Server, den Namen, die Feldfruchtpreise und die Ladenartikel, die du postest, und ist öffentlich, bis er nach 24 Stunden abläuft oder du ihn entfernst. Zum Posten brauchst du kein Konto: Dein Browser bewahrt einen Bearbeitungsschlüssel für deinen Eintrag auf, und wir speichern nur eine verschlüsselte Kopie dieses Schlüssels. Gepostete Preise und Ladenartikel werden außerdem ohne Sternencode und Namen aufbewahrt, damit sich Preisverläufe später auswerten lassen. Eine Meldung zu einem Eintrag speichert den angegebenen Grund, die Notiz und einen verschlüsselten Schlüssel gegen Mehrfachmeldungen, nicht deine Adresse oder deinen Namen, und wird mit dem Eintrag gelöscht."
@@ -1305,6 +1309,10 @@
       "friends": {
         "title": "Freunde-Pinnwand",
         "body": "Teile deinen Sternencode und finde Spieler auf deinem Server."
+      },
+      "codeBoard": {
+        "title": "Codes und Gruppen",
+        "body": "Bauplan-Codes, Event-Einladungen und Gruppensuchen anderer Spieler."
       },
       "market": {
         "title": "Marktbrett",
@@ -1892,6 +1900,63 @@
     "remove": "Entfernen",
     "removeYes": "Ja, entfernen",
     "removeFailed": "Die Karte konnte nicht entfernt werden. Versuch es noch einmal."
+  },
+  "codeBoard": {
+    "title": "Codes und Gruppen",
+    "pageTitle": "Petit Planet: Bauplan-Codes, Event-Einladungen und Gruppensuche",
+    "lead": "Teile einen Bauplan-Code, eine Event-Einladung oder eine Suche nach Mitspielern und sieh dir an, was andere gepostet haben. Lesen geht ohne Konto.",
+    "rules": {
+      "one": "Ein Beitrag je Art pro Konto. Ein neuer Beitrag ersetzt den alten.",
+      "expires": "Bauplan-Codes bleiben 30 Tage, Gruppensuchen 7 Tage. Event-Einladungen verschwinden nach ihrem Enddatum oder nach 14 Tagen, wenn keins angegeben ist.",
+      "links": "Nur das Feld für die Event-Einladung nimmt einen Link an, und er muss mit https:// beginnen. Sonst nirgends Links oder @-Erwähnungen.",
+      "shown": "Ein Beitrag zeigt nur, was du eintippst, nie deinen Discord-Namen."
+    },
+    "kinds": {
+      "blueprint": "Bauplan-Codes",
+      "event": "Event-Einladungen",
+      "team": "Gruppensuche"
+    },
+    "kindLabel": "Art des Beitrags",
+    "yours": {
+      "blueprint": "Dein Bauplan-Code",
+      "event": "Deine Event-Einladung",
+      "team": "Deine Gruppensuche"
+    },
+    "signInLead": "Melde dich mit Discord an, um zu posten. Dein Discord-Name wird auf dem Brett nie angezeigt.",
+    "name": {
+      "blueprint": "Name des Bauplans",
+      "event": "Name des Events",
+      "team": "Wofür die Gruppe ist"
+    },
+    "code": "Bauplan-Code",
+    "codeHint": "4 bis 40 Buchstaben, Ziffern oder Bindestriche.",
+    "invite": "Link oder Einladungscode",
+    "inviteHint": "Ein Link, der mit https:// beginnt, oder der Code, den man im Spiel eingibt.",
+    "endsOn": "Endet am (optional)",
+    "post": "Posten",
+    "update": "Meinen Beitrag aktualisieren",
+    "delete": "Meinen Beitrag löschen",
+    "saved": "Dein Beitrag steht auf dem Brett.",
+    "deleted": "Dein Beitrag wurde gelöscht.",
+    "expires": "Bis {date} auf dem Brett.",
+    "errors": {
+      "title": "Gib dem Beitrag einen Namen.",
+      "titleLong": "Der Name darf bis zu 60 Zeichen lang sein.",
+      "code": "Ein Code hat 4 bis 40 Buchstaben, Ziffern oder Bindestriche.",
+      "invite": "Gib einen Link ein, der mit https:// beginnt, oder einen Code aus 4 bis 40 Buchstaben, Ziffern oder Bindestrichen.",
+      "date": "Das Enddatum muss heute oder später sein und höchstens 90 Tage voraus liegen."
+    },
+    "count": "{count, plural, one {# Beitrag} other {# Beiträge}}",
+    "capped": "Die {count} neuesten Beiträge werden angezeigt.",
+    "loading": "Beiträge werden geladen…",
+    "empty": "Hier gibt es noch nichts. Mach den Anfang.",
+    "emptyFiltered": "Keine passenden Beiträge. Versuch einen anderen Server.",
+    "openLink": "Einladungslink öffnen:",
+    "ends": "Endet am {date}",
+    "copy": "Code {code} kopieren",
+    "removeFailed": "Der Beitrag konnte nicht entfernt werden. Versuch es noch einmal.",
+    "toFriends": "Du suchst Spieler zum Hinzufügen? Schau aufs Freundesbrett.",
+    "fromFriends": "Bauplan-Codes, Event-Einladungen und Gruppensuchen stehen auf dem Brett „Codes und Gruppen“."
   },
   "marketBoard": {
     "title": "Marktbrett",

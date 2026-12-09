@@ -131,7 +131,7 @@ export function ConfirmButton({
         size="sm"
         disabled={disabled}
         onClick={() => setAsking(true)}
-        className={danger ? "text-danger" : undefined}
+        className={danger ? "text-danger!" : undefined}
       >
         <Trash2 aria-hidden className="size-4" strokeWidth={2.6} />
         {label}

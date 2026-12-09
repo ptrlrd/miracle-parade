@@ -1222,6 +1222,10 @@
       "title": "Friend board",
       "body": "A friend card stores what you type on it and is public until it expires or you delete it."
     },
+    "codeBoard": {
+      "title": "Codes and groups",
+      "body": "A post on the Codes and groups board stores what you type on it and is public until it expires or you delete it."
+    },
     "marketBoard": {
       "title": "Market board",
       "body": "A market listing stores the Star Code, server, name, crop prices and shop items you post, and is public until it expires after 24 hours or you remove it. Posting needs no account: your browser keeps an edit key for your listing, and we store only a scrambled copy of that key. Posted prices and shop items are also kept without the Star Code or name, so price trends can be studied later. A report on a listing stores the reason and note you give and a scrambled key that stops repeat reports, not your address or name, and is deleted with the listing."
@@ -1512,6 +1516,10 @@
       "friends": {
         "title": "Friend board",
         "body": "Share your Star Code and find players to add on your server."
+      },
+      "codeBoard": {
+        "title": "Codes and groups",
+        "body": "Blueprint codes, event invites and team-up posts from other players."
       },
       "market": {
         "title": "Market board",
@@ -2120,6 +2128,63 @@
     "remove": "Remove",
     "removeYes": "Yes, remove it",
     "removeFailed": "The card could not be removed. Try again."
+  },
+  "codeBoard": {
+    "title": "Codes and groups",
+    "pageTitle": "Petit Planet blueprint codes, event invites and team-up posts",
+    "lead": "Share a blueprint code, an event invite or a call for teammates, and see what other players posted. Reading the board needs no account.",
+    "rules": {
+      "one": "One post of each kind per account. Posting again replaces it.",
+      "expires": "Blueprint codes stay up 30 days and team-up posts 7 days. Event invites come down after their end date, or after 14 days if none is given.",
+      "links": "Only the event invite field takes a link, and it must start with https://. No links or @ mentions anywhere else.",
+      "shown": "A post shows only what you type on it, never your Discord name."
+    },
+    "kinds": {
+      "blueprint": "Blueprint codes",
+      "event": "Event invites",
+      "team": "Team-ups"
+    },
+    "kindLabel": "Kind of post",
+    "yours": {
+      "blueprint": "Your blueprint code",
+      "event": "Your event invite",
+      "team": "Your team-up post"
+    },
+    "signInLead": "Sign in with Discord to post. Your Discord name is never shown on the board.",
+    "name": {
+      "blueprint": "Blueprint name",
+      "event": "Event name",
+      "team": "What the group is for"
+    },
+    "code": "Blueprint code",
+    "codeHint": "4 to 40 letters, digits or dashes.",
+    "invite": "Link or invite code",
+    "inviteHint": "A link starting with https://, or the code players enter in the game.",
+    "endsOn": "Ends on (optional)",
+    "post": "Post it",
+    "update": "Update my post",
+    "delete": "Delete my post",
+    "saved": "Your post is on the board.",
+    "deleted": "Your post was deleted.",
+    "expires": "On the board until {date}.",
+    "errors": {
+      "title": "Give the post a name.",
+      "titleLong": "The name can be up to 60 characters.",
+      "code": "A code is 4 to 40 letters, digits or dashes.",
+      "invite": "Enter a link starting with https://, or a code of 4 to 40 letters, digits or dashes.",
+      "date": "The end date must be today or later, and at most 90 days ahead."
+    },
+    "count": "{count, plural, one {# post} other {# posts}}",
+    "capped": "Showing the {count} newest posts.",
+    "loading": "Loading posts…",
+    "empty": "Nothing posted here yet. Be the first.",
+    "emptyFiltered": "No posts match. Try another server.",
+    "openLink": "Open the invite link:",
+    "ends": "Ends {date}",
+    "copy": "Copy code {code}",
+    "removeFailed": "The post could not be removed. Try again.",
+    "toFriends": "Looking for players to add? See the Friend board.",
+    "fromFriends": "Blueprint codes, event invites and team-ups are on the Codes and groups board."
   },
   "marketBoard": {
     "title": "Market board",

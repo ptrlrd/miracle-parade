@@ -1031,6 +1031,10 @@
       "title": "Bảng kết bạn",
       "body": "Thẻ kết bạn lưu những gì bạn nhập vào và ở chế độ công khai cho đến khi hết hạn hoặc bạn xóa nó."
     },
+    "codeBoard": {
+      "title": "Mã và nhóm",
+      "body": "Bài đăng trên bảng Mã và nhóm lưu những gì bạn nhập và được công khai cho đến khi hết hạn hoặc bạn xóa."
+    },
     "marketBoard": {
       "title": "Bảng chợ",
       "body": "Tin đăng trên chợ lưu Mã Trời Sao, máy chủ, tên, giá cây trồng và vật phẩm cửa hàng mà bạn đăng, và ở chế độ công khai cho đến khi hết hạn sau 24 giờ hoặc bạn gỡ bỏ. Đăng tin không cần tài khoản: trình duyệt của bạn giữ một khóa chỉnh sửa cho tin đăng, còn chúng tôi chỉ lưu bản đã mã hóa của khóa đó. Giá và vật phẩm cửa hàng đã đăng cũng được lưu lại mà không kèm Mã Trời Sao hay tên, để sau này có thể nghiên cứu xu hướng giá. Báo cáo về một tin đăng lưu lý do và ghi chú bạn nhập cùng một khóa đã mã hóa để tránh báo cáo trùng, không lưu địa chỉ hay tên của bạn, và bị xóa cùng với tin đăng."
@@ -1305,6 +1309,10 @@
       "friends": {
         "title": "Bảng kết bạn",
         "body": "Chia sẻ Mã Trời Sao và tìm người chơi để kết bạn trên máy chủ của bạn."
+      },
+      "codeBoard": {
+        "title": "Mã và nhóm",
+        "body": "Mã bản thiết kế, lời mời sự kiện và bài tìm nhóm từ người chơi khác."
       },
       "market": {
         "title": "Bảng chợ",
@@ -1892,6 +1900,63 @@
     "remove": "Gỡ bỏ",
     "removeYes": "Có, gỡ bỏ",
     "removeFailed": "Không thể gỡ bỏ thẻ. Hãy thử lại."
+  },
+  "codeBoard": {
+    "title": "Mã và nhóm",
+    "pageTitle": "Petit Planet: mã bản thiết kế, lời mời sự kiện và tìm nhóm",
+    "lead": "Chia sẻ mã bản thiết kế, lời mời sự kiện hoặc lời rủ lập nhóm, và xem những gì người chơi khác đã đăng. Đọc bảng không cần tài khoản.",
+    "rules": {
+      "one": "Mỗi tài khoản một bài cho mỗi loại. Đăng lại sẽ thay bài cũ.",
+      "expires": "Mã bản thiết kế hiển thị 30 ngày, bài tìm nhóm 7 ngày. Lời mời sự kiện được gỡ sau ngày kết thúc, hoặc sau 14 ngày nếu không ghi ngày.",
+      "links": "Chỉ ô lời mời sự kiện mới nhận liên kết, và phải bắt đầu bằng https://. Những chỗ khác không được có liên kết hay nhắc tên bằng @.",
+      "shown": "Bài đăng chỉ hiển thị những gì bạn nhập, không bao giờ hiện tên Discord của bạn."
+    },
+    "kinds": {
+      "blueprint": "Mã bản thiết kế",
+      "event": "Lời mời sự kiện",
+      "team": "Tìm nhóm"
+    },
+    "kindLabel": "Loại bài đăng",
+    "yours": {
+      "blueprint": "Mã bản thiết kế của bạn",
+      "event": "Lời mời sự kiện của bạn",
+      "team": "Bài tìm nhóm của bạn"
+    },
+    "signInLead": "Đăng nhập bằng Discord để đăng bài. Tên Discord của bạn không bao giờ hiện trên bảng.",
+    "name": {
+      "blueprint": "Tên bản thiết kế",
+      "event": "Tên sự kiện",
+      "team": "Nhóm lập ra để làm gì"
+    },
+    "code": "Mã bản thiết kế",
+    "codeHint": "Từ 4 đến 40 chữ cái, chữ số hoặc dấu gạch ngang.",
+    "invite": "Liên kết hoặc mã mời",
+    "inviteHint": "Liên kết bắt đầu bằng https://, hoặc mã nhập trong game.",
+    "endsOn": "Kết thúc vào (không bắt buộc)",
+    "post": "Đăng",
+    "update": "Cập nhật bài của tôi",
+    "delete": "Xóa bài của tôi",
+    "saved": "Bài của bạn đã lên bảng.",
+    "deleted": "Bài của bạn đã bị xóa.",
+    "expires": "Hiển thị trên bảng đến {date}.",
+    "errors": {
+      "title": "Hãy đặt tên cho bài đăng.",
+      "titleLong": "Tên dài tối đa 60 ký tự.",
+      "code": "Mã gồm 4 đến 40 chữ cái, chữ số hoặc dấu gạch ngang.",
+      "invite": "Nhập liên kết bắt đầu bằng https://, hoặc mã gồm 4 đến 40 chữ cái, chữ số hoặc dấu gạch ngang.",
+      "date": "Ngày kết thúc phải từ hôm nay trở đi và không quá 90 ngày tới."
+    },
+    "count": "{count, plural, other {# bài đăng}}",
+    "capped": "Đang hiển thị {count} bài mới nhất.",
+    "loading": "Đang tải bài đăng…",
+    "empty": "Chưa có bài nào ở đây. Hãy là người đầu tiên.",
+    "emptyFiltered": "Không có bài phù hợp. Thử máy chủ khác.",
+    "openLink": "Mở liên kết mời:",
+    "ends": "Kết thúc {date}",
+    "copy": "Sao chép mã {code}",
+    "removeFailed": "Không gỡ được bài đăng. Hãy thử lại.",
+    "toFriends": "Tìm người chơi để kết bạn? Xem bảng kết bạn.",
+    "fromFriends": "Mã bản thiết kế, lời mời sự kiện và bài tìm nhóm nằm ở bảng Mã và nhóm."
   },
   "marketBoard": {
     "title": "Bảng chợ",
