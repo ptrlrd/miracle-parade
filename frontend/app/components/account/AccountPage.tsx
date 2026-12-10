@@ -11,6 +11,7 @@ import { cn } from "@/lib/cn";
 import { CollectionList } from "./CollectionList";
 import type { Wardrobe } from "@/app/components/character/PiecePicker";
 import { MyCharacterPanel } from "./MyCharacterPanel";
+import { AskStatsPanel } from "./AskStatsPanel";
 import { MarketAdminPanel } from "./MarketAdminPanel";
 import { PlayerForm } from "./PlayerForm";
 import { SiteStatsPanel } from "./SiteStatsPanel";
@@ -162,7 +163,12 @@ export function AccountPage({
               )}
               {tab === "character" && <MyCharacterPanel wardrobe={wardrobe} />}
               {tab === "collection" && <CollectionList totals={totals} />}
-              {tab === ADMIN_TAB && <SiteStatsPanel />}
+              {tab === ADMIN_TAB && (
+                <div className="flex flex-col gap-6">
+                  <SiteStatsPanel />
+                  <AskStatsPanel />
+                </div>
+              )}
               {tab === MARKET_TAB && <MarketAdminPanel />}
             </div>
           </>

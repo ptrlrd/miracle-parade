@@ -23,6 +23,11 @@ class Settings(BaseSettings):
     discord_review_webhook_url: str = ""
     discord_market_webhook_url: str = ""
 
+    ask_url: str = ""
+    ask_model: str = "glm"
+    ask_key: str = ""
+    ask_timeout: float = 20.0
+
     frontend_url: str = "http://localhost:3000"
     cors_origins: str = "http://localhost:3000"
 

@@ -1065,6 +1065,7 @@
       "backlinks": "Entri-entri yang menyebut entri ini.",
       "byId": "Hingga 200 entri menurut id permanennya, dipisahkan koma.",
       "search": "Cari menurut nama di semua jenis.",
+      "retrieve": "Bagian situs yang paling cocok dengan sebuah pertanyaan, masing-masing dengan judul, path halaman, dan teks singkat. Daftar kosong berarti situs tidak membahasnya.",
       "icons": "Semua gambar di CDN beserta nama dan tautannya, termasuk ikon mata uang dan bintang rating.",
       "updates": "Catatan perubahan situs, dari yang terbaru.",
       "calendar": "Tanggal musim dan periode pasar hasil panen.",
@@ -1155,6 +1156,10 @@
     "discordBot": {
       "title": "Bot Discord",
       "body": "Kalau kamu memakai perintah /collection milik Mobai, bot Discord kami, bot itu meminta total koleksi dari akun yang masuk dengan pengguna Discord-mu ke situs ini, dan hanya menampilkannya kepadamu kecuali kamu memilih membagikannya di channel. Bot hanya menerima jumlahnya, bukan daftar yang kamu tandai, dan orang lain tidak bisa melihat totalmu."
+    },
+    "askSite": {
+      "title": "Tanya situs",
+      "body": "Pertanyaan yang diketik di Tanya situs disimpan bersama jawabannya tanpa apa pun yang mengenali penanya, agar jawaban umum siap untuk orang berikutnya. Pertanyaanmu dan bagian situs yang cocok dikirim ke program pembantu yang dijalankan situs ini, bukan ke perusahaan luar."
     }
   },
   "about": {
@@ -2182,6 +2187,23 @@
       "body": "Tulis isinya.",
       "bodyLong": "Teks maksimal 1.000 karakter."
     }
+  },
+  "askSite": {
+    "open": "Tanya situs",
+    "title": "Tanya situs",
+    "label": "Pertanyaanmu",
+    "placeholder": "Tanyakan tentang Petit Planet…",
+    "send": "Tanya",
+    "asking": "Sedang berpikir…",
+    "note": "Jawaban ditulis oleh pembantu otomatis yang membaca situs ini. Jawabannya bisa keliru, jadi periksa halaman yang ditautkan.",
+    "sources": "Dari halaman ini",
+    "wait": "Kamu bisa bertanya lagi dalam {seconds} detik.",
+    "uncovered": "Aku hanya bisa menjawab pertanyaan tentang Petit Planet yang dibahas situs ini.",
+    "resting": "Pembantu sedang beristirahat. Ini halaman yang paling mendekati.",
+    "failed": "Terjadi kesalahan. Coba lagi.",
+    "empty": "Ketik pertanyaan dulu.",
+    "tooLong": "Pertanyaan maksimal {count} karakter.",
+    "close": "Tutup"
   },
   "catchRecords": {
     "title": "Tangkapan terbesar",

@@ -1065,6 +1065,7 @@
       "backlinks": "Die Einträge, die diesen erwähnen.",
       "byId": "Bis zu 200 Einträge anhand ihrer dauerhaften IDs, durch Kommas getrennt.",
       "search": "Suche nach Namen über alle Arten hinweg.",
+      "retrieve": "Die Abschnitte der Website, die am besten zu einer Frage passen, jeweils mit Titel, Seitenpfad und kurzem Text. Eine leere Liste heißt, dass die Website das Thema nicht behandelt.",
       "icons": "Jedes Bild auf dem CDN mit Namen und Link, einschließlich der Währungs-Icons und des Bewertungssterns.",
       "updates": "Die Änderungen der Seite, die neuesten zuerst.",
       "calendar": "Saisondaten und Bauernmarkt-Zeiträume.",
@@ -1155,6 +1156,10 @@
     "discordBot": {
       "title": "Der Discord-Bot",
       "body": "Wenn du den Befehl /collection von Mobai, unserem Discord-Bot, verwendest, fragt der Bot bei dieser Website die Sammlungsstände des Kontos ab, das mit deinem Discord-Benutzer angemeldet ist, und zeigt sie nur dir, es sei denn, du teilst sie selbst im Kanal. Er erhält nur Zahlen, nicht die Liste dessen, was du markiert hast, und niemand sonst kann deine Stände abrufen."
+    },
+    "askSite": {
+      "title": "Die Website fragen",
+      "body": "Fragen, die du bei „Die Website fragen“ eingibst, werden zusammen mit der Antwort gespeichert, aber ohne etwas, das dich erkennbar macht, damit häufige Antworten für die nächste Person bereitstehen. Deine Frage und passende Abschnitte dieser Website gehen an ein Hilfsprogramm, das die Website selbst betreibt, nicht an ein fremdes Unternehmen."
     }
   },
   "about": {
@@ -2182,6 +2187,23 @@
       "body": "Schreib etwas Text.",
       "bodyLong": "Der Text darf bis zu 1.000 Zeichen lang sein."
     }
+  },
+  "askSite": {
+    "open": "Die Website fragen",
+    "title": "Die Website fragen",
+    "label": "Deine Frage",
+    "placeholder": "Frag etwas zu Petit Planet…",
+    "send": "Fragen",
+    "asking": "Denkt nach…",
+    "note": "Die Antworten schreibt ein automatischer Helfer, der diese Website liest. Er kann sich irren, prüf also die verlinkten Seiten.",
+    "sources": "Aus diesen Seiten",
+    "wait": "Du kannst in {seconds} s wieder fragen.",
+    "uncovered": "Ich kann nur Fragen zu Petit Planet beantworten, die diese Website behandelt.",
+    "resting": "Der Helfer ruht sich gerade aus. Diese Seiten passen am besten.",
+    "failed": "Etwas ist schiefgegangen. Versuch es noch einmal.",
+    "empty": "Gib zuerst eine Frage ein.",
+    "tooLong": "Eine Frage darf bis zu {count} Zeichen lang sein.",
+    "close": "Schließen"
   },
   "catchRecords": {
     "title": "Größte Fänge",

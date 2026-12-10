@@ -1065,6 +1065,7 @@
       "backlinks": "Le voci che citano questa.",
       "byId": "Fino a 200 voci tramite i loro id permanenti, separati da virgole.",
       "search": "Ricerca per nome in tutti i tipi.",
+      "retrieve": "I passaggi del sito che meglio corrispondono a una domanda, ciascuno con titolo, percorso della pagina e un breve testo. Un elenco vuoto significa che il sito non tratta l'argomento.",
       "icons": "Tutte le immagini sul CDN con nome e link, comprese le icone delle valute e la stella di valutazione.",
       "updates": "Il registro delle modifiche del sito, dalla più recente.",
       "calendar": "Date delle stagioni e finestre del mercato delle colture.",
@@ -1155,6 +1156,10 @@
     "discordBot": {
       "title": "Il bot di Discord",
       "body": "Se usi il comando /collection di Mobai, il nostro bot di Discord, il bot chiede a questo sito i totali della collezione dell'account collegato al tuo utente Discord e li mostra solo a te, a meno che tu non scelga di condividerli nel canale. Riceve i conteggi, non l'elenco di ciò che hai segnato, e nessun altro può consultare i tuoi totali."
+    },
+    "askSite": {
+      "title": "Chiedi al sito",
+      "body": "Le domande scritte in Chiedi al sito vengono conservate insieme alla risposta, senza nulla che identifichi chi le pone, così le risposte più comuni sono pronte per la persona successiva. La tua domanda e i passaggi corrispondenti di questo sito vengono inviati a un programma di assistenza gestito dal sito, non a un'azienda esterna."
     }
   },
   "about": {
@@ -2182,6 +2187,23 @@
       "body": "Scrivi del testo.",
       "bodyLong": "Il testo può avere fino a 1.000 caratteri."
     }
+  },
+  "askSite": {
+    "open": "Chiedi al sito",
+    "title": "Chiedi al sito",
+    "label": "La tua domanda",
+    "placeholder": "Chiedi qualcosa su Petit Planet…",
+    "send": "Chiedi",
+    "asking": "Sto pensando…",
+    "note": "Le risposte sono scritte da un assistente automatico che legge questo sito. Può sbagliare, quindi controlla le pagine collegate.",
+    "sources": "Da queste pagine",
+    "wait": "Potrai chiedere di nuovo tra {seconds} s.",
+    "uncovered": "Posso rispondere solo a domande su Petit Planet trattate da questo sito.",
+    "resting": "L'assistente sta riposando. Queste sono le pagine più vicine.",
+    "failed": "Qualcosa è andato storto. Riprova.",
+    "empty": "Scrivi prima una domanda.",
+    "tooLong": "Una domanda può avere fino a {count} caratteri.",
+    "close": "Chiudi"
   },
   "catchRecords": {
     "title": "Catture più grandi",

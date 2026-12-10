@@ -18,6 +18,7 @@ const ENDPOINTS = [
   ["/{kind}/{id}/backlinks", "backlinks"],
   ["/entities?ids=", "byId"],
   ["/search?q=&lang=", "search"],
+  ["/retrieve?q=&lang=&limit=", "retrieve"],
   ["/icons?group=&lang=", "icons"],
   ["/updates", "updates"],
   ["/datasets/calendar", "calendar"],

@@ -1065,6 +1065,7 @@
       "backlinks": "Các mục có nhắc tới mục này.",
       "byId": "Tối đa 200 mục theo id cố định, cách nhau bằng dấu phẩy.",
       "search": "Tìm theo tên trên mọi loại.",
+      "retrieve": "Các đoạn của trang web khớp nhất với một câu hỏi, mỗi đoạn kèm tiêu đề, đường dẫn trang và một đoạn văn ngắn. Danh sách trống nghĩa là trang web không đề cập đến nội dung đó.",
       "icons": "Mọi hình ảnh trên CDN kèm tên và liên kết, gồm cả biểu tượng tiền tệ và ngôi sao xếp hạng.",
       "updates": "Nhật ký thay đổi của trang, mới nhất ở trên cùng.",
       "calendar": "Ngày của các mùa và các đợt chợ cây trồng.",
@@ -1155,6 +1156,10 @@
     "discordBot": {
       "title": "Bot Discord",
       "body": "Nếu bạn dùng lệnh /collection của Mobai, bot Discord của chúng tôi, bot sẽ hỏi trang này tổng số bộ sưu tập của tài khoản đã đăng nhập bằng người dùng Discord của bạn, và chỉ hiển thị cho riêng bạn trừ khi bạn chọn chia sẻ trong kênh. Bot chỉ nhận các con số, không nhận danh sách những gì bạn đã đánh dấu, và không ai khác tra được tổng số của bạn."
+    },
+    "askSite": {
+      "title": "Hỏi trang web",
+      "body": "Câu hỏi nhập vào Hỏi trang web được lưu cùng câu trả lời, không kèm bất cứ thông tin nào nhận diện người hỏi, để các câu trả lời phổ biến sẵn sàng cho người tiếp theo. Câu hỏi của bạn và các đoạn phù hợp của trang web này được gửi tới một chương trình trợ lý do trang web tự vận hành, không phải một công ty bên ngoài."
     }
   },
   "about": {
@@ -2182,6 +2187,23 @@
       "body": "Hãy viết nội dung.",
       "bodyLong": "Nội dung dài tối đa 1.000 ký tự."
     }
+  },
+  "askSite": {
+    "open": "Hỏi trang web",
+    "title": "Hỏi trang web",
+    "label": "Câu hỏi của bạn",
+    "placeholder": "Hỏi về Petit Planet…",
+    "send": "Hỏi",
+    "asking": "Đang suy nghĩ…",
+    "note": "Câu trả lời do một trợ lý tự động đọc trang web này viết ra. Nó có thể sai, nên hãy kiểm tra các trang được dẫn.",
+    "sources": "Từ các trang này",
+    "wait": "Bạn có thể hỏi lại sau {seconds} giây.",
+    "uncovered": "Tôi chỉ trả lời được các câu hỏi về Petit Planet mà trang web này có đề cập.",
+    "resting": "Trợ lý đang nghỉ. Đây là những trang gần nhất.",
+    "failed": "Đã xảy ra lỗi. Hãy thử lại.",
+    "empty": "Hãy nhập câu hỏi trước.",
+    "tooLong": "Câu hỏi dài tối đa {count} ký tự.",
+    "close": "Đóng"
   },
   "catchRecords": {
     "title": "Kỷ lục bắt được lớn nhất",

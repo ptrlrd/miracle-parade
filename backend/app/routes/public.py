@@ -11,7 +11,7 @@ from app.db import get_session
 from app.kinds import ENTITY_KINDS
 from app.models import Dataset
 from app.serialize import only_locales
-from app.services import datatables, public
+from app.services import datatables, public, retrieval
 from app.services import news as news_service
 from app.services import social as social_service
 
@@ -149,6 +149,25 @@ def icons(
     db: Session = Depends(get_session),
 ) -> list[dict[str, Any]]:
     return public.icons(db, _locale(lang), group)
+
+
+@router.get(
+    "/retrieve",
+    description="The passages of the site that best match a question: entries, guide sections, "
+    "data table rows, news and the calendar. Each has a title, the page path on the site, a short "
+    "text and a score. An empty list means the site does not cover the question.",
+)
+def retrieve(
+    q: str = Query("", max_length=retrieval.QUESTION_MAX),
+    lang: str | None = None,
+    limit: int = Query(retrieval.MAX_CHUNKS, ge=1, le=12),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    found = retrieval.retrieve(db, q, _locale(lang), limit)
+    return {
+        "query": " ".join(q.split()),
+        "chunks": [retrieval.chunk_payload(*hit) for hit in found],
+    }
 
 
 @router.get("/search")

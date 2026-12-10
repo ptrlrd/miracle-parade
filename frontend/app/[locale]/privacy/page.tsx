@@ -9,7 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata("/privacy", { title: t("title"), description: t("lead") });
 }
 
-const POINTS = ["reading", "analytics", "browser", "player", "signIn", "edits", "friendCard", "codeBoard", "tradeBoard", "questions", "catchRecords", "marketBoard", "discordBot", "api", "none", "removal"] as const;
+const POINTS = ["reading", "analytics", "browser", "player", "signIn", "edits", "friendCard", "codeBoard", "tradeBoard", "questions", "catchRecords", "marketBoard", "discordBot", "askSite", "api", "none", "removal"] as const;
 
 export default async function PrivacyPage() {
   const t = await getTranslations("privacy");
