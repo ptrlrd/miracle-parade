@@ -167,13 +167,16 @@ def test_the_public_retrieve_endpoint_returns_chunks(anon, seeded):
 
 def test_the_box_is_off_without_a_model_address(anon, seeded, monkeypatch):
     monkeypatch.setattr(get_settings(), "ask_url", "")
-    assert anon.get(f"{URL}/status").json()["enabled"] is False
+    off = anon.get(f"{URL}/status").json()
+    assert off["enabled"] is False and off["helper"] is None and off["examples"] == {}
     refused = anon.post(f"{URL}/question", json={"question": "starlit koi"})
     assert refused.status_code == 503
 
 
 def test_an_answer_carries_server_side_sources(anon, db, seeded, model):
-    assert anon.get(f"{URL}/status").json() == {"enabled": True, "maxLength": 300, "cooldown": 60}
+    status = anon.get(f"{URL}/status").json()
+    assert (status["enabled"], status["maxLength"], status["cooldown"]) == (True, 300, 60)
+    assert status["helper"] is None and status["examples"] == {}
     model.reply = (
         "They swim at night. See [the page](https://evil.example/x) and /gallery/other-fish."
     )
@@ -406,3 +409,21 @@ def test_only_admins_see_the_most_asked_questions(anon, login, make_bot, db, see
     assert "10.0.0" not in login("admin", "second").get(f"{URL}/top").text
     public = anon.get("/v1/retrieve", params={"q": "starlit koi"}).text
     assert "hits" not in public
+
+
+def test_the_status_names_the_helper_character_when_she_is_public(
+    anon, db, seeded, model, monkeypatch
+):
+    monkeypatch.setattr(ask, "HELPER_SLUG", "mochi")
+    monkeypatch.setattr(
+        ask, "EXAMPLES", {"creature": "critter.starlit-koi", "neighbor": "neighbor.gone"}
+    )
+    status = anon.get(f"{URL}/status").json()
+    assert status["helper"]["slug"] == "mochi" and status["helper"]["name"]["eng"] == "Mochi"
+    assert set(status["helper"]) == {"slug", "name", "icon"}
+    assert set(status["examples"]) == {"creature"}
+    assert status["examples"]["creature"]["eng"] == "Starlit Koi"
+    mochi = db.scalars(select(Entity).where(Entity.slug == "mochi")).one()
+    mochi.visibility = "held"
+    db.commit()
+    assert anon.get(f"{URL}/status").json()["helper"] is None
