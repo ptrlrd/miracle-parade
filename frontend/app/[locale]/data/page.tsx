@@ -37,7 +37,7 @@ const GROUPS = [
   },
   {
     id: "farming",
-    keys: ["farming", "crop-grades", "crop-rules", "growth-stages", "flower-breeding", "cooking"],
+    keys: ["farming", "crop-grades", "crop-rules", "growth-stages", "drops", "flower-breeding", "cooking"],
   },
   {
     id: "home",
