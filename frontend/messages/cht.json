@@ -2194,13 +2194,17 @@
     "clear": "清空聊天",
     "thread": "與{name}聊天",
     "fallbackName": "助手",
-    "greeting": "嗨，我是負責 Petit Planet 報導的{name}！有問題儘管問，我去翻翻網站再回來播報。",
+    "greeting": "嗒啦～實習主播鵲可，聆聽您的每一句話。請問，我可以為您做什麼？",
+    "hello": "嗒啦～",
     "starters": {
+      "support": "取得技術支援或回報問題",
       "gifts": "{neighbor}喜歡什麼禮物？",
       "where": "哪裡可以抓到{creature}？",
       "howTo": "怎麼解鎖地形改造？",
       "currencies": "遊戲裡有哪些貨幣？"
     },
+    "support": "我們可以在 Discord 上與你聯絡。",
+    "supportLink": "開啟 Miracle Parade 的 Discord",
     "you": "你：",
     "thinking": "正在翻採訪筆記…",
     "sources": "消息來源：",

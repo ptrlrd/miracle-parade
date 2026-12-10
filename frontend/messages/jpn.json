@@ -2315,13 +2315,17 @@
     "clear": "チャットを消去",
     "thread": "{name}とのチャット",
     "fallbackName": "ヘルパー",
-    "greeting": "やっほー、Petit Planet担当の{name}です！気になることがあれば、サイトを調べてすぐにお伝えします。",
+    "greeting": "タラ～ン！ニュースキャスターのトリクシーです。あなたのお話、ぜひじっくり聞かせてください。何かお手伝いできることはありますか？",
+    "hello": "タラ～ン！",
     "starters": {
+      "support": "技術的なサポートを受ける・不具合を報告する",
       "gifts": "{neighbor}が喜ぶ贈り物は？",
       "where": "{creature}はどこで捕まえられる？",
       "howTo": "地形編集はどうやって解放する？",
       "currencies": "どんな通貨があるの？"
     },
+    "support": "Discordでご案内できます。",
+    "supportLink": "Miracle ParadeのDiscordを開く",
     "you": "あなた：",
     "thinking": "取材メモを確認中…",
     "sources": "情報源：",

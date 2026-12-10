@@ -2194,13 +2194,17 @@
     "clear": "Limpar conversa",
     "thread": "Conversa com {name}",
     "fallbackName": "Ajudante",
-    "greeting": "Oi, aqui é a {name}, na cobertura de Petit Planet! Tem uma pergunta? Eu vasculho o site e volto com a notícia.",
+    "greeting": "Tcharam! Aqui é a Trixie, sou toda ouvidos. O que posso fazer por você hoje?",
+    "hello": "Tcharam!",
     "starters": {
+      "support": "Obter suporte técnico ou relatar um bug",
       "gifts": "Quais presentes {neighbor} adora?",
       "where": "Onde posso pegar {creature}?",
       "howTo": "Como desbloqueio a terraformação?",
       "currencies": "Quais moedas existem?"
     },
+    "support": "Podemos conversar com você no Discord.",
+    "supportLink": "Abrir o Discord do Miracle Parade",
     "you": "Você:",
     "thinking": "Conferindo minhas anotações…",
     "sources": "Minhas fontes:",

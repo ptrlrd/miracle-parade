@@ -2194,13 +2194,17 @@
     "clear": "Borrar el chat",
     "thread": "Chat con {name}",
     "fallbackName": "Ayudante",
-    "greeting": "¡Hola, aquí {name}, cubriendo Petit Planet! ¿Tienes una pregunta? Rebusco en el sitio y vuelvo con la noticia.",
+    "greeting": "¡Tala! Soy Trixie, la presentadora en prácticas, y estoy aquí para escucharte. ¿En qué puedo ayudarte?",
+    "hello": "¡Tala!",
     "starters": {
+      "support": "Obtener soporte técnico o informar de un error",
       "gifts": "¿Qué regalos le encantan a {neighbor}?",
       "where": "¿Dónde puedo atrapar: {creature}?",
       "howTo": "¿Cómo desbloqueo la terraformación?",
       "currencies": "¿Qué monedas existen?"
     },
+    "support": "Podemos ponernos en contacto contigo en Discord.",
+    "supportLink": "Abrir el Discord de Miracle Parade",
     "you": "Tú:",
     "thinking": "Revisando mis notas…",
     "sources": "Mis fuentes:",

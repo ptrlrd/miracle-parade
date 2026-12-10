@@ -6,6 +6,7 @@ import {
   readHelper,
   readThread,
   replyMessage,
+  supportExchange,
   ringOffset,
   startersFor,
   type ChatMessage,
@@ -57,16 +58,42 @@ describe("the chat thread", () => {
 
   it("turns a reply into a message", () => {
     const sources = [{ title: "Koi", href: "/gallery/koi" }];
-    expect(replyMessage({ kind: "answer", answer: "At night.", sources, cached: false, cooldown: 60 })).toEqual({
+    const base = { cached: false, cooldown: 5 };
+    expect(replyMessage({ ...base, kind: "answer", answer: "At night.", sources, written: true })).toEqual({
       kind: "answer",
       text: "At night.",
       sources,
     });
-    expect(replyMessage({ kind: "uncovered", answer: "English text", sources: [], cached: false, cooldown: 0 })).toEqual({
+    expect(replyMessage({ ...base, kind: "uncovered", answer: "English text", sources: [], written: false })).toEqual({
       kind: "uncovered",
       text: "",
       sources: [],
     });
+    expect(replyMessage({ ...base, kind: "declined", answer: "Off my beat!", sources, written: true })).toEqual({
+      kind: "declined",
+      text: "Off my beat!",
+      sources: [],
+    });
+    expect(replyMessage({ ...base, kind: "uncovered", answer: "Not in my notes.", sources, written: true })).toEqual({
+      kind: "uncovered",
+      text: "Not in my notes.",
+      sources: [],
+    });
+    expect(replyMessage({ ...base, kind: "resting", answer: "English text", sources, written: false })).toEqual({
+      kind: "resting",
+      text: "",
+      sources,
+    });
+  });
+
+  it("answers the support box in the thread without a request", () => {
+    const thread = supportExchange([], "Get technical support or report a bug");
+    expect(thread.map((message) => [message.kind, message.text])).toEqual([
+      ["question", "Get technical support or report a bug"],
+      ["support", ""],
+    ]);
+    expect(readThread(JSON.stringify(thread)).map((message) => message.kind)).toEqual(["question", "support"]);
+    expect(readThread(JSON.stringify([{ kind: "declined", text: "Off my beat!", sources: [] }]))).toHaveLength(1);
   });
 
   it("restores a saved thread and drops anything odd", () => {

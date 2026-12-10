@@ -2194,13 +2194,17 @@
     "clear": "Sohbeti temizle",
     "thread": "{name} ile sohbet",
     "fallbackName": "Yardımcı",
-    "greeting": "Selam, ben {name}, Petit Planet muhabiriniz! Bir sorun mu var? Siteyi karıştırıp haberle döneceğim.",
+    "greeting": "Tala! Ben stajyer sunucun Trixie, kulağım sende. Nasıl yardımcı olabilirim?",
+    "hello": "Tala!",
     "starters": {
+      "support": "Teknik destek al veya hata bildir",
       "gifts": "{neighbor} hangi hediyeleri sever?",
       "where": "{creature} nerede yakalanır?",
       "howTo": "Arazi düzenleme nasıl açılır?",
       "currencies": "Hangi para birimleri var?"
     },
+    "support": "Discord üzerinden seninle iletişime geçebiliriz.",
+    "supportLink": "Miracle Parade Discord'unu aç",
     "you": "Sen:",
     "thinking": "Notlarıma bakıyorum…",
     "sources": "Kaynaklarım:",

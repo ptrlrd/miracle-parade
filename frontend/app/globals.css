@@ -877,6 +877,12 @@ body::after {
   }
 }
 
+html.ask-open-phone,
+html.ask-open-phone body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
 @keyframes ask-bob {
   0%,
   100% {

@@ -49,8 +49,21 @@ describe("ask the site replies", () => {
       sources: [{ title: "Starlit Koi", href: "/gallery/starlit-koi" }],
       cached: true,
       cooldown: 60,
+      written: true,
     });
-    expect(readReply({ kind: "uncovered", answer: "", sources: [] })).toMatchObject({ kind: "uncovered", cooldown: 0 });
+    expect(readReply({ kind: "uncovered", answer: "", sources: [] })).toMatchObject({
+      kind: "uncovered",
+      cooldown: 0,
+      written: false,
+    });
+    expect(readReply({ kind: "declined", answer: "Off my beat!", sources: [], cooldown: 0, via: "cache" })).toMatchObject({
+      kind: "declined",
+      cooldown: 0,
+      written: true,
+    });
+    expect(readReply({ kind: "uncovered", answer: "Not in my notes.", sources: [], via: "model" })).toMatchObject({
+      written: true,
+    });
   });
 
   it("refuses anything else", () => {

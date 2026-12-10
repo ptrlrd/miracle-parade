@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { ArrowUp, Eraser, FileText, X } from "lucide-react";
+import { ArrowUp, Eraser, FileText, MessagesSquare, X } from "lucide-react";
 import { useConsentPending } from "@/app/components/analytics/analytics-store";
 import { Link } from "@/i18n/navigation";
 import {
@@ -14,6 +14,7 @@ import {
   replyMessage,
   ringOffset,
   startersFor,
+  supportExchange,
   type AskExamples,
   type AskHelper,
   type ChatMessage,
@@ -21,12 +22,20 @@ import {
 import { ASK_QUESTION_MAX, answerParagraphs, checkQuestion, secondsLeft, type AskStatus } from "@/lib/ask-site";
 import { cn } from "@/lib/cn";
 import { askSiteQuestion, askSiteStatus } from "@/lib/editor-api";
+import { DISCORD_URL } from "@/lib/site";
 
 const RING = 2 * Math.PI * 19;
+const PHONE = "(max-width: 639px)";
+const TOUCH = "(pointer: coarse)";
 const SPOT =
   "fixed right-3 z-40 bottom-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom)+0.75rem)] xl:right-5 xl:bottom-5";
 const WINDOW =
-  "fixed inset-x-2 z-40 bottom-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom)+5.25rem)] top-[4.75rem] sm:left-auto sm:right-3 sm:w-[23.75rem] xl:right-5 xl:bottom-[5.75rem] xl:top-auto xl:h-[min(35rem,calc(100dvh-11rem))]";
+  "fixed inset-x-0 top-[var(--ask-top,0px)] z-50 h-[var(--ask-height,100dvh)] sm:inset-x-auto sm:top-[4.75rem] sm:right-3 sm:bottom-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom)+6.5rem)] sm:z-40 sm:h-auto sm:w-[23.75rem] xl:top-auto xl:right-5 xl:bottom-[7rem] xl:h-[min(35rem,calc(100dvh-12.25rem))]";
+const CALM = "[-webkit-tap-highlight-color:transparent] touch-manipulation";
+
+function matches(query: string): boolean {
+  return typeof window !== "undefined" && window.matchMedia(query).matches;
+}
 
 function deadline(seconds: number): number {
   return Date.now() + seconds * 1000;
@@ -95,7 +104,7 @@ export function AskSite() {
   const uid = useId();
   const opener = useRef<HTMLButtonElement>(null);
   const field = useRef<HTMLTextAreaElement>(null);
-  const bottom = useRef<HTMLDivElement>(null);
+  const log = useRef<HTMLDivElement>(null);
   const refocus = useRef(false);
   const consentPending = useConsentPending();
   const [status, setStatus] = useState<AskStatus | null>(null);
@@ -131,7 +140,7 @@ export function AskSite() {
       refocus.current = false;
       return;
     }
-    field.current?.focus();
+    if (!matches(TOUCH)) field.current?.focus();
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
       refocus.current = true;
@@ -142,8 +151,46 @@ export function AskSite() {
   }, [open]);
 
   useEffect(() => {
-    if (open) bottom.current?.scrollIntoView({ block: "end" });
+    const area = log.current;
+    if (open && area) area.scrollTop = area.scrollHeight;
   }, [open, thread, busy]);
+
+  useEffect(() => {
+    if (!open) return;
+    const root = document.documentElement;
+    const view = window.visualViewport;
+    const phone = window.matchMedia(PHONE);
+    let frame = 0;
+    const fit = () => {
+      frame = 0;
+      root.classList.toggle("ask-open-phone", phone.matches);
+      if (!view || !phone.matches) {
+        root.style.removeProperty("--ask-height");
+        root.style.removeProperty("--ask-top");
+        return;
+      }
+      root.style.setProperty("--ask-height", `${Math.round(view.height)}px`);
+      root.style.setProperty("--ask-top", `${Math.round(view.offsetTop)}px`);
+      const area = log.current;
+      if (area) area.scrollTop = area.scrollHeight;
+    };
+    const queue = () => {
+      if (!frame) frame = window.requestAnimationFrame(fit);
+    };
+    fit();
+    view?.addEventListener("resize", queue);
+    view?.addEventListener("scroll", queue);
+    phone.addEventListener("change", queue);
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      view?.removeEventListener("resize", queue);
+      view?.removeEventListener("scroll", queue);
+      phone.removeEventListener("change", queue);
+      root.classList.remove("ask-open-phone");
+      root.style.removeProperty("--ask-height");
+      root.style.removeProperty("--ask-top");
+    };
+  }, [open]);
 
   useEffect(() => {
     if (until <= 0) return;
@@ -193,7 +240,11 @@ export function AskSite() {
     } else {
       setThread((current) => addMessage(current, { kind: "failed", text: outcome.message }));
     }
-    field.current?.focus();
+    if (!matches(TOUCH)) field.current?.focus();
+  }
+
+  function support() {
+    setThread((current) => supportExchange(current, t("starters.support")));
   }
 
   function submit(event: FormEvent) {
@@ -209,9 +260,10 @@ export function AskSite() {
   const starterText = (starter: string) =>
     t(`starters.${starter as "gifts"}`, { neighbor: examples.neighbor ?? "", creature: examples.creature ?? "" });
   const lines = (message: ChatMessage): string[] => {
-    if (message.kind === "uncovered") return [t("uncovered")];
+    if ((message.kind === "uncovered" || message.kind === "declined") && !message.text) return [t("uncovered")];
     if (message.kind === "resting") return [t("resting")];
     if (message.kind === "failed") return [message.text || t("failed")];
+    if (message.kind === "support") return [t("support")];
     return answerParagraphs(message.text);
   };
   const tooLong = Array.from(text.trim()).length > max;
@@ -228,14 +280,15 @@ export function AskSite() {
         aria-controls={`${uid}-window`}
         className={cn(
           SPOT,
-          "size-[3.75rem] cursor-pointer rounded-full border-[3px] border-paper bg-tile-pink p-0 shadow-[0_4px_0_var(--edge)] transition-transform duration-150 hover:scale-105 active:scale-95 motion-reduce:transition-none",
-          !open && "motion-safe:animate-[ask-bob_3.2s_ease-in-out_infinite]",
+          CALM,
+          "size-[4.75rem] cursor-pointer rounded-full border-[3px] border-paper bg-tile-pink p-0 shadow-[0_4px_0_var(--edge)] transition-transform duration-150 hover:scale-105 active:scale-95 motion-reduce:transition-none",
+          open ? "max-sm:hidden" : "motion-safe:animate-[ask-bob_3.2s_ease-in-out_infinite]",
         )}
       >
-        <Face helper={helper} className="size-full text-title" />
+        <Face helper={helper} className="size-full text-display" />
         <span
           aria-hidden
-          className="absolute -top-1.5 -right-1.5 inline-flex size-6 items-center justify-center rounded-full border-2 border-paper bg-highlight font-display text-small leading-none font-extrabold text-highlight-ink"
+          className="absolute -top-1.5 -right-1.5 inline-flex size-[1.9rem] items-center justify-center rounded-full border-2 border-paper bg-highlight font-display text-lead leading-none font-extrabold text-highlight-ink"
         >
           {open ? "×" : "?"}
         </span>
@@ -248,14 +301,15 @@ export function AskSite() {
           aria-labelledby={`${uid}-title`}
           className={cn(
             WINDOW,
-            "on-sheet flex flex-col rounded-[1.5rem] border-[3px] border-panel-edge bg-sheet text-ink shadow-[0_6px_0_var(--edge)]",
+            CALM,
+            "on-sheet flex flex-col border-panel-edge bg-sheet text-ink sm:rounded-[1.5rem] sm:border-[3px] sm:shadow-[0_6px_0_var(--edge)]",
           )}
         >
           <span
             aria-hidden
-            className="absolute right-6 -bottom-[0.7rem] size-5 rotate-45 rounded-[0.3rem] border-r-[3px] border-b-[3px] border-panel-edge bg-sheet xl:right-5"
+            className="absolute right-7 -bottom-[0.7rem] hidden size-5 rotate-45 rounded-[0.3rem] border-r-[3px] border-b-[3px] border-panel-edge bg-sheet sm:block"
           />
-          <header className="flex flex-none items-center gap-2 rounded-t-[1.3rem] border-b-[3px] border-dotted border-line bg-panel px-3 py-2">
+          <header className="flex flex-none items-center gap-2 border-b-[3px] border-dotted border-line bg-panel px-3 pt-[calc(0.5rem+env(safe-area-inset-top))] pb-2 sm:rounded-t-[1.3rem] sm:pt-2">
             <Face helper={helper} className="size-10 flex-none border-2 border-paper" />
             <h2 id={`${uid}-title`} className="min-w-0 flex-1 truncate font-display text-lead font-extrabold">
               {name}
@@ -281,6 +335,7 @@ export function AskSite() {
           </header>
 
           <div
+            ref={log}
             role="log"
             aria-live="polite"
             aria-label={t("thread", { name })}
@@ -289,18 +344,27 @@ export function AskSite() {
             <div className="flex items-end gap-2">
               <Face helper={helper} className="size-7 flex-none" />
               <p className="max-w-[85%] rounded-[1.1rem] rounded-bl-[0.35rem] border-2 border-line bg-paper px-3 py-2 text-small break-words">
-                {t("greeting", { name })}
+                {t("greeting")}
               </p>
             </div>
             {thread.length === 0 && (
               <ul className="flex flex-col items-start gap-1.5 pl-9">
+                <li>
+                  <button
+                    type="button"
+                    onClick={support}
+                    className="min-h-11 cursor-pointer rounded-full border-2 border-line-strong bg-chip px-3.5 py-1.5 text-left text-small font-bold transition-colors duration-150 hover:bg-raise active:bg-raise"
+                  >
+                    {t("starters.support")}
+                  </button>
+                </li>
                 {startersFor(examples).map((starter) => (
                   <li key={starter}>
                     <button
                       type="button"
                       disabled={busy || waitFor > 0}
                       onClick={() => void send(starterText(starter))}
-                      className="min-h-11 cursor-pointer rounded-full border-2 border-line-strong bg-chip px-3.5 py-1.5 text-left text-small font-bold transition-colors duration-150 hover:bg-raise disabled:cursor-default disabled:opacity-60"
+                      className="min-h-11 cursor-pointer rounded-full border-2 border-line-strong bg-chip px-3.5 py-1.5 text-left text-small font-bold transition-colors duration-150 hover:bg-raise active:bg-raise disabled:cursor-default disabled:opacity-60"
                     >
                       {starterText(starter)}
                     </button>
@@ -338,6 +402,17 @@ export function AskSite() {
                     </div>
                   </div>
                   <div className="pl-9">
+                    {message.kind === "support" && (
+                      <a
+                        href={DISCORD_URL}
+                        target="_blank"
+                        rel="noopener"
+                        className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-full border-2 border-line-strong bg-chip px-3.5 py-1.5 text-small font-bold transition-colors duration-150 hover:bg-raise active:bg-raise"
+                      >
+                        <MessagesSquare aria-hidden className="size-4 flex-none" strokeWidth={2.4} />
+                        <span className="min-w-0 break-words">{t("supportLink")}</span>
+                      </a>
+                    )}
                     {message.sources.length > 0 && (
                       <div>
                         <p className="text-fine font-extrabold text-muted">{t("sources")}</p>
@@ -369,7 +444,6 @@ export function AskSite() {
                 </p>
               </div>
             )}
-            <div ref={bottom} />
           </div>
 
           <form onSubmit={submit} noValidate className="flex flex-none items-end gap-2 border-t-[3px] border-dotted border-line px-3 pt-2.5">
@@ -396,6 +470,7 @@ export function AskSite() {
             <button
               type="submit"
               disabled={idle || waitFor > 0}
+              onMouseDown={(event) => event.preventDefault()}
               aria-label={waitFor > 0 ? t("waitLabel", { seconds: waitFor }) : t("send")}
               className="relative inline-flex size-11 flex-none cursor-pointer items-center justify-center rounded-full bg-action text-action-ink transition-transform duration-150 hover:brightness-110 active:scale-95 disabled:cursor-default disabled:bg-panel-edge disabled:text-muted disabled:hover:brightness-100"
             >
@@ -422,7 +497,7 @@ export function AskSite() {
               )}
             </button>
           </form>
-          <p className="flex-none px-3.5 pt-1.5 pb-2.5 text-micro leading-snug text-muted">
+          <p className="flex-none px-3.5 pt-1.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] text-micro leading-snug text-muted sm:pb-2.5">
             {tooLong ? t("tooLong", { count: max }) : t("note")}
           </p>
         </section>

@@ -5,7 +5,15 @@ export const CHAT_STORAGE_KEY = "mp-ask-thread";
 export const STARTERS = ["gifts", "where", "howTo", "currencies"] as const;
 export type Starter = (typeof STARTERS)[number];
 
-export type ChatKind = "question" | "answer" | "uncovered" | "resting" | "wait" | "failed";
+export type ChatKind =
+  | "question"
+  | "answer"
+  | "uncovered"
+  | "declined"
+  | "resting"
+  | "wait"
+  | "failed"
+  | "support";
 
 export interface ChatMessage {
   id: number;
@@ -26,7 +34,16 @@ export interface AskExamples {
   creature?: string;
 }
 
-const KINDS: readonly string[] = ["question", "answer", "uncovered", "resting", "wait", "failed"];
+const KINDS: readonly string[] = [
+  "question",
+  "answer",
+  "uncovered",
+  "declined",
+  "resting",
+  "wait",
+  "failed",
+  "support",
+];
 const CDN_ICON = /^https:\/\/[a-z0-9.-]+\/[A-Za-z0-9/_.%-]+\.(?:webp|png)$/;
 
 function localized(value: unknown, locale: string): string {
@@ -81,11 +98,15 @@ export function addMessage(
   return [...thread, next].slice(-CHAT_KEEP);
 }
 
+export function supportExchange(thread: readonly ChatMessage[], asked: string): ChatMessage[] {
+  return addMessage(addMessage(thread, { kind: "question", text: asked }), { kind: "support", text: "" });
+}
+
 export function replyMessage(reply: AskReply): Pick<ChatMessage, "kind" | "text" | "sources"> {
   return {
     kind: reply.kind,
-    text: reply.kind === "answer" ? reply.answer : "",
-    sources: reply.sources,
+    text: reply.kind !== "resting" && reply.written ? reply.answer : "",
+    sources: reply.kind === "answer" || reply.kind === "resting" ? reply.sources : [],
   };
 }
 

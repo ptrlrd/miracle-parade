@@ -2194,13 +2194,17 @@
     "clear": "Xóa cuộc trò chuyện",
     "thread": "Trò chuyện với {name}",
     "fallbackName": "Trợ lý",
-    "greeting": "Xin chào, {name} đây, phóng viên chuyên mục Petit Planet! Bạn có câu hỏi nào không? Mình sẽ lục trang web rồi quay lại đưa tin.",
+    "greeting": "Tala~ Phát thanh viên thực tập Trixie, luôn lắng nghe từng lời bạn nói. Xin hỏi, tôi có thể giúp gì cho bạn không?",
+    "hello": "Tala~",
     "starters": {
+      "support": "Nhận hỗ trợ kỹ thuật hoặc báo lỗi",
       "gifts": "{neighbor} thích quà gì?",
       "where": "Bắt {creature} ở đâu?",
       "howTo": "Làm sao mở khóa cải tạo địa hình?",
       "currencies": "Có những loại tiền tệ nào?"
     },
+    "support": "Chúng mình có thể liên hệ với bạn qua Discord.",
+    "supportLink": "Mở Discord của Miracle Parade",
     "you": "Bạn:",
     "thinking": "Đang xem lại ghi chép…",
     "sources": "Nguồn tin của mình:",

@@ -800,5 +800,22 @@
       "{day} novembre",
       "{day} dicembre"
     ]
+  },
+  "hello": {
+    "eng": "Tala!",
+    "chs": "嗒啦～",
+    "cht": "嗒啦～",
+    "fra": "Tala !",
+    "deu": "Tala!",
+    "spa": "¡Tala!",
+    "por": "Tcharam!",
+    "rus": "Та-рам!",
+    "jpn": "タラ～ン！",
+    "kor": "타라~",
+    "tha": "ท้าดา~",
+    "vie": "Tala~",
+    "ind": "Tala~",
+    "tur": "Tala!",
+    "ita": "Ta-la!"
   }
 }
