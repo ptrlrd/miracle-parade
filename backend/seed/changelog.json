@@ -6,6 +6,13 @@
       {
         "date": "2026-12-09",
         "title": {
+          "eng": "New guide: How to Make Dough Fast, a beach routine from players with the sell prices to check it against"
+        },
+        "href": "/guides/how-to-make-dough-fast"
+      },
+      {
+        "date": "2026-12-09",
+        "title": {
           "eng": "The Discord bot page and the rest of the interface text are now in all 15 languages"
         },
         "href": "/tools/discord-bot"

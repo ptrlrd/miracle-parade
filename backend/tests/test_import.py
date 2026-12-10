@@ -314,3 +314,23 @@ def test_reimport_adds_languages_an_entry_lacks_and_replaces_nothing(db, seeded,
     again = import_data(db, data)
     db.commit()
     assert again.updated == 0
+
+
+def test_the_site_written_guides_import_cleanly_and_twice(db, anon):
+    path = Path(__file__).parent.parent / "seed" / "guides.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    first = import_data(db, data)
+    db.commit()
+    assert first.created == len(data["entities"]) >= 1
+    again = import_data(db, data)
+    db.commit()
+    assert (again.created, again.updated) == (0, 0)
+    for row in data["entities"]:
+        assert row["kind"] == "guide" and row["visibility"] == "public" and "catalogNo" not in row
+        page = anon.get(f"/api/guide/{row['slug']}")
+        assert page.status_code == 200, row["slug"]
+        body = page.json()
+        assert body["name"]["eng"] == row["name"]["eng"]
+        notes = row["notes"]["eng"]
+        assert notes.count("](") == notes.count("](/")
+        assert "http" not in notes
