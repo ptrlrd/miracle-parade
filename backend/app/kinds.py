@@ -326,6 +326,7 @@ KIND_FIELDS: dict[str, dict[str, FieldSpec]] = {
         "likedGifts": plain(list_of(ref()), default=[]),
         "dislikedGifts": plain(list_of(ref()), default=[]),
         "unlock": fact(localized, text=True),
+        "partner": plain(ref("neighbor")),
     },
     "critter": {
         "category": plain(one_of(*CRITTER_CATEGORIES)),

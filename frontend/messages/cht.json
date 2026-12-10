@@ -245,7 +245,8 @@
     "partOf": "所屬套組",
     "containedIn": "可從這裡取得",
     "onIslets": "出現的星嶼",
-    "encounterAt": "邂逅星嶼"
+    "encounterAt": "邂逅星嶼",
+    "worksWith": "搭檔"
   },
   "changeType": {
     "added": "新增",

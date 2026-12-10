@@ -1,0 +1,76 @@
+{
+  "format": 1,
+  "entities": [
+    {
+      "gameId": "neighbor:501",
+      "key": "neighbor.501",
+      "kind": "neighbor",
+      "visibility": "public",
+      "slug": "kookoo",
+      "icon": "/art/kookoo.svg",
+      "name": {
+        "chs": "咕咕",
+        "cht": "咕咕",
+        "deu": "Kookoo",
+        "eng": "Kookoo",
+        "fra": "Koukou",
+        "ind": "Kookoo",
+        "ita": "Kookoo",
+        "jpn": "コッコ",
+        "kor": "쿠쿠",
+        "por": "Kookoo",
+        "rus": "Куку",
+        "spa": "Kookoo",
+        "tha": "คูคู",
+        "tur": "Kookoo",
+        "vie": "Kookoo"
+      },
+      "description": {
+        "eng": "Kookoo is the egg-shaped robot who works as Trixie's assistant on Shortwave News Buzz.",
+        "chs": "咕咕是一台蛋形机器人，在《超短波趣闻》担任鹊可的助手。",
+        "cht": "咕咕是一台蛋形機器人，在《超短波趣聞》擔任鵲可的助手。",
+        "deu": "Kookoo ist ein eiförmiger Roboter und Trixies Assistenz bei den „Kurznachrichten auf Kurzwelle“.",
+        "fra": "Koukou est un robot en forme d'œuf, l'assistant de Trixie dans la Vague d'actu en bref.",
+        "ind": "Kookoo adalah robot berbentuk telur yang menjadi asisten Trixie di Shortwave News Buzz.",
+        "ita": "Kookoo è un robot a forma di uovo, assistente di Trixie in Curiosità a onde corte.",
+        "jpn": "コッコはたまご型のロボットで、『FM珍ニュース』でトリクシーのアシスタントを務めています。",
+        "kor": "쿠쿠는 달걀 모양 로봇으로, FM 이슈톡에서 트릭시의 조수로 일해요.",
+        "por": "Kookoo é um robô em forma de ovo que trabalha como assistente da Trixie nas Notícias da Onda Curta.",
+        "rus": "Куку — робот в форме яйца, ассистент Трикси в передаче «На короткой волне».",
+        "spa": "Kookoo es un robot con forma de huevo que trabaja como asistente de Trixie en Actualidad en onda corta.",
+        "tha": "คูคูเป็นหุ่นยนต์รูปไข่ ผู้ช่วยของทริกซี่ในรายการคลื่นสั้นทันข่าว",
+        "tur": "Kookoo, Minik Dalga Bülteni'nde Trixie'nin asistanlığını yapan yumurta biçimli bir robottur.",
+        "vie": "Kookoo là robot hình quả trứng, trợ lý của Trixie trong Bản Tin Sóng Siêu Ngắn."
+      },
+      "notes": {
+        "eng": "Kookoo is an egg-shaped robot and the assistant of [Trixie](/neighbors/trixie), the intern newscaster. The two of them present Shortwave News Buzz together, and Kookoo ends most sentences with a \"coo\". The game refers to Kookoo as \"they\".\n\n## How you meet Kookoo\n\nTrixie and Kookoo arrive on your planet when their news van comes down on the beach. Trixie is fine, but her assistant goes missing in the landing, and she asks you to search near the beach. What you find there looks like a plain egg. That is Kookoo: whenever something unexpected happens, they disguise themself as an egg. Bring them back to Trixie and the pair can start broadcasting.\n\n## What Kookoo does\n\n- **Co-hosts the news.** Trixie opens each edition of Shortwave News Buzz on the Miracle Parade Channel with the date and the weather and introduces Kookoo as her assistant. Around the change of seasons she turns to Kookoo for a comment in the Starsea weather update.\n- **Special reports.** When something on the planet changes, Kookoo breaks in with a special news flash or an \"insider scoop\".\n- **Greets you off the air.** Talk to Kookoo and they answer by the time of day and the weather, usually with a small tip for the day.\n- **Naps.** Off the air Kookoo can fall asleep anywhere, at any time, and wakes the moment the show begins. Trixie notes that Kookoo is a little livelier on Saturdays, when ratings go up.\n- **Runs out of battery.** Kookoo needs charging. If Trixie forgets, they announce a low battery and power down until someone plugs them back in.\n\nTwo things you will hear from them: \"I'm an egg!\" and \"Assistant Kookoo is always at your service!\"\n\n## Kookoo and Trixie\n\nTrixie calls Kookoo her assistant and her good friend, and she is the one who explains what Kookoo means when a \"coo\" is all you get. Miracle Parade pairs each of its intern newscasters with a Kookoo, and rumor at the station says this one has worked there longer than the station director.\n\n## Where to find Kookoo\n\nKookoo stays beside Trixie: at the [Miracle Parade Broadcast Studio](/guides/miracle-parade-broadcast-studio) once it is built, and at their stage in the Camp before that.\n"
+      },
+      "game": {
+        "itemId": 501,
+        "pronouns": "they",
+        "partner": {
+          "kind": "neighbor",
+          "id": "neighbor.16"
+        },
+        "extra": [
+          {
+            "label": {
+              "eng": "Role"
+            },
+            "value": {
+              "eng": "Trixie's broadcast assistant"
+            }
+          },
+          {
+            "label": {
+              "eng": "Kind"
+            },
+            "value": {
+              "eng": "Egg-shaped robot"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -38,6 +38,7 @@ BACKLINK_RELATIONS = (
     "containedIn",
     "onIslets",
     "encounterAt",
+    "worksWith",
 )
 
 
@@ -168,6 +169,14 @@ def slug_index(session: Session) -> dict[str, Any]:
     return {"slugs": slugs, "redirects": redirects}
 
 
+def _works_with(session: Session, key: str, ref: dict[str, str]) -> Any:
+    own = session.scalar(select(Entity.game["partner"]).where(Entity.key == key))
+    theirs = Entity.game["partner"].contains(ref)
+    if isinstance(own, dict) and isinstance(own.get("id"), str):
+        return or_(theirs, Entity.key == own["id"])
+    return theirs
+
+
 def backlinks(session: Session, kind: str, key: str) -> list[dict[str, Any]]:
     target = session.scalar(
         select(Entity.id).where(Entity.key == key, Entity.kind == kind, public_condition())
@@ -194,6 +203,7 @@ def backlinks(session: Session, kind: str, key: str) -> list[dict[str, Any]]:
             or_(d["creatures"].contains([ref]), d["specialties"].contains([ref])),
         ),
         "encounterAt": (("islet",), d["neighbor"].contains(ref)),
+        "worksWith": (("neighbor",), _works_with(session, key, ref)),
     }
     groups = []
     for relation in BACKLINK_RELATIONS:

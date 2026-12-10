@@ -103,6 +103,7 @@ export interface Neighbor extends EntityBase<"neighbor"> {
   likedGifts: EntityRef[];
   dislikedGifts?: EntityRef[];
   unlock: Field<Localized>;
+  partner?: EntityRef<"neighbor">;
 }
 
 

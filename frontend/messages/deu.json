@@ -245,7 +245,8 @@
     "partOf": "Teil des Sets",
     "containedIn": "Enthalten in",
     "onIslets": "Auf Sterneninseln zu finden",
-    "encounterAt": "Sterneninsel der Begegnung"
+    "encounterAt": "Sterneninsel der Begegnung",
+    "worksWith": "Arbeitet mit"
   },
   "changeType": {
     "added": "Hinzugefügt",

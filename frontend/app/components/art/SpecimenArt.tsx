@@ -7,6 +7,7 @@ import {
   type GlyphName,
 } from "@/lib/placeholder-art";
 import type { Biome } from "@/types/game-data";
+import { KOOKOO_ART, KookooBig } from "@/app/components/shell/Kookoo";
 
 type Drawn = Exclude<GlyphName, "portrait" | "planet" | "sheet">;
 
@@ -612,6 +613,9 @@ export interface SpecimenArtProps {
 }
 
 export function SpecimenArt({ source, label, className }: SpecimenArtProps) {
+  if (source.icon === KOOKOO_ART) {
+    return <KookooBig label={label} className={cn("own-art", className ?? "size-full")} />;
+  }
   if (source.icon && /[/.]/.test(source.icon)) {
     return (
       // eslint-disable-next-line @next/next/no-img-element

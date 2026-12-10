@@ -1223,3 +1223,20 @@ def test_the_excerpts_sent_to_the_model_have_a_size_limit():
     assert len(excerpts) <= ask.EXCERPT_ROOM + 6 * 40
     short = ask.user_message("what now", chunks[:2], "eng")
     assert short.count("word ") == 277 and "…" not in short
+
+
+def test_who_is_kookoo_is_answered_from_their_page(anon, db, seeded, model):
+    path = Path(__file__).parent.parent / "seed" / "characters.json"
+    import_data(db, json.loads(path.read_text(encoding="utf-8")))
+    db.commit()
+    found = retrieval.retrieve(db, "who is kookoo", "eng")
+    assert found[0][0].path == "/neighbors/kookoo"
+    body = put(anon, "Who is Kookoo?").json()
+    assert (body["via"], body["sources"]) == (
+        "notes",
+        [{"title": "Kookoo", "href": "/neighbors/kookoo"}],
+    )
+    assert body["answer"].startswith("Tala! Kookoo\nKookoo is the egg-shaped robot")
+    japanese = put(anon, "コッコって誰？", lang="jpn", ip="10.0.0.2").json()
+    assert japanese["via"] == "notes" and "たまご型のロボット" in japanese["answer"]
+    assert model.calls == []

@@ -245,7 +245,8 @@
     "partOf": "Faz parte do conjunto",
     "containedIn": "Vem em",
     "onIslets": "Encontrado nas astroilhas",
-    "encounterAt": "Astroilha de encontro"
+    "encounterAt": "Astroilha de encontro",
+    "worksWith": "Trabalha com"
   },
   "changeType": {
     "added": "Adicionado",

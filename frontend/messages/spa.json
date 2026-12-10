@@ -245,7 +245,8 @@
     "partOf": "Forma parte del conjunto",
     "containedIn": "Viene en",
     "onIslets": "Se encuentra en los islastros",
-    "encounterAt": "Islastro de encuentro"
+    "encounterAt": "Islastro de encuentro",
+    "worksWith": "Trabaja con"
   },
   "changeType": {
     "added": "Añadido",

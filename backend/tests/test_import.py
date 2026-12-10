@@ -334,3 +334,63 @@ def test_the_site_written_guides_import_cleanly_and_twice(db, anon):
         notes = row["notes"]["eng"]
         assert notes.count("](") == notes.count("](/")
         assert "http" not in notes
+
+
+def test_the_site_written_characters_import_and_link_both_ways(db, seeded, anon):
+    path = Path(__file__).parent.parent / "seed" / "characters.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    row = data["entities"][0]
+    partner = row["game"]["partner"]["id"]
+    import_data(
+        db,
+        {
+            "format": 1,
+            "entities": [
+                {
+                    "key": partner,
+                    "gameId": partner.replace(".", ":"),
+                    "kind": "neighbor",
+                    "visibility": "public",
+                    "slug": "trixie",
+                    "name": {"eng": "Trixie"},
+                    "game": {"pronouns": "she"},
+                },
+                {
+                    "key": row["key"],
+                    "gameId": row["gameId"],
+                    "kind": "neighbor",
+                    "visibility": "held",
+                    "name": {"eng": "Kookoo"},
+                    "game": {"itemId": 501},
+                },
+            ],
+        },
+    )
+    db.commit()
+    assert anon.get("/api/neighbor/kookoo").status_code == 404
+    first = import_data(db, data)
+    db.commit()
+    assert (first.created, first.updated) == (0, 1)
+    again = import_data(db, data)
+    db.commit()
+    assert (again.created, again.updated) == (0, 0)
+
+    page = anon.get("/api/neighbor/kookoo").json()
+    assert page["name"]["jpn"] == "コッコ" and len(page["name"]) == 15
+    assert len(page["description"]) == 15 and page["icon"] == "/art/kookoo.svg"
+    assert page["partner"] == {"kind": "neighbor", "id": partner}
+    notes = page["notes"]["eng"]
+    assert "(/neighbors/trixie)" in notes and "http" not in notes
+    assert notes.count("](") == notes.count("](/")
+
+    def linked(key):
+        groups = anon.get(f"/api/neighbor/{key}/backlinks").json()
+        return {
+            group["relation"]: [entity["slug"] for entity in group["entities"]] for group in groups
+        }
+
+    assert linked(partner)["worksWith"] == ["kookoo"]
+    assert linked(row["key"])["worksWith"] == ["trixie"]
+    assert "worksWith" not in linked("neighbor.mochi")
+    found = anon.get("/api/search", params={"q": "kookoo"}).json()
+    assert found["total"] >= 1 and '"slug": "kookoo"' in json.dumps(found)

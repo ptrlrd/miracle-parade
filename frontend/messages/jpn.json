@@ -690,7 +690,8 @@
     "partOf": "含まれるセット",
     "containedIn": "入っているアイテム",
     "onIslets": "見つかるスターランド",
-    "encounterAt": "出会いのスターランド"
+    "encounterAt": "出会いのスターランド",
+    "worksWith": "仕事仲間"
   },
   "furnitureCategory": {
     "basic": "家具・ベーシック",
