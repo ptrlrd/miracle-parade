@@ -53,7 +53,7 @@ export const MARKET_PARAM = "market";
 
 export const EMPTY_SALE: Sale = { lines: [], market: MARKET_BASE };
 
-const STAR_PRICES = "sell price by stars";
+export const STAR_PRICES = "sell price by stars";
 const MARKET_RANGE = "greenmarket price range";
 const CROP_LABEL = "crop";
 const DISH_SECTIONS = [

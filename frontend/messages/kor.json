@@ -264,6 +264,11 @@
     "fromGame": "게임 데이터",
     "rarity": "희귀도: 5 중 {count}",
     "rarityUnknown": "희귀도 알 수 없음",
+    "tiers": {
+      "common": "노말",
+      "rare": "유니크",
+      "stellar": "스페셜"
+    },
     "viewAll": "모두 보기",
     "allDay": "하루 종일",
     "anySeason": "모든 계절",

@@ -264,6 +264,11 @@
     "fromGame": "Do jogo",
     "rarity": "Raridade: {count} de 5",
     "rarityUnknown": "Raridade desconhecida",
+    "tiers": {
+      "common": "Normal",
+      "rare": "Raro",
+      "stellar": "Especial"
+    },
     "viewAll": "Ver tudo",
     "allDay": "O dia todo",
     "anySeason": "Qualquer estação",

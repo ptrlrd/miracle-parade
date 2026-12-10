@@ -264,6 +264,11 @@
     "fromGame": "Dari game",
     "rarity": "Kelangkaan: {count} dari 5",
     "rarityUnknown": "Kelangkaan tidak diketahui",
+    "tiers": {
+      "common": "Biasa",
+      "rare": "Langka",
+      "stellar": "Stellar"
+    },
     "viewAll": "Lihat semua",
     "allDay": "Sepanjang hari",
     "anySeason": "Semua musim",

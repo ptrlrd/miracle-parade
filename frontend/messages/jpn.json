@@ -362,7 +362,12 @@
     "curated": "手動で確認",
     "fromGame": "ゲーム内データ",
     "rarity": "レア度: 5段階中{count}",
-    "rarityUnknown": "レア度不明"
+    "rarityUnknown": "レア度不明",
+    "tiers": {
+      "common": "普通",
+      "rare": "こだわり",
+      "stellar": "ステラ"
+    }
   },
   "theme": {
     "label": "テーマ",

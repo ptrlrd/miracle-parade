@@ -264,6 +264,11 @@
     "fromGame": "Из игры",
     "rarity": "Редкость: {count} из 5",
     "rarityUnknown": "Редкость неизвестна",
+    "tiers": {
+      "common": "Среднее",
+      "rare": "Редкое",
+      "stellar": "Особое"
+    },
     "viewAll": "Смотреть все",
     "allDay": "Весь день",
     "anySeason": "Любой сезон",

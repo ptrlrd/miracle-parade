@@ -264,6 +264,11 @@
     "fromGame": "จากเกม",
     "rarity": "ความหายาก: {count} จาก 5",
     "rarityUnknown": "ไม่ทราบความหายาก",
+    "tiers": {
+      "common": "ทั่วไป",
+      "rare": "หายาก",
+      "stellar": "พิเศษ"
+    },
     "viewAll": "ดูทั้งหมด",
     "allDay": "ตลอดทั้งวัน",
     "anySeason": "ทุกฤดูกาล",

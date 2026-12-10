@@ -264,6 +264,11 @@
     "fromGame": "Aus dem Spiel",
     "rarity": "Seltenheit: {count} von 5",
     "rarityUnknown": "Seltenheit unbekannt",
+    "tiers": {
+      "common": "Gewöhnlich",
+      "rare": "Selten",
+      "stellar": "Stellar"
+    },
     "viewAll": "Alle ansehen",
     "allDay": "Ganztägig",
     "anySeason": "Jede Saison",
