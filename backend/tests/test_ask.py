@@ -1345,9 +1345,9 @@ def test_a_broken_answer_is_logged_as_an_error(anon, db, seeded, model, monkeypa
     assert (row.kind, row.via, row.question) == ("error", "none", "starlit koi")
 
 
-def test_log_rows_older_than_ninety_days_are_deleted(anon, db, seeded, model, monkeypatch):
+def test_log_rows_older_than_a_year_are_deleted(anon, db, seeded, model, monkeypatch):
     now = datetime.now(UTC)
-    for days in (91, 89):
+    for days in (366, 364):
         db.add(
             AskLog(
                 asked_at=now - timedelta(days=days),
@@ -1362,10 +1362,10 @@ def test_log_rows_older_than_ninety_days_are_deleted(anon, db, seeded, model, mo
     monkeypatch.setattr(asklog, "_forgotten_on", None)
     say(anon, "mochi birthday")
     kept = [row.question for row in db.scalars(select(AskLog).order_by(AskLog.asked_at))]
-    assert kept == ["89 days ago", "mochi birthday"]
+    assert kept == ["364 days ago", "mochi birthday"]
     db.add(
         AskLog(
-            asked_at=now - timedelta(days=200),
+            asked_at=now - timedelta(days=500),
             question="very old",
             question_key="very old",
             locale="eng",
@@ -1395,7 +1395,26 @@ def test_only_admins_read_the_question_log(anon, login, make_bot, db, seeded, mo
     assert totals["kind"] == {"answer": 4, "uncovered": 1, "declined": 1, "resting": 1, "error": 0}
     assert totals["modelCalls"] == 4 and totals["medianUpstreamMs"] == 812
     assert totals["reasoningTokens"] == 37 * 3 and totals["slowestMs"] >= totals["medianMs"]
-    assert (board["keepDays"], board["days"]) == (90, 1)
+    assert (board["keepDays"], board["days"]) == (365, 1)
+    old = AskLog(
+        asked_at=datetime.now(UTC) - timedelta(days=200),
+        question="an old question",
+        question_key="an old question",
+        locale="eng",
+        kind="uncovered",
+        via="none",
+        ms=40,
+    )
+    db.add(old)
+    db.commit()
+    month = admin.get(f"{URL}/log", params={"days": 30}).json()
+    ever = admin.get(f"{URL}/log", params={"days": 0}).json()
+    assert (month["totals"]["questions"], ever["totals"]["questions"]) == (7, 8)
+    assert ever["gaps"][-1]["question"] == "an old question" and ever["days"] == 0
+    assert [row["question"] for row in ever["recent"]][-1] == "an old question"
+    assert "an old question" in admin.get(f"{URL}/log.csv", params={"days": 0}).text
+    db.delete(old)
+    db.commit()
     gaps = {gap["question"]: gap for gap in board["gaps"]}
     assert set(gaps) == {
         "What is the capital of France?",

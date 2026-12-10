@@ -1124,7 +1124,7 @@
     },
     "none": {
       "title": "Paylaşım",
-      "body": "Seninle ilgili hiçbir şeyi satmayız. Ziyaretçi istatistikleri yukarıda anlatıldığı gibi ve yalnızca analiz açıkken Google tarafından işlenir. Trixie'nin siteden yanıtlayamadığı sorular, Trixie'ye sor bölümünde anlatıldığı gibi yapay zekâ sağlayıcısına (Z.ai) gönderilir. Başka hiçbir şey kimseyle paylaşılmaz."
+      "body": "Seninle ilgili hiçbir şeyi satmayız. Ziyaretçi istatistikleri yukarıda anlatıldığı gibi ve yalnızca analiz açıkken Google tarafından işlenir. Trixie'nin siteden yanıtlayamadığı sorular, Trixie'ye sor bölümünde anlatıldığı gibi dışarıdaki yapay zekâ sağlayıcısına gönderilir. Başka hiçbir şey kimseyle paylaşılmaz."
     },
     "removal": {
       "title": "Silme",
@@ -1160,7 +1160,7 @@
     },
     "askSite": {
       "title": "Trixie'ye sor",
-      "body": "Trixie'ye sor bölümüne yazılan sorular, sık sorulanların cevabı bir sonraki kişi için hazır olsun diye, soranı tanıtan hiçbir bilgi olmadan cevabıyla birlikte saklanır. Yanıtların çoğu doğrudan bu sitenin sayfalarından veya daha önce kaydedilmiş yanıtlardan gelir. Bunlar yetmediğinde sorunun metni ve bu sitenin sayfalarından alıntılar, yanıtı yazan dışarıdaki bir yapay zekâ sağlayıcısına (Z.ai) gönderilir. Bununla birlikte ad, hesap, adres veya başka kişisel bilgi gönderilmez. Lütfen sohbete kişisel bilgi yazma. Her soru ve yanıtı ayrıca sohbete ait rastgele bir kimlikle en fazla 90 gün saklanır; seni tanıtan hiçbir şey içermez ve sitede neyin eksik olduğunu görmemizi sağlar."
+      "body": "Trixie'ye sor bölümüne yazılan sorular, sık sorulanların cevabı bir sonraki kişi için hazır olsun diye, soranı tanıtan hiçbir bilgi olmadan cevabıyla birlikte saklanır. Yanıtların çoğu doğrudan bu sitenin sayfalarından veya daha önce kaydedilmiş yanıtlardan gelir. Bunlar yetmediğinde sorunun metni ve bu sitenin sayfalarından alıntılar, yanıtı yazan dışarıdaki bir yapay zekâ sağlayıcısına gönderilir. Bununla birlikte ad, hesap, adres veya başka kişisel bilgi gönderilmez. Lütfen sohbete kişisel bilgi yazma. Her soru ve yanıtı ayrıca sohbete ait rastgele bir kimlikle en fazla bir yıl saklanır; seni tanıtan hiçbir şey içermez ve sitede neyin eksik olduğunu görmemizi sağlar."
     }
   },
   "about": {

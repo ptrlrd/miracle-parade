@@ -168,7 +168,8 @@
       "character": "My character",
       "account": "Account",
       "admin": "Site stats",
-      "market": "Market"
+      "market": "Market",
+      "trixie-log": "Trixie log"
     },
     "collectionLead": "Everything you have marked as found, out of everything listed on the site. Tap a section to see what you have found in it.",
     "collectionFilter": "Filter by name",
@@ -218,12 +219,13 @@
     },
     "askLog": {
       "title": "Ask Trixie: question log",
-      "lead": "Every question as typed, with the answer given. Nothing identifies the asker; turns of one chat share a random id. Rows are deleted after {days} days.",
+      "lead": "Every question as typed, with the answer given. Nothing identifies the asker; turns of one chat share a random id. Rows are deleted after one year.",
       "range": "Period",
       "ranges": {
         "1": "Today",
         "7": "7 days",
-        "30": "30 days"
+        "30": "30 days",
+        "0": "All time"
       },
       "loading": "Loading the log…",
       "failed": "The log could not be loaded.",
@@ -1341,7 +1343,7 @@
     },
     "askSite": {
       "title": "Ask Trixie",
-      "body": "Questions typed into Ask Trixie are stored without anything that identifies the asker, together with the answer, so common answers are ready for the next person. Most answers come straight from this site's pages or from saved earlier answers. When those cannot answer, the text of your question and excerpts from this site's pages are sent to an outside AI provider (Z.ai), which writes the answer. No name, account, address or other personal details are sent with it. Please do not type personal information into the chat. Each question and its answer are also kept for up to 90 days with a random id for the chat, and nothing that identifies you, so we can see what the site is missing."
+      "body": "Questions typed into Ask Trixie are stored without anything that identifies the asker, together with the answer, so common answers are ready for the next person. Most answers come straight from this site's pages or from saved earlier answers. When those cannot answer, the text of your question and excerpts from this site's pages are sent to an outside AI provider, which writes the answer. No name, account, address or other personal details are sent with it. Please do not type personal information into the chat. Each question and its answer are also kept for up to one year with a random id for the chat, and nothing that identifies you, so we can see what the site is missing."
     },
     "api": {
       "title": "Rate limits",
@@ -1349,7 +1351,7 @@
     },
     "none": {
       "title": "Sharing",
-      "body": "We do not sell anything about you. Visitor statistics are processed by Google as described above, and only when analytics is on. Questions Trixie cannot answer from the site are sent to the AI provider (Z.ai) as described in the Ask Trixie section. Nothing else is shared with anyone."
+      "body": "We do not sell anything about you. Visitor statistics are processed by Google as described above, and only when analytics is on. Questions Trixie cannot answer from the site are sent to the outside AI provider as described in the Ask Trixie section. Nothing else is shared with anyone."
     },
     "removal": {
       "title": "Removal",

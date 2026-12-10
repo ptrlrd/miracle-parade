@@ -1124,7 +1124,7 @@
     },
     "none": {
       "title": "Compartilhamento",
-      "body": "Não vendemos nada sobre você. As estatísticas de visitas são processadas pelo Google como descrito acima, e só quando as estatísticas estão ativadas. As perguntas que a Trixie não consegue responder a partir do site são enviadas ao provedor de IA (Z.ai), como descrito na seção Pergunte à Trixie. Nada mais é compartilhado com ninguém."
+      "body": "Não vendemos nada sobre você. As estatísticas de visitas são processadas pelo Google como descrito acima, e só quando as estatísticas estão ativadas. As perguntas que a Trixie não consegue responder a partir do site são enviadas ao provedor de IA externo, como descrito na seção Pergunte à Trixie. Nada mais é compartilhado com ninguém."
     },
     "removal": {
       "title": "Remoção",
@@ -1160,7 +1160,7 @@
     },
     "askSite": {
       "title": "Pergunte à Trixie",
-      "body": "As perguntas digitadas em Pergunte à Trixie são guardadas junto com a resposta, sem nada que identifique quem perguntou, para que as respostas mais comuns fiquem prontas para a próxima pessoa. A maioria das respostas vem direto das páginas deste site ou de respostas já salvas. Quando isso não basta, o texto da sua pergunta e trechos das páginas deste site são enviados a um provedor de IA externo (Z.ai), que escreve a resposta. Nenhum nome, conta, endereço ou outro dado pessoal é enviado junto. Por favor, não digite informações pessoais no chat. Cada pergunta e sua resposta também ficam guardadas por até 90 dias com um identificador aleatório da conversa, sem nada que identifique você, para vermos o que falta no site."
+      "body": "As perguntas digitadas em Pergunte à Trixie são guardadas junto com a resposta, sem nada que identifique quem perguntou, para que as respostas mais comuns fiquem prontas para a próxima pessoa. A maioria das respostas vem direto das páginas deste site ou de respostas já salvas. Quando isso não basta, o texto da sua pergunta e trechos das páginas deste site são enviados a um provedor de IA externo, que escreve a resposta. Nenhum nome, conta, endereço ou outro dado pessoal é enviado junto. Por favor, não digite informações pessoais no chat. Cada pergunta e sua resposta também ficam guardadas por até um ano com um identificador aleatório da conversa, sem nada que identifique você, para vermos o que falta no site."
     }
   },
   "about": {
