@@ -6,6 +6,13 @@
       {
         "date": "2026-12-09",
         "title": {
+          "eng": "Ask Trixie: tap the bubble at the bottom right, ask about the game and get a short answer with links to the pages it came from"
+        },
+        "href": "/"
+      },
+      {
+        "date": "2026-12-09",
+        "title": {
           "eng": "New guide: How to Make Dough Fast, a beach routine from players with the sell prices to check it against"
         },
         "href": "/guides/how-to-make-dough-fast"
