@@ -6,6 +6,20 @@
       {
         "date": "2026-12-10",
         "title": {
+          "eng": "You can report an answer from Trixie that is wrong or unhelpful, so it gets fixed"
+        },
+        "href": "/privacy"
+      },
+      {
+        "date": "2026-12-10",
+        "title": {
+          "eng": "Trixie can count and list whole groups: ask how many neighbors, fish, dishes or guides there are, or for all shellfish"
+        },
+        "href": "/neighbors"
+      },
+      {
+        "date": "2026-12-10",
+        "title": {
           "eng": "The redeem codes page now lists every code with its reward, status and end date, and says how to redeem and what to do when a code fails"
         },
         "href": "/guides/redeem-codes"

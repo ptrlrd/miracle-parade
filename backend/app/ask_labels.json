@@ -730,6 +730,1179 @@
       ]
     }
   },
+  "groups": {
+    "neighbor": {
+      "eng": [
+        "Neighbors",
+        "Neighbor"
+      ],
+      "chs": [
+        "友邻"
+      ],
+      "cht": [
+        "友鄰"
+      ],
+      "fra": [
+        "Voisins",
+        "Voisin"
+      ],
+      "deu": [
+        "Nachbarn",
+        "Nachbar"
+      ],
+      "spa": [
+        "Vecinos",
+        "Vecino"
+      ],
+      "por": [
+        "Vizinhos",
+        "Vizinho"
+      ],
+      "rus": [
+        "Соседи",
+        "Сосед"
+      ],
+      "jpn": [
+        "ご近所さん"
+      ],
+      "kor": [
+        "이웃"
+      ],
+      "tha": [
+        "เพื่อนบ้าน"
+      ],
+      "vie": [
+        "Hàng xóm"
+      ],
+      "ind": [
+        "Tetangga"
+      ],
+      "tur": [
+        "Komşular",
+        "Komşu"
+      ],
+      "ita": [
+        "Vicini",
+        "Vicino"
+      ]
+    },
+    "critter": {
+      "eng": [
+        "Creatures",
+        "Creature"
+      ],
+      "chs": [
+        "生物"
+      ],
+      "cht": [
+        "生物"
+      ],
+      "fra": [
+        "Créatures",
+        "Créature"
+      ],
+      "deu": [
+        "Lebewesen"
+      ],
+      "spa": [
+        "Criaturas",
+        "Criatura"
+      ],
+      "por": [
+        "Criaturas",
+        "Criatura"
+      ],
+      "rus": [
+        "Существа",
+        "Существо"
+      ],
+      "jpn": [
+        "生き物"
+      ],
+      "kor": [
+        "생물"
+      ],
+      "tha": [
+        "สิ่งมีชีวิต"
+      ],
+      "vie": [
+        "Sinh vật"
+      ],
+      "ind": [
+        "Hewan"
+      ],
+      "tur": [
+        "Canlılar",
+        "Canlı"
+      ],
+      "ita": [
+        "Creature",
+        "Creatura"
+      ]
+    },
+    "crop": {
+      "eng": [
+        "Crops",
+        "Crop"
+      ],
+      "chs": [
+        "作物"
+      ],
+      "cht": [
+        "作物"
+      ],
+      "fra": [
+        "Cultures",
+        "Culture"
+      ],
+      "deu": [
+        "Feldfrüchte",
+        "Feldfrucht"
+      ],
+      "spa": [
+        "Cultivos",
+        "Cultivo"
+      ],
+      "por": [
+        "Plantações",
+        "Plantação"
+      ],
+      "rus": [
+        "Культурные растения",
+        "Культурное растение"
+      ],
+      "jpn": [
+        "作物"
+      ],
+      "kor": [
+        "작물"
+      ],
+      "tha": [
+        "พืชผล"
+      ],
+      "vie": [
+        "Cây trồng"
+      ],
+      "ind": [
+        "Tanaman Panen"
+      ],
+      "tur": [
+        "Mahsuller",
+        "Mahsul"
+      ],
+      "ita": [
+        "Colture",
+        "Coltura"
+      ]
+    },
+    "forage": {
+      "eng": [
+        "Forage"
+      ],
+      "chs": [
+        "采集物"
+      ],
+      "cht": [
+        "採摘素材"
+      ],
+      "fra": [
+        "Cueillette"
+      ],
+      "deu": [
+        "Sammelbares"
+      ],
+      "spa": [
+        "Recolectables",
+        "Recolectable"
+      ],
+      "por": [
+        "Itens de coleta",
+        "Item de coleta"
+      ],
+      "rus": [
+        "Материалы для сбора",
+        "Материал для сбора"
+      ],
+      "jpn": [
+        "採集物"
+      ],
+      "kor": [
+        "채집 재료"
+      ],
+      "tha": [
+        "วัสดุที่เก็บได้"
+      ],
+      "vie": [
+        "Vật thu thập"
+      ],
+      "ind": [
+        "Temuan Alam"
+      ],
+      "tur": [
+        "Toplanan Malzemeler",
+        "Toplanan Malzeme"
+      ],
+      "ita": [
+        "Materiali raccoglibili",
+        "Materiale raccoglibile"
+      ]
+    },
+    "furniture": {
+      "eng": [
+        "Furniture"
+      ],
+      "chs": [
+        "家具"
+      ],
+      "cht": [
+        "家具"
+      ],
+      "fra": [
+        "Mobilier"
+      ],
+      "deu": [
+        "Möbel",
+        "Möbelstück"
+      ],
+      "spa": [
+        "Muebles",
+        "Mueble"
+      ],
+      "por": [
+        "Móveis",
+        "Móvel"
+      ],
+      "rus": [
+        "Мебель"
+      ],
+      "jpn": [
+        "家具"
+      ],
+      "kor": [
+        "가구"
+      ],
+      "tha": [
+        "เฟอร์นิเจอร์"
+      ],
+      "vie": [
+        "Nội thất"
+      ],
+      "ind": [
+        "Furnitur"
+      ],
+      "tur": [
+        "Mobilyalar",
+        "Mobilya"
+      ],
+      "ita": [
+        "Arredamento"
+      ]
+    },
+    "clothing": {
+      "eng": [
+        "Clothing"
+      ],
+      "chs": [
+        "服饰"
+      ],
+      "cht": [
+        "服裝"
+      ],
+      "fra": [
+        "Vêtements",
+        "Vêtement"
+      ],
+      "deu": [
+        "Kleidung",
+        "Kleidungsstück"
+      ],
+      "spa": [
+        "Ropa"
+      ],
+      "por": [
+        "Roupas",
+        "Roupa"
+      ],
+      "rus": [
+        "Одежда"
+      ],
+      "jpn": [
+        "服"
+      ],
+      "kor": [
+        "의상"
+      ],
+      "tha": [
+        "เสื้อผ้า"
+      ],
+      "vie": [
+        "Trang phục"
+      ],
+      "ind": [
+        "Pakaian"
+      ],
+      "tur": [
+        "Giysiler",
+        "Giysi"
+      ],
+      "ita": [
+        "Abbigliamento"
+      ]
+    },
+    "recipe": {
+      "eng": [
+        "Recipes",
+        "Recipe"
+      ],
+      "chs": [
+        "配方"
+      ],
+      "cht": [
+        "配方"
+      ],
+      "fra": [
+        "Recettes",
+        "Recette"
+      ],
+      "deu": [
+        "Rezepte",
+        "Rezept"
+      ],
+      "spa": [
+        "Recetas",
+        "Receta"
+      ],
+      "por": [
+        "Receitas",
+        "Receita"
+      ],
+      "rus": [
+        "Рецепты",
+        "Рецепт"
+      ],
+      "jpn": [
+        "レシピ"
+      ],
+      "kor": [
+        "레시피"
+      ],
+      "tha": [
+        "สูตร"
+      ],
+      "vie": [
+        "Công thức"
+      ],
+      "ind": [
+        "Resep"
+      ],
+      "tur": [
+        "Tarifler",
+        "Tarif"
+      ],
+      "ita": [
+        "Ricette",
+        "Ricetta"
+      ]
+    },
+    "planetoid": {
+      "eng": [
+        "Planetoids",
+        "Planetoid"
+      ],
+      "chs": [
+        "小行星"
+      ],
+      "cht": [
+        "小行星"
+      ],
+      "fra": [
+        "Planétoïdes",
+        "Planétoïde"
+      ],
+      "deu": [
+        "Planetoiden",
+        "Planetoid"
+      ],
+      "spa": [
+        "Planetoides",
+        "Planetoide"
+      ],
+      "por": [
+        "Planetoides",
+        "Planetoide"
+      ],
+      "rus": [
+        "Планетоиды",
+        "Планетоид"
+      ],
+      "jpn": [
+        "小惑星"
+      ],
+      "kor": [
+        "소행성"
+      ],
+      "tha": [
+        "ดาวเคราะห์น้อย"
+      ],
+      "vie": [
+        "Tiểu hành tinh"
+      ],
+      "ind": [
+        "Planetoid"
+      ],
+      "tur": [
+        "Gezegencikler",
+        "Gezegencik"
+      ],
+      "ita": [
+        "Planetoidi",
+        "Planetoide"
+      ]
+    },
+    "currency": {
+      "eng": [
+        "Currencies",
+        "Currency"
+      ],
+      "chs": [
+        "货币"
+      ],
+      "cht": [
+        "貨幣"
+      ],
+      "fra": [
+        "Monnaies",
+        "Monnaie"
+      ],
+      "deu": [
+        "Währungen",
+        "Währung"
+      ],
+      "spa": [
+        "Monedas",
+        "Moneda"
+      ],
+      "por": [
+        "Moedas",
+        "Moeda"
+      ],
+      "rus": [
+        "Валюты",
+        "Валюта"
+      ],
+      "jpn": [
+        "通貨"
+      ],
+      "kor": [
+        "재화"
+      ],
+      "tha": [
+        "สกุลเงิน"
+      ],
+      "vie": [
+        "Tiền tệ"
+      ],
+      "ind": [
+        "Mata Uang"
+      ],
+      "tur": [
+        "Para Birimleri",
+        "Para Birimi"
+      ],
+      "ita": [
+        "Valute",
+        "Valuta"
+      ]
+    },
+    "shop": {
+      "eng": [
+        "Shops",
+        "Shop"
+      ],
+      "chs": [
+        "商店"
+      ],
+      "cht": [
+        "商店"
+      ],
+      "fra": [
+        "Boutiques",
+        "Boutique"
+      ],
+      "deu": [
+        "Läden",
+        "Laden"
+      ],
+      "spa": [
+        "Tiendas",
+        "Tienda"
+      ],
+      "por": [
+        "Lojas",
+        "Loja"
+      ],
+      "rus": [
+        "Магазины",
+        "Магазин"
+      ],
+      "jpn": [
+        "ショップ"
+      ],
+      "kor": [
+        "상점"
+      ],
+      "tha": [
+        "ร้านค้า"
+      ],
+      "vie": [
+        "Cửa hàng"
+      ],
+      "ind": [
+        "Toko"
+      ],
+      "tur": [
+        "Dükkânlar",
+        "Dükkân"
+      ],
+      "ita": [
+        "Negozi",
+        "Negozio"
+      ]
+    },
+    "banner": {
+      "eng": [
+        "Starsea Call pools",
+        "Starsea Call pool"
+      ],
+      "chs": [
+        "星海唤舟奖池"
+      ],
+      "cht": [
+        "星海喚舟獎池"
+      ],
+      "fra": [
+        "Réserves d'Appel stellaire",
+        "Réserve d'Appel stellaire"
+      ],
+      "deu": [
+        "Pools im Ruf des Sternenmeers",
+        "Pool im Ruf des Sternenmeers"
+      ],
+      "spa": [
+        "Fondos de Llamada estelar",
+        "Fondo de Llamada estelar"
+      ],
+      "por": [
+        "Sorteios do Chamado do Mar Estelar",
+        "Sorteio do Chamado do Mar Estelar"
+      ],
+      "rus": [
+        "Наборы Астрального призыва",
+        "Набор Астрального призыва"
+      ],
+      "jpn": [
+        "星海の呼び舟のラインナップ"
+      ],
+      "kor": [
+        "별바다를 부르는 배 풀"
+      ],
+      "tha": [
+        "ตู้อัญเชิญเรือ"
+      ],
+      "vie": [
+        "Các kho Gọi Thuyền",
+        "Kho Gọi Thuyền"
+      ],
+      "ind": [
+        "Kumpulan Starsea Call"
+      ],
+      "tur": [
+        "Yıldız Denizi Çağrısı havuzları",
+        "Yıldız Denizi Çağrısı havuzu"
+      ],
+      "ita": [
+        "Selezioni del Richiamo del Mare Stellare",
+        "Selezione del Richiamo del Mare Stellare"
+      ]
+    },
+    "furniture-set": {
+      "eng": [
+        "Furniture sets",
+        "Furniture set"
+      ],
+      "chs": [
+        "家具套组"
+      ],
+      "cht": [
+        "家具套組"
+      ],
+      "fra": [
+        "Ensembles de mobilier",
+        "Ensemble de mobilier"
+      ],
+      "deu": [
+        "Möbelsets",
+        "Möbelset"
+      ],
+      "spa": [
+        "Conjuntos de muebles",
+        "Conjunto de muebles"
+      ],
+      "por": [
+        "Conjuntos de móveis",
+        "Conjunto de móveis"
+      ],
+      "rus": [
+        "Комплекты мебели",
+        "Комплект мебели"
+      ],
+      "jpn": [
+        "家具セット"
+      ],
+      "kor": [
+        "가구 세트"
+      ],
+      "tha": [
+        "ชุดเฟอร์นิเจอร์"
+      ],
+      "vie": [
+        "Bộ nội thất"
+      ],
+      "ind": [
+        "Set furnitur"
+      ],
+      "tur": [
+        "Mobilya setleri",
+        "Mobilya seti"
+      ],
+      "ita": [
+        "Set arredamento"
+      ]
+    },
+    "outfit-set": {
+      "eng": [
+        "Outfit sets",
+        "Outfit set"
+      ],
+      "chs": [
+        "服装套装"
+      ],
+      "cht": [
+        "服飾套組"
+      ],
+      "fra": [
+        "Ensembles de tenues",
+        "Ensemble de tenues"
+      ],
+      "deu": [
+        "Outfit-Sets",
+        "Outfit-Set"
+      ],
+      "spa": [
+        "Conjuntos de ropa",
+        "Conjunto de ropa"
+      ],
+      "por": [
+        "Conjuntos de roupas",
+        "Conjunto de roupas"
+      ],
+      "rus": [
+        "Комплекты одежды",
+        "Комплект одежды"
+      ],
+      "jpn": [
+        "コーデセット"
+      ],
+      "kor": [
+        "의상 세트"
+      ],
+      "tha": [
+        "เซ็ตเครื่องแต่งกาย"
+      ],
+      "vie": [
+        "Bộ trang phục"
+      ],
+      "ind": [
+        "Set pakaian"
+      ],
+      "tur": [
+        "Giysi setleri",
+        "Giysi seti"
+      ],
+      "ita": [
+        "Set di abiti"
+      ]
+    },
+    "item": {
+      "eng": [
+        "Items",
+        "Item"
+      ],
+      "chs": [
+        "道具"
+      ],
+      "cht": [
+        "道具"
+      ],
+      "fra": [
+        "Objets",
+        "Objet"
+      ],
+      "deu": [
+        "Gegenstände",
+        "Gegenstand"
+      ],
+      "spa": [
+        "Objetos",
+        "Objeto"
+      ],
+      "por": [
+        "Itens",
+        "Item"
+      ],
+      "rus": [
+        "Предметы",
+        "Предмет"
+      ],
+      "jpn": [
+        "アイテム"
+      ],
+      "kor": [
+        "아이템"
+      ],
+      "tha": [
+        "ไอเทม"
+      ],
+      "vie": [
+        "Vật phẩm"
+      ],
+      "ind": [
+        "Item"
+      ],
+      "tur": [
+        "Eşyalar",
+        "Eşya"
+      ],
+      "ita": [
+        "Oggetti",
+        "Oggetto"
+      ]
+    },
+    "islet": {
+      "eng": [
+        "Islets",
+        "Islet"
+      ],
+      "chs": [
+        "星屿"
+      ],
+      "cht": [
+        "星嶼"
+      ],
+      "fra": [
+        "Îlots",
+        "Îlot"
+      ],
+      "deu": [
+        "Sterneninseln",
+        "Sterneninsel"
+      ],
+      "spa": [
+        "Islastros",
+        "Islastro"
+      ],
+      "por": [
+        "Astroilhas",
+        "Astroilha"
+      ],
+      "rus": [
+        "Островки",
+        "Островок"
+      ],
+      "jpn": [
+        "スターランド"
+      ],
+      "kor": [
+        "아일랜드"
+      ],
+      "tha": [
+        "เกาะดวงดาว"
+      ],
+      "vie": [
+        "Đảo Sao"
+      ],
+      "ind": [
+        "Islet"
+      ],
+      "tur": [
+        "Adacıklar",
+        "Adacık"
+      ],
+      "ita": [
+        "Isolette",
+        "Isoletta"
+      ]
+    },
+    "guide": {
+      "eng": [
+        "Guides",
+        "Guide"
+      ],
+      "chs": [
+        "攻略"
+      ],
+      "cht": [
+        "攻略"
+      ],
+      "fra": [
+        "Guides",
+        "Guide"
+      ],
+      "deu": [
+        "Guides",
+        "Guide"
+      ],
+      "spa": [
+        "Guías",
+        "Guía"
+      ],
+      "por": [
+        "Guias",
+        "Guia"
+      ],
+      "rus": [
+        "Гайды",
+        "Гайд"
+      ],
+      "jpn": [
+        "ガイド"
+      ],
+      "kor": [
+        "가이드"
+      ],
+      "tha": [
+        "คู่มือ"
+      ],
+      "vie": [
+        "Hướng dẫn"
+      ],
+      "ind": [
+        "Panduan"
+      ],
+      "tur": [
+        "Rehberler",
+        "Rehber"
+      ],
+      "ita": [
+        "Guide",
+        "Guida"
+      ]
+    },
+    "fish": {
+      "eng": [
+        "Fish"
+      ],
+      "chs": [
+        "鱼"
+      ],
+      "cht": [
+        "魚"
+      ],
+      "fra": [
+        "Poissons",
+        "Poisson"
+      ],
+      "deu": [
+        "Fische",
+        "Fisch"
+      ],
+      "spa": [
+        "Peces",
+        "Pez"
+      ],
+      "por": [
+        "Peixes",
+        "Peixe"
+      ],
+      "rus": [
+        "Рыба"
+      ],
+      "jpn": [
+        "魚"
+      ],
+      "kor": [
+        "물고기"
+      ],
+      "tha": [
+        "ปลา"
+      ],
+      "vie": [
+        "Cá"
+      ],
+      "ind": [
+        "Ikan"
+      ],
+      "tur": [
+        "Balıklar",
+        "Balık"
+      ],
+      "ita": [
+        "Pesci",
+        "Pesce"
+      ]
+    },
+    "bug": {
+      "eng": [
+        "Bugs",
+        "Bug"
+      ],
+      "chs": [
+        "昆虫"
+      ],
+      "cht": [
+        "昆蟲"
+      ],
+      "fra": [
+        "Insectes",
+        "Insecte"
+      ],
+      "deu": [
+        "Insekten",
+        "Insekt"
+      ],
+      "spa": [
+        "Insectos",
+        "Insecto"
+      ],
+      "por": [
+        "Insetos",
+        "Inseto"
+      ],
+      "rus": [
+        "Насекомые",
+        "Насекомое"
+      ],
+      "jpn": [
+        "虫"
+      ],
+      "kor": [
+        "곤충"
+      ],
+      "tha": [
+        "แมลง"
+      ],
+      "vie": [
+        "Côn trùng"
+      ],
+      "ind": [
+        "Serangga"
+      ],
+      "tur": [
+        "Böcekler",
+        "Böcek"
+      ],
+      "ita": [
+        "Insetti",
+        "Insetto"
+      ]
+    },
+    "animal": {
+      "eng": [
+        "Animals",
+        "Animal"
+      ],
+      "chs": [
+        "动物"
+      ],
+      "cht": [
+        "動物"
+      ],
+      "fra": [
+        "Animaux",
+        "Animal"
+      ],
+      "deu": [
+        "Tiere",
+        "Tier"
+      ],
+      "spa": [
+        "Animales",
+        "Animal"
+      ],
+      "por": [
+        "Animais",
+        "Animal"
+      ],
+      "rus": [
+        "Животные",
+        "Животное"
+      ],
+      "jpn": [
+        "動物"
+      ],
+      "kor": [
+        "동물"
+      ],
+      "tha": [
+        "สัตว์"
+      ],
+      "vie": [
+        "Động vật"
+      ],
+      "ind": [
+        "Satwa"
+      ],
+      "tur": [
+        "Hayvanlar",
+        "Hayvan"
+      ],
+      "ita": [
+        "Animali",
+        "Animale"
+      ]
+    },
+    "dish": {
+      "eng": [
+        "Dishes"
+      ],
+      "chs": [
+        "菜肴"
+      ],
+      "cht": [
+        "料理"
+      ],
+      "fra": [
+        "Plats"
+      ],
+      "deu": [
+        "Gerichte"
+      ],
+      "spa": [
+        "Platos"
+      ],
+      "por": [
+        "Pratos"
+      ],
+      "rus": [
+        "Блюда"
+      ],
+      "jpn": [
+        "料理"
+      ],
+      "kor": [
+        "요리"
+      ],
+      "tha": [
+        "อาหาร"
+      ],
+      "vie": [
+        "Món ăn"
+      ],
+      "ind": [
+        "Hidangan"
+      ],
+      "tur": [
+        "Yemekler"
+      ],
+      "ita": [
+        "Piatti"
+      ]
+    },
+    "hexia": {
+      "eng": [
+        "Hexia Galaxy"
+      ],
+      "chs": [
+        "禾夏星系"
+      ],
+      "cht": [
+        "禾夏星系"
+      ],
+      "fra": [
+        "Galaxie de Hexia"
+      ],
+      "deu": [
+        "Hexia-Galaxie"
+      ],
+      "spa": [
+        "Galaxia Hexia"
+      ],
+      "por": [
+        "Galáxia Hexia"
+      ],
+      "rus": [
+        "Галактика Хэся"
+      ],
+      "jpn": [
+        "ヘシャ星系"
+      ],
+      "kor": [
+        "헤샤 은하계"
+      ],
+      "tha": [
+        "กาแล็กซีเหอเซี่ย"
+      ],
+      "vie": [
+        "Thiên Hà Hexia"
+      ],
+      "ind": [
+        "Galaksi Hexia"
+      ],
+      "tur": [
+        "Hexia Galaksisi"
+      ],
+      "ita": [
+        "Galassia di Hexia"
+      ]
+    },
+    "taffeh": {
+      "eng": [
+        "Taffeh Galaxy"
+      ],
+      "chs": [
+        "塔法星系"
+      ],
+      "cht": [
+        "塔法星系"
+      ],
+      "fra": [
+        "Galaxie de Taffeh"
+      ],
+      "deu": [
+        "Taffeh-Galaxie"
+      ],
+      "spa": [
+        "Galaxia Taffeh"
+      ],
+      "por": [
+        "Galáxia Taffeh"
+      ],
+      "rus": [
+        "Галактика Тафис"
+      ],
+      "jpn": [
+        "タファ星系"
+      ],
+      "kor": [
+        "타파 은하계"
+      ],
+      "tha": [
+        "กาแล็กซีทัฟเฟ่"
+      ],
+      "vie": [
+        "Thiên Hà Taffeh"
+      ],
+      "ind": [
+        "Galaksi Taffeh"
+      ],
+      "tur": [
+        "Taffeh Galaksisi"
+      ],
+      "ita": [
+        "Galassia di Taffeh"
+      ]
+    }
+  },
   "dates": {
     "eng": [
       "January {day}",

@@ -8,7 +8,14 @@ from sqlalchemy.orm import Session
 
 from app.config import get_settings
 from app.db import get_session
-from app.deps import Principal, check_csrf, get_principal, read_limiter, require_actor
+from app.deps import (
+    Principal,
+    check_csrf,
+    get_principal,
+    read_limiter,
+    require_actor,
+    require_writer_request,
+)
 from app.services import ask, asklog
 from app.services.editing import Actor
 
@@ -28,6 +35,20 @@ class SupportIn(BaseModel):
 
     lang: str = Field("eng", max_length=8)
     chat: str | None = Field(None, max_length=64)
+
+
+class ReportIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    token: str = Field(max_length=64)
+    reason: str | None = Field(None, max_length=16)
+    note: str = Field("", max_length=300)
+
+
+class HandledIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    handled: bool = True
 
 
 def _locale(lang: str) -> str:
@@ -90,7 +111,7 @@ def question(
             db.commit()
         raise
     if reply["kind"] != "wait":
-        asklog.record(
+        token = asklog.record(
             db,
             question=body.question,
             locale=locale,
@@ -102,6 +123,7 @@ def question(
             chat=body.chat,
             trace=trace,
         )
+        reply = {**reply, "report": str(token) if token else None}
     if ask.needs_warming(db):
         tasks.add_task(ask.warm_popular)
     if reply["kind"] == "wait":
@@ -135,6 +157,56 @@ def support(
     return {"counted": True}
 
 
+@router.post(
+    "/report",
+    description="Flags one answer as wrong or unhelpful, with an optional reason and note. "
+    "Nothing about the visitor is kept.",
+)
+def report(
+    body: ReportIn,
+    request: Request,
+    principal: Principal | None = Depends(get_principal),
+    db: Session = Depends(get_session),
+) -> Any:
+    if principal is not None:
+        check_csrf(request, principal)
+    try:
+        asklog.report(
+            db,
+            token=body.token,
+            reason=body.reason,
+            note=body.note,
+            visitor=_visitor(request, principal),
+        )
+    except asklog.TooManyReports:
+        return JSONResponse({"detail": "Too many reports. Try again later."}, status_code=429)
+    except asklog.UnknownAnswer:
+        return JSONResponse({"detail": "Unknown answer."}, status_code=404)
+    except asklog.AlreadyReported:
+        return JSONResponse({"detail": "Already reported."}, status_code=409)
+    return {"reported": True}
+
+
+@router.get("/log/reports/count")
+def log_reports_count(
+    actor: Actor = Depends(require_actor), db: Session = Depends(get_session)
+) -> dict[str, int]:
+    return {"open": asklog.open_reports(db, actor)}
+
+
+@router.post("/log/report/{row_id}/handled")
+def log_report_handled(
+    row_id: str,
+    body: HandledIn,
+    actor: Actor = Depends(require_writer_request),
+    db: Session = Depends(get_session),
+) -> Any:
+    try:
+        return asklog.set_handled(db, actor, row_id, body.handled)
+    except asklog.UnknownAnswer:
+        return JSONResponse({"detail": "Unknown report."}, status_code=404)
+
+
 @router.get("/log")
 def log(
     days: int = Query(7),
@@ -142,12 +214,13 @@ def log(
     kind: str = Query("", max_length=16),
     via: str = Query("", max_length=16),
     lang: str = Query("", max_length=8),
+    reported: bool = Query(False),
     offset: int = Query(0, ge=0, le=100_000),
     actor: Actor = Depends(require_actor),
     db: Session = Depends(get_session),
 ) -> dict[str, Any]:
     return asklog.dashboard(
-        db, actor, days=days, q=q, kind=kind, via=via, locale=lang, offset=offset
+        db, actor, days=days, q=q, kind=kind, via=via, locale=lang, reported=reported, offset=offset
     )
 
 
@@ -158,10 +231,13 @@ def log_csv(
     kind: str = Query("", max_length=16),
     via: str = Query("", max_length=16),
     lang: str = Query("", max_length=8),
+    reported: bool = Query(False),
     actor: Actor = Depends(require_actor),
     db: Session = Depends(get_session),
 ) -> Response:
-    text = asklog.export(db, actor, days=days, q=q, kind=kind, via=via, locale=lang)
+    text = asklog.export(
+        db, actor, days=days, q=q, kind=kind, via=via, locale=lang, reported=reported
+    )
     return Response(
         text,
         media_type="text/csv; charset=utf-8",

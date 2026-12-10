@@ -1170,7 +1170,7 @@
     },
     "askSite": {
       "title": "Demander à Trixie",
-      "body": "Les questions saisies dans « Demander à Trixie » sont conservées avec leur réponse, sans rien qui identifie la personne qui les pose, afin que les réponses courantes soient prêtes pour la suivante. La plupart des réponses viennent directement des pages de ce site ou de réponses déjà enregistrées. Quand cela ne suffit pas, le texte de ta question et des extraits des pages de ce site sont envoyés à un fournisseur d'IA externe, qui rédige la réponse. Aucun nom, compte, adresse ni autre donnée personnelle n'est envoyé avec. Merci de ne pas saisir d'informations personnelles dans le chat. Chaque question et sa réponse sont aussi conservées jusqu'à un an avec un identifiant aléatoire pour la conversation, sans rien qui t'identifie, afin que nous voyions ce qui manque au site."
+      "body": "Les questions saisies dans « Demander à Trixie » sont conservées avec leur réponse, sans rien qui identifie la personne qui les pose, afin que les réponses courantes soient prêtes pour la suivante. La plupart des réponses viennent directement des pages de ce site ou de réponses déjà enregistrées. Quand cela ne suffit pas, le texte de ta question et des extraits des pages de ce site sont envoyés à un fournisseur d'IA externe, qui rédige la réponse. Aucun nom, compte, adresse ni autre donnée personnelle n'est envoyé avec. Merci de ne pas saisir d'informations personnelles dans le chat. Chaque question et sa réponse sont aussi conservées jusqu'à un an avec un identifiant aléatoire pour la conversation, sans rien qui t'identifie, afin que nous voyions ce qui manque au site. Vous pouvez signaler une réponse ; la raison et la note facultative sont conservées avec la question, sans données personnelles, alors n'indiquez pas d'informations personnelles dans la note."
     }
   },
   "about": {
@@ -2231,7 +2231,23 @@
     "placeholder": "Demande à {name} à propos de Petit Planet…",
     "note": "Un assistant automatique rédige ces réponses à partir des pages de ce site, parfois avec un service d'IA externe. Il peut se tromper : vérifie les pages liées.",
     "saved": "Comment les questions sont enregistrées",
-    "tooLong": "Une question peut faire jusqu'à {count} caractères."
+    "tooLong": "Une question peut faire jusqu'à {count} caractères.",
+    "report": {
+      "open": "Signaler cette réponse",
+      "why": "Qu'est-ce qui ne va pas ? (facultatif)",
+      "reasons": {
+        "wrong": "Faux",
+        "missing": "Informations manquantes",
+        "off-topic": "Hors sujet",
+        "other": "Autre"
+      },
+      "note": "Ajouter une note (facultatif)",
+      "send": "Envoyer",
+      "cancel": "Annuler",
+      "done": "Signalé, merci",
+      "limit": "Trop de signalements pour le moment. Réessayez plus tard.",
+      "failed": "L'envoi a échoué. Réessayez."
+    }
   },
   "catchRecords": {
     "title": "Plus grosses prises",

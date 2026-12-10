@@ -1170,7 +1170,7 @@
     },
     "askSite": {
       "title": "Frag Trixie",
-      "body": "Fragen, die du bei „Frag Trixie“ eingibst, werden zusammen mit der Antwort gespeichert, aber ohne etwas, das dich erkennbar macht, damit häufige Antworten für die nächste Person bereitstehen. Die meisten Antworten stammen direkt von den Seiten dieser Website oder aus gespeicherten früheren Antworten. Reicht das nicht, werden der Text deiner Frage und Auszüge aus den Seiten dieser Website an einen externen KI-Anbieter gesendet, der die Antwort schreibt. Name, Konto, Adresse oder andere persönliche Angaben werden dabei nicht mitgesendet. Bitte gib im Chat keine persönlichen Informationen ein. Jede Frage wird außerdem mit ihrer Antwort und einer zufälligen Kennung für den Chat bis zu ein Jahr aufbewahrt, ohne etwas, das dich erkennbar macht, damit wir sehen, was der Website fehlt."
+      "body": "Fragen, die du bei „Frag Trixie“ eingibst, werden zusammen mit der Antwort gespeichert, aber ohne etwas, das dich erkennbar macht, damit häufige Antworten für die nächste Person bereitstehen. Die meisten Antworten stammen direkt von den Seiten dieser Website oder aus gespeicherten früheren Antworten. Reicht das nicht, werden der Text deiner Frage und Auszüge aus den Seiten dieser Website an einen externen KI-Anbieter gesendet, der die Antwort schreibt. Name, Konto, Adresse oder andere persönliche Angaben werden dabei nicht mitgesendet. Bitte gib im Chat keine persönlichen Informationen ein. Jede Frage wird außerdem mit ihrer Antwort und einer zufälligen Kennung für den Chat bis zu ein Jahr aufbewahrt, ohne etwas, das dich erkennbar macht, damit wir sehen, was der Website fehlt. Du kannst eine Antwort melden; der Grund und die optionale Notiz werden ohne persönliche Angaben zusammen mit der Frage gespeichert, schreib also bitte keine persönlichen Daten in die Notiz."
     }
   },
   "about": {
@@ -2231,7 +2231,23 @@
     "placeholder": "Frag {name} etwas zu Petit Planet…",
     "note": "Ein automatischer Helfer schreibt diese Antworten aus den Seiten dieser Website, manchmal mit einem externen KI-Dienst. Sie können falsch sein, prüfe daher die verlinkten Seiten.",
     "saved": "So werden Fragen gespeichert",
-    "tooLong": "Eine Frage darf bis zu {count} Zeichen lang sein."
+    "tooLong": "Eine Frage darf bis zu {count} Zeichen lang sein.",
+    "report": {
+      "open": "Diese Antwort melden",
+      "why": "Was stimmt nicht? (optional)",
+      "reasons": {
+        "wrong": "Falsch",
+        "missing": "Es fehlt etwas",
+        "off-topic": "Am Thema vorbei",
+        "other": "Anderes"
+      },
+      "note": "Notiz hinzufügen (optional)",
+      "send": "Senden",
+      "cancel": "Abbrechen",
+      "done": "Gemeldet, danke",
+      "limit": "Zu viele Meldungen. Versuch es später noch einmal.",
+      "failed": "Das wurde nicht gesendet. Versuch es noch einmal."
+    }
   },
   "catchRecords": {
     "title": "Größte Fänge",

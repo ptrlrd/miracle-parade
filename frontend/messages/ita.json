@@ -1170,7 +1170,7 @@
     },
     "askSite": {
       "title": "Chiedi a Trixie",
-      "body": "Le domande scritte in Chiedi a Trixie vengono conservate insieme alla risposta, senza nulla che identifichi chi le pone, così le risposte più comuni sono pronte per la persona successiva. La maggior parte delle risposte arriva direttamente dalle pagine di questo sito o da risposte già salvate. Quando non bastano, il testo della tua domanda ed estratti delle pagine di questo sito vengono inviati a un fornitore di IA esterno, che scrive la risposta. Non vengono inviati nome, account, indirizzo o altri dati personali. Non scrivere informazioni personali nella chat. Ogni domanda e la sua risposta vengono inoltre conservate fino a un anno con un identificativo casuale della chat, senza nulla che ti identifichi, così vediamo cosa manca al sito."
+      "body": "Le domande scritte in Chiedi a Trixie vengono conservate insieme alla risposta, senza nulla che identifichi chi le pone, così le risposte più comuni sono pronte per la persona successiva. La maggior parte delle risposte arriva direttamente dalle pagine di questo sito o da risposte già salvate. Quando non bastano, il testo della tua domanda ed estratti delle pagine di questo sito vengono inviati a un fornitore di IA esterno, che scrive la risposta. Non vengono inviati nome, account, indirizzo o altri dati personali. Non scrivere informazioni personali nella chat. Ogni domanda e la sua risposta vengono inoltre conservate fino a un anno con un identificativo casuale della chat, senza nulla che ti identifichi, così vediamo cosa manca al sito. Puoi segnalare una risposta; il motivo e la nota facoltativa vengono conservati con la domanda, senza dati personali, quindi non scrivere informazioni personali nella nota."
     }
   },
   "about": {
@@ -2231,7 +2231,23 @@
     "placeholder": "Chiedi a {name} di Petit Planet…",
     "note": "Un assistente automatico scrive queste risposte a partire dalle pagine di questo sito, a volte con un servizio di IA esterno. Può sbagliare: controlla le pagine collegate.",
     "saved": "Come vengono salvate le domande",
-    "tooLong": "Una domanda può avere fino a {count} caratteri."
+    "tooLong": "Una domanda può avere fino a {count} caratteri.",
+    "report": {
+      "open": "Segnala questa risposta",
+      "why": "Che cosa non va? (facoltativo)",
+      "reasons": {
+        "wrong": "Sbagliata",
+        "missing": "Mancano informazioni",
+        "off-topic": "Fuori tema",
+        "other": "Altro"
+      },
+      "note": "Aggiungi una nota (facoltativo)",
+      "send": "Invia",
+      "cancel": "Annulla",
+      "done": "Segnalata, grazie",
+      "limit": "Troppe segnalazioni per ora. Riprova più tardi.",
+      "failed": "Invio non riuscito. Riprova."
+    }
   },
   "catchRecords": {
     "title": "Catture più grandi",

@@ -187,6 +187,29 @@ export function askSiteSupport(lang: string, chat: string | null): void {
   }).catch(() => undefined);
 }
 
+export async function askSiteReport(
+  token: string,
+  reason: string | null,
+  note: string,
+): Promise<"ok" | "already" | "limit" | "failed"> {
+  const headers: Record<string, string> = { "content-type": "application/json" };
+  if (csrfToken) headers["x-csrf-token"] = csrfToken;
+  try {
+    const response = await fetch("/api/editor/ask/report", {
+      method: "POST",
+      headers,
+      credentials: "same-origin",
+      cache: "no-store",
+      body: JSON.stringify({ token, reason, note: note.trim() }),
+    });
+    if (response.ok) return "ok";
+    if (response.status === 409) return "already";
+    return response.status === 429 ? "limit" : "failed";
+  } catch {
+    return "failed";
+  }
+}
+
 export async function askSiteQuestion(question: string, lang: string, chat: string | null = null): Promise<AskOutcome> {
   const headers: Record<string, string> = {
     accept: "application/json",
@@ -323,6 +346,7 @@ export interface AskLogFilters {
   kind: string;
   via: string;
   lang: string;
+  reported?: boolean;
   offset: number;
 }
 
@@ -341,6 +365,10 @@ export interface AskLogRow {
   upstreamMs: number | null;
   reasoningTokens: number | null;
   chat: string | null;
+  reportedAt: string | null;
+  reportReason: string | null;
+  reportNote: string;
+  handledAt: string | null;
 }
 
 export interface AskLogGroup {
@@ -371,6 +399,8 @@ export interface AskLogBoard {
     medianOwnMs: number | null;
     reasoningTokens: number;
   };
+  reported: AskLogRow[];
+  handled: AskLogRow[];
   gaps: AskLogGroup[];
   mostAsked: AskLogGroup[];
   recent: AskLogRow[];
@@ -379,8 +409,10 @@ export interface AskLogBoard {
   locales: string[];
 }
 
+export const ASK_REPORTS_CHANGED = "mp-ask-reports";
+
 export function askLogCsvHref(filters: AskLogFilters): string {
-  return `/api/editor/ask/log.csv${query({ ...filters, offset: undefined })}`;
+  return `/api/editor/ask/log.csv${query({ ...filters, reported: filters.reported ? "true" : undefined, offset: undefined })}`;
 }
 
 export interface AskedQuestionRow {
@@ -570,7 +602,14 @@ export const editorApi = {
   deleteFriendCard: () => call<{ card: null }>("POST", "/api/editor/friends/mine/delete"),
   removeFriendCard: (cardId: string) =>
     call<{ removed: string }>("POST", `/api/editor/friends/cards/${enc(cardId)}/remove`),
-  askLog: (filters: AskLogFilters) => call<AskLogBoard>("GET", `/api/editor/ask/log${query({ ...filters })}`),
+  askLog: (filters: AskLogFilters) =>
+    call<AskLogBoard>(
+      "GET",
+      `/api/editor/ask/log${query({ ...filters, reported: filters.reported ? "true" : undefined })}`,
+    ),
+  askReportsOpen: () => call<{ open: number }>("GET", "/api/editor/ask/log/reports/count"),
+  askReportHandled: (id: string, handled: boolean) =>
+    call<AskLogRow>("POST", `/api/editor/ask/log/report/${enc(id)}/handled`, { handled }),
   askLogChat: (chat: string) =>
     call<{ chat: string; rows: AskLogRow[] }>("GET", `/api/editor/ask/log/chat/${enc(chat)}`),
   askTop: () =>

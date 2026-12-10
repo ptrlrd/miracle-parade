@@ -23,6 +23,34 @@ const FIELDS: Record<string, string[]> = {
   cooksInto: ["relation.cooksInto"],
 };
 
+const PLAIN_KINDS = [
+  "neighbor",
+  "critter",
+  "crop",
+  "forage",
+  "furniture",
+  "clothing",
+  "recipe",
+  "planetoid",
+  "currency",
+  "shop",
+  "banner",
+  "furniture-set",
+  "outfit-set",
+  "item",
+  "islet",
+  "guide",
+];
+const GROUPS: Record<string, string[]> = {
+  ...Object.fromEntries(PLAIN_KINDS.map((kind) => [kind, [`kindsPlural.${kind}`, `kinds.${kind}`]])),
+  fish: ["detail.fishGroup", "critterCategory.fish"],
+  bug: ["detail.bugGroup", "critterCategory.bug"],
+  animal: ["detail.critterGroup", "critterCategory.critter"],
+  dish: ["crafting.types.dish", "profit.categories.dish"],
+  hexia: ["galaxy.hexia"],
+  taffeh: ["galaxy.taffeh"],
+};
+
 function message(locale: string, path: string): string {
   const messages = JSON.parse(readFileSync(join(HERE, "..", "messages", `${locale}.json`), "utf8"));
   const found = path.split(".").reduce((at, key) => (at && typeof at === "object" ? at[key] : undefined), messages);
@@ -36,6 +64,17 @@ function labels(): Record<string, Record<string, string[]>> {
     out[field] = {};
     for (const locale of LOCALES) {
       out[field][locale] = Array.from(new Set(paths.map((path) => message(locale, path))));
+    }
+  }
+  return out;
+}
+
+function groups(): Record<string, Record<string, string[]>> {
+  const out: Record<string, Record<string, string[]>> = {};
+  for (const [group, paths] of Object.entries(GROUPS)) {
+    out[group] = {};
+    for (const locale of LOCALES) {
+      out[group][locale] = Array.from(new Set(paths.map((path) => message(locale, path))));
     }
   }
   return out;
@@ -61,12 +100,13 @@ function hello(): Record<string, string> {
 
 describe("the field labels the question helper shares with the backend", () => {
   if (process.env.UPDATE_ASK_LABELS) {
-    writeFileSync(SHARED, `${JSON.stringify({ labels: labels(), dates: dates(), hello: hello() }, null, 2)}\n`);
+    writeFileSync(SHARED, `${JSON.stringify({ labels: labels(), groups: groups(), dates: dates(), hello: hello() }, null, 2)}\n`);
   }
   const shared = JSON.parse(readFileSync(SHARED, "utf8"));
 
   it("match the interface text in every language", () => {
     expect(shared.labels).toEqual(labels());
+    expect(shared.groups).toEqual(groups());
     expect(shared.hello).toEqual(hello());
   });
 

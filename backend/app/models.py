@@ -362,6 +362,10 @@ class AskLog(Base):
     upstream_ms: Mapped[int | None] = mapped_column(Integer)
     reasoning_tokens: Mapped[int | None] = mapped_column(Integer)
     chat: Mapped[str | None] = mapped_column(Text)
+    reported_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    report_reason: Mapped[str | None] = mapped_column(Text)
+    report_note: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    handled_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class MarketListing(Base):

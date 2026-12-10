@@ -288,7 +288,24 @@
         "kind": "Outcome",
         "via": "Answered by",
         "ms": "Response"
-      }
+      },
+      "reported": "Reported answers",
+      "reportedLead": "Answers visitors flagged. A reported answer is not served from the cache until you mark it handled.",
+      "reportedEmpty": "No open reports.",
+      "handle": "Mark handled",
+      "reopen": "Reopen",
+      "showHandled": "Show handled ({count})",
+      "hideHandled": "Hide handled",
+      "reportedOnly": "Reported only",
+      "noReason": "No reason given",
+      "reason": {
+        "wrong": "Wrong",
+        "missing": "Missing information",
+        "off-topic": "Off topic",
+        "other": "Other"
+      },
+      "reportedAt": "Reported {time}",
+      "handledAt": "Handled {time}"
     }
   },
   "news": {
@@ -1353,7 +1370,7 @@
     },
     "askSite": {
       "title": "Ask Trixie",
-      "body": "Questions typed into Ask Trixie are stored without anything that identifies the asker, together with the answer, so common answers are ready for the next person. Most answers come straight from this site's pages or from saved earlier answers. When those cannot answer, the text of your question and excerpts from this site's pages are sent to an outside AI provider, which writes the answer. No name, account, address or other personal details are sent with it. Please do not type personal information into the chat. Each question and its answer are also kept for up to one year with a random id for the chat, and nothing that identifies you, so we can see what the site is missing."
+      "body": "Questions typed into Ask Trixie are stored without anything that identifies the asker, together with the answer, so common answers are ready for the next person. Most answers come straight from this site's pages or from saved earlier answers. When those cannot answer, the text of your question and excerpts from this site's pages are sent to an outside AI provider, which writes the answer. No name, account, address or other personal details are sent with it. Please do not type personal information into the chat. Each question and its answer are also kept for up to one year with a random id for the chat, and nothing that identifies you, so we can see what the site is missing. You can report an answer; the reason and optional note you give are stored with that question, without personal details, so please do not put personal information in the note."
     },
     "api": {
       "title": "Rate limits",
@@ -2426,7 +2443,23 @@
     "placeholder": "Ask {name} about Petit Planet…",
     "note": "An automated helper writes these answers from this site's pages, sometimes using an outside AI service. It can be wrong, so check the linked pages.",
     "saved": "How questions are saved",
-    "tooLong": "A question can be up to {count} characters."
+    "tooLong": "A question can be up to {count} characters.",
+    "report": {
+      "open": "Report this answer",
+      "why": "What is wrong? (optional)",
+      "reasons": {
+        "wrong": "Wrong",
+        "missing": "Missing information",
+        "off-topic": "Off topic",
+        "other": "Other"
+      },
+      "note": "Add a note (optional)",
+      "send": "Send",
+      "cancel": "Cancel",
+      "done": "Reported, thank you",
+      "limit": "Too many reports for now. Try again later.",
+      "failed": "That did not send. Try again."
+    }
   },
   "catchRecords": {
     "title": "Biggest catches",

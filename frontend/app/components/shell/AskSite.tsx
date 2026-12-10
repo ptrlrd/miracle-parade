@@ -10,6 +10,7 @@ import {
   CHAT_STORAGE_KEY,
   chatId,
   addMessage,
+  markReported,
   FIXED_STARTERS,
   pickStarter,
   readPool,
@@ -26,6 +27,7 @@ import { ASK_QUESTION_MAX, answerParagraphs, checkQuestion, secondsLeft, type As
 import { cn } from "@/lib/cn";
 import { askSiteQuestion, askSiteStatus, askSiteSupport } from "@/lib/editor-api";
 import { DISCORD_URL } from "@/lib/site";
+import { AskReport } from "./AskReport";
 import { KookooBig } from "./Kookoo";
 
 const RING = 2 * Math.PI * 19;
@@ -462,6 +464,13 @@ export function AskSite() {
                           ))}
                         </ul>
                       </div>
+                    )}
+                    {message.report && (
+                      <AskReport
+                        token={message.report}
+                        reported={message.reported}
+                        onReported={() => setThread((current) => markReported(current, message.id))}
+                      />
                     )}
                   </div>
                 </div>

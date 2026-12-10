@@ -1,10 +1,10 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { Button, buttonClasses } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
-import { signInHref } from "@/lib/editor-api";
+import { ASK_REPORTS_CHANGED, editorApi, signInHref } from "@/lib/editor-api";
 import type { SectionCounts } from "@/lib/api";
 import { refreshAccount, signOut, useAccount } from "./account-store";
 import { cn } from "@/lib/cn";
@@ -54,6 +54,25 @@ export function AccountPage({
   const me = account.status === "signedIn" ? account.me : null;
   const tabs: readonly Tab[] = me?.user.role === "admin" ? [...TABS, ADMIN_TAB, MARKET_TAB, TRIXIE_TAB] : TABS;
   const tab: Tab = (tabs as readonly string[]).includes(hash) ? (hash as Tab) : "collection";
+  const isAdmin = me?.user.role === "admin";
+  const [openReports, setOpenReports] = useState(0);
+  useEffect(() => {
+    if (!isAdmin) return;
+    let current = true;
+    const load = () =>
+      editorApi
+        .askReportsOpen()
+        .then((found) => {
+          if (current) setOpenReports(found.open);
+        })
+        .catch(() => undefined);
+    void load();
+    window.addEventListener(ASK_REPORTS_CHANGED, load);
+    return () => {
+      current = false;
+      window.removeEventListener(ASK_REPORTS_CHANGED, load);
+    };
+  }, [isAdmin]);
 
   return (
     <div className="container-page pt-5 sm:pt-8">
@@ -141,6 +160,11 @@ export function AccountPage({
                   )}
                 >
                   {t(`tabs.${key}`)}
+                  {key === TRIXIE_TAB && openReports > 0 && (
+                    <span className="ml-2 rounded-full bg-action px-2 font-sans text-fine leading-5 font-extrabold text-action-ink tabular-nums">
+                      {openReports}
+                    </span>
+                  )}
                 </a>
               ))}
             </div>

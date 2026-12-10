@@ -1,0 +1,240 @@
+from dataclasses import dataclass, field
+from typing import Any
+
+from sqlalchemy.orm import Session
+
+from app.kinds import KIND_SECTION
+from app.services import notes, retrieval
+
+GROUP_NAMES: dict[str, dict[str, list[str]]] = retrieval.SHARED["groups"]
+NAMES_LISTED = 60
+NAMES_SAMPLED = 12
+LIST_ROOM = 700
+PASSAGE_NAMES = 40
+SPACELESS_LEFT = 4
+GALAXIES = ("hexia", "taffeh")
+KIND_GROUPS = tuple(kind for kind in GROUP_NAMES if kind in KIND_SECTION)
+CATEGORY_GROUPS = {"fish": "fish", "bug": "bug", "animal": "critter"}
+INGREDIENT_KINDS = ("critter", "crop", "forage", "item")
+SPACELESS_ASKING = sorted(
+    (
+        "何人 何匹 何個 何種類 いくつ 一覧 リスト 全部 全員 すべて 全て 名前 教えて "
+        "いる ある います あります "
+        "多少 几个 幾個 几位 幾位 几种 幾種 列表 清单 清單 所有 全部 名字 名单 名單 有哪些 哪些 有 "
+        "몇 명 개 마리 종류 목록 리스트 모두 전부 이름 있어 있나요 있어요 알려줘 "
+        "กี่ คน ตัว อย่าง ชนิด รายชื่อ รายการ ทั้งหมด ชื่อ มี บ้าง"
+    ).split(),
+    key=len,
+    reverse=True,
+)
+
+
+@dataclass
+class Group:
+    key: str
+    path: str
+    names: dict[str, list[str]]
+    members: list[dict[str, Any]] = field(default_factory=list)
+
+    def title(self, locale: str) -> str:
+        listed = self.names.get(locale) or self.names[retrieval.DEFAULT_LOCALE]
+        return listed[0]
+
+
+def _single(word: str) -> str:
+    word = retrieval.stem(word)
+    return word[:-1] if len(word) >= 4 and word.endswith("s") and not word.endswith("ss") else word
+
+
+def _stems(text: str) -> list[str]:
+    return [_single(word) for word in retrieval.words(text)]
+
+
+ASKING = frozenset(
+    _single(word)
+    for word in retrieval.fold(
+        "the a an are is of in there their them they me please and all every each list lists name "
+        "names named how many much total count number numbers show tell give what which who full "
+        "complete whole game petit planet exist exists currently site wiki so far "
+        "as kind type class "
+        "wie viele viel gibt es liste alle allen namen der die das den im in "
+        "combien de des d y a t il liste tous toutes les noms nom du "
+        "cuantos cuantas hay lista todos todas los las nombres de del "
+        "quantos quantas ha existem lista todos todas os as nomes de do da "
+        "quanti quante ci sono elenco lista tutti tutte i le nomi dei delle di "
+        "сколько есть существует список все всех имена названия "
+        "berapa banyak jumlah ada daftar semua nama "
+        "kac tane var liste tum hepsi isimleri adlari "
+        "co bao nhieu danh sach tat ca ten cac nhung"
+    ).split()
+)
+
+
+def _is_dish(payload: dict[str, Any]) -> bool:
+    return not payload.get("materials") and any(
+        isinstance(row, dict) and (row.get("label") or {}).get("eng") == "Ingredients"
+        for row in payload.get("extra") or []
+    )
+
+
+def groups_of(payloads: list[dict[str, Any]]) -> list[Group]:
+    found: dict[str, Group] = {}
+
+    def add(key: str, path: str, names: dict[str, list[str]], payload: dict[str, Any]) -> None:
+        found.setdefault(key, Group(key, path, names)).members.append(payload)
+
+    for payload in payloads:
+        kind = payload.get("kind")
+        if kind in KIND_GROUPS:
+            add(kind, f"/{KIND_SECTION[kind]}", GROUP_NAMES[kind], payload)
+        if kind == "critter":
+            for key, category in CATEGORY_GROUPS.items():
+                if payload.get("category") == category:
+                    add(key, f"/gallery?type={category}", GROUP_NAMES[key], payload)
+        if kind in ("crop", "forage"):
+            found[kind].path = f"/gallery?type={kind}"
+        if kind == "recipe" and _is_dish(payload):
+            add("dish", "/recipes", GROUP_NAMES["dish"], payload)
+        if kind in INGREDIENT_KINDS:
+            classes = [(payload.get("classKey"), payload.get("creatureClass"))] + [
+                (each.get("key"), each.get("name"))
+                for each in payload.get("countsAs") or []
+                if isinstance(each, dict)
+            ]
+            for key, name in classes:
+                if isinstance(key, str) and isinstance(name, dict) and name:
+                    names = {locale: [text] for locale, text in name.items() if text}
+                    add(f"class:{key}", f"/gallery?class={key}", names, payload)
+    return list(found.values())
+
+
+def _entry_names(payloads: list[dict[str, Any]]) -> set[str]:
+    return {
+        retrieval.phrase(name)
+        for payload in payloads
+        for name in (payload.get("name") or {}).values()
+        if isinstance(name, str)
+    }
+
+
+def _cut(stems: list[str], wanted: list[str]) -> list[str] | None:
+    size = len(wanted)
+    for at in range(len(stems) - size + 1):
+        if stems[at : at + size] == wanted:
+            return stems[:at] + stems[at + size :]
+    return None
+
+
+def _variants(names: dict[str, list[str]], locale: str) -> list[str]:
+    listed = [*names.get(locale, []), *names.get(retrieval.DEFAULT_LOCALE, [])]
+    return list(dict.fromkeys(name for name in listed if name))
+
+
+def _galaxy_cut(rest: list[str], locale: str) -> tuple[str | None, list[str]]:
+    for galaxy in GALAXIES:
+        for name in [*_variants(GROUP_NAMES[galaxy], locale), galaxy]:
+            cut = None if retrieval.SPACELESS.search(name) else _cut(rest, _stems(name))
+            if cut is not None:
+                return galaxy, cut
+    return None, rest
+
+
+def _galaxy_within(compact: str, locale: str) -> tuple[str | None, str]:
+    for galaxy in GALAXIES:
+        for name in [*_variants(GROUP_NAMES[galaxy], locale), galaxy]:
+            key = retrieval.fold(name).replace(" ", "")
+            if key and key in compact:
+                return galaxy, compact.replace(key, "", 1)
+    return None, compact
+
+
+def _spaceless_left(compact: str) -> int:
+    for word in [*SPACELESS_ASKING, *notes.FILLER]:
+        compact = compact.replace(retrieval.fold(word), "")
+    for word in retrieval.STOPWORDS | ASKING:
+        compact = compact.replace(word, "") if len(word) >= 2 else compact
+    return len(compact)
+
+
+def find(session: Session, question: str, locale: str) -> tuple[Group, str | None] | None:
+    payloads = retrieval.entries(session)
+    spoken = retrieval.phrase(question[: retrieval.QUESTION_MAX])
+    stems = _stems(spoken)
+    compact = spoken.replace(" ", "")
+    taken = _entry_names(payloads)
+    best: tuple[int, Group, list[str] | None, str] | None = None
+    for group in groups_of(payloads):
+        for name in _variants(group.names, locale):
+            if group.key.startswith("class:") and retrieval.phrase(name) in taken:
+                continue
+            if retrieval.SPACELESS.search(name):
+                key = retrieval.fold(name).replace(" ", "")
+                if len(key) >= 2 and key in compact and (best is None or len(key) > best[0]):
+                    best = (len(key), group, None, compact.replace(key, "", 1))
+                continue
+            wanted = _stems(name)
+            cut = _cut(stems, wanted) if wanted else None
+            size = len(" ".join(wanted))
+            if cut is not None and (best is None or size > best[0]):
+                best = (size, group, cut, "")
+    if best is None:
+        return None
+    _size, group, rest, left = best
+    galaxy = None
+    if rest is None:
+        if group.key == "neighbor":
+            galaxy, left = _galaxy_within(left, locale)
+        return (group, galaxy) if _spaceless_left(left) <= SPACELESS_LEFT else None
+    if group.key == "neighbor":
+        galaxy, rest = _galaxy_cut(rest, locale)
+    return (group, galaxy) if all(word in ASKING for word in rest) else None
+
+
+def _named(payloads: list[dict[str, Any]], locale: str) -> list[str]:
+    names = [retrieval.localize(payload.get("name"), locale) for payload in payloads]
+    return [name for name in names if name]
+
+
+def _listed(names: list[str]) -> str:
+    whole = ", ".join(names)
+    if len(names) <= NAMES_LISTED and len(whole) <= LIST_ROOM:
+        return whole
+    return f"{', '.join(names[:NAMES_SAMPLED])} (+{len(names) - NAMES_SAMPLED})"
+
+
+def answer(session: Session, question: str, locale: str) -> tuple[str, dict[str, str]] | None:
+    found = find(session, question, locale)
+    if found is None:
+        return None
+    group, galaxy = found
+    members = group.members
+    title = group.title(locale)
+    if galaxy:
+        members = [m for m in members if (m.get("galaxy") or {}).get("value") == galaxy]
+        title = f"{title}, {_variants(GROUP_NAMES[galaxy], locale)[0]}"
+    if not members:
+        return None
+    lines = [f"{retrieval.hello(locale)} {title}: {len(members)}", _listed(_named(members, locale))]
+    if group.key == "neighbor" and not galaxy:
+        gifted = [m for m in members if m.get("lovedGifts")]
+        if gifted and len(gifted) < len(members):
+            labels = retrieval.SHARED["labels"]["lovedGifts"]
+            label = (labels.get(locale) or labels[retrieval.DEFAULT_LOCALE])[0]
+            lines.append(f"{label} ({len(gifted)}): {_listed(_named(gifted, locale))}")
+    return "\n".join(lines), {"title": group.title(locale), "href": group.path}
+
+
+def passages(payloads: list[dict[str, Any]], locale: str) -> list[tuple[str, str, str]]:
+    found = []
+    totals = []
+    for group in groups_of(payloads):
+        title = group.title(locale)
+        names = _named(group.members, locale)
+        shown = ", ".join(names[:PASSAGE_NAMES])
+        more = f" (+{len(names) - PASSAGE_NAMES})" if len(names) > PASSAGE_NAMES else ""
+        found.append((title, group.path, f"{title}: {len(names)}. {shown}{more}"))
+        if not group.key.startswith("class:"):
+            totals.append(f"{title}: {len(names)}")
+    if totals:
+        found.append(("Miracle Parade", "/", "Miracle Parade: " + "; ".join(totals) + "."))
+    return found

@@ -1170,7 +1170,7 @@
     },
     "askSite": {
       "title": "Hỏi Trixie",
-      "body": "Câu hỏi nhập vào Hỏi Trixie được lưu cùng câu trả lời, không kèm bất cứ thông tin nào nhận diện người hỏi, để các câu trả lời phổ biến sẵn sàng cho người tiếp theo. Phần lớn câu trả lời lấy trực tiếp từ các trang của trang web này hoặc từ câu trả lời đã lưu trước đó. Khi những nguồn đó không trả lời được, nội dung câu hỏi của bạn và các đoạn trích từ trang web này được gửi tới một nhà cung cấp AI bên ngoài để viết câu trả lời. Không có tên, tài khoản, địa chỉ hay thông tin cá nhân nào khác được gửi kèm. Vui lòng không nhập thông tin cá nhân vào cuộc trò chuyện. Mỗi câu hỏi và câu trả lời cũng được giữ tối đa một năm cùng một mã ngẫu nhiên của cuộc trò chuyện, không có gì nhận diện bạn, để chúng tôi biết trang còn thiếu gì."
+      "body": "Câu hỏi nhập vào Hỏi Trixie được lưu cùng câu trả lời, không kèm bất cứ thông tin nào nhận diện người hỏi, để các câu trả lời phổ biến sẵn sàng cho người tiếp theo. Phần lớn câu trả lời lấy trực tiếp từ các trang của trang web này hoặc từ câu trả lời đã lưu trước đó. Khi những nguồn đó không trả lời được, nội dung câu hỏi của bạn và các đoạn trích từ trang web này được gửi tới một nhà cung cấp AI bên ngoài để viết câu trả lời. Không có tên, tài khoản, địa chỉ hay thông tin cá nhân nào khác được gửi kèm. Vui lòng không nhập thông tin cá nhân vào cuộc trò chuyện. Mỗi câu hỏi và câu trả lời cũng được giữ tối đa một năm cùng một mã ngẫu nhiên của cuộc trò chuyện, không có gì nhận diện bạn, để chúng tôi biết trang còn thiếu gì. Bạn có thể báo cáo một câu trả lời; lý do và ghi chú không bắt buộc được lưu cùng câu hỏi đó, không kèm thông tin cá nhân, vì vậy đừng ghi thông tin cá nhân vào ghi chú."
     }
   },
   "about": {
@@ -2231,7 +2231,23 @@
     "placeholder": "Hỏi {name} về Petit Planet…",
     "note": "Trợ lý tự động viết các câu trả lời này từ các trang của trang web này, đôi khi dùng một dịch vụ AI bên ngoài. Câu trả lời có thể sai, hãy kiểm tra các trang được liên kết.",
     "saved": "Cách lưu câu hỏi",
-    "tooLong": "Câu hỏi dài tối đa {count} ký tự."
+    "tooLong": "Câu hỏi dài tối đa {count} ký tự.",
+    "report": {
+      "open": "Báo cáo câu trả lời này",
+      "why": "Có gì sai? (không bắt buộc)",
+      "reasons": {
+        "wrong": "Sai",
+        "missing": "Thiếu thông tin",
+        "off-topic": "Lạc đề",
+        "other": "Khác"
+      },
+      "note": "Thêm ghi chú (không bắt buộc)",
+      "send": "Gửi",
+      "cancel": "Hủy",
+      "done": "Đã báo cáo, cảm ơn bạn",
+      "limit": "Hiện có quá nhiều báo cáo. Hãy thử lại sau.",
+      "failed": "Không gửi được. Hãy thử lại."
+    }
   },
   "catchRecords": {
     "title": "Kỷ lục bắt được lớn nhất",
