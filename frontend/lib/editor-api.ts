@@ -167,6 +167,7 @@ export async function askSiteStatus(): Promise<AskStatus | null> {
       enabled: true,
       maxLength: typeof data.maxLength === "number" ? data.maxLength : 0,
       cooldown: typeof data.cooldown === "number" ? data.cooldown : 0,
+      data,
     };
   } catch {
     return null;

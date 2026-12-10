@@ -1158,8 +1158,8 @@
       "body": "Nếu bạn dùng lệnh /collection của Mobai, bot Discord của chúng tôi, bot sẽ hỏi trang này tổng số bộ sưu tập của tài khoản đã đăng nhập bằng người dùng Discord của bạn, và chỉ hiển thị cho riêng bạn trừ khi bạn chọn chia sẻ trong kênh. Bot chỉ nhận các con số, không nhận danh sách những gì bạn đã đánh dấu, và không ai khác tra được tổng số của bạn."
     },
     "askSite": {
-      "title": "Hỏi trang web",
-      "body": "Câu hỏi nhập vào Hỏi trang web được lưu cùng câu trả lời, không kèm bất cứ thông tin nào nhận diện người hỏi, để các câu trả lời phổ biến sẵn sàng cho người tiếp theo. Câu hỏi của bạn và các đoạn phù hợp của trang web này được gửi tới một chương trình trợ lý do trang web tự vận hành, không phải một công ty bên ngoài."
+      "title": "Hỏi Trixie",
+      "body": "Câu hỏi nhập vào Hỏi Trixie được lưu cùng câu trả lời, không kèm bất cứ thông tin nào nhận diện người hỏi, để các câu trả lời phổ biến sẵn sàng cho người tiếp theo. Câu hỏi của bạn và các đoạn phù hợp của trang web này được gửi tới một chương trình trợ lý do trang web tự vận hành, không phải một công ty bên ngoài."
     }
   },
   "about": {
@@ -2189,21 +2189,31 @@
     }
   },
   "askSite": {
-    "open": "Hỏi trang web",
-    "title": "Hỏi trang web",
+    "open": "Hỏi {name}",
+    "close": "Đóng",
+    "clear": "Xóa cuộc trò chuyện",
+    "thread": "Trò chuyện với {name}",
+    "fallbackName": "Trợ lý",
+    "greeting": "Xin chào, {name} đây, phóng viên chuyên mục Petit Planet! Bạn có câu hỏi nào không? Mình sẽ lục trang web rồi quay lại đưa tin.",
+    "starters": {
+      "gifts": "{neighbor} thích quà gì?",
+      "where": "Bắt {creature} ở đâu?",
+      "howTo": "Làm sao mở khóa cải tạo địa hình?",
+      "currencies": "Có những loại tiền tệ nào?"
+    },
+    "you": "Bạn:",
+    "thinking": "Đang xem lại ghi chép…",
+    "sources": "Nguồn tin của mình:",
+    "uncovered": "Chuyện đó nằm ngoài mảng của mình rồi! Mình chỉ đưa tin về Petit Planet, và chỉ những gì trang web này có.",
+    "resting": "Ghi chép của mình đang rối tung nên chưa có tin nào. Đây là những trang gần nhất mình tìm được.",
+    "failed": "Đường truyền bị ngắt giữa bản tin. Bạn hỏi lại nhé?",
+    "waitLine": "Mỗi lần một tin nóng thôi! Hỏi lại mình sau {seconds} giây nhé.",
+    "waitLabel": "Chờ {seconds} giây",
+    "send": "Gửi",
     "label": "Câu hỏi của bạn",
-    "placeholder": "Hỏi về Petit Planet…",
-    "send": "Hỏi",
-    "asking": "Đang suy nghĩ…",
-    "note": "Câu trả lời do một trợ lý tự động đọc trang web này viết ra. Nó có thể sai, nên hãy kiểm tra các trang được dẫn.",
-    "sources": "Từ các trang này",
-    "wait": "Bạn có thể hỏi lại sau {seconds} giây.",
-    "uncovered": "Tôi chỉ trả lời được các câu hỏi về Petit Planet mà trang web này có đề cập.",
-    "resting": "Trợ lý đang nghỉ. Đây là những trang gần nhất.",
-    "failed": "Đã xảy ra lỗi. Hãy thử lại.",
-    "empty": "Hãy nhập câu hỏi trước.",
-    "tooLong": "Câu hỏi dài tối đa {count} ký tự.",
-    "close": "Đóng"
+    "placeholder": "Hỏi {name} về Petit Planet…",
+    "note": "Những câu trả lời này do một trợ lý tự động viết từ các trang của trang web này. Nó có thể sai, nên hãy kiểm tra các trang được dẫn.",
+    "tooLong": "Câu hỏi dài tối đa {count} ký tự."
   },
   "catchRecords": {
     "title": "Kỷ lục bắt được lớn nhất",

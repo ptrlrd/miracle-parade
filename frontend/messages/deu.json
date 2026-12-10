@@ -1158,8 +1158,8 @@
       "body": "Wenn du den Befehl /collection von Mobai, unserem Discord-Bot, verwendest, fragt der Bot bei dieser Website die Sammlungsstände des Kontos ab, das mit deinem Discord-Benutzer angemeldet ist, und zeigt sie nur dir, es sei denn, du teilst sie selbst im Kanal. Er erhält nur Zahlen, nicht die Liste dessen, was du markiert hast, und niemand sonst kann deine Stände abrufen."
     },
     "askSite": {
-      "title": "Die Website fragen",
-      "body": "Fragen, die du bei „Die Website fragen“ eingibst, werden zusammen mit der Antwort gespeichert, aber ohne etwas, das dich erkennbar macht, damit häufige Antworten für die nächste Person bereitstehen. Deine Frage und passende Abschnitte dieser Website gehen an ein Hilfsprogramm, das die Website selbst betreibt, nicht an ein fremdes Unternehmen."
+      "title": "Frag Trixie",
+      "body": "Fragen, die du bei „Frag Trixie“ eingibst, werden zusammen mit der Antwort gespeichert, aber ohne etwas, das dich erkennbar macht, damit häufige Antworten für die nächste Person bereitstehen. Deine Frage und passende Abschnitte dieser Website gehen an ein Hilfsprogramm, das die Website selbst betreibt, nicht an ein fremdes Unternehmen."
     }
   },
   "about": {
@@ -2189,21 +2189,31 @@
     }
   },
   "askSite": {
-    "open": "Die Website fragen",
-    "title": "Die Website fragen",
+    "open": "Frag {name}",
+    "close": "Schließen",
+    "clear": "Chat leeren",
+    "thread": "Chat mit {name}",
+    "fallbackName": "Helfer",
+    "greeting": "Hi, hier ist {name}, eure Reporterin für Petit Planet! Habt ihr eine Frage? Ich wühle mich durch die Website und berichte.",
+    "starters": {
+      "gifts": "Welche Geschenke liebt {neighbor}?",
+      "where": "Wo fange ich {creature}?",
+      "howTo": "Wie schalte ich Terraforming frei?",
+      "currencies": "Welche Währungen gibt es?"
+    },
+    "you": "Du:",
+    "thinking": "Ich schaue in meine Notizen…",
+    "sources": "Meine Quellen:",
+    "uncovered": "Das ist nicht mein Ressort! Ich berichte nur über Petit Planet, und nur über das, was diese Website behandelt.",
+    "resting": "Meine Notizen sind gerade ein Durcheinander, also noch keine Story. Diese Seiten sind die besten Spuren, die ich gefunden habe.",
+    "failed": "Die Leitung ist mitten im Bericht abgerissen. Versuchst du es noch einmal?",
+    "waitLine": "Eine Exklusivmeldung nach der anderen! Frag mich in {seconds} s wieder.",
+    "waitLabel": "Noch {seconds} Sekunden warten",
+    "send": "Senden",
     "label": "Deine Frage",
-    "placeholder": "Frag etwas zu Petit Planet…",
-    "send": "Fragen",
-    "asking": "Denkt nach…",
-    "note": "Die Antworten schreibt ein automatischer Helfer, der diese Website liest. Er kann sich irren, prüf also die verlinkten Seiten.",
-    "sources": "Aus diesen Seiten",
-    "wait": "Du kannst in {seconds} s wieder fragen.",
-    "uncovered": "Ich kann nur Fragen zu Petit Planet beantworten, die diese Website behandelt.",
-    "resting": "Der Helfer ruht sich gerade aus. Diese Seiten passen am besten.",
-    "failed": "Etwas ist schiefgegangen. Versuch es noch einmal.",
-    "empty": "Gib zuerst eine Frage ein.",
-    "tooLong": "Eine Frage darf bis zu {count} Zeichen lang sein.",
-    "close": "Schließen"
+    "placeholder": "Frag {name} etwas zu Petit Planet…",
+    "note": "Ein automatischer Helfer schreibt diese Antworten aus den Seiten dieser Website. Er kann sich irren, prüf also die verlinkten Seiten.",
+    "tooLong": "Eine Frage darf bis zu {count} Zeichen lang sein."
   },
   "catchRecords": {
     "title": "Größte Fänge",

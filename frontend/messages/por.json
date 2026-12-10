@@ -1158,8 +1158,8 @@
       "body": "Se você usa o comando /collection do Mobai, nosso bot do Discord, o bot pede a este site os totais da coleção da conta em que você entrou com seu usuário do Discord e os mostra só para você, a menos que você escolha compartilhá-los no canal. Ele recebe contagens, não a lista do que você marcou, e ninguém mais consegue consultar seus totais."
     },
     "askSite": {
-      "title": "Perguntar ao site",
-      "body": "As perguntas digitadas em Perguntar ao site são guardadas junto com a resposta, sem nada que identifique quem perguntou, para que as respostas mais comuns fiquem prontas para a próxima pessoa. Sua pergunta e os trechos correspondentes deste site são enviados a um programa ajudante mantido pelo site, não a uma empresa externa."
+      "title": "Pergunte à Trixie",
+      "body": "As perguntas digitadas em Pergunte à Trixie são guardadas junto com a resposta, sem nada que identifique quem perguntou, para que as respostas mais comuns fiquem prontas para a próxima pessoa. Sua pergunta e os trechos correspondentes deste site são enviados a um programa ajudante mantido pelo site, não a uma empresa externa."
     }
   },
   "about": {
@@ -2189,21 +2189,31 @@
     }
   },
   "askSite": {
-    "open": "Perguntar ao site",
-    "title": "Perguntar ao site",
+    "open": "Pergunte à {name}",
+    "close": "Fechar",
+    "clear": "Limpar conversa",
+    "thread": "Conversa com {name}",
+    "fallbackName": "Ajudante",
+    "greeting": "Oi, aqui é a {name}, na cobertura de Petit Planet! Tem uma pergunta? Eu vasculho o site e volto com a notícia.",
+    "starters": {
+      "gifts": "Quais presentes {neighbor} adora?",
+      "where": "Onde posso pegar {creature}?",
+      "howTo": "Como desbloqueio a terraformação?",
+      "currencies": "Quais moedas existem?"
+    },
+    "you": "Você:",
+    "thinking": "Conferindo minhas anotações…",
+    "sources": "Minhas fontes:",
+    "uncovered": "Isso está fora da minha pauta! Eu só cubro Petit Planet, e só o que este site aborda.",
+    "resting": "Minhas anotações estão uma bagunça agora, então ainda não tem matéria. Estas páginas são as pistas mais próximas que encontrei.",
+    "failed": "A ligação caiu no meio da reportagem. Tenta de novo?",
+    "waitLine": "Um furo de cada vez! Pergunte de novo em {seconds} s.",
+    "waitLabel": "Aguarde {seconds} segundos",
+    "send": "Enviar",
     "label": "Sua pergunta",
-    "placeholder": "Pergunte sobre Petit Planet…",
-    "send": "Perguntar",
-    "asking": "Pensando…",
-    "note": "As respostas são escritas por um ajudante automático que lê este site. Ele pode errar, então confira as páginas indicadas.",
-    "sources": "Destas páginas",
-    "wait": "Você poderá perguntar de novo em {seconds} s.",
-    "uncovered": "Só posso responder perguntas sobre Petit Planet que este site cobre.",
-    "resting": "O ajudante está descansando agora. Estas são as páginas mais próximas.",
-    "failed": "Algo deu errado. Tente de novo.",
-    "empty": "Digite uma pergunta primeiro.",
-    "tooLong": "Uma pergunta pode ter até {count} caracteres.",
-    "close": "Fechar"
+    "placeholder": "Pergunte à {name} sobre Petit Planet…",
+    "note": "Um ajudante automático escreve estas respostas a partir das páginas deste site. Ele pode errar, então confira as páginas indicadas.",
+    "tooLong": "Uma pergunta pode ter até {count} caracteres."
   },
   "catchRecords": {
     "title": "Maiores capturas",

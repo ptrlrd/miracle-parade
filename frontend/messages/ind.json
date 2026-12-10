@@ -1158,8 +1158,8 @@
       "body": "Kalau kamu memakai perintah /collection milik Mobai, bot Discord kami, bot itu meminta total koleksi dari akun yang masuk dengan pengguna Discord-mu ke situs ini, dan hanya menampilkannya kepadamu kecuali kamu memilih membagikannya di channel. Bot hanya menerima jumlahnya, bukan daftar yang kamu tandai, dan orang lain tidak bisa melihat totalmu."
     },
     "askSite": {
-      "title": "Tanya situs",
-      "body": "Pertanyaan yang diketik di Tanya situs disimpan bersama jawabannya tanpa apa pun yang mengenali penanya, agar jawaban umum siap untuk orang berikutnya. Pertanyaanmu dan bagian situs yang cocok dikirim ke program pembantu yang dijalankan situs ini, bukan ke perusahaan luar."
+      "title": "Tanya Trixie",
+      "body": "Pertanyaan yang diketik di Tanya Trixie disimpan bersama jawabannya tanpa apa pun yang mengenali penanya, agar jawaban umum siap untuk orang berikutnya. Pertanyaanmu dan bagian situs yang cocok dikirim ke program pembantu yang dijalankan situs ini, bukan ke perusahaan luar."
     }
   },
   "about": {
@@ -2189,21 +2189,31 @@
     }
   },
   "askSite": {
-    "open": "Tanya situs",
-    "title": "Tanya situs",
+    "open": "Tanya {name}",
+    "close": "Tutup",
+    "clear": "Bersihkan obrolan",
+    "thread": "Obrolan dengan {name}",
+    "fallbackName": "Pembantu",
+    "greeting": "Hai, {name} di sini, reporter Petit Planet! Punya pertanyaan? Aku akan menelusuri situs ini lalu melaporkannya.",
+    "starters": {
+      "gifts": "Hadiah apa yang disukai {neighbor}?",
+      "where": "Di mana bisa menangkap {creature}?",
+      "howTo": "Bagaimana cara membuka terraforming?",
+      "currencies": "Ada mata uang apa saja?"
+    },
+    "you": "Kamu:",
+    "thinking": "Sedang memeriksa catatanku…",
+    "sources": "Sumberku:",
+    "uncovered": "Itu di luar liputanku! Aku hanya meliput Petit Planet, dan hanya yang dibahas situs ini.",
+    "resting": "Catatanku sedang berantakan, jadi belum ada berita. Halaman-halaman ini petunjuk terdekat yang kutemukan.",
+    "failed": "Sambungannya putus di tengah laporan. Coba lagi, ya?",
+    "waitLine": "Satu berita eksklusif dulu! Tanya lagi dalam {seconds} detik.",
+    "waitLabel": "Tunggu {seconds} detik",
+    "send": "Kirim",
     "label": "Pertanyaanmu",
-    "placeholder": "Tanyakan tentang Petit Planet…",
-    "send": "Tanya",
-    "asking": "Sedang berpikir…",
-    "note": "Jawaban ditulis oleh pembantu otomatis yang membaca situs ini. Jawabannya bisa keliru, jadi periksa halaman yang ditautkan.",
-    "sources": "Dari halaman ini",
-    "wait": "Kamu bisa bertanya lagi dalam {seconds} detik.",
-    "uncovered": "Aku hanya bisa menjawab pertanyaan tentang Petit Planet yang dibahas situs ini.",
-    "resting": "Pembantu sedang beristirahat. Ini halaman yang paling mendekati.",
-    "failed": "Terjadi kesalahan. Coba lagi.",
-    "empty": "Ketik pertanyaan dulu.",
-    "tooLong": "Pertanyaan maksimal {count} karakter.",
-    "close": "Tutup"
+    "placeholder": "Tanya {name} tentang Petit Planet…",
+    "note": "Jawaban ini ditulis pembantu otomatis dari halaman situs ini. Jawabannya bisa keliru, jadi periksa halaman yang ditautkan.",
+    "tooLong": "Pertanyaan maksimal {count} karakter."
   },
   "catchRecords": {
     "title": "Tangkapan terbesar",

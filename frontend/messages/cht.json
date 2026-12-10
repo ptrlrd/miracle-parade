@@ -1158,8 +1158,8 @@
       "body": "如果你使用我們的 Discord 機器人 Mobai 的 /collection 指令，機器人會向本站查詢以你的 Discord 使用者登入的帳號的收集總數，而且只顯示給你自己，除非你選擇在頻道中分享。它收到的只是數量，而不是你標記過的具體清單，其他人也無法查詢你的總數。"
     },
     "askSite": {
-      "title": "向網站提問",
-      "body": "在「向網站提問」中輸入的問題會連同回答一起保存，但不含任何可識別提問者的資訊，以便為下一位準備好常見回答。你的問題和本站的相關內容會傳送給本站自行運作的助手程式，而不是外部公司。"
+      "title": "問問鵲可",
+      "body": "在「問問鵲可」中輸入的問題會連同回答一起保存，但不含任何可識別提問者的資訊，以便為下一位準備好常見回答。你的問題和本站的相關內容會傳送給本站自行運作的助手程式，而不是外部公司。"
     }
   },
   "about": {
@@ -2189,21 +2189,31 @@
     }
   },
   "askSite": {
-    "open": "向網站提問",
-    "title": "向網站提問",
+    "open": "問問{name}",
+    "close": "關閉",
+    "clear": "清空聊天",
+    "thread": "與{name}聊天",
+    "fallbackName": "助手",
+    "greeting": "嗨，我是負責 Petit Planet 報導的{name}！有問題儘管問，我去翻翻網站再回來播報。",
+    "starters": {
+      "gifts": "{neighbor}喜歡什麼禮物？",
+      "where": "哪裡可以抓到{creature}？",
+      "howTo": "怎麼解鎖地形改造？",
+      "currencies": "遊戲裡有哪些貨幣？"
+    },
+    "you": "你：",
+    "thinking": "正在翻採訪筆記…",
+    "sources": "消息來源：",
+    "uncovered": "這可不在我的報導範圍內！我只報導 Petit Planet，而且只限本站涵蓋的內容。",
+    "resting": "我的筆記現在一團亂，暫時播不了。下面是我找到最接近的頁面。",
+    "failed": "播到一半斷線了，再問一次好嗎？",
+    "waitLine": "獨家新聞要一則一則來！{seconds} 秒後再問我吧。",
+    "waitLabel": "請等待 {seconds} 秒",
+    "send": "傳送",
     "label": "你的問題",
-    "placeholder": "問問關於 Petit Planet 的事…",
-    "send": "提問",
-    "asking": "思考中…",
-    "note": "回答由閱讀本站內容的自動助手產生，可能有誤，請以連結的頁面為準。",
-    "sources": "參考頁面",
-    "wait": "{seconds} 秒後可以再次提問。",
-    "uncovered": "我只能回答本站涵蓋的 Petit Planet 相關問題。",
-    "resting": "助手正在休息。以下是最接近的頁面。",
-    "failed": "發生問題，請再試一次。",
-    "empty": "請先輸入問題。",
-    "tooLong": "問題最多 {count} 個字元。",
-    "close": "關閉"
+    "placeholder": "向{name}問問 Petit Planet…",
+    "note": "這些回答由自動助手根據本站頁面產生，可能有誤，請以連結的頁面為準。",
+    "tooLong": "問題最多 {count} 個字元。"
   },
   "catchRecords": {
     "title": "最大捕獲紀錄",
