@@ -270,8 +270,8 @@
   },
   "theme": {
     "label": "테마",
-    "starlight": "별빛",
-    "daylight": "햇살",
+    "dark": "다크",
+    "light": "라이트",
     "switchTo": "{theme} 테마로 전환"
   },
   "furnitureCategory": {
@@ -2194,6 +2194,7 @@
     "clear": "대화 지우기",
     "thread": "{name}와의 대화",
     "fallbackName": "도우미",
+    "show": "FM 이슈톡",
     "greeting": "타라~ 수습 진행자 트릭시는 모든 말씀에 귀 기울이고 있답니다 제가 무엇을 도와드릴까요?",
     "hello": "타라~",
     "starters": {

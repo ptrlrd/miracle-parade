@@ -1,39 +1,34 @@
 ---
 name: Miracle Parade
-description: An unofficial game wiki for a tiny planet. Cream paper sheets on a starry sky, under a brown menu bar.
+description: An unofficial game wiki for a tiny planet. Pale paper sheets on a night sky of stars and Kookoos, under a slate menu bar, in Trixie's colors.
 colors:
-  action-green: "#2f7d49"
-  action-green-press: "#25663b"
-  action-ink: "#ffffff"
-  action-green-bright: "#58b25a"
-  action-bright-ink: "#0b2413"
-  highlight-yellow: "#ffc93c"
-  bar: "#3b2e27"
-  bar-raise: "#54433a"
-  bar-ink: "#f4ead2"
-  starlight-sky-top: "#141c57"
-  starlight-sky-mid: "#2a3c9c"
-  starlight-sky-low: "#3550b8"
-  starlight-ink: "#fdf7e6"
-  starlight-muted: "#dfe6ff"
-  starlight-link: "#ffffff"
-  daylight-ground: "#efe1bd"
-  daylight-ground-low: "#e6d4a8"
-  daylight-ink: "#4b3627"
-  daylight-muted: "#5f4a3b"
-  daylight-link: "#1d4fa8"
-  sheet: "#fdf7e6"
-  sheet-border: "#fffdf4"
-  paper: "#fffdf4"
-  chip: "#fffaf0"
-  panel: "#f3e9cf"
-  panel-edge: "#e9dcba"
-  line: "#e2d3ac"
-  line-strong: "#8a7650"
-  sheet-ink: "#4b3627"
-  sheet-muted: "#6b5545"
-  sheet-link: "#2259b8"
-  note: "#fff3c9"
+  action-pink: "#f5a8b8"
+  action-pink-press: "#d5587a"
+  action-ink: "#12151c"
+  action-pink-bright: "#f5a8b8"
+  action-bright-ink: "#12151c"
+  highlight-gold: "#f0c27a"
+  bar: "#414d60"
+  bar-raise: "#2f3a4b"
+  bar-ink: "#f5f8fc"
+  sky-top: "#161b29"
+  sky-mid: "#1b2233"
+  sky-low: "#202a3d"
+  sky-ink: "#f5f8fc"
+  sky-muted: "#b8c7d8"
+  sky-link: "#f5a8b8"
+  sheet: "#f5f8fc"
+  sheet-border: "#ffffff"
+  paper: "#ffffff"
+  chip: "#fbfcfe"
+  panel: "#e3ebf5"
+  panel-edge: "#cfdae8"
+  line: "#cfdae8"
+  line-strong: "#6b7c92"
+  sheet-ink: "#12151c"
+  sheet-muted: "#4d5b6c"
+  sheet-link: "#a12d55"
+  note: "#fbefd9"
   neighbors-bright: "#f48aa6"
   neighbors-deep: "#c2416b"
   gallery-bright: "#6dbb5c"
@@ -45,16 +40,16 @@ colors:
   starsea-bright: "#4f7fe6"
   starsea-deep: "#2f62cf"
   tag-positive: "#d9f0cf"
-  tag-notice: "#dbe6ff"
-  tag-warning: "#ffe9a8"
+  tag-notice: "#d5e6f7"
+  tag-warning: "#fbe6c2"
   danger: "#c41c2b"
   tile-pink: "#ffe1ea"
-  tile-blue: "#dcebff"
+  tile-blue: "#a9cff0"
   tile-green: "#dff3d6"
   tile-plum: "#efe3ff"
-  tile-yellow: "#fff0c2"
+  tile-yellow: "#fbe6c2"
   tile-coral: "#ffe3d6"
-  hour-on: "#4674dd"
+  hour-on: "#c2416b"
   art-ink: "#3b2e27"
   planet-light: "#b7ef8f"
   planet: "#58b25a"
@@ -126,7 +121,7 @@ spacing:
   tabbar: "64px"
 components:
   button-primary:
-    backgroundColor: "{colors.action-green}"
+    backgroundColor: "{colors.action-pink}"
     textColor: "{colors.action-ink}"
     rounded: "{rounded.pill}"
     padding: "0 18px"
@@ -144,10 +139,10 @@ components:
     padding: "0 11px"
     height: "32px"
   chip-selected:
-    backgroundColor: "{colors.action-green}"
+    backgroundColor: "{colors.action-pink}"
     textColor: "{colors.action-ink}"
   nav-pill-current:
-    backgroundColor: "{colors.action-green}"
+    backgroundColor: "{colors.action-pink}"
     textColor: "{colors.action-ink}"
     rounded: "{rounded.pill}"
     height: "38px"
@@ -177,13 +172,13 @@ components:
 
 **Creative North Star: "A game wiki on a starry sky"**
 
-Miracle Parade looks like a wiki that belongs to its game: rounded, friendly and bright, in the spirit of Nookipedia with a modern hand. The page is the sky. In Starlight (the default) it is an indigo night with drawn stars; in Daylight it is oat paper with faint pale stars. A dark brown menu bar hangs from the top with rounded bottom corners. All content sits on cream, dotted paper sheets with big radii, a pale border and a solid drop edge. Inside a sheet, oat panels and tiles group things.
+Miracle Parade looks like a wiki that belongs to its game: rounded, friendly and bright, in the spirit of Nookipedia with a modern hand. The page is the sky: a blue-black night with drawn stars and small outlined Kookoos in the open spaces. A slate menu bar hangs from the top with rounded bottom corners. All content sits on pale, dotted paper sheets with big radii, a white border and a solid drop edge. Inside a sheet, mist-blue panels and tiles group things. The colors come from Trixie: night wing, slate feather, horn pink, feather blue, tassel gold.
 
 The approved static mock is the source of truth for this look. The system it replaced (the "Collection Album": pine-teal cloth, bone plates, a serif display face, section colour boards, stamps and catalogue numbers) is gone, and a test keeps its utilities out.
 
 **Key characteristics**
 - Cream sheets on the sky; oat panels on the sheets; nothing else is a container.
-- One green, the planet's, for pressing and for "this one": buttons, the current nav pill, a selected chip, the found mark. Yellow is only a highlight: the hero's accent word, search matches, text selection, map markers.
+- One pink, from Trixie's horns, for pressing and for "this one": buttons, the current nav pill, a selected chip, the found mark. Gold is only a highlight: search matches, text selection, map markers.
 - Baloo 2 for headings, navigation and buttons; Nunito for text. Japanese uses Zen Maru Gothic for both.
 - Solid drop edges instead of blurred shadows.
 - Original drawn art on pastel rounded tiles; neighbors in round portraits.
@@ -195,13 +190,13 @@ Tokens live in `app/globals.css` and are named by purpose. Components use token 
 
 ### Surfaces
 - **Sky** (`--ground`, `-mid`, `-low`, `-glow`): the page. Text on it is `--ground-ink`, secondary `--ground-muted`, links `--ground-link`. The hero's accent word uses `--ground-accent` (yellow at night, burnt orange by day).
-- **Bar** (`--bar`, `--bar-raise`): the menu bar and the phone tab bar; the same brown in both themes. Text is `--bar-ink`.
-- **Sheet** (`--sheet`, with `--paper` lighter and `--panel`, `--panel-edge` darker): the same cream in both themes. Text is `--sheet-ink`, secondary `--sheet-muted`, links `--sheet-link`.
+- **Bar** (`--bar`, `--bar-raise`): the menu bar and the phone tab bar; slate. Text is `--bar-ink`.
+- **Sheet** (`--sheet`, with `--paper` lighter and `--panel`, `--panel-edge` darker): pale blue-white. Text is `--sheet-ink`, secondary `--sheet-muted`, links `--sheet-link`.
 
 A surface sets the contextual utilities for everything inside it: `text-ink`, `text-muted`, `border-rule`, `border-rule-strong`, `bg-raise`, `outline-focus` and the `link` utility. The page is sky; the `sheet` utility and the `on-sheet` / `on-bar` classes switch context.
 
 ### Action
-`--action` green with `--action-ink`, and `--action-press` for the pressed state and borders. On sheets and in Daylight it is the deep green with white text; on the sky and the menu bar it is the bright green with dark text. `--highlight` is the yellow, never a control.
+`--action` is horn pink with ink text, and `--action-press` is the deeper pink for the pressed state, borders and the bottom edge of a filled button. Links on paper are the deep rose `--sheet-link`; links on the sky are horn pink. `--highlight` is the gold, never a control.
 
 ### Section hues
 Each database section has three values, set by `section-<key>`: a bright hue (the mock's; leaf markers, tints), a deep hue that carries white text (infobox header and border) and a dark text hue for labels on tinted paper. Neighbors pink, Omni Gallery leaf green, Furniture plum, Recipes coral, Starsea blue.
@@ -216,7 +211,7 @@ Small filled pills that describe the state of data: green (added), blue (verifie
 Art sits on six pastels (`--tile-pink`, `-blue`, `-green`, `-plum`, `-yellow`, `-coral`) with a white edge. `tileTone()` picks one per type; neighbors spread over all six. Drawings keep their own fixed fills (`--art-*`) and one brown ink.
 
 ### Contrast
-Every text and surface pair in `lib/design-tokens.test.ts` meets WCAG AA (4.5:1) in both themes; focus rings, control outlines, the hour strip and the hero accent meet 3:1.
+Every text and surface pair in `lib/design-tokens.test.ts` meets WCAG AA (4.5:1); focus rings, control outlines, the hour strip and the hero accent meet 3:1.
 
 ## Typography
 

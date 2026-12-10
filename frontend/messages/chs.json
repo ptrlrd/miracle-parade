@@ -270,8 +270,8 @@
   },
   "theme": {
     "label": "主题",
-    "starlight": "星光",
-    "daylight": "日光",
+    "dark": "深色",
+    "light": "浅色",
     "switchTo": "切换到{theme}主题"
   },
   "furnitureCategory": {
@@ -2194,6 +2194,7 @@
     "clear": "清空聊天",
     "thread": "与{name}聊天",
     "fallbackName": "助手",
+    "show": "超短波趣闻",
     "greeting": "嗒啦～实习主播鹊可，聆听您的每一句话。请问，我可以为您做什么？",
     "hello": "嗒啦～",
     "starters": {

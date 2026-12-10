@@ -270,8 +270,8 @@
   },
   "theme": {
     "label": "Giao diện",
-    "starlight": "Ánh sao",
-    "daylight": "Ban ngày",
+    "dark": "Tối",
+    "light": "Sáng",
     "switchTo": "Chuyển sang giao diện {theme}"
   },
   "furnitureCategory": {
@@ -2194,6 +2194,7 @@
     "clear": "Xóa cuộc trò chuyện",
     "thread": "Trò chuyện với {name}",
     "fallbackName": "Trợ lý",
+    "show": "Bản Tin Sóng Siêu Ngắn",
     "greeting": "Tala~ Phát thanh viên thực tập Trixie, luôn lắng nghe từng lời bạn nói. Xin hỏi, tôi có thể giúp gì cho bạn không?",
     "hello": "Tala~",
     "starters": {

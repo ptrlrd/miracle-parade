@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
-import { THEME_COLOR } from "./theme";
+import { BAR_COLOR } from "./site";
 
 const ROOT = join(__dirname, "..");
 const PALETTE =
@@ -11,7 +11,7 @@ const BLACK_WHITE =
 const HEX = /#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b/g;
 
 const HEX_ALLOWED: Record<string, string[]> = {
-  "lib/theme.ts": ["#3b2e27"],
+  "lib/site.ts": ["#414d60"],
 };
 
 const LEGACY =
@@ -105,8 +105,8 @@ function contrast(a: number[], b: number[]): number {
 
 describe("token contrast (WCAG AA)", () => {
   const css = readFileSync(join(ROOT, "app", "globals.css"), "utf8");
-  const starlight = parseBlock(css, ":root");
-  const daylight = { ...starlight, ...parseBlock(css, ':root[data-theme="daylight"]') };
+  const dark = parseBlock(css, ":root");
+  const light = { ...dark, ...parseBlock(css, ':root[data-theme="light"]') };
 
   const SKY = ["--ground", "--ground-mid", "--ground-low", "--ground-glow"];
   const PAPER = ["--sheet", "--paper", "--chip", "--panel"];
@@ -159,18 +159,18 @@ describe("token contrast (WCAG AA)", () => {
     [["--ground-focus", "--ground-accent", "--ground-rule-strong"], SKY],
     [["--sheet-ink", "--line-strong"], ["--sheet", "--paper", "--panel"]],
     [["--action-bright", "--highlight"], ["--bar"]],
-    [["--action-deep"], ["--sheet", "--paper", "--panel"]],
+    [["--action-deep-press"], ["--sheet", "--paper", "--panel"]],
     [["--hour-on"], ["--sheet", "--panel-edge"]],
   ];
 
-  it("theme-color meta values match --bar", () => {
-    expect(THEME_COLOR.starlight).toBe(starlight["--bar"]);
-    expect(THEME_COLOR.daylight).toBe(daylight["--bar"]);
+  it("the browser bar color matches --bar", () => {
+    expect(BAR_COLOR).toBe(dark["--bar"]);
+    expect(BAR_COLOR).toBe(light["--bar"]);
   });
 
   for (const [name, theme] of [
-    ["starlight", starlight],
-    ["daylight", daylight],
+    ["dark", dark],
+    ["light", light],
   ] as const) {
     const check = (pairs: [string[], string[]][], min: number) => {
       const fails: string[] = [];
@@ -193,7 +193,7 @@ describe("token contrast (WCAG AA)", () => {
       expect(check(TEXT_PAIRS, 4.5)).toEqual([]);
     });
 
-    it(`${name}: focus rings and control outlines are at least 3:1`, () => {
+    it(`${name}: focus rings and control edges are at least 3:1`, () => {
       expect(check(UI_PAIRS, 3)).toEqual([]);
     });
   }

@@ -42,7 +42,7 @@ export function SignInButton({ className }: { className?: string }) {
     <Link
       href="/account"
       className={cn(
-        "inline-flex min-h-10 items-center rounded-full bg-action px-3.5 font-display text-small font-extrabold whitespace-nowrap text-action-ink",
+        "action-edge inline-flex min-h-10 items-center rounded-full bg-action px-3.5 font-display text-small font-extrabold whitespace-nowrap text-action-ink hover:bg-action-press",
         className,
       )}
     >

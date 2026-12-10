@@ -270,8 +270,8 @@
   },
   "theme": {
     "label": "Thème",
-    "starlight": "Lumière d'étoiles",
-    "daylight": "Lumière du jour",
+    "dark": "Sombre",
+    "light": "Clair",
     "switchTo": "Passer au thème {theme}"
   },
   "furnitureCategory": {
@@ -2194,6 +2194,7 @@
     "clear": "Effacer la discussion",
     "thread": "Discussion avec {name}",
     "fallbackName": "Assistant",
+    "show": "Vague d'actu en bref",
     "greeting": "Tala ! Ici Trixie la présentatrice, qui écoutera toujours tout ce que tu as à dire. Que puis-je faire pour toi ?",
     "hello": "Tala !",
     "starters": {

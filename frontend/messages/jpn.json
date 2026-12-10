@@ -292,8 +292,8 @@
   },
   "theme": {
     "label": "テーマ",
-    "starlight": "スターライト",
-    "daylight": "デイライト",
+    "dark": "ダーク",
+    "light": "ライト",
     "switchTo": "{theme}テーマに切り替える"
   },
   "shell": {
@@ -2315,6 +2315,7 @@
     "clear": "チャットを消去",
     "thread": "{name}とのチャット",
     "fallbackName": "ヘルパー",
+    "show": "FM珍ニュース",
     "greeting": "タラ～ン！ニュースキャスターのトリクシーです。あなたのお話、ぜひじっくり聞かせてください。何かお手伝いできることはありますか？",
     "hello": "タラ～ン！",
     "starters": {

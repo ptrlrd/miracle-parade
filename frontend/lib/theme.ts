@@ -1,54 +1,46 @@
-export const THEMES = ["starlight", "daylight"] as const;
-export type Theme = (typeof THEMES)[number];
-export const DEFAULT_THEME: Theme = "starlight";
-export const THEME_STORAGE_KEY = "mp-theme";
-const THEME_EVENT = "mp-theme-change";
+export const LOOKS = ["dark", "light"] as const;
+export type Look = (typeof LOOKS)[number];
+export const DEFAULT_LOOK: Look = "dark";
+export const LOOK_STORAGE_KEY = "mp-look";
+export const OLD_THEME_STORAGE_KEY = "mp-theme";
+const LOOK_EVENT = "mp-look-change";
 
-export const THEME_COLOR: Record<Theme, string> = {
-  starlight: "#3b2e27",
-  daylight: "#3b2e27",
-};
-
-export const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("${THEME_STORAGE_KEY}");if(t==="daylight"||t==="starlight")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`;
-
-export function isTheme(value: unknown): value is Theme {
-  return (THEMES as readonly unknown[]).includes(value);
+export function isLook(value: unknown): value is Look {
+  return (LOOKS as readonly unknown[]).includes(value);
 }
 
-export function readTheme(): Theme {
+export function chosenLook(saved: string | null, old: string | null): Look | null {
+  if (isLook(saved)) return saved;
+  return old === "daylight" ? "light" : null;
+}
+
+export function lookFor(saved: string | null, old: string | null, prefersLight: boolean): Look {
+  return chosenLook(saved, old) ?? (prefersLight ? "light" : DEFAULT_LOOK);
+}
+
+export const LOOK_INIT_SCRIPT = `(function(){var d=document.documentElement,t=null;try{var s=localStorage,o=s.getItem("${OLD_THEME_STORAGE_KEY}");t=s.getItem("${LOOK_STORAGE_KEY}");if(t!=="dark"&&t!=="light")t=o==="daylight"?"light":null;if(o!==null){s.removeItem("${OLD_THEME_STORAGE_KEY}");if(t)s.setItem("${LOOK_STORAGE_KEY}",t)}}catch(e){}if(!t){try{t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}catch(e){t="dark"}}d.setAttribute("data-theme",t)})()`;
+
+export function readLook(): Look {
   const attr = document.documentElement.getAttribute("data-theme");
-  return isTheme(attr) ? attr : DEFAULT_THEME;
+  return isLook(attr) ? attr : DEFAULT_LOOK;
 }
 
-export function syncThemeColor(): void {
-  const color = getComputedStyle(document.documentElement).getPropertyValue("--bar").trim();
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (color && meta && meta.getAttribute("content") !== color) meta.setAttribute("content", color);
+export function otherLook(look: Look): Look {
+  return look === "dark" ? "light" : "dark";
 }
 
-export function applyTheme(theme: Theme): void {
-  document.documentElement.setAttribute("data-theme", theme);
+export function applyLook(look: Look): void {
+  document.documentElement.setAttribute("data-theme", look);
   try {
-    localStorage.setItem(THEME_STORAGE_KEY, theme);
+    localStorage.setItem(LOOK_STORAGE_KEY, look);
   } catch {
   }
-  syncThemeColor();
-  window.dispatchEvent(new Event(THEME_EVENT));
+  window.dispatchEvent(new Event(LOOK_EVENT));
 }
 
-export function restoreTheme(): void {
-  let saved: string | null = null;
-  try {
-    saved = localStorage.getItem(THEME_STORAGE_KEY);
-  } catch {
-    return;
-  }
-  if (isTheme(saved) && saved !== readTheme()) applyTheme(saved);
-}
-
-export function subscribeTheme(onChange: () => void): () => void {
-  window.addEventListener(THEME_EVENT, onChange);
+export function subscribeLook(onChange: () => void): () => void {
+  window.addEventListener(LOOK_EVENT, onChange);
   return () => {
-    window.removeEventListener(THEME_EVENT, onChange);
+    window.removeEventListener(LOOK_EVENT, onChange);
   };
 }

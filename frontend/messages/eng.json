@@ -391,8 +391,8 @@
   },
   "theme": {
     "label": "Theme",
-    "starlight": "Starlight",
-    "daylight": "Daylight",
+    "dark": "Dark",
+    "light": "Light",
     "switchTo": "Switch to {theme} theme"
   },
   "furnitureCategory": {
@@ -2315,6 +2315,7 @@
     "clear": "Clear chat",
     "thread": "Chat with {name}",
     "fallbackName": "Helper",
+    "show": "Shortwave News Buzz",
     "greeting": "Tala~ Intern newscaster Trixie here, hanging on to your every word. What can I do for you today?",
     "hello": "Tala!",
     "starters": {

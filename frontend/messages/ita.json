@@ -270,8 +270,8 @@
   },
   "theme": {
     "label": "Tema",
-    "starlight": "Notte stellata",
-    "daylight": "Luce diurna",
+    "dark": "Scuro",
+    "light": "Chiaro",
     "switchTo": "Passa al tema {theme}"
   },
   "furnitureCategory": {
@@ -2194,6 +2194,7 @@
     "clear": "Cancella la chat",
     "thread": "Chat con {name}",
     "fallbackName": "Assistente",
+    "show": "Curiosità a onde corte",
     "greeting": "Ta-la! Qui Trixie, in ascolto per ogni tua parola. Come posso aiutarti?",
     "hello": "Ta-la!",
     "starters": {

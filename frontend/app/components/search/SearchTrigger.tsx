@@ -74,7 +74,7 @@ export default function SearchTrigger({
       >
         <Icon name="search" className="size-5" />
         <span className="min-w-0 flex-1 truncate">{s.searchPlaceholder}</span>
-        <span className="inline-flex min-h-10 items-center rounded-full bg-action px-[1.125rem] font-display text-base leading-none font-extrabold text-action-ink group-hover/search:brightness-110">
+        <span className="action-edge inline-flex min-h-10 items-center rounded-full bg-action px-[1.125rem] font-display text-base leading-none font-extrabold text-action-ink group-hover/search:brightness-110">
           {t("search")}
         </span>
       </button>

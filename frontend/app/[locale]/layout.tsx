@@ -11,10 +11,11 @@ import { messagesFor } from "@/i18n/messages";
 import { jsonLd, shareImages } from "@/lib/seo";
 import { PlanetSync } from "@/app/components/account/PlanetSync";
 import { AskSite } from "@/app/components/shell/AskSite";
+import { KookooSky } from "@/app/components/shell/Kookoo";
 import { AnalyticsTag } from "@/app/components/analytics/AnalyticsTag";
 import { ConsentBar } from "@/app/components/analytics/ConsentBar";
-import { ASSETS_URL, SITE_ICON, SITE_URL } from "@/lib/site";
-import { DEFAULT_THEME, THEME_COLOR, THEME_INIT_SCRIPT } from "@/lib/theme";
+import { ASSETS_URL, BAR_COLOR, SITE_ICON, SITE_URL } from "@/lib/site";
+import { DEFAULT_LOOK, LOOK_INIT_SCRIPT } from "@/lib/theme";
 
 const text = Nunito({
   variable: "--font-text",
@@ -54,7 +55,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: THEME_COLOR[DEFAULT_THEME],
+  themeColor: BAR_COLOR,
 };
 
 export default async function RootLayout({ children, params }: LayoutProps<"/[locale]">) {
@@ -64,13 +65,13 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
   return (
     <html
       lang={HTML_LANG[locale]}
-      data-theme={DEFAULT_THEME}
+      data-theme={DEFAULT_LOOK}
       data-scroll-behavior="smooth"
       className={`${text.variable} ${heading.variable} ${jp.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: LOOK_INIT_SCRIPT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -94,6 +95,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
         />
       </head>
       <body className="flex min-h-full flex-col">
+        <KookooSky />
         <NextIntlClientProvider locale={locale} messages={messages} timeZone="UTC">
           <PlanetSync />
           {process.env.NODE_ENV === "production" && <AnalyticsTag />}

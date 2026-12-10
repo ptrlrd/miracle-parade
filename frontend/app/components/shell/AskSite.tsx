@@ -24,6 +24,7 @@ import { ASK_QUESTION_MAX, answerParagraphs, checkQuestion, secondsLeft, type As
 import { cn } from "@/lib/cn";
 import { askSiteQuestion, askSiteStatus } from "@/lib/editor-api";
 import { DISCORD_URL } from "@/lib/site";
+import { KookooBig } from "./Kookoo";
 
 const RING = 2 * Math.PI * 19;
 const PHONE = "(max-width: 639px)";
@@ -299,7 +300,7 @@ export function AskSite() {
         <Face helper={helper} className="size-full text-display" />
         <span
           aria-hidden
-          className="absolute -top-1.5 -right-1.5 inline-flex size-[1.9rem] items-center justify-center rounded-full border-2 border-paper bg-highlight font-display text-lead leading-none font-extrabold text-highlight-ink"
+          className="absolute -top-1.5 -right-1.5 inline-flex size-[1.9rem] items-center justify-center rounded-full border-2 border-paper bg-ask-badge font-display text-lead leading-none font-extrabold text-ask-badge-ink"
         >
           {open ? "×" : "?"}
         </span>
@@ -322,9 +323,12 @@ export function AskSite() {
           />
           <header className="flex flex-none items-center gap-2 border-b-[3px] border-dotted border-line bg-panel px-3 pt-[calc(0.5rem+env(safe-area-inset-top))] pb-2 sm:rounded-t-[1.3rem] sm:pt-2">
             <Face helper={helper} className="size-10 flex-none border-2 border-paper" />
-            <h2 id={`${uid}-title`} className="min-w-0 flex-1 truncate font-display text-lead font-extrabold">
-              {name}
-            </h2>
+            <div className="min-w-0 flex-1">
+              <h2 id={`${uid}-title`} className="truncate font-display text-lead leading-tight font-extrabold">
+                {name}
+              </h2>
+              <p className="truncate text-fine leading-tight text-muted">{t("show")}</p>
+            </div>
             <button
               type="button"
               onClick={() => setThread([])}
@@ -345,12 +349,16 @@ export function AskSite() {
             </button>
           </header>
 
+          <div className="relative flex min-h-0 flex-1 flex-col">
+            {thread.length === 0 && (
+              <KookooBig className="kookoo-big pointer-events-none absolute bottom-2 left-1/2 h-auto w-36 -translate-x-1/2" />
+            )}
           <div
             ref={log}
             role="log"
             aria-live="polite"
             aria-label={t("thread", { name })}
-            className="flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto overscroll-contain px-3 py-3"
+            className="relative flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto overscroll-contain px-3 py-3"
           >
             <div className="flex items-end gap-2">
               <Face helper={helper} className="size-7 flex-none" />
@@ -456,6 +464,7 @@ export function AskSite() {
               </div>
             )}
           </div>
+          </div>
 
           <form onSubmit={submit} noValidate className="flex flex-none items-end gap-2 border-t-[3px] border-dotted border-line px-3 pt-2.5">
             <label htmlFor={`${uid}-question`} className="sr-only">
@@ -483,7 +492,7 @@ export function AskSite() {
               disabled={idle || waitFor > 0}
               onMouseDown={(event) => event.preventDefault()}
               aria-label={waitFor > 0 ? t("waitLabel", { seconds: waitFor }) : t("send")}
-              className="relative inline-flex size-11 flex-none cursor-pointer items-center justify-center rounded-full bg-action text-action-ink transition-transform duration-150 hover:brightness-110 active:scale-95 disabled:cursor-default disabled:bg-panel-edge disabled:text-muted disabled:hover:brightness-100"
+              className="action-edge relative inline-flex size-11 flex-none cursor-pointer items-center justify-center rounded-full bg-action text-action-ink transition-transform duration-150 hover:brightness-110 active:scale-95 disabled:cursor-default disabled:bg-panel-edge disabled:text-muted disabled:shadow-none disabled:hover:brightness-100"
             >
               {waitFor > 0 ? (
                 <>
