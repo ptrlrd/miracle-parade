@@ -587,6 +587,53 @@
         "Dove trovarla",
         "Dove posso catturare ?"
       ]
+    },
+    "ingredients": {
+      "eng": [
+        "What are the ingredients for ?"
+      ],
+      "chs": [
+        "需要哪些食材？"
+      ],
+      "cht": [
+        "需要哪些食材？"
+      ],
+      "fra": [
+        "Quels sont les ingrédients de ?"
+      ],
+      "deu": [
+        "Welche Zutaten braucht ?"
+      ],
+      "spa": [
+        "¿Qué ingredientes lleva ?"
+      ],
+      "por": [
+        "Quais são os ingredientes de ?"
+      ],
+      "rus": [
+        "Какие ингредиенты нужны для ?"
+      ],
+      "jpn": [
+        "の材料は？"
+      ],
+      "kor": [
+        "의 식재료는?"
+      ],
+      "tha": [
+        "ใช้วัตถุดิบอะไรบ้าง?"
+      ],
+      "vie": [
+        "cần những nguyên liệu gì?"
+      ],
+      "ind": [
+        "Apa saja bahan untuk ?"
+      ],
+      "tur": [
+        "için hangi malzemeler gerekir?"
+      ],
+      "ita": [
+        "Quali sono gli ingredienti di ?"
+      ]
     }
   },
   "dates": {

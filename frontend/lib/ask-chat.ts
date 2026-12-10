@@ -2,8 +2,14 @@ import { isSitePath, safeSources, type AskReply, type AskSource } from "./ask-si
 
 export const CHAT_KEEP = 20;
 export const CHAT_STORAGE_KEY = "mp-ask-thread";
-export const STARTERS = ["gifts", "where", "howTo", "currencies"] as const;
-export type Starter = (typeof STARTERS)[number];
+export const POOL_KINDS = ["gifts", "where", "ingredients"] as const;
+export type PoolKind = (typeof POOL_KINDS)[number];
+export const FIXED_STARTERS = ["dough", "howTo"] as const;
+
+export interface PoolStarter {
+  kind: PoolKind;
+  name: string;
+}
 
 export type ChatKind =
   | "question"
@@ -27,11 +33,6 @@ export interface AskHelper {
   slug: string;
   name: string;
   icon: string | null;
-}
-
-export interface AskExamples {
-  neighbor?: string;
-  creature?: string;
 }
 
 const KINDS: readonly string[] = [
@@ -62,22 +63,23 @@ export function readHelper(data: unknown, locale: string): AskHelper | null {
   return { slug, name: shown, icon: typeof icon === "string" && CDN_ICON.test(icon) ? icon : null };
 }
 
-export function readExamples(data: unknown, locale: string): AskExamples {
-  const raw = (data as { examples?: unknown } | null)?.examples;
-  if (!raw || typeof raw !== "object") return {};
-  const { neighbor, creature } = raw as { neighbor?: unknown; creature?: unknown };
-  const out: AskExamples = {};
-  if (localized(neighbor, locale)) out.neighbor = localized(neighbor, locale);
-  if (localized(creature, locale)) out.creature = localized(creature, locale);
-  return out;
+export function readPool(data: unknown, locale: string): PoolStarter[] {
+  const raw = (data as { starters?: unknown } | null)?.starters;
+  if (!Array.isArray(raw)) return [];
+  const pool: PoolStarter[] = [];
+  for (const entry of raw.slice(0, 40)) {
+    const { kind, name } = (entry ?? {}) as { kind?: unknown; name?: unknown };
+    const shown = localized(name, locale);
+    if (typeof kind !== "string" || !(POOL_KINDS as readonly string[]).includes(kind)) continue;
+    if (!shown || shown.length > 80) continue;
+    pool.push({ kind: kind as PoolKind, name: shown });
+  }
+  return pool;
 }
 
-export function startersFor(examples: AskExamples): Starter[] {
-  return STARTERS.filter(
-    (starter) =>
-      (starter !== "gifts" || Boolean(examples.neighbor)) &&
-      (starter !== "where" || Boolean(examples.creature)),
-  );
+export function pickStarter(pool: readonly PoolStarter[], roll: number): PoolStarter | null {
+  if (pool.length === 0) return null;
+  return pool[Math.min(pool.length - 1, Math.max(0, Math.floor(roll * pool.length)))];
 }
 
 export function nextId(thread: readonly ChatMessage[]): number {

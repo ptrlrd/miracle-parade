@@ -2197,11 +2197,12 @@
     "greeting": "타라~ 수습 진행자 트릭시는 모든 말씀에 귀 기울이고 있답니다 제가 무엇을 도와드릴까요?",
     "hello": "타라~",
     "starters": {
-      "support": "기술 지원 받기 또는 버그 신고",
       "gifts": "{neighbor}이(가) 좋아하는 선물은?",
       "where": "{creature}은(는) 어디서 잡을 수 있어?",
+      "ingredients": "{recipe}의 식재료는?",
+      "dough": "코인은 어떻게 벌어?",
       "howTo": "지형 편집은 어떻게 해금해?",
-      "currencies": "어떤 재화가 있어?"
+      "support": "기술 지원"
     },
     "support": "Discord에서 도와드릴 수 있어요.",
     "supportLink": "Miracle Parade Discord 열기",

@@ -2197,11 +2197,12 @@
     "greeting": "¡Tala! Soy Trixie, la presentadora en prácticas, y estoy aquí para escucharte. ¿En qué puedo ayudarte?",
     "hello": "¡Tala!",
     "starters": {
-      "support": "Obtener soporte técnico o informar de un error",
       "gifts": "¿Qué regalos le encantan a {neighbor}?",
       "where": "¿Dónde puedo atrapar: {creature}?",
+      "ingredients": "¿Qué ingredientes lleva {recipe}?",
+      "dough": "¿Cómo consigo Monedas?",
       "howTo": "¿Cómo desbloqueo la terraformación?",
-      "currencies": "¿Qué monedas existen?"
+      "support": "Soporte técnico"
     },
     "support": "Podemos ponernos en contacto contigo en Discord.",
     "supportLink": "Abrir el Discord de Miracle Parade",

@@ -175,6 +175,7 @@ def test_the_box_is_off_without_a_model_address(anon, seeded, monkeypatch):
     monkeypatch.setattr(get_settings(), "ask_url", "")
     off = anon.get(f"{URL}/status").json()
     assert off["enabled"] is False and off["helper"] is None and off["examples"] == {}
+    assert off["starters"] == []
     refused = anon.post(f"{URL}/question", json={"question": "starlit koi"})
     assert refused.status_code == 503
 
@@ -927,6 +928,8 @@ def test_the_dough_guide_is_found_with_its_own_passages(db, seeded):
     path = Path(__file__).parent.parent / "seed" / "guides.json"
     import_data(db, json.loads(path.read_text(encoding="utf-8")))
     db.commit()
+    plain = retrieval.retrieve(db, "How do I make Dough?", "eng")
+    assert plain[0][0].path == "/guides/how-to-make-dough-fast"
     found = retrieval.retrieve(db, "how do i make dough fast", "eng")
     guide = [chunk for chunk, _score in found if chunk.path == "/guides/how-to-make-dough-fast"]
     assert guide and found[0][0].path == "/guides/how-to-make-dough-fast"
@@ -1138,3 +1141,85 @@ def test_the_model_is_given_the_signature_word_of_the_language(anon, seeded, mod
     put(anon, KOI, lang="por", ip="10.0.0.2")
     assert "language: Tcharam!\n" in model.calls[-1]["json"]["messages"][1]["content"]
     assert set(retrieval.HELLO) == set(get_settings().locale_list)
+
+
+def test_the_status_offers_questions_the_notes_can_answer(anon, db, seeded, model, monkeypatch):
+    monkeypatch.setattr(ask, "_starters", None)
+    import_data(
+        db,
+        {
+            "format": 1,
+            "entities": [
+                {
+                    "key": "recipe.mushroom-soup",
+                    "kind": "recipe",
+                    "visibility": "public",
+                    "slug": "mushroom-soup",
+                    "name": {"eng": "Mushroom Soup", "deu": "Pilzsuppe"},
+                    "description": {"eng": "A warm bowl for the first night at the Camp."},
+                    "game": {
+                        "extra": [
+                            {
+                                "label": {"eng": "Ingredients", "deu": "Zutaten"},
+                                "value": {"eng": "Mushroom + Mushroom", "deu": "Pilz + Pilz"},
+                            }
+                        ]
+                    },
+                },
+                {
+                    "key": "neighbor.quiet",
+                    "kind": "neighbor",
+                    "visibility": "public",
+                    "slug": "quiet",
+                    "name": {"eng": "Quiet"},
+                    "game": {"pronouns": "he"},
+                },
+            ],
+        },
+    )
+    db.commit()
+    pool = anon.get(f"{URL}/status").json()["starters"]
+    assert sorted((entry["kind"], entry["name"]["eng"]) for entry in pool) == [
+        ("gifts", "Mochi"),
+        ("ingredients", "Mushroom Soup"),
+        ("where", "Ember Firefly"),
+        ("where", "Starlit Koi"),
+    ]
+    assert all(set(entry) == {"kind", "name"} for entry in pool)
+    asked = {
+        "gifts": "What gifts does {} love?",
+        "where": "Where can I catch a {}?",
+        "ingredients": "What are the ingredients for {}?",
+    }
+    for entry in pool:
+        body = put(anon, asked[entry["kind"]].format(entry["name"]["eng"])).json()
+        assert body["via"] == "notes", entry
+    german = put(anon, "Welche Zutaten braucht Pilzsuppe?", lang="deu").json()
+    assert german["answer"] == "Tala! Pilzsuppe\nZutaten: Pilz + Pilz"
+    assert model.calls == []
+    assert ask.starters(db) is ask.starters(db)
+    twin = db.scalars(select(Entity).where(Entity.slug == "ember-firefly")).one()
+    twin.name = {"eng": "Starlit Koi"}
+    db.commit()
+    again = anon.get(f"{URL}/status").json()["starters"]
+    assert [entry["name"]["eng"] for entry in again if entry["kind"] == "where"] == []
+
+
+def test_the_pool_is_spread_and_capped():
+    assert ask._spread(list(range(5)), 7) == [0, 1, 2, 3, 4]
+    assert ask._spread(list(range(70)), 7) == [0, 10, 20, 30, 40, 50, 60]
+
+
+def test_the_excerpts_sent_to_the_model_have_a_size_limit():
+    chunks = [
+        retrieval.Chunk("guide", f"Page {at}", f"/guides/page-{at}", f"{at} " + "word " * 138)
+        for at in range(6)
+    ]
+    assert all(len(chunk.text) > 690 for chunk in chunks)
+    sent = ask.user_message("what now", chunks, "eng")
+    excerpts = sent.split("Site excerpts:\n")[1].split("\n\nVisitor question:")[0]
+    assert "[4] Page 3" in excerpts and "[5] Page 4" in excerpts and "[6]" not in excerpts
+    assert excerpts.rstrip().endswith("…")
+    assert len(excerpts) <= ask.EXCERPT_ROOM + 6 * 40
+    short = ask.user_message("what now", chunks[:2], "eng")
+    assert short.count("word ") == 277 and "…" not in short

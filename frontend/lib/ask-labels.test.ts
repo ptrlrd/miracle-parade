@@ -18,6 +18,7 @@ const FIELDS: Record<string, string[]> = {
   rarity: ["detail.rarity"],
   materials: ["browse.labels.materials", "crafting.materials"],
   where: ["browse.labels.where", "detail.where", "detail.acquisition.critter", "askSite.starters.where"],
+  ingredients: ["askSite.starters.ingredients"],
 };
 
 function message(locale: string, path: string): string {

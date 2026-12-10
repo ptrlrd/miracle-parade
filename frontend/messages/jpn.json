@@ -2318,11 +2318,12 @@
     "greeting": "タラ～ン！ニュースキャスターのトリクシーです。あなたのお話、ぜひじっくり聞かせてください。何かお手伝いできることはありますか？",
     "hello": "タラ～ン！",
     "starters": {
-      "support": "技術的なサポートを受ける・不具合を報告する",
       "gifts": "{neighbor}が喜ぶ贈り物は？",
       "where": "{creature}はどこで捕まえられる？",
+      "ingredients": "{recipe}の材料は？",
+      "dough": "コインはどうやって稼ぐ？",
       "howTo": "地形編集はどうやって解放する？",
-      "currencies": "どんな通貨があるの？"
+      "support": "技術サポート"
     },
     "support": "Discordでご案内できます。",
     "supportLink": "Miracle ParadeのDiscordを開く",

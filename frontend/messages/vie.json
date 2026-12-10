@@ -2197,11 +2197,12 @@
     "greeting": "Tala~ Phát thanh viên thực tập Trixie, luôn lắng nghe từng lời bạn nói. Xin hỏi, tôi có thể giúp gì cho bạn không?",
     "hello": "Tala~",
     "starters": {
-      "support": "Nhận hỗ trợ kỹ thuật hoặc báo lỗi",
       "gifts": "{neighbor} thích quà gì?",
       "where": "Bắt {creature} ở đâu?",
+      "ingredients": "{recipe} cần những nguyên liệu gì?",
+      "dough": "Làm sao để kiếm Xu?",
       "howTo": "Làm sao mở khóa cải tạo địa hình?",
-      "currencies": "Có những loại tiền tệ nào?"
+      "support": "Hỗ trợ kỹ thuật"
     },
     "support": "Chúng mình có thể liên hệ với bạn qua Discord.",
     "supportLink": "Mở Discord của Miracle Parade",

@@ -38,7 +38,7 @@ def status(db: Session = Depends(get_session)) -> dict[str, Any]:
         "enabled": on,
         "maxLength": ask.QUESTION_MAX,
         "cooldown": ask.cooldown(),
-        **(ask.helper(db) if on else {"helper": None, "examples": {}}),
+        **(ask.helper(db) if on else {"helper": None, "examples": {}, "starters": []}),
     }
 
 

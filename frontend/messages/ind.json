@@ -2197,11 +2197,12 @@
     "greeting": "Tala~ penyiar magang Trixie telah hadir dan siap mendengar semua ceritamu. Ada yang bisa kubantu?",
     "hello": "Tala~",
     "starters": {
-      "support": "Dapatkan bantuan teknis atau laporkan bug",
       "gifts": "Hadiah apa yang disukai {neighbor}?",
       "where": "Di mana bisa menangkap {creature}?",
+      "ingredients": "Apa saja bahan untuk {recipe}?",
+      "dough": "Bagaimana cara mendapatkan Dough?",
       "howTo": "Bagaimana cara membuka terraforming?",
-      "currencies": "Ada mata uang apa saja?"
+      "support": "Bantuan teknis"
     },
     "support": "Kami bisa membantumu lewat Discord.",
     "supportLink": "Buka Discord Miracle Parade",
