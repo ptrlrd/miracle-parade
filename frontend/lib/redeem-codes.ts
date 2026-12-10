@@ -51,7 +51,7 @@ export function readRedeemTable(table: DataTable | null | undefined): RedeemCode
       code,
       reward: reward && typeof reward === "object" && !Array.isArray(reward) ? reward : undefined,
       official: row.state === "official",
-      claimed: row.state === "claimed",
+      claimed: row.claimed === true,
       until,
       firstSeen: day(row.firstSeen),
       checked: day(row.checked),

@@ -62,7 +62,7 @@ describe("the redeem codes table", () => {
   it("calls a code claimed once every use of it is gone, and leaves it out of the usable list", () => {
     const gone = readRedeemTable({
       ...table,
-      sections: [{ ...table.sections[0], rows: [{ code: "EB6BZW2FK4YV", state: "claimed", until: "2027-02-24T23:59:00+08:00" }] }],
+      sections: [{ ...table.sections[0], rows: [{ code: "EB6BZW2FK4YV", state: "official", claimed: true, until: "2027-02-24T23:59:00+08:00" }] }],
     } as unknown as DataTable);
     expect(codeStatus(gone[0], at("2026-12-10"))).toBe("claimed");
     expect(codeStatus(gone[0], at("2027-02-25"))).toBe("expired");

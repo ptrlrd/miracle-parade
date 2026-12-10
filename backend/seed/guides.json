@@ -159,10 +159,11 @@
               "status": {
                 "eng": "Fully claimed"
               },
-              "state": "claimed",
+              "state": "official",
               "firstSeen": "2026-12-06",
               "checked": "2026-12-10",
-              "until": "2027-02-24T23:59:00+08:00"
+              "until": "2027-02-24T23:59:00+08:00",
+              "claimed": true
             },
             {
               "code": "CUPTPL1204",
@@ -172,10 +173,11 @@
               "status": {
                 "eng": "Fully claimed"
               },
-              "state": "claimed",
+              "state": "official",
               "firstSeen": "2026-12-06",
               "checked": "2026-12-10",
-              "until": "2027-02-24T23:59:00+08:00"
+              "until": "2027-02-24T23:59:00+08:00",
+              "claimed": true
             },
             {
               "code": "PTPL1204",
@@ -185,10 +187,11 @@
               "status": {
                 "eng": "Fully claimed"
               },
-              "state": "claimed",
+              "state": "reported",
               "firstSeen": "2026-12-06",
               "checked": "2026-12-10",
-              "until": "2027-01-03T10:00:00+08:00"
+              "until": "2027-01-03T10:00:00+08:00",
+              "claimed": true
             },
             {
               "code": "PTPL1204MIRALA",
@@ -198,10 +201,11 @@
               "status": {
                 "eng": "Fully claimed"
               },
-              "state": "claimed",
+              "state": "reported",
               "firstSeen": "2026-12-06",
               "checked": "2026-12-10",
-              "until": "2027-02-24T23:59:00+08:00"
+              "until": "2027-02-24T23:59:00+08:00",
+              "claimed": true
             },
             {
               "code": "PTPL1204WINX",
@@ -211,10 +215,11 @@
               "status": {
                 "eng": "Fully claimed"
               },
-              "state": "claimed",
+              "state": "reported",
               "firstSeen": "2026-12-06",
               "checked": "2026-12-10",
-              "until": "2027-02-24T23:59:00+08:00"
+              "until": "2027-02-24T23:59:00+08:00",
+              "claimed": true
             },
             {
               "code": "PTPL1204COZY",
@@ -224,9 +229,10 @@
               "status": {
                 "eng": "Fully claimed"
               },
-              "state": "claimed",
+              "state": "reported",
               "firstSeen": "2026-12-06",
-              "checked": "2026-12-10"
+              "checked": "2026-12-10",
+              "claimed": true
             },
             {
               "code": "PTPL1204CHIITAN",
@@ -236,9 +242,10 @@
               "status": {
                 "eng": "Fully claimed"
               },
-              "state": "claimed",
+              "state": "reported",
               "firstSeen": "2026-12-06",
-              "checked": "2026-12-10"
+              "checked": "2026-12-10",
+              "claimed": true
             },
             {
               "code": "PTPL1204SMURFS",
@@ -248,9 +255,10 @@
               "status": {
                 "eng": "Fully claimed"
               },
-              "state": "claimed",
+              "state": "reported",
               "firstSeen": "2026-12-06",
-              "checked": "2026-12-10"
+              "checked": "2026-12-10",
+              "claimed": true
             },
             {
               "code": "PTPL1204MUFFIN",
@@ -260,9 +268,10 @@
               "status": {
                 "eng": "Fully claimed"
               },
-              "state": "claimed",
+              "state": "reported",
               "firstSeen": "2026-12-06",
-              "checked": "2026-12-10"
+              "checked": "2026-12-10",
+              "claimed": true
             },
             {
               "code": "PTPL1204LIFESIM",
@@ -272,9 +281,10 @@
               "status": {
                 "eng": "Fully claimed"
               },
-              "state": "claimed",
+              "state": "reported",
               "firstSeen": "2026-12-06",
-              "checked": "2026-12-10"
+              "checked": "2026-12-10",
+              "claimed": true
             },
             {
               "code": "PTPL1204LOOPY",
@@ -284,9 +294,10 @@
               "status": {
                 "eng": "Fully claimed"
               },
-              "state": "claimed",
+              "state": "reported",
               "firstSeen": "2026-12-06",
-              "checked": "2026-12-10"
+              "checked": "2026-12-10",
+              "claimed": true
             },
             {
               "code": "PTPL1204PLANET",
@@ -296,9 +307,10 @@
               "status": {
                 "eng": "Fully claimed"
               },
-              "state": "claimed",
+              "state": "reported",
               "firstSeen": "2026-12-06",
-              "checked": "2026-12-10"
+              "checked": "2026-12-10",
+              "claimed": true
             },
             {
               "code": "PTPL1204GA",
@@ -308,9 +320,10 @@
               "status": {
                 "eng": "Fully claimed"
               },
-              "state": "claimed",
+              "state": "reported",
               "firstSeen": "2026-12-06",
-              "checked": "2026-12-10"
+              "checked": "2026-12-10",
+              "claimed": true
             },
             {
               "code": "PTPL1204LIFE3",
@@ -320,9 +333,10 @@
               "status": {
                 "eng": "Fully claimed"
               },
-              "state": "claimed",
+              "state": "reported",
               "firstSeen": "2026-12-10",
-              "checked": "2026-12-10"
+              "checked": "2026-12-10",
+              "claimed": true
             }
           ]
         }
