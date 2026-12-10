@@ -20,7 +20,6 @@ export async function buildTimeSlugs<T extends string>(param: T): Promise<Record
 }
 
 export const BAR_COLOR = "#414d60";
-export const FORGET_OLD_THEME = 'try{localStorage.removeItem("mp-theme")}catch(e){}';
 export const KOFI_URL = "https://ko-fi.com/miracleparade";
 export const DISCORD_URL = "https://discord.gg/gEMDpw6hFD";
 export const MOBAI_ICON_URL = "https://cdn.miracleparade.com/icons/1007Npc_Mobai_s.webp";

@@ -18,6 +18,8 @@
   --ground-star: #f5f8fc;
   --star-opacity: 0.8;
   --edge: rgba(6, 9, 16, 0.4);
+  --kookoo-line: #425165;
+  --kookoo-line-faint: #364356;
 
   --bar: #414d60;
   --bar-raise: #2f3a4b;
@@ -142,13 +144,38 @@
   --section-text: var(--gallery-text);
 }
 
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --ground: #dce6f2;
+  --ground-mid: #d6e1ef;
+  --ground-low: #cfdcec;
+  --ground-glow: #eaf1f9;
+  --ground-ink: #12151c;
+  --ground-muted: #4d5b6c;
+  --ground-link: #a12d55;
+  --ground-accent: #c2416b;
+  --hero-shadow: 0 3px 0 rgba(255, 255, 255, 0.8);
+  --ground-rule: #b8c7d8;
+  --ground-rule-strong: #5f7088;
+  --ground-focus: #12151c;
+  --ground-star: #8fa3bd;
+  --star-opacity: 0.7;
+  --edge: rgba(65, 77, 96, 0.25);
+  --kookoo-line: #9fb2ca;
+  --kookoo-line-faint: #adbed3;
+
+  --sheet: #fbfcfe;
+  --scrim: #2f3a4b;
+}
+
 .kookoo-sky {
   position: absolute;
   inset: 0;
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
-  color: color-mix(in srgb, var(--tile-blue) 30%, var(--ground));
+  color: var(--kookoo-line);
 }
 .kookoo-big {
   color: color-mix(in srgb, var(--panel-edge) 38%, var(--sheet));
@@ -156,7 +183,7 @@
 }
 @media (max-width: 1023px) {
   .kookoo-sky {
-    color: color-mix(in srgb, var(--tile-blue) 22%, var(--ground));
+    color: var(--kookoo-line-faint);
   }
 }
 :is(.mini-fill, .mini-line, .outline-main, .outline-detail, .line-only) {

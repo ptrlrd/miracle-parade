@@ -268,6 +268,12 @@
     "anySeason": "ทุกฤดูกาล",
     "anyWeather": "ทุกสภาพอากาศ"
   },
+  "theme": {
+    "label": "ธีม",
+    "dark": "มืด",
+    "light": "สว่าง",
+    "switchTo": "เปลี่ยนเป็นธีม{theme}"
+  },
   "furnitureCategory": {
     "basic": "เฟอร์นิเจอร์พื้นฐาน",
     "functional": "ฟังก์ชัน",

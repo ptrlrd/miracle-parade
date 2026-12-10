@@ -7,3 +7,4 @@ export { default as StubPage } from "./StubPage";
 export { default as ChangeList } from "./ChangeList";
 export { Icon, type IconName } from "./icons";
 export { NAV_ITEMS, DATABASE_NAV, COMMUNITY_NAV, isActive, isSection, type NavItem } from "./nav";
+export { default as ThemeToggle } from "@/app/components/ThemeToggle";

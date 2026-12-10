@@ -268,6 +268,12 @@
     "anySeason": "Любой сезон",
     "anyWeather": "Любая погода"
   },
+  "theme": {
+    "label": "Тема",
+    "dark": "Тёмная",
+    "light": "Светлая",
+    "switchTo": "Включить тему «{theme}»"
+  },
   "furnitureCategory": {
     "basic": "Базовая мебель",
     "functional": "Функциональная мебель",

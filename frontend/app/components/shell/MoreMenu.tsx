@@ -6,6 +6,7 @@ import { useAccount } from "@/app/components/account/account-store";
 import { iconButtonClasses } from "@/app/components/ui/Button";
 import { InstallLink } from "@/app/components/install/InstallLink";
 import { Link, usePathname } from "@/i18n/navigation";
+import ThemeToggle from "@/app/components/ThemeToggle";
 import { cn } from "@/lib/cn";
 import { communitySectionHref } from "@/lib/community";
 import { DISCORD_URL, KOFI_URL } from "@/lib/site";
@@ -241,6 +242,7 @@ function Menu({ pathname }: { pathname: string | null }) {
               <Link href="/" onClick={close} aria-label={t("home")} className={DOCK}>
                 <Icon name="home" />
               </Link>
+              <ThemeToggle />
               <Link href="/contribute" onClick={close} aria-label={shell("phoneContribute")} className={DOCK}>
                 <Icon name="edit" />
               </Link>

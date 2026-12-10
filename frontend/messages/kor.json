@@ -268,6 +268,12 @@
     "anySeason": "모든 계절",
     "anyWeather": "모든 날씨"
   },
+  "theme": {
+    "label": "테마",
+    "dark": "다크",
+    "light": "라이트",
+    "switchTo": "{theme} 테마로 전환"
+  },
   "furnitureCategory": {
     "basic": "기본 가구",
     "functional": "기능성 가구",

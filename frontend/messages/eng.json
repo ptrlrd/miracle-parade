@@ -389,6 +389,12 @@
     "anySeason": "Any season",
     "anyWeather": "Any weather"
   },
+  "theme": {
+    "label": "Theme",
+    "dark": "Dark",
+    "light": "Light",
+    "switchTo": "Switch to {theme} theme"
+  },
   "furnitureCategory": {
     "basic": "Basic Furniture",
     "functional": "Functional",

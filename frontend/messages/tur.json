@@ -268,6 +268,12 @@
     "anySeason": "Her mevsim",
     "anyWeather": "Her hava"
   },
+  "theme": {
+    "label": "Tema",
+    "dark": "Koyu",
+    "light": "Açık",
+    "switchTo": "{theme} temasına geç"
+  },
   "furnitureCategory": {
     "basic": "Temel Mobilya",
     "functional": "İşlevsel",

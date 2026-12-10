@@ -105,7 +105,8 @@ function contrast(a: number[], b: number[]): number {
 
 describe("token contrast (WCAG AA)", () => {
   const css = readFileSync(join(ROOT, "app", "globals.css"), "utf8");
-  const theme = parseBlock(css, ":root");
+  const dark = parseBlock(css, ":root");
+  const light = { ...dark, ...parseBlock(css, ':root[data-theme="light"]') };
 
   const SKY = ["--ground", "--ground-mid", "--ground-low", "--ground-glow"];
   const PAPER = ["--sheet", "--paper", "--chip", "--panel"];
@@ -163,10 +164,14 @@ describe("token contrast (WCAG AA)", () => {
   ];
 
   it("the browser bar color matches --bar", () => {
-    expect(BAR_COLOR).toBe(theme["--bar"]);
+    expect(BAR_COLOR).toBe(dark["--bar"]);
+    expect(BAR_COLOR).toBe(light["--bar"]);
   });
 
-  {
+  for (const [name, theme] of [
+    ["dark", dark],
+    ["light", light],
+  ] as const) {
     const check = (pairs: [string[], string[]][], min: number) => {
       const fails: string[] = [];
       for (const [fgs, bgs] of pairs) {
@@ -184,11 +189,11 @@ describe("token contrast (WCAG AA)", () => {
       return fails;
     };
 
-    it("text on its surface is at least 4.5:1", () => {
+    it(`${name}: text on its surface is at least 4.5:1`, () => {
       expect(check(TEXT_PAIRS, 4.5)).toEqual([]);
     });
 
-    it("focus rings and control edges are at least 3:1", () => {
+    it(`${name}: focus rings and control edges are at least 3:1`, () => {
       expect(check(UI_PAIRS, 3)).toEqual([]);
     });
   }

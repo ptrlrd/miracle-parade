@@ -268,6 +268,12 @@
     "anySeason": "Qualquer estação",
     "anyWeather": "Qualquer clima"
   },
+  "theme": {
+    "label": "Tema",
+    "dark": "Escuro",
+    "light": "Claro",
+    "switchTo": "Mudar para o tema {theme}"
+  },
   "furnitureCategory": {
     "basic": "Móveis básicos",
     "functional": "Funcional",
