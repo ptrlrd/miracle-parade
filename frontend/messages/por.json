@@ -2247,7 +2247,8 @@
       "done": "Denunciada, obrigado",
       "limit": "Denúncias demais por agora. Tente mais tarde.",
       "failed": "Não foi possível enviar. Tente de novo."
-    }
+    },
+    "giftLists": "Com gostos de presentes registrados"
   },
   "catchRecords": {
     "title": "Maiores capturas",

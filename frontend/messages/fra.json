@@ -2247,7 +2247,8 @@
       "done": "Signalé, merci",
       "limit": "Trop de signalements pour le moment. Réessayez plus tard.",
       "failed": "L'envoi a échoué. Réessayez."
-    }
+    },
+    "giftLists": "Avec des goûts de cadeaux enregistrés"
   },
   "catchRecords": {
     "title": "Plus grosses prises",

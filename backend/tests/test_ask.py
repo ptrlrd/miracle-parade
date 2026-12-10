@@ -1755,6 +1755,12 @@ def test_whole_kinds_and_classes_are_counted_and_listed_for_free(anon, db, seede
         assert lines[1] == ", ".join(members), question
         assert body["sources"] == [{"title": title, "href": path}], question
     assert model.calls == []
+    listed = put(anon, "list the neighbors", ip="10.12.1.0").json()["answer"].split("\n")
+    gifted = [n["name"]["eng"] for n in anon.get("/v1/neighbor").json() if n["lovedGifts"]]
+    if 0 < len(gifted) < len(neighbors):
+        assert listed[2] == f"With gift lists on record ({len(gifted)}): {', '.join(gifted)}"
+    else:
+        assert len(listed) == 2
     assert "Void Ray" not in put(anon, "list every creature", ip="10.12.1.1").json()["answer"]
     again = put(anon, "List the neighbors", ip="10.12.1.2").json()
     assert (again["via"], again["cached"]) == ("cache", True)

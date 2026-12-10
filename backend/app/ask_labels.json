@@ -1903,6 +1903,25 @@
       ]
     }
   },
+  "phrases": {
+    "giftLists": {
+      "eng": "With gift lists on record",
+      "chs": "已收录礼物喜好的",
+      "cht": "已收錄禮物喜好的",
+      "fra": "Avec des goûts de cadeaux enregistrés",
+      "deu": "Mit erfassten Geschenkvorlieben",
+      "spa": "Con gustos de regalos registrados",
+      "por": "Com gostos de presentes registrados",
+      "rus": "С известными вкусами в подарках",
+      "jpn": "贈り物の好みが載っている住民",
+      "kor": "선물 취향이 기록된 이웃",
+      "tha": "มีข้อมูลของขวัญที่ชอบ",
+      "vie": "Có danh sách quà đã ghi nhận",
+      "ind": "Dengan daftar hadiah yang tercatat",
+      "tur": "Hediye zevkleri kayıtlı olanlar",
+      "ita": "Con gusti sui regali registrati"
+    }
+  },
   "dates": {
     "eng": [
       "January {day}",

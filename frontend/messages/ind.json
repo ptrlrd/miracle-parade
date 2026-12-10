@@ -2247,7 +2247,8 @@
       "done": "Sudah dilaporkan, terima kasih",
       "limit": "Terlalu banyak laporan saat ini. Coba lagi nanti.",
       "failed": "Gagal terkirim. Coba lagi."
-    }
+    },
+    "giftLists": "Dengan daftar hadiah yang tercatat"
   },
   "catchRecords": {
     "title": "Tangkapan terbesar",

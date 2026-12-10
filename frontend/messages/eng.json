@@ -2459,7 +2459,8 @@
       "done": "Reported, thank you",
       "limit": "Too many reports for now. Try again later.",
       "failed": "That did not send. Try again."
-    }
+    },
+    "giftLists": "With gift lists on record"
   },
   "catchRecords": {
     "title": "Biggest catches",

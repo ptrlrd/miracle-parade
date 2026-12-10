@@ -2247,7 +2247,8 @@
       "done": "Bildirildi, teşekkürler",
       "limit": "Şu an çok fazla bildirim var. Daha sonra tekrar dene.",
       "failed": "Gönderilemedi. Tekrar dene."
-    }
+    },
+    "giftLists": "Hediye zevkleri kayıtlı olanlar"
   },
   "catchRecords": {
     "title": "En büyük avlar",

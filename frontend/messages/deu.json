@@ -2247,7 +2247,8 @@
       "done": "Gemeldet, danke",
       "limit": "Zu viele Meldungen. Versuch es später noch einmal.",
       "failed": "Das wurde nicht gesendet. Versuch es noch einmal."
-    }
+    },
+    "giftLists": "Mit erfassten Geschenkvorlieben"
   },
   "catchRecords": {
     "title": "Größte Fänge",
