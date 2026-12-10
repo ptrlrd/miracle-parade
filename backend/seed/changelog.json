@@ -6,6 +6,13 @@
       {
         "date": "2026-12-10",
         "title": {
+          "eng": "New guide: Season of Snowfall, with the start time by time zone and server, the three seasonal Neighbors, Keepsakes, Travel Pass prices and what to do on day one"
+        },
+        "href": "/guides/season-of-snowfall"
+      },
+      {
+        "date": "2026-12-10",
+        "title": {
           "eng": "Crops, fruit, mushrooms and flowers show what they count as in cooking (Red Fruit, Green Vegetable and so on) and the dishes they fit, and dish pages list what fills those slots"
         },
         "href": "/recipes/fruity-popcorn"

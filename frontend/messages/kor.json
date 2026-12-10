@@ -522,7 +522,8 @@
     "bannerHours": "{count, plural, one {#시간 남음} other {#시간 남음}}",
     "bannerSoon": "1시간 안에 종료",
     "bannerUntil": "{date}까지",
-    "helpStart": "기여 시작하기"
+    "helpStart": "기여 시작하기",
+    "seasonNow": "지금 시즌:"
   },
   "browse": {
     "searchLabel": "이름으로 필터",

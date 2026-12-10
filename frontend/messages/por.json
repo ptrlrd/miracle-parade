@@ -522,7 +522,8 @@
     "bannerHours": "{count, plural, one {Falta # hora} other {Faltam # horas}}",
     "bannerSoon": "Termina em menos de uma hora",
     "bannerUntil": "até {date}",
-    "helpStart": "Começar a contribuir"
+    "helpStart": "Começar a contribuir",
+    "seasonNow": "Na temporada agora:"
   },
   "browse": {
     "searchLabel": "Filtrar por nome",

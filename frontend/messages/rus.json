@@ -522,7 +522,8 @@
     "bannerHours": "{count, plural, one {Остался # час} few {Осталось # часа} many {Осталось # часов} other {Осталось # часа}}",
     "bannerSoon": "Закончится в течение часа",
     "bannerUntil": "до {date}",
-    "helpStart": "Начать участвовать"
+    "helpStart": "Начать участвовать",
+    "seasonNow": "Сейчас в сезоне:"
   },
   "browse": {
     "searchLabel": "Фильтр по названию",

@@ -522,7 +522,8 @@
     "bannerHours": "{count, plural, one {# saat kaldı} other {# saat kaldı}}",
     "bannerSoon": "Bir saat içinde bitiyor",
     "bannerUntil": "{date} tarihine kadar",
-    "helpStart": "Katkıda bulunmaya başla"
+    "helpStart": "Katkıda bulunmaya başla",
+    "seasonNow": "Şu an sezonda:"
   },
   "browse": {
     "searchLabel": "Ada göre filtrele",

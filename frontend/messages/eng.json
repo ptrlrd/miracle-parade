@@ -717,7 +717,8 @@
     "bannerHours": "{count, plural, one {# hour left} other {# hours left}}",
     "bannerSoon": "Ends within the hour",
     "bannerUntil": "until {date}",
-    "helpStart": "Start contributing"
+    "helpStart": "Start contributing",
+    "seasonNow": "In season now:"
   },
   "browse": {
     "searchLabel": "Filter by name",

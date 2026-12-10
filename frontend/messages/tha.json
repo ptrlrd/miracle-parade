@@ -522,7 +522,8 @@
     "bannerHours": "{count, plural, one {เหลืออีก # ชั่วโมง} other {เหลืออีก # ชั่วโมง}}",
     "bannerSoon": "จะสิ้นสุดภายในหนึ่งชั่วโมง",
     "bannerUntil": "ถึง {date}",
-    "helpStart": "เริ่มร่วมเขียน"
+    "helpStart": "เริ่มร่วมเขียน",
+    "seasonNow": "ซีซันตอนนี้:"
   },
   "browse": {
     "searchLabel": "กรองตามชื่อ",

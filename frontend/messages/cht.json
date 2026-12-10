@@ -522,7 +522,8 @@
     "bannerHours": "{count, plural, other {剩下 # 小時}}",
     "bannerSoon": "一小時內結束",
     "bannerUntil": "至 {date}",
-    "helpStart": "開始貢獻"
+    "helpStart": "開始貢獻",
+    "seasonNow": "當前季節："
   },
   "browse": {
     "searchLabel": "依名稱篩選",
