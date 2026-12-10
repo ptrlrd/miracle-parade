@@ -2247,7 +2247,8 @@
       "done": "Reportada, gracias",
       "limit": "Demasiados reportes por ahora. Inténtalo más tarde.",
       "failed": "No se pudo enviar. Inténtalo de nuevo."
-    }
+    },
+    "giftLists": "Con gustos de regalos registrados"
   },
   "catchRecords": {
     "title": "Mayores capturas",

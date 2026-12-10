@@ -218,8 +218,8 @@ def answer(session: Session, question: str, locale: str) -> tuple[str, dict[str,
     if group.key == "neighbor" and not galaxy:
         gifted = [m for m in members if m.get("lovedGifts")]
         if gifted and len(gifted) < len(members):
-            labels = retrieval.SHARED["labels"]["lovedGifts"]
-            label = (labels.get(locale) or labels[retrieval.DEFAULT_LOCALE])[0]
+            phrase = retrieval.SHARED["phrases"]["giftLists"]
+            label = phrase.get(locale) or phrase[retrieval.DEFAULT_LOCALE]
             lines.append(f"{label} ({len(gifted)}): {_listed(_named(gifted, locale))}")
     return "\n".join(lines), {"title": group.title(locale), "href": group.path}
 

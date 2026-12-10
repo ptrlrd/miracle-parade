@@ -80,6 +80,12 @@ function groups(): Record<string, Record<string, string[]>> {
   return out;
 }
 
+function phrases(): Record<string, Record<string, string>> {
+  return {
+    giftLists: Object.fromEntries(LOCALES.map((locale) => [locale, message(locale, "askSite.giftLists")])),
+  };
+}
+
 function dates(): Record<string, string[]> {
   const out: Record<string, string[]> = {};
   for (const locale of LOCALES) {
@@ -100,13 +106,18 @@ function hello(): Record<string, string> {
 
 describe("the field labels the question helper shares with the backend", () => {
   if (process.env.UPDATE_ASK_LABELS) {
-    writeFileSync(SHARED, `${JSON.stringify({ labels: labels(), groups: groups(), dates: dates(), hello: hello() }, null, 2)}\n`);
+    writeFileSync(SHARED, `${JSON.stringify(
+        { labels: labels(), groups: groups(), phrases: phrases(), dates: dates(), hello: hello() },
+        null,
+        2,
+      )}\n`);
   }
   const shared = JSON.parse(readFileSync(SHARED, "utf8"));
 
   it("match the interface text in every language", () => {
     expect(shared.labels).toEqual(labels());
     expect(shared.groups).toEqual(groups());
+    expect(shared.phrases).toEqual(phrases());
     expect(shared.hello).toEqual(hello());
   });
 

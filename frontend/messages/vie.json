@@ -2247,7 +2247,8 @@
       "done": "Đã báo cáo, cảm ơn bạn",
       "limit": "Hiện có quá nhiều báo cáo. Hãy thử lại sau.",
       "failed": "Không gửi được. Hãy thử lại."
-    }
+    },
+    "giftLists": "Có danh sách quà đã ghi nhận"
   },
   "catchRecords": {
     "title": "Kỷ lục bắt được lớn nhất",

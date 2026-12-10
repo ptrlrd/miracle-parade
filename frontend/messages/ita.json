@@ -2247,7 +2247,8 @@
       "done": "Segnalata, grazie",
       "limit": "Troppe segnalazioni per ora. Riprova più tardi.",
       "failed": "Invio non riuscito. Riprova."
-    }
+    },
+    "giftLists": "Con gusti sui regali registrati"
   },
   "catchRecords": {
     "title": "Catture più grandi",
