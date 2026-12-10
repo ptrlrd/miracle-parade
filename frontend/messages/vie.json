@@ -237,7 +237,15 @@
     "usedIn": "Dùng trong công thức",
     "craftedFrom": "Chế tạo từ",
     "spawnsHere": "Sinh vật có ở đây",
-    "foundHere": "Vật thu thập có ở đây"
+    "foundHere": "Vật thu thập có ở đây",
+    "runs": "Trông coi",
+    "acceptedAt": "Cửa hàng nhận loại tiền này",
+    "spentOn": "Các kho Gọi Thuyền tiêu tốn nó",
+    "featuredIn": "Có trong Gọi Thuyền",
+    "partOf": "Thuộc bộ",
+    "containedIn": "Nằm trong",
+    "onIslets": "Có trên các Đảo Sao",
+    "encounterAt": "Đảo Sao Cơ Duyên"
   },
   "changeType": {
     "added": "Đã thêm",
@@ -471,7 +479,12 @@
       "tools": "Theo dõi hằng ngày, nhắc nhở",
       "changelog": "Thay đổi của từng phiên bản",
       "systems": "Từng phần của trò chơi hoạt động ra sao",
-      "data": "Cửa hàng, thành tựu, độ thân thiết"
+      "data": "Cửa hàng, thành tựu, độ thân thiết",
+      "currencies": "kiếm và tiêu ở đâu",
+      "starsea-call": "kho, lượt rút, quầy đổi",
+      "islets": "sinh vật, đặc sản",
+      "furniture-sets": "mọi món trong một bộ",
+      "outfit-sets": "mọi món của một bộ đồ"
     },
     "neighborsAll": "Tất cả {count} hàng xóm",
     "updatesTitle": "Thay đổi gần đây",
@@ -530,6 +543,7 @@
     "countSome": "<n>{shown}</n> trên {total} {noun}",
     "growthDays": "{days, plural, other {# ngày}}",
     "growthRegrows": "{days, plural, other {# ngày}}, mọc lại",
+    "pieceCount": "{count, plural, other {# món}}",
     "notCraftable": "Không chế tạo được",
     "hours": "{start} đến {end}",
     "viewLine": "Theo tiểu hành tinh",
@@ -569,6 +583,41 @@
         "noun": "tiểu hành tinh",
         "intro": "Các tiểu hành tinh trên Biển Sao: quần xã, cách đến và những gì sinh sống ở đó.",
         "searchPlaceholder": "Tìm tiểu hành tinh"
+      },
+      "currencies": {
+        "noun": "loại tiền tệ",
+        "intro": "Mọi loại tiền tệ trong Petit Planet: đó là gì, tiêu ở đâu và đổi được những gì.",
+        "searchPlaceholder": "Tìm tiền tệ"
+      },
+      "shops": {
+        "noun": "cửa hàng",
+        "intro": "Mọi cửa hàng trong Petit Planet: ai trông coi, nhận loại tiền nào và bán những gì.",
+        "searchPlaceholder": "Tìm cửa hàng"
+      },
+      "starsea-call": {
+        "noun": "kho",
+        "intro": "Mọi kho Gọi Thuyền trong Petit Planet: một lượt gọi có thể cho gì, tốn loại còi nào và quầy đổi có những gì.",
+        "searchPlaceholder": "Tìm kho Gọi Thuyền"
+      },
+      "furniture-sets": {
+        "noun": "bộ",
+        "intro": "Mọi bộ nội thất trong Petit Planet, kèm tất cả các món thuộc bộ đó.",
+        "searchPlaceholder": "Tìm bộ nội thất"
+      },
+      "outfit-sets": {
+        "noun": "bộ",
+        "intro": "Mọi bộ trang phục trong Petit Planet, kèm tất cả các món thuộc bộ đó.",
+        "searchPlaceholder": "Tìm bộ trang phục"
+      },
+      "items": {
+        "noun": "vật phẩm",
+        "intro": "Mọi công cụ, hộp quà, bản thiết kế và vật tư nông trại trong Petit Planet, kèm giá và những gì bên trong.",
+        "searchPlaceholder": "Tìm vật phẩm"
+      },
+      "islets": {
+        "noun": "Đảo Sao",
+        "intro": "Mọi Đảo Sao trên Biển Sao của Petit Planet: đó là nơi như thế nào, xuất hiện khi nào, cùng các sinh vật và đặc sản có ở đó.",
+        "searchPlaceholder": "Tìm Đảo Sao"
       }
     },
     "labels": {
@@ -584,6 +633,8 @@
       "sortMaterials": "Ít nguyên liệu nhất",
       "sortCritters": "Nhiều sinh vật nhất",
       "sortCrittersFew": "Ít sinh vật nhất",
+      "sortPieces": "Nhiều món nhất",
+      "sortPiecesFew": "Ít món nhất",
       "pronouns": "Đại từ",
       "galaxy": "Thiên hà",
       "birthday": "Sinh nhật",
@@ -612,7 +663,13 @@
       "materials": "Nguyên liệu",
       "material": "Dùng nguyên liệu",
       "critters": "Sinh vật",
-      "forage": "Vật thu thập"
+      "forage": "Vật thu thập",
+      "keeper": "Chủ tiệm",
+      "currencies": "Tiền tệ",
+      "status": "Trạng thái",
+      "cost": "Chi phí",
+      "pieceCount": "Số món",
+      "pieceList": "Các món trong bộ"
     },
     "showMore": "Xem thêm (còn {count})"
   },
@@ -646,7 +703,8 @@
       "furniture": "Cách nhận",
       "clothing": "Cách nhận",
       "recipe": "Nguyên liệu",
-      "planetoid": "Cách đến"
+      "planetoid": "Cách đến",
+      "currency": "Cách nhận"
     },
     "season": "Mùa",
     "time": "Giờ",
@@ -682,6 +740,18 @@
     "whereTitle": "Tìm ở đâu",
     "whenTitle": "Khi nào xuất hiện",
     "livesTitle": "Những gì sống ở đây",
+    "keeper": "Chủ tiệm",
+    "currency": "Tiền tệ",
+    "stock": "Hàng bán",
+    "costs": "Chi phí",
+    "status": "Trạng thái",
+    "featured": "Nổi bật",
+    "pieces": "Các món",
+    "pieceCount": "Số món",
+    "totalPrice": "Tổng giá cửa hàng",
+    "holds": "Bên trong có gì",
+    "related": "Liên quan",
+    "zone": "Vùng",
     "material": "Nguyên liệu",
     "quantity": "Số lượng",
     "varies": "Thay đổi, xem bên dưới",
@@ -701,6 +771,35 @@
       "dish": "<b>{name}</b> là một món ăn bạn có thể nấu trong <i>Petit Planet</i>.",
       "planetoid": "<b>{name}</b> là một tiểu hành tinh thuộc quần xã {biome} trên Biển Sao của <i>Petit Planet</i>.",
       "planetoidPlain": "<b>{name}</b> là một địa điểm trên Biển Sao của <i>Petit Planet</i>.",
+      "currency": "<b>{name}</b> là một loại tiền tệ trong <i>Petit Planet</i>.",
+      "shop": "<b>{name}</b> là một cửa hàng trong <i>Petit Planet</i>.",
+      "banner": "<b>{name}</b> là một kho Gọi Thuyền trong <i>Petit Planet</i>.",
+      "bannerTracker": "Đếm số lượt rút của bạn bằng <link>{tracker}</link>.",
+      "furniture-set": "<b>{name}</b> là một bộ nội thất gồm {count, plural, other {# món}} trong <i>Petit Planet</i>.",
+      "outfit-set": "<b>{name}</b> là một bộ trang phục gồm {count, plural, other {# món}} trong <i>Petit Planet</i>.",
+      "item": {
+        "tool": "<b>{name}</b> là một công cụ trong <i>Petit Planet</i>.",
+        "consumable": "<b>{name}</b> là một vật phẩm tiêu hao trong <i>Petit Planet</i>.",
+        "farming": "<b>{name}</b> là một vật tư nông trại trong <i>Petit Planet</i>.",
+        "gift-box": "<b>{name}</b> là một hộp quà trong <i>Petit Planet</i>.",
+        "blueprint": "<b>{name}</b> là một bản thiết kế tiệc trong <i>Petit Planet</i>.",
+        "other": "<b>{name}</b> là một vật phẩm trong <i>Petit Planet</i>."
+      },
+      "islet": {
+        "ore": "<b>{name}</b> là một Đảo Sao quặng trên Biển Sao của <i>Petit Planet</i>.",
+        "crop": "<b>{name}</b> là một Đảo Sao cây trồng trên Biển Sao của <i>Petit Planet</i>.",
+        "specialty": "<b>{name}</b> là một Đảo Sao đặc sản địa phương trên Biển Sao của <i>Petit Planet</i>.",
+        "saltwater-fish": "<b>{name}</b> là một Đảo Sao cá biển trên Biển Sao của <i>Petit Planet</i>.",
+        "freshwater-fish": "<b>{name}</b> là một Đảo Sao cá sông trên Biển Sao của <i>Petit Planet</i>.",
+        "mixed-fish": "<b>{name}</b> là một Đảo Sao có cả cá sông và cá biển trên Biển Sao của <i>Petit Planet</i>.",
+        "insect": "<b>{name}</b> là một Đảo Sao côn trùng trên Biển Sao của <i>Petit Planet</i>.",
+        "shore": "<b>{name}</b> là một Đảo Sao sinh vật ven bờ trên Biển Sao của <i>Petit Planet</i>.",
+        "gameplay": "<b>{name}</b> là một Đảo Sao lối chơi trên Biển Sao của <i>Petit Planet</i>.",
+        "encounter": "<b>{name}</b> là một Đảo Sao Cơ Duyên trên Biển Sao của <i>Petit Planet</i>.",
+        "other": "<b>{name}</b> là một Đảo Sao trên Biển Sao của <i>Petit Planet</i>."
+      },
+      "isletEncounter": "<b>{name}</b> là một Đảo Sao Cơ Duyên trên Biển Sao của <i>Petit Planet</i>, nơi bạn gặp <neighbor></neighbor>.",
+      "isletVoyage": "Lên kế hoạch cho chuyến đi tới đó với hướng dẫn <link>{tool}</link>.",
       "foundOn": "Có thể tìm thấy tại <places></places>.",
       "sells": "Bán được {price}.",
       "birthday": "Sinh nhật vào {date}.",
@@ -955,6 +1054,7 @@
     "title": "Nhà phát triển",
     "lead": "Mọi thứ trên Miracle Parade cũng có sẵn dưới dạng API JSON miễn phí, chỉ đọc. Không cần khóa, không cần đăng nhập. Hãy dùng nó để làm công cụ, bot hay trình theo dõi.",
     "docsLink": "Tài liệu API tương tác",
+    "iconsLink": "Danh mục biểu tượng: mọi hình ảnh kèm liên kết",
     "startTitle": "Bắt đầu nhanh",
     "startBody": "Mọi địa chỉ đều bắt đầu bằng cùng một gốc và trả về JSON.",
     "kinds": "Các loại",
@@ -965,6 +1065,7 @@
       "backlinks": "Các mục có nhắc tới mục này.",
       "byId": "Tối đa 200 mục theo id cố định, cách nhau bằng dấu phẩy.",
       "search": "Tìm theo tên trên mọi loại.",
+      "icons": "Mọi hình ảnh trên CDN kèm tên và liên kết, gồm cả biểu tượng tiền tệ và ngôi sao xếp hạng.",
       "updates": "Nhật ký thay đổi của trang, mới nhất ở trên cùng.",
       "calendar": "Ngày của các mùa và các đợt chợ cây trồng.",
       "news": "Mọi thông báo chính thức, mỗi bài đăng chính thức một mục, mới nhất ở trên cùng. `since` chỉ trả về các mục mới hơn.",
@@ -1050,6 +1151,10 @@
     "marketBoard": {
       "title": "Bảng chợ",
       "body": "Tin đăng trên chợ lưu Mã Trời Sao, máy chủ, tên, giá cây trồng và vật phẩm cửa hàng mà bạn đăng, và ở chế độ công khai cho đến khi hết hạn sau 24 giờ hoặc bạn gỡ bỏ. Đăng tin không cần tài khoản: trình duyệt của bạn giữ một khóa chỉnh sửa cho tin đăng, còn chúng tôi chỉ lưu bản đã mã hóa của khóa đó. Giá và vật phẩm cửa hàng đã đăng cũng được lưu lại mà không kèm Mã Trời Sao hay tên, để sau này có thể nghiên cứu xu hướng giá. Báo cáo về một tin đăng lưu lý do và ghi chú bạn nhập cùng một khóa đã mã hóa để tránh báo cáo trùng, không lưu địa chỉ hay tên của bạn, và bị xóa cùng với tin đăng."
+    },
+    "discordBot": {
+      "title": "Bot Discord",
+      "body": "Nếu bạn dùng lệnh /collection của Mobai, bot Discord của chúng tôi, bot sẽ hỏi trang này tổng số bộ sưu tập của tài khoản đã đăng nhập bằng người dùng Discord của bạn, và chỉ hiển thị cho riêng bạn trừ khi bạn chọn chia sẻ trong kênh. Bot chỉ nhận các con số, không nhận danh sách những gì bạn đã đánh dấu, và không ai khác tra được tổng số của bạn."
     }
   },
   "about": {
@@ -1342,6 +1447,10 @@
         "title": "Bảng chợ",
         "body": "Tìm những hành tinh thu mua cây trồng giá cao nhất và đang bán món đồ Tiệm Của Glenn bạn cần, rồi đăng hành tinh của bạn."
       },
+      "discord": {
+        "title": "Bot Discord",
+        "body": "Thêm Mobai vào máy chủ của bạn để tra mọi thứ trên wiki ngay trong khung chat."
+      },
       "calls": {
         "title": "Theo dõi Gọi Thuyền",
         "body": "Đếm số lượt rút theo từng kho, xem lần bảo đảm kế tiếp và những gì bạn còn thiếu."
@@ -1372,71 +1481,88 @@
     "items": {
       "catching": {
         "name": "Bắt sinh vật",
-        "blurb": "Câu cá, bắt côn trùng và sinh vật ven bờ."
+        "blurb": "Câu cá, bắt côn trùng và sinh vật ven bờ.",
+        "body": "Loài cá, côn trùng và sinh vật ven bờ nào xuất hiện tùy vào giờ, mùa và thời tiết. Mỗi lần bắt được sẽ được chấm từ 1 đến 3 sao, dựa trên việc kích thước của nó nằm ở đâu giữa kích thước nhỏ nhất và lớn nhất của loài đó, và phần lớn đều gần mức nhỏ nhất. Cá còn khác nhau về độ lớn của bóng và độ khó khi kéo lên, còn côn trùng và sinh vật ven bờ có độ khó theo từng loại."
       },
       "omni-gallery": {
         "name": "Vạn Tượng Hội Quán và Bộ Sưu Tập",
-        "blurb": "Tặng sinh vật cho Vạn Tượng Hội Quán và hoàn thành Bộ Sưu Tập."
+        "blurb": "Tặng sinh vật cho Vạn Tượng Hội Quán và hoàn thành Bộ Sưu Tập.",
+        "body": "Vạn Tượng Hội Quán là bảo tàng do Mors quản lý, nơi bạn có thể tặng những sinh vật bắt được để trưng bày ở Khu Thủy Cung hoặc Khu Tự Nhiên. Bộ Sưu Tập là cuốn sổ sưu tầm: mỗi sinh vật, cây, món ăn, món nội thất và trang phục mới bạn có được sẽ thêm một mục và tăng Điểm Sưu Tập Vạn Tượng. Điểm này quyết định hạng Người Thu Thập của bạn, và mỗi danh mục trao thưởng khi đạt những mốc số mục cố định."
       },
       "farming": {
         "name": "Trồng trọt",
-        "blurb": "Cây trồng, cây thân gỗ và phân bón."
+        "blurb": "Cây trồng, cây thân gỗ và phân bón.",
+        "body": "Cây trồng được thu hoạch theo phẩm cấp, từ Nhỏ Còm và Thường đến Tươi Tốt, Kỳ Lạ, Vua Mộng Ảo và các màu Vua Rực Rỡ. Tưới nước, cây trồng bên cạnh, sâu bệnh và phân bón cộng điểm ở mỗi giai đoạn sinh trưởng, và tổng điểm quyết định tỷ lệ ra từng phẩm cấp. Phân bón được làm trong Thùng Phân Bón, còn cấp Năng Lực Trồng Trọt mở khóa các phẩm cấp cao hơn và ba loại phân bón."
       },
       "flowers": {
         "name": "Hoa",
-        "blurb": "Lai hoa và màu hoa."
+        "blurb": "Lai hoa và màu hoa.",
+        "body": "Hai bông hoa cùng loài có thể lai ra một màu mới. Một số màu được bán dưới dạng hạt giống, số còn lại chỉ có thể lai từ các màu khác. Công cụ tính lai hoa cho biết nên mua hạt giống nào và trồng những gì cạnh nhau để ra màu bạn muốn."
       },
       "cooking": {
         "name": "Nấu ăn",
-        "blurb": "Nấu ăn và các món ăn."
+        "blurb": "Nấu ăn và các món ăn.",
+        "body": "Các món ăn được nấu tại Bếp. Bạn có Cấp Đầu Bếp và Độ Thuần Thục riêng cho từng món, và mỗi loại món ăn có một Đại Tiệc Kỳ Tích riêng. Món ăn còn có thể mang lại hiệu ứng; bảng nấu ăn liệt kê những hiệu ứng mà trò chơi có nêu tên."
       },
       "crafting": {
         "name": "Chế tạo",
-        "blurb": "Chế tạo nội thất và nguyên liệu cần có."
+        "blurb": "Chế tạo nội thất và nguyên liệu cần có.",
+        "body": "Mỗi Thẻ Tạo chứa công thức của một món nội thất và cho biết cần những nguyên liệu nào. Khi đã có đủ nguyên liệu, bạn chế tạo món đó tại Bàn Thủ Công. Bộ Thẻ Tạo trên Điện Thoại lưu các Thẻ Tạo của bạn, cho phép xem các bộ, xem trước thiết kế và tra cách nhận chúng."
       },
       "neighbors": {
         "name": "Hàng xóm",
-        "blurb": "Độ thân thiết, quà tặng, yêu cầu, thói quen và quà kỷ niệm."
+        "blurb": "Độ thân thiết, quà tặng, yêu cầu, thói quen và quà kỷ niệm.",
+        "body": "Độ Thân Thiết của bạn với một Hàng Xóm đi từ cấp 1 đến cấp 8. Mỗi bậc cần làm xong một việc trước: gặp lại Hàng Xóm trên Biển Sao để lên cấp 2, sau đó mỗi cấp một nhiệm vụ cốt truyện Nhiệm Vụ Độ Thân Thiết, và ở cấp 8 Hàng Xóm trở thành Tri Kỷ của bạn. Trên chặng đường đó, Hàng Xóm còn có sở thích quà tặng, yêu cầu, thói quen hằng ngày, một Cốt Truyện bốn chương và Quà Kỷ Niệm của riêng mình."
       },
       "home": {
         "name": "Nhà cửa",
-        "blurb": "Nâng cấp nhà, Đánh Giá Nhà, Không Gian Sống và nhuộm màu nội thất."
+        "blurb": "Nâng cấp nhà, Đánh Giá Nhà, Không Gian Sống và nhuộm màu nội thất.",
+        "body": "Nhà lớn hơn được đặt qua Dịch Vụ Nhà ở Cửa Hàng Loomix, và mỗi căn cũng tăng sức chứa của Kho. Khi nhà của bạn đã là Nhà Tranh Nhỏ, bạn có thể yêu cầu Đánh Giá Nhà, vốn xét nội thất bên trong: có bao nhiêu món, màu sắc, phong cách và chất liệu hợp nhau đến đâu, hiếm đến mức nào và thuộc những bộ nào. Cần cấp sao cao hơn để đặt nhà lớn hơn, và nội thất bạn sở hữu có thể được đổi màu bằng Lon Màu Sắc tại Bàn Thủ Công."
       },
       "appearance": {
         "name": "Ngoại hình",
-        "blurb": "Trang phục, kiểu tóc và thuốc nhuộm tóc."
+        "blurb": "Trang phục, kiểu tóc và thuốc nhuộm tóc.",
+        "body": "Tủ quần áo gom các món trang phục thành những bộ có tên, và một số bộ đi kèm kiểu tóc và kiểu mắt. Tại Tiệm Tóc Ma Thuật, các cặp hoa được đổi lấy thuốc nhuộm tóc: hoa nhuộm màu nền còn Bọt Tóc Ma Thuật nhuộm màu highlight. Phòng phối đồ cho bạn thử trang phục và cả bộ trang phục dưới dạng 3D."
       },
       "starsea-voyage": {
         "name": "Du Hành Biển Sao",
-        "blurb": "Đi thuyền trên Biển Sao, Đảo Sao và bạn đồng hành."
+        "blurb": "Đi thuyền trên Biển Sao, Đảo Sao và bạn đồng hành.",
+        "body": "Đảo Sao là những hòn đảo nhỏ bạn ghé vào trong chuyến Du Hành Biển Sao. Mỗi vùng trong ba vùng Biển Sao có mười hai đảo, và bạn cần một Mỏ Neo Sao để cập bến một đảo. Mỗi Đảo Sao có sinh vật nổi bật và đặc sản địa phương riêng, còn mỗi Hàng Xóm bạn dẫn theo đều có kỹ năng thu thập của riêng mình."
       },
       "starsea-call": {
         "name": "Gọi Thuyền",
-        "blurb": "Các kho Gọi Thuyền, lượt gọi và quầy đổi."
+        "blurb": "Các kho Gọi Thuyền, lượt gọi và quầy đổi.",
+        "body": "Gọi Thuyền là gacha của trò chơi. Một số kho tốn 1 Còi Biển Kỳ Vật mỗi lượt rút và cho thẳng các món trong bộ, món trùng sẽ chuyển thành Vải Sao Kỳ Vật hoặc Khối Kỳ Vật. Các kho còn lại tốn 1 Còi Biển Nhỏ mỗi lượt rút và trả Sợi Sao Nhỏ hoặc Khối để đổi lấy món đồ tại quầy đổi của kho, với một gói từ 20 trở lên ít nhất một lần trong mỗi 10 lượt rút."
       },
       "luca-arbor": {
         "name": "Cây Luca",
-        "blurb": "Cây Luca, các cấp của cây và Quả Luca."
+        "blurb": "Cây Luca, các cấp của cây và Quả Luca.",
+        "body": "Cây Luca lớn lên qua 43 nút tiến trình, mỗi nút được mua bằng Luca và mở khóa một điều mới trên hành tinh của bạn. Quả Luca được đặt vào các ô của Cây Luca để thay đổi diện mạo một phần hành tinh: cỏ, sông, bãi biển, vách đá, rạn san hô hoặc bầu trời. Mỗi kiểu thay đổi chỉ có thể kích hoạt một quả cùng lúc, và nhiều quả đến từ Quà Kỷ Niệm của Hàng Xóm."
       },
       "weather-and-seasons": {
         "name": "Thời tiết và các mùa",
-        "blurb": "Thời tiết, các mùa và sự kiện theo mùa."
+        "blurb": "Thời tiết, các mùa và sự kiện theo mùa.",
+        "body": "Đồng Hồ Thời Tiết trên hành tinh của bạn hiển thị thời tiết và Dự Báo Thời Tiết. Mỗi ngày trò chơi chọn một kiểu ngày, và kiểu đó quyết định thời tiết theo từng giờ. Các Mùa Kỳ Diệu như Mùa Tuyết Phủ mang đến vùng Biển Sao riêng, các Hàng Xóm theo mùa và Quà Kỷ Niệm."
       },
       "money": {
         "name": "Tiền và cửa hàng",
-        "blurb": "Xu, các loại tiền tệ khác và cửa hàng."
+        "blurb": "Xu, các loại tiền tệ khác và cửa hàng.",
+        "body": "Xu là tiền dùng hằng ngày: bạn kiếm Xu bằng cách bán những gì bắt được, trồng được và nấu được, và Xu trả cho gần như mọi thứ ở Tiệm Của Glenn. Các cửa hàng khác nhận tiền tệ riêng: Cửa Hàng Loomix nhận Dấu Chân, Điểm Đổi Thưởng ở Chợ Phiên Ngân Hà nhận Thạch Chợ Phiên, còn Tủ Quần Áo Hàng Xóm nhận Xu Trang Phục Hàng Xóm. Kệ hàng xoay vòng hằng ngày chỉ bày vài món trong danh sách của nó mỗi ngày."
       },
       "archiboos": {
         "name": "Archiboo",
-        "blurb": "Archiboo và Quà Kỷ Niệm Hàng Xóm đổi được bằng chúng."
+        "blurb": "Archiboo và Quà Kỷ Niệm Hàng Xóm đổi được bằng chúng.",
+        "body": "Archiboo được tặng cho Hàng Xóm để đổi lấy Quà Kỷ Niệm. Ở Vịnh Sao, bạn gửi chúng tới Hành Tinh Nhỏ của một Hàng Xóm để nâng Giai Đoạn Trưởng Thành của nó; mỗi giai đoạn trả về một Quà Kỷ Niệm, và giai đoạn cuối trao Quả Luca của Hàng Xóm đó. Archiboo Trắng là loại phổ biến nhất, còn Archiboo Suối Tuyết đến từ Dấu Chân Hàng Ngày của Mùa Tuyết Phủ và dành cho các Hàng Xóm của mùa đó."
       },
       "galactic-bazaar": {
         "name": "Chợ Phiên Ngân Hà",
-        "blurb": "Trò chơi âm nhạc, đố vui và điểm đổi thưởng."
+        "blurb": "Trò chơi âm nhạc, đố vui và điểm đổi thưởng.",
+        "body": "Mọi hoạt động ở Chợ Phiên Ngân Hà đều trả Thạch Chợ Phiên, tới một giới hạn mỗi ngày, và Điểm Đổi Thưởng gần sân khấu đổi nó lấy vật phẩm tiện dụng, trang phục Chợ Phiên, nhạc cụ và nội thất. Thử Thách Nhịp Điệu, trò chơi âm nhạc do Aleo dẫn dắt trên sân khấu Chợ Phiên, mở hằng ngày từ 19:00 đến 07:00 và trả thưởng theo tổng điểm của cả đội, nên chơi cùng người khác sẽ được nhiều hơn. Đố Vui Giao Thông Thú Vị của Harpeno hỏi mỗi ngày một câu khi Độ Thân Thiết của bạn với cô ấy đạt Lv.6."
       },
       "progress": {
         "name": "Tiến trình",
-        "blurb": "Nhiệm vụ, nhiệm vụ hằng ngày, thành tựu, danh hiệu, hạng và động tác biểu cảm."
+        "blurb": "Nhiệm vụ, nhiệm vụ hằng ngày, thành tựu, danh hiệu, hạng và động tác biểu cảm.",
+        "body": "Nhiệm vụ được gọi là Sổ Ghi Chú, trải dài qua cốt truyện của từng hàng xóm và cốt truyện của hành tinh. Dấu Chân Hàng Ngày trong Sổ Dấu Chân giao một bộ bốn nhiệm vụ mỗi ngày, và một ngày trong trò chơi kéo dài từ 06:00 đến 05:59. Thành tựu, danh hiệu, hạng kỹ năng và Động Tác Biểu Cảm là những mục tiêu dài hơi hơn, mỗi mục đều được liệt kê kèm cách đạt được."
       }
     }
   },
@@ -2438,7 +2564,31 @@
     "edit": "Sửa trang này"
   },
   "discordBot": {
+    "pageTitle": "Mobai, bot Discord cho Petit Planet",
+    "title": "Mobai, bot Discord",
+    "lead": "Mobai mang wiki Miracle Parade vào máy chủ Discord của bạn. Tra Hàng Xóm, sinh vật, nội thất, công thức và hướng dẫn bằng lệnh gạch chéo, xem giờ này bắt được gì, dạo Chợ và đăng hành tinh của bạn, đồng thời nhận tin tức chính thức của Petit Planet đăng vào một kênh.",
+    "add": "Thêm Mobai vào máy chủ của bạn",
+    "join": "Tham gia Discord của chúng tôi",
+    "dashboard": "Mở bảng điều khiển",
+    "addNote": "Để thêm bot, bạn cần quyền Quản lý máy chủ trên máy chủ bạn chọn. Muốn thử các lệnh trước, hãy tham gia Discord của chúng tôi, nơi Mobai đã hoạt động sẵn. Sau khi thêm, ban quản trị máy chủ của bạn đăng nhập vào bảng điều khiển bằng Discord để chọn kênh tin tức và bật tắt các tính năng.",
+    "lookupsTitle": "Lệnh tra cứu",
+    "lookupsLead": "Bắt đầu gõ một cái tên và Discord sẽ gợi ý kết quả khớp. Mỗi câu trả lời là một thẻ ngắn dẫn tới trang đầy đủ ở đây.",
     "commands": {
+      "lookup": "Tìm trên toàn bộ wiki cùng lúc.",
+      "neighbor": "Thiên hà, sinh nhật, cách gặp và những món quà yêu thích của một Hàng Xóm.",
+      "creature": "Một loài cá, côn trùng hoặc sinh vật ven bờ: độ hiếm, giá bán, giờ và nơi xuất hiện.",
+      "item": "Một loại cây trồng, trái cây hoặc nguyên liệu, kèm giá bán và nguồn gốc.",
+      "furniture": "Một món nội thất: kích thước, giá, bộ và công thức chế tạo.",
+      "clothing": "Một món trang phục và cách nhận.",
+      "recipe": "Một công thức nấu ăn hoặc chế tạo làm ra gì và cần những gì.",
+      "guide": "Tìm hướng dẫn theo tiêu đề.",
+      "catchnow": "Những sinh vật bạn bắt được vào giờ này trên máy chủ của bạn, hiếm nhất ở trên cùng.",
+      "birthdays": "Các sinh nhật Hàng Xóm sắp tới.",
+      "codes": "Mã đổi do người chơi báo, mỗi mã dẫn tới trang đổi mã chính thức.",
+      "reset": "Còn bao lâu nữa đến lần làm mới hằng ngày trên máy chủ của bạn.",
+      "news": "Tin tức chính thức mới nhất của Petit Planet.",
+      "collection": "Tiến độ bộ sưu tập của riêng bạn dưới dạng thanh, lấy từ tài khoản bạn dùng để đăng nhập trang này. Chỉ bạn thấy trừ khi bạn chọn chia sẻ.",
+      "newschannel": "Dành cho ban quản trị máy chủ: chọn kênh nơi tin tức chính thức được tự động đăng ngay khi có.",
       "marketBrowse": "Giá Chợ Xanh và hàng của Tiệm Của Glenn hôm nay, theo máy chủ hoặc theo vật phẩm, kèm Mã Trời Sao.",
       "marketList": "Đăng hành tinh của bạn từ Discord: Mã Trời Sao và ba giá cây trồng của tuần này. Sau đó có các nút để cập nhật giá, thêm hoặc bớt hàng cửa hàng, hoặc gỡ bài đăng. Với tùy chọn item, tên hàng của Tiệm Của Glenn hiện ra khi bạn gõ.",
       "marketAlert": "add, list hoặc remove: tin nhắn riêng khi có hành tinh đăng vật phẩm bạn cần, hoặc cây trồng từ mức giá của bạn trở lên. Tối đa 10 thông báo.",
@@ -2446,7 +2596,34 @@
       "currency": "Một loại tiền tệ và công dụng của nó.",
       "help": "Những gì Mobai làm được, cùng biểu mẫu để nhờ trợ giúp hoặc báo lỗi, gửi tới nhóm quản trị trang."
     },
+    "extras": {
+      "official": "Tin tức chính thức trong một kênh: thông báo mới của HoYoverse và bài đăng chính thức của Petit Planet, gửi tới kênh bạn đặt bằng /newschannel.",
+      "moderation": "Công cụ kiểm duyệt cho ban quản trị máy chủ: cảnh cáo, kiểm duyệt tự động, nhật ký kiểm tra và tin nhắn chào mừng.",
+      "community": "Bình chọn, lời nhắc, góp ý và thông báo hẹn giờ."
+    },
+    "unofficial": "Mobai là một dự án không chính thức của người hâm mộ và không liên kết với HoYoverse. Dữ liệu trò chơi của bot lấy từ API công khai của Miracle Parade.",
     "marketTitle": "Lệnh Chợ",
-    "marketLead": "<market>Chợ</market> trên Discord: hôm nay hành tinh của người chơi thu mua và bán gì, kèm Mã Trời Sao để ghé thăm."
+    "marketLead": "<market>Chợ</market> trên Discord: hôm nay hành tinh của người chơi thu mua và bán gì, kèm Mã Trời Sao để ghé thăm.",
+    "timelyTitle": "Tiến độ của bạn và những gì đang diễn ra",
+    "extrasTitle": "Ngoài ra còn có"
+  },
+  "iconIndex": {
+    "pageTitle": "Danh mục biểu tượng cho nhà phát triển",
+    "title": "Danh mục biểu tượng",
+    "lead": "Mọi hình ảnh trang này cung cấp, kèm tên và liên kết: biểu tượng của các mục, tiền tệ và ngôi sao xếp hạng. Hãy dùng chúng trong bot, lớp phủ hay công cụ của bạn. Danh sách này cũng có trong API.",
+    "terms": "Hình nhỏ là tệp WebP 100 pixel; nếu có tệp PNG lớn hơn thì cũng được cung cấp. Hình ảnh thuộc về HoYoverse. Hãy liên kết tới các tệp này thay vì sao chép, và ghi nguồn Miracle Parade.",
+    "loading": "Đang tải biểu tượng…",
+    "failed": "Không tải được biểu tượng. Hãy thử lại sau giây lát.",
+    "all": "Tất cả",
+    "search": "Tìm theo tên",
+    "count": "{count, plural, other {# biểu tượng}}",
+    "copy": "Sao chép liên kết",
+    "copyFull": "Sao chép bản lớn",
+    "copied": "Đã sao chép",
+    "more": "Hiện thêm (còn {count})",
+    "groups": {
+      "currency": "Tiền tệ",
+      "ui": "Giao diện"
+    }
   }
 }

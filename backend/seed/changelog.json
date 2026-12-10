@@ -6,6 +6,13 @@
       {
         "date": "2026-12-09",
         "title": {
+          "eng": "The Discord bot page and the rest of the interface text are now in all 15 languages"
+        },
+        "href": "/tools/discord-bot"
+      },
+      {
+        "date": "2026-12-09",
+        "title": {
           "eng": "New Questions board: ask other players about the game and answer theirs"
         },
         "href": "/tools/questions"

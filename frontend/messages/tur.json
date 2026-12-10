@@ -237,7 +237,15 @@
     "usedIn": "Kullanıldığı tarifler",
     "craftedFrom": "Üretim malzemeleri",
     "spawnsHere": "Burada bulunan canlılar",
-    "foundHere": "Burada toplanan malzemeler"
+    "foundHere": "Burada toplanan malzemeler",
+    "runs": "İşlettiği dükkân",
+    "acceptedAt": "Geçtiği dükkânlar",
+    "spentOn": "Harcandığı Yıldız Denizi Çağrısı havuzları",
+    "featuredIn": "Yer aldığı Yıldız Denizi Çağrısı havuzları",
+    "partOf": "Ait olduğu set",
+    "containedIn": "İçinden çıktığı yerler",
+    "onIslets": "Bulunduğu adacıklar",
+    "encounterAt": "Karşılaşma adacığı"
   },
   "changeType": {
     "added": "Eklendi",
@@ -471,7 +479,12 @@
       "tools": "Günlük takipçi, hatırlatıcılar",
       "changelog": "Her yamada neler değişti",
       "systems": "Oyunun her bölümü nasıl işler",
-      "data": "Dükkanlar, başarımlar, arkadaşlık"
+      "data": "Dükkanlar, başarımlar, arkadaşlık",
+      "currencies": "nereden kazanılır, nerede harcanır",
+      "starsea-call": "havuzlar, çekilişler, takas",
+      "islets": "canlılar, yöresel ürünler",
+      "furniture-sets": "bir setin tüm parçaları",
+      "outfit-sets": "bir kombinin tüm parçaları"
     },
     "neighborsAll": "{count} komşunun tümü",
     "updatesTitle": "Son değişiklikler",
@@ -530,6 +543,7 @@
     "countSome": "{total} {noun} içinden <n>{shown}</n>",
     "growthDays": "{days, plural, one {# gün} other {# gün}}",
     "growthRegrows": "{days, plural, one {# gün} other {# gün}}, yeniden büyür",
+    "pieceCount": "{count, plural, one {# parça} other {# parça}}",
     "notCraftable": "Üretilemez",
     "hours": "{start} - {end}",
     "viewLine": "Gezegenciğe göre",
@@ -569,6 +583,41 @@
         "noun": "gezegencik",
         "intro": "Yıldız Denizi'nin gezegencikleri: biyomları, onlara nasıl ulaşılacağı ve orada nelerin yaşadığı.",
         "searchPlaceholder": "Gezegencik ara"
+      },
+      "currencies": {
+        "noun": "para birimi",
+        "intro": "Petit Planet'teki tüm para birimleri: ne olduğu, nerede harcandığı ve neyle takas edildiği.",
+        "searchPlaceholder": "Para birimi ara"
+      },
+      "shops": {
+        "noun": "dükkân",
+        "intro": "Petit Planet'teki tüm dükkânlar: kimin işlettiği, hangi para birimini kabul ettiği ve sattığı her şey.",
+        "searchPlaceholder": "Dükkân ara"
+      },
+      "starsea-call": {
+        "noun": "havuz",
+        "intro": "Petit Planet'teki tüm Yıldız Denizi Çağrısı havuzları: bir çağrıdan neler çıkabileceği, hangi düdüğe mal olduğu ve takas tezgâhında nelerin verildiği.",
+        "searchPlaceholder": "Yıldız Denizi Çağrısı havuzu ara"
+      },
+      "furniture-sets": {
+        "noun": "set",
+        "intro": "Petit Planet'teki tüm mobilya setleri, her birine ait bütün parçalarla.",
+        "searchPlaceholder": "Mobilya seti ara"
+      },
+      "outfit-sets": {
+        "noun": "set",
+        "intro": "Petit Planet'teki tüm giysi setleri, her birine ait bütün parçalarla.",
+        "searchPlaceholder": "Giysi seti ara"
+      },
+      "items": {
+        "noun": "eşya",
+        "intro": "Petit Planet'teki tüm aletler, hediye kutuları, planlar ve tarım malzemeleri; fiyatı ve içinden çıkanlarla.",
+        "searchPlaceholder": "Eşya ara"
+      },
+      "islets": {
+        "noun": "adacık",
+        "intro": "Petit Planet'te Yıldız Denizi'ndeki tüm adacıklar: nasıl bir yer olduğu, ne zaman ortaya çıktığı ve orada bulunan canlılarla yöresel ürünler.",
+        "searchPlaceholder": "Adacık ara"
       }
     },
     "labels": {
@@ -584,6 +633,8 @@
       "sortMaterials": "En az malzeme",
       "sortCritters": "En çok canlı",
       "sortCrittersFew": "En az canlı",
+      "sortPieces": "En çok parça",
+      "sortPiecesFew": "En az parça",
       "pronouns": "Zamirler",
       "galaxy": "Galaksi",
       "birthday": "Doğum günü",
@@ -612,7 +663,13 @@
       "materials": "Malzemeler",
       "material": "Kullandığı malzeme",
       "critters": "Canlılar",
-      "forage": "Toplanan Malzemeler"
+      "forage": "Toplanan Malzemeler",
+      "keeper": "Dükkân sahibi",
+      "currencies": "Para birimi",
+      "status": "Durum",
+      "cost": "Maliyet",
+      "pieceCount": "Parça sayısı",
+      "pieceList": "Setteki parçalar"
     },
     "showMore": "Daha fazla göster ({count} kaldı)"
   },
@@ -646,7 +703,8 @@
       "furniture": "Nasıl elde edilir",
       "clothing": "Nasıl elde edilir",
       "recipe": "Malzemeler",
-      "planetoid": "Nasıl ulaşılır"
+      "planetoid": "Nasıl ulaşılır",
+      "currency": "Nasıl elde edilir"
     },
     "season": "Mevsim",
     "time": "Saat",
@@ -682,6 +740,18 @@
     "whereTitle": "Nerede bulunur",
     "whenTitle": "Ne zaman ortaya çıkar",
     "livesTitle": "Burada neler yaşar",
+    "keeper": "Dükkân sahibi",
+    "currency": "Para birimi",
+    "stock": "Ürünler",
+    "costs": "Maliyet",
+    "status": "Durum",
+    "featured": "Öne çıkanlar",
+    "pieces": "Parçalar",
+    "pieceCount": "Parça sayısı",
+    "totalPrice": "Toplam dükkan fiyatı",
+    "holds": "İçindekiler",
+    "related": "İlgili",
+    "zone": "Bölge",
     "material": "Malzeme",
     "quantity": "Miktar",
     "varies": "Değişir, aşağıya bak",
@@ -701,6 +771,35 @@
       "dish": "<b>{name}</b>, <i>Petit Planet</i> oyununda pişirebileceğin bir yemektir.",
       "planetoid": "<b>{name}</b>, <i>Petit Planet</i> oyununun Yıldız Denizi'nde bir gezegenciktir; biyomu: {biome}.",
       "planetoidPlain": "<b>{name}</b>, <i>Petit Planet</i> oyununun Yıldız Denizi'nde bir yerdir.",
+      "currency": "<b>{name}</b>, <i>Petit Planet</i> oyununda bir para birimidir.",
+      "shop": "<b>{name}</b>, <i>Petit Planet</i> oyununda bir dükkândır.",
+      "banner": "<b>{name}</b>, <i>Petit Planet</i> oyununda bir Yıldız Denizi Çağrısı havuzudur.",
+      "bannerTracker": "Çekilişlerini <link>{tracker}</link> ile sayabilirsin.",
+      "furniture-set": "<b>{name}</b>, <i>Petit Planet</i> oyununda {count, plural, one {# parçalık} other {# parçalık}} bir mobilya setidir.",
+      "outfit-set": "<b>{name}</b>, <i>Petit Planet</i> oyununda {count, plural, one {# parçalık} other {# parçalık}} bir giysi setidir.",
+      "item": {
+        "tool": "<b>{name}</b>, <i>Petit Planet</i> oyununda bir alettir.",
+        "consumable": "<b>{name}</b>, <i>Petit Planet</i> oyununda bir sarf malzemesidir.",
+        "farming": "<b>{name}</b>, <i>Petit Planet</i> oyununda bir tarım malzemesidir.",
+        "gift-box": "<b>{name}</b>, <i>Petit Planet</i> oyununda bir hediye kutusudur.",
+        "blueprint": "<b>{name}</b>, <i>Petit Planet</i> oyununda bir parti planıdır.",
+        "other": "<b>{name}</b>, <i>Petit Planet</i> oyununda bir eşyadır."
+      },
+      "islet": {
+        "ore": "<b>{name}</b>, <i>Petit Planet</i> oyununun Yıldız Denizi'nde bir cevher adacığıdır.",
+        "crop": "<b>{name}</b>, <i>Petit Planet</i> oyununun Yıldız Denizi'nde bir mahsul adacığıdır.",
+        "specialty": "<b>{name}</b>, <i>Petit Planet</i> oyununun Yıldız Denizi'nde bir yöresel ürün adacığıdır.",
+        "saltwater-fish": "<b>{name}</b>, <i>Petit Planet</i> oyununun Yıldız Denizi'nde bir tuzlu su balığı adacığıdır.",
+        "freshwater-fish": "<b>{name}</b>, <i>Petit Planet</i> oyununun Yıldız Denizi'nde bir tatlı su balığı adacığıdır.",
+        "mixed-fish": "<b>{name}</b>, <i>Petit Planet</i> oyununun Yıldız Denizi'nde tatlı su ve tuzlu su balıklarının bulunduğu bir adacıktır.",
+        "insect": "<b>{name}</b>, <i>Petit Planet</i> oyununun Yıldız Denizi'nde bir böcek adacığıdır.",
+        "shore": "<b>{name}</b>, <i>Petit Planet</i> oyununun Yıldız Denizi'nde bir kıyı canlısı adacığıdır.",
+        "gameplay": "<b>{name}</b>, <i>Petit Planet</i> oyununun Yıldız Denizi'nde bir oynanış adacığıdır.",
+        "encounter": "<b>{name}</b>, <i>Petit Planet</i> oyununun Yıldız Denizi'nde bir karşılaşma adacığıdır.",
+        "other": "<b>{name}</b>, <i>Petit Planet</i> oyununun Yıldız Denizi'nde bir adacıktır."
+      },
+      "isletEncounter": "<b>{name}</b>, <i>Petit Planet</i> oyununun Yıldız Denizi'nde bir karşılaşma adacığıdır; burada karşılaşacağın komşu: <neighbor></neighbor>.",
+      "isletVoyage": "Oraya yapacağın yolculuğu <link>{tool}</link> rehberiyle planla.",
       "foundOn": "Bulunduğu yerler: <places></places>.",
       "sells": "Satış fiyatı: {price}.",
       "birthday": "Doğum günü: {date}.",
@@ -955,6 +1054,7 @@
     "title": "Geliştiriciler",
     "lead": "Miracle Parade'deki her şey ücretsiz, salt okunur bir JSON API olarak da sunulur. Anahtar yok, oturum açma yok. Onunla bir araç, bir bot veya bir takipçi geliştir.",
     "docsLink": "Etkileşimli API başvurusu",
+    "iconsLink": "Simge dizini: tüm görseller ve bağlantıları",
     "startTitle": "Hızlı başlangıç",
     "startBody": "Her adres aynı kökle başlar ve JSON ile yanıt verir.",
     "kinds": "Türler",
@@ -965,6 +1065,7 @@
       "backlinks": "Bu kayıttan söz eden kayıtlar.",
       "byId": "Kalıcı kimliklerine göre, virgülle ayrılmış en fazla 200 kayıt.",
       "search": "Tüm türlerde ada göre arama.",
+      "icons": "CDN'deki tüm görseller, adları ve bağlantılarıyla; para birimi simgeleri ve derece yıldızı dahil.",
       "updates": "Sitenin değişiklik günlüğü, en yenisi en üstte.",
       "calendar": "Mevsim tarihleri ve mahsul pazarı dönemleri.",
       "news": "Tüm resmi duyurular, her resmi gönderi için bir kayıt, en yenisi en üstte. `since` yalnızca daha yeni olanları döndürür.",
@@ -1050,6 +1151,10 @@
     "marketBoard": {
       "title": "Pazar panosu",
       "body": "Pazar ilanı, paylaştığın Yıldız Kodunu, sunucuyu, adı, mahsul fiyatlarını ve dükkan eşyalarını saklar; 24 saat sonra süresi dolana ya da sen kaldırana kadar herkese açıktır. Paylaşmak için hesap gerekmez: tarayıcın ilanın için bir düzenleme anahtarı saklar, biz ise bu anahtarın yalnızca karıştırılmış bir kopyasını tutarız. Paylaşılan fiyatlar ve dükkan eşyaları, fiyat eğilimleri ileride incelenebilsin diye Yıldız Kodu ve ad olmadan da saklanır. Bir ilan bildirimi, verdiğin nedeni ve notu ve tekrar bildirimi önleyen karıştırılmış bir anahtarı saklar; adresini ya da adını saklamaz ve ilanla birlikte silinir."
+    },
+    "discordBot": {
+      "title": "Discord botu",
+      "body": "Discord botumuz Mobai'nin /collection komutunu kullanırsan bot, Discord kullanıcınla oturum açılmış hesabın koleksiyon toplamlarını bu siteden ister ve sen kanalda paylaşmayı seçmediğin sürece bunları yalnızca sana gösterir. Bota yalnızca sayılar gider, işaretlediklerinin listesi gitmez ve toplamlarına başka kimse bakamaz."
     }
   },
   "about": {
@@ -1342,6 +1447,10 @@
         "title": "Pazar panosu",
         "body": "Mahsullere en çok ödeyen ve aradığın Glenn'in Dükkanı eşyalarını satan gezegenleri bul, kendi gezegenini de listele."
       },
+      "discord": {
+        "title": "Discord botu",
+        "body": "Mobai'yi sunucuna ekle, vikideki her şeyi sohbetten ara."
+      },
       "calls": {
         "title": "Yıldız Denizi Çağrısı takipçisi",
         "body": "Çekilişlerini havuz havuz say, sıradaki garantiyi ve hâlâ neye ihtiyacın olduğunu gör."
@@ -1372,71 +1481,88 @@
     "items": {
       "catching": {
         "name": "Yakalama",
-        "blurb": "Balık tutma, böcek yakalama ve kıyı canlıları."
+        "blurb": "Balık tutma, böcek yakalama ve kıyı canlıları.",
+        "body": "Hangi balıkların, böceklerin ve kıyı canlılarının ortaya çıktığı saate, mevsime ve havaya bağlıdır. Her av, boyunun o canlının en küçük ve en büyük boyu arasında nereye düştüğüne göre 1 ile 3 arasında bir yıldız derecesi alır ve avların çoğu en küçük boya yakın çıkar. Balıklar ayrıca gölgelerinin büyüklüğü ve yakalanma zorluğu bakımından farklılaşır; böceklerin ve kıyı canlılarının ise türe göre bir zorluk derecesi vardır."
       },
       "omni-gallery": {
         "name": "Evrensel Galeri ve Keşif Günlüğü",
-        "blurb": "Evrensel Galeri'ye canlı bağışlama ve Keşif Günlüğü'nü doldurma."
+        "blurb": "Evrensel Galeri'ye canlı bağışlama ve Keşif Günlüğü'nü doldurma.",
+        "body": "Evrensel Galeri, Mors'un işlettiği müzedir; yakaladığın canlıları buraya bağışlayabilirsin ve bunlar Akvaryum'da ya da Böcek Müzesi'nde sergilenir. Keşif Günlüğü ise koleksiyon defteridir: edindiğin her yeni canlı, bitki, yemek, mobilya ve giysi bir kayıt ekler ve Keşif Günlüğü Puanını yükseltir. Bu puan arşivci rütbeni belirler ve her kategori, belirli kayıt sayılarına ulaşıldığında ödül verir."
       },
       "farming": {
         "name": "Çiftçilik",
-        "blurb": "Mahsuller, ağaçlar ve gübre."
+        "blurb": "Mahsuller, ağaçlar ve gübre.",
+        "body": "Mahsuller derecelerle hasat edilir: Cılız ve Normal'den Dolgun, Biraz Tuhaf, Rüyatacı ve Işıldayan Taç renklerine kadar. Sulama, komşu mahsuller, zararlılar ve gübre her büyüme aşamasında puan ekler ve toplam puan her derecenin olasılığını belirler. Gübre, Gübre Kovası'nda yapılır; Çiftçilik Yeteneği seviyeleri ise daha iyi derecelerin ve üç gübrenin kilidini açar."
       },
       "flowers": {
         "name": "Çiçekler",
-        "blurb": "Çiçek melezleme ve renkler."
+        "blurb": "Çiçek melezleme ve renkler.",
+        "body": "Aynı türden iki çiçek melezlenerek yeni bir renk verebilir. Bazı renkler tohum olarak satılır, geri kalanlar yalnızca başka renklerin melezlenmesiyle elde edilir. Çiçek melezleme hesaplayıcısı, istediğin renk için hangi tohumları alacağını ve neleri yan yana ekeceğini gösterir."
       },
       "cooking": {
         "name": "Aşçılık",
-        "blurb": "Yemek pişirme ve yemekler."
+        "blurb": "Yemek pişirme ve yemekler.",
+        "body": "Yemekler Yemek Tezgahı'nda pişirilir. Bir Aşçı Seviyen ve her yemek için ayrı bir ustalığın vardır; her yemek türünün de kendine ait bir Mucizevi Şölen'i bulunur. Yemekler etki de verebilir; pişirme tablosu, oyunun adını verdiği etkileri listeler."
       },
       "crafting": {
         "name": "Üretim",
-        "blurb": "Mobilya üretimi ve gereken malzemeler."
+        "blurb": "Mobilya üretimi ve gereken malzemeler.",
+        "body": "Her İlham Kartı tek bir mobilyanın tarifini içerir ve hangi malzemelerin gerektiğini gösterir. Malzemeler elindeyken parçayı bir Zanaat Tezgahı'nda üretirsin. Telefonundaki Kart Seti, İlham Kartlarını saklar; setlere göz atmanı, tasarımları önizlemeni ve nasıl elde edildiklerine bakmanı sağlar."
       },
       "neighbors": {
         "name": "Komşular",
-        "blurb": "Arkadaşlık, hediyeler, istekler, rutinler ve yadigarlar."
+        "blurb": "Arkadaşlık, hediyeler, istekler, rutinler ve yadigarlar.",
+        "body": "Bir komşuyla Yakınlığın 1. seviyeden 8. seviyeye kadar çıkar. Her adım için önce bir şeyin yapılması gerekir: 2. seviye için komşuyla Yıldız Denizi'nde yeniden karşılaşmak, sonra her seviye için bir Yakınlık Notu hikâye görevi; 8. seviyede komşu Sıkı Dostun olur. Bu yolda komşuların hediye zevkleri, istekleri, günlük rutinleri, dört bölümlük bir Hikayesi ve kendi Yadigarları vardır."
       },
       "home": {
         "name": "Ev",
-        "blurb": "Ev yükseltmeleri, Ev Puanlama, peyzaj ve mobilya boyama."
+        "blurb": "Ev yükseltmeleri, Ev Puanlama, peyzaj ve mobilya boyama.",
+        "body": "Daha büyük evler Loomix Mağazası'ndaki Konaklama Hizmetleri'nden sipariş edilir ve her biri Deponun kapasitesini de artırır. Evin Küçük Ev olduktan sonra Ev Puanlama isteyebilirsin; puanlama içerideki mobilyalara bakar: kaç tane olduğuna, renklerin, stillerin ve malzemelerin ne kadar uyduğuna, ne kadar nadir olduklarına ve hangi setlerden geldiklerine. Daha büyük evleri sipariş etmek için daha yüksek yıldız seviyeleri gerekir; sahip olduğun mobilyaları Zanaat Tezgahı'nda Boya Kutularıyla yeniden renklendirebilirsin."
       },
       "appearance": {
         "name": "Görünüm",
-        "blurb": "Kıyafetler, saç modelleri ve saç boyası."
+        "blurb": "Kıyafetler, saç modelleri ve saç boyası.",
+        "body": "Gardırop, giysi parçalarını adlandırılmış setler hâlinde gruplar; bazı setler saç modelleri ve göz stilleriyle birlikte gelir. Sihirli Kuaför'de çiçek çiftleri saç boyasıyla takas edilir: çiçekler ana rengi, Sihirli Baloncuklar ise ışıltı rengini boyar. Kombin stüdyosunda giysileri ve bütün giysi setlerini 3D olarak deneyebilirsin."
       },
       "starsea-voyage": {
         "name": "Yıldız Denizi Yolculuğu",
-        "blurb": "Yıldız Denizi'nde yolculuk, adacıklar ve yol arkadaşları."
+        "blurb": "Yıldız Denizi'nde yolculuk, adacıklar ve yol arkadaşları.",
+        "body": "Adacıklar, Yıldız Denizi Yolculuğu sırasında ayak bastığın küçük adalardır. Üç Yıldız Denizi bölgesinin her birinde on iki adacık bulunur ve birine yanaşmak için bir Yıldız Demiri gerekir. Her adacığın kendine özgü öne çıkan canlıları ve yöresel ürünleri vardır; yanına aldığın komşuların da her birinin kendi toplama becerileri bulunur."
       },
       "starsea-call": {
         "name": "Yıldız Denizi Çağrısı",
-        "blurb": "Yıldız Denizi Çağrısı havuzları, çekilişler ve takas."
+        "blurb": "Yıldız Denizi Çağrısı havuzları, çekilişler ve takas.",
+        "body": "Yıldız Denizi Çağrısı oyunun gacha sistemidir. Bazı havuzlarda her çekiliş 1 Antika Deniz Düdüğü tutar ve set parçalarını doğrudan verir; tekrar çıkanlar Antika Kumaş veya Antika Blok'a dönüşür. Diğerlerinde her çekiliş 1 Deniz Düdüğü tutar ve havuzun takas tezgâhında parçalarla değiştirilen İplik veya Blok verir; her 10 çekilişte en az bir kez 20'lik veya daha büyük bir paket çıkar."
       },
       "luca-arbor": {
         "name": "Luca Ağacı",
-        "blurb": "Luca Ağacı, seviyeleri ve Luca Meyveleri."
+        "blurb": "Luca Ağacı, seviyeleri ve Luca Meyveleri.",
+        "body": "Luca Ağacı 43 ilerleme düğümüyle büyür; her düğüm Luca ile satın alınır ve gezegeninde yeni bir şeyin kilidini açar. Luca Meyveleri, gezegenin bir bölümünün görünümünü değiştirmek için Luca Ağacı'nın yuvalarına yerleştirilir: çimenler, nehirler, kumsallar, uçurumlar, resifler veya gökyüzü. Her değişiklik türünden aynı anda yalnızca bir meyve etkin olabilir ve birçoğu komşuların Yadigarlarından gelir."
       },
       "weather-and-seasons": {
         "name": "Hava ve mevsimler",
-        "blurb": "Hava durumu, mevsimler ve mevsimlik etkinlikler."
+        "blurb": "Hava durumu, mevsimler ve mevsimlik etkinlikler.",
+        "body": "Gezegenindeki Hava Durumu Saati, havayı ve Hava Tahmini'ni gösterir. Oyun her gün bir gün türü seçer ve bu, havayı saat saat belirler. Kar Sezonu gibi Mucize Sezonlar kendi Yıldız Denizi bölgesini, sezonluk komşularını ve Yadigarlarını getirir."
       },
       "money": {
         "name": "Para ve dükkânlar",
-        "blurb": "Jeton, diğer para birimleri ve dükkânlar."
+        "blurb": "Jeton, diğer para birimleri ve dükkânlar.",
+        "body": "Jeton gündelik paradır: yakaladıklarını, yetiştirdiklerini ve pişirdiklerini satarak kazanırsın ve Glenn'in Dükkanı'ndaki hemen her şey onunla ödenir. Diğer dükkânlar kendi para birimini kabul eder: Loomix Mağazası Ayak İzi, Galaktik Çarşı'daki Ödül Noktası Çarşı Jölesi, Komşu Gardırobu ise Komşu Giysi Kuponu alır. Günlük olarak değişen bir raf, listesindeki eşyalardan her gün yalnızca birkaçını gösterir."
       },
       "archiboos": {
         "name": "Archiboolar",
-        "blurb": "Archiboolar ve onlarla alınan Komşu Yadigarları."
+        "blurb": "Archiboolar ve onlarla alınan Komşu Yadigarları.",
+        "body": "Archiboolar, Yadigar karşılığında komşulara verilir. Yıldızkoy'da onları bir komşunun Mini Gezegenine göndererek Gelişim Aşamasını yükseltirsin; her aşama bir Yadigar verir, son aşama ise o komşunun Luca Meyvesi'ni kazandırır. Beyaz Archiboolar en yaygın türdür; Karlı Pınar Archibooları ise Kar Sezonu'nun Günlük Ayak İzleri'nden gelir ve o sezonun komşularına verilir."
       },
       "galactic-bazaar": {
         "name": "Galaktik Çarşı",
-        "blurb": "Ritim oyunu, sınav ve Ödül Noktası."
+        "blurb": "Ritim oyunu, sınav ve Ödül Noktası.",
+        "body": "Galaktik Çarşı'daki her etkinlik, günlük bir sınıra kadar Çarşı Jölesi kazandırır; sahnenin yanındaki Ödül Noktası da bunu kullanışlı eşyalar, Çarşı giysileri, enstrümanlar ve mobilyalarla takas eder. Aleo'nun Çarşı sahnesinde sunduğu ritim oyunu Ritim Kapışması her gün 19:00 ile 07:00 arasında açıktır ve ödülü takımın toplam puanına göre verir; bu yüzden başkalarıyla oynamak daha çok kazandırır. Harpeno'nun Yıldız Denizi Trafik Sınavı, onunla Yakınlığın 6. seviyeye ulaştıktan sonra günde bir soru sorar."
       },
       "progress": {
         "name": "İlerleme",
-        "blurb": "Görevler, günlük görevler, başarımlar, unvanlar, dereceler ve tepkiler."
+        "blurb": "Görevler, günlük görevler, başarımlar, unvanlar, dereceler ve tepkiler.",
+        "body": "Görevlere Notlar denir; her komşunun hikâyesi ve gezegenin hikâyesi boyunca ilerlerler. Ayak İzi Güncesi'ndeki Günlük Ayak İzleri günde dört görevlik bir set verir ve bir oyun günü 06:00'dan 05:59'a kadar sürer. Başarımlar, unvanlar, yetenek dereceleri ve Tepkiler daha uzun vadeli hedeflerdir; her biri nasıl kazanıldığıyla birlikte listelenir."
       }
     }
   },
@@ -2438,7 +2564,31 @@
     "edit": "Bu sayfayı düzenle"
   },
   "discordBot": {
+    "pageTitle": "Mobai: Petit Planet Discord Botu",
+    "title": "Discord botu Mobai",
+    "lead": "Mobai, Miracle Parade vikisini Discord sunucuna getirir. Bir eğik çizgi komutuyla komşuları, canlıları, mobilyaları, tarifleri ve rehberleri ara, bu saatte neler yakalayabileceğini gör, Pazar'a göz atıp gezegenini listele ve resmi Petit Planet haberlerinin bir kanala gönderilmesini sağla.",
+    "add": "Mobai'yi sunucuna ekle",
+    "join": "Discord'umuza katıl",
+    "dashboard": "Kontrol panelini aç",
+    "addNote": "Botu eklemek için seçtiğin sunucuda Sunucuyu Yönet yetkisi gerekir. Komutları önce denemek istersen Mobai'nin zaten çalıştığı Discord sunucumuza katıl. Ekledikten sonra sunucunun yetkilileri, haber kanalını seçmek ve özellikleri açıp kapatmak için kontrol paneline Discord ile giriş yapar.",
+    "lookupsTitle": "Arama komutları",
+    "lookupsLead": "Bir ad yazmaya başla, Discord eşleşenleri önersin. Her yanıt, buradaki tam sayfaya bağlanan kısa bir karttır.",
     "commands": {
+      "lookup": "Vikideki her şeyi tek seferde ara.",
+      "neighbor": "Bir komşunun galaksisi, doğum günü, onunla nasıl tanışıldığı ve bayıldığı hediyeler.",
+      "creature": "Bir balık, böcek veya kıyı canlısı: nadirliği, satış fiyatı, ortaya çıktığı saatler ve yerler.",
+      "item": "Bir mahsul, meyve veya malzeme; satış fiyatı ve nereden geldiğiyle.",
+      "furniture": "Bir mobilya: boyutu, fiyatları, seti ve üretim tarifi.",
+      "clothing": "Bir giysi ve nasıl elde edildiği.",
+      "recipe": "Bir yemek veya üretim tarifinin ne ürettiği ve neye ihtiyaç duyduğu.",
+      "guide": "Başlığına göre bir rehber bul.",
+      "catchnow": "Sunucunda bu saatte yakalayabileceğin canlılar, en nadiri en üstte.",
+      "birthdays": "Yaklaşan komşu doğum günleri.",
+      "codes": "Oyuncuların bildirdiği hediye kodları; her biri resmi kod kullanma sayfasına bağlanır.",
+      "reset": "Sunucunda günlük sıfırlamaya ne kadar kaldığı.",
+      "news": "En son resmi Petit Planet haberleri.",
+      "collection": "Bu sitede oturum açtığın hesaptaki koleksiyon ilerlemen, çubuklar hâlinde. Paylaşmayı seçmediğin sürece yalnızca sen görürsün.",
+      "newschannel": "Sunucu yetkilileri için: resmi haberlerin yayımlandıkça otomatik olarak gönderileceği kanalı seç.",
       "marketBrowse": "Bugünün Organik Pazar fiyatları ve Glenn'in Dükkanı stoğu, sunucuya veya eşyaya göre, Yıldız Kodlarıyla.",
       "marketList": "Gezegenini Discord'dan listele: Yıldız Kodun ve bu haftanın üç mahsul fiyatı. Ardından düğmelerle fiyatları güncelleyebilir, dükkan ürünü ekleyip çıkarabilir veya listeni kaldırabilirsin. item seçeneğiyle Glenn'in Dükkanı ürün adları yazarken önerilir.",
       "marketAlert": "add, list veya remove: bir gezegen istediğin eşyayı ya da belirlediğin fiyat ve üzerindeki bir mahsulü listelediğinde özel mesaj alırsın. En fazla 10 uyarı.",
@@ -2446,7 +2596,34 @@
       "currency": "Bir para birimi ve ne işe yaradığı.",
       "help": "Mobai'nin neler yapabildiği ve site ekibine yardım isteği ya da sorun bildirimi göndermek için bir form."
     },
+    "extras": {
+      "official": "Kanalda resmi haberler: yeni HoYoverse duyuruları ve resmi Petit Planet gönderileri, /newschannel ile ayarladığın kanala gönderilir.",
+      "moderation": "Sunucu yetkilileri için moderasyon araçları: uyarılar, otomatik moderasyon, denetim kayıtları ve karşılama mesajları.",
+      "community": "Anketler, hatırlatıcılar, öneriler ve zamanlanmış duyurular."
+    },
+    "unofficial": "Mobai resmi olmayan bir hayran projesidir ve HoYoverse ile bir bağlantısı yoktur. Oyun verilerini herkese açık Miracle Parade API'sinden alır.",
     "marketTitle": "Pazar komutları",
-    "marketLead": "Discord'da <market>Pazar</market>: oyuncuların gezegenlerinin bugün ne ödediği ve ne sattığı, ziyaret için Yıldız Kodlarıyla birlikte."
+    "marketLead": "Discord'da <market>Pazar</market>: oyuncuların gezegenlerinin bugün ne ödediği ve ne sattığı, ziyaret için Yıldız Kodlarıyla birlikte.",
+    "timelyTitle": "İlerlemen ve şu anda olanlar",
+    "extrasTitle": "Ayrıca"
+  },
+  "iconIndex": {
+    "pageTitle": "Geliştiriciler için simge dizini",
+    "title": "Simge dizini",
+    "lead": "Bu sitenin sunduğu tüm görseller, adları ve bağlantılarıyla: kayıtların, para birimlerinin simgeleri ve derece yıldızı. Bunları bir botta, bir yayın katmanında veya bir araçta kullan. Aynı liste API'de de var.",
+    "terms": "Küçük görseller 100 piksellik WebP dosyalarıdır; daha büyük bir PNG varsa o da sunulur. Görseller HoYoverse'e aittir. Bu dosyaları kopyalamak yerine onlara bağlantı ver ve Miracle Parade'i kaynak göster.",
+    "loading": "Simgeler yükleniyor…",
+    "failed": "Simgeler yüklenemedi. Birazdan yeniden dene.",
+    "all": "Tümü",
+    "search": "Ada göre ara",
+    "count": "{count, plural, one {# simge} other {# simge}}",
+    "copy": "Bağlantıyı kopyala",
+    "copyFull": "Büyüğünü kopyala",
+    "copied": "Kopyalandı",
+    "more": "Daha fazla göster ({count} kaldı)",
+    "groups": {
+      "currency": "Para birimleri",
+      "ui": "Arayüz"
+    }
   }
 }
