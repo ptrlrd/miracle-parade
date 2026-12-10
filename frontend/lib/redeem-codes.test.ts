@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { redeemCodes, redeemUrl } from "./redeem-codes";
+import type { DataTable } from "@/lib/data-tables";
+import {
+  codeStatus,
+  lastChecked,
+  monthTitle,
+  readRedeemTable,
+  redeemCodes,
+  redeemUrl,
+  usableCodes,
+} from "./redeem-codes";
 
 describe("redeem codes", () => {
   it("reads each code once from the guide's links, in order", () => {
@@ -19,5 +28,54 @@ describe("redeem codes", () => {
 
   it("links to the English page for a language with no page of its own listed", () => {
     expect(redeemUrl("PTPL1204", "kor")).toBe("https://planet.hoyoverse.com/en-us/redeem?code=PTPL1204");
+  });
+});
+
+describe("the redeem codes table", () => {
+  const table = {
+    title: { eng: "Redeem Codes" },
+    sections: [
+      {
+        id: "codes",
+        title: { eng: "Codes" },
+        columns: [],
+        rows: [
+          { code: "ptpl1204", reward: { eng: "Curio Sea Whistle ×10" }, state: "reported", until: "2027-01-03T10:00:00+08:00", firstSeen: "2026-12-06", checked: "2026-12-10" },
+          { code: "EB6BZW2FK4YV", reward: { eng: "Sea Whistle ×1" }, state: "official", until: "2027-02-24T23:59:00+08:00", firstSeen: "2026-12-06", checked: "2026-12-09" },
+          { code: "PTPL1204COZY", reward: { eng: "Lucasprout ×60" }, state: "reported", firstSeen: "soon", checked: "2026-12-10" },
+          { code: "PTPL1204", reward: { eng: "again" }, state: "reported" },
+          { code: "<script>", state: "official" },
+          { code: 12 },
+        ],
+      },
+    ],
+  } as unknown as DataTable;
+  const codes = readRedeemTable(table);
+  const at = (day: string) => Date.parse(`${day}T00:00:00Z`);
+
+  it("reads each well-formed code once", () => {
+    expect(codes.map((code) => code.code)).toEqual(["PTPL1204", "EB6BZW2FK4YV", "PTPL1204COZY"]);
+    expect(codes[2]).toMatchObject({ official: false, until: null, firstSeen: null, checked: "2026-12-10" });
+    expect(readRedeemTable(null)).toEqual([]);
+  });
+
+  it("calls a code active only when the game announced it, and expired after its end date", () => {
+    expect(codes.map((code) => codeStatus(code, at("2026-12-10")))).toEqual(["unconfirmed", "active", "unconfirmed"]);
+    expect(codes.map((code) => codeStatus(code, at("2027-01-04")))).toEqual(["expired", "active", "unconfirmed"]);
+    expect(codeStatus(codes[1], at("2027-02-25"))).toBe("expired");
+  });
+
+  it("offers the codes that can still work, announced ones first", () => {
+    expect(usableCodes(codes, at("2027-01-04")).map((code) => code.code)).toEqual(["EB6BZW2FK4YV", "PTPL1204COZY"]);
+  });
+
+  it("knows the last day the list was checked", () => {
+    expect(lastChecked(codes)).toBe("2026-12-10");
+    expect(lastChecked([])).toBeNull();
+  });
+
+  it("puts the month and year in the page title", () => {
+    expect(monthTitle("Petit Planet Redeem Codes", "2026-12-10", "eng")).toBe("Petit Planet Redeem Codes (December 2026)");
+    expect(monthTitle("Petit Planet Redeem Codes", "2027-01-01", "eng")).toBe("Petit Planet Redeem Codes (January 2027)");
   });
 });

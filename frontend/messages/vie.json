@@ -2694,5 +2694,20 @@
     "seeAll": "Xem tất cả {count}",
     "relatedTitle": "Món giống {name}",
     "atLeast": "Những thứ này chắc chắn được tính. Wiki chưa liệt kê phần còn lại."
+  },
+  "codes": {
+    "title": "Tất cả mã",
+    "checked": "Danh sách được kiểm tra lần cuối ngày {date}",
+    "code": "Mã",
+    "reward": "Phần thưởng",
+    "status": "Trạng thái",
+    "until": "Hạn dùng",
+    "firstSeen": "Thấy lần đầu",
+    "statuses": {
+      "active": "Còn hiệu lực",
+      "unconfirmed": "Chưa xác nhận",
+      "expired": "Hết hạn"
+    },
+    "noDate": "Chưa rõ"
   }
 }

@@ -2694,5 +2694,20 @@
     "seeAll": "查看全部{count}種",
     "relatedTitle": "與{name}相似的料理",
     "atLeast": "以上這些確定可用，其餘的維基尚未列出。"
+  },
+  "codes": {
+    "title": "全部兌換碼",
+    "checked": "列表最後核對於 {date}",
+    "code": "兌換碼",
+    "reward": "獎勵",
+    "status": "狀態",
+    "until": "有效期限",
+    "firstSeen": "首次收錄",
+    "statuses": {
+      "active": "有效",
+      "unconfirmed": "未確認",
+      "expired": "已過期"
+    },
+    "noDate": "未知"
   }
 }

@@ -72,6 +72,261 @@
       "game": {
         "category": "events"
       }
+    },
+    {
+      "key": "guide.redeem-codes",
+      "kind": "guide",
+      "visibility": "public",
+      "slug": "redeem-codes",
+      "name": {
+        "eng": "Redeem Codes"
+      },
+      "description": {
+        "eng": "Every Petit Planet redeem code with its reward, status and end date, plus how to redeem a code, where the reward arrives and what to do when a code fails."
+      },
+      "notes": {
+        "eng": "Redeem codes give free items in Petit Planet. The table above lists every code the site knows of. Tap a code to open the official redeem page with the code already filled in.\n\n## How to redeem a code\n\nOn the official redeem page:\n\n1. Tap a code in the table. It opens the official Petit Planet redeem page.\n2. Sign in with your HoYoverse account and pick your server.\n3. Confirm. The page tells you whether the code was accepted.\n\nPlayers report that you can also enter a code inside the game: open Settings, then Account, then Redemption Code.\n\n## Where the reward arrives\n\nThe reward is sent to your in-game mail, the PuffPost Box. Open it and claim the items there. Players report that mail does not stay forever, so claim it soon after redeeming.\n\n## What the status means\n\n- **Active** means the game itself announced the code and its end date has not passed.\n- **Not confirmed** means players reported the code and its reward, and we have not found it in an announcement by the game. Most of these came from partner promotions in launch week. They may work, may have a limit, or may already be gone.\n- **Expired** means the end date has passed.\n\nWe do not test codes in the game. \"Last checked\" is the last day we compared the list with the game's announcements.\n\n## If a code does not work\n\n- **Check the server and account.** A code is used once per account, so a code you already used is refused.\n- **Check the spelling.** Codes are letters and numbers with no spaces. Tapping a code in the table avoids typing it.\n- **It may have expired or run out.** Codes that are not confirmed can stop working without notice.\n- **Finish the opening first.** Players report that the mail only opens after the first quests, so a new account may need to play a little before the reward can be claimed.\n\nIf you know a code that is missing, or one here has stopped working, suggest an edit to this page or tell us in the Discord.\n\n## More free rewards\n\n- [How to Earn Dough](/guides/how-to-earn-dough)\n- [Every Currency](/guides/every-currency)\n- [News](/news): the game's own announcements"
+      },
+      "game": {
+        "category": "basics"
+      }
     }
-  ]
+  ],
+  "datasets": {
+    "redeem-codes": {
+      "title": {
+        "eng": "Redeem Codes"
+      },
+      "intro": {
+        "eng": "Every Petit Planet redeem code the site knows of, with its reward, whether the game itself announced it, how long it is valid and when we last checked."
+      },
+      "sections": [
+        {
+          "id": "codes",
+          "title": {
+            "eng": "Codes"
+          },
+          "columns": [
+            {
+              "key": "code",
+              "label": {
+                "eng": "Code"
+              },
+              "type": "text"
+            },
+            {
+              "key": "reward",
+              "label": {
+                "eng": "Reward"
+              },
+              "type": "text"
+            },
+            {
+              "key": "status",
+              "label": {
+                "eng": "Status"
+              },
+              "type": "text"
+            },
+            {
+              "key": "until",
+              "label": {
+                "eng": "Valid until"
+              },
+              "type": "text"
+            },
+            {
+              "key": "firstSeen",
+              "label": {
+                "eng": "First seen"
+              },
+              "type": "text"
+            },
+            {
+              "key": "checked",
+              "label": {
+                "eng": "Last checked"
+              },
+              "type": "text"
+            }
+          ],
+          "rows": [
+            {
+              "code": "EB6BZW2FK4YV",
+              "reward": {
+                "eng": "Sea Whistle ×1, Lucasprout ×60"
+              },
+              "status": {
+                "eng": "Announced by the game"
+              },
+              "state": "official",
+              "firstSeen": "2026-12-06",
+              "checked": "2026-12-10",
+              "until": "2027-02-24T23:59:00+08:00"
+            },
+            {
+              "code": "CUPTPL1204",
+              "reward": {
+                "eng": "Quartz ×1, Stone ×10, Dough ×100"
+              },
+              "status": {
+                "eng": "Announced by the game"
+              },
+              "state": "official",
+              "firstSeen": "2026-12-06",
+              "checked": "2026-12-10",
+              "until": "2027-02-24T23:59:00+08:00"
+            },
+            {
+              "code": "PTPL1204",
+              "reward": {
+                "eng": "Curio Sea Whistle ×10"
+              },
+              "status": {
+                "eng": "Reported by players, not confirmed"
+              },
+              "state": "reported",
+              "firstSeen": "2026-12-06",
+              "checked": "2026-12-10",
+              "until": "2027-01-03T10:00:00+08:00"
+            },
+            {
+              "code": "PTPL1204MIRALA",
+              "reward": {
+                "eng": "Dough ×100, Broken Wood ×10"
+              },
+              "status": {
+                "eng": "Reported by players, not confirmed"
+              },
+              "state": "reported",
+              "firstSeen": "2026-12-06",
+              "checked": "2026-12-10",
+              "until": "2027-02-24T23:59:00+08:00"
+            },
+            {
+              "code": "PTPL1204WINX",
+              "reward": {
+                "eng": "Dough ×100, Raw Timber ×10"
+              },
+              "status": {
+                "eng": "Reported by players, not confirmed"
+              },
+              "state": "reported",
+              "firstSeen": "2026-12-06",
+              "checked": "2026-12-10",
+              "until": "2027-02-24T23:59:00+08:00"
+            },
+            {
+              "code": "PTPL1204COZY",
+              "reward": {
+                "eng": "Lucasprout ×60"
+              },
+              "status": {
+                "eng": "Reported by players, not confirmed"
+              },
+              "state": "reported",
+              "firstSeen": "2026-12-06",
+              "checked": "2026-12-10"
+            },
+            {
+              "code": "PTPL1204CHIITAN",
+              "reward": {
+                "eng": "Dough ×100, Quartz ×2"
+              },
+              "status": {
+                "eng": "Reported by players, not confirmed"
+              },
+              "state": "reported",
+              "firstSeen": "2026-12-06",
+              "checked": "2026-12-10"
+            },
+            {
+              "code": "PTPL1204SMURFS",
+              "reward": {
+                "eng": "Flamewood ×10, Dough ×100"
+              },
+              "status": {
+                "eng": "Reported by players, not confirmed"
+              },
+              "state": "reported",
+              "firstSeen": "2026-12-06",
+              "checked": "2026-12-10"
+            },
+            {
+              "code": "PTPL1204MUFFIN",
+              "reward": {
+                "eng": "Broken Wood ×10, Dough ×100"
+              },
+              "status": {
+                "eng": "Reported by players, not confirmed"
+              },
+              "state": "reported",
+              "firstSeen": "2026-12-06",
+              "checked": "2026-12-10"
+            },
+            {
+              "code": "PTPL1204LIFESIM",
+              "reward": {
+                "eng": "Broken Wood ×10, Stone ×8, Dough ×100"
+              },
+              "status": {
+                "eng": "Reported by players, not confirmed"
+              },
+              "state": "reported",
+              "firstSeen": "2026-12-06",
+              "checked": "2026-12-10"
+            },
+            {
+              "code": "PTPL1204LOOPY",
+              "reward": {
+                "eng": "Iron Ore and Dough ×100 (reports differ on how much Iron Ore)"
+              },
+              "status": {
+                "eng": "Reported by players, not confirmed"
+              },
+              "state": "reported",
+              "firstSeen": "2026-12-06",
+              "checked": "2026-12-10"
+            },
+            {
+              "code": "PTPL1204PLANET",
+              "reward": {
+                "eng": "Broken Seashells ×10, Dough ×100"
+              },
+              "status": {
+                "eng": "Reported by players, not confirmed"
+              },
+              "state": "reported",
+              "firstSeen": "2026-12-06",
+              "checked": "2026-12-10"
+            },
+            {
+              "code": "PTPL1204GA",
+              "reward": {
+                "eng": "Broken Wood ×10, Stone ×8, Dough ×100"
+              },
+              "status": {
+                "eng": "Reported by players, not confirmed"
+              },
+              "state": "reported",
+              "firstSeen": "2026-12-06",
+              "checked": "2026-12-10"
+            },
+            {
+              "code": "PTPL1204LIFE3",
+              "reward": {
+                "eng": "Quartz ×3"
+              },
+              "status": {
+                "eng": "Reported by players, not confirmed"
+              },
+              "state": "reported",
+              "firstSeen": "2026-12-10",
+              "checked": "2026-12-10"
+            }
+          ]
+        }
+      ]
+    }
+  }
 }

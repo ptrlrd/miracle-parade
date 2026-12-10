@@ -2890,5 +2890,20 @@
     "seeAll": "See all {count}",
     "relatedTitle": "Dishes like {name}",
     "atLeast": "These count for certain. The wiki does not list the rest yet."
+  },
+  "codes": {
+    "title": "Every code",
+    "checked": "List last checked {date}",
+    "code": "Code",
+    "reward": "Reward",
+    "status": "Status",
+    "until": "Valid until",
+    "firstSeen": "First seen",
+    "statuses": {
+      "active": "Active",
+      "unconfirmed": "Not confirmed",
+      "expired": "Expired"
+    },
+    "noDate": "Not known"
   }
 }

@@ -2694,5 +2694,20 @@
     "seeAll": "Voir les {count}",
     "relatedTitle": "Plats proches de {name}",
     "atLeast": "Ceux-ci comptent à coup sûr. Le wiki ne liste pas encore les autres."
+  },
+  "codes": {
+    "title": "Tous les codes",
+    "checked": "Liste vérifiée pour la dernière fois le {date}",
+    "code": "Code",
+    "reward": "Récompense",
+    "status": "Statut",
+    "until": "Valable jusqu'au",
+    "firstSeen": "Vu pour la première fois",
+    "statuses": {
+      "active": "Actif",
+      "unconfirmed": "Non confirmé",
+      "expired": "Expiré"
+    },
+    "noDate": "Inconnu"
   }
 }

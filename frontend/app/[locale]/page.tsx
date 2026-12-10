@@ -53,7 +53,16 @@ import { localize } from "@/lib/localize";
 import { getTodayEntries } from "@/lib/today-entries";
 import { artSource } from "@/lib/placeholder-art";
 import { BANNER_GUIDE_SLUG, parseBanners } from "@/lib/banners";
-import { REDEEM_GUIDE_SLUG, redeemCodes, redeemUrl } from "@/lib/redeem-codes";
+import {
+  readRedeemTable,
+  REDEEM_GUIDE_SLUG,
+  REDEEM_TABLE,
+  redeemCodes,
+  redeemUrl,
+  usableCodes,
+} from "@/lib/redeem-codes";
+import { getDataTable } from "@/lib/data-tables";
+import { today } from "@/lib/today";
 import { alternatesFor, shareMeta } from "@/lib/seo";
 import type { Locale } from "@/i18n/locales";
 import type { Entity } from "@/types/game-data";
@@ -150,7 +159,11 @@ export default async function HomePage() {
   const seasonName = seasonGuide ? localize(seasonGuide.name, locale as Locale).split(":")[0] : "";
   const communitySections = await listCommunitySections();
   const banners = parseBanners(bannerGuide?.notes?.eng ?? "");
-  const codes = redeemCodes(codeGuide?.notes?.eng ?? "");
+  const listed = usableCodes(
+    readRedeemTable(await getDataTable(REDEEM_TABLE)),
+    Date.parse(`${await today()}T00:00:00Z`),
+  ).map((code) => code.code);
+  const codes = listed.length > 0 ? listed : redeemCodes(codeGuide?.notes?.eng ?? "");
 
   const entries = await getTodayEntries(locale as Locale);
 

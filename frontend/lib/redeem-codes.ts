@@ -1,9 +1,25 @@
-import { DEFAULT_LOCALE, type Locale } from "@/i18n/locales";
+import { DEFAULT_LOCALE, HTML_LANG, type Locale } from "@/i18n/locales";
+import type { DataTable } from "@/lib/data-tables";
+import type { Localized } from "@/types/game-data";
 
 export const REDEEM_GUIDE_SLUG = "redeem-codes";
+export const REDEEM_TABLE = "redeem-codes";
 
 const REDEEM_SITE: Partial<Record<Locale, string>> = { eng: "en-us", jpn: "ja-jp" };
 const CODE_LINK = /redeem\?code=([A-Za-z0-9]{4,32})/g;
+const CODE = /^[A-Z0-9]{4,32}$/;
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+
+export type CodeStatus = "active" | "expired" | "unconfirmed";
+
+export interface RedeemCode {
+  code: string;
+  reward: Localized | undefined;
+  official: boolean;
+  until: string | null;
+  firstSeen: string | null;
+  checked: string | null;
+}
 
 export function redeemCodes(markdown: string): string[] {
   const codes: string[] = [];
@@ -16,4 +32,54 @@ export function redeemCodes(markdown: string): string[] {
 
 export function redeemUrl(code: string, locale: Locale): string {
   return `https://planet.hoyoverse.com/${REDEEM_SITE[locale] ?? REDEEM_SITE[DEFAULT_LOCALE]}/redeem?code=${encodeURIComponent(code)}`;
+}
+
+function day(value: unknown): string | null {
+  return typeof value === "string" && DAY.test(value) ? value : null;
+}
+
+export function readRedeemTable(table: DataTable | null | undefined): RedeemCode[] {
+  const rows = table?.sections.find((section) => section.id === "codes")?.rows ?? [];
+  const codes: RedeemCode[] = [];
+  for (const row of rows) {
+    const code = typeof row.code === "string" ? row.code.toUpperCase() : "";
+    if (!CODE.test(code) || codes.some((known) => known.code === code)) continue;
+    const reward = row.reward;
+    const until = typeof row.until === "string" && !Number.isNaN(Date.parse(row.until)) ? row.until : null;
+    codes.push({
+      code,
+      reward: reward && typeof reward === "object" && !Array.isArray(reward) ? reward : undefined,
+      official: row.state === "official",
+      until,
+      firstSeen: day(row.firstSeen),
+      checked: day(row.checked),
+    });
+  }
+  return codes;
+}
+
+export function codeStatus(code: RedeemCode, now: number): CodeStatus {
+  if (code.until && Date.parse(code.until) < now) return "expired";
+  return code.official ? "active" : "unconfirmed";
+}
+
+export function usableCodes(codes: readonly RedeemCode[], now: number): RedeemCode[] {
+  const order: CodeStatus[] = ["active", "unconfirmed"];
+  return codes
+    .filter((code) => codeStatus(code, now) !== "expired")
+    .sort((a, b) => order.indexOf(codeStatus(a, now)) - order.indexOf(codeStatus(b, now)));
+}
+
+export function lastChecked(codes: readonly RedeemCode[]): string | null {
+  return codes.reduce<string | null>(
+    (latest, code) => (code.checked && (!latest || code.checked > latest) ? code.checked : latest),
+    null,
+  );
+}
+
+export function monthTitle(name: string, today: string, locale: Locale): string {
+  const month = new Intl.DateTimeFormat(HTML_LANG[locale], { month: "long", year: "numeric", timeZone: "UTC" }).format(
+    new Date(`${today.slice(0, 7)}-15T00:00:00Z`),
+  );
+  return `${name} (${month})`;
 }

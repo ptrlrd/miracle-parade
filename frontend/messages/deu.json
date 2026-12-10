@@ -2694,5 +2694,20 @@
     "seeAll": "Alle {count} ansehen",
     "relatedTitle": "Gerichte wie {name}",
     "atLeast": "Diese zählen sicher. Den Rest führt das Wiki noch nicht auf."
+  },
+  "codes": {
+    "title": "Alle Codes",
+    "checked": "Liste zuletzt geprüft am {date}",
+    "code": "Code",
+    "reward": "Belohnung",
+    "status": "Status",
+    "until": "Gültig bis",
+    "firstSeen": "Zuerst gesehen",
+    "statuses": {
+      "active": "Aktiv",
+      "unconfirmed": "Nicht bestätigt",
+      "expired": "Abgelaufen"
+    },
+    "noDate": "Nicht bekannt"
   }
 }

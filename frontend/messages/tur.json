@@ -2694,5 +2694,20 @@
     "seeAll": "Tümünü gör ({count})",
     "relatedTitle": "{name} benzeri yemekler",
     "atLeast": "Bunlar kesin sayılır. Viki geri kalanını henüz listelemiyor."
+  },
+  "codes": {
+    "title": "Tüm kodlar",
+    "checked": "Liste en son {date} tarihinde kontrol edildi",
+    "code": "Kod",
+    "reward": "Ödül",
+    "status": "Durum",
+    "until": "Son geçerlilik",
+    "firstSeen": "İlk görülme",
+    "statuses": {
+      "active": "Aktif",
+      "unconfirmed": "Doğrulanmadı",
+      "expired": "Süresi doldu"
+    },
+    "noDate": "Bilinmiyor"
   }
 }
