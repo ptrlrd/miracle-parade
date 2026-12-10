@@ -24,6 +24,7 @@ import { ASK_QUESTION_MAX, answerParagraphs, checkQuestion, secondsLeft, type As
 import { cn } from "@/lib/cn";
 import { askSiteQuestion, askSiteStatus } from "@/lib/editor-api";
 import { DISCORD_URL } from "@/lib/site";
+import { KookooBig } from "./Kookoo";
 
 const RING = 2 * Math.PI * 19;
 const PHONE = "(max-width: 639px)";
@@ -386,6 +387,7 @@ export function AskSite() {
                 </li>
               </ul>
             )}
+            {thread.length === 0 && <KookooBig className="kookoo-big mx-auto mt-auto h-auto w-28 flex-none sm:w-24" />}
             {thread.map((message) => {
               if (message.kind === "question") {
                 return (

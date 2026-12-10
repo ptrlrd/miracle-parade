@@ -1,4 +1,4 @@
-export const THEMES = ["starlight", "daylight", "trixie", "trixie-waves"] as const;
+export const THEMES = ["starlight", "daylight", "trixie", "trixie-kookoo", "trixie-flock"] as const;
 export type Theme = (typeof THEMES)[number];
 export const DEFAULT_THEME: Theme = "starlight";
 export const THEME_STORAGE_KEY = "mp-theme";
@@ -8,10 +8,11 @@ export const THEME_COLOR: Record<Theme, string> = {
   starlight: "#3b2e27",
   daylight: "#3b2e27",
   trixie: "#414d60",
-  "trixie-waves": "#414d60",
+  "trixie-kookoo": "#414d60",
+  "trixie-flock": "#414d60",
 };
 
-export const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("${THEME_STORAGE_KEY}");if(t==="daylight"||t==="starlight"||t==="trixie"||t==="trixie-waves")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`;
+export const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("${THEME_STORAGE_KEY}");if(t==="daylight"||t==="starlight"||t==="trixie"||t==="trixie-kookoo"||t==="trixie-flock")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`;
 
 export function isTheme(value: unknown): value is Theme {
   return (THEMES as readonly unknown[]).includes(value);
