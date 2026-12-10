@@ -164,6 +164,21 @@ function Dough({ amount }: { amount: string }) {
   );
 }
 
+function StarPriceList({ prices }: { prices: { stars: number; label: string; amount: string }[] }) {
+  return (
+    <ul className="grid gap-0.5">
+      {prices.map((price) => (
+        <li key={price.stars} className="flex items-center gap-1.5">
+          <span role="img" aria-label={price.label} className="w-[3.25em] flex-none text-left text-muted">
+            {"★".repeat(price.stars)}
+          </span>
+          <Dough amount={price.amount} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function Price({ field }: { field: Field<number> }) {
   return <Value field={field} />;
 }
@@ -532,12 +547,21 @@ export async function EntityView({ entity }: { entity: Entity }) {
                   },
                 ]
               : []),
-            ...(starPrices.length > 1
-              ? starPrices.map((price, at) => ({
-                  label: `${s.sellPrice} ${"★".repeat(at + 1)}`,
-                  value: <Dough amount={format.number(price)} />,
-                }))
-              : [{ label: s.sellPrice, value: <SellPrice field={entity.sellPrice} /> }]),
+            {
+              label: s.sellPrice,
+              value:
+                starPrices.length > 1 ? (
+                  <StarPriceList
+                    prices={starPrices.map((price, at) => ({
+                      stars: at + 1,
+                      label: t("profit.stars", { count: at + 1 }),
+                      amount: format.number(price),
+                    }))}
+                  />
+                ) : (
+                  <SellPrice field={entity.sellPrice} />
+                ),
+            },
           ],
         },
         {
