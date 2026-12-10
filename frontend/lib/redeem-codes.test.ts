@@ -59,6 +59,15 @@ describe("the redeem codes table", () => {
     expect(readRedeemTable(null)).toEqual([]);
   });
 
+  it("calls a reported code active once it has been verified", () => {
+    const verified = readRedeemTable({
+      ...table,
+      sections: [{ ...table.sections[0], rows: [{ code: "PTPL1204COZY", state: "reported", verified: "2026-12-10" }] }],
+    } as unknown as DataTable);
+    expect(codeStatus(verified[0], at("2026-12-10"))).toBe("active");
+    expect(usableCodes(verified, at("2026-12-10")).map((code) => code.code)).toEqual(["PTPL1204COZY"]);
+  });
+
   it("calls a code claimed once every use of it is gone, and leaves it out of the usable list", () => {
     const gone = readRedeemTable({
       ...table,

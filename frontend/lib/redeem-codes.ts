@@ -50,7 +50,7 @@ export function readRedeemTable(table: DataTable | null | undefined): RedeemCode
     codes.push({
       code,
       reward: reward && typeof reward === "object" && !Array.isArray(reward) ? reward : undefined,
-      official: row.state === "official",
+      official: row.state === "official" || day(row.verified) !== null,
       claimed: day(row.claimed) !== null,
       until,
       firstSeen: day(row.firstSeen),
