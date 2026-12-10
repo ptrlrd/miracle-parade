@@ -17,7 +17,7 @@ from app.config import Settings, get_settings
 from app.db import SessionLocal
 from app.models import AskedQuestion, Entity
 from app.serialize import public_condition, public_payloads
-from app.services import catalog, notes, retrieval
+from app.services import asklog, catalog, notes, retrieval
 from app.services.editing import Actor, Invalid
 from app.services.stats import require_admin
 
@@ -431,6 +431,7 @@ def _similar(
             AskedQuestion.covered.is_(True),
             AskedQuestion.answer != "",
             AskedQuestion.question_key != key,
+            asklog.not_held_back(),
         )
         .order_by(AskedQuestion.hits.desc(), AskedQuestion.created_at)
         .limit(1)
@@ -470,7 +471,9 @@ def answer(
         return _reply("uncovered", UNCOVERED, [])
     version = answer_version(session)
     row = _row(session, key, locale)
-    if row is not None and row.content_version == version and (row.answer or not row.covered):
+    held = asklog.held_back(session, key, locale, row.answer if row is not None else "")
+    fresh = row is not None and row.content_version == version and not held
+    if row is not None and fresh and (row.answer or not row.covered):
         _count(row, "cache" if row.covered else "none")
         session.flush()
         if not row.covered:
@@ -516,7 +519,7 @@ def answer(
             mark=mark,
         )
         return _reply("answer", direct, sources, via="notes")
-    twin = _similar(session, key, locale, version, mark)
+    twin = None if held else _similar(session, key, locale, version, mark)
     if twin is not None:
         reused = list(twin.sources or [])
         _remember(

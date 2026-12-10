@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
+import { reportToken,
   answerParagraphs,
   checkQuestion,
   isSitePath,
@@ -43,7 +43,7 @@ describe("ask the site replies", () => {
         cached: true,
         cooldown: 59.2,
       }),
-    ).toEqual({
+    ).toMatchObject({
       kind: "answer",
       answer: "At night.",
       sources: [{ title: "Starlit Koi", href: "/gallery/starlit-koi" }],
@@ -92,5 +92,17 @@ describe("ask the site questions", () => {
     expect(secondsLeft(61_000, 60_500)).toBe(1);
     expect(secondsLeft(61_000, 61_000)).toBe(0);
     expect(secondsLeft(61_000, 99_000)).toBe(0);
+  });
+});
+
+describe("the report token of a reply", () => {
+  const token = "0f8fad5b-d9cb-469f-a165-70867728950e";
+
+  it("is kept only when it looks like one, and never for a resting reply", () => {
+    const reply = { kind: "answer", answer: "x", sources: [], cooldown: 0, report: token };
+    expect(readReply(reply)?.report).toBe(token);
+    expect(readReply({ ...reply, report: "javascript:1" })?.report).toBeNull();
+    expect(readReply({ ...reply, kind: "resting" })?.report).toBeNull();
+    expect(reportToken(token.toUpperCase())).toBeNull();
   });
 });

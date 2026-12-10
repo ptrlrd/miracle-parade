@@ -2,15 +2,17 @@ import csv
 import io
 import logging
 import re
+import threading
+import time
 import uuid
 from datetime import UTC, date, datetime, timedelta
 from typing import Any
 
-from sqlalchemy import Text, and_, delete, distinct, func, or_, select
+from sqlalchemy import Text, and_, delete, distinct, exists, func, or_, select
 from sqlalchemy.dialects.postgresql import ARRAY, aggregate_order_by
 from sqlalchemy.orm import Session
 
-from app.models import AskLog
+from app.models import AskedQuestion, AskLog
 from app.services import retrieval
 from app.services.editing import Actor, Invalid
 from app.services.stats import require_admin
@@ -29,8 +31,31 @@ PAGE = 50
 EXPORT_ROWS = 5_000
 ANSWER_KEPT = 2_000
 FORMULA_START = ("=", "+", "-", "@", "\t", "\r")
+REPORT_REASONS = ("wrong", "missing", "off-topic", "other")
+REPORTABLE = ("answer", "uncovered", "declined")
+REPORT_NOTE_MAX = 300
+REPORTS_PER_HOUR = 10
+REPORT_SPAN = 3600.0
+REPORTS_SHOWN = 100
+HANDLED_SHOWN = 50
+CONTROL = re.compile(r"[\x00-\x08\x0b-\x1f\x7f]")
+OPEN_REPORT = and_(AskLog.reported_at.is_not(None), AskLog.handled_at.is_(None))
 
 _forgotten_on: date | None = None
+_reports: dict[str, list[float]] = {}
+_reporting = threading.Lock()
+
+
+class UnknownAnswer(Exception):
+    pass
+
+
+class AlreadyReported(Exception):
+    pass
+
+
+class TooManyReports(Exception):
+    pass
 
 
 def clean_chat(chat: str | None) -> str | None:
@@ -54,7 +79,7 @@ def record(
     ms: int = 0,
     chat: str | None = None,
     trace: dict[str, Any] | None = None,
-) -> None:
+) -> uuid.UUID | None:
     global _forgotten_on
     trace = trace or {}
     text = " ".join(question.split())[: retrieval.QUESTION_MAX]
@@ -64,9 +89,10 @@ def record(
             if _forgotten_on != today:
                 forget_old(session)
                 _forgotten_on = today
+            token = uuid.uuid4()
             session.add(
                 AskLog(
-                    id=uuid.uuid4(),
+                    id=token,
                     asked_at=datetime.now(UTC),
                     question=text,
                     question_key=" ".join(retrieval.words(text))[: retrieval.QUESTION_MAX],
@@ -83,8 +109,78 @@ def record(
                     chat=clean_chat(chat),
                 )
             )
+        return token if kind in REPORTABLE else None
     except Exception:
         logger.exception("ask log write failed")
+        return None
+
+
+def _count_report(visitor: str) -> None:
+    now = time.monotonic()
+    with _reporting:
+        recent = [at for at in _reports.get(visitor, []) if now - at < REPORT_SPAN]
+        if len(recent) >= REPORTS_PER_HOUR:
+            _reports[visitor] = recent
+            raise TooManyReports
+        if len(_reports) > 20_000:
+            _reports.clear()
+        _reports[visitor] = [*recent, now]
+
+
+def report(session: Session, *, token: str, reason: str | None, note: str, visitor: str) -> None:
+    _count_report(visitor)
+    try:
+        row_id = uuid.UUID(token)
+    except ValueError:
+        raise UnknownAnswer from None
+    row = session.get(AskLog, row_id)
+    if row is None or row.kind not in REPORTABLE:
+        raise UnknownAnswer
+    if row.reported_at is not None:
+        raise AlreadyReported
+    if reason is not None and reason not in REPORT_REASONS:
+        raise Invalid("Unknown reason.")
+    row.reported_at = datetime.now(UTC)
+    row.report_reason = reason
+    row.report_note = " ".join(CONTROL.sub(" ", note).split())[:REPORT_NOTE_MAX]
+    row.handled_at = None
+    session.flush()
+
+
+def held_back(session: Session, key: str, locale: str, answer: str = "") -> bool:
+    same = AskLog.question_key == key
+    if answer:
+        same = or_(same, AskLog.answer == answer[:ANSWER_KEPT])
+    return bool(session.scalar(select(exists().where(same, AskLog.locale == locale, OPEN_REPORT))))
+
+
+def not_held_back() -> Any:
+    return ~exists().where(
+        or_(
+            AskLog.question_key == AskedQuestion.question_key,
+            AskLog.answer == func.left(AskedQuestion.answer, ANSWER_KEPT),
+        ),
+        AskLog.locale == AskedQuestion.locale,
+        OPEN_REPORT,
+    )
+
+
+def set_handled(session: Session, actor: Actor, row_id: str, handled: bool) -> dict[str, Any]:
+    require_admin(actor)
+    try:
+        row = session.get(AskLog, uuid.UUID(row_id))
+    except ValueError:
+        row = None
+    if row is None or row.reported_at is None:
+        raise UnknownAnswer
+    row.handled_at = datetime.now(UTC) if handled else None
+    session.flush()
+    return _row(row)
+
+
+def open_reports(session: Session, actor: Actor) -> int:
+    require_admin(actor)
+    return session.scalar(select(func.count()).select_from(AskLog).where(OPEN_REPORT)) or 0
 
 
 def _since(days: int, now: datetime) -> datetime | None:
@@ -116,6 +212,10 @@ def _row(row: AskLog) -> dict[str, Any]:
         "upstreamMs": row.upstream_ms,
         "reasoningTokens": row.reasoning_tokens,
         "chat": row.chat,
+        "reportedAt": _stamp(row.reported_at) if row.reported_at else None,
+        "reportReason": row.report_reason,
+        "reportNote": row.report_note,
+        "handledAt": _stamp(row.handled_at) if row.handled_at else None,
     }
 
 
@@ -221,8 +321,12 @@ def _groups(session: Session, since: datetime | None, *, gaps: bool) -> list[dic
     return out
 
 
-def _filtered(since: datetime | None, q: str, kind: str, via: str, locale: str) -> Any:
+def _filtered(
+    since: datetime | None, q: str, kind: str, via: str, locale: str, reported: bool = False
+) -> Any:
     query = select(AskLog).where(*_within(since))
+    if reported:
+        query = query.where(AskLog.reported_at.is_not(None))
     if q.strip():
         needle = q.strip()[:100].replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
         query = query.where(AskLog.question.ilike(f"%{needle}%", escape="\\"))
@@ -248,6 +352,7 @@ def dashboard(
     kind: str = "",
     via: str = "",
     locale: str = "",
+    reported: bool = False,
     offset: int = 0,
     now: datetime | None = None,
 ) -> dict[str, Any]:
@@ -256,13 +361,27 @@ def dashboard(
     since = _since(days, now or datetime.now(UTC))
     start = max(0, offset)
     page = list(
-        session.scalars(_filtered(since, q, kind, via, locale).offset(start).limit(PAGE + 1))
+        session.scalars(
+            _filtered(since, q, kind, via, locale, reported).offset(start).limit(PAGE + 1)
+        )
+    )
+    waiting = session.scalars(
+        select(AskLog).where(OPEN_REPORT).order_by(AskLog.reported_at.desc()).limit(REPORTS_SHOWN)
+    )
+    handled = session.scalars(
+        select(AskLog)
+        .where(AskLog.reported_at.is_not(None), AskLog.handled_at.is_not(None))
+        .order_by(AskLog.handled_at.desc())
+        .limit(HANDLED_SHOWN)
     )
     return {
         "days": days,
         "keepDays": KEEP_DAYS,
         "lowScore": LOW_SCORE,
         "totals": _totals(session, since),
+        "reported": [_row(row) for row in waiting],
+        "handled": [_row(row) for row in handled],
+        "reportReasons": list(REPORT_REASONS),
         "gaps": _groups(session, since, gaps=True),
         "mostAsked": _groups(session, since, gaps=False),
         "recent": [_row(row) for row in page[:PAGE]],
@@ -296,6 +415,7 @@ def export(
     kind: str = "",
     via: str = "",
     locale: str = "",
+    reported: bool = False,
 ) -> str:
     require_admin(actor)
     since = _since(days, datetime.now(UTC))
@@ -316,9 +436,14 @@ def export(
             "upstream_ms",
             "reasoning_tokens",
             "chat",
+            "reported",
+            "report_reason",
+            "report_note",
+            "handled",
         ]
     )
-    for row in session.scalars(_filtered(since, q, kind, via, locale).limit(EXPORT_ROWS)):
+    rows = _filtered(since, q, kind, via, locale, reported).limit(EXPORT_ROWS)
+    for row in session.scalars(rows):
         writer.writerow(
             [
                 _stamp(row.asked_at),
@@ -334,6 +459,10 @@ def export(
                 "" if row.upstream_ms is None else row.upstream_ms,
                 "" if row.reasoning_tokens is None else row.reasoning_tokens,
                 row.chat or "",
+                _stamp(row.reported_at) if row.reported_at else "",
+                row.report_reason or "",
+                _cell(row.report_note),
+                _stamp(row.handled_at) if row.handled_at else "",
             ]
         )
     return out.getvalue()

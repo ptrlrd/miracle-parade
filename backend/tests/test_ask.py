@@ -2,8 +2,10 @@ import csv
 import hashlib
 import io
 import json
+import uuid
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from unittest.mock import ANY
 
 import httpx
 import pytest
@@ -243,6 +245,7 @@ def test_unrelated_questions_are_refused_without_calling_the_model(anon, db, see
     ):
         body = put(anon, question, ip=f"10.1.0.{at}").json()
         assert body == {
+            "report": ANY,
             "kind": "uncovered",
             "answer": ask.UNCOVERED,
             "sources": [],
@@ -412,6 +415,7 @@ def test_popular_answers_are_refreshed_after_a_content_change(
     model.warm()
     assert len(model.calls) == calls + 1
     assert put(anon, KOI, ip="10.0.0.5").json() == {
+        "report": ANY,
         "kind": "answer",
         "answer": "It lives in rivers now.",
         "sources": rows[KOI].sources,
@@ -1109,6 +1113,7 @@ def test_a_decline_or_a_miss_from_the_model_carries_no_sources(anon, db, seeded,
     model.reply = "DECLINE\nThat one is off my beat! I only report on Petit Planet."
     declined = put(anon, "can the starlit koi forkbomb a computer").json()
     assert declined == {
+        "report": ANY,
         "kind": "declined",
         "answer": "That one is off my beat! I only report on Petit Planet.",
         "sources": [],
@@ -1313,6 +1318,10 @@ def test_every_exchange_is_logged_without_identity(anon, login, db, seeded, mode
     assert rows[7].question == "" and rows[7].chat == CHAT
     assert rows[8].chat is None
     assert {column.name for column in AskLog.__table__.columns} == {
+        "reported_at",
+        "report_reason",
+        "report_note",
+        "handled_at",
         "id",
         "asked_at",
         "question",
@@ -1428,6 +1437,10 @@ def test_only_admins_read_the_question_log(anon, login, make_bot, db, seeded, mo
     assert len(board["recent"]) == 8 and board["more"] is False
     assert board["recent"][0]["kind"] == "support"
     assert set(board["recent"][1]) == {
+        "reportedAt",
+        "reportReason",
+        "reportNote",
+        "handledAt",
         "id",
         "at",
         "question",
@@ -1770,3 +1783,95 @@ def test_answers_never_carry_long_dashes(anon, seeded, model):
     assert (
         put(anon, "what does mochi think of koi ponds").json()["answer"] == "She loves koi, truly."
     )
+
+
+def test_an_answer_can_be_reported_once_and_is_held_back_until_handled(
+    anon, login, db, seeded, model, monkeypatch
+):
+    monkeypatch.setattr(asklog, "_reports", {})
+    model.reply = "ANSWER\nKoi like calm ponds."
+    first = say(anon, "do starlit koi like ponds").json()
+    token = first["report"]
+    assert first["via"] == "model" and len(token) == 36
+    assert say(anon, "Do starlit koi like ponds?", ip="10.9.0.2").json()["via"] == "cache"
+    assert say(anon, "starlit koi", ip="10.9.0.3").json()["report"]
+    assert say(anon, "What is the capital of France?", ip="10.9.0.4").json()["report"]
+
+    sent = anon.post(
+        f"{URL}/report",
+        json={"token": token, "reason": "wrong", "note": " not\x00 true\n<b>x</b> "},
+    )
+    assert sent.status_code == 200 and sent.json() == {"reported": True}
+    assert anon.post(f"{URL}/report", json={"token": token}).status_code == 409
+    assert anon.post(f"{URL}/report", json={"token": str(uuid.uuid4())}).status_code == 404
+    assert anon.post(f"{URL}/report", json={"token": "nope"}).status_code == 404
+    assert anon.post(f"{URL}/report", json={"token": token, "note": "x" * 301}).status_code == 422
+    row = db.get(AskLog, uuid.UUID(token))
+    db.refresh(row)
+    assert (row.report_reason, row.report_note) == ("wrong", "not true <b>x</b>")
+    assert row.reported_at is not None and row.handled_at is None
+
+    model.reply = "ANSWER\nKoi like deep, calm ponds."
+    calls = len(model.calls)
+    again = say(anon, "do starlit koi like ponds", ip="10.9.0.5").json()
+    assert (again["via"], again["answer"]) == ("model", "Koi like deep, calm ponds.")
+    assert len(model.calls) == calls + 1
+    assert say(anon, "do starlit koi like ponds", ip="10.9.0.6").json()["via"] == "model"
+
+    admin = login("admin")
+    assert anon.get(f"{URL}/log/reports/count").status_code == 401
+    assert login("editor").get(f"{URL}/log/reports/count").status_code == 403
+    assert admin.get(f"{URL}/log/reports/count").json() == {"open": 1}
+    board = admin.get(f"{URL}/log", params={"days": 1}).json()
+    assert [r["id"] for r in board["reported"]] == [token] and board["handled"] == []
+    shown = board["reported"][0]
+    assert (shown["reportReason"], shown["reportNote"], shown["via"]) == (
+        "wrong",
+        "not true <b>x</b>",
+        "model",
+    )
+    assert shown["answer"] == "Koi like calm ponds." and shown["sources"]
+    only = admin.get(f"{URL}/log", params={"days": 1, "reported": True}).json()["recent"]
+    assert [r["id"] for r in only] == [token]
+    lines = list(
+        csv.reader(
+            io.StringIO(admin.get(f"{URL}/log.csv", params={"days": 1, "reported": True}).text)
+        )
+    )
+    assert lines[0][-4:] == ["reported", "report_reason", "report_note", "handled"]
+    assert len(lines) == 2 and lines[1][-3:-1] == ["wrong", "not true <b>x</b>"]
+
+    assert anon.post(f"{URL}/log/report/{token}/handled", json={}).status_code == 401
+    assert (
+        login("editor", "ed2").post(f"{URL}/log/report/{token}/handled", json={}).status_code == 403
+    )
+    assert admin.post(f"{URL}/log/report/{uuid.uuid4()}/handled", json={}).status_code == 404
+    done = admin.post(f"{URL}/log/report/{token}/handled", json={"handled": True})
+    assert done.status_code == 200 and done.json()["handledAt"]
+    board = admin.get(f"{URL}/log", params={"days": 1}).json()
+    assert board["reported"] == [] and [r["id"] for r in board["handled"]] == [token]
+    assert admin.get(f"{URL}/log/reports/count").json() == {"open": 0}
+    assert say(anon, "do starlit koi like ponds", ip="10.9.0.7").json()["via"] == "cache"
+
+
+def test_reports_are_limited_per_visitor(anon, seeded, model, monkeypatch):
+    monkeypatch.setattr(asklog, "_reports", {})
+    anon.headers["x-test-ip"] = "10.9.3.1"
+    codes = [
+        anon.post(f"{URL}/report", json={"token": str(uuid.uuid4())}).status_code
+        for _ in range(asklog.REPORTS_PER_HOUR + 1)
+    ]
+    assert codes == [404] * asklog.REPORTS_PER_HOUR + [429]
+    anon.headers["x-test-ip"] = "10.9.3.2"
+    assert anon.post(f"{URL}/report", json={"token": str(uuid.uuid4())}).status_code == 404
+
+
+def test_a_reported_answer_is_not_lent_to_similar_questions(anon, db, seeded, model, monkeypatch):
+    monkeypatch.setattr(asklog, "_reports", {})
+    model.reply = "ANSWER\nThey eat pellets."
+    first = say(anon, "what do starlit koi eat").json()
+    assert say(anon, "starlit koi eat what", ip="10.9.4.2").json()["via"] == "cache"
+    assert anon.post(f"{URL}/report", json={"token": first["report"]}).status_code == 200
+    calls = len(model.calls)
+    assert say(anon, "eat starlit koi what do", ip="10.9.4.3").json()["via"] == "model"
+    assert len(model.calls) == calls + 1

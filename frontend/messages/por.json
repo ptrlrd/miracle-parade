@@ -1170,7 +1170,7 @@
     },
     "askSite": {
       "title": "Pergunte à Trixie",
-      "body": "As perguntas digitadas em Pergunte à Trixie são guardadas junto com a resposta, sem nada que identifique quem perguntou, para que as respostas mais comuns fiquem prontas para a próxima pessoa. A maioria das respostas vem direto das páginas deste site ou de respostas já salvas. Quando isso não basta, o texto da sua pergunta e trechos das páginas deste site são enviados a um provedor de IA externo, que escreve a resposta. Nenhum nome, conta, endereço ou outro dado pessoal é enviado junto. Por favor, não digite informações pessoais no chat. Cada pergunta e sua resposta também ficam guardadas por até um ano com um identificador aleatório da conversa, sem nada que identifique você, para vermos o que falta no site."
+      "body": "As perguntas digitadas em Pergunte à Trixie são guardadas junto com a resposta, sem nada que identifique quem perguntou, para que as respostas mais comuns fiquem prontas para a próxima pessoa. A maioria das respostas vem direto das páginas deste site ou de respostas já salvas. Quando isso não basta, o texto da sua pergunta e trechos das páginas deste site são enviados a um provedor de IA externo, que escreve a resposta. Nenhum nome, conta, endereço ou outro dado pessoal é enviado junto. Por favor, não digite informações pessoais no chat. Cada pergunta e sua resposta também ficam guardadas por até um ano com um identificador aleatório da conversa, sem nada que identifique você, para vermos o que falta no site. Você pode denunciar uma resposta; o motivo e a nota opcional ficam guardados com a pergunta, sem dados pessoais, então não escreva informações pessoais na nota."
     }
   },
   "about": {
@@ -2231,7 +2231,23 @@
     "placeholder": "Pergunte à {name} sobre Petit Planet…",
     "note": "Um ajudante automático escreve estas respostas a partir das páginas deste site, às vezes usando um serviço de IA externo. Ele pode errar, então confira as páginas indicadas.",
     "saved": "Como as perguntas são salvas",
-    "tooLong": "Uma pergunta pode ter até {count} caracteres."
+    "tooLong": "Uma pergunta pode ter até {count} caracteres.",
+    "report": {
+      "open": "Denunciar esta resposta",
+      "why": "O que está errado? (opcional)",
+      "reasons": {
+        "wrong": "Errada",
+        "missing": "Falta informação",
+        "off-topic": "Fora do assunto",
+        "other": "Outro"
+      },
+      "note": "Adicionar uma nota (opcional)",
+      "send": "Enviar",
+      "cancel": "Cancelar",
+      "done": "Denunciada, obrigado",
+      "limit": "Denúncias demais por agora. Tente mais tarde.",
+      "failed": "Não foi possível enviar. Tente de novo."
+    }
   },
   "catchRecords": {
     "title": "Maiores capturas",

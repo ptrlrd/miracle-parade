@@ -1,4 +1,4 @@
-import { isSitePath, safeSources, type AskReply, type AskSource } from "./ask-site";
+import { reportToken, isSitePath, safeSources, type AskReply, type AskSource } from "./ask-site";
 
 export const CHAT_KEEP = 20;
 export const CHAT_STORAGE_KEY = "mp-ask-thread";
@@ -35,6 +35,8 @@ export interface ChatMessage {
   text: string;
   sources: AskSource[];
   seconds: number;
+  report: string | null;
+  reported: boolean;
 }
 
 export interface AskHelper {
@@ -96,7 +98,7 @@ export function nextId(thread: readonly ChatMessage[]): number {
 
 export function addMessage(
   thread: readonly ChatMessage[],
-  message: Omit<ChatMessage, "id" | "sources" | "seconds"> & { sources?: AskSource[]; seconds?: number },
+  message: Pick<ChatMessage, "kind" | "text"> & { sources?: AskSource[]; seconds?: number; report?: string | null },
 ): ChatMessage[] {
   const next: ChatMessage = {
     id: nextId(thread),
@@ -104,6 +106,8 @@ export function addMessage(
     text: message.text,
     sources: message.sources ?? [],
     seconds: message.seconds ?? 0,
+    report: message.report ?? null,
+    reported: false,
   };
   return [...thread, next].slice(-CHAT_KEEP);
 }
@@ -112,11 +116,16 @@ export function supportExchange(thread: readonly ChatMessage[], asked: string): 
   return addMessage(addMessage(thread, { kind: "question", text: asked }), { kind: "support", text: "" });
 }
 
-export function replyMessage(reply: AskReply): Pick<ChatMessage, "kind" | "text" | "sources"> {
+export function markReported(thread: readonly ChatMessage[], id: number): ChatMessage[] {
+  return thread.map((message) => (message.id === id ? { ...message, reported: true } : message));
+}
+
+export function replyMessage(reply: AskReply): Pick<ChatMessage, "kind" | "text" | "sources" | "report"> {
   return {
     kind: reply.kind,
     text: reply.kind !== "resting" && reply.written ? reply.answer : "",
     sources: reply.kind === "answer" || reply.kind === "resting" ? reply.sources : [],
+    report: reply.report,
   };
 }
 
@@ -141,6 +150,8 @@ export function readThread(raw: string | null): ChatMessage[] {
       text: message.text,
       sources: safeSources(message.sources).filter((source) => isSitePath(source.href)),
       seconds: 0,
+      report: reportToken(message.report),
+      reported: message.reported === true,
     });
   }
   return thread.slice(-CHAT_KEEP);

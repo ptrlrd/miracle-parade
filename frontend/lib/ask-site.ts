@@ -1,6 +1,14 @@
 export const ASK_QUESTION_MAX = 300;
 
 export type AskKind = "answer" | "uncovered" | "declined" | "resting";
+export const ASK_REPORT_REASONS = ["wrong", "missing", "off-topic", "other"] as const;
+export type AskReportReason = (typeof ASK_REPORT_REASONS)[number];
+export const ASK_REPORT_NOTE_MAX = 300;
+const REPORT_TOKEN = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
+
+export function reportToken(value: unknown): string | null {
+  return typeof value === "string" && REPORT_TOKEN.test(value) ? value : null;
+}
 
 export interface AskSource {
   title: string;
@@ -14,6 +22,7 @@ export interface AskReply {
   cached: boolean;
   cooldown: number;
   written: boolean;
+  report: string | null;
 }
 
 export interface AskStatus {
@@ -62,6 +71,7 @@ export function readReply(data: unknown): AskReply | null {
     cached: raw.cached === true,
     cooldown,
     written: raw.kind === "answer" || raw.via === "model" || raw.via === "cache",
+    report: raw.kind === "resting" ? null : reportToken(raw.report),
   };
 }
 

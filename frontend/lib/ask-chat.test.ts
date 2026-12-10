@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  markReported,
   CHAT_KEEP,
   chatId,
   addMessage,
@@ -75,28 +76,28 @@ describe("the chat thread", () => {
 
   it("turns a reply into a message", () => {
     const sources = [{ title: "Koi", href: "/gallery/koi" }];
-    const base = { cached: false, cooldown: 5 };
-    expect(replyMessage({ ...base, kind: "answer", answer: "At night.", sources, written: true })).toEqual({
+    const base = { cached: false, cooldown: 5, report: null };
+    expect(replyMessage({ ...base, kind: "answer", answer: "At night.", sources, written: true })).toMatchObject({
       kind: "answer",
       text: "At night.",
       sources,
     });
-    expect(replyMessage({ ...base, kind: "uncovered", answer: "English text", sources: [], written: false })).toEqual({
+    expect(replyMessage({ ...base, kind: "uncovered", answer: "English text", sources: [], written: false })).toMatchObject({
       kind: "uncovered",
       text: "",
       sources: [],
     });
-    expect(replyMessage({ ...base, kind: "declined", answer: "Off my beat!", sources, written: true })).toEqual({
+    expect(replyMessage({ ...base, kind: "declined", answer: "Off my beat!", sources, written: true })).toMatchObject({
       kind: "declined",
       text: "Off my beat!",
       sources: [],
     });
-    expect(replyMessage({ ...base, kind: "uncovered", answer: "Not in my notes.", sources, written: true })).toEqual({
+    expect(replyMessage({ ...base, kind: "uncovered", answer: "Not in my notes.", sources, written: true })).toMatchObject({
       kind: "uncovered",
       text: "Not in my notes.",
       sources: [],
     });
-    expect(replyMessage({ ...base, kind: "resting", answer: "English text", sources, written: false })).toEqual({
+    expect(replyMessage({ ...base, kind: "resting", answer: "English text", sources, written: false })).toMatchObject({
       kind: "resting",
       text: "",
       sources,
@@ -122,13 +123,13 @@ describe("the chat thread", () => {
       { kind: "answer", text: 5 },
       null,
     ]);
-    expect(readThread(saved)).toEqual([
+    expect(readThread(saved)).toMatchObject([
       { id: 1, kind: "question", text: "where is the koi", sources: [], seconds: 0 },
       { id: 2, kind: "answer", text: "At night.", sources: [{ title: "Koi", href: "/gallery/koi" }], seconds: 0 },
     ]);
-    expect(readThread("not json")).toEqual([]);
-    expect(readThread('{"a":1}')).toEqual([]);
-    expect(readThread(null)).toEqual([]);
+    expect(readThread("not json")).toMatchObject([]);
+    expect(readThread('{"a":1}')).toMatchObject([]);
+    expect(readThread(null)).toMatchObject([]);
   });
 });
 
@@ -148,5 +149,24 @@ describe("the cooldown ring", () => {
     expect(chatId(null, () => "fresh-id-0001")).toBe("fresh-id-0001");
     expect(chatId("<script>", () => "fresh-id-0002")).toBe("fresh-id-0002");
     expect(chatId(null, () => "no")).toBeNull();
+  });
+});
+
+describe("reporting an answer", () => {
+  const token = "0f8fad5b-d9cb-469f-a165-70867728950e";
+
+  it("carries the report token from the reply to the message and back from storage", () => {
+    const reply = { kind: "answer" as const, answer: "At night.", sources: [], written: true, cached: false, cooldown: 0, report: token };
+    const thread = addMessage([], replyMessage(reply));
+    expect([thread[0].report, thread[0].reported]).toEqual([token, false]);
+    const sent = markReported(thread, thread[0].id);
+    expect(sent[0].reported).toBe(true);
+    const restored = readThread(JSON.stringify(sent));
+    expect([restored[0].report, restored[0].reported]).toEqual([token, true]);
+  });
+
+  it("drops a stored token that is not a token", () => {
+    const stored = JSON.stringify([{ kind: "answer", text: "x", report: "<script>", reported: "yes" }]);
+    expect(readThread(stored)[0]).toMatchObject({ report: null, reported: false });
   });
 });

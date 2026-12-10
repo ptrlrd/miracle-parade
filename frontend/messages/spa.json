@@ -1170,7 +1170,7 @@
     },
     "askSite": {
       "title": "Pregunta a Trixie",
-      "body": "Las preguntas escritas en Pregunta a Trixie se guardan junto con la respuesta, sin nada que identifique a quien pregunta, para que las respuestas habituales estén listas para la siguiente persona. La mayoría de las respuestas salen directamente de las páginas de este sitio o de respuestas guardadas antes. Cuando eso no basta, el texto de tu pregunta y extractos de las páginas de este sitio se envían a un proveedor de IA externo, que redacta la respuesta. No se envía con ello ningún nombre, cuenta, dirección ni otro dato personal. Por favor, no escribas información personal en el chat. Cada pregunta y su respuesta también se conservan hasta un año con un identificador aleatorio del chat, sin nada que te identifique, para que veamos qué le falta al sitio."
+      "body": "Las preguntas escritas en Pregunta a Trixie se guardan junto con la respuesta, sin nada que identifique a quien pregunta, para que las respuestas habituales estén listas para la siguiente persona. La mayoría de las respuestas salen directamente de las páginas de este sitio o de respuestas guardadas antes. Cuando eso no basta, el texto de tu pregunta y extractos de las páginas de este sitio se envían a un proveedor de IA externo, que redacta la respuesta. No se envía con ello ningún nombre, cuenta, dirección ni otro dato personal. Por favor, no escribas información personal en el chat. Cada pregunta y su respuesta también se conservan hasta un año con un identificador aleatorio del chat, sin nada que te identifique, para que veamos qué le falta al sitio. Puedes reportar una respuesta; el motivo y la nota opcional se guardan con esa pregunta, sin datos personales, así que no escribas información personal en la nota."
     }
   },
   "about": {
@@ -2231,7 +2231,23 @@
     "placeholder": "Pregunta a {name} sobre Petit Planet…",
     "note": "Un ayudante automático escribe estas respuestas a partir de las páginas de este sitio, a veces con un servicio de IA externo. Puede equivocarse, así que revisa las páginas enlazadas.",
     "saved": "Cómo se guardan las preguntas",
-    "tooLong": "Una pregunta puede tener hasta {count} caracteres."
+    "tooLong": "Una pregunta puede tener hasta {count} caracteres.",
+    "report": {
+      "open": "Reportar esta respuesta",
+      "why": "¿Qué está mal? (opcional)",
+      "reasons": {
+        "wrong": "Incorrecta",
+        "missing": "Falta información",
+        "off-topic": "Fuera de tema",
+        "other": "Otro"
+      },
+      "note": "Añadir una nota (opcional)",
+      "send": "Enviar",
+      "cancel": "Cancelar",
+      "done": "Reportada, gracias",
+      "limit": "Demasiados reportes por ahora. Inténtalo más tarde.",
+      "failed": "No se pudo enviar. Inténtalo de nuevo."
+    }
   },
   "catchRecords": {
     "title": "Mayores capturas",

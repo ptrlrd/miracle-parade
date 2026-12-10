@@ -8,6 +8,7 @@ import {
   ASK_LOG_KINDS,
   ASK_LOG_RANGES,
   ASK_LOG_VIAS,
+  ASK_REPORTS_CHANGED,
   askLogCsvHref,
   editorApi,
   type AskLogBoard,
@@ -33,6 +34,8 @@ export function AskLogPanel() {
   const [board, setBoard] = useState<AskLogBoard | "failed" | null>(null);
   const [open, setOpen] = useState<string | null>(null);
   const [chat, setChat] = useState<{ id: string; rows: AskLogRow[] } | null>(null);
+  const [showHandled, setShowHandled] = useState(false);
+  const [reloads, setReloads] = useState(0);
 
   useEffect(() => {
     let current = true;
@@ -47,7 +50,7 @@ export function AskLogPanel() {
     return () => {
       current = false;
     };
-  }, [filters]);
+  }, [filters, reloads]);
 
   const change = (next: Partial<AskLogFilters>) => setFilters((now) => ({ ...now, offset: 0, ...next }));
   const when = (at: string) =>
@@ -60,6 +63,48 @@ export function AskLogPanel() {
       .then((found) => setChat({ id, rows: found.rows }))
       .catch(() => setChat({ id, rows: [] }));
   }
+
+  function setHandled(id: string, handled: boolean) {
+    editorApi
+      .askReportHandled(id, handled)
+      .then(() => {
+        setReloads((count) => count + 1);
+        window.dispatchEvent(new Event(ASK_REPORTS_CHANGED));
+      })
+      .catch(() => setReloads((count) => count + 1));
+  }
+
+  const report = (row: AskLogRow) => (
+    <li key={row.id} className="flex flex-col gap-1.5 rounded-ctl bg-panel px-3 py-2">
+      <p className="font-extrabold break-words">{row.question}</p>
+      {row.answer && <p className="break-words whitespace-pre-line">{row.answer}</p>}
+      {row.sources.length > 0 && <p className="break-all text-muted">{row.sources.join(" · ")}</p>}
+      <p className="break-words">
+        <span className="rounded-full bg-panel-edge px-2 text-fine leading-5 font-extrabold">
+          {row.reportReason ? t(`reason.${row.reportReason as "wrong"}`) : t("noReason")}
+        </span>{" "}
+        {row.reportNote}
+      </p>
+      <p className="text-fine text-muted">
+        {[
+          row.reportedAt ? t("reportedAt", { time: when(row.reportedAt) }) : null,
+          row.handledAt ? t("handledAt", { time: when(row.handledAt) }) : null,
+          row.locale,
+          t(`kind.${row.kind}`),
+          t(`via.${row.via}`),
+        ]
+          .filter(Boolean)
+          .join(" · ")}
+      </p>
+      <button
+        type="button"
+        onClick={() => setHandled(row.id, row.handledAt === null)}
+        className={cn(buttonClasses({ variant: "secondary", size: "sm" }), "self-start")}
+      >
+        {row.handledAt === null ? t("handle") : t("reopen")}
+      </button>
+    </li>
+  );
 
   const groups = (rows: AskLogGroup[], empty: string) =>
     rows.length === 0 ? (
@@ -145,6 +190,33 @@ export function AskLogPanel() {
       {board === "failed" && <p role="alert">{t("failed")}</p>}
       {ready && totals && (
         <>
+          <div className="flex flex-col gap-2">
+            <h3 className="flex items-center gap-2">
+              {t("reported")}
+              {ready.reported.length > 0 && (
+                <span className="rounded-full bg-action px-2 font-sans text-fine leading-5 font-extrabold text-action-ink tabular-nums">
+                  {ready.reported.length}
+                </span>
+              )}
+            </h3>
+            <p className="max-w-[44rem] text-small text-muted">{t("reportedLead")}</p>
+            {ready.reported.length === 0 ? (
+              <p className="rounded-ctl bg-panel px-3 py-3 text-small text-muted">{t("reportedEmpty")}</p>
+            ) : (
+              <ul className="flex flex-col gap-2 text-small">{ready.reported.map(report)}</ul>
+            )}
+            {ready.handled.length > 0 && (
+              <button
+                type="button"
+                aria-expanded={showHandled}
+                onClick={() => setShowHandled(!showHandled)}
+                className={cn(buttonClasses({ variant: "quiet", size: "sm" }), "self-start")}
+              >
+                {showHandled ? t("hideHandled") : t("showHandled", { count: ready.handled.length })}
+              </button>
+            )}
+            {showHandled && <ul className="flex flex-col gap-2 text-small">{ready.handled.map(report)}</ul>}
+          </div>
           <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {[
               [t("totals.questions"), format.number(totals.questions)],
@@ -230,6 +302,14 @@ export function AskLogPanel() {
                     </option>
                   ))}
                 </select>
+              </label>
+              <label className="flex min-h-10 items-center gap-2 text-fine font-extrabold">
+                <input
+                  type="checkbox"
+                  checked={filters.reported === true}
+                  onChange={(event) => change({ reported: event.target.checked })}
+                />
+                {t("reportedOnly")}
               </label>
               <button type="submit" className={buttonClasses({ size: "sm" })}>
                 {t("apply")}
