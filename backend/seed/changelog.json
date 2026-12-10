@@ -6,6 +6,13 @@
       {
         "date": "2026-12-10",
         "title": {
+          "eng": "The flower breeding guide adds a second planting layout, with gaps inside the grid for the new color"
+        },
+        "href": "/guides/flower-breeding-cheat-sheet"
+      },
+      {
+        "date": "2026-12-10",
+        "title": {
           "eng": "Trixie now answers what drops a material, and the Drops table shows the Chalcocite Deposit and tells the two Stone Deposits apart"
         },
         "href": "/data/drops"
