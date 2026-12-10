@@ -1071,7 +1071,8 @@ def test_shop_price_edges_are_accepted(anon, stocked):
     assert market.shop_price_ceiling(300) == 600
 
 
-def test_the_board_sorts_shop_offers_cheapest_first(anon, db, stocked):
+def test_the_board_sorts_shop_offers_cheapest_first(anon, db, stocked, monkeypatch):
+    pin_turns(monkeypatch, reset_ago=timedelta(hours=1), prices_ago=timedelta(hours=1))
     prices = [("AAAA-1", 300), ("BBBB-2", None), ("CCCC-3", 150), ("DDDD-4", 150)]
     for index, (code, price) in enumerate(prices):
         item = {"id": "furniture.star-lamp", "price": price} if price else "furniture.star-lamp"
