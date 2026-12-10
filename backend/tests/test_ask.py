@@ -1476,3 +1476,50 @@ def test_only_admins_read_the_question_log(anon, login, make_bot, db, seeded, mo
     assert [line[4] for line in lines[1:]] == ["'=HYPERLINK(1)", "What is the capital of France?"]
     assert "hits" not in anon.get("/v1/retrieve", params={"q": "starlit koi"}).text
     assert anon.get("/v1/ask/log").status_code == 404
+
+
+def test_the_flower_guide_answers_how_to_breed_a_final_color(anon, db, seeded, model):
+    path = Path(__file__).parent.parent / "seed" / "guides.json"
+    import_data(db, json.loads(path.read_text(encoding="utf-8")))
+    db.commit()
+    for plant in ("Black Velvet Lily", "Black Velvet Lily Plant", "Black Velvet Lily Bud"):
+        import_data(
+            db,
+            {
+                "format": 1,
+                "entities": [
+                    {
+                        "key": "forage." + plant.lower().replace(" ", "-"),
+                        "kind": "forage",
+                        "visibility": "public",
+                        "name": {"eng": plant},
+                        "description": {"eng": "A black velvet lily, cultivated for its color."},
+                    }
+                ],
+            },
+        )
+    db.commit()
+    found = retrieval.retrieve(db, "how do I breed black velvet lilies", "eng")
+    guide = [
+        chunk for chunk, _score in found if chunk.path == "/guides/flower-breeding-cheat-sheet"
+    ]
+    assert guide and guide[0].title.endswith(": Black Velvet Lily")
+    assert (
+        "breed Teal with Teal for Mauve (full rows), then cross Mauve with Mauve" in guide[0].text
+    )
+    layout = retrieval.retrieve(db, "flower breeding layout checkerboard empty row", "eng")
+    assert any("Leave 1 empty row between groups" in chunk.text for chunk, _score in layout)
+    body = put(anon, "How do I breed Black Velvet Lilies?").json()
+    assert body["via"] == "model"
+    assert "/guides/flower-breeding-cheat-sheet" in [source["href"] for source in body["sources"]]
+    sent = model.calls[-1]["json"]["messages"][1]["content"]
+    assert "then cross Mauve with Mauve (full rows)" in sent
+    assert "Golden Yellow (checkerboard), a second-generation color you get along the way" in sent
+
+
+def test_plurals_and_ing_forms_match_their_base_word():
+    assert retrieval.tokens("breeding lilies and dishes") == ["breed", "lily", "dish"]
+    assert retrieval.tokens("selling gifts across glass") == ["sell", "gift", "across", "glass"]
+    assert retrieval.tokens("Moss ring this") == ["moss", "ring"]
+    assert retrieval.stem("geschenke") == "geschenke" and retrieval.stem("lirios") == "lirio"
+    assert retrieval.tokens("ユリの育て方") == retrieval.tokens("ユリの育て方")
