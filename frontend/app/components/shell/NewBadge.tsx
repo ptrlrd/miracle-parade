@@ -15,7 +15,7 @@ export function NewBadge({
       <span
         aria-hidden={decorative || undefined}
         className={cn(
-          "inline-flex shrink-0 items-center rounded-full bg-action px-1.5 py-0.5 font-display text-micro leading-none font-extrabold whitespace-nowrap text-action-ink",
+          "inline-flex shrink-0 items-center rounded-full bg-[var(--horn,var(--action))] px-1.5 py-0.5 font-display text-micro leading-none font-extrabold whitespace-nowrap text-[var(--horn-ink,var(--action-ink))]",
           className,
         )}
       >

@@ -177,7 +177,7 @@
   --ground-ink: #f5f8fc;
   --ground-muted: #b8c7d8;
   --ground-link: #ffffff;
-  --ground-accent: #f0c27a;
+  --ground-accent: #f5a8b8;
   --hero-shadow: 0 4px 0 rgba(6, 9, 16, 0.5);
   --ground-rule: #414d60;
   --ground-rule-strong: #b8c7d8;
@@ -218,6 +218,9 @@
   --highlight-ink: #12151c;
   --ask-badge: #c2416b;
   --ask-badge-ink: #ffffff;
+  --horn: #f5a8b8;
+  --horn-press: #ee8fa3;
+  --horn-ink: #12151c;
 
   --tag-notice: #d5e6f7;
   --tag-notice-ink: #1e5088;
@@ -232,37 +235,28 @@
   --scrim: #0b0e16;
 }
 
-:root[data-theme="trixie-kookoo"] {
-  --star-opacity: 0;
-}
-
 .kookoo-sky,
 .kookoo-big {
   display: none;
 }
-:root[data-theme="trixie-kookoo"] .kookoo-sky,
-:root[data-theme="trixie-flock"] .kookoo-sky {
+:root[data-theme="trixie"] .kookoo-sky {
   display: block;
   position: absolute;
-  inset: 4.75rem 0 auto;
+  inset: 0;
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
   color: color-mix(in srgb, var(--tile-blue) 30%, var(--ground));
   --kookoo-fill: var(--ground);
 }
-:root[data-theme="trixie-flock"] .kookoo-more {
-  display: none;
-}
-:root[data-theme^="trixie"] .kookoo-big {
+:root[data-theme="trixie"] .kookoo-big {
   display: block;
-  color: var(--panel-edge);
+  color: color-mix(in srgb, var(--panel-edge) 38%, var(--sheet));
   --kookoo-fill: var(--sheet);
 }
-@media (max-width: 639px) {
-  :root[data-theme="trixie-kookoo"] .kookoo-sky,
-  :root[data-theme="trixie-flock"] .kookoo-sky {
-    color: color-mix(in srgb, var(--tile-blue) 18%, var(--ground));
+@media (max-width: 1023px) {
+  :root[data-theme="trixie"] .kookoo-sky {
+    color: color-mix(in srgb, var(--tile-blue) 22%, var(--ground));
   }
 }
 :is(.mini-fill, .mini-line, .outline-main, .outline-detail, .line-only) {

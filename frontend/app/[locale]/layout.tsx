@@ -11,7 +11,7 @@ import { messagesFor } from "@/i18n/messages";
 import { jsonLd, shareImages } from "@/lib/seo";
 import { PlanetSync } from "@/app/components/account/PlanetSync";
 import { AskSite } from "@/app/components/shell/AskSite";
-import { KookooFlock } from "@/app/components/shell/Kookoo";
+import { KookooSky } from "@/app/components/shell/Kookoo";
 import { AnalyticsTag } from "@/app/components/analytics/AnalyticsTag";
 import { ConsentBar } from "@/app/components/analytics/ConsentBar";
 import { ASSETS_URL, SITE_ICON, SITE_URL } from "@/lib/site";
@@ -95,9 +95,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
         />
       </head>
       <body className="flex min-h-full flex-col">
-        <div aria-hidden className="kookoo-sky">
-          <KookooFlock className="mx-auto block h-auto w-full max-w-[88rem]" />
-        </div>
+        <KookooSky />
         <NextIntlClientProvider locale={locale} messages={messages} timeZone="UTC">
           <PlanetSync />
           {process.env.NODE_ENV === "production" && <AnalyticsTag />}

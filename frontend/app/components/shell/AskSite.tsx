@@ -349,12 +349,16 @@ export function AskSite() {
             </button>
           </header>
 
+          <div className="relative flex min-h-0 flex-1 flex-col">
+            {thread.length === 0 && (
+              <KookooBig className="kookoo-big pointer-events-none absolute bottom-2 left-1/2 h-auto w-36 -translate-x-1/2" />
+            )}
           <div
             ref={log}
             role="log"
             aria-live="polite"
             aria-label={t("thread", { name })}
-            className="flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto overscroll-contain px-3 py-3"
+            className="relative flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto overscroll-contain px-3 py-3"
           >
             <div className="flex items-end gap-2">
               <Face helper={helper} className="size-7 flex-none" />
@@ -387,7 +391,6 @@ export function AskSite() {
                 </li>
               </ul>
             )}
-            {thread.length === 0 && <KookooBig className="kookoo-big mx-auto mt-auto h-auto w-28 flex-none sm:w-24" />}
             {thread.map((message) => {
               if (message.kind === "question") {
                 return (
@@ -460,6 +463,7 @@ export function AskSite() {
                 </p>
               </div>
             )}
+          </div>
           </div>
 
           <form onSubmit={submit} noValidate className="flex flex-none items-end gap-2 border-t-[3px] border-dotted border-line px-3 pt-2.5">
