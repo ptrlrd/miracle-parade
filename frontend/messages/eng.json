@@ -215,6 +215,78 @@
         "last": "Last asked"
       },
       "split": "Answered from the site's own data {notes} times, from saved answers {cache} times, by the model {model} times."
+    },
+    "askLog": {
+      "title": "Ask Trixie: question log",
+      "lead": "Every question as typed, with the answer given. Nothing identifies the asker; turns of one chat share a random id. Rows are deleted after {days} days.",
+      "range": "Period",
+      "ranges": {
+        "1": "Today",
+        "7": "7 days",
+        "30": "30 days"
+      },
+      "loading": "Loading the log…",
+      "failed": "The log could not be loaded.",
+      "empty": "Nothing in this period.",
+      "none": "none",
+      "ms": "{ms} ms",
+      "totals": {
+        "questions": "Questions",
+        "chats": "Chats",
+        "modelCalls": "Model calls (estimate)",
+        "support": "Support box taps",
+        "median": "Median response",
+        "slowest": "Slowest response",
+        "medianModel": "Median helper call",
+        "medianUpstream": "Median model time",
+        "medianOwn": "Median own time on model answers",
+        "reasoning": "Reasoning tokens"
+      },
+      "byVia": "Answered by:",
+      "byKind": "Outcome:",
+      "via": {
+        "notes": "notes",
+        "cache": "saved",
+        "model": "model",
+        "none": "nothing"
+      },
+      "kind": {
+        "answer": "answered",
+        "uncovered": "not covered",
+        "declined": "declined",
+        "resting": "model down",
+        "error": "error",
+        "support": "support"
+      },
+      "gaps": "Gaps",
+      "gapsLead": "Questions the site did not cover, declined or failed on, and model answers whose best page scored under {score}. Newest first.",
+      "gapsEmpty": "No gaps in this period.",
+      "mostAsked": "Most asked",
+      "recent": "Recent questions",
+      "search": "Search questions",
+      "any": "Any",
+      "apply": "Apply",
+      "csv": "Download CSV",
+      "supportTap": "(support box tapped)",
+      "wholeChat": "Show the whole chat",
+      "newer": "Newer",
+      "older": "Older",
+      "score": "score {score}",
+      "total": "total {time}",
+      "model": "helper {time}",
+      "upstream": "model {time}",
+      "reasoning": "{count} reasoning tokens",
+      "cols": {
+        "time": "Time",
+        "question": "Question",
+        "locale": "Language",
+        "count": "Asked",
+        "what": "What happened",
+        "last": "Last asked",
+        "kind": "Outcome",
+        "via": "Answered by",
+        "ms": "Response"
+      }
     }
   },
   "news": {
@@ -1269,7 +1341,7 @@
     },
     "askSite": {
       "title": "Ask Trixie",
-      "body": "Questions typed into Ask Trixie are stored without anything that identifies the asker, together with the answer, so common answers are ready for the next person. Your question and matching passages of this site are sent to a helper program run by the site, not to an outside company."
+      "body": "Questions typed into Ask Trixie are stored without anything that identifies the asker, together with the answer, so common answers are ready for the next person. Most answers come straight from this site's pages or from saved earlier answers. When those cannot answer, the text of your question and excerpts from this site's pages are sent to an outside AI provider (Z.ai), which writes the answer. No name, account, address or other personal details are sent with it. Please do not type personal information into the chat. Each question and its answer are also kept for up to 90 days with a random id for the chat, and nothing that identifies you, so we can see what the site is missing."
     },
     "api": {
       "title": "Rate limits",
@@ -1277,7 +1349,7 @@
     },
     "none": {
       "title": "Sharing",
-      "body": "We do not sell anything about you. Visitor statistics are processed by Google as described above, and only when analytics is on; nothing else is shared with anyone."
+      "body": "We do not sell anything about you. Visitor statistics are processed by Google as described above, and only when analytics is on. Questions Trixie cannot answer from the site are sent to the AI provider (Z.ai) as described in the Ask Trixie section. Nothing else is shared with anyone."
     },
     "removal": {
       "title": "Removal",
@@ -2340,7 +2412,8 @@
     "send": "Send",
     "label": "Your question",
     "placeholder": "Ask {name} about Petit Planet…",
-    "note": "An automated helper writes these answers from this site's pages. It can be wrong, so check the linked pages.",
+    "note": "An automated helper writes these answers from this site's pages, sometimes using an outside AI service. It can be wrong, so check the linked pages.",
+    "saved": "How questions are saved",
     "tooLong": "A question can be up to {count} characters."
   },
   "catchRecords": {

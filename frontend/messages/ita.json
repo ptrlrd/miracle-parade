@@ -1124,7 +1124,7 @@
     },
     "none": {
       "title": "Condivisione",
-      "body": "Non vendiamo nulla che ti riguardi. Le statistiche sui visitatori vengono elaborate da Google come descritto sopra, e solo quando le statistiche sono attive; nient'altro viene condiviso con nessuno."
+      "body": "Non vendiamo nulla che ti riguardi. Le statistiche sui visitatori vengono elaborate da Google come descritto sopra, e solo quando le statistiche sono attive. Le domande a cui Trixie non può rispondere a partire dal sito vengono inviate al fornitore di IA (Z.ai), come descritto nella sezione Chiedi a Trixie. Nient'altro viene condiviso con nessuno."
     },
     "removal": {
       "title": "Cancellazione",
@@ -1160,7 +1160,7 @@
     },
     "askSite": {
       "title": "Chiedi a Trixie",
-      "body": "Le domande scritte in Chiedi a Trixie vengono conservate insieme alla risposta, senza nulla che identifichi chi le pone, così le risposte più comuni sono pronte per la persona successiva. La tua domanda e i passaggi corrispondenti di questo sito vengono inviati a un programma di assistenza gestito dal sito, non a un'azienda esterna."
+      "body": "Le domande scritte in Chiedi a Trixie vengono conservate insieme alla risposta, senza nulla che identifichi chi le pone, così le risposte più comuni sono pronte per la persona successiva. La maggior parte delle risposte arriva direttamente dalle pagine di questo sito o da risposte già salvate. Quando non bastano, il testo della tua domanda ed estratti delle pagine di questo sito vengono inviati a un fornitore di IA esterno (Z.ai), che scrive la risposta. Non vengono inviati nome, account, indirizzo o altri dati personali. Non scrivere informazioni personali nella chat. Ogni domanda e la sua risposta vengono inoltre conservate fino a 90 giorni con un identificativo casuale della chat, senza nulla che ti identifichi, così vediamo cosa manca al sito."
     }
   },
   "about": {
@@ -2219,7 +2219,8 @@
     "send": "Invia",
     "label": "La tua domanda",
     "placeholder": "Chiedi a {name} di Petit Planet…",
-    "note": "Queste risposte sono scritte da un assistente automatico a partire dalle pagine di questo sito. Può sbagliare, quindi controlla le pagine collegate.",
+    "note": "Un assistente automatico scrive queste risposte a partire dalle pagine di questo sito, a volte con un servizio di IA esterno. Può sbagliare: controlla le pagine collegate.",
+    "saved": "Come vengono salvate le domande",
     "tooLong": "Una domanda può avere fino a {count} caratteri."
   },
   "catchRecords": {

@@ -174,7 +174,20 @@ export async function askSiteStatus(): Promise<AskStatus | null> {
   }
 }
 
-export async function askSiteQuestion(question: string, lang: string): Promise<AskOutcome> {
+export function askSiteSupport(lang: string, chat: string | null): void {
+  const headers: Record<string, string> = { "content-type": "application/json" };
+  if (csrfToken) headers["x-csrf-token"] = csrfToken;
+  void fetch("/api/editor/ask/support", {
+    method: "POST",
+    headers,
+    credentials: "same-origin",
+    cache: "no-store",
+    keepalive: true,
+    body: JSON.stringify(chat ? { lang, chat } : { lang }),
+  }).catch(() => undefined);
+}
+
+export async function askSiteQuestion(question: string, lang: string, chat: string | null = null): Promise<AskOutcome> {
   const headers: Record<string, string> = {
     accept: "application/json",
     "content-type": "application/json",
@@ -186,7 +199,7 @@ export async function askSiteQuestion(question: string, lang: string): Promise<A
       headers,
       credentials: "same-origin",
       cache: "no-store",
-      body: JSON.stringify({ question, lang }),
+      body: JSON.stringify(chat ? { question, lang, chat } : { question, lang }),
     });
     const data: unknown = await response.json().catch(() => null);
     if (response.status === 429) {
@@ -296,6 +309,78 @@ export interface AskVia {
   notes: number;
   cache: number;
   model: number;
+}
+
+export const ASK_LOG_RANGES = [1, 7, 30] as const;
+export const ASK_LOG_KINDS = ["answer", "uncovered", "declined", "resting", "error", "support"] as const;
+export const ASK_LOG_VIAS = ["notes", "cache", "model", "none"] as const;
+export type AskLogKind = (typeof ASK_LOG_KINDS)[number];
+export type AskLogVia = (typeof ASK_LOG_VIAS)[number];
+
+export interface AskLogFilters {
+  days: (typeof ASK_LOG_RANGES)[number];
+  q: string;
+  kind: string;
+  via: string;
+  lang: string;
+  offset: number;
+}
+
+export interface AskLogRow {
+  id: string;
+  at: string;
+  question: string;
+  locale: string;
+  kind: AskLogKind;
+  via: AskLogVia;
+  answer: string;
+  sources: string[];
+  score: number | null;
+  ms: number;
+  modelMs: number | null;
+  upstreamMs: number | null;
+  reasoningTokens: number | null;
+  chat: string | null;
+}
+
+export interface AskLogGroup {
+  question: string;
+  locale: string;
+  count: number;
+  last: string;
+  kinds: Record<string, number>;
+  via: Record<AskLogVia, number>;
+  lowestScore: number | null;
+}
+
+export interface AskLogBoard {
+  days: number;
+  keepDays: number;
+  lowScore: number;
+  totals: {
+    questions: number;
+    chats: number;
+    support: number;
+    via: Record<AskLogVia, number>;
+    kind: Record<string, number>;
+    medianMs: number | null;
+    slowestMs: number | null;
+    modelCalls: number;
+    medianModelMs: number | null;
+    medianUpstreamMs: number | null;
+    medianOwnMs: number | null;
+    reasoningTokens: number;
+  };
+  gaps: AskLogGroup[];
+  mostAsked: AskLogGroup[];
+  recent: AskLogRow[];
+  more: boolean;
+  offset: number;
+  locales: string[];
+}
+
+export function askLogCsvHref(filters: AskLogFilters): string {
+  return `/api/editor/ask/log.csv${query({ ...filters, offset: undefined })}`;
 }
 
 export interface AskedQuestionRow {
@@ -485,6 +570,9 @@ export const editorApi = {
   deleteFriendCard: () => call<{ card: null }>("POST", "/api/editor/friends/mine/delete"),
   removeFriendCard: (cardId: string) =>
     call<{ removed: string }>("POST", `/api/editor/friends/cards/${enc(cardId)}/remove`),
+  askLog: (filters: AskLogFilters) => call<AskLogBoard>("GET", `/api/editor/ask/log${query({ ...filters })}`),
+  askLogChat: (chat: string) =>
+    call<{ chat: string; rows: AskLogRow[] }>("GET", `/api/editor/ask/log/chat/${enc(chat)}`),
   askTop: () =>
     call<{ enabled: boolean; via?: AskVia; questions: AskedQuestionRow[] }>("GET", "/api/editor/ask/top"),
   questions: (params: { q?: string; offset?: number } = {}) =>

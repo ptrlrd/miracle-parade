@@ -1124,7 +1124,7 @@
     },
     "none": {
       "title": "Berbagi data",
-      "body": "Kami tidak menjual apa pun tentang dirimu. Statistik pengunjung diproses oleh Google seperti dijelaskan di atas, dan hanya saat analitik menyala; tidak ada hal lain yang dibagikan kepada siapa pun."
+      "body": "Kami tidak menjual apa pun tentang dirimu. Statistik pengunjung diproses oleh Google seperti dijelaskan di atas, dan hanya saat analitik menyala. Pertanyaan yang tidak bisa dijawab Trixie dari situs ini dikirim ke penyedia AI (Z.ai) seperti dijelaskan di bagian Tanya Trixie. Tidak ada hal lain yang dibagikan kepada siapa pun."
     },
     "removal": {
       "title": "Penghapusan",
@@ -1160,7 +1160,7 @@
     },
     "askSite": {
       "title": "Tanya Trixie",
-      "body": "Pertanyaan yang diketik di Tanya Trixie disimpan bersama jawabannya tanpa apa pun yang mengenali penanya, agar jawaban umum siap untuk orang berikutnya. Pertanyaanmu dan bagian situs yang cocok dikirim ke program pembantu yang dijalankan situs ini, bukan ke perusahaan luar."
+      "body": "Pertanyaan yang diketik di Tanya Trixie disimpan bersama jawabannya tanpa apa pun yang mengenali penanya, agar jawaban umum siap untuk orang berikutnya. Sebagian besar jawaban berasal langsung dari halaman situs ini atau dari jawaban yang sudah tersimpan. Jika itu tidak cukup, teks pertanyaanmu dan kutipan dari halaman situs ini dikirim ke penyedia AI luar (Z.ai) yang menulis jawabannya. Nama, akun, alamat, atau data pribadi lain tidak ikut dikirim. Mohon jangan mengetik informasi pribadi di obrolan. Setiap pertanyaan dan jawabannya juga disimpan hingga 90 hari dengan ID acak untuk obrolan itu, tanpa apa pun yang mengenali kamu, agar kami tahu apa yang masih kurang di situs."
     }
   },
   "about": {
@@ -2219,7 +2219,8 @@
     "send": "Kirim",
     "label": "Pertanyaanmu",
     "placeholder": "Tanya {name} tentang Petit Planet…",
-    "note": "Jawaban ini ditulis pembantu otomatis dari halaman situs ini. Jawabannya bisa keliru, jadi periksa halaman yang ditautkan.",
+    "note": "Pembantu otomatis menulis jawaban ini dari halaman situs ini, kadang dengan layanan AI luar. Jawabannya bisa keliru, jadi periksa halaman yang ditautkan.",
+    "saved": "Cara pertanyaan disimpan",
     "tooLong": "Pertanyaan maksimal {count} karakter."
   },
   "catchRecords": {

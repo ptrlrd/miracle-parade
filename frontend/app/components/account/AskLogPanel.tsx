@@ -1,0 +1,331 @@
+"use client";
+
+import { Fragment, useEffect, useState } from "react";
+import { useFormatter, useTranslations } from "next-intl";
+import { buttonClasses, chipClasses } from "@/app/components/ui/Button";
+import { cn } from "@/lib/cn";
+import {
+  ASK_LOG_KINDS,
+  ASK_LOG_RANGES,
+  ASK_LOG_VIAS,
+  askLogCsvHref,
+  editorApi,
+  type AskLogBoard,
+  type AskLogFilters,
+  type AskLogGroup,
+  type AskLogRow,
+} from "@/lib/editor-api";
+
+const CELL = "border-b border-line px-2 py-1 align-top";
+const HEAD = "border-b-2 border-line px-2 py-1 text-left font-extrabold";
+const FIELD =
+  "min-h-10 rounded-ctl border-2 border-line bg-paper px-2.5 text-small text-ink hover:border-line-strong";
+
+function share(part: number, whole: number): string {
+  return whole > 0 ? `${Math.round((part / whole) * 100)}%` : "0%";
+}
+
+export function AskLogPanel() {
+  const t = useTranslations("account.askLog");
+  const format = useFormatter();
+  const [filters, setFilters] = useState<AskLogFilters>({ days: 7, q: "", kind: "", via: "", lang: "", offset: 0 });
+  const [typed, setTyped] = useState("");
+  const [board, setBoard] = useState<AskLogBoard | "failed" | null>(null);
+  const [open, setOpen] = useState<string | null>(null);
+  const [chat, setChat] = useState<{ id: string; rows: AskLogRow[] } | null>(null);
+
+  useEffect(() => {
+    let current = true;
+    editorApi
+      .askLog(filters)
+      .then((found) => {
+        if (current) setBoard(found);
+      })
+      .catch(() => {
+        if (current) setBoard("failed");
+      });
+    return () => {
+      current = false;
+    };
+  }, [filters]);
+
+  const change = (next: Partial<AskLogFilters>) => setFilters((now) => ({ ...now, offset: 0, ...next }));
+  const when = (at: string) =>
+    format.dateTime(new Date(at), { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+  const time = (ms: number | null) => (ms === null ? t("none") : t("ms", { ms: format.number(ms) }));
+
+  function showChat(id: string) {
+    editorApi
+      .askLogChat(id)
+      .then((found) => setChat({ id, rows: found.rows }))
+      .catch(() => setChat({ id, rows: [] }));
+  }
+
+  const groups = (rows: AskLogGroup[], empty: string) =>
+    rows.length === 0 ? (
+      <p className="rounded-ctl bg-panel px-3 py-3 text-small text-muted">{empty}</p>
+    ) : (
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[32rem] border-collapse text-small tabular-nums">
+          <thead>
+            <tr>
+              {[t("cols.question"), t("cols.locale"), t("cols.count"), t("cols.what"), t("cols.last")].map((head) => (
+                <th key={head} scope="col" className={HEAD}>
+                  {head}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={`${row.locale}:${row.question}`}>
+                <td className={cn(CELL, "break-words")}>{row.question}</td>
+                <td className={CELL}>{row.locale}</td>
+                <td className={CELL}>{format.number(row.count)}</td>
+                <td className={CELL}>
+                  {[
+                    ...Object.entries(row.kinds).map(([kind, count]) => `${t(`kind.${kind as "answer"}`)} ${count}`),
+                    ...ASK_LOG_VIAS.filter((via) => row.via[via] > 0).map((via) => `${t(`via.${via}`)} ${row.via[via]}`),
+                    ...(row.lowestScore === null ? [] : [t("score", { score: format.number(Math.round(row.lowestScore)) })]),
+                  ].join(" · ")}
+                </td>
+                <td className={CELL}>{when(row.last)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    );
+
+  const exchange = (row: AskLogRow) => (
+    <div className="flex flex-col gap-1.5 rounded-ctl bg-panel px-3 py-2">
+      <p className="font-extrabold break-words">{row.question || t("supportTap")}</p>
+      {row.answer && <p className="break-words whitespace-pre-line">{row.answer}</p>}
+      {row.sources.length > 0 && <p className="break-all text-muted">{row.sources.join(" · ")}</p>}
+      <p className="text-fine text-muted">
+        {[
+          when(row.at),
+          t(`kind.${row.kind}`),
+          t(`via.${row.via}`),
+          row.score === null ? null : t("score", { score: format.number(Math.round(row.score)) }),
+          t("total", { time: time(row.ms) }),
+          row.modelMs === null ? null : t("model", { time: time(row.modelMs) }),
+          row.upstreamMs === null ? null : t("upstream", { time: time(row.upstreamMs) }),
+          row.reasoningTokens === null ? null : t("reasoning", { count: format.number(row.reasoningTokens) }),
+        ]
+          .filter(Boolean)
+          .join(" · ")}
+      </p>
+    </div>
+  );
+
+  const ready = board && board !== "failed" ? board : null;
+  const totals = ready?.totals;
+
+  return (
+    <section className="flex flex-col gap-4">
+      <div>
+        <h2>{t("title")}</h2>
+        <p className="mt-1 max-w-[44rem] text-small text-muted">{t("lead", { days: ready?.keepDays ?? 90 })}</p>
+      </div>
+      <div className="flex flex-wrap gap-1.5" role="group" aria-label={t("range")}>
+        {ASK_LOG_RANGES.map((days) => (
+          <button
+            key={days}
+            type="button"
+            aria-pressed={filters.days === days}
+            onClick={() => change({ days })}
+            className={chipClasses({ pressed: filters.days === days, roomy: true })}
+          >
+            {t(`ranges.${days}`)}
+          </button>
+        ))}
+      </div>
+      {board === null && <p role="status">{t("loading")}</p>}
+      {board === "failed" && <p role="alert">{t("failed")}</p>}
+      {ready && totals && (
+        <>
+          <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {[
+              [t("totals.questions"), format.number(totals.questions)],
+              [t("totals.chats"), format.number(totals.chats)],
+              [t("totals.modelCalls"), format.number(totals.modelCalls)],
+              [t("totals.support"), format.number(totals.support)],
+              [t("totals.median"), time(totals.medianMs)],
+              [t("totals.slowest"), time(totals.slowestMs)],
+              [t("totals.medianModel"), time(totals.medianModelMs)],
+              [t("totals.medianUpstream"), time(totals.medianUpstreamMs)],
+              [t("totals.medianOwn"), time(totals.medianOwnMs)],
+              [t("totals.reasoning"), format.number(totals.reasoningTokens)],
+            ].map(([label, value]) => (
+              <div key={label} className="rounded-ctl bg-panel px-3 py-2">
+                <dt className="text-fine text-muted">{label}</dt>
+                <dd className="font-display text-lead font-extrabold tabular-nums">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="text-small tabular-nums">
+            {t("byVia")}{" "}
+            {ASK_LOG_VIAS.map((via) => `${t(`via.${via}`)} ${share(totals.via[via], totals.questions)}`).join(" · ")}
+          </p>
+          <p className="text-small tabular-nums">
+            {t("byKind")}{" "}
+            {ASK_LOG_KINDS.filter((kind) => kind !== "support")
+              .map((kind) => `${t(`kind.${kind}`)} ${share(totals.kind[kind] ?? 0, totals.questions)}`)
+              .join(" · ")}
+          </p>
+
+          <div className="flex flex-col gap-2">
+            <h3>{t("gaps")}</h3>
+            <p className="max-w-[44rem] text-small text-muted">{t("gapsLead", { score: ready.lowScore })}</p>
+            {groups(ready.gaps, t("gapsEmpty"))}
+          </div>
+          <div className="flex flex-col gap-2">
+            <h3>{t("mostAsked")}</h3>
+            {groups(ready.mostAsked, t("empty"))}
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <h3>{t("recent")}</h3>
+            <form
+              className="flex flex-wrap items-end gap-2"
+              onSubmit={(event) => {
+                event.preventDefault();
+                change({ q: typed.trim() });
+              }}
+            >
+              <label className="flex min-w-[12rem] flex-1 flex-col gap-1 text-fine font-extrabold">
+                {t("search")}
+                <input value={typed} maxLength={100} onChange={(event) => setTyped(event.target.value)} className={FIELD} />
+              </label>
+              <label className="flex flex-col gap-1 text-fine font-extrabold">
+                {t("cols.kind")}
+                <select value={filters.kind} onChange={(event) => change({ kind: event.target.value })} className={FIELD}>
+                  <option value="">{t("any")}</option>
+                  {ASK_LOG_KINDS.map((kind) => (
+                    <option key={kind} value={kind}>
+                      {t(`kind.${kind}`)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="flex flex-col gap-1 text-fine font-extrabold">
+                {t("cols.via")}
+                <select value={filters.via} onChange={(event) => change({ via: event.target.value })} className={FIELD}>
+                  <option value="">{t("any")}</option>
+                  {ASK_LOG_VIAS.map((via) => (
+                    <option key={via} value={via}>
+                      {t(`via.${via}`)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="flex flex-col gap-1 text-fine font-extrabold">
+                {t("cols.locale")}
+                <select value={filters.lang} onChange={(event) => change({ lang: event.target.value })} className={FIELD}>
+                  <option value="">{t("any")}</option>
+                  {ready.locales.map((locale) => (
+                    <option key={locale} value={locale}>
+                      {locale}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <button type="submit" className={buttonClasses({ size: "sm" })}>
+                {t("apply")}
+              </button>
+              <a href={askLogCsvHref(filters)} className={buttonClasses({ variant: "secondary", size: "sm" })}>
+                {t("csv")}
+              </a>
+            </form>
+            {ready.recent.length === 0 ? (
+              <p className="rounded-ctl bg-panel px-3 py-3 text-small text-muted">{t("empty")}</p>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[36rem] border-collapse text-small tabular-nums">
+                  <thead>
+                    <tr>
+                      {[t("cols.time"), t("cols.question"), t("cols.locale"), t("cols.kind"), t("cols.via"), t("cols.ms")].map(
+                        (head) => (
+                          <th key={head} scope="col" className={HEAD}>
+                            {head}
+                          </th>
+                        ),
+                      )}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {ready.recent.map((row) => (
+                      <Fragment key={row.id}>
+                        <tr>
+                          <td className={cn(CELL, "whitespace-nowrap")}>{when(row.at)}</td>
+                          <td className={cn(CELL, "break-words")}>
+                            <button
+                              type="button"
+                              aria-expanded={open === row.id}
+                              onClick={() => {
+                                setOpen(open === row.id ? null : row.id);
+                                setChat(null);
+                              }}
+                              className="link cursor-pointer text-left font-bold"
+                            >
+                              {row.question || t("supportTap")}
+                            </button>
+                          </td>
+                          <td className={CELL}>{row.locale}</td>
+                          <td className={CELL}>{t(`kind.${row.kind}`)}</td>
+                          <td className={CELL}>{t(`via.${row.via}`)}</td>
+                          <td className={CELL}>{time(row.ms)}</td>
+                        </tr>
+                        {open === row.id && (
+                          <tr>
+                            <td colSpan={6} className="border-b border-line px-2 py-2">
+                              <div className="flex flex-col gap-2">
+                                {chat?.id === row.chat && chat.rows.length > 0
+                                  ? chat.rows.map((turn) => <Fragment key={turn.id}>{exchange(turn)}</Fragment>)
+                                  : exchange(row)}
+                                {row.chat && chat?.id !== row.chat && (
+                                  <button
+                                    type="button"
+                                    onClick={() => showChat(row.chat as string)}
+                                    className={cn(buttonClasses({ variant: "secondary", size: "sm" }), "self-start")}
+                                  >
+                                    {t("wholeChat")}
+                                  </button>
+                                )}
+                              </div>
+                            </td>
+                          </tr>
+                        )}
+                      </Fragment>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+            <div className="flex gap-2">
+              {filters.offset > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setFilters((now) => ({ ...now, offset: Math.max(0, now.offset - 50) }))}
+                  className={buttonClasses({ variant: "secondary", size: "sm" })}
+                >
+                  {t("newer")}
+                </button>
+              )}
+              {ready.more && (
+                <button
+                  type="button"
+                  onClick={() => setFilters((now) => ({ ...now, offset: now.offset + 50 }))}
+                  className={buttonClasses({ variant: "secondary", size: "sm" })}
+                >
+                  {t("older")}
+                </button>
+              )}
+            </div>
+          </div>
+        </>
+      )}
+    </section>
+  );
+}

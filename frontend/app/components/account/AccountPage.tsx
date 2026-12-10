@@ -11,6 +11,7 @@ import { cn } from "@/lib/cn";
 import { CollectionList } from "./CollectionList";
 import type { Wardrobe } from "@/app/components/character/PiecePicker";
 import { MyCharacterPanel } from "./MyCharacterPanel";
+import { AskLogPanel } from "./AskLogPanel";
 import { AskStatsPanel } from "./AskStatsPanel";
 import { MarketAdminPanel } from "./MarketAdminPanel";
 import { PlayerForm } from "./PlayerForm";
@@ -166,6 +167,7 @@ export function AccountPage({
               {tab === ADMIN_TAB && (
                 <div className="flex flex-col gap-6">
                   <SiteStatsPanel />
+                  <AskLogPanel />
                   <AskStatsPanel />
                 </div>
               )}

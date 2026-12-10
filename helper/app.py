@@ -287,6 +287,8 @@ async def completions(request: web.Request) -> web.Response:
     usage = (
         data.get("usage") if isinstance(data, dict) and isinstance(data.get("usage"), dict) else {}
     )
+    details = usage.get("completion_tokens_details")
+    reasoning = details.get("reasoning_tokens") if isinstance(details, dict) else None
     log(
         "answered",
         status=200,
@@ -302,10 +304,11 @@ async def completions(request: web.Request) -> web.Response:
         answer_chars=len(text),
         prompt_tokens=usage.get("prompt_tokens"),
         completion_tokens=usage.get("completion_tokens"),
-        reasoning_tokens=(usage.get("completion_tokens_details") or {}).get("reasoning_tokens")
-        if isinstance(usage.get("completion_tokens_details"), dict)
-        else None,
+        reasoning_tokens=reasoning,
     )
+    timing = {"X-Upstream-Ms": str(upstream_ms)}
+    if isinstance(reasoning, int) and not isinstance(reasoning, bool) and reasoning >= 0:
+        timing["X-Reasoning-Tokens"] = str(reasoning)
     return web.json_response(
         {
             "id": str(data.get("id") or "") if isinstance(data, dict) else "",
@@ -319,7 +322,8 @@ async def completions(request: web.Request) -> web.Response:
                 }
             ],
             "usage": usage,
-        }
+        },
+        headers=timing,
     )
 
 

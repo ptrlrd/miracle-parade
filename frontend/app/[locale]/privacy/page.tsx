@@ -28,7 +28,7 @@ export default async function PrivacyPage() {
         </header>
         <dl className="mt-6 flex max-w-[72ch] flex-col gap-4">
           {POINTS.map((key) => (
-            <div key={key}>
+            <div key={key} id={key} className="scroll-mt-24">
               <dt className="font-extrabold">{t(`${key}.title`)}</dt>
               <dd className="mt-1">
                 {t(`${key}.body`)}

@@ -414,3 +414,15 @@ async def test_logs_carry_no_key_question_or_image(helper, upstream, caplog):
     text = caplog.text
     for secret in (KEY, TOKEN, "secret koi", "QUJD", "Koi swim", "hidden plan", "wrong"):
         assert secret not in text
+
+
+async def test_the_answer_carries_the_upstream_time_and_reasoning_tokens(helper, upstream):
+    client = await helper()
+    plain = await client.post("/v1/chat/completions", json=TEXT, headers=AUTH)
+    assert plain.headers["X-Upstream-Ms"].isdigit() and "X-Reasoning-Tokens" not in plain.headers
+    upstream.reply = {
+        **upstream.reply,
+        "usage": {"completion_tokens": 40, "completion_tokens_details": {"reasoning_tokens": 28}},
+    }
+    thought = await client.post("/v1/chat/completions", json=TEXT, headers=AUTH)
+    assert thought.headers["X-Reasoning-Tokens"] == "28"
