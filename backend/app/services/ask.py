@@ -13,7 +13,8 @@ from sqlalchemy.orm import Session
 
 from app.config import Settings, get_settings
 from app.db import SessionLocal
-from app.models import AskedQuestion
+from app.models import AskedQuestion, Entity
+from app.serialize import public_condition
 from app.services import retrieval
 from app.services.editing import Actor, Invalid
 from app.services.stats import require_admin
@@ -25,6 +26,8 @@ COOLDOWN_SECONDS = 60
 ANSWER_MAX = 1200
 MODEL_TOKENS = 400
 WARM_QUESTIONS = 5
+HELPER_SLUG = "trixie"
+EXAMPLES = {"neighbor": "neighbor.1007", "creature": "critter.41001"}
 TOP_LIMIT = 50
 VISITORS_KEPT = 20_000
 UNCOVERED = "I can only answer questions about Petit Planet that the site covers."
@@ -65,6 +68,25 @@ class ModelError(Exception):
 
 def enabled(settings: Settings | None = None) -> bool:
     return bool((settings or get_settings()).ask_url.strip())
+
+
+def helper(session: Session) -> dict[str, Any]:
+    found = session.scalar(
+        select(Entity).where(
+            Entity.kind == "neighbor", Entity.slug == HELPER_SLUG, public_condition()
+        )
+    )
+    names = dict(
+        session.execute(
+            select(Entity.key, Entity.name).where(
+                Entity.key.in_(EXAMPLES.values()), public_condition()
+            )
+        ).all()
+    )
+    return {
+        "helper": {"slug": found.slug, "name": found.name, "icon": found.icon} if found else None,
+        "examples": {label: names[key] for label, key in EXAMPLES.items() if names.get(key)},
+    }
 
 
 def normalize(question: str) -> str:

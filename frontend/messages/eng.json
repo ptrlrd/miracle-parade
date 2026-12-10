@@ -1265,8 +1265,8 @@
       "body": "If you use the /collection command of Mobai, our Discord bot, the bot asks this site for the collection totals of the account signed in with your Discord user, and shows them only to you unless you choose to share them in the channel. It receives counts, not the list of what you marked, and nobody else can look up your totals."
     },
     "askSite": {
-      "title": "Ask the site",
-      "body": "Questions typed into Ask the site are stored without anything that identifies the asker, together with the answer, so common answers are ready for the next person. Your question and matching passages of this site are sent to a helper program run by the site, not to an outside company."
+      "title": "Ask Trixie",
+      "body": "Questions typed into Ask Trixie are stored without anything that identifies the asker, together with the answer, so common answers are ready for the next person. Your question and matching passages of this site are sent to a helper program run by the site, not to an outside company."
     },
     "api": {
       "title": "Rate limits",
@@ -2308,21 +2308,31 @@
     }
   },
   "askSite": {
-    "open": "Ask the site",
-    "title": "Ask the site",
+    "open": "Ask {name}",
+    "close": "Close",
+    "clear": "Clear chat",
+    "thread": "Chat with {name}",
+    "fallbackName": "Helper",
+    "greeting": "Hi, {name} here, on the Petit Planet beat! Got a question? I'll dig through the site and report back.",
+    "starters": {
+      "gifts": "What gifts does {neighbor} love?",
+      "where": "Where can I catch a {creature}?",
+      "howTo": "How do I unlock terraforming?",
+      "currencies": "Which currencies are there?"
+    },
+    "you": "You:",
+    "thinking": "Checking my notes…",
+    "sources": "My sources:",
+    "uncovered": "That one's off my beat! I only report on Petit Planet, and only what this site covers.",
+    "resting": "My notes are in a muddle right now, so no story yet. These pages are the closest leads I found.",
+    "failed": "The line dropped mid-report. Try that again?",
+    "waitLine": "One scoop at a time! Ask me again in {seconds} s.",
+    "waitLabel": "Wait {seconds} seconds",
+    "send": "Send",
     "label": "Your question",
-    "placeholder": "Ask about Petit Planet…",
-    "send": "Ask",
-    "asking": "Thinking…",
-    "note": "Answers are written by an automated helper that reads this site. It can be wrong, so check the linked pages.",
-    "sources": "From these pages",
-    "wait": "You can ask again in {seconds} s.",
-    "uncovered": "I can only answer questions about Petit Planet that this site covers.",
-    "resting": "The helper is resting right now. These pages are the closest matches.",
-    "failed": "Something went wrong. Try again.",
-    "empty": "Type a question first.",
-    "tooLong": "A question can be up to {count} characters.",
-    "close": "Close"
+    "placeholder": "Ask {name} about Petit Planet…",
+    "note": "An automated helper writes these answers from this site's pages. It can be wrong, so check the linked pages.",
+    "tooLong": "A question can be up to {count} characters."
   },
   "catchRecords": {
     "title": "Biggest catches",

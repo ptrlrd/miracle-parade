@@ -32,11 +32,13 @@ def _visitor(request: Request, principal: Principal | None) -> str:
 
 
 @router.get("/status", description="Whether the question box is switched on, and its limits.")
-def status() -> dict[str, Any]:
+def status(db: Session = Depends(get_session)) -> dict[str, Any]:
+    on = ask.enabled()
     return {
-        "enabled": ask.enabled(),
+        "enabled": on,
         "maxLength": ask.QUESTION_MAX,
         "cooldown": ask.COOLDOWN_SECONDS,
+        **(ask.helper(db) if on else {"helper": None, "examples": {}}),
     }
 
 

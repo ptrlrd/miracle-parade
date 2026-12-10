@@ -1158,8 +1158,8 @@
       "body": "Discord botumuz Mobai'nin /collection komutunu kullanırsan bot, Discord kullanıcınla oturum açılmış hesabın koleksiyon toplamlarını bu siteden ister ve sen kanalda paylaşmayı seçmediğin sürece bunları yalnızca sana gösterir. Bota yalnızca sayılar gider, işaretlediklerinin listesi gitmez ve toplamlarına başka kimse bakamaz."
     },
     "askSite": {
-      "title": "Siteye sor",
-      "body": "Siteye sor bölümüne yazılan sorular, sık sorulanların cevabı bir sonraki kişi için hazır olsun diye, soranı tanıtan hiçbir bilgi olmadan cevabıyla birlikte saklanır. Sorun ve bu sitenin ilgili bölümleri dışarıdaki bir şirkete değil, sitenin kendi çalıştırdığı yardımcı programa gönderilir."
+      "title": "Trixie'ye sor",
+      "body": "Trixie'ye sor bölümüne yazılan sorular, sık sorulanların cevabı bir sonraki kişi için hazır olsun diye, soranı tanıtan hiçbir bilgi olmadan cevabıyla birlikte saklanır. Sorun ve bu sitenin ilgili bölümleri dışarıdaki bir şirkete değil, sitenin kendi çalıştırdığı yardımcı programa gönderilir."
     }
   },
   "about": {
@@ -2189,21 +2189,31 @@
     }
   },
   "askSite": {
-    "open": "Siteye sor",
-    "title": "Siteye sor",
+    "open": "{name}'ye sor",
+    "close": "Kapat",
+    "clear": "Sohbeti temizle",
+    "thread": "{name} ile sohbet",
+    "fallbackName": "Yardımcı",
+    "greeting": "Selam, ben {name}, Petit Planet muhabiriniz! Bir sorun mu var? Siteyi karıştırıp haberle döneceğim.",
+    "starters": {
+      "gifts": "{neighbor} hangi hediyeleri sever?",
+      "where": "{creature} nerede yakalanır?",
+      "howTo": "Arazi düzenleme nasıl açılır?",
+      "currencies": "Hangi para birimleri var?"
+    },
+    "you": "Sen:",
+    "thinking": "Notlarıma bakıyorum…",
+    "sources": "Kaynaklarım:",
+    "uncovered": "Bu benim haber alanım değil! Yalnızca Petit Planet'i, o da bu sitenin ele aldığı kadarını haber yapıyorum.",
+    "resting": "Notlarım şu anda karmakarışık, o yüzden henüz haber yok. Bulduğum en yakın ipuçları bu sayfalar.",
+    "failed": "Yayın ortasında hat koptu. Bir daha dener misin?",
+    "waitLine": "Flaş haberler teker teker! {seconds} sn sonra tekrar sor.",
+    "waitLabel": "{seconds} saniye bekle",
+    "send": "Gönder",
     "label": "Sorun",
-    "placeholder": "Petit Planet hakkında sor…",
-    "send": "Sor",
-    "asking": "Düşünüyor…",
-    "note": "Cevapları bu siteyi okuyan otomatik bir yardımcı yazar. Yanılabilir, bu yüzden bağlantılı sayfalara bak.",
-    "sources": "Bu sayfalardan",
-    "wait": "{seconds} sn sonra tekrar sorabilirsin.",
-    "uncovered": "Yalnızca bu sitenin ele aldığı Petit Planet sorularını cevaplayabilirim.",
-    "resting": "Yardımcı şu anda dinleniyor. En yakın sayfalar bunlar.",
-    "failed": "Bir şeyler ters gitti. Tekrar dene.",
-    "empty": "Önce bir soru yaz.",
-    "tooLong": "Soru en fazla {count} karakter olabilir.",
-    "close": "Kapat"
+    "placeholder": "{name}'ye Petit Planet hakkında sor…",
+    "note": "Bu cevapları otomatik bir yardımcı bu sitenin sayfalarından yazar. Yanılabilir, bu yüzden bağlantılı sayfalara bak.",
+    "tooLong": "Soru en fazla {count} karakter olabilir."
   },
   "catchRecords": {
     "title": "En büyük avlar",

@@ -19,6 +19,7 @@ export interface AskStatus {
   enabled: boolean;
   maxLength: number;
   cooldown: number;
+  data: unknown;
 }
 
 export type AskOutcome =
