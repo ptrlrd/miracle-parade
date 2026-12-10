@@ -246,7 +246,9 @@
     "containedIn": "İçinden çıktığı yerler",
     "onIslets": "Bulunduğu adacıklar",
     "encounterAt": "Karşılaşma adacığı",
-    "worksWith": "Birlikte çalıştığı"
+    "worksWith": "Birlikte çalıştığı",
+    "cooksInto": "Kullanılabildiği yemekler",
+    "cookedWith": "Uygun canlılar"
   },
   "changeType": {
     "added": "Eklendi",
@@ -675,7 +677,8 @@
       "status": "Durum",
       "cost": "Maliyet",
       "pieceCount": "Parça sayısı",
-      "pieceList": "Setteki parçalar"
+      "pieceList": "Setteki parçalar",
+      "countsAs": "Malzeme türü"
     },
     "showMore": "Daha fazla göster ({count} kaldı)"
   },
@@ -825,7 +828,8 @@
     "view3d": "3D görüntüle",
     "viewPicture": "Resme dön",
     "tryOn": "Üzerinde dene",
-    "openStudio": "Kombin stüdyosunda aç"
+    "openStudio": "Kombin stüdyosunda aç",
+    "countsAs": "Malzeme türü"
   },
   "plate": {
     "found": "Bulundu",

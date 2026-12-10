@@ -246,7 +246,9 @@
     "containedIn": "들어 있는 곳",
     "onIslets": "발견되는 아일랜드",
     "encounterAt": "만남 아일랜드",
-    "worksWith": "함께 일하는 동료"
+    "worksWith": "함께 일하는 동료",
+    "cooksInto": "넣을 수 있는 요리",
+    "cookedWith": "넣을 수 있는 생물"
   },
   "changeType": {
     "added": "추가",
@@ -675,7 +677,8 @@
       "status": "상태",
       "cost": "비용",
       "pieceCount": "구성품 수",
-      "pieceList": "세트 구성품"
+      "pieceList": "세트 구성품",
+      "countsAs": "식재료 분류"
     },
     "showMore": "더 보기 ({count}개 남음)"
   },
@@ -825,7 +828,8 @@
     "view3d": "3D로 보기",
     "viewPicture": "사진으로 돌아가기",
     "tryOn": "입어 보기",
-    "openStudio": "의상 스튜디오에서 열기"
+    "openStudio": "의상 스튜디오에서 열기",
+    "countsAs": "식재료 분류"
   },
   "plate": {
     "found": "발견",

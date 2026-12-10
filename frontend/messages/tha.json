@@ -246,7 +246,9 @@
     "containedIn": "มาใน",
     "onIslets": "พบได้บนเกาะดวงดาว",
     "encounterAt": "เกาะดวงดาวที่พบพาน",
-    "worksWith": "ทำงานร่วมกับ"
+    "worksWith": "ทำงานร่วมกับ",
+    "cooksInto": "เมนูที่ใช้ได้",
+    "cookedWith": "สิ่งมีชีวิตที่ใช้ได้"
   },
   "changeType": {
     "added": "เพิ่ม",
@@ -675,7 +677,8 @@
       "status": "สถานะ",
       "cost": "ค่าใช้จ่าย",
       "pieceCount": "จำนวนชิ้น",
-      "pieceList": "ชิ้นในเซ็ต"
+      "pieceList": "ชิ้นในเซ็ต",
+      "countsAs": "นับเป็น"
     },
     "showMore": "แสดงเพิ่มเติม (เหลืออีก {count})"
   },
@@ -825,7 +828,8 @@
     "view3d": "ดูแบบ 3D",
     "viewPicture": "กลับไปที่รูปภาพ",
     "tryOn": "ลองสวม",
-    "openStudio": "เปิดในสตูดิโอแต่งตัว"
+    "openStudio": "เปิดในสตูดิโอแต่งตัว",
+    "countsAs": "นับเป็น"
   },
   "plate": {
     "found": "พบแล้ว",

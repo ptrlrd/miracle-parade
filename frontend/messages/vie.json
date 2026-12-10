@@ -246,7 +246,9 @@
     "containedIn": "Nằm trong",
     "onIslets": "Có trên các Đảo Sao",
     "encounterAt": "Đảo Sao Cơ Duyên",
-    "worksWith": "Làm việc cùng"
+    "worksWith": "Làm việc cùng",
+    "cooksInto": "Món có thể dùng",
+    "cookedWith": "Sinh vật dùng được"
   },
   "changeType": {
     "added": "Đã thêm",
@@ -675,7 +677,8 @@
       "status": "Trạng thái",
       "cost": "Chi phí",
       "pieceCount": "Số món",
-      "pieceList": "Các món trong bộ"
+      "pieceList": "Các món trong bộ",
+      "countsAs": "Được tính là"
     },
     "showMore": "Xem thêm (còn {count})"
   },
@@ -825,7 +828,8 @@
     "view3d": "Xem 3D",
     "viewPicture": "Quay lại hình ảnh",
     "tryOn": "Mặc thử",
-    "openStudio": "Mở trong phòng phối đồ"
+    "openStudio": "Mở trong phòng phối đồ",
+    "countsAs": "Được tính là"
   },
   "plate": {
     "found": "Đã tìm thấy",

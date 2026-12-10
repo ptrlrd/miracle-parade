@@ -246,7 +246,9 @@
     "containedIn": "Vem em",
     "onIslets": "Encontrado nas astroilhas",
     "encounterAt": "Astroilha de encontro",
-    "worksWith": "Trabalha com"
+    "worksWith": "Trabalha com",
+    "cooksInto": "Pratos em que serve",
+    "cookedWith": "Criaturas que servem"
   },
   "changeType": {
     "added": "Adicionado",
@@ -675,7 +677,8 @@
       "status": "Situação",
       "cost": "Custa",
       "pieceCount": "Peças",
-      "pieceList": "Peças do conjunto"
+      "pieceList": "Peças do conjunto",
+      "countsAs": "Conta como"
     },
     "showMore": "Mostrar mais (faltam {count})"
   },
@@ -825,7 +828,8 @@
     "view3d": "Ver em 3D",
     "viewPicture": "Voltar à imagem",
     "tryOn": "Experimentar",
-    "openStudio": "Abrir no estúdio de roupas"
+    "openStudio": "Abrir no estúdio de roupas",
+    "countsAs": "Conta como"
   },
   "plate": {
     "found": "Encontrado",

@@ -43,6 +43,7 @@ SKIPPED_FIELDS = {
     "icon",
     "gameId",
     "notes",
+    "classKey",
 }
 WORD = re.compile(r"[^\W_]+")
 PLAIN_WORD = re.compile(r"[a-z]+")

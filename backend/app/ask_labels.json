@@ -634,6 +634,100 @@
       "ita": [
         "Quali sono gli ingredienti di ?"
       ]
+    },
+    "creatureClass": {
+      "eng": [
+        "Counts as"
+      ],
+      "chs": [
+        "食材类别"
+      ],
+      "cht": [
+        "食材類別"
+      ],
+      "fra": [
+        "Compte comme"
+      ],
+      "deu": [
+        "Zählt als"
+      ],
+      "spa": [
+        "Cuenta como"
+      ],
+      "por": [
+        "Conta como"
+      ],
+      "rus": [
+        "Считается как"
+      ],
+      "jpn": [
+        "食材の分類"
+      ],
+      "kor": [
+        "식재료 분류"
+      ],
+      "tha": [
+        "นับเป็น"
+      ],
+      "vie": [
+        "Được tính là"
+      ],
+      "ind": [
+        "Dihitung sebagai"
+      ],
+      "tur": [
+        "Malzeme türü"
+      ],
+      "ita": [
+        "Conta come"
+      ]
+    },
+    "cooksInto": {
+      "eng": [
+        "Dishes it can go in"
+      ],
+      "chs": [
+        "可用于这些料理"
+      ],
+      "cht": [
+        "可用於這些料理"
+      ],
+      "fra": [
+        "Plats où l'utiliser"
+      ],
+      "deu": [
+        "Gerichte, in die es passt"
+      ],
+      "spa": [
+        "Platos en los que sirve"
+      ],
+      "por": [
+        "Pratos em que serve"
+      ],
+      "rus": [
+        "Блюда, куда подходит"
+      ],
+      "jpn": [
+        "使える料理"
+      ],
+      "kor": [
+        "넣을 수 있는 요리"
+      ],
+      "tha": [
+        "เมนูที่ใช้ได้"
+      ],
+      "vie": [
+        "Món có thể dùng"
+      ],
+      "ind": [
+        "Hidangan yang bisa memakainya"
+      ],
+      "tur": [
+        "Kullanılabildiği yemekler"
+      ],
+      "ita": [
+        "Piatti in cui si può usare"
+      ]
     }
   },
   "dates": {

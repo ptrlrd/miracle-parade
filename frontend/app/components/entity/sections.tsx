@@ -21,6 +21,7 @@ import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { rarityTier } from "@/lib/rarity";
+import { typeWithClass } from "@/lib/creature-class";
 import { entityHref, KIND_SEGMENT, kindHref, sectionTitleKey } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
 import { artSource } from "@/lib/placeholder-art";
@@ -43,6 +44,11 @@ export function useTypeLabel(entity: Entity): string {
   return entity.kind === "critter"
     ? t(`critterCategory.${entity.category}`)
     : t(`kinds.${entity.kind}`);
+}
+
+export function useClassedTypeLabel(entity: Entity): string {
+  const locale = useLocale() as Locale;
+  return typeWithClass(entity, useTypeLabel(entity), locale);
 }
 
 export function useBirthdayFormat(): (birthday: Birthday) => string {

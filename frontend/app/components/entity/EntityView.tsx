@@ -36,6 +36,7 @@ import { bannerParts } from "@/lib/banner-tables";
 import { isletsWithoutRow, rowsWithoutPage, zoneSection } from "@/lib/islets";
 import { BOND_QUESTS_ANCHOR } from "@/lib/item-finder";
 import { KIND_SEGMENT } from "@/lib/entity-links";
+import { classHref, creatureClassName, groupByClass } from "@/lib/creature-class";
 import { localize } from "@/lib/localize";
 import { parseStarPrices, STAR_PRICES } from "@/lib/profit";
 import { DOUGH_ICON } from "@/lib/site";
@@ -75,7 +76,7 @@ import {
   hourRange,
   joinList,
   useBirthdayFormat,
-  useTypeLabel,
+  useClassedTypeLabel,
   type InfoGroup,
 } from "./sections";
 import { isDish } from "./metadata";
@@ -178,11 +179,11 @@ function BirthdayValue({ field }: { field: Field<Birthday> }) {
 }
 
 function TypeChip({ entity }: { entity: Entity }) {
-  return <Tag>{useTypeLabel(entity)}</Tag>;
+  return <Tag>{useClassedTypeLabel(entity)}</Tag>;
 }
 
 function TypeWord({ entity }: { entity: Entity }) {
-  return <>{useTypeLabel(entity)}</>;
+  return <>{useClassedTypeLabel(entity)}</>;
 }
 
 function Para({ children }: { children: ReactNode }) {
@@ -307,6 +308,7 @@ const RELATION_TONE: Record<Exclude<BacklinkRelation, "partOf">, LeafTone> = {
   onIslets: "islets",
   encounterAt: "islets",
   worksWith: "neighbors",
+  cookedWith: "gallery",
 };
 
 export async function EntityView({ entity }: { entity: Entity }) {
@@ -340,6 +342,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
     "onIslets",
     "encounterAt",
     "worksWith",
+    "cookedWith",
   ];
 
   const rich = {
@@ -503,6 +506,8 @@ export async function EntityView({ entity }: { entity: Entity }) {
       if (entity.sellPrice.value !== null) {
         lead.push(t("detail.lead.sells", { price: format.number(entity.sellPrice.value) }));
       }
+      const className = creatureClassName(entity, locale);
+      const dishes = await resolveRefs(entity.cooksInto ?? []);
       const single = rules.length === 1 ? rules[0] : null;
       const varies = (
         <a href="#when" className="link">
@@ -515,6 +520,18 @@ export async function EntityView({ entity }: { entity: Entity }) {
           rows: [
             { label: s.type, value: <TypeWord entity={entity} /> },
             { label: s.rarity, value: <Rarity rarity={entity.rarity.value} /> },
+            ...(className && entity.classKey
+              ? [
+                  {
+                    label: s.countsAs,
+                    value: (
+                      <Link href={classHref(entity.classKey)} className="link">
+                        {className}
+                      </Link>
+                    ),
+                  },
+                ]
+              : []),
             ...(starPrices.length > 1
               ? starPrices.map((price, at) => ({
                   label: `${s.sellPrice} ${"★".repeat(at + 1)}`,
@@ -549,6 +566,14 @@ export async function EntityView({ entity }: { entity: Entity }) {
             <WhereTable planetoids={places} head={whereHead} biomeLabel={biomeLabel} />
           ),
       });
+      if (dishes.length > 0) {
+        sections.push({
+          id: "cooks-into",
+          title: t("relation.cooksInto"),
+          tone: "recipes",
+          body: <RelRow entities={dishes} />,
+        });
+      }
       if (rules.length > 0) {
         sections.push({
           id: "when",
@@ -1268,11 +1293,26 @@ export async function EntityView({ entity }: { entity: Entity }) {
         ? isletsWithoutRow(onIslets, isletRows)
         : linked(relation);
     if (entities.length === 0) continue;
+    const classes = relation === "cookedWith" ? groupByClass(entities) : [];
     sections.push({
       id: `rel-${relation}`,
       title: t(`relation.${relation}`),
       tone: relation === "partOf" ? KIND_SEGMENT[entities[0].kind] : RELATION_TONE[relation],
-      body: <RelRow entities={entities} />,
+      body:
+        classes.length > 1 ? (
+          classes.map((group) => (
+            <Fragment key={group.key}>
+              <SubHeading count={group.creatures.length}>
+                <Link href={classHref(group.key)} className="link">
+                  {localize(group.name, locale)}
+                </Link>
+              </SubHeading>
+              <RelRow entities={group.creatures} />
+            </Fragment>
+          ))
+        ) : (
+          <RelRow entities={entities} />
+        ),
     });
   }
   const routine =

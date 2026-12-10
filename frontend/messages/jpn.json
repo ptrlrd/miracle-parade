@@ -720,7 +720,8 @@
       "status": "状態",
       "cost": "必要なもの",
       "pieceCount": "点数",
-      "pieceList": "セットの内容"
+      "pieceList": "セットの内容",
+      "countsAs": "食材の分類"
     },
     "sortedAscending": "昇順で並び替え中",
     "sortedDescending": "降順で並び替え中",
@@ -770,7 +771,9 @@
     "containedIn": "入っているアイテム",
     "onIslets": "見つかるスターランド",
     "encounterAt": "出会いのスターランド",
-    "worksWith": "仕事仲間"
+    "worksWith": "仕事仲間",
+    "cooksInto": "使える料理",
+    "cookedWith": "使える生き物"
   },
   "furnitureCategory": {
     "basic": "家具・ベーシック",
@@ -967,7 +970,8 @@
     "view3d": "3Dで見る",
     "viewPicture": "画像に戻す",
     "tryOn": "試着する",
-    "openStudio": "コーデスタジオで開く"
+    "openStudio": "コーデスタジオで開く",
+    "countsAs": "食材の分類"
   },
   "plate": {
     "found": "発見済み",

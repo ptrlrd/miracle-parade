@@ -16,6 +16,8 @@ LOOSE_LEFT = 2
 WHERE_EXTRAS = ("Distribution", "Islets")
 EXTRA_FIELDS = {"ingredients": ("Ingredients",)}
 STARTER_FIELDS = {"gifts": "lovedGifts", "where": "where", "ingredients": "ingredients"}
+CLASS_FIELD = "creatureClass"
+CREATURE_FIELDS = (CLASS_FIELD, "cooksInto")
 PRICE_WORDS = ("worth", "cost", "costs", "value")
 EVERYDAY: dict[str, tuple[str, ...]] = {
     "lovedGifts": (
@@ -31,6 +33,16 @@ EVERYDAY: dict[str, tuple[str, ...]] = {
     ),
     "sellPrice": PRICE_WORDS,
     "buyPrice": PRICE_WORDS,
+    CLASS_FIELD: (
+        "class",
+        "category",
+        "kind",
+        "type",
+        "ingredient type",
+        "ingredient kind",
+        "count as",
+    ),
+    "cooksInto": ("cook", "cook with", "cooking", "dish", "dishes", "recipe", "recipes"),
 }
 PADDING = frozenset("thing things most gift gifts present presents item items stuff really".split())
 GIFT_FIELDS = ("lovedGifts", "likedGifts", "dislikedGifts")
@@ -140,7 +152,9 @@ def _value(session: Session, payload: dict[str, Any], field: str, locale: str) -
     raw = payload.get(field)
     if field == "birthday":
         return retrieval.day_text(raw, locale)
-    if field in GIFT_FIELDS:
+    if field == CLASS_FIELD:
+        return retrieval.localize(raw, locale)
+    if field in GIFT_FIELDS or field == "cooksInto":
         return retrieval.flat(session, raw, locale) if isinstance(raw, list) else ""
     if field in NUMBER_FIELDS:
         number = raw.get("value") if isinstance(raw, dict) else None
@@ -170,16 +184,27 @@ def _value(session: Session, payload: dict[str, Any], field: str, locale: str) -
     return ""
 
 
+def _own_words(payload: dict[str, Any], field: str, locale: str) -> tuple[str, ...]:
+    if field != CLASS_FIELD or not isinstance(payload.get(field), dict):
+        return ()
+    names = (
+        retrieval.localize(payload[field], locale),
+        retrieval.localize(payload[field], retrieval.DEFAULT_LOCALE),
+    )
+    return tuple(dict.fromkeys(retrieval.phrase(name) for name in names if name))
+
+
 def _facts(session: Session, payload: dict[str, Any], locale: str) -> list[Fact]:
     found = [
         Fact(
-            _keys(field, locale),
+            _keys(field, locale) + _own_words(payload, field, locale),
             _label(field, locale),
             _value(session, payload, field, locale),
             core=True,
         )
         for field in LABELS
         if field not in EXTRA_FIELDS
+        and (field not in CREATURE_FIELDS or payload.get("kind") == "critter")
     ]
     where = _keys("where", locale)
     for item in payload.get("extra") or []:
