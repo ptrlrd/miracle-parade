@@ -13,7 +13,7 @@ import {
   shareMeta,
 } from "@/lib/seo";
 import type { Entity, Recipe } from "@/types/game-data";
-import { dishSentences, loadDish } from "./dish-data";
+import { dishSentences } from "./dish-data";
 
 const SOURCE_LABELS = new Set(["How to get", "Obtained from"]);
 const DISH_LABELS = ["Ingredients", "Dish type", "Cooked in", "Base Strength"];
@@ -274,11 +274,11 @@ export async function entityDescription(entity: Entity, locale: Locale): Promise
 }
 
 async function dishDescription(entity: Recipe, name: string, locale: Locale): Promise<string> {
-  const [t, dish] = await Promise.all([getTranslations(), loadDish(entity, locale)]);
+  const t = await getTranslations();
   const listed = entity.extra?.find((row) => row.label.eng === DISH_LABELS[0])?.value;
   return [
     t("dish.metaLead", { name, ingredients: localize(listed, locale) }),
-    ...(await dishSentences(dish, locale)).slice(1),
+    ...(entity.dish ? (await dishSentences(entity.dish, locale)).slice(1) : []),
   ].join(" ");
 }
 

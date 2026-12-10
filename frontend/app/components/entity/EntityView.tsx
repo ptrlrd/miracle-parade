@@ -40,7 +40,7 @@ import { BOND_QUESTS_ANCHOR } from "@/lib/item-finder";
 import { KIND_SEGMENT } from "@/lib/entity-links";
 import { classHref, creatureClassName, groupByClass, ingredientClasses } from "@/lib/creature-class";
 import { rarityTier } from "@/lib/rarity";
-import { COOKING_TABLE } from "@/lib/dish-page";
+const COOKING_TABLE = "cooking";
 import { localize } from "@/lib/localize";
 import { parseStarPrices, STAR_PRICES } from "@/lib/profit";
 import { DOUGH_ICON } from "@/lib/site";
@@ -84,8 +84,8 @@ import {
   type InfoGroup,
 } from "./sections";
 import { isDish } from "./metadata";
-import { DishIngredients, DishLinks, loadRelated } from "./dish";
-import { dishSentences, loadDish } from "./dish-data";
+import { DishIngredients, DishLinks } from "./dish";
+import { dishSentences } from "./dish-data";
 import { detailStrings } from "./strings";
 
 interface Materials {
@@ -1171,14 +1171,10 @@ export async function EntityView({ entity }: { entity: Entity }) {
         entity.output ? resolveRef(entity.output) : Promise.resolve(null),
         resolveMaterials(entity.materials),
       ]);
-      const dish = isDish(entity) ? await loadDish(entity, locale as Locale, backlinks) : null;
-      const [alike, cookingGuide, cookingTable] = dish
-        ? await Promise.all([
-            loadRelated(entity, locale as Locale),
-            getGuide(COOKING_TABLE),
-            getDataTable(COOKING_TABLE),
-          ])
-        : [[], null, null];
+      const dish = isDish(entity) ? (entity.dish ?? null) : null;
+      const [cookingGuide, cookingTable] = dish
+        ? await Promise.all([getGuide(COOKING_TABLE), getDataTable(COOKING_TABLE)])
+        : [null, null];
       hasUnknown = !dish && isUnknown(entity.unlock);
       lead.push(t.rich(dish ? "detail.lead.dish" : "detail.lead.recipe", { ...rich, name }));
       if (dish) {
@@ -1245,7 +1241,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
                 id: "ingredients",
                 title: t("dish.ingredientsTitle", { name }),
                 tone: "recipes" as const,
-                body: <DishIngredients recipe={entity} dish={dish} locale={locale as Locale} />,
+                body: <DishIngredients dish={dish} locale={locale as Locale} />,
               },
               {
                 id: "related",
@@ -1253,7 +1249,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
                 tone: "recipes" as const,
                 body: (
                   <>
-                    <DishLinks entities={alike} locale={locale as Locale} />
+                    <DishLinks entities={dish.related} locale={locale as Locale} />
                     <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
                       {cookingGuide && (
                         <Link href={`/guides/${cookingGuide.slug}`} className="link font-extrabold">

@@ -200,11 +200,55 @@ export interface RecipeMaterial {
   qty: number;
 }
 
+export interface EntryLink {
+  kind: EntityKind;
+  id: string;
+  slug: string;
+  name: Localized;
+  icon?: string;
+  category?: string;
+  sellPrice?: number;
+}
+
+export interface DishOption {
+  name: Localized;
+  classKey: string | null;
+  expandable: boolean;
+  partial: boolean;
+  count: number;
+  fits: EntryLink[];
+}
+
+export interface DishSlot {
+  label: Localized;
+  grade: "rare" | "stellar" | null;
+  qty: number;
+  options: DishOption[];
+}
+
+export type DishSource =
+  | { type: "chef"; chefLevel: number }
+  | { type: "neighbor"; neighbor: EntryLink }
+  | { type: "obtained"; text: Localized }
+  | { type: "secret" };
+
+export interface DishDetails {
+  slots: DishSlot[];
+  related: EntryLink[];
+  lovedBy: EntryLink[];
+  cookware?: Localized;
+  source?: DishSource;
+  sellPrice?: number;
+  sellPriceBonus?: number;
+  topSellPrice?: number;
+}
+
 export interface Recipe extends EntityBase<"recipe"> {
   output?: EntityRef;
   outputQty: number;
   materials: RecipeMaterial[];
   unlock: Field<Localized>;
+  dish?: DishDetails;
 }
 
 

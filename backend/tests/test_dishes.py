@@ -1,0 +1,228 @@
+from app.models import Dataset
+from app.services.importer import import_data
+
+
+def ref(key):
+    return {"kind": key.split(".")[0], "id": key}
+
+
+def named(eng, jpn=None):
+    return {"eng": eng, "jpn": jpn} if jpn else {"eng": eng}
+
+
+def row(label, eng, jpn=None):
+    return {"label": {"eng": label}, "value": named(eng, jpn)}
+
+
+def entity(key, name, game=None, visibility="public"):
+    kind, slug = key.split(".")
+    return {
+        "key": key,
+        "kind": kind,
+        "visibility": visibility,
+        "slug": slug,
+        "name": {"eng": name},
+        "game": game or {},
+    }
+
+
+def classed(key, name, price, classes, grade=None, dishes=("recipe.popcorn",)):
+    game = {
+        "sellPrice": price,
+        "countsAs": [{"key": c.lower().replace(" ", "-"), "name": {"eng": c}} for c in classes],
+        "cooksInto": [ref(dish) for dish in dishes],
+    }
+    if grade:
+        game["cookingGrade"] = grade
+    return entity(key, name, game)
+
+
+def seed(db):
+    popcorn = {
+        "extra": [
+            row(
+                "Ingredients",
+                "Corn (Rare) + Red Fruit / Flower + Shellfish + Vegetables ×2",
+                "トウモロコシ (こだわり) + 赤い果物／花 + 貝類 + 野菜 ×2",
+            ),
+            row("Dish type", "Dessert · Signature"),
+        ]
+    }
+    import_data(
+        db,
+        {
+            "format": 1,
+            "entities": [
+                entity("recipe.popcorn", "Fruity Popcorn", popcorn),
+                entity(
+                    "recipe.bun",
+                    "Peach Bun",
+                    {
+                        "extra": [
+                            row("Ingredients", "Red Fruit + Milk"),
+                            row("Recipe", "Secret recipe"),
+                        ]
+                    },
+                ),
+                entity(
+                    "recipe.salad",
+                    "Corn Salad",
+                    {"extra": [row("Ingredients", "Corn + Vegetables + Red Fruit")]},
+                ),
+                entity("recipe.soup", "Egg Soup", {"extra": [row("Ingredients", "Egg")]}),
+                entity(
+                    "recipe.hidden", "Hidden Stew", {"extra": [row("Ingredients", "Corn")]}, "held"
+                ),
+                entity(
+                    "recipe.bench",
+                    "Bench Recipe",
+                    {"materials": [{"item": ref("crop.corn"), "qty": 2}]},
+                ),
+                classed("crop.corn", "Corn", 24, ["Corn"]),
+                classed("crop.plump-corn", "Plump Corn", 50, ["Corn"], 2),
+                classed("crop.strange-corn", "Strange Corn", 40, ["Corn"], 2),
+                classed("crop.crown-corn", "Crown Corn", 300, ["Corn"], 3),
+                classed(
+                    "forage.apple",
+                    "Apple",
+                    2,
+                    ["Apple", "Red Fruit"],
+                    dishes=("recipe.popcorn", "recipe.bun"),
+                ),
+                classed("forage.rose", "Rose", 5, ["Flower"]),
+                classed("forage.secret-berry", "Secret Berry", 1, ["Red Fruit"])
+                | {"visibility": "held"},
+                entity(
+                    "critter.oyster",
+                    "Pearl Oyster",
+                    {
+                        "category": "critter",
+                        "sellPrice": 25,
+                        "rarity": 1,
+                        "creatureClass": {"eng": "Shellfish"},
+                        "classKey": "shellfish",
+                        "cooksInto": [ref("recipe.popcorn")],
+                    },
+                ),
+                entity("neighbor.pip", "Pip", {"lovedGifts": [ref("recipe.popcorn")]}),
+                entity("neighbor.manna", "Manna"),
+            ],
+        },
+    )
+    db.add(
+        Dataset(
+            key="cooking",
+            data={
+                "title": {"eng": "Cooking"},
+                "sections": [
+                    {
+                        "id": "dishes",
+                        "rows": [
+                            {
+                                "dish": [
+                                    {"ref": "recipe.popcorn", "name": {"eng": "Fruity Popcorn"}}
+                                ],
+                                "cookware": {"eng": "Oven", "jpn": "オーブン"},
+                                "chef": 5,
+                                "price": 10,
+                            },
+                            {
+                                "dish": [{"ref": "recipe.bun", "name": {"eng": "Peach Bun"}}],
+                                "price": 7,
+                            },
+                        ],
+                    },
+                    {
+                        "id": "proficiency",
+                        "rows": [{"price": 0.0}, {"price": 10.0}, {"price": 20.0}],
+                    },
+                ],
+            },
+        )
+    )
+    db.add(
+        Dataset(
+            key="bond-levels",
+            data={
+                "title": {"eng": "Bonds"},
+                "sections": [
+                    {
+                        "id": "bff-gifts",
+                        "rows": [
+                            {
+                                "neighbor": [{"ref": "neighbor.manna", "name": {"eng": "Manna"}}],
+                                "recipe": [{"ref": "recipe.bun", "name": {"eng": "Peach Bun"}}],
+                            }
+                        ],
+                    }
+                ],
+            },
+        )
+    )
+    db.commit()
+
+
+def test_a_dish_carries_its_slots_facts_and_relations(anon, db, seeded):
+    seed(db)
+    for prefix in ("/api", "/v1"):
+        dish = anon.get(f"{prefix}/recipe/popcorn").json()["dish"]
+        corn, either, shell, veg = dish["slots"]
+        assert (corn["label"]["eng"], corn["label"]["jpn"]) == (
+            "Corn (Rare)",
+            "トウモロコシ (こだわり)",
+        )
+        assert (corn["grade"], corn["qty"], len(corn["options"])) == ("rare", 1, 1)
+        option = corn["options"][0]
+        assert (option["classKey"], option["expandable"], option["partial"]) == (
+            "corn",
+            True,
+            False,
+        )
+        assert (option["name"]["jpn"], option["count"]) == ("トウモロコシ", 2)
+        assert [fit["slug"] for fit in option["fits"]] == ["strange-corn", "plump-corn"]
+        assert option["fits"][0] == {
+            "kind": "crop",
+            "id": "crop.strange-corn",
+            "slug": "strange-corn",
+            "name": {"eng": "Strange Corn"},
+            "sellPrice": 40,
+        }
+        assert [o["name"]["jpn"] for o in either["options"]] == ["赤い果物", "花"]
+        assert [(o["classKey"], [f["slug"] for f in o["fits"]]) for o in either["options"]] == [
+            ("red-fruit", ["apple"]),
+            ("flower", ["rose"]),
+        ]
+        assert [fit["slug"] for fit in shell["options"][0]["fits"]] == ["oyster"]
+        assert (veg["qty"], veg["grade"]) == (2, None)
+        assert veg["options"][0] == {
+            "name": {"eng": "Vegetables", "jpn": "野菜"},
+            "classKey": None,
+            "expandable": False,
+            "partial": False,
+            "count": 0,
+            "fits": [],
+        }
+        assert [other["slug"] for other in dish["related"]] == ["salad", "bun"]
+        assert [neighbor["slug"] for neighbor in dish["lovedBy"]] == ["pip"]
+        assert dish["cookware"] == {"eng": "Oven", "jpn": "オーブン"}
+        assert dish["source"] == {"type": "chef", "chefLevel": 5}
+        assert (dish["sellPrice"], dish["sellPriceBonus"], dish["topSellPrice"]) == (10, 20, 12)
+
+    bun = anon.get("/v1/recipe/bun").json()["dish"]
+    assert bun["source"]["type"] == "neighbor" and bun["source"]["neighbor"]["slug"] == "manna"
+    assert (bun["sellPrice"], bun["sellPriceBonus"]) == (7, 20) and "topSellPrice" not in bun
+    assert "cookware" not in bun and bun["lovedBy"] == []
+    assert bun["slots"][1]["options"][0]["expandable"] is False
+
+    trimmed = anon.get("/v1/recipe/popcorn", params={"langs": "eng"}).json()["dish"]
+    assert trimmed["slots"][0]["label"] == {"eng": "Corn (Rare)"}
+    assert trimmed["cookware"] == {"eng": "Oven"}
+
+
+def test_only_dishes_carry_dish_details(anon, db, seeded):
+    seed(db)
+    assert "dish" not in anon.get("/v1/recipe/bench").json()
+    assert "dish" not in anon.get("/v1/critter/oyster").json()
+    assert all("dish" not in each for each in anon.get("/v1/recipe").json())
+    soup = anon.get("/v1/recipe/soup").json()["dish"]
+    assert "source" not in soup and "sellPrice" not in soup and soup["related"] == []
