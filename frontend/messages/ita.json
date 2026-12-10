@@ -268,12 +268,6 @@
     "anySeason": "Qualsiasi stagione",
     "anyWeather": "Qualsiasi meteo"
   },
-  "theme": {
-    "label": "Tema",
-    "starlight": "Notte stellata",
-    "daylight": "Luce diurna",
-    "switchTo": "Passa al tema {theme}"
-  },
   "furnitureCategory": {
     "basic": "Arredamento base",
     "functional": "Funzionale",

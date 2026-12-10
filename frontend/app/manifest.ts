@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { ASSETS_URL } from "@/lib/site";
-import { DEFAULT_THEME, THEME_COLOR } from "@/lib/theme";
+import { BAR_COLOR } from "@/lib/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
@@ -10,8 +10,8 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/",
     scope: "/",
     display: "standalone",
-    background_color: THEME_COLOR[DEFAULT_THEME],
-    theme_color: THEME_COLOR[DEFAULT_THEME],
+    background_color: BAR_COLOR,
+    theme_color: BAR_COLOR,
     icons: [
       { src: `${ASSETS_URL}/app-icon-192.png`, sizes: "192x192", type: "image/png" },
       { src: `${ASSETS_URL}/app-icon-512.png`, sizes: "512x512", type: "image/png" },

@@ -7,7 +7,7 @@ import { DEFAULT_LOCALE, HTML_LANG, isLocale, LOCALE_NAMES, LOCALES, OG_LOCALE }
 import { mergeMessages, messagesFor, type MessageTree } from "./messages";
 
 const FOLDER = join(__dirname, "..", "messages");
-const REQUIRED = ["site", "nav", "theme", "home", "kinds", "kindsPlural", "notFound"];
+const REQUIRED = ["site", "nav", "home", "kinds", "kindsPlural", "notFound"];
 const FULLY_TRANSLATED_CHROME = ["jpn"];
 
 const files = readdirSync(FOLDER).filter((name) => name.endsWith(".json"));

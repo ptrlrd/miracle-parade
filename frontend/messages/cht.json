@@ -268,12 +268,6 @@
     "anySeason": "任何季節",
     "anyWeather": "任何天氣"
   },
-  "theme": {
-    "label": "主題",
-    "starlight": "星光",
-    "daylight": "日光",
-    "switchTo": "切換為{theme}主題"
-  },
   "furnitureCategory": {
     "basic": "基礎家具",
     "functional": "功能家具",

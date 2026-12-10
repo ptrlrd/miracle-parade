@@ -268,12 +268,6 @@
     "anySeason": "Qualquer estação",
     "anyWeather": "Qualquer clima"
   },
-  "theme": {
-    "label": "Tema",
-    "starlight": "Luz das estrelas",
-    "daylight": "Luz do dia",
-    "switchTo": "Mudar para o tema {theme}"
-  },
   "furnitureCategory": {
     "basic": "Móveis básicos",
     "functional": "Funcional",

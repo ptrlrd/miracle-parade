@@ -3,61 +3,61 @@
 :root {
   color-scheme: dark;
 
-  --ground: #141c57;
-  --ground-mid: #2a3c9c;
-  --ground-low: #3550b8;
-  --ground-glow: #4259c9;
-  --ground-ink: #fdf7e6;
-  --ground-muted: #dfe6ff;
-  --ground-link: #ffffff;
-  --ground-accent: #ffc93c;
-  --hero-shadow: 0 4px 0 rgba(10, 16, 60, 0.45);
-  --ground-rule: #5468c9;
-  --ground-rule-strong: #b9c6fa;
-  --ground-focus: #ffc93c;
-  --ground-star: #fff7d6;
-  --star-opacity: 0.9;
-  --edge: rgba(10, 16, 60, 0.35);
+  --ground: #161b29;
+  --ground-mid: #1b2233;
+  --ground-low: #202a3d;
+  --ground-glow: #2a3650;
+  --ground-ink: #f5f8fc;
+  --ground-muted: #b8c7d8;
+  --ground-link: #f5a8b8;
+  --ground-accent: #f5a8b8;
+  --hero-shadow: 0 4px 0 rgba(6, 9, 16, 0.5);
+  --ground-rule: #414d60;
+  --ground-rule-strong: #b8c7d8;
+  --ground-focus: #f0c27a;
+  --ground-star: #f5f8fc;
+  --star-opacity: 0.8;
+  --edge: rgba(6, 9, 16, 0.4);
 
-  --bar: #3b2e27;
-  --bar-raise: #54433a;
-  --bar-ink: #f4ead2;
-  --bar-muted: #d8c9ad;
-  --bar-edge: rgba(0, 0, 0, 0.18);
+  --bar: #414d60;
+  --bar-raise: #2f3a4b;
+  --bar-ink: #f5f8fc;
+  --bar-muted: #b8c7d8;
+  --bar-edge: rgba(0, 0, 0, 0.22);
 
-  --sheet: #fdf7e6;
-  --sheet-border: #fffdf4;
-  --sheet-dot: #eadfc0;
-  --paper: #fffdf4;
-  --chip: #fffaf0;
-  --panel: #f3e9cf;
-  --panel-edge: #e9dcba;
-  --line: #e2d3ac;
-  --line-strong: #8a7650;
-  --sheet-ink: #4b3627;
-  --sheet-muted: #6b5545;
-  --sheet-link: #2259b8;
-  --note: #fff3c9;
+  --sheet: #f5f8fc;
+  --sheet-border: #ffffff;
+  --sheet-dot: #e3ebf5;
+  --paper: #ffffff;
+  --chip: #fbfcfe;
+  --panel: #e3ebf5;
+  --panel-edge: #cfdae8;
+  --line: #cfdae8;
+  --line-strong: #6b7c92;
+  --sheet-ink: #12151c;
+  --sheet-muted: #4d5b6c;
+  --sheet-link: #a12d55;
+  --note: #fbefd9;
 
   --planet-light: #b7ef8f;
   --planet: #58b25a;
   --planet-shade: #2f7d49;
 
-  --action-bright: #58b25a;
-  --action-bright-press: #469a49;
-  --action-bright-ink: #0b2413;
-  --action-deep: #2f7d49;
-  --action-deep-press: #25663b;
-  --action-deep-ink: #ffffff;
+  --action-bright: #f5a8b8;
+  --action-bright-press: #ee8fa3;
+  --action-bright-ink: #12151c;
+  --action-deep: #f5a8b8;
+  --action-deep-press: #d5587a;
+  --action-deep-ink: #12151c;
   --action: var(--action-bright);
   --action-press: var(--action-bright-press);
   --action-ink: var(--action-bright-ink);
 
-  --highlight: #ffc93c;
-  --highlight-press: #f5ae1b;
-  --highlight-ink: #3b2e27;
-  --ask-badge: var(--highlight);
-  --ask-badge-ink: var(--highlight-ink);
+  --highlight: #f0c27a;
+  --highlight-press: #e5ae57;
+  --highlight-ink: #12151c;
+  --ask-badge: #12151c;
+  --ask-badge-ink: #ffffff;
 
   --neighbors-bright: #f48aa6;
   --neighbors-deep: #c2416b;
@@ -90,24 +90,24 @@
 
   --tag-positive: #d9f0cf;
   --tag-positive-ink: #2f6e33;
-  --tag-notice: #dbe6ff;
-  --tag-notice-ink: #2a4fae;
-  --tag-warning: #ffe9a8;
-  --tag-warning-ink: #7a5200;
+  --tag-notice: #d5e6f7;
+  --tag-notice-ink: #1e5088;
+  --tag-warning: #fbe6c2;
+  --tag-warning-ink: #6b4708;
 
   --danger: #c41c2b;
 
-  --tile: #fffaf0;
+  --tile: #fbfcfe;
   --tile-pink: #ffe1ea;
-  --tile-blue: #dcebff;
+  --tile-blue: #a9cff0;
   --tile-green: #dff3d6;
   --tile-plum: #efe3ff;
-  --tile-yellow: #fff0c2;
+  --tile-yellow: #fbe6c2;
   --tile-coral: #ffe3d6;
 
-  --hour-on: #4674dd;
+  --hour-on: #c2416b;
 
-  --scrim: #0a1035;
+  --scrim: #0b0e16;
 
   --art-ink: #3b2e27;
   --art-paper: #f8f3e4;
@@ -142,120 +142,20 @@
   --section-text: var(--gallery-text);
 }
 
-:root[data-theme="daylight"] {
-  color-scheme: light;
-
-  --ground: #efe1bd;
-  --ground-mid: #ebdbb3;
-  --ground-low: #e6d4a8;
-  --ground-glow: #f3e8ca;
-  --ground-ink: #4b3627;
-  --ground-muted: #5f4a3b;
-  --ground-link: #1d4fa8;
-  --ground-accent: #a63d17;
-  --hero-shadow: 0 3px 0 rgba(255, 253, 244, 0.75);
-  --ground-rule: #cdb98a;
-  --ground-rule-strong: #7d6843;
-  --ground-focus: #4b3627;
-  --action: var(--action-deep);
-  --action-press: var(--action-deep-press);
-  --action-ink: var(--action-deep-ink);
-  --ground-star: #fffdf4;
-  --star-opacity: 0.75;
-  --edge: rgba(110, 84, 40, 0.22);
-
-  --scrim: #3b2e27;
-}
-
-:root[data-theme^="trixie"] {
-  color-scheme: dark;
-
-  --ground: #161b29;
-  --ground-mid: #1b2233;
-  --ground-low: #202a3d;
-  --ground-glow: #2a3650;
-  --ground-ink: #f5f8fc;
-  --ground-muted: #b8c7d8;
-  --ground-link: #ffffff;
-  --ground-accent: #f5a8b8;
-  --hero-shadow: 0 4px 0 rgba(6, 9, 16, 0.5);
-  --ground-rule: #414d60;
-  --ground-rule-strong: #b8c7d8;
-  --ground-focus: #f0c27a;
-  --ground-star: #f5f8fc;
-  --star-opacity: 0.8;
-  --edge: rgba(6, 9, 16, 0.4);
-
-  --bar: #414d60;
-  --bar-raise: #2f3a4b;
-  --bar-ink: #f5f8fc;
-  --bar-muted: #b8c7d8;
-  --bar-edge: rgba(0, 0, 0, 0.22);
-
-  --sheet: #f5f8fc;
-  --sheet-border: #ffffff;
-  --sheet-dot: #e3ebf5;
-  --paper: #ffffff;
-  --chip: #fbfcfe;
-  --panel: #e3ebf5;
-  --panel-edge: #cfdae8;
-  --line: #cfdae8;
-  --line-strong: #6b7c92;
-  --sheet-ink: #12151c;
-  --sheet-muted: #4d5b6c;
-  --sheet-link: #2a6cb0;
-  --note: #fbefd9;
-
-  --action-bright: #2a6cb0;
-  --action-bright-press: #1e5088;
-  --action-bright-ink: #ffffff;
-  --action-deep: #2a6cb0;
-  --action-deep-press: #1e5088;
-  --action-deep-ink: #ffffff;
-
-  --highlight: #f0c27a;
-  --highlight-press: #e5ae57;
-  --highlight-ink: #12151c;
-  --ask-badge: #c2416b;
-  --ask-badge-ink: #ffffff;
-  --horn: #f5a8b8;
-  --horn-press: #ee8fa3;
-  --horn-ink: #12151c;
-
-  --tag-notice: #d5e6f7;
-  --tag-notice-ink: #1e5088;
-  --tag-warning: #fbe6c2;
-  --tag-warning-ink: #6b4708;
-
-  --tile: #fbfcfe;
-  --tile-blue: #a9cff0;
-  --tile-yellow: #fbe6c2;
-
-  --hour-on: #2a6cb0;
-  --scrim: #0b0e16;
-}
-
-.kookoo-sky,
-.kookoo-big {
-  display: none;
-}
-:root[data-theme="trixie"] .kookoo-sky {
-  display: block;
+.kookoo-sky {
   position: absolute;
   inset: 0;
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
   color: color-mix(in srgb, var(--tile-blue) 30%, var(--ground));
-  --kookoo-fill: var(--ground);
 }
-:root[data-theme="trixie"] .kookoo-big {
-  display: block;
+.kookoo-big {
   color: color-mix(in srgb, var(--panel-edge) 38%, var(--sheet));
   --kookoo-fill: var(--sheet);
 }
 @media (max-width: 1023px) {
-  :root[data-theme="trixie"] .kookoo-sky {
+  .kookoo-sky {
     color: color-mix(in srgb, var(--tile-blue) 22%, var(--ground));
   }
 }
@@ -692,6 +592,10 @@ body::after {
 ::selection {
   background: var(--highlight);
   color: var(--highlight-ink);
+}
+
+@utility action-edge {
+  box-shadow: inset 0 -3px 0 var(--action-press);
 }
 
 @utility container-page {

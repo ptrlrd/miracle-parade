@@ -492,7 +492,7 @@ export function AskSite() {
               disabled={idle || waitFor > 0}
               onMouseDown={(event) => event.preventDefault()}
               aria-label={waitFor > 0 ? t("waitLabel", { seconds: waitFor }) : t("send")}
-              className="relative inline-flex size-11 flex-none cursor-pointer items-center justify-center rounded-full bg-action text-action-ink transition-transform duration-150 hover:brightness-110 active:scale-95 disabled:cursor-default disabled:bg-panel-edge disabled:text-muted disabled:hover:brightness-100"
+              className="action-edge relative inline-flex size-11 flex-none cursor-pointer items-center justify-center rounded-full bg-action text-action-ink transition-transform duration-150 hover:brightness-110 active:scale-95 disabled:cursor-default disabled:bg-panel-edge disabled:text-muted disabled:shadow-none disabled:hover:brightness-100"
             >
               {waitFor > 0 ? (
                 <>

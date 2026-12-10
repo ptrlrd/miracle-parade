@@ -14,8 +14,7 @@ import { AskSite } from "@/app/components/shell/AskSite";
 import { KookooSky } from "@/app/components/shell/Kookoo";
 import { AnalyticsTag } from "@/app/components/analytics/AnalyticsTag";
 import { ConsentBar } from "@/app/components/analytics/ConsentBar";
-import { ASSETS_URL, SITE_ICON, SITE_URL } from "@/lib/site";
-import { DEFAULT_THEME, THEME_COLOR, THEME_INIT_SCRIPT } from "@/lib/theme";
+import { ASSETS_URL, BAR_COLOR, FORGET_OLD_THEME, SITE_ICON, SITE_URL } from "@/lib/site";
 
 const text = Nunito({
   variable: "--font-text",
@@ -55,7 +54,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: THEME_COLOR[DEFAULT_THEME],
+  themeColor: BAR_COLOR,
 };
 
 export default async function RootLayout({ children, params }: LayoutProps<"/[locale]">) {
@@ -65,13 +64,12 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
   return (
     <html
       lang={HTML_LANG[locale]}
-      data-theme={DEFAULT_THEME}
       data-scroll-behavior="smooth"
       className={`${text.variable} ${heading.variable} ${jp.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: FORGET_OLD_THEME }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

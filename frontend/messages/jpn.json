@@ -290,12 +290,6 @@
     "rarity": "レア度: 5段階中{count}",
     "rarityUnknown": "レア度不明"
   },
-  "theme": {
-    "label": "テーマ",
-    "starlight": "スターライト",
-    "daylight": "デイライト",
-    "switchTo": "{theme}テーマに切り替える"
-  },
   "shell": {
     "skipToContent": "本文へスキップ",
     "database": "データベース",

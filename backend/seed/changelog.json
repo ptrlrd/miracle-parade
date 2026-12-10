@@ -6,6 +6,13 @@
       {
         "date": "2026-12-09",
         "title": {
+          "eng": "New look: the site now wears Trixie's colors, with Kookoos flying among the stars"
+        },
+        "href": "/"
+      },
+      {
+        "date": "2026-12-09",
+        "title": {
           "eng": "Ask Trixie opens with a greeting and a box for technical support, has a bigger button, and fills the screen on phones"
         },
         "href": "/"

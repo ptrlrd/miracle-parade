@@ -268,12 +268,6 @@
     "anySeason": "Mọi mùa",
     "anyWeather": "Mọi thời tiết"
   },
-  "theme": {
-    "label": "Giao diện",
-    "starlight": "Ánh sao",
-    "daylight": "Ban ngày",
-    "switchTo": "Chuyển sang giao diện {theme}"
-  },
   "furnitureCategory": {
     "basic": "Nội Thất Cơ Bản",
     "functional": "Chức Năng",

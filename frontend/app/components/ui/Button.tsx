@@ -8,7 +8,7 @@ export interface ButtonStyle {
 
 const VARIANTS: Record<NonNullable<ButtonStyle["variant"]>, string> = {
   primary:
-    "bg-action text-action-ink hover:brightness-110 active:scale-[0.98] active:bg-action-press active:brightness-100",
+    "action-edge bg-action text-action-ink hover:bg-action-press active:scale-[0.98] active:bg-action-press",
   secondary:
     "border-2 border-line bg-chip text-ink hover:border-line-strong active:scale-[0.98]",
   quiet: "text-ink hover:bg-raise active:translate-y-px",

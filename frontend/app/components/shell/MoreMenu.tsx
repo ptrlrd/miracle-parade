@@ -3,7 +3,6 @@
 import { Suspense, useCallback, useRef, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { useAccount } from "@/app/components/account/account-store";
-import ThemeToggle from "@/app/components/ThemeToggle";
 import { iconButtonClasses } from "@/app/components/ui/Button";
 import { InstallLink } from "@/app/components/install/InstallLink";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -242,7 +241,6 @@ function Menu({ pathname }: { pathname: string | null }) {
               <Link href="/" onClick={close} aria-label={t("home")} className={DOCK}>
                 <Icon name="home" />
               </Link>
-              <ThemeToggle />
               <Link href="/contribute" onClick={close} aria-label={shell("phoneContribute")} className={DOCK}>
                 <Icon name="edit" />
               </Link>

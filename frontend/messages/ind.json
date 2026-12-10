@@ -268,12 +268,6 @@
     "anySeason": "Semua musim",
     "anyWeather": "Semua cuaca"
   },
-  "theme": {
-    "label": "Tema",
-    "starlight": "Cahaya Bintang",
-    "daylight": "Cahaya Siang",
-    "switchTo": "Ganti ke tema {theme}"
-  },
   "furnitureCategory": {
     "basic": "Furnitur Dasar",
     "functional": "Fungsional",
