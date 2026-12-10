@@ -1623,7 +1623,7 @@ def test_crops_answer_what_they_count_as_and_classes_list_their_members(anon, db
                     "slug": "sun-tomato",
                     "name": {"eng": "Sun Tomato"},
                     "game": {
-                        "countsAs": [{"key": "tomato", "name": {"eng": "Tomato"}}, red],
+                        "countsAs": [{"key": "tomato-kind", "name": {"eng": "Tomato Kinds"}}, red],
                         "cookingGrade": 2,
                         "cooksInto": [stew],
                     },
@@ -1649,7 +1649,7 @@ def test_crops_answer_what_they_count_as_and_classes_list_their_members(anon, db
     db.commit()
 
     page = anon.get("/v1/crop/sun-tomato").json()
-    assert [each["key"] for each in page["countsAs"]] == ["tomato", "red-vegetable"]
+    assert [each["key"] for each in page["countsAs"]] == ["tomato-kind", "red-vegetable"]
     assert (page["cookingGrade"], page["cooksInto"]) == (2, [stew])
     plain = anon.get("/v1/forage/fire-pepper").json()
     assert "cookingGrade" not in plain and plain["cooksInto"] == [stew]
@@ -1662,7 +1662,7 @@ def test_crops_answer_what_they_count_as_and_classes_list_their_members(anon, db
         (
             "what does a sun tomato count as",
             "eng",
-            "Tala! Sun Tomato\nCounts as: Tomato, Red Vegetable",
+            "Tala! Sun Tomato\nCounts as: Tomato Kinds, Red Vegetable",
         ),
         (
             "what can I cook with fire pepper",
@@ -1675,6 +1675,7 @@ def test_crops_answer_what_they_count_as_and_classes_list_their_members(anon, db
             "Tala! Red Vegetable: 2\nSun Tomato, Fire Pepper",
         ),
         ("red vegetable", "eng", "Tala! Red Vegetable: 2\nSun Tomato, Fire Pepper"),
+        ("what counts as a tomato kind", "eng", "Tala! Tomato Kinds: 1\nSun Tomato"),
         ("赤い野菜は何？", "jpn", "タラ～ン！ 赤い野菜: 2\nSun Tomato, Fire Pepper"),
     ]
     for at, (question, lang, expected) in enumerate(asked):
