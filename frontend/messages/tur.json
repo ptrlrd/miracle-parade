@@ -2674,5 +2674,23 @@
       "currency": "Para birimleri",
       "ui": "Arayüz"
     }
+  },
+  "dish": {
+    "metaTitle": "{name}: tarif ve malzemeler",
+    "metaLead": "{name} tarifi: {ingredients}.",
+    "craftTitle": "{name} (üretim malzemeleri)",
+    "needs": "Gerekenler: {slots}.",
+    "cookedIn": "Şurada pişirilir: {cookware}.",
+    "fromChef": "Tarif, Şef Seviyesi {level} ve sonrasında keşfedilebilir.",
+    "secret": "Bu bir gizli tariftir.",
+    "secretFrom": "Bu, {neighbor} ile en iyi arkadaş olduğunda aldığın gizli bir tariftir.",
+    "obtained": "Tarif şuradan alınır: {source}.",
+    "priceBonus": "Yemekteki ustalığın arttıkça satış fiyatı en fazla %{bonus} yükselir.",
+    "lovedBy": "Hediye olarak bayılanlar: {neighbors}.",
+    "ingredientsTitle": "{name} malzemeleri",
+    "needsGrade": "Bu yuva {grade} kalite ister.",
+    "unknownSlot": "Viki, {name} yerine neyin sayıldığını henüz listelemiyor.",
+    "seeAll": "Tümünü gör ({count})",
+    "relatedTitle": "{name} benzeri yemekler"
   }
 }

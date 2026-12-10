@@ -8,6 +8,7 @@ import "@/lib/page-locale";
 import AppShell from "@/app/components/shell/AppShell";
 import { HTML_LANG, isLocale, PRERENDERED_LOCALES } from "@/i18n/locales";
 import { messagesFor } from "@/i18n/messages";
+import { clientMessages } from "@/lib/client-messages";
 import { jsonLd, shareImages } from "@/lib/seo";
 import { PlanetSync } from "@/app/components/account/PlanetSync";
 import { AskSite } from "@/app/components/shell/AskSite";
@@ -96,7 +97,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
       </head>
       <body className="flex min-h-full flex-col">
         <KookooSky />
-        <NextIntlClientProvider locale={locale} messages={messages} timeZone="UTC">
+        <NextIntlClientProvider locale={locale} messages={clientMessages(messages)} timeZone="UTC">
           <PlanetSync />
           {process.env.NODE_ENV === "production" && <AnalyticsTag />}
           <ConsentBar />

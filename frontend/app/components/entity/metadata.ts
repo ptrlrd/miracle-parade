@@ -12,7 +12,8 @@ import {
   fitTitle,
   shareMeta,
 } from "@/lib/seo";
-import type { Entity } from "@/types/game-data";
+import type { Entity, Recipe } from "@/types/game-data";
+import { dishSentences, loadDish } from "./dish-data";
 
 const SOURCE_LABELS = new Set(["How to get", "Obtained from"]);
 const DISH_LABELS = ["Ingredients", "Dish type", "Cooked in", "Base Strength"];
@@ -138,6 +139,7 @@ async function leadSentences(entity: Entity, name: string, locale: Locale): Prom
       return [
         t.markup(isDish(entity) ? "detail.lead.dish" : "detail.lead.recipe", { ...plain, name }),
         made ? t.markup("detail.lead.makes", { output: () => made }) : "",
+        await materialsSentence(entity, locale, t("detail.materialCount")),
       ];
     }
     case "planetoid":
@@ -271,6 +273,25 @@ export async function entityDescription(entity: Entity, locale: Locale): Promise
     .join(" ");
 }
 
+async function dishDescription(entity: Recipe, name: string, locale: Locale): Promise<string> {
+  const [t, dish] = await Promise.all([getTranslations(), loadDish(entity, locale)]);
+  const listed = entity.extra?.find((row) => row.label.eng === DISH_LABELS[0])?.value;
+  return [
+    t("dish.metaLead", { name, ingredients: localize(listed, locale) }),
+    ...(await dishSentences(dish, locale)).slice(1),
+  ].join(" ");
+}
+
+async function materialsSentence(entity: Recipe, locale: Locale, label: string): Promise<string> {
+  const parts = await Promise.all(
+    entity.materials.map(async (material) => {
+      const item = await resolveRef(material.item);
+      return item ? `${material.qty} × ${localize(item.name, locale)}` : "";
+    }),
+  );
+  return parts.length > 0 && parts.every(Boolean) ? `${label}: ${parts.join(", ")}` : "";
+}
+
 export async function entityMetadata(entity: Entity | null): Promise<Metadata> {
   if (!entity) return {};
   const [locale, t] = await Promise.all([getLocale() as Promise<Locale>, getTranslations()]);
@@ -279,8 +300,20 @@ export async function entityMetadata(entity: Entity | null): Promise<Metadata> {
     entity.kind === "critter"
       ? t(`critterCategory.${entity.category}`)
       : t(`kinds.${entity.kind}`);
-  const summary = clip(await entityDescription(entity, locale));
-  const { title, shown } = fitTitle(`${name} (${kind})`);
+  const dish = entity.kind === "recipe" && isDish(entity);
+  const crafted = entity.kind === "recipe" && entity.materials.length > 0;
+  const summary = clip(
+    dish
+      ? await dishDescription(entity as Recipe, name, locale)
+      : await entityDescription(entity, locale),
+  );
+  const { title, shown } = fitTitle(
+    dish
+      ? t("dish.metaTitle", { name })
+      : crafted
+        ? t("dish.craftTitle", { name })
+        : `${name} (${kind})`,
+  );
   const href = entityHref(entity);
   const share = entityShare(entity.icon, name);
   return {

@@ -2674,5 +2674,23 @@
       "currency": "Mata uang",
       "ui": "Antarmuka"
     }
+  },
+  "dish": {
+    "metaTitle": "{name}: resep dan bahan",
+    "metaLead": "Resep {name}: {ingredients}.",
+    "craftTitle": "{name} (bahan pembuatan)",
+    "needs": "Bahannya {slots}.",
+    "cookedIn": "Dimasak dengan: {cookware}.",
+    "fromChef": "Resepnya bisa ditemukan mulai Level Chef {level}.",
+    "secret": "Ini resep rahasia.",
+    "secretFrom": "Ini resep rahasia yang diberikan {neighbor} saat kalian menjadi sahabat.",
+    "obtained": "Resepnya didapat dari: {source}.",
+    "priceBonus": "Harga jualnya naik hingga {bonus}% seiring kamu makin mahir membuat hidangan ini.",
+    "lovedBy": "Hadiah yang sangat disukai {neighbors}.",
+    "ingredientsTitle": "Bahan {name}",
+    "needsGrade": "Slot ini butuh kualitas {grade}.",
+    "unknownSlot": "Wiki belum mencantumkan apa saja yang terhitung sebagai {name}.",
+    "seeAll": "Lihat semua ({count})",
+    "relatedTitle": "Hidangan yang mirip {name}"
   }
 }

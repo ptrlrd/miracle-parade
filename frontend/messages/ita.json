@@ -2674,5 +2674,23 @@
       "currency": "Valute",
       "ui": "Interfaccia"
     }
+  },
+  "dish": {
+    "metaTitle": "{name}: ricetta e ingredienti",
+    "metaLead": "Ricetta di {name}: {ingredients}.",
+    "craftTitle": "{name} (materiali di fabbricazione)",
+    "needs": "Servono {slots}.",
+    "cookedIn": "Si cucina con: {cookware}.",
+    "fromChef": "La ricetta si può scoprire dal livello chef {level}.",
+    "secret": "È una ricetta segreta.",
+    "secretFrom": "È una ricetta segreta che ricevi da {neighbor} quando diventate migliori amici.",
+    "obtained": "La ricetta si ottiene qui: {source}.",
+    "priceBonus": "Il prezzo di vendita sale fino al {bonus}% man mano che padroneggi il piatto.",
+    "lovedBy": "Regalo adorato da {neighbors}.",
+    "ingredientsTitle": "Ingredienti di {name}",
+    "needsGrade": "Questo spazio richiede qualità {grade}.",
+    "unknownSlot": "La wiki non elenca ancora che cosa conta come {name}.",
+    "seeAll": "Vedi tutti e {count}",
+    "relatedTitle": "Piatti simili a {name}"
   }
 }
