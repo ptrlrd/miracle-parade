@@ -11,7 +11,7 @@ from app.db import get_session
 from app.kinds import ENTITY_KINDS
 from app.models import Dataset
 from app.serialize import only_locales
-from app.services import datatables, public, retrieval
+from app.services import datatables, dishes, public, retrieval
 from app.services import news as news_service
 from app.services import social as social_service
 
@@ -317,7 +317,20 @@ def list_entities(
     return _only(found, langs)
 
 
-@router.get("/{kind}/{slug}", response_model=None)
+@router.get(
+    "/{kind}/{slug}",
+    response_model=None,
+    description="One public entry by its slug. A cooked dish (`recipe` with an Ingredients row and "
+    "no materials) also carries `dish`: `slots` (each with a localized `label`, the `grade` it "
+    "needs, `rare` or `stellar` or null, `qty`, and `options`, one per ingredient the slot "
+    "accepts, with `name`, `classKey`, `expandable`, `partial`, `count` and the cheapest `fits` "
+    "as entries of `kind`, `id`, `slug`, `name`, `icon` and `sellPrice`), `related` (dishes "
+    "sharing the most ingredients), `lovedBy` (neighbors), `cookware`, `source` (`type` is "
+    "`chef` with `chefLevel`, `neighbor` with the `neighbor` entry, `obtained` with `text`, or "
+    "`secret`), `sellPrice`, `sellPriceBonus` (the largest proficiency bonus, in percent) and "
+    "`topSellPrice`. `expandable` is false when the data does not say what fits; `partial` "
+    "is true when only some of what fits is known.",
+)
 def get_entity(
     kind: str,
     slug: str,
@@ -335,6 +348,9 @@ def get_entity(
             query = f"?{request.url.query}" if request.url.query else ""
             return RedirectResponse(f"{base}/{moved}{query}", status_code=301)
         raise HTTPException(404, "Not found.")
+    dish = dishes.details(db, entity)
+    if dish is not None:
+        entity = {**entity, "dish": dish}
     return _only(entity, langs)
 
 
