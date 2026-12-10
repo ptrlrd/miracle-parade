@@ -124,7 +124,7 @@ def _next_catalog_no(session: Session, section: str) -> int:
     return (highest or 0) + 1
 
 
-def import_data(session: Session, data: Any) -> ImportReport:
+def import_data(session: Session, data: Any, *, refresh_names: bool = False) -> ImportReport:
     if not isinstance(data, dict) or data.get("format") != 1:
         raise ImportError_('expected an object with "format": 1')
     rows = [_clean_row(row, i) for i, row in enumerate(data.get("entities") or [])]
@@ -145,7 +145,7 @@ def import_data(session: Session, data: Any) -> ImportReport:
         if entity is None:
             _create(session, row)
             report.created += 1
-        elif _refresh(session, entity, row, report):
+        elif _refresh(session, entity, row, report, refresh_names):
             report.updated += 1
         else:
             report.unchanged += 1
@@ -259,7 +259,13 @@ def _takes(entity: Entity, field: str, locale: str, text: str, refresh: bool) ->
     return not current
 
 
-def _refresh(session: Session, entity: Entity, row: dict[str, Any], report: ImportReport) -> bool:
+def _refresh(
+    session: Session,
+    entity: Entity,
+    row: dict[str, Any],
+    report: ImportReport,
+    refresh_names: bool = False,
+) -> bool:
     if entity.kind != row["kind"]:
         raise ImportError_(f"{row['key']}: kind changed from {entity.kind} to {row['kind']}")
     changed = False
@@ -272,6 +278,8 @@ def _refresh(session: Session, entity: Entity, row: dict[str, Any], report: Impo
         changed = True
 
     refreshed = ("name", "description", "notes") if entity.kind == "guide" else ("description",)
+    if refresh_names and entity.visibility != "unnamed":
+        refreshed = (*refreshed, "name")
     untouched = not _edited_by_a_person(session, entity)
     texts = {
         field: {

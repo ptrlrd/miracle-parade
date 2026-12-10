@@ -394,3 +394,54 @@ def test_the_site_written_characters_import_and_link_both_ways(db, seeded, anon)
     assert "worksWith" not in linked("neighbor.mochi")
     found = anon.get("/api/search", params={"q": "kookoo"}).json()
     assert found["total"] >= 1 and '"slug": "kookoo"' in json.dumps(found)
+
+
+def _renamed(key: str, english: str, french: str) -> dict:
+    return {
+        "format": 1,
+        "entities": [
+            {
+                "key": key,
+                "kind": "furniture",
+                "visibility": "public",
+                "name": {"eng": english, "fra": french},
+            }
+        ],
+    }
+
+
+def test_names_are_replaced_only_when_asked_and_the_old_address_still_leads_there(db, anon):
+    import_data(db, _renamed("furniture.9001", "Woodland Shutters", "Volets"))
+    db.commit()
+    kept = import_data(db, _renamed("furniture.9001", "Woodland Blinds", "Stores"))
+    db.commit()
+    entity = db.scalar(select(Entity).where(Entity.key == "furniture.9001"))
+    assert kept.updated == 0 and entity.name == {"eng": "Woodland Shutters", "fra": "Volets"}
+    asked = import_data(
+        db, _renamed("furniture.9001", "Woodland Blinds", "Stores"), refresh_names=True
+    )
+    db.commit()
+    db.refresh(entity)
+    assert asked.updated == 1 and entity.name == {"eng": "Woodland Blinds", "fra": "Stores"}
+    assert entity.slug == "woodland-blinds"
+    assert db.scalar(select(SlugHistory.slug).where(SlugHistory.entity_id == entity.id)) == (
+        "woodland-shutters"
+    )
+    moved = anon.get("/v1/furniture/woodland-shutters", follow_redirects=False)
+    assert moved.status_code == 301 and moved.headers["location"].endswith("/woodland-blinds")
+
+
+def test_a_name_a_person_edited_is_never_replaced(db, login):
+    import_data(db, _renamed("furniture.9002", "Plain Stool", "Tabouret"))
+    db.commit()
+    edited = login("editor").post(
+        "/api/editor/entities/furniture.9002/edits", json={"name": {"eng": "Sturdy Stool"}}
+    )
+    assert edited.status_code == 201
+    entity = db.scalar(select(Entity).where(Entity.key == "furniture.9002"))
+    import_data(
+        db, _renamed("furniture.9002", "Simple Stool", "Tabouret simple"), refresh_names=True
+    )
+    db.commit()
+    db.refresh(entity)
+    assert entity.name["eng"] == "Sturdy Stool"
