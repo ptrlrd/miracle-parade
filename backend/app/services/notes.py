@@ -14,6 +14,8 @@ SUMMARY_MIN = 20
 LINES_MAX = 3
 LOOSE_LEFT = 2
 WHERE_EXTRAS = ("Distribution", "Islets")
+EXTRA_FIELDS = {"ingredients": ("Ingredients",)}
+STARTER_FIELDS = {"gifts": "lovedGifts", "where": "where", "ingredients": "ingredients"}
 PRICE_WORDS = ("worth", "cost", "costs", "value")
 EVERYDAY: dict[str, tuple[str, ...]] = {
     "lovedGifts": (
@@ -177,6 +179,7 @@ def _facts(session: Session, payload: dict[str, Any], locale: str) -> list[Fact]
             core=True,
         )
         for field in LABELS
+        if field not in EXTRA_FIELDS
     ]
     where = _keys("where", locale)
     for item in payload.get("extra") or []:
@@ -187,10 +190,27 @@ def _facts(session: Session, payload: dict[str, Any], locale: str) -> list[Fact]
         if not label or not value:
             continue
         keys = (retrieval.phrase(label),)
-        if retrieval.localize(item.get("label"), retrieval.DEFAULT_LOCALE) in WHERE_EXTRAS:
+        english = retrieval.localize(item.get("label"), retrieval.DEFAULT_LOCALE)
+        if english in WHERE_EXTRAS:
             keys += where
+        for field, labels in EXTRA_FIELDS.items():
+            if english in labels:
+                keys += _keys(field, locale)
         found.append(Fact(keys, label, value))
     return found
+
+
+def answers(session: Session, payload: dict[str, Any], starter: str) -> bool:
+    field = STARTER_FIELDS[starter]
+    if field in EXTRA_FIELDS:
+        return any(
+            isinstance(item, dict)
+            and retrieval.localize(item.get("label"), retrieval.DEFAULT_LOCALE)
+            in EXTRA_FIELDS[field]
+            and retrieval.localize(item.get("value"), retrieval.DEFAULT_LOCALE)
+            for item in payload.get("extra") or []
+        )
+    return bool(_value(session, payload, field, retrieval.DEFAULT_LOCALE))
 
 
 def _row_facts(subject: retrieval.Subject) -> tuple[list[Fact], list[Fact]]:
@@ -230,8 +250,8 @@ def confident(ranked: retrieval.Ranked) -> retrieval.Subject | None:
 
 
 def answer(session: Session, question: str, locale: str, ranked: retrieval.Ranked) -> str | None:
-    subject = confident(ranked)
-    if subject is None:
+    subject = ranked.subject
+    if subject is None or subject.score < subject.runner_up:
         return None
     chunk = subject.chunk
     payload = retrieval.entry(session, chunk.entry) if chunk.entry else None
@@ -251,7 +271,7 @@ def answer(session: Session, question: str, locale: str, ranked: retrieval.Ranke
                 return _lines(title, rows)
         if named:
             return None
-    if payload is None or not _nothing_else(rest):
+    if payload is None or confident(ranked) is None or not _nothing_else(rest):
         return None
     summary = " ".join(retrieval.localize(payload.get("description"), locale).split())
     if len(summary) < SUMMARY_MIN or retrieval.phrase(summary) == retrieval.phrase(chunk.title):

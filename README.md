@@ -241,7 +241,7 @@ The public API and the tests need no configuration. Everything is read from `MP_
 | `MP_ASK_URL` | Full address of an OpenAI-compatible chat completions endpoint that writes the answers for the question box. Empty switches the question box off |
 | `MP_ASK_MODEL`, `MP_ASK_KEY`, `MP_ASK_TIMEOUT` | Model name sent in each request, an optional bearer key, and how many seconds to wait for an answer |
 | `GLM_API_KEY`, `HELPER_TOKEN` | Read by the `helper` container, not the backend. The model key, and the shared secret the backend must send. In the production compose file, setting `GLM_API_KEY` also points `MP_ASK_URL` at the helper and `HELPER_TOKEN` becomes `MP_ASK_KEY`; with no key the question box stays off |
-| `GLM_API_BASE`, `GLM_MODEL`, `GLM_VISION_MODEL`, `GLM_THINKING`, `GLM_REASONING_EFFORT` | Optional helper settings: the OpenAI-compatible base address, the model for text and the one for requests with an image, and how the model's thinking is set |
+| `GLM_API_BASE`, `GLM_MODEL`, `GLM_VISION_MODEL`, `GLM_THINKING`, `GLM_REASONING_EFFORT` | Optional helper settings: the OpenAI-compatible base address, the model for text and the one for requests with an image, and how the model's thinking is set. Thinking is switched off unless `GLM_THINKING` is set to `enabled` or left empty |
 | `HELPER_MAX_CONCURRENT`, `HELPER_MAX_QUEUE`, `HELPER_QUEUE_WAIT`, `HELPER_TIMEOUT` | Optional helper limits: calls at once, how many may wait, how long they wait, and how long one model call may take |
 | `MP_FRONTEND_URL`, `MP_CORS_ORIGINS` | Where sign-in returns to, and who may call with cookies |
 | `MP_COOKIE_SECURE`, `MP_SESSION_TTL_HOURS` | Session cookie settings |

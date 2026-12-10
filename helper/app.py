@@ -16,10 +16,12 @@ logger = logging.getLogger("miracleparade.helper")
 THINK_BLOCK = re.compile(r"<think>.*?</think>", re.DOTALL | re.IGNORECASE)
 ROLES = ("system", "user", "assistant")
 RETRY_STATUSES = (500, 502, 503, 504)
-THINKING_FIELDS = ("thinking", "reasoning_effort")
+THINKING_FIELDS = ("reasoning_effort", "thinking")
+MAX_ATTEMPTS = 4
 SETTINGS: web.AppKey["Settings"] = web.AppKey("settings")
 CLIENT: web.AppKey[aiohttp.ClientSession] = web.AppKey("client")
 GATE: web.AppKey["Gate"] = web.AppKey("gate")
+REFUSED_FIELDS: web.AppKey[set[str]] = web.AppKey("refused_fields")
 
 
 @dataclass(frozen=True)
@@ -28,7 +30,7 @@ class Settings:
     api_base: str = "https://api.z.ai/api/paas/v4"
     model: str = "glm-5.3-flash"
     vision_model: str = "glm-5.3-flash"
-    thinking: str = ""
+    thinking: str = "disabled"
     reasoning_effort: str = "minimal"
     token: str = ""
     port: int = 8010
@@ -49,7 +51,7 @@ class Settings:
             api_base=env("GLM_API_BASE", "") or cls.api_base,
             model=env("GLM_MODEL", "") or cls.model,
             vision_model=env("GLM_VISION_MODEL", "") or env("GLM_MODEL", "") or cls.vision_model,
-            thinking=env("GLM_THINKING", ""),
+            thinking=env("GLM_THINKING", cls.thinking),
             reasoning_effort=env("GLM_REASONING_EFFORT", cls.reasoning_effort),
             token=env("HELPER_TOKEN", ""),
             port=int(env("HELPER_PORT", "8010")),
@@ -58,6 +60,7 @@ class Settings:
             queue_wait=float(env("HELPER_QUEUE_WAIT", "10")),
             timeout=float(env("HELPER_TIMEOUT", "45")),
             max_body_bytes=int(megabytes * 1024 * 1024),
+            min_tokens=int(env("HELPER_MIN_TOKENS", str(cls.min_tokens))),
         )
 
 
@@ -171,35 +174,45 @@ def final_answer(data: Any) -> tuple[str, str]:
 
 
 async def ask_upstream(
-    client: aiohttp.ClientSession, settings: Settings, payload: dict[str, Any]
-) -> tuple[Any, int]:
+    client: aiohttp.ClientSession,
+    settings: Settings,
+    payload: dict[str, Any],
+    refused: set[str],
+) -> tuple[Any, int, dict[str, Any]]:
     url = f"{settings.api_base.rstrip('/')}/chat/completions"
     headers = {"Authorization": f"Bearer {settings.api_key}"}
-    sent = dict(payload)
+    sent = {key: value for key, value in payload.items() if key not in refused}
     last: Refused | None = None
-    for attempt in (1, 2):
+    retried = False
+    for attempt in range(1, MAX_ATTEMPTS + 1):
         try:
             async with client.post(url, json=sent, headers=headers) as response:
                 status = response.status
                 if status == 200:
-                    return await response.json(content_type=None), attempt
+                    return await response.json(content_type=None), attempt, sent
                 await response.read()
         except TimeoutError as wrong:
             raise Refused(504, "The model took too long to answer.") from wrong
         except aiohttp.ClientError as wrong:
             last = Refused(502, f"The model could not be reached ({wrong.__class__.__name__}).")
+            if retried:
+                break
+            retried = True
             continue
         if status == 429:
             raise Refused(429, "The model is rate limited right now.", retry_after=30)
         if status in (401, 403):
             raise Refused(503, "The model refused the key.")
-        if status == 400 and any(name in sent for name in THINKING_FIELDS):
-            sent = {key: value for key, value in sent.items() if key not in THINKING_FIELDS}
+        unwanted = next((name for name in THINKING_FIELDS if name in sent), None)
+        if status == 400 and unwanted:
+            refused.add(unwanted)
+            sent = {key: value for key, value in sent.items() if key != unwanted}
             last = Refused(502, "The model refused the request (400).")
             continue
         last = Refused(502, f"The model answered with status {status}.")
-        if status not in RETRY_STATUSES:
+        if status not in RETRY_STATUSES or retried:
             break
+        retried = True
     raise last or Refused(502, "The model could not be reached.")
 
 
@@ -251,7 +264,11 @@ async def completions(request: web.Request) -> web.Response:
     queued = time.monotonic() - started
     gate.running += 1
     try:
-        data, attempts = await ask_upstream(request.app[CLIENT], settings, payload)
+        asked = time.monotonic()
+        data, attempts, sent_upstream = await ask_upstream(
+            request.app[CLIENT], settings, payload, request.app[REFUSED_FIELDS]
+        )
+        upstream_ms = round((time.monotonic() - asked) * 1000)
         text, finish = final_answer(data)
     except Refused as wrong:
         log(
@@ -278,8 +295,16 @@ async def completions(request: web.Request) -> web.Response:
         attempts=attempts,
         queue_ms=round(queued * 1000),
         total_ms=round((time.monotonic() - started) * 1000),
+        upstream_ms=upstream_ms,
+        thinking=(sent_upstream.get("thinking") or {}).get("type"),
+        effort=sent_upstream.get("reasoning_effort"),
+        max_tokens=sent_upstream.get("max_tokens"),
         answer_chars=len(text),
+        prompt_tokens=usage.get("prompt_tokens"),
         completion_tokens=usage.get("completion_tokens"),
+        reasoning_tokens=(usage.get("completion_tokens_details") or {}).get("reasoning_tokens")
+        if isinstance(usage.get("completion_tokens_details"), dict)
+        else None,
     )
     return web.json_response(
         {
@@ -313,6 +338,7 @@ def build_app(settings: Settings | None = None) -> web.Application:
     app = web.Application(client_max_size=settings.max_body_bytes, middlewares=[plain_errors])
     app[SETTINGS] = settings
     app[GATE] = Gate(asyncio.Semaphore(max(1, settings.max_concurrent)))
+    app[REFUSED_FIELDS] = set()
 
     async def client(app: web.Application) -> Any:
         timeout = aiohttp.ClientTimeout(total=settings.timeout)

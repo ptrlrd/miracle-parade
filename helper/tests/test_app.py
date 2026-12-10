@@ -174,7 +174,8 @@ async def test_a_text_request_goes_to_the_text_model_with_the_real_key(helper, u
     assert sent["json"]["model"] == "glm-text" and sent["json"]["stream"] is False
     assert sent["json"]["messages"] == TEXT["messages"]
     assert sent["json"]["max_tokens"] == 2048 and sent["json"]["temperature"] == 0.2
-    assert sent["json"]["reasoning_effort"] == "minimal" and "thinking" not in sent["json"]
+    assert sent["json"]["reasoning_effort"] == "minimal"
+    assert sent["json"]["thinking"] == {"type": "disabled"}
 
 
 async def test_an_image_request_goes_to_the_vision_model(helper, upstream):
@@ -190,20 +191,50 @@ async def test_an_image_request_goes_to_the_vision_model(helper, upstream):
     }
 
 
-async def test_thinking_settings_follow_the_environment(helper, upstream):
-    client = await helper(thinking="disabled", reasoning_effort="")
+async def test_thinking_is_switched_off_unless_the_environment_says_otherwise(
+    helper, upstream, monkeypatch
+):
+    client = await helper()
     await client.post("/v1/chat/completions", json=TEXT, headers=AUTH)
     sent = upstream.requests[0]["json"]
-    assert sent["thinking"] == {"type": "disabled"} and "reasoning_effort" not in sent
+    assert sent["thinking"] == {"type": "disabled"} and sent["reasoning_effort"] == "minimal"
+    for name in ("GLM_THINKING", "GLM_REASONING_EFFORT", "HELPER_MIN_TOKENS"):
+        monkeypatch.delenv(name, raising=False)
+    assert (Settings.from_env().thinking, Settings.from_env().min_tokens) == ("disabled", 2048)
+    monkeypatch.setenv("GLM_THINKING", "")
+    monkeypatch.setenv("HELPER_MIN_TOKENS", "600")
+    assert (Settings.from_env().thinking, Settings.from_env().min_tokens) == ("", 600)
+
+    plain = await helper(thinking="", reasoning_effort="")
+    await plain.post("/v1/chat/completions", json=TEXT, headers=AUTH)
+    sent = upstream.requests[-1]["json"]
+    assert "thinking" not in sent and "reasoning_effort" not in sent
 
 
-async def test_thinking_settings_are_dropped_when_the_model_refuses_them(helper, upstream):
+async def test_a_refused_thinking_field_is_dropped_alone_and_remembered(helper, upstream):
     upstream.plan = [400]
     client = await helper()
     response = await client.post("/v1/chat/completions", json=TEXT, headers=AUTH)
     assert response.status == 200
     first, second = (entry["json"] for entry in upstream.requests)
     assert "reasoning_effort" in first and "reasoning_effort" not in second
+    assert second["thinking"] == {"type": "disabled"}
+    await client.post("/v1/chat/completions", json=TEXT, headers=AUTH)
+    assert len(upstream.requests) == 3
+    third = upstream.requests[2]["json"]
+    assert "reasoning_effort" not in third and third["thinking"] == {"type": "disabled"}
+
+
+async def test_both_thinking_fields_can_be_refused_one_after_the_other(helper, upstream):
+    upstream.plan = [400, 400]
+    client = await helper()
+    response = await client.post("/v1/chat/completions", json=TEXT, headers=AUTH)
+    assert response.status == 200 and len(upstream.requests) == 3
+    last = upstream.requests[2]["json"]
+    assert "thinking" not in last and "reasoning_effort" not in last
+    upstream.plan = [400]
+    again = await client.post("/v1/chat/completions", json=TEXT, headers=AUTH)
+    assert again.status == 502 and len(upstream.requests) == 4
 
 
 @pytest.mark.parametrize(

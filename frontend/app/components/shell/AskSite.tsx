@@ -8,14 +8,15 @@ import { Link } from "@/i18n/navigation";
 import {
   CHAT_STORAGE_KEY,
   addMessage,
-  readExamples,
+  FIXED_STARTERS,
+  pickStarter,
+  readPool,
   readHelper,
   readThread,
   replyMessage,
   ringOffset,
-  startersFor,
   supportExchange,
-  type AskExamples,
+  type PoolStarter,
   type AskHelper,
   type ChatMessage,
 } from "@/lib/ask-chat";
@@ -116,6 +117,7 @@ export function AskSite() {
   const [until, setUntil] = useState(0);
   const [span, setSpan] = useState(60);
   const [now, setNow] = useState(0);
+  const [roll, setRoll] = useState(0);
 
   useEffect(() => {
     let current = true;
@@ -209,7 +211,7 @@ export function AskSite() {
 
   if (!status || (consentPending && !open)) return null;
   const helper: AskHelper | null = readHelper(status.data, locale);
-  const examples: AskExamples = readExamples(status.data, locale);
+  const featured: PoolStarter | null = pickStarter(readPool(status.data, locale), roll);
   const name = helper?.name ?? t("fallbackName");
   const max = status.maxLength || ASK_QUESTION_MAX;
   const waitFor = until > 0 && now > 0 ? secondsLeft(until, now) : 0;
@@ -257,8 +259,10 @@ export function AskSite() {
     setOpen(false);
   }
 
-  const starterText = (starter: string) =>
-    t(`starters.${starter as "gifts"}`, { neighbor: examples.neighbor ?? "", creature: examples.creature ?? "" });
+  const featuredText = featured
+    ? t(`starters.${featured.kind}`, { neighbor: featured.name, creature: featured.name, recipe: featured.name })
+    : "";
+  const questions = [...(featuredText ? [featuredText] : []), ...FIXED_STARTERS.map((key) => t(`starters.${key}`))];
   const lines = (message: ChatMessage): string[] => {
     if ((message.kind === "uncovered" || message.kind === "declined") && !message.text) return [t("uncovered")];
     if (message.kind === "resting") return [t("resting")];
@@ -274,7 +278,14 @@ export function AskSite() {
       <button
         ref={opener}
         type="button"
-        onClick={() => (open ? close() : setOpen(true))}
+        onClick={() => {
+          if (open) {
+            close();
+            return;
+          }
+          setRoll(Math.random());
+          setOpen(true);
+        }}
         aria-label={open ? t("close") : t("open", { name })}
         aria-expanded={open}
         aria-controls={`${uid}-window`}
@@ -349,6 +360,18 @@ export function AskSite() {
             </div>
             {thread.length === 0 && (
               <ul className="flex flex-col items-start gap-1.5 pl-9">
+                {questions.map((question) => (
+                  <li key={question}>
+                    <button
+                      type="button"
+                      disabled={busy || waitFor > 0}
+                      onClick={() => void send(question)}
+                      className="min-h-11 cursor-pointer rounded-full border-2 border-line-strong bg-chip px-3.5 py-1.5 text-left text-small font-bold transition-colors duration-150 hover:bg-raise active:bg-raise disabled:cursor-default disabled:opacity-60"
+                    >
+                      {question}
+                    </button>
+                  </li>
+                ))}
                 <li>
                   <button
                     type="button"
@@ -358,18 +381,6 @@ export function AskSite() {
                     {t("starters.support")}
                   </button>
                 </li>
-                {startersFor(examples).map((starter) => (
-                  <li key={starter}>
-                    <button
-                      type="button"
-                      disabled={busy || waitFor > 0}
-                      onClick={() => void send(starterText(starter))}
-                      className="min-h-11 cursor-pointer rounded-full border-2 border-line-strong bg-chip px-3.5 py-1.5 text-left text-small font-bold transition-colors duration-150 hover:bg-raise active:bg-raise disabled:cursor-default disabled:opacity-60"
-                    >
-                      {starterText(starter)}
-                    </button>
-                  </li>
-                ))}
               </ul>
             )}
             {thread.map((message) => {

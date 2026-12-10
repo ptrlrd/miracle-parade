@@ -2318,11 +2318,12 @@
     "greeting": "Tala~ Intern newscaster Trixie here, hanging on to your every word. What can I do for you today?",
     "hello": "Tala!",
     "starters": {
-      "support": "Get technical support or report a bug",
       "gifts": "What gifts does {neighbor} love?",
       "where": "Where can I catch a {creature}?",
+      "ingredients": "What are the ingredients for {recipe}?",
+      "dough": "How do I make Dough?",
       "howTo": "How do I unlock terraforming?",
-      "currencies": "Which currencies are there?"
+      "support": "Technical support"
     },
     "support": "We can get you in touch on Discord.",
     "supportLink": "Open the Miracle Parade Discord",

@@ -2197,11 +2197,12 @@
     "greeting": "嗒啦～实习主播鹊可，聆听您的每一句话。请问，我可以为您做什么？",
     "hello": "嗒啦～",
     "starters": {
-      "support": "获取技术支持或报告问题",
       "gifts": "{neighbor}喜欢什么礼物？",
       "where": "在哪里能抓到{creature}？",
+      "ingredients": "{recipe}需要哪些食材？",
+      "dough": "怎么赚碎钱？",
       "howTo": "怎么解锁地形改造？",
-      "currencies": "游戏里有哪些货币？"
+      "support": "技术支持"
     },
     "support": "我们可以在 Discord 上与你联系。",
     "supportLink": "打开 Miracle Parade 的 Discord",

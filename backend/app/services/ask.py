@@ -16,7 +16,7 @@ from sqlalchemy.orm import Session
 from app.config import Settings, get_settings
 from app.db import SessionLocal
 from app.models import AskedQuestion, Entity
-from app.serialize import public_condition
+from app.serialize import public_condition, public_payloads
 from app.services import notes, retrieval
 from app.services.editing import Actor, Invalid
 from app.services.stats import require_admin
@@ -25,6 +25,10 @@ logger = logging.getLogger("miracleparade.ask")
 
 QUESTION_MAX = retrieval.QUESTION_MAX
 SOURCE_SHARE = 0.5
+EXCERPT_ROOM = 3200
+EXCERPT_MIN = 200
+STARTER_POOL = {"gifts": 7, "where": 7, "ingredients": 6}
+STARTER_KINDS = {"gifts": "neighbor", "where": "critter", "ingredients": "recipe"}
 SIGNATURE_PAGES = 3
 VIA = ("notes", "cache", "model")
 ANSWER_MAX = 1200
@@ -98,6 +102,7 @@ _last_asked: dict[str, float] = {}
 _visitors = threading.Lock()
 _warming = threading.Lock()
 _warmed_version: str | None = None
+_starters: tuple[str, list[dict[str, Any]]] | None = None
 
 
 class ModelError(Exception):
@@ -128,7 +133,49 @@ def helper(session: Session) -> dict[str, Any]:
     return {
         "helper": {"slug": found.slug, "name": found.name, "icon": found.icon} if found else None,
         "examples": {label: names[key] for label, key in EXAMPLES.items() if names.get(key)},
+        "starters": starters(session),
     }
+
+
+def _spread(items: list[Any], count: int) -> list[Any]:
+    if len(items) <= count:
+        return items
+    step = len(items) / count
+    return [items[int(at * step)] for at in range(count)]
+
+
+def starters(session: Session) -> list[dict[str, Any]]:
+    global _starters
+    version = retrieval.content_version(session)
+    if _starters is not None and _starters[0] == version:
+        return _starters[1]
+    entities = list(
+        session.scalars(
+            select(Entity)
+            .where(Entity.kind.in_(STARTER_KINDS.values()), public_condition())
+            .order_by(Entity.kind, Entity.catalog_no)
+        )
+    )
+    payloads = public_payloads(session, entities)
+    seen: dict[str, int] = {}
+    for payload in payloads:
+        name = retrieval.phrase(retrieval.localize(payload.get("name"), retrieval.DEFAULT_LOCALE))
+        seen[name] = seen.get(name, 0) + 1
+    pool: list[dict[str, Any]] = []
+    for label, kind in STARTER_KINDS.items():
+        fit = []
+        for payload in payloads:
+            name = payload.get("name")
+            english = retrieval.localize(name, retrieval.DEFAULT_LOCALE)
+            if payload.get("kind") != kind or not isinstance(name, dict) or not english:
+                continue
+            if seen.get(retrieval.phrase(english)) != 1 or len(retrieval.phrase(english)) < 3:
+                continue
+            if notes.answers(session, payload, label):
+                fit.append({"kind": label, "name": name})
+        pool.extend(_spread(fit, STARTER_POOL[label]))
+    _starters = (version, pool)
+    return pool
 
 
 def normalize(question: str) -> str:
@@ -213,9 +260,15 @@ def read_reply(raw: str) -> tuple[str, str]:
 
 
 def user_message(question: str, chunks: list[retrieval.Chunk], locale: str) -> str:
-    excerpts = "\n\n".join(
-        f"[{at}] {chunk.title} ({chunk.path})\n{chunk.text}" for at, chunk in enumerate(chunks, 1)
-    )
+    parts: list[str] = []
+    room = EXCERPT_ROOM
+    for at, chunk in enumerate(chunks, 1):
+        if parts and room < EXCERPT_MIN:
+            break
+        text = chunk.text if len(chunk.text) <= room else chunk.text[: room - 1].rstrip() + "…"
+        room -= len(text)
+        parts.append(f"[{at}] {chunk.title} ({chunk.path})\n{text}")
+    excerpts = "\n\n".join(parts)
     return (
         f"Your signature word in the visitor's language: {retrieval.hello(locale)}\n\n"
         f"Background on the game:\n{BACKGROUND}\n\n"

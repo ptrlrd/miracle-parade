@@ -2197,11 +2197,12 @@
     "greeting": "Tcharam! Aqui é a Trixie, sou toda ouvidos. O que posso fazer por você hoje?",
     "hello": "Tcharam!",
     "starters": {
-      "support": "Obter suporte técnico ou relatar um bug",
       "gifts": "Quais presentes {neighbor} adora?",
       "where": "Onde posso pegar {creature}?",
+      "ingredients": "Quais são os ingredientes de {recipe}?",
+      "dough": "Como ganho Dindim?",
       "howTo": "Como desbloqueio a terraformação?",
-      "currencies": "Quais moedas existem?"
+      "support": "Suporte técnico"
     },
     "support": "Podemos conversar com você no Discord.",
     "supportLink": "Abrir o Discord do Miracle Parade",

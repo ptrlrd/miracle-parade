@@ -2,13 +2,13 @@ import { describe, expect, it } from "vitest";
 import {
   CHAT_KEEP,
   addMessage,
-  readExamples,
+  pickStarter,
+  readPool,
   readHelper,
   readThread,
   replyMessage,
   supportExchange,
   ringOffset,
-  startersFor,
   type ChatMessage,
 } from "./ask-chat";
 
@@ -19,7 +19,14 @@ describe("the helper character", () => {
       name: { eng: "Trixie", jpn: "トリクシー" },
       icon: "https://cdn.miracleparade.com/icons/0016Npc_Queke_s.webp",
     },
-    examples: { neighbor: { eng: "Mobai", jpn: "モバイ" }, creature: { eng: "Calico Koi" } },
+    starters: [
+      { kind: "gifts", name: { eng: "Yunguo", jpn: "ユングォ" } },
+      { kind: "where", name: { eng: "Calico Koi" } },
+      { kind: "ingredients", name: { eng: "Steamed Seafood" } },
+      { kind: "poem", name: { eng: "Nope" } },
+      { kind: "gifts", name: {} },
+      null,
+    ],
   };
 
   it("reads her name in the visitor's language", () => {
@@ -36,11 +43,20 @@ describe("the helper character", () => {
     }
   });
 
-  it("offers only the starters it has names for", () => {
-    expect(readExamples(status, "jpn")).toEqual({ neighbor: "モバイ", creature: "Calico Koi" });
-    expect(startersFor(readExamples(status, "eng"))).toEqual(["gifts", "where", "howTo", "currencies"]);
-    expect(startersFor({ creature: "Calico Koi" })).toEqual(["where", "howTo", "currencies"]);
-    expect(startersFor(readExamples({}, "eng"))).toEqual(["howTo", "currencies"]);
+  it("reads the pool of example questions and picks one by a roll", () => {
+    const pool = readPool(status, "jpn");
+    expect(pool).toEqual([
+      { kind: "gifts", name: "ユングォ" },
+      { kind: "where", name: "Calico Koi" },
+      { kind: "ingredients", name: "Steamed Seafood" },
+    ]);
+    expect(pickStarter(pool, 0)).toEqual(pool[0]);
+    expect(pickStarter(pool, 0.5)).toEqual(pool[1]);
+    expect(pickStarter(pool, 0.999)).toEqual(pool[2]);
+    expect(pickStarter(pool, 1)).toEqual(pool[2]);
+    expect(pickStarter([], 0.3)).toBeNull();
+    expect(readPool({}, "eng")).toEqual([]);
+    expect(readPool({ starters: "no" }, "eng")).toEqual([]);
   });
 });
 

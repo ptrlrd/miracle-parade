@@ -2197,11 +2197,12 @@
     "greeting": "Tala! Ben stajyer sunucun Trixie, kulağım sende. Nasıl yardımcı olabilirim?",
     "hello": "Tala!",
     "starters": {
-      "support": "Teknik destek al veya hata bildir",
       "gifts": "{neighbor} hangi hediyeleri sever?",
       "where": "{creature} nerede yakalanır?",
+      "ingredients": "{recipe} için hangi malzemeler gerekir?",
+      "dough": "Nasıl Jeton kazanırım?",
       "howTo": "Arazi düzenleme nasıl açılır?",
-      "currencies": "Hangi para birimleri var?"
+      "support": "Teknik destek"
     },
     "support": "Discord üzerinden seninle iletişime geçebiliriz.",
     "supportLink": "Miracle Parade Discord'unu aç",
