@@ -522,7 +522,8 @@
     "bannerHours": "{count, plural, other {# jam lagi}}",
     "bannerSoon": "Berakhir dalam satu jam",
     "bannerUntil": "sampai {date}",
-    "helpStart": "Mulai berkontribusi"
+    "helpStart": "Mulai berkontribusi",
+    "seasonNow": "Sedang musimnya:"
   },
   "browse": {
     "searchLabel": "Saring menurut nama",

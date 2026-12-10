@@ -14,6 +14,7 @@ import {
   ListChecks,
   PackageSearch,
   Shirt,
+  Snowflake,
   Sparkles,
   Wrench,
 } from "lucide-react";
@@ -32,7 +33,7 @@ import { NewBadge } from "@/app/components/shell/NewBadge";
 import { SectionArt } from "@/app/components/shell/SectionArt";
 import { IconTile, LeafHeading, SectionMark } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
-import { MOBAI_ICON_URL } from "@/lib/site";
+import { MOBAI_ICON_URL, SEASON_GUIDE } from "@/lib/site";
 import {
   getGuide,
   listCommunitySections,
@@ -140,11 +141,13 @@ export default async function HomePage() {
     listEntities("islet"),
     listUpdates({ limit: RECENT_UPDATES }),
   ]);
-  const [codeGuide, bannerGuide, siteChanges] = await Promise.all([
+  const [codeGuide, bannerGuide, siteChanges, seasonGuide] = await Promise.all([
     getGuide(REDEEM_GUIDE_SLUG),
     getGuide(BANNER_GUIDE_SLUG),
     listSiteChanges(),
+    SEASON_GUIDE ? getGuide(SEASON_GUIDE) : null,
   ]);
+  const seasonName = seasonGuide ? localize(seasonGuide.name, locale as Locale).split(":")[0] : "";
   const communitySections = await listCommunitySections();
   const banners = parseBanners(bannerGuide?.notes?.eng ?? "");
   const codes = redeemCodes(codeGuide?.notes?.eng ?? "");
@@ -222,6 +225,18 @@ export default async function HomePage() {
           <p className="mt-3 max-w-[34em] text-base text-muted sm:text-lead">
             {t("home.heroLead")}
           </p>
+          {seasonGuide && (
+            <p className="mt-3">
+              <Link
+                href={`/guides/${seasonGuide.slug}`}
+                className="inline-flex min-h-10 max-w-full items-center gap-2 text-base font-bold text-ground-accent underline decoration-2 underline-offset-4 hover:no-underline"
+              >
+                <Snowflake aria-hidden className="size-4 flex-none" strokeWidth={2.4} />
+                <span className="font-extrabold">{t("home.seasonNow")}</span>
+                <span className="min-w-0 truncate">{seasonName}</span>
+              </Link>
+            </p>
+          )}
           <SearchTrigger variant="hero" className="mt-5" />
           <ul className="mt-[1.125rem] flex flex-wrap gap-x-[1.375rem] gap-y-1 text-small text-muted">
             {stats.map((stat, index) => (

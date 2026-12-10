@@ -6,7 +6,7 @@ import { DataSectionTable } from "@/app/components/data/DataSectionTable";
 import { LeafHeading, SectionMark } from "@/app/components/ui";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
-import { listEntities } from "@/lib/api";
+import { getGuide, listEntities } from "@/lib/api";
 import { clothingNumber, studioHref } from "@/lib/character";
 import { getDataTable, type DataTable } from "@/lib/data-tables";
 import { shownTable } from "@/lib/data-view";
@@ -21,7 +21,7 @@ import {
   fitTitle,
   shareMeta,
 } from "@/lib/seo";
-import { buildTimeSlugs, PUBLIC_API_URL } from "@/lib/site";
+import { buildTimeSlugs, PUBLIC_API_URL, TABLE_GUIDES } from "@/lib/site";
 import { systemsForTable } from "@/lib/systems";
 import { ENTITY_KINDS, type Entity } from "@/types/game-data";
 
@@ -69,6 +69,7 @@ export default async function DataTablePage({ params }: Props) {
     Promise.all(ENTITY_KINDS.map((kind) => listEntities(kind))),
   ]);
   if (!table) notFound();
+  const guide = TABLE_GUIDES[key] ? await getGuide(TABLE_GUIDES[key]) : null;
   const byId = new Map<string, Entity>(lists.flat().map((entity) => [entity.id, entity]));
   const name = localize(table.title, locale);
   const intro = localize(table.intro ?? {}, locale);
@@ -133,6 +134,13 @@ export default async function DataTablePage({ params }: Props) {
             <h1>{name}</h1>
           </div>
           {intro && <p className="mt-2 max-w-[68ch] text-small sm:text-base">{intro}</p>}
+          {guide && (
+            <p className="mt-2 text-small sm:text-base">
+              <Link href={`/guides/${guide.slug}`} className="link font-extrabold">
+                {localize(guide.name, locale)}
+              </Link>
+            </p>
+          )}
           {partOf.length > 0 && (
             <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-fine">
               <span className="text-muted">{t("systems.partOf")}</span>

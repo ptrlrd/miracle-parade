@@ -1672,3 +1672,18 @@ def test_crops_answer_what_they_count_as_and_classes_list_their_members(anon, db
     assert (
         put(anon, "where do red vegetable seeds come from", ip="10.11.1.1").json()["via"] != "notes"
     )
+
+
+def test_the_seeded_season_guide_answers_when_the_season_starts(db, seeded):
+    path = Path(__file__).parent.parent / "seed" / "guides.json"
+    import_data(db, json.loads(path.read_text(encoding="utf-8")))
+    db.commit()
+    found = retrieval.retrieve(db, "when does season of snowfall start", "eng")
+    assert found[0][0].path == "/guides/season-of-snowfall"
+    assert any("December 11, 2026 at 06:00" in chunk.text for chunk, _score in found)
+    assert paths(db, "season of snowfall travel pass price")[0] == "/guides/season-of-snowfall"
+    body = json.loads(path.read_text(encoding="utf-8"))
+    guide = next(e for e in body["entities"] if e["slug"] == "season-of-snowfall")
+    assert guide["game"]["category"] == "events"
+    assert "\u2014" not in guide["notes"]["eng"] and "\u2013" not in guide["notes"]["eng"]
+    assert guide["notes"]["eng"].count("](") == guide["notes"]["eng"].count("](/")

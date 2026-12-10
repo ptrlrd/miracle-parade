@@ -573,7 +573,8 @@
     "bannerHours": "残り{count}時間",
     "bannerSoon": "まもなく終了",
     "bannerUntil": "{date}まで",
-    "helpStart": "編集に参加する"
+    "helpStart": "編集に参加する",
+    "seasonNow": "いまの季節："
   },
   "browse": {
     "searchLabel": "名前で絞り込む",

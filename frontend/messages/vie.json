@@ -522,7 +522,8 @@
     "bannerHours": "{count, plural, other {Còn # giờ}}",
     "bannerSoon": "Kết thúc trong vòng một giờ",
     "bannerUntil": "đến {date}",
-    "helpStart": "Bắt đầu đóng góp"
+    "helpStart": "Bắt đầu đóng góp",
+    "seasonNow": "Đang trong mùa:"
   },
   "browse": {
     "searchLabel": "Lọc theo tên",

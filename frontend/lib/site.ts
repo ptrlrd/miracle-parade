@@ -22,6 +22,8 @@ export async function buildTimeSlugs<T extends string>(param: T): Promise<Record
 
 export const BAR_COLOR = "#414d60";
 export const KOFI_URL = "https://ko-fi.com/miracleparade";
+export const SEASON_GUIDE: string | null = "season-of-snowfall";
+export const TABLE_GUIDES: Record<string, string> = { "season-of-snowfall": "season-of-snowfall" };
 export const DISCORD_URL = "https://discord.gg/gEMDpw6hFD";
 export const MOBAI_ICON_URL = "https://cdn.miracleparade.com/icons/1007Npc_Mobai_s.webp";
 export const MOBAI_DASHBOARD_URL = "https://mobai.miracleparade.com";
