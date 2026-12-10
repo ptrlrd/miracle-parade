@@ -85,9 +85,18 @@ export function KookooSky() {
   );
 }
 
-export function KookooBig({ className }: { className?: string }) {
+export const KOOKOO_ART = "/art/kookoo.svg";
+
+export function KookooBig({ label, className }: { label?: string; className?: string }) {
   return (
-    <svg aria-hidden xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" className={cn("kookoo", className)}>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 800 500"
+      role={label ? "img" : undefined}
+      aria-label={label}
+      aria-hidden={label ? undefined : true}
+      className={cn("kookoo", className)}
+    >
       <g id="big-kookoo">
         <path className="outline-main" d="M 431 192 C 424 176, 427 162, 434 148 L 441 148 C 436 163, 437 177, 440 192 Z" />
         <g transform="translate(442, 102) rotate(4)">

@@ -616,6 +616,11 @@ body::after {
   }
 }
 
+.own-art {
+  color: var(--sheet-ink);
+  --kookoo-fill: var(--paper);
+}
+
 ::selection {
   background: var(--highlight);
   color: var(--highlight-ink);

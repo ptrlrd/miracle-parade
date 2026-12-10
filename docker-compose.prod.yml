@@ -52,7 +52,7 @@ services:
       MP_SENTRY_DSN: ${MP_SENTRY_DSN:-}
       MP_VAPID_PUBLIC_KEY: ${MP_VAPID_PUBLIC_KEY:-}
       MP_VAPID_PRIVATE_KEY: ${MP_VAPID_PRIVATE_KEY:-}
-    command: sh -c "alembic upgrade head && (python -m app.cli import-data seed/changelog.json || true) && (python -m app.cli import-data seed/guides.json || true) && uvicorn app.main:app --host 0.0.0.0 --port 8820 --forwarded-allow-ips 127.0.0.1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
+    command: sh -c "alembic upgrade head && (python -m app.cli import-data seed/changelog.json || true) && (python -m app.cli import-data seed/guides.json || true) && (python -m app.cli import-data seed/characters.json || true) && uvicorn app.main:app --host 0.0.0.0 --port 8820 --forwarded-allow-ips 127.0.0.1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
     depends_on:
       db:
         condition: service_healthy

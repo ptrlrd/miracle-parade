@@ -288,6 +288,7 @@ const RELATION_TONE: Record<Exclude<BacklinkRelation, "partOf">, LeafTone> = {
   featuredIn: "starsea-call",
   onIslets: "islets",
   encounterAt: "islets",
+  worksWith: "neighbors",
 };
 
 export async function EntityView({ entity }: { entity: Entity }) {
@@ -320,6 +321,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
     "containedIn",
     "onIslets",
     "encounterAt",
+    "worksWith",
   ];
 
   const rich = {

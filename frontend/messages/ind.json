@@ -245,7 +245,8 @@
     "partOf": "Bagian dari set",
     "containedIn": "Terdapat dalam",
     "onIslets": "Ditemukan di Islet",
-    "encounterAt": "Islet pertemuan"
+    "encounterAt": "Islet pertemuan",
+    "worksWith": "Bekerja dengan"
   },
   "changeType": {
     "added": "Ditambahkan",

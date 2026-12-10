@@ -172,7 +172,7 @@ components:
 
 **Creative North Star: "A game wiki on a starry sky"**
 
-Miracle Parade looks like a wiki that belongs to its game: rounded, friendly and bright, in the spirit of Nookipedia with a modern hand. The page is the sky: a blue-black night with drawn stars and small outlined Kookoos in the open spaces. A slate menu bar hangs from the top with rounded bottom corners. All content sits on pale, dotted paper sheets with big radii, a white border and a solid drop edge. Inside a sheet, mist-blue panels and tiles group things. The colors come from Trixie: night wing, slate feather, horn pink, feather blue, tassel gold.
+Miracle Parade looks like a wiki that belongs to its game: rounded, friendly and bright, in the spirit of Nookipedia with a modern hand. The page is the sky: a blue-black night with drawn stars and small outlined Kookoos in the open spaces. A slate menu bar hangs from the top with rounded bottom corners. All content sits on pale, dotted paper sheets with big radii, a white border and a solid drop edge. Inside a sheet, mist-blue panels and tiles group things. The colors come from Trixie: night wing, slate feather, horn pink, feather blue, tassel gold. A light version (`data-theme="light"`) swaps the night for a pale feather-blue sky with slate-blue stars and Kookoos and a rose headline accent, and keeps everything else; the site follows the system setting until the visitor picks Dark or Light in the More menu.
 
 The approved static mock is the source of truth for this look. The system it replaced (the "Collection Album": pine-teal cloth, bone plates, a serif display face, section colour boards, stamps and catalogue numbers) is gone, and a test keeps its utilities out.
 

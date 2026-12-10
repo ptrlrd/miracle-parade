@@ -245,7 +245,8 @@
     "partOf": "속한 세트",
     "containedIn": "들어 있는 곳",
     "onIslets": "발견되는 아일랜드",
-    "encounterAt": "만남 아일랜드"
+    "encounterAt": "만남 아일랜드",
+    "worksWith": "함께 일하는 동료"
   },
   "changeType": {
     "added": "추가",

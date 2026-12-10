@@ -366,7 +366,8 @@
     "partOf": "Part of set",
     "containedIn": "Comes in",
     "onIslets": "Found on islets",
-    "encounterAt": "Encounter islet"
+    "encounterAt": "Encounter islet",
+    "worksWith": "Works with"
   },
   "changeType": {
     "added": "Added",

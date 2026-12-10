@@ -245,7 +245,8 @@
     "partOf": "Fait partie de l'ensemble",
     "containedIn": "Se trouve dans",
     "onIslets": "Se trouve sur les îlots",
-    "encounterAt": "Îlot de rencontre"
+    "encounterAt": "Îlot de rencontre",
+    "worksWith": "Travaille avec"
   },
   "changeType": {
     "added": "Ajouté",

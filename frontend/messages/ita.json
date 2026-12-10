@@ -245,7 +245,8 @@
     "partOf": "Fa parte del set",
     "containedIn": "Si trova in",
     "onIslets": "Si trova sulle Isolette",
-    "encounterAt": "Isoletta dell'incontro"
+    "encounterAt": "Isoletta dell'incontro",
+    "worksWith": "Lavora con"
   },
   "changeType": {
     "added": "Aggiunta",

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <style>
+    .outline-main {
+      fill: #ffffff;
+      stroke: #12151c;
+      stroke-width: 4.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .outline-detail {
+      fill: #ffffff;
+      stroke: #12151c;
+      stroke-width: 3.25;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .line-only {
+      fill: none;
+      stroke: #12151c;
+      stroke-width: 3.25;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  </style>
+
+  <g id="big-kookoo">
+    
+    <path class="outline-main" d="M 431 192 C 424 176, 427 162, 434 148 L 441 148 C 436 163, 437 177, 440 192 Z" />
+
+    
+    <g transform="translate(442, 102) rotate(4)">
+      
+      <path class="outline-main" d="M 0 -6 C -26 -24, -28 -68, 0 -68 C 28 -68, 26 -24, 0 -6 Z" />
+      <path class="outline-detail" d="M 0 -10 C -14 -22, -16 -46, 0 -46 C 16 -46, 14 -22, 0 -10 Z" />
+
+      
+      <path class="outline-main" d="M 0 6 C -26 24, -28 68, 0 68 C 28 68, 26 24, 0 6 Z" />
+      <path class="outline-detail" d="M 0 10 C -14 22, -16 46, 0 46 C 16 46, 14 22, 0 10 Z" />
+
+      
+      <path class="outline-main" d="M -6 0 C -24 -26, -68 -28, -68 0 C -68 28, -24 26, -6 0 Z" />
+      <path class="outline-detail" d="M -10 0 C -22 -14, -46 -16, -46 0 C -46 16, -22 14, -10 0 Z" />
+
+      
+      <path class="outline-main" d="M 6 0 C 24 -26, 68 -28, 68 0 C 68 28, 24 26, 6 0 Z" />
+      <path class="outline-detail" d="M 10 0 C 22 -14, 46 -16, 46 0 C 46 16, 22 14, 10 0 Z" />
+
+      
+      <circle class="outline-detail" cx="0" cy="0" r="6.5" />
+    </g>
+
+    
+    <path class="outline-main" d="M 304 320 C 225 354, 115 367, 32 364 C 24 364, 23 375, 34 383 C 90 424, 195 438, 294 390 Z" />
+    <path class="line-only" d="M 122 365 L 146 377 L 130 389 L 156 402 L 138 416" />
+    <path class="line-only" d="M 155 363 L 180 376 L 164 388 L 190 401 L 172 416" />
+
+    
+    <path class="outline-main" d="M 566 320 C 645 354, 715 367, 774 364 C 782 364, 783 375, 772 383 C 716 424, 625 438, 574 390 Z" />
+    <path class="line-only" d="M 692 365 L 668 377 L 684 389 L 658 402 L 676 416" />
+    <path class="line-only" d="M 662 363 L 638 376 L 654 388 L 628 401 L 646 416" />
+
+    
+    <path class="outline-main" d="M 435 190 C 350 190, 292 287, 292 377 C 292 444, 355 480, 435 480 C 515 480, 578 444, 578 377 C 578 287, 520 190, 435 190 Z" />
+
+    
+    <ellipse class="outline-main" cx="400" cy="288" rx="22" ry="30" />
+    <path class="line-only" d="M 404 258 C 404 248, 406 240, 408 236" />
+
+    <ellipse class="outline-main" cx="514" cy="288" rx="22" ry="30" />
+    <path class="line-only" d="M 510 258 C 510 248, 508 240, 506 236" />
+
+    
+    <path class="outline-detail" d="M 358 318 C 344 314, 336 328, 344 338 C 338 348, 348 360, 362 354 C 372 348, 370 322, 358 318 Z" />
+    <path class="outline-detail" d="M 556 318 C 570 314, 578 328, 570 338 C 576 348, 566 360, 552 354 C 542 348, 544 322, 556 318 Z" />
+
+    
+    <path class="line-only" d="M 430 338 C 436 352, 452 352, 462 340 C 472 352, 488 352, 494 338" />
+
+    
+    <path class="line-only" d="M 292 377 L 308 360 L 352 396 L 404 360 L 460 396 L 516 360 L 558 396 L 576 374" />
+
+    
+    <circle class="outline-detail" cx="352" cy="428" r="4" />
+    <circle class="outline-detail" cx="372" cy="442" r="3" />
+    <circle class="outline-detail" cx="556" cy="420" r="4" />
+    <path class="line-only" d="M 382 470 C 402 457, 422 460, 435 470 C 448 460, 468 457, 488 470" />
+
+    
+    <g transform="translate(464, 428)">
+      <path class="outline-main" d="M -8 -6 C -26 -22, -48 -28, -50 -14 C -52 2, -48 22, -36 28 C -26 32, -14 16, -8 8 Z" />
+      <path class="line-only" d="M -14 -2 C -26 -8, -36 -10, -40 -6" />
+      <path class="outline-main" d="M 8 -6 C 26 -22, 48 -28, 50 -14 C 52 2, 48 22, 36 28 C 26 32, 14 16, 8 8 Z" />
+      <path class="line-only" d="M 14 -2 C 26 -8, 36 -10, 40 -6" />
+      <rect class="outline-main" x="-9" y="-10" width="18" height="22" rx="5" />
+    </g>
+  </g>
+</svg>

@@ -245,7 +245,8 @@
     "partOf": "เป็นส่วนหนึ่งของเซ็ต",
     "containedIn": "มาใน",
     "onIslets": "พบได้บนเกาะดวงดาว",
-    "encounterAt": "เกาะดวงดาวที่พบพาน"
+    "encounterAt": "เกาะดวงดาวที่พบพาน",
+    "worksWith": "ทำงานร่วมกับ"
   },
   "changeType": {
     "added": "เพิ่ม",

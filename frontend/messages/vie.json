@@ -245,7 +245,8 @@
     "partOf": "Thuộc bộ",
     "containedIn": "Nằm trong",
     "onIslets": "Có trên các Đảo Sao",
-    "encounterAt": "Đảo Sao Cơ Duyên"
+    "encounterAt": "Đảo Sao Cơ Duyên",
+    "worksWith": "Làm việc cùng"
   },
   "changeType": {
     "added": "Đã thêm",

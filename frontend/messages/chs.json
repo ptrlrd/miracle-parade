@@ -245,7 +245,8 @@
     "partOf": "所属套组",
     "containedIn": "可从这里获得",
     "onIslets": "出现的星屿",
-    "encounterAt": "邂逅星屿"
+    "encounterAt": "邂逅星屿",
+    "worksWith": "搭档"
   },
   "changeType": {
     "added": "新增",

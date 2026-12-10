@@ -245,7 +245,8 @@
     "partOf": "Ait olduğu set",
     "containedIn": "İçinden çıktığı yerler",
     "onIslets": "Bulunduğu adacıklar",
-    "encounterAt": "Karşılaşma adacığı"
+    "encounterAt": "Karşılaşma adacığı",
+    "worksWith": "Birlikte çalıştığı"
   },
   "changeType": {
     "added": "Eklendi",
