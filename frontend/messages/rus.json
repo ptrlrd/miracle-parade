@@ -2728,7 +2728,8 @@
     "statuses": {
       "active": "Действует",
       "unconfirmed": "Не подтверждён",
-      "expired": "Истёк"
+      "expired": "Истёк",
+      "claimed": "Закончился"
     },
     "noDate": "Неизвестно"
   }

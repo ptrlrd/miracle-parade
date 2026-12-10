@@ -2728,7 +2728,8 @@
     "statuses": {
       "active": "Aktif",
       "unconfirmed": "Belum dikonfirmasi",
-      "expired": "Kedaluwarsa"
+      "expired": "Kedaluwarsa",
+      "claimed": "Sudah habis"
     },
     "noDate": "Tidak diketahui"
   }

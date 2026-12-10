@@ -10,12 +10,13 @@ const CODE_LINK = /redeem\?code=([A-Za-z0-9]{4,32})/g;
 const CODE = /^[A-Z0-9]{4,32}$/;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
-export type CodeStatus = "active" | "expired" | "unconfirmed";
+export type CodeStatus = "active" | "claimed" | "expired" | "unconfirmed";
 
 export interface RedeemCode {
   code: string;
   reward: Localized | undefined;
   official: boolean;
+  claimed: boolean;
   until: string | null;
   firstSeen: string | null;
   checked: string | null;
@@ -50,6 +51,7 @@ export function readRedeemTable(table: DataTable | null | undefined): RedeemCode
       code,
       reward: reward && typeof reward === "object" && !Array.isArray(reward) ? reward : undefined,
       official: row.state === "official",
+      claimed: day(row.claimed) !== null,
       until,
       firstSeen: day(row.firstSeen),
       checked: day(row.checked),
@@ -60,13 +62,14 @@ export function readRedeemTable(table: DataTable | null | undefined): RedeemCode
 
 export function codeStatus(code: RedeemCode, now: number): CodeStatus {
   if (code.until && Date.parse(code.until) < now) return "expired";
+  if (code.claimed) return "claimed";
   return code.official ? "active" : "unconfirmed";
 }
 
 export function usableCodes(codes: readonly RedeemCode[], now: number): RedeemCode[] {
   const order: CodeStatus[] = ["active", "unconfirmed"];
   return codes
-    .filter((code) => codeStatus(code, now) !== "expired")
+    .filter((code) => order.includes(codeStatus(code, now)))
     .sort((a, b) => order.indexOf(codeStatus(a, now)) - order.indexOf(codeStatus(b, now)));
 }
 

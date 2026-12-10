@@ -1775,6 +1775,7 @@ def test_the_seeded_redeem_codes_are_a_dataset_and_answerable(anon, db, seeded):
     ]
     assert len({row["code"] for row in rows}) == len(rows) >= 13
     assert all(row["state"] in ("official", "reported") and row["checked"] for row in rows)
+    assert all(row["claimed"] == "2026-12-10" for row in rows)
     assert {row["code"] for row in rows if row["state"] == "official"} == {
         "EB6BZW2FK4YV",
         "CUPTPL1204",

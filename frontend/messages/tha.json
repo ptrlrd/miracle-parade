@@ -2728,7 +2728,8 @@
     "statuses": {
       "active": "ใช้ได้",
       "unconfirmed": "ยังไม่ยืนยัน",
-      "expired": "หมดอายุ"
+      "expired": "หมดอายุ",
+      "claimed": "หมดแล้ว"
     },
     "noDate": "ไม่ทราบ"
   }

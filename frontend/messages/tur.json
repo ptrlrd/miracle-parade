@@ -2728,7 +2728,8 @@
     "statuses": {
       "active": "Aktif",
       "unconfirmed": "Doğrulanmadı",
-      "expired": "Süresi doldu"
+      "expired": "Süresi doldu",
+      "claimed": "Tükendi"
     },
     "noDate": "Bilinmiyor"
   }

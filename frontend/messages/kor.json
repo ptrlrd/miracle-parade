@@ -2728,7 +2728,8 @@
     "statuses": {
       "active": "사용 가능",
       "unconfirmed": "미확인",
-      "expired": "만료"
+      "expired": "만료",
+      "claimed": "소진됨"
     },
     "noDate": "알 수 없음"
   }

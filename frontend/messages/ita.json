@@ -2728,7 +2728,8 @@
     "statuses": {
       "active": "Attivo",
       "unconfirmed": "Non confermato",
-      "expired": "Scaduto"
+      "expired": "Scaduto",
+      "claimed": "Esaurito"
     },
     "noDate": "Non noto"
   }
