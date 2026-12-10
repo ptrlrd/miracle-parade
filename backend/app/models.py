@@ -315,6 +315,7 @@ class AskedQuestion(Base):
     __table_args__ = (
         UniqueConstraint("question_key", "locale", name="uq_asked_questions_key_locale"),
         Index("ix_asked_questions_popular", "hits"),
+        Index("ix_asked_questions_signature", "locale", "signature"),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=_uuid)
@@ -327,6 +328,11 @@ class AskedQuestion(Base):
     covered: Mapped[bool] = mapped_column(Boolean, default=True, server_default=text("true"))
     content_version: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
     hits: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
+    signature: Mapped[str | None] = mapped_column(Text)
+    via: Mapped[str | None] = mapped_column(Text)
+    via_hits: Mapped[dict[str, int]] = mapped_column(
+        JSONB, default=dict, server_default=text("'{}'::jsonb")
+    )
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     last_asked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 

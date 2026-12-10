@@ -1,0 +1,804 @@
+{
+  "labels": {
+    "birthday": {
+      "eng": [
+        "Birthday"
+      ],
+      "chs": [
+        "生日"
+      ],
+      "cht": [
+        "生日"
+      ],
+      "fra": [
+        "Anniversaire"
+      ],
+      "deu": [
+        "Geburtstag"
+      ],
+      "spa": [
+        "Cumpleaños"
+      ],
+      "por": [
+        "Aniversário"
+      ],
+      "rus": [
+        "День рождения"
+      ],
+      "jpn": [
+        "誕生日"
+      ],
+      "kor": [
+        "생일"
+      ],
+      "tha": [
+        "วันเกิด"
+      ],
+      "vie": [
+        "Sinh nhật"
+      ],
+      "ind": [
+        "Ulang Tahun"
+      ],
+      "tur": [
+        "Doğum günü"
+      ],
+      "ita": [
+        "Compleanno"
+      ]
+    },
+    "lovedGifts": {
+      "eng": [
+        "Loved gifts",
+        "Loves",
+        "What gifts does love?"
+      ],
+      "chs": [
+        "喜爱的礼物",
+        "喜爱",
+        "喜欢什么礼物？"
+      ],
+      "cht": [
+        "喜愛的禮物",
+        "喜愛",
+        "喜歡什麼禮物？"
+      ],
+      "fra": [
+        "Cadeaux adorés",
+        "Adore",
+        "Quels cadeaux adore ?"
+      ],
+      "deu": [
+        "Geliebte Geschenke",
+        "Liebt",
+        "Welche Geschenke liebt ?"
+      ],
+      "spa": [
+        "Regalos favoritos",
+        "Favoritos",
+        "¿Qué regalos le encantan a ?"
+      ],
+      "por": [
+        "Presentes favoritos",
+        "Favoritos",
+        "Quais presentes adora?"
+      ],
+      "rus": [
+        "Любимые подарки",
+        "Любит",
+        "Какие подарки любит ?"
+      ],
+      "jpn": [
+        "大好きな贈り物",
+        "大好き",
+        "が喜ぶ贈り物は？"
+      ],
+      "kor": [
+        "아주 좋아하는 선물",
+        "아주 좋아함",
+        "이(가) 좋아하는 선물은?"
+      ],
+      "tha": [
+        "ของขวัญที่ชอบมาก",
+        "ชอบมาก",
+        "ชอบของขวัญอะไร"
+      ],
+      "vie": [
+        "Quà yêu thích",
+        "Yêu thích",
+        "thích quà gì?"
+      ],
+      "ind": [
+        "Hadiah yang disukai",
+        "Suka",
+        "Hadiah apa yang disukai ?"
+      ],
+      "tur": [
+        "Favori hediyeler",
+        "Favorileri",
+        "hangi hediyeleri sever?"
+      ],
+      "ita": [
+        "Regali adorati",
+        "Adora",
+        "Quali regali adora ?"
+      ]
+    },
+    "likedGifts": {
+      "eng": [
+        "Liked gifts",
+        "Likes"
+      ],
+      "chs": [
+        "喜欢的礼物",
+        "喜欢"
+      ],
+      "cht": [
+        "有好感的禮物",
+        "好感"
+      ],
+      "fra": [
+        "Cadeaux aimés",
+        "Aime"
+      ],
+      "deu": [
+        "Gemochte Geschenke",
+        "Mag"
+      ],
+      "spa": [
+        "Regalos que le gustan",
+        "Le gusta"
+      ],
+      "por": [
+        "Presentes que curte",
+        "Curte"
+      ],
+      "rus": [
+        "Приятные подарки",
+        "Нравится"
+      ],
+      "jpn": [
+        "好きな贈り物",
+        "好き"
+      ],
+      "kor": [
+        "좋아하는 선물",
+        "좋아함"
+      ],
+      "tha": [
+        "ของขวัญที่ชอบ",
+        "ชอบ"
+      ],
+      "vie": [
+        "Quà thích",
+        "Thích"
+      ],
+      "ind": [
+        "Hadiah yang disenangi",
+        "Senang"
+      ],
+      "tur": [
+        "Sevdiği hediyeler",
+        "Sevdikleri"
+      ],
+      "ita": [
+        "Regali graditi",
+        "Gradisce"
+      ]
+    },
+    "dislikedGifts": {
+      "eng": [
+        "Disliked gifts",
+        "Dislikes"
+      ],
+      "chs": [
+        "反感的礼物",
+        "反感"
+      ],
+      "cht": [
+        "反感的禮物",
+        "反感"
+      ],
+      "fra": [
+        "Cadeaux peu appréciés",
+        "N'aime pas"
+      ],
+      "deu": [
+        "Unbeliebte Geschenke",
+        "Mag nicht"
+      ],
+      "spa": [
+        "Regalos que no le gustan",
+        "No le gusta"
+      ],
+      "por": [
+        "Presentes que não curte",
+        "Não curte"
+      ],
+      "rus": [
+        "Нелюбимые подарки",
+        "Не нравится"
+      ],
+      "jpn": [
+        "苦手な贈り物",
+        "苦手"
+      ],
+      "kor": [
+        "싫어하는 선물",
+        "싫어함"
+      ],
+      "tha": [
+        "ของขวัญที่ไม่ชอบ",
+        "ไม่ชอบ"
+      ],
+      "vie": [
+        "Quà không thích",
+        "Không thích"
+      ],
+      "ind": [
+        "Hadiah yang dibenci",
+        "Benci"
+      ],
+      "tur": [
+        "Sevmediği hediyeler",
+        "Sevmedikleri"
+      ],
+      "ita": [
+        "Regali non graditi",
+        "Non gradisce"
+      ]
+    },
+    "sellPrice": {
+      "eng": [
+        "Sell price"
+      ],
+      "chs": [
+        "售价"
+      ],
+      "cht": [
+        "售價"
+      ],
+      "fra": [
+        "Prix de vente"
+      ],
+      "deu": [
+        "Verkaufspreis"
+      ],
+      "spa": [
+        "Precio de venta"
+      ],
+      "por": [
+        "Preço de venda"
+      ],
+      "rus": [
+        "Цена продажи"
+      ],
+      "jpn": [
+        "売値"
+      ],
+      "kor": [
+        "판매가"
+      ],
+      "tha": [
+        "ราคาขาย"
+      ],
+      "vie": [
+        "Giá bán"
+      ],
+      "ind": [
+        "Harga jual"
+      ],
+      "tur": [
+        "Satış fiyatı"
+      ],
+      "ita": [
+        "Prezzo di vendita"
+      ]
+    },
+    "buyPrice": {
+      "eng": [
+        "Shop price"
+      ],
+      "chs": [
+        "商店价格"
+      ],
+      "cht": [
+        "商店價格"
+      ],
+      "fra": [
+        "Prix en boutique"
+      ],
+      "deu": [
+        "Ladenpreis"
+      ],
+      "spa": [
+        "Precio en tienda"
+      ],
+      "por": [
+        "Preço na loja"
+      ],
+      "rus": [
+        "Цена в магазине"
+      ],
+      "jpn": [
+        "買値"
+      ],
+      "kor": [
+        "상점 가격"
+      ],
+      "tha": [
+        "ราคาในร้าน"
+      ],
+      "vie": [
+        "Giá cửa hàng"
+      ],
+      "ind": [
+        "Harga toko"
+      ],
+      "tur": [
+        "Dükkan fiyatı"
+      ],
+      "ita": [
+        "Prezzo in negozio"
+      ]
+    },
+    "size": {
+      "eng": [
+        "Size"
+      ],
+      "chs": [
+        "尺寸"
+      ],
+      "cht": [
+        "尺寸"
+      ],
+      "fra": [
+        "Taille"
+      ],
+      "deu": [
+        "Größe"
+      ],
+      "spa": [
+        "Tamaño"
+      ],
+      "por": [
+        "Tamanho"
+      ],
+      "rus": [
+        "Размер"
+      ],
+      "jpn": [
+        "サイズ"
+      ],
+      "kor": [
+        "크기"
+      ],
+      "tha": [
+        "ขนาด"
+      ],
+      "vie": [
+        "Kích thước"
+      ],
+      "ind": [
+        "Ukuran"
+      ],
+      "tur": [
+        "Boyut"
+      ],
+      "ita": [
+        "Dimensioni"
+      ]
+    },
+    "rarity": {
+      "eng": [
+        "Rarity"
+      ],
+      "chs": [
+        "稀有度"
+      ],
+      "cht": [
+        "稀有度"
+      ],
+      "fra": [
+        "Rareté"
+      ],
+      "deu": [
+        "Seltenheit"
+      ],
+      "spa": [
+        "Rareza"
+      ],
+      "por": [
+        "Raridade"
+      ],
+      "rus": [
+        "Редкость"
+      ],
+      "jpn": [
+        "レア度"
+      ],
+      "kor": [
+        "희귀도"
+      ],
+      "tha": [
+        "ความหายาก"
+      ],
+      "vie": [
+        "Độ hiếm"
+      ],
+      "ind": [
+        "Kelangkaan"
+      ],
+      "tur": [
+        "Nadirlik"
+      ],
+      "ita": [
+        "Rarità"
+      ]
+    },
+    "materials": {
+      "eng": [
+        "Materials",
+        "Materials needed"
+      ],
+      "chs": [
+        "材料",
+        "所需材料"
+      ],
+      "cht": [
+        "素材",
+        "所需素材"
+      ],
+      "fra": [
+        "Matériaux",
+        "Matériaux nécessaires"
+      ],
+      "deu": [
+        "Materialien",
+        "Benötigte Materialien"
+      ],
+      "spa": [
+        "Materiales",
+        "Materiales necesarios"
+      ],
+      "por": [
+        "Materiais",
+        "Materiais necessários"
+      ],
+      "rus": [
+        "Материалы",
+        "Нужные материалы"
+      ],
+      "jpn": [
+        "素材",
+        "必要な素材"
+      ],
+      "kor": [
+        "재료",
+        "필요한 재료"
+      ],
+      "tha": [
+        "วัสดุ",
+        "วัสดุที่ต้องใช้"
+      ],
+      "vie": [
+        "Nguyên liệu",
+        "Nguyên liệu cần có"
+      ],
+      "ind": [
+        "Material",
+        "Material yang dibutuhkan"
+      ],
+      "tur": [
+        "Malzemeler",
+        "Gereken malzemeler"
+      ],
+      "ita": [
+        "Materiali",
+        "Materiali necessari"
+      ]
+    },
+    "where": {
+      "eng": [
+        "Found on",
+        "Where",
+        "Where to find",
+        "Where can I catch a ?"
+      ],
+      "chs": [
+        "出现地点",
+        "地点",
+        "在哪里能抓到 ？"
+      ],
+      "cht": [
+        "出沒地點",
+        "地點",
+        "哪裡可以抓到 ？"
+      ],
+      "fra": [
+        "Se trouve sur",
+        "Où",
+        "Où la trouver",
+        "Où attraper un ?"
+      ],
+      "deu": [
+        "Zu finden auf",
+        "Wo",
+        "Fundorte",
+        "Wo fange ich ?"
+      ],
+      "spa": [
+        "Se encuentra en",
+        "Dónde",
+        "Dónde encontrarla",
+        "¿Dónde puedo atrapar: ?"
+      ],
+      "por": [
+        "Encontrado em",
+        "Onde",
+        "Onde encontrar",
+        "Onde posso pegar ?"
+      ],
+      "rus": [
+        "Где встречается",
+        "Где",
+        "Где найти",
+        "Где поймать: ?"
+      ],
+      "jpn": [
+        "出現場所",
+        "場所",
+        "見つかる場所",
+        "はどこで捕まえられる？"
+      ],
+      "kor": [
+        "발견 장소",
+        "장소",
+        "찾을 수 있는 곳",
+        "은(는) 어디서 잡을 수 있어?"
+      ],
+      "tha": [
+        "พบได้ที่",
+        "สถานที่",
+        "หาได้ที่ไหน",
+        "จับ ได้ที่ไหน"
+      ],
+      "vie": [
+        "Có ở",
+        "Ở đâu",
+        "Tìm ở đâu",
+        "Bắt ở đâu?"
+      ],
+      "ind": [
+        "Ditemukan di",
+        "Di mana",
+        "Tempat menemukan",
+        "Di mana bisa menangkap ?"
+      ],
+      "tur": [
+        "Bulunduğu yer",
+        "Nerede",
+        "Nerede bulunur",
+        "nerede yakalanır?"
+      ],
+      "ita": [
+        "Si trova su",
+        "Dove",
+        "Dove trovarla",
+        "Dove posso catturare ?"
+      ]
+    }
+  },
+  "dates": {
+    "eng": [
+      "January {day}",
+      "February {day}",
+      "March {day}",
+      "April {day}",
+      "May {day}",
+      "June {day}",
+      "July {day}",
+      "August {day}",
+      "September {day}",
+      "October {day}",
+      "November {day}",
+      "December {day}"
+    ],
+    "chs": [
+      "1月{day}日",
+      "2月{day}日",
+      "3月{day}日",
+      "4月{day}日",
+      "5月{day}日",
+      "6月{day}日",
+      "7月{day}日",
+      "8月{day}日",
+      "9月{day}日",
+      "10月{day}日",
+      "11月{day}日",
+      "12月{day}日"
+    ],
+    "cht": [
+      "1月{day}日",
+      "2月{day}日",
+      "3月{day}日",
+      "4月{day}日",
+      "5月{day}日",
+      "6月{day}日",
+      "7月{day}日",
+      "8月{day}日",
+      "9月{day}日",
+      "10月{day}日",
+      "11月{day}日",
+      "12月{day}日"
+    ],
+    "fra": [
+      "{day} janvier",
+      "{day} février",
+      "{day} mars",
+      "{day} avril",
+      "{day} mai",
+      "{day} juin",
+      "{day} juillet",
+      "{day} août",
+      "{day} septembre",
+      "{day} octobre",
+      "{day} novembre",
+      "{day} décembre"
+    ],
+    "deu": [
+      "{day}. Januar",
+      "{day}. Februar",
+      "{day}. März",
+      "{day}. April",
+      "{day}. Mai",
+      "{day}. Juni",
+      "{day}. Juli",
+      "{day}. August",
+      "{day}. September",
+      "{day}. Oktober",
+      "{day}. November",
+      "{day}. Dezember"
+    ],
+    "spa": [
+      "{day} de enero",
+      "{day} de febrero",
+      "{day} de marzo",
+      "{day} de abril",
+      "{day} de mayo",
+      "{day} de junio",
+      "{day} de julio",
+      "{day} de agosto",
+      "{day} de septiembre",
+      "{day} de octubre",
+      "{day} de noviembre",
+      "{day} de diciembre"
+    ],
+    "por": [
+      "{day} de janeiro",
+      "{day} de fevereiro",
+      "{day} de março",
+      "{day} de abril",
+      "{day} de maio",
+      "{day} de junho",
+      "{day} de julho",
+      "{day} de agosto",
+      "{day} de setembro",
+      "{day} de outubro",
+      "{day} de novembro",
+      "{day} de dezembro"
+    ],
+    "rus": [
+      "{day} января",
+      "{day} февраля",
+      "{day} марта",
+      "{day} апреля",
+      "{day} мая",
+      "{day} июня",
+      "{day} июля",
+      "{day} августа",
+      "{day} сентября",
+      "{day} октября",
+      "{day} ноября",
+      "{day} декабря"
+    ],
+    "jpn": [
+      "1月{day}日",
+      "2月{day}日",
+      "3月{day}日",
+      "4月{day}日",
+      "5月{day}日",
+      "6月{day}日",
+      "7月{day}日",
+      "8月{day}日",
+      "9月{day}日",
+      "10月{day}日",
+      "11月{day}日",
+      "12月{day}日"
+    ],
+    "kor": [
+      "1월 {day}일",
+      "2월 {day}일",
+      "3월 {day}일",
+      "4월 {day}일",
+      "5월 {day}일",
+      "6월 {day}일",
+      "7월 {day}일",
+      "8월 {day}일",
+      "9월 {day}일",
+      "10월 {day}일",
+      "11월 {day}일",
+      "12월 {day}일"
+    ],
+    "tha": [
+      "{day} มกราคม",
+      "{day} กุมภาพันธ์",
+      "{day} มีนาคม",
+      "{day} เมษายน",
+      "{day} พฤษภาคม",
+      "{day} มิถุนายน",
+      "{day} กรกฎาคม",
+      "{day} สิงหาคม",
+      "{day} กันยายน",
+      "{day} ตุลาคม",
+      "{day} พฤศจิกายน",
+      "{day} ธันวาคม"
+    ],
+    "vie": [
+      "{day} tháng 1",
+      "{day} tháng 2",
+      "{day} tháng 3",
+      "{day} tháng 4",
+      "{day} tháng 5",
+      "{day} tháng 6",
+      "{day} tháng 7",
+      "{day} tháng 8",
+      "{day} tháng 9",
+      "{day} tháng 10",
+      "{day} tháng 11",
+      "{day} tháng 12"
+    ],
+    "ind": [
+      "{day} Januari",
+      "{day} Februari",
+      "{day} Maret",
+      "{day} April",
+      "{day} Mei",
+      "{day} Juni",
+      "{day} Juli",
+      "{day} Agustus",
+      "{day} September",
+      "{day} Oktober",
+      "{day} November",
+      "{day} Desember"
+    ],
+    "tur": [
+      "{day} Ocak",
+      "{day} Şubat",
+      "{day} Mart",
+      "{day} Nisan",
+      "{day} Mayıs",
+      "{day} Haziran",
+      "{day} Temmuz",
+      "{day} Ağustos",
+      "{day} Eylül",
+      "{day} Ekim",
+      "{day} Kasım",
+      "{day} Aralık"
+    ],
+    "ita": [
+      "{day} gennaio",
+      "{day} febbraio",
+      "{day} marzo",
+      "{day} aprile",
+      "{day} maggio",
+      "{day} giugno",
+      "{day} luglio",
+      "{day} agosto",
+      "{day} settembre",
+      "{day} ottobre",
+      "{day} novembre",
+      "{day} dicembre"
+    ]
+  }
+}

@@ -2,12 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { useFormatter, useTranslations } from "next-intl";
-import { editorApi, type AskedQuestionRow } from "@/lib/editor-api";
+import { editorApi, type AskVia, type AskedQuestionRow } from "@/lib/editor-api";
 
 export function AskStatsPanel() {
   const t = useTranslations("account.askStats");
   const format = useFormatter();
-  const [loaded, setLoaded] = useState<{ enabled: boolean; questions: AskedQuestionRow[] } | "failed" | null>(null);
+  const [loaded, setLoaded] = useState<{ enabled: boolean; via?: AskVia; questions: AskedQuestionRow[] } | "failed" | null>(
+    null,
+  );
 
   useEffect(() => {
     let current = true;
@@ -36,12 +38,28 @@ export function AskStatsPanel() {
       {loaded && loaded !== "failed" && loaded.questions.length === 0 && (
         <p className="rounded-ctl bg-panel px-3 py-4 text-small text-muted">{t("empty")}</p>
       )}
+      {loaded && loaded !== "failed" && loaded.via && loaded.questions.length > 0 && (
+        <p className="text-small tabular-nums">
+          {t("split", {
+            notes: format.number(loaded.via.notes),
+            cache: format.number(loaded.via.cache),
+            model: format.number(loaded.via.model),
+          })}
+        </p>
+      )}
       {loaded && loaded !== "failed" && loaded.questions.length > 0 && (
         <div className="overflow-x-auto">
           <table className="w-full min-w-[26rem] border-collapse text-left text-small tabular-nums">
             <thead>
               <tr>
-                {[t("cols.question"), t("cols.locale"), t("cols.hits"), t("cols.covered"), t("cols.last")].map((head) => (
+                {[
+                  t("cols.question"),
+                  t("cols.locale"),
+                  t("cols.hits"),
+                  t("cols.via"),
+                  t("cols.covered"),
+                  t("cols.last"),
+                ].map((head) => (
                   <th key={head} scope="col" className="border-b-2 border-line px-2 py-1 font-extrabold">
                     {head}
                   </th>
@@ -54,6 +72,9 @@ export function AskStatsPanel() {
                   <td className="border-b border-line px-2 py-1 break-words">{row.question}</td>
                   <td className="border-b border-line px-2 py-1">{row.locale}</td>
                   <td className="border-b border-line px-2 py-1">{format.number(row.hits)}</td>
+                  <td className="border-b border-line px-2 py-1">
+                    {row.via ? `${row.via.notes} / ${row.via.cache} / ${row.via.model}` : ""}
+                  </td>
                   <td className="border-b border-line px-2 py-1">{row.covered ? t("yes") : t("no")}</td>
                   <td className="border-b border-line px-2 py-1">
                     {row.lastAsked ? format.dateTime(new Date(row.lastAsked), { month: "short", day: "numeric" }) : ""}
