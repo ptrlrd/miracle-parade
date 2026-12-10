@@ -1,6 +1,6 @@
 export const ASK_QUESTION_MAX = 300;
 
-export type AskKind = "answer" | "uncovered" | "resting";
+export type AskKind = "answer" | "uncovered" | "declined" | "resting";
 
 export interface AskSource {
   title: string;
@@ -13,6 +13,7 @@ export interface AskReply {
   sources: AskSource[];
   cached: boolean;
   cooldown: number;
+  written: boolean;
 }
 
 export interface AskStatus {
@@ -29,7 +30,7 @@ export type AskOutcome =
   | { state: "failed"; message: string };
 
 const SITE_PATH = /^\/(?!\/)[A-Za-z0-9/_.~%-]*$/;
-const KINDS: readonly string[] = ["answer", "uncovered", "resting"];
+const KINDS: readonly string[] = ["answer", "uncovered", "declined", "resting"];
 
 export function isSitePath(href: unknown): href is string {
   return typeof href === "string" && href.length <= 300 && SITE_PATH.test(href);
@@ -60,6 +61,7 @@ export function readReply(data: unknown): AskReply | null {
     sources: safeSources(raw.sources),
     cached: raw.cached === true,
     cooldown,
+    written: raw.kind === "answer" || raw.via === "model" || raw.via === "cache",
   };
 }
 

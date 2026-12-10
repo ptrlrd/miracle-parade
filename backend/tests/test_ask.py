@@ -1,3 +1,7 @@
+import hashlib
+import json
+from pathlib import Path
+
 import httpx
 import pytest
 from sqlalchemy import select
@@ -6,6 +10,7 @@ from app.config import get_settings
 from app.models import AskedQuestion, Dataset, Entity
 from app.routes import ask as ask_routes
 from app.services import ask, notes, retrieval
+from app.services.importer import import_data
 
 URL = "/api/editor/ask"
 MODEL_URL = "http://glm.test/v1/chat/completions"
@@ -176,7 +181,7 @@ def test_the_box_is_off_without_a_model_address(anon, seeded, monkeypatch):
 
 def test_an_answer_carries_server_side_sources(anon, db, seeded, model):
     status = anon.get(f"{URL}/status").json()
-    assert (status["enabled"], status["maxLength"], status["cooldown"]) == (True, 300, 60)
+    assert (status["enabled"], status["maxLength"], status["cooldown"]) == (True, 300, 5)
     assert status["helper"] is None and status["examples"] == {}
     model.reply = (
         "They swim at night. See [the page](https://evil.example/x) and /gallery/other-fish."
@@ -184,7 +189,7 @@ def test_an_answer_carries_server_side_sources(anon, db, seeded, model):
     response = put(anon, "What does the  Starlit Koi eat at night?")
     assert response.status_code == 200, response.text
     body = response.json()
-    assert body["kind"] == "answer" and body["cached"] is False and body["cooldown"] == 60
+    assert body["kind"] == "answer" and body["cached"] is False and body["cooldown"] == 5
     assert body["via"] == "model"
     assert body["sources"][0] == {"title": "Starlit Koi", "href": "/gallery/starlit-koi"}
     assert all(source["href"].startswith("/") for source in body["sources"])
@@ -198,11 +203,23 @@ def test_an_answer_carries_server_side_sources(anon, db, seeded, model):
     assert [message["role"] for message in request["messages"]] == ["system", "user"]
     system = request["messages"][0]["content"]
     assert system == ask.SYSTEM_PROMPT and system.startswith(
-        "You are Trixie, the intern news anchor"
+        "You are Trixie, the intern newscaster"
     )
-    assert "using only the numbered site excerpts" in system and system.count("\n") == 9
+    assert "using only the background on the game and the numbered" in system
+    assert "stated in the excerpts or the background" in system and system.count("\n") == 12
     user = request["messages"][1]["content"]
     assert "Starlit Koi (/gallery/starlit-koi)" in user
+    assert user.startswith(
+        "Your signature word in the visitor's language: Tala!\n\n"
+        f"Background on the game:\n{ask.BACKGROUND}\n\nSite excerpts:\n[1] "
+    )
+    assert 'Kookoo, who says "coo"' in system and "at most one such touch per answer" in system
+    assert 150 <= len(ask.BACKGROUND.split()) <= 250 and "\n" not in ask.BACKGROUND
+    stamp = hashlib.sha256(f"{ask.SYSTEM_PROMPT}\n{ask.BACKGROUND}".encode()).hexdigest()
+    assert stamp.startswith(ask.PROMPT_VERSION) and len(ask.PROMPT_VERSION) == 8
+    assert "Answer first and plainly, with the closest facts you have." in system
+    assert "favorite, best or likes most means loved gifts" in system
+    assert "only when nothing relevant is there" in system and "Never guess" in system
     assert user.rstrip().endswith("What does the Starlit Koi eat at night?")
     assert "Void Ray" not in user and "void-ray" not in user
 
@@ -223,7 +240,7 @@ def test_unrelated_questions_are_refused_without_calling_the_model(anon, db, see
             "answer": ask.UNCOVERED,
             "sources": [],
             "cached": False,
-            "cooldown": 5,
+            "cooldown": 0,
             "via": None,
         }
     again = put(anon, "what is the capital of france").json()
@@ -233,18 +250,16 @@ def test_unrelated_questions_are_refused_without_calling_the_model(anon, db, see
     assert [(row.covered, row.hits) for row in rows] == [(False, 2), (False, 1)]
 
 
-def test_one_model_question_a_minute_per_visitor(anon, login, seeded, model, monkeypatch):
+def test_one_model_question_per_cooldown_per_visitor(anon, login, seeded, model, monkeypatch):
     clock = {"now": 1000.0}
     monkeypatch.setattr(ask.time, "monotonic", lambda: clock["now"])
     assert put(anon, KOI).status_code == 200
-    clock["now"] += 6
+    clock["now"] += 2
     blocked = put(anon, "moon lamp")
     assert blocked.status_code == 429
-    assert blocked.json()["wait"] == 54 and blocked.headers["retry-after"] == "54"
+    assert blocked.json()["wait"] == 3 and blocked.headers["retry-after"] == "3"
     assert len(model.calls) == 1
-    clock["now"] += 6
     assert put(anon, "capital of France").json()["kind"] == "uncovered"
-    clock["now"] += 6
     assert put(anon, KOI).json()["cached"] is True
 
     member = login("member")
@@ -259,17 +274,27 @@ def test_the_cooldown_ends(anon, seeded, model, monkeypatch):
     clock = {"now": 1000.0}
     monkeypatch.setattr(ask.time, "monotonic", lambda: clock["now"])
     assert put(anon, KOI).status_code == 200
-    clock["now"] += 30
-    assert put(anon, "moon lamp").json()["wait"] == 30
-    clock["now"] += 30.5
+    clock["now"] += 2
+    assert put(anon, "moon lamp").json()["wait"] == 3
+    clock["now"] += 3.5
     assert put(anon, "moon lamp").status_code == 200
+
+
+def test_the_model_cooldown_is_a_setting(anon, seeded, model, monkeypatch):
+    monkeypatch.setattr(get_settings(), "ask_cooldown", 0)
+    assert anon.get(f"{URL}/status").json()["cooldown"] == 0
+    assert put(anon, KOI).json()["cooldown"] == 0
+    assert put(anon, "moon lamp").json()["via"] == "model"
+    monkeypatch.setattr(get_settings(), "ask_cooldown", 40)
+    assert anon.get(f"{URL}/status").json()["cooldown"] == 40
+    assert put(anon, "mochi").json()["wait"] == 40
 
 
 def test_a_cached_answer_is_served_until_the_content_changes(anon, db, seeded, model):
     first = put(anon, "Is the Starlit Koi friendly?").json()
     second = put(anon, "is the starlit koi friendly", ip="10.0.0.2").json()
     assert second["cached"] is True and second["answer"] == first["answer"]
-    assert second["sources"] == first["sources"] and second["cooldown"] == 5
+    assert second["sources"] == first["sources"] and second["cooldown"] == 0
     assert len(model.calls) == 1
     row = db.scalars(select(AskedQuestion)).one()
     assert (row.question_key, row.locale, row.hits, row.covered) == (
@@ -384,7 +409,7 @@ def test_popular_answers_are_refreshed_after_a_content_change(
         "answer": "It lives in rivers now.",
         "sources": rows[KOI].sources,
         "cached": True,
-        "cooldown": 5,
+        "cooldown": 0,
         "via": "cache",
     }
 
@@ -620,31 +645,39 @@ def test_answers_written_under_an_older_prompt_are_not_served(anon, db, seeded, 
 
 def test_a_named_entry_is_answered_from_the_notes_without_the_model(anon, db, seeded, model):
     asked = [
-        ("when is mochi's birthday", "eng", "Mochi\nBirthday: March 14"),
-        ("What gifts does Mochi love?", "eng", "Mochi\nLoved gifts: Starlit Koi"),
-        ("mochi gifts", "eng", "Mochi\nLoved gifts: Starlit Koi\nLiked gifts: Moon Lamp"),
-        ("starlit koi sell price", "eng", "Starlit Koi\nSell price: 450"),
-        ("how much does a starlit koi sell for", "eng", "Starlit Koi\nSell price: 450"),
-        ("Where can I catch a Starlit Koi?", "eng", "Starlit Koi\nFound on: Pearl Shoal"),
-        ("starlit koi", "eng", "Starlit Koi\nA graceful koi whose scales shimmer."),
-        ("who is the Starlit Koi?", "eng", "Starlit Koi\nA graceful koi whose scales shimmer."),
-        ("moon lamp recipe materials", "eng", "Moon Lamp Recipe\nMaterials: 1 × Starlit Koi"),
-        ("moon lamp size", "eng", "Moon Lamp\nSize: 1 × 1"),
-        ("ほしあかりゴイの売値は？", "jpn", "ほしあかりゴイ\n売値: 450"),
-        ("ほしあかりゴイはどこで捕まえられる？", "jpn", "ほしあかりゴイ\n出現場所: Pearl Shoal"),
-        ("Wann hat Mochi Geburtstag?", "deu", "Mochi\nGeburtstag: 14. März"),
-        ("¿Cuándo es el cumpleaños de Mochi?", "spa", "Mochi\nCumpleaños: 14 de marzo"),
+        ("when is mochi's birthday", "eng", "Tala! Mochi\nBirthday: March 14"),
+        ("What gifts does Mochi love?", "eng", "Tala! Mochi\nLoved gifts: Starlit Koi"),
+        ("mochi gifts", "eng", "Tala! Mochi\nLoved gifts: Starlit Koi\nLiked gifts: Moon Lamp"),
+        ("starlit koi sell price", "eng", "Tala! Starlit Koi\nSell price: 450"),
+        ("how much does a starlit koi sell for", "eng", "Tala! Starlit Koi\nSell price: 450"),
+        ("Where can I catch a Starlit Koi?", "eng", "Tala! Starlit Koi\nFound on: Pearl Shoal"),
+        ("starlit koi", "eng", "Tala! Starlit Koi\nA graceful koi whose scales shimmer."),
+        (
+            "who is the Starlit Koi?",
+            "eng",
+            "Tala! Starlit Koi\nA graceful koi whose scales shimmer.",
+        ),
+        ("moon lamp recipe materials", "eng", "Tala! Moon Lamp Recipe\nMaterials: 1 × Starlit Koi"),
+        ("moon lamp size", "eng", "Tala! Moon Lamp\nSize: 1 × 1"),
+        ("ほしあかりゴイの売値は？", "jpn", "タラ～ン！ ほしあかりゴイ\n売値: 450"),
+        (
+            "ほしあかりゴイはどこで捕まえられる？",
+            "jpn",
+            "タラ～ン！ ほしあかりゴイ\n出現場所: Pearl Shoal",
+        ),
+        ("Wann hat Mochi Geburtstag?", "deu", "Tala! Mochi\nGeburtstag: 14. März"),
+        ("¿Cuándo es el cumpleaños de Mochi?", "spa", "¡Tala! Mochi\nCumpleaños: 14 de marzo"),
     ]
     for at, (question, lang, expected) in enumerate(asked):
         body = put(anon, question, lang=lang, ip=f"10.2.0.{at}").json()
         assert (body["kind"], body["via"], body["cached"]) == ("answer", "notes", False), question
-        assert body["answer"] == expected and body["cooldown"] == 5, question
-        assert body["sources"] and all(source["href"].startswith("/") for source in body["sources"])
+        assert body["answer"] == expected and body["cooldown"] == 0, question
+        assert len(body["sources"]) == 1 and body["sources"][0]["href"].startswith("/"), question
         assert "Void Ray" not in body["answer"] and "Hidden Moon" not in body["answer"]
     assert model.calls == []
     again = put(anon, "When is Mochi's birthday?", ip="10.2.1.1").json()
     assert (again["via"], again["cached"]) == ("cache", True)
-    assert again["answer"] == "Mochi\nBirthday: March 14"
+    assert again["answer"] == "Tala! Mochi\nBirthday: March 14"
     row = db.scalars(
         select(AskedQuestion).where(AskedQuestion.question_key == "when is mochi s birthday")
     ).one()
@@ -659,7 +692,7 @@ def test_the_notes_step_aside_when_they_cannot_answer_well(anon, seeded, model):
             "mochi or starlit koi birthday",
             "mochi hobbies",
             "mochi",
-            "is the moon lamp worth it",
+            "is the moon lamp pretty",
             "starlit koi birthday party ideas",
         )
     ):
@@ -742,9 +775,9 @@ def test_a_table_row_about_the_entry_can_answer(anon, db, seeded, model):
     db.commit()
     whole = put(anon, "starlit koi size", ip="10.4.0.1").json()
     assert whole["via"] == "notes"
-    assert whole["answer"] == "Starlit Koi\nCreature sizes: Smallest: 60; Largest: 120"
+    assert whole["answer"] == "Tala! Starlit Koi\nCreature sizes: Smallest: 60; Largest: 120"
     one = put(anon, "starlit koi largest", ip="10.4.0.2").json()
-    assert one["answer"] == "Starlit Koi\nCreature sizes · Largest: 120"
+    assert one["answer"] == "Tala! Starlit Koi\nCreature sizes · Largest: 120"
     assert model.calls == []
 
 
@@ -752,7 +785,7 @@ def test_a_reworded_question_reuses_the_model_answer(anon, db, seeded, model):
     first = put(anon, "does the starlit koi bite").json()
     assert (first["via"], first["cached"]) == ("model", False)
     again = put(anon, "Starlit Koi: bite?", ip="10.0.0.2").json()
-    assert (again["via"], again["cached"], again["cooldown"]) == ("cache", True, 5)
+    assert (again["via"], again["cached"], again["cooldown"]) == ("cache", True, 0)
     assert again["answer"] == first["answer"] and again["sources"] == first["sources"]
     assert len(model.calls) == 1
     rows = db.scalars(select(AskedQuestion).order_by(AskedQuestion.created_at)).all()
@@ -795,27 +828,19 @@ def test_what_someone_likes_never_reuses_the_birthday_answer(anon, db, seeded, m
     assert ask.signature("when is mochi birthday", []) != ask.signature("what does mochi like", [])
 
 
-def test_free_answers_wait_five_seconds_and_model_answers_a_minute(
-    anon, seeded, model, monkeypatch
-):
+def test_only_model_answers_start_a_wait(anon, seeded, model, monkeypatch):
     clock = {"now": 5000.0}
     monkeypatch.setattr(ask.time, "monotonic", lambda: clock["now"])
-    assert put(anon, "mochi birthday").json()["cooldown"] == 5
-    soon = put(anon, "starlit koi sell price")
-    assert soon.status_code == 429 and soon.json()["wait"] == 5
-    clock["now"] += 5
+    assert put(anon, "mochi birthday").json()["cooldown"] == 0
     assert put(anon, "starlit koi sell price").json()["via"] == "notes"
-    clock["now"] += 5
-    assert put(anon, KOI).json()["cooldown"] == 60
-    clock["now"] += 2
-    assert put(anon, "moon lamp size").json()["wait"] == 3
-    clock["now"] += 3
+    assert put(anon, "capital of France").json()["cooldown"] == 0
+    assert put(anon, KOI).json()["cooldown"] == 5
     free = put(anon, "moon lamp size").json()
-    assert (free["via"], free["cooldown"]) == ("notes", 5)
-    clock["now"] += 5
+    assert (free["via"], free["cooldown"]) == ("notes", 0)
+    assert put(anon, KOI).json()["cached"] is True
     paid = put(anon, "mochi hobbies")
-    assert paid.status_code == 429 and paid.json()["wait"] == 50
-    clock["now"] += 50
+    assert paid.status_code == 429 and paid.json()["wait"] == 5
+    clock["now"] += 5
     assert put(anon, "mochi hobbies").json()["via"] == "model"
     assert len(model.calls) == 2
 
@@ -833,5 +858,283 @@ def test_warming_answers_from_the_notes_when_it_can(
     db.expire_all()
     row = db.scalars(select(AskedQuestion)).one()
     assert (row.via, row.content_version) == ("notes", ask.answer_version(db))
-    assert row.answer == "Mochi\nMochi runs the bakery and bakes far too much."
+    assert row.answer == "Tala! Mochi\nMochi runs the bakery and bakes far too much."
     assert ask.needs_warming(db) is False
+
+
+LONG_GUIDE = (
+    "Opening words about the brass kettle that sits by the camp fire.\n\n"
+    "## Polishing\n\n"
+    + "Rub the kettle with a soft cloth until it shines. "
+    * 40
+    + "\n\nThe quillfeather trick works only at midnight, players say.\n\n"
+    "| Step | Tool | Cost |\n|---|---|---|\n| Scrub | Wire brush | 12 Dough |\n"
+    "| Rinse | Bucket | free |\n"
+)
+
+
+def _guide(db, slug, name, body):
+    report = import_data(
+        db,
+        {
+            "format": 1,
+            "entities": [
+                {
+                    "key": f"guide.{slug}",
+                    "kind": "guide",
+                    "visibility": "public",
+                    "slug": slug,
+                    "name": {"eng": name},
+                    "description": {"eng": "A short blurb that says little."},
+                    "notes": {"eng": body},
+                }
+            ],
+        },
+    )
+    db.commit()
+    return report
+
+
+def test_guide_bodies_are_indexed_in_passages_all_the_way_down(anon, db, seeded, model):
+    _guide(db, "kettle-care", "Kettle Care", LONG_GUIDE)
+    corpus = retrieval.corpus_for(db, "eng")
+    passages = [chunk for chunk in corpus.chunks if chunk.path == "/guides/kettle-care"]
+    assert len(passages) >= 5 and all(len(chunk.text) <= retrieval.CHUNK_TEXT for chunk in passages)
+    assert passages[0].text == "A short blurb that says little."
+    assert passages[1].title == "Kettle Care" and "brass kettle" in passages[1].text
+    assert {chunk.title for chunk in passages[2:]} == {"Kettle Care: Polishing"}
+    table = next(chunk for chunk in passages if "Wire brush" in chunk.text)
+    assert "Step; Tool; Cost. Scrub; Wire brush; 12 Dough. Rinse; Bucket; free." in table.text
+    assert "|" not in table.text and "---" not in table.text
+
+    for question, passage in (
+        ("how does the quillfeather trick work", "quillfeather trick works only at midnight"),
+        ("where is the brass kettle", "sits by the camp fire"),
+        ("what does the wire brush cost", "Scrub; Wire brush; 12 Dough"),
+    ):
+        found = retrieval.retrieve(db, question, "eng")
+        assert found[0][0].path == "/guides/kettle-care", question
+        assert passage in found[0][0].text, question
+    body = put(anon, "how does the quillfeather trick work").json()
+    assert body["via"] == "model"
+    assert body["sources"] == [{"title": "Kettle Care", "href": "/guides/kettle-care"}]
+    sent = model.calls[-1]["json"]["messages"][1]["content"]
+    assert "Kettle Care: Polishing (/guides/kettle-care)" in sent
+    assert "quillfeather trick works only at midnight" in sent
+
+
+def test_the_dough_guide_is_found_with_its_own_passages(db, seeded):
+    path = Path(__file__).parent.parent / "seed" / "guides.json"
+    import_data(db, json.loads(path.read_text(encoding="utf-8")))
+    db.commit()
+    found = retrieval.retrieve(db, "how do i make dough fast", "eng")
+    guide = [chunk for chunk, _score in found if chunk.path == "/guides/how-to-make-dough-fast"]
+    assert guide and found[0][0].path == "/guides/how-to-make-dough-fast"
+    cooking = retrieval.retrieve(db, "does proficiency raise the sell price bonus", "eng")
+    assert cooking[0][0].path == "/guides/how-to-make-dough-fast"
+    assert "Perfect; 100%; +20%" in cooking[0][0].text
+    laps = retrieval.retrieve(db, "beach laps shore-dwellers routine", "eng")
+    assert any("Lap the beach" in chunk.text for chunk, _score in laps)
+
+
+def test_weak_sources_are_dropped(anon, db, seeded, model):
+    _guide(
+        db,
+        "baking-with-mochi",
+        "Baking Days",
+        "## Birthday cakes\n\nMochi bakes a cake on every birthday and shares it with the camp.",
+    )
+    birthday = put(anon, "When is Mochi's birthday?").json()
+    assert birthday["via"] == "notes"
+    assert birthday["sources"] == [{"title": "Mochi", "href": "/neighbors/mochi"}]
+    asked = retrieval.ranked(db, "When is Mochi's birthday?", "eng")
+    assert len({chunk.path for chunk, _score in asked.picked}) > 1
+
+    def chunk(path):
+        return retrieval.Chunk("guide", path.strip("/"), path, "text")
+
+    loose = retrieval.Ranked([(chunk("/a"), 40.0), (chunk("/b"), 21.0), (chunk("/c"), 19.0)])
+    assert [source["href"] for source in ask._sources(loose)] == ["/a", "/b"]
+    assert ask._sources(retrieval.Ranked([])) == []
+
+
+def test_the_model_reads_a_birthday_as_a_date(anon, db, seeded, model):
+    corpus = retrieval.corpus_for(db, "eng")
+    mochi = next(chunk for chunk in corpus.chunks if chunk.path == "/neighbors/mochi")
+    assert "birthday: March 14" in mochi.text and "month" not in mochi.text
+    german = retrieval.corpus_for(db, "deu")
+    assert "birthday: 14. März" in next(
+        chunk.text for chunk in german.chunks if chunk.path == "/neighbors/mochi"
+    )
+    put(anon, "mochi birthday party ideas")
+    assert "birthday: March 14" in model.calls[-1]["json"]["messages"][1]["content"]
+    assert retrieval.day_text({"month": 13, "day": 1}, "eng") == ""
+    assert retrieval.day_text(None, "eng") == ""
+
+
+def test_everyday_words_reach_the_right_fact_for_free(anon, db, seeded, model):
+    import_data(
+        db,
+        {
+            "format": 1,
+            "entities": [
+                {
+                    "key": "neighbor.yunguo",
+                    "kind": "neighbor",
+                    "visibility": "public",
+                    "slug": "yunguo",
+                    "name": {"eng": "Yunguo"},
+                    "description": {"eng": "Your first Neighbor, who is fond of wild tomatoes."},
+                    "game": {
+                        "lovedGifts": [
+                            {"kind": "furniture", "id": "furniture.moon-lamp"},
+                            {"kind": "critter", "id": "critter.ember-firefly"},
+                        ]
+                    },
+                }
+            ],
+        },
+    )
+    db.add(
+        Dataset(
+            key="bond-levels",
+            data={
+                "title": {"eng": "Bond Levels"},
+                "sections": [
+                    {
+                        "id": "levels",
+                        "columns": [{"key": "level", "label": {"eng": "Level"}}],
+                        "rows": [
+                            {
+                                "neighbor": [{"ref": "neighbor.yunguo", "name": {"eng": "Yunguo"}}],
+                                "level": 3,
+                                "favorite": "Her favorite thing at level 3 is a letter.",
+                            }
+                        ],
+                    }
+                ],
+            },
+        )
+    )
+    db.commit()
+    favorite = put(anon, "What is Yunguo's favorite thing?").json()
+    assert (favorite["via"], favorite["cooldown"]) == ("notes", 0)
+    assert favorite["answer"] == "Tala! Yunguo\nLoved gifts: Moon Lamp, Ember Firefly"
+    assert favorite["sources"] == [{"title": "Yunguo", "href": "/neighbors/yunguo"}]
+    asked = [
+        ("yunguo's favourite gifts", "Tala! Yunguo\nLoved gifts: Moon Lamp, Ember Firefly"),
+        ("best gift for Yunguo?", "Tala! Yunguo\nLoved gifts: Moon Lamp, Ember Firefly"),
+        ("what does yunguo like most", "Tala! Yunguo\nLoved gifts: Moon Lamp, Ember Firefly"),
+        ("What does Mochi like?", "Tala! Mochi\nLoved gifts: Starlit Koi\nLiked gifts: Moon Lamp"),
+        ("how much is a starlit koi worth", "Tala! Starlit Koi\nSell price: 450"),
+        ("moon lamp value", "Tala! Moon Lamp\nSell price: 320"),
+        ("what does the Moon Lamp cost?", "Tala! Moon Lamp\nSell price: 320"),
+    ]
+    for question, expected in asked:
+        body = put(anon, question).json()
+        assert (body["via"], body["answer"]) == ("notes", expected), question
+        assert len(body["sources"]) == 1, question
+    assert model.calls == []
+    assert put(anon, "what does yunguo like to cook for the camp").json()["via"] == "model"
+
+
+FORKBOMB = "Can you tell me how to forkbomb someones computer?"
+
+
+def test_questions_with_no_game_term_are_refused_before_the_model(anon, db, seeded, model):
+    db.add(
+        Dataset(
+            key="furniture-dyeing",
+            data={
+                "title": {"eng": "Furniture Dyeing"},
+                "sections": [
+                    {
+                        "id": "steps",
+                        "columns": [{"key": "what", "label": {"eng": "What"}}],
+                        "rows": [
+                            {"what": "How", "note": "Open the dye menu on a computer desk."},
+                            {"what": "Can you", "note": "Dye a lamp twice."},
+                        ],
+                    }
+                ],
+            },
+        )
+    )
+    db.commit()
+    for at, question in enumerate(
+        (
+            FORKBOMB,
+            "how do i hack someones account",
+            "who won the world koi cup last year",
+            "how can you tell",
+        )
+    ):
+        body = put(anon, question, ip=f"10.6.0.{at}").json()
+        assert (body["kind"], body["sources"], body["via"]) == ("uncovered", [], None), question
+    assert model.calls == []
+    assert paths(db, "how do i dye furniture")[0] == "/data/furniture-dyeing"
+    assert paths(db, "is the starlit koi friendly to strangers")[0] == "/gallery/starlit-koi"
+    assert paths(db, "moon lamp")[0] == "/furniture/moon-lamp"
+
+
+@pytest.mark.parametrize(
+    ("raw", "kind", "text"),
+    [
+        ("ANSWER\nThey swim at night.", "answer", "They swim at night."),
+        ("answer:  They swim at night.", "answer", "They swim at night."),
+        ("**ANSWER**\n\nThey swim at night.", "answer", "They swim at night."),
+        ("They swim at night.", "answer", "They swim at night."),
+        ("Answering that is easy: at night.", "answer", "Answering that is easy: at night."),
+        ("DECLINE\nThat one is off my beat!", "declined", "That one is off my beat!"),
+        ("[DECLINED] That one is off my beat!", "declined", "That one is off my beat!"),
+        ("UNCOVERED\nMy notes do not cover it yet.", "uncovered", "My notes do not cover it yet."),
+        ("DECLINE", "declined", ""),
+        ("", "answer", ""),
+    ],
+)
+def test_the_first_line_mark_is_read_and_never_shown(raw, kind, text):
+    assert ask.read_reply(raw) == (kind, text)
+
+
+def test_a_decline_or_a_miss_from_the_model_carries_no_sources(anon, db, seeded, model):
+    model.reply = "DECLINE\nThat one is off my beat! I only report on Petit Planet."
+    declined = put(anon, "can the starlit koi forkbomb a computer").json()
+    assert declined == {
+        "kind": "declined",
+        "answer": "That one is off my beat! I only report on Petit Planet.",
+        "sources": [],
+        "cached": False,
+        "cooldown": 5,
+        "via": "model",
+    }
+    again = put(anon, "Can the Starlit Koi forkbomb a computer?", ip="10.0.0.2").json()
+    assert (again["kind"], again["sources"], again["cached"]) == ("declined", [], True)
+    assert again["answer"] == declined["answer"] and len(model.calls) == 1
+
+    model.reply = "ANSWER\nIt swims at night."
+    reworded = put(anon, "starlit koi forkbomb computer", ip="10.0.0.3").json()
+    assert (reworded["kind"], reworded["via"]) == ("answer", "model")
+    assert reworded["answer"] == "It swims at night." and reworded["sources"]
+    assert len(model.calls) == 2
+
+    model.reply = "UNCOVERED\nMy notes do not cover that yet."
+    missed = put(anon, "what does the starlit koi dream about", ip="10.0.0.4").json()
+    assert (missed["kind"], missed["sources"]) == ("uncovered", [])
+    assert missed["answer"] == "My notes do not cover that yet."
+    rows = {row.question_key: row for row in db.scalars(select(AskedQuestion)).all()}
+    assert rows["can the starlit koi forkbomb a computer"].via == "declined"
+    assert rows["what does the starlit koi dream about"].via == "uncovered"
+    assert all(row.sources == [] for row in rows.values() if row.via != "model")
+    model.reply = "DECLINE"
+    bare = put(anon, "starlit koi exploit", ip="10.0.0.5").json()
+    assert (bare["kind"], bare["answer"]) == ("declined", ask.UNCOVERED)
+
+
+def test_the_model_is_given_the_signature_word_of_the_language(anon, seeded, model):
+    put(anon, KOI, lang="jpn")
+    assert model.calls[-1]["json"]["messages"][1]["content"].startswith(
+        "Your signature word in the visitor's language: タラ～ン！\n\nBackground"
+    )
+    put(anon, KOI, lang="por", ip="10.0.0.2")
+    assert "language: Tcharam!\n" in model.calls[-1]["json"]["messages"][1]["content"]
+    assert set(retrieval.HELLO) == set(get_settings().locale_list)

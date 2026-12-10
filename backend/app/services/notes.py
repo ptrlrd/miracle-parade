@@ -1,15 +1,11 @@
-import json
 from dataclasses import dataclass
-from pathlib import Path
 from typing import Any
 
 from sqlalchemy.orm import Session
 
 from app.services import retrieval
 
-SHARED = json.loads((Path(__file__).parent.parent / "ask_labels.json").read_text(encoding="utf-8"))
-LABELS: dict[str, dict[str, list[str]]] = SHARED["labels"]
-DATES: dict[str, list[str]] = SHARED["dates"]
+LABELS: dict[str, dict[str, list[str]]] = retrieval.SHARED["labels"]
 CLEAR_LEAD = 1.5
 SPACELESS_LEAD = 1.0
 FACT_MAX = 300
@@ -18,6 +14,23 @@ SUMMARY_MIN = 20
 LINES_MAX = 3
 LOOSE_LEFT = 2
 WHERE_EXTRAS = ("Distribution", "Islets")
+PRICE_WORDS = ("worth", "cost", "costs", "value")
+EVERYDAY: dict[str, tuple[str, ...]] = {
+    "lovedGifts": (
+        "favorite",
+        "favorites",
+        "favourite",
+        "favourites",
+        "fave",
+        "faves",
+        "best gift",
+        "like",
+        "likes",
+    ),
+    "sellPrice": PRICE_WORDS,
+    "buyPrice": PRICE_WORDS,
+}
+PADDING = frozenset("thing things most gift gifts present presents item items stuff really".split())
 GIFT_FIELDS = ("lovedGifts", "likedGifts", "dislikedGifts")
 NUMBER_FIELDS = ("sellPrice", "buyPrice", "rarity")
 SPACELESS_FILLER = sorted(
@@ -75,7 +88,7 @@ def _nothing_else(rest: str) -> bool:
     return not _significant(rest)
 
 
-def _asked(rest: str, fact: Fact) -> bool:
+def _asked(rest: str, fact: Fact, padding: frozenset[str] = frozenset()) -> bool:
     if retrieval.SPACELESS.search(rest):
         compact = rest.replace(" ", "")
         for key in fact.keys:
@@ -89,7 +102,9 @@ def _asked(rest: str, fact: Fact) -> bool:
                 return True
         return False
     spoken = rest.split()
-    wanted = _significant(rest)
+    wanted = [word for word in _significant(rest) if word not in padding]
+    if padding and not wanted:
+        return False
     for key in fact.keys:
         words = key.split()
         if not words or any(not any(_alike(want, word) for word in words) for want in wanted):
@@ -106,7 +121,11 @@ def _asked(rest: str, fact: Fact) -> bool:
 
 def _keys(field: str, locale: str) -> tuple[str, ...]:
     labels = LABELS[field]
-    phrases = [*labels.get(locale, []), *labels[retrieval.DEFAULT_LOCALE]]
+    phrases = [
+        *labels.get(locale, []),
+        *labels[retrieval.DEFAULT_LOCALE],
+        *EVERYDAY.get(field, ()),
+    ]
     return tuple(dict.fromkeys(retrieval.phrase(text) for text in phrases))
 
 
@@ -118,13 +137,7 @@ def _label(field: str, locale: str) -> str:
 def _value(session: Session, payload: dict[str, Any], field: str, locale: str) -> str:
     raw = payload.get(field)
     if field == "birthday":
-        day = (raw or {}).get("value") if isinstance(raw, dict) else None
-        if not isinstance(day, dict) or not day.get("month") or not day.get("day"):
-            return ""
-        patterns = DATES.get(locale) or DATES[retrieval.DEFAULT_LOCALE]
-        if not 1 <= int(day["month"]) <= 12:
-            return ""
-        return patterns[int(day["month"]) - 1].replace("{day}", str(int(day["day"])))
+        return retrieval.day_text(raw, locale)
     if field in GIFT_FIELDS:
         return retrieval.flat(session, raw, locale) if isinstance(raw, list) else ""
     if field in NUMBER_FIELDS:
@@ -223,10 +236,12 @@ def answer(session: Session, question: str, locale: str, ranked: retrieval.Ranke
     chunk = subject.chunk
     payload = retrieval.entry(session, chunk.entry) if chunk.entry else None
     rest = _rest(retrieval.phrase(question[: retrieval.QUESTION_MAX]), subject.name)
-    title = chunk.title
+    title = f"{retrieval.hello(locale)} {chunk.title}"
     if payload is not None and payload.get("kind") != "guide":
         facts = _facts(session, payload, locale)
-        named = [fact for fact in facts if _asked(rest, fact)]
+        named = [fact for fact in facts if _asked(rest, fact)] or [
+            fact for fact in facts if fact.core and _asked(rest, fact, PADDING)
+        ]
         known = [fact for fact in named if fact.value]
         if known:
             return _lines(title, known)
@@ -239,6 +254,6 @@ def answer(session: Session, question: str, locale: str, ranked: retrieval.Ranke
     if payload is None or not _nothing_else(rest):
         return None
     summary = " ".join(retrieval.localize(payload.get("description"), locale).split())
-    if len(summary) < SUMMARY_MIN or retrieval.phrase(summary) == retrieval.phrase(title):
+    if len(summary) < SUMMARY_MIN or retrieval.phrase(summary) == retrieval.phrase(chunk.title):
         return None
     return f"{title}\n{_clip(summary, SUMMARY_MAX)}"

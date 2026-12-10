@@ -2315,13 +2315,17 @@
     "clear": "Clear chat",
     "thread": "Chat with {name}",
     "fallbackName": "Helper",
-    "greeting": "Hi, {name} here, on the Petit Planet beat! Got a question? I'll dig through the site and report back.",
+    "greeting": "Tala~ Intern newscaster Trixie here, hanging on to your every word. What can I do for you today?",
+    "hello": "Tala!",
     "starters": {
+      "support": "Get technical support or report a bug",
       "gifts": "What gifts does {neighbor} love?",
       "where": "Where can I catch a {creature}?",
       "howTo": "How do I unlock terraforming?",
       "currencies": "Which currencies are there?"
     },
+    "support": "We can get you in touch on Discord.",
+    "supportLink": "Open the Miracle Parade Discord",
     "you": "You:",
     "thinking": "Checking my notes…",
     "sources": "My sources:",

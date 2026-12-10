@@ -27,6 +27,7 @@ class Settings(BaseSettings):
     ask_model: str = "glm"
     ask_key: str = ""
     ask_timeout: float = 20.0
+    ask_cooldown: int = 5
 
     frontend_url: str = "http://localhost:3000"
     cors_origins: str = "http://localhost:3000"

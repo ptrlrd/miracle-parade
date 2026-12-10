@@ -2194,13 +2194,17 @@
     "clear": "Effacer la discussion",
     "thread": "Discussion avec {name}",
     "fallbackName": "Assistant",
-    "greeting": "Salut, ici {name}, en direct de Petit Planet ! Une question ? Je fouille le site et je reviens avec l'info.",
+    "greeting": "Tala ! Ici Trixie la présentatrice, qui écoutera toujours tout ce que tu as à dire. Que puis-je faire pour toi ?",
+    "hello": "Tala !",
     "starters": {
+      "support": "Obtenir de l'aide technique ou signaler un bug",
       "gifts": "Quels cadeaux {neighbor} adore ?",
       "where": "Où attraper un {creature} ?",
       "howTo": "Comment débloquer le terraformage ?",
       "currencies": "Quelles monnaies existe-t-il ?"
     },
+    "support": "On peut en parler ensemble sur Discord.",
+    "supportLink": "Ouvrir le Discord de Miracle Parade",
     "you": "Toi :",
     "thinking": "Je consulte mes notes…",
     "sources": "Mes sources :",

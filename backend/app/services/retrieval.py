@@ -1,10 +1,12 @@
 import hashlib
+import json
 import math
 import re
 import threading
 import unicodedata
 from collections import OrderedDict
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any
 
 from sqlalchemy import func, select
@@ -15,7 +17,14 @@ from app.models import Dataset, Entity
 from app.serialize import is_ref, public_condition, public_payloads
 from app.services import datatables
 
+SHARED = json.loads((Path(__file__).parent.parent / "ask_labels.json").read_text(encoding="utf-8"))
+DATES: dict[str, list[str]] = SHARED["dates"]
+HELLO: dict[str, str] = SHARED["hello"]
 DEFAULT_LOCALE = "eng"
+GUIDE_PASSAGES = 60
+PASSAGE_MIN = 40
+TABLE_RULE = re.compile(r"^[\s|:-]+$")
+SENTENCE_END = re.compile(r"(?<=[.!?。！？])\s+")
 QUESTION_MAX = 300
 CHUNK_TEXT = 700
 MAX_CHUNKS = 6
@@ -192,6 +201,56 @@ def _plain(markdown: str) -> str:
     return " ".join(MARKUP.sub(lambda found: found.group(1) or " ", markdown).split())
 
 
+def day_text(value: Any, locale: str) -> str:
+    day = value.get("value") if isinstance(value, dict) and "value" in value else value
+    if not isinstance(day, dict):
+        return ""
+    month, number = day.get("month"), day.get("day")
+    if not isinstance(month, int) or not isinstance(number, int) or not 1 <= month <= 12:
+        return ""
+    patterns = DATES.get(locale) or DATES[DEFAULT_LOCALE]
+    return patterns[month - 1].replace("{day}", str(number))
+
+
+def hello(locale: str) -> str:
+    return HELLO.get(locale) or HELLO[DEFAULT_LOCALE]
+
+
+def _plain_block(block: str) -> str:
+    lines = []
+    for line in block.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("|"):
+            if TABLE_RULE.match(stripped):
+                continue
+            cells = [cell.strip() for cell in stripped.strip("|").split("|")]
+            lines.append("; ".join(cell for cell in cells if cell) + ".")
+        else:
+            lines.append(stripped)
+    return _plain("\n".join(lines))
+
+
+def _passages(markdown: str, room: int = CHUNK_TEXT) -> list[str]:
+    pieces: list[str] = []
+    for block in re.split(r"\n\s*\n", markdown):
+        text = _plain_block(block)
+        while len(text) > room:
+            cut = max(
+                (found.start() for found in SENTENCE_END.finditer(text[:room])), default=0
+            ) or (text.rfind(" ", 0, room) if " " in text[:room] else room)
+            pieces.append(text[:cut].strip())
+            text = text[cut:].strip()
+        if text:
+            pieces.append(text)
+    packed: list[str] = []
+    for piece in pieces:
+        if packed and len(packed[-1]) + 1 + len(piece) <= room:
+            packed[-1] = f"{packed[-1]} {piece}"
+        else:
+            packed.append(piece)
+    return packed
+
+
 def _clip(text: str, room: int = CHUNK_TEXT) -> str:
     text = " ".join(text.split())
     return text if len(text) <= room else text[: room - 1].rstrip() + "…"
@@ -242,18 +301,20 @@ def _entity_chunks(
         lead = Chunk("guide", name, path, _clip(description or name), payload["id"])
         found = [(lead, known)]
         starts = [(match.start(), match.end(), match.group(1)) for match in HEADING.finditer(body)]
-        for at, (_start, end, heading) in enumerate(starts[:40]):
+        sections = [(name, body[: starts[0][0]] if starts else body)]
+        for at, (_start, end, heading) in enumerate(starts):
             until = starts[at + 1][0] if at + 1 < len(starts) else len(body)
-            text = _plain(body[end:until])
-            title = f"{name}: {_plain(heading)}"
-            if len(text) >= 40:
-                found.append((Chunk("guide", title, path, _clip(text)), [title]))
+            sections.append((f"{name}: {_plain(heading)}", body[end:until]))
+        for title, section in sections:
+            for text in _passages(section):
+                if len(text) >= PASSAGE_MIN and len(found) <= GUIDE_PASSAGES:
+                    found.append((Chunk("guide", title, path, text), [title]))
         return found
     facts = []
     for key, value in payload.items():
         if key in SKIPPED_FIELDS or key in ("catalogNo", "community", "addedInPatch"):
             continue
-        text = _flat(value, locale, names)
+        text = day_text(value, locale) if key == "birthday" else _flat(value, locale, names)
         if text:
             facts.append(f"{key}: {text}")
     text = ". ".join(part for part in (description, "; ".join(facts)) if part)
@@ -397,7 +458,7 @@ def _build_corpus(source: _Source, locale: str) -> Corpus:
             corpus.bodies.setdefault(token, set()).add(at)
         for name in known:
             key = phrase(name)
-            if len(key) >= 3:
+            if len(key) >= 3 and tokens(name):
                 (corpus.mentions if is_row else corpus.names).setdefault(key, set()).add(at)
     corpus.long_titles = [token for token in corpus.titles if len(token) >= 5]
     return corpus
@@ -507,7 +568,11 @@ def _subject(
     others = [
         score
         for other, score in ranked
-        if other not in shadowed and not _contains(phrase(corpus.chunks[other].title), name)
+        if other not in shadowed
+        and (
+            corpus.chunks[other].kind in GUIDE_TIER
+            or not _contains(phrase(corpus.chunks[other].title), name)
+        )
     ]
     rows = tuple(
         corpus.row_facts[row]
@@ -531,6 +596,7 @@ def rank(corpus: Corpus, question: str, limit: int = MAX_CHUNKS) -> Ranked:
         seen = len((in_titles or set()) | (in_bodies or set()))
         return math.log(1 + (total - seen + 0.5) / (seen + 0.5))
 
+    answered: dict[int, int] = {}
     for token in asked:
         in_titles = corpus.titles.get(token)
         in_bodies = corpus.bodies.get(token)
@@ -541,6 +607,8 @@ def rank(corpus: Corpus, question: str, limit: int = MAX_CHUNKS) -> Ranked:
                 in_titles = set().union(*(corpus.titles[other] for other in near))
                 factor = 0.7
         gain = weight(in_titles, in_bodies) * factor
+        for at in (in_titles or set()) | (in_bodies or set()):
+            answered[at] = answered.get(at, 0) + 1
         distinctive = len(in_titles or ()) <= few
         for at in in_titles or ():
             scores[at] = scores.get(at, 0.0) + corpus.title_weight[at] * gain
@@ -574,6 +642,10 @@ def rank(corpus: Corpus, question: str, limit: int = MAX_CHUNKS) -> Ranked:
     }
     if not relevant:
         return Ranked([])
+    if not named and not SPACELESS.search(spoken):
+        most = max(answered.get(at, 0) for at in relevant)
+        if most * 2 < len(asked):
+            return Ranked([])
     best = max(relevant.values())
     kept = [
         (at, score + bonus.get(at, 0.0))

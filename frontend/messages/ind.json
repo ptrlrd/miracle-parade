@@ -2194,13 +2194,17 @@
     "clear": "Bersihkan obrolan",
     "thread": "Obrolan dengan {name}",
     "fallbackName": "Pembantu",
-    "greeting": "Hai, {name} di sini, reporter Petit Planet! Punya pertanyaan? Aku akan menelusuri situs ini lalu melaporkannya.",
+    "greeting": "Tala~ penyiar magang Trixie telah hadir dan siap mendengar semua ceritamu. Ada yang bisa kubantu?",
+    "hello": "Tala~",
     "starters": {
+      "support": "Dapatkan bantuan teknis atau laporkan bug",
       "gifts": "Hadiah apa yang disukai {neighbor}?",
       "where": "Di mana bisa menangkap {creature}?",
       "howTo": "Bagaimana cara membuka terraforming?",
       "currencies": "Ada mata uang apa saja?"
     },
+    "support": "Kami bisa membantumu lewat Discord.",
+    "supportLink": "Buka Discord Miracle Parade",
     "you": "Kamu:",
     "thinking": "Sedang memeriksa catatanku…",
     "sources": "Sumberku:",
