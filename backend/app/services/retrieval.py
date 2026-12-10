@@ -45,6 +45,7 @@ SKIPPED_FIELDS = {
     "notes",
 }
 WORD = re.compile(r"[^\W_]+")
+PLAIN_WORD = re.compile(r"[a-z]+")
 SPACELESS = re.compile(r"[฀-๿぀-ヿ㐀-鿿가-힯]")
 HEADING = re.compile(r"^#{1,4}\s+(.*)$", re.MULTILINE)
 MARKUP = re.compile(r"!\[[^\]]*\]\([^)]*\)|\[([^\]]*)\]\([^)]*\)|[*_`>#|]+")
@@ -144,6 +145,20 @@ def words(text: str) -> list[str]:
     return WORD.findall(fold(text))
 
 
+def stem(word: str) -> str:
+    if len(word) < 5 or not PLAIN_WORD.fullmatch(word):
+        return word
+    if word.endswith("ies"):
+        return word[:-3] + "y"
+    if word.endswith("ing") and len(word) >= 6:
+        return word[:-3]
+    if word.endswith(("shes", "ches", "xes", "sses")):
+        return word[:-2]
+    if word.endswith("s") and not word.endswith("ss"):
+        return word[:-1]
+    return word
+
+
 def tokens(text: str) -> list[str]:
     out: list[str] = []
     for word in words(text):
@@ -152,7 +167,7 @@ def tokens(text: str) -> list[str]:
                 out.append(word)
             out.extend(word[at : at + 2] for at in range(len(word) - 1))
         elif len(word) >= 2 and word not in STOPWORDS:
-            out.append(word)
+            out.append(stem(word))
     return out
 
 
