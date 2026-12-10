@@ -39,10 +39,29 @@ WORD = re.compile(r"[^\W_]+")
 SPACELESS = re.compile(r"[฀-๿぀-ヿ㐀-鿿가-힯]")
 HEADING = re.compile(r"^#{1,4}\s+(.*)$", re.MULTILINE)
 MARKUP = re.compile(r"!\[[^\]]*\]\([^)]*\)|\[([^\]]*)\]\([^)]*\)|[*_`>#|]+")
-STOPWORDS = frozenset(
+STOPWORD_LIST = (
     "a an and are at be can do does for from get have how i in is it me my of on or the there "
-    "this to what when where which who why with you your find much many".split()
+    "this to what when where which who why with you your find much many "
+    "der die das den dem ein eine einen und ist sind wo wie was wann wer ich du mir mich mein "
+    "kann man es im in zu von mit für auf hat haben finde gibt "
+    "le la les un une des du de et est sont où comment quand qui que quoi je tu mon ma mes "
+    "peut on il elle au aux pour avec sur dans trouver "
+    "el los las uno una unos y es son dónde donde cómo como cuándo cuando quién qué que yo tú mi "
+    "puedo se para con por en del al hay "
+    "o os as um uma e é são onde quando quem eu meu minha posso para com em do da no na tem "
+    "il lo gli i uno e è sono dove come quando chi che cosa io mio mia posso si per con su di da "
+    "yang di ke dari dan itu ini apa mana kapan siapa bagaimana saya aku bisa untuk dengan ada "
+    "ve bir bu ne nerede nasıl zaman kim ben için ile mi mı var "
+    "và là của ở đâu khi nào ai tôi có thể cho với một cái "
+    "и в на что где как когда кто я мой моя это для с по у ли не можно есть"
 )
+TITLE_WEIGHT = {"guide": 4.0, "news": 4.0, "calendar": 3.0, "table": 3.0}
+ENTRY_TITLE_WEIGHT = 5.0
+ROW_TITLE_WEIGHT = 1.5
+OWN_NAME_BONUS = 30.0
+OWN_NAME_WORD = 6.0
+MENTION_BONUS = 6.0
+GUIDE_TIER = ("guide", "news", "calendar")
 
 
 @dataclass(frozen=True)
@@ -59,6 +78,9 @@ class Corpus:
     titles: dict[str, set[int]]
     bodies: dict[str, set[int]]
     names: dict[str, set[int]]
+    mentions: dict[str, set[int]] = field(default_factory=dict)
+    title_weight: list[float] = field(default_factory=list)
+    rows: set[int] = field(default_factory=set)
     long_titles: list[str] = field(default_factory=list)
 
 
@@ -78,6 +100,9 @@ _building = threading.Lock()
 def fold(text: str) -> str:
     decomposed = unicodedata.normalize("NFKD", text)
     return "".join(char for char in decomposed if not unicodedata.combining(char)).casefold()
+
+
+STOPWORDS = frozenset(fold(STOPWORD_LIST).split())
 
 
 def words(text: str) -> list[str]:
@@ -232,11 +257,17 @@ def _table_chunks(table: datatables.Table, locale: str) -> list[tuple[Chunk, lis
                 break
             cells = []
             lead = ""
+            lead_named = False
             for key, value in row.items():
                 text = _flat(value, locale, {})
                 if not text:
                     continue
-                if not lead and not isinstance(value, int | float):
+                named = isinstance(value, list) and any(
+                    isinstance(item, dict) and "name" in item for item in value
+                )
+                if named and not lead_named:
+                    lead, lead_named = text, True
+                elif not lead and not isinstance(value, int | float) and len(text) <= 60:
                     lead = text
                 cells.append(f"{labels.get(key) or key}: {text}")
             if not cells:
@@ -319,9 +350,18 @@ def _build_corpus(source: _Source, locale: str) -> Corpus:
     for table in source.tables:
         pairs.extend(_table_chunks(table, locale))
     pairs.extend(_loose_chunks(source.loose, locale))
+    tables_seen: set[str] = set()
     for chunk, known in pairs:
         at = len(corpus.chunks)
         corpus.chunks.append(chunk)
+        is_row = chunk.kind == "table" and chunk.path in tables_seen
+        if chunk.kind == "table":
+            tables_seen.add(chunk.path)
+        if is_row:
+            corpus.rows.add(at)
+            corpus.title_weight.append(ROW_TITLE_WEIGHT)
+        else:
+            corpus.title_weight.append(TITLE_WEIGHT.get(chunk.kind, ENTRY_TITLE_WEIGHT))
         for token in set(tokens(chunk.title)) | {t for name in known for t in tokens(name)}:
             corpus.titles.setdefault(token, set()).add(at)
         for token in set(tokens(chunk.text)):
@@ -329,7 +369,7 @@ def _build_corpus(source: _Source, locale: str) -> Corpus:
         for name in known:
             key = phrase(name)
             if len(key) >= 3:
-                corpus.names.setdefault(key, set()).add(at)
+                (corpus.mentions if is_row else corpus.names).setdefault(key, set()).add(at)
     corpus.long_titles = [token for token in corpus.titles if len(token) >= 5]
     return corpus
 
@@ -398,9 +438,9 @@ def search(corpus: Corpus, question: str, limit: int = MAX_CHUNKS) -> list[tuple
     strong: set[int] = set()
     body_hits: dict[int, int] = {}
 
-    def weight(token: str) -> float:
-        seen = len(corpus.titles.get(token, ())) + len(corpus.bodies.get(token, ()))
-        return math.log(1 + total / (1 + seen))
+    def weight(in_titles: set[int] | None, in_bodies: set[int] | None) -> float:
+        seen = len((in_titles or set()) | (in_bodies or set()))
+        return math.log(1 + (total - seen + 0.5) / (seen + 0.5))
 
     for token in asked:
         in_titles = corpus.titles.get(token)
@@ -411,34 +451,59 @@ def search(corpus: Corpus, question: str, limit: int = MAX_CHUNKS) -> list[tuple
             if near:
                 in_titles = set().union(*(corpus.titles[other] for other in near))
                 factor = 0.7
-                token = near[0]
-        gain = weight(token) * factor
+        gain = weight(in_titles, in_bodies) * factor
         distinctive = len(in_titles or ()) <= few
         for at in in_titles or ():
-            scores[at] = scores.get(at, 0.0) + 4 * gain
-            if distinctive:
+            scores[at] = scores.get(at, 0.0) + corpus.title_weight[at] * gain
+            if distinctive and at not in corpus.rows:
                 strong.add(at)
         for at in in_bodies or ():
             scores[at] = scores.get(at, 0.0) + gain
             body_hits[at] = body_hits.get(at, 0) + 1
     spoken = phrase(question[:QUESTION_MAX])
+    named: set[int] = set()
+    bonus: dict[int, float] = {}
     for name, places in corpus.names.items():
         if len(name) <= len(spoken) and _contains(spoken, name):
-            bonus = 6.0 + 2 * len(name.split()) + (2 if SPACELESS.search(name) else 0)
+            extra = OWN_NAME_WORD * (len(name.split()) - 1) + (4 if SPACELESS.search(name) else 0)
             for at in places:
-                scores[at] = scores.get(at, 0.0) + bonus
+                scores.setdefault(at, 0.0)
+                bonus[at] = max(bonus.get(at, 0.0), OWN_NAME_BONUS + extra)
                 strong.add(at)
+                named.add(at)
+    mentioned: set[int] = set()
+    for name, places in corpus.mentions.items():
+        if len(name) <= len(spoken) and _contains(spoken, name):
+            for at in places:
+                scores[at] = scores.get(at, 0.0) + MENTION_BONUS
+                strong.add(at)
+                mentioned.add(at)
     relevant = {
         at: score for at, score in scores.items() if at in strong or body_hits.get(at, 0) >= 2
     }
     if not relevant:
         return []
-    ranked = sorted(relevant.items(), key=lambda pair: (-pair[1], pair[0]))
-    best = ranked[0][1]
+    best = max(relevant.values())
+    kept = [
+        (at, score + bonus.get(at, 0.0))
+        for at, score in relevant.items()
+        if at in named or score >= best * KEEP_SHARE
+    ]
+
+    def tier(at: int) -> int:
+        if not named:
+            return 0
+        if at in named:
+            return 0
+        if corpus.chunks[at].kind in GUIDE_TIER:
+            return 1
+        return 2 if at in mentioned else 3
+
+    ranked = sorted(kept, key=lambda pair: (tier(pair[0]), -pair[1], pair[0]))
     picked: list[tuple[Chunk, float]] = []
     per_path: dict[str, int] = {}
     for at, score in ranked:
-        if score < best * KEEP_SHARE or len(picked) >= limit:
+        if len(picked) >= limit:
             break
         chunk = corpus.chunks[at]
         if per_path.get(chunk.path, 0) >= PER_PATH:
