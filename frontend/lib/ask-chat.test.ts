@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   CHAT_KEEP,
+  chatId,
   addMessage,
   pickStarter,
   readPool,
@@ -138,5 +139,14 @@ describe("the cooldown ring", () => {
     expect(ringOffset(0, 60, 100)).toBe(100);
     expect(ringOffset(90, 60, 100)).toBe(0);
     expect(ringOffset(10, 0, 100)).toBe(100);
+  });
+
+  it("keeps one random id per chat and refuses anything odd", () => {
+    expect(chatId("0f8fad5b-d9cb-469f-a165-70867728950e", () => "unused-unused")).toBe(
+      "0f8fad5b-d9cb-469f-a165-70867728950e",
+    );
+    expect(chatId(null, () => "fresh-id-0001")).toBe("fresh-id-0001");
+    expect(chatId("<script>", () => "fresh-id-0002")).toBe("fresh-id-0002");
+    expect(chatId(null, () => "no")).toBeNull();
   });
 });

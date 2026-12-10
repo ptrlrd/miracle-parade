@@ -6,7 +6,9 @@ import { ArrowUp, Eraser, FileText, MessagesSquare, X } from "lucide-react";
 import { useConsentPending } from "@/app/components/analytics/analytics-store";
 import { Link } from "@/i18n/navigation";
 import {
+  CHAT_ID_STORAGE_KEY,
   CHAT_STORAGE_KEY,
+  chatId,
   addMessage,
   FIXED_STARTERS,
   pickStarter,
@@ -22,7 +24,7 @@ import {
 } from "@/lib/ask-chat";
 import { ASK_QUESTION_MAX, answerParagraphs, checkQuestion, secondsLeft, type AskStatus } from "@/lib/ask-site";
 import { cn } from "@/lib/cn";
-import { askSiteQuestion, askSiteStatus } from "@/lib/editor-api";
+import { askSiteQuestion, askSiteStatus, askSiteSupport } from "@/lib/editor-api";
 import { DISCORD_URL } from "@/lib/site";
 import { KookooBig } from "./Kookoo";
 
@@ -48,6 +50,16 @@ function loadThread(): ChatMessage[] {
     return readThread(window.sessionStorage.getItem(CHAT_STORAGE_KEY));
   } catch {
     return [];
+  }
+}
+
+function currentChat(): string | null {
+  try {
+    const found = chatId(window.sessionStorage.getItem(CHAT_ID_STORAGE_KEY), () => window.crypto.randomUUID());
+    if (found) window.sessionStorage.setItem(CHAT_ID_STORAGE_KEY, found);
+    return found;
+  } catch {
+    return null;
   }
 }
 
@@ -230,7 +242,7 @@ export function AskSite() {
     setText("");
     setBusy(true);
     setThread((current) => addMessage(current, { kind: "question", text: check.question }));
-    const outcome = await askSiteQuestion(check.question, locale);
+    const outcome = await askSiteQuestion(check.question, locale, currentChat());
     setBusy(false);
     if (outcome.state === "reply") {
       setThread((current) => addMessage(current, replyMessage(outcome.reply)));
@@ -248,6 +260,7 @@ export function AskSite() {
 
   function support() {
     setThread((current) => supportExchange(current, t("starters.support")));
+    askSiteSupport(locale, currentChat());
   }
 
   function submit(event: FormEvent) {
@@ -518,7 +531,16 @@ export function AskSite() {
             </button>
           </form>
           <p className="flex-none px-3.5 pt-1.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] text-micro leading-snug text-muted sm:pb-2.5">
-            {tooLong ? t("tooLong", { count: max }) : t("note")}
+            {tooLong ? (
+              t("tooLong", { count: max })
+            ) : (
+              <>
+                {t("note")}{" "}
+                <Link href="/privacy#askSite" onClick={close} className="link font-bold whitespace-nowrap">
+                  {t("saved")}
+                </Link>
+              </>
+            )}
           </p>
         </section>
       )}

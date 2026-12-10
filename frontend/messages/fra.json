@@ -1124,7 +1124,7 @@
     },
     "none": {
       "title": "Partage",
-      "body": "Nous ne vendons rien à ton sujet. Les statistiques de visite sont traitées par Google comme décrit ci-dessus, et seulement quand elles sont activées ; rien d'autre n'est partagé avec qui que ce soit."
+      "body": "Nous ne vendons rien à ton sujet. Les statistiques de visite sont traitées par Google comme décrit ci-dessus, et seulement quand elles sont activées. Les questions auxquelles Trixie ne peut pas répondre à partir du site sont envoyées au fournisseur d'IA (Z.ai), comme décrit dans la section « Demander à Trixie ». Rien d'autre n'est partagé avec qui que ce soit."
     },
     "removal": {
       "title": "Suppression",
@@ -1160,7 +1160,7 @@
     },
     "askSite": {
       "title": "Demander à Trixie",
-      "body": "Les questions saisies dans « Demander à Trixie » sont conservées avec leur réponse, sans rien qui identifie la personne qui les pose, afin que les réponses courantes soient prêtes pour la suivante. Ta question et les passages correspondants de ce site sont envoyés à un programme d'assistance géré par le site, et non à une entreprise extérieure."
+      "body": "Les questions saisies dans « Demander à Trixie » sont conservées avec leur réponse, sans rien qui identifie la personne qui les pose, afin que les réponses courantes soient prêtes pour la suivante. La plupart des réponses viennent directement des pages de ce site ou de réponses déjà enregistrées. Quand cela ne suffit pas, le texte de ta question et des extraits des pages de ce site sont envoyés à un fournisseur d'IA externe (Z.ai), qui rédige la réponse. Aucun nom, compte, adresse ni autre donnée personnelle n'est envoyé avec. Merci de ne pas saisir d'informations personnelles dans le chat. Chaque question et sa réponse sont aussi conservées jusqu'à 90 jours avec un identifiant aléatoire pour la conversation, sans rien qui t'identifie, afin que nous voyions ce qui manque au site."
     }
   },
   "about": {
@@ -2219,7 +2219,8 @@
     "send": "Envoyer",
     "label": "Ta question",
     "placeholder": "Demande à {name} à propos de Petit Planet…",
-    "note": "Un assistant automatique rédige ces réponses à partir des pages de ce site. Il peut se tromper : vérifie les pages liées.",
+    "note": "Un assistant automatique rédige ces réponses à partir des pages de ce site, parfois avec un service d'IA externe. Il peut se tromper : vérifie les pages liées.",
+    "saved": "Comment les questions sont enregistrées",
     "tooLong": "Une question peut faire jusqu'à {count} caractères."
   },
   "catchRecords": {

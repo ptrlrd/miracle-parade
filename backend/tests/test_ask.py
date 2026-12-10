@@ -1,5 +1,8 @@
+import csv
 import hashlib
+import io
 import json
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import httpx
@@ -7,9 +10,9 @@ import pytest
 from sqlalchemy import select
 
 from app.config import get_settings
-from app.models import AskedQuestion, Dataset, Entity
+from app.models import AskedQuestion, AskLog, Dataset, Entity
 from app.routes import ask as ask_routes
-from app.services import ask, notes, retrieval
+from app.services import ask, asklog, notes, retrieval
 from app.services.importer import import_data
 
 URL = "/api/editor/ask"
@@ -22,6 +25,7 @@ class FakeModel:
         self.calls = []
         self.reply = "Starlit Koi swim in the pond at night."
         self.fail = None
+        self.headers = {}
 
     def __call__(self, url, json, headers, timeout):
         self.calls.append({"url": url, "json": json, "headers": headers, "timeout": timeout})
@@ -37,7 +41,9 @@ class FakeModel:
                 "choices": [{"index": 0, "message": {"role": "assistant", "content": self.reply}}]
             }
         )
-        return httpx.Response(status, json=body, request=httpx.Request("POST", url))
+        return httpx.Response(
+            status, json=body, headers=self.headers, request=httpx.Request("POST", url)
+        )
 
 
 @pytest.fixture()
@@ -1240,3 +1246,214 @@ def test_who_is_kookoo_is_answered_from_their_page(anon, db, seeded, model):
     japanese = put(anon, "コッコって誰？", lang="jpn", ip="10.0.0.2").json()
     assert japanese["via"] == "notes" and "たまご型のロボット" in japanese["answer"]
     assert model.calls == []
+
+
+CHAT = "chat-0123456789abcdef"
+
+
+def say(client, question, lang="eng", chat=CHAT, ip="10.9.0.1"):
+    client.headers["x-test-ip"] = ip
+    body = {"question": question, "lang": lang}
+    if chat is not None:
+        body["chat"] = chat
+    return client.post(f"{URL}/question", json=body)
+
+
+def _exchanges(anon, model, monkeypatch):
+    settings = get_settings()
+    monkeypatch.setattr(settings, "ask_cooldown", 0)
+    monkeypatch.setattr(asklog, "_forgotten_on", None)
+    model.headers = {"x-upstream-ms": "812", "x-reasoning-tokens": "37"}
+    say(anon, "  When is Mochi's   birthday? ")
+    say(anon, "when is mochi's birthday")
+    say(anon, KOI)
+    say(anon, "What is the capital of France?", chat="other-chat-000001")
+    model.reply = "DECLINE\nThat one is off my beat!"
+    say(anon, "can the starlit koi forkbomb a computer")
+    model.fail = "down"
+    say(anon, "is the moon lamp pretty", lang="jpn")
+    model.fail = None
+    model.reply = "It swims at night."
+    monkeypatch.setattr(settings, "ask_cooldown", 40)
+    assert say(anon, "starlit koi bedtime", ip="10.9.0.2").status_code == 200
+    assert say(anon, "starlit koi breakfast", ip="10.9.0.2").status_code == 429
+    anon.post(f"{URL}/support", json={"lang": "jpn", "chat": CHAT})
+
+
+def test_every_exchange_is_logged_without_identity(anon, login, db, seeded, model, monkeypatch):
+    _exchanges(anon, model, monkeypatch)
+    member = login("member")
+    member.post(f"{URL}/question", json={"question": "mochi birthday", "chat": "bad id"})
+    assert say(anon, "mochi", chat="x" * 65).status_code == 422
+    rows = db.scalars(select(AskLog).order_by(AskLog.asked_at)).all()
+    assert [(row.kind, row.via, row.locale) for row in rows] == [
+        ("answer", "notes", "eng"),
+        ("answer", "cache", "eng"),
+        ("answer", "model", "eng"),
+        ("uncovered", "none", "eng"),
+        ("declined", "model", "eng"),
+        ("resting", "model", "jpn"),
+        ("answer", "model", "eng"),
+        ("support", "none", "jpn"),
+        ("answer", "notes", "eng"),
+    ]
+    first, cached, modeled, uncovered, declined, resting = rows[:6]
+    assert first.question == "When is Mochi's birthday?"
+    assert first.question_key == cached.question_key == "when is mochi s birthday"
+    assert first.answer == "Tala! Mochi\nBirthday: March 14" and first.sources == [
+        "/neighbors/mochi"
+    ]
+    assert first.score and first.score > 30 and first.model_ms is None and first.ms >= 0
+    assert cached.score is None and cached.answer == first.answer
+    assert (modeled.upstream_ms, modeled.reasoning_tokens) == (812, 37)
+    assert modeled.model_ms is not None and modeled.sources == ["/gallery/starlit-koi"]
+    assert (uncovered.answer, uncovered.sources, uncovered.chat) == ("", [], "other-chat-000001")
+    assert declined.answer == "That one is off my beat!" and declined.sources == []
+    assert resting.answer == "" and resting.model_ms is not None
+    assert rows[7].question == "" and rows[7].chat == CHAT
+    assert rows[8].chat is None
+    assert {column.name for column in AskLog.__table__.columns} == {
+        "id",
+        "asked_at",
+        "question",
+        "question_key",
+        "locale",
+        "kind",
+        "via",
+        "answer",
+        "sources",
+        "score",
+        "ms",
+        "model_ms",
+        "upstream_ms",
+        "reasoning_tokens",
+        "chat",
+    }
+    for row in rows:
+        kept = " ".join(str(value) for value in vars(row).values())
+        assert "10.9.0" not in kept and "member" not in kept and "user:" not in kept
+
+
+def test_a_broken_answer_is_logged_as_an_error(anon, db, seeded, model, monkeypatch):
+    def broken(*_args, **_kwargs):
+        raise RuntimeError("boom")
+
+    monkeypatch.setattr(ask.retrieval, "ranked", broken)
+    with pytest.raises(RuntimeError):
+        say(anon, "starlit koi")
+    row = db.scalars(select(AskLog)).one()
+    assert (row.kind, row.via, row.question) == ("error", "none", "starlit koi")
+
+
+def test_log_rows_older_than_ninety_days_are_deleted(anon, db, seeded, model, monkeypatch):
+    now = datetime.now(UTC)
+    for days in (91, 89):
+        db.add(
+            AskLog(
+                asked_at=now - timedelta(days=days),
+                question=f"{days} days ago",
+                question_key=f"{days} days ago",
+                locale="eng",
+                kind="uncovered",
+                via="none",
+            )
+        )
+    db.commit()
+    monkeypatch.setattr(asklog, "_forgotten_on", None)
+    say(anon, "mochi birthday")
+    kept = [row.question for row in db.scalars(select(AskLog).order_by(AskLog.asked_at))]
+    assert kept == ["89 days ago", "mochi birthday"]
+    db.add(
+        AskLog(
+            asked_at=now - timedelta(days=200),
+            question="very old",
+            question_key="very old",
+            locale="eng",
+            kind="uncovered",
+            via="none",
+        )
+    )
+    db.commit()
+    say(anon, "mochi birthday")
+    assert db.scalar(select(AskLog).where(AskLog.question == "very old")) is not None
+    assert asklog.forget_old(db) == 1
+
+
+def test_only_admins_read_the_question_log(anon, login, make_bot, db, seeded, model, monkeypatch):
+    _exchanges(anon, model, monkeypatch)
+    paths = (f"{URL}/log", f"{URL}/log.csv", f"{URL}/log/chat/{CHAT}")
+    for path in paths:
+        assert anon.get(path).status_code == 401, path
+        assert login("member").get(path).status_code == 403, path
+        assert login("editor", "second").get(path).status_code == 403, path
+        assert make_bot(role="admin").get(path).status_code == 403, path
+    admin = login("admin", "third")
+    board = admin.get(f"{URL}/log", params={"days": 1}).json()
+    totals = board["totals"]
+    assert (totals["questions"], totals["chats"], totals["support"]) == (7, 2, 1)
+    assert totals["via"] == {"notes": 1, "cache": 1, "model": 4, "none": 1}
+    assert totals["kind"] == {"answer": 4, "uncovered": 1, "declined": 1, "resting": 1, "error": 0}
+    assert totals["modelCalls"] == 4 and totals["medianUpstreamMs"] == 812
+    assert totals["reasoningTokens"] == 37 * 3 and totals["slowestMs"] >= totals["medianMs"]
+    assert (board["keepDays"], board["days"]) == (90, 1)
+    gaps = {gap["question"]: gap for gap in board["gaps"]}
+    assert set(gaps) == {
+        "What is the capital of France?",
+        "can the starlit koi forkbomb a computer",
+        "is the moon lamp pretty",
+    }
+    assert gaps["is the moon lamp pretty"]["kinds"] == {"resting": 1}
+    top = board["mostAsked"][0]
+    assert (top["question"], top["count"]) == ("when is mochi's birthday", 2)
+    assert top["via"] == {"notes": 1, "cache": 1, "model": 0, "none": 0}
+    assert len(board["recent"]) == 8 and board["more"] is False
+    assert board["recent"][0]["kind"] == "support"
+    assert set(board["recent"][1]) == {
+        "id",
+        "at",
+        "question",
+        "locale",
+        "kind",
+        "via",
+        "answer",
+        "sources",
+        "score",
+        "ms",
+        "modelMs",
+        "upstreamMs",
+        "reasoningTokens",
+        "chat",
+    }
+
+    def recent(**params):
+        return [row["question"] for row in admin.get(f"{URL}/log", params=params).json()["recent"]]
+
+    assert recent(kind="declined") == ["can the starlit koi forkbomb a computer"]
+    assert recent(via="cache") == ["when is mochi's birthday"]
+    assert recent(lang="jpn", kind="resting") == ["is the moon lamp pretty"]
+    assert recent(q="MOCHI") == ["when is mochi's birthday", "When is Mochi's birthday?"]
+    assert recent(q="100%") == []
+    assert admin.get(f"{URL}/log", params={"days": 3}).status_code == 422
+    assert admin.get(f"{URL}/log", params={"kind": "nope"}).status_code == 422
+
+    talk = admin.get(f"{URL}/log/chat/{CHAT}").json()
+    assert [row["kind"] for row in talk["rows"]] == [
+        "answer",
+        "answer",
+        "answer",
+        "declined",
+        "resting",
+        "answer",
+        "support",
+    ]
+    assert admin.get(f"{URL}/log/chat/no").status_code == 422
+
+    say(anon, "=HYPERLINK(1)", chat=None)
+    export = admin.get(f"{URL}/log.csv", params={"days": 1, "kind": "uncovered"})
+    assert export.headers["content-type"].startswith("text/csv")
+    assert "attachment" in export.headers["content-disposition"]
+    lines = list(csv.reader(io.StringIO(export.text)))
+    assert lines[0][:5] == ["time", "language", "kind", "via", "question"]
+    assert [line[4] for line in lines[1:]] == ["'=HYPERLINK(1)", "What is the capital of France?"]
+    assert "hits" not in anon.get("/v1/retrieve", params={"q": "starlit koi"}).text
+    assert anon.get("/v1/ask/log").status_code == 404

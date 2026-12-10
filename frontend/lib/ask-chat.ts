@@ -2,6 +2,14 @@ import { isSitePath, safeSources, type AskReply, type AskSource } from "./ask-si
 
 export const CHAT_KEEP = 20;
 export const CHAT_STORAGE_KEY = "mp-ask-thread";
+export const CHAT_ID_STORAGE_KEY = "mp-ask-chat";
+const CHAT_ID = /^[A-Za-z0-9_-]{8,40}$/;
+
+export function chatId(saved: string | null, make: () => string): string | null {
+  if (saved && CHAT_ID.test(saved)) return saved;
+  const fresh = make();
+  return CHAT_ID.test(fresh) ? fresh : null;
+}
 export const POOL_KINDS = ["gifts", "where", "ingredients"] as const;
 export type PoolKind = (typeof POOL_KINDS)[number];
 export const FIXED_STARTERS = ["dough", "howTo"] as const;

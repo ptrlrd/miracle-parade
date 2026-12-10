@@ -291,8 +291,18 @@ def model_request(
     }
 
 
-def call_model(question: str, chunks: list[retrieval.Chunk], locale: str) -> str:
+def _whole(value: str | None) -> int | None:
+    return int(value) if value and value.isdigit() and len(value) <= 9 else None
+
+
+def call_model(
+    question: str,
+    chunks: list[retrieval.Chunk],
+    locale: str,
+    trace: dict[str, Any] | None = None,
+) -> str:
     settings = get_settings()
+    started = time.monotonic()
     headers = {"content-type": "application/json"}
     if settings.ask_key:
         headers["authorization"] = f"Bearer {settings.ask_key}"
@@ -303,10 +313,16 @@ def call_model(question: str, chunks: list[retrieval.Chunk], locale: str) -> str
             headers=headers,
             timeout=settings.ask_timeout,
         )
+        if trace is not None:
+            trace["upstream_ms"] = _whole(response.headers.get("x-upstream-ms"))
+            trace["reasoning_tokens"] = _whole(response.headers.get("x-reasoning-tokens"))
         response.raise_for_status()
         content = response.json()["choices"][0]["message"]["content"]
     except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError) as wrong:
         raise ModelError(wrong.__class__.__name__) from wrong
+    finally:
+        if trace is not None:
+            trace["model_ms"] = round((time.monotonic() - started) * 1000)
     if not isinstance(content, str) or not content.strip():
         raise ModelError("empty answer")
     return content
@@ -435,7 +451,14 @@ def _reply(
     }
 
 
-def answer(session: Session, question: str, locale: str, visitor: str) -> dict[str, Any]:
+def answer(
+    session: Session,
+    question: str,
+    locale: str,
+    visitor: str,
+    trace: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    trace = trace if trace is not None else {}
     asked = clean_question(question)
     key = normalize(asked)
     if not key:
@@ -452,6 +475,7 @@ def answer(session: Session, question: str, locale: str, visitor: str) -> dict[s
         return _reply("answer", row.answer, list(row.sources or []), cached=True, via="cache")
     ranked = retrieval.ranked(session, asked, locale)
     found = [chunk for chunk, _score in ranked.picked]
+    trace["score"] = max((score for _chunk, score in ranked.picked), default=None)
     if not found:
         _remember(session, key, locale, answer="", sources=[], covered=False, version=version)
         return _reply("uncovered", UNCOVERED, [])
@@ -493,7 +517,7 @@ def answer(session: Session, question: str, locale: str, visitor: str) -> dict[s
         return _reply("wait", "", [], wait=left)
     start_cooldown(visitor)
     try:
-        kind, text = read_reply(call_model(asked, found, locale))
+        kind, text = read_reply(call_model(asked, found, locale, trace))
     except ModelError as wrong:
         logger.warning("ask model failed: %s", wrong)
         return _reply("resting", RESTING, sources, wait=cooldown())

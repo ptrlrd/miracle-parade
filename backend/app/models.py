@@ -8,6 +8,7 @@ from sqlalchemy import (
     CheckConstraint,
     Date,
     DateTime,
+    Float,
     ForeignKey,
     Index,
     Integer,
@@ -335,6 +336,32 @@ class AskedQuestion(Base):
     )
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     last_asked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class AskLog(Base):
+    __tablename__ = "ask_log"
+    __table_args__ = (
+        Index("ix_ask_log_asked_at", "asked_at"),
+        Index("ix_ask_log_chat", "chat"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=_uuid)
+    asked_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    question: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    question_key: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    locale: Mapped[str] = mapped_column(Text)
+    kind: Mapped[str] = mapped_column(Text)
+    via: Mapped[str] = mapped_column(Text, default="none", server_default=text("'none'"))
+    answer: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    sources: Mapped[list[str]] = mapped_column(
+        JSONB, default=list, server_default=text("'[]'::jsonb")
+    )
+    score: Mapped[float | None] = mapped_column(Float)
+    ms: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
+    model_ms: Mapped[int | None] = mapped_column(Integer)
+    upstream_ms: Mapped[int | None] = mapped_column(Integer)
+    reasoning_tokens: Mapped[int | None] = mapped_column(Integer)
+    chat: Mapped[str | None] = mapped_column(Text)
 
 
 class MarketListing(Base):
