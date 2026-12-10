@@ -213,7 +213,7 @@ def test_an_answer_carries_server_side_sources(anon, db, seeded, model):
         "You are Trixie, the intern newscaster"
     )
     assert "using only the background on the game and the numbered" in system
-    assert "stated in the excerpts or the background" in system and system.count("\n") == 12
+    assert "stated in the excerpts or the background" in system and system.count("\n") == 13
     user = request["messages"][1]["content"]
     assert "Starlit Koi (/gallery/starlit-koi)" in user
     assert user.startswith(
@@ -1659,10 +1659,10 @@ def test_crops_answer_what_they_count_as_and_classes_list_their_members(anon, db
         (
             "what counts as a red vegetable",
             "eng",
-            "Tala! Red Vegetable\nCounts as: Sun Tomato, Fire Pepper",
+            "Tala! Red Vegetable: 2\nSun Tomato, Fire Pepper",
         ),
-        ("red vegetable", "eng", "Tala! Red Vegetable\nCounts as: Sun Tomato, Fire Pepper"),
-        ("赤い野菜は何？", "jpn", "タラ～ン！ 赤い野菜\n食材の分類: Sun Tomato, Fire Pepper"),
+        ("red vegetable", "eng", "Tala! Red Vegetable: 2\nSun Tomato, Fire Pepper"),
+        ("赤い野菜は何？", "jpn", "タラ～ン！ 赤い野菜: 2\nSun Tomato, Fire Pepper"),
     ]
     for at, (question, lang, expected) in enumerate(asked):
         body = put(anon, question, lang=lang, ip=f"10.11.0.{at}").json()
@@ -1717,3 +1717,56 @@ def test_the_seeded_redeem_codes_are_a_dataset_and_answerable(anon, db, seeded):
     assert {"/guides/redeem-codes", "/data/redeem-codes"} <= set(found)
     hits = retrieval.retrieve(db, "what does the code EB6BZW2FK4YV give", "eng")
     assert any("Sea Whistle" in chunk.text for chunk, _score in hits)
+
+
+def test_whole_kinds_and_classes_are_counted_and_listed_for_free(anon, db, seeded, model):
+    _guide(db, "cooking-basics", "Cooking Basics", "## Pots\n\nEvery dish starts in a pot.")
+    db.commit()
+    names = lambda kind: [e["name"]["eng"] for e in anon.get(f"/v1/{kind}").json()]  # noqa: E731
+    neighbors = names("neighbor")
+    fish = [e["name"]["eng"] for e in anon.get("/v1/critter").json() if e["category"] == "fish"]
+    recipes = names("recipe")
+    asked = [
+        ("how many neighbors are there list their names", "Neighbors", neighbors, "/neighbors"),
+        ("list the neighbors", "Neighbors", neighbors, "/neighbors"),
+        ("How many neighbor are there?", "Neighbors", neighbors, "/neighbors"),
+        ("how many fish are there", "Fish", fish, "/gallery?type=fish"),
+        ("names of all the recipes", "Recipes", recipes, "/recipes"),
+        ("what guides are there", "Guides", names("guide"), "/guides"),
+    ]
+    for at, (question, title, members, path) in enumerate(asked):
+        body = put(anon, question, ip=f"10.12.0.{at}").json()
+        assert (body["kind"], body["via"], body["cooldown"]) == ("answer", "notes", 0), question
+        lines = body["answer"].split("\n")
+        assert lines[0] == f"Tala! {title}: {len(members)}", question
+        assert lines[1] == ", ".join(members), question
+        assert body["sources"] == [{"title": title, "href": path}], question
+    assert model.calls == []
+    assert "Void Ray" not in put(anon, "list every creature", ip="10.12.1.1").json()["answer"]
+    again = put(anon, "List the neighbors", ip="10.12.1.2").json()
+    assert (again["via"], again["cached"]) == ("cache", True)
+
+    model.reply = "My notes do not list that."
+    for at, question in enumerate(
+        [
+            "how many neighbors can I have on my planet",
+            "where do I find fish",
+            "what do the neighbors like",
+            "guide to cooking",
+        ]
+    ):
+        assert put(anon, question, ip=f"10.12.2.{at}").json()["via"] != "notes", question
+    sent = model.calls[-1]["json"]["messages"][1]["content"]
+    assert f"Neighbors: {len(neighbors)}" in sent and "Miracle Parade: " in sent
+
+
+def test_answers_never_carry_long_dashes(anon, seeded, model):
+    assert "em dashes" in ask.SYSTEM_PROMPT
+    assert ask.tidy_answer("Bond runs 1\u20138 \u2014 stay tuned\u2014more soon") == (
+        "Bond runs 1-8, stay tuned, more soon"
+    )
+    assert ask.tidy_answer("\u2014 Tala!\nA \u2013 B") == "Tala!\nA, B"
+    model.reply = "ANSWER\nShe loves koi \u2014 truly."
+    assert (
+        put(anon, "what does mochi think of koi ponds").json()["answer"] == "She loves koi, truly."
+    )

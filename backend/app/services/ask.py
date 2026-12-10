@@ -17,7 +17,7 @@ from app.config import Settings, get_settings
 from app.db import SessionLocal
 from app.models import AskedQuestion, Entity
 from app.serialize import public_condition, public_payloads
-from app.services import notes, retrieval
+from app.services import catalog, notes, retrieval
 from app.services.editing import Actor, Invalid
 from app.services.stats import require_admin
 
@@ -70,7 +70,8 @@ SYSTEM_PROMPT = (
     "10. Begin your reply with a line that holds one word and nothing else: ANSWER when you answer "
     "the question, UNCOVERED when the excerpts and the background hold nothing relevant, or "
     "DECLINE when the question is not about Petit Planet or asks for something you will not do. "
-    "Write the reply itself on the lines after it."
+    "Write the reply itself on the lines after it.\n"
+    "11. Never use em dashes or en dashes. Use commas or periods instead."
 )
 BACKGROUND = " ".join(
     (Path(__file__).parent.parent / "ask_background.txt").read_text(encoding="utf-8").split()
@@ -86,6 +87,9 @@ ADDRESS = re.compile(
 )
 SITE_PATH = re.compile(r"/[a-z0-9][a-z0-9/_-]{0,200}")
 REMOVED = "[link removed]"
+RANGE_DASH = re.compile(r"(?<=\d)\s*[\u2012-\u2015]\s*(?=\d)")
+LEADING_DASH = re.compile(r"(?m)^\s*[\u2012-\u2015]\s*")
+DASH = re.compile(r"\s*[\u2012-\u2015]\s*")
 MARKED = re.compile(
     r"\s*[\[(*#`]{0,3}\s*(?:(ANSWER|UNCOVERED|DECLINED?)(?![A-Za-z])"
     r"|(?i:(answer|uncovered|declined?))(?=\s*[\])*`]{0,3}\s*(?:[:\n]|$)))[\s\])*`:.\-]*"
@@ -245,6 +249,7 @@ def tidy_answer(text: str) -> str:
     text = TAG.sub("", text.replace("\r", ""))
     text = MARKDOWN_LINK.sub(linked, text)
     text = ADDRESS.sub(bare, text)
+    text = DASH.sub(", ", LEADING_DASH.sub("", RANGE_DASH.sub("-", text)))
     lines = [" ".join(line.split()) for line in text.split("\n")]
     kept = [line for at, line in enumerate(lines) if line or (at and lines[at - 1])]
     cleaned = "\n".join(kept).strip()
@@ -473,6 +478,21 @@ def answer(
         if row.via in ASIDE:
             return _reply(row.via, row.answer, [], cached=True, via="cache")
         return _reply("answer", row.answer, list(row.sources or []), cached=True, via="cache")
+    listing = catalog.answer(session, asked, locale)
+    if listing is not None:
+        listed, page = tidy_answer(listing[0]), [listing[1]]
+        _remember(
+            session,
+            key,
+            locale,
+            answer=listed,
+            sources=page,
+            covered=True,
+            version=version,
+            via="notes",
+            counted="notes",
+        )
+        return _reply("answer", listed, page, via="notes")
     ranked = retrieval.ranked(session, asked, locale)
     found = [chunk for chunk, _score in ranked.picked]
     trace["score"] = max((score for _chunk, score in ranked.picked), default=None)
@@ -517,7 +537,8 @@ def answer(
         return _reply("wait", "", [], wait=left)
     start_cooldown(visitor)
     try:
-        kind, text = read_reply(call_model(asked, found, locale, trace))
+        told = _with_site_facts(session, found, locale)
+        kind, text = read_reply(call_model(asked, told, locale, trace))
     except ModelError as wrong:
         logger.warning("ask model failed: %s", wrong)
         return _reply("resting", RESTING, sources, wait=cooldown())
@@ -540,6 +561,13 @@ def answer(
     return _reply(kind, text, sources, wait=cooldown(), via="model")
 
 
+def _with_site_facts(
+    session: Session, found: list[retrieval.Chunk], locale: str
+) -> list[retrieval.Chunk]:
+    facts = retrieval.site_facts(session, locale)
+    return found if facts is None or facts in found else [*found, facts]
+
+
 def needs_warming(session: Session) -> bool:
     return enabled() and _warmed_version != answer_version(session)
 
@@ -560,6 +588,19 @@ def warm_popular() -> None:
                 .limit(WARM_QUESTIONS)
             ).all()
             for row in stale:
+                listing = catalog.answer(session, row.question_key, row.locale)
+                if listing is not None:
+                    _store(
+                        row,
+                        answer=tidy_answer(listing[0]),
+                        sources=[listing[1]],
+                        covered=True,
+                        version=version,
+                        via="notes",
+                        mark=None,
+                    )
+                    session.commit()
+                    continue
                 ranked = retrieval.ranked(session, row.question_key, row.locale)
                 found = [chunk for chunk, _score in ranked.picked]
                 if not found:
@@ -584,7 +625,8 @@ def warm_popular() -> None:
                     session.commit()
                     continue
                 try:
-                    kind, text = read_reply(call_model(row.question_key, found, row.locale))
+                    told = _with_site_facts(session, found, row.locale)
+                    kind, text = read_reply(call_model(row.question_key, told, row.locale))
                 except ModelError as wrong:
                     logger.warning("ask warm-up stopped: %s", wrong)
                     return

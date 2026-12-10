@@ -66,7 +66,7 @@ STOPWORD_LIST = (
     "và là của ở đâu khi nào ai tôi có thể cho với một cái "
     "и в на что где как когда кто я мой моя это для с по у ли не можно есть"
 )
-TITLE_WEIGHT = {"guide": 4.0, "news": 4.0, "calendar": 3.0, "table": 3.0}
+TITLE_WEIGHT = {"guide": 4.0, "news": 4.0, "calendar": 3.0, "table": 3.0, "list": 4.0}
 ENTRY_TITLE_WEIGHT = 5.0
 ROW_TITLE_WEIGHT = 1.5
 OWN_NAME_BONUS = 30.0
@@ -444,6 +444,15 @@ def _loose_chunks(loose: dict[str, Any], locale: str) -> list[tuple[Chunk, list[
     return found
 
 
+def _list_chunks(payloads: list[dict[str, Any]], locale: str) -> list[tuple[Chunk, list[str]]]:
+    from app.services import catalog
+
+    return [
+        (Chunk("list", title, path, _clip(text)), [])
+        for title, path, text in catalog.passages(payloads, locale)
+    ]
+
+
 def _build_corpus(source: _Source, locale: str) -> Corpus:
     names = source.names
     corpus = Corpus([], {}, {}, {})
@@ -454,6 +463,7 @@ def _build_corpus(source: _Source, locale: str) -> Corpus:
     for table in source.tables:
         pairs.extend(_table_chunks(table, locale, facts))
     pairs.extend(_loose_chunks(source.loose, locale))
+    pairs.extend(_list_chunks(source.payloads, locale))
     tables_seen: set[str] = set()
     for chunk, known in pairs:
         at = len(corpus.chunks)
@@ -503,6 +513,13 @@ def _load(session: Session, version: str) -> _Source:
 def entry(session: Session, entry_id: str) -> dict[str, Any] | None:
     corpus_for(session, DEFAULT_LOCALE)
     return _source.by_id.get(entry_id) if _source else None
+
+
+def site_facts(session: Session, locale: str) -> Chunk | None:
+    corpus = corpus_for(session, locale)
+    return next(
+        (chunk for chunk in corpus.chunks if chunk.kind == "list" and chunk.path == "/"), None
+    )
 
 
 def entries(session: Session) -> list[dict[str, Any]]:
