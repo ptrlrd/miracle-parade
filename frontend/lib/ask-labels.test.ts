@@ -19,6 +19,8 @@ const FIELDS: Record<string, string[]> = {
   materials: ["browse.labels.materials", "crafting.materials"],
   where: ["browse.labels.where", "detail.where", "detail.acquisition.critter", "askSite.starters.where"],
   ingredients: ["askSite.starters.ingredients"],
+  creatureClass: ["detail.countsAs"],
+  cooksInto: ["relation.cooksInto"],
 };
 
 function message(locale: string, path: string): string {

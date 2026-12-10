@@ -246,7 +246,9 @@
     "containedIn": "Si trova in",
     "onIslets": "Si trova sulle Isolette",
     "encounterAt": "Isoletta dell'incontro",
-    "worksWith": "Lavora con"
+    "worksWith": "Lavora con",
+    "cooksInto": "Piatti in cui si può usare",
+    "cookedWith": "Creature adatte"
   },
   "changeType": {
     "added": "Aggiunta",
@@ -675,7 +677,8 @@
       "status": "Stato",
       "cost": "Costo",
       "pieceCount": "Pezzi",
-      "pieceList": "Pezzi del set"
+      "pieceList": "Pezzi del set",
+      "countsAs": "Conta come"
     },
     "showMore": "Mostra altri ({count} rimasti)"
   },
@@ -825,7 +828,8 @@
     "view3d": "Vedi in 3D",
     "viewPicture": "Torna all'immagine",
     "tryOn": "Provalo",
-    "openStudio": "Apri nello studio dei completi"
+    "openStudio": "Apri nello studio dei completi",
+    "countsAs": "Conta come"
   },
   "plate": {
     "found": "Trovato",

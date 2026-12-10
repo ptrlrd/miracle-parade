@@ -667,6 +667,7 @@ def test_entity_shape_and_value_merge(anon, seeded):
         "rarity": {"game": 3, "value": 3},
         "sellPrice": {"game": 450, "value": 450},
         "spawn": koi["spawn"],
+        "cooksInto": [],
         "extra": [],
     }
     melon = anon.get("/api/crop/moon-melon").json()

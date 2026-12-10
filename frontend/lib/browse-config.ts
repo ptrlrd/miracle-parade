@@ -14,6 +14,7 @@ import type { MarkGlyphName } from "@/app/components/ui";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import type { Messages } from "@/i18n/messages";
 import { entityHref, type RouteSegment } from "@/lib/entity-links";
+import { creatureClassName, typeWithClass } from "@/lib/creature-class";
 import { localize } from "@/lib/localize";
 import { artSource } from "@/lib/placeholder-art";
 import {
@@ -278,6 +279,17 @@ function galleryTypeLabel(type: GalleryType, ctx: BrowseContext): string {
     : ctx.t(`critterCategory.${type}`);
 }
 
+function galleryClassOptions(ctx: BrowseContext, entities: readonly GalleryEntity[]): BrowseOption[] {
+  const named = new Map<string, string>();
+  for (const e of entities) {
+    const name = creatureClassName(e, ctx.locale);
+    if (e.kind === "critter" && e.classKey && name) named.set(e.classKey, name);
+  }
+  return [...named]
+    .map(([value, label]) => ({ value, label }))
+    .sort((a, b) => a.label.localeCompare(b.label, HTML_LANG[ctx.locale]));
+}
+
 function gallerySeasons(e: GalleryEntity): Season[] {
   if (e.kind === "crop") return e.seasons;
   if (e.kind === "forage") return e.seasons ?? [...SEASONS];
@@ -319,6 +331,12 @@ const gallery: DirectoryDef<GalleryEntity> = {
       values: (e) => [galleryType(e)],
     },
     {
+      key: "class",
+      label: "countsAs",
+      options: galleryClassOptions,
+      values: (e) => (e.kind === "critter" && e.classKey ? [e.classKey] : []),
+    },
+    {
       key: "rarity",
       label: "rarity",
       options: () => RARITIES.map((r) => ({ value: String(r), label: String(r), rarity: r })),
@@ -351,7 +369,7 @@ const gallery: DirectoryDef<GalleryEntity> = {
     {
       key: "type",
       label: "type",
-      value: (e, ctx) => tags(galleryTypeLabel(galleryType(e), ctx)),
+      value: (e, ctx) => tags(typeWithClass(e, galleryTypeLabel(galleryType(e), ctx), ctx.locale)),
     },
     {
       key: "rarity",
@@ -424,7 +442,10 @@ const gallery: DirectoryDef<GalleryEntity> = {
   ],
   rarity: (e) => (e.kind === "critter" ? e.rarity.value : undefined),
   hours: galleryHours,
-  keywords: (e, ctx) => [galleryTypeLabel(galleryType(e), ctx)],
+  keywords: (e, ctx) => [
+    galleryTypeLabel(galleryType(e), ctx),
+    ...[creatureClassName(e, ctx.locale)].filter((name): name is string => name !== null),
+  ],
 };
 
 const furniture: DirectoryDef<Furniture> = {

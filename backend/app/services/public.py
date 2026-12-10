@@ -39,6 +39,7 @@ BACKLINK_RELATIONS = (
     "onIslets",
     "encounterAt",
     "worksWith",
+    "cookedWith",
 )
 
 
@@ -204,6 +205,7 @@ def backlinks(session: Session, kind: str, key: str) -> list[dict[str, Any]]:
         ),
         "encounterAt": (("islet",), d["neighbor"].contains(ref)),
         "worksWith": (("neighbor",), _works_with(session, key, ref)),
+        "cookedWith": (("critter",), d["cooksInto"].contains([ref])),
     }
     groups = []
     for relation in BACKLINK_RELATIONS:

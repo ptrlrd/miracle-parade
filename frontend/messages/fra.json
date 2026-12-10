@@ -246,7 +246,9 @@
     "containedIn": "Se trouve dans",
     "onIslets": "Se trouve sur les îlots",
     "encounterAt": "Îlot de rencontre",
-    "worksWith": "Travaille avec"
+    "worksWith": "Travaille avec",
+    "cooksInto": "Plats où l'utiliser",
+    "cookedWith": "Créatures qui conviennent"
   },
   "changeType": {
     "added": "Ajouté",
@@ -675,7 +677,8 @@
       "status": "Statut",
       "cost": "Coût",
       "pieceCount": "Pièces",
-      "pieceList": "Pièces de l'ensemble"
+      "pieceList": "Pièces de l'ensemble",
+      "countsAs": "Compte comme"
     },
     "showMore": "Afficher plus ({count} restants)"
   },
@@ -825,7 +828,8 @@
     "view3d": "Voir en 3D",
     "viewPicture": "Revenir à l'image",
     "tryOn": "Essayer",
-    "openStudio": "Ouvrir dans le studio de tenues"
+    "openStudio": "Ouvrir dans le studio de tenues",
+    "countsAs": "Compte comme"
   },
   "plate": {
     "found": "Trouvé",

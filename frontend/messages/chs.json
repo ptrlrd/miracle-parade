@@ -246,7 +246,9 @@
     "containedIn": "可从这里获得",
     "onIslets": "出现的星屿",
     "encounterAt": "邂逅星屿",
-    "worksWith": "搭档"
+    "worksWith": "搭档",
+    "cooksInto": "可用于这些料理",
+    "cookedWith": "可用的生物"
   },
   "changeType": {
     "added": "新增",
@@ -675,7 +677,8 @@
       "status": "状态",
       "cost": "消耗",
       "pieceCount": "件数",
-      "pieceList": "套组内容"
+      "pieceList": "套组内容",
+      "countsAs": "食材类别"
     },
     "showMore": "显示更多（还有 {count} 项）"
   },
@@ -825,7 +828,8 @@
     "view3d": "3D 查看",
     "viewPicture": "返回图片",
     "tryOn": "试穿",
-    "openStudio": "在穿搭工坊中打开"
+    "openStudio": "在穿搭工坊中打开",
+    "countsAs": "食材类别"
   },
   "plate": {
     "found": "已找到",

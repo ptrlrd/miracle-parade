@@ -441,7 +441,9 @@
     "containedIn": "Comes in",
     "onIslets": "Found on islets",
     "encounterAt": "Encounter islet",
-    "worksWith": "Works with"
+    "worksWith": "Works with",
+    "cooksInto": "Dishes it can go in",
+    "cookedWith": "Creatures that fit"
   },
   "changeType": {
     "added": "Added",
@@ -870,7 +872,8 @@
       "status": "Status",
       "cost": "Costs",
       "pieceCount": "Pieces",
-      "pieceList": "Pieces in the set"
+      "pieceList": "Pieces in the set",
+      "countsAs": "Counts as"
     },
     "showMore": "Show more ({count} left)"
   },
@@ -1020,7 +1023,8 @@
     "view3d": "View in 3D",
     "viewPicture": "Back to picture",
     "tryOn": "Try it on",
-    "openStudio": "Open in the outfit studio"
+    "openStudio": "Open in the outfit studio",
+    "countsAs": "Counts as"
   },
   "plate": {
     "found": "Found",

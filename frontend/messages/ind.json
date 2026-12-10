@@ -246,7 +246,9 @@
     "containedIn": "Terdapat dalam",
     "onIslets": "Ditemukan di Islet",
     "encounterAt": "Islet pertemuan",
-    "worksWith": "Bekerja dengan"
+    "worksWith": "Bekerja dengan",
+    "cooksInto": "Hidangan yang bisa memakainya",
+    "cookedWith": "Makhluk yang cocok"
   },
   "changeType": {
     "added": "Ditambahkan",
@@ -675,7 +677,8 @@
       "status": "Status",
       "cost": "Biaya",
       "pieceCount": "Jumlah item",
-      "pieceList": "Item dalam set"
+      "pieceList": "Item dalam set",
+      "countsAs": "Dihitung sebagai"
     },
     "showMore": "Tampilkan lagi (sisa {count})"
   },
@@ -825,7 +828,8 @@
     "view3d": "Lihat dalam 3D",
     "viewPicture": "Kembali ke gambar",
     "tryOn": "Coba pakai",
-    "openStudio": "Buka di studio pakaian"
+    "openStudio": "Buka di studio pakaian",
+    "countsAs": "Dihitung sebagai"
   },
   "plate": {
     "found": "Ditemukan",

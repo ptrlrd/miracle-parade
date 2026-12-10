@@ -246,7 +246,9 @@
     "containedIn": "Viene en",
     "onIslets": "Se encuentra en los islastros",
     "encounterAt": "Islastro de encuentro",
-    "worksWith": "Trabaja con"
+    "worksWith": "Trabaja con",
+    "cooksInto": "Platos en los que sirve",
+    "cookedWith": "Criaturas que sirven"
   },
   "changeType": {
     "added": "Añadido",
@@ -675,7 +677,8 @@
       "status": "Estado",
       "cost": "Cuesta",
       "pieceCount": "Piezas",
-      "pieceList": "Piezas del conjunto"
+      "pieceList": "Piezas del conjunto",
+      "countsAs": "Cuenta como"
     },
     "showMore": "Mostrar más (quedan {count})"
   },
@@ -825,7 +828,8 @@
     "view3d": "Ver en 3D",
     "viewPicture": "Volver a la imagen",
     "tryOn": "Probártelo",
-    "openStudio": "Abrir en el estudio de conjuntos"
+    "openStudio": "Abrir en el estudio de conjuntos",
+    "countsAs": "Cuenta como"
   },
   "plate": {
     "found": "Encontrado",

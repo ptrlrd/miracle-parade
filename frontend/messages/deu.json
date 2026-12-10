@@ -246,7 +246,9 @@
     "containedIn": "Enthalten in",
     "onIslets": "Auf Sterneninseln zu finden",
     "encounterAt": "Sterneninsel der Begegnung",
-    "worksWith": "Arbeitet mit"
+    "worksWith": "Arbeitet mit",
+    "cooksInto": "Gerichte, in die es passt",
+    "cookedWith": "Passende Tiere"
   },
   "changeType": {
     "added": "Hinzugefügt",
@@ -675,7 +677,8 @@
       "status": "Status",
       "cost": "Kosten",
       "pieceCount": "Teile",
-      "pieceList": "Teile des Sets"
+      "pieceList": "Teile des Sets",
+      "countsAs": "Zählt als"
     },
     "showMore": "Mehr anzeigen (noch {count})"
   },
@@ -825,7 +828,8 @@
     "view3d": "In 3D ansehen",
     "viewPicture": "Zurück zum Bild",
     "tryOn": "Anprobieren",
-    "openStudio": "Im Outfit-Studio öffnen"
+    "openStudio": "Im Outfit-Studio öffnen",
+    "countsAs": "Zählt als"
   },
   "plate": {
     "found": "Gefunden",

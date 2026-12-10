@@ -1523,3 +1523,73 @@ def test_plurals_and_ing_forms_match_their_base_word():
     assert retrieval.tokens("Moss ring this") == ["moss", "ring"]
     assert retrieval.stem("geschenke") == "geschenke" and retrieval.stem("lirios") == "lirio"
     assert retrieval.tokens("ユリの育て方") == retrieval.tokens("ユリの育て方")
+
+
+def test_a_creature_answers_what_it_counts_as_and_what_it_cooks_into(anon, db, seeded, model):
+    dish = {"kind": "recipe", "id": "recipe.shell-congee"}
+    held = {"kind": "recipe", "id": "recipe.secret-platter"}
+    import_data(
+        db,
+        {
+            "format": 1,
+            "entities": [
+                {
+                    "key": "critter.thorny-oyster",
+                    "kind": "critter",
+                    "visibility": "public",
+                    "slug": "thorny-oyster",
+                    "name": {"eng": "Thorny Oyster", "jpn": "トゲガキ"},
+                    "game": {
+                        "category": "critter",
+                        "rarity": 3,
+                        "creatureClass": {"eng": "Shellfish", "jpn": "貝類"},
+                        "classKey": "shellfish",
+                        "cooksInto": [dish, held],
+                    },
+                },
+                {
+                    "key": dish["id"],
+                    "kind": "recipe",
+                    "visibility": "public",
+                    "slug": "shell-congee",
+                    "name": {"eng": "Shell Congee"},
+                },
+                {
+                    "key": held["id"],
+                    "kind": "recipe",
+                    "visibility": "held",
+                    "slug": "secret-platter",
+                    "name": {"eng": "Secret Platter"},
+                },
+            ],
+        },
+    )
+    db.commit()
+
+    for prefix in ("/api", "/v1"):
+        page = anon.get(f"{prefix}/critter/thorny-oyster").json()
+        assert page["creatureClass"] == {"eng": "Shellfish", "jpn": "貝類"}
+        assert (page["classKey"], page["cooksInto"]) == ("shellfish", [dish])
+    koi = anon.get("/v1/critter/starlit-koi").json()
+    assert "creatureClass" not in koi and koi["cooksInto"] == []
+    groups = anon.get("/api/recipe/recipe.shell-congee/backlinks").json()
+    assert [(g["relation"], [e["slug"] for e in g["entities"]]) for g in groups] == [
+        ("cookedWith", ["thorny-oyster"])
+    ]
+
+    asked = [
+        ("is the thorny oyster a shellfish", "eng", "Tala! Thorny Oyster\nCounts as: Shellfish"),
+        ("what does a thorny oyster count as", "eng", "Tala! Thorny Oyster\nCounts as: Shellfish"),
+        (
+            "what can I cook with a thorny oyster",
+            "eng",
+            "Tala! Thorny Oyster\nDishes it can go in: Shell Congee",
+        ),
+        ("トゲガキの食材の分類は？", "jpn", "タラ～ン！ トゲガキ\n食材の分類: 貝類"),
+    ]
+    for at, (question, lang, expected) in enumerate(asked):
+        body = put(anon, question, lang=lang, ip=f"10.9.0.{at}").json()
+        assert (body["via"], body["answer"]) == ("notes", expected), question
+    assert model.calls == []
+    model.reply = "My notes do not list that."
+    assert put(anon, "moon lamp recipe class", ip="10.9.1.1").json()["via"] != "notes"

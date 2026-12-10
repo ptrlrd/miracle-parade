@@ -333,6 +333,9 @@ KIND_FIELDS: dict[str, dict[str, FieldSpec]] = {
         "rarity": fact(one_of(1, 2, 3, 4, 5)),
         "sellPrice": fact(integer()),
         "spawn": plain(list_of(spawn_rule), default=[]),
+        "creatureClass": plain(localized),
+        "classKey": plain(string),
+        "cooksInto": plain(list_of(ref("recipe")), default=[]),
     },
     "crop": {
         "seasons": plain(seasons, default=[]),

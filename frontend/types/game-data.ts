@@ -122,6 +122,9 @@ export interface Critter extends EntityBase<"critter"> {
   rarity: Field<Rarity>;
   sellPrice: Field<number>;
   spawn: SpawnRule[];
+  creatureClass?: Localized;
+  classKey?: string;
+  cooksInto?: EntityRef<"recipe">[];
 }
 
 export interface Crop extends EntityBase<"crop"> {

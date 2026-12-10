@@ -6,6 +6,13 @@
       {
         "date": "2026-12-10",
         "title": {
+          "eng": "Fish and shore animals show what they count as in cooking (Shellfish, Crab, Freshwater Fish and so on), with the dishes they fit, and the gallery can filter by it"
+        },
+        "href": "/gallery?class=shellfish"
+      },
+      {
+        "date": "2026-12-10",
+        "title": {
           "eng": "New guide: a flower breeding cheat sheet with a planting layout and the three crosses to six final colors"
         },
         "href": "/guides/flower-breeding-cheat-sheet"

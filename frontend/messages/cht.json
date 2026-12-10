@@ -246,7 +246,9 @@
     "containedIn": "可從這裡取得",
     "onIslets": "出現的星嶼",
     "encounterAt": "邂逅星嶼",
-    "worksWith": "搭檔"
+    "worksWith": "搭檔",
+    "cooksInto": "可用於這些料理",
+    "cookedWith": "可用的生物"
   },
   "changeType": {
     "added": "新增",
@@ -675,7 +677,8 @@
       "status": "狀態",
       "cost": "消耗",
       "pieceCount": "件數",
-      "pieceList": "套組內容"
+      "pieceList": "套組內容",
+      "countsAs": "食材類別"
     },
     "showMore": "顯示更多（還有 {count} 個）"
   },
@@ -825,7 +828,8 @@
     "view3d": "以 3D 檢視",
     "viewPicture": "回到圖片",
     "tryOn": "試穿",
-    "openStudio": "在穿搭工作室中開啟"
+    "openStudio": "在穿搭工作室中開啟",
+    "countsAs": "食材類別"
   },
   "plate": {
     "found": "已找到",
