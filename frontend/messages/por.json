@@ -2694,5 +2694,20 @@
     "seeAll": "Ver todos os {count}",
     "relatedTitle": "Pratos parecidos com {name}",
     "atLeast": "Estes contam com certeza. A wiki ainda não lista o restante."
+  },
+  "codes": {
+    "title": "Todos os códigos",
+    "checked": "Lista verificada pela última vez em {date}",
+    "code": "Código",
+    "reward": "Recompensa",
+    "status": "Status",
+    "until": "Válido até",
+    "firstSeen": "Visto pela primeira vez",
+    "statuses": {
+      "active": "Ativo",
+      "unconfirmed": "Não confirmado",
+      "expired": "Expirado"
+    },
+    "noDate": "Não se sabe"
   }
 }

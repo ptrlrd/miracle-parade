@@ -1687,3 +1687,33 @@ def test_the_seeded_season_guide_answers_when_the_season_starts(db, seeded):
     assert guide["game"]["category"] == "events"
     assert "\u2014" not in guide["notes"]["eng"] and "\u2013" not in guide["notes"]["eng"]
     assert guide["notes"]["eng"].count("](") == guide["notes"]["eng"].count("](/")
+
+
+def test_the_seeded_redeem_codes_are_a_dataset_and_answerable(anon, db, seeded):
+    path = Path(__file__).parent.parent / "seed" / "guides.json"
+    _guide(
+        db, "redeem-codes", "Redeem Codes", "- [PTPL1204](https://example.org/redeem?code=PTPL1204)"
+    )
+    db.commit()
+    import_data(db, json.loads(path.read_text(encoding="utf-8")))
+    db.commit()
+    table = anon.get("/v1/datasets/redeem-codes").json()
+    rows = table["sections"][0]["rows"]
+    assert [column["key"] for column in table["sections"][0]["columns"]][:3] == [
+        "code",
+        "reward",
+        "status",
+    ]
+    assert len({row["code"] for row in rows}) == len(rows) >= 13
+    assert all(row["state"] in ("official", "reported") and row["checked"] for row in rows)
+    assert {row["code"] for row in rows if row["state"] == "official"} == {
+        "EB6BZW2FK4YV",
+        "CUPTPL1204",
+    }
+    live = anon.get("/v1/guide/redeem-codes").json()
+    assert live["slug"] == "redeem-codes" and "## How to redeem a code" in live["notes"]["eng"]
+    found = paths(db, "are there any redeem codes")
+    assert found[0] in ("/guides/redeem-codes", "/data/redeem-codes")
+    assert {"/guides/redeem-codes", "/data/redeem-codes"} <= set(found)
+    hits = retrieval.retrieve(db, "what does the code EB6BZW2FK4YV give", "eng")
+    assert any("Sea Whistle" in chunk.text for chunk, _score in hits)

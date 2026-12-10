@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { Markdown, Tag } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
@@ -29,9 +30,10 @@ export async function writtenMetadata(
   page: WrittenPage,
   href: string,
   titleSuffix: string,
+  heading?: string,
 ): Promise<Metadata> {
   const locale = (await getLocale()) as Locale;
-  const name = localize(page.name, locale);
+  const name = heading ?? localize(page.name, locale);
   const { title, shown } = fitTitle(name, `${GAME_NAME} ${titleSuffix}`);
   const description = clip(
     localize(page.description, locale) || plainText(localize(page.notes, locale)).slice(0, 400),
@@ -87,19 +89,23 @@ export async function WrittenArticle({
   trail,
   tag,
   words,
+  heading,
+  lead,
 }: {
   page: WrittenPage;
   href: string;
   trail: Crumb[];
   tag?: string | null;
   words: { noBody: string; footer: string; edit: string };
+  heading?: string;
+  lead?: ReactNode;
 }) {
   const [t, format, locale] = await Promise.all([
     getTranslations(),
     getFormatter(),
     getLocale() as Promise<Locale>,
   ]);
-  const name = localize(page.name, locale);
+  const name = heading ?? localize(page.name, locale);
   const summary = localize(page.description, locale);
   const body = localize(page.notes, locale);
   const toc = tableOfContents(body);
@@ -178,6 +184,7 @@ export async function WrittenArticle({
         </nav>
       )}
 
+      {lead}
       {faq ? (
         <>
           {before && <Markdown className="mt-6">{before}</Markdown>}

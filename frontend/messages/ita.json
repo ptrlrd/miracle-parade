@@ -2694,5 +2694,20 @@
     "seeAll": "Vedi tutti e {count}",
     "relatedTitle": "Piatti simili a {name}",
     "atLeast": "Questi contano di sicuro. La wiki non elenca ancora gli altri."
+  },
+  "codes": {
+    "title": "Tutti i codici",
+    "checked": "Elenco controllato l'ultima volta il {date}",
+    "code": "Codice",
+    "reward": "Ricompensa",
+    "status": "Stato",
+    "until": "Valido fino al",
+    "firstSeen": "Visto la prima volta",
+    "statuses": {
+      "active": "Attivo",
+      "unconfirmed": "Non confermato",
+      "expired": "Scaduto"
+    },
+    "noDate": "Non noto"
   }
 }

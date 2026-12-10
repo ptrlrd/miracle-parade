@@ -2890,5 +2890,20 @@
     "seeAll": "{count}件すべて見る",
     "relatedTitle": "{name}に似た料理",
     "atLeast": "これらは確実に当てはまります。ほかのものは、まだウィキに載っていません。"
+  },
+  "codes": {
+    "title": "すべてのコード",
+    "checked": "リストの最終確認日：{date}",
+    "code": "コード",
+    "reward": "報酬",
+    "status": "状態",
+    "until": "有効期限",
+    "firstSeen": "初掲載",
+    "statuses": {
+      "active": "有効",
+      "unconfirmed": "未確認",
+      "expired": "期限切れ"
+    },
+    "noDate": "不明"
   }
 }

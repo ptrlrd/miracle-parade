@@ -2694,5 +2694,20 @@
     "seeAll": "Lihat semua ({count})",
     "relatedTitle": "Hidangan yang mirip {name}",
     "atLeast": "Yang ini pasti terhitung. Wiki belum mencantumkan sisanya."
+  },
+  "codes": {
+    "title": "Semua kode",
+    "checked": "Daftar terakhir diperiksa {date}",
+    "code": "Kode",
+    "reward": "Hadiah",
+    "status": "Status",
+    "until": "Berlaku sampai",
+    "firstSeen": "Pertama terlihat",
+    "statuses": {
+      "active": "Aktif",
+      "unconfirmed": "Belum dikonfirmasi",
+      "expired": "Kedaluwarsa"
+    },
+    "noDate": "Tidak diketahui"
   }
 }

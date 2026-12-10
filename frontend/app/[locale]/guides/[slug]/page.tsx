@@ -1,10 +1,17 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { RedeemCodeTable } from "@/app/components/guides/RedeemCodeTable";
 import { WrittenArticle, writtenMetadata } from "@/app/components/guides/WrittenArticle";
 import { getGuide } from "@/lib/api";
+import { getDataTable } from "@/lib/data-tables";
+import type { Locale } from "@/i18n/locales";
+import { localize } from "@/lib/localize";
+import { monthTitle, readRedeemTable, REDEEM_GUIDE_SLUG, REDEEM_TABLE } from "@/lib/redeem-codes";
 import { buildTimeSlugs } from "@/lib/site";
+import { GAME_NAME } from "@/lib/seo";
+import { today } from "@/lib/today";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -17,7 +24,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const guide = await getGuide(slug);
   if (!guide) return {};
   const t = await getTranslations();
-  return writtenMetadata(guide, `/guides/${guide.slug}`, t("guides.titleSuffix"));
+  const heading = guide.slug === REDEEM_GUIDE_SLUG ? await datedHeading(guide.name) : undefined;
+  return writtenMetadata(guide, `/guides/${guide.slug}`, t("guides.titleSuffix"), heading);
+}
+
+async function datedHeading(name: Parameters<typeof localize>[0]): Promise<string> {
+  const locale = (await getLocale()) as Locale;
+  return monthTitle(`${GAME_NAME} ${localize(name, locale)}`, await today(), locale);
 }
 
 async function Article({ params }: Props) {
@@ -26,6 +39,9 @@ async function Article({ params }: Props) {
   if (!guide) notFound();
   const t = await getTranslations();
   const category = guide.category.value;
+  const dated = guide.slug === REDEEM_GUIDE_SLUG;
+  const codes = dated ? readRedeemTable(await getDataTable(REDEEM_TABLE)) : [];
+  const locale = (await getLocale()) as Locale;
   return (
     <WrittenArticle
       page={guide}
@@ -33,6 +49,10 @@ async function Article({ params }: Props) {
       trail={[{ name: t("nav.guides"), path: "/guides" }]}
       tag={category && t(`guides.category.${category}`)}
       words={{ noBody: t("guides.noBody"), footer: t("guides.footer"), edit: t("guides.edit") }}
+      heading={dated ? await datedHeading(guide.name) : undefined}
+      lead={
+        codes.length > 0 ? <RedeemCodeTable codes={codes} today={await today()} locale={locale} /> : undefined
+      }
     />
   );
 }
