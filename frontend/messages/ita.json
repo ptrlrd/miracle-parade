@@ -237,7 +237,15 @@
     "usedIn": "Usato nelle ricette",
     "craftedFrom": "Si crea con",
     "spawnsHere": "Creature che si trovano qui",
-    "foundHere": "Materiali raccoglibili che si trovano qui"
+    "foundHere": "Materiali raccoglibili che si trovano qui",
+    "runs": "Gestisce",
+    "acceptedAt": "Negozi che la accettano",
+    "spentOn": "Selezioni del Richiamo del Mare Stellare che la richiedono",
+    "featuredIn": "In primo piano nel Richiamo del Mare Stellare",
+    "partOf": "Fa parte del set",
+    "containedIn": "Si trova in",
+    "onIslets": "Si trova sulle Isolette",
+    "encounterAt": "Isoletta dell'incontro"
   },
   "changeType": {
     "added": "Aggiunta",
@@ -471,7 +479,12 @@
       "tools": "Tracker giornaliero, promemoria",
       "changelog": "Cosa è cambiato in ogni patch",
       "systems": "Come funziona ogni parte del gioco",
-      "data": "Negozi, obiettivi, amicizia"
+      "data": "Negozi, obiettivi, amicizia",
+      "currencies": "dove guadagnarle e spenderle",
+      "starsea-call": "selezioni, estrazioni, scambi",
+      "islets": "creature, specialità",
+      "furniture-sets": "tutti i pezzi di un set",
+      "outfit-sets": "tutti i pezzi di un completo"
     },
     "neighborsAll": "Tutti i {count} vicini",
     "updatesTitle": "Modifiche recenti",
@@ -530,6 +543,7 @@
     "countSome": "<n>{shown}</n> di {total} {noun}",
     "growthDays": "{days, plural, one {# giorno} other {# giorni}}",
     "growthRegrows": "{days, plural, one {# giorno} other {# giorni}}, ricresce",
+    "pieceCount": "{count, plural, one {# pezzo} other {# pezzi}}",
     "notCraftable": "Non si può creare",
     "hours": "Dalle {start} alle {end}",
     "viewLine": "Per planetoide",
@@ -569,6 +583,41 @@
         "noun": "planetoidi",
         "intro": "I planetoidi del Mare Stellare: i loro biomi, come raggiungerli e cosa ci vive.",
         "searchPlaceholder": "Cerca tra i planetoidi"
+      },
+      "currencies": {
+        "noun": "valute",
+        "intro": "Tutte le valute di Petit Planet: cosa sono, dove si spendono e con cosa si scambiano.",
+        "searchPlaceholder": "Cerca tra le valute"
+      },
+      "shops": {
+        "noun": "negozi",
+        "intro": "Tutti i negozi di Petit Planet: chi li gestisce, quale valuta accettano e tutto ciò che vendono.",
+        "searchPlaceholder": "Cerca tra i negozi"
+      },
+      "starsea-call": {
+        "noun": "selezioni",
+        "intro": "Tutte le selezioni del Richiamo del Mare Stellare di Petit Planet: cosa può dare un richiamo, quale fischietto costa e cosa offre il banco di scambi.",
+        "searchPlaceholder": "Cerca tra le selezioni del Richiamo del Mare Stellare"
+      },
+      "furniture-sets": {
+        "noun": "set",
+        "intro": "Tutti i set arredamento di Petit Planet, con tutti i pezzi che ne fanno parte.",
+        "searchPlaceholder": "Cerca tra i set arredamento"
+      },
+      "outfit-sets": {
+        "noun": "set",
+        "intro": "Tutti i set di abiti di Petit Planet, con tutti i pezzi che ne fanno parte.",
+        "searchPlaceholder": "Cerca tra i set di abiti"
+      },
+      "items": {
+        "noun": "oggetti",
+        "intro": "Tutti gli attrezzi, le scatole regalo, i progetti e i prodotti per la coltivazione di Petit Planet, con il prezzo e il contenuto.",
+        "searchPlaceholder": "Cerca tra gli oggetti"
+      },
+      "islets": {
+        "noun": "isolette",
+        "intro": "Tutte le Isolette del Mare Stellare di Petit Planet: che tipo di luogo sono, quando compaiono e quali creature e specialità vi si trovano.",
+        "searchPlaceholder": "Cerca tra le Isolette"
       }
     },
     "labels": {
@@ -584,6 +633,8 @@
       "sortMaterials": "Meno materiali",
       "sortCritters": "Più creature",
       "sortCrittersFew": "Meno creature",
+      "sortPieces": "Più pezzi",
+      "sortPiecesFew": "Meno pezzi",
       "pronouns": "Pronomi",
       "galaxy": "Galassia",
       "birthday": "Compleanno",
@@ -612,7 +663,13 @@
       "materials": "Materiali",
       "material": "Usa il materiale",
       "critters": "Creature",
-      "forage": "Materiali raccoglibili"
+      "forage": "Materiali raccoglibili",
+      "keeper": "Gestito da",
+      "currencies": "Valuta",
+      "status": "Stato",
+      "cost": "Costo",
+      "pieceCount": "Pezzi",
+      "pieceList": "Pezzi del set"
     },
     "showMore": "Mostra altri ({count} rimasti)"
   },
@@ -646,7 +703,8 @@
       "furniture": "Come ottenerlo",
       "clothing": "Come ottenerlo",
       "recipe": "Materiali",
-      "planetoid": "Come raggiungerlo"
+      "planetoid": "Come raggiungerlo",
+      "currency": "Come ottenerla"
     },
     "season": "Stagione",
     "time": "Ora",
@@ -682,6 +740,18 @@
     "whereTitle": "Dove trovarlo",
     "whenTitle": "Quando compare",
     "livesTitle": "Cosa vive qui",
+    "keeper": "Gestito da",
+    "currency": "Valuta",
+    "stock": "Articoli",
+    "costs": "Costo",
+    "status": "Stato",
+    "featured": "In primo piano",
+    "pieces": "Pezzi",
+    "pieceCount": "Numero di pezzi",
+    "totalPrice": "Prezzo totale in negozio",
+    "holds": "Contenuto",
+    "related": "Correlati",
+    "zone": "Zona",
     "material": "Materiale",
     "quantity": "Quantità",
     "varies": "Varia, vedi sotto",
@@ -701,6 +771,35 @@
       "dish": "<b>{name}</b> è un piatto che puoi cucinare in <i>Petit Planet</i>.",
       "planetoid": "<b>{name}</b> è un planetoide di tipo {biome} nel Mare Stellare di <i>Petit Planet</i>.",
       "planetoidPlain": "<b>{name}</b> è un luogo nel Mare Stellare di <i>Petit Planet</i>.",
+      "currency": "<b>{name}</b> è una valuta di <i>Petit Planet</i>.",
+      "shop": "<b>{name}</b> è un negozio di <i>Petit Planet</i>.",
+      "banner": "<b>{name}</b> è una selezione del Richiamo del Mare Stellare di <i>Petit Planet</i>.",
+      "bannerTracker": "Conta i tuoi richiami con il <link>{tracker}</link>.",
+      "furniture-set": "<b>{name}</b> è un set arredamento di {count, plural, one {# pezzo} other {# pezzi}} di <i>Petit Planet</i>.",
+      "outfit-set": "<b>{name}</b> è un set di abiti di {count, plural, one {# pezzo} other {# pezzi}} di <i>Petit Planet</i>.",
+      "item": {
+        "tool": "<b>{name}</b> è un attrezzo di <i>Petit Planet</i>.",
+        "consumable": "<b>{name}</b> è un oggetto consumabile di <i>Petit Planet</i>.",
+        "farming": "<b>{name}</b> è un prodotto per la coltivazione di <i>Petit Planet</i>.",
+        "gift-box": "<b>{name}</b> è una scatola regalo di <i>Petit Planet</i>.",
+        "blueprint": "<b>{name}</b> è un progetto per le feste di <i>Petit Planet</i>.",
+        "other": "<b>{name}</b> è un oggetto di <i>Petit Planet</i>."
+      },
+      "islet": {
+        "ore": "<b>{name}</b> è un'Isoletta di minerali nel Mare Stellare di <i>Petit Planet</i>.",
+        "crop": "<b>{name}</b> è un'Isoletta di colture nel Mare Stellare di <i>Petit Planet</i>.",
+        "specialty": "<b>{name}</b> è un'Isoletta di specialità locali nel Mare Stellare di <i>Petit Planet</i>.",
+        "saltwater-fish": "<b>{name}</b> è un'Isoletta di pesci d'acqua salata nel Mare Stellare di <i>Petit Planet</i>.",
+        "freshwater-fish": "<b>{name}</b> è un'Isoletta di pesci d'acqua dolce nel Mare Stellare di <i>Petit Planet</i>.",
+        "mixed-fish": "<b>{name}</b> è un'Isoletta di pesci d'acqua dolce e salata nel Mare Stellare di <i>Petit Planet</i>.",
+        "insect": "<b>{name}</b> è un'Isoletta di insetti nel Mare Stellare di <i>Petit Planet</i>.",
+        "shore": "<b>{name}</b> è un'Isoletta di creature costiere nel Mare Stellare di <i>Petit Planet</i>.",
+        "gameplay": "<b>{name}</b> è un'Isoletta con modalità di gioco nel Mare Stellare di <i>Petit Planet</i>.",
+        "encounter": "<b>{name}</b> è un'Isoletta dell'incontro nel Mare Stellare di <i>Petit Planet</i>.",
+        "other": "<b>{name}</b> è un'Isoletta nel Mare Stellare di <i>Petit Planet</i>."
+      },
+      "isletEncounter": "<b>{name}</b> è un'Isoletta dell'incontro nel Mare Stellare di <i>Petit Planet</i>, dove incontri <neighbor></neighbor>.",
+      "isletVoyage": "Pianifica il viaggio con la guida <link>{tool}</link>.",
       "foundOn": "Si trova su <places></places>.",
       "sells": "Si vende a {price}.",
       "birthday": "Compleanno: {date}.",
@@ -955,6 +1054,7 @@
     "title": "Sviluppatori",
     "lead": "Tutto ciò che c'è su Miracle Parade è disponibile anche come API JSON gratuita e di sola lettura. Niente chiave, niente accesso. Usala per creare uno strumento, un bot o un tracker.",
     "docsLink": "Documentazione interattiva dell'API",
+    "iconsLink": "Indice delle icone: ogni immagine e il suo link",
     "startTitle": "Per iniziare",
     "startBody": "Ogni indirizzo inizia con la stessa base e risponde in JSON.",
     "kinds": "Tipi",
@@ -965,6 +1065,7 @@
       "backlinks": "Le voci che citano questa.",
       "byId": "Fino a 200 voci tramite i loro id permanenti, separati da virgole.",
       "search": "Ricerca per nome in tutti i tipi.",
+      "icons": "Tutte le immagini sul CDN con nome e link, comprese le icone delle valute e la stella di valutazione.",
       "updates": "Il registro delle modifiche del sito, dalla più recente.",
       "calendar": "Date delle stagioni e finestre del mercato delle colture.",
       "news": "Tutti gli annunci ufficiali, una voce per ogni post ufficiale, dal più recente. `since` restituisce solo quelli più nuovi.",
@@ -1050,6 +1151,10 @@
     "marketBoard": {
       "title": "Bacheca del mercato",
       "body": "Un annuncio del mercato conserva il Codice stellare, il server, il nome, i prezzi delle colture e gli oggetti del negozio che pubblichi, ed è pubblico finché non scade dopo 24 ore o non lo rimuovi. Per pubblicare non serve un account: il tuo browser conserva una chiave di modifica del tuo annuncio, e noi ne salviamo solo una copia cifrata. I prezzi e gli oggetti pubblicati vengono conservati anche senza Codice stellare né nome, per poter studiare in seguito l'andamento dei prezzi. Una segnalazione di un annuncio conserva il motivo e la nota che indichi e una chiave cifrata che evita segnalazioni ripetute, non il tuo indirizzo né il tuo nome, e viene eliminata con l'annuncio."
+    },
+    "discordBot": {
+      "title": "Il bot di Discord",
+      "body": "Se usi il comando /collection di Mobai, il nostro bot di Discord, il bot chiede a questo sito i totali della collezione dell'account collegato al tuo utente Discord e li mostra solo a te, a meno che tu non scelga di condividerli nel canale. Riceve i conteggi, non l'elenco di ciò che hai segnato, e nessun altro può consultare i tuoi totali."
     }
   },
   "about": {
@@ -1342,6 +1447,10 @@
         "title": "Bacheca del mercato",
         "body": "Trova i pianeti che pagano di più le colture e quelli che vendono gli oggetti del Negozio di Glenn che cerchi, e inserisci il tuo."
       },
+      "discord": {
+        "title": "Bot di Discord",
+        "body": "Aggiungi Mobai al tuo server per consultare tutta la wiki direttamente in chat."
+      },
       "calls": {
         "title": "Tracker del Richiamo del Mare Stellare",
         "body": "Conta le tue estrazioni per selezione e guarda la prossima garanzia e cosa ti manca ancora."
@@ -1372,71 +1481,88 @@
     "items": {
       "catching": {
         "name": "Cattura",
-        "blurb": "Pesca, caccia agli insetti e creature della riva."
+        "blurb": "Pesca, caccia agli insetti e creature della riva.",
+        "body": "Quali pesci, insetti e creature costiere sono in giro dipende dall'ora, dalla stagione e dal meteo. Ogni cattura riceve una valutazione da 1 a 3 stelle in base a dove si colloca la sua taglia tra la più piccola e la più grande di quella creatura, e la maggior parte delle catture è vicina alla più piccola. I pesci differiscono anche per la grandezza dell'ombra e per quanto è difficile tirarli su, mentre insetti e creature costiere hanno un livello di difficoltà che dipende dalla specie."
       },
       "omni-gallery": {
         "name": "Omnigalleria e Omnidex",
-        "blurb": "Donare creature all'Omnigalleria e completare l'Omnidex."
+        "blurb": "Donare creature all'Omnigalleria e completare l'Omnidex.",
+        "body": "L'Omnigalleria è il museo gestito da Mors, dove puoi donare le creature che catturi perché vengano esposte nell'Acquario o nell'Insettario. L'Omnidex è il libro della collezione: ogni nuova creatura, pianta, piatto, elemento d'arredo o capo che ottieni aggiunge una voce e aumenta il tuo Punteggio Omnidex. Questo punteggio determina il tuo grado di archivista, e ogni categoria assegna ricompense a numeri fissi di voci."
       },
       "farming": {
         "name": "Coltivazione",
-        "blurb": "Colture, alberi e fertilizzante."
+        "blurb": "Colture, alberi e fertilizzante.",
+        "body": "Le colture si raccolgono in diverse qualità: da minuta e normale fino a rigogliosa, strana, Coronasogno e ai colori delle Coronairidescente. Annaffiatura, colture vicine, parassiti e fertilizzante aggiungono punti a ogni fase di crescita, e i totali stabiliscono le probabilità di ogni qualità. Il fertilizzante si produce nella Compostiera, e i livelli dell'Abilità di coltivazione sbloccano le qualità migliori e i tre fertilizzanti."
       },
       "flowers": {
         "name": "Fiori",
-        "blurb": "Incroci dei fiori e colori."
+        "blurb": "Incroci dei fiori e colori.",
+        "body": "Due fiori della stessa specie possono dare vita a un nuovo colore. Alcuni colori si vendono come semi, mentre gli altri si ottengono solo incrociando altri colori. Il calcolatore per gli incroci dei fiori mostra quali semi comprare e cosa piantare insieme per ottenere il colore che vuoi."
       },
       "cooking": {
         "name": "Cucina",
-        "blurb": "Cucina e piatti."
+        "blurb": "Cucina e piatti.",
+        "body": "I piatti si cucinano al Piano cottura. Hai un Livello di Cucina e una competenza separata per ogni piatto, e ogni tipo di piatto ha il suo Banchetto miracoloso. I pasti possono anche dare effetti, che la tabella di cucina riporta dove il gioco li indica."
       },
       "crafting": {
         "name": "Creazione",
-        "blurb": "Creare l'arredamento e procurarsi i materiali."
+        "blurb": "Creare l'arredamento e procurarsi i materiali.",
+        "body": "Ogni Carta ispirazione contiene la ricetta di un elemento d'arredo e mostra i materiali necessari. Con i materiali a disposizione, crei il pezzo a un Banco bricolage. La Scatola delle ispirazioni sul tuo Telefono conserva le tue Carte ispirazione e ti permette di sfogliare i set, vedere l'anteprima dei design e controllare come ottenerli."
       },
       "neighbors": {
         "name": "Vicini",
-        "blurb": "Amicizia, regali, richieste, abitudini e regali commemorativi."
+        "blurb": "Amicizia, regali, richieste, abitudini e regali commemorativi.",
+        "body": "Il tuo Legame con un vicino va dal livello 1 al livello 8. Ogni passo richiede prima una cosa: rincontrare il vicino nel Mare Stellare per il livello 2, poi una Missione Legame per ogni livello, e al livello 8 con il vicino nasce un'Amicizia stretta. Lungo il percorso i vicini hanno gusti in fatto di regali, richieste, abitudini quotidiane, una Storia in quattro capitoli e regali commemorativi tutti loro."
       },
       "home": {
         "name": "Casa",
-        "blurb": "Potenziamenti della casa, valutazione della casa, ambientazioni e tintura dell'arredamento."
+        "blurb": "Potenziamenti della casa, valutazione della casa, ambientazioni e tintura dell'arredamento.",
+        "body": "Le case più grandi si ordinano dai Servizi immobiliari di Mercaloomix, e ognuna aumenta anche la capienza del tuo Magazzino. Quando la tua casa è un Piccolo cottage puoi chiedere una Valutazione della casa, che esamina l'arredamento all'interno: quanto ce n'è, quanto si abbinano colori, stili e materiali, quanto è raro e da quali set proviene. Per ordinare case più grandi servono livelli di stelle più alti, e i mobili che possiedi si possono ricolorare con le Lattine di colore al Banco bricolage."
       },
       "appearance": {
         "name": "Aspetto",
-        "blurb": "Abiti, acconciature e tinta per capelli."
+        "blurb": "Abiti, acconciature e tinta per capelli.",
+        "body": "Il guardaroba raggruppa i capi in set con un nome, e alcuni set includono acconciature e stili degli occhi. Al Salone Incantato, coppie di fiori si scambiano con la tinta per capelli: i fiori tingono il colore di base e le Bolle chiomagiche tingono le mèches. Lo studio dei completi ti permette di provare capi e interi set di abiti in 3D."
       },
       "starsea-voyage": {
         "name": "Viaggio nel Mare Stellare",
-        "blurb": "Navigare nel Mare Stellare, isolette e compagni."
+        "blurb": "Navigare nel Mare Stellare, isolette e compagni.",
+        "body": "Le Isolette sono le piccole isole su cui approdi durante un Viaggio nel Mare Stellare. Ognuna delle tre zone del Mare Stellare ne conta dodici, e per attraccare ti serve un'Ancora stellare. Ogni Isoletta ha le sue creature in primo piano e le sue specialità locali, e i vicini che porti con te hanno ciascuno le proprie abilità di raccolta."
       },
       "starsea-call": {
         "name": "Richiamo del Mare Stellare",
-        "blurb": "Le selezioni del Richiamo del Mare Stellare, le estrazioni e gli scambi."
+        "blurb": "Le selezioni del Richiamo del Mare Stellare, le estrazioni e gli scambi.",
+        "body": "Il Richiamo del Mare Stellare è il gacha del gioco. Alcune selezioni costano 1 Fischietto marino delle Curiosità a estrazione e danno direttamente i pezzi dei set, mentre i doppioni diventano Curiostoffa o Curioblocchi. Le altre costano 1 Fischietto marino a estrazione e danno Filo stellare o Blocchi da scambiare con i pezzi al banco di scambi della selezione, con un pacchetto da 20 o più almeno una volta ogni 10 estrazioni."
       },
       "luca-arbor": {
         "name": "Albero di Lua",
-        "blurb": "L'Albero di Lua, i suoi livelli e i Frutti di Lua."
+        "blurb": "L'Albero di Lua, i suoi livelli e i Frutti di Lua.",
+        "body": "L'Albero di Lua cresce attraverso 43 nodi di progressione, ognuno acquistato con la Lua e ognuno capace di sbloccare qualcosa di nuovo sul tuo pianeta. I Frutti di Lua si inseriscono negli spazi dell'Albero di Lua per cambiare lo stile di una parte del pianeta: erba, fiumi, spiagge, scogliere, barriere coralline o cielo. Può essere attivo un solo frutto per ogni tipo di cambiamento, e molti provengono dai regali commemorativi di un vicino."
       },
       "weather-and-seasons": {
         "name": "Meteo e stagioni",
-        "blurb": "Meteo, stagioni ed eventi stagionali."
+        "blurb": "Meteo, stagioni ed eventi stagionali.",
+        "body": "L'Orologio meteorologico sul tuo pianeta mostra il meteo e le Previsioni del tempo. Ogni giorno il gioco sceglie un tipo di giornata, che stabilisce il meteo ora per ora. Le Stagioni delle meraviglie, come la Stagione della neve, portano una propria zona del Mare Stellare, vicini stagionali e regali commemorativi."
       },
       "money": {
         "name": "Denaro e negozi",
-        "blurb": "Le Monete, le altre valute e i negozi."
+        "blurb": "Le Monete, le altre valute e i negozi.",
+        "body": "Le Monete sono il denaro di tutti i giorni: le guadagni vendendo ciò che catturi, coltivi e cucini, e pagano quasi tutto al Negozio di Glenn. Gli altri negozi accettano una valuta propria: Mercaloomix accetta le Impronte, il Chiosco dei Premi del Bazar Galattico accetta la Gelatina del Bazar e il Guardaroba dei vicini accetta le Monete Abbigliamento vicini. Uno scaffale a rotazione giornaliera mostra ogni giorno solo alcuni dei suoi articoli."
       },
       "archiboos": {
         "name": "Archibù",
-        "blurb": "Gli Archibù e i regali commemorativi dei vicini che permettono di ottenere."
+        "blurb": "Gli Archibù e i regali commemorativi dei vicini che permettono di ottenere.",
+        "body": "Gli Archibù si danno ai vicini in cambio di regali commemorativi. Nella Baia Stellare li mandi sul Minipianeta di un vicino per farne salire la Fase di crescita; ogni fase restituisce un regalo commemorativo, e l'ultima dà il Frutto di Lua di quel vicino. Gli Archibù bianchi sono i più comuni, mentre gli Archibù Fonteneve arrivano dalle Impronte giornaliere della Stagione della neve e vanno ai vicini di quella stagione."
       },
       "galactic-bazaar": {
         "name": "Bazar Galattico",
-        "blurb": "Gioco musicale, quiz e Chiosco dei Premi."
+        "blurb": "Gioco musicale, quiz e Chiosco dei Premi.",
+        "body": "Ogni attività del Bazar Galattico dà Gelatina del Bazar, fino a un limite giornaliero, e il Chiosco dei Premi vicino al palco la scambia con oggetti utili, abbigliamento del Bazar, strumenti e arredamento. La Sfida a tutto ritmo, il gioco musicale condotto da Aleo sul palco del Bazar, è aperta ogni giorno dalle 19:00 alle 07:00 e premia in base al punteggio totale della squadra, quindi giocare con altri rende di più. Il Quiz sul traffico del Mare Stellare di Harpeno propone una domanda al giorno quando il tuo Legame con lei raggiunge il liv. 6."
       },
       "progress": {
         "name": "Progressi",
-        "blurb": "Missioni, compiti giornalieri, obiettivi, titoli, gradi e reazioni."
+        "blurb": "Missioni, compiti giornalieri, obiettivi, titoli, gradi e reazioni.",
+        "body": "Le missioni si chiamano Promemoria e seguono la storia di ogni vicino e quella del pianeta. Le Impronte giornaliere nel Diario delle Impronte assegnano una serie di quattro compiti al giorno, e una giornata di gioco va dalle 06:00 alle 05:59. Obiettivi, titoli, gradi delle abilità e Reazioni sono i traguardi a lungo termine, ciascuno con l'indicazione di come si ottiene."
       }
     }
   },
@@ -2438,7 +2564,31 @@
     "edit": "Modifica questa pagina"
   },
   "discordBot": {
+    "pageTitle": "Mobai, un bot di Discord per Petit Planet",
+    "title": "Mobai, il bot di Discord",
+    "lead": "Mobai porta la wiki di Miracle Parade nel tuo server Discord. Cerca vicini, creature, arredamento, ricette e guide con un comando slash, guarda cosa puoi catturare a quest'ora, sfoglia il Mercato e inserisci il tuo pianeta, e ricevi le notizie ufficiali di Petit Planet in un canale.",
+    "add": "Aggiungi Mobai al tuo server",
+    "join": "Unisciti al nostro Discord",
+    "dashboard": "Apri la dashboard",
+    "addNote": "Per aggiungere il bot serve il permesso Gestire il server sul server che scegli. Per provare prima i comandi, unisciti al nostro Discord, dove Mobai è già attivo. Dopo averlo aggiunto, lo staff del tuo server accede alla dashboard con Discord per scegliere un canale per le notizie e attivare o disattivare le funzioni.",
+    "lookupsTitle": "Comandi di ricerca",
+    "lookupsLead": "Inizia a scrivere un nome e Discord suggerisce le corrispondenze. Ogni risposta è una breve scheda con il link alla pagina completa qui.",
     "commands": {
+      "lookup": "Cerca in tutta la wiki in una volta sola.",
+      "neighbor": "La galassia di un vicino, il compleanno, come incontrarlo e i regali che adora.",
+      "creature": "Un pesce, un insetto o una creatura costiera: rarità, prezzo di vendita, orari e luoghi in cui compare.",
+      "item": "Una coltura, un frutto o un materiale, con il prezzo di vendita e la provenienza.",
+      "furniture": "Un elemento d'arredo: dimensioni, prezzi, set e la ricetta per crearlo.",
+      "clothing": "Un capo di abbigliamento e come ottenerlo.",
+      "recipe": "Cosa produce una ricetta di cucina o di creazione e cosa richiede.",
+      "guide": "Trova una guida dal titolo.",
+      "catchnow": "Le creature che puoi catturare a quest'ora sul tuo server, dalla più rara.",
+      "birthdays": "I prossimi compleanni dei vicini.",
+      "codes": "I codici di riscatto segnalati dai giocatori, ciascuno con il link alla pagina di riscatto ufficiale.",
+      "reset": "Quanto manca al reset giornaliero sul tuo server.",
+      "news": "Le ultime notizie ufficiali di Petit Planet.",
+      "collection": "I progressi della tua collezione sotto forma di barre, presi dall'account con cui accedi a questo sito. Li vedi solo tu, a meno che tu non scelga di condividerli.",
+      "newschannel": "Per lo staff del server: scegli il canale in cui le notizie ufficiali vengono pubblicate automaticamente appena escono.",
       "marketBrowse": "I prezzi di oggi del Mercato giornaliero e l'assortimento del Negozio di Glenn, per server o per oggetto, con i Codici stellari.",
       "marketList": "Inserisci il tuo pianeta da Discord: il tuo Codice stellare e i tre prezzi delle colture di questa settimana. Poi dei pulsanti permettono di aggiornare i prezzi, aggiungere o togliere articoli del negozio, o ritirare l'annuncio. Con l'opzione item, i nomi del Negozio di Glenn compaiono mentre scrivi.",
       "marketAlert": "add, list o remove: un messaggio privato quando un pianeta inserisce un oggetto che cerchi, o una coltura al tuo prezzo o superiore. Fino a 10 avvisi.",
@@ -2446,7 +2596,34 @@
       "currency": "Una valuta e a cosa serve.",
       "help": "Cosa sa fare Mobai, più un modulo per chiedere aiuto o segnalare un problema, inviato al team del sito."
     },
+    "extras": {
+      "official": "Notizie ufficiali in un canale: i nuovi annunci di HoYoverse e i post ufficiali di Petit Planet, inviati al canale che imposti con /newschannel.",
+      "moderation": "Strumenti di moderazione per lo staff del server: avvertimenti, automod, registri di controllo e messaggi di benvenuto.",
+      "community": "Sondaggi, promemoria, suggerimenti e annunci programmati."
+    },
+    "unofficial": "Mobai è un progetto amatoriale non ufficiale e non è affiliato a HoYoverse. I suoi dati di gioco provengono dall'API pubblica di Miracle Parade.",
     "marketTitle": "Comandi del Mercato",
-    "marketLead": "Il <market>Mercato</market> su Discord: cosa pagano e vendono oggi i pianeti dei giocatori, con i Codici stellari per visitarli."
+    "marketLead": "Il <market>Mercato</market> su Discord: cosa pagano e vendono oggi i pianeti dei giocatori, con i Codici stellari per visitarli.",
+    "timelyTitle": "I tuoi progressi e cosa succede adesso",
+    "extrasTitle": "Inoltre"
+  },
+  "iconIndex": {
+    "pageTitle": "Indice delle icone per sviluppatori",
+    "title": "Indice delle icone",
+    "lead": "Tutte le immagini servite da questo sito, con nome e link: le icone delle voci, delle valute e la stella di valutazione. Usale in un bot, in un overlay o in uno strumento. Lo stesso elenco è disponibile nell'API.",
+    "terms": "Le immagini piccole sono file WebP da 100 pixel; dove esiste un PNG più grande, viene offerto anche quello. Le illustrazioni appartengono a HoYoverse. Inserisci un link a questi file invece di copiarli, e cita Miracle Parade.",
+    "loading": "Caricamento delle icone…",
+    "failed": "Non è stato possibile caricare le icone. Riprova tra un momento.",
+    "all": "Tutte",
+    "search": "Cerca per nome",
+    "count": "{count, plural, one {# icona} other {# icone}}",
+    "copy": "Copia il link",
+    "copyFull": "Copia grande",
+    "copied": "Copiato",
+    "more": "Mostra altre ({count} rimaste)",
+    "groups": {
+      "currency": "Valute",
+      "ui": "Interfaccia"
+    }
   }
 }

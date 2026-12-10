@@ -237,7 +237,15 @@
     "usedIn": "Dipakai dalam resep",
     "craftedFrom": "Dibuat dari",
     "spawnsHere": "Hewan yang ada di sini",
-    "foundHere": "Temuan alam yang ada di sini"
+    "foundHere": "Temuan alam yang ada di sini",
+    "runs": "Toko yang dijaga",
+    "acceptedAt": "Toko yang menerimanya",
+    "spentOn": "Kumpulan Starsea Call yang memakainya",
+    "featuredIn": "Tampil di Starsea Call",
+    "partOf": "Bagian dari set",
+    "containedIn": "Terdapat dalam",
+    "onIslets": "Ditemukan di Islet",
+    "encounterAt": "Islet pertemuan"
   },
   "changeType": {
     "added": "Ditambahkan",
@@ -471,7 +479,12 @@
       "tools": "Pelacak harian, pengingat",
       "changelog": "Perubahan di setiap patch",
       "systems": "Cara kerja setiap bagian game",
-      "data": "Toko, pencapaian, persahabatan"
+      "data": "Toko, pencapaian, persahabatan",
+      "currencies": "cara mendapat dan memakainya",
+      "starsea-call": "kumpulan, undian, penukaran",
+      "islets": "hewan, produk lokal",
+      "furniture-sets": "semua item dalam satu set",
+      "outfit-sets": "semua item dalam satu set pakaian"
     },
     "neighborsAll": "Semua {count} Tetangga",
     "updatesTitle": "Perubahan terbaru",
@@ -530,6 +543,7 @@
     "countSome": "<n>{shown}</n> dari {total} {noun}",
     "growthDays": "{days, plural, other {# hari}}",
     "growthRegrows": "{days, plural, other {# hari}}, tumbuh kembali",
+    "pieceCount": "{count, plural, other {# item}}",
     "notCraftable": "Tidak bisa dibuat",
     "hours": "{start} sampai {end}",
     "viewLine": "Per planetoid",
@@ -569,6 +583,41 @@
         "noun": "planetoid",
         "intro": "Planetoid-planetoid di Starsea: biomanya, cara mencapainya, dan apa saja yang hidup di sana.",
         "searchPlaceholder": "Cari planetoid"
+      },
+      "currencies": {
+        "noun": "mata uang",
+        "intro": "Semua mata uang di Petit Planet: apa itu, di mana kamu memakainya, dan bisa ditukar dengan apa.",
+        "searchPlaceholder": "Cari mata uang"
+      },
+      "shops": {
+        "noun": "toko",
+        "intro": "Semua toko di Petit Planet: siapa penjaganya, mata uang apa yang diterima, dan semua barang yang dijualnya.",
+        "searchPlaceholder": "Cari toko"
+      },
+      "starsea-call": {
+        "noun": "kumpulan",
+        "intro": "Semua kumpulan Starsea Call di Petit Planet: apa saja yang bisa didapat dari satu undian, peluit mana yang dipakai, dan apa yang ditawarkan konter penukaran.",
+        "searchPlaceholder": "Cari kumpulan Starsea Call"
+      },
+      "furniture-sets": {
+        "noun": "set",
+        "intro": "Semua set furnitur di Petit Planet, lengkap dengan setiap item di dalamnya.",
+        "searchPlaceholder": "Cari set furnitur"
+      },
+      "outfit-sets": {
+        "noun": "set",
+        "intro": "Semua set pakaian di Petit Planet, lengkap dengan setiap item di dalamnya.",
+        "searchPlaceholder": "Cari set pakaian"
+      },
+      "items": {
+        "noun": "item",
+        "intro": "Semua alat, kotak hadiah, cetak biru, dan perlengkapan bertani di Petit Planet, lengkap dengan harga dan isinya.",
+        "searchPlaceholder": "Cari item"
+      },
+      "islets": {
+        "noun": "Islet",
+        "intro": "Semua Islet di Starsea dalam Petit Planet: seperti apa tempatnya, kapan munculnya, serta hewan dan produk lokal yang ada di sana.",
+        "searchPlaceholder": "Cari Islet"
       }
     },
     "labels": {
@@ -584,6 +633,8 @@
       "sortMaterials": "Material paling sedikit",
       "sortCritters": "Hewan terbanyak",
       "sortCrittersFew": "Hewan paling sedikit",
+      "sortPieces": "Item terbanyak",
+      "sortPiecesFew": "Item tersedikit",
       "pronouns": "Kata ganti",
       "galaxy": "Galaksi",
       "birthday": "Ulang Tahun",
@@ -612,7 +663,13 @@
       "materials": "Material",
       "material": "Memakai material",
       "critters": "Hewan",
-      "forage": "Temuan Alam"
+      "forage": "Temuan Alam",
+      "keeper": "Penjaga",
+      "currencies": "Mata uang",
+      "status": "Status",
+      "cost": "Biaya",
+      "pieceCount": "Jumlah item",
+      "pieceList": "Item dalam set"
     },
     "showMore": "Tampilkan lagi (sisa {count})"
   },
@@ -646,7 +703,8 @@
       "furniture": "Cara mendapatkan",
       "clothing": "Cara mendapatkan",
       "recipe": "Material",
-      "planetoid": "Cara mencapai"
+      "planetoid": "Cara mencapai",
+      "currency": "Cara mendapatkan"
     },
     "season": "Musim",
     "time": "Waktu",
@@ -682,6 +740,18 @@
     "whereTitle": "Tempat menemukannya",
     "whenTitle": "Kapan munculnya",
     "livesTitle": "Yang hidup di sini",
+    "keeper": "Penjaga",
+    "currency": "Mata uang",
+    "stock": "Barang dijual",
+    "costs": "Biaya",
+    "status": "Status",
+    "featured": "Unggulan",
+    "pieces": "Item",
+    "pieceCount": "Jumlah item",
+    "totalPrice": "Total harga toko",
+    "holds": "Isinya",
+    "related": "Terkait",
+    "zone": "Zona",
     "material": "Material",
     "quantity": "Jumlah",
     "varies": "Bervariasi, lihat di bawah",
@@ -701,6 +771,35 @@
       "dish": "<b>{name}</b> adalah hidangan yang bisa kamu masak di <i>Petit Planet</i>.",
       "planetoid": "<b>{name}</b> adalah planetoid berbioma {biome} di Starsea dalam <i>Petit Planet</i>.",
       "planetoidPlain": "<b>{name}</b> adalah sebuah tempat di Starsea dalam <i>Petit Planet</i>.",
+      "currency": "<b>{name}</b> adalah mata uang di <i>Petit Planet</i>.",
+      "shop": "<b>{name}</b> adalah toko di <i>Petit Planet</i>.",
+      "banner": "<b>{name}</b> adalah kumpulan Starsea Call di <i>Petit Planet</i>.",
+      "bannerTracker": "Hitung undianmu dengan <link>{tracker}</link>.",
+      "furniture-set": "<b>{name}</b> adalah set furnitur berisi {count, plural, other {# item}} di <i>Petit Planet</i>.",
+      "outfit-set": "<b>{name}</b> adalah set pakaian berisi {count, plural, other {# item}} di <i>Petit Planet</i>.",
+      "item": {
+        "tool": "<b>{name}</b> adalah alat di <i>Petit Planet</i>.",
+        "consumable": "<b>{name}</b> adalah item sekali pakai di <i>Petit Planet</i>.",
+        "farming": "<b>{name}</b> adalah perlengkapan bertani di <i>Petit Planet</i>.",
+        "gift-box": "<b>{name}</b> adalah kotak hadiah di <i>Petit Planet</i>.",
+        "blueprint": "<b>{name}</b> adalah cetak biru pesta di <i>Petit Planet</i>.",
+        "other": "<b>{name}</b> adalah item di <i>Petit Planet</i>."
+      },
+      "islet": {
+        "ore": "<b>{name}</b> adalah Islet bijih di Starsea dalam <i>Petit Planet</i>.",
+        "crop": "<b>{name}</b> adalah Islet hasil panen di Starsea dalam <i>Petit Planet</i>.",
+        "specialty": "<b>{name}</b> adalah Islet produk lokal di Starsea dalam <i>Petit Planet</i>.",
+        "saltwater-fish": "<b>{name}</b> adalah Islet ikan air asin di Starsea dalam <i>Petit Planet</i>.",
+        "freshwater-fish": "<b>{name}</b> adalah Islet ikan air tawar di Starsea dalam <i>Petit Planet</i>.",
+        "mixed-fish": "<b>{name}</b> adalah Islet ikan air tawar dan ikan laut di Starsea dalam <i>Petit Planet</i>.",
+        "insect": "<b>{name}</b> adalah Islet serangga di Starsea dalam <i>Petit Planet</i>.",
+        "shore": "<b>{name}</b> adalah Islet hewan pesisir di Starsea dalam <i>Petit Planet</i>.",
+        "gameplay": "<b>{name}</b> adalah Islet gameplay di Starsea dalam <i>Petit Planet</i>.",
+        "encounter": "<b>{name}</b> adalah Islet pertemuan di Starsea dalam <i>Petit Planet</i>.",
+        "other": "<b>{name}</b> adalah Islet di Starsea dalam <i>Petit Planet</i>."
+      },
+      "isletEncounter": "<b>{name}</b> adalah Islet pertemuan di Starsea dalam <i>Petit Planet</i>, tempat kamu bertemu <neighbor></neighbor>.",
+      "isletVoyage": "Rencanakan perjalanan ke sana dengan panduan <link>{tool}</link>.",
       "foundOn": "Bisa ditemukan di <places></places>.",
       "sells": "Harga jualnya {price}.",
       "birthday": "Ulang tahunnya {date}.",
@@ -955,6 +1054,7 @@
     "title": "Developer",
     "lead": "Semua yang ada di Miracle Parade juga tersedia sebagai API JSON gratis yang hanya-baca. Tanpa kunci, tanpa perlu masuk. Buat alat, bot, atau pelacak dengannya.",
     "docsLink": "Referensi API interaktif",
+    "iconsLink": "Indeks ikon: semua gambar beserta tautannya",
     "startTitle": "Mulai cepat",
     "startBody": "Setiap alamat diawali basis yang sama dan menjawab dengan JSON.",
     "kinds": "Jenis",
@@ -965,6 +1065,7 @@
       "backlinks": "Entri-entri yang menyebut entri ini.",
       "byId": "Hingga 200 entri menurut id permanennya, dipisahkan koma.",
       "search": "Cari menurut nama di semua jenis.",
+      "icons": "Semua gambar di CDN beserta nama dan tautannya, termasuk ikon mata uang dan bintang rating.",
       "updates": "Catatan perubahan situs, dari yang terbaru.",
       "calendar": "Tanggal musim dan periode pasar hasil panen.",
       "news": "Semua pengumuman resmi, satu entri per postingan resmi, dari yang terbaru. `since` hanya mengembalikan yang lebih baru.",
@@ -1050,6 +1151,10 @@
     "marketBoard": {
       "title": "Papan pasar",
       "body": "Postingan pasar menyimpan Star Code, server, nama, harga tanaman panen, dan barang toko yang kamu posting, dan bersifat publik sampai kedaluwarsa setelah 24 jam atau kamu hapus. Memposting tidak perlu akun: browsermu menyimpan kunci edit untuk postinganmu, dan kami hanya menyimpan salinan teracak dari kunci itu. Harga dan barang toko yang diposting juga disimpan tanpa Star Code atau nama, agar tren harga bisa dipelajari nanti. Laporan atas sebuah postingan menyimpan alasan dan catatan yang kamu berikan serta kunci teracak untuk mencegah laporan berulang, bukan alamat atau namamu, dan dihapus bersama postingannya."
+    },
+    "discordBot": {
+      "title": "Bot Discord",
+      "body": "Kalau kamu memakai perintah /collection milik Mobai, bot Discord kami, bot itu meminta total koleksi dari akun yang masuk dengan pengguna Discord-mu ke situs ini, dan hanya menampilkannya kepadamu kecuali kamu memilih membagikannya di channel. Bot hanya menerima jumlahnya, bukan daftar yang kamu tandai, dan orang lain tidak bisa melihat totalmu."
     }
   },
   "about": {
@@ -1342,6 +1447,10 @@
         "title": "Papan pasar",
         "body": "Temukan planet yang membayar paling mahal untuk tanaman panen dan yang menjual barang Glenn's Goods incaranmu, lalu daftarkan planetmu sendiri."
       },
+      "discord": {
+        "title": "Bot Discord",
+        "body": "Tambahkan Mobai ke servermu untuk mencari apa pun dari wiki langsung di chat."
+      },
       "calls": {
         "title": "Pelacak Starsea Call",
         "body": "Hitung undianmu per pool, lihat jaminan berikutnya dan apa yang masih kamu butuhkan."
@@ -1372,71 +1481,88 @@
     "items": {
       "catching": {
         "name": "Menangkap",
-        "blurb": "Memancing, menangkap serangga, dan hewan pantai."
+        "blurb": "Memancing, menangkap serangga, dan hewan pantai.",
+        "body": "Ikan, serangga, dan hewan pesisir mana yang muncul bergantung pada jam, musim, dan cuaca. Setiap tangkapan mendapat rating 1 sampai 3 bintang menurut posisi ukurannya di antara ukuran terkecil dan terbesar hewan itu, dan sebagian besar tangkapan berukuran mendekati yang terkecil. Ikan juga berbeda dalam besar bayangannya dan seberapa sulit ditarik, sedangkan serangga dan hewan pesisir punya tingkat kesulitan menurut jenisnya."
       },
       "omni-gallery": {
         "name": "Omni-Gallery dan Omnidex",
-        "blurb": "Menyumbang hewan ke Omni-Gallery dan mengisi Omnidex."
+        "blurb": "Menyumbang hewan ke Omni-Gallery dan mengisi Omnidex.",
+        "body": "Omni-Gallery adalah museum yang dikelola Mors, tempat hewan tangkapanmu bisa disumbangkan lalu dipajang di Aquarium atau Insectarium. Omnidex adalah buku koleksinya: setiap hewan, tanaman, hidangan, furnitur, dan pakaian baru yang kamu dapatkan menambah satu entri dan menaikkan Skor Omnidex-mu. Skor itu menentukan peringkat arsiparismu, dan setiap kategori memberi hadiah pada jumlah entri tertentu."
       },
       "farming": {
         "name": "Bertani",
-        "blurb": "Tanaman panen, pohon, dan pupuk."
+        "blurb": "Tanaman panen, pohon, dan pupuk.",
+        "body": "Tanaman panen dipanen dalam beberapa tingkat mutu, dari Stunted dan Regular hingga Plump, Aneh, Dreamcrown, dan warna-warna Dreamcrown Iridescent. Penyiraman, tanaman di sebelahnya, hama, dan pupuk menambah poin di setiap tahap pertumbuhan, dan totalnya menentukan peluang tiap tingkat mutu. Pupuk dibuat di Komposter, dan level Kemampuan Bertani membuka tingkat mutu yang lebih baik serta ketiga jenis pupuk."
       },
       "flowers": {
         "name": "Bunga",
-        "blurb": "Budidaya bunga dan warnanya."
+        "blurb": "Budidaya bunga dan warnanya.",
+        "body": "Dua bunga dari spesies yang sama bisa menghasilkan warna baru. Sebagian warna dijual sebagai benih, dan sisanya hanya bisa didapat dengan menyilangkan warna lain. Kalkulator budidaya bunga menunjukkan benih mana yang perlu dibeli dan apa yang ditanam berdampingan untuk warna yang kamu inginkan."
       },
       "cooking": {
         "name": "Memasak",
-        "blurb": "Memasak dan hidangan."
+        "blurb": "Memasak dan hidangan.",
+        "body": "Hidangan dimasak di Cooking Counter. Kamu punya Level Chef dan Keahlian tersendiri untuk tiap hidangan, dan setiap jenis hidangan punya Miracle Feast-nya sendiri. Makanan juga bisa memberi efek, yang dicantumkan di tabel memasak bila game menyebutkannya."
       },
       "crafting": {
         "name": "Kreasi",
-        "blurb": "Membuat furnitur dan material yang dibutuhkan."
+        "blurb": "Membuat furnitur dan material yang dibutuhkan.",
+        "body": "Setiap Inspo Card berisi resep untuk satu furnitur dan menunjukkan material yang dibutuhkan. Setelah materialnya terkumpul, kamu membuat furniturnya di DIY Bench. InspoBox di Ponselmu menyimpan Inspo Card dan memungkinkanmu menelusuri set, melihat pratinjau desain, dan mengecek cara mendapatkannya."
       },
       "neighbors": {
         "name": "Tetangga",
-        "blurb": "Persahabatan, hadiah, permintaan, rutinitas, dan kenang-kenangan."
+        "blurb": "Persahabatan, hadiah, permintaan, rutinitas, dan kenang-kenangan.",
+        "body": "Level Persahabatanmu dengan seorang Tetangga naik dari level 1 sampai level 8. Setiap kenaikan butuh satu syarat lebih dulu: bertemu lagi dengan Tetangga itu di Starsea untuk level 2, lalu satu Misi Level Persahabatan untuk tiap level, dan di level 8 Tetangga itu menjadi Sahabat Sejatimu. Selama itu, Tetangga punya selera hadiah, permintaan, rutinitas harian, Cerita empat bab, dan Kenang-Kenangan masing-masing."
       },
       "home": {
         "name": "Rumah",
-        "blurb": "Peningkatan rumah, Rating Rumah, Vignette, dan pewarnaan furnitur."
+        "blurb": "Peningkatan rumah, Rating Rumah, Vignette, dan pewarnaan furnitur.",
+        "body": "Rumah yang lebih besar dipesan lewat Layanan Rumah di Loomix Mart, dan setiap rumah juga menambah kapasitas Gudangmu. Setelah rumahmu menjadi Small Cottage, kamu bisa meminta Rating Rumah, yang menilai furnitur di dalamnya: seberapa banyak, seberapa serasi warna, gaya, dan materialnya, seberapa langka, dan dari set mana asalnya. Tingkat bintang yang lebih tinggi dibutuhkan untuk memesan rumah yang lebih besar, dan furnitur milikmu bisa diwarnai ulang dengan Color Can di DIY Bench."
       },
       "appearance": {
         "name": "Penampilan",
-        "blurb": "Pakaian, gaya rambut, dan pewarna rambut."
+        "blurb": "Pakaian, gaya rambut, dan pewarna rambut.",
+        "body": "Lemari pakaian mengelompokkan pakaian ke dalam set bernama, dan sebagian set dilengkapi gaya rambut dan gaya mata. Di Spellbound Salon, sepasang bunga ditukar dengan pewarna rambut: bunga mewarnai warna dasar dan Spellbubble mewarnai highlight rambut. Studio pakaian memungkinkanmu mencoba pakaian dan set pakaian lengkap dalam 3D."
       },
       "starsea-voyage": {
         "name": "Starsea Voyage",
-        "blurb": "Berlayar di Starsea, Islet, dan pendamping."
+        "blurb": "Berlayar di Starsea, Islet, dan pendamping.",
+        "body": "Islet adalah pulau-pulau kecil tempat kamu mendarat selama Starsea Voyage. Masing-masing dari tiga zona Starsea punya dua belas Islet, dan kamu butuh Star Anchor untuk berlabuh di salah satunya. Setiap Islet punya hewan unggulan dan produk lokalnya sendiri, dan tiap Tetangga yang kamu ajak punya kemampuan mengumpulkan masing-masing."
       },
       "starsea-call": {
         "name": "Starsea Call",
-        "blurb": "Kumpulan Starsea Call, undian, dan penukaran."
+        "blurb": "Kumpulan Starsea Call, undian, dan penukaran.",
+        "body": "Starsea Call adalah gacha di game ini. Sebagian kumpulan memakai 1 Curio Sea Whistle per undian dan langsung memberi item set, dengan duplikat berubah menjadi Curio Cloth atau Curio Block. Sisanya memakai 1 Sea Whistle per undian dan memberi Yarn atau Block untuk ditukar dengan item di konter penukaran kumpulan itu, dengan paket berisi 20 atau lebih setidaknya sekali setiap 10 undian."
       },
       "luca-arbor": {
         "name": "Luca Arbor",
-        "blurb": "Luca Arbor, levelnya, dan Luca Fruit."
+        "blurb": "Luca Arbor, levelnya, dan Luca Fruit.",
+        "body": "Luca Arbor tumbuh melalui 43 node progres, masing-masing dibeli dengan Luca dan membuka sesuatu yang baru di planetmu. Luca Fruit dipasang di slot Luca Arbor untuk mengubah tampilan sebagian planet: rumput, sungai, pantai, tebing, karang, atau langitnya. Hanya satu buah dari tiap jenis perubahan yang bisa aktif sekaligus, dan banyak di antaranya berasal dari Kenang-Kenangan Tetangga."
       },
       "weather-and-seasons": {
         "name": "Cuaca dan musim",
-        "blurb": "Cuaca, musim, dan event musiman."
+        "blurb": "Cuaca, musim, dan event musiman.",
+        "body": "Weather Clock di planetmu menampilkan cuaca dan Ramalan Cuaca. Setiap hari game memilih satu jenis hari, dan itu menentukan cuaca jam demi jam. Musim event seperti Musim Turunnya Salju membawa zona Starsea, Tetangga musiman, dan Kenang-Kenangan tersendiri."
       },
       "money": {
         "name": "Uang dan toko",
-        "blurb": "Dough, mata uang lainnya, dan toko."
+        "blurb": "Dough, mata uang lainnya, dan toko.",
+        "body": "Dough adalah uang sehari-hari: kamu mendapatkannya dengan menjual hasil tangkapan, panen, dan masakanmu, dan hampir semua barang di Glenn's Goods dibayar dengannya. Toko lain menerima mata uangnya sendiri: Loomix Mart menerima Footprint, Prize Kiosk di Galactic Bazaar menerima Bazaar Jelly, dan Neighbor Wardrobe menerima Neighbor Outfit Token. Rak dengan rotasi harian hanya menampilkan beberapa barangnya setiap hari."
       },
       "archiboos": {
         "name": "Archiboo",
-        "blurb": "Archiboo dan Kenang-Kenangan Tetangga yang didapat darinya."
+        "blurb": "Archiboo dan Kenang-Kenangan Tetangga yang didapat darinya.",
+        "body": "Archiboo diberikan kepada Tetangga untuk ditukar dengan Kenang-Kenangan. Di Starcove, kamu mengirimkannya ke Planette milik seorang Tetangga untuk menaikkan Tahap Perkembangannya; setiap tahap memberi satu Kenang-Kenangan, dan tahap terakhir memberi Luca Fruit Tetangga itu. White Archiboo adalah jenis yang paling umum, sedangkan Snowspring Archiboo berasal dari Jejak Harian Musim Turunnya Salju dan diberikan kepada Tetangga musim itu."
       },
       "galactic-bazaar": {
         "name": "Galactic Bazaar",
-        "blurb": "Game ritme, kuis, dan Prize Kiosk."
+        "blurb": "Game ritme, kuis, dan Prize Kiosk.",
+        "body": "Setiap aktivitas di Galactic Bazaar memberi Bazaar Jelly, sampai batas harian, dan Prize Kiosk di dekat panggung menukarnya dengan item berguna, pakaian Bazaar, alat musik, dan furnitur. Rhythm Challenge, game ritme yang dipandu Aleo di panggung Bazaar, buka setiap hari pukul 19:00 sampai 07:00 dan memberi hadiah menurut skor total tim, jadi bermain bersama pemain lain memberi lebih banyak. Kuis Lalu Lintas Starsea dari Harpeno mengajukan satu pertanyaan sehari setelah Level Persahabatanmu dengannya mencapai Lv. 6."
       },
       "progress": {
         "name": "Progres",
-        "blurb": "Misi, tugas harian, pencapaian, gelar, peringkat, dan reaksi."
+        "blurb": "Misi, tugas harian, pencapaian, gelar, peringkat, dan reaksi.",
+        "body": "Misi disebut Memo, dan mengikuti cerita tiap Tetangga serta cerita planetmu. Jejak Harian di Jurnal Jejak Kaki memberi satu set berisi empat tugas per hari, dan satu hari dalam game berlangsung dari pukul 06:00 sampai 05:59. Pencapaian, gelar, peringkat kemampuan, dan Reaksi adalah tujuan jangka panjang, masing-masing dicantumkan bersama cara mendapatkannya."
       }
     }
   },
@@ -2438,7 +2564,31 @@
     "edit": "Sunting halaman ini"
   },
   "discordBot": {
+    "pageTitle": "Mobai, Bot Discord untuk Petit Planet",
+    "title": "Mobai, bot Discord",
+    "lead": "Mobai menghadirkan wiki Miracle Parade ke server Discord-mu. Cari Tetangga, hewan, furnitur, resep, dan panduan dengan slash command, lihat apa yang bisa ditangkap jam ini, jelajahi Pasar dan daftarkan planetmu, serta dapatkan berita resmi Petit Planet yang diposting ke sebuah channel.",
+    "add": "Tambahkan Mobai ke servermu",
+    "join": "Gabung ke Discord kami",
+    "dashboard": "Buka dasbor",
+    "addNote": "Untuk menambahkan bot, kamu perlu izin Kelola Server di server yang kamu pilih. Kalau ingin mencoba perintahnya dulu, gabung ke Discord kami, tempat Mobai sudah berjalan. Setelah bot ditambahkan, staf servermu masuk ke dasbor dengan Discord untuk memilih channel berita dan menyalakan atau mematikan fitur.",
+    "lookupsTitle": "Perintah pencarian",
+    "lookupsLead": "Mulai ketik sebuah nama dan Discord akan menyarankan hasil yang cocok. Setiap jawaban berupa kartu singkat yang menautkan ke halaman lengkapnya di situs ini.",
     "commands": {
+      "lookup": "Cari di seluruh wiki sekaligus.",
+      "neighbor": "Galaksi seorang Tetangga, ulang tahunnya, cara bertemu dengannya, dan hadiah yang dia sukai.",
+      "creature": "Ikan, serangga, atau hewan pesisir: kelangkaan, harga jual, serta jam dan tempat kemunculannya.",
+      "item": "Tanaman panen, buah, atau material, beserta harga jual dan asalnya.",
+      "furniture": "Sebuah furnitur: ukuran, harga, set, dan resep untuk membuatnya.",
+      "clothing": "Sebuah pakaian dan cara mendapatkannya.",
+      "recipe": "Hasil sebuah resep memasak atau kreasi dan apa saja yang dibutuhkannya.",
+      "guide": "Cari panduan menurut judulnya.",
+      "catchnow": "Hewan yang bisa kamu tangkap jam ini di servermu, dari yang paling langka.",
+      "birthdays": "Ulang tahun Tetangga yang akan datang.",
+      "codes": "Kode penukaran yang dilaporkan pemain, masing-masing dengan tautan ke halaman penukaran resmi.",
+      "reset": "Berapa lama lagi sampai reset harian di servermu.",
+      "news": "Berita resmi Petit Planet terbaru.",
+      "collection": "Progres koleksimu sendiri dalam bentuk batang, dari akun yang kamu pakai untuk masuk ke situs ini. Hanya kamu yang melihatnya kecuali kamu memilih membagikannya.",
+      "newschannel": "Untuk staf server: pilih channel tempat berita resmi diposting otomatis begitu terbit.",
       "marketBrowse": "Harga Greenmarket dan stok Glenn's Goods hari ini, per server atau per barang, dengan Star Code.",
       "marketList": "Daftarkan planetmu dari Discord: Star Code dan tiga harga tanaman minggu ini. Setelah itu ada tombol untuk memperbarui harga, menambah atau menghapus barang toko, atau menarik daftarmu. Dengan opsi item, nama barang Glenn's Goods muncul saat kamu mengetik.",
       "marketAlert": "add, list, atau remove: pesan langsung saat ada planet yang mendaftarkan barang yang kamu cari, atau tanaman dengan harga sama atau di atas hargamu. Maksimal 10 pengingat.",
@@ -2446,7 +2596,34 @@
       "currency": "Sebuah mata uang dan kegunaannya.",
       "help": "Apa saja yang bisa dilakukan Mobai, serta formulir untuk meminta bantuan atau melaporkan masalah kepada tim situs."
     },
+    "extras": {
+      "official": "Berita resmi di sebuah channel: pengumuman baru HoYoverse dan postingan resmi Petit Planet, dikirim ke channel yang kamu atur dengan /newschannel.",
+      "moderation": "Alat moderasi untuk staf server: peringatan, automod, log audit, dan pesan sambutan.",
+      "community": "Polling, pengingat, saran, dan pengumuman terjadwal."
+    },
+    "unofficial": "Mobai adalah proyek penggemar tidak resmi dan tidak berafiliasi dengan HoYoverse. Data game-nya berasal dari API publik Miracle Parade.",
     "marketTitle": "Perintah Pasar",
-    "marketLead": "<market>Pasar</market> di Discord: harga beli dan barang jualan planet para pemain hari ini, lengkap dengan Star Code untuk berkunjung."
+    "marketLead": "<market>Pasar</market> di Discord: harga beli dan barang jualan planet para pemain hari ini, lengkap dengan Star Code untuk berkunjung.",
+    "timelyTitle": "Progresmu dan apa yang sedang berlangsung",
+    "extrasTitle": "Juga tersedia"
+  },
+  "iconIndex": {
+    "pageTitle": "Indeks Ikon untuk Developer",
+    "title": "Indeks ikon",
+    "lead": "Semua gambar yang disajikan situs ini, beserta nama dan tautannya: ikon untuk entri, mata uang, dan bintang rating. Pakai di bot, overlay, atau alat buatanmu. Daftar yang sama tersedia di API.",
+    "terms": "Gambar kecil berupa file WebP 100 piksel; bila ada PNG yang lebih besar, file itu juga disediakan. Karya seninya milik HoYoverse. Tautkan ke file-file ini alih-alih menyalinnya, dan cantumkan kredit untuk Miracle Parade.",
+    "loading": "Memuat ikon…",
+    "failed": "Ikon tidak bisa dimuat. Coba lagi sebentar lagi.",
+    "all": "Semua",
+    "search": "Cari menurut nama",
+    "count": "{count, plural, other {# ikon}}",
+    "copy": "Salin tautan",
+    "copyFull": "Salin ukuran besar",
+    "copied": "Tersalin",
+    "more": "Tampilkan lagi (sisa {count})",
+    "groups": {
+      "currency": "Mata uang",
+      "ui": "Antarmuka"
+    }
   }
 }
