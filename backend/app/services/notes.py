@@ -15,7 +15,18 @@ LINES_MAX = 3
 LOOSE_LEFT = 2
 WHERE_EXTRAS = ("Distribution", "Islets", "Dropped by", "Found as")
 DROP_EXTRAS = ("Dropped by", "Found as", "Shaking drops")
-DROP_WORDS = ("drop", "drops", "dropped", "shake", "shaking", "shaken")
+DROP_WORDS = (
+    "drop",
+    "drops",
+    "dropped",
+    "give",
+    "gives",
+    "farm",
+    "mine",
+    "shake",
+    "shaking",
+    "shaken",
+)
 HABITAT_EXTRA = "Exhibit"
 HABITAT_WORDS = ("habitat", "habitats", "live", "lives", "living")
 EXTRA_FIELDS = {"ingredients": ("Ingredients",)}
