@@ -1065,6 +1065,7 @@
       "backlinks": "Bu kayıttan söz eden kayıtlar.",
       "byId": "Kalıcı kimliklerine göre, virgülle ayrılmış en fazla 200 kayıt.",
       "search": "Tüm türlerde ada göre arama.",
+      "retrieve": "Bir soruyla en iyi eşleşen site bölümleri; her biri başlığı, sayfa yolu ve kısa bir metinle gelir. Boş liste, sitenin konuyu ele almadığı anlamına gelir.",
       "icons": "CDN'deki tüm görseller, adları ve bağlantılarıyla; para birimi simgeleri ve derece yıldızı dahil.",
       "updates": "Sitenin değişiklik günlüğü, en yenisi en üstte.",
       "calendar": "Mevsim tarihleri ve mahsul pazarı dönemleri.",
@@ -1155,6 +1156,10 @@
     "discordBot": {
       "title": "Discord botu",
       "body": "Discord botumuz Mobai'nin /collection komutunu kullanırsan bot, Discord kullanıcınla oturum açılmış hesabın koleksiyon toplamlarını bu siteden ister ve sen kanalda paylaşmayı seçmediğin sürece bunları yalnızca sana gösterir. Bota yalnızca sayılar gider, işaretlediklerinin listesi gitmez ve toplamlarına başka kimse bakamaz."
+    },
+    "askSite": {
+      "title": "Siteye sor",
+      "body": "Siteye sor bölümüne yazılan sorular, sık sorulanların cevabı bir sonraki kişi için hazır olsun diye, soranı tanıtan hiçbir bilgi olmadan cevabıyla birlikte saklanır. Sorun ve bu sitenin ilgili bölümleri dışarıdaki bir şirkete değil, sitenin kendi çalıştırdığı yardımcı programa gönderilir."
     }
   },
   "about": {
@@ -2182,6 +2187,23 @@
       "body": "Bir şeyler yaz.",
       "bodyLong": "Metin en fazla 1.000 karakter olabilir."
     }
+  },
+  "askSite": {
+    "open": "Siteye sor",
+    "title": "Siteye sor",
+    "label": "Sorun",
+    "placeholder": "Petit Planet hakkında sor…",
+    "send": "Sor",
+    "asking": "Düşünüyor…",
+    "note": "Cevapları bu siteyi okuyan otomatik bir yardımcı yazar. Yanılabilir, bu yüzden bağlantılı sayfalara bak.",
+    "sources": "Bu sayfalardan",
+    "wait": "{seconds} sn sonra tekrar sorabilirsin.",
+    "uncovered": "Yalnızca bu sitenin ele aldığı Petit Planet sorularını cevaplayabilirim.",
+    "resting": "Yardımcı şu anda dinleniyor. En yakın sayfalar bunlar.",
+    "failed": "Bir şeyler ters gitti. Tekrar dene.",
+    "empty": "Önce bir soru yaz.",
+    "tooLong": "Soru en fazla {count} karakter olabilir.",
+    "close": "Kapat"
   },
   "catchRecords": {
     "title": "En büyük avlar",

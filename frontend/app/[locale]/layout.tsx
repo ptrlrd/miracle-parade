@@ -10,6 +10,7 @@ import { HTML_LANG, isLocale, PRERENDERED_LOCALES } from "@/i18n/locales";
 import { messagesFor } from "@/i18n/messages";
 import { jsonLd, shareImages } from "@/lib/seo";
 import { PlanetSync } from "@/app/components/account/PlanetSync";
+import { AskSite } from "@/app/components/shell/AskSite";
 import { AnalyticsTag } from "@/app/components/analytics/AnalyticsTag";
 import { ConsentBar } from "@/app/components/analytics/ConsentBar";
 import { ASSETS_URL, SITE_ICON, SITE_URL } from "@/lib/site";
@@ -98,6 +99,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
           {process.env.NODE_ENV === "production" && <AnalyticsTag />}
           <ConsentBar />
           <AppShell>{children}</AppShell>
+          <AskSite />
         </NextIntlClientProvider>
       </body>
     </html>

@@ -238,6 +238,8 @@ The public API and the tests need no configuration. Everything is read from `MP_
 | `MP_DISCORD_GUILD_ID`, `MP_DISCORD_ROLE_ADMIN`, `MP_DISCORD_ROLE_EDITOR` | Which server roles grant the editor and admin roles |
 | `MP_DISCORD_REVIEW_WEBHOOK_URL` | Webhook of the channel where suggestions waiting for review are announced |
 | `MP_DISCORD_MARKET_WEBHOOK_URL` | Optional. Webhook that hears about reported market listings. Empty by default: reports are then only read by a bot through the report feed |
+| `MP_ASK_URL` | Full address of an OpenAI-compatible chat completions endpoint that writes the answers for the question box. Empty switches the question box off |
+| `MP_ASK_MODEL`, `MP_ASK_KEY`, `MP_ASK_TIMEOUT` | Model name sent in each request, an optional bearer key, and how many seconds to wait for an answer |
 | `MP_FRONTEND_URL`, `MP_CORS_ORIGINS` | Where sign-in returns to, and who may call with cookies |
 | `MP_COOKIE_SECURE`, `MP_SESSION_TTL_HOURS` | Session cookie settings |
 | `MP_LOCALES` | Locales text may be written in |

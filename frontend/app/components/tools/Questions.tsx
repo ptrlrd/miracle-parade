@@ -78,7 +78,7 @@ function BodyField({
         rows={rows}
         maxLength={QUESTION_BODY_MAX * 3}
         aria-invalid={invalid || undefined}
-        className={cn(inputClasses(), "h-auto rounded-ctl py-2.5 leading-normal sm:h-auto")}
+        className={cn(inputClasses(), "h-auto rounded-ctl! py-2.5 leading-normal sm:h-auto")}
         required
       />
     </label>

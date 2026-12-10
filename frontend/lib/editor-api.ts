@@ -1,3 +1,4 @@
+import { readReply, type AskOutcome, type AskStatus } from "@/lib/ask-site";
 import type { Look } from "@/lib/character";
 import type { FriendCardFields } from "@/lib/friend-card";
 import type { PostFields, PostKind } from "@/lib/code-post";
@@ -153,6 +154,56 @@ async function call<T>(
   return (await response.json()) as T;
 }
 
+export async function askSiteStatus(): Promise<AskStatus | null> {
+  try {
+    const response = await fetch("/api/editor/ask/status", {
+      headers: { accept: "application/json" },
+      credentials: "same-origin",
+    });
+    if (!response.ok) return null;
+    const data = (await response.json()) as Partial<AskStatus> | null;
+    if (!data || data.enabled !== true) return null;
+    return {
+      enabled: true,
+      maxLength: typeof data.maxLength === "number" ? data.maxLength : 0,
+      cooldown: typeof data.cooldown === "number" ? data.cooldown : 0,
+    };
+  } catch {
+    return null;
+  }
+}
+
+export async function askSiteQuestion(question: string, lang: string): Promise<AskOutcome> {
+  const headers: Record<string, string> = {
+    accept: "application/json",
+    "content-type": "application/json",
+  };
+  if (csrfToken) headers["x-csrf-token"] = csrfToken;
+  try {
+    const response = await fetch("/api/editor/ask/question", {
+      method: "POST",
+      headers,
+      credentials: "same-origin",
+      cache: "no-store",
+      body: JSON.stringify({ question, lang }),
+    });
+    const data: unknown = await response.json().catch(() => null);
+    if (response.status === 429) {
+      const wait = (data as { wait?: unknown } | null)?.wait;
+      return { state: "wait", seconds: typeof wait === "number" && wait > 0 ? Math.ceil(wait) : 60 };
+    }
+    if (response.status === 503) return { state: "off" };
+    if (!response.ok) {
+      const detail = (data as { detail?: unknown } | null)?.detail;
+      return { state: "failed", message: typeof detail === "string" ? detail : "" };
+    }
+    const reply = readReply(data);
+    return reply ? { state: "reply", reply } : { state: "failed", message: "" };
+  } catch {
+    return { state: "failed", message: "" };
+  }
+}
+
 const enc = encodeURIComponent;
 
 function query(params: Record<string, string | number | undefined>): string {
@@ -238,6 +289,14 @@ export interface QuestionThread {
   question: QuestionSummary & { body: string; mine: boolean };
   replies: QuestionReplyEntry[];
   full: boolean;
+}
+
+export interface AskedQuestionRow {
+  question: string;
+  locale: string;
+  hits: number;
+  covered: boolean;
+  lastAsked: string | null;
 }
 
 export interface TradeListing {
@@ -418,6 +477,8 @@ export const editorApi = {
   deleteFriendCard: () => call<{ card: null }>("POST", "/api/editor/friends/mine/delete"),
   removeFriendCard: (cardId: string) =>
     call<{ removed: string }>("POST", `/api/editor/friends/cards/${enc(cardId)}/remove`),
+  askTop: () =>
+    call<{ enabled: boolean; questions: AskedQuestionRow[] }>("GET", "/api/editor/ask/top"),
   questions: (params: { q?: string; offset?: number } = {}) =>
     call<{ questions: QuestionSummary[]; more: boolean; page: number }>(
       "GET",

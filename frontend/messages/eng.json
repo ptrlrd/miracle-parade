@@ -196,6 +196,23 @@
       "neighborNone": "None",
       "save": "Save",
       "saved": "Saved."
+    },
+    "askStats": {
+      "title": "Ask the site: most asked",
+      "lead": "Questions are stored in a normalized form with no asker. Covered means the site had matching pages.",
+      "loading": "Loading the questions…",
+      "failed": "The questions could not be loaded.",
+      "off": "The question box is switched off (MP_ASK_URL is not set).",
+      "empty": "Nobody has asked anything yet.",
+      "yes": "Yes",
+      "no": "No",
+      "cols": {
+        "question": "Question",
+        "locale": "Language",
+        "hits": "Asked",
+        "covered": "Covered",
+        "last": "Last asked"
+      }
     }
   },
   "news": {
@@ -1167,6 +1184,7 @@
       "backlinks": "The entries that mention this one.",
       "byId": "Up to 200 entries by their permanent ids, comma-separated.",
       "search": "Search by name across every kind.",
+      "retrieve": "The passages of the site that best match a question, each with its title, page path and a short text. An empty list means the site does not cover it.",
       "icons": "Every picture on the CDN with its name and link, including currency icons and the rating star.",
       "updates": "The site's changelog, newest first.",
       "calendar": "Season dates and crop market windows.",
@@ -1245,6 +1263,10 @@
     "discordBot": {
       "title": "The Discord bot",
       "body": "If you use the /collection command of Mobai, our Discord bot, the bot asks this site for the collection totals of the account signed in with your Discord user, and shows them only to you unless you choose to share them in the channel. It receives counts, not the list of what you marked, and nobody else can look up your totals."
+    },
+    "askSite": {
+      "title": "Ask the site",
+      "body": "Questions typed into Ask the site are stored without anything that identifies the asker, together with the answer, so common answers are ready for the next person. Your question and matching passages of this site are sent to a helper program run by the site, not to an outside company."
     },
     "api": {
       "title": "Rate limits",
@@ -2284,6 +2306,23 @@
       "body": "Write some text.",
       "bodyLong": "The text can be up to 1,000 characters."
     }
+  },
+  "askSite": {
+    "open": "Ask the site",
+    "title": "Ask the site",
+    "label": "Your question",
+    "placeholder": "Ask about Petit Planet…",
+    "send": "Ask",
+    "asking": "Thinking…",
+    "note": "Answers are written by an automated helper that reads this site. It can be wrong, so check the linked pages.",
+    "sources": "From these pages",
+    "wait": "You can ask again in {seconds} s.",
+    "uncovered": "I can only answer questions about Petit Planet that this site covers.",
+    "resting": "The helper is resting right now. These pages are the closest matches.",
+    "failed": "Something went wrong. Try again.",
+    "empty": "Type a question first.",
+    "tooLong": "A question can be up to {count} characters.",
+    "close": "Close"
   },
   "catchRecords": {
     "title": "Biggest catches",

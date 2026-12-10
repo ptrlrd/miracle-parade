@@ -310,6 +310,27 @@ class QuestionReply(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 
+class AskedQuestion(Base):
+    __tablename__ = "asked_questions"
+    __table_args__ = (
+        UniqueConstraint("question_key", "locale", name="uq_asked_questions_key_locale"),
+        Index("ix_asked_questions_popular", "hits"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=_uuid)
+    question_key: Mapped[str] = mapped_column(Text)
+    locale: Mapped[str] = mapped_column(Text)
+    answer: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    sources: Mapped[list[dict[str, str]]] = mapped_column(
+        JSONB, default=list, server_default=text("'[]'::jsonb")
+    )
+    covered: Mapped[bool] = mapped_column(Boolean, default=True, server_default=text("true"))
+    content_version: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    hits: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    last_asked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
 class MarketListing(Base):
     __tablename__ = "market_listings"
     __table_args__ = (

@@ -1065,6 +1065,7 @@
       "backlinks": "As entradas que mencionam esta.",
       "byId": "Até 200 entradas pelos ids permanentes, separados por vírgula.",
       "search": "Busca por nome em todos os tipos.",
+      "retrieve": "Os trechos do site que melhor correspondem a uma pergunta, cada um com título, caminho da página e um texto curto. Uma lista vazia significa que o site não cobre o assunto.",
       "icons": "Todas as imagens da CDN com nome e link, incluindo os ícones de moedas e a estrela de avaliação.",
       "updates": "O histórico de mudanças do site, do mais recente ao mais antigo.",
       "calendar": "Datas das estações e períodos do mercado de plantações.",
@@ -1155,6 +1156,10 @@
     "discordBot": {
       "title": "O bot do Discord",
       "body": "Se você usa o comando /collection do Mobai, nosso bot do Discord, o bot pede a este site os totais da coleção da conta em que você entrou com seu usuário do Discord e os mostra só para você, a menos que você escolha compartilhá-los no canal. Ele recebe contagens, não a lista do que você marcou, e ninguém mais consegue consultar seus totais."
+    },
+    "askSite": {
+      "title": "Perguntar ao site",
+      "body": "As perguntas digitadas em Perguntar ao site são guardadas junto com a resposta, sem nada que identifique quem perguntou, para que as respostas mais comuns fiquem prontas para a próxima pessoa. Sua pergunta e os trechos correspondentes deste site são enviados a um programa ajudante mantido pelo site, não a uma empresa externa."
     }
   },
   "about": {
@@ -2182,6 +2187,23 @@
       "body": "Escreva algum texto.",
       "bodyLong": "O texto pode ter até 1.000 caracteres."
     }
+  },
+  "askSite": {
+    "open": "Perguntar ao site",
+    "title": "Perguntar ao site",
+    "label": "Sua pergunta",
+    "placeholder": "Pergunte sobre Petit Planet…",
+    "send": "Perguntar",
+    "asking": "Pensando…",
+    "note": "As respostas são escritas por um ajudante automático que lê este site. Ele pode errar, então confira as páginas indicadas.",
+    "sources": "Destas páginas",
+    "wait": "Você poderá perguntar de novo em {seconds} s.",
+    "uncovered": "Só posso responder perguntas sobre Petit Planet que este site cobre.",
+    "resting": "O ajudante está descansando agora. Estas são as páginas mais próximas.",
+    "failed": "Algo deu errado. Tente de novo.",
+    "empty": "Digite uma pergunta primeiro.",
+    "tooLong": "Uma pergunta pode ter até {count} caracteres.",
+    "close": "Fechar"
   },
   "catchRecords": {
     "title": "Maiores capturas",

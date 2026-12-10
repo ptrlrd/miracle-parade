@@ -1065,6 +1065,7 @@
       "backlinks": "Les entrées qui mentionnent celle-ci.",
       "byId": "Jusqu'à 200 entrées par leurs identifiants permanents, séparés par des virgules.",
       "search": "Recherche par nom dans tous les types.",
+      "retrieve": "Les passages du site qui correspondent le mieux à une question, chacun avec son titre, le chemin de la page et un court texte. Une liste vide signifie que le site ne traite pas le sujet.",
       "icons": "Toutes les images du CDN avec leur nom et leur lien, y compris les icônes de monnaie et l'étoile de notation.",
       "updates": "Le journal des modifications du site, les plus récentes en premier.",
       "calendar": "Dates des saisons et périodes du marché des cultures.",
@@ -1155,6 +1156,10 @@
     "discordBot": {
       "title": "Le bot Discord",
       "body": "Si tu utilises la commande /collection de Mobai, notre bot Discord, le bot demande à ce site les totaux de collection du compte connecté avec ton utilisateur Discord, et ne les montre qu'à toi, sauf si tu choisis de les partager dans le salon. Il reçoit des totaux, pas la liste de ce que tu as marqué, et personne d'autre ne peut consulter tes totaux."
+    },
+    "askSite": {
+      "title": "Demander au site",
+      "body": "Les questions saisies dans « Demander au site » sont conservées avec leur réponse, sans rien qui identifie la personne qui les pose, afin que les réponses courantes soient prêtes pour la suivante. Ta question et les passages correspondants de ce site sont envoyés à un programme d'assistance géré par le site, et non à une entreprise extérieure."
     }
   },
   "about": {
@@ -2182,6 +2187,23 @@
       "body": "Écris un peu de texte.",
       "bodyLong": "Le texte peut faire jusqu'à 1 000 caractères."
     }
+  },
+  "askSite": {
+    "open": "Demander au site",
+    "title": "Demander au site",
+    "label": "Ta question",
+    "placeholder": "Pose une question sur Petit Planet…",
+    "send": "Demander",
+    "asking": "Réflexion…",
+    "note": "Les réponses sont rédigées par un assistant automatique qui lit ce site. Il peut se tromper : vérifie les pages liées.",
+    "sources": "D'après ces pages",
+    "wait": "Tu pourras reposer une question dans {seconds} s.",
+    "uncovered": "Je ne peux répondre qu'aux questions sur Petit Planet que ce site traite.",
+    "resting": "L'assistant se repose pour le moment. Voici les pages les plus proches.",
+    "failed": "Une erreur s'est produite. Réessaie.",
+    "empty": "Écris d'abord une question.",
+    "tooLong": "Une question peut faire jusqu'à {count} caractères.",
+    "close": "Fermer"
   },
   "catchRecords": {
     "title": "Plus grosses prises",
