@@ -406,3 +406,158 @@ def test_only_admins_see_the_most_asked_questions(anon, login, make_bot, db, see
     assert "10.0.0" not in login("admin", "second").get(f"{URL}/top").text
     public = anon.get("/v1/retrieve", params={"q": "starlit koi"}).text
     assert "hits" not in public
+
+
+@pytest.fixture()
+def crowded(db, seeded):
+    lamp = db.scalars(select(Entity).where(Entity.key == "furniture.moon-lamp")).one()
+    lamp.name = {"eng": "Birthday Lamp"}
+    lamp.description = {"eng": "A lamp for a birthday party. Koi appear on its shade."}
+    db.add(
+        Dataset(
+            key="creature-trivia",
+            data={
+                "title": {"eng": "Creature trivia"},
+                "sections": [
+                    {
+                        "id": "facts",
+                        "rows": [
+                            {
+                                "creature": [
+                                    {"ref": "critter.starlit-koi", "name": {"eng": "Starlit Koi"}}
+                                ],
+                                "fact": {
+                                    "eng": "Koi appear to glow and appear in ponds when koi appear."
+                                },
+                            },
+                            {
+                                "creature": [
+                                    {
+                                        "ref": "critter.ember-firefly",
+                                        "name": {"eng": "Ember Firefly"},
+                                    }
+                                ],
+                                "fact": {"eng": "They appear at dusk and appear again at dawn."},
+                            },
+                        ],
+                    }
+                ],
+            },
+        )
+    )
+    db.add(
+        Dataset(
+            key="letters",
+            data={
+                "title": {"eng": "Letters"},
+                "sections": [
+                    {
+                        "id": "all",
+                        "rows": [
+                            {
+                                "from": [{"ref": "neighbor.mochi", "name": {"eng": "Mochi"}}],
+                                "text": {
+                                    "eng": "Mochi wrote: happy birthday, enjoy your birthday gift!"
+                                },
+                            },
+                            {
+                                "from": [{"ref": "neighbor.mochi", "name": {"eng": "Mochi"}}],
+                                "text": {
+                                    "eng": "Mochi likes the pond and says where she lives is cozy."
+                                },
+                            },
+                        ],
+                    }
+                ],
+            },
+        )
+    )
+    guide = db.scalars(select(Entity).where(Entity.kind == "guide")).first()
+    if guide is not None:
+        guide.notes = {
+            "eng": "## Lighting\nThe Birthday Lamp is a good first lamp to craft for a party."
+        }
+    db.commit()
+
+
+def kinds_and_paths(db, question):
+    return [(chunk.kind, chunk.path) for chunk, _score in retrieval.retrieve(db, question, "eng")]
+
+
+def test_an_entry_page_outranks_rows_that_only_mention_the_word(db, crowded):
+    found = kinds_and_paths(db, "where do koi appear")
+    assert found[0] == ("critter", "/gallery/starlit-koi")
+    assert found.index(("critter", "/gallery/starlit-koi")) < found.index(
+        ("table", "/data/creature-trivia")
+    )
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "when is mochi birthday",
+        "what does mochi like",
+        "where does mochi live",
+        "Mochi's birthday?",
+    ],
+)
+def test_a_question_about_a_neighbor_puts_the_neighbor_first(db, crowded, question):
+    found = kinds_and_paths(db, question)
+    assert found[0] == ("neighbor", "/neighbors/mochi"), found
+    assert all(kind != "table" for kind, _path in found[:1])
+
+
+def test_a_named_item_comes_first_then_guides_then_tables(db, crowded):
+    db.add(
+        Dataset(
+            key="shop-stock",
+            data={
+                "title": {"eng": "Shop stock"},
+                "sections": [
+                    {
+                        "id": "all",
+                        "rows": [
+                            {
+                                "item": [
+                                    {"ref": "furniture.moon-lamp", "name": {"eng": "Birthday Lamp"}}
+                                ],
+                                "price": 300,
+                            }
+                        ],
+                    }
+                ],
+            },
+        )
+    )
+    db.commit()
+    found = kinds_and_paths(db, "how do I get a birthday lamp")
+    assert found[0] == ("furniture", "/furniture/moon-lamp")
+    order = [kind for kind, _path in found]
+    tables = [at for at, kind in enumerate(order) if kind == "table"]
+    guides = [at for at, kind in enumerate(order) if kind == "guide"]
+    assert tables, found
+    if guides:
+        assert max(guides) < min(tables), found
+
+
+def test_rare_words_count_for_more_than_common_ones(db, crowded):
+    corpus = retrieval.corpus_for(db, "eng")
+    scores = dict(
+        (chunk.path, score) for chunk, score in retrieval.search(corpus, "starlit appear", limit=12)
+    )
+    assert scores["/gallery/starlit-koi"] > scores.get("/data/creature-trivia", 0)
+    assert retrieval.search(corpus, "starlit appear", limit=12)[0][0].path == "/gallery/starlit-koi"
+    assert retrieval.search(corpus, "appear") == [] or all(
+        chunk.kind != "table" or "appear" in chunk.text.lower()
+        for chunk, _score in retrieval.search(corpus, "appear")
+    )
+
+
+def test_question_words_in_other_languages_are_ignored(db, crowded):
+    assert retrieval.tokens("wo finde ich den Starlit Koi") == ["starlit", "koi"]
+    assert retrieval.tokens("où est le Starlit Koi") == ["starlit", "koi"]
+    assert retrieval.tokens("dónde está el Starlit Koi")[-2:] == ["starlit", "koi"]
+    assert kinds_and_paths(db, "wo finde ich den Starlit Koi")[0] == (
+        "critter",
+        "/gallery/starlit-koi",
+    )
