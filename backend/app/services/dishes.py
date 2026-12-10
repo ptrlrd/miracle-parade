@@ -1,4 +1,5 @@
 import re
+import threading
 from typing import Any
 
 from sqlalchemy import func, select
@@ -24,6 +25,9 @@ OPTION_SPLIT = re.compile(r"[/／]")
 RARITY_OF = {"rare": 2, "stellar": 3}
 WIDE_CLASSES = frozenset({"fish", "seafood"})
 FITTING_KINDS = ("critter", *INGREDIENT_KINDS)
+
+_held: dict[str, tuple[tuple[Any, ...], dict[str, Any]]] = {}
+_building = threading.Lock()
 
 
 def _plain(text: str) -> str:
@@ -245,9 +249,27 @@ def _related(session: Session, payload: dict[str, Any], own: list[dict[str, Any]
     return [entry(other) for _shared, _order, other in scored[:RELATED_SHOWN]]
 
 
+def _version(session: Session) -> tuple[Any, ...]:
+    entities = session.execute(select(func.count(Entity.id), func.max(Entity.updated_at))).one()
+    tables = session.execute(select(func.count(Dataset.key), func.max(Dataset.updated_at))).one()
+    return (*entities, *tables)
+
+
 def details(session: Session, payload: dict[str, Any]) -> dict[str, Any] | None:
     if not is_dish(payload):
         return None
+    version = _version(session)
+    held = _held.get(payload["id"])
+    if held is not None and held[0] == version:
+        return held[1]
+    with _building:
+        held = _held.get(payload["id"])
+        if held is None or held[0] != version:
+            held = _held[payload["id"]] = (version, _build(session, payload))
+    return held[1]
+
+
+def _build(session: Session, payload: dict[str, Any]) -> dict[str, Any]:
     ref = {"kind": "recipe", "id": payload["id"]}
     own = slots(payload)
     fitting = _public(session, Entity.game["cooksInto"].contains([ref]), FITTING_KINDS)
