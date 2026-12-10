@@ -1124,7 +1124,7 @@
     },
     "none": {
       "title": "Chia sẻ",
-      "body": "Chúng tôi không bán bất cứ thông tin gì về bạn. Số liệu thống kê lượt truy cập do Google xử lý như mô tả ở trên, và chỉ khi phân tích được bật. Những câu hỏi Trixie không trả lời được từ trang web được gửi tới nhà cung cấp AI (Z.ai) như mô tả ở mục Hỏi Trixie. Ngoài ra không có gì được chia sẻ với bất kỳ ai."
+      "body": "Chúng tôi không bán bất cứ thông tin gì về bạn. Số liệu thống kê lượt truy cập do Google xử lý như mô tả ở trên, và chỉ khi phân tích được bật. Những câu hỏi Trixie không trả lời được từ trang web được gửi tới nhà cung cấp AI bên ngoài như mô tả ở mục Hỏi Trixie. Ngoài ra không có gì được chia sẻ với bất kỳ ai."
     },
     "removal": {
       "title": "Xóa dữ liệu",
@@ -1160,7 +1160,7 @@
     },
     "askSite": {
       "title": "Hỏi Trixie",
-      "body": "Câu hỏi nhập vào Hỏi Trixie được lưu cùng câu trả lời, không kèm bất cứ thông tin nào nhận diện người hỏi, để các câu trả lời phổ biến sẵn sàng cho người tiếp theo. Phần lớn câu trả lời lấy trực tiếp từ các trang của trang web này hoặc từ câu trả lời đã lưu trước đó. Khi những nguồn đó không trả lời được, nội dung câu hỏi của bạn và các đoạn trích từ trang web này được gửi tới một nhà cung cấp AI bên ngoài (Z.ai) để viết câu trả lời. Không có tên, tài khoản, địa chỉ hay thông tin cá nhân nào khác được gửi kèm. Vui lòng không nhập thông tin cá nhân vào cuộc trò chuyện. Mỗi câu hỏi và câu trả lời cũng được giữ tối đa 90 ngày cùng một mã ngẫu nhiên của cuộc trò chuyện, không có gì nhận diện bạn, để chúng tôi biết trang còn thiếu gì."
+      "body": "Câu hỏi nhập vào Hỏi Trixie được lưu cùng câu trả lời, không kèm bất cứ thông tin nào nhận diện người hỏi, để các câu trả lời phổ biến sẵn sàng cho người tiếp theo. Phần lớn câu trả lời lấy trực tiếp từ các trang của trang web này hoặc từ câu trả lời đã lưu trước đó. Khi những nguồn đó không trả lời được, nội dung câu hỏi của bạn và các đoạn trích từ trang web này được gửi tới một nhà cung cấp AI bên ngoài để viết câu trả lời. Không có tên, tài khoản, địa chỉ hay thông tin cá nhân nào khác được gửi kèm. Vui lòng không nhập thông tin cá nhân vào cuộc trò chuyện. Mỗi câu hỏi và câu trả lời cũng được giữ tối đa một năm cùng một mã ngẫu nhiên của cuộc trò chuyện, không có gì nhận diện bạn, để chúng tôi biết trang còn thiếu gì."
     }
   },
   "about": {

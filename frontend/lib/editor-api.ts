@@ -311,7 +311,7 @@ export interface AskVia {
   model: number;
 }
 
-export const ASK_LOG_RANGES = [1, 7, 30] as const;
+export const ASK_LOG_RANGES = [1, 7, 30, 0] as const;
 export const ASK_LOG_KINDS = ["answer", "uncovered", "declined", "resting", "error", "support"] as const;
 export const ASK_LOG_VIAS = ["notes", "cache", "model", "none"] as const;
 export type AskLogKind = (typeof ASK_LOG_KINDS)[number];

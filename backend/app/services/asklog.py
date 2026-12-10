@@ -2,12 +2,12 @@ import csv
 import io
 import logging
 import re
-import statistics
 import uuid
 from datetime import UTC, date, datetime, timedelta
 from typing import Any
 
-from sqlalchemy import delete, select
+from sqlalchemy import Text, and_, delete, distinct, func, or_, select
+from sqlalchemy.dialects.postgresql import ARRAY, aggregate_order_by
 from sqlalchemy.orm import Session
 
 from app.models import AskLog
@@ -17,13 +17,13 @@ from app.services.stats import require_admin
 
 logger = logging.getLogger("miracleparade.asklog")
 
-KEEP_DAYS = 90
-RANGES = (1, 7, 30)
+KEEP_DAYS = 365
+ALL_TIME = 0
+RANGES = (ALL_TIME, 1, 7, 30)
 KINDS = ("answer", "uncovered", "declined", "resting", "error", "support")
 VIAS = ("notes", "cache", "model", "none")
 CHAT_ID = re.compile(r"[A-Za-z0-9_-]{8,40}")
 LOW_SCORE = 25.0
-ROWS_READ = 20_000
 GROUPS_SHOWN = 40
 PAGE = 50
 EXPORT_ROWS = 5_000
@@ -87,9 +87,11 @@ def record(
         logger.exception("ask log write failed")
 
 
-def _since(days: int, now: datetime) -> datetime:
+def _since(days: int, now: datetime) -> datetime | None:
     if days not in RANGES:
-        raise Invalid("Choose today, 7 days or 30 days.")
+        raise Invalid("Choose today, 7 days, 30 days or all time.")
+    if days == ALL_TIME:
+        return None
     midnight = datetime(now.year, now.month, now.day, tzinfo=UTC)
     return midnight - timedelta(days=days - 1)
 
@@ -117,75 +119,110 @@ def _row(row: AskLog) -> dict[str, Any]:
     }
 
 
-def _is_gap(row: AskLog) -> bool:
-    if row.kind in ("uncovered", "declined", "resting", "error"):
-        return True
-    return (
-        row.kind == "answer"
-        and row.via == "model"
-        and row.score is not None
-        and row.score < LOW_SCORE
-    )
+def _within(since: datetime | None) -> list[Any]:
+    return [] if since is None else [AskLog.asked_at >= since]
 
 
-def _median(values: list[int]) -> int | None:
-    return round(statistics.median(values)) if values else None
+ASKED = AskLog.kind != "support"
+CALLED = and_(ASKED, or_(AskLog.via == "model", AskLog.kind == "resting"))
+GAP = or_(
+    AskLog.kind.in_(("uncovered", "declined", "resting", "error")),
+    and_(AskLog.kind == "answer", AskLog.via == "model", AskLog.score < LOW_SCORE),
+)
 
 
-def _totals(rows: list[AskLog]) -> dict[str, Any]:
-    asked = [row for row in rows if row.kind != "support"]
-    times = [row.ms for row in asked]
-    called = [row for row in asked if row.via == "model" or row.kind == "resting"]
-    ours = [row.ms - row.model_ms for row in called if row.model_ms is not None]
+def _count(condition: Any) -> Any:
+    return func.count().filter(condition)
+
+
+def _median(column: Any, condition: Any) -> Any:
+    return func.percentile_cont(0.5).within_group(column).filter(condition)
+
+
+def _whole(value: Any) -> int | None:
+    return None if value is None else round(float(value))
+
+
+def _totals(session: Session, since: datetime | None) -> dict[str, Any]:
+    asked_ways = [_count(and_(ASKED, AskLog.via == way)) for way in VIAS]
+    outcomes = [_count(AskLog.kind == kind) for kind in KINDS[:-1]]
+    found = session.execute(
+        select(
+            _count(ASKED),
+            func.count(distinct(AskLog.chat)).filter(ASKED),
+            _count(AskLog.kind == "support"),
+            _median(AskLog.ms, ASKED),
+            func.max(AskLog.ms).filter(ASKED),
+            _count(CALLED),
+            _median(AskLog.model_ms, CALLED),
+            _median(AskLog.upstream_ms, CALLED),
+            _median(AskLog.ms - AskLog.model_ms, CALLED),
+            func.coalesce(func.sum(AskLog.reasoning_tokens).filter(CALLED), 0),
+            *asked_ways,
+            *outcomes,
+        ).where(*_within(since))
+    ).one()
+    ways = found[10 : 10 + len(VIAS)]
+    kinds = found[10 + len(VIAS) :]
     return {
-        "questions": len(asked),
-        "chats": len({row.chat for row in asked if row.chat}),
-        "support": len(rows) - len(asked),
-        "via": {way: sum(1 for row in asked if row.via == way) for way in VIAS},
-        "kind": {kind: sum(1 for row in asked if row.kind == kind) for kind in KINDS[:-1]},
-        "medianMs": _median(times),
-        "slowestMs": max(times, default=None),
-        "modelCalls": len(called),
-        "medianModelMs": _median([row.model_ms for row in called if row.model_ms is not None]),
-        "medianUpstreamMs": _median(
-            [row.upstream_ms for row in called if row.upstream_ms is not None]
-        ),
-        "medianOwnMs": _median(ours),
-        "reasoningTokens": sum(row.reasoning_tokens or 0 for row in called),
+        "questions": found[0],
+        "chats": found[1],
+        "support": found[2],
+        "via": dict(zip(VIAS, ways, strict=True)),
+        "kind": dict(zip(KINDS[:-1], kinds, strict=True)),
+        "medianMs": _whole(found[3]),
+        "slowestMs": found[4],
+        "modelCalls": found[5],
+        "medianModelMs": _whole(found[6]),
+        "medianUpstreamMs": _whole(found[7]),
+        "medianOwnMs": _whole(found[8]),
+        "reasoningTokens": int(found[9]),
     }
 
 
-def _groups(rows: list[AskLog], *, newest: bool) -> list[dict[str, Any]]:
-    grouped: dict[tuple[str, str], dict[str, Any]] = {}
-    for row in rows:
-        if row.kind == "support":
-            continue
-        found = grouped.get((row.question_key, row.locale))
-        if found is None:
-            found = grouped[(row.question_key, row.locale)] = {
-                "question": row.question,
-                "locale": row.locale,
-                "count": 0,
-                "last": _stamp(row.asked_at),
-                "kinds": {},
-                "via": {way: 0 for way in VIAS},
-                "lowestScore": None,
-            }
-        found["count"] += 1
-        found["kinds"][row.kind] = found["kinds"].get(row.kind, 0) + 1
-        found["via"][row.via] = found["via"].get(row.via, 0) + 1
-        if row.score is not None and (
-            found["lowestScore"] is None or row.score < found["lowestScore"]
-        ):
-            found["lowestScore"] = row.score
-    order = (
-        (lambda group: group["last"]) if newest else (lambda group: (group["count"], group["last"]))
+def _groups(session: Session, since: datetime | None, *, gaps: bool) -> list[dict[str, Any]]:
+    last = func.max(AskLog.asked_at)
+    total = func.count()
+    latest = func.array_agg(
+        aggregate_order_by(AskLog.question, AskLog.asked_at.desc()), type_=ARRAY(Text)
+    )[1]
+    query = (
+        select(
+            latest,
+            AskLog.locale,
+            total,
+            last,
+            func.min(AskLog.score),
+            *[_count(AskLog.kind == kind) for kind in KINDS[:-1]],
+            *[_count(AskLog.via == way) for way in VIAS],
+        )
+        .where(ASKED, *_within(since), *([GAP] if gaps else []))
+        .group_by(AskLog.question_key, AskLog.locale)
+        .order_by(*([last.desc()] if gaps else [total.desc(), last.desc()]))
+        .limit(GROUPS_SHOWN)
     )
-    return sorted(grouped.values(), key=order, reverse=True)[:GROUPS_SHOWN]
+    out = []
+    for row in session.execute(query):
+        kinds = row[5 : 5 + len(KINDS) - 1]
+        ways = row[5 + len(KINDS) - 1 :]
+        out.append(
+            {
+                "question": row[0],
+                "locale": row[1],
+                "count": row[2],
+                "last": _stamp(row[3]),
+                "kinds": {
+                    kind: count for kind, count in zip(KINDS[:-1], kinds, strict=True) if count
+                },
+                "via": dict(zip(VIAS, ways, strict=True)),
+                "lowestScore": row[4],
+            }
+        )
+    return out
 
 
-def _filtered(since: datetime, q: str, kind: str, via: str, locale: str) -> Any:
-    query = select(AskLog).where(AskLog.asked_at >= since)
+def _filtered(since: datetime | None, q: str, kind: str, via: str, locale: str) -> Any:
+    query = select(AskLog).where(*_within(since))
     if q.strip():
         needle = q.strip()[:100].replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
         query = query.where(AskLog.question.ilike(f"%{needle}%", escape="\\"))
@@ -217,14 +254,6 @@ def dashboard(
     require_admin(actor)
     forget_old(session)
     since = _since(days, now or datetime.now(UTC))
-    rows = list(
-        session.scalars(
-            select(AskLog)
-            .where(AskLog.asked_at >= since)
-            .order_by(AskLog.asked_at.desc())
-            .limit(ROWS_READ)
-        )
-    )
     start = max(0, offset)
     page = list(
         session.scalars(_filtered(since, q, kind, via, locale).offset(start).limit(PAGE + 1))
@@ -233,13 +262,13 @@ def dashboard(
         "days": days,
         "keepDays": KEEP_DAYS,
         "lowScore": LOW_SCORE,
-        "totals": _totals(rows),
-        "gaps": _groups([row for row in rows if _is_gap(row)], newest=True),
-        "mostAsked": _groups(rows, newest=False),
+        "totals": _totals(session, since),
+        "gaps": _groups(session, since, gaps=True),
+        "mostAsked": _groups(session, since, gaps=False),
         "recent": [_row(row) for row in page[:PAGE]],
         "more": len(page) > PAGE,
         "offset": start,
-        "locales": sorted({row.locale for row in rows}),
+        "locales": sorted(session.scalars(select(distinct(AskLog.locale)).where(*_within(since)))),
     }
 
 

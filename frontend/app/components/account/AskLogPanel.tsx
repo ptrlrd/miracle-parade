@@ -126,7 +126,7 @@ export function AskLogPanel() {
     <section className="flex flex-col gap-4">
       <div>
         <h2>{t("title")}</h2>
-        <p className="mt-1 max-w-[44rem] text-small text-muted">{t("lead", { days: ready?.keepDays ?? 90 })}</p>
+        <p className="mt-1 max-w-[44rem] text-small text-muted">{t("lead")}</p>
       </div>
       <div className="flex flex-wrap gap-1.5" role="group" aria-label={t("range")}>
         {ASK_LOG_RANGES.map((days) => (

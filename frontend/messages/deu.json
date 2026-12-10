@@ -1124,7 +1124,7 @@
     },
     "none": {
       "title": "Weitergabe",
-      "body": "Wir verkaufen nichts über dich. Besucherstatistiken werden wie oben beschrieben von Google verarbeitet, und nur, wenn die Analyse eingeschaltet ist. Fragen, die Trixie nicht aus der Website beantworten kann, werden wie im Abschnitt zu „Frag Trixie“ beschrieben an den KI-Anbieter (Z.ai) gesendet. Sonst wird nichts an irgendwen weitergegeben."
+      "body": "Wir verkaufen nichts über dich. Besucherstatistiken werden wie oben beschrieben von Google verarbeitet, und nur, wenn die Analyse eingeschaltet ist. Fragen, die Trixie nicht aus der Website beantworten kann, werden wie im Abschnitt zu „Frag Trixie“ beschrieben an den externen KI-Anbieter gesendet. Sonst wird nichts an irgendwen weitergegeben."
     },
     "removal": {
       "title": "Löschung",
@@ -1160,7 +1160,7 @@
     },
     "askSite": {
       "title": "Frag Trixie",
-      "body": "Fragen, die du bei „Frag Trixie“ eingibst, werden zusammen mit der Antwort gespeichert, aber ohne etwas, das dich erkennbar macht, damit häufige Antworten für die nächste Person bereitstehen. Die meisten Antworten stammen direkt von den Seiten dieser Website oder aus gespeicherten früheren Antworten. Reicht das nicht, werden der Text deiner Frage und Auszüge aus den Seiten dieser Website an einen externen KI-Anbieter (Z.ai) gesendet, der die Antwort schreibt. Name, Konto, Adresse oder andere persönliche Angaben werden dabei nicht mitgesendet. Bitte gib im Chat keine persönlichen Informationen ein. Jede Frage wird außerdem mit ihrer Antwort und einer zufälligen Kennung für den Chat bis zu 90 Tage aufbewahrt, ohne etwas, das dich erkennbar macht, damit wir sehen, was der Website fehlt."
+      "body": "Fragen, die du bei „Frag Trixie“ eingibst, werden zusammen mit der Antwort gespeichert, aber ohne etwas, das dich erkennbar macht, damit häufige Antworten für die nächste Person bereitstehen. Die meisten Antworten stammen direkt von den Seiten dieser Website oder aus gespeicherten früheren Antworten. Reicht das nicht, werden der Text deiner Frage und Auszüge aus den Seiten dieser Website an einen externen KI-Anbieter gesendet, der die Antwort schreibt. Name, Konto, Adresse oder andere persönliche Angaben werden dabei nicht mitgesendet. Bitte gib im Chat keine persönlichen Informationen ein. Jede Frage wird außerdem mit ihrer Antwort und einer zufälligen Kennung für den Chat bis zu ein Jahr aufbewahrt, ohne etwas, das dich erkennbar macht, damit wir sehen, was der Website fehlt."
     }
   },
   "about": {
