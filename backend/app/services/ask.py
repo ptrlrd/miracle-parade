@@ -9,14 +9,14 @@ from typing import Any
 from urllib.parse import urlsplit
 
 import httpx
-from sqlalchemy import select
+from sqlalchemy import Integer, func, select
 from sqlalchemy.orm import Session
 
 from app.config import Settings, get_settings
 from app.db import SessionLocal
 from app.models import AskedQuestion, Entity
 from app.serialize import public_condition
-from app.services import retrieval
+from app.services import notes, retrieval
 from app.services.editing import Actor, Invalid
 from app.services.stats import require_admin
 
@@ -24,6 +24,9 @@ logger = logging.getLogger("miracleparade.ask")
 
 QUESTION_MAX = retrieval.QUESTION_MAX
 COOLDOWN_SECONDS = 60
+FREE_COOLDOWN_SECONDS = 5
+SIGNATURE_PAGES = 3
+VIA = ("notes", "cache", "model")
 ANSWER_MAX = 1200
 MODEL_TOKENS = 400
 WARM_QUESTIONS = 5
@@ -64,7 +67,7 @@ ADDRESS = re.compile(
 SITE_PATH = re.compile(r"/[a-z0-9][a-z0-9/_-]{0,200}")
 REMOVED = "[link removed]"
 
-_last_asked: dict[str, float] = {}
+_last_asked: dict[str, tuple[float, float | None]] = {}
 _visitors = threading.Lock()
 _warming = threading.Lock()
 _warmed_version: str | None = None
@@ -114,21 +117,28 @@ def clean_question(question: str) -> str:
     return text
 
 
-def seconds_left(visitor: str) -> int:
-    with _visitors:
-        last = _last_asked.get(visitor)
-    if last is None:
+def _left(since: float | None, span: int, now: float) -> int:
+    if since is None:
         return 0
-    return max(0, int(COOLDOWN_SECONDS - (time.monotonic() - last) + 0.999))
+    return max(0, int(span - (now - since) + 0.999))
 
 
-def start_cooldown(visitor: str) -> None:
+def seconds_left(visitor: str, *, model: bool = True) -> int:
+    with _visitors:
+        last, last_model = _last_asked.get(visitor, (None, None))
+    now = time.monotonic()
+    free = _left(last, FREE_COOLDOWN_SECONDS, now)
+    return max(free, _left(last_model, COOLDOWN_SECONDS, now)) if model else free
+
+
+def start_cooldown(visitor: str, *, model: bool = True) -> None:
     now = time.monotonic()
     with _visitors:
         if len(_last_asked) >= VISITORS_KEPT:
-            for key in [k for k, at in _last_asked.items() if now - at > COOLDOWN_SECONDS]:
+            for key in [k for k, at in _last_asked.items() if now - at[0] > COOLDOWN_SECONDS]:
                 del _last_asked[key]
-        _last_asked[visitor] = now
+        earlier = _last_asked.get(visitor, (None, None))[1]
+        _last_asked[visitor] = (now, now if model else earlier)
 
 
 def _site_host() -> str:
@@ -228,6 +238,37 @@ def _row(session: Session, key: str, locale: str) -> AskedQuestion | None:
     )
 
 
+def signature(question: str, chunks: list[retrieval.Chunk]) -> str:
+    terms = sorted(set(retrieval.tokens(question)))
+    pages = sorted(list(dict.fromkeys(chunk.path for chunk in chunks))[:SIGNATURE_PAGES])
+    stamp = "\n".join(["|".join(pages), "|".join(terms)])
+    return hashlib.sha256(stamp.encode()).hexdigest()[:32]
+
+
+def _count(row: AskedQuestion, counted: str) -> None:
+    row.hits += 1
+    row.via_hits = {**(row.via_hits or {}), counted: (row.via_hits or {}).get(counted, 0) + 1}
+    row.last_asked_at = datetime.now(UTC)
+
+
+def _store(
+    row: AskedQuestion,
+    *,
+    answer: str,
+    sources: list[dict[str, str]],
+    covered: bool,
+    version: str,
+    via: str | None,
+    mark: str | None,
+) -> None:
+    row.answer = answer
+    row.sources = sources
+    row.covered = covered
+    row.content_version = version
+    row.via = via
+    row.signature = mark
+
+
 def _remember(
     session: Session,
     key: str,
@@ -237,66 +278,148 @@ def _remember(
     sources: list[dict[str, str]],
     covered: bool,
     version: str,
+    via: str | None = None,
+    counted: str = "none",
+    mark: str | None = None,
 ) -> None:
-    now = datetime.now(UTC)
     row = _row(session, key, locale)
     if row is None:
         row = AskedQuestion(
-            id=uuid.uuid4(), question_key=key, locale=locale, hits=0, created_at=now
+            id=uuid.uuid4(),
+            question_key=key,
+            locale=locale,
+            hits=0,
+            via_hits={},
+            created_at=datetime.now(UTC),
         )
         session.add(row)
-    row.answer = answer
-    row.sources = sources
-    row.covered = covered
-    row.content_version = version
-    row.hits += 1
-    row.last_asked_at = now
+    _store(
+        row, answer=answer, sources=sources, covered=covered, version=version, via=via, mark=mark
+    )
+    _count(row, counted)
     session.flush()
 
 
+def _similar(
+    session: Session, key: str, locale: str, version: str, mark: str
+) -> AskedQuestion | None:
+    return session.scalar(
+        select(AskedQuestion)
+        .where(
+            AskedQuestion.locale == locale,
+            AskedQuestion.signature == mark,
+            AskedQuestion.content_version == version,
+            AskedQuestion.via == "model",
+            AskedQuestion.covered.is_(True),
+            AskedQuestion.answer != "",
+            AskedQuestion.question_key != key,
+        )
+        .order_by(AskedQuestion.hits.desc(), AskedQuestion.created_at)
+        .limit(1)
+    )
+
+
 def _reply(
-    kind: str, answer: str, sources: list[dict[str, str]], *, cached: bool, wait: int
+    kind: str,
+    answer: str,
+    sources: list[dict[str, str]],
+    *,
+    cached: bool = False,
+    wait: int = FREE_COOLDOWN_SECONDS,
+    via: str | None = None,
 ) -> dict[str, Any]:
-    return {"kind": kind, "answer": answer, "sources": sources, "cached": cached, "cooldown": wait}
+    return {
+        "kind": kind,
+        "answer": answer,
+        "sources": sources,
+        "cached": cached,
+        "cooldown": wait,
+        "via": via,
+    }
 
 
 def answer(session: Session, question: str, locale: str, visitor: str) -> dict[str, Any]:
     asked = clean_question(question)
     key = normalize(asked)
     if not key:
-        return _reply("uncovered", UNCOVERED, [], cached=False, wait=seconds_left(visitor))
+        return _reply("uncovered", UNCOVERED, [], wait=seconds_left(visitor, model=False))
+    left = seconds_left(visitor, model=False)
+    if left > 0:
+        return _reply("wait", "", [], wait=left)
     version = answer_version(session)
     row = _row(session, key, locale)
     if row is not None and row.content_version == version and (row.answer or not row.covered):
-        row.hits += 1
-        row.last_asked_at = datetime.now(UTC)
+        _count(row, "cache" if row.covered else "none")
         session.flush()
-        kind = "answer" if row.covered else "uncovered"
-        return _reply(
-            kind,
-            row.answer or UNCOVERED,
-            list(row.sources or []),
-            cached=True,
-            wait=seconds_left(visitor),
-        )
-    found = [chunk for chunk, _score in retrieval.retrieve(session, asked, locale)]
+        start_cooldown(visitor, model=False)
+        if not row.covered:
+            return _reply("uncovered", UNCOVERED, [], cached=True)
+        return _reply("answer", row.answer, list(row.sources or []), cached=True, via="cache")
+    ranked = retrieval.ranked(session, asked, locale)
+    found = [chunk for chunk, _score in ranked.picked]
     if not found:
         _remember(session, key, locale, answer="", sources=[], covered=False, version=version)
-        return _reply("uncovered", UNCOVERED, [], cached=False, wait=seconds_left(visitor))
+        start_cooldown(visitor, model=False)
+        return _reply("uncovered", UNCOVERED, [])
     sources = _sources(found)
+    mark = signature(asked, found)
+    direct = tidy_answer(notes.answer(session, asked, locale, ranked) or "")
+    if direct:
+        _remember(
+            session,
+            key,
+            locale,
+            answer=direct,
+            sources=sources,
+            covered=True,
+            version=version,
+            via="notes",
+            counted="notes",
+            mark=mark,
+        )
+        start_cooldown(visitor, model=False)
+        return _reply("answer", direct, sources, via="notes")
+    twin = _similar(session, key, locale, version, mark)
+    if twin is not None:
+        reused = list(twin.sources or [])
+        _remember(
+            session,
+            key,
+            locale,
+            answer=twin.answer,
+            sources=reused,
+            covered=True,
+            version=version,
+            via="model",
+            counted="cache",
+            mark=mark,
+        )
+        start_cooldown(visitor, model=False)
+        return _reply("answer", twin.answer, reused, cached=True, via="cache")
     left = seconds_left(visitor)
     if left > 0:
-        return _reply("wait", "", [], cached=False, wait=left)
+        return _reply("wait", "", [], wait=left)
     start_cooldown(visitor)
     try:
         text = tidy_answer(call_model(asked, found))
     except ModelError as wrong:
         logger.warning("ask model failed: %s", wrong)
-        return _reply("resting", RESTING, sources, cached=False, wait=COOLDOWN_SECONDS)
+        return _reply("resting", RESTING, sources, wait=COOLDOWN_SECONDS)
     if not text:
-        return _reply("resting", RESTING, sources, cached=False, wait=COOLDOWN_SECONDS)
-    _remember(session, key, locale, answer=text, sources=sources, covered=True, version=version)
-    return _reply("answer", text, sources, cached=False, wait=COOLDOWN_SECONDS)
+        return _reply("resting", RESTING, sources, wait=COOLDOWN_SECONDS)
+    _remember(
+        session,
+        key,
+        locale,
+        answer=text,
+        sources=sources,
+        covered=True,
+        version=version,
+        via="model",
+        counted="model",
+        mark=mark,
+    )
+    return _reply("answer", text, sources, wait=COOLDOWN_SECONDS, via="model")
 
 
 def needs_warming(session: Session) -> bool:
@@ -319,17 +442,27 @@ def warm_popular() -> None:
                 .limit(WARM_QUESTIONS)
             ).all()
             for row in stale:
-                found = [
-                    chunk
-                    for chunk, _score in retrieval.retrieve(session, row.question_key, row.locale)
-                ]
+                ranked = retrieval.ranked(session, row.question_key, row.locale)
+                found = [chunk for chunk, _score in ranked.picked]
                 if not found:
-                    row.covered, row.answer, row.sources, row.content_version = (
-                        False,
-                        "",
-                        [],
-                        version,
+                    _store(
+                        row,
+                        answer="",
+                        sources=[],
+                        covered=False,
+                        version=version,
+                        via=None,
+                        mark=None,
                     )
+                    session.commit()
+                    continue
+                kept = {"sources": _sources(found), "covered": True, "version": version}
+                mark = signature(row.question_key, found)
+                direct = tidy_answer(
+                    notes.answer(session, row.question_key, row.locale, ranked) or ""
+                )
+                if direct:
+                    _store(row, answer=direct, via="notes", mark=mark, **kept)
                     session.commit()
                     continue
                 try:
@@ -338,7 +471,7 @@ def warm_popular() -> None:
                     logger.warning("ask warm-up stopped: %s", wrong)
                     return
                 if text:
-                    row.answer, row.sources, row.content_version = text, _sources(found), version
+                    _store(row, answer=text, via="model", mark=mark, **kept)
                     session.commit()
             _warmed_version = version
     except Exception:
@@ -354,14 +487,24 @@ def most_asked(session: Session, actor: Actor) -> dict[str, Any]:
         .order_by(AskedQuestion.hits.desc(), AskedQuestion.last_asked_at.desc())
         .limit(TOP_LIMIT)
     ).all()
+    totals = session.execute(
+        select(
+            *(
+                func.coalesce(func.sum(AskedQuestion.via_hits[way].astext.cast(Integer)), 0)
+                for way in VIA
+            )
+        )
+    ).one()
     return {
         "enabled": enabled(),
+        "via": dict(zip(VIA, (int(total) for total in totals), strict=True)),
         "questions": [
             {
                 "question": row.question_key,
                 "locale": row.locale,
                 "hits": row.hits,
                 "covered": row.covered,
+                "via": {way: int((row.via_hits or {}).get(way, 0)) for way in VIA},
                 "lastAsked": row.last_asked_at.astimezone(UTC).isoformat(timespec="seconds")
                 if row.last_asked_at
                 else None,

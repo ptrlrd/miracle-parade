@@ -210,9 +210,11 @@
         "question": "Question",
         "locale": "Language",
         "hits": "Asked",
+        "via": "Notes / saved / model",
         "covered": "Covered",
         "last": "Last asked"
-      }
+      },
+      "split": "Answered from the site's own data {notes} times, from saved answers {cache} times, by the model {model} times."
     }
   },
   "news": {

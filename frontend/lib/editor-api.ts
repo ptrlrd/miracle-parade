@@ -292,11 +292,18 @@ export interface QuestionThread {
   full: boolean;
 }
 
+export interface AskVia {
+  notes: number;
+  cache: number;
+  model: number;
+}
+
 export interface AskedQuestionRow {
   question: string;
   locale: string;
   hits: number;
   covered: boolean;
+  via?: AskVia;
   lastAsked: string | null;
 }
 
@@ -479,7 +486,7 @@ export const editorApi = {
   removeFriendCard: (cardId: string) =>
     call<{ removed: string }>("POST", `/api/editor/friends/cards/${enc(cardId)}/remove`),
   askTop: () =>
-    call<{ enabled: boolean; questions: AskedQuestionRow[] }>("GET", "/api/editor/ask/top"),
+    call<{ enabled: boolean; via?: AskVia; questions: AskedQuestionRow[] }>("GET", "/api/editor/ask/top"),
   questions: (params: { q?: string; offset?: number } = {}) =>
     call<{ questions: QuestionSummary[]; more: boolean; page: number }>(
       "GET",

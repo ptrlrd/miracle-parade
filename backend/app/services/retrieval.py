@@ -41,7 +41,7 @@ HEADING = re.compile(r"^#{1,4}\s+(.*)$", re.MULTILINE)
 MARKUP = re.compile(r"!\[[^\]]*\]\([^)]*\)|\[([^\]]*)\]\([^)]*\)|[*_`>#|]+")
 STOPWORD_LIST = (
     "a an and are at be can do does for from get have how i in is it me my of on or the there "
-    "this to what when where which who why with you your find much many "
+    "this to what when where which who why with you your find much many about tell "
     "der die das den dem ein eine einen und ist sind wo wie was wann wer ich du mir mich mein "
     "kann man es im in zu von mit für auf hat haben finde gibt "
     "le la les un une des du de et est sont où comment quand qui que quoi je tu mon ma mes "
@@ -70,6 +70,29 @@ class Chunk:
     title: str
     path: str
     text: str
+    entry: str = ""
+
+
+@dataclass(frozen=True)
+class Row:
+    table: str
+    heading: str
+    cells: tuple[tuple[str, str], ...]
+
+
+@dataclass(frozen=True)
+class Subject:
+    chunk: Chunk
+    name: str
+    score: float
+    runner_up: float
+    rows: tuple[Row, ...]
+
+
+@dataclass
+class Ranked:
+    picked: list[tuple[Chunk, float]]
+    subject: Subject | None = None
 
 
 @dataclass
@@ -82,6 +105,7 @@ class Corpus:
     title_weight: list[float] = field(default_factory=list)
     rows: set[int] = field(default_factory=set)
     long_titles: list[str] = field(default_factory=list)
+    row_facts: dict[int, Row] = field(default_factory=dict)
 
 
 @dataclass
@@ -90,6 +114,8 @@ class _Source:
     payloads: list[dict[str, Any]]
     tables: list[datatables.Table]
     loose: dict[str, Any]
+    by_id: dict[str, dict[str, Any]] = field(default_factory=dict)
+    names: dict[str, dict[str, str]] = field(default_factory=dict)
     corpora: "OrderedDict[str, Corpus]" = field(default_factory=OrderedDict)
 
 
@@ -213,7 +239,8 @@ def _entity_chunks(
     description = " ".join(_localize(payload.get("description"), locale).split())
     if payload["kind"] in ("guide", "page"):
         body = _localize(payload.get("notes"), locale)
-        found = [(Chunk("guide", name, path, _clip(description or name)), known)]
+        lead = Chunk("guide", name, path, _clip(description or name), payload["id"])
+        found = [(lead, known)]
         starts = [(match.start(), match.end(), match.group(1)) for match in HEADING.finditer(body)]
         for at, (_start, end, heading) in enumerate(starts[:40]):
             until = starts[at + 1][0] if at + 1 < len(starts) else len(body)
@@ -230,10 +257,12 @@ def _entity_chunks(
         if text:
             facts.append(f"{key}: {text}")
     text = ". ".join(part for part in (description, "; ".join(facts)) if part)
-    return [(Chunk(payload["kind"], name, path, _clip(text or name)), known)]
+    return [(Chunk(payload["kind"], name, path, _clip(text or name), payload["id"]), known)]
 
 
-def _table_chunks(table: datatables.Table, locale: str) -> list[tuple[Chunk, list[str]]]:
+def _table_chunks(
+    table: datatables.Table, locale: str, facts: dict[Chunk, Row]
+) -> list[tuple[Chunk, list[str]]]:
     if table.key in SKIPPED_TABLES:
         return []
     title = _localize(table.data.get("title"), locale) or table.key
@@ -256,6 +285,7 @@ def _table_chunks(table: datatables.Table, locale: str) -> list[tuple[Chunk, lis
             if taken >= TABLE_ROWS or not isinstance(row, dict):
                 break
             cells = []
+            pairs = []
             lead = ""
             lead_named = False
             for key, value in row.items():
@@ -270,17 +300,17 @@ def _table_chunks(table: datatables.Table, locale: str) -> list[tuple[Chunk, lis
                 elif not lead and not isinstance(value, int | float) and len(text) <= 60:
                     lead = text
                 cells.append(f"{labels.get(key) or key}: {text}")
+                pairs.append((key, labels.get(key) or key, text))
             if not cells:
                 continue
             taken += 1
             row_title = f"{title}: {lead}" if lead else title
             prefix = f"{heading}. " if heading else ""
-            found.append(
-                (
-                    Chunk("table", _clip(row_title, 120), path, _clip(prefix + "; ".join(cells))),
-                    [lead],
-                )
-            )
+            chunk = Chunk("table", _clip(row_title, 120), path, _clip(prefix + "; ".join(cells)))
+            order = {key: at for at, key in enumerate(labels)}
+            pairs.sort(key=lambda cell: order.get(cell[0], len(order)))
+            facts[chunk] = Row(title, heading, tuple((label, text) for _key, label, text in pairs))
+            found.append((chunk, [lead]))
     return found
 
 
@@ -338,17 +368,14 @@ def _loose_chunks(loose: dict[str, Any], locale: str) -> list[tuple[Chunk, list[
 
 
 def _build_corpus(source: _Source, locale: str) -> Corpus:
-    names = {
-        payload["id"]: payload["name"]
-        for payload in source.payloads
-        if isinstance(payload.get("name"), dict)
-    }
+    names = source.names
     corpus = Corpus([], {}, {}, {})
     pairs: list[tuple[Chunk, list[str]]] = []
     for payload in source.payloads:
         pairs.extend(_entity_chunks(payload, locale, names))
+    facts: dict[Chunk, Row] = {}
     for table in source.tables:
-        pairs.extend(_table_chunks(table, locale))
+        pairs.extend(_table_chunks(table, locale, facts))
     pairs.extend(_loose_chunks(source.loose, locale))
     tables_seen: set[str] = set()
     for chunk, known in pairs:
@@ -360,6 +387,8 @@ def _build_corpus(source: _Source, locale: str) -> Corpus:
         if is_row:
             corpus.rows.add(at)
             corpus.title_weight.append(ROW_TITLE_WEIGHT)
+            if chunk in facts:
+                corpus.row_facts[at] = facts[chunk]
         else:
             corpus.title_weight.append(TITLE_WEIGHT.get(chunk.kind, ENTRY_TITLE_WEIGHT))
         for token in set(tokens(chunk.title)) | {t for name in known for t in tokens(name)}:
@@ -385,7 +414,32 @@ def _load(session: Session, version: str) -> _Source:
         row.key: row.data
         for row in session.scalars(select(Dataset).where(Dataset.key.in_(("news", "calendar"))))
     }
-    return _Source(version, payloads, list(datatables.tables(session)), loose)
+    by_id = {payload["id"]: payload for payload in payloads}
+    names = {
+        payload["id"]: payload["name"]
+        for payload in payloads
+        if isinstance(payload.get("name"), dict)
+    }
+    return _Source(version, payloads, list(datatables.tables(session)), loose, by_id, names)
+
+
+def entry(session: Session, entry_id: str) -> dict[str, Any] | None:
+    corpus_for(session, DEFAULT_LOCALE)
+    return _source.by_id.get(entry_id) if _source else None
+
+
+def entry_name(session: Session, entry_id: str, locale: str) -> str:
+    found = entry(session, entry_id)
+    return _localize(found.get("name"), locale) if found else ""
+
+
+def flat(session: Session, value: Any, locale: str) -> str:
+    corpus_for(session, DEFAULT_LOCALE)
+    return _flat(value, locale, _source.names if _source else {})
+
+
+def localize(value: Any, locale: str) -> str:
+    return _localize(value, locale)
 
 
 def corpus_for(session: Session, locale: str) -> Corpus:
@@ -429,9 +483,44 @@ def _contains(haystack: str, needle: str) -> bool:
 
 
 def search(corpus: Corpus, question: str, limit: int = MAX_CHUNKS) -> list[tuple[Chunk, float]]:
+    return rank(corpus, question, limit).picked
+
+
+def _subject(
+    corpus: Corpus,
+    matched: dict[str, set[int]],
+    ranked: list[tuple[int, float]],
+) -> Subject | None:
+    if not matched or not ranked:
+        return None
+    name = max(matched, key=len)
+    if any(not _contains(name, other) for other in matched):
+        return None
+    scores = dict(ranked)
+    places = sorted(matched[name], key=lambda at: -scores.get(at, 0.0))
+    at = places[0]
+    if ranked[0][0] != at:
+        return None
+    if len(places) > 1 and scores.get(places[1], 0.0) >= scores[at]:
+        return None
+    shadowed = set().union(*matched.values())
+    others = [
+        score
+        for other, score in ranked
+        if other not in shadowed and not _contains(phrase(corpus.chunks[other].title), name)
+    ]
+    rows = tuple(
+        corpus.row_facts[row]
+        for row in sorted(corpus.mentions.get(name, ()))
+        if row in corpus.row_facts
+    )
+    return Subject(corpus.chunks[at], name, ranked[0][1], max(others, default=0.0), rows)
+
+
+def rank(corpus: Corpus, question: str, limit: int = MAX_CHUNKS) -> Ranked:
     asked = list(dict.fromkeys(tokens(question[:QUESTION_MAX])))
     if not asked:
-        return []
+        return Ranked([])
     total = max(len(corpus.chunks), 1)
     few = max(3, total // 50)
     scores: dict[int, float] = {}
@@ -463,8 +552,10 @@ def search(corpus: Corpus, question: str, limit: int = MAX_CHUNKS) -> list[tuple
     spoken = phrase(question[:QUESTION_MAX])
     named: set[int] = set()
     bonus: dict[int, float] = {}
+    matched: dict[str, set[int]] = {}
     for name, places in corpus.names.items():
         if len(name) <= len(spoken) and _contains(spoken, name):
+            matched[name] = places
             extra = OWN_NAME_WORD * (len(name.split()) - 1) + (4 if SPACELESS.search(name) else 0)
             for at in places:
                 scores.setdefault(at, 0.0)
@@ -482,7 +573,7 @@ def search(corpus: Corpus, question: str, limit: int = MAX_CHUNKS) -> list[tuple
         at: score for at, score in scores.items() if at in strong or body_hits.get(at, 0) >= 2
     }
     if not relevant:
-        return []
+        return Ranked([])
     best = max(relevant.values())
     kept = [
         (at, score + bonus.get(at, 0.0))
@@ -510,13 +601,17 @@ def search(corpus: Corpus, question: str, limit: int = MAX_CHUNKS) -> list[tuple
             continue
         per_path[chunk.path] = per_path.get(chunk.path, 0) + 1
         picked.append((chunk, round(score, 2)))
-    return picked
+    return Ranked(picked, _subject(corpus, matched, ranked))
 
 
 def retrieve(
     session: Session, question: str, locale: str, limit: int = MAX_CHUNKS
 ) -> list[tuple[Chunk, float]]:
     return search(corpus_for(session, locale), question, limit)
+
+
+def ranked(session: Session, question: str, locale: str, limit: int = MAX_CHUNKS) -> Ranked:
+    return rank(corpus_for(session, locale), question, limit)
 
 
 def chunk_payload(chunk: Chunk, score: float) -> dict[str, Any]:
