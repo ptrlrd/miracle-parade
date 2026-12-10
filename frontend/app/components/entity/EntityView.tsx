@@ -35,7 +35,7 @@ import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { splitSections } from "@/lib/markdown";
 import { bannerParts } from "@/lib/banner-tables";
-import { isletsWithoutRow, rowsWithoutPage, zoneSection } from "@/lib/islets";
+import { isletsWithoutRow, rowsWithoutPage, zoneCell, zoneSection } from "@/lib/islets";
 import { BOND_QUESTS_ANCHOR } from "@/lib/item-finder";
 import { KIND_SEGMENT } from "@/lib/entity-links";
 import { classHref, creatureClassName, groupByClass, ingredientClasses } from "@/lib/creature-class";
@@ -1024,13 +1024,15 @@ export async function EntityView({ entity }: { entity: Entity }) {
         entity.zone ? getDataTable(entity.zone.table) : null,
       ]);
       const zone = zoneSection(table, entity.zone);
+      const appearsIn = zoneCell(zone, entity.name.eng);
+      const meetsOnly = entity.type === "encounter" && entity.unlock.value === null;
       const type = t(`isletType.${entity.type}`);
       const voyage = (chunks: ReactNode) => (
         <Link href="/tools/starsea-voyage" className="link">
           {chunks}
         </Link>
       );
-      hasUnknown = isUnknown(entity.unlock);
+      hasUnknown = !meetsOnly && isUnknown(entity.unlock);
       if (entity.type !== "other") chips.push(<Tag key="isletType">{type}</Tag>);
       if (entity.galaxy) chips.push(<Tag key="galaxy">{t(`galaxy.${entity.galaxy}`)}</Tag>);
       lead.push(
@@ -1049,8 +1051,12 @@ export async function EntityView({ entity }: { entity: Entity }) {
           rows: [
             { label: s.type, value: type },
             ...(entity.galaxy ? [{ label: s.galaxy, value: t(`galaxy.${entity.galaxy}`) }] : []),
-            ...(zone ? [{ label: s.zone, value: voyage(localize(zone.title, locale)) }] : []),
-            { label: t("browse.labels.unlock"), value: <LocalizedField field={entity.unlock} /> },
+            ...(zone
+              ? [{ label: s.zone, value: voyage(localize(appearsIn ?? zone.title, locale)) }]
+              : []),
+            ...(meetsOnly
+              ? []
+              : [{ label: t("browse.labels.unlock"), value: <LocalizedField field={entity.unlock} /> }]),
             ...(entity.tiers
               ? [{ label: t("voyage.tiers"), value: localize(entity.tiers, locale) }]
               : []),

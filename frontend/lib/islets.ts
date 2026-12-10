@@ -1,5 +1,5 @@
 import type { DataCell, DataSection, DataTable } from "@/lib/data-tables";
-import type { Entity, Islet, IsletZone } from "@/types/game-data";
+import type { Entity, Islet, IsletZone, Localized } from "@/types/game-data";
 
 type Row = Record<string, DataCell>;
 
@@ -37,4 +37,18 @@ export function zoneSection(
   zone: IsletZone | undefined,
 ): DataSection | undefined {
   return zone ? table?.sections.find((section) => section.id === zone.section) : undefined;
+}
+
+export function zoneCell(
+  section: DataSection | undefined,
+  englishName: string | undefined,
+): Localized | undefined {
+  const wanted = plainName(englishName);
+  const row = wanted
+    ? section?.rows.find((each) => plainName(rowIsletName(each)) === wanted)
+    : undefined;
+  const cell = row?.zone;
+  return typeof cell === "object" && cell !== null && !Array.isArray(cell) && cell.eng
+    ? cell
+    : undefined;
 }
