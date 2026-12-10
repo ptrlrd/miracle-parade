@@ -2674,5 +2674,23 @@
       "currency": "재화",
       "ui": "인터페이스"
     }
+  },
+  "dish": {
+    "metaTitle": "{name}: 레시피와 재료",
+    "metaLead": "{name} 레시피: {ingredients}.",
+    "craftTitle": "{name} (제작 재료)",
+    "needs": "재료는 {slots}입니다.",
+    "cookedIn": "{cookware}에서 요리합니다.",
+    "fromChef": "셰프 레벨 {level}부터 레시피를 발견할 수 있습니다.",
+    "secret": "비법 레시피입니다.",
+    "secretFrom": "{neighbor}와(과) 절친이 되면 받는 비법 레시피입니다.",
+    "obtained": "레시피는 {source}에서 얻습니다.",
+    "priceBonus": "요리 숙련도가 오르면 판매가가 최대 {bonus}% 오릅니다.",
+    "lovedBy": "{neighbors}이(가) 아주 좋아하는 선물입니다.",
+    "ingredientsTitle": "{name} 재료",
+    "needsGrade": "이 칸에는 {grade} 품질이 필요합니다.",
+    "unknownSlot": "{name}에 해당하는 것은 아직 위키에 없습니다.",
+    "seeAll": "{count}개 모두 보기",
+    "relatedTitle": "{name}와(과) 비슷한 요리"
   }
 }

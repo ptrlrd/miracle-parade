@@ -2674,5 +2674,23 @@
       "currency": "Tiền tệ",
       "ui": "Giao diện"
     }
+  },
+  "dish": {
+    "metaTitle": "{name}: công thức và nguyên liệu",
+    "metaLead": "Công thức {name}: {ingredients}.",
+    "craftTitle": "{name} (nguyên liệu chế tạo)",
+    "needs": "Cần {slots}.",
+    "cookedIn": "Nấu bằng: {cookware}.",
+    "fromChef": "Có thể khám phá công thức từ Cấp Đầu Bếp {level}.",
+    "secret": "Đây là công thức bí truyền.",
+    "secretFrom": "Đây là công thức bí truyền {neighbor} tặng khi hai bạn thành bạn thân.",
+    "obtained": "Công thức nhận được từ: {source}.",
+    "priceBonus": "Giá bán tăng tối đa {bonus}% khi bạn càng thành thạo món này.",
+    "lovedBy": "Món quà được {neighbors} rất thích.",
+    "ingredientsTitle": "Nguyên liệu của {name}",
+    "needsGrade": "Ô này cần chất lượng {grade}.",
+    "unknownSlot": "Wiki chưa liệt kê những gì được tính là {name}.",
+    "seeAll": "Xem tất cả {count}",
+    "relatedTitle": "Món giống {name}"
   }
 }

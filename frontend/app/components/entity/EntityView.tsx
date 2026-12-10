@@ -1,5 +1,6 @@
 import {
   BookOpen,
+  CookingPot,
   Clock,
   Gift,
   Hammer,
@@ -9,6 +10,7 @@ import {
   Sprout,
   Store,
   Users,
+  Utensils,
   type LucideIcon,
 } from "lucide-react";
 import { Fragment, type ReactNode } from "react";
@@ -27,7 +29,7 @@ import type { Messages } from "@/i18n/messages";
 import { BiggestCatch } from "@/app/components/entity/BiggestCatch";
 import { FoundToggle } from "@/app/components/found";
 import { FieldValue, LeafHeading, Markdown, Rarity, Tag, type LeafTone } from "@/app/components/ui";
-import { getBacklinks, listEntities, refOf, resolveRef, resolveRefs } from "@/lib/api";
+import { getBacklinks, getGuide, listEntities, refOf, resolveRef, resolveRefs } from "@/lib/api";
 import type { BacklinkRelation } from "@/lib/api";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
@@ -37,6 +39,7 @@ import { isletsWithoutRow, rowsWithoutPage, zoneSection } from "@/lib/islets";
 import { BOND_QUESTS_ANCHOR } from "@/lib/item-finder";
 import { KIND_SEGMENT } from "@/lib/entity-links";
 import { classHref, creatureClassName, groupByClass } from "@/lib/creature-class";
+import { COOKING_TABLE } from "@/lib/dish-page";
 import { localize } from "@/lib/localize";
 import { parseStarPrices, STAR_PRICES } from "@/lib/profit";
 import { DOUGH_ICON } from "@/lib/site";
@@ -80,6 +83,8 @@ import {
   type InfoGroup,
 } from "./sections";
 import { isDish } from "./metadata";
+import { DishIngredients, DishLinks, loadRelated } from "./dish";
+import { dishSentences, loadDish } from "./dish-data";
 import { detailStrings } from "./strings";
 
 interface Materials {
@@ -138,6 +143,8 @@ const SECTION_ICON: Record<string, LucideIcon> = {
   materials: Hammer,
   makes: Hammer,
   learn: BookOpen,
+  ingredients: CookingPot,
+  related: Utensils,
   reach: MapPin,
   lives: Users,
   notes: NotebookPen,
@@ -1163,8 +1170,20 @@ export async function EntityView({ entity }: { entity: Entity }) {
         entity.output ? resolveRef(entity.output) : Promise.resolve(null),
         resolveMaterials(entity.materials),
       ]);
-      hasUnknown = isUnknown(entity.unlock);
-      lead.push(t.rich(isDish(entity) ? "detail.lead.dish" : "detail.lead.recipe", { ...rich, name }));
+      const dish = isDish(entity) ? await loadDish(entity, locale as Locale, backlinks) : null;
+      const [alike, cookingGuide, cookingTable] = dish
+        ? await Promise.all([
+            loadRelated(entity, locale as Locale),
+            getGuide(COOKING_TABLE),
+            getDataTable(COOKING_TABLE),
+          ])
+        : [[], null, null];
+      hasUnknown = !dish && isUnknown(entity.unlock);
+      lead.push(t.rich(dish ? "detail.lead.dish" : "detail.lead.recipe", { ...rich, name }));
+      if (dish) {
+        lead.push(...(await dishSentences(dish, locale as Locale)));
+        shown = shown.filter((relation) => relation !== "cookedWith");
+      }
       if (output) {
         lead.push(t.rich("detail.lead.makes", { output: () => <EntityLink entity={output} /> }));
       }
@@ -1219,16 +1238,52 @@ export async function EntityView({ entity }: { entity: Entity }) {
               },
             ]
           : []),
-        {
-          id: "learn",
-          title: s.learnedFrom,
-          tone: "gallery",
-          body: (
-            <Para>
-              <LocalizedField field={entity.unlock} />
-            </Para>
-          ),
-        },
+        ...(dish
+          ? [
+              {
+                id: "ingredients",
+                title: t("dish.ingredientsTitle", { name }),
+                tone: "recipes" as const,
+                body: <DishIngredients recipe={entity} dish={dish} locale={locale as Locale} />,
+              },
+              {
+                id: "related",
+                title: t("dish.relatedTitle", { name }),
+                tone: "recipes" as const,
+                body: (
+                  <>
+                    <DishLinks entities={alike} locale={locale as Locale} />
+                    <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
+                      {cookingGuide && (
+                        <Link href={`/guides/${cookingGuide.slug}`} className="link font-extrabold">
+                          {localize(cookingGuide.name, locale)}
+                        </Link>
+                      )}
+                      <Link href="/tools/recipe-finder" className="link font-extrabold">
+                        {t("recipeFinder.title")}
+                      </Link>
+                      {cookingTable && (
+                        <Link href={`/data/${COOKING_TABLE}`} className="link font-extrabold">
+                          {localize(cookingTable.title, locale)}
+                        </Link>
+                      )}
+                    </p>
+                  </>
+                ),
+              },
+            ]
+          : [
+              {
+                id: "learn",
+                title: s.learnedFrom,
+                tone: "gallery" as const,
+                body: (
+                  <Para>
+                    <LocalizedField field={entity.unlock} />
+                  </Para>
+                ),
+              },
+            ]),
       );
       break;
     }

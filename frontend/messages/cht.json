@@ -2674,5 +2674,23 @@
       "currency": "貨幣",
       "ui": "介面"
     }
+  },
+  "dish": {
+    "metaTitle": "{name}：食譜與食材",
+    "metaLead": "{name}食譜：{ingredients}。",
+    "craftTitle": "{name}（製作材料）",
+    "needs": "需要{slots}。",
+    "cookedIn": "用{cookware}烹飪。",
+    "fromChef": "廚師等級{level}起可以探索出這道食譜。",
+    "secret": "這是一道祕傳食譜。",
+    "secretFrom": "這是與{neighbor}成為摯友後獲得的祕傳食譜。",
+    "obtained": "食譜來自{source}。",
+    "priceBonus": "隨著這道料理的熟練度提升，售價最多提高{bonus}%。",
+    "lovedBy": "{neighbors}很喜歡收到它。",
+    "ingredientsTitle": "{name}的食材",
+    "needsGrade": "這一格需要{grade}品質。",
+    "unknownSlot": "維基還沒有列出哪些東西算作{name}。",
+    "seeAll": "查看全部{count}種",
+    "relatedTitle": "與{name}相似的料理"
   }
 }

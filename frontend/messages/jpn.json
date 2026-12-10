@@ -2870,5 +2870,23 @@
       "currency": "通貨",
       "ui": "インターフェース"
     }
+  },
+  "dish": {
+    "metaTitle": "{name}：レシピと材料",
+    "metaLead": "{name}のレシピ：{ingredients}。",
+    "craftTitle": "{name}（クラフト素材）",
+    "needs": "材料は{slots}です。",
+    "cookedIn": "{cookware}で作ります。",
+    "fromChef": "シェフレベル{level}からレシピを発見できます。",
+    "secret": "秘伝レシピです。",
+    "secretFrom": "{neighbor}と親友になるともらえる秘伝レシピです。",
+    "obtained": "レシピは{source}で手に入ります。",
+    "priceBonus": "料理の熟練度が上がると、売値が最大{bonus}%上がります。",
+    "lovedBy": "{neighbors}が大好きな贈り物です。",
+    "ingredientsTitle": "{name}の材料",
+    "needsGrade": "この枠は品質{grade}が必要です。",
+    "unknownSlot": "{name}に当てはまるものは、まだウィキに載っていません。",
+    "seeAll": "{count}件すべて見る",
+    "relatedTitle": "{name}に似た料理"
   }
 }

@@ -2674,5 +2674,23 @@
       "currency": "Monedas",
       "ui": "Interfaz"
     }
+  },
+  "dish": {
+    "metaTitle": "{name}: receta e ingredientes",
+    "metaLead": "Receta de {name}: {ingredients}.",
+    "craftTitle": "{name} (materiales de fabricación)",
+    "needs": "Lleva {slots}.",
+    "cookedIn": "Se cocina en: {cookware}.",
+    "fromChef": "La receta se puede descubrir desde el nivel de chef {level}.",
+    "secret": "Es una receta secreta.",
+    "secretFrom": "Es una receta secreta que te da {neighbor} al hacerse mejores amigos.",
+    "obtained": "La receta se consigue en: {source}.",
+    "priceBonus": "Se vende hasta un {bonus} % más caro a medida que dominas el plato.",
+    "lovedBy": "Regalo que encanta a {neighbors}.",
+    "ingredientsTitle": "Ingredientes de {name}",
+    "needsGrade": "Este hueco pide calidad {grade}.",
+    "unknownSlot": "La wiki aún no indica qué cuenta como {name}.",
+    "seeAll": "Ver los {count}",
+    "relatedTitle": "Platos parecidos a {name}"
   }
 }

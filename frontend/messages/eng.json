@@ -2870,5 +2870,23 @@
     "noBody": "This page has no text in any language yet.",
     "footer": "Community pages are written by players.",
     "edit": "Edit this page"
+  },
+  "dish": {
+    "metaTitle": "{name}: recipe and ingredients",
+    "metaLead": "{name} recipe: {ingredients}.",
+    "craftTitle": "{name} (crafting materials)",
+    "needs": "It takes {slots}.",
+    "cookedIn": "It is cooked in the {cookware}.",
+    "fromChef": "You can discover the recipe from Chef Level {level}.",
+    "secret": "It is a Secret recipe.",
+    "secretFrom": "It is a Secret recipe you get from {neighbor} as a best friend.",
+    "obtained": "You get the recipe from {source}.",
+    "priceBonus": "That rises by up to {bonus}% as your proficiency with the dish grows.",
+    "lovedBy": "Loved as a gift by {neighbors}.",
+    "ingredientsTitle": "{name} ingredients",
+    "needsGrade": "This slot needs {grade} quality.",
+    "unknownSlot": "The wiki does not list yet what counts as {name}.",
+    "seeAll": "See all {count}",
+    "relatedTitle": "Dishes like {name}"
   }
 }

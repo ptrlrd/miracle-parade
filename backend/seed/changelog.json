@@ -6,6 +6,13 @@
       {
         "date": "2026-12-10",
         "title": {
+          "eng": "Dish pages say how to make the dish: what each ingredient slot accepts, where it is cooked, how you get the recipe, what it sells for and similar dishes"
+        },
+        "href": "/recipes/jumbo-fish-temaki"
+      },
+      {
+        "date": "2026-12-10",
+        "title": {
           "eng": "New guide: a neighbor gift strategy for making each daily gift count"
         },
         "href": "/guides/neighbor-gift-strategy"
