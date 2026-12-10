@@ -592,6 +592,18 @@ def _subject(
 ) -> Subject | None:
     if not matched or not ranked:
         return None
+    headings = {
+        name
+        for name, places in matched.items()
+        if all(corpus.chunks[at].kind == "table" and at not in corpus.rows for at in places)
+    }
+    aside: set[int] = set()
+    if headings and len(headings) < len(matched):
+        aside = set().union(*(matched[name] for name in headings))
+        matched = {name: places for name, places in matched.items() if name not in headings}
+        ranked = [pair for pair in ranked if pair[0] not in aside]
+    if not ranked:
+        return None
     name = max(matched, key=len)
     if any(not _contains(name, other) for other in matched):
         return None

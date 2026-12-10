@@ -746,6 +746,44 @@ def test_the_notes_answer_what_drops_a_material(db, seeded):
     for question in ("what drops starlit koi", "where do i find starlit koi"):
         reply = notes.answer(db, question, "eng", retrieval.ranked(db, question, "eng"))
         assert reply is not None and "Quartz Deposit 100%" in reply, question
+    db.add(
+        Dataset(
+            key="drops",
+            data={
+                "title": {"eng": "Drops"},
+                "intro": {"eng": "What deposits give."},
+                "sections": [
+                    {
+                        "id": "stone-deposits",
+                        "title": {"eng": "Stone deposits"},
+                        "columns": [
+                            {"key": "deposit", "label": {"eng": "Deposit"}, "type": "text"},
+                            {"key": "item", "label": {"eng": "Drop"}, "type": "items"},
+                        ],
+                        "rows": [
+                            {
+                                "deposit": {"eng": "Quartz Deposit"},
+                                "item": [{"name": {"eng": "Starlit Koi"}, "ref": koi.key}],
+                            }
+                        ],
+                    }
+                ],
+            },
+        )
+    )
+    db.commit()
+    for question in (
+        "what drops starlit koi",
+        "what gives starlit koi",
+        "where to farm starlit koi",
+        "starlit koi drops",
+    ):
+        ranked = retrieval.ranked(db, question, "eng")
+        assert ranked.subject is not None and ranked.subject.chunk.path == "/gallery/starlit-koi"
+        reply = notes.answer(db, question, "eng", ranked)
+        assert reply is not None and "Quartz Deposit 100%" in reply, question
+    table = retrieval.ranked(db, "drops", "eng")
+    assert table.subject is not None and table.subject.chunk.path == "/data/drops"
 
 
 def test_the_subject_must_clearly_lead_the_other_pages():
