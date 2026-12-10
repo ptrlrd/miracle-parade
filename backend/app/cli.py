@@ -23,6 +23,11 @@ def main(argv: list[str] | None = None) -> int:
 
     importing = commands.add_parser("import-data", help="import entities and updates (idempotent)")
     importing.add_argument("file", type=Path)
+    importing.add_argument(
+        "--refresh-names",
+        action="store_true",
+        help="also replace names that differ, on entries no person has edited",
+    )
 
     commands.add_parser("sync-news", help="mirror the official news feed and the official X posts")
 
@@ -49,7 +54,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "import-data":
             try:
                 data = json.loads(args.file.read_text(encoding="utf-8"))
-                report = import_data(session, data)
+                report = import_data(session, data, refresh_names=args.refresh_names)
             except (ImportError_, json.JSONDecodeError, OSError) as exc:
                 session.rollback()
                 print(f"Import failed, nothing written: {exc}", file=sys.stderr)
