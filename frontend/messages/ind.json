@@ -2691,6 +2691,7 @@
     "needsGrade": "Slot ini butuh kualitas {grade}.",
     "unknownSlot": "Wiki belum mencantumkan apa saja yang terhitung sebagai {name}.",
     "seeAll": "Lihat semua ({count})",
-    "relatedTitle": "Hidangan yang mirip {name}"
+    "relatedTitle": "Hidangan yang mirip {name}",
+    "atLeast": "Yang ini pasti terhitung. Wiki belum mencantumkan sisanya."
   }
 }

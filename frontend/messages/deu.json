@@ -2691,6 +2691,7 @@
     "needsGrade": "Dieser Platz verlangt die Qualität {grade}.",
     "unknownSlot": "Das Wiki führt noch nicht auf, was als {name} zählt.",
     "seeAll": "Alle {count} ansehen",
-    "relatedTitle": "Gerichte wie {name}"
+    "relatedTitle": "Gerichte wie {name}",
+    "atLeast": "Diese zählen sicher. Den Rest führt das Wiki noch nicht auf."
   }
 }

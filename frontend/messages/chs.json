@@ -2691,6 +2691,7 @@
     "needsGrade": "这一格需要{grade}品质。",
     "unknownSlot": "维基还没有列出哪些东西算作{name}。",
     "seeAll": "查看全部{count}种",
-    "relatedTitle": "与{name}相似的料理"
+    "relatedTitle": "与{name}相似的料理",
+    "atLeast": "以上这些确定可用，其余的维基尚未列出。"
   }
 }

@@ -1593,3 +1593,82 @@ def test_a_creature_answers_what_it_counts_as_and_what_it_cooks_into(anon, db, s
     assert model.calls == []
     model.reply = "My notes do not list that."
     assert put(anon, "moon lamp recipe class", ip="10.9.1.1").json()["via"] != "notes"
+
+
+def test_crops_answer_what_they_count_as_and_classes_list_their_members(anon, db, seeded, model):
+    stew = {"kind": "recipe", "id": "recipe.red-stew"}
+    red = {"key": "red-vegetable", "name": {"eng": "Red Vegetable", "jpn": "赤い野菜"}}
+    import_data(
+        db,
+        {
+            "format": 1,
+            "entities": [
+                {
+                    "key": "crop.sun-tomato",
+                    "kind": "crop",
+                    "visibility": "public",
+                    "slug": "sun-tomato",
+                    "name": {"eng": "Sun Tomato"},
+                    "game": {
+                        "countsAs": [{"key": "tomato", "name": {"eng": "Tomato"}}, red],
+                        "cookingGrade": 2,
+                        "cooksInto": [stew],
+                    },
+                },
+                {
+                    "key": "forage.fire-pepper",
+                    "kind": "forage",
+                    "visibility": "public",
+                    "slug": "fire-pepper",
+                    "name": {"eng": "Fire Pepper"},
+                    "game": {"countsAs": [red], "cooksInto": [stew]},
+                },
+                {
+                    "key": stew["id"],
+                    "kind": "recipe",
+                    "visibility": "public",
+                    "slug": "red-stew",
+                    "name": {"eng": "Red Stew"},
+                },
+            ],
+        },
+    )
+    db.commit()
+
+    page = anon.get("/v1/crop/sun-tomato").json()
+    assert [each["key"] for each in page["countsAs"]] == ["tomato", "red-vegetable"]
+    assert (page["cookingGrade"], page["cooksInto"]) == (2, [stew])
+    plain = anon.get("/v1/forage/fire-pepper").json()
+    assert "cookingGrade" not in plain and plain["cooksInto"] == [stew]
+    groups = anon.get("/api/recipe/recipe.red-stew/backlinks").json()
+    assert [(g["relation"], sorted(e["slug"] for e in g["entities"])) for g in groups] == [
+        ("cookedWith", ["fire-pepper", "sun-tomato"])
+    ]
+
+    asked = [
+        (
+            "what does a sun tomato count as",
+            "eng",
+            "Tala! Sun Tomato\nCounts as: Tomato, Red Vegetable",
+        ),
+        (
+            "what can I cook with fire pepper",
+            "eng",
+            "Tala! Fire Pepper\nDishes it can go in: Red Stew",
+        ),
+        (
+            "what counts as a red vegetable",
+            "eng",
+            "Tala! Red Vegetable\nCounts as: Sun Tomato, Fire Pepper",
+        ),
+        ("red vegetable", "eng", "Tala! Red Vegetable\nCounts as: Sun Tomato, Fire Pepper"),
+        ("赤い野菜は何？", "jpn", "タラ～ン！ 赤い野菜\n食材の分類: Sun Tomato, Fire Pepper"),
+    ]
+    for at, (question, lang, expected) in enumerate(asked):
+        body = put(anon, question, lang=lang, ip=f"10.11.0.{at}").json()
+        assert (body["via"], body["answer"]) == ("notes", expected), question
+    assert model.calls == []
+    model.reply = "My notes do not list that."
+    assert (
+        put(anon, "where do red vegetable seeds come from", ip="10.11.1.1").json()["via"] != "notes"
+    )

@@ -2691,6 +2691,7 @@
     "needsGrade": "Cet emplacement demande la qualité {grade}.",
     "unknownSlot": "Le wiki ne liste pas encore ce qui compte comme {name}.",
     "seeAll": "Voir les {count}",
-    "relatedTitle": "Plats proches de {name}"
+    "relatedTitle": "Plats proches de {name}",
+    "atLeast": "Ceux-ci comptent à coup sûr. Le wiki ne liste pas encore les autres."
   }
 }

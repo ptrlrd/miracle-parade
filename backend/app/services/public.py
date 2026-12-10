@@ -13,6 +13,7 @@ from app.kinds import (
     COMMUNITY_PAGE,
     COMMUNITY_ROOT,
     ENTITY_KINDS,
+    INGREDIENT_KINDS,
     KIND_SECTION,
     SECTIONS,
     entity_path,
@@ -205,7 +206,7 @@ def backlinks(session: Session, kind: str, key: str) -> list[dict[str, Any]]:
         ),
         "encounterAt": (("islet",), d["neighbor"].contains(ref)),
         "worksWith": (("neighbor",), _works_with(session, key, ref)),
-        "cookedWith": (("critter",), d["cooksInto"].contains([ref])),
+        "cookedWith": (("critter", *INGREDIENT_KINDS), d["cooksInto"].contains([ref])),
     }
     groups = []
     for relation in BACKLINK_RELATIONS:

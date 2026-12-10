@@ -13,7 +13,7 @@ import {
   type DishSlot,
 } from "@/lib/dish-page";
 import { localize } from "@/lib/localize";
-import type { Critter, Entity, Recipe } from "@/types/game-data";
+import type { Entity, Recipe } from "@/types/game-data";
 
 export interface DishData {
   slots: DishSlot[];
@@ -21,7 +21,7 @@ export interface DishData {
   bonus: number | null;
   giver: Entity | null;
   lovers: Entity[];
-  creatures: Critter[];
+  fitting: Entity[];
 }
 
 export async function loadDish(recipe: Recipe, locale: Locale, known?: BacklinkGroup[]): Promise<DishData> {
@@ -39,7 +39,7 @@ export async function loadDish(recipe: Recipe, locale: Locale, known?: BacklinkG
     bonus: topPriceBonus(cooking),
     giver: giverId ? await resolveRef({ kind: "neighbor", id: giverId }) : null,
     lovers: linked("lovedBy"),
-    creatures: linked("cookedWith").filter((entity): entity is Critter => entity.kind === "critter"),
+    fitting: linked("cookedWith"),
   };
 }
 

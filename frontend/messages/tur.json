@@ -2691,6 +2691,7 @@
     "needsGrade": "Bu yuva {grade} kalite ister.",
     "unknownSlot": "Viki, {name} yerine neyin sayıldığını henüz listelemiyor.",
     "seeAll": "Tümünü gör ({count})",
-    "relatedTitle": "{name} benzeri yemekler"
+    "relatedTitle": "{name} benzeri yemekler",
+    "atLeast": "Bunlar kesin sayılır. Viki geri kalanını henüz listelemiyor."
   }
 }

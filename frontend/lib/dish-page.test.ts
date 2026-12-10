@@ -105,6 +105,33 @@ describe("what fits a slot", () => {
     expect(slotFits(once[0], once, creatures.slice(1, 2), pools)[0].total).toBe(1);
   });
 
+  it("fits crops by the classes and quality they carry", () => {
+    const crop = (id: number, name: string, keys: string[], grade?: 2 | 3) =>
+      ({
+        id: `crop.${id}`,
+        kind: "crop",
+        catalogNo: id,
+        name: { eng: name },
+        sellPrice: { value: id },
+        countsAs: keys.map((key) => ({ key: key.toLowerCase().replace(/ /g, "-"), name: { eng: key } })),
+        cookingGrade: grade,
+      }) as unknown as Entity;
+    const fitting = [
+      crop(1, "Tomato", ["Tomato", "Red Vegetable"]),
+      crop(2, "Plump Tomato", ["Tomato", "Red Vegetable"], 2),
+      crop(3, "Dreamcrown Tomato", ["Tomato", "Red Vegetable"], 3),
+      crop(4, "Avocado", ["Fruit"]),
+    ];
+    const slots = dishSlots(dish("recipe.1", "Red Vegetable + Tomato (Rare) + Tomato (Stellar) + Fruit"), "eng");
+    const names = (at: number) => slotFits(slots[at], slots, fitting, pools)[0].fits.map((e) => e.name.eng);
+    expect(names(0)).toEqual(["Tomato", "Plump Tomato", "Dreamcrown Tomato"]);
+    expect(names(1)).toEqual(["Plump Tomato"]);
+    expect(names(2)).toEqual(["Dreamcrown Tomato"]);
+    const red = slotFits(slots[0], slots, fitting, pools)[0];
+    expect([red.classKey, red.partial, red.gradeUnknown]).toEqual(["red-vegetable", false, false]);
+    expect(slotFits(slots[3], slots, fitting, pools)[0]).toMatchObject({ partial: true, total: 1 });
+  });
+
   it("names a single ingredient and says when the quality is not known", () => {
     const slots = dishSlots(dish("recipe.1", "Wheat + Wheat (Rare)"), "eng");
     const plain = slotFits(slots[0], slots, creatures, pools)[0];

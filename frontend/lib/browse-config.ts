@@ -14,7 +14,7 @@ import type { MarkGlyphName } from "@/app/components/ui";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import type { Messages } from "@/i18n/messages";
 import { entityHref, type RouteSegment } from "@/lib/entity-links";
-import { creatureClassName, typeWithClass } from "@/lib/creature-class";
+import { ingredientClasses, typeWithClass } from "@/lib/creature-class";
 import { localize } from "@/lib/localize";
 import { artSource } from "@/lib/placeholder-art";
 import {
@@ -282,8 +282,10 @@ function galleryTypeLabel(type: GalleryType, ctx: BrowseContext): string {
 function galleryClassOptions(ctx: BrowseContext, entities: readonly GalleryEntity[]): BrowseOption[] {
   const named = new Map<string, string>();
   for (const e of entities) {
-    const name = creatureClassName(e, ctx.locale);
-    if (e.kind === "critter" && e.classKey && name) named.set(e.classKey, name);
+    for (const each of ingredientClasses(e)) {
+      const name = localize(each.name, ctx.locale);
+      if (name) named.set(each.key, name);
+    }
   }
   return [...named]
     .map(([value, label]) => ({ value, label }))
@@ -334,7 +336,7 @@ const gallery: DirectoryDef<GalleryEntity> = {
       key: "class",
       label: "countsAs",
       options: galleryClassOptions,
-      values: (e) => (e.kind === "critter" && e.classKey ? [e.classKey] : []),
+      values: (e) => ingredientClasses(e).map((each) => each.key),
     },
     {
       key: "rarity",
@@ -444,7 +446,7 @@ const gallery: DirectoryDef<GalleryEntity> = {
   hours: galleryHours,
   keywords: (e, ctx) => [
     galleryTypeLabel(galleryType(e), ctx),
-    ...[creatureClassName(e, ctx.locale)].filter((name): name is string => name !== null),
+    ...ingredientClasses(e).map((each) => localize(each.name, ctx.locale)),
   ],
 };
 

@@ -2691,6 +2691,7 @@
     "needsGrade": "Este hueco pide calidad {grade}.",
     "unknownSlot": "La wiki aún no indica qué cuenta como {name}.",
     "seeAll": "Ver los {count}",
-    "relatedTitle": "Platos parecidos a {name}"
+    "relatedTitle": "Platos parecidos a {name}",
+    "atLeast": "Estos cuentan con seguridad. La wiki aún no indica el resto."
   }
 }

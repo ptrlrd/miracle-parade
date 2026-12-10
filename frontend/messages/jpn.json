@@ -2887,6 +2887,7 @@
     "needsGrade": "この枠は品質{grade}が必要です。",
     "unknownSlot": "{name}に当てはまるものは、まだウィキに載っていません。",
     "seeAll": "{count}件すべて見る",
-    "relatedTitle": "{name}に似た料理"
+    "relatedTitle": "{name}に似た料理",
+    "atLeast": "これらは確実に当てはまります。ほかのものは、まだウィキに載っていません。"
   }
 }

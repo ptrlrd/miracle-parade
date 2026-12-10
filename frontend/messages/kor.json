@@ -2691,6 +2691,7 @@
     "needsGrade": "이 칸에는 {grade} 품질이 필요합니다.",
     "unknownSlot": "{name}에 해당하는 것은 아직 위키에 없습니다.",
     "seeAll": "{count}개 모두 보기",
-    "relatedTitle": "{name}와(과) 비슷한 요리"
+    "relatedTitle": "{name}와(과) 비슷한 요리",
+    "atLeast": "위 항목은 확실히 해당됩니다. 나머지는 아직 위키에 없습니다."
   }
 }

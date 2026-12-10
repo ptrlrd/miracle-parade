@@ -2691,6 +2691,7 @@
     "needsGrade": "Ô này cần chất lượng {grade}.",
     "unknownSlot": "Wiki chưa liệt kê những gì được tính là {name}.",
     "seeAll": "Xem tất cả {count}",
-    "relatedTitle": "Món giống {name}"
+    "relatedTitle": "Món giống {name}",
+    "atLeast": "Những thứ này chắc chắn được tính. Wiki chưa liệt kê phần còn lại."
   }
 }

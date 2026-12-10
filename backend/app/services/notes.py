@@ -18,6 +18,11 @@ EXTRA_FIELDS = {"ingredients": ("Ingredients",)}
 STARTER_FIELDS = {"gifts": "lovedGifts", "where": "where", "ingredients": "ingredients"}
 CLASS_FIELD = "creatureClass"
 CREATURE_FIELDS = (CLASS_FIELD, "cooksInto")
+INGREDIENT_KINDS = ("critter", "crop", "forage", "item")
+CLASS_WORDS = frozenset(
+    "count counts counted class kind kinds type types fit fits list ingredient ingredients".split()
+)
+CLASS_LISTED = 12
 PRICE_WORDS = ("worth", "cost", "costs", "value")
 EVERYDAY: dict[str, tuple[str, ...]] = {
     "lovedGifts": (
@@ -153,7 +158,7 @@ def _value(session: Session, payload: dict[str, Any], field: str, locale: str) -
     if field == "birthday":
         return retrieval.day_text(raw, locale)
     if field == CLASS_FIELD:
-        return retrieval.localize(raw, locale)
+        return ", ".join(name for name, _english in _classes(payload, locale))
     if field in GIFT_FIELDS or field == "cooksInto":
         return retrieval.flat(session, raw, locale) if isinstance(raw, list) else ""
     if field in NUMBER_FIELDS:
@@ -184,14 +189,58 @@ def _value(session: Session, payload: dict[str, Any], field: str, locale: str) -
     return ""
 
 
+def _classes(payload: dict[str, Any], locale: str) -> list[tuple[str, str]]:
+    named = [payload.get(CLASS_FIELD)] + [
+        item.get("name") for item in payload.get("countsAs") or [] if isinstance(item, dict)
+    ]
+    found = []
+    for name in named:
+        if isinstance(name, dict):
+            shown = retrieval.localize(name, locale)
+            english = retrieval.localize(name, retrieval.DEFAULT_LOCALE)
+            if shown and english:
+                found.append((shown, english))
+    return found
+
+
 def _own_words(payload: dict[str, Any], field: str, locale: str) -> tuple[str, ...]:
-    if field != CLASS_FIELD or not isinstance(payload.get(field), dict):
+    if field != CLASS_FIELD:
         return ()
-    names = (
-        retrieval.localize(payload[field], locale),
-        retrieval.localize(payload[field], retrieval.DEFAULT_LOCALE),
-    )
-    return tuple(dict.fromkeys(retrieval.phrase(name) for name in names if name))
+    names = [name for pair in _classes(payload, locale) for name in pair]
+    return tuple(dict.fromkeys(retrieval.phrase(name) for name in names))
+
+
+def _class_members(session: Session, question: str, locale: str) -> str | None:
+    spoken = retrieval.phrase(question[: retrieval.QUESTION_MAX])
+    payloads = retrieval.entries(session)
+    taken = {
+        retrieval.phrase(name)
+        for payload in payloads
+        for name in (payload.get("name") or {}).values()
+        if isinstance(name, str)
+    }
+    groups: dict[str, tuple[str, list[str]]] = {}
+    for payload in payloads:
+        if payload.get("kind") not in INGREDIENT_KINDS:
+            continue
+        member = retrieval.localize(payload.get("name"), locale)
+        for shown, english in _classes(payload, locale):
+            for key in {retrieval.phrase(shown), retrieval.phrase(english)}:
+                if key and key not in taken and member:
+                    groups.setdefault(key, (shown, []))[1].append(member)
+    for key in sorted(groups, key=len, reverse=True):
+        rest = _rest(spoken, key)
+        if rest == spoken:
+            continue
+        left = [word for word in _significant(rest) if word not in CLASS_WORDS]
+        if left and not _nothing_else(rest):
+            return None
+        shown, members = groups[key]
+        listed = ", ".join(members[:CLASS_LISTED])
+        more = len(members) - CLASS_LISTED
+        value = f"{listed} (+{more})" if more > 0 else listed
+        return f"{retrieval.hello(locale)} {shown}\n{_label(CLASS_FIELD, locale)}: {value}"
+    return None
 
 
 def _facts(session: Session, payload: dict[str, Any], locale: str) -> list[Fact]:
@@ -204,7 +253,7 @@ def _facts(session: Session, payload: dict[str, Any], locale: str) -> list[Fact]
         )
         for field in LABELS
         if field not in EXTRA_FIELDS
-        and (field not in CREATURE_FIELDS or payload.get("kind") == "critter")
+        and (field not in CREATURE_FIELDS or payload.get("kind") in INGREDIENT_KINDS)
     ]
     where = _keys("where", locale)
     for item in payload.get("extra") or []:
@@ -275,6 +324,9 @@ def confident(ranked: retrieval.Ranked) -> retrieval.Subject | None:
 
 
 def answer(session: Session, question: str, locale: str, ranked: retrieval.Ranked) -> str | None:
+    listed = _class_members(session, question, locale)
+    if listed:
+        return listed
     subject = ranked.subject
     if subject is None or subject.score < subject.runner_up:
         return None

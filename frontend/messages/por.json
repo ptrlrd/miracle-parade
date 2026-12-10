@@ -2691,6 +2691,7 @@
     "needsGrade": "Este espaço pede qualidade {grade}.",
     "unknownSlot": "A wiki ainda não lista o que conta como {name}.",
     "seeAll": "Ver todos os {count}",
-    "relatedTitle": "Pratos parecidos com {name}"
+    "relatedTitle": "Pratos parecidos com {name}",
+    "atLeast": "Estes contam com certeza. A wiki ainda não lista o restante."
   }
 }
