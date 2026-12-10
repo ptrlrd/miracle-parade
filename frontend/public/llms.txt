@@ -1,0 +1,55 @@
+# Miracle Parade
+
+> Miracle Parade is an unofficial fan wiki and database for Petit Planet: neighbors, creatures, crops, furniture, clothing, recipes, guides and data tables, with community tools and a free public API. It is not affiliated with the game's publisher.
+
+Pages are available in 15 languages. English is at the paths below; other languages use a language prefix. Facts on entry pages come from the site's database and are also served as JSON by the public API, which is the better source for structured data.
+
+## Wiki
+
+- [Neighbors](https://miracleparade.com/neighbors): every neighbor with birthday, loved and liked gifts, how to meet them, routine and bond rewards
+- [Omni Gallery](https://miracleparade.com/gallery): fish, animals, bugs, crops and flowers with rarity, sell prices by catch size, where and when they appear, and what they count as in cooking
+- [Recipes](https://miracleparade.com/recipes): dishes and crafting recipes with ingredients and the creatures that fit each slot
+- [Furniture](https://miracleparade.com/furniture): furniture, sets and sizes
+- [Clothing](https://miracleparade.com/clothing): tops, hats, shoes and outfit sets
+- [Items](https://miracleparade.com/items): tools, gift boxes and blueprints
+- [Currencies](https://miracleparade.com/currencies): Dough and the other currencies, and what each buys
+- [Starsea](https://miracleparade.com/starsea): Starsea voyages, zones and islets
+
+## Guides
+
+- [All guides](https://miracleparade.com/guides): how-to guides written from the site's data and player reports
+- [How to Make Dough Fast](https://miracleparade.com/guides/how-to-make-dough-fast): a beach routine with the sell prices to check it against
+- [Flower Breeding Cheat Sheet](https://miracleparade.com/guides/flower-breeding-cheat-sheet): planting layout and the three crosses to each final color
+- [How to Unlock Terraforming](https://miracleparade.com/guides/how-to-unlock-terraforming): the Luca Arbor level and Memos required
+
+## Data tables
+
+- [All data tables](https://miracleparade.com/data): the full list of reference tables
+- [Catching](https://miracleparade.com/data/catching): where and when each creature appears
+- [Creature sizes](https://miracleparade.com/data/creature-sizes): size range of every creature
+- [Cooking](https://miracleparade.com/data/cooking): proficiency levels and what each gives
+- [Flower breeding](https://miracleparade.com/data/flower-breeding): every flower cross and its result
+- [Memos](https://miracleparade.com/data/quests): quests and their rewards
+
+## Tools
+
+- [Market](https://miracleparade.com/market): crop prices and shop stock that players post each day
+- [Tools](https://miracleparade.com/tools): the full list of tools
+- [Profit calculator](https://miracleparade.com/tools/profit-calculator): compare sell prices
+- [Trading board](https://miracleparade.com/tools/trade-board): player listings of items wanted and offered
+- [Code board](https://miracleparade.com/tools/code-board): blueprint codes, event invites and team-ups shared by players
+- [Catch records](https://miracleparade.com/tools/catch-records): largest catches players have recorded
+
+## API
+
+- [Developers](https://miracleparade.com/developers): how to use the public API
+- [API reference](https://api.miracleparade.com/docs): interactive reference for the read-only JSON API at https://api.miracleparade.com/v1
+- [OpenAPI schema](https://api.miracleparade.com/openapi.json): machine-readable description of every endpoint
+- [Search passages](https://api.miracleparade.com/v1/retrieve?q=calico+koi&lang=eng): returns the site passages that best match a question, with the page each came from
+
+## Optional
+
+- [Changelog](https://miracleparade.com/changelog): what changed on the site and when
+- [About](https://miracleparade.com/about): what the site is and who runs it
+- [Privacy](https://miracleparade.com/privacy): what the site stores
+- [Sitemap](https://miracleparade.com/sitemap.xml): every public page
