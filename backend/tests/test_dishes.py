@@ -310,3 +310,26 @@ def test_a_slot_naming_one_ingredient_lists_that_entry(anon, db, seeded):
     assert anon.get("/v1/furniture/avocado").json()["subCategory"] == "Potted Plants"
     assert anon.get("/v1/critter/pond-skater").json()["habitat"] == "Lowlake"
     assert "habitat" not in anon.get("/v1/critter/starlit-koi").json()
+
+
+def test_dish_details_are_built_once_until_the_data_changes(anon, db, seeded, monkeypatch):
+    from app.services import dishes
+
+    built = []
+    build = dishes._build
+
+    def counted(session, payload):
+        built.append(payload["id"])
+        return build(session, payload)
+
+    monkeypatch.setattr(dishes, "_build", counted)
+    dishes._held.clear()
+    seed(db)
+    first = anon.get("/v1/recipe/popcorn").json()["dish"]
+    again = anon.get("/v1/recipe/popcorn?langs=jpn").json()["dish"]
+    assert built == ["recipe.popcorn"]
+    assert len(again["slots"]) == len(first["slots"])
+    import_data(db, {"format": 1, "entities": [entity("item.fresh-salt", "Fresh Salt")]})
+    db.commit()
+    anon.get("/v1/recipe/popcorn")
+    assert built == ["recipe.popcorn", "recipe.popcorn"]
