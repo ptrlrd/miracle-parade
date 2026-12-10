@@ -28,6 +28,8 @@ FITTING_KINDS = ("critter", *INGREDIENT_KINDS)
 
 _held: dict[str, tuple[tuple[Any, ...], dict[str, Any]]] = {}
 _building = threading.Lock()
+_listed: tuple[tuple[Any, ...], list[tuple[str, int, set[str], dict[str, Any]]]] | None = None
+_listing = threading.Lock()
 
 
 def _plain(text: str) -> str:
@@ -235,18 +237,38 @@ def _source(session: Session, payload: dict[str, Any], chef: Any) -> dict[str, A
     return None
 
 
+def _every_dish(session: Session) -> list[tuple[str, int, set[str], dict[str, Any]]]:
+    global _listed
+    version = _version(session)
+    current = _listed
+    if current is not None and current[0] == version:
+        return current[1]
+    with _listing:
+        current = _listed
+        if current is None or current[0] != version:
+            found = [
+                (
+                    dish["id"],
+                    dish.get("catalogNo") or 0,
+                    {_plain(option) for slot in slots(dish) for option in slot["options"]},
+                    entry(dish),
+                )
+                for dish in _public(session, Entity.kind == "recipe", ("recipe",))
+                if is_dish(dish)
+            ]
+            current = _listed = (version, found)
+    return current[1]
+
+
 def _related(session: Session, payload: dict[str, Any], own: list[dict[str, Any]]) -> list[Any]:
     wanted = {_plain(option) for slot in own for option in slot["options"]}
-    others = _public(session, Entity.key != payload["id"], ("recipe",))
     scored = []
-    for other in others:
-        if not is_dish(other):
-            continue
-        shared = {_plain(option) for slot in slots(other) for option in slot["options"]} & wanted
-        if shared:
-            scored.append((-len(shared), other.get("catalogNo") or 0, other))
+    for key, order, options, shown in _every_dish(session):
+        shared = options & wanted
+        if shared and key != payload["id"]:
+            scored.append((-len(shared), order, shown))
     scored.sort(key=lambda each: each[:2])
-    return [entry(other) for _shared, _order, other in scored[:RELATED_SHOWN]]
+    return [shown for _shared, _order, shown in scored[:RELATED_SHOWN]]
 
 
 def _version(session: Session) -> tuple[Any, ...]:
@@ -262,10 +284,14 @@ def details(session: Session, payload: dict[str, Any]) -> dict[str, Any] | None:
     held = _held.get(payload["id"])
     if held is not None and held[0] == version:
         return held[1]
-    with _building:
+    if not _building.acquire(blocking=held is None):
+        return held[1]
+    try:
         held = _held.get(payload["id"])
         if held is None or held[0] != version:
             held = _held[payload["id"]] = (version, _build(session, payload))
+    finally:
+        _building.release()
     return held[1]
 
 

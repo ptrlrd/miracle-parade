@@ -333,3 +333,18 @@ def test_dish_details_are_built_once_until_the_data_changes(anon, db, seeded, mo
     db.commit()
     anon.get("/v1/recipe/popcorn")
     assert built == ["recipe.popcorn", "recipe.popcorn"]
+
+
+def test_a_stale_dish_is_served_while_another_request_rebuilds(anon, db, seeded):
+    from app.services import dishes
+
+    seed(db)
+    dishes._held.clear()
+    first = anon.get("/v1/recipe/popcorn").json()["dish"]
+    import_data(db, {"format": 1, "entities": [entity("item.late-salt", "Late Salt")]})
+    db.commit()
+    assert dishes._building.acquire(blocking=False)
+    try:
+        assert anon.get("/v1/recipe/popcorn").json()["dish"] == first
+    finally:
+        dishes._building.release()
