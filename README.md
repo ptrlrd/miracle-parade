@@ -240,6 +240,9 @@ The public API and the tests need no configuration. Everything is read from `MP_
 | `MP_DISCORD_MARKET_WEBHOOK_URL` | Optional. Webhook that hears about reported market listings. Empty by default: reports are then only read by a bot through the report feed |
 | `MP_ASK_URL` | Full address of an OpenAI-compatible chat completions endpoint that writes the answers for the question box. Empty switches the question box off |
 | `MP_ASK_MODEL`, `MP_ASK_KEY`, `MP_ASK_TIMEOUT` | Model name sent in each request, an optional bearer key, and how many seconds to wait for an answer |
+| `GLM_API_KEY`, `HELPER_TOKEN` | Read by the `helper` container, not the backend. The model key, and the shared secret the backend must send. In the production compose file, setting `GLM_API_KEY` also points `MP_ASK_URL` at the helper and `HELPER_TOKEN` becomes `MP_ASK_KEY`; with no key the question box stays off |
+| `GLM_API_BASE`, `GLM_MODEL`, `GLM_VISION_MODEL`, `GLM_THINKING`, `GLM_REASONING_EFFORT` | Optional helper settings: the OpenAI-compatible base address, the model for text and the one for requests with an image, and how the model's thinking is set |
+| `HELPER_MAX_CONCURRENT`, `HELPER_MAX_QUEUE`, `HELPER_QUEUE_WAIT`, `HELPER_TIMEOUT` | Optional helper limits: calls at once, how many may wait, how long they wait, and how long one model call may take |
 | `MP_FRONTEND_URL`, `MP_CORS_ORIGINS` | Where sign-in returns to, and who may call with cookies |
 | `MP_COOKIE_SECURE`, `MP_SESSION_TTL_HOURS` | Session cookie settings |
 | `MP_LOCALES` | Locales text may be written in |
@@ -273,7 +276,7 @@ News is mirrored separately by `python -m app.cli sync-news`, which production r
 
 ### CI/CD (GitHub Actions)
 
-`.github/workflows/ci.yml` runs on every push to `main` and every pull request: a secret scan, two guard jobs (no game assets in the repo, no assistant traces), ruff lint and format checks, pytest against a throwaway Postgres, and the site's ESLint, type-check and Vitest. On `main` it then builds and pushes the backend and frontend images to the Docker Hub repository `ptrlrd/miracle-parade`, tagged `backend-<git sha>` / `frontend-<git sha>` and `backend-latest` / `frontend-latest`.
+`.github/workflows/ci.yml` runs on every push to `main` and every pull request: a secret scan, two guard jobs (no game assets in the repo, no assistant traces), ruff lint and format checks, pytest against a throwaway Postgres, and the site's ESLint, type-check and Vitest. On `main` it then builds and pushes the backend, frontend and helper images to the Docker Hub repository `ptrlrd/miracle-parade`, tagged `backend-<git sha>` / `frontend-<git sha>` / `helper-<git sha>` and `backend-latest` / `frontend-latest` / `helper-latest`. The helper has its own lint and test job.
 
 The site is built with no backend reachable: pages keep a static frame and read their data when requested.
 
