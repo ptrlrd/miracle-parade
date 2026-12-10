@@ -59,6 +59,16 @@ describe("the redeem codes table", () => {
     expect(readRedeemTable(null)).toEqual([]);
   });
 
+  it("calls a code claimed once every use of it is gone, and leaves it out of the usable list", () => {
+    const gone = readRedeemTable({
+      ...table,
+      sections: [{ ...table.sections[0], rows: [{ code: "EB6BZW2FK4YV", state: "claimed", until: "2027-02-24T23:59:00+08:00" }] }],
+    } as unknown as DataTable);
+    expect(codeStatus(gone[0], at("2026-12-10"))).toBe("claimed");
+    expect(codeStatus(gone[0], at("2027-02-25"))).toBe("expired");
+    expect(usableCodes(gone, at("2026-12-10"))).toEqual([]);
+  });
+
   it("calls a code active only when the game announced it, and expired after its end date", () => {
     expect(codes.map((code) => codeStatus(code, at("2026-12-10")))).toEqual(["unconfirmed", "active", "unconfirmed"]);
     expect(codes.map((code) => codeStatus(code, at("2027-01-04")))).toEqual(["expired", "active", "unconfirmed"]);

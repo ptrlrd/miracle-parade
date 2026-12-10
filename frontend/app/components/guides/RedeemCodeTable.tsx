@@ -10,6 +10,7 @@ const TONE: Record<CodeStatus, string> = {
   active: "text-ink",
   unconfirmed: "text-muted",
   expired: "text-muted line-through",
+  claimed: "text-muted line-through",
 };
 
 export async function RedeemCodeTable({

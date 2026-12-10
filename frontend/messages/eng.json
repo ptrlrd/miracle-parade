@@ -2941,7 +2941,8 @@
     "statuses": {
       "active": "Active",
       "unconfirmed": "Not confirmed",
-      "expired": "Expired"
+      "expired": "Expired",
+      "claimed": "Fully claimed"
     },
     "noDate": "Not known"
   }

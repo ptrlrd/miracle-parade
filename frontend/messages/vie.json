@@ -2728,7 +2728,8 @@
     "statuses": {
       "active": "Còn hiệu lực",
       "unconfirmed": "Chưa xác nhận",
-      "expired": "Hết hạn"
+      "expired": "Hết hạn",
+      "claimed": "Đã hết"
     },
     "noDate": "Chưa rõ"
   }

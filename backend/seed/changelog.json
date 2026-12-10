@@ -6,6 +6,13 @@
       {
         "date": "2026-12-10",
         "title": {
+          "eng": "Every redeem code on the list is now marked fully claimed"
+        },
+        "href": "/guides/redeem-codes"
+      },
+      {
+        "date": "2026-12-10",
+        "title": {
           "eng": "The flower breeding guide adds a second planting layout, with gaps inside the grid for the new color"
         },
         "href": "/guides/flower-breeding-cheat-sheet"

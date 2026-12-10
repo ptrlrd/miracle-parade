@@ -2728,7 +2728,8 @@
     "statuses": {
       "active": "有效",
       "unconfirmed": "未确认",
-      "expired": "已过期"
+      "expired": "已过期",
+      "claimed": "已领完"
     },
     "noDate": "未知"
   }
