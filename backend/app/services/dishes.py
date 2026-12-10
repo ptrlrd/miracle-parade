@@ -1,7 +1,7 @@
 import re
 from typing import Any
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
@@ -173,6 +173,21 @@ def slot_fits(
     return found
 
 
+def _named(
+    session: Session, slot: dict[str, Any], options: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    if slot["grade"]:
+        return options
+    for option, english in zip(options, slot["options"], strict=True):
+        if option["expandable"]:
+            continue
+        same = func.lower(Entity.name[DEFAULT_LOCALE].astext) == _plain(english)
+        found = _public(session, same, INGREDIENT_KINDS)
+        if len(found) == 1:
+            option.update(expandable=True, count=1, fits=[entry(found[0])])
+    return options
+
+
 def _rows(session: Session, table: str, section: str) -> list[dict[str, Any]]:
     held = session.get(Dataset, table)
     data = held.data if held is not None and isinstance(held.data, dict) else {}
@@ -257,7 +272,7 @@ def details(session: Session, payload: dict[str, Any]) -> dict[str, Any] | None:
                 "label": slot["label"],
                 "grade": slot["grade"],
                 "qty": slot["qty"],
-                "options": slot_fits(slot, own, fitting),
+                "options": _named(session, slot, slot_fits(slot, own, fitting)),
             }
             for slot in own
         ],

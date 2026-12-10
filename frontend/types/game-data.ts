@@ -123,6 +123,7 @@ export interface Critter extends EntityBase<"critter"> {
   sellPrice: Field<number>;
   spawn: SpawnRule[];
   creatureClass?: Localized;
+  habitat?: string;
   classKey?: string;
   cooksInto?: EntityRef<"recipe">[];
 }
@@ -147,6 +148,7 @@ export interface Forage extends EntityBase<"forage"> {
   locations: EntityRef<"planetoid">[];
   seasons?: Season[];
   sellPrice: Field<number>;
+  shopPrice?: number;
   countsAs?: IngredientClass[];
   cookingGrade?: 2 | 3;
   cooksInto?: EntityRef<"recipe">[];
@@ -249,6 +251,7 @@ export interface Recipe extends EntityBase<"recipe"> {
   materials: RecipeMaterial[];
   unlock: Field<Localized>;
   dish?: DishDetails;
+  taste?: ("sweet" | "savory")[];
 }
 
 

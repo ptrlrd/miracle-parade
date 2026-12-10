@@ -14,6 +14,8 @@ SUMMARY_MIN = 20
 LINES_MAX = 3
 LOOSE_LEFT = 2
 WHERE_EXTRAS = ("Distribution", "Islets")
+HABITAT_EXTRA = "Exhibit"
+HABITAT_WORDS = ("habitat", "habitats", "live", "lives", "living")
 EXTRA_FIELDS = {"ingredients": ("Ingredients",)}
 STARTER_FIELDS = {"gifts": "lovedGifts", "where": "where", "ingredients": "ingredients"}
 CLASS_FIELD = "creatureClass"
@@ -43,6 +45,7 @@ EVERYDAY: dict[str, tuple[str, ...]] = {
         "ingredient kind",
         "count as",
     ),
+    "taste": ("taste like", "tastes like", "flavor", "flavour"),
     "cooksInto": ("cook", "cook with", "cooking", "dish", "dishes", "recipe", "recipes"),
 }
 PADDING = frozenset("thing things most gift gifts present presents item items stuff really".split())
@@ -153,6 +156,12 @@ def _value(session: Session, payload: dict[str, Any], field: str, locale: str) -
     raw = payload.get(field)
     if field == "birthday":
         return retrieval.day_text(raw, locale)
+    if field == "taste":
+        named = retrieval.SHARED["phrases"]
+        tastes = [named.get(f"taste.{each}") for each in raw] if isinstance(raw, list) else []
+        return ", ".join(
+            each.get(locale) or each[retrieval.DEFAULT_LOCALE] for each in tastes if each
+        )
     if field == CLASS_FIELD:
         return ", ".join(name for name, _english in _classes(payload, locale))
     if field in GIFT_FIELDS or field == "cooksInto":
@@ -230,6 +239,8 @@ def _facts(session: Session, payload: dict[str, Any], locale: str) -> list[Fact]
         english = retrieval.localize(item.get("label"), retrieval.DEFAULT_LOCALE)
         if english in WHERE_EXTRAS:
             keys += where
+        if english == HABITAT_EXTRA:
+            keys += HABITAT_WORDS
         for field, labels in EXTRA_FIELDS.items():
             if english in labels:
                 keys += _keys(field, locale)

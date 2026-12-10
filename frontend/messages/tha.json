@@ -830,7 +830,12 @@
     "viewPicture": "กลับไปที่รูปภาพ",
     "tryOn": "ลองสวม",
     "openStudio": "เปิดในสตูดิโอแต่งตัว",
-    "countsAs": "นับเป็น"
+    "countsAs": "นับเป็น",
+    "taste": "รสชาติ",
+    "tastes": {
+      "sweet": "หวาน",
+      "savory": "เค็ม"
+    }
   },
   "plate": {
     "found": "พบแล้ว",

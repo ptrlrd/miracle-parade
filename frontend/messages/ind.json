@@ -830,7 +830,12 @@
     "viewPicture": "Kembali ke gambar",
     "tryOn": "Coba pakai",
     "openStudio": "Buka di studio pakaian",
-    "countsAs": "Dihitung sebagai"
+    "countsAs": "Dihitung sebagai",
+    "taste": "Rasa",
+    "tastes": {
+      "sweet": "Manis",
+      "savory": "Gurih"
+    }
   },
   "plate": {
     "found": "Ditemukan",

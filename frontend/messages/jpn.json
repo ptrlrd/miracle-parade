@@ -989,7 +989,12 @@
     "viewPicture": "画像に戻す",
     "tryOn": "試着する",
     "openStudio": "コーデスタジオで開く",
-    "countsAs": "食材の分類"
+    "countsAs": "食材の分類",
+    "taste": "味",
+    "tastes": {
+      "sweet": "甘い",
+      "savory": "しょっぱい"
+    }
   },
   "plate": {
     "found": "発見済み",

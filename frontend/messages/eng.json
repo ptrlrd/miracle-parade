@@ -1042,7 +1042,12 @@
     "viewPicture": "Back to picture",
     "tryOn": "Try it on",
     "openStudio": "Open in the outfit studio",
-    "countsAs": "Counts as"
+    "countsAs": "Counts as",
+    "taste": "Taste",
+    "tastes": {
+      "sweet": "Sweet",
+      "savory": "Savory"
+    }
   },
   "plate": {
     "found": "Found",

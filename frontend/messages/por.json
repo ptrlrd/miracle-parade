@@ -830,7 +830,12 @@
     "viewPicture": "Voltar à imagem",
     "tryOn": "Experimentar",
     "openStudio": "Abrir no estúdio de roupas",
-    "countsAs": "Conta como"
+    "countsAs": "Conta como",
+    "taste": "Sabor",
+    "tastes": {
+      "sweet": "Doce",
+      "savory": "Salgado"
+    }
   },
   "plate": {
     "found": "Encontrado",

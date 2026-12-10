@@ -830,7 +830,12 @@
     "viewPicture": "사진으로 돌아가기",
     "tryOn": "입어 보기",
     "openStudio": "의상 스튜디오에서 열기",
-    "countsAs": "식재료 분류"
+    "countsAs": "식재료 분류",
+    "taste": "맛",
+    "tastes": {
+      "sweet": "단맛",
+      "savory": "짠맛"
+    }
   },
   "plate": {
     "found": "발견",

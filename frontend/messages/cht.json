@@ -830,7 +830,12 @@
     "viewPicture": "回到圖片",
     "tryOn": "試穿",
     "openStudio": "在穿搭工作室中開啟",
-    "countsAs": "食材類別"
+    "countsAs": "食材類別",
+    "taste": "口味",
+    "tastes": {
+      "sweet": "甜",
+      "savory": "鹹"
+    }
   },
   "plate": {
     "found": "已找到",

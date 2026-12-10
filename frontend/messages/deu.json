@@ -830,7 +830,12 @@
     "viewPicture": "Zurück zum Bild",
     "tryOn": "Anprobieren",
     "openStudio": "Im Outfit-Studio öffnen",
-    "countsAs": "Zählt als"
+    "countsAs": "Zählt als",
+    "taste": "Geschmack",
+    "tastes": {
+      "sweet": "Süß",
+      "savory": "Herzhaft"
+    }
   },
   "plate": {
     "found": "Gefunden",

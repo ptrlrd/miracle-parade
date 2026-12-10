@@ -71,6 +71,7 @@ SEASONS = ("spring", "summer", "autumn", "winter")
 WEATHERS = ("clear", "rain", "snow")
 BIOMES = ("meadow", "forest", "shore", "desert", "tundra", "cavern", "unknown")
 PRONOUNS = ("he", "she", "they")
+TASTES = ("sweet", "savory")
 GALAXIES = ("hexia", "taffeh")
 CRITTER_CATEGORIES = ("fish", "bug", "critter")
 FURNITURE_CATEGORIES = (
@@ -343,6 +344,7 @@ KIND_FIELDS: dict[str, dict[str, FieldSpec]] = {
         "sellPrice": fact(integer()),
         "spawn": plain(list_of(spawn_rule), default=[]),
         "creatureClass": plain(localized),
+        "habitat": plain(string),
         "classKey": plain(string),
         "cooksInto": plain(list_of(ref("recipe")), default=[]),
     },
@@ -358,6 +360,7 @@ KIND_FIELDS: dict[str, dict[str, FieldSpec]] = {
         "locations": plain(list_of(ref("planetoid")), default=[]),
         "seasons": plain(seasons),
         "sellPrice": fact(integer()),
+        "shopPrice": plain(integer()),
         **INGREDIENT_FIELDS,
     },
     "furniture": {
@@ -367,6 +370,7 @@ KIND_FIELDS: dict[str, dict[str, FieldSpec]] = {
         "buyPrice": fact(integer()),
         "sellPrice": fact(integer()),
         "recipe": plain(ref("recipe")),
+        "subCategory": plain(string),
     },
     "clothing": {
         "category": plain(one_of(*CLOTHING_CATEGORIES), default="other"),
@@ -377,6 +381,7 @@ KIND_FIELDS: dict[str, dict[str, FieldSpec]] = {
         "outputQty": plain(integer(1, 9999), default=1),
         "materials": plain(list_of(material), default=[]),
         "unlock": fact(localized, text=True),
+        "taste": plain(list_of(one_of(*TASTES))),
     },
     "planetoid": {
         "biome": plain(one_of(*BIOMES), default="unknown"),

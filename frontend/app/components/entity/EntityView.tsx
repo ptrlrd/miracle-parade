@@ -29,7 +29,7 @@ import type { Messages } from "@/i18n/messages";
 import { BiggestCatch } from "@/app/components/entity/BiggestCatch";
 import { FoundToggle } from "@/app/components/found";
 import { FieldValue, LeafHeading, Markdown, Rarity, Tag, type LeafTone } from "@/app/components/ui";
-import { getBacklinks, getGuide, listEntities, refOf, resolveRef, resolveRefs } from "@/lib/api";
+import { getBacklinks, getEntity, getGuide, listEntities, refOf, resolveRef, resolveRefs } from "@/lib/api";
 import type { BacklinkRelation } from "@/lib/api";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
@@ -153,6 +153,17 @@ const SECTION_ICON: Record<string, LucideIcon> = {
 };
 
 const isUnknown = (...fields: Field<unknown>[]) => fields.some((field) => field.value === null);
+const known = <T,>(field: Field<unknown>, row: T): T[] => (field.value === null ? [] : [row]);
+const OBTAINED_ROW = "Obtained from";
+const SOURCE_ROWS: ReadonlySet<string> = new Set(["Grown from", "Picked from", "Obtained from", "How to get"]);
+const INHERITED_ROWS: ReadonlySet<string> = new Set(["Grown from", "Seed price"]);
+
+function inheritsFrom(entity: Entity): string | null {
+  if (entity.kind !== "forage" || !entity.countsAs?.length) return null;
+  if ((entity.extra ?? []).some((row) => SOURCE_ROWS.has(row.label.eng ?? ""))) return null;
+  const family = entity.countsAs[0].key;
+  return family === entity.slug ? null : family;
+}
 
 function Value<T>({ field, children }: { field: Field<T>; children?: (value: T) => ReactNode }) {
   return (
@@ -233,6 +244,8 @@ function WhereTable({
   head: [string, string, string];
   biomeLabel: (planetoid: Planetoid) => string;
 }) {
+  const biomes = planetoids.some((planetoid) => planetoid.biome !== "unknown");
+  const reaches = planetoids.some((planetoid) => planetoid.unlock.value !== null);
   return (
     <ul className="max-w-[35rem]">
       {planetoids.map((planetoid) => (
@@ -243,18 +256,24 @@ function WhereTable({
           <div className="font-display font-extrabold">
             <EntityLink entity={planetoid} icon />
           </div>
-          <dl className="mt-0.5 flex flex-wrap gap-x-4 gap-y-0.5 text-small">
-            <div className="flex gap-1.5">
-              <dt className="font-extrabold text-muted">{head[1]}</dt>
-              <dd>{biomeLabel(planetoid)}</dd>
-            </div>
-            <div className="flex gap-1.5">
-              <dt className="font-extrabold text-muted">{head[2]}</dt>
-              <dd>
-                <LocalizedField field={planetoid.unlock} />
-              </dd>
-            </div>
-          </dl>
+          {(biomes || reaches) && (
+            <dl className="mt-0.5 flex flex-wrap gap-x-4 gap-y-0.5 text-small">
+              {biomes && (
+                <div className="flex gap-1.5">
+                  <dt className="font-extrabold text-muted">{head[1]}</dt>
+                  <dd>{biomeLabel(planetoid)}</dd>
+                </div>
+              )}
+              {reaches && (
+                <div className="flex gap-1.5">
+                  <dt className="font-extrabold text-muted">{head[2]}</dt>
+                  <dd>
+                    <LocalizedField field={planetoid.unlock} />
+                  </dd>
+                </div>
+              )}
+            </dl>
+          )}
         </li>
       ))}
     </ul>
@@ -414,7 +433,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
         resolveRefs(entity.likedGifts),
         resolveRefs(entity.dislikedGifts ?? []),
       ]);
-      hasUnknown = isUnknown(entity.birthday, entity.unlock);
+      hasUnknown = isUnknown(entity.unlock);
       const pronouns = entity.pronouns;
       const galaxy = entity.galaxy;
       if (galaxy?.value) chips.push(<Tag key="galaxy">{t(`galaxy.${galaxy.value}`)}</Tag>);
@@ -446,7 +465,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
             ...(galaxy?.value
               ? [{ label: s.galaxy, value: <Value field={galaxy}>{(value) => t(`galaxy.${value}`)}</Value> }]
               : []),
-            { label: s.birthday, value: <BirthdayValue field={entity.birthday} /> },
+            ...known(entity.birthday, { label: s.birthday, value: <BirthdayValue field={entity.birthday} /> }),
             ...added,
           ],
         },
@@ -516,7 +535,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
         })),
       );
       const places = [...new Map(rules.flatMap((rule) => rule.planetoids).map((p) => [p.id, p])).values()];
-      hasUnknown = isUnknown(entity.rarity, entity.sellPrice) || places.some((p) => isUnknown(p.unlock));
+      hasUnknown = isUnknown(entity.sellPrice);
       chips.push(
         <Tag key="rarity">
           <Rarity rarity={entity.rarity.value} />
@@ -653,7 +672,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
     }
 
     case "crop": {
-      hasUnknown = isUnknown(entity.growthDays, entity.regrows, entity.seedPrice, entity.sellPrice);
+      hasUnknown = isUnknown(entity.sellPrice);
       lead.push(t.rich("detail.lead.crop", { ...rich, name }));
       if (entity.seasons.length > 0 && entity.seasons.length < 4) {
         lead.push(
@@ -678,15 +697,15 @@ export async function EntityView({ entity }: { entity: Entity }) {
           rows: [
             { label: s.type, value: <TypeWord entity={entity} /> },
             { label: s.sellPrice, value: <Price field={entity.sellPrice} /> },
-            { label: s.seedPrice, value: <Price field={entity.seedPrice} /> },
+            ...known(entity.seedPrice, { label: s.seedPrice, value: <Price field={entity.seedPrice} /> }),
           ],
         },
         {
           title: s.growing,
           rows: [
             { label: s.growIn, value: <SeasonWords seasons={entity.seasons} /> },
-            { label: s.growthTime, value: growth },
-            { label: s.regrows, value: <Value field={entity.regrows} /> },
+            ...known(entity.growthDays, { label: s.growthTime, value: growth }),
+            ...known(entity.regrows, { label: s.regrows, value: <Value field={entity.regrows} /> }),
             ...added,
           ],
         },
@@ -702,9 +721,9 @@ export async function EntityView({ entity }: { entity: Entity }) {
             </div>
             <FactTable
               rows={[
-                { label: s.growthTime, value: growth },
-                { label: s.regrows, value: <Value field={entity.regrows} /> },
-                { label: s.seedPrice, value: <Price field={entity.seedPrice} /> },
+                ...known(entity.growthDays, { label: s.growthTime, value: growth }),
+                ...known(entity.regrows, { label: s.regrows, value: <Value field={entity.regrows} /> }),
+                ...known(entity.seedPrice, { label: s.seedPrice, value: <Price field={entity.seedPrice} /> }),
                 { label: s.sellPrice, value: <Price field={entity.sellPrice} /> },
               ]}
             />
@@ -716,7 +735,11 @@ export async function EntityView({ entity }: { entity: Entity }) {
 
     case "forage": {
       const planetoids = await resolveRefs(entity.locations);
-      hasUnknown = isUnknown(entity.sellPrice) || planetoids.some((p) => isUnknown(p.unlock));
+      hasUnknown = isUnknown(entity.sellPrice);
+      const family = inheritsFrom(entity) ? await getEntity("forage", inheritsFrom(entity)!) : null;
+      const inherited = (family?.extra ?? [])
+        .filter((row) => INHERITED_ROWS.has(row.label.eng ?? ""))
+        .map((row) => ({ label: localize(row.label, locale), value: localize(row.value, locale) }));
       lead.push(t.rich("detail.lead.forage", { ...rich, name }));
       if (planetoids.length > 0) {
         lead.push(t.rich("detail.lead.foundOn", { places: () => <EntityLinks entities={planetoids} /> }));
@@ -730,6 +753,10 @@ export async function EntityView({ entity }: { entity: Entity }) {
           rows: [
             { label: s.type, value: <TypeWord entity={entity} /> },
             { label: s.sellPrice, value: <Price field={entity.sellPrice} /> },
+            ...(entity.shopPrice === undefined
+              ? []
+              : [{ label: s.buyPrice, value: <Dough amount={format.number(entity.shopPrice)} /> }]),
+            ...inherited,
           ],
         },
         {
@@ -1175,7 +1202,8 @@ export async function EntityView({ entity }: { entity: Entity }) {
       const [cookingGuide, cookingTable] = dish
         ? await Promise.all([getGuide(COOKING_TABLE), getDataTable(COOKING_TABLE)])
         : [null, null];
-      hasUnknown = !dish && isUnknown(entity.unlock);
+      const source = (entity.extra ?? []).find((row) => row.label.eng === OBTAINED_ROW);
+      const tastes = (Array.isArray(entity.taste) ? entity.taste : []).filter((each) => each in s.tastes);
       lead.push(t.rich(dish ? "detail.lead.dish" : "detail.lead.recipe", { ...rich, name }));
       if (dish) {
         lead.push(...(await dishSentences(dish, locale as Locale)));
@@ -1206,6 +1234,9 @@ export async function EntityView({ entity }: { entity: Entity }) {
               ? [{ label: s.materialCount, value: materials.items.length }]
               : []),
             ...added,
+            ...(tastes.length > 0
+              ? [{ label: s.taste, value: joinList(locale as Locale, tastes.map((each) => s.tastes[each])) }]
+              : []),
           ],
         },
       ];
@@ -1269,18 +1300,24 @@ export async function EntityView({ entity }: { entity: Entity }) {
                 ),
               },
             ]
-          : [
-              {
-                id: "learn",
-                title: s.learnedFrom,
-                tone: "gallery" as const,
-                body: (
-                  <Para>
-                    <LocalizedField field={entity.unlock} />
-                  </Para>
-                ),
-              },
-            ]),
+          : entity.unlock.value !== null || source
+            ? [
+                {
+                  id: "learn",
+                  title: s.learnedFrom,
+                  tone: "gallery" as const,
+                  body: (
+                    <Para>
+                      {entity.unlock.value !== null ? (
+                        <LocalizedField field={entity.unlock} />
+                      ) : (
+                        localize(source?.value, locale)
+                      )}
+                    </Para>
+                  ),
+                },
+              ]
+            : []),
       );
       break;
     }
