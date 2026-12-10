@@ -1,7 +1,8 @@
 import type { Locale } from "@/i18n/locales";
 import type { DataCell, DataItem, DataTable } from "@/lib/data-tables";
+import { ingredientClasses } from "@/lib/creature-class";
 import { localize } from "@/lib/localize";
-import type { Critter, Entity, ExtraDetail, Localized, Recipe } from "@/types/game-data";
+import type { Entity, ExtraDetail, Localized, Recipe } from "@/types/game-data";
 
 export const COOKING_TABLE = "cooking";
 export const BOND_TABLE = "bond-levels";
@@ -16,6 +17,7 @@ const TYPE_LABEL = "Type";
 const GRADE = /\((Rare|Stellar)\)/i;
 const COUNT = /[×x]\s*(\d+)\s*$/;
 const RARITY_OF: Record<SlotGrade, number> = { rare: 2, stellar: 3 };
+const WIDE_CLASSES: ReadonlySet<string> = new Set(["fruit", "fish", "seafood"]);
 
 export type SlotGrade = "rare" | "stellar";
 
@@ -34,6 +36,7 @@ export interface SlotFit {
   total: number;
   classKey?: string;
   gradeUnknown: boolean;
+  partial: boolean;
 }
 
 export interface FitPools {
@@ -127,30 +130,35 @@ export function fitPools(entities: readonly Entity[]): FitPools {
 export function slotFits(
   slot: DishSlot,
   slots: readonly DishSlot[],
-  creatures: readonly Critter[],
+  fitting: readonly Entity[],
   pools: FitPools,
 ): SlotFit[] {
   return slot.options.map((option): SlotFit => {
     const key = plain(option);
-    const classed = creatures.filter((creature) => plain(creature.creatureClass?.eng ?? "") === key);
+    const classOf = (entity: Entity) =>
+      ingredientClasses(entity).find((each) => plain(each.name.eng ?? "") === key);
+    const classed = fitting.filter((entity) => classOf(entity) !== undefined);
     if (classed.length > 0) {
       const twice = slots.filter((other) => other.options.some((name) => plain(name) === key)).length > 1;
-      const fits =
-        slot.grade && twice
-          ? classed.filter((creature) => creature.rarity.value === RARITY_OF[slot.grade!])
-          : classed;
+      const wanted = slot.grade ? RARITY_OF[slot.grade] : null;
+      const fits = classed.filter((entity) => {
+        if (wanted === null) return true;
+        if (entity.kind === "critter") return !twice || entity.rarity.value === wanted;
+        return "cookingGrade" in entity && entity.cookingGrade === wanted;
+      });
       return {
         option,
         source: "class",
         fits: cheapestFirst(fits).slice(0, FITS_SHOWN),
         total: fits.length,
-        classKey: classed[0].classKey,
+        classKey: classOf(classed[0])?.key,
         gradeUnknown: false,
+        partial: WIDE_CLASSES.has(key),
       };
     }
     const named = pools.named.get(key);
     if (named) {
-      return { option, source: "named", fits: [named], total: 1, gradeUnknown: slot.grade !== null };
+      return { option, source: "named", fits: [named], total: 1, gradeUnknown: slot.grade !== null, partial: false };
     }
     const typed = pools.typed.get(key);
     if (typed) {
@@ -160,9 +168,10 @@ export function slotFits(
         fits: cheapestFirst(typed).slice(0, FITS_SHOWN),
         total: typed.length,
         gradeUnknown: slot.grade !== null,
+        partial: false,
       };
     }
-    return { option, source: "unknown", fits: [], total: 0, gradeUnknown: false };
+    return { option, source: "unknown", fits: [], total: 0, gradeUnknown: false, partial: false };
   });
 }
 

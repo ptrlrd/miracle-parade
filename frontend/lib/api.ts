@@ -307,7 +307,9 @@ export async function getBacklinks(ref: EntityRef): Promise<BacklinkGroup[]> {
     onIslets: PUBLIC.islet.filter((islet) => has(islet.creatures) || has(islet.specialties)),
     encounterAt: PUBLIC.islet.filter((islet) => islet.neighbor && sameRef(islet.neighbor, ref)),
     worksWith: PUBLIC.neighbor.filter((neighbor) => neighbor.partner && sameRef(neighbor.partner, ref)),
-    cookedWith: PUBLIC.critter.filter((creature) => has(creature.cooksInto ?? [])),
+    cookedWith: [...PUBLIC.critter, ...PUBLIC.crop, ...PUBLIC.forage, ...PUBLIC.item].filter((entity) =>
+      has(entity.cooksInto ?? []),
+    ),
   };
   return BACKLINK_RELATIONS.map((relation) => ({
     relation,

@@ -300,6 +300,8 @@ spawn_rule = record(
 )
 material = record({"item": ref(), "qty": integer(1, 9999)})
 
+ingredient_class = record({"key": string, "name": localized})
+
 
 @dataclass(frozen=True)
 class FieldSpec:
@@ -316,6 +318,13 @@ def fact(validate: Validator, *, text: bool = False) -> FieldSpec:
 def plain(validate: Validator, default: Any = None) -> FieldSpec:
     return FieldSpec(validate, default=default)
 
+
+INGREDIENT_KINDS = ("crop", "forage", "item")
+INGREDIENT_FIELDS: dict[str, FieldSpec] = {
+    "countsAs": plain(list_of(ingredient_class), default=[]),
+    "cookingGrade": plain(one_of(2, 3)),
+    "cooksInto": plain(list_of(ref("recipe")), default=[]),
+}
 
 KIND_FIELDS: dict[str, dict[str, FieldSpec]] = {
     "neighbor": {
@@ -343,11 +352,13 @@ KIND_FIELDS: dict[str, dict[str, FieldSpec]] = {
         "regrows": fact(boolean),
         "seedPrice": fact(integer()),
         "sellPrice": fact(integer()),
+        **INGREDIENT_FIELDS,
     },
     "forage": {
         "locations": plain(list_of(ref("planetoid")), default=[]),
         "seasons": plain(seasons),
         "sellPrice": fact(integer()),
+        **INGREDIENT_FIELDS,
     },
     "furniture": {
         "setTheme": fact(string),
@@ -395,6 +406,7 @@ KIND_FIELDS: dict[str, dict[str, FieldSpec]] = {
         "buyPrice": fact(integer()),
         "contents": plain(list_of(material), default=[]),
         "related": plain(list_of(ref()), default=[]),
+        **INGREDIENT_FIELDS,
     },
     "islet": {
         "zone": plain(record({"table": string, "section": string})),

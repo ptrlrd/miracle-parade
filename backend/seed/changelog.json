@@ -6,6 +6,13 @@
       {
         "date": "2026-12-10",
         "title": {
+          "eng": "Crops, fruit, mushrooms and flowers show what they count as in cooking (Red Fruit, Green Vegetable and so on) and the dishes they fit, and dish pages list what fills those slots"
+        },
+        "href": "/recipes/fruity-popcorn"
+      },
+      {
+        "date": "2026-12-10",
+        "title": {
           "eng": "Dish pages say how to make the dish: what each ingredient slot accepts, where it is cooked, how you get the recipe, what it sells for and similar dishes"
         },
         "href": "/recipes/jumbo-fish-temaki"

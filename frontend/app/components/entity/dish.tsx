@@ -75,6 +75,7 @@ export async function DishIngredients({
             </li>
           )}
         </LinkList>
+        {fit.partial && <p className="text-fine text-muted">{t("dish.atLeast")}</p>}
         {slot.grade && fit.gradeUnknown && (
           <p className="text-fine text-muted">
             {t("dish.needsGrade", { grade: t(`common.tiers.${slot.grade}`) })}
@@ -86,7 +87,7 @@ export async function DishIngredients({
   return (
     <dl className="grid gap-3" data-dish={recipe.id}>
       {dish.slots.map((slot, at) => {
-        const fits = slotFits(slot, dish.slots, dish.creatures, pools);
+        const fits = slotFits(slot, dish.slots, dish.fitting, pools);
         return (
           <div key={at} className="border-t-2 border-dashed border-line pt-3 first:border-t-0 first:pt-0">
             <dt className="font-display text-lead font-extrabold">

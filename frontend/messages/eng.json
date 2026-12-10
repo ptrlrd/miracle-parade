@@ -2887,6 +2887,7 @@
     "needsGrade": "This slot needs {grade} quality.",
     "unknownSlot": "The wiki does not list yet what counts as {name}.",
     "seeAll": "See all {count}",
-    "relatedTitle": "Dishes like {name}"
+    "relatedTitle": "Dishes like {name}",
+    "atLeast": "These count for certain. The wiki does not list the rest yet."
   }
 }

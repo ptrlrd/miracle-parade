@@ -127,18 +127,29 @@ export interface Critter extends EntityBase<"critter"> {
   cooksInto?: EntityRef<"recipe">[];
 }
 
+export interface IngredientClass {
+  key: string;
+  name: Localized;
+}
+
 export interface Crop extends EntityBase<"crop"> {
   seasons: Season[];
   growthDays: Field<number>;
   regrows: Field<boolean>;
   seedPrice: Field<number>;
   sellPrice: Field<number>;
+  countsAs?: IngredientClass[];
+  cookingGrade?: 2 | 3;
+  cooksInto?: EntityRef<"recipe">[];
 }
 
 export interface Forage extends EntityBase<"forage"> {
   locations: EntityRef<"planetoid">[];
   seasons?: Season[];
   sellPrice: Field<number>;
+  countsAs?: IngredientClass[];
+  cookingGrade?: 2 | 3;
+  cooksInto?: EntityRef<"recipe">[];
 }
 
 
@@ -254,6 +265,9 @@ export interface Item extends EntityBase<"item"> {
   buyPrice: Field<number>;
   contents: RecipeMaterial[];
   related: EntityRef[];
+  countsAs?: IngredientClass[];
+  cookingGrade?: 2 | 3;
+  cooksInto?: EntityRef<"recipe">[];
 }
 
 export const ISLET_TYPES = [

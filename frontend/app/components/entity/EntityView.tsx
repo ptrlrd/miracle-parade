@@ -38,7 +38,8 @@ import { bannerParts } from "@/lib/banner-tables";
 import { isletsWithoutRow, rowsWithoutPage, zoneSection } from "@/lib/islets";
 import { BOND_QUESTS_ANCHOR } from "@/lib/item-finder";
 import { KIND_SEGMENT } from "@/lib/entity-links";
-import { classHref, creatureClassName, groupByClass } from "@/lib/creature-class";
+import { classHref, creatureClassName, groupByClass, ingredientClasses } from "@/lib/creature-class";
+import { rarityTier } from "@/lib/rarity";
 import { COOKING_TABLE } from "@/lib/dish-page";
 import { localize } from "@/lib/localize";
 import { parseStarPrices, STAR_PRICES } from "@/lib/profit";
@@ -1356,6 +1357,37 @@ export async function EntityView({ entity }: { entity: Entity }) {
     }
   }
 
+  if (entity.kind === "crop" || entity.kind === "forage" || entity.kind === "item") {
+    const classes = ingredientClasses(entity);
+    const grade = entity.cookingGrade ? rarityTier(entity.cookingGrade) : null;
+    if (classes.length > 0 && groups.length > 0) {
+      groups[0].rows.push({
+        label: s.countsAs,
+        value: (
+          <>
+            {joinList(
+              locale as Locale,
+              classes.map((each) => (
+                <Link key={each.key} href={classHref(each.key)} className="link">
+                  {localize(each.name, locale)}
+                </Link>
+              )),
+            )}
+            {grade && ` · ${t(`common.tiers.${grade}`)}`}
+          </>
+        ),
+      });
+    }
+    const dishes = await resolveRefs(entity.cooksInto ?? []);
+    if (dishes.length > 0) {
+      sections.push({
+        id: "cooks-into",
+        title: t("relation.cooksInto"),
+        tone: "recipes",
+        body: <DishLinks entities={dishes} locale={locale as Locale} />,
+      });
+    }
+  }
   const onIslets = linked("onIslets");
   const namesIslets = entity.kind === "critter";
   const mentions = (await getDataMentions(entity.id))

@@ -505,6 +505,11 @@ def entry(session: Session, entry_id: str) -> dict[str, Any] | None:
     return _source.by_id.get(entry_id) if _source else None
 
 
+def entries(session: Session) -> list[dict[str, Any]]:
+    corpus_for(session, DEFAULT_LOCALE)
+    return list(_source.by_id.values()) if _source else []
+
+
 def entry_name(session: Session, entry_id: str, locale: str) -> str:
     found = entry(session, entry_id)
     return _localize(found.get("name"), locale) if found else ""
