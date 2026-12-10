@@ -22,7 +22,7 @@ COUNT = re.compile(r"[×x]\s*(\d+)\s*$")
 LOCAL_GRADE = re.compile(r"[(（][^()（）]*[)）]\s*$")
 OPTION_SPLIT = re.compile(r"[/／]")
 RARITY_OF = {"rare": 2, "stellar": 3}
-WIDE_CLASSES = frozenset({"fruit", "fish", "seafood"})
+WIDE_CLASSES = frozenset({"fish", "seafood"})
 FITTING_KINDS = ("critter", *INGREDIENT_KINDS)
 
 

@@ -226,3 +226,47 @@ def test_only_dishes_carry_dish_details(anon, db, seeded):
     assert all("dish" not in each for each in anon.get("/v1/recipe").json())
     soup = anon.get("/v1/recipe/soup").json()["dish"]
     assert "source" not in soup and "sellPrice" not in soup and soup["related"] == []
+
+
+def test_wide_classes_fill_their_slots_with_exact_quality(anon, db, seeded):
+    def crop(key, name, price, classes, grade=None):
+        return classed(key, name, price, classes, grade, dishes=("recipe.soba",))
+
+    import_data(
+        db,
+        {
+            "format": 1,
+            "entities": [
+                entity(
+                    "recipe.soba",
+                    "Veggie Soba",
+                    {"extra": [row("Ingredients", "Vegetables (Rare) + Fruit + Fish")]},
+                ),
+                crop("crop.tomato", "Tomato", 24, ["Tomato", "Red Vegetable", "Vegetables"]),
+                crop(
+                    "crop.plump-tomato",
+                    "Plump Tomato",
+                    50,
+                    ["Tomato", "Red Vegetable", "Vegetables"],
+                    2,
+                ),
+                crop("crop.crown-tomato", "Crown Tomato", 300, ["Tomato", "Vegetables"], 3),
+                crop("forage.apple-pie-fruit", "Pie Apple", 2, ["Apple", "Red Fruit", "Fruit"]),
+                crop("forage.koi-fillet", "Koi Fillet", 9, ["Fish"]),
+            ],
+        },
+    )
+    db.commit()
+    veg, fruit, fish = anon.get("/v1/recipe/soba").json()["dish"]["slots"]
+    assert veg["grade"] == "rare"
+    option = veg["options"][0]
+    assert (option["classKey"], option["expandable"], option["partial"]) == (
+        "vegetables",
+        True,
+        False,
+    )
+    assert [fit["slug"] for fit in option["fits"]] == ["plump-tomato"]
+    assert fruit["options"][0]["partial"] is False and fruit["options"][0]["count"] == 1
+    assert fish["options"][0]["partial"] is True
+    page = anon.get("/v1/crop/tomato").json()
+    assert [each["key"] for each in page["countsAs"]] == ["tomato", "red-vegetable", "vegetables"]
