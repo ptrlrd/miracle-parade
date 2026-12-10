@@ -2194,6 +2194,7 @@
     "clear": "Chat leeren",
     "thread": "Chat mit {name}",
     "fallbackName": "Helfer",
+    "show": "Kurznachrichten auf Kurzwelle",
     "greeting": "Tala! Hier ist Praktikant-Reporterin Trixie, ich bin ganz Ohr. Was kann ich heute für dich tun?",
     "hello": "Tala!",
     "starters": {

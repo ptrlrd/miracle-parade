@@ -11,7 +11,7 @@ const BLACK_WHITE =
 const HEX = /#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b/g;
 
 const HEX_ALLOWED: Record<string, string[]> = {
-  "lib/theme.ts": ["#3b2e27"],
+  "lib/theme.ts": ["#3b2e27", "#414d60"],
 };
 
 const LEGACY =

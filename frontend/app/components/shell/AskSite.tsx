@@ -299,7 +299,7 @@ export function AskSite() {
         <Face helper={helper} className="size-full text-display" />
         <span
           aria-hidden
-          className="absolute -top-1.5 -right-1.5 inline-flex size-[1.9rem] items-center justify-center rounded-full border-2 border-paper bg-highlight font-display text-lead leading-none font-extrabold text-highlight-ink"
+          className="absolute -top-1.5 -right-1.5 inline-flex size-[1.9rem] items-center justify-center rounded-full border-2 border-paper bg-ask-badge font-display text-lead leading-none font-extrabold text-ask-badge-ink"
         >
           {open ? "×" : "?"}
         </span>
@@ -322,9 +322,12 @@ export function AskSite() {
           />
           <header className="flex flex-none items-center gap-2 border-b-[3px] border-dotted border-line bg-panel px-3 pt-[calc(0.5rem+env(safe-area-inset-top))] pb-2 sm:rounded-t-[1.3rem] sm:pt-2">
             <Face helper={helper} className="size-10 flex-none border-2 border-paper" />
-            <h2 id={`${uid}-title`} className="min-w-0 flex-1 truncate font-display text-lead font-extrabold">
-              {name}
-            </h2>
+            <div className="min-w-0 flex-1">
+              <h2 id={`${uid}-title`} className="truncate font-display text-lead leading-tight font-extrabold">
+                {name}
+              </h2>
+              <p className="truncate text-fine leading-tight text-muted">{t("show")}</p>
+            </div>
             <button
               type="button"
               onClick={() => setThread([])}

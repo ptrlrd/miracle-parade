@@ -2194,6 +2194,7 @@
     "clear": "清空聊天",
     "thread": "與{name}聊天",
     "fallbackName": "助手",
+    "show": "超短波趣聞",
     "greeting": "嗒啦～實習主播鵲可，聆聽您的每一句話。請問，我可以為您做什麼？",
     "hello": "嗒啦～",
     "starters": {

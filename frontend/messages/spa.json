@@ -2194,6 +2194,7 @@
     "clear": "Borrar el chat",
     "thread": "Chat con {name}",
     "fallbackName": "Ayudante",
+    "show": "Actualidad en onda corta",
     "greeting": "¡Tala! Soy Trixie, la presentadora en prácticas, y estoy aquí para escucharte. ¿En qué puedo ayudarte?",
     "hello": "¡Tala!",
     "starters": {
