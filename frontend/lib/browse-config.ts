@@ -322,7 +322,7 @@ const gallery: DirectoryDef<GalleryEntity> = {
       key: "rarity",
       label: "rarity",
       options: () => RARITIES.map((r) => ({ value: String(r), label: String(r), rarity: r })),
-      values: (e) => (e.kind === "critter" ? [e.rarity.value ? String(e.rarity.value) : UNKNOWN] : []),
+      values: (e) => (e.kind === "critter" ? [String(e.rarity.value ?? 1)] : []),
     },
     {
       key: "season",
@@ -358,7 +358,7 @@ const gallery: DirectoryDef<GalleryEntity> = {
       label: "rarity",
       value: (e) => {
         if (e.kind !== "critter") return NONE;
-        return e.rarity.value === null ? UNKNOWN_VALUE : { type: "rarity", value: e.rarity.value };
+        return { type: "rarity", value: e.rarity.value ?? 1 };
       },
     },
     { key: "price", label: "sellPrice", value: (e, ctx) => priceField(e.sellPrice, ctx) },

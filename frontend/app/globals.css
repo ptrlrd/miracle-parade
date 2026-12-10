@@ -109,6 +109,16 @@
 
   --hour-on: #c2416b;
 
+  --rarity-common: #e3ebf5;
+  --rarity-common-ink: #3d4a5a;
+  --rarity-common-glow: #b8c7d8;
+  --rarity-rare: #ece3fb;
+  --rarity-rare-ink: #5f38a3;
+  --rarity-rare-glow: #a67be0;
+  --rarity-stellar: #f7dfa6;
+  --rarity-stellar-ink: #5a3d00;
+  --rarity-stellar-glow: #f0c27a;
+
   --scrim: #0b0e16;
 
   --art-ink: #3b2e27;
@@ -626,6 +636,44 @@ body::after {
   color: var(--highlight-ink);
 }
 
+.rarity-chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+  padding: 0.0625rem 0.5rem;
+  color: var(--sheet-ink);
+  font-size: var(--text-fine);
+  font-weight: 800;
+  line-height: 1.25rem;
+  white-space: nowrap;
+}
+.rarity-chip[data-tier] {
+  border-color: transparent;
+}
+.rarity-chip[data-tier="common"] {
+  background: var(--rarity-common);
+  color: var(--rarity-common-ink);
+}
+.rarity-chip[data-tier="rare"] {
+  background: var(--rarity-rare);
+  color: var(--rarity-rare-ink);
+}
+.rarity-chip[data-tier="stellar"] {
+  background: var(--rarity-stellar);
+  color: var(--rarity-stellar-ink);
+}
+.infobox-pic[data-tier="common"] {
+  --pic-glow: var(--rarity-common-glow);
+}
+.infobox-pic[data-tier="rare"] {
+  --pic-glow: var(--rarity-rare-glow);
+}
+.infobox-pic[data-tier="stellar"] {
+  --pic-glow: var(--rarity-stellar-glow);
+}
+
 @utility action-edge {
   box-shadow: inset 0 -3px 0 var(--action-press);
 }
@@ -905,7 +953,7 @@ body::after {
     border-radius: var(--radius-panel);
     background: radial-gradient(
       closest-side,
-      color-mix(in srgb, var(--section-bright) 30%, var(--paper)),
+      color-mix(in srgb, var(--pic-glow, var(--section-bright)) 38%, var(--paper)),
       transparent
     );
   }

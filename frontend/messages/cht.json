@@ -264,6 +264,11 @@
     "fromGame": "來自遊戲",
     "rarity": "稀有度：{count} / 5",
     "rarityUnknown": "稀有度未知",
+    "tiers": {
+      "common": "普通",
+      "rare": "珍稀",
+      "stellar": "特等"
+    },
     "viewAll": "查看全部",
     "allDay": "全天",
     "anySeason": "任何季節",

@@ -264,6 +264,11 @@
     "fromGame": "Oyundan",
     "rarity": "Nadirlik: {count} / 5",
     "rarityUnknown": "Nadirlik bilinmiyor",
+    "tiers": {
+      "common": "Genel",
+      "rare": "Nadir",
+      "stellar": "Olağanüstü"
+    },
     "viewAll": "Tümünü gör",
     "allDay": "Tüm gün",
     "anySeason": "Her mevsim",

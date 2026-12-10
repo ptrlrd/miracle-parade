@@ -459,6 +459,11 @@
     "fromGame": "From the game",
     "rarity": "Rarity: {count} of 5",
     "rarityUnknown": "Rarity unknown",
+    "tiers": {
+      "common": "Common",
+      "rare": "Rare",
+      "stellar": "Stellar"
+    },
     "viewAll": "View all",
     "allDay": "All day",
     "anySeason": "Any season",

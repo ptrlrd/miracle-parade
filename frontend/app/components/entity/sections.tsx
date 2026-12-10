@@ -20,6 +20,7 @@ import {
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
+import { rarityTier } from "@/lib/rarity";
 import { entityHref, KIND_SEGMENT, kindHref, sectionTitleKey } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
 import { artSource } from "@/lib/placeholder-art";
@@ -208,7 +209,10 @@ export function Infobox({
         className,
       )}
     >
-      <div className="infobox-pic grid place-items-center p-3 sm:p-5">
+      <div
+        data-tier={entity.kind === "critter" ? (rarityTier(entity.rarity.value) ?? undefined) : undefined}
+        className="infobox-pic grid place-items-center p-3 sm:p-5"
+      >
         <ModelView id={entity.id} label={name} hasModel={hasModel}>
           <SpecimenArt source={artSource(entity)} label={name} className="size-28 lg:size-[9.375rem]" />
         </ModelView>

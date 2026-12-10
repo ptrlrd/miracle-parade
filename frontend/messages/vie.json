@@ -264,6 +264,11 @@
     "fromGame": "Từ trò chơi",
     "rarity": "Độ hiếm: {count} trên 5",
     "rarityUnknown": "Chưa rõ độ hiếm",
+    "tiers": {
+      "common": "Thường",
+      "rare": "Hiếm",
+      "stellar": "Đặc Biệt"
+    },
     "viewAll": "Xem tất cả",
     "allDay": "Cả ngày",
     "anySeason": "Mọi mùa",

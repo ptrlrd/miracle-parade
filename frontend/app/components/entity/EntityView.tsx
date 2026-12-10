@@ -21,6 +21,7 @@ import {
 import { DataSectionTable } from "@/app/components/data/DataSectionTable";
 import { DataParts, type DataPartContext } from "@/app/components/entity/data-sections";
 import { rowRefs, shownTable } from "@/lib/data-view";
+import { useFormatter } from "next-intl";
 import { getFormatter, getLocale, getMessages, getTranslations } from "next-intl/server";
 import type { Messages } from "@/i18n/messages";
 import { BiggestCatch } from "@/app/components/entity/BiggestCatch";
@@ -36,6 +37,8 @@ import { isletsWithoutRow, rowsWithoutPage, zoneSection } from "@/lib/islets";
 import { BOND_QUESTS_ANCHOR } from "@/lib/item-finder";
 import { KIND_SEGMENT } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
+import { parseStarPrices, STAR_PRICES } from "@/lib/profit";
+import { DOUGH_ICON } from "@/lib/site";
 import { buyTotal, setPage } from "@/lib/sets";
 import { shelfTitle, shopShelves } from "@/lib/shop-stock";
 import { ENTITY_KINDS, WEATHERS } from "@/types/game-data";
@@ -150,8 +153,23 @@ function Value<T>({ field, children }: { field: Field<T>; children?: (value: T) 
   );
 }
 
+function Dough({ amount }: { amount: string }) {
+  return (
+    <span className="inline-flex items-center gap-1 tabular-nums">
+      {amount}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={DOUGH_ICON} alt="" loading="lazy" decoding="async" className="size-4 flex-none" />
+    </span>
+  );
+}
+
 function Price({ field }: { field: Field<number> }) {
   return <Value field={field} />;
+}
+
+function SellPrice({ field }: { field: Field<number> }) {
+  const format = useFormatter();
+  return <Value field={field}>{(value) => <Dough amount={format.number(value)} />}</Value>;
 }
 
 function BirthdayValue({ field }: { field: Field<Birthday> }) {
@@ -331,8 +349,12 @@ export async function EntityView({ entity }: { entity: Entity }) {
   const quiet = (text: string) => <p className="text-muted">{text}</p>;
   const biomeLabel = (planetoid: Planetoid) => t(`biome.${planetoid.biome}`);
   const whereHead: [string, string, string] = [t("kinds.planetoid"), s.biome, s.acquisition.planetoid];
+  const starRow = (entity.extra ?? []).find((row) => localize(row.label, "eng").toLowerCase() === STAR_PRICES);
+  const starPrices = starRow ? parseStarPrices(localize(starRow.value, "eng")).filter((price) => price > 0) : [];
   const added = [
-    ...(entity.extra ?? []).map((row) => ({
+    ...(entity.extra ?? [])
+      .filter((row) => row !== starRow || starPrices.length <= 1)
+      .map((row) => ({
       label: localize(row.label, locale),
       value: row.href?.startsWith("https://") ? (
         <a
@@ -471,7 +493,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
       hasUnknown = isUnknown(entity.rarity, entity.sellPrice) || places.some((p) => isUnknown(p.unlock));
       chips.push(
         <Tag key="rarity">
-          <Rarity rarity={entity.rarity.value} className="h-3.5" />
+          <Rarity rarity={entity.rarity.value} />
         </Tag>,
       );
       lead.push(t.rich("detail.lead.critter", { ...rich, name, type: s.critterNoun[entity.category] }));
@@ -492,8 +514,13 @@ export async function EntityView({ entity }: { entity: Entity }) {
           title: s.details,
           rows: [
             { label: s.type, value: <TypeWord entity={entity} /> },
-            { label: s.rarity, value: entity.rarity.value === null ? <Value field={entity.rarity} /> : <Rarity rarity={entity.rarity.value} /> },
-            { label: s.sellPrice, value: <Price field={entity.sellPrice} /> },
+            { label: s.rarity, value: <Rarity rarity={entity.rarity.value} /> },
+            ...(starPrices.length > 1
+              ? starPrices.map((price, at) => ({
+                  label: `${s.sellPrice} ${"★".repeat(at + 1)}`,
+                  value: <Dough amount={format.number(price)} />,
+                }))
+              : [{ label: s.sellPrice, value: <SellPrice field={entity.sellPrice} /> }]),
           ],
         },
         {
