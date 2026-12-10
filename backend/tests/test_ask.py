@@ -731,6 +731,23 @@ def _ranked(name, score, runner_up):
     )
 
 
+def test_the_notes_answer_what_drops_a_material(db, seeded):
+    koi = db.scalars(select(Entity).where(Entity.slug == "starlit-koi")).one()
+    koi.game = {
+        **koi.game,
+        "extra": [
+            {
+                "label": {"eng": "Dropped by"},
+                "value": {"eng": "Quartz Deposit 100%, Stone Deposit 24%"},
+            }
+        ],
+    }
+    db.commit()
+    for question in ("what drops starlit koi", "where do i find starlit koi"):
+        reply = notes.answer(db, question, "eng", retrieval.ranked(db, question, "eng"))
+        assert reply is not None and "Quartz Deposit 100%" in reply, question
+
+
 def test_the_subject_must_clearly_lead_the_other_pages():
     assert notes.confident(_ranked("Mochi", 60.0, 40.0)) is not None
     assert notes.confident(_ranked("Mochi", 60.0, 0.0)) is not None

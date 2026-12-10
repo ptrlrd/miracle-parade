@@ -6,6 +6,13 @@
       {
         "date": "2026-12-10",
         "title": {
+          "eng": "A new Drops table lists what stone deposits, beach finds and shaken fruit trees give, and those materials now say what drops them"
+        },
+        "href": "/data/drops"
+      },
+      {
+        "date": "2026-12-10",
+        "title": {
           "eng": "Entry pages no longer print Unknown where a fact does not apply, crafting recipes show where the card comes from, and dishes show their taste"
         },
         "href": "/recipes/jumbo-fish-temaki"

@@ -80,6 +80,7 @@ export const FINDER_TABLES = [
   "friendship",
   "reactions",
   "neighbor-requests",
+  "drops",
 ] as const;
 
 interface TableRule {
@@ -117,6 +118,7 @@ const TABLE_RULES: TableRule[] = [
   { table: "luca-arbor", column: "cost", type: "cost" },
   { table: "friendship", section: /^co-build$/, column: "cost", type: "cost" },
   { table: "reactions", column: "cost", type: "cost" },
+  { table: "drops", column: "item", type: "chance" },
 ];
 
 const ITEM_KINDS: EntityKind[] = [

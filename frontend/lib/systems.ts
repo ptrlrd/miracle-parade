@@ -64,7 +64,7 @@ export const SYSTEMS = [
     slug: "farming",
     icon: Sprout,
     tone: "gallery",
-    tables: ["farming", "crop-grades", "growth-stages"],
+    tables: ["farming", "crop-grades", "growth-stages", "drops"],
     guides: ["farming"],
     tools: ["/tools/profit-calculator"],
     sections: ["/gallery", "/items"],

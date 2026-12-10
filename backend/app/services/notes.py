@@ -13,7 +13,9 @@ SUMMARY_MAX = 360
 SUMMARY_MIN = 20
 LINES_MAX = 3
 LOOSE_LEFT = 2
-WHERE_EXTRAS = ("Distribution", "Islets")
+WHERE_EXTRAS = ("Distribution", "Islets", "Dropped by", "Found as")
+DROP_EXTRAS = ("Dropped by", "Found as", "Shaking drops")
+DROP_WORDS = ("drop", "drops", "dropped", "shake", "shaking", "shaken")
 HABITAT_EXTRA = "Exhibit"
 HABITAT_WORDS = ("habitat", "habitats", "live", "lives", "living")
 EXTRA_FIELDS = {"ingredients": ("Ingredients",)}
@@ -241,6 +243,8 @@ def _facts(session: Session, payload: dict[str, Any], locale: str) -> list[Fact]
             keys += where
         if english == HABITAT_EXTRA:
             keys += HABITAT_WORDS
+        if english in DROP_EXTRAS:
+            keys += DROP_WORDS
         for field, labels in EXTRA_FIELDS.items():
             if english in labels:
                 keys += _keys(field, locale)
