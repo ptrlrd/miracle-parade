@@ -194,7 +194,11 @@ def test_an_answer_carries_server_side_sources(anon, db, seeded, model):
     request = sent["json"]
     assert request["model"] == "glm-test" and request["stream"] is False
     assert [message["role"] for message in request["messages"]] == ["system", "user"]
-    assert "only" in request["messages"][0]["content"].lower()
+    system = request["messages"][0]["content"]
+    assert system == ask.SYSTEM_PROMPT and system.startswith(
+        "You are Trixie, the intern news anchor"
+    )
+    assert "using only the numbered site excerpts" in system and system.count("\n") == 9
     user = request["messages"][1]["content"]
     assert "Starlit Koi (/gallery/starlit-koi)" in user
     assert user.rstrip().endswith("Where do I find the Starlit Koi?")
@@ -361,7 +365,7 @@ def test_popular_answers_are_refreshed_after_a_content_change(
     assert len(model.calls) == calls + 1
     db.expire_all()
     rows = {row.question_key: row for row in db.scalars(select(AskedQuestion)).all()}
-    version = retrieval.content_version(db)
+    version = ask.answer_version(db)
     assert rows["starlit koi"].answer == "It lives in rivers now."
     assert rows["starlit koi"].content_version == version and rows["starlit koi"].hits == 2
     assert rows["moon lamp"].content_version != version
@@ -582,3 +586,16 @@ def test_the_status_names_the_helper_character_when_she_is_public(
     mochi.visibility = "held"
     db.commit()
     assert anon.get(f"{URL}/status").json()["helper"] is None
+
+
+def test_answers_written_under_an_older_prompt_are_not_served(anon, db, seeded, model, monkeypatch):
+    first = put(anon, "starlit koi").json()
+    assert first["cached"] is False
+    assert put(anon, "starlit koi", ip="10.0.0.2").json()["cached"] is True
+    stored = db.scalars(select(AskedQuestion)).one()
+    assert stored.content_version.endswith(f"-{ask.PROMPT_VERSION}")
+    monkeypatch.setattr(ask, "PROMPT_VERSION", "newvoice")
+    model.reply = "Fresh off the press: it swims at night!"
+    again = put(anon, "starlit koi", ip="10.0.0.3").json()
+    assert again["cached"] is False and again["answer"] == "Fresh off the press: it swims at night!"
+    assert len(model.calls) == 2

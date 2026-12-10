@@ -43,10 +43,10 @@ services:
       MP_DISCORD_ROLE_EDITOR: ${MP_DISCORD_ROLE_EDITOR:-}
       MP_DISCORD_REVIEW_WEBHOOK_URL: ${MP_DISCORD_REVIEW_WEBHOOK_URL:-}
       MP_DISCORD_MARKET_WEBHOOK_URL: ${MP_DISCORD_MARKET_WEBHOOK_URL:-}
-      MP_ASK_URL: ${MP_ASK_URL:-}
+      MP_ASK_URL: ${MP_ASK_URL:-${GLM_API_KEY:+http://helper:8010/v1/chat/completions}}
       MP_ASK_MODEL: ${MP_ASK_MODEL:-glm}
-      MP_ASK_KEY: ${MP_ASK_KEY:-}
-      MP_ASK_TIMEOUT: ${MP_ASK_TIMEOUT:-20}
+      MP_ASK_KEY: ${MP_ASK_KEY:-${HELPER_TOKEN:-}}
+      MP_ASK_TIMEOUT: ${MP_ASK_TIMEOUT:-60}
       MP_CURRENT_PATCH: ${MP_CURRENT_PATCH:-}
       MP_SENTRY_DSN: ${MP_SENTRY_DSN:-}
       MP_VAPID_PUBLIC_KEY: ${MP_VAPID_PUBLIC_KEY:-}
@@ -82,6 +82,32 @@ services:
     networks:
       - default
       - nginx_web-network
+    logging: *logging
+
+  helper:
+    image: ptrlrd/miracle-parade:helper-latest
+    container_name: miracleparade-helper
+    restart: unless-stopped
+    environment:
+      GLM_API_KEY: ${GLM_API_KEY:-}
+      GLM_API_BASE: ${GLM_API_BASE:-}
+      GLM_MODEL: ${GLM_MODEL:-}
+      GLM_VISION_MODEL: ${GLM_VISION_MODEL:-}
+      GLM_THINKING: ${GLM_THINKING:-}
+      GLM_REASONING_EFFORT: ${GLM_REASONING_EFFORT-minimal}
+      HELPER_TOKEN: ${HELPER_TOKEN:-}
+      HELPER_MAX_CONCURRENT: ${HELPER_MAX_CONCURRENT:-2}
+      HELPER_MAX_QUEUE: ${HELPER_MAX_QUEUE:-6}
+      HELPER_QUEUE_WAIT: ${HELPER_QUEUE_WAIT:-10}
+      HELPER_TIMEOUT: ${HELPER_TIMEOUT:-45}
+    expose:
+      - "8010"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8010/healthz', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
     logging: *logging
 
   news-sync:

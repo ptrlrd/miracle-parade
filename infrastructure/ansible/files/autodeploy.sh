@@ -118,10 +118,17 @@ fi
 
 log "  deploying $COMPOSE_FILE"
 docker compose -f "$COMPOSE_FILE" pull backend frontend news-sync reset-push >> "$LOG" 2>&1
+HELPER_READY=1
+docker compose -f "$COMPOSE_FILE" pull helper >> "$LOG" 2>&1 || HELPER_READY=0
 keep_previous
 
 docker compose -f "$COMPOSE_FILE" up -d db backup >> "$LOG" 2>&1
 docker compose -f "$COMPOSE_FILE" up -d --force-recreate backend frontend news-sync reset-push >> "$LOG" 2>&1
+if [ "$HELPER_READY" = "1" ]; then
+    docker compose -f "$COMPOSE_FILE" up -d --force-recreate helper >> "$LOG" 2>&1 || true
+else
+    log "  helper image is not on Docker Hub yet, skipped"
+fi
 
 for name in miracleparade-backend miracleparade-frontend; do
   if wait_healthy "$name"; then

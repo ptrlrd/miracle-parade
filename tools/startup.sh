@@ -62,6 +62,8 @@ COMPONENTS="backend frontend"
 COMPOSE="docker-compose.prod.yml"
 
 docker compose -f "$COMPOSE" pull backend frontend news-sync reset-push
+HELPER_READY=1
+docker compose -f "$COMPOSE" pull helper || HELPER_READY=0
 changed=0
 for c in $COMPONENTS; do
     running=$(docker inspect --format '{{.Image}}' "miracleparade-$c" 2>/dev/null || true)
@@ -79,6 +81,11 @@ if [ "$changed" = "1" ]; then
 fi
 docker compose -f "$COMPOSE" up -d db backup
 docker compose -f "$COMPOSE" up -d --force-recreate backend frontend news-sync reset-push
+if [ "$HELPER_READY" = "1" ]; then
+    docker compose -f "$COMPOSE" up -d --force-recreate helper || true
+else
+    echo "helper image is not on Docker Hub yet, skipped"
+fi
 
 for name in miracleparade-backend miracleparade-frontend; do
     for _ in $(seq 1 90); do
