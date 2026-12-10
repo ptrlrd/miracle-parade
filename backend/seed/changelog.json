@@ -6,15 +6,16 @@
       {
         "date": "2026-12-10",
         "title": {
-<<<<<<< HEAD
-          "eng": "Creature pages name the rarity (Common, Rare, Stellar) in its color, glow in that color, and list the sell price for each catch size"
-        },
-        "href": "/gallery/thorny-oyster"
-=======
           "eng": "New guide: a flower breeding cheat sheet with a planting layout and the three crosses to six final colors"
         },
         "href": "/guides/flower-breeding-cheat-sheet"
->>>>>>> ceef23c (Add a flower breeding cheat sheet and match plurals in Trixie's search)
+      },
+      {
+        "date": "2026-12-10",
+        "title": {
+          "eng": "Creature pages name the rarity (Common, Rare, Stellar) in its color, glow in that color, and list the sell price for each catch size"
+        },
+        "href": "/gallery/thorny-oyster"
       },
       {
         "date": "2026-12-09",
