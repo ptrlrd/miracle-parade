@@ -830,7 +830,12 @@
     "viewPicture": "Quay lại hình ảnh",
     "tryOn": "Mặc thử",
     "openStudio": "Mở trong phòng phối đồ",
-    "countsAs": "Được tính là"
+    "countsAs": "Được tính là",
+    "taste": "Vị",
+    "tastes": {
+      "sweet": "Ngọt",
+      "savory": "Mặn"
+    }
   },
   "plate": {
     "found": "Đã tìm thấy",

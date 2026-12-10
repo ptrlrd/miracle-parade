@@ -270,3 +270,43 @@ def test_wide_classes_fill_their_slots_with_exact_quality(anon, db, seeded):
     assert fish["options"][0]["partial"] is True
     page = anon.get("/v1/crop/tomato").json()
     assert [each["key"] for each in page["countsAs"]] == ["tomato", "red-vegetable", "vegetables"]
+
+
+def test_a_slot_naming_one_ingredient_lists_that_entry(anon, db, seeded):
+    import_data(
+        db,
+        {
+            "format": 1,
+            "entities": [
+                entity(
+                    "recipe.toast",
+                    "Avocado Toast",
+                    {
+                        "extra": [row("Ingredients", "Avocado + Mystery Dust + Avocado (Rare)")],
+                        "taste": ["sweet", "savory"],
+                    },
+                ),
+                entity("forage.avocado", "Avocado", {"sellPrice": 30, "shopPrice": 90}),
+                entity(
+                    "furniture.avocado",
+                    "Avocado",
+                    {"category": "decor", "subCategory": "Potted Plants"},
+                ),
+                entity(
+                    "critter.pond-skater", "Pond Skater", {"category": "bug", "habitat": "Lowlake"}
+                ),
+            ],
+        },
+    )
+    db.commit()
+    page = anon.get("/v1/recipe/toast").json()
+    plain, unknown, graded = [slot["options"][0] for slot in page["dish"]["slots"]]
+    assert (plain["expandable"], plain["classKey"], plain["count"]) == (True, None, 1)
+    assert [fit["id"] for fit in plain["fits"]] == ["forage.avocado"]
+    assert (unknown["expandable"], unknown["fits"]) == (False, [])
+    assert graded["expandable"] is False
+    assert page["taste"] == ["sweet", "savory"]
+    assert anon.get("/v1/forage/avocado").json()["shopPrice"] == 90
+    assert anon.get("/v1/furniture/avocado").json()["subCategory"] == "Potted Plants"
+    assert anon.get("/v1/critter/pond-skater").json()["habitat"] == "Lowlake"
+    assert "habitat" not in anon.get("/v1/critter/starlit-koi").json()

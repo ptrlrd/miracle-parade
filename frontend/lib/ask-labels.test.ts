@@ -21,6 +21,7 @@ const FIELDS: Record<string, string[]> = {
   ingredients: ["askSite.starters.ingredients"],
   creatureClass: ["detail.countsAs"],
   cooksInto: ["relation.cooksInto"],
+  taste: ["detail.taste"],
 };
 
 const PLAIN_KINDS = [
@@ -83,6 +84,8 @@ function groups(): Record<string, Record<string, string[]>> {
 function phrases(): Record<string, Record<string, string>> {
   return {
     giftLists: Object.fromEntries(LOCALES.map((locale) => [locale, message(locale, "askSite.giftLists")])),
+    "taste.sweet": Object.fromEntries(LOCALES.map((locale) => [locale, message(locale, "detail.tastes.sweet")])),
+    "taste.savory": Object.fromEntries(LOCALES.map((locale) => [locale, message(locale, "detail.tastes.savory")])),
   };
 }
 

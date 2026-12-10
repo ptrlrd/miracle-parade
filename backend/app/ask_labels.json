@@ -728,6 +728,53 @@
       "ita": [
         "Piatti in cui si può usare"
       ]
+    },
+    "taste": {
+      "eng": [
+        "Taste"
+      ],
+      "chs": [
+        "口味"
+      ],
+      "cht": [
+        "口味"
+      ],
+      "fra": [
+        "Goût"
+      ],
+      "deu": [
+        "Geschmack"
+      ],
+      "spa": [
+        "Sabor"
+      ],
+      "por": [
+        "Sabor"
+      ],
+      "rus": [
+        "Вкус"
+      ],
+      "jpn": [
+        "味"
+      ],
+      "kor": [
+        "맛"
+      ],
+      "tha": [
+        "รสชาติ"
+      ],
+      "vie": [
+        "Vị"
+      ],
+      "ind": [
+        "Rasa"
+      ],
+      "tur": [
+        "Tat"
+      ],
+      "ita": [
+        "Gusto"
+      ]
     }
   },
   "groups": {
@@ -1920,6 +1967,40 @@
       "ind": "Dengan daftar hadiah yang tercatat",
       "tur": "Hediye zevkleri kayıtlı olanlar",
       "ita": "Con gusti sui regali registrati"
+    },
+    "taste.sweet": {
+      "eng": "Sweet",
+      "chs": "甜",
+      "cht": "甜",
+      "fra": "Sucré",
+      "deu": "Süß",
+      "spa": "Dulce",
+      "por": "Doce",
+      "rus": "Сладкое",
+      "jpn": "甘い",
+      "kor": "단맛",
+      "tha": "หวาน",
+      "vie": "Ngọt",
+      "ind": "Manis",
+      "tur": "Tatlı",
+      "ita": "Dolce"
+    },
+    "taste.savory": {
+      "eng": "Savory",
+      "chs": "咸",
+      "cht": "鹹",
+      "fra": "Salé",
+      "deu": "Herzhaft",
+      "spa": "Salado",
+      "por": "Salgado",
+      "rus": "Солёное",
+      "jpn": "しょっぱい",
+      "kor": "짠맛",
+      "tha": "เค็ม",
+      "vie": "Mặn",
+      "ind": "Gurih",
+      "tur": "Tuzlu",
+      "ita": "Salato"
     }
   },
   "dates": {

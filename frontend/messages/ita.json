@@ -830,7 +830,12 @@
     "viewPicture": "Torna all'immagine",
     "tryOn": "Provalo",
     "openStudio": "Apri nello studio dei completi",
-    "countsAs": "Conta come"
+    "countsAs": "Conta come",
+    "taste": "Gusto",
+    "tastes": {
+      "sweet": "Dolce",
+      "savory": "Salato"
+    }
   },
   "plate": {
     "found": "Trovato",
