@@ -1,7 +1,14 @@
 import { describe, expect, it } from "vitest";
 import type { DataTable } from "@/lib/data-tables";
 import type { Entity, Islet } from "@/types/game-data";
-import { isletPage, isletsWithoutRow, rowIsletName, rowsWithoutPage, zoneSection } from "./islets";
+import {
+  isletPage,
+  isletsWithoutRow,
+  rowIsletName,
+  rowsWithoutPage,
+  zoneCell,
+  zoneSection,
+} from "./islets";
 
 function islet(name: string): Islet {
   return {
@@ -58,5 +65,30 @@ describe("zoneSection", () => {
     expect(zoneSection(null, { table: "islets", section: "south" })).toBeUndefined();
     expect(zoneSection(table, { table: "islets", section: "east" })).toBeUndefined();
     expect(zoneSection(table, undefined)).toBeUndefined();
+  });
+});
+
+describe("zoneCell", () => {
+  const encounters = {
+    id: "encounters",
+    title: { eng: "Encounter Islets" },
+    columns: [],
+    rows: [
+      { islet: { eng: "Encounter: Duskshore Islet" }, zone: { eng: "Hexia Zone H83", jpn: "ヘシャH83区" } },
+      { islet: { eng: "Encounter: Treelodge Islet" } },
+      { islet: { eng: "Encounter: Reef Islet" }, zone: "T31" },
+    ],
+  };
+
+  it("reads the zone a row names for the islet", () => {
+    expect(zoneCell(encounters, " encounter: duskshore islet ")?.jpn).toBe("ヘシャH83区");
+  });
+
+  it("has nothing when the row, the cell or the section is missing", () => {
+    expect(zoneCell(encounters, "Encounter: Treelodge Islet")).toBeUndefined();
+    expect(zoneCell(encounters, "Encounter: Reef Islet")).toBeUndefined();
+    expect(zoneCell(encounters, "Garden Islet")).toBeUndefined();
+    expect(zoneCell(encounters, undefined)).toBeUndefined();
+    expect(zoneCell(undefined, "Encounter: Duskshore Islet")).toBeUndefined();
   });
 });

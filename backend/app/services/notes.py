@@ -13,7 +13,7 @@ SUMMARY_MAX = 360
 SUMMARY_MIN = 20
 LINES_MAX = 3
 LOOSE_LEFT = 2
-WHERE_EXTRAS = ("Distribution", "Islets", "Dropped by", "Found as")
+WHERE_EXTRAS = ("Distribution", "Islets", "Dropped by", "Found as", "Galaxy")
 DROP_EXTRAS = ("Dropped by", "Found as", "Shaking drops")
 DROP_WORDS = (
     "drop",
@@ -198,11 +198,12 @@ def _value(session: Session, payload: dict[str, Any], field: str, locale: str) -
         return ", ".join(parts)
     if field == "where":
         places: list[str] = []
-        for spot in payload.get("spawn") or []:
-            for biome in (spot.get("biomes") or []) if isinstance(spot, dict) else []:
-                name = retrieval.flat(session, biome, locale)
-                if name and name not in places:
-                    places.append(name)
+        spots = [spot for spot in payload.get("spawn") or [] if isinstance(spot, dict)]
+        found = [biome for spot in spots for biome in spot.get("biomes") or []]
+        for place in found + list(payload.get("locations") or []):
+            name = retrieval.flat(session, place, locale)
+            if name and name not in places:
+                places.append(name)
         return ", ".join(places)
     return ""
 

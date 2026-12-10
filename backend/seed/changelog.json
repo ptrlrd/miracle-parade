@@ -6,6 +6,13 @@
       {
         "date": "2026-12-10",
         "title": {
+          "eng": "Trees, shrubs and wild flowers say whether they grow on Hexia, Taffeh or the Starsea Islets, and encounter islets name the zone they appear in"
+        },
+        "href": "/islets"
+      },
+      {
+        "date": "2026-12-10",
+        "title": {
           "eng": "Every redeem code on the list is now marked fully claimed"
         },
         "href": "/guides/redeem-codes"

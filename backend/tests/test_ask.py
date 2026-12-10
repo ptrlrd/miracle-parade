@@ -1938,3 +1938,51 @@ def test_a_reported_answer_is_not_lent_to_similar_questions(anon, db, seeded, mo
     calls = len(model.calls)
     assert say(anon, "eat starlit koi what do", ip="10.9.4.3").json()["via"] == "model"
     assert len(model.calls) == calls + 1
+
+
+def test_the_notes_say_where_a_wild_plant_grows(anon, db, seeded):
+    mossland = {"kind": "planetoid", "id": "planetoid.mossland"}
+    import_data(
+        db,
+        {
+            "format": 1,
+            "entities": [
+                {
+                    "key": mossland["id"],
+                    "kind": "planetoid",
+                    "visibility": "public",
+                    "slug": "mossland",
+                    "name": {"eng": "Mossland", "jpn": "コケの星"},
+                },
+                {
+                    "key": "forage.moon-fir",
+                    "kind": "forage",
+                    "visibility": "public",
+                    "slug": "moon-fir",
+                    "name": {"eng": "Moon Fir", "jpn": "ツキモミ"},
+                    "game": {"locations": [mossland]},
+                },
+                {
+                    "key": "forage.moon-rice",
+                    "kind": "forage",
+                    "visibility": "public",
+                    "slug": "moon-rice",
+                    "name": {"eng": "Moon Rice"},
+                    "game": {"extra": [{"label": {"eng": "Galaxy"}, "value": {"eng": "Mossland"}}]},
+                },
+            ],
+        },
+    )
+    db.commit()
+    assert anon.get("/v1/forage/moon-fir").json()["locations"] == [mossland]
+    groups = anon.get("/api/planetoid/planetoid.mossland/backlinks").json()
+    assert [(g["relation"], [e["slug"] for e in g["entities"]]) for g in groups] == [
+        ("foundHere", ["moon-fir"])
+    ]
+    for question, place in (
+        ("where do i find moon fir", "Mossland"),
+        ("where can i get moon fir", "Mossland"),
+        ("where do i find moon rice", "Galaxy: Mossland"),
+    ):
+        reply = notes.answer(db, question, "eng", retrieval.ranked(db, question, "eng"))
+        assert reply is not None and place in reply, question
