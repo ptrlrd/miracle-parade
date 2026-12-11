@@ -1993,3 +1993,39 @@ def test_the_notes_say_where_a_wild_plant_grows(anon, db, seeded):
     ):
         reply = notes.answer(db, question, "eng", retrieval.ranked(db, question, "eng"))
         assert reply is not None and place in reply, question
+
+
+def test_the_notes_say_which_quest_gives_a_story_item(anon, db, seeded):
+    import_data(
+        db,
+        {
+            "format": 1,
+            "entities": [
+                {
+                    "key": "item.150081",
+                    "kind": "item",
+                    "visibility": "public",
+                    "slug": "lost-pearl-shard",
+                    "name": {"eng": "Lost Pearl Shard"},
+                    "description": {"eng": "A pearl shard belonging to Nerina."},
+                    "game": {
+                        "category": "story",
+                        "extra": [
+                            {
+                                "label": {"eng": "From quest"},
+                                "value": {"eng": "Find the Owner of the Pearl Shard (Nerina)"},
+                            }
+                        ],
+                    },
+                }
+            ],
+        },
+    )
+    db.commit()
+    for question in (
+        "how do i get the lost pearl shard",
+        "where do i get the lost pearl shard",
+        "which quest gives the lost pearl shard",
+    ):
+        reply = notes.answer(db, question, "eng", retrieval.ranked(db, question, "eng"))
+        assert reply is not None and "Find the Owner of the Pearl Shard" in reply, question
