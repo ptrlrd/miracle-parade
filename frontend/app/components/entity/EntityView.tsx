@@ -28,6 +28,7 @@ import { getFormatter, getLocale, getMessages, getTranslations } from "next-intl
 import type { Messages } from "@/i18n/messages";
 import { BiggestCatch } from "@/app/components/entity/BiggestCatch";
 import { BannerArt } from "@/app/components/ui/BannerArt";
+import { BannerTryOn } from "./BannerTryOn";
 import { FoundToggle } from "@/app/components/found";
 import { FieldValue, LeafHeading, Markdown, Rarity, Tag, type LeafTone } from "@/app/components/ui";
 import { getBacklinks, getEntity, getGuide, listEntities, refOf, resolveRef, resolveRefs } from "@/lib/api";
@@ -977,6 +978,14 @@ export async function EntityView({ entity }: { entity: Entity }) {
           title: s.featured,
           tone: "starsea-call",
           body: <RelRow entities={featured} />,
+        });
+      }
+      if (featured.some((piece) => piece.kind === "clothing")) {
+        sections.push({
+          id: "try-on",
+          title: t("studio.tryOn"),
+          tone: "starsea-call",
+          body: <BannerTryOn setSlug={entity.slug} label={t("studio.stageLabel")} />,
         });
       }
       if (parts.length > 0) {

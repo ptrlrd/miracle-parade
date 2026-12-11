@@ -6,6 +6,13 @@
       {
         "date": "2026-12-11",
         "title": {
+          "eng": "Outfit pools in Starsea Call show their outfit on a 3D character, your saved one if you have it"
+        },
+        "href": "/starsea-call/astral-dreamseeker"
+      },
+      {
+        "date": "2026-12-11",
+        "title": {
           "eng": "Starsea Call pools show their banner art, on the Starsea Call page and on each pool's page"
         },
         "href": "/starsea-call"

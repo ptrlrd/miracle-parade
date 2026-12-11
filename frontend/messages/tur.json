@@ -1790,7 +1790,11 @@
     "makeMine": "Karakterimi ayarla",
     "seeSet": "Bu seti karakterin üzerinde gör",
     "onCharacter": "Karakterin üzerinde",
-    "look": "Görünüm"
+    "look": "Görünüm",
+    "tryOn": "Üzerinde dene",
+    "tryOnSaved": "Kayıtlı karakterinde gösteriliyor.",
+    "tryOnDefault": "Oyunun başlangıç karakterinde gösteriliyor.",
+    "openStudio": "Kıyafet stüdyosunda aç"
   },
   "look": {
     "skin": "Ten Rengi",

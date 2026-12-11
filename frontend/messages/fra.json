@@ -1790,7 +1790,11 @@
     "makeMine": "Configurer mon personnage",
     "seeSet": "Voir cette tenue sur le personnage",
     "onCharacter": "Sur le personnage",
-    "look": "Apparence"
+    "look": "Apparence",
+    "tryOn": "Essayer",
+    "tryOnSaved": "Affiché sur votre personnage enregistré.",
+    "tryOnDefault": "Affiché sur le personnage de départ du jeu.",
+    "openStudio": "Ouvrir dans le studio de tenues"
   },
   "look": {
     "skin": "Couleur de peau",

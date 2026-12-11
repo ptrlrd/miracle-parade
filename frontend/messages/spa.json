@@ -1790,7 +1790,11 @@
     "makeMine": "Configurar mi personaje",
     "seeSet": "Ver este conjunto en el personaje",
     "onCharacter": "En el personaje",
-    "look": "Aspecto"
+    "look": "Aspecto",
+    "tryOn": "Probártelo",
+    "tryOnSaved": "Se muestra en tu personaje guardado.",
+    "tryOnDefault": "Se muestra en el personaje inicial del juego.",
+    "openStudio": "Abrir en el estudio de atuendos"
   },
   "look": {
     "skin": "Tono de piel",

@@ -1790,7 +1790,11 @@
     "makeMine": "Thiết lập nhân vật của tôi",
     "seeSet": "Xem bộ này trên nhân vật",
     "onCharacter": "Trên nhân vật",
-    "look": "Diện mạo"
+    "look": "Diện mạo",
+    "tryOn": "Thử mặc",
+    "tryOnSaved": "Hiển thị trên nhân vật bạn đã lưu.",
+    "tryOnDefault": "Hiển thị trên nhân vật khởi đầu của game.",
+    "openStudio": "Mở trong studio trang phục"
   },
   "look": {
     "skin": "Màu Da",
