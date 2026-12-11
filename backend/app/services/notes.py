@@ -14,6 +14,8 @@ SUMMARY_MIN = 20
 LINES_MAX = 3
 LOOSE_LEFT = 2
 WHERE_EXTRAS = ("Distribution", "Islets", "Dropped by", "Found as", "Galaxy")
+QUEST_EXTRA = "From quest"
+QUEST_WORDS = ("how to get", "where to get", "obtain", "quest", "which quest gives")
 DROP_EXTRAS = ("Dropped by", "Found as", "Shaking drops")
 DROP_WORDS = (
     "drop",
@@ -257,6 +259,8 @@ def _facts(session: Session, payload: dict[str, Any], locale: str) -> list[Fact]
             keys += HABITAT_WORDS
         if english in DROP_EXTRAS:
             keys += DROP_WORDS
+        if english == QUEST_EXTRA:
+            keys += where + QUEST_WORDS
         for field, labels in EXTRA_FIELDS.items():
             if english in labels:
                 keys += _keys(field, locale)

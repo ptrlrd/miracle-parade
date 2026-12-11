@@ -6,6 +6,13 @@
       {
         "date": "2026-12-11",
         "title": {
+          "eng": "Quests show a short description, and story items say which quest they come from"
+        },
+        "href": "/data/quests"
+      },
+      {
+        "date": "2026-12-11",
+        "title": {
           "eng": "Redeem codes have a box to tick off the ones you've used and a button to report a code that no longer works"
         },
         "href": "/guides/redeem-codes"
