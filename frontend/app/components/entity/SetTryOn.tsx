@@ -8,12 +8,12 @@ import { CharacterStage } from "@/app/components/model/CharacterStage";
 import { Link } from "@/i18n/navigation";
 import { EMPTY_LOOK, mergeLooks, studioHref, wearSet } from "@/lib/character";
 
-export interface BannerTryOnProps {
+export interface SetTryOnProps {
   setSlug: string;
   label: string;
 }
 
-export function BannerTryOn({ setSlug, label }: BannerTryOnProps) {
+export function SetTryOn({ setSlug, label }: SetTryOnProps) {
   const t = useTranslations("studio");
   const source = useCharacterManifest();
   const saved = useCharacter();
