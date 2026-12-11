@@ -318,6 +318,7 @@
     "farming": "농사 용품",
     "gift-box": "선물 상자",
     "blueprint": "설계도",
+    "story": "스토리 아이템",
     "other": "기타"
   },
   "isletType": {
@@ -795,6 +796,7 @@
         "farming": "<b>{name}</b>은(는) <i>쁘띠플래닛</i>의 농사용품입니다.",
         "gift-box": "<b>{name}</b>은(는) <i>쁘띠플래닛</i>의 선물 상자입니다.",
         "blueprint": "<b>{name}</b>은(는) <i>쁘띠플래닛</i>의 파티 설계도입니다.",
+        "story": "<b>{name}</b>은(는) <i>Petit Planet</i>의 스토리 아이템으로, 임무에 사용됩니다.",
         "other": "<b>{name}</b>은(는) <i>쁘띠플래닛</i>의 아이템입니다."
       },
       "islet": {

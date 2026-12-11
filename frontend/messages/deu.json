@@ -318,6 +318,7 @@
     "farming": "Farmbedarf",
     "gift-box": "Geschenkbox",
     "blueprint": "Bauplan",
+    "story": "Story-Gegenstand",
     "other": "Sonstiges"
   },
   "isletType": {
@@ -795,6 +796,7 @@
         "farming": "<b>{name}</b> ist ein Anbauartikel in <i>Petit Planet</i>.",
         "gift-box": "<b>{name}</b> ist eine Geschenkbox in <i>Petit Planet</i>.",
         "blueprint": "<b>{name}</b> ist ein Party-Bauplan in <i>Petit Planet</i>.",
+        "story": "<b>{name}</b> ist ein Story-Gegenstand in <i>Petit Planet</i>, der in einer Quest verwendet wird.",
         "other": "<b>{name}</b> ist ein Gegenstand in <i>Petit Planet</i>."
       },
       "islet": {

@@ -318,6 +318,7 @@
     "farming": "農用品",
     "gift-box": "禮盒",
     "blueprint": "藍圖",
+    "story": "劇情道具",
     "other": "其他"
   },
   "isletType": {
@@ -795,6 +796,7 @@
         "farming": "<b>{name}</b>是<i>星布谷地</i>中的一種農用品。",
         "gift-box": "<b>{name}</b>是<i>星布谷地</i>中的一個禮盒。",
         "blueprint": "<b>{name}</b>是<i>星布谷地</i>中的一張派對藍圖。",
+        "story": "<b>{name}</b>是《<i>Petit Planet</i>》中的劇情道具，用於任務。",
         "other": "<b>{name}</b>是<i>星布谷地</i>中的一件道具。"
       },
       "islet": {

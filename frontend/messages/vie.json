@@ -318,6 +318,7 @@
     "farming": "Vật tư nông trại",
     "gift-box": "Hộp quà",
     "blueprint": "Bản thiết kế",
+    "story": "Vật phẩm cốt truyện",
     "other": "Khác"
   },
   "isletType": {
@@ -795,6 +796,7 @@
         "farming": "<b>{name}</b> là một vật tư nông trại trong <i>Petit Planet</i>.",
         "gift-box": "<b>{name}</b> là một hộp quà trong <i>Petit Planet</i>.",
         "blueprint": "<b>{name}</b> là một bản thiết kế tiệc trong <i>Petit Planet</i>.",
+        "story": "<b>{name}</b> là vật phẩm cốt truyện trong <i>Petit Planet</i>, dùng trong nhiệm vụ.",
         "other": "<b>{name}</b> là một vật phẩm trong <i>Petit Planet</i>."
       },
       "islet": {

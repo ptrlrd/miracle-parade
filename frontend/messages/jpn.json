@@ -829,6 +829,7 @@
     "farming": "農業用品",
     "gift-box": "ギフトボックス",
     "blueprint": "設計図",
+    "story": "ストーリーアイテム",
     "other": "その他"
   },
   "isletType": {
@@ -954,6 +955,7 @@
         "farming": "<b>{name}</b>は<i>プチプラネット</i>の農業用品です。",
         "gift-box": "<b>{name}</b>は<i>プチプラネット</i>のギフトボックスです。",
         "blueprint": "<b>{name}</b>は<i>プチプラネット</i>のパーティーの設計図です。",
+        "story": "<b>{name}</b>は『<i>Petit Planet</i>』のストーリーアイテムで、任務で使われます。",
         "other": "<b>{name}</b>は<i>プチプラネット</i>のアイテムです。"
       },
       "islet": {

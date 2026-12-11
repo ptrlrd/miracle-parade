@@ -318,6 +318,7 @@
     "farming": "Fourniture agricole",
     "gift-box": "Coffret cadeau",
     "blueprint": "Plan",
+    "story": "Objet de quête",
     "other": "Autres"
   },
   "isletType": {
@@ -795,6 +796,7 @@
         "farming": "<b>{name}</b> est une fourniture agricole de <i>P'tite Planète</i>.",
         "gift-box": "<b>{name}</b> est un coffret cadeau de <i>P'tite Planète</i>.",
         "blueprint": "<b>{name}</b> est un plan de fête de <i>P'tite Planète</i>.",
+        "story": "<b>{name}</b> est un objet de quête dans <i>Petit Planet</i>.",
         "other": "<b>{name}</b> est un objet de <i>P'tite Planète</i>."
       },
       "islet": {

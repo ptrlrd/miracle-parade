@@ -318,6 +318,7 @@
     "farming": "Suministro agrícola",
     "gift-box": "Caja de regalo",
     "blueprint": "Plano",
+    "story": "Objeto de la historia",
     "other": "Otros"
   },
   "isletType": {
@@ -795,6 +796,7 @@
         "farming": "<b>{name}</b> es un artículo de cultivo de <i>Petit Planet</i>.",
         "gift-box": "<b>{name}</b> es una caja de regalo de <i>Petit Planet</i>.",
         "blueprint": "<b>{name}</b> es un plano de fiesta de <i>Petit Planet</i>.",
+        "story": "<b>{name}</b> es un objeto de la historia en <i>Petit Planet</i> que se usa en una misión.",
         "other": "<b>{name}</b> es un objeto de <i>Petit Planet</i>."
       },
       "islet": {

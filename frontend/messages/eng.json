@@ -530,6 +530,7 @@
     "farming": "Farming supply",
     "gift-box": "Gift box",
     "blueprint": "Blueprint",
+    "story": "Story item",
     "other": "Other"
   },
   "isletType": {
@@ -1007,6 +1008,7 @@
         "farming": "The <b>{name}</b> is a farming supply in <i>Petit Planet</i>.",
         "gift-box": "The <b>{name}</b> is a gift box in <i>Petit Planet</i>.",
         "blueprint": "The <b>{name}</b> is a party blueprint in <i>Petit Planet</i>.",
+        "story": "The <b>{name}</b> is a story item in <i>Petit Planet</i>, used in a quest.",
         "other": "The <b>{name}</b> is an item in <i>Petit Planet</i>."
       },
       "islet": {

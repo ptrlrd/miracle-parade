@@ -318,6 +318,7 @@
     "farming": "Товар для фермы",
     "gift-box": "Подарочная коробка",
     "blueprint": "Чертёж",
+    "story": "Сюжетный предмет",
     "other": "Прочее"
   },
   "isletType": {
@@ -795,6 +796,7 @@
         "farming": "<b>{name}</b> — товар для фермы в <i>Petit Planet</i>.",
         "gift-box": "<b>{name}</b> — подарочная коробка в <i>Petit Planet</i>.",
         "blueprint": "<b>{name}</b> — чертёж вечеринки в <i>Petit Planet</i>.",
+        "story": "<b>{name}</b> — сюжетный предмет в <i>Petit Planet</i>, который нужен для задания.",
         "other": "<b>{name}</b> — предмет в <i>Petit Planet</i>."
       },
       "islet": {
