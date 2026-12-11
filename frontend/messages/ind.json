@@ -274,7 +274,9 @@
     "viewAll": "Lihat semua",
     "allDay": "Sepanjang hari",
     "anySeason": "Semua musim",
-    "anyWeather": "Semua cuaca"
+    "anyWeather": "Semua cuaca",
+    "copyCode": "Salin",
+    "codeCopied": "Tersalin"
   },
   "theme": {
     "label": "Tema",

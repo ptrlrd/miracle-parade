@@ -4,6 +4,13 @@
   "datasets": {
     "site-changes": [
       {
+        "date": "2026-12-11",
+        "title": {
+          "eng": "Commands in guides have a Copy button, starting with the Steam Deck installer"
+        },
+        "href": "/guides/steam-deck"
+      },
+      {
         "date": "2026-12-10",
         "title": {
           "eng": "The Steam Deck guide now starts with a one-command installer"

@@ -274,7 +274,9 @@
     "viewAll": "Xem tất cả",
     "allDay": "Cả ngày",
     "anySeason": "Mọi mùa",
-    "anyWeather": "Mọi thời tiết"
+    "anyWeather": "Mọi thời tiết",
+    "copyCode": "Sao chép",
+    "codeCopied": "Đã sao chép"
   },
   "theme": {
     "label": "Giao diện",

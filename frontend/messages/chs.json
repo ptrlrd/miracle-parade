@@ -274,7 +274,9 @@
     "viewAll": "查看全部",
     "allDay": "全天",
     "anySeason": "任意季节",
-    "anyWeather": "任意天气"
+    "anyWeather": "任意天气",
+    "copyCode": "复制",
+    "codeCopied": "已复制"
   },
   "theme": {
     "label": "主题",
