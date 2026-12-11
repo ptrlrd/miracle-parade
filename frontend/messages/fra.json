@@ -2274,7 +2274,18 @@
       "limit": "Trop de signalements pour le moment. Réessayez plus tard.",
       "failed": "L'envoi a échoué. Réessayez."
     },
-    "giftLists": "Avec des goûts de cadeaux enregistrés"
+    "giftLists": "Avec des goûts de cadeaux enregistrés",
+    "stickers": "Autocollants",
+    "sendSticker": "Envoyer un autocollant",
+    "sticker": "Autocollant",
+    "stickerNames": {
+      "hi": "Salut",
+      "happy": "Content",
+      "love": "Amour",
+      "applause": "Applaudir",
+      "thinking": "Réflexion",
+      "confettitoss": "Confettis"
+    }
   },
   "catchRecords": {
     "title": "Plus grosses prises",

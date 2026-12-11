@@ -2486,7 +2486,18 @@
       "limit": "報告が多すぎます。しばらくしてからもう一度お試しください。",
       "failed": "送信できませんでした。もう一度お試しください。"
     },
-    "giftLists": "贈り物の好みが載っている住民"
+    "giftLists": "贈り物の好みが載っている住民",
+    "stickers": "スタンプ",
+    "sendSticker": "スタンプを送る",
+    "sticker": "スタンプ",
+    "stickerNames": {
+      "hi": "やあ",
+      "happy": "うれしい",
+      "love": "大好き",
+      "applause": "拍手",
+      "thinking": "考え中",
+      "confettitoss": "紙吹雪"
+    }
   },
   "catchRecords": {
     "title": "大物ランキング",

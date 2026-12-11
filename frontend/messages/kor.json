@@ -2274,7 +2274,18 @@
       "limit": "신고가 너무 많습니다. 나중에 다시 시도해 주세요.",
       "failed": "보내지 못했습니다. 다시 시도해 주세요."
     },
-    "giftLists": "선물 취향이 기록된 이웃"
+    "giftLists": "선물 취향이 기록된 이웃",
+    "stickers": "스티커",
+    "sendSticker": "스티커 보내기",
+    "sticker": "스티커",
+    "stickerNames": {
+      "hi": "안녕",
+      "happy": "기뻐",
+      "love": "사랑",
+      "applause": "박수",
+      "thinking": "고민 중",
+      "confettitoss": "꽃가루"
+    }
   },
   "catchRecords": {
     "title": "최대 크기 기록",

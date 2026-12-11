@@ -2274,7 +2274,18 @@
       "limit": "Demasiados reportes por ahora. Inténtalo más tarde.",
       "failed": "No se pudo enviar. Inténtalo de nuevo."
     },
-    "giftLists": "Con gustos de regalos registrados"
+    "giftLists": "Con gustos de regalos registrados",
+    "stickers": "Stickers",
+    "sendSticker": "Enviar un sticker",
+    "sticker": "Sticker",
+    "stickerNames": {
+      "hi": "Hola",
+      "happy": "Feliz",
+      "love": "Amor",
+      "applause": "Aplausos",
+      "thinking": "Pensando",
+      "confettitoss": "Confeti"
+    }
   },
   "catchRecords": {
     "title": "Mayores capturas",

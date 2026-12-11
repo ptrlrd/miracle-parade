@@ -1,4 +1,5 @@
 import { reportToken, isSitePath, safeSources, type AskReply, type AskSource } from "./ask-site";
+import { ASSETS_URL } from "./site";
 
 export const CHAT_KEEP = 20;
 export const CHAT_STORAGE_KEY = "mp-ask-thread";
@@ -27,7 +28,22 @@ export type ChatKind =
   | "resting"
   | "wait"
   | "failed"
-  | "support";
+  | "support"
+  | "sticker"
+  | "stickerReply";
+
+export const SENT_STICKERS = ["hi", "happy", "love", "applause", "thinking", "confettitoss"] as const;
+export type SentSticker = (typeof SENT_STICKERS)[number];
+export const REPLY_STICKERS: readonly string[] = SENT_STICKERS;
+export const STICKER_REPLY_DELAY = 700;
+
+export function stickerUrl(name: string): string {
+  return `${ASSETS_URL}/stickers/${name}.webp`;
+}
+
+export function pickSticker(roll: number): string {
+  return REPLY_STICKERS[Math.min(REPLY_STICKERS.length - 1, Math.max(0, Math.floor(roll * REPLY_STICKERS.length)))];
+}
 
 export interface ChatMessage {
   id: number;
@@ -54,7 +70,10 @@ const KINDS: readonly string[] = [
   "wait",
   "failed",
   "support",
+  "sticker",
+  "stickerReply",
 ];
+const STICKER_KINDS: readonly string[] = ["sticker", "stickerReply"];
 const CDN_ICON = /^https:\/\/[a-z0-9.-]+\/[A-Za-z0-9/_.%-]+\.(?:webp|png)$/;
 
 function localized(value: unknown, locale: string): string {
@@ -144,6 +163,7 @@ export function readThread(raw: string | null): ChatMessage[] {
     if (typeof message.kind !== "string" || !KINDS.includes(message.kind)) continue;
     if (message.kind === "wait") continue;
     if (typeof message.text !== "string" || message.text.length > 2000) continue;
+    if (STICKER_KINDS.includes(message.kind) && !REPLY_STICKERS.includes(message.text)) continue;
     thread.push({
       id: thread.length + 1,
       kind: message.kind,

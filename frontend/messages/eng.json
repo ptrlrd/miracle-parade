@@ -2486,7 +2486,18 @@
       "limit": "Too many reports for now. Try again later.",
       "failed": "That did not send. Try again."
     },
-    "giftLists": "With gift lists on record"
+    "giftLists": "With gift lists on record",
+    "stickers": "Stickers",
+    "sendSticker": "Send a sticker",
+    "sticker": "Sticker",
+    "stickerNames": {
+      "hi": "Hi",
+      "happy": "Happy",
+      "love": "Love",
+      "applause": "Applause",
+      "thinking": "Thinking",
+      "confettitoss": "Confetti"
+    }
   },
   "catchRecords": {
     "title": "Biggest catches",

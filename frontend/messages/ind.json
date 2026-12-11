@@ -2274,7 +2274,18 @@
       "limit": "Terlalu banyak laporan saat ini. Coba lagi nanti.",
       "failed": "Gagal terkirim. Coba lagi."
     },
-    "giftLists": "Dengan daftar hadiah yang tercatat"
+    "giftLists": "Dengan daftar hadiah yang tercatat",
+    "stickers": "Stiker",
+    "sendSticker": "Kirim stiker",
+    "sticker": "Stiker",
+    "stickerNames": {
+      "hi": "Hai",
+      "happy": "Senang",
+      "love": "Cinta",
+      "applause": "Tepuk tangan",
+      "thinking": "Berpikir",
+      "confettitoss": "Konfeti"
+    }
   },
   "catchRecords": {
     "title": "Tangkapan terbesar",

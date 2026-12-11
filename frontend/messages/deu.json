@@ -2274,7 +2274,18 @@
       "limit": "Zu viele Meldungen. Versuch es später noch einmal.",
       "failed": "Das wurde nicht gesendet. Versuch es noch einmal."
     },
-    "giftLists": "Mit erfassten Geschenkvorlieben"
+    "giftLists": "Mit erfassten Geschenkvorlieben",
+    "stickers": "Sticker",
+    "sendSticker": "Sticker senden",
+    "sticker": "Sticker",
+    "stickerNames": {
+      "hi": "Hallo",
+      "happy": "Fröhlich",
+      "love": "Liebe",
+      "applause": "Applaus",
+      "thinking": "Nachdenken",
+      "confettitoss": "Konfetti"
+    }
   },
   "catchRecords": {
     "title": "Größte Fänge",

@@ -2274,7 +2274,18 @@
       "limit": "Troppe segnalazioni per ora. Riprova più tardi.",
       "failed": "Invio non riuscito. Riprova."
     },
-    "giftLists": "Con gusti sui regali registrati"
+    "giftLists": "Con gusti sui regali registrati",
+    "stickers": "Adesivi",
+    "sendSticker": "Invia un adesivo",
+    "sticker": "Adesivo",
+    "stickerNames": {
+      "hi": "Ciao",
+      "happy": "Felice",
+      "love": "Amore",
+      "applause": "Applauso",
+      "thinking": "Pensieroso",
+      "confettitoss": "Coriandoli"
+    }
   },
   "catchRecords": {
     "title": "Catture più grandi",

@@ -2274,7 +2274,18 @@
       "limit": "回報次數過多，請稍後再試。",
       "failed": "送出失敗，請再試一次。"
     },
-    "giftLists": "已收錄禮物喜好的"
+    "giftLists": "已收錄禮物喜好的",
+    "stickers": "貼圖",
+    "sendSticker": "傳送貼圖",
+    "sticker": "貼圖",
+    "stickerNames": {
+      "hi": "嗨",
+      "happy": "開心",
+      "love": "愛心",
+      "applause": "鼓掌",
+      "thinking": "思考",
+      "confettitoss": "撒彩紙"
+    }
   },
   "catchRecords": {
     "title": "最大捕獲紀錄",

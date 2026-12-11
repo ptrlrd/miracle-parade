@@ -2274,7 +2274,18 @@
       "limit": "Denúncias demais por agora. Tente mais tarde.",
       "failed": "Não foi possível enviar. Tente de novo."
     },
-    "giftLists": "Com gostos de presentes registrados"
+    "giftLists": "Com gostos de presentes registrados",
+    "stickers": "Figurinhas",
+    "sendSticker": "Enviar uma figurinha",
+    "sticker": "Figurinha",
+    "stickerNames": {
+      "hi": "Oi",
+      "happy": "Feliz",
+      "love": "Amor",
+      "applause": "Aplausos",
+      "thinking": "Pensando",
+      "confettitoss": "Confete"
+    }
   },
   "catchRecords": {
     "title": "Maiores capturas",

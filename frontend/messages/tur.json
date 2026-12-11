@@ -2274,7 +2274,18 @@
       "limit": "Şu an çok fazla bildirim var. Daha sonra tekrar dene.",
       "failed": "Gönderilemedi. Tekrar dene."
     },
-    "giftLists": "Hediye zevkleri kayıtlı olanlar"
+    "giftLists": "Hediye zevkleri kayıtlı olanlar",
+    "stickers": "Çıkartmalar",
+    "sendSticker": "Çıkartma gönder",
+    "sticker": "Çıkartma",
+    "stickerNames": {
+      "hi": "Selam",
+      "happy": "Mutlu",
+      "love": "Sevgi",
+      "applause": "Alkış",
+      "thinking": "Düşünüyorum",
+      "confettitoss": "Konfeti"
+    }
   },
   "catchRecords": {
     "title": "En büyük avlar",

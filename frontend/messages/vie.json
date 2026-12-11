@@ -2274,7 +2274,18 @@
       "limit": "Hiện có quá nhiều báo cáo. Hãy thử lại sau.",
       "failed": "Không gửi được. Hãy thử lại."
     },
-    "giftLists": "Có danh sách quà đã ghi nhận"
+    "giftLists": "Có danh sách quà đã ghi nhận",
+    "stickers": "Nhãn dán",
+    "sendSticker": "Gửi nhãn dán",
+    "sticker": "Nhãn dán",
+    "stickerNames": {
+      "hi": "Chào",
+      "happy": "Vui vẻ",
+      "love": "Yêu thương",
+      "applause": "Vỗ tay",
+      "thinking": "Suy nghĩ",
+      "confettitoss": "Tung giấy màu"
+    }
   },
   "catchRecords": {
     "title": "Kỷ lục bắt được lớn nhất",

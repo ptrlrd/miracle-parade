@@ -2274,7 +2274,18 @@
       "limit": "报告次数过多，请稍后再试。",
       "failed": "发送失败，请重试。"
     },
-    "giftLists": "已收录礼物喜好的"
+    "giftLists": "已收录礼物喜好的",
+    "stickers": "贴纸",
+    "sendSticker": "发送贴纸",
+    "sticker": "贴纸",
+    "stickerNames": {
+      "hi": "嗨",
+      "happy": "开心",
+      "love": "爱心",
+      "applause": "鼓掌",
+      "thinking": "思考",
+      "confettitoss": "撒彩纸"
+    }
   },
   "catchRecords": {
     "title": "最大捕获纪录",
