@@ -89,7 +89,7 @@ def test_retrieval_ranks_the_named_entry_first(db, seeded):
 
 
 def test_retrieval_points_to_the_site_tools(db, seeded):
-    assert "/tools/profit-calculator" in paths(db, "what is the most profitable crop to farm")
+    assert paths(db, "which crop is the most profitable to farm?")[0] == "/tools/profit-calculator"
     assert "/tools/profit-calculator" in paths(db, "how much is my catch worth")
     assert "/tools/recipe-finder" in paths(db, "recipe finder")
     assert "/tools/profit-calculator" in paths(db, "收益计算器", "chs")
