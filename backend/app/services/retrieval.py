@@ -19,6 +19,9 @@ from app.services import datatables
 
 SHARED = json.loads((Path(__file__).parent.parent / "ask_labels.json").read_text(encoding="utf-8"))
 DATES: dict[str, list[str]] = SHARED["dates"]
+TOOLS: list[dict[str, Any]] = json.loads(
+    (Path(__file__).parent.parent / "ask_tools.json").read_text(encoding="utf-8")
+)
 HELLO: dict[str, str] = SHARED["hello"]
 DEFAULT_LOCALE = "eng"
 GUIDE_PASSAGES = 60
@@ -66,13 +69,13 @@ STOPWORD_LIST = (
     "và là của ở đâu khi nào ai tôi có thể cho với một cái "
     "и в на что где как когда кто я мой моя это для с по у ли не можно есть"
 )
-TITLE_WEIGHT = {"guide": 4.0, "news": 4.0, "calendar": 3.0, "table": 3.0, "list": 4.0}
+TITLE_WEIGHT = {"guide": 4.0, "news": 4.0, "calendar": 3.0, "table": 3.0, "list": 4.0, "tool": 4.0}
 ENTRY_TITLE_WEIGHT = 5.0
 ROW_TITLE_WEIGHT = 1.5
 OWN_NAME_BONUS = 30.0
 OWN_NAME_WORD = 6.0
 MENTION_BONUS = 6.0
-GUIDE_TIER = ("guide", "news", "calendar")
+GUIDE_TIER = ("guide", "news", "calendar", "tool")
 
 
 @dataclass(frozen=True)
@@ -444,6 +447,15 @@ def _loose_chunks(loose: dict[str, Any], locale: str) -> list[tuple[Chunk, list[
     return found
 
 
+def _tool_chunks(locale: str) -> list[tuple[Chunk, list[str]]]:
+    found: list[tuple[Chunk, list[str]]] = []
+    for tool in TOOLS:
+        title = _localize(tool["title"], locale)
+        text = f"{_localize(tool['body'], locale)} {tool['words']}"
+        found.append((Chunk("tool", title, tool["path"], _clip(text)), [title]))
+    return found
+
+
 def _list_chunks(payloads: list[dict[str, Any]], locale: str) -> list[tuple[Chunk, list[str]]]:
     from app.services import catalog
 
@@ -464,6 +476,7 @@ def _build_corpus(source: _Source, locale: str) -> Corpus:
         pairs.extend(_table_chunks(table, locale, facts))
     pairs.extend(_loose_chunks(source.loose, locale))
     pairs.extend(_list_chunks(source.payloads, locale))
+    pairs.extend(_tool_chunks(locale))
     tables_seen: set[str] = set()
     for chunk, known in pairs:
         at = len(corpus.chunks)

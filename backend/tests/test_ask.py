@@ -88,6 +88,13 @@ def test_retrieval_ranks_the_named_entry_first(db, seeded):
     assert paths(db, "STARLIT   KOI!!!")[0] == "/gallery/starlit-koi"
 
 
+def test_retrieval_points_to_the_site_tools(db, seeded):
+    assert "/tools/profit-calculator" in paths(db, "what is the most profitable crop to farm")
+    assert "/tools/profit-calculator" in paths(db, "how much is my catch worth")
+    assert "/tools/recipe-finder" in paths(db, "recipe finder")
+    assert "/tools/profit-calculator" in paths(db, "收益计算器", "chs")
+
+
 def test_retrieval_never_returns_held_entries(db, seeded):
     for question in ("void ray", "nebula throne", "hidden moon"):
         found = retrieval.retrieve(db, question, "eng")
