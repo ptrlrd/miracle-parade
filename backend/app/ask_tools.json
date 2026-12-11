@@ -35,7 +35,8 @@
       "tur": "Bugün yaptıklarını işaretle, kendi görevlerini ekle ve günlük sıfırlamada hatırlatma al.",
       "vie": "Đánh dấu những việc đã làm hôm nay, thêm việc của riêng bạn và nhận nhắc nhở vào lúc làm mới hằng ngày."
     },
-    "words": "daily checklist tasks reset reminder"
+    "words": "daily checklist tasks reset reminder",
+    "aliases": []
   },
   {
     "path": "/tools/catch-now",
@@ -73,7 +74,11 @@
       "tur": "Bu saatte, mevsimde ve havada bulabileceğin balıklar, böcekler, hayvanlar ve toplanan malzemeler.",
       "vie": "Cá, côn trùng, động vật và vật thu thập bạn có thể tìm thấy vào giờ, mùa và thời tiết này."
     },
-    "words": "what can I catch now fish bug animal forage hour season weather"
+    "words": "what can I catch now fish bug animal forage hour season weather",
+    "aliases": [
+      "what can i catch right now",
+      "what is out right now"
+    ]
   },
   {
     "path": "/tools/catch-records",
@@ -111,7 +116,8 @@
       "tur": "Oyuncuların kaydettiği en büyük balıklar, böcekler ve hayvanlar.",
       "vie": "Những con cá, côn trùng và động vật lớn nhất mà người chơi đã ghi lại."
     },
-    "words": "biggest largest catch size record"
+    "words": "biggest largest catch size record",
+    "aliases": []
   },
   {
     "path": "/tools/item-finder",
@@ -149,7 +155,8 @@
       "tur": "Herhangi bir eşyayı yaz, nereden geldiğini ve ne işe yaradığını gör.",
       "vie": "Nhập bất kỳ vật phẩm nào để xem nó đến từ đâu và dùng để làm gì."
     },
-    "words": "where to get item source used for find"
+    "words": "where to get item source used for find",
+    "aliases": []
   },
   {
     "path": "/tools/profit-calculator",
@@ -187,7 +194,15 @@
       "tur": "Yakaladıklarının, mahsullerinin, toplanan malzemelerinin ve yemeklerinin satış değerini topla; mahsuller için Organik Pazar oranıyla.",
       "vie": "Cộng tiền bán những gì bạn bắt được, cây trồng, vật thu thập và món ăn, kèm tỷ giá Chợ Xanh cho cây trồng."
     },
-    "words": "profit profitable most money earn earning Dough sell price worth value crop crops farm farming catch forage dish dishes Greenmarket rate best"
+    "words": "profit profitable most money earn earning Dough sell price worth value crop crops farm farming catch forage dish dishes Greenmarket rate best",
+    "aliases": [
+      "most profitable",
+      "most money",
+      "earns the most",
+      "sells for the most",
+      "worth the most",
+      "best way to make money"
+    ]
   },
   {
     "path": "/tools/crafting-calculator",
@@ -225,7 +240,8 @@
       "tur": "Mobilya, bütün bir set veya yemek seç; gereken tüm malzemeleri tek bir listede gör.",
       "vie": "Chọn nội thất, cả một bộ hoặc món ăn để nhận một danh sách gồm mọi nguyên liệu bạn cần."
     },
-    "words": "crafting materials needed furniture set dishes shopping list"
+    "words": "crafting materials needed furniture set dishes shopping list",
+    "aliases": []
   },
   {
     "path": "/tools/flower-breeding",
@@ -263,7 +279,8 @@
       "tur": "Bir renk seç; hangi tohumları alacağını ve neleri yan yana ekeceğini gör.",
       "vie": "Chọn một màu và xem cần mua hạt giống nào, trồng những gì cạnh nhau."
     },
-    "words": "flower breeding crossbreed color seeds plant together"
+    "words": "flower breeding crossbreed color seeds plant together",
+    "aliases": []
   },
   {
     "path": "/tools/gifts",
@@ -301,7 +318,8 @@
       "tur": "Her komşunun favorileri, sevdikleri ve sevmedikleri.",
       "vie": "Mỗi hàng xóm yêu thích, thích và không thích gì."
     },
-    "words": "gift neighbor loves likes dislikes favorite"
+    "words": "gift neighbor loves likes dislikes favorite",
+    "aliases": []
   },
   {
     "path": "/tools/events",
@@ -339,7 +357,8 @@
       "tur": "Günlük sıfırlamaya ve sıradaki bitişe geri sayımlar.",
       "vie": "Đếm ngược tới lần làm mới hằng ngày và tới những gì sắp kết thúc."
     },
-    "words": "event countdown daily reset time ends"
+    "words": "event countdown daily reset time ends",
+    "aliases": []
   },
   {
     "path": "/tools/friend-board",
@@ -377,7 +396,8 @@
       "tur": "Yıldız Kodunu paylaş ve sunucunda ekleyebileceğin oyuncuları bul.",
       "vie": "Chia sẻ Mã Trời Sao và tìm người chơi để kết bạn trên máy chủ của bạn."
     },
-    "words": "friends Star Code add players server"
+    "words": "friends Star Code add players server",
+    "aliases": []
   },
   {
     "path": "/tools/code-board",
@@ -415,7 +435,8 @@
       "tur": "Diğer oyunculardan plan kodları, etkinlik davetleri ve takım arama gönderileri.",
       "vie": "Mã bản thiết kế, lời mời sự kiện và bài tìm nhóm từ người chơi khác."
     },
-    "words": "blueprint codes invites team up groups"
+    "words": "blueprint codes invites team up groups",
+    "aliases": []
   },
   {
     "path": "/tools/trade-board",
@@ -453,7 +474,8 @@
       "tur": "Oyuncuların sattığı ve aradığı eşyalar, onlara ulaşmak için Yıldız Kodlarıyla.",
       "vie": "Những thứ người chơi đang bán và đang tìm, kèm Mã Trời Sao để liên hệ."
     },
-    "words": "trade trading buy sell selling wanted"
+    "words": "trade trading buy sell selling wanted",
+    "aliases": []
   },
   {
     "path": "/tools/questions",
@@ -491,7 +513,8 @@
       "tur": "Oyunla ilgili diğer oyunculara soru sor ve onların sorularını cevapla.",
       "vie": "Hỏi người chơi khác về game và trả lời câu hỏi của họ."
     },
-    "words": "ask players questions answers community"
+    "words": "ask players questions answers community",
+    "aliases": []
   },
   {
     "path": "/market",
@@ -529,7 +552,12 @@
       "tur": "Mahsullere en çok ödeyen ve aradığın Glenn'in Dükkanı eşyalarını satan gezegenleri bul, kendi gezegenini de listele.",
       "vie": "Tìm những hành tinh thu mua cây trồng giá cao nhất và đang bán món đồ Tiệm Của Glenn bạn cần, rồi đăng hành tinh của bạn."
     },
-    "words": "market Greenmarket crop prices planets paying most sell crops Glenn's Goods"
+    "words": "market Greenmarket crop prices planets paying most sell crops Glenn's Goods",
+    "aliases": [
+      "highest crop price",
+      "best crop price",
+      "who pays the most"
+    ]
   },
   {
     "path": "/tools/discord-bot",
@@ -567,7 +595,8 @@
       "tur": "Mobai'yi sunucuna ekle, vikideki her şeyi sohbetten ara.",
       "vie": "Thêm Mobai vào máy chủ của bạn để tra mọi thứ trên wiki ngay trong khung chat."
     },
-    "words": "Discord bot Mobai server commands"
+    "words": "Discord bot Mobai server commands",
+    "aliases": []
   },
   {
     "path": "/tools/starsea-voyage",
@@ -605,7 +634,8 @@
       "tur": "Her adacık, kademe olasılıkları, orada yaşayanlar ve yanına kimi alacağın.",
       "vie": "Mọi Đảo Sao, tỷ lệ từng bậc, những gì sống ở đó và nên dẫn ai theo."
     },
-    "words": "Starsea Voyage islet islets tier chances companions"
+    "words": "Starsea Voyage islet islets tier chances companions",
+    "aliases": []
   },
   {
     "path": "/tools/starsea-call-tracker",
@@ -643,7 +673,8 @@
       "tur": "Çekilişlerini havuz havuz say, sıradaki garantiyi ve hâlâ neye ihtiyacın olduğunu gör.",
       "vie": "Đếm số lượt rút theo từng kho, xem lần bảo đảm kế tiếp và những gì bạn còn thiếu."
     },
-    "words": "Starsea Call banner pity guarantee pulls"
+    "words": "Starsea Call banner pity guarantee pulls",
+    "aliases": []
   },
   {
     "path": "/tools/luca-arbor-planner",
@@ -681,7 +712,8 @@
       "tur": "Sıradaki kilidi açmak için ne kadar Luca gerektiğini ve yoldaki her seviyeyi gör.",
       "vie": "Còn cần bao nhiêu Luca cho lần mở khóa kế tiếp, cùng mọi cấp trên đường đi."
     },
-    "words": "Luca Arbor level planner unlocks"
+    "words": "Luca Arbor level planner unlocks",
+    "aliases": []
   },
   {
     "path": "/tools/recipe-finder",
@@ -719,7 +751,8 @@
       "tur": "Elindekileri seç; ne pişirebileceğini ya da üretebileceğini ve nelerde tek bir malzemenin eksik olduğunu gör.",
       "vie": "Chọn những gì bạn có để xem có thể nấu hay chế tạo món gì, và món nào chỉ còn thiếu một nguyên liệu."
     },
-    "words": "recipe finder cook dishes ingredients I have"
+    "words": "recipe finder cook dishes ingredients I have",
+    "aliases": []
   },
   {
     "path": "/tools/outfit-studio",
@@ -757,7 +790,8 @@
       "tur": "Giysileri ve bütün giysi setlerini 3D olarak dene.",
       "vie": "Mặc thử trang phục và cả bộ trang phục ở dạng 3D."
     },
-    "words": "outfit clothes try on 3D"
+    "words": "outfit clothes try on 3D",
+    "aliases": []
   },
   {
     "path": "/tools/house-planner",
@@ -795,6 +829,7 @@
       "tur": "Mobilyaları evinin kat planına yerleştir ve paylaş.",
       "vie": "Sắp xếp nội thất trên sơ đồ mặt bằng ngôi nhà của bạn và chia sẻ nó."
     },
-    "words": "house planner furniture layout floor plan"
+    "words": "house planner furniture layout floor plan",
+    "aliases": []
   }
 ]

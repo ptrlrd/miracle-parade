@@ -452,7 +452,7 @@ def _tool_chunks(locale: str) -> list[tuple[Chunk, list[str]]]:
     for tool in TOOLS:
         title = _localize(tool["title"], locale)
         text = f"{_localize(tool['body'], locale)} {tool['words']}"
-        found.append((Chunk("tool", title, tool["path"], _clip(text)), [title]))
+        found.append((Chunk("tool", title, tool["path"], _clip(text)), [title, *tool["aliases"]]))
     return found
 
 
