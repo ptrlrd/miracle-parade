@@ -6,6 +6,20 @@
       {
         "date": "2026-12-11",
         "title": {
+          "eng": "The farming guide shows the best layouts for Plump, Strange and Dreamcrown crops, and how to plant a single seed"
+        },
+        "href": "/guides/farming"
+      },
+      {
+        "date": "2026-12-11",
+        "title": {
+          "eng": "Trixie points to the site's tools, such as the profit calculator, when they answer your question"
+        },
+        "href": "/tools/profit-calculator"
+      },
+      {
+        "date": "2026-12-11",
+        "title": {
           "eng": "Commands in guides have a Copy button, starting with the Steam Deck installer"
         },
         "href": "/guides/steam-deck"
