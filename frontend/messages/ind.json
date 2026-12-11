@@ -1790,7 +1790,11 @@
     "makeMine": "Atur karakterku",
     "seeSet": "Lihat set ini pada karakter",
     "onCharacter": "Pada karakter",
-    "look": "Tampilan"
+    "look": "Tampilan",
+    "tryOn": "Coba pakai",
+    "tryOnSaved": "Ditampilkan pada karakter tersimpanmu.",
+    "tryOnDefault": "Ditampilkan pada karakter awal game.",
+    "openStudio": "Buka di studio pakaian"
   },
   "look": {
     "skin": "Warna kulit",

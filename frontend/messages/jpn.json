@@ -2002,7 +2002,11 @@
     "makeMine": "マイキャラクターを設定",
     "seeSet": "このセットをキャラクターで見る",
     "onCharacter": "試着",
-    "look": "見た目"
+    "look": "見た目",
+    "tryOn": "試着",
+    "tryOnSaved": "保存したキャラクターに着せています。",
+    "tryOnDefault": "ゲーム初期のキャラクターに着せています。",
+    "openStudio": "コーデスタジオで開く"
   },
   "look": {
     "skin": "肌の色",

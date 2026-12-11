@@ -1790,7 +1790,11 @@
     "makeMine": "Configurar meu personagem",
     "seeSet": "Ver este conjunto no personagem",
     "onCharacter": "No personagem",
-    "look": "Visual"
+    "look": "Visual",
+    "tryOn": "Experimentar",
+    "tryOnSaved": "Mostrado no seu personagem salvo.",
+    "tryOnDefault": "Mostrado no personagem inicial do jogo.",
+    "openStudio": "Abrir no estúdio de roupas"
   },
   "look": {
     "skin": "Tom de pele",

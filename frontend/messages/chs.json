@@ -1790,7 +1790,11 @@
     "makeMine": "设置我的角色",
     "seeSet": "在角色身上查看这套套装",
     "onCharacter": "上身效果",
-    "look": "外观"
+    "look": "外观",
+    "tryOn": "试穿",
+    "tryOnSaved": "展示在你保存的角色身上。",
+    "tryOnDefault": "展示在游戏初始角色身上。",
+    "openStudio": "在搭配工作室中打开"
   },
   "look": {
     "skin": "肤色",

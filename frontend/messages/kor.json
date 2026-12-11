@@ -1790,7 +1790,11 @@
     "makeMine": "내 캐릭터 설정",
     "seeSet": "이 세트를 캐릭터에 입혀 보기",
     "onCharacter": "캐릭터에 입히기",
-    "look": "외형"
+    "look": "외형",
+    "tryOn": "입어 보기",
+    "tryOnSaved": "저장한 캐릭터에 입혀 보여 줍니다.",
+    "tryOnDefault": "게임 기본 캐릭터에 입혀 보여 줍니다.",
+    "openStudio": "코디 스튜디오에서 열기"
   },
   "look": {
     "skin": "피부색",

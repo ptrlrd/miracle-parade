@@ -1790,7 +1790,11 @@
     "makeMine": "Meine Figur einrichten",
     "seeSet": "Dieses Set an der Figur ansehen",
     "onCharacter": "An der Figur",
-    "look": "Aussehen"
+    "look": "Aussehen",
+    "tryOn": "Anprobieren",
+    "tryOnSaved": "Gezeigt an deinem gespeicherten Charakter.",
+    "tryOnDefault": "Gezeigt am Startcharakter des Spiels.",
+    "openStudio": "Im Outfit-Studio öffnen"
   },
   "look": {
     "skin": "Hautfarbe",

@@ -2002,7 +2002,11 @@
     "makeMine": "Set up my character",
     "seeSet": "See this set on the character",
     "onCharacter": "On the character",
-    "look": "Look"
+    "look": "Look",
+    "tryOn": "Try it on",
+    "tryOnSaved": "Shown on your saved character.",
+    "tryOnDefault": "Shown on the game's starting character.",
+    "openStudio": "Open in the outfit studio"
   },
   "look": {
     "skin": "Skin tone",
