@@ -1,0 +1,118 @@
+import pytest
+from sqlalchemy import select
+
+from app.models import CodeReport, Dataset
+from app.services import code_reports, notify
+
+BASE = "/api/editor/codes"
+
+
+@pytest.fixture()
+def codes(db):
+    db.add(
+        Dataset(
+            key="redeem-codes",
+            data={
+                "title": {"eng": "Redeem codes"},
+                "sections": [
+                    {
+                        "id": "codes",
+                        "columns": [{"key": "code", "label": {"eng": "Code"}}],
+                        "rows": [{"code": "PTPLCOZYGIFT"}, {"code": "EB6BZW2FK4YV"}],
+                    }
+                ],
+            },
+        )
+    )
+    db.commit()
+
+
+@pytest.fixture()
+def sent(monkeypatch):
+    messages = []
+    monkeypatch.setattr(notify, "send", messages.append)
+    return messages
+
+
+def report(who, code, ip=None):
+    headers = {"X-Real-IP": ip} if ip else {}
+    return who.post(f"{BASE}/{code}/report", headers=headers)
+
+
+def test_anyone_reports_a_code_and_the_channel_hears_once(anon, db, codes, sent):
+    done = report(anon, "ptplcozygift", ip="10.0.0.1")
+    assert done.status_code == 200, done.text
+    assert done.json() == {"reported": "PTPLCOZYGIFT"}
+    stored = db.scalars(select(CodeReport)).one()
+    assert stored.code == "PTPLCOZYGIFT"
+    assert stored.reporter_hash == code_reports.reporter_hash("ip:10.0.0.1")
+    assert "10.0.0.1" not in stored.reporter_hash
+    assert report(anon, "PTPLCOZYGIFT", ip="10.0.0.2").status_code == 200
+    assert len(sent) == 1
+    assert "`PTPLCOZYGIFT`" in sent[0]["content"]
+    assert sent[0]["content"].endswith("http://frontend.test/account#code-reports")
+    assert sent[0]["allowed_mentions"] == {"parse": []}
+
+
+def test_a_visitor_reports_a_code_once(anon, login, codes, sent):
+    assert report(anon, "PTPLCOZYGIFT", ip="10.0.0.1").status_code == 200
+    again = report(anon, "PTPLCOZYGIFT", ip="10.0.0.1")
+    assert again.status_code == 409
+    member = login("member")
+    assert report(member, "PTPLCOZYGIFT").status_code == 200
+    assert report(member, "PTPLCOZYGIFT").status_code == 409
+
+
+def test_unknown_codes_are_not_found(anon, db, codes, sent):
+    assert report(anon, "NOSUCHCODE", ip="10.0.0.1").status_code == 404
+    assert report(anon, "BAD-CODE", ip="10.0.0.1").status_code == 422
+    assert db.scalars(select(CodeReport)).all() == [] and sent == []
+
+
+def test_unknown_codes_are_not_found_without_the_dataset(anon, sent):
+    assert report(anon, "PTPLCOZYGIFT", ip="10.0.0.1").status_code == 404
+
+
+def test_signed_in_reports_need_the_csrf_token(login, codes, sent):
+    member = login("member")
+    refused = member.client.post(f"{BASE}/PTPLCOZYGIFT/report")
+    assert refused.status_code == 403
+
+
+def test_code_reports_are_rate_limited(anon, codes, sent, monkeypatch):
+    monkeypatch.setattr(code_reports, "REPORTS_PER_MINUTE", 1)
+    assert report(anon, "PTPLCOZYGIFT", ip="10.0.0.9").status_code == 200
+    limited = report(anon, "EB6BZW2FK4YV", ip="10.0.0.9")
+    assert limited.status_code == 429 and limited.headers["retry-after"]
+    assert report(anon, "EB6BZW2FK4YV", ip="10.0.0.8").status_code == 200
+
+
+def test_admins_see_counts_and_clear_a_code(anon, login, codes, sent):
+    for ip in ("10.0.0.1", "10.0.0.2", "10.0.0.3"):
+        report(anon, "PTPLCOZYGIFT", ip=ip)
+    report(anon, "EB6BZW2FK4YV", ip="10.0.0.4")
+    admin = login("admin", "boss")
+    listed = admin.get(f"{BASE}/reports")
+    assert listed.status_code == 200, listed.text
+    rows = listed.json()["codes"]
+    assert {row["code"]: row["reports"] for row in rows} == {
+        "PTPLCOZYGIFT": 3,
+        "EB6BZW2FK4YV": 1,
+    }
+    assert rows[0]["code"] == "EB6BZW2FK4YV" and all(row["lastReportedAt"] for row in rows)
+
+    cleared = admin.post(f"{BASE}/PTPLCOZYGIFT/reports/clear")
+    assert cleared.status_code == 200 and cleared.json() == {"cleared": "PTPLCOZYGIFT"}
+    assert [row["code"] for row in admin.get(f"{BASE}/reports").json()["codes"]] == ["EB6BZW2FK4YV"]
+    assert admin.post(f"{BASE}/PTPLCOZYGIFT/reports/clear").status_code == 404
+    assert report(anon, "PTPLCOZYGIFT", ip="10.0.0.1").status_code == 200
+
+
+def test_only_admins_list_and_clear_code_reports(anon, login, make_bot, codes, sent):
+    report(anon, "PTPLCOZYGIFT", ip="10.0.0.1")
+    clear = f"{BASE}/PTPLCOZYGIFT/reports/clear"
+    assert anon.get(f"{BASE}/reports").status_code == 401
+    assert anon.post(clear).status_code == 401
+    for who in (login("member"), login("editor"), make_bot(role="admin")):
+        assert who.get(f"{BASE}/reports").status_code == 403
+        assert who.post(clear).status_code == 403

@@ -466,3 +466,13 @@ class BotReport(Base):
     reported_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
+
+
+class CodeReport(Base):
+    __tablename__ = "code_reports"
+    __table_args__ = (UniqueConstraint("code", "reporter_hash", name="uq_code_reports_reporter"),)
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=_uuid)
+    code: Mapped[str] = mapped_column(Text, index=True)
+    reporter_hash: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))

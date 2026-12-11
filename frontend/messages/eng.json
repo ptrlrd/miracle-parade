@@ -169,7 +169,8 @@
       "account": "Account",
       "admin": "Site stats",
       "market": "Market",
-      "trixie-log": "Trixie log"
+      "trixie-log": "Trixie log",
+      "code-reports": "Code reports"
     },
     "collectionLead": "Everything you have marked as found, out of everything listed on the site. Tap a section to see what you have found in it.",
     "collectionFilter": "Filter by name",
@@ -306,6 +307,18 @@
       },
       "reportedAt": "Reported {time}",
       "handledAt": "Handled {time}"
+    },
+    "codeReports": {
+      "title": "Code reports",
+      "lead": "Redeem codes visitors say no longer work.",
+      "empty": "No open code reports.",
+      "loading": "Loading the reports…",
+      "failed": "The reports could not be loaded.",
+      "code": "Code",
+      "reports": "Reports",
+      "last": "Last reported",
+      "handled": "Mark handled",
+      "handleFailed": "Could not mark it handled. Try again."
     }
   },
   "news": {
@@ -2952,6 +2965,14 @@
       "expired": "Expired",
       "claimed": "Fully claimed"
     },
-    "noDate": "Not known"
+    "noDate": "Not known",
+    "have": "Have it",
+    "haveLabel": "I have redeemed {code}",
+    "reportHead": "Not working?",
+    "report": "Doesn't work",
+    "reportLabel": "Report that {code} doesn't work",
+    "reported": "Reported, thanks",
+    "reportSlow": "Too many reports. Try again later.",
+    "reportFailed": "Couldn't send. Try again."
   }
 }

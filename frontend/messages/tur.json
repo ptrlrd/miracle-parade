@@ -66,7 +66,8 @@
       "collection": "Koleksiyon",
       "planet": "Gezegenim",
       "character": "Karakterim",
-      "account": "Hesap"
+      "account": "Hesap",
+      "code-reports": "Kod bildirimleri"
     },
     "collectionLead": "Sitede listelenen her şeyin içinden bulundu olarak işaretlediklerin. Bir bölümde neler bulduğunu görmek için ona dokun.",
     "collectionFilter": "Ada göre filtrele",
@@ -94,6 +95,18 @@
       "neighborNone": "Yok",
       "save": "Kaydet",
       "saved": "Kaydedildi."
+    },
+    "codeReports": {
+      "title": "Kod bildirimleri",
+      "lead": "Ziyaretçilerin artık çalışmadığını söylediği kodlar.",
+      "empty": "Açık kod bildirimi yok.",
+      "loading": "Bildirimler yükleniyor…",
+      "failed": "Bildirimler yüklenemedi.",
+      "code": "Kod",
+      "reports": "Bildirim",
+      "last": "Son bildirim",
+      "handled": "Çözüldü olarak işaretle",
+      "handleFailed": "İşaretlenemedi. Tekrar dene."
     }
   },
   "news": {
@@ -2739,6 +2752,14 @@
       "expired": "Süresi doldu",
       "claimed": "Tükendi"
     },
-    "noDate": "Bilinmiyor"
+    "noDate": "Bilinmiyor",
+    "have": "Kullandım",
+    "haveLabel": "{code} kodunu kullandım",
+    "reportHead": "Çalışmıyor mu?",
+    "report": "Çalışmıyor",
+    "reportLabel": "{code} kodunun çalışmadığını bildir",
+    "reported": "Bildirildi, teşekkürler",
+    "reportSlow": "Çok fazla bildirim. Daha sonra tekrar dene.",
+    "reportFailed": "Gönderilemedi. Tekrar dene."
   }
 }

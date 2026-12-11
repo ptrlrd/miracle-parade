@@ -66,7 +66,8 @@
       "collection": "Sammlung",
       "planet": "Mein Planet",
       "character": "Meine Figur",
-      "account": "Konto"
+      "account": "Konto",
+      "code-reports": "Code-Meldungen"
     },
     "collectionLead": "Alles, was du als gefunden markiert hast, gemessen an allem, was auf der Seite steht. Tippe auf einen Bereich, um deine Funde darin zu sehen.",
     "collectionFilter": "Nach Namen filtern",
@@ -94,6 +95,18 @@
       "neighborNone": "Keiner",
       "save": "Speichern",
       "saved": "Gespeichert."
+    },
+    "codeReports": {
+      "title": "Code-Meldungen",
+      "lead": "Codes, die laut Besuchern nicht mehr gehen.",
+      "empty": "Keine offenen Code-Meldungen.",
+      "loading": "Meldungen werden geladen…",
+      "failed": "Die Meldungen konnten nicht geladen werden.",
+      "code": "Code",
+      "reports": "Meldungen",
+      "last": "Zuletzt gemeldet",
+      "handled": "Als erledigt markieren",
+      "handleFailed": "Konnte nicht markiert werden. Versuch es erneut."
     }
   },
   "news": {
@@ -2739,6 +2752,14 @@
       "expired": "Abgelaufen",
       "claimed": "Vergriffen"
     },
-    "noDate": "Nicht bekannt"
+    "noDate": "Nicht bekannt",
+    "have": "Habe ich",
+    "haveLabel": "Ich habe {code} eingelöst",
+    "reportHead": "Geht nicht?",
+    "report": "Geht nicht",
+    "reportLabel": "Melden, dass {code} nicht geht",
+    "reported": "Gemeldet, danke",
+    "reportSlow": "Zu viele Meldungen. Versuch es später.",
+    "reportFailed": "Senden fehlgeschlagen. Versuch es erneut."
   }
 }

@@ -66,7 +66,8 @@
       "collection": "Collezione",
       "planet": "Il mio pianeta",
       "character": "Il mio personaggio",
-      "account": "Account"
+      "account": "Account",
+      "code-reports": "Codici segnalati"
     },
     "collectionLead": "Tutto ciò che hai segnato come trovato, sul totale di ciò che è elencato nel sito. Tocca una sezione per vedere cosa hai trovato lì.",
     "collectionFilter": "Filtra per nome",
@@ -94,6 +95,18 @@
       "neighborNone": "Nessuno",
       "save": "Salva",
       "saved": "Salvato."
+    },
+    "codeReports": {
+      "title": "Codici segnalati",
+      "lead": "Codici che i visitatori dicono non funzionare più.",
+      "empty": "Nessuna segnalazione aperta.",
+      "loading": "Caricamento segnalazioni…",
+      "failed": "Impossibile caricare le segnalazioni.",
+      "code": "Codice",
+      "reports": "Segnalazioni",
+      "last": "Ultima segnalazione",
+      "handled": "Segna come gestito",
+      "handleFailed": "Impossibile segnare come gestito. Riprova."
     }
   },
   "news": {
@@ -2739,6 +2752,14 @@
       "expired": "Scaduto",
       "claimed": "Esaurito"
     },
-    "noDate": "Non noto"
+    "noDate": "Non noto",
+    "have": "Usato",
+    "haveLabel": "Ho riscattato {code}",
+    "reportHead": "Non va?",
+    "report": "Non funziona",
+    "reportLabel": "Segnala che {code} non funziona",
+    "reported": "Segnalato, grazie",
+    "reportSlow": "Troppe segnalazioni. Riprova più tardi.",
+    "reportFailed": "Invio non riuscito. Riprova."
   }
 }

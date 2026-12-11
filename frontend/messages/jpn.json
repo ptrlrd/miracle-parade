@@ -169,7 +169,8 @@
       "account": "アカウント",
       "admin": "サイト統計",
       "market": "マーケット",
-      "trixie-log": "トリクシーのログ"
+      "trixie-log": "トリクシーのログ",
+      "code-reports": "コード報告"
     },
     "collectionLead": "サイトに掲載されているすべてのうち、「見つけた」とマークしたものです。セクションをタップすると、そこで見つけたものを表示します。",
     "collectionFilter": "名前で絞り込む",
@@ -306,6 +307,18 @@
       },
       "reportedAt": "報告 {time}",
       "handledAt": "対応 {time}"
+    },
+    "codeReports": {
+      "title": "コード報告",
+      "lead": "使えなくなったと報告されたコード。",
+      "empty": "未対応のコード報告はありません。",
+      "loading": "報告を読み込み中…",
+      "failed": "報告を読み込めませんでした。",
+      "code": "コード",
+      "reports": "報告数",
+      "last": "最終報告",
+      "handled": "対応済みにする",
+      "handleFailed": "対応済みにできませんでした。もう一度お試しください。"
     }
   },
   "news": {
@@ -2952,6 +2965,14 @@
       "expired": "期限切れ",
       "claimed": "配布終了"
     },
-    "noDate": "不明"
+    "noDate": "不明",
+    "have": "交換済み",
+    "haveLabel": "{code} を交換済み",
+    "reportHead": "使えない？",
+    "report": "使えない",
+    "reportLabel": "{code} が使えないと報告",
+    "reported": "報告しました、ありがとう",
+    "reportSlow": "報告が多すぎます。後でもう一度お試しください。",
+    "reportFailed": "送信できませんでした。もう一度お試しください。"
   }
 }

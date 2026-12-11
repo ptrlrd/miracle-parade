@@ -66,7 +66,8 @@
       "collection": "Collection",
       "planet": "Ma planète",
       "character": "Mon personnage",
-      "account": "Compte"
+      "account": "Compte",
+      "code-reports": "Codes signalés"
     },
     "collectionLead": "Tout ce que tu as marqué comme trouvé, sur tout ce que le site répertorie. Touche une section pour voir ce que tu y as trouvé.",
     "collectionFilter": "Filtrer par nom",
@@ -94,6 +95,18 @@
       "neighborNone": "Aucun",
       "save": "Enregistrer",
       "saved": "Enregistré."
+    },
+    "codeReports": {
+      "title": "Codes signalés",
+      "lead": "Codes que les visiteurs disent hors service.",
+      "empty": "Aucun code signalé en attente.",
+      "loading": "Chargement des signalements…",
+      "failed": "Impossible de charger les signalements.",
+      "code": "Code",
+      "reports": "Signalements",
+      "last": "Dernier signalement",
+      "handled": "Marquer comme traité",
+      "handleFailed": "Impossible de marquer comme traité. Réessaie."
     }
   },
   "news": {
@@ -2739,6 +2752,14 @@
       "expired": "Expiré",
       "claimed": "Épuisé"
     },
-    "noDate": "Inconnu"
+    "noDate": "Inconnu",
+    "have": "Utilisé",
+    "haveLabel": "J'ai utilisé {code}",
+    "reportHead": "Ne marche pas ?",
+    "report": "Ne marche pas",
+    "reportLabel": "Signaler que {code} ne marche pas",
+    "reported": "Signalé, merci",
+    "reportSlow": "Trop de signalements. Réessaie plus tard.",
+    "reportFailed": "Échec de l'envoi. Réessaie."
   }
 }

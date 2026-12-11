@@ -66,7 +66,8 @@
       "collection": "Bộ sưu tập",
       "planet": "Hành tinh của tôi",
       "character": "Nhân vật của tôi",
-      "account": "Tài khoản"
+      "account": "Tài khoản",
+      "code-reports": "Báo cáo mã"
     },
     "collectionLead": "Mọi thứ bạn đã đánh dấu là đã tìm thấy, so với tất cả những gì có trên trang. Chạm vào một mục để xem bạn đã tìm thấy gì trong đó.",
     "collectionFilter": "Lọc theo tên",
@@ -94,6 +95,18 @@
       "neighborNone": "Không có",
       "save": "Lưu",
       "saved": "Đã lưu."
+    },
+    "codeReports": {
+      "title": "Báo cáo mã",
+      "lead": "Các mã mà khách báo là không còn dùng được.",
+      "empty": "Không có báo cáo mã nào đang mở.",
+      "loading": "Đang tải báo cáo…",
+      "failed": "Không tải được báo cáo.",
+      "code": "Mã",
+      "reports": "Số báo cáo",
+      "last": "Báo cáo gần nhất",
+      "handled": "Đánh dấu đã xử lý",
+      "handleFailed": "Không đánh dấu được. Hãy thử lại."
     }
   },
   "news": {
@@ -2739,6 +2752,14 @@
       "expired": "Hết hạn",
       "claimed": "Đã hết"
     },
-    "noDate": "Chưa rõ"
+    "noDate": "Chưa rõ",
+    "have": "Đã dùng",
+    "haveLabel": "Tôi đã đổi {code}",
+    "reportHead": "Không dùng được?",
+    "report": "Không dùng được",
+    "reportLabel": "Báo {code} không dùng được",
+    "reported": "Đã báo, cảm ơn",
+    "reportSlow": "Báo quá nhiều. Hãy thử lại sau.",
+    "reportFailed": "Không gửi được. Hãy thử lại."
   }
 }
