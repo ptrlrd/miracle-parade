@@ -552,6 +552,12 @@ export interface ReportedListing {
   reports: { reason: MarketReportReason; note: string; createdAt: string }[];
 }
 
+export interface ReportedCode {
+  code: string;
+  reports: number;
+  lastReportedAt: string;
+}
+
 const MARKET_TOKEN_HEADER = "x-market-token";
 
 function marketToken(token: string): Record<string, string> {
@@ -592,6 +598,10 @@ export const editorApi = {
       "POST",
       `/api/editor/market/listings/${enc(listingId)}/dismiss-reports`,
     ),
+  reportCode: (code: string) => call<{ reported: string }>("POST", `/api/editor/codes/${enc(code)}/report`),
+  codeReports: () => call<{ codes: ReportedCode[] }>("GET", "/api/editor/codes/reports"),
+  clearCodeReports: (code: string) =>
+    call<{ cleared: string }>("POST", `/api/editor/codes/${enc(code)}/reports/clear`),
   removeMarketListing: (listingId: string) =>
     call<{ removed: string }>("POST", `/api/editor/market/listings/${enc(listingId)}/remove`),
   friendCards: (params: { server?: string; galaxy?: string } = {}) =>

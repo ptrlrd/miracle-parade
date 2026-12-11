@@ -66,7 +66,8 @@
       "collection": "收集",
       "planet": "我的星球",
       "character": "我的角色",
-      "account": "帳號"
+      "account": "帳號",
+      "code-reports": "兌換碼回報"
     },
     "collectionLead": "你標記為已找到的所有項目，相對於網站上列出的全部項目。點一下分類，就能看到你在其中找到了什麼。",
     "collectionFilter": "依名稱篩選",
@@ -94,6 +95,18 @@
       "neighborNone": "無",
       "save": "儲存",
       "saved": "已儲存。"
+    },
+    "codeReports": {
+      "title": "兌換碼回報",
+      "lead": "訪客回報已失效的兌換碼。",
+      "empty": "沒有待處理的兌換碼回報。",
+      "loading": "正在載入回報…",
+      "failed": "無法載入回報。",
+      "code": "兌換碼",
+      "reports": "回報數",
+      "last": "最近回報",
+      "handled": "標為已處理",
+      "handleFailed": "無法標為已處理，請重試。"
     }
   },
   "news": {
@@ -2739,6 +2752,14 @@
       "expired": "已過期",
       "claimed": "已領完"
     },
-    "noDate": "未知"
+    "noDate": "未知",
+    "have": "已兌換",
+    "haveLabel": "我已兌換 {code}",
+    "reportHead": "失效？",
+    "report": "不能用",
+    "reportLabel": "回報 {code} 不能用",
+    "reported": "已回報，謝謝",
+    "reportSlow": "回報太多，請稍後再試。",
+    "reportFailed": "傳送失敗，請重試。"
   }
 }

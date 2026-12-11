@@ -66,7 +66,8 @@
       "collection": "Koleksi",
       "planet": "Planetku",
       "character": "Karakterku",
-      "account": "Akun"
+      "account": "Akun",
+      "code-reports": "Laporan kode"
     },
     "collectionLead": "Semua yang sudah kamu tandai ditemukan, dari semua yang terdaftar di situs. Ketuk satu bagian untuk melihat apa saja yang sudah kamu temukan di sana.",
     "collectionFilter": "Saring menurut nama",
@@ -94,6 +95,18 @@
       "neighborNone": "Tidak ada",
       "save": "Simpan",
       "saved": "Tersimpan."
+    },
+    "codeReports": {
+      "title": "Laporan kode",
+      "lead": "Kode yang menurut pengunjung sudah tidak berlaku.",
+      "empty": "Tidak ada laporan kode terbuka.",
+      "loading": "Memuat laporan…",
+      "failed": "Laporan tidak dapat dimuat.",
+      "code": "Kode",
+      "reports": "Laporan",
+      "last": "Terakhir dilaporkan",
+      "handled": "Tandai selesai",
+      "handleFailed": "Gagal menandai selesai. Coba lagi."
     }
   },
   "news": {
@@ -2739,6 +2752,14 @@
       "expired": "Kedaluwarsa",
       "claimed": "Sudah habis"
     },
-    "noDate": "Tidak diketahui"
+    "noDate": "Tidak diketahui",
+    "have": "Sudah",
+    "haveLabel": "Saya sudah menukar {code}",
+    "reportHead": "Tidak berlaku?",
+    "report": "Tidak berlaku",
+    "reportLabel": "Laporkan bahwa {code} tidak berlaku",
+    "reported": "Dilaporkan, terima kasih",
+    "reportSlow": "Terlalu banyak laporan. Coba lagi nanti.",
+    "reportFailed": "Gagal mengirim. Coba lagi."
   }
 }

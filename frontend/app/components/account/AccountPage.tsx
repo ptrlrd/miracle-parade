@@ -13,6 +13,7 @@ import type { Wardrobe } from "@/app/components/character/PiecePicker";
 import { MyCharacterPanel } from "./MyCharacterPanel";
 import { AskLogPanel } from "./AskLogPanel";
 import { AskStatsPanel } from "./AskStatsPanel";
+import { CodeReportsPanel } from "./CodeReportsPanel";
 import { MarketAdminPanel } from "./MarketAdminPanel";
 import { PlayerForm } from "./PlayerForm";
 import { SiteStatsPanel } from "./SiteStatsPanel";
@@ -26,7 +27,9 @@ const TABS = ["collection", "planet", "character", "account"] as const;
 const ADMIN_TAB = "admin";
 const MARKET_TAB = "market";
 const TRIXIE_TAB = "trixie-log";
-type Tab = (typeof TABS)[number] | typeof ADMIN_TAB | typeof MARKET_TAB | typeof TRIXIE_TAB;
+const CODES_TAB = "code-reports";
+const ADMIN_TABS = [ADMIN_TAB, MARKET_TAB, TRIXIE_TAB, CODES_TAB] as const;
+type Tab = (typeof TABS)[number] | (typeof ADMIN_TABS)[number];
 
 function subscribeHash(onChange: () => void): () => void {
   window.addEventListener("hashchange", onChange);
@@ -52,7 +55,7 @@ export function AccountPage({
   const [leaving, setLeaving] = useState(false);
   const hash = useSyncExternalStore(subscribeHash, readHash, () => "");
   const me = account.status === "signedIn" ? account.me : null;
-  const tabs: readonly Tab[] = me?.user.role === "admin" ? [...TABS, ADMIN_TAB, MARKET_TAB, TRIXIE_TAB] : TABS;
+  const tabs: readonly Tab[] = me?.user.role === "admin" ? [...TABS, ...ADMIN_TABS] : TABS;
   const tab: Tab = (tabs as readonly string[]).includes(hash) ? (hash as Tab) : "collection";
   const isAdmin = me?.user.role === "admin";
   const [openReports, setOpenReports] = useState(0);
@@ -201,6 +204,7 @@ export function AccountPage({
                 </div>
               )}
               {tab === MARKET_TAB && <MarketAdminPanel />}
+              {tab === CODES_TAB && <CodeReportsPanel />}
             </div>
           </>
         )}

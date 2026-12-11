@@ -155,6 +155,14 @@ def market_report_message(report: dict[str, Any], frontend_url: str) -> dict[str
     return {"content": "\n".join(lines), "allowed_mentions": {"parse": []}}
 
 
+def code_report_message(code: str, frontend_url: str) -> dict[str, Any]:
+    lines = [
+        f"Redeem code reported as not working: `{_plain(code, 40)}`.",
+        f"Review: {frontend_url.rstrip('/')}/account#code-reports",
+    ]
+    return {"content": "\n".join(lines), "allowed_mentions": {"parse": []}}
+
+
 def _post(url: str, payload: dict[str, Any], channel: str) -> None:
     if not url:
         return

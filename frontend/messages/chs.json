@@ -66,7 +66,8 @@
       "collection": "收集",
       "planet": "我的星球",
       "character": "我的角色",
-      "account": "账号"
+      "account": "账号",
+      "code-reports": "兑换码报告"
     },
     "collectionLead": "你标记为已找到的全部内容，占本站所列全部内容的比例。点按某个分区，查看你在其中找到了什么。",
     "collectionFilter": "按名称筛选",
@@ -94,6 +95,18 @@
       "neighborNone": "无",
       "save": "保存",
       "saved": "已保存。"
+    },
+    "codeReports": {
+      "title": "兑换码报告",
+      "lead": "访客反映已失效的兑换码。",
+      "empty": "没有待处理的兑换码报告。",
+      "loading": "正在加载报告…",
+      "failed": "无法加载报告。",
+      "code": "兑换码",
+      "reports": "报告数",
+      "last": "最近报告",
+      "handled": "标为已处理",
+      "handleFailed": "无法标为已处理，请重试。"
     }
   },
   "news": {
@@ -2739,6 +2752,14 @@
       "expired": "已过期",
       "claimed": "已领完"
     },
-    "noDate": "未知"
+    "noDate": "未知",
+    "have": "已兑换",
+    "haveLabel": "我已兑换 {code}",
+    "reportHead": "失效？",
+    "report": "不能用",
+    "reportLabel": "报告 {code} 不能用",
+    "reported": "已报告，谢谢",
+    "reportSlow": "报告太多，请稍后再试。",
+    "reportFailed": "发送失败，请重试。"
   }
 }

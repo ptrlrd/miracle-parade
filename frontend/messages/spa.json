@@ -66,7 +66,8 @@
       "collection": "Colección",
       "planet": "Mi planeta",
       "character": "Mi personaje",
-      "account": "Cuenta"
+      "account": "Cuenta",
+      "code-reports": "Códigos reportados"
     },
     "collectionLead": "Todo lo que has marcado como encontrado, del total que aparece en el sitio. Toca una sección para ver lo que has encontrado en ella.",
     "collectionFilter": "Filtrar por nombre",
@@ -94,6 +95,18 @@
       "neighborNone": "Ninguno",
       "save": "Guardar",
       "saved": "Guardado."
+    },
+    "codeReports": {
+      "title": "Códigos reportados",
+      "lead": "Códigos que los visitantes dicen que ya no funcionan.",
+      "empty": "No hay códigos reportados pendientes.",
+      "loading": "Cargando los avisos…",
+      "failed": "No se pudieron cargar los avisos.",
+      "code": "Código",
+      "reports": "Avisos",
+      "last": "Último aviso",
+      "handled": "Marcar como resuelto",
+      "handleFailed": "No se pudo marcar. Inténtalo de nuevo."
     }
   },
   "news": {
@@ -2739,6 +2752,14 @@
       "expired": "Caducado",
       "claimed": "Agotado"
     },
-    "noDate": "No se sabe"
+    "noDate": "No se sabe",
+    "have": "Ya lo usé",
+    "haveLabel": "Ya canjeé {code}",
+    "reportHead": "¿No funciona?",
+    "report": "No funciona",
+    "reportLabel": "Avisar que {code} no funciona",
+    "reported": "Avisado, gracias",
+    "reportSlow": "Demasiados avisos. Inténtalo más tarde.",
+    "reportFailed": "No se pudo enviar. Inténtalo de nuevo."
   }
 }
