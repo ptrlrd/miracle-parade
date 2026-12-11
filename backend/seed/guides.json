@@ -108,6 +108,24 @@
       "game": {
         "category": "events"
       }
+    },
+    {
+      "key": "guide.radiant-creatures",
+      "kind": "guide",
+      "visibility": "public",
+      "slug": "radiant-creatures",
+      "name": {
+        "eng": "Radiant Creatures in Petit Planet: What We Know and How to Help Find the Catch Rate"
+      },
+      "description": {
+        "eng": "What Radiant fish, bugs and shore creatures are, what is still unknown, and how to keep a catch tally that helps work out the rate."
+      },
+      "notes": {
+        "eng": "A Radiant creature is a glowing version of a fish, bug or shore creature. You know you caught one when the catch message opens with \"A better ecosystem has given creatures a new radiant glow!\"\n\nNobody has published the odds of getting one, and we have not found them either. This page lists what is known, what is not, and how you can help us work out the catch rate by keeping a simple tally.\n\n## What we know\n\n- **Any creature you can catch can be Radiant.** Every fish, bug and shore creature in the game has a Radiant version, from a [Goldfish](/gallery/goldfish) or [Sardine](/gallery/sardine) to a [Thorny Oyster](/gallery/thorny-oyster).\n- **It is the same creature with a glow.** A Radiant Goldfish is still a Goldfish, not a separate species.\n- **You can cook one, but the game asks first.** Before a Radiant creature goes into a dish you get a confirmation prompt, so you will not use one by accident.\n- **Displays can swap them in.** Next to the option that replaces a displayed creature with a larger one, there is an option that replaces it with a Radiant copy from your Backpack.\n- **They may be worth more.** The game hints that a Radiant creature is more valuable, but we have not confirmed whether it sells for more than a normal one.\n\n## What we do not know yet\n\n- **The catch rate.** How often a catch turns out Radiant.\n- **What raises it.** The catch message credits a better ecosystem, but nobody has shown that planet growth, decorations, weather, your tool or the islet you fish on changes the odds.\n- **Whether there is a daily limit.**\n- **The sell price.** How a Radiant compares with a normal copy of the same creature and star quality.\n- **Omnidex credit.** Whether a Radiant counts separately in the Omnidex or the donation book.\n\n## Help us find the rate\n\nA rate needs a lot of catches counted the same way. If you keep a tally while you play and send it to us, we will add it to the running totals on this page.\n\n### What to write down\n\nFor each session, note:\n\n| What | Example |\n|---|---|\n| Creature, or the group if you catch a mix | Sardine, or \"any fish\" |\n| Where | Home planet beach, or the islet's name |\n| Tool | Fishing Rod |\n| Weather and time of day | Sunny, evening |\n| How many you caught in total | 150 |\n| How many of those were Radiant | 1 |\n| Date and server | December 10, America |\n\n### How to count\n\n- **Count every catch**, not only the Radiant ones. The total is what turns a lucky moment into a rate.\n- **Send sessions with no Radiant too.** \"200 caught, 0 Radiant\" is just as useful as a hit. If people only report when they get lucky, the rate comes out far too high.\n- **Keep one session to one place and one tool** if you can, so we can compare spots and tools later.\n- **Round numbers are fine.** An honest estimate of the total beats no report.\n\n### Where to send it\n\nPost your tally in our Discord (the invite is at the bottom of every page), or on the [Questions board](/tools/questions). A short line is enough, for example: \"Sardine, home beach, Fishing Rod, sunny, 150 caught, 1 Radiant, Dec 10, America.\"\n\n## Side tests worth doing\n\nIf you catch a Radiant and want to help further:\n\n- **Sell test.** Sell a Radiant and a normal copy of the same creature at the same star quality and compare what you get.\n- **Omnidex test.** Check whether the Radiant shows up as its own entry or adds anything to the creature's page.\n- **Display test.** Note where the \"replace with Radiant\" option appears for you.\n\n## Community tally\n\nNo tallies yet. Totals by group (fish, bugs, shore creatures) will appear here as reports come in.\n\n## More\n\n- The [Gallery](/gallery) has every catchable creature, where it lives and what it sells for.\n- The [Catching](/data/catching) table covers catch timing and creature kinds.\n- The [Creature sizes](/data/creature-sizes) table lists how big each creature can grow.\n- [How to make Dough fast](/guides/how-to-make-dough-fast) covers what is worth selling."
+      },
+      "game": {
+        "category": "collecting"
+      }
     }
   ],
   "datasets": {
