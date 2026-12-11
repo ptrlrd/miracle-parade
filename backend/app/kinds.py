@@ -98,7 +98,7 @@ CLOTHING_CATEGORIES = (
     "face",
     "other",
 )
-ITEM_CATEGORIES = ("tool", "consumable", "farming", "gift-box", "blueprint", "other")
+ITEM_CATEGORIES = ("tool", "consumable", "farming", "gift-box", "blueprint", "story", "other")
 ISLET_TYPES = (
     "ore",
     "crop",

@@ -318,6 +318,7 @@
     "farming": "อุปกรณ์การเกษตร",
     "gift-box": "กล่องของขวัญ",
     "blueprint": "พิมพ์เขียว",
+    "story": "ไอเทมเนื้อเรื่อง",
     "other": "อื่นๆ"
   },
   "isletType": {
@@ -795,6 +796,7 @@
         "farming": "<b>{name}</b> เป็นอุปกรณ์เพาะปลูกใน <i>Petit Planet</i>",
         "gift-box": "<b>{name}</b> เป็นกล่องของขวัญใน <i>Petit Planet</i>",
         "blueprint": "<b>{name}</b> เป็นพิมพ์เขียวปาร์ตี้ใน <i>Petit Planet</i>",
+        "story": "<b>{name}</b> เป็นไอเทมเนื้อเรื่องใน <i>Petit Planet</i> ที่ใช้ในภารกิจ",
         "other": "<b>{name}</b> เป็นไอเทมใน <i>Petit Planet</i>"
       },
       "islet": {

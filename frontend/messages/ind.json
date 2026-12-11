@@ -318,6 +318,7 @@
     "farming": "Perlengkapan bertani",
     "gift-box": "Kotak hadiah",
     "blueprint": "Cetak biru",
+    "story": "Item cerita",
     "other": "Lainnya"
   },
   "isletType": {
@@ -795,6 +796,7 @@
         "farming": "<b>{name}</b> adalah perlengkapan bertani di <i>Petit Planet</i>.",
         "gift-box": "<b>{name}</b> adalah kotak hadiah di <i>Petit Planet</i>.",
         "blueprint": "<b>{name}</b> adalah cetak biru pesta di <i>Petit Planet</i>.",
+        "story": "<b>{name}</b> adalah item cerita di <i>Petit Planet</i> yang digunakan dalam misi.",
         "other": "<b>{name}</b> adalah item di <i>Petit Planet</i>."
       },
       "islet": {

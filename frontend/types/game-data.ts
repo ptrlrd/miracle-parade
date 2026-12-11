@@ -302,6 +302,7 @@ export const ITEM_CATEGORIES = [
   "farming",
   "gift-box",
   "blueprint",
+  "story",
   "other",
 ] as const;
 export type ItemCategory = (typeof ITEM_CATEGORIES)[number];

@@ -318,6 +318,7 @@
     "farming": "Tarım malzemesi",
     "gift-box": "Hediye kutusu",
     "blueprint": "Plan",
+    "story": "Hikâye eşyası",
     "other": "Diğer"
   },
   "isletType": {
@@ -795,6 +796,7 @@
         "farming": "<b>{name}</b>, <i>Petit Planet</i> oyununda bir tarım malzemesidir.",
         "gift-box": "<b>{name}</b>, <i>Petit Planet</i> oyununda bir hediye kutusudur.",
         "blueprint": "<b>{name}</b>, <i>Petit Planet</i> oyununda bir parti planıdır.",
+        "story": "<b>{name}</b>, <i>Petit Planet</i> oyununda bir görevde kullanılan hikâye eşyasıdır.",
         "other": "<b>{name}</b>, <i>Petit Planet</i> oyununda bir eşyadır."
       },
       "islet": {

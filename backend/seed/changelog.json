@@ -6,6 +6,13 @@
       {
         "date": "2026-12-11",
         "title": {
+          "eng": "Story items from neighbor quests now have their own pages, under the new Story item category"
+        },
+        "href": "/items"
+      },
+      {
+        "date": "2026-12-11",
+        "title": {
           "eng": "New guide to the best food for Strength, with every meal effect and the dishes that trigger it"
         },
         "href": "/guides/best-food-for-strength"
