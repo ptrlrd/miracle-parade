@@ -274,7 +274,9 @@
     "viewAll": "ดูทั้งหมด",
     "allDay": "ตลอดทั้งวัน",
     "anySeason": "ทุกฤดูกาล",
-    "anyWeather": "ทุกสภาพอากาศ"
+    "anyWeather": "ทุกสภาพอากาศ",
+    "copyCode": "คัดลอก",
+    "codeCopied": "คัดลอกแล้ว"
   },
   "theme": {
     "label": "ธีม",

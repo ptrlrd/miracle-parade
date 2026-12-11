@@ -274,7 +274,9 @@
     "viewAll": "Tout voir",
     "allDay": "Toute la journée",
     "anySeason": "Toutes saisons",
-    "anyWeather": "Toutes météos"
+    "anyWeather": "Toutes météos",
+    "copyCode": "Copier",
+    "codeCopied": "Copié"
   },
   "theme": {
     "label": "Thème",

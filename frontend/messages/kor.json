@@ -274,7 +274,9 @@
     "viewAll": "모두 보기",
     "allDay": "하루 종일",
     "anySeason": "모든 계절",
-    "anyWeather": "모든 날씨"
+    "anyWeather": "모든 날씨",
+    "copyCode": "복사",
+    "codeCopied": "복사됨"
   },
   "theme": {
     "label": "테마",

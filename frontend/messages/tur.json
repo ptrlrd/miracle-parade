@@ -274,7 +274,9 @@
     "viewAll": "Tümünü gör",
     "allDay": "Tüm gün",
     "anySeason": "Her mevsim",
-    "anyWeather": "Her hava"
+    "anyWeather": "Her hava",
+    "copyCode": "Kopyala",
+    "codeCopied": "Kopyalandı"
   },
   "theme": {
     "label": "Tema",

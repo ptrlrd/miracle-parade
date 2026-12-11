@@ -384,7 +384,9 @@
       "common": "普通",
       "rare": "こだわり",
       "stellar": "ステラ"
-    }
+    },
+    "copyCode": "コピー",
+    "codeCopied": "コピーしました"
   },
   "theme": {
     "label": "テーマ",

@@ -486,7 +486,9 @@
     "viewAll": "View all",
     "allDay": "All day",
     "anySeason": "Any season",
-    "anyWeather": "Any weather"
+    "anyWeather": "Any weather",
+    "copyCode": "Copy",
+    "codeCopied": "Copied"
   },
   "theme": {
     "label": "Theme",

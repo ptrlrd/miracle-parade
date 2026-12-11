@@ -274,7 +274,9 @@
     "viewAll": "Смотреть все",
     "allDay": "Весь день",
     "anySeason": "Любой сезон",
-    "anyWeather": "Любая погода"
+    "anyWeather": "Любая погода",
+    "copyCode": "Копировать",
+    "codeCopied": "Скопировано"
   },
   "theme": {
     "label": "Тема",
