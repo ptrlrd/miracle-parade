@@ -28,7 +28,7 @@ import { getFormatter, getLocale, getMessages, getTranslations } from "next-intl
 import type { Messages } from "@/i18n/messages";
 import { BiggestCatch } from "@/app/components/entity/BiggestCatch";
 import { BannerArt } from "@/app/components/ui/BannerArt";
-import { BannerTryOn } from "./BannerTryOn";
+import { SetTryOn } from "./SetTryOn";
 import { FoundToggle } from "@/app/components/found";
 import { FieldValue, LeafHeading, Markdown, Rarity, Tag, type LeafTone } from "@/app/components/ui";
 import { getBacklinks, getEntity, getGuide, listEntities, refOf, resolveRef, resolveRefs } from "@/lib/api";
@@ -988,7 +988,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
           id: "try-on",
           title: t("studio.tryOn"),
           tone: "starsea-call",
-          body: <BannerTryOn setSlug={entity.slug} label={t("studio.stageLabel")} />,
+          body: <SetTryOn setSlug={entity.slug} label={t("studio.stageLabel")} />,
         });
       }
       if (parts.length > 0) {
@@ -1125,6 +1125,14 @@ export async function EntityView({ entity }: { entity: Entity }) {
           title: s.pieces,
           tone: KIND_SEGMENT[entity.kind],
           body: <RelRow entities={pieces} />,
+        });
+      }
+      if (entity.kind === "outfit-set") {
+        sections.push({
+          id: "try-on",
+          title: t("studio.tryOn"),
+          tone: KIND_SEGMENT[entity.kind],
+          body: <SetTryOn setSlug={entity.slug} label={t("studio.stageLabel")} />,
         });
       }
       break;

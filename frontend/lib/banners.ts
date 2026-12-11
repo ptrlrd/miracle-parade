@@ -8,9 +8,43 @@ export interface Banner {
   date: string;
   time: string;
   utcOffset: number | null;
+  href?: string;
+  image?: string;
 }
 
-const ROW = /^\|([^|\n]+)\|([^|\n]+)\|\s*(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}) (server time|UTC([+-]\d{1,2}))\s*\|\s*$/gm;
+export interface BannerPool {
+  englishName: string;
+  name: string;
+  href: string;
+  image?: string;
+}
+
+const JOINED = / and /;
+
+export function linkBanners(banners: Banner[], pools: BannerPool[]): Banner[] {
+  const byName = new Map(pools.map((pool) => [pool.englishName, pool]));
+  return banners.flatMap((banner) => {
+    const whole = byName.get(banner.name);
+    if (whole)
+      return [
+        { ...banner, name: whole.name, href: whole.href, image: whole.image },
+      ];
+    const parts = banner.name
+      .split(JOINED)
+      .map((part) => byName.get(part.trim()));
+    if (parts.length < 2 || parts.some((pool) => !pool)) return [banner];
+    return parts.map((pool) => ({
+      ...banner,
+      name: pool!.name,
+      contents: "",
+      href: pool!.href,
+      image: pool!.image,
+    }));
+  });
+}
+
+const ROW =
+  /^\|([^|\n]+)\|([^|\n]+)\|\s*(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}) (server time|UTC([+-]\d{1,2}))\s*\|\s*$/gm;
 
 export function parseBanners(markdown: string): Banner[] {
   const banners: Banner[] = [];
