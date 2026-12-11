@@ -60,6 +60,7 @@ import type {
 export interface BrowseDirectoryProps extends BrowseData {
   title: string;
   intro: string;
+  showcase?: ReactNode;
 }
 
 const URL_WRITE_DELAY = 250;
@@ -89,6 +90,7 @@ function BrowseView({
   items: allItems,
   title,
   intro,
+  showcase,
   search,
 }: BrowseDirectoryProps & { search: string }) {
   const bs = useTranslations("browse");
@@ -247,6 +249,8 @@ function BrowseView({
             )}
           </p>
         </header>
+
+        {showcase}
 
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 sm:flex">
           <div className="relative min-w-0 sm:flex-1">

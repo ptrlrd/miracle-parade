@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/locales";
@@ -48,9 +49,10 @@ const LISTED = 100;
 
 export interface BrowsePageProps {
   segment: RouteSegment;
+  showcase?: ReactNode;
 }
 
-export async function BrowsePage({ segment }: BrowsePageProps) {
+export async function BrowsePage({ segment, showcase }: BrowsePageProps) {
   const [t, locale, data] = await Promise.all([
     getTranslations(),
     getLocale() as Promise<Locale>,
@@ -85,6 +87,7 @@ export async function BrowsePage({ segment }: BrowsePageProps) {
         items={data.items}
         title={t(sectionTitleKey(segment))}
         intro={t(`browse.directories.${segment}.intro`)}
+        showcase={showcase}
       />
     </>
   );

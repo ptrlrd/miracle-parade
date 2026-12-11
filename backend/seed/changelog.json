@@ -6,6 +6,13 @@
       {
         "date": "2026-12-11",
         "title": {
+          "eng": "Starsea Call pools show their banner art, on the Starsea Call page and on each pool's page"
+        },
+        "href": "/starsea-call"
+      },
+      {
+        "date": "2026-12-11",
+        "title": {
           "eng": "Every crop, flower and tree seed sold in the game now has a page, along with Garlic and its grades"
         },
         "href": "/items?category=farming"
