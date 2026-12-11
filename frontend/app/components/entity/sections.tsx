@@ -215,14 +215,16 @@ export function Infobox({
         className,
       )}
     >
-      <div
-        data-tier={entity.kind === "critter" ? (rarityTier(entity.rarity.value) ?? undefined) : undefined}
-        className="infobox-pic grid place-items-center p-3 sm:p-5"
-      >
-        <ModelView id={entity.id} label={name} hasModel={hasModel}>
-          <SpecimenArt source={artSource(entity)} label={name} className="size-28 lg:size-[9.375rem]" />
-        </ModelView>
-      </div>
+      {!(entity.kind === "banner" && entity.icon) && (
+        <div
+          data-tier={entity.kind === "critter" ? (rarityTier(entity.rarity.value) ?? undefined) : undefined}
+          className="infobox-pic grid place-items-center p-3 sm:p-5"
+        >
+          <ModelView id={entity.id} label={name} hasModel={hasModel}>
+            <SpecimenArt source={artSource(entity)} label={name} className="size-28 lg:size-[9.375rem]" />
+          </ModelView>
+        </div>
+      )}
       {groups
         .filter((group) => group.rows.length > 0)
         .map((group) => (

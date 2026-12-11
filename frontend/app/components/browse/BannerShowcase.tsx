@@ -22,8 +22,9 @@ export async function BannerShowcase() {
   ]);
   const groups = SHOWN_STATUSES.map((status) => ({
     status,
-    banners: banners.filter((banner): banner is Banner & { icon: string } =>
-      Boolean(banner.icon) && banner.status === status,
+    banners: banners.filter(
+      (banner): banner is Banner & { icon: string } =>
+        Boolean(banner.icon) && banner.status === status,
     ),
   })).filter((group) => group.banners.length > 0);
   if (groups.length === 0) return null;
@@ -49,7 +50,7 @@ export async function BannerShowcase() {
                       priority={status === "current" && index < 3}
                       className="transition-transform duration-300 group-hover:scale-[1.03]"
                     />
-                    <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/75 to-transparent px-3 pt-8 pb-2.5 font-semibold text-white">
+                    <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-scrim to-transparent px-3 pt-8 pb-2.5 font-semibold text-snow">
                       {name}
                     </span>
                   </Link>

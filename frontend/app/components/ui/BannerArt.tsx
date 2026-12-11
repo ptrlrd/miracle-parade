@@ -7,7 +7,12 @@ export interface BannerArtProps {
   className?: string;
 }
 
-export function BannerArt({ src, alt, priority = false, className }: BannerArtProps) {
+export function BannerArt({
+  src,
+  alt,
+  priority = false,
+  className,
+}: BannerArtProps) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
@@ -17,7 +22,10 @@ export function BannerArt({ src, alt, priority = false, className }: BannerArtPr
       height={900}
       loading={priority ? "eager" : "lazy"}
       decoding="async"
-      className={cn("block aspect-video w-full rounded-xl object-cover", className)}
+      className={cn(
+        "block aspect-video w-full rounded-xl object-cover",
+        className,
+      )}
     />
   );
 }
