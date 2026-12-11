@@ -2274,7 +2274,27 @@
       "limit": "Demasiados reportes por ahora. Inténtalo más tarde.",
       "failed": "No se pudo enviar. Inténtalo de nuevo."
     },
-    "giftLists": "Con gustos de regalos registrados"
+    "giftLists": "Con gustos de regalos registrados",
+    "stickers": "Emojis",
+    "sendSticker": "Enviar un emoji",
+    "sticker": "Emoji",
+    "stickerNames": {
+      "smile": "Sonrisa",
+      "laugh": "Risa",
+      "sad": "Triste",
+      "cry": "Llanto",
+      "shy": "Tímido",
+      "upset": "Molesto",
+      "cute": "Tierno",
+      "stunned": "Atónito",
+      "cool": "Genial",
+      "surprised": "Sorprendido",
+      "puzzled": "Confundido",
+      "hi": "Hola",
+      "thumb": "Pulgar arriba",
+      "think": "Pensando",
+      "clap": "Aplauso"
+    }
   },
   "catchRecords": {
     "title": "Mayores capturas",

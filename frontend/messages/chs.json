@@ -2274,7 +2274,27 @@
       "limit": "报告次数过多，请稍后再试。",
       "failed": "发送失败，请重试。"
     },
-    "giftLists": "已收录礼物喜好的"
+    "giftLists": "已收录礼物喜好的",
+    "stickers": "表情",
+    "sendSticker": "发送表情",
+    "sticker": "表情",
+    "stickerNames": {
+      "smile": "微笑",
+      "laugh": "大笑",
+      "sad": "难过",
+      "cry": "哭泣",
+      "shy": "害羞",
+      "upset": "生气",
+      "cute": "可爱",
+      "stunned": "呆住",
+      "cool": "酷",
+      "surprised": "惊讶",
+      "puzzled": "疑惑",
+      "hi": "你好",
+      "thumb": "点赞",
+      "think": "思考",
+      "clap": "鼓掌"
+    }
   },
   "catchRecords": {
     "title": "最大捕获纪录",

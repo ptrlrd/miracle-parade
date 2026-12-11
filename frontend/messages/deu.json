@@ -2274,7 +2274,27 @@
       "limit": "Zu viele Meldungen. Versuch es später noch einmal.",
       "failed": "Das wurde nicht gesendet. Versuch es noch einmal."
     },
-    "giftLists": "Mit erfassten Geschenkvorlieben"
+    "giftLists": "Mit erfassten Geschenkvorlieben",
+    "stickers": "Emojis",
+    "sendSticker": "Emoji senden",
+    "sticker": "Emoji",
+    "stickerNames": {
+      "smile": "Lächeln",
+      "laugh": "Lachen",
+      "sad": "Traurig",
+      "cry": "Weinen",
+      "shy": "Schüchtern",
+      "upset": "Verärgert",
+      "cute": "Süß",
+      "stunned": "Fassungslos",
+      "cool": "Cool",
+      "surprised": "Überrascht",
+      "puzzled": "Verwirrt",
+      "hi": "Hallo",
+      "thumb": "Daumen hoch",
+      "think": "Nachdenken",
+      "clap": "Klatschen"
+    }
   },
   "catchRecords": {
     "title": "Größte Fänge",

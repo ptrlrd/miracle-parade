@@ -2274,7 +2274,27 @@
       "limit": "Troppe segnalazioni per ora. Riprova più tardi.",
       "failed": "Invio non riuscito. Riprova."
     },
-    "giftLists": "Con gusti sui regali registrati"
+    "giftLists": "Con gusti sui regali registrati",
+    "stickers": "Emoji",
+    "sendSticker": "Invia un'emoji",
+    "sticker": "Emoji",
+    "stickerNames": {
+      "smile": "Sorriso",
+      "laugh": "Risata",
+      "sad": "Triste",
+      "cry": "Pianto",
+      "shy": "Timido",
+      "upset": "Arrabbiato",
+      "cute": "Carino",
+      "stunned": "Sbalordito",
+      "cool": "Figo",
+      "surprised": "Sorpreso",
+      "puzzled": "Perplesso",
+      "hi": "Ciao",
+      "thumb": "Pollice in su",
+      "think": "Pensieroso",
+      "clap": "Applauso"
+    }
   },
   "catchRecords": {
     "title": "Catture più grandi",

@@ -9,10 +9,10 @@ from datetime import UTC, date, datetime, timedelta
 from typing import Any
 
 from sqlalchemy import Text, and_, delete, distinct, exists, func, or_, select
-from sqlalchemy.dialects.postgresql import ARRAY, aggregate_order_by
+from sqlalchemy.dialects.postgresql import ARRAY, aggregate_order_by, insert
 from sqlalchemy.orm import Session
 
-from app.models import AskedQuestion, AskLog
+from app.models import AskedQuestion, AskLog, AskStickerCount
 from app.services import retrieval
 from app.services.editing import Actor, Invalid
 from app.services.stats import require_admin
@@ -39,6 +39,24 @@ REPORT_SPAN = 3600.0
 REPORTS_SHOWN = 100
 HANDLED_SHOWN = 50
 CONTROL = re.compile(r"[\x00-\x08\x0b-\x1f\x7f]")
+STICKERS = (
+    "smile",
+    "laugh",
+    "sad",
+    "cry",
+    "shy",
+    "upset",
+    "cute",
+    "stunned",
+    "cool",
+    "surprised",
+    "puzzled",
+    "hi",
+    "thumb",
+    "think",
+    "clap",
+)
+STICKERS_PER_MINUTE = 30
 OPEN_REPORT = and_(AskLog.reported_at.is_not(None), AskLog.handled_at.is_(None))
 
 _forgotten_on: date | None = None
@@ -399,6 +417,38 @@ def chat(session: Session, actor: Actor, chat_id: str) -> dict[str, Any]:
         select(AskLog).where(AskLog.chat == chat_id).order_by(AskLog.asked_at, AskLog.id).limit(200)
     )
     return {"chat": chat_id, "rows": [_row(row) for row in rows]}
+
+
+def count_sticker(session: Session, sticker: str, now: datetime | None = None) -> None:
+    if sticker not in STICKERS:
+        raise Invalid("Unknown sticker.")
+    day = (now or datetime.now(UTC)).astimezone(UTC).date()
+    session.execute(
+        insert(AskStickerCount)
+        .values(day=day, sticker=sticker, count=1)
+        .on_conflict_do_update(
+            index_elements=[AskStickerCount.day, AskStickerCount.sticker],
+            set_={"count": AskStickerCount.count + 1},
+        )
+    )
+
+
+def stickers_sent(
+    session: Session, actor: Actor, *, days: int = ALL_TIME, now: datetime | None = None
+) -> dict[str, Any]:
+    require_admin(actor)
+    since = _since(days, now or datetime.now(UTC))
+    query = select(AskStickerCount.sticker, func.sum(AskStickerCount.count)).group_by(
+        AskStickerCount.sticker
+    )
+    if since is not None:
+        query = query.where(AskStickerCount.day >= since.date())
+    found = {sticker: int(sent) for sticker, sent in session.execute(query)}
+    return {
+        "days": days,
+        "total": sum(found.get(sticker, 0) for sticker in STICKERS),
+        "bySticker": [{"sticker": sticker, "count": found.get(sticker, 0)} for sticker in STICKERS],
+    }
 
 
 def _cell(value: Any) -> str:

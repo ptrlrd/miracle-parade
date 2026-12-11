@@ -476,3 +476,11 @@ class CodeReport(Base):
     code: Mapped[str] = mapped_column(Text, index=True)
     reporter_hash: Mapped[str] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class AskStickerCount(Base):
+    __tablename__ = "ask_sticker_counts"
+
+    day: Mapped[date] = mapped_column(Date, primary_key=True)
+    sticker: Mapped[str] = mapped_column(Text, primary_key=True)
+    count: Mapped[int] = mapped_column(Integer, default=0)

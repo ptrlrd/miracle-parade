@@ -2274,7 +2274,27 @@
       "limit": "Hiện có quá nhiều báo cáo. Hãy thử lại sau.",
       "failed": "Không gửi được. Hãy thử lại."
     },
-    "giftLists": "Có danh sách quà đã ghi nhận"
+    "giftLists": "Có danh sách quà đã ghi nhận",
+    "stickers": "Biểu tượng cảm xúc",
+    "sendSticker": "Gửi biểu tượng cảm xúc",
+    "sticker": "Biểu tượng cảm xúc",
+    "stickerNames": {
+      "smile": "Mỉm cười",
+      "laugh": "Cười lớn",
+      "sad": "Buồn",
+      "cry": "Khóc",
+      "shy": "Ngại ngùng",
+      "upset": "Bực bội",
+      "cute": "Dễ thương",
+      "stunned": "Sững sờ",
+      "cool": "Ngầu",
+      "surprised": "Ngạc nhiên",
+      "puzzled": "Bối rối",
+      "hi": "Chào",
+      "thumb": "Tuyệt",
+      "think": "Suy nghĩ",
+      "clap": "Vỗ tay"
+    }
   },
   "catchRecords": {
     "title": "Kỷ lục bắt được lớn nhất",

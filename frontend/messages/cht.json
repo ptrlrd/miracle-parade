@@ -2274,7 +2274,27 @@
       "limit": "回報次數過多，請稍後再試。",
       "failed": "送出失敗，請再試一次。"
     },
-    "giftLists": "已收錄禮物喜好的"
+    "giftLists": "已收錄禮物喜好的",
+    "stickers": "表情",
+    "sendSticker": "傳送表情",
+    "sticker": "表情",
+    "stickerNames": {
+      "smile": "微笑",
+      "laugh": "大笑",
+      "sad": "難過",
+      "cry": "哭泣",
+      "shy": "害羞",
+      "upset": "生氣",
+      "cute": "可愛",
+      "stunned": "呆住",
+      "cool": "酷",
+      "surprised": "驚訝",
+      "puzzled": "疑惑",
+      "hi": "你好",
+      "thumb": "按讚",
+      "think": "思考",
+      "clap": "鼓掌"
+    }
   },
   "catchRecords": {
     "title": "最大捕獲紀錄",

@@ -2274,7 +2274,27 @@
       "limit": "Trop de signalements pour le moment. Réessayez plus tard.",
       "failed": "L'envoi a échoué. Réessayez."
     },
-    "giftLists": "Avec des goûts de cadeaux enregistrés"
+    "giftLists": "Avec des goûts de cadeaux enregistrés",
+    "stickers": "Émojis",
+    "sendSticker": "Envoyer un émoji",
+    "sticker": "Émoji",
+    "stickerNames": {
+      "smile": "Sourire",
+      "laugh": "Rire",
+      "sad": "Triste",
+      "cry": "Pleurer",
+      "shy": "Timide",
+      "upset": "Contrarié",
+      "cute": "Mignon",
+      "stunned": "Sidéré",
+      "cool": "Cool",
+      "surprised": "Surpris",
+      "puzzled": "Perplexe",
+      "hi": "Salut",
+      "thumb": "Pouce levé",
+      "think": "Réflexion",
+      "clap": "Applaudir"
+    }
   },
   "catchRecords": {
     "title": "Plus grosses prises",

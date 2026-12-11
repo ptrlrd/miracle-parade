@@ -15,6 +15,7 @@ from app.deps import (
     read_limiter,
     require_actor,
     require_writer_request,
+    write_limiter,
 )
 from app.services import ask, asklog
 from app.services.editing import Actor
@@ -35,6 +36,13 @@ class SupportIn(BaseModel):
 
     lang: str = Field("eng", max_length=8)
     chat: str | None = Field(None, max_length=64)
+
+
+class StickerIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    sticker: str = Field(max_length=32)
+    lang: str = Field("eng", max_length=8)
 
 
 class ReportIn(BaseModel):
@@ -158,6 +166,25 @@ def support(
 
 
 @router.post(
+    "/sticker",
+    description="Counts one sticker sent to the helper in the chat. Only a daily count per "
+    "sticker is kept, nothing about the visitor.",
+)
+def sticker(
+    body: StickerIn,
+    request: Request,
+    principal: Principal | None = Depends(get_principal),
+    db: Session = Depends(get_session),
+) -> dict[str, bool]:
+    if principal is not None:
+        check_csrf(request, principal)
+    visitor = _visitor(request, principal)
+    write_limiter.check(f"{visitor}|sticker", asklog.STICKERS_PER_MINUTE)
+    asklog.count_sticker(db, body.sticker)
+    return {"counted": True}
+
+
+@router.post(
     "/report",
     description="Flags one answer as wrong or unhelpful, with an optional reason and note. "
     "Nothing about the visitor is kept.",
@@ -222,6 +249,15 @@ def log(
     return asklog.dashboard(
         db, actor, days=days, q=q, kind=kind, via=via, locale=lang, reported=reported, offset=offset
     )
+
+
+@router.get("/log/stickers")
+def log_stickers(
+    days: int = Query(asklog.ALL_TIME),
+    actor: Actor = Depends(require_actor),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    return asklog.stickers_sent(db, actor, days=days)
 
 
 @router.get("/log.csv")

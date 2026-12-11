@@ -2274,7 +2274,27 @@
       "limit": "Şu an çok fazla bildirim var. Daha sonra tekrar dene.",
       "failed": "Gönderilemedi. Tekrar dene."
     },
-    "giftLists": "Hediye zevkleri kayıtlı olanlar"
+    "giftLists": "Hediye zevkleri kayıtlı olanlar",
+    "stickers": "Emojiler",
+    "sendSticker": "Emoji gönder",
+    "sticker": "Emoji",
+    "stickerNames": {
+      "smile": "Gülümseme",
+      "laugh": "Kahkaha",
+      "sad": "Üzgün",
+      "cry": "Ağlama",
+      "shy": "Utangaç",
+      "upset": "Kırgın",
+      "cute": "Sevimli",
+      "stunned": "Donakalmış",
+      "cool": "Havalı",
+      "surprised": "Şaşırmış",
+      "puzzled": "Kafası karışık",
+      "hi": "Selam",
+      "thumb": "Başparmak",
+      "think": "Düşünme",
+      "clap": "Alkış"
+    }
   },
   "catchRecords": {
     "title": "En büyük avlar",

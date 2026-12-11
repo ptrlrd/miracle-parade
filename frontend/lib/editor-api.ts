@@ -187,6 +187,19 @@ export function askSiteSupport(lang: string, chat: string | null): void {
   }).catch(() => undefined);
 }
 
+export function askSiteSticker(sticker: string, lang: string): void {
+  const headers: Record<string, string> = { "content-type": "application/json" };
+  if (csrfToken) headers["x-csrf-token"] = csrfToken;
+  void fetch("/api/editor/ask/sticker", {
+    method: "POST",
+    headers,
+    credentials: "same-origin",
+    cache: "no-store",
+    keepalive: true,
+    body: JSON.stringify({ sticker, lang }),
+  }).catch(() => undefined);
+}
+
 export async function askSiteReport(
   token: string,
   reason: string | null,
@@ -409,6 +422,12 @@ export interface AskLogBoard {
   locales: string[];
 }
 
+export interface AskStickersSent {
+  days: number;
+  total: number;
+  bySticker: { sticker: string; count: number }[];
+}
+
 export const ASK_REPORTS_CHANGED = "mp-ask-reports";
 
 export function askLogCsvHref(filters: AskLogFilters): string {
@@ -617,6 +636,8 @@ export const editorApi = {
       "GET",
       `/api/editor/ask/log${query({ ...filters, reported: filters.reported ? "true" : undefined })}`,
     ),
+  askStickersSent: (days: AskLogFilters["days"]) =>
+    call<AskStickersSent>("GET", `/api/editor/ask/log/stickers${query({ days })}`),
   askReportsOpen: () => call<{ open: number }>("GET", "/api/editor/ask/log/reports/count"),
   askReportHandled: (id: string, handled: boolean) =>
     call<AskLogRow>("POST", `/api/editor/ask/log/report/${enc(id)}/handled`, { handled }),

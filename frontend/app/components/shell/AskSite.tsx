@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { ArrowUp, Eraser, FileText, MessagesSquare, X } from "lucide-react";
+import { ArrowUp, Eraser, FileText, MessagesSquare, Smile, X } from "lucide-react";
 import { useConsentPending } from "@/app/components/analytics/analytics-store";
 import { Link } from "@/i18n/navigation";
 import {
@@ -12,7 +12,13 @@ import {
   addMessage,
   markReported,
   FIXED_STARTERS,
+  isSentSticker,
+  pickSticker,
   pickStarter,
+  SENT_STICKERS,
+  STICKER_REPLY_DELAY,
+  stickerUrl,
+  type SentSticker,
   readPool,
   readHelper,
   readThread,
@@ -25,7 +31,7 @@ import {
 } from "@/lib/ask-chat";
 import { ASK_QUESTION_MAX, answerParagraphs, checkQuestion, secondsLeft, type AskStatus } from "@/lib/ask-site";
 import { cn } from "@/lib/cn";
-import { askSiteQuestion, askSiteStatus, askSiteSupport } from "@/lib/editor-api";
+import { askSiteQuestion, askSiteStatus, askSiteSticker, askSiteSupport } from "@/lib/editor-api";
 import { DISCORD_URL } from "@/lib/site";
 import { AskReport } from "./AskReport";
 import { KookooBig } from "./Kookoo";
@@ -133,6 +139,35 @@ export function AskSite() {
   const [span, setSpan] = useState(60);
   const [now, setNow] = useState(0);
   const [roll, setRoll] = useState(0);
+  const [picking, setPicking] = useState(false);
+  const [stickerPending, setStickerPending] = useState(false);
+  const stickerToggle = useRef<HTMLButtonElement>(null);
+  const stickerPanel = useRef<HTMLDivElement>(null);
+  const stickerTimer = useRef(0);
+
+  useEffect(() => () => window.clearTimeout(stickerTimer.current), []);
+
+  useEffect(() => {
+    if (!picking) return;
+    stickerPanel.current?.querySelector<HTMLButtonElement>("button:not(:disabled)")?.focus();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      event.stopPropagation();
+      setPicking(false);
+      stickerToggle.current?.focus();
+    };
+    const onPointer = (event: PointerEvent) => {
+      const target = event.target as Node | null;
+      if (stickerPanel.current?.contains(target) || stickerToggle.current?.contains(target)) return;
+      setPicking(false);
+    };
+    window.addEventListener("keydown", onKey, true);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      window.removeEventListener("keydown", onKey, true);
+      document.removeEventListener("pointerdown", onPointer);
+    };
+  }, [picking]);
 
   useEffect(() => {
     let current = true;
@@ -170,7 +205,7 @@ export function AskSite() {
   useEffect(() => {
     const area = log.current;
     if (open && area) area.scrollTop = area.scrollHeight;
-  }, [open, thread, busy]);
+  }, [open, thread, busy, stickerPending]);
 
   useEffect(() => {
     if (!open) return;
@@ -265,6 +300,25 @@ export function AskSite() {
     askSiteSupport(locale, currentChat());
   }
 
+  function sendSticker(sticker: SentSticker) {
+    if (stickerPending || busy) return;
+    setPicking(false);
+    stickerToggle.current?.focus();
+    setThread((current) => addMessage(current, { kind: "sticker", text: sticker }));
+    askSiteSticker(sticker, locale);
+    setStickerPending(true);
+    stickerTimer.current = window.setTimeout(() => {
+      setStickerPending(false);
+      setThread((current) => addMessage(current, { kind: "stickerReply", text: pickSticker(Math.random()) }));
+    }, STICKER_REPLY_DELAY);
+  }
+
+  function clearThread() {
+    window.clearTimeout(stickerTimer.current);
+    setStickerPending(false);
+    setThread([]);
+  }
+
   function submit(event: FormEvent) {
     event.preventDefault();
     void send(text);
@@ -272,8 +326,11 @@ export function AskSite() {
 
   function close() {
     refocus.current = true;
+    setPicking(false);
     setOpen(false);
   }
+
+  const stickerName = (sticker: string) => (isSentSticker(sticker) ? t(`stickerNames.${sticker}`) : t("sticker"));
 
   const featuredText = featured
     ? t(`starters.${featured.kind}`, { neighbor: featured.name, creature: featured.name, recipe: featured.name })
@@ -346,7 +403,7 @@ export function AskSite() {
             </div>
             <button
               type="button"
-              onClick={() => setThread([])}
+              onClick={clearThread}
               disabled={thread.length === 0}
               aria-label={t("clear")}
               title={t("clear")}
@@ -417,6 +474,43 @@ export function AskSite() {
                   </div>
                 );
               }
+              if (message.kind === "sticker") {
+                return (
+                  <div key={message.id} className="flex justify-end">
+                    <p>
+                      <span className="sr-only">{t("you")} </span>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={stickerUrl(message.text)}
+                        alt={stickerName(message.text)}
+                        width={80}
+                        height={80}
+                        decoding="async"
+                        className="size-20 object-contain"
+                      />
+                    </p>
+                  </div>
+                );
+              }
+              if (message.kind === "stickerReply") {
+                return (
+                  <div key={message.id} className="flex items-end gap-2">
+                    <Face helper={helper} className="size-7 flex-none" />
+                    <p>
+                      <span className="sr-only">{name}: </span>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={stickerUrl(message.text)}
+                        alt={stickerName(message.text)}
+                        width={80}
+                        height={80}
+                        decoding="async"
+                        className="size-20 object-contain"
+                      />
+                    </p>
+                  </div>
+                );
+              }
               if (message.kind === "wait") {
                 return (
                   <p key={message.id} className="px-6 text-center text-fine text-muted">
@@ -476,7 +570,7 @@ export function AskSite() {
                 </div>
               );
             })}
-            {busy && (
+            {(busy || stickerPending) && (
               <div className="flex items-end gap-2">
                 <Face helper={helper} className="size-7 flex-none" />
                 <p className="rounded-[1.1rem] rounded-bl-[0.35rem] border-2 border-line bg-paper px-3 py-1.5 text-small">
@@ -488,7 +582,50 @@ export function AskSite() {
           </div>
           </div>
 
-          <form onSubmit={submit} noValidate className="flex flex-none items-end gap-2 border-t-[3px] border-dotted border-line px-3 pt-2.5">
+          <form onSubmit={submit} noValidate className="relative flex flex-none items-end gap-2 border-t-[3px] border-dotted border-line px-3 pt-2.5">
+            {picking && (
+              <div
+                ref={stickerPanel}
+                id={`${uid}-stickers`}
+                role="group"
+                aria-label={t("stickers")}
+                className="absolute bottom-full left-2 z-10 mb-2 grid max-w-[calc(100%-1rem)] grid-cols-5 gap-1 rounded-[1.25rem] border-2 border-bar-raise bg-bar p-2 shadow-[0_4px_0_var(--edge)]"
+              >
+                {SENT_STICKERS.map((sticker) => (
+                  <button
+                    key={sticker}
+                    type="button"
+                    disabled={stickerPending || busy}
+                    onClick={() => sendSticker(sticker)}
+                    aria-label={stickerName(sticker)}
+                    title={stickerName(sticker)}
+                    className="inline-flex size-12 cursor-pointer items-center justify-center rounded-[0.9rem] transition-transform duration-150 hover:bg-bar-raise active:scale-95 disabled:cursor-default disabled:opacity-50 disabled:hover:bg-transparent motion-reduce:transition-none sm:size-[3.25rem]"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={stickerUrl(sticker)}
+                      alt=""
+                      width={44}
+                      height={44}
+                      decoding="async"
+                      className="size-10 object-contain sm:size-11"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
+            <button
+              ref={stickerToggle}
+              type="button"
+              onClick={() => setPicking(!picking)}
+              aria-label={t("sendSticker")}
+              title={t("sendSticker")}
+              aria-expanded={picking}
+              aria-controls={`${uid}-stickers`}
+              className="inline-flex size-11 flex-none cursor-pointer items-center justify-center rounded-full border-2 border-line-strong bg-chip text-ink transition-colors duration-150 hover:bg-raise active:bg-raise aria-expanded:bg-raise"
+            >
+              <Smile aria-hidden className="size-5" strokeWidth={2.4} />
+            </button>
             <label htmlFor={`${uid}-question`} className="sr-only">
               {t("label")}
             </label>

@@ -6,6 +6,13 @@
       {
         "date": "2026-12-11",
         "title": {
+          "eng": "Send Trixie an emoji and she sends one back"
+        },
+        "href": "/"
+      },
+      {
+        "date": "2026-12-11",
+        "title": {
           "eng": "Quests show a short description, and story items say which quest they come from"
         },
         "href": "/data/quests"

@@ -11,8 +11,52 @@ import {
   replyMessage,
   supportExchange,
   ringOffset,
+  isSentSticker,
+  pickSticker,
+  stickerUrl,
+  SENT_STICKERS,
   type ChatMessage,
 } from "./ask-chat";
+
+describe("stickers", () => {
+  it("knows the fifteen emojis a visitor can send", () => {
+    expect(SENT_STICKERS).toHaveLength(15);
+    expect(SENT_STICKERS.every(isSentSticker)).toBe(true);
+    expect(isSentSticker("love")).toBe(false);
+    expect(isSentSticker("")).toBe(false);
+    expect(isSentSticker("Hi")).toBe(false);
+  });
+
+  it("picks every reply sticker across the roll and stays in range at the edges", () => {
+    const picked = new Set(Array.from({ length: 150 }, (_, at) => pickSticker(at / 150)));
+    expect([...picked].sort()).toEqual([...SENT_STICKERS].sort());
+    expect(pickSticker(0)).toBe("smile");
+    expect(pickSticker(1)).toBe("clap");
+    expect(pickSticker(-1)).toBe("smile");
+  });
+
+  it("points emoji images at the CDN", () => {
+    expect(stickerUrl("think")).toMatch(/^https:\/\/.+\/icons\/emoji\/think\.webp$/);
+  });
+
+  it("restores sent and replied stickers but drops unknown ones", () => {
+    const saved = JSON.stringify([
+      { kind: "sticker", text: "hi" },
+      { kind: "stickerReply", text: "clap" },
+      { kind: "sticker", text: "https://elsewhere.test/x.webp" },
+      { kind: "stickerReply", text: "" },
+    ]);
+    expect(readThread(saved).map((message) => [message.kind, message.text])).toEqual([
+      ["sticker", "hi"],
+      ["stickerReply", "clap"],
+    ]);
+    const thread = addMessage(addMessage([], { kind: "sticker", text: "cute" }), {
+      kind: "stickerReply",
+      text: "laugh",
+    });
+    expect(readThread(JSON.stringify(thread))).toEqual(thread);
+  });
+});
 
 describe("the helper character", () => {
   const status = {
