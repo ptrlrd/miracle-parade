@@ -27,6 +27,7 @@ import { useFormatter } from "next-intl";
 import { getFormatter, getLocale, getMessages, getTranslations } from "next-intl/server";
 import type { Messages } from "@/i18n/messages";
 import { BiggestCatch } from "@/app/components/entity/BiggestCatch";
+import { BannerArt } from "@/app/components/ui/BannerArt";
 import { FoundToggle } from "@/app/components/found";
 import { FieldValue, LeafHeading, Markdown, Rarity, Tag, type LeafTone } from "@/app/components/ui";
 import { getBacklinks, getEntity, getGuide, listEntities, refOf, resolveRef, resolveRefs } from "@/lib/api";
@@ -1581,6 +1582,9 @@ export async function EntityView({ entity }: { entity: Entity }) {
       <Crumbs entity={entity} />
       <ArticleTabs entity={entity} />
       <article className="sheet p-3.5 sm:p-[1.625rem]">
+        {entity.kind === "banner" && entity.icon && (
+          <BannerArt src={entity.icon} alt={name} priority className="mb-5" />
+        )}
         <div className="grid grid-cols-1 gap-x-7 gap-y-4 lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[auto_1fr]">
           <header className="min-w-0 lg:col-start-1 lg:row-start-1">
             <h1>{name}</h1>
