@@ -3,8 +3,10 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
-import { CopyCodeButton } from "./CopyCodeButton";
 import { headingId } from "@/lib/markdown";
+import { parsePlots } from "@/lib/plots";
+import { CopyCodeButton } from "./CopyCodeButton";
+import { PlotGrid } from "./PlotGrid";
 
 function textOf(node: ReactNode): string {
   if (typeof node === "string" || typeof node === "number") return String(node);
@@ -13,11 +15,21 @@ function textOf(node: ReactNode): string {
   return "";
 }
 
+const PLOTS_LANGUAGE = "language-plots";
+
+function languageOf(node: ReactNode): string {
+  if (!isValidElement<{ className?: string }>(node)) return "";
+  return node.props.className ?? "";
+}
+
 function CodeBlock({ children }: { children?: ReactNode }) {
+  const text = textOf(children).replace(/\n$/, "");
+  const plots = languageOf(children).includes(PLOTS_LANGUAGE) ? parsePlots(text) : null;
+  if (plots) return <PlotGrid plots={plots} />;
   return (
     <div className="flex items-start gap-2">
       <pre className="min-w-0 flex-1">{children}</pre>
-      <CopyCodeButton text={textOf(children).replace(/\n$/, "")} />
+      <CopyCodeButton text={text} />
     </div>
   );
 }

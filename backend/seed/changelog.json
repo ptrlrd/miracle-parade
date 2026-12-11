@@ -6,6 +6,13 @@
       {
         "date": "2026-12-11",
         "title": {
+          "eng": "Farming layouts in the farming guide are drawn with crop icons"
+        },
+        "href": "/guides/farming"
+      },
+      {
+        "date": "2026-12-11",
+        "title": {
           "eng": "The farming guide shows the best layouts for Plump, Strange and Dreamcrown crops, and how to plant a single seed"
         },
         "href": "/guides/farming"
