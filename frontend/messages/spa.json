@@ -2275,16 +2275,25 @@
       "failed": "No se pudo enviar. Inténtalo de nuevo."
     },
     "giftLists": "Con gustos de regalos registrados",
-    "stickers": "Stickers",
-    "sendSticker": "Enviar un sticker",
-    "sticker": "Sticker",
+    "stickers": "Emojis",
+    "sendSticker": "Enviar un emoji",
+    "sticker": "Emoji",
     "stickerNames": {
+      "smile": "Sonrisa",
+      "laugh": "Risa",
+      "sad": "Triste",
+      "cry": "Llanto",
+      "shy": "Tímido",
+      "upset": "Molesto",
+      "cute": "Tierno",
+      "stunned": "Atónito",
+      "cool": "Genial",
+      "surprised": "Sorprendido",
+      "puzzled": "Confundido",
       "hi": "Hola",
-      "happy": "Feliz",
-      "love": "Amor",
-      "applause": "Aplausos",
-      "thinking": "Pensando",
-      "confettitoss": "Confeti"
+      "thumb": "Pulgar arriba",
+      "think": "Pensando",
+      "clap": "Aplauso"
     }
   },
   "catchRecords": {

@@ -32,13 +32,33 @@ export type ChatKind =
   | "sticker"
   | "stickerReply";
 
-export const SENT_STICKERS = ["hi", "happy", "love", "applause", "thinking", "confettitoss"] as const;
+export const SENT_STICKERS = [
+  "smile",
+  "laugh",
+  "sad",
+  "cry",
+  "shy",
+  "upset",
+  "cute",
+  "stunned",
+  "cool",
+  "surprised",
+  "puzzled",
+  "hi",
+  "thumb",
+  "think",
+  "clap",
+] as const;
 export type SentSticker = (typeof SENT_STICKERS)[number];
 export const REPLY_STICKERS: readonly string[] = SENT_STICKERS;
 export const STICKER_REPLY_DELAY = 700;
 
+export function isSentSticker(name: string): name is SentSticker {
+  return (SENT_STICKERS as readonly string[]).includes(name);
+}
+
 export function stickerUrl(name: string): string {
-  return `${ASSETS_URL}/stickers/${name}.webp`;
+  return `${ASSETS_URL}/emoji/${name}.webp`;
 }
 
 export function pickSticker(roll: number): string {

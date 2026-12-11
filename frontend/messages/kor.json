@@ -2275,16 +2275,25 @@
       "failed": "보내지 못했습니다. 다시 시도해 주세요."
     },
     "giftLists": "선물 취향이 기록된 이웃",
-    "stickers": "스티커",
-    "sendSticker": "스티커 보내기",
-    "sticker": "스티커",
+    "stickers": "이모지",
+    "sendSticker": "이모지 보내기",
+    "sticker": "이모지",
     "stickerNames": {
+      "smile": "미소",
+      "laugh": "웃음",
+      "sad": "슬픔",
+      "cry": "울음",
+      "shy": "부끄러움",
+      "upset": "화남",
+      "cute": "귀여움",
+      "stunned": "멍함",
+      "cool": "멋짐",
+      "surprised": "놀람",
+      "puzzled": "갸우뚱",
       "hi": "안녕",
-      "happy": "기뻐",
-      "love": "사랑",
-      "applause": "박수",
-      "thinking": "고민 중",
-      "confettitoss": "꽃가루"
+      "thumb": "엄지 척",
+      "think": "생각 중",
+      "clap": "박수"
     }
   },
   "catchRecords": {

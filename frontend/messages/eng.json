@@ -221,6 +221,9 @@
     "askLog": {
       "title": "Ask Trixie: question log",
       "lead": "Every question as typed, with the answer given. Nothing identifies the asker; turns of one chat share a random id. Rows are deleted after one year.",
+      "stickers": "Emojis sent",
+      "stickersTotal": "{count} sent in this period",
+      "stickersFailed": "Could not load the emoji counts.",
       "range": "Period",
       "ranges": {
         "1": "Today",
@@ -2487,16 +2490,25 @@
       "failed": "That did not send. Try again."
     },
     "giftLists": "With gift lists on record",
-    "stickers": "Stickers",
-    "sendSticker": "Send a sticker",
-    "sticker": "Sticker",
+    "stickers": "Emojis",
+    "sendSticker": "Send an emoji",
+    "sticker": "Emoji",
     "stickerNames": {
+      "smile": "Smile",
+      "laugh": "Laugh",
+      "sad": "Sad",
+      "cry": "Cry",
+      "shy": "Shy",
+      "upset": "Upset",
+      "cute": "Cute",
+      "stunned": "Stunned",
+      "cool": "Cool",
+      "surprised": "Surprised",
+      "puzzled": "Puzzled",
       "hi": "Hi",
-      "happy": "Happy",
-      "love": "Love",
-      "applause": "Applause",
-      "thinking": "Thinking",
-      "confettitoss": "Confetti"
+      "thumb": "Thumbs up",
+      "think": "Thinking",
+      "clap": "Clap"
     }
   },
   "catchRecords": {

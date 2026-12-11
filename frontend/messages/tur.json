@@ -2275,16 +2275,25 @@
       "failed": "Gönderilemedi. Tekrar dene."
     },
     "giftLists": "Hediye zevkleri kayıtlı olanlar",
-    "stickers": "Çıkartmalar",
-    "sendSticker": "Çıkartma gönder",
-    "sticker": "Çıkartma",
+    "stickers": "Emojiler",
+    "sendSticker": "Emoji gönder",
+    "sticker": "Emoji",
     "stickerNames": {
+      "smile": "Gülümseme",
+      "laugh": "Kahkaha",
+      "sad": "Üzgün",
+      "cry": "Ağlama",
+      "shy": "Utangaç",
+      "upset": "Kırgın",
+      "cute": "Sevimli",
+      "stunned": "Donakalmış",
+      "cool": "Havalı",
+      "surprised": "Şaşırmış",
+      "puzzled": "Kafası karışık",
       "hi": "Selam",
-      "happy": "Mutlu",
-      "love": "Sevgi",
-      "applause": "Alkış",
-      "thinking": "Düşünüyorum",
-      "confettitoss": "Konfeti"
+      "thumb": "Başparmak",
+      "think": "Düşünme",
+      "clap": "Alkış"
     }
   },
   "catchRecords": {

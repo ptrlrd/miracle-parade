@@ -2275,16 +2275,25 @@
       "failed": "Gagal terkirim. Coba lagi."
     },
     "giftLists": "Dengan daftar hadiah yang tercatat",
-    "stickers": "Stiker",
-    "sendSticker": "Kirim stiker",
-    "sticker": "Stiker",
+    "stickers": "Emoji",
+    "sendSticker": "Kirim emoji",
+    "sticker": "Emoji",
     "stickerNames": {
-      "hi": "Hai",
-      "happy": "Senang",
-      "love": "Cinta",
-      "applause": "Tepuk tangan",
-      "thinking": "Berpikir",
-      "confettitoss": "Konfeti"
+      "smile": "Senyum",
+      "laugh": "Tertawa",
+      "sad": "Sedih",
+      "cry": "Menangis",
+      "shy": "Malu",
+      "upset": "Kesal",
+      "cute": "Imut",
+      "stunned": "Tercengang",
+      "cool": "Keren",
+      "surprised": "Terkejut",
+      "puzzled": "Bingung",
+      "hi": "Halo",
+      "thumb": "Jempol",
+      "think": "Berpikir",
+      "clap": "Tepuk tangan"
     }
   },
   "catchRecords": {

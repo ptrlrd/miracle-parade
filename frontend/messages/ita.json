@@ -2275,16 +2275,25 @@
       "failed": "Invio non riuscito. Riprova."
     },
     "giftLists": "Con gusti sui regali registrati",
-    "stickers": "Adesivi",
-    "sendSticker": "Invia un adesivo",
-    "sticker": "Adesivo",
+    "stickers": "Emoji",
+    "sendSticker": "Invia un'emoji",
+    "sticker": "Emoji",
     "stickerNames": {
+      "smile": "Sorriso",
+      "laugh": "Risata",
+      "sad": "Triste",
+      "cry": "Pianto",
+      "shy": "Timido",
+      "upset": "Arrabbiato",
+      "cute": "Carino",
+      "stunned": "Sbalordito",
+      "cool": "Figo",
+      "surprised": "Sorpreso",
+      "puzzled": "Perplesso",
       "hi": "Ciao",
-      "happy": "Felice",
-      "love": "Amore",
-      "applause": "Applauso",
-      "thinking": "Pensieroso",
-      "confettitoss": "Coriandoli"
+      "thumb": "Pollice in su",
+      "think": "Pensieroso",
+      "clap": "Applauso"
     }
   },
   "catchRecords": {

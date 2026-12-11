@@ -2275,16 +2275,25 @@
       "failed": "ส่งไม่สำเร็จ ลองอีกครั้ง"
     },
     "giftLists": "มีข้อมูลของขวัญที่ชอบ",
-    "stickers": "สติกเกอร์",
-    "sendSticker": "ส่งสติกเกอร์",
-    "sticker": "สติกเกอร์",
+    "stickers": "อีโมจิ",
+    "sendSticker": "ส่งอีโมจิ",
+    "sticker": "อีโมจิ",
     "stickerNames": {
-      "hi": "หวัดดี",
-      "happy": "ดีใจ",
-      "love": "รัก",
-      "applause": "ปรบมือ",
-      "thinking": "คิดอยู่",
-      "confettitoss": "โปรยกระดาษ"
+      "smile": "ยิ้ม",
+      "laugh": "หัวเราะ",
+      "sad": "เศร้า",
+      "cry": "ร้องไห้",
+      "shy": "เขิน",
+      "upset": "ไม่พอใจ",
+      "cute": "น่ารัก",
+      "stunned": "อึ้ง",
+      "cool": "เท่",
+      "surprised": "ตกใจ",
+      "puzzled": "งง",
+      "hi": "สวัสดี",
+      "thumb": "ยกนิ้ว",
+      "think": "คิด",
+      "clap": "ปรบมือ"
     }
   },
   "catchRecords": {

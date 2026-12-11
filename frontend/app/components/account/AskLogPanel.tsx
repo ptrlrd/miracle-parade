@@ -16,6 +16,7 @@ import {
   type AskLogGroup,
   type AskLogRow,
 } from "@/lib/editor-api";
+import { AskStickersSent } from "./AskStickersSent";
 
 const CELL = "border-b border-line px-2 py-1 align-top";
 const HEAD = "border-b-2 border-line px-2 py-1 text-left font-extrabold";
@@ -246,6 +247,8 @@ export function AskLogPanel() {
               .map((kind) => `${t(`kind.${kind}`)} ${share(totals.kind[kind] ?? 0, totals.questions)}`)
               .join(" · ")}
           </p>
+
+          <AskStickersSent days={filters.days} />
 
           <div className="flex flex-col gap-2">
             <h3>{t("gaps")}</h3>

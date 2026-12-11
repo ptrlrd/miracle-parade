@@ -2275,16 +2275,25 @@
       "failed": "Không gửi được. Hãy thử lại."
     },
     "giftLists": "Có danh sách quà đã ghi nhận",
-    "stickers": "Nhãn dán",
-    "sendSticker": "Gửi nhãn dán",
-    "sticker": "Nhãn dán",
+    "stickers": "Biểu tượng cảm xúc",
+    "sendSticker": "Gửi biểu tượng cảm xúc",
+    "sticker": "Biểu tượng cảm xúc",
     "stickerNames": {
+      "smile": "Mỉm cười",
+      "laugh": "Cười lớn",
+      "sad": "Buồn",
+      "cry": "Khóc",
+      "shy": "Ngại ngùng",
+      "upset": "Bực bội",
+      "cute": "Dễ thương",
+      "stunned": "Sững sờ",
+      "cool": "Ngầu",
+      "surprised": "Ngạc nhiên",
+      "puzzled": "Bối rối",
       "hi": "Chào",
-      "happy": "Vui vẻ",
-      "love": "Yêu thương",
-      "applause": "Vỗ tay",
-      "thinking": "Suy nghĩ",
-      "confettitoss": "Tung giấy màu"
+      "thumb": "Tuyệt",
+      "think": "Suy nghĩ",
+      "clap": "Vỗ tay"
     }
   },
   "catchRecords": {
