@@ -6,6 +6,13 @@
       {
         "date": "2026-12-11",
         "title": {
+          "eng": "Outfit sets show a picture of the set on your character, or the starting character if you have not made one"
+        },
+        "href": "/outfit-sets"
+      },
+      {
+        "date": "2026-12-11",
+        "title": {
           "eng": "Every outfit set page shows the set on a 3D character, your saved one if you have it"
         },
         "href": "/outfit-sets"

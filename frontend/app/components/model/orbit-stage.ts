@@ -256,6 +256,12 @@ export class OrbitStage {
     this.invalidate();
   }
 
+  snapshot(type = "image/webp", quality = 0.86): string {
+    this.controls.update();
+    this.renderer.render(this.scene, this.camera);
+    return this.renderer.domElement.toDataURL(type, quality);
+  }
+
   private readonly tick = (now: number): void => {
     this.loop = window.requestAnimationFrame(this.tick);
     if (!this.seen) {
