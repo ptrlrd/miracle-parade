@@ -206,6 +206,30 @@
           ],
           "rows": [
             {
+              "code": "PTPLCOZYGIFT",
+              "reward": {
+                "eng": "Curio Sea Whistle ×5"
+              },
+              "status": {
+                "eng": "Reported, not yet verified"
+              },
+              "state": "reported",
+              "firstSeen": "2026-12-11",
+              "checked": "2026-12-11"
+            },
+            {
+              "code": "8BPTGJZNWM8Z",
+              "reward": {
+                "eng": "Not known yet"
+              },
+              "status": {
+                "eng": "Reported, not yet verified"
+              },
+              "state": "reported",
+              "firstSeen": "2026-12-11",
+              "checked": "2026-12-11"
+            },
+            {
               "code": "EB6BZW2FK4YV",
               "reward": {
                 "eng": "Sea Whistle ×1, Lucasprout ×60"
