@@ -980,7 +980,10 @@ export async function EntityView({ entity }: { entity: Entity }) {
           body: <RelRow entities={featured} />,
         });
       }
-      if (featured.some((piece) => piece.kind === "clothing")) {
+      const sellsClothing =
+        featured.some((piece) => piece.kind === "clothing") ||
+        parts.some(({ section }) => rowRefs(section.rows).some((ref) => ref.startsWith("clothing.")));
+      if (sellsClothing) {
         sections.push({
           id: "try-on",
           title: t("studio.tryOn"),
