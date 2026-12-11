@@ -141,9 +141,14 @@ export class CharacterScene {
     host: HTMLElement,
     manifest: CharacterManifest,
     base: string,
+    still = prefersStillness(),
   ): Promise<CharacterScene> {
     const body = await loadModel(`${base}/${manifest.body.file}`);
-    return new CharacterScene(new OrbitStage(host, prefersStillness()), manifest, base, body);
+    return new CharacterScene(new OrbitStage(host, still), manifest, base, body);
+  }
+
+  snapshot(): string {
+    return this.stage.snapshot();
   }
 
   private remember(object: Object3D): void {
