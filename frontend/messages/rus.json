@@ -245,6 +245,13 @@
     "permanent": "Постоянный",
     "past": "Прошедший"
   },
+  "bannerSchedule": {
+    "ends": "Окончание",
+    "serverTime": "{date}, {time} по времени сервера",
+    "fixedOffset": "{date}, {time} UTC{offset}",
+    "source": "Источник",
+    "notice": "Официальное объявление"
+  },
   "relation": {
     "lovedBy": "Кто любит",
     "likedBy": "Кому нравится",
@@ -399,7 +406,9 @@
     "menuKofi": "Ko-fi",
     "footerKofi": "Поддержать на Ko-fi",
     "menuDiscord": "Discord",
-    "footerDiscord": "Присоединиться к Discord"
+    "footerDiscord": "Присоединиться к Discord",
+    "footerSocial": "Подписаться на Miracle Parade",
+    "footerSocialOn": "Miracle Parade в {network}"
   },
   "notFound": {
     "metaTitle": "Страница не найдена",
@@ -541,7 +550,9 @@
     "bannerSoon": "Закончится в течение часа",
     "bannerUntil": "до {date}",
     "helpStart": "Начать участвовать",
-    "seasonNow": "Сейчас в сезоне:"
+    "seasonNow": "Сейчас в сезоне:",
+    "trustLine": "Все цифры взяты из вышедшей игры, а игроки проверяют и исправляют их.",
+    "trustLink": "Как мы следим за точностью данных"
   },
   "browse": {
     "searchLabel": "Фильтр по названию",
@@ -699,7 +710,10 @@
       "pieceList": "Предметы комплекта",
       "countsAs": "Считается как"
     },
-    "showMore": "Показать ещё (осталось {count})"
+    "showMore": "Показать ещё (осталось {count})",
+    "metaTitles": {
+      "recipes": "Все рецепты и ингредиенты"
+    }
   },
   "detail": {
     "breadcrumb": "Навигационная цепочка",
@@ -2307,7 +2321,8 @@
       "thumb": "Класс",
       "think": "Размышление",
       "clap": "Аплодисменты"
-    }
+    },
+    "greetReply": "Tala! Привет! Какую новость тебе раскопать?"
   },
   "catchRecords": {
     "title": "Самые крупные уловы",
@@ -2755,7 +2770,7 @@
     }
   },
   "dish": {
-    "metaTitle": "{name}: рецепт и ингредиенты",
+    "metaTitle": "{name}: рецепт и цена продажи",
     "metaLead": "Рецепт «{name}»: {ingredients}.",
     "craftTitle": "{name} (где получить и материалы)",
     "getTitle": "{name}: как получить",
@@ -2779,7 +2794,11 @@
     "unknownSlot": "В вики пока не указано, что считается за «{name}».",
     "seeAll": "Показать все ({count})",
     "relatedTitle": "Блюда, похожие на «{name}»",
-    "atLeast": "Эти подходят точно. Остальное в вики пока не указано."
+    "atLeast": "Эти подходят точно. Остальное в вики пока не указано.",
+    "metaPrice": "Цена продажи: {min}–{max} {currency}.",
+    "metaPriceOne": "Цена продажи: {price} {currency}.",
+    "neighborTitle": "{name}: день рождения и любимые подарки",
+    "findTitle": "{name}: где найти"
   },
   "codes": {
     "title": "Все коды",

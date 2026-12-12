@@ -245,6 +245,13 @@
     "permanent": "Thường trực",
     "past": "Đã qua"
   },
+  "bannerSchedule": {
+    "ends": "Kết thúc",
+    "serverTime": "{date}, {time} giờ máy chủ",
+    "fixedOffset": "{date}, {time} UTC{offset}",
+    "source": "Nguồn",
+    "notice": "Thông báo chính thức"
+  },
   "relation": {
     "lovedBy": "Được yêu thích bởi",
     "likedBy": "Được thích bởi",
@@ -399,7 +406,9 @@
     "menuKofi": "Ko-fi",
     "footerKofi": "Ủng hộ trên Ko-fi",
     "menuDiscord": "Discord",
-    "footerDiscord": "Tham gia Discord"
+    "footerDiscord": "Tham gia Discord",
+    "footerSocial": "Theo dõi Miracle Parade",
+    "footerSocialOn": "Miracle Parade trên {network}"
   },
   "notFound": {
     "metaTitle": "Không tìm thấy trang",
@@ -541,7 +550,9 @@
     "bannerSoon": "Kết thúc trong vòng một giờ",
     "bannerUntil": "đến {date}",
     "helpStart": "Bắt đầu đóng góp",
-    "seasonNow": "Đang trong mùa:"
+    "seasonNow": "Đang trong mùa:",
+    "trustLine": "Mọi con số đều lấy từ bản game đã phát hành, và người chơi kiểm tra, sửa lỗi.",
+    "trustLink": "Cách giữ dữ liệu chính xác"
   },
   "browse": {
     "searchLabel": "Lọc theo tên",
@@ -699,7 +710,10 @@
       "pieceList": "Các món trong bộ",
       "countsAs": "Được tính là"
     },
-    "showMore": "Xem thêm (còn {count})"
+    "showMore": "Xem thêm (còn {count})",
+    "metaTitles": {
+      "recipes": "Tất cả công thức và nguyên liệu"
+    }
   },
   "detail": {
     "breadcrumb": "Đường dẫn",
@@ -2307,7 +2321,8 @@
       "thumb": "Tuyệt",
       "think": "Suy nghĩ",
       "clap": "Vỗ tay"
-    }
+    },
+    "greetReply": "Tala! Chào bạn! Mình tìm tin gì cho bạn nhé?"
   },
   "catchRecords": {
     "title": "Kỷ lục bắt được lớn nhất",
@@ -2755,7 +2770,7 @@
     }
   },
   "dish": {
-    "metaTitle": "{name}: công thức và nguyên liệu",
+    "metaTitle": "Công thức {name} và giá bán",
     "metaLead": "Công thức {name}: {ingredients}.",
     "craftTitle": "{name} (Nơi nhận và nguyên liệu)",
     "getTitle": "{name}: Cách nhận",
@@ -2779,7 +2794,11 @@
     "unknownSlot": "Wiki chưa liệt kê những gì được tính là {name}.",
     "seeAll": "Xem tất cả {count}",
     "relatedTitle": "Món giống {name}",
-    "atLeast": "Những thứ này chắc chắn được tính. Wiki chưa liệt kê phần còn lại."
+    "atLeast": "Những thứ này chắc chắn được tính. Wiki chưa liệt kê phần còn lại.",
+    "metaPrice": "Giá bán {min}–{max} {currency}.",
+    "metaPriceOne": "Giá bán {price} {currency}.",
+    "neighborTitle": "{name}: Sinh nhật và quà yêu thích",
+    "findTitle": "{name}: Nơi tìm thấy"
   },
   "codes": {
     "title": "Tất cả mã",

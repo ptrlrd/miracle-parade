@@ -478,6 +478,13 @@
     "permanent": "Permanent",
     "past": "Past"
   },
+  "bannerSchedule": {
+    "ends": "Ends",
+    "serverTime": "{date}, {time} server time",
+    "fixedOffset": "{date}, {time} UTC{offset}",
+    "source": "Source",
+    "notice": "Official notice"
+  },
   "relation": {
     "lovedBy": "Loved by",
     "likedBy": "Liked by",
@@ -632,7 +639,9 @@
     "menuKofi": "Ko-fi",
     "footerKofi": "Support on Ko-fi",
     "menuDiscord": "Discord",
-    "footerDiscord": "Join the Discord"
+    "footerDiscord": "Join the Discord",
+    "footerSocial": "Follow Miracle Parade",
+    "footerSocialOn": "Miracle Parade on {network}"
   },
   "notFound": {
     "metaTitle": "Page not found",
@@ -774,7 +783,9 @@
     "bannerSoon": "Ends within the hour",
     "bannerUntil": "until {date}",
     "helpStart": "Start contributing",
-    "seasonNow": "In season now:"
+    "seasonNow": "In season now:",
+    "trustLine": "Every number comes from the released game, and players check and correct it.",
+    "trustLink": "How the data is kept honest"
   },
   "browse": {
     "searchLabel": "Filter by name",
@@ -932,7 +943,10 @@
       "pieceList": "Pieces in the set",
       "countsAs": "Counts as"
     },
-    "showMore": "Show more ({count} left)"
+    "showMore": "Show more ({count} left)",
+    "metaTitles": {
+      "recipes": "All Recipes and Ingredients"
+    }
   },
   "detail": {
     "breadcrumb": "Breadcrumb",
@@ -2540,7 +2554,8 @@
       "thumb": "Thumbs up",
       "think": "Thinking",
       "clap": "Clap"
-    }
+    },
+    "greetReply": "Tala! Hi there! What scoop can I dig up for you?"
   },
   "catchRecords": {
     "title": "Biggest catches",
@@ -2989,7 +3004,7 @@
     "edit": "Edit this page"
   },
   "dish": {
-    "metaTitle": "{name}: recipe and ingredients",
+    "metaTitle": "{name} Recipe and Sell Price",
     "metaLead": "{name} recipe: {ingredients}.",
     "craftTitle": "{name} (Where to Get It and Materials)",
     "getTitle": "{name}: How to Get",
@@ -3013,7 +3028,11 @@
     "unknownSlot": "The wiki does not list yet what counts as {name}.",
     "seeAll": "See all {count}",
     "relatedTitle": "Dishes like {name}",
-    "atLeast": "These count for certain. The wiki does not list the rest yet."
+    "atLeast": "These count for certain. The wiki does not list the rest yet.",
+    "metaPrice": "Sells for {min}–{max} {currency}.",
+    "metaPriceOne": "Sells for {price} {currency}.",
+    "neighborTitle": "{name}: Birthday and Loved Gifts",
+    "findTitle": "{name}: Where to Find It"
   },
   "codes": {
     "title": "Every code",

@@ -245,6 +245,13 @@
     "permanent": "常駐",
     "past": "往期"
   },
+  "bannerSchedule": {
+    "ends": "結束時間",
+    "serverTime": "{date} {time}（伺服器時間）",
+    "fixedOffset": "{date} {time}（UTC{offset}）",
+    "source": "來源",
+    "notice": "官方公告"
+  },
   "relation": {
     "lovedBy": "喜愛這項的友鄰",
     "likedBy": "有好感的友鄰",
@@ -399,7 +406,9 @@
     "menuKofi": "Ko-fi",
     "footerKofi": "在 Ko-fi 上贊助",
     "menuDiscord": "Discord",
-    "footerDiscord": "加入 Discord"
+    "footerDiscord": "加入 Discord",
+    "footerSocial": "追蹤 Miracle Parade",
+    "footerSocialOn": "Miracle Parade 的 {network}"
   },
   "notFound": {
     "metaTitle": "找不到頁面",
@@ -541,7 +550,9 @@
     "bannerSoon": "一小時內結束",
     "bannerUntil": "至 {date}",
     "helpStart": "開始貢獻",
-    "seasonNow": "當前季節："
+    "seasonNow": "當前季節：",
+    "trustLine": "所有數據都來自已發布的遊戲，並由玩家核對與修正。",
+    "trustLink": "資料如何保持準確"
   },
   "browse": {
     "searchLabel": "依名稱篩選",
@@ -699,7 +710,10 @@
       "pieceList": "套組內容",
       "countsAs": "食材類別"
     },
-    "showMore": "顯示更多（還有 {count} 個）"
+    "showMore": "顯示更多（還有 {count} 個）",
+    "metaTitles": {
+      "recipes": "全部食譜與食材"
+    }
   },
   "detail": {
     "breadcrumb": "導覽路徑",
@@ -2307,7 +2321,8 @@
       "thumb": "按讚",
       "think": "思考",
       "clap": "鼓掌"
-    }
+    },
+    "greetReply": "Tala！你好呀！想讓我幫你挖什麼獨家消息？"
   },
   "catchRecords": {
     "title": "最大捕獲紀錄",
@@ -2755,7 +2770,7 @@
     }
   },
   "dish": {
-    "metaTitle": "{name}：食譜與食材",
+    "metaTitle": "{name}食譜與售價",
     "metaLead": "{name}食譜：{ingredients}。",
     "craftTitle": "{name}（取得途徑與製作材料）",
     "getTitle": "{name}：取得方法",
@@ -2779,7 +2794,11 @@
     "unknownSlot": "維基還沒有列出哪些東西算作{name}。",
     "seeAll": "查看全部{count}種",
     "relatedTitle": "與{name}相似的料理",
-    "atLeast": "以上這些確定可用，其餘的維基尚未列出。"
+    "atLeast": "以上這些確定可用，其餘的維基尚未列出。",
+    "metaPrice": "售價{min}–{max}{currency}。",
+    "metaPriceOne": "售價{price}{currency}。",
+    "neighborTitle": "{name}：生日與最愛禮物",
+    "findTitle": "{name}：取得地點"
   },
   "codes": {
     "title": "全部兌換碼",

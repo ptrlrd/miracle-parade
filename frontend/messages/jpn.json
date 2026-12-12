@@ -480,7 +480,9 @@
     "menuKofi": "Ko-fi",
     "footerKofi": "Ko-fiで支援する",
     "menuDiscord": "Discord",
-    "footerDiscord": "Discordに参加する"
+    "footerDiscord": "Discordに参加する",
+    "footerSocial": "Miracle Parade をフォロー",
+    "footerSocialOn": "{network} の Miracle Parade"
   },
   "kinds": {
     "neighbor": "ご近所さん",
@@ -629,7 +631,9 @@
     "bannerSoon": "まもなく終了",
     "bannerUntil": "{date}まで",
     "helpStart": "編集に参加する",
-    "seasonNow": "いまの季節："
+    "seasonNow": "いまの季節：",
+    "trustLine": "数値はすべてリリース済みのゲームに基づき、プレイヤーが確認・修正しています。",
+    "trustLink": "データの正確さを保つしくみ"
   },
   "browse": {
     "searchLabel": "名前で絞り込む",
@@ -787,7 +791,10 @@
     "pieceCount": "{count, plural, other {#点}}",
     "notCraftable": "クラフト不可",
     "hours": "{start}〜{end}",
-    "showMore": "もっと見る（残り{count}件）"
+    "showMore": "もっと見る（残り{count}件）",
+    "metaTitles": {
+      "recipes": "レシピ一覧と材料"
+    }
   },
   "biome": {
     "meadow": "草原",
@@ -811,6 +818,13 @@
     "current": "開催中",
     "permanent": "常設",
     "past": "終了"
+  },
+  "bannerSchedule": {
+    "ends": "終了日時",
+    "serverTime": "{date} {time}（サーバー時間）",
+    "fixedOffset": "{date} {time}（UTC{offset}）",
+    "source": "出典",
+    "notice": "公式のお知らせ"
   },
   "relation": {
     "lovedBy": "大好きなご近所さん",
@@ -2540,7 +2554,8 @@
       "thumb": "いいね",
       "think": "考え中",
       "clap": "拍手"
-    }
+    },
+    "greetReply": "Tala！こんにちは！どんなスクープを探してほしい？"
   },
   "catchRecords": {
     "title": "大物ランキング",
@@ -2989,7 +3004,7 @@
     }
   },
   "dish": {
-    "metaTitle": "{name}：レシピと材料",
+    "metaTitle": "{name}のレシピと売値",
     "metaLead": "{name}のレシピ：{ingredients}。",
     "craftTitle": "{name}の入手場所とクラフト素材",
     "getTitle": "{name}の入手方法",
@@ -3013,7 +3028,11 @@
     "unknownSlot": "{name}に当てはまるものは、まだウィキに載っていません。",
     "seeAll": "{count}件すべて見る",
     "relatedTitle": "{name}に似た料理",
-    "atLeast": "これらは確実に当てはまります。ほかのものは、まだウィキに載っていません。"
+    "atLeast": "これらは確実に当てはまります。ほかのものは、まだウィキに載っていません。",
+    "metaPrice": "売値は{min}～{max}{currency}。",
+    "metaPriceOne": "売値は{price}{currency}。",
+    "neighborTitle": "{name}：誕生日と好きな贈り物",
+    "findTitle": "{name}：入手場所"
   },
   "codes": {
     "title": "すべてのコード",

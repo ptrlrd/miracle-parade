@@ -245,6 +245,13 @@
     "permanent": "Kalıcı",
     "past": "Geçmiş"
   },
+  "bannerSchedule": {
+    "ends": "Bitiş",
+    "serverTime": "{date}, {time} sunucu saati",
+    "fixedOffset": "{date}, {time} UTC{offset}",
+    "source": "Kaynak",
+    "notice": "Resmî duyuru"
+  },
   "relation": {
     "lovedBy": "Favorisi olanlar",
     "likedBy": "Sevenler",
@@ -399,7 +406,9 @@
     "menuKofi": "Ko-fi",
     "footerKofi": "Ko-fi'de destek ol",
     "menuDiscord": "Discord",
-    "footerDiscord": "Discord'a katıl"
+    "footerDiscord": "Discord'a katıl",
+    "footerSocial": "Miracle Parade'i takip et",
+    "footerSocialOn": "{network} üzerinde Miracle Parade"
   },
   "notFound": {
     "metaTitle": "Sayfa bulunamadı",
@@ -541,7 +550,9 @@
     "bannerSoon": "Bir saat içinde bitiyor",
     "bannerUntil": "{date} tarihine kadar",
     "helpStart": "Katkıda bulunmaya başla",
-    "seasonNow": "Şu an sezonda:"
+    "seasonNow": "Şu an sezonda:",
+    "trustLine": "Tüm sayılar yayımlanmış oyundan gelir; oyuncular kontrol edip düzeltir.",
+    "trustLink": "Verileri nasıl doğru tutuyoruz"
   },
   "browse": {
     "searchLabel": "Ada göre filtrele",
@@ -699,7 +710,10 @@
       "pieceList": "Setteki parçalar",
       "countsAs": "Malzeme türü"
     },
-    "showMore": "Daha fazla göster ({count} kaldı)"
+    "showMore": "Daha fazla göster ({count} kaldı)",
+    "metaTitles": {
+      "recipes": "Tüm Tarifler ve Malzemeler"
+    }
   },
   "detail": {
     "breadcrumb": "Sayfa yolu",
@@ -2307,7 +2321,8 @@
       "thumb": "Başparmak",
       "think": "Düşünme",
       "clap": "Alkış"
-    }
+    },
+    "greetReply": "Tala! Merhaba! Senin için hangi haberi bulayım?"
   },
   "catchRecords": {
     "title": "En büyük avlar",
@@ -2755,7 +2770,7 @@
     }
   },
   "dish": {
-    "metaTitle": "{name}: tarif ve malzemeler",
+    "metaTitle": "{name} Tarifi ve Satış Fiyatı",
     "metaLead": "{name} tarifi: {ingredients}.",
     "craftTitle": "{name} (Nereden Alınır ve Malzemeler)",
     "getTitle": "{name}: Nasıl Alınır",
@@ -2779,7 +2794,11 @@
     "unknownSlot": "Viki, {name} yerine neyin sayıldığını henüz listelemiyor.",
     "seeAll": "Tümünü gör ({count})",
     "relatedTitle": "{name} benzeri yemekler",
-    "atLeast": "Bunlar kesin sayılır. Viki geri kalanını henüz listelemiyor."
+    "atLeast": "Bunlar kesin sayılır. Viki geri kalanını henüz listelemiyor.",
+    "metaPrice": "Satış fiyatı: {min}–{max} {currency}.",
+    "metaPriceOne": "Satış fiyatı: {price} {currency}.",
+    "neighborTitle": "{name}: Doğum Günü ve Sevdiği Hediyeler",
+    "findTitle": "{name}: Nerede Bulunur"
   },
   "codes": {
     "title": "Tüm kodlar",

@@ -52,7 +52,7 @@ import { communitySectionHref } from "@/lib/community";
 import { localize } from "@/lib/localize";
 import { getTodayEntries } from "@/lib/today-entries";
 import { artSource } from "@/lib/placeholder-art";
-import { BANNER_GUIDE_SLUG, linkBanners, parseBanners } from "@/lib/banners";
+import { BANNER_GUIDE_SLUG, linkBanners, parseBanners, withOfficialDates } from "@/lib/banners";
 import {
   readRedeemTable,
   REDEEM_GUIDE_SLUG,
@@ -158,14 +158,16 @@ export default async function HomePage() {
   ]);
   const seasonName = seasonGuide ? localize(seasonGuide.name, locale as Locale).split(":")[0] : "";
   const communitySections = await listCommunitySections();
-  const banners = linkBanners(
-    parseBanners(bannerGuide?.notes?.eng ?? ""),
-    (await listEntities("banner")).map((pool) => ({
-      englishName: localize(pool.name, "eng"),
-      name: localize(pool.name, locale as Locale),
-      href: `/starsea-call/${pool.slug}`,
-      image: pool.icon,
-    })),
+  const pools = (await listEntities("banner")).map((pool) => ({
+    englishName: localize(pool.name, "eng"),
+    name: localize(pool.name, locale as Locale),
+    href: `/starsea-call/${pool.slug}`,
+    image: pool.icon,
+    schedule: pool.schedule,
+  }));
+  const banners = withOfficialDates(
+    linkBanners(parseBanners(bannerGuide?.notes?.eng ?? ""), pools),
+    pools,
   );
   const listed = usableCodes(
     readRedeemTable(await getDataTable(REDEEM_TABLE)),
@@ -245,6 +247,12 @@ export default async function HomePage() {
           </h1>
           <p className="mt-3 max-w-[34em] text-base text-muted sm:text-lead">
             {t("home.heroLead")}
+          </p>
+          <p className="mt-2 max-w-[34em] text-small text-muted">
+            {t("home.trustLine")}{" "}
+            <Link href="/about#about-honest" className="link">
+              {t("home.trustLink")}
+            </Link>
           </p>
           {seasonGuide && (
             <p className="mt-3">

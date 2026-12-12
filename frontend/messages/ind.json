@@ -245,6 +245,13 @@
     "permanent": "Permanen",
     "past": "Sudah lewat"
   },
+  "bannerSchedule": {
+    "ends": "Berakhir",
+    "serverTime": "{date}, {time} waktu server",
+    "fixedOffset": "{date}, {time} UTC{offset}",
+    "source": "Sumber",
+    "notice": "Pengumuman resmi"
+  },
   "relation": {
     "lovedBy": "Disukai oleh",
     "likedBy": "Disenangi oleh",
@@ -399,7 +406,9 @@
     "menuKofi": "Ko-fi",
     "footerKofi": "Dukung di Ko-fi",
     "menuDiscord": "Discord",
-    "footerDiscord": "Gabung ke Discord"
+    "footerDiscord": "Gabung ke Discord",
+    "footerSocial": "Ikuti Miracle Parade",
+    "footerSocialOn": "Miracle Parade di {network}"
   },
   "notFound": {
     "metaTitle": "Halaman tidak ditemukan",
@@ -541,7 +550,9 @@
     "bannerSoon": "Berakhir dalam satu jam",
     "bannerUntil": "sampai {date}",
     "helpStart": "Mulai berkontribusi",
-    "seasonNow": "Sedang musimnya:"
+    "seasonNow": "Sedang musimnya:",
+    "trustLine": "Setiap angka berasal dari game yang sudah rilis, dan pemain memeriksa serta memperbaikinya.",
+    "trustLink": "Cara data dijaga tetap akurat"
   },
   "browse": {
     "searchLabel": "Saring menurut nama",
@@ -699,7 +710,10 @@
       "pieceList": "Item dalam set",
       "countsAs": "Dihitung sebagai"
     },
-    "showMore": "Tampilkan lagi (sisa {count})"
+    "showMore": "Tampilkan lagi (sisa {count})",
+    "metaTitles": {
+      "recipes": "Semua Resep dan Bahan"
+    }
   },
   "detail": {
     "breadcrumb": "Jejak navigasi",
@@ -2307,7 +2321,8 @@
       "thumb": "Jempol",
       "think": "Berpikir",
       "clap": "Tepuk tangan"
-    }
+    },
+    "greetReply": "Tala! Halo! Kabar apa yang bisa kucarikan untukmu?"
   },
   "catchRecords": {
     "title": "Tangkapan terbesar",
@@ -2755,7 +2770,7 @@
     }
   },
   "dish": {
-    "metaTitle": "{name}: resep dan bahan",
+    "metaTitle": "Resep {name} dan Harga Jual",
     "metaLead": "Resep {name}: {ingredients}.",
     "craftTitle": "{name} (Tempat Mendapatkan dan Bahan)",
     "getTitle": "{name}: Cara Mendapatkan",
@@ -2779,7 +2794,11 @@
     "unknownSlot": "Wiki belum mencantumkan apa saja yang terhitung sebagai {name}.",
     "seeAll": "Lihat semua ({count})",
     "relatedTitle": "Hidangan yang mirip {name}",
-    "atLeast": "Yang ini pasti terhitung. Wiki belum mencantumkan sisanya."
+    "atLeast": "Yang ini pasti terhitung. Wiki belum mencantumkan sisanya.",
+    "metaPrice": "Dijual {min}–{max} {currency}.",
+    "metaPriceOne": "Dijual {price} {currency}.",
+    "neighborTitle": "{name}: Ulang Tahun dan Hadiah Favorit",
+    "findTitle": "{name}: Lokasi"
   },
   "codes": {
     "title": "Semua kode",

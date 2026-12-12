@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  isGreeting,
   markReported,
   CHAT_KEEP,
   chatId,
@@ -17,6 +18,20 @@ import {
   SENT_STICKERS,
   type ChatMessage,
 } from "./ask-chat";
+
+describe("greetings", () => {
+  it("knows a plain hello in any language, with or without the helper's name", () => {
+    for (const said of ["hi", "Hello!", "hey trixie", "  hola ", "こんにちは", "Привет!"]) {
+      expect(isGreeting(said)).toBe(true);
+    }
+  });
+
+  it("leaves real questions alone", () => {
+    for (const said of ["hi how do i get dough", "hello kitty bed", "where is mobai"]) {
+      expect(isGreeting(said)).toBe(false);
+    }
+  });
+});
 
 describe("stickers", () => {
   it("knows the fifteen emojis a visitor can send", () => {

@@ -245,6 +245,13 @@
     "permanent": "Permanente",
     "past": "Encerrado"
   },
+  "bannerSchedule": {
+    "ends": "Termina",
+    "serverTime": "{date}, {time} horário do servidor",
+    "fixedOffset": "{date}, {time} UTC{offset}",
+    "source": "Fonte",
+    "notice": "Aviso oficial"
+  },
   "relation": {
     "lovedBy": "Favorito de",
     "likedBy": "Curtido por",
@@ -399,7 +406,9 @@
     "menuKofi": "Ko-fi",
     "footerKofi": "Apoiar no Ko-fi",
     "menuDiscord": "Discord",
-    "footerDiscord": "Entrar no Discord"
+    "footerDiscord": "Entrar no Discord",
+    "footerSocial": "Siga a Miracle Parade",
+    "footerSocialOn": "Miracle Parade no {network}"
   },
   "notFound": {
     "metaTitle": "Página não encontrada",
@@ -541,7 +550,9 @@
     "bannerSoon": "Termina em menos de uma hora",
     "bannerUntil": "até {date}",
     "helpStart": "Começar a contribuir",
-    "seasonNow": "Na temporada agora:"
+    "seasonNow": "Na temporada agora:",
+    "trustLine": "Todos os números vêm do jogo lançado, e os jogadores conferem e corrigem.",
+    "trustLink": "Como os dados se mantêm confiáveis"
   },
   "browse": {
     "searchLabel": "Filtrar por nome",
@@ -699,7 +710,10 @@
       "pieceList": "Peças do conjunto",
       "countsAs": "Conta como"
     },
-    "showMore": "Mostrar mais (faltam {count})"
+    "showMore": "Mostrar mais (faltam {count})",
+    "metaTitles": {
+      "recipes": "Todas as receitas e ingredientes"
+    }
   },
   "detail": {
     "breadcrumb": "Trilha de navegação",
@@ -2307,7 +2321,8 @@
       "thumb": "Joinha",
       "think": "Pensando",
       "clap": "Palmas"
-    }
+    },
+    "greetReply": "Tala! Oi! Que novidade posso descobrir para você?"
   },
   "catchRecords": {
     "title": "Maiores capturas",
@@ -2755,7 +2770,7 @@
     }
   },
   "dish": {
-    "metaTitle": "{name}: receita e ingredientes",
+    "metaTitle": "Receita de {name} e preço de venda",
     "metaLead": "Receita de {name}: {ingredients}.",
     "craftTitle": "{name} (onde conseguir e materiais)",
     "getTitle": "{name}: como conseguir",
@@ -2779,7 +2794,11 @@
     "unknownSlot": "A wiki ainda não lista o que conta como {name}.",
     "seeAll": "Ver todos os {count}",
     "relatedTitle": "Pratos parecidos com {name}",
-    "atLeast": "Estes contam com certeza. A wiki ainda não lista o restante."
+    "atLeast": "Estes contam com certeza. A wiki ainda não lista o restante.",
+    "metaPrice": "Vende por {min}–{max} {currency}.",
+    "metaPriceOne": "Vende por {price} {currency}.",
+    "neighborTitle": "{name}: aniversário e presentes favoritos",
+    "findTitle": "{name}: onde encontrar"
   },
   "codes": {
     "title": "Todos os códigos",

@@ -1796,10 +1796,10 @@ def test_the_seeded_redeem_codes_are_a_dataset_and_answerable(anon, db, seeded):
     assert len({row["code"] for row in rows}) == len(rows) >= 13
     assert all(row["state"] in ("official", "reported") and row["checked"] for row in rows)
     assert all(row.get("verified") in (None, "2026-12-10") and "claimed" not in row for row in rows)
-    assert {row["code"] for row in rows if row["state"] == "official"} == {
-        "EB6BZW2FK4YV",
-        "CUPTPL1204",
-    }
+    assert not any(row["state"] == "official" for row in rows)
+    assert not any("until" in row for row in rows)
+    verified = {row["code"] for row in rows if row.get("verified")}
+    assert {"EB6BZW2FK4YV", "CUPTPL1204"} <= verified
     live = anon.get("/v1/guide/redeem-codes").json()
     assert live["slug"] == "redeem-codes" and "## How to redeem a code" in live["notes"]["eng"]
     found = paths(db, "are there any redeem codes")
@@ -2317,3 +2317,139 @@ def test_banner_questions_list_the_starsea_call_pools_on_now_and_always(anon, db
     ):
         assert put(anon, question, ip=f"10.13.1.{at}").json()["via"] != "notes", question
     assert "banners, pulls or" in ask.SYSTEM_PROMPT
+
+
+def test_retrieval_puts_the_planner_first_for_who_to_bring(db, seeded):
+    db.add(
+        Dataset(
+            key="neighbor-planner",
+            data={
+                "title": {"eng": "Neighbor Planner"},
+                "sections": [
+                    {
+                        "id": "islet-companions",
+                        "columns": [
+                            {"key": "skill", "label": {"eng": "Skill"}},
+                            {"key": "experts", "label": {"eng": "Expert companions"}},
+                        ],
+                        "rows": [
+                            {
+                                "skill": [{"name": {"eng": "Bug-Catching"}}],
+                                "experts": [{"ref": "neighbor.mochi", "name": {"eng": "Mochi"}}],
+                            },
+                            {
+                                "skill": [{"name": {"eng": "Mining"}}],
+                                "experts": [{"ref": "neighbor.mochi", "name": {"eng": "Mochi"}}],
+                            },
+                        ],
+                    }
+                ],
+            },
+        )
+    )
+    db.commit()
+    found = retrieval.retrieve(db, "I'm about to go catch bugs, who should I bring with me?", "eng")
+    rows = [chunk for chunk, _score in found if chunk.path == "/data/neighbor-planner"]
+    assert rows and rows[0].title == "Neighbor Planner: Bug-Catching"
+    assert "name Bug-Catching" not in rows[0].text
+    assert "/data/neighbor-planner" not in paths(db, "where can I catch bugs")
+
+
+def test_banner_questions_with_everyday_words_get_the_pool_list(anon, db, seeded, model):
+    import_data(
+        db,
+        {
+            "format": 1,
+            "entities": [
+                {
+                    "key": "banner.first-light",
+                    "kind": "banner",
+                    "visibility": "public",
+                    "slug": "first-light",
+                    "name": {"eng": "First Light"},
+                    "game": {},
+                },
+            ],
+        },
+    )
+    db.commit()
+    for at, question in enumerate(
+        [
+            "What banners are happening",
+            "what banners are out right now",
+            "which pools are running at the moment",
+        ]
+    ):
+        body = put(anon, question, ip=f"10.13.2.{at}").json()
+        assert (body["kind"], body["via"]) == ("answer", "notes"), question
+        assert "First Light" in body["answer"], question
+    model.reply = "ANSWER\nIt is a pull."
+    assert put(anon, "how does starsea call work", ip="10.13.2.9").json()["via"] != "notes"
+
+
+def _pool(slug, name, section):
+    return {
+        "key": f"banner.{slug}",
+        "kind": "banner",
+        "visibility": "public",
+        "slug": slug,
+        "name": {"eng": name},
+        "game": {"tables": [{"table": "test-pools", "section": section}]},
+    }
+
+
+def _pool_rows(kind, count):
+    return [{"item": [{"ref": f"{kind}.piece-{at}", "text": "x"}]} for at in range(count)]
+
+
+def test_banner_questions_can_ask_for_outfit_or_furniture_pools(anon, db, seeded, model):
+    import_data(
+        db,
+        {
+            "format": 1,
+            "entities": [
+                _pool("silk-dream", "Silk Dream", "pool-1"),
+                _pool("moon-parlor", "Moon Parlor", "pool-2"),
+                _pool("velvet-step", "Velvet Step", "exchange-3"),
+            ],
+            "datasets": {
+                "test-pools": {
+                    "title": {"eng": "Pools"},
+                    "sections": [
+                        {"id": "pool-1", "rows": _pool_rows("clothing", 3)},
+                        {
+                            "id": "pool-2",
+                            "rows": _pool_rows("furniture", 4) + _pool_rows("recipe", 1),
+                        },
+                        {"id": "exchange-3", "rows": _pool_rows("outfit-set", 2)},
+                    ],
+                }
+            },
+        },
+    )
+    db.commit()
+    for at, (question, kind, names) in enumerate(
+        [
+            ("what outfit banners are there", "Clothing", "Silk Dream, Velvet Step"),
+            ("which clothes pools are running now", "Clothing", "Silk Dream, Velvet Step"),
+            ("which furniture banners are on", "Furniture", "Moon Parlor"),
+            ("list the decor banners", "Furniture", "Moon Parlor"),
+        ]
+    ):
+        body = put(anon, question, ip=f"10.13.3.{at}").json()
+        assert (body["kind"], body["via"]) == ("answer", "notes"), question
+        assert body["answer"].split("\n") == [
+            f"Tala! Starsea Call pools, {kind}",
+            f"Current: {names}",
+        ], question
+    for at, (question, lang, names) in enumerate(
+        [("今の家具ガチャは", "jpn", "Moon Parlor"), ("服装卡池有哪些", "chs", "Silk Dream")]
+    ):
+        body = put(anon, question, lang=lang, ip=f"10.13.4.{at}").json()
+        assert body["via"] == "notes", question
+        assert names in body["answer"], question
+    model.reply = "ANSWER\nIt is a hanging banner."
+    assert (
+        put(anon, "how do i get the night market pole banner", ip="10.13.3.9").json()["via"]
+        != "notes"
+    )

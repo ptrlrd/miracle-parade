@@ -52,6 +52,22 @@ export const SENT_STICKERS = [
 export type SentSticker = (typeof SENT_STICKERS)[number];
 export const REPLY_STICKERS: readonly string[] = SENT_STICKERS;
 export const STICKER_REPLY_DELAY = 700;
+export const GREETING_STICKER = "hi";
+const GREETING_TRIM = /^[\s.!！。？?~]+|[\s.!！。？?~]+$/g;
+const GREETING_NAME = /\s*(trixie|kookoo)$/;
+const GREETINGS: ReadonlySet<string> = new Set([
+  "hi", "hii", "hiya", "hello", "helo", "hey", "heya", "yo", "howdy", "tala",
+  "good morning", "good afternoon", "good evening", "gm", "morning",
+  "你好", "您好", "嗨", "哈喽", "早安", "早上好", "晚上好",
+  "hallo", "guten tag", "moin", "bonjour", "salut", "coucou", "halo", "hai", "ciao", "buongiorno",
+  "こんにちは", "こんばんは", "おはよう", "やあ", "안녕", "안녕하세요", "olá", "ola", "oi", "bom dia",
+  "привет", "здравствуйте", "hola", "buenas", "สวัสดี", "merhaba", "selam", "xin chào", "chào",
+]);
+
+export function isGreeting(text: string): boolean {
+  const plain = text.toLowerCase().replace(GREETING_TRIM, "").replace(GREETING_NAME, "");
+  return GREETINGS.has(plain.replace(GREETING_TRIM, ""));
+}
 
 export function isSentSticker(name: string): name is SentSticker {
   return (SENT_STICKERS as readonly string[]).includes(name);

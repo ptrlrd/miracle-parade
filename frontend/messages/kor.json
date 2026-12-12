@@ -245,6 +245,13 @@
     "permanent": "상시",
     "past": "종료"
   },
+  "bannerSchedule": {
+    "ends": "종료",
+    "serverTime": "{date} {time} (서버 시간)",
+    "fixedOffset": "{date} {time} (UTC{offset})",
+    "source": "출처",
+    "notice": "공식 공지"
+  },
   "relation": {
     "lovedBy": "아주 좋아하는 이웃",
     "likedBy": "좋아하는 이웃",
@@ -399,7 +406,9 @@
     "menuKofi": "Ko-fi",
     "footerKofi": "Ko-fi로 후원하기",
     "menuDiscord": "Discord",
-    "footerDiscord": "Discord 참여하기"
+    "footerDiscord": "Discord 참여하기",
+    "footerSocial": "Miracle Parade 팔로우",
+    "footerSocialOn": "{network}의 Miracle Parade"
   },
   "notFound": {
     "metaTitle": "페이지를 찾을 수 없음",
@@ -541,7 +550,9 @@
     "bannerSoon": "1시간 안에 종료",
     "bannerUntil": "{date}까지",
     "helpStart": "기여 시작하기",
-    "seasonNow": "지금 시즌:"
+    "seasonNow": "지금 시즌:",
+    "trustLine": "모든 수치는 출시된 게임에서 가져오며, 플레이어가 확인하고 수정합니다.",
+    "trustLink": "데이터를 정확하게 유지하는 방법"
   },
   "browse": {
     "searchLabel": "이름으로 필터",
@@ -699,7 +710,10 @@
       "pieceList": "세트 구성품",
       "countsAs": "식재료 분류"
     },
-    "showMore": "더 보기 ({count}개 남음)"
+    "showMore": "더 보기 ({count}개 남음)",
+    "metaTitles": {
+      "recipes": "전체 레시피와 재료"
+    }
   },
   "detail": {
     "breadcrumb": "현재 위치",
@@ -2307,7 +2321,8 @@
       "thumb": "엄지 척",
       "think": "생각 중",
       "clap": "박수"
-    }
+    },
+    "greetReply": "Tala! 안녕! 어떤 소식을 찾아 줄까?"
   },
   "catchRecords": {
     "title": "최대 크기 기록",
@@ -2755,7 +2770,7 @@
     }
   },
   "dish": {
-    "metaTitle": "{name}: 레시피와 재료",
+    "metaTitle": "{name} 레시피와 판매가",
     "metaLead": "{name} 레시피: {ingredients}.",
     "craftTitle": "{name} 얻는 곳과 제작 재료",
     "getTitle": "{name} 얻는 방법",
@@ -2779,7 +2794,11 @@
     "unknownSlot": "{name}에 해당하는 것은 아직 위키에 없습니다.",
     "seeAll": "{count}개 모두 보기",
     "relatedTitle": "{name}와(과) 비슷한 요리",
-    "atLeast": "위 항목은 확실히 해당됩니다. 나머지는 아직 위키에 없습니다."
+    "atLeast": "위 항목은 확실히 해당됩니다. 나머지는 아직 위키에 없습니다.",
+    "metaPrice": "판매가 {min}–{max} {currency}.",
+    "metaPriceOne": "판매가 {price} {currency}.",
+    "neighborTitle": "{name}: 생일과 좋아하는 선물",
+    "findTitle": "{name}: 획득 장소"
   },
   "codes": {
     "title": "모든 코드",
