@@ -169,6 +169,7 @@ export const NAV_SECTIONS = [
   { key: "news", href: "/news" },
   { key: "systems", href: "/systems" },
   { key: "data", href: "/data" },
+  { key: "images", href: "/images" },
   { key: "guides", href: "/guides" },
   { key: "tools", href: "/tools" },
   { key: "changelog", href: "/changelog" },

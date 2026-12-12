@@ -27,6 +27,7 @@ export const STATIC_PATHS = [
   "/news",
   ...systemPaths(),
   "/data",
+  "/images",
   "/guides",
   COMMUNITY_ROOT,
   "/tools",

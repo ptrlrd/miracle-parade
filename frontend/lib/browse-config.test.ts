@@ -3,6 +3,7 @@ import { applyState, defaultState } from "@/app/components/browse/state";
 import type {
   Banner,
   BannerStatus,
+  Furniture,
   FurnitureSet,
   Galaxy,
   GalleryEntity,
@@ -12,7 +13,14 @@ import type {
   ItemCategory,
   SpawnRule,
 } from "@/types/game-data";
-import { buildBrowseData, DIRECTORIES, galleryHours, type BrowseContext } from "./browse-config";
+import {
+  buildBrowseData,
+  DIRECTORIES,
+  furnitureTypeOptions,
+  furnitureTypeValue,
+  galleryHours,
+  type BrowseContext,
+} from "./browse-config";
 
 function critter(spawn: Partial<SpawnRule>[]): GalleryEntity {
   return {
@@ -255,5 +263,41 @@ describe("item list", () => {
     const crate = items.find((entry) => entry.slug === "crate");
     expect(crate?.fields.price).toEqual({ type: "unknown" });
     expect(crate?.fields.buy).toEqual({ type: "none" });
+  });
+});
+
+describe("furniture types", () => {
+  const typed = (category: string, subCategory?: string, deu?: string) =>
+    ({
+      kind: "furniture",
+      category,
+      subCategory,
+      extra: subCategory
+        ? [{ label: { eng: "Type" }, value: { eng: subCategory, ...(deu ? { deu } : {}) } }]
+        : [],
+    }) as unknown as Furniture;
+
+  it("turns a subcategory into a stable filter value", () => {
+    expect(furnitureTypeValue({ subCategory: "Paths & Bridges" })).toBe("paths-bridges");
+    expect(furnitureTypeValue({ subCategory: "Racks & Shelves" })).toBe("racks-shelves");
+    expect(furnitureTypeValue({})).toBeNull();
+  });
+
+  it("offers each subcategory once, in category order, named in the visitor's language", () => {
+    const options = furnitureTypeOptions(
+      [
+        typed("other", "Paths & Bridges", "Wege & Brücken"),
+        typed("basic", "Seating"),
+        typed("other", "Paths & Bridges", "Wege & Brücken"),
+        typed("other", "Crafting Tables"),
+        typed("other"),
+      ],
+      "deu",
+    );
+    expect(options).toEqual([
+      { value: "seating", label: "Seating" },
+      { value: "crafting-tables", label: "Crafting Tables" },
+      { value: "paths-bridges", label: "Wege & Brücken" },
+    ]);
   });
 });

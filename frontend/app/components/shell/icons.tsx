@@ -146,6 +146,13 @@ const PATHS: Record<IconName, ReactNode> = {
       <path d="M3.5 10h17M3.5 14.75h17M9.5 10v9.5" />
     </>
   ),
+  images: (
+    <>
+      <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
+      <circle cx="9" cy="9.5" r="1.75" />
+      <path d="m3.5 17 5-4.5 3.500 3 3-2.500 5.500 4.500" />
+    </>
+  ),
   changelog: (
     <>
       <circle cx="12" cy="12" r="8.5" />

@@ -151,6 +151,7 @@
     "new": "Mới",
     "systems": "Hệ thống",
     "data": "Dữ liệu",
+    "images": "Hình ảnh",
     "guides": "Hướng dẫn",
     "tools": "Công cụ",
     "changelog": "Nhật ký thay đổi",
@@ -508,7 +509,8 @@
       "starsea-call": "kho, lượt rút, quầy đổi",
       "islets": "sinh vật, đặc sản",
       "furniture-sets": "mọi món trong một bộ",
-      "outfit-sets": "mọi món của một bộ đồ"
+      "outfit-sets": "mọi món của một bộ đồ",
+      "images": "Biểu tượng cảm xúc, nhãn dán, mọi biểu tượng"
     },
     "neighborsAll": "Tất cả {count} hàng xóm",
     "updatesTitle": "Thay đổi gần đây",
@@ -2781,5 +2783,34 @@
     "reported": "Đã báo, cảm ơn",
     "reportSlow": "Báo quá nhiều. Hãy thử lại sau.",
     "reportFailed": "Không gửi được. Hãy thử lại."
+  },
+  "images": {
+    "title": "Hình ảnh",
+    "lead": "Mọi hình ảnh trên Miracle Parade: biểu tượng cảm xúc trò chuyện, nhãn dán, biểu cảm, ảnh banner và biểu tượng của mọi trang.",
+    "sectionsLabel": "Mục",
+    "sections": {
+      "emojis": "Biểu tượng cảm xúc trò chuyện",
+      "stickers": "Nhãn dán hàng xóm",
+      "reactions": "Biểu cảm",
+      "banners": "Ảnh Gọi Thuyền",
+      "icons": "Biểu tượng"
+    },
+    "notes": {
+      "emojis": "Các biểu tượng cảm xúc màu vàng bạn có thể gửi trong trò chuyện, kèm tên trong game.",
+      "stickers": "Nhãn dán hàng xóm từ bản Trung Quốc nên chữ trên đó là tiếng Trung.",
+      "reactions": "{count} biểu tượng biểu cảm trong vòng biểu cảm của bạn.",
+      "banners": "Ảnh của từng banner Gọi Thuyền. Mở banner để xem có gì.",
+      "icons": "Biểu tượng của mọi trang trên trang web, nhóm theo loại. Mở một nhóm để xem biểu tượng; mỗi biểu tượng dẫn đến trang của nó."
+    },
+    "download": "Tải xuống",
+    "downloadNote": "Nếu Tải xuống chỉ mở ảnh, hãy nhấp chuột phải hoặc nhấn giữ ảnh rồi lưu từ đó.",
+    "sticker": "Nhãn dán {number}",
+    "count": "{count} biểu tượng",
+    "loading": "Đang tải biểu tượng…",
+    "failed": "Không tải được biểu tượng. Hãy thử lại sau.",
+    "search": "Lọc theo tên",
+    "more": "Hiện thêm (còn {count})",
+    "image": "Mở ảnh",
+    "empty": "Hiện chưa có gì để hiển thị."
   }
 }

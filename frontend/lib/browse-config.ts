@@ -450,6 +450,32 @@ const gallery: DirectoryDef<GalleryEntity> = {
   ],
 };
 
+export function furnitureTypeValue(f: Pick<Furniture, "subCategory">): string | null {
+  const value = (f.subCategory ?? "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return value || null;
+}
+
+function furnitureTypeLabel(f: Furniture, locale: Locale): string {
+  const row = f.extra?.find((detail) => detail.label.eng === "Type");
+  return (row && localize(row.value, locale)) || f.subCategory || "";
+}
+
+export function furnitureTypeOptions(entities: readonly Furniture[], locale: Locale): BrowseOption[] {
+  const seen = new Map<string, { label: string; category: number }>();
+  for (const f of entities) {
+    const value = furnitureTypeValue(f);
+    if (value && !seen.has(value)) {
+      seen.set(value, { label: furnitureTypeLabel(f, locale), category: FURNITURE_CATEGORIES.indexOf(f.category) });
+    }
+  }
+  return [...seen]
+    .sort(([, a], [, b]) => a.category - b.category || a.label.localeCompare(b.label, HTML_LANG[locale]))
+    .map(([value, { label }]) => ({ value, label }));
+}
+
 const furniture: DirectoryDef<Furniture> = {
   segment: "furniture",
   facets: [
@@ -468,6 +494,15 @@ const furniture: DirectoryDef<Furniture> = {
       options: (ctx) =>
         FURNITURE_CATEGORIES.map((c) => ({ value: c, label: ctx.t(`furnitureCategory.${c}`) })),
       values: (f) => [f.category],
+    },
+    {
+      key: "type",
+      label: "type",
+      options: (ctx, entities) => furnitureTypeOptions(entities, ctx.locale),
+      values: (f) => {
+        const value = furnitureTypeValue(f);
+        return value ? [value] : [];
+      },
     },
     {
       key: "craftable",

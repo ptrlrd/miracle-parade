@@ -151,6 +151,7 @@
     "new": "新",
     "systems": "玩法",
     "data": "資料",
+    "images": "圖片",
     "guides": "攻略",
     "tools": "工具",
     "changelog": "更新紀錄",
@@ -508,7 +509,8 @@
       "starsea-call": "獎池、抽取、兌換",
       "islets": "生物、特產",
       "furniture-sets": "套組裡的每一件家具",
-      "outfit-sets": "套組裡的每一件服裝"
+      "outfit-sets": "套組裡的每一件服裝",
+      "images": "表情、貼圖和所有圖示"
     },
     "neighborsAll": "全部 {count} 位友鄰",
     "updatesTitle": "最近變更",
@@ -2781,5 +2783,34 @@
     "reported": "已回報，謝謝",
     "reportSlow": "回報太多，請稍後再試。",
     "reportFailed": "傳送失敗，請重試。"
+  },
+  "images": {
+    "title": "圖片",
+    "lead": "Miracle Parade 上的所有圖片：聊天表情、貼圖、表情動作、卡池圖和每個頁面的圖示。",
+    "sectionsLabel": "分區",
+    "sections": {
+      "emojis": "聊天表情",
+      "stickers": "友鄰貼圖",
+      "reactions": "表情動作",
+      "banners": "星海喚舟圖片",
+      "icons": "圖示"
+    },
+    "notes": {
+      "emojis": "可以在聊天中傳送的黃色表情，名稱與遊戲一致。",
+      "stickers": "來自國服的友鄰貼圖，所以配字是中文。",
+      "reactions": "表情動作輪盤上的 {count} 個動作圖示。",
+      "banners": "每個星海喚舟卡池的圖片。打開卡池可以查看內容。",
+      "icons": "本站每個頁面的圖示，按種類分組。展開分組查看圖示，每個圖示都連結到對應頁面。"
+    },
+    "download": "下載",
+    "downloadNote": "如果點擊下載後只是開啟了圖片，請按右鍵或長按圖片另存。",
+    "sticker": "貼圖 {number}",
+    "count": "{count} 個圖示",
+    "loading": "正在載入圖示…",
+    "failed": "圖示載入失敗，請稍後再試。",
+    "search": "依名稱篩選",
+    "more": "顯示更多（還有 {count} 個）",
+    "image": "開啟圖片",
+    "empty": "目前沒有內容。"
   }
 }

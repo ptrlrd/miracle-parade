@@ -175,6 +175,7 @@ export interface Furniture extends EntityBase<"furniture"> {
   buyPrice?: Field<number>;
   sellPrice: Field<number>;
   recipe?: EntityRef<"recipe">;
+  subCategory?: string;
 }
 
 export const CLOTHING_CATEGORIES = [

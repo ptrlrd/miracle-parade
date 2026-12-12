@@ -376,6 +376,7 @@
     "new": "New",
     "systems": "Systems",
     "data": "Data",
+    "images": "Images",
     "guides": "Guides",
     "tools": "Tools",
     "changelog": "Changelog",
@@ -733,7 +734,8 @@
       "starsea-call": "pools, draws, exchanges",
       "islets": "creatures, specialties",
       "furniture-sets": "every piece of a set",
-      "outfit-sets": "every piece of an outfit"
+      "outfit-sets": "every piece of an outfit",
+      "images": "Emojis, stickers, every icon"
     },
     "neighborsAll": "All {count} neighbors",
     "updatesTitle": "Recent changes",
@@ -3007,5 +3009,34 @@
     "reported": "Reported, thanks",
     "reportSlow": "Too many reports. Try again later.",
     "reportFailed": "Couldn't send. Try again."
+  },
+  "images": {
+    "title": "Images",
+    "lead": "Every picture on Miracle Parade: chat emojis, stickers, reactions, banner art and the icon of every page.",
+    "sectionsLabel": "Sections",
+    "sections": {
+      "emojis": "Chat emojis",
+      "stickers": "Neighbor stickers",
+      "reactions": "Reactions",
+      "banners": "Starsea Call art",
+      "icons": "Icons"
+    },
+    "notes": {
+      "emojis": "The yellow emojis you can send in chat, with the names the game gives them.",
+      "stickers": "Neighbor stickers from the Chinese release, so their captions are in Chinese.",
+      "reactions": "The {count} reaction icons from your reaction wheel.",
+      "banners": "The art of each Starsea Call pool. Open a pool to see what it offers.",
+      "icons": "The icon of every page on the site, grouped by kind. Open a group to see its icons; each one links to its page."
+    },
+    "download": "Download",
+    "downloadNote": "If Download opens the picture instead of saving it, right-click or long-press the picture and save it from there.",
+    "sticker": "Sticker {number}",
+    "count": "{count, plural, one {# icon} other {# icons}}",
+    "loading": "Loading the icons…",
+    "failed": "The icons could not be loaded. Try again in a moment.",
+    "search": "Filter by name",
+    "more": "Show more ({count} left)",
+    "image": "Open image",
+    "empty": "Nothing to show here right now."
   }
 }

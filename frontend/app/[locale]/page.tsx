@@ -318,7 +318,7 @@ export default async function HomePage() {
                     </span>
                     <span className={tileNote}>
                       {t(
-                        `home.tileBlurb.${item.key as "market" | "systems" | "data" | "guides" | "tools" | "changelog"}`,
+                        `home.tileBlurb.${item.key as "market" | "systems" | "data" | "images" | "guides" | "tools" | "changelog"}`,
                       )}
                     </span>
                   </span>
