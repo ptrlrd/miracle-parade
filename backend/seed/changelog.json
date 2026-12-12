@@ -6,6 +6,13 @@
       {
         "date": "2026-12-12",
         "title": {
+          "eng": "New NPCs category: meet the Galactic Bazaar hosts and the characters from Neighbor stories, from Aleo and Nimue to Kate and Kathy"
+        },
+        "href": "/neighbors?type=npc"
+      },
+      {
+        "date": "2026-12-12",
+        "title": {
           "eng": "Ask Trixie or Mobai who is good for bug catching, mining or any skill and they name the best Neighbors, with a link that opens the planner on that skill"
         },
         "href": "/tools/neighbor-planner"
