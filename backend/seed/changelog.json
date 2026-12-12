@@ -6,6 +6,13 @@
       {
         "date": "2026-12-11",
         "title": {
+          "eng": "Ask Trixie or Mobai which banners are on and they list the Starsea Call pools running now and the permanent ones"
+        },
+        "href": "/starsea-call"
+      },
+      {
+        "date": "2026-12-11",
+        "title": {
           "eng": "Trixie knows what each material is used for, such as the recipes that need Meteorite Ore"
         },
         "href": "/"
