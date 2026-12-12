@@ -351,6 +351,8 @@ export const ASK_LOG_RANGES = [1, 7, 30, 0] as const;
 export const ASK_LOG_KINDS = ["answer", "uncovered", "declined", "resting", "error", "support"] as const;
 export const ASK_LOG_VIAS = ["notes", "cache", "model", "none"] as const;
 export type AskLogSource = "site" | "discord";
+export const ASK_LOG_ENTRIES = ["command", "dm", "mention"] as const;
+export type AskLogEntry = (typeof ASK_LOG_ENTRIES)[number];
 export type AskLogKind = (typeof ASK_LOG_KINDS)[number];
 export type AskLogVia = (typeof ASK_LOG_VIAS)[number];
 
@@ -381,6 +383,7 @@ export interface AskLogRow {
   reasoningTokens: number | null;
   chat: string | null;
   source: AskLogSource;
+  entry: AskLogEntry | null;
   reportedAt: string | null;
   reportReason: string | null;
   reportNote: string;
@@ -415,6 +418,7 @@ export interface AskLogBoard {
     medianUpstreamMs: number | null;
     medianOwnMs: number | null;
     reasoningTokens: number;
+    entries: Record<AskLogEntry, number>;
   };
   reported: AskLogRow[];
   handled: AskLogRow[];

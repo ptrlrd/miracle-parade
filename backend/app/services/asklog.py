@@ -26,6 +26,7 @@ KINDS = ("answer", "uncovered", "declined", "resting", "error", "support")
 VIAS = ("notes", "cache", "model", "none")
 SOURCES = ("site", "discord")
 SITE = "site"
+ENTRIES = ("command", "dm", "mention")
 CHAT_ID = re.compile(r"[A-Za-z0-9_-]{8,40}")
 LOW_SCORE = 25.0
 GROUPS_SHOWN = 40
@@ -100,6 +101,7 @@ def record(
     chat: str | None = None,
     trace: dict[str, Any] | None = None,
     source: str = SITE,
+    entry: str | None = None,
 ) -> uuid.UUID | None:
     global _forgotten_on
     trace = trace or {}
@@ -129,6 +131,7 @@ def record(
                     reasoning_tokens=trace.get("reasoning_tokens"),
                     chat=clean_chat(chat),
                     source=source if source in SOURCES else SITE,
+                    entry=entry if entry in ENTRIES else None,
                 )
             )
         return token if kind in REPORTABLE else None
@@ -235,6 +238,7 @@ def _row(row: AskLog) -> dict[str, Any]:
         "reasoningTokens": row.reasoning_tokens,
         "chat": row.chat,
         "source": row.source,
+        "entry": row.entry,
         "reportedAt": _stamp(row.reported_at) if row.reported_at else None,
         "reportReason": row.report_reason,
         "reportNote": row.report_note,
@@ -306,7 +310,15 @@ def _totals(session: Session, since: datetime | None, source: str) -> dict[str, 
         "medianUpstreamMs": _whole(found[7]),
         "medianOwnMs": _whole(found[8]),
         "reasoningTokens": int(found[9]),
+        "entries": _entries(session, since, source),
     }
+
+
+def _entries(session: Session, since: datetime | None, source: str) -> dict[str, int]:
+    found = session.execute(
+        select(*[_count(AskLog.entry == entry) for entry in ENTRIES]).where(*_within(since, source))
+    ).one()
+    return dict(zip(ENTRIES, found, strict=True))
 
 
 def _groups(

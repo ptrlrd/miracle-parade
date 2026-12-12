@@ -221,8 +221,14 @@
     },
     "askLog": {
       "title": "Ask Trixie: question log",
+      "byEntry": "By how it was asked:",
+      "entry": {
+        "command": "/ask",
+        "dm": "DM",
+        "mention": "Mention"
+      },
       "mobaiTitle": "Mobai: questions from Discord",
-      "mobaiLead": "Every question asked with Mobai's /ask command on Discord, with the answer given. Nothing identifies the asker. Rows are deleted after one year.",
+      "mobaiLead": "Every question asked of Mobai on Discord, with /ask, in a DM or by mentioning him, with the answer given. Help requests count as support taps. Nothing identifies the asker. Rows are deleted after one year.",
       "lead": "Every question as typed, with the answer given. Nothing identifies the asker; turns of one chat share a random id. Rows are deleted after one year.",
       "stickers": "Emojis sent",
       "stickersTotal": "{count} sent in this period",
@@ -294,6 +300,7 @@
         "last": "Last asked",
         "kind": "Outcome",
         "via": "Answered by",
+        "entry": "How asked",
         "ms": "Response"
       },
       "reported": "Reported answers",

@@ -364,6 +364,7 @@ class AskLog(Base):
     reasoning_tokens: Mapped[int | None] = mapped_column(Integer)
     chat: Mapped[str | None] = mapped_column(Text)
     source: Mapped[str] = mapped_column(Text, default="site", server_default=text("'site'"))
+    entry: Mapped[str | None] = mapped_column(Text)
     reported_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     report_reason: Mapped[str | None] = mapped_column(Text)
     report_note: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))

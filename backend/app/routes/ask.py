@@ -1,5 +1,5 @@
 import time
-from typing import Any
+from typing import Any, Literal
 
 from fastapi import APIRouter, BackgroundTasks, Depends, Query, Request
 from fastapi.responses import JSONResponse, Response
@@ -24,6 +24,7 @@ router = APIRouter(prefix="/api/editor/ask", tags=["ask"])
 
 ASKER = r"^[A-Za-z0-9_-]{1,64}$"
 LOG_SOURCE = r"^(site|discord)$"
+Entry = Literal["command", "dm", "mention"]
 
 
 class QuestionIn(BaseModel):
@@ -33,6 +34,7 @@ class QuestionIn(BaseModel):
     lang: str = Field("eng", max_length=8)
     chat: str | None = Field(None, max_length=64)
     asker: str | None = Field(None, pattern=ASKER)
+    entry: Entry | None = None
 
 
 class SupportIn(BaseModel):
@@ -40,6 +42,8 @@ class SupportIn(BaseModel):
 
     lang: str = Field("eng", max_length=8)
     chat: str | None = Field(None, max_length=64)
+    asker: str | None = Field(None, pattern=ASKER)
+    entry: Entry | None = None
 
 
 class StickerIn(BaseModel):
@@ -77,12 +81,12 @@ def _by_bot(principal: Principal | None) -> bool:
     return principal is not None and principal.actor.is_bot
 
 
-def _asker(principal: Principal | None, asker: str | None) -> str | None:
-    if asker is None:
+def _asker(principal: Principal | None, asker: str | None, entry: str | None) -> str | None:
+    if asker is None and entry is None:
         return None
     if principal is None or not _by_bot(principal):
-        raise Forbidden("Only API keys send an asker.")
-    return f"ref:{ask.asker_ref(principal.actor.user_id, asker)}"
+        raise Forbidden("Only API keys send an asker or an entry.")
+    return None if asker is None else f"ref:{ask.asker_ref(principal.actor.user_id, asker)}"
 
 
 @router.get("/status", description="Whether the question box is switched on, and its limits.")
@@ -110,7 +114,7 @@ def question(
 ) -> Any:
     if not ask.enabled():
         return JSONResponse({"detail": "The question box is switched off."}, status_code=503)
-    asker = _asker(principal, body.asker)
+    asker = _asker(principal, body.asker, body.entry)
     if principal is not None:
         check_csrf(request, principal)
     visitor = asker or _visitor(request, principal)
@@ -134,6 +138,7 @@ def question(
                 chat=body.chat,
                 trace=trace,
                 source=source,
+                entry=body.entry,
             )
             db.commit()
         raise
@@ -150,6 +155,7 @@ def question(
             chat=body.chat,
             trace=trace,
             source=source,
+            entry=body.entry,
         )
         reply = {**reply, "report": str(token) if token else None}
     if ask.needs_warming(db):
@@ -175,12 +181,20 @@ def support(
 ) -> Any:
     if not ask.enabled():
         return JSONResponse({"detail": "The question box is switched off."}, status_code=503)
+    asker = _asker(principal, body.asker, body.entry)
     if principal is not None:
         check_csrf(request, principal)
-    visitor = _visitor(request, principal)
+    visitor = asker or _visitor(request, principal)
     read_limiter.check(f"{visitor}|ask", get_settings().read_rate_limit_per_minute)
     asklog.record(
-        db, question="", locale=_locale(body.lang), kind="support", via="none", chat=body.chat
+        db,
+        question="",
+        locale=_locale(body.lang),
+        kind="support",
+        via="none",
+        chat=body.chat,
+        source="discord" if _by_bot(principal) else "site",
+        entry=body.entry,
     )
     return {"counted": True}
 
