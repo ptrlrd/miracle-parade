@@ -6,7 +6,7 @@ const tagManagerScript = (id: string) =>
 export const TAG_MANAGER_SCRIPT =
   TAG_MANAGER_IDS.map(tagManagerScript).join(";\n");
 export const ASSETS_URL = "https://cdn.miracleparade.com/icons";
-export const SITE_ICON = `${ASSETS_URL}/site-icon.png`;
+export const SITE_ICON = `${ASSETS_URL}/site-logo.png`;
 export const DOUGH_ICON = `${ASSETS_URL}/currency/dough.webp`;
 export const SHARE_IMAGE = `${ASSETS_URL}/share.jpg`;
 
