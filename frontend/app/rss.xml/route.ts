@@ -1,8 +1,7 @@
+import { connection } from "next/server";
 import { getNews, listSiteChanges } from "@/lib/api";
 import { localize } from "@/lib/localize";
 import { absolute, rssXml, type FeedItem } from "@/lib/rss";
-
-export const dynamic = "force-dynamic";
 
 const ITEMS = 50;
 const LOCALE = "eng";
@@ -45,5 +44,6 @@ async function feedItems(): Promise<FeedItem[]> {
 }
 
 export async function GET() {
+  await connection();
   return new Response(rssXml(await feedItems()), { headers: FEED_HEADERS });
 }
