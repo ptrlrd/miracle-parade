@@ -15,6 +15,27 @@
         owner: root
         group: root
 
+    - name: Copy the daily image cleanup script
+      become: true
+      copy:
+        src: ../files/cleanup.sh
+        dest: /usr/local/bin/miracleparade-cleanup
+        mode: "0755"
+        owner: root
+        group: root
+
+    - name: Run the image cleanup every day
+      become: true
+      copy:
+        dest: /etc/cron.d/miracleparade-cleanup
+        mode: "0644"
+        owner: root
+        group: root
+        content: |
+          SHELL=/bin/sh
+          PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+          0 10 * * * root /usr/local/bin/miracleparade-cleanup
+
     - name: Install the deploy shortcut in the login user's home
       copy:
         dest: "~/miracleparade-startup.sh"
@@ -43,3 +64,4 @@
                        ./tools/startup.sh --bypass
           From here:   playbooks/deploy.yml, playbooks/rollback.yml
           Log:         /var/log/miracleparade-autodeploy.log
+          Cleanup:     /usr/local/bin/miracleparade-cleanup, daily at 10:00 UTC, log in /var/log/miracleparade-cleanup.log
