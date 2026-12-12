@@ -2148,3 +2148,103 @@ def test_discord_entries_and_help_taps_are_logged_under_discord(
     assert (discord["totals"]["support"], site["totals"]["support"]) == (1, 1)
     assert [row["entry"] for row in discord["recent"]] == ["dm", "mention", "dm", "command"]
     assert site["totals"]["entries"] == {"command": 0, "dm": 0, "mention": 0}
+
+
+def test_retrieval_says_which_recipes_use_a_material(anon, db, seeded):
+    import_data(
+        db,
+        {
+            "format": 1,
+            "entities": [
+                {
+                    "key": "forage.star-rock",
+                    "kind": "forage",
+                    "visibility": "public",
+                    "slug": "star-rock",
+                    "name": {"eng": "Star Rock"},
+                    "description": {"eng": "A special material dug out of dirt mounds."},
+                },
+                {
+                    "key": "furniture.moon-seat",
+                    "kind": "furniture",
+                    "visibility": "public",
+                    "slug": "moon-seat",
+                    "name": {"eng": "Moon Seat"},
+                },
+                {
+                    "key": "recipe.moon-seat-card",
+                    "kind": "recipe",
+                    "visibility": "public",
+                    "slug": "inspo-card-moon-seat",
+                    "name": {"eng": "Inspo Card: Moon Seat"},
+                    "game": {
+                        "output": {"id": "furniture.moon-seat", "kind": "furniture"},
+                        "outputQty": 1,
+                        "materials": [
+                            {"qty": 10, "item": {"id": "forage.star-rock", "kind": "forage"}}
+                        ],
+                    },
+                },
+            ],
+        },
+    )
+    db.commit()
+    question = "what quest is the star rock for"
+    ranked = retrieval.ranked(db, question, "eng")
+    rock = next(chunk for chunk, _score in ranked.picked if chunk.title == "Star Rock")
+    assert "Inspo Card: Moon Seat ×10" in rock.text
+
+
+def test_banner_questions_list_the_starsea_call_pools_on_now_and_always(anon, db, seeded, model):
+    import_data(
+        db,
+        {
+            "format": 1,
+            "entities": [
+                {
+                    "key": "banner.lantern-night",
+                    "kind": "banner",
+                    "visibility": "public",
+                    "slug": "lantern-night",
+                    "name": {"eng": "Lantern Night"},
+                    "game": {"status": "permanent"},
+                },
+                {
+                    "key": "banner.first-light",
+                    "kind": "banner",
+                    "visibility": "public",
+                    "slug": "first-light",
+                    "name": {"eng": "First Light"},
+                    "game": {},
+                },
+            ],
+        },
+    )
+    db.commit()
+    statuses = {b["name"]["eng"]: b["status"] for b in anon.get("/v1/banner").json()}
+    now = [name for name, status in statuses.items() if status != "permanent"]
+    always = [name for name, status in statuses.items() if status == "permanent"]
+    assert now and always
+    for at, question in enumerate(
+        [
+            "what banners are going on now?",
+            "What starsea call events",
+            "which banners are active right now",
+            "list the gacha banners",
+        ]
+    ):
+        body = put(anon, question, ip=f"10.13.0.{at}").json()
+        assert (body["kind"], body["via"]) == ("answer", "notes"), question
+        assert body["answer"].split("\n") == [
+            "Tala! Starsea Call pools",
+            f"Current: {', '.join(now)}",
+            f"Permanent: {', '.join(always)}",
+        ], question
+        assert body["sources"] == [{"title": "Starsea Call pools", "href": "/starsea-call"}]
+    assert model.calls == []
+    model.reply = "ANSWER\nIt is a hanging banner."
+    for at, question in enumerate(
+        ["how do i get the night market pole banner", "how does starsea call work"]
+    ):
+        assert put(anon, question, ip=f"10.13.1.{at}").json()["via"] != "notes", question
+    assert "banners, pulls or" in ask.SYSTEM_PROMPT

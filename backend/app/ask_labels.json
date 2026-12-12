@@ -1319,13 +1319,21 @@
     "banner": {
       "eng": [
         "Starsea Call pools",
-        "Starsea Call pool"
+        "Starsea Call pool",
+        "banners",
+        "banner",
+        "Starsea Call banners",
+        "Starsea Call events",
+        "gacha banners",
+        "gacha pools"
       ],
       "chs": [
-        "星海唤舟奖池"
+        "星海唤舟奖池",
+        "卡池"
       ],
       "cht": [
-        "星海喚舟獎池"
+        "星海喚舟獎池",
+        "卡池"
       ],
       "fra": [
         "Réserves d'Appel stellaire",
@@ -1348,10 +1356,12 @@
         "Набор Астрального призыва"
       ],
       "jpn": [
-        "星海の呼び舟のラインナップ"
+        "星海の呼び舟のラインナップ",
+        "ガチャ"
       ],
       "kor": [
-        "별바다를 부르는 배 풀"
+        "별바다를 부르는 배 풀",
+        "뽑기"
       ],
       "tha": [
         "ตู้อัญเชิญเรือ"
@@ -2001,6 +2011,40 @@
       "ind": "Gurih",
       "tur": "Tuzlu",
       "ita": "Salato"
+    },
+    "bannersNow": {
+      "eng": "Current",
+      "chs": "当前",
+      "cht": "目前",
+      "fra": "En cours",
+      "deu": "Aktuell",
+      "spa": "Actual",
+      "por": "Atual",
+      "rus": "Текущий",
+      "jpn": "開催中",
+      "kor": "진행 중",
+      "tha": "ปัจจุบัน",
+      "vie": "Hiện tại",
+      "ind": "Saat ini",
+      "tur": "Güncel",
+      "ita": "In corso"
+    },
+    "bannersAlways": {
+      "eng": "Permanent",
+      "chs": "常驻",
+      "cht": "常駐",
+      "fra": "Permanent",
+      "deu": "Dauerhaft",
+      "spa": "Permanente",
+      "por": "Permanente",
+      "rus": "Постоянный",
+      "jpn": "常設",
+      "kor": "상시",
+      "tha": "ถาวร",
+      "vie": "Thường trực",
+      "ind": "Permanen",
+      "tur": "Kalıcı",
+      "ita": "Permanente"
     }
   },
   "dates": {
