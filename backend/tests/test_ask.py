@@ -2237,8 +2237,8 @@ def test_banner_questions_list_the_starsea_call_pools_on_now_and_always(anon, db
         assert (body["kind"], body["via"]) == ("answer", "notes"), question
         assert body["answer"].split("\n") == [
             "Tala! Starsea Call pools",
-            f"On now: {', '.join(now)}",
-            f"Always available: {', '.join(always)}",
+            f"Current: {', '.join(now)}",
+            f"Permanent: {', '.join(always)}",
         ], question
         assert body["sources"] == [{"title": "Starsea Call pools", "href": "/starsea-call"}]
     assert model.calls == []

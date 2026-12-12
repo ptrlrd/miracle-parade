@@ -52,6 +52,16 @@ const GROUPS: Record<string, string[]> = {
   taffeh: ["galaxy.taffeh"],
 };
 
+const ALIASES: Record<string, Record<string, string[]>> = {
+  banner: {
+    eng: ["banners", "banner", "Starsea Call banners", "Starsea Call events", "gacha banners", "gacha pools"],
+    chs: ["卡池"],
+    cht: ["卡池"],
+    jpn: ["ガチャ"],
+    kor: ["뽑기"],
+  },
+};
+
 function message(locale: string, path: string): string {
   const messages = JSON.parse(readFileSync(join(HERE, "..", "messages", `${locale}.json`), "utf8"));
   const found = path.split(".").reduce((at, key) => (at && typeof at === "object" ? at[key] : undefined), messages);
@@ -75,7 +85,8 @@ function groups(): Record<string, Record<string, string[]>> {
   for (const [group, paths] of Object.entries(GROUPS)) {
     out[group] = {};
     for (const locale of LOCALES) {
-      out[group][locale] = Array.from(new Set(paths.map((path) => message(locale, path))));
+      const aliases = ALIASES[group]?.[locale] ?? [];
+      out[group][locale] = Array.from(new Set([...paths.map((path) => message(locale, path)), ...aliases]));
     }
   }
   return out;
@@ -86,6 +97,8 @@ function phrases(): Record<string, Record<string, string>> {
     giftLists: Object.fromEntries(LOCALES.map((locale) => [locale, message(locale, "askSite.giftLists")])),
     "taste.sweet": Object.fromEntries(LOCALES.map((locale) => [locale, message(locale, "detail.tastes.sweet")])),
     "taste.savory": Object.fromEntries(LOCALES.map((locale) => [locale, message(locale, "detail.tastes.savory")])),
+    bannersNow: Object.fromEntries(LOCALES.map((locale) => [locale, message(locale, "bannerStatus.current")])),
+    bannersAlways: Object.fromEntries(LOCALES.map((locale) => [locale, message(locale, "bannerStatus.permanent")])),
   };
 }
 
