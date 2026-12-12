@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { bannerEnd, linkBanners, parseBanners } from "./banners";
+import {
+  bannerEnd,
+  linkBanners,
+  officialBanner,
+  parseBanners,
+  scheduleEnd,
+  withOfficialDates,
+} from "./banners";
 import {
   gameDay,
   guessServer,
@@ -77,6 +84,66 @@ describe("linking banners to their pool pages", () => {
     const [row] = linkBanners(parseBanners(TABLE), pools.slice(0, 1));
     expect(row.name).toBe("Cloud Waltz and Unfallen Rain");
     expect(row.href).toBeUndefined();
+  });
+});
+
+describe("official pool dates", () => {
+  const waltz = {
+    englishName: "Cloud Waltz",
+    name: "Cloud Waltz",
+    href: "/starsea-call/cloud-waltz",
+    schedule: {
+      start: "2026-12-04",
+      end: "2027-01-07T05:59:59",
+      timeBasis: "server" as const,
+      utcOffset: null,
+      endsAt: "2027-01-07T10:59:59+00:00",
+      noticeId: "167616",
+      noticeUrl: "https://planet.hoyoverse.com/en-us/news?detail=167616",
+    },
+  };
+  const floradise = {
+    englishName: "Floradise",
+    name: "Floradise",
+    href: "/starsea-call/floradise",
+    schedule: {
+      ...waltz.schedule,
+      end: "2027-02-24T05:29:59",
+      timeBasis: "offset" as const,
+      utcOffset: 8,
+    },
+  };
+
+  it("turns a pool's notice dates into a home page card", () => {
+    const card = officialBanner(floradise)!;
+    expect([card.date, card.time, card.utcOffset]).toEqual(["2027-02-24", "05:29", 8]);
+    expect(new Date(bannerEnd(card, "america")).toISOString()).toBe(
+      "2027-02-23T21:29:59.000Z",
+    );
+    expect(officialBanner({ ...waltz, schedule: undefined })).toBeNull();
+  });
+
+  it("prefers the notice dates over the guide's table for the same pool", () => {
+    const pools = [waltz, floradise, { ...waltz, englishName: "Unfallen Rain", name: "Unfallen Rain", href: "/starsea-call/unfallen-rain", schedule: undefined }];
+    const merged = withOfficialDates(linkBanners(parseBanners(TABLE), pools), pools);
+    expect(merged.map((banner) => [banner.name, banner.date])).toEqual([
+      ["Cloud Waltz", "2027-01-07"],
+      ["Floradise", "2027-02-24"],
+      ["Unfallen Rain", "2027-01-05"],
+    ]);
+  });
+
+  it("keeps the guide's table when no pool has dates", () => {
+    const linked = linkBanners(parseBanners(TABLE), []);
+    expect(withOfficialDates(linked, [])).toEqual(linked);
+  });
+
+  it("reads the end as wall time with its basis", () => {
+    const server = scheduleEnd(waltz.schedule)!;
+    expect(server.date.toISOString()).toBe("2027-01-07T00:00:00.000Z");
+    expect([server.time, server.utcOffset]).toEqual(["05:59", null]);
+    expect(scheduleEnd({ ...floradise.schedule, utcOffset: -5 })!.utcOffset).toBe("-5");
+    expect(scheduleEnd(floradise.schedule)!.utcOffset).toBe("+8");
   });
 });
 

@@ -6,6 +6,13 @@
       {
         "date": "2026-12-12",
         "title": {
+          "eng": "Starsea Call pools show their end dates from the official notices"
+        },
+        "href": "/starsea-call"
+      },
+      {
+        "date": "2026-12-12",
+        "title": {
           "eng": "Follow new guides, features and news with the site's RSS feed"
         },
         "href": "/rss.xml"

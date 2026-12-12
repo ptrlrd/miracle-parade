@@ -37,6 +37,7 @@ import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { splitSections } from "@/lib/markdown";
 import { bannerParts } from "@/lib/banner-tables";
+import { scheduleEnd } from "@/lib/banners";
 import { isletsWithoutRow, rowsWithoutPage, zoneCell, zoneSection } from "@/lib/islets";
 import { BOND_QUESTS_ANCHOR } from "@/lib/item-finder";
 import { KIND_SEGMENT } from "@/lib/entity-links";
@@ -980,6 +981,21 @@ export async function EntityView({ entity }: { entity: Entity }) {
       );
       const status = t(`bannerStatus.${entity.status}`);
       chips.push(<Tag key="status">{status}</Tag>);
+      const ends = entity.schedule ? scheduleEnd(entity.schedule) : null;
+      const endDate = ends
+        ? new Intl.DateTimeFormat(HTML_LANG[locale as Locale], {
+            day: "numeric",
+            month: "short",
+            year: "numeric",
+            timeZone: "UTC",
+          }).format(ends.date)
+        : "";
+      const endText = !ends
+        ? null
+        : ends.utcOffset === null
+          ? t("bannerSchedule.serverTime", { date: endDate, time: ends.time })
+          : t("bannerSchedule.fixedOffset", { date: endDate, time: ends.time, offset: ends.utcOffset });
+      const notice = entity.schedule?.noticeUrl;
       lead.push(
         t.rich("detail.lead.banner", { ...rich, name }),
         t.rich("detail.lead.bannerTracker", {
@@ -997,6 +1013,19 @@ export async function EntityView({ entity }: { entity: Entity }) {
           rows: [
             ...(costs.length > 0 ? [{ label: s.costs, value: <EntityLinks entities={costs} /> }] : []),
             { label: s.status, value: status },
+            ...(endText ? [{ label: t("bannerSchedule.ends"), value: endText }] : []),
+            ...(notice
+              ? [
+                  {
+                    label: t("bannerSchedule.source"),
+                    value: (
+                      <a href={notice} target="_blank" rel="noopener" className="link">
+                        {t("bannerSchedule.notice")}
+                      </a>
+                    ),
+                  },
+                ]
+              : []),
             ...added,
           ],
         },

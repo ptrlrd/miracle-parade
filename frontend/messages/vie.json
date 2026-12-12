@@ -245,6 +245,13 @@
     "permanent": "Thường trực",
     "past": "Đã qua"
   },
+  "bannerSchedule": {
+    "ends": "Kết thúc",
+    "serverTime": "{date}, {time} giờ máy chủ",
+    "fixedOffset": "{date}, {time} UTC{offset}",
+    "source": "Nguồn",
+    "notice": "Thông báo chính thức"
+  },
   "relation": {
     "lovedBy": "Được yêu thích bởi",
     "likedBy": "Được thích bởi",

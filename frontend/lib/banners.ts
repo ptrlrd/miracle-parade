@@ -1,4 +1,5 @@
 import { SERVER_UTC_OFFSET, type GameServer } from "@/lib/daily-reset";
+import type { BannerSchedule } from "@/types/game-data";
 
 export const BANNER_GUIDE_SLUG = "starsea-call";
 
@@ -17,6 +18,7 @@ export interface BannerPool {
   name: string;
   href: string;
   image?: string;
+  schedule?: BannerSchedule;
 }
 
 const JOINED = / and /;
@@ -63,4 +65,46 @@ export function parseBanners(markdown: string): Banner[] {
 export function bannerEnd(banner: Banner, server: GameServer): number {
   const offset = banner.utcOffset ?? SERVER_UTC_OFFSET[server];
   return Date.parse(`${banner.date}T${banner.time}:59Z`) - offset * 3_600_000;
+}
+
+export function officialBanner(pool: BannerPool): Banner | null {
+  const end = pool.schedule?.end;
+  if (!end || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(end)) return null;
+  return {
+    name: pool.name,
+    contents: "",
+    date: end.slice(0, 10),
+    time: end.slice(11, 16),
+    utcOffset:
+      pool.schedule?.timeBasis === "offset" ? (pool.schedule.utcOffset ?? null) : null,
+    href: pool.href,
+    image: pool.image,
+  };
+}
+
+export function withOfficialDates(guide: Banner[], pools: BannerPool[]): Banner[] {
+  const official = pools.flatMap((pool) => officialBanner(pool) ?? []);
+  const dated = new Set(official.map((banner) => banner.href));
+  return [
+    ...official,
+    ...guide.filter((banner) => !banner.href || !dated.has(banner.href)),
+  ];
+}
+
+export interface ScheduleEnd {
+  date: Date;
+  time: string;
+  utcOffset: string | null;
+}
+
+export function scheduleEnd(schedule: BannerSchedule): ScheduleEnd | null {
+  const found = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(schedule.end);
+  if (!found) return null;
+  const [, year, month, day, hour, minute] = found;
+  const offset = schedule.timeBasis === "offset" ? schedule.utcOffset : null;
+  return {
+    date: new Date(Date.UTC(Number(year), Number(month) - 1, Number(day))),
+    time: `${hour}:${minute}`,
+    utcOffset: offset === null ? null : `${offset >= 0 ? "+" : "-"}${Math.abs(offset)}`,
+  };
 }

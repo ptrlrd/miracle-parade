@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session, aliased
 
 from app.kinds import COMMUNITY_PAGE, KIND_FIELDS, WRITTEN_KINDS, is_community_key, slugify
 from app.models import Entity, Revision, User
+from app.services.pool_dates import dated, load_schedule
 
 _DROP = object()
 
@@ -132,7 +133,14 @@ def public_payloads(session: Session, entities: list[Entity]) -> list[dict[str, 
         collect_refs(entity.game, refs)
     keys = public_keys_among(session, refs)
     written = written_meta(session, [e for e in entities if e.kind in WRITTEN_KINDS])
-    return [{**entity_payload(entity, keys), **written.get(entity.id, {})} for entity in entities]
+    schedule = load_schedule(session) if any(e.kind == "banner" for e in entities) else {}
+    payloads = [
+        {**entity_payload(entity, keys), **written.get(entity.id, {})} for entity in entities
+    ]
+    return [
+        dated(payload, schedule.get(payload["id"])) if payload["kind"] == "banner" else payload
+        for payload in payloads
+    ]
 
 
 def written_meta(session: Session, entities: list[Entity]) -> dict[Any, dict[str, Any]]:

@@ -2317,3 +2317,103 @@ def test_banner_questions_list_the_starsea_call_pools_on_now_and_always(anon, db
     ):
         assert put(anon, question, ip=f"10.13.1.{at}").json()["via"] != "notes", question
     assert "banners, pulls or" in ask.SYSTEM_PROMPT
+
+
+def test_banner_questions_with_everyday_words_get_the_pool_list(anon, db, seeded, model):
+    import_data(
+        db,
+        {
+            "format": 1,
+            "entities": [
+                {
+                    "key": "banner.first-light",
+                    "kind": "banner",
+                    "visibility": "public",
+                    "slug": "first-light",
+                    "name": {"eng": "First Light"},
+                    "game": {},
+                },
+            ],
+        },
+    )
+    db.commit()
+    for at, question in enumerate(
+        [
+            "What banners are happening",
+            "what banners are out right now",
+            "which pools are running at the moment",
+        ]
+    ):
+        body = put(anon, question, ip=f"10.13.2.{at}").json()
+        assert (body["kind"], body["via"]) == ("answer", "notes"), question
+        assert "First Light" in body["answer"], question
+    model.reply = "ANSWER\nIt is a pull."
+    assert put(anon, "how does starsea call work", ip="10.13.2.9").json()["via"] != "notes"
+
+
+def _pool(slug, name, section):
+    return {
+        "key": f"banner.{slug}",
+        "kind": "banner",
+        "visibility": "public",
+        "slug": slug,
+        "name": {"eng": name},
+        "game": {"tables": [{"table": "test-pools", "section": section}]},
+    }
+
+
+def _pool_rows(kind, count):
+    return [{"item": [{"ref": f"{kind}.piece-{at}", "text": "x"}]} for at in range(count)]
+
+
+def test_banner_questions_can_ask_for_outfit_or_furniture_pools(anon, db, seeded, model):
+    import_data(
+        db,
+        {
+            "format": 1,
+            "entities": [
+                _pool("silk-dream", "Silk Dream", "pool-1"),
+                _pool("moon-parlor", "Moon Parlor", "pool-2"),
+                _pool("velvet-step", "Velvet Step", "exchange-3"),
+            ],
+            "datasets": {
+                "test-pools": {
+                    "title": {"eng": "Pools"},
+                    "sections": [
+                        {"id": "pool-1", "rows": _pool_rows("clothing", 3)},
+                        {
+                            "id": "pool-2",
+                            "rows": _pool_rows("furniture", 4) + _pool_rows("recipe", 1),
+                        },
+                        {"id": "exchange-3", "rows": _pool_rows("outfit-set", 2)},
+                    ],
+                }
+            },
+        },
+    )
+    db.commit()
+    for at, (question, kind, names) in enumerate(
+        [
+            ("what outfit banners are there", "Clothing", "Silk Dream, Velvet Step"),
+            ("which clothes pools are running now", "Clothing", "Silk Dream, Velvet Step"),
+            ("which furniture banners are on", "Furniture", "Moon Parlor"),
+            ("list the decor banners", "Furniture", "Moon Parlor"),
+        ]
+    ):
+        body = put(anon, question, ip=f"10.13.3.{at}").json()
+        assert (body["kind"], body["via"]) == ("answer", "notes"), question
+        assert body["answer"].split("\n") == [
+            f"Tala! Starsea Call pools, {kind}",
+            f"Current: {names}",
+        ], question
+    for at, (question, lang, names) in enumerate(
+        [("今の家具ガチャは", "jpn", "Moon Parlor"), ("服装卡池有哪些", "chs", "Silk Dream")]
+    ):
+        body = put(anon, question, lang=lang, ip=f"10.13.4.{at}").json()
+        assert body["via"] == "notes", question
+        assert names in body["answer"], question
+    model.reply = "ANSWER\nIt is a hanging banner."
+    assert (
+        put(anon, "how do i get the night market pole banner", ip="10.13.3.9").json()["via"]
+        != "notes"
+    )

@@ -289,11 +289,22 @@ export interface BannerTable {
   section: string;
 }
 
+export interface BannerSchedule {
+  start: string | null;
+  end: string;
+  timeBasis: "server" | "offset";
+  utcOffset: number | null;
+  endsAt: string;
+  noticeId: string | null;
+  noticeUrl: string | null;
+}
+
 export interface Banner extends EntityBase<"banner"> {
   currencies: EntityRef<"currency">[];
   tables: BannerTable[];
   featured: EntityRef[];
   status: BannerStatus;
+  schedule?: BannerSchedule;
 }
 
 export interface FurnitureSet extends EntityBase<"furniture-set"> {

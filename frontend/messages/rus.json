@@ -245,6 +245,13 @@
     "permanent": "Постоянный",
     "past": "Прошедший"
   },
+  "bannerSchedule": {
+    "ends": "Окончание",
+    "serverTime": "{date}, {time} по времени сервера",
+    "fixedOffset": "{date}, {time} UTC{offset}",
+    "source": "Источник",
+    "notice": "Официальное объявление"
+  },
   "relation": {
     "lovedBy": "Кто любит",
     "likedBy": "Кому нравится",

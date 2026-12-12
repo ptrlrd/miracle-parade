@@ -812,6 +812,13 @@
     "permanent": "常設",
     "past": "終了"
   },
+  "bannerSchedule": {
+    "ends": "終了日時",
+    "serverTime": "{date} {time}（サーバー時間）",
+    "fixedOffset": "{date} {time}（UTC{offset}）",
+    "source": "出典",
+    "notice": "公式のお知らせ"
+  },
   "relation": {
     "lovedBy": "大好きなご近所さん",
     "likedBy": "好きなご近所さん",

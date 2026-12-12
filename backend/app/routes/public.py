@@ -58,7 +58,7 @@ def index() -> dict[str, Any]:
         "docs": "/docs",
         "kinds": list(ENTITY_KINDS),
         "locales": get_settings().locale_list,
-        "datasets": ["calendar", "news", "official-posts"],
+        "datasets": ["calendar", "news", "official-posts", "starsea-call-schedule"],
         "news": "/v1/news",
         "officialPosts": "/v1/official-posts",
         "communitySections": "/v1/community-sections",

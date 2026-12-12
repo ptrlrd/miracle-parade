@@ -54,7 +54,7 @@ const GROUPS: Record<string, string[]> = {
 
 const ALIASES: Record<string, Record<string, string[]>> = {
   banner: {
-    eng: ["banners", "banner", "Starsea Call banners", "Starsea Call events", "gacha banners", "gacha pools"],
+    eng: ["banners", "banner", "Starsea Call banners", "Starsea Call events", "gacha banners", "gacha pools", "pools", "pool"],
     chs: ["卡池"],
     cht: ["卡池"],
     jpn: ["ガチャ"],
