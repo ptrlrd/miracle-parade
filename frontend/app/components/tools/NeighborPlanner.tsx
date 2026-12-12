@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { Suspense, useMemo, useState } from "react";
 import { Bug, Fish, Gem, Shell, Sprout, Trees, type LucideIcon } from "lucide-react";
+import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { IconTile, chipClasses } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
@@ -104,23 +105,40 @@ function People({ label, people }: { label: string; people: PlannerNeighbor[] })
   );
 }
 
-export function NeighborPlanner({
-  neighbors,
-  skills,
-  ratingLabels,
-  galaxies,
-  isletsBySkill,
-  shared,
-}: {
+interface PlannerProps {
   neighbors: PlannerNeighbor[];
   skills: { key: string; label: string }[];
   ratingLabels: Partial<Record<PlannerRating, string>>;
   galaxies: { key: string; name: string }[];
   isletsBySkill: Record<string, PlannerThing[]>;
   shared: PlannerTalent[];
-}) {
+}
+
+export function NeighborPlanner(props: PlannerProps) {
+  return (
+    <Suspense fallback={<PlannerView {...props} asked={null} />}>
+      <PlannerFromLink {...props} />
+    </Suspense>
+  );
+}
+
+function PlannerFromLink(props: PlannerProps) {
+  return <PlannerView {...props} asked={useSearchParams().get("skill")} />;
+}
+
+function PlannerView({
+  neighbors,
+  skills,
+  ratingLabels,
+  galaxies,
+  isletsBySkill,
+  shared,
+  asked,
+}: PlannerProps & { asked: string | null }) {
   const t = useTranslations("neighborPlanner");
-  const [skill, setSkill] = useState<string | null>(null);
+  const [chosen, setSkill] = useState<string | null | undefined>(undefined);
+  const linked = asked && skills.some((entry) => entry.key === asked) ? asked : null;
+  const skill = chosen === undefined ? linked : chosen;
   const [galaxy, setGalaxy] = useState<string | null>(null);
   const skillLabel = (key: string) => skills.find((entry) => entry.key === key)?.label ?? key;
   const picked = skill ? skillLabel(skill) : "";

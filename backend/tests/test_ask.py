@@ -2453,3 +2453,57 @@ def test_banner_questions_can_ask_for_outfit_or_furniture_pools(anon, db, seeded
         put(anon, "how do i get the night market pole banner", ip="10.13.3.9").json()["via"]
         != "notes"
     )
+
+
+def test_who_to_bring_answers_with_the_planner_names(anon, db, seeded, model):
+    db.add(
+        Dataset(
+            key="neighbor-planner",
+            data={
+                "title": {"eng": "Neighbor Planner"},
+                "sections": [
+                    {
+                        "id": "islet-companions",
+                        "columns": [
+                            {"key": "skill", "label": {"eng": "Skill"}},
+                            {"key": "islets", "label": {"eng": "Islets"}},
+                            {"key": "experts", "label": {"eng": "Expert companions"}},
+                            {"key": "enthusiasts", "label": {"eng": "Enthusiast companions"}},
+                        ],
+                        "rows": [
+                            {
+                                "skill": [{"name": {"eng": "Bug-Catching"}}],
+                                "islets": [{"name": {"eng": "Firefly Islet"}}],
+                                "experts": [{"ref": "neighbor.mochi", "name": {"eng": "Mochi"}}],
+                                "enthusiasts": [{"name": {"eng": "Pip"}}],
+                            },
+                            {
+                                "skill": [{"name": {"eng": "Mining"}}],
+                                "experts": [{"name": {"eng": "Rocco"}}],
+                            },
+                        ],
+                    }
+                ],
+            },
+        )
+    )
+    db.commit()
+    for at, question in enumerate(
+        [
+            "what neighbors are good for bug catching",
+            "I'm about to go catch bugs, who should I bring with me?",
+        ]
+    ):
+        body = put(anon, question, ip=f"10.13.6.{at}").json()
+        assert (body["kind"], body["via"]) == ("answer", "notes"), question
+        assert body["answer"].split("\n") == [
+            "Tala! Bug-Catching",
+            "Expert companions: Mochi",
+            "Enthusiast companions: Pip",
+            "Islets: Firefly Islet",
+        ], question
+        assert body["sources"][0]["href"] == "/tools/neighbor-planner?skill=bug-catching"
+    body = put(anon, "who is best at mining", ip="10.13.6.7").json()
+    assert body["answer"].split("\n")[:2] == ["Tala! Mining", "Expert companions: Rocco"]
+    model.reply = "ANSWER\nThey sell bugs."
+    assert put(anon, "who sells bug nets", ip="10.13.6.8").json()["via"] != "notes"
