@@ -2302,7 +2302,8 @@
       "thumb": "Joinha",
       "think": "Pensando",
       "clap": "Palmas"
-    }
+    },
+    "greetReply": "Tala! Oi! Que novidade posso descobrir para você?"
   },
   "catchRecords": {
     "title": "Maiores capturas",

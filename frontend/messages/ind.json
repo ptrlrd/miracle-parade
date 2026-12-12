@@ -2302,7 +2302,8 @@
       "thumb": "Jempol",
       "think": "Berpikir",
       "clap": "Tepuk tangan"
-    }
+    },
+    "greetReply": "Tala! Halo! Kabar apa yang bisa kucarikan untukmu?"
   },
   "catchRecords": {
     "title": "Tangkapan terbesar",

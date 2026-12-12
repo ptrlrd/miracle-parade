@@ -2302,7 +2302,8 @@
       "thumb": "点赞",
       "think": "思考",
       "clap": "鼓掌"
-    }
+    },
+    "greetReply": "Tala！你好呀！想让我帮你挖什么独家消息？"
   },
   "catchRecords": {
     "title": "最大捕获纪录",

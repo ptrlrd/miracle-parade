@@ -2302,7 +2302,8 @@
       "thumb": "Pouce levé",
       "think": "Réflexion",
       "clap": "Applaudir"
-    }
+    },
+    "greetReply": "Tala ! Coucou ! Quel scoop puis-je dénicher pour toi ?"
   },
   "catchRecords": {
     "title": "Plus grosses prises",

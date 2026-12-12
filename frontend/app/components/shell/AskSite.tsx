@@ -12,6 +12,8 @@ import {
   addMessage,
   markReported,
   FIXED_STARTERS,
+  GREETING_STICKER,
+  isGreeting,
   isSentSticker,
   pickSticker,
   pickStarter,
@@ -277,6 +279,10 @@ export function AskSite() {
     const check = checkQuestion(raw, max);
     if (!check.ok) return;
     setText("");
+    if (isGreeting(check.question)) {
+      greet(check.question);
+      return;
+    }
     setBusy(true);
     setThread((current) => addMessage(current, { kind: "question", text: check.question }));
     const outcome = await askSiteQuestion(check.question, locale, currentChat());
@@ -293,6 +299,16 @@ export function AskSite() {
       setThread((current) => addMessage(current, { kind: "failed", text: outcome.message }));
     }
     if (!matches(TOUCH)) field.current?.focus();
+  }
+
+  function greet(said: string) {
+    setThread((current) =>
+      addMessage(addMessage(current, { kind: "question", text: said }), { kind: "answer", text: t("greetReply") }),
+    );
+    window.clearTimeout(stickerTimer.current);
+    stickerTimer.current = window.setTimeout(() => {
+      setThread((current) => addMessage(current, { kind: "stickerReply", text: GREETING_STICKER }));
+    }, STICKER_REPLY_DELAY);
   }
 
   function support() {

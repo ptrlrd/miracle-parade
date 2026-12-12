@@ -2302,7 +2302,8 @@
       "thumb": "Başparmak",
       "think": "Düşünme",
       "clap": "Alkış"
-    }
+    },
+    "greetReply": "Tala! Merhaba! Senin için hangi haberi bulayım?"
   },
   "catchRecords": {
     "title": "En büyük avlar",

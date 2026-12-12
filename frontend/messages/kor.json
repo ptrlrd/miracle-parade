@@ -2302,7 +2302,8 @@
       "thumb": "엄지 척",
       "think": "생각 중",
       "clap": "박수"
-    }
+    },
+    "greetReply": "Tala! 안녕! 어떤 소식을 찾아 줄까?"
   },
   "catchRecords": {
     "title": "최대 크기 기록",

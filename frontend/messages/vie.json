@@ -2302,7 +2302,8 @@
       "thumb": "Tuyệt",
       "think": "Suy nghĩ",
       "clap": "Vỗ tay"
-    }
+    },
+    "greetReply": "Tala! Chào bạn! Mình tìm tin gì cho bạn nhé?"
   },
   "catchRecords": {
     "title": "Kỷ lục bắt được lớn nhất",

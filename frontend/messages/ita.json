@@ -2302,7 +2302,8 @@
       "thumb": "Pollice in su",
       "think": "Pensieroso",
       "clap": "Applauso"
-    }
+    },
+    "greetReply": "Tala! Ciao! Che notizia posso scovare per te?"
   },
   "catchRecords": {
     "title": "Catture più grandi",

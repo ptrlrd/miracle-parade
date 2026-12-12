@@ -2535,7 +2535,8 @@
       "thumb": "いいね",
       "think": "考え中",
       "clap": "拍手"
-    }
+    },
+    "greetReply": "Tala！こんにちは！どんなスクープを探してほしい？"
   },
   "catchRecords": {
     "title": "大物ランキング",

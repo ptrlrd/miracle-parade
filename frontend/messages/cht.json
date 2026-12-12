@@ -2302,7 +2302,8 @@
       "thumb": "按讚",
       "think": "思考",
       "clap": "鼓掌"
-    }
+    },
+    "greetReply": "Tala！你好呀！想讓我幫你挖什麼獨家消息？"
   },
   "catchRecords": {
     "title": "最大捕獲紀錄",

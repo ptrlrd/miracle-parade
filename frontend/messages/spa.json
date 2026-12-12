@@ -2302,7 +2302,8 @@
       "thumb": "Pulgar arriba",
       "think": "Pensando",
       "clap": "Aplauso"
-    }
+    },
+    "greetReply": "¡Tala! ¡Hola! ¿Qué primicia te busco?"
   },
   "catchRecords": {
     "title": "Mayores capturas",

@@ -2302,7 +2302,8 @@
       "thumb": "Daumen hoch",
       "think": "Nachdenken",
       "clap": "Klatschen"
-    }
+    },
+    "greetReply": "Tala! Hallo! Welche Neuigkeit soll ich für dich ausgraben?"
   },
   "catchRecords": {
     "title": "Größte Fänge",

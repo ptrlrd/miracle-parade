@@ -58,6 +58,8 @@ MARKUP = re.compile(r"!\[[^\]]*\]\([^)]*\)|\[([^\]]*)\]\([^)]*\)|[*_`>#|]+")
 STOPWORD_LIST = (
     "a an and are at be can do does for from get have how i in is it me my of on or the there "
     "this to what when where which who why with you your find much many about tell "
+    "that its it's im i'm was were been would could should will just still yet really "
+    "everyone anyone someone always want wants need know "
     "der die das den dem ein eine einen und ist sind wo wie was wann wer ich du mir mich mein "
     "kann man es im in zu von mit für auf hat haben finde gibt "
     "le la les un une des du de et est sont où comment quand qui que quoi je tu mon ma mes "
@@ -78,6 +80,21 @@ OWN_NAME_BONUS = 30.0
 OWN_NAME_WORD = 6.0
 MENTION_BONUS = 6.0
 GUIDE_TIER = ("guide", "news", "calendar", "tool")
+ALIASES = {
+    "quest": ("memo",),
+    "mission": ("memo",),
+    "food": ("dish", "meal"),
+    "rarity": ("rare",),
+    "colour": ("color",),
+}
+CHOOSING = re.compile(r"\b(which|best|choose|pick|recommend|start|starting)\b")
+CHOSEN = {"planet": ("galaxy",)}
+ALIAS_FACTOR = 0.6
+TYPO_FACTOR = 0.7
+TYPO_MIN = 5
+TYPO_TITLE_MIN = 4
+PHRASE_WEIGHT = 4.0
+PAIR_WORD = 4
 
 
 @dataclass(frozen=True)
@@ -467,6 +484,18 @@ def _list_chunks(payloads: list[dict[str, Any]], locale: str) -> list[tuple[Chun
     ]
 
 
+def _met_on(payloads: list[dict[str, Any]], locale: str) -> dict[str, list[str]]:
+    found: dict[str, list[str]] = {}
+    for payload in payloads:
+        neighbor = payload.get("neighbor")
+        if payload.get("kind") != "islet" or not is_ref(neighbor):
+            continue
+        name = _localize(payload.get("name"), locale)
+        if name:
+            found.setdefault(neighbor["id"], []).append(name)
+    return found
+
+
 def _uses(payloads: list[dict[str, Any]], locale: str) -> dict[str, list[str]]:
     found: dict[str, list[str]] = {}
     for payload in payloads:
@@ -487,11 +516,14 @@ def _build_corpus(source: _Source, locale: str) -> Corpus:
     corpus = Corpus([], {}, {}, {})
     pairs: list[tuple[Chunk, list[str]]] = []
     used_in = _uses(source.payloads, locale)
+    met_on = _met_on(source.payloads, locale)
     for payload in source.payloads:
-        uses = used_in.get(payload.get("id"))
-        pairs.extend(
-            _entity_chunks({"usedIn": uses, **payload} if uses else payload, locale, names)
-        )
+        lead: dict[str, Any] = {}
+        if uses := used_in.get(payload.get("id")):
+            lead["usedIn"] = uses
+        if islets := met_on.get(payload.get("id")):
+            lead["meetOnStarseaIslet"] = islets
+        pairs.extend(_entity_chunks({**lead, **payload} if lead else payload, locale, names))
     facts: dict[Chunk, Row] = {}
     for table in source.tables:
         pairs.extend(_table_chunks(table, locale, facts))
@@ -520,7 +552,7 @@ def _build_corpus(source: _Source, locale: str) -> Corpus:
             key = phrase(name)
             if len(key) >= 3 and tokens(name):
                 (corpus.mentions if is_row else corpus.names).setdefault(key, set()).add(at)
-    corpus.long_titles = [token for token in corpus.titles if len(token) >= 5]
+    corpus.long_titles = [token for token in corpus.titles if len(token) >= TYPO_TITLE_MIN]
     return corpus
 
 
@@ -666,8 +698,35 @@ def _subject(
     return Subject(corpus.chunks[at], name, ranked[0][1], max(others, default=0.0), rows)
 
 
+def _asked(question: str) -> dict[str, tuple[str, float]]:
+    said = list(dict.fromkeys(tokens(question)))
+    asked = {token: (token, 1.0) for token in said}
+    choosing = CHOOSING.search(fold(question)) is not None
+    for token in said:
+        extra = ALIASES.get(token, ()) + (CHOSEN.get(token, ()) if choosing else ())
+        for alias in extra:
+            asked.setdefault(alias, (token, ALIAS_FACTOR))
+    return asked
+
+
+def _near(corpus: Corpus, token: str) -> list[str]:
+    return [
+        other
+        for other in corpus.long_titles
+        if _one_edit(token, other)
+        or (len(other) > len(token) and _one_edit(token, other[: len(token)]))
+    ]
+
+
+def _pairs(question: str) -> list[str]:
+    said = [word for word in words(question) if word not in STOPWORDS and len(word) >= PAIR_WORD]
+    return list(dict.fromkeys(f"{a} {b}" for a, b in zip(said, said[1:], strict=False)))
+
+
 def rank(corpus: Corpus, question: str, limit: int = MAX_CHUNKS) -> Ranked:
-    asked = list(dict.fromkeys(tokens(question[:QUESTION_MAX])))
+    question = question[:QUESTION_MAX]
+    asked_with = _asked(question)
+    asked = [token for token, (source, _factor) in asked_with.items() if source == token]
     if not asked:
         return Ranked([])
     total = max(len(corpus.chunks), 1)
@@ -680,19 +739,25 @@ def rank(corpus: Corpus, question: str, limit: int = MAX_CHUNKS) -> Ranked:
         seen = len((in_titles or set()) | (in_bodies or set()))
         return math.log(1 + (total - seen + 0.5) / (seen + 0.5))
 
-    answered: dict[int, int] = {}
-    for token in asked:
+    answered: dict[int, set[str]] = {}
+    gains: dict[str, float] = {}
+    for token, (source, factor) in asked_with.items():
         in_titles = corpus.titles.get(token)
         in_bodies = corpus.bodies.get(token)
-        factor = 1.0
-        if not in_titles and not in_bodies and len(token) >= 5 and not SPACELESS.search(token):
-            near = [other for other in corpus.long_titles if _one_edit(token, other)]
+        if (
+            not in_titles
+            and not in_bodies
+            and len(token) >= TYPO_MIN
+            and not SPACELESS.search(token)
+        ):
+            near = _near(corpus, token)
             if near:
                 in_titles = set().union(*(corpus.titles[other] for other in near))
-                factor = 0.7
+                factor = TYPO_FACTOR
         gain = weight(in_titles, in_bodies) * factor
+        gains[token] = gain
         for at in (in_titles or set()) | (in_bodies or set()):
-            answered[at] = answered.get(at, 0) + 1
+            answered.setdefault(at, set()).add(source)
         distinctive = len(in_titles or ()) <= few
         for at in in_titles or ():
             scores[at] = scores.get(at, 0.0) + corpus.title_weight[at] * gain
@@ -701,7 +766,23 @@ def rank(corpus: Corpus, question: str, limit: int = MAX_CHUNKS) -> Ranked:
         for at in in_bodies or ():
             scores[at] = scores.get(at, 0.0) + gain
             body_hits[at] = body_hits.get(at, 0) + 1
-    spoken = phrase(question[:QUESTION_MAX])
+    pairs = _pairs(question)
+    if pairs:
+        holding: dict[str, list[int]] = {pair: [] for pair in pairs}
+        for at in scores:
+            text = phrase(f"{corpus.chunks[at].title} {corpus.chunks[at].text}")
+            for pair in pairs:
+                if _contains(text, pair):
+                    holding[pair].append(at)
+        for pair, places in holding.items():
+            if len(places) > few:
+                continue
+            first, second = (stem(word) for word in pair.split())
+            bonus_gain = PHRASE_WEIGHT * (gains.get(first, 0.0) + gains.get(second, 0.0))
+            for at in places:
+                scores[at] += bonus_gain
+                strong.add(at)
+    spoken = phrase(question)
     named: set[int] = set()
     bonus: dict[int, float] = {}
     matched: dict[str, set[int]] = {}
@@ -727,7 +808,7 @@ def rank(corpus: Corpus, question: str, limit: int = MAX_CHUNKS) -> Ranked:
     if not relevant:
         return Ranked([])
     if not named and not SPACELESS.search(spoken):
-        most = max(answered.get(at, 0) for at in relevant)
+        most = max(len(answered.get(at, ())) for at in relevant)
         if most * 2 < len(asked):
             return Ranked([])
     best = max(relevant.values())
