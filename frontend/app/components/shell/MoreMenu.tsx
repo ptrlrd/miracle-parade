@@ -23,13 +23,13 @@ import { useShellStrings } from "./strings";
 
 const APPS = NAV_ITEMS.filter((item) => item.key !== "home");
 const SOCIAL_APPS = {
-  X: { icon: XIcon, tile: "bg-[#0f1419] text-white" },
+  X: { icon: XIcon, tile: "bg-social-x text-snow" },
   Instagram: {
     icon: InstagramIcon,
-    tile: "bg-[radial-gradient(circle_at_30%_110%,#fdd65b_0%,#f9844a_28%,#e8336f_55%,#8a3ab9_85%)] text-white",
+    tile: "bg-(image:--social-instagram) text-snow",
   },
-  TikTok: { icon: TikTokIcon, tile: "bg-[#111111] text-white" },
-  YouTube: { icon: YouTubeIcon, tile: "bg-[#ff0033] text-white" },
+  TikTok: { icon: TikTokIcon, tile: "bg-social-tiktok text-snow" },
+  YouTube: { icon: YouTubeIcon, tile: "bg-social-youtube text-snow" },
 };
 const PAGES = [
   { key: "about", href: "/about", icon: "about", label: "menuAbout", tile: "bg-tile-plum" },

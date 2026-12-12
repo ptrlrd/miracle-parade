@@ -107,6 +107,11 @@
   --tile-yellow: #fbe6c2;
   --tile-coral: #ffe3d6;
 
+  --social-x: #0f1419;
+  --social-tiktok: #111111;
+  --social-youtube: #ff0033;
+  --social-instagram: radial-gradient(circle at 30% 110%, #fdd65b 0%, #f9844a 28%, #e8336f 55%, #8a3ab9 85%);
+
   --hour-on: #c2416b;
 
   --rarity-common: #e3ebf5;
@@ -269,6 +274,9 @@
   --color-tile-plum: var(--tile-plum);
   --color-tile-yellow: var(--tile-yellow);
   --color-tile-coral: var(--tile-coral);
+  --color-social-x: var(--social-x);
+  --color-social-tiktok: var(--social-tiktok);
+  --color-social-youtube: var(--social-youtube);
 
   --radius-tag: 8px;
   --radius-ctl: 16px;
