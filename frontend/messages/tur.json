@@ -151,6 +151,7 @@
     "new": "Yeni",
     "systems": "Sistemler",
     "data": "Veriler",
+    "images": "Görseller",
     "guides": "Rehberler",
     "tools": "Araçlar",
     "changelog": "Değişiklik günlüğü",
@@ -508,7 +509,8 @@
       "starsea-call": "havuzlar, çekilişler, takas",
       "islets": "canlılar, yöresel ürünler",
       "furniture-sets": "bir setin tüm parçaları",
-      "outfit-sets": "bir kombinin tüm parçaları"
+      "outfit-sets": "bir kombinin tüm parçaları",
+      "images": "Emojiler, çıkartmalar, tüm simgeler"
     },
     "neighborsAll": "{count} komşunun tümü",
     "updatesTitle": "Son değişiklikler",
@@ -2781,5 +2783,34 @@
     "reported": "Bildirildi, teşekkürler",
     "reportSlow": "Çok fazla bildirim. Daha sonra tekrar dene.",
     "reportFailed": "Gönderilemedi. Tekrar dene."
+  },
+  "images": {
+    "title": "Görseller",
+    "lead": "Miracle Parade'deki tüm görseller: sohbet emojileri, çıkartmalar, tepkiler, afiş görselleri ve her sayfanın simgesi.",
+    "sectionsLabel": "Bölümler",
+    "sections": {
+      "emojis": "Sohbet emojileri",
+      "stickers": "Komşu çıkartmaları",
+      "reactions": "Tepkiler",
+      "banners": "Yıldız Denizi Çağrısı görselleri",
+      "icons": "Simgeler"
+    },
+    "notes": {
+      "emojis": "Sohbette gönderebileceğin sarı emojiler, oyundaki adlarıyla.",
+      "stickers": "Çin sürümünden komşu çıkartmaları; bu yüzden yazıları Çince.",
+      "reactions": "Tepki çarkındaki {count} tepki simgesi.",
+      "banners": "Her Yıldız Denizi Çağrısı havuzunun görseli. Neler sunduğunu görmek için bir havuzu aç.",
+      "icons": "Sitedeki her sayfanın simgesi, türe göre gruplanmış. Simgelerini görmek için bir grubu aç; her biri kendi sayfasına gider."
+    },
+    "download": "İndir",
+    "downloadNote": "İndir görseli kaydetmek yerine açıyorsa, görsele sağ tıkla ya da basılı tut ve oradan kaydet.",
+    "sticker": "Çıkartma {number}",
+    "count": "{count} simge",
+    "loading": "Simgeler yükleniyor…",
+    "failed": "Simgeler yüklenemedi. Biraz sonra tekrar dene.",
+    "search": "Ada göre filtrele",
+    "more": "Daha fazla göster ({count} kaldı)",
+    "image": "Görseli aç",
+    "empty": "Şu anda gösterilecek bir şey yok."
   }
 }

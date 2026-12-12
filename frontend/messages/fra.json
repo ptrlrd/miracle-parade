@@ -151,6 +151,7 @@
     "new": "Nouveau",
     "systems": "Systèmes",
     "data": "Données",
+    "images": "Images",
     "guides": "Guides",
     "tools": "Outils",
     "changelog": "Journal des modifications",
@@ -508,7 +509,8 @@
       "starsea-call": "réserves, tirages, échanges",
       "islets": "créatures, spécialités",
       "furniture-sets": "toutes les pièces d'un ensemble",
-      "outfit-sets": "toutes les pièces d'une tenue"
+      "outfit-sets": "toutes les pièces d'une tenue",
+      "images": "Émojis, stickers, toutes les icônes"
     },
     "neighborsAll": "Les {count} voisins",
     "updatesTitle": "Modifications récentes",
@@ -2781,5 +2783,34 @@
     "reported": "Signalé, merci",
     "reportSlow": "Trop de signalements. Réessaie plus tard.",
     "reportFailed": "Échec de l'envoi. Réessaie."
+  },
+  "images": {
+    "title": "Images",
+    "lead": "Toutes les images de Miracle Parade : émojis du chat, stickers, réactions, illustrations des bannières et l'icône de chaque page.",
+    "sectionsLabel": "Sections",
+    "sections": {
+      "emojis": "Émojis du chat",
+      "stickers": "Stickers des voisins",
+      "reactions": "Réactions",
+      "banners": "Illustrations de l'Appel stellaire",
+      "icons": "Icônes"
+    },
+    "notes": {
+      "emojis": "Les émojis jaunes que tu peux envoyer dans le chat, avec les noms que leur donne le jeu.",
+      "stickers": "Stickers des voisins issus de la version chinoise, leurs légendes sont donc en chinois.",
+      "reactions": "Les {count} icônes de réaction de ta roue de réactions.",
+      "banners": "L'illustration de chaque bannière. Ouvre une bannière pour voir ce qu'elle propose.",
+      "icons": "L'icône de chaque page du site, regroupées par type. Ouvre un groupe pour voir ses icônes ; chacune mène à sa page."
+    },
+    "download": "Télécharger",
+    "downloadNote": "Si Télécharger ouvre l'image au lieu de l'enregistrer, fais un clic droit ou un appui long sur l'image pour l'enregistrer.",
+    "sticker": "Sticker {number}",
+    "count": "{count, plural, one {# icône} other {# icônes}}",
+    "loading": "Chargement des icônes…",
+    "failed": "Impossible de charger les icônes. Réessaie dans un instant.",
+    "search": "Filtrer par nom",
+    "more": "Afficher plus ({count} restantes)",
+    "image": "Ouvrir l'image",
+    "empty": "Rien à afficher pour le moment."
   }
 }

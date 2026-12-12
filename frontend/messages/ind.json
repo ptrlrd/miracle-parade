@@ -151,6 +151,7 @@
     "new": "Baru",
     "systems": "Sistem",
     "data": "Data",
+    "images": "Gambar",
     "guides": "Panduan",
     "tools": "Alat",
     "changelog": "Catatan perubahan",
@@ -508,7 +509,8 @@
       "starsea-call": "kumpulan, undian, penukaran",
       "islets": "hewan, produk lokal",
       "furniture-sets": "semua item dalam satu set",
-      "outfit-sets": "semua item dalam satu set pakaian"
+      "outfit-sets": "semua item dalam satu set pakaian",
+      "images": "Emoji, stiker, semua ikon"
     },
     "neighborsAll": "Semua {count} Tetangga",
     "updatesTitle": "Perubahan terbaru",
@@ -2781,5 +2783,34 @@
     "reported": "Dilaporkan, terima kasih",
     "reportSlow": "Terlalu banyak laporan. Coba lagi nanti.",
     "reportFailed": "Gagal mengirim. Coba lagi."
+  },
+  "images": {
+    "title": "Gambar",
+    "lead": "Semua gambar di Miracle Parade: emoji obrolan, stiker, reaksi, gambar banner, dan ikon setiap halaman.",
+    "sectionsLabel": "Bagian",
+    "sections": {
+      "emojis": "Emoji obrolan",
+      "stickers": "Stiker tetangga",
+      "reactions": "Reaksi",
+      "banners": "Gambar Starsea Call",
+      "icons": "Ikon"
+    },
+    "notes": {
+      "emojis": "Emoji kuning yang bisa kamu kirim di obrolan, dengan nama dari game.",
+      "stickers": "Stiker tetangga dari versi Tiongkok, jadi teksnya berbahasa Mandarin.",
+      "reactions": "{count} ikon reaksi dari roda reaksimu.",
+      "banners": "Gambar setiap pool Starsea Call. Buka pool untuk melihat isinya.",
+      "icons": "Ikon setiap halaman situs, dikelompokkan menurut jenis. Buka grup untuk melihat ikonnya; setiap ikon menuju halamannya."
+    },
+    "download": "Unduh",
+    "downloadNote": "Jika Unduh hanya membuka gambar, klik kanan atau tekan lama gambar lalu simpan dari sana.",
+    "sticker": "Stiker {number}",
+    "count": "{count} ikon",
+    "loading": "Memuat ikon…",
+    "failed": "Ikon tidak dapat dimuat. Coba lagi sebentar lagi.",
+    "search": "Saring menurut nama",
+    "more": "Tampilkan lebih banyak ({count} lagi)",
+    "image": "Buka gambar",
+    "empty": "Belum ada yang bisa ditampilkan."
   }
 }

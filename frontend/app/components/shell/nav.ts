@@ -27,7 +27,7 @@ export const NAV_GROUPS = [
   { key: "collect", items: ["neighbors", "gallery", "recipes", "items"] },
   { key: "style", items: ["furniture", "furniture-sets", "clothing", "outfit-sets"] },
   { key: "explore", items: ["starsea", "islets", "starsea-call", "shops", "market", "currencies"] },
-  { key: "learn", items: ["systems", "guides", "data", "tools"] },
+  { key: "learn", items: ["systems", "guides", "data", "images", "tools"] },
   { key: "updates", items: ["calendar", "news", "changelog"] },
 ] as const satisfies readonly { key: string; items: readonly NavKey[] }[];
 
@@ -63,6 +63,7 @@ export const NAV_TILE: Record<NavItemKey, string> = {
   news: "bg-tile-coral",
   systems: "bg-tile-plum",
   data: "bg-tile-green",
+  images: "bg-tile-pink",
   guides: "bg-tile-blue",
   tools: "bg-tile-yellow",
   changelog: "bg-tile-green",

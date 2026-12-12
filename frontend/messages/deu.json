@@ -151,6 +151,7 @@
     "new": "Neu",
     "systems": "Systeme",
     "data": "Daten",
+    "images": "Bilder",
     "guides": "Guides",
     "tools": "Tools",
     "changelog": "Änderungen",
@@ -508,7 +509,8 @@
       "starsea-call": "Pools, Ziehungen, Tausch",
       "islets": "Lebewesen, Spezialitäten",
       "furniture-sets": "alle Teile eines Sets",
-      "outfit-sets": "alle Teile eines Outfits"
+      "outfit-sets": "alle Teile eines Outfits",
+      "images": "Emojis, Sticker, alle Symbole"
     },
     "neighborsAll": "Alle {count} Nachbarn",
     "updatesTitle": "Letzte Änderungen",
@@ -2781,5 +2783,34 @@
     "reported": "Gemeldet, danke",
     "reportSlow": "Zu viele Meldungen. Versuch es später.",
     "reportFailed": "Senden fehlgeschlagen. Versuch es erneut."
+  },
+  "images": {
+    "title": "Bilder",
+    "lead": "Alle Bilder auf Miracle Parade: Chat-Emojis, Sticker, Reaktionen, Banner-Bilder und das Symbol jeder Seite.",
+    "sectionsLabel": "Abschnitte",
+    "sections": {
+      "emojis": "Chat-Emojis",
+      "stickers": "Nachbar-Sticker",
+      "reactions": "Reaktionen",
+      "banners": "Bilder vom Ruf des Sternenmeers",
+      "icons": "Symbole"
+    },
+    "notes": {
+      "emojis": "Die gelben Emojis, die du im Chat senden kannst, mit ihren Namen aus dem Spiel.",
+      "stickers": "Nachbar-Sticker aus der chinesischen Version, daher mit chinesischer Beschriftung.",
+      "reactions": "Die {count} Reaktionssymbole aus deinem Reaktionsrad.",
+      "banners": "Das Bild jedes Pools vom Ruf des Sternenmeers. Öffne einen Pool, um zu sehen, was er bietet.",
+      "icons": "Das Symbol jeder Seite der Website, nach Art gruppiert. Öffne eine Gruppe, um ihre Symbole zu sehen; jedes führt zu seiner Seite."
+    },
+    "download": "Herunterladen",
+    "downloadNote": "Wenn Herunterladen das Bild nur öffnet, klicke es mit der rechten Maustaste an oder halte es gedrückt und speichere es von dort.",
+    "sticker": "Sticker {number}",
+    "count": "{count, plural, one {# Symbol} other {# Symbole}}",
+    "loading": "Symbole werden geladen…",
+    "failed": "Die Symbole konnten nicht geladen werden. Versuch es gleich noch einmal.",
+    "search": "Nach Name filtern",
+    "more": "Mehr anzeigen (noch {count})",
+    "image": "Bild öffnen",
+    "empty": "Hier gibt es gerade nichts zu sehen."
   }
 }

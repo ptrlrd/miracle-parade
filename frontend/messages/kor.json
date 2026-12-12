@@ -151,6 +151,7 @@
     "new": "신규",
     "systems": "시스템",
     "data": "데이터",
+    "images": "이미지",
     "guides": "가이드",
     "tools": "도구",
     "changelog": "변경 기록",
@@ -508,7 +509,8 @@
       "starsea-call": "풀, 뽑기, 교환",
       "islets": "생물, 특산물",
       "furniture-sets": "세트의 모든 가구",
-      "outfit-sets": "세트의 모든 의상"
+      "outfit-sets": "세트의 모든 의상",
+      "images": "이모지, 스티커, 모든 아이콘"
     },
     "neighborsAll": "이웃 {count}명 모두 보기",
     "updatesTitle": "최근 변경",
@@ -2781,5 +2783,34 @@
     "reported": "신고 완료, 감사합니다",
     "reportSlow": "신고가 너무 많아요. 나중에 다시 시도하세요.",
     "reportFailed": "보내지 못했어요. 다시 시도하세요."
+  },
+  "images": {
+    "title": "이미지",
+    "lead": "Miracle Parade의 모든 이미지: 채팅 이모지, 스티커, 리액션, 배너 이미지, 그리고 모든 페이지의 아이콘.",
+    "sectionsLabel": "섹션",
+    "sections": {
+      "emojis": "채팅 이모지",
+      "stickers": "이웃 스티커",
+      "reactions": "리액션",
+      "banners": "별바다를 부르는 배 이미지",
+      "icons": "아이콘"
+    },
+    "notes": {
+      "emojis": "채팅에서 보낼 수 있는 노란 이모지로, 게임에서 쓰는 이름을 붙였어요.",
+      "stickers": "중국 버전의 이웃 스티커라서 문구가 중국어예요.",
+      "reactions": "리액션 휠에 있는 리액션 아이콘 {count}개.",
+      "banners": "각 별바다를 부르는 배 풀의 이미지예요. 풀을 열면 내용을 볼 수 있어요.",
+      "icons": "사이트 모든 페이지의 아이콘을 종류별로 모았어요. 그룹을 열면 아이콘이 보이고, 각 아이콘은 해당 페이지로 연결돼요."
+    },
+    "download": "다운로드",
+    "downloadNote": "다운로드를 눌렀는데 이미지가 열리기만 하면, 이미지를 우클릭하거나 길게 눌러 저장하세요.",
+    "sticker": "스티커 {number}",
+    "count": "아이콘 {count}개",
+    "loading": "아이콘을 불러오는 중…",
+    "failed": "아이콘을 불러오지 못했어요. 잠시 후 다시 시도하세요.",
+    "search": "이름으로 거르기",
+    "more": "더 보기 ({count}개 남음)",
+    "image": "이미지 열기",
+    "empty": "지금은 표시할 내용이 없어요."
   }
 }

@@ -151,6 +151,7 @@
     "new": "Nuevo",
     "systems": "Sistemas",
     "data": "Datos",
+    "images": "Imágenes",
     "guides": "Guías",
     "tools": "Herramientas",
     "changelog": "Cambios",
@@ -508,7 +509,8 @@
       "starsea-call": "fondos, tiradas, canjes",
       "islets": "criaturas, especialidades",
       "furniture-sets": "todas las piezas de un conjunto",
-      "outfit-sets": "todas las prendas de un conjunto"
+      "outfit-sets": "todas las prendas de un conjunto",
+      "images": "Emojis, stickers y todos los iconos"
     },
     "neighborsAll": "Los {count} vecinos",
     "updatesTitle": "Cambios recientes",
@@ -2781,5 +2783,34 @@
     "reported": "Avisado, gracias",
     "reportSlow": "Demasiados avisos. Inténtalo más tarde.",
     "reportFailed": "No se pudo enviar. Inténtalo de nuevo."
+  },
+  "images": {
+    "title": "Imágenes",
+    "lead": "Todas las imágenes de Miracle Parade: emojis del chat, stickers, reacciones, arte de los banners y el icono de cada página.",
+    "sectionsLabel": "Secciones",
+    "sections": {
+      "emojis": "Emojis del chat",
+      "stickers": "Stickers de vecinos",
+      "reactions": "Reacciones",
+      "banners": "Arte de la Llamada estelar",
+      "icons": "Iconos"
+    },
+    "notes": {
+      "emojis": "Los emojis amarillos que puedes enviar en el chat, con los nombres que les da el juego.",
+      "stickers": "Stickers de vecinos de la versión china, por eso sus textos están en chino.",
+      "reactions": "Los {count} iconos de reacción de tu rueda de reacciones.",
+      "banners": "El arte de cada banner. Abre un banner para ver lo que ofrece.",
+      "icons": "El icono de cada página del sitio, agrupados por tipo. Abre un grupo para ver sus iconos; cada uno lleva a su página."
+    },
+    "download": "Descargar",
+    "downloadNote": "Si Descargar abre la imagen en vez de guardarla, haz clic derecho o mantén pulsada la imagen y guárdala desde ahí.",
+    "sticker": "Sticker {number}",
+    "count": "{count, plural, one {# icono} other {# iconos}}",
+    "loading": "Cargando los iconos…",
+    "failed": "No se pudieron cargar los iconos. Inténtalo de nuevo en un momento.",
+    "search": "Filtrar por nombre",
+    "more": "Mostrar más (quedan {count})",
+    "image": "Abrir imagen",
+    "empty": "No hay nada que mostrar por ahora."
   }
 }

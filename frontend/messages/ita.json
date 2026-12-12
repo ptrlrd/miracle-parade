@@ -151,6 +151,7 @@
     "new": "Novità",
     "systems": "Sistemi",
     "data": "Dati",
+    "images": "Immagini",
     "guides": "Guide",
     "tools": "Strumenti",
     "changelog": "Registro modifiche",
@@ -508,7 +509,8 @@
       "starsea-call": "selezioni, estrazioni, scambi",
       "islets": "creature, specialità",
       "furniture-sets": "tutti i pezzi di un set",
-      "outfit-sets": "tutti i pezzi di un completo"
+      "outfit-sets": "tutti i pezzi di un completo",
+      "images": "Emoji, sticker, tutte le icone"
     },
     "neighborsAll": "Tutti i {count} vicini",
     "updatesTitle": "Modifiche recenti",
@@ -2781,5 +2783,34 @@
     "reported": "Segnalato, grazie",
     "reportSlow": "Troppe segnalazioni. Riprova più tardi.",
     "reportFailed": "Invio non riuscito. Riprova."
+  },
+  "images": {
+    "title": "Immagini",
+    "lead": "Tutte le immagini di Miracle Parade: emoji della chat, sticker, reazioni, immagini dei banner e l'icona di ogni pagina.",
+    "sectionsLabel": "Sezioni",
+    "sections": {
+      "emojis": "Emoji della chat",
+      "stickers": "Sticker dei vicini",
+      "reactions": "Reazioni",
+      "banners": "Immagini del Richiamo del Mare Stellare",
+      "icons": "Icone"
+    },
+    "notes": {
+      "emojis": "Le emoji gialle che puoi inviare in chat, con i nomi che usa il gioco.",
+      "stickers": "Sticker dei vicini dalla versione cinese, quindi le didascalie sono in cinese.",
+      "reactions": "Le {count} icone di reazione della tua ruota delle reazioni.",
+      "banners": "L'immagine di ogni banner. Apri un banner per vedere cosa offre.",
+      "icons": "L'icona di ogni pagina del sito, raggruppate per tipo. Apri un gruppo per vederne le icone; ognuna porta alla sua pagina."
+    },
+    "download": "Scarica",
+    "downloadNote": "Se Scarica apre l'immagine invece di salvarla, fai clic destro o tieni premuto sull'immagine e salvala da lì.",
+    "sticker": "Sticker {number}",
+    "count": "{count, plural, one {# icona} other {# icone}}",
+    "loading": "Caricamento delle icone…",
+    "failed": "Impossibile caricare le icone. Riprova tra poco.",
+    "search": "Filtra per nome",
+    "more": "Mostra altre ({count} rimanenti)",
+    "image": "Apri immagine",
+    "empty": "Al momento non c'è niente da mostrare."
   }
 }
