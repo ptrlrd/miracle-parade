@@ -13,6 +13,7 @@ type Load =
   | { status: "idle" | "loading" | "failed" }
   | { status: "ready"; tiles: IconTile[] };
 
+const DRAWER_GROUP = "image-icon-groups";
 const PAGE = 120;
 const SEARCH_FROM = 24;
 
@@ -107,9 +108,17 @@ export function IconGroup({
 
   return (
     <details
+      name={DRAWER_GROUP}
       open={Boolean(initial)}
       onToggle={(event) => {
-        if (event.currentTarget.open) fetchTiles();
+        const drawer = event.currentTarget;
+        if (!drawer.open) return;
+        fetchTiles();
+        for (const other of document.querySelectorAll<HTMLDetailsElement>(
+          `details[name="${DRAWER_GROUP}"]`,
+        )) {
+          if (other !== drawer) other.open = false;
+        }
       }}
       className="rounded-tile border-2 border-line bg-chip"
     >
