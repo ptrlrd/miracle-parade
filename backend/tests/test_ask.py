@@ -2162,7 +2162,7 @@ def test_retrieval_says_which_recipes_use_a_material(anon, db, seeded):
                     "visibility": "public",
                     "slug": "star-rock",
                     "name": {"eng": "Star Rock"},
-                    "description": {"eng": "A special material dug out of dirt mounds."},
+                    "description": {"eng": "A special material dug out of dirt mounds. " * 8},
                 },
                 {
                     "key": "furniture.moon-seat",
@@ -2170,6 +2170,66 @@ def test_retrieval_says_which_recipes_use_a_material(anon, db, seeded):
                     "visibility": "public",
                     "slug": "moon-seat",
                     "name": {"eng": "Moon Seat"},
+                },
+                {
+                    "key": "recipe.star-lamp-card-1",
+                    "kind": "recipe",
+                    "visibility": "public",
+                    "slug": "inspo-card-star-lamp-1",
+                    "name": {"eng": "Inspo Card: Radiant Star Lamp Number 1"},
+                    "game": {
+                        "materials": [
+                            {"qty": 2, "item": {"id": "forage.star-rock", "kind": "forage"}}
+                        ],
+                    },
+                },
+                {
+                    "key": "recipe.star-lamp-card-2",
+                    "kind": "recipe",
+                    "visibility": "public",
+                    "slug": "inspo-card-star-lamp-2",
+                    "name": {"eng": "Inspo Card: Radiant Star Lamp Number 2"},
+                    "game": {
+                        "materials": [
+                            {"qty": 2, "item": {"id": "forage.star-rock", "kind": "forage"}}
+                        ],
+                    },
+                },
+                {
+                    "key": "recipe.star-lamp-card-3",
+                    "kind": "recipe",
+                    "visibility": "public",
+                    "slug": "inspo-card-star-lamp-3",
+                    "name": {"eng": "Inspo Card: Radiant Star Lamp Number 3"},
+                    "game": {
+                        "materials": [
+                            {"qty": 2, "item": {"id": "forage.star-rock", "kind": "forage"}}
+                        ],
+                    },
+                },
+                {
+                    "key": "recipe.star-lamp-card-4",
+                    "kind": "recipe",
+                    "visibility": "public",
+                    "slug": "inspo-card-star-lamp-4",
+                    "name": {"eng": "Inspo Card: Radiant Star Lamp Number 4"},
+                    "game": {
+                        "materials": [
+                            {"qty": 2, "item": {"id": "forage.star-rock", "kind": "forage"}}
+                        ],
+                    },
+                },
+                {
+                    "key": "recipe.star-lamp-card-5",
+                    "kind": "recipe",
+                    "visibility": "public",
+                    "slug": "inspo-card-star-lamp-5",
+                    "name": {"eng": "Inspo Card: Radiant Star Lamp Number 5"},
+                    "game": {
+                        "materials": [
+                            {"qty": 2, "item": {"id": "forage.star-rock", "kind": "forage"}}
+                        ],
+                    },
                 },
                 {
                     "key": "recipe.moon-seat-card",
