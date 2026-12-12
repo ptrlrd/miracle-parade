@@ -30,6 +30,7 @@ ENTRIES = ("command", "dm", "mention")
 CHAT_ID = re.compile(r"[A-Za-z0-9_-]{8,40}")
 LOW_SCORE = 25.0
 GROUPS_SHOWN = 40
+DAYS_CHARTED = 30
 PAGE = 50
 EXPORT_ROWS = 5_000
 ANSWER_KEPT = 2_000
@@ -311,7 +312,28 @@ def _totals(session: Session, since: datetime | None, source: str) -> dict[str, 
         "medianOwnMs": _whole(found[8]),
         "reasoningTokens": int(found[9]),
         "entries": _entries(session, since, source),
+        "byDay": _by_day(session, since, source),
     }
+
+
+def _by_day(session: Session, since: datetime | None, source: str) -> list[dict[str, Any]]:
+    start = since or datetime.now(UTC) - timedelta(days=DAYS_CHARTED)
+    day = func.date(func.timezone("UTC", AskLog.asked_at))
+    found = session.execute(
+        select(
+            day,
+            _count(ASKED),
+            _count(and_(ASKED, AskLog.via == "model")),
+            _count(AskLog.kind.in_(("uncovered", "declined"))),
+        )
+        .where(*_within(start, source))
+        .group_by(day)
+        .order_by(day)
+    ).all()
+    return [
+        {"date": when.isoformat(), "questions": asked, "model": model, "unanswered": missed}
+        for when, asked, model, missed in found
+    ]
 
 
 def _entries(session: Session, since: datetime | None, source: str) -> dict[str, int]:

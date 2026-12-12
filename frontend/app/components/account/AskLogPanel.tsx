@@ -18,16 +18,14 @@ import {
   type AskLogRow,
   type AskLogSource,
 } from "@/lib/editor-api";
+import { RuledList, RuledRow } from "@/app/components/ui";
+import { AdminGrid, ChartPanel, ColumnChart, dayColumns, Figures, ShareChart } from "./AdminCharts";
 import { AskStickersSent } from "./AskStickersSent";
 
 const CELL = "border-b border-line px-2 py-1 align-top";
 const HEAD = "border-b-2 border-line px-2 py-1 text-left font-extrabold";
 const FIELD =
   "min-h-10 rounded-ctl border-2 border-line bg-paper px-2.5 text-small text-ink hover:border-line-strong";
-
-function share(part: number, whole: number): string {
-  return whole > 0 ? `${Math.round((part / whole) * 100)}%` : "0%";
-}
 
 export function AskLogPanel({ source = "site" }: { source?: AskLogSource }) {
   const t = useTranslations("account.askLog");
@@ -229,53 +227,77 @@ export function AskLogPanel({ source = "site" }: { source?: AskLogSource }) {
             )}
             {showHandled && <ul className="flex flex-col gap-2 text-small">{ready.handled.map(report)}</ul>}
           </div>
-          <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-            {[
+          <Figures
+            items={[
               [t("totals.questions"), format.number(totals.questions)],
               [t("totals.chats"), format.number(totals.chats)],
               [t("totals.modelCalls"), format.number(totals.modelCalls)],
               [t("totals.support"), format.number(totals.support)],
               [t("totals.median"), time(totals.medianMs)],
               [t("totals.slowest"), time(totals.slowestMs)],
-              [t("totals.medianModel"), time(totals.medianModelMs)],
-              [t("totals.medianUpstream"), time(totals.medianUpstreamMs)],
-              [t("totals.medianOwn"), time(totals.medianOwnMs)],
-              [t("totals.reasoning"), format.number(totals.reasoningTokens)],
-            ].map(([label, value]) => (
-              <div key={label} className="rounded-ctl bg-panel px-3 py-2">
-                <dt className="text-fine text-muted">{label}</dt>
-                <dd className="font-display text-lead font-extrabold tabular-nums">{value}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="text-small tabular-nums">
-            {t("byVia")}{" "}
-            {ASK_LOG_VIAS.map((via) => `${t(`via.${via}`)} ${share(totals.via[via], totals.questions)}`).join(" · ")}
-          </p>
-          <p className="text-small tabular-nums">
-            {t("byKind")}{" "}
-            {ASK_LOG_KINDS.filter((kind) => kind !== "support")
-              .map((kind) => `${t(`kind.${kind}`)} ${share(totals.kind[kind] ?? 0, totals.questions)}`)
-              .join(" · ")}
-          </p>
-          {discord && (
-            <p className="text-small tabular-nums">
-              {t("byEntry")}{" "}
-              {ASK_LOG_ENTRIES.map((entry) => `${t(`entry.${entry}`)} ${format.number(totals.entries[entry])}`).join(" · ")}
-            </p>
-          )}
+            ]}
+          />
+          <AdminGrid>
+            <ChartPanel title={t("charts.byDay")} wide>
+              <ColumnChart
+                columns={dayColumns(
+                  totals.byDay.map((row) => ({ date: row.date, value: row.questions, part: row.model })),
+                  (date) =>
+                    format.dateTime(new Date(`${date}T00:00:00Z`), { month: "short", day: "numeric", timeZone: "UTC" }),
+                )}
+                summary={t("charts.byDay")}
+                valueLabel={t("totals.questions")}
+                partLabel={t("charts.byModel")}
+                empty={t("empty")}
+              />
+            </ChartPanel>
+            <ChartPanel title={t("charts.outcomes")}>
+              <ShareChart
+                parts={ASK_LOG_KINDS.filter((kind) => kind !== "support").map((kind) => ({
+                  key: kind,
+                  label: t(`kind.${kind}`),
+                  value: totals.kind[kind] ?? 0,
+                }))}
+                summary={t("charts.outcomes")}
+                empty={t("empty")}
+              />
+            </ChartPanel>
+            <ChartPanel title={t("charts.via")}>
+              <ShareChart
+                parts={ASK_LOG_VIAS.map((via) => ({ key: via, label: t(`via.${via}`), value: totals.via[via] }))}
+                summary={t("charts.via")}
+                empty={t("empty")}
+              />
+            </ChartPanel>
+            {discord && (
+              <ChartPanel title={t("charts.entries")}>
+                <ShareChart
+                  parts={ASK_LOG_ENTRIES.map((entry) => ({
+                    key: entry,
+                    label: t(`entry.${entry}`),
+                    value: totals.entries[entry],
+                  }))}
+                  summary={t("charts.entries")}
+                  empty={t("empty")}
+                />
+              </ChartPanel>
+            )}
+            <ChartPanel title={t("charts.speed")}>
+              <RuledList>
+                <RuledRow label={t("totals.medianModel")}>{time(totals.medianModelMs)}</RuledRow>
+                <RuledRow label={t("totals.medianUpstream")}>{time(totals.medianUpstreamMs)}</RuledRow>
+                <RuledRow label={t("totals.medianOwn")}>{time(totals.medianOwnMs)}</RuledRow>
+                <RuledRow label={t("totals.reasoning")}>{format.number(totals.reasoningTokens)}</RuledRow>
+              </RuledList>
+            </ChartPanel>
+          </AdminGrid>
 
           {!discord && <AskStickersSent days={filters.days} />}
 
-          <div className="flex flex-col gap-2">
-            <h3>{t("gaps")}</h3>
-            <p className="max-w-[44rem] text-small text-muted">{t("gapsLead", { score: ready.lowScore })}</p>
+          <ChartPanel title={t("gaps")} note={t("gapsLead", { score: ready.lowScore })}>
             {groups(ready.gaps, t("gapsEmpty"))}
-          </div>
-          <div className="flex flex-col gap-2">
-            <h3>{t("mostAsked")}</h3>
-            {groups(ready.mostAsked, t("empty"))}
-          </div>
+          </ChartPanel>
+          <ChartPanel title={t("mostAsked")}>{groups(ready.mostAsked, t("empty"))}</ChartPanel>
 
           <div className="flex flex-col gap-2">
             <h3>{t("recent")}</h3>

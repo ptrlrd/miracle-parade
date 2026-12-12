@@ -419,6 +419,7 @@ export interface AskLogBoard {
     medianOwnMs: number | null;
     reasoningTokens: number;
     entries: Record<AskLogEntry, number>;
+    byDay: { date: string; questions: number; model: number; unanswered: number }[];
   };
   reported: AskLogRow[];
   handled: AskLogRow[];

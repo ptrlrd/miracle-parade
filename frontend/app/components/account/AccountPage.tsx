@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { Fragment, useEffect, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { Button, buttonClasses } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
@@ -15,6 +15,7 @@ import { AskLogPanel } from "./AskLogPanel";
 import { AskStatsPanel } from "./AskStatsPanel";
 import { CodeReportsPanel } from "./CodeReportsPanel";
 import { MarketAdminPanel } from "./MarketAdminPanel";
+import { MobaiStatsPanel } from "./MobaiStatsPanel";
 import { PlayerForm } from "./PlayerForm";
 import { SiteStatsPanel } from "./SiteStatsPanel";
 import {
@@ -29,7 +30,13 @@ const MARKET_TAB = "market";
 const TRIXIE_TAB = "trixie-log";
 const MOBAI_TAB = "mobai-log";
 const CODES_TAB = "code-reports";
-const ADMIN_TABS = [ADMIN_TAB, MARKET_TAB, TRIXIE_TAB, MOBAI_TAB, CODES_TAB] as const;
+const ADMIN_TABS = [
+  ADMIN_TAB,
+  MARKET_TAB,
+  TRIXIE_TAB,
+  MOBAI_TAB,
+  CODES_TAB,
+] as const;
 type Tab = (typeof TABS)[number] | (typeof ADMIN_TABS)[number];
 
 function subscribeHash(onChange: () => void): () => void {
@@ -56,8 +63,11 @@ export function AccountPage({
   const [leaving, setLeaving] = useState(false);
   const hash = useSyncExternalStore(subscribeHash, readHash, () => "");
   const me = account.status === "signedIn" ? account.me : null;
-  const tabs: readonly Tab[] = me?.user.role === "admin" ? [...TABS, ...ADMIN_TABS] : TABS;
-  const tab: Tab = (tabs as readonly string[]).includes(hash) ? (hash as Tab) : "collection";
+  const tabs: readonly Tab[] =
+    me?.user.role === "admin" ? [...TABS, ...ADMIN_TABS] : TABS;
+  const tab: Tab = (tabs as readonly string[]).includes(hash)
+    ? (hash as Tab)
+    : "collection";
   const isAdmin = me?.user.role === "admin";
   const [openReports, setOpenReports] = useState(0);
   useEffect(() => {
@@ -151,25 +161,32 @@ export function AccountPage({
               className="mt-5 flex flex-wrap gap-1.5 border-b-[3px] border-dotted border-line pb-3"
             >
               {tabs.map((key) => (
-                <a
-                  key={key}
-                  href={`#${key}`}
-                  role="tab"
-                  aria-selected={tab === key}
-                  className={cn(
-                    "inline-flex min-h-10 items-center rounded-full border-2 px-4 font-display font-extrabold transition-colors duration-150",
-                    tab === key
-                      ? "border-ink bg-ink text-paper"
-                      : "border-line bg-chip text-ink hover:border-line-strong",
+                <Fragment key={key}>
+                  {key === ADMIN_TAB && (
+                    <span
+                      aria-hidden
+                      className="mx-1 hidden w-0.5 self-stretch rounded-full bg-line-strong sm:block"
+                    />
                   )}
-                >
-                  {t(`tabs.${key}`)}
-                  {key === TRIXIE_TAB && openReports > 0 && (
-                    <span className="ml-2 rounded-full bg-action px-2 font-sans text-fine leading-5 font-extrabold text-action-ink tabular-nums">
-                      {openReports}
-                    </span>
-                  )}
-                </a>
+                  <a
+                    href={`#${key}`}
+                    role="tab"
+                    aria-selected={tab === key}
+                    className={cn(
+                      "inline-flex min-h-10 items-center rounded-full border-2 px-4 font-display font-extrabold transition-colors duration-150",
+                      tab === key
+                        ? "border-ink bg-ink text-paper"
+                        : "border-line bg-chip text-ink hover:border-line-strong",
+                    )}
+                  >
+                    {t(`tabs.${key}`)}
+                    {key === TRIXIE_TAB && openReports > 0 && (
+                      <span className="ml-2 rounded-full bg-action px-2 font-sans text-fine leading-5 font-extrabold text-action-ink tabular-nums">
+                        {openReports}
+                      </span>
+                    )}
+                  </a>
+                </Fragment>
               ))}
             </div>
             <div className="mt-5">
@@ -199,12 +216,17 @@ export function AccountPage({
                 </div>
               )}
               {tab === TRIXIE_TAB && (
-                <div className="flex flex-col gap-6">
+                <div className="flex flex-col gap-8">
                   <AskLogPanel key="site" source="site" />
                   <AskStatsPanel />
                 </div>
               )}
-              {tab === MOBAI_TAB && <AskLogPanel key="discord" source="discord" />}
+              {tab === MOBAI_TAB && (
+                <div className="flex flex-col gap-8">
+                  <MobaiStatsPanel />
+                  <AskLogPanel key="discord" source="discord" />
+                </div>
+              )}
               {tab === MARKET_TAB && <MarketAdminPanel />}
               {tab === CODES_TAB && <CodeReportsPanel />}
             </div>
