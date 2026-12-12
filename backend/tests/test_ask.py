@@ -653,12 +653,16 @@ def test_answers_written_under_an_older_prompt_are_not_served(anon, db, seeded, 
     assert first["cached"] is False
     assert put(anon, KOI, ip="10.0.0.2").json()["cached"] is True
     stored = db.scalars(select(AskedQuestion)).one()
-    assert stored.content_version.endswith(f"-{ask.PROMPT_VERSION}")
+    assert stored.content_version.endswith(f"-{ask.PROMPT_VERSION}-{retrieval.SEARCH_VERSION}")
     monkeypatch.setattr(ask, "PROMPT_VERSION", "newvoice")
     model.reply = "Fresh off the press: it swims at night!"
     again = put(anon, KOI, ip="10.0.0.3").json()
     assert again["cached"] is False and again["answer"] == "Fresh off the press: it swims at night!"
-    assert len(model.calls) == 2
+    monkeypatch.setattr(retrieval, "SEARCH_VERSION", retrieval.SEARCH_VERSION + 1)
+    model.reply = "A better search: it swims at dusk!"
+    later = put(anon, KOI, ip="10.0.0.4").json()
+    assert later["cached"] is False and later["answer"] == "A better search: it swims at dusk!"
+    assert len(model.calls) == 3
 
 
 def test_a_named_entry_is_answered_from_the_notes_without_the_model(anon, db, seeded, model):

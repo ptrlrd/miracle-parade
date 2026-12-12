@@ -116,7 +116,7 @@ class ModelError(Exception):
 
 
 def answer_version(session: Session) -> str:
-    return f"{retrieval.content_version(session)}-{PROMPT_VERSION}"
+    return f"{retrieval.content_version(session)}-{PROMPT_VERSION}-{retrieval.SEARCH_VERSION}"
 
 
 def enabled(settings: Settings | None = None) -> bool:
