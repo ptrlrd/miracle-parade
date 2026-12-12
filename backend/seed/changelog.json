@@ -6,6 +6,20 @@
       {
         "date": "2026-12-12",
         "title": {
+          "eng": "New guide: quality tiers from Common to Miracle, and the difference between Stellar and Miracle"
+        },
+        "href": "/guides/quality-tiers"
+      },
+      {
+        "date": "2026-12-12",
+        "title": {
+          "eng": "Event, code and Starsea Call details now follow HoYoverse's official notices, and unannounced events are off the site"
+        },
+        "href": "/guides/starsea-call"
+      },
+      {
+        "date": "2026-12-12",
+        "title": {
           "eng": "Starsea Call pools show their end dates from the official notices"
         },
         "href": "/starsea-call"
