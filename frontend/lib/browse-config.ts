@@ -25,6 +25,7 @@ import {
   FURNITURE_CATEGORIES,
   GALAXIES,
   ISLET_TYPES,
+  NEIGHBOR_ROLES,
   ITEM_CATEGORIES,
   RARITIES,
   SEASONS,
@@ -37,6 +38,7 @@ import {
   type EntityRef,
   type Field,
   type Furniture,
+  type NeighborRole,
   type FurnitureSet,
   type Clothing,
   type ClothingCategory,
@@ -66,6 +68,7 @@ export type BrowseMessageKey =
   | `biome.${Biome}`
   | `pronouns.${Pronouns}`
   | `galaxy.${Galaxy}`
+  | `neighborRole.${NeighborRole}`
   | `bannerStatus.${BannerStatus}`
   | `critterCategory.${CritterCategory}`
   | `kinds.${Entity["kind"]}`
@@ -205,6 +208,12 @@ const neighbors: DirectoryDef<Neighbor> = {
   segment: "neighbors",
   facets: [
     {
+      key: "type",
+      label: "type",
+      options: (ctx) => NEIGHBOR_ROLES.map((role) => ({ value: role, label: ctx.t(`neighborRole.${role}`) })),
+      values: (n) => [n.role ?? "neighbor"],
+    },
+    {
       key: "galaxy",
       label: "galaxy",
       options: (ctx) => GALAXIES.map((g) => ({ value: g, label: ctx.t(`galaxy.${g}`) })),
@@ -222,6 +231,11 @@ const neighbors: DirectoryDef<Neighbor> = {
     },
   ],
   fields: [
+    {
+      key: "type",
+      label: "type",
+      value: (n, ctx) => tags(ctx.t(`neighborRole.${n.role ?? "neighbor"}`)),
+    },
     {
       key: "pronouns",
       label: "pronouns",
@@ -257,7 +271,7 @@ const neighbors: DirectoryDef<Neighbor> = {
   sorts: [{ key: "birthday", label: "sortBirthday", field: "birthday", dir: "asc" }],
   plate: [{ left: ["birthday"] }, { left: ["loved"], draw: "gift" }],
   preview: {
-    tags: ["galaxy", "pronouns"],
+    tags: ["type", "galaxy", "pronouns"],
     facts: ["birthday", "loved", "liked", "disliked", "unlock"],
   },
   columns: [

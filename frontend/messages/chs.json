@@ -135,6 +135,7 @@
     "calendar": "日历",
     "home": "首页",
     "neighbors": "友邻",
+    "npcs": "NPC",
     "gallery": "万象馆",
     "furniture": "家具",
     "furniture-sets": "家具套组",
@@ -239,6 +240,10 @@
   "galaxy": {
     "hexia": "禾夏星系",
     "taffeh": "塔法星系"
+  },
+  "neighborRole": {
+    "neighbor": "友邻",
+    "npc": "NPC"
   },
   "bannerStatus": {
     "current": "当前",

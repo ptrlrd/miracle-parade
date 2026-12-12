@@ -368,6 +368,7 @@
     "calendar": "カレンダー",
     "home": "ホーム",
     "neighbors": "ご近所さん",
+    "npcs": "NPC",
     "furniture": "家具",
     "furniture-sets": "家具セット",
     "clothing": "服",
@@ -813,6 +814,10 @@
   "galaxy": {
     "hexia": "ヘシャ星系",
     "taffeh": "タファ星系"
+  },
+  "neighborRole": {
+    "neighbor": "ご近所さん",
+    "npc": "NPC"
   },
   "bannerStatus": {
     "current": "開催中",

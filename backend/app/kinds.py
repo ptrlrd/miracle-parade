@@ -73,6 +73,7 @@ BIOMES = ("meadow", "forest", "shore", "desert", "tundra", "cavern", "unknown")
 PRONOUNS = ("he", "she", "they")
 TASTES = ("sweet", "savory")
 GALAXIES = ("hexia", "taffeh")
+NEIGHBOR_ROLES = ("neighbor", "npc")
 CRITTER_CATEGORIES = ("fish", "bug", "critter")
 FURNITURE_CATEGORIES = (
     "basic",
@@ -337,6 +338,7 @@ KIND_FIELDS: dict[str, dict[str, FieldSpec]] = {
         "dislikedGifts": plain(list_of(ref()), default=[]),
         "unlock": fact(localized, text=True),
         "partner": plain(ref("neighbor")),
+        "role": plain(one_of(*NEIGHBOR_ROLES), default="neighbor"),
     },
     "critter": {
         "category": plain(one_of(*CRITTER_CATEGORIES)),

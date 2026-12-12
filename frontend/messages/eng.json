@@ -368,6 +368,7 @@
     "calendar": "Calendar",
     "home": "Home",
     "neighbors": "Neighbors",
+    "npcs": "NPCs",
     "gallery": "Omni Gallery",
     "furniture": "Furniture",
     "furniture-sets": "Furniture sets",
@@ -472,6 +473,10 @@
   "galaxy": {
     "hexia": "Hexia Galaxy",
     "taffeh": "Taffeh Galaxy"
+  },
+  "neighborRole": {
+    "neighbor": "Neighbors",
+    "npc": "NPCs"
   },
   "bannerStatus": {
     "current": "Current",

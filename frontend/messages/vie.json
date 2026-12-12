@@ -135,6 +135,7 @@
     "calendar": "Lịch",
     "home": "Trang chủ",
     "neighbors": "Hàng xóm",
+    "npcs": "NPC",
     "gallery": "Vạn Tượng Hội Quán",
     "furniture": "Nội thất",
     "furniture-sets": "Bộ nội thất",
@@ -239,6 +240,10 @@
   "galaxy": {
     "hexia": "Thiên Hà Hexia",
     "taffeh": "Thiên Hà Taffeh"
+  },
+  "neighborRole": {
+    "neighbor": "Hàng xóm",
+    "npc": "NPC"
   },
   "bannerStatus": {
     "current": "Hiện tại",

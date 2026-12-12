@@ -135,6 +135,7 @@
     "calendar": "ปฏิทิน",
     "home": "หน้าแรก",
     "neighbors": "เพื่อนบ้าน",
+    "npcs": "NPC",
     "gallery": "แกลลอรีโอมนิ",
     "furniture": "เฟอร์นิเจอร์",
     "furniture-sets": "ชุดเฟอร์นิเจอร์",
@@ -239,6 +240,10 @@
   "galaxy": {
     "hexia": "กาแล็กซีเหอเซี่ย",
     "taffeh": "กาแล็กซีทัฟเฟ่"
+  },
+  "neighborRole": {
+    "neighbor": "เพื่อนบ้าน",
+    "npc": "NPC"
   },
   "bannerStatus": {
     "current": "ปัจจุบัน",
