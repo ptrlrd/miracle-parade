@@ -52,6 +52,7 @@ const LINKS = {
   privacy: inside("/privacy"),
   github: outside(REPOSITORY),
   issues: outside(`${REPOSITORY}/issues`),
+  artist: outside("https://mh-illustrations.com"),
 };
 
 export default async function AboutPage() {
@@ -154,6 +155,7 @@ export default async function AboutPage() {
             {t("fanTitle")}
           </h2>
           <p className="mt-2 text-small text-muted">{t("fanBody")}</p>
+          <p className="mt-2 text-small text-muted">{t.rich("logoCredit", LINKS)}</p>
         </section>
       </div>
     </div>

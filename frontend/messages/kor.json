@@ -1248,7 +1248,8 @@
     },
     "privacyNote": "이 사이트는 여러분에 관한 정보를 최소한으로만 보관합니다. 그 전부를 <privacy>개인정보 페이지</privacy>에 적어 두었습니다.",
     "fanTitle": "팬 사이트",
-    "fanBody": "Miracle Parade는 팬 사이트이며 HoYoverse와 제휴 관계가 없습니다. 쁘띠플래닛과 그 명칭, 아트는 HoYoverse의 것입니다."
+    "fanBody": "Miracle Parade는 팬 사이트이며 HoYoverse와 제휴 관계가 없습니다. 쁘띠플래닛과 그 명칭, 아트는 HoYoverse의 것입니다.",
+    "logoCredit": "로고: Maddie Helland, <artist>mh-illustrations.com</artist>"
   },
   "seo": {
     "home": "홈"
