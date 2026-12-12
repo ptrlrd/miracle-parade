@@ -18,9 +18,12 @@ from app.deps import (
     write_limiter,
 )
 from app.services import ask, asklog
-from app.services.editing import Actor
+from app.services.editing import Actor, Forbidden
 
 router = APIRouter(prefix="/api/editor/ask", tags=["ask"])
+
+ASKER = r"^[A-Za-z0-9_-]{1,64}$"
+LOG_SOURCE = r"^(site|discord)$"
 
 
 class QuestionIn(BaseModel):
@@ -29,6 +32,7 @@ class QuestionIn(BaseModel):
     question: str = Field(max_length=2000)
     lang: str = Field("eng", max_length=8)
     chat: str | None = Field(None, max_length=64)
+    asker: str | None = Field(None, pattern=ASKER)
 
 
 class SupportIn(BaseModel):
@@ -69,6 +73,18 @@ def _visitor(request: Request, principal: Principal | None) -> str:
     return f"ip:{request.client.host if request.client else '?'}"
 
 
+def _by_bot(principal: Principal | None) -> bool:
+    return principal is not None and principal.actor.is_bot
+
+
+def _asker(principal: Principal | None, asker: str | None) -> str | None:
+    if asker is None:
+        return None
+    if principal is None or not _by_bot(principal):
+        raise Forbidden("Only API keys send an asker.")
+    return f"ref:{ask.asker_ref(principal.actor.user_id, asker)}"
+
+
 @router.get("/status", description="Whether the question box is switched on, and its limits.")
 def status(db: Session = Depends(get_session)) -> dict[str, Any]:
     on = ask.enabled()
@@ -94,9 +110,11 @@ def question(
 ) -> Any:
     if not ask.enabled():
         return JSONResponse({"detail": "The question box is switched off."}, status_code=503)
+    asker = _asker(principal, body.asker)
     if principal is not None:
         check_csrf(request, principal)
-    visitor = _visitor(request, principal)
+    visitor = asker or _visitor(request, principal)
+    source = "discord" if _by_bot(principal) else "site"
     read_limiter.check(f"{visitor}|ask", get_settings().read_rate_limit_per_minute)
     locale = _locale(body.lang)
     trace: dict[str, Any] = {}
@@ -115,6 +133,7 @@ def question(
                 ms=round((time.monotonic() - started) * 1000),
                 chat=body.chat,
                 trace=trace,
+                source=source,
             )
             db.commit()
         raise
@@ -130,6 +149,7 @@ def question(
             ms=round((time.monotonic() - started) * 1000),
             chat=body.chat,
             trace=trace,
+            source=source,
         )
         reply = {**reply, "report": str(token) if token else None}
     if ask.needs_warming(db):
@@ -243,11 +263,21 @@ def log(
     lang: str = Query("", max_length=8),
     reported: bool = Query(False),
     offset: int = Query(0, ge=0, le=100_000),
+    source: str = Query(asklog.SITE, pattern=LOG_SOURCE),
     actor: Actor = Depends(require_actor),
     db: Session = Depends(get_session),
 ) -> dict[str, Any]:
     return asklog.dashboard(
-        db, actor, days=days, q=q, kind=kind, via=via, locale=lang, reported=reported, offset=offset
+        db,
+        actor,
+        days=days,
+        q=q,
+        kind=kind,
+        via=via,
+        locale=lang,
+        reported=reported,
+        offset=offset,
+        source=source,
     )
 
 
@@ -268,11 +298,20 @@ def log_csv(
     via: str = Query("", max_length=16),
     lang: str = Query("", max_length=8),
     reported: bool = Query(False),
+    source: str = Query(asklog.SITE, pattern=LOG_SOURCE),
     actor: Actor = Depends(require_actor),
     db: Session = Depends(get_session),
 ) -> Response:
     text = asklog.export(
-        db, actor, days=days, q=q, kind=kind, via=via, locale=lang, reported=reported
+        db,
+        actor,
+        days=days,
+        q=q,
+        kind=kind,
+        via=via,
+        locale=lang,
+        reported=reported,
+        source=source,
     )
     return Response(
         text,

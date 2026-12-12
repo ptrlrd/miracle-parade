@@ -170,6 +170,7 @@
       "admin": "Site stats",
       "market": "Market",
       "trixie-log": "Trixie log",
+      "mobai-log": "Mobai log",
       "code-reports": "Code reports"
     },
     "collectionLead": "Everything you have marked as found, out of everything listed on the site. Tap a section to see what you have found in it.",
@@ -220,6 +221,8 @@
     },
     "askLog": {
       "title": "Ask Trixie: question log",
+      "mobaiTitle": "Mobai: questions from Discord",
+      "mobaiLead": "Every question asked with Mobai's /ask command on Discord, with the answer given. Nothing identifies the asker. Rows are deleted after one year.",
       "lead": "Every question as typed, with the answer given. Nothing identifies the asker; turns of one chat share a random id. Rows are deleted after one year.",
       "stickers": "Emojis sent",
       "stickersTotal": "{count} sent in this period",

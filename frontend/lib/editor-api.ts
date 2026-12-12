@@ -350,6 +350,7 @@ export interface AskVia {
 export const ASK_LOG_RANGES = [1, 7, 30, 0] as const;
 export const ASK_LOG_KINDS = ["answer", "uncovered", "declined", "resting", "error", "support"] as const;
 export const ASK_LOG_VIAS = ["notes", "cache", "model", "none"] as const;
+export type AskLogSource = "site" | "discord";
 export type AskLogKind = (typeof ASK_LOG_KINDS)[number];
 export type AskLogVia = (typeof ASK_LOG_VIAS)[number];
 
@@ -360,6 +361,7 @@ export interface AskLogFilters {
   via: string;
   lang: string;
   reported?: boolean;
+  source?: AskLogSource;
   offset: number;
 }
 
@@ -378,6 +380,7 @@ export interface AskLogRow {
   upstreamMs: number | null;
   reasoningTokens: number | null;
   chat: string | null;
+  source: AskLogSource;
   reportedAt: string | null;
   reportReason: string | null;
   reportNote: string;
@@ -396,6 +399,7 @@ export interface AskLogGroup {
 
 export interface AskLogBoard {
   days: number;
+  source: AskLogSource;
   keepDays: number;
   lowScore: number;
   totals: {

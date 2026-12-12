@@ -15,6 +15,7 @@ import {
   type AskLogFilters,
   type AskLogGroup,
   type AskLogRow,
+  type AskLogSource,
 } from "@/lib/editor-api";
 import { AskStickersSent } from "./AskStickersSent";
 
@@ -27,10 +28,18 @@ function share(part: number, whole: number): string {
   return whole > 0 ? `${Math.round((part / whole) * 100)}%` : "0%";
 }
 
-export function AskLogPanel() {
+export function AskLogPanel({ source = "site" }: { source?: AskLogSource }) {
   const t = useTranslations("account.askLog");
   const format = useFormatter();
-  const [filters, setFilters] = useState<AskLogFilters>({ days: 7, q: "", kind: "", via: "", lang: "", offset: 0 });
+  const [filters, setFilters] = useState<AskLogFilters>({
+    days: 7,
+    q: "",
+    kind: "",
+    via: "",
+    lang: "",
+    source,
+    offset: 0,
+  });
   const [typed, setTyped] = useState("");
   const [board, setBoard] = useState<AskLogBoard | "failed" | null>(null);
   const [open, setOpen] = useState<string | null>(null);
@@ -171,8 +180,8 @@ export function AskLogPanel() {
   return (
     <section className="flex flex-col gap-4">
       <div>
-        <h2>{t("title")}</h2>
-        <p className="mt-1 max-w-[44rem] text-small text-muted">{t("lead")}</p>
+        <h2>{t(source === "discord" ? "mobaiTitle" : "title")}</h2>
+        <p className="mt-1 max-w-[44rem] text-small text-muted">{t(source === "discord" ? "mobaiLead" : "lead")}</p>
       </div>
       <div className="flex flex-wrap gap-1.5" role="group" aria-label={t("range")}>
         {ASK_LOG_RANGES.map((days) => (
@@ -248,7 +257,7 @@ export function AskLogPanel() {
               .join(" · ")}
           </p>
 
-          <AskStickersSent days={filters.days} />
+          {source === "site" && <AskStickersSent days={filters.days} />}
 
           <div className="flex flex-col gap-2">
             <h3>{t("gaps")}</h3>

@@ -24,6 +24,8 @@ ALL_TIME = 0
 RANGES = (ALL_TIME, 1, 7, 30)
 KINDS = ("answer", "uncovered", "declined", "resting", "error", "support")
 VIAS = ("notes", "cache", "model", "none")
+SOURCES = ("site", "discord")
+SITE = "site"
 CHAT_ID = re.compile(r"[A-Za-z0-9_-]{8,40}")
 LOW_SCORE = 25.0
 GROUPS_SHOWN = 40
@@ -97,6 +99,7 @@ def record(
     ms: int = 0,
     chat: str | None = None,
     trace: dict[str, Any] | None = None,
+    source: str = SITE,
 ) -> uuid.UUID | None:
     global _forgotten_on
     trace = trace or {}
@@ -125,6 +128,7 @@ def record(
                     upstream_ms=trace.get("upstream_ms"),
                     reasoning_tokens=trace.get("reasoning_tokens"),
                     chat=clean_chat(chat),
+                    source=source if source in SOURCES else SITE,
                 )
             )
         return token if kind in REPORTABLE else None
@@ -230,6 +234,7 @@ def _row(row: AskLog) -> dict[str, Any]:
         "upstreamMs": row.upstream_ms,
         "reasoningTokens": row.reasoning_tokens,
         "chat": row.chat,
+        "source": row.source,
         "reportedAt": _stamp(row.reported_at) if row.reported_at else None,
         "reportReason": row.report_reason,
         "reportNote": row.report_note,
@@ -237,8 +242,14 @@ def _row(row: AskLog) -> dict[str, Any]:
     }
 
 
-def _within(since: datetime | None) -> list[Any]:
-    return [] if since is None else [AskLog.asked_at >= since]
+def _source(source: str) -> str:
+    if source not in SOURCES:
+        raise Invalid("Unknown source.")
+    return source
+
+
+def _within(since: datetime | None, source: str) -> list[Any]:
+    return [AskLog.source == source, *([] if since is None else [AskLog.asked_at >= since])]
 
 
 ASKED = AskLog.kind != "support"
@@ -261,7 +272,7 @@ def _whole(value: Any) -> int | None:
     return None if value is None else round(float(value))
 
 
-def _totals(session: Session, since: datetime | None) -> dict[str, Any]:
+def _totals(session: Session, since: datetime | None, source: str) -> dict[str, Any]:
     asked_ways = [_count(and_(ASKED, AskLog.via == way)) for way in VIAS]
     outcomes = [_count(AskLog.kind == kind) for kind in KINDS[:-1]]
     found = session.execute(
@@ -278,7 +289,7 @@ def _totals(session: Session, since: datetime | None) -> dict[str, Any]:
             func.coalesce(func.sum(AskLog.reasoning_tokens).filter(CALLED), 0),
             *asked_ways,
             *outcomes,
-        ).where(*_within(since))
+        ).where(*_within(since, source))
     ).one()
     ways = found[10 : 10 + len(VIAS)]
     kinds = found[10 + len(VIAS) :]
@@ -298,7 +309,9 @@ def _totals(session: Session, since: datetime | None) -> dict[str, Any]:
     }
 
 
-def _groups(session: Session, since: datetime | None, *, gaps: bool) -> list[dict[str, Any]]:
+def _groups(
+    session: Session, since: datetime | None, source: str, *, gaps: bool
+) -> list[dict[str, Any]]:
     last = func.max(AskLog.asked_at)
     total = func.count()
     latest = func.array_agg(
@@ -314,7 +327,7 @@ def _groups(session: Session, since: datetime | None, *, gaps: bool) -> list[dic
             *[_count(AskLog.kind == kind) for kind in KINDS[:-1]],
             *[_count(AskLog.via == way) for way in VIAS],
         )
-        .where(ASKED, *_within(since), *([GAP] if gaps else []))
+        .where(ASKED, *_within(since, source), *([GAP] if gaps else []))
         .group_by(AskLog.question_key, AskLog.locale)
         .order_by(*([last.desc()] if gaps else [total.desc(), last.desc()]))
         .limit(GROUPS_SHOWN)
@@ -340,9 +353,15 @@ def _groups(session: Session, since: datetime | None, *, gaps: bool) -> list[dic
 
 
 def _filtered(
-    since: datetime | None, q: str, kind: str, via: str, locale: str, reported: bool = False
+    since: datetime | None,
+    q: str,
+    kind: str,
+    via: str,
+    locale: str,
+    reported: bool = False,
+    source: str = SITE,
 ) -> Any:
-    query = select(AskLog).where(*_within(since))
+    query = select(AskLog).where(*_within(since, source))
     if reported:
         query = query.where(AskLog.reported_at.is_not(None))
     if q.strip():
@@ -372,40 +391,52 @@ def dashboard(
     locale: str = "",
     reported: bool = False,
     offset: int = 0,
+    source: str = SITE,
     now: datetime | None = None,
 ) -> dict[str, Any]:
     require_admin(actor)
     forget_old(session)
+    source = _source(source)
     since = _since(days, now or datetime.now(UTC))
     start = max(0, offset)
     page = list(
         session.scalars(
-            _filtered(since, q, kind, via, locale, reported).offset(start).limit(PAGE + 1)
+            _filtered(since, q, kind, via, locale, reported, source).offset(start).limit(PAGE + 1)
         )
     )
     waiting = session.scalars(
-        select(AskLog).where(OPEN_REPORT).order_by(AskLog.reported_at.desc()).limit(REPORTS_SHOWN)
+        select(AskLog)
+        .where(OPEN_REPORT, AskLog.source == source)
+        .order_by(AskLog.reported_at.desc())
+        .limit(REPORTS_SHOWN)
     )
     handled = session.scalars(
         select(AskLog)
-        .where(AskLog.reported_at.is_not(None), AskLog.handled_at.is_not(None))
+        .where(
+            AskLog.reported_at.is_not(None),
+            AskLog.handled_at.is_not(None),
+            AskLog.source == source,
+        )
         .order_by(AskLog.handled_at.desc())
         .limit(HANDLED_SHOWN)
     )
     return {
         "days": days,
+        "source": source,
         "keepDays": KEEP_DAYS,
         "lowScore": LOW_SCORE,
-        "totals": _totals(session, since),
+        "totals": _totals(session, since, source),
         "reported": [_row(row) for row in waiting],
         "handled": [_row(row) for row in handled],
         "reportReasons": list(REPORT_REASONS),
-        "gaps": _groups(session, since, gaps=True),
-        "mostAsked": _groups(session, since, gaps=False),
+        "gaps": _groups(session, since, source, gaps=True),
+        "mostAsked": _groups(session, since, source, gaps=False),
         "recent": [_row(row) for row in page[:PAGE]],
         "more": len(page) > PAGE,
         "offset": start,
-        "locales": sorted(session.scalars(select(distinct(AskLog.locale)).where(*_within(since)))),
+        "locales": sorted(
+            session.scalars(select(distinct(AskLog.locale)).where(*_within(since, source)))
+        ),
     }
 
 
@@ -466,8 +497,10 @@ def export(
     via: str = "",
     locale: str = "",
     reported: bool = False,
+    source: str = SITE,
 ) -> str:
     require_admin(actor)
+    source = _source(source)
     since = _since(days, datetime.now(UTC))
     out = io.StringIO()
     writer = csv.writer(out, lineterminator="\n")
@@ -492,7 +525,7 @@ def export(
             "handled",
         ]
     )
-    rows = _filtered(since, q, kind, via, locale, reported).limit(EXPORT_ROWS)
+    rows = _filtered(since, q, kind, via, locale, reported, source).limit(EXPORT_ROWS)
     for row in session.scalars(rows):
         writer.writerow(
             [

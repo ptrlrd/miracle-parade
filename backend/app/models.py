@@ -343,6 +343,7 @@ class AskLog(Base):
     __table_args__ = (
         Index("ix_ask_log_asked_at", "asked_at"),
         Index("ix_ask_log_chat", "chat"),
+        Index("ix_ask_log_source_asked_at", "source", "asked_at"),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=_uuid)
@@ -362,6 +363,7 @@ class AskLog(Base):
     upstream_ms: Mapped[int | None] = mapped_column(Integer)
     reasoning_tokens: Mapped[int | None] = mapped_column(Integer)
     chat: Mapped[str | None] = mapped_column(Text)
+    source: Mapped[str] = mapped_column(Text, default="site", server_default=text("'site'"))
     reported_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     report_reason: Mapped[str | None] = mapped_column(Text)
     report_note: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
