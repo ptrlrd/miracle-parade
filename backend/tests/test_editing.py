@@ -420,31 +420,26 @@ def test_bot_edits_do_not_lock_and_cannot_overwrite_a_locked_locale(login, make_
     assert bot.post(f"{KOI}/edits", json={"notes": {"jpn": "メモ。"}}).status_code == 201
 
 
-def test_renaming_changes_the_slug_and_keeps_a_redirect(anon, login, seeded):
+def test_a_public_page_keeps_its_address_when_renamed(anon, login, seeded):
     senior = login("editor")
     renamed = senior.post(f"{KOI}/edits", json={"name": {"eng": "Starlight Koi"}}).json()
-    assert {"path": "slug", "before": "starlit-koi", "after": "starlight-koi"} in renamed["diff"]
-    assert anon.get("/api/critter/starlight-koi").json()["id"] == "critter.starlit-koi"
-    old = anon.get("/api/critter/starlit-koi")
-    assert old.status_code == 301
-    assert old.headers["location"] == "/api/critter/starlight-koi"
-    index = anon.get("/api/slugs").json()
-    assert "starlight-koi" in index["slugs"]["gallery"]
-    assert "starlit-koi" not in index["slugs"]["gallery"]
-    assert index["redirects"]["gallery"] == {"starlit-koi": "starlight-koi"}
-
-    senior.post(f"{KOI}/edits", json={"name": {"eng": "Night Koi"}})
-    assert anon.get("/api/slugs").json()["redirects"]["gallery"] == {
-        "starlit-koi": "night-koi",
-        "starlight-koi": "night-koi",
-    }
-    senior.post(f"{KOI}/edits", json={"name": {"eng": "Starlit Koi"}})
+    assert not any(change["path"] == "slug" for change in renamed["diff"])
+    assert anon.get("/api/critter/starlit-koi").json()["name"]["eng"] == "Starlight Koi"
     index = anon.get("/api/slugs").json()
     assert "starlit-koi" in index["slugs"]["gallery"]
-    assert index["redirects"]["gallery"] == {
-        "starlight-koi": "starlit-koi",
-        "night-koi": "starlit-koi",
-    }
+    assert index["redirects"]["gallery"] == {}
+
+
+def test_an_unpublished_rename_moves_the_address_and_keeps_a_redirect(anon, login, seeded):
+    senior = login("editor")
+    senior.post(f"{KOI}/visibility", json={"visibility": "held"})
+    renamed = senior.post(f"{KOI}/edits", json={"name": {"eng": "Night Koi"}}).json()
+    assert {"path": "slug", "before": "starlit-koi", "after": "night-koi"} in renamed["diff"]
+    senior.post(f"{KOI}/visibility", json={"visibility": "public"})
+    old = anon.get("/api/critter/starlit-koi")
+    assert old.status_code == 301
+    assert old.headers["location"] == "/api/critter/night-koi"
+    assert anon.get("/api/slugs").json()["redirects"]["gallery"] == {"starlit-koi": "night-koi"}
 
 
 def test_slugs_are_unique_within_a_section_including_old_ones(anon, login, seeded):
@@ -455,7 +450,7 @@ def test_slugs_are_unique_within_a_section_including_old_ones(anon, login, seede
     senior.post(
         "/api/editor/entities/critter.ember-firefly/edits", json={"name": {"eng": "Moon Melon"}}
     )
-    assert anon.get("/api/critter/moon-melon-2").json()["id"] == "critter.ember-firefly"
+    assert anon.get("/api/critter/ember-firefly").json()["name"]["eng"] == "Moon Melon"
     assert anon.get("/api/crop/moon-melon").json()["id"] == "crop.moon-melon"
 
 

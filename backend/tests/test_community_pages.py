@@ -151,18 +151,17 @@ def test_page_links_carry_the_section_everywhere(anon, login, seeded, db):
     assert history[0]["entity"]["section"] == "Emotes & Poses"
 
 
-def test_a_renamed_page_keeps_its_section_and_redirects(anon, login, seeded):
+def test_a_renamed_page_keeps_its_section_and_its_address(anon, login, seeded):
     senior = login("editor")
     key = add(senior, page("Waving Hello"))["key"]
     edit = {"name": {"eng": "Wave"}, "notes": {"eng": "Rewritten."}}
     assert senior.post(f"/api/editor/entities/{key}/edits", json=edit).status_code == 201
-    moved = anon.get("/v1/page/waving-hello")
-    assert moved.status_code == 301 and moved.headers["location"].endswith("/v1/page/wave")
-    shown = anon.get("/v1/page/wave").json()
+    shown = anon.get("/v1/page/waving-hello").json()
+    assert shown["name"]["eng"] == "Wave"
     assert shown["sectionSlug"] == "emotes" and shown["notes"]["eng"] == "Rewritten."
     slugs = anon.get("/api/slugs").json()
-    assert slugs["slugs"]["wiki"] == ["emotes/wave"]
-    assert slugs["redirects"]["wiki"] == {"emotes/waving-hello": "emotes/wave"}
+    assert slugs["slugs"]["wiki"] == ["emotes/waving-hello"]
+    assert slugs["redirects"]["wiki"] == {}
     refused = senior.post(
         f"/api/editor/entities/{key}/edits", json={"override": {"section": "Music"}}
     )
