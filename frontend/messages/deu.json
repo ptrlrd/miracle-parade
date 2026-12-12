@@ -399,7 +399,9 @@
     "menuKofi": "Ko-fi",
     "footerKofi": "Auf Ko-fi unterstützen",
     "menuDiscord": "Discord",
-    "footerDiscord": "Dem Discord beitreten"
+    "footerDiscord": "Dem Discord beitreten",
+    "footerSocial": "Miracle Parade folgen",
+    "footerSocialOn": "Miracle Parade auf {network}"
   },
   "notFound": {
     "metaTitle": "Seite nicht gefunden",

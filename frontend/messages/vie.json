@@ -399,7 +399,9 @@
     "menuKofi": "Ko-fi",
     "footerKofi": "Ủng hộ trên Ko-fi",
     "menuDiscord": "Discord",
-    "footerDiscord": "Tham gia Discord"
+    "footerDiscord": "Tham gia Discord",
+    "footerSocial": "Theo dõi Miracle Parade",
+    "footerSocialOn": "Miracle Parade trên {network}"
   },
   "notFound": {
     "metaTitle": "Không tìm thấy trang",

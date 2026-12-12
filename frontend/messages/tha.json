@@ -399,7 +399,9 @@
     "menuKofi": "Ko-fi",
     "footerKofi": "สนับสนุนผ่าน Ko-fi",
     "menuDiscord": "Discord",
-    "footerDiscord": "เข้าร่วม Discord"
+    "footerDiscord": "เข้าร่วม Discord",
+    "footerSocial": "ติดตาม Miracle Parade",
+    "footerSocialOn": "Miracle Parade บน {network}"
   },
   "notFound": {
     "metaTitle": "ไม่พบหน้านี้",

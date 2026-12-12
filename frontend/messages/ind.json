@@ -399,7 +399,9 @@
     "menuKofi": "Ko-fi",
     "footerKofi": "Dukung di Ko-fi",
     "menuDiscord": "Discord",
-    "footerDiscord": "Gabung ke Discord"
+    "footerDiscord": "Gabung ke Discord",
+    "footerSocial": "Ikuti Miracle Parade",
+    "footerSocialOn": "Miracle Parade di {network}"
   },
   "notFound": {
     "metaTitle": "Halaman tidak ditemukan",

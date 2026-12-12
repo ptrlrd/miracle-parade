@@ -399,7 +399,9 @@
     "menuKofi": "Ko-fi",
     "footerKofi": "Ko-fi'de destek ol",
     "menuDiscord": "Discord",
-    "footerDiscord": "Discord'a katıl"
+    "footerDiscord": "Discord'a katıl",
+    "footerSocial": "Miracle Parade'i takip et",
+    "footerSocialOn": "{network} üzerinde Miracle Parade"
   },
   "notFound": {
     "metaTitle": "Sayfa bulunamadı",

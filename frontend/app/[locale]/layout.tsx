@@ -15,7 +15,7 @@ import { AskSite } from "@/app/components/shell/AskSite";
 import { KookooSky } from "@/app/components/shell/Kookoo";
 import { AnalyticsTag } from "@/app/components/analytics/AnalyticsTag";
 import { ConsentBar } from "@/app/components/analytics/ConsentBar";
-import { ASSETS_URL, BAR_COLOR, SITE_ICON, SITE_URL } from "@/lib/site";
+import { ASSETS_URL, BAR_COLOR, SITE_ICON, SITE_URL, SOCIAL_LINKS } from "@/lib/site";
 import { DEFAULT_LOOK, LOOK_INIT_SCRIPT } from "@/lib/theme";
 
 const text = Nunito({
@@ -90,7 +90,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
                 name: "Miracle Parade",
                 url: SITE_URL,
                 logo: SITE_ICON,
-                sameAs: ["https://github.com/ptrlrd/miracle-parade"],
+                sameAs: ["https://github.com/ptrlrd/miracle-parade", ...SOCIAL_LINKS.map((link) => link.href)],
               },
             }),
           }}

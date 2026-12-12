@@ -399,7 +399,9 @@
     "menuKofi": "Ko-fi",
     "footerKofi": "Ko-fi로 후원하기",
     "menuDiscord": "Discord",
-    "footerDiscord": "Discord 참여하기"
+    "footerDiscord": "Discord 참여하기",
+    "footerSocial": "Miracle Parade 팔로우",
+    "footerSocialOn": "{network}의 Miracle Parade"
   },
   "notFound": {
     "metaTitle": "페이지를 찾을 수 없음",

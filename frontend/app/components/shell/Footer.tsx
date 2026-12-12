@@ -3,10 +3,12 @@ import { InstallLink } from "@/app/components/install/InstallLink";
 import { Status } from "@/app/components/ui/Badge";
 import { Link } from "@/i18n/navigation";
 import { backendUrl } from "@/lib/backend";
-import { DISCORD_URL, KOFI_URL } from "@/lib/site";
-import { DiscordIcon, KofiIcon } from "./icons";
+import { DISCORD_URL, KOFI_URL, SOCIAL_LINKS } from "@/lib/site";
+import { DiscordIcon, InstagramIcon, KofiIcon, TikTokIcon, XIcon, YouTubeIcon } from "./icons";
 import { COMMUNITY_NAV } from "./nav";
 import { useShellStrings } from "./strings";
+
+const SOCIAL_ICON = { X: XIcon, Instagram: InstagramIcon, TikTok: TikTokIcon, YouTube: YouTubeIcon };
 
 export default function Footer() {
   const t = useTranslations();
@@ -58,6 +60,25 @@ export default function Footer() {
           </li>
         </ul>
       </nav>
+      <ul aria-label={t("shell.footerSocial")} className="flex items-center justify-center gap-2">
+        {SOCIAL_LINKS.map((link) => {
+          const Glyph = SOCIAL_ICON[link.network];
+          return (
+            <li key={link.network}>
+              <a
+                href={link.href}
+                target="_blank"
+                rel="noopener me"
+                aria-label={t("shell.footerSocialOn", { network: link.network })}
+                title={t("shell.footerSocialOn", { network: link.network })}
+                className="flex size-10 items-center justify-center rounded-full border-2 border-line bg-paper text-ink transition-colors duration-150 hover:border-action-press hover:bg-action hover:text-action-ink focus-visible:border-action-press"
+              >
+                <Glyph className="size-[1.125rem]" />
+              </a>
+            </li>
+          );
+        })}
+      </ul>
     </footer>
   );
 }

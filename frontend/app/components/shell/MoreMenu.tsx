@@ -9,11 +9,11 @@ import { Link, usePathname } from "@/i18n/navigation";
 import ThemeToggle from "@/app/components/ThemeToggle";
 import { cn } from "@/lib/cn";
 import { communitySectionHref } from "@/lib/community";
-import { DISCORD_URL, KOFI_URL } from "@/lib/site";
+import { DISCORD_URL, KOFI_URL, SOCIAL_LINKS } from "@/lib/site";
 import { useResetHour } from "@/app/components/server/server-store";
 import { countdown, secondsUntilReset } from "@/lib/daily-reset";
 import { useCommunitySections } from "./community-sections";
-import { DiscordIcon, Icon, KofiIcon } from "./icons";
+import { DiscordIcon, Icon, InstagramIcon, KofiIcon, TikTokIcon, XIcon, YouTubeIcon } from "./icons";
 import LocaleSwitcher from "./LocaleSwitcher";
 import Modal from "./Modal";
 import { isActive, isNew, NAV_ITEMS } from "./nav";
@@ -22,6 +22,15 @@ import { SectionArt } from "./SectionArt";
 import { useShellStrings } from "./strings";
 
 const APPS = NAV_ITEMS.filter((item) => item.key !== "home");
+const SOCIAL_APPS = {
+  X: { icon: XIcon, tile: "bg-[#0f1419] text-white" },
+  Instagram: {
+    icon: InstagramIcon,
+    tile: "bg-[radial-gradient(circle_at_30%_110%,#fdd65b_0%,#f9844a_28%,#e8336f_55%,#8a3ab9_85%)] text-white",
+  },
+  TikTok: { icon: TikTokIcon, tile: "bg-[#111111] text-white" },
+  YouTube: { icon: YouTubeIcon, tile: "bg-[#ff0033] text-white" },
+};
 const PAGES = [
   { key: "about", href: "/about", icon: "about", label: "menuAbout", tile: "bg-tile-plum" },
   { key: "api", href: "/developers", icon: "api", label: "menuApi", tile: "bg-tile-green" },
@@ -225,6 +234,33 @@ function Menu({ pathname }: { pathname: string | null }) {
                   </span>
                 </a>
               </li>
+              {SOCIAL_LINKS.map((link) => {
+                const app = SOCIAL_APPS[link.network];
+                return (
+                  <li key={link.network} className="min-w-0">
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener me"
+                      onClick={close}
+                      aria-label={shell("footerSocialOn", { network: link.network })}
+                      className="group/app flex flex-col items-center gap-1.5 rounded-ctl text-center"
+                    >
+                      <span
+                        className={cn(
+                          "flex size-[3.75rem] items-center justify-center rounded-[1.25rem] shadow-[inset_0_-4px_0_rgb(0_0_0/0.18)] transition-transform duration-150 group-hover/app:-translate-y-0.5",
+                          app.tile,
+                        )}
+                      >
+                        <app.icon className="size-7" />
+                      </span>
+                      <span aria-hidden className="line-clamp-2 max-w-full font-display text-fine leading-tight font-extrabold">
+                        {link.network}
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
               </div>
               {more && (

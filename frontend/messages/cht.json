@@ -399,7 +399,9 @@
     "menuKofi": "Ko-fi",
     "footerKofi": "在 Ko-fi 上贊助",
     "menuDiscord": "Discord",
-    "footerDiscord": "加入 Discord"
+    "footerDiscord": "加入 Discord",
+    "footerSocial": "追蹤 Miracle Parade",
+    "footerSocialOn": "Miracle Parade 的 {network}"
   },
   "notFound": {
     "metaTitle": "找不到頁面",

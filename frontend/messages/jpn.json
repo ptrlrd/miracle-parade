@@ -480,7 +480,9 @@
     "menuKofi": "Ko-fi",
     "footerKofi": "Ko-fiで支援する",
     "menuDiscord": "Discord",
-    "footerDiscord": "Discordに参加する"
+    "footerDiscord": "Discordに参加する",
+    "footerSocial": "Miracle Parade をフォロー",
+    "footerSocialOn": "{network} の Miracle Parade"
   },
   "kinds": {
     "neighbor": "ご近所さん",
