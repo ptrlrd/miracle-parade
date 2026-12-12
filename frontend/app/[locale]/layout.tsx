@@ -73,6 +73,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: LOOK_INIT_SCRIPT }} />
+        <link rel="alternate" type="application/rss+xml" title="Miracle Parade" href="/rss.xml" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
