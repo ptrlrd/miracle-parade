@@ -2148,3 +2148,48 @@ def test_discord_entries_and_help_taps_are_logged_under_discord(
     assert (discord["totals"]["support"], site["totals"]["support"]) == (1, 1)
     assert [row["entry"] for row in discord["recent"]] == ["dm", "mention", "dm", "command"]
     assert site["totals"]["entries"] == {"command": 0, "dm": 0, "mention": 0}
+
+
+def test_retrieval_says_which_recipes_use_a_material(anon, db, seeded):
+    import_data(
+        db,
+        {
+            "format": 1,
+            "entities": [
+                {
+                    "key": "forage.star-rock",
+                    "kind": "forage",
+                    "visibility": "public",
+                    "slug": "star-rock",
+                    "name": {"eng": "Star Rock"},
+                    "description": {"eng": "A special material dug out of dirt mounds."},
+                },
+                {
+                    "key": "furniture.moon-seat",
+                    "kind": "furniture",
+                    "visibility": "public",
+                    "slug": "moon-seat",
+                    "name": {"eng": "Moon Seat"},
+                },
+                {
+                    "key": "recipe.moon-seat-card",
+                    "kind": "recipe",
+                    "visibility": "public",
+                    "slug": "inspo-card-moon-seat",
+                    "name": {"eng": "Inspo Card: Moon Seat"},
+                    "game": {
+                        "output": {"id": "furniture.moon-seat", "kind": "furniture"},
+                        "outputQty": 1,
+                        "materials": [
+                            {"qty": 10, "item": {"id": "forage.star-rock", "kind": "forage"}}
+                        ],
+                    },
+                },
+            ],
+        },
+    )
+    db.commit()
+    question = "what quest is the star rock for"
+    ranked = retrieval.ranked(db, question, "eng")
+    rock = next(chunk for chunk, _score in ranked.picked if chunk.title == "Star Rock")
+    assert "Inspo Card: Moon Seat ×10" in rock.text

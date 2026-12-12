@@ -24,6 +24,7 @@ TOOLS: list[dict[str, Any]] = json.loads(
 )
 HELLO: dict[str, str] = SHARED["hello"]
 DEFAULT_LOCALE = "eng"
+USED_IN_SHOWN = 12
 GUIDE_PASSAGES = 60
 PASSAGE_MIN = 40
 TABLE_RULE = re.compile(r"^[\s|:-]+$")
@@ -465,12 +466,31 @@ def _list_chunks(payloads: list[dict[str, Any]], locale: str) -> list[tuple[Chun
     ]
 
 
+def _uses(payloads: list[dict[str, Any]], locale: str) -> dict[str, str]:
+    found: dict[str, list[str]] = {}
+    for payload in payloads:
+        if payload.get("kind") != "recipe":
+            continue
+        name = _localize(payload.get("name"), locale)
+        for material in payload.get("materials") or []:
+            item = material.get("item") if isinstance(material, dict) else None
+            if not name or not isinstance(item, dict) or not item.get("id"):
+                continue
+            qty = material.get("qty")
+            found.setdefault(item["id"], []).append(f"{name} ×{qty}" if qty else name)
+    return {key: ", ".join(sorted(set(uses))[:USED_IN_SHOWN]) for key, uses in found.items()}
+
+
 def _build_corpus(source: _Source, locale: str) -> Corpus:
     names = source.names
     corpus = Corpus([], {}, {}, {})
     pairs: list[tuple[Chunk, list[str]]] = []
+    used_in = _uses(source.payloads, locale)
     for payload in source.payloads:
-        pairs.extend(_entity_chunks(payload, locale, names))
+        uses = used_in.get(payload.get("id"))
+        pairs.extend(
+            _entity_chunks({**payload, "usedIn": uses} if uses else payload, locale, names)
+        )
     facts: dict[Chunk, Row] = {}
     for table in source.tables:
         pairs.extend(_table_chunks(table, locale, facts))

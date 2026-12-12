@@ -6,6 +6,13 @@
       {
         "date": "2026-12-11",
         "title": {
+          "eng": "Trixie knows what each material is used for, such as the recipes that need Meteorite Ore"
+        },
+        "href": "/"
+      },
+      {
+        "date": "2026-12-11",
+        "title": {
           "eng": "New Images page: browse every picture on the site, and download the chat emojis, stickers and reactions"
         },
         "href": "/images"
