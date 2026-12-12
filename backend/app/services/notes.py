@@ -37,6 +37,15 @@ CLASS_FIELD = "creatureClass"
 CREATURE_FIELDS = (CLASS_FIELD, "cooksInto")
 INGREDIENT_KINDS = ("critter", "crop", "forage", "item")
 PRICE_WORDS = ("worth", "cost", "costs", "value")
+SELL_WORDS = (
+    *PRICE_WORDS,
+    "price",
+    "sell for",
+    "sells for",
+    "how much does it sell for",
+    "how much",
+)
+PRICE_LABEL = "price"
 EVERYDAY: dict[str, tuple[str, ...]] = {
     "lovedGifts": (
         "favorite",
@@ -289,7 +298,10 @@ def _row_facts(subject: retrieval.Subject) -> tuple[list[Fact], list[Fact]]:
             (label, text) for label, text in row.cells if retrieval.phrase(text) != subject.name
         ]
         for label, text in others:
-            cells.append(Fact((retrieval.phrase(label),), f"{row.table} · {label}", text))
+            keys = (retrieval.phrase(label),)
+            if PRICE_LABEL in keys[0].split():
+                keys += SELL_WORDS
+            cells.append(Fact(keys, f"{row.table} · {label}", text))
         titles = tuple(retrieval.phrase(text) for text in (row.table, row.heading) if text)
         text = "; ".join(f"{label}: {text}" for label, text in others)
         whole.append(Fact(titles, row.table, text, loose=True))

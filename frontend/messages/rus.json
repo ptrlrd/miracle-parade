@@ -2752,7 +2752,9 @@
   "dish": {
     "metaTitle": "{name}: рецепт и ингредиенты",
     "metaLead": "Рецепт «{name}»: {ingredients}.",
-    "craftTitle": "{name} (материалы для создания)",
+    "craftTitle": "{name} (где получить и материалы)",
+    "getTitle": "{name}: как получить",
+    "getCraftTitle": "{name}: как получить и создать",
     "needs": "Нужны: {slots}.",
     "cookedIn": "Готовится здесь: {cookware}.",
     "fromChef": "Рецепт можно открыть с уровня повара {level}.",

@@ -2752,7 +2752,9 @@
   "dish": {
     "metaTitle": "{name}: công thức và nguyên liệu",
     "metaLead": "Công thức {name}: {ingredients}.",
-    "craftTitle": "{name} (nguyên liệu chế tạo)",
+    "craftTitle": "{name} (Nơi nhận và nguyên liệu)",
+    "getTitle": "{name}: Cách nhận",
+    "getCraftTitle": "{name}: Cách nhận và chế tạo",
     "needs": "Cần {slots}.",
     "cookedIn": "Nấu bằng: {cookware}.",
     "fromChef": "Có thể khám phá công thức từ Cấp Đầu Bếp {level}.",

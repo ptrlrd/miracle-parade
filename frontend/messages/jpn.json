@@ -2978,7 +2978,9 @@
   "dish": {
     "metaTitle": "{name}：レシピと材料",
     "metaLead": "{name}のレシピ：{ingredients}。",
-    "craftTitle": "{name}（クラフト素材）",
+    "craftTitle": "{name}の入手場所とクラフト素材",
+    "getTitle": "{name}の入手方法",
+    "getCraftTitle": "{name}の入手方法と作り方",
     "needs": "材料は{slots}です。",
     "cookedIn": "{cookware}で作ります。",
     "fromChef": "シェフレベル{level}からレシピを発見できます。",

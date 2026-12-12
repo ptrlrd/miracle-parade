@@ -312,7 +312,11 @@ export async function entityMetadata(entity: Entity | null): Promise<Metadata> {
       ? t("dish.metaTitle", { name })
       : crafted
         ? t("dish.craftTitle", { name })
-        : `${name} (${kind})`,
+        : entity.kind === "furniture" && entity.recipe
+          ? t("dish.getCraftTitle", { name })
+          : entity.kind === "furniture" || entity.kind === "clothing"
+            ? t("dish.getTitle", { name })
+            : `${name} (${kind})`,
   );
   const href = entityHref(entity);
   const share = entityShare(entity.icon, name);

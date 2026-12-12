@@ -2752,7 +2752,9 @@
   "dish": {
     "metaTitle": "{name}: tarif ve malzemeler",
     "metaLead": "{name} tarifi: {ingredients}.",
-    "craftTitle": "{name} (üretim malzemeleri)",
+    "craftTitle": "{name} (Nereden Alınır ve Malzemeler)",
+    "getTitle": "{name}: Nasıl Alınır",
+    "getCraftTitle": "{name}: Nasıl Alınır ve Üretilir",
     "needs": "Gerekenler: {slots}.",
     "cookedIn": "Şurada pişirilir: {cookware}.",
     "fromChef": "Tarif, Şef Seviyesi {level} ve sonrasında keşfedilebilir.",
