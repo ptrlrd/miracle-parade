@@ -2317,3 +2317,39 @@ def test_banner_questions_list_the_starsea_call_pools_on_now_and_always(anon, db
     ):
         assert put(anon, question, ip=f"10.13.1.{at}").json()["via"] != "notes", question
     assert "banners, pulls or" in ask.SYSTEM_PROMPT
+
+
+def test_retrieval_puts_the_planner_first_for_who_to_bring(db, seeded):
+    db.add(
+        Dataset(
+            key="neighbor-planner",
+            data={
+                "title": {"eng": "Neighbor Planner"},
+                "sections": [
+                    {
+                        "id": "islet-companions",
+                        "columns": [
+                            {"key": "skill", "label": {"eng": "Skill"}},
+                            {"key": "experts", "label": {"eng": "Expert companions"}},
+                        ],
+                        "rows": [
+                            {
+                                "skill": [{"name": {"eng": "Bug-Catching"}}],
+                                "experts": [{"ref": "neighbor.mochi", "name": {"eng": "Mochi"}}],
+                            },
+                            {
+                                "skill": [{"name": {"eng": "Mining"}}],
+                                "experts": [{"ref": "neighbor.mochi", "name": {"eng": "Mochi"}}],
+                            },
+                        ],
+                    }
+                ],
+            },
+        )
+    )
+    db.commit()
+    found = retrieval.retrieve(db, "I'm about to go catch bugs, who should I bring with me?", "eng")
+    rows = [chunk for chunk, _score in found if chunk.path == "/data/neighbor-planner"]
+    assert rows and rows[0].title == "Neighbor Planner: Bug-Catching"
+    assert "name Bug-Catching" not in rows[0].text
+    assert "/data/neighbor-planner" not in paths(db, "where can I catch bugs")

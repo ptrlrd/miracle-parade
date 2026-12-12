@@ -77,6 +77,27 @@ ROW_TITLE_WEIGHT = 1.5
 OWN_NAME_BONUS = 30.0
 OWN_NAME_WORD = 6.0
 MENTION_BONUS = 6.0
+INTENT_BONUS = 20.0
+INTENTS = (
+    (
+        (
+            "bring",
+            "take with",
+            "take along",
+            "companion",
+            "companions",
+            "go with me",
+            "come with me",
+            "who is best at",
+            "who s best at",
+            "who is good at",
+            "best neighbor",
+            "best neighbors",
+            "who should i take",
+        ),
+        ("/data/neighbor-planner", "/tools/neighbor-planner", "/data/voyage-companions"),
+    ),
+)
 GUIDE_TIER = ("guide", "news", "calendar", "tool")
 
 
@@ -179,6 +200,11 @@ def tokens(text: str) -> list[str]:
 
 def phrase(text: str) -> str:
     return " ".join(words(text))
+
+
+INTENT_WORDS = frozenset(
+    token for cues, _paths in INTENTS for cue in cues for token in tokens(cue)
+) | frozenset(tokens("should who voyage"))
 
 
 def content_version(session: Session) -> str:
@@ -292,7 +318,7 @@ def _flat(value: Any, locale: str, names: dict[str, dict[str, str]], depth: int 
         parts = [_flat(item, locale, names, depth + 1) for item in value[:24]]
         return ", ".join(part for part in parts if part)
     if isinstance(value, dict):
-        if "ref" in value and isinstance(value.get("name"), dict):
+        if isinstance(value.get("name"), dict) and ("ref" in value or set(value) == {"name"}):
             return _localize(value["name"], locale)
         if isinstance(value.get("value"), str | int | float | dict | list):
             return _flat(value["value"], locale, names, depth + 1)
@@ -681,6 +707,7 @@ def rank(corpus: Corpus, question: str, limit: int = MAX_CHUNKS) -> Ranked:
         return math.log(1 + (total - seen + 0.5) / (seen + 0.5))
 
     answered: dict[int, int] = {}
+    topical: dict[int, int] = {}
     for token in asked:
         in_titles = corpus.titles.get(token)
         in_bodies = corpus.bodies.get(token)
@@ -693,6 +720,8 @@ def rank(corpus: Corpus, question: str, limit: int = MAX_CHUNKS) -> Ranked:
         gain = weight(in_titles, in_bodies) * factor
         for at in (in_titles or set()) | (in_bodies or set()):
             answered[at] = answered.get(at, 0) + 1
+            if token not in INTENT_WORDS:
+                topical[at] = topical.get(at, 0) + 1
         distinctive = len(in_titles or ()) <= few
         for at in in_titles or ():
             scores[at] = scores.get(at, 0.0) + corpus.title_weight[at] * gain
@@ -702,6 +731,12 @@ def rank(corpus: Corpus, question: str, limit: int = MAX_CHUNKS) -> Ranked:
             scores[at] = scores.get(at, 0.0) + gain
             body_hits[at] = body_hits.get(at, 0) + 1
     spoken = phrase(question[:QUESTION_MAX])
+    for cues, paths in INTENTS:
+        if any(_contains(spoken, cue) for cue in cues):
+            for at, chunk in enumerate(corpus.chunks):
+                if chunk.path in paths and topical.get(at, 0) > 0:
+                    scores[at] = scores.get(at, 0.0) + INTENT_BONUS
+                    strong.add(at)
     named: set[int] = set()
     bonus: dict[int, float] = {}
     matched: dict[str, set[int]] = {}

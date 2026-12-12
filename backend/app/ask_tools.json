@@ -638,6 +638,45 @@
     "aliases": []
   },
   {
+    "path": "/tools/neighbor-planner",
+    "title": {
+      "chs": "友邻规划",
+      "cht": "友鄰規劃",
+      "deu": "Nachbar-Planer",
+      "eng": "Neighbor Planner",
+      "fra": "Planificateur de voisins",
+      "ind": "Perencana Tetangga",
+      "ita": "Pianificatore di vicini",
+      "jpn": "ご近所さんプランナー",
+      "kor": "이웃 플래너",
+      "por": "Planejador de vizinhos",
+      "rus": "Планировщик соседей",
+      "spa": "Planificador de vecinos",
+      "tha": "ตัววางแผนเพื่อนบ้าน",
+      "tur": "Komşu Planlayıcı",
+      "vie": "Kế hoạch hàng xóm"
+    },
+    "body": {
+      "chs": "每种技能该带哪些友邻，以及每位友邻能解锁的亲密度天赋。",
+      "cht": "每種技能該帶哪些友鄰，以及每位友鄰能解鎖的親密度天賦。",
+      "deu": "Welche Nachbarn du für jede Fähigkeit mitnimmst und welche Vertrautheitstalente sie freischalten.",
+      "eng": "Which Neighbors to bring for each skill, and the Bond talents each one unlocks.",
+      "fra": "Quels voisins emmener pour chaque compétence, et les talents de lien que chacun débloque.",
+      "ind": "Tetangga mana yang dibawa untuk setiap skill, dan bakat persahabatan yang dibuka masing-masing.",
+      "ita": "Quali vicini portare per ogni abilità e i talenti di legame che ognuno sblocca.",
+      "jpn": "スキルごとに連れて行くご近所さんと、それぞれが解放する親密度の特典。",
+      "kor": "스킬별로 데려갈 이웃과 각 이웃이 여는 친밀도 특전.",
+      "por": "Quais vizinhos levar para cada habilidade e os talentos de afinidade que cada um desbloqueia.",
+      "rus": "Кого из соседей брать для каждого навыка и какие таланты доверия открывает каждый.",
+      "spa": "Qué vecinos llevar para cada habilidad y los talentos de afinidad que desbloquea cada uno.",
+      "tha": "ควรพาเพื่อนบ้านคนไหนไปสำหรับแต่ละทักษะ และพรสวรรค์ความสนิทที่แต่ละคนปลดล็อก",
+      "tur": "Her beceri için hangi komşuların götürüleceği ve her birinin açtığı yakınlık yetenekleri.",
+      "vie": "Nên dẫn hàng xóm nào cho từng kỹ năng, và đặc quyền Độ Thân Thiết mỗi người mở khóa."
+    },
+    "words": "who should I bring take with me companion companions best neighbor neighbors voyage skill expert enthusiast weak bug catching mining fishing woodcutting beachcombing harvesting bond talent talents planner",
+    "aliases": []
+  },
+  {
     "path": "/tools/starsea-call-tracker",
     "title": {
       "chs": "星海唤舟记录",

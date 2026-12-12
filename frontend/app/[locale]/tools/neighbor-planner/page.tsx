@@ -132,7 +132,8 @@ export default async function NeighborPlannerPage() {
 
   const isletsBySkill: Record<string, PlannerThing[]> = {};
   for (const row of section("islet-companions")?.rows ?? []) {
-    isletsBySkill[skillKey(english(row.skill))] = list(row.islets).map(thing);
+    const skill = list(row.skill)[0]?.name.eng ?? english(row.skill);
+    isletsBySkill[skillKey(skill)] = list(row.islets).map(thing);
   }
   const shared: PlannerTalent[] = (section("shared-talents")?.rows ?? []).flatMap((row) =>
     typeof row.level === "number"
