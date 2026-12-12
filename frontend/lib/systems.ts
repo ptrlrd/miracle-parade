@@ -113,7 +113,7 @@ export const SYSTEMS = [
       "letters",
     ],
     guides: ["inviting-neighbors", "making-friends-in-the-starsea"],
-    tools: ["/tools/gifts"],
+    tools: ["/tools/gifts", "/tools/neighbor-planner"],
     sections: ["/neighbors"],
   },
   {
@@ -140,7 +140,7 @@ export const SYSTEMS = [
     tone: "starsea",
     tables: ["islets", "galaxy-comparison", "voyage-companions", "neighbor-planner"],
     guides: [],
-    tools: ["/tools/starsea-voyage"],
+    tools: ["/tools/starsea-voyage", "/tools/neighbor-planner"],
     sections: ["/starsea", "/islets"],
   },
   {

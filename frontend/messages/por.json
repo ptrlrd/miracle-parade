@@ -1506,6 +1506,10 @@
       "recipeFinder": {
         "title": "Buscador de receitas",
         "body": "Escolha o que você tem e veja o que dá para cozinhar ou fabricar, e o que está a um ingrediente de distância."
+      },
+      "neighborPlanner": {
+        "title": "Planejador de vizinhos",
+        "body": "Quais vizinhos levar para cada habilidade e os talentos de afinidade que cada um desbloqueia."
       }
     }
   },
@@ -2829,5 +2833,28 @@
     "more": "Mostrar mais (faltam {count})",
     "image": "Abrir imagem",
     "empty": "Nada para mostrar no momento."
+  },
+  "neighborPlanner": {
+    "pageTitle": "Planejador de vizinhos: habilidades de passeio e talentos de afinidade",
+    "title": "Planejador de vizinhos",
+    "lead": "Escolha o que vai coletar para ver quais vizinhos levar no Passeio Estelar e planeje os talentos de afinidade que cada amizade desbloqueia.",
+    "empty": "Os dados do planejador não estão disponíveis agora.",
+    "fullTable": "Ver tudo em tabela",
+    "gathering": "O que você vai coletar?",
+    "anySkill": "Qualquer coisa",
+    "galaxy": "Galáxia",
+    "allGalaxies": "Todas",
+    "best": "Ideal para: {skill}",
+    "good": "Também bom para: {skill}",
+    "avoid": "Fraco em: {skill}",
+    "nobody": "Nenhum vizinho se destaca em {skill} aqui.",
+    "islets": "Astroilhas para: {skill}",
+    "noIslets": "Nenhum tipo de astroilha é voltado para {skill}.",
+    "skills": "Habilidades de passeio",
+    "talents": "Talentos de afinidade",
+    "noTalents": "Sem talentos de afinidade próprios",
+    "level": "Nv. {level}",
+    "everyone": "Todos os vizinhos desbloqueiam",
+    "everyoneLead": "Cada vizinho oferece isto conforme a afinidade cresce, além dos próprios talentos."
   }
 }
