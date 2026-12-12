@@ -2755,7 +2755,7 @@
     }
   },
   "dish": {
-    "metaTitle": "{name}: рецепт, ингредиенты и цена продажи",
+    "metaTitle": "{name}: рецепт и цена продажи",
     "metaLead": "Рецепт «{name}»: {ingredients}.",
     "craftTitle": "{name} (где получить и материалы)",
     "getTitle": "{name}: как получить",

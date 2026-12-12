@@ -2755,7 +2755,7 @@
     }
   },
   "dish": {
-    "metaTitle": "สูตร{name}: วัตถุดิบและราคาขาย",
+    "metaTitle": "สูตร{name}และราคาขาย",
     "metaLead": "สูตร {name}: {ingredients}",
     "craftTitle": "{name} (แหล่งที่ได้รับและวัสดุ)",
     "getTitle": "{name}: วิธีได้รับ",

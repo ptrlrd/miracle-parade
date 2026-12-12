@@ -2755,7 +2755,7 @@
     }
   },
   "dish": {
-    "metaTitle": "Resep {name}: Bahan dan Harga Jual",
+    "metaTitle": "Resep {name} dan Harga Jual",
     "metaLead": "Resep {name}: {ingredients}.",
     "craftTitle": "{name} (Tempat Mendapatkan dan Bahan)",
     "getTitle": "{name}: Cara Mendapatkan",

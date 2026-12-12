@@ -2989,7 +2989,7 @@
     }
   },
   "dish": {
-    "metaTitle": "{name}のレシピ：材料と売値",
+    "metaTitle": "{name}のレシピと売値",
     "metaLead": "{name}のレシピ：{ingredients}。",
     "craftTitle": "{name}の入手場所とクラフト素材",
     "getTitle": "{name}の入手方法",

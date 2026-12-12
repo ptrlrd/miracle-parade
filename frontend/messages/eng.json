@@ -2989,7 +2989,7 @@
     "edit": "Edit this page"
   },
   "dish": {
-    "metaTitle": "{name} Recipe: Ingredients and Sell Price",
+    "metaTitle": "{name} Recipe and Sell Price",
     "metaLead": "{name} recipe: {ingredients}.",
     "craftTitle": "{name} (Where to Get It and Materials)",
     "getTitle": "{name}: How to Get",

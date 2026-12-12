@@ -280,7 +280,7 @@ async function dishDescription(entity: Recipe, name: string, locale: Locale): Pr
   return [
     t("dish.metaLead", { name, ingredients: localize(listed, locale) }),
     ...(entity.dish ? await dishMetaSentences(entity.dish, locale) : []),
-  ].join(" ");
+  ].join(IDEOGRAPHIC_STOP.has(locale) ? "" : " ");
 }
 
 async function materialsSentence(entity: Recipe, locale: Locale, label: string): Promise<string> {

@@ -2755,7 +2755,7 @@
     }
   },
   "dish": {
-    "metaTitle": "{name}食谱：食材与售价",
+    "metaTitle": "{name}食谱与售价",
     "metaLead": "{name}配方：{ingredients}。",
     "craftTitle": "{name}（获取途径与制作材料）",
     "getTitle": "{name}：获取方法",

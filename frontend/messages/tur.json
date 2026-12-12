@@ -2755,7 +2755,7 @@
     }
   },
   "dish": {
-    "metaTitle": "{name} Tarifi: Malzemeler ve Satış Fiyatı",
+    "metaTitle": "{name} Tarifi ve Satış Fiyatı",
     "metaLead": "{name} tarifi: {ingredients}.",
     "craftTitle": "{name} (Nereden Alınır ve Malzemeler)",
     "getTitle": "{name}: Nasıl Alınır",

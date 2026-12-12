@@ -2755,7 +2755,7 @@
     }
   },
   "dish": {
-    "metaTitle": "Công thức {name}: Nguyên liệu và giá bán",
+    "metaTitle": "Công thức {name} và giá bán",
     "metaLead": "Công thức {name}: {ingredients}.",
     "craftTitle": "{name} (Nơi nhận và nguyên liệu)",
     "getTitle": "{name}: Cách nhận",

@@ -2755,7 +2755,7 @@
     }
   },
   "dish": {
-    "metaTitle": "{name} 레시피: 재료와 판매가",
+    "metaTitle": "{name} 레시피와 판매가",
     "metaLead": "{name} 레시피: {ingredients}.",
     "craftTitle": "{name} 얻는 곳과 제작 재료",
     "getTitle": "{name} 얻는 방법",

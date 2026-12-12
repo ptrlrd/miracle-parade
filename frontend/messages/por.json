@@ -2755,7 +2755,7 @@
     }
   },
   "dish": {
-    "metaTitle": "Receita de {name}: ingredientes e preço de venda",
+    "metaTitle": "Receita de {name} e preço de venda",
     "metaLead": "Receita de {name}: {ingredients}.",
     "craftTitle": "{name} (onde conseguir e materiais)",
     "getTitle": "{name}: como conseguir",

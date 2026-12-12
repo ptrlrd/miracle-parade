@@ -2755,7 +2755,7 @@
     }
   },
   "dish": {
-    "metaTitle": "{name}食譜：食材與售價",
+    "metaTitle": "{name}食譜與售價",
     "metaLead": "{name}食譜：{ingredients}。",
     "craftTitle": "{name}（取得途徑與製作材料）",
     "getTitle": "{name}：取得方法",
