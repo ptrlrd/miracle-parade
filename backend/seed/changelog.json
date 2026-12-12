@@ -6,11 +6,6 @@
       {
         "date": "2026-12-11",
         "title": {
-<<<<<<< HEAD
-          "eng": "Ask Trixie from Discord with Mobai's /ask command"
-        },
-        "href": "/"
-=======
           "eng": "New Images page: browse every picture on the site, and download the chat emojis, stickers and reactions"
         },
         "href": "/images"
@@ -21,7 +16,13 @@
           "eng": "Paths, bridges, steps and ramps have their own Paths & Bridges filter under furniture"
         },
         "href": "/furniture?type=paths-bridges"
->>>>>>> afe88e3 (Add an Images page and a Paths & Bridges furniture filter)
+      },
+      {
+        "date": "2026-12-11",
+        "title": {
+          "eng": "Ask Trixie from Discord with Mobai's /ask command"
+        },
+        "href": "/"
       },
       {
         "date": "2026-12-11",
