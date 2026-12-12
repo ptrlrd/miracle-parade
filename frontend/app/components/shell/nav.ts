@@ -20,11 +20,15 @@ export function isSection(key: string): key is RouteSegment {
 export const DATABASE_NAV = NAV_SECTIONS.filter(
   (s): s is Extract<(typeof NAV_SECTIONS)[number], { key: RouteSegment }> => isSection(s.key),
 );
-export const COMMUNITY_NAV: NavItem[] = NAV_SECTIONS.filter((s) => !isSection(s.key));
-export const NAV_ITEMS: NavItem[] = [HOME, ...DATABASE_NAV, ...COMMUNITY_NAV];
+const SUB_SECTIONS: readonly NavKey[] = ["npcs"];
+export const COMMUNITY_NAV: NavItem[] = NAV_SECTIONS.filter(
+  (s) => !isSection(s.key) && !SUB_SECTIONS.includes(s.key),
+);
+const SUB_NAV: NavItem[] = NAV_SECTIONS.filter((s) => SUB_SECTIONS.includes(s.key));
+export const NAV_ITEMS: NavItem[] = [HOME, ...DATABASE_NAV, ...SUB_NAV, ...COMMUNITY_NAV];
 
 export const NAV_GROUPS = [
-  { key: "collect", items: ["neighbors", "gallery", "recipes", "items"] },
+  { key: "collect", items: ["neighbors", "npcs", "gallery", "recipes", "items"] },
   { key: "style", items: ["furniture", "furniture-sets", "clothing", "outfit-sets"] },
   { key: "explore", items: ["starsea", "islets", "starsea-call", "shops", "market", "currencies"] },
   { key: "learn", items: ["systems", "guides", "data", "images", "tools"] },
@@ -46,6 +50,7 @@ export function isActive(pathname: string | null, href: string): boolean {
 export const NAV_TILE: Record<NavItemKey, string> = {
   home: "bg-tile-yellow",
   neighbors: "bg-tile-pink",
+  npcs: "bg-tile-yellow",
   gallery: "bg-tile-blue",
   furniture: "bg-tile-plum",
   "furniture-sets": "bg-tile-coral",

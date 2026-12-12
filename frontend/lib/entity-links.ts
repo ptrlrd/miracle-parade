@@ -152,6 +152,7 @@ export function catalogCode(entity: { kind: EntityKind; catalogNo: number }): st
 
 export const NAV_SECTIONS = [
   { key: "neighbors", href: "/neighbors" },
+  { key: "npcs", href: "/neighbors?type=npc" },
   { key: "gallery", href: "/gallery" },
   { key: "furniture", href: "/furniture" },
   { key: "furniture-sets", href: "/furniture-sets" },

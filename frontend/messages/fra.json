@@ -135,6 +135,7 @@
     "calendar": "Calendrier",
     "home": "Accueil",
     "neighbors": "Voisins",
+    "npcs": "PNJ",
     "gallery": "Omni-galerie",
     "furniture": "Mobilier",
     "furniture-sets": "Ensembles de mobilier",
@@ -239,6 +240,10 @@
   "galaxy": {
     "hexia": "Galaxie de Hexia",
     "taffeh": "Galaxie de Taffeh"
+  },
+  "neighborRole": {
+    "neighbor": "Voisins",
+    "npc": "PNJ"
   },
   "bannerStatus": {
     "current": "En cours",

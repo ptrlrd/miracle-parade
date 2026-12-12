@@ -30,7 +30,7 @@ export const BAR_COLOR = "#414d60";
 export const KOFI_URL = "https://ko-fi.com/miracleparade";
 export const SOCIAL_LINKS = [
   { network: "X", href: "https://x.com/miracleparadepp" },
-  { network: "Instagram", href: "https://www.instagram.com/miracleparadepp/" },
+  { network: "Instagram", href: "https://www.instagram.com/miracle.parade/" },
   { network: "TikTok", href: "https://www.tiktok.com/@miracle.parade" },
   { network: "YouTube", href: "https://www.youtube.com/@MiracleParade-r2f" },
 ] as const;

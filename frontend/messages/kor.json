@@ -135,6 +135,7 @@
     "calendar": "캘린더",
     "home": "홈",
     "neighbors": "이웃",
+    "npcs": "NPC",
     "gallery": "만물 박물관",
     "furniture": "가구",
     "furniture-sets": "가구 세트",
@@ -239,6 +240,10 @@
   "galaxy": {
     "hexia": "헤샤 은하계",
     "taffeh": "타파 은하계"
+  },
+  "neighborRole": {
+    "neighbor": "이웃",
+    "npc": "NPC"
   },
   "bannerStatus": {
     "current": "진행 중",

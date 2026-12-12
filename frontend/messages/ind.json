@@ -135,6 +135,7 @@
     "calendar": "Kalender",
     "home": "Beranda",
     "neighbors": "Tetangga",
+    "npcs": "NPC",
     "gallery": "Omni-Gallery",
     "furniture": "Furnitur",
     "furniture-sets": "Set furnitur",
@@ -239,6 +240,10 @@
   "galaxy": {
     "hexia": "Galaksi Hexia",
     "taffeh": "Galaksi Taffeh"
+  },
+  "neighborRole": {
+    "neighbor": "Tetangga",
+    "npc": "NPC"
   },
   "bannerStatus": {
     "current": "Saat ini",

@@ -95,6 +95,9 @@ export interface Birthday {
   day: number;
 }
 
+export const NEIGHBOR_ROLES = ["neighbor", "npc"] as const;
+export type NeighborRole = (typeof NEIGHBOR_ROLES)[number];
+
 export interface Neighbor extends EntityBase<"neighbor"> {
   pronouns?: Field<Pronouns>;
   galaxy?: Field<Galaxy>;
@@ -104,6 +107,7 @@ export interface Neighbor extends EntityBase<"neighbor"> {
   dislikedGifts?: EntityRef[];
   unlock: Field<Localized>;
   partner?: EntityRef<"neighbor">;
+  role?: NeighborRole;
 }
 
 

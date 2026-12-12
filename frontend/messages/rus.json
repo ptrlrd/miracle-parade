@@ -135,6 +135,7 @@
     "calendar": "Календарь",
     "home": "Главная",
     "neighbors": "Соседи",
+    "npcs": "NPC",
     "gallery": "Биосферикум",
     "furniture": "Мебель",
     "furniture-sets": "Комплекты мебели",
@@ -239,6 +240,10 @@
   "galaxy": {
     "hexia": "Галактика Хэся",
     "taffeh": "Галактика Тафис"
+  },
+  "neighborRole": {
+    "neighbor": "Соседи",
+    "npc": "NPC"
   },
   "bannerStatus": {
     "current": "Текущий",

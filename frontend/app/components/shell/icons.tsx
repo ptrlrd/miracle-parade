@@ -27,6 +27,13 @@ const PATHS: Record<IconName, ReactNode> = {
       <path d="M16.8 14.6c2.5.3 4.2 2 4.2 4.9" />
     </>
   ),
+  npcs: (
+    <>
+      <circle cx="9" cy="8.5" r="3.2" />
+      <path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5" />
+      <path d="M14.5 3.5h6v4.2h-3.2L15.5 9.5V7.7h-1z" />
+    </>
+  ),
   gallery: (
     <>
       <rect x="3.5" y="3.5" width="7" height="7" rx="2" />

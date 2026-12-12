@@ -135,6 +135,7 @@
     "calendar": "Calendário",
     "home": "Início",
     "neighbors": "Vizinhos",
+    "npcs": "NPCs",
     "gallery": "Omnigaleria",
     "furniture": "Móveis",
     "furniture-sets": "Conjuntos de móveis",
@@ -239,6 +240,10 @@
   "galaxy": {
     "hexia": "Galáxia Hexia",
     "taffeh": "Galáxia Taffeh"
+  },
+  "neighborRole": {
+    "neighbor": "Vizinhos",
+    "npc": "NPCs"
   },
   "bannerStatus": {
     "current": "Atual",

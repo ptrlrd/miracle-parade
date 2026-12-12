@@ -135,6 +135,7 @@
     "calendar": "Takvim",
     "home": "Ana sayfa",
     "neighbors": "Komşular",
+    "npcs": "NPC'ler",
     "gallery": "Evrensel Galeri",
     "furniture": "Mobilya",
     "furniture-sets": "Mobilya setleri",
@@ -239,6 +240,10 @@
   "galaxy": {
     "hexia": "Hexia Galaksisi",
     "taffeh": "Taffeh Galaksisi"
+  },
+  "neighborRole": {
+    "neighbor": "Komşular",
+    "npc": "NPC'ler"
   },
   "bannerStatus": {
     "current": "Güncel",
