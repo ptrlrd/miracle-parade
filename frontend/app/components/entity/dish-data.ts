@@ -1,13 +1,26 @@
 import { getFormatter, getTranslations } from "next-intl/server";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { localize } from "@/lib/localize";
-import type { DishDetails } from "@/types/game-data";
+import type { DishDetails, DishPriceRange } from "@/types/game-data";
 
 export async function dishSentences(dish: DishDetails, locale: Locale): Promise<string[]> {
   const [t, format] = await Promise.all([getTranslations(), getFormatter()]);
   const list = (names: string[]) =>
     new Intl.ListFormat(HTML_LANG[locale], { type: "conjunction" }).format(names);
   const { source } = dish;
+  const currency = t("profit.dough");
+  const priceSentence = (range: DishPriceRange | undefined) => {
+    if (!range) return "";
+    const { min, max, complete } = range;
+    if (min === null) return t("dish.priceOpen");
+    if (max === null) return t("dish.priceFrom", { min: format.number(min), currency });
+    if (!complete) {
+      return t("dish.priceListed", { min: format.number(min), max: format.number(max), currency });
+    }
+    return min === max
+      ? t("dish.priceExact", { price: format.number(min), currency })
+      : t("dish.priceRange", { min: format.number(min), max: format.number(max), currency });
+  };
   const cookware = localize(dish.cookware, locale);
   const obtained =
     source?.type === "neighbor"
@@ -25,8 +38,8 @@ export async function dishSentences(dish: DishDetails, locale: Locale): Promise<
       : "",
     cookware ? t("dish.cookedIn", { cookware }) : "",
     obtained,
-    dish.sellPrice !== undefined ? t("detail.lead.sells", { price: format.number(dish.sellPrice) }) : "",
-    dish.sellPrice !== undefined && dish.sellPriceBonus !== undefined
+    priceSentence(dish.sellPriceRange),
+    dish.sellPriceRange && dish.sellPriceBonus !== undefined
       ? t("dish.priceBonus", { bonus: format.number(dish.sellPriceBonus) })
       : "",
     dish.lovedBy.length > 0

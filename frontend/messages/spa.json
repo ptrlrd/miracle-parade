@@ -1313,7 +1313,10 @@
       "shops": "Tiendas y objetos",
       "activities": "Cosas que hacer",
       "more": "Más"
-    }
+    },
+    "dishPriceLow": "Precio de venta más bajo",
+    "dishPriceHigh": "Precio de venta más alto",
+    "dishPriceNote": "Un plato cocinado se vende por más o menos la suma de los precios de venta de sus ingredientes, así que cada plato muestra la suma más baja y la más alta, de ingredientes normales a rechonchos, sin la bonificación por dominio. Los Festines milagrosos tienen un precio fijo."
   },
   "install": {
     "title": "Ten Miracle Parade en tu pantalla de inicio",
@@ -1953,6 +1956,9 @@
     "each": "{price} cada uno",
     "noPrice": "Sin precio registrado",
     "priceRange": "De {low} a {high}",
+    "about": "unas {price}",
+    "orMore": "{price} o más",
+    "dishNote": "Los platos se venden por más o menos la suma de los precios de venta de sus ingredientes, así que cada uno cuenta como un rango, de ingredientes normales a rechonchos.",
     "stars": "{count, plural, one {# estrella} other {# estrellas}}",
     "starsFor": "Estrellas de {name}",
     "quantity": "Cantidad de {name}",
@@ -2642,6 +2648,8 @@
     "chefFrom": "Desde el Nivel culinario {level}",
     "strength": "Energía {amount}",
     "sells": "Se vende por {amount} {currency}",
+    "sellsAbout": "Se vende por unas {low} a {high} {currency}",
+    "sellsFrom": "Se vende por {low} {currency} o más",
     "sort": "Ordenar por",
     "sorts": {
       "match": "Mejor coincidencia",
@@ -2752,6 +2760,12 @@
     "secretFrom": "Es una receta secreta que te da {neighbor} al hacerse mejores amigos.",
     "obtained": "La receta se consigue en: {source}.",
     "priceBonus": "Se vende hasta un {bonus} % más caro a medida que dominas el plato.",
+    "topPrice": "{low}–{high} con la competencia máxima (+{bonus} %)",
+    "priceRange": "Con ingredientes normales a rechonchos, se vende por unas {min} a {max} {currency}: más o menos la suma de sus precios de venta.",
+    "priceExact": "Se vende por unas {price} {currency}: más o menos la suma de los precios de venta de sus ingredientes.",
+    "priceListed": "Con los ingredientes normales a rechonchos que indica la wiki, se vende por unas {min} a {max} {currency}: más o menos la suma de sus precios de venta. Los ingredientes que la wiki aún no indica pueden cambiarlo.",
+    "priceFrom": "Se vende por más o menos la suma de los precios de venta de sus ingredientes: {min} {currency} o más con los ingredientes que indica la wiki.",
+    "priceOpen": "Se vende por más o menos la suma de los precios de venta de sus ingredientes, así que el precio depende de con qué lo cocines.",
     "lovedBy": "Regalo que encanta a {neighbors}.",
     "ingredientsTitle": "Ingredientes de {name}",
     "needsGrade": "Este hueco pide calidad {grade}.",

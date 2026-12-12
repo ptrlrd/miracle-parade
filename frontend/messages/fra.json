@@ -1313,7 +1313,10 @@
       "shops": "Boutiques et objets",
       "activities": "Activités",
       "more": "Plus"
-    }
+    },
+    "dishPriceLow": "Prix de vente le plus bas",
+    "dishPriceHigh": "Prix de vente le plus haut",
+    "dishPriceNote": "Un plat cuisiné se vend à peu près la somme des prix de vente de ses ingrédients : chaque plat indique donc la somme la plus basse et la plus haute, des ingrédients normaux aux dodus, sans le bonus de maîtrise. Les Festins miraculeux ont un prix fixe."
   },
   "install": {
     "title": "Garde Miracle Parade sur ton écran d'accueil",
@@ -1953,6 +1956,9 @@
     "each": "{price} l'unité",
     "noPrice": "Aucun prix enregistré",
     "priceRange": "{low} à {high}",
+    "about": "environ {price}",
+    "orMore": "{price} ou plus",
+    "dishNote": "Les plats se vendent à peu près la somme des prix de vente de leurs ingrédients : chacun compte donc comme une fourchette, des ingrédients normaux aux dodus.",
     "stars": "{count, plural, one {# étoile} other {# étoiles}}",
     "starsFor": "Étoiles de {name}",
     "quantity": "Quantité de {name}",
@@ -2642,6 +2648,8 @@
     "chefFrom": "À partir du Niveau en cuisine {level}",
     "strength": "Force {amount}",
     "sells": "Se vend {amount} {currency}",
+    "sellsAbout": "Se vend environ {low} à {high} {currency}",
+    "sellsFrom": "Se vend {low} {currency} ou plus",
     "sort": "Trier par",
     "sorts": {
       "match": "Meilleure correspondance",
@@ -2752,6 +2760,12 @@
     "secretFrom": "C'est une recette secrète que {neighbor} vous offre quand vous devenez meilleurs amis.",
     "obtained": "La recette s'obtient ici : {source}.",
     "priceBonus": "Le prix de vente augmente jusqu'à {bonus} % à mesure que vous maîtrisez le plat.",
+    "topPrice": "{low}–{high} à la maîtrise maximale (+{bonus} %)",
+    "priceRange": "Il se vend environ {min} à {max} {currency} avec des ingrédients normaux à dodus : à peu près la somme de leurs prix de vente.",
+    "priceExact": "Il se vend environ {price} {currency} : à peu près la somme des prix de vente de ses ingrédients.",
+    "priceListed": "Avec les ingrédients normaux à dodus que le wiki liste, il se vend environ {min} à {max} {currency} : à peu près la somme de leurs prix de vente. Les ingrédients que le wiki ne liste pas encore peuvent changer cela.",
+    "priceFrom": "Il se vend à peu près la somme des prix de vente de ses ingrédients : {min} {currency} ou plus avec les ingrédients que le wiki liste.",
+    "priceOpen": "Il se vend à peu près la somme des prix de vente de ses ingrédients, donc le prix dépend de ce que vous y mettez.",
     "lovedBy": "Cadeau adoré par {neighbors}.",
     "ingredientsTitle": "Ingrédients de {name}",
     "needsGrade": "Cet emplacement demande la qualité {grade}.",

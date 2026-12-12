@@ -1313,7 +1313,10 @@
       "shops": "Dükkanlar ve eşyalar",
       "activities": "Yapılacak şeyler",
       "more": "Diğer"
-    }
+    },
+    "dishPriceLow": "En düşük satış fiyatı",
+    "dishPriceHigh": "En yüksek satış fiyatı",
+    "dishPriceNote": "Pişmiş bir yemek kabaca malzemelerinin satış fiyatlarının toplamı kadar eder. Bu yüzden her yemekte, normal ile Dolgun arası malzemelerle en düşük ve en yüksek toplam, ustalık bonusu hariç gösterilir. Mucizevi Şölenlerin fiyatı sabittir."
   },
   "install": {
     "title": "Miracle Parade ana ekranında dursun",
@@ -1953,6 +1956,9 @@
     "each": "Tanesi {price}",
     "noPrice": "Kayıtlı fiyat yok",
     "priceRange": "{low} - {high}",
+    "about": "yaklaşık {price}",
+    "orMore": "{price} veya daha fazla",
+    "dishNote": "Yemekler kabaca malzemelerinin satış fiyatlarının toplamı kadar eder. Bu yüzden her yemek, normal ile Dolgun arası malzemelerle bir aralık olarak sayılır.",
     "stars": "{count, plural, other {# yıldız}}",
     "starsFor": "{name} için yıldız sayısı",
     "quantity": "{name} adedi",
@@ -2642,6 +2648,8 @@
     "chefFrom": "Aşçı Seviyesi {level} ve üzeri",
     "strength": "Güç {amount}",
     "sells": "Satış fiyatı: {amount} {currency}",
+    "sellsAbout": "Satış fiyatı: yaklaşık {low} - {high} {currency}",
+    "sellsFrom": "Satış fiyatı: {low} {currency} veya daha fazla",
     "sort": "Sıralama ölçütü",
     "sorts": {
       "match": "En iyi eşleşme",
@@ -2752,6 +2760,12 @@
     "secretFrom": "Bu, {neighbor} ile en iyi arkadaş olduğunda aldığın gizli bir tariftir.",
     "obtained": "Tarif şuradan alınır: {source}.",
     "priceBonus": "Yemekteki ustalığın arttıkça satış fiyatı en fazla %{bonus} yükselir.",
+    "topPrice": "En yüksek ustalıkta {low}–{high} (+%{bonus})",
+    "priceRange": "Normal ile Dolgun arası malzemelerle yaklaşık {min} - {max} {currency} eder: kabaca malzemelerin satış fiyatlarının toplamı.",
+    "priceExact": "Yaklaşık {price} {currency} eder: kabaca malzemelerinin satış fiyatlarının toplamı.",
+    "priceListed": "Vikinin listelediği normal ile Dolgun arası malzemelerle yaklaşık {min} - {max} {currency} eder: kabaca satış fiyatlarının toplamı. Vikinin henüz listelemediği malzemeler bunu değiştirebilir.",
+    "priceFrom": "Kabaca malzemelerinin satış fiyatlarının toplamı kadar eder: vikinin listelediği malzemelerle {min} {currency} veya daha fazla.",
+    "priceOpen": "Kabaca malzemelerinin satış fiyatlarının toplamı kadar eder, yani fiyat neyle pişirdiğine bağlıdır.",
     "lovedBy": "Hediye olarak bayılanlar: {neighbors}.",
     "ingredientsTitle": "{name} malzemeleri",
     "needsGrade": "Bu yuva {grade} kalite ister.",

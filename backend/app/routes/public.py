@@ -273,9 +273,16 @@ def dataset_mentions(
 @router.get(
     "/datasets/{key}",
     response_model=None,
-    description="A named set of game data that is not an entry list, such as `calendar`.",
+    description="A named set of game data that is not an entry list, such as `calendar`. In "
+    "`cooking`, each row of the `dishes` section has `priceLow` and `priceHigh` instead of a "
+    "single price: the sum of the sell prices of the cheapest and the priciest ingredients the "
+    "site knows to fit, before the proficiency bonus. A Miracle Feast has its fixed price in "
+    "both, and a bound is left out when it is not known.",
 )
 def dataset(key: str, langs: str | None = LANGS, db: Session = Depends(get_session)) -> Any:
+    served = datatables.table(db, key)
+    if served is not None:
+        return _only(served, langs)
     row = db.get(Dataset, key)
     if row is None:
         raise HTTPException(404, "Not found.")
@@ -327,9 +334,16 @@ def list_entities(
     "as entries of `kind`, `id`, `slug`, `name`, `icon` and `sellPrice`), `related` (dishes "
     "sharing the most ingredients), `lovedBy` (neighbors), `cookware`, `source` (`type` is "
     "`chef` with `chefLevel`, `neighbor` with the `neighbor` entry, `obtained` with `text`, or "
-    "`secret`), `sellPrice`, `sellPriceBonus` (the largest proficiency bonus, in percent) and "
-    "`topSellPrice`. `expandable` is false when the data does not say what fits; `partial` "
-    "is true when only some of what fits is known.",
+    "`secret`), `sellPriceRange`, `sellPriceBonus` (the largest proficiency bonus, in percent), "
+    "and `sellPrice` and `topSellPrice`, which are always null. The game prices a cooked dish "
+    "by what goes into it: about the sum of its ingredients' sell prices, raised by the "
+    "proficiency bonus. `sellPriceRange` has `min` (the cheapest fitting ingredients), `max` "
+    "(the priciest) and `complete`. `max` is null when a slot has no known ingredient, and "
+    "both are null when none has. `complete` is false when the site does not know every "
+    "ingredient that fits, so the true range may be wider. `expandable` is false when the data "
+    "does not say what fits; `partial` is true when only some of what fits is known. On "
+    "`/datasets/cooking` the `dishes` rows carry `priceLow` and `priceHigh` in the same way, "
+    "and a Miracle Feast keeps its fixed price in both.",
 )
 def get_entity(
     kind: str,

@@ -3,7 +3,7 @@ import type { DataCell, DataItem, DataTable } from "@/lib/data-tables";
 import { entityHref } from "@/lib/entity-links";
 import { ingredientGroups } from "@/lib/item-finder";
 import { localize } from "@/lib/localize";
-import { dishPrices, shortKey } from "@/lib/profit";
+import { dishPrices, shortKey, type PriceRange } from "@/lib/profit";
 import { normalizeQuery } from "@/lib/search-index";
 import type { Entity, EntityKind, ExtraDetail, Localized, Recipe } from "@/types/game-data";
 
@@ -47,6 +47,7 @@ export interface FinderRecipe {
   chef?: number;
   strength?: number;
   price?: number;
+  priceRange?: PriceRange;
 }
 
 export interface RecipeFinderData {
@@ -218,7 +219,11 @@ export function buildRecipeFinder(input: RecipeFinderInput): RecipeFinderData {
       mode: "cooking",
       needs: [...needs.values()],
       ...facts.get(recipe.id),
-      ...(price === undefined ? {} : { price }),
+      ...(price === undefined
+        ? {}
+        : price.fixed
+          ? { price: price.low }
+          : { priceRange: { low: price.low, ...(price.high === undefined ? {} : { high: price.high }) } }),
     });
   }
 
@@ -320,7 +325,8 @@ export interface FinderQuery {
 }
 
 function sortValue(recipe: FinderRecipe, sort: RecipeSort): number {
-  const value = sort === "price" ? recipe.price : sort === "strength" ? recipe.strength : undefined;
+  const value =
+    sort === "price" ? (recipe.price ?? recipe.priceRange?.low) : sort === "strength" ? recipe.strength : undefined;
   return value ?? -1;
 }
 

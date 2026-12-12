@@ -1313,7 +1313,10 @@
       "shops": "Toko dan item",
       "activities": "Kegiatan",
       "more": "Lainnya"
-    }
+    },
+    "dishPriceLow": "Harga jual terendah",
+    "dishPriceHigh": "Harga jual tertinggi",
+    "dishPriceNote": "Hidangan yang sudah dimasak terjual kira-kira seharga jumlah harga jual bahan-bahannya, jadi tiap hidangan menunjukkan jumlah terendah dan tertinggi, dari bahan normal sampai Plump, sebelum bonus kemahiran. Miracle Feast punya harga jual tetap."
   },
   "install": {
     "title": "Simpan Miracle Parade di layar utamamu",
@@ -1953,6 +1956,9 @@
     "each": "{price} per item",
     "noPrice": "Belum ada harga yang tercatat",
     "priceRange": "{low} sampai {high}",
+    "about": "sekitar {price}",
+    "orMore": "{price} atau lebih",
+    "dishNote": "Hidangan terjual kira-kira seharga jumlah harga jual bahan-bahannya, jadi tiap hidangan dihitung sebagai rentang, dari bahan normal sampai Plump.",
     "stars": "{count, plural, other {# bintang}}",
     "starsFor": "Bintang {name}",
     "quantity": "Jumlah {name}",
@@ -2642,6 +2648,8 @@
     "chefFrom": "Mulai Level Chef {level}",
     "strength": "Energi {amount}",
     "sells": "Harga jual {amount} {currency}",
+    "sellsAbout": "Harga jual sekitar {low} sampai {high} {currency}",
+    "sellsFrom": "Harga jual {low} {currency} atau lebih",
     "sort": "Urutkan menurut",
     "sorts": {
       "match": "Paling cocok",
@@ -2752,6 +2760,12 @@
     "secretFrom": "Ini resep rahasia yang diberikan {neighbor} saat kalian menjadi sahabat.",
     "obtained": "Resepnya didapat dari: {source}.",
     "priceBonus": "Harga jualnya naik hingga {bonus}% seiring kamu makin mahir membuat hidangan ini.",
+    "topPrice": "{low}–{high} pada kemahiran tertinggi (+{bonus}%)",
+    "priceRange": "Dengan bahan normal sampai Plump, harga jualnya sekitar {min} sampai {max} {currency}: kira-kira jumlah harga jual bahan-bahannya.",
+    "priceExact": "Harga jualnya sekitar {price} {currency}: kira-kira jumlah harga jual bahan-bahannya.",
+    "priceListed": "Dengan bahan normal sampai Plump yang dicantumkan wiki, harga jualnya sekitar {min} sampai {max} {currency}: kira-kira jumlah harga jual bahan-bahannya. Bahan yang belum dicantumkan wiki bisa mengubahnya.",
+    "priceFrom": "Harga jualnya kira-kira jumlah harga jual bahan-bahannya: {min} {currency} atau lebih dengan bahan yang dicantumkan wiki.",
+    "priceOpen": "Harga jualnya kira-kira jumlah harga jual bahan-bahannya, jadi harganya tergantung bahan yang kamu pakai.",
     "lovedBy": "Hadiah yang sangat disukai {neighbors}.",
     "ingredientsTitle": "Bahan {name}",
     "needsGrade": "Slot ini butuh kualitas {grade}.",

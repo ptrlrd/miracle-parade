@@ -29,6 +29,16 @@ export interface Sellable {
   price?: number;
   starPrices?: number[];
   market?: boolean;
+  range?: PriceRange;
+}
+
+export interface PriceRange {
+  low: number;
+  high?: number;
+}
+
+export interface DishPrice extends PriceRange {
+  fixed: boolean;
 }
 
 export interface SaleLine {
@@ -56,10 +66,8 @@ export const EMPTY_SALE: Sale = { lines: [], market: MARKET_BASE };
 export const STAR_PRICES = "sell price by stars";
 const MARKET_RANGE = "greenmarket price range";
 const CROP_LABEL = "crop";
-const DISH_SECTIONS = [
-  { id: "dishes", column: "dish" },
-  { id: "miracle-feasts", column: "feast" },
-] as const;
+const FEASTS = { id: "miracle-feasts", column: "feast" } as const;
+const DISHES = { id: "dishes", column: "dish" } as const;
 
 export type SellCatalog = ReadonlyMap<string, Sellable>;
 
@@ -94,18 +102,39 @@ function cellItems(cell: DataCell): DataItem[] {
   return Array.isArray(cell) ? cell : [];
 }
 
-export function dishPrices(cooking: DataTable | null | undefined): Map<string, number> {
-  const prices = new Map<string, number>();
-  for (const { id, column } of DISH_SECTIONS) {
-    const section = cooking?.sections.find((each) => each.id === id);
-    for (const row of section?.rows ?? []) {
-      if (typeof row.price !== "number") continue;
-      for (const dish of cellItems(row[column])) {
-        if (dish.ref && !prices.has(dish.ref)) prices.set(dish.ref, row.price);
-      }
+function numberCell(cell: DataCell): number | undefined {
+  return typeof cell === "number" && Number.isFinite(cell) ? cell : undefined;
+}
+
+function rowsOf(cooking: DataTable | null | undefined, id: string) {
+  return cooking?.sections.find((each) => each.id === id)?.rows ?? [];
+}
+
+export function dishPrices(cooking: DataTable | null | undefined): Map<string, DishPrice> {
+  const prices = new Map<string, DishPrice>();
+  const keep = (cell: DataCell, price: DishPrice) => {
+    for (const dish of cellItems(cell)) {
+      if (dish.ref && !prices.has(dish.ref)) prices.set(dish.ref, price);
+    }
+  };
+  for (const row of rowsOf(cooking, FEASTS.id)) {
+    const price = numberCell(row.price);
+    if (price !== undefined) keep(row[FEASTS.column], { low: price, high: price, fixed: true });
+  }
+  for (const row of rowsOf(cooking, DISHES.id)) {
+    const low = numberCell(row.priceLow);
+    const high = numberCell(row.priceHigh);
+    if (low !== undefined) {
+      keep(row[DISHES.column], { low, ...(high === undefined ? {} : { high }), fixed: false });
     }
   }
   return prices;
+}
+
+function dishPriced(price: DishPrice | undefined): Pick<Sellable, "price" | "range"> {
+  if (!price) return {};
+  if (price.fixed) return { price: price.low };
+  return { range: { low: price.low, ...(price.high === undefined ? {} : { high: price.high }) } };
 }
 
 export interface SellableInput {
@@ -164,7 +193,7 @@ export function buildSellables(input: SellableInput): Sellable[] {
         (entity): Sellable => ({
           ...described(entity),
           category: "dish",
-          ...known(cooked.get(entity.id)),
+          ...dishPriced(cooked.get(entity.id)),
         }),
       ),
     ...input.furniture.map(
@@ -202,6 +231,7 @@ export interface SaleRow {
   item: Sellable;
   unit?: number;
   total?: number;
+  range?: PriceRange;
 }
 
 export interface SaleSummary {
@@ -210,16 +240,42 @@ export interface SaleSummary {
   pieces: number;
   unknownPieces: number;
   marketLines: number;
+  rangePieces: number;
+  range?: PriceRange;
+}
+
+function addRange(sum: PriceRange | undefined, more: PriceRange): PriceRange {
+  const low = (sum?.low ?? 0) + more.low;
+  if (more.high === undefined || (sum && sum.high === undefined)) return { low };
+  return { low, high: (sum?.high ?? 0) + more.high };
+}
+
+function timesRange(range: PriceRange, qty: number): PriceRange {
+  return range.high === undefined ? { low: range.low * qty } : { low: range.low * qty, high: range.high * qty };
 }
 
 export function summarizeSale(sale: Sale, catalog: SellCatalog): SaleSummary {
-  const summary: SaleSummary = { rows: [], total: 0, pieces: 0, unknownPieces: 0, marketLines: 0 };
+  const summary: SaleSummary = {
+    rows: [],
+    total: 0,
+    pieces: 0,
+    unknownPieces: 0,
+    marketLines: 0,
+    rangePieces: 0,
+  };
   for (const line of sale.lines) {
     const item = catalog.get(line.key);
     if (!item) continue;
     const unit = unitPrice(item, line.stars, sale.market);
     summary.pieces += line.qty;
     if (item.market) summary.marketLines += 1;
+    if (unit === undefined && item.range) {
+      const range = timesRange(item.range, line.qty);
+      summary.rangePieces += line.qty;
+      summary.range = addRange(summary.range, range);
+      summary.rows.push({ line, item, range });
+      continue;
+    }
     if (unit === undefined) {
       summary.unknownPieces += line.qty;
       summary.rows.push({ line, item });

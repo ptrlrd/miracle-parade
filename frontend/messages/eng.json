@@ -1538,7 +1538,10 @@
       "shops": "Shops and items",
       "activities": "Things to do",
       "more": "More"
-    }
+    },
+    "dishPriceLow": "Lowest sell price",
+    "dishPriceHigh": "Highest sell price",
+    "dishPriceNote": "A cooked dish sells for roughly the sum of its ingredients' sell prices, so each dish shows the lowest and highest sum, from normal to Plump ingredients, before the proficiency bonus. Miracle Feasts sell for a fixed price."
   },
   "install": {
     "title": "Keep Miracle Parade on your home screen",
@@ -2178,6 +2181,9 @@
     "each": "{price} each",
     "noPrice": "No price on record",
     "priceRange": "{low} to {high}",
+    "about": "about {price}",
+    "orMore": "{price} or more",
+    "dishNote": "Dishes sell for roughly the sum of their ingredients' sell prices, so each one counts as a range, from normal to Plump ingredients.",
     "stars": "{count, plural, one {# star} other {# stars}}",
     "starsFor": "Stars of {name}",
     "quantity": "How many of {name}",
@@ -2868,6 +2874,8 @@
     "chefFrom": "From Chef Level {level}",
     "strength": "Strength {amount}",
     "sells": "Sells for {amount} {currency}",
+    "sellsAbout": "Sells for about {low} to {high} {currency}",
+    "sellsFrom": "Sells for {low} {currency} or more",
     "sort": "Sort by",
     "sorts": {
       "match": "Best match",
@@ -2978,6 +2986,12 @@
     "secretFrom": "It is a Secret recipe you get from {neighbor} as a best friend.",
     "obtained": "You get the recipe from {source}.",
     "priceBonus": "That rises by up to {bonus}% as your proficiency with the dish grows.",
+    "topPrice": "{low}–{high} at top proficiency (+{bonus}%)",
+    "priceRange": "It sells for about {min} to {max} {currency} with normal to Plump ingredients: roughly the sum of their sell prices.",
+    "priceExact": "It sells for about {price} {currency}: roughly the sum of its ingredients' sell prices.",
+    "priceListed": "With normal to Plump ingredients the wiki lists, it sells for about {min} to {max} {currency}: roughly the sum of their sell prices. Ingredients the wiki does not list yet can change that.",
+    "priceFrom": "It sells for roughly the sum of its ingredients' sell prices: {min} {currency} or more with the ingredients the wiki lists.",
+    "priceOpen": "It sells for roughly the sum of its ingredients' sell prices, so the price depends on what you cook it with.",
     "lovedBy": "Loved as a gift by {neighbors}.",
     "ingredientsTitle": "{name} ingredients",
     "needsGrade": "This slot needs {grade} quality.",

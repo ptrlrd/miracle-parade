@@ -52,6 +52,7 @@ import { ENTITY_KINDS, WEATHERS } from "@/types/game-data";
 import type {
   Birthday,
   CritterCategory,
+  DishDetails,
   Entity,
   Field,
   HourRange,
@@ -207,6 +208,34 @@ function Price({ field }: { field: Field<number> }) {
 function SellPrice({ field }: { field: Field<number> }) {
   const format = useFormatter();
   return <Value field={field}>{(value) => <Dough amount={format.number(value)} />}</Value>;
+}
+
+function dishPriceRows(
+  dish: DishDetails | null,
+  label: string,
+  top: (values: { low: string; high: string; bonus: number }) => string,
+  number: (value: number) => string,
+): { label: string; value: ReactNode }[] {
+  const range = dish?.sellPriceRange;
+  if (!range || range.min === null || range.max === null) return [];
+  const amount = range.min === range.max ? number(range.min) : `${number(range.min)}–${number(range.max)}`;
+  const bonus = dish?.sellPriceBonus ?? 0;
+  const raised = (value: number) => number(Math.floor((value * (100 + bonus)) / 100));
+  return [
+    {
+      label,
+      value: (
+        <>
+          <Dough amount={amount} />
+          {bonus > 0 && (
+            <span className="block text-xs text-muted">
+              {top({ low: raised(range.min), high: raised(range.max), bonus })}
+            </span>
+          )}
+        </>
+      ),
+    },
+  ];
 }
 
 function BirthdayValue({ field }: { field: Field<Birthday> }) {
@@ -1261,6 +1290,9 @@ export async function EntityView({ entity }: { entity: Entity }) {
               ? [{ label: s.materialCount, value: materials.items.length }]
               : []),
             ...added,
+            ...dishPriceRows(dish, s.sellPrice, (values) => t("dish.topPrice", values), (value) =>
+              format.number(value),
+            ),
             ...(tastes.length > 0
               ? [{ label: s.taste, value: joinList(locale as Locale, tastes.map((each) => s.tastes[each])) }]
               : []),

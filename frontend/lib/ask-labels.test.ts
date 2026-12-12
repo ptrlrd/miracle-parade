@@ -99,6 +99,9 @@ function phrases(): Record<string, Record<string, string>> {
     "taste.savory": Object.fromEntries(LOCALES.map((locale) => [locale, message(locale, "detail.tastes.savory")])),
     bannersNow: Object.fromEntries(LOCALES.map((locale) => [locale, message(locale, "bannerStatus.current")])),
     bannersAlways: Object.fromEntries(LOCALES.map((locale) => [locale, message(locale, "bannerStatus.permanent")])),
+    "dishPrice.low": Object.fromEntries(LOCALES.map((locale) => [locale, message(locale, "data.dishPriceLow")])),
+    "dishPrice.high": Object.fromEntries(LOCALES.map((locale) => [locale, message(locale, "data.dishPriceHigh")])),
+    "dishPrice.note": Object.fromEntries(LOCALES.map((locale) => [locale, message(locale, "data.dishPriceNote")])),
   };
 }
 

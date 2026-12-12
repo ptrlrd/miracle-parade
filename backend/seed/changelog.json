@@ -6,6 +6,13 @@
       {
         "date": "2026-12-11",
         "title": {
+          "eng": "Dish sell prices now show the real range: what the ingredients are worth, plus the proficiency bonus"
+        },
+        "href": "/data/cooking"
+      },
+      {
+        "date": "2026-12-11",
+        "title": {
           "eng": "Ask Trixie or Mobai which banners are on and they list the Starsea Call pools running now and the permanent ones"
         },
         "href": "/starsea-call"
