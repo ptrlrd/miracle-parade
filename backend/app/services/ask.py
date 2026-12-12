@@ -18,7 +18,7 @@ from app.config import Settings, get_settings
 from app.db import SessionLocal
 from app.models import AskedQuestion, Entity
 from app.serialize import public_condition, public_payloads
-from app.services import asklog, catalog, notes, retrieval
+from app.services import asklog, catalog, companions, notes, retrieval
 from app.services.editing import Actor, Invalid
 from app.services.stats import require_admin
 
@@ -480,6 +480,9 @@ def answer(
     row = _row(session, key, locale)
     held = asklog.held_back(session, key, locale, row.answer if row is not None else "")
     fresh = row is not None and row.content_version == version and not held
+    team = companions.answer(session, asked, locale)
+    if team is not None and (row is None or row.via != "notes" or not fresh):
+        fresh = False
     if row is not None and fresh and (row.answer or not row.covered):
         _count(row, "cache" if row.covered else "none")
         session.flush()
@@ -488,7 +491,7 @@ def answer(
         if row.via in ASIDE:
             return _reply(row.via, row.answer, [], cached=True, via="cache")
         return _reply("answer", row.answer, list(row.sources or []), cached=True, via="cache")
-    listing = catalog.answer(session, asked, locale)
+    listing = team or catalog.answer(session, asked, locale)
     if listing is not None:
         listed, page = tidy_answer(listing[0]), [listing[1]]
         _remember(
