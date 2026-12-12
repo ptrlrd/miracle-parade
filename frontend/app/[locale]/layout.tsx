@@ -50,7 +50,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description: t("description"),
     openGraph: { type: "website", siteName: t("name"), images: shareImages() },
     twitter: { card: "summary_large_image" },
-    icons: { icon: SITE_ICON, apple: `${ASSETS_URL}/app-icon-180.png` },
+    icons: { icon: SITE_ICON, apple: `${ASSETS_URL}/app-logo-180.png` },
     appleWebApp: { capable: true, title: t("name"), statusBarStyle: "black-translucent" },
   };
 }

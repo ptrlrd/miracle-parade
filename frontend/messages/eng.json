@@ -1481,7 +1481,8 @@
     },
     "privacyNote": "The site keeps as little about you as it can. The <privacy>privacy page</privacy> lists all of it.",
     "fanTitle": "A fan site",
-    "fanBody": "Miracle Parade is a fan site and is not affiliated with HoYoverse. Petit Planet, its names and its art belong to them."
+    "fanBody": "Miracle Parade is a fan site and is not affiliated with HoYoverse. Petit Planet, its names and its art belong to them.",
+    "logoCredit": "Logo by Maddie Helland, <artist>mh-illustrations.com</artist>."
   },
   "seo": {
     "home": "Home"
