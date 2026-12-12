@@ -169,8 +169,8 @@
       "account": "Account",
       "admin": "Site stats",
       "market": "Market",
-      "trixie-log": "Trixie log",
-      "mobai-log": "Mobai log",
+      "trixie-log": "Trixie",
+      "mobai-log": "Mobai",
       "code-reports": "Code reports"
     },
     "collectionLead": "Everything you have marked as found, out of everything listed on the site. Tap a section to see what you have found in it.",
@@ -222,6 +222,14 @@
     "askLog": {
       "title": "Ask Trixie: question log",
       "byEntry": "By how it was asked:",
+      "charts": {
+        "byDay": "Questions by day",
+        "byModel": "Answered by the model",
+        "outcomes": "How questions ended",
+        "via": "How answers were found",
+        "entries": "How people asked",
+        "speed": "Speed and cost"
+      },
       "entry": {
         "command": "/ask",
         "dm": "DM",
