@@ -2760,6 +2760,7 @@
     "secretFrom": "É uma receita secreta que {neighbor} dá a você quando viram melhores amigos.",
     "obtained": "A receita é obtida em: {source}.",
     "priceBonus": "O preço de venda sobe até {bonus}% conforme você domina o prato.",
+    "topPrice": "{low}–{high} com a proficiência máxima (+{bonus}%)",
     "priceRange": "É vendido por cerca de {min} a {max} {currency}, conforme os ingredientes que você usa: mais ou menos a soma dos preços de venda deles.",
     "priceExact": "É vendido por cerca de {price} {currency}: mais ou menos a soma dos preços de venda dos ingredientes.",
     "priceListed": "Com os ingredientes que a wiki lista, é vendido por cerca de {min} a {max} {currency}: mais ou menos a soma dos preços de venda deles. Ingredientes que a wiki ainda não lista podem mudar isso.",

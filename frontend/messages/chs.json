@@ -2760,6 +2760,7 @@
     "secretFrom": "这是与{neighbor}成为挚友后获得的秘传配方。",
     "obtained": "配方来自{source}。",
     "priceBonus": "随着这道菜的熟练度提升，售价最多提高{bonus}%。",
+    "topPrice": "熟练度最高时 {low}–{high}（+{bonus}%）",
     "priceRange": "售价约为 {min} 至 {max} {currency}，取决于你使用的食材：大致等于这些食材的售价之和。",
     "priceExact": "售价约为 {price} {currency}：大致等于所用食材的售价之和。",
     "priceListed": "使用维基列出的食材时，售价约为 {min} 至 {max} {currency}：大致等于这些食材的售价之和。维基尚未列出的食材可能会改变这个范围。",

@@ -2760,6 +2760,7 @@
     "secretFrom": "{neighbor}와(과) 절친이 되면 받는 비법 레시피입니다.",
     "obtained": "레시피는 {source}에서 얻습니다.",
     "priceBonus": "요리 숙련도가 오르면 판매가가 최대 {bonus}% 오릅니다.",
+    "topPrice": "숙련도 최고일 때 {low}–{high} (+{bonus}%)",
     "priceRange": "판매가는 사용하는 재료에 따라 약 {min}~{max} {currency}입니다. 대략 재료 판매가의 합입니다.",
     "priceExact": "판매가는 약 {price} {currency}입니다. 대략 재료 판매가의 합입니다.",
     "priceListed": "위키에 있는 재료를 쓰면 판매가는 약 {min}~{max} {currency}입니다. 대략 재료 판매가의 합입니다. 아직 위키에 없는 재료를 쓰면 달라질 수 있습니다.",

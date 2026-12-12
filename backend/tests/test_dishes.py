@@ -270,11 +270,11 @@ def test_wide_classes_fill_their_slots_with_exact_quality(anon, db, seeded):
     )
     assert [fit["slug"] for fit in option["fits"]] == ["plump-tomato"]
     assert fruit["options"][0]["partial"] is False and fruit["options"][0]["count"] == 1
-    assert fish["options"][0]["partial"] is True
+    assert fish["options"][0]["partial"] is False
     assert anon.get("/v1/recipe/soba").json()["dish"]["sellPriceRange"] == {
         "min": 61,
         "max": 61,
-        "complete": False,
+        "complete": True,
     }
     page = anon.get("/v1/crop/tomato").json()
     assert [each["key"] for each in page["countsAs"]] == ["tomato", "red-vegetable", "vegetables"]
@@ -454,3 +454,47 @@ def test_the_question_helper_gives_the_dish_price_range(db, seeded):
     assert reply is not None
     assert "Lowest sell price: 12" in reply and "Highest sell price: 27" in reply
     assert ": 10" not in reply
+
+
+def test_a_price_runs_from_normal_to_plump_produce_and_fish_means_any_fish(anon, db, seeded):
+    def crop(key, name, price, grade=None):
+        return classed(key, name, price, ["Tomato", "Vegetables"], grade, dishes=("recipe.salad",))
+
+    def fish(key, name, price, kind):
+        return entity(
+            key,
+            name,
+            {
+                "sellPrice": price,
+                "classKey": kind.lower().replace(" ", "-"),
+                "creatureClass": {"eng": kind},
+            },
+        )
+
+    import_data(
+        db,
+        {
+            "format": 1,
+            "entities": [
+                entity(
+                    "recipe.salad",
+                    "Harbor Salad",
+                    {"extra": [row("Ingredients", "Vegetables + Fish ×2")]},
+                ),
+                crop("crop.stunted-tomato", "Stunted Tomato", 12),
+                crop("crop.tomato", "Tomato", 24),
+                crop("crop.plump-tomato", "Plump Tomato", 50, 2),
+                crop("crop.strange-tomato", "Strange Tomato", 55, 2),
+                crop("crop.dreamcrown-tomato", "Dreamcrown Tomato", 300, 3),
+                fish("critter.grass-carp", "Grass Carp", 14, "Freshwater Fish"),
+                fish("critter.bluefin-tuna", "Bluefin Tuna", 220, "Saltwater Fish"),
+                fish("critter.blue-crab", "Blue Crab", 90, "Crab"),
+            ],
+        },
+    )
+    db.commit()
+    dish = anon.get("/v1/recipe/salad").json()["dish"]
+    assert dish["sellPriceRange"]["min"] == 24 + 2 * 14
+    assert dish["sellPriceRange"]["max"] == 50 + 2 * 220
+    fits = [fit["slug"] for fit in dish["slots"][1]["options"][0]["fits"]]
+    assert set(fits) == {"grass-carp", "bluefin-tuna"}

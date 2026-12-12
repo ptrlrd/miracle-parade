@@ -32,7 +32,11 @@ COUNT = re.compile(r"[×x]\s*(\d+)\s*$")
 LOCAL_GRADE = re.compile(r"[(（][^()（）]*[)）]\s*$")
 OPTION_SPLIT = re.compile(r"[/／]")
 RARITY_OF = {"rare": 2, "stellar": 3}
-WIDE_CLASSES = frozenset({"fish", "seafood"})
+WIDE_CLASSES = frozenset({"seafood"})
+FISH_CLASSES = frozenset({"saltwater fish", "freshwater fish"})
+FISH = "fish"
+PLUMP = "Plump "
+STUNTED = "Stunted "
 FITTING_KINDS = ("critter", *INGREDIENT_KINDS)
 PHRASES: dict[str, dict[str, str]] = json.loads(
     (Path(__file__).parent.parent / "ask_labels.json").read_text(encoding="utf-8")
@@ -108,7 +112,10 @@ def _classes(payload: dict[str, Any]) -> list[tuple[str, str]]:
     if payload.get("kind") == "critter":
         name = (payload.get("creatureClass") or {}).get(DEFAULT_LOCALE)
         key = payload.get("classKey")
-        return [(key, _plain(name))] if key and name else []
+        if not key or not name:
+            return []
+        found = [(key, _plain(name))]
+        return found + [(key, FISH)] if _plain(name) in FISH_CLASSES else found
     return [
         (each["key"], _plain((each.get("name") or {}).get(DEFAULT_LOCALE, "")))
         for each in payload.get("countsAs") or []
@@ -158,6 +165,7 @@ def slot_fits(
     every: list[dict[str, Any]],
     fitting: list[dict[str, Any]],
     singles: dict[str, dict[str, Any]],
+    anything: list[dict[str, Any]] | None = None,
 ) -> list[tuple[dict[str, Any], list[dict[str, Any]]]]:
     wanted = RARITY_OF.get(slot["grade"] or "")
     found = []
@@ -169,6 +177,13 @@ def slot_fits(
             for class_key, class_name in _classes(payload)
             if class_name == key
         ]
+        if not classed and anything:
+            classed = [
+                (payload, class_key)
+                for payload in anything
+                for class_key, class_name in _classes(payload)
+                if class_name == key
+            ]
         twice = sum(any(_plain(o) == key for o in other["options"]) for other in every) > 1
         fits = [
             payload
@@ -202,6 +217,33 @@ def _shown(option: dict[str, Any], fits: list[dict[str, Any]]) -> dict[str, Any]
     return {**option, "fits": [entry(payload) for payload in fits[:FITS_SHOWN]]}
 
 
+def _english(payload: dict[str, Any]) -> str:
+    return (payload.get("name") or {}).get(DEFAULT_LOCALE, "")
+
+
+def _normal(payload: dict[str, Any]) -> bool:
+    return payload.get("kind") == "critter" or (
+        payload.get("cookingGrade") is None and not _english(payload).startswith(STUNTED)
+    )
+
+
+def _plump(payload: dict[str, Any]) -> bool:
+    return _normal(payload) or (
+        payload.get("cookingGrade") == RARITY_OF["rare"] and _english(payload).startswith(PLUMP)
+    )
+
+
+def _bounds(slot: dict[str, Any], fits: list[dict[str, Any]]) -> tuple[list[int], list[int]]:
+    priced = [fit for fit in fits if _price(fit) is not None]
+    if slot["grade"]:
+        every = [_price(fit) for fit in priced]
+        return every, every
+    return (
+        [_price(fit) for fit in priced if _normal(fit)],
+        [_price(fit) for fit in priced if _plump(fit)],
+    )
+
+
 def price_range(
     slotted: list[tuple[dict[str, Any], list[tuple[dict[str, Any], list[dict[str, Any]]]]]],
 ) -> dict[str, Any]:
@@ -210,10 +252,13 @@ def price_range(
     some_slot = False
     complete = bool(slotted)
     for slot, options in slotted:
-        prices = [
-            price for _option, fits in options for price in map(_price, fits) if price is not None
-        ]
-        if not prices:
+        lows: list[int] = []
+        highs: list[int] = []
+        for _option, fits in options:
+            cheap, dear = _bounds(slot, fits)
+            lows += cheap
+            highs += dear
+        if not lows or not highs:
             every_slot = complete = False
             continue
         some_slot = True
@@ -224,8 +269,8 @@ def price_range(
             for option, fits in options
         ):
             complete = False
-        low += min(prices) * slot["qty"]
-        high += max(prices) * slot["qty"]
+        low += min(lows) * slot["qty"]
+        high += max(highs) * slot["qty"]
     return {
         "min": low if some_slot else None,
         "max": high if every_slot else None,
@@ -302,6 +347,7 @@ class Catalog:
     fitting: dict[str, list[dict[str, Any]]]
     singles: dict[str, dict[str, Any]]
     ranges: dict[str, dict[str, Any]]
+    anything: list[dict[str, Any]]
 
 
 _listed: tuple[tuple[Any, ...], Catalog] | None = None
@@ -311,10 +357,11 @@ def _slotted(
     catalog_fitting: dict[str, list[dict[str, Any]]],
     singles: dict[str, dict[str, Any]],
     payload: dict[str, Any],
+    anything: list[dict[str, Any]] | None = None,
 ) -> list[tuple[dict[str, Any], list[tuple[dict[str, Any], list[dict[str, Any]]]]]]:
     own = slots(payload)
     fitting = catalog_fitting.get(payload["id"], [])
-    return [(slot, slot_fits(slot, own, fitting, singles)) for slot in own]
+    return [(slot, slot_fits(slot, own, fitting, singles, anything)) for slot in own]
 
 
 def _gather(session: Session) -> Catalog:
@@ -322,6 +369,7 @@ def _gather(session: Session) -> Catalog:
         dish for dish in _public(session, Entity.kind == "recipe", ("recipe",)) if is_dish(dish)
     ]
     fitting = _fitting(session)
+    anything = _public(session, Entity.kind.in_(FITTING_KINDS), FITTING_KINDS)
     singles = _singles(
         session,
         {
@@ -344,7 +392,10 @@ def _gather(session: Session) -> Catalog:
         ],
         fitting=fitting,
         singles=singles,
-        ranges={dish["id"]: price_range(_slotted(fitting, singles, dish)) for dish in every},
+        ranges={
+            dish["id"]: price_range(_slotted(fitting, singles, dish, anything)) for dish in every
+        },
+        anything=anything,
     )
 
 
@@ -408,7 +459,7 @@ def proficiency_bonus(session: Session) -> float:
 def _build(session: Session, payload: dict[str, Any]) -> dict[str, Any]:
     ref = {"kind": "recipe", "id": payload["id"]}
     held = catalog(session)
-    slotted = _slotted(held.fitting, held.singles, payload)
+    slotted = _slotted(held.fitting, held.singles, payload, held.anything)
     row = next(
         (
             each

@@ -2760,6 +2760,7 @@
     "secretFrom": "È una ricetta segreta che ricevi da {neighbor} quando diventate migliori amici.",
     "obtained": "La ricetta si ottiene qui: {source}.",
     "priceBonus": "Il prezzo di vendita sale fino al {bonus}% man mano che padroneggi il piatto.",
+    "topPrice": "{low}–{high} alla massima competenza (+{bonus}%)",
     "priceRange": "Si vende a circa {min}-{max} {currency}, a seconda degli ingredienti che usi: più o meno la somma dei loro prezzi di vendita.",
     "priceExact": "Si vende a circa {price} {currency}: più o meno la somma dei prezzi di vendita dei suoi ingredienti.",
     "priceListed": "Con gli ingredienti elencati nella wiki si vende a circa {min}-{max} {currency}: più o meno la somma dei loro prezzi di vendita. Gli ingredienti che la wiki non elenca ancora possono cambiarlo.",

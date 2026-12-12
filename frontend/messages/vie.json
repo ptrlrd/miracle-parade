@@ -2760,6 +2760,7 @@
     "secretFrom": "Đây là công thức bí truyền {neighbor} tặng khi hai bạn thành bạn thân.",
     "obtained": "Công thức nhận được từ: {source}.",
     "priceBonus": "Giá bán tăng tối đa {bonus}% khi bạn càng thành thạo món này.",
+    "topPrice": "{low}–{high} khi thành thạo tối đa (+{bonus}%)",
     "priceRange": "Bán được khoảng {min} đến {max} {currency}, tùy nguyên liệu bạn dùng: xấp xỉ tổng giá bán của chúng.",
     "priceExact": "Bán được khoảng {price} {currency}: xấp xỉ tổng giá bán của nguyên liệu.",
     "priceListed": "Với các nguyên liệu wiki đã liệt kê, món này bán được khoảng {min} đến {max} {currency}: xấp xỉ tổng giá bán của chúng. Nguyên liệu wiki chưa liệt kê có thể làm giá thay đổi.",

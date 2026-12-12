@@ -2760,6 +2760,7 @@
     "secretFrom": "這是與{neighbor}成為摯友後獲得的祕傳食譜。",
     "obtained": "食譜來自{source}。",
     "priceBonus": "隨著這道料理的熟練度提升，售價最多提高{bonus}%。",
+    "topPrice": "熟練度最高時 {low}–{high}（+{bonus}%）",
     "priceRange": "售價約為 {min} 至 {max} {currency}，取決於你使用的食材：大致等於這些食材的售價總和。",
     "priceExact": "售價約為 {price} {currency}：大致等於所用食材的售價總和。",
     "priceListed": "使用維基列出的食材時，售價約為 {min} 至 {max} {currency}：大致等於這些食材的售價總和。維基尚未列出的食材可能會改變這個範圍。",

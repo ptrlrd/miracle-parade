@@ -2760,6 +2760,7 @@
     "secretFrom": "Bu, {neighbor} ile en iyi arkadaş olduğunda aldığın gizli bir tariftir.",
     "obtained": "Tarif şuradan alınır: {source}.",
     "priceBonus": "Yemekteki ustalığın arttıkça satış fiyatı en fazla %{bonus} yükselir.",
+    "topPrice": "En yüksek ustalıkta {low}–{high} (+%{bonus})",
     "priceRange": "Kullandığın malzemelere göre yaklaşık {min} - {max} {currency} eder: kabaca malzemelerin satış fiyatlarının toplamı.",
     "priceExact": "Yaklaşık {price} {currency} eder: kabaca malzemelerinin satış fiyatlarının toplamı.",
     "priceListed": "Vikinin listelediği malzemelerle yaklaşık {min} - {max} {currency} eder: kabaca satış fiyatlarının toplamı. Vikinin henüz listelemediği malzemeler bunu değiştirebilir.",

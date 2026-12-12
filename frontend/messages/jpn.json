@@ -2986,6 +2986,7 @@
     "secretFrom": "{neighbor}と親友になるともらえる秘伝レシピです。",
     "obtained": "レシピは{source}で手に入ります。",
     "priceBonus": "料理の熟練度が上がると、売値が最大{bonus}%上がります。",
+    "topPrice": "熟練度最大で {low}–{high}（+{bonus}%）",
     "priceRange": "売値は使う材料しだいで、およそ{min}～{max}{currency}です。だいたい材料の売値の合計になります。",
     "priceExact": "売値はおよそ{price}{currency}です。だいたい材料の売値の合計になります。",
     "priceListed": "ウィキに載っている材料を使うと、売値はおよそ{min}～{max}{currency}です。だいたい材料の売値の合計になります。まだウィキに載っていない材料を使うと変わることがあります。",

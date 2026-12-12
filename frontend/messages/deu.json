@@ -2760,6 +2760,7 @@
     "secretFrom": "Es ist ein Geheimrezept, das du von {neighbor} bekommst, wenn ihr beste Freunde seid.",
     "obtained": "Das Rezept bekommst du hier: {source}.",
     "priceBonus": "Mit wachsender Übung bei diesem Gericht steigt der Verkaufspreis um bis zu {bonus} %.",
+    "topPrice": "{low}–{high} bei höchster Übung (+{bonus} %)",
     "priceRange": "Es bringt etwa {min} bis {max} {currency}, je nach Zutaten: ungefähr die Summe ihrer Verkaufspreise.",
     "priceExact": "Es bringt etwa {price} {currency}: ungefähr die Summe der Verkaufspreise seiner Zutaten.",
     "priceListed": "Mit den Zutaten, die das Wiki aufführt, bringt es etwa {min} bis {max} {currency}: ungefähr die Summe ihrer Verkaufspreise. Zutaten, die das Wiki noch nicht aufführt, können das ändern.",
