@@ -1506,6 +1506,10 @@
       "recipeFinder": {
         "title": "Tarif bulucu",
         "body": "Elindekileri seç; ne pişirebileceğini ya da üretebileceğini ve nelerde tek bir malzemenin eksik olduğunu gör."
+      },
+      "neighborPlanner": {
+        "title": "Komşu Planlayıcı",
+        "body": "Her beceri için hangi komşuların götürüleceği ve her birinin açtığı yakınlık yetenekleri."
       }
     }
   },
@@ -2829,5 +2833,28 @@
     "more": "Daha fazla göster ({count} kaldı)",
     "image": "Görseli aç",
     "empty": "Şu anda gösterilecek bir şey yok."
+  },
+  "neighborPlanner": {
+    "pageTitle": "Komşu Planlayıcı: yolculuk becerileri ve yakınlık yetenekleri",
+    "title": "Komşu Planlayıcı",
+    "lead": "Ne toplayacağını seçerek Yıldız Denizi Yolculuğu'na hangi komşuları götüreceğini gör ve her dostluğun açtığı yakınlık yeteneklerini planla.",
+    "empty": "Planlayıcı verileri şu anda kullanılamıyor.",
+    "fullTable": "Hepsini tablo olarak gör",
+    "gathering": "Ne topluyorsun?",
+    "anySkill": "Her şey",
+    "galaxy": "Galaksi",
+    "allGalaxies": "Tümü",
+    "best": "En iyisi: {skill}",
+    "good": "Bunda da iyi: {skill}",
+    "avoid": "Zayıf: {skill}",
+    "nobody": "Burada {skill} konusunda özellikle iyi bir komşu yok.",
+    "islets": "{skill} adacıkları",
+    "noIslets": "{skill} için ayrılmış bir adacık türü yok.",
+    "skills": "Yolculuk becerileri",
+    "talents": "Yakınlık yetenekleri",
+    "noTalents": "Kendine ait yakınlık yeteneği yok",
+    "level": "Sv. {level}",
+    "everyone": "Tüm komşuların açtıkları",
+    "everyoneLead": "Yakınlık arttıkça her komşu bunları verir, kendi yeteneklerine ek olarak."
   }
 }

@@ -1739,6 +1739,10 @@
       "recipeFinder": {
         "title": "Recipe finder",
         "body": "Pick what you have and see what you can cook or craft, and what is one ingredient short."
+      },
+      "neighborPlanner": {
+        "title": "Neighbor Planner",
+        "body": "Which Neighbors to bring for each skill, and the Bond talents each one unlocks."
       }
     }
   },
@@ -3063,5 +3067,28 @@
     "more": "Show more ({count} left)",
     "image": "Open image",
     "empty": "Nothing to show here right now."
+  },
+  "neighborPlanner": {
+    "pageTitle": "Neighbor Planner: Voyage Skills and Bond Talents",
+    "title": "Neighbor Planner",
+    "lead": "Pick what you are gathering to see which Neighbors to bring on a Starsea Voyage, and plan the Bond talents each friendship unlocks.",
+    "empty": "The planner data is not available right now.",
+    "fullTable": "See everything as a table",
+    "gathering": "What are you gathering?",
+    "anySkill": "Anything",
+    "galaxy": "Galaxy",
+    "allGalaxies": "All",
+    "best": "Best for {skill}",
+    "good": "Also good for {skill}",
+    "avoid": "Weak at {skill}",
+    "nobody": "No Neighbor is especially good at {skill} here.",
+    "islets": "Islets for {skill}",
+    "noIslets": "No islet type is built around {skill}.",
+    "skills": "Voyage skills",
+    "talents": "Bond talents",
+    "noTalents": "No Bond talents of their own",
+    "level": "Lv {level}",
+    "everyone": "Every Neighbor unlocks",
+    "everyoneLead": "These come with every Neighbor as your Bond grows, on top of their own talents."
   }
 }

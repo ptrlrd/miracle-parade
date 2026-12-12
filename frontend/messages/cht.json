@@ -1506,6 +1506,10 @@
       "recipeFinder": {
         "title": "配方查詢",
         "body": "選出你手邊有的東西，看看能烹飪或製作什麼，以及哪些只差一種食材。"
+      },
+      "neighborPlanner": {
+        "title": "友鄰規劃",
+        "body": "每種技能該帶哪些友鄰，以及每位友鄰能解鎖的親密度天賦。"
       }
     }
   },
@@ -2829,5 +2833,28 @@
     "more": "顯示更多（還有 {count} 個）",
     "image": "開啟圖片",
     "empty": "目前沒有內容。"
+  },
+  "neighborPlanner": {
+    "pageTitle": "友鄰規劃：旅行技能與親密度天賦",
+    "title": "友鄰規劃",
+    "lead": "選擇要採集的東西，看看星海旅行該帶哪些友鄰，並規劃每段友誼能解鎖的親密度天賦。",
+    "empty": "規劃資料暫時無法使用。",
+    "fullTable": "以表格查看全部",
+    "gathering": "你要採集什麼？",
+    "anySkill": "全部",
+    "galaxy": "星圖",
+    "allGalaxies": "全部",
+    "best": "最適合{skill}",
+    "good": "也擅長{skill}",
+    "avoid": "不擅長{skill}",
+    "nobody": "這裡沒有特別擅長{skill}的友鄰。",
+    "islets": "適合{skill}的星嶼",
+    "noIslets": "沒有專門用於{skill}的星嶼類型。",
+    "skills": "旅行技能",
+    "talents": "親密度天賦",
+    "noTalents": "沒有專屬親密度天賦",
+    "level": "Lv {level}",
+    "everyone": "所有友鄰都會解鎖",
+    "everyoneLead": "隨著親密度提升，每位友鄰都會帶來這些，另外還有各自的專屬天賦。"
   }
 }

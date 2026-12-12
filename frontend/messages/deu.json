@@ -1506,6 +1506,10 @@
       "recipeFinder": {
         "title": "Rezeptfinder",
         "body": "Wähle, was du hast, und sieh, was du kochen oder herstellen kannst und wo nur eine Zutat fehlt."
+      },
+      "neighborPlanner": {
+        "title": "Nachbar-Planer",
+        "body": "Welche Nachbarn du für jede Fähigkeit mitnimmst und welche Vertrautheitstalente sie freischalten."
       }
     }
   },
@@ -2829,5 +2833,28 @@
     "more": "Mehr anzeigen (noch {count})",
     "image": "Bild öffnen",
     "empty": "Hier gibt es gerade nichts zu sehen."
+  },
+  "neighborPlanner": {
+    "pageTitle": "Nachbar-Planer: Reisefähigkeiten und Vertrautheitstalente",
+    "title": "Nachbar-Planer",
+    "lead": "Wähle, was du sammelst, um zu sehen, welche Nachbarn du auf eine Sternenreise mitnimmst, und plane die Vertrautheitstalente jeder Freundschaft.",
+    "empty": "Die Planerdaten sind gerade nicht verfügbar.",
+    "fullTable": "Alles als Tabelle ansehen",
+    "gathering": "Was sammelst du?",
+    "anySkill": "Alles",
+    "galaxy": "Galaxie",
+    "allGalaxies": "Alle",
+    "best": "Am besten für: {skill}",
+    "good": "Auch gut für: {skill}",
+    "avoid": "Schwach in: {skill}",
+    "nobody": "Hier ist kein Nachbar besonders gut in: {skill}.",
+    "islets": "Sterneninseln für: {skill}",
+    "noIslets": "Keine Sterneninsel-Art ist auf {skill} ausgelegt.",
+    "skills": "Reisefähigkeiten",
+    "talents": "Vertrautheitstalente",
+    "noTalents": "Keine eigenen Vertrautheitstalente",
+    "level": "Stufe {level}",
+    "everyone": "Alle Nachbarn schalten frei",
+    "everyoneLead": "Das bekommst du bei jedem Nachbarn, wenn eure Vertrautheit wächst, zusätzlich zu den eigenen Talenten."
   }
 }

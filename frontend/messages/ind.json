@@ -1506,6 +1506,10 @@
       "recipeFinder": {
         "title": "Pencari resep",
         "body": "Pilih apa yang kamu punya dan lihat apa yang bisa kamu masak atau buat, dan apa yang kurang satu bahan saja."
+      },
+      "neighborPlanner": {
+        "title": "Perencana Tetangga",
+        "body": "Tetangga mana yang dibawa untuk setiap skill, dan bakat persahabatan yang dibuka masing-masing."
       }
     }
   },
@@ -2829,5 +2833,28 @@
     "more": "Tampilkan lebih banyak ({count} lagi)",
     "image": "Buka gambar",
     "empty": "Belum ada yang bisa ditampilkan."
+  },
+  "neighborPlanner": {
+    "pageTitle": "Perencana Tetangga: skill perjalanan dan bakat persahabatan",
+    "title": "Perencana Tetangga",
+    "lead": "Pilih apa yang ingin kamu kumpulkan untuk melihat Tetangga mana yang dibawa ke Starsea Voyage, dan rencanakan bakat persahabatan yang dibuka setiap pertemanan.",
+    "empty": "Data perencana sedang tidak tersedia.",
+    "fullTable": "Lihat semuanya sebagai tabel",
+    "gathering": "Apa yang ingin kamu kumpulkan?",
+    "anySkill": "Apa saja",
+    "galaxy": "Galaksi",
+    "allGalaxies": "Semua",
+    "best": "Terbaik untuk {skill}",
+    "good": "Juga bagus untuk {skill}",
+    "avoid": "Lemah dalam {skill}",
+    "nobody": "Tidak ada Tetangga yang sangat mahir {skill} di sini.",
+    "islets": "Islet untuk {skill}",
+    "noIslets": "Tidak ada jenis Islet khusus untuk {skill}.",
+    "skills": "Skill perjalanan",
+    "talents": "Bakat persahabatan",
+    "noTalents": "Tidak punya bakat persahabatan sendiri",
+    "level": "Lv {level}",
+    "everyone": "Semua Tetangga membuka",
+    "everyoneLead": "Setiap Tetangga memberikan ini saat persahabatan bertambah, selain bakat mereka sendiri."
   }
 }

@@ -1506,6 +1506,10 @@
       "recipeFinder": {
         "title": "Buscador de recetas",
         "body": "Elige lo que tienes y mira qué puedes cocinar o fabricar, y a qué le falta un solo ingrediente."
+      },
+      "neighborPlanner": {
+        "title": "Planificador de vecinos",
+        "body": "Qué vecinos llevar para cada habilidad y los talentos de afinidad que desbloquea cada uno."
       }
     }
   },
@@ -2829,5 +2833,28 @@
     "more": "Mostrar más (quedan {count})",
     "image": "Abrir imagen",
     "empty": "No hay nada que mostrar por ahora."
+  },
+  "neighborPlanner": {
+    "pageTitle": "Planificador de vecinos: habilidades de viaje y talentos de afinidad",
+    "title": "Planificador de vecinos",
+    "lead": "Elige qué vas a recolectar para ver qué vecinos llevar al Viaje por el Mar de Estrellas y planea los talentos de afinidad que desbloquea cada amistad.",
+    "empty": "Los datos del planificador no están disponibles ahora mismo.",
+    "fullTable": "Ver todo como tabla",
+    "gathering": "¿Qué vas a recolectar?",
+    "anySkill": "Cualquier cosa",
+    "galaxy": "Galaxia",
+    "allGalaxies": "Todas",
+    "best": "Ideal para: {skill}",
+    "good": "También bueno para: {skill}",
+    "avoid": "Flojo en: {skill}",
+    "nobody": "Aquí ningún vecino destaca en {skill}.",
+    "islets": "Islastros para: {skill}",
+    "noIslets": "Ningún tipo de islastro está pensado para {skill}.",
+    "skills": "Habilidades de viaje",
+    "talents": "Talentos de afinidad",
+    "noTalents": "Sin talentos de afinidad propios",
+    "level": "Nv. {level}",
+    "everyone": "Todos los vecinos desbloquean",
+    "everyoneLead": "Cada vecino ofrece esto a medida que crece la afinidad, además de sus propios talentos."
   }
 }

@@ -1506,6 +1506,10 @@
       "recipeFinder": {
         "title": "配方查找",
         "body": "选出你手头有的东西，看看能烹饪或制作什么，以及哪些只差一种食材。"
+      },
+      "neighborPlanner": {
+        "title": "友邻规划",
+        "body": "每种技能该带哪些友邻，以及每位友邻能解锁的亲密度天赋。"
       }
     }
   },
@@ -2829,5 +2833,28 @@
     "more": "显示更多（还有 {count} 个）",
     "image": "打开图片",
     "empty": "暂时没有内容。"
+  },
+  "neighborPlanner": {
+    "pageTitle": "友邻规划：旅行技能与亲密度天赋",
+    "title": "友邻规划",
+    "lead": "选择要采集的东西，看看星海旅行该带哪些友邻，并规划每段友谊能解锁的亲密度天赋。",
+    "empty": "规划数据暂时无法使用。",
+    "fullTable": "以表格查看全部",
+    "gathering": "你要采集什么？",
+    "anySkill": "全部",
+    "galaxy": "星图",
+    "allGalaxies": "全部",
+    "best": "最适合{skill}",
+    "good": "也擅长{skill}",
+    "avoid": "不擅长{skill}",
+    "nobody": "这里没有特别擅长{skill}的友邻。",
+    "islets": "适合{skill}的星屿",
+    "noIslets": "没有专门用于{skill}的星屿类型。",
+    "skills": "旅行技能",
+    "talents": "亲密度天赋",
+    "noTalents": "没有专属亲密度天赋",
+    "level": "Lv {level}",
+    "everyone": "所有友邻都会解锁",
+    "everyoneLead": "随着亲密度提升，每位友邻都会带来这些，另外还有各自的专属天赋。"
   }
 }

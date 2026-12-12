@@ -1506,6 +1506,10 @@
       "recipeFinder": {
         "title": "Tìm công thức",
         "body": "Chọn những gì bạn có để xem có thể nấu hay chế tạo món gì, và món nào chỉ còn thiếu một nguyên liệu."
+      },
+      "neighborPlanner": {
+        "title": "Kế hoạch hàng xóm",
+        "body": "Nên dẫn hàng xóm nào cho từng kỹ năng, và đặc quyền Độ Thân Thiết mỗi người mở khóa."
       }
     }
   },
@@ -2829,5 +2833,28 @@
     "more": "Hiện thêm (còn {count})",
     "image": "Mở ảnh",
     "empty": "Hiện chưa có gì để hiển thị."
+  },
+  "neighborPlanner": {
+    "pageTitle": "Kế hoạch hàng xóm: kỹ năng du hành và đặc quyền Độ Thân Thiết",
+    "title": "Kế hoạch hàng xóm",
+    "lead": "Chọn thứ bạn định thu thập để xem nên dẫn hàng xóm nào đi Du Hành Biển Sao, và lên kế hoạch cho đặc quyền Độ Thân Thiết mỗi tình bạn mở khóa.",
+    "empty": "Hiện chưa có dữ liệu kế hoạch.",
+    "fullTable": "Xem tất cả dưới dạng bảng",
+    "gathering": "Bạn định thu thập gì?",
+    "anySkill": "Bất kỳ",
+    "galaxy": "Thiên hà",
+    "allGalaxies": "Tất cả",
+    "best": "Giỏi nhất: {skill}",
+    "good": "Cũng khá: {skill}",
+    "avoid": "Kém: {skill}",
+    "nobody": "Ở đây không có hàng xóm nào đặc biệt giỏi {skill}.",
+    "islets": "Đảo Sao cho {skill}",
+    "noIslets": "Không có loại Đảo Sao dành riêng cho {skill}.",
+    "skills": "Kỹ năng du hành",
+    "talents": "Đặc quyền Độ Thân Thiết",
+    "noTalents": "Không có đặc quyền riêng",
+    "level": "Lv {level}",
+    "everyone": "Mọi hàng xóm đều mở khóa",
+    "everyoneLead": "Mọi hàng xóm đều mang lại những điều này khi Độ Thân Thiết tăng, ngoài đặc quyền riêng của họ."
   }
 }

@@ -1506,6 +1506,10 @@
       "recipeFinder": {
         "title": "레시피 찾기",
         "body": "가진 것을 고르면 요리하거나 제작할 수 있는 것과 재료 하나가 모자란 것을 보여 줍니다."
+      },
+      "neighborPlanner": {
+        "title": "이웃 플래너",
+        "body": "스킬별로 데려갈 이웃과 각 이웃이 여는 친밀도 특전."
       }
     }
   },
@@ -2829,5 +2833,28 @@
     "more": "더 보기 ({count}개 남음)",
     "image": "이미지 열기",
     "empty": "지금은 표시할 내용이 없어요."
+  },
+  "neighborPlanner": {
+    "pageTitle": "이웃 플래너: 여행 스킬과 친밀도 특전",
+    "title": "이웃 플래너",
+    "lead": "채집할 것을 고르면 별바다 여행에 데려갈 이웃을 볼 수 있고, 우정마다 열리는 친밀도 특전도 계획할 수 있습니다.",
+    "empty": "지금은 플래너 데이터를 사용할 수 없습니다.",
+    "fullTable": "전체를 표로 보기",
+    "gathering": "무엇을 채집하나요?",
+    "anySkill": "전체",
+    "galaxy": "은하",
+    "allGalaxies": "전체",
+    "best": "{skill}에 가장 좋음",
+    "good": "{skill}도 잘함",
+    "avoid": "{skill}에 서툼",
+    "nobody": "여기에는 {skill}에 특히 뛰어난 이웃이 없습니다.",
+    "islets": "{skill}용 아일랜드",
+    "noIslets": "{skill} 전용 아일랜드 종류는 없습니다.",
+    "skills": "여행 스킬",
+    "talents": "친밀도 특전",
+    "noTalents": "전용 친밀도 특전 없음",
+    "level": "Lv {level}",
+    "everyone": "모든 이웃이 여는 특전",
+    "everyoneLead": "친밀도가 오르면 어느 이웃에게서나 얻는 특전으로, 이웃별 전용 특전과는 별개입니다."
   }
 }

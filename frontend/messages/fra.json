@@ -1506,6 +1506,10 @@
       "recipeFinder": {
         "title": "Recherche de recettes",
         "body": "Choisis ce que tu as et vois ce que tu peux cuisiner ou fabriquer, et ce à quoi il manque un seul ingrédient."
+      },
+      "neighborPlanner": {
+        "title": "Planificateur de voisins",
+        "body": "Quels voisins emmener pour chaque compétence, et les talents de lien que chacun débloque."
       }
     }
   },
@@ -2829,5 +2833,28 @@
     "more": "Afficher plus ({count} restantes)",
     "image": "Ouvrir l'image",
     "empty": "Rien à afficher pour le moment."
+  },
+  "neighborPlanner": {
+    "pageTitle": "Planificateur de voisins : compétences de voyage et talents de lien",
+    "title": "Planificateur de voisins",
+    "lead": "Choisissez ce que vous récoltez pour savoir quels voisins emmener en Voyage stellaire, et planifiez les talents de lien que débloque chaque amitié.",
+    "empty": "Les données du planificateur sont indisponibles pour le moment.",
+    "fullTable": "Tout voir sous forme de tableau",
+    "gathering": "Que récoltez-vous ?",
+    "anySkill": "Tout",
+    "galaxy": "Galaxie",
+    "allGalaxies": "Toutes",
+    "best": "Idéal pour : {skill}",
+    "good": "Aussi bon pour : {skill}",
+    "avoid": "Faible en : {skill}",
+    "nobody": "Aucun voisin n'est particulièrement doué en {skill} ici.",
+    "islets": "Îlots pour : {skill}",
+    "noIslets": "Aucun type d'îlot n'est dédié à : {skill}.",
+    "skills": "Compétences de voyage",
+    "talents": "Talents de lien",
+    "noTalents": "Aucun talent de lien propre",
+    "level": "Niv. {level}",
+    "everyone": "Tous les voisins débloquent",
+    "everyoneLead": "Chaque voisin apporte ceci à mesure que votre lien grandit, en plus de ses propres talents."
   }
 }

@@ -1506,6 +1506,10 @@
       "recipeFinder": {
         "title": "Cerca ricette",
         "body": "Scegli ciò che hai e guarda cosa puoi cucinare o creare, e a cosa manca un solo ingrediente."
+      },
+      "neighborPlanner": {
+        "title": "Pianificatore di vicini",
+        "body": "Quali vicini portare per ogni abilità e i talenti di legame che ognuno sblocca."
       }
     }
   },
@@ -2829,5 +2833,28 @@
     "more": "Mostra altre ({count} rimanenti)",
     "image": "Apri immagine",
     "empty": "Al momento non c'è niente da mostrare."
+  },
+  "neighborPlanner": {
+    "pageTitle": "Pianificatore di vicini: abilità di viaggio e talenti di legame",
+    "title": "Pianificatore di vicini",
+    "lead": "Scegli cosa raccogliere per vedere quali vicini portare nel Viaggio nel Mare Stellare e pianifica i talenti di legame che ogni amicizia sblocca.",
+    "empty": "I dati del pianificatore non sono disponibili al momento.",
+    "fullTable": "Vedi tutto come tabella",
+    "gathering": "Cosa raccogli?",
+    "anySkill": "Qualsiasi cosa",
+    "galaxy": "Galassia",
+    "allGalaxies": "Tutte",
+    "best": "Il meglio per: {skill}",
+    "good": "Bravi anche in: {skill}",
+    "avoid": "Deboli in: {skill}",
+    "nobody": "Qui nessun vicino eccelle in {skill}.",
+    "islets": "Isolette per: {skill}",
+    "noIslets": "Nessun tipo di isoletta è dedicato a {skill}.",
+    "skills": "Abilità di viaggio",
+    "talents": "Talenti di legame",
+    "noTalents": "Nessun talento di legame proprio",
+    "level": "Liv. {level}",
+    "everyone": "Tutti i vicini sbloccano",
+    "everyoneLead": "Ogni vicino offre questi talenti man mano che il legame cresce, oltre ai propri."
   }
 }
