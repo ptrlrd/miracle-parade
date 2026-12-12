@@ -6,6 +6,13 @@
       {
         "date": "2026-12-12",
         "title": {
+          "eng": "Follow new guides, features and news with the site's RSS feed"
+        },
+        "href": "/rss.xml"
+      },
+      {
+        "date": "2026-12-12",
+        "title": {
           "eng": "Downloading an emoji on the Images page no longer flashes a blank tab"
         },
         "href": "/images"
