@@ -308,7 +308,7 @@ def apply_changes(
         if entity.visibility == "public" and not english:
             raise Invalid("A public entry needs an English name.")
 
-        if english and english != old_english:
+        if english and english != old_english and not (was == "public" and entity.slug):
             before = entity.slug
             _set_slug(session, entity, _unique_slug(session, entity, slugify(english)))
             if entity.slug != before:

@@ -34,7 +34,7 @@ export async function proxy(req: NextRequest) {
     const moved = await movedEntitySlug(detail[1] as DetailSegment, safeDecode(detail[2]));
     if (moved) {
       url.pathname = `${isLocale(first) ? `/${first}` : ""}/${detail[1]}/${moved}`;
-      return NextResponse.redirect(url, 307);
+      return NextResponse.redirect(url, 308);
     }
     url.pathname = `/${locale}${MISSING_PATH}`;
     return NextResponse.rewrite(url, rewritten(req));
@@ -50,7 +50,7 @@ export async function proxy(req: NextRequest) {
       const moved = indexed ? await movedEntitySlug("wiki", indexed) : null;
       if (moved) {
         url.pathname = `${isLocale(first) ? `/${first}` : ""}${COMMUNITY_ROOT}/${moved}`;
-        return NextResponse.redirect(url, 307);
+        return NextResponse.redirect(url, 308);
       }
       url.pathname = `/${locale}${MISSING_PATH}`;
       return NextResponse.rewrite(url, rewritten(req));

@@ -423,12 +423,11 @@ def test_names_are_replaced_only_when_asked_and_the_old_address_still_leads_ther
     db.commit()
     db.refresh(entity)
     assert asked.updated == 1 and entity.name == {"eng": "Woodland Blinds", "fra": "Stores"}
-    assert entity.slug == "woodland-blinds"
-    assert db.scalar(select(SlugHistory.slug).where(SlugHistory.entity_id == entity.id)) == (
-        "woodland-shutters"
-    )
-    moved = anon.get("/v1/furniture/woodland-shutters", follow_redirects=False)
-    assert moved.status_code == 301 and moved.headers["location"].endswith("/woodland-blinds")
+    assert entity.slug == "woodland-shutters"
+    assert db.scalar(select(SlugHistory.slug).where(SlugHistory.entity_id == entity.id)) is None
+    kept_address = anon.get("/v1/furniture/woodland-shutters", follow_redirects=False)
+    assert kept_address.status_code == 200
+    assert kept_address.json()["name"]["eng"] == "Woodland Blinds"
 
 
 def test_a_name_a_person_edited_is_never_replaced(db, login):

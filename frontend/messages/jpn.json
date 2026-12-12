@@ -169,8 +169,8 @@
       "account": "アカウント",
       "admin": "サイト統計",
       "market": "マーケット",
-      "trixie-log": "トリクシーのログ",
-      "mobai-log": "Mobaiのログ",
+      "trixie-log": "トリクシー",
+      "mobai-log": "Mobai",
       "code-reports": "コード報告"
     },
     "collectionLead": "サイトに掲載されているすべてのうち、「見つけた」とマークしたものです。セクションをタップすると、そこで見つけたものを表示します。",
@@ -222,6 +222,14 @@
     "askLog": {
       "title": "トリクシーに質問：質問ログ",
       "byEntry": "質問の方法：",
+      "charts": {
+        "byDay": "日ごとの質問数",
+        "byModel": "モデルが回答",
+        "outcomes": "質問の結果",
+        "via": "回答の出どころ",
+        "entries": "質問のしかた",
+        "speed": "速さとコスト"
+      },
       "entry": {
         "command": "/ask",
         "dm": "DM",

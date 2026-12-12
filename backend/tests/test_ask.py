@@ -1473,6 +1473,10 @@ def test_only_admins_read_the_question_log(anon, login, make_bot, db, seeded, mo
     assert totals["modelCalls"] == 4 and totals["medianUpstreamMs"] == 812
     assert totals["reasoningTokens"] == 37 * 3 and totals["slowestMs"] >= totals["medianMs"]
     assert (board["keepDays"], board["days"]) == (365, 1)
+    by_day = totals["byDay"]
+    assert sum(day["questions"] for day in by_day) == 7
+    assert sum(day["model"] for day in by_day) == totals["via"]["model"]
+    assert sum(day["unanswered"] for day in by_day) == 2
     old = AskLog(
         asked_at=datetime.now(UTC) - timedelta(days=200),
         question="an old question",
@@ -1487,6 +1491,7 @@ def test_only_admins_read_the_question_log(anon, login, make_bot, db, seeded, mo
     month = admin.get(f"{URL}/log", params={"days": 30}).json()
     ever = admin.get(f"{URL}/log", params={"days": 0}).json()
     assert (month["totals"]["questions"], ever["totals"]["questions"]) == (7, 8)
+    assert sum(day["questions"] for day in ever["totals"]["byDay"]) == 7
     assert ever["gaps"][-1]["question"] == "an old question" and ever["days"] == 0
     assert [row["question"] for row in ever["recent"]][-1] == "an old question"
     assert "an old question" in admin.get(f"{URL}/log.csv", params={"days": 0}).text
