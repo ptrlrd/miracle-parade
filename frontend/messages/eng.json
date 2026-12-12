@@ -478,6 +478,13 @@
     "permanent": "Permanent",
     "past": "Past"
   },
+  "bannerSchedule": {
+    "ends": "Ends",
+    "serverTime": "{date}, {time} server time",
+    "fixedOffset": "{date}, {time} UTC{offset}",
+    "source": "Source",
+    "notice": "Official notice"
+  },
   "relation": {
     "lovedBy": "Loved by",
     "likedBy": "Liked by",

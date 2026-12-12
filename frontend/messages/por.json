@@ -245,6 +245,13 @@
     "permanent": "Permanente",
     "past": "Encerrado"
   },
+  "bannerSchedule": {
+    "ends": "Termina",
+    "serverTime": "{date}, {time} horário do servidor",
+    "fixedOffset": "{date}, {time} UTC{offset}",
+    "source": "Fonte",
+    "notice": "Aviso oficial"
+  },
   "relation": {
     "lovedBy": "Favorito de",
     "likedBy": "Curtido por",

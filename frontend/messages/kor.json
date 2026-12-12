@@ -245,6 +245,13 @@
     "permanent": "상시",
     "past": "종료"
   },
+  "bannerSchedule": {
+    "ends": "종료",
+    "serverTime": "{date} {time} (서버 시간)",
+    "fixedOffset": "{date} {time} (UTC{offset})",
+    "source": "출처",
+    "notice": "공식 공지"
+  },
   "relation": {
     "lovedBy": "아주 좋아하는 이웃",
     "likedBy": "좋아하는 이웃",

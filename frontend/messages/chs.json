@@ -245,6 +245,13 @@
     "permanent": "常驻",
     "past": "往期"
   },
+  "bannerSchedule": {
+    "ends": "结束时间",
+    "serverTime": "{date} {time}（服务器时间）",
+    "fixedOffset": "{date} {time}（UTC{offset}）",
+    "source": "来源",
+    "notice": "官方公告"
+  },
   "relation": {
     "lovedBy": "喜爱它的友邻",
     "likedBy": "喜欢它的友邻",

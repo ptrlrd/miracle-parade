@@ -245,6 +245,13 @@
     "permanent": "Kalıcı",
     "past": "Geçmiş"
   },
+  "bannerSchedule": {
+    "ends": "Bitiş",
+    "serverTime": "{date}, {time} sunucu saati",
+    "fixedOffset": "{date}, {time} UTC{offset}",
+    "source": "Kaynak",
+    "notice": "Resmî duyuru"
+  },
   "relation": {
     "lovedBy": "Favorisi olanlar",
     "likedBy": "Sevenler",

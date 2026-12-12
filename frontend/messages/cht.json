@@ -245,6 +245,13 @@
     "permanent": "常駐",
     "past": "往期"
   },
+  "bannerSchedule": {
+    "ends": "結束時間",
+    "serverTime": "{date} {time}（伺服器時間）",
+    "fixedOffset": "{date} {time}（UTC{offset}）",
+    "source": "來源",
+    "notice": "官方公告"
+  },
   "relation": {
     "lovedBy": "喜愛這項的友鄰",
     "likedBy": "有好感的友鄰",

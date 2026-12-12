@@ -14,6 +14,7 @@ from app.services import indexnow, push
 from app.services.editing import ALL_SCOPES
 from app.services.importer import ImportError_, import_data
 from app.services.news import NewsSyncError, sync_news
+from app.services.pool_dates import PoolDatesError, sync_pool_dates
 from app.services.social import SocialSyncError, sync_posts
 
 
@@ -29,7 +30,9 @@ def main(argv: list[str] | None = None) -> int:
         help="also replace names that differ, on entries no person has edited",
     )
 
-    commands.add_parser("sync-news", help="mirror the official news feed and the official X posts")
+    commands.add_parser(
+        "sync-news", help="mirror the official news, Starsea Call dates and official X posts"
+    )
 
     bot = commands.add_parser("create-bot", help="create a bot account and print its API key")
     bot.add_argument("name")
@@ -64,6 +67,7 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "sync-news":
             sources = (
                 ("news", "News", sync_news, NewsSyncError),
+                ("poolDates", "Starsea Call dates", sync_pool_dates, PoolDatesError),
                 ("posts", "Official posts", sync_posts, SocialSyncError),
             )
             reports = {}

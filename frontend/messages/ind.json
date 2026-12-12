@@ -245,6 +245,13 @@
     "permanent": "Permanen",
     "past": "Sudah lewat"
   },
+  "bannerSchedule": {
+    "ends": "Berakhir",
+    "serverTime": "{date}, {time} waktu server",
+    "fixedOffset": "{date}, {time} UTC{offset}",
+    "source": "Sumber",
+    "notice": "Pengumuman resmi"
+  },
   "relation": {
     "lovedBy": "Disukai oleh",
     "likedBy": "Disenangi oleh",
