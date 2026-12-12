@@ -10,10 +10,11 @@ import {
   clip,
   entityShare,
   fitTitle,
+  gameName,
   shareMeta,
 } from "@/lib/seo";
 import type { Entity, Recipe } from "@/types/game-data";
-import { dishSentences } from "./dish-data";
+import { dishMetaSentences } from "./dish-data";
 
 const SOURCE_LABELS = new Set(["How to get", "Obtained from"]);
 const DISH_LABELS = ["Ingredients", "Dish type", "Cooked in", "Base Strength"];
@@ -278,7 +279,7 @@ async function dishDescription(entity: Recipe, name: string, locale: Locale): Pr
   const listed = entity.extra?.find((row) => row.label.eng === DISH_LABELS[0])?.value;
   return [
     t("dish.metaLead", { name, ingredients: localize(listed, locale) }),
-    ...(entity.dish ? (await dishSentences(entity.dish, locale)).slice(1) : []),
+    ...(entity.dish ? await dishMetaSentences(entity.dish, locale) : []),
   ].join(" ");
 }
 
@@ -307,6 +308,8 @@ export async function entityMetadata(entity: Entity | null): Promise<Metadata> {
       ? await dishDescription(entity as Recipe, name, locale)
       : await entityDescription(entity, locale),
   );
+  const neighborFacts =
+    entity.kind === "neighbor" && (entity.birthday.value || entity.lovedGifts.length > 0);
   const { title, shown } = fitTitle(
     dish
       ? t("dish.metaTitle", { name })
@@ -316,7 +319,12 @@ export async function entityMetadata(entity: Entity | null): Promise<Metadata> {
           ? t("dish.getCraftTitle", { name })
           : entity.kind === "furniture" || entity.kind === "clothing"
             ? t("dish.getTitle", { name })
-            : `${name} (${kind})`,
+            : neighborFacts
+              ? t("dish.neighborTitle", { name })
+              : entity.kind === "forage"
+                ? t("dish.findTitle", { name })
+                : `${name} (${kind})`,
+    gameName(locale),
   );
   const href = entityHref(entity);
   const share = entityShare(entity.icon, name);

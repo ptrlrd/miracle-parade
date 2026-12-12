@@ -541,7 +541,9 @@
     "bannerSoon": "Endet in weniger als einer Stunde",
     "bannerUntil": "bis {date}",
     "helpStart": "Jetzt mitmachen",
-    "seasonNow": "Jetzt in der Saison:"
+    "seasonNow": "Jetzt in der Saison:",
+    "trustLine": "Alle Zahlen stammen aus dem veröffentlichten Spiel, und Spieler prüfen und korrigieren sie.",
+    "trustLink": "So bleiben die Daten korrekt"
   },
   "browse": {
     "searchLabel": "Nach Namen filtern",
@@ -699,7 +701,10 @@
       "pieceList": "Teile des Sets",
       "countsAs": "Zählt als"
     },
-    "showMore": "Mehr anzeigen (noch {count})"
+    "showMore": "Mehr anzeigen (noch {count})",
+    "metaTitles": {
+      "recipes": "Alle Rezepte und Zutaten"
+    }
   },
   "detail": {
     "breadcrumb": "Brotkrumenpfad",
@@ -2750,7 +2755,7 @@
     }
   },
   "dish": {
-    "metaTitle": "{name}: Rezept und Zutaten",
+    "metaTitle": "{name} Rezept: Zutaten und Verkaufspreis",
     "metaLead": "Rezept für {name}: {ingredients}.",
     "craftTitle": "{name} (Fundort und Materialien)",
     "getTitle": "{name}: So bekommst du es",
@@ -2774,7 +2779,11 @@
     "unknownSlot": "Das Wiki führt noch nicht auf, was als {name} zählt.",
     "seeAll": "Alle {count} ansehen",
     "relatedTitle": "Gerichte wie {name}",
-    "atLeast": "Diese zählen sicher. Den Rest führt das Wiki noch nicht auf."
+    "atLeast": "Diese zählen sicher. Den Rest führt das Wiki noch nicht auf.",
+    "metaPrice": "Verkaufspreis: {min}–{max} {currency}.",
+    "metaPriceOne": "Verkaufspreis: {price} {currency}.",
+    "neighborTitle": "{name}: Geburtstag und Lieblingsgeschenke",
+    "findTitle": "{name}: Fundorte"
   },
   "codes": {
     "title": "Alle Codes",

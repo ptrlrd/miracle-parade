@@ -8,7 +8,17 @@ import { Link } from "@/i18n/navigation";
 import { localize } from "@/lib/localize";
 import { faqPageData, plainText, splitFaq, tableOfContents } from "@/lib/markdown";
 import type { FaqSection } from "@/lib/markdown";
-import { absoluteUrl, alternatesFor, GAME_NAME, jsonLd, localePath, clip, fitTitle, shareMeta } from "@/lib/seo";
+import {
+  absoluteUrl,
+  alternatesFor,
+  GAME_NAME,
+  gameName,
+  jsonLd,
+  localePath,
+  clip,
+  fitTitle,
+  shareMeta,
+} from "@/lib/seo";
 import type { Localized } from "@/types/game-data";
 
 export interface WrittenPage {
@@ -34,7 +44,7 @@ export async function writtenMetadata(
 ): Promise<Metadata> {
   const locale = (await getLocale()) as Locale;
   const name = heading ?? localize(page.name, locale);
-  const { title, shown } = fitTitle(name, `${GAME_NAME} ${titleSuffix}`);
+  const { title, shown } = fitTitle(name, `${gameName(locale)} ${titleSuffix}`);
   const description = clip(
     localize(page.description, locale) || plainText(localize(page.notes, locale)).slice(0, 400),
   );

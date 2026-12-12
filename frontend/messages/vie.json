@@ -541,7 +541,9 @@
     "bannerSoon": "Kết thúc trong vòng một giờ",
     "bannerUntil": "đến {date}",
     "helpStart": "Bắt đầu đóng góp",
-    "seasonNow": "Đang trong mùa:"
+    "seasonNow": "Đang trong mùa:",
+    "trustLine": "Mọi con số đều lấy từ bản game đã phát hành, và người chơi kiểm tra, sửa lỗi.",
+    "trustLink": "Cách giữ dữ liệu chính xác"
   },
   "browse": {
     "searchLabel": "Lọc theo tên",
@@ -699,7 +701,10 @@
       "pieceList": "Các món trong bộ",
       "countsAs": "Được tính là"
     },
-    "showMore": "Xem thêm (còn {count})"
+    "showMore": "Xem thêm (còn {count})",
+    "metaTitles": {
+      "recipes": "Tất cả công thức và nguyên liệu"
+    }
   },
   "detail": {
     "breadcrumb": "Đường dẫn",
@@ -2750,7 +2755,7 @@
     }
   },
   "dish": {
-    "metaTitle": "{name}: công thức và nguyên liệu",
+    "metaTitle": "Công thức {name}: Nguyên liệu và giá bán",
     "metaLead": "Công thức {name}: {ingredients}.",
     "craftTitle": "{name} (Nơi nhận và nguyên liệu)",
     "getTitle": "{name}: Cách nhận",
@@ -2774,7 +2779,11 @@
     "unknownSlot": "Wiki chưa liệt kê những gì được tính là {name}.",
     "seeAll": "Xem tất cả {count}",
     "relatedTitle": "Món giống {name}",
-    "atLeast": "Những thứ này chắc chắn được tính. Wiki chưa liệt kê phần còn lại."
+    "atLeast": "Những thứ này chắc chắn được tính. Wiki chưa liệt kê phần còn lại.",
+    "metaPrice": "Giá bán {min}–{max} {currency}.",
+    "metaPriceOne": "Giá bán {price} {currency}.",
+    "neighborTitle": "{name}: Sinh nhật và quà yêu thích",
+    "findTitle": "{name}: Nơi tìm thấy"
   },
   "codes": {
     "title": "Tất cả mã",

@@ -541,7 +541,9 @@
     "bannerSoon": "Berakhir dalam satu jam",
     "bannerUntil": "sampai {date}",
     "helpStart": "Mulai berkontribusi",
-    "seasonNow": "Sedang musimnya:"
+    "seasonNow": "Sedang musimnya:",
+    "trustLine": "Setiap angka berasal dari game yang sudah rilis, dan pemain memeriksa serta memperbaikinya.",
+    "trustLink": "Cara data dijaga tetap akurat"
   },
   "browse": {
     "searchLabel": "Saring menurut nama",
@@ -699,7 +701,10 @@
       "pieceList": "Item dalam set",
       "countsAs": "Dihitung sebagai"
     },
-    "showMore": "Tampilkan lagi (sisa {count})"
+    "showMore": "Tampilkan lagi (sisa {count})",
+    "metaTitles": {
+      "recipes": "Semua Resep dan Bahan"
+    }
   },
   "detail": {
     "breadcrumb": "Jejak navigasi",
@@ -2750,7 +2755,7 @@
     }
   },
   "dish": {
-    "metaTitle": "{name}: resep dan bahan",
+    "metaTitle": "Resep {name}: Bahan dan Harga Jual",
     "metaLead": "Resep {name}: {ingredients}.",
     "craftTitle": "{name} (Tempat Mendapatkan dan Bahan)",
     "getTitle": "{name}: Cara Mendapatkan",
@@ -2774,7 +2779,11 @@
     "unknownSlot": "Wiki belum mencantumkan apa saja yang terhitung sebagai {name}.",
     "seeAll": "Lihat semua ({count})",
     "relatedTitle": "Hidangan yang mirip {name}",
-    "atLeast": "Yang ini pasti terhitung. Wiki belum mencantumkan sisanya."
+    "atLeast": "Yang ini pasti terhitung. Wiki belum mencantumkan sisanya.",
+    "metaPrice": "Dijual {min}–{max} {currency}.",
+    "metaPriceOne": "Dijual {price} {currency}.",
+    "neighborTitle": "{name}: Ulang Tahun dan Hadiah Favorit",
+    "findTitle": "{name}: Lokasi"
   },
   "codes": {
     "title": "Semua kode",

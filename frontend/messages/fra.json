@@ -541,7 +541,9 @@
     "bannerSoon": "Se termine dans moins d'une heure",
     "bannerUntil": "jusqu'au {date}",
     "helpStart": "Commencer à contribuer",
-    "seasonNow": "En ce moment :"
+    "seasonNow": "En ce moment :",
+    "trustLine": "Chaque chiffre vient du jeu publié, et les joueurs le vérifient et le corrigent.",
+    "trustLink": "Comment les données restent fiables"
   },
   "browse": {
     "searchLabel": "Filtrer par nom",
@@ -699,7 +701,10 @@
       "pieceList": "Pièces de l'ensemble",
       "countsAs": "Compte comme"
     },
-    "showMore": "Afficher plus ({count} restants)"
+    "showMore": "Afficher plus ({count} restants)",
+    "metaTitles": {
+      "recipes": "Toutes les recettes et ingrédients"
+    }
   },
   "detail": {
     "breadcrumb": "Fil d'Ariane",
@@ -2750,7 +2755,7 @@
     }
   },
   "dish": {
-    "metaTitle": "{name} : recette et ingrédients",
+    "metaTitle": "Recette de {name} : ingrédients et prix de vente",
     "metaLead": "Recette de {name} : {ingredients}.",
     "craftTitle": "{name} (où l'obtenir et matériaux)",
     "getTitle": "{name} : comment l'obtenir",
@@ -2774,7 +2779,11 @@
     "unknownSlot": "Le wiki ne liste pas encore ce qui compte comme {name}.",
     "seeAll": "Voir les {count}",
     "relatedTitle": "Plats proches de {name}",
-    "atLeast": "Ceux-ci comptent à coup sûr. Le wiki ne liste pas encore les autres."
+    "atLeast": "Ceux-ci comptent à coup sûr. Le wiki ne liste pas encore les autres.",
+    "metaPrice": "Se vend {min}–{max} {currency}.",
+    "metaPriceOne": "Se vend {price} {currency}.",
+    "neighborTitle": "{name} : anniversaire et cadeaux préférés",
+    "findTitle": "{name} : où le trouver"
   },
   "codes": {
     "title": "Tous les codes",

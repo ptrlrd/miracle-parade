@@ -541,7 +541,9 @@
     "bannerSoon": "Termina entro un'ora",
     "bannerUntil": "fine: {date}",
     "helpStart": "Inizia a contribuire",
-    "seasonNow": "Di stagione ora:"
+    "seasonNow": "Di stagione ora:",
+    "trustLine": "Ogni numero viene dal gioco pubblicato e i giocatori lo controllano e lo correggono.",
+    "trustLink": "Come restano affidabili i dati"
   },
   "browse": {
     "searchLabel": "Filtra per nome",
@@ -699,7 +701,10 @@
       "pieceList": "Pezzi del set",
       "countsAs": "Conta come"
     },
-    "showMore": "Mostra altri ({count} rimasti)"
+    "showMore": "Mostra altri ({count} rimasti)",
+    "metaTitles": {
+      "recipes": "Tutte le ricette e gli ingredienti"
+    }
   },
   "detail": {
     "breadcrumb": "Percorso di navigazione",
@@ -2750,7 +2755,7 @@
     }
   },
   "dish": {
-    "metaTitle": "{name}: ricetta e ingredienti",
+    "metaTitle": "Ricetta {name}: ingredienti e prezzo di vendita",
     "metaLead": "Ricetta di {name}: {ingredients}.",
     "craftTitle": "{name} (dove trovarla e materiali)",
     "getTitle": "{name}: come ottenerlo",
@@ -2774,7 +2779,11 @@
     "unknownSlot": "La wiki non elenca ancora che cosa conta come {name}.",
     "seeAll": "Vedi tutti e {count}",
     "relatedTitle": "Piatti simili a {name}",
-    "atLeast": "Questi contano di sicuro. La wiki non elenca ancora gli altri."
+    "atLeast": "Questi contano di sicuro. La wiki non elenca ancora gli altri.",
+    "metaPrice": "Si vende a {min}–{max} {currency}.",
+    "metaPriceOne": "Si vende a {price} {currency}.",
+    "neighborTitle": "{name}: compleanno e regali preferiti",
+    "findTitle": "{name}: dove trovarlo"
   },
   "codes": {
     "title": "Tutti i codici",

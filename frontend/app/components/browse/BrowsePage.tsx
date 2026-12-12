@@ -40,7 +40,7 @@ export async function loadBrowseData(segment: RouteSegment): Promise<BrowseData>
 export async function browseMetadata(segment: RouteSegment): Promise<Metadata> {
   const t = await getTranslations();
   return pageMetadata(`/${segment}`, {
-    title: t(sectionTitleKey(segment)),
+    title: segment === "recipes" ? t("browse.metaTitles.recipes") : t(sectionTitleKey(segment)),
     description: t(`browse.directories.${segment}.intro`),
   });
 }

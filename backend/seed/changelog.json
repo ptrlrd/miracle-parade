@@ -6,6 +6,13 @@
       {
         "date": "2026-12-12",
         "title": {
+          "eng": "Dish pages show the sell price in search results, and neighbor pages lead with birthdays and loved gifts"
+        },
+        "href": "/recipes"
+      },
+      {
+        "date": "2026-12-12",
+        "title": {
           "eng": "Follow new guides, features and news with the site's RSS feed"
         },
         "href": "/rss.xml"

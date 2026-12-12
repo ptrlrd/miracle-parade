@@ -541,7 +541,9 @@
     "bannerSoon": "一小时内结束",
     "bannerUntil": "截至 {date}",
     "helpStart": "开始贡献",
-    "seasonNow": "当前季节："
+    "seasonNow": "当前季节：",
+    "trustLine": "所有数据都来自已发布的游戏，并由玩家核对和修正。",
+    "trustLink": "数据如何保持准确"
   },
   "browse": {
     "searchLabel": "按名称筛选",
@@ -699,7 +701,10 @@
       "pieceList": "套组内容",
       "countsAs": "食材类别"
     },
-    "showMore": "显示更多（还有 {count} 项）"
+    "showMore": "显示更多（还有 {count} 项）",
+    "metaTitles": {
+      "recipes": "全部食谱与食材"
+    }
   },
   "detail": {
     "breadcrumb": "面包屑导航",
@@ -2750,7 +2755,7 @@
     }
   },
   "dish": {
-    "metaTitle": "{name}：配方与食材",
+    "metaTitle": "{name}食谱：食材与售价",
     "metaLead": "{name}配方：{ingredients}。",
     "craftTitle": "{name}（获取途径与制作材料）",
     "getTitle": "{name}：获取方法",
@@ -2774,7 +2779,11 @@
     "unknownSlot": "维基还没有列出哪些东西算作{name}。",
     "seeAll": "查看全部{count}种",
     "relatedTitle": "与{name}相似的料理",
-    "atLeast": "以上这些确定可用，其余的维基尚未列出。"
+    "atLeast": "以上这些确定可用，其余的维基尚未列出。",
+    "metaPrice": "售价{min}–{max}{currency}。",
+    "metaPriceOne": "售价{price}{currency}。",
+    "neighborTitle": "{name}：生日与最爱礼物",
+    "findTitle": "{name}：获取地点"
   },
   "codes": {
     "title": "全部兑换码",
