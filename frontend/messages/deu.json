@@ -2752,7 +2752,9 @@
   "dish": {
     "metaTitle": "{name}: Rezept und Zutaten",
     "metaLead": "Rezept für {name}: {ingredients}.",
-    "craftTitle": "{name} (Materialien zum Herstellen)",
+    "craftTitle": "{name} (Fundort und Materialien)",
+    "getTitle": "{name}: So bekommst du es",
+    "getCraftTitle": "{name}: So bekommst und baust du es",
     "needs": "Man braucht dafür {slots}.",
     "cookedIn": "Gekocht wird es in: {cookware}.",
     "fromChef": "Das Rezept lässt sich ab Kochstufe {level} entdecken.",

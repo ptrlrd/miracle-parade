@@ -2752,7 +2752,9 @@
   "dish": {
     "metaTitle": "{name}：配方与食材",
     "metaLead": "{name}配方：{ingredients}。",
-    "craftTitle": "{name}（制作材料）",
+    "craftTitle": "{name}（获取途径与制作材料）",
+    "getTitle": "{name}：获取方法",
+    "getCraftTitle": "{name}：获取方法与制作",
     "needs": "需要{slots}。",
     "cookedIn": "用{cookware}烹饪。",
     "fromChef": "厨师等级{level}起可以探索出这道配方。",

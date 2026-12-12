@@ -498,3 +498,18 @@ def test_a_price_runs_from_normal_to_plump_produce_and_fish_means_any_fish(anon,
     assert dish["sellPriceRange"]["max"] == 50 + 2 * 220
     fits = [fit["slug"] for fit in dish["slots"][1]["options"][0]["fits"]]
     assert set(fits) == {"grass-carp", "bluefin-tuna"}
+
+
+def test_everyday_price_questions_get_the_dish_price_range(db, seeded):
+    from app.services import notes, retrieval
+
+    _tea(db)
+    for question in (
+        "how much does berry tea sell for",
+        "what does berry tea sell for",
+        "berry tea price",
+        "how much is berry tea worth",
+    ):
+        reply = notes.answer(db, question, "eng", retrieval.ranked(db, question, "eng"))
+        assert reply is not None, question
+        assert "Lowest sell price: 12" in reply and "Highest sell price: 27" in reply, question

@@ -4,6 +4,13 @@
   "datasets": {
     "site-changes": [
       {
+        "date": "2026-12-12",
+        "title": {
+          "eng": "Furniture, clothing and Inspo Card pages now say how to get each item right in their titles, and Trixie answers \"how much does it sell for\""
+        },
+        "href": "/furniture"
+      },
+      {
         "date": "2026-12-11",
         "title": {
           "eng": "Dish sell prices now show the real range: what the ingredients are worth, plus the proficiency bonus"

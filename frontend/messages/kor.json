@@ -2752,7 +2752,9 @@
   "dish": {
     "metaTitle": "{name}: 레시피와 재료",
     "metaLead": "{name} 레시피: {ingredients}.",
-    "craftTitle": "{name} (제작 재료)",
+    "craftTitle": "{name} 얻는 곳과 제작 재료",
+    "getTitle": "{name} 얻는 방법",
+    "getCraftTitle": "{name} 얻는 방법과 제작",
     "needs": "재료는 {slots}입니다.",
     "cookedIn": "{cookware}에서 요리합니다.",
     "fromChef": "셰프 레벨 {level}부터 레시피를 발견할 수 있습니다.",

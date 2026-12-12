@@ -2752,7 +2752,9 @@
   "dish": {
     "metaTitle": "{name}: resep dan bahan",
     "metaLead": "Resep {name}: {ingredients}.",
-    "craftTitle": "{name} (bahan pembuatan)",
+    "craftTitle": "{name} (Tempat Mendapatkan dan Bahan)",
+    "getTitle": "{name}: Cara Mendapatkan",
+    "getCraftTitle": "{name}: Cara Mendapatkan dan Membuat",
     "needs": "Bahannya {slots}.",
     "cookedIn": "Dimasak dengan: {cookware}.",
     "fromChef": "Resepnya bisa ditemukan mulai Level Chef {level}.",

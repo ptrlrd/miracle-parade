@@ -2752,7 +2752,9 @@
   "dish": {
     "metaTitle": "{name}: สูตรและวัตถุดิบ",
     "metaLead": "สูตร {name}: {ingredients}",
-    "craftTitle": "{name} (วัสดุสำหรับคราฟต์)",
+    "craftTitle": "{name} (แหล่งที่ได้รับและวัสดุ)",
+    "getTitle": "{name}: วิธีได้รับ",
+    "getCraftTitle": "{name}: วิธีได้รับและคราฟต์",
     "needs": "ต้องใช้ {slots}",
     "cookedIn": "ทำด้วย {cookware}",
     "fromChef": "ค้นพบสูตรได้ตั้งแต่เลเวลเชฟ {level}",
