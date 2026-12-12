@@ -70,6 +70,31 @@ ASKING = frozenset(
 )
 
 
+RIGHT_NOW = frozenset(
+    _single(word)
+    for word in retrieval.fold(
+        "now right currently current active ongoing going on running live today available up "
+        "event events pull pulls jetzt aktuell aktive gerade laufen maintenant actuel actuels "
+        "actuellement en cours ahora actual actuales activos agora atual atuais ativos ora adesso "
+        "attuali attivi сейчас текущие активные идут sekarang saat ini aktif simdi su an guncel "
+        "acik hien tai bay gio dang mo"
+    ).split()
+)
+RIGHT_NOW_SPACELESS = (
+    "现在",
+    "目前",
+    "当前",
+    "現在",
+    "當前",
+    "今",
+    "開催中",
+    "지금",
+    "현재",
+    "ตอนนี้",
+)
+ALWAYS = "permanent"
+
+
 def _is_dish(payload: dict[str, Any]) -> bool:
     return not payload.get("materials") and any(
         isinstance(row, dict) and (row.get("label") or {}).get("eng") == "Ingredients"
@@ -148,8 +173,8 @@ def _galaxy_within(compact: str, locale: str) -> tuple[str | None, str]:
     return None, compact
 
 
-def _spaceless_left(compact: str) -> int:
-    for word in [*SPACELESS_ASKING, *notes.FILLER]:
+def _spaceless_left(compact: str, extra: tuple[str, ...] = ()) -> int:
+    for word in [*extra, *SPACELESS_ASKING, *notes.FILLER]:
         compact = compact.replace(retrieval.fold(word), "")
     for word in retrieval.STOPWORDS | ASKING:
         compact = compact.replace(word, "") if len(word) >= 2 else compact
@@ -181,13 +206,16 @@ def find(session: Session, question: str, locale: str) -> tuple[Group, str | Non
         return None
     _size, group, rest, left = best
     galaxy = None
+    banners = group.key == "banner"
     if rest is None:
         if group.key == "neighbor":
             galaxy, left = _galaxy_within(left, locale)
-        return (group, galaxy) if _spaceless_left(left) <= SPACELESS_LEFT else None
+        extra = RIGHT_NOW_SPACELESS if banners else ()
+        return (group, galaxy) if _spaceless_left(left, extra) <= SPACELESS_LEFT else None
     if group.key == "neighbor":
         galaxy, rest = _galaxy_cut(rest, locale)
-    return (group, galaxy) if all(word in ASKING for word in rest) else None
+    allowed = ASKING | RIGHT_NOW if banners else ASKING
+    return (group, galaxy) if all(word in allowed for word in rest) else None
 
 
 def _named(payloads: list[dict[str, Any]], locale: str) -> list[str]:
@@ -214,14 +242,31 @@ def answer(session: Session, question: str, locale: str) -> tuple[str, dict[str,
         title = f"{title}, {_variants(GROUP_NAMES[galaxy], locale)[0]}"
     if not members:
         return None
+    if group.key == "banner":
+        return _banners(members, title, locale), {"title": title, "href": group.path}
     lines = [f"{retrieval.hello(locale)} {title}: {len(members)}", _listed(_named(members, locale))]
     if group.key == "neighbor" and not galaxy:
         gifted = [m for m in members if m.get("lovedGifts")]
         if gifted and len(gifted) < len(members):
-            phrase = retrieval.SHARED["phrases"]["giftLists"]
-            label = phrase.get(locale) or phrase[retrieval.DEFAULT_LOCALE]
+            label = _phrase("giftLists", locale)
             lines.append(f"{label} ({len(gifted)}): {_listed(_named(gifted, locale))}")
     return "\n".join(lines), {"title": group.title(locale), "href": group.path}
+
+
+def _phrase(key: str, locale: str) -> str:
+    phrase = retrieval.SHARED["phrases"][key]
+    return phrase.get(locale) or phrase[retrieval.DEFAULT_LOCALE]
+
+
+def _banners(members: list[dict[str, Any]], title: str, locale: str) -> str:
+    now = [m for m in members if m.get("status") != ALWAYS]
+    always = [m for m in members if m.get("status") == ALWAYS]
+    lines = [f"{retrieval.hello(locale)} {title}"]
+    if now:
+        lines.append(f"{_phrase('bannersNow', locale)}: {_listed(_named(now, locale))}")
+    if always:
+        lines.append(f"{_phrase('bannersAlways', locale)}: {_listed(_named(always, locale))}")
+    return "\n".join(lines)
 
 
 def passages(payloads: list[dict[str, Any]], locale: str) -> list[tuple[str, str, str]]:
