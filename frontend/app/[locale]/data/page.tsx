@@ -18,6 +18,7 @@ const GROUPS = [
   {
     id: "neighbors",
     keys: [
+      "neighbor-planner",
       "friendship",
       "bond-levels",
       "neighbor-routines",
