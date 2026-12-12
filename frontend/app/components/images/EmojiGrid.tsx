@@ -39,8 +39,6 @@ export function EmojiGrid({
           <a
             href={tile.full}
             download={tile.download}
-            target="_blank"
-            rel="noopener"
             aria-label={`${downloadLabel}: ${tile.label}`}
             className={buttonClasses({ variant: "secondary", size: "sm" })}
           >
