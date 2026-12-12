@@ -246,6 +246,12 @@ export default async function HomePage() {
           <p className="mt-3 max-w-[34em] text-base text-muted sm:text-lead">
             {t("home.heroLead")}
           </p>
+          <p className="mt-2 max-w-[34em] text-small text-muted">
+            {t("home.trustLine")}{" "}
+            <Link href="/about#about-honest" className="link">
+              {t("home.trustLink")}
+            </Link>
+          </p>
           {seasonGuide && (
             <p className="mt-3">
               <Link

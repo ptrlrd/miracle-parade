@@ -543,7 +543,9 @@
     "bannerSoon": "จะสิ้นสุดภายในหนึ่งชั่วโมง",
     "bannerUntil": "ถึง {date}",
     "helpStart": "เริ่มร่วมเขียน",
-    "seasonNow": "ซีซันตอนนี้:"
+    "seasonNow": "ซีซันตอนนี้:",
+    "trustLine": "ตัวเลขทุกตัวมาจากเกมที่วางจำหน่ายแล้ว และผู้เล่นช่วยตรวจสอบและแก้ไข",
+    "trustLink": "วิธีดูแลให้ข้อมูลถูกต้อง"
   },
   "browse": {
     "searchLabel": "กรองตามชื่อ",
@@ -701,7 +703,10 @@
       "pieceList": "ชิ้นในเซ็ต",
       "countsAs": "นับเป็น"
     },
-    "showMore": "แสดงเพิ่มเติม (เหลืออีก {count})"
+    "showMore": "แสดงเพิ่มเติม (เหลืออีก {count})",
+    "metaTitles": {
+      "recipes": "สูตรอาหารทั้งหมดและวัตถุดิบ"
+    }
   },
   "detail": {
     "breadcrumb": "เส้นทางนำทาง",
@@ -2758,7 +2763,7 @@
     }
   },
   "dish": {
-    "metaTitle": "{name}: สูตรและวัตถุดิบ",
+    "metaTitle": "สูตร{name}และราคาขาย",
     "metaLead": "สูตร {name}: {ingredients}",
     "craftTitle": "{name} (แหล่งที่ได้รับและวัสดุ)",
     "getTitle": "{name}: วิธีได้รับ",
@@ -2782,7 +2787,11 @@
     "unknownSlot": "วิกิยังไม่ได้ระบุว่าอะไรนับเป็น {name}",
     "seeAll": "ดูทั้งหมด {count}",
     "relatedTitle": "เมนูที่คล้ายกับ {name}",
-    "atLeast": "รายการเหล่านี้นับได้แน่นอน ส่วนที่เหลือวิกิยังไม่ได้ระบุ"
+    "atLeast": "รายการเหล่านี้นับได้แน่นอน ส่วนที่เหลือวิกิยังไม่ได้ระบุ",
+    "metaPrice": "ขายได้ {min}–{max} {currency}",
+    "metaPriceOne": "ขายได้ {price} {currency}",
+    "neighborTitle": "{name}: วันเกิดและของขวัญที่ชอบ",
+    "findTitle": "{name}: แหล่งที่พบ"
   },
   "codes": {
     "title": "โค้ดทั้งหมด",

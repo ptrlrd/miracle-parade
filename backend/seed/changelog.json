@@ -6,6 +6,13 @@
       {
         "date": "2026-12-12",
         "title": {
+          "eng": "Dish pages show the sell price in search results, and neighbor pages lead with birthdays and loved gifts"
+        },
+        "href": "/recipes"
+      },
+      {
+        "date": "2026-12-12",
+        "title": {
           "eng": "Ask Trixie or Mobai who to bring for bug catching, mining or any other skill and they answer from the Neighbor Planner"
         },
         "href": "/tools/neighbor-planner"
