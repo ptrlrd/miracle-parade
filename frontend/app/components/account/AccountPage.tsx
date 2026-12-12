@@ -27,8 +27,9 @@ const TABS = ["collection", "planet", "character", "account"] as const;
 const ADMIN_TAB = "admin";
 const MARKET_TAB = "market";
 const TRIXIE_TAB = "trixie-log";
+const MOBAI_TAB = "mobai-log";
 const CODES_TAB = "code-reports";
-const ADMIN_TABS = [ADMIN_TAB, MARKET_TAB, TRIXIE_TAB, CODES_TAB] as const;
+const ADMIN_TABS = [ADMIN_TAB, MARKET_TAB, TRIXIE_TAB, MOBAI_TAB, CODES_TAB] as const;
 type Tab = (typeof TABS)[number] | (typeof ADMIN_TABS)[number];
 
 function subscribeHash(onChange: () => void): () => void {
@@ -199,10 +200,11 @@ export function AccountPage({
               )}
               {tab === TRIXIE_TAB && (
                 <div className="flex flex-col gap-6">
-                  <AskLogPanel />
+                  <AskLogPanel key="site" source="site" />
                   <AskStatsPanel />
                 </div>
               )}
+              {tab === MOBAI_TAB && <AskLogPanel key="discord" source="discord" />}
               {tab === MARKET_TAB && <MarketAdminPanel />}
               {tab === CODES_TAB && <CodeReportsPanel />}
             </div>

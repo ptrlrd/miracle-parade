@@ -1,4 +1,5 @@
 import hashlib
+import hmac
 import logging
 import re
 import threading
@@ -193,6 +194,11 @@ def clean_question(question: str) -> str:
     if len(text) > QUESTION_MAX:
         raise Invalid(f"A question can be up to {QUESTION_MAX} characters.")
     return text
+
+
+def asker_ref(bot_id: Any, asker: str) -> str:
+    secret = get_settings().secret_key.encode()
+    return hmac.new(secret, f"ask:{bot_id}:{asker}".encode(), hashlib.sha256).hexdigest()
 
 
 def cooldown() -> int:

@@ -1399,6 +1399,8 @@ def test_every_exchange_is_logged_without_identity(anon, login, db, seeded, mode
         "upstream_ms",
         "reasoning_tokens",
         "chat",
+        "source",
+        "entry",
     }
     for row in rows:
         kept = " ".join(str(value) for value in vars(row).values())
@@ -1517,6 +1519,8 @@ def test_only_admins_read_the_question_log(anon, login, make_bot, db, seeded, mo
         "upstreamMs",
         "reasoningTokens",
         "chat",
+        "source",
+        "entry",
     }
 
     def recent(**params):
@@ -2029,3 +2033,118 @@ def test_the_notes_say_which_quest_gives_a_story_item(anon, db, seeded):
     ):
         reply = notes.answer(db, question, "eng", retrieval.ranked(db, question, "eng"))
         assert reply is not None and "Find the Owner of the Pearl Shard" in reply, question
+
+
+def ask_as(bot, question, asker=None, lang="eng", entry=None):
+    body = {"question": question, "lang": lang}
+    if asker is not None:
+        body["asker"] = asker
+    if entry is not None:
+        body["entry"] = entry
+    return bot.post(f"{URL}/question", json=body)
+
+
+def test_a_bot_asks_for_each_discord_user_with_their_own_wait(
+    make_bot, db, seeded, model, monkeypatch
+):
+    clock = {"now": 1000.0}
+    monkeypatch.setattr(ask.time, "monotonic", lambda: clock["now"])
+    bot = make_bot(name="mobai")
+    assert ask_as(bot, KOI, asker="111").status_code == 200
+    assert ask_as(bot, "moon lamp", asker="222").status_code == 200
+    blocked = ask_as(bot, "starlit koi bedtime", asker="111")
+    assert blocked.status_code == 429 and blocked.headers["retry-after"] == "5"
+    assert ask_as(bot, KOI, asker="333").json()["cached"] is True
+    assert len(model.calls) == 2
+    clock["now"] += 6
+    assert ask_as(bot, "starlit koi bedtime", asker="111").status_code == 200
+
+
+def test_a_bot_without_an_asker_waits_as_one_visitor(make_bot, seeded, model, monkeypatch):
+    clock = {"now": 1000.0}
+    monkeypatch.setattr(ask.time, "monotonic", lambda: clock["now"])
+    bot = make_bot(name="mobai")
+    assert ask_as(bot, KOI).status_code == 200
+    assert ask_as(bot, "moon lamp").status_code == 429
+
+
+def test_only_api_keys_send_an_asker(anon, login, make_bot, seeded, model):
+    assert ask_as(anon, KOI, asker="111").status_code == 403
+    assert ask_as(login("member"), KOI, asker="111").status_code == 403
+    assert ask_as(anon, KOI, entry="command").status_code == 403
+    assert anon.post(f"{URL}/support", json={"entry": "dm"}).status_code == 403
+    assert anon.post(f"{URL}/support", json={"asker": "111"}).status_code == 403
+    bot = make_bot(name="mobai")
+    for bad in ("", "a b", "x" * 65, "<@1>"):
+        assert ask_as(bot, KOI, asker=bad).status_code == 422, bad
+    assert ask_as(bot, KOI, asker="111", entry="webhook").status_code == 422
+    assert len(model.calls) == 0
+
+
+def test_a_bot_needs_no_csrf_token(make_bot, seeded, model):
+    bot = make_bot(name="mobai")
+    assert "x-csrf-token" not in {name.lower() for name in bot.headers}
+    assert ask_as(bot, KOI, asker="111").status_code == 200
+
+
+def test_the_log_keeps_site_and_discord_questions_apart(
+    anon, login, make_bot, db, seeded, model, monkeypatch
+):
+    monkeypatch.setattr(get_settings(), "ask_cooldown", 0)
+    put(anon, "mochi birthday")
+    bot = make_bot(name="mobai")
+    ask_as(bot, KOI, asker="111")
+    ask_as(bot, "capital of France", asker="111", lang="jpn")
+    rows = db.scalars(select(AskLog).order_by(AskLog.asked_at)).all()
+    assert [(row.question, row.source) for row in rows] == [
+        ("mochi birthday", "site"),
+        (KOI, "discord"),
+        ("capital of France", "discord"),
+    ]
+    for row in rows:
+        assert "111" not in " ".join(str(value) for value in vars(row).values())
+
+    admin = login("admin")
+    site = admin.get(f"{URL}/log", params={"days": 1}).json()
+    discord = admin.get(f"{URL}/log", params={"days": 1, "source": "discord"}).json()
+    assert (site["source"], discord["source"]) == ("site", "discord")
+    assert [row["question"] for row in site["recent"]] == ["mochi birthday"]
+    assert [row["question"] for row in discord["recent"]] == ["capital of France", KOI]
+    assert {row["source"] for row in discord["recent"]} == {"discord"}
+    assert (site["totals"]["questions"], discord["totals"]["questions"]) == (1, 2)
+    assert discord["totals"]["kind"]["uncovered"] == 1 and discord["locales"] == ["eng", "jpn"]
+    assert [gap["question"] for gap in discord["gaps"]] == ["capital of France"]
+    assert {group["question"] for group in site["mostAsked"]} == {"mochi birthday"}
+    export = admin.get(f"{URL}/log.csv", params={"days": 1, "source": "discord"}).text
+    asked = [line[4] for line in list(csv.reader(io.StringIO(export)))[1:]]
+    assert asked == ["capital of France", KOI]
+    assert admin.get(f"{URL}/log", params={"source": "slack"}).status_code == 422
+
+
+def test_discord_entries_and_help_taps_are_logged_under_discord(
+    anon, login, make_bot, db, seeded, model, monkeypatch
+):
+    monkeypatch.setattr(get_settings(), "ask_cooldown", 0)
+    bot = make_bot(name="mobai")
+    assert ask_as(bot, KOI, asker="111", entry="command").status_code == 200
+    assert ask_as(bot, "mochi birthday", asker="222", entry="dm").status_code == 200
+    assert ask_as(bot, "capital of France", asker="333", entry="mention").status_code == 200
+    helped = bot.post(f"{URL}/support", json={"lang": "deu", "asker": "111", "entry": "dm"})
+    assert helped.status_code == 200
+    anon.post(f"{URL}/support", json={"lang": "eng"})
+    rows = db.scalars(select(AskLog).order_by(AskLog.asked_at)).all()
+    assert [(row.kind, row.source, row.entry, row.locale) for row in rows] == [
+        ("answer", "discord", "command", "eng"),
+        ("answer", "discord", "dm", "eng"),
+        ("uncovered", "discord", "mention", "eng"),
+        ("support", "discord", "dm", "deu"),
+        ("support", "site", None, "eng"),
+    ]
+
+    admin = login("admin")
+    discord = admin.get(f"{URL}/log", params={"days": 1, "source": "discord"}).json()
+    site = admin.get(f"{URL}/log", params={"days": 1}).json()
+    assert discord["totals"]["entries"] == {"command": 1, "dm": 2, "mention": 1}
+    assert (discord["totals"]["support"], site["totals"]["support"]) == (1, 1)
+    assert [row["entry"] for row in discord["recent"]] == ["dm", "mention", "dm", "command"]
+    assert site["totals"]["entries"] == {"command": 0, "dm": 0, "mention": 0}

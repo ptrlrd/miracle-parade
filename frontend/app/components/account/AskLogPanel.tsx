@@ -5,6 +5,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { buttonClasses, chipClasses } from "@/app/components/ui/Button";
 import { cn } from "@/lib/cn";
 import {
+  ASK_LOG_ENTRIES,
   ASK_LOG_KINDS,
   ASK_LOG_RANGES,
   ASK_LOG_VIAS,
@@ -15,6 +16,7 @@ import {
   type AskLogFilters,
   type AskLogGroup,
   type AskLogRow,
+  type AskLogSource,
 } from "@/lib/editor-api";
 import { AskStickersSent } from "./AskStickersSent";
 
@@ -27,10 +29,19 @@ function share(part: number, whole: number): string {
   return whole > 0 ? `${Math.round((part / whole) * 100)}%` : "0%";
 }
 
-export function AskLogPanel() {
+export function AskLogPanel({ source = "site" }: { source?: AskLogSource }) {
   const t = useTranslations("account.askLog");
   const format = useFormatter();
-  const [filters, setFilters] = useState<AskLogFilters>({ days: 7, q: "", kind: "", via: "", lang: "", offset: 0 });
+  const discord = source === "discord";
+  const [filters, setFilters] = useState<AskLogFilters>({
+    days: 7,
+    q: "",
+    kind: "",
+    via: "",
+    lang: "",
+    source,
+    offset: 0,
+  });
   const [typed, setTyped] = useState("");
   const [board, setBoard] = useState<AskLogBoard | "failed" | null>(null);
   const [open, setOpen] = useState<string | null>(null);
@@ -171,8 +182,8 @@ export function AskLogPanel() {
   return (
     <section className="flex flex-col gap-4">
       <div>
-        <h2>{t("title")}</h2>
-        <p className="mt-1 max-w-[44rem] text-small text-muted">{t("lead")}</p>
+        <h2>{t(discord ? "mobaiTitle" : "title")}</h2>
+        <p className="mt-1 max-w-[44rem] text-small text-muted">{t(discord ? "mobaiLead" : "lead")}</p>
       </div>
       <div className="flex flex-wrap gap-1.5" role="group" aria-label={t("range")}>
         {ASK_LOG_RANGES.map((days) => (
@@ -247,8 +258,14 @@ export function AskLogPanel() {
               .map((kind) => `${t(`kind.${kind}`)} ${share(totals.kind[kind] ?? 0, totals.questions)}`)
               .join(" · ")}
           </p>
+          {discord && (
+            <p className="text-small tabular-nums">
+              {t("byEntry")}{" "}
+              {ASK_LOG_ENTRIES.map((entry) => `${t(`entry.${entry}`)} ${format.number(totals.entries[entry])}`).join(" · ")}
+            </p>
+          )}
 
-          <AskStickersSent days={filters.days} />
+          {!discord && <AskStickersSent days={filters.days} />}
 
           <div className="flex flex-col gap-2">
             <h3>{t("gaps")}</h3>
@@ -328,7 +345,15 @@ export function AskLogPanel() {
                 <table className="w-full min-w-[36rem] border-collapse text-small tabular-nums">
                   <thead>
                     <tr>
-                      {[t("cols.time"), t("cols.question"), t("cols.locale"), t("cols.kind"), t("cols.via"), t("cols.ms")].map(
+                      {[
+                        t("cols.time"),
+                        t("cols.question"),
+                        t("cols.locale"),
+                        ...(discord ? [t("cols.entry")] : []),
+                        t("cols.kind"),
+                        t("cols.via"),
+                        t("cols.ms"),
+                      ].map(
                         (head) => (
                           <th key={head} scope="col" className={HEAD}>
                             {head}
@@ -356,13 +381,22 @@ export function AskLogPanel() {
                             </button>
                           </td>
                           <td className={CELL}>{row.locale}</td>
+                          {discord && (
+                            <td className={CELL}>
+                              {row.entry && (
+                                <span className="rounded-full bg-panel-edge px-2 text-fine leading-5 font-extrabold whitespace-nowrap">
+                                  {t(`entry.${row.entry}`)}
+                                </span>
+                              )}
+                            </td>
+                          )}
                           <td className={CELL}>{t(`kind.${row.kind}`)}</td>
                           <td className={CELL}>{t(`via.${row.via}`)}</td>
                           <td className={CELL}>{time(row.ms)}</td>
                         </tr>
                         {open === row.id && (
                           <tr>
-                            <td colSpan={6} className="border-b border-line px-2 py-2">
+                            <td colSpan={discord ? 7 : 6} className="border-b border-line px-2 py-2">
                               <div className="flex flex-col gap-2">
                                 {chat?.id === row.chat && chat.rows.length > 0
                                   ? chat.rows.map((turn) => <Fragment key={turn.id}>{exchange(turn)}</Fragment>)
