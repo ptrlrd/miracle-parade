@@ -466,7 +466,7 @@ def _list_chunks(payloads: list[dict[str, Any]], locale: str) -> list[tuple[Chun
     ]
 
 
-def _uses(payloads: list[dict[str, Any]], locale: str) -> dict[str, str]:
+def _uses(payloads: list[dict[str, Any]], locale: str) -> dict[str, list[str]]:
     found: dict[str, list[str]] = {}
     for payload in payloads:
         if payload.get("kind") != "recipe":
@@ -478,7 +478,7 @@ def _uses(payloads: list[dict[str, Any]], locale: str) -> dict[str, str]:
                 continue
             qty = material.get("qty")
             found.setdefault(item["id"], []).append(f"{name} ×{qty}" if qty else name)
-    return {key: ", ".join(sorted(set(uses))[:USED_IN_SHOWN]) for key, uses in found.items()}
+    return {key: sorted(set(uses))[:USED_IN_SHOWN] for key, uses in found.items()}
 
 
 def _build_corpus(source: _Source, locale: str) -> Corpus:
@@ -489,7 +489,7 @@ def _build_corpus(source: _Source, locale: str) -> Corpus:
     for payload in source.payloads:
         uses = used_in.get(payload.get("id"))
         pairs.extend(
-            _entity_chunks({**payload, "usedIn": uses} if uses else payload, locale, names)
+            _entity_chunks({"usedIn": uses, **payload} if uses else payload, locale, names)
         )
     facts: dict[Chunk, Row] = {}
     for table in source.tables:
