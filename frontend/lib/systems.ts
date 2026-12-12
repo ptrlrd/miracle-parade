@@ -101,6 +101,7 @@ export const SYSTEMS = [
     icon: Users,
     tone: "neighbors",
     tables: [
+      "neighbor-planner",
       "friendship",
       "bond-levels",
       "neighbor-routines",
@@ -137,7 +138,7 @@ export const SYSTEMS = [
     slug: "starsea-voyage",
     icon: Compass,
     tone: "starsea",
-    tables: ["islets", "galaxy-comparison", "voyage-companions"],
+    tables: ["islets", "galaxy-comparison", "voyage-companions", "neighbor-planner"],
     guides: [],
     tools: ["/tools/starsea-voyage"],
     sections: ["/starsea", "/islets"],
