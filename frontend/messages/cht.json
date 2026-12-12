@@ -1313,7 +1313,10 @@
       "shops": "商店與物品",
       "activities": "可以做的事",
       "more": "更多"
-    }
+    },
+    "dishPriceLow": "最低售價",
+    "dishPriceHigh": "最高售價",
+    "dishPriceNote": "做好的料理售價大致等於所用食材的售價總和，所以每道料理顯示的是用維基列出的食材時的最低和最高總和，未計熟練度加成。奇蹟盛宴的售價是固定的。"
   },
   "install": {
     "title": "把 Miracle Parade 放到主畫面",
@@ -1953,6 +1956,9 @@
     "each": "每件 {price}",
     "noPrice": "沒有價格紀錄",
     "priceRange": "{low} 至 {high}",
+    "about": "約 {price}",
+    "orMore": "{price} 以上",
+    "dishNote": "料理的售價大致等於所用食材的售價總和，所以每道料理按一個範圍計算：從維基列出的最便宜食材到最貴食材。",
     "stars": "{count, plural, other {# 星}}",
     "starsFor": "{name}的星級",
     "quantity": "{name}的數量",
@@ -2642,6 +2648,8 @@
     "chefFrom": "廚師等級 {level} 起",
     "strength": "體力 {amount}",
     "sells": "售價 {amount} {currency}",
+    "sellsAbout": "售價約 {low} 至 {high} {currency}",
+    "sellsFrom": "售價 {low} {currency} 以上",
     "sort": "排序方式",
     "sorts": {
       "match": "最符合",
@@ -2752,6 +2760,11 @@
     "secretFrom": "這是與{neighbor}成為摯友後獲得的祕傳食譜。",
     "obtained": "食譜來自{source}。",
     "priceBonus": "隨著這道料理的熟練度提升，售價最多提高{bonus}%。",
+    "priceRange": "售價約為 {min} 至 {max} {currency}，取決於你使用的食材：大致等於這些食材的售價總和。",
+    "priceExact": "售價約為 {price} {currency}：大致等於所用食材的售價總和。",
+    "priceListed": "使用維基列出的食材時，售價約為 {min} 至 {max} {currency}：大致等於這些食材的售價總和。維基尚未列出的食材可能會改變這個範圍。",
+    "priceFrom": "售價大致等於所用食材的售價總和：使用維基列出的食材時，至少 {min} {currency}。",
+    "priceOpen": "售價大致等於所用食材的售價總和，所以價格取決於你用什麼來烹飪。",
     "lovedBy": "{neighbors}很喜歡收到它。",
     "ingredientsTitle": "{name}的食材",
     "needsGrade": "這一格需要{grade}品質。",

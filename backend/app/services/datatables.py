@@ -6,7 +6,8 @@ from typing import Any
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.models import Dataset
+from app.models import Dataset, Entity
+from app.services import dishes
 
 DEFAULT_LOCALE = "eng"
 MAX_HITS = 8
@@ -41,14 +42,22 @@ def _refs(cell: Any) -> list[str]:
 
 
 def _version(session: Session) -> tuple[Any, ...]:
-    return tuple(
-        session.execute(select(func.count(Dataset.key), func.max(Dataset.updated_at))).one()
-    )
+    tables = session.execute(select(func.count(Dataset.key), func.max(Dataset.updated_at))).one()
+    entities = session.execute(select(func.count(Entity.id), func.max(Entity.updated_at))).one()
+    return (*tables, *entities)
+
+
+def _served(session: Session, key: str, data: dict[str, Any]) -> dict[str, Any]:
+    return dishes.priced_table(session, data) if key == dishes.COOKING_TABLE else data
 
 
 def _build(session: Session, version: tuple[Any, ...]) -> Snapshot:
     rows = session.scalars(select(Dataset).order_by(Dataset.key)).all()
-    found = [Table(row.key, row.data, row.updated_at) for row in rows if is_table(row.data)]
+    found = [
+        Table(row.key, _served(session, row.key, row.data), row.updated_at)
+        for row in rows
+        if is_table(row.data)
+    ]
     mentions: dict[str, dict[tuple[int, int], list[dict[str, Any]]]] = {}
     for table_at, table in enumerate(found):
         for section_at, section in enumerate(table.data["sections"]):
@@ -74,6 +83,10 @@ def snapshot(session: Session) -> Snapshot:
 
 def tables(session: Session) -> list[Table]:
     return snapshot(session).tables
+
+
+def table(session: Session, key: str) -> dict[str, Any] | None:
+    return next((each.data for each in tables(session) if each.key == key), None)
 
 
 def mentions(session: Session, entity_id: str) -> list[dict[str, Any]]:

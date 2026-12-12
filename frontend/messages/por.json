@@ -1313,7 +1313,10 @@
       "shops": "Lojas e itens",
       "activities": "O que fazer",
       "more": "Mais"
-    }
+    },
+    "dishPriceLow": "Menor preço de venda",
+    "dishPriceHigh": "Maior preço de venda",
+    "dishPriceNote": "Um prato pronto é vendido por mais ou menos a soma dos preços de venda dos ingredientes, então cada prato mostra a menor e a maior soma com os ingredientes que a wiki lista, sem o bônus de domínio. Os Banquetes dos Milagres têm preço fixo."
   },
   "install": {
     "title": "Deixe o Miracle Parade na sua tela inicial",
@@ -1953,6 +1956,9 @@
     "each": "{price} cada",
     "noPrice": "Sem preço registrado",
     "priceRange": "{low} a {high}",
+    "about": "cerca de {price}",
+    "orMore": "{price} ou mais",
+    "dishNote": "Os pratos são vendidos por mais ou menos a soma dos preços de venda dos ingredientes, então cada um conta como uma faixa, dos ingredientes mais baratos aos mais caros que a wiki lista.",
     "stars": "{count, plural, one {# estrela} other {# estrelas}}",
     "starsFor": "Estrelas de {name}",
     "quantity": "Quantidade de {name}",
@@ -2642,6 +2648,8 @@
     "chefFrom": "A partir do Nível de culinária {level}",
     "strength": "Força {amount}",
     "sells": "É vendido por {amount} {currency}",
+    "sellsAbout": "É vendido por cerca de {low} a {high} {currency}",
+    "sellsFrom": "É vendido por {low} {currency} ou mais",
     "sort": "Ordenar por",
     "sorts": {
       "match": "Melhor combinação",
@@ -2752,6 +2760,11 @@
     "secretFrom": "É uma receita secreta que {neighbor} dá a você quando viram melhores amigos.",
     "obtained": "A receita é obtida em: {source}.",
     "priceBonus": "O preço de venda sobe até {bonus}% conforme você domina o prato.",
+    "priceRange": "É vendido por cerca de {min} a {max} {currency}, conforme os ingredientes que você usa: mais ou menos a soma dos preços de venda deles.",
+    "priceExact": "É vendido por cerca de {price} {currency}: mais ou menos a soma dos preços de venda dos ingredientes.",
+    "priceListed": "Com os ingredientes que a wiki lista, é vendido por cerca de {min} a {max} {currency}: mais ou menos a soma dos preços de venda deles. Ingredientes que a wiki ainda não lista podem mudar isso.",
+    "priceFrom": "É vendido por mais ou menos a soma dos preços de venda dos ingredientes: {min} {currency} ou mais com os ingredientes que a wiki lista.",
+    "priceOpen": "É vendido por mais ou menos a soma dos preços de venda dos ingredientes, então o preço depende do que você usa para cozinhar.",
     "lovedBy": "Presente adorado por {neighbors}.",
     "ingredientsTitle": "Ingredientes de {name}",
     "needsGrade": "Este espaço pede qualidade {grade}.",

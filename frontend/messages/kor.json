@@ -1313,7 +1313,10 @@
       "shops": "상점과 아이템",
       "activities": "즐길 거리",
       "more": "더 보기"
-    }
+    },
+    "dishPriceLow": "최저 판매가",
+    "dishPriceHigh": "최고 판매가",
+    "dishPriceNote": "완성된 요리의 판매가는 대략 재료 판매가의 합이므로, 각 요리에는 위키에 있는 재료로 만들었을 때의 최저 합과 최고 합을 숙련도 보너스 없이 표시합니다. 환상의 만찬은 판매가가 고정입니다."
   },
   "install": {
     "title": "Miracle Parade를 홈 화면에 추가하세요",
@@ -1953,6 +1956,9 @@
     "each": "개당 {price}",
     "noPrice": "기록된 가격 없음",
     "priceRange": "{low}~{high}",
+    "about": "약 {price}",
+    "orMore": "{price} 이상",
+    "dishNote": "요리의 판매가는 대략 재료 판매가의 합이라서, 요리는 위키에 있는 가장 싼 재료부터 가장 비싼 재료까지의 범위로 계산합니다.",
     "stars": "{count, plural, other {별 #개}}",
     "starsFor": "{name}의 별",
     "quantity": "{name} 수량",
@@ -2642,6 +2648,8 @@
     "chefFrom": "요리 레벨 {level}부터",
     "strength": "스태미나 {amount}",
     "sells": "판매가 {amount} {currency}",
+    "sellsAbout": "판매가 약 {low}~{high} {currency}",
+    "sellsFrom": "판매가 {low} {currency} 이상",
     "sort": "정렬 기준",
     "sorts": {
       "match": "일치 순",
@@ -2752,6 +2760,11 @@
     "secretFrom": "{neighbor}와(과) 절친이 되면 받는 비법 레시피입니다.",
     "obtained": "레시피는 {source}에서 얻습니다.",
     "priceBonus": "요리 숙련도가 오르면 판매가가 최대 {bonus}% 오릅니다.",
+    "priceRange": "판매가는 사용하는 재료에 따라 약 {min}~{max} {currency}입니다. 대략 재료 판매가의 합입니다.",
+    "priceExact": "판매가는 약 {price} {currency}입니다. 대략 재료 판매가의 합입니다.",
+    "priceListed": "위키에 있는 재료를 쓰면 판매가는 약 {min}~{max} {currency}입니다. 대략 재료 판매가의 합입니다. 아직 위키에 없는 재료를 쓰면 달라질 수 있습니다.",
+    "priceFrom": "판매가는 대략 재료 판매가의 합입니다. 위키에 있는 재료라면 {min} {currency} 이상입니다.",
+    "priceOpen": "판매가는 대략 재료 판매가의 합이라서, 무엇으로 요리하느냐에 따라 달라집니다.",
     "lovedBy": "{neighbors}이(가) 아주 좋아하는 선물입니다.",
     "ingredientsTitle": "{name} 재료",
     "needsGrade": "이 칸에는 {grade} 품질이 필요합니다.",

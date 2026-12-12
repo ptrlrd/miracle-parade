@@ -105,6 +105,14 @@ export function RecipeFinder({
       recipe.strength !== undefined && t("strength", { amount: format.number(recipe.strength) }),
       recipe.price !== undefined &&
         t("sells", { amount: format.number(recipe.price), currency: coin }),
+      recipe.priceRange !== undefined &&
+        (recipe.priceRange.high === undefined
+          ? t("sellsFrom", { low: format.number(recipe.priceRange.low), currency: coin })
+          : t("sellsAbout", {
+              low: format.number(recipe.priceRange.low),
+              high: format.number(recipe.priceRange.high),
+              currency: coin,
+            })),
     ].filter((fact): fact is string => typeof fact === "string");
     return (
       <li

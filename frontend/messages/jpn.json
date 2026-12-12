@@ -1538,7 +1538,10 @@
       "shops": "ショップとアイテム",
       "activities": "やること",
       "more": "その他"
-    }
+    },
+    "dishPriceLow": "最低売値",
+    "dishPriceHigh": "最高売値",
+    "dishPriceNote": "料理の売値はだいたい材料の売値の合計になるため、各料理にはウィキに載っている材料で作ったときの最低と最高の合計を、熟練度ボーナスを含めずに載せています。至高の宴の売値は固定です。"
   },
   "install": {
     "title": "Miracle Paradeをホーム画面に追加",
@@ -2178,6 +2181,9 @@
     "each": "1個 {price}",
     "noPrice": "価格の記録なし",
     "priceRange": "{low}～{high}",
+    "about": "約{price}",
+    "orMore": "{price}以上",
+    "dishNote": "料理の売値はだいたい材料の売値の合計なので、料理はウィキに載っている材料のうち、いちばん安いものから高いものまでの幅で数えます。",
     "stars": "{count, plural, other {星#}}",
     "starsFor": "{name}の星の数",
     "quantity": "{name}の個数",
@@ -2868,6 +2874,8 @@
     "chefFrom": "シェフLv.{level}から",
     "strength": "スタミナ{amount}",
     "sells": "売値 {amount} {currency}",
+    "sellsAbout": "売値 約{low}～{high} {currency}",
+    "sellsFrom": "売値 {low} {currency}以上",
     "sort": "並べ替え",
     "sorts": {
       "match": "一致度が高い順",
@@ -2978,6 +2986,11 @@
     "secretFrom": "{neighbor}と親友になるともらえる秘伝レシピです。",
     "obtained": "レシピは{source}で手に入ります。",
     "priceBonus": "料理の熟練度が上がると、売値が最大{bonus}%上がります。",
+    "priceRange": "売値は使う材料しだいで、およそ{min}～{max}{currency}です。だいたい材料の売値の合計になります。",
+    "priceExact": "売値はおよそ{price}{currency}です。だいたい材料の売値の合計になります。",
+    "priceListed": "ウィキに載っている材料を使うと、売値はおよそ{min}～{max}{currency}です。だいたい材料の売値の合計になります。まだウィキに載っていない材料を使うと変わることがあります。",
+    "priceFrom": "売値はだいたい材料の売値の合計です。ウィキに載っている材料なら{min}{currency}以上になります。",
+    "priceOpen": "売値はだいたい材料の売値の合計なので、何を使って作るかで変わります。",
     "lovedBy": "{neighbors}が大好きな贈り物です。",
     "ingredientsTitle": "{name}の材料",
     "needsGrade": "この枠は品質{grade}が必要です。",

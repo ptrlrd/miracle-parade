@@ -99,9 +99,10 @@ const COOKING: DataTable = {
       title: { eng: "All dishes" },
       columns: [],
       rows: [
-        { dish: [{ ref: BREAD.id, name: BREAD.name }], chef: 1, strength: 30, price: 10 },
-        { dish: [{ ref: PIE.id, name: PIE.name }], chef: 4, strength: 70, price: 25 },
-        { dish: [{ ref: SALAD.id, name: SALAD.name }], strength: 50, price: 40 },
+        { dish: [{ ref: BREAD.id, name: BREAD.name }], chef: 1, strength: 30, priceLow: 10, priceHigh: 20 },
+        { dish: [{ ref: PIE.id, name: PIE.name }], chef: 4, strength: 70, priceLow: 25 },
+        { dish: [{ ref: SALAD.id, name: SALAD.name }], strength: 50, priceLow: 40, priceHigh: 60 },
+        { dish: [{ ref: STEW.id, name: STEW.name }], strength: 60, price: 10 },
       ],
     },
   ],
@@ -153,8 +154,12 @@ describe("building the finder", () => {
       needs: [{ options: [WHEAT.id], qty: 2 }],
       chef: 1,
       strength: 30,
-      price: 10,
+      priceRange: { low: 10, high: 20 },
     });
+    expect(byName("Plain Bread").price).toBeUndefined();
+    expect(byName("Garden Pie").priceRange).toEqual({ low: 25 });
+    expect(byName("Long Stew")).not.toHaveProperty("priceRange");
+    expect(byName("Long Stew")).not.toHaveProperty("price");
     expect(byName("Garden Pie").needs).toEqual([
       { options: [WHEAT.id], qty: 1 },
       { options: ["name:flower", "name:fruit"], qty: 1 },

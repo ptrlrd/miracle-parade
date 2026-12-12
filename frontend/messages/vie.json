@@ -1313,7 +1313,10 @@
       "shops": "Cửa hàng và vật phẩm",
       "activities": "Hoạt động",
       "more": "Khác"
-    }
+    },
+    "dishPriceLow": "Giá bán thấp nhất",
+    "dishPriceHigh": "Giá bán cao nhất",
+    "dishPriceNote": "Món ăn đã nấu bán được xấp xỉ tổng giá bán của nguyên liệu, nên mỗi món hiển thị tổng thấp nhất và cao nhất với các nguyên liệu wiki đã liệt kê, chưa tính thưởng thành thạo. Đại Tiệc Kỳ Tích có giá bán cố định."
   },
   "install": {
     "title": "Đưa Miracle Parade lên màn hình chính",
@@ -1953,6 +1956,9 @@
     "each": "{price} mỗi món",
     "noPrice": "Chưa ghi nhận giá",
     "priceRange": "{low} đến {high}",
+    "about": "khoảng {price}",
+    "orMore": "từ {price} trở lên",
+    "dishNote": "Món ăn bán được xấp xỉ tổng giá bán của nguyên liệu, nên mỗi món được tính theo một khoảng, từ nguyên liệu rẻ nhất đến đắt nhất mà wiki đã liệt kê.",
     "stars": "{count, plural, other {# sao}}",
     "starsFor": "Số sao của {name}",
     "quantity": "Số lượng {name}",
@@ -2642,6 +2648,8 @@
     "chefFrom": "Từ Cấp Đầu Bếp {level}",
     "strength": "Sức Mạnh {amount}",
     "sells": "Bán được {amount} {currency}",
+    "sellsAbout": "Bán được khoảng {low} đến {high} {currency}",
+    "sellsFrom": "Bán được từ {low} {currency} trở lên",
     "sort": "Sắp xếp theo",
     "sorts": {
       "match": "Khớp nhất",
@@ -2752,6 +2760,11 @@
     "secretFrom": "Đây là công thức bí truyền {neighbor} tặng khi hai bạn thành bạn thân.",
     "obtained": "Công thức nhận được từ: {source}.",
     "priceBonus": "Giá bán tăng tối đa {bonus}% khi bạn càng thành thạo món này.",
+    "priceRange": "Bán được khoảng {min} đến {max} {currency}, tùy nguyên liệu bạn dùng: xấp xỉ tổng giá bán của chúng.",
+    "priceExact": "Bán được khoảng {price} {currency}: xấp xỉ tổng giá bán của nguyên liệu.",
+    "priceListed": "Với các nguyên liệu wiki đã liệt kê, món này bán được khoảng {min} đến {max} {currency}: xấp xỉ tổng giá bán của chúng. Nguyên liệu wiki chưa liệt kê có thể làm giá thay đổi.",
+    "priceFrom": "Giá bán xấp xỉ tổng giá bán của nguyên liệu: từ {min} {currency} trở lên với các nguyên liệu wiki đã liệt kê.",
+    "priceOpen": "Giá bán xấp xỉ tổng giá bán của nguyên liệu, nên giá tùy vào thứ bạn dùng để nấu.",
     "lovedBy": "Món quà được {neighbors} rất thích.",
     "ingredientsTitle": "Nguyên liệu của {name}",
     "needsGrade": "Ô này cần chất lượng {grade}.",

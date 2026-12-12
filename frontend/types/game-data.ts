@@ -235,15 +235,22 @@ export type DishSource =
   | { type: "obtained"; text: Localized }
   | { type: "secret" };
 
+export interface DishPriceRange {
+  min: number | null;
+  max: number | null;
+  complete: boolean;
+}
+
 export interface DishDetails {
   slots: DishSlot[];
   related: EntryLink[];
   lovedBy: EntryLink[];
   cookware?: Localized;
   source?: DishSource;
-  sellPrice?: number;
+  sellPrice?: null;
+  sellPriceRange?: DishPriceRange;
   sellPriceBonus?: number;
-  topSellPrice?: number;
+  topSellPrice?: null;
 }
 
 export interface Recipe extends EntityBase<"recipe"> {

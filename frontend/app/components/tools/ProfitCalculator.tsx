@@ -42,6 +42,7 @@ import {
   setSaleStars,
   summarizeSale,
   writeSale,
+  type PriceRange,
   type Sale,
   type SaleRow,
   type SellCategory,
@@ -128,7 +129,13 @@ export function ProfitCalculator({ items, currency }: { items: Sellable[]; curre
   const top = useMemo(() => bestSellers(items, TOP_PER_CATEGORY), [items]);
   const heldQty = (key: string) => sale.lines.find((line) => line.key === key)?.qty ?? 0;
 
+  const rangeText = (range: PriceRange) =>
+    range.high === undefined
+      ? t("orMore", { price: money(range.low) })
+      : t("about", { price: t("priceRange", { low: format.number(range.low), high: money(range.high) }) });
+
   const listPrice = (item: Sellable): string | null => {
+    if (item.range) return rangeText(item.range);
     if (item.price === undefined) return null;
     const best = item.starPrices?.[item.starPrices.length - 1];
     return best !== undefined && best !== item.price
@@ -142,7 +149,7 @@ export function ProfitCalculator({ items, currency }: { items: Sellable[]; curre
     amount: t("quantity", { name }),
   });
 
-  const saleRow = ({ line, item, unit, total }: SaleRow) => (
+  const saleRow = ({ line, item, unit, total, range }: SaleRow) => (
     <li key={line.key} className="rounded-ctl border-2 border-line bg-paper p-2.5">
       <div className="flex items-center gap-2.5">
         <IconTile entity={artOf(item)} size="sm" />
@@ -151,7 +158,9 @@ export function ProfitCalculator({ items, currency }: { items: Sellable[]; curre
             {item.name}
           </Link>
           <span className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-fine text-muted">
-            {unit === undefined ? (
+            {item.range ? (
+              t("each", { price: rangeText(item.range) })
+            ) : unit === undefined ? (
               <UnknownSlip>{t("noPrice")}</UnknownSlip>
             ) : (
               t("each", { price: money(unit) })
@@ -206,7 +215,7 @@ export function ProfitCalculator({ items, currency }: { items: Sellable[]; curre
           labels={lineLabels(item.name)}
         />
         <span className="min-w-0 text-right font-display text-lead font-extrabold tabular-nums">
-          {total === undefined ? <UnknownSlip /> : money(total)}
+          {range ? rangeText(range) : total === undefined ? <UnknownSlip /> : money(total)}
         </span>
       </div>
     </li>
@@ -224,11 +233,17 @@ export function ProfitCalculator({ items, currency }: { items: Sellable[]; curre
               aria-live="polite"
               className="font-display text-title leading-none font-extrabold tabular-nums"
             >
-              {money(summary.total)}
+              {summary.range
+                ? rangeText({
+                    low: summary.total + summary.range.low,
+                    ...(summary.range.high === undefined ? {} : { high: summary.total + summary.range.high }),
+                  })
+                : money(summary.total)}
             </p>
             <p className="mt-1 text-small text-muted">
               {t("pieces", { count: summary.pieces, kinds: summary.rows.length })}
             </p>
+            {summary.rangePieces > 0 && <p className="mt-2 text-small text-muted">{t("dishNote")}</p>}
             {summary.unknownPieces > 0 && (
               <p className="mt-2 rounded-ctl bg-note px-3 py-2 text-small font-bold">
                 {t("unknownNote", { count: summary.unknownPieces })}

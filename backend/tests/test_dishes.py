@@ -206,11 +206,13 @@ def test_a_dish_carries_its_slots_facts_and_relations(anon, db, seeded):
         assert [neighbor["slug"] for neighbor in dish["lovedBy"]] == ["pip"]
         assert dish["cookware"] == {"eng": "Oven", "jpn": "オーブン"}
         assert dish["source"] == {"type": "chef", "chefLevel": 5}
-        assert (dish["sellPrice"], dish["sellPriceBonus"], dish["topSellPrice"]) == (10, 20, 12)
+        assert (dish["sellPrice"], dish["sellPriceBonus"], dish["topSellPrice"]) == (None, 20, None)
+        assert dish["sellPriceRange"] == {"min": 67, "max": None, "complete": False}
 
     bun = anon.get("/v1/recipe/bun").json()["dish"]
     assert bun["source"]["type"] == "neighbor" and bun["source"]["neighbor"]["slug"] == "manna"
-    assert (bun["sellPrice"], bun["sellPriceBonus"]) == (7, 20) and "topSellPrice" not in bun
+    assert (bun["sellPrice"], bun["sellPriceBonus"], bun["topSellPrice"]) == (None, 20, None)
+    assert bun["sellPriceRange"] == {"min": 2, "max": None, "complete": False}
     assert "cookware" not in bun and bun["lovedBy"] == []
     assert bun["slots"][1]["options"][0]["expandable"] is False
 
@@ -225,7 +227,8 @@ def test_only_dishes_carry_dish_details(anon, db, seeded):
     assert "dish" not in anon.get("/v1/critter/oyster").json()
     assert all("dish" not in each for each in anon.get("/v1/recipe").json())
     soup = anon.get("/v1/recipe/soup").json()["dish"]
-    assert "source" not in soup and "sellPrice" not in soup and soup["related"] == []
+    assert "source" not in soup and soup["sellPrice"] is None and soup["related"] == []
+    assert soup["sellPriceRange"] == {"min": None, "max": None, "complete": False}
 
 
 def test_wide_classes_fill_their_slots_with_exact_quality(anon, db, seeded):
@@ -268,6 +271,11 @@ def test_wide_classes_fill_their_slots_with_exact_quality(anon, db, seeded):
     assert [fit["slug"] for fit in option["fits"]] == ["plump-tomato"]
     assert fruit["options"][0]["partial"] is False and fruit["options"][0]["count"] == 1
     assert fish["options"][0]["partial"] is True
+    assert anon.get("/v1/recipe/soba").json()["dish"]["sellPriceRange"] == {
+        "min": 61,
+        "max": 61,
+        "complete": False,
+    }
     page = anon.get("/v1/crop/tomato").json()
     assert [each["key"] for each in page["countsAs"]] == ["tomato", "red-vegetable", "vegetables"]
 
@@ -348,3 +356,101 @@ def test_a_stale_dish_is_served_while_another_request_rebuilds(anon, db, seeded)
         assert anon.get("/v1/recipe/popcorn").json()["dish"] == first
     finally:
         dishes._building.release()
+
+
+def _tea(db):
+    def flavor(key, name, price, classes):
+        return classed(key, name, price, classes, dishes=("recipe.tea",))
+
+    def named_ref(key, name):
+        return [{"ref": key, "name": {"eng": name}}]
+
+    import_data(
+        db,
+        {
+            "format": 1,
+            "entities": [
+                entity(
+                    "recipe.tea",
+                    "Berry Tea",
+                    {"extra": [row("Ingredients", "Red Fruit + Flower ×2")]},
+                ),
+                entity("recipe.feast", "Miracle Feast Stew", {"extra": [row("Dish type", "Stew")]}),
+                flavor("forage.cherry", "Cherry", 6, ["Red Fruit"]),
+                flavor("forage.plum", "Plum", 11, ["Red Fruit"]),
+                flavor("forage.daisy", "Daisy", 3, ["Flower"]),
+                flavor("forage.lily", "Lily", 8, ["Flower"]),
+            ],
+        },
+    )
+    price = {"key": "price", "label": {"eng": "Sell price"}, "type": "number"}
+    feast = named_ref("recipe.feast", "Miracle Feast Stew")
+    db.add(
+        Dataset(
+            key="cooking",
+            data={
+                "title": {"eng": "Cooking"},
+                "intro": {"eng": "How cooking works.", "jpn": "料理のしくみ。"},
+                "sections": [
+                    {
+                        "id": "dishes",
+                        "title": {"eng": "All dishes"},
+                        "columns": [
+                            {"key": "dish", "label": {"eng": "Dish"}, "type": "items"},
+                            price,
+                        ],
+                        "rows": [
+                            {"dish": named_ref("recipe.tea", "Berry Tea"), "price": 10},
+                            {"dish": feast, "price": 200},
+                        ],
+                    },
+                    {
+                        "id": "miracle-feasts",
+                        "columns": [
+                            {"key": "feast", "label": {"eng": "Miracle Feast"}, "type": "items"},
+                            price,
+                        ],
+                        "rows": [{"feast": feast, "price": 200}],
+                    },
+                    {"id": "proficiency", "rows": [{"price": 0.0}, {"price": 20.0}]},
+                ],
+            },
+        )
+    )
+    db.commit()
+
+
+def test_a_dish_sells_for_the_sum_of_its_ingredients(anon, db, seeded):
+    _tea(db)
+    dish = anon.get("/v1/recipe/tea").json()["dish"]
+    assert dish["sellPriceRange"] == {"min": 12, "max": 27, "complete": True}
+    assert (dish["sellPrice"], dish["topSellPrice"], dish["sellPriceBonus"]) == (None, None, 20)
+
+
+def test_the_cooking_table_shows_dish_price_ranges(anon, db, seeded):
+    _tea(db)
+    table = anon.get("/v1/datasets/cooking").json()
+    dishes, feasts, _levels = table["sections"]
+    assert [column["key"] for column in dishes["columns"]] == ["dish", "priceLow", "priceHigh"]
+    assert dishes["columns"][1]["label"]["eng"] == "Lowest sell price"
+    tea, feast = dishes["rows"]
+    assert (tea["priceLow"], tea["priceHigh"], "price" in tea) == (12, 27, False)
+    assert (feast["priceLow"], feast["priceHigh"]) == (200, 200)
+    assert feasts["rows"][0]["price"] == 200
+    assert table["intro"]["eng"].startswith("How cooking works. A cooked dish sells for roughly")
+    assert table["intro"]["jpn"].startswith("料理のしくみ。料理の売値は")
+    assert db.get(Dataset, "cooking").data["sections"][0]["rows"][0]["price"] == 10
+    mentioned = anon.get("/v1/datasets/mentions/recipe.tea").json()
+    assert mentioned[0]["rows"][0]["priceLow"] == 12
+    assert "price" not in mentioned[0]["rows"][0]
+
+
+def test_the_question_helper_gives_the_dish_price_range(db, seeded):
+    from app.services import notes, retrieval
+
+    _tea(db)
+    question = "berry tea sell price"
+    reply = notes.answer(db, question, "eng", retrieval.ranked(db, question, "eng"))
+    assert reply is not None
+    assert "Lowest sell price: 12" in reply and "Highest sell price: 27" in reply
+    assert ": 10" not in reply

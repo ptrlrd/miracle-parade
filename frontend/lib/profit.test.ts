@@ -110,6 +110,8 @@ function recipe(id: string, name: string, patch: Partial<Recipe> = {}): Recipe {
 }
 
 const TEA = recipe("2010024", "Fruit Tea");
+const SOUP = recipe("2010027", "Fish Soup");
+const OLD_SOUP = recipe("2010028", "Placeholder Soup");
 const FEAST = recipe("2040020", "Miracle Feast Stew");
 const UNPRICED_DISH = recipe("2019999", "Burnt Mess");
 const BENCH_CARD = recipe("111101", "Inspo Card: DIY Bench", {
@@ -124,7 +126,12 @@ const COOKING: DataTable = {
       id: "dishes",
       title: { eng: "All dishes" },
       columns: [],
-      rows: [{ dish: [{ ref: TEA.id, name: TEA.name }], price: 10 }],
+      rows: [
+        { dish: [{ ref: TEA.id, name: TEA.name }], priceLow: 4, priceHigh: 30 },
+        { dish: [{ ref: SOUP.id, name: SOUP.name }], priceLow: 28 },
+        { dish: [{ ref: OLD_SOUP.id, name: OLD_SOUP.name }], price: 10 },
+        { dish: [{ ref: FEAST.id, name: FEAST.name }], priceLow: 200, priceHigh: 200 },
+      ],
     },
     {
       id: "miracle-feasts",
@@ -140,7 +147,7 @@ const items = buildSellables({
   crops: [TOMATO, BLUEBERRY],
   forage: [WHEAT, STONE, MYSTERY],
   furniture: [BENCH],
-  recipes: [TEA, FEAST, UNPRICED_DISH, BENCH_CARD],
+  recipes: [TEA, SOUP, OLD_SOUP, FEAST, UNPRICED_DISH, BENCH_CARD],
   cooking: COOKING,
   locale: "eng",
 });
@@ -159,8 +166,9 @@ describe("reading sell prices", () => {
   it("takes dish prices from the cooking table", () => {
     expect(dishPrices(COOKING)).toEqual(
       new Map([
-        [TEA.id, 10],
-        [FEAST.id, 200],
+        [FEAST.id, { low: 200, high: 200, fixed: true }],
+        [TEA.id, { low: 4, high: 30, fixed: false }],
+        [SOUP.id, { low: 28, fixed: false }],
       ]),
     );
     expect(dishPrices(null).size).toBe(0);
@@ -181,8 +189,11 @@ describe("reading sell prices", () => {
     expect(item("120208").market).toBeUndefined();
     expect(item("30215")).toMatchObject({ category: "crop", kind: "forage", market: true });
     expect(item("30128")).toMatchObject({ category: "forage", price: 3 });
-    expect(item("2010024")).toMatchObject({ category: "dish", price: 10 });
-    expect(item("2040020").price).toBe(200);
+    expect(item("2010024")).toMatchObject({ category: "dish", range: { low: 4, high: 30 } });
+    expect(item("2010024").price).toBeUndefined();
+    expect(item("2010027").range).toEqual({ low: 28 });
+    expect(item("2040020")).toMatchObject({ price: 200 });
+    expect(item("2040020").range).toBeUndefined();
     expect(item("1101")).toMatchObject({ category: "furniture", price: 12 });
     expect(catalog.has("111101")).toBe(false);
   });
@@ -190,6 +201,7 @@ describe("reading sell prices", () => {
   it("keeps a missing price missing instead of zero", () => {
     expect("price" in item("30999")).toBe(false);
     expect("price" in item("2019999")).toBe(false);
+    expect("price" in item("2010028") || "range" in item("2010028")).toBe(false);
   });
 
   it("names items in the visitor's language", () => {
@@ -260,6 +272,30 @@ describe("pricing a sale", () => {
     expect(summary.rows).toHaveLength(2);
     expect(summary.rows[0].total).toBeUndefined();
     expect(summary.rows[0].unit).toBeUndefined();
+  });
+
+  it("counts dishes as the range their ingredients give", () => {
+    const summary = summarizeSale(
+      sale([
+        { key: "2010024", qty: 2, stars: 1 },
+        { key: "30128", qty: 1, stars: 1 },
+      ]),
+      catalog,
+    );
+    expect(summary.total).toBe(3);
+    expect(summary.range).toEqual({ low: 8, high: 60 });
+    expect(summary.rangePieces).toBe(2);
+    expect(summary.unknownPieces).toBe(0);
+    expect(summary.rows[0]).toMatchObject({ range: { low: 8, high: 60 } });
+    expect(summary.rows[0].total).toBeUndefined();
+    const open = summarizeSale(
+      sale([
+        { key: "2010024", qty: 1, stars: 1 },
+        { key: "2010027", qty: 3, stars: 1 },
+      ]),
+      catalog,
+    );
+    expect(open.range).toEqual({ low: 88 });
   });
 });
 
