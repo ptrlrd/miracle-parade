@@ -1316,7 +1316,7 @@
     },
     "dishPriceLow": "Niedrigster Verkaufspreis",
     "dishPriceHigh": "Höchster Verkaufspreis",
-    "dishPriceNote": "Ein gekochtes Gericht bringt ungefähr die Summe der Verkaufspreise seiner Zutaten. Jedes Gericht zeigt deshalb die niedrigste und die höchste Summe für die Zutaten, die das Wiki aufführt, ohne den Übungsbonus. Wunderfestmahle haben einen festen Preis."
+    "dishPriceNote": "Ein gekochtes Gericht bringt ungefähr die Summe der Verkaufspreise seiner Zutaten. Jedes Gericht zeigt deshalb die niedrigste und die höchste Summe, von normalen bis zu üppigen Zutaten, ohne den Übungsbonus. Wunderfestmahle haben einen festen Preis."
   },
   "install": {
     "title": "Hol dir Miracle Parade auf deinen Startbildschirm",
@@ -1958,7 +1958,7 @@
     "priceRange": "{low} bis {high}",
     "about": "etwa {price}",
     "orMore": "{price} oder mehr",
-    "dishNote": "Gerichte bringen ungefähr die Summe der Verkaufspreise ihrer Zutaten. Jedes zählt deshalb als Spanne, von den günstigsten bis zu den teuersten Zutaten, die das Wiki aufführt.",
+    "dishNote": "Gerichte bringen ungefähr die Summe der Verkaufspreise ihrer Zutaten. Jedes zählt deshalb als Spanne, von normalen bis zu üppigen Zutaten.",
     "stars": "{count, plural, one {# Stern} other {# Sterne}}",
     "starsFor": "Sterne von {name}",
     "quantity": "Anzahl von {name}",
@@ -2761,9 +2761,9 @@
     "obtained": "Das Rezept bekommst du hier: {source}.",
     "priceBonus": "Mit wachsender Übung bei diesem Gericht steigt der Verkaufspreis um bis zu {bonus} %.",
     "topPrice": "{low}–{high} bei höchster Übung (+{bonus} %)",
-    "priceRange": "Es bringt etwa {min} bis {max} {currency}, je nach Zutaten: ungefähr die Summe ihrer Verkaufspreise.",
+    "priceRange": "Mit normalen bis üppigen Zutaten bringt es etwa {min} bis {max} {currency}: ungefähr die Summe ihrer Verkaufspreise.",
     "priceExact": "Es bringt etwa {price} {currency}: ungefähr die Summe der Verkaufspreise seiner Zutaten.",
-    "priceListed": "Mit den Zutaten, die das Wiki aufführt, bringt es etwa {min} bis {max} {currency}: ungefähr die Summe ihrer Verkaufspreise. Zutaten, die das Wiki noch nicht aufführt, können das ändern.",
+    "priceListed": "Mit den normalen bis üppigen Zutaten, die das Wiki aufführt, bringt es etwa {min} bis {max} {currency}: ungefähr die Summe ihrer Verkaufspreise. Zutaten, die das Wiki noch nicht aufführt, können das ändern.",
     "priceFrom": "Es bringt ungefähr die Summe der Verkaufspreise seiner Zutaten: mit den Zutaten, die das Wiki aufführt, {min} {currency} oder mehr.",
     "priceOpen": "Es bringt ungefähr die Summe der Verkaufspreise seiner Zutaten, der Preis hängt also davon ab, womit du es kochst.",
     "lovedBy": "Als Geschenk geliebt von {neighbors}.",

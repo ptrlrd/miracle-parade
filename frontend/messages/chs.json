@@ -1316,7 +1316,7 @@
     },
     "dishPriceLow": "最低售价",
     "dishPriceHigh": "最高售价",
-    "dishPriceNote": "做好的菜肴售价大致等于所用食材的售价之和，所以每道菜显示的是用维基列出的食材时的最低和最高总和，未计熟练度加成。奇迹盛宴的售价是固定的。"
+    "dishPriceNote": "做好的菜肴售价大致等于所用食材的售价之和，所以每道菜显示的是从普通到丰硕食材的最低和最高总和，未计熟练度加成。奇迹盛宴的售价是固定的。"
   },
   "install": {
     "title": "把 Miracle Parade 放到主屏幕上",
@@ -1958,7 +1958,7 @@
     "priceRange": "{low} 至 {high}",
     "about": "约 {price}",
     "orMore": "{price} 以上",
-    "dishNote": "菜肴的售价大致等于所用食材的售价之和，所以每道菜按一个范围计算：从维基列出的最便宜食材到最贵食材。",
+    "dishNote": "菜肴的售价大致等于所用食材的售价之和，所以每道菜按一个范围计算：从普通食材到丰硕食材。",
     "stars": "{count, plural, other {# 星}}",
     "starsFor": "{name}的星级",
     "quantity": "{name}的数量",
@@ -2761,9 +2761,9 @@
     "obtained": "配方来自{source}。",
     "priceBonus": "随着这道菜的熟练度提升，售价最多提高{bonus}%。",
     "topPrice": "熟练度最高时 {low}–{high}（+{bonus}%）",
-    "priceRange": "售价约为 {min} 至 {max} {currency}，取决于你使用的食材：大致等于这些食材的售价之和。",
+    "priceRange": "使用普通到丰硕食材时，售价约为 {min} 至 {max} {currency}：大致等于这些食材的售价之和。",
     "priceExact": "售价约为 {price} {currency}：大致等于所用食材的售价之和。",
-    "priceListed": "使用维基列出的食材时，售价约为 {min} 至 {max} {currency}：大致等于这些食材的售价之和。维基尚未列出的食材可能会改变这个范围。",
+    "priceListed": "使用维基列出的普通到丰硕食材时，售价约为 {min} 至 {max} {currency}：大致等于这些食材的售价之和。维基尚未列出的食材可能会改变这个范围。",
     "priceFrom": "售价大致等于所用食材的售价之和：使用维基列出的食材时，至少 {min} {currency}。",
     "priceOpen": "售价大致等于所用食材的售价之和，所以价格取决于你用什么来烹饪。",
     "lovedBy": "{neighbors}很喜欢收到它。",

@@ -1316,7 +1316,7 @@
     },
     "dishPriceLow": "En düşük satış fiyatı",
     "dishPriceHigh": "En yüksek satış fiyatı",
-    "dishPriceNote": "Pişmiş bir yemek kabaca malzemelerinin satış fiyatlarının toplamı kadar eder. Bu yüzden her yemekte, vikinin listelediği malzemelerle en düşük ve en yüksek toplam, ustalık bonusu hariç gösterilir. Mucizevi Şölenlerin fiyatı sabittir."
+    "dishPriceNote": "Pişmiş bir yemek kabaca malzemelerinin satış fiyatlarının toplamı kadar eder. Bu yüzden her yemekte, normal ile Dolgun arası malzemelerle en düşük ve en yüksek toplam, ustalık bonusu hariç gösterilir. Mucizevi Şölenlerin fiyatı sabittir."
   },
   "install": {
     "title": "Miracle Parade ana ekranında dursun",
@@ -1958,7 +1958,7 @@
     "priceRange": "{low} - {high}",
     "about": "yaklaşık {price}",
     "orMore": "{price} veya daha fazla",
-    "dishNote": "Yemekler kabaca malzemelerinin satış fiyatlarının toplamı kadar eder. Bu yüzden her yemek, vikinin listelediği en ucuz malzemelerden en pahalılarına kadar bir aralık olarak sayılır.",
+    "dishNote": "Yemekler kabaca malzemelerinin satış fiyatlarının toplamı kadar eder. Bu yüzden her yemek, normal ile Dolgun arası malzemelerle bir aralık olarak sayılır.",
     "stars": "{count, plural, other {# yıldız}}",
     "starsFor": "{name} için yıldız sayısı",
     "quantity": "{name} adedi",
@@ -2761,9 +2761,9 @@
     "obtained": "Tarif şuradan alınır: {source}.",
     "priceBonus": "Yemekteki ustalığın arttıkça satış fiyatı en fazla %{bonus} yükselir.",
     "topPrice": "En yüksek ustalıkta {low}–{high} (+%{bonus})",
-    "priceRange": "Kullandığın malzemelere göre yaklaşık {min} - {max} {currency} eder: kabaca malzemelerin satış fiyatlarının toplamı.",
+    "priceRange": "Normal ile Dolgun arası malzemelerle yaklaşık {min} - {max} {currency} eder: kabaca malzemelerin satış fiyatlarının toplamı.",
     "priceExact": "Yaklaşık {price} {currency} eder: kabaca malzemelerinin satış fiyatlarının toplamı.",
-    "priceListed": "Vikinin listelediği malzemelerle yaklaşık {min} - {max} {currency} eder: kabaca satış fiyatlarının toplamı. Vikinin henüz listelemediği malzemeler bunu değiştirebilir.",
+    "priceListed": "Vikinin listelediği normal ile Dolgun arası malzemelerle yaklaşık {min} - {max} {currency} eder: kabaca satış fiyatlarının toplamı. Vikinin henüz listelemediği malzemeler bunu değiştirebilir.",
     "priceFrom": "Kabaca malzemelerinin satış fiyatlarının toplamı kadar eder: vikinin listelediği malzemelerle {min} {currency} veya daha fazla.",
     "priceOpen": "Kabaca malzemelerinin satış fiyatlarının toplamı kadar eder, yani fiyat neyle pişirdiğine bağlıdır.",
     "lovedBy": "Hediye olarak bayılanlar: {neighbors}.",

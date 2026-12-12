@@ -1316,7 +1316,7 @@
     },
     "dishPriceLow": "Prezzo di vendita minimo",
     "dishPriceHigh": "Prezzo di vendita massimo",
-    "dishPriceNote": "Un piatto cucinato si vende più o meno alla somma dei prezzi di vendita dei suoi ingredienti, quindi ogni piatto mostra la somma più bassa e più alta per gli ingredienti elencati nella wiki, senza il bonus di padronanza. I Banchetti miracolosi hanno un prezzo fisso."
+    "dishPriceNote": "Un piatto cucinato si vende più o meno alla somma dei prezzi di vendita dei suoi ingredienti, quindi ogni piatto mostra la somma più bassa e più alta, dagli ingredienti normali a quelli rigogliosi, senza il bonus di padronanza. I Banchetti miracolosi hanno un prezzo fisso."
   },
   "install": {
     "title": "Tieni Miracle Parade nella schermata Home",
@@ -1958,7 +1958,7 @@
     "priceRange": "Da {low} a {high}",
     "about": "circa {price}",
     "orMore": "{price} o più",
-    "dishNote": "I piatti si vendono più o meno alla somma dei prezzi di vendita dei loro ingredienti, quindi ognuno conta come un intervallo, dagli ingredienti più economici a quelli più cari elencati nella wiki.",
+    "dishNote": "I piatti si vendono più o meno alla somma dei prezzi di vendita dei loro ingredienti, quindi ognuno conta come un intervallo, dagli ingredienti normali a quelli rigogliosi.",
     "stars": "{count, plural, one {# stella} other {# stelle}}",
     "starsFor": "Stelle di {name}",
     "quantity": "Quantità di {name}",
@@ -2761,9 +2761,9 @@
     "obtained": "La ricetta si ottiene qui: {source}.",
     "priceBonus": "Il prezzo di vendita sale fino al {bonus}% man mano che padroneggi il piatto.",
     "topPrice": "{low}–{high} alla massima competenza (+{bonus}%)",
-    "priceRange": "Si vende a circa {min}-{max} {currency}, a seconda degli ingredienti che usi: più o meno la somma dei loro prezzi di vendita.",
+    "priceRange": "Con ingredienti da normali a rigogliosi si vende a circa {min}-{max} {currency}: più o meno la somma dei loro prezzi di vendita.",
     "priceExact": "Si vende a circa {price} {currency}: più o meno la somma dei prezzi di vendita dei suoi ingredienti.",
-    "priceListed": "Con gli ingredienti elencati nella wiki si vende a circa {min}-{max} {currency}: più o meno la somma dei loro prezzi di vendita. Gli ingredienti che la wiki non elenca ancora possono cambiarlo.",
+    "priceListed": "Con gli ingredienti da normali a rigogliosi elencati nella wiki si vende a circa {min}-{max} {currency}: più o meno la somma dei loro prezzi di vendita. Gli ingredienti che la wiki non elenca ancora possono cambiarlo.",
     "priceFrom": "Si vende a più o meno la somma dei prezzi di vendita dei suoi ingredienti: {min} {currency} o più con gli ingredienti elencati nella wiki.",
     "priceOpen": "Si vende a più o meno la somma dei prezzi di vendita dei suoi ingredienti, quindi il prezzo dipende da cosa usi per cucinarlo.",
     "lovedBy": "Regalo adorato da {neighbors}.",
