@@ -25,6 +25,7 @@ TOOLS: list[dict[str, Any]] = json.loads(
 HELLO: dict[str, str] = SHARED["hello"]
 DEFAULT_LOCALE = "eng"
 USED_IN_SHOWN = 12
+SEARCH_VERSION = 2
 GUIDE_PASSAGES = 60
 PASSAGE_MIN = 40
 TABLE_RULE = re.compile(r"^[\s|:-]+$")
