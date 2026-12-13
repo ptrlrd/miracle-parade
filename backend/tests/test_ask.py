@@ -2102,8 +2102,9 @@ def test_the_log_keeps_site_and_discord_questions_apart(
     monkeypatch.setattr(get_settings(), "ask_cooldown", 0)
     put(anon, "mochi birthday")
     bot = make_bot(name="mobai")
-    ask_as(bot, KOI, asker="111")
-    ask_as(bot, "capital of France", asker="111", lang="jpn")
+    asker = "402917358816665601"
+    ask_as(bot, KOI, asker=asker)
+    ask_as(bot, "capital of France", asker=asker, lang="jpn")
     rows = db.scalars(select(AskLog).order_by(AskLog.asked_at)).all()
     assert [(row.question, row.source) for row in rows] == [
         ("mochi birthday", "site"),
@@ -2111,7 +2112,7 @@ def test_the_log_keeps_site_and_discord_questions_apart(
         ("capital of France", "discord"),
     ]
     for row in rows:
-        assert "111" not in " ".join(str(value) for value in vars(row).values())
+        assert asker not in " ".join(str(value) for value in vars(row).values())
 
     admin = login("admin")
     site = admin.get(f"{URL}/log", params={"days": 1}).json()
