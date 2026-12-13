@@ -22,7 +22,7 @@ import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { rarityTier } from "@/lib/rarity";
 import { typeWithClass } from "@/lib/creature-class";
-import { entityHref, KIND_SEGMENT, kindHref, sectionTitleKey } from "@/lib/entity-links";
+import { entityHref, KIND_SEGMENT, sectionTitleKey, entitySegment } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
 import { artSource } from "@/lib/placeholder-art";
 import {
@@ -79,7 +79,7 @@ export function Crumbs({ entity }: { entity: Entity }) {
   const t = useTranslations();
   const s = useDetailStrings();
   const type = useTypeLabel(entity);
-  const segment = KIND_SEGMENT[entity.kind];
+  const segment = entitySegment(entity);
   const crumb = "link inline-flex min-h-9 items-center";
   const sep = (
     <li aria-hidden className="shrink-0 text-muted">
@@ -96,7 +96,7 @@ export function Crumbs({ entity }: { entity: Entity }) {
         </li>
         {sep}
         <li className="shrink-0">
-          <Link href={kindHref(entity.kind)} className={crumb}>
+          <Link href={`/${segment}`} className={crumb}>
             {t(sectionTitleKey(segment))}
           </Link>
         </li>

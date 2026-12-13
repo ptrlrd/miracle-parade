@@ -504,6 +504,7 @@
     "foundNote": "{count}개 발견",
     "tileBlurb": {
       "neighbors": "선물, 생일",
+      "npcs": "바자회, 스토리",
       "gallery": "물고기, 곤충, 작물",
       "furniture": "세트, 크기",
       "clothing": "상의, 모자, 신발",
@@ -601,6 +602,11 @@
         "noun": "이웃",
         "intro": "내 플래닛으로 이사 올 수 있는 모든 이웃: 생일, 좋아하는 선물과 싫어하는 선물, 성우, 일과, 친밀도 보상을 정리했습니다.",
         "searchPlaceholder": "이웃 검색"
+      },
+      "npcs": {
+        "noun": "NPC",
+        "intro": "은하 바자회의 진행자와 상인, 이웃 스토리에서 만나는 캐릭터들: 어떤 인물인지, 어디서 만날 수 있는지 정리했어요.",
+        "searchPlaceholder": "NPC 검색"
       },
       "gallery": {
         "noun": "항목",

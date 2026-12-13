@@ -504,6 +504,7 @@
     "foundNote": "Đã tìm thấy {count}",
     "tileBlurb": {
       "neighbors": "quà tặng, sinh nhật",
+      "npcs": "Chợ, câu chuyện",
       "gallery": "cá, côn trùng, cây trồng",
       "furniture": "bộ, kích thước",
       "clothing": "áo, mũ, giày",
@@ -601,6 +602,11 @@
         "noun": "hàng xóm",
         "intro": "Mọi hàng xóm có thể chuyển đến hành tinh của bạn: sinh nhật, quà họ yêu thích và không thích, diễn viên lồng tiếng, lịch sinh hoạt và phần thưởng thân thiết.",
         "searchPlaceholder": "Tìm hàng xóm"
+      },
+      "npcs": {
+        "noun": "NPC",
+        "intro": "Người dẫn chương trình, chủ quầy ở Chợ Thiên Hà và các nhân vật gặp trong câu chuyện hàng xóm: họ là ai và tìm họ ở đâu.",
+        "searchPlaceholder": "Tìm NPC"
       },
       "gallery": {
         "noun": "mục",

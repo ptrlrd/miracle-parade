@@ -504,6 +504,7 @@
     "foundNote": "{count} bulundu",
     "tileBlurb": {
       "neighbors": "hediyeler, doğum günleri",
+      "npcs": "Pazar, hikâyeler",
       "gallery": "balıklar, böcekler, mahsuller",
       "furniture": "setler, boyutlar",
       "clothing": "üst giyim, şapka, ayakkabı",
@@ -601,6 +602,11 @@
         "noun": "komşu",
         "intro": "Gezegenine taşınabilen tüm komşular: doğum günleri, bayıldıkları ve sevmedikleri hediyeler, seslendirmenler, günlük rutinler ve arkadaşlık ödülleri.",
         "searchPlaceholder": "Komşu ara"
+      },
+      "npcs": {
+        "noun": "NPC'ler",
+        "intro": "Galaktik Pazar'ın sunucuları, satıcıları ve komşu hikâyelerinde tanıştığın karakterler: kim olduklarını ve nerede bulunduklarını gör.",
+        "searchPlaceholder": "NPC ara"
       },
       "gallery": {
         "noun": "kayıt",

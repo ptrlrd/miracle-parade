@@ -504,6 +504,7 @@
     "foundNote": "{count} encontrados",
     "tileBlurb": {
       "neighbors": "regalos, cumpleaños",
+      "npcs": "Bazar, historias",
       "gallery": "peces, insectos, cultivos",
       "furniture": "conjuntos, tamaños",
       "clothing": "prendas, sombreros, calzado",
@@ -601,6 +602,11 @@
         "noun": "vecinos",
         "intro": "Todos los vecinos que pueden mudarse a tu planeta: cumpleaños, los regalos que les encantan y los que no les gustan, actores de voz, rutinas y recompensas de amistad.",
         "searchPlaceholder": "Buscar vecinos"
+      },
+      "npcs": {
+        "noun": "PNJ",
+        "intro": "Los anfitriones y tenderos del Bazar galáctico y los personajes de las historias de vecinos: quiénes son y dónde encontrarlos.",
+        "searchPlaceholder": "Buscar PNJ"
       },
       "gallery": {
         "noun": "entradas",

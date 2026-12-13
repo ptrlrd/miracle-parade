@@ -3,6 +3,7 @@ import type { EntityKind } from "@/types/game-data";
 
 export const ROUTE_SEGMENTS = [
   "neighbors",
+  "npcs",
   "gallery",
   "furniture",
   "clothing",
@@ -46,6 +47,7 @@ export const KIND_SEGMENT: Record<EntityKind, RouteSegment> = {
 
 export const SEGMENT_KINDS: Record<RouteSegment, EntityKind[]> = {
   neighbors: ["neighbor"],
+  npcs: ["neighbor"],
   gallery: ["critter", "crop", "forage"],
   furniture: ["furniture"],
   clothing: ["clothing"],
@@ -108,7 +110,19 @@ export const UNCOLLECTED_SEGMENTS: readonly RouteSegment[] = [
 export const UNCOLLECTED_KINDS: readonly EntityKind[] = UNCOLLECTED_SEGMENTS.flatMap(
   (segment) => SEGMENT_KINDS[segment],
 );
-export const UNTRACKED_SEGMENTS: readonly RouteSegment[] = ["starsea", ...UNCOLLECTED_SEGMENTS];
+export const UNFOUND_SEGMENTS: readonly RouteSegment[] = [...UNCOLLECTED_SEGMENTS, "npcs"];
+export const UNTRACKED_SEGMENTS: readonly RouteSegment[] = ["starsea", "npcs", ...UNCOLLECTED_SEGMENTS];
+
+export function entitySegment(entity: { kind: EntityKind; role?: string }): RouteSegment {
+  return entity.kind === "neighbor" && entity.role === "npc" ? "npcs" : KIND_SEGMENT[entity.kind];
+}
+
+export function inSegment(segment: RouteSegment, entity: { kind: string; role?: string }): boolean {
+  if (entity.kind !== "neighbor") return true;
+  if (segment === "npcs") return entity.role === "npc";
+  if (segment === "neighbors") return entity.role !== "npc";
+  return true;
+}
 
 export function sectionTitleKey(segment: RouteSegment): `nav.${RouteSegment}` {
   return `nav.${segment}`;
@@ -128,6 +142,7 @@ export function entityHref(entity: PageLink): string {
 
 export const SECTION_LETTER: Record<RouteSegment, string> = {
   neighbors: "N",
+  npcs: "P",
   gallery: "G",
   furniture: "F",
   clothing: "C",
@@ -152,7 +167,7 @@ export function catalogCode(entity: { kind: EntityKind; catalogNo: number }): st
 
 export const NAV_SECTIONS = [
   { key: "neighbors", href: "/neighbors" },
-  { key: "npcs", href: "/neighbors?type=npc" },
+  { key: "npcs", href: "/npcs" },
   { key: "gallery", href: "/gallery" },
   { key: "furniture", href: "/furniture" },
   { key: "furniture-sets", href: "/furniture-sets" },

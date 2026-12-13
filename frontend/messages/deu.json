@@ -504,6 +504,7 @@
     "foundNote": "{count} gefunden",
     "tileBlurb": {
       "neighbors": "Geschenke, Geburtstage",
+      "npcs": "Basar, Geschichten",
       "gallery": "Fische, Insekten, Feldfrüchte",
       "furniture": "Sets, Größen",
       "clothing": "Oberteile, Hüte, Schuhe",
@@ -601,6 +602,11 @@
         "noun": "Nachbarn",
         "intro": "Alle Nachbarn, die auf deinen Planeten ziehen können: Geburtstage, Geschenke, die sie lieben oder nicht mögen, Synchronsprecher, Tagesabläufe und Freundschaftsbelohnungen.",
         "searchPlaceholder": "Nachbarn suchen"
+      },
+      "npcs": {
+        "noun": "NPCs",
+        "intro": "Die Gastgeber und Händler des Galaktischen Basars und die Figuren aus den Nachbargeschichten: wer sie sind und wo du sie findest.",
+        "searchPlaceholder": "NPCs suchen"
       },
       "gallery": {
         "noun": "Einträge",

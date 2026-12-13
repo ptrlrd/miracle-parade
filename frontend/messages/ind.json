@@ -504,6 +504,7 @@
     "foundNote": "{count} ditemukan",
     "tileBlurb": {
       "neighbors": "hadiah, ulang tahun",
+      "npcs": "Bazar, cerita",
       "gallery": "ikan, serangga, tanaman panen",
       "furniture": "set, ukuran",
       "clothing": "atasan, topi, sepatu",
@@ -601,6 +602,11 @@
         "noun": "Tetangga",
         "intro": "Semua Tetangga yang bisa pindah ke planetmu: ulang tahun, hadiah yang mereka sukai dan benci, pengisi suara, rutinitas, dan hadiah persahabatan.",
         "searchPlaceholder": "Cari Tetangga"
+      },
+      "npcs": {
+        "noun": "NPC",
+        "intro": "Para pembawa acara dan pedagang di Bazar Galaksi serta tokoh dalam cerita tetangga: siapa mereka dan di mana menemukannya.",
+        "searchPlaceholder": "Cari NPC"
       },
       "gallery": {
         "noun": "entri",

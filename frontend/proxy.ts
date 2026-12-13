@@ -12,6 +12,7 @@ const REWRITTEN = "x-mp-rewritten";
 
 const DETAIL_SEGMENTS = [...ROUTE_SEGMENTS, "guides", "news"] as const;
 type DetailSegment = (typeof DETAIL_SEGMENTS)[number];
+const NPC_DETAIL = /^\/npcs\/([^/]+)\/?$/;
 const DETAIL = new RegExp(`^/(${DETAIL_SEGMENTS.join("|")})/([^/]+)/?$`);
 const SYSTEM = /^\/systems\/([^/]+)\/?$/;
 const COMMUNITY = new RegExp(`^${COMMUNITY_ROOT}/([^/]+)(?:/([^/]+))?/?$`);
@@ -27,6 +28,13 @@ export async function proxy(req: NextRequest) {
   }
   const locale = isLocale(first) ? first : DEFAULT_LOCALE;
   const path = isLocale(first) ? pathname.slice(first.length + 1) || "/" : pathname;
+
+  const npc = NPC_DETAIL.exec(path);
+  if (npc) {
+    const url = req.nextUrl.clone();
+    url.pathname = `${isLocale(first) ? `/${first}` : ""}/neighbors/${npc[1]}`;
+    return NextResponse.redirect(url, 308);
+  }
 
   const detail = DETAIL.exec(path);
   if (detail && !(await hasEntityPage(detail[1] as DetailSegment, safeDecode(detail[2])))) {

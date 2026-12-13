@@ -28,7 +28,7 @@ import {
 } from "@/app/components/ui";
 import { HTML_LANG } from "@/i18n/locales";
 import { cn } from "@/lib/cn";
-import { UNCOLLECTED_SEGMENTS } from "@/lib/entity-links";
+import { UNFOUND_SEGMENTS } from "@/lib/entity-links";
 import { BrowseGrid, BrowseTable } from "./BrowseResults";
 import { FacetPanel } from "./FacetPanel";
 import { HoverPreview, LinkPreviewContext, useHoverPreview } from "./HoverPreview";
@@ -242,7 +242,7 @@ function BrowseView({
           </div>
           <p role="status" className="flex shrink-0 flex-wrap items-center gap-1.5 text-small">
             <Badge className="px-2.5 py-0.5 text-small">{countText}</Badge>
-            {!UNCOLLECTED_SEGMENTS.includes(config.segment) && (
+            {!UNFOUND_SEGMENTS.includes(config.segment) && (
               <Badge className="px-2.5 py-0.5 text-small">
                 <FoundCount ids={shownIds} /> {plate("foundLabel")}
               </Badge>

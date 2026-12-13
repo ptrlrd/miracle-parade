@@ -504,6 +504,7 @@
     "foundNote": "{count} trouvés",
     "tileBlurb": {
       "neighbors": "cadeaux, anniversaires",
+      "npcs": "Bazar, histoires",
       "gallery": "poissons, insectes, cultures",
       "furniture": "ensembles, tailles",
       "clothing": "hauts, chapeaux, chaussures",
@@ -601,6 +602,11 @@
         "noun": "voisins",
         "intro": "Tous les voisins qui peuvent emménager sur ta planète : anniversaires, cadeaux qu'ils adorent ou n'aiment pas, comédiens de doublage, routines et récompenses d'amitié.",
         "searchPlaceholder": "Rechercher des voisins"
+      },
+      "npcs": {
+        "noun": "PNJ",
+        "intro": "Les animateurs et marchands du Bazar galactique et les personnages des histoires de voisins : qui ils sont et où les trouver.",
+        "searchPlaceholder": "Rechercher des PNJ"
       },
       "gallery": {
         "noun": "entrées",

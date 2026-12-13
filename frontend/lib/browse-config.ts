@@ -25,7 +25,6 @@ import {
   FURNITURE_CATEGORIES,
   GALAXIES,
   ISLET_TYPES,
-  NEIGHBOR_ROLES,
   ITEM_CATEGORIES,
   RARITIES,
   SEASONS,
@@ -208,12 +207,6 @@ const neighbors: DirectoryDef<Neighbor> = {
   segment: "neighbors",
   facets: [
     {
-      key: "type",
-      label: "type",
-      options: (ctx) => NEIGHBOR_ROLES.map((role) => ({ value: role, label: ctx.t(`neighborRole.${role}`) })),
-      values: (n) => [n.role ?? "neighbor"],
-    },
-    {
       key: "galaxy",
       label: "galaxy",
       options: (ctx) => GALAXIES.map((g) => ({ value: g, label: ctx.t(`galaxy.${g}`) })),
@@ -231,11 +224,6 @@ const neighbors: DirectoryDef<Neighbor> = {
     },
   ],
   fields: [
-    {
-      key: "type",
-      label: "type",
-      value: (n, ctx) => tags(ctx.t(`neighborRole.${n.role ?? "neighbor"}`)),
-    },
     {
       key: "pronouns",
       label: "pronouns",
@@ -271,7 +259,7 @@ const neighbors: DirectoryDef<Neighbor> = {
   sorts: [{ key: "birthday", label: "sortBirthday", field: "birthday", dir: "asc" }],
   plate: [{ left: ["birthday"] }, { left: ["loved"], draw: "gift" }],
   preview: {
-    tags: ["type", "galaxy", "pronouns"],
+    tags: ["galaxy", "pronouns"],
     facts: ["birthday", "loved", "liked", "disliked", "unlock"],
   },
   columns: [
@@ -281,6 +269,20 @@ const neighbors: DirectoryDef<Neighbor> = {
     { field: "liked", stack: true, wideOnly: true },
   ],
   keywords: (n, ctx) => (n.galaxy?.value ? [ctx.t(`galaxy.${n.galaxy.value}`)] : []),
+};
+
+const NPC_FIELDS = new Set(["pronouns", "birthday"]);
+
+const npcs: DirectoryDef<Neighbor> = {
+  segment: "npcs",
+  facets: [],
+  fields: neighbors.fields.filter((field) => NPC_FIELDS.has(field.key)),
+  sortValues: neighbors.sortValues,
+  sorts: neighbors.sorts,
+  plate: [{ left: ["birthday"] }],
+  preview: { tags: ["pronouns"], facts: ["birthday"] },
+  columns: [{ field: "pronouns" }, { field: "birthday", sortField: "birthday" }],
+  keywords: () => [],
 };
 
 function galleryType(e: GalleryEntity): GalleryType {
@@ -1021,10 +1023,12 @@ export interface DirectoryEntities {
   "outfit-sets": OutfitSet;
   items: Item;
   islets: Islet;
+  npcs: Neighbor;
 }
 
 export const DIRECTORIES: { [S in RouteSegment]: DirectoryDef<DirectoryEntities[S]> } = {
   neighbors,
+  npcs,
   gallery,
   furniture,
   clothing,
