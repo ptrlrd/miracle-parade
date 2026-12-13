@@ -737,6 +737,7 @@
     "foundNote": "{count} found",
     "tileBlurb": {
       "neighbors": "gifts, birthdays",
+      "npcs": "Bazaar, stories",
       "gallery": "fish, bugs, crops",
       "furniture": "sets, sizes",
       "clothing": "tops, hats, shoes",
@@ -834,6 +835,11 @@
         "noun": "neighbors",
         "intro": "Every neighbor who can move to your planet: birthdays, the gifts they love and dislike, voice actors, routines and friendship rewards.",
         "searchPlaceholder": "Search neighbors"
+      },
+      "npcs": {
+        "noun": "npcs",
+        "intro": "The Galactic Bazaar hosts, shopkeepers and characters you meet in Neighbor stories: who they are and where to find them.",
+        "searchPlaceholder": "Search NPCs"
       },
       "gallery": {
         "noun": "entries",

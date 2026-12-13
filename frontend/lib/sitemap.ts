@@ -10,6 +10,7 @@ export const URLS_PER_FILE = 40_000;
 export const STATIC_PATHS = [
   "/",
   "/neighbors",
+  "/npcs",
   "/gallery",
   "/furniture",
   "/clothing",

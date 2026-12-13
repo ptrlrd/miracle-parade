@@ -504,6 +504,7 @@
     "foundNote": "已找到 {count} 个",
     "tileBlurb": {
       "neighbors": "礼物、生日",
+      "npcs": "集市、故事",
       "gallery": "鱼、昆虫、作物",
       "furniture": "套组、尺寸",
       "clothing": "上装、帽子、鞋子",
@@ -601,6 +602,11 @@
         "noun": "位友邻",
         "intro": "所有能搬到你星球上的友邻：生日、喜爱和反感的礼物、配音演员、日常作息和亲密度奖励。",
         "searchPlaceholder": "搜索友邻"
+      },
+      "npcs": {
+        "noun": "NPC",
+        "intro": "银河集市的主持人、店主，以及在友邻故事中遇到的角色：他们是谁、在哪里能找到他们。",
+        "searchPlaceholder": "搜索NPC"
       },
       "gallery": {
         "noun": "个条目",

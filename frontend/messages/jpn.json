@@ -581,6 +581,7 @@
     "foundNote": "発見済み {count}",
     "tileBlurb": {
       "neighbors": "贈り物、誕生日",
+      "npcs": "バザール、ストーリー",
       "gallery": "魚、虫、作物",
       "furniture": "シリーズ、サイズ",
       "clothing": "トップス、ぼうし、くつ",
@@ -670,6 +671,11 @@
         "noun": "ご近所さん",
         "intro": "引っ越してくるご近所さんたち。誕生日と大好きな贈り物がわかります。",
         "searchPlaceholder": "ご近所さんを検索"
+      },
+      "npcs": {
+        "noun": "NPC",
+        "intro": "ギャラクシーバザールの司会者や店主、ご近所さんのストーリーで出会うキャラクターたち。どんな人で、どこで会えるかをまとめています。",
+        "searchPlaceholder": "NPCを検索"
       },
       "gallery": {
         "noun": "図鑑",

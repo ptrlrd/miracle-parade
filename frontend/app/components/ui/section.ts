@@ -2,6 +2,7 @@ import type { RouteSegment } from "@/lib/entity-links";
 
 export const SECTION_CLASS: Record<RouteSegment, string> = {
   neighbors: "section-neighbors",
+  npcs: "section-neighbors",
   gallery: "section-gallery",
   furniture: "section-furniture",
   clothing: "section-clothing",

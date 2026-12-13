@@ -120,7 +120,7 @@ function ArrowLink({ href, children }: { href: string; children: ReactNode }) {
 export default async function HomePage() {
   const [locale, t] = await Promise.all([getLocale(), getTranslations()]);
   const [
-    neighbors,
+    everyone,
     gallery,
     furniture,
     clothing,
@@ -177,9 +177,12 @@ export default async function HomePage() {
 
   const entries = await getTodayEntries(locale as Locale);
 
+  const neighbors = everyone.filter((person) => person.role !== "npc");
+  const npcs = everyone.filter((person) => person.role === "npc");
+
   const birthdayNeighbors: TodayNeighbor[] = (
     await Promise.all(
-      neighbors.map(async (neighbor) =>
+      everyone.map(async (neighbor) =>
         neighbor.birthday.value
           ? {
               art: artSource(neighbor),
@@ -198,6 +201,7 @@ export default async function HomePage() {
 
   const bySegment: Record<RouteSegment, Entity[]> = {
     neighbors,
+    npcs,
     gallery,
     furniture,
     clothing,

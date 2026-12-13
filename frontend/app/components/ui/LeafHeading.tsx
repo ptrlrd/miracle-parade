@@ -10,6 +10,7 @@ import {
   Sparkles,
   Store,
   Users,
+  UserRound,
   type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -17,6 +18,7 @@ import { TONE_CLASS, type LeafTone } from "./section";
 
 const TONE_ICON: Record<LeafTone, LucideIcon> = {
   neighbors: Users,
+  npcs: UserRound,
   gallery: Shapes,
   furniture: Armchair,
   clothing: Shirt,

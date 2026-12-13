@@ -504,6 +504,7 @@
     "foundNote": "{count} trovati",
     "tileBlurb": {
       "neighbors": "regali, compleanni",
+      "npcs": "Bazar, storie",
       "gallery": "pesci, insetti, colture",
       "furniture": "set, dimensioni",
       "clothing": "maglie, cappelli, scarpe",
@@ -601,6 +602,11 @@
         "noun": "vicini",
         "intro": "Tutti i vicini che possono trasferirsi sul tuo pianeta: compleanni, regali che adorano e che non gradiscono, doppiatori, abitudini e ricompense di amicizia.",
         "searchPlaceholder": "Cerca tra i vicini"
+      },
+      "npcs": {
+        "noun": "PNG",
+        "intro": "I presentatori e i venditori del Bazar galattico e i personaggi delle storie dei vicini: chi sono e dove trovarli.",
+        "searchPlaceholder": "Cerca PNG"
       },
       "gallery": {
         "noun": "voci",

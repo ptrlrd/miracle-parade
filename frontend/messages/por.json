@@ -504,6 +504,7 @@
     "foundNote": "{count} encontrados",
     "tileBlurb": {
       "neighbors": "presentes, aniversários",
+      "npcs": "Bazar, histórias",
       "gallery": "peixes, insetos, plantações",
       "furniture": "conjuntos, tamanhos",
       "clothing": "partes de cima, chapéus, sapatos",
@@ -601,6 +602,11 @@
         "noun": "vizinhos",
         "intro": "Todos os vizinhos que podem se mudar para o seu planeta: aniversários, os presentes que adoram e os que não curtem, dubladores, rotinas e recompensas de amizade.",
         "searchPlaceholder": "Buscar vizinhos"
+      },
+      "npcs": {
+        "noun": "NPCs",
+        "intro": "Os anfitriões e lojistas do Bazar Galáctico e os personagens das histórias dos vizinhos: quem são e onde encontrá-los.",
+        "searchPlaceholder": "Buscar NPCs"
       },
       "gallery": {
         "noun": "entradas",
