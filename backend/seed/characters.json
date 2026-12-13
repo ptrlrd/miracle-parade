@@ -69,7 +69,8 @@
               "eng": "Egg-shaped robot"
             }
           }
-        ]
+        ],
+        "role": "npc"
       }
     }
   ]

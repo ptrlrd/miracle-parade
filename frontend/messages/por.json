@@ -528,6 +528,7 @@
       "images": "Emojis, figurinhas, todos os ícones"
     },
     "neighborsAll": "Todos os {count} vizinhos",
+    "npcsAll": "Todos os {count} NPCs",
     "updatesTitle": "Mudanças recentes",
     "updatesEmpty": "Nenhuma mudança ainda.",
     "allChanges": "Histórico completo",

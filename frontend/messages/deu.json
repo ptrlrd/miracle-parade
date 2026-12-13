@@ -528,6 +528,7 @@
       "images": "Emojis, Sticker, alle Symbole"
     },
     "neighborsAll": "Alle {count} Nachbarn",
+    "npcsAll": "Alle {count} NPCs",
     "updatesTitle": "Letzte Änderungen",
     "updatesEmpty": "Noch keine Änderungen.",
     "allChanges": "Alle Änderungen",

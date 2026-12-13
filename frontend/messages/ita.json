@@ -528,6 +528,7 @@
       "images": "Emoji, sticker, tutte le icone"
     },
     "neighborsAll": "Tutti i {count} vicini",
+    "npcsAll": "Tutti i {count} PNG",
     "updatesTitle": "Modifiche recenti",
     "updatesEmpty": "Ancora nessuna modifica.",
     "allChanges": "Registro completo",

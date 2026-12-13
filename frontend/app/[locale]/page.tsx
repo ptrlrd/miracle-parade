@@ -444,6 +444,45 @@ export default async function HomePage() {
             </ul>
           </section>
 
+          {npcs.length > 0 && (
+            <section aria-labelledby="home-npcs" className="panel">
+              <LeafHeading
+                id="home-npcs"
+                title={t("nav.npcs")}
+                tone="neighbors"
+                action={
+                  <ArrowLink href="/npcs">
+                    {t("home.npcsAll", { count: npcs.length })}
+                  </ArrowLink>
+                }
+              />
+              <ul className="grid grid-cols-4 gap-x-2.5 gap-y-3 sm:grid-cols-8 lg:grid-cols-9">
+                {npcs.slice(0, NEIGHBOR_STRIP).map((neighbor, at) => (
+                  <li
+                    key={neighbor.id}
+                    className={
+                      at < NEIGHBOR_ROW ? "min-w-0" : "min-w-0 max-lg:hidden"
+                    }
+                  >
+                    <Link
+                      href={entityHref(neighbor)}
+                      className="group/folk block rounded-ctl text-center text-fine font-extrabold text-ink"
+                    >
+                      <IconTile
+                        entity={artSource(neighbor)}
+                        size="fill"
+                        className="mb-1"
+                      />
+                      <span className="block truncate group-hover/folk:underline">
+                        {localize(neighbor.name, locale)}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
           <div className="grid gap-4 sm:gap-5 lg:grid-cols-3">
             <div className="grid content-start gap-4 sm:gap-5">
               <section aria-labelledby="home-reset" className="panel">
