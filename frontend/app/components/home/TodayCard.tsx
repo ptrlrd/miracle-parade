@@ -9,6 +9,7 @@ import { cn } from "@/lib/cn";
 import { entityHref } from "@/lib/entity-links";
 import { ConditionControls, usePlanetConditions } from "./conditions";
 import MarketToday from "./MarketToday";
+import { usePhoneLayout } from "./phone-layout";
 import { outNow, type TodayEntry } from "./today";
 
 const ROW = 5;
@@ -21,6 +22,7 @@ export default function TodayCard({ entries }: TodayProps) {
   const hs = useTranslations("home");
   const uid = useId();
   const card = useHomeCard();
+  const phone = usePhoneLayout();
   const titles = { today: hs("todayTitle"), market: hs("marketTitle") };
   const state = usePlanetConditions();
   const { conditions } = state;
@@ -68,7 +70,7 @@ export default function TodayCard({ entries }: TodayProps) {
           <h2 id={`${uid}-market`} className="sr-only">
             {titles.market}
           </h2>
-          <MarketToday active={card === "market"} />
+          <MarketToday active={card === "market" && !phone} />
         </div>
         <div
           inert={card !== "today"}

@@ -636,7 +636,14 @@
     "helpStart": "編集に参加する",
     "seasonNow": "いまの季節：",
     "trustLine": "数値はすべてリリース済みのゲームに基づき、プレイヤーが確認・修正しています。",
-    "trustLink": "データの正確さを保つしくみ"
+    "trustLink": "データの正確さを保つしくみ",
+    "labelToday": "今日",
+    "labelBrowse": "カテゴリ",
+    "showAll": "全{count}カテゴリを表示",
+    "learnMore": "詳しく見る",
+    "marketMore": "今日のマーケットを見る",
+    "peopleTabs": "住民とNPC",
+    "todayGo": "カード {n}/{count} を表示"
   },
   "browse": {
     "searchLabel": "名前で絞り込む",

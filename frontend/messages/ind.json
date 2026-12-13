@@ -559,7 +559,14 @@
     "helpStart": "Mulai berkontribusi",
     "seasonNow": "Sedang musimnya:",
     "trustLine": "Setiap angka berasal dari game yang sudah rilis, dan pemain memeriksa serta memperbaikinya.",
-    "trustLink": "Cara data dijaga tetap akurat"
+    "trustLink": "Cara data dijaga tetap akurat",
+    "labelToday": "Hari ini",
+    "labelBrowse": "Jelajahi",
+    "showAll": "Tampilkan semua {count} kategori",
+    "learnMore": "Pelajari lebih lanjut",
+    "marketMore": "Lihat pasar hari ini",
+    "peopleTabs": "Tetangga dan NPC",
+    "todayGo": "Tampilkan kartu {n} dari {count}"
   },
   "browse": {
     "searchLabel": "Saring menurut nama",

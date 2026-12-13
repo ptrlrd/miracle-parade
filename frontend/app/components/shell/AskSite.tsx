@@ -42,9 +42,9 @@ const RING = 2 * Math.PI * 19;
 const PHONE = "(max-width: 639px)";
 const TOUCH = "(pointer: coarse)";
 const SPOT =
-  "fixed right-3 z-40 bottom-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom)+0.75rem)] xl:right-5 xl:bottom-5";
+  "fixed right-3 z-40 bottom-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom)+1.75rem)] xl:right-5 xl:bottom-5";
 const WINDOW =
-  "fixed inset-x-0 top-[var(--ask-top,0px)] z-50 h-[var(--ask-height,100dvh)] sm:inset-x-auto sm:top-[4.75rem] sm:right-3 sm:bottom-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom)+6.5rem)] sm:z-40 sm:h-auto sm:w-[23.75rem] xl:top-auto xl:right-5 xl:bottom-[7rem] xl:h-[min(35rem,calc(100dvh-12.25rem))]";
+  "fixed inset-x-0 top-[var(--ask-top,0px)] z-50 h-[var(--ask-height,100dvh)] sm:inset-x-auto sm:top-[4.75rem] sm:right-3 sm:bottom-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom)+7.5rem)] sm:z-40 sm:h-auto sm:w-[23.75rem] xl:top-auto xl:right-5 xl:bottom-[7rem] xl:h-[min(35rem,calc(100dvh-12.25rem))]";
 const CALM = "[-webkit-tap-highlight-color:transparent] touch-manipulation";
 
 function matches(query: string): boolean {

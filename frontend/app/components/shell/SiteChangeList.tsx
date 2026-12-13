@@ -3,7 +3,13 @@ import { Link } from "@/i18n/navigation";
 import type { SiteChange } from "@/lib/api";
 import { localize } from "@/lib/localize";
 
-export default function SiteChangeList({ changes }: { changes: SiteChange[] }) {
+export default function SiteChangeList({
+  changes,
+  clamp,
+}: {
+  changes: SiteChange[];
+  clamp?: boolean;
+}) {
   const locale = useLocale();
   const format = useFormatter();
   const day = (date: string) =>
@@ -25,7 +31,7 @@ export default function SiteChangeList({ changes }: { changes: SiteChange[] }) {
           >
             {day(change.date)}
           </time>
-          <span className="min-w-0 flex-1">
+          <span className={clamp ? "line-clamp-2 min-w-0 flex-1" : "min-w-0 flex-1"}>
             {change.href ? (
               <Link href={change.href} className="link">
                 {localize(change.title, locale)}

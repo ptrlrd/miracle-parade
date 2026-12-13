@@ -559,7 +559,14 @@
     "helpStart": "Empezar a contribuir",
     "seasonNow": "De temporada ahora:",
     "trustLine": "Cada número sale del juego publicado, y los jugadores lo revisan y corrigen.",
-    "trustLink": "Cómo mantenemos los datos fiables"
+    "trustLink": "Cómo mantenemos los datos fiables",
+    "labelToday": "Hoy",
+    "labelBrowse": "Explorar",
+    "showAll": "Mostrar las {count} categorías",
+    "learnMore": "Más información",
+    "marketMore": "Ver el mercado de hoy",
+    "peopleTabs": "Vecinos y PNJ",
+    "todayGo": "Mostrar tarjeta {n} de {count}"
   },
   "browse": {
     "searchLabel": "Filtrar por nombre",

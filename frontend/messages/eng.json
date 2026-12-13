@@ -792,7 +792,14 @@
     "helpStart": "Start contributing",
     "seasonNow": "In season now:",
     "trustLine": "Every number comes from the released game, and players check and correct it.",
-    "trustLink": "How the data is kept honest"
+    "trustLink": "How the data is kept honest",
+    "labelToday": "Today",
+    "labelBrowse": "Browse",
+    "showAll": "Show all {count} categories",
+    "learnMore": "Learn more",
+    "marketMore": "See today's market",
+    "peopleTabs": "Neighbors and NPCs",
+    "todayGo": "Show card {n} of {count}"
   },
   "browse": {
     "searchLabel": "Filter by name",

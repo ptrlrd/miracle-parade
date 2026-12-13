@@ -4,11 +4,9 @@ import {
   Bot,
   Cake,
   Clock,
-  Compass,
   CookingPot,
   Fish,
   Gift,
-  HeartHandshake,
   History,
   House,
   ListChecks,
@@ -16,22 +14,25 @@ import {
   Shirt,
   Snowflake,
   Sparkles,
-  Wrench,
+  Store,
 } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
+import { BrowseGrid } from "@/app/components/home/BrowseGrid";
 import DailyReset from "@/app/components/home/DailyReset";
-import { FoundNote } from "@/app/components/home/FoundNote";
+import { BROWSE_PHONE_ROWS, browseExtra, homeCard, todayCard } from "@/app/components/home/home-styles";
+import MarketMini from "@/app/components/home/MarketMini";
 import NextBirthday from "@/app/components/home/NextBirthday";
 import OngoingBanners from "@/app/components/home/OngoingBanners";
+import { PeopleTabs } from "@/app/components/home/PeopleTabs";
 import TodayCard from "@/app/components/home/TodayCard";
+import { TodayRow } from "@/app/components/home/TodayRow";
 import type { TodayNeighbor } from "@/app/components/home/today";
 import SearchTrigger from "@/app/components/search/SearchTrigger";
 import { ChangeList, Icon } from "@/app/components/shell";
 import SiteChangeList from "@/app/components/shell/SiteChangeList";
-import { COMMUNITY_NAV, DATABASE_NAV, isNew } from "@/app/components/shell/nav";
-import { NewBadge } from "@/app/components/shell/NewBadge";
+import { COMMUNITY_NAV, DATABASE_NAV } from "@/app/components/shell/nav";
 import { SectionArt } from "@/app/components/shell/SectionArt";
-import { IconTile, LeafHeading, SectionMark } from "@/app/components/ui";
+import { IconTile, LeafHeading } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { MOBAI_ICON_URL, SEASON_GUIDE } from "@/lib/site";
 import {
@@ -48,6 +49,7 @@ import {
   ROUTE_SEGMENTS,
   type RouteSegment,
 } from "@/lib/entity-links";
+import { cn } from "@/lib/cn";
 import { communitySectionHref } from "@/lib/community";
 import { localize } from "@/lib/localize";
 import { getTodayEntries } from "@/lib/today-entries";
@@ -66,6 +68,7 @@ import { today } from "@/lib/today";
 import { alternatesFor, shareMeta } from "@/lib/seo";
 import type { Locale } from "@/i18n/locales";
 import type { Entity } from "@/types/game-data";
+import { MARKET_PATH } from "@/lib/market-board";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [locale, t] = await Promise.all([
@@ -84,27 +87,57 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const RECENT_UPDATES = 4;
 const RECENT_CHANGES = 5;
-const NEIGHBOR_ROW = 8;
-const NEIGHBOR_STRIP = 18;
+const PEOPLE_SHOWN = 12;
+const PHONE_CODES = 3;
+const DESK_POOLS = 4;
 const HOME_TOOLS = [
-  { href: "/tools/outfit-studio", key: "studio", icon: Shirt, tone: "clothing" },
-  { href: "/tools/house-planner", key: "planner", icon: House, tone: "furniture" },
-  { href: "/tools/catch-now", key: "catch", icon: Fish, tone: "gallery" },
-  { href: "/tools/item-finder", key: "finder", icon: PackageSearch, tone: "recipes" },
-  { href: "/tools/gifts", key: "gifts", icon: Gift, tone: "neighbors" },
-  { href: "/dailies", key: "dailies", icon: ListChecks, tone: "action" },
-  { href: "/tools/recipe-finder", key: "recipeFinder", icon: CookingPot, tone: "recipes" },
-  { href: "/tools/discord-bot", key: "discord", icon: Bot, tone: "starsea" },
+  { href: "/tools/outfit-studio", key: "studio", icon: Shirt, tile: "bg-tile-blue" },
+  { href: "/tools/house-planner", key: "planner", icon: House, tile: "bg-tile-plum" },
+  { href: "/tools/catch-now", key: "catch", icon: Fish, tile: "bg-tile-green" },
+  { href: "/tools/item-finder", key: "finder", icon: PackageSearch, tile: "bg-tile-coral" },
+  { href: "/tools/gifts", key: "gifts", icon: Gift, tile: "bg-tile-pink" },
+  { href: "/dailies", key: "dailies", icon: ListChecks, tile: "bg-tile-yellow" },
+  { href: "/tools/recipe-finder", key: "recipeFinder", icon: CookingPot, tile: "bg-tile-coral" },
+  { href: "/tools/discord-bot", key: "discord", icon: Bot, tile: "bg-tile-blue" },
 ] as const;
 
-function hasUnknown(entity: Entity): boolean {
-  return Object.values(entity).some(
-    (field) =>
-      typeof field === "object" &&
-      field !== null &&
-      !Array.isArray(field) &&
-      "value" in field &&
-      field.value === null,
+const appArt = "size-[4.5rem] rounded-[1.25rem] shadow-[0_5px_0_var(--edge)]";
+const appLink =
+  "group/app flex min-w-0 flex-col items-center gap-2 rounded-ctl text-center text-ink";
+const appLabel =
+  "line-clamp-2 max-w-full text-micro leading-[1.2] font-extrabold break-words group-hover/app:underline sm:text-small sm:leading-[1.15]";
+
+function SkyLabel({ id, className, children }: { id: string; className?: string; children: ReactNode }) {
+  return (
+    <h2
+      id={id}
+      className={cn(
+        "px-1 font-display text-base font-extrabold tracking-[0.02em] text-muted uppercase",
+        className,
+      )}
+    >
+      {children}
+    </h2>
+  );
+}
+
+function PeopleGrid({ people, locale }: { people: Entity[]; locale: Locale }) {
+  return (
+    <ul className="grid grid-cols-4 gap-x-2.5 gap-y-3 sm:grid-cols-6">
+      {people.slice(0, PEOPLE_SHOWN).map((person) => (
+        <li key={person.id} className="min-w-0">
+          <Link
+            href={entityHref(person)}
+            className="group/folk block rounded-ctl text-center text-fine font-extrabold text-ink"
+          >
+            <IconTile entity={artSource(person)} size="fill" className="mb-1" />
+            <span className="block truncate group-hover/folk:underline">
+              {localize(person.name, locale)}
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -216,9 +249,8 @@ export default async function HomePage() {
     islets,
   };
   const everything = ROUTE_SEGMENTS.flatMap((segment) => bySegment[segment]);
-  const unknownPages = everything.filter(hasUnknown).length;
   const figure = (chunks: ReactNode) => (
-    <b className="mr-1 font-display text-subhead font-extrabold text-ink tabular-nums">
+    <b className="mr-1 font-display text-subhead font-extrabold text-ink tabular-nums max-sm:mr-0.5 max-sm:text-micro">
       {chunks}
     </b>
   );
@@ -229,17 +261,32 @@ export default async function HomePage() {
     t.rich("home.statPlanetoids", { count: planetoids.length, n: figure }),
   ];
 
-  const tile =
-    "tile tile-lift flex h-full flex-col items-start gap-2 p-3 text-ink sm:flex-row sm:items-center sm:gap-3 sm:p-3.5";
-  const tileName =
-    "block font-display text-lead leading-[1.1] font-extrabold sm:text-subhead";
-  const tileNote = "mt-0.5 block text-fine text-muted";
+  const browseItems = [
+    ...DATABASE_NAV.map(({ key: segment }) => ({
+      key: segment,
+      href: `/${segment}`,
+      label: t(`nav.${segment}`),
+      art: segment,
+    })),
+    ...COMMUNITY_NAV.map((item) => ({
+      key: item.key,
+      href: item.href,
+      label: t(`nav.${item.key}`),
+      art: item.key,
+    })),
+    ...communitySections.map((section) => ({
+      key: `community-${section.slug}`,
+      href: communitySectionHref(section.slug),
+      label: section.name,
+      art: "community" as const,
+    })),
+  ];
 
   return (
     <div className="container-page">
       <section
         aria-labelledby="home-title"
-        className="grid items-center gap-x-[1.875rem] gap-y-6 px-1 pt-7 pb-6 sm:pt-11 sm:pb-[1.875rem] lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]"
+        className="grid items-center gap-x-[1.875rem] gap-y-6 px-1 pt-7 pb-5 sm:pt-11 sm:pb-[1.875rem] lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]"
       >
         <div className="min-w-0">
           <h1 id="home-title" className="text-hero text-shadow-hero">
@@ -249,10 +296,10 @@ export default async function HomePage() {
               ),
             })}
           </h1>
-          <p className="mt-3 max-w-[34em] text-base text-muted sm:text-lead">
+          <p className="mt-3 max-w-[34em] text-base text-muted max-sm:hidden sm:text-lead">
             {t("home.heroLead")}
           </p>
-          <p className="mt-2 max-w-[34em] text-small text-muted">
+          <p className="mt-2 max-w-[34em] text-small text-muted max-sm:hidden">
             {t("home.trustLine")}{" "}
             <Link href="/about#about-honest" className="link">
               {t("home.trustLink")}
@@ -271,327 +318,237 @@ export default async function HomePage() {
             </p>
           )}
           <SearchTrigger variant="hero" className="mt-5" />
-          <ul className="mt-[1.125rem] flex flex-wrap gap-x-[1.375rem] gap-y-1 text-small text-muted">
+          <ul className="mt-[1.125rem] flex flex-wrap gap-x-[1.375rem] gap-y-1 text-small text-muted max-sm:mt-2.5 max-sm:flex-nowrap max-sm:gap-x-1 max-sm:overflow-hidden max-sm:tracking-tight max-sm:text-micro max-sm:whitespace-nowrap">
             {stats.map((stat, index) => (
-              <li key={index}>{stat}</li>
+              <li
+                key={index}
+                className="max-sm:not-first:before:mr-1 max-sm:not-first:before:content-['·']"
+              >
+                {stat}
+              </li>
             ))}
           </ul>
         </div>
-        <TodayCard entries={entries} />
+        <div className="min-w-0 max-lg:hidden">
+          <TodayCard entries={entries} />
+        </div>
       </section>
 
-      <div className="sheet p-3.5 sm:p-[1.625rem]">
-        <section aria-labelledby="home-browse">
-          <LeafHeading
-            id="home-browse"
-            title={t("home.browseTitle")}
-            icon={Compass}
-          />
-          <ul className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
-            {DATABASE_NAV.map(({ key: segment }) => {
-              const listed = bySegment[segment];
-              return (
-                <li key={segment}>
-                  <Link href={`/${segment}`} className={tile}>
-                    <SectionArt
-                      section={segment}
-                      className="size-12 rounded-[0.875rem] sm:size-[3.75rem] sm:rounded-tile"
-                    />
-                    <span className="min-w-0">
-                      <span className={tileName}>{t(`nav.${segment}`)}</span>
-                      <span className={tileNote}>
-                        {t("home.pages", { count: listed.length })}
-                        {t.has(`home.tileBlurb.${segment}`) ? (
-                          <span className="max-sm:hidden">
-                            <span aria-hidden> · </span>
-                            {t(`home.tileBlurb.${segment}`)}
-                          </span>
-                        ) : null}
-                        <FoundNote segment={segment} />
-                      </span>
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-            {COMMUNITY_NAV.map((item) => (
-              <li key={item.key}>
-                <Link href={item.href} className={tile}>
-                  <SectionArt
-                    section={item.key}
-                    className="size-12 rounded-[0.875rem] sm:size-[3.75rem] sm:rounded-tile"
-                  />
-                  <span className="min-w-0">
-                    <span className={tileName}>
-                      {t(`nav.${item.key}`)}
-                      {isNew(item.key) && (
-                        <NewBadge label={t("nav.new")} className="ml-1.5 align-middle" />
-                      )}
-                    </span>
-                    <span className={tileNote}>
-                      {t(
-                        `home.tileBlurb.${item.key as "market" | "systems" | "data" | "images" | "guides" | "tools" | "changelog"}`,
-                      )}
-                    </span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-            {communitySections.map((section) => (
-              <li key={`community-${section.slug}`}>
-                <Link href={communitySectionHref(section.slug)} className={tile}>
-                  <SectionArt
-                    section="community"
-                    className="size-12 rounded-[0.875rem] sm:size-[3.75rem] sm:rounded-tile"
-                  />
-                  <span className="min-w-0">
-                    <span className={`${tileName} break-words`}>{section.name}</span>
-                    <span className={tileNote}>
-                      {t("home.pages", { count: section.count })}
-                      <span className="max-sm:hidden">
-                        <span aria-hidden> · </span>
-                        {t("wiki.tileBlurb")}
-                      </span>
-                    </span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section aria-labelledby="home-tools" className="mt-[1.375rem]">
-          <LeafHeading
-            id="home-tools"
-            title={t("nav.tools")}
-            tone="action"
-            icon={Wrench}
-            action={
-              <Link href="/tools" className="link text-small font-extrabold">
-                {t("common.viewAll")}
-              </Link>
-            }
-          />
-          <ul className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-3">
-            {HOME_TOOLS.map((tool) => (
-              <li key={tool.key}>
-                <Link href={tool.href} className={tile}>
-                  {tool.key === "discord" ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={MOBAI_ICON_URL}
-                      alt=""
-                      width={100}
-                      height={100}
-                      loading="lazy"
-                      decoding="async"
-                      className="size-12 flex-none object-contain sm:size-[3.75rem]"
-                    />
-                  ) : (
-                    <SectionMark
-                      tone={tool.tone}
-                      icon={tool.icon}
-                      className="size-12 rounded-[0.875rem] sm:size-[3.75rem] sm:rounded-tile"
-                    />
-                  )}
-                  <span className="min-w-0">
-                    <span className={tileName}>{t(`toolsPage.items.${tool.key}.title`)}</span>
-                    <span className={`${tileNote} line-clamp-2`}>
-                      {t(`toolsPage.items.${tool.key}.body`)}
-                    </span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <div className="mt-[1.375rem] grid gap-4 sm:gap-5">
-          <section aria-labelledby="home-neighbors" className="panel">
-            <LeafHeading
-              id="home-neighbors"
-              title={t("nav.neighbors")}
-              tone="neighbors"
-              action={
-                <ArrowLink href="/neighbors">
-                  {t("home.neighborsAll", { count: neighbors.length })}
-                </ArrowLink>
-              }
-            />
-            <ul className="grid grid-cols-4 gap-x-2.5 gap-y-3 sm:grid-cols-8 lg:grid-cols-9">
-              {neighbors.slice(0, NEIGHBOR_STRIP).map((neighbor, at) => (
-                <li
-                  key={neighbor.id}
-                  className={
-                    at < NEIGHBOR_ROW ? "min-w-0" : "min-w-0 max-lg:hidden"
-                  }
-                >
-                  <Link
-                    href={entityHref(neighbor)}
-                    className="group/folk block rounded-ctl text-center text-fine font-extrabold text-ink"
-                  >
-                    <IconTile
-                      entity={artSource(neighbor)}
-                      size="fill"
-                      className="mb-1"
-                    />
-                    <span className="block truncate group-hover/folk:underline">
-                      {localize(neighbor.name, locale)}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          {npcs.length > 0 && (
-            <section aria-labelledby="home-npcs" className="panel">
-              <LeafHeading
-                id="home-npcs"
-                title={t("nav.npcs")}
-                tone="neighbors"
-                action={
-                  <ArrowLink href="/npcs">
-                    {t("home.npcsAll", { count: npcs.length })}
-                  </ArrowLink>
-                }
-              />
-              <ul className="grid grid-cols-4 gap-x-2.5 gap-y-3 sm:grid-cols-8 lg:grid-cols-9">
-                {npcs.slice(0, NEIGHBOR_STRIP).map((neighbor, at) => (
-                  <li
-                    key={neighbor.id}
-                    className={
-                      at < NEIGHBOR_ROW ? "min-w-0" : "min-w-0 max-lg:hidden"
-                    }
-                  >
-                    <Link
-                      href={entityHref(neighbor)}
-                      className="group/folk block rounded-ctl text-center text-fine font-extrabold text-ink"
-                    >
-                      <IconTile
-                        entity={artSource(neighbor)}
-                        size="fill"
-                        className="mb-1"
-                      />
-                      <span className="block truncate group-hover/folk:underline">
-                        {localize(neighbor.name, locale)}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-
-          <div className="grid gap-4 sm:gap-5 lg:grid-cols-3">
-            <div className="grid content-start gap-4 sm:gap-5">
-              <section aria-labelledby="home-reset" className="panel">
+      <div className="flex flex-col gap-4 pb-8 lg:gap-7">
+        <section aria-labelledby="home-today" className="flex min-w-0 flex-col gap-4">
+          <SkyLabel id="home-today" className="lg:sr-only">
+            {t("home.labelToday")}
+          </SkyLabel>
+          <TodayRow>
+            <div className="max-lg:contents lg:flex lg:min-w-0 lg:flex-col lg:gap-5">
+              <section
+                data-today-card
+                aria-labelledby="home-reset"
+                className={cn(todayCard, "lg:flex-1")}
+              >
                 <LeafHeading
                   id="home-reset"
                   title={t("home.resetTitle")}
                   tone="starsea"
                   icon={Clock}
+                  className="mb-0"
                 />
                 <DailyReset />
               </section>
-
-              <section aria-labelledby="home-birthday" className="panel">
+              <section
+                data-today-card
+                aria-labelledby="home-birthday"
+                className={cn(todayCard, "lg:flex-1")}
+              >
                 <LeafHeading
                   id="home-birthday"
                   title={t("home.birthdayTitle")}
                   tone="action"
                   icon={Cake}
+                  className="mb-0"
                 />
                 <NextBirthday neighbors={birthdayNeighbors} />
               </section>
             </div>
 
-            <div className="grid content-start gap-4 sm:gap-5">
-              {banners.length > 0 && (
-                <section aria-labelledby="home-banners" className="panel">
-                  <LeafHeading
-                    id="home-banners"
-                    title={t("home.bannersTitle")}
-                    tone="neighbors"
-                    icon={Sparkles}
-                    action={
+            {banners.length > 0 && (
+              <section data-today-card aria-labelledby="home-banners" className={todayCard}>
+                <LeafHeading
+                  id="home-banners"
+                  title={t("home.bannersTitle")}
+                  tone="neighbors"
+                  icon={Sparkles}
+                  className="mb-0 whitespace-nowrap"
+                  action={
+                    <span className="max-lg:hidden">
                       <ArrowLink href={`/guides/${BANNER_GUIDE_SLUG}`}>
                         {t("home.bannersMore")}
                       </ArrowLink>
-                    }
-                  />
-                  <OngoingBanners banners={banners} />
-                </section>
-              )}
-            </div>
-
-            <div className="grid content-start gap-4 sm:gap-5">
-              {codes.length > 0 && (
-                <section aria-labelledby="home-codes" className="panel">
-                  <LeafHeading
-                    id="home-codes"
-                    title={t("home.codesTitle")}
-                    tone="action"
-                    icon={Gift}
-                    count={codes.length}
-                  />
-                  <p className="text-fine text-muted">{t("home.codesLead")}</p>
-                  <ul className="mt-2.5 flex flex-wrap gap-1.5">
-                    {codes.map((code) => (
-                      <li key={code}>
-                        <a
-                          href={redeemUrl(code, locale as Locale)}
-                          target="_blank"
-                          rel="noopener nofollow"
-                          className="inline-flex min-h-9 items-center rounded-full border-2 border-line bg-chip px-3 font-mono text-fine font-bold tracking-wide text-ink transition-colors duration-150 hover:border-line-strong"
-                        >
-                          {code}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="mt-2.5 text-fine">
-                    <Link
-                      href={`/guides/${REDEEM_GUIDE_SLUG}`}
-                      className="link"
-                    >
-                      {t("home.codesMore")}
-                    </Link>
-                  </p>
-                </section>
-              )}
-
-              <section aria-labelledby="home-help" className="panel">
-                <LeafHeading
-                  id="home-help"
-                  title={t("home.helpTitle")}
-                  icon={HeartHandshake}
+                    </span>
+                  }
                 />
-                <p className="text-small leading-normal">
-                  {t("home.helpBody")}{" "}
-                  {unknownPages > 0
-                    ? t("home.helpUnknown", { count: unknownPages })
-                    : t("home.helpComplete")}
+                <OngoingBanners banners={banners} limit={DESK_POOLS} phoneLimit={1} />
+                <p className="mt-auto self-end text-small lg:hidden">
+                  <ArrowLink href={`/guides/${BANNER_GUIDE_SLUG}`}>{t("home.bannersMore")}</ArrowLink>
                 </p>
-              <p className="mt-2 text-small">
-                <ArrowLink href="/contribute">{t("home.helpStart")}</ArrowLink>
-              </p>
               </section>
-            </div>
-          </div>
+            )}
 
-          <section aria-labelledby="home-updates" className="panel">
+            {codes.length > 0 && (
+              <section data-today-card aria-labelledby="home-codes" className={todayCard}>
+                <LeafHeading
+                  id="home-codes"
+                  title={t("home.codesTitle")}
+                  tone="action"
+                  icon={Gift}
+                  count={codes.length}
+                  className="mb-0"
+                />
+                <p className="text-fine text-muted max-lg:hidden">{t("home.codesLead")}</p>
+                <ul className="flex flex-wrap gap-1.5">
+                  {codes.map((code, at) => (
+                    <li key={code} className={cn(at >= PHONE_CODES && "max-lg:hidden")}>
+                      <a
+                        href={redeemUrl(code, locale as Locale)}
+                        target="_blank"
+                        rel="noopener nofollow"
+                        className="inline-flex min-h-9 items-center rounded-full border-2 border-line bg-chip px-3 font-mono text-fine font-bold tracking-wide text-ink transition-colors duration-150 hover:border-line-strong"
+                      >
+                        {code}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-auto self-end text-small">
+                  <ArrowLink href={`/guides/${REDEEM_GUIDE_SLUG}`}>{t("home.learnMore")}</ArrowLink>
+                </p>
+              </section>
+            )}
+
+            <section
+              data-today-card
+              aria-labelledby="home-market-mini"
+              className={cn(todayCard, "lg:hidden")}
+            >
+              <LeafHeading
+                id="home-market-mini"
+                title={t("home.marketTitle")}
+                tone="recipes"
+                icon={Store}
+                className="mb-0"
+              />
+              <MarketMini />
+              <p className="mt-auto self-end text-small">
+                <ArrowLink href={MARKET_PATH}>{t("home.marketMore")}</ArrowLink>
+              </p>
+            </section>
+          </TodayRow>
+        </section>
+
+        <hr className="mx-4 h-px border-0 bg-rule lg:hidden" />
+
+        <section aria-labelledby="home-browse" className="lg:mt-5">
+          <SkyLabel id="home-browse" className="mb-4">
+            {t("home.labelBrowse")}
+          </SkyLabel>
+          <BrowseGrid total={browseItems.length}>
+            {browseItems.map((item, at) => (
+              <li key={item.key} className={cn("min-w-0", at >= BROWSE_PHONE_ROWS && browseExtra)}>
+                <Link href={item.href} className={appLink}>
+                  <SectionArt
+                    section={item.art}
+                    className={cn(appArt, "motion-safe:transition-transform motion-safe:duration-150 group-hover/app:-translate-y-0.5")}
+                  />
+                  <span className={appLabel}>{item.label}</span>
+                </Link>
+              </li>
+            ))}
+          </BrowseGrid>
+        </section>
+
+        <section aria-labelledby="home-tools" className="max-lg:mt-4 lg:mt-5">
+          <SkyLabel id="home-tools" className="mb-4">
+            {t("nav.tools")}
+          </SkyLabel>
+          <ul className="max-sm:-mx-(--spacing-gutter) max-sm:flex max-sm:snap-x max-sm:gap-3 max-sm:overflow-x-auto max-sm:scroll-px-(--spacing-gutter) max-sm:px-(--spacing-gutter) max-sm:pb-2 max-sm:[scrollbar-width:none] sm:grid sm:grid-cols-4 sm:gap-x-3 sm:gap-y-6 lg:grid-cols-8">
+            {HOME_TOOLS.map((tool) => (
+              <li key={tool.key} className="min-w-0 max-sm:flex-[0_0_4.75rem] max-sm:snap-start">
+                <Link href={tool.href} className={appLink}>
+                  <span
+                    className={cn(
+                      appArt,
+                      tool.tile,
+                      "on-sheet flex flex-none items-center justify-center text-ink motion-safe:transition-transform motion-safe:duration-150 group-hover/app:-translate-y-0.5",
+                    )}
+                  >
+                    {tool.key === "discord" ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={MOBAI_ICON_URL}
+                        alt=""
+                        width={100}
+                        height={100}
+                        loading="lazy"
+                        decoding="async"
+                        className="size-14 object-contain"
+                      />
+                    ) : (
+                      <tool.icon aria-hidden className="size-8" strokeWidth={2} />
+                    )}
+                  </span>
+                  <span className={appLabel}>{t(`toolsPage.items.${tool.key}.title`)}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <div className="grid gap-4 sm:gap-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+          <section aria-label={t("home.peopleTabs")} className={homeCard}>
+            <PeopleTabs
+              label={t("home.peopleTabs")}
+              tabs={[
+                {
+                  key: "neighbors",
+                  label: t("nav.neighbors"),
+                  count: neighbors.length,
+                  more: (
+                    <ArrowLink href="/neighbors">
+                      {t("home.neighborsAll", { count: neighbors.length })}
+                    </ArrowLink>
+                  ),
+                  panel: <PeopleGrid people={neighbors} locale={locale as Locale} />,
+                },
+                ...(npcs.length > 0
+                  ? [
+                      {
+                        key: "npcs",
+                        label: t("nav.npcs"),
+                        count: npcs.length,
+                        more: (
+                          <ArrowLink href="/npcs">
+                            {t("home.npcsAll", { count: npcs.length })}
+                          </ArrowLink>
+                        ),
+                        panel: <PeopleGrid people={npcs} locale={locale as Locale} />,
+                      },
+                    ]
+                  : []),
+              ]}
+            />
+          </section>
+
+          <section aria-labelledby="home-updates" className={homeCard}>
             <LeafHeading
               id="home-updates"
               title={t("home.updatesTitle")}
               tone="starsea"
               icon={History}
-              action={
-                <ArrowLink href="/changelog">{t("home.allChanges")}</ArrowLink>
-              }
+              className="mb-0"
+              action={<ArrowLink href="/changelog">{t("home.allChanges")}</ArrowLink>}
             />
             {siteChanges.length > 0 ? (
-              <SiteChangeList changes={siteChanges.slice(0, RECENT_CHANGES)} />
+              <SiteChangeList changes={siteChanges.slice(0, RECENT_CHANGES)} clamp />
             ) : updates.length > 0 ? (
               <ChangeList updates={updates} />
             ) : (
