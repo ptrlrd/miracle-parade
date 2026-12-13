@@ -45,12 +45,12 @@
   --planet: #58b25a;
   --planet-shade: #2f7d49;
 
-  --action-bright: #f5a8b8;
-  --action-bright-press: #ee8fa3;
+  --action-bright: #58b25a;
+  --action-bright-press: #4c9f4e;
   --action-bright-ink: #12151c;
-  --action-deep: #f5a8b8;
-  --action-deep-press: #d5587a;
-  --action-deep-ink: #12151c;
+  --action-deep: #2f7d49;
+  --action-deep-press: #276a3e;
+  --action-deep-ink: #ffffff;
   --action: var(--action-bright);
   --action-press: var(--action-bright-press);
   --action-ink: var(--action-bright-ink);
@@ -683,7 +683,15 @@ body::after {
 }
 
 @utility action-edge {
-  box-shadow: inset 0 -3px 0 var(--action-press);
+  box-shadow: none;
+}
+
+@utility leaf {
+  border-radius: 18px 18px 18px 5px;
+}
+
+@utility leaf-sm {
+  border-radius: 14px 14px 14px 4px;
 }
 
 @utility container-page {

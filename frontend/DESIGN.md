@@ -2,10 +2,11 @@
 name: Miracle Parade
 description: An unofficial game wiki for a tiny planet. Pale paper sheets on a night sky of stars and Kookoos, under a slate menu bar, in Trixie's colors.
 colors:
-  action-pink: "#f5a8b8"
-  action-pink-press: "#d5587a"
-  action-ink: "#12151c"
-  action-pink-bright: "#f5a8b8"
+  action-green: "#2f7d49"
+  action-green-press: "#276a3e"
+  action-ink: "#ffffff"
+  action-green-bright: "#58b25a"
+  action-green-bright-press: "#4c9f4e"
   action-bright-ink: "#12151c"
   highlight-gold: "#f0c27a"
   bar: "#414d60"
@@ -113,6 +114,8 @@ rounded:
   panel: "22px"
   sheet: "30px"
   pill: "999px"
+  leaf: "18px 18px 18px 5px"
+  leaf-sm: "14px 14px 14px 4px"
 spacing:
   gutter: "clamp(0.75rem, 0.1rem + 2.8vw, 1.5rem)"
   block: "20px"
@@ -121,15 +124,15 @@ spacing:
   tabbar: "64px"
 components:
   button-primary:
-    backgroundColor: "{colors.action-pink}"
+    backgroundColor: "{colors.action-green}"
     textColor: "{colors.action-ink}"
-    rounded: "{rounded.pill}"
+    rounded: "{rounded.leaf}"
     padding: "0 18px"
     height: "40px"
   button-secondary:
-    backgroundColor: "{colors.chip}"
+    backgroundColor: "transparent"
     textColor: "{colors.sheet-ink}"
-    rounded: "{rounded.pill}"
+    rounded: "{rounded.leaf}"
     padding: "0 18px"
     height: "40px"
   chip:
@@ -139,10 +142,10 @@ components:
     padding: "0 11px"
     height: "32px"
   chip-selected:
-    backgroundColor: "{colors.action-pink}"
+    backgroundColor: "{colors.action-green}"
     textColor: "{colors.action-ink}"
   nav-pill-current:
-    backgroundColor: "{colors.action-pink}"
+    backgroundColor: "{colors.action-green}"
     textColor: "{colors.action-ink}"
     rounded: "{rounded.pill}"
     height: "38px"
@@ -178,7 +181,7 @@ The approved static mock is the source of truth for this look. The system it rep
 
 **Key characteristics**
 - Cream sheets on the sky; oat panels on the sheets; nothing else is a container.
-- One pink, from Trixie's horns, for pressing and for "this one": buttons, the current nav pill, a selected chip, the found mark. Gold is only a highlight: search matches, text selection, map markers.
+- One planet green for pressing and for "this one": buttons, the current nav pill, a selected tab or chip, the found mark. Trixie's horn pink stays for links on the sky and the headline accent, never a control. Gold is only a highlight: search matches, text selection, map markers.
 - Baloo 2 for headings, navigation and buttons; Nunito for text. Japanese uses Zen Maru Gothic for both.
 - Solid drop edges instead of blurred shadows.
 - Original drawn art on pastel rounded tiles; neighbors in round portraits.
@@ -196,7 +199,7 @@ Tokens live in `app/globals.css` and are named by purpose. Components use token 
 A surface sets the contextual utilities for everything inside it: `text-ink`, `text-muted`, `border-rule`, `border-rule-strong`, `bg-raise`, `outline-focus` and the `link` utility. The page is sky; the `sheet` utility and the `on-sheet` / `on-bar` classes switch context.
 
 ### Action
-`--action` is horn pink with ink text, and `--action-press` is the deeper pink for the pressed state, borders and the bottom edge of a filled button. Links on paper are the deep rose `--sheet-link`; links on the sky are horn pink. `--highlight` is the gold, never a control.
+`--action` is planet green. On paper it is the deep green with white text; on the sky and the menu bar it is the brighter `--planet` green with ink text, so a filled control stands 3:1 off the bar. `--action-press` is the darker step for hover, the pressed state and borders. Filled buttons have no edge or shadow. Links on paper are the deep rose `--sheet-link`; links on the sky are horn pink. `--highlight` is the gold, never a control.
 
 ### Section hues
 Each database section has three values, set by `section-<key>`: a bright hue (the mock's; leaf markers, tints), a deep hue that carries white text (infobox header and border) and a dark text hue for labels on tinted paper. Neighbors pink, Omni Gallery leaf green, Furniture plum, Recipes coral, Starsea blue.
@@ -241,7 +244,7 @@ Radii are large: sheets 30px (22px on phones), panels 22px, art tiles 20px, tabl
 
 - **Sheet** (`sheet` utility) and **panel** / **tile** utilities.
 - **LeafHeading**: a heading with the leaf marker; `panel` variant for panels, `article` variant on a dotted rule. The leaf takes a section hue or the action yellow.
-- **Buttons** (`buttonClasses`): primary flat green with 12px corners, secondary cream, quiet. Pressing darkens and shrinks slightly. Round icon buttons.
+- **Buttons** (`buttonClasses`): leaf shaped (`leaf`, `leaf-sm`: three rounded corners and a tucked bottom-left, like the LeafHeading marker). Primary is flat planet green with white text, secondary a clear fill with a thin rule ring, quiet has no fill. Pressing darkens and shrinks slightly. Round icon buttons stay round.
 - **Chips** (`chipClasses`): cream pill with a line border; selected is yellow with a tick. Used for filters and for the planner's radio groups. **Tag** is the static chip; **Badge** a filled count.
 - **IconTile**: art on a pastel tile; round for neighbors.
 - **EntityTile** (directory grid) and **RelTile** (related entries, with a hover card).
