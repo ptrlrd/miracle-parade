@@ -250,6 +250,11 @@ export async function resolveRefs<K extends EntityKind>(
   return resolved.filter((e): e is Awaited<EntityByKind[K]> => e !== null);
 }
 
+export async function resolveRefsInOrder(refs: readonly EntityRef[]): Promise<(Entity | null)[]> {
+  const byId = new Map((await resolveRefs(refs)).map((entity) => [entity.id, entity]));
+  return refs.map((ref) => byId.get(ref.id) ?? null);
+}
+
 export async function hrefForRef(ref: EntityRef): Promise<string | null> {
   const entity = await resolveRef(ref);
   return entity ? entityHref(entity) : null;

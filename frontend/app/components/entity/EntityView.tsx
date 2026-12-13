@@ -31,7 +31,7 @@ import { BannerArt } from "@/app/components/ui/BannerArt";
 import { SetTryOn } from "./SetTryOn";
 import { FoundToggle } from "@/app/components/found";
 import { FieldValue, LeafHeading, Markdown, Rarity, Tag, type LeafTone } from "@/app/components/ui";
-import { getBacklinks, getEntity, getGuide, listEntities, refOf, resolveRef, resolveRefs } from "@/lib/api";
+import { getBacklinks, getEntity, getGuide, listEntities, refOf, resolveRef, resolveRefs, resolveRefsInOrder } from "@/lib/api";
 import type { BacklinkRelation } from "@/lib/api";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
@@ -98,7 +98,7 @@ interface Materials {
 }
 
 async function resolveMaterials(list: readonly RecipeMaterial[]): Promise<Materials> {
-  const resolved = await Promise.all(list.map((m) => resolveRef(m.item)));
+  const resolved = await resolveRefsInOrder(list.map((m) => m.item));
   const items: Entity[] = [];
   const qty: Record<string, number> = {};
   list.forEach((material, index) => {
