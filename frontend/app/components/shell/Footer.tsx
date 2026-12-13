@@ -60,7 +60,7 @@ export default function Footer() {
           </li>
         </ul>
       </nav>
-      <ul aria-label={t("shell.footerSocial")} className="flex items-center justify-center gap-2">
+      <ul aria-label={t("shell.footerSocial")} className="mt-1 flex items-center justify-center gap-3">
         {SOCIAL_LINKS.map((link) => {
           const Glyph = SOCIAL_ICON[link.network];
           return (
@@ -71,9 +71,9 @@ export default function Footer() {
                 rel="noopener me"
                 aria-label={t("shell.footerSocialOn", { network: link.network })}
                 title={t("shell.footerSocialOn", { network: link.network })}
-                className="flex size-10 items-center justify-center rounded-full border-2 border-line bg-paper text-ink transition-colors duration-150 hover:border-action-press hover:bg-action hover:text-action-ink focus-visible:border-action-press"
+                className="flex size-11 items-center justify-center rounded-full border-2 border-rule-strong bg-raise text-ink transition-[background-color,border-color,color,translate] duration-150 ease-out hover:-translate-y-0.5 hover:border-action-press hover:bg-action hover:text-action-ink focus-visible:border-action-press focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus motion-reduce:hover:translate-y-0"
               >
-                <Glyph className="size-[1.125rem]" />
+                <Glyph className="size-5" />
               </a>
             </li>
           );
