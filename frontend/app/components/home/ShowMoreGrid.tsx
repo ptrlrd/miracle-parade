@@ -10,6 +10,7 @@ export function ShowMoreGrid({
   total,
   shown,
   more,
+  everywhere,
   className,
   children,
 }: {
@@ -17,6 +18,7 @@ export function ShowMoreGrid({
   total: number;
   shown: number;
   more: string;
+  everywhere?: boolean;
   className?: string;
   children: ReactNode;
 }) {
@@ -33,7 +35,10 @@ export function ShowMoreGrid({
           aria-expanded={open}
           aria-controls={id}
           onClick={() => setOpen((was) => !was)}
-          className="mx-auto mt-4 flex min-h-11 items-center gap-1.5 rounded-full border-2 border-rule-strong px-5 font-display text-small font-extrabold whitespace-nowrap text-ink transition-colors duration-150 hover:bg-raise sm:hidden"
+          className={cn(
+            "mx-auto mt-4 flex min-h-11 items-center gap-1.5 rounded-full border-2 border-rule-strong px-5 font-display text-small font-extrabold whitespace-nowrap text-ink transition-colors duration-150 hover:bg-raise sm:mt-5",
+            !everywhere && "sm:hidden",
+          )}
         >
           {open ? t("showFewer") : more}
           <ChevronDown

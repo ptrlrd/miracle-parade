@@ -4,6 +4,13 @@
   "datasets": {
     "site-changes": [
       {
+        "date": "2026-12-13",
+        "title": {
+          "eng": "Home page Tools now lists every tool, led by Daily tracker, Flower breeding, Gift finder and Discord bot"
+        },
+        "href": "/tools"
+      },
+      {
         "date": "2026-12-12",
         "title": {
           "eng": "New home page: today's reset, birthday, Starsea Call and codes up top, every section as an app icon, and a swipeable Today row on phones"

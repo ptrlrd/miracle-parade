@@ -1,17 +1,10 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import {
-  Bot,
   Cake,
   Clock,
-  CookingPot,
-  Fish,
   Gift,
   History,
-  House,
-  ListChecks,
-  PackageSearch,
-  Shirt,
   Snowflake,
   Sparkles,
   Store,
@@ -22,8 +15,12 @@ import {
   BROWSE_PHONE_SHOWN,
   homeCard,
   phoneExtra,
+  tabletExtra,
   todayCard,
   TOOLS_PHONE_SHOWN,
+  TOOLS_TABLET_SHOWN,
+  TOOLS_WIDE_SHOWN,
+  wideExtra,
 } from "@/app/components/home/home-styles";
 import { ShowMoreGrid } from "@/app/components/home/ShowMoreGrid";
 import MarketMini from "@/app/components/home/MarketMini";
@@ -41,6 +38,7 @@ import { SectionArt } from "@/app/components/shell/SectionArt";
 import { IconTile, LeafHeading } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { MOBAI_ICON_URL, SEASON_GUIDE } from "@/lib/site";
+import { TOOL_LINKS } from "@/lib/tool-links";
 import {
   getGuide,
   listCommunitySections,
@@ -96,16 +94,19 @@ const RECENT_CHANGES = 5;
 const PEOPLE_SHOWN = 12;
 const PHONE_CODES = 3;
 const DESK_POOLS = 4;
-const HOME_TOOLS = [
-  { href: "/tools/outfit-studio", key: "studio", icon: Shirt, tile: "bg-tile-blue" },
-  { href: "/tools/house-planner", key: "planner", icon: House, tile: "bg-tile-plum" },
-  { href: "/tools/catch-now", key: "catch", icon: Fish, tile: "bg-tile-green" },
-  { href: "/tools/item-finder", key: "finder", icon: PackageSearch, tile: "bg-tile-coral" },
-  { href: "/tools/gifts", key: "gifts", icon: Gift, tile: "bg-tile-pink" },
-  { href: "/dailies", key: "dailies", icon: ListChecks, tile: "bg-tile-yellow" },
-  { href: "/tools/recipe-finder", key: "recipeFinder", icon: CookingPot, tile: "bg-tile-coral" },
-  { href: "/tools/discord-bot", key: "discord", icon: Bot, tile: "bg-tile-blue" },
+const TOOL_TILES = [
+  "bg-tile-blue",
+  "bg-tile-plum",
+  "bg-tile-green",
+  "bg-tile-coral",
+  "bg-tile-pink",
+  "bg-tile-yellow",
 ] as const;
+const TOOLS_FIRST = ["dailies", "flowers", "gifts", "discord", "catch", "studio", "planner", "neighborPlanner"];
+const HOME_TOOLS = [
+  ...TOOLS_FIRST.flatMap((key) => TOOL_LINKS.filter((tool) => tool.key === key)),
+  ...TOOL_LINKS.filter((tool) => !TOOLS_FIRST.includes(tool.key)),
+].map((tool, at) => ({ ...tool, tile: TOOL_TILES[at % TOOL_TILES.length] }));
 
 const appGrid =
   "grid grid-cols-4 gap-x-3 gap-y-[1.1rem] sm:grid-cols-6 sm:gap-y-6 lg:grid-cols-8";
@@ -498,10 +499,19 @@ export default async function HomePage() {
             total={HOME_TOOLS.length}
             shown={TOOLS_PHONE_SHOWN}
             more={t("home.showAllTools", { count: HOME_TOOLS.length })}
+            everywhere
             className={appGrid}
           >
             {HOME_TOOLS.map((tool, at) => (
-              <li key={tool.key} className={cn("min-w-0", at >= TOOLS_PHONE_SHOWN && phoneExtra)}>
+              <li
+                key={tool.key}
+                className={cn(
+                  "min-w-0",
+                  at >= TOOLS_PHONE_SHOWN && phoneExtra,
+                  at >= TOOLS_TABLET_SHOWN && tabletExtra,
+                  at >= TOOLS_WIDE_SHOWN && wideExtra,
+                )}
+              >
                 <Link href={tool.href} className={appLink}>
                   <span
                     className={cn(
