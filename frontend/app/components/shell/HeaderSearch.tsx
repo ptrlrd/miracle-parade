@@ -1,51 +1,64 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import SearchTrigger from "@/app/components/search/SearchTrigger";
 import { usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 
-interface HeroWatch {
-  path: string;
-  shown: boolean;
-}
+type Hero = "shown" | "gone";
 
-export default function HeaderSearch() {
+function HeroWatcher({ onChange }: { onChange: (hero: Hero | null) => void }) {
   const pathname = usePathname();
-  const [watch, setWatch] = useState<HeroWatch | null>(null);
-
   useEffect(() => {
     const hero = document.querySelector("[data-hero-search]");
-    if (!hero) return;
+    if (!hero) {
+      onChange(null);
+      return;
+    }
     const bar = document.querySelector("header")?.getBoundingClientRect().height ?? 0;
     const observer = new IntersectionObserver(
-      ([entry]) => setWatch({ path: pathname, shown: entry?.isIntersecting ?? false }),
+      ([entry]) => onChange(entry?.isIntersecting ? "shown" : "gone"),
       { rootMargin: `-${Math.round(bar)}px 0px 0px 0px` },
     );
     observer.observe(hero);
     return () => observer.disconnect();
-  }, [pathname]);
+  }, [pathname, onChange]);
+  return null;
+}
 
-  const home = pathname === "/";
-  const watched = watch?.path === pathname;
-  const compact = watched ? watch.shown : home;
+export default function HeaderSearch() {
+  const [hero, setHero] = useState<Hero | null | undefined>(undefined);
+  const known = hero !== undefined;
+  const compact = hero === "shown";
+
+  const width = known
+    ? compact
+      ? "max-w-[10.5rem]"
+      : "max-w-[34rem]"
+    : "max-w-[34rem] [body:has([data-hero-search])_&]:max-w-[10.5rem]";
+  const shortLabel = known ? (compact ? "" : "hidden") : "hidden [body:has([data-hero-search])_&]:block";
+  const longLabel = known ? (compact ? "hidden" : "") : "[body:has([data-hero-search])_&]:hidden";
 
   return (
     <div
       className={cn(
         "flex min-w-0 flex-1 px-2 max-md:hidden",
-        home || watched ? "justify-end" : "justify-center",
+        hero === null ? "justify-center" : "justify-center [body:has([data-hero-search])_&]:justify-end",
       )}
     >
       <SearchTrigger
         variant="bar"
         large
-        short={compact}
+        shortClassName={shortLabel || undefined}
+        longClassName={longLabel || undefined}
         className={cn(
           "flex w-full motion-safe:transition-[max-width] motion-safe:duration-300 motion-safe:ease-out",
-          compact ? "max-w-[10.5rem]" : "max-w-[34rem]",
+          width,
         )}
       />
+      <Suspense fallback={null}>
+        <HeroWatcher onChange={setHero} />
+      </Suspense>
     </div>
   );
 }
