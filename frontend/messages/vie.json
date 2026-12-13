@@ -566,7 +566,8 @@
     "learnMore": "Tìm hiểu thêm",
     "marketMore": "Xem chợ hôm nay",
     "peopleTabs": "Hàng xóm và NPC",
-    "todayGo": "Hiện thẻ {n} trên {count}"
+    "todayGo": "Hiện thẻ {n} trên {count}",
+    "showAllTools": "Hiện tất cả {count} công cụ"
   },
   "browse": {
     "searchLabel": "Lọc theo tên",

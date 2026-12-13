@@ -566,7 +566,8 @@
     "learnMore": "Mehr erfahren",
     "marketMore": "Zum heutigen Markt",
     "peopleTabs": "Nachbarn und NPCs",
-    "todayGo": "Karte {n} von {count} anzeigen"
+    "todayGo": "Karte {n} von {count} anzeigen",
+    "showAllTools": "Alle {count} Tools anzeigen"
   },
   "browse": {
     "searchLabel": "Nach Namen filtern",

@@ -566,7 +566,8 @@
     "learnMore": "了解更多",
     "marketMore": "查看今日市場",
     "peopleTabs": "鄰居與NPC",
-    "todayGo": "顯示第 {n} 張卡片，共 {count} 張"
+    "todayGo": "顯示第 {n} 張卡片，共 {count} 張",
+    "showAllTools": "顯示全部 {count} 個工具"
   },
   "browse": {
     "searchLabel": "依名稱篩選",

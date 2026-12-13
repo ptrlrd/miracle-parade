@@ -643,7 +643,8 @@
     "learnMore": "詳しく見る",
     "marketMore": "今日のマーケットを見る",
     "peopleTabs": "住民とNPC",
-    "todayGo": "カード {n}/{count} を表示"
+    "todayGo": "カード {n}/{count} を表示",
+    "showAllTools": "全{count}ツールを表示"
   },
   "browse": {
     "searchLabel": "名前で絞り込む",

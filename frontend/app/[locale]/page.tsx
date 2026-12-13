@@ -17,9 +17,15 @@ import {
   Store,
 } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
-import { BrowseGrid } from "@/app/components/home/BrowseGrid";
 import DailyReset from "@/app/components/home/DailyReset";
-import { BROWSE_PHONE_ROWS, browseExtra, homeCard, todayCard } from "@/app/components/home/home-styles";
+import {
+  BROWSE_PHONE_SHOWN,
+  homeCard,
+  phoneExtra,
+  todayCard,
+  TOOLS_PHONE_SHOWN,
+} from "@/app/components/home/home-styles";
+import { ShowMoreGrid } from "@/app/components/home/ShowMoreGrid";
 import MarketMini from "@/app/components/home/MarketMini";
 import NextBirthday from "@/app/components/home/NextBirthday";
 import OngoingBanners from "@/app/components/home/OngoingBanners";
@@ -101,6 +107,8 @@ const HOME_TOOLS = [
   { href: "/tools/discord-bot", key: "discord", icon: Bot, tile: "bg-tile-blue" },
 ] as const;
 
+const appGrid =
+  "grid grid-cols-4 gap-x-3 gap-y-[1.1rem] sm:grid-cols-6 sm:gap-y-6 lg:grid-cols-8";
 const appArt = "size-[4.5rem] rounded-[1.25rem] shadow-[0_5px_0_var(--edge)]";
 const appLink =
   "group/app flex min-w-0 flex-col items-center gap-2 rounded-ctl text-center text-ink";
@@ -118,6 +126,15 @@ function SkyLabel({ id, className, children }: { id: string; className?: string;
     >
       {children}
     </h2>
+  );
+}
+
+function SeeAll({ full, short }: { full: string; short: string }) {
+  return (
+    <>
+      <span className="sm:hidden">{short}</span>
+      <span className="max-sm:hidden">{full}</span>
+    </>
   );
 }
 
@@ -339,7 +356,7 @@ export default async function HomePage() {
           <SkyLabel id="home-today" className="lg:sr-only">
             {t("home.labelToday")}
           </SkyLabel>
-          <TodayRow>
+          <TodayRow cards={3 + (banners.length > 0 ? 1 : 0) + (codes.length > 0 ? 1 : 0)}>
             <div className="max-lg:contents lg:flex lg:min-w-0 lg:flex-col lg:gap-5">
               <section
                 data-today-card
@@ -451,9 +468,15 @@ export default async function HomePage() {
           <SkyLabel id="home-browse" className="mb-4">
             {t("home.labelBrowse")}
           </SkyLabel>
-          <BrowseGrid total={browseItems.length}>
+          <ShowMoreGrid
+            id="home-browse-list"
+            total={browseItems.length}
+            shown={BROWSE_PHONE_SHOWN}
+            more={t("home.showAll", { count: browseItems.length })}
+            className={appGrid}
+          >
             {browseItems.map((item, at) => (
-              <li key={item.key} className={cn("min-w-0", at >= BROWSE_PHONE_ROWS && browseExtra)}>
+              <li key={item.key} className={cn("min-w-0", at >= BROWSE_PHONE_SHOWN && phoneExtra)}>
                 <Link href={item.href} className={appLink}>
                   <SectionArt
                     section={item.art}
@@ -463,16 +486,22 @@ export default async function HomePage() {
                 </Link>
               </li>
             ))}
-          </BrowseGrid>
+          </ShowMoreGrid>
         </section>
 
         <section aria-labelledby="home-tools" className="max-lg:mt-4 lg:mt-5">
           <SkyLabel id="home-tools" className="mb-4">
             {t("nav.tools")}
           </SkyLabel>
-          <ul className="max-sm:-mx-(--spacing-gutter) max-sm:flex max-sm:snap-x max-sm:gap-3 max-sm:overflow-x-auto max-sm:scroll-px-(--spacing-gutter) max-sm:px-(--spacing-gutter) max-sm:pb-2 max-sm:[scrollbar-width:none] sm:grid sm:grid-cols-4 sm:gap-x-3 sm:gap-y-6 lg:grid-cols-8">
-            {HOME_TOOLS.map((tool) => (
-              <li key={tool.key} className="min-w-0 max-sm:flex-[0_0_4.75rem] max-sm:snap-start">
+          <ShowMoreGrid
+            id="home-tools-list"
+            total={HOME_TOOLS.length}
+            shown={TOOLS_PHONE_SHOWN}
+            more={t("home.showAllTools", { count: HOME_TOOLS.length })}
+            className={appGrid}
+          >
+            {HOME_TOOLS.map((tool, at) => (
+              <li key={tool.key} className={cn("min-w-0", at >= TOOLS_PHONE_SHOWN && phoneExtra)}>
                 <Link href={tool.href} className={appLink}>
                   <span
                     className={cn(
@@ -500,7 +529,7 @@ export default async function HomePage() {
                 </Link>
               </li>
             ))}
-          </ul>
+          </ShowMoreGrid>
         </section>
 
         <div className="grid gap-4 sm:gap-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
@@ -514,7 +543,7 @@ export default async function HomePage() {
                   count: neighbors.length,
                   more: (
                     <ArrowLink href="/neighbors">
-                      {t("home.neighborsAll", { count: neighbors.length })}
+                      <SeeAll full={t("home.neighborsAll", { count: neighbors.length })} short={t("home.seeAll")} />
                     </ArrowLink>
                   ),
                   panel: <PeopleGrid people={neighbors} locale={locale as Locale} />,
@@ -527,7 +556,7 @@ export default async function HomePage() {
                         count: npcs.length,
                         more: (
                           <ArrowLink href="/npcs">
-                            {t("home.npcsAll", { count: npcs.length })}
+                            <SeeAll full={t("home.npcsAll", { count: npcs.length })} short={t("home.seeAll")} />
                           </ArrowLink>
                         ),
                         panel: <PeopleGrid people={npcs} locale={locale as Locale} />,
@@ -545,7 +574,11 @@ export default async function HomePage() {
               tone="starsea"
               icon={History}
               className="mb-0"
-              action={<ArrowLink href="/changelog">{t("home.allChanges")}</ArrowLink>}
+              action={
+                <ArrowLink href="/changelog">
+                  <SeeAll full={t("home.allChanges")} short={t("home.seeAll")} />
+                </ArrowLink>
+              }
             />
             {siteChanges.length > 0 ? (
               <SiteChangeList changes={siteChanges.slice(0, RECENT_CHANGES)} clamp />
