@@ -528,6 +528,7 @@
       "images": "Эмодзи, стикеры, все значки"
     },
     "neighborsAll": "Все соседи: {count}",
+    "npcsAll": "Все NPC: {count}",
     "updatesTitle": "Недавние изменения",
     "updatesEmpty": "Изменений пока нет.",
     "allChanges": "Вся история изменений",

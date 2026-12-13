@@ -528,6 +528,7 @@
       "images": "Emojiler, çıkartmalar, tüm simgeler"
     },
     "neighborsAll": "{count} komşunun tümü",
+    "npcsAll": "{count} NPC'nin tümü",
     "updatesTitle": "Son değişiklikler",
     "updatesEmpty": "Henüz değişiklik yok.",
     "allChanges": "Tüm değişiklik günlüğü",

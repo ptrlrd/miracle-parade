@@ -528,6 +528,7 @@
       "images": "이모지, 스티커, 모든 아이콘"
     },
     "neighborsAll": "이웃 {count}명 모두 보기",
+    "npcsAll": "NPC {count}명 모두",
     "updatesTitle": "최근 변경",
     "updatesEmpty": "아직 변경 내용이 없습니다.",
     "allChanges": "전체 변경 기록",

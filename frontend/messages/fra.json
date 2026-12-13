@@ -528,6 +528,7 @@
       "images": "Émojis, stickers, toutes les icônes"
     },
     "neighborsAll": "Les {count} voisins",
+    "npcsAll": "Les {count} PNJ",
     "updatesTitle": "Modifications récentes",
     "updatesEmpty": "Aucune modification pour l'instant.",
     "allChanges": "Journal complet",

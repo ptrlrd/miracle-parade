@@ -528,6 +528,7 @@
       "images": "表情、贴纸和所有图标"
     },
     "neighborsAll": "全部 {count} 位友邻",
+    "npcsAll": "全部 {count} 位NPC",
     "updatesTitle": "最近变更",
     "updatesEmpty": "还没有变更。",
     "allChanges": "完整更新日志",

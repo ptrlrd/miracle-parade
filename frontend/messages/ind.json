@@ -528,6 +528,7 @@
       "images": "Emoji, stiker, semua ikon"
     },
     "neighborsAll": "Semua {count} Tetangga",
+    "npcsAll": "Semua {count} NPC",
     "updatesTitle": "Perubahan terbaru",
     "updatesEmpty": "Belum ada perubahan.",
     "allChanges": "Catatan perubahan lengkap",
