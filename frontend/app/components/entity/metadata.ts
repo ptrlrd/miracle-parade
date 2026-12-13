@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
-import { resolveRef, resolveRefs } from "@/lib/api";
+import { resolveRef, resolveRefs, resolveRefsInOrder } from "@/lib/api";
 import { getDataMentions } from "@/lib/data-tables";
 import { entityHref } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
@@ -226,12 +226,11 @@ async function craftedFrom(entity: Entity, locale: Locale, label: string): Promi
   if (entity.kind !== "furniture" || !entity.recipe) return "";
   const recipe = await resolveRef(entity.recipe);
   if (!recipe || recipe.kind !== "recipe" || recipe.materials.length === 0) return "";
-  const parts = await Promise.all(
-    recipe.materials.map(async (material) => {
-      const item = await resolveRef(material.item);
-      return item ? `${material.qty} × ${localize(item.name, locale)}` : "";
-    }),
-  );
+  const items = await resolveRefsInOrder(recipe.materials.map((material) => material.item));
+  const parts = recipe.materials.map((material, index) => {
+    const item = items[index];
+    return item ? `${material.qty} × ${localize(item.name, locale)}` : "";
+  });
   return parts.every(Boolean) ? `${label}: ${parts.join(", ")}` : "";
 }
 
@@ -284,12 +283,11 @@ async function dishDescription(entity: Recipe, name: string, locale: Locale): Pr
 }
 
 async function materialsSentence(entity: Recipe, locale: Locale, label: string): Promise<string> {
-  const parts = await Promise.all(
-    entity.materials.map(async (material) => {
-      const item = await resolveRef(material.item);
-      return item ? `${material.qty} × ${localize(item.name, locale)}` : "";
-    }),
-  );
+  const items = await resolveRefsInOrder(entity.materials.map((material) => material.item));
+  const parts = entity.materials.map((material, index) => {
+    const item = items[index];
+    return item ? `${material.qty} × ${localize(item.name, locale)}` : "";
+  });
   return parts.length > 0 && parts.every(Boolean) ? `${label}: ${parts.join(", ")}` : "";
 }
 
