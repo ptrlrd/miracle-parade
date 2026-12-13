@@ -566,7 +566,8 @@
     "learnMore": "ดูเพิ่มเติม",
     "marketMore": "ดูตลาดวันนี้",
     "peopleTabs": "เพื่อนบ้านและ NPC",
-    "todayGo": "แสดงการ์ด {n} จาก {count}"
+    "todayGo": "แสดงการ์ด {n} จาก {count}",
+    "showAllTools": "แสดงเครื่องมือทั้งหมด {count} รายการ"
   },
   "browse": {
     "searchLabel": "กรองตามชื่อ",

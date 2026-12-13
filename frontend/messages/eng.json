@@ -799,7 +799,8 @@
     "learnMore": "Learn more",
     "marketMore": "See today's market",
     "peopleTabs": "Neighbors and NPCs",
-    "todayGo": "Show card {n} of {count}"
+    "todayGo": "Show card {n} of {count}",
+    "showAllTools": "Show all {count} tools"
   },
   "browse": {
     "searchLabel": "Filter by name",

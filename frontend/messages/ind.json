@@ -566,7 +566,8 @@
     "learnMore": "Pelajari lebih lanjut",
     "marketMore": "Lihat pasar hari ini",
     "peopleTabs": "Tetangga dan NPC",
-    "todayGo": "Tampilkan kartu {n} dari {count}"
+    "todayGo": "Tampilkan kartu {n} dari {count}",
+    "showAllTools": "Tampilkan semua {count} alat"
   },
   "browse": {
     "searchLabel": "Saring menurut nama",

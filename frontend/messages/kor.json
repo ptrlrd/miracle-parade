@@ -566,7 +566,8 @@
     "learnMore": "자세히 보기",
     "marketMore": "오늘의 마켓 보기",
     "peopleTabs": "이웃과 NPC",
-    "todayGo": "카드 {count}개 중 {n}번째 보기"
+    "todayGo": "카드 {count}개 중 {n}번째 보기",
+    "showAllTools": "도구 {count}개 모두 보기"
   },
   "browse": {
     "searchLabel": "이름으로 필터",

@@ -566,7 +566,8 @@
     "learnMore": "Подробнее",
     "marketMore": "Рынок на сегодня",
     "peopleTabs": "Соседи и НПС",
-    "todayGo": "Показать карточку {n} из {count}"
+    "todayGo": "Показать карточку {n} из {count}",
+    "showAllTools": "Показать все инструменты ({count})"
   },
   "browse": {
     "searchLabel": "Фильтр по названию",

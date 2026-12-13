@@ -566,7 +566,8 @@
     "learnMore": "Daha fazla bilgi",
     "marketMore": "Bugünün pazarını gör",
     "peopleTabs": "Komşular ve NPC'ler",
-    "todayGo": "{count} karttan {n}. kartı göster"
+    "todayGo": "{count} karttan {n}. kartı göster",
+    "showAllTools": "{count} aracın tümünü göster"
   },
   "browse": {
     "searchLabel": "Ada göre filtrele",

@@ -10,10 +10,11 @@ function visibleCards(row: HTMLElement): HTMLElement[] {
   return [...row.querySelectorAll<HTMLElement>(CARD)].filter((card) => card.offsetParent !== null);
 }
 
-export function TodayRow({ children }: { children: ReactNode }) {
+export function TodayRow({ cards, children }: { cards: number; children: ReactNode }) {
   const t = useTranslations("home");
   const row = useRef<HTMLDivElement>(null);
-  const [count, setCount] = useState(0);
+  const touched = useRef(false);
+  const [count, setCount] = useState(cards);
   const [current, setCurrent] = useState(0);
 
   useEffect(() => {
@@ -35,17 +36,38 @@ export function TodayRow({ children }: { children: ReactNode }) {
       if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 2) nearest = cards.length - 1;
       setCurrent(nearest);
     };
-    measure();
-    el.addEventListener("scroll", measure, { passive: true });
+    const touch = () => {
+      touched.current = true;
+    };
+    const settle = () => {
+      if (!touched.current && el.scrollLeft !== 0) el.scrollLeft = 0;
+      measure();
+    };
+    const resized = new ResizeObserver(settle);
+    for (const card of el.querySelectorAll<HTMLElement>(CARD)) resized.observe(card);
+    settle();
+    el.addEventListener("scroll", settle, { passive: true });
+    el.addEventListener("pointerdown", touch, { passive: true });
+    el.addEventListener("touchstart", touch, { passive: true });
+    el.addEventListener("wheel", touch, { passive: true });
+    el.addEventListener("keydown", touch);
+    el.addEventListener("focusin", touch);
     window.addEventListener("resize", measure);
     return () => {
-      el.removeEventListener("scroll", measure);
+      resized.disconnect();
+      el.removeEventListener("scroll", settle);
+      el.removeEventListener("pointerdown", touch);
+      el.removeEventListener("touchstart", touch);
+      el.removeEventListener("wheel", touch);
+      el.removeEventListener("keydown", touch);
+      el.removeEventListener("focusin", touch);
       window.removeEventListener("resize", measure);
     };
   }, []);
 
   const go = (at: number) => {
     const el = row.current;
+    touched.current = true;
     const card = el ? visibleCards(el)[at] : undefined;
     if (!el || !card) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
