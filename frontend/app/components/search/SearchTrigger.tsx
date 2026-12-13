@@ -67,6 +67,7 @@ export default function SearchTrigger({
         aria-label={s.searchTriggerLong}
         aria-haspopup="dialog"
         aria-keyshortcuts="Control+K Meta+K"
+        data-hero-search=""
         className={cn(
           "on-sheet group/search cursor-text flex w-full max-w-[35rem] items-center gap-2.5 rounded-full border-4 border-sheet-border bg-sheet py-1.5 pr-1.5 pl-4 text-left text-base text-muted shadow-drop transition-transform duration-150 active:translate-y-0.5 sm:py-2 sm:pr-2 sm:pl-[1.375rem] sm:text-lead",
           className,

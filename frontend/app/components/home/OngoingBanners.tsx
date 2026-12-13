@@ -16,7 +16,17 @@ function subscribeMinute(onChange: () => void): () => void {
 const currentMinute = () => Math.floor(Date.now() / 60_000);
 const serverNull = () => null;
 
-export default function OngoingBanners({ banners }: { banners: Banner[] }) {
+export default function OngoingBanners({
+  banners,
+  limit,
+  phoneLimit,
+  className,
+}: {
+  banners: Banner[];
+  limit?: number;
+  phoneLimit?: number;
+  className?: string;
+}) {
   const t = useTranslations("home");
   const locale = useLocale() as Locale;
   const server = useServer();
@@ -36,13 +46,14 @@ export default function OngoingBanners({ banners }: { banners: Banner[] }) {
   const live = banners
     .map((banner) => ({ banner, end: bannerEnd(banner, server) }))
     .filter(({ end }) => end > now)
-    .sort((a, b) => a.end - b.end);
+    .sort((a, b) => a.end - b.end)
+    .slice(0, limit);
   if (live.length === 0)
     return <p className="text-small text-muted">{t("bannersNone")}</p>;
 
   return (
-    <ul className="flex flex-col gap-2">
-      {live.map(({ banner, end }) => {
+    <ul className={cn("flex flex-col gap-2", className)}>
+      {live.map(({ banner, end }, at) => {
         const hours = Math.floor((end - now) / 3_600_000);
         const left =
           hours >= 48
@@ -95,7 +106,10 @@ export default function OngoingBanners({ banners }: { banners: Banner[] }) {
           ? "group relative isolate flex min-h-24 items-end justify-between gap-3 overflow-hidden rounded-ctl px-3 py-2.5 text-snow"
           : "flex items-center justify-between gap-3 rounded-ctl border-2 border-line bg-paper px-3 py-2";
         return (
-          <li key={`${banner.name}-${banner.date}`}>
+          <li
+            key={`${banner.name}-${banner.date}`}
+            className={cn(phoneLimit !== undefined && at >= phoneLimit && "max-lg:hidden")}
+          >
             {banner.href ? (
               <Link
                 href={banner.href}

@@ -559,7 +559,14 @@
     "helpStart": "Jetzt mitmachen",
     "seasonNow": "Jetzt in der Saison:",
     "trustLine": "Alle Zahlen stammen aus dem veröffentlichten Spiel, und Spieler prüfen und korrigieren sie.",
-    "trustLink": "So bleiben die Daten korrekt"
+    "trustLink": "So bleiben die Daten korrekt",
+    "labelToday": "Heute",
+    "labelBrowse": "Stöbern",
+    "showAll": "Alle {count} Kategorien anzeigen",
+    "learnMore": "Mehr erfahren",
+    "marketMore": "Zum heutigen Markt",
+    "peopleTabs": "Nachbarn und NPCs",
+    "todayGo": "Karte {n} von {count} anzeigen"
   },
   "browse": {
     "searchLabel": "Nach Namen filtern",

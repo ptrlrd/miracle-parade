@@ -559,7 +559,14 @@
     "helpStart": "Katkıda bulunmaya başla",
     "seasonNow": "Şu an sezonda:",
     "trustLine": "Tüm sayılar yayımlanmış oyundan gelir; oyuncular kontrol edip düzeltir.",
-    "trustLink": "Verileri nasıl doğru tutuyoruz"
+    "trustLink": "Verileri nasıl doğru tutuyoruz",
+    "labelToday": "Bugün",
+    "labelBrowse": "Göz at",
+    "showAll": "{count} kategorinin tümünü göster",
+    "learnMore": "Daha fazla bilgi",
+    "marketMore": "Bugünün pazarını gör",
+    "peopleTabs": "Komşular ve NPC'ler",
+    "todayGo": "{count} karttan {n}. kartı göster"
   },
   "browse": {
     "searchLabel": "Ada göre filtrele",

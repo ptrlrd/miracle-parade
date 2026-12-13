@@ -1,5 +1,6 @@
 import AccountButton, { AccountIconLink, SignInButton } from "@/app/components/account/AccountButton";
 import SearchTrigger from "@/app/components/search/SearchTrigger";
+import HeaderSearch from "./HeaderSearch";
 import { backendUrl } from "@/lib/backend";
 import Brand from "./Brand";
 import HeaderNav from "./HeaderNav";
@@ -13,9 +14,7 @@ export default function Header() {
         <div className="on-bar relative flex min-h-header items-center gap-1.5 rounded-b-[1.375rem] bg-bar py-2 pr-2.5 pl-3.5 shadow-bar xl:rounded-b-[1.625rem] xl:px-[1.125rem]">
           <Brand className="xl:mr-2.5" />
           <HeaderNav />
-          <div className="flex min-w-0 flex-1 justify-center px-2 max-md:hidden">
-            <SearchTrigger variant="bar" large className="flex w-full max-w-[34rem]" />
-          </div>
+          <HeaderSearch />
           <span className="flex-1 md:hidden" />
           <SearchTrigger variant="icon" className="md:hidden" />
           {backendUrl() && <AccountIconLink className="sm:hidden" />}

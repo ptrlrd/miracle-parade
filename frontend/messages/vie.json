@@ -559,7 +559,14 @@
     "helpStart": "Bắt đầu đóng góp",
     "seasonNow": "Đang trong mùa:",
     "trustLine": "Mọi con số đều lấy từ bản game đã phát hành, và người chơi kiểm tra, sửa lỗi.",
-    "trustLink": "Cách giữ dữ liệu chính xác"
+    "trustLink": "Cách giữ dữ liệu chính xác",
+    "labelToday": "Hôm nay",
+    "labelBrowse": "Duyệt",
+    "showAll": "Hiện tất cả {count} mục",
+    "learnMore": "Tìm hiểu thêm",
+    "marketMore": "Xem chợ hôm nay",
+    "peopleTabs": "Hàng xóm và NPC",
+    "todayGo": "Hiện thẻ {n} trên {count}"
   },
   "browse": {
     "searchLabel": "Lọc theo tên",

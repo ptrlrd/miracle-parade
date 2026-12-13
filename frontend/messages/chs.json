@@ -559,7 +559,14 @@
     "helpStart": "开始贡献",
     "seasonNow": "当前季节：",
     "trustLine": "所有数据都来自已发布的游戏，并由玩家核对和修正。",
-    "trustLink": "数据如何保持准确"
+    "trustLink": "数据如何保持准确",
+    "labelToday": "今日",
+    "labelBrowse": "浏览",
+    "showAll": "显示全部 {count} 个分类",
+    "learnMore": "了解更多",
+    "marketMore": "查看今日市场",
+    "peopleTabs": "邻居与NPC",
+    "todayGo": "显示第 {n} 张卡片，共 {count} 张"
   },
   "browse": {
     "searchLabel": "按名称筛选",
