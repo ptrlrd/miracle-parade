@@ -1475,7 +1475,8 @@
       },
       "voyage": {
         "title": "Sternenreise",
-        "body": "Jede Sterneninsel, ihre Stufenchancen, was dort lebt und wen du mitnehmen solltest."
+        "body": "Jede Sterneninsel, ihre Stufenchancen, was dort lebt und wen du mitnehmen solltest.",
+        "label": "Interaktive Karte"
       },
       "studio": {
         "title": "Outfit-Studio",

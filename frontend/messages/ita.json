@@ -1475,7 +1475,8 @@
       },
       "voyage": {
         "title": "Viaggio nel Mare Stellare",
-        "body": "Ogni Isoletta, le probabilità dei suoi livelli, cosa ci vive e chi portare."
+        "body": "Ogni Isoletta, le probabilità dei suoi livelli, cosa ci vive e chi portare.",
+        "label": "Mappa interattiva"
       },
       "studio": {
         "title": "Studio dei completi",

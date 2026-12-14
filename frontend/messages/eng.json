@@ -1708,7 +1708,8 @@
       },
       "voyage": {
         "title": "Starsea Voyage",
-        "body": "Every islet, its tier chances, what lives there and who to bring."
+        "body": "Every islet, its tier chances, what lives there and who to bring.",
+        "label": "Interactive map"
       },
       "studio": {
         "title": "Outfit studio",

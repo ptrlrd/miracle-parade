@@ -1475,7 +1475,8 @@
       },
       "voyage": {
         "title": "Voyage stellaire",
-        "body": "Chaque îlot, ses chances de rang, ce qui y vit et qui emmener."
+        "body": "Chaque îlot, ses chances de rang, ce qui y vit et qui emmener.",
+        "label": "Carte interactive"
       },
       "studio": {
         "title": "Studio de tenues",
