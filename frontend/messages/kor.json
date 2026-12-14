@@ -413,7 +413,11 @@
     "menuDiscord": "Discord",
     "footerDiscord": "Discord 참여하기",
     "footerSocial": "Miracle Parade 팔로우",
-    "footerSocialOn": "{network}의 Miracle Parade"
+    "footerSocialOn": "{network}의 Miracle Parade",
+    "footerGuides": "인기 가이드",
+    "footerArbor": "루카 나무 레벨",
+    "footerVignettes": "비네트",
+    "footerCodes": "교환 코드"
   },
   "notFound": {
     "metaTitle": "페이지를 찾을 수 없음",
@@ -2646,7 +2650,19 @@
     "treeNote": "루카 나무가 도달한 레벨을 누르세요. 그 레벨까지 모두 체크됩니다.",
     "levelsNote": "레벨 번호는 플레이어들이 세는 방식을 따르며, 성장 트리의 순서와 조금 다릅니다.",
     "guideLink": "루카 나무 레벨 가이드",
-    "tableLink": "루카 나무 표"
+    "tableLink": "루카 나무 표",
+    "glance": "한눈에 보기",
+    "glanceLevels": "레벨",
+    "glanceLuca": "{currency} 합계",
+    "glanceFarmPlots": "농지 칸",
+    "glanceNeighbors": "이웃 자리",
+    "glanceFruitSlots": "루카 열매 슬롯",
+    "glanceLucasprouts": "돌려받는 루아",
+    "byKind": "종류별 해금",
+    "byKindNote": "레벨 번호는 플레이어가 세는 방식을 따릅니다. 한 레벨에 이름이 두 개면 행성의 은하에 맞는 쪽이 자랍니다. 업그레이드당 농지 칸 수와 기본 루카 열매 슬롯은 플레이어 제보입니다.",
+    "kindFruits": "루카 열매",
+    "kindEcology": "꽃나무",
+    "levelShort": "Lv.{level}"
   },
   "recipeFinder": {
     "title": "레시피 찾기",

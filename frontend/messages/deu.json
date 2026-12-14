@@ -413,7 +413,11 @@
     "menuDiscord": "Discord",
     "footerDiscord": "Dem Discord beitreten",
     "footerSocial": "Miracle Parade folgen",
-    "footerSocialOn": "Miracle Parade auf {network}"
+    "footerSocialOn": "Miracle Parade auf {network}",
+    "footerGuides": "Beliebte Guides",
+    "footerArbor": "Stufen des Luca-Baums",
+    "footerVignettes": "Vignetten",
+    "footerCodes": "Einlösecodes"
   },
   "notFound": {
     "metaTitle": "Seite nicht gefunden",
@@ -2646,7 +2650,19 @@
     "treeNote": "Tippe auf die Stufe, die dein Baum erreicht hat. Alles bis dahin wird abgehakt.",
     "levelsNote": "Die Stufennummern folgen der Zählweise der Spieler, die etwas von der Reihenfolge des Wachstumsbaums abweicht.",
     "guideLink": "Guide zu den Stufen des Luca-Baums",
-    "tableLink": "Tabelle zum Luca-Baum"
+    "tableLink": "Tabelle zum Luca-Baum",
+    "glance": "Auf einen Blick",
+    "glanceLevels": "Stufen",
+    "glanceLuca": "{currency} insgesamt",
+    "glanceFarmPlots": "Feldparzellen",
+    "glanceNeighbors": "Nachbarplätze",
+    "glanceFruitSlots": "Luca-Frucht-Plätze",
+    "glanceLucasprouts": "Luca-Knospen zurück",
+    "byKind": "Freischaltungen nach Art",
+    "byKindNote": "Die Stufennummern folgen der Zählung der Spieler. Zeigt eine Stufe zwei Namen, wächst auf deinem Planeten der seiner Galaxie. Parzellen pro Ausbau und die freien Luca-Frucht-Plätze stammen aus Spielerberichten.",
+    "kindFruits": "Luca-Früchte",
+    "kindEcology": "Blütenbäume",
+    "levelShort": "St. {level}"
   },
   "recipeFinder": {
     "title": "Rezeptfinder",

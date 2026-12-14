@@ -413,7 +413,11 @@
     "menuDiscord": "Discord",
     "footerDiscord": "Tham gia Discord",
     "footerSocial": "Theo dõi Miracle Parade",
-    "footerSocialOn": "Miracle Parade trên {network}"
+    "footerSocialOn": "Miracle Parade trên {network}",
+    "footerGuides": "Hướng dẫn phổ biến",
+    "footerArbor": "Cấp Cây Luca",
+    "footerVignettes": "Tiểu cảnh",
+    "footerCodes": "Mã đổi quà"
   },
   "notFound": {
     "metaTitle": "Không tìm thấy trang",
@@ -2646,7 +2650,19 @@
     "treeNote": "Chạm vào cấp mà Cây của bạn đã đạt. Mọi cấp trước đó đều được đánh dấu.",
     "levelsNote": "Số cấp theo cách người chơi đếm, hơi khác với thứ tự của cây tăng trưởng.",
     "guideLink": "Hướng dẫn các cấp Cây Luca",
-    "tableLink": "Bảng Cây Luca"
+    "tableLink": "Bảng Cây Luca",
+    "glance": "Tổng quan",
+    "glanceLevels": "cấp",
+    "glanceLuca": "Tổng {currency}",
+    "glanceFarmPlots": "ô ruộng",
+    "glanceNeighbors": "chỗ hàng xóm",
+    "glanceFruitSlots": "ô Quả Luca",
+    "glanceLucasprouts": "Mầm Luca nhận lại",
+    "byKind": "Mở khóa theo loại",
+    "byKindNote": "Số cấp theo cách người chơi đếm. Khi một cấp có hai tên, hành tinh của bạn sẽ mọc cái thuộc thiên hà của nó. Số ô ruộng mỗi lần nâng cấp và các ô Quả Luca miễn phí là theo báo cáo của người chơi.",
+    "kindFruits": "Quả Luca",
+    "kindEcology": "Cây hoa",
+    "levelShort": "Cấp {level}"
   },
   "recipeFinder": {
     "title": "Tìm công thức",

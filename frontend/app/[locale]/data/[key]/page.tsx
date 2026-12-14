@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Table2 } from "lucide-react";
+import { ArborGlance } from "@/app/components/data/ArborGlance";
 import { DataSectionTable } from "@/app/components/data/DataSectionTable";
 import { LeafHeading, SectionMark } from "@/app/components/ui";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
@@ -11,6 +12,8 @@ import { clothingNumber, studioHref } from "@/lib/character";
 import { getDataTable, type DataTable } from "@/lib/data-tables";
 import { shownTable } from "@/lib/data-view";
 import { localize } from "@/lib/localize";
+import { ARBOR_TABLE } from "@/lib/luca-arbor";
+import { arborGlance } from "@/lib/luca-arbor-glance";
 import {
   absoluteUrl,
   alternatesFor,
@@ -75,6 +78,7 @@ export default async function DataTablePage({ params }: Props) {
   const intro = localize(table.intro ?? {}, locale);
   const url = absoluteUrl(localePath(`/data/${key}`, locale));
   const partOf = systemsForTable(key);
+  const glance = key === ARBOR_TABLE ? arborGlance(table, locale) : null;
 
   const sections = table.sections.map((section) => {
     const shown = shownTable(section.columns, section.rows, locale, (id) => byId.get(id));
@@ -172,6 +176,7 @@ export default async function DataTablePage({ params }: Props) {
             </nav>
           )}
         </header>
+        {glance && <ArborGlance glance={glance} lang={HTML_LANG[locale]} />}
         {sections.map((section) => (
           <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`}>
             <LeafHeading

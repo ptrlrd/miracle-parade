@@ -413,7 +413,11 @@
     "menuDiscord": "Discord",
     "footerDiscord": "Gabung ke Discord",
     "footerSocial": "Ikuti Miracle Parade",
-    "footerSocialOn": "Miracle Parade di {network}"
+    "footerSocialOn": "Miracle Parade di {network}",
+    "footerGuides": "Panduan populer",
+    "footerArbor": "Level Luca Arbor",
+    "footerVignettes": "Vignette",
+    "footerCodes": "Kode tukar"
   },
   "notFound": {
     "metaTitle": "Halaman tidak ditemukan",
@@ -2646,7 +2650,19 @@
     "treeNote": "Ketuk level yang sudah dicapai Arbor-mu. Semua level sebelumnya ikut dicentang.",
     "levelsNote": "Nomor level mengikuti cara pemain menghitungnya, yang sedikit berbeda dari urutan pohon pertumbuhan.",
     "guideLink": "Panduan level Luca Arbor",
-    "tableLink": "Tabel Luca Arbor"
+    "tableLink": "Tabel Luca Arbor",
+    "glance": "Sekilas",
+    "glanceLevels": "level",
+    "glanceLuca": "total {currency}",
+    "glanceFarmPlots": "petak ladang",
+    "glanceNeighbors": "slot tetangga",
+    "glanceFruitSlots": "slot Buah Luca",
+    "glanceLucasprouts": "Lucasprout kembali",
+    "byKind": "Buka menurut jenis",
+    "byKindNote": "Nomor level mengikuti cara pemain menghitung. Jika satu level menampilkan dua nama, planetmu menumbuhkan yang sesuai galaksinya. Jumlah petak per peningkatan dan slot Buah Luca gratis berasal dari laporan pemain.",
+    "kindFruits": "Buah Luca",
+    "kindEcology": "Pohon bunga",
+    "levelShort": "Lv. {level}"
   },
   "recipeFinder": {
     "title": "Pencari resep",

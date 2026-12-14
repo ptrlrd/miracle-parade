@@ -413,7 +413,11 @@
     "menuDiscord": "Discord",
     "footerDiscord": "เข้าร่วม Discord",
     "footerSocial": "ติดตาม Miracle Parade",
-    "footerSocialOn": "Miracle Parade บน {network}"
+    "footerSocialOn": "Miracle Parade บน {network}",
+    "footerGuides": "คู่มือยอดนิยม",
+    "footerArbor": "เลเวลต้นลูก้า",
+    "footerVignettes": "วิกเน็ตต์",
+    "footerCodes": "โค้ดแลกรางวัล"
   },
   "notFound": {
     "metaTitle": "ไม่พบหน้านี้",
@@ -2646,7 +2650,19 @@
     "treeNote": "แตะเลเวลที่ต้นลูก้าของคุณไปถึง ทุกเลเวลก่อนหน้านั้นจะถูกติ๊กให้",
     "levelsNote": "หมายเลขเลเวลเป็นไปตามที่ผู้เล่นนับกัน ซึ่งต่างจากลำดับของแผนผังการเติบโตเล็กน้อย",
     "guideLink": "คู่มือเลเวลต้นลูก้า",
-    "tableLink": "ตารางต้นลูก้า"
+    "tableLink": "ตารางต้นลูก้า",
+    "glance": "สรุปภาพรวม",
+    "glanceLevels": "เลเวล",
+    "glanceLuca": "{currency} ทั้งหมด",
+    "glanceFarmPlots": "แปลงเพาะปลูก",
+    "glanceNeighbors": "ที่ว่างเพื่อนบ้าน",
+    "glanceFruitSlots": "ช่องผลลูก้า",
+    "glanceLucasprouts": "หน่ออ่อนลูก้าที่ได้คืน",
+    "byKind": "ปลดล็อกตามประเภท",
+    "byKindNote": "หมายเลขเลเวลนับตามที่ผู้เล่นนับ หากเลเวลใดมีสองชื่อ ดาวของคุณจะปลูกอันที่ตรงกับกาแล็กซีของมัน จำนวนแปลงต่อการอัปเกรดและช่องผลลูก้าที่มีให้ฟรีมาจากรายงานของผู้เล่น",
+    "kindFruits": "ผลลูก้า",
+    "kindEcology": "ต้นไม้ดอก",
+    "levelShort": "Lv. {level}"
   },
   "recipeFinder": {
     "title": "ตัวค้นหาสูตร",

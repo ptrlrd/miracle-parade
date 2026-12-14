@@ -646,7 +646,11 @@
     "menuDiscord": "Discord",
     "footerDiscord": "Join the Discord",
     "footerSocial": "Follow Miracle Parade",
-    "footerSocialOn": "Miracle Parade on {network}"
+    "footerSocialOn": "Miracle Parade on {network}",
+    "footerGuides": "Popular guides",
+    "footerArbor": "Luca Arbor levels",
+    "footerVignettes": "Vignettes",
+    "footerCodes": "Redeem codes"
   },
   "notFound": {
     "metaTitle": "Page not found",
@@ -2880,7 +2884,19 @@
     "treeNote": "Tap the level your Arbor has reached. Everything up to it is ticked off.",
     "levelsNote": "Level numbers follow how players count them, which differs a little from the order of the growth tree.",
     "guideLink": "Luca Arbor levels guide",
-    "tableLink": "Luca Arbor table"
+    "tableLink": "Luca Arbor table",
+    "glance": "At a glance",
+    "glanceLevels": "levels",
+    "glanceLuca": "{currency} in all",
+    "glanceFarmPlots": "farm plots",
+    "glanceNeighbors": "Neighbor slots",
+    "glanceFruitSlots": "Luca Fruit slots",
+    "glanceLucasprouts": "Lucasprouts back",
+    "byKind": "Unlocks by kind",
+    "byKindNote": "Level numbers follow how players count them. Where a level shows two names, your planet grows the one for its galaxy. Farm plots per upgrade and the free Luca Fruit slots are what players report.",
+    "kindFruits": "Luca Fruits",
+    "kindEcology": "Flower trees",
+    "levelShort": "Lv. {level}"
   },
   "recipeFinder": {
     "title": "Recipe finder",

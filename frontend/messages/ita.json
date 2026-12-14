@@ -413,7 +413,11 @@
     "menuDiscord": "Discord",
     "footerDiscord": "Unisciti al Discord",
     "footerSocial": "Segui Miracle Parade",
-    "footerSocialOn": "Miracle Parade su {network}"
+    "footerSocialOn": "Miracle Parade su {network}",
+    "footerGuides": "Guide popolari",
+    "footerArbor": "Livelli dell'Albero di Lua",
+    "footerVignettes": "Vignette",
+    "footerCodes": "Codici riscattabili"
   },
   "notFound": {
     "metaTitle": "Pagina non trovata",
@@ -2646,7 +2650,19 @@
     "treeNote": "Tocca il livello raggiunto dal tuo Albero. Tutto ciò che viene prima è spuntato.",
     "levelsNote": "I numeri dei livelli seguono il modo in cui li contano i giocatori, che differisce un po' dall'ordine dell'albero di crescita.",
     "guideLink": "Guida ai livelli dell'Albero di Lua",
-    "tableLink": "Tabella dell'Albero di Lua"
+    "tableLink": "Tabella dell'Albero di Lua",
+    "glance": "In breve",
+    "glanceLevels": "livelli",
+    "glanceLuca": "{currency} in tutto",
+    "glanceFarmPlots": "appezzamenti",
+    "glanceNeighbors": "posti per vicini",
+    "glanceFruitSlots": "slot per frutti di Lua",
+    "glanceLucasprouts": "Germogli di Lua restituiti",
+    "byKind": "Sblocchi per tipo",
+    "byKindNote": "I numeri di livello seguono il conteggio dei giocatori. Se un livello mostra due nomi, il tuo pianeta fa crescere quello della sua galassia. Gli appezzamenti per potenziamento e gli slot gratuiti per i frutti sono riportati dai giocatori.",
+    "kindFruits": "Frutti di Lua",
+    "kindEcology": "Alberi in fiore",
+    "levelShort": "Liv. {level}"
   },
   "recipeFinder": {
     "title": "Cerca ricette",
