@@ -1233,6 +1233,10 @@
     "askSite": {
       "title": "Pregunta a Trixie",
       "body": "Las preguntas escritas en Pregunta a Trixie se guardan junto con la respuesta, sin nada que identifique a quien pregunta, para que las respuestas habituales estén listas para la siguiente persona. La mayoría de las respuestas salen directamente de las páginas de este sitio o de respuestas guardadas antes. Cuando eso no basta, el texto de tu pregunta y extractos de las páginas de este sitio se envían a un proveedor de IA externo, que redacta la respuesta. No se envía con ello ningún nombre, cuenta, dirección ni otro dato personal. Por favor, no escribas información personal en el chat. Cada pregunta y su respuesta también se conservan hasta un año con un identificador aleatorio del chat, sin nada que te identifique, para que veamos qué le falta al sitio. Puedes reportar una respuesta; el motivo y la nota opcional se guardan con esa pregunta, sin datos personales, así que no escribas información personal en la nota."
+    },
+    "blueprints": {
+      "title": "Biblioteca de planos",
+      "body": "Un plano que compartes guarda lo que escribes en él y la imagen que añades, y es público hasta que lo borres. Tus me gusta y denuncias se guardan con tu cuenta y nunca se muestran a nadie."
     }
   },
   "about": {
@@ -1516,7 +1520,7 @@
       },
       "codeBoard": {
         "title": "Códigos y grupos",
-        "body": "Códigos de plano, invitaciones a eventos y búsquedas de grupo de otros jugadores."
+        "body": "Invitaciones a eventos y búsquedas de grupo de otros jugadores."
       },
       "tradeBoard": {
         "title": "Tablón de intercambios",
@@ -1549,6 +1553,10 @@
       "neighborPlanner": {
         "title": "Planificador de vecinos",
         "body": "Qué vecinos llevar para cada habilidad y los talentos de afinidad que desbloquea cada uno."
+      },
+      "blueprints": {
+        "title": "Biblioteca de planos",
+        "body": "Códigos de plano de habitaciones y jardines de otros jugadores, con todas las piezas que necesita cada uno."
       }
     }
   },
@@ -2147,33 +2155,28 @@
   },
   "codeBoard": {
     "title": "Códigos y grupos",
-    "pageTitle": "Petit Planet: códigos de plano, invitaciones a eventos y búsqueda de grupo",
-    "lead": "Comparte un código de plano, una invitación a un evento o una búsqueda de compañeros, y mira lo que han publicado otros jugadores. Leer el tablón no requiere cuenta.",
+    "pageTitle": "Petit Planet: invitaciones a eventos y búsqueda de grupo",
+    "lead": "Comparte una invitación a un evento o una búsqueda de compañeros, y mira lo que han publicado otros jugadores. Leer el tablón no requiere cuenta.",
     "rules": {
       "one": "Una publicación de cada tipo por cuenta. Publicar de nuevo la sustituye.",
-      "expires": "Los códigos de plano duran 30 días y las búsquedas de grupo 7 días. Las invitaciones se retiran tras su fecha de fin, o a los 14 días si no se indica ninguna.",
+      "expires": "Las búsquedas de grupo duran 7 días. Las invitaciones se retiran tras su fecha de fin, o a los 14 días si no se indica ninguna.",
       "links": "Solo el campo de invitación admite un enlace, y debe empezar por https://. Nada de enlaces ni menciones con @ en otros campos.",
       "shown": "Una publicación solo muestra lo que escribes, nunca tu nombre de Discord."
     },
     "kinds": {
-      "blueprint": "Códigos de plano",
       "event": "Invitaciones",
       "team": "Grupos"
     },
     "kindLabel": "Tipo de publicación",
     "yours": {
-      "blueprint": "Tu código de plano",
       "event": "Tu invitación",
       "team": "Tu búsqueda de grupo"
     },
     "signInLead": "Inicia sesión con Discord para publicar. Tu nombre de Discord nunca se muestra en el tablón.",
     "name": {
-      "blueprint": "Nombre del plano",
       "event": "Nombre del evento",
       "team": "Para qué es el grupo"
     },
-    "code": "Código de plano",
-    "codeHint": "De 4 a 40 letras, dígitos o guiones.",
     "invite": "Enlace o código de invitación",
     "inviteHint": "Un enlace que empiece por https://, o el código que se introduce en el juego.",
     "endsOn": "Termina el (opcional)",
@@ -2186,7 +2189,6 @@
     "errors": {
       "title": "Ponle un nombre a la publicación.",
       "titleLong": "El nombre puede tener hasta 60 caracteres.",
-      "code": "Un código tiene de 4 a 40 letras, dígitos o guiones.",
       "invite": "Escribe un enlace que empiece por https://, o un código de 4 a 40 letras, dígitos o guiones.",
       "date": "La fecha de fin debe ser hoy o posterior, y como mucho dentro de 90 días."
     },
@@ -2200,7 +2202,8 @@
     "copy": "Copiar el código {code}",
     "removeFailed": "No se pudo quitar la publicación. Inténtalo de nuevo.",
     "toFriends": "¿Buscas jugadores para añadir? Mira el tablón de amigos.",
-    "fromFriends": "Los códigos de plano, invitaciones y búsquedas de grupo están en el tablón Códigos y grupos."
+    "fromFriends": "Las invitaciones y búsquedas de grupo están en el tablón Códigos y grupos.",
+    "toLibrary": "¿Buscas códigos de plano? Ahora tienen su propia biblioteca, con imágenes y todas las piezas que necesita cada uno."
   },
   "tradeBoard": {
     "title": "Tablón de intercambios",
@@ -2912,5 +2915,138 @@
     "level": "Nv. {level}",
     "everyone": "Todos los vecinos desbloquean",
     "everyoneLead": "Cada vecino ofrece esto a medida que crece la afinidad, además de sus propios talentos."
+  },
+  "blueprints": {
+    "title": "Biblioteca de planos",
+    "pageTitle": "Códigos de plano de Petit Planet: diseños de habitaciones y jardines con cada pieza",
+    "lead": "Explora los códigos de plano que compartieron otros jugadores, mira todas las piezas que necesita cada diseño y copia el código para usarlo en el juego. Para explorar no hace falta cuenta.",
+    "share": "Compartir un plano",
+    "shareLead": "Añade un plano que hiciste en el juego para que otros jugadores lo encuentren, vean lo que necesita y copien el código.",
+    "server": "Servidor",
+    "filters": "Filtros",
+    "filtersActive": "Filtros ({count})",
+    "hasPiece": "Incluye una pieza",
+    "places": "Lugares y habitaciones",
+    "styles": "Estilos",
+    "size": "Tamaño",
+    "sizes": {
+      "small": "Pequeño, hasta 15 piezas",
+      "medium": "Mediano, de 16 a 35 piezas",
+      "large": "Grande, 36 piezas o más"
+    },
+    "clearFilters": "Quitar filtros",
+    "results": "Planos",
+    "count": "{count, plural, one {# plano} other {# planos}}",
+    "sort": "Ordenar",
+    "sorts": {
+      "liked": "Más gustados",
+      "new": "Más recientes"
+    },
+    "loading": "Cargando planos…",
+    "unreachable": "La biblioteca de planos no está disponible ahora mismo.",
+    "empty": "Todavía no hay planos compartidos. Sé el primero.",
+    "emptyFiltered": "Ningún plano coincide. Prueba otro servidor o menos filtros.",
+    "pagination": "Páginas",
+    "previous": "Página anterior",
+    "next": "Página siguiente",
+    "pageOf": "Página {page} de {pages}",
+    "noPicture": "Sin imagen todavía",
+    "pictureOf": "Imagen del plano {title}",
+    "qty": "×{qty}",
+    "unknownPiece": "Pieza desconocida",
+    "piecesLabel": "Piezas",
+    "morePieces": "+{count}",
+    "morePiecesLabel": "{count, plural, one {y # pieza más} other {y # piezas más}}",
+    "likes": "{count, plural, one {# me gusta} other {# me gusta}}",
+    "pieces": "{count, plural, one {# pieza} other {# piezas}}",
+    "shared": "Compartido el {date}",
+    "copy": "Copiar el código de plano {code}",
+    "heading": "Código de plano: {place}",
+    "headingPlain": "Código de plano",
+    "metaDescription": "Un plano de {place} para Petit Planet con {count, plural, one {# pieza} other {# piezas}}. Copia el código {code} y mira todas las decoraciones que necesita.",
+    "metaDescriptionPlain": "Un plano de Petit Planet con {count, plural, one {# pieza} other {# piezas}}. Copia el código {code} y mira todas las decoraciones que necesita.",
+    "creator": "Creado por",
+    "sharedLabel": "Compartido",
+    "noteFrom": "Nota de quien lo compartió",
+    "howTo": "Copia el código e introdúcelo en el juego para cargar este plano.",
+    "required": "Decoraciones necesarias",
+    "groups": {
+      "furniture": "Muebles",
+      "plants": "Árboles, arbustos y flores",
+      "other": "Todo lo demás"
+    },
+    "noPieces": "Quien lo compartió no indicó las piezas de este plano.",
+    "like": "Me gusta",
+    "liked": "Te gusta",
+    "signInToLike": "Inicia sesión para dar me gusta",
+    "gone": "Este plano ya no está.",
+    "report": "Denunciar",
+    "reportAsk": "¿Denunciar este plano como erróneo, roto u ofensivo?",
+    "reportYes": "Sí, denunciarlo",
+    "reported": "Gracias. El plano fue denunciado.",
+    "edit": "Editar",
+    "editNamed": "Editar {title}",
+    "delete": "Borrar",
+    "editTitle": "Editar tu plano",
+    "signInLead": "Inicia sesión con Discord para compartir un plano. Tu nombre de Discord nunca se muestra.",
+    "unavailable": "El inicio de sesión no está disponible ahora mismo, así que no se pueden compartir planos.",
+    "notYours": "Ese plano no es tuyo o fue borrado.",
+    "full": "Has compartido {max} planos. Borra uno para compartir otro.",
+    "rules": {
+      "own": "Comparte planos con el código que te da el juego y marca los lugares a los que se ajustan.",
+      "reports": "Un plano denunciado por varios jugadores se oculta hasta que se revise.",
+      "shown": "Un plano muestra solo lo que escribes en él, nunca tu nombre de Discord."
+    },
+    "yours": "Tus planos",
+    "yoursCount": "{count} de {max}",
+    "hiddenShort": "Oculto",
+    "hidden": "Este plano se ocultó tras varias denuncias y no aparece en la biblioteca.",
+    "savedHidden": "Guardado. Este plano está oculto tras varias denuncias, así que no aparece en la biblioteca.",
+    "codeLabel": "Código de plano",
+    "codeHint": "De 4 a 40 letras, dígitos o guiones, tal como lo muestra el juego.",
+    "name": "Nombre del plano",
+    "creatorField": "Tu nombre en el juego (opcional)",
+    "creatorHint": "Se muestra como creador. Déjalo vacío para seguir en el anonimato.",
+    "placesHint": "Elige al menos uno y hasta {count}.",
+    "noTags": "La lista de lugares no está disponible ahora mismo, así que no se pueden compartir planos. Inténtalo más tarde.",
+    "stylesOptional": "Estilos (opcional)",
+    "stylesHint": "Elige hasta {count}.",
+    "piecesHint": "Busca cada mueble, planta u objeto que usa el plano y luego indica cuántos.",
+    "addPiece": "Añadir una pieza",
+    "noPiecesYet": "Todavía no has añadido piezas.",
+    "piecesTally": "{kinds, plural, one {# tipo} other {# tipos}}, {total, plural, one {# pieza} other {# piezas}} en total",
+    "fewer": "Un {name} menos",
+    "more": "Un {name} más",
+    "howMany": "Cantidad de {name}",
+    "removePiece": "Quitar {name}",
+    "picture": "Captura de pantalla (opcional)",
+    "pictureHint": "Una imagen del diseño terminado. Se reduce antes de enviarla.",
+    "pictureChoose": "Elegir una imagen",
+    "pictureChange": "Elegir otra imagen",
+    "picturePreview": "Vista previa de la imagen elegida",
+    "pictureFailed": "Ese archivo no es una imagen legible. Prueba con PNG, JPEG o WebP.",
+    "pictureTooBig": "El plano se guardó, pero la imagen sigue siendo demasiado grande incluso reducida. Prueba con una más pequeña y vuelve a guardar.",
+    "pictureUploadFailed": "El plano se guardó, pero no se pudo subir la imagen. Vuelve a guardar para intentarlo de nuevo.",
+    "uploading": "Subiendo la imagen…",
+    "shareIt": "Compartir",
+    "saveChanges": "Guardar cambios",
+    "cancel": "Cancelar",
+    "errors": {
+      "server": "Elige el servidor en el que se hizo el plano.",
+      "title": "Ponle un nombre al plano.",
+      "titleLong": "El nombre puede tener hasta 60 caracteres.",
+      "code": "Un código de plano tiene de 4 a 40 letras, dígitos o guiones.",
+      "creatorLong": "El nombre en el juego puede tener hasta 30 caracteres.",
+      "noteLong": "La nota puede tener hasta 200 caracteres.",
+      "places": "Elige al menos un lugar o habitación.",
+      "placesMany": "Elige hasta 2 lugares o habitaciones.",
+      "stylesMany": "Elige hasta 2 estilos.",
+      "piecesMany": "Un plano puede incluir hasta {pieces} piezas distintas.",
+      "qty": "Cada pieza necesita una cantidad de 1 a {max}.",
+      "uploadsOff": "El plano se guardó, pero ahora mismo no se pueden subir imágenes."
+    },
+    "usedIn": "Se usa en estos planos",
+    "needs": "Necesita ×{qty}",
+    "seeAllWith": "Ver todos los planos con {name}"
   }
 }

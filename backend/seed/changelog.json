@@ -6,6 +6,13 @@
       {
         "date": "2026-12-14",
         "title": {
+          "eng": "New Blueprint library: share MiniCorner blueprint codes with a picture and piece list, and filter by place, style, size or a piece it uses"
+        },
+        "href": "/blueprints"
+      },
+      {
+        "date": "2026-12-14",
+        "title": {
           "eng": "The Luca Arbor table now opens with an at-a-glance summary and every unlock grouped by kind with its level"
         },
         "href": "/data/luca-arbor"

@@ -37,6 +37,11 @@ export default async function CodeBoardPage() {
           </div>
           <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("codeBoard.lead")}</p>
           <p className="mt-1 text-small">
+            <Link href="/blueprints" className="link font-bold">
+              {t("codeBoard.toLibrary")}
+            </Link>
+          </p>
+          <p className="mt-1 text-small">
             <Link href="/tools/friend-board" className="link">
               {t("codeBoard.toFriends")}
             </Link>

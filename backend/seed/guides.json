@@ -420,6 +420,1061 @@
           ]
         }
       ]
+    },
+    "minicorner-tags": {
+      "title": {
+        "eng": "MiniCorner tags",
+        "jpn": "ミニコーナーのタグ"
+      },
+      "intro": {
+        "eng": "The place and style tags MiniCorner uses for blueprints, with the game's own names.",
+        "jpn": "ミニコーナーのブループリントに使われる場所とスタイルのタグ（ゲーム内の名前）。"
+      },
+      "groups": [
+        {
+          "id": 1,
+          "name": {
+            "eng": "Style Elements",
+            "chs": "风格元素",
+            "cht": "風格元素",
+            "fra": "Styles",
+            "deu": "Stilelement",
+            "spa": "Elementos de estilo",
+            "por": "Elementos de Estilo",
+            "rus": "Элементы стиля",
+            "jpn": "スタイル要素",
+            "kor": "스타일 요소",
+            "tha": "สไตล์",
+            "vie": "Yếu Tố Phong Cách",
+            "ind": "Gaya",
+            "tur": "Stiller",
+            "ita": "Elementi di stile"
+          }
+        },
+        {
+          "id": 2,
+          "name": {
+            "eng": "Cosmic Aesthetics",
+            "chs": "潮星创意",
+            "cht": "潮星創意",
+            "fra": "Tendance et créatif",
+            "deu": "Modische Kreativität",
+            "spa": "Creatividad Marea Estelar",
+            "por": "Criatividade Maré Estelar",
+            "rus": "Звёздный креатив",
+            "jpn": "星のアイデア",
+            "kor": "파도별 창작",
+            "tha": "แฟชั่นดาวสุดสร้างสรรค์",
+            "vie": "Sáng Tạo Hành Tinh",
+            "ind": "Chaoxing Creative",
+            "tur": "Kozmik Moda Yaratıcılığı",
+            "ita": "Creatività cosmica"
+          }
+        },
+        {
+          "id": 4,
+          "name": {
+            "eng": "Home & Living",
+            "chs": "居家生活",
+            "cht": "居家生活",
+            "fra": "Maison et vie",
+            "deu": "Leben zu Hause",
+            "spa": "Vida en el hogar",
+            "por": "Vida Doméstica",
+            "rus": "Домашний быт",
+            "jpn": "自宅ライフ",
+            "kor": "홈&리빙",
+            "tha": "ชีวิตในบ้าน",
+            "vie": "Cuộc Sống Ở Nhà",
+            "ind": "Kehidupan Rumah",
+            "tur": "Ev ve Yaşam",
+            "ita": "Vita domestica"
+          }
+        },
+        {
+          "id": 5,
+          "name": {
+            "eng": "Creative Spaces",
+            "chs": "创意空间",
+            "cht": "創意空間",
+            "fra": "Espace créatif",
+            "deu": "Kreativraum",
+            "spa": "Espacio creativo",
+            "por": "Espaço Criativo",
+            "rus": "Творческое пространство",
+            "jpn": "クリエイティブスペース",
+            "kor": "창작 공간",
+            "tha": "พื้นที่สร้างสรรค์",
+            "vie": "Không Gian Sáng Tạo",
+            "ind": "Ruang Kreatif",
+            "tur": "Yaratıcı Alan",
+            "ita": "Spazio creativo"
+          }
+        },
+        {
+          "id": 6,
+          "name": {
+            "eng": "Gameplay",
+            "chs": "玩法专区",
+            "cht": "玩法專區",
+            "fra": "Zone de jeu",
+            "deu": "Spielbereich",
+            "spa": "Zona de modos de juego",
+            "por": "Área de Modos de Jogo",
+            "rus": "Игровая зона",
+            "jpn": "ゲームプレイ",
+            "kor": "게임플레이",
+            "tha": "โซนเกมเพลย์",
+            "vie": "Khu Giải Trí",
+            "ind": "Area Gameplay",
+            "tur": "Oynanış",
+            "ita": "Modalità di gioco"
+          }
+        }
+      ],
+      "sections": [
+        {
+          "id": "places",
+          "title": {
+            "eng": "Places and rooms",
+            "jpn": "場所と部屋"
+          },
+          "columns": [
+            {
+              "key": "name",
+              "type": "text",
+              "label": {
+                "eng": "Tag",
+                "jpn": "タグ"
+              }
+            }
+          ],
+          "rows": [
+            {
+              "id": 101,
+              "group": 4,
+              "name": {
+                "eng": "Bedroom",
+                "chs": "卧室",
+                "cht": "臥室",
+                "fra": "Chambre",
+                "deu": "Schlafzimmer",
+                "spa": "Habitación",
+                "por": "Quarto",
+                "rus": "Спальня",
+                "jpn": "寝室",
+                "kor": "침실",
+                "tha": "ห้องนอน",
+                "vie": "Phòng Ngủ",
+                "ind": "Kamar Tidur",
+                "tur": "Yatak Odası",
+                "ita": "Camera da letto"
+              }
+            },
+            {
+              "id": 102,
+              "group": 4,
+              "name": {
+                "eng": "Living Room",
+                "chs": "客厅",
+                "cht": "客廳",
+                "fra": "Salon",
+                "deu": "Wohnzimmer",
+                "spa": "Sala de estar",
+                "por": "Sala de Estar",
+                "rus": "Гостиная",
+                "jpn": "リビング",
+                "kor": "거실",
+                "tha": "ห้องนั่งเล่น",
+                "vie": "Phòng Khách",
+                "ind": "Ruang Tamu",
+                "tur": "Oturma Odası",
+                "ita": "Soggiorno"
+              }
+            },
+            {
+              "id": 103,
+              "group": 4,
+              "name": {
+                "eng": "Kitchen",
+                "chs": "厨房",
+                "cht": "廚房",
+                "fra": "Cuisine",
+                "deu": "Küche",
+                "spa": "Cocina",
+                "por": "Cozinha",
+                "rus": "Кухня",
+                "jpn": "キッチン",
+                "kor": "주방",
+                "tha": "ห้องครัว",
+                "vie": "Nhà Bếp",
+                "ind": "Dapur",
+                "tur": "Mutfak",
+                "ita": "Cucina"
+              }
+            },
+            {
+              "id": 104,
+              "group": 4,
+              "name": {
+                "eng": "Restaurant",
+                "chs": "餐厅",
+                "cht": "餐廳",
+                "fra": "Restaurant",
+                "deu": "Restaurant",
+                "spa": "Comedor",
+                "por": "Sala de Jantar",
+                "rus": "Ресторан",
+                "jpn": "レストラン",
+                "kor": "식당",
+                "tha": "ร้านอาหาร",
+                "vie": "Nhà Hàng",
+                "ind": "Restoran",
+                "tur": "Restoran",
+                "ita": "Ristorante"
+              }
+            },
+            {
+              "id": 105,
+              "group": 4,
+              "name": {
+                "eng": "Bathroom",
+                "chs": "浴室",
+                "cht": "浴室",
+                "fra": "Salle de bain",
+                "deu": "Badezimmer",
+                "spa": "Baño",
+                "por": "Banheiro",
+                "rus": "Ванная",
+                "jpn": "バスルーム",
+                "kor": "욕실",
+                "tha": "ห้องน้ำ",
+                "vie": "Phòng Tắm",
+                "ind": "Kamar Mandi",
+                "tur": "Banyo",
+                "ita": "Bagno"
+              }
+            },
+            {
+              "id": 106,
+              "group": 4,
+              "name": {
+                "eng": "Study",
+                "chs": "书房",
+                "cht": "書房",
+                "fra": "Bibliothèque",
+                "deu": "Arbeitszimmer",
+                "spa": "Estudio",
+                "por": "Escritório",
+                "rus": "Кабинет",
+                "jpn": "書斎",
+                "kor": "서재",
+                "tha": "ห้องหนังสือ",
+                "vie": "Phòng Đọc Sách",
+                "ind": "Ruang Kerja",
+                "tur": "Çalışma Odası",
+                "ita": "Studio"
+              }
+            },
+            {
+              "id": 1001,
+              "group": 5,
+              "name": {
+                "eng": "Study Room",
+                "chs": "自习室",
+                "cht": "自習室",
+                "fra": "Salle d'étude",
+                "deu": "Lernraum",
+                "spa": "Sala de estudio",
+                "por": "Sala de Estudos",
+                "rus": "Учебная комната",
+                "jpn": "自習室",
+                "kor": "자습실",
+                "tha": "ห้องอ่านหนังสือ",
+                "vie": "Phòng Tự Học",
+                "ind": "Ruang Belajar",
+                "tur": "Çalışma Odası",
+                "ita": "Sala studio"
+              }
+            },
+            {
+              "id": 1002,
+              "group": 5,
+              "name": {
+                "eng": "Office",
+                "chs": "办公室",
+                "cht": "辦公室",
+                "fra": "Bureau",
+                "deu": "Büro",
+                "spa": "Despacho",
+                "por": "Escritório",
+                "rus": "Офис",
+                "jpn": "オフィス",
+                "kor": "사무실",
+                "tha": "สำนักงาน",
+                "vie": "Văn Phòng",
+                "ind": "Kantor",
+                "tur": "Ofis",
+                "ita": "Ufficio"
+              }
+            },
+            {
+              "id": 1003,
+              "group": 5,
+              "name": {
+                "eng": "Laboratory",
+                "chs": "实验室",
+                "cht": "實驗室",
+                "fra": "Laboratoire",
+                "deu": "Labor",
+                "spa": "Laboratorio",
+                "por": "Laboratório",
+                "rus": "Лаборатория",
+                "jpn": "実験室",
+                "kor": "실험실",
+                "tha": "ห้องทดลอง",
+                "vie": "Phòng Thí Nghiệm",
+                "ind": "Laboratorium",
+                "tur": "Laboratuvar",
+                "ita": "Laboratorio"
+              }
+            },
+            {
+              "id": 1004,
+              "group": 5,
+              "name": {
+                "eng": "Food & Drink Shop",
+                "chs": "餐饮店铺",
+                "cht": "餐飲店鋪",
+                "fra": "Restaurant",
+                "deu": "Gastronomie",
+                "spa": "Restaurante",
+                "por": "Restaurante",
+                "rus": "Кафе",
+                "jpn": "飲食店",
+                "kor": "음식점",
+                "tha": "ร้านอาหารและเครื่องดื่ม",
+                "vie": "Cửa Hàng Ăn Uống",
+                "ind": "Toko Mamin",
+                "tur": "Yiyecek ve İçecek Dükkanı",
+                "ita": "Punto ristoro"
+              }
+            },
+            {
+              "id": 1005,
+              "group": 5,
+              "name": {
+                "eng": "Flower Shop",
+                "chs": "花店",
+                "cht": "花店",
+                "fra": "Fleuriste",
+                "deu": "Blumenladen",
+                "spa": "Floristería",
+                "por": "Floricultura",
+                "rus": "Цветочный магазин",
+                "jpn": "花屋",
+                "kor": "꽃집",
+                "tha": "ร้านดอกไม้",
+                "vie": "Tiệm Hoa",
+                "ind": "Toko Bunga",
+                "tur": "Çiçekçi",
+                "ita": "Negozio di fiori"
+              }
+            },
+            {
+              "id": 1006,
+              "group": 5,
+              "name": {
+                "eng": "Bookstore",
+                "chs": "书店",
+                "cht": "書店",
+                "fra": "Librairie",
+                "deu": "Buchhandlung",
+                "spa": "Librería",
+                "por": "Livraria",
+                "rus": "Книжный магазин",
+                "jpn": "書店",
+                "kor": "서점",
+                "tha": "ร้านหนังสือ",
+                "vie": "Hiệu Sách",
+                "ind": "Toko Buku",
+                "tur": "Kitapçı",
+                "ita": "Libreria"
+              }
+            },
+            {
+              "id": 1007,
+              "group": 5,
+              "name": {
+                "eng": "Station",
+                "chs": "车站",
+                "cht": "車站",
+                "fra": "Gare",
+                "deu": "Haltestelle",
+                "spa": "Estación",
+                "por": "Estação",
+                "rus": "Станция",
+                "jpn": "ピア",
+                "kor": "정거장",
+                "tha": "สถานี",
+                "vie": "Nhà Ga",
+                "ind": "Stasiun",
+                "tur": "İstasyon",
+                "ita": "Stazione"
+              }
+            },
+            {
+              "id": 1008,
+              "group": 5,
+              "name": {
+                "eng": "Pedestrian Street",
+                "chs": "步行街",
+                "cht": "步行街",
+                "fra": "Rue piétonne",
+                "deu": "Fußgängerzone",
+                "spa": "Calle peatonal",
+                "por": "Rua de Pedestres",
+                "rus": "Пешеходная улица",
+                "jpn": "散歩道",
+                "kor": "보행자 거리",
+                "tha": "ถนนคนเดิน",
+                "vie": "Phố Đi Bộ",
+                "ind": "Kawasan Pejalan Kaki",
+                "tur": "Yürüyüş Yolu",
+                "ita": "Via pedonale"
+              }
+            },
+            {
+              "id": 1009,
+              "group": 5,
+              "name": {
+                "eng": "Shopping Street",
+                "chs": "商店街",
+                "cht": "商店街",
+                "fra": "Rue commerçante",
+                "deu": "Einkaufsstraße",
+                "spa": "Calle comercial",
+                "por": "Rua Comercial",
+                "rus": "Торговая улица",
+                "jpn": "商店街",
+                "kor": "상점가",
+                "tha": "ย่านการค้า",
+                "vie": "Phố Mua Sắm",
+                "ind": "Kawasan Pertokoan",
+                "tur": "Alışveriş Caddesi",
+                "ita": "Via commerciale"
+              }
+            },
+            {
+              "id": 1010,
+              "group": 5,
+              "name": {
+                "eng": "Town Square",
+                "chs": "街心广场",
+                "cht": "街心廣場",
+                "fra": "Place centrale",
+                "deu": "Zentraler Platz",
+                "spa": "Plaza Central",
+                "por": "Praça Central",
+                "rus": "Центральная площадь",
+                "jpn": "中央広場",
+                "kor": "중앙 광장",
+                "tha": "จัตุรัสใจกลางเมือง",
+                "vie": "Quảng Trường Trung Tâm",
+                "ind": "Alun-Alun Kota",
+                "tur": "Merkez Meydanı",
+                "ita": "Piazza centrale"
+              }
+            },
+            {
+              "id": 1011,
+              "group": 5,
+              "name": {
+                "eng": "Amusement Park",
+                "chs": "游乐园",
+                "cht": "遊樂園",
+                "fra": "Parc d'attractions",
+                "deu": "Freizeitpark",
+                "spa": "Parque de diversiones",
+                "por": "Parque de Diversões",
+                "rus": "Парк развлечений",
+                "jpn": "遊園地",
+                "kor": "놀이공원",
+                "tha": "สวนสนุก",
+                "vie": "Khu Vui Chơi",
+                "ind": "Taman Hiburan",
+                "tur": "Lunapark",
+                "ita": "Parco divertimenti"
+              }
+            },
+            {
+              "id": 1012,
+              "group": 5,
+              "name": {
+                "eng": "Campfire Area",
+                "chs": "篝火区",
+                "cht": "篝火區",
+                "fra": "Feu de camp",
+                "deu": "Lagerfeuer",
+                "spa": "Área de la hoguera",
+                "por": "Área da Brasa",
+                "rus": "Зона костра",
+                "jpn": "焚き火エリア",
+                "kor": "모닥불 구역",
+                "tha": "พื้นที่ก่อกองไฟ",
+                "vie": "Khu Lửa Trại",
+                "ind": "Area Api Unggun",
+                "tur": "Kamp Ateşi Alanı",
+                "ita": "Area del falò"
+              }
+            },
+            {
+              "id": 1013,
+              "group": 5,
+              "name": {
+                "eng": "Garden",
+                "chs": "花园",
+                "cht": "花園",
+                "fra": "Jardin",
+                "deu": "Garten",
+                "spa": "Jardín",
+                "por": "Jardim",
+                "rus": "Сад",
+                "jpn": "花園",
+                "kor": "정원",
+                "tha": "สวน",
+                "vie": "Vườn",
+                "ind": "Taman",
+                "tur": "Bahçe",
+                "ita": "Giardino"
+              }
+            },
+            {
+              "id": 1014,
+              "group": 5,
+              "name": {
+                "eng": "Landscaping",
+                "chs": "景观",
+                "cht": "景觀",
+                "fra": "Paysage",
+                "deu": "Landschaft",
+                "spa": "Paisaje",
+                "por": "Paisagem",
+                "rus": "Ландшафт",
+                "jpn": "景観",
+                "kor": "조경",
+                "tha": "ภูมิทัศน์",
+                "vie": "Cảnh Quan",
+                "ind": "Pemandangan",
+                "tur": "Peyzaj",
+                "ita": "Paesaggio"
+              }
+            },
+            {
+              "id": 1101,
+              "group": 6,
+              "name": {
+                "eng": "Glenn's Goods",
+                "chs": "格连商店",
+                "cht": "格連商店",
+                "fra": "Boutique de Glenn",
+                "deu": "Glenns Glänzende Güter",
+                "spa": "La tiendecita de Glenn",
+                "por": "Loja do Glenn",
+                "rus": "Магазин Гленна",
+                "jpn": "グレンマート",
+                "kor": "글렌 상점",
+                "tha": "ร้านของเกล็น",
+                "vie": "Tiệm Của Glenn",
+                "ind": "Glenn's Goods",
+                "tur": "Glenn'in Dükkanı",
+                "ita": "Negozio di Glenn"
+              }
+            },
+            {
+              "id": 1102,
+              "group": 6,
+              "name": {
+                "eng": "Omni-Gallery",
+                "chs": "万象馆",
+                "cht": "萬象館",
+                "fra": "Omni-galerie",
+                "deu": "Omni-Galerie",
+                "spa": "Omnigalería",
+                "por": "Omnigaleria",
+                "rus": "Биосферикум",
+                "jpn": "万象館",
+                "kor": "만물 박물관",
+                "tha": "แกลลอรีโอมนิ",
+                "vie": "Vạn Tượng Hội Quán",
+                "ind": "Omni-Gallery",
+                "tur": "Evrensel Galeri",
+                "ita": "Omnigalleria"
+              }
+            },
+            {
+              "id": 1103,
+              "group": 6,
+              "name": {
+                "eng": "Flower Breeding",
+                "chs": "花卉杂交",
+                "cht": "花卉雜交",
+                "fra": "Culture de fleurs",
+                "deu": "Blumenkreuzung",
+                "spa": "Hibridación de flores",
+                "por": "Cruzamento de Flores",
+                "rus": "Скрещивание цветов",
+                "jpn": "花の交配",
+                "kor": "꽃 교배",
+                "tha": "การผสมพันธุ์ดอกไม้",
+                "vie": "Lai Tạo Hoa",
+                "ind": "Persilangan bunga",
+                "tur": "Çiçek Melezleme",
+                "ita": "Ibridazione fiori"
+              }
+            },
+            {
+              "id": 1104,
+              "group": 6,
+              "name": {
+                "eng": "Neighbor-Themed",
+                "chs": "友邻主题",
+                "cht": "友鄰主題",
+                "fra": "Thème du voisinage",
+                "deu": "Nachbar-Thema",
+                "spa": "Tema de vecinos",
+                "por": "Tema de Vizinho",
+                "rus": "Тема соседей",
+                "jpn": "ご近所さんテーマ",
+                "kor": "이웃 테마",
+                "tha": "ธีมเพื่อนบ้าน",
+                "vie": "Chủ Đề Hàng Xóm",
+                "ind": "Tema Tetangga",
+                "tur": "Komşu Teması",
+                "ita": "Tema dei vicini"
+              }
+            }
+          ]
+        },
+        {
+          "id": "styles",
+          "title": {
+            "eng": "Styles",
+            "jpn": "スタイル"
+          },
+          "columns": [
+            {
+              "key": "name",
+              "type": "text",
+              "label": {
+                "eng": "Tag",
+                "jpn": "タグ"
+              }
+            }
+          ],
+          "rows": [
+            {
+              "id": 1,
+              "group": 1,
+              "name": {
+                "eng": "Romantic",
+                "chs": "浪漫",
+                "cht": "浪漫",
+                "fra": "Romantique",
+                "deu": "Romantisch",
+                "spa": "Romántico",
+                "por": "Romântico",
+                "rus": "Романтика",
+                "jpn": "ロマンチック",
+                "kor": "낭만",
+                "tha": "โรแมนติก",
+                "vie": "Lãng Mạn",
+                "ind": "Romantis",
+                "tur": "Romantik",
+                "ita": "Romantico"
+              }
+            },
+            {
+              "id": 2,
+              "group": 1,
+              "name": {
+                "eng": "Youthful",
+                "chs": "青春",
+                "cht": "青春",
+                "fra": "Jeunesse",
+                "deu": "Jugend",
+                "spa": "Juvenil",
+                "por": "Juvenil",
+                "rus": "Юность",
+                "jpn": "青春",
+                "kor": "청춘",
+                "tha": "วัยเยาว์",
+                "vie": "Thanh Xuân",
+                "ind": "Muda",
+                "tur": "Gençliğe Özgü",
+                "ita": "Giovanile"
+              }
+            },
+            {
+              "id": 3,
+              "group": 1,
+              "name": {
+                "eng": "Sporty",
+                "chs": "运动",
+                "cht": "運動",
+                "fra": "Sport",
+                "deu": "Sport",
+                "spa": "Deporte",
+                "por": "Esportes",
+                "rus": "Спорт",
+                "jpn": "スポーツ",
+                "kor": "운동",
+                "tha": "กีฬา",
+                "vie": "Thể Thao",
+                "ind": "Sporty",
+                "tur": "Spor",
+                "ita": "Sport"
+              }
+            },
+            {
+              "id": 4,
+              "group": 1,
+              "name": {
+                "eng": "Cool",
+                "chs": "帅气",
+                "cht": "帥氣",
+                "fra": "Cool",
+                "deu": "Cool",
+                "spa": "Con estilo",
+                "por": "Estiloso",
+                "rus": "Крутость",
+                "jpn": "クール",
+                "kor": "쿨",
+                "tha": "เท่",
+                "vie": "Ngầu",
+                "ind": "Keren",
+                "tur": "Havalı",
+                "ita": "Fantastico"
+              }
+            },
+            {
+              "id": 5,
+              "group": 1,
+              "name": {
+                "eng": "Playful",
+                "chs": "趣味",
+                "cht": "趣味",
+                "fra": "Fun",
+                "deu": "Spaß",
+                "spa": "Divertido",
+                "por": "Divertido",
+                "rus": "Хобби",
+                "jpn": "ファンシー",
+                "kor": "취미",
+                "tha": "ความสนุก",
+                "vie": "Thú Vị",
+                "ind": "Seru",
+                "tur": "Şakacı",
+                "ita": "Divertimento"
+              }
+            },
+            {
+              "id": 6,
+              "group": 1,
+              "name": {
+                "eng": "Classic",
+                "chs": "古典",
+                "cht": "古典",
+                "fra": "Classique",
+                "deu": "Klassisch",
+                "spa": "Clásico",
+                "por": "Clássico",
+                "rus": "Классика",
+                "jpn": "クラシック",
+                "kor": "클래식",
+                "tha": "คลาสสิก",
+                "vie": "Cổ Điển",
+                "ind": "Klasik",
+                "tur": "Klasik",
+                "ita": "Classico"
+              }
+            },
+            {
+              "id": 7,
+              "group": 1,
+              "name": {
+                "eng": "Artsy",
+                "chs": "艺术",
+                "cht": "藝術",
+                "fra": "Artistique",
+                "deu": "Kunst",
+                "spa": "Artístico",
+                "por": "Artístico",
+                "rus": "Арт",
+                "jpn": "芸術",
+                "kor": "예술",
+                "tha": "ศิลปะ",
+                "vie": "Nghệ Thuật",
+                "ind": "Artistik",
+                "tur": "Sanatsal",
+                "ita": "Arte"
+              }
+            },
+            {
+              "id": 8,
+              "group": 1,
+              "name": {
+                "eng": "Professional",
+                "chs": "职业",
+                "cht": "職業",
+                "fra": "Professionnel",
+                "deu": "Professionell",
+                "spa": "Profesional",
+                "por": "Profissional",
+                "rus": "Работа",
+                "jpn": "職業",
+                "kor": "직업",
+                "tha": "มืออาชีพ",
+                "vie": "Chuyên Nghiệp",
+                "ind": "Profesional",
+                "tur": "Meslek",
+                "ita": "Carriera"
+              }
+            },
+            {
+              "id": 9,
+              "group": 2,
+              "name": {
+                "eng": "Hexian Style",
+                "chs": "禾夏风",
+                "cht": "禾夏風",
+                "fra": "Style Hexia",
+                "deu": "Hexia-Stil",
+                "spa": "Estilo de Hexia",
+                "por": "Estilo Hexia",
+                "rus": "Хэся",
+                "jpn": "ヘシャスタイル",
+                "kor": "헤샤 스타일",
+                "tha": "สไตล์เหอเซี่ย",
+                "vie": "Phong Cách Hexia",
+                "ind": "Gaya Hexia",
+                "tur": "Hexia Tarzı",
+                "ita": "Stile Hexia"
+              }
+            },
+            {
+              "id": 10,
+              "group": 2,
+              "name": {
+                "eng": "Taffean Style",
+                "chs": "塔法风",
+                "cht": "塔法風",
+                "fra": "Style Taffeh",
+                "deu": "Taffeh-Stil",
+                "spa": "Estilo de Taffeh",
+                "por": "Estilo de Taffeh",
+                "rus": "Тафис",
+                "jpn": "タファスタイル",
+                "kor": "타파 스타일",
+                "tha": "สไตล์ทัฟเฟ่",
+                "vie": "Phong Cách Taffeh",
+                "ind": "Gaya Taffeh",
+                "tur": "Taffeh Tarzı",
+                "ita": "Stile Taffeh"
+              }
+            },
+            {
+              "id": 11,
+              "group": 2,
+              "name": {
+                "eng": "Modern Minimalist",
+                "chs": "现代简约",
+                "cht": "現代簡約",
+                "fra": "Minimaliste moderne",
+                "deu": "Modern-minimalistisch",
+                "spa": "Minimalista moderno",
+                "por": "Minimalista Moderno",
+                "rus": "Минимализм",
+                "jpn": "モダンシンプル",
+                "kor": "모던 심플",
+                "tha": "มินิมอลลิสต์",
+                "vie": "Hiện Đại Tối Giản",
+                "ind": "Modern Minimalis",
+                "tur": "Modern Minimalist",
+                "ita": "Moderno minimalista"
+              }
+            },
+            {
+              "id": 12,
+              "group": 2,
+              "name": {
+                "eng": "Retro Elegance",
+                "chs": "优雅复古",
+                "cht": "優雅復古",
+                "fra": "Élégance rétro",
+                "deu": "Retro-Eleganz",
+                "spa": "Retro elegante",
+                "por": "Elegância Retrô",
+                "rus": "Ретро",
+                "jpn": "レトロエレガンス",
+                "kor": "레트로 엘레강스",
+                "tha": "สง่างามแบบเรโทร",
+                "vie": "Thanh Lịch Hoài Cổ",
+                "ind": "Elegan Retro",
+                "tur": "Zarif Retro",
+                "ita": "Eleganza retrò"
+              }
+            },
+            {
+              "id": 13,
+              "group": 2,
+              "name": {
+                "eng": "Bespoke",
+                "chs": "个性定制",
+                "cht": "客製化",
+                "fra": "Personnalisé",
+                "deu": "Angepasst",
+                "spa": "Personalizado",
+                "por": "Personalizado",
+                "rus": "Персонализация",
+                "jpn": "カスタマイズ",
+                "kor": "커스터마이징",
+                "tha": "การปรับแต่งเฉพาะบุคคล",
+                "vie": "Cá Nhân Hóa",
+                "ind": "Kustom",
+                "tur": "Özel Yapım",
+                "ita": "Personalizzato"
+              }
+            },
+            {
+              "id": 14,
+              "group": 2,
+              "name": {
+                "eng": "Art Gala",
+                "chs": "艺术庆典",
+                "cht": "藝術慶典",
+                "fra": "Festival d'art",
+                "deu": "Kunstfestival",
+                "spa": "Festival de arte",
+                "por": "Festival de Arte",
+                "rus": "Гала",
+                "jpn": "アートフェス",
+                "kor": "아트 페스티벌",
+                "tha": "เทศกาลศิลปะ",
+                "vie": "Lễ Hội Nghệ Thuật",
+                "ind": "Festival Kesenian",
+                "tur": "Sanat Festivali",
+                "ita": "Festival dell'arte"
+              }
+            },
+            {
+              "id": 15,
+              "group": 2,
+              "name": {
+                "eng": "Rustic Fantasy",
+                "chs": "田园幻想",
+                "cht": "田園幻想",
+                "fra": "Fantaisie rustique",
+                "deu": "Ländliche Fantasie",
+                "spa": "Fantasía rural",
+                "por": "Fantasia Rústica",
+                "rus": "Пастораль",
+                "jpn": "カントリーファンタジー",
+                "kor": "컨트리 판타지",
+                "tha": "ท้องทุ่งสุดแฟนตาซี",
+                "vie": "Mộng Tưởng Điền Viên",
+                "ind": "Fantasi Pedesaan",
+                "tur": "Kırsal Estetik",
+                "ita": "Fantasia rustica"
+              }
+            },
+            {
+              "id": 16,
+              "group": 2,
+              "name": {
+                "eng": "Trendsetter",
+                "chs": "潮酷先锋",
+                "cht": "酷炫潮流",
+                "fra": "Avant-gardiste",
+                "deu": "Trendsetter",
+                "spa": "Vanguardista",
+                "por": "Vanguardista",
+                "rus": "Авангард",
+                "jpn": "トレンドセッター",
+                "kor": "트렌드세터",
+                "tha": "ผู้กำหนดเทรนด์",
+                "vie": "Dẫn Đầu Xu Hướng",
+                "ind": "Trendsetter",
+                "tur": "Moda Belirleyici",
+                "ita": "Trend setter"
+              }
+            },
+            {
+              "id": 17,
+              "group": 2,
+              "name": {
+                "eng": "Fresh & Natural",
+                "chs": "青春自然",
+                "cht": "青春自然",
+                "fra": "Jeunesse et nature",
+                "deu": "Jugend & Natur",
+                "spa": "Juvenil y natural",
+                "por": "Jovem e Natural",
+                "rus": "Свежесть",
+                "jpn": "青春＆自然",
+                "kor": "청춘 자연",
+                "tha": "สดใสเป็นธรรมชาติ",
+                "vie": "Thanh Xuân Thiên Nhiên",
+                "ind": "Muda & Alami",
+                "tur": "Genç ve Doğal",
+                "ita": "Fresco e naturale"
+              }
+            },
+            {
+              "id": 18,
+              "group": 2,
+              "name": {
+                "eng": "Romantic Fantasy",
+                "chs": "浪漫幻想",
+                "cht": "浪漫幻想",
+                "fra": "Fantaisie romantique",
+                "deu": "Romantische Fantasie",
+                "spa": "Fantasía romántica",
+                "por": "Romantasia",
+                "rus": "Фантазия",
+                "jpn": "ロマンチックファンタジー",
+                "kor": "로맨틱 판타지",
+                "tha": "โรแมนติกแฟนตาซี",
+                "vie": "Mộng Tưởng Lãng Mạn",
+                "ind": "Fantasi Roman",
+                "tur": "Romantik Hayal Ürünü",
+                "ita": "Fantasia romantica"
+              }
+            },
+            {
+              "id": 19,
+              "group": 2,
+              "name": {
+                "eng": "Outdoor Adventure",
+                "chs": "运动冒险",
+                "cht": "運動冒險",
+                "fra": "Sports et aventure",
+                "deu": "Sport und Abenteuer",
+                "spa": "Deporte y aventura",
+                "por": "Esportes e Aventura",
+                "rus": "Приключения",
+                "jpn": "スポーツ＆アドベンチャー",
+                "kor": "스포츠 어드벤처",
+                "tha": "กีฬาและการผจญภัย",
+                "vie": "Thể Thao Mạo Hiểm",
+                "ind": "Olahraga & Petualangan",
+                "tur": "Spor ve Macera",
+                "ita": "Sport e avventura"
+              }
+            }
+          ]
+        }
+      ]
     }
   }
 }

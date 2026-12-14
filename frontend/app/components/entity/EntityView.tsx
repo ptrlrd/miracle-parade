@@ -26,6 +26,7 @@ import { rowRefs, shownTable } from "@/lib/data-view";
 import { useFormatter } from "next-intl";
 import { getFormatter, getLocale, getMessages, getTranslations } from "next-intl/server";
 import type { Messages } from "@/i18n/messages";
+import { UsedInBlueprints } from "@/app/components/blueprints/UsedInBlueprints";
 import { BiggestCatch } from "@/app/components/entity/BiggestCatch";
 import { BannerArt } from "@/app/components/ui/BannerArt";
 import { SetTryOn } from "./SetTryOn";
@@ -384,6 +385,8 @@ const RELATION_TONE: Record<Exclude<BacklinkRelation, "partOf">, LeafTone> = {
   worksWith: "neighbors",
   cookedWith: "gallery",
 };
+
+const BLUEPRINT_PIECE_KINDS: ReadonlySet<string> = new Set(["furniture", "forage", "crop"]);
 
 export async function EntityView({ entity }: { entity: Entity }) {
   const [locale, messages, t, format, backlinks, siblings] = await Promise.all([
@@ -1721,6 +1724,8 @@ export async function EntityView({ entity }: { entity: Entity }) {
                 {section.body}
               </section>
             ))}
+
+            {BLUEPRINT_PIECE_KINDS.has(entity.kind) && <UsedInBlueprints piece={entity.id} name={name} />}
 
             <PrevNext prev={siblings.prev} next={siblings.next} />
           </div>

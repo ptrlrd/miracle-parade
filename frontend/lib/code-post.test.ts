@@ -58,32 +58,35 @@ describe("post codes and links", () => {
 });
 
 describe("checking a post", () => {
-  it("checks a blueprint code", () => {
-    const draft = { ...EMPTY_POST, title: "  Cozy  koi pond ", code: " BP-7Q2K-99 ", note: " small yard " };
-    expect(checkPost("blueprint", draft, TODAY)).toEqual({
+  it("checks the name and note", () => {
+    const draft = { ...EMPTY_POST, title: "  Lantern   night ", invite: "PARTY-2026", note: " bring snacks " };
+    expect(checkPost("event", draft, TODAY)).toEqual({
       ok: true,
       post: {
-        kind: "blueprint",
-        title: "Cozy koi pond",
-        code: "BP-7Q2K-99",
+        kind: "event",
+        title: "Lantern night",
+        code: "PARTY-2026",
         link: "",
         server: "",
         starCode: "",
-        note: "small yard",
+        note: "bring snacks",
         endsOn: null,
       },
     });
-    expect(checkPost("blueprint", { ...draft, title: " " }, TODAY)).toMatchObject({ field: "title", error: "title" });
-    expect(checkPost("blueprint", { ...draft, title: "t".repeat(61) }, TODAY)).toMatchObject({
+    expect(checkPost("event", { ...draft, title: " " }, TODAY)).toMatchObject({ field: "title", error: "title" });
+    expect(checkPost("event", { ...draft, title: "t".repeat(61) }, TODAY)).toMatchObject({
       field: "title",
       error: "titleLong",
     });
-    expect(checkPost("blueprint", { ...draft, title: "see www.example.com" }, TODAY)).toMatchObject({
+    expect(checkPost("event", { ...draft, title: "see www.example.com" }, TODAY)).toMatchObject({
       field: "title",
       error: "link",
     });
-    expect(checkPost("blueprint", { ...draft, code: "ab" }, TODAY)).toMatchObject({ field: "code", error: "postCode" });
-    expect(checkPost("blueprint", { ...draft, note: "@mochi" }, TODAY)).toMatchObject({ field: "note", error: "mention" });
+    expect(checkPost("event", { ...draft, note: "@mochi" }, TODAY)).toMatchObject({ field: "note", error: "mention" });
+  });
+
+  it("no longer takes blueprint codes", () => {
+    expect(isPostKind("blueprint")).toBe(false);
   });
 
   it("checks an event invite as a link or a code", () => {
@@ -116,10 +119,9 @@ describe("checking a post", () => {
 
   it("turns a saved post back into a draft", () => {
     const saved = { title: "Lantern night", code: "", link: "https://example.com/i", server: "", starCode: "", note: "", endsOn: null };
-    expect(draftOfPost(saved)).toMatchObject({ invite: "https://example.com/i", code: "", endsOn: "" });
+    expect(draftOfPost(saved)).toMatchObject({ invite: "https://example.com/i", endsOn: "" });
     expect(draftOfPost({ ...saved, link: "", code: "PARTY-1", endsOn: "2026-12-12" })).toMatchObject({
       invite: "PARTY-1",
-      code: "PARTY-1",
       endsOn: "2026-12-12",
     });
   });

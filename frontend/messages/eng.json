@@ -1466,6 +1466,10 @@
     "removal": {
       "title": "Removal",
       "body": "Ask an admin in the Miracle Parade Discord server and your account will be deleted."
+    },
+    "blueprints": {
+      "title": "Blueprint library",
+      "body": "A blueprint you share stores what you type on it and the picture you add, and is public until you delete it. Your likes and reports are saved with your account and are never shown to anyone."
     }
   },
   "about": {
@@ -1749,7 +1753,7 @@
       },
       "codeBoard": {
         "title": "Codes and groups",
-        "body": "Blueprint codes, event invites and team-up posts from other players."
+        "body": "Event invites and team-up posts from other players."
       },
       "tradeBoard": {
         "title": "Trading board",
@@ -1782,6 +1786,10 @@
       "neighborPlanner": {
         "title": "Neighbor Planner",
         "body": "Which Neighbors to bring for each skill, and the Bond talents each one unlocks."
+      },
+      "blueprints": {
+        "title": "Blueprint library",
+        "body": "Room and garden blueprint codes from other players, with every piece each one needs."
       }
     }
   },
@@ -2380,33 +2388,28 @@
   },
   "codeBoard": {
     "title": "Codes and groups",
-    "pageTitle": "Petit Planet blueprint codes, event invites and team-up posts",
-    "lead": "Share a blueprint code, an event invite or a call for teammates, and see what other players posted. Reading the board needs no account.",
+    "pageTitle": "Petit Planet event invites and team-up posts",
+    "lead": "Share an event invite or a call for teammates, and see what other players posted. Reading the board needs no account.",
     "rules": {
       "one": "One post of each kind per account. Posting again replaces it.",
-      "expires": "Blueprint codes stay up 30 days and team-up posts 7 days. Event invites come down after their end date, or after 14 days if none is given.",
+      "expires": "Team-up posts stay up 7 days. Event invites come down after their end date, or after 14 days if none is given.",
       "links": "Only the event invite field takes a link, and it must start with https://. No links or @ mentions anywhere else.",
       "shown": "A post shows only what you type on it, never your Discord name."
     },
     "kinds": {
-      "blueprint": "Blueprint codes",
       "event": "Event invites",
       "team": "Team-ups"
     },
     "kindLabel": "Kind of post",
     "yours": {
-      "blueprint": "Your blueprint code",
       "event": "Your event invite",
       "team": "Your team-up post"
     },
     "signInLead": "Sign in with Discord to post. Your Discord name is never shown on the board.",
     "name": {
-      "blueprint": "Blueprint name",
       "event": "Event name",
       "team": "What the group is for"
     },
-    "code": "Blueprint code",
-    "codeHint": "4 to 40 letters, digits or dashes.",
     "invite": "Link or invite code",
     "inviteHint": "A link starting with https://, or the code players enter in the game.",
     "endsOn": "Ends on (optional)",
@@ -2419,7 +2422,6 @@
     "errors": {
       "title": "Give the post a name.",
       "titleLong": "The name can be up to 60 characters.",
-      "code": "A code is 4 to 40 letters, digits or dashes.",
       "invite": "Enter a link starting with https://, or a code of 4 to 40 letters, digits or dashes.",
       "date": "The end date must be today or later, and at most 90 days ahead."
     },
@@ -2433,7 +2435,8 @@
     "copy": "Copy code {code}",
     "removeFailed": "The post could not be removed. Try again.",
     "toFriends": "Looking for players to add? See the Friend board.",
-    "fromFriends": "Blueprint codes, event invites and team-ups are on the Codes and groups board."
+    "fromFriends": "Event invites and team-ups are on the Codes and groups board.",
+    "toLibrary": "Looking for blueprint codes? They have their own library now, with pictures and every piece each one needs."
   },
   "tradeBoard": {
     "title": "Trading board",
@@ -3147,5 +3150,138 @@
     "level": "Lv {level}",
     "everyone": "Every Neighbor unlocks",
     "everyoneLead": "These come with every Neighbor as your Bond grows, on top of their own talents."
+  },
+  "blueprints": {
+    "title": "Blueprint library",
+    "pageTitle": "Petit Planet blueprint codes: room and garden designs with every piece",
+    "lead": "Browse blueprint codes other players shared, see every piece each design needs, and copy the code to use it in the game. Browsing needs no account.",
+    "share": "Share a blueprint",
+    "shareLead": "Add a blueprint you made in the game so other players can find it, see what it needs and copy the code.",
+    "server": "Server",
+    "filters": "Filters",
+    "filtersActive": "Filters ({count})",
+    "hasPiece": "Has a piece",
+    "places": "Places and rooms",
+    "styles": "Styles",
+    "size": "Size",
+    "sizes": {
+      "small": "Small, up to 15 pieces",
+      "medium": "Medium, 16 to 35 pieces",
+      "large": "Large, 36 pieces or more"
+    },
+    "clearFilters": "Clear filters",
+    "results": "Blueprints",
+    "count": "{count, plural, one {# blueprint} other {# blueprints}}",
+    "sort": "Sort",
+    "sorts": {
+      "liked": "Most liked",
+      "new": "Newest"
+    },
+    "loading": "Loading blueprints…",
+    "unreachable": "The blueprint library is not reachable right now.",
+    "empty": "No blueprints shared yet. Be the first.",
+    "emptyFiltered": "No blueprints match. Try another server or fewer filters.",
+    "pagination": "Pages",
+    "previous": "Previous page",
+    "next": "Next page",
+    "pageOf": "Page {page} of {pages}",
+    "noPicture": "No picture yet",
+    "pictureOf": "Picture of the blueprint {title}",
+    "qty": "×{qty}",
+    "unknownPiece": "Unknown piece",
+    "piecesLabel": "Pieces",
+    "morePieces": "+{count}",
+    "morePiecesLabel": "{count, plural, one {and # more piece} other {and # more pieces}}",
+    "likes": "{count, plural, one {# like} other {# likes}}",
+    "pieces": "{count, plural, one {# piece} other {# pieces}}",
+    "shared": "Shared {date}",
+    "copy": "Copy blueprint code {code}",
+    "heading": "{place} Blueprint Code",
+    "headingPlain": "Blueprint Code",
+    "metaDescription": "A {place} blueprint for Petit Planet with {count, plural, one {# piece} other {# pieces}}. Copy the code {code} and see every decoration it needs.",
+    "metaDescriptionPlain": "A Petit Planet blueprint with {count, plural, one {# piece} other {# pieces}}. Copy the code {code} and see every decoration it needs.",
+    "creator": "Made by",
+    "sharedLabel": "Shared",
+    "noteFrom": "Note from the sharer",
+    "howTo": "Copy the code and enter it in the game to load this blueprint.",
+    "required": "Required decorations",
+    "groups": {
+      "furniture": "Furniture",
+      "plants": "Trees, bushes and flowers",
+      "other": "Everything else"
+    },
+    "noPieces": "The sharer did not list the pieces for this blueprint.",
+    "like": "Like",
+    "liked": "Liked",
+    "signInToLike": "Sign in to like",
+    "gone": "This blueprint is no longer here.",
+    "report": "Report",
+    "reportAsk": "Report this blueprint as wrong, broken or unkind?",
+    "reportYes": "Yes, report it",
+    "reported": "Thank you. The blueprint was reported.",
+    "edit": "Edit",
+    "editNamed": "Edit {title}",
+    "delete": "Delete",
+    "editTitle": "Edit your blueprint",
+    "signInLead": "Sign in with Discord to share a blueprint. Your Discord name is never shown with it.",
+    "unavailable": "Sign-in is not reachable right now, so blueprints cannot be shared.",
+    "notYours": "That blueprint is not one of yours, or it was deleted.",
+    "full": "You have shared {max} blueprints. Delete one to share another.",
+    "rules": {
+      "own": "Share blueprints with the code the game gives you, and tag the places they suit.",
+      "reports": "A blueprint reported by several players is hidden until it is checked.",
+      "shown": "A blueprint shows only what you type on it, never your Discord name."
+    },
+    "yours": "Your blueprints",
+    "yoursCount": "{count} of {max}",
+    "hiddenShort": "Hidden",
+    "hidden": "This blueprint was hidden after reports and is not in the library.",
+    "savedHidden": "Saved. This blueprint is hidden after reports, so it is not in the library.",
+    "codeLabel": "Blueprint code",
+    "codeHint": "4 to 40 letters, digits or dashes, as the game shows it.",
+    "name": "Blueprint name",
+    "creatorField": "Your in-game name (optional)",
+    "creatorHint": "Shown as the maker. Leave it empty to stay anonymous.",
+    "placesHint": "Pick at least one and up to {count}.",
+    "noTags": "The list of places is not reachable right now, so blueprints cannot be shared. Try again later.",
+    "stylesOptional": "Styles (optional)",
+    "stylesHint": "Pick up to {count}.",
+    "piecesHint": "Search for each piece of furniture, plant or item the blueprint uses, then set how many.",
+    "addPiece": "Add a piece",
+    "noPiecesYet": "No pieces added yet.",
+    "piecesTally": "{kinds, plural, one {# kind} other {# kinds}}, {total, plural, one {# piece} other {# pieces}} in all",
+    "fewer": "One fewer {name}",
+    "more": "One more {name}",
+    "howMany": "How many {name}",
+    "removePiece": "Remove {name}",
+    "picture": "Screenshot (optional)",
+    "pictureHint": "A picture of the finished design. It is made smaller before it is sent.",
+    "pictureChoose": "Choose a picture",
+    "pictureChange": "Choose another picture",
+    "picturePreview": "Preview of the chosen picture",
+    "pictureFailed": "That file is not a picture that can be read. Try a PNG, JPEG or WebP.",
+    "pictureTooBig": "The blueprint was saved, but the picture is too large even after shrinking it. Try a smaller one and save again.",
+    "pictureUploadFailed": "The blueprint was saved, but the picture could not be uploaded. Save again to retry.",
+    "uploading": "Uploading the picture…",
+    "shareIt": "Share it",
+    "saveChanges": "Save changes",
+    "cancel": "Cancel",
+    "errors": {
+      "server": "Choose the server the blueprint was made on.",
+      "title": "Give the blueprint a name.",
+      "titleLong": "The name can be up to 60 characters.",
+      "code": "A blueprint code is 4 to 40 letters, digits or dashes.",
+      "creatorLong": "The in-game name can be up to 30 characters.",
+      "noteLong": "The note can be up to 200 characters.",
+      "places": "Pick at least one place or room.",
+      "placesMany": "Pick up to 2 places or rooms.",
+      "stylesMany": "Pick up to 2 styles.",
+      "piecesMany": "A blueprint can list up to {pieces} different pieces.",
+      "qty": "Each piece needs a count from 1 to {max}.",
+      "uploadsOff": "The blueprint was saved, but picture uploads are not available right now."
+    },
+    "usedIn": "Used in these blueprints",
+    "needs": "Needs ×{qty}",
+    "seeAllWith": "See all blueprints with {name}"
   }
 }

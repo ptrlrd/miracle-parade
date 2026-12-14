@@ -1233,6 +1233,10 @@
     "askSite": {
       "title": "Hỏi Trixie",
       "body": "Câu hỏi nhập vào Hỏi Trixie được lưu cùng câu trả lời, không kèm bất cứ thông tin nào nhận diện người hỏi, để các câu trả lời phổ biến sẵn sàng cho người tiếp theo. Phần lớn câu trả lời lấy trực tiếp từ các trang của trang web này hoặc từ câu trả lời đã lưu trước đó. Khi những nguồn đó không trả lời được, nội dung câu hỏi của bạn và các đoạn trích từ trang web này được gửi tới một nhà cung cấp AI bên ngoài để viết câu trả lời. Không có tên, tài khoản, địa chỉ hay thông tin cá nhân nào khác được gửi kèm. Vui lòng không nhập thông tin cá nhân vào cuộc trò chuyện. Mỗi câu hỏi và câu trả lời cũng được giữ tối đa một năm cùng một mã ngẫu nhiên của cuộc trò chuyện, không có gì nhận diện bạn, để chúng tôi biết trang còn thiếu gì. Bạn có thể báo cáo một câu trả lời; lý do và ghi chú không bắt buộc được lưu cùng câu hỏi đó, không kèm thông tin cá nhân, vì vậy đừng ghi thông tin cá nhân vào ghi chú."
+    },
+    "blueprints": {
+      "title": "Thư viện bản thiết kế",
+      "body": "Bản thiết kế bạn chia sẻ lưu những gì bạn nhập và ảnh bạn thêm, và được công khai cho đến khi bạn xóa. Lượt thích và báo cáo của bạn được lưu cùng tài khoản và không bao giờ hiển thị cho ai."
     }
   },
   "about": {
@@ -1516,7 +1520,7 @@
       },
       "codeBoard": {
         "title": "Mã và nhóm",
-        "body": "Mã bản thiết kế, lời mời sự kiện và bài tìm nhóm từ người chơi khác."
+        "body": "Lời mời sự kiện và bài tìm nhóm từ người chơi khác."
       },
       "tradeBoard": {
         "title": "Bảng trao đổi",
@@ -1549,6 +1553,10 @@
       "neighborPlanner": {
         "title": "Kế hoạch hàng xóm",
         "body": "Nên dẫn hàng xóm nào cho từng kỹ năng, và đặc quyền Độ Thân Thiết mỗi người mở khóa."
+      },
+      "blueprints": {
+        "title": "Thư viện bản thiết kế",
+        "body": "Mã bản thiết kế phòng và vườn từ người chơi khác, kèm mọi món đồ mỗi bản cần."
       }
     }
   },
@@ -2147,33 +2155,28 @@
   },
   "codeBoard": {
     "title": "Mã và nhóm",
-    "pageTitle": "Petit Planet: mã bản thiết kế, lời mời sự kiện và tìm nhóm",
-    "lead": "Chia sẻ mã bản thiết kế, lời mời sự kiện hoặc lời rủ lập nhóm, và xem những gì người chơi khác đã đăng. Đọc bảng không cần tài khoản.",
+    "pageTitle": "Petit Planet: lời mời sự kiện và tìm nhóm",
+    "lead": "Chia sẻ lời mời sự kiện hoặc lời rủ lập nhóm, và xem những gì người chơi khác đã đăng. Đọc bảng không cần tài khoản.",
     "rules": {
       "one": "Mỗi tài khoản một bài cho mỗi loại. Đăng lại sẽ thay bài cũ.",
-      "expires": "Mã bản thiết kế hiển thị 30 ngày, bài tìm nhóm 7 ngày. Lời mời sự kiện được gỡ sau ngày kết thúc, hoặc sau 14 ngày nếu không ghi ngày.",
+      "expires": "Bài tìm nhóm hiển thị 7 ngày. Lời mời sự kiện được gỡ sau ngày kết thúc, hoặc sau 14 ngày nếu không ghi ngày.",
       "links": "Chỉ ô lời mời sự kiện mới nhận liên kết, và phải bắt đầu bằng https://. Những chỗ khác không được có liên kết hay nhắc tên bằng @.",
       "shown": "Bài đăng chỉ hiển thị những gì bạn nhập, không bao giờ hiện tên Discord của bạn."
     },
     "kinds": {
-      "blueprint": "Mã bản thiết kế",
       "event": "Lời mời sự kiện",
       "team": "Tìm nhóm"
     },
     "kindLabel": "Loại bài đăng",
     "yours": {
-      "blueprint": "Mã bản thiết kế của bạn",
       "event": "Lời mời sự kiện của bạn",
       "team": "Bài tìm nhóm của bạn"
     },
     "signInLead": "Đăng nhập bằng Discord để đăng bài. Tên Discord của bạn không bao giờ hiện trên bảng.",
     "name": {
-      "blueprint": "Tên bản thiết kế",
       "event": "Tên sự kiện",
       "team": "Nhóm lập ra để làm gì"
     },
-    "code": "Mã bản thiết kế",
-    "codeHint": "Từ 4 đến 40 chữ cái, chữ số hoặc dấu gạch ngang.",
     "invite": "Liên kết hoặc mã mời",
     "inviteHint": "Liên kết bắt đầu bằng https://, hoặc mã nhập trong game.",
     "endsOn": "Kết thúc vào (không bắt buộc)",
@@ -2186,7 +2189,6 @@
     "errors": {
       "title": "Hãy đặt tên cho bài đăng.",
       "titleLong": "Tên dài tối đa 60 ký tự.",
-      "code": "Mã gồm 4 đến 40 chữ cái, chữ số hoặc dấu gạch ngang.",
       "invite": "Nhập liên kết bắt đầu bằng https://, hoặc mã gồm 4 đến 40 chữ cái, chữ số hoặc dấu gạch ngang.",
       "date": "Ngày kết thúc phải từ hôm nay trở đi và không quá 90 ngày tới."
     },
@@ -2200,7 +2202,8 @@
     "copy": "Sao chép mã {code}",
     "removeFailed": "Không gỡ được bài đăng. Hãy thử lại.",
     "toFriends": "Tìm người chơi để kết bạn? Xem bảng kết bạn.",
-    "fromFriends": "Mã bản thiết kế, lời mời sự kiện và bài tìm nhóm nằm ở bảng Mã và nhóm."
+    "fromFriends": "Lời mời sự kiện và bài tìm nhóm nằm ở bảng Mã và nhóm.",
+    "toLibrary": "Đang tìm mã bản thiết kế? Giờ chúng có thư viện riêng, kèm ảnh và mọi món đồ mỗi bản cần."
   },
   "tradeBoard": {
     "title": "Bảng trao đổi",
@@ -2912,5 +2915,138 @@
     "level": "Lv {level}",
     "everyone": "Mọi hàng xóm đều mở khóa",
     "everyoneLead": "Mọi hàng xóm đều mang lại những điều này khi Độ Thân Thiết tăng, ngoài đặc quyền riêng của họ."
+  },
+  "blueprints": {
+    "title": "Thư viện bản thiết kế",
+    "pageTitle": "Mã bản thiết kế Petit Planet: phòng và vườn kèm đủ mọi món đồ",
+    "lead": "Xem mã bản thiết kế người chơi khác đã chia sẻ, xem mọi món đồ mỗi thiết kế cần, rồi sao chép mã để dùng trong game. Xem không cần tài khoản.",
+    "share": "Chia sẻ bản thiết kế",
+    "shareLead": "Thêm bản thiết kế bạn làm trong game để người chơi khác tìm thấy, xem nó cần gì và sao chép mã.",
+    "server": "Máy chủ",
+    "filters": "Bộ lọc",
+    "filtersActive": "Bộ lọc ({count})",
+    "hasPiece": "Có món đồ",
+    "places": "Địa điểm và phòng",
+    "styles": "Phong cách",
+    "size": "Quy mô",
+    "sizes": {
+      "small": "Nhỏ, tối đa 15 món",
+      "medium": "Vừa, 16 đến 35 món",
+      "large": "Lớn, từ 36 món trở lên"
+    },
+    "clearFilters": "Xóa bộ lọc",
+    "results": "Bản thiết kế",
+    "count": "{count, plural, other {# bản thiết kế}}",
+    "sort": "Sắp xếp",
+    "sorts": {
+      "liked": "Được thích nhiều nhất",
+      "new": "Mới nhất"
+    },
+    "loading": "Đang tải bản thiết kế…",
+    "unreachable": "Hiện không kết nối được thư viện bản thiết kế.",
+    "empty": "Chưa có ai chia sẻ bản thiết kế. Hãy là người đầu tiên.",
+    "emptyFiltered": "Không có bản thiết kế phù hợp. Hãy thử máy chủ khác hoặc bớt bộ lọc.",
+    "pagination": "Trang",
+    "previous": "Trang trước",
+    "next": "Trang sau",
+    "pageOf": "Trang {page}/{pages}",
+    "noPicture": "Chưa có ảnh",
+    "pictureOf": "Ảnh của bản thiết kế {title}",
+    "qty": "×{qty}",
+    "unknownPiece": "Món đồ không rõ",
+    "piecesLabel": "Món đồ",
+    "morePieces": "+{count}",
+    "morePiecesLabel": "{count, plural, other {và # món nữa}}",
+    "likes": "{count, plural, other {# lượt thích}}",
+    "pieces": "{count, plural, other {# món}}",
+    "shared": "Chia sẻ ngày {date}",
+    "copy": "Sao chép mã bản thiết kế {code}",
+    "heading": "Mã bản thiết kế {place}",
+    "headingPlain": "Mã bản thiết kế",
+    "metaDescription": "Bản thiết kế {place} cho Petit Planet gồm {count, plural, other {# món}}. Sao chép mã {code} và xem mọi món trang trí cần có.",
+    "metaDescriptionPlain": "Bản thiết kế Petit Planet gồm {count, plural, other {# món}}. Sao chép mã {code} và xem mọi món trang trí cần có.",
+    "creator": "Người làm",
+    "sharedLabel": "Ngày chia sẻ",
+    "noteFrom": "Ghi chú của người chia sẻ",
+    "howTo": "Sao chép mã rồi nhập vào game để tải bản thiết kế này.",
+    "required": "Đồ trang trí cần có",
+    "groups": {
+      "furniture": "Nội thất",
+      "plants": "Cây, bụi cây và hoa",
+      "other": "Mọi thứ khác"
+    },
+    "noPieces": "Người chia sẻ không liệt kê món đồ cho bản thiết kế này.",
+    "like": "Thích",
+    "liked": "Đã thích",
+    "signInToLike": "Đăng nhập để thích",
+    "gone": "Bản thiết kế này không còn nữa.",
+    "report": "Báo cáo",
+    "reportAsk": "Báo cáo bản thiết kế này là sai, hỏng hoặc thiếu lịch sự?",
+    "reportYes": "Có, báo cáo",
+    "reported": "Cảm ơn bạn. Bản thiết kế đã được báo cáo.",
+    "edit": "Sửa",
+    "editNamed": "Sửa {title}",
+    "delete": "Xóa",
+    "editTitle": "Sửa bản thiết kế của bạn",
+    "signInLead": "Đăng nhập bằng Discord để chia sẻ bản thiết kế. Tên Discord của bạn không bao giờ được hiển thị.",
+    "unavailable": "Hiện không đăng nhập được, nên không thể chia sẻ bản thiết kế.",
+    "notYours": "Bản thiết kế đó không phải của bạn, hoặc đã bị xóa.",
+    "full": "Bạn đã chia sẻ {max} bản thiết kế. Hãy xóa một bản để chia sẻ bản khác.",
+    "rules": {
+      "own": "Chia sẻ bản thiết kế bằng mã game cung cấp và gắn thẻ địa điểm phù hợp.",
+      "reports": "Bản thiết kế bị nhiều người chơi báo cáo sẽ bị ẩn cho đến khi được kiểm tra.",
+      "shown": "Bản thiết kế chỉ hiện những gì bạn nhập, không bao giờ hiện tên Discord của bạn."
+    },
+    "yours": "Bản thiết kế của bạn",
+    "yoursCount": "{count}/{max}",
+    "hiddenShort": "Đã ẩn",
+    "hidden": "Bản thiết kế này đã bị ẩn sau khi bị báo cáo và không có trong thư viện.",
+    "savedHidden": "Đã lưu. Bản thiết kế này bị ẩn sau khi bị báo cáo nên không có trong thư viện.",
+    "codeLabel": "Mã bản thiết kế",
+    "codeHint": "Từ 4 đến 40 chữ cái, chữ số hoặc dấu gạch ngang, đúng như game hiển thị.",
+    "name": "Tên bản thiết kế",
+    "creatorField": "Tên trong game của bạn (không bắt buộc)",
+    "creatorHint": "Hiển thị là người làm. Để trống nếu muốn ẩn danh.",
+    "placesHint": "Chọn ít nhất một và tối đa {count}.",
+    "noTags": "Hiện không kết nối được danh sách địa điểm, nên không thể chia sẻ bản thiết kế. Hãy thử lại sau.",
+    "stylesOptional": "Phong cách (không bắt buộc)",
+    "stylesHint": "Chọn tối đa {count}.",
+    "piecesHint": "Tìm từng món nội thất, cây hoặc vật phẩm mà bản thiết kế dùng, rồi đặt số lượng.",
+    "addPiece": "Thêm món đồ",
+    "noPiecesYet": "Chưa thêm món đồ nào.",
+    "piecesTally": "{kinds, plural, other {# loại}}, tổng cộng {total, plural, other {# món}}",
+    "fewer": "Bớt một {name}",
+    "more": "Thêm một {name}",
+    "howMany": "Số lượng {name}",
+    "removePiece": "Bỏ {name}",
+    "picture": "Ảnh chụp màn hình (không bắt buộc)",
+    "pictureHint": "Ảnh thiết kế đã hoàn thành. Ảnh được thu nhỏ trước khi gửi.",
+    "pictureChoose": "Chọn ảnh",
+    "pictureChange": "Chọn ảnh khác",
+    "picturePreview": "Xem trước ảnh đã chọn",
+    "pictureFailed": "Tệp này không phải ảnh đọc được. Hãy thử PNG, JPEG hoặc WebP.",
+    "pictureTooBig": "Đã lưu bản thiết kế, nhưng ảnh vẫn quá lớn dù đã thu nhỏ. Hãy chọn ảnh nhỏ hơn rồi lưu lại.",
+    "pictureUploadFailed": "Đã lưu bản thiết kế, nhưng không tải ảnh lên được. Hãy lưu lại để thử lần nữa.",
+    "uploading": "Đang tải ảnh lên…",
+    "shareIt": "Chia sẻ",
+    "saveChanges": "Lưu thay đổi",
+    "cancel": "Hủy",
+    "errors": {
+      "server": "Chọn máy chủ nơi bản thiết kế được làm.",
+      "title": "Hãy đặt tên cho bản thiết kế.",
+      "titleLong": "Tên dài tối đa 60 ký tự.",
+      "code": "Mã bản thiết kế gồm 4 đến 40 chữ cái, chữ số hoặc dấu gạch ngang.",
+      "creatorLong": "Tên trong game dài tối đa 30 ký tự.",
+      "noteLong": "Ghi chú dài tối đa 200 ký tự.",
+      "places": "Chọn ít nhất một địa điểm hoặc phòng.",
+      "placesMany": "Chọn tối đa 2 địa điểm hoặc phòng.",
+      "stylesMany": "Chọn tối đa 2 phong cách.",
+      "piecesMany": "Một bản thiết kế liệt kê được tối đa {pieces} món đồ khác nhau.",
+      "qty": "Mỗi món đồ cần số lượng từ 1 đến {max}.",
+      "uploadsOff": "Đã lưu bản thiết kế, nhưng hiện không tải ảnh lên được."
+    },
+    "usedIn": "Được dùng trong các bản thiết kế này",
+    "needs": "Cần ×{qty}",
+    "seeAllWith": "Xem mọi bản thiết kế có {name}"
   }
 }

@@ -1233,6 +1233,10 @@
     "askSite": {
       "title": "Trixie'ye sor",
       "body": "Trixie'ye sor bölümüne yazılan sorular, sık sorulanların cevabı bir sonraki kişi için hazır olsun diye, soranı tanıtan hiçbir bilgi olmadan cevabıyla birlikte saklanır. Yanıtların çoğu doğrudan bu sitenin sayfalarından veya daha önce kaydedilmiş yanıtlardan gelir. Bunlar yetmediğinde sorunun metni ve bu sitenin sayfalarından alıntılar, yanıtı yazan dışarıdaki bir yapay zekâ sağlayıcısına gönderilir. Bununla birlikte ad, hesap, adres veya başka kişisel bilgi gönderilmez. Lütfen sohbete kişisel bilgi yazma. Her soru ve yanıtı ayrıca sohbete ait rastgele bir kimlikle en fazla bir yıl saklanır; seni tanıtan hiçbir şey içermez ve sitede neyin eksik olduğunu görmemizi sağlar. Bir yanıtı bildirebilirsin; seçtiğin neden ve isteğe bağlı not, kişisel bilgi olmadan o soruyla birlikte saklanır, bu yüzden nota kişisel bilgi yazma."
+    },
+    "blueprints": {
+      "title": "Plan kütüphanesi",
+      "body": "Paylaştığın bir plan yazdıklarını ve eklediğin görseli saklar ve sen silene kadar herkese açıktır. Beğenilerin ve bildirimlerin hesabınla birlikte saklanır ve kimseye gösterilmez."
     }
   },
   "about": {
@@ -1516,7 +1520,7 @@
       },
       "codeBoard": {
         "title": "Kodlar ve gruplar",
-        "body": "Diğer oyunculardan plan kodları, etkinlik davetleri ve takım arama gönderileri."
+        "body": "Diğer oyunculardan etkinlik davetleri ve takım arama gönderileri."
       },
       "tradeBoard": {
         "title": "Takas panosu",
@@ -1549,6 +1553,10 @@
       "neighborPlanner": {
         "title": "Komşu Planlayıcı",
         "body": "Her beceri için hangi komşuların götürüleceği ve her birinin açtığı yakınlık yetenekleri."
+      },
+      "blueprints": {
+        "title": "Plan kütüphanesi",
+        "body": "Diğer oyunculardan oda ve bahçe plan kodları, her birinin gerektirdiği tüm parçalarla."
       }
     }
   },
@@ -2147,33 +2155,28 @@
   },
   "codeBoard": {
     "title": "Kodlar ve gruplar",
-    "pageTitle": "Petit Planet: plan kodları, etkinlik davetleri ve takım arama",
-    "lead": "Bir plan kodu, etkinlik daveti ya da takım arkadaşı çağrısı paylaş ve diğer oyuncuların paylaşımlarına bak. Panoyu okumak için hesap gerekmez.",
+    "pageTitle": "Petit Planet: etkinlik davetleri ve takım arama",
+    "lead": "Bir etkinlik daveti ya da takım arkadaşı çağrısı paylaş ve diğer oyuncuların paylaşımlarına bak. Panoyu okumak için hesap gerekmez.",
     "rules": {
       "one": "Her hesap, her türden tek bir gönderi paylaşabilir. Yeniden paylaşmak öncekinin yerini alır.",
-      "expires": "Plan kodları 30 gün, takım arama gönderileri 7 gün kalır. Etkinlik davetleri bitiş tarihinden sonra, tarih verilmemişse 14 gün sonra kaldırılır.",
+      "expires": "Takım arama gönderileri 7 gün kalır. Etkinlik davetleri bitiş tarihinden sonra, tarih verilmemişse 14 gün sonra kaldırılır.",
       "links": "Yalnızca etkinlik daveti alanına bağlantı yazılabilir ve https:// ile başlamalıdır. Başka hiçbir yerde bağlantı veya @ bahsetmesi olamaz.",
       "shown": "Gönderide yalnızca yazdıkların görünür, Discord adın asla görünmez."
     },
     "kinds": {
-      "blueprint": "Plan kodları",
       "event": "Etkinlik davetleri",
       "team": "Takım arama"
     },
     "kindLabel": "Gönderi türü",
     "yours": {
-      "blueprint": "Plan kodun",
       "event": "Etkinlik davetin",
       "team": "Takım arama gönderin"
     },
     "signInLead": "Paylaşmak için Discord ile giriş yap. Discord adın panoda asla gösterilmez.",
     "name": {
-      "blueprint": "Plan adı",
       "event": "Etkinlik adı",
       "team": "Grup ne için"
     },
-    "code": "Plan kodu",
-    "codeHint": "4 ila 40 harf, rakam veya tire.",
     "invite": "Bağlantı veya davet kodu",
     "inviteHint": "https:// ile başlayan bir bağlantı ya da oyunda girilen kod.",
     "endsOn": "Bitiş tarihi (isteğe bağlı)",
@@ -2186,7 +2189,6 @@
     "errors": {
       "title": "Gönderiye bir ad ver.",
       "titleLong": "Ad en fazla 60 karakter olabilir.",
-      "code": "Kod 4 ila 40 harf, rakam veya tireden oluşur.",
       "invite": "https:// ile başlayan bir bağlantı ya da 4 ila 40 harf, rakam veya tireden oluşan bir kod gir.",
       "date": "Bitiş tarihi bugün veya sonrası olmalı ve en fazla 90 gün ileride olabilir."
     },
@@ -2200,7 +2202,8 @@
     "copy": "{code} kodunu kopyala",
     "removeFailed": "Gönderi kaldırılamadı. Tekrar dene.",
     "toFriends": "Eklenecek oyuncu mu arıyorsun? Arkadaş panosuna bak.",
-    "fromFriends": "Plan kodları, etkinlik davetleri ve takım arama gönderileri Kodlar ve gruplar panosunda."
+    "fromFriends": "Etkinlik davetleri ve takım arama gönderileri Kodlar ve gruplar panosunda.",
+    "toLibrary": "Plan kodu mu arıyorsun? Artık görselleri ve her birinin gerektirdiği tüm parçalarla kendi kütüphaneleri var."
   },
   "tradeBoard": {
     "title": "Takas panosu",
@@ -2912,5 +2915,138 @@
     "level": "Sv. {level}",
     "everyone": "Tüm komşuların açtıkları",
     "everyoneLead": "Yakınlık arttıkça her komşu bunları verir, kendi yeteneklerine ek olarak."
+  },
+  "blueprints": {
+    "title": "Plan kütüphanesi",
+    "pageTitle": "Petit Planet plan kodları: tüm parçalarıyla oda ve bahçe tasarımları",
+    "lead": "Diğer oyuncuların paylaştığı plan kodlarına göz at, her tasarımın ihtiyaç duyduğu tüm parçaları gör ve kodu kopyalayıp oyunda kullan. Göz atmak için hesap gerekmez.",
+    "share": "Plan paylaş",
+    "shareLead": "Oyunda yaptığın bir planı ekle; diğer oyuncular onu bulsun, nelere ihtiyaç duyduğunu görsün ve kodu kopyalasın.",
+    "server": "Sunucu",
+    "filters": "Filtreler",
+    "filtersActive": "Filtreler ({count})",
+    "hasPiece": "Şu parçayı içeren",
+    "places": "Yerler ve odalar",
+    "styles": "Stiller",
+    "size": "Boyut",
+    "sizes": {
+      "small": "Küçük, en fazla 15 parça",
+      "medium": "Orta, 16 ila 35 parça",
+      "large": "Büyük, 36 parça veya daha fazla"
+    },
+    "clearFilters": "Filtreleri temizle",
+    "results": "Planlar",
+    "count": "{count, plural, one {# plan} other {# plan}}",
+    "sort": "Sırala",
+    "sorts": {
+      "liked": "En beğenilen",
+      "new": "En yeni"
+    },
+    "loading": "Planlar yükleniyor…",
+    "unreachable": "Plan kütüphanesine şu anda ulaşılamıyor.",
+    "empty": "Henüz paylaşılan plan yok. İlk sen ol.",
+    "emptyFiltered": "Eşleşen plan yok. Başka bir sunucu dene ya da filtreleri azalt.",
+    "pagination": "Sayfalar",
+    "previous": "Önceki sayfa",
+    "next": "Sonraki sayfa",
+    "pageOf": "Sayfa {page} / {pages}",
+    "noPicture": "Henüz görsel yok",
+    "pictureOf": "{title} planının görseli",
+    "qty": "×{qty}",
+    "unknownPiece": "Bilinmeyen parça",
+    "piecesLabel": "Parçalar",
+    "morePieces": "+{count}",
+    "morePiecesLabel": "{count, plural, one {ve # parça daha} other {ve # parça daha}}",
+    "likes": "{count, plural, one {# beğeni} other {# beğeni}}",
+    "pieces": "{count, plural, one {# parça} other {# parça}}",
+    "shared": "{date} tarihinde paylaşıldı",
+    "copy": "{code} plan kodunu kopyala",
+    "heading": "{place} Plan Kodu",
+    "headingPlain": "Plan Kodu",
+    "metaDescription": "Petit Planet için {count, plural, one {# parçalı} other {# parçalı}} bir {place} planı. {code} kodunu kopyala ve gereken tüm dekorasyonları gör.",
+    "metaDescriptionPlain": "Petit Planet için {count, plural, one {# parçalı} other {# parçalı}} bir plan. {code} kodunu kopyala ve gereken tüm dekorasyonları gör.",
+    "creator": "Yapan",
+    "sharedLabel": "Paylaşıldı",
+    "noteFrom": "Paylaşanın notu",
+    "howTo": "Bu planı yüklemek için kodu kopyala ve oyunda gir.",
+    "required": "Gereken dekorasyonlar",
+    "groups": {
+      "furniture": "Mobilya",
+      "plants": "Ağaçlar, çalılar ve çiçekler",
+      "other": "Diğer her şey"
+    },
+    "noPieces": "Paylaşan kişi bu planın parçalarını listelemedi.",
+    "like": "Beğen",
+    "liked": "Beğenildi",
+    "signInToLike": "Beğenmek için giriş yap",
+    "gone": "Bu plan artık burada değil.",
+    "report": "Bildir",
+    "reportAsk": "Bu plan yanlış, bozuk ya da kaba olduğu için bildirilsin mi?",
+    "reportYes": "Evet, bildir",
+    "reported": "Teşekkürler. Plan bildirildi.",
+    "edit": "Düzenle",
+    "editNamed": "{title} planını düzenle",
+    "delete": "Sil",
+    "editTitle": "Planını düzenle",
+    "signInLead": "Plan paylaşmak için Discord ile giriş yap. Discord adın hiçbir zaman gösterilmez.",
+    "unavailable": "Girişe şu anda ulaşılamıyor, bu yüzden plan paylaşılamıyor.",
+    "notYours": "Bu plan senin değil ya da silinmiş.",
+    "full": "{max} plan paylaştın. Yenisini paylaşmak için birini sil.",
+    "rules": {
+      "own": "Planları oyunun verdiği kodla paylaş ve uygun oldukları yerleri etiketle.",
+      "reports": "Birkaç oyuncunun bildirdiği bir plan, kontrol edilene kadar gizlenir.",
+      "shown": "Bir plan yalnızca senin yazdıklarını gösterir, Discord adını asla göstermez."
+    },
+    "yours": "Planların",
+    "yoursCount": "{count} / {max}",
+    "hiddenShort": "Gizli",
+    "hidden": "Bu plan bildirimlerden sonra gizlendi ve kütüphanede görünmüyor.",
+    "savedHidden": "Kaydedildi. Bu plan bildirimlerden sonra gizlendiği için kütüphanede görünmüyor.",
+    "codeLabel": "Plan kodu",
+    "codeHint": "Oyunda göründüğü gibi 4 ila 40 harf, rakam veya tire.",
+    "name": "Plan adı",
+    "creatorField": "Oyun içi adın (isteğe bağlı)",
+    "creatorHint": "Yapan olarak gösterilir. Anonim kalmak için boş bırak.",
+    "placesHint": "En az bir, en fazla {count} tane seç.",
+    "noTags": "Yer listesine şu anda ulaşılamıyor, bu yüzden plan paylaşılamıyor. Daha sonra tekrar dene.",
+    "stylesOptional": "Stiller (isteğe bağlı)",
+    "stylesHint": "En fazla {count} tane seç.",
+    "piecesHint": "Planın kullandığı her mobilyayı, bitkiyi veya eşyayı ara, sonra kaç tane olduğunu gir.",
+    "addPiece": "Parça ekle",
+    "noPiecesYet": "Henüz parça eklenmedi.",
+    "piecesTally": "{kinds, plural, one {# çeşit} other {# çeşit}}, toplam {total, plural, one {# parça} other {# parça}}",
+    "fewer": "Bir {name} azalt",
+    "more": "Bir {name} artır",
+    "howMany": "{name} sayısı",
+    "removePiece": "{name} parçasını kaldır",
+    "picture": "Ekran görüntüsü (isteğe bağlı)",
+    "pictureHint": "Bitmiş tasarımın bir görseli. Gönderilmeden önce küçültülür.",
+    "pictureChoose": "Görsel seç",
+    "pictureChange": "Başka görsel seç",
+    "picturePreview": "Seçilen görselin önizlemesi",
+    "pictureFailed": "Bu dosya okunabilen bir görsel değil. PNG, JPEG veya WebP dene.",
+    "pictureTooBig": "Plan kaydedildi ama görsel küçültüldükten sonra bile çok büyük. Daha küçük bir görsel seçip tekrar kaydet.",
+    "pictureUploadFailed": "Plan kaydedildi ama görsel yüklenemedi. Yeniden denemek için tekrar kaydet.",
+    "uploading": "Görsel yükleniyor…",
+    "shareIt": "Paylaş",
+    "saveChanges": "Değişiklikleri kaydet",
+    "cancel": "İptal",
+    "errors": {
+      "server": "Planın yapıldığı sunucuyu seç.",
+      "title": "Plana bir ad ver.",
+      "titleLong": "Ad en fazla 60 karakter olabilir.",
+      "code": "Plan kodu 4 ila 40 harf, rakam veya tireden oluşur.",
+      "creatorLong": "Oyun içi ad en fazla 30 karakter olabilir.",
+      "noteLong": "Not en fazla 200 karakter olabilir.",
+      "places": "En az bir yer veya oda seç.",
+      "placesMany": "En fazla 2 yer veya oda seç.",
+      "stylesMany": "En fazla 2 stil seç.",
+      "piecesMany": "Bir planda en fazla {pieces} farklı parça listelenebilir.",
+      "qty": "Her parçanın sayısı 1 ile {max} arasında olmalı.",
+      "uploadsOff": "Plan kaydedildi ama görsel yükleme şu anda kullanılamıyor."
+    },
+    "usedIn": "Bu planlarda kullanılıyor",
+    "needs": "×{qty} gerekli",
+    "seeAllWith": "{name} içeren tüm planları gör"
   }
 }

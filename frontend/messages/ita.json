@@ -1233,6 +1233,10 @@
     "askSite": {
       "title": "Chiedi a Trixie",
       "body": "Le domande scritte in Chiedi a Trixie vengono conservate insieme alla risposta, senza nulla che identifichi chi le pone, così le risposte più comuni sono pronte per la persona successiva. La maggior parte delle risposte arriva direttamente dalle pagine di questo sito o da risposte già salvate. Quando non bastano, il testo della tua domanda ed estratti delle pagine di questo sito vengono inviati a un fornitore di IA esterno, che scrive la risposta. Non vengono inviati nome, account, indirizzo o altri dati personali. Non scrivere informazioni personali nella chat. Ogni domanda e la sua risposta vengono inoltre conservate fino a un anno con un identificativo casuale della chat, senza nulla che ti identifichi, così vediamo cosa manca al sito. Puoi segnalare una risposta; il motivo e la nota facoltativa vengono conservati con la domanda, senza dati personali, quindi non scrivere informazioni personali nella nota."
+    },
+    "blueprints": {
+      "title": "Biblioteca dei progetti",
+      "body": "Un progetto che condividi conserva ciò che scrivi e l'immagine che aggiungi, ed è pubblico finché non lo elimini. I tuoi mi piace e le tue segnalazioni sono salvati con il tuo account e non vengono mai mostrati a nessuno."
     }
   },
   "about": {
@@ -1516,7 +1520,7 @@
       },
       "codeBoard": {
         "title": "Codici e gruppi",
-        "body": "Codici progetto, inviti agli eventi e ricerche di gruppo degli altri giocatori."
+        "body": "Inviti agli eventi e ricerche di gruppo degli altri giocatori."
       },
       "tradeBoard": {
         "title": "Bacheca scambi",
@@ -1549,6 +1553,10 @@
       "neighborPlanner": {
         "title": "Pianificatore di vicini",
         "body": "Quali vicini portare per ogni abilità e i talenti di legame che ognuno sblocca."
+      },
+      "blueprints": {
+        "title": "Biblioteca dei progetti",
+        "body": "Codici progetto di stanze e giardini condivisi dagli altri giocatori, con tutti i pezzi che servono."
       }
     }
   },
@@ -2147,33 +2155,28 @@
   },
   "codeBoard": {
     "title": "Codici e gruppi",
-    "pageTitle": "Petit Planet: codici progetto, inviti agli eventi e ricerca di gruppo",
-    "lead": "Condividi un codice progetto, un invito a un evento o una ricerca di compagni, e guarda cosa hanno pubblicato gli altri giocatori. Per leggere non serve un account.",
+    "pageTitle": "Petit Planet: inviti agli eventi e ricerca di gruppo",
+    "lead": "Condividi un invito a un evento o una ricerca di compagni, e guarda cosa hanno pubblicato gli altri giocatori. Per leggere non serve un account.",
     "rules": {
       "one": "Un post per tipo per ogni account. Pubblicare di nuovo lo sostituisce.",
-      "expires": "I codici progetto restano 30 giorni e le ricerche di gruppo 7 giorni. Gli inviti spariscono dopo la data di fine, o dopo 14 giorni se non è indicata.",
+      "expires": "Le ricerche di gruppo restano 7 giorni. Gli inviti spariscono dopo la data di fine, o dopo 14 giorni se non è indicata.",
       "links": "Solo il campo dell'invito accetta un link, e deve iniziare con https://. Niente link o menzioni @ altrove.",
       "shown": "Un post mostra solo ciò che scrivi, mai il tuo nome Discord."
     },
     "kinds": {
-      "blueprint": "Codici progetto",
       "event": "Inviti agli eventi",
       "team": "Gruppi"
     },
     "kindLabel": "Tipo di post",
     "yours": {
-      "blueprint": "Il tuo codice progetto",
       "event": "Il tuo invito",
       "team": "La tua ricerca di gruppo"
     },
     "signInLead": "Accedi con Discord per pubblicare. Il tuo nome Discord non compare mai sulla bacheca.",
     "name": {
-      "blueprint": "Nome del progetto",
       "event": "Nome dell'evento",
       "team": "A cosa serve il gruppo"
     },
-    "code": "Codice progetto",
-    "codeHint": "Da 4 a 40 lettere, cifre o trattini.",
     "invite": "Link o codice invito",
     "inviteHint": "Un link che inizia con https://, o il codice da inserire nel gioco.",
     "endsOn": "Termina il (facoltativo)",
@@ -2186,7 +2189,6 @@
     "errors": {
       "title": "Dai un nome al post.",
       "titleLong": "Il nome può avere fino a 60 caratteri.",
-      "code": "Un codice ha da 4 a 40 lettere, cifre o trattini.",
       "invite": "Inserisci un link che inizia con https://, o un codice da 4 a 40 lettere, cifre o trattini.",
       "date": "La data di fine deve essere oggi o successiva, al massimo tra 90 giorni."
     },
@@ -2200,7 +2202,8 @@
     "copy": "Copia il codice {code}",
     "removeFailed": "Non è stato possibile rimuovere il post. Riprova.",
     "toFriends": "Cerchi giocatori da aggiungere? Vai alla bacheca amici.",
-    "fromFriends": "Codici progetto, inviti e ricerche di gruppo sono nella bacheca Codici e gruppi."
+    "fromFriends": "Inviti e ricerche di gruppo sono nella bacheca Codici e gruppi.",
+    "toLibrary": "Cerchi codici progetto? Ora hanno una biblioteca tutta loro, con immagini e tutti i pezzi che servono."
   },
   "tradeBoard": {
     "title": "Bacheca scambi",
@@ -2912,5 +2915,138 @@
     "level": "Liv. {level}",
     "everyone": "Tutti i vicini sbloccano",
     "everyoneLead": "Ogni vicino offre questi talenti man mano che il legame cresce, oltre ai propri."
+  },
+  "blueprints": {
+    "title": "Biblioteca dei progetti",
+    "pageTitle": "Codici progetto di Petit Planet: stanze e giardini con ogni pezzo",
+    "lead": "Sfoglia i codici progetto condivisi dagli altri giocatori, guarda tutti i pezzi che servono a ogni progetto e copia il codice per usarlo nel gioco. Per sfogliare non serve un account.",
+    "share": "Condividi un progetto",
+    "shareLead": "Aggiungi un progetto che hai creato nel gioco, così gli altri giocatori possono trovarlo, vedere cosa serve e copiare il codice.",
+    "server": "Server",
+    "filters": "Filtri",
+    "filtersActive": "Filtri ({count})",
+    "hasPiece": "Contiene un pezzo",
+    "places": "Luoghi e stanze",
+    "styles": "Stili",
+    "size": "Dimensione",
+    "sizes": {
+      "small": "Piccolo, fino a 15 pezzi",
+      "medium": "Medio, da 16 a 35 pezzi",
+      "large": "Grande, 36 pezzi o più"
+    },
+    "clearFilters": "Azzera i filtri",
+    "results": "Progetti",
+    "count": "{count, plural, one {# progetto} other {# progetti}}",
+    "sort": "Ordina",
+    "sorts": {
+      "liked": "I più apprezzati",
+      "new": "I più recenti"
+    },
+    "loading": "Caricamento dei progetti…",
+    "unreachable": "La biblioteca dei progetti non è raggiungibile al momento.",
+    "empty": "Nessun progetto condiviso finora. Sii il primo.",
+    "emptyFiltered": "Nessun progetto corrisponde. Prova un altro server o meno filtri.",
+    "pagination": "Pagine",
+    "previous": "Pagina precedente",
+    "next": "Pagina successiva",
+    "pageOf": "Pagina {page} di {pages}",
+    "noPicture": "Ancora nessuna immagine",
+    "pictureOf": "Immagine del progetto {title}",
+    "qty": "×{qty}",
+    "unknownPiece": "Pezzo sconosciuto",
+    "piecesLabel": "Pezzi",
+    "morePieces": "+{count}",
+    "morePiecesLabel": "{count, plural, one {e # altro pezzo} other {e altri # pezzi}}",
+    "likes": "{count, plural, one {# mi piace} other {# mi piace}}",
+    "pieces": "{count, plural, one {# pezzo} other {# pezzi}}",
+    "shared": "Condiviso il {date}",
+    "copy": "Copia il codice progetto {code}",
+    "heading": "Codice progetto: {place}",
+    "headingPlain": "Codice progetto",
+    "metaDescription": "Un progetto per {place} di Petit Planet con {count, plural, one {# pezzo} other {# pezzi}}. Copia il codice {code} e guarda tutte le decorazioni che servono.",
+    "metaDescriptionPlain": "Un progetto di Petit Planet con {count, plural, one {# pezzo} other {# pezzi}}. Copia il codice {code} e guarda tutte le decorazioni che servono.",
+    "creator": "Creato da",
+    "sharedLabel": "Condiviso",
+    "noteFrom": "Nota di chi l'ha condiviso",
+    "howTo": "Copia il codice e inseriscilo nel gioco per caricare questo progetto.",
+    "required": "Decorazioni necessarie",
+    "groups": {
+      "furniture": "Arredamento",
+      "plants": "Alberi, cespugli e fiori",
+      "other": "Tutto il resto"
+    },
+    "noPieces": "Chi l'ha condiviso non ha indicato i pezzi di questo progetto.",
+    "like": "Mi piace",
+    "liked": "Ti piace",
+    "signInToLike": "Accedi per mettere mi piace",
+    "gone": "Questo progetto non c'è più.",
+    "report": "Segnala",
+    "reportAsk": "Segnalare questo progetto come sbagliato, non funzionante o offensivo?",
+    "reportYes": "Sì, segnalalo",
+    "reported": "Grazie. Il progetto è stato segnalato.",
+    "edit": "Modifica",
+    "editNamed": "Modifica {title}",
+    "delete": "Elimina",
+    "editTitle": "Modifica il tuo progetto",
+    "signInLead": "Accedi con Discord per condividere un progetto. Il tuo nome Discord non viene mai mostrato.",
+    "unavailable": "L'accesso non è raggiungibile al momento, quindi non si possono condividere progetti.",
+    "notYours": "Quel progetto non è tuo, oppure è stato eliminato.",
+    "full": "Hai condiviso {max} progetti. Eliminane uno per condividerne un altro.",
+    "rules": {
+      "own": "Condividi i progetti con il codice che ti dà il gioco e indica i luoghi adatti.",
+      "reports": "Un progetto segnalato da più giocatori viene nascosto finché non viene controllato.",
+      "shown": "Un progetto mostra solo ciò che scrivi, mai il tuo nome Discord."
+    },
+    "yours": "I tuoi progetti",
+    "yoursCount": "{count} di {max}",
+    "hiddenShort": "Nascosto",
+    "hidden": "Questo progetto è stato nascosto dopo alcune segnalazioni e non compare nella biblioteca.",
+    "savedHidden": "Salvato. Questo progetto è nascosto dopo alcune segnalazioni, quindi non compare nella biblioteca.",
+    "codeLabel": "Codice progetto",
+    "codeHint": "Da 4 a 40 lettere, cifre o trattini, come lo mostra il gioco.",
+    "name": "Nome del progetto",
+    "creatorField": "Il tuo nome nel gioco (facoltativo)",
+    "creatorHint": "Mostrato come autore. Lascia vuoto per restare anonimo.",
+    "placesHint": "Scegline almeno uno e fino a {count}.",
+    "noTags": "L'elenco dei luoghi non è raggiungibile al momento, quindi non si possono condividere progetti. Riprova più tardi.",
+    "stylesOptional": "Stili (facoltativo)",
+    "stylesHint": "Scegline fino a {count}.",
+    "piecesHint": "Cerca ogni mobile, pianta o oggetto usato dal progetto, poi indica quanti ne servono.",
+    "addPiece": "Aggiungi un pezzo",
+    "noPiecesYet": "Nessun pezzo aggiunto finora.",
+    "piecesTally": "{kinds, plural, one {# tipo} other {# tipi}}, {total, plural, one {# pezzo} other {# pezzi}} in tutto",
+    "fewer": "Un {name} in meno",
+    "more": "Un {name} in più",
+    "howMany": "Quantità di {name}",
+    "removePiece": "Rimuovi {name}",
+    "picture": "Screenshot (facoltativo)",
+    "pictureHint": "Un'immagine del progetto finito. Viene ridotta prima dell'invio.",
+    "pictureChoose": "Scegli un'immagine",
+    "pictureChange": "Scegli un'altra immagine",
+    "picturePreview": "Anteprima dell'immagine scelta",
+    "pictureFailed": "Quel file non è un'immagine leggibile. Prova con PNG, JPEG o WebP.",
+    "pictureTooBig": "Il progetto è stato salvato, ma l'immagine è troppo grande anche dopo la riduzione. Prova con una più piccola e salva di nuovo.",
+    "pictureUploadFailed": "Il progetto è stato salvato, ma non è stato possibile caricare l'immagine. Salva di nuovo per riprovare.",
+    "uploading": "Caricamento dell'immagine…",
+    "shareIt": "Condividi",
+    "saveChanges": "Salva le modifiche",
+    "cancel": "Annulla",
+    "errors": {
+      "server": "Scegli il server su cui è stato creato il progetto.",
+      "title": "Dai un nome al progetto.",
+      "titleLong": "Il nome può avere fino a 60 caratteri.",
+      "code": "Un codice progetto ha da 4 a 40 lettere, cifre o trattini.",
+      "creatorLong": "Il nome nel gioco può avere fino a 30 caratteri.",
+      "noteLong": "La nota può avere fino a 200 caratteri.",
+      "places": "Scegli almeno un luogo o una stanza.",
+      "placesMany": "Scegli fino a 2 luoghi o stanze.",
+      "stylesMany": "Scegli fino a 2 stili.",
+      "piecesMany": "Un progetto può elencare fino a {pieces} pezzi diversi.",
+      "qty": "Ogni pezzo richiede una quantità da 1 a {max}.",
+      "uploadsOff": "Il progetto è stato salvato, ma al momento non è possibile caricare immagini."
+    },
+    "usedIn": "Usato in questi progetti",
+    "needs": "Ne servono ×{qty}",
+    "seeAllWith": "Vedi tutti i progetti con {name}"
   }
 }

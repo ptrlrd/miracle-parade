@@ -261,3 +261,11 @@ def test_pictures_are_resized_and_stored(login, anon, seeded, monkeypatch, db):
     assert member.post(url, json={"data": text}).status_code == 422
     assert login("editor").post(url, json={"data": png()}).status_code == 404
     assert db.scalars(select(Blueprint)).one().image.startswith("blueprints/")
+
+
+def test_reads_through_nginx_are_limited_and_internal_reads_are_not(anon, seeded, monkeypatch):
+    monkeypatch.setattr(get_settings(), "read_rate_limit_per_minute", 2)
+    visitor = {"x-real-ip": "203.0.113.9"}
+    codes = [anon.get(f"{BASE}/list", headers=visitor).status_code for _ in range(3)]
+    assert codes == [200, 200, 429]
+    assert all(anon.get(f"{BASE}/list").status_code == 200 for _ in range(4))

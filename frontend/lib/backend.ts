@@ -54,7 +54,12 @@ const NEWS_PATH = /^\/api\/(datasets\/news|official-posts)/;
 export async function backendGet<T>(path: string): Promise<T | null> {
   if (BUILDING) await leaveForTheServer();
   const localized = inLanguage(path, await pageLocale());
-  return NEWS_PATH.test(path) ? cachedNewsGet<T>(localized) : cachedGet<T>(localized);
+  return NEWS_PATH.test(path) ? cachedRecentGet<T>(localized) : cachedGet<T>(localized);
+}
+
+export async function backendGetRecent<T>(path: string): Promise<T | null> {
+  if (BUILDING) await leaveForTheServer();
+  return cachedRecentGet<T>(path);
 }
 
 export async function backendGetShared<T>(path: string): Promise<T | null> {
@@ -69,7 +74,7 @@ async function cachedGet<T>(path: string): Promise<T | null> {
   return request<T>(path);
 }
 
-async function cachedNewsGet<T>(path: string): Promise<T | null> {
+async function cachedRecentGet<T>(path: string): Promise<T | null> {
   "use cache";
   cacheLife("minutes");
   cacheTag(BACKEND_TAG);

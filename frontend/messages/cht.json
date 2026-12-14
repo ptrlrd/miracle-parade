@@ -1233,6 +1233,10 @@
     "askSite": {
       "title": "問問鵲可",
       "body": "在「問問鵲可」中輸入的問題會連同回答一起保存，但不含任何可識別提問者的資訊，以便為下一位準備好常見回答。大多數回答直接來自本站頁面或先前儲存的回答。當這些無法回答時，你的問題文字和本站頁面的摘錄會傳送給外部 AI 服務商，由其撰寫回答。傳送時不會附帶姓名、帳號、地址或其他個人資訊。請不要在聊天中輸入個人資訊。每個問題及其回答還會連同一個隨機的對話編號保存最多一年，其中不含任何能識別你身分的資訊，以便我們了解本站還缺少什麼。你可以回報某個回答；你選擇的原因和選填的說明會與該問題一起保存，不含個人資訊，請不要在說明中填寫個人資訊。"
+    },
+    "blueprints": {
+      "title": "藍圖庫",
+      "body": "你分享的藍圖會保存你填寫的內容和加入的圖片，在你刪除之前公開可見。你的讚和檢舉與帳號一起保存，不會向任何人顯示。"
     }
   },
   "about": {
@@ -1516,7 +1520,7 @@
       },
       "codeBoard": {
         "title": "代碼與組隊",
-        "body": "其他玩家分享的藍圖代碼、活動邀請和組隊貼文。"
+        "body": "其他玩家分享的活動邀請和組隊貼文。"
       },
       "tradeBoard": {
         "title": "交易看板",
@@ -1549,6 +1553,10 @@
       "neighborPlanner": {
         "title": "友鄰規劃",
         "body": "每種技能該帶哪些友鄰，以及每位友鄰能解鎖的親密度天賦。"
+      },
+      "blueprints": {
+        "title": "藍圖庫",
+        "body": "其他玩家分享的房間與庭院藍圖代碼，附每個藍圖所需的全部擺件。"
       }
     }
   },
@@ -2147,33 +2155,28 @@
   },
   "codeBoard": {
     "title": "代碼與組隊",
-    "pageTitle": "Petit Planet 藍圖代碼、活動邀請與組隊貼文",
-    "lead": "分享藍圖代碼、活動邀請或組隊招募，也可以看看其他玩家發布的內容。瀏覽不需要帳號。",
+    "pageTitle": "Petit Planet 活動邀請與組隊貼文",
+    "lead": "分享活動邀請或組隊招募，也可以看看其他玩家發布的內容。瀏覽不需要帳號。",
     "rules": {
       "one": "每個帳號每種類型只能有一則貼文，再次發布會取代原本的貼文。",
-      "expires": "藍圖代碼保留 30 天，組隊貼文保留 7 天。活動邀請在結束日期後下架，未填結束日期則保留 14 天。",
+      "expires": "組隊貼文保留 7 天。活動邀請在結束日期後下架，未填結束日期則保留 14 天。",
       "links": "只有活動邀請欄位可以填寫連結，而且必須以 https:// 開頭。其他地方不能有連結或 @ 提及。",
       "shown": "貼文只會顯示你填寫的內容，絕不會顯示你的 Discord 名稱。"
     },
     "kinds": {
-      "blueprint": "藍圖代碼",
       "event": "活動邀請",
       "team": "組隊"
     },
     "kindLabel": "貼文類型",
     "yours": {
-      "blueprint": "你的藍圖代碼",
       "event": "你的活動邀請",
       "team": "你的組隊貼文"
     },
     "signInLead": "使用 Discord 登入即可發布。你的 Discord 名稱不會顯示在看板上。",
     "name": {
-      "blueprint": "藍圖名稱",
       "event": "活動名稱",
       "team": "組隊目的"
     },
-    "code": "藍圖代碼",
-    "codeHint": "4 到 40 個字母、數字或連字號。",
     "invite": "連結或邀請碼",
     "inviteHint": "以 https:// 開頭的連結，或在遊戲中輸入的代碼。",
     "endsOn": "結束日期（選填）",
@@ -2186,7 +2189,6 @@
     "errors": {
       "title": "請填寫貼文名稱。",
       "titleLong": "名稱最多 60 個字元。",
-      "code": "代碼為 4 到 40 個字母、數字或連字號。",
       "invite": "請輸入以 https:// 開頭的連結，或 4 到 40 個字母、數字或連字號的代碼。",
       "date": "結束日期必須是今天或之後，且最多提前 90 天。"
     },
@@ -2200,7 +2202,8 @@
     "copy": "複製代碼 {code}",
     "removeFailed": "無法移除這則貼文，請再試一次。",
     "toFriends": "想找玩家加好友？去好友看板看看。",
-    "fromFriends": "藍圖代碼、活動邀請和組隊貼文都在「代碼與組隊」看板。"
+    "fromFriends": "活動邀請和組隊貼文都在「代碼與組隊」看板。",
+    "toLibrary": "在找藍圖代碼嗎？它們現在有了自己的藍圖庫，附圖片和每個藍圖所需的全部擺件。"
   },
   "tradeBoard": {
     "title": "交易看板",
@@ -2912,5 +2915,138 @@
     "level": "Lv {level}",
     "everyone": "所有友鄰都會解鎖",
     "everyoneLead": "隨著親密度提升，每位友鄰都會帶來這些，另外還有各自的專屬天賦。"
+  },
+  "blueprints": {
+    "title": "藍圖庫",
+    "pageTitle": "Petit Planet 藍圖代碼：房間與庭院設計及所需全部擺件",
+    "lead": "瀏覽其他玩家分享的藍圖代碼，查看每個設計需要的全部擺件，複製代碼即可在遊戲中使用。瀏覽不需要帳號。",
+    "share": "分享藍圖",
+    "shareLead": "加入你在遊戲中製作的藍圖，讓其他玩家找到它、了解所需擺件並複製代碼。",
+    "server": "伺服器",
+    "filters": "篩選",
+    "filtersActive": "篩選（{count}）",
+    "hasPiece": "包含擺件",
+    "places": "場所與房間",
+    "styles": "風格",
+    "size": "規模",
+    "sizes": {
+      "small": "小型，最多 15 件",
+      "medium": "中型，16 到 35 件",
+      "large": "大型，36 件以上"
+    },
+    "clearFilters": "清除篩選",
+    "results": "藍圖",
+    "count": "{count, plural, other {# 個藍圖}}",
+    "sort": "排序",
+    "sorts": {
+      "liked": "最多讚",
+      "new": "最新"
+    },
+    "loading": "正在載入藍圖…",
+    "unreachable": "藍圖庫暫時無法連線。",
+    "empty": "還沒有人分享藍圖。來當第一個吧。",
+    "emptyFiltered": "沒有符合條件的藍圖。換個伺服器或減少篩選條件試試。",
+    "pagination": "頁碼",
+    "previous": "上一頁",
+    "next": "下一頁",
+    "pageOf": "第 {page} 頁，共 {pages} 頁",
+    "noPicture": "尚無圖片",
+    "pictureOf": "藍圖「{title}」的圖片",
+    "qty": "×{qty}",
+    "unknownPiece": "未知擺件",
+    "piecesLabel": "擺件",
+    "morePieces": "+{count}",
+    "morePiecesLabel": "{count, plural, other {還有 # 件擺件}}",
+    "likes": "{count, plural, other {# 個讚}}",
+    "pieces": "{count, plural, other {# 件}}",
+    "shared": "分享於 {date}",
+    "copy": "複製藍圖代碼 {code}",
+    "heading": "{place}藍圖代碼",
+    "headingPlain": "藍圖代碼",
+    "metaDescription": "Petit Planet 的{place}藍圖，共 {count, plural, other {# 件擺件}}。複製代碼 {code}，查看它需要的全部裝飾。",
+    "metaDescriptionPlain": "Petit Planet 藍圖，共 {count, plural, other {# 件擺件}}。複製代碼 {code}，查看它需要的全部裝飾。",
+    "creator": "製作者",
+    "sharedLabel": "分享日期",
+    "noteFrom": "分享者的留言",
+    "howTo": "複製代碼並在遊戲中輸入，即可載入這個藍圖。",
+    "required": "所需裝飾",
+    "groups": {
+      "furniture": "家具",
+      "plants": "樹木、灌木和花",
+      "other": "其他"
+    },
+    "noPieces": "分享者沒有列出這個藍圖的擺件。",
+    "like": "按讚",
+    "liked": "已按讚",
+    "signInToLike": "登入後按讚",
+    "gone": "這個藍圖已經不在了。",
+    "report": "檢舉",
+    "reportAsk": "要檢舉這個藍圖有誤、無法使用或不友善嗎？",
+    "reportYes": "是，檢舉",
+    "reported": "謝謝。這個藍圖已被檢舉。",
+    "edit": "編輯",
+    "editNamed": "編輯 {title}",
+    "delete": "刪除",
+    "editTitle": "編輯你的藍圖",
+    "signInLead": "使用 Discord 登入即可分享藍圖。你的 Discord 名稱不會顯示出來。",
+    "unavailable": "暫時無法登入，因此無法分享藍圖。",
+    "notYours": "這個藍圖不是你的，或已被刪除。",
+    "full": "你已經分享了 {max} 個藍圖。刪除一個後才能再分享。",
+    "rules": {
+      "own": "請用遊戲給出的代碼分享藍圖，並標註適合的場所。",
+      "reports": "被多名玩家檢舉的藍圖會被隱藏，直到查核完畢。",
+      "shown": "藍圖只顯示你填寫的內容，不會顯示你的 Discord 名稱。"
+    },
+    "yours": "你的藍圖",
+    "yoursCount": "{count} / {max}",
+    "hiddenShort": "已隱藏",
+    "hidden": "這個藍圖因被檢舉而隱藏，不在藍圖庫中顯示。",
+    "savedHidden": "已儲存。這個藍圖因被檢舉而隱藏，不在藍圖庫中顯示。",
+    "codeLabel": "藍圖代碼",
+    "codeHint": "照遊戲中顯示的代碼填寫，4 到 40 個字母、數字或連字號。",
+    "name": "藍圖名稱",
+    "creatorField": "你的遊戲內名稱（選填）",
+    "creatorHint": "作為製作者顯示。留空即可匿名。",
+    "placesHint": "至少選 1 個，最多 {count} 個。",
+    "noTags": "場所清單暫時無法連線，因此無法分享藍圖。請稍後再試。",
+    "stylesOptional": "風格（選填）",
+    "stylesHint": "最多選 {count} 個。",
+    "piecesHint": "逐一搜尋藍圖用到的家具、植物或物品，再設定數量。",
+    "addPiece": "加入擺件",
+    "noPiecesYet": "還沒有加入擺件。",
+    "piecesTally": "{kinds, plural, other {# 種}}，共 {total, plural, other {# 件}}",
+    "fewer": "{name}減少 1 個",
+    "more": "{name}增加 1 個",
+    "howMany": "{name}的數量",
+    "removePiece": "移除{name}",
+    "picture": "截圖（選填）",
+    "pictureHint": "完成後的設計圖片。傳送前會先縮小。",
+    "pictureChoose": "選擇圖片",
+    "pictureChange": "換一張圖片",
+    "picturePreview": "所選圖片的預覽",
+    "pictureFailed": "這個檔案不是可讀取的圖片。請試試 PNG、JPEG 或 WebP。",
+    "pictureTooBig": "藍圖已儲存，但圖片縮小後仍然太大。請換一張小一點的圖片再儲存。",
+    "pictureUploadFailed": "藍圖已儲存，但圖片上傳失敗。請再儲存一次重試。",
+    "uploading": "正在上傳圖片…",
+    "shareIt": "分享",
+    "saveChanges": "儲存變更",
+    "cancel": "取消",
+    "errors": {
+      "server": "請選擇製作藍圖時所在的伺服器。",
+      "title": "請為藍圖取個名字。",
+      "titleLong": "名稱最多 60 個字元。",
+      "code": "藍圖代碼為 4 到 40 個字母、數字或連字號。",
+      "creatorLong": "遊戲內名稱最多 30 個字元。",
+      "noteLong": "留言最多 200 個字元。",
+      "places": "請至少選擇一個場所或房間。",
+      "placesMany": "場所或房間最多選 2 個。",
+      "stylesMany": "風格最多選 2 個。",
+      "piecesMany": "一個藍圖最多可列出 {pieces} 種不同的擺件。",
+      "qty": "每件擺件的數量須為 1 到 {max}。",
+      "uploadsOff": "藍圖已儲存，但暫時無法上傳圖片。"
+    },
+    "usedIn": "使用它的藍圖",
+    "needs": "需要 ×{qty}",
+    "seeAllWith": "查看所有包含{name}的藍圖"
   }
 }

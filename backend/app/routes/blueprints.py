@@ -66,9 +66,9 @@ class LikeIn(BaseModel):
 
 
 def _read_check(request: Request) -> None:
-    peer = request.client.host if request.client else "?"
-    caller = request.headers.get("x-real-ip") or peer
-    read_limiter.check(f"{caller}|blueprints", get_settings().read_rate_limit_per_minute)
+    caller = request.headers.get("x-real-ip")
+    if caller:
+        read_limiter.check(f"{caller}|blueprints", get_settings().read_rate_limit_per_minute)
 
 
 @router.get("/list")
