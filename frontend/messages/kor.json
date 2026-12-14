@@ -1746,7 +1746,10 @@
       "banner": "배너",
       "season": "계절",
       "market": "시장",
-      "reset": "초기화"
+      "reset": "초기화",
+      "event": "이벤트",
+      "web": "웹 이벤트",
+      "creation": "창작 이벤트"
     },
     "phase": {
       "ends": "종료까지",
@@ -1766,7 +1769,24 @@
     "localNote": "시간은 기기의 시간대로 표시됩니다. 초기화, 계절, 시장 기간은 위에서 고른 게임 서버를 따릅니다.",
     "birthdaysTitle": "앞으로 {days}일 안의 생일",
     "birthdaysNone": "앞으로 {days}일 안에 생일인 이웃이 없습니다.",
-    "birthdaysAll": "캘린더에서 모든 생일 보기"
+    "birthdaysAll": "캘린더에서 모든 생일 보기",
+    "timelineTitle": "타임라인",
+    "timelineNote": "HoYoverse 공식 공지의 이벤트, 현재 시즌, 별바다를 부르는 배 배너를 내 시간대로 보여 줘요. 휴대폰에서는 옆으로 넘겨 보세요.",
+    "today": "오늘",
+    "eventsTitle": "이벤트",
+    "phaseTag": {
+      "live": "진행 중",
+      "upcoming": "예정",
+      "ended": "종료"
+    },
+    "fromDate": "{date}부터",
+    "untilDate": "{date}까지",
+    "startsIn": "{left} 후 시작",
+    "endsIn": "{left} 후 종료",
+    "ended": "종료",
+    "untilClaimed": "보상을 모두 받을 때까지",
+    "stageNow": "{stage} · {left}",
+    "officialNotice": "공식 공지"
   },
   "consent": {
     "label": "분석 설정",

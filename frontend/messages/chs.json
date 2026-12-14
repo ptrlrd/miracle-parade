@@ -1746,7 +1746,10 @@
       "banner": "卡池",
       "season": "季节",
       "market": "市场",
-      "reset": "重置"
+      "reset": "重置",
+      "event": "活动",
+      "web": "网页活动",
+      "creation": "创作活动"
     },
     "phase": {
       "ends": "距离结束",
@@ -1766,7 +1769,24 @@
     "localNote": "时间按你设备的时区显示。重置、季节和市场收购期以你在上方选择的游戏服务器为准。",
     "birthdaysTitle": "未来 {days} 天内的生日",
     "birthdaysNone": "未来 {days} 天内没有友邻过生日。",
-    "birthdaysAll": "在日历上查看全部生日"
+    "birthdaysAll": "在日历上查看全部生日",
+    "timelineTitle": "时间线",
+    "timelineNote": "来自 HoYoverse 官方公告的活动、当前季节和星海唤舟，以你的时区显示。手机上可左右滑动。",
+    "today": "今天",
+    "eventsTitle": "活动",
+    "phaseTag": {
+      "live": "进行中",
+      "upcoming": "即将开始",
+      "ended": "已结束"
+    },
+    "fromDate": "{date}起",
+    "untilDate": "至{date}",
+    "startsIn": "{left}后开始",
+    "endsIn": "{left}后结束",
+    "ended": "已结束",
+    "untilClaimed": "领取全部奖励前一直开放",
+    "stageNow": "{stage} · {left}",
+    "officialNotice": "官方公告"
   },
   "consent": {
     "label": "统计分析选项",

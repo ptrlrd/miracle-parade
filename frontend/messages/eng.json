@@ -1969,8 +1969,8 @@
   },
   "events": {
     "title": "Event clock",
-    "pageTitle": "Event clock: countdowns to resets, banners and seasons",
-    "lead": "Everything in the game with a known start or end, soonest first, counted down in your own time zone.",
+    "pageTitle": "Petit Planet events: timeline, countdowns and rewards",
+    "lead": "Every current and upcoming event with its dates and rewards on one timeline, plus countdowns to resets, banners and seasons in your own time zone.",
     "loading": "Reading your clock...",
     "listTitle": "Coming up",
     "dailyReset": "Daily reset",
@@ -1979,7 +1979,10 @@
       "banner": "Banner",
       "season": "Season",
       "market": "Market",
-      "reset": "Reset"
+      "reset": "Reset",
+      "event": "Event",
+      "web": "Web event",
+      "creation": "Creation event"
     },
     "phase": {
       "ends": "Ends in",
@@ -1999,7 +2002,24 @@
     "localNote": "Times are shown in your device's time zone. Resets, seasons and market windows follow the game server you pick above.",
     "birthdaysTitle": "Birthdays in the next {days} days",
     "birthdaysNone": "No neighbor has a birthday in the next {days} days.",
-    "birthdaysAll": "All birthdays on the calendar"
+    "birthdaysAll": "All birthdays on the calendar",
+    "timelineTitle": "Timeline",
+    "timelineNote": "Events from HoYoverse's official notices, the current season and Starsea Call banners, in your own time zone. Scroll sideways on a phone.",
+    "today": "Today",
+    "eventsTitle": "Events",
+    "phaseTag": {
+      "live": "Live",
+      "upcoming": "Coming up",
+      "ended": "Ended"
+    },
+    "fromDate": "From {date}",
+    "untilDate": "Until {date}",
+    "startsIn": "Starts in {left}",
+    "endsIn": "Ends in {left}",
+    "ended": "Ended",
+    "untilClaimed": "Until you claim every reward",
+    "stageNow": "{stage} · {left}",
+    "officialNotice": "Official notice"
   },
   "consent": {
     "label": "Analytics choice",

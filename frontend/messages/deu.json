@@ -1746,7 +1746,10 @@
       "banner": "Banner",
       "season": "Saison",
       "market": "Markt",
-      "reset": "Tageswechsel"
+      "reset": "Tageswechsel",
+      "event": "Event",
+      "web": "Web-Event",
+      "creation": "Kreativ-Event"
     },
     "phase": {
       "ends": "Endet in",
@@ -1766,7 +1769,24 @@
     "localNote": "Die Zeiten werden in der Zeitzone deines Geräts angezeigt. Tageswechsel, Saisons und Marktzeiträume richten sich nach dem Spielserver, den du oben auswählst.",
     "birthdaysTitle": "Geburtstage in den nächsten {days} Tagen",
     "birthdaysNone": "In den nächsten {days} Tagen hat kein Nachbar Geburtstag.",
-    "birthdaysAll": "Alle Geburtstage im Kalender"
+    "birthdaysAll": "Alle Geburtstage im Kalender",
+    "timelineTitle": "Zeitleiste",
+    "timelineNote": "Events aus den offiziellen HoYoverse-Mitteilungen, die aktuelle Saison und Banner vom Ruf des Sternenmeers in deiner Zeitzone. Auf dem Handy seitlich scrollen.",
+    "today": "Heute",
+    "eventsTitle": "Events",
+    "phaseTag": {
+      "live": "Läuft",
+      "upcoming": "Demnächst",
+      "ended": "Beendet"
+    },
+    "fromDate": "Ab {date}",
+    "untilDate": "Bis {date}",
+    "startsIn": "Beginnt in {left}",
+    "endsIn": "Endet in {left}",
+    "ended": "Beendet",
+    "untilClaimed": "Bis du alle Belohnungen abgeholt hast",
+    "stageNow": "{stage} · {left}",
+    "officialNotice": "Offizielle Mitteilung"
   },
   "consent": {
     "label": "Analyse-Einstellung",

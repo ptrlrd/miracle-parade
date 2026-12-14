@@ -1746,7 +1746,10 @@
       "banner": "喚舟",
       "season": "季節",
       "market": "行情",
-      "reset": "重置"
+      "reset": "重置",
+      "event": "活動",
+      "web": "網頁活動",
+      "creation": "創作活動"
     },
     "phase": {
       "ends": "距離結束",
@@ -1766,7 +1769,24 @@
     "localNote": "時間以你裝置的時區顯示。重置、季節和行情時段則依照你在上方選擇的遊戲伺服器。",
     "birthdaysTitle": "未來 {days} 天內的生日",
     "birthdaysNone": "未來 {days} 天內沒有友鄰過生日。",
-    "birthdaysAll": "行事曆上的所有生日"
+    "birthdaysAll": "行事曆上的所有生日",
+    "timelineTitle": "時間軸",
+    "timelineNote": "來自 HoYoverse 官方公告的活動、目前季節與星海喚舟，以你的時區顯示。手機上可左右滑動。",
+    "today": "今天",
+    "eventsTitle": "活動",
+    "phaseTag": {
+      "live": "進行中",
+      "upcoming": "即將開始",
+      "ended": "已結束"
+    },
+    "fromDate": "{date}起",
+    "untilDate": "至{date}",
+    "startsIn": "{left}後開始",
+    "endsIn": "{left}後結束",
+    "ended": "已結束",
+    "untilClaimed": "領取全部獎勵前持續開放",
+    "stageNow": "{stage} · {left}",
+    "officialNotice": "官方公告"
   },
   "consent": {
     "label": "分析選項",
