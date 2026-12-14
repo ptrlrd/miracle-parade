@@ -2019,7 +2019,8 @@
     "ended": "終了",
     "untilClaimed": "報酬をすべて受け取るまで",
     "stageNow": "{stage}・{left}",
-    "officialNotice": "公式のお知らせ"
+    "officialNotice": "公式のお知らせ",
+    "eventsNote": "日付はゲーム内の時間（UTC+8）です。カウントダウンはあなたの時計で表示します。"
   },
   "consent": {
     "label": "アクセス解析の設定",

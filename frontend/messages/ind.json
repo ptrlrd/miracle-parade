@@ -1786,7 +1786,8 @@
     "ended": "Berakhir",
     "untilClaimed": "Sampai kamu klaim semua hadiah",
     "stageNow": "{stage} · {left}",
-    "officialNotice": "Pengumuman resmi"
+    "officialNotice": "Pengumuman resmi",
+    "eventsNote": "Tanggal mengikuti waktu game, UTC+8. Hitung mundur memakai jam kamu."
   },
   "consent": {
     "label": "Pilihan analitik",

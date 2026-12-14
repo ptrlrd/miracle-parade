@@ -1786,7 +1786,8 @@
     "ended": "已结束",
     "untilClaimed": "领取全部奖励前一直开放",
     "stageNow": "{stage} · {left}",
-    "officialNotice": "官方公告"
+    "officialNotice": "官方公告",
+    "eventsNote": "日期为游戏时间（UTC+8）。倒计时按你的时钟显示。"
   },
   "consent": {
     "label": "统计分析选项",

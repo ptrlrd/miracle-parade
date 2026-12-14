@@ -1786,7 +1786,8 @@
     "ended": "จบแล้ว",
     "untilClaimed": "จนกว่าจะรับรางวัลครบ",
     "stageNow": "{stage} · {left}",
-    "officialNotice": "ประกาศทางการ"
+    "officialNotice": "ประกาศทางการ",
+    "eventsNote": "วันที่เป็นเวลาในเกม (UTC+8) การนับถอยหลังใช้นาฬิกาของคุณ"
   },
   "consent": {
     "label": "ตัวเลือกการวิเคราะห์",

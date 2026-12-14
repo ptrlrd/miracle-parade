@@ -28,6 +28,9 @@ const BAR_TONE: Record<GameEventKind, string> = {
   season: "bg-tile-yellow",
 };
 
+const GAME_ZONE = "Asia/Singapore";
+const TODAY_GAP = 4;
+
 const OPEN_TONE: Record<GameEventKind, string> = {
   event: "from-tile-green",
   web: "from-tile-blue",
@@ -144,6 +147,10 @@ export function EventTimeline({
   const rows = sortEvents(all, now).filter((event) => shownOnTimeline(event, range));
   const ticks = weekTicks(range);
   const day = new Intl.DateTimeFormat(lang, { month: "short", day: "numeric" });
+  const gameDay = new Intl.DateTimeFormat(lang, { month: "short", day: "numeric", timeZone: GAME_ZONE });
+  const gameRange = (from: number, to: number) =>
+    format.dateTimeRange(new Date(from), new Date(to), { month: "short", day: "numeric", timeZone: GAME_ZONE });
+  const todayAt = percent(now, range);
   const listed = sortEvents(events, now);
   const left = (ms: number) => {
     const parts = timeLeft(ms);
@@ -154,9 +161,9 @@ export function EventTimeline({
   const when = (event: GameEvent) => {
     const last = lastMoment(event);
     if (event.start !== null && event.end !== null)
-      return format.dateTimeRange(new Date(event.start), new Date(event.end), { month: "short", day: "numeric" });
-    if (event.start !== null) return t("fromDate", { date: day.format(new Date(event.start)) });
-    return last !== null ? t("untilDate", { date: day.format(new Date(last)) }) : "";
+      return gameRange(event.start, event.end);
+    if (event.start !== null) return t("fromDate", { date: gameDay.format(new Date(event.start)) });
+    return last !== null ? t("untilDate", { date: gameDay.format(new Date(last)) }) : "";
   };
   const status = (event: GameEvent, phase: GameEventPhase) => {
     if (phase === "upcoming" && event.start !== null) return t("startsIn", { left: left(event.start - now) });
@@ -175,12 +182,15 @@ export function EventTimeline({
         </h2>
         <p className="mb-3 max-w-[68ch] text-fine text-muted">{t("timelineNote")}</p>
         <div className="overflow-x-auto rounded-2xl border-2 border-line bg-raise">
-          <div className="relative min-w-[44rem] px-3 pt-2 pb-3">
-            <div className="relative ml-52 h-6 text-fine text-muted">
+          <div className="relative min-w-[56rem] px-3 pt-2 pb-3">
+            <div className="relative ml-38 h-6 text-fine text-muted sm:ml-52">
               {ticks.map((tick) => (
                 <span
                   key={tick}
-                  className="absolute top-0 -translate-x-1/2 whitespace-nowrap tabular-nums"
+                  aria-hidden={Math.abs(percent(tick, range) - todayAt) < TODAY_GAP}
+                  className={`absolute top-0 -translate-x-1/2 whitespace-nowrap tabular-nums ${
+                    Math.abs(percent(tick, range) - todayAt) < TODAY_GAP ? "invisible" : ""
+                  }`}
                   style={{ left: `${percent(tick, range)}%` }}
                 >
                   {day.format(new Date(tick))}
@@ -188,7 +198,7 @@ export function EventTimeline({
               ))}
             </div>
             <ul className="relative">
-              <li aria-hidden className="pointer-events-none absolute inset-y-0 right-0 left-52">
+              <li aria-hidden className="pointer-events-none absolute inset-y-0 right-0 left-38 sm:left-52">
                 {ticks.map((tick) => (
                   <span
                     key={tick}
@@ -198,7 +208,7 @@ export function EventTimeline({
                 ))}
                 <span
                   className="absolute inset-y-0 z-10 border-l-2 border-action-press"
-                  style={{ left: `${percent(now, range)}%` }}
+                  style={{ left: `${todayAt}%` }}
                 >
                   <span className="absolute -top-6 -translate-x-1/2 rounded-full bg-action px-2 text-fine font-extrabold text-action-ink">
                     {t("today")}
@@ -207,7 +217,7 @@ export function EventTimeline({
               </li>
               {rows.map((event) => (
                 <li key={event.id} className="flex items-center gap-2 py-0.5">
-                  <span className="w-50 flex-none truncate text-fine font-bold" title={event.name}>
+                  <span className="w-36 flex-none truncate text-fine font-bold sm:w-50" title={event.name}>
                     {event.name}
                   </span>
                   <span className="relative h-8 flex-1" title={when(event)}>
@@ -229,9 +239,10 @@ export function EventTimeline({
       </section>
 
       <section aria-labelledby="events-list">
-        <h2 id="events-list" className="mb-2.5 text-subhead">
+        <h2 id="events-list" className="mb-1 text-subhead">
           {t("eventsTitle")}
         </h2>
+        <p className="mb-3 max-w-[68ch] text-fine text-muted">{t("eventsNote")}</p>
         <ul className="grid gap-2.5 md:grid-cols-2">
           {listed.map((event) => {
             const phase = eventPhase(event, now);
@@ -243,16 +254,12 @@ export function EventTimeline({
                 </div>
                 <p className="font-display text-lead leading-tight font-extrabold break-words">{event.name}</p>
                 <p className="text-fine text-muted">{when(event)}</p>
-                <p className="text-small font-extrabold">{status(event, phase)}</p>
+                {phase !== "ended" && <p className="text-small font-extrabold">{status(event, phase)}</p>}
                 {event.stages.length > 0 && (
                   <ul className="text-fine text-muted">
                     {event.stages.map((stage) => (
                       <li key={stage.name}>
-                        {stage.name}:{" "}
-                        {format.dateTimeRange(new Date(stage.start), new Date(stage.end), {
-                          month: "short",
-                          day: "numeric",
-                        })}
+                        {stage.name}: {gameRange(stage.start, stage.end)}
                       </li>
                     ))}
                   </ul>

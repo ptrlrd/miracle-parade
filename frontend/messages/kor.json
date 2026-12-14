@@ -1786,7 +1786,8 @@
     "ended": "종료",
     "untilClaimed": "보상을 모두 받을 때까지",
     "stageNow": "{stage} · {left}",
-    "officialNotice": "공식 공지"
+    "officialNotice": "공식 공지",
+    "eventsNote": "날짜는 게임 시간(UTC+8) 기준이에요. 카운트다운은 내 시계 기준이에요."
   },
   "consent": {
     "label": "분석 설정",

@@ -1786,7 +1786,8 @@
     "ended": "Beendet",
     "untilClaimed": "Bis du alle Belohnungen abgeholt hast",
     "stageNow": "{stage} · {left}",
-    "officialNotice": "Offizielle Mitteilung"
+    "officialNotice": "Offizielle Mitteilung",
+    "eventsNote": "Die Daten sind Spielzeit in UTC+8. Countdowns folgen deiner Uhr."
   },
   "consent": {
     "label": "Analyse-Einstellung",

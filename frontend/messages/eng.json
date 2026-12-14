@@ -2019,7 +2019,8 @@
     "ended": "Ended",
     "untilClaimed": "Until you claim every reward",
     "stageNow": "{stage} · {left}",
-    "officialNotice": "Official notice"
+    "officialNotice": "Official notice",
+    "eventsNote": "Dates are the game's own, in UTC+8. Countdowns use your clock."
   },
   "consent": {
     "label": "Analytics choice",

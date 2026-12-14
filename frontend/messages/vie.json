@@ -1786,7 +1786,8 @@
     "ended": "Đã kết thúc",
     "untilClaimed": "Đến khi bạn nhận hết phần thưởng",
     "stageNow": "{stage} · {left}",
-    "officialNotice": "Thông báo chính thức"
+    "officialNotice": "Thông báo chính thức",
+    "eventsNote": "Ngày theo giờ trong game, UTC+8. Đếm ngược theo đồng hồ của bạn."
   },
   "consent": {
     "label": "Lựa chọn về phân tích",

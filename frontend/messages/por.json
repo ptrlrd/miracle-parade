@@ -1786,7 +1786,8 @@
     "ended": "Encerrado",
     "untilClaimed": "Até você resgatar todas as recompensas",
     "stageNow": "{stage} · {left}",
-    "officialNotice": "Aviso oficial"
+    "officialNotice": "Aviso oficial",
+    "eventsNote": "As datas são as do jogo, em UTC+8. As contagens regressivas usam o seu relógio."
   },
   "consent": {
     "label": "Escolha sobre estatísticas",

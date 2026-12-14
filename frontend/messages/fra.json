@@ -1786,7 +1786,8 @@
     "ended": "Terminé",
     "untilClaimed": "Jusqu'à ce que vous ayez tout récupéré",
     "stageNow": "{stage} · {left}",
-    "officialNotice": "Annonce officielle"
+    "officialNotice": "Annonce officielle",
+    "eventsNote": "Les dates sont celles du jeu, en UTC+8. Les comptes à rebours suivent votre horloge."
   },
   "consent": {
     "label": "Choix pour les statistiques",

@@ -1786,7 +1786,8 @@
     "ended": "Bitti",
     "untilClaimed": "Tüm ödülleri alana dek",
     "stageNow": "{stage} · {left}",
-    "officialNotice": "Resmî duyuru"
+    "officialNotice": "Resmî duyuru",
+    "eventsNote": "Tarihler oyunun saatine göredir, UTC+8. Geri sayımlar senin saatini kullanır."
   },
   "consent": {
     "label": "Analiz tercihi",
