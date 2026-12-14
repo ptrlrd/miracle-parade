@@ -2059,7 +2059,7 @@
       "fourth": "One islet has a fourth tier that shows up 2% of the time. Each islet's own chances are listed under its tier chances.",
       "creatures": {
         "label": "Fish, bug and shore-dweller islets:",
-        "text": "A higher tier mostly changes how rare the creatures are. Only about 2% of them are in the rarest group on tiers 1 and 2, compared with about 30% on tier 3, so tier 3 is the one to chase for rare catches."
+        "text": "On most of these islets a higher tier tends to make rarer creatures more likely. The islet with a fourth tier may work differently."
       },
       "crops": {
         "label": "Crop islets:",
@@ -2067,13 +2067,13 @@
       },
       "flowers": {
         "label": "Flower islets:",
-        "text": "Each tier grows a different color variant of the flower."
+        "text": "Each tier may show a different color variant of the flower."
       },
       "ore": {
         "label": "Ore islets:",
-        "text": "The tier does not change which deposits you can find."
+        "text": "The tier does not seem to change which deposits you find."
       },
-      "note": "Tier numbers are this site's own labels, and the odds can change with a game update."
+      "note": "Tier numbers are this site's own labels, the odds can change with a game update, and not all of the creature, flower and ore details have been confirmed in game."
     }
   },
   "model": {

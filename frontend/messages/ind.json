@@ -1826,7 +1826,7 @@
       "fourth": "Satu Islet punya tingkat keempat yang muncul 2% dari waktu. Peluang masing-masing Islet ditampilkan di bagian peluang tingkat miliknya.",
       "creatures": {
         "label": "Islet ikan, serangga, dan makhluk pantai:",
-        "text": "Tingkat yang lebih tinggi terutama mengubah seberapa langka hewannya. Hanya sekitar 2% hewan yang masuk kelompok paling langka di tingkat 1 dan 2, dibandingkan sekitar 30% di tingkat 3, jadi tingkat 3 yang patut diburu untuk tangkapan langka."
+        "text": "Di sebagian besar Islet seperti ini, tingkat yang lebih tinggi membuat hewan langka lebih mungkin muncul. Islet dengan tingkat keempat mungkin berbeda."
       },
       "crops": {
         "label": "Islet tanaman:",
@@ -1834,13 +1834,13 @@
       },
       "flowers": {
         "label": "Islet bunga:",
-        "text": "Setiap tingkat menumbuhkan varian warna bunga yang berbeda."
+        "text": "Setiap tingkat mungkin menampilkan varian warna bunga yang berbeda."
       },
       "ore": {
         "label": "Islet bijih:",
-        "text": "Tingkat tidak mengubah deposit yang bisa kamu temukan."
+        "text": "Tingkat tampaknya tidak mengubah deposit yang bisa kamu temukan."
       },
-      "note": "Nomor tingkat adalah sebutan situs ini sendiri, dan peluangnya bisa berubah setelah pembaruan game."
+      "note": "Nomor tingkat adalah sebutan situs ini sendiri, peluangnya bisa berubah setelah pembaruan game, dan rincian soal hewan, bunga, dan bijih belum semuanya dipastikan di dalam game."
     }
   },
   "model": {

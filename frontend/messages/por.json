@@ -1826,7 +1826,7 @@
       "fourth": "Uma astroilha tem um quarto nível, que aparece em 2% das vezes. As chances de cada astroilha aparecem abaixo das suas chances de nível.",
       "creatures": {
         "label": "Astroilhas de peixes, insetos e criaturas da praia:",
-        "text": "Um nível mais alto muda principalmente a raridade das criaturas. Só cerca de 2% delas fazem parte do grupo mais raro nos níveis 1 e 2, contra cerca de 30% no nível 3, então o nível 3 é o que vale perseguir para capturas raras."
+        "text": "Na maioria dessas astroilhas, um nível mais alto torna as criaturas raras mais prováveis. A astroilha com um quarto nível pode funcionar de outro jeito."
       },
       "crops": {
         "label": "Astroilhas de plantações:",
@@ -1834,13 +1834,13 @@
       },
       "flowers": {
         "label": "Astroilhas de flores:",
-        "text": "Cada nível faz crescer uma variante de cor diferente da flor."
+        "text": "Cada nível pode mostrar uma variante de cor diferente da flor."
       },
       "ore": {
         "label": "Astroilhas de minério:",
-        "text": "O nível não muda quais jazidas você pode encontrar."
+        "text": "O nível parece não mudar quais jazidas você pode encontrar."
       },
-      "note": "Os números dos níveis são os nomes deste site, e as chances podem mudar com uma atualização do jogo."
+      "note": "Os números dos níveis são os nomes deste site, as chances podem mudar com uma atualização do jogo, e nem todos os detalhes sobre criaturas, flores e minério foram confirmados no jogo."
     }
   },
   "model": {

@@ -1826,7 +1826,7 @@
       "fourth": "Eine Sterneninsel hat eine vierte Stufe, die in 2 % der Fälle erscheint. Die Chancen der einzelnen Sterneninsel stehen unter ihren Stufenchancen.",
       "creatures": {
         "label": "Sterneninseln mit Fischen, Insekten und Küstenlebewesen:",
-        "text": "Eine höhere Stufe ändert vor allem, wie selten die Lebewesen sind. Nur etwa 2 % davon gehören auf Stufe 1 und 2 zur seltensten Gruppe, auf Stufe 3 sind es etwa 30 %. Für seltene Fänge lohnt sich also Stufe 3."
+        "text": "Auf den meisten dieser Sterneninseln machen höhere Stufen seltenere Lebewesen wahrscheinlicher. Die Sterneninsel mit der vierten Stufe kann davon abweichen."
       },
       "crops": {
         "label": "Feldfrüchte-Sterneninseln:",
@@ -1834,13 +1834,13 @@
       },
       "flowers": {
         "label": "Blumen-Sterneninseln:",
-        "text": "Jede Stufe lässt eine andere Farbvariante der Blume wachsen."
+        "text": "Jede Stufe zeigt womöglich eine andere Farbvariante der Blume."
       },
       "ore": {
         "label": "Erz-Sterneninseln:",
-        "text": "Die Stufe ändert nichts daran, welche Vorkommen du findest."
+        "text": "Die Stufe scheint nicht zu ändern, welche Vorkommen du findest."
       },
-      "note": "Die Stufennummern sind die Bezeichnungen dieser Seite, und die Chancen können sich mit einem Spiel-Update ändern."
+      "note": "Die Stufennummern sind die Bezeichnungen dieser Seite, die Chancen können sich mit einem Spiel-Update ändern, und die Angaben zu Lebewesen, Blumen und Erz sind noch nicht alle im Spiel bestätigt."
     }
   },
   "model": {

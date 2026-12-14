@@ -1826,7 +1826,7 @@
       "fourth": "Un îlot a un quatrième rang, qui apparaît dans 2 % des cas. Les chances propres à chaque îlot sont affichées sous ses chances de rang.",
       "creatures": {
         "label": "Îlots de poissons, d'insectes et de créatures du rivage :",
-        "text": "Un rang plus élevé change surtout la rareté des créatures. Seules environ 2 % d'entre elles font partie du groupe le plus rare aux rangs 1 et 2, contre environ 30 % au rang 3 : c'est le rang à viser pour des prises rares."
+        "text": "Sur la plupart de ces îlots, un rang plus élevé rend les créatures plus rares plus probables. L'îlot doté d'un quatrième rang peut fonctionner différemment."
       },
       "crops": {
         "label": "Îlots de cultures :",
@@ -1834,13 +1834,13 @@
       },
       "flowers": {
         "label": "Îlots de fleurs :",
-        "text": "Chaque rang fait pousser une variante de couleur différente de la fleur."
+        "text": "Chaque rang peut faire apparaître une variante de couleur différente de la fleur."
       },
       "ore": {
         "label": "Îlots de minerai :",
-        "text": "Le rang ne change pas les gisements que tu peux trouver."
+        "text": "Le rang ne semble pas changer les gisements que tu peux trouver."
       },
-      "note": "Les numéros de rang sont les noms propres à ce site, et les chances peuvent changer avec une mise à jour du jeu."
+      "note": "Les numéros de rang sont les noms propres à ce site, les chances peuvent changer avec une mise à jour du jeu, et les détails sur les créatures, les fleurs et le minerai ne sont pas tous confirmés en jeu."
     }
   },
   "model": {

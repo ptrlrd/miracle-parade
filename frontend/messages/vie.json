@@ -1826,7 +1826,7 @@
       "fourth": "Có một Đảo Sao có bậc thứ tư, xuất hiện 2% số lần. Tỷ lệ riêng của từng Đảo Sao được hiển thị ở mục Tỷ lệ từng bậc của đảo đó.",
       "creatures": {
         "label": "Đảo Sao cá, côn trùng và sinh vật bờ biển:",
-        "text": "Bậc cao hơn chủ yếu làm thay đổi độ hiếm của sinh vật. Chỉ khoảng 2% thuộc nhóm hiếm nhất ở bậc 1 và 2, so với khoảng 30% ở bậc 3, nên bậc 3 là bậc đáng săn để bắt được sinh vật hiếm."
+        "text": "Ở hầu hết các Đảo Sao kiểu này, bậc cao hơn khiến sinh vật hiếm dễ xuất hiện hơn. Đảo Sao có bậc thứ tư có thể hoạt động khác."
       },
       "crops": {
         "label": "Đảo Sao cây trồng:",
@@ -1834,13 +1834,13 @@
       },
       "flowers": {
         "label": "Đảo Sao hoa:",
-        "text": "Mỗi bậc mọc ra một biến thể màu khác nhau của loài hoa."
+        "text": "Mỗi bậc có thể cho ra một biến thể màu khác của loài hoa."
       },
       "ore": {
         "label": "Đảo Sao quặng:",
-        "text": "Bậc không làm thay đổi các mỏ bạn có thể tìm thấy."
+        "text": "Bậc dường như không làm thay đổi các mỏ bạn có thể tìm thấy."
       },
-      "note": "Số bậc là cách gọi riêng của trang này, và tỷ lệ có thể thay đổi sau một bản cập nhật trò chơi."
+      "note": "Số bậc là cách gọi riêng của trang này, tỷ lệ có thể thay đổi sau một bản cập nhật trò chơi, và các chi tiết về sinh vật, hoa và quặng chưa được xác nhận hết trong trò chơi."
     }
   },
   "model": {

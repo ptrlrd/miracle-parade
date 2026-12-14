@@ -1826,7 +1826,7 @@
       "fourth": "Bir adacığın dördüncü bir kademesi vardır ve zamanın %2'sinde çıkar. Her adacığın kendi ihtimalleri, o adacığın kademe olasılıkları bölümünde gösterilir.",
       "creatures": {
         "label": "Balık, böcek ve kıyı canlısı adacıkları:",
-        "text": "Yüksek kademe esas olarak canlıların ne kadar nadir olduğunu değiştirir. En nadir gruba giren canlılar Kademe 1 ve 2'de yalnızca yaklaşık %2'dir, Kademe 3'te ise yaklaşık %30; nadir yakalamalar için peşinden gidilecek kademe Kademe 3'tür."
+        "text": "Bu adacıkların çoğunda daha yüksek kademe, nadir canlıların çıkma ihtimalini artırır. Dördüncü kademesi olan adacık farklı çalışıyor olabilir."
       },
       "crops": {
         "label": "Ürün adacıkları:",
@@ -1834,13 +1834,13 @@
       },
       "flowers": {
         "label": "Çiçek adacıkları:",
-        "text": "Her kademe çiçeğin farklı bir renk çeşidini yetiştirir."
+        "text": "Her kademe çiçeğin farklı bir renk çeşidini gösterebilir."
       },
       "ore": {
         "label": "Maden adacıkları:",
-        "text": "Kademe, bulabileceğin yatakları değiştirmez."
+        "text": "Kademe, bulabileceğin yatakları değiştirmiyor gibi görünüyor."
       },
-      "note": "Kademe numaraları bu sitenin kendi adlandırmasıdır ve ihtimaller bir oyun güncellemesiyle değişebilir."
+      "note": "Kademe numaraları bu sitenin kendi adlandırmasıdır, ihtimaller bir oyun güncellemesiyle değişebilir ve canlılar, çiçekler ve madenle ilgili ayrıntıların hepsi oyunda doğrulanmış değildir."
     }
   },
   "model": {
