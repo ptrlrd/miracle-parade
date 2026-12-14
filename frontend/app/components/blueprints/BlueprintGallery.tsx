@@ -243,6 +243,7 @@ function GalleryView({ tags, search }: { tags: BlueprintTags; search: string }) 
       <Segmented
         legend={t("server")}
         name={`${uid}-server`}
+        className="grid-flow-row grid-cols-3 sm:grid-flow-col sm:grid-cols-none"
         value={query.server || "all"}
         onChange={(next) => change({ server: next === "all" ? "" : next })}
         options={[

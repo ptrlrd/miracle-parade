@@ -261,7 +261,7 @@ async function Detail({ params }: Props) {
                 <Icon aria-hidden className="size-5 text-muted" strokeWidth={2.4} />
                 {t(`groups.${group}`)}
               </h3>
-              <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(9.5rem,100%),1fr))] gap-2">
+              <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(13rem,100%),1fr))] gap-2">
                 {pieces.map((piece) => {
                   const entity = byId.get(piece.ref);
                   const name = entity ? localize(entity.name, locale) : t("unknownPiece");
