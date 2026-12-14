@@ -153,7 +153,7 @@ PLANET_NAME_MAX = 40
 class PlanetIn(BaseModel):
     name: str = Field("", max_length=PLANET_NAME_MAX)
     galaxy: str = Field("", max_length=MAX_ID)
-    found: dict[str, str] = Field(default_factory=dict)
+    found: dict[str, str] | None = None
     daily: "DailyIn" = Field(default_factory=lambda: DailyIn())
     character: CharacterIn | None = None
     player: PlayerIn | None = None
@@ -165,12 +165,38 @@ class PlanetIn(BaseModel):
 
     @field_validator("found")
     @classmethod
-    def _known_kinds(cls, value: dict[str, str]) -> dict[str, str]:
+    def _known_kinds(cls, value: dict[str, str] | None) -> dict[str, str] | None:
+        if value is None:
+            return None
         if len(value) > MAX_FOUND:
             raise ValueError("Too many entries.")
-        for entry, kind in value.items():
-            if not entry or len(entry) > MAX_ID or kind not in ENTITY_KINDS:
-                raise ValueError("Unknown entry.")
+        _check_found(value)
+        return value
+
+
+def _check_found(value: dict[str, str]) -> None:
+    for entry, kind in value.items():
+        if not entry or len(entry) > MAX_ID or kind not in ENTITY_KINDS:
+            raise ValueError("Unknown entry.")
+
+
+class FoundChangesIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    add: dict[str, str] = Field(default_factory=dict)
+    remove: list[str] = Field(default_factory=list)
+
+    @field_validator("add")
+    @classmethod
+    def _known_adds(cls, value: dict[str, str]) -> dict[str, str]:
+        _check_found(value)
+        return value
+
+    @field_validator("remove")
+    @classmethod
+    def _short_removes(cls, value: list[str]) -> list[str]:
+        if any(not entry or len(entry) > MAX_ID for entry in value):
+            raise ValueError("Unknown entry.")
         return value
 
 
@@ -302,9 +328,11 @@ def save_planet(
 ) -> dict[str, Any]:
     check_csrf(request, principal)
     write_limiter.check(f"planet:{principal.user.id}", get_settings().write_rate_limit_per_minute)
+    db.refresh(principal.user, with_for_update=True)
     stored = principal.user.planet or {}
     planet = {
         **body.model_dump(exclude={"character", "player"}),
+        "found": stored.get("found", {}) if body.found is None else body.found,
         "character": (
             body.character.model_dump(exclude_none=True)
             if body.character
@@ -317,6 +345,33 @@ def save_planet(
     principal.user.planet = players.with_player(planet, player)
     db.commit()
     return _planet(principal.user.planet)
+
+
+MAX_FOUND_CHANGES = 2_000
+
+
+@router.post("/auth/planet/found")
+def change_found(
+    body: FoundChangesIn,
+    request: Request,
+    principal: Principal = Depends(require_principal),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    check_csrf(request, principal)
+    write_limiter.check(f"planet:{principal.user.id}", get_settings().write_rate_limit_per_minute)
+    if len(body.add) + len(body.remove) > MAX_FOUND_CHANGES:
+        raise HTTPException(422, "Too many changes at once.")
+    db.refresh(principal.user, with_for_update=True)
+    stored = dict(principal.user.planet or {})
+    found = dict(stored.get("found") or {})
+    for entry in body.remove:
+        found.pop(entry, None)
+    found.update(body.add)
+    if len(found) > MAX_FOUND:
+        raise HTTPException(422, "Too many entries.")
+    principal.user.planet = {**stored, "found": found}
+    db.commit()
+    return {"found": found}
 
 
 MAX_DEVICES = 10

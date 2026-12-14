@@ -235,6 +235,36 @@ def test_planet_rejects_bad_input(login):
         assert member.post("/api/auth/planet", json=body).status_code == 422, body
 
 
+def test_a_planet_save_without_found_keeps_the_marks(login):
+    member = login("member")
+    marks = {"neighbor.mochi": "neighbor"}
+    member.post("/api/auth/planet", json={"name": "Clover", "found": marks})
+    saved = member.post("/api/auth/planet", json={"name": "Clover Hollow"})
+    assert saved.status_code == 200
+    assert saved.json()["found"] == marks and saved.json()["name"] == "Clover Hollow"
+
+
+def test_found_marks_change_one_at_a_time(login, anon):
+    url = "/api/auth/planet/found"
+    assert anon.post(url, json={"add": {"neighbor.mochi": "neighbor"}}).status_code == 401
+    member = login("member")
+    member.post("/api/auth/planet", json={"found": {"neighbor.mochi": "neighbor"}})
+    changed = member.post(
+        url, json={"add": {"critter.starlit-koi": "critter"}, "remove": ["neighbor.mochi", "gone"]}
+    )
+    assert changed.status_code == 200
+    assert changed.json() == {"found": {"critter.starlit-koi": "critter"}}
+    assert member.get("/api/auth/planet").json()["found"] == {"critter.starlit-koi": "critter"}
+    assert member.client.post(url, json={"add": {}}).status_code == 403
+    for body in (
+        {"add": {"neighbor.mochi": "spaceship"}},
+        {"add": {"": "neighbor"}},
+        {"remove": ["x" * 121]},
+        {"extra": True},
+    ):
+        assert member.post(url, json=body).status_code == 422, body
+
+
 def test_daily_list_is_saved_with_the_planet(login):
     member = login("member")
     assert member.get("/api/auth/planet").json()["daily"] == {"day": "", "done": [], "custom": []}

@@ -732,7 +732,9 @@ export const editorApi = {
   me: () => call<Me>("GET", "/api/me"),
   signOut: () => call<void>("POST", "/api/auth/logout"),
   planet: () => call<PlanetProfile>("GET", "/api/auth/planet"),
-  savePlanet: (body: PlanetProfile) => call<PlanetProfile>("POST", "/api/auth/planet", body),
+  savePlanet: (body: Omit<PlanetProfile, "found">) => call<PlanetProfile>("POST", "/api/auth/planet", body),
+  changeFound: (body: { add: Record<string, string>; remove: string[] }) =>
+    call<{ found: Record<string, string> }>("POST", "/api/auth/planet/found", body),
   pushState: () => call<PushState>("GET", "/api/auth/push"),
   pushSubscribe: (body: PushKeys) => call<{ subscribed: boolean }>("POST", "/api/auth/push", body),
   pushUnsubscribe: (endpoint: string) =>
