@@ -14,7 +14,7 @@ from app.services.editing import Actor
 
 router = APIRouter(prefix="/api/editor/posts", tags=["posts"])
 
-Kind = Literal["blueprint", "event", "team"]
+Kind = Literal["event", "team"]
 Server = Literal["america", "europe", "asia", "tw"]
 
 

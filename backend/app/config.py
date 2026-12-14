@@ -1,5 +1,6 @@
 from functools import lru_cache
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 DEV_SECRET = "dev-insecure-change-me"
@@ -45,6 +46,11 @@ class Settings(BaseSettings):
     sentry_dsn: str = ""
     vapid_public_key: str = ""
     vapid_private_key: str = ""
+    uploads_account_id: str = Field("", validation_alias="MPU_R2_ACCOUNT_ID")
+    uploads_key_id: str = Field("", validation_alias="MPU_R2_ACCESS_KEY_ID")
+    uploads_secret: str = Field("", validation_alias="MPU_R2_SECRET_ACCESS")
+    uploads_bucket: str = Field("", validation_alias="MPU_R2_BUCKET")
+    uploads_public_url: str = Field("", validation_alias="MPU_R2_PUBLIC_KEY")
     vapid_subject: str = "https://miracleparade.com"
     public_cache_seconds: int = 60
     site_url: str = "https://miracleparade.com"

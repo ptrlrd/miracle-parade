@@ -74,7 +74,7 @@ def friend_card_message(card: dict[str, Any], frontend_url: str) -> dict[str, An
     return {"content": "\n".join(lines), "allowed_mentions": {"parse": []}}
 
 
-POST_KINDS = {"blueprint": "Blueprint code", "event": "Event invite", "team": "Team-up post"}
+POST_KINDS = {"event": "Event invite", "team": "Team-up post"}
 
 
 def community_post_message(post: dict[str, Any], frontend_url: str) -> dict[str, Any]:

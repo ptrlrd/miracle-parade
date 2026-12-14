@@ -1,0 +1,131 @@
+import hashlib
+import hmac
+import io
+from datetime import UTC, datetime
+from urllib.parse import quote
+
+import httpx
+from PIL import Image, ImageOps, UnidentifiedImageError
+
+from app.config import Settings, get_settings
+from app.services.editing import Invalid
+
+REGION = "auto"
+SERVICE = "s3"
+MAX_BYTES = 8 * 1024 * 1024
+MAX_SIDE = 8000
+SIZES = {"": 1600, "-640": 640}
+FORMATS = ("PNG", "JPEG", "WEBP")
+QUALITY = 82
+CACHE = "public, max-age=31536000, immutable"
+
+
+class UploadsOff(Exception):
+    pass
+
+
+def enabled(settings: Settings | None = None) -> bool:
+    settings = settings or get_settings()
+    return all(
+        (
+            settings.uploads_account_id,
+            settings.uploads_key_id,
+            settings.uploads_secret,
+            settings.uploads_bucket,
+            settings.uploads_public_url,
+        )
+    )
+
+
+def public_url(key: str, size: str = "", settings: Settings | None = None) -> str:
+    if not key:
+        return ""
+    settings = settings or get_settings()
+    return f"{settings.uploads_public_url.rstrip('/')}/{key}{size}.webp"
+
+
+def screenshot_variants(raw: bytes) -> dict[str, bytes]:
+    if len(raw) > MAX_BYTES:
+        raise Invalid("The picture can be up to 8 MB.")
+    try:
+        picture = Image.open(io.BytesIO(raw))
+        if picture.format not in FORMATS:
+            raise Invalid("The picture has to be a PNG, JPEG or WebP.")
+        if max(picture.size) > MAX_SIDE:
+            raise Invalid("The picture is too large.")
+        picture.load()
+    except (UnidentifiedImageError, OSError) as broken:
+        raise Invalid("That file is not a picture.") from broken
+    picture = ImageOps.exif_transpose(picture).convert("RGB")
+    variants: dict[str, bytes] = {}
+    for suffix, width in SIZES.items():
+        copy = picture.copy()
+        copy.thumbnail((width, width * 4))
+        out = io.BytesIO()
+        copy.save(out, "WEBP", quality=QUALITY, method=5)
+        variants[suffix] = out.getvalue()
+    return variants
+
+
+def _sign(key: bytes, message: str) -> bytes:
+    return hmac.new(key, message.encode(), hashlib.sha256).digest()
+
+
+def _signed_put(settings: Settings, key: str, body: bytes, now: datetime) -> httpx.Request:
+    host = f"{settings.uploads_account_id}.r2.cloudflarestorage.com"
+    path = f"/{settings.uploads_bucket}/{quote(key)}"
+    stamp = now.strftime("%Y%m%dT%H%M%SZ")
+    day = stamp[:8]
+    payload = hashlib.sha256(body).hexdigest()
+    headers = {
+        "cache-control": CACHE,
+        "content-type": "image/webp",
+        "host": host,
+        "x-amz-content-sha256": payload,
+        "x-amz-date": stamp,
+    }
+    names = ";".join(sorted(headers))
+    canonical = "\n".join(
+        [
+            "PUT",
+            path,
+            "",
+            "".join(f"{name}:{headers[name]}\n" for name in sorted(headers)),
+            names,
+            payload,
+        ]
+    )
+    scope = f"{day}/{REGION}/{SERVICE}/aws4_request"
+    to_sign = "\n".join(
+        ["AWS4-HMAC-SHA256", stamp, scope, hashlib.sha256(canonical.encode()).hexdigest()]
+    )
+    signing = _sign(
+        _sign(_sign(_sign(f"AWS4{settings.uploads_secret}".encode(), day), REGION), SERVICE),
+        "aws4_request",
+    )
+    signature = hmac.new(signing, to_sign.encode(), hashlib.sha256).hexdigest()
+    headers["authorization"] = (
+        f"AWS4-HMAC-SHA256 Credential={settings.uploads_key_id}/{scope}, "
+        f"SignedHeaders={names}, Signature={signature}"
+    )
+    return httpx.Request("PUT", f"https://{host}{path}", headers=headers, content=body)
+
+
+def store_screenshot(prefix: str, raw: bytes, *, client: httpx.Client | None = None) -> str:
+    settings = get_settings()
+    if not enabled(settings):
+        raise UploadsOff("Picture uploads are not switched on.")
+    variants = screenshot_variants(raw)
+    key = f"{prefix}/{hashlib.sha256(variants['']).hexdigest()[:16]}"
+    own = client is None
+    client = client or httpx.Client(timeout=30)
+    try:
+        now = datetime.now(UTC)
+        for suffix, body in variants.items():
+            response = client.send(_signed_put(settings, f"{key}{suffix}.webp", body, now))
+            if response.status_code >= 300:
+                raise UploadsOff(f"Storage answered {response.status_code}.")
+    finally:
+        if own:
+            client.close()
+    return key

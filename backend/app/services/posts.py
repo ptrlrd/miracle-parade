@@ -16,8 +16,8 @@ from app.services.stats import require_admin
 
 logger = logging.getLogger("miracleparade.posts")
 
-KINDS = ("blueprint", "event", "team")
-POST_DAYS = {"blueprint": 30, "event": 14, "team": 7}
+KINDS = ("event", "team")
+POST_DAYS = {"event": 14, "team": 7}
 EVENT_AHEAD_DAYS = 90
 EVENT_GRACE = timedelta(hours=12)
 LIST_LIMIT = 100
@@ -145,9 +145,7 @@ def save_post(
         "saved_at": now,
         "expires_at": now + timedelta(days=POST_DAYS[kind]),
     }
-    if kind == "blueprint":
-        fields["code"] = clean_code(code, "blueprint code")
-    elif kind == "event":
+    if kind == "event":
         if bool(link.strip()) == bool(code.strip()):
             raise Invalid("Give an https link or an invite code, one of the two.")
         if link.strip():
