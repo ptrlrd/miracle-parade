@@ -6,6 +6,13 @@
       {
         "date": "2026-12-14",
         "title": {
+          "eng": "Redeem codes now show when each one ends, and four rewards were corrected"
+        },
+        "href": "/guides/redeem-codes"
+      },
+      {
+        "date": "2026-12-14",
+        "title": {
           "eng": "New guide: How to Optimize Your Planet, a fish and bug farm layout with square-by-square plan diagrams"
         },
         "href": "/guides/how-to-optimize-your-planet"

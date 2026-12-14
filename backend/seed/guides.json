@@ -215,19 +215,20 @@
               },
               "state": "reported",
               "firstSeen": "2026-12-11",
-              "checked": "2026-12-11"
+              "checked": "2026-12-14",
+              "until": "2027-01-05T23:59:00+08:00"
             },
             {
               "code": "8BPTGJZNWM8Z",
               "reward": {
-                "eng": "Not known yet"
+                "eng": "Dough ×50"
               },
               "status": {
                 "eng": "Reported, not yet verified"
               },
               "state": "reported",
               "firstSeen": "2026-12-11",
-              "checked": "2026-12-11"
+              "checked": "2026-12-14"
             },
             {
               "code": "EB6BZW2FK4YV",
@@ -239,8 +240,9 @@
               },
               "state": "reported",
               "firstSeen": "2026-12-06",
-              "checked": "2026-12-10",
-              "verified": "2026-12-10"
+              "checked": "2026-12-14",
+              "verified": "2026-12-10",
+              "until": "2027-02-24T23:59:00+08:00"
             },
             {
               "code": "CUPTPL1204",
@@ -252,8 +254,9 @@
               },
               "state": "reported",
               "firstSeen": "2026-12-06",
-              "checked": "2026-12-10",
-              "verified": "2026-12-10"
+              "checked": "2026-12-14",
+              "verified": "2026-12-10",
+              "until": "2027-02-24T23:59:00+08:00"
             },
             {
               "code": "PTPL1204",
@@ -265,8 +268,9 @@
               },
               "state": "reported",
               "firstSeen": "2026-12-06",
-              "checked": "2026-12-10",
-              "verified": "2026-12-10"
+              "checked": "2026-12-14",
+              "verified": "2026-12-10",
+              "until": "2027-01-03T10:00:00+08:00"
             },
             {
               "code": "PTPL1204MIRALA",
@@ -297,15 +301,16 @@
             {
               "code": "PTPL1204COZY",
               "reward": {
-                "eng": "Lucasprout ×60"
+                "eng": "Quartz ×3, Lucasprout ×60"
               },
               "status": {
                 "eng": "Verified working"
               },
               "state": "reported",
               "firstSeen": "2026-12-06",
-              "checked": "2026-12-10",
-              "verified": "2026-12-10"
+              "checked": "2026-12-14",
+              "verified": "2026-12-10",
+              "until": "2027-02-24T23:59:00+08:00"
             },
             {
               "code": "PTPL1204CHIITAN",
@@ -330,8 +335,9 @@
               },
               "state": "reported",
               "firstSeen": "2026-12-06",
-              "checked": "2026-12-10",
-              "verified": "2026-12-10"
+              "checked": "2026-12-14",
+              "verified": "2026-12-10",
+              "until": "2027-02-24T23:59:00+08:00"
             },
             {
               "code": "PTPL1204MUFFIN",
@@ -349,27 +355,27 @@
             {
               "code": "PTPL1204LIFESIM",
               "reward": {
-                "eng": "Broken Wood ×10, Stone ×8, Dough ×100"
+                "eng": "Stone ×8"
               },
               "status": {
                 "eng": "Verified working"
               },
               "state": "reported",
               "firstSeen": "2026-12-06",
-              "checked": "2026-12-10",
+              "checked": "2026-12-14",
               "verified": "2026-12-10"
             },
             {
               "code": "PTPL1204LOOPY",
               "reward": {
-                "eng": "Iron Ore and Dough ×100 (reports differ on how much Iron Ore)"
+                "eng": "Iron Ore ×2, Dough ×100"
               },
               "status": {
                 "eng": "Verified working"
               },
               "state": "reported",
               "firstSeen": "2026-12-06",
-              "checked": "2026-12-10",
+              "checked": "2026-12-14",
               "verified": "2026-12-10"
             },
             {
