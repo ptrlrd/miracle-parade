@@ -1754,7 +1754,10 @@
       "banner": "Banner",
       "season": "Mùa",
       "market": "Chợ",
-      "reset": "Làm mới"
+      "reset": "Làm mới",
+      "event": "Sự kiện",
+      "web": "Sự kiện web",
+      "creation": "Sự kiện sáng tác"
     },
     "phase": {
       "ends": "Kết thúc sau",
@@ -1774,7 +1777,25 @@
     "localNote": "Thời gian hiển thị theo múi giờ của thiết bị. Làm mới, các mùa và các đợt chợ theo máy chủ trò chơi bạn chọn ở trên.",
     "birthdaysTitle": "Sinh nhật trong {days} ngày tới",
     "birthdaysNone": "Không có hàng xóm nào có sinh nhật trong {days} ngày tới.",
-    "birthdaysAll": "Mọi sinh nhật trên lịch"
+    "birthdaysAll": "Mọi sinh nhật trên lịch",
+    "timelineTitle": "Dòng thời gian",
+    "timelineNote": "Sự kiện từ thông báo chính thức của HoYoverse, mùa hiện tại và banner Gọi Thuyền, theo múi giờ của bạn. Trên điện thoại hãy vuốt ngang.",
+    "today": "Hôm nay",
+    "eventsTitle": "Sự kiện",
+    "phaseTag": {
+      "live": "Đang diễn ra",
+      "upcoming": "Sắp tới",
+      "ended": "Đã kết thúc"
+    },
+    "fromDate": "Từ {date}",
+    "untilDate": "Đến {date}",
+    "startsIn": "Bắt đầu sau {left}",
+    "endsIn": "Kết thúc sau {left}",
+    "ended": "Đã kết thúc",
+    "untilClaimed": "Đến khi bạn nhận hết phần thưởng",
+    "stageNow": "{stage} · {left}",
+    "officialNotice": "Thông báo chính thức",
+    "eventsNote": "Ngày theo giờ trong game, UTC+8. Đếm ngược theo đồng hồ của bạn."
   },
   "consent": {
     "label": "Lựa chọn về phân tích",
