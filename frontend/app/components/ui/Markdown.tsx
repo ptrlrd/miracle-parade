@@ -11,8 +11,7 @@ import { PlotGrid } from "./PlotGrid";
 function textOf(node: ReactNode): string {
   if (typeof node === "string" || typeof node === "number") return String(node);
   if (Array.isArray(node)) return node.map(textOf).join("");
-  if (isValidElement<{ children?: ReactNode }>(node))
-    return textOf(node.props.children);
+  if (isValidElement<{ children?: ReactNode }>(node)) return textOf(node.props.children);
   return "";
 }
 
@@ -25,9 +24,7 @@ function languageOf(node: ReactNode): string {
 
 function CodeBlock({ children }: { children?: ReactNode }) {
   const text = textOf(children).replace(/\n$/, "");
-  const plots = languageOf(children).includes(PLOTS_LANGUAGE)
-    ? parsePlots(text)
-    : null;
+  const plots = languageOf(children).includes(PLOTS_LANGUAGE) ? parsePlots(text) : null;
   if (plots) return <PlotGrid plots={plots} />;
   return (
     <div className="flex items-start gap-2">
@@ -37,13 +34,7 @@ function CodeBlock({ children }: { children?: ReactNode }) {
   );
 }
 
-function Anchor({
-  href = "",
-  children,
-}: {
-  href?: string;
-  children?: ReactNode;
-}) {
+function Anchor({ href = "", children }: { href?: string; children?: ReactNode }) {
   if (href.startsWith("/") && !href.startsWith("//")) {
     return (
       <Link href={href} className="link">
@@ -65,24 +56,14 @@ function Anchor({
   );
 }
 
-export function Markdown({
-  children,
-  className,
-}: {
-  children: string;
-  className?: string;
-}) {
+export function Markdown({ children, className }: { children: string; className?: string }) {
   return (
     <div className={cn("prose-wiki", className)}>
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{
-          h1: ({ children }) => (
-            <h2 id={headingId(textOf(children))}>{children}</h2>
-          ),
-          h2: ({ children }) => (
-            <h2 id={headingId(textOf(children))}>{children}</h2>
-          ),
+          h1: ({ children }) => <h2 id={headingId(textOf(children))}>{children}</h2>,
+          h2: ({ children }) => <h2 id={headingId(textOf(children))}>{children}</h2>,
           h3: ({ children }) => <h3>{children}</h3>,
           h4: ({ children }) => <h3>{children}</h3>,
           h5: ({ children }) => <h3>{children}</h3>,
@@ -95,13 +76,7 @@ export function Markdown({
             if (!own) return <Anchor href={src}>{alt || src}</Anchor>;
             return (
               // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={own}
-                alt={alt ?? ""}
-                loading="lazy"
-                decoding="async"
-                className="guide-image"
-              />
+              <img src={own} alt={alt ?? ""} loading="lazy" decoding="async" className="guide-image" />
             );
           },
           table: ({ children }) => (
