@@ -1797,7 +1797,7 @@ def test_the_seeded_redeem_codes_are_a_dataset_and_answerable(anon, db, seeded):
     assert all(row["state"] in ("official", "reported") and row["checked"] for row in rows)
     assert all(row.get("verified") in (None, "2026-12-10") and "claimed" not in row for row in rows)
     assert not any(row["state"] == "official" for row in rows)
-    assert not any("until" in row for row in rows)
+    assert all(datetime.fromisoformat(row["until"]).tzinfo for row in rows if "until" in row)
     verified = {row["code"] for row in rows if row.get("verified")}
     assert {"EB6BZW2FK4YV", "CUPTPL1204"} <= verified
     live = anon.get("/v1/guide/redeem-codes").json()
