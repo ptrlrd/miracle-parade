@@ -10,18 +10,18 @@ const VARIANTS: Record<NonNullable<ButtonStyle["variant"]>, string> = {
   primary:
     "action-edge bg-action text-action-ink hover:bg-action-press active:scale-[0.98] active:bg-action-press",
   secondary:
-    "border-2 border-line bg-chip text-ink hover:border-line-strong active:scale-[0.98]",
+    "border-[1.5px] border-rule bg-transparent text-ink hover:border-rule-strong active:scale-[0.98]",
   quiet: "text-ink hover:bg-raise active:translate-y-px",
 };
 
 const SIZES: Record<NonNullable<ButtonStyle["size"]>, string> = {
-  sm: "min-h-9 px-3.5 text-small",
-  md: "min-h-11 px-[1.125rem] text-base sm:min-h-10",
+  sm: "leaf-sm min-h-[31px] px-[13px] text-small",
+  md: "leaf min-h-11 px-[18px] text-base sm:min-h-10",
 };
 
 export function buttonClasses({ variant = "primary", size = "md" }: ButtonStyle = {}): string {
   return cn(
-    "inline-flex cursor-pointer items-center justify-center gap-2 rounded-[12px] font-display leading-none font-extrabold whitespace-nowrap transition-[transform,filter,border-color,background-color] duration-150",
+    "inline-flex cursor-pointer items-center justify-center gap-2 font-display leading-none font-extrabold whitespace-nowrap transition-[transform,filter,border-color,background-color] duration-150",
     "disabled:cursor-not-allowed disabled:opacity-55",
     VARIANTS[variant],
     SIZES[size],

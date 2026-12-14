@@ -13,6 +13,13 @@
       {
         "date": "2026-12-13",
         "title": {
+          "eng": "Buttons are now leaf-shaped and planet green, and selected tabs and chips turn green too"
+        },
+        "href": "/"
+      },
+      {
+        "date": "2026-12-13",
+        "title": {
           "eng": "Home page Tools now lists every tool, led by Daily tracker, Flower breeding, Gift finder and Discord bot"
         },
         "href": "/tools"
