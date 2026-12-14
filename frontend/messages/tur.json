@@ -1819,7 +1819,29 @@
       "map": "Harita"
     },
     "chartNote": "Bölgenin bir yıldız haritası, gerçek bir harita değil: oyun adacıkları her yolculukta rastgele yerleştirir. Üzerinde ne olduğunu görmek için bir adacığa dokun.",
-    "schematic": "Şematik konumlar: adacıklar, oyunun koyduğu yerlere değil, bölge içinde İstasyonunun çevresine aralıklı olarak yerleştirilmiştir."
+    "schematic": "Şematik konumlar: adacıklar, oyunun koyduğu yerlere değil, bölge içinde İstasyonunun çevresine aralıklı olarak yerleştirilmiştir.",
+    "tierGuide": {
+      "summary": "Kademeler nasıl işler",
+      "intro": "Bir adacık en fazla üç sürümle karşına çıkabilir; burada bunlara kademe diyoruz ve hangisini alacağına şans karar verir. Çoğu adacıkta Kademe 1 %55, Kademe 2 %35, Kademe 3 %10 ihtimalle gelir. Kademe 1 sade sürümdür, yüksek kademeler ise daha nadirdir.",
+      "fourth": "Bir adacığın dördüncü bir kademesi vardır ve zamanın %2'sinde çıkar. Her adacığın kendi ihtimalleri, o adacığın kademe olasılıkları bölümünde gösterilir.",
+      "creatures": {
+        "label": "Balık, böcek ve kıyı canlısı adacıkları:",
+        "text": "Yüksek kademe esas olarak canlıların ne kadar nadir olduğunu değiştirir. En nadir gruba giren canlılar Kademe 1 ve 2'de yalnızca yaklaşık %2'dir, Kademe 3'te ise yaklaşık %30; nadir yakalamalar için peşinden gidilecek kademe Kademe 3'tür."
+      },
+      "crops": {
+        "label": "Ürün adacıkları:",
+        "text": "Tohum veren bir adacıkta Kademe 1 10 tohum ve 2 Reçine verir; birkaçında Kademe 2 20 tohum ve 2 Reçine verir."
+      },
+      "flowers": {
+        "label": "Çiçek adacıkları:",
+        "text": "Her kademe çiçeğin farklı bir renk çeşidini yetiştirir."
+      },
+      "ore": {
+        "label": "Maden adacıkları:",
+        "text": "Kademe, bulabileceğin yatakları değiştirmez."
+      },
+      "note": "Kademe numaraları bu sitenin kendi adlandırmasıdır ve ihtimaller bir oyun güncellemesiyle değişebilir."
+    }
   },
   "model": {
     "loading": "3D model yükleniyor…",

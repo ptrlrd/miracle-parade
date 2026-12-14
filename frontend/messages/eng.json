@@ -2052,7 +2052,29 @@
       "map": "Map"
     },
     "chartNote": "A star chart of the zone, not a real map: the game places islets at random on every voyage. Tap an islet to see what is on it.",
-    "schematic": "Schematic positions: the islets are spaced out inside the zone around your Station, not placed where the game puts them."
+    "schematic": "Schematic positions: the islets are spaced out inside the zone around your Station, not placed where the game puts them.",
+    "tierGuide": {
+      "summary": "How tiers work",
+      "intro": "An islet can show up in up to three versions, called tiers here, and chance decides which one you get. On most islets tier 1 is 55%, tier 2 is 35% and tier 3 is 10%. Tier 1 is the plain version, and higher tiers are rarer.",
+      "fourth": "One islet has a fourth tier that shows up 2% of the time. Each islet's own chances are listed under its tier chances.",
+      "creatures": {
+        "label": "Fish, bug and shore-dweller islets:",
+        "text": "A higher tier mostly changes how rare the creatures are. Only about 2% of them are in the rarest group on tiers 1 and 2, compared with about 30% on tier 3, so tier 3 is the one to chase for rare catches."
+      },
+      "crops": {
+        "label": "Crop islets:",
+        "text": "Where an islet rewards seeds, tier 1 gives 10 seeds and 2 Tree Sap, and on several of them tier 2 gives 20 seeds and 2 Tree Sap."
+      },
+      "flowers": {
+        "label": "Flower islets:",
+        "text": "Each tier grows a different color variant of the flower."
+      },
+      "ore": {
+        "label": "Ore islets:",
+        "text": "The tier does not change which deposits you can find."
+      },
+      "note": "Tier numbers are this site's own labels, and the odds can change with a game update."
+    }
   },
   "model": {
     "loading": "Loading the 3D model…",

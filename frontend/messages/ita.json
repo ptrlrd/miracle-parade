@@ -1819,7 +1819,29 @@
       "map": "Mappa"
     },
     "chartNote": "Una carta stellare della zona, non una vera mappa: a ogni viaggio il gioco dispone le Isolette a caso. Tocca un'Isoletta per vedere cosa c'è.",
-    "schematic": "Posizioni schematiche: le Isolette sono distribuite nella zona intorno alla tua Stazione, non dove le colloca il gioco."
+    "schematic": "Posizioni schematiche: le Isolette sono distribuite nella zona intorno alla tua Stazione, non dove le colloca il gioco.",
+    "tierGuide": {
+      "summary": "Come funzionano i livelli",
+      "intro": "Un'Isoletta può comparire in un massimo di tre versioni, qui chiamate livelli, e a decidere quale ottieni è il caso. Sulla maggior parte delle Isolette il livello 1 ha il 55%, il livello 2 il 35% e il livello 3 il 10%. Il livello 1 è la versione semplice, mentre i livelli più alti sono più rari.",
+      "fourth": "Un'Isoletta ha un quarto livello, che compare il 2% delle volte. Le probabilità di ogni Isoletta sono mostrate sotto le sue probabilità dei livelli.",
+      "creatures": {
+        "label": "Isolette di pesci, insetti e creature della riva:",
+        "text": "Un livello più alto cambia soprattutto la rarità delle creature. Solo il 2% circa appartiene al gruppo più raro ai livelli 1 e 2, contro circa il 30% al livello 3, quindi è il livello da cercare per le catture rare."
+      },
+      "crops": {
+        "label": "Isolette di coltivazioni:",
+        "text": "Dove un'Isoletta dà semi, il livello 1 ne dà 10 più 2 Linfa d'albero, e su diverse di esse il livello 2 ne dà 20 più 2 Linfa d'albero."
+      },
+      "flowers": {
+        "label": "Isolette di fiori:",
+        "text": "Ogni livello fa crescere una variante di colore diversa del fiore."
+      },
+      "ore": {
+        "label": "Isolette di minerali:",
+        "text": "Il livello non cambia i giacimenti che puoi trovare."
+      },
+      "note": "I numeri dei livelli sono le etichette di questo sito, e le probabilità possono cambiare con un aggiornamento del gioco."
+    }
   },
   "model": {
     "loading": "Caricamento del modello 3D…",

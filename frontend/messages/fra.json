@@ -1819,7 +1819,29 @@
       "map": "Carte"
     },
     "chartNote": "Une carte stellaire de la zone, pas une vraie carte : le jeu place les îlots au hasard à chaque voyage. Touche un îlot pour voir ce qui s'y trouve.",
-    "schematic": "Positions schématiques : les îlots sont répartis dans la zone autour de ta Gare, et non placés là où le jeu les met."
+    "schematic": "Positions schématiques : les îlots sont répartis dans la zone autour de ta Gare, et non placés là où le jeu les met.",
+    "tierGuide": {
+      "summary": "Comment fonctionnent les rangs",
+      "intro": "Un îlot peut apparaître sous trois versions au plus, appelées rangs ici, et c'est le hasard qui décide de celle que tu obtiens. Sur la plupart des îlots, le rang 1 a 55 % de chances, le rang 2 35 % et le rang 3 10 %. Le rang 1 est la version simple, et les rangs supérieurs sont plus rares.",
+      "fourth": "Un îlot a un quatrième rang, qui apparaît dans 2 % des cas. Les chances propres à chaque îlot sont affichées sous ses chances de rang.",
+      "creatures": {
+        "label": "Îlots de poissons, d'insectes et de créatures du rivage :",
+        "text": "Un rang plus élevé change surtout la rareté des créatures. Seules environ 2 % d'entre elles font partie du groupe le plus rare aux rangs 1 et 2, contre environ 30 % au rang 3 : c'est le rang à viser pour des prises rares."
+      },
+      "crops": {
+        "label": "Îlots de cultures :",
+        "text": "Quand un îlot donne des graines, le rang 1 en donne 10 avec 2 sèves d'arbre, et sur plusieurs d'entre eux le rang 2 en donne 20 avec 2 sèves d'arbre."
+      },
+      "flowers": {
+        "label": "Îlots de fleurs :",
+        "text": "Chaque rang fait pousser une variante de couleur différente de la fleur."
+      },
+      "ore": {
+        "label": "Îlots de minerai :",
+        "text": "Le rang ne change pas les gisements que tu peux trouver."
+      },
+      "note": "Les numéros de rang sont les noms propres à ce site, et les chances peuvent changer avec une mise à jour du jeu."
+    }
   },
   "model": {
     "loading": "Chargement du modèle 3D…",

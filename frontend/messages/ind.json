@@ -1819,7 +1819,29 @@
       "map": "Peta"
     },
     "chartNote": "Peta bintang zona ini, bukan peta sungguhan: game menempatkan Islet secara acak di setiap pelayaran. Ketuk sebuah Islet untuk melihat isinya.",
-    "schematic": "Posisi skematis: Islet disebar di dalam zona di sekitar Stasiun-mu, bukan diletakkan di tempat game menaruhnya."
+    "schematic": "Posisi skematis: Islet disebar di dalam zona di sekitar Stasiun-mu, bukan diletakkan di tempat game menaruhnya.",
+    "tierGuide": {
+      "summary": "Cara kerja tingkat",
+      "intro": "Sebuah Islet bisa muncul dalam hingga tiga versi, yang di sini disebut tingkat, dan keberuntunganlah yang menentukan versi mana yang kamu dapat. Di sebagian besar Islet, tingkat 1 peluangnya 55%, tingkat 2 35%, dan tingkat 3 10%. Tingkat 1 adalah versi biasa, sedangkan tingkat yang lebih tinggi lebih langka.",
+      "fourth": "Satu Islet punya tingkat keempat yang muncul 2% dari waktu. Peluang masing-masing Islet ditampilkan di bagian peluang tingkat miliknya.",
+      "creatures": {
+        "label": "Islet ikan, serangga, dan makhluk pantai:",
+        "text": "Tingkat yang lebih tinggi terutama mengubah seberapa langka hewannya. Hanya sekitar 2% hewan yang masuk kelompok paling langka di tingkat 1 dan 2, dibandingkan sekitar 30% di tingkat 3, jadi tingkat 3 yang patut diburu untuk tangkapan langka."
+      },
+      "crops": {
+        "label": "Islet tanaman:",
+        "text": "Di Islet yang memberi benih, tingkat 1 memberi 10 benih dan 2 Tree Sap, dan di beberapa di antaranya tingkat 2 memberi 20 benih dan 2 Tree Sap."
+      },
+      "flowers": {
+        "label": "Islet bunga:",
+        "text": "Setiap tingkat menumbuhkan varian warna bunga yang berbeda."
+      },
+      "ore": {
+        "label": "Islet bijih:",
+        "text": "Tingkat tidak mengubah deposit yang bisa kamu temukan."
+      },
+      "note": "Nomor tingkat adalah sebutan situs ini sendiri, dan peluangnya bisa berubah setelah pembaruan game."
+    }
   },
   "model": {
     "loading": "Memuat model 3D…",

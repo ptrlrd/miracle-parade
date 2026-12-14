@@ -1819,7 +1819,29 @@
       "map": "Mapa"
     },
     "chartNote": "Uma carta estelar da zona, não um mapa de verdade: o jogo posiciona as astroilhas ao acaso em cada passeio. Toque em uma astroilha para ver o que há nela.",
-    "schematic": "Posições esquemáticas: as astroilhas estão espaçadas dentro da zona ao redor da sua Estação, não onde o jogo as coloca."
+    "schematic": "Posições esquemáticas: as astroilhas estão espaçadas dentro da zona ao redor da sua Estação, não onde o jogo as coloca.",
+    "tierGuide": {
+      "summary": "Como funcionam os níveis",
+      "intro": "Uma astroilha pode aparecer em até três versões, chamadas de níveis aqui, e é o acaso que decide qual você recebe. Na maioria das astroilhas, o nível 1 tem 55%, o nível 2 tem 35% e o nível 3 tem 10%. O nível 1 é a versão comum, e os níveis mais altos são mais raros.",
+      "fourth": "Uma astroilha tem um quarto nível, que aparece em 2% das vezes. As chances de cada astroilha aparecem abaixo das suas chances de nível.",
+      "creatures": {
+        "label": "Astroilhas de peixes, insetos e criaturas da praia:",
+        "text": "Um nível mais alto muda principalmente a raridade das criaturas. Só cerca de 2% delas fazem parte do grupo mais raro nos níveis 1 e 2, contra cerca de 30% no nível 3, então o nível 3 é o que vale perseguir para capturas raras."
+      },
+      "crops": {
+        "label": "Astroilhas de plantações:",
+        "text": "Onde uma astroilha dá sementes, o nível 1 dá 10 sementes e 2 Resina, e em várias delas o nível 2 dá 20 sementes e 2 Resina."
+      },
+      "flowers": {
+        "label": "Astroilhas de flores:",
+        "text": "Cada nível faz crescer uma variante de cor diferente da flor."
+      },
+      "ore": {
+        "label": "Astroilhas de minério:",
+        "text": "O nível não muda quais jazidas você pode encontrar."
+      },
+      "note": "Os números dos níveis são os nomes deste site, e as chances podem mudar com uma atualização do jogo."
+    }
   },
   "model": {
     "loading": "Carregando o modelo 3D…",

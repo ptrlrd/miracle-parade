@@ -1819,7 +1819,29 @@
       "map": "Mapa"
     },
     "chartNote": "Una carta estelar de la zona, no un mapa real: el juego coloca los islastros al azar en cada viaje. Toca un islastro para ver qué hay en él.",
-    "schematic": "Posiciones esquemáticas: los islastros están repartidos dentro de la zona alrededor de tu Estación, no colocados donde los pone el juego."
+    "schematic": "Posiciones esquemáticas: los islastros están repartidos dentro de la zona alrededor de tu Estación, no colocados donde los pone el juego.",
+    "tierGuide": {
+      "summary": "Cómo funcionan los niveles",
+      "intro": "Un islastro puede aparecer en hasta tres versiones, que aquí llamamos niveles, y el azar decide cuál te toca. En la mayoría de los islastros, el nivel 1 tiene un 55 %, el nivel 2 un 35 % y el nivel 3 un 10 %. El nivel 1 es la versión sencilla y los niveles más altos son más raros.",
+      "fourth": "Un islastro tiene un cuarto nivel, que aparece el 2 % de las veces. Las probabilidades de cada islastro se muestran bajo sus probabilidades de nivel.",
+      "creatures": {
+        "label": "Islastros de peces, insectos y criaturas de la orilla:",
+        "text": "Un nivel más alto cambia sobre todo lo raras que son las criaturas. Solo un 2 % aproximadamente pertenece al grupo más raro en los niveles 1 y 2, frente a cerca de un 30 % en el nivel 3, así que el nivel 3 es el que conviene buscar para capturas raras."
+      },
+      "crops": {
+        "label": "Islastros de cultivos:",
+        "text": "Donde un islastro da semillas, el nivel 1 da 10 semillas y 2 de savia, y en varios de ellos el nivel 2 da 20 semillas y 2 de savia."
+      },
+      "flowers": {
+        "label": "Islastros de flores:",
+        "text": "Cada nivel hace crecer una variante de color distinta de la flor."
+      },
+      "ore": {
+        "label": "Islastros de mineral:",
+        "text": "El nivel no cambia los yacimientos que puedes encontrar."
+      },
+      "note": "Los números de nivel son las etiquetas propias de este sitio, y las probabilidades pueden cambiar con una actualización del juego."
+    }
   },
   "model": {
     "loading": "Cargando el modelo 3D…",

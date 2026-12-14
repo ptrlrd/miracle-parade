@@ -1819,7 +1819,29 @@
       "map": "Karte"
     },
     "chartNote": "Eine Sternenkarte der Zone, keine echte Karte: Das Spiel verteilt die Sterneninseln bei jeder Reise zufällig. Tippe auf eine Sterneninsel, um zu sehen, was es dort gibt.",
-    "schematic": "Schematische Positionen: Die Sterneninseln sind innerhalb der Zone rund um deine Haltestelle verteilt und liegen nicht dort, wo das Spiel sie platziert."
+    "schematic": "Schematische Positionen: Die Sterneninseln sind innerhalb der Zone rund um deine Haltestelle verteilt und liegen nicht dort, wo das Spiel sie platziert.",
+    "tierGuide": {
+      "summary": "So funktionieren Stufen",
+      "intro": "Eine Sterneninsel kann in bis zu drei Versionen auftauchen, die hier Stufen heißen, und der Zufall entscheidet, welche du bekommst. Auf den meisten Sterneninseln liegt Stufe 1 bei 55 %, Stufe 2 bei 35 % und Stufe 3 bei 10 %. Stufe 1 ist die einfache Version, höhere Stufen sind seltener.",
+      "fourth": "Eine Sterneninsel hat eine vierte Stufe, die in 2 % der Fälle erscheint. Die Chancen der einzelnen Sterneninsel stehen unter ihren Stufenchancen.",
+      "creatures": {
+        "label": "Sterneninseln mit Fischen, Insekten und Küstenlebewesen:",
+        "text": "Eine höhere Stufe ändert vor allem, wie selten die Lebewesen sind. Nur etwa 2 % davon gehören auf Stufe 1 und 2 zur seltensten Gruppe, auf Stufe 3 sind es etwa 30 %. Für seltene Fänge lohnt sich also Stufe 3."
+      },
+      "crops": {
+        "label": "Feldfrüchte-Sterneninseln:",
+        "text": "Wo eine Sterneninsel Samen gibt, bringt Stufe 1 10 Samen und 2 Baumsaft, und auf mehreren davon bringt Stufe 2 20 Samen und 2 Baumsaft."
+      },
+      "flowers": {
+        "label": "Blumen-Sterneninseln:",
+        "text": "Jede Stufe lässt eine andere Farbvariante der Blume wachsen."
+      },
+      "ore": {
+        "label": "Erz-Sterneninseln:",
+        "text": "Die Stufe ändert nichts daran, welche Vorkommen du findest."
+      },
+      "note": "Die Stufennummern sind die Bezeichnungen dieser Seite, und die Chancen können sich mit einem Spiel-Update ändern."
+    }
   },
   "model": {
     "loading": "Das 3D-Modell wird geladen …",
