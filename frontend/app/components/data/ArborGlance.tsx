@@ -44,10 +44,12 @@ export async function ArborGlance({ glance, lang }: { glance: Glance; lang: stri
                 {group.steps.map((step) => (
                   <li
                     key={step.level}
-                    className="inline-flex min-h-7 items-center rounded-full border-2 border-line bg-chip px-2.5 text-fine"
+                    className="inline-flex min-h-7 max-w-full items-baseline gap-1 rounded-2xl border-2 border-line bg-chip px-2.5 py-0.5 text-fine"
                   >
-                    <span className="font-extrabold tabular-nums">{t("levelShort", { level: step.level })}</span>
-                    {step.names.length > 0 && <span className="ml-1">· {step.names.join(" / ")}</span>}
+                    <span className="shrink-0 font-extrabold whitespace-nowrap tabular-nums">
+                      {t("levelShort", { level: step.level })}
+                    </span>
+                    {step.names.length > 0 && <span className="min-w-0">· {step.names.join(" / ")}</span>}
                   </li>
                 ))}
               </ul>
