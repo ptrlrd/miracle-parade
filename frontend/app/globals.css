@@ -892,6 +892,13 @@ body::after {
   .prose-wiki ol {
     list-style: decimal;
   }
+  .prose-wiki .guide-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-ctl);
+  }
   .prose-wiki li + li {
     margin-top: 0.3em;
   }

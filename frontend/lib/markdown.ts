@@ -1,3 +1,15 @@
+import { ASSETS_URL } from "./site";
+
+const GUIDE_IMAGE = /\.(?:png|webp|jpg|svg)$/;
+
+export function guideImageSrc(src: string): string | null {
+  const prefix = `${ASSETS_URL}/guides/`;
+  if (!src.startsWith(prefix)) return null;
+  const rest = src.slice(prefix.length);
+  if (rest.includes("..") || !GUIDE_IMAGE.test(rest)) return null;
+  return src;
+}
+
 export function headingId(text: string): string {
   return (
     text
@@ -31,9 +43,15 @@ function headingLine(line: string): HeadingLine | null {
   if (!match) return null;
   const level = match[1].length;
   const marked = level === 2 && FAQ_MARKER.test(match[2]);
-  const title = inlineText(marked ? match[2].replace(FAQ_MARKER, "") : match[2]).trim();
+  const title = inlineText(
+    marked ? match[2].replace(FAQ_MARKER, "") : match[2],
+  ).trim();
   if (!title) return null;
-  return { level, title, faq: marked || (level <= 2 && FAQ_TITLES.has(title.toLowerCase())) };
+  return {
+    level,
+    title,
+    faq: marked || (level <= 2 && FAQ_TITLES.has(title.toLowerCase())),
+  };
 }
 
 function togglesFence(line: string): boolean {
@@ -67,7 +85,10 @@ export interface MarkdownSection extends TocEntry {
   body: string;
 }
 
-export function splitSections(markdown: string): { intro: string; sections: MarkdownSection[] } {
+export function splitSections(markdown: string): {
+  intro: string;
+  sections: MarkdownSection[];
+} {
   const intro: string[] = [];
   const sections: (MarkdownSection & { lines: string[] })[] = [];
   let fenced = false;
@@ -114,7 +135,8 @@ export function splitFaq(markdown: string): FaqSplit {
     if (togglesFence(line)) fenced = !fenced;
     const heading = fenced || closed ? null : headingLine(line);
     if (!found) {
-      if (heading?.faq) found = { id: headingId(heading.title), title: heading.title };
+      if (heading?.faq)
+        found = { id: headingId(heading.title), title: heading.title };
       else before.push(line);
     } else if (closed) {
       after.push(line);
@@ -134,7 +156,10 @@ export function splitFaq(markdown: string): FaqSplit {
       ...found,
       intro: intro.join("\n").trim(),
       items: items
-        .map(({ question, lines }) => ({ question, answer: lines.join("\n").trim() }))
+        .map(({ question, lines }) => ({
+          question,
+          answer: lines.join("\n").trim(),
+        }))
         .filter((item) => item.answer),
     },
     after: after.join("\n").trim(),
