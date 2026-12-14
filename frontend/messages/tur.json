@@ -1475,7 +1475,8 @@
       },
       "voyage": {
         "title": "Yıldız Denizi Yolculuğu",
-        "body": "Her adacık, kademe olasılıkları, orada yaşayanlar ve yanına kimi alacağın."
+        "body": "Her adacık, kademe olasılıkları, orada yaşayanlar ve yanına kimi alacağın.",
+        "label": "Etkileşimli harita"
       },
       "studio": {
         "title": "Kombin stüdyosu",

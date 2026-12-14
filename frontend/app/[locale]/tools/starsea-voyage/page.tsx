@@ -8,7 +8,7 @@ import {
   type VoyageThing,
   type VoyageZone,
 } from "@/app/components/tools/VoyageGuide";
-import { SectionMark } from "@/app/components/ui";
+import { SectionMark, Tag } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { resolveRefs } from "@/lib/api";
@@ -182,6 +182,7 @@ export default async function StarseaVoyagePage() {
               className="size-8 sm:size-9"
             />
             <h1>{t("voyage.title")}</h1>
+            <Tag>{t("toolsPage.items.voyage.label")}</Tag>
           </div>
           <p className="mt-2 max-w-[68ch] text-small sm:text-base">
             {t("voyage.lead")}

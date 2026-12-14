@@ -1,9 +1,19 @@
-import { SectionMark } from "@/app/components/ui";
+import { SectionMark, Tag } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { MOBAI_ICON_URL } from "@/lib/site";
 import type { ToolLink } from "@/lib/tool-links";
 
-export function ToolCard({ tool, title, body }: { tool: ToolLink; title: string; body: string }) {
+export function ToolCard({
+  tool,
+  title,
+  body,
+  label,
+}: {
+  tool: ToolLink;
+  title: string;
+  body: string;
+  label?: string;
+}) {
   return (
     <Link
       href={tool.href}
@@ -25,6 +35,7 @@ export function ToolCard({ tool, title, body }: { tool: ToolLink; title: string;
       )}
       <span className="min-w-0">
         <span className="block font-display text-lead font-extrabold text-ink">{title}</span>
+        {label && <Tag className="mt-1">{label}</Tag>}
         <span className="mt-1 block text-fine text-muted">{body}</span>
       </span>
     </Link>

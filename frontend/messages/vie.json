@@ -1475,7 +1475,8 @@
       },
       "voyage": {
         "title": "Du Hành Biển Sao",
-        "body": "Mọi Đảo Sao, tỷ lệ từng bậc, những gì sống ở đó và nên dẫn ai theo."
+        "body": "Mọi Đảo Sao, tỷ lệ từng bậc, những gì sống ở đó và nên dẫn ai theo.",
+        "label": "Bản đồ tương tác"
       },
       "studio": {
         "title": "Phòng phối đồ",

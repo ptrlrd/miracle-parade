@@ -1475,7 +1475,8 @@
       },
       "voyage": {
         "title": "Starsea Voyage",
-        "body": "Setiap Islet, peluang tingkatnya, apa yang hidup di sana, dan siapa yang sebaiknya diajak."
+        "body": "Setiap Islet, peluang tingkatnya, apa yang hidup di sana, dan siapa yang sebaiknya diajak.",
+        "label": "Peta interaktif"
       },
       "studio": {
         "title": "Studio pakaian",

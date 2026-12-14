@@ -1475,7 +1475,8 @@
       },
       "voyage": {
         "title": "Viaje por el Mar de Estrellas",
-        "body": "Todos los islastros, sus probabilidades de nivel, qué vive allí y a quién llevar."
+        "body": "Todos los islastros, sus probabilidades de nivel, qué vive allí y a quién llevar.",
+        "label": "Mapa interactivo"
       },
       "studio": {
         "title": "Estudio de conjuntos",

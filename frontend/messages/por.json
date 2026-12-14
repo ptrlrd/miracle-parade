@@ -1475,7 +1475,8 @@
       },
       "voyage": {
         "title": "Passeio Estelar",
-        "body": "Todas as astroilhas, as chances de cada nível, o que vive nelas e quem levar."
+        "body": "Todas as astroilhas, as chances de cada nível, o que vive nelas e quem levar.",
+        "label": "Mapa interativo"
       },
       "studio": {
         "title": "Estúdio de roupas",

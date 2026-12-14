@@ -61,6 +61,7 @@ export default async function ToolsPage() {
                 tool={item}
                 title={t(`items.${item.key}.title`)}
                 body={t(`items.${item.key}.body`)}
+                label={item.key === "voyage" ? t("items.voyage.label") : undefined}
               />
             </li>
           ))}
