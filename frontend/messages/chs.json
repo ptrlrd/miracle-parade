@@ -1233,6 +1233,10 @@
     "askSite": {
       "title": "问问鹊可",
       "body": "在“问问鹊可”中输入的问题会连同回答一起保存，但不含任何可识别提问者的信息，以便为下一位准备好常见回答。大多数回答直接来自本站页面或之前保存的回答。当这些无法回答时，你的问题文本和本站页面的摘录会发送给外部 AI 服务商，由其撰写回答。发送时不会附带姓名、账号、地址或其他个人信息。请不要在聊天中输入个人信息。每个问题及其回答还会连同一个随机的对话编号保存最多一年，其中不含任何能识别你身份的信息，以便我们了解本站还缺少什么。你可以报告某个回答；你选择的原因和可选的说明会与该问题一起保存，不含个人信息，请不要在说明中填写个人信息。"
+    },
+    "blueprints": {
+      "title": "蓝图库",
+      "body": "你分享的蓝图会保存你填写的内容和添加的图片，在你删除之前公开可见。你的点赞和举报与账号一起保存，不会向任何人显示。"
     }
   },
   "about": {
@@ -1516,7 +1520,7 @@
       },
       "codeBoard": {
         "title": "代码与组队",
-        "body": "其他玩家分享的蓝图代码、活动邀请和组队帖。"
+        "body": "其他玩家分享的活动邀请和组队帖。"
       },
       "tradeBoard": {
         "title": "交易看板",
@@ -1549,6 +1553,10 @@
       "neighborPlanner": {
         "title": "友邻规划",
         "body": "每种技能该带哪些友邻，以及每位友邻能解锁的亲密度天赋。"
+      },
+      "blueprints": {
+        "title": "蓝图库",
+        "body": "其他玩家分享的房间与庭院蓝图代码，附每个蓝图所需的全部摆件。"
       }
     }
   },
@@ -2168,33 +2176,28 @@
   },
   "codeBoard": {
     "title": "代码与组队",
-    "pageTitle": "Petit Planet 蓝图代码、活动邀请与组队帖",
-    "lead": "分享蓝图代码、活动邀请或组队招募，也可以看看其他玩家发布的内容。浏览无需账号。",
+    "pageTitle": "Petit Planet 活动邀请与组队帖",
+    "lead": "分享活动邀请或组队招募，也可以看看其他玩家发布的内容。浏览无需账号。",
     "rules": {
       "one": "每个账号每种类型只能有一条帖子，再次发布会替换原帖。",
-      "expires": "蓝图代码保留 30 天，组队帖保留 7 天。活动邀请在结束日期后下架，未填结束日期则保留 14 天。",
+      "expires": "组队帖保留 7 天。活动邀请在结束日期后下架，未填结束日期则保留 14 天。",
       "links": "只有活动邀请一栏可以填写链接，且必须以 https:// 开头。其他地方不能有链接或 @ 提及。",
       "shown": "帖子只显示你填写的内容，绝不会显示你的 Discord 名称。"
     },
     "kinds": {
-      "blueprint": "蓝图代码",
       "event": "活动邀请",
       "team": "组队"
     },
     "kindLabel": "帖子类型",
     "yours": {
-      "blueprint": "你的蓝图代码",
       "event": "你的活动邀请",
       "team": "你的组队帖"
     },
     "signInLead": "使用 Discord 登录即可发布。你的 Discord 名称不会显示在看板上。",
     "name": {
-      "blueprint": "蓝图名称",
       "event": "活动名称",
       "team": "组队目的"
     },
-    "code": "蓝图代码",
-    "codeHint": "4 到 40 个字母、数字或连字符。",
     "invite": "链接或邀请码",
     "inviteHint": "以 https:// 开头的链接，或在游戏中输入的代码。",
     "endsOn": "结束日期（可选）",
@@ -2207,7 +2210,6 @@
     "errors": {
       "title": "请填写帖子名称。",
       "titleLong": "名称最多 60 个字符。",
-      "code": "代码为 4 到 40 个字母、数字或连字符。",
       "invite": "请输入以 https:// 开头的链接，或 4 到 40 个字母、数字或连字符的代码。",
       "date": "结束日期必须是今天或之后，且最多提前 90 天。"
     },
@@ -2221,7 +2223,8 @@
     "copy": "复制代码 {code}",
     "removeFailed": "无法移除该帖子，请重试。",
     "toFriends": "想找玩家加好友？去好友看板看看。",
-    "fromFriends": "蓝图代码、活动邀请和组队帖都在“代码与组队”看板。"
+    "fromFriends": "活动邀请和组队帖都在“代码与组队”看板。",
+    "toLibrary": "在找蓝图代码？它们现在有了自己的蓝图库，附图片和每个蓝图所需的全部摆件。"
   },
   "tradeBoard": {
     "title": "交易看板",
@@ -2933,5 +2936,138 @@
     "level": "Lv {level}",
     "everyone": "所有友邻都会解锁",
     "everyoneLead": "随着亲密度提升，每位友邻都会带来这些，另外还有各自的专属天赋。"
+  },
+  "blueprints": {
+    "title": "蓝图库",
+    "pageTitle": "Petit Planet 蓝图代码：房间与庭院设计及所需全部摆件",
+    "lead": "浏览其他玩家分享的蓝图代码，查看每个设计需要的全部摆件，复制代码即可在游戏中使用。浏览无需账号。",
+    "share": "分享蓝图",
+    "shareLead": "添加你在游戏中制作的蓝图，让其他玩家找到它、了解所需摆件并复制代码。",
+    "server": "服务器",
+    "filters": "筛选",
+    "filtersActive": "筛选（{count}）",
+    "hasPiece": "包含摆件",
+    "places": "场所与房间",
+    "styles": "风格",
+    "size": "规模",
+    "sizes": {
+      "small": "小型，最多 15 件",
+      "medium": "中型，16 到 35 件",
+      "large": "大型，36 件以上"
+    },
+    "clearFilters": "清除筛选",
+    "results": "蓝图",
+    "count": "{count, plural, other {# 个蓝图}}",
+    "sort": "排序",
+    "sorts": {
+      "liked": "最多点赞",
+      "new": "最新"
+    },
+    "loading": "正在加载蓝图…",
+    "unreachable": "蓝图库暂时无法访问。",
+    "empty": "还没有人分享蓝图。来做第一个吧。",
+    "emptyFiltered": "没有符合条件的蓝图。换个服务器或减少筛选条件试试。",
+    "pagination": "页码",
+    "previous": "上一页",
+    "next": "下一页",
+    "pageOf": "第 {page} 页，共 {pages} 页",
+    "noPicture": "暂无图片",
+    "pictureOf": "蓝图“{title}”的图片",
+    "qty": "×{qty}",
+    "unknownPiece": "未知摆件",
+    "piecesLabel": "摆件",
+    "morePieces": "+{count}",
+    "morePiecesLabel": "{count, plural, other {还有 # 件摆件}}",
+    "likes": "{count, plural, other {# 个赞}}",
+    "pieces": "{count, plural, other {# 件}}",
+    "shared": "分享于 {date}",
+    "copy": "复制蓝图代码 {code}",
+    "heading": "{place}蓝图代码",
+    "headingPlain": "蓝图代码",
+    "metaDescription": "Petit Planet 的{place}蓝图，共 {count, plural, other {# 件摆件}}。复制代码 {code}，查看它需要的全部装饰。",
+    "metaDescriptionPlain": "Petit Planet 蓝图，共 {count, plural, other {# 件摆件}}。复制代码 {code}，查看它需要的全部装饰。",
+    "creator": "制作者",
+    "sharedLabel": "分享日期",
+    "noteFrom": "分享者的留言",
+    "howTo": "复制代码并在游戏中输入，即可载入这个蓝图。",
+    "required": "所需装饰",
+    "groups": {
+      "furniture": "家具",
+      "plants": "树木、灌木和花",
+      "other": "其他"
+    },
+    "noPieces": "分享者没有列出这个蓝图的摆件。",
+    "like": "点赞",
+    "liked": "已点赞",
+    "signInToLike": "登录后点赞",
+    "gone": "这个蓝图已经不在了。",
+    "report": "举报",
+    "reportAsk": "要举报这个蓝图有误、无法使用或不友善吗？",
+    "reportYes": "是，举报",
+    "reported": "谢谢。这个蓝图已被举报。",
+    "edit": "编辑",
+    "editNamed": "编辑 {title}",
+    "delete": "删除",
+    "editTitle": "编辑你的蓝图",
+    "signInLead": "使用 Discord 登录即可分享蓝图。你的 Discord 名称不会显示出来。",
+    "unavailable": "暂时无法登录，因此无法分享蓝图。",
+    "notYours": "这个蓝图不是你的，或已被删除。",
+    "full": "你已经分享了 {max} 个蓝图。删除一个后才能再分享。",
+    "rules": {
+      "own": "请用游戏给出的代码分享蓝图，并标注适合的场所。",
+      "reports": "被多名玩家举报的蓝图会被隐藏，直到核查完毕。",
+      "shown": "蓝图只显示你填写的内容，不会显示你的 Discord 名称。"
+    },
+    "yours": "你的蓝图",
+    "yoursCount": "{count} / {max}",
+    "hiddenShort": "已隐藏",
+    "hidden": "这个蓝图因被举报而隐藏，不在蓝图库中显示。",
+    "savedHidden": "已保存。这个蓝图因被举报而隐藏，不在蓝图库中显示。",
+    "codeLabel": "蓝图代码",
+    "codeHint": "按游戏中显示的代码填写，4 到 40 个字母、数字或连字符。",
+    "name": "蓝图名称",
+    "creatorField": "你的游戏内名称（可选）",
+    "creatorHint": "作为制作者显示。留空即可匿名。",
+    "placesHint": "至少选 1 个，最多 {count} 个。",
+    "noTags": "场所列表暂时无法访问，因此无法分享蓝图。请稍后再试。",
+    "stylesOptional": "风格（可选）",
+    "stylesHint": "最多选 {count} 个。",
+    "piecesHint": "逐个搜索蓝图用到的家具、植物或物品，再设置数量。",
+    "addPiece": "添加摆件",
+    "noPiecesYet": "还没有添加摆件。",
+    "piecesTally": "{kinds, plural, other {# 种}}，共 {total, plural, other {# 件}}",
+    "fewer": "{name}减少 1 个",
+    "more": "{name}增加 1 个",
+    "howMany": "{name}的数量",
+    "removePiece": "移除{name}",
+    "picture": "截图（可选）",
+    "pictureHint": "完成后的设计图片。发送前会先缩小。",
+    "pictureChoose": "选择图片",
+    "pictureChange": "换一张图片",
+    "picturePreview": "所选图片的预览",
+    "pictureFailed": "这个文件不是可读取的图片。请试试 PNG、JPEG 或 WebP。",
+    "pictureTooBig": "蓝图已保存，但图片缩小后仍然太大。请换一张小一点的图片再保存。",
+    "pictureUploadFailed": "蓝图已保存，但图片上传失败。请再保存一次重试。",
+    "uploading": "正在上传图片…",
+    "shareIt": "分享",
+    "saveChanges": "保存更改",
+    "cancel": "取消",
+    "errors": {
+      "server": "请选择制作蓝图时所在的服务器。",
+      "title": "请为蓝图取个名字。",
+      "titleLong": "名称最多 60 个字符。",
+      "code": "蓝图代码为 4 到 40 个字母、数字或连字符。",
+      "creatorLong": "游戏内名称最多 30 个字符。",
+      "noteLong": "留言最多 200 个字符。",
+      "places": "请至少选择一个场所或房间。",
+      "placesMany": "场所或房间最多选 2 个。",
+      "stylesMany": "风格最多选 2 个。",
+      "piecesMany": "一个蓝图最多可列出 {pieces} 种不同的摆件。",
+      "qty": "每件摆件的数量须为 1 到 {max}。",
+      "uploadsOff": "蓝图已保存，但暂时无法上传图片。"
+    },
+    "usedIn": "使用它的蓝图",
+    "needs": "需要 ×{qty}",
+    "seeAllWith": "查看所有包含{name}的蓝图"
   }
 }

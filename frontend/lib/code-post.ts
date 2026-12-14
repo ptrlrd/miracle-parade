@@ -1,7 +1,7 @@
 import { isServer, type GameServer } from "./daily-reset";
 import { FRIEND_NOTE_MAX, cleanStarCode, textError, tidyText, type FriendCardError } from "./friend-card";
 
-export const POST_KINDS = ["blueprint", "event", "team"] as const;
+export const POST_KINDS = ["event", "team"] as const;
 export type PostKind = (typeof POST_KINDS)[number];
 export const POST_TITLE_MAX = 60;
 export const POST_LINK_MAX = 200;
@@ -9,7 +9,6 @@ export const EVENT_AHEAD_DAYS = 90;
 
 export interface PostDraft {
   title: string;
-  code: string;
   invite: string;
   server: string;
   starCode: string;
@@ -19,7 +18,6 @@ export interface PostDraft {
 
 export const EMPTY_POST: PostDraft = {
   title: "",
-  code: "",
   invite: "",
   server: "",
   starCode: "",
@@ -38,13 +36,7 @@ export interface PostFields {
   endsOn: string | null;
 }
 
-export type PostError =
-  | FriendCardError
-  | "title"
-  | "titleLong"
-  | "postCode"
-  | "invite"
-  | "date";
+export type PostError = FriendCardError | "title" | "titleLong" | "invite" | "date";
 
 export type PostCheck =
   | { ok: true; post: PostFields }
@@ -104,11 +96,7 @@ export function checkPost(kind: PostKind, draft: PostDraft, today: string): Post
     note: "",
     endsOn: null,
   };
-  if (kind === "blueprint") {
-    const code = cleanPostCode(draft.code);
-    if (!code) return { ok: false, field: "code", error: "postCode" };
-    post.code = code;
-  } else if (kind === "event") {
+  if (kind === "event") {
     const link = cleanHttpsLink(draft.invite);
     const code = link ? null : cleanPostCode(draft.invite);
     if (!link && !code) return { ok: false, field: "invite", error: "invite" };
@@ -143,7 +131,6 @@ export function draftOfPost(post: {
 }): PostDraft {
   return {
     title: post.title,
-    code: post.link ? "" : post.code,
     invite: post.link || post.code,
     server: post.server,
     starCode: post.starCode,

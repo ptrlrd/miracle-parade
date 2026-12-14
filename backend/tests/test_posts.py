@@ -49,42 +49,48 @@ def listed(client, **params):
 def test_anonymous_can_read_but_not_post(anon):
     assert listed(anon) == []
     assert anon.get(f"{BASE}/mine").status_code == 401
-    assert anon.post(f"{BASE}/mine", json=BLUEPRINT).status_code == 401
-    assert anon.post(f"{BASE}/mine/delete", json={"kind": "blueprint"}).status_code == 401
+    assert anon.post(f"{BASE}/mine", json=EVENT).status_code == 401
+    assert anon.post(f"{BASE}/mine/delete", json={"kind": "event"}).status_code == 401
 
 
 def test_a_member_keeps_one_post_of_each_kind(login, anon, db):
     member = login("member")
-    assert member.get(f"{BASE}/mine").json() == {
-        "posts": {"blueprint": None, "event": None, "team": None}
-    }
+    assert member.get(f"{BASE}/mine").json() == {"posts": {"event": None, "team": None}}
     today = datetime.now(UTC).date()
-    blueprint = save(member, BLUEPRINT, title="  Cozy   koi pond ", code=" BP-7Q2K-99 ")
-    assert blueprint.status_code == 200, blueprint.text
-    first = blueprint.json()["post"]
-    assert (first["title"], first["code"], first["link"]) == ("Cozy koi pond", "BP-7Q2K-99", "")
-    assert first["expiresOn"] == (today + timedelta(days=30)).isoformat()
-    event = save(member, EVENT).json()["post"]
-    assert (event["link"], event["code"], event["endsOn"]) == (EVENT["link"], "", None)
+    saved = save(member, EVENT, title="  Lantern   night ")
+    assert saved.status_code == 200, saved.text
+    event = saved.json()["post"]
+    assert (event["title"], event["link"], event["code"], event["endsOn"]) == (
+        "Lantern night",
+        EVENT["link"],
+        "",
+        None,
+    )
     assert event["expiresOn"] == (today + timedelta(days=14)).isoformat()
     team = save(member, TEAM).json()["post"]
     assert (team["server"], team["starCode"]) == ("europe", "ABCD-1234")
     assert team["expiresOn"] == (today + timedelta(days=7)).isoformat()
 
-    again = save(member, BLUEPRINT, title="Koi pond two", note="").json()["post"]
-    assert again["id"] == first["id"] and again["title"] == "Koi pond two"
-    assert len(db.scalars(select(CommunityPost)).all()) == 3
+    again = save(member, EVENT, title="Lantern night two").json()["post"]
+    assert again["id"] == event["id"] and again["title"] == "Lantern night two"
+    assert len(db.scalars(select(CommunityPost)).all()) == 2
     mine = member.get(f"{BASE}/mine").json()["posts"]
     assert {kind: post["id"] for kind, post in mine.items()} == {
-        "blueprint": first["id"],
         "event": event["id"],
         "team": team["id"],
     }
-    assert {post["kind"] for post in listed(anon)} == {"blueprint", "event", "team"}
+    assert {post["kind"] for post in listed(anon)} == {"event", "team"}
     assert [post["id"] for post in listed(anon, kind="team")] == [team["id"]]
     assert [post["id"] for post in listed(anon, server="europe")] == [team["id"]]
     assert listed(anon, kind="team", server="asia") == []
     assert anon.get(f"{BASE}/list", params={"kind": "poem"}).status_code == 422
+    assert anon.get(f"{BASE}/list", params={"kind": "blueprint"}).status_code == 422
+
+
+def test_blueprints_moved_to_their_own_library(login):
+    member = login("member")
+    assert save(member, BLUEPRINT).status_code == 422
+    assert member.post(f"{BASE}/mine/delete", json={"kind": "blueprint"}).status_code == 422
 
 
 def test_an_event_takes_a_code_or_a_link_and_an_end_date(login, anon, db):
@@ -140,18 +146,17 @@ def test_only_plain_https_links_are_taken(login, anon, link):
 @pytest.mark.parametrize(
     ("post", "changes"),
     [
-        (BLUEPRINT, {"title": ""}),
-        (BLUEPRINT, {"title": "t" * 61}),
-        (BLUEPRINT, {"title": "see www.example.com"}),
-        (BLUEPRINT, {"title": "@mochi"}),
-        (BLUEPRINT, {"note": "n" * 121}),
-        (BLUEPRINT, {"note": "join https://example.com now"}),
-        (BLUEPRINT, {"note": "hidden‮text"}),
-        (BLUEPRINT, {"code": ""}),
-        (BLUEPRINT, {"code": "abc"}),
-        (BLUEPRINT, {"code": "A" * 41}),
-        (BLUEPRINT, {"code": "AB CD"}),
-        (BLUEPRINT, {"code": "<b>ABCD</b>"}),
+        (EVENT, {"title": ""}),
+        (EVENT, {"title": "t" * 61}),
+        (EVENT, {"title": "see www.example.com"}),
+        (EVENT, {"title": "@mochi"}),
+        (EVENT, {"note": "n" * 121}),
+        (EVENT, {"note": "join https://example.com now"}),
+        (EVENT, {"note": "hidden‮text"}),
+        (EVENT, {"link": "", "code": "abc"}),
+        (EVENT, {"link": "", "code": "A" * 41}),
+        (EVENT, {"link": "", "code": "AB CD"}),
+        (EVENT, {"link": "", "code": "<b>ABCD</b>"}),
         (TEAM, {"server": ""}),
         (TEAM, {"server": "moon"}),
         (TEAM, {"starCode": ""}),
@@ -168,17 +173,15 @@ def test_bad_posts_are_refused(login, anon, post, changes):
 
 def test_fields_of_other_kinds_are_not_stored(login):
     member = login("member")
-    blueprint = save(
-        member, BLUEPRINT, link="https://example.com/x", server="asia", starCode="ABCD-1234"
-    ).json()["post"]
-    assert (blueprint["link"], blueprint["server"], blueprint["starCode"]) == ("", "", "")
+    event = save(member, EVENT, server="asia", starCode="ABCD-1234").json()["post"]
+    assert (event["server"], event["starCode"]) == ("", "")
     team = save(member, TEAM, code="BP-7Q2K-99", link="https://example.com/x").json()["post"]
     assert (team["code"], team["link"], team["endsOn"]) == ("", "", None)
 
 
 def test_posting_requires_the_csrf_token(login, anon):
     member = login("member")
-    assert member.client.post(f"{BASE}/mine", json=BLUEPRINT).status_code == 403
+    assert member.client.post(f"{BASE}/mine", json=EVENT).status_code == 403
     assert member.client.post(f"{BASE}/mine/delete", json={"kind": "team"}).status_code == 403
     assert listed(anon) == []
 
@@ -186,21 +189,21 @@ def test_posting_requires_the_csrf_token(login, anon):
 def test_expired_posts_are_hidden_and_cleared_on_a_save(login, anon, db):
     member = login("member")
     save(member, TEAM)
-    save(member, BLUEPRINT)
+    save(member, EVENT)
     past = datetime.now(UTC) - timedelta(minutes=1)
     db.execute(update(CommunityPost).where(CommunityPost.kind == "team").values(expires_at=past))
     db.commit()
-    assert [post["kind"] for post in listed(anon)] == ["blueprint"]
+    assert [post["kind"] for post in listed(anon)] == ["event"]
     assert member.get(f"{BASE}/mine").json()["posts"]["team"] is None
-    save(login("editor"), BLUEPRINT)
-    assert {post.kind for post in db.scalars(select(CommunityPost)).all()} == {"blueprint"}
+    save(login("editor"), EVENT)
+    assert {post.kind for post in db.scalars(select(CommunityPost)).all()} == {"event"}
     assert save(member, TEAM).status_code == 200
     assert len(listed(anon, kind="team")) == 1
 
 
 def test_newest_first_and_the_list_is_capped(login, anon, db, monkeypatch):
-    first = save(login("member"), BLUEPRINT).json()["post"]
-    second = save(login("editor"), BLUEPRINT, title="Second").json()["post"]
+    first = save(login("member"), EVENT).json()["post"]
+    second = save(login("editor"), EVENT, title="Second").json()["post"]
     assert [post["id"] for post in listed(anon)] == [second["id"], first["id"]]
     monkeypatch.setattr(posts, "LIST_LIMIT", 1)
     body = anon.get(f"{BASE}/list").json()
@@ -220,10 +223,10 @@ def test_public_payload_has_no_account_details(login, anon, db):
 def test_owner_deletes_one_kind(login, anon):
     member = login("member")
     save(member, TEAM)
-    save(member, BLUEPRINT)
+    save(member, EVENT)
     gone = member.post(f"{BASE}/mine/delete", json={"kind": "team"})
     assert gone.status_code == 200 and gone.json() == {"post": None}
-    assert [post["kind"] for post in listed(anon)] == ["blueprint"]
+    assert [post["kind"] for post in listed(anon)] == ["event"]
     assert member.post(f"{BASE}/mine/delete", json={"kind": "poem"}).status_code == 422
 
 
@@ -250,7 +253,7 @@ def test_bot_keys_cannot_post(make_bot, anon):
 
 def test_saves_are_limited_per_account(login):
     member = login("member")
-    codes = [save(member, BLUEPRINT).status_code for _ in range(posts.SAVES_PER_MINUTE + 1)]
+    codes = [save(member, EVENT).status_code for _ in range(posts.SAVES_PER_MINUTE + 1)]
     assert codes == [200] * posts.SAVES_PER_MINUTE + [429]
 
 

@@ -122,7 +122,7 @@ export const SYSTEMS = [
     tone: "furniture",
     tables: ["upgrades", "home-rating", "vignettes", "furniture-dyeing"],
     guides: ["house-upgrades", "home-rating", "vignettes", "how-to-unlock-terraforming"],
-    tools: ["/tools/house-planner"],
+    tools: ["/tools/house-planner", "/blueprints"],
     sections: ["/furniture", "/furniture-sets"],
   },
   {

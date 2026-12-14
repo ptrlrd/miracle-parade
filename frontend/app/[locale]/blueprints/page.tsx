@@ -1,0 +1,54 @@
+import type { Metadata } from "next";
+import { getLocale, getTranslations } from "next-intl/server";
+import { LayoutGrid, Plus } from "lucide-react";
+import { BlueprintGallery } from "@/app/components/blueprints/BlueprintGallery";
+import { PageData } from "@/app/components/server/PageData";
+import { SectionMark, buttonClasses } from "@/app/components/ui";
+import type { Locale } from "@/i18n/locales";
+import { Link } from "@/i18n/navigation";
+import { BLUEPRINTS_PATH, SHARE_PATH } from "@/lib/blueprints";
+import { getBlueprintTags } from "@/lib/blueprints-server";
+import { pageMetadata } from "@/lib/seo";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("blueprints");
+  return pageMetadata(BLUEPRINTS_PATH, { title: t("pageTitle"), description: t("lead") });
+}
+
+export default async function BlueprintsPage() {
+  const locale = (await getLocale()) as Locale;
+  const [t, tags] = await Promise.all([getTranslations(), getBlueprintTags(locale)]);
+
+  return (
+    <div className="container-page pt-5 sm:pt-8">
+      <PageData
+        href={BLUEPRINTS_PATH}
+        titleKey="blueprints.pageTitle"
+        descriptionKey="blueprints.lead"
+        kind="CollectionPage"
+        parent={{ href: "/tools", nameKey: "toolsPage.title" }}
+      />
+      <div className="sheet section-furniture flex flex-col gap-4 p-3.5 sm:gap-5 sm:p-[1.625rem]">
+        <header className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
+          <div className="min-w-0">
+            <p className="text-fine">
+              <Link href="/tools" className="link">
+                {t("nav.tools")}
+              </Link>
+            </p>
+            <div className="mt-1 flex items-center gap-2.5">
+              <SectionMark tone="furniture" icon={LayoutGrid} className="size-8 sm:size-9" />
+              <h1>{t("blueprints.title")}</h1>
+            </div>
+            <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("blueprints.lead")}</p>
+          </div>
+          <Link href={SHARE_PATH} className={buttonClasses()}>
+            <Plus aria-hidden className="size-4" strokeWidth={2.8} />
+            {t("blueprints.share")}
+          </Link>
+        </header>
+        <BlueprintGallery tags={tags} />
+      </div>
+    </div>
+  );
+}

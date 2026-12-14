@@ -18,7 +18,7 @@ from sqlalchemy import (
     func,
     text,
 )
-from sqlalchemy.dialects.postgresql import JSONB, UUID
+from sqlalchemy.dialects.postgresql import ARRAY, JSONB, UUID
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 VISIBILITIES = ("public", "unnamed", "held", "dormant")
@@ -229,7 +229,7 @@ class CommunityPost(Base):
     __tablename__ = "community_posts"
     __table_args__ = (
         UniqueConstraint("user_id", "kind", name="uq_community_posts_owner_kind"),
-        CheckConstraint("kind IN ('blueprint', 'event', 'team')", name="ck_community_posts_kind"),
+        CheckConstraint("kind IN ('event', 'team')", name="ck_community_posts_kind"),
         Index("ix_community_posts_listing", "kind", "expires_at", "saved_at"),
     )
 
@@ -487,3 +487,62 @@ class AskStickerCount(Base):
     day: Mapped[date] = mapped_column(Date, primary_key=True)
     sticker: Mapped[str] = mapped_column(Text, primary_key=True)
     count: Mapped[int] = mapped_column(Integer, default=0)
+
+
+class Blueprint(Base):
+    __tablename__ = "blueprints"
+    __table_args__ = (
+        CheckConstraint(
+            "server IN ('', 'america', 'europe', 'asia', 'tw')", name="ck_blueprints_server"
+        ),
+        Index("ix_blueprints_listing", "hidden", "created_at"),
+        Index("ix_blueprints_owner", "user_id"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=_uuid)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    server: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    title: Mapped[str] = mapped_column(Text)
+    code: Mapped[str] = mapped_column(Text)
+    note: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    creator: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    place_tags: Mapped[list[int]] = mapped_column(
+        ARRAY(Integer), default=list, server_default=text("'{}'")
+    )
+    style_tags: Mapped[list[int]] = mapped_column(
+        ARRAY(Integer), default=list, server_default=text("'{}'")
+    )
+    pieces: Mapped[list[dict[str, Any]]] = mapped_column(
+        JSONB, default=list, server_default=text("'[]'")
+    )
+    piece_count: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
+    image: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    likes: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
+    reports: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
+    hidden: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class BlueprintLike(Base):
+    __tablename__ = "blueprint_likes"
+
+    blueprint_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("blueprints.id", ondelete="CASCADE"), primary_key=True
+    )
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class BlueprintReport(Base):
+    __tablename__ = "blueprint_reports"
+
+    blueprint_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("blueprints.id", ondelete="CASCADE"), primary_key=True
+    )
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

@@ -1,0 +1,376 @@
+"use client";
+
+import { Suspense, useEffect, useId, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { ChevronLeft, ChevronRight, SlidersHorizontal } from "lucide-react";
+import {
+  BlueprintCard,
+  usePieceIndex,
+  type PieceIndex,
+} from "@/app/components/blueprints/BlueprintParts";
+import { ItemPicker } from "@/app/components/tools/ItemPicker";
+import { Segmented } from "@/app/components/tools/MarketParts";
+import { Button, Select, chipClasses } from "@/app/components/ui";
+import { Link } from "@/i18n/navigation";
+import {
+  BLUEPRINT_SERVERS,
+  BLUEPRINT_SIZES,
+  BLUEPRINT_SORTS,
+  EMPTY_QUERY,
+  PIECE_KINDS,
+  SHARE_PATH,
+  blueprintSearch,
+  pageCount,
+  parseBlueprintQuery,
+  pieceKind,
+  tagNames,
+  type BlueprintPage,
+  type BlueprintQuery,
+  type BlueprintSort,
+  type BlueprintTags,
+  type TagGroup,
+} from "@/lib/blueprints";
+import { cn } from "@/lib/cn";
+import { editorApi } from "@/lib/editor-api";
+import type { IndexEntry } from "@/lib/search-index";
+import type { EntityKind } from "@/types/game-data";
+
+interface Loaded {
+  key: string;
+  round: number;
+  page: BlueprintPage | null;
+}
+
+export function BlueprintGallery({ tags }: { tags: BlueprintTags }) {
+  return (
+    <Suspense fallback={<GalleryView tags={tags} search="" />}>
+      <GalleryFromUrl tags={tags} />
+    </Suspense>
+  );
+}
+
+function GalleryFromUrl({ tags }: { tags: BlueprintTags }) {
+  return <GalleryView tags={tags} search={useSearchParams().toString()} />;
+}
+
+function writeUrl(query: BlueprintQuery, push: boolean) {
+  const { pathname, hash } = window.location;
+  const search = blueprintSearch(query);
+  const url = `${pathname}${search ? `?${search}` : ""}${hash}`;
+  if (push) window.history.pushState(null, "", url);
+  else window.history.replaceState(null, "", url);
+}
+
+function chosenPiece(ref: string, index: PieceIndex | null): IndexEntry | null {
+  if (!ref) return null;
+  return (
+    index?.get(ref) ?? {
+      id: ref,
+      kind: pieceKind(ref) as EntityKind,
+      slug: "",
+      name: ref,
+      catalogNo: 0,
+    }
+  );
+}
+
+function TagFilter({
+  legend,
+  groups,
+  counts,
+  value,
+  onChange,
+}: {
+  legend: string;
+  groups: readonly TagGroup[];
+  counts: Record<string, number> | null;
+  value: number | null;
+  onChange: (id: number | null) => void;
+}) {
+  const shown = groups
+    .map((group) => ({
+      ...group,
+      tags: group.tags.filter((tag) => tag.id === value || (counts?.[String(tag.id)] ?? 0) > 0),
+    }))
+    .filter((group) => group.tags.length > 0);
+  if (shown.length === 0) return null;
+  return (
+    <fieldset className="flex min-w-0 flex-col gap-2">
+      <legend className="mb-1 font-display text-lead font-extrabold">{legend}</legend>
+      {shown.map((group) => (
+        <div key={group.id} className="flex flex-col gap-1.5">
+          {group.name && <p className="text-fine font-bold text-muted">{group.name}</p>}
+          <div className="flex flex-wrap gap-1.5">
+            {group.tags.map((tag) => {
+              const pressed = tag.id === value;
+              return (
+                <button
+                  key={tag.id}
+                  type="button"
+                  aria-pressed={pressed}
+                  onClick={() => onChange(pressed ? null : tag.id)}
+                  className={cn(chipClasses({ pressed }), "min-h-9 max-w-full")}
+                >
+                  <span className="min-w-0 truncate">{tag.name}</span>
+                  <span className="tabular-nums opacity-80">{counts?.[String(tag.id)] ?? 0}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+    </fieldset>
+  );
+}
+
+function GalleryView({ tags, search }: { tags: BlueprintTags; search: string }) {
+  const t = useTranslations("blueprints");
+  const fb = useTranslations("friendBoard");
+  const serverName = useTranslations("server.short");
+  const uid = useId();
+  const index = usePieceIndex();
+  const query = parseBlueprintQuery(search);
+  const key = blueprintSearch(query);
+  const [round, setRound] = useState(0);
+  const [loaded, setLoaded] = useState<Loaded | null>(null);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [pieceRound, setPieceRound] = useState(0);
+  const resultsRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    let current = true;
+    editorApi
+      .blueprints(parseBlueprintQuery(key))
+      .then((page) => {
+        if (current) setLoaded({ key, round, page });
+      })
+      .catch(() => {
+        if (current) setLoaded({ key, round, page: null });
+      });
+    return () => {
+      current = false;
+    };
+  }, [key, round]);
+
+  const placeNames = tagNames(tags.places);
+  const styleNames = tagNames(tags.styles);
+  const waiting = !loaded || loaded.key !== key || loaded.round !== round;
+  const page = loaded?.page ?? null;
+  const facets = page?.facets ?? null;
+  const pages = page ? pageCount(page.total, page.pageSize) : 1;
+  const filtered = query.place !== null || query.style !== null || Boolean(query.piece) || Boolean(query.size);
+  const activeFilters = [query.place, query.style, query.piece || null, query.size || null].filter(
+    (value) => value !== null,
+  ).length;
+
+  function change(next: Partial<BlueprintQuery>) {
+    writeUrl({ ...query, ...next, page: 1 }, false);
+  }
+
+  function goToPage(next: number) {
+    writeUrl({ ...query, page: next }, true);
+    resultsRef.current?.scrollIntoView({ block: "start" });
+  }
+
+  const filterPanel = (
+    <div className="flex flex-col gap-5">
+      <div key={pieceRound}>
+        <ItemPicker
+          label={t("hasPiece")}
+          kinds={PIECE_KINDS}
+          chosen={chosenPiece(query.piece, index)}
+          onChoose={(entry) => {
+            change({ piece: entry?.id ?? "" });
+            if (!entry) setPieceRound(pieceRound + 1);
+          }}
+        />
+      </div>
+      <TagFilter
+        legend={t("places")}
+        groups={tags.places}
+        counts={facets?.places ?? null}
+        value={query.place}
+        onChange={(place) => change({ place })}
+      />
+      {facets && (
+        <fieldset className="flex min-w-0 flex-col gap-2">
+          <legend className="mb-1 font-display text-lead font-extrabold">{t("size")}</legend>
+          <div className="flex flex-wrap gap-1.5">
+            {BLUEPRINT_SIZES.map((size) => {
+              const pressed = query.size === size;
+              return (
+                <button
+                  key={size}
+                  type="button"
+                  aria-pressed={pressed}
+                  onClick={() => change({ size: pressed ? "" : size })}
+                  className={cn(chipClasses({ pressed }), "min-h-9 max-w-full")}
+                >
+                  <span className="min-w-0 truncate">{t(`sizes.${size}`)}</span>
+                  <span className="tabular-nums opacity-80">{facets.sizes[size] ?? 0}</span>
+                </button>
+              );
+            })}
+          </div>
+        </fieldset>
+      )}
+      <TagFilter
+        legend={t("styles")}
+        groups={tags.styles}
+        counts={facets?.styles ?? null}
+        value={query.style}
+        onChange={(style) => change({ style })}
+      />
+      {filtered && (
+        <Button
+          variant="secondary"
+          size="sm"
+          className="min-h-11 self-start"
+          onClick={() => {
+            setPieceRound(pieceRound + 1);
+            writeUrl({ ...EMPTY_QUERY, server: query.server, sort: query.sort }, false);
+          }}
+        >
+          {t("clearFilters")}
+        </Button>
+      )}
+    </div>
+  );
+
+  return (
+    <div className="flex flex-col gap-4">
+      <Segmented
+        legend={t("server")}
+        name={`${uid}-server`}
+        className="grid-flow-row grid-cols-3 sm:grid-flow-col sm:grid-cols-none"
+        value={query.server || "all"}
+        onChange={(next) => change({ server: next === "all" ? "" : next })}
+        options={[
+          { value: "all" as const, label: fb("allServers") },
+          ...BLUEPRINT_SERVERS.map((server) => ({ value: server, label: serverName(server) })),
+        ]}
+      />
+
+      <div className="grid gap-4 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-6">
+        <aside aria-labelledby={`${uid}-filters`} className="min-w-0">
+          <Button
+            variant="secondary"
+            className="w-full lg:hidden"
+            aria-expanded={filtersOpen}
+            aria-controls={`${uid}-filter-panel`}
+            onClick={() => setFiltersOpen(!filtersOpen)}
+          >
+            <SlidersHorizontal aria-hidden className="size-4" strokeWidth={2.6} />
+            {activeFilters > 0 ? t("filtersActive", { count: activeFilters }) : t("filters")}
+          </Button>
+          <h2 id={`${uid}-filters`} className="sr-only lg:not-sr-only lg:mb-3 lg:text-headline">
+            {t("filters")}
+          </h2>
+          <div
+            id={`${uid}-filter-panel`}
+            className={cn("panel mt-3 lg:mt-0", !filtersOpen && "max-lg:hidden")}
+          >
+            {filterPanel}
+          </div>
+        </aside>
+
+        <section ref={resultsRef} aria-labelledby={`${uid}-results`} className="flex min-w-0 scroll-mt-24 flex-col gap-3">
+          <div className="flex flex-wrap items-end justify-between gap-x-3 gap-y-2">
+            <div className="flex flex-wrap items-baseline gap-x-2.5">
+              <h2 id={`${uid}-results`}>{t("results")}</h2>
+              {page && (
+                <span className="text-fine font-bold text-muted tabular-nums">
+                  {t("count", { count: page.total })}
+                </span>
+              )}
+            </div>
+            <label className="flex min-w-0 items-center gap-2 text-fine font-bold">
+              {t("sort")}
+              <Select
+                value={query.sort}
+                onChange={(event) => change({ sort: event.target.value as BlueprintSort })}
+                className="w-44"
+              >
+                {BLUEPRINT_SORTS.map((sort) => (
+                  <option key={sort} value={sort}>
+                    {t(`sorts.${sort}`)}
+                  </option>
+                ))}
+              </Select>
+            </label>
+          </div>
+
+          {waiting && !page && (
+            <p role="status" className="text-small text-muted">
+              {t("loading")}
+            </p>
+          )}
+          {!waiting && !page && (
+            <div className="flex flex-col items-start gap-2">
+              <p role="alert" className="text-small">
+                {t("unreachable")}
+              </p>
+              <Button variant="secondary" size="sm" className="min-h-11" onClick={() => setRound(round + 1)}>
+                {fb("retry")}
+              </Button>
+            </div>
+          )}
+          {page && page.items.length === 0 && !waiting && (
+            <div className="flex flex-col items-start gap-2.5 rounded-ctl bg-note px-3.5 py-3">
+              <p className="text-small font-bold">{filtered || query.server ? t("emptyFiltered") : t("empty")}</p>
+              <Link href={SHARE_PATH} className="link text-small font-bold">
+                {t("share")}
+              </Link>
+            </div>
+          )}
+          {page && page.items.length > 0 && (
+            <ul
+              aria-busy={waiting}
+              className={cn(
+                "grid gap-3 transition-opacity duration-150 sm:grid-cols-2 xl:grid-cols-3",
+                waiting && "opacity-60",
+              )}
+            >
+              {page.items.map((blueprint) => (
+                <li key={blueprint.id} className="min-w-0">
+                  <BlueprintCard
+                    blueprint={blueprint}
+                    placeNames={placeNames}
+                    styleNames={styleNames}
+                    index={index}
+                  />
+                </li>
+              ))}
+            </ul>
+          )}
+          {page && pages > 1 && (
+            <nav aria-label={t("pagination")} className="mt-2 flex items-center justify-between gap-2">
+              <Button
+                variant="secondary"
+                className="min-h-11"
+                disabled={query.page <= 1 || waiting}
+                onClick={() => goToPage(query.page - 1)}
+              >
+                <ChevronLeft aria-hidden className="size-4" strokeWidth={2.6} />
+                <span className="max-sm:sr-only">{t("previous")}</span>
+              </Button>
+              <span className="text-small font-bold tabular-nums">
+                {t("pageOf", { page: Math.min(query.page, pages), pages })}
+              </span>
+              <Button
+                variant="secondary"
+                className="min-h-11"
+                disabled={query.page >= pages || waiting}
+                onClick={() => goToPage(query.page + 1)}
+              >
+                <span className="max-sm:sr-only">{t("next")}</span>
+                <ChevronRight aria-hidden className="size-4" strokeWidth={2.6} />
+              </Button>
+            </nav>
+          )}
+        </section>
+      </div>
+    </div>
+  );
+}

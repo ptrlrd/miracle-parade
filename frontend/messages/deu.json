@@ -1233,6 +1233,10 @@
     "askSite": {
       "title": "Frag Trixie",
       "body": "Fragen, die du bei „Frag Trixie“ eingibst, werden zusammen mit der Antwort gespeichert, aber ohne etwas, das dich erkennbar macht, damit häufige Antworten für die nächste Person bereitstehen. Die meisten Antworten stammen direkt von den Seiten dieser Website oder aus gespeicherten früheren Antworten. Reicht das nicht, werden der Text deiner Frage und Auszüge aus den Seiten dieser Website an einen externen KI-Anbieter gesendet, der die Antwort schreibt. Name, Konto, Adresse oder andere persönliche Angaben werden dabei nicht mitgesendet. Bitte gib im Chat keine persönlichen Informationen ein. Jede Frage wird außerdem mit ihrer Antwort und einer zufälligen Kennung für den Chat bis zu ein Jahr aufbewahrt, ohne etwas, das dich erkennbar macht, damit wir sehen, was der Website fehlt. Du kannst eine Antwort melden; der Grund und die optionale Notiz werden ohne persönliche Angaben zusammen mit der Frage gespeichert, schreib also bitte keine persönlichen Daten in die Notiz."
+    },
+    "blueprints": {
+      "title": "Bauplan-Bibliothek",
+      "body": "Ein Bauplan, den du teilst, speichert, was du eintippst, und das Bild, das du hinzufügst, und ist öffentlich, bis du ihn löschst. Deine Likes und Meldungen werden mit deinem Konto gespeichert und niemandem gezeigt."
     }
   },
   "about": {
@@ -1516,7 +1520,7 @@
       },
       "codeBoard": {
         "title": "Codes und Gruppen",
-        "body": "Bauplan-Codes, Event-Einladungen und Gruppensuchen anderer Spieler."
+        "body": "Event-Einladungen und Gruppensuchen anderer Spieler."
       },
       "tradeBoard": {
         "title": "Tauschbrett",
@@ -1549,6 +1553,10 @@
       "neighborPlanner": {
         "title": "Nachbar-Planer",
         "body": "Welche Nachbarn du für jede Fähigkeit mitnimmst und welche Vertrautheitstalente sie freischalten."
+      },
+      "blueprints": {
+        "title": "Bauplan-Bibliothek",
+        "body": "Bauplan-Codes für Zimmer und Gärten von anderen Spielern, mit allen Teilen, die jeder braucht."
       }
     }
   },
@@ -2168,33 +2176,28 @@
   },
   "codeBoard": {
     "title": "Codes und Gruppen",
-    "pageTitle": "Petit Planet: Bauplan-Codes, Event-Einladungen und Gruppensuche",
-    "lead": "Teile einen Bauplan-Code, eine Event-Einladung oder eine Suche nach Mitspielern und sieh dir an, was andere gepostet haben. Lesen geht ohne Konto.",
+    "pageTitle": "Petit Planet: Event-Einladungen und Gruppensuche",
+    "lead": "Teile eine Event-Einladung oder eine Suche nach Mitspielern und sieh dir an, was andere gepostet haben. Lesen geht ohne Konto.",
     "rules": {
       "one": "Ein Beitrag je Art pro Konto. Ein neuer Beitrag ersetzt den alten.",
-      "expires": "Bauplan-Codes bleiben 30 Tage, Gruppensuchen 7 Tage. Event-Einladungen verschwinden nach ihrem Enddatum oder nach 14 Tagen, wenn keins angegeben ist.",
+      "expires": "Gruppensuchen bleiben 7 Tage. Event-Einladungen verschwinden nach ihrem Enddatum oder nach 14 Tagen, wenn keins angegeben ist.",
       "links": "Nur das Feld für die Event-Einladung nimmt einen Link an, und er muss mit https:// beginnen. Sonst nirgends Links oder @-Erwähnungen.",
       "shown": "Ein Beitrag zeigt nur, was du eintippst, nie deinen Discord-Namen."
     },
     "kinds": {
-      "blueprint": "Bauplan-Codes",
       "event": "Event-Einladungen",
       "team": "Gruppensuche"
     },
     "kindLabel": "Art des Beitrags",
     "yours": {
-      "blueprint": "Dein Bauplan-Code",
       "event": "Deine Event-Einladung",
       "team": "Deine Gruppensuche"
     },
     "signInLead": "Melde dich mit Discord an, um zu posten. Dein Discord-Name wird auf dem Brett nie angezeigt.",
     "name": {
-      "blueprint": "Name des Bauplans",
       "event": "Name des Events",
       "team": "Wofür die Gruppe ist"
     },
-    "code": "Bauplan-Code",
-    "codeHint": "4 bis 40 Buchstaben, Ziffern oder Bindestriche.",
     "invite": "Link oder Einladungscode",
     "inviteHint": "Ein Link, der mit https:// beginnt, oder der Code, den man im Spiel eingibt.",
     "endsOn": "Endet am (optional)",
@@ -2207,7 +2210,6 @@
     "errors": {
       "title": "Gib dem Beitrag einen Namen.",
       "titleLong": "Der Name darf bis zu 60 Zeichen lang sein.",
-      "code": "Ein Code hat 4 bis 40 Buchstaben, Ziffern oder Bindestriche.",
       "invite": "Gib einen Link ein, der mit https:// beginnt, oder einen Code aus 4 bis 40 Buchstaben, Ziffern oder Bindestrichen.",
       "date": "Das Enddatum muss heute oder später sein und höchstens 90 Tage voraus liegen."
     },
@@ -2221,7 +2223,8 @@
     "copy": "Code {code} kopieren",
     "removeFailed": "Der Beitrag konnte nicht entfernt werden. Versuch es noch einmal.",
     "toFriends": "Du suchst Spieler zum Hinzufügen? Schau aufs Freundesbrett.",
-    "fromFriends": "Bauplan-Codes, Event-Einladungen und Gruppensuchen stehen auf dem Brett „Codes und Gruppen“."
+    "fromFriends": "Event-Einladungen und Gruppensuchen stehen auf dem Brett „Codes und Gruppen“.",
+    "toLibrary": "Suchst du Bauplan-Codes? Die haben jetzt eine eigene Bibliothek, mit Bildern und allen Teilen, die jeder braucht."
   },
   "tradeBoard": {
     "title": "Tauschbrett",
@@ -2933,5 +2936,138 @@
     "level": "Stufe {level}",
     "everyone": "Alle Nachbarn schalten frei",
     "everyoneLead": "Das bekommst du bei jedem Nachbarn, wenn eure Vertrautheit wächst, zusätzlich zu den eigenen Talenten."
+  },
+  "blueprints": {
+    "title": "Bauplan-Bibliothek",
+    "pageTitle": "Petit Planet Bauplan-Codes: Zimmer- und Gartendesigns mit allen Teilen",
+    "lead": "Stöbere in Bauplan-Codes, die andere Spieler geteilt haben, sieh dir an, welche Teile jedes Design braucht, und kopiere den Code für das Spiel. Zum Stöbern brauchst du kein Konto.",
+    "share": "Bauplan teilen",
+    "shareLead": "Füge einen Bauplan hinzu, den du im Spiel gebaut hast, damit andere ihn finden, sehen, was er braucht, und den Code kopieren können.",
+    "server": "Server",
+    "filters": "Filter",
+    "filtersActive": "Filter ({count})",
+    "hasPiece": "Enthält ein Teil",
+    "places": "Orte und Räume",
+    "styles": "Stile",
+    "size": "Größe",
+    "sizes": {
+      "small": "Klein, bis 15 Teile",
+      "medium": "Mittel, 16 bis 35 Teile",
+      "large": "Groß, 36 Teile oder mehr"
+    },
+    "clearFilters": "Filter zurücksetzen",
+    "results": "Baupläne",
+    "count": "{count, plural, one {# Bauplan} other {# Baupläne}}",
+    "sort": "Sortieren",
+    "sorts": {
+      "liked": "Beliebteste",
+      "new": "Neueste"
+    },
+    "loading": "Baupläne werden geladen…",
+    "unreachable": "Die Bauplan-Bibliothek ist gerade nicht erreichbar.",
+    "empty": "Noch keine Baupläne geteilt. Sei die erste Person.",
+    "emptyFiltered": "Keine Baupläne passen. Versuch einen anderen Server oder weniger Filter.",
+    "pagination": "Seiten",
+    "previous": "Vorherige Seite",
+    "next": "Nächste Seite",
+    "pageOf": "Seite {page} von {pages}",
+    "noPicture": "Noch kein Bild",
+    "pictureOf": "Bild des Bauplans {title}",
+    "qty": "×{qty}",
+    "unknownPiece": "Unbekanntes Teil",
+    "piecesLabel": "Teile",
+    "morePieces": "+{count}",
+    "morePiecesLabel": "{count, plural, one {und # weiteres Teil} other {und # weitere Teile}}",
+    "likes": "{count, plural, one {# Like} other {# Likes}}",
+    "pieces": "{count, plural, one {# Teil} other {# Teile}}",
+    "shared": "Geteilt am {date}",
+    "copy": "Bauplan-Code {code} kopieren",
+    "heading": "Bauplan-Code: {place}",
+    "headingPlain": "Bauplan-Code",
+    "metaDescription": "Ein Bauplan ({place}) für Petit Planet mit {count, plural, one {# Teil} other {# Teilen}}. Kopiere den Code {code} und sieh dir alle Dekorationen an, die er braucht.",
+    "metaDescriptionPlain": "Ein Bauplan für Petit Planet mit {count, plural, one {# Teil} other {# Teilen}}. Kopiere den Code {code} und sieh dir alle Dekorationen an, die er braucht.",
+    "creator": "Erstellt von",
+    "sharedLabel": "Geteilt",
+    "noteFrom": "Notiz der teilenden Person",
+    "howTo": "Kopiere den Code und gib ihn im Spiel ein, um diesen Bauplan zu laden.",
+    "required": "Benötigte Dekorationen",
+    "groups": {
+      "furniture": "Möbel",
+      "plants": "Bäume, Büsche und Blumen",
+      "other": "Alles andere"
+    },
+    "noPieces": "Für diesen Bauplan wurden keine Teile angegeben.",
+    "like": "Gefällt mir",
+    "liked": "Gefällt dir",
+    "signInToLike": "Anmelden zum Liken",
+    "gone": "Diesen Bauplan gibt es nicht mehr.",
+    "report": "Melden",
+    "reportAsk": "Diesen Bauplan als falsch, kaputt oder unfreundlich melden?",
+    "reportYes": "Ja, melden",
+    "reported": "Danke. Der Bauplan wurde gemeldet.",
+    "edit": "Bearbeiten",
+    "editNamed": "{title} bearbeiten",
+    "delete": "Löschen",
+    "editTitle": "Deinen Bauplan bearbeiten",
+    "signInLead": "Melde dich mit Discord an, um einen Bauplan zu teilen. Dein Discord-Name wird nie angezeigt.",
+    "unavailable": "Die Anmeldung ist gerade nicht erreichbar, daher können keine Baupläne geteilt werden.",
+    "notYours": "Dieser Bauplan gehört dir nicht oder wurde gelöscht.",
+    "full": "Du hast {max} Baupläne geteilt. Lösche einen, um einen weiteren zu teilen.",
+    "rules": {
+      "own": "Teile Baupläne mit dem Code, den das Spiel dir gibt, und wähle die passenden Orte.",
+      "reports": "Ein Bauplan, den mehrere Spieler melden, wird ausgeblendet, bis er geprüft ist.",
+      "shown": "Ein Bauplan zeigt nur, was du eintippst, nie deinen Discord-Namen."
+    },
+    "yours": "Deine Baupläne",
+    "yoursCount": "{count} von {max}",
+    "hiddenShort": "Ausgeblendet",
+    "hidden": "Dieser Bauplan wurde nach Meldungen ausgeblendet und steht nicht in der Bibliothek.",
+    "savedHidden": "Gespeichert. Dieser Bauplan ist nach Meldungen ausgeblendet und steht daher nicht in der Bibliothek.",
+    "codeLabel": "Bauplan-Code",
+    "codeHint": "4 bis 40 Buchstaben, Ziffern oder Bindestriche, so wie das Spiel ihn zeigt.",
+    "name": "Name des Bauplans",
+    "creatorField": "Dein Name im Spiel (optional)",
+    "creatorHint": "Wird als Ersteller angezeigt. Leer lassen, um anonym zu bleiben.",
+    "placesHint": "Wähle mindestens einen und bis zu {count}.",
+    "noTags": "Die Liste der Orte ist gerade nicht erreichbar, daher können keine Baupläne geteilt werden. Versuch es später noch einmal.",
+    "stylesOptional": "Stile (optional)",
+    "stylesHint": "Wähle bis zu {count}.",
+    "piecesHint": "Suche jedes Möbelstück, jede Pflanze und jeden Gegenstand des Bauplans und gib die Anzahl an.",
+    "addPiece": "Teil hinzufügen",
+    "noPiecesYet": "Noch keine Teile hinzugefügt.",
+    "piecesTally": "{kinds, plural, one {# Sorte} other {# Sorten}}, insgesamt {total, plural, one {# Teil} other {# Teile}}",
+    "fewer": "Ein {name} weniger",
+    "more": "Ein {name} mehr",
+    "howMany": "Anzahl {name}",
+    "removePiece": "{name} entfernen",
+    "picture": "Screenshot (optional)",
+    "pictureHint": "Ein Bild des fertigen Designs. Es wird vor dem Senden verkleinert.",
+    "pictureChoose": "Bild auswählen",
+    "pictureChange": "Anderes Bild auswählen",
+    "picturePreview": "Vorschau des gewählten Bildes",
+    "pictureFailed": "Diese Datei ist kein lesbares Bild. Versuch PNG, JPEG oder WebP.",
+    "pictureTooBig": "Der Bauplan ist gespeichert, aber das Bild ist auch verkleinert zu groß. Wähle ein kleineres und speichere erneut.",
+    "pictureUploadFailed": "Der Bauplan ist gespeichert, aber das Bild konnte nicht hochgeladen werden. Speichere erneut, um es noch einmal zu versuchen.",
+    "uploading": "Bild wird hochgeladen…",
+    "shareIt": "Teilen",
+    "saveChanges": "Änderungen speichern",
+    "cancel": "Abbrechen",
+    "errors": {
+      "server": "Wähle den Server, auf dem der Bauplan erstellt wurde.",
+      "title": "Gib dem Bauplan einen Namen.",
+      "titleLong": "Der Name darf bis zu 60 Zeichen lang sein.",
+      "code": "Ein Bauplan-Code hat 4 bis 40 Buchstaben, Ziffern oder Bindestriche.",
+      "creatorLong": "Der Name im Spiel darf bis zu 30 Zeichen lang sein.",
+      "noteLong": "Die Notiz darf bis zu 200 Zeichen lang sein.",
+      "places": "Wähle mindestens einen Ort oder Raum.",
+      "placesMany": "Wähle bis zu 2 Orte oder Räume.",
+      "stylesMany": "Wähle bis zu 2 Stile.",
+      "piecesMany": "Ein Bauplan kann bis zu {pieces} verschiedene Teile auflisten.",
+      "qty": "Jedes Teil braucht eine Anzahl von 1 bis {max}.",
+      "uploadsOff": "Der Bauplan ist gespeichert, aber Bilder können gerade nicht hochgeladen werden."
+    },
+    "usedIn": "In diesen Bauplänen verwendet",
+    "needs": "Braucht ×{qty}",
+    "seeAllWith": "Alle Baupläne mit {name} ansehen"
   }
 }

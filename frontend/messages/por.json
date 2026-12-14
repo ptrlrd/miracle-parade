@@ -1233,6 +1233,10 @@
     "askSite": {
       "title": "Pergunte à Trixie",
       "body": "As perguntas digitadas em Pergunte à Trixie são guardadas junto com a resposta, sem nada que identifique quem perguntou, para que as respostas mais comuns fiquem prontas para a próxima pessoa. A maioria das respostas vem direto das páginas deste site ou de respostas já salvas. Quando isso não basta, o texto da sua pergunta e trechos das páginas deste site são enviados a um provedor de IA externo, que escreve a resposta. Nenhum nome, conta, endereço ou outro dado pessoal é enviado junto. Por favor, não digite informações pessoais no chat. Cada pergunta e sua resposta também ficam guardadas por até um ano com um identificador aleatório da conversa, sem nada que identifique você, para vermos o que falta no site. Você pode denunciar uma resposta; o motivo e a nota opcional ficam guardados com a pergunta, sem dados pessoais, então não escreva informações pessoais na nota."
+    },
+    "blueprints": {
+      "title": "Biblioteca de projetos",
+      "body": "Um projeto que você compartilha guarda o que você digita e a imagem que você adiciona, e fica público até você excluí-lo. Suas curtidas e denúncias são salvas com sua conta e nunca são mostradas a ninguém."
     }
   },
   "about": {
@@ -1516,7 +1520,7 @@
       },
       "codeBoard": {
         "title": "Códigos e grupos",
-        "body": "Códigos de projeto, convites de evento e buscas de grupo de outros jogadores."
+        "body": "Convites de evento e buscas de grupo de outros jogadores."
       },
       "tradeBoard": {
         "title": "Mural de trocas",
@@ -1549,6 +1553,10 @@
       "neighborPlanner": {
         "title": "Planejador de vizinhos",
         "body": "Quais vizinhos levar para cada habilidade e os talentos de afinidade que cada um desbloqueia."
+      },
+      "blueprints": {
+        "title": "Biblioteca de projetos",
+        "body": "Códigos de projeto de cômodos e jardins de outros jogadores, com todas as peças de que cada um precisa."
       }
     }
   },
@@ -2168,33 +2176,28 @@
   },
   "codeBoard": {
     "title": "Códigos e grupos",
-    "pageTitle": "Petit Planet: códigos de projeto, convites de evento e busca de grupo",
-    "lead": "Compartilhe um código de projeto, um convite de evento ou um chamado para jogar junto, e veja o que outros jogadores publicaram. Ler o mural não exige conta.",
+    "pageTitle": "Petit Planet: convites de evento e busca de grupo",
+    "lead": "Compartilhe um convite de evento ou um chamado para jogar junto, e veja o que outros jogadores publicaram. Ler o mural não exige conta.",
     "rules": {
       "one": "Uma publicação de cada tipo por conta. Publicar de novo substitui a anterior.",
-      "expires": "Códigos de projeto ficam 30 dias e buscas de grupo 7 dias. Convites de evento saem depois da data de término, ou depois de 14 dias se nenhuma for informada.",
+      "expires": "Buscas de grupo ficam 7 dias. Convites de evento saem depois da data de término, ou depois de 14 dias se nenhuma for informada.",
       "links": "Só o campo de convite aceita link, e ele precisa começar com https://. Nada de links ou menções com @ em outros lugares.",
       "shown": "A publicação mostra só o que você digita, nunca seu nome no Discord."
     },
     "kinds": {
-      "blueprint": "Códigos de projeto",
       "event": "Convites de evento",
       "team": "Grupos"
     },
     "kindLabel": "Tipo de publicação",
     "yours": {
-      "blueprint": "Seu código de projeto",
       "event": "Seu convite de evento",
       "team": "Sua busca de grupo"
     },
     "signInLead": "Entre com o Discord para publicar. Seu nome no Discord nunca aparece no mural.",
     "name": {
-      "blueprint": "Nome do projeto",
       "event": "Nome do evento",
       "team": "Para que é o grupo"
     },
-    "code": "Código de projeto",
-    "codeHint": "De 4 a 40 letras, dígitos ou hifens.",
     "invite": "Link ou código de convite",
     "inviteHint": "Um link começando com https://, ou o código que se digita no jogo.",
     "endsOn": "Termina em (opcional)",
@@ -2207,7 +2210,6 @@
     "errors": {
       "title": "Dê um nome à publicação.",
       "titleLong": "O nome pode ter até 60 caracteres.",
-      "code": "Um código tem de 4 a 40 letras, dígitos ou hifens.",
       "invite": "Digite um link começando com https://, ou um código de 4 a 40 letras, dígitos ou hifens.",
       "date": "A data de término precisa ser hoje ou depois, no máximo 90 dias à frente."
     },
@@ -2221,7 +2223,8 @@
     "copy": "Copiar o código {code}",
     "removeFailed": "Não foi possível remover a publicação. Tente de novo.",
     "toFriends": "Procurando jogadores para adicionar? Veja o mural de amigos.",
-    "fromFriends": "Códigos de projeto, convites de evento e buscas de grupo ficam no mural Códigos e grupos."
+    "fromFriends": "Convites de evento e buscas de grupo ficam no mural Códigos e grupos.",
+    "toLibrary": "Procurando códigos de projeto? Agora eles têm a própria biblioteca, com imagens e todas as peças de que cada um precisa."
   },
   "tradeBoard": {
     "title": "Mural de trocas",
@@ -2933,5 +2936,138 @@
     "level": "Nv. {level}",
     "everyone": "Todos os vizinhos desbloqueiam",
     "everyoneLead": "Cada vizinho oferece isto conforme a afinidade cresce, além dos próprios talentos."
+  },
+  "blueprints": {
+    "title": "Biblioteca de projetos",
+    "pageTitle": "Códigos de projeto de Petit Planet: designs de cômodos e jardins com cada peça",
+    "lead": "Navegue pelos códigos de projeto que outros jogadores compartilharam, veja todas as peças de que cada design precisa e copie o código para usá-lo no jogo. Navegar não exige conta.",
+    "share": "Compartilhar um projeto",
+    "shareLead": "Adicione um projeto que você fez no jogo para que outros jogadores o encontrem, vejam o que ele precisa e copiem o código.",
+    "server": "Servidor",
+    "filters": "Filtros",
+    "filtersActive": "Filtros ({count})",
+    "hasPiece": "Tem uma peça",
+    "places": "Lugares e cômodos",
+    "styles": "Estilos",
+    "size": "Tamanho",
+    "sizes": {
+      "small": "Pequeno, até 15 peças",
+      "medium": "Médio, de 16 a 35 peças",
+      "large": "Grande, 36 peças ou mais"
+    },
+    "clearFilters": "Limpar filtros",
+    "results": "Projetos",
+    "count": "{count, plural, one {# projeto} other {# projetos}}",
+    "sort": "Ordenar",
+    "sorts": {
+      "liked": "Mais curtidos",
+      "new": "Mais recentes"
+    },
+    "loading": "Carregando projetos…",
+    "unreachable": "A biblioteca de projetos não está disponível agora.",
+    "empty": "Nenhum projeto compartilhado ainda. Seja o primeiro.",
+    "emptyFiltered": "Nenhum projeto corresponde. Tente outro servidor ou menos filtros.",
+    "pagination": "Páginas",
+    "previous": "Página anterior",
+    "next": "Próxima página",
+    "pageOf": "Página {page} de {pages}",
+    "noPicture": "Ainda sem imagem",
+    "pictureOf": "Imagem do projeto {title}",
+    "qty": "×{qty}",
+    "unknownPiece": "Peça desconhecida",
+    "piecesLabel": "Peças",
+    "morePieces": "+{count}",
+    "morePiecesLabel": "{count, plural, one {e mais # peça} other {e mais # peças}}",
+    "likes": "{count, plural, one {# curtida} other {# curtidas}}",
+    "pieces": "{count, plural, one {# peça} other {# peças}}",
+    "shared": "Compartilhado em {date}",
+    "copy": "Copiar o código de projeto {code}",
+    "heading": "Código de projeto: {place}",
+    "headingPlain": "Código de projeto",
+    "metaDescription": "Um projeto de {place} para Petit Planet com {count, plural, one {# peça} other {# peças}}. Copie o código {code} e veja todas as decorações de que ele precisa.",
+    "metaDescriptionPlain": "Um projeto de Petit Planet com {count, plural, one {# peça} other {# peças}}. Copie o código {code} e veja todas as decorações de que ele precisa.",
+    "creator": "Criado por",
+    "sharedLabel": "Compartilhado",
+    "noteFrom": "Nota de quem compartilhou",
+    "howTo": "Copie o código e digite-o no jogo para carregar este projeto.",
+    "required": "Decorações necessárias",
+    "groups": {
+      "furniture": "Móveis",
+      "plants": "Árvores, arbustos e flores",
+      "other": "Todo o resto"
+    },
+    "noPieces": "Quem compartilhou não listou as peças deste projeto.",
+    "like": "Curtir",
+    "liked": "Curtido",
+    "signInToLike": "Entre para curtir",
+    "gone": "Este projeto não está mais aqui.",
+    "report": "Denunciar",
+    "reportAsk": "Denunciar este projeto como errado, quebrado ou ofensivo?",
+    "reportYes": "Sim, denunciar",
+    "reported": "Obrigado. O projeto foi denunciado.",
+    "edit": "Editar",
+    "editNamed": "Editar {title}",
+    "delete": "Excluir",
+    "editTitle": "Editar seu projeto",
+    "signInLead": "Entre com o Discord para compartilhar um projeto. Seu nome do Discord nunca aparece.",
+    "unavailable": "O login não está disponível agora, então não é possível compartilhar projetos.",
+    "notYours": "Esse projeto não é seu ou foi excluído.",
+    "full": "Você compartilhou {max} projetos. Exclua um para compartilhar outro.",
+    "rules": {
+      "own": "Compartilhe projetos com o código que o jogo fornece e marque os lugares a que eles servem.",
+      "reports": "Um projeto denunciado por vários jogadores fica oculto até ser verificado.",
+      "shown": "Um projeto mostra só o que você digita nele, nunca seu nome do Discord."
+    },
+    "yours": "Seus projetos",
+    "yoursCount": "{count} de {max}",
+    "hiddenShort": "Oculto",
+    "hidden": "Este projeto foi ocultado após denúncias e não aparece na biblioteca.",
+    "savedHidden": "Salvo. Este projeto está oculto após denúncias, por isso não aparece na biblioteca.",
+    "codeLabel": "Código de projeto",
+    "codeHint": "De 4 a 40 letras, dígitos ou hifens, como o jogo mostra.",
+    "name": "Nome do projeto",
+    "creatorField": "Seu nome no jogo (opcional)",
+    "creatorHint": "Aparece como criador. Deixe em branco para ficar anônimo.",
+    "placesHint": "Escolha pelo menos um e até {count}.",
+    "noTags": "A lista de lugares não está disponível agora, então não é possível compartilhar projetos. Tente mais tarde.",
+    "stylesOptional": "Estilos (opcional)",
+    "stylesHint": "Escolha até {count}.",
+    "piecesHint": "Procure cada móvel, planta ou item que o projeto usa e depois informe quantos.",
+    "addPiece": "Adicionar uma peça",
+    "noPiecesYet": "Nenhuma peça adicionada ainda.",
+    "piecesTally": "{kinds, plural, one {# tipo} other {# tipos}}, {total, plural, one {# peça} other {# peças}} no total",
+    "fewer": "Um {name} a menos",
+    "more": "Um {name} a mais",
+    "howMany": "Quantidade de {name}",
+    "removePiece": "Remover {name}",
+    "picture": "Captura de tela (opcional)",
+    "pictureHint": "Uma imagem do design pronto. Ela é reduzida antes do envio.",
+    "pictureChoose": "Escolher uma imagem",
+    "pictureChange": "Escolher outra imagem",
+    "picturePreview": "Prévia da imagem escolhida",
+    "pictureFailed": "Esse arquivo não é uma imagem legível. Tente PNG, JPEG ou WebP.",
+    "pictureTooBig": "O projeto foi salvo, mas a imagem continua grande demais mesmo reduzida. Tente uma menor e salve de novo.",
+    "pictureUploadFailed": "O projeto foi salvo, mas a imagem não pôde ser enviada. Salve de novo para tentar outra vez.",
+    "uploading": "Enviando a imagem…",
+    "shareIt": "Compartilhar",
+    "saveChanges": "Salvar alterações",
+    "cancel": "Cancelar",
+    "errors": {
+      "server": "Escolha o servidor em que o projeto foi feito.",
+      "title": "Dê um nome ao projeto.",
+      "titleLong": "O nome pode ter até 60 caracteres.",
+      "code": "Um código de projeto tem de 4 a 40 letras, dígitos ou hifens.",
+      "creatorLong": "O nome no jogo pode ter até 30 caracteres.",
+      "noteLong": "A nota pode ter até 200 caracteres.",
+      "places": "Escolha pelo menos um lugar ou cômodo.",
+      "placesMany": "Escolha até 2 lugares ou cômodos.",
+      "stylesMany": "Escolha até 2 estilos.",
+      "piecesMany": "Um projeto pode listar até {pieces} peças diferentes.",
+      "qty": "Cada peça precisa de uma quantidade de 1 a {max}.",
+      "uploadsOff": "O projeto foi salvo, mas o envio de imagens não está disponível agora."
+    },
+    "usedIn": "Usado nestes projetos",
+    "needs": "Precisa de ×{qty}",
+    "seeAllWith": "Ver todos os projetos com {name}"
   }
 }

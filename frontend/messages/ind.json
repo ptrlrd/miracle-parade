@@ -1233,6 +1233,10 @@
     "askSite": {
       "title": "Tanya Trixie",
       "body": "Pertanyaan yang diketik di Tanya Trixie disimpan bersama jawabannya tanpa apa pun yang mengenali penanya, agar jawaban umum siap untuk orang berikutnya. Sebagian besar jawaban berasal langsung dari halaman situs ini atau dari jawaban yang sudah tersimpan. Jika itu tidak cukup, teks pertanyaanmu dan kutipan dari halaman situs ini dikirim ke penyedia AI luar yang menulis jawabannya. Nama, akun, alamat, atau data pribadi lain tidak ikut dikirim. Mohon jangan mengetik informasi pribadi di obrolan. Setiap pertanyaan dan jawabannya juga disimpan hingga satu tahun dengan ID acak untuk obrolan itu, tanpa apa pun yang mengenali kamu, agar kami tahu apa yang masih kurang di situs. Kamu bisa melaporkan jawaban; alasan dan catatan opsional disimpan bersama pertanyaan itu tanpa data pribadi, jadi jangan menulis informasi pribadi di catatan."
+    },
+    "blueprints": {
+      "title": "Perpustakaan cetak biru",
+      "body": "Cetak biru yang kamu bagikan menyimpan yang kamu tulis dan gambar yang kamu tambahkan, dan bersifat publik sampai kamu hapus. Suka dan laporanmu disimpan bersama akunmu dan tidak pernah ditampilkan ke siapa pun."
     }
   },
   "about": {
@@ -1516,7 +1520,7 @@
       },
       "codeBoard": {
         "title": "Kode dan grup",
-        "body": "Kode cetak biru, undangan event, dan ajakan main bareng dari pemain lain."
+        "body": "Undangan event dan ajakan main bareng dari pemain lain."
       },
       "tradeBoard": {
         "title": "Papan tukar",
@@ -1549,6 +1553,10 @@
       "neighborPlanner": {
         "title": "Perencana Tetangga",
         "body": "Tetangga mana yang dibawa untuk setiap skill, dan bakat persahabatan yang dibuka masing-masing."
+      },
+      "blueprints": {
+        "title": "Perpustakaan cetak biru",
+        "body": "Kode cetak biru ruangan dan taman dari pemain lain, beserta semua bagian yang dibutuhkan."
       }
     }
   },
@@ -2168,33 +2176,28 @@
   },
   "codeBoard": {
     "title": "Kode dan grup",
-    "pageTitle": "Petit Planet: kode cetak biru, undangan event, dan ajakan main bareng",
-    "lead": "Bagikan kode cetak biru, undangan event, atau ajakan mencari teman main, dan lihat kiriman pemain lain. Membaca papan tidak perlu akun.",
+    "pageTitle": "Petit Planet: undangan event dan ajakan main bareng",
+    "lead": "Bagikan undangan event atau ajakan mencari teman main, dan lihat kiriman pemain lain. Membaca papan tidak perlu akun.",
     "rules": {
       "one": "Satu kiriman per jenis untuk tiap akun. Mengirim lagi akan menggantinya.",
-      "expires": "Kode cetak biru tampil 30 hari dan ajakan main bareng 7 hari. Undangan event turun setelah tanggal berakhirnya, atau setelah 14 hari jika tidak diisi.",
+      "expires": "Ajakan main bareng tampil 7 hari. Undangan event turun setelah tanggal berakhirnya, atau setelah 14 hari jika tidak diisi.",
       "links": "Hanya kolom undangan event yang menerima tautan, dan harus diawali https://. Tidak boleh ada tautan atau @ di tempat lain.",
       "shown": "Kiriman hanya menampilkan apa yang kamu tulis, tidak pernah nama Discord-mu."
     },
     "kinds": {
-      "blueprint": "Kode cetak biru",
       "event": "Undangan event",
       "team": "Main bareng"
     },
     "kindLabel": "Jenis kiriman",
     "yours": {
-      "blueprint": "Kode cetak birumu",
       "event": "Undangan event-mu",
       "team": "Ajakan main barengmu"
     },
     "signInLead": "Masuk dengan Discord untuk mengirim. Nama Discord-mu tidak pernah ditampilkan di papan.",
     "name": {
-      "blueprint": "Nama cetak biru",
       "event": "Nama event",
       "team": "Tujuan grup"
     },
-    "code": "Kode cetak biru",
-    "codeHint": "4 sampai 40 huruf, angka, atau tanda hubung.",
     "invite": "Tautan atau kode undangan",
     "inviteHint": "Tautan yang diawali https://, atau kode yang dimasukkan di dalam game.",
     "endsOn": "Berakhir pada (opsional)",
@@ -2207,7 +2210,6 @@
     "errors": {
       "title": "Beri nama kirimanmu.",
       "titleLong": "Nama maksimal 60 karakter.",
-      "code": "Kode terdiri dari 4 sampai 40 huruf, angka, atau tanda hubung.",
       "invite": "Masukkan tautan yang diawali https://, atau kode 4 sampai 40 huruf, angka, atau tanda hubung.",
       "date": "Tanggal berakhir harus hari ini atau setelahnya, paling lama 90 hari ke depan."
     },
@@ -2221,7 +2223,8 @@
     "copy": "Salin kode {code}",
     "removeFailed": "Kiriman tidak bisa dihapus. Coba lagi.",
     "toFriends": "Mencari pemain untuk ditambahkan? Lihat papan teman.",
-    "fromFriends": "Kode cetak biru, undangan event, dan ajakan main bareng ada di papan Kode dan grup."
+    "fromFriends": "Undangan event dan ajakan main bareng ada di papan Kode dan grup.",
+    "toLibrary": "Mencari kode cetak biru? Sekarang ada perpustakaannya sendiri, lengkap dengan gambar dan semua bagian yang dibutuhkan."
   },
   "tradeBoard": {
     "title": "Papan tukar",
@@ -2933,5 +2936,138 @@
     "level": "Lv {level}",
     "everyone": "Semua Tetangga membuka",
     "everyoneLead": "Setiap Tetangga memberikan ini saat persahabatan bertambah, selain bakat mereka sendiri."
+  },
+  "blueprints": {
+    "title": "Perpustakaan cetak biru",
+    "pageTitle": "Kode cetak biru Petit Planet: desain ruangan dan taman beserta semua bagiannya",
+    "lead": "Jelajahi kode cetak biru yang dibagikan pemain lain, lihat semua bagian yang dibutuhkan tiap desain, lalu salin kodenya untuk dipakai di game. Menjelajah tidak perlu akun.",
+    "share": "Bagikan cetak biru",
+    "shareLead": "Tambahkan cetak biru buatanmu di game supaya pemain lain bisa menemukannya, melihat kebutuhannya, dan menyalin kodenya.",
+    "server": "Server",
+    "filters": "Filter",
+    "filtersActive": "Filter ({count})",
+    "hasPiece": "Berisi bagian",
+    "places": "Tempat dan ruangan",
+    "styles": "Gaya",
+    "size": "Ukuran",
+    "sizes": {
+      "small": "Kecil, sampai 15 bagian",
+      "medium": "Sedang, 16 sampai 35 bagian",
+      "large": "Besar, 36 bagian atau lebih"
+    },
+    "clearFilters": "Hapus filter",
+    "results": "Cetak biru",
+    "count": "{count, plural, other {# cetak biru}}",
+    "sort": "Urutkan",
+    "sorts": {
+      "liked": "Paling disukai",
+      "new": "Terbaru"
+    },
+    "loading": "Memuat cetak biru…",
+    "unreachable": "Perpustakaan cetak biru sedang tidak bisa dijangkau.",
+    "empty": "Belum ada cetak biru yang dibagikan. Jadilah yang pertama.",
+    "emptyFiltered": "Tidak ada cetak biru yang cocok. Coba server lain atau kurangi filter.",
+    "pagination": "Halaman",
+    "previous": "Halaman sebelumnya",
+    "next": "Halaman berikutnya",
+    "pageOf": "Halaman {page} dari {pages}",
+    "noPicture": "Belum ada gambar",
+    "pictureOf": "Gambar cetak biru {title}",
+    "qty": "×{qty}",
+    "unknownPiece": "Bagian tidak dikenal",
+    "piecesLabel": "Bagian",
+    "morePieces": "+{count}",
+    "morePiecesLabel": "{count, plural, other {dan # bagian lagi}}",
+    "likes": "{count, plural, other {# suka}}",
+    "pieces": "{count, plural, other {# bagian}}",
+    "shared": "Dibagikan {date}",
+    "copy": "Salin kode cetak biru {code}",
+    "heading": "Kode Cetak Biru {place}",
+    "headingPlain": "Kode Cetak Biru",
+    "metaDescription": "Cetak biru {place} untuk Petit Planet dengan {count, plural, other {# bagian}}. Salin kode {code} dan lihat semua dekorasi yang dibutuhkan.",
+    "metaDescriptionPlain": "Cetak biru Petit Planet dengan {count, plural, other {# bagian}}. Salin kode {code} dan lihat semua dekorasi yang dibutuhkan.",
+    "creator": "Dibuat oleh",
+    "sharedLabel": "Dibagikan",
+    "noteFrom": "Catatan dari pembagi",
+    "howTo": "Salin kodenya lalu masukkan di game untuk memuat cetak biru ini.",
+    "required": "Dekorasi yang dibutuhkan",
+    "groups": {
+      "furniture": "Furnitur",
+      "plants": "Pohon, semak, dan bunga",
+      "other": "Lainnya"
+    },
+    "noPieces": "Pembagi tidak mencantumkan bagian untuk cetak biru ini.",
+    "like": "Suka",
+    "liked": "Disukai",
+    "signInToLike": "Masuk untuk menyukai",
+    "gone": "Cetak biru ini sudah tidak ada.",
+    "report": "Laporkan",
+    "reportAsk": "Laporkan cetak biru ini sebagai salah, rusak, atau tidak sopan?",
+    "reportYes": "Ya, laporkan",
+    "reported": "Terima kasih. Cetak biru sudah dilaporkan.",
+    "edit": "Ubah",
+    "editNamed": "Ubah {title}",
+    "delete": "Hapus",
+    "editTitle": "Ubah cetak birumu",
+    "signInLead": "Masuk dengan Discord untuk membagikan cetak biru. Nama Discord-mu tidak pernah ditampilkan.",
+    "unavailable": "Login sedang tidak bisa dijangkau, jadi cetak biru tidak bisa dibagikan.",
+    "notYours": "Cetak biru itu bukan milikmu, atau sudah dihapus.",
+    "full": "Kamu sudah membagikan {max} cetak biru. Hapus satu untuk membagikan yang lain.",
+    "rules": {
+      "own": "Bagikan cetak biru dengan kode dari game, dan tandai tempat yang cocok.",
+      "reports": "Cetak biru yang dilaporkan beberapa pemain disembunyikan sampai diperiksa.",
+      "shown": "Cetak biru hanya menampilkan yang kamu tulis, tidak pernah nama Discord-mu."
+    },
+    "yours": "Cetak birumu",
+    "yoursCount": "{count} dari {max}",
+    "hiddenShort": "Disembunyikan",
+    "hidden": "Cetak biru ini disembunyikan setelah dilaporkan dan tidak tampil di perpustakaan.",
+    "savedHidden": "Tersimpan. Cetak biru ini disembunyikan setelah dilaporkan, jadi tidak tampil di perpustakaan.",
+    "codeLabel": "Kode cetak biru",
+    "codeHint": "4 sampai 40 huruf, angka, atau tanda hubung, seperti yang ditampilkan game.",
+    "name": "Nama cetak biru",
+    "creatorField": "Nama dalam game (opsional)",
+    "creatorHint": "Ditampilkan sebagai pembuat. Kosongkan untuk tetap anonim.",
+    "placesHint": "Pilih minimal satu dan paling banyak {count}.",
+    "noTags": "Daftar tempat sedang tidak bisa dijangkau, jadi cetak biru tidak bisa dibagikan. Coba lagi nanti.",
+    "stylesOptional": "Gaya (opsional)",
+    "stylesHint": "Pilih paling banyak {count}.",
+    "piecesHint": "Cari setiap furnitur, tanaman, atau item yang dipakai cetak biru, lalu atur jumlahnya.",
+    "addPiece": "Tambah bagian",
+    "noPiecesYet": "Belum ada bagian yang ditambahkan.",
+    "piecesTally": "{kinds, plural, other {# jenis}}, total {total, plural, other {# bagian}}",
+    "fewer": "Kurangi satu {name}",
+    "more": "Tambah satu {name}",
+    "howMany": "Jumlah {name}",
+    "removePiece": "Hapus {name}",
+    "picture": "Tangkapan layar (opsional)",
+    "pictureHint": "Gambar desain yang sudah jadi. Ukurannya diperkecil sebelum dikirim.",
+    "pictureChoose": "Pilih gambar",
+    "pictureChange": "Pilih gambar lain",
+    "picturePreview": "Pratinjau gambar yang dipilih",
+    "pictureFailed": "File itu bukan gambar yang bisa dibaca. Coba PNG, JPEG, atau WebP.",
+    "pictureTooBig": "Cetak biru sudah tersimpan, tetapi gambarnya masih terlalu besar meski sudah diperkecil. Coba gambar yang lebih kecil lalu simpan lagi.",
+    "pictureUploadFailed": "Cetak biru sudah tersimpan, tetapi gambarnya gagal diunggah. Simpan lagi untuk mencoba ulang.",
+    "uploading": "Mengunggah gambar…",
+    "shareIt": "Bagikan",
+    "saveChanges": "Simpan perubahan",
+    "cancel": "Batal",
+    "errors": {
+      "server": "Pilih server tempat cetak biru ini dibuat.",
+      "title": "Beri nama cetak biru ini.",
+      "titleLong": "Nama paling panjang 60 karakter.",
+      "code": "Kode cetak biru terdiri dari 4 sampai 40 huruf, angka, atau tanda hubung.",
+      "creatorLong": "Nama dalam game paling panjang 30 karakter.",
+      "noteLong": "Catatan paling panjang 200 karakter.",
+      "places": "Pilih minimal satu tempat atau ruangan.",
+      "placesMany": "Pilih paling banyak 2 tempat atau ruangan.",
+      "stylesMany": "Pilih paling banyak 2 gaya.",
+      "piecesMany": "Satu cetak biru bisa mencantumkan paling banyak {pieces} bagian berbeda.",
+      "qty": "Jumlah setiap bagian harus 1 sampai {max}.",
+      "uploadsOff": "Cetak biru sudah tersimpan, tetapi unggah gambar sedang tidak tersedia."
+    },
+    "usedIn": "Dipakai di cetak biru ini",
+    "needs": "Butuh ×{qty}",
+    "seeAllWith": "Lihat semua cetak biru dengan {name}"
   }
 }

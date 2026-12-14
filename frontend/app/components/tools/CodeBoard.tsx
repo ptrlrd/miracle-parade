@@ -138,7 +138,6 @@ function OwnPostForm({
     if (error === "title" || error === "titleLong" || error === "invite" || error === "date") {
       return t(`errors.${error}`);
     }
-    if (error === "postCode") return t("errors.code");
     return fb(`errors.${error as "code"}`);
   }
 
@@ -201,24 +200,6 @@ function OwnPostForm({
             required
           />
         </label>
-        {kind === "blueprint" && (
-          <label className={labelClasses}>
-            {t("code")}
-            <TextInput
-              value={draft.code}
-              onChange={set("code")}
-              maxLength={60}
-              autoComplete="off"
-              spellCheck={false}
-              aria-invalid={invalid("code")}
-              aria-describedby={`${uid}-code-hint`}
-              required
-            />
-            <span id={`${uid}-code-hint`} className={hintClasses}>
-              {t("codeHint")}
-            </span>
-          </label>
-        )}
         {kind === "event" && (
           <>
             <label className={labelClasses}>
@@ -333,7 +314,7 @@ export function CodeBoard() {
   const userId = me?.id ?? null;
   const admin = me?.role === "admin";
 
-  const [query, setQuery] = useState<Query>({ kind: "blueprint", server: "" });
+  const [query, setQuery] = useState<Query>({ kind: "event", server: "" });
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [own, setOwn] = useState<{ userId: string; posts: OwnPosts } | null>(null);
   const [removeFailed, setRemoveFailed] = useState(false);
@@ -357,7 +338,7 @@ export function CodeBoard() {
   useEffect(() => {
     if (!userId) return;
     let current = true;
-    const none: OwnPosts = { blueprint: null, event: null, team: null };
+    const none: OwnPosts = { event: null, team: null };
     editorApi
       .myCommunityPosts()
       .then((mine) => {

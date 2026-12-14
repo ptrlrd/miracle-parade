@@ -1,4 +1,13 @@
 import { readReply, type AskOutcome, type AskStatus } from "@/lib/ask-site";
+import {
+  blueprintParams,
+  type Blueprint,
+  type BlueprintFields,
+  type BlueprintPage,
+  type BlueprintQuery,
+  type MyBlueprints,
+  type OwnBlueprint,
+} from "@/lib/blueprints";
 import type { Look } from "@/lib/character";
 import type { FriendCardFields } from "@/lib/friend-card";
 import type { PostFields, PostKind } from "@/lib/code-post";
@@ -699,6 +708,26 @@ export const editorApi = {
     call<{ post: null }>("POST", "/api/editor/posts/mine/delete", { kind }),
   removeCommunityPost: (postId: string) =>
     call<{ removed: string }>("POST", `/api/editor/posts/${enc(postId)}/remove`),
+  blueprints: (filters: BlueprintQuery) =>
+    call<BlueprintPage>("GET", `/api/editor/blueprints/list${query(blueprintParams(filters))}`),
+  blueprint: (id: string) => call<{ blueprint: Blueprint }>("GET", `/api/editor/blueprints/${enc(id)}`),
+  blueprintsUsing: (ref: string) =>
+    call<{ blueprints: Blueprint[] }>("GET", `/api/editor/blueprints/using/${enc(ref)}`),
+  myBlueprints: () => call<MyBlueprints>("GET", "/api/editor/blueprints/mine"),
+  shareBlueprint: (body: BlueprintFields) =>
+    call<{ blueprint: OwnBlueprint }>("POST", "/api/editor/blueprints", body),
+  updateBlueprint: (id: string, body: BlueprintFields) =>
+    call<{ blueprint: OwnBlueprint }>("POST", `/api/editor/blueprints/${enc(id)}`, body),
+  blueprintImage: (id: string, data: string) =>
+    call<{ blueprint: OwnBlueprint }>("POST", `/api/editor/blueprints/${enc(id)}/image`, { data }),
+  likeBlueprint: (id: string, liked: boolean) =>
+    call<{ likes: number; liked: boolean }>("POST", `/api/editor/blueprints/${enc(id)}/like`, { liked }),
+  reportBlueprint: (id: string) =>
+    call<{ reported: string }>("POST", `/api/editor/blueprints/${enc(id)}/report`),
+  deleteBlueprint: (id: string) =>
+    call<{ deleted: string }>("POST", `/api/editor/blueprints/${enc(id)}/delete`),
+  removeBlueprint: (id: string) =>
+    call<{ removed: string }>("POST", `/api/editor/blueprints/${enc(id)}/remove`),
   siteStats: () => call<SiteStats>("GET", "/api/editor/site-stats"),
   me: () => call<Me>("GET", "/api/me"),
   signOut: () => call<void>("POST", "/api/auth/logout"),
