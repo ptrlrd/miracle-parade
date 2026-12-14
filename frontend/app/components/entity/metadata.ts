@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
-import { HTML_LANG, type Locale } from "@/i18n/locales";
+import { DEFAULT_LOCALE, HTML_LANG, type Locale } from "@/i18n/locales";
 import { resolveRef, resolveRefs, resolveRefsInOrder } from "@/lib/api";
 import { getDataMentions } from "@/lib/data-tables";
 import { entityHref } from "@/lib/entity-links";
@@ -10,6 +10,7 @@ import {
   clip,
   entityShare,
   fitTitle,
+  GAME_NAME,
   gameName,
   shareMeta,
 } from "@/lib/seo";
@@ -273,11 +274,17 @@ export async function entityDescription(entity: Entity, locale: Locale): Promise
     .join(" ");
 }
 
+function dishIngredients(entity: Recipe, locale: Locale): string {
+  return localize(
+    entity.extra?.find((row) => row.label.eng === DISH_LABELS[0])?.value,
+    locale,
+  );
+}
+
 async function dishDescription(entity: Recipe, name: string, locale: Locale): Promise<string> {
   const t = await getTranslations();
-  const listed = entity.extra?.find((row) => row.label.eng === DISH_LABELS[0])?.value;
   return [
-    t("dish.metaLead", { name, ingredients: localize(listed, locale) }),
+    t("dish.metaLead", { name, ingredients: dishIngredients(entity, locale) }),
     ...(entity.dish ? await dishMetaSentences(entity.dish, locale) : []),
   ].join(IDEOGRAPHIC_STOP.has(locale) ? "" : " ");
 }
@@ -308,22 +315,29 @@ export async function entityMetadata(entity: Entity | null): Promise<Metadata> {
   );
   const neighborFacts =
     entity.kind === "neighbor" && (entity.birthday.value || entity.lovedGifts.length > 0);
-  const { title, shown } = fitTitle(
-    dish
-      ? t("dish.metaTitle", { name })
-      : crafted
-        ? t("dish.craftTitle", { name })
-        : entity.kind === "furniture" && entity.recipe
-          ? t("dish.getCraftTitle", { name })
-          : entity.kind === "furniture" || entity.kind === "clothing"
-            ? t("dish.getTitle", { name })
-            : neighborFacts
-              ? t("dish.neighborTitle", { name })
-              : entity.kind === "forage"
-                ? t("dish.findTitle", { name })
-                : `${name} (${kind})`,
-    gameName(locale),
-  );
+  const ingredients =
+    dish && locale === DEFAULT_LOCALE ? dishIngredients(entity as Recipe, locale) : "";
+  const searchTitle = ingredients
+    ? t("dish.searchTitle", { game: GAME_NAME, name, ingredients })
+    : "";
+  const { title, shown } = searchTitle
+    ? { title: { absolute: searchTitle }, shown: searchTitle }
+    : fitTitle(
+      dish
+        ? t("dish.metaTitle", { name })
+        : crafted
+          ? t("dish.craftTitle", { name })
+          : entity.kind === "furniture" && entity.recipe
+            ? t("dish.getCraftTitle", { name })
+            : entity.kind === "furniture" || entity.kind === "clothing"
+              ? t("dish.getTitle", { name })
+              : neighborFacts
+                ? t("dish.neighborTitle", { name })
+                : entity.kind === "forage"
+                  ? t("dish.findTitle", { name })
+                  : `${name} (${kind})`,
+      gameName(locale),
+    );
   const href = entityHref(entity);
   const share = entityShare(entity.icon, name);
   return {

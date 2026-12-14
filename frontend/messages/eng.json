@@ -3026,6 +3026,7 @@
   },
   "dish": {
     "metaTitle": "{name} Recipe and Sell Price",
+    "searchTitle": "{game} {name} Recipe: {ingredients}",
     "metaLead": "{name} recipe: {ingredients}.",
     "craftTitle": "{name} (Where to Get It and Materials)",
     "getTitle": "{name}: How to Get",
