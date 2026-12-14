@@ -413,7 +413,11 @@
     "menuDiscord": "Discord",
     "footerDiscord": "Discord'a katıl",
     "footerSocial": "Miracle Parade'i takip et",
-    "footerSocialOn": "{network} üzerinde Miracle Parade"
+    "footerSocialOn": "{network} üzerinde Miracle Parade",
+    "footerGuides": "Popüler rehberler",
+    "footerArbor": "Luca Ağacı seviyeleri",
+    "footerVignettes": "Vinyetler",
+    "footerCodes": "Kodlar"
   },
   "notFound": {
     "metaTitle": "Sayfa bulunamadı",
@@ -2646,7 +2650,19 @@
     "treeNote": "Ağacının ulaştığı seviyeye dokun. Oraya kadar olan her şey işaretlenir.",
     "levelsNote": "Seviye numaraları oyuncuların sayma biçimini izler; bu, büyüme ağacının sırasından biraz farklıdır.",
     "guideLink": "Luca Ağacı seviyeleri rehberi",
-    "tableLink": "Luca Ağacı tablosu"
+    "tableLink": "Luca Ağacı tablosu",
+    "glance": "Bir bakışta",
+    "glanceLevels": "seviye",
+    "glanceLuca": "toplam {currency}",
+    "glanceFarmPlots": "tarla parseli",
+    "glanceNeighbors": "komşu yeri",
+    "glanceFruitSlots": "Luca Meyvesi yuvası",
+    "glanceLucasprouts": "geri gelen Lucasprout",
+    "byKind": "Türe göre açılanlar",
+    "byKindNote": "Seviye numaraları oyuncuların sayışına göredir. Bir seviyede iki ad varsa gezegenin kendi galaksisine ait olanı büyütür. Yükseltme başına parsel sayısı ve ücretsiz meyve yuvaları oyuncu bildirimlerinden gelir.",
+    "kindFruits": "Luca Meyveleri",
+    "kindEcology": "Çiçekli ağaçlar",
+    "levelShort": "Sv. {level}"
   },
   "recipeFinder": {
     "title": "Tarif bulucu",

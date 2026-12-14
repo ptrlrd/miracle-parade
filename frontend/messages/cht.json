@@ -413,7 +413,11 @@
     "menuDiscord": "Discord",
     "footerDiscord": "加入 Discord",
     "footerSocial": "追蹤 Miracle Parade",
-    "footerSocialOn": "Miracle Parade 的 {network}"
+    "footerSocialOn": "Miracle Parade 的 {network}",
+    "footerGuides": "熱門攻略",
+    "footerArbor": "露卡樹等級",
+    "footerVignettes": "小景",
+    "footerCodes": "兌換碼"
   },
   "notFound": {
     "metaTitle": "找不到頁面",
@@ -2646,7 +2650,19 @@
     "treeNote": "點一下你的露卡樹已達到的等級。在此之前的等級都會打勾。",
     "levelsNote": "等級編號依玩家的習慣計算，與成長樹的順序略有不同。",
     "guideLink": "露卡樹等級指南",
-    "tableLink": "露卡樹表格"
+    "tableLink": "露卡樹表格",
+    "glance": "一覽",
+    "glanceLevels": "級",
+    "glanceLuca": "共需{currency}",
+    "glanceFarmPlots": "農田地塊",
+    "glanceNeighbors": "住民名額",
+    "glanceFruitSlots": "露卡果實槽位",
+    "glanceLucasprouts": "返還露芽",
+    "byKind": "按類型解鎖",
+    "byKindNote": "等級編號依照玩家的計算方式。一個等級顯示兩個名稱時，你的星球會長出與其星系對應的那個。每次增加的農田數量與初始露卡果實槽位來自玩家回報。",
+    "kindFruits": "露卡果實",
+    "kindEcology": "花樹",
+    "levelShort": "Lv.{level}"
   },
   "recipeFinder": {
     "title": "配方查詢",

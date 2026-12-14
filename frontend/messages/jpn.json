@@ -483,7 +483,11 @@
     "menuDiscord": "Discord",
     "footerDiscord": "Discordに参加する",
     "footerSocial": "Miracle Parade をフォロー",
-    "footerSocialOn": "{network} の Miracle Parade"
+    "footerSocialOn": "{network} の Miracle Parade",
+    "footerGuides": "人気のガイド",
+    "footerArbor": "ルカの樹のレベル",
+    "footerVignettes": "ヴィネット",
+    "footerCodes": "交換コード"
   },
   "kinds": {
     "neighbor": "ご近所さん",
@@ -2880,7 +2884,19 @@
     "treeNote": "ルカの樹の現在のレベルをタップしてください。そこまでのレベルすべてにチェックが入ります。",
     "levelsNote": "レベルの番号はプレイヤーの数え方に合わせているため、成長ツリーの順番とは少し異なります。",
     "guideLink": "ルカの樹のレベルガイド",
-    "tableLink": "ルカの樹の一覧表"
+    "tableLink": "ルカの樹の一覧表",
+    "glance": "ひと目でわかる",
+    "glanceLevels": "レベル",
+    "glanceLuca": "{currency}の合計",
+    "glanceFarmPlots": "畑の区画",
+    "glanceNeighbors": "住民枠",
+    "glanceFruitSlots": "ルカの実の枠",
+    "glanceLucasprouts": "戻ってくるルカの芽",
+    "byKind": "種類別の解放",
+    "byKindNote": "レベル番号はプレイヤーの数え方に合わせています。名前が2つあるレベルでは、星系に合ったほうが育ちます。1回で増える畑の区画数と最初からあるルカの実の枠は、プレイヤーの報告によるものです。",
+    "kindFruits": "ルカの実",
+    "kindEcology": "花の木",
+    "levelShort": "Lv.{level}"
   },
   "recipeFinder": {
     "title": "レシピ検索",

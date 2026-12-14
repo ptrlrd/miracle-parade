@@ -413,7 +413,11 @@
     "menuDiscord": "Discord",
     "footerDiscord": "Entrar no Discord",
     "footerSocial": "Siga a Miracle Parade",
-    "footerSocialOn": "Miracle Parade no {network}"
+    "footerSocialOn": "Miracle Parade no {network}",
+    "footerGuides": "Guias populares",
+    "footerArbor": "Níveis da Árvore de Luca",
+    "footerVignettes": "Vinhetas",
+    "footerCodes": "Códigos de resgate"
   },
   "notFound": {
     "metaTitle": "Página não encontrada",
@@ -2646,7 +2650,19 @@
     "treeNote": "Toque no nível que a sua Árvore alcançou. Tudo até ele fica marcado.",
     "levelsNote": "Os números dos níveis seguem o jeito como os jogadores contam, que difere um pouco da ordem da árvore de crescimento.",
     "guideLink": "Guia de níveis da Árvore Luca",
-    "tableLink": "Tabela da Árvore Luca"
+    "tableLink": "Tabela da Árvore Luca",
+    "glance": "Num relance",
+    "glanceLevels": "níveis",
+    "glanceLuca": "{currency} no total",
+    "glanceFarmPlots": "lotes de cultivo",
+    "glanceNeighbors": "vagas de vizinhos",
+    "glanceFruitSlots": "espaços de fruta de Luca",
+    "glanceLucasprouts": "Brotos de Luca de volta",
+    "byKind": "Desbloqueios por tipo",
+    "byKindNote": "Os números de nível seguem a contagem dos jogadores. Quando um nível mostra dois nomes, seu planeta cultiva o da sua galáxia. Os lotes por melhoria e os espaços de fruta gratuitos são o que os jogadores relatam.",
+    "kindFruits": "Frutas de Luca",
+    "kindEcology": "Árvores floridas",
+    "levelShort": "Nv. {level}"
   },
   "recipeFinder": {
     "title": "Buscador de receitas",

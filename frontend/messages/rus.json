@@ -413,7 +413,11 @@
     "menuDiscord": "Discord",
     "footerDiscord": "Присоединиться к Discord",
     "footerSocial": "Подписаться на Miracle Parade",
-    "footerSocialOn": "Miracle Parade в {network}"
+    "footerSocialOn": "Miracle Parade в {network}",
+    "footerGuides": "Популярные гайды",
+    "footerArbor": "Уровни Древа Луки",
+    "footerVignettes": "Виньетки",
+    "footerCodes": "Коды"
   },
   "notFound": {
     "metaTitle": "Страница не найдена",
@@ -2646,7 +2650,19 @@
     "treeNote": "Нажмите на уровень, которого достигло ваше древо. Всё до него будет отмечено.",
     "levelsNote": "Номера уровней идут так, как их считают игроки, и немного отличаются от порядка дерева роста.",
     "guideLink": "Гайд по уровням Лука-древа",
-    "tableLink": "Таблица Лука-древа"
+    "tableLink": "Таблица Лука-древа",
+    "glance": "Коротко",
+    "glanceLevels": "уровней",
+    "glanceLuca": "{currency} всего",
+    "glanceFarmPlots": "грядок",
+    "glanceNeighbors": "мест для соседей",
+    "glanceFruitSlots": "слотов для плодов Луки",
+    "glanceLucasprouts": "Ростков Луки обратно",
+    "byKind": "Открытия по типам",
+    "byKindNote": "Номера уровней даны так, как их считают игроки. Если у уровня два названия, на вашей планете вырастет то, что подходит её галактике. Число грядок за улучшение и бесплатные слоты для плодов взяты из отчётов игроков.",
+    "kindFruits": "Плоды Луки",
+    "kindEcology": "Цветущие деревья",
+    "levelShort": "Ур. {level}"
   },
   "recipeFinder": {
     "title": "Поиск рецептов",

@@ -9,6 +9,11 @@ import { COMMUNITY_NAV } from "./nav";
 import { useShellStrings } from "./strings";
 
 const SOCIAL_ICON = { X: XIcon, Instagram: InstagramIcon, TikTok: TikTokIcon, YouTube: YouTubeIcon };
+const POPULAR_GUIDES = [
+  { href: "/guides/luca-arbor-levels", label: "footerArbor" },
+  { href: "/guides/vignettes", label: "footerVignettes" },
+  { href: "/guides/redeem-codes", label: "footerCodes" },
+] as const;
 
 export default function Footer() {
   const t = useTranslations();
@@ -58,6 +63,17 @@ export default function Footer() {
           <li className="empty:hidden">
             <InstallLink className="link inline-flex min-h-9 items-center" />
           </li>
+        </ul>
+      </nav>
+      <nav aria-label={t("shell.footerGuides")}>
+        <ul className="flex flex-wrap justify-center gap-x-5 gap-y-1">
+          {POPULAR_GUIDES.map((guide) => (
+            <li key={guide.href}>
+              <Link href={guide.href} className="link inline-flex min-h-9 items-center">
+                {t(`shell.${guide.label}`)}
+              </Link>
+            </li>
+          ))}
         </ul>
       </nav>
       <ul aria-label={t("shell.footerSocial")} className="mt-1 flex items-center justify-center gap-3">

@@ -413,7 +413,11 @@
     "menuDiscord": "Discord",
     "footerDiscord": "Rejoindre le Discord",
     "footerSocial": "Suivre Miracle Parade",
-    "footerSocialOn": "Miracle Parade sur {network}"
+    "footerSocialOn": "Miracle Parade sur {network}",
+    "footerGuides": "Guides populaires",
+    "footerArbor": "Niveaux de l'Arbre de Luca",
+    "footerVignettes": "Vignettes",
+    "footerCodes": "Codes à échanger"
   },
   "notFound": {
     "metaTitle": "Page introuvable",
@@ -2646,7 +2650,19 @@
     "treeNote": "Touche le niveau atteint par ton Arbre. Tout ce qui précède est coché.",
     "levelsNote": "Les numéros de niveau suivent la façon dont les joueurs les comptent, ce qui diffère un peu de l'ordre de l'arbre de croissance.",
     "guideLink": "Guide des niveaux de l'Arbre de Luca",
-    "tableLink": "Tableau de l'Arbre de Luca"
+    "tableLink": "Tableau de l'Arbre de Luca",
+    "glance": "En un coup d'œil",
+    "glanceLevels": "niveaux",
+    "glanceLuca": "{currency} au total",
+    "glanceFarmPlots": "parcelles",
+    "glanceNeighbors": "places de voisins",
+    "glanceFruitSlots": "emplacements de fruits de Luca",
+    "glanceLucasprouts": "bourgeons de Luca rendus",
+    "byKind": "Déblocages par type",
+    "byKindNote": "Les numéros de niveau suivent le compte des joueurs. Quand un niveau affiche deux noms, votre planète fait pousser celui de sa galaxie. Le nombre de parcelles par amélioration et les emplacements de fruits offerts viennent des joueurs.",
+    "kindFruits": "Fruits de Luca",
+    "kindEcology": "Arbres en fleurs",
+    "levelShort": "Niv. {level}"
   },
   "recipeFinder": {
     "title": "Recherche de recettes",
