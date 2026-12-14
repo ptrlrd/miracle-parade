@@ -1979,7 +1979,10 @@
       "banner": "バナー",
       "season": "季節",
       "market": "マーケット",
-      "reset": "リセット"
+      "reset": "リセット",
+      "event": "イベント",
+      "web": "Webイベント",
+      "creation": "クリエイトイベント"
     },
     "phase": {
       "ends": "終了まで",
@@ -1999,7 +2002,25 @@
     "localNote": "時刻はお使いの端末のタイムゾーンで表示されます。リセット、季節、マーケットの期間は、上で選んだゲームサーバーに合わせています。",
     "birthdaysTitle": "今後{days}日間の誕生日",
     "birthdaysNone": "今後{days}日間に誕生日を迎えるご近所さんはいません。",
-    "birthdaysAll": "カレンダーですべての誕生日を見る"
+    "birthdaysAll": "カレンダーですべての誕生日を見る",
+    "timelineTitle": "タイムライン",
+    "timelineNote": "HoYoverse公式のお知らせにあるイベント、今のシーズン、星海の呼び舟を、あなたのタイムゾーンで表示します。スマホでは横にスクロールできます。",
+    "today": "今日",
+    "eventsTitle": "イベント",
+    "phaseTag": {
+      "live": "開催中",
+      "upcoming": "開催予定",
+      "ended": "終了"
+    },
+    "fromDate": "{date}から",
+    "untilDate": "{date}まで",
+    "startsIn": "開始まで{left}",
+    "endsIn": "終了まで{left}",
+    "ended": "終了",
+    "untilClaimed": "報酬をすべて受け取るまで",
+    "stageNow": "{stage}・{left}",
+    "officialNotice": "公式のお知らせ",
+    "eventsNote": "日付はゲーム内の時間（UTC+8）です。カウントダウンはあなたの時計で表示します。"
   },
   "consent": {
     "label": "アクセス解析の設定",

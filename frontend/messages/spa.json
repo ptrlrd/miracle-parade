@@ -1746,7 +1746,10 @@
       "banner": "Banner",
       "season": "Temporada",
       "market": "Mercado",
-      "reset": "Reinicio"
+      "reset": "Reinicio",
+      "event": "Evento",
+      "web": "Evento web",
+      "creation": "Evento de creación"
     },
     "phase": {
       "ends": "Termina en",
@@ -1766,7 +1769,25 @@
     "localNote": "Las horas se muestran en la zona horaria de tu dispositivo. Los reinicios, las temporadas y los periodos del mercado siguen el servidor del juego que elijas arriba.",
     "birthdaysTitle": "Cumpleaños en los próximos {days} días",
     "birthdaysNone": "Ningún vecino cumple años en los próximos {days} días.",
-    "birthdaysAll": "Todos los cumpleaños en el calendario"
+    "birthdaysAll": "Todos los cumpleaños en el calendario",
+    "timelineTitle": "Cronología",
+    "timelineNote": "Eventos de los avisos oficiales de HoYoverse, la temporada actual y los banners de la Llamada estelar, en tu zona horaria. Desliza de lado en el móvil.",
+    "today": "Hoy",
+    "eventsTitle": "Eventos",
+    "phaseTag": {
+      "live": "En curso",
+      "upcoming": "Próximamente",
+      "ended": "Terminado"
+    },
+    "fromDate": "Desde el {date}",
+    "untilDate": "Hasta el {date}",
+    "startsIn": "Empieza en {left}",
+    "endsIn": "Termina en {left}",
+    "ended": "Terminado",
+    "untilClaimed": "Hasta que reclames todas las recompensas",
+    "stageNow": "{stage} · {left}",
+    "officialNotice": "Aviso oficial",
+    "eventsNote": "Las fechas son las del juego, en UTC+8. Las cuentas atrás usan tu reloj."
   },
   "consent": {
     "label": "Preferencia de analíticas",

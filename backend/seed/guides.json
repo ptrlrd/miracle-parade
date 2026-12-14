@@ -420,6 +420,166 @@
           ]
         }
       ]
+    },
+    "events": {
+      "title": {
+        "eng": "Events",
+        "jpn": "イベント"
+      },
+      "intro": {
+        "eng": "In-game and web events from HoYoverse's official notices, with their dates and rewards.",
+        "jpn": "HoYoverse公式のお知らせにあるゲーム内・Webイベントの期間と報酬。"
+      },
+      "sections": [
+        {
+          "id": "events",
+          "title": {
+            "eng": "Events",
+            "jpn": "イベント"
+          },
+          "columns": [
+            {
+              "key": "name",
+              "type": "text",
+              "label": {
+                "eng": "Event",
+                "jpn": "イベント"
+              }
+            },
+            {
+              "key": "when",
+              "type": "text",
+              "label": {
+                "eng": "When",
+                "jpn": "期間"
+              }
+            },
+            {
+              "key": "rewards",
+              "type": "text",
+              "label": {
+                "eng": "Rewards",
+                "jpn": "報酬"
+              }
+            }
+          ],
+          "rows": [
+            {
+              "id": "launch-a-planet",
+              "name": {
+                "eng": "Launch a Planet",
+                "jpn": "キミの星を打ち上げよう"
+              },
+              "kind": "web",
+              "start": "2026-11-01",
+              "end": "2026-11-30T23:59:00+08:00",
+              "rewards": {
+                "eng": "Lucasprouts and other in-game rewards for drawing a planet on the event website, plus a draw for a star-naming gift pack.",
+                "jpn": "イベントサイトで星を描くと「ルカの芽」などのゲーム内報酬。星の命名ギフトパックの抽選も。"
+              },
+              "href": "https://planet.hoyoverse.com/en-us/news?detail=167105",
+              "when": {
+                "eng": "From 2026-11-01 to 2026-11-30",
+                "jpn": "2026-11-01から2026-11-30まで"
+              }
+            },
+            {
+              "id": "a-letter-to-planet-tenders",
+              "name": {
+                "eng": "A Letter to Planet Tenders",
+                "jpn": "ホシミビトへの手紙"
+              },
+              "kind": "event",
+              "start": "2026-12-04",
+              "end": "2027-01-03T05:59:59+08:00",
+              "rewards": {
+                "eng": "Pre-registration rewards: Sproutling Outfit, Bazaar Jellies ×100, Bestie Star-Light, Red Star Firework ×2, Sweet Special ×2 and Blissful Floral & Fruit Tea ×2. Unclaimed rewards move to the PuffPost Box.",
+                "jpn": "事前登録報酬：星の苗セット、マーケットゼリー×100、星空ペンライト、赤い星の花火×2、激甘ドリンク×2、お日様フラワーティー×2。未受け取りの報酬はパフポストへ。"
+              },
+              "href": "https://planet.hoyoverse.com/en-us/news?detail=167634",
+              "when": {
+                "eng": "From 2026-12-04 to 2027-01-03",
+                "jpn": "2026-12-04から2027-01-03まで"
+              }
+            },
+            {
+              "id": "seven-cups-of-tea",
+              "name": {
+                "eng": "Seven Cups of Tea Beneath the Boughs",
+                "jpn": "樹の下でお茶を7杯"
+              },
+              "kind": "event",
+              "start": "2026-12-04",
+              "untilClaimed": "yes",
+              "rewards": {
+                "eng": "Log in on 7 days for 10 Curio Sea Whistles, plus daily check-in rewards.",
+                "jpn": "累計7日ログインでキュリオの海笛×10。毎日のログインボーナスも。"
+              },
+              "href": "https://planet.hoyoverse.com/en-us/news?detail=167612",
+              "when": {
+                "eng": "From 2026-12-04, until you claim every reward",
+                "jpn": "2026-12-04から（報酬をすべて受け取るまで）"
+              }
+            },
+            {
+              "id": "planet-growth-rewards",
+              "name": {
+                "eng": "Planet Growth Rewards",
+                "jpn": "惑星栽培成長ギフト"
+              },
+              "kind": "event",
+              "start": "2026-12-04",
+              "untilClaimed": "yes",
+              "rewards": {
+                "eng": "Rewards at set Luca Arbor levels, 10 Sea Whistles in all by level 30.",
+                "jpn": "ルカの樹の指定レベルで報酬。レベル30までに海笛が合計10個。"
+              },
+              "href": "https://planet.hoyoverse.com/en-us/news?detail=167611",
+              "when": {
+                "eng": "From 2026-12-04, until you claim every reward",
+                "jpn": "2026-12-04から（報酬をすべて受け取るまで）"
+              }
+            },
+            {
+              "id": "season-of-snowfall-creation-event",
+              "name": {
+                "eng": "Seasonal Creation Event: Season of Snowfall",
+                "jpn": "四季を彩るクリエイティブフェス：雪見シーズン"
+              },
+              "kind": "creation",
+              "start": "2026-12-04",
+              "end": "2027-01-31",
+              "rewards": {
+                "eng": "Cash prizes, in-game rewards and official merchandise for winter planets, fan art, videos and posts.",
+                "jpn": "冬の星やファンアート、動画、投稿に賞金・ゲーム内アイテム・公式グッズ。"
+              },
+              "href": "https://planet.hoyoverse.com/en-us/news?detail=167638",
+              "stages": [
+                {
+                  "name": {
+                    "eng": "Judging",
+                    "jpn": "審査"
+                  },
+                  "start": "2027-02-01",
+                  "end": "2027-02-21"
+                },
+                {
+                  "name": {
+                    "eng": "Results",
+                    "jpn": "結果発表"
+                  },
+                  "start": "2027-02-22",
+                  "end": "2027-03-01"
+                }
+              ],
+              "when": {
+                "eng": "From 2026-12-04 to 2027-01-31",
+                "jpn": "2026-12-04から2027-01-31まで"
+              }
+            }
+          ]
+        }
+      ]
     }
   }
 }

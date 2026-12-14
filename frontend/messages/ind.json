@@ -1746,7 +1746,10 @@
       "banner": "Banner",
       "season": "Musim",
       "market": "Pasar",
-      "reset": "Reset"
+      "reset": "Reset",
+      "event": "Event",
+      "web": "Event web",
+      "creation": "Event kreasi"
     },
     "phase": {
       "ends": "Berakhir dalam",
@@ -1766,7 +1769,25 @@
     "localNote": "Waktu ditampilkan dalam zona waktu perangkatmu. Reset, musim, dan periode pasar mengikuti server game yang kamu pilih di atas.",
     "birthdaysTitle": "Ulang tahun dalam {days} hari ke depan",
     "birthdaysNone": "Tidak ada Tetangga yang berulang tahun dalam {days} hari ke depan.",
-    "birthdaysAll": "Semua ulang tahun di kalender"
+    "birthdaysAll": "Semua ulang tahun di kalender",
+    "timelineTitle": "Linimasa",
+    "timelineNote": "Event dari pengumuman resmi HoYoverse, musim saat ini, dan banner Starsea Call, dalam zona waktumu. Geser ke samping di ponsel.",
+    "today": "Hari ini",
+    "eventsTitle": "Event",
+    "phaseTag": {
+      "live": "Berlangsung",
+      "upcoming": "Segera",
+      "ended": "Berakhir"
+    },
+    "fromDate": "Mulai {date}",
+    "untilDate": "Sampai {date}",
+    "startsIn": "Mulai dalam {left}",
+    "endsIn": "Berakhir dalam {left}",
+    "ended": "Berakhir",
+    "untilClaimed": "Sampai kamu klaim semua hadiah",
+    "stageNow": "{stage} · {left}",
+    "officialNotice": "Pengumuman resmi",
+    "eventsNote": "Tanggal mengikuti waktu game, UTC+8. Hitung mundur memakai jam kamu."
   },
   "consent": {
     "label": "Pilihan analitik",

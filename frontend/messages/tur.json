@@ -1746,7 +1746,10 @@
       "banner": "Etkinlik havuzu",
       "season": "Mevsim",
       "market": "Pazar",
-      "reset": "Sıfırlama"
+      "reset": "Sıfırlama",
+      "event": "Etkinlik",
+      "web": "Web etkinliği",
+      "creation": "Yaratım etkinliği"
     },
     "phase": {
       "ends": "Bitmesine",
@@ -1766,7 +1769,25 @@
     "localNote": "Saatler cihazının saat diliminde gösterilir. Sıfırlamalar, mevsimler ve pazar dönemleri yukarıda seçtiğin oyun sunucusuna göredir.",
     "birthdaysTitle": "Önümüzdeki {days} gündeki doğum günleri",
     "birthdaysNone": "Önümüzdeki {days} gün içinde doğum günü olan komşu yok.",
-    "birthdaysAll": "Takvimdeki tüm doğum günleri"
+    "birthdaysAll": "Takvimdeki tüm doğum günleri",
+    "timelineTitle": "Zaman çizelgesi",
+    "timelineNote": "HoYoverse'ün resmî duyurularındaki etkinlikler, mevcut sezon ve Yıldız Denizi Çağrısı afişleri, kendi saat diliminde. Telefonda yana kaydır.",
+    "today": "Bugün",
+    "eventsTitle": "Etkinlikler",
+    "phaseTag": {
+      "live": "Sürüyor",
+      "upcoming": "Yakında",
+      "ended": "Bitti"
+    },
+    "fromDate": "{date} itibarıyla",
+    "untilDate": "{date} tarihine kadar",
+    "startsIn": "{left} sonra başlıyor",
+    "endsIn": "{left} sonra bitiyor",
+    "ended": "Bitti",
+    "untilClaimed": "Tüm ödülleri alana dek",
+    "stageNow": "{stage} · {left}",
+    "officialNotice": "Resmî duyuru",
+    "eventsNote": "Tarihler oyunun saatine göredir, UTC+8. Geri sayımlar senin saatini kullanır."
   },
   "consent": {
     "label": "Analiz tercihi",

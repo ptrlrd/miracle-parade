@@ -1746,7 +1746,10 @@
       "banner": "Chamado",
       "season": "Estação",
       "market": "Mercado",
-      "reset": "Reinício"
+      "reset": "Reinício",
+      "event": "Evento",
+      "web": "Evento web",
+      "creation": "Evento de criação"
     },
     "phase": {
       "ends": "Termina em",
@@ -1766,7 +1769,25 @@
     "localNote": "Os horários aparecem no fuso horário do seu dispositivo. Reinícios, estações e períodos do mercado seguem o servidor do jogo que você escolher acima.",
     "birthdaysTitle": "Aniversários nos próximos {days} dias",
     "birthdaysNone": "Nenhum vizinho faz aniversário nos próximos {days} dias.",
-    "birthdaysAll": "Todos os aniversários no calendário"
+    "birthdaysAll": "Todos os aniversários no calendário",
+    "timelineTitle": "Linha do tempo",
+    "timelineNote": "Eventos dos avisos oficiais da HoYoverse, a temporada atual e os banners do Chamado do Mar Estelar, no seu fuso horário. Deslize para o lado no celular.",
+    "today": "Hoje",
+    "eventsTitle": "Eventos",
+    "phaseTag": {
+      "live": "Ativo",
+      "upcoming": "Em breve",
+      "ended": "Encerrado"
+    },
+    "fromDate": "A partir de {date}",
+    "untilDate": "Até {date}",
+    "startsIn": "Começa em {left}",
+    "endsIn": "Termina em {left}",
+    "ended": "Encerrado",
+    "untilClaimed": "Até você resgatar todas as recompensas",
+    "stageNow": "{stage} · {left}",
+    "officialNotice": "Aviso oficial",
+    "eventsNote": "As datas são as do jogo, em UTC+8. As contagens regressivas usam o seu relógio."
   },
   "consent": {
     "label": "Escolha sobre estatísticas",
