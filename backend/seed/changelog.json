@@ -4,6 +4,13 @@
   "datasets": {
     "site-changes": [
       {
+        "date": "2026-12-14",
+        "title": {
+          "eng": "New guide: How to Optimize Your Planet, a fish and bug farm layout with square-by-square plan diagrams"
+        },
+        "href": "/guides/how-to-optimize-your-planet"
+      },
+      {
         "date": "2026-12-13",
         "title": {
           "eng": "Home page Tools now lists every tool, led by Daily tracker, Flower breeding, Gift finder and Discord bot"
