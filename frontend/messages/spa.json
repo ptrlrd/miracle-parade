@@ -1880,7 +1880,6 @@
     "birthdaysNone": "Ningún vecino cumple años en los próximos {days} días.",
     "birthdaysAll": "Todos los cumpleaños en el calendario",
     "timelineTitle": "Cronología",
-    "timelineNote": "Eventos de los avisos oficiales de HoYoverse, la temporada actual y los banners de la Llamada estelar, en tu zona horaria. Desliza de lado en el móvil.",
     "today": "Hoy",
     "eventsTitle": "Eventos",
     "phaseTag": {
@@ -1896,7 +1895,10 @@
     "untilClaimed": "Hasta que reclames todas las recompensas",
     "stageNow": "{stage} · {left}",
     "officialNotice": "Aviso oficial",
-    "eventsNote": "Las fechas son las del juego, en UTC+8. Las cuentas atrás usan tu reloj."
+    "eventsNote": "Las fechas son las del juego, en UTC+8. Las cuentas atrás usan tu reloj.",
+    "timelineAbout": "Eventos de los avisos oficiales de HoYoverse, la temporada actual y los banners de la Llamada estelar, en tu zona horaria.",
+    "scrollHint": "Desliza de lado para ver más.",
+    "endedList": "Terminados:"
   },
   "consent": {
     "label": "Preferencia de analíticas",

@@ -2113,7 +2113,6 @@
     "birthdaysNone": "今後{days}日間に誕生日を迎えるご近所さんはいません。",
     "birthdaysAll": "カレンダーですべての誕生日を見る",
     "timelineTitle": "タイムライン",
-    "timelineNote": "HoYoverse公式のお知らせにあるイベント、今のシーズン、星海の呼び舟を、あなたのタイムゾーンで表示します。スマホでは横にスクロールできます。",
     "today": "今日",
     "eventsTitle": "イベント",
     "phaseTag": {
@@ -2129,7 +2128,10 @@
     "untilClaimed": "報酬をすべて受け取るまで",
     "stageNow": "{stage}・{left}",
     "officialNotice": "公式のお知らせ",
-    "eventsNote": "日付はゲーム内の時間（UTC+8）です。カウントダウンはあなたの時計で表示します。"
+    "eventsNote": "日付はゲーム内の時間（UTC+8）です。カウントダウンはあなたの時計で表示します。",
+    "timelineAbout": "HoYoverse公式のお知らせにあるイベント、今のシーズン、星海の呼び舟を、あなたのタイムゾーンで表示します。",
+    "scrollHint": "横にスクロールすると続きが見られます。",
+    "endedList": "終了："
   },
   "consent": {
     "label": "アクセス解析の設定",

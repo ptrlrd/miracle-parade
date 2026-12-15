@@ -1880,7 +1880,6 @@
     "birthdaysNone": "Önümüzdeki {days} gün içinde doğum günü olan komşu yok.",
     "birthdaysAll": "Takvimdeki tüm doğum günleri",
     "timelineTitle": "Zaman çizelgesi",
-    "timelineNote": "HoYoverse'ün resmî duyurularındaki etkinlikler, mevcut sezon ve Yıldız Denizi Çağrısı afişleri, kendi saat diliminde. Telefonda yana kaydır.",
     "today": "Bugün",
     "eventsTitle": "Etkinlikler",
     "phaseTag": {
@@ -1896,7 +1895,10 @@
     "untilClaimed": "Tüm ödülleri alana dek",
     "stageNow": "{stage} · {left}",
     "officialNotice": "Resmî duyuru",
-    "eventsNote": "Tarihler oyunun saatine göredir, UTC+8. Geri sayımlar senin saatini kullanır."
+    "eventsNote": "Tarihler oyunun saatine göredir, UTC+8. Geri sayımlar senin saatini kullanır.",
+    "timelineAbout": "HoYoverse'ün resmî duyurularındaki etkinlikler, mevcut sezon ve Yıldız Denizi Çağrısı afişleri, kendi saat diliminde.",
+    "scrollHint": "Daha fazlası için yana kaydır.",
+    "endedList": "Sona erenler:"
   },
   "consent": {
     "label": "Analiz tercihi",

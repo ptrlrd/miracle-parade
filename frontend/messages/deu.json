@@ -1880,7 +1880,6 @@
     "birthdaysNone": "In den nächsten {days} Tagen hat kein Nachbar Geburtstag.",
     "birthdaysAll": "Alle Geburtstage im Kalender",
     "timelineTitle": "Zeitleiste",
-    "timelineNote": "Events aus den offiziellen HoYoverse-Mitteilungen, die aktuelle Saison und Banner vom Ruf des Sternenmeers in deiner Zeitzone. Auf dem Handy seitlich scrollen.",
     "today": "Heute",
     "eventsTitle": "Events",
     "phaseTag": {
@@ -1896,7 +1895,10 @@
     "untilClaimed": "Bis du alle Belohnungen abgeholt hast",
     "stageNow": "{stage} · {left}",
     "officialNotice": "Offizielle Mitteilung",
-    "eventsNote": "Die Daten sind Spielzeit in UTC+8. Countdowns folgen deiner Uhr."
+    "eventsNote": "Die Daten sind Spielzeit in UTC+8. Countdowns folgen deiner Uhr.",
+    "timelineAbout": "Events aus den offiziellen HoYoverse-Mitteilungen, die aktuelle Saison und Banner vom Ruf des Sternenmeers in deiner Zeitzone.",
+    "scrollHint": "Seitlich scrollen für mehr.",
+    "endedList": "Beendet:"
   },
   "consent": {
     "label": "Analyse-Einstellung",

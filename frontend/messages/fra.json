@@ -1880,7 +1880,6 @@
     "birthdaysNone": "Aucun voisin ne fête son anniversaire dans les {days} prochains jours.",
     "birthdaysAll": "Tous les anniversaires dans le calendrier",
     "timelineTitle": "Chronologie",
-    "timelineNote": "Les événements des annonces officielles de HoYoverse, la saison en cours et les bannières de l'Appel stellaire, à votre heure. Faites défiler sur téléphone.",
     "today": "Aujourd'hui",
     "eventsTitle": "Événements",
     "phaseTag": {
@@ -1896,7 +1895,10 @@
     "untilClaimed": "Jusqu'à ce que vous ayez tout récupéré",
     "stageNow": "{stage} · {left}",
     "officialNotice": "Annonce officielle",
-    "eventsNote": "Les dates sont celles du jeu, en UTC+8. Les comptes à rebours suivent votre horloge."
+    "eventsNote": "Les dates sont celles du jeu, en UTC+8. Les comptes à rebours suivent votre horloge.",
+    "timelineAbout": "Les événements des annonces officielles de HoYoverse, la saison en cours et les bannières de l'Appel stellaire, à votre heure.",
+    "scrollHint": "Faites défiler sur le côté pour en voir plus.",
+    "endedList": "Terminés :"
   },
   "consent": {
     "label": "Choix pour les statistiques",

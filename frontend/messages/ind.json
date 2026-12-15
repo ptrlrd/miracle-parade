@@ -1880,7 +1880,6 @@
     "birthdaysNone": "Tidak ada Tetangga yang berulang tahun dalam {days} hari ke depan.",
     "birthdaysAll": "Semua ulang tahun di kalender",
     "timelineTitle": "Linimasa",
-    "timelineNote": "Event dari pengumuman resmi HoYoverse, musim saat ini, dan banner Starsea Call, dalam zona waktumu. Geser ke samping di ponsel.",
     "today": "Hari ini",
     "eventsTitle": "Event",
     "phaseTag": {
@@ -1896,7 +1895,10 @@
     "untilClaimed": "Sampai kamu klaim semua hadiah",
     "stageNow": "{stage} · {left}",
     "officialNotice": "Pengumuman resmi",
-    "eventsNote": "Tanggal mengikuti waktu game, UTC+8. Hitung mundur memakai jam kamu."
+    "eventsNote": "Tanggal mengikuti waktu game, UTC+8. Hitung mundur memakai jam kamu.",
+    "timelineAbout": "Event dari pengumuman resmi HoYoverse, musim saat ini, dan banner Starsea Call, dalam zona waktumu.",
+    "scrollHint": "Geser ke samping untuk melihat lebih banyak.",
+    "endedList": "Sudah berakhir:"
   },
   "consent": {
     "label": "Pilihan analitik",

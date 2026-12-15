@@ -1880,7 +1880,6 @@
     "birthdaysNone": "Nessun vicino compie gli anni nei prossimi {days} giorni.",
     "birthdaysAll": "Tutti i compleanni nel calendario",
     "timelineTitle": "Cronologia",
-    "timelineNote": "Eventi dagli avvisi ufficiali di HoYoverse, la stagione in corso e i banner del Richiamo del Mare Stellare, nel tuo fuso orario. Scorri di lato sul telefono.",
     "today": "Oggi",
     "eventsTitle": "Eventi",
     "phaseTag": {
@@ -1896,7 +1895,10 @@
     "untilClaimed": "Finché non riscuoti tutte le ricompense",
     "stageNow": "{stage} · {left}",
     "officialNotice": "Avviso ufficiale",
-    "eventsNote": "Le date sono quelle del gioco, in UTC+8. I conti alla rovescia usano il tuo orologio."
+    "eventsNote": "Le date sono quelle del gioco, in UTC+8. I conti alla rovescia usano il tuo orologio.",
+    "timelineAbout": "Eventi dagli avvisi ufficiali di HoYoverse, la stagione in corso e i banner del Richiamo del Mare Stellare, nel tuo fuso orario.",
+    "scrollHint": "Scorri di lato per vedere altro.",
+    "endedList": "Terminati:"
   },
   "consent": {
     "label": "Scelta sulle statistiche",

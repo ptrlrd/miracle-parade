@@ -1880,7 +1880,6 @@
     "birthdaysNone": "Không có hàng xóm nào có sinh nhật trong {days} ngày tới.",
     "birthdaysAll": "Mọi sinh nhật trên lịch",
     "timelineTitle": "Dòng thời gian",
-    "timelineNote": "Sự kiện từ thông báo chính thức của HoYoverse, mùa hiện tại và banner Gọi Thuyền, theo múi giờ của bạn. Trên điện thoại hãy vuốt ngang.",
     "today": "Hôm nay",
     "eventsTitle": "Sự kiện",
     "phaseTag": {
@@ -1896,7 +1895,10 @@
     "untilClaimed": "Đến khi bạn nhận hết phần thưởng",
     "stageNow": "{stage} · {left}",
     "officialNotice": "Thông báo chính thức",
-    "eventsNote": "Ngày theo giờ trong game, UTC+8. Đếm ngược theo đồng hồ của bạn."
+    "eventsNote": "Ngày theo giờ trong game, UTC+8. Đếm ngược theo đồng hồ của bạn.",
+    "timelineAbout": "Sự kiện từ thông báo chính thức của HoYoverse, mùa hiện tại và banner Gọi Thuyền, theo múi giờ của bạn.",
+    "scrollHint": "Vuốt ngang để xem thêm.",
+    "endedList": "Đã kết thúc:"
   },
   "consent": {
     "label": "Lựa chọn về phân tích",

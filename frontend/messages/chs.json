@@ -1880,7 +1880,6 @@
     "birthdaysNone": "未来 {days} 天内没有友邻过生日。",
     "birthdaysAll": "在日历上查看全部生日",
     "timelineTitle": "时间线",
-    "timelineNote": "来自 HoYoverse 官方公告的活动、当前季节和星海唤舟，以你的时区显示。手机上可左右滑动。",
     "today": "今天",
     "eventsTitle": "活动",
     "phaseTag": {
@@ -1896,7 +1895,10 @@
     "untilClaimed": "领取全部奖励前一直开放",
     "stageNow": "{stage} · {left}",
     "officialNotice": "官方公告",
-    "eventsNote": "日期为游戏时间（UTC+8）。倒计时按你的时钟显示。"
+    "eventsNote": "日期为游戏时间（UTC+8）。倒计时按你的时钟显示。",
+    "timelineAbout": "来自 HoYoverse 官方公告的活动、当前季节和星海唤舟，以你的时区显示。",
+    "scrollHint": "左右滑动查看更多。",
+    "endedList": "已结束："
   },
   "consent": {
     "label": "统计分析选项",

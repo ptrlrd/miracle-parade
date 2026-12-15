@@ -1880,7 +1880,6 @@
     "birthdaysNone": "Nenhum vizinho faz aniversário nos próximos {days} dias.",
     "birthdaysAll": "Todos os aniversários no calendário",
     "timelineTitle": "Linha do tempo",
-    "timelineNote": "Eventos dos avisos oficiais da HoYoverse, a temporada atual e os banners do Chamado do Mar Estelar, no seu fuso horário. Deslize para o lado no celular.",
     "today": "Hoje",
     "eventsTitle": "Eventos",
     "phaseTag": {
@@ -1896,7 +1895,10 @@
     "untilClaimed": "Até você resgatar todas as recompensas",
     "stageNow": "{stage} · {left}",
     "officialNotice": "Aviso oficial",
-    "eventsNote": "As datas são as do jogo, em UTC+8. As contagens regressivas usam o seu relógio."
+    "eventsNote": "As datas são as do jogo, em UTC+8. As contagens regressivas usam o seu relógio.",
+    "timelineAbout": "Eventos dos avisos oficiais da HoYoverse, a temporada atual e os banners do Chamado do Mar Estelar, no seu fuso horário.",
+    "scrollHint": "Deslize para o lado para ver mais.",
+    "endedList": "Encerrados:"
   },
   "consent": {
     "label": "Escolha sobre estatísticas",

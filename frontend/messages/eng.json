@@ -2128,7 +2128,6 @@
     "birthdaysNone": "No neighbor has a birthday in the next {days} days.",
     "birthdaysAll": "All birthdays on the calendar",
     "timelineTitle": "Timeline",
-    "timelineNote": "Events from HoYoverse's official notices, the current season and Starsea Call banners, in your own time zone. Scroll sideways on a phone.",
     "today": "Today",
     "eventsTitle": "Events",
     "phaseTag": {
@@ -2144,7 +2143,10 @@
     "untilClaimed": "Until you claim every reward",
     "stageNow": "{stage} · {left}",
     "officialNotice": "Official notice",
-    "eventsNote": "Dates are the game's own, in UTC+8. Countdowns use your clock."
+    "eventsNote": "Dates are the game's own, in UTC+8. Countdowns use your clock.",
+    "timelineAbout": "Events from HoYoverse's official notices, the current season and Starsea Call banners, in your own time zone.",
+    "scrollHint": "Scroll sideways to see more.",
+    "endedList": "Ended:"
   },
   "consent": {
     "label": "Analytics choice",
