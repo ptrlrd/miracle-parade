@@ -149,7 +149,7 @@ export function LovesRow({ title, entities, locale }: { title: string; entities:
   return (
     <div className="mt-3">
       <p className="infobox-sub mt-0!">{title}</p>
-      <ul className={cn("mt-2 grid gap-x-1.5 gap-y-2", wide ? "grid-cols-2" : "grid-cols-4")}>
+      <ul className={cn("mt-2 grid gap-x-1.5 gap-y-2", wide ? "grid-cols-[repeat(auto-fill,minmax(9.5rem,1fr))]" : "grid-cols-4")}>
         {entities.map((entity, index) => {
           const name = names[index];
           return (
@@ -158,8 +158,8 @@ export function LovesRow({ title, entities, locale }: { title: string; entities:
                 <Link
                   href={entityHref(entity)}
                   className={cn(
-                    "flex items-center gap-1 text-micro leading-tight font-extrabold text-ink hover:text-section-text",
-                    wide ? "min-h-12 flex-row gap-2 text-left" : "flex-col text-center",
+                    "flex items-center gap-1 leading-tight font-extrabold text-ink hover:text-section-text",
+                    wide ? "min-h-12 flex-row gap-2.5 text-left text-fine" : "flex-col text-center text-micro",
                   )}
                 >
                   <IconTile entity={artSource(entity)} size="md" className="shrink-0" />
