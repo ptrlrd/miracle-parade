@@ -2123,7 +2123,8 @@
       "cost": "Gasto em",
       "parent": "Gera por cruzamento",
       "vignette": "Peça de Recanto"
-    }
+    },
+    "countOf": "{shown} de {total} resultados"
   },
   "bondQuests": {
     "title": "Tarefas de Afinidade e pedidos",

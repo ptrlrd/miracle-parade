@@ -2123,7 +2123,8 @@
       "cost": "Bezahlt für",
       "parent": "Kreuzt sich zu",
       "vignette": "Teil einer Szene"
-    }
+    },
+    "countOf": "{shown} von {total} Treffern"
   },
   "bondQuests": {
     "title": "Vertrautheitsaufträge und Bitten",

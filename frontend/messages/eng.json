@@ -2371,7 +2371,8 @@
       "cost": "Spent on",
       "parent": "Breeds into",
       "vignette": "Vignette piece"
-    }
+    },
+    "countOf": "{shown} of {total} matches"
   },
   "bondQuests": {
     "title": "Bond quests and requests",

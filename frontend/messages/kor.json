@@ -2123,7 +2123,8 @@
       "cost": "교환에 쓰임",
       "parent": "교배 결과",
       "vignette": "보금자리 구성품"
-    }
+    },
+    "countOf": "{total}개 중 {shown}개 일치"
   },
   "bondQuests": {
     "title": "친밀도 임무와 부탁",

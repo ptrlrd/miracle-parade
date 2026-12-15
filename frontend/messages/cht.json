@@ -2123,7 +2123,8 @@
       "cost": "可用來兌換",
       "parent": "可培育出",
       "vignette": "小棲地組件"
-    }
+    },
+    "countOf": "{total} 個符合中的 {shown} 個"
   },
   "bondQuests": {
     "title": "親密度任務與委託",

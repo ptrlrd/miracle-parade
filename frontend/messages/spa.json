@@ -2123,7 +2123,8 @@
       "cost": "Se gasta en",
       "parent": "Da al cruzarse",
       "vignette": "Pieza de escena"
-    }
+    },
+    "countOf": "{shown} de {total} coincidencias"
   },
   "bondQuests": {
     "title": "Misiones de afinidad y peticiones",

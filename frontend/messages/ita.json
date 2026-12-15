@@ -2123,7 +2123,8 @@
       "cost": "Speso per",
       "parent": "Dà per incrocio",
       "vignette": "Elemento di Ambientazione"
-    }
+    },
+    "countOf": "{shown} di {total} risultati"
   },
   "bondQuests": {
     "title": "Missioni Legame e richieste",

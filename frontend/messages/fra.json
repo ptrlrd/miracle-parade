@@ -2123,7 +2123,8 @@
       "cost": "Dépensé pour",
       "parent": "Donne par croisement",
       "vignette": "Élément d'Espace"
-    }
+    },
+    "countOf": "{shown} sur {total} résultats"
   },
   "bondQuests": {
     "title": "Quêtes de lien et demandes",

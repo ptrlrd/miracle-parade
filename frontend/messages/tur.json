@@ -2123,7 +2123,8 @@
       "cost": "Şuna harcanır",
       "parent": "Melezlenince verir",
       "vignette": "Peyzaj parçası"
-    }
+    },
+    "countOf": "{total} eşleşmeden {shown}"
   },
   "bondQuests": {
     "title": "Yakınlık Notları ve istekler",

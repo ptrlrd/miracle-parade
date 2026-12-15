@@ -2123,7 +2123,8 @@
       "cost": "可用于兑换",
       "parent": "可杂交出",
       "vignette": "小栖地组件"
-    }
+    },
+    "countOf": "{total} 个匹配中的 {shown} 个"
   },
   "bondQuests": {
     "title": "亲密度任务与请求",

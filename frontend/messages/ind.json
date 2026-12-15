@@ -2123,7 +2123,8 @@
       "cost": "Dipakai untuk membayar",
       "parent": "Disilangkan menjadi",
       "vignette": "Bagian Vignette"
-    }
+    },
+    "countOf": "{shown} dari {total} hasil"
   },
   "bondQuests": {
     "title": "Misi Level Persahabatan dan permintaan",

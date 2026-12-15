@@ -2123,7 +2123,8 @@
       "cost": "Dùng để đổi",
       "parent": "Lai ra",
       "vignette": "Món trong Không Gian Sống"
-    }
+    },
+    "countOf": "{shown} trên {total} kết quả"
   },
   "bondQuests": {
     "title": "Nhiệm Vụ Độ Thân Thiết và yêu cầu",

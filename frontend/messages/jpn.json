@@ -2356,7 +2356,8 @@
       "cost": "交換に使う",
       "parent": "交配でできる花",
       "vignette": "ヴィネットのパーツ"
-    }
+    },
+    "countOf": "{total}件中{shown}件"
   },
   "bondQuests": {
     "title": "親密度クエストとリクエスト",
