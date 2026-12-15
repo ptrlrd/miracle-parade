@@ -433,7 +433,13 @@
     "footerGuides": "Popüler rehberler",
     "footerArbor": "Luca Ağacı seviyeleri",
     "footerVignettes": "Vinyetler",
-    "footerCodes": "Kodlar"
+    "footerCodes": "Kodlar",
+    "searchSeeAll": "“{query}” için tüm sonuçlar",
+    "searchSubmit": "Ara",
+    "searchPageLead": "Vikideki tüm komşuları, canlıları, mobilyaları, tarifleri ve veri tablolarını ara.",
+    "searchPageEmpty": "Tüm vikide aramak için bir ad yaz.",
+    "searchPageCount": "“{query}” için {count} sonuç",
+    "searchMoreIn": "{section} içindeki tüm eşleşmeleri gör"
   },
   "notFound": {
     "metaTitle": "Sayfa bulunamadı",

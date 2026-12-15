@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { ArrowRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useCommunitySections } from "@/app/components/shell/community-sections";
 import Modal from "@/app/components/shell/Modal";
@@ -598,6 +599,17 @@ function SearchDialog({ request, onClose }: { request: SearchRequest; onClose: (
               {section.items.map((item, i) => renderItem(item, section.start + i))}
             </div>
           ))}
+
+          {active && total > 0 && (
+            <Link
+              href={`/search?q=${encodeURIComponent(trimmed)}`}
+              onClick={commit}
+              className="link mx-2.5 mt-1 inline-flex min-h-11 items-center gap-1.5 text-small"
+            >
+              {t("shell.searchSeeAll", { query: trimmed })}
+              <ArrowRight aria-hidden className="size-4" strokeWidth={2.6} />
+            </Link>
+          )}
 
           {active && !loading && total === 0 && (
             <div className="px-4 py-10 text-center">

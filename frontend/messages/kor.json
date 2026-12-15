@@ -433,7 +433,13 @@
     "footerGuides": "인기 가이드",
     "footerArbor": "루카 나무 레벨",
     "footerVignettes": "비네트",
-    "footerCodes": "교환 코드"
+    "footerCodes": "교환 코드",
+    "searchSeeAll": "“{query}” 검색 결과 모두 보기",
+    "searchSubmit": "검색",
+    "searchPageLead": "위키의 모든 이웃, 생물, 가구, 레시피, 데이터 표를 검색합니다.",
+    "searchPageEmpty": "이름을 입력하면 위키 전체를 검색합니다.",
+    "searchPageCount": "“{query}” 검색 결과 {count}개",
+    "searchMoreIn": "{section}에서 모든 결과 보기"
   },
   "notFound": {
     "metaTitle": "페이지를 찾을 수 없음",

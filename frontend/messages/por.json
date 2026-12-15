@@ -433,7 +433,13 @@
     "footerGuides": "Guias populares",
     "footerArbor": "Níveis da Árvore de Luca",
     "footerVignettes": "Vinhetas",
-    "footerCodes": "Códigos de resgate"
+    "footerCodes": "Códigos de resgate",
+    "searchSeeAll": "Ver todos os resultados de “{query}”",
+    "searchSubmit": "Buscar",
+    "searchPageLead": "Busque entre todos os vizinhos, criaturas, móveis, receitas e tabelas de dados da wiki.",
+    "searchPageEmpty": "Digite um nome para buscar na wiki inteira.",
+    "searchPageCount": "{count, plural, one {# resultado} other {# resultados}} para “{query}”",
+    "searchMoreIn": "Ver todas as correspondências em {section}"
   },
   "notFound": {
     "metaTitle": "Página não encontrada",

@@ -433,7 +433,13 @@
     "footerGuides": "Beliebte Guides",
     "footerArbor": "Stufen des Luca-Baums",
     "footerVignettes": "Vignetten",
-    "footerCodes": "Einlösecodes"
+    "footerCodes": "Einlösecodes",
+    "searchSeeAll": "Alle Ergebnisse für „{query}“",
+    "searchSubmit": "Suchen",
+    "searchPageLead": "Durchsuche alle Nachbarn, Lebewesen, Möbel, Rezepte und Datentabellen des Wikis.",
+    "searchPageEmpty": "Gib einen Namen ein, um das ganze Wiki zu durchsuchen.",
+    "searchPageCount": "{count, plural, one {# Ergebnis} other {# Ergebnisse}} für „{query}“",
+    "searchMoreIn": "Alle Treffer in {section} ansehen"
   },
   "notFound": {
     "metaTitle": "Seite nicht gefunden",

@@ -433,7 +433,13 @@
     "footerGuides": "熱門攻略",
     "footerArbor": "露卡樹等級",
     "footerVignettes": "小景",
-    "footerCodes": "兌換碼"
+    "footerCodes": "兌換碼",
+    "searchSeeAll": "查看「{query}」的全部結果",
+    "searchSubmit": "搜尋",
+    "searchPageLead": "搜尋百科裡的所有鄰居、生物、家具、配方和資料表。",
+    "searchPageEmpty": "輸入名稱即可搜尋整個百科。",
+    "searchPageCount": "「{query}」共有 {count} 個結果",
+    "searchMoreIn": "在{section}中查看全部符合項目"
   },
   "notFound": {
     "metaTitle": "找不到頁面",

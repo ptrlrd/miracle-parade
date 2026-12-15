@@ -433,7 +433,13 @@
     "footerGuides": "Guías populares",
     "footerArbor": "Niveles del Árbol de Luca",
     "footerVignettes": "Viñetas",
-    "footerCodes": "Códigos de canje"
+    "footerCodes": "Códigos de canje",
+    "searchSeeAll": "Ver todos los resultados de «{query}»",
+    "searchSubmit": "Buscar",
+    "searchPageLead": "Busca entre todos los vecinos, criaturas, muebles, recetas y tablas de datos de la wiki.",
+    "searchPageEmpty": "Escribe un nombre para buscar en toda la wiki.",
+    "searchPageCount": "{count, plural, one {# resultado} other {# resultados}} para «{query}»",
+    "searchMoreIn": "Ver todas las coincidencias en {section}"
   },
   "notFound": {
     "metaTitle": "Página no encontrada",

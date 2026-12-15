@@ -433,7 +433,13 @@
     "footerGuides": "คู่มือยอดนิยม",
     "footerArbor": "เลเวลต้นลูก้า",
     "footerVignettes": "วิกเน็ตต์",
-    "footerCodes": "โค้ดแลกรางวัล"
+    "footerCodes": "โค้ดแลกรางวัล",
+    "searchSeeAll": "ดูผลลัพธ์ทั้งหมดของ “{query}”",
+    "searchSubmit": "ค้นหา",
+    "searchPageLead": "ค้นหาเพื่อนบ้าน สิ่งมีชีวิต เฟอร์นิเจอร์ สูตร และตารางข้อมูลทั้งหมดในวิกิ",
+    "searchPageEmpty": "พิมพ์ชื่อเพื่อค้นหาทั้งวิกิ",
+    "searchPageCount": "ผลลัพธ์ {count} รายการสำหรับ “{query}”",
+    "searchMoreIn": "ดูทุกรายการที่ตรงกันใน{section}"
   },
   "notFound": {
     "metaTitle": "ไม่พบหน้านี้",

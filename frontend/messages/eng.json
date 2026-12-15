@@ -681,7 +681,13 @@
     "footerGuides": "Popular guides",
     "footerArbor": "Luca Arbor levels",
     "footerVignettes": "Vignettes",
-    "footerCodes": "Redeem codes"
+    "footerCodes": "Redeem codes",
+    "searchSeeAll": "See all results for “{query}”",
+    "searchSubmit": "Search",
+    "searchPageLead": "Search every neighbor, creature, piece of furniture, recipe and data table on the wiki.",
+    "searchPageEmpty": "Type a name to search the whole wiki.",
+    "searchPageCount": "{count, plural, one {# result} other {# results}} for “{query}”",
+    "searchMoreIn": "See every match in {section}"
   },
   "notFound": {
     "metaTitle": "Page not found",

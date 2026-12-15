@@ -433,7 +433,13 @@
     "footerGuides": "Panduan populer",
     "footerArbor": "Level Luca Arbor",
     "footerVignettes": "Vignette",
-    "footerCodes": "Kode tukar"
+    "footerCodes": "Kode tukar",
+    "searchSeeAll": "Lihat semua hasil untuk “{query}”",
+    "searchSubmit": "Cari",
+    "searchPageLead": "Cari semua tetangga, makhluk, furnitur, resep, dan tabel data di wiki.",
+    "searchPageEmpty": "Ketik nama untuk mencari di seluruh wiki.",
+    "searchPageCount": "{count} hasil untuk “{query}”",
+    "searchMoreIn": "Lihat semua yang cocok di {section}"
   },
   "notFound": {
     "metaTitle": "Halaman tidak ditemukan",

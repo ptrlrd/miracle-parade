@@ -433,7 +433,13 @@
     "footerGuides": "Hướng dẫn phổ biến",
     "footerArbor": "Cấp Cây Luca",
     "footerVignettes": "Tiểu cảnh",
-    "footerCodes": "Mã đổi quà"
+    "footerCodes": "Mã đổi quà",
+    "searchSeeAll": "Xem mọi kết quả cho “{query}”",
+    "searchSubmit": "Tìm",
+    "searchPageLead": "Tìm mọi hàng xóm, sinh vật, đồ nội thất, công thức và bảng dữ liệu trên wiki.",
+    "searchPageEmpty": "Nhập tên để tìm trên toàn wiki.",
+    "searchPageCount": "{count} kết quả cho “{query}”",
+    "searchMoreIn": "Xem mọi kết quả trong {section}"
   },
   "notFound": {
     "metaTitle": "Không tìm thấy trang",

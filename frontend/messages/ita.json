@@ -433,7 +433,13 @@
     "footerGuides": "Guide popolari",
     "footerArbor": "Livelli dell'Albero di Lua",
     "footerVignettes": "Vignette",
-    "footerCodes": "Codici riscattabili"
+    "footerCodes": "Codici riscattabili",
+    "searchSeeAll": "Vedi tutti i risultati per «{query}»",
+    "searchSubmit": "Cerca",
+    "searchPageLead": "Cerca tra tutti i vicini, le creature, i mobili, le ricette e le tabelle dei dati della wiki.",
+    "searchPageEmpty": "Scrivi un nome per cercare in tutta la wiki.",
+    "searchPageCount": "{count, plural, one {# risultato} other {# risultati}} per «{query}»",
+    "searchMoreIn": "Vedi tutte le corrispondenze in {section}"
   },
   "notFound": {
     "metaTitle": "Pagina non trovata",

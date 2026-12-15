@@ -503,7 +503,13 @@
     "footerGuides": "人気のガイド",
     "footerArbor": "ルカの樹のレベル",
     "footerVignettes": "ヴィネット",
-    "footerCodes": "交換コード"
+    "footerCodes": "交換コード",
+    "searchSeeAll": "「{query}」の検索結果をすべて見る",
+    "searchSubmit": "検索",
+    "searchPageLead": "Wiki のご近所さん、生き物、家具、レシピ、データ表をまとめて検索します。",
+    "searchPageEmpty": "名前を入力すると Wiki 全体を検索できます。",
+    "searchPageCount": "「{query}」の検索結果：{count}件",
+    "searchMoreIn": "{section}で一致するものをすべて見る"
   },
   "kinds": {
     "neighbor": "ご近所さん",

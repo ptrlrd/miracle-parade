@@ -433,7 +433,13 @@
     "footerGuides": "Популярные гайды",
     "footerArbor": "Уровни Древа Луки",
     "footerVignettes": "Виньетки",
-    "footerCodes": "Коды"
+    "footerCodes": "Коды",
+    "searchSeeAll": "Все результаты по запросу «{query}»",
+    "searchSubmit": "Найти",
+    "searchPageLead": "Поиск по всем соседям, существам, мебели, рецептам и таблицам данных вики.",
+    "searchPageEmpty": "Введите название, чтобы искать по всей вики.",
+    "searchPageCount": "{count, plural, one {# результат} few {# результата} many {# результатов} other {# результата}} по запросу «{query}»",
+    "searchMoreIn": "Все совпадения в разделе «{section}»"
   },
   "notFound": {
     "metaTitle": "Страница не найдена",
