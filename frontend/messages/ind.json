@@ -2062,7 +2062,9 @@
     "none": "Tidak ada entri tercatat yang muncul dalam kondisi ini. Coba waktu, musim, atau cuaca lain.",
     "note": "Segera berakhir menaruh yang pergi lebih dulu di atas: rentang waktu yang hampir tutup, lalu cuaca, lalu musim. Jika data game tidak mencantumkan batasan, entri ditandai kapan saja.",
     "showGroup": "Tampilkan semua {count}",
-    "jumpLabel": "Lompat ke tempat"
+    "jumpLabel": "Lompat ke tempat",
+    "sellsFor": "Harga jual {price} Dough",
+    "priceKey": "Angka di samping nama adalah harga jualnya."
   },
   "browseHour": {
     "label": "Waktu",

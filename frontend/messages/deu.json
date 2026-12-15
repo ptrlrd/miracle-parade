@@ -2062,7 +2062,9 @@
     "none": "Von den erfassten Einträgen ist unter diesen Bedingungen nichts unterwegs. Versuch es mit einer anderen Uhrzeit, Saison oder anderem Wetter.",
     "note": "„Endet zuerst“ stellt nach oben, was zuerst verschwindet: erst ein Zeitfenster, das bald schließt, dann das Wetter, dann die Saison. Wo die Spieldaten keine Beschränkung nennen, steht der Eintrag unter jederzeit.",
     "showGroup": "Alle {count} zeigen",
-    "jumpLabel": "Zu einem Ort springen"
+    "jumpLabel": "Zu einem Ort springen",
+    "sellsFor": "Verkaufspreis: {price} Moneten",
+    "priceKey": "Die Zahl neben jedem Namen ist der Verkaufspreis."
   },
   "browseHour": {
     "label": "Uhrzeit",

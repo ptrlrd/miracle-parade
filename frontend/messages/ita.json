@@ -2062,7 +2062,9 @@
     "none": "Tra le voci registrate non c'è nulla in giro con queste condizioni. Prova un'altra ora, un'altra stagione o un altro meteo.",
     "note": "«Finisce prima» mette in cima ciò che se ne va per primo: una fascia oraria che sta per chiudersi, poi il meteo, poi la stagione. Dove i dati di gioco non indicano limiti, la voce è segnata come a qualsiasi ora.",
     "showGroup": "Mostra tutti i {count}",
-    "jumpLabel": "Vai a un luogo"
+    "jumpLabel": "Vai a un luogo",
+    "sellsFor": "Si vende a {price} Monete",
+    "priceKey": "Il numero accanto a ogni nome è il prezzo di vendita."
   },
   "browseHour": {
     "label": "Ora",

@@ -2062,7 +2062,9 @@
     "none": "Nada do que está registrado aparece nessas condições. Tente outro horário, estação ou clima.",
     "note": "\"Termina antes\" coloca no topo o que vai embora primeiro: um horário prestes a fechar, depois o clima e depois a estação. Quando os dados do jogo não indicam limite, a entrada aparece como qualquer horário.",
     "showGroup": "Mostrar todos os {count}",
-    "jumpLabel": "Ir para um lugar"
+    "jumpLabel": "Ir para um lugar",
+    "sellsFor": "É vendido por {price} Dindim",
+    "priceKey": "O número ao lado de cada nome é o preço de venda."
   },
   "browseHour": {
     "label": "Horário",

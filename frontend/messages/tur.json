@@ -2062,7 +2062,9 @@
     "none": "Kayıtlı olanlardan bu koşullarda ortada olan bir şey yok. Başka bir saat, mevsim veya hava dene.",
     "note": "En erken biten, önce gidecek olanları üste koyar: önce kapanmak üzere olan saat aralığı, sonra hava, sonra mevsim. Oyun verileri bir sınır belirtmiyorsa kayıt her zaman olarak gösterilir.",
     "showGroup": "{count} sonucun hepsini göster",
-    "jumpLabel": "Bir yere atla"
+    "jumpLabel": "Bir yere atla",
+    "sellsFor": "Satış fiyatı: {price} Jeton",
+    "priceKey": "Her ismin yanındaki sayı satış fiyatıdır."
   },
   "browseHour": {
     "label": "Saat",

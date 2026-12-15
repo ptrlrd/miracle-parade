@@ -28,11 +28,14 @@ const ANYWHERE = "";
 const PREVIEW = 9;
 
 function Price({ value, format }: { value: number | null | undefined; format: Intl.NumberFormat }) {
+  const c = useTranslations("catch");
   if (value === null || value === undefined) return null;
+  const label = c("sellsFor", { price: format.format(value) });
   return (
-    <span className="inline-flex items-center gap-1 font-extrabold text-ink tabular-nums">
+    <span title={label} className="inline-flex items-center gap-1 font-extrabold text-ink tabular-nums">
       <MarkGlyph name="price" className="size-[13px]!" />
-      {format.format(value)}
+      <span aria-hidden>{format.format(value)}</span>
+      <span className="sr-only">{label}</span>
     </span>
   );
 }
@@ -205,6 +208,10 @@ export function CatchNow({ entries }: { entries: TodayEntry[] }) {
             </Select>
           </label>
         </div>
+        <p className="text-fine text-muted">
+          {sort === "ends" ? `${c("note")} ` : ""}
+          {c("priceKey")}
+        </p>
       </div>
       <div aria-live="polite" aria-busy={conditions === null}>
         {conditions === null ? (
@@ -234,7 +241,9 @@ export function CatchNow({ entries }: { entries: TodayEntry[] }) {
                   <th scope="col" className="hidden md:table-cell">
                     {t("browse.labels.where")}
                   </th>
-                  <th scope="col">{c("ends")}</th>
+                  <th scope="col" className="max-sm:hidden">
+                    {c("ends")}
+                  </th>
                   <th scope="col" className="hidden text-right! md:table-cell">
                     {t("browse.labels.sellPrice")}
                   </th>
@@ -255,11 +264,14 @@ export function CatchNow({ entries }: { entries: TodayEntry[] }) {
                             <span>{list.format(where)}</span>
                             <Price value={entry.price} format={numbers} />
                           </span>
+                          <span className="mt-1 flex sm:hidden">
+                            <EndTag end={ends} label={endLabel(ends)} />
+                          </span>
                         </span>
                       </Link>
                     </th>
                     <td className="hidden md:table-cell">{list.format(where)}</td>
-                    <td className="whitespace-nowrap">
+                    <td className="whitespace-nowrap max-sm:hidden">
                       <EndTag end={ends} label={endLabel(ends)} />
                     </td>
                     <td className="hidden text-right whitespace-nowrap md:table-cell">
@@ -272,14 +284,18 @@ export function CatchNow({ entries }: { entries: TodayEntry[] }) {
           </div>
         ) : (
           <div className="flex flex-col gap-6">
-            {groups.length > 1 && (
-              <nav aria-label={c("jumpLabel")} className="flex flex-wrap gap-1.5">
-                {groups.map((each, at) => (
-                  <a key={each.key} href={`#catch-${at}`} className={chipClasses()}>
-                    {groupTitle(each.places)}
-                    <span className="font-bold opacity-80">{each.items.length}</span>
-                  </a>
-                ))}
+            {groups.length > 1 && place === ANYWHERE && (
+              <nav aria-label={c("jumpLabel")}>
+                <ul className="flex flex-wrap gap-x-4 gap-y-1 text-small">
+                  {groups.map((each, at) => (
+                    <li key={each.key}>
+                      <a href={`#catch-${at}`} className="link inline-flex min-h-8 items-center gap-1">
+                        {groupTitle(each.places)}
+                        <span className="text-muted tabular-nums">{each.items.length}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </nav>
             )}
             {groups.map((each, at) => {
@@ -293,7 +309,7 @@ export function CatchNow({ entries }: { entries: TodayEntry[] }) {
                 >
                   <LeafHeading
                     title={groupTitle(each.places)}
-                    tone="gallery"
+                    tone="action"
                     count={each.items.length}
                   />
                   <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
@@ -314,7 +330,6 @@ export function CatchNow({ entries }: { entries: TodayEntry[] }) {
           </div>
         )}
       </div>
-      <p className="text-fine text-muted">{c("note")}</p>
     </div>
   );
 }

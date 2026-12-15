@@ -17,6 +17,7 @@ export function Segmented<T extends string>({
   options,
   value,
   onChange,
+  disabled,
   className,
 }: {
   legend: string;
@@ -24,12 +25,14 @@ export function Segmented<T extends string>({
   options: readonly SegmentOption<T>[];
   value: T;
   onChange: (value: T) => void;
+  disabled?: boolean;
   className?: string;
 }) {
   const fallbackName = useId();
   const group = name ?? fallbackName;
   return (
     <fieldset
+      disabled={disabled}
       className={cn(
         "grid min-w-0 auto-cols-fr grid-flow-col gap-1 overflow-x-auto rounded-[1.75rem] border-2 border-line bg-chip p-1 [scrollbar-width:none]",
         className,
@@ -46,6 +49,7 @@ export function Segmented<T extends string>({
               "flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-full px-2.5 py-1 text-center font-display text-small leading-[1.1] font-extrabold text-ink transition-colors duration-150 sm:px-4",
               "not-has-[:checked]:hover:bg-panel-edge has-[:checked]:bg-action has-[:checked]:text-action-ink",
               "has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus",
+              "has-[:disabled]:cursor-wait",
             )}
           >
             <input

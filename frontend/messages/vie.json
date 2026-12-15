@@ -2062,7 +2062,9 @@
     "none": "Không có mục nào đã ghi nhận xuất hiện với các điều kiện này. Hãy thử giờ, mùa hoặc thời tiết khác.",
     "note": "Sắp hết trước đưa lên đầu những gì rời đi sớm nhất: trước là khung giờ sắp đóng, rồi đến thời tiết, rồi đến mùa. Khi dữ liệu trò chơi không ghi giới hạn nào, mục đó được ghi là mọi lúc.",
     "showGroup": "Hiện tất cả {count}",
-    "jumpLabel": "Đi đến một nơi"
+    "jumpLabel": "Đi đến một nơi",
+    "sellsFor": "Bán được {price} Xu",
+    "priceKey": "Con số cạnh mỗi tên là giá bán."
   },
   "browseHour": {
     "label": "Thời gian",

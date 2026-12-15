@@ -2062,7 +2062,9 @@
     "none": "Rien de ce qui est répertorié n'est de sortie dans ces conditions. Essaie une autre heure, une autre saison ou une autre météo.",
     "note": "« Se termine bientôt » place en tête ce qui part en premier : une plage horaire sur le point de se fermer, puis la météo, puis la saison. Quand les données du jeu n'indiquent aucune limite, l'entrée est notée à toute heure.",
     "showGroup": "Tout afficher ({count})",
-    "jumpLabel": "Aller à un lieu"
+    "jumpLabel": "Aller à un lieu",
+    "sellsFor": "Se vend {price} Sous",
+    "priceKey": "Le nombre à côté de chaque nom est son prix de vente."
   },
   "browseHour": {
     "label": "Heure",

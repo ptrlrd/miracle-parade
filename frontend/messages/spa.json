@@ -2062,7 +2062,9 @@
     "none": "Nada de lo registrado está disponible en estas condiciones. Prueba con otra hora, otra temporada u otro clima.",
     "note": "«Termina antes» pone arriba lo que se va primero: una franja horaria a punto de cerrarse, luego el clima y luego la temporada. Cuando los datos del juego no indican ningún límite, la entrada figura como a cualquier hora.",
     "showGroup": "Mostrar los {count}",
-    "jumpLabel": "Ir a un lugar"
+    "jumpLabel": "Ir a un lugar",
+    "sellsFor": "Se vende por {price} Monedas",
+    "priceKey": "El número junto a cada nombre es su precio de venta."
   },
   "browseHour": {
     "label": "Hora",

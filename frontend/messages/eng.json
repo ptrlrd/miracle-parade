@@ -2310,7 +2310,9 @@
     "none": "Nothing recorded is out under these conditions. Try another time, season or weather.",
     "note": "Ends soonest puts what leaves first at the top: a time window about to close, then weather, then the season. Where the game data gives no limit, the entry is listed as any time.",
     "showGroup": "Show all {count}",
-    "jumpLabel": "Jump to a place"
+    "jumpLabel": "Jump to a place",
+    "sellsFor": "Sells for {price} Dough",
+    "priceKey": "The number by each name is what it sells for."
   },
   "browseHour": {
     "label": "Time",
