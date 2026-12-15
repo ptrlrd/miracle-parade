@@ -178,6 +178,9 @@
       "learn": "Aprender",
       "updates": "Novedades",
       "community": "Comunidad"
+    },
+    "tab": {
+      "gallery": "Galería"
     }
   },
   "kinds": {
@@ -393,6 +396,8 @@
     "searchJump": "Ir a",
     "searchNoResults": "Sin resultados para",
     "searchNoResultsHint": "Prueba con una palabra más corta o explora una categoría.",
+    "searchMore": "Mostrar {count} más",
+    "searchMatches": "{count, plural, one {# coincidencia} other {# coincidencias}}",
     "searchError": "La búsqueda no está disponible en este momento. Inténtalo de nuevo.",
     "searchLoading": "Buscando",
     "searchResultCount": "resultados",
@@ -412,11 +417,11 @@
     "changeColumnDate": "Fecha",
     "changePatch": "Versión {patch}",
     "searchHint": "Buscar",
-    "phoneReset": "Reinicio diario en {time}",
+    "phoneReset": "Reinicio diario en {hours} h {minutes} min",
     "phoneUser": "Sesión iniciada como {name}",
     "phoneContribute": "Contribuir",
     "phoneAccount": "Tu cuenta",
-    "phoneSignIn": "Sin sesión iniciada. Iniciar sesión",
+    "phoneSignIn": "Sin sesión iniciada",
     "menuAbout": "Acerca de",
     "menuApi": "API",
     "menuKofi": "Ko-fi",

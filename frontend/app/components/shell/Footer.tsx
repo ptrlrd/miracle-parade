@@ -5,10 +5,13 @@ import { Link } from "@/i18n/navigation";
 import { backendUrl } from "@/lib/backend";
 import { DISCORD_URL, KOFI_URL, SOCIAL_LINKS } from "@/lib/site";
 import { DiscordIcon, InstagramIcon, KofiIcon, TikTokIcon, XIcon, YouTubeIcon } from "./icons";
-import { COMMUNITY_NAV } from "./nav";
+import { COMMUNITY_NAV, DATABASE_NAV } from "./nav";
 import { useShellStrings } from "./strings";
 
 const SOCIAL_ICON = { X: XIcon, Instagram: InstagramIcon, TikTok: TikTokIcon, YouTube: YouTubeIcon };
+const FOOTER_SECTIONS = DATABASE_NAV.filter((item) =>
+  (["neighbors", "gallery", "furniture", "recipes", "starsea"] as const).some((key) => key === item.key),
+);
 const POPULAR_GUIDES = [
   { href: "/guides/luca-arbor-levels", label: "footerArbor" },
   { href: "/guides/vignettes", label: "footerVignettes" },
@@ -18,17 +21,17 @@ const POPULAR_GUIDES = [
 export default function Footer() {
   const t = useTranslations();
   const s = useShellStrings();
-  const linkLook = "link inline-flex min-h-9 items-center gap-1.5";
+  const linkLook = "link inline-flex min-h-11 items-center gap-1.5 sm:min-h-9";
   const heading = "mb-1 font-display text-small font-extrabold text-ink";
   return (
-    <footer className="container-page flex flex-col gap-6 pt-10 pb-10 text-fine text-muted sm:pb-24">
+    <footer className="container-page flex flex-col gap-6 pt-10 pb-24 text-fine text-muted">
       <div className="grid grid-cols-2 gap-x-6 gap-y-6 px-1 sm:grid-cols-[2fr_1fr_1fr_1fr]">
         <nav aria-labelledby="footer-explore" className="col-span-2 sm:col-span-1">
           <h2 id="footer-explore" className={heading}>
             {t("shell.footerExplore")}
           </h2>
           <ul className="columns-2 gap-x-6 sm:columns-2 lg:columns-3">
-            {COMMUNITY_NAV.map((item) => (
+            {[...FOOTER_SECTIONS, ...COMMUNITY_NAV].map((item) => (
               <li key={item.key}>
                 <Link href={item.href} className={linkLook}>
                   {t(`nav.${item.key}`)}

@@ -38,7 +38,7 @@ export function Button({ variant, size, className, type = "button", ...rest }: B
 }
 
 export function iconButtonClasses(): string {
-  return "inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-raise text-ink transition-[filter] duration-150 hover:brightness-110";
+  return "inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-raise sm:size-10 text-ink transition-[filter] duration-150 hover:brightness-110";
 }
 
 export function chipClasses({

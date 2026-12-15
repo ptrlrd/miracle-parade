@@ -30,7 +30,7 @@ export function Segmented<T extends string>({
       role={tabs ? "tablist" : "group"}
       aria-label={label}
       className={cn(
-        "grid auto-cols-fr grid-flow-col gap-1 rounded-full border-2 border-line bg-panel p-1",
+        "grid auto-cols-fr grid-flow-col gap-1 overflow-x-auto rounded-full border-2 border-line bg-panel p-1 [scrollbar-width:none]",
         className,
       )}
     >
@@ -47,7 +47,7 @@ export function Segmented<T extends string>({
             aria-pressed={tabs ? undefined : on}
             onClick={() => onChange(option.value)}
             className={cn(
-              "inline-flex min-h-10 cursor-pointer items-center justify-center gap-1.5 rounded-full px-4 text-center font-display text-small leading-tight font-extrabold transition-colors duration-150",
+              "inline-flex min-h-10 cursor-pointer items-center justify-center gap-1.5 rounded-full px-2.5 text-center font-display text-small leading-tight font-extrabold break-keep transition-colors duration-150 sm:px-4",
               on ? "bg-action text-action-ink" : "text-ink hover:bg-panel-edge",
             )}
           >

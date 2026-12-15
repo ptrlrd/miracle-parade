@@ -178,6 +178,9 @@
       "learn": "เรียนรู้",
       "updates": "ข่าวล่าสุด",
       "community": "ชุมชน"
+    },
+    "tab": {
+      "gallery": "แกลลอรี"
     }
   },
   "kinds": {
@@ -393,6 +396,8 @@
     "searchJump": "ไปที่",
     "searchNoResults": "ไม่พบผลลัพธ์สำหรับ",
     "searchNoResultsHint": "ลองใช้คำที่สั้นลง หรือเลือกดูตามหมวดหมู่แทน",
+    "searchMore": "แสดงเพิ่มอีก {count} รายการ",
+    "searchMatches": "ตรงกัน {count} รายการ",
     "searchError": "ขณะนี้ไม่สามารถค้นหาได้ โปรดลองอีกครั้ง",
     "searchLoading": "กำลังค้นหา",
     "searchResultCount": "ผลลัพธ์",
@@ -412,11 +417,11 @@
     "changeColumnDate": "วันที่",
     "changePatch": "แพตช์ {patch}",
     "searchHint": "ค้นหา",
-    "phoneReset": "รีเซ็ตรายวันในอีก {time}",
+    "phoneReset": "รีเซ็ตรายวันในอีก {hours} ชม. {minutes} นาที",
     "phoneUser": "เข้าสู่ระบบในชื่อ {name}",
     "phoneContribute": "ร่วมเขียน",
     "phoneAccount": "บัญชีของคุณ",
-    "phoneSignIn": "ยังไม่ได้เข้าสู่ระบบ เข้าสู่ระบบ",
+    "phoneSignIn": "ยังไม่ได้เข้าสู่ระบบ",
     "menuAbout": "เกี่ยวกับ",
     "menuApi": "API",
     "menuKofi": "Ko-fi",

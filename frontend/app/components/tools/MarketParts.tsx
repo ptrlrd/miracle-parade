@@ -36,7 +36,7 @@ export function Segmented<T extends string>({
   return (
     <fieldset
       className={cn(
-        "grid min-w-0 auto-cols-fr grid-flow-col gap-1 rounded-[1.125rem] border-2 border-line bg-chip p-1",
+        "grid min-w-0 auto-cols-fr grid-flow-col gap-1 overflow-x-auto rounded-[1.125rem] border-2 border-line bg-chip p-1 [scrollbar-width:none]",
         className,
       )}
     >
@@ -48,7 +48,7 @@ export function Segmented<T extends string>({
             key={option.value}
             title={option.name}
             className={cn(
-              "flex min-h-11 min-w-0 cursor-pointer items-center justify-center gap-1.5 rounded-[0.75rem] px-1.5 py-1 text-center font-display text-small leading-[1.1] font-extrabold text-ink transition-colors duration-150",
+              "flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-[0.75rem] px-1.5 py-1 text-center font-display text-small leading-[1.1] font-extrabold text-ink transition-colors duration-150",
               "has-[:checked]:bg-action has-[:checked]:text-action-ink",
               "has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus",
             )}
@@ -64,7 +64,7 @@ export function Segmented<T extends string>({
               className="sr-only"
             />
             {Icon && <Icon aria-hidden className="size-4 flex-none" strokeWidth={2.6} />}
-            <span className="min-w-0 break-words">{option.label}</span>
+            <span className="break-keep">{option.label}</span>
           </label>
         );
       })}

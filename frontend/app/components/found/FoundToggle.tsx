@@ -64,7 +64,7 @@ export function FoundToggle({ id, kind, name, variant = "dot", className }: Foun
         data-found={found}
         onClick={toggle}
         className={cn(
-          "inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full border-2 px-3.5 font-display text-base leading-none font-extrabold whitespace-nowrap transition-colors duration-150 active:translate-y-px",
+          "inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full border-2 px-3.5 sm:min-h-10 font-display text-base leading-none font-extrabold whitespace-nowrap transition-colors duration-150 active:translate-y-px",
           found
             ? "border-action-press bg-action text-action-ink"
             : "border-line bg-chip text-ink hover:border-line-strong",
@@ -86,7 +86,7 @@ export function FoundToggle({ id, kind, name, variant = "dot", className }: Foun
       aria-label={t(found ? "unmarkFound" : "markFound", { name })}
       title={t(found ? "found" : "markFoundShort")}
       onClick={toggle}
-      className={cn("group/found inline-flex size-10 cursor-pointer items-center justify-center rounded-full", className)}
+      className={cn("group/found inline-flex size-11 cursor-pointer items-center justify-center rounded-full sm:size-10", className)}
     >
       <span
         className={cn(

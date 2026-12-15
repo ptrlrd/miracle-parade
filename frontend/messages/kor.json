@@ -178,6 +178,9 @@
       "learn": "알아보기",
       "updates": "새 소식",
       "community": "커뮤니티"
+    },
+    "tab": {
+      "gallery": "박물관"
     }
   },
   "kinds": {
@@ -393,6 +396,8 @@
     "searchJump": "바로 가기",
     "searchNoResults": "검색 결과 없음:",
     "searchNoResultsHint": "더 짧은 단어로 검색하거나 카테고리를 둘러보세요.",
+    "searchMore": "{count}개 더 보기",
+    "searchMatches": "{count}개 일치",
     "searchError": "지금은 검색을 사용할 수 없습니다. 다시 시도해 주세요.",
     "searchLoading": "검색 중",
     "searchResultCount": "건",
@@ -412,11 +417,11 @@
     "changeColumnDate": "날짜",
     "changePatch": "패치 {patch}",
     "searchHint": "검색",
-    "phoneReset": "일일 초기화까지 {time}",
+    "phoneReset": "{hours}시간 {minutes}분 뒤 일일 초기화",
     "phoneUser": "{name} 님으로 로그인됨",
     "phoneContribute": "기여하기",
     "phoneAccount": "내 계정",
-    "phoneSignIn": "로그인하지 않았습니다. 로그인",
+    "phoneSignIn": "로그인하지 않았습니다",
     "menuAbout": "소개",
     "menuApi": "API",
     "menuKofi": "Ko-fi",

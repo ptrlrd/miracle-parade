@@ -1,11 +1,14 @@
 "use client";
 
+import { Suspense } from "react";
+import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { UserRound } from "lucide-react";
 import { Icon } from "@/app/components/shell/icons";
 import { buttonClasses, iconButtonClasses } from "@/app/components/ui/Button";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
+import { signInHref } from "@/lib/editor-api";
 import { useAccount } from "./account-store";
 
 export default function AccountButton({ className }: { className?: string }) {
@@ -19,6 +22,31 @@ export default function AccountButton({ className }: { className?: string }) {
     >
       <Icon name="edit" />
     </Link>
+  );
+}
+
+function SignInHere({ className }: { className?: string }) {
+  const t = useTranslations("account");
+  const pathname = usePathname();
+  return (
+    <a href={signInHref(pathname || "/account")} className={cn(buttonClasses({ size: "compact" }), className)}>
+      {t("signIn")}
+    </a>
+  );
+}
+
+export function SignInLink({ className }: { className?: string }) {
+  const t = useTranslations("account");
+  return (
+    <Suspense
+      fallback={
+        <Link href="/account" className={cn(buttonClasses({ size: "compact" }), className)}>
+          {t("signIn")}
+        </Link>
+      }
+    >
+      <SignInHere className={className} />
+    </Suspense>
   );
 }
 
@@ -38,14 +66,7 @@ export function SignInButton({ className }: { className?: string }) {
       </Link>
     );
   }
-  return (
-    <Link
-      href="/account"
-      className={cn(buttonClasses({ size: "compact" }), className)}
-    >
-      {t("signIn")}
-    </Link>
-  );
+  return <SignInLink className={className} />;
 }
 
 export function AccountIconLink({ className }: { className?: string }) {

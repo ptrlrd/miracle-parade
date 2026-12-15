@@ -13,7 +13,7 @@ function Tabs({ pathname }: { pathname: string | null }) {
   const t = useTranslations("nav");
   const s = useShellStrings();
   return (
-    <nav aria-label={s.sections} className="fixed inset-x-0 bottom-0 z-30 xl:hidden">
+    <nav aria-label={s.sections} className="fixed inset-x-0 bottom-0 z-30 lg:hidden">
       <div className="on-bar mx-auto max-w-2xl rounded-t-[1.375rem] bg-bar px-1.5 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_0_var(--bar-edge)]">
         <ul className="grid grid-cols-5">
           {DATABASE_NAV.filter((item) => item.key !== "clothing" && item.key !== "npcs" && !UNCOLLECTED_SEGMENTS.includes(item.key)).map((item) => {
@@ -29,7 +29,9 @@ function Tabs({ pathname }: { pathname: string | null }) {
                   )}
                 >
                   <SectionArt section={item.key} className="size-8 rounded-[0.5625rem]" />
-                  <span className="line-clamp-1 max-w-full break-all">{t(item.key)}</span>
+                  <span className="line-clamp-1 max-w-full break-all">
+                    {item.key === "gallery" ? t("tab.gallery") : t(item.key)}
+                  </span>
                 </Link>
               </li>
             );

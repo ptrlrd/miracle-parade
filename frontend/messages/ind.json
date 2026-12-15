@@ -178,6 +178,9 @@
       "learn": "Pelajari",
       "updates": "Kabar terbaru",
       "community": "Komunitas"
+    },
+    "tab": {
+      "gallery": "Galeri"
     }
   },
   "kinds": {
@@ -393,6 +396,8 @@
     "searchJump": "Langsung ke",
     "searchNoResults": "Tidak ada yang cocok untuk",
     "searchNoResultsHint": "Coba kata yang lebih pendek, atau jelajahi salah satu kategori.",
+    "searchMore": "Tampilkan {count} lagi",
+    "searchMatches": "{count} kecocokan",
     "searchError": "Pencarian sedang tidak tersedia. Silakan coba lagi.",
     "searchLoading": "Mencari",
     "searchResultCount": "hasil",
@@ -412,11 +417,11 @@
     "changeColumnDate": "Tanggal",
     "changePatch": "Patch {patch}",
     "searchHint": "Cari",
-    "phoneReset": "Reset harian dalam {time}",
+    "phoneReset": "Reset harian dalam {hours} jam {minutes} menit",
     "phoneUser": "Masuk sebagai {name}",
     "phoneContribute": "Berkontribusi",
     "phoneAccount": "Akunmu",
-    "phoneSignIn": "Belum masuk. Masuk",
+    "phoneSignIn": "Belum masuk",
     "menuAbout": "Tentang",
     "menuApi": "API",
     "menuKofi": "Ko-fi",

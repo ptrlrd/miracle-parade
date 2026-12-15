@@ -52,7 +52,7 @@ export function TrackPrompt() {
       ref={box}
       role="dialog"
       aria-labelledby={titleId}
-      className="on-sheet fixed inset-x-3 bottom-[calc(var(--spacing-tabbar,4rem)+env(safe-area-inset-bottom)+0.75rem)] z-50 mx-auto flex max-w-xl flex-wrap items-center justify-end gap-x-4 gap-y-2.5 rounded-[1.25rem] border-[3px] border-sheet-border bg-sheet px-3.5 py-3 text-ink shadow-[0_6px_0_var(--edge)] sm:px-4 xl:bottom-3"
+      className="on-sheet fixed inset-x-3 bottom-[calc(var(--spacing-tabbar,4rem)+env(safe-area-inset-bottom)+0.75rem)] z-50 mx-auto flex max-w-xl flex-wrap items-center justify-end gap-x-4 gap-y-2.5 rounded-[1.25rem] border-[3px] border-sheet-border bg-sheet px-3.5 py-3 text-ink shadow-[0_6px_0_var(--edge)] sm:px-4 lg:bottom-3"
     >
       <div className="min-w-0 flex-1 basis-64">
         <p id={titleId} className="font-display text-base font-extrabold">

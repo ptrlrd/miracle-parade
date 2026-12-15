@@ -178,6 +178,9 @@
       "learn": "Tìm hiểu",
       "updates": "Tin mới",
       "community": "Cộng đồng"
+    },
+    "tab": {
+      "gallery": "Vạn Tượng"
     }
   },
   "kinds": {
@@ -393,6 +396,8 @@
     "searchJump": "Đi tới",
     "searchNoResults": "Không có kết quả cho",
     "searchNoResultsHint": "Hãy thử từ ngắn hơn, hoặc duyệt theo danh mục.",
+    "searchMore": "Hiện thêm {count}",
+    "searchMatches": "{count} kết quả khớp",
     "searchError": "Hiện không thể tìm kiếm. Vui lòng thử lại.",
     "searchLoading": "Đang tìm",
     "searchResultCount": "kết quả",
@@ -412,11 +417,11 @@
     "changeColumnDate": "Ngày",
     "changePatch": "Phiên bản {patch}",
     "searchHint": "Tìm kiếm",
-    "phoneReset": "Làm mới hằng ngày sau {time}",
+    "phoneReset": "Làm mới hằng ngày sau {hours} giờ {minutes} phút",
     "phoneUser": "Đang đăng nhập với tên {name}",
     "phoneContribute": "Đóng góp",
     "phoneAccount": "Tài khoản của bạn",
-    "phoneSignIn": "Chưa đăng nhập. Đăng nhập",
+    "phoneSignIn": "Chưa đăng nhập",
     "menuAbout": "Giới thiệu",
     "menuApi": "API",
     "menuKofi": "Ko-fi",

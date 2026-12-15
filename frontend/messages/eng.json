@@ -426,6 +426,9 @@
       "learn": "Learn",
       "updates": "Keep up",
       "community": "Community"
+    },
+    "tab": {
+      "gallery": "Gallery"
     }
   },
   "kinds": {
@@ -641,6 +644,8 @@
     "searchJump": "Jump to",
     "searchNoResults": "No matches for",
     "searchNoResultsHint": "Try a shorter word, or browse a category instead.",
+    "searchMore": "Show {count} more",
+    "searchMatches": "{count, plural, one {# match} other {# matches}}",
     "searchError": "Search is unavailable right now. Please try again.",
     "searchLoading": "Searching",
     "searchResultCount": "results",
@@ -660,11 +665,11 @@
     "changeColumnDate": "Date",
     "changePatch": "Patch {patch}",
     "searchHint": "Search",
-    "phoneReset": "Daily reset in {time}",
+    "phoneReset": "Daily reset in {hours} h {minutes} min",
     "phoneUser": "Signed in as {name}",
     "phoneContribute": "Contribute",
     "phoneAccount": "Your account",
-    "phoneSignIn": "Not signed in. Sign in",
+    "phoneSignIn": "Not signed in",
     "menuAbout": "About",
     "menuApi": "API",
     "menuKofi": "Ko-fi",

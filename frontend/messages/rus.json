@@ -178,6 +178,9 @@
       "learn": "Механики",
       "updates": "Новости",
       "community": "Сообщество"
+    },
+    "tab": {
+      "gallery": "Галерея"
     }
   },
   "kinds": {
@@ -393,6 +396,8 @@
     "searchJump": "Перейти",
     "searchNoResults": "Ничего не найдено по запросу",
     "searchNoResultsHint": "Попробуйте слово покороче или откройте нужную категорию.",
+    "searchMore": "Показать ещё {count}",
+    "searchMatches": "{count, plural, one {# совпадение} few {# совпадения} many {# совпадений} other {# совпадения}}",
     "searchError": "Поиск сейчас недоступен. Попробуйте ещё раз.",
     "searchLoading": "Ищем",
     "searchResultCount": "результатов",
@@ -412,11 +417,11 @@
     "changeColumnDate": "Дата",
     "changePatch": "Патч {patch}",
     "searchHint": "Поиск",
-    "phoneReset": "Ежедневный сброс через {time}",
+    "phoneReset": "Ежедневный сброс через {hours} ч {minutes} мин",
     "phoneUser": "Вы вошли как {name}",
     "phoneContribute": "Участвовать",
     "phoneAccount": "Ваш аккаунт",
-    "phoneSignIn": "Вы не вошли. Войти",
+    "phoneSignIn": "Вы не вошли",
     "menuAbout": "О сайте",
     "menuApi": "API",
     "menuKofi": "Ko-fi",

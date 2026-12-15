@@ -43,10 +43,10 @@ const RING = 2 * Math.PI * 19;
 const PHONE = "(max-width: 639px)";
 const TOUCH = "(pointer: coarse)";
 const SPOT =
-  "fixed right-3 z-40 bottom-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom)+1.75rem)] size-14 rounded-full border-[3px] border-paper shadow-[0_4px_0_var(--edge)] xl:right-5 xl:bottom-5";
-const DOCKED = "relative ml-auto size-9 shrink-0 rounded-full border-2 border-bar-raise";
+  "fixed right-3 z-40 bottom-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom)+1.75rem)] size-14 rounded-full border-[3px] border-paper shadow-[0_4px_0_var(--edge)] lg:right-5 lg:bottom-5";
+const DOCKED = "relative ml-auto size-9 shrink-0 rounded-full border-2 border-bar-raise after:absolute after:-inset-1.5";
 const WINDOW =
-  "fixed inset-x-0 top-[var(--ask-top,0px)] z-50 h-[var(--ask-height,100dvh)] sm:inset-x-auto sm:top-[4.75rem] sm:right-3 sm:bottom-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom)+6.25rem)] sm:z-40 sm:h-auto sm:w-[23.75rem] xl:top-auto xl:right-5 xl:bottom-24 xl:h-[min(35rem,calc(100dvh-11.25rem))]";
+  "fixed inset-x-0 top-[var(--ask-top,0px)] z-50 h-[var(--ask-height,100dvh)] sm:inset-x-auto sm:top-[4.75rem] sm:right-3 sm:bottom-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom)+6.25rem)] sm:z-40 sm:h-auto sm:w-[23.75rem] lg:top-auto lg:right-5 lg:bottom-24 lg:h-[min(35rem,calc(100dvh-11.25rem))]";
 const CALM = "[-webkit-tap-highlight-color:transparent] touch-manipulation";
 
 function subscribePhone(onChange: () => void): () => void {

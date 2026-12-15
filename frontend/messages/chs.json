@@ -178,6 +178,9 @@
       "learn": "了解玩法",
       "updates": "最新动态",
       "community": "社区"
+    },
+    "tab": {
+      "gallery": "万象馆"
     }
   },
   "kinds": {
@@ -393,6 +396,8 @@
     "searchJump": "前往",
     "searchNoResults": "没有找到匹配项：",
     "searchNoResultsHint": "试试更短的词，或者改为浏览某个分类。",
+    "searchMore": "再显示 {count} 个",
+    "searchMatches": "{count} 个匹配",
     "searchError": "搜索暂时不可用，请稍后再试。",
     "searchLoading": "正在搜索",
     "searchResultCount": "条结果",
@@ -412,11 +417,11 @@
     "changeColumnDate": "日期",
     "changePatch": "版本 {patch}",
     "searchHint": "搜索",
-    "phoneReset": "距每日重置还有 {time}",
+    "phoneReset": "{hours}小时{minutes}分钟后每日重置",
     "phoneUser": "当前登录为 {name}",
     "phoneContribute": "贡献",
     "phoneAccount": "你的账号",
-    "phoneSignIn": "尚未登录。点此登录",
+    "phoneSignIn": "尚未登录",
     "menuAbout": "关于",
     "menuApi": "API",
     "menuKofi": "Ko-fi",

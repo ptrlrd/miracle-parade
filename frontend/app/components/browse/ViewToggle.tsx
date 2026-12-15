@@ -37,7 +37,7 @@ export function ViewToggle({
           title={option.label}
           onClick={() => onChange(option.value)}
           className={cn(
-            "inline-flex size-[2.375rem] cursor-pointer items-center justify-center rounded-full transition-colors duration-150 sm:size-[2.125rem]",
+            "inline-flex size-11 cursor-pointer items-center justify-center rounded-full transition-colors duration-150 sm:size-[2.125rem]",
             view === option.value ? "bg-action text-action-ink" : "text-ink hover:bg-panel-edge",
           )}
         >

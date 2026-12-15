@@ -21,7 +21,7 @@ export default function Header() {
           <SearchTrigger variant="icon" className="md:hidden" />
           {backendUrl() && <AccountIconLink className="sm:hidden" />}
           <LocaleSwitcher className="hidden xl:inline-flex" />
-          {backendUrl() && <AccountButton className="max-sm:hidden xl:max-2xl:hidden" />}
+          {backendUrl() && <AccountButton className="max-sm:hidden" />}
           {backendUrl() && <SignInButton className="max-sm:hidden" />}
           <MoreMenu />
         </div>

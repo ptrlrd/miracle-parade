@@ -178,6 +178,9 @@
       "learn": "Öğren",
       "updates": "Güncel",
       "community": "Topluluk"
+    },
+    "tab": {
+      "gallery": "Galeri"
     }
   },
   "kinds": {
@@ -393,6 +396,8 @@
     "searchJump": "Şuraya git",
     "searchNoResults": "Eşleşme bulunamadı:",
     "searchNoResultsHint": "Daha kısa bir sözcük dene veya bir kategoriye göz at.",
+    "searchMore": "{count} tane daha göster",
+    "searchMatches": "{count} eşleşme",
     "searchError": "Arama şu anda kullanılamıyor. Lütfen tekrar dene.",
     "searchLoading": "Aranıyor",
     "searchResultCount": "sonuç",
@@ -412,11 +417,11 @@
     "changeColumnDate": "Tarih",
     "changePatch": "Yama {patch}",
     "searchHint": "Ara",
-    "phoneReset": "Günlük sıfırlamaya {time}",
+    "phoneReset": "Günlük sıfırlamaya {hours} sa {minutes} dk",
     "phoneUser": "{name} olarak oturum açıldı",
     "phoneContribute": "Katkıda bulun",
     "phoneAccount": "Hesabın",
-    "phoneSignIn": "Oturum açılmadı. Oturum aç",
+    "phoneSignIn": "Oturum açılmadı",
     "menuAbout": "Hakkında",
     "menuApi": "API",
     "menuKofi": "Ko-fi",

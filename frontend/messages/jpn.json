@@ -411,6 +411,9 @@
       "learn": "しくみを知る",
       "updates": "最新情報",
       "community": "コミュニティ"
+    },
+    "tab": {
+      "gallery": "図鑑"
     }
   },
   "common": {
@@ -464,6 +467,8 @@
     "searchClearRecentLong": "最近の検索を消去",
     "searchNoResults": "一致する項目がありません:",
     "searchNoResultsHint": "短い言葉で試すか、カテゴリから探してみてください。",
+    "searchMore": "さらに{count}件表示",
+    "searchMatches": "{count}件一致",
     "searchError": "現在検索を利用できません。もう一度お試しください。",
     "searchLoading": "検索中",
     "searchResultCount": "件",
@@ -482,11 +487,11 @@
     "planned": "予定している内容",
     "meanwhile": "それまでは",
     "changeColumnDate": "日付",
-    "phoneReset": "デイリーリセットまで {time}",
+    "phoneReset": "デイリーリセットまで{hours}時間{minutes}分",
     "phoneUser": "{name}でログイン中",
     "phoneContribute": "編集に参加",
     "phoneAccount": "アカウント",
-    "phoneSignIn": "未ログイン。ログインする",
+    "phoneSignIn": "未ログイン",
     "menuAbout": "このサイトについて",
     "menuApi": "API",
     "menuKofi": "Ko-fi",

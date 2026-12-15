@@ -2,6 +2,8 @@
 
 import { Suspense, useCallback, useRef, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
+import { UserRound } from "lucide-react";
+import { SignInLink } from "@/app/components/account/AccountButton";
 import { useAccount } from "@/app/components/account/account-store";
 import { iconButtonClasses } from "@/app/components/ui/Button";
 import { InstallLink } from "@/app/components/install/InstallLink";
@@ -11,7 +13,8 @@ import { cn } from "@/lib/cn";
 import { communitySectionHref } from "@/lib/community";
 import { DISCORD_URL, KOFI_URL, SOCIAL_LINKS } from "@/lib/site";
 import { useResetHour } from "@/app/components/server/server-store";
-import { countdown, secondsUntilReset } from "@/lib/daily-reset";
+import { nextReset } from "@/lib/daily-reset";
+import { timeLeft } from "@/lib/market-board";
 import { useCommunitySections } from "./community-sections";
 import { DiscordIcon, Icon, InstagramIcon, KofiIcon, TikTokIcon, XIcon, YouTubeIcon } from "./icons";
 import LocaleSwitcher from "./LocaleSwitcher";
@@ -23,15 +26,8 @@ import { ArtMark } from "@/app/components/icons/ArtMark";
 import { useShellStrings } from "./strings";
 
 const APPS = NAV_ITEMS.filter((item) => item.key !== "home");
-const SOCIAL_APPS = {
-  X: { icon: XIcon, tile: "bg-social-x text-snow" },
-  Instagram: {
-    icon: InstagramIcon,
-    tile: "bg-(image:--social-instagram) text-snow",
-  },
-  TikTok: { icon: TikTokIcon, tile: "bg-social-tiktok text-snow" },
-  YouTube: { icon: YouTubeIcon, tile: "bg-social-youtube text-snow" },
-};
+const SOCIAL_ICON = { X: XIcon, Instagram: InstagramIcon, TikTok: TikTokIcon, YouTube: YouTubeIcon };
+const APP_LABEL = "line-clamp-3 max-w-full font-display text-fine leading-tight font-extrabold hyphens-auto [overflow-wrap:anywhere]";
 const PAGES = [
   { key: "about", href: "/about", art: "book", label: "menuAbout" },
   { key: "api", href: "/developers", art: "code", label: "menuApi" },
@@ -52,11 +48,8 @@ function ResetClock() {
   const second = useSyncExternalStore(subscribeSecond, currentSecond, serverNull);
   const resetHour = useResetHour();
   if (second === null) return <span />;
-  return (
-    <span className="tabular-nums">
-      {t("phoneReset", { time: countdown(secondsUntilReset(second * 1000, resetHour)) })}
-    </span>
-  );
+  const now = second * 1000;
+  return <span className="tabular-nums">{t("phoneReset", timeLeft(nextReset(now, resetHour).getTime(), now))}</span>;
 }
 
 function CommunityApps({ pathname, onOpen }: { pathname: string | null; onOpen: () => void }) {
@@ -79,9 +72,7 @@ function CommunityApps({ pathname, onOpen }: { pathname: string | null; onOpen: 
               active && "outline-[3px] outline-offset-2 outline-action-press",
             )}
           />
-          <span className="line-clamp-2 max-w-full font-display text-fine leading-tight font-extrabold break-words">
-            {section.name}
-          </span>
+          <span className={APP_LABEL}>{section.name}</span>
         </Link>
       </li>
     );
@@ -129,17 +120,16 @@ function Menu({ pathname }: { pathname: string | null }) {
               <LocaleSwitcher />
             </div>
             <h2 className="mt-2 text-headline leading-tight">{site("name")}</h2>
-            <p className="text-fine font-bold text-muted">
-              {account.status === "signedIn" ? (
-                shell("phoneUser", { name: account.me.user.username })
-              ) : (
-                <Link href="/account" onClick={close} className="link">
-                  {shell("phoneSignIn")}
-                </Link>
-              )}
-            </p>
+            {account.status === "signedIn" ? (
+              <p className="text-fine font-bold text-muted">{shell("phoneUser", { name: account.me.user.username })}</p>
+            ) : (
+              <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                <p className="text-fine font-bold text-muted">{shell("phoneSignIn")}</p>
+                <SignInLink />
+              </div>
+            )}
             <InstallLink onOpen={close} className="link mt-1 block self-start text-left text-fine font-extrabold" />
-            <div className="relative mt-3 flex min-h-0 flex-1 flex-col">
+            <div className="relative mt-3 flex min-h-0 flex-1 flex-col lg:hidden">
               <div
                 ref={apps}
                 onScroll={(event) => measure(event.currentTarget)}
@@ -168,7 +158,7 @@ function Menu({ pathname }: { pathname: string | null }) {
                           <NewBadge decorative label={t("new")} className="absolute -top-1.5 -right-3" />
                         )}
                       </span>
-                      <span className="line-clamp-2 max-w-full font-display text-fine leading-tight font-extrabold">
+                      <span className={APP_LABEL}>
                         {t(item.key)}
                         {isNew(item.key) && <span className="sr-only">, {t("new")}</span>}
                       </span>
@@ -194,69 +184,8 @@ function Menu({ pathname }: { pathname: string | null }) {
                           active && "outline-[3px] outline-offset-2 outline-action-press",
                         )}
                       />
-                      <span className="line-clamp-2 max-w-full font-display text-fine leading-tight font-extrabold">
-                        {shell(page.label)}
-                      </span>
+                      <span className={APP_LABEL}>{shell(page.label)}</span>
                     </Link>
-                  </li>
-                );
-              })}
-              <li className="min-w-0">
-                <a
-                  href={KOFI_URL}
-                  target="_blank"
-                  rel="noopener"
-                  onClick={close}
-                  className="group/app flex flex-col items-center gap-1.5 rounded-ctl text-center"
-                >
-                  <span className={cn("flex size-[3.75rem] items-center justify-center rounded-[1.25rem] text-ink shadow-[inset_0_-4px_0_rgb(0_0_0/0.12)] transition-transform duration-150 group-hover/app:-translate-y-0.5", "bg-tile-coral")}>
-                    <KofiIcon className="size-7" />
-                  </span>
-                  <span className="line-clamp-2 max-w-full font-display text-fine leading-tight font-extrabold">
-                    {shell("menuKofi")}
-                  </span>
-                </a>
-              </li>
-              <li className="min-w-0">
-                <a
-                  href={DISCORD_URL}
-                  target="_blank"
-                  rel="noopener"
-                  onClick={close}
-                  className="group/app flex flex-col items-center gap-1.5 rounded-ctl text-center"
-                >
-                  <span className={cn("flex size-[3.75rem] items-center justify-center rounded-[1.25rem] text-ink shadow-[inset_0_-4px_0_rgb(0_0_0/0.12)] transition-transform duration-150 group-hover/app:-translate-y-0.5", "bg-tile-blue")}>
-                    <DiscordIcon className="size-7" />
-                  </span>
-                  <span className="line-clamp-2 max-w-full font-display text-fine leading-tight font-extrabold">
-                    {shell("menuDiscord")}
-                  </span>
-                </a>
-              </li>
-              {SOCIAL_LINKS.map((link) => {
-                const app = SOCIAL_APPS[link.network];
-                return (
-                  <li key={link.network} className="min-w-0">
-                    <a
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener me"
-                      onClick={close}
-                      aria-label={shell("footerSocialOn", { network: link.network })}
-                      className="group/app flex flex-col items-center gap-1.5 rounded-ctl text-center"
-                    >
-                      <span
-                        className={cn(
-                          "flex size-[3.75rem] items-center justify-center rounded-[1.25rem] shadow-[inset_0_-4px_0_rgb(0_0_0/0.18)] transition-transform duration-150 group-hover/app:-translate-y-0.5",
-                          app.tile,
-                        )}
-                      >
-                        <app.icon className="size-7" />
-                      </span>
-                      <span aria-hidden className="line-clamp-2 max-w-full font-display text-fine leading-tight font-extrabold">
-                        {link.network}
-                      </span>
-                    </a>
                   </li>
                 );
               })}
@@ -273,6 +202,36 @@ function Menu({ pathname }: { pathname: string | null }) {
                 </span>
               )}
             </div>
+            <div className="mt-3 flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 text-fine font-extrabold">
+              <a href={DISCORD_URL} target="_blank" rel="noopener" onClick={close} className="link inline-flex min-h-11 items-center gap-1.5 lg:hidden">
+                <DiscordIcon className="size-4" />
+                {shell("menuDiscord")}
+              </a>
+              <a href={KOFI_URL} target="_blank" rel="noopener" onClick={close} className="link inline-flex min-h-11 items-center gap-1.5 lg:hidden">
+                <KofiIcon className="size-4" />
+                {shell("menuKofi")}
+              </a>
+              <ul aria-label={shell("footerSocial")} className="flex items-center gap-1.5 lg:ml-0">
+                {SOCIAL_LINKS.map((link) => {
+                  const Glyph = SOCIAL_ICON[link.network];
+                  return (
+                    <li key={link.network}>
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener me"
+                        onClick={close}
+                        aria-label={shell("footerSocialOn", { network: link.network })}
+                        title={shell("footerSocialOn", { network: link.network })}
+                        className="flex size-11 items-center justify-center rounded-full border-2 border-rule-strong bg-raise text-ink transition-colors duration-150 hover:border-action-press hover:bg-action hover:text-action-ink"
+                      >
+                        <Glyph className="size-5" />
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
             <div className="on-bar mt-3 flex shrink-0 items-center justify-between rounded-full bg-bar px-2.5 py-1.5">
               <Link href="/" onClick={close} aria-label={t("home")} className={DOCK}>
                 <Icon name="home" />
@@ -282,7 +241,7 @@ function Menu({ pathname }: { pathname: string | null }) {
                 <Icon name="edit" />
               </Link>
               <Link href="/account" onClick={close} aria-label={shell("phoneAccount")} className={DOCK}>
-                <Icon name="neighbors" />
+                <UserRound aria-hidden className="size-5" strokeWidth={2.4} />
               </Link>
               <button type="button" onClick={close} aria-label={s.close} className={cn(DOCK, "cursor-pointer")}>
                 <Icon name="close" />

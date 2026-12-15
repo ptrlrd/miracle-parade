@@ -1831,9 +1831,9 @@ export async function EntityView({ entity }: { entity: Entity }) {
             <div className="mt-2 flex flex-wrap items-center gap-2">
               {chips}
               {entity.kind === "planetoid" ? (
-                <MyPlanetToggle id={entity.id} className="min-h-9" />
+                <MyPlanetToggle id={entity.id} className="min-h-11 sm:min-h-9" />
               ) : (
-                <FoundToggle variant="pill" id={entity.id} kind={entity.kind} name={name} className="min-h-9 text-small" />
+                <FoundToggle variant="pill" id={entity.id} kind={entity.kind} name={name} className="min-h-11 text-small sm:min-h-9" />
               )}
             </div>
             {entity.kind === "critter" && <BiggestCatch creature={entity.id} />}

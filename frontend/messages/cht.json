@@ -178,6 +178,9 @@
       "learn": "了解玩法",
       "updates": "最新動態",
       "community": "社群"
+    },
+    "tab": {
+      "gallery": "萬象館"
     }
   },
   "kinds": {
@@ -393,6 +396,8 @@
     "searchJump": "前往",
     "searchNoResults": "找不到符合的結果：",
     "searchNoResultsHint": "試試較短的關鍵字，或改為瀏覽分類。",
+    "searchMore": "再顯示 {count} 個",
+    "searchMatches": "{count} 個符合",
     "searchError": "目前無法搜尋，請再試一次。",
     "searchLoading": "搜尋中",
     "searchResultCount": "筆結果",
@@ -412,11 +417,11 @@
     "changeColumnDate": "日期",
     "changePatch": "版本 {patch}",
     "searchHint": "搜尋",
-    "phoneReset": "距離每日重置還有 {time}",
+    "phoneReset": "{hours}小時{minutes}分鐘後每日重置",
     "phoneUser": "目前以 {name} 的身分登入",
     "phoneContribute": "貢獻",
     "phoneAccount": "你的帳號",
-    "phoneSignIn": "尚未登入。點此登入",
+    "phoneSignIn": "尚未登入",
     "menuAbout": "關於",
     "menuApi": "API",
     "menuKofi": "Ko-fi",
