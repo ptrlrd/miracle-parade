@@ -651,7 +651,7 @@
       "gallery": {
         "noun": "항목",
         "intro": "모든 물고기, 곤충, 동물, 작물, 채집 재료: 언제 어디서 찾을 수 있는지, 얼마에 팔리는지 정리했습니다.",
-        "searchPlaceholder": "만물 박물관 검색"
+        "searchPlaceholder": "박물관 검색"
       },
       "furniture": {
         "noun": "가구",
@@ -846,8 +846,8 @@
     "status": "상태",
     "featured": "픽업",
     "pieces": "구성품",
-    "pieceCount": "구성품 수",
-    "totalPrice": "상점 가격 합계",
+    "pieceCount": "구성품",
+    "totalPrice": "세트 가격",
     "holds": "내용물",
     "related": "관련 항목",
     "zone": "구역",
@@ -869,7 +869,7 @@
       "neighbor": "<b>{name}</b>의 생일은 {date}입니다.",
       "neighborPlain": "<b>{name}</b>은(는) 당신의 행성으로 이사 올 수 있는 이웃 중 하나입니다.",
       "furniture": "<b>{name}</b>은(는) 집을 꾸미는 {category} 가구입니다.",
-      "clothing": "<b>{name}</b>은(는) 의상으로, {category} 카테고리에 속합니다.",
+      "clothing": "<b>{name}</b>은(는) {noun}입니다.",
       "recipe": "<b>{name}</b>(으)로 <output></output>을(를) 만들 수 있습니다.",
       "recipePlain": "<b>{name}</b>은(는) 제작 레시피입니다.",
       "dish": "<b>{name}</b>은(는) {slots}(으)로 요리합니다.",
@@ -910,7 +910,11 @@
       "sells": "판매가는 {price} {currency}입니다.",
       "set": "{set} 세트에 속합니다.",
       "lives": "이곳에는 {count, plural, one {생물과 채집 재료 #종이} other {생물과 채집 재료 #종이}} 기록되어 있습니다.",
-      "npcPlain": "<b>{name}</b>은(는) 당신의 행성에서 만나는 캐릭터입니다."
+      "npcPlain": "<b>{name}</b>은(는) 당신의 행성에서 만나는 캐릭터입니다.",
+      "clothingSet": "<b>{name}</b>은(는) <set></set> 세트의 {noun}입니다.",
+      "forageTree": "<b>{name}</b>은(는) <tree></tree>에서 떨어집니다.",
+      "planetoidTerrain": "<b>{name}</b>은(는) {terrain} 지형의 행성이고, 대표 과일은 {fruit}입니다.",
+      "planetoidStart": "처음에 고를 수 있는 두 행성 중 하나입니다."
     },
     "critterNoun": {
       "fish": "물고기",
@@ -939,7 +943,32 @@
     "shopOffer": "<shop></shop>: {price} {currency}",
     "growsInto": "자라서 되는 작물",
     "whereToSpend": "쓰는 곳",
-    "setSection": "{set} 세트"
+    "setSection": "{set} 세트",
+    "extraLabel": {
+      "role": "역할",
+      "kind": "종류",
+      "shopPrice": "상점 가격",
+      "recipe": "레시피",
+      "droppedBy": "떨어뜨리는 곳",
+      "shakingDrops": "흔들면 떨어지는 것",
+      "foundAs": "발견 형태",
+      "earnedFrom": "얻는 곳",
+      "spentOn": "쓰는 곳",
+      "unlockedFromStart": "처음부터 해금"
+    },
+    "clothingNoun": {
+      "top": "상의",
+      "bottom": "하의",
+      "dress": "원피스",
+      "shoes": "신발",
+      "socks": "양말",
+      "hat": "모자",
+      "accessory": "액세서리",
+      "bag": "가방",
+      "hair": "헤어스타일",
+      "face": "얼굴 장식",
+      "other": "의상"
+    }
   },
   "plate": {
     "found": "발견",

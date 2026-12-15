@@ -651,7 +651,7 @@
       "gallery": {
         "noun": "kayıt",
         "intro": "Tüm balıklar, böcekler, hayvanlar, mahsuller ve toplanan malzemeler: nerede ve ne zaman bulunur, kaça satılır.",
-        "searchPlaceholder": "Evrensel Galeri'de ara"
+        "searchPlaceholder": "Galeride ara"
       },
       "furniture": {
         "noun": "parça",
@@ -846,8 +846,8 @@
     "status": "Durum",
     "featured": "Öne çıkanlar",
     "pieces": "Parçalar",
-    "pieceCount": "Parça sayısı",
-    "totalPrice": "Toplam dükkan fiyatı",
+    "pieceCount": "Parça",
+    "totalPrice": "Set fiyatı",
     "holds": "İçindekiler",
     "related": "İlgili",
     "zone": "Bölge",
@@ -869,7 +869,7 @@
       "neighbor": "<b>{name}</b> adlı komşunun doğum günü {date}.",
       "neighborPlain": "<b>{name}</b>, gezegenine taşınabilen komşulardan biridir.",
       "furniture": "<b>{name}</b>, evin için {category} kategorisinde bir mobilyadır.",
-      "clothing": "<b>{name}</b>, {category} kategorisinde bir giysidir.",
+      "clothing": "<b>{name}</b>, gardırobun için {noun}.",
       "recipe": "<b>{name}</b> ile şunu üretirsin: <output></output>.",
       "recipePlain": "<b>{name}</b> bir üretim tarifidir.",
       "dish": "<b>{name}</b> şunlarla pişirilir: {slots}.",
@@ -910,7 +910,11 @@
       "sells": "Satış fiyatı: {price} {currency}.",
       "set": "{set} setine aittir.",
       "lives": "Orada kayıtlı {count, plural, one {# canlı veya toplanan malzeme} other {# canlı ve toplanan malzeme}} var.",
-      "npcPlain": "<b>{name}</b>, gezegeninde tanıştığın bir karakterdir."
+      "npcPlain": "<b>{name}</b>, gezegeninde tanıştığın bir karakterdir.",
+      "clothingSet": "<b>{name}</b>, <set></set> setinden {noun}.",
+      "forageTree": "<b>{name}</b>, <tree></tree> ağacından düşer.",
+      "planetoidTerrain": "<b>{name}</b>, {terrain} arazisine sahip bir gezegen ve imza meyvesi {fruit}.",
+      "planetoidStart": "Başlangıçta seçebileceğin iki gezegenden biridir."
     },
     "critterNoun": {
       "fish": "bir balıktır",
@@ -939,7 +943,32 @@
     "shopOffer": "<shop></shop>: {price} {currency}",
     "growsInto": "Şuna dönüşür",
     "whereToSpend": "Nereye harcanır",
-    "setSection": "{set} seti"
+    "setSection": "{set} seti",
+    "extraLabel": {
+      "role": "Rol",
+      "kind": "Tür",
+      "shopPrice": "Mağaza fiyatı",
+      "recipe": "Tarif",
+      "droppedBy": "Düşüren",
+      "shakingDrops": "Sallayınca düşenler",
+      "foundAs": "Bulunduğu biçim",
+      "earnedFrom": "Kazanıldığı yer",
+      "spentOn": "Harcandığı yer",
+      "unlockedFromStart": "Baştan açık"
+    },
+    "clothingNoun": {
+      "top": "bir üst giysi",
+      "bottom": "bir alt giysi",
+      "dress": "bir elbise",
+      "shoes": "bir çift ayakkabı",
+      "socks": "bir çift çorap",
+      "hat": "bir şapka",
+      "accessory": "bir aksesuar",
+      "bag": "bir çanta",
+      "hair": "bir saç modeli",
+      "face": "bir yüz aksesuarı",
+      "other": "bir giysi"
+    }
   },
   "plate": {
     "found": "Bulundu",

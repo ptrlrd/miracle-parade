@@ -651,7 +651,7 @@
       "gallery": {
         "noun": "mục",
         "intro": "Mọi loài cá, côn trùng, động vật, cây trồng và vật thu thập: tìm ở đâu, khi nào và bán được bao nhiêu.",
-        "searchPlaceholder": "Tìm trong Vạn Tượng Hội Quán"
+        "searchPlaceholder": "Tìm sinh vật"
       },
       "furniture": {
         "noun": "món",
@@ -847,7 +847,7 @@
     "featured": "Nổi bật",
     "pieces": "Các món",
     "pieceCount": "Số món",
-    "totalPrice": "Tổng giá cửa hàng",
+    "totalPrice": "Giá cả bộ",
     "holds": "Bên trong có gì",
     "related": "Liên quan",
     "zone": "Vùng",
@@ -869,7 +869,7 @@
       "neighbor": "Sinh nhật của <b>{name}</b> là ngày {date}.",
       "neighborPlain": "<b>{name}</b> là một trong những hàng xóm có thể chuyển đến hành tinh của bạn.",
       "furniture": "<b>{name}</b> là món nội thất thuộc danh mục {category} để trang trí nhà bạn.",
-      "clothing": "<b>{name}</b> là một món trang phục, thuộc danh mục {category}.",
+      "clothing": "<b>{name}</b> là {noun} cho tủ đồ của bạn.",
       "recipe": "<b>{name}</b> giúp bạn chế tạo <output></output>.",
       "recipePlain": "<b>{name}</b> là một công thức chế tạo.",
       "dish": "Nấu <b>{name}</b> từ {slots}.",
@@ -910,7 +910,11 @@
       "sells": "Bán được {price} {currency}.",
       "set": "Thuộc bộ {set}.",
       "lives": "{count, plural, other {# sinh vật và vật thu thập}} được ghi nhận ở đó.",
-      "npcPlain": "<b>{name}</b> là một nhân vật bạn gặp trên hành tinh của mình."
+      "npcPlain": "<b>{name}</b> là một nhân vật bạn gặp trên hành tinh của mình.",
+      "clothingSet": "<b>{name}</b> là {noun} thuộc bộ <set></set>.",
+      "forageTree": "<b>{name}</b> rơi ra từ <tree></tree>.",
+      "planetoidTerrain": "<b>{name}</b> là hành tinh có địa hình {terrain}, và loại quả đặc trưng là {fruit}.",
+      "planetoidStart": "Đây là một trong hai hành tinh bạn có thể chọn khi bắt đầu."
     },
     "critterNoun": {
       "fish": "một loài cá",
@@ -939,7 +943,32 @@
     "shopOffer": "<shop></shop>: {price} {currency}",
     "growsInto": "Lớn thành",
     "whereToSpend": "Dùng ở đâu",
-    "setSection": "Bộ {set}"
+    "setSection": "Bộ {set}",
+    "extraLabel": {
+      "role": "Vai trò",
+      "kind": "Loại",
+      "shopPrice": "Giá cửa hàng",
+      "recipe": "Công thức",
+      "droppedBy": "Rơi ra từ",
+      "shakingDrops": "Rung cây rơi ra",
+      "foundAs": "Xuất hiện dưới dạng",
+      "earnedFrom": "Nhận từ",
+      "spentOn": "Dùng cho",
+      "unlockedFromStart": "Mở khóa từ đầu"
+    },
+    "clothingNoun": {
+      "top": "một chiếc áo",
+      "bottom": "một món đồ mặc dưới",
+      "dress": "một chiếc váy liền",
+      "shoes": "một đôi giày",
+      "socks": "một đôi tất",
+      "hat": "một chiếc mũ",
+      "accessory": "một món phụ kiện",
+      "bag": "một chiếc túi",
+      "hair": "một kiểu tóc",
+      "face": "một món phụ kiện mặt",
+      "other": "một món trang phục"
+    }
   },
   "plate": {
     "found": "Đã tìm thấy",

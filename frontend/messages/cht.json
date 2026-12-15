@@ -651,7 +651,7 @@
       "gallery": {
         "noun": "筆條目",
         "intro": "所有的魚、昆蟲、動物、作物和採摘素材：在哪裡、什麼時候找得到，以及售價多少。",
-        "searchPlaceholder": "搜尋萬象館"
+        "searchPlaceholder": "搜尋圖鑑"
       },
       "furniture": {
         "noun": "件家具",
@@ -847,7 +847,7 @@
     "featured": "登場物品",
     "pieces": "套組內容",
     "pieceCount": "件數",
-    "totalPrice": "商店總價",
+    "totalPrice": "套裝價格",
     "holds": "內容物",
     "related": "相關內容",
     "zone": "區域",
@@ -869,7 +869,7 @@
       "neighbor": "<b>{name}</b>的生日是{date}。",
       "neighborPlain": "<b>{name}</b>是可以搬到你星球上的友鄰之一。",
       "furniture": "<b>{name}</b>是一件{category}類家具，可以裝點你的家。",
-      "clothing": "<b>{name}</b>是一件服裝，屬於{category}分類。",
+      "clothing": "<b>{name}</b>是一件{noun}。",
       "recipe": "<b>{name}</b>可以用來製作<output></output>。",
       "recipePlain": "<b>{name}</b>是一份製作配方。",
       "dish": "用{slots}烹飪<b>{name}</b>。",
@@ -910,7 +910,11 @@
       "sells": "售價為 {price} {currency}。",
       "set": "屬於{set}套組。",
       "lives": "那裡記錄了 {count, plural, other {# 種生物與採摘素材}}。",
-      "npcPlain": "<b>{name}</b>是你會在自己星球上遇到的角色。"
+      "npcPlain": "<b>{name}</b>是你會在自己星球上遇到的角色。",
+      "clothingSet": "<b>{name}</b>是<set></set>套裝中的{noun}。",
+      "forageTree": "<b>{name}</b>從<tree></tree>上掉落。",
+      "planetoidTerrain": "<b>{name}</b>的地形是{terrain}，招牌水果是{fruit}。",
+      "planetoidStart": "它是開局時可選的兩顆星球之一。"
     },
     "critterNoun": {
       "fish": "一種魚",
@@ -939,7 +943,32 @@
     "shopOffer": "<shop></shop>：{price} {currency}",
     "growsInto": "可種出",
     "whereToSpend": "使用途徑",
-    "setSection": "{set}套組"
+    "setSection": "{set}套組",
+    "extraLabel": {
+      "role": "身分",
+      "kind": "種類",
+      "shopPrice": "商店價格",
+      "recipe": "配方",
+      "droppedBy": "掉落來源",
+      "shakingDrops": "搖晃掉落",
+      "foundAs": "出現形式",
+      "earnedFrom": "取得途徑",
+      "spentOn": "用途",
+      "unlockedFromStart": "初始解鎖"
+    },
+    "clothingNoun": {
+      "top": "上衣",
+      "bottom": "下身",
+      "dress": "連身裙",
+      "shoes": "鞋子",
+      "socks": "襪子",
+      "hat": "帽子",
+      "accessory": "飾品",
+      "bag": "包包",
+      "hair": "髮型",
+      "face": "臉部裝飾",
+      "other": "服飾"
+    }
   },
   "plate": {
     "found": "已找到",

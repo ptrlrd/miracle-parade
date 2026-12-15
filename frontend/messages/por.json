@@ -651,7 +651,7 @@
       "gallery": {
         "noun": "entradas",
         "intro": "Todos os peixes, insetos, animais, plantações e itens de coleta: onde e quando encontrar cada um e por quanto se vende.",
-        "searchPlaceholder": "Buscar na Omnigaleria"
+        "searchPlaceholder": "Buscar na galeria"
       },
       "furniture": {
         "noun": "móveis",
@@ -846,8 +846,8 @@
     "status": "Situação",
     "featured": "Em destaque",
     "pieces": "Peças",
-    "pieceCount": "Número de peças",
-    "totalPrice": "Preço total na loja",
+    "pieceCount": "Peças",
+    "totalPrice": "Preço do conjunto",
     "holds": "O que vem dentro",
     "related": "Relacionados",
     "zone": "Zona",
@@ -869,7 +869,7 @@
       "neighbor": "O aniversário de <b>{name}</b> é em {date}.",
       "neighborPlain": "<b>{name}</b> é um dos vizinhos que podem se mudar para o seu planeta.",
       "furniture": "<b>{name}</b> é um móvel da categoria {category} para a sua casa.",
-      "clothing": "<b>{name}</b> é uma peça de roupa, da categoria {category}.",
+      "clothing": "<b>{name}</b> é {noun} para o seu guarda-roupa.",
       "recipe": "<b>{name}</b> permite fabricar <output></output>.",
       "recipePlain": "<b>{name}</b> é uma receita de fabricação.",
       "dish": "Cozinhe <b>{name}</b> com {slots}.",
@@ -910,7 +910,11 @@
       "sells": "É vendido por {price} {currency}.",
       "set": "Faz parte do conjunto {set}.",
       "lives": "{count, plural, one {# criatura ou item de coleta está registrado} other {# criaturas e itens de coleta estão registrados}} lá.",
-      "npcPlain": "<b>{name}</b> é um personagem que você conhece no seu planeta."
+      "npcPlain": "<b>{name}</b> é um personagem que você conhece no seu planeta.",
+      "clothingSet": "<b>{name}</b> é {noun} do conjunto <set></set>.",
+      "forageTree": "<b>{name}</b> cai de <tree></tree>.",
+      "planetoidTerrain": "<b>{name}</b> é um planeta de {terrain}, e sua fruta típica é {fruit}.",
+      "planetoidStart": "É um dos dois planetas que você pode escolher no início."
     },
     "critterNoun": {
       "fish": "um peixe",
@@ -939,7 +943,32 @@
     "shopOffer": "<shop></shop>: {price} {currency}",
     "growsInto": "Vira",
     "whereToSpend": "Onde gastar",
-    "setSection": "Conjunto {set}"
+    "setSection": "Conjunto {set}",
+    "extraLabel": {
+      "role": "Papel",
+      "kind": "Tipo",
+      "shopPrice": "Preço na loja",
+      "recipe": "Receita",
+      "droppedBy": "Cai de",
+      "shakingDrops": "Ao sacudir",
+      "foundAs": "Encontrado como",
+      "earnedFrom": "Obtido em",
+      "spentOn": "Gasto em",
+      "unlockedFromStart": "Liberado desde o início"
+    },
+    "clothingNoun": {
+      "top": "uma peça de cima",
+      "bottom": "uma peça de baixo",
+      "dress": "um vestido",
+      "shoes": "um par de sapatos",
+      "socks": "um par de meias",
+      "hat": "um chapéu",
+      "accessory": "um acessório",
+      "bag": "uma bolsa",
+      "hair": "um penteado",
+      "face": "um acessório de rosto",
+      "other": "uma peça de roupa"
+    }
   },
   "plate": {
     "found": "Encontrado",

@@ -137,6 +137,21 @@ const STARTING_PLANET_ROW = "Starting planet";
 const isStartingPlanet = (entity: Entity) =>
   (entity.extra ?? []).some((row) => row.label.eng === STARTING_PLANET_ROW);
 const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const EXTRA_LABEL = {
+  Role: "role",
+  Kind: "kind",
+  "Shop price": "shopPrice",
+  Recipe: "recipe",
+  "Dropped by": "droppedBy",
+  "Shaking drops": "shakingDrops",
+  "Found as": "foundAs",
+  "Where you get it": "earnedFrom",
+  "Where you spend it": "spentOn",
+  "Default unlocked": "unlockedFromStart",
+} as const;
+type ExtraLabel = (typeof EXTRA_LABEL)[keyof typeof EXTRA_LABEL];
+const extraLabel = (english: string | undefined): ExtraLabel | undefined =>
+  english && english in EXTRA_LABEL ? EXTRA_LABEL[english as keyof typeof EXTRA_LABEL] : undefined;
 const withoutOwnLabel = (value: string, label: string) =>
   label ? value.replace(new RegExp(`^${escapeRegExp(label)}\\s*[:：]\\s*`, "u"), "") : value;
 const isUnknown = (...fields: Field<unknown>[]) => fields.some((field) => field.value === null);
@@ -145,6 +160,8 @@ const OBTAINED_ROW = "Obtained from";
 const HOW_TO_GET_ROW = "How to get";
 const SET_ROW = "Set";
 const DEFAULT_UNLOCKED_ROW = "Default unlocked";
+const TERRAIN_ROW = "Terrain";
+const FRUIT_ROW = "Signature fruit";
 const SPENT_ROW = "Where you spend it";
 const POOL_TABLE = "starsea-call-pools";
 
@@ -471,8 +488,10 @@ export async function EntityView({ entity }: { entity: Entity }) {
     ...(entity.extra ?? [])
       .filter((row) => row !== starRow || starPrices.length <= 1)
       .map((row) => {
-        const label = localize(row.label, locale);
-        const value = withoutOwnLabel(localize(row.value, locale), label);
+        const written = localize(row.label, locale);
+        const relabel = extraLabel(row.label.eng);
+        const label = relabel ? t(`detail.extraLabel.${relabel}`) : written;
+        const value = withoutOwnLabel(withoutOwnLabel(localize(row.value, locale), written), label);
         return {
           label,
           eng: row.label.eng,
@@ -860,16 +879,18 @@ export async function EntityView({ entity }: { entity: Entity }) {
       const inherited = (family?.extra ?? [])
         .filter((row) => INHERITED_ROWS.has(row.label.eng ?? ""))
         .map((row) => ({ label: localize(row.label, locale), value: localize(row.value, locale) }));
+      const treeRow = (entity.extra ?? []).find((row) => SOURCE_TREE_ROWS.includes(row.label.eng ?? ""));
+      const tree = treeRow?.value.eng ? await findByEnglishName(["forage", "crop"], treeRow.value.eng) : null;
       lead.push(
         planetoids.length > 0
           ? t.rich("detail.lead.forage", { ...rich, name, places: () => <EntityLinks entities={planetoids} /> })
-          : t.rich("detail.lead.foragePlain", { ...rich, name }),
+          : tree
+            ? t.rich("detail.lead.forageTree", { ...rich, name, tree: () => <EntityLink entity={tree} /> })
+            : t.rich("detail.lead.foragePlain", { ...rich, name }),
       );
       if (entity.sellPrice.value !== null) {
         lead.push(sells(entity.sellPrice.value));
       }
-      const treeRow = (entity.extra ?? []).find((row) => SOURCE_TREE_ROWS.includes(row.label.eng ?? ""));
-      const tree = treeRow?.value.eng ? await findByEnglishName(["forage", "crop"], treeRow.value.eng) : null;
       if (planetoids.length === 0 && !treeRow) hasUnknown = true;
       leadBlock = (
         <FactStrip
@@ -935,14 +956,25 @@ export async function EntityView({ entity }: { entity: Entity }) {
       hasUnknown = !startUnlocked && isUnknown(entity.sellPrice);
       const category = s.clothingCategory[entity.category];
       chips.push(<Tag key="category">{category}</Tag>);
-      lead.push(t.rich("detail.lead.clothing", { ...rich, name, category: category.toLowerCase() }));
+      const offer = offerOf(ownMentions);
+      if (offer && offer.price !== null) leadColumns[SHOP_TABLE] = new Set(["price", "currency"]);
+      const setRow = (entity.extra ?? []).find((row) => row.label.eng === SET_ROW);
+      const setName = setRow?.value.eng;
+      const ownSet = setPage(linked("partOf"), "outfit-set", setName, true);
+      const noun = t(`detail.clothingNoun.${entity.category}`);
+      lead.push(
+        ownSet || setRow
+          ? t.rich("detail.lead.clothingSet", {
+              ...rich,
+              name,
+              noun,
+              set: () => (ownSet ? <EntityLink entity={ownSet} /> : localize(setRow!.value, locale)),
+            })
+          : t.rich("detail.lead.clothing", { ...rich, name, noun }),
+      );
       if (entity.sellPrice.value !== null) {
         lead.push(sells(entity.sellPrice.value));
       }
-      const offer = offerOf(ownMentions);
-      if (offer && offer.price !== null) leadColumns[SHOP_TABLE] = new Set(["price", "currency"]);
-      const setName = (entity.extra ?? []).find((row) => row.label.eng === SET_ROW)?.value.eng;
-      const ownSet = setPage(linked("partOf"), "outfit-set", setName, true);
       groups = [
         {
           title: s.details,
@@ -1023,7 +1055,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
     }
 
     case "currency": {
-      lead.push(t.rich("detail.lead.currency", { ...rich, name }));
+      if (!description) lead.push(t.rich("detail.lead.currency", { ...rich, name }));
       const [pools, poolTable] = await Promise.all([listEntities("banner"), getDataTable(POOL_TABLE)]);
       const wanted = entity.name.eng?.trim().toLowerCase();
       const exchanges = new Set(
@@ -1068,7 +1100,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
         entity.stock ? getDataTable(entity.stock.table) : null,
       ]);
       const shelves = shopShelves(table, entity.stock);
-      lead.push(t.rich("detail.lead.shop", { ...rich, name }));
+      if (!description) lead.push(t.rich("detail.lead.shop", { ...rich, name }));
       const rows = [
         ...(keeper ? [{ label: s.keeper, value: <EntityLink entity={keeper} /> }] : []),
         ...(accepted.length > 0
@@ -1098,7 +1130,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
                         openWide={at === 0}
                         title={
                           <span className="flex min-w-0 flex-wrap items-baseline gap-x-2">
-                            {shelfTitle(localize(shelf.title, locale))}
+                            {shelfTitle(localize(shelf.title, locale), locale)}
                             <span className="font-sans text-fine font-bold text-muted tabular-nums">
                               {t("data.items", { count: shelf.rows.length })}
                             </span>
@@ -1760,16 +1792,26 @@ export async function EntityView({ entity }: { entity: Entity }) {
       hasUnknown = !home && !reachKnown;
       const hasBiome = entity.biome !== "unknown";
       if (hasBiome) chips.push(<Tag key="biome">{t(`biome.${entity.biome}`)}</Tag>);
+      const terrain = extraByLabel.get(TERRAIN_ROW);
+      const fruit = extraByLabel.get(FRUIT_ROW);
       lead.push(
-        hasBiome
-          ? t.rich("detail.lead.planetoid", {
+        terrain && fruit
+          ? t.rich("detail.lead.planetoidTerrain", {
               ...rich,
               name,
-              biome: t(`biome.${entity.biome}`).toLowerCase(),
+              terrain: localize(terrain.value, locale),
+              fruit: localize(fruit.value, locale),
             })
-          : t.rich("detail.lead.planetoidPlain", { ...rich, name }),
+          : hasBiome
+            ? t.rich("detail.lead.planetoid", {
+                ...rich,
+                name,
+                biome: t(`biome.${entity.biome}`).toLowerCase(),
+              })
+            : t.rich("detail.lead.planetoidPlain", { ...rich, name }),
       );
-      if (total > 0) lead.push(t("detail.lead.lives", { count: total }));
+      if (home) lead.push(t("detail.lead.planetoidStart"));
+      else if (total > 0 && !(terrain && fruit)) lead.push(t("detail.lead.lives", { count: total }));
       groups = [
         {
           title: s.details,
@@ -2144,14 +2186,16 @@ export async function EntityView({ entity }: { entity: Entity }) {
           </div>
 
           <div className="min-w-0 max-lg:order-3 lg:col-start-1 lg:row-start-2">
-            <Para>
-              {leadLines.map((sentence, index) => (
-                <Fragment key={index}>
-                  {index > 0 && " "}
-                  {sentence}
-                </Fragment>
-              ))}
-            </Para>
+            {leadLines.length > 0 && (
+              <Para>
+                {leadLines.map((sentence, index) => (
+                  <Fragment key={index}>
+                    {index > 0 && " "}
+                    {sentence}
+                  </Fragment>
+                ))}
+              </Para>
+            )}
             {description && asWritten(entity.description, <Para>{description}</Para>)}
             {hasUnknown && <UnknownNote />}
           </div>

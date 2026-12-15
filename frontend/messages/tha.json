@@ -651,7 +651,7 @@
       "gallery": {
         "noun": "รายการ",
         "intro": "ปลา แมลง สัตว์ พืชผล และวัสดุที่เก็บได้ทุกชนิด: หาได้ที่ไหน เมื่อไร และขายได้เท่าไร",
-        "searchPlaceholder": "ค้นหาในแกลลอรีโอมนิ"
+        "searchPlaceholder": "ค้นหาแกลลอรี"
       },
       "furniture": {
         "noun": "ชิ้น",
@@ -847,7 +847,7 @@
     "featured": "ไอเทมเด่น",
     "pieces": "ชิ้นในเซ็ต",
     "pieceCount": "จำนวนชิ้น",
-    "totalPrice": "ราคาในร้านรวม",
+    "totalPrice": "ราคาทั้งชุด",
     "holds": "สิ่งที่อยู่ข้างใน",
     "related": "ที่เกี่ยวข้อง",
     "zone": "เขต",
@@ -869,7 +869,7 @@
       "neighbor": "<b>{name}</b> มีวันเกิดวันที่ {date}",
       "neighborPlain": "<b>{name}</b> เป็นหนึ่งในเพื่อนบ้านที่ย้ายมาอยู่ดาวของคุณได้",
       "furniture": "<b>{name}</b> เป็นเฟอร์นิเจอร์หมวด {category} สำหรับตกแต่งบ้าน",
-      "clothing": "<b>{name}</b> เป็นเสื้อผ้า อยู่ในหมวดหมู่ {category}",
+      "clothing": "<b>{name}</b> เป็น{noun}สำหรับตู้เสื้อผ้าของคุณ",
       "recipe": "<b>{name}</b> ใช้สร้าง <output></output>",
       "recipePlain": "<b>{name}</b> เป็นสูตรสร้าง",
       "dish": "ทำ <b>{name}</b> จาก{slots}",
@@ -910,7 +910,11 @@
       "sells": "ขายได้ {price} {currency}",
       "set": "อยู่ในเซ็ต {set}",
       "lives": "{count, plural, one {มีบันทึกสิ่งมีชีวิตหรือวัสดุที่เก็บได้ # ชนิดที่นั่น} other {มีบันทึกสิ่งมีชีวิตและวัสดุที่เก็บได้ # ชนิดที่นั่น}}",
-      "npcPlain": "<b>{name}</b> เป็นตัวละครที่คุณจะได้พบบนดาวของคุณ"
+      "npcPlain": "<b>{name}</b> เป็นตัวละครที่คุณจะได้พบบนดาวของคุณ",
+      "clothingSet": "<b>{name}</b> เป็น{noun}จากชุด <set></set>",
+      "forageTree": "<b>{name}</b> หล่นจาก<tree></tree>",
+      "planetoidTerrain": "<b>{name}</b> เป็นดาวที่มีภูมิประเทศแบบ{terrain} และผลไม้ประจำดาวคือ{fruit}",
+      "planetoidStart": "เป็นหนึ่งในสองดาวที่คุณเลือกเริ่มต้นได้"
     },
     "critterNoun": {
       "fish": "ปลา",
@@ -939,7 +943,32 @@
     "shopOffer": "<shop></shop>: {price} {currency}",
     "growsInto": "ปลูกแล้วได้",
     "whereToSpend": "ใช้ได้ที่ไหน",
-    "setSection": "เซ็ต{set}"
+    "setSection": "เซ็ต{set}",
+    "extraLabel": {
+      "role": "บทบาท",
+      "kind": "ประเภท",
+      "shopPrice": "ราคาในร้าน",
+      "recipe": "สูตร",
+      "droppedBy": "ได้จาก",
+      "shakingDrops": "เขย่าแล้วได้",
+      "foundAs": "พบในรูปแบบ",
+      "earnedFrom": "ได้รับจาก",
+      "spentOn": "ใช้กับ",
+      "unlockedFromStart": "ปลดล็อกตั้งแต่เริ่ม"
+    },
+    "clothingNoun": {
+      "top": "เสื้อ",
+      "bottom": "กางเกงหรือกระโปรง",
+      "dress": "ชุดเดรส",
+      "shoes": "รองเท้า",
+      "socks": "ถุงเท้า",
+      "hat": "หมวก",
+      "accessory": "เครื่องประดับ",
+      "bag": "กระเป๋า",
+      "hair": "ทรงผม",
+      "face": "ของตกแต่งใบหน้า",
+      "other": "เครื่องแต่งกาย"
+    }
   },
   "plate": {
     "found": "พบแล้ว",

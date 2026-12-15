@@ -106,7 +106,7 @@ async function leadSentences(entity: Entity, name: string, locale: Locale): Prom
         t.markup("detail.lead.clothing", {
           ...plain,
           name,
-          category: t(`clothingCategory.${entity.category}`).toLowerCase(),
+          noun: t(`detail.clothingNoun.${entity.category}`),
         }),
         sells(entity.sellPrice.value),
       ];

@@ -651,7 +651,7 @@
       "gallery": {
         "noun": "entri",
         "intro": "Semua ikan, serangga, satwa, tanaman panen, dan temuan alam: di mana dan kapan menemukannya serta berapa harga jualnya.",
-        "searchPlaceholder": "Cari di Omni-Gallery"
+        "searchPlaceholder": "Cari galeri"
       },
       "furniture": {
         "noun": "furnitur",
@@ -846,8 +846,8 @@
     "status": "Status",
     "featured": "Unggulan",
     "pieces": "Item",
-    "pieceCount": "Jumlah item",
-    "totalPrice": "Total harga toko",
+    "pieceCount": "Jumlah",
+    "totalPrice": "Harga set",
     "holds": "Isinya",
     "related": "Terkait",
     "zone": "Zona",
@@ -869,7 +869,7 @@
       "neighbor": "<b>{name}</b> berulang tahun pada {date}.",
       "neighborPlain": "<b>{name}</b> adalah salah satu tetangga yang bisa pindah ke planetmu.",
       "furniture": "<b>{name}</b> adalah perabot kategori {category} untuk rumahmu.",
-      "clothing": "<b>{name}</b> adalah pakaian, dalam kategori {category}.",
+      "clothing": "<b>{name}</b> adalah {noun} untuk lemarimu.",
       "recipe": "<b>{name}</b> memungkinkanmu membuat <output></output>.",
       "recipePlain": "<b>{name}</b> adalah resep kreasi.",
       "dish": "Masak <b>{name}</b> dari {slots}.",
@@ -910,7 +910,11 @@
       "sells": "Harga jualnya {price} {currency}.",
       "set": "Termasuk dalam set {set}.",
       "lives": "{count, plural, other {# hewan dan temuan alam}} tercatat di sana.",
-      "npcPlain": "<b>{name}</b> adalah karakter yang kamu temui di planetmu."
+      "npcPlain": "<b>{name}</b> adalah karakter yang kamu temui di planetmu.",
+      "clothingSet": "<b>{name}</b> adalah {noun} dari set <set></set>.",
+      "forageTree": "<b>{name}</b> jatuh dari <tree></tree>.",
+      "planetoidTerrain": "<b>{name}</b> adalah planet dengan {terrain}, dan buah khasnya adalah {fruit}.",
+      "planetoidStart": "Ini salah satu dari dua planet yang bisa kamu pilih di awal."
     },
     "critterNoun": {
       "fish": "ikan",
@@ -939,7 +943,32 @@
     "shopOffer": "<shop></shop>: {price} {currency}",
     "growsInto": "Tumbuh menjadi",
     "whereToSpend": "Tempat menggunakannya",
-    "setSection": "Set {set}"
+    "setSection": "Set {set}",
+    "extraLabel": {
+      "role": "Peran",
+      "kind": "Jenis",
+      "shopPrice": "Harga toko",
+      "recipe": "Resep",
+      "droppedBy": "Dijatuhkan oleh",
+      "shakingDrops": "Saat diguncang",
+      "foundAs": "Ditemukan sebagai",
+      "earnedFrom": "Didapat dari",
+      "spentOn": "Dipakai untuk",
+      "unlockedFromStart": "Terbuka sejak awal"
+    },
+    "clothingNoun": {
+      "top": "atasan",
+      "bottom": "bawahan",
+      "dress": "gaun",
+      "shoes": "sepasang sepatu",
+      "socks": "sepasang kaus kaki",
+      "hat": "topi",
+      "accessory": "aksesori",
+      "bag": "tas",
+      "hair": "gaya rambut",
+      "face": "aksesori wajah",
+      "other": "pakaian"
+    }
   },
   "plate": {
     "found": "Ditemukan",

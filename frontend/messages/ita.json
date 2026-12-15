@@ -651,7 +651,7 @@
       "gallery": {
         "noun": "voci",
         "intro": "Tutti i pesci, gli insetti, gli animali, le colture e i materiali raccoglibili: dove e quando trovarli e a quanto si vendono.",
-        "searchPlaceholder": "Cerca nell'Omnigalleria"
+        "searchPlaceholder": "Cerca in galleria"
       },
       "furniture": {
         "noun": "elementi",
@@ -846,8 +846,8 @@
     "status": "Stato",
     "featured": "In primo piano",
     "pieces": "Pezzi",
-    "pieceCount": "Numero di pezzi",
-    "totalPrice": "Prezzo totale in negozio",
+    "pieceCount": "Pezzi",
+    "totalPrice": "Prezzo del set",
     "holds": "Contenuto",
     "related": "Correlati",
     "zone": "Zona",
@@ -869,7 +869,7 @@
       "neighbor": "Il compleanno di <b>{name}</b> è il {date}.",
       "neighborPlain": "<b>{name}</b> è uno dei vicini che possono trasferirsi sul tuo pianeta.",
       "furniture": "<b>{name}</b> è un mobile della categoria {category} per la tua casa.",
-      "clothing": "<b>{name}</b> è un capo di abbigliamento, della categoria {category}.",
+      "clothing": "<b>{name}</b> è {noun} per il tuo guardaroba.",
       "recipe": "<b>{name}</b> ti permette di creare <output></output>.",
       "recipePlain": "<b>{name}</b> è una ricetta di creazione.",
       "dish": "Cucina <b>{name}</b> con {slots}.",
@@ -910,7 +910,11 @@
       "sells": "Si vende a {price} {currency}.",
       "set": "Fa parte del set {set}.",
       "lives": "{count, plural, one {Vi è registrata # creatura o materiale raccoglibile.} other {Vi sono registrati # tra creature e materiali raccoglibili.}}",
-      "npcPlain": "<b>{name}</b> è un personaggio che incontri sul tuo pianeta."
+      "npcPlain": "<b>{name}</b> è un personaggio che incontri sul tuo pianeta.",
+      "clothingSet": "<b>{name}</b> è {noun} del set <set></set>.",
+      "forageTree": "<b>{name}</b> cade da <tree></tree>.",
+      "planetoidTerrain": "<b>{name}</b> è un pianeta di {terrain}, e il suo frutto tipico è {fruit}.",
+      "planetoidStart": "È uno dei due pianeti tra cui puoi scegliere all’inizio."
     },
     "critterNoun": {
       "fish": "un pesce",
@@ -939,7 +943,32 @@
     "shopOffer": "<shop></shop>: {price} {currency}",
     "growsInto": "Diventa",
     "whereToSpend": "Dove spenderlo",
-    "setSection": "Set {set}"
+    "setSection": "Set {set}",
+    "extraLabel": {
+      "role": "Ruolo",
+      "kind": "Tipo",
+      "shopPrice": "Prezzo in negozio",
+      "recipe": "Ricetta",
+      "droppedBy": "Lo lascia cadere",
+      "shakingDrops": "Scuotendo",
+      "foundAs": "Si trova come",
+      "earnedFrom": "Si ottiene da",
+      "spentOn": "Si spende per",
+      "unlockedFromStart": "Sbloccato dall’inizio"
+    },
+    "clothingNoun": {
+      "top": "un capo superiore",
+      "bottom": "un capo inferiore",
+      "dress": "un abito",
+      "shoes": "un paio di scarpe",
+      "socks": "un paio di calze",
+      "hat": "un cappello",
+      "accessory": "un accessorio",
+      "bag": "una borsa",
+      "hair": "un’acconciatura",
+      "face": "un accessorio per il viso",
+      "other": "un capo"
+    }
   },
   "plate": {
     "found": "Trovato",

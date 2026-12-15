@@ -899,7 +899,7 @@
       "gallery": {
         "noun": "entries",
         "intro": "Every fish, bug, animal, crop and forageable: where and when to find it and what it sells for.",
-        "searchPlaceholder": "Search the Omni Gallery"
+        "searchPlaceholder": "Search gallery"
       },
       "furniture": {
         "noun": "pieces",
@@ -1094,8 +1094,8 @@
     "status": "Status",
     "featured": "Featured",
     "pieces": "Pieces",
-    "pieceCount": "Number of pieces",
-    "totalPrice": "Total shop price",
+    "pieceCount": "Pieces",
+    "totalPrice": "Set price",
     "holds": "What's inside",
     "related": "Related",
     "zone": "Zone",
@@ -1117,7 +1117,7 @@
       "neighbor": "<b>{name}</b> celebrates a birthday on {date}.",
       "neighborPlain": "<b>{name}</b> is one of the neighbors who can move to your planet.",
       "furniture": "<b>{name}</b> is a {category} piece for your home.",
-      "clothing": "<b>{name}</b> belongs in the {category} part of your wardrobe.",
+      "clothing": "<b>{name}</b> is {noun} for your wardrobe.",
       "recipe": "<b>{name}</b> lets you craft <output></output>.",
       "recipePlain": "<b>{name}</b> is a crafting recipe.",
       "dish": "Cook <b>{name}</b> from {slots}.",
@@ -1158,7 +1158,11 @@
       "sells": "It sells for {price} {currency}.",
       "set": "It's part of the {set} set.",
       "lives": "{count, plural, one {# creature or forageable lives} other {# creatures and forageables live}} there.",
-      "npcPlain": "<b>{name}</b> is a character you meet on your planet."
+      "npcPlain": "<b>{name}</b> is a character you meet on your planet.",
+      "clothingSet": "<b>{name}</b> is {noun} from the <set></set> set.",
+      "forageTree": "<b>{name}</b> drops from <tree></tree>.",
+      "planetoidTerrain": "<b>{name}</b> is a planet of {terrain}, and its signature fruit is {fruit}.",
+      "planetoidStart": "It is one of the two planets you can choose to start on."
     },
     "critterNoun": {
       "fish": "a fish",
@@ -1187,7 +1191,32 @@
     "shopOffer": "<shop></shop>: {price} {currency}",
     "growsInto": "Grows into",
     "whereToSpend": "Where to spend it",
-    "setSection": "{set} set"
+    "setSection": "{set} set",
+    "extraLabel": {
+      "role": "Role",
+      "kind": "Kind",
+      "shopPrice": "Shop price",
+      "recipe": "Recipe",
+      "droppedBy": "Dropped by",
+      "shakingDrops": "Shaking drops",
+      "foundAs": "Found as",
+      "earnedFrom": "Earned from",
+      "spentOn": "Spent on",
+      "unlockedFromStart": "Unlocked from start"
+    },
+    "clothingNoun": {
+      "top": "a top",
+      "bottom": "a bottom",
+      "dress": "a dress",
+      "shoes": "a pair of shoes",
+      "socks": "a pair of socks",
+      "hat": "a hat",
+      "accessory": "an accessory",
+      "bag": "a bag",
+      "hair": "a hairstyle",
+      "face": "a face accessory",
+      "other": "a wardrobe piece"
+    }
   },
   "plate": {
     "found": "Found",

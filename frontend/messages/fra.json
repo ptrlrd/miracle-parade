@@ -651,7 +651,7 @@
       "gallery": {
         "noun": "entrées",
         "intro": "Tous les poissons, insectes, animaux, cultures et objets à récolter : où et quand les trouver, et leur prix de vente.",
-        "searchPlaceholder": "Rechercher dans l'Omni-galerie"
+        "searchPlaceholder": "Chercher"
       },
       "furniture": {
         "noun": "meubles",
@@ -846,8 +846,8 @@
     "status": "Statut",
     "featured": "À l'affiche",
     "pieces": "Pièces",
-    "pieceCount": "Nombre de pièces",
-    "totalPrice": "Prix total en boutique",
+    "pieceCount": "Pièces",
+    "totalPrice": "Prix du lot",
     "holds": "Contenu",
     "related": "Voir aussi",
     "zone": "Zone",
@@ -869,7 +869,7 @@
       "neighbor": "L'anniversaire de <b>{name}</b> tombe le {date}.",
       "neighborPlain": "<b>{name}</b> fait partie des voisins qui peuvent s'installer sur ta planète.",
       "furniture": "<b>{name}</b> est un meuble de la catégorie {category} pour décorer ta maison.",
-      "clothing": "<b>{name}</b> est un vêtement, dans la catégorie {category}.",
+      "clothing": "<b>{name}</b> est {noun} pour ta garde-robe.",
       "recipe": "<b>{name}</b> te permet de fabriquer <output></output>.",
       "recipePlain": "<b>{name}</b> est une recette de fabrication.",
       "dish": "Cuisine <b>{name}</b> avec : {slots}.",
@@ -910,7 +910,11 @@
       "sells": "Se vend {price} {currency}.",
       "set": "Fait partie de l'ensemble {set}.",
       "lives": "{count, plural, one {# créature ou objet à récolter y est enregistré} other {# créatures et objets à récolter y sont enregistrés}}.",
-      "npcPlain": "<b>{name}</b> est un personnage que tu rencontres sur ta planète."
+      "npcPlain": "<b>{name}</b> est un personnage que tu rencontres sur ta planète.",
+      "clothingSet": "<b>{name}</b> est {noun} de l’ensemble <set></set>.",
+      "forageTree": "<b>{name}</b> tombe de <tree></tree>.",
+      "planetoidTerrain": "<b>{name}</b> est une planète de type {terrain}, et son fruit emblématique est : {fruit}.",
+      "planetoidStart": "C’est l’une des deux planètes que tu peux choisir au début."
     },
     "critterNoun": {
       "fish": "un poisson",
@@ -939,7 +943,32 @@
     "shopOffer": "<shop></shop> : {price} {currency}",
     "growsInto": "Donne",
     "whereToSpend": "Où le dépenser",
-    "setSection": "Ensemble {set}"
+    "setSection": "Ensemble {set}",
+    "extraLabel": {
+      "role": "Rôle",
+      "kind": "Espèce",
+      "shopPrice": "Prix en boutique",
+      "recipe": "Recette",
+      "droppedBy": "Obtenu sur",
+      "shakingDrops": "En secouant",
+      "foundAs": "Se trouve sous forme de",
+      "earnedFrom": "S’obtient via",
+      "spentOn": "Se dépense pour",
+      "unlockedFromStart": "Débloqué dès le début"
+    },
+    "clothingNoun": {
+      "top": "un haut",
+      "bottom": "un bas",
+      "dress": "une robe",
+      "shoes": "une paire de chaussures",
+      "socks": "une paire de chaussettes",
+      "hat": "un chapeau",
+      "accessory": "un accessoire",
+      "bag": "un sac",
+      "hair": "une coiffure",
+      "face": "un accessoire de visage",
+      "other": "une pièce de garde-robe"
+    }
   },
   "plate": {
     "found": "Trouvé",

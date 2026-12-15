@@ -720,7 +720,7 @@
       "gallery": {
         "noun": "図鑑",
         "intro": "魚、虫、動物、作物、採集物のすべて。出現する場所と時期、売値がわかります。",
-        "searchPlaceholder": "オムニ図鑑を検索"
+        "searchPlaceholder": "図鑑を検索"
       },
       "furniture": {
         "noun": "家具",
@@ -1027,7 +1027,7 @@
     "featured": "ピックアップ",
     "pieces": "セットの内容",
     "pieceCount": "点数",
-    "totalPrice": "買値の合計",
+    "totalPrice": "セット価格",
     "holds": "中身",
     "related": "関連アイテム",
     "zone": "星域",
@@ -1049,7 +1049,7 @@
       "neighbor": "<b>{name}</b>の誕生日は{date}です。",
       "neighborPlain": "<b>{name}</b>はあなたの星に引っ越してくるご近所さんのひとりです。",
       "furniture": "<b>{name}</b>は家を彩る「{category}」の家具です。",
-      "clothing": "<b>{name}</b>は服（{category}）です。",
+      "clothing": "<b>{name}</b>は{noun}です。",
       "recipe": "<b>{name}</b>で<output></output>を作れます。",
       "recipePlain": "<b>{name}</b>はクラフトレシピです。",
       "dish": "<b>{name}</b>は{slots}で作ります。",
@@ -1090,7 +1090,11 @@
       "sells": "売値は{price}{currency}です。",
       "set": "「{set}」シリーズの家具です。",
       "lives": "{count}種類の生き物や採集物が記録されています。",
-      "npcPlain": "<b>{name}</b>はあなたの星で出会えるキャラクターです。"
+      "npcPlain": "<b>{name}</b>はあなたの星で出会えるキャラクターです。",
+      "clothingSet": "<b>{name}</b>は<set></set>セットの{noun}です。",
+      "forageTree": "<b>{name}</b>は<tree></tree>から落ちます。",
+      "planetoidTerrain": "<b>{name}</b>は{terrain}の星で、名物の果物は{fruit}です。",
+      "planetoidStart": "最初に選べる2つの星のひとつです。"
     },
     "critterNoun": {
       "fish": "魚",
@@ -1119,7 +1123,32 @@
     "shopOffer": "<shop></shop>：{price} {currency}",
     "growsInto": "育つ作物",
     "whereToSpend": "使い道",
-    "setSection": "{set}シリーズ"
+    "setSection": "{set}シリーズ",
+    "extraLabel": {
+      "role": "役割",
+      "kind": "種類",
+      "shopPrice": "ショップ価格",
+      "recipe": "レシピ",
+      "droppedBy": "落とすもの",
+      "shakingDrops": "揺らすと落ちるもの",
+      "foundAs": "見つかる形",
+      "earnedFrom": "入手方法",
+      "spentOn": "使い道",
+      "unlockedFromStart": "最初から解放"
+    },
+    "clothingNoun": {
+      "top": "トップス",
+      "bottom": "ボトムス",
+      "dress": "ワンピース",
+      "shoes": "靴",
+      "socks": "靴下",
+      "hat": "帽子",
+      "accessory": "アクセサリー",
+      "bag": "バッグ",
+      "hair": "髪型",
+      "face": "フェイスアイテム",
+      "other": "服飾アイテム"
+    }
   },
   "plate": {
     "found": "発見済み",
