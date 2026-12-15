@@ -557,12 +557,7 @@
     "search": "データベースを検索"
   },
   "home": {
-    "heroTitle": "<em>Petit Planet</em>のすべてを、ひとつの場所に。",
     "heroLead": "Petit Planet のコミュニティ Wiki とデータベース。ご近所さん、生き物、家具、レシピ、スターシーの小惑星まで。",
-    "statArticles": "{count, plural, one {<n>#</n> 記事} other {<n>#</n> 記事}}",
-    "statNeighbors": "{count, plural, one {<n>#</n> ご近所さん} other {<n>#</n> ご近所さん}}",
-    "statGallery": "{count, plural, one {<n>#</n> ギャラリー項目} other {<n>#</n> ギャラリー項目}}",
-    "statPlanetoids": "{count, plural, one {<n>#</n> 小惑星} other {<n>#</n> 小惑星}}",
     "todayTitle": "今日のあなたの星",
     "todayLead": "星の季節、天気、時刻を選ぶと、いま出会えるものが分かります。選んだ内容はこの端末に保存されます。",
     "cardSwitch": "カードの表示",
@@ -638,17 +633,20 @@
     "bannerSoon": "まもなく終了",
     "bannerUntil": "{date}まで",
     "helpStart": "編集に参加する",
-    "seasonNow": "いまの季節：",
     "trustLine": "数値はすべてリリース済みのゲームに基づき、プレイヤーが確認・修正しています。",
     "trustLink": "データの正確さを保つしくみ",
     "labelToday": "今日",
     "labelBrowse": "カテゴリ",
-    "showAll": "全{count}カテゴリを表示",
-    "learnMore": "詳しく見る",
-    "marketMore": "今日のマーケットを見る",
     "peopleTabs": "住民とNPC",
-    "todayGo": "カード {n}/{count} を表示",
-    "showAllTools": "全{count}ツールを表示"
+    "heroSeason": "Petit Planetに{season}がやってきた。",
+    "heroToday": "今日のPetit Planet。",
+    "onlyIn": "{season, select, spring {春} summer {夏} autumn {秋} other {冬}}だけ",
+    "creatureCount": "{count, plural, other {#種の生き物}}",
+    "seasonGuide": "シーズンガイド",
+    "labelMore": "その他のページ",
+    "toolsAll": "ツール全{count}件",
+    "codesAll": "コード全{count}件",
+    "codesCount": "{count, plural, other {#件}}"
   },
   "browse": {
     "searchLabel": "名前で絞り込む",
@@ -1791,6 +1789,13 @@
         "title": "設計図ライブラリ",
         "body": "ほかのプレイヤーが共有した部屋や庭の設計図コードと、それぞれに必要なアイテム。"
       }
+    },
+    "groups": {
+      "today": "今日のこと",
+      "plan": "星づくりの計画",
+      "collect": "あつめる",
+      "community": "ほかのプレイヤーと",
+      "reference": "調べる"
     }
   },
   "systems": {

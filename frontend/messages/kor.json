@@ -480,12 +480,7 @@
     }
   },
   "home": {
-    "heroTitle": "<em>쁘띠플래닛</em>의 모든 것을 한곳에.",
     "heroLead": "쁘띠플래닛 커뮤니티 위키 겸 데이터베이스입니다. 이웃, 생물, 가구, 레시피, 그리고 별바다의 모든 소행성을 담았어요.",
-    "statArticles": "{count, plural, one {문서 <n>#</n>개} other {문서 <n>#</n>개}}",
-    "statNeighbors": "{count, plural, one {이웃 <n>#</n>명} other {이웃 <n>#</n>명}}",
-    "statGallery": "{count, plural, one {박물관 항목 <n>#</n>개} other {박물관 항목 <n>#</n>개}}",
-    "statPlanetoids": "{count, plural, one {소행성 <n>#</n>개} other {소행성 <n>#</n>개}}",
     "todayTitle": "오늘의 내 플래닛",
     "todayLead": "플래닛의 계절, 날씨, 시간을 고르면 지금 만날 수 있는 것을 보여 드려요. 선택한 내용은 이 기기에 저장됩니다.",
     "cardSwitch": "카드 보기",
@@ -561,17 +556,20 @@
     "bannerSoon": "1시간 안에 종료",
     "bannerUntil": "{date}까지",
     "helpStart": "기여 시작하기",
-    "seasonNow": "지금 시즌:",
     "trustLine": "모든 수치는 출시된 게임에서 가져오며, 플레이어가 확인하고 수정합니다.",
     "trustLink": "데이터를 정확하게 유지하는 방법",
     "labelToday": "오늘",
     "labelBrowse": "둘러보기",
-    "showAll": "카테고리 {count}개 모두 보기",
-    "learnMore": "자세히 보기",
-    "marketMore": "오늘의 마켓 보기",
     "peopleTabs": "이웃과 NPC",
-    "todayGo": "카드 {count}개 중 {n}번째 보기",
-    "showAllTools": "도구 {count}개 모두 보기"
+    "heroSeason": "쁘띠플래닛에 찾아온 {season}",
+    "heroToday": "오늘의 쁘띠플래닛",
+    "onlyIn": "{season, select, spring {봄에만} summer {여름에만} autumn {가을에만} other {겨울에만}}",
+    "creatureCount": "{count, plural, other {생물 #종}}",
+    "seasonGuide": "시즌 가이드",
+    "labelMore": "그 밖의 페이지",
+    "toolsAll": "도구 {count}개 모두 보기",
+    "codesAll": "코드 {count}개 모두 보기",
+    "codesCount": "{count, plural, other {#개}}"
   },
   "browse": {
     "searchLabel": "이름으로 필터",
@@ -1558,6 +1556,13 @@
         "title": "설계도 라이브러리",
         "body": "다른 플레이어가 공유한 방과 정원 설계도 코드와 각각에 필요한 모든 장식."
       }
+    },
+    "groups": {
+      "today": "오늘",
+      "plan": "플래닛 계획하기",
+      "collect": "수집",
+      "community": "다른 플레이어와",
+      "reference": "찾아보기"
     }
   },
   "systems": {

@@ -480,12 +480,7 @@
     }
   },
   "home": {
-    "heroTitle": "ทุกเรื่องบน <em>Petit Planet</em> ของคุณ รวมไว้ในที่เดียว",
     "heroLead": "วิกิและฐานข้อมูลของชุมชนสำหรับ Petit Planet เพื่อนบ้าน สิ่งมีชีวิต เฟอร์นิเจอร์ สูตร และดาวเคราะห์น้อยทุกดวงในทะเลดาว",
-    "statArticles": "{count, plural, one {<n>#</n> บทความ} other {<n>#</n> บทความ}}",
-    "statNeighbors": "{count, plural, one {<n>#</n> เพื่อนบ้าน} other {<n>#</n> เพื่อนบ้าน}}",
-    "statGallery": "{count, plural, one {<n>#</n> รายการในแกลลอรี} other {<n>#</n> รายการในแกลลอรี}}",
-    "statPlanetoids": "{count, plural, one {<n>#</n> ดาวเคราะห์น้อย} other {<n>#</n> ดาวเคราะห์น้อย}}",
     "todayTitle": "วันนี้บนดาวของคุณ",
     "todayLead": "เลือกฤดูกาล สภาพอากาศ และเวลาบนดาวของคุณ เพื่อดูว่ามีอะไรปรากฏอยู่ ตัวเลือกของคุณจะเก็บไว้ในอุปกรณ์นี้",
     "cardSwitch": "มุมมองการ์ด",
@@ -561,17 +556,20 @@
     "bannerSoon": "จะสิ้นสุดภายในหนึ่งชั่วโมง",
     "bannerUntil": "ถึง {date}",
     "helpStart": "เริ่มร่วมเขียน",
-    "seasonNow": "ซีซันตอนนี้:",
     "trustLine": "ตัวเลขทุกตัวมาจากเกมที่วางจำหน่ายแล้ว และผู้เล่นช่วยตรวจสอบและแก้ไข",
     "trustLink": "วิธีดูแลให้ข้อมูลถูกต้อง",
     "labelToday": "วันนี้",
     "labelBrowse": "เลือกดู",
-    "showAll": "แสดงทั้งหมด {count} หมวด",
-    "learnMore": "ดูเพิ่มเติม",
-    "marketMore": "ดูตลาดวันนี้",
     "peopleTabs": "เพื่อนบ้านและ NPC",
-    "todayGo": "แสดงการ์ด {n} จาก {count}",
-    "showAllTools": "แสดงเครื่องมือทั้งหมด {count} รายการ"
+    "heroSeason": "ตอนนี้ใน Petit Planet: {season}",
+    "heroToday": "วันนี้ใน Petit Planet",
+    "onlyIn": "เฉพาะ{season, select, spring {ฤดูใบไม้ผลิ} summer {ฤดูร้อน} autumn {ฤดูใบไม้ร่วง} other {ฤดูหนาว}}",
+    "creatureCount": "{count, plural, other {สิ่งมีชีวิต # ชนิด}}",
+    "seasonGuide": "คู่มือซีซัน",
+    "labelMore": "หน้าอื่น ๆ",
+    "toolsAll": "เครื่องมือทั้ง {count} รายการ",
+    "codesAll": "โค้ดทั้ง {count} รายการ",
+    "codesCount": "{count, plural, other {# โค้ด}}"
   },
   "browse": {
     "searchLabel": "กรองตามชื่อ",
@@ -1558,6 +1556,13 @@
         "title": "คลังพิมพ์เขียว",
         "body": "โค้ดพิมพ์เขียวห้องและสวนจากผู้เล่นคนอื่น พร้อมของทุกชิ้นที่ต้องใช้"
       }
+    },
+    "groups": {
+      "today": "วันนี้",
+      "plan": "วางแผนดาวของคุณ",
+      "collect": "สะสม",
+      "community": "กับผู้เล่นคนอื่น",
+      "reference": "ค้นข้อมูล"
     }
   },
   "systems": {

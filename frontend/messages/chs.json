@@ -480,12 +480,7 @@
     }
   },
   "home": {
-    "heroTitle": "你的<em>《星布谷地》</em>，尽在这里。",
     "heroLead": "《星布谷地》的社区百科与资料库。友邻、生物、家具、配方，以及星海中的每一颗小行星。",
-    "statArticles": "{count, plural, other {<n>#</n> 篇文章}}",
-    "statNeighbors": "{count, plural, other {<n>#</n> 位友邻}}",
-    "statGallery": "{count, plural, other {<n>#</n> 个万象馆条目}}",
-    "statPlanetoids": "{count, plural, other {<n>#</n> 颗小行星}}",
     "todayTitle": "今天的星球",
     "todayLead": "选择你星球上的季节、天气和时间，看看现在能遇到什么。你的选择只保存在这台设备上。",
     "cardSwitch": "卡片显示",
@@ -561,17 +556,20 @@
     "bannerSoon": "一小时内结束",
     "bannerUntil": "截至 {date}",
     "helpStart": "开始贡献",
-    "seasonNow": "当前季节：",
     "trustLine": "所有数据都来自已发布的游戏，并由玩家核对和修正。",
     "trustLink": "数据如何保持准确",
     "labelToday": "今日",
     "labelBrowse": "浏览",
-    "showAll": "显示全部 {count} 个分类",
-    "learnMore": "了解更多",
-    "marketMore": "查看今日市场",
     "peopleTabs": "邻居与NPC",
-    "todayGo": "显示第 {n} 张卡片，共 {count} 张",
-    "showAllTools": "显示全部 {count} 个工具"
+    "heroSeason": "{season}已在《星布谷地》开启。",
+    "heroToday": "今日《星布谷地》",
+    "onlyIn": "{season, select, spring {仅限春季} summer {仅限夏季} autumn {仅限秋季} other {仅限冬季}}",
+    "creatureCount": "{count, plural, other {# 种生物}}",
+    "seasonGuide": "季节指南",
+    "labelMore": "更多内容",
+    "toolsAll": "全部 {count} 个工具",
+    "codesAll": "全部 {count} 个兑换码",
+    "codesCount": "{count, plural, other {# 个}}"
   },
   "browse": {
     "searchLabel": "按名称筛选",
@@ -1558,6 +1556,13 @@
         "title": "蓝图库",
         "body": "其他玩家分享的房间与庭院蓝图代码，附每个蓝图所需的全部摆件。"
       }
+    },
+    "groups": {
+      "today": "今日",
+      "plan": "规划你的星球",
+      "collect": "收集",
+      "community": "与其他玩家",
+      "reference": "查询资料"
     }
   },
   "systems": {

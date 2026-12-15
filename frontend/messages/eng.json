@@ -735,12 +735,7 @@
     }
   },
   "home": {
-    "heroTitle": "Everything on your <em>Petit Planet</em>, in one place.",
     "heroLead": "The community wiki and database for Petit Planet. Neighbors, creatures, furniture, recipes and every planetoid in the Starsea.",
-    "statArticles": "{count, plural, one {<n>#</n> article} other {<n>#</n> articles}}",
-    "statNeighbors": "{count, plural, one {<n>#</n> neighbor} other {<n>#</n> neighbors}}",
-    "statGallery": "{count, plural, one {<n>#</n> gallery entry} other {<n>#</n> gallery entries}}",
-    "statPlanetoids": "{count, plural, one {<n>#</n> planetoid} other {<n>#</n> planetoids}}",
     "todayTitle": "Today on your planet",
     "todayLead": "Pick your planet's season, weather and time to see what is out. Your choices stay on this device.",
     "cardSwitch": "Card view",
@@ -816,17 +811,20 @@
     "bannerSoon": "Ends within the hour",
     "bannerUntil": "until {date}",
     "helpStart": "Start contributing",
-    "seasonNow": "In season now:",
     "trustLine": "Every number comes from the released game, and players check and correct it.",
     "trustLink": "How the data is kept honest",
     "labelToday": "Today",
     "labelBrowse": "Browse",
-    "showAll": "Show all {count} categories",
-    "learnMore": "Learn more",
-    "marketMore": "See today's market",
     "peopleTabs": "Neighbors and NPCs",
-    "todayGo": "Show card {n} of {count}",
-    "showAllTools": "Show all {count} tools"
+    "heroSeason": "{season} is here on Petit Planet.",
+    "heroToday": "Today on Petit Planet.",
+    "onlyIn": "Only in {season, select, spring {spring} summer {summer} autumn {fall} other {winter}}",
+    "creatureCount": "{count, plural, one {# creature} other {# creatures}}",
+    "seasonGuide": "Season guide",
+    "labelMore": "Everything else",
+    "toolsAll": "All {count} tools",
+    "codesAll": "All {count} codes",
+    "codesCount": "{count, plural, one {# code} other {# codes}}"
   },
   "browse": {
     "searchLabel": "Filter by name",
@@ -1817,6 +1815,13 @@
         "title": "Blueprint library",
         "body": "Room and garden blueprint codes from other players, with every piece each one needs."
       }
+    },
+    "groups": {
+      "today": "Today",
+      "plan": "Plan your planet",
+      "collect": "Collect",
+      "community": "With other players",
+      "reference": "Look it up"
     }
   },
   "systems": {

@@ -480,12 +480,7 @@
     }
   },
   "home": {
-    "heroTitle": "Semua tentang <em>Petit Planet</em>-mu, di satu tempat.",
     "heroLead": "Wiki dan database komunitas untuk Petit Planet. Tetangga, hewan, furnitur, resep, dan setiap planetoid di Starsea.",
-    "statArticles": "{count, plural, other {<n>#</n> artikel}}",
-    "statNeighbors": "{count, plural, other {<n>#</n> Tetangga}}",
-    "statGallery": "{count, plural, other {<n>#</n> entri galeri}}",
-    "statPlanetoids": "{count, plural, other {<n>#</n> planetoid}}",
     "todayTitle": "Hari ini di planetmu",
     "todayLead": "Pilih musim, cuaca, dan waktu di planetmu untuk melihat apa saja yang sedang muncul. Pilihanmu tersimpan di perangkat ini.",
     "cardSwitch": "Tampilan kartu",
@@ -561,17 +556,20 @@
     "bannerSoon": "Berakhir dalam satu jam",
     "bannerUntil": "sampai {date}",
     "helpStart": "Mulai berkontribusi",
-    "seasonNow": "Sedang musimnya:",
     "trustLine": "Setiap angka berasal dari game yang sudah rilis, dan pemain memeriksa serta memperbaikinya.",
     "trustLink": "Cara data dijaga tetap akurat",
     "labelToday": "Hari ini",
     "labelBrowse": "Jelajahi",
-    "showAll": "Tampilkan semua {count} kategori",
-    "learnMore": "Pelajari lebih lanjut",
-    "marketMore": "Lihat pasar hari ini",
     "peopleTabs": "Tetangga dan NPC",
-    "todayGo": "Tampilkan kartu {n} dari {count}",
-    "showAllTools": "Tampilkan semua {count} alat"
+    "heroSeason": "Sekarang di Petit Planet: {season}",
+    "heroToday": "Hari ini di Petit Planet",
+    "onlyIn": "{season, select, spring {Hanya di musim semi} summer {Hanya di musim panas} autumn {Hanya di musim gugur} other {Hanya di musim dingin}}",
+    "creatureCount": "{count, plural, other {# hewan}}",
+    "seasonGuide": "Panduan musim",
+    "labelMore": "Lainnya",
+    "toolsAll": "Semua {count} alat",
+    "codesAll": "Semua {count} kode",
+    "codesCount": "{count, plural, other {# kode}}"
   },
   "browse": {
     "searchLabel": "Saring menurut nama",
@@ -1558,6 +1556,13 @@
         "title": "Perpustakaan cetak biru",
         "body": "Kode cetak biru ruangan dan taman dari pemain lain, beserta semua bagian yang dibutuhkan."
       }
+    },
+    "groups": {
+      "today": "Hari ini",
+      "plan": "Rencanakan planetmu",
+      "collect": "Koleksi",
+      "community": "Bersama pemain lain",
+      "reference": "Cari info"
     }
   },
   "systems": {

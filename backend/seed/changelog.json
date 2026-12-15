@@ -6,6 +6,13 @@
       {
         "date": "2026-12-15",
         "title": {
+          "eng": "A new home page that opens on the current season and what comes out only now, with today's reset, birthday, Starsea Call and codes stacked on phones, and a Tools page grouped by what you want to do"
+        },
+        "href": "/"
+      },
+      {
+        "date": "2026-12-15",
+        "title": {
           "eng": "Warmer colors: pages sit on cream paper with oat panels, the night sky is a deep plum, and season tags no longer look like buttons"
         },
         "href": "/"

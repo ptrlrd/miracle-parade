@@ -480,12 +480,7 @@
     }
   },
   "home": {
-    "heroTitle": "Mọi thứ về <em>Petit Planet</em> của bạn, ở cùng một nơi.",
     "heroLead": "Wiki và cơ sở dữ liệu cộng đồng về Petit Planet. Hàng xóm, sinh vật, nội thất, công thức và mọi tiểu hành tinh trên Biển Sao.",
-    "statArticles": "{count, plural, other {<n>#</n> bài viết}}",
-    "statNeighbors": "{count, plural, other {<n>#</n> hàng xóm}}",
-    "statGallery": "{count, plural, other {<n>#</n> mục hội quán}}",
-    "statPlanetoids": "{count, plural, other {<n>#</n> tiểu hành tinh}}",
     "todayTitle": "Hôm nay trên hành tinh của bạn",
     "todayLead": "Chọn mùa, thời tiết và giờ trên hành tinh của bạn để xem những gì đang xuất hiện. Lựa chọn được lưu trên thiết bị này.",
     "cardSwitch": "Chế độ xem thẻ",
@@ -561,17 +556,20 @@
     "bannerSoon": "Kết thúc trong vòng một giờ",
     "bannerUntil": "đến {date}",
     "helpStart": "Bắt đầu đóng góp",
-    "seasonNow": "Đang trong mùa:",
     "trustLine": "Mọi con số đều lấy từ bản game đã phát hành, và người chơi kiểm tra, sửa lỗi.",
     "trustLink": "Cách giữ dữ liệu chính xác",
     "labelToday": "Hôm nay",
     "labelBrowse": "Duyệt",
-    "showAll": "Hiện tất cả {count} mục",
-    "learnMore": "Tìm hiểu thêm",
-    "marketMore": "Xem chợ hôm nay",
     "peopleTabs": "Hàng xóm và NPC",
-    "todayGo": "Hiện thẻ {n} trên {count}",
-    "showAllTools": "Hiện tất cả {count} công cụ"
+    "heroSeason": "Đang diễn ra trên Petit Planet: {season}",
+    "heroToday": "Hôm nay trên Petit Planet",
+    "onlyIn": "{season, select, spring {Chỉ có vào mùa xuân} summer {Chỉ có vào mùa hè} autumn {Chỉ có vào mùa thu} other {Chỉ có vào mùa đông}}",
+    "creatureCount": "{count, plural, other {# sinh vật}}",
+    "seasonGuide": "Hướng dẫn mùa",
+    "labelMore": "Mọi thứ khác",
+    "toolsAll": "Tất cả {count} công cụ",
+    "codesAll": "Tất cả {count} mã",
+    "codesCount": "{count, plural, other {# mã}}"
   },
   "browse": {
     "searchLabel": "Lọc theo tên",
@@ -1558,6 +1556,13 @@
         "title": "Thư viện bản thiết kế",
         "body": "Mã bản thiết kế phòng và vườn từ người chơi khác, kèm mọi món đồ mỗi bản cần."
       }
+    },
+    "groups": {
+      "today": "Hôm nay",
+      "plan": "Lên kế hoạch cho hành tinh của bạn",
+      "collect": "Sưu tầm",
+      "community": "Cùng người chơi khác",
+      "reference": "Tra cứu"
     }
   },
   "systems": {

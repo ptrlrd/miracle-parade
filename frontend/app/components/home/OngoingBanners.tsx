@@ -16,51 +16,64 @@ function subscribeMinute(onChange: () => void): () => void {
 const currentMinute = () => Math.floor(Date.now() / 60_000);
 const serverNull = () => null;
 
+export interface LiveBanner {
+  banner: Banner;
+  end: number;
+  hours: number;
+}
+
+export function useLiveBanners(banners: Banner[]): LiveBanner[] | null {
+  const server = useServer();
+  const minute = useSyncExternalStore(subscribeMinute, currentMinute, serverNull);
+  if (minute === null) return null;
+  const now = minute * 60_000;
+  return banners
+    .map((banner) => ({ banner, end: bannerEnd(banner, server) }))
+    .filter(({ end }) => end > now)
+    .sort((a, b) => a.end - b.end)
+    .map(({ banner, end }) => ({ banner, end, hours: Math.floor((end - now) / 3_600_000) }));
+}
+
+export function useTimeLeft(): (hours: number) => string {
+  const t = useTranslations("home");
+  return (hours) =>
+    hours >= 48
+      ? t("bannerDays", { count: Math.floor(hours / 24) })
+      : hours >= 1
+        ? t("bannerHours", { count: hours })
+        : t("bannerSoon");
+}
+
 export default function OngoingBanners({
   banners,
   limit,
-  phoneLimit,
+  row,
   className,
 }: {
   banners: Banner[];
   limit?: number;
-  phoneLimit?: number;
+  row?: boolean;
   className?: string;
 }) {
   const t = useTranslations("home");
   const locale = useLocale() as Locale;
-  const server = useServer();
-  const minute = useSyncExternalStore(
-    subscribeMinute,
-    currentMinute,
-    serverNull,
-  );
+  const running = useLiveBanners(banners);
+  const timeLeft = useTimeLeft();
 
-  if (minute === null)
+  if (running === null)
     return <p className="min-h-16 text-fine text-muted">{t("loading")}</p>;
-  const now = minute * 60_000;
   const date = new Intl.DateTimeFormat(HTML_LANG[locale], {
     month: "short",
     day: "numeric",
   });
-  const live = banners
-    .map((banner) => ({ banner, end: bannerEnd(banner, server) }))
-    .filter(({ end }) => end > now)
-    .sort((a, b) => a.end - b.end)
-    .slice(0, limit);
+  const live = running.slice(0, limit);
   if (live.length === 0)
     return <p className="text-small text-muted">{t("bannersNone")}</p>;
 
   return (
-    <ul className={cn("flex flex-col gap-2", className)}>
-      {live.map(({ banner, end }, at) => {
-        const hours = Math.floor((end - now) / 3_600_000);
-        const left =
-          hours >= 48
-            ? t("bannerDays", { count: Math.floor(hours / 24) })
-            : hours >= 1
-              ? t("bannerHours", { count: hours })
-              : t("bannerSoon");
+    <ul className={cn(row ? "grid gap-3 sm:grid-cols-2 lg:grid-cols-4" : "flex flex-col gap-2", className)}>
+      {live.map(({ banner, end, hours }) => {
+        const left = timeLeft(hours);
         const card = (
           <>
             {banner.image && (
@@ -103,13 +116,10 @@ export default function OngoingBanners({
           </>
         );
         const look = banner.image
-          ? "group relative isolate flex min-h-24 items-end justify-between gap-3 overflow-hidden rounded-ctl px-3 py-2.5 text-snow"
+          ? cn(row ? "min-h-36" : "min-h-24", "group relative isolate flex h-full items-end justify-between gap-3 overflow-hidden rounded-ctl px-3 py-2.5 text-snow")
           : "flex items-center justify-between gap-3 rounded-ctl border-2 border-line bg-paper px-3 py-2";
         return (
-          <li
-            key={`${banner.name}-${banner.date}`}
-            className={cn(phoneLimit !== undefined && at >= phoneLimit && "max-lg:hidden")}
-          >
+          <li key={`${banner.name}-${banner.date}`}>
             {banner.href ? (
               <Link
                 href={banner.href}

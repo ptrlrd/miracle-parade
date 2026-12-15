@@ -480,12 +480,7 @@
     }
   },
   "home": {
-    "heroTitle": "<em>Petit Planet</em> hakkında her şey tek bir yerde.",
     "heroLead": "Petit Planet için topluluk vikisi ve veritabanı. Komşular, canlılar, mobilyalar, tarifler ve Yıldız Denizi'ndeki tüm gezegencikler.",
-    "statArticles": "{count, plural, one {<n>#</n> makale} other {<n>#</n> makale}}",
-    "statNeighbors": "{count, plural, one {<n>#</n> komşu} other {<n>#</n> komşu}}",
-    "statGallery": "{count, plural, one {<n>#</n> galeri kaydı} other {<n>#</n> galeri kaydı}}",
-    "statPlanetoids": "{count, plural, one {<n>#</n> gezegencik} other {<n>#</n> gezegencik}}",
     "todayTitle": "Bugün gezegeninde",
     "todayLead": "Nelerin ortada olduğunu görmek için gezegeninin mevsimini, havasını ve saatini seç. Seçimlerin bu cihazda kalır.",
     "cardSwitch": "Kart görünümü",
@@ -561,17 +556,20 @@
     "bannerSoon": "Bir saat içinde bitiyor",
     "bannerUntil": "{date} tarihine kadar",
     "helpStart": "Katkıda bulunmaya başla",
-    "seasonNow": "Şu an sezonda:",
     "trustLine": "Tüm sayılar yayımlanmış oyundan gelir; oyuncular kontrol edip düzeltir.",
     "trustLink": "Verileri nasıl doğru tutuyoruz",
     "labelToday": "Bugün",
     "labelBrowse": "Göz at",
-    "showAll": "{count} kategorinin tümünü göster",
-    "learnMore": "Daha fazla bilgi",
-    "marketMore": "Bugünün pazarını gör",
     "peopleTabs": "Komşular ve NPC'ler",
-    "todayGo": "{count} karttan {n}. kartı göster",
-    "showAllTools": "{count} aracın tümünü göster"
+    "heroSeason": "Şimdi Petit Planet'te: {season}",
+    "heroToday": "Bugün Petit Planet'te",
+    "onlyIn": "{season, select, spring {Yalnızca ilkbaharda} summer {Yalnızca yazın} autumn {Yalnızca sonbaharda} other {Yalnızca kışın}}",
+    "creatureCount": "{count, plural, other {# canlı}}",
+    "seasonGuide": "Sezon rehberi",
+    "labelMore": "Diğer her şey",
+    "toolsAll": "{count} aracın tümü",
+    "codesAll": "{count} kodun tümü",
+    "codesCount": "{count, plural, other {# kod}}"
   },
   "browse": {
     "searchLabel": "Ada göre filtrele",
@@ -1558,6 +1556,13 @@
         "title": "Plan kütüphanesi",
         "body": "Diğer oyunculardan oda ve bahçe plan kodları, her birinin gerektirdiği tüm parçalarla."
       }
+    },
+    "groups": {
+      "today": "Bugün",
+      "plan": "Gezegenini planla",
+      "collect": "Topla",
+      "community": "Diğer oyuncularla",
+      "reference": "Bilgi bul"
     }
   },
   "systems": {

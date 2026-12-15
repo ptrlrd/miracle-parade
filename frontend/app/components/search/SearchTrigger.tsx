@@ -31,8 +31,6 @@ interface SearchTriggerProps {
   variant?: "bar" | "icon" | "hero";
   short?: boolean;
   large?: boolean;
-  shortClassName?: string;
-  longClassName?: string;
   className?: string;
 }
 
@@ -40,8 +38,6 @@ export default function SearchTrigger({
   variant = "bar",
   short,
   large,
-  shortClassName,
-  longClassName,
   className,
 }: SearchTriggerProps) {
   const t = useTranslations("nav");
@@ -97,23 +93,14 @@ export default function SearchTrigger({
       className={cn(
         "on-sheet cursor-text items-center gap-2 rounded-full bg-sheet text-left text-muted transition-colors duration-150 hover:text-ink",
         large ? "h-11 px-4 text-base" : "h-[2.375rem] px-3.5 text-small",
-        short || shortClassName || longClassName ? "min-w-[8.75rem]" : "min-w-[11.5rem]",
+        short ? "min-w-[8.75rem]" : "min-w-[11.5rem]",
         className ?? "flex w-full",
       )}
     >
       <Icon name="search" className={large ? "size-5" : "size-4"} />
-      {shortClassName || longClassName ? (
-        <>
-          <span className={cn("min-w-0 flex-1 truncate", shortClassName)}>{t("search")}</span>
-          <span className={cn("min-w-0 flex-1 truncate", longClassName)}>
-            {large ? s.searchPlaceholder : s.searchTriggerLong}
-          </span>
-        </>
-      ) : (
-        <span className="min-w-0 flex-1 truncate">
-          {short ? t("search") : large ? s.searchPlaceholder : s.searchTriggerLong}
-        </span>
-      )}
+      <span className="min-w-0 flex-1 truncate">
+        {short ? t("search") : large ? s.searchPlaceholder : s.searchTriggerLong}
+      </span>
       <kbd className="rounded-md bg-panel-edge px-1.5 py-0.5 text-micro leading-none font-bold whitespace-nowrap text-ink">
         {shortcut}
       </kbd>

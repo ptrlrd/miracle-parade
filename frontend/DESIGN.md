@@ -256,7 +256,9 @@ Chinese (both scripts), Korean and Thai use the reader's system font after the t
 
 One centered column, about 1240px of content, with a fluid gutter. The bar is sticky. From 1280px it holds the wordmark, nav pills, the search pill, language and theme. Below that it holds the wordmark, search and a menu button; the five sections sit in a fixed bottom tab bar and the rest in a bottom sheet.
 
-- **Home**: hero on the sky beside the "Today on your planet" card; then one sheet with the Browse art tiles, a neighbors row, recent changes, the next birthday and the state of editing.
+- **Home**: the hero on the sky names the live season and shows the creatures that come out only in this season, then the one search; beside it on desktop, the Today card (it shows "Today on your planet" instead of the market when nothing is posted). Below: daily reset, next birthday and the three newest codes, then the running Starsea Call pools in one row; the five main sections as large Browse art; every other section grouped by job in one sheet with four hero tools; the neighbors row and recent changes. On phones the Today facts are one stacked list of one-line rows, never a carousel.
+- **Tools**: four hero tools as large tiles with their drawings, then the rest grouped by player job (Today, Plan your planet, Collect, With other players, Look it up) as compact rows.
+- **Footer**: four labeled columns (Explore, Popular guides, Site, Community), then the disclaimer.
 - **Directories**: one sheet. Title with the section's leaf, count badges, search, sort, view toggle, a filter panel (a bottom sheet below 1024px), then the grid of tiles or the wiki table.
 - **Articles**: breadcrumb on the sky, folder tabs, then one sheet in two columns: the article and a 320px infobox. On a phone the infobox comes straight after the title and chips. Each kind opens with its own lead block: a neighbor's Loves row under the portrait, a recipe's formula, a fish's where and when, a furniture piece's price and size.
 
@@ -289,7 +291,7 @@ The **leaf marker** (`leaf-mark` utility, `SectionMark`) is the site's heading g
 - **Panel** and **tile** utilities: oat grouping inside a sheet; tiles add a bottom edge.
 
 ### Inputs / Fields
-- **Style:** paper pill, line ring, 40px high; the search pill in the bar and the hero both open the modal (Ctrl K).
+- **Style:** paper pill, line ring, 40px high; the search pill in the bar and the hero both open the modal (Ctrl K). While the hero search is on screen the bar's search pill is hidden, so a page never shows two search fields.
 
 ### Navigation
 - **Bar:** slate, hanging, rounded bottom corners; current pill green.

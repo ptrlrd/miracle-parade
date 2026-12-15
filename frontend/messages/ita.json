@@ -480,12 +480,7 @@
     }
   },
   "home": {
-    "heroTitle": "Tutto sul tuo <em>Petit Planet</em>, in un unico posto.",
     "heroLead": "La wiki e il database della community per Petit Planet. Vicini, creature, arredamento, ricette e ogni planetoide del Mare Stellare.",
-    "statArticles": "{count, plural, one {<n>#</n> articolo} other {<n>#</n> articoli}}",
-    "statNeighbors": "{count, plural, one {<n>#</n> vicino} other {<n>#</n> vicini}}",
-    "statGallery": "{count, plural, one {<n>#</n> voce della galleria} other {<n>#</n> voci della galleria}}",
-    "statPlanetoids": "{count, plural, one {<n>#</n> planetoide} other {<n>#</n> planetoidi}}",
     "todayTitle": "Oggi sul tuo pianeta",
     "todayLead": "Scegli stagione, meteo e ora del tuo pianeta per vedere cosa c'è in giro. Le tue scelte restano su questo dispositivo.",
     "cardSwitch": "Vista della scheda",
@@ -561,17 +556,20 @@
     "bannerSoon": "Termina entro un'ora",
     "bannerUntil": "fine: {date}",
     "helpStart": "Inizia a contribuire",
-    "seasonNow": "Di stagione ora:",
     "trustLine": "Ogni numero viene dal gioco pubblicato e i giocatori lo controllano e lo correggono.",
     "trustLink": "Come restano affidabili i dati",
     "labelToday": "Oggi",
     "labelBrowse": "Esplora",
-    "showAll": "Mostra tutte le {count} categorie",
-    "learnMore": "Scopri di più",
-    "marketMore": "Vedi il mercato di oggi",
     "peopleTabs": "Vicini e PNG",
-    "todayGo": "Mostra la scheda {n} di {count}",
-    "showAllTools": "Mostra tutti i {count} strumenti"
+    "heroSeason": "Ora su Petit Planet: {season}",
+    "heroToday": "Oggi su Petit Planet",
+    "onlyIn": "{season, select, spring {Solo in primavera} summer {Solo in estate} autumn {Solo in autunno} other {Solo in inverno}}",
+    "creatureCount": "{count, plural, one {# creatura} other {# creature}}",
+    "seasonGuide": "Guida della stagione",
+    "labelMore": "Tutto il resto",
+    "toolsAll": "Tutti i {count} strumenti",
+    "codesAll": "Tutti i {count} codici",
+    "codesCount": "{count, plural, one {# codice} other {# codici}}"
   },
   "browse": {
     "searchLabel": "Filtra per nome",
@@ -1558,6 +1556,13 @@
         "title": "Biblioteca dei progetti",
         "body": "Codici progetto di stanze e giardini condivisi dagli altri giocatori, con tutti i pezzi che servono."
       }
+    },
+    "groups": {
+      "today": "Oggi",
+      "plan": "Pianifica il tuo pianeta",
+      "collect": "Collezionare",
+      "community": "Con altri giocatori",
+      "reference": "Consultare"
     }
   },
   "systems": {

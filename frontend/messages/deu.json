@@ -480,12 +480,7 @@
     }
   },
   "home": {
-    "heroTitle": "Alles über deinen <em>Petit Planet</em> an einem Ort.",
     "heroLead": "Das Community-Wiki und die Datenbank zu Petit Planet. Nachbarn, Lebewesen, Möbel, Rezepte und jeder Planetoid im Sternenmeer.",
-    "statArticles": "{count, plural, one {<n>#</n> Artikel} other {<n>#</n> Artikel}}",
-    "statNeighbors": "{count, plural, one {<n>#</n> Nachbar} other {<n>#</n> Nachbarn}}",
-    "statGallery": "{count, plural, one {<n>#</n> Galerie-Eintrag} other {<n>#</n> Galerie-Einträge}}",
-    "statPlanetoids": "{count, plural, one {<n>#</n> Planetoid} other {<n>#</n> Planetoiden}}",
     "todayTitle": "Heute auf deinem Planeten",
     "todayLead": "Wähle Saison, Wetter und Uhrzeit deines Planeten und sieh, was gerade unterwegs ist. Deine Auswahl bleibt auf diesem Gerät.",
     "cardSwitch": "Kartenansicht",
@@ -561,17 +556,20 @@
     "bannerSoon": "Endet in weniger als einer Stunde",
     "bannerUntil": "bis {date}",
     "helpStart": "Jetzt mitmachen",
-    "seasonNow": "Jetzt in der Saison:",
     "trustLine": "Alle Zahlen stammen aus dem veröffentlichten Spiel, und Spieler prüfen und korrigieren sie.",
     "trustLink": "So bleiben die Daten korrekt",
     "labelToday": "Heute",
     "labelBrowse": "Stöbern",
-    "showAll": "Alle {count} Kategorien anzeigen",
-    "learnMore": "Mehr erfahren",
-    "marketMore": "Zum heutigen Markt",
     "peopleTabs": "Nachbarn und NPCs",
-    "todayGo": "Karte {n} von {count} anzeigen",
-    "showAllTools": "Alle {count} Tools anzeigen"
+    "heroSeason": "Jetzt auf Petit Planet: {season}",
+    "heroToday": "Heute auf Petit Planet",
+    "onlyIn": "{season, select, spring {Nur im Frühling} summer {Nur im Sommer} autumn {Nur im Herbst} other {Nur im Winter}}",
+    "creatureCount": "{count, plural, one {# Lebewesen} other {# Lebewesen}}",
+    "seasonGuide": "Saison-Guide",
+    "labelMore": "Alles andere",
+    "toolsAll": "Alle {count} Tools",
+    "codesAll": "Alle {count} Codes",
+    "codesCount": "{count, plural, one {# Code} other {# Codes}}"
   },
   "browse": {
     "searchLabel": "Nach Namen filtern",
@@ -1558,6 +1556,13 @@
         "title": "Bauplan-Bibliothek",
         "body": "Bauplan-Codes für Zimmer und Gärten von anderen Spielern, mit allen Teilen, die jeder braucht."
       }
+    },
+    "groups": {
+      "today": "Heute",
+      "plan": "Plane deinen Planeten",
+      "collect": "Sammeln",
+      "community": "Mit anderen Spielern",
+      "reference": "Nachschlagen"
     }
   },
   "systems": {

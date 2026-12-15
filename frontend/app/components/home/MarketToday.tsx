@@ -1,26 +1,15 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { ServerPicker } from "@/app/components/server/ServerPicker";
-import { useServer } from "@/app/components/server/server-store";
-import { MarketSearch } from "@/app/components/tools/MarketSearch";
 import { IconTile } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
-import { Link, useRouter } from "@/i18n/navigation";
+import { Link } from "@/i18n/navigation";
 import type { GameServer } from "@/lib/daily-reset";
-import { editorApi, type MarketBoardData } from "@/lib/editor-api";
 import { localize } from "@/lib/localize";
-import {
-  MARKET_PATH,
-  MARKET_SHARE_HREF,
-  buildMarketSearch,
-  cropArt,
-  marketItemHref,
-  marketSearchHref,
-  type MarketView,
-} from "@/lib/market-board";
+import { MARKET_PATH, MARKET_SHARE_HREF, cropArt, marketItemHref, type MarketView } from "@/lib/market-board";
 import type { EntityKind, Localized } from "@/types/game-data";
+import type { MarketToday as MarketState } from "./market-data";
 
 const ROWS = 3;
 
@@ -75,38 +64,15 @@ function Column({
   );
 }
 
-export default function MarketToday({ active }: { active: boolean }) {
+export default function MarketToday({ market }: { market: MarketState }) {
   const hs = useTranslations("home");
   const mt = useTranslations("marketBoard");
   const pt = useTranslations("profit");
   const format = useFormatter();
-  const locale = useLocale() as Locale;
-  const server = useServer();
-  const [loaded, setLoaded] = useState<{
-    server: GameServer;
-    data: MarketBoardData | null;
-  } | null>(null);
-
-  useEffect(() => {
-    if (!active) return;
-    let current = true;
-    editorApi
-      .marketBoard(server, locale)
-      .then((data) => {
-        if (current) setLoaded({ server, data });
-      })
-      .catch(() => {
-        if (current) setLoaded({ server, data: null });
-      });
-    return () => {
-      current = false;
-    };
-  }, [active, server, locale]);
+  const { server, status, data } = market;
 
   const money = (amount: number) =>
     pt("amount", { amount: format.number(amount), currency: pt("dough") });
-  const settled = loaded !== null && loaded.server === server;
-  const data = settled ? loaded.data : null;
   const crops: Row[] = (data?.crops ?? []).slice(0, ROWS).map((entry) => ({
     id: entry.id,
     name: entry.name,
@@ -122,45 +88,24 @@ export default function MarketToday({ active }: { active: boolean }) {
         ? mt("board.planets", { count: entry.planets })
         : mt("board.from", { price: money(entry.best) }),
   }));
-  const nothing = crops.length === 0 && goods.length === 0;
-  const router = useRouter();
-  const searchIndex = useMemo(
-    () => buildMarketSearch({ crops: data?.crops ?? [], goods: data?.shop ?? [], locale }),
-    [data, locale],
-  );
 
   return (
     <>
       <p className="sr-only">{hs("marketLead")}</p>
       <ServerPicker className="mt-1 flex items-center" />
-      <div className="mt-2">
-        <MarketSearch
-          compact
-          index={searchIndex}
-          money={money}
-          onChoose={(hit) => router.push(marketItemHref(hit.view, hit.id, server))}
-          footer={(query) => (
-            <p className="border-t-2 border-line px-1.5 pt-2 pb-1 text-fine">
-              <Link href={marketSearchHref(query, server)} className="link font-extrabold">
-                {mt("search.everything")}
-              </Link>
-            </p>
-          )}
-        />
-      </div>
-      <div aria-live="polite" aria-busy={!settled} className="mt-2.5 min-h-[10.5rem]">
-        {!settled ? (
+      <div aria-live="polite" aria-busy={status === "loading"} className="mt-2.5">
+        {status === "loading" ? (
           <p className="text-fine text-muted">{mt("board.loading")}</p>
-        ) : nothing ? (
-          <p className="text-small">{data ? hs("marketEmpty") : mt("board.unreachable")}</p>
-        ) : (
+        ) : status === "posted" ? (
           <div className="grid grid-cols-2 gap-x-2.5">
             <Column title={mt("views.crops")} view="crops" server={server} rows={crops} />
             <Column title={mt("views.goods")} view="goods" server={server} rows={goods} />
           </div>
+        ) : (
+          <p className="text-small">{status === "empty" ? hs("marketEmpty") : mt("board.unreachable")}</p>
         )}
       </div>
-      <p className="mt-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-small font-extrabold">
+      <p className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-small font-extrabold">
         <Link href={MARKET_PATH} className="link">
           {hs("seeAll")}
         </Link>

@@ -35,6 +35,22 @@ export const TOOL_LINKS = [MAIN_TOOL, ...OTHER_TOOLS] as const;
 export type ToolLink = (typeof TOOL_LINKS)[number];
 export type ToolHref = ToolLink["href"];
 
+const byKey = (key: ToolLink["key"]): ToolLink => TOOL_LINKS.find((tool) => tool.key === key)!;
+
+export const HERO_TOOLS = (["dailies", "catch", "gifts", "flowers"] as const).map(byKey);
+
+export const TOOL_GROUPS = [
+  { key: "today", tools: ["events", "calendar", "codes", "market"] },
+  { key: "plan", tools: ["planner", "studio", "neighborPlanner", "arbor", "voyage", "crafting", "profit"] },
+  { key: "collect", tools: ["catchRecords", "calls", "planet"] },
+  { key: "community", tools: ["friends", "codeBoard", "tradeBoard", "questions", "blueprints", "discord"] },
+  { key: "reference", tools: ["finder", "recipeFinder", "data", "systems"] },
+] as const satisfies readonly { key: string; tools: readonly ToolLink["key"][] }[];
+
+export function toolGroup(keys: readonly ToolLink["key"][]): ToolLink[] {
+  return keys.map(byKey);
+}
+
 export function toolLink(href: string): ToolLink | undefined {
   return TOOL_LINKS.find((tool) => tool.href === href);
 }

@@ -480,12 +480,7 @@
     }
   },
   "home": {
-    "heroTitle": "Tout sur ta <em>P'tite Planète</em>, au même endroit.",
     "heroLead": "Le wiki et la base de données communautaires de P'tite Planète. Voisins, créatures, mobilier, recettes et tous les planétoïdes de la Mer stellaire.",
-    "statArticles": "{count, plural, one {<n>#</n> article} other {<n>#</n> articles}}",
-    "statNeighbors": "{count, plural, one {<n>#</n> voisin} other {<n>#</n> voisins}}",
-    "statGallery": "{count, plural, one {<n>#</n> entrée de galerie} other {<n>#</n> entrées de galerie}}",
-    "statPlanetoids": "{count, plural, one {<n>#</n> planétoïde} other {<n>#</n> planétoïdes}}",
     "todayTitle": "Aujourd'hui sur ta planète",
     "todayLead": "Choisis la saison, la météo et l'heure de ta planète pour voir ce qui est de sortie. Tes choix restent sur cet appareil.",
     "cardSwitch": "Affichage de la carte",
@@ -561,17 +556,20 @@
     "bannerSoon": "Se termine dans moins d'une heure",
     "bannerUntil": "jusqu'au {date}",
     "helpStart": "Commencer à contribuer",
-    "seasonNow": "En ce moment :",
     "trustLine": "Chaque chiffre vient du jeu publié, et les joueurs le vérifient et le corrigent.",
     "trustLink": "Comment les données restent fiables",
     "labelToday": "Aujourd'hui",
     "labelBrowse": "Parcourir",
-    "showAll": "Afficher les {count} catégories",
-    "learnMore": "En savoir plus",
-    "marketMore": "Voir le marché du jour",
     "peopleTabs": "Voisins et PNJ",
-    "todayGo": "Afficher la carte {n} sur {count}",
-    "showAllTools": "Afficher les {count} outils"
+    "heroSeason": "En ce moment sur P'tite Planète : {season}",
+    "heroToday": "Aujourd'hui sur P'tite Planète",
+    "onlyIn": "{season, select, spring {Seulement au printemps} summer {Seulement en été} autumn {Seulement en automne} other {Seulement en hiver}}",
+    "creatureCount": "{count, plural, one {# créature} other {# créatures}}",
+    "seasonGuide": "Guide de la saison",
+    "labelMore": "Tout le reste",
+    "toolsAll": "Les {count} outils",
+    "codesAll": "Les {count} codes",
+    "codesCount": "{count, plural, one {# code} other {# codes}}"
   },
   "browse": {
     "searchLabel": "Filtrer par nom",
@@ -1558,6 +1556,13 @@
         "title": "Bibliothèque de plans",
         "body": "Codes de plan de pièces et de jardins partagés par les joueurs, avec tous les objets nécessaires."
       }
+    },
+    "groups": {
+      "today": "Aujourd'hui",
+      "plan": "Planifier ta planète",
+      "collect": "Collectionner",
+      "community": "Avec d'autres joueurs",
+      "reference": "Consulter"
     }
   },
   "systems": {
