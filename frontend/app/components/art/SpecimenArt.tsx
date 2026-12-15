@@ -675,7 +675,7 @@ export function SpecimenArt({ source, label, className }: SpecimenArtProps) {
         alt={label ?? ""}
         loading="lazy"
         decoding="async"
-        className={cn("block object-contain", className ?? "size-full")}
+        className={cn("block", source.kind === "islet" ? "object-cover" : "object-contain", className ?? "size-full")}
       />
     );
   }

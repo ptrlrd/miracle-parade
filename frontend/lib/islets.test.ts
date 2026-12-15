@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import type { DataTable } from "@/lib/data-tables";
 import type { Entity, Islet } from "@/types/game-data";
 import {
+  isletKey,
   isletPage,
+  withoutEncounterPrefix,
   isletsWithoutRow,
   rowIsletName,
   rowsWithoutPage,
@@ -90,5 +92,23 @@ describe("zoneCell", () => {
     expect(zoneCell(encounters, "Garden Islet")).toBeUndefined();
     expect(zoneCell(encounters, undefined)).toBeUndefined();
     expect(zoneCell(undefined, "Encounter: Duskshore Islet")).toBeUndefined();
+  });
+});
+
+describe("encounter islet names", () => {
+  it("drops the encounter label in every script", () => {
+    expect(withoutEncounterPrefix("Encounter: Fruit-Laden Islet")).toBe("Fruit-Laden Islet");
+    expect(withoutEncounterPrefix("出会い・即興劇の島")).toBe("即興劇の島");
+    expect(withoutEncounterPrefix("Begegnung – Baumhausinsel")).toBe("Baumhausinsel");
+    expect(withoutEncounterPrefix("Encuentro: islastro Improvisación Teatral")).toBe("Islastro Improvisación Teatral");
+    expect(withoutEncounterPrefix("Cơ Duyên - Đảo Sân Khấu Ngẫu Hứng")).toBe("Đảo Sân Khấu Ngẫu Hứng");
+  });
+
+  it("leaves plain names alone", () => {
+    expect(withoutEncounterPrefix("Twin Beach Islet")).toBe("Twin Beach Islet");
+  });
+
+  it("matches pages to rows with or without the label", () => {
+    expect(isletKey("Encounter: Treelodge Islet")).toBe(isletKey("Treelodge Islet"));
   });
 });

@@ -99,7 +99,11 @@ export function IconTile({ entity, size = "md", round, tone, label, className }:
         className,
       )}
     >
-      <SpecimenArt source={entity} label={label} className="size-[78%]" />
+      <SpecimenArt
+        source={entity}
+        label={label}
+        className={entity.kind === "islet" && entity.icon ? "size-full" : "size-[78%]"}
+      />
     </span>
   );
 }
