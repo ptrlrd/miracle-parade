@@ -31,7 +31,8 @@
     "setMine": "Este es mi planeta",
     "isMine": "Mi planeta",
     "showMine": "Mostrar solo lo que se encuentra en {name}",
-    "pick": "Dile a la wiki qué planeta elegiste y podrá mostrarte solo lo que se encuentra allí:"
+    "pick": "{planets} son planetas de origen, y algunas criaturas viven solo en uno de ellos. ¿Cuál es el tuyo?",
+    "hideNote": "Ocultar este aviso"
   },
   "account": {
     "title": "Tu cuenta",
@@ -580,6 +581,8 @@
     "viewList": "Lista",
     "filters": "Filtros",
     "filtersTitle": "Filtrar resultados",
+    "moreFilters": "Más filtros",
+    "fewerFilters": "Menos filtros",
     "closeFilters": "Cerrar filtros",
     "clearAll": "Borrar todo",
     "clearGroup": "Borrar",
@@ -1710,7 +1713,6 @@
     },
     "credit": "Las parejas se han recopilado de guías de la comunidad.",
     "fullTable": "Ver la tabla completa",
-    "faqTitle": "Preguntas",
     "faq": {
       "random": {
         "q": "¿El cruce de flores es aleatorio?",
@@ -1958,8 +1960,18 @@
       "forage": "Recolectables"
     },
     "anyTime": "A cualquier hora",
+    "sortEnds": "Termina antes",
+    "sortPrice": "Se vende más caro",
+    "sortRarity": "Más raros primero",
+    "until": "Hasta las {time}",
+    "untilWeather": "Hasta que cambie el clima",
+    "seasonOnly": "Solo esta temporada",
+    "anywhere": "En cualquier lugar",
+    "everywhere": "En todas partes",
+    "onlyOn": "Solo en {place}",
+    "ends": "Termina",
     "none": "Nada de lo registrado está disponible en estas condiciones. Prueba con otra hora, otra temporada u otro clima.",
-    "note": "Las entradas con un límite de hora, temporada o clima aparecen primero. Cuando los datos del juego no indican ningún límite, la entrada figura como a cualquier hora."
+    "note": "«Termina antes» pone arriba lo que se va primero: una franja horaria a punto de cerrarse, luego el clima y luego la temporada. Cuando los datos del juego no indican ningún límite, la entrada figura como a cualquier hora."
   },
   "browseHour": {
     "label": "Hora",

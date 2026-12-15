@@ -6,6 +6,13 @@
       {
         "date": "2026-12-15",
         "title": {
+          "eng": "Calmer directory filters with the main ones up front and a Clear all button, seasons written out on Omni Gallery cards, and What's out right now sorted by what leaves first, grouped by place, with sell prices and a table view"
+        },
+        "href": "/tools/catch-now"
+      },
+      {
+        "date": "2026-12-15",
+        "title": {
           "eng": "Wiki pages now open with the answer: a neighbor's birthday and loved gifts under the portrait, a recipe as ingredients and result, where and when for fish and bugs, and price, size and how to get for furniture, with a colored infobox and a contents box that follows you down the page"
         },
         "href": "/neighbors/isaki"

@@ -31,7 +31,8 @@
     "setMine": "Este é o meu planeta",
     "isMine": "Meu planeta",
     "showMine": "Mostrar só o que existe em {name}",
-    "pick": "Diga à wiki qual planeta você escolheu e ela pode mostrar só o que existe nele:"
+    "pick": "{planets} são planetas natais, e algumas criaturas vivem em só um deles. Qual é o seu?",
+    "hideNote": "Ocultar este aviso"
   },
   "account": {
     "title": "Sua conta",
@@ -580,6 +581,8 @@
     "viewList": "Lista",
     "filters": "Filtros",
     "filtersTitle": "Filtrar resultados",
+    "moreFilters": "Mais filtros",
+    "fewerFilters": "Menos filtros",
     "closeFilters": "Fechar filtros",
     "clearAll": "Limpar tudo",
     "clearGroup": "Limpar",
@@ -1710,7 +1713,6 @@
     },
     "credit": "Os pares foram reunidos de guias da comunidade.",
     "fullTable": "Ver a tabela completa",
-    "faqTitle": "Perguntas",
     "faq": {
       "random": {
         "q": "O cruzamento de flores é aleatório?",
@@ -1958,8 +1960,18 @@
       "forage": "Itens de coleta"
     },
     "anyTime": "Qualquer horário",
+    "sortEnds": "Termina antes",
+    "sortPrice": "Vende mais caro",
+    "sortRarity": "Mais raros primeiro",
+    "until": "Até {time}",
+    "untilWeather": "Até o clima mudar",
+    "seasonOnly": "Só nesta estação",
+    "anywhere": "Qualquer lugar",
+    "everywhere": "Em todo lugar",
+    "onlyOn": "Só em {place}",
+    "ends": "Termina",
     "none": "Nada do que está registrado aparece nessas condições. Tente outro horário, estação ou clima.",
-    "note": "As entradas com limite de horário, estação ou clima vêm primeiro. Quando os dados do jogo não indicam limite, a entrada aparece como qualquer horário."
+    "note": "\"Termina antes\" coloca no topo o que vai embora primeiro: um horário prestes a fechar, depois o clima e depois a estação. Quando os dados do jogo não indicam limite, a entrada aparece como qualquer horário."
   },
   "browseHour": {
     "label": "Horário",

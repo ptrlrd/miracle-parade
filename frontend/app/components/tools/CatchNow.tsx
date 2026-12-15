@@ -1,151 +1,272 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { ViewToggle } from "@/app/components/browse/ViewToggle";
+import type { BrowseViewMode } from "@/app/components/browse/types";
 import { ConditionControls, usePlanetConditions } from "@/app/components/home/conditions";
-import {
-  hourLabel,
-  ruleMatches,
-  type PlanetConditions,
-  type TodayEntry,
-  type TodayRule,
-} from "@/app/components/home/today";
-import { IconTile, Tag, chipClasses } from "@/app/components/ui";
+import { hourLabel, type TodayEntry } from "@/app/components/home/today";
+import { IconTile, LeafHeading, MarkGlyph, Select, Tag, chipClasses } from "@/app/components/ui";
+import { HTML_LANG } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
+import {
+  CATCH_GROUPS,
+  CATCH_SORTS,
+  catchGroup,
+  catchableNow,
+  groupByPlaces,
+  sortCatches,
+  type Catch,
+  type CatchEnd,
+  type CatchGroup,
+  type CatchSort,
+} from "@/lib/catch-now";
+import { cn } from "@/lib/cn";
 import { entityHref } from "@/lib/entity-links";
 
-const GROUPS = ["fish", "bug", "critter", "forage"] as const;
-type Group = (typeof GROUPS)[number];
+const ANYWHERE = "";
 
-function groupOf(entry: TodayEntry): Group {
-  if (entry.kind !== "critter") return "forage";
-  return entry.art.category === "fish" || entry.art.category === "bug" ? entry.art.category : "critter";
+function Price({ value, format }: { value: number | null | undefined; format: Intl.NumberFormat }) {
+  if (value === null || value === undefined) return null;
+  return (
+    <span className="inline-flex items-center gap-1 font-extrabold text-ink tabular-nums">
+      <MarkGlyph name="price" className="size-[13px]!" />
+      {format.format(value)}
+    </span>
+  );
 }
 
-interface Catch {
-  entry: TodayEntry;
-  group: Group;
-  places: string[];
-  windows: TodayRule[];
-}
-
-function catchable(entries: readonly TodayEntry[], now: PlanetConditions): Catch[] {
-  const found: Catch[] = [];
-  for (const entry of entries) {
-    const open = entry.rules.filter((rule) => rule.places.length > 0 && ruleMatches(rule, now));
-    if (open.length === 0) continue;
-    found.push({
-      entry,
-      group: groupOf(entry),
-      places: [...new Set(open.flatMap((rule) => rule.places))],
-      windows: open.filter(
-        (rule) => rule.hours?.length || rule.seasons?.length || rule.weather?.length,
-      ),
-    });
-  }
-  return found.sort(
-    (a, b) =>
-      Number(b.windows.length > 0) - Number(a.windows.length > 0) ||
-      (b.entry.rarity ?? 0) - (a.entry.rarity ?? 0) ||
-      a.entry.catalogNo - b.entry.catalogNo,
+function EndTag({ end, label }: { end: CatchEnd; label: string }) {
+  return (
+    <Tag className={cn(end.kind !== "any" && "bg-tag-notice text-tag-notice-ink")}>{label}</Tag>
   );
 }
 
 export function CatchNow({ entries }: { entries: TodayEntry[] }) {
   const t = useTranslations();
   const c = useTranslations("catch");
+  const lang = HTML_LANG[useLocale()];
   const state = usePlanetConditions();
-  const [group, setGroup] = useState<Group | null>(null);
+  const [group, setGroup] = useState<CatchGroup | null>(null);
+  const [place, setPlace] = useState(ANYWHERE);
+  const [sort, setSort] = useState<CatchSort>("ends");
+  const [view, setView] = useState<BrowseViewMode>("grid");
   const { conditions } = state;
-  const all = useMemo(() => (conditions ? catchable(entries, conditions) : []), [entries, conditions]);
-  const shown = group ? all.filter((item) => item.group === group) : all;
+  const collator = useMemo(() => new Intl.Collator(lang), [lang]);
+  const numbers = useMemo(() => new Intl.NumberFormat(lang), [lang]);
+  const list = useMemo(() => new Intl.ListFormat(lang, { type: "conjunction" }), [lang]);
+
+  const all = useMemo(
+    () => (conditions ? catchableNow(entries, conditions) : []),
+    [entries, conditions],
+  );
+  const places = useMemo(
+    () => [...new Set(entries.flatMap((entry) => entry.rules.flatMap((rule) => rule.places)))],
+    [entries],
+  );
+  const here = useMemo(
+    () => (place === ANYWHERE ? all : all.filter((item) => item.places.includes(place))),
+    [all, place],
+  );
+  const shown = useMemo(
+    () => sortCatches(group ? here.filter((item) => item.group === group) : here, sort, collator),
+    [here, group, sort, collator],
+  );
+  const groups = useMemo(() => groupByPlaces(shown, places), [shown, places]);
   const tracked = useMemo(
     () =>
-      GROUPS.filter((key) =>
+      CATCH_GROUPS.filter((key) =>
         entries.some(
-          (entry) => groupOf(entry) === key && entry.rules.some((rule) => rule.places.length > 0),
+          (entry) =>
+            catchGroup(entry) === key && entry.rules.some((rule) => rule.places.length > 0),
         ),
       ),
     [entries],
   );
   const counts = useMemo(() => {
-    const tally: Record<Group, number> = { fish: 0, bug: 0, critter: 0, forage: 0 };
-    for (const item of all) tally[item.group] += 1;
+    const tally: Record<CatchGroup, number> = {
+      fish: 0,
+      bug: 0,
+      critter: 0,
+      forage: 0,
+    };
+    for (const item of here) tally[item.group] += 1;
     return tally;
-  }, [all]);
+  }, [here]);
 
-  const windowText = (rule: TodayRule) =>
-    [
-      rule.hours?.map(([from, to]) => `${hourLabel(from)}–${hourLabel(to)}`).join(", "),
-      rule.seasons?.map((season) => t(`season.${season}`)).join(", "),
-      rule.weather?.map((weather) => t(`weather.${weather}`)).join(", "),
-    ]
-      .filter(Boolean)
-      .join(" · ");
+  const endLabel = (end: CatchEnd) => {
+    if (end.kind === "hour") return c("until", { time: hourLabel(end.at) });
+    if (end.kind === "weather") return c("untilWeather");
+    if (end.kind === "season") return c("seasonOnly");
+    return c("anyTime");
+  };
+  const groupTitle = (names: string[]) => {
+    if (names.length === places.length && places.length > 1) return c("everywhere");
+    if (names.length === 1) return c("onlyOn", { place: names[0] });
+    return list.format(names);
+  };
+  const sortLabel: Record<CatchSort, string> = {
+    ends: c("sortEnds"),
+    price: c("sortPrice"),
+    rarity: c("sortRarity"),
+    name: t("browse.labels.sortName"),
+  };
+
+  const card = ({ entry, ends }: Catch) => (
+    <li key={entry.art.id} className="min-w-0">
+      <Link
+        href={entityHref(entry)}
+        className="panel flex h-full items-center gap-3 transition-transform duration-150 hover:-translate-y-0.5"
+      >
+        <IconTile entity={entry.art} size="lg" />
+        <span className="min-w-0 flex-1">
+          <span className="flex items-baseline justify-between gap-2">
+            <span className="truncate font-display text-lead font-extrabold text-ink">
+              {entry.name}
+            </span>
+            <span className="shrink-0 text-small">
+              <Price value={entry.price} format={numbers} />
+            </span>
+          </span>
+          <span className="mt-1 flex flex-wrap gap-1">
+            <EndTag end={ends} label={endLabel(ends)} />
+          </span>
+        </span>
+      </Link>
+    </li>
+  );
 
   return (
     <div className="flex flex-col gap-4">
       <div>
         <ConditionControls state={state} />
       </div>
-      <div className="flex flex-wrap gap-1.5" role="group" aria-label={c("show")}>
-        <button
-          type="button"
-          aria-pressed={group === null}
-          onClick={() => setGroup(null)}
-          className={chipClasses({ pressed: group === null, roomy: true })}
-        >
-          {c("all")}
-          <span className="font-bold opacity-80">{all.length}</span>
-        </button>
-        {tracked.map((key) => (
-          <button
-            key={key}
-            type="button"
-            aria-pressed={group === key}
-            onClick={() => setGroup(key)}
-            className={chipClasses({ pressed: group === key, roomy: true })}
-          >
-            {c(`groups.${key}`)}
-            <span className="font-bold opacity-80">{counts[key]}</span>
-          </button>
-        ))}
+      <div className="flex flex-col gap-3 border-t-2 border-dashed border-line pt-4">
+        <div className="flex flex-wrap items-start gap-2">
+          <div className="flex flex-1 flex-wrap gap-1.5" role="group" aria-label={c("show")}>
+            <button
+              type="button"
+              aria-pressed={group === null}
+              onClick={() => setGroup(null)}
+              className={chipClasses({ pressed: group === null, roomy: true })}
+            >
+              {c("all")}
+              <span className="font-bold opacity-80">{here.length}</span>
+            </button>
+            {tracked.map((key) => (
+              <button
+                key={key}
+                type="button"
+                aria-pressed={group === key}
+                onClick={() => setGroup(key)}
+                className={chipClasses({ pressed: group === key, roomy: true })}
+              >
+                {c(`groups.${key}`)}
+                <span className="font-bold opacity-80">{counts[key]}</span>
+              </button>
+            ))}
+          </div>
+          <ViewToggle view={view} line={false} onChange={setView} />
+        </div>
+        <div className="grid grid-cols-2 items-center gap-2 sm:flex sm:flex-wrap">
+          <label className="flex min-w-0 items-center gap-2">
+            <span className="sr-only sm:not-sr-only sm:text-small sm:text-muted">
+              {t("browse.labels.where")}
+            </span>
+            <Select
+              value={place}
+              onChange={(event) => setPlace(event.target.value)}
+              className="w-full sm:w-auto"
+            >
+              <option value={ANYWHERE}>{c("anywhere")}</option>
+              {places.map((name) => (
+                <option key={name} value={name}>
+                  {name}
+                </option>
+              ))}
+            </Select>
+          </label>
+          <label className="flex min-w-0 items-center gap-2">
+            <span className="sr-only sm:not-sr-only sm:text-small sm:text-muted">
+              {t("browse.sortLabel")}
+            </span>
+            <Select
+              value={sort}
+              onChange={(event) => setSort(event.target.value as CatchSort)}
+              className="w-full sm:w-auto"
+            >
+              {CATCH_SORTS.map((key) => (
+                <option key={key} value={key}>
+                  {sortLabel[key]}
+                </option>
+              ))}
+            </Select>
+          </label>
+        </div>
       </div>
       <div aria-live="polite" aria-busy={conditions === null}>
         {conditions === null ? (
           <p className="text-small text-muted">{t("home.loading")}</p>
         ) : shown.length === 0 ? (
           <p className="text-small">{c("none")}</p>
+        ) : view === "list" ? (
+          <div className="overflow-x-auto rounded-ctl">
+            <table className="wiki-table">
+              <thead>
+                <tr>
+                  <th scope="col">{t("browse.nameColumn")}</th>
+                  <th scope="col" className="hidden md:table-cell">
+                    {t("browse.labels.where")}
+                  </th>
+                  <th scope="col">{c("ends")}</th>
+                  <th scope="col" className="hidden text-right! md:table-cell">
+                    {t("browse.labels.sellPrice")}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {shown.map(({ entry, places: where, ends }) => (
+                  <tr key={entry.art.id}>
+                    <th scope="row" className="py-1! text-left font-semibold">
+                      <Link
+                        href={entityHref(entry)}
+                        className="group/row flex min-h-9 items-center gap-2.5 rounded-[4px]"
+                      >
+                        <IconTile entity={entry.art} size="sm" />
+                        <span className="min-w-0">
+                          <span className="link block group-hover/row:underline">{entry.name}</span>
+                          <span className="flex flex-wrap items-center gap-x-2 text-fine font-normal text-muted md:hidden">
+                            <span>{list.format(where)}</span>
+                            <Price value={entry.price} format={numbers} />
+                          </span>
+                        </span>
+                      </Link>
+                    </th>
+                    <td className="hidden md:table-cell">{list.format(where)}</td>
+                    <td className="whitespace-nowrap">
+                      <EndTag end={ends} label={endLabel(ends)} />
+                    </td>
+                    <td className="hidden text-right whitespace-nowrap md:table-cell">
+                      <Price value={entry.price} format={numbers} />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         ) : (
-          <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
-            {shown.map(({ entry, places, windows }) => (
-              <li key={entry.art.id} className="min-w-0">
-                <Link
-                  href={entityHref(entry)}
-                  className="panel flex h-full items-center gap-3 transition-transform duration-150 hover:-translate-y-0.5"
-                >
-                  <IconTile entity={entry.art} size="lg" />
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate font-display text-lead font-extrabold text-ink">
-                      {entry.name}
-                    </span>
-                    <span className="block truncate text-fine text-muted">{places.join(", ")}</span>
-                    <span className="mt-1 flex flex-wrap gap-1">
-                      {windows.length > 0 ? (
-                        windows.slice(0, 2).map((rule, index) => (
-                          <Tag key={index} className="bg-tag-notice text-tag-notice-ink">
-                            {windowText(rule)}
-                          </Tag>
-                        ))
-                      ) : (
-                        <Tag>{c("anyTime")}</Tag>
-                      )}
-                    </span>
-                  </span>
-                </Link>
-              </li>
+          <div className="flex flex-col gap-6">
+            {groups.map((each) => (
+              <section key={each.key} aria-label={groupTitle(each.places)}>
+                <LeafHeading
+                  title={groupTitle(each.places)}
+                  tone="gallery"
+                  count={each.items.length}
+                />
+                <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">{each.items.map(card)}</ul>
+              </section>
             ))}
-          </ul>
+          </div>
         )}
       </div>
       <p className="text-fine text-muted">{c("note")}</p>

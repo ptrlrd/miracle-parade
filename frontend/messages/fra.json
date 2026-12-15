@@ -31,7 +31,8 @@
     "setMine": "C'est ma planète",
     "isMine": "Ma planète",
     "showMine": "Afficher seulement ce qui se trouve sur {name}",
-    "pick": "Indique au wiki la planète que tu as choisie et il pourra n'afficher que ce qu'on y trouve :"
+    "pick": "{planets} sont des planètes d'origine, et certaines créatures ne vivent que sur l'une d'elles. Laquelle est la tienne ?",
+    "hideNote": "Masquer ce message"
   },
   "account": {
     "title": "Ton compte",
@@ -580,6 +581,8 @@
     "viewList": "Liste",
     "filters": "Filtres",
     "filtersTitle": "Filtrer les résultats",
+    "moreFilters": "Plus de filtres",
+    "fewerFilters": "Moins de filtres",
     "closeFilters": "Fermer les filtres",
     "clearAll": "Tout effacer",
     "clearGroup": "Effacer",
@@ -1710,7 +1713,6 @@
     },
     "credit": "Les paires sont rassemblées à partir de guides de la communauté.",
     "fullTable": "Voir le tableau complet",
-    "faqTitle": "Questions",
     "faq": {
       "random": {
         "q": "Le croisement de fleurs est-il aléatoire ?",
@@ -1958,8 +1960,18 @@
       "forage": "Cueillette"
     },
     "anyTime": "À toute heure",
+    "sortEnds": "Se termine bientôt",
+    "sortPrice": "Se vend le plus cher",
+    "sortRarity": "Les plus rares",
+    "until": "Jusqu'à {time}",
+    "untilWeather": "Jusqu'au changement de météo",
+    "seasonOnly": "Cette saison seulement",
+    "anywhere": "Partout",
+    "everywhere": "Partout",
+    "onlyOn": "Seulement sur {place}",
+    "ends": "Fin",
     "none": "Rien de ce qui est répertorié n'est de sortie dans ces conditions. Essaie une autre heure, une autre saison ou une autre météo.",
-    "note": "Les entrées limitées à une heure, une saison ou une météo passent en premier. Quand les données du jeu n'indiquent aucune limite, l'entrée est notée à toute heure."
+    "note": "« Se termine bientôt » place en tête ce qui part en premier : une plage horaire sur le point de se fermer, puis la météo, puis la saison. Quand les données du jeu n'indiquent aucune limite, l'entrée est notée à toute heure."
   },
   "browseHour": {
     "label": "Heure",

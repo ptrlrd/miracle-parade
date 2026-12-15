@@ -31,8 +31,9 @@ import { UNFOUND_SEGMENTS } from "@/lib/entity-links";
 import { BrowseGrid, BrowseTable } from "./BrowseResults";
 import { FacetPanel } from "./FacetPanel";
 import { HoverPreview, LinkPreviewContext, useHoverPreview } from "./HoverPreview";
-import { CloseIcon, FilterIcon, GridIcon, LineIcon, ListIcon, SearchIcon } from "./icons";
+import { CloseIcon, FilterIcon, SearchIcon } from "./icons";
 import { StarseaLine } from "./StarseaLine";
+import { ViewToggle } from "./ViewToggle";
 import {
   activeFilterCount,
   applyState,
@@ -52,7 +53,6 @@ import type {
   BrowseConfig,
   BrowseData,
   BrowseState,
-  BrowseViewMode,
   HourFilter,
 } from "./types";
 import { TitleMark } from "@/app/components/icons/ArtMark";
@@ -224,6 +224,8 @@ function BrowseView({
       onHour={onHour}
       clockHour={clockHour}
       onClearFacet={onClearFacet}
+      onClearAll={onClearAll}
+      filtered={filtered}
       layout={layout}
       idPrefix={`${uid}${layout}`}
     />
@@ -328,7 +330,10 @@ function BrowseView({
         </section>
 
         {filtered && (
-          <ul aria-label={bs("activeFilters")} className="flex flex-wrap items-center gap-1.5">
+          <ul
+            aria-label={bs("activeFilters")}
+            className={cn("flex flex-wrap items-center gap-1.5", !state.q.trim() && "lg:hidden")}
+          >
             {state.q.trim() && (
               <li>
                 <ActiveChip
@@ -367,7 +372,7 @@ function BrowseView({
                 />
               </li>
             )}
-            <li>
+            <li className="lg:hidden">
               <Button variant="quiet" size="sm" onClick={onClearAll}>
                 {bs("clearAll")}
               </Button>
@@ -447,48 +452,6 @@ function BrowseView({
       </dialog>
 
       <HoverPreview active={active} config={config} />
-    </div>
-  );
-}
-
-function ViewToggle({
-  view,
-  line,
-  onChange,
-}: {
-  view: BrowseViewMode;
-  line: boolean;
-  onChange: (view: BrowseViewMode) => void;
-}) {
-  const bs = useTranslations("browse");
-  const options: { value: BrowseViewMode; label: string; icon: ReactNode }[] = [
-    line
-      ? { value: "grid", label: bs("viewLine"), icon: <LineIcon /> }
-      : { value: "grid", label: bs("viewGrid"), icon: <GridIcon /> },
-    { value: "list", label: bs("viewList"), icon: <ListIcon /> },
-  ];
-  return (
-    <div
-      role="group"
-      aria-label={bs("viewLabel")}
-      className="inline-flex shrink-0 gap-0.5 rounded-full bg-panel p-[3px] sm:order-last"
-    >
-      {options.map((option) => (
-        <button
-          key={option.value}
-          type="button"
-          aria-pressed={view === option.value}
-          aria-label={option.label}
-          title={option.label}
-          onClick={() => onChange(option.value)}
-          className={cn(
-            "inline-flex size-[2.375rem] cursor-pointer items-center justify-center rounded-full transition-colors duration-150 sm:size-[2.125rem]",
-            view === option.value ? "bg-action text-action-ink" : "text-ink hover:bg-panel-edge",
-          )}
-        >
-          {option.icon}
-        </button>
-      ))}
     </div>
   );
 }

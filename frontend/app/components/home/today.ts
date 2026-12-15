@@ -16,6 +16,7 @@ export interface TodayEntry {
   name: string;
   catalogNo: number;
   rarity?: number | null;
+  price?: number | null;
   rules: TodayRule[];
 }
 

@@ -81,6 +81,7 @@ export interface BrowseConfig {
   noun: string;
   searchPlaceholder: string;
   facets: BrowseFacet[];
+  primary: string[];
   sorts: BrowseSort[];
   labels: Record<string, string>;
   layout: "plates" | "line";

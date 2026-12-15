@@ -31,7 +31,8 @@
     "setMine": "Đây là hành tinh của tôi",
     "isMine": "Hành tinh của tôi",
     "showMine": "Chỉ hiện những gì có ở {name}",
-    "pick": "Hãy cho wiki biết bạn đã chọn hành tinh nào để chỉ hiện những gì có ở đó:"
+    "pick": "{planets} là các hành tinh nhà, và có sinh vật chỉ sống ở một trong số đó. Hành tinh của bạn là hành tinh nào?",
+    "hideNote": "Ẩn ghi chú này"
   },
   "account": {
     "title": "Tài khoản của bạn",
@@ -580,6 +581,8 @@
     "viewList": "Danh sách",
     "filters": "Bộ lọc",
     "filtersTitle": "Lọc kết quả",
+    "moreFilters": "Thêm bộ lọc",
+    "fewerFilters": "Ít bộ lọc hơn",
     "closeFilters": "Đóng bộ lọc",
     "clearAll": "Xóa tất cả",
     "clearGroup": "Xóa",
@@ -1710,7 +1713,6 @@
     },
     "credit": "Các cặp lai được tổng hợp từ hướng dẫn của cộng đồng.",
     "fullTable": "Xem toàn bộ bảng",
-    "faqTitle": "Câu hỏi thường gặp",
     "faq": {
       "random": {
         "q": "Lai hoa có ngẫu nhiên không?",
@@ -1958,8 +1960,18 @@
       "forage": "Vật thu thập"
     },
     "anyTime": "Mọi lúc",
+    "sortEnds": "Sắp hết trước",
+    "sortPrice": "Bán giá cao nhất",
+    "sortRarity": "Hiếm nhất trước",
+    "until": "Đến {time}",
+    "untilWeather": "Đến khi thời tiết đổi",
+    "seasonOnly": "Chỉ mùa này",
+    "anywhere": "Mọi nơi",
+    "everywhere": "Ở mọi nơi",
+    "onlyOn": "Chỉ ở {place}",
+    "ends": "Kết thúc",
     "none": "Không có mục nào đã ghi nhận xuất hiện với các điều kiện này. Hãy thử giờ, mùa hoặc thời tiết khác.",
-    "note": "Các mục có giới hạn về giờ, mùa hoặc thời tiết được xếp trước. Khi dữ liệu trò chơi không ghi giới hạn nào, mục đó được ghi là mọi lúc."
+    "note": "Sắp hết trước đưa lên đầu những gì rời đi sớm nhất: trước là khung giờ sắp đóng, rồi đến thời tiết, rồi đến mùa. Khi dữ liệu trò chơi không ghi giới hạn nào, mục đó được ghi là mọi lúc."
   },
   "browseHour": {
     "label": "Thời gian",

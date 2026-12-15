@@ -31,7 +31,8 @@
     "setMine": "This is my planet",
     "isMine": "My planet",
     "showMine": "Show only what is found on {name}",
-    "pick": "Tell the wiki which planet you chose and it can show only what is found there:"
+    "pick": "{planets} are home planets, and some creatures live on only one of them. Which one is yours?",
+    "hideNote": "Hide this note"
   },
   "account": {
     "admin": {
@@ -835,6 +836,8 @@
     "viewList": "List",
     "filters": "Filters",
     "filtersTitle": "Filter results",
+    "moreFilters": "More filters",
+    "fewerFilters": "Fewer filters",
     "closeFilters": "Close filters",
     "clearAll": "Clear all",
     "clearGroup": "Clear",
@@ -1969,7 +1972,6 @@
     },
     "credit": "The pairs are gathered from community guides.",
     "fullTable": "See the full table",
-    "faqTitle": "Questions",
     "faq": {
       "random": {
         "q": "Is flower breeding random?",
@@ -2217,8 +2219,18 @@
       "forage": "Forage"
     },
     "anyTime": "Any time",
+    "sortEnds": "Ends soonest",
+    "sortPrice": "Sells for most",
+    "sortRarity": "Rarest first",
+    "until": "Until {time}",
+    "untilWeather": "Until the weather changes",
+    "seasonOnly": "This season only",
+    "anywhere": "Anywhere",
+    "everywhere": "Everywhere",
+    "onlyOn": "Only on {place}",
+    "ends": "Ends",
     "none": "Nothing recorded is out under these conditions. Try another time, season or weather.",
-    "note": "Entries with a time, season or weather limit come first. Where the game data gives no limit, the entry is listed as any time."
+    "note": "Ends soonest puts what leaves first at the top: a time window about to close, then weather, then the season. Where the game data gives no limit, the entry is listed as any time."
   },
   "browseHour": {
     "label": "Time",

@@ -3,11 +3,11 @@
 import { useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { hourLabel } from "@/app/components/home/today";
-import { chipClasses, MarkGlyph, Rarity, Select } from "@/app/components/ui";
+import { Button, chipClasses, MarkGlyph, Rarity, Select } from "@/app/components/ui";
 import { cn } from "@/lib/cn";
 import { UNFOUND_SEGMENTS } from "@/lib/entity-links";
-import { CheckIcon, ChevronIcon } from "./icons";
-import { HOUR_NOW, resolveHour } from "./state";
+import { CheckIcon, ChevronIcon, CloseIcon } from "./icons";
+import { HOUR_NOW, resolveHour, secondaryFilterCount } from "./state";
 import type { BrowseConfig, BrowseOption, BrowseState, FoundFilter, HourFilter } from "./types";
 
 const VISIBLE_OPTIONS = 8;
@@ -22,6 +22,8 @@ export interface FacetPanelProps {
   onHour: (hour: HourFilter) => void;
   clockHour: number | null;
   onClearFacet: (facet: string) => void;
+  onClearAll: () => void;
+  filtered: boolean;
   layout: "band" | "sheet";
   idPrefix: string;
 }
@@ -140,6 +142,8 @@ export function FacetPanel({
   onHour,
   clockHour,
   onClearFacet,
+  onClearAll,
+  filtered,
   layout,
   idPrefix,
 }: FacetPanelProps) {
@@ -148,108 +152,168 @@ export function FacetPanel({
   const following = state.hour === HOUR_NOW;
   const shownHour = resolveHour(state.hour, clockHour);
   const [open, setOpen] = useState<Record<string, boolean>>({});
+  const hidden = secondaryFilterCount(state, config);
+  const [moreOpen, setMoreOpen] = useState(hidden > 0);
   const roomy = layout === "sheet";
-  return (
-    <div
-      className={
-        roomy ? "flex flex-col gap-5" : "grid grid-cols-1 gap-x-8 gap-y-2.5 xl:grid-cols-[fit-content(58%)_minmax(0,1fr)]"
-      }
-    >
-      {config.facets.map((facet) => {
-        const picked = state.facets[facet.key] ?? [];
-        const collapsible = facet.options.length > VISIBLE_OPTIONS + 1;
-        const expanded = collapsible && Boolean(open[facet.key]);
-        const shown =
-          collapsible && !expanded
-            ? facet.options.filter((o, i) => i < VISIBLE_OPTIONS || picked.includes(o.value))
-            : facet.options;
-        return (
-          <Group
-            key={facet.key}
-            id={`${idPrefix}-${facet.key}`}
-            label={facet.label}
-            layout={layout}
-            picked={picked.length}
-            onClear={() => onClearFacet(facet.key)}
-            hiddenCount={facet.options.length - shown.length}
-            expanded={expanded}
-            onExpand={() => setOpen((o) => ({ ...o, [facet.key]: !o[facet.key] }))}
-          >
-            {shown.map((option) => (
-              <Chip
-                key={option.value}
-                pressed={picked.includes(option.value)}
-                count={counts[facet.key]?.[option.value] ?? 0}
-                roomy={roomy}
-                onClick={() => onToggle(facet.key, option.value)}
-              >
-                <OptionLabel option={option} />
-                {option.rarity !== undefined && (
-                  <span className="sr-only">{`${facet.label} ${option.label}`}</span>
-                )}
-              </Chip>
-            ))}
-          </Group>
-        );
-      })}
-      {config.hourFilter && (
-        <Group
-          id={`${idPrefix}-hour`}
-          label={bh("label")}
-          layout={layout}
-          picked={state.hour === null ? 0 : 1}
-          onClear={() => onHour(null)}
-          hiddenCount={0}
-          expanded={false}
-          onExpand={() => {}}
-        >
+  const grid = roomy
+    ? "flex flex-col gap-5"
+    : "grid grid-cols-1 gap-x-8 gap-y-2.5 xl:grid-cols-[fit-content(58%)_minmax(0,1fr)]";
+  const lead = config.facets.filter((facet) => config.primary.includes(facet.key));
+  const rest = config.facets.filter((facet) => !config.primary.includes(facet.key));
+  const hasMore = rest.length > 0 || Boolean(config.hourFilter);
+  const moreId = `${idPrefix}-more`;
+
+  const facetGroup = (facet: BrowseConfig["facets"][number]) => {
+    const picked = state.facets[facet.key] ?? [];
+    const collapsible = facet.options.length > VISIBLE_OPTIONS + 1;
+    const expanded = collapsible && Boolean(open[facet.key]);
+    const shown =
+      collapsible && !expanded
+        ? facet.options.filter((o, i) => i < VISIBLE_OPTIONS || picked.includes(o.value))
+        : facet.options;
+    return (
+      <Group
+        key={facet.key}
+        id={`${idPrefix}-${facet.key}`}
+        label={facet.label}
+        layout={layout}
+        picked={picked.length}
+        onClear={() => onClearFacet(facet.key)}
+        hiddenCount={facet.options.length - shown.length}
+        expanded={expanded}
+        onExpand={() => setOpen((o) => ({ ...o, [facet.key]: !o[facet.key] }))}
+      >
+        {shown.map((option) => (
           <Chip
-            pressed={following}
-            count={undefined}
+            key={option.value}
+            pressed={picked.includes(option.value)}
+            count={counts[facet.key]?.[option.value] ?? 0}
             roomy={roomy}
-            onClick={() => onHour(following ? null : HOUR_NOW)}
+            onClick={() => onToggle(facet.key, option.value)}
           >
-            {bh("now")}
+            <OptionLabel option={option} />
+            {option.rarity !== undefined && (
+              <span className="sr-only">{`${facet.label} ${option.label}`}</span>
+            )}
           </Chip>
-          <Select
-            aria-label={bh("pick")}
-            value={shownHour === null ? "" : String(shownHour)}
-            onChange={(event) =>
-              onHour(event.target.value === "" ? null : Number(event.target.value))
-            }
-          >
-            <option value="">{bh("any")}</option>
-            {DAY_HOURS.map((hour) => (
-              <option key={hour} value={hour}>
-                {hourLabel(hour)}
-              </option>
-            ))}
-          </Select>
-        </Group>
-      )}
-      {!UNFOUND_SEGMENTS.includes(config.segment) && (
-        <Group
-          id={`${idPrefix}-found`}
-          label={bs("labels.found")}
-          layout={layout}
-          picked={state.found === "all" ? 0 : 1}
-          onClear={() => state.found !== "all" && onFound(state.found)}
-          hiddenCount={0}
-          expanded={false}
-          onExpand={() => {}}
+        ))}
+      </Group>
+    );
+  };
+
+  const foundGroup = !UNFOUND_SEGMENTS.includes(config.segment) && (
+    <Group
+      id={`${idPrefix}-found`}
+      label={bs("labels.found")}
+      layout={layout}
+      picked={state.found === "all" ? 0 : 1}
+      onClear={() => state.found !== "all" && onFound(state.found)}
+      hiddenCount={0}
+      expanded={false}
+      onExpand={() => {}}
+    >
+      {(["yes", "no"] as const).map((value) => (
+        <Chip
+          key={value}
+          pressed={state.found === value}
+          count={counts.found?.[value]}
+          roomy={roomy}
+          onClick={() => onFound(value)}
         >
-          {(["yes", "no"] as const).map((value) => (
-            <Chip
-              key={value}
-              pressed={state.found === value}
-              count={counts.found?.[value]}
-              roomy={roomy}
-              onClick={() => onFound(value)}
+          {bs(value === "yes" ? "foundYes" : "foundNo")}
+        </Chip>
+      ))}
+    </Group>
+  );
+
+  const hourGroup = config.hourFilter && (
+    <Group
+      id={`${idPrefix}-hour`}
+      label={bh("label")}
+      layout={layout}
+      picked={state.hour === null ? 0 : 1}
+      onClear={() => onHour(null)}
+      hiddenCount={0}
+      expanded={false}
+      onExpand={() => {}}
+    >
+      <Chip
+        pressed={following}
+        count={undefined}
+        roomy={roomy}
+        onClick={() => onHour(following ? null : HOUR_NOW)}
+      >
+        {bh("now")}
+      </Chip>
+      <Select
+        aria-label={bh("pick")}
+        value={shownHour === null ? "" : String(shownHour)}
+        onChange={(event) => onHour(event.target.value === "" ? null : Number(event.target.value))}
+      >
+        <option value="">{bh("any")}</option>
+        {DAY_HOURS.map((hour) => (
+          <option key={hour} value={hour}>
+            {hourLabel(hour)}
+          </option>
+        ))}
+      </Select>
+    </Group>
+  );
+
+  const clear = !roomy && filtered;
+
+  return (
+    <div className={roomy ? "flex flex-col gap-5" : "flex flex-col gap-2.5"}>
+      <div className={roomy ? grid : "flex flex-wrap gap-x-10 gap-y-2.5"}>
+        {lead.map(facetGroup)}
+        {foundGroup}
+      </div>
+      {hasMore && (
+        <div
+          id={moreId}
+          hidden={!moreOpen}
+          className={cn(
+            grid,
+            "border-t-2 border-dashed border-line",
+            roomy ? "pt-5" : "pt-3",
+            !moreOpen && "hidden",
+          )}
+        >
+          {rest.map(facetGroup)}
+          {hourGroup}
+        </div>
+      )}
+      {(hasMore || clear) && (
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          {hasMore ? (
+            <button
+              type="button"
+              aria-expanded={moreOpen}
+              aria-controls={moreId}
+              onClick={() => setMoreOpen((value) => !value)}
+              className={cn(
+                "-ml-2.5 inline-flex cursor-pointer items-center gap-1.5 rounded-full px-2.5 font-display font-extrabold text-ink hover:bg-panel-edge",
+                roomy ? "min-h-11 text-base" : "min-h-9 text-small",
+              )}
             >
-              {bs(value === "yes" ? "foundYes" : "foundNo")}
-            </Chip>
-          ))}
-        </Group>
+              {moreOpen ? bs("fewerFilters") : bs("moreFilters")}
+              {!moreOpen && hidden > 0 && (
+                <span className="inline-flex min-w-5 justify-center rounded-full bg-action px-1.5 text-fine leading-5 font-extrabold text-action-ink tabular-nums">
+                  {hidden}
+                </span>
+              )}
+              <ChevronIcon width="12" height="12" className={moreOpen ? "rotate-180" : undefined} />
+            </button>
+          ) : (
+            <span />
+          )}
+          {clear && (
+            <Button variant="quiet" size="sm" onClick={onClearAll}>
+              <CloseIcon width="12" height="12" />
+              {bs("clearAll")}
+            </Button>
+          )}
+        </div>
       )}
     </div>
   );

@@ -116,6 +116,7 @@ export interface FieldDef<E> {
 export interface DirectoryDef<E extends Entity> {
   segment: RouteSegment;
   facets: FacetDef<E>[];
+  primary?: string[];
   fields: FieldDef<E>[];
   sortValues: Record<string, (entity: E, ctx: BrowseContext) => SortValue>;
   sorts: (Omit<BrowseSort, "label"> & { label: BrowseLabelKey })[];
@@ -340,6 +341,7 @@ export function galleryHours(e: GalleryEntity): HourRange[] | null {
 
 const gallery: DirectoryDef<GalleryEntity> = {
   segment: "gallery",
+  primary: ["type", "season"],
   facets: [
     {
       key: "type",
@@ -446,7 +448,7 @@ const gallery: DirectoryDef<GalleryEntity> = {
     { key: "rarity-desc", label: "sortRarityHigh", field: "rarity", dir: "desc" },
     { key: "rarity-asc", label: "sortRarityLow", field: "rarity", dir: "asc" },
   ],
-  plate: [{ left: ["seasons"], right: "price" }, { left: ["where", "growth"] }],
+  plate: [{ left: ["seasons"] }, { left: ["where", "growth"], right: "price" }],
   preview: {
     tags: ["type"],
     facts: ["price", "seasons", "hours", "weather", "where", "growth"],
@@ -494,6 +496,7 @@ export function furnitureTypeOptions(entities: readonly Furniture[], locale: Loc
 
 const furniture: DirectoryDef<Furniture> = {
   segment: "furniture",
+  primary: ["category", "craftable"],
   facets: [
     {
       key: "set",
@@ -1095,6 +1098,7 @@ export function buildBrowseData<E extends Entity>(
     noun: ctx.t(`browse.directories.${def.segment}.noun`),
     searchPlaceholder: ctx.t(`browse.directories.${def.segment}.searchPlaceholder`),
     facets,
+    primary: def.primary ?? def.facets.slice(0, 2).map((facet) => facet.key),
     sorts: [
       { key: "catalog", label: label("sortCatalog"), field: "catalog", dir: "asc" },
       { key: "name", label: label("sortName"), field: "name", dir: "asc" },

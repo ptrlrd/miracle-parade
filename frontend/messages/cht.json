@@ -31,7 +31,8 @@
     "setMine": "這是我的星球",
     "isMine": "我的星球",
     "showMine": "只顯示在{name}找得到的內容",
-    "pick": "告訴維基你選了哪顆星球，就能只顯示在那裡找得到的內容："
+    "pick": "{planets}都是家園星球，有些生物只住在其中一顆上。你的是哪一顆？",
+    "hideNote": "隱藏這則提示"
   },
   "account": {
     "title": "你的帳號",
@@ -580,6 +581,8 @@
     "viewList": "清單",
     "filters": "篩選",
     "filtersTitle": "篩選結果",
+    "moreFilters": "更多篩選",
+    "fewerFilters": "收起篩選",
     "closeFilters": "關閉篩選",
     "clearAll": "全部清除",
     "clearGroup": "清除",
@@ -1710,7 +1713,6 @@
     },
     "credit": "這些配對整理自社群攻略。",
     "fullTable": "查看完整表格",
-    "faqTitle": "常見問題",
     "faq": {
       "random": {
         "q": "花朵培育是隨機的嗎？",
@@ -1958,8 +1960,18 @@
       "forage": "採摘素材"
     },
     "anyTime": "任何時間",
+    "sortEnds": "最快結束",
+    "sortPrice": "售價最高",
+    "sortRarity": "最稀有",
+    "until": "到 {time} 為止",
+    "untilWeather": "天氣改變前",
+    "seasonOnly": "僅限本季",
+    "anywhere": "所有地點",
+    "everywhere": "所有地點都有",
+    "onlyOn": "僅在{place}",
+    "ends": "結束",
     "none": "已收錄的項目中沒有在這些條件下出沒的。試試其他時間、季節或天氣。",
-    "note": "有時間、季節或天氣限制的項目排在前面。遊戲資料沒有標示限制的項目，會列為任何時間。"
+    "note": "「最快結束」會把最先離開的排在最前：先是快結束的時段，然後是天氣，再來是季節。遊戲資料沒有標示限制的項目，會列為任何時間。"
   },
   "browseHour": {
     "label": "時間",

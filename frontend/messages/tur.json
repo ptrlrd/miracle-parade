@@ -31,7 +31,8 @@
     "setMine": "Bu benim gezegenim",
     "isMine": "Gezegenim",
     "showMine": "Yalnızca {name} gezegeninde bulunanları göster",
-    "pick": "Hangi gezegeni seçtiğini vikiye söyle, sana yalnızca orada bulunanları göstersin:"
+    "pick": "{planets} ana gezegenlerdir ve bazı canlılar yalnızca birinde yaşar. Seninki hangisi?",
+    "hideNote": "Bu notu gizle"
   },
   "account": {
     "title": "Hesabın",
@@ -580,6 +581,8 @@
     "viewList": "Liste",
     "filters": "Filtreler",
     "filtersTitle": "Sonuçları filtrele",
+    "moreFilters": "Daha fazla filtre",
+    "fewerFilters": "Daha az filtre",
     "closeFilters": "Filtreleri kapat",
     "clearAll": "Tümünü temizle",
     "clearGroup": "Temizle",
@@ -1710,7 +1713,6 @@
     },
     "credit": "Çiftler topluluk rehberlerinden derlenmiştir.",
     "fullTable": "Tablonun tamamını gör",
-    "faqTitle": "Sorular",
     "faq": {
       "random": {
         "q": "Çiçek melezleme rastgele mi?",
@@ -1958,8 +1960,18 @@
       "forage": "Toplanan Malzemeler"
     },
     "anyTime": "Her zaman",
+    "sortEnds": "En erken biten",
+    "sortPrice": "En pahalıya satılan",
+    "sortRarity": "En nadir önce",
+    "until": "{time} saatine kadar",
+    "untilWeather": "Hava değişene kadar",
+    "seasonOnly": "Yalnızca bu mevsim",
+    "anywhere": "Her yerde",
+    "everywhere": "Her yerde",
+    "onlyOn": "Yalnızca {place}",
+    "ends": "Bitiş",
     "none": "Kayıtlı olanlardan bu koşullarda ortada olan bir şey yok. Başka bir saat, mevsim veya hava dene.",
-    "note": "Saat, mevsim veya hava sınırı olan kayıtlar önce gelir. Oyun verileri bir sınır belirtmiyorsa kayıt her zaman olarak gösterilir."
+    "note": "En erken biten, önce gidecek olanları üste koyar: önce kapanmak üzere olan saat aralığı, sonra hava, sonra mevsim. Oyun verileri bir sınır belirtmiyorsa kayıt her zaman olarak gösterilir."
   },
   "browseHour": {
     "label": "Saat",

@@ -31,7 +31,8 @@
     "setMine": "Das ist mein Planet",
     "isMine": "Mein Planet",
     "showMine": "Nur anzeigen, was es auf {name} gibt",
-    "pick": "Sag dem Wiki, welchen Planeten du gewählt hast, dann zeigt es dir nur, was es dort gibt:"
+    "pick": "{planets} sind Heimatplaneten, und manche Wesen leben nur auf einem davon. Welcher ist deiner?",
+    "hideNote": "Diesen Hinweis ausblenden"
   },
   "account": {
     "title": "Dein Konto",
@@ -580,6 +581,8 @@
     "viewList": "Liste",
     "filters": "Filter",
     "filtersTitle": "Ergebnisse filtern",
+    "moreFilters": "Weitere Filter",
+    "fewerFilters": "Weniger Filter",
     "closeFilters": "Filter schließen",
     "clearAll": "Alle löschen",
     "clearGroup": "Löschen",
@@ -1710,7 +1713,6 @@
     },
     "credit": "Die Paare sind aus Community-Guides zusammengetragen.",
     "fullTable": "Ganze Tabelle ansehen",
-    "faqTitle": "Fragen",
     "faq": {
       "random": {
         "q": "Ist die Blumenzucht zufällig?",
@@ -1958,8 +1960,18 @@
       "forage": "Sammelbares"
     },
     "anyTime": "Jederzeit",
+    "sortEnds": "Endet zuerst",
+    "sortPrice": "Höchster Verkaufspreis",
+    "sortRarity": "Seltenste zuerst",
+    "until": "Bis {time}",
+    "untilWeather": "Bis das Wetter wechselt",
+    "seasonOnly": "Nur diese Saison",
+    "anywhere": "Überall",
+    "everywhere": "Überall",
+    "onlyOn": "Nur auf {place}",
+    "ends": "Endet",
     "none": "Von den erfassten Einträgen ist unter diesen Bedingungen nichts unterwegs. Versuch es mit einer anderen Uhrzeit, Saison oder anderem Wetter.",
-    "note": "Einträge mit einer Beschränkung auf Uhrzeit, Saison oder Wetter stehen zuerst. Wo die Spieldaten keine Beschränkung nennen, steht der Eintrag unter jederzeit."
+    "note": "„Endet zuerst“ stellt nach oben, was zuerst verschwindet: erst ein Zeitfenster, das bald schließt, dann das Wetter, dann die Saison. Wo die Spieldaten keine Beschränkung nennen, steht der Eintrag unter jederzeit."
   },
   "browseHour": {
     "label": "Uhrzeit",

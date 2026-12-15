@@ -31,7 +31,8 @@
     "setMine": "Ini planetku",
     "isMine": "Planetku",
     "showMine": "Tampilkan hanya yang ada di {name}",
-    "pick": "Beri tahu wiki planet mana yang kamu pilih, supaya wiki bisa menampilkan hanya yang ada di sana:"
+    "pick": "{planets} adalah planet asal, dan beberapa makhluk hanya hidup di salah satunya. Yang mana planetmu?",
+    "hideNote": "Sembunyikan catatan ini"
   },
   "account": {
     "title": "Akunmu",
@@ -580,6 +581,8 @@
     "viewList": "Daftar",
     "filters": "Filter",
     "filtersTitle": "Saring hasil",
+    "moreFilters": "Filter lainnya",
+    "fewerFilters": "Lebih sedikit filter",
     "closeFilters": "Tutup filter",
     "clearAll": "Hapus semua",
     "clearGroup": "Hapus",
@@ -1710,7 +1713,6 @@
     },
     "credit": "Pasangan-pasangan ini dikumpulkan dari panduan komunitas.",
     "fullTable": "Lihat tabel lengkap",
-    "faqTitle": "Pertanyaan",
     "faq": {
       "random": {
         "q": "Apakah budidaya bunga itu acak?",
@@ -1958,8 +1960,18 @@
       "forage": "Temuan Alam"
     },
     "anyTime": "Kapan saja",
+    "sortEnds": "Segera berakhir",
+    "sortPrice": "Harga jual tertinggi",
+    "sortRarity": "Paling langka dulu",
+    "until": "Sampai {time}",
+    "untilWeather": "Sampai cuaca berubah",
+    "seasonOnly": "Hanya musim ini",
+    "anywhere": "Di mana saja",
+    "everywhere": "Di semua tempat",
+    "onlyOn": "Hanya di {place}",
+    "ends": "Berakhir",
     "none": "Tidak ada entri tercatat yang muncul dalam kondisi ini. Coba waktu, musim, atau cuaca lain.",
-    "note": "Entri dengan batasan waktu, musim, atau cuaca ditampilkan lebih dulu. Jika data game tidak mencantumkan batasan, entri ditandai kapan saja."
+    "note": "Segera berakhir menaruh yang pergi lebih dulu di atas: rentang waktu yang hampir tutup, lalu cuaca, lalu musim. Jika data game tidak mencantumkan batasan, entri ditandai kapan saja."
   },
   "browseHour": {
     "label": "Waktu",

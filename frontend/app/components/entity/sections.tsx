@@ -24,6 +24,7 @@ import { rarityTier } from "@/lib/rarity";
 import { typeWithClass } from "@/lib/creature-class";
 import { entityHref, KIND_SEGMENT, sectionTitleKey, entitySegment } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
+import { sharedPrefix } from "@/lib/name-prefix";
 import { artSource } from "@/lib/placeholder-art";
 import {
   SEASONS,
@@ -472,16 +473,18 @@ export function PreviewBody({ entity }: { entity: Entity }) {
   );
 }
 
-export function RelTile({ entity, qty }: { entity: Entity; qty?: number }) {
+export function RelTile({ entity, qty, name }: { entity: Entity; qty?: number; name?: string }) {
   const locale = useLocale() as Locale;
+  const full = localize(entity.name, locale);
   return (
     <HoverCard card={<PreviewBody entity={entity} />}>
       <Link
         href={entityHref(entity)}
+        aria-label={name ? full : undefined}
         className="tile tile-lift flex h-full flex-col items-center rounded-[1.125rem]! border-b-4! px-1.5 py-2.5 text-center text-fine leading-tight font-extrabold text-ink"
       >
         <IconTile entity={artSource(entity)} size="lg" className="mb-1.5 size-14" />
-        <span className="line-clamp-2 break-words">{localize(entity.name, locale)}</span>
+        <span className="line-clamp-2 break-words text-balance">{name ?? full}</span>
         {qty !== undefined && (
           <span className="mt-0.5 font-display text-base font-extrabold tabular-nums">×{qty}</span>
         )}
@@ -497,14 +500,26 @@ export function RelRow({
   entities: readonly Entity[];
   qty?: Record<string, number>;
 }) {
-  return (
+  const locale = useLocale() as Locale;
+  const shared = sharedPrefix(entities.map((entity) => localize(entity.name, locale)));
+  const grid = (
     <ul className="rel-grid">
-      {entities.map((entity) => (
+      {entities.map((entity, index) => (
         <li key={entity.id} className="min-w-0">
-          <RelTile entity={entity} qty={qty?.[entity.id]} />
+          <RelTile entity={entity} qty={qty?.[entity.id]} name={shared?.names[index]} />
         </li>
       ))}
     </ul>
+  );
+  if (!shared) return grid;
+  return (
+    <div className="flex flex-col gap-2">
+      <p className="flex items-baseline gap-1.5 font-display text-small font-extrabold text-ink">
+        {shared.label}
+        <span className="text-fine text-muted tabular-nums">{entities.length}</span>
+      </p>
+      {grid}
+    </div>
   );
 }
 

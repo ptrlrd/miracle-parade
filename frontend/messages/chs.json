@@ -31,7 +31,8 @@
     "setMine": "这是我的星球",
     "isMine": "我的星球",
     "showMine": "只显示能在{name}找到的内容",
-    "pick": "告诉百科你选择了哪颗星球，就可以只显示那里能找到的内容："
+    "pick": "{planets}都是家园星球，有些生物只生活在其中一颗上。你的是哪一颗？",
+    "hideNote": "隐藏此提示"
   },
   "account": {
     "title": "你的账号",
@@ -580,6 +581,8 @@
     "viewList": "列表",
     "filters": "筛选",
     "filtersTitle": "筛选结果",
+    "moreFilters": "更多筛选",
+    "fewerFilters": "收起筛选",
     "closeFilters": "关闭筛选",
     "clearAll": "全部清除",
     "clearGroup": "清除",
@@ -1710,7 +1713,6 @@
     },
     "credit": "这些组合整理自社区攻略。",
     "fullTable": "查看完整表格",
-    "faqTitle": "常见问题",
     "faq": {
       "random": {
         "q": "花卉杂交是随机的吗？",
@@ -1958,8 +1960,18 @@
       "forage": "采集物"
     },
     "anyTime": "任何时间",
+    "sortEnds": "最快结束",
+    "sortPrice": "售价最高",
+    "sortRarity": "最稀有",
+    "until": "到 {time} 为止",
+    "untilWeather": "天气变化前",
+    "seasonOnly": "仅限本季",
+    "anywhere": "所有地点",
+    "everywhere": "所有地点都有",
+    "onlyOn": "仅在{place}",
+    "ends": "结束",
     "none": "已收录的内容中没有在这些条件下出现的。换个时间、季节或天气试试。",
-    "note": "有时间、季节或天气限制的条目排在前面。游戏数据没有给出限制的条目，会标为任何时间。"
+    "note": "“最快结束”会把最先离开的排在最前：先是即将结束的时间段，然后是天气，再然后是季节。游戏数据没有给出限制的条目，会标为任何时间。"
   },
   "browseHour": {
     "label": "时间",

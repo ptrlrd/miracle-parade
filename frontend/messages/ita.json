@@ -31,7 +31,8 @@
     "setMine": "Questo è il mio pianeta",
     "isMine": "Il mio pianeta",
     "showMine": "Mostra solo ciò che si trova su {name}",
-    "pick": "Di' alla wiki quale pianeta hai scelto e potrà mostrarti solo ciò che si trova lì:"
+    "pick": "{planets} sono pianeti d'origine, e alcune creature vivono solo su uno dei due. Qual è il tuo?",
+    "hideNote": "Nascondi questo avviso"
   },
   "account": {
     "title": "Il tuo account",
@@ -580,6 +581,8 @@
     "viewList": "Elenco",
     "filters": "Filtri",
     "filtersTitle": "Filtra i risultati",
+    "moreFilters": "Altri filtri",
+    "fewerFilters": "Meno filtri",
     "closeFilters": "Chiudi i filtri",
     "clearAll": "Cancella tutto",
     "clearGroup": "Cancella",
@@ -1710,7 +1713,6 @@
     },
     "credit": "Le coppie sono raccolte dalle guide della community.",
     "fullTable": "Vedi la tabella completa",
-    "faqTitle": "Domande",
     "faq": {
       "random": {
         "q": "Gli incroci dei fiori sono casuali?",
@@ -1958,8 +1960,18 @@
       "forage": "Materiali raccoglibili"
     },
     "anyTime": "A qualsiasi ora",
+    "sortEnds": "Finisce prima",
+    "sortPrice": "Si vende di più",
+    "sortRarity": "Più rari prima",
+    "until": "Fino alle {time}",
+    "untilWeather": "Finché cambia il meteo",
+    "seasonOnly": "Solo in questa stagione",
+    "anywhere": "Ovunque",
+    "everywhere": "Ovunque",
+    "onlyOn": "Solo su {place}",
+    "ends": "Fine",
     "none": "Tra le voci registrate non c'è nulla in giro con queste condizioni. Prova un'altra ora, un'altra stagione o un altro meteo.",
-    "note": "Le voci con un limite di ora, stagione o meteo vengono per prime. Dove i dati di gioco non indicano limiti, la voce è segnata come a qualsiasi ora."
+    "note": "«Finisce prima» mette in cima ciò che se ne va per primo: una fascia oraria che sta per chiudersi, poi il meteo, poi la stagione. Dove i dati di gioco non indicano limiti, la voce è segnata come a qualsiasi ora."
   },
   "browseHour": {
     "label": "Ora",

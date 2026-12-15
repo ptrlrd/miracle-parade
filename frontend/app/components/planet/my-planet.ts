@@ -58,3 +58,25 @@ export function setPlanetName(name: string): void {
 export function usePlanetName(): string {
   return useSyncExternalStore(subscribe, readPlanetName, () => "");
 }
+
+export const PLANET_NOTE_KEY = "mp-planet-note-hidden";
+
+function readNoteHidden(): boolean {
+  try {
+    return window.localStorage.getItem(PLANET_NOTE_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+export function hidePlanetNote(): void {
+  try {
+    window.localStorage.setItem(PLANET_NOTE_KEY, "1");
+  } catch {
+  }
+  window.dispatchEvent(new Event(PLANET_EVENT));
+}
+
+export function usePlanetNoteHidden(): boolean {
+  return useSyncExternalStore(subscribe, readNoteHidden, () => true);
+}

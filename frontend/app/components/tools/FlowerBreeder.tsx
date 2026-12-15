@@ -3,7 +3,7 @@
 import { useId, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ArrowRight, Plus } from "lucide-react";
-import { Badge, Select, chipClasses } from "@/app/components/ui";
+import { Badge, Segmented, Select, chipClasses } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { breedingRoutes, pairResults, type BreedingPair } from "@/lib/flower-breeding";
@@ -129,6 +129,24 @@ export function FlowerBreeder({ species }: { species: FlowerSpeciesView[] }) {
 
   return (
     <div className="flex flex-col gap-5">
+      <div className="flex flex-col gap-2">
+        <p aria-hidden className="font-display text-lead font-extrabold">
+          {t("modeLabel")}
+        </p>
+        <Segmented
+          label={t("modeLabel")}
+          value={mode}
+          onChange={setMode}
+          panelId={`${uid}-panel`}
+          className="w-full sm:w-fit"
+          options={(["want", "have"] as const).map((value) => ({
+            value,
+            id: `${uid}-tab-${value}`,
+            label: t(value === "want" ? "modeWant" : "modeHave"),
+          }))}
+        />
+      </div>
+
       <fieldset className="min-w-0">
         <legend className="font-display text-lead font-extrabold">{t("species")}</legend>
         <div className="mt-2 flex flex-wrap gap-1.5">
@@ -145,23 +163,6 @@ export function FlowerBreeder({ species }: { species: FlowerSpeciesView[] }) {
           ))}
         </div>
       </fieldset>
-
-      <div role="tablist" aria-label={t("modeLabel")} className="flex flex-wrap gap-1.5">
-        {(["want", "have"] as const).map((value) => (
-          <button
-            key={value}
-            type="button"
-            role="tab"
-            id={`${uid}-tab-${value}`}
-            aria-selected={mode === value}
-            aria-controls={`${uid}-panel`}
-            onClick={() => setMode(value)}
-            className={chipClasses({ pressed: mode === value, roomy: true })}
-          >
-            {t(value === "want" ? "modeWant" : "modeHave")}
-          </button>
-        ))}
-      </div>
 
       <div
         role="tabpanel"
