@@ -1,6 +1,6 @@
 ---
 name: Miracle Parade
-description: An unofficial game wiki for a tiny planet. Pale paper sheets on a night sky of stars and Kookoos, under a slate menu bar, in Trixie's colors.
+description: An unofficial game wiki for a tiny planet. Warm paper sheets on a starry night sky, under a slate menu bar, with leaf-marked headings and one drawn icon family.
 colors:
   action-green: "#2f7d49"
   action-green-press: "#276a3e"
@@ -116,6 +116,7 @@ rounded:
   pill: "999px"
   leaf: "18px 18px 18px 5px"
   leaf-sm: "14px 14px 14px 4px"
+  leaf-mark: "60% 10% 60% 10%"
 spacing:
   gutter: "clamp(0.75rem, 0.1rem + 2.8vw, 1.5rem)"
   block: "20px"
@@ -175,95 +176,153 @@ components:
 
 **Creative North Star: "A game wiki on a starry sky"**
 
-Miracle Parade looks like a wiki that belongs to its game: rounded, friendly and bright, in the spirit of Nookipedia with a modern hand. The page is the sky: a blue-black night with drawn stars and small outlined Kookoos in the open spaces. A slate menu bar hangs from the top with rounded bottom corners. All content sits on pale, dotted paper sheets with big radii, a white border and a solid drop edge. Inside a sheet, mist-blue panels and tiles group things. The colors come from Trixie: night wing, slate feather, horn pink, feather blue, tassel gold. A light version (`data-theme="light"`) swaps the night for a pale feather-blue sky with slate-blue stars and Kookoos and a rose headline accent, and keeps everything else; the site follows the system setting until the visitor picks Dark or Light in the More menu.
+Miracle Parade looks like a wiki that belongs to its game: rounded, friendly and cozy, in the spirit of Nookipedia with a modern hand. The page is the sky: a blue-black night with drawn stars and a few small outlined Kookoos in the open spaces. A slate menu bar hangs from the top with rounded bottom corners. All content sits on dotted paper sheets with big radii, a pale border and a solid drop edge; panels and tiles group things inside a sheet. A light version (`data-theme="light"`) swaps the night for a pale day sky and keeps everything else; the site follows the system setting until the visitor picks Dark or Light in the More menu.
 
-The approved static mock is the source of truth for this look. The system it replaced (the "Collection Album": pine-teal cloth, bone plates, a serif display face, section colour boards, stamps and catalogue numbers) is gone, and a test keeps its utilities out.
+**Direction (owner decisions, 2026-12-15).** A critique found that the frame around the game's art read as a generic template: a stock icon in a pastel square on every heading, title and card, one gray infobox for every kind of entry, glow blobs, and a cool palette close to a default UI kit. The owner decided:
 
-**Key characteristics**
-- Cream sheets on the sky; oat panels on the sheets; nothing else is a container.
-- One planet green for pressing and for "this one": buttons, the current nav pill, a selected tab or chip, the found mark. Trixie's horn pink stays for links on the sky and the headline accent, never a control. Gold is only a highlight: search matches, text selection, map markers.
+- The starry sky ground stays.
+- The palette warms up: sheets become warm cream paper and panels warm oat, replacing the cool blue-white and blue-gray. The slate menu bar and the green action buttons stay. (Target only; the tokens below still hold the current values until the palette step lands.)
+- Article headings carry the leaf marker, never an icon.
+- Where an icon is genuinely needed (tool cards, the phone tab bar, page titles), it comes from one custom-drawn icon family in the style of the home page Browse art. Stock Lucide glyphs are only for small functional marks inside controls.
+- Each entity kind leads with the fact a player opens it for, in its own lead block, and its infobox wears the section color.
+- No glow blobs. Sky decoration is sparse and varied.
+
+The system before this one (the "Collection Album": pine-teal cloth, bone plates, a serif display face, stamps and catalogue numbers) is gone, and a test keeps its utilities out.
+
+**Key Characteristics:**
+- Cream paper sheets on the sky; oat panels and tiles on the sheets; nothing else is a container.
+- One planet green for pressing and for "this one": buttons, the current nav pill, a selected tab or chip, the found mark. Gold is only a highlight: search matches, text selection, map markers.
 - Baloo 2 for headings, navigation and buttons; Nunito for text. Japanese uses Zen Maru Gothic for both.
 - Solid drop edges instead of blurred shadows.
-- Original drawn art on pastel rounded tiles; neighbors in round portraits.
-- Entity pages are wiki articles: breadcrumb, folder tabs, lead sentence, contents, leaf-marked sections, a coloured infobox.
+- Leaf markers on headings; one drawn icon family where an icon is needed; original art on pastel rounded tiles; neighbors in round portraits.
+- Entity pages are wiki articles that answer first: a per-kind lead block, a section-colored infobox, leaf-marked sections.
 
 ## Colors
 
 Tokens live in `app/globals.css` and are named by purpose. Components use token utilities only; raw hex and Tailwind palette classes fail `lib/design-tokens.test.ts`.
 
-### Surfaces
-- **Sky** (`--ground`, `-mid`, `-low`, `-glow`): the page. Text on it is `--ground-ink`, secondary `--ground-muted`, links `--ground-link`. The hero's accent word uses `--ground-accent` (yellow at night, burnt orange by day).
-- **Bar** (`--bar`, `--bar-raise`): the menu bar and the phone tab bar; slate. Text is `--bar-ink`.
-- **Sheet** (`--sheet`, with `--paper` lighter and `--panel`, `--panel-edge` darker): pale blue-white. Text is `--sheet-ink`, secondary `--sheet-muted`, links `--sheet-link`.
+### Primary
+- **Planet Green** (`action-green`, `action-green-bright`): the one action color. On paper it is the deep green with white text; on the sky and the menu bar it is the brighter planet green with ink text, so a filled control stands 3:1 off the bar. The `-press` steps are hover, pressed and borders. Filled buttons have no edge or shadow.
 
-A surface sets the contextual utilities for everything inside it: `text-ink`, `text-muted`, `border-rule`, `border-rule-strong`, `bg-raise`, `outline-focus` and the `link` utility. The page is sky; the `sheet` utility and the `on-sheet` / `on-bar` classes switch context.
+### Secondary
+- **Section hues** (`neighbors-*`, `gallery-*`, `furniture-*`, `recipes-*`, `starsea-*`, plus clothing, currencies, shops and items): each database section has a bright hue (leaf markers, tints), a deep hue that carries white text (infobox band and border) and a dark text hue for labels on tinted paper, set by `section-<key>`. Neighbors pink, Omni Gallery leaf green, Furniture plum, Recipes coral, Starsea blue.
 
-### Action
-`--action` is planet green. On paper it is the deep green with white text; on the sky and the menu bar it is the brighter `--planet` green with ink text, so a filled control stands 3:1 off the bar. `--action-press` is the darker step for hover, the pressed state and borders. Filled buttons have no edge or shadow. Links on paper are the deep rose `--sheet-link`; links on the sky are horn pink. `--highlight` is the gold, never a control.
+### Tertiary
+- **Tassel Gold** (`highlight-gold`): search matches, text selection, map markers and the `action` leaf tone. Never a control.
 
-### Section hues
-Each database section has three values, set by `section-<key>`: a bright hue (the mock's; leaf markers, tints), a deep hue that carries white text (infobox header and border) and a dark text hue for labels on tinted paper. Neighbors pink, Omni Gallery leaf green, Furniture plum, Recipes coral, Starsea blue.
+### Neutral
+- **Night Sky** (`sky-top`, `sky-mid`, `sky-low`): the page ground. Text on it is `--ground-ink`, secondary `--ground-muted`, links horn pink `--ground-link`.
+- **Slate Bar** (`bar`, `bar-raise`): the menu bar and the phone tab bar. Text is `--bar-ink`. Stays slate in the warm palette.
+- **Sheet paper** (`sheet`, `paper`, `chip`): today a pale blue-white. **Target:** warm cream paper, a little yellow, never white-blue; `paper` and `chip` follow as the lighter cream steps.
+- **Panel oat** (`panel`, `panel-edge`, `line`): today mist blue-gray. **Target:** warm oat with a slightly darker oat edge and rule, so panels read as grain on the cream, not as cool UI gray.
+- **Sheet ink** (`sheet-ink`, `sheet-muted`, `line-strong`): text on paper. **Target:** warm near-black and a warm gray-brown secondary, still at 4.5:1 on the new cream and oat.
+- **Note** (`note`): the yellow callout fill.
 
-### Status tags
-Small filled pills that describe the state of data: green (added), blue (verified, curated), yellow (updated, corrected, sample). The word carries the meaning.
-
-### Danger
-`--danger` is the one red, for controls that report or take something down: the Report flag on market listings and admin Remove buttons. It is text and icon color on the sheet surfaces (`--sheet`, `--paper`, `--chip`, `--panel`), the same in both themes because sheets are; it is never a fill and never used on the sky or the bar.
+### Status and danger
+Status tags are small filled pills that describe the state of data: green (added), blue (verified, curated), yellow (updated, corrected, sample); the word carries the meaning. `--danger` is the one red, for controls that report or take something down. It is text and icon color on sheet surfaces only, never a fill and never on the sky or the bar.
 
 ### Tiles and art
-Art sits on six pastels (`--tile-pink`, `-blue`, `-green`, `-plum`, `-yellow`, `-coral`) with a white edge. `tileTone()` picks one per type; neighbors spread over all six. Drawings keep their own fixed fills (`--art-*`) and one brown ink.
+Art sits on six pastels (`tile-pink`, `-blue`, `-green`, `-plum`, `-yellow`, `-coral`) with a white edge. `tileTone()` picks one per type; neighbors spread over all six. Drawings keep their own fixed fills (`--art-*`) and one brown ink (`art-ink`).
 
-### Contrast
-Every text and surface pair in `lib/design-tokens.test.ts` meets WCAG AA (4.5:1); focus rings, control outlines, the hour strip and the hero accent meet 3:1.
+**The Warm Paper Rule.** Paper and panels are warm (cream, oat); cool color belongs to the sky, the bar and the Starsea section only. A blue-gray panel on a sheet is a bug once the palette step lands.
+
+**The Contrast Rule.** Every text and surface pair in `lib/design-tokens.test.ts` meets WCAG AA (4.5:1); focus rings, control outlines, the hour strip and the hero accent meet 3:1. A new color is added to `app/globals.css` and to that test together.
 
 ## Typography
 
-- **Baloo 2** (`font-display`), weight 800: `h1` to `h3`, the wordmark, nav pills, buttons, tile names, table headers, infobox headers.
-- **Nunito** (`font-sans`), base weight 600, bold 700 to 800 for emphasis and chips.
-- **Zen Maru Gothic** follows both for Japanese, loaded in on-demand slices. Japanese headings break between phrases.
-- Chinese (both scripts), Korean and Thai use the reader's system font for their script after the two Latin fonts, at base weight 500 because those fonts have no 600. Russian headings fall to Nunito, which has Cyrillic; Baloo 2 does not. Any element with its own `lang` gets the stack for that language.
-- Tables, definition lists, times and `kbd` use tabular figures.
+**Display Font:** Baloo 2 (with Zen Maru Gothic, Nunito)
+**Body Font:** Nunito (with Zen Maru Gothic, system-ui)
 
-Roles, all as `text-*` utilities: hero (home headline only), title (`h1`), heading (article `h2`), headline (panel and card headings, the wordmark), subhead (`h3`, tile names), lead (1.0625rem), body, small (0.9375rem), fine (0.84375rem), micro (0.75rem). Components use these steps, not literal sizes. Prose is capped near 68ch.
+**Character:** A round, chunky display face over a soft rounded sans: friendly and game-like without being childish.
+
+### Hierarchy
+- **Hero** (800, clamp(2.25rem to 3.75rem), 0.98): the home page headline only.
+- **Title** (800, clamp(2rem to 2.875rem), 1.02): `h1` on articles, directories and tools.
+- **Heading** (800, clamp(1.375rem to 1.6875rem), 1.12): article `h2`, with the leaf marker.
+- **Headline** (800, clamp(1.3125rem to 1.5rem), 1.1): panel and card headings, the wordmark.
+- **Subhead** (800, 1.1875rem, 1.15): `h3`, tile names.
+- **Lead** (600, 1.0625rem, 1.6): descriptions and article prose, capped near 68ch (target about 62ch).
+- **Body** (600, 1rem, 1.5), **Small** (0.9375rem), **Fine** (0.84375rem), **Micro** (0.75rem, tabular figures).
+
+Chinese (both scripts), Korean and Thai use the reader's system font after the two Latin fonts, at weight 500. Russian headings fall to Nunito, which has Cyrillic. Japanese headings break between phrases. Tables, definition lists, times and `kbd` use tabular figures.
+
+**The Named Step Rule.** Components use the `text-*` steps above, never literal sizes.
 
 ## Layout
 
-One centred column, about 1240px of content, with a fluid gutter. The bar is sticky. From 1280px it holds the wordmark, nav pills (Home, the five sections, Guides), the search pill, language and theme. Below that it holds the wordmark, search and a menu button; the five sections sit in a fixed bottom tab bar and the rest (Home, Guides, Tools, Changelog, language, theme) in a bottom sheet.
+One centered column, about 1240px of content, with a fluid gutter. The bar is sticky. From 1280px it holds the wordmark, nav pills, the search pill, language and theme. Below that it holds the wordmark, search and a menu button; the five sections sit in a fixed bottom tab bar and the rest in a bottom sheet.
 
-- **Home**: hero on the sky (headline, description, big search pill, real counts) beside the "Today on your planet" card; then one sheet with the browse tiles, a neighbors row, recent changes, the next birthday and the state of editing.
-- **Directories**: one sheet. Title with the section's leaf, count badges, search, sort, view toggle, a filter panel (a bottom sheet below 1024px), then the grid of tiles or the wiki table. Starsea lists planetoid panels.
-- **Articles**: breadcrumb on the sky, folder tabs, then one sheet in two columns: the article, and a 320px infobox. On a phone the infobox comes straight after the title and chips.
+- **Home**: hero on the sky beside the "Today on your planet" card; then one sheet with the Browse art tiles, a neighbors row, recent changes, the next birthday and the state of editing.
+- **Directories**: one sheet. Title with the section's leaf, count badges, search, sort, view toggle, a filter panel (a bottom sheet below 1024px), then the grid of tiles or the wiki table.
+- **Articles**: breadcrumb on the sky, folder tabs, then one sheet in two columns: the article and a 320px infobox. On a phone the infobox comes straight after the title and chips. Each kind opens with its own lead block: a neighbor's Loves row under the portrait, a recipe's formula, a fish's where and when, a furniture piece's price and size.
 
-## Elevation and shape
+## Elevation & Depth
 
 Depth is a solid offset edge with no blur: `shadow-sheet` (10px), `shadow-drop` (6px), `shadow-bar`. Tiles carry a 4 to 5px bottom border instead. Only the search modal and hover cards add a soft shadow (`shadow-pop`).
 
-Radii are large: sheets 30px (22px on phones), panels 22px, art tiles 20px, tables and controls 16px, tags 8px. Buttons, chips, inputs and nav pills are full pills. A dashed border always means "not recorded yet" or "planned".
+**The Solid Edge Rule.** No blurred card shadows and no glow blobs. Art behind an infobox sits on a solid pastel tile with an offset edge, not a radial glow.
+
+## Shapes
+
+Radii are large: sheets 30px (22px on phones), panels 22px, art tiles 20px, tables and controls 16px, tags 8px. Chips, inputs and nav pills are full pills; buttons are leaf shaped (three rounded corners and a tucked bottom-left). A dashed border always means "not recorded yet" or "planned".
+
+The **leaf marker** (`leaf-mark` utility, `SectionMark`) is the site's heading glyph: a small two-pointed leaf in the section's bright hue with a pale midrib and a soft inner shade. It is a shape, not an icon, and carries no meaning beyond "a section starts here, in this color".
 
 ## Components
 
-- **Sheet** (`sheet` utility) and **panel** / **tile** utilities.
-- **LeafHeading**: a heading with the leaf marker; `panel` variant for panels, `article` variant on a dotted rule. The leaf takes a section hue or the action yellow.
-- **Buttons** (`buttonClasses`): leaf shaped (`leaf`, `leaf-sm`: three rounded corners and a tucked bottom-left, like the LeafHeading marker). Primary is flat planet green with white text, secondary a clear fill with a thin rule ring, quiet has no fill. Pressing darkens and shrinks slightly. Round icon buttons stay round.
-- **Chips** (`chipClasses`): cream pill with a line border; selected is yellow with a tick. Used for filters and for the planner's radio groups. **Tag** is the static chip; **Badge** a filled count.
-- **IconTile**: art on a pastel tile; round for neighbors.
-- **EntityTile** (directory grid) and **RelTile** (related entries, with a hover card).
-- **Wiki table** (`.wiki-table`): rounded, oat header, paper cells, sortable headers in directories.
-- **Infobox** (`.infobox`): section-coloured header and border, the art, grouped label and value rows.
-- **HourStrip**, state chips for seasons and weather, and the yellow **Note** callout.
-- **FoundToggle**: a star until pressed, a yellow tick after; as a labelled pill on articles and a 40px dot on tiles and rows. Stored on the device.
-- **UnknownSlip**: the dashed slip for a value nobody has recorded.
-- **Status**: the data-state pill.
-- **Search**: a cream pill in the bar and a big pill in the hero, both opening the modal (Ctrl K).
+### Buttons
+- **Shape:** leaf (18px 18px 18px 5px; small 14px 14px 14px 4px). Round icon buttons stay round.
+- **Primary:** flat planet green, white text on paper, ink text on the sky.
+- **Secondary / Quiet:** a clear fill with a thin rule ring; quiet has no fill.
+- **Press:** darkens and shrinks slightly.
 
-## Do and don't
+### Chips
+- **Style:** pale pill with a line border (`chipClasses`); used for filters and the planners' radio groups.
+- **State:** selected is planet green with a tick. **Tag** is the static chip and must not look pressable; **Badge** is a filled count.
 
-- Do put content on a sheet, and group inside it with panels or tiles.
-- Do use token utilities, and add any new colour to `app/globals.css` and to the contrast test.
-- Do keep the answer first on an article: infobox and lead before anything else.
-- Do show a missing value as the dashed Unknown slip.
-- Don't render a control for a feature that is not built. Planned tabs are visibly disabled and say so.
-- Don't print catalogue numbers, stamps or seals.
-- Don't use emoji, the game's logo, its characters or its art. All art is original.
-- Don't invent data or statistics. Counts come from the data layer.
-- Don't use blurred card shadows, gradients on text, or serif type.
+### Cards / Containers
+- **Sheet** (`sheet` utility): dotted paper, white border, solid drop edge, 30px.
+- **Panel** and **tile** utilities: oat grouping inside a sheet; tiles add a bottom edge.
+
+### Inputs / Fields
+- **Style:** paper pill, line ring, 40px high; the search pill in the bar and the hero both open the modal (Ctrl K).
+
+### Navigation
+- **Bar:** slate, hanging, rounded bottom corners; current pill green.
+- **Phone tab bar:** slate, five sections, current tab green. Its glyphs move to the custom icon family.
+
+### LeafHeading
+A heading with the leaf marker; `panel` variant for panels, `article` variant on a dotted rule. The leaf takes the section hue, or gold for `action`. It takes no icon.
+
+### Title marks and the icon family
+Page titles carry the leaf in their section tone (`SectionMark`). Tool cards, the phone tab bar and page titles that need a picture get a glyph from one custom-drawn family in the style of the home Browse art (soft filled shapes, one warm ink line, a pastel ground), never a stock glyph in a pastel square.
+
+### Infobox
+Section-colored band and border, the art on a solid pastel tile, grouped label and value rows.
+
+### Signature details
+- **UnknownSlip:** the dashed slip for a value nobody has recorded.
+- **FoundToggle:** a star until pressed, a green tick after; a labelled pill on articles, a 40px dot on tiles and rows. Stored on the device.
+- **HourStrip**, state chips for seasons and weather, the yellow **Note** callout, **EntityTile**, **RelTile** with a hover card, the rounded **wiki table**.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** put content on a sheet, and group inside it with panels or tiles.
+- **Do** use token utilities, and add any new color to `app/globals.css` and to the contrast test.
+- **Do** keep the answer first on an article: the per-kind lead block and the infobox before anything else.
+- **Do** mark article and panel headings with the leaf in the section's hue.
+- **Do** draw any needed icon in the one custom family, in the style of the home Browse art.
+- **Do** keep sky decoration sparse and varied: no repeating stripes, no clusters, nothing over the footer.
+- **Do** show a missing value as the dashed Unknown slip.
+
+### Don't:
+- **Don't** put a stock icon (Lucide or any other set) in a pastel square on a heading, page title or card. Lucide is only for small functional glyphs inside controls: chevrons, close, search, copy, external link and the like.
+- **Don't** reuse one fallback icon across unrelated sections.
+- **Don't** use radial glow blobs behind art or anywhere else.
+- **Don't** use cool blue-gray for paper or panels once the warm palette lands.
+- **Don't** render a control for a feature that is not built. Planned tabs are visibly disabled and say so.
+- **Don't** print catalogue numbers, stamps or seals.
+- **Don't** use emoji or the game's logo, and never commit game art to the repo: approved game art is served from the CDN, and placeholder art is original.
+- **Don't** invent data or statistics. Counts come from the data layer.
+- **Don't** use blurred card shadows, gradients on text, or serif type.
