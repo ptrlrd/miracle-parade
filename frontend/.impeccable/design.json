@@ -37,22 +37,22 @@
       "sky-top": {
         "role": "neutral",
         "displayName": "Night Sky",
-        "canonical": "#161b29"
+        "canonical": "#1c1727"
       },
       "sheet": {
         "role": "neutral",
-        "displayName": "Sheet Paper (target: warm cream)",
-        "canonical": "#f5f8fc"
+        "displayName": "Cream Paper",
+        "canonical": "#f8f1e2"
       },
       "panel": {
         "role": "neutral",
-        "displayName": "Panel (target: warm oat)",
-        "canonical": "#e3ebf5"
+        "displayName": "Panel Oat",
+        "canonical": "#efe6d3"
       },
       "sheet-ink": {
         "role": "neutral",
-        "displayName": "Sheet Ink (target: warm near-black)",
-        "canonical": "#12151c"
+        "displayName": "Sheet Ink",
+        "canonical": "#1d1812"
       },
       "neighbors-bright": {
         "role": "secondary",
@@ -182,7 +182,7 @@
       "refersTo": "button-primary",
       "description": "Flat planet green, leaf shaped.",
       "html": "<button class=\"ds-btn-primary\">Search</button>",
-      "css": ".ds-btn-primary{background:#2f7d49;color:#fff;height:40px;padding:0 18px;border:0;border-radius:18px 18px 18px 5px;font:800 16px \"Baloo 2\",\"Nunito\",system-ui,sans-serif;cursor:pointer;transition:background 150ms ease,transform 150ms ease}.ds-btn-primary:hover{background:#276a3e}.ds-btn-primary:active{transform:scale(.97)}.ds-btn-primary:focus-visible{outline:3px solid #12151c;outline-offset:2px}"
+      "css": ".ds-btn-primary{background:#2f7d49;color:#fff;height:40px;padding:0 18px;border:0;border-radius:18px 18px 18px 5px;font:800 16px \"Baloo 2\",\"Nunito\",system-ui,sans-serif;cursor:pointer;transition:background 150ms ease,transform 150ms ease}.ds-btn-primary:hover{background:#276a3e}.ds-btn-primary:active{transform:scale(.97)}.ds-btn-primary:focus-visible{outline:3px solid #1d1812;outline-offset:2px}"
     },
     {
       "name": "Secondary Button",
@@ -190,7 +190,7 @@
       "refersTo": "button-secondary",
       "description": "Clear fill with a thin rule ring, leaf shaped.",
       "html": "<button class=\"ds-btn-secondary\">Filters</button>",
-      "css": ".ds-btn-secondary{background:transparent;color:#12151c;height:40px;padding:0 18px;border:2px solid #cfdae8;border-radius:18px 18px 18px 5px;font:800 16px \"Baloo 2\",\"Nunito\",system-ui,sans-serif;cursor:pointer}.ds-btn-secondary:hover{border-color:#6b7c92}.ds-btn-secondary:focus-visible{outline:3px solid #12151c;outline-offset:2px}"
+      "css": ".ds-btn-secondary{background:transparent;color:#1d1812;height:40px;padding:0 18px;border:2px solid #dccdb0;border-radius:18px 18px 18px 5px;font:800 16px \"Baloo 2\",\"Nunito\",system-ui,sans-serif;cursor:pointer}.ds-btn-secondary:hover{border-color:#7a6650}.ds-btn-secondary:focus-visible{outline:3px solid #1d1812;outline-offset:2px}"
     },
     {
       "name": "Chip",
@@ -198,7 +198,7 @@
       "refersTo": "chip",
       "description": "Filter and choice chip; selected is planet green.",
       "html": "<span class=\"ds-chip\">Spring</span> <span class=\"ds-chip ds-chip-on\">Winter</span>",
-      "css": ".ds-chip{display:inline-flex;align-items:center;height:32px;padding:0 11px;background:#fbfcfe;color:#12151c;border:2px solid #cfdae8;border-radius:999px;font:800 13.5px \"Nunito\",system-ui,sans-serif}.ds-chip-on{background:#2f7d49;border-color:#276a3e;color:#fff}"
+      "css": ".ds-chip{display:inline-flex;align-items:center;height:32px;padding:0 11px;background:#fffaf0;color:#1d1812;border:2px solid #dccdb0;border-radius:999px;font:800 13.5px \"Nunito\",system-ui,sans-serif}.ds-chip-on{background:#2f7d49;border-color:#276a3e;color:#fff}"
     },
     {
       "name": "Leaf heading",
@@ -206,7 +206,7 @@
       "refersTo": "heading",
       "description": "Article heading with the leaf marker in the section hue on a dotted rule.",
       "html": "<div class=\"ds-leafhead\"><span class=\"ds-leaf\"></span><h2>Gifts</h2></div>",
-      "css": ".ds-leafhead{display:flex;align-items:center;gap:10px;border-bottom:4px dotted #cfdae8;padding-bottom:6px}.ds-leafhead h2{margin:0;font:800 26px/1.12 \"Baloo 2\",\"Nunito\",sans-serif;color:#12151c}.ds-leaf{flex:none;width:22px;height:22px;border-radius:60% 10% 60% 10%;background:linear-gradient(135deg,transparent 46%,rgba(255,255,255,.55) 47% 53%,transparent 54%),#f48aa6;box-shadow:inset -3px -3px 0 rgba(0,0,0,.12)}"
+      "css": ".ds-leafhead{display:flex;align-items:center;gap:10px;border-bottom:4px dotted #dccdb0;padding-bottom:6px}.ds-leafhead h2{margin:0;font:800 26px/1.12 \"Baloo 2\",\"Nunito\",sans-serif;color:#1d1812}.ds-leaf{flex:none;width:22px;height:22px;border-radius:60% 10% 60% 10%;background:linear-gradient(135deg,transparent 46%,rgba(255,255,255,.55) 47% 53%,transparent 54%),#f48aa6;box-shadow:inset -3px -3px 0 rgba(0,0,0,.12)}"
     },
     {
       "name": "Sheet and panel",
@@ -214,7 +214,7 @@
       "refersTo": "sheet",
       "description": "Dotted paper with a pale border and a solid drop edge; a panel inside it.",
       "html": "<div class=\"ds-sheet\"><div class=\"ds-panel\">A panel on a sheet</div></div>",
-      "css": ".ds-sheet{background:#f5f8fc radial-gradient(#e3ebf5 1.2px,transparent 1.4px) 0 0/16px 16px;color:#12151c;border:5px solid #fff;border-radius:30px;box-shadow:0 10px 0 rgba(6,9,16,.4);padding:26px;font:600 16px \"Nunito\",system-ui,sans-serif}.ds-panel{background:#e3ebf5;border-radius:22px;padding:16px}"
+      "css": ".ds-sheet{background:#f8f1e2 radial-gradient(#eadfc8 1.2px,transparent 1.4px) 0 0/16px 16px;color:#1d1812;border:5px solid #fffbf2;border-radius:30px;box-shadow:0 10px 0 rgba(10,6,16,.42);padding:26px;font:600 16px \"Nunito\",system-ui,sans-serif}.ds-panel{background:#efe6d3;border-radius:22px;padding:16px}"
     },
     {
       "name": "Unknown slip",
@@ -222,7 +222,7 @@
       "refersTo": "chip",
       "description": "A value nobody has recorded yet.",
       "html": "<span class=\"ds-unknown\">Unknown</span>",
-      "css": ".ds-unknown{display:inline-flex;padding:0 6px;border:2px dashed #6b7c92;border-radius:8px;color:#4d5b6c;font:600 13.5px/20px \"Nunito\",system-ui,sans-serif}"
+      "css": ".ds-unknown{display:inline-flex;padding:0 6px;border:2px dashed #7a6650;border-radius:8px;color:#574b3e;font:600 13.5px/20px \"Nunito\",system-ui,sans-serif}"
     }
   ],
   "narrative": {

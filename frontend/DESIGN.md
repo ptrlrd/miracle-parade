@@ -12,24 +12,27 @@ colors:
   bar: "#414d60"
   bar-raise: "#2f3a4b"
   bar-ink: "#f5f8fc"
-  sky-top: "#161b29"
-  sky-mid: "#1b2233"
-  sky-low: "#202a3d"
-  sky-ink: "#f5f8fc"
-  sky-muted: "#b8c7d8"
+  sky-top: "#1c1727"
+  sky-mid: "#211b2d"
+  sky-low: "#272033"
+  sky-ink: "#fbf3e6"
+  sky-muted: "#cfc1ae"
   sky-link: "#f5a8b8"
-  sheet: "#f5f8fc"
-  sheet-border: "#ffffff"
-  paper: "#ffffff"
-  chip: "#fbfcfe"
-  panel: "#e3ebf5"
-  panel-edge: "#cfdae8"
-  line: "#cfdae8"
-  line-strong: "#6b7c92"
-  sheet-ink: "#12151c"
-  sheet-muted: "#4d5b6c"
+  day-sky: "#dbe5ef"
+  day-sun: "#f7eedc"
+  day-accent: "#a8305b"
+  sheet: "#f8f1e2"
+  sheet-border: "#fffbf2"
+  paper: "#fffcf5"
+  chip: "#fffaf0"
+  panel: "#efe6d3"
+  panel-edge: "#e3d6bc"
+  line: "#dccdb0"
+  line-strong: "#7a6650"
+  sheet-ink: "#1d1812"
+  sheet-muted: "#574b3e"
   sheet-link: "#a12d55"
-  note: "#fbefd9"
+  note: "#fbe7bd"
   neighbors-bright: "#f48aa6"
   neighbors-deep: "#c2416b"
   gallery-bright: "#6dbb5c"
@@ -176,12 +179,12 @@ components:
 
 **Creative North Star: "A game wiki on a starry sky"**
 
-Miracle Parade looks like a wiki that belongs to its game: rounded, friendly and cozy, in the spirit of Nookipedia with a modern hand. The page is the sky: a blue-black night with drawn stars and a few small outlined Kookoos in the open spaces. A slate menu bar hangs from the top with rounded bottom corners. All content sits on dotted paper sheets with big radii, a pale border and a solid drop edge; panels and tiles group things inside a sheet. A light version (`data-theme="light"`) swaps the night for a pale day sky and keeps everything else; the site follows the system setting until the visitor picks Dark or Light in the More menu.
+Miracle Parade looks like a wiki that belongs to its game: rounded, friendly and cozy, in the spirit of Nookipedia with a modern hand. The page is the sky: a deep plum night with warm starlight, drawn stars and a few small outlined Kookoos in the open spaces. A slate menu bar hangs from the top with rounded bottom corners. All content sits on dotted paper sheets with big radii, a pale border and a solid drop edge; panels and tiles group things inside a sheet. A light version (`data-theme="light"`) swaps the night for a pale day sky warmed by a soft sun at the top right, and keeps the cream sheets and everything on them; the site follows the system setting until the visitor picks Dark or Light in the More menu.
 
 **Direction (owner decisions, 2026-12-15).** A critique found that the frame around the game's art read as a generic template: a stock icon in a pastel square on every heading, title and card, one gray infobox for every kind of entry, glow blobs, and a cool palette close to a default UI kit. The owner decided:
 
 - The starry sky ground stays.
-- The palette warms up: sheets become warm cream paper and panels warm oat, replacing the cool blue-white and blue-gray. The slate menu bar and the green action buttons stay. (Target only; the tokens below still hold the current values until the palette step lands.)
+- The palette warms up: sheets become warm cream paper and panels warm oat, replacing the cool blue-white and blue-gray. The slate menu bar and the green action buttons stay.
 - Article headings carry the leaf marker, never an icon.
 - Where an icon is genuinely needed (tool cards, the phone tab bar, page titles), it comes from one custom-drawn icon family in the style of the home page Browse art. Stock Lucide glyphs are only for small functional marks inside controls.
 - Each entity kind leads with the fact a player opens it for, in its own lead block, and its infobox wears the section color.
@@ -211,22 +214,23 @@ Tokens live in `app/globals.css` and are named by purpose. Components use token 
 - **Tassel Gold** (`highlight-gold`): search matches, text selection, map markers and the `action` leaf tone. Never a control.
 
 ### Neutral
-- **Night Sky** (`sky-top`, `sky-mid`, `sky-low`): the page ground. Text on it is `--ground-ink`, secondary `--ground-muted`, links horn pink `--ground-link`.
-- **Slate Bar** (`bar`, `bar-raise`): the menu bar and the phone tab bar. Text is `--bar-ink`. Stays slate in the warm palette.
-- **Sheet paper** (`sheet`, `paper`, `chip`): today a pale blue-white. **Target:** warm cream paper, a little yellow, never white-blue; `paper` and `chip` follow as the lighter cream steps.
-- **Panel oat** (`panel`, `panel-edge`, `line`): today mist blue-gray. **Target:** warm oat with a slightly darker oat edge and rule, so panels read as grain on the cream, not as cool UI gray.
-- **Sheet ink** (`sheet-ink`, `sheet-muted`, `line-strong`): text on paper. **Target:** warm near-black and a warm gray-brown secondary, still at 4.5:1 on the new cream and oat.
-- **Note** (`note`): the yellow callout fill.
+- **Night Sky** (`sky-top`, `sky-mid`, `sky-low`): the dark theme's ground, a deep plum night rather than blue-gray, with a soft violet glow at the top right. Text on it is warm cream `--ground-ink`, secondary parchment `--ground-muted`, links horn pink `--ground-link`. Stars are warm starlight (`--ground-star`) and the Kookoo doodles a dusky violet line.
+- **Day Sky** (`day-sky`, `day-sun`): the light theme's ground, a pale clear blue with a warm sun glow at the top right. Ink and secondary text are the same warm browns as on paper; the hero accent and links are a deep horn pink (`day-accent`) that holds 4.5:1 on every sky step.
+- **Slate Bar** (`bar`, `bar-raise`): the menu bar and the phone tab bar, in both themes. Text is `--bar-ink`. The one cool neutral that stays.
+- **Cream paper** (`sheet`, `sheet-border`, `paper`, `chip`): warm cream sheets, a little yellow, never white-blue, with a warm-white rim and oat dots. `paper` (fields, cards on a panel) and `chip` are the lighter cream steps. The sheets are cream in both themes; the light theme's sheet is a touch lighter.
+- **Panel oat** (`panel`, `panel-edge`, `line`): warm oat with a darker oat edge and rule, so panels read as grain on the cream, not as cool UI gray. `rarity-common` uses the same oat.
+- **Sheet ink** (`sheet-ink`, `sheet-muted`, `line-strong`): warm near-black, a warm gray-brown secondary (5.4:1 or better on every paper step, including `panel-edge`) and a brown control outline at 3:1.
+- **Note** (`note`): the butter-yellow callout fill, a clear step warmer than the sheet.
 
 ### Status and danger
-Status tags are small filled pills that describe the state of data: green (added), blue (verified, curated), yellow (updated, corrected, sample); the word carries the meaning. `--danger` is the one red, for controls that report or take something down. It is text and icon color on sheet surfaces only, never a fill and never on the sky or the bar.
+Status tags are small pale pills that describe the state of data: green (added), blue (verified, curated), yellow (updated, corrected, sample); the word carries the meaning. Static facts such as seasons and weather are quiet outlined chips (paper fill, section-tone outline, ink text), never a filled green that looks pressable; an option that does not apply is dashed and muted, and when every option applies one chip says so ("Any season"). `--danger` is the one red, for controls that report or take something down. It is text and icon color on sheet surfaces only, never a fill and never on the sky or the bar.
 
 ### Tiles and art
 Art sits on six pastels (`tile-pink`, `-blue`, `-green`, `-plum`, `-yellow`, `-coral`) with a white edge. `tileTone()` picks one per type; neighbors spread over all six. Drawings keep their own fixed fills (`--art-*`) and one brown ink (`art-ink`).
 
-**The Warm Paper Rule.** Paper and panels are warm (cream, oat); cool color belongs to the sky, the bar and the Starsea section only. A blue-gray panel on a sheet is a bug once the palette step lands.
+**The Warm Paper Rule.** Paper and panels are warm (cream, oat); cool color belongs to the sky, the bar and the Starsea section only. A blue-gray panel on a sheet is a bug.
 
-**The Contrast Rule.** Every text and surface pair in `lib/design-tokens.test.ts` meets WCAG AA (4.5:1); focus rings, control outlines, the hour strip and the hero accent meet 3:1. A new color is added to `app/globals.css` and to that test together.
+**The Contrast Rule.** Every text and surface pair in `lib/design-tokens.test.ts` meets WCAG AA (4.5:1); focus rings, control outlines and the hour strip meet 3:1. The hero accent is held to 4.5:1 because it also colors small text such as the home season link. A new color is added to `app/globals.css` and to that test together.
 
 ## Typography
 
@@ -320,7 +324,7 @@ Section-colored band and border, the art on a solid pastel tile, grouped label a
 - **Don't** put a stock icon (Lucide or any other set) in a pastel square on a heading, page title or card. Lucide is only for small functional glyphs inside controls: chevrons, close, search, copy, external link and the like.
 - **Don't** reuse one fallback icon across unrelated sections.
 - **Don't** use radial glow blobs behind art or anywhere else.
-- **Don't** use cool blue-gray for paper or panels once the warm palette lands.
+- **Don't** use cool blue-gray for paper or panels.
 - **Don't** render a control for a feature that is not built. Planned tabs are visibly disabled and say so.
 - **Don't** print catalogue numbers, stamps or seals.
 - **Don't** use emoji or the game's logo, and never commit game art to the repo: approved game art is served from the CDN, and placeholder art is original.

@@ -264,6 +264,7 @@ export function Contents({ items }: { items: { id: string; title: string }[] }) 
 
 const STATE_CHIP =
   "inline-flex min-h-7 items-center rounded-full border-2 px-[0.6875rem] text-fine font-extrabold whitespace-nowrap";
+const STATE_CHIP_ON = "border-section-bright bg-paper text-ink";
 
 function StateChips<T extends string>({
   all,
@@ -276,6 +277,9 @@ function StateChips<T extends string>({
   labelFor: (option: T) => string;
   summary: string;
 }) {
+  if (all.every((option) => active.includes(option))) {
+    return <span className={cn(STATE_CHIP, STATE_CHIP_ON)}>{summary}</span>;
+  }
   return (
     <>
       <span className="sr-only">{summary}</span>
@@ -285,9 +289,7 @@ function StateChips<T extends string>({
           aria-hidden
           className={cn(
             STATE_CHIP,
-            active.includes(option)
-              ? "border-action-press bg-action text-action-ink"
-              : "border-dashed border-line text-muted",
+            active.includes(option) ? STATE_CHIP_ON : "border-dashed border-line text-muted",
           )}
         >
           {labelFor(option)}
