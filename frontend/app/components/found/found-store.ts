@@ -3,8 +3,16 @@ import type { EntityKind } from "@/types/game-data";
 
 export const FOUND_STORAGE_KEY = "mp-found";
 export const FOUND_EVENT = "mp-found-change";
+export const FOUND_PENDING_KEY = "mp-found-pending";
+export const FOUND_CHANGES_MAX = 2000;
 
 export type FoundMap = Readonly<Record<string, EntityKind>>;
+export type FoundOp = "add" | "remove";
+export type FoundPending = Readonly<Record<string, { op: FoundOp; kind: EntityKind }>>;
+export interface FoundChanges {
+  add: Record<string, EntityKind>;
+  remove: string[];
+}
 
 const EMPTY: FoundMap = Object.freeze({});
 let cachedRaw: string | null | undefined;
@@ -56,12 +64,82 @@ export function replaceFound(next: FoundMap): void {
   write({ ...next });
 }
 
+export function readFoundPending(): FoundPending {
+  try {
+    const data: unknown = JSON.parse(window.localStorage.getItem(FOUND_PENDING_KEY) ?? "null");
+    if (!data || typeof data !== "object" || Array.isArray(data)) return {};
+    const out: Record<string, { op: FoundOp; kind: EntityKind }> = {};
+    for (const [id, change] of Object.entries(data as Record<string, unknown>)) {
+      const { op, kind } = (change ?? {}) as { op?: unknown; kind?: unknown };
+      if ((op === "add" || op === "remove") && typeof kind === "string") {
+        out[id] = { op, kind: kind as EntityKind };
+      }
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
+
+function writePending(next: FoundPending): void {
+  try {
+    if (Object.keys(next).length === 0) window.localStorage.removeItem(FOUND_PENDING_KEY);
+    else window.localStorage.setItem(FOUND_PENDING_KEY, JSON.stringify(next));
+  } catch {
+  }
+}
+
+export function clearFoundPending(sent: FoundPending): void {
+  const left = { ...readFoundPending() };
+  for (const [id, change] of Object.entries(sent)) {
+    if (left[id]?.op === change.op) delete left[id];
+  }
+  writePending(left);
+}
+
+export function forgetFoundPending(): void {
+  writePending({});
+}
+
+export function keepAddsOnly(): void {
+  writePending(
+    Object.fromEntries(Object.entries(readFoundPending()).filter(([, change]) => change.op === "add")),
+  );
+}
+
+export function queueFoundAdds(found: FoundMap, server: Readonly<Record<string, string>>): void {
+  const pending = { ...readFoundPending() };
+  for (const [id, kind] of Object.entries(found)) {
+    if (!(id in server) && !pending[id]) pending[id] = { op: "add", kind };
+  }
+  writePending(pending);
+}
+
+export function foundChanges(pending: FoundPending, limit = FOUND_CHANGES_MAX): FoundChanges {
+  const changes: FoundChanges = { add: {}, remove: [] };
+  for (const [id, change] of Object.entries(pending).slice(0, limit)) {
+    if (change.op === "add") changes.add[id] = change.kind;
+    else changes.remove.push(id);
+  }
+  return changes;
+}
+
+export function withPending(server: Readonly<Record<string, string>>, pending: FoundPending): FoundMap {
+  const next: Record<string, EntityKind> = { ...(server as Record<string, EntityKind>) };
+  for (const [id, change] of Object.entries(pending)) {
+    if (change.op === "add") next[id] = change.kind;
+    else delete next[id];
+  }
+  return next;
+}
+
 export function setFound(id: string, kind: EntityKind, found: boolean): void {
   const current = readFound();
   if (found === id in current) return;
   const next: Record<string, EntityKind> = { ...current };
   if (found) next[id] = kind;
   else delete next[id];
+  writePending({ ...readFoundPending(), [id]: { op: found ? "add" : "remove", kind } });
   write(next);
 }
 

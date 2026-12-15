@@ -7,7 +7,18 @@ import {
   setCharacter,
 } from "@/app/components/character/character-store";
 import { DAILY_EVENT, readDaily, writeDaily } from "@/app/components/daily/daily-store";
-import { FOUND_EVENT, readFound, replaceFound } from "@/app/components/found/found-store";
+import {
+  FOUND_EVENT,
+  clearFoundPending,
+  forgetFoundPending,
+  foundChanges,
+  keepAddsOnly,
+  queueFoundAdds,
+  readFound,
+  readFoundPending,
+  replaceFound,
+  withPending,
+} from "@/app/components/found/found-store";
 import {
   PLANET_EVENT,
   readMyPlanet,
@@ -56,11 +67,14 @@ function forgetSync(): void {
   }
 }
 
-function localProfile(): PlanetProfile {
+function hasPendingFound(): boolean {
+  return Object.keys(readFoundPending()).length > 0;
+}
+
+function localProfile(): Omit<PlanetProfile, "found"> {
   return {
     name: readPlanetName(),
     galaxy: readMyPlanet(),
-    found: { ...readFound() },
     daily: readDaily(),
     character: readCharacter() ?? EMPTY_LOOK,
     player: readPlayer(),
@@ -79,11 +93,29 @@ export function PlanetSync() {
     let changes = 0;
     let timer: number | undefined;
 
+    const adoptFound = (server: Record<string, string>) => {
+      applying = true;
+      replaceFound(withPending(server, readFoundPending()));
+      applying = false;
+    };
+
+    const flushFound = async () => {
+      const sent = readFoundPending();
+      if (Object.keys(sent).length === 0) return;
+      const changes = foundChanges(sent);
+      await editorApi.changeFound(changes);
+      clearFoundPending(
+        Object.fromEntries(
+          Object.entries(sent).filter(([id]) => id in changes.add || changes.remove.includes(id)),
+        ),
+      );
+    };
+
     const apply = (profile: PlanetProfile) => {
       applying = true;
       setPlanetName(profile.name);
       setMyPlanet(profile.galaxy);
-      replaceFound(profile.found as Record<string, EntityKind>);
+      replaceFound(withPending(profile.found, readFoundPending()) as Record<string, EntityKind>);
       writeDaily(profile.daily ?? EMPTY_DAILY);
       setCharacter(profile.character ?? null);
       setPlayer(profile.player);
@@ -93,8 +125,12 @@ export function PlanetSync() {
     const push = async () => {
       const sent = changes;
       try {
-        await editorApi.savePlanet(localProfile());
-        if (!stopped && sent === changes) writeSync({ user: userId, dirty: false });
+        await flushFound();
+        const saved = await editorApi.savePlanet(localProfile());
+        if (stopped) return;
+        adoptFound(saved.found);
+        if (sent === changes) writeSync({ user: userId, dirty: false });
+        if (hasPendingFound()) timer = window.setTimeout(() => void push(), PUSH_DELAY);
       } catch {
       }
     };
@@ -117,10 +153,12 @@ export function PlanetSync() {
       if (stopped) return;
       const mine = localProfile();
       if (!known) {
+        keepAddsOnly();
+        queueFoundAdds(readFound(), server.found);
         apply({
           name: mine.name || server.name,
           galaxy: mine.galaxy || server.galaxy,
-          found: { ...server.found, ...mine.found },
+          found: server.found,
           daily: {
             day: mine.daily.day || server.daily?.day || "",
             done: mine.daily.day ? mine.daily.done : (server.daily?.done ?? []),
@@ -131,7 +169,7 @@ export function PlanetSync() {
         });
         writeSync({ user: userId, dirty: true });
         await push();
-      } else if (readSync()?.dirty || changes > 0) {
+      } else if (readSync()?.dirty || changes > 0 || hasPendingFound()) {
         await push();
       } else {
         apply(server);
@@ -141,10 +179,11 @@ export function PlanetSync() {
     const steps = {
       before: async () => {
         window.clearTimeout(timer);
-        if (readSync()?.dirty || changes > 0) await push();
+        if (readSync()?.dirty || changes > 0 || hasPendingFound()) await push();
       },
       after: () => {
         if (readSync()?.dirty) return;
+        forgetFoundPending();
         apply({ name: "", galaxy: "", found: {}, daily: EMPTY_DAILY });
         forgetSync();
       },
