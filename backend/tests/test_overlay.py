@@ -262,3 +262,21 @@ def test_a_port_link_falls_back_to_the_code_when_the_handoff_is_blocked(anon, lo
     done = poll(anon, link).json()
     assert done["status"] == "done" and done["token"].startswith("mpo_")
     assert anon.get(f"/api/auth/overlay/{link['linkId']}").json()["status"] == "claimed"
+
+
+def test_the_daily_list_syncs_with_the_site(anon, login):
+    token, member = signed_in_overlay(anon, login)
+    assert me(anon, token).json()["daily"] == {"day": "", "done": [], "custom": []}
+    daily = {
+        "day": "2026-12-14",
+        "done": ["water", "custom:Feed the koi"],
+        "custom": [" Feed the koi "],
+    }
+    saved = anon.post("/v1/overlay/daily", json=daily, headers=bearer(token))
+    assert saved.status_code == 200
+    expected = {**daily, "custom": ["Feed the koi"]}
+    assert saved.json() == {"daily": expected}
+    assert member.get("/api/auth/planet").json()["daily"] == expected
+    assert me(anon, token).json()["daily"] == expected
+    bad = {"day": "", "done": [], "custom": ["x" * 61]}
+    assert anon.post("/v1/overlay/daily", json=bad, headers=bearer(token)).status_code == 422
