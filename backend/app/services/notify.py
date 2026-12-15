@@ -163,6 +163,20 @@ def code_report_message(code: str, frontend_url: str) -> dict[str, Any]:
     return {"content": "\n".join(lines), "allowed_mentions": {"parse": []}}
 
 
+def code_feed_message(report: dict[str, Any], frontend_url: str) -> dict[str, Any] | None:
+    lines = []
+    for item in report.get("added", []):
+        reward = _plain(item["reward"], 120) or "reward not listed"
+        flag = "" if item["matched"] else " (reward kept in English, check the item names)"
+        lines.append(f"New redeem code found: `{_plain(item['code'], 40)}`, {reward}{flag}.")
+    for code in report.get("expired", []):
+        lines.append(f"Redeem code no longer works: `{_plain(code, 40)}`, marked expired.")
+    if not lines:
+        return None
+    lines.append(f"Codes page: {frontend_url.rstrip('/')}/guides/redeem-codes")
+    return {"content": "\n".join(lines), "allowed_mentions": {"parse": []}}
+
+
 def _post(url: str, payload: dict[str, Any], channel: str) -> None:
     if not url:
         return
