@@ -33,6 +33,7 @@ import { BrowseGrid, BrowseTable } from "./BrowseResults";
 import { FacetPanel } from "./FacetPanel";
 import { HoverPreview, LinkPreviewContext, useHoverPreview } from "./HoverPreview";
 import { CloseIcon, FilterIcon, SearchIcon } from "./icons";
+import { openSearch } from "@/app/components/search/events";
 import { StarseaLine } from "./StarseaLine";
 import { ViewToggle } from "./ViewToggle";
 import {
@@ -67,6 +68,7 @@ export interface BrowseDirectoryProps extends BrowseData {
 const URL_WRITE_DELAY = 250;
 const CHUNK = 60;
 const LOAD_AHEAD = "1200px 0px";
+const FEW_ENTRIES = 8;
 
 export function BrowseDirectory(props: BrowseDirectoryProps) {
   return (
@@ -188,6 +190,13 @@ function BrowseView({
     return () => observer.disconnect();
   }, [more, showMore]);
   const sort = config.sorts.find((s) => s.key === state.sort) ?? config.sorts[0];
+  const compact = allItems.length < FEW_ENTRIES && !state.q.trim();
+  const canFilter =
+    !compact &&
+    (config.facets.length > 0 ||
+      Boolean(config.hourFilter) ||
+      (canTrack && !UNFOUND_SEGMENTS.includes(config.segment)));
+  const empty = items.length === 0;
   const filterCount = activeFilterCount(state);
   const filtered = hasFilters(state);
   const narrowed = items.length !== allItems.length;
@@ -227,7 +236,7 @@ function BrowseView({
       clockHour={clockHour}
       onClearFacet={onClearFacet}
       onClearAll={onClearAll}
-      filtered={filtered}
+      filtered={filtered && !empty}
       layout={layout}
       idPrefix={`${uid}${layout}`}
     />
@@ -256,6 +265,15 @@ function BrowseView({
 
         {showcase}
 
+        {compact ? (
+          <div className="flex justify-end">
+            <ViewToggle
+              view={state.view}
+              line={config.layout === "line"}
+              onChange={(view) => commit(setView(state, view))}
+            />
+          </div>
+        ) : (
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 sm:flex">
           <div className="relative min-w-0 sm:flex-1">
             <SearchIcon className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted" />
@@ -296,6 +314,7 @@ function BrowseView({
           />
 
           <div className="col-span-2 flex items-center gap-2 sm:contents">
+            {canFilter && (
             <button
               type="button"
               onClick={() => sheet.current?.showModal()}
@@ -309,6 +328,7 @@ function BrowseView({
                 </span>
               )}
             </button>
+            )}
 
             <label className="flex min-w-0 flex-1 items-center gap-2 sm:flex-none">
               <span className="sr-only text-small text-muted lg:not-sr-only">{bs("sortLabel")}</span>
@@ -326,10 +346,13 @@ function BrowseView({
             </label>
           </div>
         </div>
+        )}
 
-        <section aria-label={bs("filtersTitle")} className="panel hidden lg:block">
-          {facetPanel("band")}
-        </section>
+        {canFilter && (
+          <section aria-label={bs("filtersTitle")} className="panel hidden lg:block">
+            {facetPanel("band")}
+          </section>
+        )}
 
         {filtered && (
           <ul
@@ -374,23 +397,36 @@ function BrowseView({
                 />
               </li>
             )}
-            <li className="lg:hidden">
-              <Button variant="quiet" size="sm" onClick={onClearAll}>
-                {bs("clearAll")}
-              </Button>
-            </li>
+            {!empty && (
+              <li className="lg:hidden">
+                <Button variant="quiet" size="sm" onClick={onClearAll}>
+                  {bs("clearAll")}
+                </Button>
+              </li>
+            )}
           </ul>
         )}
 
-        {items.length === 0 ? (
+        {empty ? (
           <div className="panel flex flex-col items-start gap-2 py-6">
-            <h2>{bs("emptyTitle")}</h2>
+            <h2 className="text-subhead">{bs("emptyTitle")}</h2>
             <p>{bs("emptyBody")}</p>
-            {filtered && (
-              <Button variant="primary" className="mt-2" onClick={onClearAll}>
-                {bs("clearAll")}
-              </Button>
-            )}
+            <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2">
+              {filtered && (
+                <Button variant="primary" onClick={onClearAll}>
+                  {bs("clearAll")}
+                </Button>
+              )}
+              {state.q.trim() && (
+                <button
+                  type="button"
+                  onClick={() => openSearch({ seed: state.q.trim() })}
+                  className="link inline-flex min-h-11 cursor-pointer items-center font-extrabold"
+                >
+                  {bs("searchWiki", { q: state.q.trim() })}
+                </button>
+              )}
+            </div>
           </div>
         ) : (
           <LinkPreviewContext value={linkHandlersFor}>

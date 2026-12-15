@@ -791,7 +791,7 @@ const starsea: DirectoryDef<Planetoid> = {
     {
       key: "biome",
       label: "biome",
-      value: (p, ctx) => tags(ctx.t(`biome.${p.biome}`)),
+      value: (p, ctx) => (p.biome === "unknown" ? UNKNOWN_VALUE : tags(ctx.t(`biome.${p.biome}`))),
     },
     {
       key: "critters",
@@ -803,7 +803,12 @@ const starsea: DirectoryDef<Planetoid> = {
       label: "forage",
       value: (p, ctx) => text(formatNumber(countOnPlanetoid(p, "forage", ctx), ctx)),
     },
-    { key: "unlock", label: "unlock", value: (p, ctx) => localizedField(p.unlock, ctx) },
+    {
+      key: "unlock",
+      label: "unlock",
+      value: (p, ctx) =>
+        (p.extra ?? []).some((row) => row.label.eng === "Starting planet") ? NONE : localizedField(p.unlock, ctx),
+    },
     {
       key: "critterList",
       label: "critters",

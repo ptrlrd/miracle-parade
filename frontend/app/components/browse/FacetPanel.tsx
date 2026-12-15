@@ -47,8 +47,9 @@ function Chip({
     <button
       type="button"
       aria-pressed={pressed}
+      aria-disabled={empty || undefined}
       onClick={onClick}
-      className={cn(chipClasses({ pressed, roomy }), empty && "border-dashed text-muted!")}
+      className={cn(chipClasses({ pressed, roomy }), empty && "border-line text-muted! opacity-60")}
     >
       {pressed && <CheckIcon width="12" height="12" strokeWidth="2.4" />}
       {children}
