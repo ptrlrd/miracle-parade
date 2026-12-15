@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { getSiteFormatter } from "@/i18n/server-format";
 import { Markdown, Tag } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
 import { HTML_LANG } from "@/i18n/locales";
@@ -65,7 +66,7 @@ export async function writtenMetadata(
 function FaqBlock({ faq }: { faq: FaqSection }) {
   return (
     <section aria-labelledby={faq.id} className="mt-8 max-w-measure">
-      <h2 id={faq.id} className="scroll-mt-20">
+      <h2 id={faq.id} className="leaf-h2 scroll-mt-20">
         {faq.title}
       </h2>
       {faq.intro && <Markdown className="mt-3">{faq.intro}</Markdown>}
@@ -112,7 +113,7 @@ export async function WrittenArticle({
 }) {
   const [t, format, locale] = await Promise.all([
     getTranslations(),
-    getFormatter(),
+    getSiteFormatter(),
     getLocale() as Promise<Locale>,
   ]);
   const name = heading ?? localize(page.name, locale);
@@ -151,7 +152,7 @@ export async function WrittenArticle({
     ...(faq && faq.items.length > 0 ? [faqPageData(faq.items)] : []),
   ];
   return (
-    <article className="sheet p-4 sm:p-[1.625rem]">
+    <article className="sheet section-starsea p-4 sm:p-[1.625rem]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(data) }} />
       <p className="flex flex-wrap gap-x-2 text-small">
         {trail.map((crumb, index) => (

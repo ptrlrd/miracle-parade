@@ -128,7 +128,7 @@ export function EntityTile({
         <Link
           href={item.href}
           {...mainLinkProps(handlers)}
-          className="line-clamp-2 rounded-[4px] font-display text-lead leading-[1.15] font-extrabold text-ink outline-offset-4 after:absolute after:inset-0 after:rounded-panel"
+          className="tile-name line-clamp-2 rounded-[4px] font-display text-lead leading-[1.15] font-extrabold text-ink outline-offset-4 after:absolute after:inset-0 after:rounded-panel"
         >
           {item.name}
         </Link>
