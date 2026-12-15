@@ -12,6 +12,10 @@ colors:
   bar: "#414d60"
   bar-raise: "#2f3a4b"
   bar-ink: "#f5f8fc"
+  night-sea: "#1c1727"
+  night-sea-mid: "#2b2440"
+  night-sea-ink: "#fbf3e6"
+  night-sea-muted: "#cfc1ae"
   sky-top: "#1c1727"
   sky-mid: "#211b2d"
   sky-low: "#272033"
@@ -216,6 +220,7 @@ Tokens live in `app/globals.css` and are named by purpose. Components use token 
 ### Neutral
 - **Night Sky** (`sky-top`, `sky-mid`, `sky-low`): the dark theme's ground, a deep plum night rather than blue-gray, with a soft violet glow at the top right. Text on it is warm cream `--ground-ink`, secondary parchment `--ground-muted`, links horn pink `--ground-link`. Stars are warm starlight (`--ground-star`) and the Kookoo doodles a dusky violet line.
 - **Day Sky** (`day-sky`, `day-sun`): the light theme's ground, a pale clear blue with a warm sun glow at the top right. Ink and secondary text are the same warm browns as on paper; the hero accent and links are a deep horn pink (`day-accent`) that holds 4.5:1 on every sky step.
+- **Night Sea** (`night-sea`, `night-sea-mid`, `night-sea-ink`, `night-sea-muted`): the Starsea map's water. It stays the plum night in both themes, so the glowing zone art and the cream islet labels read the same by day; its caption uses `night-sea-muted`.
 - **Slate Bar** (`bar`, `bar-raise`): the menu bar and the phone tab bar, in both themes. Text is `--bar-ink`. The one cool neutral that stays.
 - **Cream paper** (`sheet`, `sheet-border`, `paper`, `chip`): warm cream sheets, a little yellow, never white-blue, with a warm-white rim and oat dots. `paper` (fields, cards on a panel) and `chip` are the lighter cream steps. The sheets are cream in both themes; the light theme's sheet is a touch lighter.
 - **Panel oat** (`panel`, `panel-edge`, `line`): warm oat with a darker oat edge and rule, so panels read as grain on the cream, not as cool UI gray. `rarity-common` uses the same oat.
