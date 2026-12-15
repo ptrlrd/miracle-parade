@@ -705,9 +705,6 @@ body::after {
   background: var(--rarity-stellar);
   color: var(--rarity-stellar-ink);
 }
-.infobox-pic[data-tier="common"] {
-  --pic-tint: var(--rarity-common-tint);
-}
 .infobox-pic[data-tier="rare"] {
   --pic-tint: var(--rarity-rare-tint);
 }

@@ -189,6 +189,7 @@ export function Infobox({
   groups,
   hasModel = false,
   lead,
+  art,
   englishNote,
   className,
 }: {
@@ -196,6 +197,7 @@ export function Infobox({
   groups: InfoGroup[];
   hasModel?: boolean;
   lead?: ReactNode;
+  art?: ReactNode;
   englishNote?: string;
   className?: string;
 }) {
@@ -223,7 +225,7 @@ export function Infobox({
             className="infobox-pic grid place-items-center p-3 sm:p-5"
           >
             <ModelView id={entity.id} label={name} hasModel={hasModel}>
-              <SpecimenArt source={artSource(entity)} label={name} className="size-28 lg:size-[9.375rem]" />
+              {art ?? <SpecimenArt source={artSource(entity)} label={name} className="size-28 lg:size-[9.375rem]" />}
             </ModelView>
           </div>
         )}
@@ -246,6 +248,25 @@ export function Infobox({
         {englishNote && <EnglishNote className="mt-2 border-t-2 border-dashed border-panel-edge pt-2">{englishNote}</EnglishNote>}
       </div>
     </aside>
+  );
+}
+
+export function SetCollage({ pieces, label }: { pieces: readonly Entity[]; label: string }) {
+  const locale = useLocale() as Locale;
+  return (
+    <ul
+      aria-label={label}
+      className={cn(
+        "grid w-full max-w-[13rem] gap-2",
+        pieces.length === 1 ? "grid-cols-1 max-w-[9.375rem]" : "grid-cols-2",
+      )}
+    >
+      {pieces.map((piece) => (
+        <li key={piece.id} className="aspect-square rounded-ctl bg-paper/70 p-1.5">
+          <SpecimenArt source={artSource(piece)} label={localize(piece.name, locale)} className="size-full" />
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -476,7 +497,7 @@ export function RelTile({ entity, qty, name }: { entity: Entity; qty?: number; n
         className="tile tile-lift flex h-full flex-col items-center rounded-[1.125rem]! border-b-4! px-1.5 py-2.5 text-center text-fine leading-tight font-extrabold text-ink"
       >
         <IconTile entity={artSource(entity)} size="lg" className="mb-1.5 size-14" />
-        <span className="line-clamp-3 break-words text-balance">{name ?? full}</span>
+        <span className="line-clamp-4 break-words text-balance">{name ?? full}</span>
         {qty !== undefined && (
           <span className="mt-0.5 font-display text-base font-extrabold tabular-nums">×{qty}</span>
         )}

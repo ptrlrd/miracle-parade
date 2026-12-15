@@ -379,6 +379,46 @@ const DRAWINGS: Record<Drawn, ReactNode> = {
       <path className="a" d="M34 22c4 0 6 3 6 6-2 2-10 2-12 0 0-3 2-6 6-6z" />
     </>
   ),
+  stall: (
+    <>
+      <path d="M11 20v22M37 20v22" />
+      <rect className="w" x="11" y="26" width="26" height="16" rx="1" />
+      <rect className="b" x="14" y="31" width="9" height="8" rx="1" />
+      <circle className="c" cx="30" cy="33" r="3.500" />
+      <path className="a" d="M6 12l4-7h28l4 7v4a4 4 0 0 1-9 0 4.500 4.500 0 0 1-9 0 4.500 4.500 0 0 1-9 0 4 4 0 0 1-9 0z" />
+      <path d="M15 5l-2 11M24 5v11M33 5l2 11" />
+    </>
+  ),
+  hanger: (
+    <>
+      <path d="M24 12a4 4 0 1 1 4-4" />
+      <path className="a" d="M24 12l-17 10c-2 1-1.500 3.500 1 3.500h32c2.500 0 3-2.500 1-3.500z" />
+      <path
+        className="b"
+        d="M14 25.500l-4 6 5 2.500v10h18v-10l5-2.500-4-6c-2 2-5 3.500-10 3.500s-8-1.500-10-3.500z"
+      />
+      <path d="M24 29v15" />
+    </>
+  ),
+  prize: (
+    <>
+      <path className="b" d="M24 15c-3-7-11-9-12-4s7 5 12 4c5 1 13 1 12-4s-9-3-12 4z" />
+      <rect className="a" x="8" y="15" width="32" height="8" rx="2" />
+      <rect className="a" x="11" y="23" width="26" height="20" rx="2" />
+      <path className="y" d="M21 15h6v28h-6z" />
+      <path d="M27 15v28M21 15v28" />
+    </>
+  ),
+  wardrobe: (
+    <>
+      <path d="M13 44v-3M35 44v-3" />
+      <rect className="a" x="9" y="5" width="30" height="36" rx="3" />
+      <path className="b" d="M12 8h11v30H12zM25 8h11v30H25z" />
+      <path d="M24 5v36" />
+      <circle className="k" cx="21" cy="23" r="1.300" />
+      <circle className="k" cx="27" cy="23" r="1.300" />
+    </>
+  ),
   vase: (
     <>
       <path
@@ -460,6 +500,17 @@ function Planet({ biome }: { biome: Biome }) {
           <path className="b" d="M24.500 13.500l2.500-10 4.500 4-1 8zM31 15.500l4.500-6 2.500 5-3.500 4z" />
           <circle className="w" cx="8" cy="12" r="2.500" />
           {globe}
+        </>
+      );
+    default:
+      return (
+        <>
+          <path className="b" d="M6 12.500c0-2.500 2-4 4.500-4s4.500 1.500 4.500 4c0 1.500-2 2.500-4.500 2.500S6 14 6 12.500z" />
+          <path className="g" d="M8 9.500c1-2 4-2 5 0" />
+          <path className="b" d="M33 9c0-2 1.500-3.500 3.500-3.500S40 7 40 9c0 1.200-1.500 2-3.500 2S33 10.200 33 9z" />
+          <circle className="w" cx="41" cy="17" r="1.800" />
+          {globe}
+          <path d="M5 30c2 4 10 5.500 19 5.500S41 34 43 30" />
         </>
       );
   }

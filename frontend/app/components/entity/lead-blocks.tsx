@@ -141,22 +141,31 @@ export function entityPart(entity: Entity, locale: Locale, qty?: number): Formul
   };
 }
 
+const LONG_WORD = 11;
+
 export function LovesRow({ title, entities, locale }: { title: string; entities: readonly Entity[]; locale: Locale }) {
+  const names = entities.map((entity) => localize(entity.name, locale));
+  const wide = names.some((name) => name.split(/[\s-]+/).some((word) => word.length > LONG_WORD));
   return (
     <div className="mt-3">
       <p className="infobox-sub mt-0!">{title}</p>
-      <ul className="mt-2 grid grid-cols-4 gap-x-1.5 gap-y-2">
-        {entities.map((entity) => {
-          const name = localize(entity.name, locale);
+      <ul className={cn("mt-2 grid gap-x-1.5 gap-y-2", wide ? "grid-cols-2" : "grid-cols-4")}>
+        {entities.map((entity, index) => {
+          const name = names[index];
           return (
             <li key={entity.id} className="min-w-0">
               <HoverCard card={<PreviewBody entity={entity} />}>
                 <Link
                   href={entityHref(entity)}
-                  className="flex flex-col items-center gap-1 text-center text-micro leading-tight font-extrabold text-ink hover:text-section-text"
+                  className={cn(
+                    "flex items-center gap-1 text-micro leading-tight font-extrabold text-ink hover:text-section-text",
+                    wide ? "min-h-12 flex-row gap-2 text-left" : "flex-col text-center",
+                  )}
                 >
-                  <IconTile entity={artSource(entity)} size="md" />
-                  <span className="line-clamp-4 hyphens-auto [overflow-wrap:anywhere]">{name}</span>
+                  <IconTile entity={artSource(entity)} size="md" className="shrink-0" />
+                  <span className="line-clamp-3 min-w-0 hyphens-auto [hyphenate-limit-chars:8_4_4] [overflow-wrap:anywhere]">
+                    {name}
+                  </span>
                 </Link>
               </HoverCard>
             </li>

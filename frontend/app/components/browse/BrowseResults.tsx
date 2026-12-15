@@ -1,7 +1,6 @@
 "use client";
 
 import { Fragment } from "react";
-import { SetPortrait } from "@/app/components/character/SetPortrait";
 import { useTranslations } from "next-intl";
 import { FoundToggle } from "@/app/components/found";
 import {
@@ -119,11 +118,7 @@ export function EntityTile({
   );
   return (
     <div className="tile tile-lift relative flex h-full min-w-0 flex-col p-2 sm:p-2.5">
-      {item.kind === "outfit-set" ? (
-        <SetPortrait setSlug={item.href.split("/").pop() ?? ""} fallback={icon} />
-      ) : (
-        icon
-      )}
+      {icon}
       <div className="flex flex-1 flex-col gap-0.5 px-1 pt-2 pb-0.5">
         <Link
           href={item.href}

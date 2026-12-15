@@ -39,6 +39,7 @@ import { inEnglish, localize } from "@/lib/localize";
 import { parseStarPrices, STAR_PRICES } from "@/lib/profit";
 import { DOUGH_ICON } from "@/lib/site";
 import { buyTotal, setPage } from "@/lib/sets";
+import { withSetIcon } from "@/lib/set-art";
 import { shelfTitle, shopShelves } from "@/lib/shop-stock";
 import { ENTITY_KINDS, WEATHERS } from "@/types/game-data";
 import type {
@@ -61,6 +62,7 @@ import {
   EntityLinks,
   HourStrip,
   Infobox,
+  SetCollage,
   LocalizedField,
   Note,
   PrevNext,
@@ -360,7 +362,7 @@ const RELATION_TONE: Record<Exclude<BacklinkRelation, "partOf">, LeafTone> = {
 const BLUEPRINT_PIECE_KINDS: ReadonlySet<string> = new Set(["furniture", "forage", "crop"]);
 
 export async function EntityView({ entity }: { entity: Entity }) {
-  const [locale, messages, t, format, backlinks, siblings] = await Promise.all([
+  const [locale, messages, t, format, rawBacklinks, siblings] = await Promise.all([
     getLocale(),
     getMessages(),
     getTranslations(),
@@ -368,6 +370,13 @@ export async function EntityView({ entity }: { entity: Entity }) {
     getBacklinks(refOf(entity)),
     getSiblings(entity),
   ]);
+  const backlinks = await Promise.all(
+    rawBacklinks.map(async (group) =>
+      group.relation === "partOf"
+        ? { ...group, entities: await Promise.all(group.entities.map(withSetIcon)) }
+        : group,
+    ),
+  );
   const s = detailStrings(messages as Messages);
   const name = localize(entity.name, locale);
   const description = localize(entity.description, locale);
@@ -440,6 +449,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
   const lead: ReactNode[] = [];
   let leadBlock: ReactNode = null;
   let infoLead: ReactNode = null;
+  let infoArt: ReactNode = null;
   const dough = t("profit.dough");
   const sections: Section[] = [];
   let groups: InfoGroup[] = [];
@@ -1169,6 +1179,8 @@ export async function EntityView({ entity }: { entity: Entity }) {
     case "outfit-set": {
       const pieces = await resolveRefs(entity.pieces);
       const total = entity.kind === "furniture-set" ? buyTotal(pieces) : null;
+      const collage = pieces.filter((piece) => piece.icon).slice(0, 4);
+      if (collage.length > 0) infoArt = <SetCollage pieces={collage} label={name} />;
       lead.push(t.rich(`detail.lead.${entity.kind}`, { ...rich, name, count: pieces.length }));
       groups = [
         {
@@ -1833,6 +1845,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
               entity={entity}
               groups={infoGroups}
               lead={infoLead}
+              art={infoArt}
               englishNote={
                 (entity.extra ?? []).some((row) => english(row.label) || english(row.value))
                   ? inEnglishNote

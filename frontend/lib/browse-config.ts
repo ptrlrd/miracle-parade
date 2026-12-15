@@ -16,7 +16,7 @@ import type { Messages } from "@/i18n/messages";
 import { entityHref, type RouteSegment } from "@/lib/entity-links";
 import { ingredientClasses, typeWithClass } from "@/lib/creature-class";
 import { localize } from "@/lib/localize";
-import { artSource } from "@/lib/placeholder-art";
+import { artSource, type ArtSource } from "@/lib/placeholder-art";
 import {
   BANNER_STATUSES,
   BIOMES,
@@ -128,6 +128,7 @@ export interface DirectoryDef<E extends Entity> {
   rarity?: (entity: E) => number | null | undefined;
   hours?: (entity: E) => HourRange[] | null;
   keywords?: (entity: E, ctx: BrowseContext) => string[];
+  art?: (entity: E, ctx: BrowseContext) => ArtSource;
 }
 
 export const UNKNOWN = "unknown";
@@ -951,6 +952,10 @@ function setDirectory<E extends FurnitureSet | OutfitSet>(
       { field: "pieces", stack: true },
     ],
     keywords: (set, ctx) => set.pieces.map((ref) => localize(ctx.get(ref)?.name, ctx.locale)),
+    art: (set, ctx) => {
+      const icon = set.pieces.map((ref) => ctx.get(ref)?.icon).find(Boolean);
+      return icon ? { ...artSource(set), icon } : artSource(set);
+    },
   };
 }
 
@@ -1069,7 +1074,7 @@ export function buildBrowseData<E extends Entity>(
       href: entityHref(entity),
       name,
       description,
-      art: artSource(entity),
+      art: def.art?.(entity, ctx) ?? artSource(entity),
       catalogNo: entity.catalogNo,
       ...(def.rarity ? { rarity: def.rarity(entity) } : {}),
       ...(hours ? { hours } : {}),

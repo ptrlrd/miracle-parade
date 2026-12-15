@@ -64,6 +64,10 @@ export const GLYPHS = [
   "sheet",
   "portrait",
   "planet",
+  "stall",
+  "hanger",
+  "prize",
+  "wardrobe",
 ] as const;
 export type GlyphName = (typeof GLYPHS)[number];
 
@@ -87,19 +91,33 @@ export interface ArtSpec {
   inner?: ArtSpec;
 }
 
+const SHOP_KINDS: [string, GlyphName][] = [
+  ["wardrobe", "wardrobe"],
+  ["kiosk", "prize"],
+  ["prize", "prize"],
+  ["mart", "hanger"],
+  ["goods", "stall"],
+];
+
+export function shopGlyph(slug: string | undefined): GlyphName {
+  return SHOP_KINDS.find(([word]) => slug?.includes(word))?.[1] ?? "stall";
+}
+
 export function artSource(entity: {
   id: string;
   kind: EntityKind;
+  slug?: string;
   icon?: string;
   category?: string;
   biome?: string;
   output?: { kind: EntityKind; id: string };
 }): ArtSource {
+  const category = entity.kind === "shop" ? shopGlyph(entity.slug) : entity.category;
   return {
     id: entity.id,
     kind: entity.kind,
     ...(entity.icon ? { icon: entity.icon } : {}),
-    ...(entity.category ? { category: entity.category } : {}),
+    ...(category ? { category } : {}),
     ...(entity.biome ? { biome: entity.biome } : {}),
     ...(entity.output ? { output: { kind: entity.output.kind, id: entity.output.id } } : {}),
   };
@@ -252,6 +270,10 @@ const PALETTE: Record<GlyphName, Pair[]> = {
   sheet: [["paper", "sand"]],
   portrait: [["sand", "coral"]],
   planet: [["leaf", "water"]],
+  stall: [["coral", "sand"]],
+  hanger: [["water", "sand"]],
+  prize: [["plum", "sun"]],
+  wardrobe: [["wood", "sand"]],
 };
 
 const TINTS: [string, Pair][] = [
@@ -335,6 +357,14 @@ export function placeholderArt(source: ArtSource): ArtSpec {
           ? placeholderArt({ id: source.id, kind: "furniture" })
           : undefined,
     };
+  }
+
+  if (source.kind === "shop") {
+    const glyph = (GLYPHS as readonly string[]).includes(source.category ?? "")
+      ? (source.category as GlyphName)
+      : "stall";
+    const [a, b] = PALETTE[glyph][0];
+    return { glyph, a, b, variant: 0 };
   }
 
   const glyph =
