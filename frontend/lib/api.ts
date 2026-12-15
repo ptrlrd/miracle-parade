@@ -229,10 +229,17 @@ export async function hasCommunitySection(slug: string): Promise<boolean> {
 }
 
 
+const MISSING_NAMES: Readonly<Record<string, Localized>> = {
+  "planetoid.starsea": { jpn: "星の海のスターランド" },
+};
+
 async function withIsletPictures<T extends Entity>(list: T[]): Promise<T[]> {
-  if (!list.some((entity) => entity.kind === "islet")) return list;
-  const pictures = isletPictures(await getDataTable("islets"), VOYAGE_ART_URL);
+  if (!list.some((entity) => entity.kind === "islet" || entity.id in MISSING_NAMES)) return list;
+  const pictures = list.some((entity) => entity.kind === "islet")
+    ? isletPictures(await getDataTable("islets"), VOYAGE_ART_URL)
+    : new Map<string, string>();
   return list.map((entity) => {
+    if (entity.id in MISSING_NAMES) return { ...entity, name: { ...MISSING_NAMES[entity.id], ...entity.name } };
     if (entity.kind !== "islet") return entity;
     const picture = entity.icon ? undefined : pictures.get(isletKey(entity.name.eng));
     const name =

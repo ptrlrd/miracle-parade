@@ -68,6 +68,7 @@ export interface BrowseColumn {
   stack?: boolean;
   wideOnly?: boolean;
   glyph?: MarkGlyphName;
+  nowrap?: boolean;
 }
 
 export interface PlateLine {

@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment } from "react";
+import { Fragment, useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { FoundToggle } from "@/app/components/found";
 import {
@@ -69,16 +69,14 @@ function NamedLinks({ glyph, links }: { glyph: MarkGlyphName; links: BrowseLink[
   const bs = useTranslations("browse");
   const names = links.map((link) => link.label).join(", ");
   return (
-    <span title={names} className="flex min-w-0 flex-wrap items-center gap-x-1 leading-tight">
-      <MarkGlyph name={glyph} className="size-[13px]!" />
-      <span aria-hidden className="min-w-0 break-words text-ink">
-        {links[0]?.label}
+    <span title={names} className="relative grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-1 leading-tight">
+      <MarkGlyph name={glyph} className="size-[13px]! self-center" />
+      <span aria-hidden className="min-w-0 break-words">
+        <span className="text-ink">{links[0]?.label}</span>
+        {links.length > 1 && (
+          <span className="whitespace-nowrap tabular-nums"> {bs("andMore", { count: links.length - 1 })}</span>
+        )}
       </span>
-      {links.length > 1 && (
-        <span aria-hidden className="whitespace-nowrap tabular-nums">
-          {bs("andMore", { count: links.length - 1 })}
-        </span>
-      )}
       <span className="sr-only">{names}</span>
     </span>
   );
@@ -99,15 +97,35 @@ export function mainLinkProps(handlers: PreviewHandlers) {
   return { ...handlers, "data-browse-main": "" };
 }
 
+const LABELED = /^(.{1,30}?)\s*[:：]\s*(\S.*)$/u;
+const COMMON_LABEL = 3;
+
+function commonLabels(items: readonly BrowseItem[]): ReadonlySet<string> {
+  const counts = new Map<string, number>();
+  for (const item of items) {
+    const label = LABELED.exec(item.name)?.[1];
+    if (label) counts.set(label, (counts.get(label) ?? 0) + 1);
+  }
+  return new Set([...counts].filter(([, count]) => count >= COMMON_LABEL).map(([label]) => label));
+}
+
+function splitName(name: string, labels: ReadonlySet<string>): { label?: string; rest: string } {
+  const parts = LABELED.exec(name);
+  return parts && labels.has(parts[1]) ? { label: parts[1], rest: parts[2] } : { rest: name };
+}
+
 export function EntityTile({
   item,
   config,
   handlers,
+  labels = new Set(),
 }: {
   item: BrowseItem;
   config: BrowseConfig;
   handlers: PreviewHandlers;
+  labels?: ReadonlySet<string>;
 }) {
+  const { label, rest } = splitName(item.name, labels);
   const icon = (
     <IconTile
       entity={item.art}
@@ -120,12 +138,19 @@ export function EntityTile({
     <div className="tile tile-lift relative flex h-full min-w-0 flex-col p-2 sm:p-2.5">
       {icon}
       <div className="flex flex-1 flex-col gap-0.5 px-1 pt-2 pb-0.5">
+        {label && (
+          <span aria-hidden className="text-micro font-extrabold text-section-text">
+            {label}
+          </span>
+        )}
         <Link
           href={item.href}
           {...mainLinkProps(handlers)}
+          aria-label={label ? item.name : undefined}
+          title={label ? item.name : undefined}
           className="tile-name line-clamp-2 rounded-[4px] font-display text-lead leading-[1.15] font-extrabold text-ink outline-offset-4 after:absolute after:inset-0 after:rounded-panel"
         >
-          {item.name}
+          {rest}
         </Link>
         {item.rarity !== undefined && <Rarity rarity={item.rarity} className="my-0.5 self-start" />}
         <div className="text-fine text-muted">
@@ -143,11 +168,12 @@ export function EntityTile({
 }
 
 export function BrowseGrid({ items, config, handlersFor }: ResultsProps) {
+  const labels = useMemo(() => commonLabels(items), [items]);
   return (
     <ul className="tile-grid">
       {items.map((item) => (
         <li key={item.id} data-preview-anchor className="min-w-0">
-          <EntityTile item={item} config={config} handlers={handlersFor(item)} />
+          <EntityTile item={item} config={config} handlers={handlersFor(item)} labels={labels} />
         </li>
       ))}
     </ul>
@@ -211,8 +237,8 @@ export function BrowseTable({
         ? ("ascending" as const)
         : ("descending" as const)
       : undefined;
-  const stacked = config.columns.filter((column) => column.stack && !column.wideOnly);
-  const figures = config.columns.some((column) => !column.stack);
+  const columns = config.columns.filter((column) => items.some((item) => applies(item.fields[column.field])));
+  const stacked = columns.filter((column) => column.stack && !column.wideOnly);
   return (
     <div className="overflow-x-auto rounded-ctl">
       <table className="wiki-table">
@@ -224,7 +250,7 @@ export function BrowseTable({
             <th scope="col" aria-sort={ariaSort("name")} className="py-0.5! pl-1!">
               <SortHeader label={bs("nameColumn")} field="name" sort={sort} onSort={onSort} />
             </th>
-            {config.columns.map((column) => (
+            {columns.map((column) => (
               <th
                 key={column.field}
                 scope="col"
@@ -260,7 +286,7 @@ export function BrowseTable({
                 <td className="p-0! align-top md:align-middle">
                   <FoundToggle id={item.id} kind={item.kind} name={item.name} />
                 </td>
-                <th scope="row" className="w-full max-w-0 py-1! pl-1! text-left font-semibold md:w-auto md:max-w-none">
+                <th scope="row" className="relative w-full max-w-0 py-1! pl-1! text-left font-semibold md:w-auto md:max-w-none">
                   <Link
                     href={item.href}
                     data-browse-main
@@ -272,21 +298,11 @@ export function BrowseTable({
                     </span>
                   </Link>
                   {inline.length > 0 && (
-                    <div
-                      className={cn(
-                        "-mt-1 flex items-center gap-x-1.5 overflow-hidden pb-1.5 pl-[2.875rem] text-fine whitespace-nowrap text-muted md:hidden",
-                        figures && "-mr-16",
-                      )}
-                    >
+                    <div className="relative -mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 pb-1.5 pl-[2.875rem] text-fine text-muted md:hidden">
                       {inline.map((column, index) => (
                         <Fragment key={column.field}>
                           {index > 0 && <span aria-hidden>·</span>}
-                          <span
-                            className={cn(
-                              "inline-flex items-center",
-                              index === inline.length - 1 && index > 0 ? "min-w-0 truncate" : "shrink-0",
-                            )}
-                          >
+                          <span className="relative inline-flex max-w-full min-w-0 items-center truncate whitespace-nowrap">
                             <span className="sr-only">{config.labels[column.field]}: </span>
                             {column.glyph && (
                               <MarkGlyph name={column.glyph} className="mr-1 size-[13px]!" />
@@ -300,18 +316,19 @@ export function BrowseTable({
                   {long.map((column) => (
                     <div
                       key={column.field}
-                      className="-mt-1 truncate pb-1.5 pl-[2.875rem] text-fine text-muted md:hidden"
+                      className="relative -mt-1 truncate pb-1.5 pl-[2.875rem] text-fine text-muted md:hidden"
                     >
                       <span className="sr-only">{config.labels[column.field]}: </span>
                       <BrowseValueView value={item.fields[column.field]} variant="stack" />
                     </div>
                   ))}
                 </th>
-                {config.columns.map((column) => (
+                {columns.map((column) => (
                   <td
                     key={column.field}
                     className={cn(
                       column.align === "right" && "text-right font-bold whitespace-nowrap",
+                      column.nowrap && "whitespace-nowrap",
                       column.stack ? "hidden md:table-cell" : "pt-3! align-top md:pt-2! md:align-middle",
                     )}
                   >

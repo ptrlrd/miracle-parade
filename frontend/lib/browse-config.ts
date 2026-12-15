@@ -242,7 +242,7 @@ const neighbors: DirectoryDef<Neighbor> = {
       label: "galaxy",
       value: (n, ctx) => {
         const g = n.galaxy?.value ?? null;
-        return g === null ? NONE : tags(ctx.t(`galaxy.${g}`));
+        return g === null ? UNKNOWN_VALUE : tags(ctx.t(`galaxy.${g}`));
       },
     },
     {
@@ -268,7 +268,7 @@ const neighbors: DirectoryDef<Neighbor> = {
     facts: ["birthday", "loved", "liked", "disliked", "unlock"],
   },
   columns: [
-    { field: "galaxy", stack: true },
+    { field: "galaxy", stack: true, nowrap: true },
     { field: "birthday", sortField: "birthday" },
     { field: "loved", stack: true, glyph: "gift" },
     { field: "liked", stack: true, wideOnly: true },
@@ -546,7 +546,7 @@ const furniture: DirectoryDef<Furniture> = {
     {
       key: "set",
       label: "set",
-      value: (f) => (f.setTheme.value === null ? UNKNOWN_VALUE : tags(f.setTheme.value)),
+      value: (f) => (f.setTheme.value === null ? NONE : tags(f.setTheme.value)),
     },
     {
       key: "size",
@@ -627,6 +627,8 @@ const clothing: DirectoryDef<Clothing> = {
   keywords: (c, ctx) => [ctx.t(`clothingCategory.${c.category}`)],
 };
 
+const UNSELLABLE_ITEMS: ReadonlySet<string> = new Set(["tool", "story", "gift-box", "blueprint", "other"]);
+
 const items: DirectoryDef<Item> = {
   segment: "items",
   facets: [
@@ -644,7 +646,12 @@ const items: DirectoryDef<Item> = {
       label: "category",
       value: (i, ctx) => tags(ctx.t(`itemCategory.${i.category}`)),
     },
-    { key: "price", label: "sellPrice", value: (i, ctx) => priceField(i.sellPrice, ctx) },
+    {
+      key: "price",
+      label: "sellPrice",
+      value: (i, ctx) =>
+        i.sellPrice.value === null && UNSELLABLE_ITEMS.has(i.category) ? NONE : priceField(i.sellPrice, ctx),
+    },
     {
       key: "buy",
       label: "buyPrice",
@@ -930,8 +937,6 @@ const banners: DirectoryDef<Banner> = {
   ],
 };
 
-const PIECES_LISTED = 4;
-
 function setDirectory<E extends FurnitureSet | OutfitSet>(
   segment: "furniture-sets" | "outfit-sets",
 ): DirectoryDef<E> {
@@ -947,7 +952,7 @@ function setDirectory<E extends FurnitureSet | OutfitSet>(
       {
         key: "pieces",
         label: "pieceList",
-        value: (set, ctx) => links(set.pieces.slice(0, PIECES_LISTED), ctx),
+        value: (set, ctx) => links(set.pieces, ctx),
       },
     ],
     sortValues: { pieces: (set) => set.pieces.length },
@@ -1012,7 +1017,7 @@ const islets: DirectoryDef<Islet> = {
   preview: { tags: ["type", "galaxy"], facts: ["critters", "unlock"] },
   columns: [
     { field: "type", stack: true },
-    { field: "galaxy", stack: true },
+    { field: "galaxy", stack: true, nowrap: true },
     { field: "unlock", stack: true },
     { field: "critters", sortField: "critters", align: "right" },
   ],
