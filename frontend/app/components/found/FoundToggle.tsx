@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useTracking } from "@/app/components/account/tracking";
+import { useCanTrack, useTracking } from "@/app/components/account/tracking";
 import { cn } from "@/lib/cn";
 import { UNCOLLECTED_KINDS } from "@/lib/entity-links";
 import type { EntityKind } from "@/types/game-data";
@@ -52,6 +52,7 @@ export function FoundToggle({ id, kind, name, variant = "dot", className }: Foun
   const t = useTranslations("plate");
   const { found, toggle: record } = useFound(id, kind);
   const track = useTracking();
+  const popup = useCanTrack() ? undefined : "dialog";
   const toggle = () => track(record);
   if (UNCOLLECTED_KINDS.includes(kind)) return null;
   if (variant === "pill") {
@@ -59,6 +60,7 @@ export function FoundToggle({ id, kind, name, variant = "dot", className }: Foun
       <button
         type="button"
         aria-pressed={found}
+        aria-haspopup={popup}
         data-found={found}
         onClick={toggle}
         className={cn(
@@ -79,6 +81,7 @@ export function FoundToggle({ id, kind, name, variant = "dot", className }: Foun
     <button
       type="button"
       aria-pressed={found}
+      aria-haspopup={popup}
       data-found={found}
       aria-label={t(found ? "unmarkFound" : "markFound", { name })}
       title={t(found ? "found" : "markFoundShort")}

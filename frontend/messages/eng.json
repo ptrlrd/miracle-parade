@@ -363,7 +363,10 @@
       "recent": "Latest answers",
       "rating": "{rating}/10",
       "version": "version {version}"
-    }
+    },
+    "trackPromptTitle": "Sign in to keep track",
+    "trackPromptBody": "Found marks and your planet are saved to your account, so they follow you to every device.",
+    "notNow": "Not now"
   },
   "news": {
     "lead": "Every official Petit Planet announcement, newest first, each with a link to the official post. Many also have a short summary of ours.",
@@ -874,7 +877,7 @@
       },
       "npcs": {
         "noun": "npcs",
-        "intro": "The Galactic Bazaar hosts, shopkeepers and characters you meet in Neighbor stories: who they are and where to find them.",
+        "intro": "The Galactic Bazaar hosts, shopkeepers and characters you meet in neighbor stories: who they are and where to find them.",
         "searchPlaceholder": "Search NPCs"
       },
       "gallery": {
@@ -993,7 +996,8 @@
     "showMore": "Show more ({count} left)",
     "metaTitles": {
       "recipes": "All Recipes and Ingredients"
-    }
+    },
+    "andMore": "and {count} more"
   },
   "detail": {
     "breadcrumb": "Breadcrumb",
@@ -1095,7 +1099,6 @@
       "neighbor": "<b>{name}</b> celebrates a birthday on {date}.",
       "neighborPlain": "<b>{name}</b> is one of the neighbors who can move to your planet.",
       "furniture": "<b>{name}</b> is a {category} piece for your home.",
-      "furnitureBuy": "Buy <b>{name}</b> in a shop for {price}.",
       "clothing": "<b>{name}</b> belongs in the {category} part of your wardrobe.",
       "recipe": "<b>{name}</b> lets you craft <output></output>.",
       "recipePlain": "<b>{name}</b> is a crafting recipe.",
@@ -1818,7 +1821,7 @@
       },
       "neighborPlanner": {
         "title": "Neighbor planner",
-        "body": "Which Neighbors to bring for each skill, and the Bond talents each one unlocks."
+        "body": "Which neighbors to bring for each skill, and the Bond talents each one unlocks."
       },
       "blueprints": {
         "title": "Blueprint library",
@@ -1880,7 +1883,7 @@
       "neighbors": {
         "name": "Neighbors",
         "blurb": "Friendship, gifts, requests, routines and Keepsakes.",
-        "body": "Your Bond with a Neighbor goes from level 1 to level 8. Each step needs one thing done first: meeting the Neighbor again in the Starsea for level 2, then one Bond Memo story task per level, and level 8 makes the Neighbor your BFF. Along the way Neighbors have gift tastes, requests, daily routines, a four-chapter Story and Keepsakes of their own."
+        "body": "Your Bond with a neighbor goes from level 1 to level 8. Each step needs one thing done first: meeting the neighbor again in the Starsea for level 2, then one Bond Memo story task per level, and level 8 makes the neighbor your BFF. Along the way neighbors have gift tastes, requests, daily routines, a four-chapter Story and Keepsakes of their own."
       },
       "home": {
         "name": "Home",
@@ -1895,7 +1898,7 @@
       "starsea-voyage": {
         "name": "Starsea Voyage",
         "blurb": "Sailing the Starsea, Islets and companions.",
-        "body": "Islets are the small islands you land on during a Starsea Voyage. Each of the three Starsea zones holds twelve of them, and you need a Star Anchor to dock at one. Every Islet has its own featured creatures and local specialties, and the Neighbors you bring along each have their own gathering skills."
+        "body": "Islets are the small islands you land on during a Starsea Voyage. Each of the three Starsea zones holds twelve of them, and you need a Star Anchor to dock at one. Every Islet has its own featured creatures and local specialties, and the neighbors you bring along each have their own gathering skills."
       },
       "starsea-call": {
         "name": "Starsea Call",
@@ -1905,12 +1908,12 @@
       "luca-arbor": {
         "name": "Luca Arbor",
         "blurb": "The Luca Arbor, its levels and Luca Fruits.",
-        "body": "The Luca Arbor grows through 43 progression nodes, each bought with Luca and each unlocking something new on your planet. Luca Fruits are placed in the slots of the Luca Arbor to restyle part of the planet: its grass, rivers, beaches, cliffs, reefs or sky. Only one fruit of each kind of change can be active at a time, and many come from a Neighbor's Keepsakes."
+        "body": "The Luca Arbor grows through 43 progression nodes, each bought with Luca and each unlocking something new on your planet. Luca Fruits are placed in the slots of the Luca Arbor to restyle part of the planet: its grass, rivers, beaches, cliffs, reefs or sky. Only one fruit of each kind of change can be active at a time, and many come from a neighbor's Keepsakes."
       },
       "weather-and-seasons": {
         "name": "Weather and seasons",
         "blurb": "Weather, seasons and seasonal events.",
-        "body": "The Weather Clock on your planet shows the weather and the Weather Forecast. Each day the game picks one kind of day, and that sets the weather hour by hour. Wonder Seasons such as the Season of Snowfall bring their own Starsea zone, seasonal Neighbors and Keepsakes."
+        "body": "The Weather Clock on your planet shows the weather and the Weather Forecast. Each day the game picks one kind of day, and that sets the weather hour by hour. Wonder Seasons such as the Season of Snowfall bring their own Starsea zone, seasonal neighbors and Keepsakes."
       },
       "money": {
         "name": "Money and shops",
@@ -1920,7 +1923,7 @@
       "archiboos": {
         "name": "Archiboos",
         "blurb": "Archiboos and the Neighbor Keepsakes they buy.",
-        "body": "Archiboos are given to Neighbors in exchange for Keepsakes. In Starcove you send them to a Neighbor's Planette to raise its Growth Stage; each stage returns a Keepsake, and the last stage gives that Neighbor's Luca Fruit. White Archiboos are the most common kind, while Snowspring Archiboos come from the Season of Snowfall's Daily Footprints and go to that season's Neighbors."
+        "body": "Archiboos are given to neighbors in exchange for Keepsakes. In Starcove you send them to a neighbor's Planette to raise its Growth Stage; each stage returns a Keepsake, and the last stage gives that neighbor's Luca Fruit. White Archiboos are the most common kind, while Snowspring Archiboos come from the Season of Snowfall's Daily Footprints and go to that season's neighbors."
       },
       "galactic-bazaar": {
         "name": "Galactic Bazaar",
@@ -1987,7 +1990,7 @@
       },
       "odds": {
         "q": "What are the odds of a new color?",
-        "a": "No official numbers have been published. Having a visitor or a Neighbor water your flowers raises the chance of a new color."
+        "a": "No official numbers have been published. Having a visitor or a neighbor water your flowers raises the chance of a new color."
       }
     }
   },
@@ -2231,7 +2234,9 @@
     "onlyOn": "Only on {place}",
     "ends": "Ends",
     "none": "Nothing recorded is out under these conditions. Try another time, season or weather.",
-    "note": "Ends soonest puts what leaves first at the top: a time window about to close, then weather, then the season. Where the game data gives no limit, the entry is listed as any time."
+    "note": "Ends soonest puts what leaves first at the top: a time window about to close, then weather, then the season. Where the game data gives no limit, the entry is listed as any time.",
+    "showGroup": "Show all {count}",
+    "jumpLabel": "Jump to a place"
   },
   "browseHour": {
     "label": "Time",
@@ -3041,7 +3046,7 @@
   "discordBot": {
     "pageTitle": "Mobai, a Petit Planet Discord Bot",
     "title": "Mobai, the Discord bot",
-    "lead": "Mobai brings the Miracle Parade wiki into your Discord server. Look up Neighbors, creatures, furniture, recipes and guides with a slash command, see what you can catch this hour, browse the Market and list your planet, and get official Petit Planet news posted to a channel.",
+    "lead": "Mobai brings the Miracle Parade wiki into your Discord server. Look up neighbors, creatures, furniture, recipes and guides with a slash command, see what you can catch this hour, browse the Market and list your planet, and get official Petit Planet news posted to a channel.",
     "add": "Add Mobai to your server",
     "join": "Join our Discord",
     "dashboard": "Open the dashboard",
@@ -3202,7 +3207,7 @@
   "neighborPlanner": {
     "pageTitle": "Neighbor Planner: Voyage Skills and Bond Talents",
     "title": "Neighbor planner",
-    "lead": "Pick what you are gathering to see which Neighbors to bring on a Starsea Voyage, and plan the Bond talents each friendship unlocks.",
+    "lead": "Pick what you are gathering to see which neighbors to bring on a Starsea Voyage, and plan the Bond talents each friendship unlocks.",
     "empty": "The planner data is not available right now.",
     "fullTable": "See everything as a table",
     "gathering": "What are you gathering?",
@@ -3212,7 +3217,7 @@
     "best": "Best for {skill}",
     "good": "Also good for {skill}",
     "avoid": "Weak at {skill}",
-    "nobody": "No Neighbor is especially good at {skill} here.",
+    "nobody": "No neighbor is especially good at {skill} here.",
     "islets": "Islets for {skill}",
     "noIslets": "No islet type is built around {skill}.",
     "skills": "Voyage skills",
@@ -3220,7 +3225,7 @@
     "noTalents": "No Bond talents of their own",
     "level": "Lv {level}",
     "everyone": "Every neighbor unlocks",
-    "everyoneLead": "These come with every Neighbor as your Bond grows, on top of their own talents."
+    "everyoneLead": "These come with every neighbor as your Bond grows, on top of their own talents."
   },
   "blueprints": {
     "title": "Blueprint library",

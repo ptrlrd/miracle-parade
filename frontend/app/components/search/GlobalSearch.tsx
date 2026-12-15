@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useCommunitySections } from "@/app/components/shell/community-sections";
 import Modal from "@/app/components/shell/Modal";
 import { Icon } from "@/app/components/shell/icons";
-import { NAV_ITEMS, NAV_TILE, type NavItem } from "@/app/components/shell/nav";
+import { NAV_ITEMS, type NavItem } from "@/app/components/shell/nav";
 import { SectionArt } from "@/app/components/shell/SectionArt";
 import { useShellStrings } from "@/app/components/shell/strings";
 import { IconTile, Tag } from "@/app/components/ui";
@@ -362,19 +362,15 @@ function SearchDialog({ request, onClose }: { request: SearchRequest; onClose: (
       );
     }
     if (item.type === "data") {
+      const [table, ...part] = item.hit.description.split(" · ");
       return (
         <Link key={`data-${item.hit.href}-${item.hit.name}`} href={item.hit.href} {...common} onClick={commit}>
-          <span
-            className={cn(
-              "inline-flex size-10 shrink-0 items-center justify-center rounded-[0.875rem] border-[3px] border-snow text-ink",
-              NAV_TILE.data,
-            )}
-          >
-            <Icon name="data" />
-          </span>
+          <SectionArt section="data" className="size-10 rounded-[0.875rem]" />
           <span className="min-w-0 flex-1">
-            <span className="block truncate font-display text-lead font-extrabold">{item.hit.name}</span>
-            <span className="block truncate text-fine text-muted">{item.hit.description}</span>
+            <span className="block truncate font-display text-lead font-extrabold">
+              {table ? `${table}: ${item.hit.name}` : item.hit.name}
+            </span>
+            {part.length > 0 && <span className="block truncate text-fine text-muted">{part.join(" · ")}</span>}
           </span>
         </Link>
       );

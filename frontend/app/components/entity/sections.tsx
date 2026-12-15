@@ -4,8 +4,7 @@ import { backendUrl } from "@/lib/backend";
 import { Fragment, type ReactNode } from "react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { SpecimenArt } from "@/app/components/art/SpecimenArt";
-import { FoundTag, FoundToggle } from "@/app/components/found";
-import { MyPlanetToggle } from "@/app/components/planet/MyPlanetToggle";
+import { FoundTag } from "@/app/components/found";
 import { Icon } from "@/app/components/shell/icons";
 import {
   FieldValue,
@@ -149,7 +148,6 @@ function PlannedTab({ label, hint, slip }: { label: string; hint: string; slip: 
 }
 
 export function ArticleTabs({ entity }: { entity: Entity }) {
-  const locale = useLocale() as Locale;
   const s = useDetailStrings();
   const slip = useTranslations("plate")("planned");
   const live = Boolean(backendUrl());
@@ -169,17 +167,6 @@ export function ArticleTabs({ entity }: { entity: Entity }) {
           <EditTab entryId={entity.id} label={s.tabEdit} className={link} />
         ) : (
           <PlannedTab label={s.tabEdit} hint={s.tabPlanned} slip={slip} />
-        )}
-        {entity.kind === "planetoid" ? (
-          <MyPlanetToggle id={entity.id} className="mb-2 max-sm:hidden" />
-        ) : (
-          <FoundToggle
-            variant="pill"
-            id={entity.id}
-            kind={entity.kind}
-            name={localize(entity.name, locale)}
-            className="mb-2 max-sm:hidden"
-          />
         )}
       </div>
     </div>
@@ -484,7 +471,7 @@ export function RelTile({ entity, qty, name }: { entity: Entity; qty?: number; n
         className="tile tile-lift flex h-full flex-col items-center rounded-[1.125rem]! border-b-4! px-1.5 py-2.5 text-center text-fine leading-tight font-extrabold text-ink"
       >
         <IconTile entity={artSource(entity)} size="lg" className="mb-1.5 size-14" />
-        <span className="line-clamp-2 break-words text-balance">{name ?? full}</span>
+        <span className="line-clamp-3 break-words text-balance">{name ?? full}</span>
         {qty !== undefined && (
           <span className="mt-0.5 font-display text-base font-extrabold tabular-nums">×{qty}</span>
         )}

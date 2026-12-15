@@ -115,7 +115,10 @@
       "count": "{count, plural, =0 {Kein Overlay ist angemeldet.} one {Ein Overlay ist angemeldet.} other {# Overlays sind angemeldet.}}",
       "revoke": "Alle Overlays abmelden",
       "failed": "Das hat nicht geklappt. Versuch es noch einmal."
-    }
+    },
+    "trackPromptTitle": "Melde dich an, um mitzuzählen",
+    "trackPromptBody": "Gefunden-Markierungen und dein Planet werden in deinem Konto gespeichert und sind auf jedem Gerät dabei.",
+    "notNow": "Nicht jetzt"
   },
   "news": {
     "lead": "Alle offiziellen Ankündigungen zu Petit Planet, die neuesten zuerst, jeweils mit Link zum offiziellen Beitrag. Zu vielen gibt es auch eine kurze Zusammenfassung von uns.",
@@ -745,7 +748,8 @@
     "showMore": "Mehr anzeigen (noch {count})",
     "metaTitles": {
       "recipes": "Alle Rezepte und Zutaten"
-    }
+    },
+    "andMore": "und {count} weitere"
   },
   "detail": {
     "breadcrumb": "Brotkrumenpfad",
@@ -847,7 +851,6 @@
       "neighbor": "<b>{name}</b> hat am {date} Geburtstag.",
       "neighborPlain": "<b>{name}</b> ist einer der Nachbarn, die auf deinen Planeten ziehen können.",
       "furniture": "<b>{name}</b> ist ein Möbelstück der Kategorie „{category}“ für dein Zuhause.",
-      "furnitureBuy": "Kaufe <b>{name}</b> im Laden für {price}.",
       "clothing": "<b>{name}</b> ist ein Kleidungsstück aus der Kategorie „{category}“.",
       "recipe": "Mit <b>{name}</b> stellst du <output></output> her.",
       "recipePlain": "<b>{name}</b> ist ein Herstellungsrezept.",
@@ -1983,7 +1986,9 @@
     "onlyOn": "Nur auf {place}",
     "ends": "Endet",
     "none": "Von den erfassten Einträgen ist unter diesen Bedingungen nichts unterwegs. Versuch es mit einer anderen Uhrzeit, Saison oder anderem Wetter.",
-    "note": "„Endet zuerst“ stellt nach oben, was zuerst verschwindet: erst ein Zeitfenster, das bald schließt, dann das Wetter, dann die Saison. Wo die Spieldaten keine Beschränkung nennen, steht der Eintrag unter jederzeit."
+    "note": "„Endet zuerst“ stellt nach oben, was zuerst verschwindet: erst ein Zeitfenster, das bald schließt, dann das Wetter, dann die Saison. Wo die Spieldaten keine Beschränkung nennen, steht der Eintrag unter jederzeit.",
+    "showGroup": "Alle {count} zeigen",
+    "jumpLabel": "Zu einem Ort springen"
   },
   "browseHour": {
     "label": "Uhrzeit",

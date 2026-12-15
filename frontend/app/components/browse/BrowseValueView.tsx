@@ -162,13 +162,13 @@ export function BrowseValueView({ value, variant = "cell", className }: BrowseVa
       }
       if (variant === "plate" || variant === "stack") {
         return (
-          <span title={names} className={cn("flex min-w-0 items-baseline", className)}>
-            <span aria-hidden className="truncate">
+          <span title={names} className={cn("flex min-w-0 flex-wrap items-baseline gap-x-1 leading-tight", className)}>
+            <span aria-hidden className={value.links.length > 1 ? "min-w-0 break-words" : "min-w-0 truncate"}>
               {value.links[0].label}
             </span>
             {value.links.length > 1 && (
-              <span aria-hidden className="shrink-0 pl-1 tabular-nums">
-                +{value.links.length - 1}
+              <span aria-hidden className="whitespace-nowrap tabular-nums">
+                {bs("andMore", { count: value.links.length - 1 })}
               </span>
             )}
             <span className="sr-only">{names}</span>

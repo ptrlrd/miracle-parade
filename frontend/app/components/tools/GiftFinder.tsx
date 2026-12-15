@@ -1,8 +1,8 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
+import { useId, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { IconTile, TextInput, chipClasses } from "@/app/components/ui";
+import { IconTile, Segmented, TextInput, chipClasses } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import {
@@ -18,6 +18,14 @@ type View = "neighbor" | "gift";
 const SHOWN_AT_FIRST = 40;
 
 function Thing({ thing }: { thing: GiftThing }) {
+  if (!thing.href) {
+    return (
+      <span className="inline-flex min-w-0 items-center gap-1.5 rounded-full border-2 border-line bg-chip py-0.5 pr-2.5 pl-1.5 text-small font-bold">
+        {thing.art ? <IconTile entity={thing.art} size="xs" /> : <span aria-hidden className="w-1" />}
+        <span className="min-w-0">{thing.name}</span>
+      </span>
+    );
+  }
   return (
     <span className="inline-flex min-w-0 items-center gap-1.5">
       {thing.art && <IconTile entity={thing.art} size="xs" />}
@@ -38,7 +46,7 @@ function ThingGroup({ label, things }: { label: string; things: GiftThing[] }) {
     <div className="border-b-2 border-dashed border-line py-2.5 last:border-b-0 last:pb-0 sm:flex sm:gap-4">
       <dt className="flex-none text-fine font-extrabold text-muted sm:w-28 sm:pt-1">{label}</dt>
       <dd className="mt-1 min-w-0 sm:mt-0">
-        <ul className="flex flex-wrap gap-x-4 gap-y-1.5">
+        <ul className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
           {things.map((thing) => (
             <li key={thing.key} className="min-w-0">
               <Thing thing={thing} />
@@ -83,6 +91,14 @@ export function GiftFinder({ neighbors }: { neighbors: GiftNeighbor[] }) {
   const [chosen, setChosen] = useState(known[0]?.id ?? "");
   const [query, setQuery] = useState("");
   const [all, setAll] = useState(false);
+  const answer = useRef<HTMLElement>(null);
+
+  const choose = (id: string) => {
+    setChosen(id);
+    if (!window.matchMedia("(max-width: 639px)").matches) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    requestAnimationFrame(() => answer.current?.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" }));
+  };
 
   const neighbor = known.find((entry) => entry.id === chosen) ?? known[0];
   const matched = useMemo(() => matchGifts(index, query), [index, query]);
@@ -90,22 +106,18 @@ export function GiftFinder({ neighbors }: { neighbors: GiftNeighbor[] }) {
 
   return (
     <div className="flex flex-col gap-5">
-      <div role="tablist" aria-label={t("viewLabel")} className="flex flex-wrap gap-1.5">
-        {(["neighbor", "gift"] as const).map((value) => (
-          <button
-            key={value}
-            type="button"
-            role="tab"
-            id={`${uid}-tab-${value}`}
-            aria-selected={view === value}
-            aria-controls={`${uid}-panel`}
-            onClick={() => setView(value)}
-            className={chipClasses({ pressed: view === value, roomy: true })}
-          >
-            {t(value === "neighbor" ? "byNeighbor" : "byGift")}
-          </button>
-        ))}
-      </div>
+      <Segmented<View>
+        label={t("viewLabel")}
+        panelId={`${uid}-panel`}
+        value={view}
+        onChange={setView}
+        options={(["neighbor", "gift"] as const).map((value) => ({
+          value,
+          id: `${uid}-tab-${value}`,
+          label: t(value === "neighbor" ? "byNeighbor" : "byGift"),
+        }))}
+        className="sm:w-fit"
+      />
 
       <div
         role="tabpanel"
@@ -121,15 +133,15 @@ export function GiftFinder({ neighbors }: { neighbors: GiftNeighbor[] }) {
           <>
             <fieldset className="min-w-0">
               <legend className="font-display text-lead font-extrabold">{t("pickNeighbor")}</legend>
-              <ul className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-8">
+              <ul className="-mx-1 mt-2 flex snap-x gap-2 overflow-x-auto px-1 pb-2 sm:mx-0 sm:grid sm:grid-cols-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-8">
                 {known.map((entry) => {
                   const pressed = entry.id === neighbor.id;
                   return (
-                    <li key={entry.id} className="min-w-0">
+                    <li key={entry.id} className="w-[4.75rem] flex-none snap-start sm:w-auto sm:min-w-0">
                       <button
                         type="button"
                         aria-pressed={pressed}
-                        onClick={() => setChosen(entry.id)}
+                        onClick={() => choose(entry.id)}
                         className={cn(
                           "block h-full w-full cursor-pointer rounded-ctl border-2 p-1.5 text-center text-micro leading-[1.15] font-bold transition-colors duration-150",
                           pressed
@@ -146,12 +158,12 @@ export function GiftFinder({ neighbors }: { neighbors: GiftNeighbor[] }) {
               </ul>
             </fieldset>
 
-            <section aria-live="polite" className="panel">
+            <section ref={answer} aria-live="polite" className="panel">
               <div className="flex items-center gap-3">
                 <IconTile entity={neighbor.art} size="lg" />
-                <div className="min-w-0">
+                <div className="min-w-0 flex-1">
                   <h2 className="text-headline leading-tight">{neighbor.name}</h2>
-                  <Link href={neighbor.href} className="link inline-block py-1 text-small">
+                  <Link href={neighbor.href} className="link inline-block py-1 text-small whitespace-nowrap">
                     {t("openPage", { name: neighbor.name })}
                   </Link>
                 </div>
@@ -187,7 +199,7 @@ export function GiftFinder({ neighbors }: { neighbors: GiftNeighbor[] }) {
             {matched.length === 0 ? (
               <p className="text-small text-muted">{t("noMatch")}</p>
             ) : (
-              <ul className="flex flex-col gap-2">
+              <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
                 {shown.map((entry) => (
                   <li
                     key={entry.thing.key}

@@ -694,9 +694,17 @@ function cellOf(row: Row, column: DataColumn, ctx: DataPartContext): ReactNode {
   return text(row, column.key, ctx.locale) || null;
 }
 
-function OneRow({ mention, ctx }: { mention: DataMention; ctx: DataPartContext }) {
+function OneRow({
+  mention,
+  ctx,
+  omit,
+}: {
+  mention: DataMention;
+  ctx: DataPartContext;
+  omit?: ReadonlySet<string>;
+}) {
   const row = mention.rows[0];
-  const columns = filledColumns(mention, ctx, [row]);
+  const columns = filledColumns(mention, ctx, [row]).filter((column) => !omit?.has(column.key));
   return (
     <dl className="grid grid-cols-[minmax(6rem,38%)_minmax(0,1fr)] gap-x-3 text-small">
       {columns.map((column, at) => (
@@ -704,7 +712,7 @@ function OneRow({ mention, ctx }: { mention: DataMention; ctx: DataPartContext }
           <dt className={`py-1.5 font-extrabold text-muted ${at > 0 ? "border-t-2 border-dashed border-line" : ""}`}>
             {localize(column.label, ctx.locale)}
           </dt>
-          <dd className={`min-w-0 py-1.5 ${at > 0 ? "border-t-2 border-dashed border-line" : ""}`}>
+          <dd className={`min-w-0 py-1.5 text-pretty ${at > 0 ? "border-t-2 border-dashed border-line" : ""}`}>
             {cellOf(row, column, ctx)}
           </dd>
         </Fragment>
@@ -796,9 +804,11 @@ export function DataParts({
 export function OneRowFacts({
   groups,
   ctx,
+  omit = {},
 }: {
   groups: { key: string; title: string; mentions: DataMention[] }[];
   ctx: DataPartContext;
+  omit?: Readonly<Record<string, ReadonlySet<string>>>;
 }) {
   return (
     <ul
@@ -815,7 +825,7 @@ export function OneRowFacts({
           {group.mentions.map((mention) => (
             <Fragment key={mention.section.id}>
               {group.mentions.length > 1 && <Label>{localize(mention.section.title, ctx.locale)}</Label>}
-              <OneRow mention={mention} ctx={ctx} />
+              <OneRow mention={mention} ctx={ctx} omit={omit[group.key]} />
             </Fragment>
           ))}
         </li>

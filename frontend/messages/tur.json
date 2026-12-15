@@ -115,7 +115,10 @@
       "count": "{count, plural, =0 {Oturum açmış overlay yok.} one {Bir overlay oturum açmış.} other {# overlay oturum açmış.}}",
       "revoke": "Tüm overlay'lerin oturumunu kapat",
       "failed": "Olmadı. Tekrar dene."
-    }
+    },
+    "trackPromptTitle": "Takip etmek için giriş yap",
+    "trackPromptBody": "Bulundu işaretlerin ve gezegenin hesabına kaydedilir, her cihazda seninle olur.",
+    "notNow": "Şimdi değil"
   },
   "news": {
     "lead": "Petit Planet'in tüm resmi duyuruları, en yenisi en üstte; her birinde resmi gönderinin bağlantısı var. Birçoğunda bizim yazdığımız kısa bir özet de bulunur.",
@@ -745,7 +748,8 @@
     "showMore": "Daha fazla göster ({count} kaldı)",
     "metaTitles": {
       "recipes": "Tüm Tarifler ve Malzemeler"
-    }
+    },
+    "andMore": "ve {count} yer daha"
   },
   "detail": {
     "breadcrumb": "Sayfa yolu",
@@ -847,7 +851,6 @@
       "neighbor": "<b>{name}</b> adlı komşunun doğum günü {date}.",
       "neighborPlain": "<b>{name}</b>, gezegenine taşınabilen komşulardan biridir.",
       "furniture": "<b>{name}</b>, evin için {category} kategorisinde bir mobilyadır.",
-      "furnitureBuy": "<b>{name}</b> mağazadan {price} karşılığında alınır.",
       "clothing": "<b>{name}</b>, {category} kategorisinde bir giysidir.",
       "recipe": "<b>{name}</b> ile şunu üretirsin: <output></output>.",
       "recipePlain": "<b>{name}</b> bir üretim tarifidir.",
@@ -1983,7 +1986,9 @@
     "onlyOn": "Yalnızca {place}",
     "ends": "Bitiş",
     "none": "Kayıtlı olanlardan bu koşullarda ortada olan bir şey yok. Başka bir saat, mevsim veya hava dene.",
-    "note": "En erken biten, önce gidecek olanları üste koyar: önce kapanmak üzere olan saat aralığı, sonra hava, sonra mevsim. Oyun verileri bir sınır belirtmiyorsa kayıt her zaman olarak gösterilir."
+    "note": "En erken biten, önce gidecek olanları üste koyar: önce kapanmak üzere olan saat aralığı, sonra hava, sonra mevsim. Oyun verileri bir sınır belirtmiyorsa kayıt her zaman olarak gösterilir.",
+    "showGroup": "{count} sonucun hepsini göster",
+    "jumpLabel": "Bir yere atla"
   },
   "browseHour": {
     "label": "Saat",

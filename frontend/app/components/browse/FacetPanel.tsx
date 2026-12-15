@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
+import { useCanTrack } from "@/app/components/account/tracking";
 import { hourLabel } from "@/app/components/home/today";
 import { Button, chipClasses, MarkGlyph, Rarity, Select } from "@/app/components/ui";
 import { cn } from "@/lib/cn";
@@ -149,6 +150,7 @@ export function FacetPanel({
 }: FacetPanelProps) {
   const bs = useTranslations("browse");
   const bh = useTranslations("browseHour");
+  const canTrack = useCanTrack();
   const following = state.hour === HOUR_NOW;
   const shownHour = resolveHour(state.hour, clockHour);
   const [open, setOpen] = useState<Record<string, boolean>>({});
@@ -201,7 +203,7 @@ export function FacetPanel({
     );
   };
 
-  const foundGroup = !UNFOUND_SEGMENTS.includes(config.segment) && (
+  const foundGroup = (canTrack || state.found !== "all") && !UNFOUND_SEGMENTS.includes(config.segment) && (
     <Group
       id={`${idPrefix}-found`}
       label={bs("labels.found")}

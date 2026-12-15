@@ -337,7 +337,7 @@ export default async function HomePage() {
           <LeafHeading
             id="home-today-list"
             title={t("home.labelToday")}
-            tone="starsea"
+            tone="action"
             className="mb-1"
           />
           <ul className="flex flex-col divide-y-2 divide-dashed divide-line">
@@ -351,7 +351,7 @@ export default async function HomePage() {
 
         <section aria-label={t("home.labelToday")} className="grid grid-cols-3 gap-5 max-lg:hidden">
           <section aria-labelledby="home-reset" className={homeCard}>
-            <LeafHeading id="home-reset" title={t("home.resetTitle")} tone="starsea" className="mb-0" />
+            <LeafHeading id="home-reset" title={t("home.resetTitle")} tone="action" className="mb-0" />
             <DailyReset />
           </section>
           <section aria-labelledby="home-birthday" className={homeCard}>
@@ -392,7 +392,7 @@ export default async function HomePage() {
               <LeafHeading
                 id="home-banners"
                 title={t("home.bannersTitle")}
-                tone="neighbors"
+                tone="starsea-call"
                 className="mb-0"
                 action={<ArrowLink href={bannersHref}>{t("home.bannersMore")}</ArrowLink>}
               />
@@ -437,7 +437,7 @@ export default async function HomePage() {
         </section>
 
         <section aria-labelledby="home-more" className={cn(homeCard, "gap-4")}>
-          <LeafHeading id="home-more" title={t("home.labelMore")} tone="gallery" className="mb-0" />
+          <LeafHeading id="home-more" title={t("home.labelMore")} tone="action" className="mb-0" />
           <div className="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-3 lg:grid-cols-6">
             {groups.map((group) => (
               <nav key={group.key} aria-labelledby={`home-group-${group.key}`} className="min-w-0">
@@ -524,7 +524,7 @@ export default async function HomePage() {
             <LeafHeading
               id="home-updates"
               title={t("home.updatesTitle")}
-              tone="starsea"
+              tone="action"
               className="mb-0"
               action={
                 <ArrowLink href="/changelog">

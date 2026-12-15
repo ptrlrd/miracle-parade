@@ -57,11 +57,11 @@ describe("gift tastes", () => {
     const yunguo = neighbor("yunguo", { liked: [LAMP], alsoDislikes: [BLACK] });
     const quiet = neighbor("quiet", {});
     const index = giftIndex([manna, yunguo, quiet]);
-    expect(index.map((entry) => entry.thing.name)).toEqual(["Black", "Moon Lamp"]);
-    expect(index[1].loves).toEqual([manna]);
-    expect(index[1].likes).toEqual([yunguo]);
-    expect(index[0].likes).toEqual([manna]);
-    expect(index[0].dislikes).toEqual([yunguo]);
+    expect(index.map((entry) => entry.thing.name)).toEqual(["Moon Lamp", "Black"]);
+    expect(index[0].loves).toEqual([manna]);
+    expect(index[0].likes).toEqual([yunguo]);
+    expect(index[1].likes).toEqual([manna]);
+    expect(index[1].dislikes).toEqual([yunguo]);
     expect(hasGiftData(manna)).toBe(true);
     expect(hasGiftData(quiet)).toBe(false);
     expect(giftIndex([])).toEqual([]);

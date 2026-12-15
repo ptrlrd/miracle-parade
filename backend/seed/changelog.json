@@ -4,6 +4,13 @@
   "datasets": {
     "site-changes": [
       {
+        "date": "2026-12-16",
+        "title": {
+          "eng": "A warmer, cozier look across the site: cream paper pages, drawn icons, articles that state each fact once, and a sign-in card that keeps you on the page when you mark something found"
+        },
+        "href": "/"
+      },
+      {
         "date": "2026-12-15",
         "title": {
           "eng": "Finishing touches: article headings share their page's color, About and API have their own drawings in the menus, long creature names in What's out right now show in full, and small links are easier to tap"

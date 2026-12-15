@@ -1,15 +1,19 @@
 import { useCallback } from "react";
-import { useRouter } from "@/i18n/navigation";
 import { useAccount } from "./account-store";
+
+export const TRACK_PROMPT_EVENT = "mp-track-prompt";
+
+export function useCanTrack(): boolean {
+  return useAccount().status === "signedIn";
+}
 
 export function useTracking(): (record: () => void) => void {
   const status = useAccount().status;
-  const router = useRouter();
   return useCallback(
     (record) => {
       if (status === "signedIn" || status === "loading") record();
-      else router.push("/account");
+      else window.dispatchEvent(new Event(TRACK_PROMPT_EVENT));
     },
-    [status, router],
+    [status],
   );
 }

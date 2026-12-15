@@ -25,6 +25,7 @@ import { cn } from "@/lib/cn";
 import { entityHref } from "@/lib/entity-links";
 
 const ANYWHERE = "";
+const PREVIEW = 9;
 
 function Price({ value, format }: { value: number | null | undefined; format: Intl.NumberFormat }) {
   if (value === null || value === undefined) return null;
@@ -51,6 +52,7 @@ export function CatchNow({ entries }: { entries: TodayEntry[] }) {
   const [place, setPlace] = useState(ANYWHERE);
   const [sort, setSort] = useState<CatchSort>("ends");
   const [view, setView] = useState<BrowseViewMode>("grid");
+  const [opened, setOpened] = useState<ReadonlySet<string>>(new Set());
   const { conditions } = state;
   const collator = useMemo(() => new Intl.Collator(lang), [lang]);
   const numbers = useMemo(() => new Intl.NumberFormat(lang), [lang]);
@@ -116,9 +118,9 @@ export function CatchNow({ entries }: { entries: TodayEntry[] }) {
     <li key={entry.art.id} className="min-w-0">
       <Link
         href={entityHref(entry)}
-        className="panel flex h-full items-center gap-3 motion-safe:transition-transform motion-safe:duration-150 motion-safe:hover:-translate-y-0.5"
+        className="panel flex h-full items-center gap-3 max-sm:min-h-14 max-sm:px-2.5! max-sm:py-1.5! motion-safe:transition-transform motion-safe:duration-150 motion-safe:hover:-translate-y-0.5"
       >
-        <IconTile entity={entry.art} size="lg" />
+        <IconTile entity={entry.art} size="lg" className="max-sm:size-11" />
         <span className="min-w-0 flex-1">
           <span className="flex items-start justify-between gap-2">
             <span className="line-clamp-2 font-display text-lead leading-tight font-extrabold text-balance text-ink">
@@ -128,7 +130,7 @@ export function CatchNow({ entries }: { entries: TodayEntry[] }) {
               <Price value={entry.price} format={numbers} />
             </span>
           </span>
-          <span className="mt-1 flex flex-wrap gap-1">
+          <span className="mt-1 flex flex-wrap gap-1 max-sm:mt-0.5">
             <EndTag end={ends} label={endLabel(ends)} />
           </span>
         </span>
@@ -270,16 +272,45 @@ export function CatchNow({ entries }: { entries: TodayEntry[] }) {
           </div>
         ) : (
           <div className="flex flex-col gap-6">
-            {groups.map((each) => (
-              <section key={each.key} aria-label={groupTitle(each.places)}>
-                <LeafHeading
-                  title={groupTitle(each.places)}
-                  tone="gallery"
-                  count={each.items.length}
-                />
-                <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">{each.items.map(card)}</ul>
-              </section>
-            ))}
+            {groups.length > 1 && (
+              <nav aria-label={c("jumpLabel")} className="flex flex-wrap gap-1.5">
+                {groups.map((each, at) => (
+                  <a key={each.key} href={`#catch-${at}`} className={chipClasses()}>
+                    {groupTitle(each.places)}
+                    <span className="font-bold opacity-80">{each.items.length}</span>
+                  </a>
+                ))}
+              </nav>
+            )}
+            {groups.map((each, at) => {
+              const open = opened.has(each.key) || each.items.length <= PREVIEW + 1;
+              return (
+                <section
+                  key={each.key}
+                  id={`catch-${at}`}
+                  aria-label={groupTitle(each.places)}
+                  className="scroll-mt-[calc(var(--spacing-header)+1rem)]"
+                >
+                  <LeafHeading
+                    title={groupTitle(each.places)}
+                    tone="gallery"
+                    count={each.items.length}
+                  />
+                  <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+                    {(open ? each.items : each.items.slice(0, PREVIEW)).map(card)}
+                  </ul>
+                  {!open && (
+                    <button
+                      type="button"
+                      onClick={() => setOpened((keys) => new Set(keys).add(each.key))}
+                      className={cn(chipClasses({ roomy: true }), "mt-3")}
+                    >
+                      {c("showGroup", { count: each.items.length })}
+                    </button>
+                  )}
+                </section>
+              );
+            })}
           </div>
         )}
       </div>

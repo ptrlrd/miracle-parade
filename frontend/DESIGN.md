@@ -304,7 +304,7 @@ The **leaf marker** (`leaf-mark` utility, `SectionMark`) is the site's heading g
 - **Helper launcher:** on phones the question helper docks in the bar as a 36px face beside search, clear of the tab bar's thumb zone. From 640px it floats bottom right at 56px, and the footer keeps 6rem of room below its last links so nothing sits under it.
 
 ### LeafHeading
-A heading with the leaf marker; `panel` variant for panels, `article` variant on a dotted rule. The leaf takes the section hue, or gold for `action`. It takes no icon.
+A heading with the leaf marker; `panel` variant for panels, `article` variant on a dotted rule. The leaf takes the section hue when the block belongs to a section (Starsea Call blue, Neighbors pink), and gold `action` for everything that does not (daily reset, codes, recent changes, menus). It takes no icon.
 
 ### Title marks and the icon family
 Page titles, tool cards, system cards, the menu entries and the phone tab bar carry a picture from one family, never a stock glyph in a pastel square. A section that has Browse art uses it (`SectionArt`, served from the CDN). Everything else uses a drawing from `app/components/icons/drawn.tsx`, drawn to match: a 48-unit grid, filled shapes in the `--art-*` colors, one warm ink outline (`--art-line`, 2.25 units, round joins), a small four-point sparkle, on a squircle tile in one of eight muted Browse tones (`--art-tile-*`, 28% radius, a soft inner lip). `ArtMark` picks the right one; `TitleMark` is the 40-44px size beside an h1. The art keeps its colors in both themes, as the Browse art does. Each name means one thing: a tool and its game system may share a drawing, unrelated pages never do. The leaf (`SectionMark`) stays for headings and list rows.
@@ -313,14 +313,14 @@ Page titles, tool cards, system cards, the menu entries and the phone tab bar ca
 A band in the section's bright hue with the name in sheet ink, a 3px border in the same hue, the art on a solid pastel tile, grouped label and value rows. A neighbor's birthday and Loves row (gift icons) sit directly under the portrait and are not repeated in the rows or the body. On desktop the compact Contents box sits under the infobox and sticks below the menu bar, marking the section being read.
 
 ### Lead blocks
-Under the title and chips each kind opens with its answer. A **fact strip** is a row of label and value cells joined by thin section-hue rules (wrapping to two per row on a phone): where, season, time and weather for fish, bugs and animals; where, season and sell price for forage; how to get, shop price, size and sell price for furniture; plant in, growth time and sell price for crops. A **formula** shows a recipe as ingredient tiles joined by plus signs, an arrow and the result tile, with the station, sell price or unlock in a bare fact strip below a dashed rule. An unknown value is one Unknown slip in the strip, never repeated as an empty section.
+Under the title and chips each kind opens with its answer. A **fact strip** is a row of label and value cells joined by thin section-hue rules (wrapping to two per row on a phone): where, season, time and weather for fish, bugs and animals; where, season and sell price for forage; how to get, shop price, size and sell price for furniture; plant in, growth time and sell price for crops. A **formula** shows a recipe as ingredient tiles joined by plus signs, an arrow and the result tile, with the station, sell price or unlock in a bare fact strip below a dashed rule. An unknown value is one Unknown slip in the strip, never repeated as an empty section. A fact says itself once: whatever the lead block states, the infobox rows, the opening sentences and More details leave out, and a section with nothing recorded is dropped rather than shown empty.
 
 ### Article tables
 Tables wrap their headers and fade at the edge that has more to scroll. A table with one row becomes a label and value list; when an article has several, they gather in one "More details" section of small panels whose titles link to the full table. "See the full table" appears only when rows were cut.
 
 ### Signature details
 - **UnknownSlip:** the dashed slip for a value nobody has recorded.
-- **FoundToggle:** a star until pressed, a green tick after; a labelled pill on articles, a 40px dot on tiles and rows. Stored on the device.
+- **FoundToggle:** a star until pressed, a green tick after; a labelled pill on articles, a 40px dot on tiles and rows. Saved to the account. A signed-out press opens a small sign-in card at the bottom of the screen (Sign in / Not now) and leaves the visitor where they were; found counts and the Found filter show only once signed in.
 - **HourStrip**, state chips for seasons and weather, the yellow **Note** callout, **EntityTile**, **RelTile** with a hover card, the rounded **wiki table**.
 
 ## Do's and Don'ts

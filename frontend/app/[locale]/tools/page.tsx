@@ -9,7 +9,7 @@ import { PageData } from "@/app/components/server/PageData";
 import { ArtMark, TitleMark } from "@/app/components/icons/ArtMark";
 
 const GROUP_TONE: Record<(typeof TOOL_GROUPS)[number]["key"], LeafTone> = {
-  today: "starsea",
+  today: "action",
   plan: "furniture",
   collect: "gallery",
   community: "neighbors",

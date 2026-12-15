@@ -115,7 +115,10 @@
       "count": "{count, plural, =0 {Tidak ada overlay yang masuk.} other {# overlay sedang masuk.}}",
       "revoke": "Keluarkan semua overlay",
       "failed": "Tidak berhasil. Coba lagi."
-    }
+    },
+    "trackPromptTitle": "Masuk untuk mencatat",
+    "trackPromptBody": "Tanda ditemukan dan planetmu disimpan di akunmu, jadi ikut ke perangkat mana pun.",
+    "notNow": "Nanti saja"
   },
   "news": {
     "lead": "Semua pengumuman resmi Petit Planet, dari yang terbaru, masing-masing dengan tautan ke postingan resminya. Banyak juga yang dilengkapi ringkasan singkat dari kami.",
@@ -745,7 +748,8 @@
     "showMore": "Tampilkan lagi (sisa {count})",
     "metaTitles": {
       "recipes": "Semua Resep dan Bahan"
-    }
+    },
+    "andMore": "dan {count} lainnya"
   },
   "detail": {
     "breadcrumb": "Jejak navigasi",
@@ -847,7 +851,6 @@
       "neighbor": "<b>{name}</b> berulang tahun pada {date}.",
       "neighborPlain": "<b>{name}</b> adalah salah satu tetangga yang bisa pindah ke planetmu.",
       "furniture": "<b>{name}</b> adalah perabot kategori {category} untuk rumahmu.",
-      "furnitureBuy": "Beli <b>{name}</b> di toko seharga {price}.",
       "clothing": "<b>{name}</b> adalah pakaian, dalam kategori {category}.",
       "recipe": "<b>{name}</b> memungkinkanmu membuat <output></output>.",
       "recipePlain": "<b>{name}</b> adalah resep kreasi.",
@@ -1983,7 +1986,9 @@
     "onlyOn": "Hanya di {place}",
     "ends": "Berakhir",
     "none": "Tidak ada entri tercatat yang muncul dalam kondisi ini. Coba waktu, musim, atau cuaca lain.",
-    "note": "Segera berakhir menaruh yang pergi lebih dulu di atas: rentang waktu yang hampir tutup, lalu cuaca, lalu musim. Jika data game tidak mencantumkan batasan, entri ditandai kapan saja."
+    "note": "Segera berakhir menaruh yang pergi lebih dulu di atas: rentang waktu yang hampir tutup, lalu cuaca, lalu musim. Jika data game tidak mencantumkan batasan, entri ditandai kapan saja.",
+    "showGroup": "Tampilkan semua {count}",
+    "jumpLabel": "Lompat ke tempat"
   },
   "browseHour": {
     "label": "Waktu",

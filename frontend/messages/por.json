@@ -115,7 +115,10 @@
       "count": "{count, plural, =0 {Nenhum overlay está conectado.} one {Um overlay está conectado.} other {# overlays estão conectados.}}",
       "revoke": "Desconectar todos os overlays",
       "failed": "Não deu certo. Tente de novo."
-    }
+    },
+    "trackPromptTitle": "Entre para acompanhar",
+    "trackPromptBody": "Suas marcas de encontrado e seu planeta ficam salvos na sua conta e acompanham você em qualquer aparelho.",
+    "notNow": "Agora não"
   },
   "news": {
     "lead": "Todos os anúncios oficiais de Petit Planet, do mais recente ao mais antigo, cada um com link para a publicação oficial. Muitos também têm um resumo nosso.",
@@ -745,7 +748,8 @@
     "showMore": "Mostrar mais (faltam {count})",
     "metaTitles": {
       "recipes": "Todas as receitas e ingredientes"
-    }
+    },
+    "andMore": "e mais {count}"
   },
   "detail": {
     "breadcrumb": "Trilha de navegação",
@@ -847,7 +851,6 @@
       "neighbor": "O aniversário de <b>{name}</b> é em {date}.",
       "neighborPlain": "<b>{name}</b> é um dos vizinhos que podem se mudar para o seu planeta.",
       "furniture": "<b>{name}</b> é um móvel da categoria {category} para a sua casa.",
-      "furnitureBuy": "Compre <b>{name}</b> numa loja por {price}.",
       "clothing": "<b>{name}</b> é uma peça de roupa, da categoria {category}.",
       "recipe": "<b>{name}</b> permite fabricar <output></output>.",
       "recipePlain": "<b>{name}</b> é uma receita de fabricação.",
@@ -1983,7 +1986,9 @@
     "onlyOn": "Só em {place}",
     "ends": "Termina",
     "none": "Nada do que está registrado aparece nessas condições. Tente outro horário, estação ou clima.",
-    "note": "\"Termina antes\" coloca no topo o que vai embora primeiro: um horário prestes a fechar, depois o clima e depois a estação. Quando os dados do jogo não indicam limite, a entrada aparece como qualquer horário."
+    "note": "\"Termina antes\" coloca no topo o que vai embora primeiro: um horário prestes a fechar, depois o clima e depois a estação. Quando os dados do jogo não indicam limite, a entrada aparece como qualquer horário.",
+    "showGroup": "Mostrar todos os {count}",
+    "jumpLabel": "Ir para um lugar"
   },
   "browseHour": {
     "label": "Horário",

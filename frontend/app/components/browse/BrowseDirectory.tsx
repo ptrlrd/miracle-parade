@@ -14,6 +14,7 @@ import {
 } from "react";
 import { FoundCount } from "@/app/components/found";
 import { useFoundMap, useFoundReady } from "@/app/components/found/found-store";
+import { useCanTrack } from "@/app/components/account/tracking";
 import { useVisitorClock } from "@/app/components/home/clock";
 import { hourLabel } from "@/app/components/home/today";
 import {
@@ -150,6 +151,7 @@ function BrowseView({
 
   const foundMap = useFoundMap();
   const foundReady = useFoundReady();
+  const canTrack = useCanTrack();
   const { items, counts } = useMemo(
     () =>
       applyState(
@@ -244,7 +246,7 @@ function BrowseView({
           </div>
           <p role="status" className="flex shrink-0 flex-wrap items-center gap-1.5 text-small">
             <Badge className="px-2.5 py-0.5 text-small">{countText}</Badge>
-            {!UNFOUND_SEGMENTS.includes(config.segment) && (
+            {canTrack && !UNFOUND_SEGMENTS.includes(config.segment) && (
               <Badge className="px-2.5 py-0.5 text-small">
                 <FoundCount ids={shownIds} /> {plate("foundLabel")}
               </Badge>

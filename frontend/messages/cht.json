@@ -115,7 +115,10 @@
       "count": "{count, plural, =0 {沒有已登入的懸浮視窗。} other {有 # 個懸浮視窗已登入。}}",
       "revoke": "讓所有懸浮視窗登出",
       "failed": "操作沒有成功。請再試一次。"
-    }
+    },
+    "trackPromptTitle": "登入後即可記錄",
+    "trackPromptBody": "已找到標記和你的星球會儲存到帳號裡，在任何裝置上都看得到。",
+    "notNow": "暫不"
   },
   "news": {
     "lead": "《星布谷地》的每一則官方公告，由新到舊排列，並附上官方貼文的連結。許多公告還有我們寫的簡短摘要。",
@@ -745,7 +748,8 @@
     "showMore": "顯示更多（還有 {count} 個）",
     "metaTitles": {
       "recipes": "全部食譜與食材"
-    }
+    },
+    "andMore": "等 {count} 處"
   },
   "detail": {
     "breadcrumb": "導覽路徑",
@@ -847,7 +851,6 @@
       "neighbor": "<b>{name}</b>的生日是{date}。",
       "neighborPlain": "<b>{name}</b>是可以搬到你星球上的友鄰之一。",
       "furniture": "<b>{name}</b>是一件{category}類家具，可以裝點你的家。",
-      "furnitureBuy": "在商店花 {price} 就能買到<b>{name}</b>。",
       "clothing": "<b>{name}</b>是一件服裝，屬於{category}分類。",
       "recipe": "<b>{name}</b>可以用來製作<output></output>。",
       "recipePlain": "<b>{name}</b>是一份製作配方。",
@@ -1983,7 +1986,9 @@
     "onlyOn": "僅在{place}",
     "ends": "結束",
     "none": "已收錄的項目中沒有在這些條件下出沒的。試試其他時間、季節或天氣。",
-    "note": "「最快結束」會把最先離開的排在最前：先是快結束的時段，然後是天氣，再來是季節。遊戲資料沒有標示限制的項目，會列為任何時間。"
+    "note": "「最快結束」會把最先離開的排在最前：先是快結束的時段，然後是天氣，再來是季節。遊戲資料沒有標示限制的項目，會列為任何時間。",
+    "showGroup": "顯示全部 {count} 個",
+    "jumpLabel": "跳到某個地點"
   },
   "browseHour": {
     "label": "時間",

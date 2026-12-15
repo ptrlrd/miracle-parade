@@ -48,7 +48,7 @@ function Column({
               >
                 <IconTile entity={row.art} size="sm" />
                 <span className="min-w-0 flex-1 leading-tight">
-                  <span className="block truncate text-fine font-extrabold group-hover/row:underline">
+                  <span className="line-clamp-2 block text-fine font-extrabold break-words group-hover/row:underline">
                     {localize(row.name, locale)}
                   </span>
                   <span className="block truncate text-micro text-muted tabular-nums">

@@ -115,7 +115,10 @@
       "count": "{count, plural, =0 {Aucun overlay n'est connecté.} one {Un overlay est connecté.} other {# overlays sont connectés.}}",
       "revoke": "Déconnecter tous les overlays",
       "failed": "Ça n'a pas marché. Réessaie."
-    }
+    },
+    "trackPromptTitle": "Connecte-toi pour garder le fil",
+    "trackPromptBody": "Tes marques « trouvé » et ta planète sont enregistrées sur ton compte et te suivent sur tous tes appareils.",
+    "notNow": "Pas maintenant"
   },
   "news": {
     "lead": "Toutes les annonces officielles de P'tite Planète, les plus récentes en premier, chacune avec un lien vers la publication officielle. Beaucoup ont aussi un court résumé rédigé par nos soins.",
@@ -745,7 +748,8 @@
     "showMore": "Afficher plus ({count} restants)",
     "metaTitles": {
       "recipes": "Toutes les recettes et ingrédients"
-    }
+    },
+    "andMore": "et {count} de plus"
   },
   "detail": {
     "breadcrumb": "Fil d'Ariane",
@@ -847,7 +851,6 @@
       "neighbor": "L'anniversaire de <b>{name}</b> tombe le {date}.",
       "neighborPlain": "<b>{name}</b> fait partie des voisins qui peuvent s'installer sur ta planète.",
       "furniture": "<b>{name}</b> est un meuble de la catégorie {category} pour décorer ta maison.",
-      "furnitureBuy": "Achète <b>{name}</b> en boutique pour {price}.",
       "clothing": "<b>{name}</b> est un vêtement, dans la catégorie {category}.",
       "recipe": "<b>{name}</b> te permet de fabriquer <output></output>.",
       "recipePlain": "<b>{name}</b> est une recette de fabrication.",
@@ -1983,7 +1986,9 @@
     "onlyOn": "Seulement sur {place}",
     "ends": "Fin",
     "none": "Rien de ce qui est répertorié n'est de sortie dans ces conditions. Essaie une autre heure, une autre saison ou une autre météo.",
-    "note": "« Se termine bientôt » place en tête ce qui part en premier : une plage horaire sur le point de se fermer, puis la météo, puis la saison. Quand les données du jeu n'indiquent aucune limite, l'entrée est notée à toute heure."
+    "note": "« Se termine bientôt » place en tête ce qui part en premier : une plage horaire sur le point de se fermer, puis la météo, puis la saison. Quand les données du jeu n'indiquent aucune limite, l'entrée est notée à toute heure.",
+    "showGroup": "Tout afficher ({count})",
+    "jumpLabel": "Aller à un lieu"
   },
   "browseHour": {
     "label": "Heure",

@@ -45,7 +45,10 @@ export function TileFacts({ item, config }: { item: BrowseItem; config: BrowseCo
             </span>
           )}
           {line.right && (
-            <span className="ml-auto inline-flex shrink-0 items-center font-extrabold text-ink tabular-nums [&_svg]:hidden sm:[&_svg]:block">
+            <span
+              title={config.labels[line.right]}
+              className="ml-auto inline-flex shrink-0 items-center font-extrabold text-ink tabular-nums"
+            >
               <span className="sr-only">{config.labels[line.right]}: </span>
               {item.fields[line.right].type === "unknown" ? (
                 <UnknownSlip className="leading-4!">
@@ -64,16 +67,17 @@ export function TileFacts({ item, config }: { item: BrowseItem; config: BrowseCo
 }
 
 function NamedLinks({ glyph, links }: { glyph: MarkGlyphName; links: BrowseLink[] }) {
+  const bs = useTranslations("browse");
   const names = links.map((link) => link.label).join(", ");
   return (
-    <span title={names} className="flex min-w-0 items-center gap-1">
+    <span title={names} className="flex min-w-0 flex-wrap items-center gap-x-1 leading-tight">
       <MarkGlyph name={glyph} className="size-[13px]!" />
-      <span aria-hidden className="truncate text-ink">
+      <span aria-hidden className="min-w-0 break-words text-ink">
         {links[0]?.label}
       </span>
       {links.length > 1 && (
-        <span aria-hidden className="shrink-0 tabular-nums">
-          +{links.length - 1}
+        <span aria-hidden className="whitespace-nowrap tabular-nums">
+          {bs("andMore", { count: links.length - 1 })}
         </span>
       )}
       <span className="sr-only">{names}</span>
@@ -83,7 +87,13 @@ function NamedLinks({ glyph, links }: { glyph: MarkGlyphName; links: BrowseLink[
 
 function TileValue({ value, draw }: { value: BrowseValue; draw?: MarkGlyphName }) {
   if (draw && value.type === "links") return <NamedLinks glyph={draw} links={value.links} />;
-  return <BrowseValueView value={value} variant="plate" className="min-w-0 truncate" />;
+  return (
+    <BrowseValueView
+      value={value}
+      variant="plate"
+      className={value.type === "links" && value.links.length > 1 ? "min-w-0" : "min-w-0 truncate"}
+    />
+  );
 }
 
 export function mainLinkProps(handlers: PreviewHandlers) {

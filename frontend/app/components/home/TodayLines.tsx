@@ -41,7 +41,7 @@ function TodayLine({
       {mark}
       <span className="min-w-0 flex-1 leading-tight">
         <span className="block text-fine font-bold text-muted">{label}</span>
-        <span className="block truncate font-display text-lead font-extrabold group-hover/line:underline">
+        <span className="line-clamp-2 block font-display text-lead font-extrabold break-words group-hover/line:underline">
           {value}
         </span>
       </span>

@@ -115,7 +115,10 @@
       "count": "{count, plural, =0 {Nessun overlay ha effettuato l'accesso.} one {Un overlay ha effettuato l'accesso.} other {# overlay hanno effettuato l'accesso.}}",
       "revoke": "Disconnetti tutti gli overlay",
       "failed": "Non ha funzionato. Riprova."
-    }
+    },
+    "trackPromptTitle": "Accedi per tenerne traccia",
+    "trackPromptBody": "I segni di trovato e il tuo pianeta vengono salvati nel tuo account e ti seguono su ogni dispositivo.",
+    "notNow": "Non ora"
   },
   "news": {
     "lead": "Tutti gli annunci ufficiali di Petit Planet, dal più recente, ciascuno con il link al post ufficiale. Molti hanno anche un nostro breve riassunto.",
@@ -745,7 +748,8 @@
     "showMore": "Mostra altri ({count} rimasti)",
     "metaTitles": {
       "recipes": "Tutte le ricette e gli ingredienti"
-    }
+    },
+    "andMore": "e altri {count}"
   },
   "detail": {
     "breadcrumb": "Percorso di navigazione",
@@ -847,7 +851,6 @@
       "neighbor": "Il compleanno di <b>{name}</b> è il {date}.",
       "neighborPlain": "<b>{name}</b> è uno dei vicini che possono trasferirsi sul tuo pianeta.",
       "furniture": "<b>{name}</b> è un mobile della categoria {category} per la tua casa.",
-      "furnitureBuy": "Compra <b>{name}</b> in un negozio a {price}.",
       "clothing": "<b>{name}</b> è un capo di abbigliamento, della categoria {category}.",
       "recipe": "<b>{name}</b> ti permette di creare <output></output>.",
       "recipePlain": "<b>{name}</b> è una ricetta di creazione.",
@@ -1983,7 +1986,9 @@
     "onlyOn": "Solo su {place}",
     "ends": "Fine",
     "none": "Tra le voci registrate non c'è nulla in giro con queste condizioni. Prova un'altra ora, un'altra stagione o un altro meteo.",
-    "note": "«Finisce prima» mette in cima ciò che se ne va per primo: una fascia oraria che sta per chiudersi, poi il meteo, poi la stagione. Dove i dati di gioco non indicano limiti, la voce è segnata come a qualsiasi ora."
+    "note": "«Finisce prima» mette in cima ciò che se ne va per primo: una fascia oraria che sta per chiudersi, poi il meteo, poi la stagione. Dove i dati di gioco non indicano limiti, la voce è segnata come a qualsiasi ora.",
+    "showGroup": "Mostra tutti i {count}",
+    "jumpLabel": "Vai a un luogo"
   },
   "browseHour": {
     "label": "Ora",

@@ -115,7 +115,10 @@
       "count": "{count, plural, =0 {Không có lớp phủ nào đang đăng nhập.} other {Có # lớp phủ đang đăng nhập.}}",
       "revoke": "Đăng xuất mọi lớp phủ",
       "failed": "Không thành công. Hãy thử lại."
-    }
+    },
+    "trackPromptTitle": "Đăng nhập để ghi lại",
+    "trackPromptBody": "Dấu đã tìm thấy và hành tinh của bạn được lưu vào tài khoản, theo bạn trên mọi thiết bị.",
+    "notNow": "Để sau"
   },
   "news": {
     "lead": "Mọi thông báo chính thức của Petit Planet, mới nhất ở trên cùng, mỗi thông báo đều có liên kết tới bài đăng chính thức. Nhiều thông báo còn có bản tóm tắt ngắn của chúng tôi.",
@@ -745,7 +748,8 @@
     "showMore": "Xem thêm (còn {count})",
     "metaTitles": {
       "recipes": "Tất cả công thức và nguyên liệu"
-    }
+    },
+    "andMore": "và {count} nơi khác"
   },
   "detail": {
     "breadcrumb": "Đường dẫn",
@@ -847,7 +851,6 @@
       "neighbor": "Sinh nhật của <b>{name}</b> là ngày {date}.",
       "neighborPlain": "<b>{name}</b> là một trong những hàng xóm có thể chuyển đến hành tinh của bạn.",
       "furniture": "<b>{name}</b> là món nội thất thuộc danh mục {category} để trang trí nhà bạn.",
-      "furnitureBuy": "Mua <b>{name}</b> ở cửa hàng với giá {price}.",
       "clothing": "<b>{name}</b> là một món trang phục, thuộc danh mục {category}.",
       "recipe": "<b>{name}</b> giúp bạn chế tạo <output></output>.",
       "recipePlain": "<b>{name}</b> là một công thức chế tạo.",
@@ -1983,7 +1986,9 @@
     "onlyOn": "Chỉ ở {place}",
     "ends": "Kết thúc",
     "none": "Không có mục nào đã ghi nhận xuất hiện với các điều kiện này. Hãy thử giờ, mùa hoặc thời tiết khác.",
-    "note": "Sắp hết trước đưa lên đầu những gì rời đi sớm nhất: trước là khung giờ sắp đóng, rồi đến thời tiết, rồi đến mùa. Khi dữ liệu trò chơi không ghi giới hạn nào, mục đó được ghi là mọi lúc."
+    "note": "Sắp hết trước đưa lên đầu những gì rời đi sớm nhất: trước là khung giờ sắp đóng, rồi đến thời tiết, rồi đến mùa. Khi dữ liệu trò chơi không ghi giới hạn nào, mục đó được ghi là mọi lúc.",
+    "showGroup": "Hiện tất cả {count}",
+    "jumpLabel": "Đi đến một nơi"
   },
   "browseHour": {
     "label": "Thời gian",

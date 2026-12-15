@@ -103,7 +103,7 @@ export function Formula({
   children?: ReactNode;
 }) {
   return (
-    <figure aria-label={label} className="rounded-panel border-2 border-section-bright bg-paper p-2.5 sm:p-4">
+    <figure aria-label={label} className="max-w-full rounded-panel border-2 sm:w-fit sm:min-w-[min(100%,34rem)] border-section-bright bg-paper p-2.5 sm:p-4">
       <div className="flex flex-wrap items-start gap-x-0.5 gap-y-3 sm:gap-x-1">
         {inputs.map((part, at) => (
           <Fragment key={part.key}>
@@ -156,7 +156,7 @@ export function LovesRow({ title, entities, locale }: { title: string; entities:
                   className="flex flex-col items-center gap-1 text-center text-micro leading-tight font-extrabold text-ink hover:text-section-text"
                 >
                   <IconTile entity={artSource(entity)} size="md" />
-                  <span className="line-clamp-3 [overflow-wrap:anywhere]">{name}</span>
+                  <span className="line-clamp-4 hyphens-auto [overflow-wrap:anywhere]">{name}</span>
                 </Link>
               </HoverCard>
             </li>

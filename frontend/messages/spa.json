@@ -115,7 +115,10 @@
       "count": "{count, plural, =0 {No hay ningún overlay con sesión iniciada.} one {Hay un overlay con sesión iniciada.} other {Hay # overlays con sesión iniciada.}}",
       "revoke": "Cerrar sesión en todos los overlays",
       "failed": "No funcionó. Inténtalo de nuevo."
-    }
+    },
+    "trackPromptTitle": "Inicia sesión para llevar la cuenta",
+    "trackPromptBody": "Tus marcas de encontrado y tu planeta se guardan en tu cuenta y te acompañan en cualquier dispositivo.",
+    "notNow": "Ahora no"
   },
   "news": {
     "lead": "Todos los anuncios oficiales de Petit Planet, del más reciente al más antiguo, cada uno con un enlace a la publicación oficial. Muchos incluyen además un breve resumen nuestro.",
@@ -745,7 +748,8 @@
     "showMore": "Mostrar más (quedan {count})",
     "metaTitles": {
       "recipes": "Todas las recetas e ingredientes"
-    }
+    },
+    "andMore": "y {count} más"
   },
   "detail": {
     "breadcrumb": "Ruta de navegación",
@@ -847,7 +851,6 @@
       "neighbor": "El cumpleaños de <b>{name}</b> es el {date}.",
       "neighborPlain": "<b>{name}</b> es uno de los vecinos que pueden mudarse a tu planeta.",
       "furniture": "<b>{name}</b> es un mueble de la categoría {category} para tu casa.",
-      "furnitureBuy": "Compra <b>{name}</b> en una tienda por {price}.",
       "clothing": "<b>{name}</b> es una prenda de ropa, de la categoría {category}.",
       "recipe": "<b>{name}</b> te permite fabricar <output></output>.",
       "recipePlain": "<b>{name}</b> es una receta de fabricación.",
@@ -1983,7 +1986,9 @@
     "onlyOn": "Solo en {place}",
     "ends": "Termina",
     "none": "Nada de lo registrado está disponible en estas condiciones. Prueba con otra hora, otra temporada u otro clima.",
-    "note": "«Termina antes» pone arriba lo que se va primero: una franja horaria a punto de cerrarse, luego el clima y luego la temporada. Cuando los datos del juego no indican ningún límite, la entrada figura como a cualquier hora."
+    "note": "«Termina antes» pone arriba lo que se va primero: una franja horaria a punto de cerrarse, luego el clima y luego la temporada. Cuando los datos del juego no indican ningún límite, la entrada figura como a cualquier hora.",
+    "showGroup": "Mostrar los {count}",
+    "jumpLabel": "Ir a un lugar"
   },
   "browseHour": {
     "label": "Hora",
