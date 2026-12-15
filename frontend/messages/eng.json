@@ -171,7 +171,8 @@
       "market": "Market",
       "trixie-log": "Trixie",
       "mobai-log": "Mobai",
-      "code-reports": "Code reports"
+      "code-reports": "Code reports",
+      "uninstall": "Uninstall survey"
     },
     "collectionLead": "Everything you have marked as found, out of everything listed on the site. Tap a section to see what you have found in it.",
     "collectionFilter": "Filter by name",
@@ -340,6 +341,27 @@
       "last": "Last reported",
       "handled": "Mark handled",
       "handleFailed": "Could not mark it handled. Try again."
+    },
+    "overlay": {
+      "title": "Overlay sign-ins",
+      "lead": "The Miracle Parade overlay can sign in to your account to keep your found marks in step with the site.",
+      "count": "{count, plural, =0 {No overlay is signed in.} one {One overlay is signed in.} other {# overlays are signed in.}}",
+      "revoke": "Sign out every overlay",
+      "failed": "That didn't work. Try again."
+    },
+    "uninstall": {
+      "title": "Uninstall survey",
+      "lead": "Answers from people who uninstalled the overlay. Nothing here identifies who sent them.",
+      "loading": "Loading the answers…",
+      "failed": "The answers could not be loaded.",
+      "empty": "No answers yet.",
+      "total": "{count, plural, one {# answer} other {# answers}}",
+      "average": "Average rating {rating} out of 10",
+      "reasons": "Main reasons",
+      "wouldReturn": "Would try it again",
+      "recent": "Latest answers",
+      "rating": "{rating}/10",
+      "version": "version {version}"
     }
   },
   "news": {
@@ -1470,6 +1492,10 @@
     "blueprints": {
       "title": "Blueprint library",
       "body": "A blueprint you share stores what you type on it and the picture you add, and is public until you delete it. Your likes and reports are saved with your account and are never shown to anyone."
+    },
+    "overlay": {
+      "title": "The overlay",
+      "body": "The Miracle Parade overlay keeps your settings, pins and found marks on your computer. If you sign it in, it gets its own key that can only read and change your found marks, and you can sign every overlay out from your account page. If you uninstall it, a short survey opens; its answers are stored without anything that identifies you."
     }
   },
   "about": {
@@ -3304,5 +3330,55 @@
     "usedIn": "Used in these blueprints",
     "needs": "Needs ×{qty}",
     "seeAllWith": "See all blueprints with {name}"
+  },
+  "overlayLink": {
+    "title": "Link the Miracle Parade overlay",
+    "lead": "The Miracle Parade overlay is asking to sign in to your account, so your found marks stay the same in game and on the site.",
+    "warning": "Only continue if you just pressed Sign in with Discord in your own overlay. If someone sent you this link, close this page.",
+    "codeLabel": "Type the code your overlay shows",
+    "approve": "Link the overlay",
+    "done": "The overlay is linked. It finishes signing in on its own in a few seconds.",
+    "closeTab": "You can close this tab and go back to the game.",
+    "expired": "This sign-in link has expired. Press Sign in in the overlay again.",
+    "missing": "This sign-in link doesn't exist. Press Sign in in the overlay to get a new one.",
+    "failed": "Something went wrong. Try again in a moment.",
+    "privacy": "The overlay gets a key that can only read and change your found marks. You can sign every overlay out from your account page.",
+    "handing": "Handing the sign-in to your overlay…",
+    "blocked": "Your browser didn't let this page reach the overlay. No problem: type the code your overlay shows instead."
+  },
+  "uninstall": {
+    "title": "Help us improve the overlay",
+    "lead": "Sorry to see you go. Thirty seconds of answers shape what we fix next. If you need help, ask on our Discord.",
+    "discord": "Join the Discord",
+    "reasonTitle": "What's the main reason you uninstalled?",
+    "reasons": {
+      "reinstalling": "I'm just reinstalling, or I'll reinstall later",
+      "bugs": "Technical issues: crashes, bugs, or it wouldn't open",
+      "performance": "It hurt my game's performance",
+      "not-useful": "It wasn't useful for me",
+      "confusing": "It was confusing or hard to use",
+      "missing-features": "It's missing features I want",
+      "stopped-playing": "I don't play Petit Planet anymore",
+      "not-working": "I couldn't get it working"
+    },
+    "detail": {
+      "bugs": "What went wrong?",
+      "missing-features": "What would make it better for you?"
+    },
+    "ratingTitle": "How was your overall experience?",
+    "ratingHint": "1 is awful, 10 is great.",
+    "improvementTitle": "What's one thing we could do better?",
+    "improvementHint": "Optional, but this is the answer we read most closely.",
+    "returnTitle": "Would you try it again if that were fixed?",
+    "return": {
+      "yes": "Yes",
+      "maybe": "Maybe",
+      "no": "No"
+    },
+    "send": "Send feedback",
+    "sending": "Sending…",
+    "failed": "Couldn't send it. Try again in a moment.",
+    "thanks": "Thanks for using Miracle Parade.",
+    "thanksBody": "Your answers go straight into what we fix and build next."
   }
 }
