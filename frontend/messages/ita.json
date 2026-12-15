@@ -2661,7 +2661,10 @@
       "topPrice": "Prezzo massimo",
       "removeFailed": "Non è stato possibile rimuovere l'annuncio. Riprova.",
       "items": "{count, plural, one {# oggetto} other {# oggetti}}",
-      "noPrice": "Prezzo non indicato"
+      "noPrice": "Prezzo non indicato",
+      "onlyGoods": "Ancora nessun prezzo delle colture, ma oggi {count, plural, one {# pianeta ha} other {# pianeti hanno}} inserito la merce di {place}.",
+      "onlyCrops": "Ancora nessuna merce di {place}, ma {count, plural, one {# pianeta ha} other {# pianeti hanno}} pubblicato i prezzi delle colture.",
+      "seeView": "Vedi {place}"
     },
     "filters": {
       "label": "Tipo",

@@ -32,7 +32,20 @@ import {
   useMarketMemory,
   useMinuteClock,
 } from "@/app/components/tools/market-store";
-import { Badge, Button, IconTile, LeafHeading, SectionMark, Segmented, Select, Status, Tag, chipClasses } from "@/app/components/ui";
+import {
+  Badge,
+  Button,
+  EmptyState,
+  IconTile,
+  LeafHeading,
+  ScrollFade,
+  SectionMark,
+  Segmented,
+  Select,
+  Status,
+  Tag,
+  chipClasses,
+} from "@/app/components/ui";
 import { usePlayer } from "@/app/components/account/player-store";
 import type { Locale } from "@/i18n/locales";
 import type { PlayerProfile } from "@/lib/player-profile";
@@ -233,12 +246,9 @@ function GoodsGrid({
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex items-center gap-2">
-        <div
-          role="group"
-          aria-label={t("filters.label")}
-          className="-ml-1 flex min-w-0 flex-1 gap-1.5 overflow-x-auto py-1 pr-6 pl-1 [mask-image:linear-gradient(to_right,black_calc(100%-1.5rem),transparent)]"
-        >
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+        <ScrollFade className="-mx-1 min-w-0 overflow-x-auto px-1 py-1 [scrollbar-width:none] sm:flex-1">
+          <div role="group" aria-label={t("filters.label")} className="flex w-max gap-1.5">
           {[null, ...kinds].map((each) => (
             <button
               key={each ?? "all"}
@@ -250,12 +260,13 @@ function GoodsGrid({
               {each === null ? t("filters.all") : kindLabel(each)}
             </button>
           ))}
-        </div>
+          </div>
+        </ScrollFade>
         <Select
           value={sort}
           onChange={(event) => onSort(event.target.value as GoodSort)}
           aria-label={t("sort.label")}
-          className="flex-none"
+          className="self-start sm:flex-none sm:self-auto"
         >
           {GOOD_SORTS.map((each) => (
             <option key={each} value={each}>
@@ -807,12 +818,41 @@ export function MarketBoard({
             />
           )}
           {empty && (
-            <div className="panel mt-3 flex flex-col items-start gap-2.5">
-              <p className="max-w-measure text-small">
-                {view === "crops" ? t("board.emptyCrops") : t("board.emptyGoods")}
-              </p>
-              <Button onClick={openList}>{t("share.open")}</Button>
-            </div>
+            <EmptyState
+              mark="market"
+              className="mt-3"
+              action={
+                <>
+                  {data.planets > 0 && (
+                    <Button
+                      variant="secondary"
+                      size="compact"
+                      onClick={() =>
+                        change((current) => ({
+                          ...current,
+                          view: view === "crops" ? "goods" : "crops",
+                          item: null,
+                        }))
+                      }
+                    >
+                      {t("board.seeView", { place: t(view === "crops" ? "views.goods" : "views.crops") })}
+                    </Button>
+                  )}
+                  <Button size="compact" onClick={openList}>
+                    {t("share.open")}
+                  </Button>
+                </>
+              }
+            >
+              {data.planets > 0
+                ? t(view === "crops" ? "board.onlyGoods" : "board.onlyCrops", {
+                    count: data.planets,
+                    place: t(view === "crops" ? "views.goods" : "views.crops"),
+                  })
+                : view === "crops"
+                  ? t("board.emptyCrops")
+                  : t("board.emptyGoods")}
+            </EmptyState>
           )}
         </div>
       )}

@@ -2661,7 +2661,10 @@
       "topPrice": "頂價",
       "removeFailed": "無法移除這則資訊。請再試一次。",
       "items": "{count, plural, other {#件商品}}",
-      "noPrice": "未標價"
+      "noPrice": "未標價",
+      "onlyGoods": "還沒有作物價格，不過今天已有 {count} 個星球登記了{place}的庫存。",
+      "onlyCrops": "還沒有{place}的庫存，不過已有 {count} 個星球發布了作物價格。",
+      "seeView": "查看{place}"
     },
     "filters": {
       "label": "類別",

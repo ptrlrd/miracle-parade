@@ -2894,7 +2894,10 @@
       "topPrice": "上限価格",
       "removeFailed": "投稿を取り除けませんでした。もう一度お試しください。",
       "items": "{count, plural, other {#点}}",
-      "noPrice": "価格未掲載"
+      "noPrice": "価格未掲載",
+      "onlyGoods": "作物の価格はまだありませんが、今日は{count}個の星が{place}の在庫を掲載しています。",
+      "onlyCrops": "{place}の在庫はまだありませんが、{count}個の星が作物の価格を投稿しています。",
+      "seeView": "{place}を見る"
     },
     "filters": {
       "label": "種類",

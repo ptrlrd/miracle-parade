@@ -2661,7 +2661,10 @@
       "topPrice": "顶价",
       "removeFailed": "无法移除这条信息。请重试。",
       "items": "{count, plural, other {#件商品}}",
-      "noPrice": "未标价"
+      "noPrice": "未标价",
+      "onlyGoods": "还没有作物价格，不过今天已有 {count} 个星球登记了{place}的库存。",
+      "onlyCrops": "还没有{place}的库存，不过已有 {count} 个星球发布了作物价格。",
+      "seeView": "查看{place}"
     },
     "filters": {
       "label": "类别",

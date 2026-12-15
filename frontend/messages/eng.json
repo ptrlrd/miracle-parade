@@ -2909,7 +2909,10 @@
       "topPrice": "Top price",
       "removeFailed": "The listing could not be removed. Try again.",
       "items": "{count, plural, one {# item} other {# items}}",
-      "noPrice": "Price not listed"
+      "noPrice": "Price not listed",
+      "onlyGoods": "No crop prices yet, but {count, plural, one {# planet has} other {# planets have}} listed {place} stock today.",
+      "onlyCrops": "No {place} stock yet, but {count, plural, one {# planet has} other {# planets have}} posted crop prices.",
+      "seeView": "See {place}"
     },
     "filters": {
       "label": "Item kind",

@@ -2661,7 +2661,10 @@
       "topPrice": "Giá tối đa",
       "removeFailed": "Không gỡ được tin đăng. Hãy thử lại.",
       "items": "{count, plural, other {# vật phẩm}}",
-      "noPrice": "Chưa ghi giá"
+      "noPrice": "Chưa ghi giá",
+      "onlyGoods": "Chưa có giá cây trồng, nhưng hôm nay đã có {count} hành tinh đăng hàng của {place}.",
+      "onlyCrops": "Chưa có hàng của {place}, nhưng đã có {count} hành tinh đăng giá cây trồng.",
+      "seeView": "Xem {place}"
     },
     "filters": {
       "label": "Loại",

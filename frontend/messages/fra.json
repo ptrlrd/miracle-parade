@@ -2661,7 +2661,10 @@
       "topPrice": "Prix maximum",
       "removeFailed": "L'annonce n'a pas pu être retirée. Réessaie.",
       "items": "{count, plural, one {# article} other {# articles}}",
-      "noPrice": "Prix non indiqué"
+      "noPrice": "Prix non indiqué",
+      "onlyGoods": "Pas encore de prix de culture, mais {count, plural, one {# planète a} other {# planètes ont}} publié le stock de {place} aujourd'hui.",
+      "onlyCrops": "Pas encore de stock de {place}, mais {count, plural, one {# planète a} other {# planètes ont}} publié des prix de culture.",
+      "seeView": "Voir {place}"
     },
     "filters": {
       "label": "Type",

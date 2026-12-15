@@ -2661,7 +2661,10 @@
       "topPrice": "Tavan fiyat",
       "removeFailed": "İlan kaldırılamadı. Yeniden dene.",
       "items": "{count, plural, other {# eşya}}",
-      "noPrice": "Fiyat belirtilmemiş"
+      "noPrice": "Fiyat belirtilmemiş",
+      "onlyGoods": "Henüz mahsul fiyatı yok, ama bugün {count} gezegen {place} stoğunu listeledi.",
+      "onlyCrops": "Henüz {place} stoğu yok, ama {count} gezegen mahsul fiyatı paylaştı.",
+      "seeView": "{place} sayfasına bak"
     },
     "filters": {
       "label": "Tür",

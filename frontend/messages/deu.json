@@ -2661,7 +2661,10 @@
       "topPrice": "Höchstpreis",
       "removeFailed": "Der Eintrag konnte nicht entfernt werden. Versuche es erneut.",
       "items": "{count, plural, one {# Artikel} other {# Artikel}}",
-      "noPrice": "Kein Preis angegeben"
+      "noPrice": "Kein Preis angegeben",
+      "onlyGoods": "Noch keine Feldfruchtpreise, aber {count, plural, one {# Planet hat} other {# Planeten haben}} heute den Bestand von {place} eingetragen.",
+      "onlyCrops": "Noch kein Bestand von {place}, aber {count, plural, one {# Planet hat} other {# Planeten haben}} Feldfruchtpreise gepostet.",
+      "seeView": "{place} ansehen"
     },
     "filters": {
       "label": "Art",

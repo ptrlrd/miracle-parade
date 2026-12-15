@@ -2661,7 +2661,10 @@
       "topPrice": "상한가",
       "removeFailed": "게시글을 제거하지 못했습니다. 다시 시도하세요.",
       "items": "{count, plural, other {상품 #개}}",
-      "noPrice": "가격 미등록"
+      "noPrice": "가격 미등록",
+      "onlyGoods": "아직 작물 시세는 없지만, 오늘 {count}개의 플래닛이 {place} 재고를 등록했습니다.",
+      "onlyCrops": "아직 {place} 재고는 없지만, {count}개의 플래닛이 작물 시세를 올렸습니다.",
+      "seeView": "{place} 보기"
     },
     "filters": {
       "label": "종류",

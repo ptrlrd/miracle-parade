@@ -2661,7 +2661,10 @@
       "topPrice": "Harga tertinggi",
       "removeFailed": "Postingan tidak dapat dihapus. Coba lagi.",
       "items": "{count, plural, other {# barang}}",
-      "noPrice": "Harga belum dicantumkan"
+      "noPrice": "Harga belum dicantumkan",
+      "onlyGoods": "Belum ada harga tanaman, tetapi hari ini {count} planet sudah mendaftarkan stok {place}.",
+      "onlyCrops": "Belum ada stok {place}, tetapi {count} planet sudah memasang harga tanaman.",
+      "seeView": "Lihat {place}"
     },
     "filters": {
       "label": "Jenis",
