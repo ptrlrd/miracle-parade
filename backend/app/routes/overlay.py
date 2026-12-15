@@ -9,6 +9,7 @@ from app.config import get_settings
 from app.db import get_session
 from app.deps import Principal, check_csrf, require_principal, write_limiter
 from app.models import User
+from app.routes.auth import DailyIn
 from app.services import overlay
 
 site_router = APIRouter(prefix="/api/auth/overlay", tags=["overlay"])
@@ -62,7 +63,12 @@ def _profile(user: User) -> dict[str, Any]:
     return {
         "user": {"username": user.username},
         "found": (user.planet or {}).get("found") or {},
+        "daily": _daily(user),
     }
+
+
+def _daily(user: User) -> dict[str, Any]:
+    return {"day": "", "done": [], "custom": [], **((user.planet or {}).get("daily") or {})}
 
 
 @site_router.get("/tokens")
@@ -168,6 +174,17 @@ def save_found(
     found = overlay.update_found(db, user, body.add, body.remove)
     db.commit()
     return JSONResponse({"found": found}, headers=NO_STORE)
+
+
+@app_router.post("/daily")
+def save_daily(
+    body: DailyIn, user: User = Depends(overlay_user), db: Session = Depends(get_session)
+) -> JSONResponse:
+    write_limiter.check(f"overlay-daily:{user.id}", get_settings().write_rate_limit_per_minute)
+    db.refresh(user, with_for_update=True)
+    user.planet = {**(user.planet or {}), "daily": body.model_dump()}
+    db.commit()
+    return JSONResponse({"daily": _daily(user)}, headers=NO_STORE)
 
 
 @app_router.post("/signout")
