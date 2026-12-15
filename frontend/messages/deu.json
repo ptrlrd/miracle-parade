@@ -2867,7 +2867,15 @@
       "crafting": "Ein Material fehlt ({count})"
     },
     "noReady": "Noch nichts nur mit dem, was du ausgewählt hast.",
-    "noAlmost": "Bei nichts fehlt genau eines."
+    "noAlmost": "Bei nichts fehlt genau eines.",
+    "groups": "Gruppen",
+    "singles": "Zutaten",
+    "groupsNote": "Eine Gruppe zählt jede Zutat dieser Art. Gruppen stehen so da, wie jedes Rezept sie schreibt, deshalb können sich zwei ähneln: Hake jede ab, die passt.",
+    "barSummary": "{ready} bereit · {almost} fast",
+    "seeResults": {
+      "cooking": "Gerichte zeigen",
+      "crafting": "Gegenstände zeigen"
+    }
   },
   "wiki": {
     "lead": "Von Spielern gestartete Bereiche für alles, was die anderen Bereiche nicht abdecken. Jeder, der angemeldet ist, kann eine Seite hinzufügen oder einen neuen Bereich starten.",

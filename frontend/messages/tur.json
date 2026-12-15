@@ -2867,7 +2867,15 @@
       "crafting": "Bir malzeme eksik ({count})"
     },
     "noReady": "Yalnızca seçtiklerinle henüz yapılabilecek bir şey yok.",
-    "noAlmost": "Tam olarak bir eksiği olan yok."
+    "noAlmost": "Tam olarak bir eksiği olan yok.",
+    "groups": "Gruplar",
+    "singles": "Malzemeler",
+    "groupsNote": "Bir grup, o türden her malzemeyi sayar. Gruplar her tarifin yazdığı gibi listelenir, bu yüzden ikisi birbirine benzeyebilir: uyanların hepsini işaretle.",
+    "barSummary": "{ready} hazır · {almost} bir eksik",
+    "seeResults": {
+      "cooking": "Yemekleri gör",
+      "crafting": "Eşyaları gör"
+    }
   },
   "wiki": {
     "lead": "Diğer bölümlerin kapsamadığı her şey için oyuncuların başlattığı bölümler. Oturum açan herkes sayfa ekleyebilir veya yeni bir bölüm başlatabilir.",

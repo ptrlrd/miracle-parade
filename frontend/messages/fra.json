@@ -2867,7 +2867,15 @@
       "crafting": "Il manque un matériau ({count})"
     },
     "noReady": "Rien pour l'instant avec seulement ce que tu as choisi.",
-    "noAlmost": "Rien à exactement un élément près."
+    "noAlmost": "Rien à exactement un élément près.",
+    "groups": "Groupes",
+    "singles": "Ingrédients",
+    "groupsNote": "Un groupe accepte n'importe quel ingrédient de ce type. Les groupes sont listés tels que chaque recette les écrit, donc deux peuvent se ressembler : coche tous ceux qui conviennent.",
+    "barSummary": "{ready} prêts · {almost} à un près",
+    "seeResults": {
+      "cooking": "Voir les plats",
+      "crafting": "Voir les objets"
+    }
   },
   "wiki": {
     "lead": "Des sections lancées par les joueurs, pour tout ce que les autres sections ne couvrent pas. Toute personne connectée peut ajouter une page ou lancer une nouvelle section.",

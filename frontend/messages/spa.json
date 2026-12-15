@@ -2867,7 +2867,15 @@
       "crafting": "Falta un material ({count})"
     },
     "noReady": "Todavía nada solo con lo que has elegido.",
-    "noAlmost": "No hay nada a exactamente uno de distancia."
+    "noAlmost": "No hay nada a exactamente uno de distancia.",
+    "groups": "Grupos",
+    "singles": "Ingredientes",
+    "groupsNote": "Un grupo admite cualquier ingrediente de ese tipo. Los grupos aparecen tal como los escribe cada receta, así que dos pueden parecerse: marca todos los que encajen.",
+    "barSummary": "{ready} listas · {almost} a uno",
+    "seeResults": {
+      "cooking": "Ver platos",
+      "crafting": "Ver objetos"
+    }
   },
   "wiki": {
     "lead": "Secciones creadas por los jugadores para todo lo que las demás secciones no cubren. Cualquiera que haya iniciado sesión puede añadir una página o crear una sección nueva.",

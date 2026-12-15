@@ -3116,7 +3116,15 @@
       "crafting": "One material short ({count})"
     },
     "noReady": "Nothing yet with only what you picked.",
-    "noAlmost": "Nothing is exactly one away."
+    "noAlmost": "Nothing is exactly one away.",
+    "groups": "Groups",
+    "singles": "Ingredients",
+    "groupsNote": "A group counts any ingredient of that type. Groups are listed as each recipe writes them, so two can look alike: tick every one that fits.",
+    "barSummary": "{ready} ready · {almost} one short",
+    "seeResults": {
+      "cooking": "See dishes",
+      "crafting": "See items"
+    }
   },
   "discordBot": {
     "pageTitle": "Mobai, a Petit Planet Discord Bot",

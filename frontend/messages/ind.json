@@ -2867,7 +2867,15 @@
       "crafting": "Kurang satu material ({count})"
     },
     "noReady": "Belum ada yang bisa dibuat hanya dengan yang kamu pilih.",
-    "noAlmost": "Tidak ada yang kurang tepat satu."
+    "noAlmost": "Tidak ada yang kurang tepat satu.",
+    "groups": "Kelompok",
+    "singles": "Bahan",
+    "groupsNote": "Kelompok menghitung bahan apa pun dari jenis itu. Kelompok ditulis seperti yang tertulis di tiap resep, jadi dua bisa tampak mirip: centang semua yang cocok.",
+    "barSummary": "{ready} siap · {almost} kurang satu",
+    "seeResults": {
+      "cooking": "Lihat hidangan",
+      "crafting": "Lihat barang"
+    }
   },
   "wiki": {
     "lead": "Bagian yang dibuat oleh para pemain, untuk segala hal yang belum tercakup di bagian lain. Siapa pun yang sudah masuk bisa menambah halaman atau memulai bagian baru.",
