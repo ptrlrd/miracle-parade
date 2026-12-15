@@ -83,7 +83,7 @@ export function Crumbs({ entity }: { entity: Entity }) {
   const s = useDetailStrings();
   const type = useTypeLabel(entity);
   const segment = entitySegment(entity);
-  const crumb = "link inline-flex min-h-9 items-center";
+  const crumb = "link relative inline-flex min-h-9 items-center after:absolute after:inset-x-0 after:-inset-y-1";
   const sep = (
     <li aria-hidden className="shrink-0 text-muted">
       ›
@@ -153,7 +153,7 @@ export function ArticleTabs({ entity }: { entity: Entity }) {
   const s = useDetailStrings();
   const slip = useTranslations("plate")("planned");
   const live = Boolean(backendUrl());
-  const link = cn(TAB, "bg-panel-edge text-ink hover:brightness-105");
+  const link = cn(TAB, "relative bg-panel-edge text-ink after:absolute after:inset-x-0 after:-top-2 after:bottom-0 hover:brightness-105");
   return (
     <div className="on-sheet relative z-[1] -mb-1 flex items-end gap-1.5 px-4 sm:-mb-[5px] sm:px-[1.625rem]">
       <span aria-current="page" className={cn(TAB, "bg-sheet-border text-ink")}>
@@ -282,7 +282,7 @@ export function Contents({
     <nav
       aria-label={s.contents}
       className={cn(
-        "contents-box block w-fit max-w-full rounded-[1.125rem] bg-panel px-[1.125rem] py-3 text-small lg:w-full lg:overflow-y-auto",
+        "contents-box block w-full rounded-[1.125rem] bg-panel px-[1.125rem] py-3 text-small lg:overflow-y-auto",
         className,
       )}
     >
@@ -290,7 +290,7 @@ export function Contents({
       <ol className="mt-1 list-decimal pl-5 leading-[1.7] marker:font-bold marker:text-muted">
         {items.map((item) => (
           <li key={item.id}>
-            <a href={`#${item.id}`} className="link inline-flex min-h-7 items-center">
+            <a href={`#${item.id}`} className="link inline-flex min-h-11 items-center lg:min-h-7">
               {item.title}
             </a>
           </li>
@@ -578,22 +578,29 @@ export function PrevNext({ prev, next }: { prev?: Entity | null; next?: Entity |
   const s = useDetailStrings();
   if (!prev && !next) return null;
   const item =
-    "flex min-h-11 min-w-0 items-center gap-2 rounded-full border-2 border-line bg-chip px-3.5 text-small transition-colors duration-150 hover:border-line-strong";
+    "flex min-h-14 min-w-0 items-center gap-3 rounded-ctl border-2 border-line bg-chip px-3.5 py-2 text-small transition-colors duration-150 hover:border-line-strong sm:min-h-11 sm:gap-2 sm:rounded-full sm:py-0";
+  const words = "flex min-w-0 flex-col sm:flex-row sm:items-baseline sm:gap-2";
   return (
-    <nav aria-label={s.pager} className="mt-8 grid grid-cols-2 gap-2.5">
-      {prev ? (
+    <nav aria-label={s.pager} className="mt-8 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+      {prev && (
         <Link href={entityHref(prev)} rel="prev" className={item}>
           <Icon name="arrow" className="size-4 shrink-0 rotate-180" />
-          <span className="hidden text-muted sm:inline">{s.previous}</span>
-          <span className="truncate font-extrabold">{localize(prev.name, locale)}</span>
+          <span className={words}>
+            <span className="text-fine text-muted sm:text-small">{s.previous}</span>
+            <span className="line-clamp-2 font-extrabold sm:line-clamp-1">{localize(prev.name, locale)}</span>
+          </span>
         </Link>
-      ) : (
-        <span />
       )}
       {next && (
-        <Link href={entityHref(next)} rel="next" className={cn(item, "justify-end")}>
-          <span className="hidden text-muted sm:inline">{s.next}</span>
-          <span className="truncate font-extrabold">{localize(next.name, locale)}</span>
+        <Link
+          href={entityHref(next)}
+          rel="next"
+          className={cn(item, "justify-end text-right", !prev && "sm:col-start-2")}
+        >
+          <span className={cn(words, "items-end sm:justify-end")}>
+            <span className="text-fine text-muted sm:text-small">{s.next}</span>
+            <span className="line-clamp-2 font-extrabold sm:line-clamp-1">{localize(next.name, locale)}</span>
+          </span>
           <Icon name="arrow" className="size-4 shrink-0" />
         </Link>
       )}
