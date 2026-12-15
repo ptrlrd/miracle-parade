@@ -1410,11 +1410,11 @@
     "qaCount": "질문 {total}개 중 {shown}개"
   },
   "data": {
-    "lead": "출시된 게임의 데이터에서 그대로 가져온 표입니다: 상점 상품과 가격, 업적, 친밀도 수치 등. 모든 표는 공개 API로도 제공됩니다.",
+    "lead": "게임 전체를 찾아볼 수 있는 큰 표 모음: 상점 판매 목록과 가격, 업적, 친밀도 수치 등. 모든 표는 공개 API로도 제공됩니다.",
     "empty": "아직 추가된 데이터 표가 없습니다.",
     "rows": "{count, plural, one {#행} other {#행}}",
-    "description": "{game}의 {name}: 출시된 게임 데이터에서 가져온 {count}행짜리 표입니다.",
-    "source": "{count, plural, one {#행} other {#행}}, 출시된 게임 데이터에서 가져옴.",
+    "description": "{game}의 {name}: {count}행짜리 표.",
+    "source": "이 표는 {count}행입니다.",
     "json": "이 표를 JSON으로 받기",
     "sections": "섹션",
     "filter": "이 표 필터",
@@ -1458,7 +1458,8 @@
     "noTableMatch": "“{query}”와 일치하는 표가 없습니다.",
     "tableTitle": {
       "farming": "작물 등급 확률"
-    }
+    },
+    "jumpTo": "{count}개 구역 중 하나로 이동"
   },
   "install": {
     "title": "Miracle Parade를 홈 화면에 추가하세요",

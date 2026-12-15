@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ArborGlance } from "@/app/components/data/ArborGlance";
 import { DataSectionTable } from "@/app/components/data/DataSectionTable";
+import { SectionJump } from "@/app/components/data/SectionJump";
 import { JumpChips, LeafHeading, TONE_CLASS } from "@/app/components/ui";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
@@ -31,6 +32,8 @@ import { TitleMark } from "@/app/components/icons/ArtMark";
 type Props = PageProps<"/[locale]/data/[key]">;
 
 const OUTFIT_SETS = "outfit-sets";
+
+const JUMP_CHIPS_UP_TO = 10;
 
 export function generateStaticParams() {
   return buildTimeSlugs("key");
@@ -162,11 +165,23 @@ export default async function DataTablePage({ params }: Props) {
               {t("data.json")}
             </a>
           </p>
-          {sections.length > 1 && (
+          {sections.length > 1 && sections.length <= JUMP_CHIPS_UP_TO && (
             <JumpChips
               label={t("data.sections")}
               className="mt-3"
               chips={sections.map((section) => ({ id: section.id, label: section.title, count: section.rows.length }))}
+            />
+          )}
+          {sections.length > JUMP_CHIPS_UP_TO && (
+            <SectionJump
+              label={t("data.sections")}
+              placeholder={t("data.jumpTo", { count: sections.length })}
+              className="mt-3 block"
+              sections={sections.map((section) => ({
+                id: section.id,
+                title: section.title,
+                count: section.rows.length,
+              }))}
             />
           )}
         </header>

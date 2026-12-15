@@ -1410,11 +1410,11 @@
     "qaCount": "{shown} von {total} Fragen"
   },
   "data": {
-    "lead": "Tabellen direkt aus den Daten des veröffentlichten Spiels: Ladensortiment und Preise, Erfolge, Freundschaftswerte und mehr. Jede Tabelle gibt es auch in der öffentlichen API.",
+    "lead": "Große Nachschlagetabellen für das ganze Spiel: Ladensortiment und Preise, Erfolge, Freundschaftswerte und mehr. Jede Tabelle gibt es auch in der öffentlichen API.",
     "empty": "Es wurden noch keine Datentabellen hinzugefügt.",
     "rows": "{count, plural, one {# Zeile} other {# Zeilen}}",
-    "description": "{name} in {game}: eine Tabelle mit {count} Zeilen aus den Daten des veröffentlichten Spiels.",
-    "source": "{count, plural, one {# Zeile} other {# Zeilen}}, aus den Daten des veröffentlichten Spiels.",
+    "description": "{name} in {game}: eine Tabelle mit {count} Zeilen.",
+    "source": "{count, plural, one {# Zeile} other {# Zeilen}} in dieser Tabelle.",
     "json": "Diese Tabelle als JSON abrufen",
     "sections": "Abschnitte",
     "filter": "Diese Tabelle filtern",
@@ -1458,7 +1458,8 @@
     "noTableMatch": "Keine Tabelle passt zu „{query}“.",
     "tableTitle": {
       "farming": "Chancen auf Güteklassen"
-    }
+    },
+    "jumpTo": "Zu einem von {count} Abschnitten springen"
   },
   "install": {
     "title": "Hol dir Miracle Parade auf deinen Startbildschirm",

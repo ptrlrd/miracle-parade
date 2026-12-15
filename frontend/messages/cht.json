@@ -1410,11 +1410,11 @@
     "qaCount": "{total} 個問題中的 {shown} 個"
   },
   "data": {
-    "lead": "直接取自已上線遊戲資料的表格：商店商品與價格、成就、親密度數值等等。每張表格也都能透過公開 API 取得。",
+    "lead": "涵蓋整個遊戲的大型查詢表：商店貨品與價格、成就、親密度數值等等。每張表格也都可以透過公開 API 取得。",
     "empty": "目前還沒有新增任何資料表。",
     "rows": "{count, plural, other {# 列}}",
-    "description": "《{game}》的{name}：一張取自已上線遊戲資料、共 {count} 列的表格。",
-    "source": "{count, plural, other {# 列}}，取自已上線遊戲的資料。",
+    "description": "{game}中的{name}：一張共 {count} 行的表格。",
+    "source": "{count, plural, other {本表共 # 行。}}",
     "json": "以 JSON 取得這張表格",
     "sections": "段落",
     "filter": "篩選這張表格",
@@ -1458,7 +1458,8 @@
     "noTableMatch": "沒有符合「{query}」的表格。",
     "tableTitle": {
       "farming": "作物品級機率"
-    }
+    },
+    "jumpTo": "跳到 {count} 個分區之一"
   },
   "install": {
     "title": "把 Miracle Parade 放到主畫面",

@@ -76,16 +76,20 @@ export function DataTableIndex({
         shown.map((group) => (
           <section key={group.id} id={group.id} aria-labelledby={`${group.id}-title`} className="mt-6 scroll-mt-20">
             <LeafHeading id={`${group.id}-title`} title={group.title} tone={group.tone} variant="article" count={group.tables.length} />
-            <ul className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid gap-x-8 sm:grid-cols-2">
               {group.tables.map((table) => (
-                <li key={table.key}>
+                <li key={table.key} className="min-w-0 border-b-2 border-dashed border-line">
                   <Link
                     href={`/data/${table.key}`}
-                    className="panel block h-full transition-transform duration-150 hover:-translate-y-0.5"
+                    className="group/table -mx-1.5 flex flex-col gap-0.5 rounded-ctl px-1.5 py-2 transition-colors duration-150 hover:bg-panel"
                   >
-                    <span className="font-display text-subhead font-extrabold text-ink">{table.title}</span>
-                    <span className="mt-1 block text-fine text-muted">{table.rows}</span>
-                    <span className="mt-1.5 line-clamp-2 text-small">{table.intro}</span>
+                    <span className="flex flex-wrap items-baseline gap-x-2">
+                      <span className="font-display text-base leading-tight font-extrabold text-ink group-hover/table:underline">
+                        {table.title}
+                      </span>
+                      <span className="text-fine text-muted tabular-nums">{table.rows}</span>
+                    </span>
+                    <span className="truncate text-fine text-muted">{table.intro}</span>
                   </Link>
                 </li>
               ))}

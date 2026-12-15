@@ -1410,11 +1410,11 @@
     "qaCount": "{shown} de {total} preguntas"
   },
   "data": {
-    "lead": "Tablas tomadas directamente de los datos de la versión publicada del juego: existencias y precios de las tiendas, logros, cifras de amistad y más. Todas las tablas están también en la API pública.",
+    "lead": "Grandes tablas de consulta de todo el juego: existencias y precios de las tiendas, logros, cifras de amistad y más. Cada tabla también está en la API pública.",
     "empty": "Todavía no se han añadido tablas de datos.",
     "rows": "{count, plural, one {# fila} other {# filas}}",
-    "description": "{name} en {game}: una tabla de {count} filas con datos de la versión publicada del juego.",
-    "source": "{count, plural, one {# fila} other {# filas}}, de los datos de la versión publicada del juego.",
+    "description": "{name} en {game}: una tabla de {count} filas.",
+    "source": "{count, plural, one {# fila} other {# filas}} en esta tabla.",
     "json": "Obtener esta tabla en JSON",
     "sections": "Secciones",
     "filter": "Filtrar esta tabla",
@@ -1458,7 +1458,8 @@
     "noTableMatch": "Ninguna tabla coincide con «{query}».",
     "tableTitle": {
       "farming": "Probabilidades de grado de los cultivos"
-    }
+    },
+    "jumpTo": "Ir a una de las {count} secciones"
   },
   "install": {
     "title": "Ten Miracle Parade en tu pantalla de inicio",

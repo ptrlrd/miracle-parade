@@ -1410,11 +1410,11 @@
     "qaCount": "{total} sorudan {shown} tanesi"
   },
   "data": {
-    "lead": "Doğrudan yayınlanmış oyunun verilerinden alınan tablolar: dükkan ürünleri ve fiyatları, başarımlar, arkadaşlık sayıları ve daha fazlası. Her tablo herkese açık API'de de bulunur.",
+    "lead": "Oyunun tamamı için büyük başvuru tabloları: dükkân stokları ve fiyatları, başarımlar, dostluk sayıları ve daha fazlası. Her tablo herkese açık API'de de var.",
     "empty": "Henüz veri tablosu eklenmedi.",
     "rows": "{count, plural, one {# satır} other {# satır}}",
-    "description": "{game} oyununda {name}: yayınlanmış oyunun verilerinden {count} satırlık bir tablo.",
-    "source": "{count, plural, one {# satır} other {# satır}}, yayınlanmış oyunun verilerinden.",
+    "description": "{game} içinde {name}: {count} satırlık bir tablo.",
+    "source": "Bu tabloda {count} satır var.",
     "json": "Bu tabloyu JSON olarak al",
     "sections": "Bölümler",
     "filter": "Bu tabloyu filtrele",
@@ -1458,7 +1458,8 @@
     "noTableMatch": "“{query}” ile eşleşen tablo yok.",
     "tableTitle": {
       "farming": "Mahsul kalitesi olasılıkları"
-    }
+    },
+    "jumpTo": "{count} bölümden birine git"
   },
   "install": {
     "title": "Miracle Parade ana ekranında dursun",

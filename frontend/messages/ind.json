@@ -1410,11 +1410,11 @@
     "qaCount": "{shown} dari {total} pertanyaan"
   },
   "data": {
-    "lead": "Tabel yang diambil langsung dari data game yang sudah dirilis: stok dan harga toko, pencapaian, angka persahabatan, dan lainnya. Semua tabel juga tersedia di API publik.",
+    "lead": "Tabel rujukan besar untuk seluruh game: stok dan harga toko, pencapaian, angka keakraban, dan lainnya. Setiap tabel juga ada di API publik.",
     "empty": "Belum ada tabel data yang ditambahkan.",
     "rows": "{count, plural, other {# baris}}",
-    "description": "{name} di {game}: tabel berisi {count} baris dari data game yang sudah dirilis.",
-    "source": "{count, plural, other {# baris}}, dari data game yang sudah dirilis.",
+    "description": "{name} di {game}: tabel berisi {count} baris.",
+    "source": "{count} baris di tabel ini.",
     "json": "Ambil tabel ini sebagai JSON",
     "sections": "Bagian",
     "filter": "Saring tabel ini",
@@ -1458,7 +1458,8 @@
     "noTableMatch": "Tidak ada tabel yang cocok dengan “{query}”.",
     "tableTitle": {
       "farming": "Peluang tingkatan panen"
-    }
+    },
+    "jumpTo": "Lompat ke salah satu dari {count} bagian"
   },
   "install": {
     "title": "Simpan Miracle Parade di layar utamamu",

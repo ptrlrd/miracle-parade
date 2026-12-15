@@ -1410,11 +1410,11 @@
     "qaCount": "{total} 个问题中的 {shown} 个"
   },
   "data": {
-    "lead": "直接取自已上线游戏数据的表格：商店货品与价格、成就、亲密度数值等等。每张表格也都可以通过公开 API 获取。",
+    "lead": "涵盖整个游戏的大型查询表：商店货品与价格、成就、亲密度数值等等。每张表格也都可以通过公开 API 获取。",
     "empty": "还没有添加任何数据表。",
     "rows": "{count, plural, other {# 行}}",
-    "description": "{game}中的{name}：一张来自已上线游戏数据的表格，共 {count} 行。",
-    "source": "{count, plural, other {# 行}}，来自已上线的游戏数据。",
+    "description": "{game}中的{name}：一张共 {count} 行的表格。",
+    "source": "{count, plural, other {本表共 # 行。}}",
     "json": "以 JSON 格式获取此表格",
     "sections": "栏目",
     "filter": "筛选此表格",
@@ -1458,7 +1458,8 @@
     "noTableMatch": "没有与“{query}”匹配的表格。",
     "tableTitle": {
       "farming": "作物等级概率"
-    }
+    },
+    "jumpTo": "跳转到 {count} 个分区之一"
   },
   "install": {
     "title": "把 Miracle Parade 放到主屏幕上",

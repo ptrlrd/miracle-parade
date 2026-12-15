@@ -1410,11 +1410,11 @@
     "qaCount": "{shown} questions sur {total}"
   },
   "data": {
-    "lead": "Des tableaux tirés directement des données du jeu publié : stocks et prix des boutiques, succès, chiffres d'amitié et plus encore. Chaque tableau est aussi disponible dans l'API publique.",
+    "lead": "De grands tableaux pour tout le jeu : stocks et prix des boutiques, succès, chiffres d'amitié et plus encore. Chaque tableau est aussi disponible dans l'API publique.",
     "empty": "Aucun tableau de données n'a encore été ajouté.",
     "rows": "{count, plural, one {# ligne} other {# lignes}}",
-    "description": "{name} dans {game} : un tableau de {count} lignes tiré des données du jeu publié.",
-    "source": "{count, plural, one {# ligne} other {# lignes}}, d'après les données du jeu publié.",
+    "description": "{name} dans {game} : un tableau de {count} lignes.",
+    "source": "{count, plural, one {# ligne} other {# lignes}} dans ce tableau.",
     "json": "Obtenir ce tableau en JSON",
     "sections": "Sections",
     "filter": "Filtrer ce tableau",
@@ -1458,7 +1458,8 @@
     "noTableMatch": "Aucun tableau ne correspond à « {query} ».",
     "tableTitle": {
       "farming": "Chances de qualité des cultures"
-    }
+    },
+    "jumpTo": "Aller à l'une des {count} sections"
   },
   "install": {
     "title": "Garde Miracle Parade sur ton écran d'accueil",

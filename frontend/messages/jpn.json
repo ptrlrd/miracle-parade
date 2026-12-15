@@ -1643,11 +1643,11 @@
     "qaCount": "{total}件中{shown}件の質問"
   },
   "data": {
-    "lead": "リリース版のゲームデータから作った表です。ショップの品ぞろえと価格、実績、なかよし度の数値など。すべて公開APIでも取得できます。",
+    "lead": "ゲーム全体を引ける大きな早見表です。ショップの品ぞろえと価格、実績、なかよし度の数値など。すべて公開APIでも取得できます。",
     "empty": "データ表はまだありません。",
     "rows": "{count}行",
-    "description": "{game}の{name}：リリース版データによる{count}行の表。",
-    "source": "{count}行（リリース版のゲームデータより）",
+    "description": "{game}の{name}：{count}行の表。",
+    "source": "この表は{count}行です。",
     "json": "この表をJSONで取得",
     "sections": "セクション",
     "filter": "この表を絞り込む",
@@ -1691,7 +1691,8 @@
     "noTableMatch": "「{query}」に一致する表はありません。",
     "tableTitle": {
       "farming": "作物の等級の出やすさ"
-    }
+    },
+    "jumpTo": "{count}個のセクションへ移動"
   },
   "install": {
     "title": "Miracle Paradeをホーム画面に追加",

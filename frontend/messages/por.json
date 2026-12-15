@@ -1410,11 +1410,11 @@
     "qaCount": "{shown} de {total} perguntas"
   },
   "data": {
-    "lead": "Tabelas tiradas direto dos dados do jogo lançado: estoque e preços das lojas, conquistas, números de amizade e mais. Todas as tabelas também estão na API pública.",
+    "lead": "Grandes tabelas de consulta de todo o jogo: estoque e preços das lojas, conquistas, números de amizade e mais. Cada tabela também está na API pública.",
     "empty": "Nenhuma tabela de dados foi adicionada ainda.",
     "rows": "{count, plural, one {# linha} other {# linhas}}",
-    "description": "{name} em {game}: uma tabela de {count} linhas dos dados do jogo lançado.",
-    "source": "{count, plural, one {# linha} other {# linhas}}, dos dados do jogo lançado.",
+    "description": "{name} em {game}: uma tabela com {count} linhas.",
+    "source": "{count, plural, one {# linha} other {# linhas}} nesta tabela.",
     "json": "Obter esta tabela em JSON",
     "sections": "Seções",
     "filter": "Filtrar esta tabela",
@@ -1458,7 +1458,8 @@
     "noTableMatch": "Nenhuma tabela corresponde a “{query}”.",
     "tableTitle": {
       "farming": "Chances de grau das plantações"
-    }
+    },
+    "jumpTo": "Ir para uma das {count} seções"
   },
   "install": {
     "title": "Deixe o Miracle Parade na sua tela inicial",

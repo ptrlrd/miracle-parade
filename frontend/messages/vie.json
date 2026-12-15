@@ -1410,11 +1410,11 @@
     "qaCount": "{shown} trên {total} câu hỏi"
   },
   "data": {
-    "lead": "Các bảng lấy thẳng từ dữ liệu của bản trò chơi đã phát hành: hàng hóa và giá ở cửa hàng, thành tựu, số liệu thân thiết và nhiều thứ khác. Mọi bảng cũng có trong API công khai.",
+    "lead": "Các bảng tra cứu lớn cho toàn bộ trò chơi: hàng và giá trong cửa hàng, thành tựu, chỉ số thân thiết và nhiều hơn nữa. Mọi bảng đều có trong API công khai.",
     "empty": "Chưa có bảng dữ liệu nào được thêm.",
     "rows": "{count, plural, other {# hàng}}",
-    "description": "{name} trong {game}: bảng gồm {count} hàng từ dữ liệu của bản trò chơi đã phát hành.",
-    "source": "{count, plural, other {# hàng}}, từ dữ liệu của bản trò chơi đã phát hành.",
+    "description": "{name} trong {game}: bảng gồm {count} hàng.",
+    "source": "Bảng này có {count} hàng.",
     "json": "Lấy bảng này dưới dạng JSON",
     "sections": "Các phần",
     "filter": "Lọc bảng này",
@@ -1458,7 +1458,8 @@
     "noTableMatch": "Không có bảng nào khớp với “{query}”.",
     "tableTitle": {
       "farming": "Tỉ lệ phẩm cấp cây trồng"
-    }
+    },
+    "jumpTo": "Đến một trong {count} mục"
   },
   "install": {
     "title": "Đưa Miracle Parade lên màn hình chính",

@@ -1410,11 +1410,11 @@
     "qaCount": "{shown} di {total} domande"
   },
   "data": {
-    "lead": "Tabelle prese direttamente dai dati del gioco pubblicato: merce e prezzi dei negozi, obiettivi, valori di amicizia e altro. Ogni tabella è disponibile anche nell'API pubblica.",
+    "lead": "Grandi tabelle di consultazione per tutto il gioco: merce e prezzi dei negozi, obiettivi, valori di amicizia e altro. Ogni tabella è disponibile anche nell'API pubblica.",
     "empty": "Non è ancora stata aggiunta nessuna tabella di dati.",
     "rows": "{count, plural, one {# riga} other {# righe}}",
-    "description": "{name} in {game}: una tabella di {count} righe dai dati del gioco pubblicato.",
-    "source": "{count, plural, one {# riga} other {# righe}}, dai dati del gioco pubblicato.",
+    "description": "{name} in {game}: una tabella di {count} righe.",
+    "source": "{count, plural, one {# riga} other {# righe}} in questa tabella.",
     "json": "Scarica questa tabella in JSON",
     "sections": "Sezioni",
     "filter": "Filtra questa tabella",
@@ -1458,7 +1458,8 @@
     "noTableMatch": "Nessuna tabella corrisponde a «{query}».",
     "tableTitle": {
       "farming": "Probabilità dei gradi delle colture"
-    }
+    },
+    "jumpTo": "Vai a una delle {count} sezioni"
   },
   "install": {
     "title": "Tieni Miracle Parade nella schermata Home",
