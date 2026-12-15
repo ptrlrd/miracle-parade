@@ -118,11 +118,11 @@ function GiftTable({ title, entries }: { title: string; entries: GiftEntry[] }) 
   return (
     <section aria-label={title} className="flex flex-col gap-2">
       <h3 className="font-display text-lead font-extrabold">{title}</h3>
-      <div className="rounded-ctl border-2 border-line bg-paper">
+      <div className="overflow-hidden rounded-ctl border-2 border-line bg-paper">
         <div
           aria-hidden
           className={cn(
-            "hidden gap-4 rounded-t-[0.875rem] border-b-2 border-line bg-panel px-3.5 py-2 text-fine font-extrabold sm:grid",
+            "hidden gap-4 border-b-2 border-line bg-panel px-3.5 py-2 text-fine font-extrabold sm:grid",
             GIFT_ROW,
           )}
         >
