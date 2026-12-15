@@ -755,7 +755,8 @@
       "recipes": "Alle Rezepte und Zutaten"
     },
     "andMore": "und {count} weitere",
-    "searchWiki": "Das ganze Wiki nach „{q}“ durchsuchen"
+    "searchWiki": "Das ganze Wiki nach „{q}“ durchsuchen",
+    "spentAt": "Ausgeben: {place}"
   },
   "detail": {
     "breadcrumb": "Brotkrumenpfad",
@@ -923,7 +924,11 @@
     "poolPulls": "Was du ziehen kannst",
     "poolExchange": "Tauschschalter",
     "everyPool": "Alle Pools in der Datentabelle",
-    "forageKind": "Art des Sammelobjekts"
+    "forageKind": "Art des Sammelobjekts",
+    "shopOffer": "<shop></shop>: {price} {currency}",
+    "growsInto": "Wächst zu",
+    "whereToSpend": "Wofür du es ausgibst",
+    "setSection": "Set „{set}“"
   },
   "plate": {
     "found": "Gefunden",
@@ -1397,7 +1402,8 @@
     },
     "dishPriceLow": "Niedrigster Verkaufspreis",
     "dishPriceHigh": "Höchster Verkaufspreis",
-    "dishPriceNote": "Ein gekochtes Gericht bringt ungefähr die Summe der Verkaufspreise seiner Zutaten. Jedes Gericht zeigt deshalb die niedrigste und die höchste Summe, von normalen bis zu üppigen Zutaten, ohne den Übungsbonus. Wunderfestmahle haben einen festen Preis."
+    "dishPriceNote": "Ein gekochtes Gericht bringt ungefähr die Summe der Verkaufspreise seiner Zutaten. Jedes Gericht zeigt deshalb die niedrigste und die höchste Summe, von normalen bis zu üppigen Zutaten, ohne den Übungsbonus. Wunderfestmahle haben einen festen Preis.",
+    "items": "{count, plural, one {# Artikel} other {# Artikel}}"
   },
   "install": {
     "title": "Hol dir Miracle Parade auf deinen Startbildschirm",

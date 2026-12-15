@@ -832,7 +832,8 @@
       "recipes": "レシピ一覧と材料"
     },
     "andMore": "ほか{count}か所",
-    "searchWiki": "wiki全体で「{q}」を検索"
+    "searchWiki": "wiki全体で「{q}」を検索",
+    "spentAt": "使い道：{place}"
   },
   "biome": {
     "meadow": "草原",
@@ -1103,7 +1104,11 @@
     "poolPulls": "排出される内容",
     "poolExchange": "交換所",
     "everyPool": "データ表ですべてのラインナップを見る",
-    "forageKind": "採集物の種類"
+    "forageKind": "採集物の種類",
+    "shopOffer": "<shop></shop>：{price} {currency}",
+    "growsInto": "育つ作物",
+    "whereToSpend": "使い道",
+    "setSection": "{set}シリーズ"
   },
   "plate": {
     "found": "発見済み",
@@ -1630,7 +1635,8 @@
     },
     "dishPriceLow": "最低売値",
     "dishPriceHigh": "最高売値",
-    "dishPriceNote": "料理の売値はだいたい材料の売値の合計になるため、各料理にはふつうの材料から「大きな」材料までで作ったときの最低と最高の合計を、熟練度ボーナスを含めずに載せています。至高の宴の売値は固定です。"
+    "dishPriceNote": "料理の売値はだいたい材料の売値の合計になるため、各料理にはふつうの材料から「大きな」材料までで作ったときの最低と最高の合計を、熟練度ボーナスを含めずに載せています。至高の宴の売値は固定です。",
+    "items": "{count}点"
   },
   "install": {
     "title": "Miracle Paradeをホーム画面に追加",

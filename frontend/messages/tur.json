@@ -755,7 +755,8 @@
       "recipes": "Tüm Tarifler ve Malzemeler"
     },
     "andMore": "ve {count} yer daha",
-    "searchWiki": "Tüm vikide “{q}” ara"
+    "searchWiki": "Tüm vikide “{q}” ara",
+    "spentAt": "Harcandığı yer: {place}"
   },
   "detail": {
     "breadcrumb": "Sayfa yolu",
@@ -923,7 +924,11 @@
     "poolPulls": "Çekebileceklerin",
     "poolExchange": "Takas tezgâhı",
     "everyPool": "Veri tablosundaki tüm havuzlar",
-    "forageKind": "Toplanan malzeme türü"
+    "forageKind": "Toplanan malzeme türü",
+    "shopOffer": "<shop></shop>: {price} {currency}",
+    "growsInto": "Şuna dönüşür",
+    "whereToSpend": "Nereye harcanır",
+    "setSection": "{set} seti"
   },
   "plate": {
     "found": "Bulundu",
@@ -1397,7 +1402,8 @@
     },
     "dishPriceLow": "En düşük satış fiyatı",
     "dishPriceHigh": "En yüksek satış fiyatı",
-    "dishPriceNote": "Pişmiş bir yemek kabaca malzemelerinin satış fiyatlarının toplamı kadar eder. Bu yüzden her yemekte, normal ile Dolgun arası malzemelerle en düşük ve en yüksek toplam, ustalık bonusu hariç gösterilir. Mucizevi Şölenlerin fiyatı sabittir."
+    "dishPriceNote": "Pişmiş bir yemek kabaca malzemelerinin satış fiyatlarının toplamı kadar eder. Bu yüzden her yemekte, normal ile Dolgun arası malzemelerle en düşük ve en yüksek toplam, ustalık bonusu hariç gösterilir. Mucizevi Şölenlerin fiyatı sabittir.",
+    "items": "{count, plural, one {# ürün} other {# ürün}}"
   },
   "install": {
     "title": "Miracle Parade ana ekranında dursun",

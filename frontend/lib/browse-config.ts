@@ -88,7 +88,9 @@ export type BrowseMessageKey =
   | "browse.growthRegrows"
   | "browse.pieceCount"
   | "browse.notCraftable"
-  | "browse.hours";
+  | "browse.hours"
+  | "browse.spentAt"
+  | "nav.starsea-call";
 export type Translator = (key: BrowseMessageKey, values?: Record<string, string | number>) => string;
 
 export type BrowseLabelKey = keyof Messages["browse"]["labels"];
@@ -133,6 +135,7 @@ export interface DirectoryDef<E extends Entity> {
 
 export const UNKNOWN = "unknown";
 export const SPENT_AT = "Where you spend it";
+const POOL_SPEND = /^That pool's/;
 
 const GALLERY_TYPES = [...CRITTER_CATEGORIES, "crop", "forage"] as const;
 type GalleryType = (typeof GALLERY_TYPES)[number];
@@ -849,7 +852,9 @@ const currencies: DirectoryDef<Currency> = {
       label: "where",
       value: (c, ctx) => {
         const row = c.extra?.find((detail) => detail.label.eng === SPENT_AT);
-        return row ? text(localize(row.value, ctx.locale)) : NONE;
+        if (!row) return NONE;
+        const place = POOL_SPEND.test(row.value.eng ?? "") ? ctx.t("nav.starsea-call") : localize(row.value, ctx.locale);
+        return text(ctx.t("browse.spentAt", { place }));
       },
     },
   ],

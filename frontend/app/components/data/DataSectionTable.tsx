@@ -62,10 +62,12 @@ export function DataSectionTable({
   columns: allColumns,
   rows: allRows,
   lang,
+  counted = true,
 }: {
   columns: ShownColumn[];
   rows: ShownCell[][];
   lang: string;
+  counted?: boolean;
 }) {
   const t = useTranslations("data");
   const [query, setQuery] = useState("");
@@ -121,7 +123,7 @@ export function DataSectionTable({
           <span role="status" className="text-fine text-muted tabular-nums">
             {needle
               ? t("shownSome", { shown: matched.length, total: rows.length })
-              : t("shownAll", { total: rows.length })}
+              : counted && t("shownAll", { total: rows.length })}
           </span>
         </div>
       )}

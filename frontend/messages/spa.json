@@ -755,7 +755,8 @@
       "recipes": "Todas las recetas e ingredientes"
     },
     "andMore": "y {count} más",
-    "searchWiki": "Buscar «{q}» en toda la wiki"
+    "searchWiki": "Buscar «{q}» en toda la wiki",
+    "spentAt": "Se gasta en: {place}"
   },
   "detail": {
     "breadcrumb": "Ruta de navegación",
@@ -923,7 +924,11 @@
     "poolPulls": "Lo que puedes obtener",
     "poolExchange": "Mostrador de canje",
     "everyPool": "Todos los grupos en la tabla de datos",
-    "forageKind": "Tipo de recolectable"
+    "forageKind": "Tipo de recolectable",
+    "shopOffer": "<shop></shop>: {price} {currency}",
+    "growsInto": "Se convierte en",
+    "whereToSpend": "Dónde gastarlo",
+    "setSection": "Conjunto {set}"
   },
   "plate": {
     "found": "Encontrado",
@@ -1397,7 +1402,8 @@
     },
     "dishPriceLow": "Precio de venta más bajo",
     "dishPriceHigh": "Precio de venta más alto",
-    "dishPriceNote": "Un plato cocinado se vende por más o menos la suma de los precios de venta de sus ingredientes, así que cada plato muestra la suma más baja y la más alta, de ingredientes normales a rechonchos, sin la bonificación por dominio. Los Festines milagrosos tienen un precio fijo."
+    "dishPriceNote": "Un plato cocinado se vende por más o menos la suma de los precios de venta de sus ingredientes, así que cada plato muestra la suma más baja y la más alta, de ingredientes normales a rechonchos, sin la bonificación por dominio. Los Festines milagrosos tienen un precio fijo.",
+    "items": "{count, plural, one {# artículo} other {# artículos}}"
   },
   "install": {
     "title": "Ten Miracle Parade en tu pantalla de inicio",

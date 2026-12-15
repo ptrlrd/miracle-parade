@@ -755,7 +755,8 @@
       "recipes": "全部食譜與食材"
     },
     "andMore": "等 {count} 處",
-    "searchWiki": "在整個百科中搜尋「{q}」"
+    "searchWiki": "在整個百科中搜尋「{q}」",
+    "spentAt": "用於：{place}"
   },
   "detail": {
     "breadcrumb": "導覽路徑",
@@ -923,7 +924,11 @@
     "poolPulls": "可抽取內容",
     "poolExchange": "兌換處",
     "everyPool": "在資料表中查看所有獎池",
-    "forageKind": "採摘素材種類"
+    "forageKind": "採摘素材種類",
+    "shopOffer": "<shop></shop>：{price} {currency}",
+    "growsInto": "可種出",
+    "whereToSpend": "使用途徑",
+    "setSection": "{set}套組"
   },
   "plate": {
     "found": "已找到",
@@ -1397,7 +1402,8 @@
     },
     "dishPriceLow": "最低售價",
     "dishPriceHigh": "最高售價",
-    "dishPriceNote": "做好的料理售價大致等於所用食材的售價總和，所以每道料理顯示的是從普通到豐碩食材的最低和最高總和，未計熟練度加成。奇蹟盛宴的售價是固定的。"
+    "dishPriceNote": "做好的料理售價大致等於所用食材的售價總和，所以每道料理顯示的是從普通到豐碩食材的最低和最高總和，未計熟練度加成。奇蹟盛宴的售價是固定的。",
+    "items": "{count, plural, other {# 件}}"
   },
   "install": {
     "title": "把 Miracle Parade 放到主畫面",

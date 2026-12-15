@@ -755,7 +755,8 @@
       "recipes": "全部食谱与食材"
     },
     "andMore": "等 {count} 处",
-    "searchWiki": "在整个百科中搜索“{q}”"
+    "searchWiki": "在整个百科中搜索“{q}”",
+    "spentAt": "用于：{place}"
   },
   "detail": {
     "breadcrumb": "面包屑导航",
@@ -923,7 +924,11 @@
     "poolPulls": "可抽取内容",
     "poolExchange": "兑换处",
     "everyPool": "在数据表中查看所有奖池",
-    "forageKind": "采集物种类"
+    "forageKind": "采集物种类",
+    "shopOffer": "<shop></shop>：{price} {currency}",
+    "growsInto": "可种出",
+    "whereToSpend": "使用途径",
+    "setSection": "{set}套组"
   },
   "plate": {
     "found": "已找到",
@@ -1397,7 +1402,8 @@
     },
     "dishPriceLow": "最低售价",
     "dishPriceHigh": "最高售价",
-    "dishPriceNote": "做好的菜肴售价大致等于所用食材的售价之和，所以每道菜显示的是从普通到丰硕食材的最低和最高总和，未计熟练度加成。奇迹盛宴的售价是固定的。"
+    "dishPriceNote": "做好的菜肴售价大致等于所用食材的售价之和，所以每道菜显示的是从普通到丰硕食材的最低和最高总和，未计熟练度加成。奇迹盛宴的售价是固定的。",
+    "items": "{count, plural, other {# 件}}"
   },
   "install": {
     "title": "把 Miracle Parade 放到主屏幕上",

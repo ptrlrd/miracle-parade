@@ -755,7 +755,8 @@
       "recipes": "Todas as receitas e ingredientes"
     },
     "andMore": "e mais {count}",
-    "searchWiki": "Buscar “{q}” em toda a wiki"
+    "searchWiki": "Buscar “{q}” em toda a wiki",
+    "spentAt": "Gasto em: {place}"
   },
   "detail": {
     "breadcrumb": "Trilha de navegação",
@@ -923,7 +924,11 @@
     "poolPulls": "O que você pode tirar",
     "poolExchange": "Balcão de troca",
     "everyPool": "Todos os grupos na tabela de dados",
-    "forageKind": "Tipo de item de coleta"
+    "forageKind": "Tipo de item de coleta",
+    "shopOffer": "<shop></shop>: {price} {currency}",
+    "growsInto": "Vira",
+    "whereToSpend": "Onde gastar",
+    "setSection": "Conjunto {set}"
   },
   "plate": {
     "found": "Encontrado",
@@ -1397,7 +1402,8 @@
     },
     "dishPriceLow": "Menor preço de venda",
     "dishPriceHigh": "Maior preço de venda",
-    "dishPriceNote": "Um prato pronto é vendido por mais ou menos a soma dos preços de venda dos ingredientes, então cada prato mostra a menor e a maior soma, de ingredientes normais a Fartos, sem o bônus de domínio. Os Banquetes dos Milagres têm preço fixo."
+    "dishPriceNote": "Um prato pronto é vendido por mais ou menos a soma dos preços de venda dos ingredientes, então cada prato mostra a menor e a maior soma, de ingredientes normais a Fartos, sem o bônus de domínio. Os Banquetes dos Milagres têm preço fixo.",
+    "items": "{count, plural, one {# item} other {# itens}}"
   },
   "install": {
     "title": "Deixe o Miracle Parade na sua tela inicial",

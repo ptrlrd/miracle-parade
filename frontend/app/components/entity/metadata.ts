@@ -197,6 +197,7 @@ const PASSING_OFFER = /offer/;
 
 export interface ShopOffer {
   shop: string;
+  section: string;
   price: number | null;
   currency: string;
 }
@@ -216,7 +217,7 @@ export function shopOffer(
     typeof currency === "object" && currency !== null && !Array.isArray(currency)
       ? localize(currency as Parameters<typeof localize>[0], locale)
       : "";
-  return { shop, price: typeof price === "number" ? price : null, currency: money };
+  return { shop, section: shelf.section.id, price: typeof price === "number" ? price : null, currency: money };
 }
 
 export function shopSentence(

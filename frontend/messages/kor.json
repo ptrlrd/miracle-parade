@@ -755,7 +755,8 @@
       "recipes": "전체 레시피와 재료"
     },
     "andMore": "외 {count}곳",
-    "searchWiki": "위키 전체에서 “{q}” 검색"
+    "searchWiki": "위키 전체에서 “{q}” 검색",
+    "spentAt": "쓰는 곳: {place}"
   },
   "detail": {
     "breadcrumb": "현재 위치",
@@ -923,7 +924,11 @@
     "poolPulls": "뽑을 수 있는 것",
     "poolExchange": "교환소",
     "everyPool": "데이터 표에서 모든 뽑기 보기",
-    "forageKind": "채집 재료 종류"
+    "forageKind": "채집 재료 종류",
+    "shopOffer": "<shop></shop>: {price} {currency}",
+    "growsInto": "자라서 되는 작물",
+    "whereToSpend": "쓰는 곳",
+    "setSection": "{set} 세트"
   },
   "plate": {
     "found": "발견",
@@ -1397,7 +1402,8 @@
     },
     "dishPriceLow": "최저 판매가",
     "dishPriceHigh": "최고 판매가",
-    "dishPriceNote": "완성된 요리의 판매가는 대략 재료 판매가의 합이므로, 각 요리에는 보통 재료부터 풍성한 재료까지로 만들었을 때의 최저 합과 최고 합을 숙련도 보너스 없이 표시합니다. 환상의 만찬은 판매가가 고정입니다."
+    "dishPriceNote": "완성된 요리의 판매가는 대략 재료 판매가의 합이므로, 각 요리에는 보통 재료부터 풍성한 재료까지로 만들었을 때의 최저 합과 최고 합을 숙련도 보너스 없이 표시합니다. 환상의 만찬은 판매가가 고정입니다.",
+    "items": "{count, plural, other {#개}}"
   },
   "install": {
     "title": "Miracle Parade를 홈 화면에 추가하세요",

@@ -755,7 +755,8 @@
       "recipes": "Semua Resep dan Bahan"
     },
     "andMore": "dan {count} lainnya",
-    "searchWiki": "Cari “{q}” di seluruh wiki"
+    "searchWiki": "Cari “{q}” di seluruh wiki",
+    "spentAt": "Dipakai di: {place}"
   },
   "detail": {
     "breadcrumb": "Jejak navigasi",
@@ -923,7 +924,11 @@
     "poolPulls": "Yang bisa kamu dapatkan",
     "poolExchange": "Konter penukaran",
     "everyPool": "Semua pool di tabel data",
-    "forageKind": "Jenis temuan alam"
+    "forageKind": "Jenis temuan alam",
+    "shopOffer": "<shop></shop>: {price} {currency}",
+    "growsInto": "Tumbuh menjadi",
+    "whereToSpend": "Tempat menggunakannya",
+    "setSection": "Set {set}"
   },
   "plate": {
     "found": "Ditemukan",
@@ -1397,7 +1402,8 @@
     },
     "dishPriceLow": "Harga jual terendah",
     "dishPriceHigh": "Harga jual tertinggi",
-    "dishPriceNote": "Hidangan yang sudah dimasak terjual kira-kira seharga jumlah harga jual bahan-bahannya, jadi tiap hidangan menunjukkan jumlah terendah dan tertinggi, dari bahan normal sampai Plump, sebelum bonus kemahiran. Miracle Feast punya harga jual tetap."
+    "dishPriceNote": "Hidangan yang sudah dimasak terjual kira-kira seharga jumlah harga jual bahan-bahannya, jadi tiap hidangan menunjukkan jumlah terendah dan tertinggi, dari bahan normal sampai Plump, sebelum bonus kemahiran. Miracle Feast punya harga jual tetap.",
+    "items": "{count, plural, other {# barang}}"
   },
   "install": {
     "title": "Simpan Miracle Parade di layar utamamu",

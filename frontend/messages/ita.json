@@ -755,7 +755,8 @@
       "recipes": "Tutte le ricette e gli ingredienti"
     },
     "andMore": "e altri {count}",
-    "searchWiki": "Cerca «{q}» in tutta la wiki"
+    "searchWiki": "Cerca «{q}» in tutta la wiki",
+    "spentAt": "Si spende: {place}"
   },
   "detail": {
     "breadcrumb": "Percorso di navigazione",
@@ -923,7 +924,11 @@
     "poolPulls": "Cosa puoi ottenere",
     "poolExchange": "Banco degli scambi",
     "everyPool": "Tutti i gruppi nella tabella dati",
-    "forageKind": "Tipo di materiale raccoglibile"
+    "forageKind": "Tipo di materiale raccoglibile",
+    "shopOffer": "<shop></shop>: {price} {currency}",
+    "growsInto": "Diventa",
+    "whereToSpend": "Dove spenderlo",
+    "setSection": "Set {set}"
   },
   "plate": {
     "found": "Trovato",
@@ -1397,7 +1402,8 @@
     },
     "dishPriceLow": "Prezzo di vendita minimo",
     "dishPriceHigh": "Prezzo di vendita massimo",
-    "dishPriceNote": "Un piatto cucinato si vende più o meno alla somma dei prezzi di vendita dei suoi ingredienti, quindi ogni piatto mostra la somma più bassa e più alta, dagli ingredienti normali a quelli rigogliosi, senza il bonus di padronanza. I Banchetti miracolosi hanno un prezzo fisso."
+    "dishPriceNote": "Un piatto cucinato si vende più o meno alla somma dei prezzi di vendita dei suoi ingredienti, quindi ogni piatto mostra la somma più bassa e più alta, dagli ingredienti normali a quelli rigogliosi, senza il bonus di padronanza. I Banchetti miracolosi hanno un prezzo fisso.",
+    "items": "{count, plural, one {# articolo} other {# articoli}}"
   },
   "install": {
     "title": "Tieni Miracle Parade nella schermata Home",

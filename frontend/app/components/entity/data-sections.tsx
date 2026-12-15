@@ -824,7 +824,7 @@ export function OneRowFacts({
   ctx,
   omit = {},
 }: {
-  groups: { key: string; title: string; mentions: DataMention[] }[];
+  groups: { key: string; title: string; href?: string; mentions: DataMention[] }[];
   ctx: DataPartContext;
   omit?: Readonly<Record<string, ReadonlySet<string>>>;
 }) {
@@ -836,7 +836,7 @@ export function OneRowFacts({
       {groups.map((group) => (
         <li key={group.key} className="panel min-w-0 px-4 py-3">
           <h3 className="mb-1 font-display text-lead font-extrabold">
-            <Link href={`/data/${group.key}`} className="link text-ink!">
+            <Link href={group.href ?? `/data/${group.key}`} className="link text-ink!">
               {group.title}
             </Link>
           </h3>

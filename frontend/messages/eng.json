@@ -1003,7 +1003,8 @@
       "recipes": "All Recipes and Ingredients"
     },
     "andMore": "and {count} more",
-    "searchWiki": "Search the whole wiki for “{q}”"
+    "searchWiki": "Search the whole wiki for “{q}”",
+    "spentAt": "Spent at: {place}"
   },
   "detail": {
     "breadcrumb": "Breadcrumb",
@@ -1171,7 +1172,11 @@
     "poolPulls": "What you can pull",
     "poolExchange": "Exchange counter",
     "everyPool": "Every pool in the data table",
-    "forageKind": "Forage kind"
+    "forageKind": "Forage kind",
+    "shopOffer": "<shop></shop>: {price} {currency}",
+    "growsInto": "Grows into",
+    "whereToSpend": "Where to spend it",
+    "setSection": "{set} set"
   },
   "plate": {
     "found": "Found",
@@ -1645,7 +1650,8 @@
     },
     "dishPriceLow": "Lowest sell price",
     "dishPriceHigh": "Highest sell price",
-    "dishPriceNote": "A cooked dish sells for roughly the sum of its ingredients' sell prices, so each dish shows the lowest and highest sum, from normal to Plump ingredients, before the proficiency bonus. Miracle Feasts sell for a fixed price."
+    "dishPriceNote": "A cooked dish sells for roughly the sum of its ingredients' sell prices, so each dish shows the lowest and highest sum, from normal to Plump ingredients, before the proficiency bonus. Miracle Feasts sell for a fixed price.",
+    "items": "{count, plural, one {# item} other {# items}}"
   },
   "install": {
     "title": "Keep Miracle Parade on your home screen",

@@ -755,7 +755,8 @@
       "recipes": "Tất cả công thức và nguyên liệu"
     },
     "andMore": "và {count} nơi khác",
-    "searchWiki": "Tìm “{q}” trên toàn bộ wiki"
+    "searchWiki": "Tìm “{q}” trên toàn bộ wiki",
+    "spentAt": "Dùng tại: {place}"
   },
   "detail": {
     "breadcrumb": "Đường dẫn",
@@ -923,7 +924,11 @@
     "poolPulls": "Những gì bạn có thể nhận",
     "poolExchange": "Quầy đổi",
     "everyPool": "Mọi vòng quay trong bảng dữ liệu",
-    "forageKind": "Loại vật thu thập"
+    "forageKind": "Loại vật thu thập",
+    "shopOffer": "<shop></shop>: {price} {currency}",
+    "growsInto": "Lớn thành",
+    "whereToSpend": "Dùng ở đâu",
+    "setSection": "Bộ {set}"
   },
   "plate": {
     "found": "Đã tìm thấy",
@@ -1397,7 +1402,8 @@
     },
     "dishPriceLow": "Giá bán thấp nhất",
     "dishPriceHigh": "Giá bán cao nhất",
-    "dishPriceNote": "Món ăn đã nấu bán được xấp xỉ tổng giá bán của nguyên liệu, nên mỗi món hiển thị tổng thấp nhất và cao nhất, từ nguyên liệu thường đến Tươi Tốt, chưa tính thưởng thành thạo. Đại Tiệc Kỳ Tích có giá bán cố định."
+    "dishPriceNote": "Món ăn đã nấu bán được xấp xỉ tổng giá bán của nguyên liệu, nên mỗi món hiển thị tổng thấp nhất và cao nhất, từ nguyên liệu thường đến Tươi Tốt, chưa tính thưởng thành thạo. Đại Tiệc Kỳ Tích có giá bán cố định.",
+    "items": "{count, plural, other {# món}}"
   },
   "install": {
     "title": "Đưa Miracle Parade lên màn hình chính",
