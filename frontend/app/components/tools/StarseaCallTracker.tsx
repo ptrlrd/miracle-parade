@@ -9,8 +9,10 @@ import { roundButtonClasses, useAddressState } from "@/app/components/tools/calc
 import { changeLog, setHeld, useTracker } from "@/app/components/tools/starsea-call-store";
 import {
   Button,
+  LeafHeading,
   RuledList,
   RuledRow,
+  Select,
   Tag,
   TextInput,
   UnknownSlip,
@@ -115,11 +117,13 @@ function TickRow({
         >
           {checked && <Check className="size-4" strokeWidth={3.2} aria-hidden />}
         </span>
-        <span className="min-w-0 flex-1">
-          <span className="block leading-tight font-bold">{name}</span>
-          <span className="block text-fine text-muted">{detail}</span>
+        <span className="flex min-w-0 flex-1 flex-col sm:flex-row sm:items-center sm:gap-3">
+          <span className="min-w-0 flex-1">
+            <span className="block leading-tight font-bold">{name}</span>
+            <span className="block text-fine text-muted">{detail}</span>
+          </span>
+          <span className="text-small font-extrabold tabular-nums sm:flex-none sm:text-right">{aside}</span>
         </span>
-        <span className="flex-none text-right text-small font-extrabold tabular-nums">{aside}</span>
       </button>
     </li>
   );
@@ -151,9 +155,7 @@ function PayoutPlanner({
   return (
     <section className="panel flex flex-col gap-3" aria-labelledby={`${uid}-title`}>
       <div>
-        <h2 id={`${uid}-title`} className="font-display text-lead font-extrabold">
-          {t("saving")}
-        </h2>
+        <LeafHeading id={`${uid}-title`} title={t("saving")} tone="starsea" className="mb-1" />
         <p className="text-small text-muted">{t("pick", { currency: pool.currency })}</p>
       </div>
       <label className="flex flex-col gap-1">
@@ -240,16 +242,13 @@ function Collection({ pool, log }: { pool: CallPool; log: CallLog }) {
     <section className="panel flex flex-col gap-3" aria-labelledby={`${uid}-title`}>
       <div>
         <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-          <h2 id={`${uid}-title`} className="font-display text-lead font-extrabold">
-            {t("collection")}
-          </h2>
+          <LeafHeading id={`${uid}-title`} title={t("collection")} tone="starsea" className="mb-1" />
           <p className="text-small font-extrabold tabular-nums">
             {t("ownedCount", { owned: summary.owned, total: pool.pieces.length })}
           </p>
         </div>
         <p className="text-small text-muted">{t("tickHint", { currency: pool.currency })}</p>
       </div>
-      <p className="rounded-ctl bg-note px-3 py-2 text-small font-bold">{t("noOdds")}</p>
       <ul className="flex flex-col gap-1.5">
         {pool.pieces.map((piece) => {
           const owned = log.owned.includes(piece.key);
@@ -342,7 +341,20 @@ export function StarseaCallTracker({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap gap-1.5" role="group" aria-label={t("pools")}>
+      <label className="flex flex-col gap-1 sm:hidden">
+        <span className="font-extrabold">{t("pools")}</span>
+        <Select value={pool.id} onChange={(event) => change(() => event.target.value)}>
+          {pools.map((candidate) => {
+            const calls = tracker.pools[candidate.id]?.calls ?? 0;
+            return (
+              <option key={candidate.id} value={candidate.id}>
+                {calls > 0 ? `${candidate.name} (${format.number(calls)})` : candidate.name}
+              </option>
+            );
+          })}
+        </Select>
+      </label>
+      <div className="flex flex-wrap gap-1.5 max-sm:hidden" role="group" aria-label={t("pools")}>
         {pools.map((candidate) => (
           <button
             key={candidate.id}
@@ -484,6 +496,9 @@ export function StarseaCallTracker({
                 </Button>
                 <p className="text-fine text-muted">{t("counterNote", { calls: GUARANTEE_CALLS })}</p>
               </>
+            )}
+            {pool.kind !== "payout" && (
+              <p className="rounded-ctl bg-note px-3 py-2 text-small font-bold">{t("noOdds")}</p>
             )}
           </div>
 
