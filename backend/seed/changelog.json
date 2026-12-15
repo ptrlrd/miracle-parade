@@ -4,67 +4,11 @@
   "datasets": {
     "site-changes": [
       {
-        "date": "2026-12-16",
+        "date": "2026-12-15",
         "title": {
-          "eng": "Clearer reading pages: a search results page, redeem codes as cards on phones with rewards in your language, a contents rail and question filter on long guides, a Now marker on the calendar, and leaf headings on About, News, Data and the community pages"
-        },
-        "href": "/guides/redeem-codes"
-      },
-      {
-        "date": "2026-12-16",
-        "title": {
-          "eng": "A warmer, cozier look across the site: cream paper pages, drawn icons, articles that state each fact once, and a sign-in card that keeps you on the page when you mark something found"
+          "eng": "A warmer, cozier redesign: cream paper pages with drawn icons, a home page that opens on the current season, wiki pages that lead with the answer, calmer filters, a search results page, copy buttons for redeem codes, and easier reading in every language"
         },
         "href": "/"
-      },
-      {
-        "date": "2026-12-15",
-        "title": {
-          "eng": "Finishing touches: article headings share their page's color, About and API have their own drawings in the menus, long creature names in What's out right now show in full, and small links are easier to tap"
-        },
-        "href": "/tools/catch-now"
-      },
-      {
-        "date": "2026-12-15",
-        "title": {
-          "eng": "Easier reading in every language: the home page names the season in yours, Japanese lines break between phrases, article text sits at a comfortable width, the question helper moved into the top bar on phones, and the overlay pages are translated"
-        },
-        "href": "/"
-      },
-      {
-        "date": "2026-12-15",
-        "title": {
-          "eng": "Calmer directory filters with the main ones up front and a Clear all button, seasons written out on Omni Gallery cards, and What's out right now sorted by what leaves first, grouped by place, with sell prices and a table view"
-        },
-        "href": "/tools/catch-now"
-      },
-      {
-        "date": "2026-12-15",
-        "title": {
-          "eng": "Wiki pages now open with the answer: a neighbor's birthday and loved gifts under the portrait, a recipe as ingredients and result, where and when for fish and bugs, and price, size and how to get for furniture, with a colored infobox and a contents box that follows you down the page"
-        },
-        "href": "/neighbors/isaki"
-      },
-      {
-        "date": "2026-12-15",
-        "title": {
-          "eng": "A new home page that opens on the current season and what comes out only now, with today's reset, birthday, Starsea Call and codes stacked on phones, and a Tools page grouped by what you want to do"
-        },
-        "href": "/"
-      },
-      {
-        "date": "2026-12-15",
-        "title": {
-          "eng": "Warmer colors: pages sit on cream paper with oat panels, the night sky is a deep plum, and season tags no longer look like buttons"
-        },
-        "href": "/"
-      },
-      {
-        "date": "2026-12-15",
-        "title": {
-          "eng": "Every tool and game system now has its own drawn picture in the style of the Browse art, and the night sky is calmer"
-        },
-        "href": "/tools"
       },
       {
         "date": "2026-12-14",
