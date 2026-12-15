@@ -909,7 +909,8 @@
     "tastes": {
       "sweet": "Ngọt",
       "savory": "Mặn"
-    }
+    },
+    "shownInEnglish": "Hiển thị bằng tiếng Anh cho đến khi được dịch."
   },
   "plate": {
     "found": "Đã tìm thấy",

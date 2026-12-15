@@ -2,11 +2,13 @@ import { ModelView } from "./ModelView";
 import { EditTab, HistoryTab } from "@/app/components/contribute/ArticleTabLinks";
 import { backendUrl } from "@/lib/backend";
 import { Fragment, type ReactNode } from "react";
-import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { SpecimenArt } from "@/app/components/art/SpecimenArt";
 import { FoundTag } from "@/app/components/found";
 import { Icon } from "@/app/components/shell/icons";
 import {
+  EnglishNote,
   FieldValue,
   IconTile,
   Rarity,
@@ -187,12 +189,14 @@ export function Infobox({
   groups,
   hasModel = false,
   lead,
+  englishNote,
   className,
 }: {
   entity: Entity;
   groups: InfoGroup[];
   hasModel?: boolean;
   lead?: ReactNode;
+  englishNote?: string;
   className?: string;
 }) {
   const locale = useLocale() as Locale;
@@ -239,6 +243,7 @@ export function Infobox({
               </dl>
             </Fragment>
           ))}
+        {englishNote && <EnglishNote className="mt-2 border-t-2 border-dashed border-panel-edge pt-2">{englishNote}</EnglishNote>}
       </div>
     </aside>
   );
@@ -419,7 +424,7 @@ export function LocalizedField({ field }: { field: Field<Localized> }) {
 export function PreviewBody({ entity }: { entity: Entity }) {
   const locale = useLocale() as Locale;
   const t = useTranslations();
-  const format = useFormatter();
+  const format = useSiteFormatter();
   const birthday = useBirthdayFormat();
   const s = useDetailStrings();
   const type = useTypeLabel(entity);

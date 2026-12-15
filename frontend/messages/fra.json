@@ -909,7 +909,8 @@
     "tastes": {
       "sweet": "Sucré",
       "savory": "Salé"
-    }
+    },
+    "shownInEnglish": "Affiché en anglais en attendant une traduction."
   },
   "plate": {
     "found": "Trouvé",

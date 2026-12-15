@@ -909,7 +909,8 @@
     "tastes": {
       "sweet": "甜",
       "savory": "鹹"
-    }
+    },
+    "shownInEnglish": "尚未翻譯，暫以英文顯示。"
   },
   "plate": {
     "found": "已找到",

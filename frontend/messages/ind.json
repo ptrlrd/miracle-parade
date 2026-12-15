@@ -909,7 +909,8 @@
     "tastes": {
       "sweet": "Manis",
       "savory": "Gurih"
-    }
+    },
+    "shownInEnglish": "Ditampilkan dalam bahasa Inggris sampai diterjemahkan."
   },
   "plate": {
     "found": "Ditemukan",

@@ -1157,7 +1157,8 @@
     "tastes": {
       "sweet": "Sweet",
       "savory": "Savory"
-    }
+    },
+    "shownInEnglish": "Shown in English until it is translated."
   },
   "plate": {
     "found": "Found",

@@ -1089,7 +1089,8 @@
     "tastes": {
       "sweet": "甘い",
       "savory": "しょっぱい"
-    }
+    },
+    "shownInEnglish": "まだ翻訳されていないため、英語で表示しています。"
   },
   "plate": {
     "found": "発見済み",

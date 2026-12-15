@@ -909,7 +909,8 @@
     "tastes": {
       "sweet": "Tatlı",
       "savory": "Tuzlu"
-    }
+    },
+    "shownInEnglish": "Çevrilene kadar İngilizce gösteriliyor."
   },
   "plate": {
     "found": "Bulundu",

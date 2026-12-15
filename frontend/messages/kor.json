@@ -909,7 +909,8 @@
     "tastes": {
       "sweet": "단맛",
       "savory": "짠맛"
-    }
+    },
+    "shownInEnglish": "아직 번역되지 않아 영어로 표시합니다."
   },
   "plate": {
     "found": "발견",

@@ -8,8 +8,9 @@ import {
 import { DataSectionTable } from "@/app/components/data/DataSectionTable";
 import { DataParts, isOneRow, OneRowFacts, type DataPartContext } from "@/app/components/entity/data-sections";
 import { rowRefs, shownTable } from "@/lib/data-view";
-import { useFormatter } from "next-intl";
-import { getFormatter, getLocale, getMessages, getTranslations } from "next-intl/server";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
+import { getLocale, getMessages, getTranslations } from "next-intl/server";
+import { getSiteFormatter } from "@/i18n/server-format";
 import type { Messages } from "@/i18n/messages";
 import { UsedInBlueprints } from "@/app/components/blueprints/UsedInBlueprints";
 import { BiggestCatch } from "@/app/components/entity/BiggestCatch";
@@ -17,7 +18,7 @@ import { BannerArt } from "@/app/components/ui/BannerArt";
 import { SetTryOn } from "./SetTryOn";
 import { FoundToggle } from "@/app/components/found";
 import { MyPlanetToggle } from "@/app/components/planet/MyPlanetToggle";
-import { FieldValue, LeafHeading, Markdown, Rarity, SECTION_CLASS, Tag, UnknownSlip, type LeafTone } from "@/app/components/ui";
+import { FieldValue, InEnglish, LeafHeading, Markdown, Rarity, SECTION_CLASS, Tag, UnknownSlip, type LeafTone } from "@/app/components/ui";
 import { cn } from "@/lib/cn";
 import { artSource } from "@/lib/placeholder-art";
 import { entityPart, FactStrip, Formula, LovesRow, type Fact, type FormulaPart } from "./lead-blocks";
@@ -34,7 +35,7 @@ import { KIND_SEGMENT } from "@/lib/entity-links";
 import { classHref, creatureClassName, groupByClass, ingredientClasses } from "@/lib/creature-class";
 import { rarityTier } from "@/lib/rarity";
 const COOKING_TABLE = "cooking";
-import { localize } from "@/lib/localize";
+import { inEnglish, localize } from "@/lib/localize";
 import { parseStarPrices, STAR_PRICES } from "@/lib/profit";
 import { DOUGH_ICON } from "@/lib/site";
 import { buyTotal, setPage } from "@/lib/sets";
@@ -180,7 +181,7 @@ function Price({ field }: { field: Field<number> }) {
 }
 
 function SellPrice({ field }: { field: Field<number> }) {
-  const format = useFormatter();
+  const format = useSiteFormatter();
   return <Value field={field}>{(value) => <Dough amount={format.number(value)} />}</Value>;
 }
 
@@ -363,7 +364,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
     getLocale(),
     getMessages(),
     getTranslations(),
-    getFormatter(),
+    getSiteFormatter(),
     getBacklinks(refOf(entity)),
     getSiblings(entity),
   ]);
@@ -371,6 +372,13 @@ export async function EntityView({ entity }: { entity: Entity }) {
   const name = localize(entity.name, locale);
   const description = localize(entity.description, locale);
   const notes = localize(entity.notes, locale);
+  const english = (text: Parameters<typeof inEnglish>[0]) => inEnglish(text, locale as Locale);
+  const inEnglishNote = t("detail.shownInEnglish");
+  const asWritten = (text: Parameters<typeof inEnglish>[0], body: ReactNode) => (
+    <InEnglish shown={english(text)} note={inEnglishNote}>
+      {body}
+    </InEnglish>
+  );
 
   const linked = (relation: BacklinkRelation): Entity[] =>
     backlinks.find((group) => group.relation === relation)?.entities ?? [];
@@ -411,12 +419,15 @@ export async function EntityView({ entity }: { entity: Entity }) {
           href={row.href}
           target="_blank"
           rel="noopener nofollow"
+          lang={english(row.value) ? "en" : undefined}
           className="link whitespace-pre-line"
         >
           {localize(row.value, locale)}
         </a>
       ) : (
-        <span className="whitespace-pre-line">{localize(row.value, locale)}</span>
+        <span lang={english(row.value) ? "en" : undefined} className="whitespace-pre-line">
+          {localize(row.value, locale)}
+        </span>
       ),
     })),
     ...(entity.addedInPatch
@@ -1765,7 +1776,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
         id: "notes",
         title: s.notes,
         tone: KIND_SEGMENT[entity.kind],
-        body: <Markdown>{written.intro}</Markdown>,
+        body: asWritten(entity.notes, <Markdown>{written.intro}</Markdown>),
       });
     }
     const taken = new Set(sections.map((section) => section.id));
@@ -1777,7 +1788,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
         id,
         title: section.title,
         tone: KIND_SEGMENT[entity.kind],
-        body: section.body ? <Markdown>{section.body}</Markdown> : null,
+        body: section.body ? asWritten(entity.notes, <Markdown>{section.body}</Markdown>) : null,
       });
     }
   }
@@ -1822,6 +1833,11 @@ export async function EntityView({ entity }: { entity: Entity }) {
               entity={entity}
               groups={infoGroups}
               lead={infoLead}
+              englishNote={
+                (entity.extra ?? []).some((row) => english(row.label) || english(row.value))
+                  ? inEnglishNote
+                  : undefined
+              }
               hasModel={(await getModelIndex()).has(entity.id)}
               className="max-lg:order-2"
             />
@@ -1842,7 +1858,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
                 </Fragment>
               ))}
             </Para>
-            {description && <Para>{description}</Para>}
+            {description && asWritten(entity.description, <Para>{description}</Para>)}
             {hasUnknown && <UnknownNote />}
           </div>
 
