@@ -6,7 +6,7 @@ import { GuideCard } from "@/app/components/guides/GuideCard";
 import { PageData } from "@/app/components/server/PageData";
 import { Icon } from "@/app/components/shell/icons";
 import { ToolCard } from "@/app/components/tools/ToolCard";
-import { buttonClasses, LeafHeading, SectionMark, TONE_CLASS } from "@/app/components/ui";
+import { buttonClasses, LeafHeading, TONE_CLASS } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { getEntity, listGuides } from "@/lib/api";
@@ -22,6 +22,7 @@ import {
   type SectionLink,
 } from "@/lib/systems";
 import { toolLink } from "@/lib/tool-links";
+import { TitleMark } from "@/app/components/icons/ArtMark";
 
 type Props = PageProps<"/[locale]/systems/[slug]">;
 
@@ -89,7 +90,7 @@ export default async function SystemPage({ params }: Props) {
             </Link>
           </p>
           <div className="mt-1 flex items-center gap-2.5">
-            <SectionMark tone={system.tone} className="size-7 sm:size-8" />
+            <TitleMark name={system.art} />
             <h1>{t(`systems.items.${system.slug}.name`)}</h1>
           </div>
           <p className="mt-2 max-w-[68ch] text-small sm:text-base">

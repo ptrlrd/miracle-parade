@@ -164,6 +164,19 @@ describe("token contrast (WCAG AA)", () => {
     [["--action-bright", "--highlight"], ["--bar"]],
     [["--action-deep-press"], ["--sheet", "--paper", "--panel"]],
     [["--hour-on"], ["--sheet", "--panel-edge"]],
+    [
+      ["--art-line"],
+      [
+        "--art-tile-mustard",
+        "--art-tile-olive",
+        "--art-tile-sage",
+        "--art-tile-moss",
+        "--art-tile-slate",
+        "--art-tile-tan",
+        "--art-tile-lilac",
+        "--art-tile-rose",
+      ],
+    ],
   ];
 
   it("the browser bar color matches --bar", () => {

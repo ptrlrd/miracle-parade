@@ -289,13 +289,13 @@ The **leaf marker** (`leaf-mark` utility, `SectionMark`) is the site's heading g
 
 ### Navigation
 - **Bar:** slate, hanging, rounded bottom corners; current pill green.
-- **Phone tab bar:** slate, five sections, current tab green. Its glyphs move to the custom icon family.
+- **Phone tab bar:** slate, five sections, current tab green. Each tab shows its section's Browse art at 32px.
 
 ### LeafHeading
 A heading with the leaf marker; `panel` variant for panels, `article` variant on a dotted rule. The leaf takes the section hue, or gold for `action`. It takes no icon.
 
 ### Title marks and the icon family
-Page titles carry the leaf in their section tone (`SectionMark`). Tool cards, the phone tab bar and page titles that need a picture get a glyph from one custom-drawn family in the style of the home Browse art (soft filled shapes, one warm ink line, a pastel ground), never a stock glyph in a pastel square.
+Page titles, tool cards, system cards, the home Tools row and the phone tab bar carry a picture from one family, never a stock glyph in a pastel square. A section that has Browse art uses it (`SectionArt`, served from the CDN). Everything else uses a drawing from `app/components/icons/drawn.tsx`, drawn to match: a 48-unit grid, filled shapes in the `--art-*` colors, one warm ink outline (`--art-line`, 2.25 units, round joins), a small four-point sparkle, on a squircle tile in one of eight muted Browse tones (`--art-tile-*`, 28% radius, a soft inner lip). `ArtMark` picks the right one; `TitleMark` is the 40-44px size beside an h1. The art keeps its colors in both themes, as the Browse art does. Each name means one thing: a tool and its game system may share a drawing, unrelated pages never do. The leaf (`SectionMark`) stays for headings and list rows.
 
 ### Infobox
 Section-colored band and border, the art on a solid pastel tile, grouped label and value rows.

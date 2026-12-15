@@ -27,9 +27,10 @@ import { ChangeList, Icon } from "@/app/components/shell";
 import SiteChangeList from "@/app/components/shell/SiteChangeList";
 import { COMMUNITY_NAV, DATABASE_NAV } from "@/app/components/shell/nav";
 import { SectionArt } from "@/app/components/shell/SectionArt";
+import { ArtMark } from "@/app/components/icons/ArtMark";
 import { IconTile, LeafHeading } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
-import { MOBAI_ICON_URL, SEASON_GUIDE } from "@/lib/site";
+import { SEASON_GUIDE } from "@/lib/site";
 import { TOOL_LINKS } from "@/lib/tool-links";
 import {
   getGuide,
@@ -86,19 +87,11 @@ const RECENT_CHANGES = 5;
 const PEOPLE_SHOWN = 12;
 const PHONE_CODES = 3;
 const DESK_POOLS = 4;
-const TOOL_TILES = [
-  "bg-tile-blue",
-  "bg-tile-plum",
-  "bg-tile-green",
-  "bg-tile-coral",
-  "bg-tile-pink",
-  "bg-tile-yellow",
-] as const;
 const TOOLS_FIRST = ["dailies", "flowers", "gifts", "discord", "catch", "studio", "planner", "neighborPlanner"];
 const HOME_TOOLS = [
   ...TOOLS_FIRST.flatMap((key) => TOOL_LINKS.filter((tool) => tool.key === key)),
   ...TOOL_LINKS.filter((tool) => !TOOLS_FIRST.includes(tool.key)),
-].map((tool, at) => ({ ...tool, tile: TOOL_TILES[at % TOOL_TILES.length] }));
+];
 
 const appGrid =
   "grid grid-cols-4 gap-x-3 gap-y-[1.1rem] sm:grid-cols-6 sm:gap-y-6 lg:grid-cols-8";
@@ -500,28 +493,10 @@ export default async function HomePage() {
                 )}
               >
                 <Link href={tool.href} className={appLink}>
-                  <span
-                    className={cn(
-                      appArt,
-                      tool.tile,
-                      "on-sheet flex flex-none items-center justify-center text-ink motion-safe:transition-transform motion-safe:duration-150 group-hover/app:-translate-y-0.5",
-                    )}
-                  >
-                    {tool.key === "discord" ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={MOBAI_ICON_URL}
-                        alt=""
-                        width={100}
-                        height={100}
-                        loading="lazy"
-                        decoding="async"
-                        className="size-14 object-contain"
-                      />
-                    ) : (
-                      <tool.icon aria-hidden className="size-8" strokeWidth={2} />
-                    )}
-                  </span>
+                  <ArtMark
+                    name={tool.art}
+                    className={cn(appArt, "motion-safe:transition-transform motion-safe:duration-150 group-hover/app:-translate-y-0.5")}
+                  />
                   <span className={appLabel}>{t(`toolsPage.items.${tool.key}.title`)}</span>
                 </Link>
               </li>

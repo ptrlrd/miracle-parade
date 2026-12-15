@@ -1,6 +1,6 @@
 import { Tag } from "@/app/components/ui";
+import { ArtMark } from "@/app/components/icons/ArtMark";
 import { Link } from "@/i18n/navigation";
-import { MOBAI_ICON_URL } from "@/lib/site";
 import type { ToolLink } from "@/lib/tool-links";
 
 export function ToolCard({
@@ -17,20 +17,12 @@ export function ToolCard({
   return (
     <Link
       href={tool.href}
-      className="panel flex h-full items-start gap-3 transition-transform duration-150 hover:-translate-y-0.5"
+      className="group/tool panel flex h-full items-start gap-3 transition-transform duration-150 hover:-translate-y-0.5"
     >
-      {tool.key === "discord" && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={MOBAI_ICON_URL}
-          alt=""
-          width={100}
-          height={100}
-          loading="lazy"
-          decoding="async"
-          className="size-8 flex-none object-contain"
-        />
-      )}
+      <ArtMark
+        name={tool.art}
+        className="size-12 motion-safe:transition-transform motion-safe:duration-150 group-hover/tool:-rotate-3"
+      />
       <span className="min-w-0">
         <span className="block font-display text-lead font-extrabold text-ink">{title}</span>
         {label && <Tag className="mt-1">{label}</Tag>}

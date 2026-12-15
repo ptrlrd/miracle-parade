@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { DailyTracker } from "@/app/components/daily/DailyTracker";
-import { SectionMark } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
 import { PageData } from "@/app/components/server/PageData";
+import { TitleMark } from "@/app/components/icons/ArtMark";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("daily");
@@ -29,7 +29,7 @@ export default async function DailiesPage() {
             </Link>
           </p>
           <div className="mt-1 flex items-center gap-2.5">
-            <SectionMark tone="action" className="size-7 sm:size-8" />
+            <TitleMark name="checklist" />
             <h1>{t("daily.title")}</h1>
           </div>
           <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("daily.lead")}</p>

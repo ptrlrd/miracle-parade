@@ -7,7 +7,7 @@ import {
   type VoyageThing,
   type VoyageZone,
 } from "@/app/components/tools/VoyageGuide";
-import { SectionMark, Tag } from "@/app/components/ui";
+import { Tag } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { resolveRefs } from "@/lib/api";
@@ -18,6 +18,7 @@ import { localize } from "@/lib/localize";
 import { artSource } from "@/lib/placeholder-art";
 import { pageMetadata } from "@/lib/seo";
 import type { Entity, EntityKind, Localized } from "@/types/game-data";
+import { TitleMark } from "@/app/components/icons/ArtMark";
 
 const SKILL_FOR_KIND: Record<string, string> = {
   Ore: "mining",
@@ -175,10 +176,7 @@ export default async function StarseaVoyagePage() {
             </Link>
           </p>
           <div className="mt-1 flex items-center gap-2.5">
-            <SectionMark
-              tone="starsea"
-              className="size-7 sm:size-8"
-            />
+            <TitleMark name="boat" />
             <h1>{t("voyage.title")}</h1>
             <Tag>{t("toolsPage.items.voyage.label")}</Tag>
           </div>

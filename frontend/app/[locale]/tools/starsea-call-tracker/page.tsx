@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { PageData } from "@/app/components/server/PageData";
 import { StarseaCallTracker } from "@/app/components/tools/StarseaCallTracker";
-import { SectionMark } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { getStarseaCallData } from "@/lib/calculator-data";
 import { pageMetadata } from "@/lib/seo";
+import { TitleMark } from "@/app/components/icons/ArtMark";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("starseaCall");
@@ -37,7 +37,7 @@ export default async function StarseaCallTrackerPage() {
             </Link>
           </p>
           <div className="mt-1 flex items-center gap-2.5">
-            <SectionMark tone="starsea" className="size-7 sm:size-8" />
+            <TitleMark name="wish" />
             <h1>{t("starseaCall.title")}</h1>
           </div>
           <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("starseaCall.lead")}</p>

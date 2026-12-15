@@ -10,6 +10,7 @@ import { artSource } from "@/lib/placeholder-art";
 import { SEASONS, type Critter, type Neighbor, type Season } from "@/types/game-data";
 import { pageMetadata } from "@/lib/seo";
 import { PageData } from "@/app/components/server/PageData";
+import { TitleMark } from "@/app/components/icons/ArtMark";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations();
@@ -59,7 +60,10 @@ export default async function CalendarPage() {
       />
       <div className="sheet p-4 sm:p-[1.625rem]">
         <header className="max-w-[68ch]">
-          <h1>{t("nav.calendar")}</h1>
+          <div className="flex items-center gap-2.5">
+            <TitleMark name="calendar" />
+            <h1>{t("nav.calendar")}</h1>
+          </div>
           <p className="mt-3 text-lead">{t("calendar.lead")}</p>
         </header>
 

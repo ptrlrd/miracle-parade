@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { PageData } from "@/app/components/server/PageData";
 import { CodeBoard } from "@/app/components/tools/CodeBoard";
-import { SectionMark } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
+import { TitleMark } from "@/app/components/icons/ArtMark";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("codeBoard");
@@ -31,7 +31,7 @@ export default async function CodeBoardPage() {
             </Link>
           </p>
           <div className="mt-1 flex items-center gap-2.5">
-            <SectionMark tone="neighbors" className="size-7 sm:size-8" />
+            <TitleMark name="megaphone" />
             <h1>{t("codeBoard.title")}</h1>
           </div>
           <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("codeBoard.lead")}</p>

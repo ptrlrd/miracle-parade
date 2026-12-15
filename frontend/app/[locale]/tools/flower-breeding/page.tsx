@@ -4,7 +4,7 @@ import {
   FlowerBreeder,
   type FlowerSpeciesView,
 } from "@/app/components/tools/FlowerBreeder";
-import { LeafHeading, SectionMark } from "@/app/components/ui";
+import { LeafHeading } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { resolveRefs } from "@/lib/api";
@@ -17,6 +17,7 @@ import { faqPageData } from "@/lib/markdown";
 import { jsonLd, pageMetadata } from "@/lib/seo";
 import { ENTITY_KINDS, type Entity, type EntityKind, type EntityRef } from "@/types/game-data";
 import { PageData } from "@/app/components/server/PageData";
+import { TitleMark } from "@/app/components/icons/ArtMark";
 
 const HOW = ["same", "plant", "water", "helper", "bud", "revert"] as const;
 const QUESTIONS = ["random", "limit", "pairs", "odds"] as const;
@@ -100,7 +101,7 @@ export default async function FlowerBreedingPage() {
             </Link>
           </p>
           <div className="mt-1 flex items-center gap-2.5">
-            <SectionMark tone="action" className="size-7 sm:size-8" />
+            <TitleMark name="flower" />
             <h1>{t("flowers.title")}</h1>
           </div>
           <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("flowers.lead")}</p>

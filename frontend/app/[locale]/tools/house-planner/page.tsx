@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { PageData } from "@/app/components/server/PageData";
 import { HousePlanner } from "@/app/components/tools/HousePlanner";
-import { SectionMark } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { getHouseNames, getPlannerPieces } from "@/lib/planner-furniture";
 import { pageMetadata } from "@/lib/seo";
+import { TitleMark } from "@/app/components/icons/ArtMark";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("planner");
@@ -37,7 +37,7 @@ export default async function HousePlannerPage() {
             </Link>
           </p>
           <div className="mt-1 flex items-center gap-2.5">
-            <SectionMark tone="furniture" className="size-7 sm:size-8" />
+            <TitleMark name="cottage" />
             <h1>{t("planner.title")}</h1>
           </div>
           <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("planner.lead")}</p>

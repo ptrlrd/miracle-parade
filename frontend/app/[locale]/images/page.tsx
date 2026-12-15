@@ -4,7 +4,7 @@ import { Download } from "lucide-react";
 import { EmojiGrid } from "@/app/components/images/EmojiGrid";
 import { IconGroup } from "@/app/components/images/IconGroup";
 import { PageData } from "@/app/components/server/PageData";
-import { SectionMark, buttonClasses } from "@/app/components/ui";
+import { buttonClasses } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { listEntities } from "@/lib/api";
@@ -19,6 +19,7 @@ import {
 } from "@/lib/image-gallery";
 import { localize } from "@/lib/localize";
 import { pageMetadata } from "@/lib/seo";
+import { TitleMark } from "@/app/components/icons/ArtMark";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("images");
@@ -66,10 +67,7 @@ export default async function ImagesPage() {
       <div className="sheet section-starsea flex flex-col gap-6 p-3.5 sm:p-[1.625rem]">
         <header>
           <div className="flex items-center gap-2.5">
-            <SectionMark
-              tone="starsea"
-              className="size-7 sm:size-8"
-            />
+            <TitleMark name="images" />
             <h1>{t("title")}</h1>
           </div>
           <p className="mt-2 max-w-[68ch] text-small sm:text-base">

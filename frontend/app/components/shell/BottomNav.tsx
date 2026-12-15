@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { UNCOLLECTED_SEGMENTS } from "@/lib/entity-links";
-import { Icon } from "./icons";
+import { SectionArt } from "./SectionArt";
 import { DATABASE_NAV, isActive } from "./nav";
 import { useShellStrings } from "./strings";
 
@@ -24,11 +24,11 @@ function Tabs({ pathname }: { pathname: string | null }) {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "flex h-[3.25rem] w-full flex-col items-center justify-center gap-0.5 rounded-ctl px-0.5 text-center font-display text-micro leading-[1.05] font-extrabold -outline-offset-2 transition-colors duration-150",
+                    "flex h-[3.5rem] w-full flex-col items-center justify-center gap-0.5 rounded-ctl px-0.5 text-center font-display text-micro leading-[1.05] font-extrabold -outline-offset-2 transition-colors duration-150",
                     active ? "bg-action text-action-ink" : "text-ink",
                   )}
                 >
-                  <Icon name={item.key} className="size-[1.375rem]" />
+                  <SectionArt section={item.key} className="size-8 rounded-[0.5625rem]" />
                   <span className="line-clamp-1 max-w-full break-all">{t(item.key)}</span>
                 </Link>
               </li>

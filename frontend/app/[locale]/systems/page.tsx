@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { PageData } from "@/app/components/server/PageData";
-import { SectionMark } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { listGuides } from "@/lib/api";
 import { listDataTables } from "@/lib/data-tables";
 import { pageMetadata } from "@/lib/seo";
 import { inListedOrder, loadedOrNone, SYSTEMS } from "@/lib/systems";
+import { ArtMark, TitleMark } from "@/app/components/icons/ArtMark";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations();
@@ -30,7 +30,7 @@ export default async function SystemsPage() {
       <div className="sheet section-starsea flex flex-col gap-5 p-3.5 sm:p-[1.625rem]">
         <header>
           <div className="flex items-center gap-2.5">
-            <SectionMark tone="starsea" className="size-7 sm:size-8" />
+            <TitleMark name="systems" />
             <h1>{t("nav.systems")}</h1>
           </div>
           <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("systems.lead")}</p>
@@ -48,8 +48,12 @@ export default async function SystemsPage() {
               <li key={system.slug}>
                 <Link
                   href={`/systems/${system.slug}`}
-                  className="panel flex h-full items-start gap-3 transition-transform duration-150 hover:-translate-y-0.5"
+                  className="group/system panel flex h-full items-start gap-3 transition-transform duration-150 hover:-translate-y-0.5"
                 >
+                  <ArtMark
+                    name={system.art}
+                    className="size-12 motion-safe:transition-transform motion-safe:duration-150 group-hover/system:-rotate-3"
+                  />
                   <span className="min-w-0">
                     <span className="block font-display text-lead font-extrabold text-ink">
                       {t(`systems.items.${system.slug}.name`)}

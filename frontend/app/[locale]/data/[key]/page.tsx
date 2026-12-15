@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ArborGlance } from "@/app/components/data/ArborGlance";
 import { DataSectionTable } from "@/app/components/data/DataSectionTable";
-import { LeafHeading, SectionMark } from "@/app/components/ui";
+import { LeafHeading } from "@/app/components/ui";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { getGuide, listEntities } from "@/lib/api";
@@ -26,6 +26,7 @@ import {
 import { buildTimeSlugs, PUBLIC_API_URL, TABLE_GUIDES } from "@/lib/site";
 import { systemsForTable } from "@/lib/systems";
 import { ENTITY_KINDS, type Entity } from "@/types/game-data";
+import { TitleMark } from "@/app/components/icons/ArtMark";
 
 type Props = PageProps<"/[locale]/data/[key]">;
 
@@ -133,7 +134,7 @@ export default async function DataTablePage({ params }: Props) {
             </Link>
           </p>
           <div className="mt-1 flex items-center gap-2.5">
-            <SectionMark tone="starsea" className="size-7 sm:size-8" />
+            <TitleMark name="data" />
             <h1>{name}</h1>
           </div>
           {intro && <p className="mt-2 max-w-[68ch] text-small sm:text-base">{intro}</p>}

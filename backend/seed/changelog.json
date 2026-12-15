@@ -4,6 +4,13 @@
   "datasets": {
     "site-changes": [
       {
+        "date": "2026-12-15",
+        "title": {
+          "eng": "Every tool and game system now has its own drawn picture in the style of the Browse art, and the night sky is calmer"
+        },
+        "href": "/tools"
+      },
+      {
         "date": "2026-12-14",
         "title": {
           "eng": "The Event clock now has a timeline of every current and upcoming event, with dates, rewards and countdowns"
