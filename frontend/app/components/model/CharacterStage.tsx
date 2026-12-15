@@ -8,14 +8,20 @@ import { cn } from "@/lib/cn";
 import { StageNote } from "./ModelCanvas";
 import type { CharacterScene } from "./character-scene";
 
+const DRESS_TIMEOUT = 30_000;
+
 export function CharacterStage({
   look,
   label,
   className,
+  dressedOnly = false,
+  onUnavailable,
 }: {
   look: Look;
   label: string;
   className?: string;
+  dressedOnly?: boolean;
+  onUnavailable?: () => void;
 }) {
   const t = useTranslations("model");
   const source = useCharacterManifest();
@@ -24,6 +30,7 @@ export function CharacterStage({
   const [scene, setScene] = useState<CharacterScene | null>(null);
   const [failed, setFailed] = useState(false);
   const [missing, setMissing] = useState(0);
+  const [dressedKey, setDressedKey] = useState<string | null>(null);
 
   useEffect(() => {
     const element = host.current;
@@ -55,28 +62,52 @@ export function CharacterStage({
   useEffect(() => {
     if (!scene || !outfit) return;
     let stopped = false;
-    void scene.show(outfit).then((lost) => {
-      if (!stopped) setMissing(lost);
-    });
+    scene
+      .show(outfit)
+      .then((lost) => {
+        if (stopped) return;
+        setMissing(lost);
+        if (dressedOnly && outfit.worn.length > 0 && lost >= outfit.worn.length) setFailed(true);
+        else setDressedKey(lookKey);
+      })
+      .catch(() => {
+        if (!stopped && dressedOnly) setFailed(true);
+      });
     return () => {
       stopped = true;
     };
-  }, [scene, outfit]);
+  }, [scene, outfit, lookKey, dressedOnly]);
 
+  const dressed = !dressedOnly || (scene !== null && dressedKey === lookKey);
   const unavailable = failed || source.status === "missing";
+
+  useEffect(() => {
+    if (!dressedOnly || dressed || unavailable) return;
+    const timer = window.setTimeout(() => setFailed(true), DRESS_TIMEOUT);
+    return () => window.clearTimeout(timer);
+  }, [dressedOnly, dressed, unavailable]);
+
+  useEffect(() => {
+    if (unavailable) onUnavailable?.();
+  }, [unavailable, onUnavailable]);
   return (
     <div
       ref={host}
       role="img"
       aria-label={label}
-      aria-busy={!unavailable && !scene}
-      title={scene ? t("hint") : undefined}
-      className={cn("relative w-full overflow-hidden", className)}
+      aria-busy={!unavailable && !dressed}
+      title={scene && dressed ? t("hint") : undefined}
+      className={cn(
+        "relative w-full overflow-hidden",
+        dressedOnly && "[&>canvas]:transition-opacity [&>canvas]:duration-300 motion-reduce:[&>canvas]:transition-none",
+        dressedOnly && !dressed && "[&>canvas]:opacity-0",
+        className,
+      )}
     >
       {unavailable ? (
         <StageNote>{t("unavailable")}</StageNote>
-      ) : !scene ? (
-        <StageNote>{t("loading")}</StageNote>
+      ) : !scene || !dressed ? (
+        <StageNote progress={dressedOnly}>{t("loading")}</StageNote>
       ) : (
         missing > 0 && (
           <p

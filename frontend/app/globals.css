@@ -1209,6 +1209,26 @@ html.ask-open-phone body {
   }
 }
 
+@keyframes stage-progress {
+  from {
+    left: -33%;
+  }
+  to {
+    left: 100%;
+  }
+}
+
+.stage-progress {
+  animation: stage-progress 1.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-progress {
+    left: 33%;
+    animation: none !important;
+  }
+}
+
 @keyframes ask-dot {
   0%,
   60%,
