@@ -781,9 +781,9 @@ export function DataParts({
         );
       })}
       {cut.length > 0 && (
-        <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-fine">
+        <p className="mt-1 flex flex-wrap gap-x-4 text-fine">
           {cut.map((table) => (
-            <Link key={table.key} href={`/data/${table.key}`} className="link">
+            <Link key={table.key} href={`/data/${table.key}`} className="link py-1">
               {tables.length > 1 ? localize(table.title, ctx.locale) : more(table)}
             </Link>
           ))}

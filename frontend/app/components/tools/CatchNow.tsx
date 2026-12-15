@@ -6,7 +6,7 @@ import { ViewToggle } from "@/app/components/browse/ViewToggle";
 import type { BrowseViewMode } from "@/app/components/browse/types";
 import { ConditionControls, usePlanetConditions } from "@/app/components/home/conditions";
 import { hourLabel, type TodayEntry } from "@/app/components/home/today";
-import { IconTile, LeafHeading, MarkGlyph, Select, Tag, chipClasses } from "@/app/components/ui";
+import { Button, IconTile, LeafHeading, MarkGlyph, Select, Tag, chipClasses } from "@/app/components/ui";
 import { HTML_LANG } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import {
@@ -116,15 +116,15 @@ export function CatchNow({ entries }: { entries: TodayEntry[] }) {
     <li key={entry.art.id} className="min-w-0">
       <Link
         href={entityHref(entry)}
-        className="panel flex h-full items-center gap-3 transition-transform duration-150 hover:-translate-y-0.5"
+        className="panel flex h-full items-center gap-3 motion-safe:transition-transform motion-safe:duration-150 motion-safe:hover:-translate-y-0.5"
       >
         <IconTile entity={entry.art} size="lg" />
         <span className="min-w-0 flex-1">
-          <span className="flex items-baseline justify-between gap-2">
-            <span className="truncate font-display text-lead font-extrabold text-ink">
+          <span className="flex items-start justify-between gap-2">
+            <span className="line-clamp-2 font-display text-lead leading-tight font-extrabold text-balance text-ink">
               {entry.name}
             </span>
-            <span className="shrink-0 text-small">
+            <span className="shrink-0 pt-0.5 text-small">
               <Price value={entry.price} format={numbers} />
             </span>
           </span>
@@ -208,7 +208,21 @@ export function CatchNow({ entries }: { entries: TodayEntry[] }) {
         {conditions === null ? (
           <p className="text-small text-muted">{t("home.loading")}</p>
         ) : shown.length === 0 ? (
-          <p className="text-small">{c("none")}</p>
+          <div className="panel flex flex-col items-start gap-2 py-6">
+            <p className="max-w-measure">{c("none")}</p>
+            {(group !== null || place !== ANYWHERE) && (
+              <Button
+                variant="primary"
+                className="mt-2"
+                onClick={() => {
+                  setGroup(null);
+                  setPlace(ANYWHERE);
+                }}
+              >
+                {t("browse.clearAll")}
+              </Button>
+            )}
+          </div>
         ) : view === "list" ? (
           <div className="overflow-x-auto rounded-ctl">
             <table className="wiki-table">

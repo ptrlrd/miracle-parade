@@ -151,7 +151,7 @@ export function GiftFinder({ neighbors }: { neighbors: GiftNeighbor[] }) {
                 <IconTile entity={neighbor.art} size="lg" />
                 <div className="min-w-0">
                   <h2 className="text-headline leading-tight">{neighbor.name}</h2>
-                  <Link href={neighbor.href} className="link text-small">
+                  <Link href={neighbor.href} className="link inline-block py-1 text-small">
                     {t("openPage", { name: neighbor.name })}
                   </Link>
                 </div>

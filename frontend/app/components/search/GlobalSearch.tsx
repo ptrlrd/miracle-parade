@@ -460,7 +460,7 @@ function SearchDialog({ request, onClose }: { request: SearchRequest; onClose: (
         )}
       >
         <div className="m-2.5 mb-1 flex items-center gap-2 rounded-full border-2 border-line bg-paper py-1 pr-1.5 pl-4 transition-colors duration-150 has-[input:focus-visible]:border-ink">
-          <Icon name="search" className={cn("text-ink", loading && "animate-pulse")} />
+          <Icon name="search" className={cn("text-ink", loading && "motion-safe:animate-pulse")} />
           <input
             ref={inputRef}
             type="text"

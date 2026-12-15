@@ -213,7 +213,7 @@ export function GridSkeleton({ count = 6 }: { count?: number }) {
   return (
     <ul aria-hidden className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
       {Array.from({ length: count }, (_, at) => (
-        <li key={at} className="tile flex animate-pulse flex-col gap-2 p-2">
+        <li key={at} className="tile flex motion-safe:animate-pulse flex-col gap-2 p-2">
           <span className="aspect-square w-full rounded-ctl bg-panel-edge" />
           <span className="h-4 w-4/5 rounded-full bg-panel-edge" />
           <span className="h-3.5 w-1/2 rounded-full bg-panel-edge" />
@@ -227,7 +227,7 @@ export function RowSkeleton({ count = 3 }: { count?: number }) {
   return (
     <ul aria-hidden className="grid gap-2.5 lg:grid-cols-3">
       {Array.from({ length: count }, (_, at) => (
-        <li key={at} className="tile flex animate-pulse items-center gap-3 p-3">
+        <li key={at} className="tile flex motion-safe:animate-pulse items-center gap-3 p-3">
           <span className="size-12 flex-none rounded-[0.875rem] bg-panel-edge" />
           <span className="flex flex-1 flex-col gap-2">
             <span className="h-4 w-2/3 rounded-full bg-panel-edge" />

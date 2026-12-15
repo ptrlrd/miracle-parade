@@ -506,7 +506,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
         {
           id: "meet",
           title: s.acquisition.neighbor,
-          tone: "gallery",
+          tone: "neighbors",
           body: (
             <Para>
               <LocalizedField field={entity.unlock} />
@@ -634,7 +634,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
         sections.push({
           id: "when",
           title: s.whenTitle,
-          tone: "starsea",
+          tone: "gallery",
           body: rules.map((rule, index) => (
             <div key={index} className={index > 0 ? "mt-5 border-t-4 border-dotted border-line pt-4" : undefined}>
               {rules.length > 1 && rule.planetoids.length > 0 && (
@@ -1728,7 +1728,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
       sections.push({
         id: `data-${key}`,
         title: tableTitle(key, parts),
-        tone: "starsea",
+        tone: KIND_SEGMENT[entity.kind],
         body: <DataParts mentions={parts} ctx={ctx} more={() => t("data.seeTable")} />,
       });
     }
@@ -1747,7 +1747,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
       sections.push({
         id: "notes",
         title: s.notes,
-        tone: "action",
+        tone: KIND_SEGMENT[entity.kind],
         body: <Markdown>{written.intro}</Markdown>,
       });
     }
@@ -1759,7 +1759,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
       sections.push({
         id,
         title: section.title,
-        tone: "action",
+        tone: KIND_SEGMENT[entity.kind],
         body: section.body ? <Markdown>{section.body}</Markdown> : null,
       });
     }

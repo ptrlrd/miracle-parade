@@ -11,6 +11,7 @@ import { DiscordIcon, Icon, KofiIcon } from "./icons";
 import { isActive, isNew, NAV_GROUPS, NAV_ITEMS } from "./nav";
 import { NewBadge } from "./NewBadge";
 import { SectionArt } from "./SectionArt";
+import { ArtMark } from "@/app/components/icons/ArtMark";
 
 const ROW =
   "flex items-center gap-2.5 rounded-ctl p-1.5 font-display text-base leading-tight font-extrabold text-ink transition-colors duration-150 hover:bg-raise";
@@ -53,8 +54,8 @@ function SiteGroup({ pathname, onOpen }: { pathname: string | null; onOpen: () =
   const site = useTranslations("site");
   const shell = useTranslations("shell");
   const pages = [
-    { href: "/about", icon: "about", label: shell("menuAbout"), tile: "bg-tile-plum" },
-    { href: "/developers", icon: "api", label: shell("menuApi"), tile: "bg-tile-green" },
+    { href: "/about", art: "book", label: shell("menuAbout") },
+    { href: "/developers", art: "code", label: shell("menuApi") },
   ] as const;
   return (
     <li className="min-w-0">
@@ -70,9 +71,7 @@ function SiteGroup({ pathname, onOpen }: { pathname: string | null; onOpen: () =
                 aria-current={active ? "page" : undefined}
                 className={cn(ROW, active && ROW_ACTIVE)}
               >
-                <span className={cn(MARK, page.tile)}>
-                  <Icon name={page.icon} className="size-5" />
-                </span>
+                <ArtMark name={page.art} className="size-10 rounded-[0.75rem]" />
                 <span className="min-w-0">{page.label}</span>
               </Link>
             </li>

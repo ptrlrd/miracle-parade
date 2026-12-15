@@ -19,6 +19,7 @@ import Modal from "./Modal";
 import { isActive, isNew, NAV_ITEMS } from "./nav";
 import { NewBadge } from "./NewBadge";
 import { SectionArt } from "./SectionArt";
+import { ArtMark } from "@/app/components/icons/ArtMark";
 import { useShellStrings } from "./strings";
 
 const APPS = NAV_ITEMS.filter((item) => item.key !== "home");
@@ -32,8 +33,8 @@ const SOCIAL_APPS = {
   YouTube: { icon: YouTubeIcon, tile: "bg-social-youtube text-snow" },
 };
 const PAGES = [
-  { key: "about", href: "/about", icon: "about", label: "menuAbout", tile: "bg-tile-plum" },
-  { key: "api", href: "/developers", icon: "api", label: "menuApi", tile: "bg-tile-green" },
+  { key: "about", href: "/about", art: "book", label: "menuAbout" },
+  { key: "api", href: "/developers", art: "code", label: "menuApi" },
 ] as const;
 const DOCK =
   "inline-flex size-11 items-center justify-center rounded-full text-ink transition-colors duration-150 hover:bg-raise";
@@ -186,15 +187,13 @@ function Menu({ pathname }: { pathname: string | null }) {
                       aria-current={active ? "page" : undefined}
                       className="group/app flex flex-col items-center gap-1.5 rounded-ctl text-center"
                     >
-                      <span
+                      <ArtMark
+                        name={page.art}
                         className={cn(
-                          "flex size-[3.75rem] items-center justify-center rounded-[1.25rem] text-ink shadow-[inset_0_-4px_0_rgb(0_0_0/0.12)] transition-transform duration-150 group-hover/app:-translate-y-0.5",
-                          page.tile,
+                          "size-[3.75rem] rounded-[1.25rem] transition-transform duration-150 group-hover/app:-translate-y-0.5",
                           active && "outline-[3px] outline-offset-2 outline-action-press",
                         )}
-                      >
-                        <Icon name={page.icon} className="size-7" />
-                      </span>
+                      />
                       <span className="line-clamp-2 max-w-full font-display text-fine leading-tight font-extrabold">
                         {shell(page.label)}
                       </span>
@@ -268,7 +267,7 @@ function Menu({ pathname }: { pathname: string | null }) {
                   aria-hidden
                   className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center bg-gradient-to-t from-sheet to-transparent pt-8 pb-0.5"
                 >
-                  <span className="flex size-8 animate-bounce items-center justify-center rounded-full bg-bar text-snow shadow-drop">
+                  <span className="flex size-8 items-center justify-center rounded-full bg-bar text-snow shadow-drop">
                     <Icon name="chevron" className="size-4 rotate-90" />
                   </span>
                 </span>

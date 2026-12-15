@@ -47,7 +47,7 @@ export default async function ToolsPage() {
               <li key={tool.key} className="min-w-0">
                 <Link
                   href={tool.href}
-                  className="group/hero panel flex h-full flex-col gap-2.5 p-3.5! transition-transform duration-150 hover:-translate-y-0.5 sm:gap-3 sm:p-5!"
+                  className="group/hero panel flex h-full flex-col gap-2.5 p-3.5! motion-safe:transition-transform motion-safe:duration-150 motion-safe:hover:-translate-y-0.5 sm:gap-3 sm:p-5!"
                 >
                   <ArtMark
                     name={tool.art}

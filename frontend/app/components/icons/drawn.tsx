@@ -443,6 +443,35 @@ export const DRAWN = {
       </>
     ),
   },
+  book: {
+    tone: "rose",
+    art: (
+      <>
+        <path className="o" d="M5 15v26c6.5-1.6 13-1 19 2 6-3 12.5-3.6 19-2V15" />
+        <path className="w" d="M24 13c-5-3.5-11-4-17-2.5v27c6-1.5 12-1 17 2.5z" />
+        <path className="w" d="M24 13c5-3.5 11-4 17-2.5v27c-6-1.5-12-1-17 2.5z" />
+        <path d="M11 18.5c3.5-.6 6.5-.3 9 1M11 24.5c3.5-.6 6.5-.3 9 1M11 30.5c2.5-.4 4.5-.3 6.5.4M28 19.5c2.5-1.3 5.5-1.6 9-1M28 25.5c2.5-1.3 5.5-1.6 9-1" />
+        <path className="g" d="M33.5 9.5c3.5-3 8-3.2 10.5-.5-1 4.2-5.4 6.2-9.6 5.2-.6-1.6-1-3.2-.9-4.7z" />
+        <path d="M35 13.5c1.8-1.6 3.8-2.6 6-3" />
+        {spark(8, 6, 3.5)}
+      </>
+    ),
+  },
+  code: {
+    tone: "olive",
+    art: (
+      <>
+        <rect className="w" x="5" y="8" width="38" height="31" rx="5" />
+        <path className="u" d="M5 13a5 5 0 0 1 5-5h28a5 5 0 0 1 5 5v3H5z" />
+        <circle className="k" cx="10.5" cy="12" r="1.3" />
+        <circle className="k" cx="15" cy="12" r="1.3" />
+        <circle className="k" cx="19.5" cy="12" r="1.3" />
+        <path className="wide-ish" d="M18 22c-2 0-3 .8-3 2.5V26c0 1-.7 1.7-2 1.7 1.3 0 2 .7 2 1.7v1.5c0 1.7 1 2.5 3 2.5M30 22c2 0 3 .8 3 2.5V26c0 1 .7 1.7 2 1.7-1.3 0-2 .7-2 1.7v1.5c0 1.7-1 2.5-3 2.5" />
+        <circle className="y" cx="24" cy="27.7" r="2.4" />
+        {spark(41, 42, 4)}
+      </>
+    ),
+  },
 } as const satisfies Record<string, { tone: DrawnTone; art: ReactNode }>;
 
 export type DrawnName = keyof typeof DRAWN;
