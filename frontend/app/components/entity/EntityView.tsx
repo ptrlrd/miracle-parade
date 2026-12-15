@@ -31,7 +31,7 @@ import { bannerParts } from "@/lib/banner-tables";
 import { scheduleEnd } from "@/lib/banners";
 import { isletsWithoutRow, rowsWithoutPage, zoneCell, zoneSection } from "@/lib/islets";
 import { BOND_QUESTS_ANCHOR } from "@/lib/item-finder";
-import { KIND_SEGMENT } from "@/lib/entity-links";
+import { entitySegment, inSegment, KIND_SEGMENT, UNFOUND_SEGMENTS } from "@/lib/entity-links";
 import { classHref, creatureClassName, groupByClass, ingredientClasses } from "@/lib/creature-class";
 import { rarityTier } from "@/lib/rarity";
 const COOKING_TABLE = "cooking";
@@ -102,7 +102,8 @@ async function resolveMaterials(list: readonly RecipeMaterial[]): Promise<Materi
 }
 
 async function getSiblings(entity: Entity): Promise<{ prev: Entity | null; next: Entity | null }> {
-  const all: Entity[] = await listEntities(entity.kind);
+  const segment = entitySegment(entity);
+  const all: Entity[] = (await listEntities(entity.kind)).filter((other) => inSegment(segment, other));
   const index = all.findIndex((e) => e.id === entity.id);
   if (index < 0) return { prev: null, next: null };
   return { prev: all[index - 1] ?? null, next: all[index + 1] ?? null };
@@ -128,6 +129,9 @@ interface Section {
   body: ReactNode;
 }
 
+const STARTING_PLANET_ROW = "Starting planet";
+const isStartingPlanet = (entity: Entity) =>
+  (entity.extra ?? []).some((row) => row.label.eng === STARTING_PLANET_ROW);
 const isUnknown = (...fields: Field<unknown>[]) => fields.some((field) => field.value === null);
 const known = <T,>(field: Field<unknown>, row: T): T[] => (field.value === null ? [] : [row]);
 const OBTAINED_ROW = "Obtained from";
@@ -340,6 +344,7 @@ const BOND_QUEST_TABLES = new Set(["bond-levels", "neighbor-requests"]);
 const REQUESTED_KINDS = ["crop", "forage"] as const;
 
 const CRITTER_GROUPS: CritterCategory[] = ["fish", "bug", "critter"];
+const LIVING_PREVIEW = 12;
 
 const RELATION_TONE: Record<Exclude<BacklinkRelation, "partOf">, LeafTone> = {
   containedIn: "items",
@@ -485,11 +490,8 @@ export async function EntityView({ entity }: { entity: Entity }) {
             timeZone: "UTC",
           })
         : null;
-      lead.push(
-        birthday
-          ? t.rich("detail.lead.neighbor", { ...rich, name, date: birthday })
-          : t.rich("detail.lead.neighborPlain", { ...rich, name }),
-      );
+      const npc = entity.role === "npc";
+      lead.push(t.rich(npc ? "detail.lead.npcPlain" : "detail.lead.neighborPlain", { ...rich, name }));
       infoLead = (
         <>
           {birthday && (
@@ -507,14 +509,17 @@ export async function EntityView({ entity }: { entity: Entity }) {
           rows: added,
         },
       ];
-      if (loved.length === 0 || liked.length + disliked.length > 0) {
+      if (!npc && (loved.length === 0 || liked.length + disliked.length > 0)) {
         sections.push({
           id: "gifts",
           title: s.giftsTitle,
           tone: "neighbors",
           body:
             loved.length + liked.length + disliked.length === 0 ? (
-              quiet(s.noGifts)
+              <p className="text-muted">
+                <UnknownSlip className="mr-1.5 align-baseline" />
+                {s.noGifts}
+              </p>
             ) : (
               <>
                 {liked.length > 0 && (
@@ -1549,7 +1554,9 @@ export async function EntityView({ entity }: { entity: Entity }) {
         { key: "forage", title: t("kindsPlural.forage"), entities: linked("foundHere") },
       ].filter((group) => group.entities.length > 0);
       const total = living.reduce((sum, group) => sum + group.entities.length, 0);
-      hasUnknown = isUnknown(entity.unlock);
+      const home = isStartingPlanet(entity);
+      const reachKnown = entity.unlock.value !== null;
+      hasUnknown = !home && !reachKnown;
       const hasBiome = entity.biome !== "unknown";
       if (hasBiome) chips.push(<Tag key="biome">{t(`biome.${entity.biome}`)}</Tag>);
       lead.push(
@@ -1568,6 +1575,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
           rows: [
             { label: s.type, value: <TypeWord entity={entity} /> },
             ...(hasBiome ? [{ label: s.biome, value: t(`biome.${entity.biome}`) }] : []),
+            ...(!home && !reachKnown ? [{ label: s.acquisition.planetoid, value: <UnknownSlip /> }] : []),
             ...added,
           ],
         },
@@ -1576,8 +1584,8 @@ export async function EntityView({ entity }: { entity: Entity }) {
           rows: living.map((group) => ({ label: group.title, value: group.entities.length })),
         },
       ];
-      sections.push(
-        {
+      if (!home && reachKnown) {
+        sections.push({
           id: "reach",
           title: s.acquisition.planetoid,
           tone: "starsea",
@@ -1586,22 +1594,32 @@ export async function EntityView({ entity }: { entity: Entity }) {
               <LocalizedField field={entity.unlock} />
             </Para>
           ),
-        },
-        {
-          id: "lives",
-          title: s.livesTitle,
-          tone: "gallery",
-          body:
-            living.length === 0
-              ? quiet(s.nothingLives)
-              : living.map((group) => (
-                  <Fragment key={group.key}>
-                    <SubHeading count={group.entities.length}>{group.title}</SubHeading>
-                    <RelRow entities={group.entities} />
-                  </Fragment>
-                )),
-        },
-      );
+        });
+      }
+      sections.push({
+        id: "lives",
+        title: s.livesTitle,
+        tone: "gallery",
+        body:
+          living.length === 0
+            ? quiet(s.nothingLives)
+            : living.map((group) => (
+                <Fragment key={group.key}>
+                  <SubHeading count={group.entities.length}>{group.title}</SubHeading>
+                  <RelRow entities={group.entities.slice(0, LIVING_PREVIEW)} />
+                  {group.entities.length > LIVING_PREVIEW && (
+                    <p className="mt-2.5">
+                      <Link
+                        href={`/gallery?planet=${encodeURIComponent(entity.id)}&type=${group.key}`}
+                        className="link inline-flex min-h-11 items-center font-extrabold"
+                      >
+                        {t("detail.seeAllLiving", { count: group.entities.length, group: group.key, place: name })}
+                      </Link>
+                    </p>
+                  )}
+                </Fragment>
+              )),
+      });
       break;
     }
   }
@@ -1831,9 +1849,11 @@ export async function EntityView({ entity }: { entity: Entity }) {
             <div className="mt-2 flex flex-wrap items-center gap-2">
               {chips}
               {entity.kind === "planetoid" ? (
-                <MyPlanetToggle id={entity.id} className="min-h-11 sm:min-h-9" />
+                isStartingPlanet(entity) && <MyPlanetToggle id={entity.id} className="min-h-11 sm:min-h-9" />
               ) : (
-                <FoundToggle variant="pill" id={entity.id} kind={entity.kind} name={name} className="min-h-11 text-small sm:min-h-9" />
+                !UNFOUND_SEGMENTS.includes(entitySegment(entity)) && (
+                  <FoundToggle variant="pill" id={entity.id} kind={entity.kind} name={name} className="min-h-11 text-small sm:min-h-9" />
+                )
               )}
             </div>
             {entity.kind === "critter" && <BiggestCatch creature={entity.id} />}

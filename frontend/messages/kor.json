@@ -605,7 +605,7 @@
     "searchChip": "검색",
     "remove": "필터 제거",
     "showResults": "결과 보기",
-    "emptyTitle": "아직 일치하는 것이 없어요",
+    "emptyTitle": "일치하는 항목 없음",
     "emptyBody": "필터를 하나 빼거나 다른 단어로 검색해 보세요.",
     "nameColumn": "이름",
     "sortedAscending": "오름차순 정렬됨",
@@ -754,7 +754,8 @@
     "metaTitles": {
       "recipes": "전체 레시피와 재료"
     },
-    "andMore": "외 {count}곳"
+    "andMore": "외 {count}곳",
+    "searchWiki": "위키 전체에서 “{q}” 검색"
   },
   "detail": {
     "breadcrumb": "현재 위치",
@@ -896,7 +897,8 @@
       "isletVoyage": "<link>{tool}</link> 가이드로 여행을 계획해 보세요.",
       "sells": "판매가는 {price} {currency}입니다.",
       "set": "{set} 세트에 속합니다.",
-      "lives": "이곳에는 {count, plural, one {생물과 채집 재료 #종이} other {생물과 채집 재료 #종이}} 기록되어 있습니다."
+      "lives": "이곳에는 {count, plural, one {생물과 채집 재료 #종이} other {생물과 채집 재료 #종이}} 기록되어 있습니다.",
+      "npcPlain": "<b>{name}</b>은(는) 당신의 행성에서 만나는 캐릭터입니다."
     },
     "critterNoun": {
       "fish": "물고기",
@@ -915,7 +917,9 @@
       "sweet": "단맛",
       "savory": "짠맛"
     },
-    "shownInEnglish": "아직 번역되지 않아 영어로 표시합니다."
+    "shownInEnglish": "아직 번역되지 않아 영어로 표시합니다.",
+    "npc": "NPC",
+    "seeAllLiving": "{place}의 {group, select, fish {물고기} bug {곤충} critter {동물} other {채집 재료}} {count}종 모두 보기"
   },
   "plate": {
     "found": "발견",

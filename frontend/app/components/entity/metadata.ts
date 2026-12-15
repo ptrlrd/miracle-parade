@@ -63,7 +63,7 @@ async function leadSentences(entity: Entity, name: string, locale: Locale): Prom
                 timeZone: "UTC",
               }),
             })
-          : t.markup("detail.lead.neighborPlain", { ...plain, name }),
+          : t.markup(entity.role === "npc" ? "detail.lead.npcPlain" : "detail.lead.neighborPlain", { ...plain, name }),
       ];
     }
     case "critter": {

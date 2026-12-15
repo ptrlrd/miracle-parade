@@ -605,7 +605,7 @@
     "searchChip": "搜索",
     "remove": "移除筛选条件",
     "showResults": "显示结果",
-    "emptyTitle": "暂时没有匹配的内容",
+    "emptyTitle": "没有匹配项",
     "emptyBody": "试着移除一个筛选条件，或者搜索别的内容。",
     "nameColumn": "名称",
     "sortedAscending": "升序排列",
@@ -754,7 +754,8 @@
     "metaTitles": {
       "recipes": "全部食谱与食材"
     },
-    "andMore": "等 {count} 处"
+    "andMore": "等 {count} 处",
+    "searchWiki": "在整个百科中搜索“{q}”"
   },
   "detail": {
     "breadcrumb": "面包屑导航",
@@ -896,7 +897,8 @@
       "isletVoyage": "可以参考<link>{tool}</link>攻略规划行程。",
       "sells": "售价为 {price} {currency}。",
       "set": "属于{set}套组。",
-      "lives": "{count, plural, other {那里记录有 # 种生物和采集物。}}"
+      "lives": "{count, plural, other {那里记录有 # 种生物和采集物。}}",
+      "npcPlain": "<b>{name}</b>是你会在自己星球上遇到的角色。"
     },
     "critterNoun": {
       "fish": "一种鱼",
@@ -915,7 +917,9 @@
       "sweet": "甜",
       "savory": "咸"
     },
-    "shownInEnglish": "尚未翻译，暂以英文显示。"
+    "shownInEnglish": "尚未翻译，暂以英文显示。",
+    "npc": "NPC",
+    "seeAllLiving": "查看{place}上的全部{count}种{group, select, fish {鱼} bug {昆虫} critter {动物} other {采集物}}"
   },
   "plate": {
     "found": "已找到",

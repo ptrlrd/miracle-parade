@@ -605,7 +605,7 @@
     "searchChip": "Ricerca",
     "remove": "Rimuovi il filtro",
     "showResults": "Mostra i risultati",
-    "emptyTitle": "Ancora nessun risultato",
+    "emptyTitle": "Nessun risultato",
     "emptyBody": "Prova a togliere un filtro o a cercare qualcos'altro.",
     "nameColumn": "Nome",
     "sortedAscending": "ordine crescente",
@@ -754,7 +754,8 @@
     "metaTitles": {
       "recipes": "Tutte le ricette e gli ingredienti"
     },
-    "andMore": "e altri {count}"
+    "andMore": "e altri {count}",
+    "searchWiki": "Cerca «{q}» in tutta la wiki"
   },
   "detail": {
     "breadcrumb": "Percorso di navigazione",
@@ -896,7 +897,8 @@
       "isletVoyage": "Pianifica il viaggio con la guida <link>{tool}</link>.",
       "sells": "Si vende a {price} {currency}.",
       "set": "Fa parte del set {set}.",
-      "lives": "{count, plural, one {Vi è registrata # creatura o materiale raccoglibile.} other {Vi sono registrati # tra creature e materiali raccoglibili.}}"
+      "lives": "{count, plural, one {Vi è registrata # creatura o materiale raccoglibile.} other {Vi sono registrati # tra creature e materiali raccoglibili.}}",
+      "npcPlain": "<b>{name}</b> è un personaggio che incontri sul tuo pianeta."
     },
     "critterNoun": {
       "fish": "un pesce",
@@ -915,7 +917,9 @@
       "sweet": "Dolce",
       "savory": "Salato"
     },
-    "shownInEnglish": "Mostrato in inglese finché non viene tradotto."
+    "shownInEnglish": "Mostrato in inglese finché non viene tradotto.",
+    "npc": "PNG",
+    "seeAllLiving": "Vedi tutti i {count} {group, select, fish {pesci} bug {insetti} critter {animali} other {materiali raccoglibili}} di {place}"
   },
   "plate": {
     "found": "Trovato",

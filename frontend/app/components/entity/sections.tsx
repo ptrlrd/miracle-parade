@@ -44,9 +44,9 @@ import { useDetailStrings } from "./strings";
 
 export function useTypeLabel(entity: Entity): string {
   const t = useTranslations();
-  return entity.kind === "critter"
-    ? t(`critterCategory.${entity.category}`)
-    : t(`kinds.${entity.kind}`);
+  if (entity.kind === "critter") return t(`critterCategory.${entity.category}`);
+  if (entity.kind === "neighbor" && entity.role === "npc") return t("detail.npc");
+  return t(`kinds.${entity.kind}`);
 }
 
 export function useClassedTypeLabel(entity: Entity): string {

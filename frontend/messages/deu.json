@@ -605,7 +605,7 @@
     "searchChip": "Suche",
     "remove": "Filter entfernen",
     "showResults": "Ergebnisse anzeigen",
-    "emptyTitle": "Noch keine Treffer",
+    "emptyTitle": "Keine Treffer",
     "emptyBody": "Entferne einen Filter oder such nach etwas anderem.",
     "nameColumn": "Name",
     "sortedAscending": "aufsteigend sortiert",
@@ -754,7 +754,8 @@
     "metaTitles": {
       "recipes": "Alle Rezepte und Zutaten"
     },
-    "andMore": "und {count} weitere"
+    "andMore": "und {count} weitere",
+    "searchWiki": "Das ganze Wiki nach „{q}“ durchsuchen"
   },
   "detail": {
     "breadcrumb": "Brotkrumenpfad",
@@ -896,7 +897,8 @@
       "isletVoyage": "Plane deine Fahrt dorthin mit dem Guide „<link>{tool}</link>“.",
       "sells": "Verkaufspreis: {price} {currency}.",
       "set": "Gehört zum Set „{set}“.",
-      "lives": "{count, plural, one {# Lebewesen oder sammelbarer Gegenstand ist} other {# Lebewesen und sammelbare Gegenstände sind}} dort erfasst."
+      "lives": "{count, plural, one {# Lebewesen oder sammelbarer Gegenstand ist} other {# Lebewesen und sammelbare Gegenstände sind}} dort erfasst.",
+      "npcPlain": "<b>{name}</b> ist eine Figur, die du auf deinem Planeten triffst."
     },
     "critterNoun": {
       "fish": "ein Fisch",
@@ -915,7 +917,9 @@
       "sweet": "Süß",
       "savory": "Herzhaft"
     },
-    "shownInEnglish": "Auf Englisch angezeigt, bis es übersetzt ist."
+    "shownInEnglish": "Auf Englisch angezeigt, bis es übersetzt ist.",
+    "npc": "NPC",
+    "seeAllLiving": "Alle {count} {group, select, fish {Fische} bug {Insekten} critter {Tiere} other {Sammelobjekte}} auf {place} ansehen"
   },
   "plate": {
     "found": "Gefunden",

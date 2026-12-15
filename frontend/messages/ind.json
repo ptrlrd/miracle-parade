@@ -605,7 +605,7 @@
     "searchChip": "Pencarian",
     "remove": "Hapus filter",
     "showResults": "Tampilkan hasil",
-    "emptyTitle": "Belum ada yang cocok",
+    "emptyTitle": "Tidak ada yang cocok",
     "emptyBody": "Coba hapus satu filter atau cari yang lain.",
     "nameColumn": "Nama",
     "sortedAscending": "diurutkan naik",
@@ -754,7 +754,8 @@
     "metaTitles": {
       "recipes": "Semua Resep dan Bahan"
     },
-    "andMore": "dan {count} lainnya"
+    "andMore": "dan {count} lainnya",
+    "searchWiki": "Cari “{q}” di seluruh wiki"
   },
   "detail": {
     "breadcrumb": "Jejak navigasi",
@@ -896,7 +897,8 @@
       "isletVoyage": "Rencanakan perjalanan ke sana dengan panduan <link>{tool}</link>.",
       "sells": "Harga jualnya {price} {currency}.",
       "set": "Termasuk dalam set {set}.",
-      "lives": "{count, plural, other {# hewan dan temuan alam}} tercatat di sana."
+      "lives": "{count, plural, other {# hewan dan temuan alam}} tercatat di sana.",
+      "npcPlain": "<b>{name}</b> adalah karakter yang kamu temui di planetmu."
     },
     "critterNoun": {
       "fish": "ikan",
@@ -915,7 +917,9 @@
       "sweet": "Manis",
       "savory": "Gurih"
     },
-    "shownInEnglish": "Ditampilkan dalam bahasa Inggris sampai diterjemahkan."
+    "shownInEnglish": "Ditampilkan dalam bahasa Inggris sampai diterjemahkan.",
+    "npc": "NPC",
+    "seeAllLiving": "Lihat semua {count} {group, select, fish {ikan} bug {serangga} critter {satwa} other {temuan alam}} di {place}"
   },
   "plate": {
     "found": "Ditemukan",

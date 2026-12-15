@@ -605,7 +605,7 @@
     "searchChip": "Recherche",
     "remove": "Retirer le filtre",
     "showResults": "Afficher les résultats",
-    "emptyTitle": "Aucun résultat pour l'instant",
+    "emptyTitle": "Aucun résultat",
     "emptyBody": "Essaie de retirer un filtre ou de chercher autre chose.",
     "nameColumn": "Nom",
     "sortedAscending": "tri croissant",
@@ -754,7 +754,8 @@
     "metaTitles": {
       "recipes": "Toutes les recettes et ingrédients"
     },
-    "andMore": "et {count} de plus"
+    "andMore": "et {count} de plus",
+    "searchWiki": "Rechercher « {q} » dans tout le wiki"
   },
   "detail": {
     "breadcrumb": "Fil d'Ariane",
@@ -896,7 +897,8 @@
       "isletVoyage": "Prépare ton trajet avec le guide <link>{tool}</link>.",
       "sells": "Se vend {price} {currency}.",
       "set": "Fait partie de l'ensemble {set}.",
-      "lives": "{count, plural, one {# créature ou objet à récolter y est enregistré} other {# créatures et objets à récolter y sont enregistrés}}."
+      "lives": "{count, plural, one {# créature ou objet à récolter y est enregistré} other {# créatures et objets à récolter y sont enregistrés}}.",
+      "npcPlain": "<b>{name}</b> est un personnage que tu rencontres sur ta planète."
     },
     "critterNoun": {
       "fish": "un poisson",
@@ -915,7 +917,9 @@
       "sweet": "Sucré",
       "savory": "Salé"
     },
-    "shownInEnglish": "Affiché en anglais en attendant une traduction."
+    "shownInEnglish": "Affiché en anglais en attendant une traduction.",
+    "npc": "PNJ",
+    "seeAllLiving": "Voir les {count} {group, select, fish {poissons} bug {insectes} critter {animaux} other {ressources de cueillette}} de {place}"
   },
   "plate": {
     "found": "Trouvé",

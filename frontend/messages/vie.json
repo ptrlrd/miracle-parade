@@ -605,7 +605,7 @@
     "searchChip": "Tìm kiếm",
     "remove": "Bỏ bộ lọc",
     "showResults": "Xem kết quả",
-    "emptyTitle": "Chưa có gì khớp",
+    "emptyTitle": "Không có kết quả khớp",
     "emptyBody": "Hãy thử bỏ bớt một bộ lọc hoặc tìm từ khác.",
     "nameColumn": "Tên",
     "sortedAscending": "sắp xếp tăng dần",
@@ -754,7 +754,8 @@
     "metaTitles": {
       "recipes": "Tất cả công thức và nguyên liệu"
     },
-    "andMore": "và {count} nơi khác"
+    "andMore": "và {count} nơi khác",
+    "searchWiki": "Tìm “{q}” trên toàn bộ wiki"
   },
   "detail": {
     "breadcrumb": "Đường dẫn",
@@ -896,7 +897,8 @@
       "isletVoyage": "Lên kế hoạch cho chuyến đi tới đó với hướng dẫn <link>{tool}</link>.",
       "sells": "Bán được {price} {currency}.",
       "set": "Thuộc bộ {set}.",
-      "lives": "{count, plural, other {# sinh vật và vật thu thập}} được ghi nhận ở đó."
+      "lives": "{count, plural, other {# sinh vật và vật thu thập}} được ghi nhận ở đó.",
+      "npcPlain": "<b>{name}</b> là một nhân vật bạn gặp trên hành tinh của mình."
     },
     "critterNoun": {
       "fish": "một loài cá",
@@ -915,7 +917,9 @@
       "sweet": "Ngọt",
       "savory": "Mặn"
     },
-    "shownInEnglish": "Hiển thị bằng tiếng Anh cho đến khi được dịch."
+    "shownInEnglish": "Hiển thị bằng tiếng Anh cho đến khi được dịch.",
+    "npc": "NPC",
+    "seeAllLiving": "Xem tất cả {count} {group, select, fish {loài cá} bug {loài côn trùng} critter {loài động vật} other {vật thu thập}} trên {place}"
   },
   "plate": {
     "found": "Đã tìm thấy",

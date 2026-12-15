@@ -605,7 +605,7 @@
     "searchChip": "搜尋",
     "remove": "移除篩選條件",
     "showResults": "顯示結果",
-    "emptyTitle": "還沒有符合的項目",
+    "emptyTitle": "沒有符合項目",
     "emptyBody": "試試移除一個篩選條件，或搜尋其他內容。",
     "nameColumn": "名稱",
     "sortedAscending": "遞增排序",
@@ -754,7 +754,8 @@
     "metaTitles": {
       "recipes": "全部食譜與食材"
     },
-    "andMore": "等 {count} 處"
+    "andMore": "等 {count} 處",
+    "searchWiki": "在整個百科中搜尋「{q}」"
   },
   "detail": {
     "breadcrumb": "導覽路徑",
@@ -896,7 +897,8 @@
       "isletVoyage": "可以參考<link>{tool}</link>攻略來規劃行程。",
       "sells": "售價為 {price} {currency}。",
       "set": "屬於{set}套組。",
-      "lives": "那裡記錄了 {count, plural, other {# 種生物與採摘素材}}。"
+      "lives": "那裡記錄了 {count, plural, other {# 種生物與採摘素材}}。",
+      "npcPlain": "<b>{name}</b>是你會在自己星球上遇到的角色。"
     },
     "critterNoun": {
       "fish": "一種魚",
@@ -915,7 +917,9 @@
       "sweet": "甜",
       "savory": "鹹"
     },
-    "shownInEnglish": "尚未翻譯，暫以英文顯示。"
+    "shownInEnglish": "尚未翻譯，暫以英文顯示。",
+    "npc": "NPC",
+    "seeAllLiving": "查看{place}上的全部{count}種{group, select, fish {魚} bug {昆蟲} critter {動物} other {採摘素材}}"
   },
   "plate": {
     "found": "已找到",

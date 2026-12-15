@@ -605,7 +605,7 @@
     "searchChip": "Arama",
     "remove": "Filtreyi kaldır",
     "showResults": "Sonuçları göster",
-    "emptyTitle": "Henüz eşleşen bir şey yok",
+    "emptyTitle": "Eşleşme yok",
     "emptyBody": "Bir filtreyi kaldırmayı veya başka bir şey aramayı dene.",
     "nameColumn": "Ad",
     "sortedAscending": "artan sırada",
@@ -754,7 +754,8 @@
     "metaTitles": {
       "recipes": "Tüm Tarifler ve Malzemeler"
     },
-    "andMore": "ve {count} yer daha"
+    "andMore": "ve {count} yer daha",
+    "searchWiki": "Tüm vikide “{q}” ara"
   },
   "detail": {
     "breadcrumb": "Sayfa yolu",
@@ -896,7 +897,8 @@
       "isletVoyage": "Oraya yapacağın yolculuğu <link>{tool}</link> rehberiyle planla.",
       "sells": "Satış fiyatı: {price} {currency}.",
       "set": "{set} setine aittir.",
-      "lives": "Orada kayıtlı {count, plural, one {# canlı veya toplanan malzeme} other {# canlı ve toplanan malzeme}} var."
+      "lives": "Orada kayıtlı {count, plural, one {# canlı veya toplanan malzeme} other {# canlı ve toplanan malzeme}} var.",
+      "npcPlain": "<b>{name}</b>, gezegeninde tanıştığın bir karakterdir."
     },
     "critterNoun": {
       "fish": "bir balıktır",
@@ -915,7 +917,9 @@
       "sweet": "Tatlı",
       "savory": "Tuzlu"
     },
-    "shownInEnglish": "Çevrilene kadar İngilizce gösteriliyor."
+    "shownInEnglish": "Çevrilene kadar İngilizce gösteriliyor.",
+    "npc": "NPC",
+    "seeAllLiving": "{place} üzerindeki {count} {group, select, fish {balığın} bug {böceğin} critter {hayvanın} other {toplanan malzemenin}} tümünü gör"
   },
   "plate": {
     "found": "Bulundu",

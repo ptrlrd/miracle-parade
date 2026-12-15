@@ -853,7 +853,7 @@
     "searchChip": "Search",
     "remove": "Remove filter",
     "showResults": "Show results",
-    "emptyTitle": "Nothing matches yet",
+    "emptyTitle": "No matches",
     "emptyBody": "Try removing a filter or searching for something else.",
     "nameColumn": "Name",
     "sortedAscending": "sorted ascending",
@@ -881,7 +881,7 @@
         "searchPlaceholder": "Search neighbors"
       },
       "npcs": {
-        "noun": "npcs",
+        "noun": "NPCs",
         "intro": "The Galactic Bazaar hosts, shopkeepers and characters you meet in neighbor stories: who they are and where to find them.",
         "searchPlaceholder": "Search NPCs"
       },
@@ -1002,7 +1002,8 @@
     "metaTitles": {
       "recipes": "All Recipes and Ingredients"
     },
-    "andMore": "and {count} more"
+    "andMore": "and {count} more",
+    "searchWiki": "Search the whole wiki for “{q}”"
   },
   "detail": {
     "breadcrumb": "Breadcrumb",
@@ -1144,7 +1145,8 @@
       "isletVoyage": "Plan a trip there with the <link>{tool}</link> guide.",
       "sells": "It sells for {price} {currency}.",
       "set": "It's part of the {set} set.",
-      "lives": "{count, plural, one {# creature or forageable lives} other {# creatures and forageables live}} there."
+      "lives": "{count, plural, one {# creature or forageable lives} other {# creatures and forageables live}} there.",
+      "npcPlain": "<b>{name}</b> is a character you meet on your planet."
     },
     "critterNoun": {
       "fish": "a fish",
@@ -1163,7 +1165,9 @@
       "sweet": "Sweet",
       "savory": "Savory"
     },
-    "shownInEnglish": "Shown in English until it is translated."
+    "shownInEnglish": "Shown in English until it is translated.",
+    "npc": "NPC",
+    "seeAllLiving": "See all {count} {group, select, fish {fish} bug {bugs} critter {animals} other {forageables}} on {place}"
   },
   "plate": {
     "found": "Found",

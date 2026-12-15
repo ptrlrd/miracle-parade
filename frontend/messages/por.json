@@ -605,7 +605,7 @@
     "searchChip": "Busca",
     "remove": "Remover filtro",
     "showResults": "Mostrar resultados",
-    "emptyTitle": "Nada corresponde ainda",
+    "emptyTitle": "Nenhum resultado",
     "emptyBody": "Tente remover um filtro ou buscar outra coisa.",
     "nameColumn": "Nome",
     "sortedAscending": "em ordem crescente",
@@ -754,7 +754,8 @@
     "metaTitles": {
       "recipes": "Todas as receitas e ingredientes"
     },
-    "andMore": "e mais {count}"
+    "andMore": "e mais {count}",
+    "searchWiki": "Buscar “{q}” em toda a wiki"
   },
   "detail": {
     "breadcrumb": "Trilha de navegação",
@@ -896,7 +897,8 @@
       "isletVoyage": "Planeje a viagem com o guia <link>{tool}</link>.",
       "sells": "É vendido por {price} {currency}.",
       "set": "Faz parte do conjunto {set}.",
-      "lives": "{count, plural, one {# criatura ou item de coleta está registrado} other {# criaturas e itens de coleta estão registrados}} lá."
+      "lives": "{count, plural, one {# criatura ou item de coleta está registrado} other {# criaturas e itens de coleta estão registrados}} lá.",
+      "npcPlain": "<b>{name}</b> é um personagem que você conhece no seu planeta."
     },
     "critterNoun": {
       "fish": "um peixe",
@@ -915,7 +917,9 @@
       "sweet": "Doce",
       "savory": "Salgado"
     },
-    "shownInEnglish": "Exibido em inglês até ser traduzido."
+    "shownInEnglish": "Exibido em inglês até ser traduzido.",
+    "npc": "NPC",
+    "seeAllLiving": "Ver todos os {count} {group, select, fish {peixes} bug {insetos} critter {animais} other {itens de coleta}} de {place}"
   },
   "plate": {
     "found": "Encontrado",

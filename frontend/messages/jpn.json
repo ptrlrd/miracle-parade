@@ -682,7 +682,7 @@
     "searchChip": "検索",
     "remove": "フィルターを外す",
     "showResults": "結果を表示",
-    "emptyTitle": "一致する項目がありません",
+    "emptyTitle": "一致する項目なし",
     "emptyBody": "フィルターを外すか、別の言葉で検索してみてください。",
     "nameColumn": "名前",
     "details": "詳細を見る",
@@ -831,7 +831,8 @@
     "metaTitles": {
       "recipes": "レシピ一覧と材料"
     },
-    "andMore": "ほか{count}か所"
+    "andMore": "ほか{count}か所",
+    "searchWiki": "wiki全体で「{q}」を検索"
   },
   "biome": {
     "meadow": "草原",
@@ -1076,7 +1077,8 @@
       "isletVoyage": "<link>{tool}</link>で旅の計画を立てられます。",
       "sells": "売値は{price}{currency}です。",
       "set": "「{set}」シリーズの家具です。",
-      "lives": "{count}種類の生き物や採集物が記録されています。"
+      "lives": "{count}種類の生き物や採集物が記録されています。",
+      "npcPlain": "<b>{name}</b>はあなたの星で出会えるキャラクターです。"
     },
     "critterNoun": {
       "fish": "魚",
@@ -1095,7 +1097,9 @@
       "sweet": "甘い",
       "savory": "しょっぱい"
     },
-    "shownInEnglish": "まだ翻訳されていないため、英語で表示しています。"
+    "shownInEnglish": "まだ翻訳されていないため、英語で表示しています。",
+    "npc": "NPC",
+    "seeAllLiving": "{place}の{group, select, fish {魚} bug {虫} critter {動物} other {採集物}}を全{count}件見る"
   },
   "plate": {
     "found": "発見済み",
