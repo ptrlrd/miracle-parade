@@ -3310,7 +3310,9 @@
     "noTalents": "No Bond talents of their own",
     "level": "Lv {level}",
     "everyone": "Every neighbor unlocks",
-    "everyoneLead": "These come with every neighbor as your Bond grows, on top of their own talents."
+    "everyoneLead": "These come with every neighbor as your Bond grows, on top of their own talents.",
+    "noExpert": "No neighbor here is rated {rating} for {skill}.",
+    "without": "{count, plural, one {# neighbor} other {# neighbors}} with no {skill} rating"
   },
   "blueprints": {
     "title": "Blueprint library",

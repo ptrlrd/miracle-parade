@@ -3060,7 +3060,9 @@
     "noTalents": "Aucun talent de lien propre",
     "level": "Niv. {level}",
     "everyone": "Tous les voisins débloquent",
-    "everyoneLead": "Chaque voisin apporte ceci à mesure que votre lien grandit, en plus de ses propres talents."
+    "everyoneLead": "Chaque voisin apporte ceci à mesure que votre lien grandit, en plus de ses propres talents.",
+    "noExpert": "Aucun voisin n'a la note {rating} en {skill} ici.",
+    "without": "{count, plural, one {# voisin} other {# voisins}} sans note en {skill}"
   },
   "blueprints": {
     "title": "Bibliothèque de plans",

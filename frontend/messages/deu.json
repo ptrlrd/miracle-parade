@@ -3060,7 +3060,9 @@
     "noTalents": "Keine eigenen Vertrautheitstalente",
     "level": "Stufe {level}",
     "everyone": "Alle Nachbarn schalten frei",
-    "everyoneLead": "Das bekommst du bei jedem Nachbarn, wenn eure Vertrautheit wächst, zusätzlich zu den eigenen Talenten."
+    "everyoneLead": "Das bekommst du bei jedem Nachbarn, wenn eure Vertrautheit wächst, zusätzlich zu den eigenen Talenten.",
+    "noExpert": "Hier hat kein Nachbar die Stufe {rating} in: {skill}.",
+    "without": "{count, plural, one {# Nachbar} other {# Nachbarn}} ohne Stufe in: {skill}"
   },
   "blueprints": {
     "title": "Bauplan-Bibliothek",

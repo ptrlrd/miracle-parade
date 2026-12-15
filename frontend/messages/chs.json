@@ -3060,7 +3060,9 @@
     "noTalents": "没有专属亲密度天赋",
     "level": "Lv {level}",
     "everyone": "所有友邻都会解锁",
-    "everyoneLead": "随着亲密度提升，每位友邻都会带来这些，另外还有各自的专属天赋。"
+    "everyoneLead": "随着亲密度提升，每位友邻都会带来这些，另外还有各自的专属天赋。",
+    "noExpert": "这里没有{skill}评级为“{rating}”的友邻。",
+    "without": "{count} 位友邻没有{skill}评级"
   },
   "blueprints": {
     "title": "蓝图库",

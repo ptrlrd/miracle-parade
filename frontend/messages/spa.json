@@ -3060,7 +3060,9 @@
     "noTalents": "Sin talentos de afinidad propios",
     "level": "Nv. {level}",
     "everyone": "Todos los vecinos desbloquean",
-    "everyoneLead": "Cada vecino ofrece esto a medida que crece la afinidad, además de sus propios talentos."
+    "everyoneLead": "Cada vecino ofrece esto a medida que crece la afinidad, además de sus propios talentos.",
+    "noExpert": "Aquí ningún vecino tiene el nivel {rating} en {skill}.",
+    "without": "{count, plural, one {# vecino} other {# vecinos}} sin nivel en {skill}"
   },
   "blueprints": {
     "title": "Biblioteca de planos",

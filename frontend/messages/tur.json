@@ -3060,7 +3060,9 @@
     "noTalents": "Kendine ait yakınlık yeteneği yok",
     "level": "Sv. {level}",
     "everyone": "Tüm komşuların açtıkları",
-    "everyoneLead": "Yakınlık arttıkça her komşu bunları verir, kendi yeteneklerine ek olarak."
+    "everyoneLead": "Yakınlık arttıkça her komşu bunları verir, kendi yeteneklerine ek olarak.",
+    "noExpert": "Burada {skill} için {rating} seviyesinde komşu yok.",
+    "without": "{skill} seviyesi olmayan {count} komşu"
   },
   "blueprints": {
     "title": "Plan kütüphanesi",

@@ -3060,7 +3060,9 @@
     "noTalents": "Không có đặc quyền riêng",
     "level": "Lv {level}",
     "everyone": "Mọi hàng xóm đều mở khóa",
-    "everyoneLead": "Mọi hàng xóm đều mang lại những điều này khi Độ Thân Thiết tăng, ngoài đặc quyền riêng của họ."
+    "everyoneLead": "Mọi hàng xóm đều mang lại những điều này khi Độ Thân Thiết tăng, ngoài đặc quyền riêng của họ.",
+    "noExpert": "Ở đây không có hàng xóm nào đạt mức {rating} về {skill}.",
+    "without": "{count} hàng xóm không có mức {skill}"
   },
   "blueprints": {
     "title": "Thư viện bản thiết kế",

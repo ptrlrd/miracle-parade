@@ -3060,7 +3060,9 @@
     "noTalents": "Tidak punya bakat persahabatan sendiri",
     "level": "Lv {level}",
     "everyone": "Semua Tetangga membuka",
-    "everyoneLead": "Setiap Tetangga memberikan ini saat persahabatan bertambah, selain bakat mereka sendiri."
+    "everyoneLead": "Setiap Tetangga memberikan ini saat persahabatan bertambah, selain bakat mereka sendiri.",
+    "noExpert": "Tidak ada Tetangga dengan tingkat {rating} untuk {skill} di sini.",
+    "without": "{count} Tetangga tanpa tingkat {skill}"
   },
   "blueprints": {
     "title": "Perpustakaan cetak biru",

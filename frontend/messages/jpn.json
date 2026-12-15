@@ -3294,7 +3294,9 @@
     "noTalents": "専用の特典はありません",
     "level": "Lv {level}",
     "everyone": "どのご近所さんでも解放",
-    "everyoneLead": "親密度が上がると、どのご近所さんからもこれらが得られます。専用の特典とは別です。"
+    "everyoneLead": "親密度が上がると、どのご近所さんからもこれらが得られます。専用の特典とは別です。",
+    "noExpert": "ここには{skill}が「{rating}」のご近所さんはいません。",
+    "without": "{skill}の評価がないご近所さん {count}人"
   },
   "blueprints": {
     "title": "設計図ライブラリ",

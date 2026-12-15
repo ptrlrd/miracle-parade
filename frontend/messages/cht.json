@@ -3060,7 +3060,9 @@
     "noTalents": "沒有專屬親密度天賦",
     "level": "Lv {level}",
     "everyone": "所有友鄰都會解鎖",
-    "everyoneLead": "隨著親密度提升，每位友鄰都會帶來這些，另外還有各自的專屬天賦。"
+    "everyoneLead": "隨著親密度提升，每位友鄰都會帶來這些，另外還有各自的專屬天賦。",
+    "noExpert": "這裡沒有{skill}評級為「{rating}」的友鄰。",
+    "without": "{count} 位友鄰沒有{skill}評級"
   },
   "blueprints": {
     "title": "藍圖庫",

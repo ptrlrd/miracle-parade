@@ -3060,7 +3060,9 @@
     "noTalents": "Nessun talento di legame proprio",
     "level": "Liv. {level}",
     "everyone": "Tutti i vicini sbloccano",
-    "everyoneLead": "Ogni vicino offre questi talenti man mano che il legame cresce, oltre ai propri."
+    "everyoneLead": "Ogni vicino offre questi talenti man mano che il legame cresce, oltre ai propri.",
+    "noExpert": "Qui nessun vicino ha il livello {rating} in {skill}.",
+    "without": "{count, plural, one {# vicino} other {# vicini}} senza livello in {skill}"
   },
   "blueprints": {
     "title": "Biblioteca dei progetti",

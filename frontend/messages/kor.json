@@ -3060,7 +3060,9 @@
     "noTalents": "전용 친밀도 특전 없음",
     "level": "Lv {level}",
     "everyone": "모든 이웃이 여는 특전",
-    "everyoneLead": "친밀도가 오르면 어느 이웃에게서나 얻는 특전으로, 이웃별 전용 특전과는 별개입니다."
+    "everyoneLead": "친밀도가 오르면 어느 이웃에게서나 얻는 특전으로, 이웃별 전용 특전과는 별개입니다.",
+    "noExpert": "여기에는 {skill} 등급이 '{rating}'인 이웃이 없습니다.",
+    "without": "{skill} 등급이 없는 이웃 {count}명"
   },
   "blueprints": {
     "title": "설계도 라이브러리",
