@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ArrowRight, Plus } from "lucide-react";
 import { Badge, Segmented, Select, chipClasses } from "@/app/components/ui";
@@ -91,7 +91,6 @@ function Pairing({
 
 export function FlowerBreeder({ species }: { species: FlowerSpeciesView[] }) {
   const t = useTranslations("flowers");
-  const uid = useId();
   const [speciesKey, setSpeciesKey] = useState(species[0]?.key ?? "");
   const [mode, setMode] = useState<Mode>("want");
   const [target, setTarget] = useState("");
@@ -134,14 +133,12 @@ export function FlowerBreeder({ species }: { species: FlowerSpeciesView[] }) {
           {t("modeLabel")}
         </p>
         <Segmented
-          label={t("modeLabel")}
+          legend={t("modeLabel")}
           value={mode}
           onChange={setMode}
-          panelId={`${uid}-panel`}
           className="w-full sm:w-fit"
           options={(["want", "have"] as const).map((value) => ({
             value,
-            id: `${uid}-tab-${value}`,
             label: t(value === "want" ? "modeWant" : "modeHave"),
           }))}
         />
@@ -164,12 +161,7 @@ export function FlowerBreeder({ species }: { species: FlowerSpeciesView[] }) {
         </div>
       </fieldset>
 
-      <div
-        role="tabpanel"
-        id={`${uid}-panel`}
-        aria-labelledby={`${uid}-tab-${mode}`}
-        className="flex flex-col gap-4"
-      >
+      <div className="flex flex-col gap-4">
         {current.pairs.length === 0 && (
           <p className="rounded-ctl bg-note px-3.5 py-2.5 text-small font-bold">
             {t("noPairsSpecies", { name: current.name })}

@@ -8,7 +8,7 @@ import { readPlayer } from "@/app/components/account/player-store";
 import { Notice } from "@/app/components/contribute/shared";
 import { ConfirmButton, CopyCode } from "@/app/components/tools/FriendBoard";
 import { ItemPicker } from "@/app/components/tools/ItemPicker";
-import { Segmented } from "@/app/components/tools/MarketParts";
+import { Segmented } from "@/app/components/ui/Segmented";
 import { Button, IconTile, Select, Status, Tag, TextInput, buttonClasses } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";

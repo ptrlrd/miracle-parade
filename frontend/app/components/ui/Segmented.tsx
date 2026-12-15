@@ -1,60 +1,68 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
+import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 
 export interface SegmentOption<T extends string> {
   value: T;
   label: ReactNode;
-  id?: string;
+  name?: string;
+  icon?: LucideIcon;
 }
 
 export function Segmented<T extends string>({
+  legend,
+  name,
   options,
   value,
   onChange,
-  label,
-  panelId,
   className,
 }: {
+  legend: string;
+  name?: string;
   options: readonly SegmentOption<T>[];
   value: T;
   onChange: (value: T) => void;
-  label: string;
-  panelId?: string;
   className?: string;
 }) {
-  const tabs = panelId !== undefined;
+  const fallbackName = useId();
+  const group = name ?? fallbackName;
   return (
-    <div
-      role={tabs ? "tablist" : "group"}
-      aria-label={label}
+    <fieldset
       className={cn(
-        "grid auto-cols-fr grid-flow-col gap-1 overflow-x-auto rounded-full border-2 border-line bg-panel p-1 [scrollbar-width:none]",
+        "grid min-w-0 auto-cols-fr grid-flow-col gap-1 overflow-x-auto rounded-[1.75rem] border-2 border-line bg-chip p-1 [scrollbar-width:none]",
         className,
       )}
     >
+      <legend className="sr-only">{legend}</legend>
       {options.map((option) => {
-        const on = option.value === value;
+        const Icon = option.icon;
         return (
-          <button
+          <label
             key={option.value}
-            type="button"
-            id={option.id}
-            role={tabs ? "tab" : undefined}
-            aria-selected={tabs ? on : undefined}
-            aria-controls={tabs ? panelId : undefined}
-            aria-pressed={tabs ? undefined : on}
-            onClick={() => onChange(option.value)}
+            title={option.name}
             className={cn(
-              "inline-flex min-h-10 cursor-pointer items-center justify-center gap-1.5 rounded-full px-2.5 text-center font-display text-small leading-tight font-extrabold break-keep transition-colors duration-150 sm:px-4",
-              on ? "bg-action text-action-ink" : "text-ink hover:bg-panel-edge",
+              "flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-full px-2.5 py-1 text-center font-display text-small leading-[1.1] font-extrabold text-ink transition-colors duration-150 sm:px-4",
+              "not-has-[:checked]:hover:bg-panel-edge has-[:checked]:bg-action has-[:checked]:text-action-ink",
+              "has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus",
             )}
           >
-            {option.label}
-          </button>
+            <input
+              type="radio"
+              name={group}
+              value={option.value}
+              checked={value === option.value}
+              onChange={() => onChange(option.value)}
+              aria-label={option.name}
+              autoComplete="off"
+              className="sr-only"
+            />
+            {Icon && <Icon aria-hidden className="size-4 flex-none" strokeWidth={2.6} />}
+            <span className="break-keep">{option.label}</span>
+          </label>
         );
       })}
-    </div>
+    </fieldset>
   );
 }

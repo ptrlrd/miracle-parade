@@ -8,7 +8,7 @@ import { Notice } from "@/app/components/contribute/shared";
 import Modal from "@/app/components/shell/Modal";
 import { roundButtonClasses } from "@/app/components/tools/calculator-parts";
 import { SheetClose } from "@/app/components/tools/MarketItemSheet";
-import { Segmented } from "@/app/components/tools/MarketParts";
+import { Segmented } from "@/app/components/ui/Segmented";
 import { Button, IconTile, Select, TextInput, chipClasses } from "@/app/components/ui";
 import { cn } from "@/lib/cn";
 import { SERVERS, isServer, type GameServer } from "@/lib/daily-reset";

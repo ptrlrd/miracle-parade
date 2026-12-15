@@ -6,7 +6,7 @@ import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { useAccount } from "@/app/components/account/account-store";
 import { Notice } from "@/app/components/contribute/shared";
 import { ConfirmButton } from "@/app/components/tools/FriendBoard";
-import { Segmented } from "@/app/components/tools/MarketParts";
+import { Segmented } from "@/app/components/ui/Segmented";
 import { Button, IconTile, TextInput, buttonClasses } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";

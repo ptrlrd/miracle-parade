@@ -107,24 +107,17 @@ export function GiftFinder({ neighbors }: { neighbors: GiftNeighbor[] }) {
   return (
     <div className="flex flex-col gap-5">
       <Segmented<View>
-        label={t("viewLabel")}
-        panelId={`${uid}-panel`}
+        legend={t("viewLabel")}
         value={view}
         onChange={setView}
         options={(["neighbor", "gift"] as const).map((value) => ({
           value,
-          id: `${uid}-tab-${value}`,
           label: t(value === "neighbor" ? "byNeighbor" : "byGift"),
         }))}
         className="sm:w-fit"
       />
 
-      <div
-        role="tabpanel"
-        id={`${uid}-panel`}
-        aria-labelledby={`${uid}-tab-${view}`}
-        className="flex flex-col gap-5"
-      >
+      <div className="flex flex-col gap-5">
         {known.length === 0 && (
           <p className="rounded-ctl bg-note px-3.5 py-2.5 font-bold">{t("empty")}</p>
         )}

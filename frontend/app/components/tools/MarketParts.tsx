@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import { Check, Copy, type LucideIcon } from "lucide-react";
+import { Check, Copy } from "lucide-react";
 import { ConfirmButton, copyText } from "@/app/components/tools/FriendBoard";
 import { ReportButton, ReportForm } from "@/app/components/tools/MarketReport";
 import { Status } from "@/app/components/ui";
@@ -10,67 +10,6 @@ import { cn } from "@/lib/cn";
 import { meterPosition } from "@/lib/market-board";
 
 const COPIED_MS = 2000;
-
-export interface SegmentOption<T extends string> {
-  value: T;
-  label: string;
-  name?: string;
-  icon?: LucideIcon;
-}
-
-export function Segmented<T extends string>({
-  legend,
-  name,
-  options,
-  value,
-  onChange,
-  className,
-}: {
-  legend: string;
-  name: string;
-  options: readonly SegmentOption<T>[];
-  value: T;
-  onChange: (value: T) => void;
-  className?: string;
-}) {
-  return (
-    <fieldset
-      className={cn(
-        "grid min-w-0 auto-cols-fr grid-flow-col gap-1 overflow-x-auto rounded-[1.125rem] border-2 border-line bg-chip p-1 [scrollbar-width:none]",
-        className,
-      )}
-    >
-      <legend className="sr-only">{legend}</legend>
-      {options.map((option) => {
-        const Icon = option.icon;
-        return (
-          <label
-            key={option.value}
-            title={option.name}
-            className={cn(
-              "flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-[0.75rem] px-1.5 py-1 text-center font-display text-small leading-[1.1] font-extrabold text-ink transition-colors duration-150",
-              "has-[:checked]:bg-action has-[:checked]:text-action-ink",
-              "has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus",
-            )}
-          >
-            <input
-              type="radio"
-              name={name}
-              value={option.value}
-              checked={value === option.value}
-              onChange={() => onChange(option.value)}
-              aria-label={option.name}
-              autoComplete="off"
-              className="sr-only"
-            />
-            {Icon && <Icon aria-hidden className="size-4 flex-none" strokeWidth={2.6} />}
-            <span className="break-keep">{option.label}</span>
-          </label>
-        );
-      })}
-    </fieldset>
-  );
-}
 
 export function RangeMeter({ price, min, max }: { price: number; min: number; max: number }) {
   const at = meterPosition(price, min, max) * 100;

@@ -10,7 +10,7 @@ import {
   type PieceIndex,
 } from "@/app/components/blueprints/BlueprintParts";
 import { ItemPicker } from "@/app/components/tools/ItemPicker";
-import { Segmented } from "@/app/components/tools/MarketParts";
+import { Segmented } from "@/app/components/ui/Segmented";
 import { Button, SectionMark, Select, chipClasses } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import {

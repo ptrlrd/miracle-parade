@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { MarketReportsPanel } from "@/app/components/tools/MarketReport";
-import { Segmented } from "@/app/components/tools/MarketParts";
+import { Segmented } from "@/app/components/ui/Segmented";
 import { Button, Select } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
 import { cn } from "@/lib/cn";

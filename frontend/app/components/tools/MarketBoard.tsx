@@ -24,7 +24,6 @@ import {
   PriceFrom,
   RangeMeter,
   RowSkeleton,
-  Segmented,
   type PlanetOffer,
 } from "@/app/components/tools/MarketParts";
 import { MarketSearch } from "@/app/components/tools/MarketSearch";
@@ -33,7 +32,7 @@ import {
   useMarketMemory,
   useMinuteClock,
 } from "@/app/components/tools/market-store";
-import { Badge, Button, IconTile, LeafHeading, SectionMark, Select, Status, Tag, chipClasses } from "@/app/components/ui";
+import { Badge, Button, IconTile, LeafHeading, SectionMark, Segmented, Select, Status, Tag, chipClasses } from "@/app/components/ui";
 import { usePlayer } from "@/app/components/account/player-store";
 import type { Locale } from "@/i18n/locales";
 import type { PlayerProfile } from "@/lib/player-profile";

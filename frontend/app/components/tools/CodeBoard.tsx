@@ -8,7 +8,7 @@ import { useAccount } from "@/app/components/account/account-store";
 import { readPlayer } from "@/app/components/account/player-store";
 import { Notice } from "@/app/components/contribute/shared";
 import { ConfirmButton, copyText } from "@/app/components/tools/FriendBoard";
-import { Segmented } from "@/app/components/tools/MarketParts";
+import { Segmented } from "@/app/components/ui/Segmented";
 import { Button, Select, Status, Tag, TextInput, buttonClasses } from "@/app/components/ui";
 import { cn } from "@/lib/cn";
 import {
