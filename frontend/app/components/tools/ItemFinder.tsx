@@ -318,7 +318,7 @@ export function ItemFinder() {
         </ul>
       )}
 
-      <p className="max-w-[68ch] text-fine text-muted">{t("note")}</p>
+      <p className="max-w-measure text-fine text-muted">{t("note")}</p>
     </div>
   );
 }

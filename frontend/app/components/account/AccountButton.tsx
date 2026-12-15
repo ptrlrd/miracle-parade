@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { UserRound } from "lucide-react";
 import { Icon } from "@/app/components/shell/icons";
-import { iconButtonClasses } from "@/app/components/ui/Button";
+import { buttonClasses, iconButtonClasses } from "@/app/components/ui/Button";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { useAccount } from "./account-store";
@@ -41,10 +41,7 @@ export function SignInButton({ className }: { className?: string }) {
   return (
     <Link
       href="/account"
-      className={cn(
-        "leaf inline-flex min-h-10 items-center bg-action px-3.5 font-display text-small font-extrabold whitespace-nowrap text-action-ink hover:bg-action-press",
-        className,
-      )}
+      className={cn(buttonClasses({ size: "compact" }), className)}
     >
       {t("signIn")}
     </Link>

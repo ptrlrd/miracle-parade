@@ -1641,7 +1641,7 @@
     "link": "Add to home screen"
   },
   "daily": {
-    "pageTitle": "Daily Tracker",
+    "pageTitle": "Daily tracker",
     "title": "Daily tracker",
     "lead": "Check off what you have done today. The list clears itself at the daily reset.",
     "progress": "Today's progress",
@@ -1817,7 +1817,7 @@
         "body": "Pick what you have and see what you can cook or craft, and what is one ingredient short."
       },
       "neighborPlanner": {
-        "title": "Neighbor Planner",
+        "title": "Neighbor planner",
         "body": "Which Neighbors to bring for each skill, and the Bond talents each one unlocks."
       },
       "blueprints": {
@@ -2100,7 +2100,8 @@
   "changes": {
     "lead": "What has been added and changed on Miracle Parade, the Petit Planet wiki, newest first: new pages, tools, data tables and fixes.",
     "siteTitle": "On the site",
-    "entriesTitle": "Entry changes"
+    "entriesTitle": "Entry changes",
+    "englishOnly": "Site changes are written in English."
   },
   "voyage": {
     "title": "Starsea Voyage",
@@ -3061,7 +3062,7 @@
       "recipe": "What a cooking or crafting recipe makes and what it needs.",
       "guide": "Find a guide by its title.",
       "catchnow": "Creatures you can catch at this hour on your server, rarest first.",
-      "birthdays": "The next Neighbor birthdays.",
+      "birthdays": "The next neighbor birthdays.",
       "codes": "Redeem codes players have reported, each linking to the official redeem page.",
       "reset": "How long until the daily reset on your server.",
       "news": "The latest official Petit Planet news.",
@@ -3082,7 +3083,7 @@
     "unofficial": "Mobai is an unofficial fan project and is not affiliated with HoYoverse. Its game data comes from the public Miracle Parade API."
   },
   "iconIndex": {
-    "pageTitle": "Icon Index for Developers",
+    "pageTitle": "Icon index for developers",
     "title": "Icon index",
     "lead": "Every picture this site serves, with its name and its link: icons for entries, currencies and the rating star. Use them in a bot, an overlay or a tool. The same list is in the API.",
     "terms": "Small pictures are 100 pixel WebP files; where a larger PNG exists it is offered too. The art belongs to HoYoverse. Link to these files rather than copying them, and credit Miracle Parade.",
@@ -3200,7 +3201,7 @@
   },
   "neighborPlanner": {
     "pageTitle": "Neighbor Planner: Voyage Skills and Bond Talents",
-    "title": "Neighbor Planner",
+    "title": "Neighbor planner",
     "lead": "Pick what you are gathering to see which Neighbors to bring on a Starsea Voyage, and plan the Bond talents each friendship unlocks.",
     "empty": "The planner data is not available right now.",
     "fullTable": "See everything as a table",
@@ -3218,7 +3219,7 @@
     "talents": "Bond talents",
     "noTalents": "No Bond talents of their own",
     "level": "Lv {level}",
-    "everyone": "Every Neighbor unlocks",
+    "everyone": "Every neighbor unlocks",
     "everyoneLead": "These come with every Neighbor as your Bond grows, on top of their own talents."
   },
   "blueprints": {
@@ -3266,8 +3267,8 @@
     "pieces": "{count, plural, one {# piece} other {# pieces}}",
     "shared": "Shared {date}",
     "copy": "Copy blueprint code {code}",
-    "heading": "{place} Blueprint Code",
-    "headingPlain": "Blueprint Code",
+    "heading": "{place} blueprint code",
+    "headingPlain": "Blueprint code",
     "metaDescription": "A {place} blueprint for Petit Planet with {count, plural, one {# piece} other {# pieces}}. Copy the code {code} and see every decoration it needs.",
     "metaDescriptionPlain": "A Petit Planet blueprint with {count, plural, one {# piece} other {# pieces}}. Copy the code {code} and see every decoration it needs.",
     "creator": "Made by",

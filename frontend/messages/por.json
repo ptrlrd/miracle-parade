@@ -108,6 +108,13 @@
       "last": "Último aviso",
       "handled": "Marcar como resolvido",
       "handleFailed": "Não foi possível marcar. Tente de novo."
+    },
+    "overlay": {
+      "title": "Sessões do overlay",
+      "lead": "O overlay do Miracle Parade pode entrar na sua conta para manter suas marcas de encontrado iguais às do site.",
+      "count": "{count, plural, =0 {Nenhum overlay está conectado.} one {Um overlay está conectado.} other {# overlays estão conectados.}}",
+      "revoke": "Desconectar todos os overlays",
+      "failed": "Não deu certo. Tente de novo."
     }
   },
   "news": {
@@ -1244,6 +1251,10 @@
     "blueprints": {
       "title": "Biblioteca de projetos",
       "body": "Um projeto que você compartilha guarda o que você digita e a imagem que você adiciona, e fica público até você excluí-lo. Suas curtidas e denúncias são salvas com sua conta e nunca são mostradas a ninguém."
+    },
+    "overlay": {
+      "title": "O overlay",
+      "body": "O overlay do Miracle Parade guarda suas configurações, fixados e marcas de encontrado no seu computador. Se você entrar com ele, ele recebe uma chave própria que só pode ler e alterar suas marcas de encontrado, e você pode desconectar todos os overlays na página da sua conta. Se você desinstalar, uma pesquisa curta se abre; as respostas são guardadas sem nada que identifique você."
     }
   },
   "about": {
@@ -1841,7 +1852,8 @@
   "changes": {
     "lead": "O que foi adicionado e alterado no Miracle Parade, a wiki de Petit Planet, do mais recente ao mais antigo: novas páginas, ferramentas, tabelas de dados e correções.",
     "siteTitle": "No site",
-    "entriesTitle": "Mudanças nas entradas"
+    "entriesTitle": "Mudanças nas entradas",
+    "englishOnly": "As mudanças do site são escritas em inglês."
   },
   "voyage": {
     "title": "Passeio Estelar",
@@ -3092,5 +3104,55 @@
     "usedIn": "Usado nestes projetos",
     "needs": "Precisa de ×{qty}",
     "seeAllWith": "Ver todos os projetos com {name}"
+  },
+  "overlayLink": {
+    "title": "Conectar o overlay do Miracle Parade",
+    "lead": "O overlay do Miracle Parade está pedindo para entrar na sua conta, para que suas marcas de encontrado fiquem iguais no jogo e no site.",
+    "warning": "Só continue se você acabou de apertar Entrar com o Discord no seu próprio overlay. Se alguém te mandou este link, feche esta página.",
+    "codeLabel": "Digite o código que o seu overlay mostra",
+    "approve": "Conectar o overlay",
+    "done": "O overlay está conectado. Ele termina de entrar sozinho em alguns segundos.",
+    "closeTab": "Você pode fechar esta aba e voltar ao jogo.",
+    "expired": "Este link de entrada expirou. Aperte Entrar no overlay de novo.",
+    "missing": "Este link de entrada não existe. Aperte Entrar no overlay para receber um novo.",
+    "failed": "Algo deu errado. Tente de novo daqui a pouco.",
+    "privacy": "O overlay recebe uma chave que só pode ler e alterar suas marcas de encontrado. Você pode desconectar todos os overlays na página da sua conta.",
+    "handing": "Passando a entrada para o seu overlay…",
+    "blocked": "Seu navegador não deixou esta página falar com o overlay. Sem problema: digite o código que o seu overlay mostra."
+  },
+  "uninstall": {
+    "title": "Ajude a gente a melhorar o overlay",
+    "lead": "Que pena que você vai embora. Trinta segundos de respostas definem o que a gente corrige em seguida. Se precisar de ajuda, pergunte no nosso Discord.",
+    "discord": "Entrar no Discord",
+    "reasonTitle": "Qual é o principal motivo da desinstalação?",
+    "reasons": {
+      "reinstalling": "Só estou reinstalando, ou vou reinstalar depois",
+      "bugs": "Problemas técnicos: travamentos, bugs ou não abria",
+      "performance": "Piorou o desempenho do meu jogo",
+      "not-useful": "Não foi útil para mim",
+      "confusing": "Era confuso ou difícil de usar",
+      "missing-features": "Faltam recursos que eu quero",
+      "stopped-playing": "Não jogo mais Petit Planet",
+      "not-working": "Não consegui fazer funcionar"
+    },
+    "detail": {
+      "bugs": "O que deu errado?",
+      "missing-features": "O que deixaria ele melhor para você?"
+    },
+    "ratingTitle": "Como foi sua experiência no geral?",
+    "ratingHint": "1 é péssima, 10 é ótima.",
+    "improvementTitle": "O que é uma coisa que a gente poderia fazer melhor?",
+    "improvementHint": "Opcional, mas é a resposta que a gente lê com mais atenção.",
+    "returnTitle": "Você testaria de novo se isso fosse corrigido?",
+    "return": {
+      "yes": "Sim",
+      "maybe": "Talvez",
+      "no": "Não"
+    },
+    "send": "Enviar opinião",
+    "sending": "Enviando…",
+    "failed": "Não foi possível enviar. Tente de novo daqui a pouco.",
+    "thanks": "Obrigado por usar o Miracle Parade.",
+    "thanksBody": "Suas respostas vão direto para o que a gente corrige e cria em seguida."
   }
 }

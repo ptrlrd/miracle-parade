@@ -278,7 +278,7 @@ export function DailyTracker() {
           <div className="rounded-ctl bg-note px-3.5 py-3">
             <p className="font-display text-lead font-extrabold">{t("alertsTitle")}</p>
             <p className="mt-0.5 text-small">{t("alertsSignIn")}</p>
-            <Link href="/account" className={cn(buttonClasses({ variant: "secondary" }), "mt-2.5")}>
+            <Link href="/account" className={cn(buttonClasses(), "mt-2.5")}>
               {t("signIn")}
             </Link>
           </div>

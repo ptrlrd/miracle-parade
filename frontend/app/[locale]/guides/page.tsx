@@ -49,7 +49,7 @@ export default async function GuidesPage() {
       />
       <div className="sheet p-4 sm:p-[1.625rem]">
         <header className="flex flex-wrap items-end justify-between gap-4">
-          <div className="max-w-[68ch]">
+          <div className="max-w-measure">
             <h1>{t("nav.guides")}</h1>
             <p className="mt-3 text-lead">{t("guides.lead")}</p>
           </div>

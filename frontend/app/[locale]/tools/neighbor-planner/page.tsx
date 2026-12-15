@@ -161,7 +161,7 @@ export default async function NeighborPlannerPage() {
             <TitleMark name="heart" />
             <h1>{t("neighborPlanner.title")}</h1>
           </div>
-          <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("neighborPlanner.lead")}</p>
+          <p className="mt-2 max-w-measure text-small sm:text-base">{t("neighborPlanner.lead")}</p>
         </header>
         {neighbors.length > 0 ? (
           <NeighborPlanner

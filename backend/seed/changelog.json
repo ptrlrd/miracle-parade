@@ -6,6 +6,13 @@
       {
         "date": "2026-12-15",
         "title": {
+          "eng": "Easier reading in every language: the home page names the season in yours, Japanese lines break between phrases, article text sits at a comfortable width, the question helper moved into the top bar on phones, and the overlay pages are translated"
+        },
+        "href": "/"
+      },
+      {
+        "date": "2026-12-15",
+        "title": {
           "eng": "Calmer directory filters with the main ones up front and a Clear all button, seasons written out on Omni Gallery cards, and What's out right now sorted by what leaves first, grouped by place, with sell prices and a table view"
         },
         "href": "/tools/catch-now"

@@ -358,7 +358,7 @@ export function CraftingCalculator({ data, currency }: { data: CraftData; curren
             {t("showMore", { count: matches.length - shown })}
           </button>
         )}
-        <p className="max-w-[68ch] text-fine text-muted">{t("note")}</p>
+        <p className="max-w-measure text-fine text-muted">{t("note")}</p>
       </section>
     </div>
   );

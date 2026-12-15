@@ -76,12 +76,12 @@ export default async function AboutPage() {
     <div className="container-page pt-5 sm:pt-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(data) }} />
       <div className="sheet p-4 sm:p-[1.625rem]">
-        <header className="max-w-[68ch]">
+        <header className="max-w-measure">
           <h1>{t("title")}</h1>
           <p className="mt-3 text-lead">{t("lead")}</p>
         </header>
 
-        <section aria-labelledby="about-why" className="panel mt-6 flex max-w-[72ch] items-start gap-3.5">
+        <section aria-labelledby="about-why" className="panel mt-6 flex max-w-measure items-start gap-3.5">
           <span
             aria-hidden
             className="flex size-10 flex-none items-center justify-center rounded-full bg-action text-action-ink"
@@ -119,7 +119,7 @@ export default async function AboutPage() {
           </ul>
         </section>
 
-        <section aria-labelledby="about-honest" className="mt-8 max-w-[72ch]">
+        <section aria-labelledby="about-honest" className="mt-8 max-w-measure">
           <h2 id="about-honest" className="text-heading">
             {t("honestTitle")}
           </h2>
@@ -130,7 +130,7 @@ export default async function AboutPage() {
           </ul>
         </section>
 
-        <section aria-labelledby="about-open" className="mt-8 max-w-[72ch]">
+        <section aria-labelledby="about-open" className="mt-8 max-w-measure">
           <h2 id="about-open" className="text-heading">
             {t("openTitle")}
           </h2>
@@ -138,7 +138,7 @@ export default async function AboutPage() {
           <p className="mt-2">{t.rich("openCode", LINKS)}</p>
         </section>
 
-        <section aria-labelledby="about-help" className="mt-8 max-w-[72ch]">
+        <section aria-labelledby="about-help" className="mt-8 max-w-measure">
           <h2 id="about-help" className="text-heading">
             {t("helpTitle")}
           </h2>
@@ -150,7 +150,7 @@ export default async function AboutPage() {
           <p className="mt-3">{t.rich("privacyNote", LINKS)}</p>
         </section>
 
-        <section aria-labelledby="about-fan" className="mt-8 max-w-[72ch] border-t border-panel-edge pt-5">
+        <section aria-labelledby="about-fan" className="mt-8 max-w-measure border-t border-panel-edge pt-5">
           <h2 id="about-fan" className="text-heading">
             {t("fanTitle")}
           </h2>

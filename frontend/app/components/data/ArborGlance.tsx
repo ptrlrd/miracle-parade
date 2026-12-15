@@ -34,7 +34,7 @@ export async function ArborGlance({ glance, lang }: { glance: Glance; lang: stri
       </section>
       <section aria-labelledby="arbor-kinds">
         <LeafHeading id="arbor-kinds" title={t("byKind")} tone="starsea" variant="article" />
-        <p className="mb-3 max-w-[68ch] text-small text-muted">{t("byKindNote")}</p>
+        <p className="mb-3 max-w-measure text-small text-muted">{t("byKindNote")}</p>
         <ul className="grid gap-2 sm:grid-cols-2">
           {glance.groups.map((group) => (
             <li key={group.key} className="panel">

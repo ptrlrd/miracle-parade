@@ -40,7 +40,7 @@ export default async function CraftingCalculatorPage() {
             <TitleMark name="hammer" />
             <h1>{t("crafting.title")}</h1>
           </div>
-          <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("crafting.lead")}</p>
+          <p className="mt-2 max-w-measure text-small sm:text-base">{t("crafting.lead")}</p>
         </header>
         <CraftingCalculator data={data} currency={currency} />
       </div>

@@ -115,7 +115,7 @@ export default async function DataIndexPage() {
           <TitleMark name="data" />
           <h1>{t("nav.data")}</h1>
         </div>
-        <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("data.lead")}</p>
+        <p className="mt-2 max-w-measure text-small sm:text-base">{t("data.lead")}</p>
         <p className="mt-2 text-small">
           <Link href="/systems" className="link">
             {t("systems.fromData")}

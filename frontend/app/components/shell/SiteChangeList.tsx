@@ -1,7 +1,8 @@
 import { useFormatter, useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { SiteChange } from "@/lib/api";
-import { localize } from "@/lib/localize";
+import type { Locale } from "@/i18n/locales";
+import { hasTranslation, localize } from "@/lib/localize";
 
 export default function SiteChangeList({
   changes,
@@ -31,7 +32,10 @@ export default function SiteChangeList({
           >
             {day(change.date)}
           </time>
-          <span className={clamp ? "line-clamp-2 min-w-0 flex-1" : "min-w-0 flex-1"}>
+          <span
+            lang={hasTranslation(change.title, locale as Locale) ? undefined : "en"}
+            className={clamp ? "line-clamp-2 min-w-0 flex-1" : "min-w-0 flex-1"}
+          >
             {change.href ? (
               <Link href={change.href} className="link">
                 {localize(change.title, locale)}

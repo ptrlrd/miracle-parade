@@ -662,8 +662,8 @@ export function MarketBoard({
               />
             </span>
           </summary>
-          <p className="mt-1 max-w-[68ch] text-fine text-muted">{t("lead")}</p>
-          <p className="mt-1 max-w-[68ch] text-fine text-muted">{t("visitHint")}</p>
+          <p className="mt-1 max-w-measure text-fine text-muted">{t("lead")}</p>
+          <p className="mt-1 max-w-measure text-fine text-muted">{t("visitHint")}</p>
         </details>
       </header>
 
@@ -807,7 +807,7 @@ export function MarketBoard({
           )}
           {empty && (
             <div className="panel mt-3 flex flex-col items-start gap-2.5">
-              <p className="max-w-[60ch] text-small">
+              <p className="max-w-measure text-small">
                 {view === "crops" ? t("board.emptyCrops") : t("board.emptyGoods")}
               </p>
               <Button onClick={openList}>{t("share.open")}</Button>

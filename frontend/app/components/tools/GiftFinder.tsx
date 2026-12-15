@@ -150,9 +150,7 @@ export function GiftFinder({ neighbors }: { neighbors: GiftNeighbor[] }) {
               <div className="flex items-center gap-3">
                 <IconTile entity={neighbor.art} size="lg" />
                 <div className="min-w-0">
-                  <h3 className="font-display text-headline leading-tight font-extrabold">
-                    {neighbor.name}
-                  </h3>
+                  <h2 className="text-headline leading-tight">{neighbor.name}</h2>
                   <Link href={neighbor.href} className="link text-small">
                     {t("openPage", { name: neighbor.name })}
                   </Link>
@@ -221,10 +219,10 @@ export function GiftFinder({ neighbors }: { neighbors: GiftNeighbor[] }) {
 
         {unknown.length > 0 && (
           <section aria-labelledby={`${uid}-unknown`}>
-            <h3 id={`${uid}-unknown`} className="flex flex-wrap items-baseline gap-x-2.5">
+            <h2 id={`${uid}-unknown`} className="flex flex-wrap items-baseline gap-x-2.5 text-subhead">
               {t("noData")}
               <span className="text-fine font-bold text-muted tabular-nums">{unknown.length}</span>
-            </h3>
+            </h2>
             <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-small">
               {unknown.map((entry) => (
                 <li key={entry.id} className="min-w-0">

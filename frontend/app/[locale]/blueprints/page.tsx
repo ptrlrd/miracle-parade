@@ -41,7 +41,7 @@ export default async function BlueprintsPage() {
               <TitleMark name="blueprint" />
               <h1>{t("blueprints.title")}</h1>
             </div>
-            <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("blueprints.lead")}</p>
+            <p className="mt-2 max-w-measure text-small sm:text-base">{t("blueprints.lead")}</p>
           </div>
           <Link href={SHARE_PATH} className={buttonClasses()}>
             <Plus aria-hidden className="size-4" strokeWidth={2.8} />

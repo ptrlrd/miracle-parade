@@ -59,7 +59,7 @@ export default async function CalendarPage() {
         kind="WebPage"
       />
       <div className="sheet p-4 sm:p-[1.625rem]">
-        <header className="max-w-[68ch]">
+        <header className="max-w-measure">
           <div className="flex items-center gap-2.5">
             <TitleMark name="calendar" />
             <h1>{t("nav.calendar")}</h1>
@@ -116,7 +116,7 @@ export default async function CalendarPage() {
           />
           {calendar && calendar.seasons.length > 0 ? (
             <>
-              <p className="mb-3 max-w-[68ch]">{t("calendar.seasonsLead")}</p>
+              <p className="mb-3 max-w-measure">{t("calendar.seasonsLead")}</p>
               <div className="overflow-x-auto rounded-ctl">
                 <table className="wiki-table">
                   <thead>
@@ -151,7 +151,7 @@ export default async function CalendarPage() {
             variant="article"
             count={seasonal.length}
           />
-          <p className="mb-3 max-w-[68ch]">{t("calendar.seasonalLead")}</p>
+          <p className="mb-3 max-w-measure">{t("calendar.seasonalLead")}</p>
           <div className="grid gap-3 md:grid-cols-2">
             {SEASONS.map((season) => {
               const rows = seasonal.filter((row) => row.seasons.includes(season));
@@ -186,7 +186,7 @@ export default async function CalendarPage() {
               variant="article"
               count={calendar.market.length}
             />
-            <p className="mb-3 max-w-[68ch]">{t("calendar.marketLead")}</p>
+            <p className="mb-3 max-w-measure">{t("calendar.marketLead")}</p>
             <div className="overflow-x-auto rounded-ctl">
               <table className="wiki-table">
                 <thead>

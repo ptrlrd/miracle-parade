@@ -108,6 +108,13 @@
       "last": "Terakhir dilaporkan",
       "handled": "Tandai selesai",
       "handleFailed": "Gagal menandai selesai. Coba lagi."
+    },
+    "overlay": {
+      "title": "Overlay yang masuk",
+      "lead": "Overlay Miracle Parade bisa masuk ke akunmu agar tanda ditemukan tetap sama dengan di situs.",
+      "count": "{count, plural, =0 {Tidak ada overlay yang masuk.} other {# overlay sedang masuk.}}",
+      "revoke": "Keluarkan semua overlay",
+      "failed": "Tidak berhasil. Coba lagi."
     }
   },
   "news": {
@@ -1244,6 +1251,10 @@
     "blueprints": {
       "title": "Perpustakaan cetak biru",
       "body": "Cetak biru yang kamu bagikan menyimpan yang kamu tulis dan gambar yang kamu tambahkan, dan bersifat publik sampai kamu hapus. Suka dan laporanmu disimpan bersama akunmu dan tidak pernah ditampilkan ke siapa pun."
+    },
+    "overlay": {
+      "title": "Overlay",
+      "body": "Overlay Miracle Parade menyimpan pengaturan, pin, dan tanda ditemukan di komputermu. Jika kamu masuk, overlay mendapat kunci sendiri yang hanya bisa membaca dan mengubah tanda ditemukan, dan kamu bisa mengeluarkan semua overlay dari halaman akun. Jika kamu mencopot pemasangannya, survei singkat akan terbuka; jawabannya disimpan tanpa apa pun yang bisa mengenalimu."
     }
   },
   "about": {
@@ -1841,7 +1852,8 @@
   "changes": {
     "lead": "Apa saja yang ditambahkan dan diubah di Miracle Parade, wiki Petit Planet, dari yang terbaru: halaman baru, alat, tabel data, dan perbaikan.",
     "siteTitle": "Di situs",
-    "entriesTitle": "Perubahan entri"
+    "entriesTitle": "Perubahan entri",
+    "englishOnly": "Catatan perubahan situs ditulis dalam bahasa Inggris."
   },
   "voyage": {
     "title": "Starsea Voyage",
@@ -3092,5 +3104,55 @@
     "usedIn": "Dipakai di cetak biru ini",
     "needs": "Butuh ×{qty}",
     "seeAllWith": "Lihat semua cetak biru dengan {name}"
+  },
+  "overlayLink": {
+    "title": "Hubungkan overlay Miracle Parade",
+    "lead": "Overlay Miracle Parade meminta masuk ke akunmu, agar tanda ditemukan tetap sama di game dan di situs.",
+    "warning": "Lanjutkan hanya jika kamu baru saja menekan Masuk dengan Discord di overlay milikmu sendiri. Jika seseorang mengirimimu tautan ini, tutup halaman ini.",
+    "codeLabel": "Ketik kode yang ditampilkan overlay",
+    "approve": "Hubungkan overlay",
+    "done": "Overlay sudah terhubung. Overlay akan selesai masuk sendiri dalam beberapa detik.",
+    "closeTab": "Kamu bisa menutup tab ini dan kembali ke game.",
+    "expired": "Tautan masuk ini sudah kedaluwarsa. Tekan Masuk di overlay lagi.",
+    "missing": "Tautan masuk ini tidak ada. Tekan Masuk di overlay untuk mendapatkan yang baru.",
+    "failed": "Terjadi kesalahan. Coba lagi sebentar lagi.",
+    "privacy": "Overlay mendapat kunci yang hanya bisa membaca dan mengubah tanda ditemukan. Kamu bisa mengeluarkan semua overlay dari halaman akun.",
+    "handing": "Menyerahkan proses masuk ke overlay…",
+    "blocked": "Browsermu tidak mengizinkan halaman ini menghubungi overlay. Tidak masalah: ketik saja kode yang ditampilkan overlay."
+  },
+  "uninstall": {
+    "title": "Bantu kami memperbaiki overlay",
+    "lead": "Sayang sekali kamu pergi. Jawaban tiga puluh detik membantu menentukan apa yang kami perbaiki berikutnya. Jika butuh bantuan, tanyakan di Discord kami.",
+    "discord": "Gabung ke Discord",
+    "reasonTitle": "Apa alasan utama kamu mencopot pemasangannya?",
+    "reasons": {
+      "reinstalling": "Aku hanya memasang ulang, atau akan memasang ulang nanti",
+      "bugs": "Masalah teknis: crash, bug, atau tidak bisa dibuka",
+      "performance": "Performa game-ku jadi turun",
+      "not-useful": "Tidak berguna untukku",
+      "confusing": "Membingungkan atau sulit dipakai",
+      "missing-features": "Tidak ada fitur yang kuinginkan",
+      "stopped-playing": "Aku sudah tidak main Petit Planet",
+      "not-working": "Aku tidak bisa membuatnya berjalan"
+    },
+    "detail": {
+      "bugs": "Apa yang salah?",
+      "missing-features": "Apa yang akan membuatnya lebih baik untukmu?"
+    },
+    "ratingTitle": "Bagaimana pengalamanmu secara keseluruhan?",
+    "ratingHint": "1 sangat buruk, 10 sangat bagus.",
+    "improvementTitle": "Satu hal apa yang bisa kami lakukan lebih baik?",
+    "improvementHint": "Opsional, tetapi jawaban inilah yang paling teliti kami baca.",
+    "returnTitle": "Apakah kamu akan mencobanya lagi jika itu diperbaiki?",
+    "return": {
+      "yes": "Ya",
+      "maybe": "Mungkin",
+      "no": "Tidak"
+    },
+    "send": "Kirim masukan",
+    "sending": "Mengirim…",
+    "failed": "Gagal mengirim. Coba lagi sebentar lagi.",
+    "thanks": "Terima kasih sudah memakai Miracle Parade.",
+    "thanksBody": "Jawabanmu langsung menentukan apa yang kami perbaiki dan buat berikutnya."
   }
 }

@@ -3,7 +3,7 @@ import { cn } from "@/lib/cn";
 
 export interface ButtonStyle {
   variant?: "primary" | "secondary" | "quiet";
-  size?: "sm" | "md";
+  size?: "sm" | "compact" | "md";
 }
 
 const VARIANTS: Record<NonNullable<ButtonStyle["variant"]>, string> = {
@@ -16,6 +16,7 @@ const VARIANTS: Record<NonNullable<ButtonStyle["variant"]>, string> = {
 
 const SIZES: Record<NonNullable<ButtonStyle["size"]>, string> = {
   sm: "leaf-sm min-h-[31px] px-[13px] text-small",
+  compact: "leaf min-h-10 px-3.5 text-small",
   md: "leaf min-h-11 px-[18px] text-base sm:min-h-10",
 };
 

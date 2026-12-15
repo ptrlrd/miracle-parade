@@ -33,7 +33,7 @@ export default async function SystemsPage() {
             <TitleMark name="systems" />
             <h1>{t("nav.systems")}</h1>
           </div>
-          <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("systems.lead")}</p>
+          <p className="mt-2 max-w-measure text-small sm:text-base">{t("systems.lead")}</p>
         </header>
         <ul className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
           {SYSTEMS.map((system) => {

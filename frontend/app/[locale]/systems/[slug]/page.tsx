@@ -93,7 +93,7 @@ export default async function SystemPage({ params }: Props) {
             <TitleMark name={system.art} />
             <h1>{t(`systems.items.${system.slug}.name`)}</h1>
           </div>
-          <p className="mt-2 max-w-[68ch] text-small sm:text-base">
+          <p className="mt-2 max-w-measure text-small sm:text-base">
             {t(`systems.items.${system.slug}.body`)}
           </p>
         </header>

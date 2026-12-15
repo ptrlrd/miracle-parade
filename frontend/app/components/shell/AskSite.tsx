@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
+import { createPortal } from "react-dom";
 import { useLocale, useTranslations } from "next-intl";
 import { ArrowUp, Eraser, FileText, MessagesSquare, Smile, X } from "lucide-react";
 import { useConsentPending } from "@/app/components/analytics/analytics-store";
@@ -31,7 +32,7 @@ import {
   type AskHelper,
   type ChatMessage,
 } from "@/lib/ask-chat";
-import { ASK_QUESTION_MAX, answerParagraphs, checkQuestion, secondsLeft, type AskStatus } from "@/lib/ask-site";
+import { ASK_DOCK_ID, ASK_QUESTION_MAX, answerParagraphs, checkQuestion, secondsLeft, type AskStatus } from "@/lib/ask-site";
 import { cn } from "@/lib/cn";
 import { askSiteQuestion, askSiteStatus, askSiteSticker, askSiteSupport } from "@/lib/editor-api";
 import { DISCORD_URL } from "@/lib/site";
@@ -42,10 +43,25 @@ const RING = 2 * Math.PI * 19;
 const PHONE = "(max-width: 639px)";
 const TOUCH = "(pointer: coarse)";
 const SPOT =
-  "fixed right-3 z-40 bottom-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom)+1.75rem)] xl:right-5 xl:bottom-5";
+  "fixed right-3 z-40 bottom-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom)+1.75rem)] size-14 rounded-full border-[3px] border-paper shadow-[0_4px_0_var(--edge)] xl:right-5 xl:bottom-5";
+const DOCKED = "relative ml-auto size-9 shrink-0 rounded-full border-2 border-bar-raise";
 const WINDOW =
-  "fixed inset-x-0 top-[var(--ask-top,0px)] z-50 h-[var(--ask-height,100dvh)] sm:inset-x-auto sm:top-[4.75rem] sm:right-3 sm:bottom-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom)+7.5rem)] sm:z-40 sm:h-auto sm:w-[23.75rem] xl:top-auto xl:right-5 xl:bottom-[7rem] xl:h-[min(35rem,calc(100dvh-12.25rem))]";
+  "fixed inset-x-0 top-[var(--ask-top,0px)] z-50 h-[var(--ask-height,100dvh)] sm:inset-x-auto sm:top-[4.75rem] sm:right-3 sm:bottom-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom)+6.25rem)] sm:z-40 sm:h-auto sm:w-[23.75rem] xl:top-auto xl:right-5 xl:bottom-24 xl:h-[min(35rem,calc(100dvh-11.25rem))]";
 const CALM = "[-webkit-tap-highlight-color:transparent] touch-manipulation";
+
+function subscribePhone(onChange: () => void): () => void {
+  const query = window.matchMedia(PHONE);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
+function currentDock(): HTMLElement | null {
+  return window.matchMedia(PHONE).matches ? document.getElementById(ASK_DOCK_ID) : null;
+}
+
+function noDock(): null {
+  return null;
+}
 
 function matches(query: string): boolean {
   return typeof window !== "undefined" && window.matchMedia(query).matches;
@@ -131,6 +147,7 @@ export function AskSite() {
   const log = useRef<HTMLDivElement>(null);
   const refocus = useRef(false);
   const consentPending = useConsentPending();
+  const dock = useSyncExternalStore(subscribePhone, currentDock, noDock);
   const [status, setStatus] = useState<AskStatus | null>(null);
   const [open, setOpen] = useState(false);
   const [thread, setThread] = useState<ChatMessage[]>([]);
@@ -362,37 +379,43 @@ export function AskSite() {
   const tooLong = Array.from(text.trim()).length > max;
   const idle = !text.trim() || tooLong || busy;
 
-  return (
-    <>
-      <button
-        ref={opener}
-        type="button"
-        onClick={() => {
-          if (open) {
-            close();
-            return;
-          }
-          setRoll(Math.random());
-          setOpen(true);
-        }}
-        aria-label={open ? t("close") : t("open", { name })}
-        aria-expanded={open}
-        aria-controls={`${uid}-window`}
-        className={cn(
-          SPOT,
-          CALM,
-          "size-[4.75rem] cursor-pointer rounded-full border-[3px] border-paper bg-tile-pink p-0 shadow-[0_4px_0_var(--edge)] transition-transform duration-150 hover:scale-105 active:scale-95 motion-reduce:transition-none",
-          open ? "max-sm:hidden" : "motion-safe:animate-[ask-bob_3.2s_ease-in-out_infinite]",
-        )}
-      >
-        <Face helper={helper} className="size-full text-display" />
+  const launcher = (
+    <button
+      ref={opener}
+      type="button"
+      onClick={() => {
+        if (open) {
+          close();
+          return;
+        }
+        setRoll(Math.random());
+        setOpen(true);
+      }}
+      aria-label={open ? t("close") : t("open", { name })}
+      aria-expanded={open}
+      aria-controls={`${uid}-window`}
+      className={cn(
+        dock ? DOCKED : SPOT,
+        CALM,
+        "cursor-pointer bg-tile-pink p-0 transition-transform duration-150 hover:scale-105 active:scale-95 motion-reduce:transition-none",
+        !dock && (open ? "max-sm:hidden" : "motion-safe:animate-[ask-bob_3.2s_ease-in-out_infinite]"),
+      )}
+    >
+      <Face helper={helper} className={cn("on-sheet size-full", dock ? "text-lead" : "text-headline")} />
+      {!dock && (
         <span
           aria-hidden
-          className="absolute -top-1.5 -right-1.5 inline-flex size-[1.9rem] items-center justify-center rounded-full border-2 border-paper bg-ask-badge font-display text-lead leading-none font-extrabold text-ask-badge-ink"
+          className="absolute -top-1 -right-1 inline-flex size-6 items-center justify-center rounded-full border-2 border-paper bg-ask-badge font-display text-small leading-none font-extrabold text-ask-badge-ink"
         >
           {open ? "×" : "?"}
         </span>
-      </button>
+      )}
+    </button>
+  );
+
+  return (
+    <>
+      {dock ? createPortal(launcher, dock) : launcher}
 
       {open && (
         <section
@@ -407,7 +430,7 @@ export function AskSite() {
         >
           <span
             aria-hidden
-            className="absolute right-7 -bottom-[0.7rem] hidden size-5 rotate-45 rounded-[0.3rem] border-r-[3px] border-b-[3px] border-panel-edge bg-sheet sm:block"
+            className="absolute right-[1.125rem] -bottom-[0.7rem] hidden size-5 rotate-45 rounded-[0.3rem] border-r-[3px] border-b-[3px] border-panel-edge bg-sheet sm:block"
           />
           <header className="flex flex-none items-center gap-2 border-b-[3px] border-dotted border-line bg-panel px-3 pt-[calc(0.5rem+env(safe-area-inset-top))] pb-2 sm:rounded-t-[1.3rem] sm:pt-2">
             <Face helper={helper} className="size-10 flex-none border-2 border-paper" />

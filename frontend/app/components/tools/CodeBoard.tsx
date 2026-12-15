@@ -406,7 +406,7 @@ export function CodeBoard() {
         {account.status === "unavailable" && <p className="text-small">{fb("unavailable")}</p>}
         {account.status === "signedOut" && (
           <div className="flex flex-col items-start gap-2.5">
-            <p className="max-w-[60ch] text-small">{t("signInLead")}</p>
+            <p className="max-w-measure text-small">{t("signInLead")}</p>
             <a href={signInHref(PATH)} className={buttonClasses()}>
               {fb("signIn")}
             </a>

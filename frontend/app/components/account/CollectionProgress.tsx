@@ -57,7 +57,7 @@ export function CollectionProgress({ totals }: { totals: SectionCounts }) {
   );
 
   return (
-    <section aria-labelledby={`${uid}-title`} className="flex w-full max-w-[68ch] flex-col gap-3">
+    <section aria-labelledby={`${uid}-title`} className="flex w-full max-w-measure flex-col gap-3">
       <div>
         <h2 id={`${uid}-title`}>{t("account.progressTitle")}</h2>
         <p className="mt-1 text-small text-muted">{t("account.progressLead")}</p>

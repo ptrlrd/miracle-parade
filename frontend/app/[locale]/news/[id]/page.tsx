@@ -91,7 +91,7 @@ async function Item({ params }: Props) {
           {t("nav.news")}
         </Link>
       </p>
-      <header className="mt-2 max-w-[72ch]">
+      <header className="mt-2 max-w-measure">
         <h1>{title}</h1>
         <p className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-small text-muted">
           <Tag>{t(`news.category.${item.category}`)}</Tag>
@@ -104,12 +104,12 @@ async function Item({ params }: Props) {
         </p>
       </header>
       {localize(item.summary, locale) ? (
-        <p className="mt-5 max-w-[72ch] text-lead">{localize(item.summary, locale)}</p>
+        <p className="mt-5 max-w-measure text-lead">{localize(item.summary, locale)}</p>
       ) : (
-        <p className="mt-5 max-w-[72ch] text-muted">{t("news.noSummary")}</p>
+        <p className="mt-5 max-w-measure text-muted">{t("news.noSummary")}</p>
       )}
 
-      <div className="panel mt-6 flex max-w-[72ch] flex-col items-start gap-2.5">
+      <div className="panel mt-6 flex max-w-measure flex-col items-start gap-2.5">
         <p className="text-small">
           <b className="font-extrabold">{t("news.official")}:</b> {item.officialTitle}
         </p>

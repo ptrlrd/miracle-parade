@@ -83,7 +83,7 @@ export default async function DiscordBotPage() {
             />
             <h1>{t("discordBot.title")}</h1>
           </div>
-          <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("discordBot.lead")}</p>
+          <p className="mt-2 max-w-measure text-small sm:text-base">{t("discordBot.lead")}</p>
           <div className="mt-4 flex flex-wrap gap-2.5">
             <a href={MOBAI_INVITE_URL} target="_blank" rel="noopener noreferrer" className={buttonClasses()}>
               {t("discordBot.add")}
@@ -105,18 +105,18 @@ export default async function DiscordBotPage() {
               {t("discordBot.dashboard")}
             </a>
           </div>
-          <p className="mt-2 max-w-[68ch] text-fine text-muted">{t("discordBot.addNote")}</p>
+          <p className="mt-2 max-w-measure text-fine text-muted">{t("discordBot.addNote")}</p>
         </header>
 
         <section className="panel">
           <h2>{t("discordBot.lookupsTitle")}</h2>
-          <p className="mt-1 max-w-[68ch] text-small">{t("discordBot.lookupsLead")}</p>
+          <p className="mt-1 max-w-measure text-small">{t("discordBot.lookupsLead")}</p>
           <CommandList commands={LOOKUPS} describe={describe} />
         </section>
 
         <section className="panel">
           <h2>{t("discordBot.marketTitle")}</h2>
-          <p className="mt-1 max-w-[68ch] text-small">
+          <p className="mt-1 max-w-measure text-small">
             {t.rich("discordBot.marketLead", {
               market: (chunks) => (
                 <Link href="/market" className="link">
@@ -135,14 +135,14 @@ export default async function DiscordBotPage() {
 
         <section className="panel">
           <h2>{t("discordBot.extrasTitle")}</h2>
-          <ul className="mt-2 flex max-w-[68ch] list-disc flex-col gap-1.5 pl-5 text-small">
+          <ul className="mt-2 flex max-w-measure list-disc flex-col gap-1.5 pl-5 text-small">
             {EXTRAS.map((key) => (
               <li key={key}>{t(`discordBot.extras.${key}`)}</li>
             ))}
           </ul>
         </section>
 
-        <p className="max-w-[68ch] text-fine text-muted">{t("discordBot.unofficial")}</p>
+        <p className="max-w-measure text-fine text-muted">{t("discordBot.unofficial")}</p>
       </div>
     </div>
   );

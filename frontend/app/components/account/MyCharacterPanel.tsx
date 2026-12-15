@@ -38,7 +38,7 @@ export function MyCharacterPanel({ wardrobe }: { wardrobe: Wardrobe }) {
   const heading = (
     <div>
       <h2 id={`${uid}-title`}>{t("characterTitle")}</h2>
-      <p className="mt-1 max-w-[68ch] text-small text-muted">{t("characterLead")}</p>
+      <p className="mt-1 max-w-measure text-small text-muted">{t("characterLead")}</p>
     </div>
   );
   const stage = (

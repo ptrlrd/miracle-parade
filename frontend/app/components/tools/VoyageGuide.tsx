@@ -569,7 +569,7 @@ export function VoyageGuide({
           className="border-t-[3px] border-dotted border-line pt-4"
         >
           <h2 id="voyage-encounters">{t("encounters")}</h2>
-          <p className="mt-1 max-w-[68ch] text-small text-muted">
+          <p className="mt-1 max-w-measure text-small text-muted">
             {t("encountersLead")}
           </p>
           <ul className="mt-2.5 grid gap-x-6 sm:grid-cols-2">

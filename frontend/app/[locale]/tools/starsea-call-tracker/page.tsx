@@ -40,7 +40,7 @@ export default async function StarseaCallTrackerPage() {
             <TitleMark name="wish" />
             <h1>{t("starseaCall.title")}</h1>
           </div>
-          <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("starseaCall.lead")}</p>
+          <p className="mt-2 max-w-measure text-small sm:text-base">{t("starseaCall.lead")}</p>
         </header>
         <StarseaCallTracker pools={pools} costs={costs} banners={banners} />
       </div>

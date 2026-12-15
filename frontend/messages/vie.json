@@ -108,6 +108,13 @@
       "last": "Báo cáo gần nhất",
       "handled": "Đánh dấu đã xử lý",
       "handleFailed": "Không đánh dấu được. Hãy thử lại."
+    },
+    "overlay": {
+      "title": "Lớp phủ đã đăng nhập",
+      "lead": "Lớp phủ Miracle Parade có thể đăng nhập vào tài khoản của bạn để giữ dấu đã tìm thấy khớp với trang.",
+      "count": "{count, plural, =0 {Không có lớp phủ nào đang đăng nhập.} other {Có # lớp phủ đang đăng nhập.}}",
+      "revoke": "Đăng xuất mọi lớp phủ",
+      "failed": "Không thành công. Hãy thử lại."
     }
   },
   "news": {
@@ -1244,6 +1251,10 @@
     "blueprints": {
       "title": "Thư viện bản thiết kế",
       "body": "Bản thiết kế bạn chia sẻ lưu những gì bạn nhập và ảnh bạn thêm, và được công khai cho đến khi bạn xóa. Lượt thích và báo cáo của bạn được lưu cùng tài khoản và không bao giờ hiển thị cho ai."
+    },
+    "overlay": {
+      "title": "Lớp phủ",
+      "body": "Lớp phủ Miracle Parade lưu cài đặt, ghim và dấu đã tìm thấy trên máy tính của bạn. Nếu bạn đăng nhập, nó nhận một khóa riêng chỉ có thể đọc và thay đổi dấu đã tìm thấy, và bạn có thể đăng xuất mọi lớp phủ từ trang tài khoản. Nếu bạn gỡ cài đặt, một khảo sát ngắn sẽ mở ra; câu trả lời được lưu mà không có thông tin nào nhận diện bạn."
     }
   },
   "about": {
@@ -1841,7 +1852,8 @@
   "changes": {
     "lead": "Những gì đã được thêm và thay đổi trên Miracle Parade, wiki về Petit Planet, mới nhất ở trên cùng: trang mới, công cụ, bảng dữ liệu và các bản sửa lỗi.",
     "siteTitle": "Trên trang",
-    "entriesTitle": "Thay đổi của các mục"
+    "entriesTitle": "Thay đổi của các mục",
+    "englishOnly": "Nhật ký thay đổi của trang được viết bằng tiếng Anh."
   },
   "voyage": {
     "title": "Du Hành Biển Sao",
@@ -3092,5 +3104,55 @@
     "usedIn": "Được dùng trong các bản thiết kế này",
     "needs": "Cần ×{qty}",
     "seeAllWith": "Xem mọi bản thiết kế có {name}"
+  },
+  "overlayLink": {
+    "title": "Liên kết lớp phủ Miracle Parade",
+    "lead": "Lớp phủ Miracle Parade đang xin đăng nhập vào tài khoản của bạn, để dấu đã tìm thấy giống nhau trong game và trên trang.",
+    "warning": "Chỉ tiếp tục nếu bạn vừa bấm Đăng nhập bằng Discord trong lớp phủ của chính mình. Nếu ai đó gửi bạn liên kết này, hãy đóng trang này.",
+    "codeLabel": "Nhập mã lớp phủ đang hiển thị",
+    "approve": "Liên kết lớp phủ",
+    "done": "Đã liên kết lớp phủ. Lớp phủ sẽ tự đăng nhập xong sau vài giây.",
+    "closeTab": "Bạn có thể đóng thẻ này và quay lại game.",
+    "expired": "Liên kết đăng nhập này đã hết hạn. Hãy bấm Đăng nhập trong lớp phủ một lần nữa.",
+    "missing": "Liên kết đăng nhập này không tồn tại. Hãy bấm Đăng nhập trong lớp phủ để nhận liên kết mới.",
+    "failed": "Đã xảy ra lỗi. Hãy thử lại sau giây lát.",
+    "privacy": "Lớp phủ nhận một khóa chỉ có thể đọc và thay đổi dấu đã tìm thấy. Bạn có thể đăng xuất mọi lớp phủ từ trang tài khoản.",
+    "handing": "Đang chuyển đăng nhập cho lớp phủ…",
+    "blocked": "Trình duyệt không cho trang này kết nối tới lớp phủ. Không sao: hãy nhập mã lớp phủ đang hiển thị."
+  },
+  "uninstall": {
+    "title": "Giúp chúng tôi cải thiện lớp phủ",
+    "lead": "Tiếc vì bạn rời đi. Ba mươi giây trả lời sẽ giúp chúng tôi quyết định sửa gì tiếp theo. Nếu cần giúp đỡ, hãy hỏi trên Discord của chúng tôi.",
+    "discord": "Tham gia Discord",
+    "reasonTitle": "Lý do chính khiến bạn gỡ cài đặt là gì?",
+    "reasons": {
+      "reinstalling": "Tôi chỉ cài lại, hoặc sẽ cài lại sau",
+      "bugs": "Lỗi kỹ thuật: văng, lỗi, hoặc không mở được",
+      "performance": "Nó làm game chạy chậm hơn",
+      "not-useful": "Nó không hữu ích với tôi",
+      "confusing": "Khó hiểu hoặc khó dùng",
+      "missing-features": "Thiếu tính năng tôi muốn",
+      "stopped-playing": "Tôi không chơi Petit Planet nữa",
+      "not-working": "Tôi không làm cho nó chạy được"
+    },
+    "detail": {
+      "bugs": "Đã có chuyện gì?",
+      "missing-features": "Điều gì sẽ làm nó tốt hơn cho bạn?"
+    },
+    "ratingTitle": "Trải nghiệm tổng thể của bạn thế nào?",
+    "ratingHint": "1 là rất tệ, 10 là rất tốt.",
+    "improvementTitle": "Một điều chúng tôi có thể làm tốt hơn là gì?",
+    "improvementHint": "Không bắt buộc, nhưng đây là câu trả lời chúng tôi đọc kỹ nhất.",
+    "returnTitle": "Nếu điều đó được sửa, bạn có dùng thử lại không?",
+    "return": {
+      "yes": "Có",
+      "maybe": "Có thể",
+      "no": "Không"
+    },
+    "send": "Gửi phản hồi",
+    "sending": "Đang gửi…",
+    "failed": "Không gửi được. Hãy thử lại sau giây lát.",
+    "thanks": "Cảm ơn bạn đã dùng Miracle Parade.",
+    "thanksBody": "Câu trả lời của bạn sẽ đi thẳng vào những gì chúng tôi sửa và làm tiếp theo."
   }
 }

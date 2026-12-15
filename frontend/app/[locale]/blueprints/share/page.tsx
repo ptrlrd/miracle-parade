@@ -29,7 +29,7 @@ export default async function ShareBlueprintPage() {
             <TitleMark name="blueprint" />
             <h1>{t("share")}</h1>
           </div>
-          <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("shareLead")}</p>
+          <p className="mt-2 max-w-measure text-small sm:text-base">{t("shareLead")}</p>
         </header>
         <BlueprintShare tags={tags} />
       </div>

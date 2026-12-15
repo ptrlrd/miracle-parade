@@ -245,12 +245,14 @@ Art sits on six pastels (`tile-pink`, `-blue`, `-green`, `-plum`, `-yellow`, `-c
 - **Heading** (800, clamp(1.375rem to 1.6875rem), 1.12): article `h2`, with the leaf marker.
 - **Headline** (800, clamp(1.3125rem to 1.5rem), 1.1): panel and card headings, the wordmark.
 - **Subhead** (800, 1.1875rem, 1.15): `h3`, tile names.
-- **Lead** (600, 1.0625rem, 1.6): descriptions and article prose, capped near 68ch (target about 62ch).
+- **Lead** (600, 1.0625rem, 1.6): descriptions and article prose, capped by the `measure` token (`max-w-measure`, 31em, about 70 Latin characters; 38em for Chinese, Japanese and Korean).
 - **Body** (600, 1rem, 1.5), **Small** (0.9375rem), **Fine** (0.84375rem), **Micro** (0.75rem, tabular figures).
 
-Chinese (both scripts), Korean and Thai use the reader's system font after the two Latin fonts, at weight 500. Russian headings fall to Nunito, which has Cyrillic. Japanese headings break between phrases. Tables, definition lists, times and `kbd` use tabular figures.
+Chinese (both scripts), Korean and Thai use the reader's system font after the two Latin fonts, at weight 500. Russian headings fall to Nunito, which has Cyrillic. Japanese text breaks between phrases everywhere (`word-break: auto-phrase`), and Chinese, Japanese and Korean text wraps with `text-wrap: pretty`, so a label never strands one character on its own line. Text shown in English inside another locale (site changes) carries `lang="en"`; the home page shows only translated site changes outside English. Tables, definition lists, times and `kbd` use tabular figures.
 
 **The Named Step Rule.** Components use the `text-*` steps above, never literal sizes.
+
+**Sentence case.** Every label, button, heading and menu group is in sentence case ("Daily tracker", "Neighbor planner"); names from the game keep the game's own capitals ("Omni Gallery", "Starsea Call", "Chef Level"). No uppercase label styling.
 
 ## Layout
 
@@ -282,6 +284,7 @@ The **leaf marker** (`leaf-mark` utility, `SectionMark`) is the site's heading g
 - **Primary:** flat planet green, white text on paper, ink text on the sky.
 - **Secondary / Quiet:** a clear fill with a thin rule ring; quiet has no fill.
 - **Press:** darkens and shrinks slightly.
+- **Sign in:** always the primary button (`buttonClasses`); the bar uses the `compact` size. On the slate bar the green is the bright step with ink text, on paper the deep step with white text; the shape, weight and label are the same everywhere.
 
 ### Chips
 - **Style:** pale pill with a line border (`chipClasses`); used for filters and the planners' radio groups.
@@ -292,11 +295,13 @@ The **leaf marker** (`leaf-mark` utility, `SectionMark`) is the site's heading g
 - **Panel** and **tile** utilities: oat grouping inside a sheet; tiles add a bottom edge.
 
 ### Inputs / Fields
+- **Selects:** always the `Select` pill with its own chevron, never the browser's native look; `compact` for small pickers inside cards (the server picker).
 - **Style:** paper pill, line ring, 40px high; the search pill in the bar and the hero both open the modal (Ctrl K). While the hero search is on screen the bar's search pill is hidden, so a page never shows two search fields.
 
 ### Navigation
 - **Bar:** slate, hanging, rounded bottom corners; current pill green.
 - **Phone tab bar:** slate, five sections, current tab green. Each tab shows its section's Browse art at 32px.
+- **Helper launcher:** on phones the question helper docks in the bar as a 36px face beside search, clear of the tab bar's thumb zone. From 640px it floats bottom right at 56px, and the footer keeps 6rem of room below its last links so nothing sits under it.
 
 ### LeafHeading
 A heading with the leaf marker; `panel` variant for panels, `article` variant on a dotted rule. The leaf takes the section hue, or gold for `action`. It takes no icon.

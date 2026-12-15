@@ -34,7 +34,7 @@ export default async function ItemFinderPage() {
             <TitleMark name="finder" />
             <h1>{t("itemFinder.title")}</h1>
           </div>
-          <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("itemFinder.lead")}</p>
+          <p className="mt-2 max-w-measure text-small sm:text-base">{t("itemFinder.lead")}</p>
         </header>
         <ItemFinder />
       </div>

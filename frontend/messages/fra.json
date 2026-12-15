@@ -108,6 +108,13 @@
       "last": "Dernier signalement",
       "handled": "Marquer comme traité",
       "handleFailed": "Impossible de marquer comme traité. Réessaie."
+    },
+    "overlay": {
+      "title": "Connexions de l'overlay",
+      "lead": "L'overlay Miracle Parade peut se connecter à ton compte pour garder tes marques « trouvé » identiques à celles du site.",
+      "count": "{count, plural, =0 {Aucun overlay n'est connecté.} one {Un overlay est connecté.} other {# overlays sont connectés.}}",
+      "revoke": "Déconnecter tous les overlays",
+      "failed": "Ça n'a pas marché. Réessaie."
     }
   },
   "news": {
@@ -1244,6 +1251,10 @@
     "blueprints": {
       "title": "Bibliothèque de plans",
       "body": "Un plan que tu partages conserve ce que tu y écris et l'image que tu ajoutes, et reste public jusqu'à ce que tu le supprimes. Tes j'aime et signalements sont enregistrés avec ton compte et ne sont jamais montrés à personne."
+    },
+    "overlay": {
+      "title": "L'overlay",
+      "body": "L'overlay Miracle Parade garde tes réglages, tes épingles et tes marques « trouvé » sur ton ordinateur. Si tu le connectes, il reçoit sa propre clé, qui peut seulement lire et modifier tes marques « trouvé », et tu peux déconnecter tous les overlays depuis ta page de compte. Si tu le désinstalles, un court sondage s'ouvre ; ses réponses sont enregistrées sans rien qui permette de t'identifier."
     }
   },
   "about": {
@@ -1841,7 +1852,8 @@
   "changes": {
     "lead": "Ce qui a été ajouté et modifié sur Miracle Parade, le wiki de P'tite Planète, du plus récent au plus ancien : nouvelles pages, outils, tableaux de données et corrections.",
     "siteTitle": "Sur le site",
-    "entriesTitle": "Modifications des entrées"
+    "entriesTitle": "Modifications des entrées",
+    "englishOnly": "Les notes de mise à jour du site sont rédigées en anglais."
   },
   "voyage": {
     "title": "Voyage stellaire",
@@ -3092,5 +3104,55 @@
     "usedIn": "Utilisé dans ces plans",
     "needs": "Il en faut ×{qty}",
     "seeAllWith": "Voir tous les plans avec {name}"
+  },
+  "overlayLink": {
+    "title": "Associer l'overlay Miracle Parade",
+    "lead": "L'overlay Miracle Parade demande à se connecter à ton compte, pour que tes marques « trouvé » restent les mêmes en jeu et sur le site.",
+    "warning": "Continue seulement si tu viens d'appuyer sur Se connecter avec Discord dans ton propre overlay. Si quelqu'un t'a envoyé ce lien, ferme cette page.",
+    "codeLabel": "Saisis le code affiché par ton overlay",
+    "approve": "Associer l'overlay",
+    "done": "L'overlay est associé. Il termine sa connexion tout seul en quelques secondes.",
+    "closeTab": "Tu peux fermer cet onglet et retourner au jeu.",
+    "expired": "Ce lien de connexion a expiré. Appuie de nouveau sur Se connecter dans l'overlay.",
+    "missing": "Ce lien de connexion n'existe pas. Appuie sur Se connecter dans l'overlay pour en obtenir un nouveau.",
+    "failed": "Une erreur s'est produite. Réessaie dans un instant.",
+    "privacy": "L'overlay reçoit une clé qui peut seulement lire et modifier tes marques « trouvé ». Tu peux déconnecter tous les overlays depuis ta page de compte.",
+    "handing": "Transmission de la connexion à ton overlay…",
+    "blocked": "Ton navigateur n'a pas laissé cette page joindre l'overlay. Pas de souci : saisis plutôt le code affiché par ton overlay."
+  },
+  "uninstall": {
+    "title": "Aide-nous à améliorer l'overlay",
+    "lead": "Dommage de te voir partir. Trente secondes de réponses nous aident à choisir ce que nous corrigeons ensuite. Si tu as besoin d'aide, pose ta question sur notre Discord.",
+    "discord": "Rejoindre le Discord",
+    "reasonTitle": "Quelle est la raison principale de la désinstallation ?",
+    "reasons": {
+      "reinstalling": "Je réinstalle simplement, ou je réinstallerai plus tard",
+      "bugs": "Problèmes techniques : plantages, bugs, ou il ne s'ouvrait pas",
+      "performance": "Il ralentissait mon jeu",
+      "not-useful": "Il ne m'était pas utile",
+      "confusing": "C'était déroutant ou difficile à utiliser",
+      "missing-features": "Il manque des fonctions que je veux",
+      "stopped-playing": "Je ne joue plus à P'tite Planète",
+      "not-working": "Je n'ai pas réussi à le faire fonctionner"
+    },
+    "detail": {
+      "bugs": "Qu'est-ce qui n'a pas marché ?",
+      "missing-features": "Qu'est-ce qui le rendrait meilleur pour toi ?"
+    },
+    "ratingTitle": "Comment s'est passée ton expérience dans l'ensemble ?",
+    "ratingHint": "1, c'est très mauvais ; 10, c'est excellent.",
+    "improvementTitle": "Quelle est la chose que nous pourrions mieux faire ?",
+    "improvementHint": "Facultatif, mais c'est la réponse que nous lisons le plus attentivement.",
+    "returnTitle": "Le réessaierais-tu si c'était corrigé ?",
+    "return": {
+      "yes": "Oui",
+      "maybe": "Peut-être",
+      "no": "Non"
+    },
+    "send": "Envoyer mon avis",
+    "sending": "Envoi…",
+    "failed": "L'envoi a échoué. Réessaie dans un instant.",
+    "thanks": "Merci d'avoir utilisé Miracle Parade.",
+    "thanksBody": "Tes réponses guident directement ce que nous corrigeons et construisons ensuite."
   }
 }

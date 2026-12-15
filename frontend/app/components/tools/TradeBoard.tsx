@@ -321,7 +321,7 @@ export function TradeBoard() {
         {account.status === "unavailable" && <p className="text-small">{fb("unavailable")}</p>}
         {account.status === "signedOut" && (
           <div className="flex flex-col items-start gap-2.5">
-            <p className="max-w-[60ch] text-small">{codes("signInLead")}</p>
+            <p className="max-w-measure text-small">{codes("signInLead")}</p>
             <a href={signInHref(TRADE_PATH)} className={buttonClasses()}>
               {fb("signIn")}
             </a>

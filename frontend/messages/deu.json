@@ -108,6 +108,13 @@
       "last": "Zuletzt gemeldet",
       "handled": "Als erledigt markieren",
       "handleFailed": "Konnte nicht markiert werden. Versuch es erneut."
+    },
+    "overlay": {
+      "title": "Overlay-Anmeldungen",
+      "lead": "Das Miracle-Parade-Overlay kann sich bei deinem Konto anmelden, damit deine Gefunden-Markierungen mit der Website übereinstimmen.",
+      "count": "{count, plural, =0 {Kein Overlay ist angemeldet.} one {Ein Overlay ist angemeldet.} other {# Overlays sind angemeldet.}}",
+      "revoke": "Alle Overlays abmelden",
+      "failed": "Das hat nicht geklappt. Versuch es noch einmal."
     }
   },
   "news": {
@@ -1244,6 +1251,10 @@
     "blueprints": {
       "title": "Bauplan-Bibliothek",
       "body": "Ein Bauplan, den du teilst, speichert, was du eintippst, und das Bild, das du hinzufügst, und ist öffentlich, bis du ihn löschst. Deine Likes und Meldungen werden mit deinem Konto gespeichert und niemandem gezeigt."
+    },
+    "overlay": {
+      "title": "Das Overlay",
+      "body": "Das Miracle-Parade-Overlay speichert deine Einstellungen, angehefteten Einträge und Gefunden-Markierungen auf deinem Computer. Wenn du es anmeldest, bekommt es einen eigenen Schlüssel, der nur deine Gefunden-Markierungen lesen und ändern kann, und du kannst alle Overlays auf deiner Kontoseite abmelden. Wenn du es deinstallierst, öffnet sich eine kurze Umfrage; die Antworten werden ohne etwas gespeichert, das dich erkennbar macht."
     }
   },
   "about": {
@@ -1841,7 +1852,8 @@
   "changes": {
     "lead": "Was auf Miracle Parade, dem Wiki zu Petit Planet, hinzugekommen ist und sich geändert hat, das Neueste zuerst: neue Seiten, Tools, Datentabellen und Korrekturen.",
     "siteTitle": "Auf der Seite",
-    "entriesTitle": "Änderungen an Einträgen"
+    "entriesTitle": "Änderungen an Einträgen",
+    "englishOnly": "Die Änderungen an der Website sind auf Englisch geschrieben."
   },
   "voyage": {
     "title": "Sternenreise",
@@ -3092,5 +3104,55 @@
     "usedIn": "In diesen Bauplänen verwendet",
     "needs": "Braucht ×{qty}",
     "seeAllWith": "Alle Baupläne mit {name} ansehen"
+  },
+  "overlayLink": {
+    "title": "Miracle-Parade-Overlay verbinden",
+    "lead": "Das Miracle-Parade-Overlay möchte sich bei deinem Konto anmelden, damit deine Gefunden-Markierungen im Spiel und auf der Website gleich bleiben.",
+    "warning": "Mach nur weiter, wenn du gerade in deinem eigenen Overlay auf „Mit Discord anmelden“ gedrückt hast. Wenn dir jemand diesen Link geschickt hat, schließ diese Seite.",
+    "codeLabel": "Gib den Code ein, den dein Overlay anzeigt",
+    "approve": "Overlay verbinden",
+    "done": "Das Overlay ist verbunden. Es schließt die Anmeldung in ein paar Sekunden selbst ab.",
+    "closeTab": "Du kannst diesen Tab schließen und zum Spiel zurückkehren.",
+    "expired": "Dieser Anmeldelink ist abgelaufen. Drück im Overlay noch einmal auf „Anmelden“.",
+    "missing": "Diesen Anmeldelink gibt es nicht. Drück im Overlay auf „Anmelden“, um einen neuen zu bekommen.",
+    "failed": "Etwas ist schiefgegangen. Versuch es gleich noch einmal.",
+    "privacy": "Das Overlay bekommt einen Schlüssel, der nur deine Gefunden-Markierungen lesen und ändern kann. Du kannst alle Overlays auf deiner Kontoseite abmelden.",
+    "handing": "Anmeldung wird an dein Overlay übergeben…",
+    "blocked": "Dein Browser hat dieser Seite nicht erlaubt, das Overlay zu erreichen. Kein Problem: Gib stattdessen den Code ein, den dein Overlay anzeigt."
+  },
+  "uninstall": {
+    "title": "Hilf uns, das Overlay besser zu machen",
+    "lead": "Schade, dass du gehst. Dreißig Sekunden Antworten bestimmen, was wir als Nächstes reparieren. Wenn du Hilfe brauchst, frag in unserem Discord.",
+    "discord": "Dem Discord beitreten",
+    "reasonTitle": "Was ist der Hauptgrund für die Deinstallation?",
+    "reasons": {
+      "reinstalling": "Ich installiere nur neu oder später wieder",
+      "bugs": "Technische Probleme: Abstürze, Fehler oder es ließ sich nicht öffnen",
+      "performance": "Es hat die Leistung meines Spiels verschlechtert",
+      "not-useful": "Es war für mich nicht nützlich",
+      "confusing": "Es war verwirrend oder schwer zu bedienen",
+      "missing-features": "Mir fehlen Funktionen, die ich möchte",
+      "stopped-playing": "Ich spiele Petit Planet nicht mehr",
+      "not-working": "Ich habe es nicht zum Laufen gebracht"
+    },
+    "detail": {
+      "bugs": "Was ist schiefgelaufen?",
+      "missing-features": "Was würde es für dich besser machen?"
+    },
+    "ratingTitle": "Wie war dein Eindruck insgesamt?",
+    "ratingHint": "1 ist furchtbar, 10 ist großartig.",
+    "improvementTitle": "Was könnten wir besser machen?",
+    "improvementHint": "Freiwillig, aber diese Antwort lesen wir am genauesten.",
+    "returnTitle": "Würdest du es noch einmal ausprobieren, wenn das behoben wäre?",
+    "return": {
+      "yes": "Ja",
+      "maybe": "Vielleicht",
+      "no": "Nein"
+    },
+    "send": "Feedback senden",
+    "sending": "Wird gesendet…",
+    "failed": "Senden fehlgeschlagen. Versuch es gleich noch einmal.",
+    "thanks": "Danke, dass du Miracle Parade benutzt hast.",
+    "thanksBody": "Deine Antworten fließen direkt in das ein, was wir als Nächstes reparieren und bauen."
   }
 }

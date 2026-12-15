@@ -70,7 +70,7 @@ export default async function ImagesPage() {
             <TitleMark name="images" />
             <h1>{t("title")}</h1>
           </div>
-          <p className="mt-2 max-w-[68ch] text-small sm:text-base">
+          <p className="mt-2 max-w-measure text-small sm:text-base">
             {t("lead")}
           </p>
           <nav
@@ -87,7 +87,7 @@ export default async function ImagesPage() {
               </a>
             ))}
           </nav>
-          <p className="mt-3 max-w-[68ch] text-small text-muted">
+          <p className="mt-3 max-w-measure text-small text-muted">
             {t("downloadNote")}
           </p>
         </header>
@@ -98,7 +98,7 @@ export default async function ImagesPage() {
           className="scroll-mt-20"
         >
           <h2 id="emojis-title">{t("sections.emojis")}</h2>
-          <p className="mt-1 mb-3 max-w-[68ch] text-small text-muted">
+          <p className="mt-1 mb-3 max-w-measure text-small text-muted">
             {t("notes.emojis")}
           </p>
           <EmojiGrid tiles={YELLOW_EMOJIS} downloadLabel={download} />
@@ -110,7 +110,7 @@ export default async function ImagesPage() {
           className="scroll-mt-20"
         >
           <h2 id="stickers-title">{t("sections.stickers")}</h2>
-          <p className="mt-1 mb-3 max-w-[68ch] text-small text-muted">
+          <p className="mt-1 mb-3 max-w-measure text-small text-muted">
             {t("notes.stickers")}
           </p>
           <EmojiGrid
@@ -125,7 +125,7 @@ export default async function ImagesPage() {
           className="scroll-mt-20"
         >
           <h2 id="reactions-title">{t("sections.reactions")}</h2>
-          <p className="mt-1 mb-3 max-w-[68ch] text-small text-muted">
+          <p className="mt-1 mb-3 max-w-measure text-small text-muted">
             {t("notes.reactions", { count: REACTIONS.length })}
           </p>
           <EmojiGrid tiles={REACTIONS} downloadLabel={download} />
@@ -137,7 +137,7 @@ export default async function ImagesPage() {
           className="scroll-mt-20"
         >
           <h2 id="banners-title">{t("sections.banners")}</h2>
-          <p className="mt-1 mb-3 max-w-[68ch] text-small text-muted">
+          <p className="mt-1 mb-3 max-w-measure text-small text-muted">
             {t("notes.banners")}
           </p>
           {shownBanners.length === 0 ? (
@@ -197,7 +197,7 @@ export default async function ImagesPage() {
           className="scroll-mt-20"
         >
           <h2 id="icons-title">{t("sections.icons")}</h2>
-          <p className="mt-1 mb-3 max-w-[68ch] text-small text-muted">
+          <p className="mt-1 mb-3 max-w-measure text-small text-muted">
             {t("notes.icons")}
           </p>
           {groups.length === 0 ? (

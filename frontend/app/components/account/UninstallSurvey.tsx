@@ -89,7 +89,7 @@ export function UninstallSurvey() {
     <div className="container-page pt-5 sm:pt-8">
       <div className="sheet p-4 sm:p-[1.625rem]">
         <form
-          className="flex max-w-[60ch] flex-col gap-6"
+          className="flex max-w-measure flex-col gap-6"
           onSubmit={(event) => {
             event.preventDefault();
             void send();

@@ -64,7 +64,7 @@ export async function writtenMetadata(
 
 function FaqBlock({ faq }: { faq: FaqSection }) {
   return (
-    <section aria-labelledby={faq.id} className="mt-8 max-w-[72ch]">
+    <section aria-labelledby={faq.id} className="mt-8 max-w-measure">
       <h2 id={faq.id} className="scroll-mt-20">
         {faq.title}
       </h2>
@@ -163,7 +163,7 @@ export async function WrittenArticle({
           </span>
         ))}
       </p>
-      <header className="mt-2 max-w-[72ch]">
+      <header className="mt-2 max-w-measure">
         <h1>{name}</h1>
         {summary && <p className="mt-3 text-lead">{summary}</p>}
         <p className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-small text-muted">

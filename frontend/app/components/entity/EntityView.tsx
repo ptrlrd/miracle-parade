@@ -217,7 +217,7 @@ function TypeWord({ entity }: { entity: Entity }) {
 }
 
 function Para({ children }: { children: ReactNode }) {
-  return <p className="mb-3 max-w-[68ch] text-base leading-[1.6] sm:text-lead">{children}</p>;
+  return <p className="mb-3 max-w-measure text-base leading-[1.6] sm:text-lead">{children}</p>;
 }
 
 function SubHeading({ children, count }: { children: ReactNode; count?: number }) {
@@ -1708,7 +1708,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
               ctx={ctx}
               more={() => t("data.seeTable")}
               intro={
-                <p className="mb-2 max-w-[68ch] text-small text-muted">
+                <p className="mb-2 max-w-measure text-small text-muted">
                   {t("bondQuests.intro", { name })}
                   {tables.has("neighbor-homes") && (
                     <>

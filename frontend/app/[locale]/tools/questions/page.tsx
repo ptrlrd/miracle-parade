@@ -34,7 +34,7 @@ export default async function QuestionsPage() {
             <TitleMark name="question" />
             <h1>{t("questions.title")}</h1>
           </div>
-          <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("questions.lead")}</p>
+          <p className="mt-2 max-w-measure text-small sm:text-base">{t("questions.lead")}</p>
         </header>
         <QuestionList />
       </div>

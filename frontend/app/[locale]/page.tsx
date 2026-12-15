@@ -37,7 +37,7 @@ import {
 import { entityHref } from "@/lib/entity-links";
 import { cn } from "@/lib/cn";
 import { communitySectionHref } from "@/lib/community";
-import { localize } from "@/lib/localize";
+import { hasTranslation, localize } from "@/lib/localize";
 import { getTodayEntries } from "@/lib/today-entries";
 import { artSource } from "@/lib/placeholder-art";
 import { BANNER_GUIDE_SLUG, linkBanners, parseBanners, withOfficialDates } from "@/lib/banners";
@@ -52,7 +52,7 @@ import {
 import { getDataTable } from "@/lib/data-tables";
 import { today } from "@/lib/today";
 import { alternatesFor, shareMeta } from "@/lib/seo";
-import type { Locale } from "@/i18n/locales";
+import { DEFAULT_LOCALE, type Locale } from "@/i18n/locales";
 import type { Entity, Season } from "@/types/game-data";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -204,7 +204,6 @@ export default async function HomePage() {
     SEASON_GUIDE ? getGuide(SEASON_GUIDE) : null,
     today(),
   ]);
-  const seasonName = seasonGuide ? localize(seasonGuide.name, locale as Locale).split(":")[0] : "";
   const communitySections = await listCommunitySections();
   const pools = (await listEntities("banner")).map((pool) => ({
     englishName: localize(pool.name, "eng"),
@@ -229,6 +228,15 @@ export default async function HomePage() {
 
   const entries = await getTodayEntries(locale as Locale);
   const season = seasonForMonth(Number(date.slice(5, 7)));
+  const seasonName = !seasonGuide
+    ? ""
+    : locale === DEFAULT_LOCALE || hasTranslation(seasonGuide.name, locale as Locale)
+      ? localize(seasonGuide.name, locale as Locale).split(":")[0]
+      : t(`season.${season}`);
+  const changes =
+    locale === DEFAULT_LOCALE
+      ? siteChanges
+      : siteChanges.filter((change) => hasTranslation(change.title, locale as Locale));
   const seasonal = entries
     .filter((entry) => onlyIn(entry, season))
     .sort((a, b) => (b.rarity ?? 0) - (a.rarity ?? 0) || a.catalogNo - b.catalogNo);
@@ -524,10 +532,10 @@ export default async function HomePage() {
                 </ArrowLink>
               }
             />
-            {siteChanges.length > 0 ? (
-              <SiteChangeList changes={siteChanges.slice(0, RECENT_CHANGES)} clamp />
+            {changes.length > 0 ? (
+              <SiteChangeList changes={changes.slice(0, RECENT_CHANGES)} clamp />
             ) : updates.length > 0 ? (
-              <ChangeList updates={updates} />
+              <ChangeList updates={updates} translatedOnly />
             ) : (
               <p className="text-muted">{t("home.updatesEmpty")}</p>
             )}

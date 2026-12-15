@@ -65,7 +65,7 @@ function ChartFrame({
     <section className="flex min-w-0 flex-col gap-2 rounded-ctl border-2 border-line bg-paper p-3 sm:p-4">
       <div>
         <h3 className="text-subhead">{title}</h3>
-        {note && <p className="mt-0.5 max-w-[68ch] text-fine text-muted">{note}</p>}
+        {note && <p className="mt-0.5 max-w-measure text-fine text-muted">{note}</p>}
       </div>
       {children}
       {table && (
@@ -468,7 +468,7 @@ export function MarketAdminPanel() {
     <div className="flex flex-col gap-4">
       <div>
         <h2>{t("title")}</h2>
-        <p className="mt-1 max-w-[68ch] text-small text-muted">{t("lead")}</p>
+        <p className="mt-1 max-w-measure text-small text-muted">{t("lead")}</p>
       </div>
 
       <MarketReportsPanel stamp={attempt} onChanged={() => setAttempt((value) => value + 1)} />

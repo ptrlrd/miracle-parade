@@ -17,7 +17,7 @@ const ROW =
 const ROW_ACTIVE = "bg-raise outline-[3px] outline-action-press";
 const MARK =
   "flex size-10 shrink-0 items-center justify-center rounded-[0.75rem] text-ink shadow-[inset_0_-3px_0_rgb(0_0_0/0.12)]";
-const HEADING = "mb-1.5 px-1.5 text-fine font-extrabold tracking-wide text-muted uppercase";
+const HEADING = "mb-1.5 px-1.5 text-fine font-extrabold text-muted";
 
 function CommunityGroup({ pathname, onOpen }: { pathname: string | null; onOpen: () => void }) {
   const t = useTranslations("nav");

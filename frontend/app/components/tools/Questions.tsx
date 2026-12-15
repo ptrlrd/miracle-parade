@@ -89,7 +89,7 @@ function SignIn({ lead, next }: { lead: string; next: string }) {
   const fb = useTranslations("friendBoard");
   return (
     <div className="flex flex-col items-start gap-2.5">
-      <p className="max-w-[60ch] text-small">{lead}</p>
+      <p className="max-w-measure text-small">{lead}</p>
       <a href={signInHref(next)} className={buttonClasses()}>
         {fb("signIn")}
       </a>
@@ -434,7 +434,7 @@ export function QuestionPage({ id }: { id: string }) {
         <p className="text-fine text-muted">
           {t("askedBy", { name: question.author, date: when(question.askedAt) })}
         </p>
-        <p className="max-w-[68ch] break-words whitespace-pre-line">{question.body}</p>
+        <p className="max-w-measure break-words whitespace-pre-line">{question.body}</p>
         {(question.mine || admin) && (
           <div>
             <ConfirmButton
@@ -459,7 +459,7 @@ export function QuestionPage({ id }: { id: string }) {
               <p className="text-fine text-muted">
                 <span className="font-extrabold text-ink">{reply.author}</span> · {when(reply.postedAt)}
               </p>
-              <p className="mt-1 max-w-[68ch] text-small break-words whitespace-pre-line">{reply.body}</p>
+              <p className="mt-1 max-w-measure text-small break-words whitespace-pre-line">{reply.body}</p>
               {(reply.mine || admin) && (
                 <div className="mt-1">
                   <ConfirmButton

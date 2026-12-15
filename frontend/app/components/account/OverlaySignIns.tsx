@@ -40,7 +40,7 @@ export function OverlaySignIns() {
   };
 
   return (
-    <section className="flex max-w-[68ch] flex-col items-start gap-2.5">
+    <section className="flex max-w-measure flex-col items-start gap-2.5">
       <h2>{t("title")}</h2>
       <p>{t("lead")}</p>
       <p className="font-bold">{t("count", { count: active })}</p>

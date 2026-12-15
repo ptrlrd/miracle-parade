@@ -41,7 +41,7 @@ export default async function NewsPage() {
                 </Link>
               </h2>
               {localize(item.summary, locale) && (
-                <p className="max-w-[72ch]">{localize(item.summary, locale)}</p>
+                <p className="max-w-measure">{localize(item.summary, locale)}</p>
               )}
               <p className="text-small">
                 <b className="font-extrabold">{t("news.official")}:</b>{" "}
@@ -75,7 +75,7 @@ export default async function NewsPage() {
         kind="CollectionPage"
       />
       <div className="sheet p-4 sm:p-[1.625rem]">
-        <header className="max-w-[68ch]">
+        <header className="max-w-measure">
           <h1>{t("nav.news")}</h1>
           <p className="mt-3 text-lead">{t("news.lead")}</p>
         </header>

@@ -180,7 +180,7 @@ export function EventTimeline({
         <h2 id="timeline-title" className="mb-1 text-subhead">
           {t("timelineTitle")}
         </h2>
-        <p className="mb-3 max-w-[68ch] text-fine text-muted">{t("timelineNote")}</p>
+        <p className="mb-3 max-w-measure text-fine text-muted">{t("timelineNote")}</p>
         <div className="overflow-x-auto rounded-2xl border-2 border-line bg-raise">
           <div className="relative min-w-[56rem] px-3 pt-2 pb-3">
             <div className="relative ml-38 h-6 text-fine text-muted sm:ml-52">
@@ -242,7 +242,7 @@ export function EventTimeline({
         <h2 id="events-list" className="mb-1 text-subhead">
           {t("eventsTitle")}
         </h2>
-        <p className="mb-3 max-w-[68ch] text-fine text-muted">{t("eventsNote")}</p>
+        <p className="mb-3 max-w-measure text-fine text-muted">{t("eventsNote")}</p>
         <ul className="grid gap-2.5 md:grid-cols-2">
           {listed.map((event) => {
             const phase = eventPhase(event, now);

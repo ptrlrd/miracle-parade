@@ -219,7 +219,7 @@ async function Detail({ params }: Props) {
             </div>
           )}
           {blueprint.note && (
-            <blockquote className="mt-4 max-w-[68ch] rounded-ctl bg-note px-3.5 py-3 text-small break-words sm:text-base">
+            <blockquote className="mt-4 max-w-measure rounded-ctl bg-note px-3.5 py-3 text-small break-words sm:text-base">
               <p className="text-fine font-extrabold text-muted">{t("noteFrom")}</p>
               <p className="mt-1 whitespace-pre-line">{blueprint.note}</p>
             </blockquote>

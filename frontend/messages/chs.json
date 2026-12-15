@@ -108,6 +108,13 @@
       "last": "最近报告",
       "handled": "标为已处理",
       "handleFailed": "无法标为已处理，请重试。"
+    },
+    "overlay": {
+      "title": "悬浮窗登录",
+      "lead": "Miracle Parade 悬浮窗可以登录你的账号，让已找到标记与网站保持一致。",
+      "count": "{count, plural, =0 {没有已登录的悬浮窗。} other {有 # 个悬浮窗已登录。}}",
+      "revoke": "让所有悬浮窗退出登录",
+      "failed": "操作没有成功。请重试。"
     }
   },
   "news": {
@@ -1244,6 +1251,10 @@
     "blueprints": {
       "title": "蓝图库",
       "body": "你分享的蓝图会保存你填写的内容和添加的图片，在你删除之前公开可见。你的点赞和举报与账号一起保存，不会向任何人显示。"
+    },
+    "overlay": {
+      "title": "悬浮窗",
+      "body": "Miracle Parade 悬浮窗会把你的设置、置顶和已找到标记保存在你的电脑上。登录后，它会获得一把专用密钥，只能读取和修改你的已找到标记；你可以在账号页面让所有悬浮窗退出登录。卸载时会打开一份简短问卷，答案在保存时不含任何能识别你的信息。"
     }
   },
   "about": {
@@ -1841,7 +1852,8 @@
   "changes": {
     "lead": "《星布谷地》百科 Miracle Parade 上新增和变更的内容，按时间从新到旧排列：新页面、工具、数据表和修复。",
     "siteTitle": "站点动态",
-    "entriesTitle": "条目变更"
+    "entriesTitle": "条目变更",
+    "englishOnly": "网站更新内容以英文撰写。"
   },
   "voyage": {
     "title": "星海旅行",
@@ -3092,5 +3104,55 @@
     "usedIn": "使用它的蓝图",
     "needs": "需要 ×{qty}",
     "seeAllWith": "查看所有包含{name}的蓝图"
+  },
+  "overlayLink": {
+    "title": "关联 Miracle Parade 悬浮窗",
+    "lead": "Miracle Parade 悬浮窗正在请求登录你的账号，这样你的已找到标记在游戏内和网站上都会保持一致。",
+    "warning": "只有在你刚刚在自己的悬浮窗里点了“使用 Discord 登录”时才继续。如果这个链接是别人发给你的，请关闭此页面。",
+    "codeLabel": "输入悬浮窗显示的代码",
+    "approve": "关联悬浮窗",
+    "done": "悬浮窗已关联，几秒内会自动完成登录。",
+    "closeTab": "你可以关闭此标签页，回到游戏。",
+    "expired": "这个登录链接已过期。请在悬浮窗中再点一次“登录”。",
+    "missing": "这个登录链接不存在。请在悬浮窗中点“登录”获取新的链接。",
+    "failed": "出了点问题。请稍后再试。",
+    "privacy": "悬浮窗会获得一把只能读取和修改你的已找到标记的密钥。你可以在账号页面让所有悬浮窗退出登录。",
+    "handing": "正在把登录交给你的悬浮窗…",
+    "blocked": "你的浏览器不允许此页面连接到悬浮窗。没关系，改为输入悬浮窗显示的代码即可。"
+  },
+  "uninstall": {
+    "title": "帮助我们改进悬浮窗",
+    "lead": "很遗憾你要离开。花 30 秒回答，能帮我们决定接下来修什么。如果需要帮助，请到我们的 Discord 提问。",
+    "discord": "加入 Discord",
+    "reasonTitle": "你卸载的主要原因是什么？",
+    "reasons": {
+      "reinstalling": "只是重新安装，或之后会再装",
+      "bugs": "技术问题：崩溃、错误或无法打开",
+      "performance": "影响了游戏性能",
+      "not-useful": "对我没什么用",
+      "confusing": "看不懂或不好用",
+      "missing-features": "缺少我想要的功能",
+      "stopped-playing": "我不再玩《星布谷地》了",
+      "not-working": "我没能让它正常运行"
+    },
+    "detail": {
+      "bugs": "出了什么问题？",
+      "missing-features": "怎样会让它更适合你？"
+    },
+    "ratingTitle": "你的整体体验如何？",
+    "ratingHint": "1 表示很糟，10 表示很好。",
+    "improvementTitle": "有一件我们可以做得更好的事是什么？",
+    "improvementHint": "选填，但这是我们读得最仔细的答案。",
+    "returnTitle": "如果修好了，你会再试试吗？",
+    "return": {
+      "yes": "会",
+      "maybe": "也许",
+      "no": "不会"
+    },
+    "send": "发送反馈",
+    "sending": "正在发送…",
+    "failed": "发送失败。请稍后再试。",
+    "thanks": "感谢你使用 Miracle Parade。",
+    "thanksBody": "你的回答会直接影响我们接下来要修复和打造的内容。"
   }
 }

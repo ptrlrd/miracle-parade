@@ -95,7 +95,7 @@ export function AccountPage({
   return (
     <div className="container-page pt-5 sm:pt-8">
       <div className="sheet p-4 sm:p-[1.625rem]">
-        <div className="flex max-w-[68ch] flex-col items-start gap-3">
+        <div className="flex max-w-measure flex-col items-start gap-3">
           <h1>{t("title")}</h1>
           {me ? (
             <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
@@ -198,7 +198,7 @@ export function AccountPage({
                 <div className="flex flex-col gap-6">
                   <PlayerForm neighbors={neighbors} />
                   <OverlaySignIns />
-                  <div className="flex max-w-[68ch] flex-col items-start gap-3">
+                  <div className="flex max-w-measure flex-col items-start gap-3">
                     <h2>{t("whatTitle")}</h2>
                     <ul className="list-disc space-y-1 pl-5">
                       <li>{t("whatEdit")}</li>

@@ -48,7 +48,7 @@ export default async function DevelopersPage() {
         kind="WebPage"
       />
       <div className="sheet p-4 sm:p-[1.625rem]">
-        <header className="max-w-[68ch]">
+        <header className="max-w-measure">
           <h1>{t("title")}</h1>
           <p className="mt-3 text-lead">{t("lead")}</p>
           <p className="mt-4">
@@ -63,7 +63,7 @@ export default async function DevelopersPage() {
           </p>
         </header>
 
-        <section className="mt-8 max-w-[72ch]">
+        <section className="mt-8 max-w-measure">
           <h2 className="text-heading">{t("startTitle")}</h2>
           <p className="mt-2">{t("startBody")}</p>
           <Code>{`curl ${BASE}/critter?limit=3\ncurl ${BASE}/search?q=koi&lang=eng\ncurl ${BASE}/export -o miracleparade.json`}</Code>
@@ -91,7 +91,7 @@ export default async function DevelopersPage() {
           </div>
         </section>
 
-        <section className="mt-8 max-w-[72ch]">
+        <section className="mt-8 max-w-measure">
           <h2 className="text-heading">{t("rulesTitle")}</h2>
           <ul className="mt-2 flex list-disc flex-col gap-1.5 pl-5">
             {RULES.map((key) => (
@@ -100,7 +100,7 @@ export default async function DevelopersPage() {
           </ul>
         </section>
 
-        <section className="mt-8 max-w-[72ch]">
+        <section className="mt-8 max-w-measure">
           <h2 className="text-heading">{t("termsTitle")}</h2>
           <ul className="mt-2 flex list-disc flex-col gap-1.5 pl-5">
             {TERMS.map((key) => (

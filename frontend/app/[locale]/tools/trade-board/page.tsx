@@ -34,7 +34,7 @@ export default async function TradeBoardPage() {
             <TitleMark name="trade" />
             <h1>{t("tradeBoard.title")}</h1>
           </div>
-          <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("tradeBoard.lead")}</p>
+          <p className="mt-2 max-w-measure text-small sm:text-base">{t("tradeBoard.lead")}</p>
           <p className="mt-1 text-small">
             <Link href="/market" className="link">
               {t("tradeBoard.toMarket")}

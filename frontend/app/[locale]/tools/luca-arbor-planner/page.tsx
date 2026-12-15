@@ -40,7 +40,7 @@ export default async function LucaArborPlannerPage() {
             <TitleMark name="tree" />
             <h1>{t("lucaArbor.title")}</h1>
           </div>
-          <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("lucaArbor.lead")}</p>
+          <p className="mt-2 max-w-measure text-small sm:text-base">{t("lucaArbor.lead")}</p>
         </header>
         <LucaArborPlanner levels={levels} currency={currency} />
       </div>

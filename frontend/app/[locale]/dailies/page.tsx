@@ -32,7 +32,7 @@ export default async function DailiesPage() {
             <TitleMark name="checklist" />
             <h1>{t("daily.title")}</h1>
           </div>
-          <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("daily.lead")}</p>
+          <p className="mt-2 max-w-measure text-small sm:text-base">{t("daily.lead")}</p>
         </header>
         <DailyTracker />
       </div>

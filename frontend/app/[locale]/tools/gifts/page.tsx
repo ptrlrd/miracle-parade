@@ -97,7 +97,7 @@ export default async function GiftFinderPage() {
             <TitleMark name="gift" />
             <h1>{t("gifts.title")}</h1>
           </div>
-          <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("gifts.lead")}</p>
+          <p className="mt-2 max-w-measure text-small sm:text-base">{t("gifts.lead")}</p>
         </header>
         {neighbors.length > 0 ? (
           <GiftFinder neighbors={neighbors} />

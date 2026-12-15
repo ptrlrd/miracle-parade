@@ -104,7 +104,7 @@ export default async function FlowerBreedingPage() {
             <TitleMark name="flower" />
             <h1>{t("flowers.title")}</h1>
           </div>
-          <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("flowers.lead")}</p>
+          <p className="mt-2 max-w-measure text-small sm:text-base">{t("flowers.lead")}</p>
         </header>
 
         {species.length > 0 ? (
@@ -133,14 +133,14 @@ export default async function FlowerBreedingPage() {
             tone="starsea"
             variant="article"
           />
-          <ul className="max-w-[68ch] list-disc space-y-1 pl-5">
+          <ul className="max-w-measure list-disc space-y-1 pl-5">
             {HOW.map((key) => (
               <li key={key}>{t(`flowers.how.${key}`)}</li>
             ))}
           </ul>
           <dl className="mt-5 grid gap-x-8 gap-y-4 lg:grid-cols-2">
             {QUESTIONS.map((key) => (
-              <div key={key} className="max-w-[68ch]">
+              <div key={key} className="max-w-measure">
                 <dt className="font-display text-base font-extrabold text-ink">
                   {t(`flowers.faq.${key}.q`)}
                 </dt>
@@ -148,7 +148,7 @@ export default async function FlowerBreedingPage() {
               </div>
             ))}
           </dl>
-          <p className="mt-5 max-w-[68ch] text-small text-muted">
+          <p className="mt-5 max-w-measure text-small text-muted">
             {t("flowers.credit")}{" "}
             <Link href="/data/flower-breeding" className="link">
               {t("flowers.fullTable")}

@@ -318,7 +318,7 @@ function PlannerView({
           <h2 id="planner-shared" className="text-heading">
             {t("everyone")}
           </h2>
-          <p className="mt-1 max-w-[68ch] text-small text-muted">{t("everyoneLead")}</p>
+          <p className="mt-1 max-w-measure text-small text-muted">{t("everyoneLead")}</p>
           <ol className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
             {shared.map((talent) => (
               <li key={`${talent.level}-${talent.name}`} className="flex items-start gap-2">

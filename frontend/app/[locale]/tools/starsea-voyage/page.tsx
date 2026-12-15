@@ -180,10 +180,10 @@ export default async function StarseaVoyagePage() {
             <h1>{t("voyage.title")}</h1>
             <Tag>{t("toolsPage.items.voyage.label")}</Tag>
           </div>
-          <p className="mt-2 max-w-[68ch] text-small sm:text-base">
+          <p className="mt-2 max-w-measure text-small sm:text-base">
             {t("voyage.lead")}
           </p>
-          <p className="mt-2 max-w-[68ch] text-fine text-muted">
+          <p className="mt-2 max-w-measure text-fine text-muted">
             {t("voyage.note")}
           </p>
         </header>

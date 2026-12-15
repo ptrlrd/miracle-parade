@@ -34,7 +34,7 @@ export default async function FriendBoardPage() {
             <TitleMark name="friend" />
             <h1>{t("friendBoard.title")}</h1>
           </div>
-          <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("friendBoard.lead")}</p>
+          <p className="mt-2 max-w-measure text-small sm:text-base">{t("friendBoard.lead")}</p>
           <p className="mt-1 text-small">
             <Link href="/tools/code-board" className="link">
               {t("codeBoard.fromFriends")}

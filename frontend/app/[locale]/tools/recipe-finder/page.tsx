@@ -43,7 +43,7 @@ export default async function RecipeFinderPage() {
             <TitleMark name="pot" />
             <h1>{t("recipeFinder.title")}</h1>
           </div>
-          <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("recipeFinder.lead")}</p>
+          <p className="mt-2 max-w-measure text-small sm:text-base">{t("recipeFinder.lead")}</p>
         </header>
         <RecipeFinder recipes={data.recipes} ingredients={data.ingredients} currency={currency} />
       </div>

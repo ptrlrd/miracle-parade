@@ -37,7 +37,7 @@ export default async function ToolsPage() {
             <TitleMark name="tools" />
             <h1>{t("title")}</h1>
           </div>
-          <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("lead")}</p>
+          <p className="mt-2 max-w-measure text-small sm:text-base">{t("lead")}</p>
         </header>
 
         <section aria-labelledby="tools-start">

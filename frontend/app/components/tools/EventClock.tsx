@@ -126,7 +126,7 @@ export function EventClock({
             </li>
           ))}
         </ul>
-        <p className="mt-2.5 max-w-[68ch] text-fine text-muted">{t("localNote")}</p>
+        <p className="mt-2.5 max-w-measure text-fine text-muted">{t("localNote")}</p>
       </section>
 
       {neighbors.length > 0 && (

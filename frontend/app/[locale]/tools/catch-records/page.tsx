@@ -48,7 +48,7 @@ export default async function CatchRecordsPage() {
             <TitleMark name="trophy" />
             <h1>{t("catchRecords.title")}</h1>
           </div>
-          <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("catchRecords.lead")}</p>
+          <p className="mt-2 max-w-measure text-small sm:text-base">{t("catchRecords.lead")}</p>
         </header>
         <CatchRecords creatures={creatures} />
       </div>

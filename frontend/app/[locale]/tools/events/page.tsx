@@ -86,7 +86,7 @@ export default async function EventClockPage() {
             <TitleMark name="hourglass" />
             <h1>{t("events.title")}</h1>
           </div>
-          <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("events.lead")}</p>
+          <p className="mt-2 max-w-measure text-small sm:text-base">{t("events.lead")}</p>
         </header>
         <EventTimeline
           events={readGameEvents(eventsTable, locale)}

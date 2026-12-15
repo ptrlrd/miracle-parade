@@ -56,7 +56,7 @@ export function PlayerForm({ neighbors }: { neighbors: PlanetNeighbor[] }) {
     >
       <div>
         <h2 id={`${uid}-title`}>{t("title")}</h2>
-        <p className="mt-1 max-w-[68ch] text-small text-muted">{t("lead")}</p>
+        <p className="mt-1 max-w-measure text-small text-muted">{t("lead")}</p>
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
         <label className={labelClasses}>

@@ -137,7 +137,7 @@ export default async function DataTablePage({ params }: Props) {
             <TitleMark name="data" />
             <h1>{name}</h1>
           </div>
-          {intro && <p className="mt-2 max-w-[68ch] text-small sm:text-base">{intro}</p>}
+          {intro && <p className="mt-2 max-w-measure text-small sm:text-base">{intro}</p>}
           {guide && (
             <p className="mt-2 text-small sm:text-base">
               <Link href={`/guides/${guide.slug}`} className="link font-extrabold">

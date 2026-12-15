@@ -240,7 +240,7 @@ function BrowseView({
               <TitleMark name={config.segment} />
               <h1>{title}</h1>
             </div>
-            <p className="mt-2 max-w-[62ch] text-small sm:text-base">{intro}</p>
+            <p className="mt-2 max-w-measure text-small sm:text-base">{intro}</p>
           </div>
           <p role="status" className="flex shrink-0 flex-wrap items-center gap-1.5 text-small">
             <Badge className="px-2.5 py-0.5 text-small">{countText}</Badge>

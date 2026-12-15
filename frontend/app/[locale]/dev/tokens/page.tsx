@@ -81,7 +81,7 @@ export default async function DesignSystemPage() {
       <div className="sheet flex flex-col gap-8 p-4 sm:p-[1.625rem]">
         <header>
           <h1>Design system</h1>
-          <p className="mt-2 max-w-[65ch] text-lead">
+          <p className="mt-2 max-w-measure text-lead">
             Cream sheets on the sky, oat panels on the sheets. Baloo 2 for headings, navigation and
             buttons; Nunito for text. <span className="text-muted">Muted text beside it.</span>
           </p>

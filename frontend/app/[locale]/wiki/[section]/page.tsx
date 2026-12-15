@@ -55,7 +55,7 @@ async function Section({ params }: Props) {
         </Link>
       </p>
       <header className="mt-2 flex flex-wrap items-end justify-between gap-4">
-        <div className="max-w-[68ch]">
+        <div className="max-w-measure">
           <h1 className="break-words">{name}</h1>
           <p className="mt-3 text-lead">{t("wiki.sectionLead", { section: name })}</p>
         </div>

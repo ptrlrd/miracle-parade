@@ -21,7 +21,7 @@ export default function Footer() {
   const linkLook = "link inline-flex min-h-9 items-center gap-1.5";
   const heading = "mb-1 font-display text-small font-extrabold text-ink";
   return (
-    <footer className="container-page flex flex-col gap-6 pt-10 pb-10 text-fine text-muted">
+    <footer className="container-page flex flex-col gap-6 pt-10 pb-10 text-fine text-muted sm:pb-24">
       <div className="grid grid-cols-2 gap-x-6 gap-y-6 px-1 sm:grid-cols-[2fr_1fr_1fr_1fr]">
         <nav aria-labelledby="footer-explore" className="col-span-2 sm:col-span-1">
           <h2 id="footer-explore" className={heading}>
@@ -108,7 +108,7 @@ export default function Footer() {
         </section>
       </div>
       <div className="flex flex-col items-center gap-2 border-t-2 border-rule pt-5 text-center">
-        <p className="max-w-[62ch]">{t("site.disclaimer")}</p>
+        <p className="max-w-measure">{t("site.disclaimer")}</p>
         {!backendUrl() && <Status kind="sample">{t("site.sampleDataNotice")}</Status>}
       </div>
     </footer>

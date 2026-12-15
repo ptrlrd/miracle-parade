@@ -108,6 +108,13 @@
       "last": "Son bildirim",
       "handled": "Çözüldü olarak işaretle",
       "handleFailed": "İşaretlenemedi. Tekrar dene."
+    },
+    "overlay": {
+      "title": "Overlay oturumları",
+      "lead": "Miracle Parade overlay'i, bulundu işaretlerini siteyle aynı tutmak için hesabında oturum açabilir.",
+      "count": "{count, plural, =0 {Oturum açmış overlay yok.} one {Bir overlay oturum açmış.} other {# overlay oturum açmış.}}",
+      "revoke": "Tüm overlay'lerin oturumunu kapat",
+      "failed": "Olmadı. Tekrar dene."
     }
   },
   "news": {
@@ -1244,6 +1251,10 @@
     "blueprints": {
       "title": "Plan kütüphanesi",
       "body": "Paylaştığın bir plan yazdıklarını ve eklediğin görseli saklar ve sen silene kadar herkese açıktır. Beğenilerin ve bildirimlerin hesabınla birlikte saklanır ve kimseye gösterilmez."
+    },
+    "overlay": {
+      "title": "Overlay",
+      "body": "Miracle Parade overlay'i ayarlarını, sabitlediklerini ve bulundu işaretlerini bilgisayarında tutar. Oturum açarsan, yalnızca bulundu işaretlerini okuyup değiştirebilen kendi anahtarını alır; tüm overlay'lerin oturumunu hesap sayfandan kapatabilirsin. Kaldırırsan kısa bir anket açılır; yanıtlar seni tanımlayan hiçbir şey olmadan saklanır."
     }
   },
   "about": {
@@ -1841,7 +1852,8 @@
   "changes": {
     "lead": "Petit Planet vikisi Miracle Parade'e eklenenler ve değişenler, en yenisi en üstte: yeni sayfalar, araçlar, veri tabloları ve düzeltmeler.",
     "siteTitle": "Sitede",
-    "entriesTitle": "Kayıt değişiklikleri"
+    "entriesTitle": "Kayıt değişiklikleri",
+    "englishOnly": "Site değişiklikleri İngilizce yazılır."
   },
   "voyage": {
     "title": "Yıldız Denizi Yolculuğu",
@@ -3092,5 +3104,55 @@
     "usedIn": "Bu planlarda kullanılıyor",
     "needs": "×{qty} gerekli",
     "seeAllWith": "{name} içeren tüm planları gör"
+  },
+  "overlayLink": {
+    "title": "Miracle Parade overlay'ini bağla",
+    "lead": "Miracle Parade overlay'i hesabında oturum açmak istiyor; böylece bulundu işaretlerin oyunda ve sitede aynı kalır.",
+    "warning": "Yalnızca kendi overlay'inde az önce Discord ile oturum aç'a bastıysan devam et. Bu bağlantıyı biri sana gönderdiyse bu sayfayı kapat.",
+    "codeLabel": "Overlay'inin gösterdiği kodu yaz",
+    "approve": "Overlay'i bağla",
+    "done": "Overlay bağlandı. Birkaç saniye içinde oturum açmayı kendisi tamamlar.",
+    "closeTab": "Bu sekmeyi kapatıp oyuna dönebilirsin.",
+    "expired": "Bu oturum açma bağlantısının süresi doldu. Overlay'de tekrar Oturum aç'a bas.",
+    "missing": "Böyle bir oturum açma bağlantısı yok. Yenisini almak için overlay'de Oturum aç'a bas.",
+    "failed": "Bir şeyler ters gitti. Birazdan tekrar dene.",
+    "privacy": "Overlay, yalnızca bulundu işaretlerini okuyup değiştirebilen bir anahtar alır. Tüm overlay'lerin oturumunu hesap sayfandan kapatabilirsin.",
+    "handing": "Oturum overlay'ine aktarılıyor…",
+    "blocked": "Tarayıcın bu sayfanın overlay'e ulaşmasına izin vermedi. Sorun değil: bunun yerine overlay'inin gösterdiği kodu yaz."
+  },
+  "uninstall": {
+    "title": "Overlay'i geliştirmemize yardım et",
+    "lead": "Gittiğine üzüldük. Otuz saniyelik yanıtlar bir sonra neyi düzelteceğimizi belirler. Yardıma ihtiyacın olursa Discord'umuzda sor.",
+    "discord": "Discord'a katıl",
+    "reasonTitle": "Kaldırmanın asıl nedeni neydi?",
+    "reasons": {
+      "reinstalling": "Sadece yeniden kuruyorum ya da sonra yeniden kuracağım",
+      "bugs": "Teknik sorunlar: çökmeler, hatalar ya da açılmadı",
+      "performance": "Oyunumun performansını düşürdü",
+      "not-useful": "Benim işime yaramadı",
+      "confusing": "Kafa karıştırıcıydı ya da kullanması zordu",
+      "missing-features": "İstediğim özellikler eksik",
+      "stopped-playing": "Artık Petit Planet oynamıyorum",
+      "not-working": "Çalıştıramadım"
+    },
+    "detail": {
+      "bugs": "Ne ters gitti?",
+      "missing-features": "Senin için onu ne daha iyi yapardı?"
+    },
+    "ratingTitle": "Genel deneyimin nasıldı?",
+    "ratingHint": "1 çok kötü, 10 harika.",
+    "improvementTitle": "Daha iyi yapabileceğimiz bir şey ne?",
+    "improvementHint": "İsteğe bağlı, ama en dikkatli okuduğumuz yanıt bu.",
+    "returnTitle": "Bu düzelseydi tekrar dener miydin?",
+    "return": {
+      "yes": "Evet",
+      "maybe": "Belki",
+      "no": "Hayır"
+    },
+    "send": "Geri bildirim gönder",
+    "sending": "Gönderiliyor…",
+    "failed": "Gönderilemedi. Birazdan tekrar dene.",
+    "thanks": "Miracle Parade'i kullandığın için teşekkürler.",
+    "thanksBody": "Yanıtların, bir sonra neyi düzeltip ne yapacağımızı doğrudan belirler."
   }
 }
