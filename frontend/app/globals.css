@@ -1263,3 +1263,11 @@ html.ask-open-phone body {
     line-height: 1.7;
   }
 }
+
+@utility blueprint-sketch {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--sheet-dot) 1px, transparent 1px),
+    linear-gradient(90deg, var(--sheet-dot) 1px, transparent 1px);
+  background-size: 14px 14px;
+}

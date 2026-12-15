@@ -33,7 +33,7 @@ import {
   useMarketMemory,
   useMinuteClock,
 } from "@/app/components/tools/market-store";
-import { Badge, Button, IconTile, Select, Status, Tag, chipClasses } from "@/app/components/ui";
+import { Badge, Button, IconTile, LeafHeading, SectionMark, Select, Status, Tag, chipClasses } from "@/app/components/ui";
 import { usePlayer } from "@/app/components/account/player-store";
 import type { Locale } from "@/i18n/locales";
 import type { PlayerProfile } from "@/lib/player-profile";
@@ -368,7 +368,7 @@ function CropsView({
       )}
       {others.length > 0 && (
         <section className="flex flex-col gap-2">
-          {wantedCrops.length > 0 && <h3 className="text-subhead">{t("crops.others")}</h3>}
+          {wantedCrops.length > 0 && <LeafHeading as="h3" title={t("crops.others")} tone="gallery" className="mb-0" />}
           <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {others.map((entry) => (
               <li key={entry.id} className="min-w-0">
@@ -672,6 +672,7 @@ export function MarketBoard({
       {mine?.listing && (
         <section aria-labelledby={`${uid}-own`} className="panel flex flex-col gap-2">
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            <SectionMark tone="gallery" className="size-[1.375rem]" />
             <h2 id={`${uid}-own`} className="text-subhead">
               {t("own.title")}
             </h2>
@@ -775,7 +776,7 @@ export function MarketBoard({
           <p role="alert" className="text-small">
             {t("board.unreachable")}
           </p>
-          <Button variant="secondary" size="sm" onClick={reload} className="min-h-11">
+          <Button variant="secondary" onClick={reload}>
             {fb("retry")}
           </Button>
         </div>

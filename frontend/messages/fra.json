@@ -440,7 +440,9 @@
     "title": "Perdu parmi les étoiles",
     "body": "Cette page n'existe pas, ou l'entrée n'a pas encore été vérifiée.",
     "home": "Retour à l'accueil",
-    "search": "Rechercher dans le wiki"
+    "search": "Rechercher dans le wiki",
+    "waysOut": "Ou essaie l’une de ces pages",
+    "blueprints": "Retour à la bibliothèque de plans"
   },
   "stubs": {
     "guides": {
@@ -2581,7 +2583,8 @@
       "from": "Dès {price}",
       "topPrice": "Prix maximum",
       "removeFailed": "L'annonce n'a pas pu être retirée. Réessaie.",
-      "items": "{count, plural, one {# article} other {# articles}}"
+      "items": "{count, plural, one {# article} other {# articles}}",
+      "noPrice": "Prix non indiqué"
     },
     "filters": {
       "label": "Type",
@@ -3086,7 +3089,8 @@
     "rules": {
       "own": "Partage les plans avec le code que donne le jeu, et indique les lieux qui leur conviennent.",
       "reports": "Un plan signalé par plusieurs joueurs est masqué jusqu'à ce qu'il soit vérifié.",
-      "shown": "Un plan n'affiche que ce que tu y écris, jamais ton nom Discord."
+      "shown": "Un plan n'affiche que ce que tu y écris, jamais ton nom Discord.",
+      "kind": "Sois bienveillant. Les plans malveillants sont retirés."
     },
     "yours": "Tes plans",
     "yoursCount": "{count} sur {max}",
@@ -3138,7 +3142,10 @@
     },
     "usedIn": "Utilisé dans ces plans",
     "needs": "Il en faut ×{qty}",
-    "seeAllWith": "Voir tous les plans avec {name}"
+    "seeAllWith": "Voir tous les plans avec {name}",
+    "rulesTitle": "Règles de partage",
+    "signInToShare": "Connecte-toi pour partager",
+    "detailsTitle": "Détails du plan"
   },
   "overlayLink": {
     "title": "Associer l'overlay Miracle Parade",

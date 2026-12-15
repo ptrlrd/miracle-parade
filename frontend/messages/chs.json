@@ -440,7 +440,9 @@
     "title": "迷失在群星之间",
     "body": "这个页面不存在，或者该条目尚未核实。",
     "home": "返回首页",
-    "search": "搜索百科"
+    "search": "搜索百科",
+    "waysOut": "或者看看这些",
+    "blueprints": "返回蓝图库"
   },
   "stubs": {
     "guides": {
@@ -2581,7 +2583,8 @@
       "from": "{price}起",
       "topPrice": "顶价",
       "removeFailed": "无法移除这条信息。请重试。",
-      "items": "{count, plural, other {#件商品}}"
+      "items": "{count, plural, other {#件商品}}",
+      "noPrice": "未标价"
     },
     "filters": {
       "label": "类别",
@@ -3086,7 +3089,8 @@
     "rules": {
       "own": "请用游戏给出的代码分享蓝图，并标注适合的场所。",
       "reports": "被多名玩家举报的蓝图会被隐藏，直到核查完毕。",
-      "shown": "蓝图只显示你填写的内容，不会显示你的 Discord 名称。"
+      "shown": "蓝图只显示你填写的内容，不会显示你的 Discord 名称。",
+      "kind": "请友善待人。不友善的蓝图会被移除。"
     },
     "yours": "你的蓝图",
     "yoursCount": "{count} / {max}",
@@ -3138,7 +3142,10 @@
     },
     "usedIn": "使用它的蓝图",
     "needs": "需要 ×{qty}",
-    "seeAllWith": "查看所有包含{name}的蓝图"
+    "seeAllWith": "查看所有包含{name}的蓝图",
+    "rulesTitle": "分享规则",
+    "signInToShare": "登录后分享",
+    "detailsTitle": "蓝图信息"
   },
   "overlayLink": {
     "title": "关联 Miracle Parade 悬浮窗",

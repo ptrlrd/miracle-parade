@@ -570,7 +570,9 @@
     "title": "星の海で迷子になりました",
     "body": "このページは存在しないか、まだ確認されていない項目です。",
     "home": "ホームに戻る",
-    "search": "データベースを検索"
+    "search": "データベースを検索",
+    "waysOut": "こちらもどうぞ",
+    "blueprints": "設計図ライブラリに戻る"
   },
   "home": {
     "heroLead": "Petit Planet のコミュニティ Wiki とデータベース。ご近所さん、生き物、家具、レシピ、スターシーの小惑星まで。",
@@ -2814,7 +2816,8 @@
       "from": "{price}から",
       "topPrice": "上限価格",
       "removeFailed": "投稿を取り除けませんでした。もう一度お試しください。",
-      "items": "{count, plural, other {#点}}"
+      "items": "{count, plural, other {#点}}",
+      "noPrice": "価格未掲載"
     },
     "filters": {
       "label": "種類",
@@ -3320,7 +3323,8 @@
     "rules": {
       "own": "ゲームで表示されるコードで共有し、合う場所のタグを付けてください。",
       "reports": "複数のプレイヤーから報告された設計図は、確認が終わるまで非表示になります。",
-      "shown": "設計図に表示されるのは入力した内容だけで、Discordの名前は表示されません。"
+      "shown": "設計図に表示されるのは入力した内容だけで、Discordの名前は表示されません。",
+      "kind": "思いやりを持って共有しましょう。そうでない設計図は取り除かれます。"
     },
     "yours": "あなたの設計図",
     "yoursCount": "{count} / {max}",
@@ -3372,7 +3376,10 @@
     },
     "usedIn": "これを使っている設計図",
     "needs": "×{qty}使用",
-    "seeAllWith": "{name}を使っている設計図をすべて見る"
+    "seeAllWith": "{name}を使っている設計図をすべて見る",
+    "rulesTitle": "共有のルール",
+    "signInToShare": "ログインして共有",
+    "detailsTitle": "設計図の内容"
   },
   "overlayLink": {
     "title": "Miracle Paradeオーバーレイを連携する",

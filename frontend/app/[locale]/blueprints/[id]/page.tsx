@@ -3,14 +3,13 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getSiteFormatter } from "@/i18n/server-format";
-import { Armchair, Backpack, Flower2, Puzzle, type LucideIcon } from "lucide-react";
 import { BlueprintActions } from "@/app/components/blueprints/BlueprintActions";
-import { CopyBlueprintCode } from "@/app/components/blueprints/BlueprintParts";
-import { IconTile, LeafHeading, Tag } from "@/app/components/ui";
+import { BlueprintPicture, CopyBlueprintCode } from "@/app/components/blueprints/BlueprintParts";
+import { IconTile, LeafHeading, SectionMark, Tag } from "@/app/components/ui";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { resolveRefs } from "@/lib/api";
-import { BLUEPRINTS_PATH, groupPieces, pieceKind, tagNames, type Blueprint, type PieceGroup } from "@/lib/blueprints";
+import { BLUEPRINTS_PATH, groupPieces, pieceKind, tagNames, type Blueprint } from "@/lib/blueprints";
 import { getBlueprint, getBlueprintTags } from "@/lib/blueprints-server";
 import { entityHref } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
@@ -20,12 +19,6 @@ import { buildTimeSlugs } from "@/lib/site";
 import type { Entity, EntityKind } from "@/types/game-data";
 
 type Props = { params: Promise<{ locale: string; id: string }> };
-
-const GROUP_ICON: Record<PieceGroup, LucideIcon> = {
-  furniture: Armchair,
-  plants: Flower2,
-  other: Backpack,
-};
 
 export function generateStaticParams() {
   return buildTimeSlugs("id");
@@ -214,10 +207,7 @@ async function Detail({ params }: Props) {
               />
             </a>
           ) : (
-            <div className="flex aspect-[16/10] w-full flex-col items-center justify-center gap-2 rounded-ctl border-4 border-snow bg-tile-plum text-ink">
-              <Puzzle aria-hidden className="size-14" strokeWidth={1.6} />
-              <p className="text-small font-bold">{t("noPicture")}</p>
-            </div>
+            <BlueprintPicture image={null} title={blueprint.title} large />
           )}
           {blueprint.note && (
             <blockquote className="mt-4 max-w-measure rounded-ctl bg-note px-3.5 py-3 text-small break-words sm:text-base">
@@ -228,9 +218,7 @@ async function Detail({ params }: Props) {
         </div>
 
         <aside aria-labelledby="blueprint-code" className="panel flex h-max flex-col gap-3">
-          <h2 id="blueprint-code" className="text-headline">
-            {heading}
-          </h2>
+          <LeafHeading id="blueprint-code" title={heading} tone="furniture" className="mb-0" />
           <CopyBlueprintCode code={blueprint.code} className="self-start text-base" />
           <p className="text-fine text-muted">{t("howTo")}</p>
           <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1.5 border-t-2 border-dotted border-line pt-3 text-small">
@@ -255,11 +243,10 @@ async function Detail({ params }: Props) {
         />
         {groups.length === 0 && <p className="text-small text-muted">{t("noPieces")}</p>}
         {groups.map(({ group, pieces }) => {
-          const Icon = GROUP_ICON[group];
           return (
             <div key={group} className="mt-4 first:mt-0">
               <h3 className="mb-2 flex items-center gap-2 text-subhead">
-                <Icon aria-hidden className="size-5 text-muted" strokeWidth={2.4} />
+                <SectionMark tone="furniture" className="size-4" />
                 {t(`groups.${group}`)}
               </h3>
               <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(13rem,100%),1fr))] gap-2">

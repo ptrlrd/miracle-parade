@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useSiteFormatter } from "@/i18n/use-site-formatter";
-import { Check, Copy, Heart, House, Puzzle } from "lucide-react";
+import { Check, Copy, Heart, Puzzle } from "lucide-react";
+import { DrawnIcon } from "@/app/components/icons/ArtMark";
 import { copyText } from "@/app/components/tools/FriendBoard";
 import { IconTile, Tag, buttonClasses } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
@@ -118,11 +119,11 @@ export function BlueprintPicture({
     return (
       <span
         className={cn(
-          "flex aspect-[16/10] w-full flex-col items-center justify-center gap-1.5 overflow-hidden rounded-ctl border-[3px] border-snow bg-tile-plum text-ink",
+          "blueprint-sketch flex aspect-[16/10] w-full flex-col items-center justify-center gap-1.5 overflow-hidden rounded-ctl border-[3px] border-dashed border-line-strong text-muted",
           className,
         )}
       >
-        <House aria-hidden className={large ? "size-14" : "size-9"} strokeWidth={1.6} />
+        <DrawnIcon name="blueprint" className={large ? "size-20" : "size-12"} />
         <span className="text-fine font-bold">{t("noPicture")}</span>
       </span>
     );

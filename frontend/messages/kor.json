@@ -440,7 +440,9 @@
     "title": "별들 사이에서 길을 잃었어요",
     "body": "이 페이지는 없거나, 아직 확인되지 않은 항목입니다.",
     "home": "홈으로 돌아가기",
-    "search": "위키 검색"
+    "search": "위키 검색",
+    "waysOut": "이런 곳은 어때요",
+    "blueprints": "설계도 라이브러리로 돌아가기"
   },
   "stubs": {
     "guides": {
@@ -2581,7 +2583,8 @@
       "from": "{price}부터",
       "topPrice": "상한가",
       "removeFailed": "게시글을 제거하지 못했습니다. 다시 시도하세요.",
-      "items": "{count, plural, other {상품 #개}}"
+      "items": "{count, plural, other {상품 #개}}",
+      "noPrice": "가격 미등록"
     },
     "filters": {
       "label": "종류",
@@ -3086,7 +3089,8 @@
     "rules": {
       "own": "게임에서 받은 코드로 설계도를 공유하고 어울리는 장소 태그를 붙이세요.",
       "reports": "여러 플레이어에게 신고된 설계도는 확인이 끝날 때까지 숨겨집니다.",
-      "shown": "설계도에는 입력한 내용만 표시되며 Discord 이름은 표시되지 않습니다."
+      "shown": "설계도에는 입력한 내용만 표시되며 Discord 이름은 표시되지 않습니다.",
+      "kind": "서로 친절하게 대해 주세요. 불친절한 설계도는 제거됩니다."
     },
     "yours": "내 설계도",
     "yoursCount": "{count} / {max}",
@@ -3138,7 +3142,10 @@
     },
     "usedIn": "이 장식을 쓰는 설계도",
     "needs": "×{qty} 필요",
-    "seeAllWith": "{name}이(가) 들어간 설계도 모두 보기"
+    "seeAllWith": "{name}이(가) 들어간 설계도 모두 보기",
+    "rulesTitle": "공유 규칙",
+    "signInToShare": "로그인하고 공유하기",
+    "detailsTitle": "설계도 정보"
   },
   "overlayLink": {
     "title": "Miracle Parade 오버레이 연결",

@@ -440,7 +440,9 @@
     "title": "Zwischen den Sternen verirrt",
     "body": "Diese Seite gibt es nicht, oder der Eintrag wurde noch nicht bestätigt.",
     "home": "Zurück zur Startseite",
-    "search": "Wiki durchsuchen"
+    "search": "Wiki durchsuchen",
+    "waysOut": "Oder versuch eine dieser Seiten",
+    "blueprints": "Zurück zur Bauplan-Bibliothek"
   },
   "stubs": {
     "guides": {
@@ -2581,7 +2583,8 @@
       "from": "Ab {price}",
       "topPrice": "Höchstpreis",
       "removeFailed": "Der Eintrag konnte nicht entfernt werden. Versuche es erneut.",
-      "items": "{count, plural, one {# Artikel} other {# Artikel}}"
+      "items": "{count, plural, one {# Artikel} other {# Artikel}}",
+      "noPrice": "Kein Preis angegeben"
     },
     "filters": {
       "label": "Art",
@@ -3086,7 +3089,8 @@
     "rules": {
       "own": "Teile Baupläne mit dem Code, den das Spiel dir gibt, und wähle die passenden Orte.",
       "reports": "Ein Bauplan, den mehrere Spieler melden, wird ausgeblendet, bis er geprüft ist.",
-      "shown": "Ein Bauplan zeigt nur, was du eintippst, nie deinen Discord-Namen."
+      "shown": "Ein Bauplan zeigt nur, was du eintippst, nie deinen Discord-Namen.",
+      "kind": "Sei freundlich. Unfreundliche Baupläne werden entfernt."
     },
     "yours": "Deine Baupläne",
     "yoursCount": "{count} von {max}",
@@ -3138,7 +3142,10 @@
     },
     "usedIn": "In diesen Bauplänen verwendet",
     "needs": "Braucht ×{qty}",
-    "seeAllWith": "Alle Baupläne mit {name} ansehen"
+    "seeAllWith": "Alle Baupläne mit {name} ansehen",
+    "rulesTitle": "Regeln fürs Teilen",
+    "signInToShare": "Zum Teilen anmelden",
+    "detailsTitle": "Angaben zum Bauplan"
   },
   "overlayLink": {
     "title": "Miracle-Parade-Overlay verbinden",

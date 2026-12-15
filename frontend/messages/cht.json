@@ -440,7 +440,9 @@
     "title": "迷失在群星之間",
     "body": "這個頁面不存在，或該條目尚未經過驗證。",
     "home": "回到首頁",
-    "search": "搜尋維基"
+    "search": "搜尋維基",
+    "waysOut": "或者看看這些",
+    "blueprints": "返回藍圖庫"
   },
   "stubs": {
     "guides": {
@@ -2581,7 +2583,8 @@
       "from": "{price}起",
       "topPrice": "頂價",
       "removeFailed": "無法移除這則資訊。請再試一次。",
-      "items": "{count, plural, other {#件商品}}"
+      "items": "{count, plural, other {#件商品}}",
+      "noPrice": "未標價"
     },
     "filters": {
       "label": "類別",
@@ -3086,7 +3089,8 @@
     "rules": {
       "own": "請用遊戲給出的代碼分享藍圖，並標註適合的場所。",
       "reports": "被多名玩家檢舉的藍圖會被隱藏，直到查核完畢。",
-      "shown": "藍圖只顯示你填寫的內容，不會顯示你的 Discord 名稱。"
+      "shown": "藍圖只顯示你填寫的內容，不會顯示你的 Discord 名稱。",
+      "kind": "請友善待人。不友善的藍圖會被移除。"
     },
     "yours": "你的藍圖",
     "yoursCount": "{count} / {max}",
@@ -3138,7 +3142,10 @@
     },
     "usedIn": "使用它的藍圖",
     "needs": "需要 ×{qty}",
-    "seeAllWith": "查看所有包含{name}的藍圖"
+    "seeAllWith": "查看所有包含{name}的藍圖",
+    "rulesTitle": "分享規則",
+    "signInToShare": "登入後分享",
+    "detailsTitle": "藍圖資訊"
   },
   "overlayLink": {
     "title": "連結 Miracle Parade 懸浮視窗",

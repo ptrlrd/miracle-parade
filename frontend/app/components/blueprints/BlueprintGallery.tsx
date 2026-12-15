@@ -11,7 +11,7 @@ import {
 } from "@/app/components/blueprints/BlueprintParts";
 import { ItemPicker } from "@/app/components/tools/ItemPicker";
 import { Segmented } from "@/app/components/tools/MarketParts";
-import { Button, Select, chipClasses } from "@/app/components/ui";
+import { Button, SectionMark, Select, chipClasses } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import {
   BLUEPRINT_SERVERS,
@@ -243,7 +243,7 @@ function GalleryView({ tags, search }: { tags: BlueprintTags; search: string }) 
       <Segmented
         legend={t("server")}
         name={`${uid}-server`}
-        className="grid-flow-row grid-cols-3 sm:grid-flow-col sm:grid-cols-none"
+        className="max-w-full auto-cols-max self-start [&>label]:px-3.5 [&>label]:whitespace-nowrap"
         value={query.server || "all"}
         onChange={(next) => change({ server: next === "all" ? "" : next })}
         options={[
@@ -264,9 +264,12 @@ function GalleryView({ tags, search }: { tags: BlueprintTags; search: string }) 
             <SlidersHorizontal aria-hidden className="size-4" strokeWidth={2.6} />
             {activeFilters > 0 ? t("filtersActive", { count: activeFilters }) : t("filters")}
           </Button>
-          <h2 id={`${uid}-filters`} className="sr-only lg:not-sr-only lg:mb-3 lg:text-headline">
-            {t("filters")}
-          </h2>
+          <div className="sr-only lg:not-sr-only lg:mb-3 lg:flex lg:items-center lg:gap-2.5">
+            <SectionMark tone="furniture" className="size-[1.375rem]" />
+            <h2 id={`${uid}-filters`} className="lg:text-headline">
+              {t("filters")}
+            </h2>
+          </div>
           <div
             id={`${uid}-filter-panel`}
             className={cn("panel mt-3 lg:mt-0", !filtersOpen && "max-lg:hidden")}
@@ -277,8 +280,11 @@ function GalleryView({ tags, search }: { tags: BlueprintTags; search: string }) 
 
         <section ref={resultsRef} aria-labelledby={`${uid}-results`} className="flex min-w-0 scroll-mt-24 flex-col gap-3">
           <div className="flex flex-wrap items-end justify-between gap-x-3 gap-y-2">
-            <div className="flex flex-wrap items-baseline gap-x-2.5">
-              <h2 id={`${uid}-results`}>{t("results")}</h2>
+            <div className="flex flex-wrap items-center gap-x-2.5">
+              <SectionMark tone="furniture" className="size-[1.375rem]" />
+              <h2 id={`${uid}-results`} className="text-headline">
+                {t("results")}
+              </h2>
               {page && (
                 <span className="text-fine font-bold text-muted tabular-nums">
                   {t("count", { count: page.total })}
@@ -311,7 +317,7 @@ function GalleryView({ tags, search }: { tags: BlueprintTags; search: string }) 
               <p role="alert" className="text-small">
                 {t("unreachable")}
               </p>
-              <Button variant="secondary" size="sm" className="min-h-11" onClick={() => setRound(round + 1)}>
+              <Button variant="secondary" onClick={() => setRound(round + 1)}>
                 {fb("retry")}
               </Button>
             </div>

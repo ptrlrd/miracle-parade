@@ -2,7 +2,8 @@
 
 import { Fragment, useEffect, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
-import { Button, buttonClasses } from "@/app/components/ui";
+import { Button, buttonClasses, LeafHeading } from "@/app/components/ui";
+import { TitleMark } from "@/app/components/icons/ArtMark";
 import { Link } from "@/i18n/navigation";
 import { ASK_REPORTS_CHANGED, editorApi, signInHref } from "@/lib/editor-api";
 import type { SectionCounts } from "@/lib/api";
@@ -95,66 +96,70 @@ export function AccountPage({
   return (
     <div className="container-page pt-5 sm:pt-8">
       <div className="sheet p-4 sm:p-[1.625rem]">
-        <div className="flex max-w-measure flex-col items-start gap-3">
-          <h1>{t("title")}</h1>
-          {me ? (
-            <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
-              <span>
-                {e.rich("signedInAs", {
-                  name: me.user.username,
-                  b: (chunks) => <b className="font-extrabold">{chunks}</b>,
-                })}
-              </span>
-              <span className="rounded-full bg-panel-edge px-2 text-fine leading-5 font-extrabold">
-                {e(`role.${me.user.role}`)}
-              </span>
-              <Button
-                variant="quiet"
-                size="sm"
-                disabled={leaving}
-                onClick={() => {
-                  setLeaving(true);
-                  void signOut().finally(() => setLeaving(false));
-                }}
-              >
-                {e("signOut")}
-              </Button>
-            </p>
-          ) : (
-            <>
-              <p className="text-lead">{t("lead")}</p>
-              {account.status === "unavailable" ? (
-                <>
-                  <p>{t("unavailable")}</p>
-                  <Button
-                    variant="secondary"
-                    onClick={() => void refreshAccount()}
-                  >
-                    {e("retry")}
-                  </Button>
-                </>
-              ) : (
-                <a href={signInHref("/account")} className={buttonClasses()}>
-                  {e("signIn")}
-                </a>
-              )}
-              <p className="text-small text-muted">{t("kept")}</p>
-            </>
+        <div
+          className={cn(
+            !me && "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-start lg:gap-10",
           )}
+        >
+          <div className="flex max-w-measure flex-col items-start gap-3">
+            <div className="flex items-center gap-2.5">
+              <TitleMark name="friend" />
+              <h1>{t("title")}</h1>
+            </div>
+            {me ? (
+              <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+                <span>
+                  {e.rich("signedInAs", {
+                    name: me.user.username,
+                    b: (chunks) => <b className="font-extrabold">{chunks}</b>,
+                  })}
+                </span>
+                <span className="rounded-full bg-panel-edge px-2 text-fine leading-5 font-extrabold">
+                  {e(`role.${me.user.role}`)}
+                </span>
+                <Button
+                  variant="quiet"
+                  size="sm"
+                  disabled={leaving}
+                  onClick={() => {
+                    setLeaving(true);
+                    void signOut().finally(() => setLeaving(false));
+                  }}
+                >
+                  {e("signOut")}
+                </Button>
+              </p>
+            ) : (
+              <>
+                <p className="text-lead">{t("lead")}</p>
+                {account.status === "unavailable" ? (
+                  <>
+                    <p>{t("unavailable")}</p>
+                    <Button variant="secondary" onClick={() => void refreshAccount()}>
+                      {e("retry")}
+                    </Button>
+                  </>
+                ) : (
+                  <a href={signInHref("/account")} className={buttonClasses()}>
+                    {e("signIn")}
+                  </a>
+                )}
+                <p className="text-small text-muted">{t("kept")}</p>
+              </>
+            )}
+          </div>
 
           {!me && (
-            <>
-              <h2 className="mt-4">{t("whatTitle")}</h2>
+            <section aria-labelledby="account-what" className="panel mt-6 lg:mt-0">
+              <LeafHeading id="account-what" title={t("whatTitle")} tone="neighbors" />
               <ul className="list-disc space-y-1 pl-5">
                 <li>{t("whatEdit")}</li>
                 <li>{t("whatLists")}</li>
               </ul>
-              {me && (
-                <Link href="/contribute" className="link">
-                  {t("toContribute")}
-                </Link>
-              )}
-            </>
+              <Link href="/contribute" className="link mt-3 inline-flex min-h-11 items-center">
+                {t("toContribute")}
+              </Link>
+            </section>
           )}
         </div>
         {me && (
@@ -198,16 +203,16 @@ export function AccountPage({
                 <div className="flex flex-col gap-6">
                   <PlayerForm neighbors={neighbors} />
                   <OverlaySignIns />
-                  <div className="flex max-w-measure flex-col items-start gap-3">
-                    <h2>{t("whatTitle")}</h2>
+                  <section aria-labelledby="account-what" className="flex max-w-measure flex-col items-start">
+                    <LeafHeading id="account-what" title={t("whatTitle")} tone="neighbors" />
                     <ul className="list-disc space-y-1 pl-5">
                       <li>{t("whatEdit")}</li>
                       <li>{t("whatLists")}</li>
                     </ul>
-                    <Link href="/contribute" className="link">
+                    <Link href="/contribute" className="link mt-2 inline-flex min-h-11 items-center">
                       {t("toContribute")}
                     </Link>
-                  </div>
+                  </section>
                 </div>
               )}
               {tab === "planet" && (

@@ -688,7 +688,9 @@
     "title": "Lost among the stars",
     "body": "This page does not exist, or the entry has not been verified yet.",
     "home": "Back to home",
-    "search": "Search the wiki"
+    "search": "Search the wiki",
+    "waysOut": "Or try one of these",
+    "blueprints": "Back to the blueprint library"
   },
   "stubs": {
     "guides": {
@@ -2829,7 +2831,8 @@
       "from": "From {price}",
       "topPrice": "Top price",
       "removeFailed": "The listing could not be removed. Try again.",
-      "items": "{count, plural, one {# item} other {# items}}"
+      "items": "{count, plural, one {# item} other {# items}}",
+      "noPrice": "Price not listed"
     },
     "filters": {
       "label": "Item kind",
@@ -3336,7 +3339,8 @@
     "rules": {
       "own": "Share blueprints with the code the game gives you, and tag the places they suit.",
       "reports": "A blueprint reported by several players is hidden until it is checked.",
-      "shown": "A blueprint shows only what you type on it, never your Discord name."
+      "shown": "A blueprint shows only what you type on it, never your Discord name.",
+      "kind": "Be kind. Unkind blueprints are removed."
     },
     "yours": "Your blueprints",
     "yoursCount": "{count} of {max}",
@@ -3388,7 +3392,10 @@
     },
     "usedIn": "Used in these blueprints",
     "needs": "Needs ×{qty}",
-    "seeAllWith": "See all blueprints with {name}"
+    "seeAllWith": "See all blueprints with {name}",
+    "rulesTitle": "Sharing rules",
+    "signInToShare": "Sign in to share",
+    "detailsTitle": "Blueprint details"
   },
   "overlayLink": {
     "title": "Link the Miracle Parade overlay",

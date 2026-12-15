@@ -440,7 +440,9 @@
     "title": "Perdido entre las estrellas",
     "body": "Esta página no existe o la entrada aún no se ha verificado.",
     "home": "Volver al inicio",
-    "search": "Buscar en la wiki"
+    "search": "Buscar en la wiki",
+    "waysOut": "O prueba una de estas",
+    "blueprints": "Volver a la biblioteca de planos"
   },
   "stubs": {
     "guides": {
@@ -2581,7 +2583,8 @@
       "from": "Desde {price}",
       "topPrice": "Precio máximo",
       "removeFailed": "No se ha podido quitar el anuncio. Inténtalo de nuevo.",
-      "items": "{count, plural, one {# artículo} other {# artículos}}"
+      "items": "{count, plural, one {# artículo} other {# artículos}}",
+      "noPrice": "Precio sin indicar"
     },
     "filters": {
       "label": "Tipo",
@@ -3086,7 +3089,8 @@
     "rules": {
       "own": "Comparte planos con el código que te da el juego y marca los lugares a los que se ajustan.",
       "reports": "Un plano denunciado por varios jugadores se oculta hasta que se revise.",
-      "shown": "Un plano muestra solo lo que escribes en él, nunca tu nombre de Discord."
+      "shown": "Un plano muestra solo lo que escribes en él, nunca tu nombre de Discord.",
+      "kind": "Sé amable. Los planos ofensivos se quitan."
     },
     "yours": "Tus planos",
     "yoursCount": "{count} de {max}",
@@ -3138,7 +3142,10 @@
     },
     "usedIn": "Se usa en estos planos",
     "needs": "Necesita ×{qty}",
-    "seeAllWith": "Ver todos los planos con {name}"
+    "seeAllWith": "Ver todos los planos con {name}",
+    "rulesTitle": "Normas para compartir",
+    "signInToShare": "Inicia sesión para compartir",
+    "detailsTitle": "Datos del plano"
   },
   "overlayLink": {
     "title": "Vincular el overlay de Miracle Parade",

@@ -440,7 +440,9 @@
     "title": "Tersesat di antara bintang",
     "body": "Halaman ini tidak ada, atau entrinya belum diverifikasi.",
     "home": "Kembali ke beranda",
-    "search": "Cari di wiki"
+    "search": "Cari di wiki",
+    "waysOut": "Atau coba salah satu ini",
+    "blueprints": "Kembali ke perpustakaan cetak biru"
   },
   "stubs": {
     "guides": {
@@ -2581,7 +2583,8 @@
       "from": "Mulai {price}",
       "topPrice": "Harga tertinggi",
       "removeFailed": "Postingan tidak dapat dihapus. Coba lagi.",
-      "items": "{count, plural, other {# barang}}"
+      "items": "{count, plural, other {# barang}}",
+      "noPrice": "Harga belum dicantumkan"
     },
     "filters": {
       "label": "Jenis",
@@ -3086,7 +3089,8 @@
     "rules": {
       "own": "Bagikan cetak biru dengan kode dari game, dan tandai tempat yang cocok.",
       "reports": "Cetak biru yang dilaporkan beberapa pemain disembunyikan sampai diperiksa.",
-      "shown": "Cetak biru hanya menampilkan yang kamu tulis, tidak pernah nama Discord-mu."
+      "shown": "Cetak biru hanya menampilkan yang kamu tulis, tidak pernah nama Discord-mu.",
+      "kind": "Bersikaplah ramah. Cetak biru yang tidak ramah akan dihapus."
     },
     "yours": "Cetak birumu",
     "yoursCount": "{count} dari {max}",
@@ -3138,7 +3142,10 @@
     },
     "usedIn": "Dipakai di cetak biru ini",
     "needs": "Butuh ×{qty}",
-    "seeAllWith": "Lihat semua cetak biru dengan {name}"
+    "seeAllWith": "Lihat semua cetak biru dengan {name}",
+    "rulesTitle": "Aturan berbagi",
+    "signInToShare": "Masuk untuk berbagi",
+    "detailsTitle": "Detail cetak biru"
   },
   "overlayLink": {
     "title": "Hubungkan overlay Miracle Parade",

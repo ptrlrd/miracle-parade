@@ -440,7 +440,9 @@
     "title": "Lạc giữa các vì sao",
     "body": "Trang này không tồn tại, hoặc mục này chưa được xác minh.",
     "home": "Về trang chủ",
-    "search": "Tìm trong wiki"
+    "search": "Tìm trong wiki",
+    "waysOut": "Hoặc thử một trong các trang này",
+    "blueprints": "Về thư viện bản thiết kế"
   },
   "stubs": {
     "guides": {
@@ -2581,7 +2583,8 @@
       "from": "Từ {price}",
       "topPrice": "Giá tối đa",
       "removeFailed": "Không gỡ được tin đăng. Hãy thử lại.",
-      "items": "{count, plural, other {# vật phẩm}}"
+      "items": "{count, plural, other {# vật phẩm}}",
+      "noPrice": "Chưa ghi giá"
     },
     "filters": {
       "label": "Loại",
@@ -3086,7 +3089,8 @@
     "rules": {
       "own": "Chia sẻ bản thiết kế bằng mã game cung cấp và gắn thẻ địa điểm phù hợp.",
       "reports": "Bản thiết kế bị nhiều người chơi báo cáo sẽ bị ẩn cho đến khi được kiểm tra.",
-      "shown": "Bản thiết kế chỉ hiện những gì bạn nhập, không bao giờ hiện tên Discord của bạn."
+      "shown": "Bản thiết kế chỉ hiện những gì bạn nhập, không bao giờ hiện tên Discord của bạn.",
+      "kind": "Hãy cư xử tử tế. Bản thiết kế không tử tế sẽ bị gỡ bỏ."
     },
     "yours": "Bản thiết kế của bạn",
     "yoursCount": "{count}/{max}",
@@ -3138,7 +3142,10 @@
     },
     "usedIn": "Được dùng trong các bản thiết kế này",
     "needs": "Cần ×{qty}",
-    "seeAllWith": "Xem mọi bản thiết kế có {name}"
+    "seeAllWith": "Xem mọi bản thiết kế có {name}",
+    "rulesTitle": "Quy tắc chia sẻ",
+    "signInToShare": "Đăng nhập để chia sẻ",
+    "detailsTitle": "Thông tin bản thiết kế"
   },
   "overlayLink": {
     "title": "Liên kết lớp phủ Miracle Parade",

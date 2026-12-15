@@ -440,7 +440,9 @@
     "title": "Yıldızların arasında kayboldu",
     "body": "Bu sayfa yok ya da kayıt henüz doğrulanmadı.",
     "home": "Ana sayfaya dön",
-    "search": "Vikide ara"
+    "search": "Vikide ara",
+    "waysOut": "Ya da bunlardan birini dene",
+    "blueprints": "Plan kütüphanesine dön"
   },
   "stubs": {
     "guides": {
@@ -2581,7 +2583,8 @@
       "from": "{price} fiyatından itibaren",
       "topPrice": "Tavan fiyat",
       "removeFailed": "İlan kaldırılamadı. Yeniden dene.",
-      "items": "{count, plural, other {# eşya}}"
+      "items": "{count, plural, other {# eşya}}",
+      "noPrice": "Fiyat belirtilmemiş"
     },
     "filters": {
       "label": "Tür",
@@ -3086,7 +3089,8 @@
     "rules": {
       "own": "Planları oyunun verdiği kodla paylaş ve uygun oldukları yerleri etiketle.",
       "reports": "Birkaç oyuncunun bildirdiği bir plan, kontrol edilene kadar gizlenir.",
-      "shown": "Bir plan yalnızca senin yazdıklarını gösterir, Discord adını asla göstermez."
+      "shown": "Bir plan yalnızca senin yazdıklarını gösterir, Discord adını asla göstermez.",
+      "kind": "Nazik ol. Nazik olmayan planlar kaldırılır."
     },
     "yours": "Planların",
     "yoursCount": "{count} / {max}",
@@ -3138,7 +3142,10 @@
     },
     "usedIn": "Bu planlarda kullanılıyor",
     "needs": "×{qty} gerekli",
-    "seeAllWith": "{name} içeren tüm planları gör"
+    "seeAllWith": "{name} içeren tüm planları gör",
+    "rulesTitle": "Paylaşım kuralları",
+    "signInToShare": "Paylaşmak için giriş yap",
+    "detailsTitle": "Plan bilgileri"
   },
   "overlayLink": {
     "title": "Miracle Parade overlay'ini bağla",

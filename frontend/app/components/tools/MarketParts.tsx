@@ -100,6 +100,9 @@ export function PriceFrom({
   className?: string;
 }) {
   const t = useTranslations("marketBoard.board");
+  if (best === null && usual === null) {
+    return <span className={cn("text-muted", className)}>{t("noPrice")}</span>;
+  }
   return (
     <span className={cn("flex flex-wrap items-baseline gap-x-1.5 tabular-nums", className)}>
       {best !== null && <b className="font-extrabold text-ink">{t("from", { price: money(best) })}</b>}
@@ -175,28 +178,32 @@ export function StarCodeRow({
       <span role="status" aria-live="polite" className="sr-only">
         {copied ? fb("copied") : ""}
       </span>
-      <span className="flex min-h-11 flex-wrap items-center gap-x-2 gap-y-0.5 pl-1 text-fine text-muted">
-        {price}
-        {offer.name && <span className="font-bold break-words text-ink">{offer.name}</span>}
-        <span>{age}</span>
-        {mine && <Status kind="added">{fb("mine")}</Status>}
-        {admin && (
-          <ConfirmButton
-            danger
-            label={fb("remove")}
-            confirmLabel={fb("removeYes")}
-            cancelLabel={fb("keep")}
-            onConfirm={() => onRemove(offer.listingId)}
-          />
-        )}
-        {!mine && (
-          <ReportButton
-            listingId={offer.listingId}
-            controls={`report-${offer.listingId}`}
-            open={reporting}
-            onToggle={() => setReporting(!reporting)}
-          />
-        )}
+      <span className="grid min-h-11 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2 pl-1 text-fine text-muted">
+        <span className="whitespace-nowrap">{price}</span>
+        <span className="min-w-0 truncate font-bold text-ink" title={offer.name || undefined}>
+          {offer.name}
+        </span>
+        <span className="flex items-center gap-2 whitespace-nowrap">
+          <span>{age}</span>
+          {mine && <Status kind="added">{fb("mine")}</Status>}
+          {admin && (
+            <ConfirmButton
+              danger
+              label={fb("remove")}
+              confirmLabel={fb("removeYes")}
+              cancelLabel={fb("keep")}
+              onConfirm={() => onRemove(offer.listingId)}
+            />
+          )}
+          {!mine && (
+            <ReportButton
+              listingId={offer.listingId}
+              controls={`report-${offer.listingId}`}
+              open={reporting}
+              onToggle={() => setReporting(!reporting)}
+            />
+          )}
+        </span>
       </span>
       {reporting && (
         <ReportForm

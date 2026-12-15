@@ -440,7 +440,9 @@
     "title": "Perdido entre as estrelas",
     "body": "Esta página não existe, ou a entrada ainda não foi verificada.",
     "home": "Voltar ao início",
-    "search": "Buscar na wiki"
+    "search": "Buscar na wiki",
+    "waysOut": "Ou tente uma destas",
+    "blueprints": "Voltar à biblioteca de projetos"
   },
   "stubs": {
     "guides": {
@@ -2581,7 +2583,8 @@
       "from": "A partir de {price}",
       "topPrice": "Preço máximo",
       "removeFailed": "Não foi possível remover o anúncio. Tente de novo.",
-      "items": "{count, plural, one {# item} other {# itens}}"
+      "items": "{count, plural, one {# item} other {# itens}}",
+      "noPrice": "Preço não informado"
     },
     "filters": {
       "label": "Tipo",
@@ -3086,7 +3089,8 @@
     "rules": {
       "own": "Compartilhe projetos com o código que o jogo fornece e marque os lugares a que eles servem.",
       "reports": "Um projeto denunciado por vários jogadores fica oculto até ser verificado.",
-      "shown": "Um projeto mostra só o que você digita nele, nunca seu nome do Discord."
+      "shown": "Um projeto mostra só o que você digita nele, nunca seu nome do Discord.",
+      "kind": "Seja gentil. Projetos ofensivos são removidos."
     },
     "yours": "Seus projetos",
     "yoursCount": "{count} de {max}",
@@ -3138,7 +3142,10 @@
     },
     "usedIn": "Usado nestes projetos",
     "needs": "Precisa de ×{qty}",
-    "seeAllWith": "Ver todos os projetos com {name}"
+    "seeAllWith": "Ver todos os projetos com {name}",
+    "rulesTitle": "Regras de compartilhamento",
+    "signInToShare": "Entre para compartilhar",
+    "detailsTitle": "Dados do projeto"
   },
   "overlayLink": {
     "title": "Conectar o overlay do Miracle Parade",
