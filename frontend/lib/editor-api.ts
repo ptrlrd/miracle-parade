@@ -119,6 +119,38 @@ export class ApiError extends Error {
   }
 }
 
+export interface OverlayLinkState {
+  status: "pending" | "approved" | "claimed" | "expired";
+  expiresAt: string;
+  handoff: boolean;
+}
+
+export interface OverlayApproval {
+  handoff: { port: number; grant: string } | null;
+}
+
+export const UNINSTALL_FEEDBACK_PATH = "/api/editor/uninstall-feedback";
+
+export interface UninstallAnswer {
+  id: string;
+  createdAt: string;
+  reason: string | null;
+  reasonDetail: string | null;
+  rating: number | null;
+  improvement: string | null;
+  wouldReturn: string | null;
+  appVersion: string | null;
+  lang: string | null;
+}
+
+export interface UninstallSummary {
+  total: number;
+  reasons: Record<string, number>;
+  wouldReturn: Record<string, number>;
+  averageRating: number | null;
+  recent: UninstallAnswer[];
+}
+
 let csrfToken: string | null = null;
 
 export function setCsrfToken(token: string | null): void {
@@ -731,6 +763,13 @@ export const editorApi = {
   siteStats: () => call<SiteStats>("GET", "/api/editor/site-stats"),
   me: () => call<Me>("GET", "/api/me"),
   signOut: () => call<void>("POST", "/api/auth/logout"),
+  overlayLink: (linkId: string) =>
+    call<OverlayLinkState>("GET", `/api/auth/overlay/${enc(linkId)}`),
+  approveOverlayLink: (linkId: string, code: string | null) =>
+    call<OverlayApproval>("POST", `/api/auth/overlay/${enc(linkId)}/approve`, { code }),
+  overlayTokens: () => call<{ active: number }>("GET", "/api/auth/overlay/tokens"),
+  revokeOverlayTokens: () => call<void>("POST", "/api/auth/overlay/revoke-all"),
+  uninstallFeedback: () => call<UninstallSummary>("GET", UNINSTALL_FEEDBACK_PATH),
   planet: () => call<PlanetProfile>("GET", "/api/auth/planet"),
   savePlanet: (body: Omit<PlanetProfile, "found">) => call<PlanetProfile>("POST", "/api/auth/planet", body),
   changeFound: (body: { add: Record<string, string>; remove: string[] }) =>

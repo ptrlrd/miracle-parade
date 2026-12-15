@@ -1,6 +1,6 @@
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from prometheus_fastapi_instrumentator import Instrumentator
 
 from app import metrics
@@ -13,8 +13,10 @@ from app.routes import (
     blueprints,
     codes,
     editor,
+    feedback,
     friends,
     market,
+    overlay,
     posts,
     public,
     questions,
@@ -104,6 +106,16 @@ def create_app() -> FastAPI:
         path = request.url.path
         if not (path == "/v1" or path.startswith("/v1/")):
             return await call_next(request)
+        if request.method == "OPTIONS":
+            return Response(
+                status_code=204,
+                headers={
+                    "Access-Control-Allow-Origin": "*",
+                    "Access-Control-Allow-Methods": "GET, POST",
+                    "Access-Control-Allow-Headers": "authorization, content-type",
+                    "Access-Control-Max-Age": "600",
+                },
+            )
         peer = request.client.host if request.client else "?"
         caller = request.headers.get("x-real-ip") or peer
         try:
@@ -117,7 +129,7 @@ def create_app() -> FastAPI:
             response = JSONResponse({"detail": exc.detail}, status_code=429, headers=exc.headers)
         else:
             response = await call_next(request)
-            if response.status_code == 200:
+            if response.status_code == 200 and "cache-control" not in response.headers:
                 cache = f"public, max-age={settings.public_cache_seconds}"
                 response.headers["Cache-Control"] = cache
         response.headers["Access-Control-Allow-Origin"] = "*"
@@ -140,6 +152,9 @@ def create_app() -> FastAPI:
     app.include_router(trades.router, include_in_schema=False)
     app.include_router(questions.router, include_in_schema=False)
     app.include_router(ask.router, include_in_schema=False)
+    app.include_router(feedback.router, include_in_schema=False)
+    app.include_router(overlay.site_router, include_in_schema=False)
+    app.include_router(overlay.app_router, include_in_schema=False)
     app.include_router(public.router, prefix="/api", include_in_schema=False)
     app.include_router(public.router, prefix="/v1")
 

@@ -14,6 +14,8 @@ import { MyCharacterPanel } from "./MyCharacterPanel";
 import { AskLogPanel } from "./AskLogPanel";
 import { AskStatsPanel } from "./AskStatsPanel";
 import { CodeReportsPanel } from "./CodeReportsPanel";
+import { OverlaySignIns } from "./OverlaySignIns";
+import { UninstallPanel } from "./UninstallPanel";
 import { MarketAdminPanel } from "./MarketAdminPanel";
 import { MobaiStatsPanel } from "./MobaiStatsPanel";
 import { PlayerForm } from "./PlayerForm";
@@ -30,12 +32,14 @@ const MARKET_TAB = "market";
 const TRIXIE_TAB = "trixie-log";
 const MOBAI_TAB = "mobai-log";
 const CODES_TAB = "code-reports";
+const UNINSTALL_TAB = "uninstall";
 const ADMIN_TABS = [
   ADMIN_TAB,
   MARKET_TAB,
   TRIXIE_TAB,
   MOBAI_TAB,
   CODES_TAB,
+  UNINSTALL_TAB,
 ] as const;
 type Tab = (typeof TABS)[number] | (typeof ADMIN_TABS)[number];
 
@@ -193,6 +197,7 @@ export function AccountPage({
               {tab === "account" && (
                 <div className="flex flex-col gap-6">
                   <PlayerForm neighbors={neighbors} />
+                  <OverlaySignIns />
                   <div className="flex max-w-[68ch] flex-col items-start gap-3">
                     <h2>{t("whatTitle")}</h2>
                     <ul className="list-disc space-y-1 pl-5">
@@ -229,6 +234,7 @@ export function AccountPage({
               )}
               {tab === MARKET_TAB && <MarketAdminPanel />}
               {tab === CODES_TAB && <CodeReportsPanel />}
+              {tab === UNINSTALL_TAB && <UninstallPanel />}
             </div>
           </>
         )}
