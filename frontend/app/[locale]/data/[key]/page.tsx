@@ -8,7 +8,7 @@ import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { getGuide, listEntities } from "@/lib/api";
 import { clothingNumber, studioHref } from "@/lib/character";
-import { getDataTable, type DataTable } from "@/lib/data-tables";
+import { getDataTable, isRetitled, type DataTable } from "@/lib/data-tables";
 import { shownTable } from "@/lib/data-view";
 import { localize } from "@/lib/localize";
 import { ARBOR_TABLE } from "@/lib/luca-arbor";
@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     getDataTable(key),
   ]);
   if (!table) return {};
-  const name = localize(table.title, locale);
+  const name = isRetitled(key) ? t(`data.tableTitle.${key}`) : localize(table.title, locale);
   const { title, shown } = fitTitle(name);
   const counted = t("data.description", { name, count: rowCount(table), game: GAME_NAME });
   const intro = localize(table.intro ?? {}, locale);
@@ -74,7 +74,7 @@ export default async function DataTablePage({ params }: Props) {
   if (!table) notFound();
   const guide = TABLE_GUIDES[key] ? await getGuide(TABLE_GUIDES[key]) : null;
   const byId = new Map<string, Entity>(lists.flat().map((entity) => [entity.id, entity]));
-  const name = localize(table.title, locale);
+  const name = isRetitled(key) ? t(`data.tableTitle.${key}`) : localize(table.title, locale);
   const intro = localize(table.intro ?? {}, locale);
   const url = absoluteUrl(localePath(`/data/${key}`, locale));
   const partOf = systemsForTable(key);

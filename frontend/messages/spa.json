@@ -1422,7 +1422,10 @@
     "items": "{count, plural, one {# artículo} other {# artículos}}",
     "filterTables": "Filtrar tablas",
     "filterTablesPlaceholder": "Filtrar por nombre o tema",
-    "noTableMatch": "Ninguna tabla coincide con «{query}»."
+    "noTableMatch": "Ninguna tabla coincide con «{query}».",
+    "tableTitle": {
+      "farming": "Probabilidades de grado de los cultivos"
+    }
   },
   "install": {
     "title": "Ten Miracle Parade en tu pantalla de inicio",
@@ -1657,7 +1660,7 @@
       "farming": {
         "name": "Cultivo",
         "blurb": "Cultivos, árboles y fertilizante.",
-        "body": "Los cultivos se cosechan en distintas calidades, desde escuálido y normal hasta rechoncho, extraño, coronasueño y los colores de coronairis. El riego, los cultivos vecinos, las plagas y el fertilizante suman puntos en cada etapa de crecimiento, y los totales fijan la probabilidad de cada calidad. El fertilizante se hace en el Compostador, y los niveles de Habilidad de cultivo desbloquean las mejores calidades y los tres fertilizantes."
+        "body": "Cultivar es cómo tu planeta abastece el mercado: siembra, cuida los cultivos hasta la cosecha y vende lo que recojas. Las guías explican la rutina diaria, la calculadora de ganancias compara lo que deja cada cultivo y las tablas recogen los números detrás de cada grado."
       },
       "flowers": {
         "name": "Flores",

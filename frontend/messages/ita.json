@@ -1422,7 +1422,10 @@
     "items": "{count, plural, one {# articolo} other {# articoli}}",
     "filterTables": "Filtra le tabelle",
     "filterTablesPlaceholder": "Filtra per nome o argomento",
-    "noTableMatch": "Nessuna tabella corrisponde a «{query}»."
+    "noTableMatch": "Nessuna tabella corrisponde a «{query}».",
+    "tableTitle": {
+      "farming": "Probabilità dei gradi delle colture"
+    }
   },
   "install": {
     "title": "Tieni Miracle Parade nella schermata Home",
@@ -1657,7 +1660,7 @@
       "farming": {
         "name": "Coltivazione",
         "blurb": "Colture, alberi e fertilizzante.",
-        "body": "Le colture si raccolgono in diverse qualità: da minuta e normale fino a rigogliosa, strana, Coronasogno e ai colori delle Coronairidescente. Annaffiatura, colture vicine, parassiti e fertilizzante aggiungono punti a ogni fase di crescita, e i totali stabiliscono le probabilità di ogni qualità. Il fertilizzante si produce nella Compostiera, e i livelli dell'Abilità di coltivazione sbloccano le qualità migliori e i tre fertilizzanti."
+        "body": "Coltivare è il modo in cui il tuo pianeta rifornisce il mercato: semina, cura le colture fino al raccolto e vendi ciò che raccogli. Le guide spiegano la routine quotidiana, il calcolatore di profitto confronta quanto rende ogni coltura e le tabelle raccolgono i numeri dietro ogni grado."
       },
       "flowers": {
         "name": "Fiori",

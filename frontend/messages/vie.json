@@ -1422,7 +1422,10 @@
     "items": "{count, plural, other {# món}}",
     "filterTables": "Lọc bảng",
     "filterTablesPlaceholder": "Lọc theo tên hoặc chủ đề",
-    "noTableMatch": "Không có bảng nào khớp với “{query}”."
+    "noTableMatch": "Không có bảng nào khớp với “{query}”.",
+    "tableTitle": {
+      "farming": "Tỉ lệ phẩm cấp cây trồng"
+    }
   },
   "install": {
     "title": "Đưa Miracle Parade lên màn hình chính",
@@ -1657,7 +1660,7 @@
       "farming": {
         "name": "Trồng trọt",
         "blurb": "Cây trồng, cây thân gỗ và phân bón.",
-        "body": "Cây trồng được thu hoạch theo phẩm cấp, từ Nhỏ Còm và Thường đến Tươi Tốt, Kỳ Lạ, Vua Mộng Ảo và các màu Vua Rực Rỡ. Tưới nước, cây trồng bên cạnh, sâu bệnh và phân bón cộng điểm ở mỗi giai đoạn sinh trưởng, và tổng điểm quyết định tỷ lệ ra từng phẩm cấp. Phân bón được làm trong Thùng Phân Bón, còn cấp Năng Lực Trồng Trọt mở khóa các phẩm cấp cao hơn và ba loại phân bón."
+        "body": "Trồng trọt là cách hành tinh của bạn cung cấp cho chợ: gieo hạt, chăm đến lúc thu hoạch rồi bán những gì hái được. Các hướng dẫn nói về việc hằng ngày, máy tính lợi nhuận so sánh mỗi loại cây kiếm được bao nhiêu, còn các bảng ghi những con số quyết định từng phẩm cấp."
       },
       "flowers": {
         "name": "Hoa",

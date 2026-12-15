@@ -1422,7 +1422,10 @@
     "items": "{count, plural, one {# article} other {# articles}}",
     "filterTables": "Filtrer les tableaux",
     "filterTablesPlaceholder": "Filtrer par nom ou sujet",
-    "noTableMatch": "Aucun tableau ne correspond à « {query} »."
+    "noTableMatch": "Aucun tableau ne correspond à « {query} ».",
+    "tableTitle": {
+      "farming": "Chances de qualité des cultures"
+    }
   },
   "install": {
     "title": "Garde Miracle Parade sur ton écran d'accueil",
@@ -1657,7 +1660,7 @@
       "farming": {
         "name": "Agriculture",
         "blurb": "Cultures, arbres et engrais.",
-        "body": "Les cultures se récoltent par qualité, de rabougrie et normale à dodue, étrange, parangon, puis aux couleurs des cultures ultimes. L'arrosage, les cultures voisines, les nuisibles et l'engrais ajoutent des points à chaque phase de croissance, et les totaux fixent les chances d'obtenir chaque qualité. L'engrais se fabrique dans le Composteur, et les niveaux de Capacité d'agriculture débloquent les meilleures qualités et les trois engrais."
+        "body": "L’agriculture, c’est ce qui nourrit le marché depuis ta planète : sème, entretiens tes cultures jusqu’à la récolte et vends ce que tu cueilles. Les guides décrivent la routine du jour, le calculateur de profit compare ce que rapporte chaque culture et les tableaux donnent les chiffres derrière chaque qualité."
       },
       "flowers": {
         "name": "Fleurs",

@@ -7,10 +7,12 @@ export function DataTableCard({
   table,
   locale,
   rows,
+  title,
 }: {
   table: DataTableSummary;
   locale: Locale;
   rows: string;
+  title?: string;
 }) {
   return (
     <Link
@@ -18,7 +20,7 @@ export function DataTableCard({
       className="panel block h-full transition-transform duration-150 hover:-translate-y-0.5"
     >
       <span className="font-display text-subhead font-extrabold text-ink">
-        {localize(table.title, locale)}
+        {title ?? localize(table.title, locale)}
       </span>
       <span className="mt-1 block text-fine text-muted">{rows}</span>
       <span className="mt-1.5 line-clamp-2 text-small">{localize(table.intro, locale)}</span>

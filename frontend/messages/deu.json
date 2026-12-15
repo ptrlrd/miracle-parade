@@ -1422,7 +1422,10 @@
     "items": "{count, plural, one {# Artikel} other {# Artikel}}",
     "filterTables": "Tabellen filtern",
     "filterTablesPlaceholder": "Nach Name oder Thema filtern",
-    "noTableMatch": "Keine Tabelle passt zu „{query}“."
+    "noTableMatch": "Keine Tabelle passt zu „{query}“.",
+    "tableTitle": {
+      "farming": "Chancen auf Güteklassen"
+    }
   },
   "install": {
     "title": "Hol dir Miracle Parade auf deinen Startbildschirm",
@@ -1657,7 +1660,7 @@
       "farming": {
         "name": "Anbau",
         "blurb": "Feldfrüchte, Bäume und Dünger.",
-        "body": "Feldfrüchte werden in Güteklassen geerntet, von verkümmert und normal über üppig, seltsam und traumhaft bis zu den schillernden Königsfrüchten. Gießen, benachbarte Feldfrüchte, Schädlinge und Dünger bringen in jeder Wachstumsphase Punkte, und die Summen bestimmen die Chancen auf jede Güteklasse. Dünger wird im Komposter hergestellt, und mit den Stufen der Anbaufähigkeit schaltest du die besseren Güteklassen und die drei Dünger frei."
+        "body": "Beim Anbau versorgt dein Planet den Markt: Samen säen, bis zur Ernte pflegen und verkaufen, was du erntest. Die Guides zeigen den Tagesablauf, der Gewinnrechner vergleicht, was jede Feldfrucht einbringt, und die Tabellen enthalten die Zahlen hinter jeder Güteklasse."
       },
       "flowers": {
         "name": "Blumen",

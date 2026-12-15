@@ -5,7 +5,7 @@ import type { LeafTone } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { localize } from "@/lib/localize";
-import { listDataTables, type DataTableSummary } from "@/lib/data-tables";
+import { isRetitled, listDataTables, type DataTableSummary } from "@/lib/data-tables";
 import { pageMetadata } from "@/lib/seo";
 import { PageData } from "@/app/components/server/PageData";
 import { TitleMark } from "@/app/components/icons/ArtMark";
@@ -151,7 +151,7 @@ export default async function DataIndexPage() {
               tone: GROUP_TONE[group.id],
               tables: group.tables.map((table) => ({
                 key: table.key,
-                title: localize(table.title, locale),
+                title: isRetitled(table.key) ? t(`data.tableTitle.${table.key}`) : localize(table.title, locale),
                 intro: localize(table.intro, locale),
                 rows: t("data.rows", { count: table.rows }),
               })),

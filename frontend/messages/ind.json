@@ -1422,7 +1422,10 @@
     "items": "{count, plural, other {# barang}}",
     "filterTables": "Saring tabel",
     "filterTablesPlaceholder": "Saring menurut nama atau topik",
-    "noTableMatch": "Tidak ada tabel yang cocok dengan “{query}”."
+    "noTableMatch": "Tidak ada tabel yang cocok dengan “{query}”.",
+    "tableTitle": {
+      "farming": "Peluang tingkatan panen"
+    }
   },
   "install": {
     "title": "Simpan Miracle Parade di layar utamamu",
@@ -1657,7 +1660,7 @@
       "farming": {
         "name": "Bertani",
         "blurb": "Tanaman panen, pohon, dan pupuk.",
-        "body": "Tanaman panen dipanen dalam beberapa tingkat mutu, dari Stunted dan Regular hingga Plump, Aneh, Dreamcrown, dan warna-warna Dreamcrown Iridescent. Penyiraman, tanaman di sebelahnya, hama, dan pupuk menambah poin di setiap tahap pertumbuhan, dan totalnya menentukan peluang tiap tingkat mutu. Pupuk dibuat di Komposter, dan level Kemampuan Bertani membuka tingkat mutu yang lebih baik serta ketiga jenis pupuk."
+        "body": "Bertani adalah cara planetmu memasok pasar: tanam benih, rawat sampai panen, lalu jual hasilnya. Panduan membahas rutinitas harian, kalkulator untung membandingkan hasil tiap tanaman, dan tabel memuat angka di balik setiap tingkatan."
       },
       "flowers": {
         "name": "Bunga",

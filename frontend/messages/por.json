@@ -1422,7 +1422,10 @@
     "items": "{count, plural, one {# item} other {# itens}}",
     "filterTables": "Filtrar tabelas",
     "filterTablesPlaceholder": "Filtrar por nome ou assunto",
-    "noTableMatch": "Nenhuma tabela corresponde a “{query}”."
+    "noTableMatch": "Nenhuma tabela corresponde a “{query}”.",
+    "tableTitle": {
+      "farming": "Chances de grau das plantações"
+    }
   },
   "install": {
     "title": "Deixe o Miracle Parade na sua tela inicial",
@@ -1657,7 +1660,7 @@
       "farming": {
         "name": "Cultivo",
         "blurb": "Plantações, árvores e fertilizante.",
-        "body": "As plantações são colhidas em qualidades diferentes, de Franzino e Normal até Farto, Estranho, Coroa dos Sonhos e as cores radiantes. Regar, as plantações vizinhas, as pragas e o fertilizante somam pontos em cada fase de crescimento, e os totais definem a chance de cada qualidade. O fertilizante é feito na Composteira, e os níveis da Habilidade de Cultivo liberam as qualidades melhores e os três fertilizantes."
+        "body": "Cultivar é como o seu planeta abastece o mercado: plante, cuide até a colheita e venda o que colher. Os guias explicam a rotina do dia, a calculadora de lucro compara quanto rende cada cultivo e as tabelas trazem os números por trás de cada grau."
       },
       "flowers": {
         "name": "Flores",

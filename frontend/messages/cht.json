@@ -1422,7 +1422,10 @@
     "items": "{count, plural, other {# 件}}",
     "filterTables": "篩選表格",
     "filterTablesPlaceholder": "依名稱或主題篩選",
-    "noTableMatch": "沒有符合「{query}」的表格。"
+    "noTableMatch": "沒有符合「{query}」的表格。",
+    "tableTitle": {
+      "farming": "作物品級機率"
+    }
   },
   "install": {
     "title": "把 Miracle Parade 放到主畫面",
@@ -1657,7 +1660,7 @@
       "farming": {
         "name": "種植",
         "blurb": "作物、樹木和肥料。",
-        "body": "作物收成時分為不同等級，從瘦小、普通，到豐碩、異形、夢幻果王，以及各種顏色的煥彩果王。澆水、相鄰的作物、害蟲和肥料會在每個生長階段增加點數，點數總和決定各等級的出現機率。肥料在肥料桶中製作，種植能力的等級會解鎖更好的等級和三種肥料。"
+        "body": "種植是星球供應市場的方式：播下種子，照料到收成，再賣掉收穫。攻略介紹日常流程，收益計算器比較每種作物能賺多少，資料表列出每個品級背後的數字。"
       },
       "flowers": {
         "name": "花朵",

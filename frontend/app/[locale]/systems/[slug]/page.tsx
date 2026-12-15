@@ -11,7 +11,7 @@ import { buttonClasses, LeafHeading, TONE_CLASS } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { getEntity, listGuides } from "@/lib/api";
-import { listDataTables } from "@/lib/data-tables";
+import { isRetitled, listDataTables } from "@/lib/data-tables";
 import { localize } from "@/lib/localize";
 import { pageMetadata } from "@/lib/seo";
 import {
@@ -187,6 +187,7 @@ export default async function SystemPage({ params }: Props) {
                     table={table}
                     locale={locale}
                     rows={t("data.rows", { count: table.rows })}
+                    title={isRetitled(table.key) ? t(`data.tableTitle.${table.key}`) : undefined}
                   />
                 </li>
               ))}

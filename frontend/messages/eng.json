@@ -1670,7 +1670,10 @@
     "items": "{count, plural, one {# item} other {# items}}",
     "filterTables": "Filter tables",
     "filterTablesPlaceholder": "Filter by name or topic",
-    "noTableMatch": "No tables match “{query}”."
+    "noTableMatch": "No tables match “{query}”.",
+    "tableTitle": {
+      "farming": "Crop grade odds"
+    }
   },
   "install": {
     "title": "Keep Miracle Parade on your home screen",
@@ -1898,14 +1901,14 @@
         "body": "Which fish, insects and shore creatures are out depends on the hour, the season and the weather. Every catch gets a star rating of 1 to 3 from where its size falls between that creature's smallest and largest size, and most catches come out near the smallest. Fish also differ in how big their shadow is and how hard they are to land, while insects and shore creatures have a difficulty rating by kind."
       },
       "omni-gallery": {
-        "name": "Omni-Gallery and Omnidex",
-        "blurb": "Donating creatures to the Omni-Gallery and filling the Omnidex.",
-        "body": "The Omni-Gallery is the museum run by Mors, where the creatures you catch can be donated and go on display in the Aquarium or the Insectarium. The Omnidex is the collection book: every new creature, plant, dish, furniture piece and garment you obtain adds an entry and raises your Omnidex score. That score sets your archivist rank, and each category pays out rewards at fixed entry counts."
+        "name": "Omni Gallery and Omnidex",
+        "blurb": "Donating creatures to the Omni Gallery and filling the Omnidex.",
+        "body": "The Omni Gallery is the museum run by Mors, where the creatures you catch can be donated and go on display in the Aquarium or the Insectarium. The Omnidex is the collection book: every new creature, plant, dish, furniture piece and garment you obtain adds an entry and raises your Omnidex score. That score sets your archivist rank, and each category pays out rewards at fixed entry counts."
       },
       "farming": {
         "name": "Farming",
         "blurb": "Crops, trees, fertilizer and the Composter.",
-        "body": "Crops are harvested in grades, from Stunted and Regular up to Plump, Strange, Dreamcrown and the Radiant Crown colors. Watering, neighboring crops, pests and fertilizer add points at each growth stage, and the totals set the odds of each grade. Fertilizer is made in the Composter, and Farming Skill levels unlock the better grades and the three fertilizers."
+        "body": "Farming is how your planet feeds the market: plant seeds, tend them until harvest and sell what you pick. The guides cover the daily routine, the profit calculator compares what each crop earns, and the tables hold the numbers behind every grade."
       },
       "flowers": {
         "name": "Flowers",

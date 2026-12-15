@@ -1422,7 +1422,10 @@
     "items": "{count, plural, one {# ürün} other {# ürün}}",
     "filterTables": "Tabloları filtrele",
     "filterTablesPlaceholder": "Ada veya konuya göre filtrele",
-    "noTableMatch": "“{query}” ile eşleşen tablo yok."
+    "noTableMatch": "“{query}” ile eşleşen tablo yok.",
+    "tableTitle": {
+      "farming": "Mahsul kalitesi olasılıkları"
+    }
   },
   "install": {
     "title": "Miracle Parade ana ekranında dursun",
@@ -1657,7 +1660,7 @@
       "farming": {
         "name": "Çiftçilik",
         "blurb": "Mahsuller, ağaçlar ve gübre.",
-        "body": "Mahsuller derecelerle hasat edilir: Cılız ve Normal'den Dolgun, Biraz Tuhaf, Rüyatacı ve Işıldayan Taç renklerine kadar. Sulama, komşu mahsuller, zararlılar ve gübre her büyüme aşamasında puan ekler ve toplam puan her derecenin olasılığını belirler. Gübre, Gübre Kovası'nda yapılır; Çiftçilik Yeteneği seviyeleri ise daha iyi derecelerin ve üç gübrenin kilidini açar."
+        "body": "Çiftçilik, gezegeninin pazarı beslediği yoldur: tohum ek, hasada kadar bak ve topladığını sat. Rehberler günlük düzeni anlatır, kâr hesaplayıcı her mahsulün ne kazandırdığını karşılaştırır, tablolar da her kalitenin arkasındaki sayıları tutar."
       },
       "flowers": {
         "name": "Çiçekler",
