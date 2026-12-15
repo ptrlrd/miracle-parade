@@ -3047,7 +3047,12 @@
     "reportLabel": "Laporkan bahwa {code} tidak berlaku",
     "reported": "Dilaporkan, terima kasih",
     "reportSlow": "Terlalu banyak laporan. Coba lagi nanti.",
-    "reportFailed": "Gagal mengirim. Coba lagi."
+    "reportFailed": "Gagal mengirim. Coba lagi.",
+    "noEnd": "Tanggal berakhir tidak disebutkan",
+    "untilDate": "Sampai {date}",
+    "reportAsk": "Tidak berhasil?",
+    "reportYes": "Ya, laporkan",
+    "reportNo": "Batal"
   },
   "images": {
     "title": "Gambar",

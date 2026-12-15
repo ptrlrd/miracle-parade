@@ -3047,7 +3047,12 @@
     "reportLabel": "回報 {code} 不能用",
     "reported": "已回報，謝謝",
     "reportSlow": "回報太多，請稍後再試。",
-    "reportFailed": "傳送失敗，請重試。"
+    "reportFailed": "傳送失敗，請重試。",
+    "noEnd": "未公布截止日期",
+    "untilDate": "有效期至 {date}",
+    "reportAsk": "兌換失敗了嗎？",
+    "reportYes": "是，送出回報",
+    "reportNo": "取消"
   },
   "images": {
     "title": "圖片",

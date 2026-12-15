@@ -3047,7 +3047,12 @@
     "reportLabel": "Avisar que {code} não funciona",
     "reported": "Avisado, obrigado",
     "reportSlow": "Avisos demais. Tente mais tarde.",
-    "reportFailed": "Não foi possível enviar. Tente de novo."
+    "reportFailed": "Não foi possível enviar. Tente de novo.",
+    "noEnd": "Sem data de término informada",
+    "untilDate": "Até {date}",
+    "reportAsk": "Não funcionou para você?",
+    "reportYes": "Sim, avisar",
+    "reportNo": "Cancelar"
   },
   "images": {
     "title": "Imagens",

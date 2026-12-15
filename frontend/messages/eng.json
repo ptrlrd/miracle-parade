@@ -3297,7 +3297,12 @@
     "reportLabel": "Report that {code} doesn't work",
     "reported": "Reported, thanks",
     "reportSlow": "Too many reports. Try again later.",
-    "reportFailed": "Couldn't send. Try again."
+    "reportFailed": "Couldn't send. Try again.",
+    "noEnd": "No end date given",
+    "untilDate": "Until {date}",
+    "reportAsk": "Didn't work for you?",
+    "reportYes": "Yes, report it",
+    "reportNo": "Cancel"
   },
   "images": {
     "title": "Images",

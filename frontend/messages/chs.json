@@ -3047,7 +3047,12 @@
     "reportLabel": "报告 {code} 不能用",
     "reported": "已报告，谢谢",
     "reportSlow": "报告太多，请稍后再试。",
-    "reportFailed": "发送失败，请重试。"
+    "reportFailed": "发送失败，请重试。",
+    "noEnd": "未公布截止日期",
+    "untilDate": "有效期至 {date}",
+    "reportAsk": "兑换失败了吗？",
+    "reportYes": "是，提交报告",
+    "reportNo": "取消"
   },
   "images": {
     "title": "图片",

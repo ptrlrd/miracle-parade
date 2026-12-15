@@ -4,7 +4,7 @@ import { ExternalLink } from "lucide-react";
 import { getSiteFormatter } from "@/i18n/server-format";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
-import { LeafHeading, UnknownSlip, type LeafTone } from "@/app/components/ui";
+import { CopyText, LeafHeading, UnknownSlip, type LeafTone } from "@/app/components/ui";
 import { listEntities } from "@/lib/api";
 import { cn } from "@/lib/cn";
 import { entityHref } from "@/lib/entity-links";
@@ -66,11 +66,19 @@ export async function RedeemCodeTable({
   locale: Locale;
   tone?: LeafTone;
 }) {
-  const [t, format, lookup] = await Promise.all([getTranslations("codes"), getSiteFormatter(), rewardLookup()]);
+  const [t, board, format, lookup] = await Promise.all([
+    getTranslations("codes"),
+    getTranslations("codeBoard"),
+    getSiteFormatter(),
+    rewardLookup(),
+  ]);
   const now = Date.parse(`${today}T00:00:00Z`);
   const date = (value: string) => format.dateTime(new Date(value), { dateStyle: "long", timeZone: "UTC" });
   const checked = lastChecked(codes);
   const day = (value: string | null): ReactNode => (value ? date(value) : <UnknownSlip />);
+  const endDay = (value: string | null): ReactNode =>
+    value ? date(value) : <span className="text-muted">{t("noEnd")}</span>;
+  const copyLabel = (code: string) => board("copy", { code });
 
   const reward = (code: RedeemCode): ReactNode => {
     const text = code.reward?.eng ?? localize(code.reward, locale);
@@ -103,8 +111,8 @@ export async function RedeemCodeTable({
         {codes.map((code) => {
           const status = codeStatus(code, now);
           return (
-            <li key={code.code} className="group/code panel flex flex-col gap-2.5 p-3">
-              <div className="flex items-center gap-2">
+            <li key={code.code} className="group/code panel flex flex-col gap-1.5 p-3">
+              <div className="flex items-center gap-1.5">
                 <a
                   href={redeemUrl(code.code, locale)}
                   target="_blank"
@@ -114,22 +122,21 @@ export async function RedeemCodeTable({
                   <span className="min-w-0 [overflow-wrap:anywhere]">{code.code}</span>
                   <ExternalLink aria-hidden className="size-4 flex-none text-muted" strokeWidth={2.4} />
                 </a>
-                <CodeHaveBox code={code.code} />
+                <CopyText text={code.code} label={copyLabel(code.code)} bare />
               </div>
               <p className={cn("text-small", DONE)}>{reward(code)}</p>
-              <dl className={cn("grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1.5 text-fine", DONE)}>
-                <dt className="font-bold text-muted">{t("status")}</dt>
-                <dd>
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-fine">
+                <span className={cn("inline-flex flex-wrap items-center gap-x-2", DONE)}>
                   <StatusPill status={status} label={t(`statuses.${status}`)} />
-                </dd>
-                <dt className="font-bold text-muted">{t("until")}</dt>
-                <dd className="tabular-nums">{day(code.until)}</dd>
-              </dl>
-              {REPORTABLE.includes(status) && (
-                <div>
-                  <CodeReportButton code={code.code} />
-                </div>
-              )}
+                  <span className="tabular-nums">
+                    {code.until ? t("untilDate", { date: date(code.until) }) : endDay(null)}
+                  </span>
+                </span>
+                <span className="ml-auto inline-flex flex-wrap items-center justify-end gap-x-2.5">
+                  {REPORTABLE.includes(status) && <CodeReportButton code={code.code} />}
+                  <CodeHaveBox code={code.code} labeled />
+                </span>
+              </div>
             </li>
           );
         })}
@@ -158,20 +165,23 @@ export async function RedeemCodeTable({
                     <CodeHaveBox code={code.code} />
                   </td>
                   <th scope="row" className={cn(CELL, DONE, "text-left")}>
-                    <a
-                      href={redeemUrl(code.code, locale)}
-                      target="_blank"
-                      rel="noopener nofollow"
-                      className="link inline-flex min-h-8 items-center font-mono font-bold tracking-wide"
-                    >
-                      {code.code}
-                    </a>
+                    <span className="inline-flex items-center gap-1.5">
+                      <a
+                        href={redeemUrl(code.code, locale)}
+                        target="_blank"
+                        rel="noopener nofollow"
+                        className="link inline-flex min-h-8 items-center font-mono font-bold tracking-wide"
+                      >
+                        {code.code}
+                      </a>
+                      <CopyText text={code.code} label={copyLabel(code.code)} bare />
+                    </span>
                   </th>
                   <td className={cn(CELL, DONE)}>{reward(code)}</td>
                   <td className={cn(CELL, DONE)}>
                     <StatusPill status={status} label={t(`statuses.${status}`)} />
                   </td>
-                  <td className={cn(CELL, DONE, "whitespace-nowrap tabular-nums")}>{day(code.until)}</td>
+                  <td className={cn(CELL, DONE, "whitespace-nowrap tabular-nums")}>{endDay(code.until)}</td>
                   <td className={cn(CELL, DONE, "whitespace-nowrap tabular-nums")}>{day(code.firstSeen)}</td>
                   <td className={cn(CELL, DONE)}>
                     {REPORTABLE.includes(status) && <CodeReportButton code={code.code} />}

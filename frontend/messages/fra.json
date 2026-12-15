@@ -3047,7 +3047,12 @@
     "reportLabel": "Signaler que {code} ne marche pas",
     "reported": "Signalé, merci",
     "reportSlow": "Trop de signalements. Réessaie plus tard.",
-    "reportFailed": "Échec de l'envoi. Réessaie."
+    "reportFailed": "Échec de l'envoi. Réessaie.",
+    "noEnd": "Pas de date de fin annoncée",
+    "untilDate": "Jusqu'au {date}",
+    "reportAsk": "Le code n'a pas marché ?",
+    "reportYes": "Oui, le signaler",
+    "reportNo": "Annuler"
   },
   "images": {
     "title": "Images",

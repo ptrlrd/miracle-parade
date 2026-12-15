@@ -9,6 +9,7 @@ import {
 } from "@/app/components/account/account-store";
 import { Button } from "@/app/components/ui";
 import { ApiError, editorApi } from "@/lib/editor-api";
+import { cn } from "@/lib/cn";
 
 const HAVE_KEY = "mp-codes-have";
 const REPORTED_KEY = "mp-codes-reported";
@@ -61,11 +62,16 @@ function useCodeSet(key: string): ReadonlySet<string> {
   return useMemo(() => new Set(parse(raw)), [raw]);
 }
 
-export function CodeHaveBox({ code }: { code: string }) {
+export function CodeHaveBox({ code, labeled = false }: { code: string; labeled?: boolean }) {
   const t = useTranslations("codes");
   const have = useCodeSet(HAVE_KEY).has(code);
   return (
-    <label className="flex min-h-11 min-w-11 cursor-pointer items-center justify-center sm:min-h-9 sm:min-w-9">
+    <label
+      className={cn(
+        "flex min-h-11 cursor-pointer items-center justify-center gap-2 font-bold",
+        !labeled && "min-w-11 sm:min-h-9 sm:min-w-9",
+      )}
+    >
       <input
         type="checkbox"
         data-have
@@ -74,6 +80,7 @@ export function CodeHaveBox({ code }: { code: string }) {
         aria-label={t("haveLabel", { code })}
         className="size-5 cursor-pointer accent-[var(--action)]"
       />
+      {labeled && <span aria-hidden className="whitespace-nowrap">{t("have")}</span>}
     </label>
   );
 }
@@ -85,6 +92,7 @@ export function CodeReportButton({ code }: { code: string }) {
   useAccount();
   const reported = useCodeSet(REPORTED_KEY).has(code);
   const [busy, setBusy] = useState(false);
+  const [asking, setAsking] = useState(false);
   const [problem, setProblem] = useState<Problem>(null);
 
   async function send(retried = false): Promise<void> {
@@ -115,23 +123,43 @@ export function CodeReportButton({ code }: { code: string }) {
       </span>
     );
   }
+  if (asking) {
+    return (
+      <span role="group" aria-label={t("reportLabel", { code })} className="inline-flex flex-wrap items-center gap-1.5">
+        <span className="text-fine font-bold">{t("reportAsk")}</span>
+        <Button
+          variant="secondary"
+          size="sm"
+          className="max-sm:min-h-11"
+          disabled={busy}
+          onClick={() => {
+            setBusy(true);
+            setProblem(null);
+            void send().finally(() => {
+              setBusy(false);
+              setAsking(false);
+            });
+          }}
+        >
+          <Flag aria-hidden className="size-4 flex-none" />
+          {t("reportYes")}
+        </Button>
+        <Button variant="quiet" size="sm" className="max-sm:min-h-11" disabled={busy} onClick={() => setAsking(false)}>
+          {t("reportNo")}
+        </Button>
+      </span>
+    );
+  }
   return (
     <>
-      <Button
-        variant="secondary"
-        size="sm"
-        className="max-sm:min-h-11 max-sm:px-4"
-        disabled={busy}
+      <button
+        type="button"
         aria-label={t("reportLabel", { code })}
-        onClick={() => {
-          setBusy(true);
-          setProblem(null);
-          void send().finally(() => setBusy(false));
-        }}
+        onClick={() => setAsking(true)}
+        className="inline-flex min-h-11 cursor-pointer items-center text-fine font-bold text-muted underline decoration-dotted underline-offset-4 hover:text-ink sm:min-h-8"
       >
-        <Flag aria-hidden className="size-4 flex-none" />
         {t("report")}
-      </Button>
+      </button>
       {problem && (
         <p role="alert" className="mt-1 max-w-[14rem] text-fine">
           {t(problem === "slow" ? "reportSlow" : "reportFailed")}

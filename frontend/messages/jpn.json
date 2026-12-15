@@ -3281,7 +3281,12 @@
     "reportLabel": "{code} が使えないと報告",
     "reported": "報告しました、ありがとう",
     "reportSlow": "報告が多すぎます。後でもう一度お試しください。",
-    "reportFailed": "送信できませんでした。もう一度お試しください。"
+    "reportFailed": "送信できませんでした。もう一度お試しください。",
+    "noEnd": "期限の発表なし",
+    "untilDate": "{date}まで",
+    "reportAsk": "使えませんでしたか？",
+    "reportYes": "はい、報告する",
+    "reportNo": "キャンセル"
   },
   "images": {
     "title": "画像",

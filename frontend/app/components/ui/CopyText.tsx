@@ -30,7 +30,17 @@ export async function copyText(text: string): Promise<boolean> {
   }
 }
 
-export function CopyText({ text, label, className }: { text: string; label: string; className?: string }) {
+export function CopyText({
+  text,
+  label,
+  bare = false,
+  className,
+}: {
+  text: string;
+  label: string;
+  bare?: boolean;
+  className?: string;
+}) {
   const t = useTranslations("friendBoard");
   const [copied, setCopied] = useState(false);
 
@@ -45,15 +55,20 @@ export function CopyText({ text, label, className }: { text: string; label: stri
       type="button"
       onClick={copy}
       aria-label={label}
-      className={cn(buttonClasses({ variant: "secondary", size: "sm" }), "min-h-11 max-w-full sm:min-h-[31px]", className)}
+      title={bare ? label : undefined}
+      className={cn(
+        buttonClasses({ variant: "secondary", size: "sm" }),
+        bare ? "min-h-11 min-w-11 px-0 sm:min-h-9 sm:min-w-9" : "min-h-11 max-w-full sm:min-h-[31px]",
+        className,
+      )}
     >
       {copied ? (
         <Check aria-hidden className="size-4 flex-none" strokeWidth={3} />
       ) : (
         <Copy aria-hidden className="size-4 flex-none" strokeWidth={2.6} />
       )}
-      <span className="min-w-0 truncate tracking-wide tabular-nums">{text}</span>
-      <span role="status" className={copied ? "text-fine" : "sr-only"}>
+      {!bare && <span className="min-w-0 truncate tracking-wide tabular-nums">{text}</span>}
+      <span role="status" className={copied && !bare ? "text-fine" : "sr-only"}>
         {copied ? t("copied") : ""}
       </span>
     </button>

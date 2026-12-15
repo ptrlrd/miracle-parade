@@ -3047,7 +3047,12 @@
     "reportLabel": "{code}이(가) 안 된다고 신고",
     "reported": "신고 완료, 감사합니다",
     "reportSlow": "신고가 너무 많아요. 나중에 다시 시도하세요.",
-    "reportFailed": "보내지 못했어요. 다시 시도하세요."
+    "reportFailed": "보내지 못했어요. 다시 시도하세요.",
+    "noEnd": "종료일 미공개",
+    "untilDate": "{date}까지",
+    "reportAsk": "사용이 안 됐나요?",
+    "reportYes": "네, 신고할게요",
+    "reportNo": "취소"
   },
   "images": {
     "title": "이미지",
