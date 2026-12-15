@@ -179,6 +179,7 @@ export interface InfoRow {
   label: string;
   value: ReactNode;
   eng?: string;
+  translated?: boolean;
 }
 export interface InfoGroup {
   title: string;

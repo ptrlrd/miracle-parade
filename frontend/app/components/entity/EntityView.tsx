@@ -466,6 +466,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
   const starRow = (entity.extra ?? []).find((row) => localize(row.label, "eng").toLowerCase() === STAR_PRICES);
   const starPrices = starRow ? parseStarPrices(localize(starRow.value, "eng")).filter((price) => price > 0) : [];
   const hiddenRows = new Set<string>();
+  const extraByLabel = new Map((entity.extra ?? []).map((row) => [row.label.eng ?? "", row]));
   const added: InfoRow[] = [
     ...(entity.extra ?? [])
       .filter((row) => row !== starRow || starPrices.length <= 1)
@@ -912,7 +913,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
               row.eng === FORAGE_TYPE_ROW
                 ? { ...row, label: s.forageKind }
                 : tree && row.eng === treeRow?.label.eng
-                  ? { ...row, value: <EntityLink entity={tree} /> }
+                  ? { ...row, value: <EntityLink entity={tree} />, translated: true }
                   : row,
             ),
           ],
@@ -950,9 +951,9 @@ export async function EntityView({ entity }: { entity: Entity }) {
             ...(startUnlocked ? [] : [{ label: s.sellPrice, value: <SellPrice field={entity.sellPrice} /> }]),
             ...added.map((row) =>
               row.eng === HOW_TO_GET_ROW && offer
-                ? { ...row, value: offerValue(offer) }
+                ? { ...row, value: offerValue(offer), translated: true }
                 : row.eng === SET_ROW && ownSet
-                  ? { ...row, value: <EntityLink entity={ownSet} /> }
+                  ? { ...row, value: <EntityLink entity={ownSet} />, translated: true }
                   : row,
             ),
           ],
@@ -1046,7 +1047,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
       ].filter((other, at, list) => list.findIndex((each) => each.id === other.id) === at);
       shown = shown.filter((relation) => relation !== "acceptedAt" && relation !== "spentOn");
       const rows = added.map((row) =>
-        row.eng === SPENT_ROW && spend.length > 0 ? { ...row, value: <EntityLinks entities={spend} /> } : row,
+        row.eng === SPENT_ROW && spend.length > 0 ? { ...row, value: <EntityLinks entities={spend} />, translated: true } : row,
       );
       groups = rows.length > 0 ? [{ title: s.details, rows }] : [];
       if (spend.length > 0) {
@@ -2122,7 +2123,12 @@ export async function EntityView({ entity }: { entity: Entity }) {
               lead={infoLead}
               art={infoArt}
               englishNote={
-                (entity.extra ?? []).some((row) => english(row.label) || english(row.value))
+                infoGroups.some((group) =>
+                  group.rows.some((row) => {
+                    const source = !row.translated && row.eng ? extraByLabel.get(row.eng) : undefined;
+                    return source !== undefined && (english(source.label) || english(source.value));
+                  }),
+                )
                   ? inEnglishNote
                   : undefined
               }
