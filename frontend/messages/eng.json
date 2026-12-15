@@ -2093,7 +2093,10 @@
     "noMatch": "No gift or taste matches.",
     "showAll": "Show all ({count} more)",
     "noData": "No gift data yet",
-    "empty": "No gift tastes have been added yet."
+    "empty": "No gift tastes have been added yet.",
+    "colGift": "Gift",
+    "itemsGroup": "Items",
+    "tastesGroup": "Tastes"
   },
   "events": {
     "title": "Event clock",

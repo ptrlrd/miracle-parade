@@ -1845,7 +1845,10 @@
     "noMatch": "Nenhum presente ou gosto corresponde.",
     "showAll": "Mostrar tudo (mais {count})",
     "noData": "Sem dados de presentes ainda",
-    "empty": "Nenhum gosto de presente foi adicionado ainda."
+    "empty": "Nenhum gosto de presente foi adicionado ainda.",
+    "colGift": "Presente",
+    "itemsGroup": "Itens",
+    "tastesGroup": "Gostos"
   },
   "events": {
     "title": "Relógio de eventos",

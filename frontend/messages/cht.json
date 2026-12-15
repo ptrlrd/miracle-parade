@@ -1845,7 +1845,10 @@
     "noMatch": "沒有符合的禮物或喜好。",
     "showAll": "顯示全部（還有 {count} 個）",
     "noData": "尚無禮物資料",
-    "empty": "目前還沒有新增任何禮物喜好。"
+    "empty": "目前還沒有新增任何禮物喜好。",
+    "colGift": "禮物",
+    "itemsGroup": "物品",
+    "tastesGroup": "喜好"
   },
   "events": {
     "title": "活動時鐘",

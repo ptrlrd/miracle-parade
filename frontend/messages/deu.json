@@ -1845,7 +1845,10 @@
     "noMatch": "Kein Geschenk und keine Vorliebe passt dazu.",
     "showAll": "Alle anzeigen ({count} weitere)",
     "noData": "Noch keine Geschenkdaten",
-    "empty": "Es wurden noch keine Geschenkvorlieben hinzugefügt."
+    "empty": "Es wurden noch keine Geschenkvorlieben hinzugefügt.",
+    "colGift": "Geschenk",
+    "itemsGroup": "Gegenstände",
+    "tastesGroup": "Vorlieben"
   },
   "events": {
     "title": "Event-Uhr",

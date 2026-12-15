@@ -1845,7 +1845,10 @@
     "noMatch": "Nessun regalo o gusto corrisponde.",
     "showAll": "Mostra tutti (altri {count})",
     "noData": "Ancora nessun dato sui regali",
-    "empty": "Non è ancora stato aggiunto nessun gusto in fatto di regali."
+    "empty": "Non è ancora stato aggiunto nessun gusto in fatto di regali.",
+    "colGift": "Regalo",
+    "itemsGroup": "Oggetti",
+    "tastesGroup": "Gusti"
   },
   "events": {
     "title": "Orologio degli eventi",

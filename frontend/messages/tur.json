@@ -1845,7 +1845,10 @@
     "noMatch": "Eşleşen hediye veya zevk yok.",
     "showAll": "Tümünü göster ({count} tane daha)",
     "noData": "Henüz hediye verisi yok",
-    "empty": "Henüz hediye zevki eklenmedi."
+    "empty": "Henüz hediye zevki eklenmedi.",
+    "colGift": "Hediye",
+    "itemsGroup": "Eşyalar",
+    "tastesGroup": "Zevkler"
   },
   "events": {
     "title": "Etkinlik saati",

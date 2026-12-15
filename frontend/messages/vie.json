@@ -1845,7 +1845,10 @@
     "noMatch": "Không có quà hay sở thích nào khớp.",
     "showAll": "Xem tất cả (thêm {count})",
     "noData": "Chưa có dữ liệu quà tặng",
-    "empty": "Chưa có sở thích quà tặng nào được thêm."
+    "empty": "Chưa có sở thích quà tặng nào được thêm.",
+    "colGift": "Quà",
+    "itemsGroup": "Vật phẩm",
+    "tastesGroup": "Sở thích"
   },
   "events": {
     "title": "Đồng hồ sự kiện",

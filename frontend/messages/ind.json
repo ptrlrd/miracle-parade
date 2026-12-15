@@ -1845,7 +1845,10 @@
     "noMatch": "Tidak ada hadiah atau selera yang cocok.",
     "showAll": "Tampilkan semua ({count} lagi)",
     "noData": "Belum ada data hadiah",
-    "empty": "Belum ada selera hadiah yang ditambahkan."
+    "empty": "Belum ada selera hadiah yang ditambahkan.",
+    "colGift": "Hadiah",
+    "itemsGroup": "Barang",
+    "tastesGroup": "Selera"
   },
   "events": {
     "title": "Jam event",

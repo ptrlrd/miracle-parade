@@ -1845,7 +1845,10 @@
     "noMatch": "일치하는 선물이나 취향이 없습니다.",
     "showAll": "모두 보기 ({count}개 더)",
     "noData": "아직 선물 데이터가 없습니다",
-    "empty": "아직 추가된 선물 취향이 없습니다."
+    "empty": "아직 추가된 선물 취향이 없습니다.",
+    "colGift": "선물",
+    "itemsGroup": "아이템",
+    "tastesGroup": "취향"
   },
   "events": {
     "title": "이벤트 시계",
