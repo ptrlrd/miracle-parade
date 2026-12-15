@@ -1100,6 +1100,36 @@ body::after {
     font-weight: 800;
     font-size: var(--text-base, 1rem);
   }
+  .scroll-fade {
+    --fade: 2.5rem;
+  }
+  .scroll-fade[data-fade-end] {
+    mask-image: linear-gradient(to right, #000 calc(100% - var(--fade)), transparent);
+  }
+  .scroll-fade[data-fade-start] {
+    mask-image: linear-gradient(to right, transparent, #000 var(--fade));
+  }
+  .scroll-fade[data-fade-start][data-fade-end] {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 var(--fade),
+      #000 calc(100% - var(--fade)),
+      transparent
+    );
+  }
+  .contents-box a[aria-current] {
+    color: var(--c-ink);
+    font-weight: 800;
+    text-decoration-line: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--section-bright);
+  }
+  @media (min-width: 64rem) {
+    .contents-box {
+      max-height: calc(100dvh - var(--spacing-header) - 2.5rem);
+    }
+  }
   .infobox-pic {
     --pic-tile: color-mix(in srgb, var(--pic-tint, var(--section-bright)) 24%, var(--paper));
     border-radius: var(--radius-panel);

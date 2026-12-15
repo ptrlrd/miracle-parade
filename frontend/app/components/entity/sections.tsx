@@ -36,6 +36,7 @@ import {
   type Season,
   type Weather,
 } from "@/types/game-data";
+import { ContentsSpy } from "./ContentsSpy";
 import { HoverCard } from "./HoverCard";
 import { useDetailStrings } from "./strings";
 
@@ -197,11 +198,13 @@ export function Infobox({
   entity,
   groups,
   hasModel = false,
+  lead,
   className,
 }: {
   entity: Entity;
   groups: InfoGroup[];
   hasModel?: boolean;
+  lead?: ReactNode;
   className?: string;
 }) {
   const locale = useLocale() as Locale;
@@ -210,44 +213,65 @@ export function Infobox({
     <aside
       aria-label={name}
       className={cn(
-        "infobox self-start rounded-[1.125rem] bg-panel px-[1.125rem] pt-2 pb-3",
+        "infobox overflow-hidden rounded-[1.125rem] border-[3px] border-section-bright bg-panel",
         SECTION_CLASS[KIND_SEGMENT[entity.kind]],
         className,
       )}
     >
-      {!(entity.kind === "banner" && entity.icon) && (
-        <div
-          data-tier={entity.kind === "critter" ? (rarityTier(entity.rarity.value) ?? undefined) : undefined}
-          className="infobox-pic grid place-items-center p-3 sm:p-5"
-        >
-          <ModelView id={entity.id} label={name} hasModel={hasModel}>
-            <SpecimenArt source={artSource(entity)} label={name} className="size-28 lg:size-[9.375rem]" />
-          </ModelView>
-        </div>
-      )}
-      {groups
-        .filter((group) => group.rows.length > 0)
-        .map((group) => (
-          <Fragment key={group.title}>
-            <p className="infobox-sub">{group.title}</p>
-            <dl>
-              {group.rows.map((row) => (
-                <Fragment key={row.label}>
-                  <dt>{row.label}</dt>
-                  <dd>{row.value}</dd>
-                </Fragment>
-              ))}
-            </dl>
-          </Fragment>
-        ))}
+      <p
+        aria-hidden
+        className="bg-section-bright px-4 pt-1.5 pb-2 text-center font-display text-lead leading-tight font-extrabold text-balance text-ink"
+      >
+        {name}
+      </p>
+      <div className="px-[1.125rem] pt-3 pb-3">
+        {!(entity.kind === "banner" && entity.icon) && (
+          <div
+            data-tier={entity.kind === "critter" ? (rarityTier(entity.rarity.value) ?? undefined) : undefined}
+            className="infobox-pic grid place-items-center p-3 sm:p-5"
+          >
+            <ModelView id={entity.id} label={name} hasModel={hasModel}>
+              <SpecimenArt source={artSource(entity)} label={name} className="size-28 lg:size-[9.375rem]" />
+            </ModelView>
+          </div>
+        )}
+        {lead}
+        {groups
+          .filter((group) => group.rows.length > 0)
+          .map((group) => (
+            <Fragment key={group.title}>
+              <p className="infobox-sub">{group.title}</p>
+              <dl>
+                {group.rows.map((row) => (
+                  <Fragment key={row.label}>
+                    <dt>{row.label}</dt>
+                    <dd>{row.value}</dd>
+                  </Fragment>
+                ))}
+              </dl>
+            </Fragment>
+          ))}
+      </div>
     </aside>
   );
 }
 
-export function Contents({ items }: { items: { id: string; title: string }[] }) {
+export function Contents({
+  items,
+  className,
+}: {
+  items: { id: string; title: string }[];
+  className?: string;
+}) {
   const s = useDetailStrings();
   return (
-    <nav aria-label={s.contents} className="my-2 block w-fit max-w-full rounded-[1.125rem] bg-panel px-[1.125rem] py-3 text-small">
+    <nav
+      aria-label={s.contents}
+      className={cn(
+        "contents-box block w-fit max-w-full rounded-[1.125rem] bg-panel px-[1.125rem] py-3 text-small lg:w-full lg:overflow-y-auto",
+        className,
+      )}
+    >
       <p className="font-display text-lead font-extrabold">{s.contents}</p>
       <ol className="mt-1 list-decimal pl-5 leading-[1.7] marker:font-bold marker:text-muted">
         {items.map((item) => (
@@ -258,6 +282,7 @@ export function Contents({ items }: { items: { id: string; title: string }[] }) 
           </li>
         ))}
       </ol>
+      <ContentsSpy ids={items.map((item) => item.id)} />
     </nav>
   );
 }

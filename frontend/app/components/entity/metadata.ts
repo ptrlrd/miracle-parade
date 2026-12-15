@@ -40,46 +40,66 @@ function sentence(text: string, stop: string): string {
 async function leadSentences(entity: Entity, name: string, locale: Locale): Promise<string[]> {
   const [t, format] = await Promise.all([getTranslations(), getFormatter()]);
   const sells = (price: number | null) =>
-    price === null ? "" : t("detail.lead.sells", { price: format.number(price) });
+    price === null ? "" : t("detail.lead.sells", { price: format.number(price), currency: t("profit.dough") });
+  const placeNames = async (refs: Parameters<typeof resolveRefs>[0]) => {
+    const places = await resolveRefs(refs);
+    const names = [...new Set(places.map((place) => localize(place.name, locale)))];
+    return names.length > 0
+      ? new Intl.ListFormat(HTML_LANG[locale], { type: "conjunction" }).format(names)
+      : "";
+  };
   switch (entity.kind) {
     case "neighbor": {
       const birthday = entity.birthday.value;
       return [
-        t.markup("detail.lead.neighborPlain", { ...plain, name }),
         birthday
-          ? t("detail.lead.birthday", {
+          ? t.markup("detail.lead.neighbor", {
+              ...plain,
+              name,
               date: format.dateTime(new Date(Date.UTC(2024, birthday.month - 1, birthday.day)), {
                 month: "long",
                 day: "numeric",
                 timeZone: "UTC",
               }),
             })
-          : "",
+          : t.markup("detail.lead.neighborPlain", { ...plain, name }),
       ];
     }
-    case "critter":
+    case "critter": {
+      const places = await placeNames(entity.spawn.flatMap((rule) => rule.biomes));
       return [
-        t.markup("detail.lead.critter", {
-          ...plain,
-          name,
-          type: t(`detail.critterNoun.${entity.category}`),
-        }),
+        places
+          ? t.markup("detail.lead.critter", { ...plain, name, places: () => places })
+          : t.markup("detail.lead.critterPlain", {
+              ...plain,
+              name,
+              type: t(`detail.critterNoun.${entity.category}`),
+            }),
         sells(entity.sellPrice.value),
       ];
+    }
     case "crop":
       return [
-        t.markup("detail.lead.crop", { ...plain, name }),
         entity.seasons.length > 0 && entity.seasons.length < 4
-          ? t("detail.lead.plantIn", {
+          ? t.markup("detail.lead.cropSeasons", {
+              ...plain,
+              name,
               seasons: new Intl.ListFormat(HTML_LANG[locale], { type: "conjunction" }).format(
                 entity.seasons.map((season) => t(`season.${season}`)),
               ),
             })
-          : "",
+          : t.markup("detail.lead.crop", { ...plain, name }),
         sells(entity.sellPrice.value),
       ];
-    case "forage":
-      return [t.markup("detail.lead.forage", { ...plain, name }), sells(entity.sellPrice.value)];
+    case "forage": {
+      const places = await placeNames(entity.locations);
+      return [
+        places
+          ? t.markup("detail.lead.forage", { ...plain, name, places: () => places })
+          : t.markup("detail.lead.foragePlain", { ...plain, name }),
+        sells(entity.sellPrice.value),
+      ];
+    }
     case "clothing":
       return [
         t.markup("detail.lead.clothing", {
@@ -139,8 +159,11 @@ async function leadSentences(entity: Entity, name: string, locale: Locale): Prom
       const output = entity.output ? await resolveRef(entity.output) : null;
       const made = output ? localize(output.name, locale) : "";
       return [
-        t.markup(isDish(entity) ? "detail.lead.dish" : "detail.lead.recipe", { ...plain, name }),
-        made ? t.markup("detail.lead.makes", { output: () => made }) : "",
+        isDish(entity)
+          ? t.markup("detail.lead.dishPlain", { ...plain, name })
+          : made
+            ? t.markup("detail.lead.recipe", { ...plain, name, output: () => made })
+            : t.markup("detail.lead.recipePlain", { ...plain, name }),
         await materialsSentence(entity, locale, t("detail.materialCount")),
       ];
     }
@@ -171,25 +194,40 @@ const SHOP_TABLE = "shops";
 const SHOP_NAME_END = /[:：]/;
 const PASSING_OFFER = /offer/;
 
+export interface ShopOffer {
+  shop: string;
+  price: number | null;
+  currency: string;
+}
+
+export function shopOffer(
+  mentions: Awaited<ReturnType<typeof getDataMentions>>,
+  locale: Locale,
+): ShopOffer | null {
+  const shelf = mentions.find(
+    (mention) => mention.key === SHOP_TABLE && !PASSING_OFFER.test(mention.section.id),
+  );
+  if (!shelf) return null;
+  const shop = localize(shelf.section.title, locale).split(SHOP_NAME_END)[0].trim();
+  if (!shop) return null;
+  const { price, currency } = shelf.rows[0] ?? {};
+  const money =
+    typeof currency === "object" && currency !== null && !Array.isArray(currency)
+      ? localize(currency as Parameters<typeof localize>[0], locale)
+      : "";
+  return { shop, price: typeof price === "number" ? price : null, currency: money };
+}
+
 export function shopSentence(
   mentions: Awaited<ReturnType<typeof getDataMentions>>,
   label: string,
   locale: Locale,
   formatNumber: (value: number) => string,
 ): string {
-  const shelf = mentions.find(
-    (mention) => mention.key === SHOP_TABLE && !PASSING_OFFER.test(mention.section.id),
-  );
-  if (!shelf) return "";
-  const shop = localize(shelf.section.title, locale).split(SHOP_NAME_END)[0].trim();
-  if (!shop) return "";
-  const { price, currency } = shelf.rows[0] ?? {};
-  const money =
-    typeof currency === "object" && currency !== null && !Array.isArray(currency)
-      ? localize(currency as Parameters<typeof localize>[0], locale)
-      : "";
-  const cost = typeof price === "number" && money ? ` (${formatNumber(price)} ${money})` : "";
-  return `${label}: ${shop}${cost}`;
+  const offer = shopOffer(mentions, locale);
+  if (!offer) return "";
+  const cost = offer.price !== null && offer.currency ? ` (${formatNumber(offer.price)} ${offer.currency})` : "";
+  return `${label}: ${offer.shop}${cost}`;
 }
 
 const SOURCE_SECTIONS: Record<string, RegExp> = {

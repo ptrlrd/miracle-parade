@@ -164,8 +164,8 @@ components:
     rounded: "{rounded.panel}"
     padding: "16px"
   infobox-header:
-    backgroundColor: "{colors.gallery-deep}"
-    textColor: "#ffffff"
+    backgroundColor: "{colors.gallery-bright}"
+    textColor: "{colors.sheet-ink}"
   input:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.sheet-ink}"
@@ -208,7 +208,7 @@ Tokens live in `app/globals.css` and are named by purpose. Components use token 
 - **Planet Green** (`action-green`, `action-green-bright`): the one action color. On paper it is the deep green with white text; on the sky and the menu bar it is the brighter planet green with ink text, so a filled control stands 3:1 off the bar. The `-press` steps are hover, pressed and borders. Filled buttons have no edge or shadow.
 
 ### Secondary
-- **Section hues** (`neighbors-*`, `gallery-*`, `furniture-*`, `recipes-*`, `starsea-*`, plus clothing, currencies, shops and items): each database section has a bright hue (leaf markers, tints), a deep hue that carries white text (infobox band and border) and a dark text hue for labels on tinted paper, set by `section-<key>`. Neighbors pink, Omni Gallery leaf green, Furniture plum, Recipes coral, Starsea blue.
+- **Section hues** (`neighbors-*`, `gallery-*`, `furniture-*`, `recipes-*`, `starsea-*`, plus clothing, currencies, shops and items): each database section has a bright hue (leaf markers, tints, the infobox band and border, which carry sheet ink at 4.6:1 or better), a deep hue that carries white text and a dark text hue for labels on tinted paper, set by `section-<key>`. Neighbors pink, Omni Gallery leaf green, Furniture plum, Recipes coral, Starsea blue.
 
 ### Tertiary
 - **Tassel Gold** (`highlight-gold`): search matches, text selection, map markers and the `action` leaf tone. Never a control.
@@ -304,7 +304,13 @@ A heading with the leaf marker; `panel` variant for panels, `article` variant on
 Page titles, tool cards, system cards, the home Tools row and the phone tab bar carry a picture from one family, never a stock glyph in a pastel square. A section that has Browse art uses it (`SectionArt`, served from the CDN). Everything else uses a drawing from `app/components/icons/drawn.tsx`, drawn to match: a 48-unit grid, filled shapes in the `--art-*` colors, one warm ink outline (`--art-line`, 2.25 units, round joins), a small four-point sparkle, on a squircle tile in one of eight muted Browse tones (`--art-tile-*`, 28% radius, a soft inner lip). `ArtMark` picks the right one; `TitleMark` is the 40-44px size beside an h1. The art keeps its colors in both themes, as the Browse art does. Each name means one thing: a tool and its game system may share a drawing, unrelated pages never do. The leaf (`SectionMark`) stays for headings and list rows.
 
 ### Infobox
-Section-colored band and border, the art on a solid pastel tile, grouped label and value rows.
+A band in the section's bright hue with the name in sheet ink, a 3px border in the same hue, the art on a solid pastel tile, grouped label and value rows. A neighbor's birthday and Loves row (gift icons) sit directly under the portrait and are not repeated in the rows or the body. On desktop the compact Contents box sits under the infobox and sticks below the menu bar, marking the section being read.
+
+### Lead blocks
+Under the title and chips each kind opens with its answer. A **fact strip** is a row of label and value cells joined by thin section-hue rules (wrapping to two per row on a phone): where, season, time and weather for fish, bugs and animals; where, season and sell price for forage; how to get, shop price, size and sell price for furniture; plant in, growth time and sell price for crops. A **formula** shows a recipe as ingredient tiles joined by plus signs, an arrow and the result tile, with the station, sell price or unlock in a bare fact strip below a dashed rule. An unknown value is one Unknown slip in the strip, never repeated as an empty section.
+
+### Article tables
+Tables wrap their headers and fade at the edge that has more to scroll. A table with one row becomes a label and value list; when an article has several, they gather in one "More details" section of small panels whose titles link to the full table. "See the full table" appears only when rows were cut.
 
 ### Signature details
 - **UnknownSlip:** the dashed slip for a value nobody has recorded.

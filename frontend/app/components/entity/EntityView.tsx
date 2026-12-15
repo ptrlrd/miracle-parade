@@ -6,7 +6,7 @@ import {
   type DataMention,
 } from "@/lib/data-tables";
 import { DataSectionTable } from "@/app/components/data/DataSectionTable";
-import { DataParts, type DataPartContext } from "@/app/components/entity/data-sections";
+import { DataParts, isOneRow, OneRowFacts, type DataPartContext } from "@/app/components/entity/data-sections";
 import { rowRefs, shownTable } from "@/lib/data-view";
 import { useFormatter } from "next-intl";
 import { getFormatter, getLocale, getMessages, getTranslations } from "next-intl/server";
@@ -16,7 +16,10 @@ import { BiggestCatch } from "@/app/components/entity/BiggestCatch";
 import { BannerArt } from "@/app/components/ui/BannerArt";
 import { SetTryOn } from "./SetTryOn";
 import { FoundToggle } from "@/app/components/found";
-import { FieldValue, LeafHeading, Markdown, Rarity, Tag, type LeafTone } from "@/app/components/ui";
+import { FieldValue, LeafHeading, Markdown, Rarity, SECTION_CLASS, Tag, UnknownSlip, type LeafTone } from "@/app/components/ui";
+import { cn } from "@/lib/cn";
+import { artSource } from "@/lib/placeholder-art";
+import { entityPart, FactStrip, Formula, LovesRow, type FormulaPart } from "./lead-blocks";
 import { getBacklinks, getEntity, getGuide, listEntities, refOf, resolveRef, resolveRefs, resolveRefsInOrder } from "@/lib/api";
 import type { BacklinkRelation } from "@/lib/api";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
@@ -37,7 +40,6 @@ import { buyTotal, setPage } from "@/lib/sets";
 import { shelfTitle, shopShelves } from "@/lib/shop-stock";
 import { ENTITY_KINDS, WEATHERS } from "@/types/game-data";
 import type {
-  Birthday,
   CritterCategory,
   DishDetails,
   Entity,
@@ -69,11 +71,10 @@ import {
   WeatherWords,
   hourRange,
   joinList,
-  useBirthdayFormat,
   useClassedTypeLabel,
   type InfoGroup,
 } from "./sections";
-import { isDish } from "./metadata";
+import { isDish, shopOffer } from "./metadata";
 import { DishIngredients, DishLinks } from "./dish";
 import { dishSentences } from "./dish-data";
 import { detailStrings } from "./strings";
@@ -126,6 +127,7 @@ interface Section {
 const isUnknown = (...fields: Field<unknown>[]) => fields.some((field) => field.value === null);
 const known = <T,>(field: Field<unknown>, row: T): T[] => (field.value === null ? [] : [row]);
 const OBTAINED_ROW = "Obtained from";
+const COOKED_IN_ROW = "Cooked in";
 const SOURCE_ROWS: ReadonlySet<string> = new Set(["Grown from", "Picked from", "Obtained from", "How to get"]);
 const INHERITED_ROWS: ReadonlySet<string> = new Set(["Grown from", "Seed price"]);
 
@@ -204,11 +206,6 @@ function dishPriceRows(
       ),
     },
   ];
-}
-
-function BirthdayValue({ field }: { field: Field<Birthday> }) {
-  const format = useBirthdayFormat();
-  return <Value field={field}>{(value) => format(value)}</Value>;
 }
 
 function TypeChip({ entity }: { entity: Entity }) {
@@ -423,6 +420,9 @@ export async function EntityView({ entity }: { entity: Entity }) {
   const chips: ReactNode[] = [<TypeChip key="type" entity={entity} />];
   if (entity.community) chips.push(<Tag key="community">{t("detail.community")}</Tag>);
   const lead: ReactNode[] = [];
+  let leadBlock: ReactNode = null;
+  let infoLead: ReactNode = null;
+  const dough = t("profit.dough");
   const sections: Section[] = [];
   let groups: InfoGroup[] = [];
   let hasUnknown = false;
@@ -439,23 +439,29 @@ export async function EntityView({ entity }: { entity: Entity }) {
       const galaxy = entity.galaxy;
       if (galaxy?.value) chips.push(<Tag key="galaxy">{t(`galaxy.${galaxy.value}`)}</Tag>);
       if (pronouns?.value) chips.push(<Tag key="pronouns">{t(`pronouns.${pronouns.value}`)}</Tag>);
-      lead.push(t.rich("detail.lead.neighborPlain", { ...rich, name }));
-      if (entity.birthday.value) {
-        lead.push(
-          t("detail.lead.birthday", {
-            date: format.dateTime(new Date(Date.UTC(2024, entity.birthday.value.month - 1, entity.birthday.value.day)), {
-              month: "long",
-              day: "numeric",
-              timeZone: "UTC",
-            }),
-          }),
-        );
-      }
-      if (loved.length > 0) {
-        lead.push(
-          t.rich("detail.lead.loves", { gifts: () => <EntityLinks entities={loved} /> }),
-        );
-      }
+      const birthday = entity.birthday.value
+        ? format.dateTime(new Date(Date.UTC(2024, entity.birthday.value.month - 1, entity.birthday.value.day)), {
+            month: "long",
+            day: "numeric",
+            timeZone: "UTC",
+          })
+        : null;
+      lead.push(
+        birthday
+          ? t.rich("detail.lead.neighbor", { ...rich, name, date: birthday })
+          : t.rich("detail.lead.neighborPlain", { ...rich, name }),
+      );
+      infoLead = (
+        <>
+          {birthday && (
+            <p className="mt-3 flex items-baseline justify-between gap-3">
+              <span className="text-small font-extrabold text-muted">{s.birthday}</span>
+              <span className="font-display text-lead font-extrabold">{birthday}</span>
+            </p>
+          )}
+          {loved.length > 0 && <LovesRow title={s.loves} entities={loved} locale={locale as Locale} />}
+        </>
+      );
       groups = [
         {
           title: s.details,
@@ -466,23 +472,12 @@ export async function EntityView({ entity }: { entity: Entity }) {
             ...(galaxy?.value
               ? [{ label: s.galaxy, value: <Value field={galaxy}>{(value) => t(`galaxy.${value}`)}</Value> }]
               : []),
-            ...known(entity.birthday, { label: s.birthday, value: <BirthdayValue field={entity.birthday} /> }),
             ...added,
           ],
         },
-        {
-          title: s.giftsTitle,
-          rows: [
-            ...(loved.length > 0 ? [{ label: s.lovedGifts, value: <EntityLinks entities={loved} /> }] : []),
-            ...(liked.length > 0 ? [{ label: s.likedGifts, value: <EntityLinks entities={liked} /> }] : []),
-            ...(disliked.length > 0
-              ? [{ label: s.dislikedGifts, value: <EntityLinks entities={disliked} /> }]
-              : []),
-          ],
-        },
       ];
-      sections.push(
-        {
+      if (loved.length === 0 || liked.length + disliked.length > 0) {
+        sections.push({
           id: "gifts",
           title: s.giftsTitle,
           tone: "neighbors",
@@ -491,12 +486,6 @@ export async function EntityView({ entity }: { entity: Entity }) {
               quiet(s.noGifts)
             ) : (
               <>
-                {loved.length > 0 && (
-                  <>
-                    <SubHeading count={loved.length}>{s.lovedGifts}</SubHeading>
-                    <RelRow entities={loved} />
-                  </>
-                )}
                 {liked.length > 0 && (
                   <>
                     <SubHeading count={liked.length}>{s.likedGifts}</SubHeading>
@@ -511,7 +500,9 @@ export async function EntityView({ entity }: { entity: Entity }) {
                 )}
               </>
             ),
-        },
+        });
+      }
+      sections.push(
         {
           id: "meet",
           title: s.acquisition.neighbor,
@@ -542,13 +533,15 @@ export async function EntityView({ entity }: { entity: Entity }) {
           <Rarity rarity={entity.rarity.value} />
         </Tag>,
       );
-      lead.push(t.rich("detail.lead.critter", { ...rich, name, type: s.critterNoun[entity.category] }));
-      if (places.length > 0) {
-        lead.push(t.rich("detail.lead.foundOn", { places: () => <EntityLinks entities={places} /> }));
-      }
+      lead.push(
+        places.length > 0
+          ? t.rich("detail.lead.critter", { ...rich, name, places: () => <EntityLinks entities={places} /> })
+          : t.rich("detail.lead.critterPlain", { ...rich, name, type: s.critterNoun[entity.category] }),
+      );
       if (entity.sellPrice.value !== null) {
-        lead.push(t("detail.lead.sells", { price: format.number(entity.sellPrice.value) }));
+        lead.push(t("detail.lead.sells", { price: format.number(entity.sellPrice.value), currency: dough }));
       }
+      if (places.length === 0) hasUnknown = true;
       const className = creatureClassName(entity, locale);
       const dishes = await resolveRefs(entity.cooksInto ?? []);
       const single = rules.length === 1 ? rules[0] : null;
@@ -595,7 +588,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
         {
           title: s.availability,
           rows: [
-            { label: s.where, value: places.length > 0 ? <EntityLinks entities={places} /> : s.noSpawn },
+            ...(places.length > 0 ? [{ label: s.where, value: <EntityLinks entities={places} /> }] : []),
             ...(rules.length > 0
               ? [
                   { label: s.season, value: single ? <SeasonWords seasons={single.seasons} /> : varies },
@@ -607,17 +600,28 @@ export async function EntityView({ entity }: { entity: Entity }) {
           ],
         },
       ];
-      sections.push({
-        id: "where",
-        title: s.whereTitle,
-        tone: "gallery",
-        body:
-          places.length === 0 ? (
-            quiet(s.noSpawn)
-          ) : (
-            <WhereTable planetoids={places} head={whereHead} biomeLabel={biomeLabel} />
-          ),
-      });
+      leadBlock = (
+        <FactStrip
+          facts={[
+            { label: s.where, value: places.length > 0 ? <EntityLinks entities={places} /> : <UnknownSlip /> },
+            ...(rules.length > 0
+              ? [
+                  { label: s.season, value: single ? <SeasonWords seasons={single.seasons} /> : varies },
+                  { label: s.time, value: single ? <TimeWords hours={single.hours} /> : varies },
+                  { label: s.weather, value: single ? <WeatherWords weather={single.weather} /> : varies },
+                ]
+              : []),
+          ]}
+        />
+      );
+      if (places.length > 0) {
+        sections.push({
+          id: "where",
+          title: s.whereTitle,
+          tone: "gallery",
+          body: <WhereTable planetoids={places} head={whereHead} biomeLabel={biomeLabel} />,
+        });
+      }
       if (dishes.length > 0) {
         sections.push({
           id: "cooks-into",
@@ -674,23 +678,33 @@ export async function EntityView({ entity }: { entity: Entity }) {
 
     case "crop": {
       hasUnknown = isUnknown(entity.sellPrice);
-      lead.push(t.rich("detail.lead.crop", { ...rich, name }));
-      if (entity.seasons.length > 0 && entity.seasons.length < 4) {
-        lead.push(
-          t("detail.lead.plantIn", {
-            seasons: new Intl.ListFormat(HTML_LANG[locale], { type: "conjunction" }).format(
-              entity.seasons.map((season) => t(`season.${season}`)),
-            ),
-          }),
-        );
-      }
+      lead.push(
+        entity.seasons.length > 0 && entity.seasons.length < 4
+          ? t.rich("detail.lead.cropSeasons", {
+              ...rich,
+              name,
+              seasons: new Intl.ListFormat(HTML_LANG[locale], { type: "conjunction" }).format(
+                entity.seasons.map((season) => t(`season.${season}`)),
+              ),
+            })
+          : t.rich("detail.lead.crop", { ...rich, name }),
+      );
       if (entity.sellPrice.value !== null) {
-        lead.push(t("detail.lead.sells", { price: format.number(entity.sellPrice.value) }));
+        lead.push(t("detail.lead.sells", { price: format.number(entity.sellPrice.value), currency: dough }));
       }
       const growth = (
         <Value field={entity.growthDays}>
           {(value) => `${value} ${value === 1 ? s.day : s.days}`}
         </Value>
+      );
+      leadBlock = (
+        <FactStrip
+          facts={[
+            { label: s.growIn, value: <SeasonWords seasons={entity.seasons} /> },
+            ...known(entity.growthDays, { label: s.growthTime, value: growth }),
+            { label: s.sellPrice, value: <SellPrice field={entity.sellPrice} /> },
+          ]}
+        />
       );
       groups = [
         {
@@ -741,13 +755,27 @@ export async function EntityView({ entity }: { entity: Entity }) {
       const inherited = (family?.extra ?? [])
         .filter((row) => INHERITED_ROWS.has(row.label.eng ?? ""))
         .map((row) => ({ label: localize(row.label, locale), value: localize(row.value, locale) }));
-      lead.push(t.rich("detail.lead.forage", { ...rich, name }));
-      if (planetoids.length > 0) {
-        lead.push(t.rich("detail.lead.foundOn", { places: () => <EntityLinks entities={planetoids} /> }));
-      }
+      lead.push(
+        planetoids.length > 0
+          ? t.rich("detail.lead.forage", { ...rich, name, places: () => <EntityLinks entities={planetoids} /> })
+          : t.rich("detail.lead.foragePlain", { ...rich, name }),
+      );
       if (entity.sellPrice.value !== null) {
-        lead.push(t("detail.lead.sells", { price: format.number(entity.sellPrice.value) }));
+        lead.push(t("detail.lead.sells", { price: format.number(entity.sellPrice.value), currency: dough }));
       }
+      if (planetoids.length === 0) hasUnknown = true;
+      leadBlock = (
+        <FactStrip
+          facts={[
+            {
+              label: s.where,
+              value: planetoids.length > 0 ? <EntityLinks entities={planetoids} /> : <UnknownSlip />,
+            },
+            { label: s.season, value: <SeasonWords seasons={entity.seasons} /> },
+            { label: s.sellPrice, value: <SellPrice field={entity.sellPrice} /> },
+          ]}
+        />
+      );
       groups = [
         {
           title: s.details,
@@ -763,35 +791,20 @@ export async function EntityView({ entity }: { entity: Entity }) {
         {
           title: s.availability,
           rows: [
-            { label: s.where, value: planetoids.length > 0 ? <EntityLinks entities={planetoids} /> : s.noSpawn },
+            ...(planetoids.length > 0 ? [{ label: s.where, value: <EntityLinks entities={planetoids} /> }] : []),
             { label: s.season, value: <SeasonWords seasons={entity.seasons} /> },
             ...added,
           ],
         },
       ];
-      sections.push(
-        {
+      if (planetoids.length > 0) {
+        sections.push({
           id: "where",
           title: s.whereTitle,
           tone: "gallery",
-          body:
-            planetoids.length === 0 ? (
-              quiet(s.noSpawn)
-            ) : (
-              <WhereTable planetoids={planetoids} head={whereHead} biomeLabel={biomeLabel} />
-            ),
-        },
-        {
-          id: "when",
-          title: s.whenTitle,
-          tone: "starsea",
-          body: (
-            <div className="flex flex-wrap gap-1.5">
-              <SeasonChips seasons={entity.seasons} />
-            </div>
-          ),
-        },
-      );
+          body: <WhereTable planetoids={planetoids} head={whereHead} biomeLabel={biomeLabel} />,
+        });
+      }
       break;
     }
 
@@ -801,7 +814,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
       chips.push(<Tag key="category">{category}</Tag>);
       lead.push(t.rich("detail.lead.clothing", { ...rich, name, category: category.toLowerCase() }));
       if (entity.sellPrice.value !== null) {
-        lead.push(t("detail.lead.sells", { price: format.number(entity.sellPrice.value) }));
+        lead.push(t("detail.lead.sells", { price: format.number(entity.sellPrice.value), currency: dough }));
       }
       groups = [
         {
@@ -826,7 +839,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
       chips.push(<Tag key="category">{category}</Tag>);
       lead.push(t.rich(`detail.lead.item.${entity.category}`, { ...rich, name }));
       if (entity.sellPrice.value !== null) {
-        lead.push(t("detail.lead.sells", { price: format.number(entity.sellPrice.value) }));
+        lead.push(t("detail.lead.sells", { price: format.number(entity.sellPrice.value), currency: dough }));
       }
       groups = [
         {
@@ -1186,10 +1199,54 @@ export async function EntityView({ entity }: { entity: Entity }) {
         true,
       );
       chips.push(<Tag key="category">{category}</Tag>);
-      lead.push(t.rich("detail.lead.furniture", { ...rich, name, category: category.toLowerCase() }));
+      const offer = shopOffer(await getDataMentions(entity.id), locale as Locale);
+      const buyPrice = entity.buyPrice?.value ?? offer?.price ?? null;
+      const obtained = (entity.extra ?? []).find((row) => SOURCE_ROWS.has(row.label.eng ?? ""));
+      lead.push(
+        buyPrice !== null
+          ? t.rich("detail.lead.furnitureBuy", {
+              ...rich,
+              name,
+              price: offer?.currency ? `${format.number(buyPrice)} ${offer.currency}` : format.number(buyPrice),
+            })
+          : t.rich("detail.lead.furniture", { ...rich, name, category: category.toLowerCase() }),
+      );
       if (entity.setTheme.value) lead.push(t("detail.lead.set", { set: entity.setTheme.value }));
+      if (recipes.length === 0 && !offer && !obtained) hasUnknown = true;
+      leadBlock = (
+        <FactStrip
+          facts={[
+            {
+              label: s.acquisition.furniture,
+              value:
+                recipes.length > 0 ? (
+                  <EntityLinks entities={recipes} />
+                ) : offer ? (
+                  offer.shop
+                ) : obtained ? (
+                  localize(obtained.value, locale)
+                ) : (
+                  <UnknownSlip />
+                ),
+            },
+            ...(buyPrice !== null
+              ? [
+                  {
+                    label: s.buyPrice,
+                    value: offer?.currency ? `${format.number(buyPrice)} ${offer.currency}` : format.number(buyPrice),
+                  },
+                ]
+              : []),
+            {
+              label: s.size,
+              value: <Value field={entity.size}>{(value) => `${value.w} × ${value.h} ${s.tiles}`}</Value>,
+            },
+            { label: s.sellPrice, value: <SellPrice field={entity.sellPrice} /> },
+          ]}
+        />
+      );
       if (entity.sellPrice.value !== null) {
-        lead.push(t("detail.lead.sells", { price: format.number(entity.sellPrice.value) }));
+        lead.push(t("detail.lead.sells", { price: format.number(entity.sellPrice.value), currency: dough }));
       }
       groups = [
         {
@@ -1220,14 +1277,12 @@ export async function EntityView({ entity }: { entity: Entity }) {
           })),
         },
       ];
-      sections.push({
+      if (crafting.length > 0) sections.push({
         id: "get",
         title: s.acquisition.furniture,
         tone: "furniture",
         body:
-          crafting.length === 0
-            ? quiet(s.notCraftable)
-            : crafting.map(({ recipe, materials }) => (
+          crafting.map(({ recipe, materials }) => (
                 <Fragment key={recipe.id}>
                   <SubHeading>
                     <EntityLink entity={recipe} />
@@ -1258,13 +1313,87 @@ export async function EntityView({ entity }: { entity: Entity }) {
         : [null, null];
       const source = (entity.extra ?? []).find((row) => row.label.eng === OBTAINED_ROW);
       const tastes = (Array.isArray(entity.taste) ? entity.taste : []).filter((each) => each in s.tastes);
-      lead.push(t.rich(dish ? "detail.lead.dish" : "detail.lead.recipe", { ...rich, name }));
+      const slots = dish ? dish.slots.map((slot) => localize(slot.label, locale)) : [];
+      const cookware = dish ? localize(dish.cookware, locale) : "";
+      const slotList = new Intl.ListFormat(HTML_LANG[locale], { type: "conjunction" }).format(slots);
+      lead.push(
+        dish
+          ? slots.length === 0
+            ? t.rich("detail.lead.dishPlain", { ...rich, name })
+            : cookware
+              ? t.rich("detail.lead.dishIn", { ...rich, name, slots: slotList, cookware })
+              : t.rich("detail.lead.dish", { ...rich, name, slots: slotList })
+          : output
+            ? t.rich("detail.lead.recipe", { ...rich, name, output: () => <EntityLink entity={output} /> })
+            : t.rich("detail.lead.recipePlain", { ...rich, name }),
+      );
       if (dish) {
         lead.push(...(await dishSentences(dish, locale as Locale)));
         shown = shown.filter((relation) => relation !== "cookedWith");
       }
-      if (output) {
-        lead.push(t.rich("detail.lead.makes", { output: () => <EntityLink entity={output} /> }));
+      const result: FormulaPart = output
+        ? entityPart(output, locale as Locale, entity.outputQty)
+        : { key: entity.id, label: name, art: artSource(entity) };
+      const station = (entity.extra ?? []).find((row) => row.label.eng === COOKED_IN_ROW);
+      if (dish && dish.slots.length > 0) {
+        leadBlock = (
+          <Formula
+            label={t("detail.formula", { name })}
+            makes={s.makes}
+            inputs={dish.slots.map((slot, at) => {
+              const only = slot.options.length === 1 ? slot.options[0] : null;
+              const fit = slot.options[0]?.fits[0];
+              return {
+                key: `slot-${at}`,
+                label: localize(slot.label, locale),
+                art: fit ? artSource(fit) : undefined,
+                href: only?.classKey ? classHref(only.classKey) : undefined,
+                qty: slot.qty,
+              };
+            })}
+            output={{ key: entity.id, label: name, art: artSource(entity) }}
+          >
+            <FactStrip
+              bare
+              facts={[
+                ...(station
+                  ? [{ label: localize(station.label, locale), value: localize(station.value, locale) }]
+                  : cookware
+                    ? [{ label: s.cookedIn, value: cookware }]
+                    : []),
+                ...dishPriceRows(dish, s.sellPrice, (values) => t("dish.topPrice", values), (value) =>
+                  format.number(value),
+                ),
+              ]}
+            />
+          </Formula>
+        );
+      } else if (materials.items.length > 0) {
+        leadBlock = (
+          <Formula
+            label={t("detail.formula", { name })}
+            makes={s.makes}
+            inputs={materials.items.map((item) => entityPart(item, locale as Locale, materials.qty[item.id]))}
+            output={result}
+          >
+            <FactStrip
+              bare
+              facts={[
+                {
+                  label: s.learnedFrom,
+                  value:
+                    entity.unlock.value !== null ? (
+                      <LocalizedField field={entity.unlock} />
+                    ) : source ? (
+                      localize(source.value, locale)
+                    ) : (
+                      <UnknownSlip />
+                    ),
+                },
+              ]}
+            />
+          </Formula>
+        );
       }
       groups = [
         {
@@ -1298,22 +1427,17 @@ export async function EntityView({ entity }: { entity: Entity }) {
         },
       ];
       sections.push(
-        ...(materials.items.length > 0 || output
+        ...(materials.items.length === 0 && output && !dish
           ? [
               {
                 id: "materials",
                 title: s.materialCount,
                 tone: "recipes" as const,
-                body:
-                  materials.items.length > 0 ? (
-                    <MaterialsTable materials={materials} head={[s.material, s.quantity]} />
-                  ) : (
-                    quiet(s.noMaterials)
-                  ),
+                body: quiet(s.noMaterials),
               },
             ]
           : []),
-        ...(output
+        ...(output && materials.items.length === 0
           ? [
               {
                 id: "makes",
@@ -1357,7 +1481,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
                 ),
               },
             ]
-          : entity.unlock.value !== null || source
+          : materials.items.length === 0 && (entity.unlock.value !== null || source)
             ? [
                 {
                   id: "learn",
@@ -1482,6 +1606,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
   const namesIslets = entity.kind === "critter";
   const mentions = (await getDataMentions(entity.id))
     .filter((mention) => !REPEATED_ON_ENTRY.has(mention.key))
+    .filter((mention) => !(mention.key === COOKING_TABLE && isDish(entity)))
     .flatMap((mention) => {
       if (mention.key !== "islets" || namesIslets) return [mention];
       const rows = rowsWithoutPage(mention.rows, [...onIslets, ...linked("encounterAt")]);
@@ -1564,7 +1689,14 @@ export async function EntityView({ entity }: { entity: Entity }) {
       const group = BOND_QUEST_TABLES.has(mention.key) ? BOND_QUESTS_ANCHOR : mention.key;
       tables.set(group, [...(tables.get(group) ?? []), mention]);
     }
+    const oneRow: { key: string; title: string; mentions: DataMention[] }[] = [];
+    const tableTitle = (key: string, parts: DataMention[]) =>
+      isEntryTitle(key) ? t(`data.entryTitle.${key}`) : localize(parts[0].title, locale);
     for (const [key, parts] of tables) {
+      if (key !== BOND_QUESTS_ANCHOR && parts.every((part) => isOneRow(part, entity))) {
+        oneRow.push({ key, title: tableTitle(key, parts), mentions: parts });
+        continue;
+      }
       if (key === BOND_QUESTS_ANCHOR) {
         sections.push({
           id: BOND_QUESTS_ANCHOR,
@@ -1595,11 +1727,17 @@ export async function EntityView({ entity }: { entity: Entity }) {
       }
       sections.push({
         id: `data-${key}`,
-        title: isEntryTitle(key)
-          ? t(`data.entryTitle.${key}`)
-          : localize(parts[0].title, locale),
+        title: tableTitle(key, parts),
         tone: "starsea",
         body: <DataParts mentions={parts} ctx={ctx} more={() => t("data.seeTable")} />,
+      });
+    }
+    if (oneRow.length > 0) {
+      sections.push({
+        id: "extras",
+        title: s.extras,
+        tone: KIND_SEGMENT[entity.kind],
+        body: <OneRowFacts groups={oneRow} ctx={ctx} />,
       });
     }
   }
@@ -1635,9 +1773,14 @@ export async function EntityView({ entity }: { entity: Entity }) {
         {entity.kind === "banner" && entity.icon && (
           <BannerArt src={entity.icon} alt={name} priority className="mb-5" />
         )}
-        <div className="grid grid-cols-1 gap-x-7 gap-y-4 lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[auto_1fr]">
-          <header className="min-w-0 lg:col-start-1 lg:row-start-1">
-            <h1>{name}</h1>
+        <div
+          className={cn(
+            "grid grid-cols-1 gap-x-7 gap-y-4 lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[auto_auto_1fr]",
+            SECTION_CLASS[KIND_SEGMENT[entity.kind]],
+          )}
+        >
+          <header className="min-w-0 max-lg:order-1 lg:col-start-1 lg:row-start-1">
+            <h1 className="text-balance">{name}</h1>
             <div className="mt-2 flex flex-wrap items-center gap-2">
               {chips}
               <FoundToggle
@@ -1649,16 +1792,26 @@ export async function EntityView({ entity }: { entity: Entity }) {
               />
             </div>
             {entity.kind === "critter" && <BiggestCatch creature={entity.id} />}
+            {leadBlock && <div className="mt-4">{leadBlock}</div>}
           </header>
 
-          <Infobox
-            entity={entity}
-            groups={groups}
-            hasModel={(await getModelIndex()).has(entity.id)}
-            className="lg:col-start-2 lg:row-span-2 lg:row-start-1"
-          />
+          <div className="max-lg:contents lg:col-start-2 lg:row-span-3 lg:row-start-1">
+            <Infobox
+              entity={entity}
+              groups={groups}
+              lead={infoLead}
+              hasModel={(await getModelIndex()).has(entity.id)}
+              className="max-lg:order-2"
+            />
+            {sections.length > 1 && (
+              <Contents
+                items={sections.map(({ id, title }) => ({ id, title }))}
+                className="max-lg:order-4 lg:sticky lg:top-[calc(var(--spacing-header)+1.25rem)] lg:mt-4"
+              />
+            )}
+          </div>
 
-          <div className="min-w-0 lg:col-start-1 lg:row-start-2">
+          <div className="min-w-0 max-lg:order-3 lg:col-start-1 lg:row-start-2">
             <Para>
               {lead.map((sentence, index) => (
                 <Fragment key={index}>
@@ -1668,17 +1821,16 @@ export async function EntityView({ entity }: { entity: Entity }) {
               ))}
             </Para>
             {description && <Para>{description}</Para>}
-            {hasUnknown && <UnknownNote className="mb-3" />}
-            {sections.length > 1 && (
-              <Contents items={sections.map(({ id, title }) => ({ id, title }))} />
-            )}
+            {hasUnknown && <UnknownNote />}
+          </div>
 
-            {sections.map((section) => (
+          <div className="min-w-0 max-lg:order-5 lg:col-start-1 lg:row-start-3">
+            {sections.map((section, at) => (
               <section
                 key={section.id}
                 id={section.id}
                 aria-labelledby={`${section.id}-title`}
-                className="mt-[1.625rem]"
+                className={at > 0 ? "mt-[1.625rem]" : "lg:mt-2"}
               >
                 <LeafHeading
                   id={`${section.id}-title`}

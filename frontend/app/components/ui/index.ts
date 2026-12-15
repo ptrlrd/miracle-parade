@@ -28,3 +28,4 @@ export { Rarity, type RarityProps } from "./Rarity";
 export { RuledList, RuledRow, type RuledRowProps } from "./RuledList";
 export { SECTION_CLASS, TONE_CLASS, type LeafTone } from "./section";
 export { UnknownSlip, type UnknownSlipProps } from "./Unknown";
+export { ScrollFade } from "./ScrollFade";

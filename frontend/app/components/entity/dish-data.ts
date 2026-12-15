@@ -70,10 +70,7 @@ export async function dishSentences(dish: DishDetails, locale: Locale): Promise<
             ? t("dish.fromChef", { level: source.chefLevel })
             : "";
   return [
-    dish.slots.length > 0
-      ? t("dish.needs", { slots: list(dish.slots.map((slot) => localize(slot.label, locale))) })
-      : "",
-    cookware ? t("dish.cookedIn", { cookware }) : "",
+    cookware && dish.slots.length === 0 ? t("dish.cookedIn", { cookware }) : "",
     obtained,
     priceSentence(dish.sellPriceRange),
     dish.sellPriceRange && dish.sellPriceBonus !== undefined
