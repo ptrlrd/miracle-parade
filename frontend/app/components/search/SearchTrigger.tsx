@@ -101,7 +101,7 @@ export default function SearchTrigger({
       <span className="min-w-0 flex-1 truncate">
         {short ? t("search") : large ? s.searchPlaceholder : s.searchTriggerLong}
       </span>
-      <kbd className="rounded-md bg-panel-edge px-1.5 py-0.5 text-micro leading-none font-bold whitespace-nowrap text-ink">
+      <kbd className="rounded-md bg-panel-edge px-1.5 py-0.5 text-micro leading-none font-bold whitespace-nowrap text-ink max-sm:hidden pointer-coarse:hidden">
         {shortcut}
       </kbd>
     </button>
