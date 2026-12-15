@@ -163,7 +163,7 @@ export function UninstallSurvey() {
                   className={cn(
                     "h-9 w-10 cursor-pointer rounded-ctl border-2 font-extrabold tabular-nums transition-colors",
                     rating === value
-                      ? "border-ink bg-ink text-paper"
+                      ? "border-action-press bg-action text-action-ink"
                       : "border-line bg-chip text-ink hover:border-line-strong",
                   )}
                 >

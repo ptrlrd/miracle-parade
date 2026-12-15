@@ -41,10 +41,10 @@ export const HERO_TOOLS = (["dailies", "catch", "gifts", "flowers"] as const).ma
 
 export const TOOL_GROUPS = [
   { key: "today", tools: ["events", "calendar", "codes", "market"] },
+  { key: "reference", tools: ["finder", "recipeFinder", "data", "systems"] },
   { key: "plan", tools: ["planner", "studio", "neighborPlanner", "arbor", "voyage", "crafting", "profit"] },
   { key: "collect", tools: ["catchRecords", "calls", "planet"] },
   { key: "community", tools: ["friends", "codeBoard", "tradeBoard", "questions", "blueprints", "discord"] },
-  { key: "reference", tools: ["finder", "recipeFinder", "data", "systems"] },
 ] as const satisfies readonly { key: string; tools: readonly ToolLink["key"][] }[];
 
 export function toolGroup(keys: readonly ToolLink["key"][]): ToolLink[] {

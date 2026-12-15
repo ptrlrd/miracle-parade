@@ -76,7 +76,7 @@ export function AskReport({
               onClick={() => setReason(reason === each ? null : each)}
               className={cn(
                 CHIP,
-                reason === each ? "border-ink bg-ink text-paper" : "border-line bg-chip hover:border-line-strong",
+                reason === each ? "border-action-press bg-action text-action-ink" : "border-line bg-chip hover:border-line-strong",
               )}
             >
               {t(`reasons.${each}`)}

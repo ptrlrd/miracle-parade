@@ -103,7 +103,7 @@ export function AccountPage({
         >
           <div className="flex max-w-measure flex-col items-start gap-3">
             <div className="flex items-center gap-2.5">
-              <TitleMark name="friend" />
+              <TitleMark name="planet" />
               <h1>{t("title")}</h1>
             </div>
             {me ? (
@@ -184,7 +184,7 @@ export function AccountPage({
                     className={cn(
                       "inline-flex min-h-10 items-center rounded-full border-2 px-4 font-display font-extrabold transition-colors duration-150",
                       tab === key
-                        ? "border-ink bg-ink text-paper"
+                        ? "border-action-press bg-action text-action-ink"
                         : "border-line bg-chip text-ink hover:border-line-strong",
                     )}
                   >
