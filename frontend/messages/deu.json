@@ -2818,7 +2818,8 @@
     "byKindNote": "Die Stufennummern folgen der Zählung der Spieler. Zeigt eine Stufe zwei Namen, wächst auf deinem Planeten der seiner Galaxie. Parzellen pro Ausbau und die freien Luca-Frucht-Plätze stammen aus Spielerberichten.",
     "kindFruits": "Luca-Früchte",
     "kindEcology": "Blütenbäume",
-    "levelShort": "St. {level}"
+    "levelShort": "St. {level}",
+    "treePlanNote": "Stufen bis zu deinem Ziel sind hinterlegt, mit der laufenden Summe."
   },
   "recipeFinder": {
     "title": "Rezeptfinder",

@@ -2818,7 +2818,8 @@
     "byKindNote": "Seviye numaraları oyuncuların sayışına göredir. Bir seviyede iki ad varsa gezegenin kendi galaksisine ait olanı büyütür. Yükseltme başına parsel sayısı ve ücretsiz meyve yuvaları oyuncu bildirimlerinden gelir.",
     "kindFruits": "Luca Meyveleri",
     "kindEcology": "Çiçekli ağaçlar",
-    "levelShort": "Sv. {level}"
+    "levelShort": "Sv. {level}",
+    "treePlanNote": "Hedefine kadar büyütmen gereken seviyeler renkli gösterilir, biriken toplamla birlikte."
   },
   "recipeFinder": {
     "title": "Tarif bulucu",

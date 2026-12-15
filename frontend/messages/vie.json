@@ -2818,7 +2818,8 @@
     "byKindNote": "Số cấp theo cách người chơi đếm. Khi một cấp có hai tên, hành tinh của bạn sẽ mọc cái thuộc thiên hà của nó. Số ô ruộng mỗi lần nâng cấp và các ô Quả Luca miễn phí là theo báo cáo của người chơi.",
     "kindFruits": "Quả Luca",
     "kindEcology": "Cây hoa",
-    "levelShort": "Cấp {level}"
+    "levelShort": "Cấp {level}",
+    "treePlanNote": "Các cấp còn phải nâng tới mục tiêu được tô màu, kèm tổng cộng dồn."
   },
   "recipeFinder": {
     "title": "Tìm công thức",

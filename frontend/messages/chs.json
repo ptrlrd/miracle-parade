@@ -2818,7 +2818,8 @@
     "byKindNote": "等级编号按玩家的计数方式。一个等级显示两个名称时，你的星球会长出与其星系对应的那个。每次增加的农田数量和初始露卡果实槽位来自玩家报告。",
     "kindFruits": "露卡果实",
     "kindEcology": "花树",
-    "levelShort": "Lv.{level}"
+    "levelShort": "Lv.{level}",
+    "treePlanNote": "通往目标还要升的等级会标上底色，并显示累计总数。"
   },
   "recipeFinder": {
     "title": "配方查找",

@@ -3067,7 +3067,8 @@
     "byKindNote": "Level numbers follow how players count them. Where a level shows two names, your planet grows the one for its galaxy. Farm plots per upgrade and the free Luca Fruit slots are what players report.",
     "kindFruits": "Luca Fruits",
     "kindEcology": "Flower trees",
-    "levelShort": "Lv. {level}"
+    "levelShort": "Lv. {level}",
+    "treePlanNote": "Levels still to grow toward your goal are shaded, with the running total."
   },
   "recipeFinder": {
     "title": "Recipe finder",

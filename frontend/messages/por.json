@@ -2818,7 +2818,8 @@
     "byKindNote": "Os números de nível seguem a contagem dos jogadores. Quando um nível mostra dois nomes, seu planeta cultiva o da sua galáxia. Os lotes por melhoria e os espaços de fruta gratuitos são o que os jogadores relatam.",
     "kindFruits": "Frutas de Luca",
     "kindEcology": "Árvores floridas",
-    "levelShort": "Nv. {level}"
+    "levelShort": "Nv. {level}",
+    "treePlanNote": "Os níveis que faltam até a sua meta ficam destacados, com o total acumulado."
   },
   "recipeFinder": {
     "title": "Buscador de receitas",

@@ -3052,7 +3052,8 @@
     "byKindNote": "レベル番号はプレイヤーの数え方に合わせています。名前が2つあるレベルでは、星系に合ったほうが育ちます。1回で増える畑の区画数と最初からあるルカの実の枠は、プレイヤーの報告によるものです。",
     "kindFruits": "ルカの実",
     "kindEcology": "花の木",
-    "levelShort": "Lv.{level}"
+    "levelShort": "Lv.{level}",
+    "treePlanNote": "目標までにまだ育てるレベルは色付きで、累計も表示します。"
   },
   "recipeFinder": {
     "title": "レシピ検索",

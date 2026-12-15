@@ -2818,7 +2818,8 @@
     "byKindNote": "I numeri di livello seguono il conteggio dei giocatori. Se un livello mostra due nomi, il tuo pianeta fa crescere quello della sua galassia. Gli appezzamenti per potenziamento e gli slot gratuiti per i frutti sono riportati dai giocatori.",
     "kindFruits": "Frutti di Lua",
     "kindEcology": "Alberi in fiore",
-    "levelShort": "Liv. {level}"
+    "levelShort": "Liv. {level}",
+    "treePlanNote": "I livelli che mancano al tuo obiettivo sono evidenziati, con il totale progressivo."
   },
   "recipeFinder": {
     "title": "Cerca ricette",

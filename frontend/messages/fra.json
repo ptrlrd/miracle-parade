@@ -2818,7 +2818,8 @@
     "byKindNote": "Les numéros de niveau suivent le compte des joueurs. Quand un niveau affiche deux noms, votre planète fait pousser celui de sa galaxie. Le nombre de parcelles par amélioration et les emplacements de fruits offerts viennent des joueurs.",
     "kindFruits": "Fruits de Luca",
     "kindEcology": "Arbres en fleurs",
-    "levelShort": "Niv. {level}"
+    "levelShort": "Niv. {level}",
+    "treePlanNote": "Les niveaux qui restent jusqu'à ton objectif sont teintés, avec le total cumulé."
   },
   "recipeFinder": {
     "title": "Recherche de recettes",

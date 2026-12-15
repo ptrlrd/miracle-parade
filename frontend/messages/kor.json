@@ -2818,7 +2818,8 @@
     "byKindNote": "레벨 번호는 플레이어가 세는 방식을 따릅니다. 한 레벨에 이름이 두 개면 행성의 은하에 맞는 쪽이 자랍니다. 업그레이드당 농지 칸 수와 기본 루카 열매 슬롯은 플레이어 제보입니다.",
     "kindFruits": "루카 열매",
     "kindEcology": "꽃나무",
-    "levelShort": "Lv.{level}"
+    "levelShort": "Lv.{level}",
+    "treePlanNote": "목표까지 더 키워야 할 레벨은 색으로 표시되고 누적 합계가 함께 나옵니다."
   },
   "recipeFinder": {
     "title": "레시피 찾기",

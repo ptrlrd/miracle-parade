@@ -2818,7 +2818,8 @@
     "byKindNote": "Nomor level mengikuti cara pemain menghitung. Jika satu level menampilkan dua nama, planetmu menumbuhkan yang sesuai galaksinya. Jumlah petak per peningkatan dan slot Buah Luca gratis berasal dari laporan pemain.",
     "kindFruits": "Buah Luca",
     "kindEcology": "Pohon bunga",
-    "levelShort": "Lv. {level}"
+    "levelShort": "Lv. {level}",
+    "treePlanNote": "Level yang masih harus ditumbuhkan menuju targetmu diberi warna, dengan total berjalan."
   },
   "recipeFinder": {
     "title": "Pencari resep",
