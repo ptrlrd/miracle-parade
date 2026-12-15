@@ -1,4 +1,5 @@
-import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { Status } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/locales";
@@ -16,7 +17,7 @@ export default function ChangeList({
   const t = useTranslations();
   const s = useTranslations("shell");
   const locale = useLocale();
-  const format = useFormatter();
+  const format = useSiteFormatter();
   const day = (date: string) =>
     format.dateTime(new Date(`${date}T00:00:00Z`), {
       month: "short",

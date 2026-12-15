@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useId, useMemo, useState } from "react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { Plus, Star, X } from "lucide-react";
 import {
   CopyLinkButton,
@@ -103,7 +104,7 @@ function PickRow({
 
 export function ProfitCalculator({ items, currency }: { items: Sellable[]; currency: string | null }) {
   const t = useTranslations("profit");
-  const format = useFormatter();
+  const format = useSiteFormatter();
   const uid = useId();
   const catalog = useMemo(() => sellCatalogOf(items), [items]);
   const read = useCallback((params: URLSearchParams) => readSale(params, catalog), [catalog]);

@@ -1,7 +1,8 @@
 import { Suspense, type ReactNode } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { getSiteFormatter } from "@/i18n/server-format";
 import { Armchair, Backpack, Flower2, Puzzle, type LucideIcon } from "lucide-react";
 import { BlueprintActions } from "@/app/components/blueprints/BlueprintActions";
 import { CopyBlueprintCode } from "@/app/components/blueprints/BlueprintParts";
@@ -98,7 +99,7 @@ async function Detail({ params }: Props) {
     getTranslations("blueprints"),
     getTranslations("nav"),
     getTranslations("server.names"),
-    getFormatter(),
+    getSiteFormatter(),
     getBlueprintTags(locale),
     resolveRefs(
       blueprint.pieces.map((piece) => ({ kind: pieceKind(piece.ref) as EntityKind, id: piece.ref })),

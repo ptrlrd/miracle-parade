@@ -1,7 +1,8 @@
 "use client";
 
 import { useId, useSyncExternalStore } from "react";
-import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { Check, Minus, Plus, Undo2 } from "lucide-react";
 import { useServer } from "@/app/components/server/server-store";
 import { roundButtonClasses, useAddressState } from "@/app/components/tools/calculator-parts";
@@ -142,7 +143,7 @@ function PayoutPlanner({
   sprout: string;
 }) {
   const t = useTranslations("starseaCall");
-  const format = useFormatter();
+  const format = useSiteFormatter();
   const uid = useId();
   const plan = payoutPlan(pool, held, log.want);
   const amount = (value: number) => t("amount", { amount: format.number(value), currency: pool.currency });
@@ -230,7 +231,7 @@ function PayoutPlanner({
 
 function Collection({ pool, log }: { pool: CallPool; log: CallLog }) {
   const t = useTranslations("starseaCall");
-  const format = useFormatter();
+  const format = useSiteFormatter();
   const uid = useId();
   const summary = collectionSummary(pool, log.owned);
   const amount = (value: number) => t("amount", { amount: format.number(value), currency: pool.currency });
@@ -307,7 +308,7 @@ export function StarseaCallTracker({
   banners: Banner[];
 }) {
   const t = useTranslations("starseaCall");
-  const format = useFormatter();
+  const format = useSiteFormatter();
   const uid = useId();
   const tracker = useTracker();
   const { value: choice, change } = useAddressState<string>(readPoolChoice, writePoolChoice);

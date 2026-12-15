@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useId, useMemo, useState } from "react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { Plus, X } from "lucide-react";
 import {
   CopyLinkButton,
@@ -65,7 +66,7 @@ function materialArt(material: CraftMaterial) {
 
 export function CraftingCalculator({ data, currency }: { data: CraftData; currency: string | null }) {
   const t = useTranslations("crafting");
-  const format = useFormatter();
+  const format = useSiteFormatter();
   const uid = useId();
   const catalog = useMemo(() => craftCatalogOf(data.craftables), [data.craftables]);
   const materials = useMemo(() => materialCatalogOf(data.materials), [data.materials]);

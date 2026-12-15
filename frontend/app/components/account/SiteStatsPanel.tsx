@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { Button, RuledList, RuledRow } from "@/app/components/ui";
 import { editorApi, type Role, type SearchTotal, type SiteStats } from "@/lib/editor-api";
 import { AdminGrid, ChartPanel, ColumnChart, dayColumns, Figures, RankChart, type Rank } from "./AdminCharts";
@@ -11,7 +12,7 @@ const ROLES: readonly Role[] = ["admin", "editor", "member"];
 export function SiteStatsPanel() {
   const t = useTranslations("account.admin");
   const e = useTranslations("editor");
-  const format = useFormatter();
+  const format = useSiteFormatter();
   const [attempt, setAttempt] = useState(0);
   const [loaded, setLoaded] = useState<{ attempt: number; stats: SiteStats | null } | null>(null);
 

@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { Check, Copy, Heart, House, Puzzle } from "lucide-react";
 import { copyText } from "@/app/components/tools/FriendBoard";
 import { IconTile, Tag, buttonClasses } from "@/app/components/ui";
@@ -60,7 +61,7 @@ export function pieceHref(entry: IndexEntry): string {
 }
 
 export function useSharedDay(): (date: string) => string {
-  const format = useFormatter();
+  const format = useSiteFormatter();
   return (date) =>
     format.dateTime(new Date(`${date}T00:00:00Z`), {
       year: "numeric",

@@ -1,7 +1,8 @@
 "use client";
 
 import { useId, useMemo } from "react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { Check, Flag } from "lucide-react";
 import { changeArbor, useArbor } from "@/app/components/tools/luca-arbor-store";
 import { RuledList, RuledRow, Select, Tag, TextInput } from "@/app/components/ui";
@@ -28,7 +29,7 @@ const ROW_ON = "border-action-press bg-action/25";
 
 export function LucaArborPlanner({ levels, currency }: ArborData) {
   const t = useTranslations("lucaArbor");
-  const format = useFormatter();
+  const format = useSiteFormatter();
   const uid = useId();
   const state = useArbor();
 

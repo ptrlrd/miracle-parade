@@ -1,7 +1,8 @@
 "use client";
 
 import { useId, useMemo, useState } from "react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { Check, X } from "lucide-react";
 import { QuantityStepper, roundButtonClasses } from "@/app/components/tools/calculator-parts";
 import { changeFinder, useFinder } from "@/app/components/tools/recipe-finder-store";
@@ -54,7 +55,7 @@ export function RecipeFinder({
 }: RecipeFinderData & { currency: string | null }) {
   const t = useTranslations("recipeFinder");
   const tType = useTranslations("recipeType");
-  const format = useFormatter();
+  const format = useSiteFormatter();
   const uid = useId();
   const state = useFinder();
   const { mode, held, counting, chef } = state;

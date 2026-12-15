@@ -1,4 +1,5 @@
-import { getFormatter, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
+import { getSiteFormatter } from "@/i18n/server-format";
 import type { Locale } from "@/i18n/locales";
 import { cn } from "@/lib/cn";
 import { localize } from "@/lib/localize";
@@ -25,7 +26,7 @@ export async function RedeemCodeTable({
   today: string;
   locale: Locale;
 }) {
-  const [t, format] = await Promise.all([getTranslations("codes"), getFormatter()]);
+  const [t, format] = await Promise.all([getTranslations("codes"), getSiteFormatter()]);
   const now = Date.parse(`${today}T00:00:00Z`);
   const date = (value: string) => format.dateTime(new Date(value), { dateStyle: "medium", timeZone: "UTC" });
   const checked = lastChecked(codes);

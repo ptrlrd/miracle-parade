@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { getSiteFormatter } from "@/i18n/server-format";
 import { DataTableCard } from "@/app/components/data/DataTableCard";
 import { GuideCard } from "@/app/components/guides/GuideCard";
 import { PageData } from "@/app/components/server/PageData";
@@ -55,7 +56,7 @@ export default async function SystemPage({ params }: Props) {
   const [locale, t, format, allTables, allGuides] = await Promise.all([
     getLocale() as Promise<Locale>,
     getTranslations(),
-    getFormatter(),
+    getSiteFormatter(),
     loadedOrNone(listDataTables),
     loadedOrNone(listGuides),
   ]);

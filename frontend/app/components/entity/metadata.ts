@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { getSiteFormatter } from "@/i18n/server-format";
 import { DEFAULT_LOCALE, HTML_LANG, type Locale } from "@/i18n/locales";
 import { resolveRef, resolveRefs, resolveRefsInOrder } from "@/lib/api";
 import { getDataMentions } from "@/lib/data-tables";
@@ -38,7 +39,7 @@ function sentence(text: string, stop: string): string {
 }
 
 async function leadSentences(entity: Entity, name: string, locale: Locale): Promise<string[]> {
-  const [t, format] = await Promise.all([getTranslations(), getFormatter()]);
+  const [t, format] = await Promise.all([getTranslations(), getSiteFormatter()]);
   const sells = (price: number | null) =>
     price === null ? "" : t("detail.lead.sells", { price: format.number(price), currency: t("profit.dough") });
   const placeNames = async (refs: Parameters<typeof resolveRefs>[0]) => {
@@ -285,7 +286,7 @@ async function obtainedSentences(entity: Entity, locale: Locale): Promise<string
   if (!WITH_SOURCES.has(entity.kind)) return [];
   const [t, format, mentions] = await Promise.all([
     getTranslations(),
-    getFormatter(),
+    getSiteFormatter(),
     getDataMentions(entity.id),
   ]);
   return [

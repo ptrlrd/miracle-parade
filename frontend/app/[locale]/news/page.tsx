@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { getSiteFormatter } from "@/i18n/server-format";
 import { Tag } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
@@ -15,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function NewsPage() {
   const t = await getTranslations();
-  const format = await getFormatter();
+  const format = await getSiteFormatter();
   const locale = (await getLocale()) as Locale;
   const [items, posts] = await Promise.all([getNews(), getOfficialPosts()]);
   const list =

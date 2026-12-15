@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useId, useState, type FormEvent } from "react";
-import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { useAccount } from "@/app/components/account/account-store";
 import { readPlayer } from "@/app/components/account/player-store";
 import { Notice } from "@/app/components/contribute/shared";
@@ -43,7 +44,7 @@ interface Loaded {
 }
 
 function useDay(): (date: string) => string {
-  const format = useFormatter();
+  const format = useSiteFormatter();
   return (date) =>
     format.dateTime(new Date(`${date}T00:00:00Z`), { month: "short", day: "numeric", timeZone: "UTC" });
 }
@@ -204,7 +205,7 @@ export function TradeBoard() {
   const records = useTranslations("catchRecords");
   const serverName = useTranslations("server.names");
   const profit = useTranslations("profit");
-  const format = useFormatter();
+  const format = useSiteFormatter();
   const locale = useLocale() as Locale;
   const day = useDay();
   const uid = useId();

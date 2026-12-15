@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { Trophy } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { RECORDS_PATH } from "@/lib/catch-records";
@@ -9,7 +10,7 @@ import { editorApi, type CatchEntry } from "@/lib/editor-api";
 
 export function BiggestCatch({ creature }: { creature: string }) {
   const t = useTranslations("catchRecords");
-  const format = useFormatter();
+  const format = useSiteFormatter();
   const [best, setBest] = useState<{ creature: string; record: CatchEntry } | null>(null);
 
   useEffect(() => {

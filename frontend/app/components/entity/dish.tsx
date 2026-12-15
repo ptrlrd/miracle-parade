@@ -1,5 +1,6 @@
 import { Fragment, type ReactNode } from "react";
-import { getFormatter, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
+import { getSiteFormatter } from "@/i18n/server-format";
 import { IconTile } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
@@ -31,7 +32,7 @@ function LinkList({ children }: { children: ReactNode }) {
 }
 
 export async function DishIngredients({ dish, locale }: { dish: DishDetails; locale: Locale }) {
-  const [t, format] = await Promise.all([getTranslations(), getFormatter()]);
+  const [t, format] = await Promise.all([getTranslations(), getSiteFormatter()]);
   const body = (slot: DishSlot, option: DishOption) => {
     if (!option.expandable) {
       return <p className="text-muted">{t("dish.unknownSlot", { name: localize(option.name, locale) })}</p>;

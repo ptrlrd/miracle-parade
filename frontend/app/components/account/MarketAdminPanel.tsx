@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { MarketReportsPanel } from "@/app/components/tools/MarketReport";
 import { Segmented } from "@/app/components/tools/MarketParts";
 import { Button, Select } from "@/app/components/ui";
@@ -115,7 +116,7 @@ function PriceChart({
   compact?: boolean;
 }) {
   const t = useTranslations("account.market");
-  const format = useFormatter();
+  const format = useSiteFormatter();
   const [attach, width] = useWidth();
   const [active, setActive] = useState<number | null>(null);
   const plot = compact ? 104 : 168;
@@ -280,7 +281,7 @@ function PriceChart({
   );
 }
 
-function priceTable(points: readonly PricePoint[], server: GameServer, format: ReturnType<typeof useFormatter>, head: string[]) {
+function priceTable(points: readonly PricePoint[], server: GameServer, format: ReturnType<typeof useSiteFormatter>, head: string[]) {
   return (
     <DataTable
       head={head}
@@ -305,7 +306,7 @@ function priceTable(points: readonly PricePoint[], server: GameServer, format: R
 function DailyChart({ daily }: { daily: MarketDashboard["daily"] }) {
   const t = useTranslations("account.market");
   const serverName = useTranslations("server.names");
-  const format = useFormatter();
+  const format = useSiteFormatter();
   const [attach, width] = useWidth();
   const [active, setActive] = useState<number | null>(null);
   const plot = 150;
@@ -428,7 +429,7 @@ export function MarketAdminPanel() {
   const fb = useTranslations("friendBoard");
   const serverName = useTranslations("server.names");
   const profit = useTranslations("profit");
-  const format = useFormatter();
+  const format = useSiteFormatter();
   const locale = useLocale() as Locale;
   const uid = useId();
   const [server, setServer] = useState<GameServer>("america");

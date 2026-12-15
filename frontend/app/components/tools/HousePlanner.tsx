@@ -9,7 +9,8 @@ import {
   type PointerEvent,
 } from "react";
 import { Box, Check, Copy, ExternalLink, Grid2x2, Link2, RotateCw, Trash2 } from "lucide-react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { SpecimenArt } from "@/app/components/art/SpecimenArt";
 import { RoomStage } from "@/app/components/model/RoomStage";
 import { Button, IconTile, Select, TextInput, chipClasses } from "@/app/components/ui";
@@ -86,7 +87,7 @@ export function HousePlanner({
 }) {
   const t = useTranslations("planner");
   const tAll = useTranslations();
-  const format = useFormatter();
+  const format = useSiteFormatter();
   const catalog = useMemo(() => catalogOf(pieces), [pieces]);
 
   const search = useSyncExternalStore(subscribeHistory, readSearch, () => "");

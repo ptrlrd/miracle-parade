@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useSyncExternalStore, type ReactNode } from "react";
-import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { ArtMark, type MarkName } from "@/app/components/icons/ArtMark";
 import { useResetHour } from "@/app/components/server/server-store";
 import { Icon } from "@/app/components/shell/icons";
@@ -101,7 +102,7 @@ export function ResetLine() {
 
 export function BirthdayLine({ neighbors }: { neighbors: TodayNeighbor[] }) {
   const hs = useTranslations("home");
-  const format = useFormatter();
+  const format = useSiteFormatter();
   const today = useVisitorClock();
   const next = useMemo(
     () => (today ? (birthdayOutlook(neighbors, today, 366).soon[0] ?? null) : undefined),
@@ -180,7 +181,7 @@ export function MarketLine() {
   const hs = useTranslations("home");
   const mt = useTranslations("marketBoard");
   const pt = useTranslations("profit");
-  const format = useFormatter();
+  const format = useSiteFormatter();
   const locale = useLocale() as Locale;
   const phone = usePhoneLayout();
   const { server, status, data } = useMarketToday(phone);

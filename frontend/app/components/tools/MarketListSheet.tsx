@@ -1,7 +1,8 @@
 "use client";
 
 import { useId, useMemo, useState, type FormEvent } from "react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { Minus, Plus, X } from "lucide-react";
 import { Notice } from "@/app/components/contribute/shared";
 import Modal from "@/app/components/shell/Modal";
@@ -67,7 +68,7 @@ export function MarketListSheet({
   const board = useTranslations("marketBoard.board");
   const fb = useTranslations("friendBoard");
   const serverName = useTranslations("server.names");
-  const format = useFormatter();
+  const format = useSiteFormatter();
   const uid = useId();
   const [draft, setDraft] = useState<MarketDraft>(initial);
   const [step, setStep] = useState(0);

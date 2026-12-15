@@ -9,7 +9,8 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
-import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { ChevronRight, RefreshCw, Sprout, Store } from "lucide-react";
 import { useAccount } from "@/app/components/account/account-store";
 import { Notice } from "@/app/components/contribute/shared";
@@ -124,13 +125,13 @@ function useShareHash(): { open: boolean; clear: () => void } {
 
 function useMoney(currency: string | null): (amount: number) => string {
   const t = useTranslations("profit");
-  const format = useFormatter();
+  const format = useSiteFormatter();
   const coin = currency ?? t("dough");
   return (amount) => t("amount", { amount: format.number(amount), currency: coin });
 }
 
 function useAge(now: number | null): (savedAt: string) => string {
-  const format = useFormatter();
+  const format = useSiteFormatter();
   return (savedAt) => {
     const saved = new Date(savedAt).getTime();
     return now === null ? "" : format.relativeTime(Math.min(saved, now), now);
@@ -413,7 +414,7 @@ export function MarketBoard({
   const serverName = useTranslations("server.names");
   const serverShort = useTranslations("server.short");
   const locale = useLocale() as Locale;
-  const format = useFormatter();
+  const format = useSiteFormatter();
   const uid = useId();
   const remembered = useServer();
   const now = useMinuteClock();

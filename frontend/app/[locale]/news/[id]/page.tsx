@@ -1,7 +1,8 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { getSiteFormatter } from "@/i18n/server-format";
 import { buttonClasses, Tag } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
 import { HTML_LANG } from "@/i18n/locales";
@@ -48,7 +49,7 @@ async function Item({ params }: Props) {
   if (!item) notFound();
   const [t, format, locale] = await Promise.all([
     getTranslations(),
-    getFormatter(),
+    getSiteFormatter(),
     getLocale() as Promise<Locale>,
   ]);
   const title = localize(item.title, locale);

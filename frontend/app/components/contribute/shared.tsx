@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useEffectEvent, useState, type ReactNode } from "react";
-import { useFormatter, useLocale, useMessages, useTranslations } from "next-intl";
+import { useLocale, useMessages, useTranslations } from "next-intl";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { Tag } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { DEFAULT_LOCALE, isLocale, LOCALES, type Locale } from "@/i18n/locales";
@@ -133,7 +134,7 @@ function useValueText(): (path: string, value: unknown) => string {
   const pronouns: Record<string, string> = messages.pronouns;
   const galaxies: Record<string, string> = messages.galaxy;
   const languages: Record<string, string> = messages.editor.languages;
-  const format = useFormatter();
+  const format = useSiteFormatter();
   return (path, value) => {
     if (value === null || value === undefined || value === "") return t("editor.diff.empty");
     if (typeof value === "boolean") return value ? t("common.yes") : t("common.no");
@@ -205,7 +206,7 @@ export function RevisionCard({
 }) {
   const t = useTranslations("editor");
   const k = useTranslations("kinds");
-  const format = useFormatter();
+  const format = useSiteFormatter();
   const entryName = useEntryName();
   const { entity } = revision;
   const proposed = revision.diff.find((change) => change.path === "name.eng")?.after;

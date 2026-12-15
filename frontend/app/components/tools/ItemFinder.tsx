@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useId, useMemo, useState } from "react";
-import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { ChevronDown } from "lucide-react";
 import { IconTile, Tag, TextInput, buttonClasses, chipClasses } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
@@ -39,7 +40,7 @@ function keepInAddress(query: string): void {
 
 function Fact({ fact, onFind }: { fact: FinderFact; onFind: (name: string) => void }) {
   const t = useTranslations("itemFinder");
-  const format = useFormatter();
+  const format = useSiteFormatter();
   const isNote = fact.type === "note";
   return (
     <li className="border-b-2 border-dashed border-line py-2 first:pt-0 last:border-b-0 last:pb-0">

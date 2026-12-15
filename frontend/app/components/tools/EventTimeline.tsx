@@ -1,7 +1,8 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { ArrowUpRight } from "lucide-react";
 import { useServer } from "@/app/components/server/server-store";
 import { Tag } from "@/app/components/ui";
@@ -136,7 +137,7 @@ export function EventTimeline({
   lang: string;
 }) {
   const t = useTranslations("events");
-  const format = useFormatter();
+  const format = useSiteFormatter();
   const server = useServer();
   const minute = useSyncExternalStore(subscribeMinute, currentMinute, serverNull);
   if (minute === null) return <p className="min-h-40 text-fine text-muted">{t("loading")}</p>;

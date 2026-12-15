@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useSyncExternalStore } from "react";
-import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { ArrowRight } from "lucide-react";
 import { useVisitorClock } from "@/app/components/home/clock";
 import { birthdayDate, birthdayOutlook, type TodayNeighbor } from "@/app/components/home/today";
@@ -49,7 +50,7 @@ export function EventClock({
 }) {
   const t = useTranslations("events");
   const hs = useTranslations("home");
-  const format = useFormatter();
+  const format = useSiteFormatter();
   const locale = useLocale() as Locale;
   const server = useServer();
   const minute = useSyncExternalStore(subscribeSecond, currentMinute, serverNull);

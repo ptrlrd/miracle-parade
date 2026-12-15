@@ -1,7 +1,8 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { getSiteFormatter } from "@/i18n/server-format";
 import { PageList } from "@/app/components/wiki/PageList";
 import { buttonClasses, Tag } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
@@ -43,7 +44,7 @@ async function Section({ params }: Props) {
   if (pages.length === 0) notFound();
   const [t, format, locale, name] = await Promise.all([
     getTranslations(),
-    getFormatter(),
+    getSiteFormatter(),
     getLocale() as Promise<Locale>,
     sectionNameFor(section, pages[0].section),
   ]);

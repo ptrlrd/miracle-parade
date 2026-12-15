@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { getSiteFormatter } from "@/i18n/server-format";
 import { GuideCard } from "@/app/components/guides/GuideCard";
 import { buttonClasses, LeafHeading, Tag } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
@@ -16,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function GuidesPage() {
   const [t, format, locale, guides] = await Promise.all([
     getTranslations(),
-    getFormatter(),
+    getSiteFormatter(),
     getLocale() as Promise<Locale>,
     listGuides(),
   ]);

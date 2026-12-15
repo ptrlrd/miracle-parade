@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useId, useMemo, useState, type FormEvent } from "react";
-import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { useAccount } from "@/app/components/account/account-store";
 import { Notice } from "@/app/components/contribute/shared";
 import { ConfirmButton } from "@/app/components/tools/FriendBoard";
@@ -39,12 +40,12 @@ interface Loaded {
 }
 
 function useSize(): (size: number) => string {
-  const format = useFormatter();
+  const format = useSiteFormatter();
   return (size) => format.number(size, { minimumFractionDigits: 0, maximumFractionDigits: 2 });
 }
 
 function useDay(): (date: string) => string {
-  const format = useFormatter();
+  const format = useSiteFormatter();
   return (date) =>
     format.dateTime(new Date(`${date}T00:00:00Z`), {
       month: "short",

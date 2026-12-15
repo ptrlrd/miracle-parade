@@ -1,6 +1,7 @@
 "use client";
 
-import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { ServerPicker } from "@/app/components/server/ServerPicker";
 import { IconTile } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
@@ -68,7 +69,7 @@ export default function MarketToday({ market }: { market: MarketState }) {
   const hs = useTranslations("home");
   const mt = useTranslations("marketBoard");
   const pt = useTranslations("profit");
-  const format = useFormatter();
+  const format = useSiteFormatter();
   const { server, status, data } = market;
 
   const money = (amount: number) =>

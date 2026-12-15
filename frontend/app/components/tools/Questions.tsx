@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useId, useState, type FormEvent } from "react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { useAccount } from "@/app/components/account/account-store";
 import { Notice } from "@/app/components/contribute/shared";
 import { ConfirmButton } from "@/app/components/tools/FriendBoard";
@@ -31,7 +32,7 @@ const SEARCH_DELAY = 350;
 const OWN_ERRORS = ["title", "titleLong", "body", "bodyLong"];
 
 function useWhen(): (stamp: string) => string {
-  const format = useFormatter();
+  const format = useSiteFormatter();
   return (stamp) => format.dateTime(new Date(stamp), { month: "short", day: "numeric", year: "numeric" });
 }
 

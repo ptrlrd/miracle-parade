@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { getSiteFormatter } from "@/i18n/server-format";
 import { IconTile, LeafHeading } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/locales";
@@ -30,7 +31,7 @@ function limitedSeasons(critter: Critter): Season[] | null {
 
 export default async function CalendarPage() {
   const t = await getTranslations();
-  const format = await getFormatter();
+  const format = await getSiteFormatter();
   const locale = (await getLocale()) as Locale;
   const [neighbors, critters, calendar] = await Promise.all([
     listEntities("neighbor", { locale }),
