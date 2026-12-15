@@ -18,6 +18,7 @@ import { entityHref } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
 import { artSource } from "@/lib/placeholder-art";
 import { pageMetadata } from "@/lib/seo";
+import { voyageSpot } from "@/lib/voyage-spots";
 import type { Entity, EntityKind, Localized } from "@/types/game-data";
 
 const SKILL_FOR_KIND: Record<string, string> = {
@@ -138,9 +139,10 @@ export default async function StarseaVoyagePage() {
         id: typeof row.id === "number" ? row.id : null,
         icon: typeof row.icon === "string" ? row.icon : "",
         spot:
-          typeof row.x === "number" && typeof row.y === "number"
+          voyageSpot(section.id, row.id) ??
+          (typeof row.x === "number" && typeof row.y === "number"
             ? ([row.x, row.y] as [number, number])
-            : null,
+            : null),
         unlock: read(row.unlock),
         tiers: [...english(row.tiers).matchAll(/(\d+)%/g)].map((match) =>
           Number(match[1]),
