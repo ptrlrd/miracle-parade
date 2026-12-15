@@ -919,7 +919,10 @@
     },
     "shownInEnglish": "Se muestra en inglés hasta que se traduzca.",
     "npc": "PNJ",
-    "seeAllLiving": "Ver los {count} {group, select, fish {peces} bug {insectos} critter {animales} other {recolectables}} de {place}"
+    "seeAllLiving": "Ver los {count} {group, select, fish {peces} bug {insectos} critter {animales} other {recolectables}} de {place}",
+    "poolPulls": "Lo que puedes obtener",
+    "poolExchange": "Mostrador de canje",
+    "everyPool": "Todos los grupos en la tabla de datos"
   },
   "plate": {
     "found": "Encontrado",

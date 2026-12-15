@@ -14,6 +14,11 @@ const GRID: Record<string, string> = {
   permanent: "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4",
 };
 
+export async function showcasesEveryBanner(): Promise<boolean> {
+  const banners = await listEntities("banner");
+  return banners.length > 0 && banners.every((banner) => banner.icon && SHOWN_STATUSES.includes(banner.status));
+}
+
 export async function BannerShowcase() {
   const [t, locale, banners] = await Promise.all([
     getTranslations(),

@@ -911,7 +911,7 @@ const banners: DirectoryDef<Banner> = {
       BANNER_STATUSES.indexOf(banner.status) * CATALOG_SPAN + banner.catalogNo,
   },
   sorts: [],
-  plate: [{ left: ["status"] }, { left: ["cost"] }],
+  plate: [{ left: ["cost"] }],
   preview: { tags: ["status"], facts: ["cost"] },
   columns: [
     { field: "status", stack: true },

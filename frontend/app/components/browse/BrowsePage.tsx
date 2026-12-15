@@ -52,9 +52,10 @@ const LISTED = 100;
 export interface BrowsePageProps {
   segment: RouteSegment;
   showcase?: ReactNode;
+  showcaseOnly?: boolean;
 }
 
-export async function BrowsePage({ segment, showcase }: BrowsePageProps) {
+export async function BrowsePage({ segment, showcase, showcaseOnly = false }: BrowsePageProps) {
   const [t, locale, data] = await Promise.all([
     getTranslations(),
     getLocale() as Promise<Locale>,
@@ -90,6 +91,7 @@ export async function BrowsePage({ segment, showcase }: BrowsePageProps) {
         title={t(sectionTitleKey(segment))}
         intro={t(`browse.directories.${segment}.intro`)}
         showcase={showcase}
+        showcaseOnly={showcaseOnly}
       />
     </>
   );

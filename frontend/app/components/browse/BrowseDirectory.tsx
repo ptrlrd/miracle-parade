@@ -63,6 +63,7 @@ export interface BrowseDirectoryProps extends BrowseData {
   title: string;
   intro: string;
   showcase?: ReactNode;
+  showcaseOnly?: boolean;
 }
 
 const URL_WRITE_DELAY = 250;
@@ -94,6 +95,7 @@ function BrowseView({
   title,
   intro,
   showcase,
+  showcaseOnly = false,
   search,
 }: BrowseDirectoryProps & { search: string }) {
   const bs = useTranslations("browse");
@@ -265,7 +267,7 @@ function BrowseView({
 
         {showcase}
 
-        {compact ? (
+        {showcaseOnly ? null : compact ? (
           <div className="flex justify-end">
             <ViewToggle
               view={state.view}
@@ -407,7 +409,7 @@ function BrowseView({
           </ul>
         )}
 
-        {empty ? (
+        {showcaseOnly ? null : empty ? (
           <div className="panel flex flex-col items-start gap-2 py-6">
             <h2 className="text-subhead">{bs("emptyTitle")}</h2>
             <p>{bs("emptyBody")}</p>

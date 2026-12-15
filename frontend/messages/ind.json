@@ -919,7 +919,10 @@
     },
     "shownInEnglish": "Ditampilkan dalam bahasa Inggris sampai diterjemahkan.",
     "npc": "NPC",
-    "seeAllLiving": "Lihat semua {count} {group, select, fish {ikan} bug {serangga} critter {satwa} other {temuan alam}} di {place}"
+    "seeAllLiving": "Lihat semua {count} {group, select, fish {ikan} bug {serangga} critter {satwa} other {temuan alam}} di {place}",
+    "poolPulls": "Yang bisa kamu dapatkan",
+    "poolExchange": "Konter penukaran",
+    "everyPool": "Semua pool di tabel data"
   },
   "plate": {
     "found": "Ditemukan",

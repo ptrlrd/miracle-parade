@@ -919,7 +919,10 @@
     },
     "shownInEnglish": "Exibido em inglês até ser traduzido.",
     "npc": "NPC",
-    "seeAllLiving": "Ver todos os {count} {group, select, fish {peixes} bug {insetos} critter {animais} other {itens de coleta}} de {place}"
+    "seeAllLiving": "Ver todos os {count} {group, select, fish {peixes} bug {insetos} critter {animais} other {itens de coleta}} de {place}",
+    "poolPulls": "O que você pode tirar",
+    "poolExchange": "Balcão de troca",
+    "everyPool": "Todos os grupos na tabela de dados"
   },
   "plate": {
     "found": "Encontrado",

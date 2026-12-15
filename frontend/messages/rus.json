@@ -919,7 +919,10 @@
     },
     "shownInEnglish": "Показано на английском, пока нет перевода.",
     "npc": "NPC",
-    "seeAllLiving": "{place}: все {group, select, fish {рыбы} bug {насекомые} critter {животные} other {материалы для сбора}} ({count})"
+    "seeAllLiving": "{place}: все {group, select, fish {рыбы} bug {насекомые} critter {животные} other {материалы для сбора}} ({count})",
+    "poolPulls": "Что можно получить",
+    "poolExchange": "Пункт обмена",
+    "everyPool": "Все пулы в таблице данных"
   },
   "plate": {
     "found": "Найдено",

@@ -919,7 +919,10 @@
     },
     "shownInEnglish": "Çevrilene kadar İngilizce gösteriliyor.",
     "npc": "NPC",
-    "seeAllLiving": "{place} üzerindeki {count} {group, select, fish {balığın} bug {böceğin} critter {hayvanın} other {toplanan malzemenin}} tümünü gör"
+    "seeAllLiving": "{place} üzerindeki {count} {group, select, fish {balığın} bug {böceğin} critter {hayvanın} other {toplanan malzemenin}} tümünü gör",
+    "poolPulls": "Çekebileceklerin",
+    "poolExchange": "Takas tezgâhı",
+    "everyPool": "Veri tablosundaki tüm havuzlar"
   },
   "plate": {
     "found": "Bulundu",

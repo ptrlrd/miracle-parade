@@ -1099,7 +1099,10 @@
     },
     "shownInEnglish": "まだ翻訳されていないため、英語で表示しています。",
     "npc": "NPC",
-    "seeAllLiving": "{place}の{group, select, fish {魚} bug {虫} critter {動物} other {採集物}}を全{count}件見る"
+    "seeAllLiving": "{place}の{group, select, fish {魚} bug {虫} critter {動物} other {採集物}}を全{count}件見る",
+    "poolPulls": "排出される内容",
+    "poolExchange": "交換所",
+    "everyPool": "データ表ですべてのラインナップを見る"
   },
   "plate": {
     "found": "発見済み",

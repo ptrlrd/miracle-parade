@@ -919,7 +919,10 @@
     },
     "shownInEnglish": "Hiển thị bằng tiếng Anh cho đến khi được dịch.",
     "npc": "NPC",
-    "seeAllLiving": "Xem tất cả {count} {group, select, fish {loài cá} bug {loài côn trùng} critter {loài động vật} other {vật thu thập}} trên {place}"
+    "seeAllLiving": "Xem tất cả {count} {group, select, fish {loài cá} bug {loài côn trùng} critter {loài động vật} other {vật thu thập}} trên {place}",
+    "poolPulls": "Những gì bạn có thể nhận",
+    "poolExchange": "Quầy đổi",
+    "everyPool": "Mọi vòng quay trong bảng dữ liệu"
   },
   "plate": {
     "found": "Đã tìm thấy",

@@ -919,7 +919,10 @@
     },
     "shownInEnglish": "Mostrato in inglese finché non viene tradotto.",
     "npc": "PNG",
-    "seeAllLiving": "Vedi tutti i {count} {group, select, fish {pesci} bug {insetti} critter {animali} other {materiali raccoglibili}} di {place}"
+    "seeAllLiving": "Vedi tutti i {count} {group, select, fish {pesci} bug {insetti} critter {animali} other {materiali raccoglibili}} di {place}",
+    "poolPulls": "Cosa puoi ottenere",
+    "poolExchange": "Banco degli scambi",
+    "everyPool": "Tutti i gruppi nella tabella dati"
   },
   "plate": {
     "found": "Trovato",

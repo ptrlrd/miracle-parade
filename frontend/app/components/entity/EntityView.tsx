@@ -364,6 +364,16 @@ const RELATION_TONE: Record<Exclude<BacklinkRelation, "partOf">, LeafTone> = {
   cookedWith: "gallery",
 };
 
+function tryOnFallback(pieces: readonly Entity[], label: string): ReactNode {
+  const shown = pieces.filter((piece) => piece.icon).slice(0, 4);
+  if (shown.length === 0) return null;
+  return (
+    <div className="infobox-pic section-clothing grid place-items-center p-4 sm:p-6">
+      <SetCollage pieces={shown} label={label} />
+    </div>
+  );
+}
+
 const BLUEPRINT_PIECE_KINDS: ReadonlySet<string> = new Set(["furniture", "forage", "crop"]);
 
 export async function EntityView({ entity }: { entity: Entity }) {
@@ -1064,7 +1074,13 @@ export async function EntityView({ entity }: { entity: Entity }) {
           id: "try-on",
           title: t("studio.tryOn"),
           tone: "starsea-call",
-          body: <SetTryOn setSlug={entity.slug} label={t("studio.stageLabel")} />,
+          body: (
+            <SetTryOn
+              setSlug={entity.slug}
+              label={t("studio.stageLabel")}
+              fallback={tryOnFallback(featured.filter((piece) => piece.kind === "clothing"), name)}
+            />
+          ),
         });
       }
       if (parts.length > 0) {
@@ -1075,15 +1091,13 @@ export async function EntityView({ entity }: { entity: Entity }) {
           const shown = shownTable(section.columns, section.rows, locale as Locale, (id) =>
             byId.get(id),
           );
+          const role = section.id.startsWith("exchange-") ? "exchange" : section.id.startsWith("pool-") ? "pool" : null;
           sections.push({
             id: section.id,
-            title: localize(section.title, locale),
+            title: role ? t(role === "pool" ? "detail.poolPulls" : "detail.poolExchange") : localize(section.title, locale),
             tone: "starsea-call",
             body: (
               <>
-                <p className="mb-2 text-fine font-bold text-muted tabular-nums">
-                  {t("data.rows", { count: section.rows.length })}
-                </p>
                 <DataSectionTable
                   columns={shown.columns}
                   rows={shown.rows}
@@ -1092,8 +1106,8 @@ export async function EntityView({ entity }: { entity: Entity }) {
                 {at === parts.length - 1 &&
                   fullTables.map((table) => (
                     <p key={table} className="mt-3 text-small">
-                      <Link href={`/data/${table}`} className="link font-extrabold">
-                        {t("data.seeTable")}
+                      <Link href={`/data/${table}`} className="link inline-flex min-h-11 items-center font-extrabold">
+                        {t("detail.everyPool")}
                       </Link>
                     </p>
                   ))}
@@ -1122,6 +1136,18 @@ export async function EntityView({ entity }: { entity: Entity }) {
         </Link>
       );
       hasUnknown = !meetsOnly && isUnknown(entity.unlock);
+      if (entity.icon) {
+        infoArt = (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={entity.icon}
+            alt={name}
+            loading="eager"
+            decoding="async"
+            className="aspect-video w-full rounded-ctl object-cover"
+          />
+        );
+      }
       if (entity.type !== "other") chips.push(<Tag key="isletType">{type}</Tag>);
       if (entity.galaxy) chips.push(<Tag key="galaxy">{t(`galaxy.${entity.galaxy}`)}</Tag>);
       lead.push(
@@ -1147,7 +1173,22 @@ export async function EntityView({ entity }: { entity: Entity }) {
               ? []
               : [{ label: t("browse.labels.unlock"), value: <LocalizedField field={entity.unlock} /> }]),
             ...(entity.tiers
-              ? [{ label: t("voyage.tiers"), value: localize(entity.tiers, locale) }]
+              ? [
+                  {
+                    label: t("voyage.tiers"),
+                    value: (
+                      <ul>
+                        {localize(entity.tiers, locale)
+                          .split(/\s*·\s*/)
+                          .map((tier) => (
+                            <li key={tier} className="whitespace-nowrap tabular-nums">
+                              {tier}
+                            </li>
+                          ))}
+                      </ul>
+                    ),
+                  },
+                ]
               : []),
             ...added,
           ],
@@ -1173,7 +1214,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
         sections.push({
           id: "specialties",
           title: t("voyage.specialties"),
-          tone: "islets",
+          tone: "gallery",
           body: <RelRow entities={specialties} />,
         });
       }
@@ -1210,7 +1251,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
           id: "try-on",
           title: t("studio.tryOn"),
           tone: KIND_SEGMENT[entity.kind],
-          body: <SetTryOn setSlug={entity.slug} label={t("studio.stageLabel")} />,
+          body: <SetTryOn setSlug={entity.slug} label={t("studio.stageLabel")} fallback={tryOnFallback(pieces, name)} />,
         });
       }
       break;

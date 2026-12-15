@@ -919,7 +919,10 @@
     },
     "shownInEnglish": "Auf Englisch angezeigt, bis es übersetzt ist.",
     "npc": "NPC",
-    "seeAllLiving": "Alle {count} {group, select, fish {Fische} bug {Insekten} critter {Tiere} other {Sammelobjekte}} auf {place} ansehen"
+    "seeAllLiving": "Alle {count} {group, select, fish {Fische} bug {Insekten} critter {Tiere} other {Sammelobjekte}} auf {place} ansehen",
+    "poolPulls": "Was du ziehen kannst",
+    "poolExchange": "Tauschschalter",
+    "everyPool": "Alle Pools in der Datentabelle"
   },
   "plate": {
     "found": "Gefunden",

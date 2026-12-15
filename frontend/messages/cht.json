@@ -919,7 +919,10 @@
     },
     "shownInEnglish": "尚未翻譯，暫以英文顯示。",
     "npc": "NPC",
-    "seeAllLiving": "查看{place}上的全部{count}種{group, select, fish {魚} bug {昆蟲} critter {動物} other {採摘素材}}"
+    "seeAllLiving": "查看{place}上的全部{count}種{group, select, fish {魚} bug {昆蟲} critter {動物} other {採摘素材}}",
+    "poolPulls": "可抽取內容",
+    "poolExchange": "兌換處",
+    "everyPool": "在資料表中查看所有獎池"
   },
   "plate": {
     "found": "已找到",

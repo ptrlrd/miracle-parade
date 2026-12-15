@@ -919,7 +919,10 @@
     },
     "shownInEnglish": "แสดงเป็นภาษาอังกฤษจนกว่าจะมีการแปล",
     "npc": "NPC",
-    "seeAllLiving": "ดู{group, select, fish {ปลา} bug {แมลง} critter {สัตว์} other {วัสดุที่เก็บได้}}ทั้ง {count} รายการบน{place}"
+    "seeAllLiving": "ดู{group, select, fish {ปลา} bug {แมลง} critter {สัตว์} other {วัสดุที่เก็บได้}}ทั้ง {count} รายการบน{place}",
+    "poolPulls": "สิ่งที่สุ่มได้",
+    "poolExchange": "จุดแลกเปลี่ยน",
+    "everyPool": "ตู้สุ่มทั้งหมดในตารางข้อมูล"
   },
   "plate": {
     "found": "พบแล้ว",

@@ -919,7 +919,10 @@
     },
     "shownInEnglish": "Affiché en anglais en attendant une traduction.",
     "npc": "PNJ",
-    "seeAllLiving": "Voir les {count} {group, select, fish {poissons} bug {insectes} critter {animaux} other {ressources de cueillette}} de {place}"
+    "seeAllLiving": "Voir les {count} {group, select, fish {poissons} bug {insectes} critter {animaux} other {ressources de cueillette}} de {place}",
+    "poolPulls": "Ce que tu peux obtenir",
+    "poolExchange": "Comptoir d'échange",
+    "everyPool": "Toutes les réserves dans le tableau de données"
   },
   "plate": {
     "found": "Trouvé",

@@ -1167,7 +1167,10 @@
     },
     "shownInEnglish": "Shown in English until it is translated.",
     "npc": "NPC",
-    "seeAllLiving": "See all {count} {group, select, fish {fish} bug {bugs} critter {animals} other {forageables}} on {place}"
+    "seeAllLiving": "See all {count} {group, select, fish {fish} bug {bugs} critter {animals} other {forageables}} on {place}",
+    "poolPulls": "What you can pull",
+    "poolExchange": "Exchange counter",
+    "everyPool": "Every pool in the data table"
   },
   "plate": {
     "found": "Found",
