@@ -2175,7 +2175,10 @@
     "count": "{count, plural, one {# objeto} other {# objetos}}",
     "noMatch": "No hay coincidencias. Revisa la ortografía o prueba con un nombre más corto.",
     "showMore": "Mostrar {count} más",
-    "bestNote": "Los cinco objetos con el precio de venta base más alto de cada categoría. Las criaturas se ordenan por su precio con una estrella."
+    "bestNote": "Los cinco objetos con el precio de venta base más alto de cada categoría. Las criaturas se ordenan por su precio con una estrella.",
+    "noMatchIn": "Nada coincide en {category}. La búsqueda solo mira en esa categoría.",
+    "searchAll": "Buscar en todo",
+    "listAtRate": "precios de cultivos al Mercado verde {percent} %"
   },
   "crafting": {
     "title": "Calculadora de fabricación",

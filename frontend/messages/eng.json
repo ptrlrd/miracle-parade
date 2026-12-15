@@ -2423,7 +2423,10 @@
     "count": "{count, plural, one {# item} other {# items}}",
     "noMatch": "Nothing matches. Check the spelling or try a shorter name.",
     "showMore": "Show {count} more",
-    "bestNote": "The five items with the highest base sell price in each category. Creatures are ranked by their one-star price."
+    "bestNote": "The five items with the highest base sell price in each category. Creatures are ranked by their one-star price.",
+    "noMatchIn": "Nothing in {category} matches. The search only looks in that category.",
+    "searchAll": "Search all items",
+    "listAtRate": "crop prices at Greenmarket {percent}%"
   },
   "crafting": {
     "title": "Crafting calculator",

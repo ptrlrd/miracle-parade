@@ -2175,7 +2175,10 @@
     "count": "{count, plural, other {# vật phẩm}}",
     "noMatch": "Không có gì khớp. Hãy kiểm tra chính tả hoặc thử tên ngắn hơn.",
     "showMore": "Xem thêm {count}",
-    "bestNote": "Năm vật phẩm có giá bán gốc cao nhất trong mỗi danh mục. Sinh vật được xếp hạng theo giá một sao."
+    "bestNote": "Năm vật phẩm có giá bán gốc cao nhất trong mỗi danh mục. Sinh vật được xếp hạng theo giá một sao.",
+    "noMatchIn": "Không có kết quả trong {category}. Tìm kiếm chỉ xem trong mục này.",
+    "searchAll": "Tìm tất cả vật phẩm",
+    "listAtRate": "giá cây trồng theo Chợ Xanh {percent}%"
   },
   "crafting": {
     "title": "Tính nguyên liệu chế tạo",

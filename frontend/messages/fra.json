@@ -2175,7 +2175,10 @@
     "count": "{count, plural, one {# objet} other {# objets}}",
     "noMatch": "Aucun résultat. Vérifie l'orthographe ou essaie un nom plus court.",
     "showMore": "Afficher {count} de plus",
-    "bestNote": "Les cinq objets au prix de vente de base le plus élevé dans chaque catégorie. Les créatures sont classées d'après leur prix à une étoile."
+    "bestNote": "Les cinq objets au prix de vente de base le plus élevé dans chaque catégorie. Les créatures sont classées d'après leur prix à une étoile.",
+    "noMatchIn": "Aucun résultat dans {category}. La recherche ne regarde que dans cette catégorie.",
+    "searchAll": "Chercher dans tout",
+    "listAtRate": "prix des cultures à la Bourse verte {percent} %"
   },
   "crafting": {
     "title": "Calculateur de fabrication",

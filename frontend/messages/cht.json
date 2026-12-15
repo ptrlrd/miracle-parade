@@ -2175,7 +2175,10 @@
     "count": "{count, plural, other {# 件物品}}",
     "noMatch": "沒有符合的項目。檢查一下拼字，或試試更短的名稱。",
     "showMore": "再顯示 {count} 件",
-    "bestNote": "每個分類中基礎售價最高的五件物品。生物依一星售價排名。"
+    "bestNote": "每個分類中基礎售價最高的五件物品。生物依一星售價排名。",
+    "noMatchIn": "「{category}」中沒有符合的內容。搜尋只在這個類別裡查找。",
+    "searchAll": "搜尋全部物品",
+    "listAtRate": "作物價格按農市 {percent}% 計算"
   },
   "crafting": {
     "title": "製作計算機",

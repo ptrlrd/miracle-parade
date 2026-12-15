@@ -2175,7 +2175,10 @@
     "count": "{count, plural, other {# item}}",
     "noMatch": "Tidak ada yang cocok. Periksa ejaannya atau coba nama yang lebih pendek.",
     "showMore": "Tampilkan {count} lagi",
-    "bestNote": "Lima item dengan harga jual dasar tertinggi di setiap kategori. Hewan diurutkan menurut harga bintang satunya."
+    "bestNote": "Lima item dengan harga jual dasar tertinggi di setiap kategori. Hewan diurutkan menurut harga bintang satunya.",
+    "noMatchIn": "Tidak ada yang cocok di {category}. Pencarian hanya melihat kategori itu.",
+    "searchAll": "Cari semua barang",
+    "listAtRate": "harga tanaman pada Greenmarket {percent}%"
   },
   "crafting": {
     "title": "Kalkulator kreasi",

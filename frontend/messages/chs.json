@@ -2175,7 +2175,10 @@
     "count": "{count, plural, other {# 件物品}}",
     "noMatch": "没有匹配的内容。检查一下拼写，或者试试更短的名称。",
     "showMore": "再显示 {count} 件",
-    "bestNote": "每个分类中基础售价最高的五件物品。生物按一星售价排名。"
+    "bestNote": "每个分类中基础售价最高的五件物品。生物按一星售价排名。",
+    "noMatchIn": "“{category}”中没有匹配的内容。搜索只在这个类别里查找。",
+    "searchAll": "搜索全部物品",
+    "listAtRate": "作物价格按菜市 {percent}% 计算"
   },
   "crafting": {
     "title": "制作计算器",

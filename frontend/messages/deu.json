@@ -2175,7 +2175,10 @@
     "count": "{count, plural, one {# Gegenstand} other {# Gegenstände}}",
     "noMatch": "Keine Treffer. Prüfe die Schreibweise oder versuch es mit einem kürzeren Namen.",
     "showMore": "{count} weitere anzeigen",
-    "bestNote": "Die fünf Gegenstände mit dem höchsten Grundverkaufspreis in jeder Kategorie. Lebewesen sind nach ihrem Ein-Stern-Preis sortiert."
+    "bestNote": "Die fünf Gegenstände mit dem höchsten Grundverkaufspreis in jeder Kategorie. Lebewesen sind nach ihrem Ein-Stern-Preis sortiert.",
+    "noMatchIn": "Keine Treffer in {category}. Die Suche schaut nur in dieser Kategorie.",
+    "searchAll": "Alles durchsuchen",
+    "listAtRate": "Feldfrüchte zum Bauernmarkt-Kurs {percent} %"
   },
   "crafting": {
     "title": "Herstellungsrechner",

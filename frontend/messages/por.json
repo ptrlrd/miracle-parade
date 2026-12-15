@@ -2175,7 +2175,10 @@
     "count": "{count, plural, one {# item} other {# itens}}",
     "noMatch": "Nada encontrado. Confira a grafia ou tente um nome mais curto.",
     "showMore": "Mostrar mais {count}",
-    "bestNote": "Os cinco itens com o maior preço de venda base em cada categoria. As criaturas são ordenadas pelo preço com uma estrela."
+    "bestNote": "Os cinco itens com o maior preço de venda base em cada categoria. As criaturas são ordenadas pelo preço com uma estrela.",
+    "noMatchIn": "Nada corresponde em {category}. A busca só olha nessa categoria.",
+    "searchAll": "Buscar em tudo",
+    "listAtRate": "preços de cultivos na Feira Verde {percent}%"
   },
   "crafting": {
     "title": "Calculadora de fabricação",

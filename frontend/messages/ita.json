@@ -2175,7 +2175,10 @@
     "count": "{count, plural, one {# oggetto} other {# oggetti}}",
     "noMatch": "Nessun risultato. Controlla l'ortografia o prova un nome più corto.",
     "showMore": "Mostra altri {count}",
-    "bestNote": "I cinque oggetti con il prezzo di vendita base più alto in ogni categoria. Le creature sono ordinate in base al prezzo a una stella."
+    "bestNote": "I cinque oggetti con il prezzo di vendita base più alto in ogni categoria. Le creature sono ordinate in base al prezzo a una stella.",
+    "noMatchIn": "Nessun risultato in {category}. La ricerca guarda solo in quella categoria.",
+    "searchAll": "Cerca in tutto",
+    "listAtRate": "prezzi delle colture al Mercato giornaliero {percent}%"
   },
   "crafting": {
     "title": "Calcolatore di creazione",

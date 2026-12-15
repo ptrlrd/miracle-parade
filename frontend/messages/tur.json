@@ -2175,7 +2175,10 @@
     "count": "{count, plural, other {# eşya}}",
     "noMatch": "Eşleşen bir şey yok. Yazımı kontrol et veya daha kısa bir ad dene.",
     "showMore": "{count} tane daha göster",
-    "bestNote": "Her kategoride taban satış fiyatı en yüksek beş eşya. Canlılar tek yıldızlı fiyatlarına göre sıralanır."
+    "bestNote": "Her kategoride taban satış fiyatı en yüksek beş eşya. Canlılar tek yıldızlı fiyatlarına göre sıralanır.",
+    "noMatchIn": "{category} içinde eşleşen yok. Arama yalnızca bu kategoride bakıyor.",
+    "searchAll": "Tüm eşyalarda ara",
+    "listAtRate": "ürün fiyatları Organik Pazar %{percent}"
   },
   "crafting": {
     "title": "Üretim hesaplayıcı",
