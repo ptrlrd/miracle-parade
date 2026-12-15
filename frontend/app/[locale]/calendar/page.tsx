@@ -14,6 +14,9 @@ import { pageMetadata } from "@/lib/seo";
 import { today } from "@/lib/today";
 import { PageData } from "@/app/components/server/PageData";
 import { TitleMark } from "@/app/components/icons/ArtMark";
+import { SeasonalCreatures, type SeasonalCreature } from "@/app/components/calendar/SeasonalCreatures";
+import { seasonForMonth } from "@/app/components/home/today";
+import { cn } from "@/lib/cn";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations();
@@ -56,16 +59,62 @@ export default async function CalendarPage() {
   const born = (neighbors as Neighbor[])
     .filter((n) => n.birthday.value)
     .sort((a, b) => a.birthday.value!.day - b.birthday.value!.day);
+  const [, thisMonth, thisDay] = date.split("-").map(Number);
+  const thisYear = Number(date.slice(0, 4));
+  const dayKey = (month: number, dayOf: number) => month * 100 + dayOf;
+  const byDate = [...born].sort(
+    (a, b) =>
+      dayKey(a.birthday.value!.month, a.birthday.value!.day) -
+      dayKey(b.birthday.value!.month, b.birthday.value!.day),
+  );
+  const nextBorn =
+    byDate.find(
+      (n) => dayKey(n.birthday.value!.month, n.birthday.value!.day) >= dayKey(thisMonth, thisDay),
+    ) ?? byDate[0];
+  const nextKey = nextBorn ? dayKey(nextBorn.birthday.value!.month, nextBorn.birthday.value!.day) : -1;
+  const isToday = nextKey === dayKey(thisMonth, thisDay);
   const seasonal = (critters as Critter[])
     .map((critter) => ({ critter, seasons: limitedSeasons(critter) }))
     .filter((row): row is { critter: Critter; seasons: Season[] } => row.seasons !== null);
 
   const monthName = (month: number) =>
     format.dateTime(new Date(Date.UTC(2024, month - 1, 1)), { month: "long", timeZone: "UTC" });
-  const day = (iso: string) =>
-    format.dateTime(new Date(`${iso}Z`), { dateStyle: "medium", timeZone: "UTC" });
+  const datesInOrder = () => {
+    let shownYear = thisYear;
+    return (iso: string) => {
+      const when = new Date(`${iso}Z`);
+      const year = when.getUTCFullYear();
+      const changed = year !== shownYear;
+      shownYear = year;
+      return format.dateTime(when, {
+        month: "short",
+        day: "numeric",
+        ...(changed ? { year: "numeric" } : {}),
+        timeZone: "UTC",
+      });
+    };
+  };
+  const seasonRows = (calendar?.seasons ?? []).filter((row) => at(row.end) >= now);
+  const seasonDay = datesInOrder();
+  const currentSeason: Season =
+    (calendar?.seasons ?? []).find((row) => isNow(row))?.season ?? seasonForMonth(thisMonth);
+  const bySeason = Object.fromEntries(
+    SEASONS.map((season) => [
+      season,
+      seasonal
+        .filter((row) => row.seasons.includes(season))
+        .map(
+          ({ critter }): SeasonalCreature => ({
+            id: critter.id,
+            name: localize(critter.name, locale),
+            href: entityHref(critter),
+            art: artSource(critter),
+          }),
+        ),
+    ]),
+  ) as Record<Season, SeasonalCreature[]>;
 
-  const marketTable = (rows: typeof market) => (
+  const marketTable = (rows: typeof market, day = datesInOrder()) => (
     <div className="overflow-x-auto rounded-ctl">
       <table className="wiki-table">
         <thead>
@@ -118,7 +167,10 @@ export default async function CalendarPage() {
             {MONTHS.map((month) => {
               const people = born.filter((n) => n.birthday.value!.month === month);
               return (
-                <li key={month} className="panel flex flex-col gap-2">
+                <li
+                  key={month}
+                  className={cn("panel flex flex-col gap-2", people.length === 0 && "max-sm:hidden")}
+                >
                   <h3>{monthName(month)}</h3>
                   {people.length === 0 ? (
                     <p className="text-small text-muted">{t("calendar.noBirthdays")}</p>
@@ -127,9 +179,16 @@ export default async function CalendarPage() {
                       {people.map((n) => (
                         <li key={n.id} className="flex items-center gap-2.5">
                           <IconTile entity={artSource(n)} size="sm" />
-                          <Link href={entityHref(n)} className="link min-w-0 font-bold break-words">
-                            {localize(n.name, locale)}
-                          </Link>
+                          <span className="min-w-0">
+                            <Link href={entityHref(n)} className="link font-bold break-words">
+                              {localize(n.name, locale)}
+                            </Link>
+                            {dayKey(month, n.birthday.value!.day) === nextKey && (
+                              <span className="ml-1.5 inline-flex items-center rounded-full bg-note px-2 text-fine leading-5 font-extrabold whitespace-nowrap text-ink">
+                                {isToday ? t("calendar.birthdayToday") : t("calendar.nextBirthday")}
+                              </span>
+                            )}
+                          </span>
                           <span className="ml-auto text-small font-bold whitespace-nowrap text-muted">
                             {format.dateTime(
                               new Date(Date.UTC(2024, month - 1, n.birthday.value!.day)),
@@ -150,10 +209,10 @@ export default async function CalendarPage() {
           <LeafHeading
             id="seasons-heading"
             title={t("calendar.seasons")}
-            tone="starsea"
+            tone="action"
             variant="article"
           />
-          {calendar && calendar.seasons.length > 0 ? (
+          {seasonRows.length > 0 ? (
             <>
               <p className="mb-3 max-w-measure">{t("calendar.seasonsLead")}</p>
               <div className="overflow-x-auto rounded-ctl">
@@ -166,14 +225,14 @@ export default async function CalendarPage() {
                     </tr>
                   </thead>
                   <tbody>
-                    {calendar.seasons.map((row) => (
+                    {seasonRows.map((row) => (
                       <tr key={row.start} className={isNow(row) ? "[&>*]:bg-note/60" : undefined}>
                         <th scope="row" className="whitespace-nowrap">
                           {t(`season.${row.season}`)}
                           {isNow(row) && nowTag}
                         </th>
-                        <td>{day(row.start)}</td>
-                        <td>{day(row.end)}</td>
+                        <td>{seasonDay(row.start)}</td>
+                        <td>{seasonDay(row.end)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -194,30 +253,7 @@ export default async function CalendarPage() {
             count={seasonal.length}
           />
           <p className="mb-3 max-w-measure">{t("calendar.seasonalLead")}</p>
-          <div className="grid items-start gap-3 md:grid-cols-2">
-            {SEASONS.map((season) => {
-              const rows = seasonal.filter((row) => row.seasons.includes(season));
-              return (
-                <div key={season} className="panel">
-                  <h3 className="mb-2">
-                    {t(`season.${season}`)}{" "}
-                    <span className="text-small font-bold text-muted">{rows.length}</span>
-                  </h3>
-                  {rows.length === 0 && <p className="text-small text-muted">{t("calendar.noneLimited")}</p>}
-                  <ul className="flex flex-wrap gap-x-3 gap-y-1.5">
-                    {rows.map(({ critter }) => (
-                      <li key={critter.id} className="flex items-center gap-1.5">
-                        <IconTile entity={artSource(critter)} size="sm" />
-                        <Link href={entityHref(critter)} className="link text-small font-bold">
-                          {localize(critter.name, locale)}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              );
-            })}
-          </div>
+          <SeasonalCreatures bySeason={bySeason} current={currentSeason} />
         </section>
 
         {market.length > 0 && (
@@ -225,7 +261,7 @@ export default async function CalendarPage() {
             <LeafHeading
               id="market-heading"
               title={t("calendar.market")}
-              tone="recipes"
+              tone="action"
               variant="article"
               count={comingWindows.length}
             />

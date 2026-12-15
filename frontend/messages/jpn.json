@@ -28,7 +28,11 @@
     "noDates": "サンプルデータには季節とマーケットの日程がありません。",
     "now": "いま",
     "pastWindows": "終了した期間（{count}件）",
-    "noneLimited": "この季節だけに出る生き物はいません。"
+    "noneLimited": "この季節だけに出る生き物はいません。",
+    "showAll": "{count}件をすべて表示",
+    "showFewer": "たたむ",
+    "birthdayToday": "今日",
+    "nextBirthday": "次"
   },
   "planet": {
     "setMine": "この星に住んでいる",

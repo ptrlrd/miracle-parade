@@ -28,7 +28,11 @@
     "noDates": "As datas de estações e do mercado não são carregadas com os dados de exemplo.",
     "now": "Agora",
     "pastWindows": "{count, plural, one {# período passado} other {# períodos passados}}",
-    "noneLimited": "Nenhuma criatura é exclusiva desta estação."
+    "noneLimited": "Nenhuma criatura é exclusiva desta estação.",
+    "showAll": "Mostrar todos os {count}",
+    "showFewer": "Mostrar menos",
+    "birthdayToday": "Hoje",
+    "nextBirthday": "O próximo"
   },
   "planet": {
     "setMine": "Este é o meu planeta",

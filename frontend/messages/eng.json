@@ -28,7 +28,11 @@
     "noDates": "Season and market dates are not loaded on sample data.",
     "now": "Now",
     "pastWindows": "{count, plural, one {# past window} other {# past windows}}",
-    "noneLimited": "No creatures are limited to this season."
+    "noneLimited": "No creatures are limited to this season.",
+    "showAll": "Show all {count}",
+    "showFewer": "Show fewer",
+    "birthdayToday": "Today",
+    "nextBirthday": "Next"
   },
   "planet": {
     "setMine": "This is my planet",

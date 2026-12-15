@@ -28,7 +28,11 @@
     "noDates": "範例資料中沒有載入季節與行情日期。",
     "now": "目前",
     "pastWindows": "{count} 個已結束的時段",
-    "noneLimited": "沒有只在這個季節出現的生物。"
+    "noneLimited": "沒有只在這個季節出現的生物。",
+    "showAll": "顯示全部 {count} 個",
+    "showFewer": "顯示較少",
+    "birthdayToday": "今天",
+    "nextBirthday": "下一個"
   },
   "planet": {
     "setMine": "這是我的星球",

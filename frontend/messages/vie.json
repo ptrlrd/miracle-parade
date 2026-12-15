@@ -28,7 +28,11 @@
     "noDates": "Dữ liệu mẫu không có ngày của các mùa và các đợt chợ.",
     "now": "Hiện tại",
     "pastWindows": "{count} khoảng đã qua",
-    "noneLimited": "Không có sinh vật nào chỉ xuất hiện trong mùa này."
+    "noneLimited": "Không có sinh vật nào chỉ xuất hiện trong mùa này.",
+    "showAll": "Hiện tất cả {count}",
+    "showFewer": "Thu gọn",
+    "birthdayToday": "Hôm nay",
+    "nextBirthday": "Kế tiếp"
   },
   "planet": {
     "setMine": "Đây là hành tinh của tôi",

@@ -28,7 +28,11 @@
     "noDates": "Las fechas de temporadas y del mercado no se cargan con los datos de muestra.",
     "now": "Ahora",
     "pastWindows": "{count, plural, one {# periodo pasado} other {# periodos pasados}}",
-    "noneLimited": "Ninguna criatura se limita a esta estación."
+    "noneLimited": "Ninguna criatura se limita a esta estación.",
+    "showAll": "Mostrar los {count}",
+    "showFewer": "Mostrar menos",
+    "birthdayToday": "Hoy",
+    "nextBirthday": "El próximo"
   },
   "planet": {
     "setMine": "Este es mi planeta",

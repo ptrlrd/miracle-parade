@@ -28,7 +28,11 @@
     "noDates": "Mit Beispieldaten werden keine Saison- und Marktdaten geladen.",
     "now": "Jetzt",
     "pastWindows": "{count, plural, one {# vergangener Zeitraum} other {# vergangene Zeiträume}}",
-    "noneLimited": "Kein Lebewesen ist auf diese Jahreszeit beschränkt."
+    "noneLimited": "Kein Lebewesen ist auf diese Jahreszeit beschränkt.",
+    "showAll": "Alle {count} zeigen",
+    "showFewer": "Weniger anzeigen",
+    "birthdayToday": "Heute",
+    "nextBirthday": "Als Nächstes"
   },
   "planet": {
     "setMine": "Das ist mein Planet",

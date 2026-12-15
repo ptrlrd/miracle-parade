@@ -28,7 +28,11 @@
     "noDates": "Tanggal musim dan pasar tidak dimuat pada data contoh.",
     "now": "Sekarang",
     "pastWindows": "{count} periode yang sudah lewat",
-    "noneLimited": "Tidak ada makhluk yang hanya muncul di musim ini."
+    "noneLimited": "Tidak ada makhluk yang hanya muncul di musim ini.",
+    "showAll": "Tampilkan semua {count}",
+    "showFewer": "Tampilkan lebih sedikit",
+    "birthdayToday": "Hari ini",
+    "nextBirthday": "Berikutnya"
   },
   "planet": {
     "setMine": "Ini planetku",

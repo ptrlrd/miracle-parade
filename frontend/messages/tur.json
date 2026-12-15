@@ -28,7 +28,11 @@
     "noDates": "Örnek verilerde mevsim ve pazar tarihleri yüklenmez.",
     "now": "Şu an",
     "pastWindows": "{count} geçmiş dönem",
-    "noneLimited": "Yalnızca bu mevsime özgü bir canlı yok."
+    "noneLimited": "Yalnızca bu mevsime özgü bir canlı yok.",
+    "showAll": "{count} sonucun hepsini göster",
+    "showFewer": "Daha az göster",
+    "birthdayToday": "Bugün",
+    "nextBirthday": "Sıradaki"
   },
   "planet": {
     "setMine": "Bu benim gezegenim",
