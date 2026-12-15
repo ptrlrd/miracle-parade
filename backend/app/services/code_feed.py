@@ -1,5 +1,5 @@
 import re
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import httpx
@@ -157,6 +157,8 @@ def merge_feed(
         raise CodesSyncError("the redeem codes table has no codes section")
     today = now.date().isoformat()
     stamp = now.astimezone(UTC).isoformat(timespec="seconds")
+    day_before = (now.astimezone(UTC) - timedelta(days=1)).date().isoformat()
+    ended = f"{day_before}T23:59:59+00:00"
     seen: dict[str, Any] = memory.setdefault("seen", {})
     by_code = {
         str(row.get("code", "")).upper(): row
@@ -204,7 +206,7 @@ def merge_feed(
             continue
         until = row.get("until")
         if not until or str(until) > stamp:
-            row["until"] = known.setdefault("expiredAt", stamp)
+            row["until"] = known.setdefault("expiredAt", ended)
             if not known.get("expiredNotified"):
                 known["expiredNotified"] = today
                 expired.append(code)

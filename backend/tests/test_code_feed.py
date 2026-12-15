@@ -94,7 +94,7 @@ def test_code_that_stops_working_is_marked_expired_once():
     ]
     report = merge_feed(data, memory, feed, NAMES, NOW)
     rows = {r["code"]: r for r in data["sections"][0]["rows"]}
-    assert rows["OLDCODE1"]["until"] == "2026-12-15T12:00:00+00:00"
+    assert rows["OLDCODE1"]["until"] == "2026-12-14T23:59:59+00:00"
     assert rows["KEEPMINE"]["until"] == "2027-01-01T00:00:00+08:00"
     assert "GONEBEFORE" not in rows
     assert report["expired"] == ["OLDCODE1"]
