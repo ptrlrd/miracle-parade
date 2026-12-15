@@ -1964,7 +1964,10 @@
       "map": "Harita"
     },
     "chartNote": "Bölgenin bir yıldız haritası, gerçek bir harita değil: oyun adacıkları her yolculukta rastgele yerleştirir. Üzerinde ne olduğunu görmek için bir adacığa dokun.",
-    "schematic": "Şematik konumlar: adacıklar, oyunun koyduğu yerlere değil, bölge içinde İstasyonunun çevresine aralıklı olarak yerleştirilmiştir."
+    "schematic": "Şematik konumlar: adacıklar, oyunun koyduğu yerlere değil, bölge içinde İstasyonunun çevresine aralıklı olarak yerleştirilmiştir.",
+    "kinds": "Adacık türleri",
+    "viewLabel": "Görünüm",
+    "sameCreatures": "Aynı canlılar {islets} üzerinde de görülür."
   },
   "model": {
     "loading": "3D model yükleniyor…",
@@ -2018,7 +2021,7 @@
     "depth": "Derinlik (kare)",
     "sizeNote": "4. ve 5. seviye evlerin oda boyutları henüz kayıtlı değil. Her odayı kendi evine göre ayarla.",
     "gridLabel": "Kat planı, {w} x {h} kare",
-    "empty": "Bu oda boş. Yerleştirmek için aşağıdan mobilya seç.",
+    "empty": "Bu oda boş. Yerleştirmek için listeden mobilya seç.",
     "hint": "Seçmek için bir parçaya dokun, sonra taşımak için sürükle.",
     "rotate": "Döndür",
     "duplicate": "Bir tane daha ekle",
@@ -2043,7 +2046,16 @@
     "plain": "Sade",
     "rating": "Tahmini Ev Puanlama: {score}",
     "ratingNote": "Yerleştirdiğin parçalara göre bir tahmin. Stil uyumu hesaba katılmaz.",
-    "hint3d": "Taşımak için bir parçayı sürükle. Odayı döndürmek için zemini sürükle."
+    "hint3d": "Taşımak için bir parçayı sürükle. Odayı döndürmek için zemini sürükle.",
+    "custom": "Özel",
+    "roomOptions": "Oda seçenekleri",
+    "categories": "Mobilya kategorileri",
+    "keys": "Klavyeyle: ok tuşları seçili parçayı bir kare taşır, R döndürür, Delete kaldırır.",
+    "moved": "{name} {x}. sütun, {y}. satıra taşındı.",
+    "turned": "{name} döndürüldü.",
+    "removed": "{name} kaldırıldı.",
+    "added": "{name} eklendi.",
+    "seeRoom": "Odayı gör"
   },
   "catch": {
     "title": "Şu an ortada neler var",

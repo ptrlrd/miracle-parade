@@ -1964,7 +1964,10 @@
       "map": "Peta"
     },
     "chartNote": "Peta bintang zona ini, bukan peta sungguhan: game menempatkan Islet secara acak di setiap pelayaran. Ketuk sebuah Islet untuk melihat isinya.",
-    "schematic": "Posisi skematis: Islet disebar di dalam zona di sekitar Stasiun-mu, bukan diletakkan di tempat game menaruhnya."
+    "schematic": "Posisi skematis: Islet disebar di dalam zona di sekitar Stasiun-mu, bukan diletakkan di tempat game menaruhnya.",
+    "kinds": "Jenis pulau",
+    "viewLabel": "Tampilkan sebagai",
+    "sameCreatures": "Hewan yang sama juga muncul di {islets}."
   },
   "model": {
     "loading": "Memuat model 3D…",
@@ -2018,7 +2021,7 @@
     "depth": "Kedalaman dalam petak",
     "sizeNote": "Ukuran ruangan untuk rumah level 4 dan 5 belum tercatat. Atur setiap ruangan agar sesuai dengan rumahmu sendiri.",
     "gridLabel": "Denah, {w} kali {h} petak",
-    "empty": "Ruangan ini kosong. Pilih furnitur di bawah untuk meletakkannya.",
+    "empty": "Ruangan ini kosong. Pilih furnitur dari daftar untuk meletakkannya.",
     "hint": "Ketuk furnitur untuk memilihnya, lalu seret untuk memindahkannya.",
     "rotate": "Putar",
     "duplicate": "Tambah satu lagi",
@@ -2043,7 +2046,16 @@
     "plain": "Polos",
     "rating": "Perkiraan Rating Rumah: {score}",
     "ratingNote": "Perkiraan dari furnitur yang kamu letakkan. Kecocokan gaya tidak dihitung.",
-    "hint3d": "Seret furnitur untuk memindahkannya. Seret lantai untuk memutar ruangan."
+    "hint3d": "Seret furnitur untuk memindahkannya. Seret lantai untuk memutar ruangan.",
+    "custom": "Kustom",
+    "roomOptions": "Opsi ruangan",
+    "categories": "Kategori furnitur",
+    "keys": "Dengan keyboard: tombol panah memindahkan furnitur terpilih satu petak, R memutarnya, dan Delete menghapusnya.",
+    "moved": "{name} dipindah ke kolom {x}, baris {y}.",
+    "turned": "{name} diputar.",
+    "removed": "{name} dihapus.",
+    "added": "{name} ditambahkan.",
+    "seeRoom": "Lihat ruangan"
   },
   "catch": {
     "title": "Yang sedang muncul sekarang",

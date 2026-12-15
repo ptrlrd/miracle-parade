@@ -1964,7 +1964,10 @@
       "map": "Mapa"
     },
     "chartNote": "Una carta estelar de la zona, no un mapa real: el juego coloca los islastros al azar en cada viaje. Toca un islastro para ver qué hay en él.",
-    "schematic": "Posiciones esquemáticas: los islastros están repartidos dentro de la zona alrededor de tu Estación, no colocados donde los pone el juego."
+    "schematic": "Posiciones esquemáticas: los islastros están repartidos dentro de la zona alrededor de tu Estación, no colocados donde los pone el juego.",
+    "kinds": "Tipos de islote",
+    "viewLabel": "Ver como",
+    "sameCreatures": "Las mismas criaturas aparecen en {islets}."
   },
   "model": {
     "loading": "Cargando el modelo 3D…",
@@ -2018,7 +2021,7 @@
     "depth": "Fondo en casillas",
     "sizeNote": "Los tamaños de las habitaciones de las casas de nivel 4 y 5 aún no están registrados. Ajusta cada habitación según tu propia casa.",
     "gridLabel": "Plano, {w} por {h} casillas",
-    "empty": "Esta habitación está vacía. Elige muebles abajo para colocarlos.",
+    "empty": "Esta habitación está vacía. Elige muebles de la lista para colocarlos.",
     "hint": "Toca un mueble para seleccionarlo y luego arrástralo para moverlo.",
     "rotate": "Girar",
     "duplicate": "Añadir otro",
@@ -2043,7 +2046,16 @@
     "plain": "Sin decorar",
     "rating": "Puntuación de la vivienda estimada: {score}",
     "ratingNote": "Una estimación a partir de los muebles que has colocado. La combinación de estilos no se tiene en cuenta.",
-    "hint3d": "Arrastra un mueble para moverlo. Arrastra el suelo para girar la habitación."
+    "hint3d": "Arrastra un mueble para moverlo. Arrastra el suelo para girar la habitación.",
+    "custom": "Personalizada",
+    "roomOptions": "Opciones de la habitación",
+    "categories": "Categorías de muebles",
+    "keys": "Con el teclado: las flechas mueven el mueble seleccionado una casilla, R lo gira y Supr lo quita.",
+    "moved": "{name} movido a la columna {x}, fila {y}.",
+    "turned": "{name} girado.",
+    "removed": "{name} quitado.",
+    "added": "{name} añadido.",
+    "seeRoom": "Ver la habitación"
   },
   "catch": {
     "title": "Qué hay ahora mismo",

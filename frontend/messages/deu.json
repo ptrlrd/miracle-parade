@@ -1964,7 +1964,10 @@
       "map": "Karte"
     },
     "chartNote": "Eine Sternenkarte der Zone, keine echte Karte: Das Spiel verteilt die Sterneninseln bei jeder Reise zufällig. Tippe auf eine Sterneninsel, um zu sehen, was es dort gibt.",
-    "schematic": "Schematische Positionen: Die Sterneninseln sind innerhalb der Zone rund um deine Haltestelle verteilt und liegen nicht dort, wo das Spiel sie platziert."
+    "schematic": "Schematische Positionen: Die Sterneninseln sind innerhalb der Zone rund um deine Haltestelle verteilt und liegen nicht dort, wo das Spiel sie platziert.",
+    "kinds": "Inselarten",
+    "viewLabel": "Anzeigen als",
+    "sameCreatures": "Dieselben Lebewesen tauchen auch auf {islets} auf."
   },
   "model": {
     "loading": "Das 3D-Modell wird geladen …",
@@ -2018,7 +2021,7 @@
     "depth": "Tiefe in Feldern",
     "sizeNote": "Die Zimmergrößen für die Hausstufen 4 und 5 sind noch nicht erfasst. Stelle jedes Zimmer so ein, wie es in deinem Haus ist.",
     "gridLabel": "Grundriss, {w} mal {h} Felder",
-    "empty": "Dieses Zimmer ist leer. Wähle unten Möbel aus, um sie aufzustellen.",
+    "empty": "Dieses Zimmer ist leer. Wähle Möbel aus der Liste, um sie aufzustellen.",
     "hint": "Tippe auf ein Möbelstück, um es auszuwählen, und zieh es dann an seinen Platz.",
     "rotate": "Drehen",
     "duplicate": "Noch eins hinzufügen",
@@ -2043,7 +2046,16 @@
     "plain": "Schlicht",
     "rating": "Geschätzte Hauswertung: {score}",
     "ratingNote": "Eine Schätzung anhand der Möbelstücke, die du aufgestellt hast. Passende Stile werden nicht mitgezählt.",
-    "hint3d": "Zieh ein Möbelstück, um es zu verschieben. Zieh am Boden, um das Zimmer zu drehen."
+    "hint3d": "Zieh ein Möbelstück, um es zu verschieben. Zieh am Boden, um das Zimmer zu drehen.",
+    "custom": "Eigene Maße",
+    "roomOptions": "Zimmeroptionen",
+    "categories": "Möbelkategorien",
+    "keys": "Mit der Tastatur: Pfeiltasten verschieben das gewählte Möbelstück um ein Feld, R dreht es und Entf entfernt es.",
+    "moved": "{name} steht jetzt in Spalte {x}, Reihe {y}.",
+    "turned": "{name} gedreht.",
+    "removed": "{name} entfernt.",
+    "added": "{name} hinzugefügt.",
+    "seeRoom": "Zum Zimmer"
   },
   "catch": {
     "title": "Was gerade unterwegs ist",

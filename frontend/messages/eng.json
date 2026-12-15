@@ -2212,7 +2212,10 @@
       "map": "Map"
     },
     "chartNote": "A star chart of the zone, not a real map: the game places islets at random on every voyage. Tap an islet to see what is on it.",
-    "schematic": "Schematic positions: the islets are spaced out inside the zone around your Station, not placed where the game puts them."
+    "schematic": "Schematic positions: the islets are spaced out inside the zone around your Station, not placed where the game puts them.",
+    "kinds": "Islet kinds",
+    "viewLabel": "Show as",
+    "sameCreatures": "The same creatures show up on {islets}."
   },
   "model": {
     "loading": "Loading the 3D model…",
@@ -2266,7 +2269,7 @@
     "depth": "Depth in tiles",
     "sizeNote": "Room sizes for house levels 4 and 5 are not recorded yet. Set each room to match your own house.",
     "gridLabel": "Floor plan, {w} by {h} tiles",
-    "empty": "This room is empty. Pick furniture below to place it.",
+    "empty": "This room is empty. Add furniture from the list to place it.",
     "hint": "Tap a piece to select it, then drag it to move.",
     "rotate": "Rotate",
     "duplicate": "Add another",
@@ -2291,7 +2294,16 @@
     "plain": "Plain",
     "rating": "Estimated Home Rating: {score}",
     "ratingNote": "An estimate from the pieces you placed. Style matching is not counted.",
-    "hint3d": "Drag a piece to move it. Drag the floor to turn the room."
+    "hint3d": "Drag a piece to move it. Drag the floor to turn the room.",
+    "custom": "Custom",
+    "roomOptions": "Room options",
+    "categories": "Furniture categories",
+    "keys": "With the keyboard: arrow keys move the selected piece one tile, R turns it and Delete removes it.",
+    "moved": "{name} moved to column {x}, row {y}.",
+    "turned": "{name} turned.",
+    "removed": "{name} removed.",
+    "added": "Added {name}.",
+    "seeRoom": "See the room"
   },
   "catch": {
     "title": "What's out right now",

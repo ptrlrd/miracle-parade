@@ -1964,7 +1964,10 @@
       "map": "Carte"
     },
     "chartNote": "Une carte stellaire de la zone, pas une vraie carte : le jeu place les îlots au hasard à chaque voyage. Touche un îlot pour voir ce qui s'y trouve.",
-    "schematic": "Positions schématiques : les îlots sont répartis dans la zone autour de ta Gare, et non placés là où le jeu les met."
+    "schematic": "Positions schématiques : les îlots sont répartis dans la zone autour de ta Gare, et non placés là où le jeu les met.",
+    "kinds": "Types d'îlots",
+    "viewLabel": "Afficher en",
+    "sameCreatures": "Les mêmes créatures apparaissent sur {islets}."
   },
   "model": {
     "loading": "Chargement du modèle 3D…",
@@ -2018,7 +2021,7 @@
     "depth": "Profondeur en cases",
     "sizeNote": "Les tailles des pièces des maisons de niveau 4 et 5 ne sont pas encore répertoriées. Règle chaque pièce d'après ta propre maison.",
     "gridLabel": "Plan de la pièce, {w} sur {h} cases",
-    "empty": "Cette pièce est vide. Choisis un meuble ci-dessous pour le placer.",
+    "empty": "Cette pièce est vide. Choisis un meuble dans la liste pour le placer.",
     "hint": "Touche un meuble pour le sélectionner, puis fais-le glisser pour le déplacer.",
     "rotate": "Pivoter",
     "duplicate": "En ajouter un autre",
@@ -2043,7 +2046,16 @@
     "plain": "Neutre",
     "rating": "Note de maison estimée : {score}",
     "ratingNote": "Une estimation à partir des meubles que tu as placés. L’harmonie des styles ne compte pas.",
-    "hint3d": "Fais glisser un meuble pour le déplacer. Fais glisser le sol pour faire tourner la pièce."
+    "hint3d": "Fais glisser un meuble pour le déplacer. Fais glisser le sol pour faire tourner la pièce.",
+    "custom": "Personnalisé",
+    "roomOptions": "Options de la pièce",
+    "categories": "Catégories de meubles",
+    "keys": "Au clavier : les flèches déplacent le meuble sélectionné d'une case, R le fait pivoter et Suppr le retire.",
+    "moved": "{name} déplacé en colonne {x}, ligne {y}.",
+    "turned": "{name} pivoté.",
+    "removed": "{name} retiré.",
+    "added": "{name} ajouté.",
+    "seeRoom": "Voir la pièce"
   },
   "catch": {
     "title": "De sortie en ce moment",

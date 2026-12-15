@@ -1964,7 +1964,10 @@
       "map": "Mappa"
     },
     "chartNote": "Una carta stellare della zona, non una vera mappa: a ogni viaggio il gioco dispone le Isolette a caso. Tocca un'Isoletta per vedere cosa c'è.",
-    "schematic": "Posizioni schematiche: le Isolette sono distribuite nella zona intorno alla tua Stazione, non dove le colloca il gioco."
+    "schematic": "Posizioni schematiche: le Isolette sono distribuite nella zona intorno alla tua Stazione, non dove le colloca il gioco.",
+    "kinds": "Tipi di isoletta",
+    "viewLabel": "Mostra come",
+    "sameCreatures": "Le stesse creature compaiono anche su {islets}."
   },
   "model": {
     "loading": "Caricamento del modello 3D…",
@@ -2018,7 +2021,7 @@
     "depth": "Profondità in caselle",
     "sizeNote": "Le dimensioni delle stanze per le case di livello 4 e 5 non sono ancora registrate. Imposta ogni stanza in base alla tua casa.",
     "gridLabel": "Pianta, {w} per {h} caselle",
-    "empty": "Questa stanza è vuota. Scegli un mobile qui sotto per posizionarlo.",
+    "empty": "Questa stanza è vuota. Scegli un mobile dall'elenco per posizionarlo.",
     "hint": "Tocca un mobile per selezionarlo, poi trascinalo per spostarlo.",
     "rotate": "Ruota",
     "duplicate": "Aggiungine un altro",
@@ -2043,7 +2046,16 @@
     "plain": "Semplice",
     "rating": "Valutazione della casa stimata: {score}",
     "ratingNote": "Una stima basata sui mobili che hai posizionato. L’abbinamento degli stili non viene conteggiato.",
-    "hint3d": "Trascina un mobile per spostarlo. Trascina il pavimento per ruotare la stanza."
+    "hint3d": "Trascina un mobile per spostarlo. Trascina il pavimento per ruotare la stanza.",
+    "custom": "Personalizzata",
+    "roomOptions": "Opzioni della stanza",
+    "categories": "Categorie di mobili",
+    "keys": "Con la tastiera: le frecce spostano il mobile selezionato di una casella, R lo ruota e Canc lo rimuove.",
+    "moved": "{name} spostato alla colonna {x}, riga {y}.",
+    "turned": "{name} ruotato.",
+    "removed": "{name} rimosso.",
+    "added": "{name} aggiunto.",
+    "seeRoom": "Vedi la stanza"
   },
   "catch": {
     "title": "Cosa c'è in giro adesso",

@@ -1964,7 +1964,10 @@
       "map": "Mapa"
     },
     "chartNote": "Uma carta estelar da zona, não um mapa de verdade: o jogo posiciona as astroilhas ao acaso em cada passeio. Toque em uma astroilha para ver o que há nela.",
-    "schematic": "Posições esquemáticas: as astroilhas estão espaçadas dentro da zona ao redor da sua Estação, não onde o jogo as coloca."
+    "schematic": "Posições esquemáticas: as astroilhas estão espaçadas dentro da zona ao redor da sua Estação, não onde o jogo as coloca.",
+    "kinds": "Tipos de ilhota",
+    "viewLabel": "Ver como",
+    "sameCreatures": "As mesmas criaturas aparecem em {islets}."
   },
   "model": {
     "loading": "Carregando o modelo 3D…",
@@ -2018,7 +2021,7 @@
     "depth": "Profundidade em quadrados",
     "sizeNote": "Os tamanhos dos cômodos das casas de nível 4 e 5 ainda não foram registrados. Ajuste cada cômodo de acordo com a sua casa.",
     "gridLabel": "Planta, {w} por {h} quadrados",
-    "empty": "Este cômodo está vazio. Escolha móveis abaixo para colocá-los.",
+    "empty": "Este cômodo está vazio. Escolha móveis da lista para colocá-los.",
     "hint": "Toque em um móvel para selecioná-lo e depois arraste para mover.",
     "rotate": "Girar",
     "duplicate": "Adicionar outro",
@@ -2043,7 +2046,16 @@
     "plain": "Simples",
     "rating": "Avaliação de Casa estimada: {score}",
     "ratingNote": "Uma estimativa com base nos móveis que você colocou. A combinação de estilos não é considerada.",
-    "hint3d": "Arraste um móvel para movê-lo. Arraste o piso para girar o cômodo."
+    "hint3d": "Arraste um móvel para movê-lo. Arraste o piso para girar o cômodo.",
+    "custom": "Personalizada",
+    "roomOptions": "Opções do cômodo",
+    "categories": "Categorias de móveis",
+    "keys": "Pelo teclado: as setas movem o móvel selecionado um quadrado, R o gira e Delete o remove.",
+    "moved": "{name} movido para a coluna {x}, linha {y}.",
+    "turned": "{name} girado.",
+    "removed": "{name} removido.",
+    "added": "{name} adicionado.",
+    "seeRoom": "Ver o cômodo"
   },
   "catch": {
     "title": "O que aparece agora",

@@ -1964,7 +1964,10 @@
       "map": "Bản đồ"
     },
     "chartNote": "Đây là bản đồ sao của vùng, không phải bản đồ thật: trò chơi đặt các Đảo Sao ngẫu nhiên trong mỗi chuyến du hành. Chạm vào một Đảo Sao để xem trên đó có gì.",
-    "schematic": "Vị trí mang tính sơ đồ: các Đảo Sao được dàn đều trong vùng quanh Nhà Ga của bạn, không đặt đúng nơi trò chơi đặt chúng."
+    "schematic": "Vị trí mang tính sơ đồ: các Đảo Sao được dàn đều trong vùng quanh Nhà Ga của bạn, không đặt đúng nơi trò chơi đặt chúng.",
+    "kinds": "Loại đảo",
+    "viewLabel": "Hiển thị dạng",
+    "sameCreatures": "Các sinh vật giống hệt cũng xuất hiện ở {islets}."
   },
   "model": {
     "loading": "Đang tải mô hình 3D…",
@@ -2018,7 +2021,7 @@
     "depth": "Chiều sâu (ô)",
     "sizeNote": "Kích thước phòng của nhà cấp 4 và 5 chưa được ghi lại. Hãy đặt từng phòng cho khớp với ngôi nhà của bạn.",
     "gridLabel": "Sơ đồ mặt bằng, {w} x {h} ô",
-    "empty": "Phòng này đang trống. Chọn nội thất bên dưới để đặt vào.",
+    "empty": "Phòng này đang trống. Chọn nội thất trong danh sách để đặt vào.",
     "hint": "Chạm vào một món để chọn, rồi kéo để di chuyển.",
     "rotate": "Xoay",
     "duplicate": "Thêm một món nữa",
@@ -2043,7 +2046,16 @@
     "plain": "Để trơn",
     "rating": "Đánh Giá Nhà ước tính: {score}",
     "ratingNote": "Con số ước tính từ những món bạn đã đặt. Chưa tính việc phối hợp phong cách.",
-    "hint3d": "Kéo một món để di chuyển. Kéo sàn để xoay căn phòng."
+    "hint3d": "Kéo một món để di chuyển. Kéo sàn để xoay căn phòng.",
+    "custom": "Tùy chỉnh",
+    "roomOptions": "Tùy chọn phòng",
+    "categories": "Danh mục nội thất",
+    "keys": "Bằng bàn phím: phím mũi tên dời món đang chọn một ô, R để xoay và Delete để gỡ bỏ.",
+    "moved": "Đã dời {name} đến cột {x}, hàng {y}.",
+    "turned": "Đã xoay {name}.",
+    "removed": "Đã gỡ {name}.",
+    "added": "Đã thêm {name}.",
+    "seeRoom": "Xem phòng"
   },
   "catch": {
     "title": "Đang xuất hiện lúc này",
