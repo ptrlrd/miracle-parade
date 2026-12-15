@@ -189,9 +189,9 @@ export default async function StarseaVoyagePage() {
               {t("nav.tools")}
             </Link>
           </p>
-          <div className="mt-1 flex items-center gap-2.5">
+          <div className="mt-1 flex flex-wrap items-center gap-2.5">
             <TitleMark name="boat" />
-            <h1>{t("voyage.title")}</h1>
+            <h1 className="min-w-0">{t("voyage.title")}</h1>
             <Tag>{t("toolsPage.items.voyage.label")}</Tag>
           </div>
           <p className="mt-2 max-w-measure text-small sm:text-base">
