@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ArrowRight, Plus } from "lucide-react";
-import { Badge, Segmented, Select, chipClasses } from "@/app/components/ui";
+import { Badge, Segmented, chipClasses } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { breedingRoutes, pairResults, type BreedingPair } from "@/lib/flower-breeding";
@@ -77,15 +77,69 @@ function Pairing({
   gives: string;
 }) {
   return (
-    <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-      <Flower flower={a} />
-      <Plus className="size-4 flex-none text-muted" strokeWidth={3} aria-hidden />
-      <span className="sr-only">{plus}</span>
-      <Flower flower={b} />
-      <ArrowRight className="size-4 flex-none text-muted" strokeWidth={3} aria-hidden />
-      <span className="sr-only">{gives}</span>
-      <Flower flower={result} />
+    <span className="flex min-w-0 flex-col gap-x-2 gap-y-1 sm:flex-row sm:flex-wrap sm:items-center">
+      <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+        <Flower flower={a} />
+        <Plus className="size-4 flex-none text-muted" strokeWidth={3} aria-hidden />
+        <span className="sr-only">{plus}</span>
+        <Flower flower={b} />
+      </span>
+      <span className="flex min-w-0 items-center gap-x-2">
+        <ArrowRight className="size-4 flex-none text-muted" strokeWidth={3} aria-hidden />
+        <span className="sr-only">{gives}</span>
+        <Flower flower={result} />
+      </span>
     </span>
+  );
+}
+
+function ColorCards({
+  legend,
+  colors,
+  value,
+  onChange,
+  seedTag,
+}: {
+  legend: string;
+  colors: FlowerView[];
+  value: string;
+  onChange: (key: string) => void;
+  seedTag: string;
+}) {
+  return (
+    <fieldset className="min-w-0">
+      <legend className="font-display text-lead font-extrabold">{legend}</legend>
+      <ul className="mt-2 grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-4">
+        {colors.map((color) => {
+          const pressed = color.key === value;
+          return (
+            <li key={color.key} className="min-w-0">
+              <button
+                type="button"
+                aria-pressed={pressed}
+                onClick={() => onChange(pressed ? "" : color.key)}
+                className={cn(
+                  "flex h-full w-full cursor-pointer items-center gap-2 rounded-ctl border-2 px-2 py-1.5 text-left transition-colors duration-150",
+                  pressed
+                    ? "border-action-press bg-action text-action-ink"
+                    : "border-line bg-chip text-ink hover:border-line-strong",
+                )}
+              >
+                <Picture flower={color} className="size-9" />
+                <span className="min-w-0">
+                  <span className="block text-small leading-tight font-extrabold break-words">
+                    {color.short}
+                  </span>
+                  <span className={cn("block text-micro", !pressed && "text-muted")}>
+                    {color.seed ? seedTag : color.tier}
+                  </span>
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </fieldset>
   );
 }
 
@@ -170,39 +224,13 @@ export function FlowerBreeder({ species }: { species: FlowerSpeciesView[] }) {
 
         {mode === "want" ? (
           <>
-            <fieldset className="min-w-0">
-              <legend className="font-display text-lead font-extrabold">{t("targetLabel")}</legend>
-              <ul className="mt-2 grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-4">
-                {current.colors.map((color) => {
-                  const pressed = color.key === target;
-                  return (
-                    <li key={color.key} className="min-w-0">
-                      <button
-                        type="button"
-                        aria-pressed={pressed}
-                        onClick={() => setTarget(pressed ? "" : color.key)}
-                        className={cn(
-                          "flex h-full w-full cursor-pointer items-center gap-2 rounded-ctl border-2 px-2 py-1.5 text-left transition-colors duration-150",
-                          pressed
-                            ? "border-action-press bg-action text-action-ink"
-                            : "border-line bg-chip text-ink hover:border-line-strong",
-                        )}
-                      >
-                        <Picture flower={color} className="size-9" />
-                        <span className="min-w-0">
-                          <span className="block text-small leading-tight font-extrabold break-words">
-                            {color.short}
-                          </span>
-                          <span className={cn("block text-micro", !pressed && "text-muted")}>
-                            {color.seed ? t("seedTag") : color.tier}
-                          </span>
-                        </span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </fieldset>
+            <ColorCards
+              legend={t("targetLabel")}
+              colors={current.colors}
+              value={target}
+              onChange={setTarget}
+              seedTag={t("seedTag")}
+            />
 
             <div aria-live="polite" className="flex flex-col gap-3">
               {!wanted ? (
@@ -228,6 +256,18 @@ export function FlowerBreeder({ species }: { species: FlowerSpeciesView[] }) {
                           {t("recipe", { number: index + 1, total: routes.length })}
                         </h4>
                       )}
+                      {route.seeds.length > 0 && (
+                        <div className="border-b-2 border-dashed border-line pb-3">
+                          <p className="text-fine font-extrabold text-muted">{t("seedsToBuy")}</p>
+                          <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1.5">
+                            {route.seeds.map((key) => (
+                              <li key={key}>
+                                <Flower flower={flower(key)} />
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
                       <ol className="flex flex-col">
                         {route.steps.map((step, at) => (
                           <li
@@ -247,18 +287,6 @@ export function FlowerBreeder({ species }: { species: FlowerSpeciesView[] }) {
                           </li>
                         ))}
                       </ol>
-                      {route.seeds.length > 0 && (
-                        <div>
-                          <p className="text-fine font-extrabold text-muted">{t("seedsToBuy")}</p>
-                          <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1.5">
-                            {route.seeds.map((key) => (
-                              <li key={key}>
-                                <Flower flower={flower(key)} />
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      )}
                       {route.unknown.map((key) => (
                         <p key={key} className="rounded-ctl bg-note px-3 py-2 text-small font-bold">
                           {t("missingParent", { name: flower(key).name })}
@@ -272,25 +300,21 @@ export function FlowerBreeder({ species }: { species: FlowerSpeciesView[] }) {
           </>
         ) : (
           <>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {(
-                [
-                  ["parentA", parentA, setParentA],
-                  ["parentB", parentB, setParentB],
-                ] as const
-              ).map(([label, value, change]) => (
-                <label key={label} className="flex min-w-0 flex-col gap-1 text-small font-bold">
-                  {t(label)}
-                  <Select value={value} onChange={(event) => change(event.target.value)}>
-                    <option value="">{t("pickColor")}</option>
-                    {current.colors.map((color) => (
-                      <option key={color.key} value={color.key}>
-                        {color.name}
-                      </option>
-                    ))}
-                  </Select>
-                </label>
-              ))}
+            <div className="flex flex-col gap-4">
+              <ColorCards
+                legend={t("parentA")}
+                colors={current.colors}
+                value={parentA}
+                onChange={setParentA}
+                seedTag={t("seedTag")}
+              />
+              <ColorCards
+                legend={t("parentB")}
+                colors={current.colors}
+                value={parentB}
+                onChange={setParentB}
+                seedTag={t("seedTag")}
+              />
             </div>
             <div aria-live="polite">
               {!first || !second ? (

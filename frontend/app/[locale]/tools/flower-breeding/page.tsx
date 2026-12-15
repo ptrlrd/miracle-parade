@@ -130,7 +130,7 @@ export default async function FlowerBreedingPage() {
           <LeafHeading
             id="how-breeding-works"
             title={t("flowers.howTitle")}
-            tone="starsea"
+            tone="action"
             variant="article"
           />
           <ul className="max-w-measure list-disc space-y-1 pl-5">
