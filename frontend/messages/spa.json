@@ -25,7 +25,10 @@
     "marketLead": "Los cultivos destacados en cada periodo del mercado.",
     "when": "Cuándo",
     "crops": "Cultivos destacados",
-    "noDates": "Las fechas de temporadas y del mercado no se cargan con los datos de muestra."
+    "noDates": "Las fechas de temporadas y del mercado no se cargan con los datos de muestra.",
+    "now": "Ahora",
+    "pastWindows": "{count, plural, one {# periodo pasado} other {# periodos pasados}}",
+    "noneLimited": "Ninguna criatura se limita a esta estación."
   },
   "planet": {
     "setMine": "Este es mi planeta",

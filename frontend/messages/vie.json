@@ -25,7 +25,10 @@
     "marketLead": "Các loại cây trồng được thu mua trong từng đợt chợ.",
     "when": "Thời gian",
     "crops": "Cây trồng thu mua",
-    "noDates": "Dữ liệu mẫu không có ngày của các mùa và các đợt chợ."
+    "noDates": "Dữ liệu mẫu không có ngày của các mùa và các đợt chợ.",
+    "now": "Hiện tại",
+    "pastWindows": "{count} khoảng đã qua",
+    "noneLimited": "Không có sinh vật nào chỉ xuất hiện trong mùa này."
   },
   "planet": {
     "setMine": "Đây là hành tinh của tôi",

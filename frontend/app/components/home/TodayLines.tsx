@@ -28,6 +28,7 @@ function TodayLine({
   mark,
   label,
   value,
+  note,
   aside,
 }: {
   href: string;
@@ -35,6 +36,7 @@ function TodayLine({
   mark: ReactNode;
   label: string;
   value: ReactNode;
+  note?: ReactNode;
   aside?: ReactNode;
 }) {
   const body = (
@@ -45,6 +47,7 @@ function TodayLine({
         <span className="line-clamp-2 block font-display text-lead font-extrabold break-words group-hover/line:underline">
           {value}
         </span>
+        {note && <span className="mt-0.5 block text-fine text-muted">{note}</span>}
       </span>
       {aside && (
         <span className="max-w-[40%] flex-none text-right text-fine leading-tight font-bold text-muted tabular-nums">
@@ -191,9 +194,10 @@ export function MarketLine() {
       href={crop ? marketItemHref("crops", crop.id, server) : MARKET_PATH}
       mark={<DrawnMark name="market" />}
       label={hs("marketTitle")}
-      value={
+      value={crop ? localize(crop.name, locale) : "—"}
+      note={
         crop
-          ? localize(crop.name, locale)
+          ? undefined
           : status === "loading"
             ? mt("board.loading")
             : status === "unreachable"

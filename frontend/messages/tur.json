@@ -25,7 +25,10 @@
     "marketLead": "Her pazar döneminde öne çıkan mahsuller.",
     "when": "Ne zaman",
     "crops": "Öne çıkan mahsuller",
-    "noDates": "Örnek verilerde mevsim ve pazar tarihleri yüklenmez."
+    "noDates": "Örnek verilerde mevsim ve pazar tarihleri yüklenmez.",
+    "now": "Şu an",
+    "pastWindows": "{count} geçmiş dönem",
+    "noneLimited": "Yalnızca bu mevsime özgü bir canlı yok."
   },
   "planet": {
     "setMine": "Bu benim gezegenim",

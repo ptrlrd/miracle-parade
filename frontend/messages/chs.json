@@ -25,7 +25,10 @@
     "marketLead": "每个收购期内市场收购的作物。",
     "when": "时间",
     "crops": "收购作物",
-    "noDates": "示例数据中没有季节和市场日期。"
+    "noDates": "示例数据中没有季节和市场日期。",
+    "now": "当前",
+    "pastWindows": "{count} 个已结束的时段",
+    "noneLimited": "没有只在这个季节出现的生物。"
   },
   "planet": {
     "setMine": "这是我的星球",

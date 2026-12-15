@@ -25,7 +25,10 @@
     "marketLead": "每個行情時段主打的作物。",
     "when": "時間",
     "crops": "主打作物",
-    "noDates": "範例資料中沒有載入季節與行情日期。"
+    "noDates": "範例資料中沒有載入季節與行情日期。",
+    "now": "目前",
+    "pastWindows": "{count} 個已結束的時段",
+    "noneLimited": "沒有只在這個季節出現的生物。"
   },
   "planet": {
     "setMine": "這是我的星球",

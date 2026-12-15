@@ -159,7 +159,7 @@ async function SeasonStrip({
               className="group/pick block rounded-ctl text-center text-micro leading-[1.15] font-extrabold text-ink"
             >
               <IconTile entity={entry.art} size="fill" className="mb-1" />
-              <span className="line-clamp-2 break-words group-hover/pick:underline">{entry.name}</span>
+              <span className="tile-name line-clamp-2 break-words hyphens-auto group-hover/pick:underline">{entry.name}</span>
             </Link>
           </li>
         ))}

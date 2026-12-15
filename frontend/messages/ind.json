@@ -25,7 +25,10 @@
     "marketLead": "Hasil panen yang diunggulkan pada setiap periode pasar.",
     "when": "Kapan",
     "crops": "Hasil panen unggulan",
-    "noDates": "Tanggal musim dan pasar tidak dimuat pada data contoh."
+    "noDates": "Tanggal musim dan pasar tidak dimuat pada data contoh.",
+    "now": "Sekarang",
+    "pastWindows": "{count} periode yang sudah lewat",
+    "noneLimited": "Tidak ada makhluk yang hanya muncul di musim ini."
   },
   "planet": {
     "setMine": "Ini planetku",

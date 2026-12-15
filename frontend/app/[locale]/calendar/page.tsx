@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ChevronDown } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getSiteFormatter } from "@/i18n/server-format";
 import { IconTile, LeafHeading } from "@/app/components/ui";
@@ -10,6 +11,7 @@ import { localize } from "@/lib/localize";
 import { artSource } from "@/lib/placeholder-art";
 import { SEASONS, type Critter, type Neighbor, type Season } from "@/types/game-data";
 import { pageMetadata } from "@/lib/seo";
+import { today } from "@/lib/today";
 import { PageData } from "@/app/components/server/PageData";
 import { TitleMark } from "@/app/components/icons/ArtMark";
 
@@ -33,11 +35,23 @@ export default async function CalendarPage() {
   const t = await getTranslations();
   const format = await getSiteFormatter();
   const locale = (await getLocale()) as Locale;
-  const [neighbors, critters, calendar] = await Promise.all([
+  const [neighbors, critters, calendar, date] = await Promise.all([
     listEntities("neighbor", { locale }),
     listEntities("critter", { locale }),
     getCalendar(),
+    today(),
   ]);
+  const now = Date.parse(`${date}T12:00:00Z`);
+  const at = (iso: string) => Date.parse(`${iso}Z`);
+  const isNow = (row: { start: string; end: string }) => at(row.start) <= now && now <= at(row.end);
+  const market = calendar?.market ?? [];
+  const pastWindows = market.filter((row) => at(row.end) < now);
+  const comingWindows = market.filter((row) => at(row.end) >= now);
+  const nowTag = (
+    <span className="ml-2 inline-flex items-center rounded-full bg-note px-2 text-fine leading-5 font-extrabold text-ink">
+      {t("calendar.now")}
+    </span>
+  );
 
   const born = (neighbors as Neighbor[])
     .filter((n) => n.birthday.value)
@@ -50,6 +64,30 @@ export default async function CalendarPage() {
     format.dateTime(new Date(Date.UTC(2024, month - 1, 1)), { month: "long", timeZone: "UTC" });
   const day = (iso: string) =>
     format.dateTime(new Date(`${iso}Z`), { dateStyle: "medium", timeZone: "UTC" });
+
+  const marketTable = (rows: typeof market) => (
+    <div className="overflow-x-auto rounded-ctl">
+      <table className="wiki-table">
+        <thead>
+          <tr>
+            <th scope="col">{t("calendar.when")}</th>
+            <th scope="col">{t("calendar.crops")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.start} className={isNow(row) ? "[&>*]:bg-note/60" : undefined}>
+              <th scope="row" className="sm:whitespace-nowrap">
+                {day(row.start)} – {day(row.end)}
+                {isNow(row) && nowTag}
+              </th>
+              <td>{[...new Set(row.groups.flatMap((g) => g.crops.map((c) => localize(c, locale))))].join(", ")}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
 
   return (
     <div className="container-page pt-5 sm:pt-8">
@@ -129,8 +167,11 @@ export default async function CalendarPage() {
                   </thead>
                   <tbody>
                     {calendar.seasons.map((row) => (
-                      <tr key={row.start}>
-                        <th scope="row">{t(`season.${row.season}`)}</th>
+                      <tr key={row.start} className={isNow(row) ? "[&>*]:bg-note/60" : undefined}>
+                        <th scope="row" className="whitespace-nowrap">
+                          {t(`season.${row.season}`)}
+                          {isNow(row) && nowTag}
+                        </th>
                         <td>{day(row.start)}</td>
                         <td>{day(row.end)}</td>
                       </tr>
@@ -153,7 +194,7 @@ export default async function CalendarPage() {
             count={seasonal.length}
           />
           <p className="mb-3 max-w-measure">{t("calendar.seasonalLead")}</p>
-          <div className="grid gap-3 md:grid-cols-2">
+          <div className="grid items-start gap-3 md:grid-cols-2">
             {SEASONS.map((season) => {
               const rows = seasonal.filter((row) => row.seasons.includes(season));
               return (
@@ -162,6 +203,7 @@ export default async function CalendarPage() {
                     {t(`season.${season}`)}{" "}
                     <span className="text-small font-bold text-muted">{rows.length}</span>
                   </h3>
+                  {rows.length === 0 && <p className="text-small text-muted">{t("calendar.noneLimited")}</p>}
                   <ul className="flex flex-wrap gap-x-3 gap-y-1.5">
                     {rows.map(({ critter }) => (
                       <li key={critter.id} className="flex items-center gap-1.5">
@@ -178,42 +220,32 @@ export default async function CalendarPage() {
           </div>
         </section>
 
-        {calendar && calendar.market.length > 0 && (
+        {market.length > 0 && (
           <section aria-labelledby="market-heading" className="mt-8">
             <LeafHeading
               id="market-heading"
               title={t("calendar.market")}
               tone="recipes"
               variant="article"
-              count={calendar.market.length}
+              count={comingWindows.length}
             />
             <p className="mb-3 max-w-measure">{t("calendar.marketLead")}</p>
-            <div className="overflow-x-auto rounded-ctl">
-              <table className="wiki-table">
-                <thead>
-                  <tr>
-                    <th scope="col">{t("calendar.when")}</th>
-                    <th scope="col">{t("calendar.crops")}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {calendar.market.map((row) => (
-                    <tr key={row.start}>
-                      <th scope="row" className="whitespace-nowrap">
-                        {day(row.start)} – {day(row.end)}
-                      </th>
-                      <td>
-                        {[
-                          ...new Set(
-                            row.groups.flatMap((g) => g.crops.map((c) => localize(c, locale))),
-                          ),
-                        ].join(", ")}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            {marketTable(comingWindows)}
+            {pastWindows.length > 0 && (
+              <details className="group mt-4">
+                <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-full border-2 border-line bg-chip px-4 font-display text-small font-extrabold text-ink hover:border-line-strong [&::-webkit-details-marker]:hidden">
+                  <ChevronDown
+                    aria-hidden
+                    className="size-4 transition-transform group-open:rotate-180 motion-reduce:transition-none"
+                    strokeWidth={2.6}
+                  />
+                  {t("calendar.pastWindows", { count: pastWindows.length })}
+                </summary>
+                <div className="mt-3">
+                  {marketTable([...pastWindows].reverse())}
+                </div>
+              </details>
+            )}
           </section>
         )}
       </div>

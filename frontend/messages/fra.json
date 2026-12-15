@@ -25,7 +25,10 @@
     "marketLead": "Les cultures mises en avant à chaque période du marché.",
     "when": "Quand",
     "crops": "Cultures en vedette",
-    "noDates": "Les dates des saisons et du marché ne sont pas chargées avec les données d'exemple."
+    "noDates": "Les dates des saisons et du marché ne sont pas chargées avec les données d'exemple.",
+    "now": "En ce moment",
+    "pastWindows": "{count, plural, one {# période passée} other {# périodes passées}}",
+    "noneLimited": "Aucune créature n’est limitée à cette saison."
   },
   "planet": {
     "setMine": "C'est ma planète",

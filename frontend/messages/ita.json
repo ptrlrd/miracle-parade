@@ -25,7 +25,10 @@
     "marketLead": "Le colture in evidenza in ogni finestra di mercato.",
     "when": "Quando",
     "crops": "Colture in evidenza",
-    "noDates": "Con i dati di esempio le date di stagioni e mercato non sono caricate."
+    "noDates": "Con i dati di esempio le date di stagioni e mercato non sono caricate.",
+    "now": "Ora",
+    "pastWindows": "{count, plural, one {# periodo passato} other {# periodi passati}}",
+    "noneLimited": "Nessuna creatura è limitata a questa stagione."
   },
   "planet": {
     "setMine": "Questo è il mio pianeta",

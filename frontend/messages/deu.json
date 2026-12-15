@@ -25,7 +25,10 @@
     "marketLead": "Die gefragten Feldfrüchte in jedem Marktzeitraum.",
     "when": "Wann",
     "crops": "Gefragte Feldfrüchte",
-    "noDates": "Mit Beispieldaten werden keine Saison- und Marktdaten geladen."
+    "noDates": "Mit Beispieldaten werden keine Saison- und Marktdaten geladen.",
+    "now": "Jetzt",
+    "pastWindows": "{count, plural, one {# vergangener Zeitraum} other {# vergangene Zeiträume}}",
+    "noneLimited": "Kein Lebewesen ist auf diese Jahreszeit beschränkt."
   },
   "planet": {
     "setMine": "Das ist mein Planet",

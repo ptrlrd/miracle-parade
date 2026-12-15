@@ -25,7 +25,10 @@
     "marketLead": "The crops featured in each market window.",
     "when": "When",
     "crops": "Featured crops",
-    "noDates": "Season and market dates are not loaded on sample data."
+    "noDates": "Season and market dates are not loaded on sample data.",
+    "now": "Now",
+    "pastWindows": "{count, plural, one {# past window} other {# past windows}}",
+    "noneLimited": "No creatures are limited to this season."
   },
   "planet": {
     "setMine": "This is my planet",
