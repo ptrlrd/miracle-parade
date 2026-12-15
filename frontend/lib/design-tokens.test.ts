@@ -113,6 +113,7 @@ describe("token contrast (WCAG AA)", () => {
   const TEXT_PAIRS: [fg: string[], bg: string[]][] = [
     [["--ground-ink", "--ground-muted", "--ground-link", "--ground-accent"], SKY],
     [["--bar-ink", "--bar-muted"], ["--bar", "--bar-raise"]],
+    [["--night-sea-ink", "--night-sea-muted"], ["--night-sea", "--night-sea-mid"]],
     [["--sheet-ink", "--sheet-muted", "--sheet-link"], [...PAPER, "--panel-edge", "--note"]],
     [["--action-bright-ink"], ["--action-bright", "--action-bright-press"]],
     [["--action-deep-ink"], ["--action-deep", "--action-deep-press"]],

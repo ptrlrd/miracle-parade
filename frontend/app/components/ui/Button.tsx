@@ -44,10 +44,15 @@ export function iconButtonClasses(): string {
 export function chipClasses({
   pressed = false,
   roomy = false,
-}: { pressed?: boolean; roomy?: boolean } = {}): string {
+  touch = false,
+}: { pressed?: boolean; roomy?: boolean; touch?: boolean } = {}): string {
   return cn(
     "inline-flex cursor-pointer items-center gap-1.5 rounded-full border-2 font-extrabold whitespace-nowrap transition-colors duration-150",
-    roomy ? "min-h-10 px-3.5 text-small" : "min-h-8 px-[0.6875rem] text-fine",
+    roomy
+      ? "min-h-10 px-3.5 text-small"
+      : touch
+        ? "min-h-11 px-3.5 text-fine sm:min-h-9 sm:px-3"
+        : "min-h-8 px-[0.6875rem] text-fine",
     pressed
       ? "border-action-press bg-action text-action-ink"
       : "border-line bg-chip text-ink hover:border-line-strong",

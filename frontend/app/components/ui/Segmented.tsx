@@ -1,8 +1,9 @@
 "use client";
 
-import { useId, type ReactNode } from "react";
+import { useId, useRef, type ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { useScrollEdges } from "./ScrollFade";
 
 export interface SegmentOption<T extends string> {
   value: T;
@@ -30,11 +31,15 @@ export function Segmented<T extends string>({
 }) {
   const fallbackName = useId();
   const group = name ?? fallbackName;
+  const box = useRef<HTMLFieldSetElement>(null);
+  const edges = useScrollEdges(box);
   return (
     <fieldset
+      ref={box}
+      {...edges}
       disabled={disabled}
       className={cn(
-        "grid min-w-0 auto-cols-fr grid-flow-col gap-1 overflow-x-auto rounded-[1.75rem] border-2 border-line bg-chip p-1 [scrollbar-width:none]",
+        "scroll-fade grid min-w-0 auto-cols-fr grid-flow-col gap-1 overflow-x-auto rounded-[1.75rem] border-2 border-line bg-chip p-1 [scrollbar-width:none]",
         className,
       )}
     >

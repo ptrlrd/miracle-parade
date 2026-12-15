@@ -54,6 +54,19 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
+const LEAD_BREAK = /^[^:：·・–-]*?\s*[:：·・–-]\s*/u;
+
+function commonLead(names: string[]): string {
+  if (names.length < 2) return "";
+  let shared = names[0];
+  for (const name of names.slice(1)) {
+    let at = 0;
+    while (at < shared.length && at < name.length && shared[at] === name[at]) at += 1;
+    shared = shared.slice(0, at);
+  }
+  return LEAD_BREAK.exec(shared)?.[0] ?? "";
+}
+
 function isLocalized(cell: DataCell): cell is Localized {
   return typeof cell === "object" && cell !== null && !Array.isArray(cell);
 }
@@ -151,10 +164,11 @@ export default async function StarseaVoyagePage() {
         companions: helpers(english(row.kind)),
       })),
     }));
-  const encounters: VoyageEncounter[] = (
-    islets?.sections.find((section) => section.id === "encounters")?.rows ?? []
-  ).map((row) => ({
-    name: read(row.islet),
+  const encounterRows =
+    islets?.sections.find((section) => section.id === "encounters")?.rows ?? [];
+  const sharedPrefix = commonLead(encounterRows.map((row) => read(row.islet)));
+  const encounters: VoyageEncounter[] = encounterRows.map((row) => ({
+    name: read(row.islet).slice(sharedPrefix.length),
     galaxy: read(row.galaxy),
     neighbors: list(row.neighbor).map(thing),
   }));

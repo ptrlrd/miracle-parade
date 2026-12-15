@@ -89,6 +89,10 @@
   --items-deep: #87592f;
   --items-text: #6c4524;
   --snow: #ffffff;
+  --night-sea: #1c1727;
+  --night-sea-mid: #2b2440;
+  --night-sea-ink: #fbf3e6;
+  --night-sea-muted: #cfc1ae;
 
   --tag-positive: #d9f0cf;
   --tag-positive-ink: #2f6e33;
@@ -248,6 +252,10 @@
   --color-note: var(--note);
   --color-scrim: var(--scrim);
   --color-snow: var(--snow);
+  --color-night-sea: var(--night-sea);
+  --color-night-sea-mid: var(--night-sea-mid);
+  --color-night-sea-ink: var(--night-sea-ink);
+  --color-night-sea-muted: var(--night-sea-muted);
   --color-hour-on: var(--hour-on);
 
   --color-surface: var(--c-surface);
