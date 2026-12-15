@@ -71,10 +71,9 @@
     "progressPercent": "{percent}%",
     "tabsLabel": "帳號分頁",
     "tabs": {
+      "profile": "個人資料",
       "collection": "收集",
-      "planet": "我的星球",
-      "character": "我的角色",
-      "account": "帳號",
+      "settings": "設定",
       "code-reports": "兌換碼回報"
     },
     "collectionLead": "你標記為已找到的所有項目，相對於網站上列出的全部項目。點一下分類，就能看到你在其中找到了什麼。",
@@ -125,7 +124,29 @@
     },
     "trackPromptTitle": "登入後即可記錄",
     "trackPromptBody": "已找到標記和你的星球會儲存到帳號裡，在任何裝置上都看得到。",
-    "notNow": "暫不"
+    "notNow": "暫不",
+    "loading": "正在開啟你的帳號…",
+    "adminLink": "管理",
+    "settings": {
+      "preferences": "偏好",
+      "signInGroup": "登入",
+      "privacyGroup": "資料與隱私",
+      "languageLead": "網站所有頁面使用的語言。",
+      "themeLead": "儲存在這個瀏覽器中。選擇之前，網站跟隨你的裝置設定。",
+      "accountTitle": "Discord 帳號",
+      "signOutLead": "在這個瀏覽器中登出。你儲存的內容都會留在帳號裡。",
+      "dataTitle": "我們保存的內容",
+      "privacyLink": "查看隱私頁面",
+      "removalLink": "到 Discord 詢問"
+    },
+    "adminPage": {
+      "title": "管理",
+      "lead": "網站數據、回報和紀錄。只有管理員能開啟這個頁面。",
+      "tabsLabel": "管理分區",
+      "notAdmin": "這個頁面只對管理員開放。其他內容都在你的帳號頁面。",
+      "signIn": "請用管理員帳號登入來開啟這個頁面。",
+      "back": "返回你的帳號"
+    }
   },
   "news": {
     "lead": "《星布谷地》的每一則官方公告，由新到舊排列，並附上官方貼文的連結。許多公告還有我們寫的簡短摘要。",

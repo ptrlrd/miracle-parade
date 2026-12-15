@@ -171,10 +171,9 @@
     "progressPercent": "{percent}%",
     "tabsLabel": "アカウントのセクション",
     "tabs": {
+      "profile": "プロフィール",
       "collection": "コレクション",
-      "planet": "マイプラネット",
-      "character": "マイキャラクター",
-      "account": "アカウント",
+      "settings": "設定",
       "admin": "サイト統計",
       "market": "マーケット",
       "trixie-log": "トリクシー",
@@ -358,7 +357,29 @@
     },
     "trackPromptTitle": "ログインして記録",
     "trackPromptBody": "発見済みの印とあなたの星はアカウントに保存され、ログインしたどの端末でも使えます。",
-    "notNow": "今はしない"
+    "notNow": "今はしない",
+    "loading": "アカウントを開いています…",
+    "adminLink": "管理",
+    "settings": {
+      "preferences": "表示と通知",
+      "signInGroup": "サインイン",
+      "privacyGroup": "データとプライバシー",
+      "languageLead": "サイトのすべてのページで使う言語です。",
+      "themeLead": "このブラウザに保存されます。選ぶまでは端末の設定に合わせます。",
+      "accountTitle": "Discordアカウント",
+      "signOutLead": "このブラウザからサインアウトします。保存した内容はアカウントに残ります。",
+      "dataTitle": "保存している内容",
+      "privacyLink": "プライバシーページを読む",
+      "removalLink": "Discordで依頼する"
+    },
+    "adminPage": {
+      "title": "管理",
+      "lead": "サイトの数字、報告、ログ。このページは管理者だけが開けます。",
+      "tabsLabel": "管理メニュー",
+      "notAdmin": "このページは管理者専用です。そのほかの機能はアカウントページにあります。",
+      "signIn": "管理者アカウントでサインインすると、このページを開けます。",
+      "back": "アカウントに戻る"
+    }
   },
   "news": {
     "lead": "Petit Planet 公式のお知らせをすべて新しい順に掲載。各記事に公式ページへのリンクがあり、一部には短い要約も付けています。",

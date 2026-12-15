@@ -109,9 +109,6 @@ export function MyCharacterPanel({ wardrobe }: { wardrobe: Wardrobe }) {
               </div>
             </div>
           ))}
-          <p className="rounded-ctl bg-note px-3.5 py-2.5 text-small font-bold">
-            {t("savedAccount")}
-          </p>
         </div>
       </div>
     </section>

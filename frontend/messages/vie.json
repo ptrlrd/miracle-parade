@@ -71,10 +71,9 @@
     "progressPercent": "{percent}%",
     "tabsLabel": "Các mục của tài khoản",
     "tabs": {
+      "profile": "Hồ sơ",
       "collection": "Bộ sưu tập",
-      "planet": "Hành tinh của tôi",
-      "character": "Nhân vật của tôi",
-      "account": "Tài khoản",
+      "settings": "Cài đặt",
       "code-reports": "Báo cáo mã"
     },
     "collectionLead": "Mọi thứ bạn đã đánh dấu là đã tìm thấy, so với tất cả những gì có trên trang. Chạm vào một mục để xem bạn đã tìm thấy gì trong đó.",
@@ -125,7 +124,29 @@
     },
     "trackPromptTitle": "Đăng nhập để ghi lại",
     "trackPromptBody": "Dấu đã tìm thấy và hành tinh của bạn được lưu vào tài khoản, theo bạn trên mọi thiết bị.",
-    "notNow": "Để sau"
+    "notNow": "Để sau",
+    "loading": "Đang mở tài khoản của bạn…",
+    "adminLink": "Quản trị",
+    "settings": {
+      "preferences": "Tùy chọn",
+      "signInGroup": "Đăng nhập",
+      "privacyGroup": "Dữ liệu và quyền riêng tư",
+      "languageLead": "Ngôn ngữ của trang trên mọi trang.",
+      "themeLead": "Được lưu trong trình duyệt này. Cho đến khi bạn chọn, trang sẽ theo thiết bị của bạn.",
+      "accountTitle": "Tài khoản Discord",
+      "signOutLead": "Đăng xuất trên trình duyệt này. Mọi thứ bạn đã lưu vẫn ở trong tài khoản.",
+      "dataTitle": "Những gì chúng tôi lưu",
+      "privacyLink": "Đọc trang quyền riêng tư",
+      "removalLink": "Yêu cầu trên Discord"
+    },
+    "adminPage": {
+      "title": "Quản trị",
+      "lead": "Số liệu, báo cáo và nhật ký của trang. Chỉ quản trị viên mới mở được trang này.",
+      "tabsLabel": "Mục quản trị",
+      "notAdmin": "Trang này chỉ dành cho quản trị viên. Mọi thứ khác nằm ở trang tài khoản của bạn.",
+      "signIn": "Đăng nhập bằng tài khoản quản trị để mở trang này.",
+      "back": "Quay lại tài khoản"
+    }
   },
   "news": {
     "lead": "Mọi thông báo chính thức của Petit Planet, mới nhất ở trên cùng, mỗi thông báo đều có liên kết tới bài đăng chính thức. Nhiều thông báo còn có bản tóm tắt ngắn của chúng tôi.",

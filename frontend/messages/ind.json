@@ -71,10 +71,9 @@
     "progressPercent": "{percent}%",
     "tabsLabel": "Bagian akun",
     "tabs": {
+      "profile": "Profil",
       "collection": "Koleksi",
-      "planet": "Planetku",
-      "character": "Karakterku",
-      "account": "Akun",
+      "settings": "Pengaturan",
       "code-reports": "Laporan kode"
     },
     "collectionLead": "Semua yang sudah kamu tandai ditemukan, dari semua yang terdaftar di situs. Ketuk satu bagian untuk melihat apa saja yang sudah kamu temukan di sana.",
@@ -125,7 +124,29 @@
     },
     "trackPromptTitle": "Masuk untuk mencatat",
     "trackPromptBody": "Tanda ditemukan dan planetmu disimpan di akunmu, jadi ikut ke perangkat mana pun.",
-    "notNow": "Nanti saja"
+    "notNow": "Nanti saja",
+    "loading": "Membuka akunmu…",
+    "adminLink": "Admin",
+    "settings": {
+      "preferences": "Preferensi",
+      "signInGroup": "Masuk",
+      "privacyGroup": "Data dan privasi",
+      "languageLead": "Bahasa situs di semua halaman.",
+      "themeLead": "Disimpan di browser ini. Sampai kamu memilih, situs mengikuti perangkatmu.",
+      "accountTitle": "Akun Discord",
+      "signOutLead": "Keluar di browser ini. Semua yang kamu simpan tetap ada di akunmu.",
+      "dataTitle": "Yang kami simpan",
+      "privacyLink": "Baca halaman privasi",
+      "removalLink": "Minta di Discord"
+    },
+    "adminPage": {
+      "title": "Admin",
+      "lead": "Angka situs, laporan, dan log. Hanya admin yang bisa membuka halaman ini.",
+      "tabsLabel": "Bagian admin",
+      "notAdmin": "Halaman ini hanya untuk admin. Semua yang lain ada di halaman akunmu.",
+      "signIn": "Masuk dengan akun admin untuk membuka halaman ini.",
+      "back": "Kembali ke akunmu"
+    }
   },
   "news": {
     "lead": "Semua pengumuman resmi Petit Planet, dari yang terbaru, masing-masing dengan tautan ke postingan resminya. Banyak juga yang dilengkapi ringkasan singkat dari kami.",

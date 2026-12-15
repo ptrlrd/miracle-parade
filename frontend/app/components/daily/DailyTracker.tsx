@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore, type FormEvent } from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { useState, useSyncExternalStore, type FormEvent } from "react";
+import { useTranslations } from "next-intl";
 import { Bell, BellOff, Check, Plus, X } from "lucide-react";
 import { useAccount } from "@/app/components/account/account-store";
 import { Button, buttonClasses, LeafHeading, TextInput } from "@/app/components/ui";
@@ -20,7 +20,7 @@ import {
   toggleTask,
   useDaily,
 } from "./daily-store";
-import { disablePush, enablePush, pushStatus, type PushStatus } from "./push";
+import { useResetReminders } from "./use-reset-reminders";
 
 export const DEFAULT_TASKS = [
   "water",
@@ -121,41 +121,16 @@ function Task({
 
 function ResetAlerts() {
   const t = useTranslations("daily");
-  const locale = useLocale();
-  const resetHour = useResetHour();
-  const [status, setStatus] = useState<PushStatus | null>(null);
-  const [busy, setBusy] = useState(false);
-
-  useEffect(() => {
-    let alive = true;
-    void pushStatus().then((next) => {
-      if (alive) setStatus(next);
-    });
-    return () => {
-      alive = false;
-    };
-  }, []);
-
-  useEffect(() => {
-    if (status !== "on") return;
-    void enablePush(locale, resetHour).catch(() => undefined);
-  }, [status, locale, resetHour]);
+  const { status, busy, turnOn, turnOff } = useResetReminders();
 
   if (status === null) return null;
-  const change = (action: () => Promise<PushStatus>) => {
-    setBusy(true);
-    void action()
-      .then(setStatus)
-      .catch(() => setStatus("unavailable"))
-      .finally(() => setBusy(false));
-  };
 
   return (
     <div className="rounded-ctl bg-note px-3.5 py-3">
       <p className="font-display text-lead font-extrabold">{t("alertsTitle")}</p>
       <p className="mt-0.5 text-small">{t(`alerts.${status}`)}</p>
       {status === "off" && (
-        <Button className="mt-2.5" disabled={busy} onClick={() => change(() => enablePush(locale, resetHour))}>
+        <Button className="mt-2.5" disabled={busy} onClick={turnOn}>
           <Bell className="mr-1.5 size-4" strokeWidth={2.6} aria-hidden />
           {t("alertsOn")}
         </Button>
@@ -165,7 +140,7 @@ function ResetAlerts() {
           variant="secondary"
           className="mt-2.5"
           disabled={busy}
-          onClick={() => change(disablePush)}
+          onClick={turnOff}
         >
           <BellOff className="mr-1.5 size-4" strokeWidth={2.6} aria-hidden />
           {t("alertsOff")}

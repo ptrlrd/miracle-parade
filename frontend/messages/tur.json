@@ -71,10 +71,9 @@
     "progressPercent": "%{percent}",
     "tabsLabel": "Hesap bölümleri",
     "tabs": {
+      "profile": "Profil",
       "collection": "Koleksiyon",
-      "planet": "Gezegenim",
-      "character": "Karakterim",
-      "account": "Hesap",
+      "settings": "Ayarlar",
       "code-reports": "Kod bildirimleri"
     },
     "collectionLead": "Sitede listelenen her şeyin içinden bulundu olarak işaretlediklerin. Bir bölümde neler bulduğunu görmek için ona dokun.",
@@ -125,7 +124,29 @@
     },
     "trackPromptTitle": "Takip etmek için giriş yap",
     "trackPromptBody": "Bulundu işaretlerin ve gezegenin hesabına kaydedilir, her cihazda seninle olur.",
-    "notNow": "Şimdi değil"
+    "notNow": "Şimdi değil",
+    "loading": "Hesabın açılıyor…",
+    "adminLink": "Yönetim",
+    "settings": {
+      "preferences": "Tercihler",
+      "signInGroup": "Oturum",
+      "privacyGroup": "Veriler ve gizlilik",
+      "languageLead": "Sitenin tüm sayfalarda kullandığı dil.",
+      "themeLead": "Bu tarayıcıda saklanır. Sen seçene kadar site cihazını izler.",
+      "accountTitle": "Discord hesabı",
+      "signOutLead": "Bu tarayıcıda oturumunu kapatır. Kaydettiğin her şey hesabında kalır.",
+      "dataTitle": "Neleri saklıyoruz",
+      "privacyLink": "Gizlilik sayfasını oku",
+      "removalLink": "Discord'da iste"
+    },
+    "adminPage": {
+      "title": "Yönetim",
+      "lead": "Site sayıları, bildirimler ve kayıtlar. Bu sayfayı yalnızca yöneticiler açabilir.",
+      "tabsLabel": "Yönetim bölümleri",
+      "notAdmin": "Bu sayfa yalnızca yöneticiler içindir. Geri kalan her şey hesap sayfanda.",
+      "signIn": "Bu sayfayı açmak için bir yönetici hesabıyla giriş yap.",
+      "back": "Hesabına dön"
+    }
   },
   "news": {
     "lead": "Petit Planet'in tüm resmi duyuruları, en yenisi en üstte; her birinde resmi gönderinin bağlantısı var. Birçoğunda bizim yazdığımız kısa bir özet de bulunur.",

@@ -71,10 +71,9 @@
     "progressPercent": "{percent} %",
     "tabsLabel": "Secciones de la cuenta",
     "tabs": {
+      "profile": "Perfil",
       "collection": "Colección",
-      "planet": "Mi planeta",
-      "character": "Mi personaje",
-      "account": "Cuenta",
+      "settings": "Ajustes",
       "code-reports": "Códigos reportados"
     },
     "collectionLead": "Todo lo que has marcado como encontrado, del total que aparece en el sitio. Toca una sección para ver lo que has encontrado en ella.",
@@ -125,7 +124,29 @@
     },
     "trackPromptTitle": "Inicia sesión para llevar la cuenta",
     "trackPromptBody": "Tus marcas de encontrado y tu planeta se guardan en tu cuenta y te acompañan en cualquier dispositivo.",
-    "notNow": "Ahora no"
+    "notNow": "Ahora no",
+    "loading": "Abriendo tu cuenta…",
+    "adminLink": "Admin",
+    "settings": {
+      "preferences": "Preferencias",
+      "signInGroup": "Inicio de sesión",
+      "privacyGroup": "Datos y privacidad",
+      "languageLead": "El idioma del sitio en todas las páginas.",
+      "themeLead": "Se guarda en este navegador. Hasta que elijas, el sitio sigue a tu dispositivo.",
+      "accountTitle": "Cuenta de Discord",
+      "signOutLead": "Cierra tu sesión en este navegador. Todo lo que guardaste sigue en tu cuenta.",
+      "dataTitle": "Qué guardamos",
+      "privacyLink": "Leer la página de privacidad",
+      "removalLink": "Pedirlo en Discord"
+    },
+    "adminPage": {
+      "title": "Admin",
+      "lead": "Cifras del sitio, reportes y registros. Solo los admins pueden abrir esta página.",
+      "tabsLabel": "Secciones de admin",
+      "notAdmin": "Esta página es solo para admins. Todo lo demás está en la página de tu cuenta.",
+      "signIn": "Inicia sesión con una cuenta de admin para abrir esta página.",
+      "back": "Volver a tu cuenta"
+    }
   },
   "news": {
     "lead": "Todos los anuncios oficiales de Petit Planet, del más reciente al más antiguo, cada uno con un enlace a la publicación oficial. Muchos incluyen además un breve resumen nuestro.",

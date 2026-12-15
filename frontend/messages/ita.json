@@ -71,10 +71,9 @@
     "progressPercent": "{percent}%",
     "tabsLabel": "Sezioni dell'account",
     "tabs": {
+      "profile": "Profilo",
       "collection": "Collezione",
-      "planet": "Il mio pianeta",
-      "character": "Il mio personaggio",
-      "account": "Account",
+      "settings": "Impostazioni",
       "code-reports": "Codici segnalati"
     },
     "collectionLead": "Tutto ciò che hai segnato come trovato, sul totale di ciò che è elencato nel sito. Tocca una sezione per vedere cosa hai trovato lì.",
@@ -125,7 +124,29 @@
     },
     "trackPromptTitle": "Accedi per tenerne traccia",
     "trackPromptBody": "I segni di trovato e il tuo pianeta vengono salvati nel tuo account e ti seguono su ogni dispositivo.",
-    "notNow": "Non ora"
+    "notNow": "Non ora",
+    "loading": "Apertura del tuo account…",
+    "adminLink": "Admin",
+    "settings": {
+      "preferences": "Preferenze",
+      "signInGroup": "Accesso",
+      "privacyGroup": "Dati e privacy",
+      "languageLead": "La lingua del sito in tutte le pagine.",
+      "themeLead": "Salvato in questo browser. Finché non scegli, il sito segue il tuo dispositivo.",
+      "accountTitle": "Account Discord",
+      "signOutLead": "Esci da questo browser. Tutto ciò che hai salvato resta nel tuo account.",
+      "dataTitle": "Cosa conserviamo",
+      "privacyLink": "Leggi la pagina sulla privacy",
+      "removalLink": "Chiedi su Discord"
+    },
+    "adminPage": {
+      "title": "Admin",
+      "lead": "Numeri del sito, segnalazioni e registri. Solo gli admin possono aprire questa pagina.",
+      "tabsLabel": "Sezioni admin",
+      "notAdmin": "Questa pagina è solo per gli admin. Tutto il resto è nella pagina del tuo account.",
+      "signIn": "Accedi con un account admin per aprire questa pagina.",
+      "back": "Torna al tuo account"
+    }
   },
   "news": {
     "lead": "Tutti gli annunci ufficiali di Petit Planet, dal più recente, ciascuno con il link al post ufficiale. Molti hanno anche un nostro breve riassunto.",

@@ -71,10 +71,9 @@
     "progressPercent": "{percent}%",
     "tabsLabel": "账号分区",
     "tabs": {
+      "profile": "个人资料",
       "collection": "收集",
-      "planet": "我的星球",
-      "character": "我的角色",
-      "account": "账号",
+      "settings": "设置",
       "code-reports": "兑换码报告"
     },
     "collectionLead": "你标记为已找到的全部内容，占本站所列全部内容的比例。点按某个分区，查看你在其中找到了什么。",
@@ -125,7 +124,29 @@
     },
     "trackPromptTitle": "登录后即可记录",
     "trackPromptBody": "已找到标记和你的星球会保存到账号里，在任何设备上都能看到。",
-    "notNow": "暂不"
+    "notNow": "暂不",
+    "loading": "正在打开你的账号…",
+    "adminLink": "管理",
+    "settings": {
+      "preferences": "偏好",
+      "signInGroup": "登录",
+      "privacyGroup": "数据与隐私",
+      "languageLead": "网站所有页面使用的语言。",
+      "themeLead": "保存在这个浏览器中。选择之前，网站跟随你的设备设置。",
+      "accountTitle": "Discord 账号",
+      "signOutLead": "在这个浏览器中退出登录。你保存的内容都会留在账号里。",
+      "dataTitle": "我们保存的内容",
+      "privacyLink": "查看隐私页面",
+      "removalLink": "到 Discord 询问"
+    },
+    "adminPage": {
+      "title": "管理",
+      "lead": "网站数据、报告和记录。只有管理员能打开这个页面。",
+      "tabsLabel": "管理分区",
+      "notAdmin": "这个页面只对管理员开放。其他内容都在你的账号页面。",
+      "signIn": "请用管理员账号登录来打开这个页面。",
+      "back": "返回你的账号"
+    }
   },
   "news": {
     "lead": "《星布谷地》的所有官方公告，按时间从新到旧排列，每条都附有官方帖子的链接。其中不少还附有我们写的简短摘要。",

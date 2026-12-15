@@ -71,10 +71,9 @@
     "progressPercent": "{percent} %",
     "tabsLabel": "Kontobereiche",
     "tabs": {
+      "profile": "Profil",
       "collection": "Sammlung",
-      "planet": "Mein Planet",
-      "character": "Meine Figur",
-      "account": "Konto",
+      "settings": "Einstellungen",
       "code-reports": "Code-Meldungen"
     },
     "collectionLead": "Alles, was du als gefunden markiert hast, gemessen an allem, was auf der Seite steht. Tippe auf einen Bereich, um deine Funde darin zu sehen.",
@@ -125,7 +124,29 @@
     },
     "trackPromptTitle": "Melde dich an, um mitzuzählen",
     "trackPromptBody": "Gefunden-Markierungen und dein Planet werden in deinem Konto gespeichert und sind auf jedem Gerät dabei.",
-    "notNow": "Nicht jetzt"
+    "notNow": "Nicht jetzt",
+    "loading": "Dein Konto wird geöffnet…",
+    "adminLink": "Admin",
+    "settings": {
+      "preferences": "Präferenzen",
+      "signInGroup": "Anmeldung",
+      "privacyGroup": "Daten und Datenschutz",
+      "languageLead": "Die Sprache der Website auf allen Seiten.",
+      "themeLead": "Wird in diesem Browser gespeichert. Bis du wählst, folgt die Website deinem Gerät.",
+      "accountTitle": "Discord-Konto",
+      "signOutLead": "Meldet dich in diesem Browser ab. Alles Gespeicherte bleibt in deinem Konto.",
+      "dataTitle": "Was wir speichern",
+      "privacyLink": "Datenschutzseite lesen",
+      "removalLink": "Auf Discord fragen"
+    },
+    "adminPage": {
+      "title": "Admin",
+      "lead": "Zahlen, Meldungen und Protokolle der Website. Nur Admins können diese Seite öffnen.",
+      "tabsLabel": "Admin-Bereiche",
+      "notAdmin": "Diese Seite ist nur für Admins. Alles andere findest du auf deiner Kontoseite.",
+      "signIn": "Melde dich mit einem Admin-Konto an, um diese Seite zu öffnen.",
+      "back": "Zurück zu deinem Konto"
+    }
   },
   "news": {
     "lead": "Alle offiziellen Ankündigungen zu Petit Planet, die neuesten zuerst, jeweils mit Link zum offiziellen Beitrag. Zu vielen gibt es auch eine kurze Zusammenfassung von uns.",

@@ -71,10 +71,9 @@
     "progressPercent": "{percent} %",
     "tabsLabel": "Sections du compte",
     "tabs": {
+      "profile": "Profil",
       "collection": "Collection",
-      "planet": "Ma planète",
-      "character": "Mon personnage",
-      "account": "Compte",
+      "settings": "Réglages",
       "code-reports": "Codes signalés"
     },
     "collectionLead": "Tout ce que tu as marqué comme trouvé, sur tout ce que le site répertorie. Touche une section pour voir ce que tu y as trouvé.",
@@ -125,7 +124,29 @@
     },
     "trackPromptTitle": "Connecte-toi pour garder le fil",
     "trackPromptBody": "Tes marques « trouvé » et ta planète sont enregistrées sur ton compte et te suivent sur tous tes appareils.",
-    "notNow": "Pas maintenant"
+    "notNow": "Pas maintenant",
+    "loading": "Ouverture de ton compte…",
+    "adminLink": "Admin",
+    "settings": {
+      "preferences": "Préférences",
+      "signInGroup": "Connexion",
+      "privacyGroup": "Données et confidentialité",
+      "languageLead": "La langue du site sur toutes les pages.",
+      "themeLead": "Gardé dans ce navigateur. Tant que tu n'as pas choisi, le site suit ton appareil.",
+      "accountTitle": "Compte Discord",
+      "signOutLead": "Te déconnecte dans ce navigateur. Tout ce que tu as enregistré reste sur ton compte.",
+      "dataTitle": "Ce que nous gardons",
+      "privacyLink": "Lire la page confidentialité",
+      "removalLink": "Demander sur Discord"
+    },
+    "adminPage": {
+      "title": "Admin",
+      "lead": "Chiffres du site, signalements et journaux. Seuls les admins peuvent ouvrir cette page.",
+      "tabsLabel": "Sections admin",
+      "notAdmin": "Cette page est réservée aux admins. Tout le reste se trouve sur ta page de compte.",
+      "signIn": "Connecte-toi avec un compte admin pour ouvrir cette page.",
+      "back": "Retour à ton compte"
+    }
   },
   "news": {
     "lead": "Toutes les annonces officielles de P'tite Planète, les plus récentes en premier, chacune avec un lien vers la publication officielle. Beaucoup ont aussi un court résumé rédigé par nos soins.",

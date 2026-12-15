@@ -171,10 +171,9 @@
     "progressPercent": "{percent}%",
     "tabsLabel": "Account sections",
     "tabs": {
+      "profile": "Profile",
       "collection": "Collection",
-      "planet": "My planet",
-      "character": "My character",
-      "account": "Account",
+      "settings": "Settings",
       "admin": "Site stats",
       "market": "Market",
       "trixie-log": "Trixie",
@@ -373,7 +372,29 @@
     },
     "trackPromptTitle": "Sign in to keep track",
     "trackPromptBody": "Found marks and your planet are saved to your account, so they follow you to every device.",
-    "notNow": "Not now"
+    "notNow": "Not now",
+    "loading": "Opening your account…",
+    "adminLink": "Admin",
+    "settings": {
+      "preferences": "Preferences",
+      "signInGroup": "Sign-in",
+      "privacyGroup": "Data and privacy",
+      "languageLead": "The language the site uses on every page.",
+      "themeLead": "Kept in this browser. Until you pick one, the site follows your device.",
+      "accountTitle": "Discord account",
+      "signOutLead": "Signs you out in this browser. Everything you saved stays with your account.",
+      "dataTitle": "What we keep",
+      "privacyLink": "Read the privacy page",
+      "removalLink": "Ask on Discord"
+    },
+    "adminPage": {
+      "title": "Admin",
+      "lead": "Site numbers, reports and logs. Only admins can open this page.",
+      "tabsLabel": "Admin sections",
+      "notAdmin": "This page is for admins only. Everything else is on your account page.",
+      "signIn": "Sign in with an admin account to open this page.",
+      "back": "Back to your account"
+    }
   },
   "news": {
     "lead": "Every official Petit Planet announcement, newest first, each with a link to the official post. Many also have a short summary of ours.",
