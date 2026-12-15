@@ -980,6 +980,55 @@ body::after {
       transparent
     );
   }
+  .studio-backdrop {
+    --studio-inner: color-mix(in srgb, var(--clothing-bright) 34%, var(--paper));
+    --studio-outer: color-mix(in srgb, var(--clothing-bright) 22%, var(--panel));
+    --studio-floor: color-mix(in srgb, var(--clothing-deep) 14%, transparent);
+    background:
+      radial-gradient(70% 22% at 50% 92%, var(--studio-floor), transparent 70%),
+      radial-gradient(95% 80% at 50% 40%, var(--studio-inner), var(--studio-outer));
+    transition: background-color 200ms ease-out;
+  }
+  .studio-backdrop[data-backdrop="meadow"] {
+    --studio-inner: color-mix(in srgb, var(--planet-light) 48%, var(--paper));
+    --studio-outer: color-mix(in srgb, var(--planet) 40%, var(--tile-green));
+    --studio-floor: color-mix(in srgb, var(--planet-shade) 22%, transparent);
+  }
+  .studio-backdrop[data-backdrop="night"] {
+    --studio-inner: var(--bar);
+    --studio-outer: var(--bar-raise);
+    --studio-floor: color-mix(in srgb, var(--bar-ink) 10%, transparent);
+  }
+  .studio-backdrop[data-backdrop="paper"] {
+    --studio-inner: var(--paper);
+    --studio-outer: var(--panel);
+    --studio-floor: color-mix(in srgb, var(--panel-edge) 70%, transparent);
+  }
+  @media (width < 64rem) {
+    :root[data-studio-bar] {
+      --ask-lift: 5.5rem;
+    }
+  }
+  .studio-cards > * {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 12rem;
+  }
+  .studio-row {
+    scrollbar-width: none;
+  }
+  .studio-row::-webkit-scrollbar {
+    display: none;
+  }
+  .studio-row > * {
+    flex: none;
+    scroll-snap-align: start;
+  }
+  .studio-row-sets > * {
+    width: calc((100% - 1rem) / 2.4);
+  }
+  .studio-row-pieces > * {
+    width: calc((100% - 1.5rem) / 3.4);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

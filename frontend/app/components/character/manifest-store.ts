@@ -1,12 +1,13 @@
 import { useEffect, useSyncExternalStore } from "react";
 import { readManifest, type CharacterManifest } from "@/lib/character";
+import { hashString } from "@/lib/placeholder-art";
 import { MODELS_URL } from "@/lib/site";
 
 export const CHARACTER_URL = `${MODELS_URL}/c`;
 
 export type ManifestState =
   | { status: "idle" | "loading" | "missing" }
-  | { status: "ready"; manifest: CharacterManifest };
+  | { status: "ready"; manifest: CharacterManifest; version: string };
 
 const IDLE: ManifestState = { status: "idle" };
 
@@ -22,8 +23,13 @@ async function load(): Promise<void> {
   set({ status: "loading" });
   try {
     const response = await fetch(`${CHARACTER_URL}/manifest.json`);
-    const manifest = response.ok ? readManifest(await response.json()) : null;
-    set(manifest ? { status: "ready", manifest } : { status: "missing" });
+    const text = response.ok ? await response.text() : "";
+    const manifest = text ? readManifest(JSON.parse(text)) : null;
+    set(
+      manifest
+        ? { status: "ready", manifest, version: hashString(text).toString(36) }
+        : { status: "missing" },
+    );
   } catch {
     set({ status: "missing" });
   }

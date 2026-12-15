@@ -1,0 +1,88 @@
+"use client";
+
+import { useRef, type KeyboardEvent, type ReactNode } from "react";
+import { cn } from "@/lib/cn";
+
+export interface TabItem<T extends string> {
+  id: T;
+  label: ReactNode;
+  count?: number;
+  dot?: boolean;
+}
+
+const NEXT: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+
+export function RovingTabs<T extends string>({
+  items,
+  value,
+  onChange,
+  label,
+  idPrefix,
+  panelId,
+  orientation = "horizontal",
+  className,
+  tabClassName,
+  labelClassName = "min-w-0 truncate",
+}: {
+  items: readonly TabItem<T>[];
+  value: T;
+  onChange: (id: T) => void;
+  label: string;
+  idPrefix: string;
+  panelId: string;
+  orientation?: "horizontal" | "vertical";
+  className?: string;
+  tabClassName: (selected: boolean) => string;
+  labelClassName?: string;
+}) {
+  const list = useRef<HTMLDivElement>(null);
+  const move = (event: KeyboardEvent<HTMLDivElement>) => {
+    const at = items.findIndex((item) => item.id === value);
+    let next = at;
+    if (event.key in NEXT) next = (at + NEXT[event.key] + items.length) % items.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = items.length - 1;
+    else return;
+    event.preventDefault();
+    const target = items[next];
+    onChange(target.id);
+    const button = list.current?.querySelector<HTMLButtonElement>(`#${CSS.escape(`${idPrefix}-${target.id}`)}`);
+    button?.focus();
+    button?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  };
+  return (
+    <div
+      ref={list}
+      role="tablist"
+      aria-label={label}
+      aria-orientation={orientation}
+      onKeyDown={move}
+      className={className}
+    >
+      {items.map((item) => {
+        const selected = item.id === value;
+        return (
+          <button
+            key={item.id}
+            id={`${idPrefix}-${item.id}`}
+            type="button"
+            role="tab"
+            aria-selected={selected}
+            aria-controls={panelId}
+            tabIndex={selected ? 0 : -1}
+            onClick={() => onChange(item.id)}
+            className={tabClassName(selected)}
+          >
+            <span className={labelClassName}>{item.label}</span>
+            {item.dot && (
+              <span aria-hidden className={cn("size-2 flex-none rounded-full", selected ? "bg-action-ink" : "bg-action")} />
+            )}
+            {item.count !== undefined && (
+              <span className="ml-auto flex-none text-micro tabular-nums opacity-80">{item.count}</span>
+            )}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
