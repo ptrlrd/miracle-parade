@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-import { LayoutGrid, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 import { BlueprintGallery } from "@/app/components/blueprints/BlueprintGallery";
 import { PageData } from "@/app/components/server/PageData";
 import { SectionMark, buttonClasses } from "@/app/components/ui";
@@ -37,7 +37,7 @@ export default async function BlueprintsPage() {
               </Link>
             </p>
             <div className="mt-1 flex items-center gap-2.5">
-              <SectionMark tone="furniture" icon={LayoutGrid} className="size-8 sm:size-9" />
+              <SectionMark tone="furniture" className="size-7 sm:size-8" />
               <h1>{t("blueprints.title")}</h1>
             </div>
             <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("blueprints.lead")}</p>

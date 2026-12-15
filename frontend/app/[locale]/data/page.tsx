@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Table2 } from "lucide-react";
 import { DataTableCard } from "@/app/components/data/DataTableCard";
 import { SectionMark } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
@@ -113,7 +112,7 @@ export default async function DataIndexPage() {
       />
       <div className="sheet section-starsea p-3.5 sm:p-[1.625rem]">
         <div className="flex items-center gap-2.5">
-          <SectionMark tone="starsea" icon={Table2} className="size-8 sm:size-9" />
+          <SectionMark tone="starsea" className="size-7 sm:size-8" />
           <h1>{t("nav.data")}</h1>
         </div>
         <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("data.lead")}</p>

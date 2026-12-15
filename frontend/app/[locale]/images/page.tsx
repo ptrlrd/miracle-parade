@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Download, Images } from "lucide-react";
+import { Download } from "lucide-react";
 import { EmojiGrid } from "@/app/components/images/EmojiGrid";
 import { IconGroup } from "@/app/components/images/IconGroup";
 import { PageData } from "@/app/components/server/PageData";
@@ -68,8 +68,7 @@ export default async function ImagesPage() {
           <div className="flex items-center gap-2.5">
             <SectionMark
               tone="starsea"
-              icon={Images}
-              className="size-8 sm:size-9"
+              className="size-7 sm:size-8"
             />
             <h1>{t("title")}</h1>
           </div>

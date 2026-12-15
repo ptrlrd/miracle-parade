@@ -694,6 +694,18 @@ body::after {
   border-radius: 14px 14px 14px 4px;
 }
 
+@utility leaf-mark {
+  display: block;
+  flex: none;
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: 60% 10% 60% 10%;
+  background:
+    linear-gradient(135deg, transparent 46%, color-mix(in srgb, var(--paper) 60%, transparent) 47% 53%, transparent 54%),
+    var(--section-bright);
+  box-shadow: inset -3px -3px 0 color-mix(in srgb, var(--sheet-ink) 12%, transparent);
+}
+
 @utility container-page {
   width: 100%;
   max-width: 80.5rem;

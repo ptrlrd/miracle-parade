@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
-import { BookOpen, Database, Table2, Wrench } from "lucide-react";
 import { DataTableCard } from "@/app/components/data/DataTableCard";
 import { GuideCard } from "@/app/components/guides/GuideCard";
 import { PageData } from "@/app/components/server/PageData";
@@ -90,7 +89,7 @@ export default async function SystemPage({ params }: Props) {
             </Link>
           </p>
           <div className="mt-1 flex items-center gap-2.5">
-            <SectionMark tone={system.tone} icon={system.icon} className="size-8 sm:size-9" />
+            <SectionMark tone={system.tone} className="size-7 sm:size-8" />
             <h1>{t(`systems.items.${system.slug}.name`)}</h1>
           </div>
           <p className="mt-2 max-w-[68ch] text-small sm:text-base">
@@ -104,7 +103,6 @@ export default async function SystemPage({ params }: Props) {
               id="system-guides"
               title={t("systems.guides")}
               tone={system.tone}
-              icon={BookOpen}
               variant="article"
               count={guides.length}
             />
@@ -133,7 +131,6 @@ export default async function SystemPage({ params }: Props) {
               id="system-tools"
               title={t("systems.tools")}
               tone={system.tone}
-              icon={Wrench}
               variant="article"
               count={tools.length}
             />
@@ -157,7 +154,6 @@ export default async function SystemPage({ params }: Props) {
               id="system-sections"
               title={t("systems.sections")}
               tone={system.tone}
-              icon={Database}
               variant="article"
             />
             <ul className="flex flex-wrap gap-2">
@@ -179,7 +175,6 @@ export default async function SystemPage({ params }: Props) {
               id="system-tables"
               title={t("systems.tables")}
               tone={system.tone}
-              icon={Table2}
               variant="article"
               count={tables.length}
             />

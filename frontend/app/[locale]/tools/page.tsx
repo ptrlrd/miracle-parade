@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { ArrowRight, Wrench } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { ToolCard } from "@/app/components/tools/ToolCard";
 import { SectionMark } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
@@ -26,7 +26,7 @@ export default async function ToolsPage() {
       <div className="sheet section-starsea flex flex-col gap-5 p-3.5 sm:p-[1.625rem]">
         <header>
           <div className="flex items-center gap-2.5">
-            <SectionMark tone="action" icon={Wrench} className="size-8 sm:size-9" />
+            <SectionMark tone="action" className="size-7 sm:size-8" />
             <h1>{t("title")}</h1>
           </div>
           <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("lead")}</p>
@@ -37,7 +37,6 @@ export default async function ToolsPage() {
               href={MAIN.href}
               className="panel flex h-full items-center gap-3.5 transition-transform duration-150 hover:-translate-y-0.5 sm:gap-5 sm:p-5"
             >
-              <SectionMark tone="action" icon={MAIN.icon} className="size-12 sm:size-16" />
               <span className="min-w-0 flex-1">
                 <span className="block text-fine font-extrabold text-muted">{t("main")}</span>
                 <span className="block font-display text-heading font-extrabold text-ink">

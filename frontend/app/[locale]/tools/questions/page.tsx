@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { MessageCircleQuestion } from "lucide-react";
 import { PageData } from "@/app/components/server/PageData";
 import { QuestionList } from "@/app/components/tools/Questions";
 import { SectionMark } from "@/app/components/ui";
@@ -32,7 +31,7 @@ export default async function QuestionsPage() {
             </Link>
           </p>
           <div className="mt-1 flex items-center gap-2.5">
-            <SectionMark tone="neighbors" icon={MessageCircleQuestion} className="size-8 sm:size-9" />
+            <SectionMark tone="neighbors" className="size-7 sm:size-8" />
             <h1>{t("questions.title")}</h1>
           </div>
           <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("questions.lead")}</p>

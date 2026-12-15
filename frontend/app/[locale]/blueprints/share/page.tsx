@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Plus } from "lucide-react";
 import { BlueprintShare } from "@/app/components/blueprints/BlueprintForm";
 import { SectionMark } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
@@ -27,7 +26,7 @@ export default async function ShareBlueprintPage() {
             </Link>
           </p>
           <div className="mt-1 flex items-center gap-2.5">
-            <SectionMark tone="furniture" icon={Plus} className="size-8 sm:size-9" />
+            <SectionMark tone="furniture" className="size-7 sm:size-8" />
             <h1>{t("share")}</h1>
           </div>
           <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("shareLead")}</p>

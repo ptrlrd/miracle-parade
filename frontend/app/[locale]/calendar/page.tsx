@@ -1,4 +1,3 @@
-import { Cake, Sprout, Store, SunSnow } from "lucide-react";
 import type { Metadata } from "next";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { IconTile, LeafHeading } from "@/app/components/ui";
@@ -69,7 +68,6 @@ export default async function CalendarPage() {
             id="birthdays-heading"
             title={t("calendar.birthdays")}
             tone="neighbors"
-            icon={Cake}
             variant="article"
             count={born.length}
           />
@@ -110,7 +108,6 @@ export default async function CalendarPage() {
             id="seasons-heading"
             title={t("calendar.seasons")}
             tone="starsea"
-            icon={SunSnow}
             variant="article"
           />
           {calendar && calendar.seasons.length > 0 ? (
@@ -147,7 +144,6 @@ export default async function CalendarPage() {
             id="seasonal-heading"
             title={t("calendar.seasonal")}
             tone="gallery"
-            icon={Sprout}
             variant="article"
             count={seasonal.length}
           />
@@ -183,7 +179,6 @@ export default async function CalendarPage() {
               id="market-heading"
               title={t("calendar.market")}
               tone="recipes"
-              icon={Store}
               variant="article"
               count={calendar.market.length}
             />

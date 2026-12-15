@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Flower2 } from "lucide-react";
 import {
   FlowerBreeder,
   type FlowerSpeciesView,
@@ -101,7 +100,7 @@ export default async function FlowerBreedingPage() {
             </Link>
           </p>
           <div className="mt-1 flex items-center gap-2.5">
-            <SectionMark tone="action" icon={Flower2} className="size-8 sm:size-9" />
+            <SectionMark tone="action" className="size-7 sm:size-8" />
             <h1>{t("flowers.title")}</h1>
           </div>
           <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("flowers.lead")}</p>
@@ -118,7 +117,6 @@ export default async function FlowerBreedingPage() {
             id="how-breeding-works"
             title={t("flowers.howTitle")}
             tone="starsea"
-            icon={Flower2}
             variant="article"
           />
           <ul className="max-w-[68ch] list-disc space-y-1 pl-5">
@@ -152,7 +150,6 @@ export default async function FlowerBreedingPage() {
             id="breeding-questions"
             title={t("flowers.faqTitle")}
             tone="starsea"
-            icon={Flower2}
             variant="article"
           />
           <ul className="grid max-w-[72ch] gap-2">

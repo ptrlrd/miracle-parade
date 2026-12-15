@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Compass } from "lucide-react";
 import { PageData } from "@/app/components/server/PageData";
 import {
   VoyageGuide,
@@ -178,8 +177,7 @@ export default async function StarseaVoyagePage() {
           <div className="mt-1 flex items-center gap-2.5">
             <SectionMark
               tone="starsea"
-              icon={Compass}
-              className="size-8 sm:size-9"
+              className="size-7 sm:size-8"
             />
             <h1>{t("voyage.title")}</h1>
             <Tag>{t("toolsPage.items.voyage.label")}</Tag>

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Table2 } from "lucide-react";
 import { ArborGlance } from "@/app/components/data/ArborGlance";
 import { DataSectionTable } from "@/app/components/data/DataSectionTable";
 import { LeafHeading, SectionMark } from "@/app/components/ui";
@@ -134,7 +133,7 @@ export default async function DataTablePage({ params }: Props) {
             </Link>
           </p>
           <div className="mt-1 flex items-center gap-2.5">
-            <SectionMark tone="starsea" icon={Table2} className="size-8 sm:size-9" />
+            <SectionMark tone="starsea" className="size-7 sm:size-8" />
             <h1>{name}</h1>
           </div>
           {intro && <p className="mt-2 max-w-[68ch] text-small sm:text-base">{intro}</p>}
@@ -183,7 +182,6 @@ export default async function DataTablePage({ params }: Props) {
               id={`${section.id}-title`}
               title={section.title}
               tone="starsea"
-              icon={Table2}
               variant="article"
               count={section.rows.length}
             />

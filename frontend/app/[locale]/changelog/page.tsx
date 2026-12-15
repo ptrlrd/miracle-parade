@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { History } from "lucide-react";
 import ChangeList from "@/app/components/shell/ChangeList";
 import SiteChangeList from "@/app/components/shell/SiteChangeList";
 import { LeafHeading, SectionMark } from "@/app/components/ui";
@@ -32,7 +31,7 @@ export default async function ChangelogPage() {
       <div className="sheet section-starsea flex flex-col gap-6 p-3.5 sm:p-[1.625rem]">
         <header>
           <div className="flex items-center gap-2.5">
-            <SectionMark tone="starsea" icon={History} className="size-8 sm:size-9" />
+            <SectionMark tone="starsea" className="size-7 sm:size-8" />
             <h1>{t("nav.changelog")}</h1>
           </div>
           <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("changes.lead")}</p>

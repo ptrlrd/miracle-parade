@@ -1,18 +1,3 @@
-import {
-  BookOpen,
-  CookingPot,
-  Clock,
-  Gift,
-  Hammer,
-  HeartHandshake,
-  MapPin,
-  NotebookPen,
-  Sprout,
-  Store,
-  Users,
-  Utensils,
-  type LucideIcon,
-} from "lucide-react";
 import { Fragment, type ReactNode } from "react";
 import {
   getDataMentions,
@@ -137,25 +122,6 @@ interface Section {
   tone: LeafTone;
   body: ReactNode;
 }
-
-const SECTION_ICON: Record<string, LucideIcon> = {
-  gifts: Gift,
-  [BOND_QUESTS_ANCHOR]: HeartHandshake,
-  meet: MapPin,
-  where: MapPin,
-  when: Clock,
-  grow: Sprout,
-  get: Store,
-  materials: Hammer,
-  makes: Hammer,
-  learn: BookOpen,
-  ingredients: CookingPot,
-  related: Utensils,
-  reach: MapPin,
-  lives: Users,
-  notes: NotebookPen,
-  stock: Store,
-};
 
 const isUnknown = (...fields: Field<unknown>[]) => fields.some((field) => field.value === null);
 const known = <T,>(field: Field<unknown>, row: T): T[] => (field.value === null ? [] : [row]);
@@ -1718,7 +1684,6 @@ export async function EntityView({ entity }: { entity: Entity }) {
                   id={`${section.id}-title`}
                   title={section.title}
                   tone={section.tone}
-                  icon={SECTION_ICON[section.id]}
                   variant="article"
                 />
                 {section.body}

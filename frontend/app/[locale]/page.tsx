@@ -1,14 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import {
-  Cake,
-  Clock,
-  Gift,
-  History,
-  Snowflake,
-  Sparkles,
-  Store,
-} from "lucide-react";
+import { Snowflake } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import DailyReset from "@/app/components/home/DailyReset";
 import {
@@ -368,7 +360,6 @@ export default async function HomePage() {
                   id="home-reset"
                   title={t("home.resetTitle")}
                   tone="starsea"
-                  icon={Clock}
                   className="mb-0"
                 />
                 <DailyReset />
@@ -382,7 +373,6 @@ export default async function HomePage() {
                   id="home-birthday"
                   title={t("home.birthdayTitle")}
                   tone="action"
-                  icon={Cake}
                   className="mb-0"
                 />
                 <NextBirthday neighbors={birthdayNeighbors} />
@@ -395,7 +385,6 @@ export default async function HomePage() {
                   id="home-banners"
                   title={t("home.bannersTitle")}
                   tone="neighbors"
-                  icon={Sparkles}
                   className="mb-0 whitespace-nowrap"
                   action={
                     <span className="max-lg:hidden">
@@ -418,7 +407,6 @@ export default async function HomePage() {
                   id="home-codes"
                   title={t("home.codesTitle")}
                   tone="action"
-                  icon={Gift}
                   count={codes.length}
                   className="mb-0"
                 />
@@ -452,7 +440,6 @@ export default async function HomePage() {
                 id="home-market-mini"
                 title={t("home.marketTitle")}
                 tone="recipes"
-                icon={Store}
                 className="mb-0"
               />
               <MarketMini />
@@ -582,7 +569,6 @@ export default async function HomePage() {
               id="home-updates"
               title={t("home.updatesTitle")}
               tone="starsea"
-              icon={History}
               className="mb-0"
               action={
                 <ArrowLink href="/changelog">

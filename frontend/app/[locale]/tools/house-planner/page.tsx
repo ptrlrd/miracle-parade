@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-import { House } from "lucide-react";
 import { PageData } from "@/app/components/server/PageData";
 import { HousePlanner } from "@/app/components/tools/HousePlanner";
 import { SectionMark } from "@/app/components/ui";
@@ -38,7 +37,7 @@ export default async function HousePlannerPage() {
             </Link>
           </p>
           <div className="mt-1 flex items-center gap-2.5">
-            <SectionMark tone="furniture" icon={House} className="size-8 sm:size-9" />
+            <SectionMark tone="furniture" className="size-7 sm:size-8" />
             <h1>{t("planner.title")}</h1>
           </div>
           <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("planner.lead")}</p>

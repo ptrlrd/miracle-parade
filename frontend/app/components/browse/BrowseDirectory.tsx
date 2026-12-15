@@ -235,7 +235,7 @@ function BrowseView({
         <header className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
           <div className="min-w-0">
             <div className="flex items-center gap-2.5">
-              <SectionMark tone={config.segment} className="size-8 sm:size-9" />
+              <SectionMark tone={config.segment} className="size-7 sm:size-8" />
               <h1>{title}</h1>
             </div>
             <p className="mt-2 max-w-[62ch] text-small sm:text-base">{intro}</p>

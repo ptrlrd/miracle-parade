@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Store } from "lucide-react";
 import { PageData } from "@/app/components/server/PageData";
 import { MarketBoard } from "@/app/components/tools/MarketBoard";
 import { SectionMark } from "@/app/components/ui";
@@ -34,7 +33,7 @@ export default async function MarketBoardPage() {
           currency={currency}
           heading={
             <div className="flex items-center gap-2.5">
-              <SectionMark tone="gallery" icon={Store} className="size-8 max-[380px]:hidden sm:size-9" />
+              <SectionMark tone="gallery" className="size-8 max-[380px]:hidden sm:size-9" />
               <h1>{t("nav.market")}</h1>
             </div>
           }

@@ -1,24 +1,4 @@
 import {
-  CloudSun,
-  Coins,
-  Compass,
-  CookingPot,
-  Fish,
-  Flower2,
-  Gift,
-  Hammer,
-  House,
-  Landmark,
-  Music,
-  Shirt,
-  Sparkles,
-  Sprout,
-  TreeDeciduous,
-  Trophy,
-  Users,
-  type LucideIcon,
-} from "lucide-react";
-import {
   NAV_SECTIONS,
   ROUTE_SEGMENTS,
   SEGMENT_KINDS,
@@ -33,7 +13,6 @@ export type SectionHref = `/${RouteSegment}` | `/${RouteSegment}/${string}` | "/
 
 export interface GameSystem {
   slug: string;
-  icon: LucideIcon;
   tone: RouteSegment | "action";
   tables: readonly string[];
   guides: readonly string[];
@@ -44,7 +23,6 @@ export interface GameSystem {
 export const SYSTEMS = [
   {
     slug: "catching",
-    icon: Fish,
     tone: "gallery",
     tables: ["catching", "creature-sizes", "creature-trivia"],
     guides: [],
@@ -53,7 +31,6 @@ export const SYSTEMS = [
   },
   {
     slug: "omni-gallery",
-    icon: Landmark,
     tone: "gallery",
     tables: ["omni-gallery", "omnidex"],
     guides: [],
@@ -62,7 +39,6 @@ export const SYSTEMS = [
   },
   {
     slug: "farming",
-    icon: Sprout,
     tone: "gallery",
     tables: ["farming", "crop-grades", "growth-stages", "drops"],
     guides: ["farming"],
@@ -71,7 +47,6 @@ export const SYSTEMS = [
   },
   {
     slug: "flowers",
-    icon: Flower2,
     tone: "gallery",
     tables: ["flower-breeding"],
     guides: [],
@@ -80,7 +55,6 @@ export const SYSTEMS = [
   },
   {
     slug: "cooking",
-    icon: CookingPot,
     tone: "recipes",
     tables: ["cooking"],
     guides: ["cooking"],
@@ -89,7 +63,6 @@ export const SYSTEMS = [
   },
   {
     slug: "crafting",
-    icon: Hammer,
     tone: "recipes",
     tables: [],
     guides: [],
@@ -98,7 +71,6 @@ export const SYSTEMS = [
   },
   {
     slug: "neighbors",
-    icon: Users,
     tone: "neighbors",
     tables: [
       "neighbor-planner",
@@ -118,7 +90,6 @@ export const SYSTEMS = [
   },
   {
     slug: "home",
-    icon: House,
     tone: "furniture",
     tables: ["upgrades", "home-rating", "vignettes", "furniture-dyeing"],
     guides: ["house-upgrades", "home-rating", "vignettes", "how-to-unlock-terraforming"],
@@ -127,7 +98,6 @@ export const SYSTEMS = [
   },
   {
     slug: "appearance",
-    icon: Shirt,
     tone: "clothing",
     tables: ["outfit-sets", "hair-dye"],
     guides: [],
@@ -136,7 +106,6 @@ export const SYSTEMS = [
   },
   {
     slug: "starsea-voyage",
-    icon: Compass,
     tone: "starsea",
     tables: ["islets", "galaxy-comparison", "voyage-companions", "neighbor-planner"],
     guides: [],
@@ -145,7 +114,6 @@ export const SYSTEMS = [
   },
   {
     slug: "starsea-call",
-    icon: Sparkles,
     tone: "starsea-call",
     tables: ["starsea-call-pools"],
     guides: ["starsea-call"],
@@ -154,7 +122,6 @@ export const SYSTEMS = [
   },
   {
     slug: "luca-arbor",
-    icon: TreeDeciduous,
     tone: "starsea",
     tables: ["luca-arbor", "luca-fruits"],
     guides: ["luca-arbor-levels"],
@@ -163,7 +130,6 @@ export const SYSTEMS = [
   },
   {
     slug: "weather-and-seasons",
-    icon: CloudSun,
     tone: "starsea",
     tables: ["weather", "season-of-snowfall"],
     guides: ["current-event-walkthrough"],
@@ -172,7 +138,6 @@ export const SYSTEMS = [
   },
   {
     slug: "money",
-    icon: Coins,
     tone: "shops",
     tables: ["shops", "currencies", "item-sources"],
     guides: [
@@ -186,7 +151,6 @@ export const SYSTEMS = [
   },
   {
     slug: "archiboos",
-    icon: Gift,
     tone: "currencies",
     tables: ["neighbor-keepsakes"],
     guides: [],
@@ -195,7 +159,6 @@ export const SYSTEMS = [
   },
   {
     slug: "galactic-bazaar",
-    icon: Music,
     tone: "shops",
     tables: ["rhythm-game", "traffic-quiz"],
     guides: ["beat-boogie"],
@@ -204,7 +167,6 @@ export const SYSTEMS = [
   },
   {
     slug: "progress",
-    icon: Trophy,
     tone: "action",
     tables: [
       "quests",
