@@ -416,29 +416,47 @@ function IsletNames({
   ctx: DataPartContext;
 }) {
   const { locale } = ctx;
-  const counts = grouped(mention.rows, (row) => text(row, "unlock", locale));
+  const unlockOf = (row: Row) => {
+    const unlock = text(row, "unlock", locale);
+    return locale === "eng" ? unlock.replace(/(?<=\S\s)Islets\b/g, "islets") : unlock;
+  };
+  const counts = grouped(mention.rows, unlockOf);
   const usual = counts.sort((a, b) => b[1].length - a[1].length)[0]?.[0];
+  const notes = counts.map(([unlock]) => unlock).filter((unlock) => unlock && unlock !== usual);
+  const mark = (unlock: string) => "*".repeat(notes.indexOf(unlock) + 1);
   return (
-    <Words>
-      {mention.rows.map((row, at) => {
-        const unlock = text(row, "unlock", locale);
-        const page = isletPage(ctx.islets ?? [], rowIsletName(row));
-        return (
-          <li key={at}>
-            {page ? (
-              <Link href={entityHref(page)} className="link">
-                {text(row, "islet", locale)}
-              </Link>
-            ) : (
-              text(row, "islet", locale)
-            )}
-            {unlock && unlock !== usual && (
-              <span className="ml-1.5 font-normal text-muted">{unlock}</span>
-            )}
-          </li>
-        );
-      })}
-    </Words>
+    <>
+      <Words>
+        {mention.rows.map((row, at) => {
+          const unlock = unlockOf(row);
+          const page = isletPage(ctx.islets ?? [], rowIsletName(row));
+          return (
+            <li key={at}>
+              {page ? (
+                <Link href={entityHref(page)} className="link">
+                  {text(row, "islet", locale)}
+                </Link>
+              ) : (
+                text(row, "islet", locale)
+              )}
+              {notes.includes(unlock) && (
+                <span className="ml-0.5 font-extrabold text-muted" title={unlock}>
+                  {mark(unlock)}
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </Words>
+      {notes.map((unlock) => (
+        <p key={unlock} className="mt-1.5 text-fine text-muted">
+          <span aria-hidden className="mr-1 font-extrabold">
+            {mark(unlock)}
+          </span>
+          {unlock}
+        </p>
+      ))}
+    </>
   );
 }
 

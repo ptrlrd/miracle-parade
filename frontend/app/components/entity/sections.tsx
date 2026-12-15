@@ -178,6 +178,7 @@ export function ArticleTabs({ entity }: { entity: Entity }) {
 export interface InfoRow {
   label: string;
   value: ReactNode;
+  eng?: string;
 }
 export interface InfoGroup {
   title: string;

@@ -922,7 +922,8 @@
     "seeAllLiving": "{place} üzerindeki {count} {group, select, fish {balığın} bug {böceğin} critter {hayvanın} other {toplanan malzemenin}} tümünü gör",
     "poolPulls": "Çekebileceklerin",
     "poolExchange": "Takas tezgâhı",
-    "everyPool": "Veri tablosundaki tüm havuzlar"
+    "everyPool": "Veri tablosundaki tüm havuzlar",
+    "forageKind": "Toplanan malzeme türü"
   },
   "plate": {
     "found": "Bulundu",

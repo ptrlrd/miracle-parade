@@ -922,7 +922,8 @@
     "seeAllLiving": "Ver los {count} {group, select, fish {peces} bug {insectos} critter {animales} other {recolectables}} de {place}",
     "poolPulls": "Lo que puedes obtener",
     "poolExchange": "Mostrador de canje",
-    "everyPool": "Todos los grupos en la tabla de datos"
+    "everyPool": "Todos los grupos en la tabla de datos",
+    "forageKind": "Tipo de recolectable"
   },
   "plate": {
     "found": "Encontrado",

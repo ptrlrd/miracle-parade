@@ -922,7 +922,8 @@
     "seeAllLiving": "查看{place}上的全部{count}种{group, select, fish {鱼} bug {昆虫} critter {动物} other {采集物}}",
     "poolPulls": "可抽取内容",
     "poolExchange": "兑换处",
-    "everyPool": "在数据表中查看所有奖池"
+    "everyPool": "在数据表中查看所有奖池",
+    "forageKind": "采集物种类"
   },
   "plate": {
     "found": "已找到",

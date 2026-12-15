@@ -922,7 +922,8 @@
     "seeAllLiving": "{place}: все {group, select, fish {рыбы} bug {насекомые} critter {животные} other {материалы для сбора}} ({count})",
     "poolPulls": "Что можно получить",
     "poolExchange": "Пункт обмена",
-    "everyPool": "Все пулы в таблице данных"
+    "everyPool": "Все пулы в таблице данных",
+    "forageKind": "Вид материала для сбора"
   },
   "plate": {
     "found": "Найдено",

@@ -77,6 +77,7 @@ import {
   joinList,
   useClassedTypeLabel,
   type InfoGroup,
+  type InfoRow,
 } from "./sections";
 import { isDish, shopOffer } from "./metadata";
 import { DishIngredients, DishLinks } from "./dish";
@@ -132,6 +133,9 @@ interface Section {
 const STARTING_PLANET_ROW = "Starting planet";
 const isStartingPlanet = (entity: Entity) =>
   (entity.extra ?? []).some((row) => row.label.eng === STARTING_PLANET_ROW);
+const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const withoutOwnLabel = (value: string, label: string) =>
+  label ? value.replace(new RegExp(`^${escapeRegExp(label)}\\s*[:：]\\s*`, "u"), "") : value;
 const isUnknown = (...fields: Field<unknown>[]) => fields.some((field) => field.value === null);
 const known = <T,>(field: Field<unknown>, row: T): T[] => (field.value === null ? [] : [row]);
 const OBTAINED_ROW = "Obtained from";
@@ -320,7 +324,24 @@ function FactTable({ rows }: { rows: { label: string; value: ReactNode }[] }) {
   );
 }
 
-const REPEATED_ON_ENTRY = new Set(["creature-trivia", "galaxy-comparison", "quests", "neighbor-planner"]);
+const SIZE_TABLE = "creature-sizes";
+const GROWN_FROM_ROW = "Grown from";
+const CROP_NAME_ROW = "Crop";
+const GROW_ROWS = [GROWN_FROM_ROW, "Seed price", "Growth"];
+const SOURCE_TREE_ROWS = ["Grows on", "Picked from", "Dropped by"];
+const FORAGE_TYPE_ROW = "Type";
+const INFOBOX_COVERED_BY: Readonly<Record<string, readonly string[]>> = {
+  "crop-grades": ["Grade", "Rank"],
+  "greenmarket-crops": ["Greenmarket price range"],
+};
+
+async function findByEnglishName(kinds: readonly Entity["kind"][], englishName: string): Promise<Entity | null> {
+  const wanted = englishName.trim().toLowerCase();
+  const lists = await Promise.all(kinds.map((kind) => listEntities(kind)));
+  return lists.flat().find((other: Entity) => (other.name.eng ?? "").trim().toLowerCase() === wanted) ?? null;
+}
+const ISLETS_ROW = "Islets";
+const REPEATED_ON_ENTRY = new Set(["creature-trivia", "galaxy-comparison", "quests", "neighbor-planner", SIZE_TABLE]);
 const INFOBOX_TWINS: Readonly<Record<string, readonly string[]>> = {
   "bond-levels/bff-gifts": ["BFF Outfit", "Secret Recipe"],
 };
@@ -433,27 +454,33 @@ export async function EntityView({ entity }: { entity: Entity }) {
   const whereHead: [string, string, string] = [t("kinds.planetoid"), s.biome, s.acquisition.planetoid];
   const starRow = (entity.extra ?? []).find((row) => localize(row.label, "eng").toLowerCase() === STAR_PRICES);
   const starPrices = starRow ? parseStarPrices(localize(starRow.value, "eng")).filter((price) => price > 0) : [];
-  const added = [
+  const hiddenRows = new Set<string>();
+  const added: InfoRow[] = [
     ...(entity.extra ?? [])
       .filter((row) => row !== starRow || starPrices.length <= 1)
-      .map((row) => ({
-      label: localize(row.label, locale),
-      value: row.href?.startsWith("https://") ? (
-        <a
-          href={row.href}
-          target="_blank"
-          rel="noopener nofollow"
-          lang={english(row.value) ? "en" : undefined}
-          className="link whitespace-pre-line"
-        >
-          {localize(row.value, locale)}
-        </a>
-      ) : (
-        <span lang={english(row.value) ? "en" : undefined} className="whitespace-pre-line">
-          {localize(row.value, locale)}
-        </span>
-      ),
-    })),
+      .map((row) => {
+        const label = localize(row.label, locale);
+        const value = withoutOwnLabel(localize(row.value, locale), label);
+        return {
+          label,
+          eng: row.label.eng,
+          value: row.href?.startsWith("https://") ? (
+            <a
+              href={row.href}
+              target="_blank"
+              rel="noopener nofollow"
+              lang={english(row.value) ? "en" : undefined}
+              className="link whitespace-pre-line"
+            >
+              {value}
+            </a>
+          ) : (
+            <span lang={english(row.value) ? "en" : undefined} className="whitespace-pre-line">
+              {value}
+            </span>
+          ),
+        };
+      }),
     ...(entity.addedInPatch
       ? [{ label: s.added, value: t("shell.changePatch", { patch: entity.addedInPatch }) }]
       : []),
@@ -574,16 +601,16 @@ export async function EntityView({ entity }: { entity: Entity }) {
       );
       const places = [...new Map(rules.flatMap((rule) => rule.planetoids).map((p) => [p.id, p])).values()];
       hasUnknown = isUnknown(entity.sellPrice);
-      chips.push(
-        <Tag key="rarity">
-          <Rarity rarity={entity.rarity.value} />
-        </Tag>,
-      );
-      lead.push(
-        places.length > 0
-          ? t.rich("detail.lead.critter", { ...rich, name, places: () => <EntityLinks entities={places} /> })
-          : t.rich("detail.lead.critterPlain", { ...rich, name, type: s.critterNoun[entity.category] }),
-      );
+      chips.push(<Rarity key="rarity" rarity={entity.rarity.value} tag />);
+      lead.push(t.rich("detail.lead.critterPlain", { ...rich, name, type: s.critterNoun[entity.category] }));
+      hiddenRows.add(ISLETS_ROW);
+      const sizes = (await getDataMentions(entity.id)).find((mention) => mention.key === SIZE_TABLE)?.rows[0];
+      const sizeText =
+        sizes && typeof sizes.min === "number" && typeof sizes.max === "number"
+          ? t("catchRecords.cm", {
+              size: sizes.min === sizes.max ? format.number(sizes.min) : `${format.number(sizes.min)}–${format.number(sizes.max)}`,
+            })
+          : null;
       if (entity.sellPrice.value !== null) {
         lead.push(sells(entity.sellPrice.value));
       }
@@ -657,6 +684,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
                   { label: s.weather, value: single ? <WeatherWords weather={single.weather} /> : varies },
                 ]
               : []),
+            ...(sizeText ? [{ label: s.size, value: <span className="tabular-nums">{sizeText}</span> }] : []),
           ])}
         />
       );
@@ -694,12 +722,16 @@ export async function EntityView({ entity }: { entity: Entity }) {
                   })}
                 </p>
               )}
-              <div className="flex flex-wrap gap-1.5">
-                <SeasonChips seasons={rule.seasons} />
-              </div>
-              <div className="mt-1.5 flex flex-wrap gap-1.5">
-                <WeatherChips weather={rule.weather} />
-              </div>
+              {!single && (
+                <>
+                  <div className="flex flex-wrap gap-1.5">
+                    <SeasonChips seasons={rule.seasons} />
+                  </div>
+                  <div className="mt-1.5 flex flex-wrap gap-1.5">
+                    <WeatherChips weather={rule.weather} />
+                  </div>
+                </>
+              )}
               <HourStrip hours={rule.hours} />
               <Note>
                 {rule.hours && rule.hours.length > 0
@@ -771,26 +803,25 @@ export async function EntityView({ entity }: { entity: Entity }) {
           ],
         },
       ];
-      sections.push({
-        id: "grow",
-        title: s.acquisition.crop,
-        tone: "gallery",
-        body: (
-          <>
-            <div className="flex flex-wrap gap-1.5">
-              <SeasonChips seasons={entity.seasons} />
-            </div>
-            <FactTable
-              rows={[
-                ...known(entity.growthDays, { label: s.growthTime, value: growth }),
-                ...known(entity.regrows, { label: s.regrows, value: <Value field={entity.regrows} /> }),
-                ...known(entity.seedPrice, { label: s.seedPrice, value: <Price field={entity.seedPrice} /> }),
-                { label: s.sellPrice, value: <Price field={entity.sellPrice} /> },
-              ]}
-            />
-          </>
-        ),
-      });
+      const seedName = (entity.extra ?? []).find((row) => row.label.eng === GROWN_FROM_ROW)?.value.eng;
+      const seed = seedName ? await findByEnglishName(["item", "crop", "forage"], seedName) : null;
+      const growRows = [
+        ...added
+          .filter((row) => row.eng && GROW_ROWS.includes(row.eng))
+          .sort((a, b) => GROW_ROWS.indexOf(a.eng!) - GROW_ROWS.indexOf(b.eng!))
+          .map((row) => (row.eng === GROWN_FROM_ROW && seed ? { ...row, value: <EntityLink entity={seed} icon /> } : row)),
+        ...known(entity.seedPrice, { label: s.seedPrice, value: <Price field={entity.seedPrice} /> }),
+        ...known(entity.regrows, { label: s.regrows, value: <Value field={entity.regrows} /> }),
+      ];
+      for (const row of [...GROW_ROWS, CROP_NAME_ROW]) hiddenRows.add(row);
+      if (growRows.length > 0) {
+        sections.push({
+          id: "grow",
+          title: s.acquisition.crop,
+          tone: "gallery",
+          body: <FactTable rows={growRows} />,
+        });
+      }
       break;
     }
 
@@ -809,13 +840,24 @@ export async function EntityView({ entity }: { entity: Entity }) {
       if (entity.sellPrice.value !== null) {
         lead.push(sells(entity.sellPrice.value));
       }
-      if (planetoids.length === 0) hasUnknown = true;
+      const treeRow = (entity.extra ?? []).find((row) => SOURCE_TREE_ROWS.includes(row.label.eng ?? ""));
+      const tree = treeRow?.value.eng ? await findByEnglishName(["forage", "crop"], treeRow.value.eng) : null;
+      if (planetoids.length === 0 && !treeRow) hasUnknown = true;
       leadBlock = (
         <FactStrip
           facts={leadFacts([
             {
               label: s.where,
-              value: planetoids.length > 0 ? <EntityLinks entities={planetoids} /> : <UnknownSlip />,
+              value:
+                planetoids.length > 0 ? (
+                  <EntityLinks entities={planetoids} />
+                ) : tree ? (
+                  <EntityLink entity={tree} />
+                ) : treeRow ? (
+                  localize(treeRow.value, locale)
+                ) : (
+                  <UnknownSlip />
+                ),
             },
             { label: s.season, value: <SeasonWords seasons={entity.seasons} /> },
             { label: s.sellPrice, value: <SellPrice field={entity.sellPrice} /> },
@@ -839,7 +881,13 @@ export async function EntityView({ entity }: { entity: Entity }) {
           rows: [
             ...(planetoids.length > 0 ? [{ label: s.where, value: <EntityLinks entities={planetoids} /> }] : []),
             { label: s.season, value: <SeasonWords seasons={entity.seasons} /> },
-            ...added,
+            ...added.map((row) =>
+              row.eng === FORAGE_TYPE_ROW
+                ? { ...row, label: s.forageKind }
+                : tree && row.eng === treeRow?.label.eng
+                  ? { ...row, value: <EntityLink entity={tree} /> }
+                  : row,
+            ),
           ],
         },
       ];
@@ -1831,6 +1879,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
         body: <DataParts mentions={parts} ctx={ctx} more={() => t("data.seeTable")} />,
       });
     }
+    for (const group of oneRow) for (const row of INFOBOX_COVERED_BY[group.key] ?? []) hiddenRows.add(row);
     if (oneRow.length > 0) {
       sections.push({
         id: "extras",
@@ -1865,7 +1914,10 @@ export async function EntityView({ entity }: { entity: Entity }) {
   }
 
   const infoGroups = groups
-    .map((group) => ({ ...group, rows: group.rows.filter((row) => !inLead.has(row.label)) }))
+    .map((group) => ({
+      ...group,
+      rows: group.rows.filter((row) => !inLead.has(row.label) && !(row.eng && hiddenRows.has(row.eng))),
+    }))
     .filter((group) => group.rows.length > 0);
   const leadLines = inLead.has(s.sellPrice)
     ? lead.filter((line) => typeof line !== "string" || !sellsLines.has(line))

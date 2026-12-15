@@ -922,7 +922,8 @@
     "seeAllLiving": "{place}의 {group, select, fish {물고기} bug {곤충} critter {동물} other {채집 재료}} {count}종 모두 보기",
     "poolPulls": "뽑을 수 있는 것",
     "poolExchange": "교환소",
-    "everyPool": "데이터 표에서 모든 뽑기 보기"
+    "everyPool": "데이터 표에서 모든 뽑기 보기",
+    "forageKind": "채집 재료 종류"
   },
   "plate": {
     "found": "발견",

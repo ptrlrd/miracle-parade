@@ -922,7 +922,8 @@
     "seeAllLiving": "Xem tất cả {count} {group, select, fish {loài cá} bug {loài côn trùng} critter {loài động vật} other {vật thu thập}} trên {place}",
     "poolPulls": "Những gì bạn có thể nhận",
     "poolExchange": "Quầy đổi",
-    "everyPool": "Mọi vòng quay trong bảng dữ liệu"
+    "everyPool": "Mọi vòng quay trong bảng dữ liệu",
+    "forageKind": "Loại vật thu thập"
   },
   "plate": {
     "found": "Đã tìm thấy",
