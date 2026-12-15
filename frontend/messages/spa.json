@@ -1541,7 +1541,7 @@
   },
   "toolsPage": {
     "title": "Herramientas",
-    "lead": "Pequeñas ayudas creadas sobre la wiki: una lista diaria, una calculadora de cruce de flores, un buscador de regalos, un reloj de eventos, un calendario, tablas y accesos directos.",
+    "lead": "Todo lo que puedes usar sobre la wiki: una lista diaria, planificadores para tu casa, tus atuendos y tus viajes, calculadoras, consultas rápidas y tablones para conocer a otros jugadores.",
     "main": "Empieza aquí",
     "items": {
       "dailies": {
@@ -1577,7 +1577,7 @@
         "body": "Enlaces de un toque a la página oficial de canje."
       },
       "planet": {
-        "title": "Mi planeta",
+        "title": "Tu cuenta",
         "body": "Tus vecinos y lo que has encontrado."
       },
       "voyage": {
@@ -1630,7 +1630,7 @@
         "body": "Pregunta a otros jugadores sobre el juego y responde a sus preguntas."
       },
       "market": {
-        "title": "Tablón del mercado",
+        "title": "Mercado",
         "body": "Encuentra los planetas que más pagan por los cultivos y los que venden los artículos de La tiendecita de Glenn que buscas, y anuncia el tuyo."
       },
       "discord": {
@@ -2257,7 +2257,7 @@
       "one": "Una tarjeta por cuenta. Si publicas otra vez, se reemplaza.",
       "expires": "Una tarjeta se retira 14 días después de la última vez que la guardaste. Guárdala de nuevo para mantenerla.",
       "links": "Sin enlaces, direcciones web ni menciones con @.",
-      "kind": "Sé amable. Las tarjetas que no lo son se quitan.",
+      "kind": "Sé amable. Las tarjetas ofensivas se quitan.",
       "shown": "Una tarjeta muestra solo lo que escribes en ella, nunca tu nombre de Discord."
     },
     "yours": "Tu tarjeta",
@@ -2316,7 +2316,8 @@
     "copied": "Copiado",
     "remove": "Quitar",
     "removeYes": "Sí, quitarla",
-    "removeFailed": "No se pudo quitar la tarjeta. Inténtalo de nuevo."
+    "removeFailed": "No se pudo quitar la tarjeta. Inténtalo de nuevo.",
+    "showAll": "Ver todo"
   },
   "codeBoard": {
     "title": "Códigos y grupos",
@@ -2326,7 +2327,8 @@
       "one": "Una publicación de cada tipo por cuenta. Publicar de nuevo la sustituye.",
       "expires": "Las búsquedas de grupo duran 7 días. Las invitaciones se retiran tras su fecha de fin, o a los 14 días si no se indica ninguna.",
       "links": "Solo el campo de invitación admite un enlace, y debe empezar por https://. Nada de enlaces ni menciones con @ en otros campos.",
-      "shown": "Una publicación solo muestra lo que escribes, nunca tu nombre de Discord."
+      "shown": "Una publicación solo muestra lo que escribes, nunca tu nombre de Discord.",
+      "kind": "Sé amable. Las publicaciones ofensivas se quitan."
     },
     "kinds": {
       "event": "Invitaciones",
@@ -2377,7 +2379,8 @@
     "toMarket": "Para los precios de cultivos de hoy y las existencias de La tiendecita de Glenn, mira el Mercado.",
     "rules": {
       "cap": "Hasta 5 publicaciones de venta y 5 de búsqueda por cuenta.",
-      "expires": "Una publicación se retira 7 días después de publicarla. Bórrala antes si el intercambio ya está hecho."
+      "expires": "Una publicación se retira 7 días después de publicarla. Bórrala antes si el intercambio ya está hecho.",
+      "kind": "Sé amable. Los anuncios ofensivos se quitan."
     },
     "kinds": {
       "sell": "Vendo",
@@ -2408,7 +2411,8 @@
     "emptyFiltered": "Ninguna publicación coincide. Prueba con otro servidor u objeto.",
     "priceEach": "{price} {coin} cada uno",
     "noPrice": "Precio no indicado",
-    "removeFailed": "No se pudo quitar la publicación. Inténtalo de nuevo."
+    "removeFailed": "No se pudo quitar la publicación. Inténtalo de nuevo.",
+    "filterItemHint": "Cualquier objeto"
   },
   "questions": {
     "title": "Preguntas",
@@ -2416,7 +2420,8 @@
     "lead": "Pregunta a otros jugadores sobre el juego y ayuda a responder sus preguntas. Leer no requiere cuenta.",
     "rules": {
       "plain": "Solo texto sin formato. Nada de enlaces, direcciones web ni menciones con @.",
-      "name": "Tu nombre de Discord se muestra junto a lo que escribes."
+      "name": "Tu nombre de Discord se muestra junto a lo que escribes.",
+      "kind": "Sé amable. Las preguntas y respuestas ofensivas se quitan."
     },
     "ask": "Hacer una pregunta",
     "titleLabel": "Pregunta",
@@ -2443,7 +2448,8 @@
       "titleLong": "La pregunta puede tener hasta 100 caracteres.",
       "body": "Escribe algo de texto.",
       "bodyLong": "El texto puede tener hasta 1000 caracteres."
-    }
+    },
+    "searchHint": "Palabras de una pregunta"
   },
   "askSite": {
     "open": "Pregunta a {name}",
@@ -2949,7 +2955,7 @@
       "newschannel": "Para el equipo del servidor: elige el canal donde las noticias oficiales se publican automáticamente en cuanto salen.",
       "marketBrowse": "Los precios de hoy del mercado verde y las existencias de La tiendecita de Glenn, por servidor o por objeto, con códigos estelares.",
       "marketList": "Publica tu planeta desde Discord: tu código estelar y los tres precios de cultivos de esta semana. Después, unos botones permiten actualizar precios, añadir o quitar artículos de tienda, o retirar la publicación. Con la opción item, los nombres de La tiendecita de Glenn aparecen mientras escribes.",
-      "marketAlert": "add, list o remove: un mensaje directo cuando un planeta publica un objeto que buscas, o un cultivo a tu precio o más. Hasta 10 alertas.",
+      "marketAlert": "Un mensaje directo cuando un planeta publica un objeto que buscas, o un cultivo a tu precio o más. Añade, consulta y quita hasta 10 alertas.",
       "marketCrops": "Los cultivos que busca el mercado verde en el periodo actual.",
       "currency": "Una moneda y para qué sirve.",
       "help": "Lo que puede hacer Mobai, además de un formulario para pedir ayuda o informar de un problema, que llega al equipo del sitio."
@@ -2963,7 +2969,8 @@
     "marketTitle": "Comandos del Mercado",
     "marketLead": "El <market>Mercado</market> en Discord: lo que pagan y venden hoy los planetas de los jugadores, con los códigos estelares para visitarlos.",
     "timelyTitle": "Tu progreso y lo que pasa ahora",
-    "extrasTitle": "También incluye"
+    "extrasTitle": "También incluye",
+    "copyCommand": "Copiar el comando {command}"
   },
   "iconIndex": {
     "pageTitle": "Índice de iconos para desarrolladores",

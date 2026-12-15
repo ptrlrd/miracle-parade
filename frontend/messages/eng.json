@@ -1789,7 +1789,7 @@
   },
   "toolsPage": {
     "title": "Tools",
-    "lead": "Small helpers built on top of the wiki: a daily checklist, a flower breeding calculator, a gift finder, an event clock, a calendar, tables and shortcuts.",
+    "lead": "Everything you can use on top of the wiki: a daily checklist, planners for your house, outfits and voyages, calculators, quick lookups and boards for meeting other players.",
     "main": "Start here",
     "items": {
       "dailies": {
@@ -1825,7 +1825,7 @@
         "body": "One-tap links to the official redeem page."
       },
       "planet": {
-        "title": "My planet",
+        "title": "Your account",
         "body": "Your neighbors and what you have found."
       },
       "voyage": {
@@ -1878,7 +1878,7 @@
         "body": "Ask other players about the game and answer their questions."
       },
       "market": {
-        "title": "Market board",
+        "title": "Market",
         "body": "Find the planets paying the most for crops and selling the Glenn's Goods items you want, and list your own."
       },
       "discord": {
@@ -2505,7 +2505,7 @@
       "one": "One card per account. Posting again replaces it.",
       "expires": "A card comes down 14 days after you last saved it. Save it again to keep it up.",
       "links": "No links, web addresses or @ mentions.",
-      "kind": "Be kind. Cards that are not get removed.",
+      "kind": "Be kind. Unkind cards are removed.",
       "shown": "A card shows only what you type on it, never your Discord name."
     },
     "yours": "Your card",
@@ -2564,7 +2564,8 @@
     "copied": "Copied",
     "remove": "Remove",
     "removeYes": "Yes, remove it",
-    "removeFailed": "The card could not be removed. Try again."
+    "removeFailed": "The card could not be removed. Try again.",
+    "showAll": "Show all"
   },
   "codeBoard": {
     "title": "Codes and groups",
@@ -2574,7 +2575,8 @@
       "one": "One post of each kind per account. Posting again replaces it.",
       "expires": "Team-up posts stay up 7 days. Event invites come down after their end date, or after 14 days if none is given.",
       "links": "Only the event invite field takes a link, and it must start with https://. No links or @ mentions anywhere else.",
-      "shown": "A post shows only what you type on it, never your Discord name."
+      "shown": "A post shows only what you type on it, never your Discord name.",
+      "kind": "Be kind. Unkind posts are removed."
     },
     "kinds": {
       "event": "Event invites",
@@ -2625,7 +2627,8 @@
     "toMarket": "For today's crop prices and Glenn's Goods stock, see the Market.",
     "rules": {
       "cap": "Up to 5 selling and 5 wanted listings per account.",
-      "expires": "A listing comes down 7 days after you post it. Delete it sooner once the trade is done."
+      "expires": "A listing comes down 7 days after you post it. Delete it sooner once the trade is done.",
+      "kind": "Be kind. Unkind listings are removed."
     },
     "kinds": {
       "sell": "Selling",
@@ -2656,7 +2659,8 @@
     "emptyFiltered": "No listings match. Try another server or item.",
     "priceEach": "{price} {coin} each",
     "noPrice": "Price not given",
-    "removeFailed": "The listing could not be removed. Try again."
+    "removeFailed": "The listing could not be removed. Try again.",
+    "filterItemHint": "Any item"
   },
   "questions": {
     "title": "Questions",
@@ -2664,7 +2668,8 @@
     "lead": "Ask other players about the game and help answer their questions. Reading needs no account.",
     "rules": {
       "plain": "Plain text only. No links, web addresses or @ mentions.",
-      "name": "Your Discord name is shown beside what you write."
+      "name": "Your Discord name is shown beside what you write.",
+      "kind": "Be kind. Unkind questions and replies are removed."
     },
     "ask": "Ask a question",
     "titleLabel": "Question",
@@ -2691,7 +2696,8 @@
       "titleLong": "The question can be up to 100 characters.",
       "body": "Write some text.",
       "bodyLong": "The text can be up to 1,000 characters."
-    }
+    },
+    "searchHint": "Words from a question"
   },
   "askSite": {
     "open": "Ask {name}",
@@ -3189,7 +3195,7 @@
       "newschannel": "For server staff: choose the channel where official news is posted automatically as it comes out.",
       "marketBrowse": "Today's Greenmarket prices and Glenn's Goods stock, by server or by item, with Star Codes.",
       "marketList": "List your planet from Discord: your Star Code and this week's three crop prices. Buttons then let you update prices, add or remove shop items, or take the listing down. With the item option, Glenn's Goods names appear as you type.",
-      "marketAlert": "add, list or remove: a DM when a planet lists an item you want, or a crop at or above your price. Up to 10 alerts.",
+      "marketAlert": "Get a DM when a planet lists an item you want, or a crop at or above your price. Add, list and remove up to 10 alerts.",
       "marketCrops": "The crops featured in the current Greenmarket window.",
       "currency": "A currency and what it is used for.",
       "help": "What Mobai can do, plus a form to ask for help or report a problem, sent to the site team."
@@ -3199,7 +3205,8 @@
       "moderation": "Moderation tools for server staff: warnings, automod, audit logs, and welcome messages.",
       "community": "Polls, reminders, suggestions and scheduled announcements."
     },
-    "unofficial": "Mobai is an unofficial fan project and is not affiliated with HoYoverse. Its game data comes from the public Miracle Parade API."
+    "unofficial": "Mobai is an unofficial fan project and is not affiliated with HoYoverse. Its game data comes from the public Miracle Parade API.",
+    "copyCommand": "Copy the command {command}"
   },
   "iconIndex": {
     "pageTitle": "Icon index for developers",

@@ -1541,7 +1541,7 @@
   },
   "toolsPage": {
     "title": "Công cụ",
-    "lead": "Các trợ thủ nhỏ dựa trên wiki: danh sách hằng ngày, công cụ tính lai hoa, tìm quà tặng, đồng hồ sự kiện, lịch, bảng dữ liệu và lối tắt.",
+    "lead": "Mọi công cụ dựa trên wiki: danh sách hằng ngày, công cụ lên kế hoạch cho nhà, trang phục và chuyến du hành, máy tính, tra cứu nhanh và bảng tin để gặp người chơi khác.",
     "main": "Bắt đầu từ đây",
     "items": {
       "dailies": {
@@ -1577,7 +1577,7 @@
         "body": "Liên kết một chạm tới trang đổi mã chính thức."
       },
       "planet": {
-        "title": "Hành tinh của tôi",
+        "title": "Tài khoản của bạn",
         "body": "Hàng xóm của bạn và những gì bạn đã tìm thấy."
       },
       "voyage": {
@@ -1630,7 +1630,7 @@
         "body": "Hỏi người chơi khác về game và trả lời câu hỏi của họ."
       },
       "market": {
-        "title": "Bảng chợ",
+        "title": "Chợ",
         "body": "Tìm những hành tinh thu mua cây trồng giá cao nhất và đang bán món đồ Tiệm Của Glenn bạn cần, rồi đăng hành tinh của bạn."
       },
       "discord": {
@@ -2316,7 +2316,8 @@
     "copied": "Đã sao chép",
     "remove": "Gỡ bỏ",
     "removeYes": "Có, gỡ bỏ",
-    "removeFailed": "Không thể gỡ bỏ thẻ. Hãy thử lại."
+    "removeFailed": "Không thể gỡ bỏ thẻ. Hãy thử lại.",
+    "showAll": "Hiện tất cả"
   },
   "codeBoard": {
     "title": "Mã và nhóm",
@@ -2326,7 +2327,8 @@
       "one": "Mỗi tài khoản một bài cho mỗi loại. Đăng lại sẽ thay bài cũ.",
       "expires": "Bài tìm nhóm hiển thị 7 ngày. Lời mời sự kiện được gỡ sau ngày kết thúc, hoặc sau 14 ngày nếu không ghi ngày.",
       "links": "Chỉ ô lời mời sự kiện mới nhận liên kết, và phải bắt đầu bằng https://. Những chỗ khác không được có liên kết hay nhắc tên bằng @.",
-      "shown": "Bài đăng chỉ hiển thị những gì bạn nhập, không bao giờ hiện tên Discord của bạn."
+      "shown": "Bài đăng chỉ hiển thị những gì bạn nhập, không bao giờ hiện tên Discord của bạn.",
+      "kind": "Hãy cư xử tử tế. Bài đăng không tử tế sẽ bị gỡ bỏ."
     },
     "kinds": {
       "event": "Lời mời sự kiện",
@@ -2377,7 +2379,8 @@
     "toMarket": "Giá cây trồng hôm nay và hàng của Tiệm Của Glenn có ở Chợ.",
     "rules": {
       "cap": "Mỗi tài khoản tối đa 5 bài bán và 5 bài tìm mua.",
-      "expires": "Bài đăng được gỡ sau 7 ngày. Hãy xóa sớm hơn khi đã trao đổi xong."
+      "expires": "Bài đăng được gỡ sau 7 ngày. Hãy xóa sớm hơn khi đã trao đổi xong.",
+      "kind": "Hãy cư xử tử tế. Tin đăng không tử tế sẽ bị gỡ bỏ."
     },
     "kinds": {
       "sell": "Bán",
@@ -2408,7 +2411,8 @@
     "emptyFiltered": "Không có bài phù hợp. Thử máy chủ hoặc vật phẩm khác.",
     "priceEach": "{price} {coin} mỗi cái",
     "noPrice": "Chưa ghi giá",
-    "removeFailed": "Không gỡ được bài đăng. Hãy thử lại."
+    "removeFailed": "Không gỡ được bài đăng. Hãy thử lại.",
+    "filterItemHint": "Bất kỳ vật phẩm nào"
   },
   "questions": {
     "title": "Hỏi đáp",
@@ -2416,7 +2420,8 @@
     "lead": "Hỏi người chơi khác về game và giúp trả lời câu hỏi của họ. Đọc không cần tài khoản.",
     "rules": {
       "plain": "Chỉ dùng văn bản thường. Không có liên kết, địa chỉ web hay nhắc tên bằng @.",
-      "name": "Tên Discord của bạn hiển thị bên cạnh những gì bạn viết."
+      "name": "Tên Discord của bạn hiển thị bên cạnh những gì bạn viết.",
+      "kind": "Hãy cư xử tử tế. Câu hỏi và trả lời không tử tế sẽ bị gỡ bỏ."
     },
     "ask": "Đặt câu hỏi",
     "titleLabel": "Câu hỏi",
@@ -2443,7 +2448,8 @@
       "titleLong": "Câu hỏi dài tối đa 100 ký tự.",
       "body": "Hãy viết nội dung.",
       "bodyLong": "Nội dung dài tối đa 1.000 ký tự."
-    }
+    },
+    "searchHint": "Từ trong câu hỏi"
   },
   "askSite": {
     "open": "Hỏi {name}",
@@ -2949,7 +2955,7 @@
       "newschannel": "Dành cho ban quản trị máy chủ: chọn kênh nơi tin tức chính thức được tự động đăng ngay khi có.",
       "marketBrowse": "Giá Chợ Xanh và hàng của Tiệm Của Glenn hôm nay, theo máy chủ hoặc theo vật phẩm, kèm Mã Trời Sao.",
       "marketList": "Đăng hành tinh của bạn từ Discord: Mã Trời Sao và ba giá cây trồng của tuần này. Sau đó có các nút để cập nhật giá, thêm hoặc bớt hàng cửa hàng, hoặc gỡ bài đăng. Với tùy chọn item, tên hàng của Tiệm Của Glenn hiện ra khi bạn gõ.",
-      "marketAlert": "add, list hoặc remove: tin nhắn riêng khi có hành tinh đăng vật phẩm bạn cần, hoặc cây trồng từ mức giá của bạn trở lên. Tối đa 10 thông báo.",
+      "marketAlert": "Tin nhắn riêng khi có hành tinh đăng vật phẩm bạn cần, hoặc cây trồng từ mức giá của bạn trở lên. Thêm, xem và xóa tối đa 10 thông báo.",
       "marketCrops": "Các cây trồng Chợ Xanh đang thu mua trong kỳ hiện tại.",
       "currency": "Một loại tiền tệ và công dụng của nó.",
       "help": "Những gì Mobai làm được, cùng biểu mẫu để nhờ trợ giúp hoặc báo lỗi, gửi tới nhóm quản trị trang."
@@ -2963,7 +2969,8 @@
     "marketTitle": "Lệnh Chợ",
     "marketLead": "<market>Chợ</market> trên Discord: hôm nay hành tinh của người chơi thu mua và bán gì, kèm Mã Trời Sao để ghé thăm.",
     "timelyTitle": "Tiến độ của bạn và những gì đang diễn ra",
-    "extrasTitle": "Ngoài ra còn có"
+    "extrasTitle": "Ngoài ra còn có",
+    "copyCommand": "Sao chép lệnh {command}"
   },
   "iconIndex": {
     "pageTitle": "Danh mục biểu tượng cho nhà phát triển",

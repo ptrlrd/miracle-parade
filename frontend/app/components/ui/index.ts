@@ -33,3 +33,4 @@ export { Segmented, type SegmentOption } from "./Segmented";
 export { EnglishNote, InEnglish } from "./InEnglish";
 export { JumpChips, type JumpChip } from "./JumpChips";
 export { EmptyState } from "./EmptyState";
+export { CopyText, copyText } from "./CopyText";

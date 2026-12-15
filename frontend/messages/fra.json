@@ -1541,7 +1541,7 @@
   },
   "toolsPage": {
     "title": "Outils",
-    "lead": "De petits outils bâtis sur le wiki : une liste de tâches quotidiennes, un calculateur de croisement de fleurs, un guide des cadeaux, une horloge des événements, un calendrier, des tableaux et des raccourcis.",
+    "lead": "Tout ce qui s'appuie sur le wiki : une liste quotidienne, des planificateurs pour ta maison, tes tenues et tes voyages, des calculateurs, des recherches rapides et des tableaux pour rencontrer d'autres joueurs.",
     "main": "Commence ici",
     "items": {
       "dailies": {
@@ -1577,7 +1577,7 @@
         "body": "Des liens directs vers la page d'échange officielle."
       },
       "planet": {
-        "title": "Ma planète",
+        "title": "Ton compte",
         "body": "Tes voisins et ce que tu as trouvé."
       },
       "voyage": {
@@ -1630,7 +1630,7 @@
         "body": "Pose tes questions sur le jeu aux autres joueurs et réponds aux leurs."
       },
       "market": {
-        "title": "Tableau du marché",
+        "title": "Marché",
         "body": "Trouve les planètes qui paient le mieux les cultures et celles qui vendent les articles de la Boutique de Glenn que tu cherches, et inscris la tienne."
       },
       "discord": {
@@ -2257,7 +2257,7 @@
       "one": "Une carte par compte. Publier à nouveau la remplace.",
       "expires": "Une carte est retirée 14 jours après ton dernier enregistrement. Enregistre-la de nouveau pour la garder affichée.",
       "links": "Pas de liens, d'adresses web ni de mentions @.",
-      "kind": "Sois bienveillant. Les cartes qui ne le sont pas sont retirées.",
+      "kind": "Sois bienveillant. Les cartes malveillantes sont retirées.",
       "shown": "Une carte n'affiche que ce que tu y écris, jamais ton nom Discord."
     },
     "yours": "Ta carte",
@@ -2316,7 +2316,8 @@
     "copied": "Copié",
     "remove": "Retirer",
     "removeYes": "Oui, la retirer",
-    "removeFailed": "La carte n'a pas pu être retirée. Réessaie."
+    "removeFailed": "La carte n'a pas pu être retirée. Réessaie.",
+    "showAll": "Tout afficher"
   },
   "codeBoard": {
     "title": "Codes et groupes",
@@ -2326,7 +2327,8 @@
       "one": "Une publication de chaque type par compte. Publier à nouveau la remplace.",
       "expires": "Les recherches de groupe restent 7 jours. Les invitations disparaissent après leur date de fin, ou après 14 jours si aucune n'est indiquée.",
       "links": "Seul le champ d'invitation accepte un lien, et il doit commencer par https://. Aucun lien ni mention @ ailleurs.",
-      "shown": "Une publication n'affiche que ce que tu y écris, jamais ton nom Discord."
+      "shown": "Une publication n'affiche que ce que tu y écris, jamais ton nom Discord.",
+      "kind": "Sois bienveillant. Les annonces malveillantes sont retirées."
     },
     "kinds": {
       "event": "Invitations",
@@ -2377,7 +2379,8 @@
     "toMarket": "Pour les prix des cultures du jour et le stock de la Boutique de Glenn, va voir le Marché.",
     "rules": {
       "cap": "Jusqu'à 5 annonces de vente et 5 de recherche par compte.",
-      "expires": "Une annonce disparaît 7 jours après sa publication. Supprime-la plus tôt une fois l'échange fait."
+      "expires": "Une annonce disparaît 7 jours après sa publication. Supprime-la plus tôt une fois l'échange fait.",
+      "kind": "Sois bienveillant. Les annonces malveillantes sont retirées."
     },
     "kinds": {
       "sell": "Vente",
@@ -2408,7 +2411,8 @@
     "emptyFiltered": "Aucune annonce ne correspond. Essaie un autre serveur ou objet.",
     "priceEach": "{price} {coin} l'unité",
     "noPrice": "Prix non indiqué",
-    "removeFailed": "L'annonce n'a pas pu être retirée. Réessaie."
+    "removeFailed": "L'annonce n'a pas pu être retirée. Réessaie.",
+    "filterItemHint": "N'importe quel objet"
   },
   "questions": {
     "title": "Questions",
@@ -2416,7 +2420,8 @@
     "lead": "Pose tes questions sur le jeu aux autres joueurs et aide à répondre aux leurs. La lecture ne demande aucun compte.",
     "rules": {
       "plain": "Texte simple uniquement. Pas de liens, d'adresses web ni de mentions @.",
-      "name": "Ton nom Discord est affiché à côté de ce que tu écris."
+      "name": "Ton nom Discord est affiché à côté de ce que tu écris.",
+      "kind": "Sois bienveillant. Les questions et réponses malveillantes sont retirées."
     },
     "ask": "Poser une question",
     "titleLabel": "Question",
@@ -2443,7 +2448,8 @@
       "titleLong": "La question peut faire jusqu'à 100 caractères.",
       "body": "Écris un peu de texte.",
       "bodyLong": "Le texte peut faire jusqu'à 1 000 caractères."
-    }
+    },
+    "searchHint": "Mots d'une question"
   },
   "askSite": {
     "open": "Demander à {name}",
@@ -2949,7 +2955,7 @@
       "newschannel": "Pour l'équipe du serveur : choisissez le salon où les actualités officielles sont publiées automatiquement dès leur sortie.",
       "marketBrowse": "Les prix du jour de la bourse verte et le stock de la Boutique de Glenn, par serveur ou par objet, avec les codes stellaires.",
       "marketList": "Inscrivez votre planète depuis Discord : votre code stellaire et les trois prix de cultures de la semaine. Des boutons permettent ensuite de mettre à jour les prix, d'ajouter ou de retirer des articles de boutique, ou de retirer l'annonce. Avec l'option item, les noms de la Boutique de Glenn s'affichent pendant la saisie.",
-      "marketAlert": "add, list ou remove : un message privé quand une planète propose un objet que vous cherchez, ou une culture à votre prix ou plus. Jusqu'à 10 alertes.",
+      "marketAlert": "Un message privé quand une planète propose un objet que vous cherchez, ou une culture à votre prix ou plus. Ajoutez, consultez et supprimez jusqu'à 10 alertes.",
       "marketCrops": "Les cultures recherchées par la bourse verte pendant la période en cours.",
       "currency": "Une monnaie et son usage.",
       "help": "Ce que Mobai sait faire, plus un formulaire pour demander de l'aide ou signaler un problème, envoyé à l'équipe du site."
@@ -2963,7 +2969,8 @@
     "marketTitle": "Commandes du Marché",
     "marketLead": "Le <market>Marché</market> dans Discord : ce que les planètes des joueurs paient et vendent aujourd'hui, avec les codes stellaires pour s'y rendre.",
     "timelyTitle": "Votre progression et ce qui se passe en ce moment",
-    "extrasTitle": "Également inclus"
+    "extrasTitle": "Également inclus",
+    "copyCommand": "Copier la commande {command}"
   },
   "iconIndex": {
     "pageTitle": "Index des icônes pour les développeurs",

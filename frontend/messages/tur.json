@@ -1541,7 +1541,7 @@
   },
   "toolsPage": {
     "title": "Araçlar",
-    "lead": "Vikinin üzerine kurulu küçük yardımcılar: günlük kontrol listesi, çiçek melezleme hesaplayıcısı, hediye bulucu, etkinlik saati, takvim, tablolar ve kısayollar.",
+    "lead": "Vikinin üzerine kurulu her şey: günlük kontrol listesi, ev, kıyafet ve yolculuk planlayıcıları, hesaplayıcılar, hızlı başvuru araçları ve diğer oyuncularla tanışma panoları.",
     "main": "Buradan başla",
     "items": {
       "dailies": {
@@ -1577,7 +1577,7 @@
         "body": "Resmi kod kullanma sayfasına tek dokunuşluk bağlantılar."
       },
       "planet": {
-        "title": "Gezegenim",
+        "title": "Hesabın",
         "body": "Komşuların ve buldukların."
       },
       "voyage": {
@@ -1630,7 +1630,7 @@
         "body": "Oyunla ilgili diğer oyunculara soru sor ve onların sorularını cevapla."
       },
       "market": {
-        "title": "Pazar panosu",
+        "title": "Pazar",
         "body": "Mahsullere en çok ödeyen ve aradığın Glenn'in Dükkanı eşyalarını satan gezegenleri bul, kendi gezegenini de listele."
       },
       "discord": {
@@ -2316,7 +2316,8 @@
     "copied": "Kopyalandı",
     "remove": "Kaldır",
     "removeYes": "Evet, kaldır",
-    "removeFailed": "Kart kaldırılamadı. Tekrar dene."
+    "removeFailed": "Kart kaldırılamadı. Tekrar dene.",
+    "showAll": "Tümünü göster"
   },
   "codeBoard": {
     "title": "Kodlar ve gruplar",
@@ -2326,7 +2327,8 @@
       "one": "Her hesap, her türden tek bir gönderi paylaşabilir. Yeniden paylaşmak öncekinin yerini alır.",
       "expires": "Takım arama gönderileri 7 gün kalır. Etkinlik davetleri bitiş tarihinden sonra, tarih verilmemişse 14 gün sonra kaldırılır.",
       "links": "Yalnızca etkinlik daveti alanına bağlantı yazılabilir ve https:// ile başlamalıdır. Başka hiçbir yerde bağlantı veya @ bahsetmesi olamaz.",
-      "shown": "Gönderide yalnızca yazdıkların görünür, Discord adın asla görünmez."
+      "shown": "Gönderide yalnızca yazdıkların görünür, Discord adın asla görünmez.",
+      "kind": "Nazik ol. Nazik olmayan gönderiler kaldırılır."
     },
     "kinds": {
       "event": "Etkinlik davetleri",
@@ -2377,7 +2379,8 @@
     "toMarket": "Bugünün mahsul fiyatları ve Glenn'in Dükkanı stoğu için Pazar'a bak.",
     "rules": {
       "cap": "Hesap başına en fazla 5 satış ve 5 arama ilanı.",
-      "expires": "Bir ilan, paylaşıldıktan 7 gün sonra kaldırılır. Takas bittiyse daha erken sil."
+      "expires": "Bir ilan, paylaşıldıktan 7 gün sonra kaldırılır. Takas bittiyse daha erken sil.",
+      "kind": "Nazik ol. Nazik olmayan ilanlar kaldırılır."
     },
     "kinds": {
       "sell": "Satıyorum",
@@ -2408,7 +2411,8 @@
     "emptyFiltered": "Eşleşen ilan yok. Başka bir sunucu ya da eşya dene.",
     "priceEach": "Tanesi {price} {coin}",
     "noPrice": "Fiyat belirtilmemiş",
-    "removeFailed": "İlan kaldırılamadı. Tekrar dene."
+    "removeFailed": "İlan kaldırılamadı. Tekrar dene.",
+    "filterItemHint": "Herhangi bir eşya"
   },
   "questions": {
     "title": "Sorular",
@@ -2416,7 +2420,8 @@
     "lead": "Oyunla ilgili diğer oyunculara soru sor ve onların sorularını cevaplamaya yardım et. Okumak için hesap gerekmez.",
     "rules": {
       "plain": "Yalnızca düz metin. Bağlantı, web adresi veya @ bahsetmesi olamaz.",
-      "name": "Yazdıklarının yanında Discord adın gösterilir."
+      "name": "Yazdıklarının yanında Discord adın gösterilir.",
+      "kind": "Nazik ol. Nazik olmayan sorular ve yanıtlar kaldırılır."
     },
     "ask": "Soru sor",
     "titleLabel": "Soru",
@@ -2443,7 +2448,8 @@
       "titleLong": "Soru en fazla 100 karakter olabilir.",
       "body": "Bir şeyler yaz.",
       "bodyLong": "Metin en fazla 1.000 karakter olabilir."
-    }
+    },
+    "searchHint": "Sorudaki kelimeler"
   },
   "askSite": {
     "open": "{name}'ye sor",
@@ -2949,7 +2955,7 @@
       "newschannel": "Sunucu yetkilileri için: resmi haberlerin yayımlandıkça otomatik olarak gönderileceği kanalı seç.",
       "marketBrowse": "Bugünün Organik Pazar fiyatları ve Glenn'in Dükkanı stoğu, sunucuya veya eşyaya göre, Yıldız Kodlarıyla.",
       "marketList": "Gezegenini Discord'dan listele: Yıldız Kodun ve bu haftanın üç mahsul fiyatı. Ardından düğmelerle fiyatları güncelleyebilir, dükkan ürünü ekleyip çıkarabilir veya listeni kaldırabilirsin. item seçeneğiyle Glenn'in Dükkanı ürün adları yazarken önerilir.",
-      "marketAlert": "add, list veya remove: bir gezegen istediğin eşyayı ya da belirlediğin fiyat ve üzerindeki bir mahsulü listelediğinde özel mesaj alırsın. En fazla 10 uyarı.",
+      "marketAlert": "Bir gezegen istediğin eşyayı ya da belirlediğin fiyat ve üzerindeki bir mahsulü listelediğinde özel mesaj alırsın. En fazla 10 uyarı ekleyip görebilir ve silebilirsin.",
       "marketCrops": "Organik Pazar'ın bu dönemde aradığı mahsuller.",
       "currency": "Bir para birimi ve ne işe yaradığı.",
       "help": "Mobai'nin neler yapabildiği ve site ekibine yardım isteği ya da sorun bildirimi göndermek için bir form."
@@ -2963,7 +2969,8 @@
     "marketTitle": "Pazar komutları",
     "marketLead": "Discord'da <market>Pazar</market>: oyuncuların gezegenlerinin bugün ne ödediği ve ne sattığı, ziyaret için Yıldız Kodlarıyla birlikte.",
     "timelyTitle": "İlerlemen ve şu anda olanlar",
-    "extrasTitle": "Ayrıca"
+    "extrasTitle": "Ayrıca",
+    "copyCommand": "{command} komutunu kopyala"
   },
   "iconIndex": {
     "pageTitle": "Geliştiriciler için simge dizini",

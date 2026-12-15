@@ -1541,7 +1541,7 @@
   },
   "toolsPage": {
     "title": "Strumenti",
-    "lead": "Piccoli aiuti basati sulla wiki: una lista giornaliera, un calcolatore per gli incroci dei fiori, un cerca-regali, un orologio degli eventi, un calendario, tabelle e scorciatoie.",
+    "lead": "Tutto ciò che puoi usare sopra la wiki: una lista giornaliera, pianificatori per casa, outfit e viaggi, calcolatori, consultazioni rapide e bacheche per conoscere altri giocatori.",
     "main": "Inizia da qui",
     "items": {
       "dailies": {
@@ -1577,7 +1577,7 @@
         "body": "Link che con un tocco portano alla pagina di riscatto ufficiale."
       },
       "planet": {
-        "title": "Il mio pianeta",
+        "title": "Il tuo account",
         "body": "I tuoi vicini e ciò che hai trovato."
       },
       "voyage": {
@@ -1630,7 +1630,7 @@
         "body": "Fai domande sul gioco agli altri giocatori e rispondi alle loro."
       },
       "market": {
-        "title": "Bacheca del mercato",
+        "title": "Mercato",
         "body": "Trova i pianeti che pagano di più le colture e quelli che vendono gli oggetti del Negozio di Glenn che cerchi, e inserisci il tuo."
       },
       "discord": {
@@ -2257,7 +2257,7 @@
       "one": "Una scheda per account. Pubblicando di nuovo la sostituisci.",
       "expires": "Una scheda viene tolta 14 giorni dopo l'ultimo salvataggio. Salvala di nuovo per tenerla in bacheca.",
       "links": "Niente link, indirizzi web o menzioni con @.",
-      "kind": "Sii gentile. Le schede che non lo sono vengono rimosse.",
+      "kind": "Sii gentile. Le schede offensive vengono rimosse.",
       "shown": "Una scheda mostra solo ciò che ci scrivi, mai il tuo nome Discord."
     },
     "yours": "La tua scheda",
@@ -2316,7 +2316,8 @@
     "copied": "Copiato",
     "remove": "Rimuovi",
     "removeYes": "Sì, rimuovila",
-    "removeFailed": "Non è stato possibile rimuovere la scheda. Riprova."
+    "removeFailed": "Non è stato possibile rimuovere la scheda. Riprova.",
+    "showAll": "Mostra tutto"
   },
   "codeBoard": {
     "title": "Codici e gruppi",
@@ -2326,7 +2327,8 @@
       "one": "Un post per tipo per ogni account. Pubblicare di nuovo lo sostituisce.",
       "expires": "Le ricerche di gruppo restano 7 giorni. Gli inviti spariscono dopo la data di fine, o dopo 14 giorni se non è indicata.",
       "links": "Solo il campo dell'invito accetta un link, e deve iniziare con https://. Niente link o menzioni @ altrove.",
-      "shown": "Un post mostra solo ciò che scrivi, mai il tuo nome Discord."
+      "shown": "Un post mostra solo ciò che scrivi, mai il tuo nome Discord.",
+      "kind": "Sii gentile. I post offensivi vengono rimossi."
     },
     "kinds": {
       "event": "Inviti agli eventi",
@@ -2377,7 +2379,8 @@
     "toMarket": "Per i prezzi delle colture di oggi e l'assortimento del Negozio di Glenn, vai al Mercato.",
     "rules": {
       "cap": "Fino a 5 annunci di vendita e 5 di ricerca per account.",
-      "expires": "Un annuncio sparisce 7 giorni dopo la pubblicazione. Eliminalo prima se lo scambio è concluso."
+      "expires": "Un annuncio sparisce 7 giorni dopo la pubblicazione. Eliminalo prima se lo scambio è concluso.",
+      "kind": "Sii gentile. Gli annunci offensivi vengono rimossi."
     },
     "kinds": {
       "sell": "Vendo",
@@ -2408,7 +2411,8 @@
     "emptyFiltered": "Nessun annuncio corrisponde. Prova un altro server o oggetto.",
     "priceEach": "{price} {coin} l'uno",
     "noPrice": "Prezzo non indicato",
-    "removeFailed": "Non è stato possibile rimuovere l'annuncio. Riprova."
+    "removeFailed": "Non è stato possibile rimuovere l'annuncio. Riprova.",
+    "filterItemHint": "Qualsiasi oggetto"
   },
   "questions": {
     "title": "Domande",
@@ -2416,7 +2420,8 @@
     "lead": "Fai domande sul gioco agli altri giocatori e aiuta a rispondere alle loro. Per leggere non serve un account.",
     "rules": {
       "plain": "Solo testo semplice. Niente link, indirizzi web o menzioni @.",
-      "name": "Il tuo nome Discord compare accanto a ciò che scrivi."
+      "name": "Il tuo nome Discord compare accanto a ciò che scrivi.",
+      "kind": "Sii gentile. Domande e risposte offensive vengono rimosse."
     },
     "ask": "Fai una domanda",
     "titleLabel": "Domanda",
@@ -2443,7 +2448,8 @@
       "titleLong": "La domanda può avere fino a 100 caratteri.",
       "body": "Scrivi del testo.",
       "bodyLong": "Il testo può avere fino a 1.000 caratteri."
-    }
+    },
+    "searchHint": "Parole di una domanda"
   },
   "askSite": {
     "open": "Chiedi a {name}",
@@ -2949,7 +2955,7 @@
       "newschannel": "Per lo staff del server: scegli il canale in cui le notizie ufficiali vengono pubblicate automaticamente appena escono.",
       "marketBrowse": "I prezzi di oggi del Mercato giornaliero e l'assortimento del Negozio di Glenn, per server o per oggetto, con i Codici stellari.",
       "marketList": "Inserisci il tuo pianeta da Discord: il tuo Codice stellare e i tre prezzi delle colture di questa settimana. Poi dei pulsanti permettono di aggiornare i prezzi, aggiungere o togliere articoli del negozio, o ritirare l'annuncio. Con l'opzione item, i nomi del Negozio di Glenn compaiono mentre scrivi.",
-      "marketAlert": "add, list o remove: un messaggio privato quando un pianeta inserisce un oggetto che cerchi, o una coltura al tuo prezzo o superiore. Fino a 10 avvisi.",
+      "marketAlert": "Un messaggio privato quando un pianeta inserisce un oggetto che cerchi, o una coltura al tuo prezzo o superiore. Aggiungi, consulta e rimuovi fino a 10 avvisi.",
       "marketCrops": "Le colture richieste dal Mercato giornaliero nel periodo attuale.",
       "currency": "Una valuta e a cosa serve.",
       "help": "Cosa sa fare Mobai, più un modulo per chiedere aiuto o segnalare un problema, inviato al team del sito."
@@ -2963,7 +2969,8 @@
     "marketTitle": "Comandi del Mercato",
     "marketLead": "Il <market>Mercato</market> su Discord: cosa pagano e vendono oggi i pianeti dei giocatori, con i Codici stellari per visitarli.",
     "timelyTitle": "I tuoi progressi e cosa succede adesso",
-    "extrasTitle": "Inoltre"
+    "extrasTitle": "Inoltre",
+    "copyCommand": "Copia il comando {command}"
   },
   "iconIndex": {
     "pageTitle": "Indice delle icone per sviluppatori",

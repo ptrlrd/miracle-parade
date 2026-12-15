@@ -1541,7 +1541,7 @@
   },
   "toolsPage": {
     "title": "Tools",
-    "lead": "Kleine Helfer, die auf dem Wiki aufbauen: eine tägliche Checkliste, ein Blumenzucht-Rechner, ein Geschenkfinder, eine Event-Uhr, ein Kalender, Tabellen und Abkürzungen.",
+    "lead": "Alles, was auf dem Wiki aufbaut: eine tägliche Checkliste, Planer für Haus, Outfits und Reisen, Rechner, schnelle Nachschlagehilfen und Bretter, um andere Spieler zu finden.",
     "main": "Hier anfangen",
     "items": {
       "dailies": {
@@ -1577,7 +1577,7 @@
         "body": "Mit einem Tipp zur offiziellen Einlöseseite."
       },
       "planet": {
-        "title": "Mein Planet",
+        "title": "Dein Konto",
         "body": "Deine Nachbarn und deine Funde."
       },
       "voyage": {
@@ -1630,7 +1630,7 @@
         "body": "Frag andere Spieler zum Spiel und beantworte ihre Fragen."
       },
       "market": {
-        "title": "Marktbrett",
+        "title": "Markt",
         "body": "Finde die Planeten, die am meisten für Feldfrüchte zahlen und die gesuchten Artikel aus Glenns Glänzenden Gütern verkaufen, und trag deinen eigenen ein."
       },
       "discord": {
@@ -2316,7 +2316,8 @@
     "copied": "Kopiert",
     "remove": "Entfernen",
     "removeYes": "Ja, entfernen",
-    "removeFailed": "Die Karte konnte nicht entfernt werden. Versuch es noch einmal."
+    "removeFailed": "Die Karte konnte nicht entfernt werden. Versuch es noch einmal.",
+    "showAll": "Alle zeigen"
   },
   "codeBoard": {
     "title": "Codes und Gruppen",
@@ -2326,7 +2327,8 @@
       "one": "Ein Beitrag je Art pro Konto. Ein neuer Beitrag ersetzt den alten.",
       "expires": "Gruppensuchen bleiben 7 Tage. Event-Einladungen verschwinden nach ihrem Enddatum oder nach 14 Tagen, wenn keins angegeben ist.",
       "links": "Nur das Feld für die Event-Einladung nimmt einen Link an, und er muss mit https:// beginnen. Sonst nirgends Links oder @-Erwähnungen.",
-      "shown": "Ein Beitrag zeigt nur, was du eintippst, nie deinen Discord-Namen."
+      "shown": "Ein Beitrag zeigt nur, was du eintippst, nie deinen Discord-Namen.",
+      "kind": "Sei freundlich. Unfreundliche Beiträge werden entfernt."
     },
     "kinds": {
       "event": "Event-Einladungen",
@@ -2377,7 +2379,8 @@
     "toMarket": "Die heutigen Erntepreise und das Angebot von Glenns Glänzende Güter findest du auf dem Markt.",
     "rules": {
       "cap": "Bis zu 5 Verkaufs- und 5 Suchangebote pro Konto.",
-      "expires": "Ein Angebot verschwindet 7 Tage nach dem Eintragen. Lösch es früher, wenn der Tausch erledigt ist."
+      "expires": "Ein Angebot verschwindet 7 Tage nach dem Eintragen. Lösch es früher, wenn der Tausch erledigt ist.",
+      "kind": "Sei freundlich. Unfreundliche Angebote werden entfernt."
     },
     "kinds": {
       "sell": "Verkaufe",
@@ -2408,7 +2411,8 @@
     "emptyFiltered": "Keine passenden Angebote. Versuch einen anderen Server oder Gegenstand.",
     "priceEach": "{price} {coin} pro Stück",
     "noPrice": "Kein Preis angegeben",
-    "removeFailed": "Das Angebot konnte nicht entfernt werden. Versuch es noch einmal."
+    "removeFailed": "Das Angebot konnte nicht entfernt werden. Versuch es noch einmal.",
+    "filterItemHint": "Beliebiger Gegenstand"
   },
   "questions": {
     "title": "Fragen",
@@ -2416,7 +2420,8 @@
     "lead": "Frag andere Spieler zum Spiel und hilf mit, ihre Fragen zu beantworten. Lesen geht ohne Konto.",
     "rules": {
       "plain": "Nur einfacher Text. Keine Links, Webadressen oder @-Erwähnungen.",
-      "name": "Dein Discord-Name steht neben dem, was du schreibst."
+      "name": "Dein Discord-Name steht neben dem, was du schreibst.",
+      "kind": "Sei freundlich. Unfreundliche Fragen und Antworten werden entfernt."
     },
     "ask": "Frage stellen",
     "titleLabel": "Frage",
@@ -2443,7 +2448,8 @@
       "titleLong": "Die Frage darf bis zu 100 Zeichen lang sein.",
       "body": "Schreib etwas Text.",
       "bodyLong": "Der Text darf bis zu 1.000 Zeichen lang sein."
-    }
+    },
+    "searchHint": "Wörter aus einer Frage"
   },
   "askSite": {
     "open": "Frag {name}",
@@ -2949,7 +2955,7 @@
       "newschannel": "Für das Serverteam: Wähle den Kanal, in dem offizielle Neuigkeiten automatisch gepostet werden, sobald sie erscheinen.",
       "marketBrowse": "Die heutigen Bauernmarkt-Preise und das Angebot von Glenns Glänzende Güter, nach Server oder Gegenstand, mit Sternencodes.",
       "marketList": "Trage deinen Planeten von Discord aus ein: dein Sternencode und die drei Erntepreise dieser Woche. Danach kannst du per Knopf Preise aktualisieren, Ladenartikel hinzufügen oder entfernen oder den Eintrag zurückziehen. Mit der Option item erscheinen die Namen aus Glenns Glänzende Güter beim Tippen.",
-      "marketAlert": "add, list oder remove: eine Direktnachricht, wenn ein Planet einen gesuchten Gegenstand einträgt oder eine Ernte deinen Preis erreicht. Bis zu 10 Benachrichtigungen.",
+      "marketAlert": "Eine Direktnachricht, wenn ein Planet einen gesuchten Gegenstand einträgt oder eine Ernte deinen Preis erreicht. Lege bis zu 10 Benachrichtigungen an, sieh sie dir an oder lösche sie.",
       "marketCrops": "Die Ernten, die der Bauernmarkt im aktuellen Zeitraum sucht.",
       "currency": "Eine Währung und wofür sie verwendet wird.",
       "help": "Was Mobai kann, dazu ein Formular, um Hilfe zu erbitten oder ein Problem zu melden; es geht an das Team der Website."
@@ -2963,7 +2969,8 @@
     "marketTitle": "Markt-Befehle",
     "marketLead": "Der <market>Markt</market> in Discord: was die Planeten anderer Spieler heute zahlen und verkaufen, mit den Sternencodes für einen Besuch.",
     "timelyTitle": "Dein Fortschritt und was gerade los ist",
-    "extrasTitle": "Außerdem dabei"
+    "extrasTitle": "Außerdem dabei",
+    "copyCommand": "Befehl {command} kopieren"
   },
   "iconIndex": {
     "pageTitle": "Icon-Verzeichnis für Entwickler",
