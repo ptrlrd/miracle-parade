@@ -2219,7 +2219,10 @@
     "count": "{count, plural, one {# ricetta} other {# ricette}}",
     "noMatch": "Nessun risultato. Controlla l'ortografia o prova un nome più corto.",
     "showMore": "Mostra altri {count}",
-    "note": "Gli ingredienti dei piatti sono elencati come li chiama il gioco, quindi un ingrediente generico come Frutta o Verdure indica qualsiasi oggetto di quel tipo."
+    "note": "Gli ingredienti dei piatti sono elencati come li chiama il gioco, quindi un ingrediente generico come Frutta o Verdure indica qualsiasi oggetto di quel tipo.",
+    "showFewer": "Mostra meno",
+    "addAgain": "Aggiungi di nuovo",
+    "setInList": "{count, plural, one {Il pezzo è nella tua lista} other {Tutti i # pezzi sono nella tua lista}}"
   },
   "friendBoard": {
     "title": "Bacheca amici",

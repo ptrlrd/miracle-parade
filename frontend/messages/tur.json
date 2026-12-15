@@ -2219,7 +2219,10 @@
     "count": "{count, plural, other {# tarif}}",
     "noMatch": "Eşleşen bir şey yok. Yazımı kontrol et veya daha kısa bir ad dene.",
     "showMore": "{count} tane daha göster",
-    "note": "Yemek malzemeleri oyundaki adlarıyla listelenir; bu yüzden Meyve veya Sebze gibi genel bir malzeme, o türden herhangi bir eşya anlamına gelir."
+    "note": "Yemek malzemeleri oyundaki adlarıyla listelenir; bu yüzden Meyve veya Sebze gibi genel bir malzeme, o türden herhangi bir eşya anlamına gelir.",
+    "showFewer": "Daha az göster",
+    "addAgain": "Tekrar ekle",
+    "setInList": "{count} parçanın hepsi listende"
   },
   "friendBoard": {
     "title": "Arkadaş panosu",

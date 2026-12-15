@@ -2219,7 +2219,10 @@
     "count": "{count, plural, other {# công thức}}",
     "noMatch": "Không có gì khớp. Hãy kiểm tra chính tả hoặc thử tên ngắn hơn.",
     "showMore": "Xem thêm {count}",
-    "note": "Nguyên liệu của món ăn được ghi theo đúng tên trong trò chơi, nên một nguyên liệu chung như Quả hoặc Rau Củ nghĩa là bất kỳ vật phẩm nào thuộc loại đó."
+    "note": "Nguyên liệu của món ăn được ghi theo đúng tên trong trò chơi, nên một nguyên liệu chung như Quả hoặc Rau Củ nghĩa là bất kỳ vật phẩm nào thuộc loại đó.",
+    "showFewer": "Thu gọn",
+    "addAgain": "Thêm lần nữa",
+    "setInList": "Cả {count} món đã có trong danh sách"
   },
   "friendBoard": {
     "title": "Bảng kết bạn",

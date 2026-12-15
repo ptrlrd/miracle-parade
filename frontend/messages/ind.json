@@ -2219,7 +2219,10 @@
     "count": "{count, plural, other {# resep}}",
     "noMatch": "Tidak ada yang cocok. Periksa ejaannya atau coba nama yang lebih pendek.",
     "showMore": "Tampilkan {count} lagi",
-    "note": "Bahan hidangan ditulis sesuai nama dalam game, jadi bahan umum seperti Buah atau Sayur berarti item apa pun dari jenis itu."
+    "note": "Bahan hidangan ditulis sesuai nama dalam game, jadi bahan umum seperti Buah atau Sayur berarti item apa pun dari jenis itu.",
+    "showFewer": "Tampilkan lebih sedikit",
+    "addAgain": "Tambah lagi",
+    "setInList": "Semua {count} barang sudah ada di daftarmu"
   },
   "friendBoard": {
     "title": "Papan teman",

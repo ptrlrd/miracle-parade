@@ -315,7 +315,7 @@ export function ProfitCalculator({ items, currency }: { items: Sellable[]; curre
               id={`${uid}-list`}
               title={t("yourItems")}
               tone="gallery"
-              className="mb-0 min-w-0 flex-1"
+              className="mb-0 min-w-0 flex-1 basis-48"
             />
             {summary.rows.length > 0 && (
               <>

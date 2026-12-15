@@ -2219,7 +2219,10 @@
     "count": "{count, plural, one {# recette} other {# recettes}}",
     "noMatch": "Aucun résultat. Vérifie l'orthographe ou essaie un nom plus court.",
     "showMore": "Afficher {count} de plus",
-    "note": "Les ingrédients des plats sont listés tels que le jeu les nomme : un ingrédient général comme Fruit ou Légumes désigne n'importe quel objet de ce type."
+    "note": "Les ingrédients des plats sont listés tels que le jeu les nomme : un ingrédient général comme Fruit ou Légumes désigne n'importe quel objet de ce type.",
+    "showFewer": "Afficher moins",
+    "addAgain": "Ajouter encore",
+    "setInList": "{count, plural, one {La pièce est dans ta liste} other {Les # pièces sont dans ta liste}}"
   },
   "friendBoard": {
     "title": "Tableau des amis",

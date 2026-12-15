@@ -2219,7 +2219,10 @@
     "count": "{count, plural, one {# Rezept} other {# Rezepte}}",
     "noMatch": "Keine Treffer. Prüfe die Schreibweise oder versuch es mit einem kürzeren Namen.",
     "showMore": "{count} weitere anzeigen",
-    "note": "Die Zutaten der Gerichte sind so aufgeführt, wie das Spiel sie nennt. Eine allgemeine Zutat wie Frucht oder Gemüse steht also für jeden Gegenstand dieser Art."
+    "note": "Die Zutaten der Gerichte sind so aufgeführt, wie das Spiel sie nennt. Eine allgemeine Zutat wie Frucht oder Gemüse steht also für jeden Gegenstand dieser Art.",
+    "showFewer": "Weniger anzeigen",
+    "addAgain": "Noch mal hinzufügen",
+    "setInList": "{count, plural, one {Das Teil ist in deiner Liste} other {Alle # Teile sind in deiner Liste}}"
   },
   "friendBoard": {
     "title": "Freunde-Pinnwand",

@@ -2467,7 +2467,10 @@
     "count": "{count, plural, one {# recipe} other {# recipes}}",
     "noMatch": "Nothing matches. Check the spelling or try a shorter name.",
     "showMore": "Show {count} more",
-    "note": "Dish ingredients are listed the way the game names them, so a broad ingredient such as Fruit or Vegetables means any item of that kind."
+    "note": "Dish ingredients are listed the way the game names them, so a broad ingredient such as Fruit or Vegetables means any item of that kind.",
+    "showFewer": "Show fewer",
+    "addAgain": "Add again",
+    "setInList": "{count, plural, one {The piece is in your list} other {All # pieces are in your list}}"
   },
   "friendBoard": {
     "title": "Friend board",

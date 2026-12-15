@@ -2219,7 +2219,10 @@
     "count": "{count, plural, one {# receita} other {# receitas}}",
     "noMatch": "Nada encontrado. Confira a grafia ou tente um nome mais curto.",
     "showMore": "Mostrar mais {count}",
-    "note": "Os ingredientes dos pratos aparecem como o jogo os chama, então um ingrediente amplo como Fruta ou Vegetais significa qualquer item desse tipo."
+    "note": "Os ingredientes dos pratos aparecem como o jogo os chama, então um ingrediente amplo como Fruta ou Vegetais significa qualquer item desse tipo.",
+    "showFewer": "Mostrar menos",
+    "addAgain": "Adicionar de novo",
+    "setInList": "{count, plural, one {A peça está na sua lista} other {As # peças estão na sua lista}}"
   },
   "friendBoard": {
     "title": "Mural de amigos",
