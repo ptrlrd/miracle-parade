@@ -115,7 +115,7 @@ http {
         proxy_set_header X-Forwarded-Proto https;
         proxy_set_header X-MP-Rewritten "";
 
-        location ~ ^/api/(auth/|editor/|me$) {
+        location ~ ^/api/(auth/|editor/|me$|market/planets/) {
             proxy_pass $mp_backend;
         }
 

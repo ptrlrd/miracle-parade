@@ -6,6 +6,13 @@
       {
         "date": "2026-12-15",
         "title": {
+          "eng": "Share your planet on the Market by its Star Code: type the code and the site looks up the planet's crop prices and Glenn's Goods for you"
+        },
+        "href": "/market"
+      },
+      {
+        "date": "2026-12-15",
+        "title": {
           "eng": "A warmer, cozier redesign: cream paper pages with drawn icons, a home page that opens on the current season, wiki pages that lead with the answer, calmer filters, a search results page, copy buttons for redeem codes, and easier reading in every language"
         },
         "href": "/"

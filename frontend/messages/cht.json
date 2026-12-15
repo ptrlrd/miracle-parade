@@ -1241,6 +1241,43 @@
       "unofficial": "這是非官方的粉絲專案。《星布谷地》及其名稱屬於 HoYoverse；請勿將這些資料呈現為官方資料。",
       "noArt": "條目會附上遊戲圖示的網址，這些圖示屬於 HoYoverse；部分條目還會附上一句引自遊戲的短句。API 不提供遊戲中較長的文字說明。",
       "changes": "/v1 底下的路徑不會在未經通知的情況下改變結構。可能會新增欄位。"
+    },
+    "lookup": {
+      "title": "用星空碼查詢星球",
+      "body": "請網站依星空碼查詢一個星球。查詢會進入佇列，完成後星球就會登記到佈告欄上。星空碼由伺服器前綴（<code>USA-</code>、<code>EUR-</code>、<code>ASIA-</code> 或 <code>THM-</code>，對應伺服器 <code>us</code>、<code>eu</code>、<code>asia</code> 和 <code>cht</code>）加上 6 到 10 個來自 <code>2346789ABCDEFGHIJKMNPQRTUVWXYZ</code> 的字元組成。大小寫和空格都沒關係：<code>eur ab23cd34</code> 也可以。",
+      "endpoint": {
+        "submit": "把一次查詢加入佇列：在 JSON 本文中以 <code>code</code> 傳送星空碼。回傳的是這個任務。再次傳送同一個星空碼會回傳同一個任務。",
+        "follow": "依 id 追蹤任務。大約每 5 秒查詢一次；一次查詢通常只要幾秒。"
+      },
+      "statusTitle": "任務狀態",
+      "status": {
+        "queued": "等待中；<code>position</code> 是排在前面的任務數。",
+        "running": "正在查詢。",
+        "ok": "已完成。<code>planet</code> 是登記好的星球：星空碼、伺服器、作物價格（<code>coin</code>，以及高於或低於該作物正常價格的 <code>pct</code>）和格連商店。",
+        "failed": "沒有完成；<code>why</code> 說明原因。"
+      },
+      "whyTitle": "任務失敗的原因",
+      "why": {
+        "shape": "不是星空碼。不會加入佇列，<code>code</code> 為 null。",
+        "not_found": "這個伺服器上沒有使用該星空碼的星球。",
+        "door": "星球不對訪客開放。",
+        "revoked": "星空碼已失效。",
+        "day": "遊戲每日的錯誤星空碼次數已用完；請在每日重置後再試。",
+        "down": "連續三次連不上遊戲。",
+        "later": "遊戲因其他原因拒絕了這個星空碼。"
+      },
+      "errorsTitle": "錯誤與限制",
+      "error": {
+        "notFound": "沒有這個 id 的任務，或任務已結束超過 24 小時。",
+        "many": "佇列已滿（有 200 個任務在等待）。",
+        "cooldown": "同一位址在 10 分鐘內發起了超過 10 次新查詢。"
+      },
+      "errorShape": "錯誤在 <code>detail</code> 中帶有 <code>status</code> 和 <code>why</code>。",
+      "rule": {
+        "listed": "已帶目前價格登記的星球會立即回傳 <code>ok</code>，不會重新查詢。",
+        "memory": "最近 10 分鐘內失敗過的星空碼會立即得到同樣的失敗結果。",
+        "kept": "已結束的任務可在 24 小時內讀取。沒有得到回應的任務會重試，總共最多三次。"
+      }
     }
   },
   "privacy": {
@@ -2719,6 +2756,46 @@
         "dismiss": "駁回檢舉",
         "hidden": "已隱藏",
         "count": "{count, plural, other {#則檢舉}}"
+      }
+    },
+    "lookup": {
+      "how": "怎麼登記你的星球",
+      "modes": {
+        "lookup": "用星空碼查詢",
+        "hand": "手動填寫"
+      },
+      "intro": "輸入你星球的星空碼，網站會幫你填好作物價格和格連商店。你的星球需要對訪客開放。",
+      "hint": "加上伺服器前綴，例如 EUR-AB23CD34。大小寫和空格都沒關係。",
+      "start": "查詢",
+      "next": "下一個：{code}",
+      "queued": "{count, plural, other {前面還有 # 個星球}}",
+      "running": "正在查詢 {code}…",
+      "patience": "通常只要幾秒鐘。你可以關掉這個視窗，查詢會繼續進行。",
+      "stop": "不等了",
+      "found": "這是你的星球，看看是否都正確。",
+      "alreadyListed": "這個星球已經帶著今天的價格在佈告欄上了。",
+      "listedGone": "查詢成功了，但那筆登記後來被刪除了。",
+      "confirm": "沒問題",
+      "edit": "修改一下",
+      "done": "完成",
+      "again": "查詢其他星球",
+      "cropsLabel": "作物價格",
+      "coin": "{coin, number} 金幣",
+      "percent": "{percent, number, ::sign-always}%",
+      "noCrops": "目前沒有作物價格。",
+      "goods": "{count, plural, =0 {格連商店裡沒有商品} other {格連商店裡有 # 件商品}}",
+      "why": {
+        "shape": "這不是星空碼。星空碼以 USA-、EUR-、ASIA- 或 THM- 開頭，後面是 6 到 10 個字母和數字。",
+        "not_found": "這個伺服器上沒有使用該星空碼的星球。請檢查星空碼和前綴。",
+        "door": "這個星球不對訪客開放。請星球主人打開星球後再試。",
+        "revoked": "這個星空碼已經失效了。請向星球主人要最新的星空碼。",
+        "server": "查詢暫時還無法連到這個伺服器。",
+        "day": "遊戲今天的錯誤星空碼次數已經用完。請在每日重置後再試。",
+        "down": "暫時連不上遊戲。請稍後再試。",
+        "later": "遊戲這次拒絕了查詢。請稍後再試。",
+        "cooldown": "短時間內查詢太多了。請等幾分鐘再試。",
+        "many": "查詢佇列現在滿了。請過幾分鐘再試。",
+        "failed": "查詢沒有成功。請再試一次，或手動填寫價格。"
       }
     }
   },

@@ -1241,6 +1241,43 @@
       "unofficial": "Ini proyek penggemar tidak resmi. Petit Planet dan nama-namanya milik HoYoverse; jangan menyajikan data ini sebagai data resmi.",
       "noArt": "Entri memuat alamat ikon game, yang merupakan milik HoYoverse, dan sebagian memuat satu kalimat pendek yang dikutip dari game. API tidak menyajikan deskripsi tertulis game yang lebih panjang.",
       "changes": "Path di bawah /v1 tidak akan berubah bentuk tanpa pemberitahuan. Kolom baru bisa ditambahkan."
+    },
+    "lookup": {
+      "title": "Mencari planet dengan Star Code",
+      "body": "Minta situs mencari planet berdasarkan Star Code-nya. Pencarian masuk antrean dan, setelah selesai, planet itu tampil di pasar. Star Code adalah awalan server (<code>USA-</code>, <code>EUR-</code>, <code>ASIA-</code> atau <code>THM-</code>, untuk server <code>us</code>, <code>eu</code>, <code>asia</code> dan <code>cht</code>) lalu 6 sampai 10 karakter dari <code>2346789ABCDEFGHIJKMNPQRTUVWXYZ</code>. Huruf besar dan spasi tidak masalah: <code>eur ab23cd34</code> juga bisa.",
+      "endpoint": {
+        "submit": "Memasukkan pencarian ke antrean: kirim Star Code sebagai <code>code</code> dalam body JSON. Jawabannya adalah job. Mengirim kode yang sama lagi mengembalikan job yang sama.",
+        "follow": "Memantau job berdasarkan id-nya. Tanyakan kira-kira setiap 5 detik; pencarian biasanya selesai dalam hitungan detik."
+      },
+      "statusTitle": "Status job",
+      "status": {
+        "queued": "Menunggu; <code>position</code> menghitung job di depannya.",
+        "running": "Sedang dicari.",
+        "ok": "Selesai. <code>planet</code> berisi planet yang terdaftar: kodenya, servernya, harga panen (<code>coin</code>, dan <code>pct</code> di atas atau di bawah harga normal tanaman itu) serta Glenn's Goods.",
+        "failed": "Gagal; <code>why</code> menjelaskan alasannya."
+      },
+      "whyTitle": "Mengapa job gagal",
+      "why": {
+        "shape": "Bukan Star Code. Tidak ada yang masuk antrean dan <code>code</code> bernilai null.",
+        "not_found": "Tidak ada planet dengan kode itu di server tersebut.",
+        "door": "Planet tertutup untuk pengunjung.",
+        "revoked": "Kode sudah tidak berlaku.",
+        "day": "Batas harian kode salah dari game sudah habis; coba setelah reset harian.",
+        "down": "Game tidak bisa dihubungi, tiga kali.",
+        "later": "Game menolak kode karena alasan lain."
+      },
+      "errorsTitle": "Error dan batasan",
+      "error": {
+        "notFound": "Tidak ada job dengan id itu, atau job sudah selesai lebih dari 24 jam lalu.",
+        "many": "Antrean penuh (200 job menunggu).",
+        "cooldown": "Lebih dari 10 pencarian baru dari satu alamat dalam 10 menit."
+      },
+      "errorShape": "Error membawa <code>status</code> dan <code>why</code> di dalam <code>detail</code>.",
+      "rule": {
+        "listed": "Planet yang sudah terdaftar dengan harga terkini langsung menjawab <code>ok</code>, tanpa pencarian baru.",
+        "memory": "Kode yang gagal dalam 10 menit terakhir langsung mendapat kegagalan yang sama.",
+        "kept": "Job yang selesai tetap bisa dibaca selama 24 jam. Job yang tidak mendapat jawaban dicoba lagi, total hingga tiga kali."
+      }
     }
   },
   "privacy": {
@@ -2719,6 +2756,46 @@
         "dismiss": "Tolak laporan",
         "hidden": "Disembunyikan",
         "count": "{count, plural, other {# laporan}}"
+      }
+    },
+    "lookup": {
+      "how": "Cara membagikan planetmu",
+      "modes": {
+        "lookup": "Cari dengan Star Code",
+        "hand": "Isi sendiri"
+      },
+      "intro": "Ketik Star Code planetmu dan situs akan mengisi harga panen serta Glenn's Goods untukmu. Planetmu harus terbuka untuk pengunjung.",
+      "hint": "Sertakan awalan server, misalnya EUR-AB23CD34. Huruf besar dan spasi tidak masalah.",
+      "start": "Cari",
+      "next": "Berikutnya: {code}",
+      "queued": "{count, plural, other {# planet di depan planetmu}}",
+      "running": "Mencari {code}…",
+      "patience": "Biasanya hanya beberapa detik. Kamu boleh menutup jendela ini; pencarian tetap berjalan.",
+      "stop": "Berhenti menunggu",
+      "found": "Ini planetmu. Periksa apakah semuanya sudah benar.",
+      "alreadyListed": "Planet ini sudah ada di papan dengan harga hari ini.",
+      "listedGone": "Pencarian berhasil, tetapi iklan itu sudah dihapus.",
+      "confirm": "Sudah benar",
+      "edit": "Ubah sesuatu",
+      "done": "Selesai",
+      "again": "Cari planet lain",
+      "cropsLabel": "Harga panen",
+      "coin": "{coin, number} koin",
+      "percent": "{percent, number, ::sign-always}%",
+      "noCrops": "Belum ada harga panen saat ini.",
+      "goods": "{count, plural, =0 {Tidak ada apa pun di Glenn's Goods} other {# barang di Glenn's Goods}}",
+      "why": {
+        "shape": "Itu bukan Star Code. Star Code diawali USA-, EUR-, ASIA- atau THM-, lalu 6 sampai 10 huruf dan angka.",
+        "not_found": "Tidak ada planet dengan Star Code itu di server tersebut. Periksa kode dan awalannya.",
+        "door": "Planet itu tertutup untuk pengunjung. Minta pemiliknya membuka planetnya, lalu coba lagi.",
+        "revoked": "Star Code itu sudah tidak berlaku. Minta kode terbaru kepada pemiliknya.",
+        "server": "Pencarian belum bisa menjangkau server itu.",
+        "day": "Batas kode salah dari game untuk hari ini sudah habis. Coba lagi setelah reset harian.",
+        "down": "Game tidak bisa dihubungi. Coba lagi sebentar lagi.",
+        "later": "Kali ini game menolak pencarian. Coba lagi nanti.",
+        "cooldown": "Terlalu banyak pencarian dalam waktu singkat. Tunggu beberapa menit, lalu coba lagi.",
+        "many": "Antrean pencarian sedang penuh. Coba lagi beberapa menit lagi.",
+        "failed": "Pencarian gagal. Coba lagi, atau isi harganya sendiri."
       }
     }
   },

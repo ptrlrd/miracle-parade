@@ -30,10 +30,54 @@ const ENDPOINTS = [
   ["/export", "export"],
 ] as const;
 const RULES = ["open", "limit", "cache", "ids", "locales", "released"] as const;
+const LOOKUP_ENDPOINTS = [
+  ["POST /v1/market/planets/job", "submit"],
+  ["GET /v1/market/planets/job/{id}", "follow"],
+] as const;
+const LOOKUP_STATUSES = ["queued", "running", "ok", "failed"] as const;
+const LOOKUP_WHYS = ["shape", "not_found", "door", "revoked", "day", "down", "later"] as const;
+const LOOKUP_ERRORS = [
+  ["404", "notFound"],
+  ["409", "many"],
+  ["429", "cooldown"],
+] as const;
+const LOOKUP_RULES = ["listed", "memory", "kept"] as const;
+const LOOKUP_EXAMPLE = `curl -X POST ${BASE}/market/planets/job \\
+  -H "content-type: application/json" \\
+  -d '{"code": "eur ab23cd34"}'
+
+{"id": 1, "code": "EUR-AB23CD34", "server": "eu", "status": "queued",
+ "why": null, "position": 0, "planet": null}
+
+curl ${BASE}/market/planets/job/1`;
 const TERMS = ["credit", "unofficial", "noArt", "changes"] as const;
 
 function inlineCode(chunks: React.ReactNode) {
   return <code className="rounded-tag bg-panel-edge px-1.5 py-0.5 text-[0.92em]">{chunks}</code>;
+}
+
+function TermList({
+  rows,
+}: {
+  rows: readonly { term: string; body: React.ReactNode }[];
+}) {
+  return (
+    <dl className="mt-3 flex flex-col text-small">
+      {rows.map(({ term, body }) => (
+        <div
+          key={term}
+          className="flex flex-col gap-1 border-t border-panel-edge py-2.5 sm:grid sm:grid-cols-[minmax(0,19rem)_minmax(0,1fr)] sm:gap-4"
+        >
+          <dt className="min-w-0">
+            <code className="inline-block max-w-full rounded-tag bg-panel-edge px-2 py-0.5 font-bold [overflow-wrap:anywhere]">
+              {term}
+            </code>
+          </dt>
+          <dd className="min-w-0">{body}</dd>
+        </div>
+      ))}
+    </dl>
+  );
 }
 
 function Code({ children }: { children: string }) {
@@ -105,6 +149,45 @@ export default async function DevelopersPage() {
               </div>
             ))}
           </dl>
+        </section>
+
+        <section className="mt-8">
+          <LeafHeading id="dev-lookup" title={t("lookup.title")} tone="action" variant="article" />
+          <p className="max-w-measure">{t.rich("lookup.body", { code: inlineCode })}</p>
+          <TermList
+            rows={LOOKUP_ENDPOINTS.map(([term, key]) => ({
+              term,
+              body: t.rich(`lookup.endpoint.${key}`, { code: inlineCode }),
+            }))}
+          />
+          <Code>{LOOKUP_EXAMPLE}</Code>
+          <h3 className="mt-5 text-subhead">{t("lookup.statusTitle")}</h3>
+          <TermList
+            rows={LOOKUP_STATUSES.map((key) => ({
+              term: key,
+              body: t.rich(`lookup.status.${key}`, { code: inlineCode }),
+            }))}
+          />
+          <h3 className="mt-5 text-subhead">{t("lookup.whyTitle")}</h3>
+          <TermList
+            rows={LOOKUP_WHYS.map((key) => ({
+              term: key,
+              body: t.rich(`lookup.why.${key}`, { code: inlineCode }),
+            }))}
+          />
+          <h3 className="mt-5 text-subhead">{t("lookup.errorsTitle")}</h3>
+          <TermList
+            rows={LOOKUP_ERRORS.map(([status, key]) => ({
+              term: status,
+              body: t(`lookup.error.${key}`),
+            }))}
+          />
+          <ul className="mt-3 flex max-w-measure list-disc flex-col gap-1.5 pl-5">
+            <li>{t.rich("lookup.errorShape", { code: inlineCode })}</li>
+            {LOOKUP_RULES.map((key) => (
+              <li key={key}>{t.rich(`lookup.rule.${key}`, { code: inlineCode })}</li>
+            ))}
+          </ul>
         </section>
 
         <section className="mt-8 max-w-measure">

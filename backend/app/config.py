@@ -55,6 +55,7 @@ class Settings(BaseSettings):
     public_cache_seconds: int = 60
     site_url: str = "https://miracleparade.com"
     indexnow_key: str = "b3ee35e866f901de8f1f0507f24bf5be"
+    worker_key: str = ""
 
     @property
     def locale_list(self) -> list[str]:

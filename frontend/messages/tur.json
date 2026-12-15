@@ -1241,6 +1241,43 @@
       "unofficial": "Bu, resmi olmayan bir hayran projesidir. Petit Planet ve adları HoYoverse'e aittir; verileri resmiymiş gibi sunma.",
       "noArt": "Kayıtlar, HoYoverse'e ait olan oyun simgelerinin adresini içerir; bazıları da oyundan alıntılanmış kısa bir satır taşır. API, oyunun daha uzun yazılı açıklamalarını sunmaz.",
       "changes": "/v1 altındaki yolların biçimi haber verilmeden değişmez. Yeni alanlar eklenebilir."
+    },
+    "lookup": {
+      "title": "Yıldız Kodu ile gezegen bulma",
+      "body": "Siteden bir gezegeni Yıldız Kodu ile bulmasını iste. Arama sıraya alınır ve bittiğinde gezegen pazarda listelenir. Yıldız Kodu bir sunucu önekidir (<code>USA-</code>, <code>EUR-</code>, <code>ASIA-</code> veya <code>THM-</code>; sunucular <code>us</code>, <code>eu</code>, <code>asia</code> ve <code>cht</code>), ardından <code>2346789ABCDEFGHIJKMNPQRTUVWXYZ</code> karakterlerinden 6 ila 10 tane gelir. Büyük-küçük harf ve boşluklar fark etmez: <code>eur ab23cd34</code> da çalışır.",
+      "endpoint": {
+        "submit": "Bir aramayı sıraya alır: Yıldız Kodunu bir JSON gövdesinde <code>code</code> olarak gönder. Yanıt iştir. Aynı kodu yeniden göndermek aynı işi döndürür.",
+        "follow": "Bir işi id'si ile takip eder. Yaklaşık 5 saniyede bir sor; bir arama genellikle birkaç saniye sürer."
+      },
+      "statusTitle": "İş durumu",
+      "status": {
+        "queued": "Bekliyor; <code>position</code> öndeki işleri sayar.",
+        "running": "Aranıyor.",
+        "ok": "Bitti. <code>planet</code> listelenen gezegeni içerir: kodu, sunucusu, ürün fiyatları (<code>coin</code> ve ürünün normal fiyatının üstünde ya da altında <code>pct</code>) ve Glenn'in Dükkanı.",
+        "failed": "Olmadı; <code>why</code> nedenini söyler."
+      },
+      "whyTitle": "Bir iş neden başarısız oldu",
+      "why": {
+        "shape": "Yıldız Kodu değil. Sıraya hiçbir şey alınmaz ve <code>code</code> null olur.",
+        "not_found": "O sunucuda bu koda sahip gezegen yok.",
+        "door": "Gezegen ziyaretçilere kapalı.",
+        "revoked": "Kod artık geçerli değil.",
+        "day": "Oyunun günlük yanlış kod sınırı doldu; günlük sıfırlamadan sonra dene.",
+        "down": "Oyuna üç kez ulaşılamadı.",
+        "later": "Oyun kodu başka bir nedenle reddetti."
+      },
+      "errorsTitle": "Hatalar ve sınırlar",
+      "error": {
+        "notFound": "Bu id'ye sahip iş yok ya da 24 saatten uzun süre önce bitti.",
+        "many": "Sıra dolu (200 iş bekliyor).",
+        "cooldown": "Bir adresten 10 dakikada 10'dan fazla yeni arama."
+      },
+      "errorShape": "Hatalar <code>detail</code> içinde <code>status</code> ve <code>why</code> taşır.",
+      "rule": {
+        "listed": "Güncel fiyatlarla zaten listelenmiş bir gezegen, yeni arama yapılmadan hemen <code>ok</code> yanıtı verir.",
+        "memory": "Son 10 dakikada başarısız olan bir kod hemen aynı hatayı alır.",
+        "kept": "Biten işler 24 saat okunabilir. Yanıt alamayan bir iş toplamda en fazla üç kez yeniden denenir."
+      }
     }
   },
   "privacy": {
@@ -2719,6 +2756,46 @@
         "dismiss": "Bildirimleri kapat",
         "hidden": "Gizli",
         "count": "{count, plural, other {# bildirim}}"
+      }
+    },
+    "lookup": {
+      "how": "Gezegenini nasıl paylaşırsın",
+      "modes": {
+        "lookup": "Yıldız Kodu ile bul",
+        "hand": "Elle gir"
+      },
+      "intro": "Gezegeninin Yıldız Kodunu yaz, site ürün fiyatlarını ve Glenn'in Dükkanını senin için doldursun. Gezegenin ziyaretçilere açık olmalı.",
+      "hint": "Sunucu önekiyle, örneğin EUR-AB23CD34. Büyük-küçük harf ve boşluklar fark etmez.",
+      "start": "Bul",
+      "next": "Sıradaki: {code}",
+      "queued": "{count, plural, one {Seninkinden önce # gezegen var} other {Seninkinden önce # gezegen var}}",
+      "running": "{code} aranıyor…",
+      "patience": "Genellikle birkaç saniye sürer. Bu pencereyi kapatabilirsin; arama devam eder.",
+      "stop": "Beklemeyi bırak",
+      "found": "İşte gezegenin. Her şeyin doğru olduğunu kontrol et.",
+      "alreadyListed": "Bu gezegen bugünün fiyatlarıyla zaten panoda.",
+      "listedGone": "Arama başarılı oldu ama o ilan sonradan kaldırıldı.",
+      "confirm": "Doğru görünüyor",
+      "edit": "Bir şeyi değiştir",
+      "done": "Tamam",
+      "again": "Başka bir gezegen bul",
+      "cropsLabel": "Ürün fiyatları",
+      "coin": "{coin, number} jeton",
+      "percent": "%{percent, number, ::sign-always}",
+      "noCrops": "Şu anda ürün fiyatı yok.",
+      "goods": "{count, plural, =0 {Glenn'in Dükkanında hiçbir şey yok} one {Glenn'in Dükkanında # ürün} other {Glenn'in Dükkanında # ürün}}",
+      "why": {
+        "shape": "Bu bir Yıldız Kodu değil. USA-, EUR-, ASIA- veya THM- ile başlar, ardından 6 ila 10 harf ve rakam gelir.",
+        "not_found": "O sunucuda bu Yıldız Koduna sahip bir gezegen yok. Kodu ve önekini kontrol et.",
+        "door": "Bu gezegen ziyaretçilere kapalı. Sahibinden gezegenini açmasını iste, sonra tekrar dene.",
+        "revoked": "Bu Yıldız Kodu artık geçerli değil. Sahibinden güncel kodunu iste.",
+        "server": "Arama bu sunucuya henüz ulaşamıyor.",
+        "day": "Oyunun bugünkü yanlış kod sınırı doldu. Günlük sıfırlamadan sonra tekrar dene.",
+        "down": "Oyuna ulaşılamadı. Biraz sonra tekrar dene.",
+        "later": "Oyun bu sefer aramayı reddetti. Daha sonra tekrar dene.",
+        "cooldown": "Kısa sürede çok fazla arama yapıldı. Birkaç dakika bekle, sonra tekrar dene.",
+        "many": "Arama sırası şu anda dolu. Birkaç dakika sonra tekrar dene.",
+        "failed": "Arama işe yaramadı. Tekrar dene ya da fiyatları elle gir."
       }
     }
   },

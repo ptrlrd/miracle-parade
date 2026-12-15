@@ -2,7 +2,15 @@ import uuid
 from datetime import UTC, datetime
 from typing import Any, Literal
 
-from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, Request
+from fastapi import (
+    APIRouter,
+    BackgroundTasks,
+    Depends,
+    HTTPException,
+    Query,
+    Request,
+    Response,
+)
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 
@@ -18,10 +26,11 @@ from app.deps import (
     write_limiter,
 )
 from app.serialize import only_locales
-from app.services import market, notify
+from app.services import market, notify, planet_lookup
 from app.services.editing import Actor, Forbidden
 
 router = APIRouter(prefix="/api/editor/market", tags=["market"])
+lookup_router = APIRouter(prefix="/market/planets", tags=["market"])
 
 Server = Literal["america", "europe", "asia", "tw"]
 TOKEN_HEADER = "x-market-token"
@@ -59,6 +68,11 @@ class ReportIn(StrictModel):
 
 
 class OwnerIn(StrictModel):
+    owner_ref: str | None = Field(None, alias="ownerRef", pattern=OWNER_REF)
+
+
+class LookupIn(StrictModel):
+    code: str = Field(max_length=200)
     owner_ref: str | None = Field(None, alias="ownerRef", pattern=OWNER_REF)
 
 
@@ -355,3 +369,112 @@ def dashboard(
     db: Session = Depends(get_session),
 ) -> dict[str, Any]:
     return market.dashboard(db, actor, server=server, crop=crop, days=days)
+
+
+def _refused(status: int, why: str, headers: dict[str, str] | None = None) -> HTTPException:
+    return HTTPException(status, {"status": "failed", "why": why}, headers=headers)
+
+
+def _lookup_owner(
+    request: Request,
+    db: Session,
+    principal: Principal | None,
+    owner_ref: str | None,
+    issued: list[str],
+) -> market.Owner:
+    if principal is not None and principal.actor.is_bot:
+        return _bot_owner(principal, owner_ref)
+    if principal is not None:
+        return market.account_owner(principal.actor.user_id)
+    token = _token(request)
+    if token is not None and (
+        market.find_listing(db, token) is not None or planet_lookup.has_asked(db, token)
+    ):
+        return token
+    write_limiter.check(
+        f"market-new:{_caller(request)}", market.ANONYMOUS_NEW_PER_DAY, window=market.DAY_SECONDS
+    )
+    secret, owner = market.new_token_owner()
+    issued.append(secret)
+    return owner
+
+
+def _admit(request: Request) -> None:
+    key = f"lookup:{_caller(request)}"
+    try:
+        write_limiter.check(
+            key, planet_lookup.SUBMISSIONS, window=planet_lookup.SUBMISSION_WINDOW, record=False
+        )
+    except HTTPException as exc:
+        raise _refused(429, "cooldown", exc.headers) from exc
+    write_limiter.record(key)
+
+
+def _fresh(response: Response) -> None:
+    response.headers["Cache-Control"] = "no-store"
+
+
+@lookup_router.post(
+    "/job",
+    description="Queue a lookup of a planet by its Star Code, for example "
+    '`{"code": "EUR-AB23CD34"}`. The code may be typed in any case and with spaces '
+    "(`eur ab23cd34`), but its prefix (`USA-`, `EUR-`, `ASIA-` or `THM-`) is required. "
+    "The answer is the job: `status` is `queued`, `running`, `ok` or `failed`, `position` "
+    "counts the jobs ahead, and `planet` holds the listed planet once the job is `ok`. "
+    "A planet already listed with current prices is `ok` at once. Sending the same code "
+    "again returns the same job. A code that is not a Star Code answers `failed` with "
+    "`why` `shape`. 409 when the queue is full; 429 after 10 new lookups from one address "
+    "in 10 minutes.",
+)
+def submit_lookup(
+    body: LookupIn,
+    request: Request,
+    response: Response,
+    principal: Principal | None = Depends(get_principal),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    _fresh(response)
+    if body.owner_ref is not None and (principal is None or not principal.actor.is_bot):
+        raise Forbidden("Only API keys send an ownerRef.")
+    if principal is not None and not principal.actor.is_bot:
+        check_csrf(request, principal)
+    if principal is not None and principal.actor.is_bot:
+        market.require_market_bot(principal.actor)
+    write_limiter.check(f"lookup-calls:{_caller(request)}", market.BOT_SAVES_PER_MINUTE)
+    star = planet_lookup.read_star_code(body.code)
+    if star is None:
+        return planet_lookup.shape_payload()
+    issued: list[str] = []
+    try:
+        job = planet_lookup.submit(
+            db,
+            star,
+            lambda: _lookup_owner(request, db, principal, body.owner_ref, issued),
+            lambda: _admit(request),
+        )
+    except planet_lookup.LookupRefused as refusal:
+        raise _refused(refusal.status, refusal.why) from refusal
+    payload = planet_lookup.job_payload(db, job)
+    if issued:
+        payload["token"] = issued[0]
+    return payload
+
+
+@lookup_router.get(
+    "/job/{job_id}",
+    description="Follow a Star Code lookup queued with `POST /market/planets/job`. Poll about "
+    "every 5 seconds. Finished jobs stay readable for 24 hours; an unknown id answers 404 "
+    'with `{"status": "failed", "why": "not_found"}`.',
+)
+def follow_lookup(
+    job_id: int,
+    request: Request,
+    response: Response,
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    _fresh(response)
+    _limit_reads(request)
+    job = planet_lookup.find(db, job_id) if 0 < job_id < 2**31 else None
+    if job is None:
+        raise _refused(404, "not_found")
+    return planet_lookup.job_payload(db, job)

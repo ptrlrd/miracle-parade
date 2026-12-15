@@ -57,7 +57,10 @@ services:
       MPU_R2_SECRET_ACCESS: ${MPU_R2_SECRET_ACCESS:-}
       MPU_R2_BUCKET: ${MPU_R2_BUCKET:-}
       MPU_R2_PUBLIC_KEY: ${MPU_R2_PUBLIC_KEY:-}
-    command: sh -c "alembic upgrade head && (python -m app.cli import-data seed/changelog.json || true) && (python -m app.cli import-data seed/guides.json || true) && (python -m app.cli import-data seed/characters.json || true) && uvicorn app.main:app --host 0.0.0.0 --port 8820 --forwarded-allow-ips 127.0.0.1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
+      MP_WORKER_KEY: ${MP_WORKER_KEY:-}
+    ports:
+      - "127.0.0.1:8821:8821"
+    command: sh -c "alembic upgrade head && (python -m app.cli import-data seed/changelog.json || true) && (python -m app.cli import-data seed/guides.json || true) && (python -m app.cli import-data seed/characters.json || true) && { uvicorn app.worker_app:app --host 0.0.0.0 --port 8821 --no-access-log & } && exec uvicorn app.main:app --host 0.0.0.0 --port 8820 --forwarded-allow-ips 127.0.0.1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
     depends_on:
       db:
         condition: service_healthy

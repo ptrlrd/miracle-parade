@@ -15,6 +15,7 @@ import type { MarketDashboard } from "@/lib/market-admin";
 import type { PlayerProfile } from "@/lib/player-profile";
 import type { MarketEntity, MarketListingFields } from "@/lib/market-board";
 import type { PageKind } from "@/lib/entity-links";
+import type { LookupJob } from "@/lib/star-code";
 import type { TradeFields, TradeKind } from "@/lib/trade";
 import type { Entity, EntityKind, Localized, Visibility } from "@/types/game-data";
 
@@ -650,6 +651,10 @@ export const editorApi = {
       body,
       marketToken(token),
     ),
+  lookupPlanet: (code: string, token: string) =>
+    call<LookupJob>("POST", "/api/market/planets/job", { code }, marketToken(token)),
+  followPlanetLookup: (id: number) =>
+    call<LookupJob>("GET", `/api/market/planets/job/${enc(String(id))}`),
   deleteMarketListing: (token: string) =>
     call<{ listing: null }>("POST", "/api/editor/market/mine/delete", {}, marketToken(token)),
   reportMarketListing: (listingId: string, body: { reason: MarketReportReason; note: string }) =>

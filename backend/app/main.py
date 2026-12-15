@@ -157,6 +157,8 @@ def create_app() -> FastAPI:
     app.include_router(overlay.app_router, include_in_schema=False)
     app.include_router(public.router, prefix="/api", include_in_schema=False)
     app.include_router(public.router, prefix="/v1")
+    app.include_router(market.lookup_router, prefix="/api", include_in_schema=False)
+    app.include_router(market.lookup_router, prefix="/v1")
 
     Instrumentator(
         excluded_handlers=["/metrics", "/api/health", "/v1/health", "/docs", "/openapi.json"],

@@ -1241,6 +1241,43 @@
       "unofficial": "Este es un proyecto de fans no oficial. Petit Planet y sus nombres pertenecen a HoYoverse; no presentes los datos como oficiales.",
       "noArt": "Las entradas incluyen una dirección de los iconos del juego, que pertenecen a HoYoverse, y algunas incluyen una línea breve citada del juego. La API no ofrece las descripciones escritas más largas del juego.",
       "changes": "Las rutas bajo /v1 no cambiarán de forma sin previo aviso. Pueden añadirse campos."
+    },
+    "lookup": {
+      "title": "Buscar un planeta por código estelar",
+      "body": "Pide al sitio que busque un planeta por su código estelar. La búsqueda entra en una cola y, cuando termina, el planeta aparece en el mercado. Un código estelar es un prefijo de servidor (<code>USA-</code>, <code>EUR-</code>, <code>ASIA-</code> o <code>THM-</code>, para los servidores <code>us</code>, <code>eu</code>, <code>asia</code> y <code>cht</code>) seguido de 6 a 10 caracteres de <code>2346789ABCDEFGHIJKMNPQRTUVWXYZ</code>. Las mayúsculas y los espacios no importan: <code>eur ab23cd34</code> funciona.",
+      "endpoint": {
+        "submit": "Pone una búsqueda en cola: envía el código estelar como <code>code</code> en un cuerpo JSON. La respuesta es la tarea. Enviar el mismo código otra vez devuelve la misma tarea.",
+        "follow": "Sigue una tarea por su id. Consulta cada 5 segundos más o menos; una búsqueda suele tardar segundos."
+      },
+      "statusTitle": "Estado de la tarea",
+      "status": {
+        "queued": "En espera; <code>position</code> cuenta las tareas por delante.",
+        "running": "Buscando.",
+        "ok": "Hecho. <code>planet</code> contiene el planeta anunciado: su código, su servidor, los precios de los cultivos (<code>coin</code>, y <code>pct</code> por encima o por debajo del precio normal del cultivo) y La tiendecita de Glenn.",
+        "failed": "No se pudo; <code>why</code> dice por qué."
+      },
+      "whyTitle": "Por qué falló una tarea",
+      "why": {
+        "shape": "No es un código estelar. No se pone nada en cola y <code>code</code> es null.",
+        "not_found": "Ningún planeta tiene ese código en ese servidor.",
+        "door": "El planeta está cerrado a las visitas.",
+        "revoked": "El código ya no es válido.",
+        "day": "Se agotó el límite diario del juego de códigos erróneos; inténtalo después del reinicio diario.",
+        "down": "No se pudo conectar con el juego, tres veces.",
+        "later": "El juego rechazó el código por otro motivo."
+      },
+      "errorsTitle": "Errores y límites",
+      "error": {
+        "notFound": "Ninguna tarea tiene ese id, o terminó hace más de 24 horas.",
+        "many": "La cola está llena (200 tareas en espera).",
+        "cooldown": "Más de 10 búsquedas nuevas desde una misma dirección en 10 minutos."
+      },
+      "errorShape": "Los errores llevan <code>status</code> y <code>why</code> dentro de <code>detail</code>.",
+      "rule": {
+        "listed": "Un planeta ya anunciado con precios vigentes responde <code>ok</code> al instante, sin una búsqueda nueva.",
+        "memory": "Un código que falló en los últimos 10 minutos recibe el mismo fallo al instante.",
+        "kept": "Las tareas terminadas se pueden leer durante 24 horas. Una tarea sin respuesta se reintenta, hasta tres veces en total."
+      }
     }
   },
   "privacy": {
@@ -2719,6 +2756,46 @@
         "dismiss": "Descartar denuncias",
         "hidden": "Oculto",
         "count": "{count, plural, one {# denuncia} other {# denuncias}}"
+      }
+    },
+    "lookup": {
+      "how": "Cómo compartir tu planeta",
+      "modes": {
+        "lookup": "Buscar por código estelar",
+        "hand": "Escribir a mano"
+      },
+      "intro": "Escribe el código estelar de tu planeta y el sitio rellena por ti los precios de los cultivos y La tiendecita de Glenn. Tu planeta tiene que estar abierto a visitas.",
+      "hint": "Con el prefijo del servidor, por ejemplo EUR-AB23CD34. Las mayúsculas y los espacios no importan.",
+      "start": "Buscar",
+      "next": "Siguiente: {code}",
+      "queued": "{count, plural, one {# planeta antes que el tuyo} other {# planetas antes que el tuyo}}",
+      "running": "Buscando {code}…",
+      "patience": "Suele tardar unos segundos. Puedes cerrar esta ventana; la búsqueda sigue.",
+      "stop": "Dejar de esperar",
+      "found": "Aquí está tu planeta. Comprueba que todo esté bien.",
+      "alreadyListed": "Este planeta ya está en el tablón con los precios de hoy.",
+      "listedGone": "La búsqueda funcionó, pero ese anuncio ya se ha quitado.",
+      "confirm": "Está bien",
+      "edit": "Cambiar algo",
+      "done": "Listo",
+      "again": "Buscar otro planeta",
+      "cropsLabel": "Precios de los cultivos",
+      "coin": "{coin, number} monedas",
+      "percent": "{percent, number, ::sign-always} %",
+      "noCrops": "Ahora no hay precios de cultivos.",
+      "goods": "{count, plural, =0 {Nada en La tiendecita de Glenn} one {# artículo en La tiendecita de Glenn} other {# artículos en La tiendecita de Glenn}}",
+      "why": {
+        "shape": "Eso no es un código estelar. Empieza por USA-, EUR-, ASIA- o THM-, seguido de 6 a 10 letras y números.",
+        "not_found": "Ningún planeta tiene ese código estelar en ese servidor. Revisa el código y su prefijo.",
+        "door": "Ese planeta está cerrado a las visitas. Pide a su dueño que lo abra y vuelve a intentarlo.",
+        "revoked": "Ese código estelar ya no es válido. Pide al dueño su código actual.",
+        "server": "La búsqueda todavía no llega a ese servidor.",
+        "day": "Se agotó el límite del juego de códigos erróneos de hoy. Vuelve a intentarlo después del reinicio diario.",
+        "down": "No se pudo conectar con el juego. Vuelve a intentarlo dentro de un rato.",
+        "later": "El juego rechazó la búsqueda esta vez. Inténtalo más tarde.",
+        "cooldown": "Son muchas búsquedas en poco tiempo. Espera unos minutos y vuelve a intentarlo.",
+        "many": "La cola de búsquedas está llena ahora mismo. Vuelve a intentarlo en unos minutos.",
+        "failed": "La búsqueda no funcionó. Inténtalo de nuevo o escribe los precios a mano."
       }
     }
   },

@@ -1241,6 +1241,43 @@
       "unofficial": "Dies ist ein inoffizielles Fanprojekt. Petit Planet und seine Namen gehören HoYoverse; stelle die Daten nicht als offiziell dar.",
       "noArt": "Einträge enthalten eine Adresse für die Icons des Spiels, die HoYoverse gehören, und manche eine kurze Zeile, die aus dem Spiel zitiert ist. Die längeren Beschreibungstexte des Spiels liefert die API nicht aus.",
       "changes": "Pfade unter /v1 ändern ihre Form nicht ohne Ankündigung. Felder können hinzukommen."
+    },
+    "lookup": {
+      "title": "Einen Planeten per Sternencode suchen",
+      "body": "Lass die Seite einen Planeten anhand seines Sternencodes suchen. Die Suche kommt in eine Warteschlange, und ist sie fertig, steht der Planet auf dem Markt. Ein Sternencode ist ein Server-Präfix (<code>USA-</code>, <code>EUR-</code>, <code>ASIA-</code> oder <code>THM-</code>, für die Server <code>us</code>, <code>eu</code>, <code>asia</code> und <code>cht</code>), gefolgt von 6 bis 10 Zeichen aus <code>2346789ABCDEFGHIJKMNPQRTUVWXYZ</code>. Groß- und Kleinschreibung und Leerzeichen sind egal: <code>eur ab23cd34</code> funktioniert.",
+      "endpoint": {
+        "submit": "Stellt eine Suche in die Warteschlange: Schick den Sternencode als <code>code</code> in einem JSON-Body. Die Antwort ist der Auftrag. Derselbe Code noch einmal liefert denselben Auftrag.",
+        "follow": "Verfolgt einen Auftrag über seine id. Frag etwa alle 5 Sekunden nach; eine Suche dauert meist nur Sekunden."
+      },
+      "statusTitle": "Status des Auftrags",
+      "status": {
+        "queued": "Wartet; <code>position</code> zählt die Aufträge davor.",
+        "running": "Wird gesucht.",
+        "ok": "Fertig. <code>planet</code> enthält den eingetragenen Planeten: Code, Server, Erntepreise (<code>coin</code>, und <code>pct</code> über oder unter dem normalen Preis der Ernte) und Glenns Glänzende Güter.",
+        "failed": "Nicht geklappt; <code>why</code> sagt, warum."
+      },
+      "whyTitle": "Warum ein Auftrag fehlschlug",
+      "why": {
+        "shape": "Kein Sternencode. Nichts wird eingereiht, und <code>code</code> ist null.",
+        "not_found": "Kein Planet hat diesen Code auf diesem Server.",
+        "door": "Der Planet ist für Besucher geschlossen.",
+        "revoked": "Der Code gilt nicht mehr.",
+        "day": "Das Tageslimit des Spiels für falsche Codes ist aufgebraucht; versuch es nach dem täglichen Reset.",
+        "down": "Das Spiel war dreimal nicht erreichbar.",
+        "later": "Das Spiel hat den Code aus einem anderen Grund abgelehnt."
+      },
+      "errorsTitle": "Fehler und Limits",
+      "error": {
+        "notFound": "Kein Auftrag hat diese id, oder er ist seit mehr als 24 Stunden beendet.",
+        "many": "Die Warteschlange ist voll (200 wartende Aufträge).",
+        "cooldown": "Mehr als 10 neue Suchen von einer Adresse in 10 Minuten."
+      },
+      "errorShape": "Fehler tragen <code>status</code> und <code>why</code> in <code>detail</code>.",
+      "rule": {
+        "listed": "Ein Planet, der schon mit aktuellen Preisen eingetragen ist, antwortet sofort mit <code>ok</code>, ohne neue Suche.",
+        "memory": "Ein Code, der in den letzten 10 Minuten fehlschlug, bekommt sofort wieder denselben Fehler.",
+        "kept": "Beendete Aufträge bleiben 24 Stunden lesbar. Ein Auftrag ohne Antwort wird erneut versucht, insgesamt bis zu dreimal."
+      }
     }
   },
   "privacy": {
@@ -2719,6 +2756,46 @@
         "dismiss": "Meldungen verwerfen",
         "hidden": "Ausgeblendet",
         "count": "{count, plural, one {# Meldung} other {# Meldungen}}"
+      }
+    },
+    "lookup": {
+      "how": "So teilst du deinen Planeten",
+      "modes": {
+        "lookup": "Per Sternencode suchen",
+        "hand": "Von Hand eintragen"
+      },
+      "intro": "Gib den Sternencode deines Planeten ein, und die Seite trägt die Erntepreise und Glenns Glänzende Güter für dich ein. Dein Planet muss für Besucher offen sein.",
+      "hint": "Mit dem Server-Präfix, zum Beispiel EUR-AB23CD34. Groß- und Kleinschreibung und Leerzeichen sind egal.",
+      "start": "Suchen",
+      "next": "Als Nächstes: {code}",
+      "queued": "{count, plural, one {# Planet vor deinem} other {# Planeten vor deinem}}",
+      "running": "{code} wird gesucht …",
+      "patience": "Das dauert meist nur ein paar Sekunden. Du kannst dieses Fenster schließen; die Suche läuft weiter.",
+      "stop": "Nicht mehr warten",
+      "found": "Hier ist dein Planet. Prüf, ob alles stimmt.",
+      "alreadyListed": "Dieser Planet steht schon mit den heutigen Preisen am Brett.",
+      "listedGone": "Die Suche hat geklappt, aber der Eintrag wurde inzwischen entfernt.",
+      "confirm": "Passt so",
+      "edit": "Etwas ändern",
+      "done": "Fertig",
+      "again": "Anderen Planeten suchen",
+      "cropsLabel": "Erntepreise",
+      "coin": "{coin, number} Münzen",
+      "percent": "{percent, number, ::sign-always} %",
+      "noCrops": "Gerade keine Erntepreise.",
+      "goods": "{count, plural, =0 {Nichts in Glenns Glänzenden Gütern} one {# Artikel in Glenns Glänzenden Gütern} other {# Artikel in Glenns Glänzenden Gütern}}",
+      "why": {
+        "shape": "Das ist kein Sternencode. Er beginnt mit USA-, EUR-, ASIA- oder THM-, danach folgen 6 bis 10 Buchstaben und Ziffern.",
+        "not_found": "Kein Planet hat diesen Sternencode auf diesem Server. Prüf den Code und sein Präfix.",
+        "door": "Dieser Planet ist für Besucher geschlossen. Bitte den Besitzer, seinen Planeten zu öffnen, und versuch es dann noch einmal.",
+        "revoked": "Dieser Sternencode gilt nicht mehr. Frag den Besitzer nach seinem aktuellen Code.",
+        "server": "Die Suche erreicht diesen Server noch nicht.",
+        "day": "Das Tageslimit des Spiels für falsche Codes ist aufgebraucht. Versuch es nach dem täglichen Reset noch einmal.",
+        "down": "Das Spiel war nicht erreichbar. Versuch es in einer Weile noch einmal.",
+        "later": "Das Spiel hat die Suche diesmal abgelehnt. Versuch es später noch einmal.",
+        "cooldown": "Das waren viele Suchen in kurzer Zeit. Warte ein paar Minuten und versuch es dann noch einmal.",
+        "many": "Die Warteschlange ist gerade voll. Versuch es in ein paar Minuten noch einmal.",
+        "failed": "Die Suche hat nicht geklappt. Versuch es noch einmal oder trag die Preise von Hand ein."
       }
     }
   },

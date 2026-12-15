@@ -382,7 +382,9 @@ def catalog(session: Session) -> dict[str, Any]:
     }
 
 
-def _checked_crops(session: Session, crops: list[tuple[str, int]]) -> list[dict[str, Any]]:
+def _checked_crops(
+    session: Session, crops: list[tuple[str, int]], read_from_game: bool = False
+) -> list[dict[str, Any]]:
     if len(crops) > MAX_CROPS:
         raise Invalid(f"A listing can have up to {MAX_CROPS} crop prices.")
     keys = [key for key, _price in crops]
@@ -394,7 +396,7 @@ def _checked_crops(session: Session, crops: list[tuple[str, int]]) -> list[dict[
         crop = known.get(key)
         if crop is None:
             raise Invalid(f"'{key}' is not a crop the Greenmarket buys.")
-        if not crop.low <= price <= crop.high:
+        if not read_from_game and not crop.low <= price <= crop.high:
             raise Invalid(
                 f"The Greenmarket pays {crop.low} to {crop.high} for {crop.name['eng']}, "
                 f"not {price}."
@@ -407,9 +409,12 @@ def shop_price_ceiling(catalog_price: int | None) -> int:
     return catalog_price * SHOP_PRICE_FACTOR if catalog_price else SHOP_PRICE_MAX
 
 
-def _checked_shop(session: Session, shop: list[tuple[str, int | None]]) -> list[Any]:
-    if len(shop) > MAX_SHOP_ITEMS:
-        raise Invalid(f"A listing can have up to {MAX_SHOP_ITEMS} shop items.")
+def _checked_shop(
+    session: Session, shop: list[tuple[str, int | None]], most: int | None = None
+) -> list[Any]:
+    most = most or MAX_SHOP_ITEMS
+    if len(shop) > most:
+        raise Invalid(f"A listing can have up to {most} shop items.")
     keys = [key for key, _price in shop]
     if len(set(keys)) != len(keys):
         raise Invalid("Each shop item can be listed once.")

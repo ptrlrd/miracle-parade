@@ -1241,6 +1241,43 @@
       "unofficial": "Ceci est un projet de fans non officiel. P'tite Planète et ses noms appartiennent à HoYoverse ; ne présente pas les données comme officielles.",
       "noArt": "Les entrées contiennent une adresse vers les icônes du jeu, qui appartiennent à HoYoverse, et certaines contiennent une courte phrase citée du jeu. L'API ne sert pas les descriptions plus longues du jeu.",
       "changes": "Les chemins sous /v1 ne changeront pas de forme sans préavis. Des champs peuvent être ajoutés."
+    },
+    "lookup": {
+      "title": "Chercher une planète par code stellaire",
+      "body": "Demande au site de chercher une planète par son code stellaire. La recherche est mise en file d'attente et, une fois terminée, la planète est inscrite au marché. Un code stellaire est un préfixe de serveur (<code>USA-</code>, <code>EUR-</code>, <code>ASIA-</code> ou <code>THM-</code>, pour les serveurs <code>us</code>, <code>eu</code>, <code>asia</code> et <code>cht</code>) suivi de 6 à 10 caractères parmi <code>2346789ABCDEFGHIJKMNPQRTUVWXYZ</code>. Majuscules et espaces n'ont pas d'importance : <code>eur ab23cd34</code> fonctionne.",
+      "endpoint": {
+        "submit": "Met une recherche en file : envoie le code stellaire dans <code>code</code>, dans un corps JSON. La réponse est la tâche. Renvoyer le même code renvoie la même tâche.",
+        "follow": "Suit une tâche par son id. Interroge environ toutes les 5 secondes ; une recherche prend en général quelques secondes."
+      },
+      "statusTitle": "État de la tâche",
+      "status": {
+        "queued": "En attente ; <code>position</code> compte les tâches devant.",
+        "running": "Recherche en cours.",
+        "ok": "Terminé. <code>planet</code> contient la planète inscrite : son code, son serveur, les prix des cultures (<code>coin</code>, et <code>pct</code> au-dessus ou en dessous du prix normal de la culture) et la Boutique de Glenn.",
+        "failed": "Échec ; <code>why</code> dit pourquoi."
+      },
+      "whyTitle": "Pourquoi une tâche a échoué",
+      "why": {
+        "shape": "Ce n'est pas un code stellaire. Rien n'est mis en file et <code>code</code> vaut null.",
+        "not_found": "Aucune planète n'a ce code sur ce serveur.",
+        "door": "La planète est fermée aux visiteurs.",
+        "revoked": "Le code n'est plus valable.",
+        "day": "La limite quotidienne de codes erronés du jeu est atteinte ; réessaie après la réinitialisation quotidienne.",
+        "down": "Le jeu n'a pas pu être joint, trois fois.",
+        "later": "Le jeu a refusé le code pour une autre raison."
+      },
+      "errorsTitle": "Erreurs et limites",
+      "error": {
+        "notFound": "Aucune tâche n'a cet id, ou elle s'est terminée il y a plus de 24 heures.",
+        "many": "La file est pleine (200 tâches en attente).",
+        "cooldown": "Plus de 10 nouvelles recherches depuis une même adresse en 10 minutes."
+      },
+      "errorShape": "Les erreurs portent <code>status</code> et <code>why</code> dans <code>detail</code>.",
+      "rule": {
+        "listed": "Une planète déjà inscrite avec des prix à jour répond <code>ok</code> tout de suite, sans nouvelle recherche.",
+        "memory": "Un code qui a échoué dans les 10 dernières minutes reçoit aussitôt le même échec.",
+        "kept": "Les tâches terminées restent lisibles pendant 24 heures. Une tâche sans réponse est retentée, jusqu'à trois fois en tout."
+      }
     }
   },
   "privacy": {
@@ -2719,6 +2756,46 @@
         "dismiss": "Rejeter les signalements",
         "hidden": "Masquée",
         "count": "{count, plural, one {# signalement} other {# signalements}}"
+      }
+    },
+    "lookup": {
+      "how": "Comment partager ta planète",
+      "modes": {
+        "lookup": "Chercher par code stellaire",
+        "hand": "Saisir à la main"
+      },
+      "intro": "Tape le code stellaire de ta planète et le site remplit pour toi les prix des cultures et la Boutique de Glenn. Ta planète doit être ouverte aux visiteurs.",
+      "hint": "Avec le préfixe du serveur, par exemple EUR-AB23CD34. Majuscules et espaces n'ont pas d'importance.",
+      "start": "Chercher",
+      "next": "Prochaine recherche : {code}",
+      "queued": "{count, plural, one {# planète avant la tienne} other {# planètes avant la tienne}}",
+      "running": "Recherche de {code}…",
+      "patience": "Cela prend en général quelques secondes. Tu peux fermer cette fenêtre : la recherche continue.",
+      "stop": "Ne plus attendre",
+      "found": "Voici ta planète. Vérifie que tout est juste.",
+      "alreadyListed": "Cette planète est déjà sur le tableau avec les prix du jour.",
+      "listedGone": "La recherche a fonctionné, mais l'annonce a été retirée depuis.",
+      "confirm": "C'est bon",
+      "edit": "Modifier",
+      "done": "Terminé",
+      "again": "Chercher une autre planète",
+      "cropsLabel": "Prix des cultures",
+      "coin": "{coin, number} pièces",
+      "percent": "{percent, number, ::sign-always} %",
+      "noCrops": "Aucun prix de culture pour le moment.",
+      "goods": "{count, plural, =0 {Rien dans la Boutique de Glenn} one {# article dans la Boutique de Glenn} other {# articles dans la Boutique de Glenn}}",
+      "why": {
+        "shape": "Ce n'est pas un code stellaire. Il commence par USA-, EUR-, ASIA- ou THM-, suivi de 6 à 10 lettres et chiffres.",
+        "not_found": "Aucune planète n'a ce code stellaire sur ce serveur. Vérifie le code et son préfixe.",
+        "door": "Cette planète est fermée aux visiteurs. Demande à son propriétaire de l'ouvrir, puis réessaie.",
+        "revoked": "Ce code stellaire n'est plus valable. Demande au propriétaire son code actuel.",
+        "server": "La recherche ne peut pas encore atteindre ce serveur.",
+        "day": "La limite de codes erronés du jeu pour aujourd'hui est atteinte. Réessaie après la réinitialisation quotidienne.",
+        "down": "Le jeu n'a pas pu être joint. Réessaie un peu plus tard.",
+        "later": "Le jeu a refusé la recherche cette fois. Réessaie plus tard.",
+        "cooldown": "Beaucoup de recherches en peu de temps. Attends quelques minutes, puis réessaie.",
+        "many": "La file des recherches est pleine pour le moment. Réessaie dans quelques minutes.",
+        "failed": "La recherche n'a pas marché. Réessaie, ou saisis les prix à la main."
       }
     }
   },

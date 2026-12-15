@@ -1241,6 +1241,43 @@
       "unofficial": "Este é um projeto de fãs não oficial. Petit Planet e seus nomes pertencem à HoYoverse; não apresente os dados como oficiais.",
       "noArt": "As entradas trazem um endereço para os ícones do jogo, que pertencem à HoYoverse, e algumas trazem uma frase curta citada do jogo. A API não serve as descrições mais longas escritas pelo jogo.",
       "changes": "Os caminhos em /v1 não mudam de formato sem aviso. Campos podem ser adicionados."
+    },
+    "lookup": {
+      "title": "Buscar um planeta pelo Código Estelar",
+      "body": "Peça ao site para buscar um planeta pelo Código Estelar. A busca entra numa fila e, quando termina, o planeta aparece no mercado. Um Código Estelar é um prefixo de servidor (<code>USA-</code>, <code>EUR-</code>, <code>ASIA-</code> ou <code>THM-</code>, para os servidores <code>us</code>, <code>eu</code>, <code>asia</code> e <code>cht</code>) seguido de 6 a 10 caracteres de <code>2346789ABCDEFGHIJKMNPQRTUVWXYZ</code>. Maiúsculas e espaços não fazem diferença: <code>eur ab23cd34</code> funciona.",
+      "endpoint": {
+        "submit": "Coloca uma busca na fila: envie o Código Estelar como <code>code</code> num corpo JSON. A resposta é a tarefa. Enviar o mesmo código de novo devolve a mesma tarefa.",
+        "follow": "Acompanha uma tarefa pelo id. Consulte mais ou menos a cada 5 segundos; uma busca costuma levar segundos."
+      },
+      "statusTitle": "Status da tarefa",
+      "status": {
+        "queued": "Esperando; <code>position</code> conta as tarefas à frente.",
+        "running": "Sendo buscada.",
+        "ok": "Pronto. <code>planet</code> traz o planeta anunciado: código, servidor, preços das plantações (<code>coin</code>, e <code>pct</code> acima ou abaixo do preço normal da plantação) e a Loja do Glenn.",
+        "failed": "Não deu certo; <code>why</code> diz por quê."
+      },
+      "whyTitle": "Por que uma tarefa falhou",
+      "why": {
+        "shape": "Não é um Código Estelar. Nada entra na fila e <code>code</code> é null.",
+        "not_found": "Nenhum planeta tem esse código nesse servidor.",
+        "door": "O planeta está fechado a visitantes.",
+        "revoked": "O código não vale mais.",
+        "day": "O limite diário do jogo de códigos errados acabou; tente depois da redefinição diária.",
+        "down": "Não foi possível falar com o jogo, três vezes.",
+        "later": "O jogo recusou o código por outro motivo."
+      },
+      "errorsTitle": "Erros e limites",
+      "error": {
+        "notFound": "Nenhuma tarefa tem esse id, ou ela terminou há mais de 24 horas.",
+        "many": "A fila está cheia (200 tarefas esperando).",
+        "cooldown": "Mais de 10 buscas novas de um mesmo endereço em 10 minutos."
+      },
+      "errorShape": "Os erros trazem <code>status</code> e <code>why</code> dentro de <code>detail</code>.",
+      "rule": {
+        "listed": "Um planeta já anunciado com preços atuais responde <code>ok</code> na hora, sem nova busca.",
+        "memory": "Um código que falhou nos últimos 10 minutos recebe a mesma falha na hora.",
+        "kept": "Tarefas terminadas ficam disponíveis por 24 horas. Uma tarefa sem resposta é tentada de novo, até três vezes no total."
+      }
     }
   },
   "privacy": {
@@ -2719,6 +2756,46 @@
         "dismiss": "Descartar denúncias",
         "hidden": "Oculto",
         "count": "{count, plural, one {# denúncia} other {# denúncias}}"
+      }
+    },
+    "lookup": {
+      "how": "Como compartilhar seu planeta",
+      "modes": {
+        "lookup": "Buscar pelo Código Estelar",
+        "hand": "Preencher à mão"
+      },
+      "intro": "Digite o Código Estelar do seu planeta e o site preenche para você os preços das plantações e a Loja do Glenn. Seu planeta precisa estar aberto a visitantes.",
+      "hint": "Com o prefixo do servidor, por exemplo EUR-AB23CD34. Maiúsculas e espaços não fazem diferença.",
+      "start": "Buscar",
+      "next": "Próximo: {code}",
+      "queued": "{count, plural, one {# planeta antes do seu} other {# planetas antes do seu}}",
+      "running": "Buscando {code}…",
+      "patience": "Costuma levar alguns segundos. Você pode fechar esta janela; a busca continua.",
+      "stop": "Parar de esperar",
+      "found": "Aqui está seu planeta. Confira se está tudo certo.",
+      "alreadyListed": "Este planeta já está no mural com os preços de hoje.",
+      "listedGone": "A busca funcionou, mas esse anúncio já foi removido.",
+      "confirm": "Está certo",
+      "edit": "Mudar algo",
+      "done": "Pronto",
+      "again": "Buscar outro planeta",
+      "cropsLabel": "Preços das plantações",
+      "coin": "{coin, number} moedas",
+      "percent": "{percent, number, ::sign-always}%",
+      "noCrops": "Nenhum preço de plantação no momento.",
+      "goods": "{count, plural, =0 {Nada na Loja do Glenn} one {# item na Loja do Glenn} other {# itens na Loja do Glenn}}",
+      "why": {
+        "shape": "Isso não é um Código Estelar. Ele começa com USA-, EUR-, ASIA- ou THM-, seguido de 6 a 10 letras e números.",
+        "not_found": "Nenhum planeta tem esse Código Estelar nesse servidor. Confira o código e o prefixo.",
+        "door": "Esse planeta está fechado a visitantes. Peça ao dono para abrir o planeta e tente de novo.",
+        "revoked": "Esse Código Estelar não vale mais. Peça ao dono o código atual.",
+        "server": "A busca ainda não alcança esse servidor.",
+        "day": "O limite do jogo de códigos errados de hoje acabou. Tente de novo depois da redefinição diária.",
+        "down": "Não foi possível falar com o jogo. Tente de novo daqui a pouco.",
+        "later": "O jogo recusou a busca desta vez. Tente mais tarde.",
+        "cooldown": "São muitas buscas em pouco tempo. Espere alguns minutos e tente de novo.",
+        "many": "A fila de buscas está cheia agora. Tente de novo em alguns minutos.",
+        "failed": "A busca não funcionou. Tente de novo ou preencha os preços à mão."
       }
     }
   },

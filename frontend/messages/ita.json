@@ -1241,6 +1241,43 @@
       "unofficial": "Questo è un progetto non ufficiale creato dai fan. Petit Planet e i suoi nomi appartengono a HoYoverse; non presentare i dati come ufficiali.",
       "noArt": "Le voci contengono un indirizzo per le icone del gioco, che appartengono a HoYoverse, e alcune riportano una breve frase citata dal gioco. L'API non fornisce le descrizioni più lunghe scritte dal gioco.",
       "changes": "I percorsi sotto /v1 non cambieranno struttura senza preavviso. Potranno essere aggiunti dei campi."
+    },
+    "lookup": {
+      "title": "Cercare un pianeta con il codice stellare",
+      "body": "Chiedi al sito di cercare un pianeta con il suo codice stellare. La ricerca entra in coda e, quando è finita, il pianeta compare nel mercato. Un codice stellare è un prefisso del server (<code>USA-</code>, <code>EUR-</code>, <code>ASIA-</code> o <code>THM-</code>, per i server <code>us</code>, <code>eu</code>, <code>asia</code> e <code>cht</code>) seguito da 6 a 10 caratteri tra <code>2346789ABCDEFGHIJKMNPQRTUVWXYZ</code>. Maiuscole e spazi non contano: <code>eur ab23cd34</code> funziona.",
+      "endpoint": {
+        "submit": "Mette in coda una ricerca: invia il codice stellare come <code>code</code> in un corpo JSON. La risposta è il lavoro. Inviare di nuovo lo stesso codice restituisce lo stesso lavoro.",
+        "follow": "Segue un lavoro tramite il suo id. Interroga circa ogni 5 secondi; una ricerca di solito richiede pochi secondi."
+      },
+      "statusTitle": "Stato del lavoro",
+      "status": {
+        "queued": "In attesa; <code>position</code> conta i lavori davanti.",
+        "running": "Ricerca in corso.",
+        "ok": "Fatto. <code>planet</code> contiene il pianeta in bacheca: codice, server, prezzi dei raccolti (<code>coin</code>, e <code>pct</code> sopra o sotto il prezzo normale del raccolto) e il Negozio di Glenn.",
+        "failed": "Non riuscito; <code>why</code> spiega perché."
+      },
+      "whyTitle": "Perché un lavoro non è riuscito",
+      "why": {
+        "shape": "Non è un codice stellare. Non viene messo in coda nulla e <code>code</code> è null.",
+        "not_found": "Nessun pianeta ha quel codice su quel server.",
+        "door": "Il pianeta è chiuso ai visitatori.",
+        "revoked": "Il codice non è più valido.",
+        "day": "Il limite giornaliero del gioco di codici errati è esaurito; riprova dopo il reset giornaliero.",
+        "down": "Non è stato possibile raggiungere il gioco, per tre volte.",
+        "later": "Il gioco ha rifiutato il codice per un altro motivo."
+      },
+      "errorsTitle": "Errori e limiti",
+      "error": {
+        "notFound": "Nessun lavoro ha quell'id, oppure è finito più di 24 ore fa.",
+        "many": "La coda è piena (200 lavori in attesa).",
+        "cooldown": "Più di 10 nuove ricerche da uno stesso indirizzo in 10 minuti."
+      },
+      "errorShape": "Gli errori riportano <code>status</code> e <code>why</code> dentro <code>detail</code>.",
+      "rule": {
+        "listed": "Un pianeta già in bacheca con prezzi attuali risponde subito <code>ok</code>, senza una nuova ricerca.",
+        "memory": "Un codice che non è riuscito negli ultimi 10 minuti riceve subito lo stesso errore.",
+        "kept": "I lavori finiti restano leggibili per 24 ore. Un lavoro senza risposta viene ritentato, fino a tre volte in tutto."
+      }
     }
   },
   "privacy": {
@@ -2719,6 +2756,46 @@
         "dismiss": "Archivia le segnalazioni",
         "hidden": "Nascosto",
         "count": "{count, plural, one {# segnalazione} other {# segnalazioni}}"
+      }
+    },
+    "lookup": {
+      "how": "Come condividere il tuo pianeta",
+      "modes": {
+        "lookup": "Cerca con il codice stellare",
+        "hand": "Inserisci a mano"
+      },
+      "intro": "Scrivi il codice stellare del tuo pianeta e il sito compila per te i prezzi dei raccolti e il Negozio di Glenn. Il tuo pianeta deve essere aperto ai visitatori.",
+      "hint": "Con il prefisso del server, per esempio EUR-AB23CD34. Maiuscole e spazi non contano.",
+      "start": "Cerca",
+      "next": "Il prossimo: {code}",
+      "queued": "{count, plural, one {# pianeta prima del tuo} other {# pianeti prima del tuo}}",
+      "running": "Ricerca di {code}…",
+      "patience": "Di solito bastano pochi secondi. Puoi chiudere questa finestra: la ricerca continua.",
+      "stop": "Smetti di aspettare",
+      "found": "Ecco il tuo pianeta. Controlla che sia tutto giusto.",
+      "alreadyListed": "Questo pianeta è già in bacheca con i prezzi di oggi.",
+      "listedGone": "La ricerca è riuscita, ma l'annuncio è stato poi rimosso.",
+      "confirm": "Va bene così",
+      "edit": "Cambia qualcosa",
+      "done": "Fatto",
+      "again": "Cerca un altro pianeta",
+      "cropsLabel": "Prezzi dei raccolti",
+      "coin": "{coin, number} monete",
+      "percent": "{percent, number, ::sign-always}%",
+      "noCrops": "Nessun prezzo dei raccolti al momento.",
+      "goods": "{count, plural, =0 {Niente nel Negozio di Glenn} one {# articolo nel Negozio di Glenn} other {# articoli nel Negozio di Glenn}}",
+      "why": {
+        "shape": "Questo non è un codice stellare. Inizia con USA-, EUR-, ASIA- o THM-, seguito da 6 a 10 lettere e cifre.",
+        "not_found": "Nessun pianeta ha questo codice stellare su quel server. Controlla il codice e il prefisso.",
+        "door": "Quel pianeta è chiuso ai visitatori. Chiedi al proprietario di aprirlo, poi riprova.",
+        "revoked": "Questo codice stellare non è più valido. Chiedi al proprietario il codice attuale.",
+        "server": "La ricerca non raggiunge ancora quel server.",
+        "day": "Il limite del gioco di codici errati per oggi è esaurito. Riprova dopo il reset giornaliero.",
+        "down": "Non è stato possibile raggiungere il gioco. Riprova tra un po'.",
+        "later": "Questa volta il gioco ha rifiutato la ricerca. Riprova più tardi.",
+        "cooldown": "Sono tante ricerche in poco tempo. Aspetta qualche minuto, poi riprova.",
+        "many": "La coda delle ricerche è piena in questo momento. Riprova tra qualche minuto.",
+        "failed": "La ricerca non è riuscita. Riprova, oppure inserisci i prezzi a mano."
       }
     }
   },

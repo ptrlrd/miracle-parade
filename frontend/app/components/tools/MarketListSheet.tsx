@@ -8,6 +8,8 @@ import { Notice } from "@/app/components/contribute/shared";
 import Modal from "@/app/components/shell/Modal";
 import { roundButtonClasses } from "@/app/components/tools/calculator-parts";
 import { SheetClose } from "@/app/components/tools/MarketItemSheet";
+import { MarketLookup } from "@/app/components/tools/MarketLookup";
+import type { PlanetLookupState } from "@/app/components/tools/use-planet-lookup";
 import { Segmented } from "@/app/components/ui/Segmented";
 import { Button, IconTile, Select, TextInput, chipClasses } from "@/app/components/ui";
 import { cn } from "@/lib/cn";
@@ -36,6 +38,8 @@ import {
 import { matchNames, prepareNames } from "@/lib/profit";
 
 const STEPS = ["planet", "crops", "goods"] as const;
+const MODES = ["lookup", "hand"] as const;
+type Mode = (typeof MODES)[number];
 const PICKER_PAGE = 8;
 const PRICE_INPUT =
   "h-11 min-w-0 rounded-full border-2 border-line bg-paper px-2 text-center text-base font-extrabold text-ink tabular-nums placeholder:font-normal placeholder:text-muted hover:border-line-strong";
@@ -51,7 +55,12 @@ export function MarketListSheet({
   updating,
   recent,
   now,
+  lookup,
+  ownListingId,
   onSubmit,
+  onLookup,
+  onLookupReset,
+  onLookupDone,
   onClose,
 }: {
   catalog: MarketCatalog;
@@ -60,10 +69,16 @@ export function MarketListSheet({
   updating: boolean;
   recent: readonly string[];
   now: number | null;
+  lookup: PlanetLookupState;
+  ownListingId: string | null;
   onSubmit: (listing: MarketListingFields) => Promise<string | null>;
+  onLookup: (typed: string) => void;
+  onLookupReset: () => void;
+  onLookupDone: () => void;
   onClose: () => void;
 }) {
   const t = useTranslations("marketBoard.share");
+  const l = useTranslations("marketBoard.lookup");
   const f = useTranslations("marketBoard.form");
   const board = useTranslations("marketBoard.board");
   const fb = useTranslations("friendBoard");
@@ -80,6 +95,10 @@ export function MarketListSheet({
   const [shown, setShown] = useState(PICKER_PAGE);
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);
+  const [mode, setMode] = useState<Mode>(
+    lookup.phase !== "idle" || !updating ? "lookup" : "hand",
+  );
+  const looking = step === 0 && mode === "lookup";
 
   const draftServer: GameServer | null = isServer(draft.server) ? draft.server : null;
   const groups = useMemo(
@@ -338,12 +357,37 @@ export function MarketListSheet({
         </header>
 
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3.5 pb-4 sm:px-5">
-          {!ready && (
+          {step === 0 && (
+            <Segmented
+              legend={l("how")}
+              name={`${uid}-mode`}
+              value={mode}
+              onChange={setMode}
+              options={MODES.map((id) => ({ value: id, label: l(`modes.${id}`) }))}
+              className="mb-3"
+            />
+          )}
+          {looking && (
+            <MarketLookup
+              state={lookup}
+              catalog={catalog}
+              initialCode={draft.starCode}
+              ownListingId={ownListingId}
+              onStart={onLookup}
+              onReset={onLookupReset}
+              onDone={onLookupDone}
+              onEdit={() => {
+                onLookupReset();
+                setMode("hand");
+              }}
+            />
+          )}
+          {!ready && !looking && (
             <p role="status" className="text-small text-muted">
               {fb("checking")}
             </p>
           )}
-          {ready && step === 0 && (
+          {ready && step === 0 && !looking && (
             <div className="flex flex-col gap-3">
               <label className={labelClasses}>
                 {fb("starCode")}
@@ -601,32 +645,34 @@ export function MarketListSheet({
           )}
         </div>
 
-        <footer className="flex flex-none flex-col gap-2 border-t-2 border-line bg-sheet px-3.5 pt-3 pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:rounded-b-[1.5rem] sm:px-5 sm:pb-5">
-          {(problem || failure) && <Notice tone="error">{problem ?? failure}</Notice>}
-          {pending && (
-            <p id={`${uid}-pending`} className="text-small font-bold">
-              {pending}
-            </p>
-          )}
-          <div className="flex items-center gap-2">
-            <Button
-              variant="secondary"
-              disabled={busy}
-              onClick={() => (step === 0 ? onClose() : setStep(step - 1))}
-              className="min-h-12"
-            >
-              {step === 0 ? t("cancel") : f("back")}
-            </Button>
-            <Button
-              type="submit"
-              disabled={busy || !ready || pending !== null}
-              aria-describedby={pending ? `${uid}-pending` : undefined}
-              className="min-h-12 flex-1"
-            >
-              {busy ? fb("saving") : last ? (updating ? t("update") : t("post")) : f("next")}
-            </Button>
-          </div>
-        </footer>
+        {!looking && (
+          <footer className="flex flex-none flex-col gap-2 border-t-2 border-line bg-sheet px-3.5 pt-3 pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:rounded-b-[1.5rem] sm:px-5 sm:pb-5">
+            {(problem || failure) && <Notice tone="error">{problem ?? failure}</Notice>}
+            {pending && (
+              <p id={`${uid}-pending`} className="text-small font-bold">
+                {pending}
+              </p>
+            )}
+            <div className="flex items-center gap-2">
+              <Button
+                variant="secondary"
+                disabled={busy}
+                onClick={() => (step === 0 ? onClose() : setStep(step - 1))}
+                className="min-h-12"
+              >
+                {step === 0 ? t("cancel") : f("back")}
+              </Button>
+              <Button
+                type="submit"
+                disabled={busy || !ready || pending !== null}
+                aria-describedby={pending ? `${uid}-pending` : undefined}
+                className="min-h-12 flex-1"
+              >
+                {busy ? fb("saving") : last ? (updating ? t("update") : t("post")) : f("next")}
+              </Button>
+            </div>
+          </footer>
+        )}
       </form>
     </Modal>
   );

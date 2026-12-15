@@ -1241,6 +1241,43 @@
       "unofficial": "Đây là dự án không chính thức của người hâm mộ. Petit Planet và các tên gọi của nó thuộc về HoYoverse; đừng trình bày dữ liệu như thể là chính thức.",
       "noArt": "Các mục có kèm địa chỉ tới biểu tượng của trò chơi, vốn thuộc về HoYoverse, và một số mục có một câu ngắn trích từ trò chơi. API không cung cấp các đoạn mô tả dài hơn của trò chơi.",
       "changes": "Các đường dẫn dưới /v1 sẽ không đổi cấu trúc mà không báo trước. Có thể có thêm trường mới."
+    },
+    "lookup": {
+      "title": "Tra hành tinh bằng Mã Trời Sao",
+      "body": "Yêu cầu trang tra một hành tinh bằng Mã Trời Sao của nó. Yêu cầu được xếp hàng và khi xong, hành tinh sẽ được đăng lên chợ. Mã Trời Sao gồm tiền tố máy chủ (<code>USA-</code>, <code>EUR-</code>, <code>ASIA-</code> hoặc <code>THM-</code>, ứng với các máy chủ <code>us</code>, <code>eu</code>, <code>asia</code> và <code>cht</code>) và 6 đến 10 ký tự trong <code>2346789ABCDEFGHIJKMNPQRTUVWXYZ</code>. Chữ hoa và khoảng trắng không quan trọng: <code>eur ab23cd34</code> vẫn dùng được.",
+      "endpoint": {
+        "submit": "Xếp một lượt tra vào hàng: gửi Mã Trời Sao dưới dạng <code>code</code> trong thân JSON. Kết quả trả về là job. Gửi lại cùng mã sẽ trả về cùng job.",
+        "follow": "Theo dõi job theo id. Hỏi khoảng 5 giây một lần; một lượt tra thường chỉ mất vài giây."
+      },
+      "statusTitle": "Trạng thái job",
+      "status": {
+        "queued": "Đang chờ; <code>position</code> là số job phía trước.",
+        "running": "Đang tra.",
+        "ok": "Xong. <code>planet</code> chứa hành tinh đã đăng: mã, máy chủ, giá nông sản (<code>coin</code>, và <code>pct</code> cao hơn hoặc thấp hơn giá thường của nông sản đó) và Tiệm Của Glenn.",
+        "failed": "Không thành; <code>why</code> cho biết lý do."
+      },
+      "whyTitle": "Vì sao job thất bại",
+      "why": {
+        "shape": "Không phải Mã Trời Sao. Không có gì được xếp hàng và <code>code</code> là null.",
+        "not_found": "Không có hành tinh nào mang mã đó trên máy chủ này.",
+        "door": "Hành tinh đang đóng cửa với khách.",
+        "revoked": "Mã không còn hiệu lực.",
+        "day": "Giới hạn mã sai hằng ngày của game đã hết; hãy thử sau lần làm mới hằng ngày.",
+        "down": "Không kết nối được với game, ba lần liền.",
+        "later": "Game từ chối mã vì lý do khác."
+      },
+      "errorsTitle": "Lỗi và giới hạn",
+      "error": {
+        "notFound": "Không có job nào mang id đó, hoặc job đã xong hơn 24 giờ trước.",
+        "many": "Hàng chờ đã đầy (200 job đang chờ).",
+        "cooldown": "Hơn 10 lượt tra mới từ một địa chỉ trong 10 phút."
+      },
+      "errorShape": "Lỗi mang <code>status</code> và <code>why</code> bên trong <code>detail</code>.",
+      "rule": {
+        "listed": "Hành tinh đã được đăng với giá hiện tại sẽ trả về <code>ok</code> ngay, không cần tra lại.",
+        "memory": "Mã thất bại trong 10 phút gần nhất sẽ nhận ngay lỗi giống vậy.",
+        "kept": "Job đã xong vẫn đọc được trong 24 giờ. Job không nhận được trả lời sẽ được thử lại, tối đa ba lần tất cả."
+      }
     }
   },
   "privacy": {
@@ -2719,6 +2756,46 @@
         "dismiss": "Bỏ qua báo cáo",
         "hidden": "Đang ẩn",
         "count": "{count, plural, other {# báo cáo}}"
+      }
+    },
+    "lookup": {
+      "how": "Cách chia sẻ hành tinh của bạn",
+      "modes": {
+        "lookup": "Tra bằng Mã Trời Sao",
+        "hand": "Tự nhập"
+      },
+      "intro": "Nhập Mã Trời Sao của hành tinh, trang sẽ điền giúp bạn giá nông sản và Tiệm Của Glenn. Hành tinh của bạn cần mở cửa cho khách ghé thăm.",
+      "hint": "Kèm tiền tố máy chủ, ví dụ EUR-AB23CD34. Chữ hoa và khoảng trắng không quan trọng.",
+      "start": "Tra cứu",
+      "next": "Tiếp theo: {code}",
+      "queued": "{count, plural, other {Còn # hành tinh trước bạn}}",
+      "running": "Đang tra {code}…",
+      "patience": "Thường chỉ mất vài giây. Bạn có thể đóng cửa sổ này; việc tra cứu vẫn tiếp tục.",
+      "stop": "Thôi chờ",
+      "found": "Hành tinh của bạn đây. Hãy kiểm tra xem đã đúng chưa.",
+      "alreadyListed": "Hành tinh này đã có trên bảng với giá hôm nay.",
+      "listedGone": "Tra cứu thành công, nhưng tin đăng đó đã bị gỡ.",
+      "confirm": "Đúng rồi",
+      "edit": "Sửa lại",
+      "done": "Xong",
+      "again": "Tra hành tinh khác",
+      "cropsLabel": "Giá nông sản",
+      "coin": "{coin, number} xu",
+      "percent": "{percent, number, ::sign-always}%",
+      "noCrops": "Hiện chưa có giá nông sản.",
+      "goods": "{count, plural, =0 {Tiệm Của Glenn không có gì} other {# món trong Tiệm Của Glenn}}",
+      "why": {
+        "shape": "Đó không phải Mã Trời Sao. Mã bắt đầu bằng USA-, EUR-, ASIA- hoặc THM-, theo sau là 6 đến 10 chữ cái và chữ số.",
+        "not_found": "Không có hành tinh nào mang Mã Trời Sao đó trên máy chủ này. Hãy kiểm tra mã và tiền tố.",
+        "door": "Hành tinh đó đang đóng cửa với khách. Hãy nhờ chủ hành tinh mở cửa rồi thử lại.",
+        "revoked": "Mã Trời Sao đó không còn hiệu lực. Hãy hỏi chủ hành tinh mã hiện tại.",
+        "server": "Việc tra cứu chưa tới được máy chủ đó.",
+        "day": "Giới hạn mã sai của game hôm nay đã hết. Hãy thử lại sau lần làm mới hằng ngày.",
+        "down": "Không kết nối được với game. Hãy thử lại sau một lúc.",
+        "later": "Lần này game đã từ chối tra cứu. Hãy thử lại sau.",
+        "cooldown": "Có quá nhiều lượt tra cứu trong thời gian ngắn. Chờ vài phút rồi thử lại.",
+        "many": "Hàng chờ tra cứu đang đầy. Hãy thử lại sau vài phút.",
+        "failed": "Tra cứu không thành công. Hãy thử lại, hoặc tự nhập giá."
       }
     }
   },

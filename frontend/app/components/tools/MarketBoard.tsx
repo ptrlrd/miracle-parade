@@ -27,6 +27,8 @@ import {
   type PlanetOffer,
 } from "@/app/components/tools/MarketParts";
 import { MarketSearch } from "@/app/components/tools/MarketSearch";
+import { usePlanetLookup } from "@/app/components/tools/use-planet-lookup";
+import { siteServer } from "@/lib/star-code";
 import {
   saveMarketMemory,
   useMarketMemory,
@@ -454,6 +456,7 @@ export function MarketBoard({
   const [busy, setBusy] = useState(false);
   const [sort, setSort] = useState<GoodSort>("listed");
   const [openReports, setOpenReports] = useState<number | null>(null);
+  const [ownStamp, setOwnStamp] = useState(0);
   const router = useRouter();
 
   useEffect(() => {
@@ -506,7 +509,7 @@ export function MarketBoard({
     return () => {
       current = false;
     };
-  }, [ownerKey, token]);
+  }, [ownerKey, token, ownStamp]);
 
   useEffect(() => {
     if (!userId) return;
@@ -525,6 +528,17 @@ export function MarketBoard({
   }, [userId]);
 
   const reload = () => setStamp((value) => value + 1);
+  const lookup = usePlanetLookup({
+    token,
+    onToken: (issued, star) => {
+      if (!memory || userId) return;
+      saveMarketMemory({ ...memory, starCode: star.code, server: star.server, token: issued });
+    },
+    onListed: () => {
+      setOwnStamp((value) => value + 1);
+      reload();
+    },
+  });
   const pickServer = (id: GameServer) => {
     setServer(id);
     change((current) => ({ ...current, server: null }));
@@ -574,6 +588,17 @@ export function MarketBoard({
     } catch (error) {
       return saveErrorText(error);
     }
+  }
+
+  function finishLookup() {
+    const found = lookup.state.phase === "ok" ? lookup.state.job.planet : null;
+    const mineNow = found !== null && found.id === mine?.listing?.id;
+    lookup.reset();
+    setNotice(mineNow ? { tone: "done", text: t("share.saved") } : null);
+    closeList();
+    const foundServer = siteServer(found?.server);
+    if (foundServer) pickServer(foundServer);
+    reload();
   }
 
   async function removeOwn() {
@@ -912,7 +937,12 @@ export function MarketBoard({
           updating={Boolean(mine?.listing)}
           recent={memory.recent}
           now={now}
+          lookup={lookup.state}
+          ownListingId={mine?.listing?.id ?? null}
           onSubmit={saveListing}
+          onLookup={lookup.start}
+          onLookupReset={lookup.reset}
+          onLookupDone={finishLookup}
           onClose={closeList}
         />
       )}

@@ -1489,6 +1489,43 @@
       "unofficial": "This is an unofficial fan project. Petit Planet and its names belong to HoYoverse; do not present the data as official.",
       "noArt": "Entries carry an address for the game's icons, which belong to HoYoverse, and some carry a short line quoted from the game. The API does not serve the game's longer written descriptions.",
       "changes": "Paths under /v1 will not change shape without notice. Fields may be added."
+    },
+    "lookup": {
+      "title": "Look up a planet by Star Code",
+      "body": "Ask the site to look up a planet by its Star Code. The lookup is queued and, once done, the planet is listed on the Market. A Star Code is a server prefix (<code>USA-</code>, <code>EUR-</code>, <code>ASIA-</code> or <code>THM-</code>, for the servers <code>us</code>, <code>eu</code>, <code>asia</code> and <code>cht</code>) followed by 6 to 10 characters from <code>2346789ABCDEFGHIJKMNPQRTUVWXYZ</code>. Capitals and spaces don't matter: <code>eur ab23cd34</code> works.",
+      "endpoint": {
+        "submit": "Queue a lookup: send the Star Code as <code>code</code> in a JSON body. The answer is the job. Sending the same code again returns the same job.",
+        "follow": "Follow a job by its id. Poll about every 5 seconds; a lookup usually takes seconds."
+      },
+      "statusTitle": "Job status",
+      "status": {
+        "queued": "Waiting; <code>position</code> counts the jobs ahead.",
+        "running": "Being looked up.",
+        "ok": "Done. <code>planet</code> holds the listed planet: its code, server, crop prices (<code>coin</code>, and <code>pct</code> above or below the crop's normal price) and Glenn's Goods.",
+        "failed": "Not done; <code>why</code> says why."
+      },
+      "whyTitle": "Why a job failed",
+      "why": {
+        "shape": "Not a Star Code. Nothing is queued and <code>code</code> is null.",
+        "not_found": "No planet has that code on that server.",
+        "door": "The planet is closed to visitors.",
+        "revoked": "The code is no longer valid.",
+        "day": "The game's daily limit of wrong codes is used up; try after the daily reset.",
+        "down": "The game could not be reached, three times.",
+        "later": "The game refused the code for another reason."
+      },
+      "errorsTitle": "Errors and limits",
+      "error": {
+        "notFound": "No job has that id, or it finished more than 24 hours ago.",
+        "many": "The queue is full (200 jobs waiting).",
+        "cooldown": "More than 10 new lookups from one address in 10 minutes."
+      },
+      "errorShape": "Errors carry <code>status</code> and <code>why</code> inside <code>detail</code>.",
+      "rule": {
+        "listed": "A planet already listed with current prices answers <code>ok</code> at once, without a new lookup.",
+        "memory": "A code that failed in the last 10 minutes gets the same failure again at once.",
+        "kept": "Finished jobs stay readable for 24 hours. A job that gets no answer is tried again, up to three times in all."
+      }
     }
   },
   "privacy": {
@@ -2968,6 +3005,46 @@
         "hidden": "Hidden",
         "count": "{count, plural, one {# report} other {# reports}}",
         "openLink": "{count, plural, one {# listing has open reports} other {# listings have open reports}}"
+      }
+    },
+    "lookup": {
+      "how": "How to share your planet",
+      "modes": {
+        "lookup": "Look up by Star Code",
+        "hand": "Enter by hand"
+      },
+      "intro": "Type your planet's Star Code and the site fills in its crop prices and Glenn's Goods for you. Your planet needs to be open to visitors.",
+      "hint": "Include the server prefix, for example EUR-AB23CD34. Capitals and spaces don't matter.",
+      "start": "Look up",
+      "next": "Up next: {code}",
+      "queued": "{count, plural, one {# planet ahead of yours} other {# planets ahead of yours}}",
+      "running": "Looking up {code}…",
+      "patience": "This usually takes a few seconds. You can close this window; the lookup keeps going.",
+      "stop": "Stop waiting",
+      "found": "Here's your planet. Check that it looks right.",
+      "alreadyListed": "This planet is already on the board with today's prices.",
+      "listedGone": "The lookup worked, but that listing has since been removed.",
+      "confirm": "Looks right",
+      "edit": "Change something",
+      "done": "Done",
+      "again": "Look up another",
+      "cropsLabel": "Crop prices",
+      "coin": "{coin, number} coins",
+      "percent": "{percent, number, ::sign-always}%",
+      "noCrops": "No crop prices right now.",
+      "goods": "{count, plural, =0 {Nothing in Glenn's Goods} one {# item in Glenn's Goods} other {# items in Glenn's Goods}}",
+      "why": {
+        "shape": "That isn't a Star Code. It starts with USA-, EUR-, ASIA- or THM-, followed by 6 to 10 letters and digits.",
+        "not_found": "No planet has that Star Code on that server. Check the code and its prefix.",
+        "door": "That planet is closed to visitors. Ask its owner to open their planet, then try again.",
+        "revoked": "That Star Code is no longer valid. Ask the owner for their current code.",
+        "server": "The lookup can't reach that server yet.",
+        "day": "The game's limit of wrong codes for today is used up. Try again after the daily reset.",
+        "down": "The game couldn't be reached. Try again in a little while.",
+        "later": "The game turned the lookup down this time. Try again later.",
+        "cooldown": "That's a lot of lookups in a short time. Wait a few minutes, then try again.",
+        "many": "The lookup line is full right now. Try again in a few minutes.",
+        "failed": "The lookup didn't work. Try again, or enter the prices by hand."
       }
     }
   },

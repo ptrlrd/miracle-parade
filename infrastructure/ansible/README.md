@@ -73,6 +73,24 @@ On the box itself, as on the Spire Codex box:
 
 The log is `/var/log/miracleparade-autodeploy.log`. `install-autodeploy.yml` installs the script, the shortcut and both aliases.
 
+## The lookup worker listener
+
+The Star Code lookup queue hands its jobs to a worker that runs off the box. The worker's two calls (`GET /api/market/worker/next` and `POST /api/market/worker/jobs/<id>`) are not part of the public site: the backend container runs a second, internal app (`app.worker_app`) on port 8821, and `docker-compose.prod.yml` publishes it on the host as `127.0.0.1:8821` only. nginx and the site never point to it, and the public app answers 404 for those paths.
+
+1. Make a long random key (`openssl rand -hex 32`) and put it in the server's `.env` as `MP_WORKER_KEY=...`. Without it the listener answers 401 to everything. `sync-secrets.yml` rewrites `.env` from `files/.env.tpl`, so either add a 1Password item and a matching `MP_WORKER_KEY=op://...` line to the template, or add the line again by hand after each sync.
+2. Run `restart.yml` (or `deploy.yml`) so the backend picks up the key and the port.
+3. Give the key to whoever runs the worker, privately.
+4. The worker reaches the listener through one long-lived SSH tunnel from its own machine:
+
+   ```bash
+   ssh -N -o ServerAliveInterval=30 -o ExitOnForwardFailure=yes \
+       -L 127.0.0.1:18820:127.0.0.1:8821 <user>@<server>
+   ```
+
+   and then calls `http://127.0.0.1:18820`. Keep one tunnel open and reconnect with a wait of at least 30 seconds (autossh works): many quick SSH connections get the connecting machine blocked.
+
+Check it on the box with `curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8821/api/market/worker/next`: 401 without the key, 204 with `-H "Authorization: Bearer $MP_WORKER_KEY"` when the queue is empty.
+
 ## GitHub settings the CI needs
 
 - Secrets `DOCKERHUB_USER` and `DOCKERHUB_TOKEN`.

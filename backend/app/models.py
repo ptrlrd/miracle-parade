@@ -594,3 +594,44 @@ class UninstallFeedback(Base):
     would_return: Mapped[str | None] = mapped_column(Text)
     app_version: Mapped[str | None] = mapped_column(Text)
     lang: Mapped[str | None] = mapped_column(Text)
+
+
+class PlanetLookup(Base):
+    __tablename__ = "planet_lookups"
+    __table_args__ = (
+        CheckConstraint(
+            "num_nonnulls(user_id, token_hash, owner_ref_hash) = 1",
+            name="ck_planet_lookups_one_owner",
+        ),
+        CheckConstraint(
+            "status IN ('queued', 'running', 'ok', 'failed')", name="ck_planet_lookups_status"
+        ),
+        Index("ix_planet_lookups_queue", "status", "queued_at", "id"),
+        Index("ix_planet_lookups_code", "code", "created_at"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    code: Mapped[str] = mapped_column(Text)
+    server: Mapped[str] = mapped_column(Text)
+    status: Mapped[str] = mapped_column(Text)
+    why: Mapped[str | None] = mapped_column(Text)
+    attempts: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
+    user_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+    token_hash: Mapped[str | None] = mapped_column(Text)
+    owner_ref_hash: Mapped[str | None] = mapped_column(Text)
+    listing_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("market_listings.id", ondelete="SET NULL")
+    )
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    queued_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    handed_out_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class PlanetLookupPause(Base):
+    __tablename__ = "planet_lookup_pause"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=False)
+    until: Mapped[datetime] = mapped_column(DateTime(timezone=True))
