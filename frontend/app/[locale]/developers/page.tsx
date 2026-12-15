@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import type React from "react";
 import { getTranslations } from "next-intl/server";
 import { PUBLIC_API_URL } from "@/lib/site";
 import { ENTITY_KINDS } from "@/types/game-data";
 import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
 import { PageData } from "@/app/components/server/PageData";
+import { TitleMark } from "@/app/components/icons/ArtMark";
+import { LeafHeading } from "@/app/components/ui";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("developers");
@@ -29,6 +32,10 @@ const ENDPOINTS = [
 const RULES = ["open", "limit", "cache", "ids", "locales", "released"] as const;
 const TERMS = ["credit", "unofficial", "noArt", "changes"] as const;
 
+function inlineCode(chunks: React.ReactNode) {
+  return <code className="rounded-tag bg-panel-edge px-1.5 py-0.5 text-[0.92em]">{chunks}</code>;
+}
+
 function Code({ children }: { children: string }) {
   return (
     <pre className="mt-3 overflow-x-auto rounded-ctl bg-panel-edge px-3.5 py-3 text-small">
@@ -49,7 +56,10 @@ export default async function DevelopersPage() {
       />
       <div className="sheet p-4 sm:p-[1.625rem]">
         <header className="max-w-measure">
-          <h1>{t("title")}</h1>
+          <div className="flex items-center gap-2.5">
+            <TitleMark name="code" />
+            <h1>{t("title")}</h1>
+          </div>
           <p className="mt-3 text-lead">{t("lead")}</p>
           <p className="mt-4">
             <a href={`${PUBLIC_API_URL}/docs`} className="link font-extrabold">
@@ -64,36 +74,42 @@ export default async function DevelopersPage() {
         </header>
 
         <section className="mt-8 max-w-measure">
-          <h2 className="text-heading">{t("startTitle")}</h2>
-          <p className="mt-2">{t("startBody")}</p>
+          <LeafHeading id="dev-start" title={t("startTitle")} tone="action" variant="article" />
+          <p>{t("startBody")}</p>
           <Code>{`curl ${BASE}/critter?limit=3\ncurl ${BASE}/search?q=koi&lang=eng\ncurl ${BASE}/export -o miracleparade.json`}</Code>
           <Code>{`const res = await fetch("${BASE}/neighbor");\nconst neighbors = await res.json();\nconsole.log(neighbors[0].name.eng);`}</Code>
-          <p className="mt-3 text-small text-muted">
-            {t("kinds")}: {[...ENTITY_KINDS, "guide"].join(", ")}
-          </p>
-        </section>
-
-        <section className="mt-8">
-          <h2 className="text-heading">{t("endpointsTitle")}</h2>
-          <div className="mt-3 overflow-x-auto">
-            <table className="w-full min-w-[32rem] text-left text-small">
-              <tbody>
-                {ENDPOINTS.map(([path, key]) => (
-                  <tr key={path} className="border-t border-panel-edge align-top">
-                    <th scope="row" className="py-2 pr-4 font-bold whitespace-nowrap">
-                      <code>GET /v1{path}</code>
-                    </th>
-                    <td className="py-2">{t(`endpoint.${key}`)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="mt-3 flex flex-wrap items-center gap-1.5 text-small">
+            <span className="mr-1 font-bold text-muted">{t("kinds")}</span>
+            {[...ENTITY_KINDS, "guide"].map((kind) => (
+              <code key={kind} className="rounded-tag border-2 border-line bg-chip px-1.5 text-fine leading-6">
+                {kind}
+              </code>
+            ))}
           </div>
         </section>
 
+        <section className="mt-8">
+          <LeafHeading id="dev-endpoints" title={t("endpointsTitle")} tone="action" variant="article" />
+          <dl className="flex flex-col text-small">
+            {ENDPOINTS.map(([path, key]) => (
+              <div
+                key={path}
+                className="flex flex-col gap-1 border-t border-panel-edge py-2.5 sm:grid sm:grid-cols-[minmax(0,19rem)_minmax(0,1fr)] sm:gap-4"
+              >
+                <dt className="min-w-0">
+                  <code className="inline-block max-w-full rounded-tag bg-panel-edge px-2 py-0.5 font-bold [overflow-wrap:anywhere]">
+                    GET /v1{path}
+                  </code>
+                </dt>
+                <dd className="min-w-0">{t.rich(`endpoint.${key}`, { code: inlineCode })}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
         <section className="mt-8 max-w-measure">
-          <h2 className="text-heading">{t("rulesTitle")}</h2>
-          <ul className="mt-2 flex list-disc flex-col gap-1.5 pl-5">
+          <LeafHeading id="dev-rules" title={t("rulesTitle")} tone="action" variant="article" />
+          <ul className="flex list-disc flex-col gap-1.5 pl-5">
             {RULES.map((key) => (
               <li key={key}>{t(`rule.${key}`)}</li>
             ))}
@@ -101,8 +117,8 @@ export default async function DevelopersPage() {
         </section>
 
         <section className="mt-8 max-w-measure">
-          <h2 className="text-heading">{t("termsTitle")}</h2>
-          <ul className="mt-2 flex list-disc flex-col gap-1.5 pl-5">
+          <LeafHeading id="dev-terms" title={t("termsTitle")} tone="action" variant="article" />
+          <ul className="flex list-disc flex-col gap-1.5 pl-5">
             {TERMS.map((key) => (
               <li key={key}>{t(`term.${key}`)}</li>
             ))}

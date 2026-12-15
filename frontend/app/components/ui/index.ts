@@ -31,3 +31,4 @@ export { UnknownSlip, type UnknownSlipProps } from "./Unknown";
 export { ScrollFade } from "./ScrollFade";
 export { Segmented, type SegmentOption } from "./Segmented";
 export { EnglishNote, InEnglish } from "./InEnglish";
+export { JumpChips, type JumpChip } from "./JumpChips";

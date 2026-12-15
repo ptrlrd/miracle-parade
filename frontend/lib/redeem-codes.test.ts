@@ -7,7 +7,9 @@ import {
   readRedeemTable,
   redeemCodes,
   redeemUrl,
+  rewardParts,
   usableCodes,
+  withoutCodeList,
 } from "./redeem-codes";
 
 describe("redeem codes", () => {
@@ -96,5 +98,30 @@ describe("the redeem codes table", () => {
   it("puts the month and year in the page title", () => {
     expect(monthTitle("Petit Planet Redeem Codes", "2026-12-10", "eng")).toBe("Petit Planet Redeem Codes (December 2026)");
     expect(monthTitle("Petit Planet Redeem Codes", "2027-01-01", "eng")).toBe("Petit Planet Redeem Codes (January 2027)");
+  });
+
+  it("splits a reward into item names and amounts", () => {
+    expect(rewardParts("Quartz ×1, Stone ×10, Dough ×1,000")).toEqual([
+      { name: "Quartz", amount: 1 },
+      { name: "Stone", amount: 10 },
+      { name: "Dough", amount: 1000 },
+    ]);
+    expect(rewardParts("A surprise")).toEqual([{ name: "A surprise", amount: null }]);
+  });
+
+  it("drops a list of code links that only repeats the table", () => {
+    const text = [
+      "Tap a code.",
+      "",
+      "## Codes",
+      "",
+      "- [PTPL1204](https://planet.hoyoverse.com/ja-jp/redeem?code=PTPL1204)",
+      "- [CUPTPL1204](https://planet.hoyoverse.com/ja-jp/redeem?code=CUPTPL1204)",
+      "",
+      "## How to redeem",
+      "",
+      "1. Open the page.",
+    ].join("\n");
+    expect(withoutCodeList(text)).toBe("Tap a code.\n\n## How to redeem\n\n1. Open the page.");
   });
 });

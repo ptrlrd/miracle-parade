@@ -97,6 +97,16 @@ export async function getNews(): Promise<NewsItem[]> {
   return [...items].sort((a, b) => stamp(b).localeCompare(stamp(a)));
 }
 
+export function distinctNews(items: NewsItem[]): NewsItem[] {
+  const seen = new Set<string>();
+  return items.filter((item) => {
+    const key = (item.title.eng ?? item.officialTitle).trim().toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
 export async function getNewsItem(id: string): Promise<NewsItem | null> {
   return (await getNews()).find((item) => item.id === id) ?? null;
 }

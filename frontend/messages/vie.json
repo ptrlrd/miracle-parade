@@ -139,7 +139,7 @@
       "view": "Xem trên X"
     },
     "itemDescription": "{title}. Thông báo chính thức của Petit Planet, kèm liên kết tới bài đăng đầy đủ.",
-    "noSummary": "Chúng tôi chưa viết tóm tắt cho thông báo này. Chi tiết có trong bài đăng chính thức."
+    "readFull": "Đọc toàn bộ thông báo trên trang chính thức."
   },
   "nav": {
     "news": "Tin tức",
@@ -1178,7 +1178,7 @@
       "icons": "Mọi hình ảnh trên CDN kèm tên và liên kết, gồm cả biểu tượng tiền tệ và ngôi sao xếp hạng.",
       "updates": "Nhật ký thay đổi của trang, mới nhất ở trên cùng.",
       "calendar": "Ngày của các mùa và các đợt chợ cây trồng.",
-      "news": "Mọi thông báo chính thức, mỗi bài đăng chính thức một mục, mới nhất ở trên cùng. `since` chỉ trả về các mục mới hơn.",
+      "news": "Mọi thông báo chính thức, mỗi bài đăng chính thức một mục, mới nhất ở trên cùng. <code>since</code> chỉ trả về các mục mới hơn.",
       "officialPosts": "Các bài đăng mới nhất từ tài khoản X chính thức của trò chơi: tiêu đề, đoạn trích ngắn và liên kết tới bài đăng.",
       "export": "Mọi mục công khai của mọi loại trong một phản hồi."
     },
@@ -1358,7 +1358,12 @@
       "decorating": "Trang trí và xây dựng",
       "events": "Sự kiện và các mùa",
       "other": "Hướng dẫn khác"
-    }
+    },
+    "datedTitle": "{name} {game} ({month})",
+    "qaFilter": "Lọc câu hỏi",
+    "qaPlaceholder": "Lọc câu hỏi, ví dụ “câu cá”",
+    "qaNone": "Không có câu hỏi nào khớp.",
+    "qaCount": "{shown} trên {total} câu hỏi"
   },
   "data": {
     "lead": "Các bảng lấy thẳng từ dữ liệu của bản trò chơi đã phát hành: hàng hóa và giá ở cửa hàng, thành tựu, số liệu thân thiết và nhiều thứ khác. Mọi bảng cũng có trong API công khai.",
@@ -1403,7 +1408,10 @@
     "dishPriceLow": "Giá bán thấp nhất",
     "dishPriceHigh": "Giá bán cao nhất",
     "dishPriceNote": "Món ăn đã nấu bán được xấp xỉ tổng giá bán của nguyên liệu, nên mỗi món hiển thị tổng thấp nhất và cao nhất, từ nguyên liệu thường đến Tươi Tốt, chưa tính thưởng thành thạo. Đại Tiệc Kỳ Tích có giá bán cố định.",
-    "items": "{count, plural, other {# món}}"
+    "items": "{count, plural, other {# món}}",
+    "filterTables": "Lọc bảng",
+    "filterTablesPlaceholder": "Lọc theo tên hoặc chủ đề",
+    "noTableMatch": "Không có bảng nào khớp với “{query}”."
   },
   "install": {
     "title": "Đưa Miracle Parade lên màn hình chính",
@@ -2974,7 +2982,6 @@
     "failed": "Không tải được biểu tượng. Hãy thử lại sau.",
     "search": "Lọc theo tên",
     "more": "Hiện thêm (còn {count})",
-    "image": "Mở ảnh",
     "empty": "Hiện chưa có gì để hiển thị."
   },
   "neighborPlanner": {

@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Heart } from "lucide-react";
+import { TitleMark } from "@/app/components/icons/ArtMark";
+import { LeafHeading } from "@/app/components/ui";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { absoluteUrl, GAME_NAME, jsonLd, localePath, pageMetadata } from "@/lib/seo";
@@ -77,30 +78,21 @@ export default async function AboutPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(data) }} />
       <div className="sheet p-4 sm:p-[1.625rem]">
         <header className="max-w-measure">
-          <h1>{t("title")}</h1>
+          <div className="flex items-center gap-2.5">
+            <TitleMark name="heart" />
+            <h1>{t("title")}</h1>
+          </div>
           <p className="mt-3 text-lead">{t("lead")}</p>
         </header>
 
-        <section aria-labelledby="about-why" className="panel mt-6 flex max-w-measure items-start gap-3.5">
-          <span
-            aria-hidden
-            className="flex size-10 flex-none items-center justify-center rounded-full bg-action text-action-ink"
-          >
-            <Heart className="size-5" strokeWidth={2.6} />
-          </span>
-          <div>
-            <h2 id="about-why" className="text-heading">
-              {t("whyTitle")}
-            </h2>
-            <p className="mt-2 text-lead">{t("whyBody")}</p>
-          </div>
+        <section aria-labelledby="about-why" className="panel mt-6 max-w-measure">
+          <LeafHeading id="about-why" title={t("whyTitle")} tone="neighbors" variant="article" />
+          <p className="text-lead">{t("whyBody")}</p>
         </section>
 
         <section aria-labelledby="about-inside" className="mt-8">
-          <h2 id="about-inside" className="text-heading">
-            {t("insideTitle")}
-          </h2>
-          <ul className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+          <LeafHeading id="about-inside" title={t("insideTitle")} tone="gallery" variant="article" />
+          <ul className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
             {INSIDE.map((item) => (
               <li key={item.key}>
                 <Link
@@ -120,10 +112,8 @@ export default async function AboutPage() {
         </section>
 
         <section aria-labelledby="about-honest" className="mt-8 max-w-measure">
-          <h2 id="about-honest" className="text-heading">
-            {t("honestTitle")}
-          </h2>
-          <ul className="mt-2 flex list-disc flex-col gap-1.5 pl-5">
+          <LeafHeading id="about-honest" title={t("honestTitle")} tone="gallery" variant="article" />
+          <ul className="flex list-disc flex-col gap-1.5 pl-5">
             {HONEST.map((key) => (
               <li key={key}>{t.rich(`honest.${key}`, LINKS)}</li>
             ))}
@@ -131,18 +121,14 @@ export default async function AboutPage() {
         </section>
 
         <section aria-labelledby="about-open" className="mt-8 max-w-measure">
-          <h2 id="about-open" className="text-heading">
-            {t("openTitle")}
-          </h2>
-          <p className="mt-2">{t.rich("openApi", LINKS)}</p>
+          <LeafHeading id="about-open" title={t("openTitle")} tone="gallery" variant="article" />
+          <p>{t.rich("openApi", LINKS)}</p>
           <p className="mt-2">{t.rich("openCode", LINKS)}</p>
         </section>
 
         <section aria-labelledby="about-help" className="mt-8 max-w-measure">
-          <h2 id="about-help" className="text-heading">
-            {t("helpTitle")}
-          </h2>
-          <ul className="mt-2 flex list-disc flex-col gap-1.5 pl-5">
+          <LeafHeading id="about-help" title={t("helpTitle")} tone="gallery" variant="article" />
+          <ul className="flex list-disc flex-col gap-1.5 pl-5">
             {HELP.map((key) => (
               <li key={key}>{t.rich(`help.${key}`, LINKS)}</li>
             ))}
@@ -150,11 +136,9 @@ export default async function AboutPage() {
           <p className="mt-3">{t.rich("privacyNote", LINKS)}</p>
         </section>
 
-        <section aria-labelledby="about-fan" className="mt-8 max-w-measure border-t border-panel-edge pt-5">
-          <h2 id="about-fan" className="text-heading">
-            {t("fanTitle")}
-          </h2>
-          <p className="mt-2 text-small text-muted">{t("fanBody")}</p>
+        <section aria-labelledby="about-fan" className="mt-8 max-w-measure">
+          <LeafHeading id="about-fan" title={t("fanTitle")} tone="gallery" variant="article" />
+          <p className="text-small text-muted">{t("fanBody")}</p>
           <p className="mt-2 text-small text-muted">{t.rich("logoCredit", LINKS)}</p>
         </section>
       </div>

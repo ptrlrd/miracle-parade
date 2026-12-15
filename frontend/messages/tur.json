@@ -139,7 +139,7 @@
       "view": "X'te görüntüle"
     },
     "itemDescription": "{title}. Resmi Petit Planet duyurusu, gönderinin tamamına bağlantıyla.",
-    "noSummary": "Bu duyurunun özetini henüz yazmadık. Ayrıntılar resmi gönderide."
+    "readFull": "Duyurunun tamamını resmî sitede okuyun."
   },
   "nav": {
     "news": "Haberler",
@@ -1178,7 +1178,7 @@
       "icons": "CDN'deki tüm görseller, adları ve bağlantılarıyla; para birimi simgeleri ve derece yıldızı dahil.",
       "updates": "Sitenin değişiklik günlüğü, en yenisi en üstte.",
       "calendar": "Mevsim tarihleri ve mahsul pazarı dönemleri.",
-      "news": "Tüm resmi duyurular, her resmi gönderi için bir kayıt, en yenisi en üstte. `since` yalnızca daha yeni olanları döndürür.",
+      "news": "Tüm resmi duyurular, her resmi gönderi için bir kayıt, en yenisi en üstte. <code>since</code> yalnızca daha yeni olanları döndürür.",
       "officialPosts": "Oyunun resmi X hesabının en yeni gönderileri: bir başlık, kısa bir alıntı ve gönderiye bağlantı.",
       "export": "Her türün herkese açık tüm kayıtları tek bir yanıtta."
     },
@@ -1358,7 +1358,12 @@
       "decorating": "Dekorasyon ve inşa",
       "events": "Etkinlikler ve mevsimler",
       "other": "Diğer rehberler"
-    }
+    },
+    "datedTitle": "{game} {name} ({month})",
+    "qaFilter": "Soruları filtrele",
+    "qaPlaceholder": "Soruları filtrele, örneğin “balık”",
+    "qaNone": "Eşleşen soru yok.",
+    "qaCount": "{total} sorudan {shown} tanesi"
   },
   "data": {
     "lead": "Doğrudan yayınlanmış oyunun verilerinden alınan tablolar: dükkan ürünleri ve fiyatları, başarımlar, arkadaşlık sayıları ve daha fazlası. Her tablo herkese açık API'de de bulunur.",
@@ -1403,7 +1408,10 @@
     "dishPriceLow": "En düşük satış fiyatı",
     "dishPriceHigh": "En yüksek satış fiyatı",
     "dishPriceNote": "Pişmiş bir yemek kabaca malzemelerinin satış fiyatlarının toplamı kadar eder. Bu yüzden her yemekte, normal ile Dolgun arası malzemelerle en düşük ve en yüksek toplam, ustalık bonusu hariç gösterilir. Mucizevi Şölenlerin fiyatı sabittir.",
-    "items": "{count, plural, one {# ürün} other {# ürün}}"
+    "items": "{count, plural, one {# ürün} other {# ürün}}",
+    "filterTables": "Tabloları filtrele",
+    "filterTablesPlaceholder": "Ada veya konuya göre filtrele",
+    "noTableMatch": "“{query}” ile eşleşen tablo yok."
   },
   "install": {
     "title": "Miracle Parade ana ekranında dursun",
@@ -2974,7 +2982,6 @@
     "failed": "Simgeler yüklenemedi. Biraz sonra tekrar dene.",
     "search": "Ada göre filtrele",
     "more": "Daha fazla göster ({count} kaldı)",
-    "image": "Görseli aç",
     "empty": "Şu anda gösterilecek bir şey yok."
   },
   "neighborPlanner": {

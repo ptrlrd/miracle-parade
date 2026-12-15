@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ArborGlance } from "@/app/components/data/ArborGlance";
 import { DataSectionTable } from "@/app/components/data/DataSectionTable";
-import { LeafHeading } from "@/app/components/ui";
+import { JumpChips, LeafHeading, TONE_CLASS } from "@/app/components/ui";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { getGuide, listEntities } from "@/lib/api";
@@ -78,6 +78,7 @@ export default async function DataTablePage({ params }: Props) {
   const intro = localize(table.intro ?? {}, locale);
   const url = absoluteUrl(localePath(`/data/${key}`, locale));
   const partOf = systemsForTable(key);
+  const tone = partOf[0]?.tone ?? "starsea";
   const glance = key === ARBOR_TABLE ? arborGlance(table, locale) : null;
 
   const sections = table.sections.map((section) => {
@@ -126,7 +127,7 @@ export default async function DataTablePage({ params }: Props) {
   return (
     <div className="container-page pt-5 sm:pt-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(data) }} />
-      <div className="sheet section-starsea flex flex-col gap-5 p-3.5 sm:p-[1.625rem]">
+      <div className={`sheet ${TONE_CLASS[tone]} flex flex-col gap-5 p-3.5 sm:p-[1.625rem]`}>
         <header>
           <p className="text-fine">
             <Link href="/data" className="link">
@@ -162,18 +163,11 @@ export default async function DataTablePage({ params }: Props) {
             </a>
           </p>
           {sections.length > 1 && (
-            <nav aria-label={t("data.sections")} className="mt-3 flex flex-wrap gap-1.5">
-              {sections.map((section) => (
-                <a
-                  key={section.id}
-                  href={`#${section.id}`}
-                  className="inline-flex min-h-8 items-center rounded-full border-2 border-line bg-chip px-3 text-fine font-extrabold hover:border-line-strong"
-                >
-                  {section.title}
-                  <span className="ml-1.5 text-muted tabular-nums">{section.rows.length}</span>
-                </a>
-              ))}
-            </nav>
+            <JumpChips
+              label={t("data.sections")}
+              className="mt-3"
+              chips={sections.map((section) => ({ id: section.id, label: section.title, count: section.rows.length }))}
+            />
           )}
         </header>
         {glance && <ArborGlance glance={glance} lang={HTML_LANG[locale]} />}
@@ -182,7 +176,7 @@ export default async function DataTablePage({ params }: Props) {
             <LeafHeading
               id={`${section.id}-title`}
               title={section.title}
-              tone="starsea"
+              tone={tone}
               variant="article"
               count={section.rows.length}
             />

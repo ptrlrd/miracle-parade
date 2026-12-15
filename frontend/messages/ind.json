@@ -139,7 +139,7 @@
       "view": "Lihat di X"
     },
     "itemDescription": "{title}. Pengumuman resmi Petit Planet, dengan tautan ke postingan lengkapnya.",
-    "noSummary": "Kami belum menulis ringkasan untuk pengumuman ini. Detailnya ada di postingan resmi."
+    "readFull": "Baca pengumuman lengkapnya di situs resmi."
   },
   "nav": {
     "news": "Berita",
@@ -1178,7 +1178,7 @@
       "icons": "Semua gambar di CDN beserta nama dan tautannya, termasuk ikon mata uang dan bintang rating.",
       "updates": "Catatan perubahan situs, dari yang terbaru.",
       "calendar": "Tanggal musim dan periode pasar hasil panen.",
-      "news": "Semua pengumuman resmi, satu entri per postingan resmi, dari yang terbaru. `since` hanya mengembalikan yang lebih baru.",
+      "news": "Semua pengumuman resmi, satu entri per postingan resmi, dari yang terbaru. <code>since</code> hanya mengembalikan yang lebih baru.",
       "officialPosts": "Postingan terbaru dari akun X resmi game: judul, kutipan singkat, dan tautan ke postingannya.",
       "export": "Semua entri publik dari semua jenis dalam satu respons."
     },
@@ -1358,7 +1358,12 @@
       "decorating": "Dekorasi dan pembangunan",
       "events": "Event dan musim",
       "other": "Panduan lainnya"
-    }
+    },
+    "datedTitle": "{name} {game} ({month})",
+    "qaFilter": "Saring pertanyaan",
+    "qaPlaceholder": "Saring pertanyaan, misalnya “memancing”",
+    "qaNone": "Tidak ada pertanyaan yang cocok.",
+    "qaCount": "{shown} dari {total} pertanyaan"
   },
   "data": {
     "lead": "Tabel yang diambil langsung dari data game yang sudah dirilis: stok dan harga toko, pencapaian, angka persahabatan, dan lainnya. Semua tabel juga tersedia di API publik.",
@@ -1403,7 +1408,10 @@
     "dishPriceLow": "Harga jual terendah",
     "dishPriceHigh": "Harga jual tertinggi",
     "dishPriceNote": "Hidangan yang sudah dimasak terjual kira-kira seharga jumlah harga jual bahan-bahannya, jadi tiap hidangan menunjukkan jumlah terendah dan tertinggi, dari bahan normal sampai Plump, sebelum bonus kemahiran. Miracle Feast punya harga jual tetap.",
-    "items": "{count, plural, other {# barang}}"
+    "items": "{count, plural, other {# barang}}",
+    "filterTables": "Saring tabel",
+    "filterTablesPlaceholder": "Saring menurut nama atau topik",
+    "noTableMatch": "Tidak ada tabel yang cocok dengan “{query}”."
   },
   "install": {
     "title": "Simpan Miracle Parade di layar utamamu",
@@ -2974,7 +2982,6 @@
     "failed": "Ikon tidak dapat dimuat. Coba lagi sebentar lagi.",
     "search": "Saring menurut nama",
     "more": "Tampilkan lebih banyak ({count} lagi)",
-    "image": "Buka gambar",
     "empty": "Belum ada yang bisa ditampilkan."
   },
   "neighborPlanner": {

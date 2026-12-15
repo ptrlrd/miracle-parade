@@ -1,43 +1,142 @@
+import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
+import { ExternalLink } from "lucide-react";
 import { getSiteFormatter } from "@/i18n/server-format";
 import type { Locale } from "@/i18n/locales";
+import { Link } from "@/i18n/navigation";
+import { LeafHeading, UnknownSlip, type LeafTone } from "@/app/components/ui";
+import { listEntities } from "@/lib/api";
 import { cn } from "@/lib/cn";
+import { entityHref } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
-import { codeStatus, lastChecked, redeemUrl, type CodeStatus, type RedeemCode } from "@/lib/redeem-codes";
+import {
+  codeStatus,
+  lastChecked,
+  redeemUrl,
+  rewardParts,
+  type CodeStatus,
+  type RedeemCode,
+} from "@/lib/redeem-codes";
+import type { Entity } from "@/types/game-data";
 import { CodeHaveBox, CodeReportButton } from "./RedeemCodeMarks";
 
 const CELL = "border-b border-line px-2.5 py-2 align-top";
 const DONE = "group-has-[[data-have]:checked]/code:opacity-70";
 const HEAD = "border-b-2 border-line px-2.5 py-2 text-left font-extrabold";
-const TONE: Record<CodeStatus, string> = {
-  active: "text-ink",
-  unconfirmed: "text-muted",
-  expired: "text-muted line-through",
-  claimed: "text-muted line-through",
+const STATUS_TONE: Record<CodeStatus, string> = {
+  active: "bg-tag-positive text-tag-positive-ink",
+  unconfirmed: "bg-note text-ink",
+  expired: "bg-panel-edge text-muted line-through",
+  claimed: "bg-panel-edge text-muted line-through",
 };
 const REPORTABLE: readonly CodeStatus[] = ["active", "unconfirmed"];
+const REWARD_KINDS = ["currency", "forage", "item"] as const;
+
+async function rewardLookup(): Promise<Map<string, Entity>> {
+  const lists = await Promise.all(REWARD_KINDS.map((kind) => listEntities(kind)));
+  const byName = new Map<string, Entity>();
+  for (const entity of lists.flat()) {
+    const name = entity.name.eng?.trim().toLowerCase();
+    if (name && !byName.has(name)) byName.set(name, entity);
+  }
+  return byName;
+}
+
+function StatusPill({ status, label }: { status: CodeStatus; label: string }) {
+  return (
+    <span
+      className={cn(
+        "inline-flex items-center rounded-full px-2.5 py-px text-fine font-extrabold whitespace-nowrap",
+        STATUS_TONE[status],
+      )}
+    >
+      {label}
+    </span>
+  );
+}
 
 export async function RedeemCodeTable({
   codes,
   today,
   locale,
+  tone = "action",
 }: {
   codes: readonly RedeemCode[];
   today: string;
   locale: Locale;
+  tone?: LeafTone;
 }) {
-  const [t, format] = await Promise.all([getTranslations("codes"), getSiteFormatter()]);
+  const [t, format, lookup] = await Promise.all([getTranslations("codes"), getSiteFormatter(), rewardLookup()]);
   const now = Date.parse(`${today}T00:00:00Z`);
-  const date = (value: string) => format.dateTime(new Date(value), { dateStyle: "medium", timeZone: "UTC" });
+  const date = (value: string) => format.dateTime(new Date(value), { dateStyle: "long", timeZone: "UTC" });
   const checked = lastChecked(codes);
+  const day = (value: string | null): ReactNode => (value ? date(value) : <UnknownSlip />);
+
+  const reward = (code: RedeemCode): ReactNode => {
+    const text = code.reward?.eng ?? localize(code.reward, locale);
+    if (!text) return <UnknownSlip />;
+    return rewardParts(text).map((part, at) => {
+      const entity = lookup.get(part.name.toLowerCase());
+      const amount = part.amount !== null ? ` ×${format.number(part.amount)}` : "";
+      return (
+        <span key={`${part.name}-${at}`}>
+          {at > 0 && ", "}
+          {entity ? (
+            <Link href={entityHref(entity)} className="link font-bold">
+              {localize(entity.name, locale)}
+            </Link>
+          ) : (
+            <span lang="en">{part.name}</span>
+          )}
+          <span className="whitespace-nowrap tabular-nums">{amount}</span>
+        </span>
+      );
+    });
+  };
+
   return (
-    <section aria-labelledby="codes-table" className="mt-6">
-      <h2 id="codes-table" className="scroll-mt-20">
-        {t("title")}
-      </h2>
-      {checked && <p className="mt-1 text-small text-muted">{t("checked", { date: date(checked) })}</p>}
-      <div className="mt-3 overflow-x-auto">
-        <table className="w-full min-w-[50rem] border-collapse text-small">
+    <section aria-labelledby="codes-table" className="mt-6 scroll-mt-20">
+      <LeafHeading id="codes-table" title={t("title")} tone={tone} variant="article" className="mb-1" />
+      {checked && <p className="text-small text-muted">{t("checked", { date: date(checked) })}</p>}
+
+      <ul className="mt-3 flex flex-col gap-2.5 sm:hidden">
+        {codes.map((code) => {
+          const status = codeStatus(code, now);
+          return (
+            <li key={code.code} className="group/code panel flex flex-col gap-2.5 p-3">
+              <div className="flex items-center gap-2">
+                <a
+                  href={redeemUrl(code.code, locale)}
+                  target="_blank"
+                  rel="noopener nofollow"
+                  className="leaf inline-flex min-h-11 min-w-0 flex-1 items-center justify-between gap-2 border-2 border-line bg-paper px-3.5 font-mono text-base font-bold tracking-wide text-ink hover:border-line-strong"
+                >
+                  <span className="min-w-0 [overflow-wrap:anywhere]">{code.code}</span>
+                  <ExternalLink aria-hidden className="size-4 flex-none text-muted" strokeWidth={2.4} />
+                </a>
+                <CodeHaveBox code={code.code} />
+              </div>
+              <p className={cn("text-small", DONE)}>{reward(code)}</p>
+              <dl className={cn("grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1.5 text-fine", DONE)}>
+                <dt className="font-bold text-muted">{t("status")}</dt>
+                <dd>
+                  <StatusPill status={status} label={t(`statuses.${status}`)} />
+                </dd>
+                <dt className="font-bold text-muted">{t("until")}</dt>
+                <dd className="tabular-nums">{day(code.until)}</dd>
+              </dl>
+              {REPORTABLE.includes(status) && (
+                <div>
+                  <CodeReportButton code={code.code} />
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+
+      <div className="mt-3 hidden overflow-x-auto sm:block">
+        <table className="w-full min-w-[46rem] border-collapse text-small">
           <thead>
             <tr>
               <th scope="col" className="w-px border-b-2 border-line px-1.5 py-2 text-center font-extrabold whitespace-nowrap">
@@ -63,21 +162,17 @@ export async function RedeemCodeTable({
                       href={redeemUrl(code.code, locale)}
                       target="_blank"
                       rel="noopener nofollow"
-                      className="link font-mono font-bold tracking-wide"
+                      className="link inline-flex min-h-8 items-center font-mono font-bold tracking-wide"
                     >
                       {code.code}
                     </a>
                   </th>
-                  <td className={cn(CELL, DONE)}>{localize(code.reward, locale)}</td>
-                  <td className={cn(CELL, DONE, "font-extrabold whitespace-nowrap", TONE[status])}>
-                    {t(`statuses.${status}`)}
+                  <td className={cn(CELL, DONE)}>{reward(code)}</td>
+                  <td className={cn(CELL, DONE)}>
+                    <StatusPill status={status} label={t(`statuses.${status}`)} />
                   </td>
-                  <td className={cn(CELL, DONE, "whitespace-nowrap tabular-nums")}>
-                    {code.until ? date(code.until) : t("noDate")}
-                  </td>
-                  <td className={cn(CELL, DONE, "whitespace-nowrap tabular-nums")}>
-                    {code.firstSeen ? date(code.firstSeen) : t("noDate")}
-                  </td>
+                  <td className={cn(CELL, DONE, "whitespace-nowrap tabular-nums")}>{day(code.until)}</td>
+                  <td className={cn(CELL, DONE, "whitespace-nowrap tabular-nums")}>{day(code.firstSeen)}</td>
                   <td className={cn(CELL, DONE)}>
                     {REPORTABLE.includes(status) && <CodeReportButton code={code.code} />}
                   </td>

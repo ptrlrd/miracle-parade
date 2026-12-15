@@ -245,10 +245,10 @@
       "stickersFailed": "Could not load the emoji counts.",
       "range": "Period",
       "ranges": {
+        "0": "All time",
         "1": "Today",
         "7": "7 days",
-        "30": "30 days",
-        "0": "All time"
+        "30": "30 days"
       },
       "loading": "Loading the log…",
       "failed": "The log could not be loaded.",
@@ -387,7 +387,7 @@
       "view": "View on X"
     },
     "itemDescription": "{title}. Official Petit Planet announcement, with a link to the full post.",
-    "noSummary": "We have not written a summary of this announcement yet. The official post has the details."
+    "readFull": "Read the full announcement on the official site."
   },
   "nav": {
     "news": "News",
@@ -1426,7 +1426,7 @@
       "icons": "Every picture on the CDN with its name and link, including currency icons and the rating star.",
       "updates": "The site's changelog, newest first.",
       "calendar": "Season dates and crop market windows.",
-      "news": "Every official announcement, one entry per official post, newest first. `since` returns only newer ones.",
+      "news": "Every official announcement, one entry per official post, newest first. <code>since</code> returns only newer ones.",
       "officialPosts": "The newest posts of the game's official X account: a title, a short excerpt and a link to the post.",
       "export": "Every public entry of every kind in one response."
     },
@@ -1606,7 +1606,12 @@
       "decorating": "Decorating and building",
       "events": "Events and seasons",
       "other": "Other guides"
-    }
+    },
+    "datedTitle": "{game} {name} ({month})",
+    "qaFilter": "Filter questions",
+    "qaPlaceholder": "Filter questions, like “fishing”",
+    "qaNone": "No questions match.",
+    "qaCount": "{shown} of {total} questions"
   },
   "data": {
     "lead": "Tables taken straight from the released game's data: shop stock and prices, achievements, friendship numbers and more. Every table is also in the public API.",
@@ -1651,7 +1656,10 @@
     "dishPriceLow": "Lowest sell price",
     "dishPriceHigh": "Highest sell price",
     "dishPriceNote": "A cooked dish sells for roughly the sum of its ingredients' sell prices, so each dish shows the lowest and highest sum, from normal to Plump ingredients, before the proficiency bonus. Miracle Feasts sell for a fixed price.",
-    "items": "{count, plural, one {# item} other {# items}}"
+    "items": "{count, plural, one {# item} other {# items}}",
+    "filterTables": "Filter tables",
+    "filterTablesPlaceholder": "Filter by name or topic",
+    "noTableMatch": "No tables match “{query}”."
   },
   "install": {
     "title": "Keep Miracle Parade on your home screen",
@@ -3224,7 +3232,6 @@
     "failed": "The icons could not be loaded. Try again in a moment.",
     "search": "Filter by name",
     "more": "Show more ({count} left)",
-    "image": "Open image",
     "empty": "Nothing to show here right now."
   },
   "neighborPlanner": {

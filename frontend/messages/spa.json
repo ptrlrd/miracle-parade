@@ -139,7 +139,7 @@
       "view": "Ver en X"
     },
     "itemDescription": "{title}. Anuncio oficial de Petit Planet, con un enlace a la publicación completa.",
-    "noSummary": "Todavía no hemos escrito un resumen de este anuncio. La publicación oficial tiene los detalles."
+    "readFull": "Lee el anuncio completo en el sitio oficial."
   },
   "nav": {
     "news": "Noticias",
@@ -1178,7 +1178,7 @@
       "icons": "Todas las imágenes de la CDN con su nombre y su enlace, incluidos los iconos de monedas y la estrella de valoración.",
       "updates": "El registro de cambios del sitio, del más reciente al más antiguo.",
       "calendar": "Fechas de las temporadas y periodos del mercado de cultivos.",
-      "news": "Todos los anuncios oficiales, una entrada por publicación oficial, del más reciente al más antiguo. `since` devuelve solo los más nuevos.",
+      "news": "Todos los anuncios oficiales, una entrada por publicación oficial, del más reciente al más antiguo. <code>since</code> devuelve solo los más nuevos.",
       "officialPosts": "Las publicaciones más recientes de la cuenta oficial del juego en X: un título, un breve extracto y un enlace a la publicación.",
       "export": "Todas las entradas públicas de todos los tipos en una sola respuesta."
     },
@@ -1358,7 +1358,12 @@
       "decorating": "Decoración y construcción",
       "events": "Eventos y temporadas",
       "other": "Otras guías"
-    }
+    },
+    "datedTitle": "{name} de {game} ({month})",
+    "qaFilter": "Filtrar preguntas",
+    "qaPlaceholder": "Filtrar preguntas, p. ej. «pesca»",
+    "qaNone": "Ninguna pregunta coincide.",
+    "qaCount": "{shown} de {total} preguntas"
   },
   "data": {
     "lead": "Tablas tomadas directamente de los datos de la versión publicada del juego: existencias y precios de las tiendas, logros, cifras de amistad y más. Todas las tablas están también en la API pública.",
@@ -1403,7 +1408,10 @@
     "dishPriceLow": "Precio de venta más bajo",
     "dishPriceHigh": "Precio de venta más alto",
     "dishPriceNote": "Un plato cocinado se vende por más o menos la suma de los precios de venta de sus ingredientes, así que cada plato muestra la suma más baja y la más alta, de ingredientes normales a rechonchos, sin la bonificación por dominio. Los Festines milagrosos tienen un precio fijo.",
-    "items": "{count, plural, one {# artículo} other {# artículos}}"
+    "items": "{count, plural, one {# artículo} other {# artículos}}",
+    "filterTables": "Filtrar tablas",
+    "filterTablesPlaceholder": "Filtrar por nombre o tema",
+    "noTableMatch": "Ninguna tabla coincide con «{query}»."
   },
   "install": {
     "title": "Ten Miracle Parade en tu pantalla de inicio",
@@ -2974,7 +2982,6 @@
     "failed": "No se pudieron cargar los iconos. Inténtalo de nuevo en un momento.",
     "search": "Filtrar por nombre",
     "more": "Mostrar más (quedan {count})",
-    "image": "Abrir imagen",
     "empty": "No hay nada que mostrar por ahora."
   },
   "neighborPlanner": {

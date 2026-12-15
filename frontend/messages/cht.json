@@ -139,7 +139,7 @@
       "view": "在 X 上查看"
     },
     "itemDescription": "{title}。《星布谷地》官方公告，附完整貼文的連結。",
-    "noSummary": "我們還沒有為這則公告撰寫摘要。詳情請見官方貼文。"
+    "readFull": "完整公告請見官方網站。"
   },
   "nav": {
     "news": "消息",
@@ -1178,7 +1178,7 @@
       "icons": "CDN 上的每張圖片及其名稱和連結，包含貨幣圖示和評等星星。",
       "updates": "網站的更新紀錄，由新到舊排列。",
       "calendar": "季節日期與作物行情時段。",
-      "news": "每一則官方公告，每篇官方貼文一個條目，由新到舊排列。`since` 只會回傳較新的項目。",
+      "news": "每一則官方公告，每篇官方貼文一個條目，由新到舊排列。<code>since</code> 只會回傳較新的項目。",
       "officialPosts": "遊戲官方 X 帳號的最新貼文：標題、簡短節錄和貼文連結。",
       "export": "在一次回應中取得所有種類的所有公開條目。"
     },
@@ -1358,7 +1358,12 @@
       "decorating": "裝飾與建造",
       "events": "活動與季節",
       "other": "其他攻略"
-    }
+    },
+    "datedTitle": "{game}{name}（{month}）",
+    "qaFilter": "篩選問題",
+    "qaPlaceholder": "篩選問題，例如「釣魚」",
+    "qaNone": "沒有符合的問題。",
+    "qaCount": "{total} 個問題中的 {shown} 個"
   },
   "data": {
     "lead": "直接取自已上線遊戲資料的表格：商店商品與價格、成就、親密度數值等等。每張表格也都能透過公開 API 取得。",
@@ -1403,7 +1408,10 @@
     "dishPriceLow": "最低售價",
     "dishPriceHigh": "最高售價",
     "dishPriceNote": "做好的料理售價大致等於所用食材的售價總和，所以每道料理顯示的是從普通到豐碩食材的最低和最高總和，未計熟練度加成。奇蹟盛宴的售價是固定的。",
-    "items": "{count, plural, other {# 件}}"
+    "items": "{count, plural, other {# 件}}",
+    "filterTables": "篩選表格",
+    "filterTablesPlaceholder": "依名稱或主題篩選",
+    "noTableMatch": "沒有符合「{query}」的表格。"
   },
   "install": {
     "title": "把 Miracle Parade 放到主畫面",
@@ -2974,7 +2982,6 @@
     "failed": "圖示載入失敗，請稍後再試。",
     "search": "依名稱篩選",
     "more": "顯示更多（還有 {count} 個）",
-    "image": "開啟圖片",
     "empty": "目前沒有內容。"
   },
   "neighborPlanner": {

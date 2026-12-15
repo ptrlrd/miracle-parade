@@ -139,7 +139,7 @@
       "view": "Ver no X"
     },
     "itemDescription": "{title}. Anúncio oficial de Petit Planet, com link para a publicação completa.",
-    "noSummary": "Ainda não escrevemos um resumo deste anúncio. A publicação oficial tem os detalhes."
+    "readFull": "Leia o anúncio completo no site oficial."
   },
   "nav": {
     "news": "Notícias",
@@ -1178,7 +1178,7 @@
       "icons": "Todas as imagens da CDN com nome e link, incluindo os ícones de moedas e a estrela de avaliação.",
       "updates": "O histórico de mudanças do site, do mais recente ao mais antigo.",
       "calendar": "Datas das estações e períodos do mercado de plantações.",
-      "news": "Todos os anúncios oficiais, uma entrada por publicação oficial, do mais recente ao mais antigo. `since` devolve só os mais novos.",
+      "news": "Todos os anúncios oficiais, uma entrada por publicação oficial, do mais recente ao mais antigo. <code>since</code> devolve só os mais novos.",
       "officialPosts": "As publicações mais recentes da conta oficial do jogo no X: um título, um trecho curto e um link para a publicação.",
       "export": "Todas as entradas públicas de todos os tipos em uma única resposta."
     },
@@ -1358,7 +1358,12 @@
       "decorating": "Decoração e construção",
       "events": "Eventos e estações",
       "other": "Outros guias"
-    }
+    },
+    "datedTitle": "{name} de {game} ({month})",
+    "qaFilter": "Filtrar perguntas",
+    "qaPlaceholder": "Filtrar perguntas, por ex. “pesca”",
+    "qaNone": "Nenhuma pergunta corresponde.",
+    "qaCount": "{shown} de {total} perguntas"
   },
   "data": {
     "lead": "Tabelas tiradas direto dos dados do jogo lançado: estoque e preços das lojas, conquistas, números de amizade e mais. Todas as tabelas também estão na API pública.",
@@ -1403,7 +1408,10 @@
     "dishPriceLow": "Menor preço de venda",
     "dishPriceHigh": "Maior preço de venda",
     "dishPriceNote": "Um prato pronto é vendido por mais ou menos a soma dos preços de venda dos ingredientes, então cada prato mostra a menor e a maior soma, de ingredientes normais a Fartos, sem o bônus de domínio. Os Banquetes dos Milagres têm preço fixo.",
-    "items": "{count, plural, one {# item} other {# itens}}"
+    "items": "{count, plural, one {# item} other {# itens}}",
+    "filterTables": "Filtrar tabelas",
+    "filterTablesPlaceholder": "Filtrar por nome ou assunto",
+    "noTableMatch": "Nenhuma tabela corresponde a “{query}”."
   },
   "install": {
     "title": "Deixe o Miracle Parade na sua tela inicial",
@@ -2974,7 +2982,6 @@
     "failed": "Não foi possível carregar os ícones. Tente novamente em instantes.",
     "search": "Filtrar por nome",
     "more": "Mostrar mais (faltam {count})",
-    "image": "Abrir imagem",
     "empty": "Nada para mostrar no momento."
   },
   "neighborPlanner": {

@@ -21,7 +21,7 @@ export function DataTableCard({
         {localize(table.title, locale)}
       </span>
       <span className="mt-1 block text-fine text-muted">{rows}</span>
-      <span className="mt-1.5 block text-small">{localize(table.intro, locale)}</span>
+      <span className="mt-1.5 line-clamp-2 text-small">{localize(table.intro, locale)}</span>
     </Link>
   );
 }

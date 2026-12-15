@@ -139,7 +139,7 @@
       "view": "Vedi su X"
     },
     "itemDescription": "{title}. Annuncio ufficiale di Petit Planet, con il link al post completo.",
-    "noSummary": "Non abbiamo ancora scritto un riassunto di questo annuncio. I dettagli sono nel post ufficiale."
+    "readFull": "Leggi l’annuncio completo sul sito ufficiale."
   },
   "nav": {
     "news": "Notizie",
@@ -1178,7 +1178,7 @@
       "icons": "Tutte le immagini sul CDN con nome e link, comprese le icone delle valute e la stella di valutazione.",
       "updates": "Il registro delle modifiche del sito, dalla più recente.",
       "calendar": "Date delle stagioni e finestre del mercato delle colture.",
-      "news": "Tutti gli annunci ufficiali, una voce per ogni post ufficiale, dal più recente. `since` restituisce solo quelli più nuovi.",
+      "news": "Tutti gli annunci ufficiali, una voce per ogni post ufficiale, dal più recente. <code>since</code> restituisce solo quelli più nuovi.",
       "officialPosts": "I post più recenti dell'account X ufficiale del gioco: un titolo, un breve estratto e il link al post.",
       "export": "Tutte le voci pubbliche di ogni tipo in un'unica risposta."
     },
@@ -1358,7 +1358,12 @@
       "decorating": "Decorare e costruire",
       "events": "Eventi e stagioni",
       "other": "Altre guide"
-    }
+    },
+    "datedTitle": "{name} di {game} ({month})",
+    "qaFilter": "Filtra le domande",
+    "qaPlaceholder": "Filtra le domande, ad es. «pesca»",
+    "qaNone": "Nessuna domanda corrisponde.",
+    "qaCount": "{shown} di {total} domande"
   },
   "data": {
     "lead": "Tabelle prese direttamente dai dati del gioco pubblicato: merce e prezzi dei negozi, obiettivi, valori di amicizia e altro. Ogni tabella è disponibile anche nell'API pubblica.",
@@ -1403,7 +1408,10 @@
     "dishPriceLow": "Prezzo di vendita minimo",
     "dishPriceHigh": "Prezzo di vendita massimo",
     "dishPriceNote": "Un piatto cucinato si vende più o meno alla somma dei prezzi di vendita dei suoi ingredienti, quindi ogni piatto mostra la somma più bassa e più alta, dagli ingredienti normali a quelli rigogliosi, senza il bonus di padronanza. I Banchetti miracolosi hanno un prezzo fisso.",
-    "items": "{count, plural, one {# articolo} other {# articoli}}"
+    "items": "{count, plural, one {# articolo} other {# articoli}}",
+    "filterTables": "Filtra le tabelle",
+    "filterTablesPlaceholder": "Filtra per nome o argomento",
+    "noTableMatch": "Nessuna tabella corrisponde a «{query}»."
   },
   "install": {
     "title": "Tieni Miracle Parade nella schermata Home",
@@ -2974,7 +2982,6 @@
     "failed": "Impossibile caricare le icone. Riprova tra poco.",
     "search": "Filtra per nome",
     "more": "Mostra altre ({count} rimanenti)",
-    "image": "Apri immagine",
     "empty": "Al momento non c'è niente da mostrare."
   },
   "neighborPlanner": {

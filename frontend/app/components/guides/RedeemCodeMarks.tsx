@@ -65,7 +65,7 @@ export function CodeHaveBox({ code }: { code: string }) {
   const t = useTranslations("codes");
   const have = useCodeSet(HAVE_KEY).has(code);
   return (
-    <label className="flex min-h-9 min-w-9 cursor-pointer items-center justify-center">
+    <label className="flex min-h-11 min-w-11 cursor-pointer items-center justify-center sm:min-h-9 sm:min-w-9">
       <input
         type="checkbox"
         data-have
@@ -120,6 +120,7 @@ export function CodeReportButton({ code }: { code: string }) {
       <Button
         variant="secondary"
         size="sm"
+        className="max-sm:min-h-11 max-sm:px-4"
         disabled={busy}
         aria-label={t("reportLabel", { code })}
         onClick={() => {

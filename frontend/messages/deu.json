@@ -139,7 +139,7 @@
       "view": "Auf X ansehen"
     },
     "itemDescription": "{title}. Offizielle Ankündigung zu Petit Planet, mit Link zum vollständigen Beitrag.",
-    "noSummary": "Zu dieser Ankündigung haben wir noch keine Zusammenfassung geschrieben. Die Details stehen im offiziellen Beitrag."
+    "readFull": "Die vollständige Ankündigung steht auf der offiziellen Website."
   },
   "nav": {
     "news": "Neuigkeiten",
@@ -1178,7 +1178,7 @@
       "icons": "Jedes Bild auf dem CDN mit Namen und Link, einschließlich der Währungs-Icons und des Bewertungssterns.",
       "updates": "Die Änderungen der Seite, die neuesten zuerst.",
       "calendar": "Saisondaten und Bauernmarkt-Zeiträume.",
-      "news": "Alle offiziellen Ankündigungen, ein Eintrag pro offiziellem Beitrag, die neuesten zuerst. `since` liefert nur neuere.",
+      "news": "Alle offiziellen Ankündigungen, ein Eintrag pro offiziellem Beitrag, die neuesten zuerst. <code>since</code> liefert nur neuere.",
       "officialPosts": "Die neuesten Beiträge des offiziellen X-Accounts des Spiels: ein Titel, ein kurzer Auszug und ein Link zum Beitrag.",
       "export": "Alle öffentlichen Einträge aller Arten in einer Antwort."
     },
@@ -1358,7 +1358,12 @@
       "decorating": "Dekorieren und Bauen",
       "events": "Events und Saisons",
       "other": "Weitere Guides"
-    }
+    },
+    "datedTitle": "{name} für {game} ({month})",
+    "qaFilter": "Fragen filtern",
+    "qaPlaceholder": "Fragen filtern, z. B. „Angeln“",
+    "qaNone": "Keine Frage passt.",
+    "qaCount": "{shown} von {total} Fragen"
   },
   "data": {
     "lead": "Tabellen direkt aus den Daten des veröffentlichten Spiels: Ladensortiment und Preise, Erfolge, Freundschaftswerte und mehr. Jede Tabelle gibt es auch in der öffentlichen API.",
@@ -1403,7 +1408,10 @@
     "dishPriceLow": "Niedrigster Verkaufspreis",
     "dishPriceHigh": "Höchster Verkaufspreis",
     "dishPriceNote": "Ein gekochtes Gericht bringt ungefähr die Summe der Verkaufspreise seiner Zutaten. Jedes Gericht zeigt deshalb die niedrigste und die höchste Summe, von normalen bis zu üppigen Zutaten, ohne den Übungsbonus. Wunderfestmahle haben einen festen Preis.",
-    "items": "{count, plural, one {# Artikel} other {# Artikel}}"
+    "items": "{count, plural, one {# Artikel} other {# Artikel}}",
+    "filterTables": "Tabellen filtern",
+    "filterTablesPlaceholder": "Nach Name oder Thema filtern",
+    "noTableMatch": "Keine Tabelle passt zu „{query}“."
   },
   "install": {
     "title": "Hol dir Miracle Parade auf deinen Startbildschirm",
@@ -2974,7 +2982,6 @@
     "failed": "Die Symbole konnten nicht geladen werden. Versuch es gleich noch einmal.",
     "search": "Nach Name filtern",
     "more": "Mehr anzeigen (noch {count})",
-    "image": "Bild öffnen",
     "empty": "Hier gibt es gerade nichts zu sehen."
   },
   "neighborPlanner": {

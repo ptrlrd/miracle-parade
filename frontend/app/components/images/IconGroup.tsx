@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { Download } from "lucide-react";
 import { TextInput, chipClasses } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { iconTile, type IconEntry, type IconTile } from "@/lib/image-gallery";
@@ -17,7 +18,7 @@ const DRAWER_GROUP = "image-icon-groups";
 const PAGE = 120;
 const SEARCH_FROM = 24;
 
-function Tile({ tile, imageLabel }: { tile: IconTile; imageLabel: string }) {
+function Tile({ tile, downloadLabel }: { tile: IconTile; downloadLabel: string }) {
   const picture = (
     // eslint-disable-next-line @next/next/no-img-element
     <img
@@ -30,33 +31,33 @@ function Tile({ tile, imageLabel }: { tile: IconTile; imageLabel: string }) {
       className="size-16 object-contain"
     />
   );
+  const name = <span className="w-full text-small font-bold text-ink break-words">{tile.name}</span>;
   return (
-    <li className="panel flex min-w-0 flex-col items-center gap-1 p-2.5 text-center">
+    <li className="panel flex min-w-0 flex-col items-center p-0 text-center">
       {tile.href ? (
         <Link
           href={tile.href}
-          className="flex w-full flex-col items-center gap-1 hover:underline"
+          className="flex w-full flex-1 flex-col items-center gap-1 rounded-t-[inherit] px-2.5 pt-2.5 pb-1 hover:underline"
         >
           {picture}
-          <span className="w-full text-small font-bold break-words">
-            {tile.name}
-          </span>
+          {name}
         </Link>
       ) : (
-        <>
+        <span className="flex w-full flex-1 flex-col items-center gap-1 px-2.5 pt-2.5 pb-1">
           {picture}
-          <span className="w-full text-small font-bold break-words">
-            {tile.name}
-          </span>
-        </>
+          {name}
+        </span>
       )}
       <a
         href={tile.image}
+        download
         target="_blank"
         rel="noopener"
-        className="link text-fine font-extrabold"
+        aria-label={`${downloadLabel}: ${tile.name}`}
+        className="link inline-flex min-h-11 w-full items-center justify-center gap-1.5 text-fine font-extrabold"
       >
-        {imageLabel}
+        <Download className="size-4" strokeWidth={2.4} aria-hidden />
+        {downloadLabel}
       </a>
     </li>
   );
@@ -151,7 +152,7 @@ export function IconGroup({
             )}
             <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-6">
               {matches.slice(0, shown).map((tile) => (
-                <Tile key={tile.id} tile={tile} imageLabel={t("image")} />
+                <Tile key={tile.id} tile={tile} downloadLabel={t("download")} />
               ))}
             </ul>
             {matches.length > shown && (
