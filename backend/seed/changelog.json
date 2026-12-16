@@ -6,6 +6,13 @@
       {
         "date": "2026-12-16",
         "title": {
+          "eng": "The Planet Passport card of your Market listing has a new look in wide and tall shapes, shows your closest Neighbors, and can show your UID if you choose"
+        },
+        "href": "/market"
+      },
+      {
+        "date": "2026-12-16",
+        "title": {
           "eng": "List your Greenmarket prices from one picture of the board, and share your listing as a Planet Passport card"
         },
         "href": "/market"

@@ -613,6 +613,7 @@ export interface OwnMarketListing extends Omit<MarketListingFields, "shop"> {
   cropsExpired: boolean;
   shopExpired: boolean;
   hidden: boolean;
+  showUid: boolean;
 }
 
 export const MARKET_REPORT_REASONS = [
@@ -665,6 +666,8 @@ export const editorApi = {
       body,
       marketToken(token),
     ),
+  setMarketPassportUid: (showUid: boolean) =>
+    call<{ listing: OwnMarketListing }>("POST", "/api/editor/market/mine/passport", { showUid }),
   scanMarketPicture: (data: string, server: string) =>
     call<MarketScan>("POST", "/api/editor/market/scan", {
       data,

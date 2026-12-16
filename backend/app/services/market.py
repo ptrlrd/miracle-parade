@@ -13,7 +13,15 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
-from app.models import Dataset, Entity, MarketListing, MarketObservation, MarketReport
+from app.models import (
+    BlueprintCreator,
+    Dataset,
+    Entity,
+    MarketListing,
+    MarketObservation,
+    MarketReport,
+    User,
+)
 from app.security import new_token, sha256
 from app.serialize import public_condition
 from app.services import datatables
@@ -39,6 +47,7 @@ MAX_SHOP_ITEMS = 40
 SHOP_PRICE_MAX = 9_999_999
 SHOP_PRICE_FACTOR = 2
 LIST_LIMIT = 100
+PASSPORT_FRIENDS = 3
 SCAN_LIMIT = 2000
 CROP_OFFERS = 10
 SHOP_OFFERS = 25
@@ -716,6 +725,57 @@ def listing_payload(
     }
 
 
+@dataclass(frozen=True)
+class PassportOwner:
+    uid: str | None = None
+    friends: tuple[dict[str, Any], ...] = ()
+    favorite: dict[str, Any] | None = None
+
+
+def player_uid(user: User | None) -> str | None:
+    player = ((user.planet or {}) if user else {}).get("player") or {}
+    return player.get("uid") or None
+
+
+def _neighbor_cards(session: Session, keys: list[str]) -> list[dict[str, Any]]:
+    found = _public_entities(session, set(keys))
+    return [
+        {"id": key, "name": found[key].name or {}, "icon": found[key].icon}
+        for key in dict.fromkeys(keys)
+        if key in found and found[key].kind == "neighbor"
+    ]
+
+
+def _passport_owner(session: Session, listing: MarketListing) -> PassportOwner:
+    if listing.user_id is None:
+        return PassportOwner()
+    user = session.get(User, listing.user_id)
+    player = ((user.planet or {}) if user else {}).get("player") or {}
+    favorite_key = player.get("neighbor") or ""
+    creator = session.get(BlueprintCreator, listing.user_id)
+    keys = [*(creator.neighbors if creator else [])][: PASSPORT_FRIENDS * 2]
+    friends = _neighbor_cards(session, keys)[:PASSPORT_FRIENDS]
+    favorite = _neighbor_cards(session, [favorite_key])[0:1] if favorite_key else []
+    if not friends:
+        friends = favorite
+    return PassportOwner(
+        uid=player_uid(user),
+        friends=tuple(friends),
+        favorite=favorite[0] if favorite else None,
+    )
+
+
+def set_show_uid(session: Session, user: User, show: bool) -> MarketListing:
+    listing = find_listing(session, account_owner(user.id), lock=True)
+    if listing is None or listing.expires_at <= datetime.now(UTC):
+        raise NotFound("Post your prices first.")
+    if show and not player_uid(user):
+        raise Invalid("Add your UID to your player profile first.")
+    listing.show_uid = show
+    session.flush()
+    return listing
+
+
 def card_payload(session: Session, listing_id: uuid.UUID) -> dict[str, Any]:
     now = datetime.now(UTC)
     listing = session.get(MarketListing, listing_id)
@@ -750,6 +810,7 @@ def card_payload(session: Session, listing_id: uuid.UUID) -> dict[str, Any]:
         for key in payload["shop"]
         if key in sold
     ]
+    owner = _passport_owner(session, listing)
     return {
         "id": payload["id"],
         "name": payload["name"],
@@ -759,6 +820,9 @@ def card_payload(session: Session, listing_id: uuid.UUID) -> dict[str, Any]:
         "expiresAt": payload["expiresAt"],
         "utcOffset": SERVER_UTC_OFFSET[listing.server],
         "priceChangeHours": list(PRICE_CHANGE_LOCAL_HOURS),
+        "uid": owner.uid if listing.show_uid else None,
+        "friends": owner.friends,
+        "favorite": owner.favorite,
         "crops": crops,
         "shop": shop,
     }
@@ -770,6 +834,7 @@ def own_payload(session: Session, listing: MarketListing) -> dict[str, Any]:
     return {
         **payload,
         "hidden": report_count(session, listing.id) >= REPORTS_TO_HIDE,
+        "showUid": listing.show_uid,
         "cropsExpired": bool(listing.crops) and not payload["crops"],
         "shopExpired": bool(listing.shop) and not _shop_is_current(listing, now),
     }

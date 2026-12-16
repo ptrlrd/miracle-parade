@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Check, ClipboardCopy, Download, Link2 } from "lucide-react";
-import { buttonClasses } from "@/app/components/ui";
+import { buttonClasses, Segmented } from "@/app/components/ui";
 import { cn } from "@/lib/cn";
-import { marketCardPath } from "@/lib/share-card/market";
+import { marketCardPath, type MarketCardFormat } from "@/lib/share-card/market";
 
 type Done = "image" | "link" | null;
 type Failed = "image" | "link" | null;
@@ -14,9 +14,20 @@ function canCopyImage(): boolean {
   return typeof ClipboardItem !== "undefined" && typeof navigator.clipboard?.write === "function";
 }
 
-export function MarketShareCard({ listingId, stamp }: { listingId: string; stamp: string }) {
+export function MarketShareCard({
+  listingId,
+  stamp,
+  uid,
+}: {
+  listingId: string;
+  stamp: string;
+  uid: { available: boolean; shown: boolean; onChange: (shown: boolean) => Promise<boolean> } | null;
+}) {
   const t = useTranslations("marketBoard.card");
-  const path = `${marketCardPath(listingId)}?t=${encodeURIComponent(stamp)}`;
+  const [format, setFormat] = useState<MarketCardFormat>("wide");
+  const [saving, setSaving] = useState(false);
+  const [uidFailed, setUidFailed] = useState(false);
+  const path = `${marketCardPath(listingId, format)}?t=${encodeURIComponent(stamp)}${uid?.shown ? "-uid" : ""}`;
   const [done, setDone] = useState<Done>(null);
   const [failed, setFailed] = useState<Failed>(null);
   const [broken, setBroken] = useState(false);
@@ -31,6 +42,15 @@ export function MarketShareCard({ listingId, stamp }: { listingId: string; stamp
     const timer = window.setTimeout(() => setDone(null), 2400);
     return () => window.clearTimeout(timer);
   }, [done]);
+
+  async function changeUid(shown: boolean) {
+    if (!uid) return;
+    setSaving(true);
+    setUidFailed(false);
+    const saved = await uid.onChange(shown);
+    setUidFailed(!saved);
+    setSaving(false);
+  }
 
   function copyImage() {
     const blob = fetch(path).then((response) => {
@@ -65,7 +85,25 @@ export function MarketShareCard({ listingId, stamp }: { listingId: string; stamp
     <div className="flex flex-col gap-2">
       <p className="text-small font-bold">{t("title")}</p>
       <p className="text-fine text-muted">{t("lead")}</p>
-      <div className="relative aspect-[1200/630] w-full max-w-[34rem] overflow-hidden rounded-tile border-[3px] border-paper bg-panel">
+      <Segmented
+        legend={t("formatLegend")}
+        name={`${listingId}-format`}
+        value={format}
+        onChange={(next) => {
+          setBroken(false);
+          setFormat(next);
+        }}
+        options={[
+          { value: "wide", label: t("wide") },
+          { value: "tall", label: t("tall") },
+        ]}
+      />
+      <div
+        className={cn(
+          "relative w-full overflow-hidden rounded-tile border-[3px] border-paper bg-panel",
+          format === "wide" ? "aspect-[1200/630] max-w-[34rem]" : "aspect-[1080/1350] max-w-[22rem]",
+        )}
+      >
         {broken ? (
           <p role="status" className="grid size-full place-items-center px-4 text-center text-small font-bold text-muted">
             {t("failed")}
@@ -81,6 +119,26 @@ export function MarketShareCard({ listingId, stamp }: { listingId: string; stamp
           />
         )}
       </div>
+      {uid && (
+        <div className="flex flex-col gap-1">
+          <label className="flex min-h-11 items-center gap-2 text-small font-bold">
+            <input
+              type="checkbox"
+              checked={uid.shown}
+              disabled={(!uid.available && !uid.shown) || saving}
+              onChange={(event) => void changeUid(event.target.checked)}
+              className="size-4 accent-[var(--action)]"
+            />
+            {t("showUid")}
+          </label>
+          <p className="text-fine text-muted">{uid.available ? t("showUidHint") : t("uidMissing")}</p>
+          {uidFailed && (
+            <p role="alert" className="text-fine font-bold text-danger">
+              {t("uidFailed")}
+            </p>
+          )}
+        </div>
+      )}
       <div className="flex flex-wrap gap-2">
         {abilities.image && (
           <button type="button" onClick={copyImage} className={button}>
@@ -92,7 +150,7 @@ export function MarketShareCard({ listingId, stamp }: { listingId: string; stamp
             {t("copy")}
           </button>
         )}
-        <a href={path} download={`planet-passport-${listingId.slice(0, 8)}.png`} className={button}>
+        <a href={path} download={`planet-passport-${listingId.slice(0, 8)}${format === "tall" ? "-tall" : ""}.png`} className={button}>
           <Download aria-hidden className="size-4" strokeWidth={2.5} />
           {t("download")}
         </a>

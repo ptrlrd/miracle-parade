@@ -3,11 +3,11 @@ import { DEFAULT_LOCALE, type Locale } from "@/i18n/locales";
 import { backendGetFresh } from "@/lib/backend";
 import { gameName, SITE_NAME } from "@/lib/seo";
 import { SITE_ICON, SITE_ICON_ON_DARK, SITE_URL } from "@/lib/site";
-import { cardFonts } from "./fonts";
+import { cardFonts, glyphFonts } from "./fonts";
 import { cardText, type CardModel } from "./model";
 import { loadPictures } from "./pictures";
 import { renderCard, type CardChrome } from "./render";
-import { marketCardModel, marketCardText, type MarketCardSource } from "./market";
+import { marketCardModel, marketCardText, type MarketCardFormat, type MarketCardSource } from "./market";
 import { renderMarketCard } from "./market-render";
 import { cardModel, cardWords, homeCard, type CardWords } from "./resolve";
 
@@ -115,21 +115,25 @@ export function shareCard(locale: Locale, href: string): Promise<RenderedCard> {
   return work;
 }
 
-export async function marketCard(id: string): Promise<ArrayBuffer | null> {
+export async function marketCard(
+  id: string,
+  format: MarketCardFormat = "wide",
+): Promise<ArrayBuffer | null> {
   const source = await backendGetFresh<MarketCardSource>(
     `/api/editor/market/listings/${encodeURIComponent(id)}/card`,
   );
   if (!source) return null;
   const words = await cardWords(DEFAULT_LOCALE);
-  const format = formatterFor(DEFAULT_LOCALE);
-  const model = marketCardModel(
-    source,
-    words.t,
-    (server) => words.t(`server.names.${server}`),
-    (value) => format.number(value),
-  );
-  const { fonts } = await cardFonts(DEFAULT_LOCALE, marketCardText(model));
-  const urls = model.crops.flatMap((crop) => crop.icon ?? []);
+  const model = marketCardModel(source, words.t, (value) => formatterFor(DEFAULT_LOCALE).number(value));
+  const text = marketCardText(model);
+  const [{ fonts }, glyphs] = await Promise.all([cardFonts(DEFAULT_LOCALE, text), glyphFonts(text)]);
+  const urls = [
+    ...model.crops.flatMap((crop) => crop.icon ?? []),
+    ...model.friends.flatMap((friend) => friend.icon ?? []),
+    ...(model.favorite?.icon ? [model.favorite.icon] : []),
+  ];
   const pictures = await loadPictures([...urls, SITE_ICON]);
-  return withSlot(() => renderMarketCard(model, pictures.get(SITE_ICON) ?? null, pictures, fonts));
+  return withSlot(() =>
+    renderMarketCard(model, format, pictures.get(SITE_ICON) ?? null, pictures, [...fonts, ...glyphs]),
+  );
 }

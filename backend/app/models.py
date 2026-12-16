@@ -401,6 +401,7 @@ class MarketListing(Base):
     name: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
     crops: Mapped[list[dict[str, Any]]] = mapped_column(JSONB, default=list)
     shop: Mapped[list[Any]] = mapped_column(JSONB, default=list)
+    show_uid: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     saved_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))

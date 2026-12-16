@@ -14,6 +14,7 @@ from app.deps import (
     get_principal,
     read_limiter,
     require_actor,
+    require_principal,
     require_writer_request,
     write_limiter,
 )
@@ -63,6 +64,10 @@ class ReportIn(StrictModel):
     reason: Literal["wrong_price", "wrong_items", "bad_code", "offensive_name", "other"]
     note: str = Field("", max_length=600)
     owner_ref: str | None = Field(None, alias="ownerRef", pattern=OWNER_REF)
+
+
+class PassportIn(StrictModel):
+    show_uid: bool = Field(alias="showUid")
 
 
 class OwnerIn(StrictModel):
@@ -141,7 +146,9 @@ def listings(
     "/listings/{listing_id}/card",
     description="What the share card of one live listing shows: the planet name, server and "
     "Star Code, the crop prices with names and icons, and the Glenn's Goods items. "
-    "Unknown, expired and hidden listings answer 404.",
+    "Includes the poster's UID only when they chose to show it, and the closest "
+    "neighbors of their profile when they have one. Unknown, expired and hidden "
+    "listings answer 404.",
 )
 def listing_card(
     listing_id: uuid.UUID, request: Request, db: Session = Depends(get_session)
@@ -277,6 +284,24 @@ def scan(
         return market_scan.scan(db, body.data, body.server)
     except ScanUnavailable as off:
         raise HTTPException(503, "Reading pictures is not available right now.") from off
+
+
+@router.post(
+    "/mine/passport",
+    description="Choose whether the share card of the signed-in member's listing shows "
+    "the UID from their player profile. Off by default; only the member can turn it on.",
+)
+def passport(
+    body: PassportIn,
+    request: Request,
+    principal: Principal = Depends(require_principal),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    if principal.actor.is_bot:
+        raise Forbidden("Only a signed-in member sets this.")
+    _limit_account_saves(request, principal)
+    listing = market.set_show_uid(db, principal.user, body.show_uid)
+    return {"listing": market.own_payload(db, listing)}
 
 
 @router.post("/mine/delete")
