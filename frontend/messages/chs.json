@@ -71,10 +71,9 @@
     "progressPercent": "{percent}%",
     "tabsLabel": "账号分区",
     "tabs": {
+      "profile": "个人资料",
       "collection": "收集",
-      "planet": "我的星球",
-      "character": "我的角色",
-      "account": "账号",
+      "settings": "设置",
       "code-reports": "兑换码报告"
     },
     "collectionLead": "你标记为已找到的全部内容，占本站所列全部内容的比例。点按某个分区，查看你在其中找到了什么。",
@@ -125,7 +124,29 @@
     },
     "trackPromptTitle": "登录后即可记录",
     "trackPromptBody": "已找到标记和你的星球会保存到账号里，在任何设备上都能看到。",
-    "notNow": "暂不"
+    "notNow": "暂不",
+    "loading": "正在打开你的账号…",
+    "adminLink": "管理",
+    "settings": {
+      "preferences": "偏好",
+      "signInGroup": "登录",
+      "privacyGroup": "数据与隐私",
+      "languageLead": "网站所有页面使用的语言。",
+      "themeLead": "保存在这个浏览器中。选择之前，网站跟随你的设备设置。",
+      "accountTitle": "Discord 账号",
+      "signOutLead": "在这个浏览器中退出登录。你保存的内容都会留在账号里。",
+      "dataTitle": "我们保存的内容",
+      "privacyLink": "查看隐私页面",
+      "removalLink": "到 Discord 询问"
+    },
+    "adminPage": {
+      "title": "管理",
+      "lead": "网站数据、报告和记录。只有管理员能打开这个页面。",
+      "tabsLabel": "管理分区",
+      "notAdmin": "这个页面只对管理员开放。其他内容都在你的账号页面。",
+      "signIn": "请用管理员账号登录来打开这个页面。",
+      "back": "返回你的账号"
+    }
   },
   "news": {
     "lead": "《星布谷地》的所有官方公告，按时间从新到旧排列，每条都附有官方帖子的链接。其中不少还附有我们写的简短摘要。",
@@ -2015,29 +2036,253 @@
   },
   "studio": {
     "title": "穿搭工坊",
-    "pageTitle": "穿搭工坊：以 3D 方式试穿服饰和套装",
-    "lead": "给角色穿上百科里的任意服饰，并以 3D 方式转动查看。可以逐件挑选，也可以一键穿上整套套装。地址栏中的链接始终保存着当前的造型，方便你分享。",
+    "pageTitle": "穿搭工坊：以 3D 方式装扮你的角色",
+    "lead": "用百科里的每一套服装套装和每一件服饰以 3D 方式装扮角色，摆个姿势，然后保存造型或分享成图片。",
     "stageLabel": "穿着所选服饰的角色",
-    "sets": "套装",
-    "setsHint": "点按套装，即可穿上其中的全部单品。",
-    "moreSets": "再显示 {count} 套",
-    "fewerSets": "收起",
-    "pieces": "单品",
     "none": "无",
-    "wearing": "当前穿着",
     "takeOff": "脱下{name}",
-    "reset": "重置",
-    "copyLink": "复制链接",
     "copied": "链接已复制",
-    "useMine": "使用我的角色",
     "makeMine": "设置我的角色",
     "seeSet": "在角色身上查看这套套装",
     "onCharacter": "上身效果",
-    "look": "外观",
     "tryOn": "试穿",
     "tryOnSaved": "展示在你保存的角色身上。",
     "tryOnDefault": "展示在游戏初始角色身上。",
-    "openStudio": "在搭配工作室中打开"
+    "openStudio": "在搭配工作室中打开",
+    "tabs": {
+      "label": "服饰柜",
+      "outfits": "套装",
+      "clothing": "服饰",
+      "appearance": "妆发"
+    },
+    "slots": {
+      "hair": "发型",
+      "eyes": "眼睛",
+      "eyebrows": "眉毛",
+      "dress": "连体装",
+      "top": "上装",
+      "bottom": "下装",
+      "socks": "袜子",
+      "shoes": "鞋子",
+      "hat": "头戴物",
+      "eyewear": "眼饰",
+      "mouth": "唇周面饰",
+      "earrings": "耳部饰品",
+      "gloves": "手部饰品",
+      "back": "背部饰品",
+      "handheld": "手持饰品"
+    },
+    "appearance": {
+      "label": "妆发",
+      "hair": "发型",
+      "eyes": "眼睛",
+      "brows": "眉形",
+      "skin": "肤色",
+      "hairColor": "发色",
+      "eyeColor": "瞳色"
+    },
+    "swatches": {
+      "skin": {
+        "1": "白皙",
+        "2": "红润",
+        "3": "小麦色",
+        "4": "深色"
+      },
+      "hair": {
+        "1": "黑色",
+        "2": "棕色",
+        "3": "金色",
+        "4": "红色",
+        "5": "奶油色",
+        "6": "青绿色",
+        "277": "幻彩"
+      },
+      "eye": {
+        "1": "棕色",
+        "2": "琥珀色",
+        "3": "绿色",
+        "4": "蓝色",
+        "5": "橙色",
+        "6": "红色",
+        "7": "粉色",
+        "8": "炭灰色",
+        "9": "紫色",
+        "10": "青柠色",
+        "11": "灰色",
+        "12": "梅紫色"
+      }
+    },
+    "search": {
+      "label": "搜索套装和服饰",
+      "placeholder": "按名称或 ID 搜索",
+      "results": "{count, plural, =0 {没有匹配结果} other {# 个结果}}",
+      "clear": "清除搜索",
+      "emptyHint": "试试更短的名称、其他写法，或服饰百科页面上的编号。",
+      "sets": "服装套装"
+    },
+    "sort": {
+      "label": "排序",
+      "game": "游戏顺序",
+      "name": "按名称",
+      "worn": "已穿戴优先"
+    },
+    "count": {
+      "sets": "{count, plural, other {# 套}}",
+      "items": "{count, plural, other {# 件}}"
+    },
+    "showMore": "再显示 {count} 个",
+    "pieceCount": "{count, plural, other {# 件}}",
+    "unnamed": "{slot} {id}",
+    "customLook": "自定义造型",
+    "ownColorName": "原本的颜色",
+    "details": {
+      "open": "详情",
+      "openFor": "{name}的详情",
+      "title": "详情",
+      "tryOn": "试穿",
+      "wearing": "正在穿戴",
+      "wiki": "百科页面：获取方式和价格",
+      "setPage": "打开套装的百科页面",
+      "idLine": "{slot} · {id}",
+      "replaces": "替换：{slots}",
+      "showOff": "展示一下",
+      "pieces": "套装中的服饰",
+      "close": "关闭",
+      "idShort": "ID {id}"
+    },
+    "toolbar": {
+      "label": "造型工具",
+      "random": "随机套装",
+      "undo": "撤销",
+      "redo": "重做",
+      "reset": "重置穿搭",
+      "saved": "{count, plural, =0 {已保存的造型} other {# 个已保存的造型}}"
+    },
+    "actions": {
+      "label": "姿势",
+      "groups": {
+        "idle": "站立",
+        "display": "展示",
+        "greet": "打招呼",
+        "emote": "表情动作",
+        "dance": "跳舞",
+        "rest": "休息"
+      },
+      "unavailable": "无法加载这个姿势，角色暂时保持站立。"
+    },
+    "view": {
+      "label": "视角",
+      "closeUp": "特写",
+      "fullBody": "全身",
+      "resetView": "重置视角",
+      "autoRotate": "缓慢旋转",
+      "zoomIn": "放大",
+      "zoomOut": "缩小",
+      "backdrop": "背景：{name}",
+      "settings": "设置"
+    },
+    "backdrops": {
+      "glow": "青绿光晕",
+      "meadow": "草地",
+      "night": "夜空",
+      "paper": "浅色纸张"
+    },
+    "settings": {
+      "title": "工坊设置",
+      "open": "设置",
+      "quality": "预览画质",
+      "qualityHint": "精简模式对旧手机更友好，高清最清晰。",
+      "auto": "自动",
+      "hd": "高清",
+      "lite": "精简",
+      "setFeatures": "试穿套装时",
+      "setFeaturesSet": "使用套装的发型和眼睛",
+      "setFeaturesMine": "保留我的"
+    },
+    "loading": "正在打开穿搭工坊…",
+    "wearingCount": "{count, plural, other {穿戴中 #}}",
+    "wearingTitle": "当前穿戴",
+    "change": "更换{slot}",
+    "changeShort": "更换",
+    "resetOutfit": "重置穿搭",
+    "draft": {
+      "discard": "放弃更改",
+      "apply": "设为我的角色",
+      "applyShort": "应用",
+      "applied": "现在这就是你的角色了，它会显示在套装页面和你的账号中。"
+    },
+    "save": {
+      "button": "保存造型",
+      "title": "保存这个造型",
+      "name": "名称",
+      "submit": "保存",
+      "cancel": "取消",
+      "done": "造型已保存",
+      "quotaFull": "浏览器为本站提供的存储空间已满，造型未能保存。请删除一个已保存的造型后再试。"
+    },
+    "savedLooks": {
+      "title": "已保存的造型",
+      "empty": "你保存的造型会显示在这里，它们只保存在这台设备的这个浏览器中。",
+      "load": "穿上",
+      "rename": "重命名",
+      "renameSubmit": "保存名称",
+      "remove": "删除",
+      "removeNamed": "删除{name}",
+      "removed": "已删除“{name}”。",
+      "undoRemove": "撤销"
+    },
+    "share": {
+      "button": "分享",
+      "header": "分享我的 3D 造型",
+      "title": "分享这个造型",
+      "making": "正在绘制卡片…",
+      "cardAlt": "{name}的分享卡片",
+      "copyImage": "复制图片",
+      "imageCopied": "图片已复制",
+      "pasteTip": "粘贴到帖子或聊天中即可。",
+      "download": "下载 PNG",
+      "x": "X",
+      "facebook": "Facebook",
+      "reddit": "Reddit",
+      "bluesky": "Bluesky",
+      "discord": "复制 Discord 文本",
+      "textCopied": "文本已复制",
+      "copyLink": "复制链接",
+      "apps": "通过应用分享",
+      "postLabel": "帖子预览",
+      "post": "来看看我在 Miracle Parade 穿搭工坊里搭配的“{name}”造型（{count, plural, other {# 件}}）！#PetitPlanet {url}",
+      "redditTitle": "我在 Petit Planet 穿搭工坊里的“{name}”造型",
+      "includesCharacter": "链接包含完整造型，包括角色的发型、眼睛和颜色。",
+      "cardPieces": "{count, plural, other {# 件}}",
+      "postTo": "发布",
+      "textFailed": "无法复制。请选中帖子文字后自行复制。",
+      "linkFailed": "无法复制链接。地址栏里就是同一个链接。",
+      "imageFailed": "无法复制图片。请改用“下载 PNG”。",
+      "appsFailed": "未能打开分享。请改为复制链接。"
+    },
+    "a11y": {
+      "stage": "{name}：{pieces}。{action}",
+      "nowWearing": "已穿上{name}",
+      "tookOff": "已脱下{name}",
+      "undid": "已撤销上一步更改",
+      "redid": "已重做更改",
+      "keys": "拖动或使用方向键旋转，按加号和减号缩放，按 0 重置视角。",
+      "discarded": "已放弃你的更改"
+    },
+    "seo": {
+      "heading": "以 3D 方式装扮你的 Petit Planet 角色",
+      "intro": "穿搭工坊收录了百科中的 {pieces} 件服饰和 {sets} 套服装套装。一键试穿整套，或逐件混搭；更换发型、眼睛和肤色，再挑一个姿势。喜欢的造型可以保存在这台设备上，也可以分享一张图片卡片，附带能打开同一造型的链接。",
+      "clothingLink": "浏览所有服饰",
+      "setsLink": "浏览所有服装套装",
+      "faqHeading": "常见问题",
+      "q1": "可以把这套穿搭用在我自己的角色上吗？",
+      "a1": "点击“设为我的角色”，造型就会保存在这个浏览器中。之后套装页面和你的账号页面都会在这个角色身上展示服饰，而不是初始角色。",
+      "q2": "为什么我的上装或下装不见了？",
+      "a2": "有些服饰会占用不止一个部位。连体装会同时替换上装和下装，所以穿上它就会脱下另外两件；重新穿上上装时，如果工坊还记得之前的下装，也会一起穿回来。",
+      "q3": "怎样分享造型？",
+      "a3": "点击“分享”即可生成一张包含造型、名称和服饰的图片卡片。你可以复制图片或链接，也可以直接发布到 X、Facebook、Reddit 或 Bluesky。任何人打开链接都会看到同样的服饰、颜色和姿势。"
+    },
+    "badLink": "链接中有部分内容不在工作室里，已略过。"
   },
   "look": {
     "skin": "肤色",

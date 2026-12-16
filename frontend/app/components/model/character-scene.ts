@@ -1,15 +1,26 @@
 import {
+  AnimationClip,
+  AnimationMixer,
   Bone,
+  CanvasTexture,
   Color,
   Group,
   ImageLoader,
+  LoopOnce,
+  LoopRepeat,
   Mesh,
+  MeshBasicMaterial,
   Object3D,
+  PlaneGeometry,
+  PropertyBinding,
   Quaternion,
   Skeleton,
   SkinnedMesh,
   Source,
+  SRGBColorSpace,
   Texture,
+  Vector3,
+  type AnimationAction,
   type Material,
 } from "three";
 import type { GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -22,11 +33,45 @@ import {
   type TextureSwap,
   type WornPiece,
 } from "@/lib/character";
-import { boundsOf, disposeObject, loadModel, OrbitStage, prefersStillness } from "./orbit-stage";
+import type { ActionEntry, ActionStill } from "@/lib/character-actions";
+import {
+  boundsOf,
+  disposeObject,
+  loadModel,
+  OrbitStage,
+  prefersStillness,
+  type SnapshotOptions,
+  type StageOptions,
+} from "./orbit-stage";
 
 const SPARE_PIECES = 16;
 const KEPT_DYES = 4;
-const FRAMING = { margin: 1.08, turn: 16, tilt: 4 };
+const KEPT_CLIPS = 12;
+const FRAMING = { margin: 1.06, turn: 16, tilt: 4 };
+const CROSSFADE = 0.25;
+const REPLAY_PAUSE = 1.5;
+const FIRST_PATIENCE = 8000;
+const PATIENCE = 700;
+const CLOSE_DISTANCE = 0.4;
+const CLOSE_MARGIN = 1.12;
+const HEAD = "Bip001 Head";
+const CHEST = "Bip001 Neck";
+const HIPS = "Bip001";
+
+export type CameraPreset = "full" | "close";
+
+export interface Motion {
+  clip: ActionEntry | null;
+  rest?: ActionEntry | null;
+  still: ActionStill | null;
+  handheldVisible: boolean;
+  playing: boolean;
+}
+
+export interface SceneOptions extends StageOptions {
+  still?: boolean;
+  shadowColor?: string;
+}
 
 interface Graft {
   bone: Bone;
@@ -42,6 +87,24 @@ interface LoadedPiece {
   dyed: Map<string, Promise<HTMLImageElement | null>>;
   made: Texture[];
   dye: string | null;
+}
+
+interface Ready {
+  piece: LoadedPiece | null;
+  picture: HTMLImageElement | null;
+}
+
+interface Playing {
+  entry: ActionEntry;
+  source: AnimationClip;
+  clip: AnimationClip;
+  action: AnimationAction;
+  finishedAt: number | null;
+}
+
+interface Rest {
+  quaternion: Quaternion;
+  position: Vector3;
 }
 
 type Mapped = Material & { map: Texture | null };
@@ -78,6 +141,30 @@ function namesOf(model: GLTF, object: Object3D): string[] {
   return names.filter((name): name is string => Boolean(name));
 }
 
+function delay(ms: number): Promise<void> {
+  return new Promise((done) => window.setTimeout(done, ms));
+}
+
+function shadowTexture(color: string): CanvasTexture {
+  const size = 128;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const context = canvas.getContext("2d");
+  if (context) {
+    const gradient = context.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+    gradient.addColorStop(0, color);
+    gradient.addColorStop(0.55, color);
+    gradient.addColorStop(1, "transparent");
+    context.globalAlpha = 1;
+    context.fillStyle = gradient;
+    context.fillRect(0, 0, size, size);
+  }
+  const texture = new CanvasTexture(canvas);
+  texture.colorSpace = SRGBColorSpace;
+  return texture;
+}
+
 export class CharacterScene {
   private readonly root = new Group();
   private readonly bones = new Map<string, Object3D>();
@@ -88,23 +175,46 @@ export class CharacterScene {
   private readonly tinted = new Map<Material, Tinted>();
   private readonly bases = new WeakMap<Material, Color>();
   private readonly tone = new Color();
-  private readonly rest = new Map<Object3D, Quaternion>();
-  private pose: readonly PoseStep[] = [];
+  private readonly rest = new Map<Object3D, Rest>();
+  private readonly graftRest = new Map<Object3D, Rest>();
+  private readonly mixer: AnimationMixer;
+  private readonly clips = new Map<string, Promise<AnimationClip>>();
+  private readonly retired: { action: AnimationAction; clip: AnimationClip }[] = [];
+  private readonly shadow: Mesh<PlaneGeometry, MeshBasicMaterial>;
+  private outfit: Outfit | null = null;
+  private motion: Motion | null = null;
+  private playing: Playing | null = null;
+  private mode: "static" | "still" | "clip" = "static";
+  private posed: readonly PoseStep[] | ActionStill | null = null;
+  private preset: CameraPreset = "full";
+  private closeLift = 0;
+  private resting: { action: AnimationAction; clip: AnimationClip } | null = null;
+  private restTurn = 0;
+  private graftKey = "";
+  private revealed = false;
   private turn = 0;
+  private clipTurn = 0;
   private gone = false;
+  onReveal: (() => void) | null = null;
+  onClipFailed: ((id: string) => void) | null = null;
 
   private constructor(
     private readonly stage: OrbitStage,
     private readonly manifest: CharacterManifest,
     private readonly base: string,
     body: GLTF,
+    shadowColor: string,
   ) {
     this.skinNames = new Set(manifest.body.skinMaterials);
     this.root.add(body.scene);
+    this.root.visible = false;
     stage.scene.add(this.root);
+    this.mixer = new AnimationMixer(this.root);
+    this.mixer.addEventListener("finished", this.finished);
 
     body.scene.traverse((child) => {
       child.frustumCulled = false;
+      this.rest.set(child, { quaternion: child.quaternion.clone(), position: child.position.clone() });
       if (child.name && (child instanceof Bone || !this.bones.has(child.name))) {
         this.bones.set(child.name, child);
       }
@@ -116,39 +226,98 @@ export class CharacterScene {
     });
     this.remember(body.scene);
 
+    this.shadow = new Mesh(
+      new PlaneGeometry(1, 1),
+      new MeshBasicMaterial({
+        map: shadowTexture(shadowColor),
+        transparent: true,
+        opacity: 0.3,
+        depthWrite: false,
+      }),
+    );
+    this.shadow.rotation.x = -Math.PI / 2;
+    this.shadow.renderOrder = -1;
+    this.shadow.visible = false;
+    stage.scene.add(this.shadow);
+
     this.strike(manifest.body.pose);
     stage.frame(boundsOf(this.root), FRAMING);
-  }
-
-  private bone(name: string): Object3D | undefined {
-    return this.bones.get(name) ?? this.bones.get(plainName(name));
-  }
-
-  private strike(pose: readonly PoseStep[]): void {
-    if (pose === this.pose) return;
-    this.pose = pose;
-    for (const [bone, rest] of this.rest) bone.quaternion.copy(rest);
-    const turnBy = new Quaternion();
-    for (const step of pose) {
-      const bone = this.bone(step.bone);
-      if (!bone) continue;
-      if (!this.rest.has(bone)) this.rest.set(bone, bone.quaternion.clone());
-      bone.quaternion.multiply(turnBy.fromArray(step.rotation).normalize());
-    }
   }
 
   static async create(
     host: HTMLElement,
     manifest: CharacterManifest,
     base: string,
-    still = prefersStillness(),
+    options: SceneOptions | boolean = {},
   ): Promise<CharacterScene> {
+    const settings: SceneOptions = typeof options === "boolean" ? { still: options } : options;
+    const still = settings.still ?? prefersStillness();
+    const shadowColor =
+      settings.shadowColor ?? (getComputedStyle(host).getPropertyValue("--scrim").trim() || "gray");
     const body = await loadModel(`${base}/${manifest.body.file}`);
-    return new CharacterScene(new OrbitStage(host, still), manifest, base, body);
+    return new CharacterScene(new OrbitStage(host, still, settings), manifest, base, body, shadowColor);
   }
 
-  snapshot(): string {
-    return this.stage.snapshot();
+  get view(): OrbitStage {
+    return this.stage;
+  }
+
+  get pixelRatio(): number {
+    return this.stage.pixelRatio;
+  }
+
+  snapshot(options?: SnapshotOptions): string {
+    return this.stage.snapshot(options);
+  }
+
+  private bone(name: string): Object3D | undefined {
+    return this.bones.get(name) ?? this.bones.get(plainName(name));
+  }
+
+  private resetBody(): void {
+    for (const [node, rest] of this.rest) {
+      node.quaternion.copy(rest.quaternion);
+      node.position.copy(rest.position);
+    }
+    for (const [node, rest] of this.graftRest) {
+      node.quaternion.copy(rest.quaternion);
+      node.position.copy(rest.position);
+    }
+  }
+
+  private turnBones(pose: readonly PoseStep[]): void {
+    const turnBy = new Quaternion();
+    for (const step of pose) {
+      const bone = this.bone(step.bone);
+      if (bone) bone.quaternion.multiply(turnBy.fromArray(step.rotation).normalize());
+    }
+  }
+
+  private strike(pose: readonly PoseStep[]): void {
+    if (pose === this.posed) return;
+    this.posed = pose;
+    this.resetBody();
+    this.turnBones(pose);
+  }
+
+  private holdStill(still: ActionStill): void {
+    if (still === this.posed) return;
+    this.posed = still;
+    this.resetBody();
+    this.turnBones(still.pose);
+    const hips = this.bone(HIPS);
+    if (hips && still.hips) hips.position.add(new Vector3().fromArray(still.hips));
+  }
+
+  private staticPose(): readonly PoseStep[] {
+    return this.outfit?.pose ?? this.manifest.body.pose;
+  }
+
+  private settlePose(): void {
+    if (this.mode === "clip") return;
+    const still = this.mode === "still" ? this.motion?.still : null;
+    if (still) this.holdStill(still);
+    else this.strike(this.staticPose());
   }
 
   private remember(object: Object3D): void {
@@ -230,9 +399,7 @@ export class CharacterScene {
   private picture(piece: LoadedPiece, file: string): Promise<HTMLImageElement | null> {
     const known = piece.dyed.get(file);
     if (known) return known;
-    const request = new ImageLoader()
-      .loadAsync(`${this.base}/${file}`)
-      .catch(() => null);
+    const request = new ImageLoader().loadAsync(`${this.base}/${file}`).catch(() => null);
     piece.dyed.set(file, request);
     return request;
   }
@@ -280,14 +447,25 @@ export class CharacterScene {
   }
 
   private putOn(piece: LoadedPiece): void {
-    for (const graft of piece.grafts) graft.parent.add(graft.bone);
+    for (const graft of piece.grafts) {
+      if (!this.graftRest.has(graft.bone)) {
+        this.graftRest.set(graft.bone, {
+          quaternion: graft.bone.quaternion.clone(),
+          position: graft.bone.position.clone(),
+        });
+      }
+      graft.parent.add(graft.bone);
+    }
     piece.holder.add(piece.scene);
     this.remember(piece.scene);
   }
 
   private takeOff(piece: LoadedPiece): void {
     piece.scene.removeFromParent();
-    for (const graft of piece.grafts) graft.bone.removeFromParent();
+    for (const graft of piece.grafts) {
+      graft.bone.removeFromParent();
+      this.graftRest.delete(graft.bone);
+    }
     this.forget(piece.scene);
   }
 
@@ -301,32 +479,21 @@ export class CharacterScene {
     }
   }
 
-  async show(outfit: Outfit): Promise<number> {
-    const turn = ++this.turn;
-    const ready = await Promise.all(outfit.worn.map((worn) => this.load(worn)));
-    const pictures = await Promise.all(
-      outfit.worn.map((worn, at) => {
-        const piece = ready[at];
-        return piece && worn.swap ? this.picture(piece, worn.swap.file) : null;
-      }),
-    );
-    if (this.gone || turn !== this.turn) return 0;
-
+  private apply(outfit: Outfit, ready: readonly (Ready | undefined)[]): number {
     const next = new Map<string, LoadedPiece>();
     const pieces: CharacterPiece[] = [];
     outfit.worn.forEach((worn, at) => {
-      const piece = ready[at];
+      const piece = ready[at]?.piece;
       if (!piece) return;
       next.set(worn.file, piece);
       pieces.push(worn.piece);
-      this.dye(piece, worn.swap, pictures[at]);
+      this.dye(piece, worn.swap, ready[at]?.picture ?? null);
       for (const name of Object.keys(worn.piece.parts)) {
         for (const part of piece.named.get(name) ?? piece.named.get(plainName(name)) ?? []) {
           part.visible = !worn.hiddenParts.includes(name);
         }
       }
     });
-    this.strike(outfit.pose);
     for (const [file, piece] of [...this.shown]) {
       if (next.get(file) === piece) continue;
       this.takeOff(piece);
@@ -361,19 +528,329 @@ export class CharacterScene {
       material.color.copy(base).multiply(this.tone);
     }
 
-    this.stage.frame(boundsOf(this.root), FRAMING);
-    void this.trim();
+    this.posed = null;
+    this.settlePose();
+    this.showHandheld();
+    this.rebindIfGrafted();
+    const first = !this.revealed;
+    if (first) {
+      this.revealed = true;
+      this.root.visible = true;
+      this.shadow.visible = true;
+    }
+    this.reframe();
+    if (first) this.onReveal?.();
+    this.stage.invalidate();
     return outfit.worn.length - next.size;
   }
 
+  async show(outfit: Outfit): Promise<number> {
+    const turn = ++this.turn;
+    this.outfit = outfit;
+    const ready: (Ready | undefined)[] = new Array(outfit.worn.length);
+    const requests = outfit.worn.map((worn, at) =>
+      this.load(worn).then(async (piece) => {
+        const picture = piece && worn.swap ? await this.picture(piece, worn.swap.file) : null;
+        ready[at] = { piece, picture };
+      }),
+    );
+    const bodyLook = new Set(this.manifest.slots.filter((slot) => slot.bodyLook).map((slot) => slot.id));
+    const gate = this.revealed
+      ? Promise.race([Promise.all(requests), delay(PATIENCE)])
+      : Promise.all(requests.filter((_, at) => bodyLook.has(outfit.worn[at].piece.slot))).then(() =>
+          Promise.race([Promise.all(requests), delay(FIRST_PATIENCE)]),
+        );
+    await gate;
+    if (this.gone || turn !== this.turn) return 0;
+    let missing = this.apply(outfit, ready);
+    const pending = requests.filter((_, at) => ready[at] === undefined);
+    for (const request of pending) {
+      await request;
+      if (this.gone || turn !== this.turn) return 0;
+      missing = this.apply(outfit, ready);
+    }
+    void this.trim();
+    return missing;
+  }
+
+  private boundsFor(pose: readonly PoseStep[], hips: readonly number[] | null) {
+    this.resetBody();
+    this.turnBones(pose);
+    const hip = hips ? this.bone(HIPS) : undefined;
+    if (hip && hips) hip.position.add(new Vector3().fromArray(hips));
+    return boundsOf(this.root);
+  }
+
+  private neutralBounds() {
+    const nodes = [...this.rest.keys(), ...this.graftRest.keys()];
+    const saved = nodes.map((node) => ({
+      node,
+      quaternion: node.quaternion.clone(),
+      position: node.position.clone(),
+    }));
+    const bounds = this.boundsFor(this.staticPose(), null);
+    const still = this.motion?.still;
+    if (still && still.pose.length > 0) bounds.union(this.boundsFor(still.pose, still.hips));
+    for (const entry of saved) {
+      entry.node.quaternion.copy(entry.quaternion);
+      entry.node.position.copy(entry.position);
+    }
+    this.root.updateWorldMatrix(true, true);
+    return bounds;
+  }
+
+  private reframe(): void {
+    const visible = this.handhelds().map((piece) => [piece, piece.scene.visible] as const);
+    for (const [piece] of visible) piece.scene.visible = false;
+    const body = this.neutralBounds();
+    for (const [piece, shown] of visible) piece.scene.visible = shown;
+    if (body.isEmpty()) return;
+    this.stage.frame(body, FRAMING);
+    const size = body.getSize(new Vector3());
+    const center = body.getCenter(new Vector3());
+    const span = Math.max(size.x, size.z, size.y * 0.28) * 1.35;
+    this.shadow.scale.set(span, span * 0.62, 1);
+    this.shadow.position.set(center.x, body.min.y + size.y * 0.004, center.z);
+    if (this.preset === "close") this.focusClose(true);
+  }
+
+  private handhelds(): LoadedPiece[] {
+    const held: LoadedPiece[] = [];
+    for (const worn of this.outfit?.worn ?? []) {
+      const piece = worn.piece.attach ? this.shown.get(worn.file) : undefined;
+      if (piece) held.push(piece);
+    }
+    return held;
+  }
+
+  private showHandheld(): void {
+    const visible = this.motion ? this.motion.handheldVisible : true;
+    for (const piece of this.handhelds()) piece.scene.visible = visible;
+  }
+
+  private anchor(): Vector3 | null {
+    const head = this.bone(HEAD);
+    if (!head) return null;
+    this.root.updateWorldMatrix(true, true);
+    return head.getWorldPosition(new Vector3()).add(new Vector3(0, this.closeLift, 0));
+  }
+
+  private focusClose(instant: boolean): void {
+    const framed = this.stage.framed;
+    const head = this.bone(HEAD);
+    if (!framed || !head) return;
+    this.root.updateWorldMatrix(true, true);
+    const headAt = head.getWorldPosition(new Vector3());
+    const chestAt = this.bone(CHEST)?.getWorldPosition(new Vector3()) ?? headAt.clone();
+    const top = Math.max(framed.center.y + framed.halfHeight, headAt.y);
+    const bottom = Math.min(chestAt.y, headAt.y) - framed.halfHeight * 0.22;
+    const half = ((top - bottom) / 2) * CLOSE_MARGIN;
+    this.closeLift = (top + bottom) / 2 - headAt.y;
+    const distance = Math.max(
+      framed.distance * (half / framed.halfHeight),
+      framed.distance * CLOSE_DISTANCE * 0.6,
+    );
+    this.stage.focus(headAt.add(new Vector3(0, this.closeLift, 0)), distance, instant);
+  }
+
+  setCamera(preset: CameraPreset, instant = false): void {
+    this.preset = preset;
+    if (preset === "close") this.focusClose(instant);
+    else this.stage.showWhole(instant);
+  }
+
+  setMotion(motion: Motion | null): void {
+    const reframe = motion?.still !== this.motion?.still;
+    this.motion = motion;
+    this.showHandheld();
+    if (reframe && this.revealed) this.reframe();
+    if (!motion || !motion.playing || !motion.clip) {
+      this.clipTurn++;
+      this.stopClips();
+      this.mode = motion ? "still" : "static";
+      this.posed = null;
+      this.settlePose();
+      this.stage.invalidate();
+      return;
+    }
+    void this.play(motion.clip);
+  }
+
+  private clipFor(entry: ActionEntry): Promise<AnimationClip> {
+    const known = this.clips.get(entry.file);
+    if (known) {
+      this.clips.delete(entry.file);
+      this.clips.set(entry.file, known);
+      return known;
+    }
+    const request = loadModel(`${this.base}/${entry.file}`).then((model) => {
+      const clip = model.animations.find((animation) => animation.name === entry.id) ?? model.animations[0];
+      if (!clip) throw new Error(`No animation in ${entry.file}`);
+      return clip;
+    });
+    this.clips.set(entry.file, request);
+    request.catch(() => this.clips.delete(entry.file));
+    while (this.clips.size > KEPT_CLIPS) {
+      const oldest = this.clips.keys().next().value;
+      if (oldest === undefined) break;
+      this.clips.delete(oldest);
+    }
+    return request;
+  }
+
+  private bound(source: AnimationClip): AnimationClip {
+    const tracks = source.tracks.filter((track) => {
+      const { nodeName } = PropertyBinding.parseTrackName(track.name);
+      return Boolean(PropertyBinding.findNode(this.root, nodeName));
+    });
+    return tracks.length === source.tracks.length
+      ? source
+      : new AnimationClip(source.name, source.duration, tracks);
+  }
+
+  private start(entry: ActionEntry, source: AnimationClip, at = 0): AnimationAction {
+    const clip = this.bound(source);
+    const action = this.mixer.clipAction(clip, this.root);
+    const kept = this.retired.findIndex((entry) => entry.action === action);
+    if (kept >= 0) this.retired.splice(kept, 1);
+    action.reset();
+    action.setLoop(entry.loop ? LoopRepeat : LoopOnce, Infinity);
+    action.clampWhenFinished = !entry.loop;
+    action.time = at;
+    action.play();
+    this.playing = { entry, source, clip, action, finishedAt: null };
+    return action;
+  }
+
+  private async play(entry: ActionEntry): Promise<void> {
+    const want = ++this.clipTurn;
+    if (this.playing?.entry.id === entry.id && this.mode === "clip") return;
+    let source: AnimationClip;
+    try {
+      source = await this.clipFor(entry);
+    } catch {
+      if (!this.gone && want === this.clipTurn) this.onClipFailed?.(entry.id);
+      return;
+    }
+    if (this.gone || want !== this.clipTurn) return;
+    const previous = this.playing;
+    if (this.mode !== "clip") {
+      this.stopClips();
+      this.resetBody();
+      this.posed = null;
+    }
+    this.mode = "clip";
+    this.retireRest();
+    const action = this.start(entry, source);
+    if (previous && previous.action !== action) {
+      action.crossFadeFrom(previous.action, CROSSFADE, false);
+      this.retired.push({ action: previous.action, clip: previous.clip });
+    }
+    this.stage.animator = this.animate;
+    this.stage.invalidate();
+  }
+
+  private stopClips(): void {
+    this.stage.animator = null;
+    this.restTurn++;
+    this.resting = null;
+    if (!this.playing && this.retired.length === 0) return;
+    this.mixer.stopAllAction();
+    this.mixer.uncacheRoot(this.root);
+    this.retired.length = 0;
+    this.playing = null;
+  }
+
+  private retireRest(): void {
+    this.restTurn++;
+    const rest = this.resting;
+    this.resting = null;
+    if (!rest) return;
+    rest.action.fadeOut(CROSSFADE);
+    this.retired.push(rest);
+  }
+
+  private async restAfter(after: Playing): Promise<void> {
+    const entry = this.motion?.rest;
+    if (!entry || entry.id === after.entry.id) return;
+    const turn = ++this.restTurn;
+    let source: AnimationClip;
+    try {
+      source = await this.clipFor(entry);
+    } catch {
+      return;
+    }
+    if (this.gone || turn !== this.restTurn || this.playing !== after || after.finishedAt === null) return;
+    const clip = this.bound(source);
+    const action = this.mixer.clipAction(clip, this.root);
+    const kept = this.retired.findIndex((retired) => retired.action === action);
+    if (kept >= 0) this.retired.splice(kept, 1);
+    action.reset();
+    action.setLoop(LoopRepeat, Infinity);
+    action.play();
+    action.crossFadeFrom(after.action, CROSSFADE, false);
+    this.resting = { action, clip };
+  }
+
+  private rebindIfGrafted(): void {
+    const key = [...this.graftRest.keys()].map((bone) => bone.uuid).sort().join(",");
+    if (key === this.graftKey) return;
+    this.graftKey = key;
+    const current = this.playing;
+    if (this.mode !== "clip" || !current) return;
+    const time = current.action.time;
+    this.mixer.stopAllAction();
+    this.mixer.uncacheRoot(this.root);
+    this.retired.length = 0;
+    this.restTurn++;
+    this.resting = null;
+    this.resetBody();
+    this.start(current.entry, current.source, time);
+  }
+
+  private readonly finished = (event: { action: AnimationAction }): void => {
+    const current = this.playing;
+    if (current?.action !== event.action) return;
+    current.finishedAt = this.mixer.time;
+    void this.restAfter(current);
+  };
+
+  private readonly animate = (delta: number): boolean => {
+    this.mixer.update(delta);
+    const current = this.playing;
+    if (current && current.finishedAt !== null && this.mixer.time - current.finishedAt > REPLAY_PAUSE) {
+      current.finishedAt = null;
+      const rest = this.resting;
+      this.retireRest();
+      current.action.reset().play();
+      if (rest) current.action.crossFadeFrom(rest.action, CROSSFADE, false);
+    }
+    for (let at = this.retired.length - 1; at >= 0; at--) {
+      const { action, clip } = this.retired[at];
+      if (action.isRunning() && action.getEffectiveWeight() > 0) continue;
+      action.stop();
+      if (action !== this.playing?.action) this.mixer.uncacheAction(clip, this.root);
+      this.retired.splice(at, 1);
+    }
+    if (this.preset === "close") {
+      const anchor = this.anchor();
+      if (anchor) this.stage.follow(anchor, delta);
+    }
+    return true;
+  };
+
   dispose(): void {
     this.gone = true;
+    this.stopClips();
+    this.mixer.removeEventListener("finished", this.finished);
     for (const piece of this.shown.values()) this.takeOff(piece);
     for (const request of this.loaded.values()) {
       void request.then((piece) => piece && this.discard(piece));
     }
     this.loaded.clear();
     this.shown.clear();
+    this.clips.clear();
+    this.shadow.material.map?.dispose();
     this.stage.dispose();
   }
 }

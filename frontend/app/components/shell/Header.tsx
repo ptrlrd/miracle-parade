@@ -6,7 +6,6 @@ import Brand from "./Brand";
 import HeaderNav from "./HeaderNav";
 import LocaleSwitcher from "./LocaleSwitcher";
 import MoreMenu from "./MoreMenu";
-import { ASK_DOCK_ID } from "@/lib/ask-site";
 
 export default function Header() {
   return (
@@ -16,8 +15,7 @@ export default function Header() {
           <Brand className="max-sm:gap-1.5 max-sm:pr-0 xl:mr-2.5" />
           <HeaderNav />
           <HeaderSearch />
-          <span className="flex-1 group-has-[#ask-dock>*]/bar:hidden md:hidden" />
-          <span id={ASK_DOCK_ID} className="contents sm:hidden" />
+          <span className="flex-1 md:hidden" />
           <SearchTrigger variant="icon" className="md:hidden" />
           {backendUrl() && <AccountIconLink className="sm:hidden" />}
           <LocaleSwitcher className="hidden xl:inline-flex" />

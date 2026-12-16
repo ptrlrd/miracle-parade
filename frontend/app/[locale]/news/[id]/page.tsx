@@ -1,3 +1,4 @@
+import { UNINDEXED_ROBOTS } from "@/lib/index-policy";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -32,6 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     keywords: item.tags,
+    robots: UNINDEXED_ROBOTS,
     alternates: alternatesFor(href, locale),
     openGraph: {
       ...shareMeta(locale, { title: shown, description, href }),

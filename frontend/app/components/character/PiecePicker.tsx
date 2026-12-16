@@ -11,6 +11,7 @@ import { localize } from "@/lib/localize";
 export interface WardrobeEntry {
   name: string;
   slug: string;
+  eng?: string;
   icon?: string;
 }
 

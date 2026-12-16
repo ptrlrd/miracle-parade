@@ -10,7 +10,8 @@ from app.config import get_settings
 from app.db import SessionLocal
 from app.security import sign_session
 from app.services import auth as auth_service
-from app.services import indexnow, push
+from app.services import indexnow, notify, push
+from app.services.code_feed import CodesSyncError, sync_codes
 from app.services.editing import ALL_SCOPES
 from app.services.importer import ImportError_, import_data
 from app.services.news import NewsSyncError, sync_news
@@ -31,7 +32,8 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     commands.add_parser(
-        "sync-news", help="mirror the official news, Starsea Call dates and official X posts"
+        "sync-news",
+        help="mirror the official news, Starsea Call dates, official X posts and new redeem codes",
     )
 
     bot = commands.add_parser("create-bot", help="create a bot account and print its API key")
@@ -69,6 +71,7 @@ def main(argv: list[str] | None = None) -> int:
                 ("news", "News", sync_news, NewsSyncError),
                 ("poolDates", "Starsea Call dates", sync_pool_dates, PoolDatesError),
                 ("posts", "Official posts", sync_posts, SocialSyncError),
+                ("codes", "Redeem codes", sync_codes, CodesSyncError),
             )
             reports = {}
             for key, label, sync, error in sources:
@@ -79,6 +82,11 @@ def main(argv: list[str] | None = None) -> int:
                     print(f"{label} sync failed, nothing written: {exc}", file=sys.stderr)
                 else:
                     session.commit()
+            message = notify.code_feed_message(
+                reports.get("codes") or {}, get_settings().frontend_url
+            )
+            if message:
+                notify.send(message)
             try:
                 reports["search"] = indexnow.submit_changes(session)
             except httpx.HTTPError as exc:

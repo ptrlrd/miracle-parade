@@ -128,6 +128,8 @@ services:
       MP_COOKIE_SECURE: "true"
       MP_DATABASE_URL: postgresql+psycopg://mp:${MP_DB_PASSWORD}@db:5432/miracleparade
       MP_SECRET_KEY: ${MP_SECRET_KEY}
+      MP_FRONTEND_URL: https://miracleparade.com
+      MP_DISCORD_REVIEW_WEBHOOK_URL: ${MP_DISCORD_REVIEW_WEBHOOK_URL:-}
     command: sh -c "while true; do python -m app.cli sync-news || true; sleep 1800; done"
     depends_on:
       backend:

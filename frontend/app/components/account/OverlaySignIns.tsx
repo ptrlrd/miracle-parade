@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/app/components/ui";
 import { editorApi } from "@/lib/editor-api";
+import { SettingRow } from "./SettingRow";
 
 export function OverlaySignIns() {
   const t = useTranslations("account.overlay");
@@ -40,25 +41,25 @@ export function OverlaySignIns() {
   };
 
   return (
-    <section className="flex max-w-measure flex-col items-start gap-2.5">
-      <h2>{t("title")}</h2>
-      <p>{t("lead")}</p>
-      <p className="font-bold">{t("count", { count: active })}</p>
+    <SettingRow
+      label={t("title")}
+      description={
+        <>
+          <p>{t("lead")}</p>
+          <p className="mt-1 font-bold text-ink">{t("count", { count: active })}</p>
+          {problem && (
+            <p role="alert" className="mt-1 font-bold text-danger">
+              {t("failed")}
+            </p>
+          )}
+        </>
+      }
+    >
       {active > 0 && (
-        <Button
-          variant="secondary"
-          size="sm"
-          disabled={busy}
-          onClick={() => void revoke()}
-        >
+        <Button variant="secondary" size="sm" disabled={busy} onClick={() => void revoke()}>
           {t("revoke")}
         </Button>
       )}
-      {problem && (
-        <p role="alert" className="font-bold text-danger">
-          {t("failed")}
-        </p>
-      )}
-    </section>
+    </SettingRow>
   );
 }

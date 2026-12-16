@@ -71,10 +71,9 @@
     "progressPercent": "{percent}%",
     "tabsLabel": "계정 섹션",
     "tabs": {
+      "profile": "프로필",
       "collection": "수집",
-      "planet": "내 플래닛",
-      "character": "내 캐릭터",
-      "account": "계정",
+      "settings": "설정",
       "code-reports": "코드 신고"
     },
     "collectionLead": "사이트에 실린 전체 항목 중 발견으로 표시한 것입니다. 섹션을 누르면 그 안에서 발견한 것을 볼 수 있어요.",
@@ -125,7 +124,29 @@
     },
     "trackPromptTitle": "로그인하고 기록하기",
     "trackPromptBody": "발견 표시와 내 플래닛은 계정에 저장되어 로그인한 모든 기기에서 볼 수 있습니다.",
-    "notNow": "나중에"
+    "notNow": "나중에",
+    "loading": "계정을 여는 중…",
+    "adminLink": "관리",
+    "settings": {
+      "preferences": "환경설정",
+      "signInGroup": "로그인",
+      "privacyGroup": "데이터와 개인정보",
+      "languageLead": "사이트의 모든 페이지에서 쓰는 언어입니다.",
+      "themeLead": "이 브라우저에 저장됩니다. 고르기 전까지는 기기 설정을 따릅니다.",
+      "accountTitle": "Discord 계정",
+      "signOutLead": "이 브라우저에서 로그아웃합니다. 저장한 내용은 계정에 남습니다.",
+      "dataTitle": "저장하는 정보",
+      "privacyLink": "개인정보 페이지 읽기",
+      "removalLink": "Discord에서 요청하기"
+    },
+    "adminPage": {
+      "title": "관리",
+      "lead": "사이트 수치, 신고, 기록. 관리자만 이 페이지를 열 수 있습니다.",
+      "tabsLabel": "관리 메뉴",
+      "notAdmin": "이 페이지는 관리자 전용입니다. 나머지 기능은 계정 페이지에 있습니다.",
+      "signIn": "관리자 계정으로 로그인하면 이 페이지를 열 수 있습니다.",
+      "back": "계정으로 돌아가기"
+    }
   },
   "news": {
     "lead": "쁘띠플래닛의 모든 공식 공지를 최신순으로 모았습니다. 공지마다 공식 게시물 링크가 있고, 직접 쓴 짧은 요약이 붙은 것도 많아요.",
@@ -2015,29 +2036,253 @@
   },
   "studio": {
     "title": "의상 스튜디오",
-    "pageTitle": "의상 스튜디오: 의상과 의상 세트를 3D로 입어 보기",
-    "lead": "위키에 있는 어떤 의상이든 캐릭터에게 입히고 3D로 돌려 보세요. 하나씩 고르거나 한 번의 탭으로 의상 세트 전체를 입힐 수 있습니다. 주소 표시줄의 링크에 항상 현재 모습이 담겨 있어 그대로 공유할 수 있어요.",
+    "pageTitle": "의상 스튜디오: 내 캐릭터를 3D로 꾸미기",
+    "lead": "위키에 있는 모든 의상 세트와 의상으로 캐릭터를 3D로 꾸미고, 포즈를 정한 다음 모습을 저장하거나 이미지로 공유해 보세요.",
     "stageLabel": "선택한 의상을 입은 내 캐릭터",
-    "sets": "의상 세트",
-    "setsHint": "세트를 누르면 구성품을 모두 입습니다.",
-    "moreSets": "{count}개 더 보기",
-    "fewerSets": "간략히 보기",
-    "pieces": "구성품",
     "none": "없음",
-    "wearing": "지금 입은 것",
     "takeOff": "{name} 벗기",
-    "reset": "초기화",
-    "copyLink": "링크 복사",
     "copied": "링크를 복사했습니다",
-    "useMine": "내 캐릭터 사용",
     "makeMine": "내 캐릭터 설정",
     "seeSet": "이 세트를 캐릭터에 입혀 보기",
     "onCharacter": "캐릭터에 입히기",
-    "look": "외형",
     "tryOn": "입어 보기",
     "tryOnSaved": "저장한 캐릭터에 입혀 보여 줍니다.",
     "tryOnDefault": "게임 기본 캐릭터에 입혀 보여 줍니다.",
-    "openStudio": "코디 스튜디오에서 열기"
+    "openStudio": "코디 스튜디오에서 열기",
+    "tabs": {
+      "label": "의상 보관함",
+      "outfits": "세트",
+      "clothing": "의상",
+      "appearance": "헤어&메이크업"
+    },
+    "slots": {
+      "hair": "헤어스타일",
+      "eyes": "눈",
+      "eyebrows": "눈썹",
+      "dress": "점프수트",
+      "top": "상의",
+      "bottom": "하의",
+      "socks": "양말",
+      "shoes": "신발",
+      "hat": "머리 장식",
+      "eyewear": "눈 장식",
+      "mouth": "입가 장식",
+      "earrings": "귀 액세서리",
+      "gloves": "손 장식",
+      "back": "등 장식",
+      "handheld": "손 액세서리"
+    },
+    "appearance": {
+      "label": "헤어&메이크업",
+      "hair": "헤어",
+      "eyes": "눈",
+      "brows": "눈썹 모양",
+      "skin": "피부색",
+      "hairColor": "헤어 컬러",
+      "eyeColor": "눈동자 색"
+    },
+    "swatches": {
+      "skin": {
+        "1": "밝은 톤",
+        "2": "발그레한 톤",
+        "3": "구릿빛",
+        "4": "어두운 톤"
+      },
+      "hair": {
+        "1": "블랙",
+        "2": "브라운",
+        "3": "블론드",
+        "4": "레드",
+        "5": "크림",
+        "6": "틸",
+        "277": "무지갯빛"
+      },
+      "eye": {
+        "1": "브라운",
+        "2": "앰버",
+        "3": "그린",
+        "4": "블루",
+        "5": "오렌지",
+        "6": "레드",
+        "7": "핑크",
+        "8": "차콜",
+        "9": "퍼플",
+        "10": "라임",
+        "11": "그레이",
+        "12": "플럼"
+      }
+    },
+    "search": {
+      "label": "세트와 의상 검색",
+      "placeholder": "이름이나 ID로 검색",
+      "results": "{count, plural, =0 {일치하는 항목 없음} other {#개 일치}}",
+      "clear": "검색 지우기",
+      "emptyHint": "더 짧은 이름이나 다른 표기, 또는 아이템 위키 페이지의 번호로 검색해 보세요.",
+      "sets": "의상 세트"
+    },
+    "sort": {
+      "label": "정렬",
+      "game": "게임 순서",
+      "name": "이름순",
+      "worn": "착용 중 먼저"
+    },
+    "count": {
+      "sets": "{count, plural, other {세트 #개}}",
+      "items": "{count, plural, other {아이템 #개}}"
+    },
+    "showMore": "{count}개 더 보기",
+    "pieceCount": "{count, plural, other {#벌}}",
+    "unnamed": "{slot} {id}",
+    "customLook": "나만의 스타일",
+    "ownColorName": "직접 고른 색",
+    "details": {
+      "open": "상세 정보",
+      "openFor": "{name} 상세 정보",
+      "title": "상세 정보",
+      "tryOn": "입어 보기",
+      "wearing": "착용 중",
+      "wiki": "위키 페이지: 얻는 방법과 가격",
+      "setPage": "세트 위키 페이지 열기",
+      "idLine": "{slot} · {id}",
+      "replaces": "대체 부위: {slots}",
+      "showOff": "자랑하기",
+      "pieces": "이 세트의 아이템",
+      "close": "닫기",
+      "idShort": "ID {id}"
+    },
+    "toolbar": {
+      "label": "코디 도구",
+      "random": "무작위 세트",
+      "undo": "실행 취소",
+      "redo": "다시 실행",
+      "reset": "의상 초기화",
+      "saved": "{count, plural, =0 {저장한 스타일} other {저장한 스타일 #개}}"
+    },
+    "actions": {
+      "label": "포즈",
+      "groups": {
+        "idle": "서 있기",
+        "display": "자랑하기",
+        "greet": "인사",
+        "emote": "감정 표현",
+        "dance": "춤추기",
+        "rest": "휴식"
+      },
+      "unavailable": "포즈를 불러오지 못해서 캐릭터가 잠시 서 있어요."
+    },
+    "view": {
+      "label": "보기",
+      "closeUp": "클로즈업",
+      "fullBody": "전신",
+      "resetView": "보기 초기화",
+      "autoRotate": "천천히 돌리기",
+      "zoomIn": "확대",
+      "zoomOut": "축소",
+      "backdrop": "배경: {name}",
+      "settings": "설정"
+    },
+    "backdrops": {
+      "glow": "청록빛",
+      "meadow": "초원",
+      "night": "밤하늘",
+      "paper": "연한 종이"
+    },
+    "settings": {
+      "title": "스튜디오 설정",
+      "open": "설정",
+      "quality": "미리보기 화질",
+      "qualityHint": "라이트는 오래된 휴대폰에서도 가볍고, HD가 가장 선명합니다.",
+      "auto": "자동",
+      "hd": "HD",
+      "lite": "라이트",
+      "setFeatures": "세트를 입어 볼 때",
+      "setFeaturesSet": "세트의 헤어와 눈 사용",
+      "setFeaturesMine": "내 것 유지"
+    },
+    "loading": "스튜디오를 여는 중…",
+    "wearingCount": "{count, plural, other {착용 중 #}}",
+    "wearingTitle": "착용 중인 아이템",
+    "change": "{slot} 바꾸기",
+    "changeShort": "바꾸기",
+    "resetOutfit": "의상 초기화",
+    "draft": {
+      "discard": "변경 취소",
+      "apply": "내 캐릭터로 설정",
+      "applyShort": "적용",
+      "applied": "이제 이 모습이 내 캐릭터예요. 세트 페이지와 계정에 표시됩니다."
+    },
+    "save": {
+      "button": "스타일 저장",
+      "title": "이 스타일 저장",
+      "name": "이름",
+      "submit": "저장",
+      "cancel": "취소",
+      "done": "스타일을 저장했습니다",
+      "quotaFull": "이 사이트에 쓸 수 있는 브라우저 저장 공간이 가득 차서 저장하지 못했습니다. 저장한 스타일을 하나 지우고 다시 시도해 주세요."
+    },
+    "savedLooks": {
+      "title": "저장한 스타일",
+      "empty": "저장한 스타일이 여기에 표시됩니다. 이 기기의 이 브라우저에만 보관돼요.",
+      "load": "입기",
+      "rename": "이름 바꾸기",
+      "renameSubmit": "이름 저장",
+      "remove": "삭제",
+      "removeNamed": "{name} 삭제",
+      "removed": "‘{name}’을(를) 삭제했습니다.",
+      "undoRemove": "실행 취소"
+    },
+    "share": {
+      "button": "공유",
+      "header": "내 3D 스타일 공유",
+      "title": "이 스타일 공유",
+      "making": "카드를 그리는 중…",
+      "cardAlt": "{name} 공유 카드",
+      "copyImage": "이미지 복사",
+      "imageCopied": "이미지를 복사했습니다",
+      "pasteTip": "게시물이나 채팅에 붙여 넣으세요.",
+      "download": "PNG 다운로드",
+      "x": "X",
+      "facebook": "Facebook",
+      "reddit": "Reddit",
+      "bluesky": "Bluesky",
+      "discord": "Discord용 텍스트 복사",
+      "textCopied": "텍스트를 복사했습니다",
+      "copyLink": "링크 복사",
+      "apps": "앱으로 공유",
+      "postLabel": "게시물 미리보기",
+      "post": "Miracle Parade 의상 스튜디오에서 만든 내 “{name}” 코디({count, plural, other {#벌}})를 구경해 보세요! #PetitPlanet {url}",
+      "redditTitle": "Petit Planet 의상 스튜디오에서 만든 내 “{name}” 코디",
+      "includesCharacter": "링크에는 캐릭터의 헤어, 눈, 색까지 스타일 전체가 담겨 있어요.",
+      "cardPieces": "{count, plural, other {#벌}}",
+      "postTo": "게시하기",
+      "textFailed": "복사하지 못했습니다. 게시물 문구를 선택해 직접 복사해 주세요.",
+      "linkFailed": "링크를 복사하지 못했습니다. 주소창에 같은 링크가 있습니다.",
+      "imageFailed": "이미지를 복사하지 못했습니다. 대신 PNG 다운로드를 사용해 주세요.",
+      "appsFailed": "공유 창이 열리지 않았습니다. 대신 링크를 복사해 주세요."
+    },
+    "a11y": {
+      "stage": "{name}: {pieces}. {action}",
+      "nowWearing": "{name} 착용",
+      "tookOff": "{name} 벗음",
+      "undid": "마지막 변경을 취소했습니다",
+      "redid": "변경을 다시 실행했습니다",
+      "keys": "드래그하거나 화살표 키로 돌리고, 더하기와 빼기로 확대·축소하며, 0으로 보기를 초기화합니다.",
+      "discarded": "변경 사항을 취소했습니다"
+    },
+    "seo": {
+      "heading": "Petit Planet 캐릭터를 3D로 꾸며 보세요",
+      "intro": "스튜디오에는 위키에 있는 의상 {pieces}벌과 의상 세트 {sets}개가 있습니다. 세트 전체를 한 번에 입혀 보거나 하나씩 조합하고, 헤어와 눈, 피부색을 바꾸고 포즈를 골라 보세요. 마음에 드는 스타일은 이 기기에 저장하거나, 같은 스타일이 열리는 링크와 함께 이미지 카드로 공유할 수 있어요.",
+      "clothingLink": "모든 의상 보기",
+      "setsLink": "모든 의상 세트 보기",
+      "faqHeading": "자주 묻는 질문",
+      "q1": "이 코디를 내 캐릭터에 쓸 수 있나요?",
+      "a1": "“내 캐릭터로 설정”을 누르면 스타일이 이 브라우저에 저장됩니다. 그러면 세트 페이지와 계정 페이지에서 기본 캐릭터 대신 이 캐릭터에 의상을 입혀 보여 줍니다.",
+      "q2": "상의나 하의가 왜 사라졌나요?",
+      "a2": "어떤 아이템은 여러 부위를 차지합니다. 점프수트는 상의와 하의를 모두 대체하므로 입으면 나머지 둘이 벗겨지고, 상의를 다시 입으면 스튜디오가 기억하고 있는 경우 이전 하의도 돌아옵니다.",
+      "q3": "스타일은 어떻게 공유하나요?",
+      "a3": "“공유”를 누르면 스타일과 이름, 아이템이 담긴 이미지 카드가 만들어집니다. 이미지나 링크를 복사하거나 X, Facebook, Reddit, Bluesky에 바로 게시하세요. 링크를 열면 누구나 같은 의상, 색, 포즈를 볼 수 있습니다."
+    },
+    "badLink": "링크 일부가 스튜디오에 없어서 빼고 열었습니다."
   },
   "look": {
     "skin": "피부색",

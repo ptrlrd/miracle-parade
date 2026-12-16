@@ -71,10 +71,9 @@
     "progressPercent": "{percent}%",
     "tabsLabel": "Sezioni dell'account",
     "tabs": {
+      "profile": "Profilo",
       "collection": "Collezione",
-      "planet": "Il mio pianeta",
-      "character": "Il mio personaggio",
-      "account": "Account",
+      "settings": "Impostazioni",
       "code-reports": "Codici segnalati"
     },
     "collectionLead": "Tutto ciò che hai segnato come trovato, sul totale di ciò che è elencato nel sito. Tocca una sezione per vedere cosa hai trovato lì.",
@@ -125,7 +124,29 @@
     },
     "trackPromptTitle": "Accedi per tenerne traccia",
     "trackPromptBody": "I segni di trovato e il tuo pianeta vengono salvati nel tuo account e ti seguono su ogni dispositivo.",
-    "notNow": "Non ora"
+    "notNow": "Non ora",
+    "loading": "Apertura del tuo account…",
+    "adminLink": "Admin",
+    "settings": {
+      "preferences": "Preferenze",
+      "signInGroup": "Accesso",
+      "privacyGroup": "Dati e privacy",
+      "languageLead": "La lingua del sito in tutte le pagine.",
+      "themeLead": "Salvato in questo browser. Finché non scegli, il sito segue il tuo dispositivo.",
+      "accountTitle": "Account Discord",
+      "signOutLead": "Esci da questo browser. Tutto ciò che hai salvato resta nel tuo account.",
+      "dataTitle": "Cosa conserviamo",
+      "privacyLink": "Leggi la pagina sulla privacy",
+      "removalLink": "Chiedi su Discord"
+    },
+    "adminPage": {
+      "title": "Admin",
+      "lead": "Numeri del sito, segnalazioni e registri. Solo gli admin possono aprire questa pagina.",
+      "tabsLabel": "Sezioni admin",
+      "notAdmin": "Questa pagina è solo per gli admin. Tutto il resto è nella pagina del tuo account.",
+      "signIn": "Accedi con un account admin per aprire questa pagina.",
+      "back": "Torna al tuo account"
+    }
   },
   "news": {
     "lead": "Tutti gli annunci ufficiali di Petit Planet, dal più recente, ciascuno con il link al post ufficiale. Molti hanno anche un nostro breve riassunto.",
@@ -2015,29 +2036,253 @@
   },
   "studio": {
     "title": "Studio dei completi",
-    "pageTitle": "Studio dei completi: prova capi e completi in 3D",
-    "lead": "Vesti un personaggio con qualsiasi capo della wiki e ruotalo in 3D. Scegli un pezzo alla volta o indossa un intero completo con un tocco. Il link nella barra degli indirizzi contiene sempre l'aspetto attuale, così puoi condividerlo.",
+    "pageTitle": "Studio dei completi: vesti il tuo personaggio in 3D",
+    "lead": "Vesti un personaggio in 3D con ogni set di abiti e ogni capo della wiki, scegli una posa, poi salva il look o condividilo come immagine.",
     "stageLabel": "Il tuo personaggio con il completo scelto",
-    "sets": "Completi",
-    "setsHint": "Tocca un completo per indossarne tutti i pezzi.",
-    "moreSets": "Mostra altri {count}",
-    "fewerSets": "Mostra meno",
-    "pieces": "Pezzi",
     "none": "Nessuno",
-    "wearing": "Indossi ora",
     "takeOff": "Togli {name}",
-    "reset": "Ripristina",
-    "copyLink": "Copia il link",
     "copied": "Link copiato",
-    "useMine": "Usa il mio personaggio",
     "makeMine": "Configura il mio personaggio",
     "seeSet": "Vedi questo set sul personaggio",
     "onCharacter": "Sul personaggio",
-    "look": "Aspetto",
     "tryOn": "Provalo",
     "tryOnSaved": "Mostrato sul tuo personaggio salvato.",
     "tryOnDefault": "Mostrato sul personaggio iniziale del gioco.",
-    "openStudio": "Apri nello studio outfit"
+    "openStudio": "Apri nello studio outfit",
+    "tabs": {
+      "label": "Guardaroba",
+      "outfits": "Completi",
+      "clothing": "Abbigliamento",
+      "appearance": "Trucco e acconciature"
+    },
+    "slots": {
+      "hair": "Acconciature",
+      "eyes": "Occhi",
+      "eyebrows": "Sopracciglia",
+      "dress": "Vestiti interi",
+      "top": "Indumenti superiori",
+      "bottom": "Indumenti inferiori",
+      "socks": "Calzini",
+      "shoes": "Calzature",
+      "hat": "Copricapi",
+      "eyewear": "Occhiali",
+      "mouth": "Accessori bocca",
+      "earrings": "Accessori orecchie",
+      "gloves": "Accessori mano",
+      "back": "Accessori schiena",
+      "handheld": "Accessori da tenere in mano"
+    },
+    "appearance": {
+      "label": "Trucco e acconciature",
+      "hair": "Acconciatura",
+      "eyes": "Occhi",
+      "brows": "Forma sopracciglia",
+      "skin": "Tonalità della pelle",
+      "hairColor": "Colore dei capelli",
+      "eyeColor": "Colore degli occhi"
+    },
+    "swatches": {
+      "skin": {
+        "1": "Chiara",
+        "2": "Rosata",
+        "3": "Abbronzata",
+        "4": "Scura"
+      },
+      "hair": {
+        "1": "Nero",
+        "2": "Castano",
+        "3": "Biondo",
+        "4": "Rosso",
+        "5": "Crema",
+        "6": "Verde acqua",
+        "277": "Iridescente"
+      },
+      "eye": {
+        "1": "Marrone",
+        "2": "Ambra",
+        "3": "Verde",
+        "4": "Azzurro",
+        "5": "Arancione",
+        "6": "Rosso",
+        "7": "Rosa",
+        "8": "Antracite",
+        "9": "Viola",
+        "10": "Lime",
+        "11": "Grigio",
+        "12": "Prugna"
+      }
+    },
+    "search": {
+      "label": "Cerca set e capi",
+      "placeholder": "Cerca per nome o ID",
+      "results": "{count, plural, =0 {Nessun risultato} one {# risultato} other {# risultati}}",
+      "clear": "Cancella ricerca",
+      "emptyHint": "Prova un nome più corto, un'altra grafia o il numero indicato nella pagina wiki di un capo.",
+      "sets": "Set di abiti"
+    },
+    "sort": {
+      "label": "Ordina",
+      "game": "Ordine del gioco",
+      "name": "Nome A–Z",
+      "worn": "Indossati prima"
+    },
+    "count": {
+      "sets": "{count, plural, one {# set} other {# set}}",
+      "items": "{count, plural, one {# oggetto} other {# oggetti}}"
+    },
+    "showMore": "Mostra altri {count}",
+    "pieceCount": "{count, plural, one {# capo} other {# capi}}",
+    "unnamed": "{slot} {id}",
+    "customLook": "Look personalizzato",
+    "ownColorName": "Colore personalizzato",
+    "details": {
+      "open": "Dettagli",
+      "openFor": "Dettagli di {name}",
+      "title": "Dettagli",
+      "tryOn": "Provalo",
+      "wearing": "Lo stai indossando",
+      "wiki": "Pagina wiki: dove trovarlo e prezzo",
+      "setPage": "Apri la pagina wiki del set",
+      "idLine": "{slot} · {id}",
+      "replaces": "Sostituisce: {slots}",
+      "showOff": "Mettiti in mostra",
+      "pieces": "Capi di questo set",
+      "close": "Chiudi",
+      "idShort": "ID {id}"
+    },
+    "toolbar": {
+      "label": "Strumenti look",
+      "random": "Set casuale",
+      "undo": "Annulla",
+      "redo": "Ripeti",
+      "reset": "Reimposta completo",
+      "saved": "{count, plural, =0 {Look salvati} one {# look salvato} other {# look salvati}}"
+    },
+    "actions": {
+      "label": "Posa",
+      "groups": {
+        "idle": "In piedi",
+        "display": "In mostra",
+        "greet": "Saluti",
+        "emote": "Emote",
+        "dance": "Danza",
+        "rest": "Riposo"
+      },
+      "unavailable": "Non è stato possibile caricare quella posa, quindi per ora il tuo personaggio resta in piedi."
+    },
+    "view": {
+      "label": "Vista",
+      "closeUp": "Primo piano",
+      "fullBody": "Figura intera",
+      "resetView": "Reimposta vista",
+      "autoRotate": "Ruota lentamente",
+      "zoomIn": "Ingrandisci",
+      "zoomOut": "Riduci",
+      "backdrop": "Sfondo: {name}",
+      "settings": "Impostazioni"
+    },
+    "backdrops": {
+      "glow": "Bagliore turchese",
+      "meadow": "Prato",
+      "night": "Cielo notturno",
+      "paper": "Carta chiara"
+    },
+    "settings": {
+      "title": "Impostazioni dello studio",
+      "open": "Impostazioni",
+      "quality": "Qualità dell'anteprima",
+      "qualityHint": "Leggera pesa meno sui telefoni datati; HD è la più nitida.",
+      "auto": "Auto",
+      "hd": "HD",
+      "lite": "Leggera",
+      "setFeatures": "Quando provi un set",
+      "setFeaturesSet": "Usa capelli e occhi del set",
+      "setFeaturesMine": "Mantieni i miei"
+    },
+    "loading": "Apertura dello studio…",
+    "wearingCount": "{count, plural, one {# indossato} other {# indossati}}",
+    "wearingTitle": "Cosa indossi",
+    "change": "Cambia {slot}",
+    "changeShort": "Cambia",
+    "resetOutfit": "Reimposta completo",
+    "draft": {
+      "discard": "Scarta modifiche",
+      "apply": "Rendilo il mio personaggio",
+      "applyShort": "Applica",
+      "applied": "Ora questo è il tuo personaggio. Compare nelle pagine dei set e nel tuo account."
+    },
+    "save": {
+      "button": "Salva look",
+      "title": "Salva questo look",
+      "name": "Nome",
+      "submit": "Salva",
+      "cancel": "Annulla",
+      "done": "Look salvato",
+      "quotaFull": "Lo spazio del browser per questo sito è pieno, quindi il look non è stato salvato. Rimuovi un look salvato e riprova."
+    },
+    "savedLooks": {
+      "title": "Look salvati",
+      "empty": "I look che salvi compaiono qui. Restano in questo browser, su questo dispositivo.",
+      "load": "Indossa",
+      "rename": "Rinomina",
+      "renameSubmit": "Salva nome",
+      "remove": "Rimuovi",
+      "removeNamed": "Rimuovi {name}",
+      "removed": "«{name}» rimosso.",
+      "undoRemove": "Annulla"
+    },
+    "share": {
+      "button": "Condividi",
+      "header": "Condividi il mio look 3D",
+      "title": "Condividi questo look",
+      "making": "Sto disegnando la tua scheda…",
+      "cardAlt": "Scheda di condivisione di {name}",
+      "copyImage": "Copia immagine",
+      "imageCopied": "Immagine copiata",
+      "pasteTip": "Incollala in un post o in una chat.",
+      "download": "Scarica PNG",
+      "x": "X",
+      "facebook": "Facebook",
+      "reddit": "Reddit",
+      "bluesky": "Bluesky",
+      "discord": "Copia testo per Discord",
+      "textCopied": "Testo copiato",
+      "copyLink": "Copia link",
+      "apps": "Condividi con le app",
+      "postLabel": "Anteprima del post",
+      "post": "Guardate il mio completo “{name}” ({count, plural, one {# capo} other {# capi}}) nello studio dei completi di Miracle Parade! #PetitPlanet {url}",
+      "redditTitle": "Il mio completo “{name}” nello studio dei completi di Petit Planet",
+      "includesCharacter": "Il link contiene tutto il look, compresi capelli, occhi e colori del tuo personaggio.",
+      "cardPieces": "{count, plural, one {# capo} other {# capi}}",
+      "postTo": "Pubblica",
+      "textFailed": "Impossibile copiare. Seleziona il testo del post e copialo tu.",
+      "linkFailed": "Impossibile copiare il link. Nella barra degli indirizzi c'è lo stesso link.",
+      "imageFailed": "Impossibile copiare l'immagine. Usa invece «Scarica PNG».",
+      "appsFailed": "La condivisione non si è aperta. Copia invece il link."
+    },
+    "a11y": {
+      "stage": "{name}: {pieces}. {action}",
+      "nowWearing": "Ora indossi {name}",
+      "tookOff": "Tolto {name}",
+      "undid": "Ultima modifica annullata",
+      "redid": "Modifica ripetuta",
+      "keys": "Trascina o usa le frecce per ruotare, più e meno per lo zoom e 0 per reimpostare la vista.",
+      "discarded": "Modifiche scartate"
+    },
+    "seo": {
+      "heading": "Vesti il tuo personaggio di Petit Planet in 3D",
+      "intro": "Lo studio raccoglie {pieces} capi d'abbigliamento e {sets} set di abiti della wiki. Prova un set intero con un tocco o abbina i capi uno alla volta, cambia capelli, occhi e tonalità della pelle e scegli una posa. Salva sul dispositivo i look che ti piacciono, o condividi una scheda illustrata con un link che apre lo stesso look.",
+      "clothingLink": "Sfoglia tutto l'abbigliamento",
+      "setsLink": "Sfoglia tutti i set di abiti",
+      "faqHeading": "Domande",
+      "q1": "Posso usare il completo sul mio personaggio?",
+      "a1": "Premi “Rendilo il mio personaggio” e il look resta salvato in questo browser. Da quel momento le pagine dei set e la pagina del tuo account mostrano i capi su quel personaggio invece che su quello iniziale.",
+      "q2": "Perché il mio indumento superiore o inferiore è sparito?",
+      "a2": "Alcuni capi occupano più di uno spazio. Un vestito intero sostituisce sia l'indumento superiore sia quello inferiore, quindi indossarlo toglie gli altri due; se rimetti un indumento superiore, torna anche quello inferiore di prima, se lo studio lo ricorda ancora.",
+      "q3": "Come condivido un look?",
+      "a3": "Premi Condividi per creare una scheda illustrata con il tuo look, il suo nome e i suoi capi. Copia l'immagine o il link, oppure pubblicalo direttamente su X, Facebook, Reddit o Bluesky. Il link apre per chiunque lo stesso completo, con gli stessi colori e la stessa posa."
+    },
+    "badLink": "Una parte di quel link non è nello studio, quindi è stata tralasciata."
   },
   "look": {
     "skin": "Tonalità della pelle",

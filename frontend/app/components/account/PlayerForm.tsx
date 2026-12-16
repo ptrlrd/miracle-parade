@@ -52,7 +52,7 @@ export function PlayerForm({ neighbors }: { neighbors: PlanetNeighbor[] }) {
       onSubmit={submit}
       noValidate
       aria-labelledby={`${uid}-title`}
-      className="panel flex w-full max-w-[44rem] flex-col gap-3"
+      className="flex w-full max-w-[44rem] flex-col gap-3"
     >
       <div>
         <h2 id={`${uid}-title`}>{t("title")}</h2>
