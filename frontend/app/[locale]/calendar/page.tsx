@@ -24,6 +24,7 @@ import { TitleMark } from "@/app/components/icons/ArtMark";
 import { SeasonalCreatures, type SeasonalCreature } from "@/app/components/calendar/SeasonalCreatures";
 import { seasonForMonth } from "@/app/components/home/today";
 import { cn } from "@/lib/cn";
+import { SharePage } from "@/app/components/share/SharePage";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations();
@@ -180,7 +181,8 @@ export default async function CalendarPage() {
         <header className="max-w-measure">
           <div className="flex items-center gap-2.5">
             <TitleMark name="calendar" />
-            <h1>{t("nav.calendar")}</h1>
+            <h1 className="min-w-0">{t("nav.calendar")}</h1>
+            <SharePage title={t("nav.calendar")} className="ms-auto shrink-0" />
           </div>
           <p className="mt-3 text-lead">{t("calendar.lead")}</p>
         </header>

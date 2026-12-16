@@ -7,6 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { getArborData } from "@/lib/calculator-data";
 import { pageMetadata } from "@/lib/seo";
 import { TitleMark } from "@/app/components/icons/ArtMark";
+import { SharePage } from "@/app/components/share/SharePage";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("lucaArbor");
@@ -38,7 +39,8 @@ export default async function LucaArborPlannerPage() {
           </p>
           <div className="mt-1 flex items-center gap-2.5">
             <TitleMark name="tree" />
-            <h1>{t("lucaArbor.title")}</h1>
+            <h1 className="min-w-0">{t("lucaArbor.title")}</h1>
+            <SharePage title={t("lucaArbor.title")} className="ms-auto shrink-0" />
           </div>
           <p className="mt-2 max-w-measure text-small sm:text-base">{t("lucaArbor.lead")}</p>
         </header>

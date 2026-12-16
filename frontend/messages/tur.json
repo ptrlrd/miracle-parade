@@ -3532,5 +3532,24 @@
     "failed": "Gönderilemedi. Birazdan tekrar dene.",
     "thanks": "Miracle Parade'i kullandığın için teşekkürler.",
     "thanksBody": "Yanıtların, bir sonra neyi düzeltip ne yapacağımızı doğrudan belirler."
+  },
+  "shareCard": {
+    "tagline": "{game} Wiki",
+    "tool": "Araç",
+    "wiki": "Wiki",
+    "when": "Ne zaman",
+    "ingredients": "Malzemeler",
+    "chefLevel": "Şef Sv. {level}",
+    "priceRange": "{min}–{max} {currency}"
+  },
+  "sharePage": {
+    "button": "Paylaş",
+    "title": "Bu sayfayı paylaş",
+    "copyLink": "Bağlantıyı kopyala",
+    "copied": "Bağlantı kopyalandı",
+    "copyFailed": "Kopyalanamadı. Adres çubuğunda aynı bağlantı var.",
+    "postToX": "X'te paylaş",
+    "more": "Diğer uygulamalar",
+    "post": "{title} #PetitPlanet"
   }
 }

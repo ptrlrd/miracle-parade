@@ -3782,5 +3782,24 @@
     "failed": "Couldn't send it. Try again in a moment.",
     "thanks": "Thanks for using Miracle Parade.",
     "thanksBody": "Your answers go straight into what we fix and build next."
+  },
+  "shareCard": {
+    "tagline": "{game} Wiki",
+    "tool": "Tool",
+    "wiki": "Wiki",
+    "when": "When",
+    "ingredients": "Ingredients",
+    "chefLevel": "Chef Lv. {level}",
+    "priceRange": "{min}–{max} {currency}"
+  },
+  "sharePage": {
+    "button": "Share",
+    "title": "Share this page",
+    "copyLink": "Copy link",
+    "copied": "Link copied",
+    "copyFailed": "Couldn't copy. Your address bar has the same link.",
+    "postToX": "Post to X",
+    "more": "More apps",
+    "post": "{title} #PetitPlanet"
   }
 }

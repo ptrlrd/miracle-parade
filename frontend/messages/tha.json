@@ -3532,5 +3532,24 @@
     "failed": "ส่งไม่สำเร็จ ลองอีกครั้งในอีกสักครู่",
     "thanks": "ขอบคุณที่ใช้ Miracle Parade",
     "thanksBody": "คำตอบของคุณจะนำไปใช้กำหนดสิ่งที่เราจะแก้และสร้างต่อไปโดยตรง"
+  },
+  "shareCard": {
+    "tagline": "วิกิ {game}",
+    "tool": "เครื่องมือ",
+    "wiki": "วิกิ",
+    "when": "ช่วงเวลา",
+    "ingredients": "วัตถุดิบ",
+    "chefLevel": "เชฟ Lv.{level}",
+    "priceRange": "{min}–{max} {currency}"
+  },
+  "sharePage": {
+    "button": "แชร์",
+    "title": "แชร์หน้านี้",
+    "copyLink": "คัดลอกลิงก์",
+    "copied": "คัดลอกลิงก์แล้ว",
+    "copyFailed": "คัดลอกไม่ได้ ลิงก์เดียวกันอยู่ในแถบที่อยู่",
+    "postToX": "โพสต์ลง X",
+    "more": "แอปอื่น",
+    "post": "{title} #PetitPlanet"
   }
 }

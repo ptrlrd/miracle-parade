@@ -3532,5 +3532,24 @@
     "failed": "发送失败。请稍后再试。",
     "thanks": "感谢你使用 Miracle Parade。",
     "thanksBody": "你的回答会直接影响我们接下来要修复和打造的内容。"
+  },
+  "shareCard": {
+    "tagline": "{game} Wiki",
+    "tool": "工具",
+    "wiki": "Wiki",
+    "when": "出没",
+    "ingredients": "食材",
+    "chefLevel": "厨师 Lv.{level}",
+    "priceRange": "{min}–{max} {currency}"
+  },
+  "sharePage": {
+    "button": "分享",
+    "title": "分享此页面",
+    "copyLink": "复制链接",
+    "copied": "链接已复制",
+    "copyFailed": "无法复制。地址栏里是同一个链接。",
+    "postToX": "发布到 X",
+    "more": "更多应用",
+    "post": "{title} #PetitPlanet"
   }
 }

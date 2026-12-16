@@ -7,6 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 import { HERO_TOOLS, TOOL_GROUPS, toolGroup } from "@/lib/tool-links";
 import { PageData } from "@/app/components/server/PageData";
 import { ArtMark, TitleMark } from "@/app/components/icons/ArtMark";
+import { SharePage } from "@/app/components/share/SharePage";
 
 const GROUP_TONE: Record<(typeof TOOL_GROUPS)[number]["key"], LeafTone> = {
   today: "action",
@@ -35,7 +36,8 @@ export default async function ToolsPage() {
         <header>
           <div className="flex items-center gap-2.5">
             <TitleMark name="tools" />
-            <h1>{t("title")}</h1>
+            <h1 className="min-w-0">{t("title")}</h1>
+            <SharePage title={t("title")} className="ms-auto shrink-0" />
           </div>
           <p className="mt-2 max-w-measure text-small sm:text-base">{t("lead")}</p>
         </header>

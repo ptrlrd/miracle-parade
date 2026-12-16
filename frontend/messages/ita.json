@@ -3532,5 +3532,24 @@
     "failed": "Invio non riuscito. Riprova tra un attimo.",
     "thanks": "Grazie per aver usato Miracle Parade.",
     "thanksBody": "Le tue risposte guidano direttamente cosa sistemiamo e costruiamo dopo."
+  },
+  "shareCard": {
+    "tagline": "Wiki di {game}",
+    "tool": "Strumento",
+    "wiki": "Wiki",
+    "when": "Quando",
+    "ingredients": "Ingredienti",
+    "chefLevel": "Chef liv. {level}",
+    "priceRange": "{min}–{max} {currency}"
+  },
+  "sharePage": {
+    "button": "Condividi",
+    "title": "Condividi questa pagina",
+    "copyLink": "Copia link",
+    "copied": "Link copiato",
+    "copyFailed": "Impossibile copiare. La barra degli indirizzi ha lo stesso link.",
+    "postToX": "Pubblica su X",
+    "more": "Altre app",
+    "post": "{title} #PetitPlanet"
   }
 }

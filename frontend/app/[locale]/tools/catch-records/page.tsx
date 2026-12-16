@@ -10,6 +10,7 @@ import { localize } from "@/lib/localize";
 import { artSource } from "@/lib/placeholder-art";
 import { pageMetadata } from "@/lib/seo";
 import { TitleMark } from "@/app/components/icons/ArtMark";
+import { SharePage } from "@/app/components/share/SharePage";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("catchRecords");
@@ -46,7 +47,8 @@ export default async function CatchRecordsPage() {
           </p>
           <div className="mt-1 flex items-center gap-2.5">
             <TitleMark name="trophy" />
-            <h1>{t("catchRecords.title")}</h1>
+            <h1 className="min-w-0">{t("catchRecords.title")}</h1>
+            <SharePage title={t("catchRecords.title")} className="ms-auto shrink-0" />
           </div>
           <p className="mt-2 max-w-measure text-small sm:text-base">{t("catchRecords.lead")}</p>
         </header>

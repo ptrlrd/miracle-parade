@@ -3532,5 +3532,24 @@
     "failed": "Không gửi được. Hãy thử lại sau giây lát.",
     "thanks": "Cảm ơn bạn đã dùng Miracle Parade.",
     "thanksBody": "Câu trả lời của bạn sẽ đi thẳng vào những gì chúng tôi sửa và làm tiếp theo."
+  },
+  "shareCard": {
+    "tagline": "Wiki {game}",
+    "tool": "Công cụ",
+    "wiki": "Wiki",
+    "when": "Khi nào",
+    "ingredients": "Nguyên liệu",
+    "chefLevel": "Đầu bếp Lv.{level}",
+    "priceRange": "{min}–{max} {currency}"
+  },
+  "sharePage": {
+    "button": "Chia sẻ",
+    "title": "Chia sẻ trang này",
+    "copyLink": "Sao chép liên kết",
+    "copied": "Đã sao chép liên kết",
+    "copyFailed": "Không sao chép được. Thanh địa chỉ có cùng liên kết.",
+    "postToX": "Đăng lên X",
+    "more": "Ứng dụng khác",
+    "post": "{title} #PetitPlanet"
   }
 }

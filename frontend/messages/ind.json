@@ -3532,5 +3532,24 @@
     "failed": "Gagal mengirim. Coba lagi sebentar lagi.",
     "thanks": "Terima kasih sudah memakai Miracle Parade.",
     "thanksBody": "Jawabanmu langsung menentukan apa yang kami perbaiki dan buat berikutnya."
+  },
+  "shareCard": {
+    "tagline": "Wiki {game}",
+    "tool": "Alat",
+    "wiki": "Wiki",
+    "when": "Kapan",
+    "ingredients": "Bahan",
+    "chefLevel": "Koki Lv.{level}",
+    "priceRange": "{min}–{max} {currency}"
+  },
+  "sharePage": {
+    "button": "Bagikan",
+    "title": "Bagikan halaman ini",
+    "copyLink": "Salin tautan",
+    "copied": "Tautan disalin",
+    "copyFailed": "Tidak bisa menyalin. Bilah alamat berisi tautan yang sama.",
+    "postToX": "Posting ke X",
+    "more": "Aplikasi lain",
+    "post": "{title} #PetitPlanet"
   }
 }

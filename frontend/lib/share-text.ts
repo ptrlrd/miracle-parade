@@ -47,3 +47,11 @@ export function fileSlug(title: string, fallback = "outfit"): string {
     .replace(/-+$/g, "");
   return slug || fallback;
 }
+
+export function pagePost({ title, url, text }: { title: string; url: string; text: string }): {
+  text: string;
+  x: string;
+} {
+  const body = text.trim() || title.trim();
+  return { text: body, x: shareLinks({ url, text: body, title }).x };
+}

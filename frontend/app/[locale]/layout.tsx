@@ -9,7 +9,7 @@ import AppShell from "@/app/components/shell/AppShell";
 import { HTML_LANG, isLocale, PRERENDERED_LOCALES } from "@/i18n/locales";
 import { messagesFor } from "@/i18n/messages";
 import { clientMessages } from "@/lib/client-messages";
-import { jsonLd, shareImages } from "@/lib/seo";
+import { jsonLd, shareCardImages, shareImages, twitterCard } from "@/lib/seo";
 import { PlanetSync } from "@/app/components/account/PlanetSync";
 import { TrackPrompt } from "@/app/components/account/TrackPrompt";
 import { AskSite } from "@/app/components/shell/AskSite";
@@ -43,14 +43,15 @@ export function generateStaticParams() {
   return PRERENDERED_LOCALES.map((locale) => ({ locale }));
 }
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("site");
+export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
+  const [t, { locale }] = await Promise.all([getTranslations("site"), params]);
+  const images = isLocale(locale) ? shareCardImages(locale, "/", t("name")) : shareImages();
   return {
     metadataBase: new URL(SITE_URL),
     title: { default: `${t("homeTitle")} | ${t("name")}`, template: `%s | ${t("name")}` },
     description: t("description"),
-    openGraph: { type: "website", siteName: t("name"), images: shareImages() },
-    twitter: { card: "summary_large_image" },
+    openGraph: { type: "website", siteName: t("name"), images },
+    twitter: twitterCard(images),
     icons: { icon: SITE_ICON, apple: `${ASSETS_URL}/app-logo-180.png` },
     appleWebApp: { capable: true, title: t("name"), statusBarStyle: "black-translucent" },
   };
