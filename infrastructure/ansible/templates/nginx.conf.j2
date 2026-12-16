@@ -130,6 +130,10 @@ http {
             proxy_pass $mp_backend;
         }
 
+        location = /api/datasets/redeem-codes-feed {
+            return 404;
+        }
+
         location /api/ {
             proxy_pass $mp_frontend;
         }
@@ -187,6 +191,10 @@ http {
 
         location = / {
             return 302 https://miracleparade.com/developers;
+        }
+
+        location = /v1/datasets/redeem-codes-feed {
+            return 404;
         }
 
         location ~ ^/(v1(/|$)|docs$|openapi\.json$) {
