@@ -148,7 +148,7 @@ export const SYSTEMS = [
     tone: "starsea",
     tables: ["weather", "season-of-snowfall"],
     guides: ["current-event-walkthrough"],
-    tools: ["/tools/events"],
+    tools: [],
     sections: ["/calendar"],
   },
   {

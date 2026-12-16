@@ -11,7 +11,7 @@
     "homeTitle": "쁘띠플래닛 위키 겸 데이터베이스"
   },
   "calendar": {
-    "lead": "쁘띠플래닛의 이웃 생일, 계절, 작물 시장 기간, 그리고 특정 시기에만 나타나는 생물을 정리했습니다.",
+    "lead": "쁘띠플래닛의 이벤트, 별바다를 부르는 배 배너, 이웃 생일, 계절, 작물 시장 기간을 하나의 타임라인에 모으고, 내 시간대 기준 카운트다운과 특정 시기에만 나타나는 생물도 정리했습니다.",
     "birthdays": "생일",
     "noBirthdays": "생일 없음",
     "seasons": "계절",
@@ -32,7 +32,8 @@
     "showAll": "{count}개 모두 보기",
     "showFewer": "간략히 보기",
     "birthdayToday": "오늘",
-    "nextBirthday": "다음"
+    "nextBirthday": "다음",
+    "pageTitle": "쁘띠플래닛 캘린더: 이벤트, 생일, 계절, 카운트다운"
   },
   "planet": {
     "setMine": "여기가 내 플래닛이에요",
@@ -564,7 +565,7 @@
       "starsea": "지형, 출현 생물",
       "shops": "판매 품목, 가격, 재화",
       "market": "작물 가격, 상점 상품",
-      "calendar": "생일, 계절",
+      "calendar": "이벤트, 생일, 계절",
       "news": "공식 공지",
       "guides": "시작하기, 팁",
       "tools": "일일 체크리스트, 알림",
@@ -1370,7 +1371,7 @@
       },
       "calendar": {
         "title": "캘린더",
-        "body": "생일, 계절, 시장 기간."
+        "body": "이벤트, 카운트다운, 생일, 계절, 시장 기간."
       },
       "news": {
         "title": "소식",
@@ -1578,13 +1579,9 @@
         "title": "선물 찾기",
         "body": "이웃마다 아주 좋아하는 것, 좋아하는 것, 싫어하는 것."
       },
-      "events": {
-        "title": "이벤트 시계",
-        "body": "일일 초기화와 곧 끝나는 것들까지의 카운트다운."
-      },
       "calendar": {
         "title": "캘린더",
-        "body": "생일, 계절, 시장 기간."
+        "body": "이벤트, 카운트다운, 생일, 계절, 시장 기간."
       },
       "data": {
         "title": "데이터 표",
@@ -1873,9 +1870,6 @@
     "tastesGroup": "취향"
   },
   "events": {
-    "title": "이벤트 시계",
-    "pageTitle": "이벤트 시계: 초기화, 배너, 계절까지의 카운트다운",
-    "lead": "게임에서 시작이나 끝이 알려진 모든 것을, 가까운 순서대로 내 시간대에 맞춰 카운트다운합니다.",
     "loading": "시계를 읽는 중...",
     "listTitle": "다가오는 일정",
     "dailyReset": "일일 초기화",
@@ -1887,7 +1881,8 @@
       "reset": "초기화",
       "event": "이벤트",
       "web": "웹 이벤트",
-      "creation": "창작 이벤트"
+      "creation": "창작 이벤트",
+      "birthday": "생일"
     },
     "phase": {
       "ends": "종료까지",
@@ -1905,9 +1900,6 @@
     "leftMinutes": "{minutes}분",
     "leftNow": "1분 미만",
     "localNote": "시간은 기기의 시간대로 표시됩니다. 초기화, 계절, 시장 기간은 위에서 고른 게임 서버를 따릅니다.",
-    "birthdaysTitle": "앞으로 {days}일 안의 생일",
-    "birthdaysNone": "앞으로 {days}일 안에 생일인 이웃이 없습니다.",
-    "birthdaysAll": "캘린더에서 모든 생일 보기",
     "timelineTitle": "타임라인",
     "today": "오늘",
     "eventsTitle": "이벤트",
@@ -1925,7 +1917,7 @@
     "stageNow": "{stage} · {left}",
     "officialNotice": "공식 공지",
     "eventsNote": "날짜는 게임 시간(UTC+8) 기준이에요. 카운트다운은 내 시계 기준이에요.",
-    "timelineAbout": "HoYoverse 공식 공지의 이벤트, 현재 시즌, 별바다를 부르는 배 배너를 내 시간대로 보여 줘요.",
+    "timelineAbout": "HoYoverse 공식 공지의 이벤트, 별바다를 부르는 배 배너, 계절, 작물 시장 기간, 이웃 생일을 내 시간대로 보여 줘요.",
     "scrollHint": "옆으로 넘겨 더 보세요.",
     "endedList": "종료:"
   },

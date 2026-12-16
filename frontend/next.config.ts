@@ -25,6 +25,12 @@ const nextConfig: NextConfig = {
         destination: "/:locale/market",
         permanent: true,
       },
+      { source: "/tools/events", destination: "/calendar", permanent: true },
+      {
+        source: "/:locale([a-z]{3})/tools/events",
+        destination: "/:locale/calendar",
+        permanent: true,
+      },
     ];
   },
   output: "standalone",

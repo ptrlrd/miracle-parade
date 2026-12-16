@@ -4,8 +4,15 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { getSiteFormatter } from "@/i18n/server-format";
 import { IconTile, LeafHeading } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
-import type { Locale } from "@/i18n/locales";
-import { getCalendar, listEntities } from "@/lib/api";
+import { HTML_LANG, type Locale } from "@/i18n/locales";
+import { getCalendar, getGuide, listEntities, type CalendarData } from "@/lib/api";
+import { BANNER_GUIDE_SLUG, parseBanners } from "@/lib/banners";
+import { getDataTable } from "@/lib/data-tables";
+import type { ClockWindow } from "@/lib/event-clock";
+import { EVENTS_TABLE, readGameEvents } from "@/lib/game-events";
+import { CalendarTimeline } from "@/app/components/calendar/CalendarTimeline";
+import { CalendarEvents } from "@/app/components/calendar/CalendarEvents";
+import { ComingUp } from "@/app/components/calendar/ComingUp";
 import { entityHref } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
 import { artSource } from "@/lib/placeholder-art";
@@ -20,7 +27,7 @@ import { cn } from "@/lib/cn";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations();
-  return pageMetadata("/calendar", { title: t("nav.calendar"), description: t("calendar.lead") });
+  return pageMetadata("/calendar", { title: t("calendar.pageTitle"), description: t("calendar.lead") });
 }
 
 const MONTHS = Array.from({ length: 12 }, (_, i) => i + 1);
@@ -38,12 +45,34 @@ export default async function CalendarPage() {
   const t = await getTranslations();
   const format = await getSiteFormatter();
   const locale = (await getLocale()) as Locale;
-  const [neighbors, critters, calendar, date] = await Promise.all([
+  const [neighbors, critters, calendar, date, bannerGuide, eventsTable] = await Promise.all([
     listEntities("neighbor", { locale }),
     listEntities("critter", { locale }),
     getCalendar(),
     today(),
+    getGuide(BANNER_GUIDE_SLUG),
+    getDataTable(EVENTS_TABLE),
   ]);
+  const banners = parseBanners(bannerGuide?.notes?.eng ?? "");
+  const cropNames = (row: CalendarData["market"][number]) =>
+    [...new Set(row.groups.flatMap((group) => group.crops.map((crop) => localize(crop, locale))))].join(", ");
+  const windows: ClockWindow[] = [
+    ...(calendar?.seasons ?? []).map((row) => ({
+      key: row.start,
+      kind: "season" as const,
+      title: t(`season.${row.season}`),
+      start: row.start,
+      end: row.end,
+    })),
+    ...(calendar?.market ?? []).map((row) => ({
+      key: row.start,
+      kind: "market" as const,
+      title: t("events.marketTitle"),
+      detail: cropNames(row),
+      start: row.start,
+      end: row.end,
+    })),
+  ];
   const now = Date.parse(`${date}T12:00:00Z`);
   const at = (iso: string) => Date.parse(`${iso}Z`);
   const isNow = (row: { start: string; end: string }) => at(row.start) <= now && now <= at(row.end);
@@ -56,6 +85,7 @@ export default async function CalendarPage() {
     </span>
   );
 
+  const gameEvents = readGameEvents(eventsTable, locale);
   const born = (neighbors as Neighbor[])
     .filter((n) => n.birthday.value)
     .sort((a, b) => a.birthday.value!.day - b.birthday.value!.day);
@@ -130,7 +160,7 @@ export default async function CalendarPage() {
                 {day(row.start)} – {day(row.end)}
                 {isNow(row) && nowTag}
               </th>
-              <td>{[...new Set(row.groups.flatMap((g) => g.crops.map((c) => localize(c, locale))))].join(", ")}</td>
+              <td>{cropNames(row)}</td>
             </tr>
           ))}
         </tbody>
@@ -155,7 +185,28 @@ export default async function CalendarPage() {
           <p className="mt-3 text-lead">{t("calendar.lead")}</p>
         </header>
 
-        <section aria-labelledby="birthdays-heading" className="mt-8">
+        <section id="timeline" aria-labelledby="timeline-title" className="mt-8 scroll-mt-24">
+          <CalendarTimeline
+            events={gameEvents}
+            banners={banners}
+            windows={windows}
+            birthdays={born.map((n) => ({
+              slug: n.slug,
+              name: localize(n.name, locale),
+              month: n.birthday.value!.month,
+              day: n.birthday.value!.day,
+            }))}
+            lang={HTML_LANG[locale]}
+          />
+        </section>
+
+        {gameEvents.length > 0 && (
+          <section id="events" aria-labelledby="events-list" className="mt-8 scroll-mt-24">
+            <CalendarEvents events={gameEvents} lang={HTML_LANG[locale]} />
+          </section>
+        )}
+
+        <section id="birthdays" aria-labelledby="birthdays-heading" className="mt-8 scroll-mt-24">
           <LeafHeading
             id="birthdays-heading"
             title={t("calendar.birthdays")}
@@ -205,7 +256,11 @@ export default async function CalendarPage() {
           </ul>
         </section>
 
-        <section aria-labelledby="seasons-heading" className="mt-8">
+        <section id="coming-up" aria-labelledby="clock-list" className="mt-8 scroll-mt-24">
+          <ComingUp banners={banners} windows={windows} />
+        </section>
+
+        <section id="seasons" aria-labelledby="seasons-heading" className="mt-8 scroll-mt-24">
           <LeafHeading
             id="seasons-heading"
             title={t("calendar.seasons")}
@@ -244,7 +299,7 @@ export default async function CalendarPage() {
           )}
         </section>
 
-        <section aria-labelledby="seasonal-heading" className="mt-8">
+        <section id="seasonal" aria-labelledby="seasonal-heading" className="mt-8 scroll-mt-24">
           <LeafHeading
             id="seasonal-heading"
             title={t("calendar.seasonal")}
@@ -257,7 +312,7 @@ export default async function CalendarPage() {
         </section>
 
         {market.length > 0 && (
-          <section aria-labelledby="market-heading" className="mt-8">
+          <section id="market" aria-labelledby="market-heading" className="mt-8 scroll-mt-24">
             <LeafHeading
               id="market-heading"
               title={t("calendar.market")}

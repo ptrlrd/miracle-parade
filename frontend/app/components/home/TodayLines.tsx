@@ -91,7 +91,7 @@ export function ResetLine() {
   const resetHour = useResetHour();
   return (
     <TodayLine
-      href="/tools/events"
+      href="/calendar#coming-up"
       mark={<DrawnMark name="hourglass" />}
       label={hs("resetTitle")}
       value={

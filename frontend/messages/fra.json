@@ -11,7 +11,7 @@
     "homeTitle": "Wiki et base de données de P'tite Planète"
   },
   "calendar": {
-    "lead": "Les anniversaires des voisins, les saisons, les périodes du marché des cultures et les créatures qui n'apparaissent qu'à certains moments de l'année dans P'tite Planète.",
+    "lead": "Tous les événements, bannières de l'Appel stellaire, anniversaires des voisins, saisons et périodes du marché des cultures de P'tite Planète sur une seule frise, avec des comptes à rebours dans ton fuseau horaire et les créatures qui n'apparaissent qu'à certains moments de l'année.",
     "birthdays": "Anniversaires",
     "noBirthdays": "Aucun anniversaire",
     "seasons": "Saisons",
@@ -32,7 +32,8 @@
     "showAll": "Tout afficher ({count})",
     "showFewer": "Afficher moins",
     "birthdayToday": "Aujourd'hui",
-    "nextBirthday": "Le prochain"
+    "nextBirthday": "Le prochain",
+    "pageTitle": "Calendrier de P'tite Planète : événements, anniversaires, saisons et comptes à rebours"
   },
   "planet": {
     "setMine": "C'est ma planète",
@@ -564,7 +565,7 @@
       "starsea": "biomes, apparitions",
       "shops": "articles, prix, monnaies",
       "market": "Prix des cultures, trouvailles",
-      "calendar": "Anniversaires, saisons",
+      "calendar": "Événements, anniversaires, saisons",
       "news": "Annonces officielles",
       "guides": "Bien débuter, astuces",
       "tools": "Suivi quotidien, rappels",
@@ -1370,7 +1371,7 @@
       },
       "calendar": {
         "title": "Calendrier",
-        "body": "Anniversaires, saisons et périodes du marché."
+        "body": "Événements, comptes à rebours, anniversaires, saisons et périodes du marché."
       },
       "news": {
         "title": "Actualités",
@@ -1578,13 +1579,9 @@
         "title": "Guide des cadeaux",
         "body": "Ce que chaque voisin adore, aime et n'aime pas."
       },
-      "events": {
-        "title": "Horloge des événements",
-        "body": "Comptes à rebours jusqu'à la réinitialisation quotidienne et jusqu'aux prochaines fins d'événements."
-      },
       "calendar": {
         "title": "Calendrier",
-        "body": "Anniversaires, saisons et périodes du marché."
+        "body": "Événements, comptes à rebours, anniversaires, saisons et périodes du marché."
       },
       "data": {
         "title": "Tableaux de données",
@@ -1873,9 +1870,6 @@
     "tastesGroup": "Goûts"
   },
   "events": {
-    "title": "Horloge des événements",
-    "pageTitle": "Horloge des événements : comptes à rebours des réinitialisations, bannières et saisons",
-    "lead": "Tout ce qui, dans le jeu, a un début ou une fin connus, du plus proche au plus lointain, décompté dans ton propre fuseau horaire.",
     "loading": "Lecture de ton horloge...",
     "listTitle": "À venir",
     "dailyReset": "Réinitialisation quotidienne",
@@ -1887,7 +1881,8 @@
       "reset": "Réinitialisation",
       "event": "Événement",
       "web": "Événement web",
-      "creation": "Concours de création"
+      "creation": "Concours de création",
+      "birthday": "Anniversaire"
     },
     "phase": {
       "ends": "Se termine dans",
@@ -1905,9 +1900,6 @@
     "leftMinutes": "{minutes} min",
     "leftNow": "Moins d'une minute",
     "localNote": "Les heures sont affichées dans le fuseau horaire de ton appareil. Les réinitialisations, les saisons et les périodes du marché suivent le serveur de jeu que tu choisis ci-dessus.",
-    "birthdaysTitle": "Anniversaires dans les {days} prochains jours",
-    "birthdaysNone": "Aucun voisin ne fête son anniversaire dans les {days} prochains jours.",
-    "birthdaysAll": "Tous les anniversaires dans le calendrier",
     "timelineTitle": "Chronologie",
     "today": "Aujourd'hui",
     "eventsTitle": "Événements",
@@ -1925,7 +1917,7 @@
     "stageNow": "{stage} · {left}",
     "officialNotice": "Annonce officielle",
     "eventsNote": "Les dates sont celles du jeu, en UTC+8. Les comptes à rebours suivent votre horloge.",
-    "timelineAbout": "Les événements des annonces officielles de HoYoverse, la saison en cours et les bannières de l'Appel stellaire, à votre heure.",
+    "timelineAbout": "Les événements des annonces officielles de HoYoverse, les bannières de l'Appel stellaire, les saisons, les périodes du marché des cultures et les anniversaires des voisins, à ton heure.",
     "scrollHint": "Faites défiler sur le côté pour en voir plus.",
     "endedList": "Terminés :"
   },

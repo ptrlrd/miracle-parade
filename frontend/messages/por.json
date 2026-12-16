@@ -11,7 +11,7 @@
     "homeTitle": "Wiki e banco de dados de Petit Planet"
   },
   "calendar": {
-    "lead": "Aniversários dos vizinhos, estações, períodos do mercado de plantações e as criaturas que só aparecem em certas épocas do ano em Petit Planet.",
+    "lead": "Todos os eventos, banners do Chamado do Mar Estelar, aniversários dos vizinhos, estações e períodos do mercado de plantações de Petit Planet em uma só linha do tempo, com contagens regressivas no seu fuso horário e as criaturas que só aparecem em certas épocas do ano.",
     "birthdays": "Aniversários",
     "noBirthdays": "Nenhum aniversário",
     "seasons": "Estações",
@@ -32,7 +32,8 @@
     "showAll": "Mostrar todos os {count}",
     "showFewer": "Mostrar menos",
     "birthdayToday": "Hoje",
-    "nextBirthday": "O próximo"
+    "nextBirthday": "O próximo",
+    "pageTitle": "Calendário de Petit Planet: eventos, aniversários, estações e contagens regressivas"
   },
   "planet": {
     "setMine": "Este é o meu planeta",
@@ -564,7 +565,7 @@
       "starsea": "biomas, aparições",
       "shops": "itens, preços, moedas",
       "market": "Preços de plantações, achados",
-      "calendar": "Aniversários, estações",
+      "calendar": "Eventos, aniversários, estações",
       "news": "Anúncios oficiais",
       "guides": "Primeiros passos, dicas",
       "tools": "Rastreador diário, lembretes",
@@ -1370,7 +1371,7 @@
       },
       "calendar": {
         "title": "Calendário",
-        "body": "Aniversários, estações e períodos do mercado."
+        "body": "Eventos, contagens regressivas, aniversários, estações e períodos do mercado."
       },
       "news": {
         "title": "Notícias",
@@ -1578,13 +1579,9 @@
         "title": "Buscador de presentes",
         "body": "O que cada vizinho adora, curte e não curte."
       },
-      "events": {
-        "title": "Relógio de eventos",
-        "body": "Contagens regressivas para o reinício diário e para o que termina em seguida."
-      },
       "calendar": {
         "title": "Calendário",
-        "body": "Aniversários, estações e períodos do mercado."
+        "body": "Eventos, contagens regressivas, aniversários, estações e períodos do mercado."
       },
       "data": {
         "title": "Tabelas de dados",
@@ -1873,9 +1870,6 @@
     "tastesGroup": "Gostos"
   },
   "events": {
-    "title": "Relógio de eventos",
-    "pageTitle": "Relógio de eventos: contagens regressivas para reinícios, chamados e estações",
-    "lead": "Tudo no jogo que tem início ou fim conhecido, do mais próximo ao mais distante, em contagem regressiva no seu fuso horário.",
     "loading": "Lendo seu relógio...",
     "listTitle": "Em breve",
     "dailyReset": "Reinício diário",
@@ -1887,7 +1881,8 @@
       "reset": "Reinício",
       "event": "Evento",
       "web": "Evento web",
-      "creation": "Evento de criação"
+      "creation": "Evento de criação",
+      "birthday": "Aniversário"
     },
     "phase": {
       "ends": "Termina em",
@@ -1905,9 +1900,6 @@
     "leftMinutes": "{minutes}min",
     "leftNow": "Menos de um minuto",
     "localNote": "Os horários aparecem no fuso horário do seu dispositivo. Reinícios, estações e períodos do mercado seguem o servidor do jogo que você escolher acima.",
-    "birthdaysTitle": "Aniversários nos próximos {days} dias",
-    "birthdaysNone": "Nenhum vizinho faz aniversário nos próximos {days} dias.",
-    "birthdaysAll": "Todos os aniversários no calendário",
     "timelineTitle": "Linha do tempo",
     "today": "Hoje",
     "eventsTitle": "Eventos",
@@ -1925,7 +1917,7 @@
     "stageNow": "{stage} · {left}",
     "officialNotice": "Aviso oficial",
     "eventsNote": "As datas são as do jogo, em UTC+8. As contagens regressivas usam o seu relógio.",
-    "timelineAbout": "Eventos dos avisos oficiais da HoYoverse, a temporada atual e os banners do Chamado do Mar Estelar, no seu fuso horário.",
+    "timelineAbout": "Eventos dos avisos oficiais da HoYoverse, banners do Chamado do Mar Estelar, estações, períodos do mercado de plantações e aniversários dos vizinhos, no seu fuso horário.",
     "scrollHint": "Deslize para o lado para ver mais.",
     "endedList": "Encerrados:"
   },

@@ -11,7 +11,7 @@
     "homeTitle": "星布谷地維基與資料庫"
   },
   "calendar": {
-    "lead": "《星布谷地》的友鄰生日、季節、作物行情時段，以及只在一年中特定時期出現的生物。",
+    "lead": "《星布谷地》的活動、星海喚舟、友鄰生日、季節與作物行情時段都在同一條時間軸上，附上你所在時區的倒數計時，以及只在一年中特定時期出現的生物。",
     "birthdays": "生日",
     "noBirthdays": "沒有生日",
     "seasons": "季節",
@@ -32,7 +32,8 @@
     "showAll": "顯示全部 {count} 個",
     "showFewer": "顯示較少",
     "birthdayToday": "今天",
-    "nextBirthday": "下一個"
+    "nextBirthday": "下一個",
+    "pageTitle": "《星布谷地》行事曆：活動、生日、季節與倒數計時"
   },
   "planet": {
     "setMine": "這是我的星球",
@@ -564,7 +565,7 @@
       "starsea": "環境、出沒生物",
       "shops": "商品、價格、貨幣",
       "market": "作物價格、商店貨品",
-      "calendar": "生日、季節",
+      "calendar": "活動、生日、季節",
       "news": "官方公告",
       "guides": "新手入門、小技巧",
       "tools": "每日追蹤、提醒",
@@ -1370,7 +1371,7 @@
       },
       "calendar": {
         "title": "行事曆",
-        "body": "生日、季節和行情時段。"
+        "body": "活動、倒數計時、生日、季節和行情時段。"
       },
       "news": {
         "title": "消息",
@@ -1578,13 +1579,9 @@
         "title": "禮物查詢",
         "body": "每位友鄰喜愛、有好感和反感的東西。"
       },
-      "events": {
-        "title": "活動時鐘",
-        "body": "每日重置與即將結束項目的倒數計時。"
-      },
       "calendar": {
         "title": "行事曆",
-        "body": "生日、季節和行情時段。"
+        "body": "活動、倒數計時、生日、季節和行情時段。"
       },
       "data": {
         "title": "資料表",
@@ -1873,9 +1870,6 @@
     "tastesGroup": "喜好"
   },
   "events": {
-    "title": "活動時鐘",
-    "pageTitle": "活動時鐘：重置、喚舟與季節的倒數計時",
-    "lead": "遊戲中所有已知開始或結束時間的項目，由近到遠排列，並以你自己的時區倒數。",
     "loading": "正在讀取你的時鐘...",
     "listTitle": "即將到來",
     "dailyReset": "每日重置",
@@ -1887,7 +1881,8 @@
       "reset": "重置",
       "event": "活動",
       "web": "網頁活動",
-      "creation": "創作活動"
+      "creation": "創作活動",
+      "birthday": "生日"
     },
     "phase": {
       "ends": "距離結束",
@@ -1905,9 +1900,6 @@
     "leftMinutes": "{minutes} 分",
     "leftNow": "不到一分鐘",
     "localNote": "時間以你裝置的時區顯示。重置、季節和行情時段則依照你在上方選擇的遊戲伺服器。",
-    "birthdaysTitle": "未來 {days} 天內的生日",
-    "birthdaysNone": "未來 {days} 天內沒有友鄰過生日。",
-    "birthdaysAll": "行事曆上的所有生日",
     "timelineTitle": "時間軸",
     "today": "今天",
     "eventsTitle": "活動",
@@ -1925,7 +1917,7 @@
     "stageNow": "{stage} · {left}",
     "officialNotice": "官方公告",
     "eventsNote": "日期為遊戲時間（UTC+8）。倒數依你的時鐘顯示。",
-    "timelineAbout": "來自 HoYoverse 官方公告的活動、目前季節與星海喚舟，以你的時區顯示。",
+    "timelineAbout": "來自 HoYoverse 官方公告的活動、星海喚舟、季節、作物行情時段與友鄰生日，以你的時區顯示。",
     "scrollHint": "左右滑動查看更多。",
     "endedList": "已結束："
   },

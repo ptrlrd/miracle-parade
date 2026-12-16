@@ -37,7 +37,6 @@ export const STATIC_PATHS = [
   "/tools/catch-now",
   "/tools/flower-breeding",
   "/tools/gifts",
-  "/tools/events",
   "/tools/starsea-voyage",
   "/tools/neighbor-planner",
   "/tools/outfit-studio",
