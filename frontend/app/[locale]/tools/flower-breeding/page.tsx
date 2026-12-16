@@ -4,10 +4,10 @@ import {
   FlowerBreeder,
   type FlowerSpeciesView,
 } from "@/app/components/tools/FlowerBreeder";
-import { LeafHeading } from "@/app/components/ui";
+import { LeafHeading, Markdown } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
-import { resolveRefs } from "@/lib/api";
+import { getGuide, resolveRefs } from "@/lib/api";
 import { backendUrl } from "@/lib/backend";
 import { getDataTable } from "@/lib/data-tables";
 import { entityHref } from "@/lib/entity-links";
@@ -23,6 +23,8 @@ import { SharePage } from "@/app/components/share/SharePage";
 const HOW = ["same", "plant", "water", "helper", "bud", "revert"] as const;
 const QUESTIONS = ["random", "limit", "pairs", "odds"] as const;
 const REF_BATCH = 150;
+const CHEAT_SHEET_SLUG = "flower-breeding-cheat-sheet";
+const CHEAT_SHEET_PATH = `/guides/${CHEAT_SHEET_SLUG}`;
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("flowers");
@@ -53,11 +55,13 @@ function shortName(name: string, species: string): string {
 }
 
 export default async function FlowerBreedingPage() {
-  const [locale, t, table] = await Promise.all([
+  const [locale, t, table, cheatSheet] = await Promise.all([
     getLocale() as Promise<Locale>,
     getTranslations(),
     backendUrl() ? getDataTable("flower-breeding") : null,
+    getGuide(CHEAT_SHEET_SLUG).catch(() => null),
   ]);
+  const cheatSheetText = cheatSheet ? localize(cheatSheet.notes, locale) : "";
   const book = hasBreedingPairs(table) ? readFlowerBreeding(table) : [];
   const entities = await entitiesFor(
     book.flatMap((species) => species.colors.flatMap((color) => color.item.ref ?? [])),
@@ -113,6 +117,23 @@ export default async function FlowerBreedingPage() {
           <FlowerBreeder species={species} />
         ) : (
           <p className="rounded-ctl bg-note px-3.5 py-2.5 font-bold">{t("flowers.noPairs")}</p>
+        )}
+
+        {cheatSheetText && (
+          <section aria-labelledby="flower-cheat-sheet">
+            <LeafHeading
+              id="flower-cheat-sheet"
+              title={t("flowers.cheatSheetTitle")}
+              tone="action"
+              variant="article"
+            />
+            <Markdown className="max-w-[62rem]! [&>p]:max-w-measure [&>ul]:max-w-measure">{cheatSheetText}</Markdown>
+            <p className="mt-4 text-small">
+              <Link href={CHEAT_SHEET_PATH} className="link font-bold">
+                {t("flowers.cheatSheetLink")}
+              </Link>
+            </p>
+          </section>
         )}
 
         <section aria-labelledby="how-breeding-works">
