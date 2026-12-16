@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useCallback, useRef, useState, useSyncExternalStore } from "react";
+import { Suspense, useCallback, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { UserRound } from "lucide-react";
 import { SignInLink } from "@/app/components/account/AccountButton";
@@ -26,7 +26,15 @@ import { ArtMark } from "@/app/components/icons/ArtMark";
 import { useShellStrings } from "./strings";
 
 const APPS = NAV_ITEMS.filter((item) => item.key !== "home");
-const SOCIAL_ICON = { X: XIcon, Instagram: InstagramIcon, TikTok: TikTokIcon, YouTube: YouTubeIcon };
+const SOCIAL_APPS = {
+  X: { icon: XIcon, tile: "bg-social-x text-snow" },
+  Instagram: { icon: InstagramIcon, tile: "bg-(image:--social-instagram) text-snow" },
+  TikTok: { icon: TikTokIcon, tile: "bg-social-tiktok text-snow" },
+  YouTube: { icon: YouTubeIcon, tile: "bg-social-youtube text-snow" },
+};
+const TILE =
+  "flex size-[3.75rem] items-center justify-center rounded-[1.25rem] transition-transform duration-150 group-hover/app:-translate-y-0.5";
+const APP_LINK = "group/app flex flex-col items-center gap-1.5 rounded-ctl text-center";
 const APP_LABEL = "line-clamp-3 max-w-full font-display text-fine leading-tight font-extrabold hyphens-auto [overflow-wrap:anywhere]";
 const PAGES = [
   { key: "about", href: "/about", art: "book", label: "menuAbout" },
@@ -79,6 +87,33 @@ function CommunityApps({ pathname, onOpen }: { pathname: string | null; onOpen: 
   });
 }
 
+function OutsideApp({
+  href,
+  rel = "noopener",
+  label,
+  tile,
+  shade,
+  onOpen,
+  children,
+}: {
+  href: string;
+  rel?: string;
+  label: string;
+  tile: string;
+  shade: string;
+  onOpen: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <li className="min-w-0">
+      <a href={href} target="_blank" rel={rel} onClick={onOpen} className={APP_LINK}>
+        <span className={cn(TILE, shade, tile)}>{children}</span>
+        <span className={APP_LABEL}>{label}</span>
+      </a>
+    </li>
+  );
+}
+
 function Menu({ pathname }: { pathname: string | null }) {
   const t = useTranslations("nav");
   const shell = useTranslations("shell");
@@ -113,8 +148,12 @@ function Menu({ pathname }: { pathname: string | null }) {
         <Icon name="menu" />
       </button>
       {open && (
-        <Modal onClose={close} label={s.menu} className="items-end justify-center p-3 sm:items-center">
-          <div className="on-sheet flex max-h-[92dvh] w-full max-w-[23rem] flex-col rounded-[2.75rem] border-[6px] border-bar bg-sheet px-5 pt-5 pb-4 text-ink shadow-[0_10px_0_var(--edge)]">
+        <Modal
+          onClose={close}
+          label={s.menu}
+          className="items-end justify-center p-3 sm:items-center lg:items-start lg:justify-end lg:p-0"
+        >
+          <div className="on-sheet flex max-h-[92dvh] w-full max-w-[23rem] flex-col rounded-[2.75rem] border-[6px] border-bar bg-sheet px-5 pt-5 pb-4 text-ink shadow-[0_10px_0_var(--edge)] lg:mt-[calc(var(--spacing-header)+0.75rem)] lg:mr-[calc(max(0px,(100vw-80.5rem)/2)+var(--spacing-gutter))] lg:max-h-[calc(100dvh-var(--spacing-header)-2rem)] lg:max-w-[36rem] xl:max-w-[41rem] lg:rounded-[2.25rem] lg:px-6 lg:pt-6">
             <div className="flex items-center justify-between gap-3 text-fine font-extrabold text-muted">
               <ResetClock />
               <LocaleSwitcher />
@@ -129,13 +168,13 @@ function Menu({ pathname }: { pathname: string | null }) {
               </div>
             )}
             <InstallLink onOpen={close} className="link mt-1 block self-start text-left text-fine font-extrabold" />
-            <div className="relative mt-3 flex min-h-0 flex-1 flex-col lg:hidden">
+            <div className="relative mt-3 flex min-h-0 flex-1 flex-col">
               <div
                 ref={apps}
                 onScroll={(event) => measure(event.currentTarget)}
                 className="-mx-2 min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pt-1 pb-2"
               >
-            <ul className="grid grid-cols-4 gap-x-2 gap-y-3.5">
+            <ul className="grid grid-cols-4 gap-x-2 gap-y-3.5 lg:grid-cols-6 lg:gap-x-3 lg:gap-y-4 xl:grid-cols-7">
               {APPS.map((item) => {
                 const active = isActive(pathname, item.href);
                 return (
@@ -189,6 +228,40 @@ function Menu({ pathname }: { pathname: string | null }) {
                   </li>
                 );
               })}
+              <OutsideApp
+                href={KOFI_URL}
+                label={shell("menuKofi")}
+                tile="bg-tile-coral text-ink"
+                shade="shadow-[inset_0_-4px_0_rgb(0_0_0/0.12)]"
+                onOpen={close}
+              >
+                <KofiIcon className="size-7" />
+              </OutsideApp>
+              <OutsideApp
+                href={DISCORD_URL}
+                label={shell("menuDiscord")}
+                tile="bg-tile-blue text-ink"
+                shade="shadow-[inset_0_-4px_0_rgb(0_0_0/0.12)]"
+                onOpen={close}
+              >
+                <DiscordIcon className="size-7" />
+              </OutsideApp>
+              {SOCIAL_LINKS.map((link) => {
+                const app = SOCIAL_APPS[link.network];
+                return (
+                  <OutsideApp
+                    key={link.network}
+                    href={link.href}
+                    rel="noopener me"
+                    label={link.network}
+                    tile={app.tile}
+                    shade="shadow-[inset_0_-4px_0_rgb(0_0_0/0.18)]"
+                    onOpen={close}
+                  >
+                    <app.icon className="size-7" />
+                  </OutsideApp>
+                );
+              })}
             </ul>
               </div>
               {more && (
@@ -201,36 +274,6 @@ function Menu({ pathname }: { pathname: string | null }) {
                   </span>
                 </span>
               )}
-            </div>
-            <div className="mt-3 flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 text-fine font-extrabold">
-              <a href={DISCORD_URL} target="_blank" rel="noopener" onClick={close} className="link inline-flex min-h-11 items-center gap-1.5 lg:hidden">
-                <DiscordIcon className="size-4" />
-                {shell("menuDiscord")}
-              </a>
-              <a href={KOFI_URL} target="_blank" rel="noopener" onClick={close} className="link inline-flex min-h-11 items-center gap-1.5 lg:hidden">
-                <KofiIcon className="size-4" />
-                {shell("menuKofi")}
-              </a>
-              <ul aria-label={shell("footerSocial")} className="flex items-center gap-1.5 lg:ml-0">
-                {SOCIAL_LINKS.map((link) => {
-                  const Glyph = SOCIAL_ICON[link.network];
-                  return (
-                    <li key={link.network}>
-                      <a
-                        href={link.href}
-                        target="_blank"
-                        rel="noopener me"
-                        onClick={close}
-                        aria-label={shell("footerSocialOn", { network: link.network })}
-                        title={shell("footerSocialOn", { network: link.network })}
-                        className="flex size-11 items-center justify-center rounded-full border-2 border-rule-strong bg-raise text-ink transition-colors duration-150 hover:border-action-press hover:bg-action hover:text-action-ink"
-                      >
-                        <Glyph className="size-5" />
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
             </div>
             <div className="on-bar mt-3 flex shrink-0 items-center justify-between rounded-full bg-bar px-2.5 py-1.5">
               <Link href="/" onClick={close} aria-label={t("home")} className={DOCK}>
