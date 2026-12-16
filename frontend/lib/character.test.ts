@@ -2,12 +2,19 @@ import { describe, expect, it } from "vitest";
 import {
   clothingNumber,
   decodeColors,
+  decodeStudioParams,
+  fullColors,
+  fullSearch,
+  lookFromParams,
+  sameLook,
+  wearRemembering,
   decodeWear,
   encodeWear,
   hiddenMeshes,
   idsFromPicks,
   isOptional,
   knownPicks,
+  linkHasUnknownParts,
   mergeLooks,
   picksFromIds,
   readLook,
@@ -351,6 +358,21 @@ describe("the outfit in the address", () => {
   });
 });
 
+describe("checking a shared link", () => {
+  it("accepts a link made from known pieces, colors and a pose", () => {
+    expect(linkHasUnknownParts(manifest, "?wear=11.60&pose=wave&full=1")).toBe(false);
+    expect(linkHasUnknownParts(manifest, "")).toBe(false);
+    expect(linkHasUnknownParts(manifest, "?eye=0")).toBe(false);
+  });
+
+  it("notices pieces, colors and poses the studio does not know", () => {
+    expect(linkHasUnknownParts(manifest, "?wear=99999999")).toBe(true);
+    expect(linkHasUnknownParts(manifest, "?wear=abc")).toBe(true);
+    expect(linkHasUnknownParts(manifest, "?skin=nope")).toBe(true);
+    expect(linkHasUnknownParts(manifest, "?pose=Not%20A%20Pose")).toBe(true);
+  });
+});
+
 describe("readLook", () => {
   it("keeps valid slots, ids and skin", () => {
     expect(readLook({ pieces: { hair: 60205, Eyes: 3, top: -1, face: "12", x: 1.5 }, skin: "2" })).toEqual({
@@ -364,5 +386,81 @@ describe("readLook", () => {
     for (const raw of [null, "x", {}, { pieces: {} }, { pieces: { hair: 0 }, skin: "" }]) {
       expect(readLook(raw)).toBeNull();
     }
+  });
+});
+
+describe("the studio address with pose and full looks", () => {
+  it("adds a pose and the full flag only when asked", () => {
+    expect(studioHref([60], {}, { pose: "wave" })).toBe("/tools/outfit-studio?wear=60&pose=wave");
+    expect(studioHref([60], {}, { pose: "Bad Pose!" })).toBe("/tools/outfit-studio?wear=60");
+    expect(studioHref([], {}, { full: true })).toBe("/tools/outfit-studio?full=1");
+  });
+
+  it("decodes every parameter and drops a malformed pose", () => {
+    expect(decodeStudioParams("?wear=60.70&skin=2&pose=dance-1&full=1")).toEqual({
+      ids: [60, 70],
+      colors: { skin: "2" },
+      pose: "dance-1",
+      full: true,
+      present: true,
+    });
+    expect(decodeStudioParams("?pose=..%2F..&full=yes")).toEqual({
+      ids: [],
+      colors: {},
+      pose: null,
+      full: false,
+      present: false,
+    });
+  });
+
+  it("applies a full look over the defaults only and a legacy one over the base", () => {
+    const saved = { pieces: { hair: 11, shoes: 70 }, skin: "2" };
+    const full = lookFromParams(manifest, saved, { ids: [41], colors: {}, full: true });
+    expect(full).toEqual({ pieces: { top: 41 } });
+    const legacy = lookFromParams(manifest, saved, { ids: [41], colors: {}, full: false });
+    expect(legacy).toEqual({ pieces: { hair: 11, shoes: 70, top: 41 }, skin: "2" });
+  });
+
+  it("round-trips a complete look and leaves out default colors", () => {
+    const look = { pieces: { hair: 11, dress: 60 }, skin: "1", hair_color: "0" };
+    const search = fullSearch(manifest, look, "wave");
+    expect(search).toBe("?wear=11.60&pose=wave&full=1");
+    const params = decodeStudioParams(search);
+    const back = lookFromParams(manifest, { pieces: { shoes: 70 }, skin: "2" }, params);
+    expect(sameLook(manifest, back, look)).toBe(true);
+    expect(fullColors(manifest, { pieces: {}, skin: "2" })).toEqual({ skin: "2" });
+  });
+
+  it("compares looks by what is worn and the colors in effect", () => {
+    expect(sameLook(manifest, { pieces: { top: 40 } }, { pieces: { top: 40 }, skin: "1" })).toBe(true);
+    expect(sameLook(manifest, { pieces: { top: 40 } }, { pieces: { top: 41 } })).toBe(false);
+    expect(sameLook(manifest, { pieces: {} }, { pieces: {}, skin: "2" })).toBe(false);
+    expect(sameLook(manifest, null, null)).toBe(true);
+    expect(sameLook(manifest, null, { pieces: {} })).toBe(false);
+  });
+});
+
+describe("wearRemembering", () => {
+  it("brings back the bottom a dress displaced when a top replaces the dress", () => {
+    const dressed = wearRemembering(manifest, { top: 41, bottom: 50 }, 60, {});
+    expect(dressed.picks).toEqual({ dress: 60 });
+    expect(dressed.displaced).toEqual({ top: 41, bottom: 50 });
+    const topped = wearRemembering(manifest, dressed.picks, 40, dressed.displaced);
+    expect(topped.picks).toEqual({ top: 40, bottom: 50 });
+    expect(topped.displaced).toEqual({ dress: 60 });
+  });
+
+  it("leaves the other half empty when nothing was displaced", () => {
+    const topped = wearRemembering(manifest, { dress: 60 }, 41, {});
+    expect(topped.picks).toEqual({ top: 41 });
+    expect(topped.displaced).toEqual({ dress: 60 });
+  });
+
+  it("keeps the usual rules for unknown pieces and plain swaps", () => {
+    expect(wearRemembering(manifest, { top: 40 }, 999, {})).toEqual({ picks: { top: 40 }, displaced: {} });
+    expect(wearRemembering(manifest, { top: 40 }, 41, { top: 40 })).toEqual({
+      picks: { top: 41 },
+      displaced: {},
+    });
   });
 });

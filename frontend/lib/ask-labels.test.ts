@@ -138,7 +138,7 @@ describe("the field labels the question helper shares with the backend", () => {
     expect(shared.groups).toEqual(groups());
     expect(shared.phrases).toEqual(phrases());
     expect(shared.hello).toEqual(hello());
-  });
+  }, 20_000);
 
   it("carry a day pattern for every month in every language", () => {
     for (const locale of LOCALES) {

@@ -11,6 +11,13 @@
         "href": "/"
       },
       {
+        "date": "2026-12-15",
+        "title": {
+          "eng": "The Outfit studio is rebuilt: picture cards for every set, search by name or ID, poses and dances, saved looks, undo and redo, and share cards you can post, all in 15 languages"
+        },
+        "href": "/tools/outfit-studio"
+      },
+      {
         "date": "2026-12-14",
         "title": {
           "eng": "The Event clock now has a timeline of every current and upcoming event, with dates, rewards and countdowns"

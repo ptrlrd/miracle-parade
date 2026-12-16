@@ -92,6 +92,9 @@ export const EMPTY_LOOK: Look = { pieces: {} };
 export const HAIR_SLOT = "hair";
 export const STUDIO_PATH = "/tools/outfit-studio";
 export const WEAR_PARAM = "wear";
+export const POSE_PARAM = "pose";
+export const FULL_PARAM = "full";
+const POSE_ID = /^[a-z0-9-]{1,24}$/;
 const BODY_LOOK_SLOTS = new Set(["hair", "eyes", "eyebrows", "brows", "face", "blush"]);
 const MAX_WORN = 32;
 
@@ -469,8 +472,21 @@ export function decodeWear(text: string | null | undefined): number[] {
   return ids;
 }
 
-export function studioHref(ids: readonly number[], colors: LookColors = {}): string {
-  return `${STUDIO_PATH}${studioSearch(ids, colors)}`;
+export interface StudioLinkOptions {
+  pose?: string | null;
+  full?: boolean;
+}
+
+export function studioHref(
+  ids: readonly number[],
+  colors: LookColors = {},
+  options: StudioLinkOptions = {},
+): string {
+  return `${STUDIO_PATH}${studioSearch(ids, colors, options)}`;
+}
+
+export function isPoseId(value: unknown): value is string {
+  return typeof value === "string" && POSE_ID.test(value);
 }
 
 export function clothingNumber(ref: string | undefined): number | null {
@@ -514,15 +530,159 @@ export function decodeColors(search: string): LookColors {
   return readColors((key) => params.get(COLOR_PARAMS[key]) ?? undefined);
 }
 
-export function studioSearch(ids: readonly number[], colors: LookColors = {}): string {
+export function studioSearch(
+  ids: readonly number[],
+  colors: LookColors = {},
+  { pose = null, full = false }: StudioLinkOptions = {},
+): string {
   const params = new URLSearchParams();
   if (ids.length > 0) params.set(WEAR_PARAM, encodeWear(ids));
   for (const key of LOOK_COLORS) {
     const value = colors[key];
     if (value) params.set(COLOR_PARAMS[key], value);
   }
+  if (isPoseId(pose)) params.set(POSE_PARAM, pose);
+  if (full) params.set(FULL_PARAM, "1");
   const text = params.toString();
   return text ? `?${text}` : "";
+}
+
+export interface StudioParams {
+  ids: number[];
+  colors: LookColors;
+  pose: string | null;
+  full: boolean;
+  present: boolean;
+}
+
+export function decodeStudioParams(search: string): StudioParams {
+  const params = new URLSearchParams(search);
+  const ids = decodeWear(params.get(WEAR_PARAM));
+  const colors = decodeColors(search);
+  const pose = params.get(POSE_PARAM);
+  const full = params.get(FULL_PARAM) === "1";
+  return {
+    ids,
+    colors,
+    pose: isPoseId(pose) ? pose : null,
+    full,
+    present: ids.length > 0 || Object.keys(colors).length > 0 || full,
+  };
+}
+
+function swatchesFor(manifest: CharacterManifest, key: LookColor): CharacterSkin[] {
+  return key === "skin" ? manifest.skins : key === "hair_color" ? manifest.hairColors : manifest.eyeColors;
+}
+
+export function linkHasUnknownParts(manifest: CharacterManifest, search: string): boolean {
+  const params = new URLSearchParams(search);
+  const wearText = params.get(WEAR_PARAM);
+  if (wearText !== null) {
+    const ids = decodeWear(wearText);
+    if (ids.length === 0 && wearText.trim() !== "") return true;
+    if (ids.some((id) => !(String(id) in manifest.pieces))) return true;
+  }
+  for (const key of LOOK_COLORS) {
+    const value = params.get(COLOR_PARAMS[key]);
+    if (value === null || value === OWN_COLOR) continue;
+    if (!swatchesFor(manifest, key).some((swatch) => swatch.id === value)) return true;
+  }
+  const pose = params.get(POSE_PARAM);
+  return pose !== null && !isPoseId(pose);
+}
+
+export function lookFromParams(
+  manifest: CharacterManifest,
+  base: Look | null,
+  params: Pick<StudioParams, "ids" | "colors" | "full">,
+): Look {
+  const picks = picksFromIds(manifest, params.ids);
+  return mergeLooks(manifest, params.full ? null : base, picks, params.colors);
+}
+
+function effectiveColor(
+  swatches: CharacterSkin[],
+  wanted: string | undefined,
+  fallback: string | null,
+): string | null {
+  return chosenSwatch(swatches, wanted, fallback);
+}
+
+export function effectiveColors(manifest: CharacterManifest, look: Look): Record<LookColor, string | null> {
+  return {
+    skin: effectiveColor(manifest.skins, look.skin, manifest.defaultSkin),
+    hair_color: effectiveColor(manifest.hairColors, look.hair_color, manifest.defaultHairColor),
+    eye_color: effectiveColor(manifest.eyeColors, look.eye_color, manifest.defaultEyeColor),
+  };
+}
+
+export function fullColors(manifest: CharacterManifest, look: Look): LookColors {
+  const chosen = effectiveColors(manifest, look);
+  const defaults = effectiveColors(manifest, EMPTY_LOOK);
+  const colors: LookColors = {};
+  for (const key of LOOK_COLORS) {
+    if (chosen[key] === defaults[key]) continue;
+    colors[key] = chosen[key] ?? OWN_COLOR;
+  }
+  return colors;
+}
+
+export function fullSearch(manifest: CharacterManifest, look: Look, pose: string | null = null): string {
+  return studioSearch(idsFromPicks(manifest, look.pieces), fullColors(manifest, look), {
+    pose,
+    full: true,
+  });
+}
+
+export function sameLook(manifest: CharacterManifest, a: Look | null, b: Look | null): boolean {
+  if (!a || !b) return a === b;
+  const left = idsFromPicks(manifest, a.pieces);
+  const right = idsFromPicks(manifest, b.pieces);
+  if (left.length !== right.length || left.some((id, at) => id !== right[at])) return false;
+  const one = effectiveColors(manifest, a);
+  const two = effectiveColors(manifest, b);
+  return LOOK_COLORS.every((key) => one[key] === two[key]);
+}
+
+export interface Displaced {
+  picks: Record<string, number>;
+  displaced: Record<string, number>;
+}
+
+function overlaps(a: readonly number[], b: readonly number[]): boolean {
+  return a.some((slot) => b.includes(slot));
+}
+
+export function wearRemembering(
+  manifest: CharacterManifest,
+  picks: Record<string, number>,
+  id: number,
+  displaced: Record<string, number>,
+): Displaced {
+  const piece = manifest.pieces[String(id)];
+  if (!piece) return { picks, displaced };
+  let next = wear(manifest, picks, id);
+  const memory = { ...displaced };
+  delete memory[piece.slot];
+  const removed = Object.entries(picks).filter(
+    ([slot, worn]) => slot !== piece.slot && next[slot] !== worn,
+  );
+  for (const [slot, worn] of removed) memory[slot] = worn;
+  for (const [goneSlot, goneId] of removed) {
+    const gone = manifest.pieces[String(goneId)];
+    if (!gone) continue;
+    for (const [slot, kept] of Object.entries(memory)) {
+      if (slot === goneSlot || slot === piece.slot || slot in next) continue;
+      const half = manifest.pieces[String(kept)];
+      if (!half || half.slot !== slot) continue;
+      if (!gone.blocks.includes(slot) && !overlaps(gone.gameSlots, half.gameSlots)) continue;
+      const tried = wear(manifest, next, kept);
+      if (tried[piece.slot] !== piece.id) continue;
+      next = tried;
+      delete memory[slot];
+    }
+  }
+  return { picks: next, displaced: memory };
 }
 
 export function mergeLooks(

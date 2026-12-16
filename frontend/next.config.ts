@@ -7,9 +7,11 @@ const assets = "https://cdn.miracleparade.com/icons";
 const nextConfig: NextConfig = {
   async rewrites() {
     const models = { source: "/models/:path*", destination: `${assets}/models/:path*` };
-    if (!backend) return [models];
+    const icons = { source: "/card-icons/:file", destination: `${assets}/:file` };
+    if (!backend) return [models, icons];
     return [
       models,
+      icons,
       { source: "/api/auth/:path*", destination: `${backend}/api/auth/:path*` },
       { source: "/api/me", destination: `${backend}/api/me` },
       { source: "/api/editor/:path*", destination: `${backend}/api/editor/:path*` },
