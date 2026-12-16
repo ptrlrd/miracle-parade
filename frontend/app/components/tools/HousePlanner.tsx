@@ -40,8 +40,6 @@ import { cn } from "@/lib/cn";
 import {
   catalogOf,
   clampInto,
-  decodePlan,
-  encodePlan,
   estimateRating,
   footprint,
   freeSpot,
@@ -52,10 +50,11 @@ import {
   MIN_SIDE,
   nextTurn,
   overlapping,
-  PLAN_PARAM,
+  planFromSearch,
   resize,
   roomsFor,
   shopTotal,
+  writePlanParams,
   type Placed,
   type PlannerPiece,
   type Room,
@@ -95,7 +94,7 @@ function readSearch(): string {
 
 function planUrl(rooms: readonly Room[]): URL {
   const url = new URL(window.location.href);
-  url.searchParams.set(PLAN_PARAM, encodePlan(rooms));
+  writePlanParams(url.searchParams, rooms);
   return url;
 }
 
@@ -121,7 +120,7 @@ export function HousePlanner({
 
   const search = useSyncExternalStore(subscribeHistory, readSearch, () => "");
   const saved = useMemo(
-    () => decodePlan(new URLSearchParams(search).get(PLAN_PARAM), catalog),
+    () => planFromSearch(search, catalog),
     [search, catalog],
   );
   const [edited, setEdited] = useState<Room[] | null>(null);

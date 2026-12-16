@@ -15,12 +15,16 @@ import {
   isOptional,
   knownPicks,
   linkHasUnknownParts,
+  lookHref,
+  lookSearch,
   mergeLooks,
+  packLook,
   picksFromIds,
   readLook,
   readManifest,
   resolveOutfit,
   studioHref,
+  studioLinkParams,
   takeOff,
   wear,
   wearSet,
@@ -373,6 +377,47 @@ describe("checking a shared link", () => {
   });
 });
 
+describe("checking a packed link", () => {
+  const empty = { ids: [], colors: {}, pose: null, full: false, present: false };
+
+  it("packs what the studio would wear, in any order, into one link", () => {
+    const search = lookSearch(manifest, [60, 11], { skin: "2", hair_color: "0" }, { pose: "wave", full: true });
+    expect(search).toMatch(/^\?l=[\w-]+$/);
+    expect(lookSearch(manifest, [11, 60], { skin: "2", hair_color: "0" }, { pose: "wave", full: true })).toBe(search);
+    expect(lookSearch(manifest, [41, 60, 11], { skin: "2", hair_color: "0" }, { pose: "wave", full: true })).toBe(search);
+    expect(lookSearch(manifest, [999])).toBe("");
+    expect(lookHref(manifest, [60])).toBe(`/tools/outfit-studio${lookSearch(manifest, [60])}`);
+    expect(linkHasUnknownParts(manifest, search)).toBe(false);
+    expect(studioLinkParams(manifest, search)).toEqual({
+      ids: [11, 60],
+      colors: { skin: "2", hair_color: "0" },
+      pose: "wave",
+      full: true,
+      present: true,
+    });
+  });
+
+  it("opens nothing when a packed link holds an unknown piece, an unknown color or clashing pieces", () => {
+    const packed = (ids: number[], colors = {}) => `?l=${packLook({ ids, colors, pose: null, full: true })}`;
+    for (const search of [packed([60, 99999999]), packed([60], { skin: "nope" }), packed([40, 60]), packed([40, 41]), "?l=broken"]) {
+      expect(linkHasUnknownParts(manifest, search)).toBe(true);
+      expect(studioLinkParams(manifest, search)).toEqual(empty);
+    }
+  });
+
+  it("keeps the old forgiving reading for old links", () => {
+    expect(studioLinkParams(manifest, "?wear=60.99999999&full=1")).toEqual({
+      ids: [60],
+      colors: {},
+      pose: null,
+      full: true,
+      present: true,
+    });
+    expect(linkHasUnknownParts(manifest, "?wear=60.99999999&full=1")).toBe(true);
+    expect(studioLinkParams(manifest, "?wear=40.41&full=1").ids).toEqual([40, 41]);
+  });
+});
+
 describe("readLook", () => {
   it("keeps valid slots, ids and skin", () => {
     expect(readLook({ pieces: { hair: 60205, Eyes: 3, top: -1, face: "12", x: 1.5 }, skin: "2" })).toEqual({
@@ -424,8 +469,9 @@ describe("the studio address with pose and full looks", () => {
   it("round-trips a complete look and leaves out default colors", () => {
     const look = { pieces: { hair: 11, dress: 60 }, skin: "1", hair_color: "0" };
     const search = fullSearch(manifest, look, "wave");
-    expect(search).toBe("?wear=11.60&pose=wave&full=1");
+    expect(search).toMatch(/^\?l=[\w-]+$/);
     const params = decodeStudioParams(search);
+    expect(params).toMatchObject({ ids: [11, 60], pose: "wave", full: true, present: true });
     const back = lookFromParams(manifest, { pieces: { shoes: 70 }, skin: "2" }, params);
     expect(sameLook(manifest, back, look)).toBe(true);
     expect(fullColors(manifest, { pieces: {}, skin: "2" })).toEqual({ skin: "2" });

@@ -1,4 +1,5 @@
 import type { Localized } from "@/types/game-data";
+import { openLink, sealLink, MalformedLink, type ByteReader, type ByteWriter } from "./packed-link";
 
 export interface CharacterSlot {
   id: string;
@@ -94,9 +95,19 @@ export const STUDIO_PATH = "/tools/outfit-studio";
 export const WEAR_PARAM = "wear";
 export const POSE_PARAM = "pose";
 export const FULL_PARAM = "full";
+export const LOOK_PARAM = "l";
+export const LOOK_LINK_VERSION = 1;
 const POSE_ID = /^[a-z0-9-]{1,24}$/;
 const BODY_LOOK_SLOTS = new Set(["hair", "eyes", "eyebrows", "brows", "face", "blush"]);
 const MAX_WORN = 32;
+const MAX_PIECE_ID = 999_999_999_999;
+const COLOR_ID = /^[\w-]{1,24}$/;
+const MAX_COLOR_LENGTH = 24;
+const MAX_POSE_LENGTH = 24;
+const FULL_FLAG = 1;
+const POSE_FLAG = 16;
+const COLOR_FLAGS: Record<LookColor, number> = { skin: 2, hair_color: 4, eye_color: 8 };
+const KNOWN_FLAGS = 31;
 
 type Json = Record<string, unknown>;
 
@@ -547,6 +558,97 @@ export function studioSearch(
   return text ? `?${text}` : "";
 }
 
+export interface PackedLook {
+  ids: number[];
+  colors: LookColors;
+  pose: string | null;
+  full: boolean;
+}
+
+function canonicalIds(ids: readonly number[]): number[] | null {
+  const sorted = [...new Set(ids)].sort((a, b) => a - b);
+  if (sorted.length > MAX_WORN) return null;
+  return sorted.every((id) => Number.isSafeInteger(id) && id > 0 && id <= MAX_PIECE_ID) ? sorted : null;
+}
+
+function writeLook(writer: ByteWriter, look: PackedLook, ids: readonly number[]): void {
+  let flags = look.full ? FULL_FLAG : 0;
+  for (const key of LOOK_COLORS) if (look.colors[key] !== undefined) flags |= COLOR_FLAGS[key];
+  if (look.pose !== null) flags |= POSE_FLAG;
+  writer.byte(flags).varint(ids.length);
+  ids.forEach((id, at) => writer.varint(at === 0 ? id - 1 : id - ids[at - 1] - 1));
+  for (const key of LOOK_COLORS) {
+    const value = look.colors[key];
+    if (value !== undefined) writer.token(value);
+  }
+  if (look.pose !== null) writer.varint(look.pose.length).ascii(look.pose);
+}
+
+function readLookBytes(reader: ByteReader): PackedLook {
+  const flags = reader.byte();
+  if ((flags & ~KNOWN_FLAGS) !== 0) throw new MalformedLink("flags");
+  const count = reader.bounded(MAX_WORN);
+  const ids: number[] = [];
+  for (let at = 0; at < count; at += 1) {
+    const id = (at === 0 ? 0 : ids[at - 1]) + reader.varint() + 1;
+    if (id > MAX_PIECE_ID) throw new MalformedLink("piece id");
+    ids.push(id);
+  }
+  const colors: LookColors = {};
+  for (const key of LOOK_COLORS) {
+    if (flags & COLOR_FLAGS[key]) colors[key] = reader.token(MAX_COLOR_LENGTH, COLOR_ID);
+  }
+  let pose: string | null = null;
+  if (flags & POSE_FLAG) {
+    pose = reader.ascii(reader.bounded(MAX_POSE_LENGTH, 1));
+    if (!isPoseId(pose)) throw new MalformedLink("pose");
+  }
+  return { ids, colors, pose, full: (flags & FULL_FLAG) !== 0 };
+}
+
+export function packLook(look: PackedLook): string | null {
+  const ids = canonicalIds(look.ids);
+  if (!ids) return null;
+  const colors: LookColors = {};
+  for (const key of LOOK_COLORS) {
+    const value = look.colors[key];
+    if (value === undefined || value === "") continue;
+    if (!COLOR_ID.test(value)) return null;
+    colors[key] = value;
+  }
+  const pose = isPoseId(look.pose) ? look.pose : null;
+  return sealLink(LOOK_LINK_VERSION, (writer) => writeLook(writer, { ids, colors, pose, full: look.full }, ids));
+}
+
+export function unpackLook(text: string | null | undefined): PackedLook | null {
+  return openLink(text, LOOK_LINK_VERSION, readLookBytes);
+}
+
+export function lookSearch(
+  manifest: CharacterManifest,
+  ids: readonly number[],
+  colors: LookColors = {},
+  options: StudioLinkOptions = {},
+): string {
+  const worn = idsFromPicks(manifest, picksFromIds(manifest, ids));
+  const pose = isPoseId(options.pose) ? options.pose : null;
+  const full = options.full ?? false;
+  const hasColor = LOOK_COLORS.some((key) => Boolean(colors[key]));
+  if (worn.length === 0 && !hasColor && pose === null && !full) return "";
+  const packed = packLook({ ids: worn, colors, pose, full });
+  if (packed === null) return studioSearch(worn, colors, options);
+  return `?${new URLSearchParams({ [LOOK_PARAM]: packed }).toString()}`;
+}
+
+export function lookHref(
+  manifest: CharacterManifest,
+  ids: readonly number[],
+  colors: LookColors = {},
+  options: StudioLinkOptions = {},
+): string {
+  return `${STUDIO_PATH}${lookSearch(manifest, ids, colors, options)}`;
+}
+
 export interface StudioParams {
   ids: number[];
   colors: LookColors;
@@ -555,26 +657,48 @@ export interface StudioParams {
   present: boolean;
 }
 
+function withPresence(look: PackedLook): StudioParams {
+  return {
+    ...look,
+    present: look.ids.length > 0 || Object.keys(look.colors).length > 0 || look.full,
+  };
+}
+
+const NO_LINK: StudioParams = { ids: [], colors: {}, pose: null, full: false, present: false };
+
+export function isPackedStudioLink(search: string): boolean {
+  return new URLSearchParams(search).has(LOOK_PARAM);
+}
+
 export function decodeStudioParams(search: string): StudioParams {
   const params = new URLSearchParams(search);
+  if (params.has(LOOK_PARAM)) {
+    const look = unpackLook(params.get(LOOK_PARAM));
+    return look ? withPresence(look) : NO_LINK;
+  }
   const ids = decodeWear(params.get(WEAR_PARAM));
   const colors = decodeColors(search);
   const pose = params.get(POSE_PARAM);
-  const full = params.get(FULL_PARAM) === "1";
-  return {
-    ids,
-    colors,
-    pose: isPoseId(pose) ? pose : null,
-    full,
-    present: ids.length > 0 || Object.keys(colors).length > 0 || full,
-  };
+  return withPresence({ ids, colors, pose: isPoseId(pose) ? pose : null, full: params.get(FULL_PARAM) === "1" });
 }
 
 function swatchesFor(manifest: CharacterManifest, key: LookColor): CharacterSkin[] {
   return key === "skin" ? manifest.skins : key === "hair_color" ? manifest.hairColors : manifest.eyeColors;
 }
 
+function packedLinkIsExact(manifest: CharacterManifest, search: string): boolean {
+  const look = unpackLook(new URLSearchParams(search).get(LOOK_PARAM));
+  if (!look) return false;
+  if (look.ids.some((id) => !(String(id) in manifest.pieces))) return false;
+  if (idsFromPicks(manifest, picksFromIds(manifest, look.ids)).length !== look.ids.length) return false;
+  return LOOK_COLORS.every((key) => {
+    const value = look.colors[key];
+    return value === undefined || value === OWN_COLOR || swatchesFor(manifest, key).some((swatch) => swatch.id === value);
+  });
+}
+
 export function linkHasUnknownParts(manifest: CharacterManifest, search: string): boolean {
+  if (isPackedStudioLink(search)) return !packedLinkIsExact(manifest, search);
   const params = new URLSearchParams(search);
   const wearText = params.get(WEAR_PARAM);
   if (wearText !== null) {
@@ -589,6 +713,15 @@ export function linkHasUnknownParts(manifest: CharacterManifest, search: string)
   }
   const pose = params.get(POSE_PARAM);
   return pose !== null && !isPoseId(pose);
+}
+
+export function studioLinkParams(manifest: CharacterManifest, search: string): StudioParams {
+  if (isPackedStudioLink(search)) {
+    return packedLinkIsExact(manifest, search) ? decodeStudioParams(search) : NO_LINK;
+  }
+  const params = decodeStudioParams(search);
+  const ids = params.ids.filter((id) => String(id) in manifest.pieces);
+  return { ...params, ids, present: ids.length > 0 || Object.keys(params.colors).length > 0 || params.full };
 }
 
 export function lookFromParams(
@@ -628,7 +761,7 @@ export function fullColors(manifest: CharacterManifest, look: Look): LookColors 
 }
 
 export function fullSearch(manifest: CharacterManifest, look: Look, pose: string | null = null): string {
-  return studioSearch(idsFromPicks(manifest, look.pieces), fullColors(manifest, look), {
+  return lookSearch(manifest, idsFromPicks(manifest, look.pieces), fullColors(manifest, look), {
     pose,
     full: true,
   });
