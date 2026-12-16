@@ -1,3 +1,5 @@
+import base64
+import binascii
 import uuid
 from datetime import UTC, datetime
 from typing import Any, Literal
@@ -19,15 +21,16 @@ from app.deps import (
     write_limiter,
 )
 from app.serialize import only_locales
-from app.services import market, market_scan, notify
+from app.services import market, market_scan, notify, uploads
 from app.services.blueprint_scan import ScanUnavailable
-from app.services.editing import Actor, Forbidden
+from app.services.editing import Actor, Forbidden, Invalid
 
 router = APIRouter(prefix="/api/editor/market", tags=["market"])
 
 Server = Literal["america", "europe", "asia", "tw"]
 TOKEN_HEADER = "x-market-token"
 OWNER_REF = r"^[A-Za-z0-9_-]{2,40}$"
+PHOTO_CHARS = 2_100_000
 ENTITY_ID = r"^[A-Za-z0-9._-]{1,80}$"
 
 
@@ -61,13 +64,19 @@ class ScanIn(StrictModel):
 
 
 class ReportIn(StrictModel):
-    reason: Literal["wrong_price", "wrong_items", "bad_code", "offensive_name", "other"]
+    reason: Literal[
+        "wrong_price", "wrong_items", "bad_code", "offensive_name", "bad_photo", "other"
+    ]
     note: str = Field("", max_length=600)
     owner_ref: str | None = Field(None, alias="ownerRef", pattern=OWNER_REF)
 
 
 class PassportIn(StrictModel):
     show_uid: bool = Field(alias="showUid")
+
+
+class PhotoIn(StrictModel):
+    data: str = Field(max_length=PHOTO_CHARS)
 
 
 class OwnerIn(StrictModel):
@@ -241,7 +250,10 @@ def save(
             window=market.DAY_SECONDS,
         )
         issued, owner = market.new_token_owner()
-    listing = market.store_listing(db, owner, checked)
+    linked = (
+        market.linked_account(db, body.owner_ref) if owner.ref_hash and body.owner_ref else None
+    )
+    listing = market.store_listing(db, owner, checked, linked)
     market.delete_listings(db, adopted)
     return {"listing": market.own_payload(db, listing), "token": issued}
 
@@ -304,6 +316,69 @@ def passport(
     return {"listing": market.own_payload(db, listing)}
 
 
+@router.get(
+    "/passport",
+    description="The signed-in member's passport photo: its public URL, or an empty string "
+    "when there is none.",
+)
+def passport_photo(
+    request: Request,
+    principal: Principal = Depends(require_principal),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    _limit_reads(request)
+    return {"photo": market.photo_url(principal.user)}
+
+
+@router.post(
+    "/passport/photo",
+    description="Set the signed-in member's passport photo, the picture that fills the photo "
+    "frame of every share card of their listings. Send `data` (base64 or an image data URL) "
+    "of a PNG, JPEG or WebP portrait with a 5 to 7 shape. It is re-encoded as WebP without "
+    "metadata. One picture per account; a new one replaces the old.",
+)
+def passport_photo_set(
+    body: PhotoIn,
+    request: Request,
+    principal: Principal = Depends(require_principal),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    if principal.actor.is_bot:
+        raise Forbidden("Only a signed-in member sets this.")
+    _limit_account_saves(request, principal)
+    write_limiter.check(
+        f"market-photo:{principal.actor.user_id}",
+        market.PHOTOS_PER_HOUR,
+        window=market.HOUR_SECONDS,
+    )
+    data = body.data.split(",", 1)[1] if body.data.startswith("data:") else body.data
+    try:
+        raw = base64.b64decode(data, validate=True)
+    except (binascii.Error, ValueError) as wrong:
+        raise Invalid("The photo could not be read.") from wrong
+    try:
+        user = market.set_photo(db, principal.user, raw)
+    except uploads.UploadsOff as off:
+        raise HTTPException(503, "Picture uploads are not available right now.") from off
+    return {"photo": market.photo_url(user)}
+
+
+@router.post(
+    "/passport/photo/remove",
+    description="Remove the signed-in member's passport photo and delete it from storage.",
+)
+def passport_photo_remove(
+    request: Request,
+    principal: Principal = Depends(require_principal),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    if principal.actor.is_bot:
+        raise Forbidden("Only a signed-in member sets this.")
+    _limit_account_saves(request, principal)
+    market.clear_photo(db, principal.user)
+    return {"photo": ""}
+
+
 @router.post("/mine/delete")
 def delete_mine(
     request: Request,
@@ -320,6 +395,20 @@ def delete_mine(
         raise HTTPException(401, "Send the edit token of the listing.")
     market.delete_listings(db, owners)
     return {"listing": None}
+
+
+@router.post(
+    "/listings/{listing_id}/photo/remove",
+    description="Admins only: delete the passport photo of the account that posted this "
+    "listing.",
+)
+def remove_photo(
+    listing_id: uuid.UUID,
+    actor: Actor = Depends(require_writer_request),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    market.remove_listing_photo(db, actor, listing_id)
+    return {"removed": str(listing_id)}
 
 
 @router.post("/listings/{listing_id}/remove")

@@ -128,6 +128,7 @@ REPORT_REASONS = {
     "wrong_items": "wrong items",
     "bad_code": "Star Code does not work",
     "offensive_name": "offensive name",
+    "bad_photo": "offensive photo",
     "other": "other",
 }
 

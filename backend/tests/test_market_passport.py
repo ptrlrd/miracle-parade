@@ -38,10 +38,10 @@ def share(who, show=None):
     return saved.json()["listing"]
 
 
-def test_the_uid_stays_off_the_card_until_the_member_opts_in(login, anon, db, stocked):  # noqa: F811
+def test_the_uid_stays_off_the_card_until_the_member_opts_in(login, anon, db, stocked, neighbors):  # noqa: F811
     open_market(db)
     member = login("member")
-    set_player(member)
+    set_player(member, neighbor="neighbor.yuzu")
     listing = share(member)
     assert listing["showUid"] is False
     assert card(anon, listing)["uid"] is None
@@ -122,5 +122,5 @@ def test_without_neighbors_the_block_is_empty(login, anon, db, stocked, neighbor
     member = login("member")
     listing = share(member)
     body = card(anon, listing)
-    assert body["friends"] == [] and body["favorite"] is None
+    assert body["friends"] == [] and body["favorite"] is None and body["kind"] == "minimal"
     assert mine(member.client)["showUid"] is False

@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
+import httpx
 from sqlalchemy import and_, delete, func, or_, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
@@ -24,7 +25,7 @@ from app.models import (
 )
 from app.security import new_token, sha256
 from app.serialize import public_condition
-from app.services import datatables
+from app.services import datatables, uploads
 from app.services.editing import (
     SCOPE_MARKET,
     Actor,
@@ -57,6 +58,7 @@ ANONYMOUS_NEW_PER_DAY = 5
 BOT_SAVES_PER_MINUTE = 120
 DAY_SECONDS = 86400
 HOUR_SECONDS = 3600
+PHOTOS_PER_HOUR = 10
 SCAN_WINDOW_SECONDS = 600
 SCANS_PER_WINDOW = 6
 SCANS_PER_HOUR = 20
@@ -73,7 +75,7 @@ ALWAYS_STOCKED = "always in stock"
 ICON_PREFIX = "https://cdn.miracleparade.com/"
 ICON_MAX = 300
 HISTORY_KINDS = ("crop", "shop")
-REPORT_REASONS = ("wrong_price", "wrong_items", "bad_code", "offensive_name", "other")
+REPORT_REASONS = ("wrong_price", "wrong_items", "bad_code", "offensive_name", "bad_photo", "other")
 REPORT_NOTE_MAX = 200
 REPORTS_TO_HIDE = 3
 REPORTS_PER_MINUTE = 5
@@ -521,7 +523,18 @@ def live_listing(session: Session, owners: list[Owner]) -> MarketListing | None:
     return None
 
 
-def store_listing(session: Session, owner: Owner, checked: CheckedListing) -> MarketListing:
+def linked_account(session: Session, owner_ref: str) -> uuid.UUID | None:
+    return session.scalar(
+        select(User.id).where(User.discord_id == owner_ref, User.is_bot.is_(False))
+    )
+
+
+def store_listing(
+    session: Session,
+    owner: Owner,
+    checked: CheckedListing,
+    linked_user_id: uuid.UUID | None = None,
+) -> MarketListing:
     now = datetime.now(UTC)
     session.execute(delete(MarketListing).where(MarketListing.expires_at <= now))
     listing = find_listing(session, owner, lock=True)
@@ -538,6 +551,8 @@ def store_listing(session: Session, owner: Owner, checked: CheckedListing) -> Ma
     listing.name = checked.name
     listing.crops = checked.crops
     listing.shop = checked.shop
+    if owner.ref_hash is not None:
+        listing.linked_user_id = linked_user_id
     listing.saved_at = now
     listing.expires_at = now + timedelta(hours=LISTING_HOURS)
     session.flush()
@@ -727,6 +742,8 @@ def listing_payload(
 
 @dataclass(frozen=True)
 class PassportOwner:
+    kind: str = "minimal"
+    photo: str = ""
     uid: str | None = None
     friends: tuple[dict[str, Any], ...] = ()
     favorite: dict[str, Any] | None = None
@@ -742,26 +759,39 @@ def _neighbor_cards(session: Session, keys: list[str]) -> list[dict[str, Any]]:
     return [
         {"id": key, "name": found[key].name or {}, "icon": found[key].icon}
         for key in dict.fromkeys(keys)
-        if key in found and found[key].kind == "neighbor"
+        if key in found and found[key].kind == "neighbor" and found[key].icon
     ]
 
 
+def passport_user_id(listing: MarketListing) -> uuid.UUID | None:
+    return listing.user_id or listing.linked_user_id
+
+
+def photo_url(user: User | None) -> str:
+    return uploads.public_url(user.passport_photo) if user and user.passport_photo else ""
+
+
 def _passport_owner(session: Session, listing: MarketListing) -> PassportOwner:
-    if listing.user_id is None:
+    user_id = passport_user_id(listing)
+    user = session.get(User, user_id) if user_id else None
+    if user is None:
         return PassportOwner()
-    user = session.get(User, listing.user_id)
-    player = ((user.planet or {}) if user else {}).get("player") or {}
+    player = (user.planet or {}).get("player") or {}
     favorite_key = player.get("neighbor") or ""
-    creator = session.get(BlueprintCreator, listing.user_id)
+    creator = session.get(BlueprintCreator, user.id)
     keys = [*(creator.neighbors if creator else [])][: PASSPORT_FRIENDS * 2]
     friends = _neighbor_cards(session, keys)[:PASSPORT_FRIENDS]
-    favorite = _neighbor_cards(session, [favorite_key])[0:1] if favorite_key else []
-    if not friends:
-        friends = favorite
+    chosen = _neighbor_cards(session, [favorite_key])[0:1] if favorite_key else []
+    portrait = chosen[0] if chosen else (friends[0] if friends else None)
+    photo = photo_url(user)
+    if not photo and portrait is None:
+        return PassportOwner()
     return PassportOwner(
+        kind="passport",
+        photo=photo,
         uid=player_uid(user),
-        friends=tuple(friends),
-        favorite=favorite[0] if favorite else None,
+        friends=tuple(friends or chosen),
+        favorite=portrait,
     )
 
 
@@ -774,6 +804,55 @@ def set_show_uid(session: Session, user: User, show: bool) -> MarketListing:
     listing.show_uid = show
     session.flush()
     return listing
+
+
+PHOTO_PREFIX = "passport"
+
+
+def forget_photo(key: str) -> None:
+    if not key:
+        return
+    try:
+        uploads.delete_object(f"{key}.webp")
+    except (uploads.UploadsOff, httpx.HTTPError):
+        logger.warning("passport photo %s could not be deleted from storage", key)
+
+
+def set_photo(session: Session, user: User, raw: bytes) -> User:
+    session.refresh(user, with_for_update=True)
+    key = uploads.store_photo(f"{PHOTO_PREFIX}/{user.id}", raw)
+    previous = user.passport_photo
+    user.passport_photo = key
+    session.flush()
+    if previous != key:
+        forget_photo(previous)
+    return user
+
+
+def clear_photo(session: Session, user: User) -> User:
+    session.refresh(user, with_for_update=True)
+    previous = user.passport_photo
+    user.passport_photo = ""
+    session.flush()
+    forget_photo(previous)
+    return user
+
+
+def remove_listing_photo(session: Session, actor: Actor, listing_id: uuid.UUID) -> None:
+    require_admin(actor)
+    listing = session.get(MarketListing, listing_id)
+    user_id = passport_user_id(listing) if listing else None
+    user = session.get(User, user_id) if user_id else None
+    if user is None or not user.passport_photo:
+        raise NotFound("That listing has no photo.")
+    clear_photo(session, user)
+    logger.warning(
+        "passport photo of listing %s (account %s) removed by admin %s at %s",
+        listing_id,
+        user.id,
+        actor.user_id,
+        datetime.now(UTC).isoformat(timespec="seconds"),
+    )
 
 
 def card_payload(session: Session, listing_id: uuid.UUID) -> dict[str, Any]:
@@ -811,8 +890,11 @@ def card_payload(session: Session, listing_id: uuid.UUID) -> dict[str, Any]:
         if key in sold
     ]
     owner = _passport_owner(session, listing)
+    shown_uid = owner.uid if listing.show_uid and owner.kind == "passport" else None
     return {
         "id": payload["id"],
+        "kind": owner.kind,
+        "photo": owner.photo,
         "name": payload["name"],
         "server": payload["server"],
         "starCode": payload["starCode"],
@@ -820,7 +902,7 @@ def card_payload(session: Session, listing_id: uuid.UUID) -> dict[str, Any]:
         "expiresAt": payload["expiresAt"],
         "utcOffset": SERVER_UTC_OFFSET[listing.server],
         "priceChangeHours": list(PRICE_CHANGE_LOCAL_HOURS),
-        "uid": owner.uid if listing.show_uid else None,
+        "uid": shown_uid,
         "friends": owner.friends,
         "favorite": owner.favorite,
         "crops": crops,
@@ -831,8 +913,11 @@ def card_payload(session: Session, listing_id: uuid.UUID) -> dict[str, Any]:
 def own_payload(session: Session, listing: MarketListing) -> dict[str, Any]:
     now = datetime.now(UTC)
     payload = listing_payload(listing, market_data(session).crops, now)
+    owner = _passport_owner(session, listing)
     return {
         **payload,
+        "kind": owner.kind,
+        "photo": owner.photo,
         "hidden": report_count(session, listing.id) >= REPORTS_TO_HIDE,
         "showUid": listing.show_uid,
         "cropsExpired": bool(listing.crops) and not payload["crops"],
@@ -1045,6 +1130,11 @@ def _item_names(session: Session, listing: MarketListing) -> tuple[list[str], li
     return crops, shop
 
 
+def _poster_photo(session: Session, listing: MarketListing) -> str:
+    user_id = passport_user_id(listing)
+    return photo_url(session.get(User, user_id) if user_id else None)
+
+
 def report_listing(
     session: Session,
     listing_id: uuid.UUID,
@@ -1093,6 +1183,7 @@ def report_listing(
         "starCode": listing.star_code,
         "server": listing.server,
         "name": listing.name,
+        "photo": _poster_photo(session, listing),
         "crops": crops,
         "shop": shop,
         "reports": count,
@@ -1130,6 +1221,7 @@ def report_feed(
                 "starCode": listing.star_code,
                 "server": listing.server,
                 "name": listing.name,
+                "photo": _poster_photo(session, listing),
                 "crops": crops,
                 "shop": shop,
                 "savedAt": _stamp(listing.saved_at),
@@ -1170,6 +1262,7 @@ def open_reports(session: Session, actor: Actor) -> dict[str, Any]:
                 "starCode": listing.star_code,
                 "server": listing.server,
                 "name": listing.name,
+                "photo": _poster_photo(session, listing),
                 "crops": crops,
                 "shop": shop,
                 "savedAt": _stamp(listing.saved_at),

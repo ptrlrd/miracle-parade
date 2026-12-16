@@ -1514,6 +1514,7 @@ def test_the_report_feed_starts_at_the_cursor(anon, make_bot, db, stocked, sent)
             "starCode": "ABCD-1234",
             "server": "europe",
             "name": "Mochi",
+            "photo": "",
             "crops": site["listing"]["crops"],
             "shop": site["listing"]["shop"],
             "savedAt": site["listing"]["savedAt"],
