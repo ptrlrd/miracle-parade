@@ -21,6 +21,7 @@ from app.routes import (
     public,
     questions,
     records,
+    studio_cards,
     trades,
 )
 from app.services.editing import ServiceError
@@ -153,6 +154,7 @@ def create_app() -> FastAPI:
     app.include_router(questions.router, include_in_schema=False)
     app.include_router(ask.router, include_in_schema=False)
     app.include_router(feedback.router, include_in_schema=False)
+    app.include_router(studio_cards.router, include_in_schema=False)
     app.include_router(overlay.site_router, include_in_schema=False)
     app.include_router(overlay.app_router, include_in_schema=False)
     app.include_router(public.router, prefix="/api", include_in_schema=False)

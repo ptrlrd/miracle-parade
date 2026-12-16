@@ -2213,7 +2213,8 @@
       "textFailed": "No se pudo copiar. Selecciona el texto de la publicación y cópialo tú.",
       "linkFailed": "No se pudo copiar el enlace. Tu barra de direcciones tiene el mismo enlace.",
       "imageFailed": "No se pudo copiar la imagen. Usa «Descargar PNG» en su lugar.",
-      "appsFailed": "No se abrió el menú para compartir. Copia el enlace en su lugar."
+      "appsFailed": "No se abrió el menú para compartir. Copia el enlace en su lugar.",
+      "metaDescription": "Un estilo creado en el Estudio de conjuntos ({pieces}). Abre el enlace para verlo en 3D y probártelo."
     },
     "a11y": {
       "stage": "{name}: {pieces}. {action}",

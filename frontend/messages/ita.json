@@ -2213,7 +2213,8 @@
       "textFailed": "Impossibile copiare. Seleziona il testo del post e copialo tu.",
       "linkFailed": "Impossibile copiare il link. Nella barra degli indirizzi c'è lo stesso link.",
       "imageFailed": "Impossibile copiare l'immagine. Usa invece «Scarica PNG».",
-      "appsFailed": "La condivisione non si è aperta. Copia invece il link."
+      "appsFailed": "La condivisione non si è aperta. Copia invece il link.",
+      "metaDescription": "Un look creato nello Studio dei completi ({pieces}). Apri il link per vederlo in 3D e provarlo."
     },
     "a11y": {
       "stage": "{name}: {pieces}. {action}",

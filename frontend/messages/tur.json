@@ -2213,7 +2213,8 @@
       "textFailed": "Kopyalanamadı. Gönderi metnini seçip kendin kopyala.",
       "linkFailed": "Bağlantı kopyalanamadı. Adres çubuğunda aynı bağlantı var.",
       "imageFailed": "Görsel kopyalanamadı. Bunun yerine PNG indir'i kullan.",
-      "appsFailed": "Paylaşım açılmadı. Bunun yerine bağlantıyı kopyala."
+      "appsFailed": "Paylaşım açılmadı. Bunun yerine bağlantıyı kopyala.",
+      "metaDescription": "Kombin stüdyosunda hazırlanmış bir görünüm ({pieces}). 3D görmek ve denemek için bağlantıyı aç."
     },
     "a11y": {
       "stage": "{name}: {pieces}. {action}",

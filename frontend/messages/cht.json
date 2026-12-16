@@ -2213,7 +2213,8 @@
       "textFailed": "無法複製。請選取貼文文字後自行複製。",
       "linkFailed": "無法複製連結。網址列裡就是同一個連結。",
       "imageFailed": "無法複製圖片。請改用「下載 PNG」。",
-      "appsFailed": "未能開啟分享。請改為複製連結。"
+      "appsFailed": "未能開啟分享。請改為複製連結。",
+      "metaDescription": "在穿搭工作室搭配的造型（{pieces}）。打開連結即可查看 3D 效果並試穿。"
     },
     "a11y": {
       "stage": "{name}：{pieces}。{action}",

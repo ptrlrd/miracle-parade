@@ -1,4 +1,6 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { preload } from "react-dom";
 import { getLocale, getTranslations } from "next-intl/server";
 import { PageData } from "@/app/components/server/PageData";
@@ -7,17 +9,60 @@ import { StudioSeo } from "@/app/components/studio/StudioSeo";
 import { StudioShareButton } from "@/app/components/studio/StudioShareButton";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
+import { listEntities } from "@/lib/api";
+import { LOOK_PARAM, STUDIO_PATH } from "@/lib/character";
+import { localize } from "@/lib/localize";
 import { MODELS_URL } from "@/lib/site";
+import { findStudioCard } from "@/lib/studio-card-meta";
+import { cardCodeFromSearch, lookClothing, matchingSetName, searchFrom } from "@/lib/studio-share";
 import { getStudioCatalog } from "@/lib/wardrobe";
-import { pageMetadata } from "@/lib/seo";
+import { localePath, pageMetadata } from "@/lib/seo";
 import { TitleMark } from "@/app/components/icons/ArtMark";
 
-export async function generateMetadata(): Promise<Metadata> {
+type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
+
+async function sharedLookMetadata(code: string, generic: Metadata): Promise<Metadata | null> {
+  const card = await findStudioCard(code);
+  if (!card) return null;
+  const [t, locale] = await Promise.all([getTranslations("studio"), getLocale() as Promise<Locale>]);
+  const [clothing, sets] = await Promise.all([listEntities("clothing"), listEntities("outfit-set")]).catch(
+    () => [[], []] as const,
+  );
+  const worn = lookClothing(code, clothing);
+  const setName = matchingSetName(worn, clothing, sets);
+  const name = setName ? localize(setName, locale) || t("customLook") : t("customLook");
+  const title = `${name} - ${t("title")}`;
+  const description =
+    worn.length > 0 ? t("share.metaDescription", { pieces: t("share.cardPieces", { count: worn.length }) }) : t("lead");
+  const shared = await pageMetadata(STUDIO_PATH, { title, description });
+  const image = { url: card.url, width: card.width, height: card.height, alt: t("share.cardAlt", { name }) };
+  const url = `${localePath(STUDIO_PATH, locale)}?${new URLSearchParams({ [LOOK_PARAM]: code })}`;
+  return {
+    ...shared,
+    alternates: generic.alternates,
+    openGraph: { ...shared.openGraph, url, images: [image] },
+    twitter: { card: "summary_large_image", images: [image] },
+  };
+}
+
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   const t = await getTranslations("studio");
-  return pageMetadata("/tools/outfit-studio", {
+  const generic = await pageMetadata(STUDIO_PATH, {
     title: t("pageTitle"),
     description: t("lead"),
   });
+  const code = cardCodeFromSearch(searchFrom(await searchParams));
+  if (!code) return generic;
+  try {
+    return (await sharedLookMetadata(code, generic)) ?? generic;
+  } catch {
+    return generic;
+  }
+}
+
+async function RequestTime() {
+  await connection();
+  return null;
 }
 
 export default async function OutfitStudioPage() {
@@ -55,6 +100,9 @@ export default async function OutfitStudioPage() {
         <Studio wardrobe={catalog.wardrobe} sets={catalog.sets} />
         <StudioSeo pieces={catalog.counts.pieces} sets={catalog.counts.sets} lead={t("studio.lead")} />
       </div>
+      <Suspense fallback={null}>
+        <RequestTime />
+      </Suspense>
     </div>
   );
 }

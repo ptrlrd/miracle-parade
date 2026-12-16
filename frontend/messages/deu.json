@@ -2213,7 +2213,8 @@
       "textFailed": "Kopieren hat nicht geklappt. Markiere den Beitragstext und kopiere ihn selbst.",
       "linkFailed": "Der Link ließ sich nicht kopieren. In deiner Adressleiste steht derselbe Link.",
       "imageFailed": "Das Bild ließ sich nicht kopieren. Nutze stattdessen „PNG herunterladen“.",
-      "appsFailed": "Teilen hat sich nicht geöffnet. Kopiere stattdessen den Link."
+      "appsFailed": "Teilen hat sich nicht geöffnet. Kopiere stattdessen den Link.",
+      "metaDescription": "Ein Look aus dem Outfit-Studio ({pieces}). Öffne den Link, um ihn in 3D zu sehen und anzuprobieren."
     },
     "a11y": {
       "stage": "{name}: {pieces}. {action}",

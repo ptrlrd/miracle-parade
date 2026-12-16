@@ -2213,7 +2213,8 @@
       "textFailed": "Tidak bisa menyalin. Pilih teks postingan lalu salin sendiri.",
       "linkFailed": "Tidak bisa menyalin tautan. Bilah alamatmu berisi tautan yang sama.",
       "imageFailed": "Tidak bisa menyalin gambar. Gunakan Unduh PNG saja.",
-      "appsFailed": "Berbagi tidak terbuka. Salin tautannya saja."
+      "appsFailed": "Berbagi tidak terbuka. Salin tautannya saja.",
+      "metaDescription": "Tampilan yang dibuat di Studio pakaian ({pieces}). Buka tautannya untuk melihatnya dalam 3D dan mencobanya."
     },
     "a11y": {
       "stage": "{name}: {pieces}. {action}",

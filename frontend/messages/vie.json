@@ -2213,7 +2213,8 @@
       "textFailed": "Không sao chép được. Hãy chọn nội dung bài đăng và tự sao chép.",
       "linkFailed": "Không sao chép được liên kết. Thanh địa chỉ có cùng liên kết đó.",
       "imageFailed": "Không sao chép được ảnh. Hãy dùng Tải PNG thay thế.",
-      "appsFailed": "Không mở được chia sẻ. Hãy sao chép liên kết thay thế."
+      "appsFailed": "Không mở được chia sẻ. Hãy sao chép liên kết thay thế.",
+      "metaDescription": "Diện mạo phối trong Phòng phối đồ ({pieces}). Mở liên kết để xem 3D và mặc thử."
     },
     "a11y": {
       "stage": "{name}: {pieces}. {action}",

@@ -5,6 +5,7 @@ import { Check, ClipboardCopy, Download, Link2, MessageSquareText, Share2 } from
 import { buttonClasses } from "@/app/components/ui";
 import { cn } from "@/lib/cn";
 import { fileSlug, shareLinks, type ShareChannel } from "@/lib/share-text";
+import { offerShareCard } from "@/lib/studio-share";
 import { drawShareCard, type CardPiece } from "./share-card";
 import { StudioDialog } from "./StudioDialog";
 import { useStudioNames } from "./studio-context";
@@ -66,6 +67,7 @@ export function ShareDialog({
         if (!current) return;
         made = URL.createObjectURL(blob);
         setCard({ blob, src: made });
+        void offerShareCard(url, blob);
       })
       .catch(() => null);
     return () => {
