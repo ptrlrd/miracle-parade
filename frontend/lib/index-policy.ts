@@ -1,6 +1,6 @@
 import type { Locale } from "@/i18n/locales";
 
-export const INDEXED_LOCALES: readonly Locale[] = ["eng", "rus", "tha", "kor", "vie", "cht", "jpn"];
+export const INDEXED_LOCALES: readonly Locale[] = ["eng"];
 
 export const UNINDEXED_SECTIONS: readonly string[] = [
   "clothing",

@@ -452,7 +452,7 @@ export function FriendBoard() {
                   {t("showAll")}
                 </Button>
               ) : account.status === "signedOut" ? (
-                <a href={signInHref("/tools/friend-board")} className={buttonClasses({ size: "compact" })}>
+                <a rel="nofollow" href={signInHref("/tools/friend-board")} className={buttonClasses({ size: "compact" })}>
                   {t("signIn")}
                 </a>
               ) : (
@@ -525,7 +525,7 @@ export function FriendBoard() {
         {account.status === "signedOut" && (
           <div className="flex flex-col items-start gap-2.5">
             <p className="max-w-measure text-small">{t("signInLead")}</p>
-            <a href={signInHref("/tools/friend-board")} className={buttonClasses()}>
+            <a rel="nofollow" href={signInHref("/tools/friend-board")} className={buttonClasses()}>
               {t("signIn")}
             </a>
           </div>

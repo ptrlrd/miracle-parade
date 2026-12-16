@@ -81,8 +81,10 @@ export function alternatesFor(
   href: string,
   locale: Locale,
 ): Metadata["alternates"] {
+  const canonical = localePath(href, locale);
+  if (INDEXED_LOCALES.length < 2) return { canonical };
   return {
-    canonical: localePath(href, locale),
+    canonical,
     languages: {
       ...Object.fromEntries(
         INDEXED_LOCALES.map((l) => [HTML_LANG[l], localePath(href, l)]),

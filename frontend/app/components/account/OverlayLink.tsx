@@ -229,6 +229,7 @@ export function OverlayLink() {
                 </Button>
               ) : (
                 <a
+                  rel="nofollow"
                   href={signInHref(
                     `/overlay-link?link=${encodeURIComponent(linkId ?? "")}`,
                   )}

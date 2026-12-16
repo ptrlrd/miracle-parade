@@ -509,7 +509,7 @@ export function CatchRecords({ creatures }: { creatures: RecordCreature[] }) {
         {account.status === "signedOut" && (
           <div className="flex flex-col items-start gap-2.5">
             <p className="max-w-measure text-small">{t("signInLead")}</p>
-            <a href={signInHref(RECORDS_PATH)} className={buttonClasses()}>
+            <a rel="nofollow" href={signInHref(RECORDS_PATH)} className={buttonClasses()}>
               {fb("signIn")}
             </a>
           </div>

@@ -13,14 +13,14 @@ describe("sitemaps", () => {
   it("lists one file per locale while the paths fit in one", () => {
     expect(sitemapFiles(STATIC_PATHS.length)).toEqual(INDEXED_LOCALES.map((locale) => `${locale}-1.xml`));
     expect(parseSitemapFile("fra-1.xml")).toBeNull();
-    expect(parseSitemapFile("rus-1.xml")).toEqual({ locale: "rus", part: 1 });
-    expect(sitemapIndexXml(10)).toContain("<loc>https://miracleparade.com/sitemaps/kor-1.xml</loc>");
+    expect(parseSitemapFile("eng-1.xml")).toEqual({ locale: "eng", part: 1 });
+    expect(sitemapIndexXml(10)).toContain("<loc>https://miracleparade.com/sitemaps/eng-1.xml</loc>");
   });
 
   it("splits a locale into several files past the limit", () => {
     const files = sitemapFiles(URLS_PER_FILE * 2 + 1);
     expect(files).toHaveLength(INDEXED_LOCALES.length * 3);
-    expect(files.slice(0, 4)).toEqual(["eng-1.xml", "eng-2.xml", "eng-3.xml", "rus-1.xml"]);
+    expect(files.slice(0, 3)).toEqual(["eng-1.xml", "eng-2.xml", "eng-3.xml"]);
   });
 
   it("keeps every file within the sitemap limit", () => {
@@ -43,7 +43,7 @@ describe("sitemaps", () => {
   });
 
   it("reads only well-formed file names", () => {
-    expect(parseSitemapFile("tha-2.xml")).toEqual({ locale: "tha", part: 2 });
+    expect(parseSitemapFile("eng-2.xml")).toEqual({ locale: "eng", part: 2 });
     for (const bad of ["xyz-1.xml", "eng-0.xml", "eng.xml", "eng-1", "../eng-1.xml"]) {
       expect(parseSitemapFile(bad)).toBeNull();
     }

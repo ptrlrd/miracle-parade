@@ -29,7 +29,7 @@ function SignInHere({ className }: { className?: string }) {
   const t = useTranslations("account");
   const pathname = usePathname();
   return (
-    <a href={signInHref(pathname || "/account")} className={cn(buttonClasses({ size: "compact" }), className)}>
+    <a rel="nofollow" href={signInHref(pathname || "/account")} className={cn(buttonClasses({ size: "compact" }), className)}>
       {t("signIn")}
     </a>
   );

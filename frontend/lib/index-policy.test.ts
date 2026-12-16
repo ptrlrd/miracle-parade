@@ -18,7 +18,7 @@ describe("index policy", () => {
   });
 
   it("keeps only the chosen languages in the index", () => {
-    expect(robotsFor("/recipes/mount-veggie-mash", "rus")).toBeUndefined();
+    expect(robotsFor("/recipes/mount-veggie-mash", "eng")).toBeUndefined();
     expect(robotsFor("/recipes/mount-veggie-mash", "fra")).toEqual({ index: false, follow: true });
     expect(robotsFor("/", "chs")).toEqual({ index: false, follow: true });
   });

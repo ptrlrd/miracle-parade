@@ -283,10 +283,10 @@ export async function WrittenArticle({
 
       <footer className="mt-10 flex flex-wrap gap-x-5 gap-y-1 border-t-[3px] border-panel-edge pt-4 text-small">
         <span className="text-muted">{words.footer}</span>
-        <Link href={`/contribute/edit?entry=${encodeURIComponent(page.id)}`} className="link">
+        <Link href={`/contribute/edit?entry=${encodeURIComponent(page.id)}`} rel="nofollow" prefetch={false} className="link">
           {words.edit}
         </Link>
-        <Link href={`/contribute/history?entry=${encodeURIComponent(page.id)}`} className="link">
+        <Link href={`/contribute/history?entry=${encodeURIComponent(page.id)}`} rel="nofollow" prefetch={false} className="link">
           {t("guides.history")}
         </Link>
       </footer>

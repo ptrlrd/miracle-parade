@@ -78,7 +78,7 @@ export function AdminPage() {
             ) : (
               <>
                 <p>{t("adminPage.signIn")}</p>
-                <a href={signInHref("/account/admin")} className={buttonClasses()}>
+                <a rel="nofollow" href={signInHref("/account/admin")} className={buttonClasses()}>
                   {e("signIn")}
                 </a>
               </>

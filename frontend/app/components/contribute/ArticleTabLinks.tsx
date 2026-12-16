@@ -1,15 +1,21 @@
 "use client";
 
 import { useAccount } from "@/app/components/account/account-store";
-import { Link } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
+import { cn } from "@/lib/cn";
 
 const param = (entryId: string) => `?entry=${encodeURIComponent(entryId)}`;
 
 export function EditTab({ entryId, label, className }: { entryId: string; label: string; className: string }) {
+  const router = useRouter();
   return (
-    <Link href={`/contribute/edit${param(entryId)}`} prefetch={false} className={className}>
+    <button
+      type="button"
+      onClick={() => router.push(`/contribute/edit${param(entryId)}`)}
+      className={cn(className, "cursor-pointer")}
+    >
       {label}
-    </Link>
+    </button>
   );
 }
 

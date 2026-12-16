@@ -47,7 +47,7 @@ function SignedOut({ unavailable }: { unavailable: boolean }) {
             </Button>
           </>
         ) : (
-          <a href={signInHref("/account")} className={buttonClasses()}>
+          <a rel="nofollow" href={signInHref("/account")} className={buttonClasses()}>
             {e("signIn")}
           </a>
         )}
