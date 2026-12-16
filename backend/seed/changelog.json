@@ -6,9 +6,9 @@
       {
         "date": "2026-12-17",
         "title": {
-          "eng": "Take a photo of your 3D character for your Market Planet Passport, and listings without an account get a simple passport"
+          "eng": "Make your Planet Passport from your player profile: your name, Star Code, favorite Neighbor and an optional photo of your 3D character, in wide and tall shapes, with or without a Market listing"
         },
-        "href": "/market"
+        "href": "/account"
       },
       {
         "date": "2026-12-17",
@@ -16,13 +16,6 @@
           "eng": "Player profiles show your character in the clothes you list"
         },
         "href": "/minicorner"
-      },
-      {
-        "date": "2026-12-16",
-        "title": {
-          "eng": "The Planet Passport card of your Market listing has a new look in wide and tall shapes, shows your closest Neighbors, and can show your UID if you choose"
-        },
-        "href": "/market"
       },
       {
         "date": "2026-12-16",
