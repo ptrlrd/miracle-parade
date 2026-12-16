@@ -1847,6 +1847,63 @@
                 "eng": "From 2027-02-14 to 2027-02-17",
                 "jpn": "2027-02-14から2027-02-17まで"
               }
+            },
+            {
+              "id": "starsea-call-wildbloom",
+              "kind": "event",
+              "name": {
+                "eng": "Starsea Call: Wildbloom Promenade & Wildbloom Saunter",
+                "jpn": "星海の呼び声：花野のお散歩"
+              },
+              "start": "2027-01-13",
+              "end": "2027-02-24",
+              "rewards": {
+                "eng": "New outfits in the Starsea Call.",
+                "jpn": "星海の呼び声に新しい衣装。"
+              },
+              "href": "https://www.instagram.com/p/DgyBsjWDERb/",
+              "when": {
+                "eng": "From 2027-01-13 to 2027-02-24",
+                "jpn": "2027-01-13から2027-02-24まで"
+              }
+            },
+            {
+              "id": "starsea-call-everbliss",
+              "kind": "event",
+              "name": {
+                "eng": "Starsea Call: Everbliss & Everjoy",
+                "jpn": "星海の呼び声：歳々繁栄"
+              },
+              "start": "2027-01-25",
+              "end": "2027-02-22",
+              "rewards": {
+                "eng": "New outfits in the Starsea Call.",
+                "jpn": "星海の呼び声に新しい衣装。"
+              },
+              "href": "https://www.instagram.com/p/DgyBsjWDERb/",
+              "when": {
+                "eng": "From 2027-01-25 to 2027-02-22",
+                "jpn": "2027-01-25から2027-02-22まで"
+              }
+            },
+            {
+              "id": "starsea-call-everfortune",
+              "kind": "event",
+              "name": {
+                "eng": "Starsea Call: Everfortune Furniture Set",
+                "jpn": "星海の呼び声：歳々繁栄の家具"
+              },
+              "start": "2027-01-25",
+              "end": "2027-02-22",
+              "rewards": {
+                "eng": "A new furniture set in the Starsea Call.",
+                "jpn": "星海の呼び声に新しい家具セット。"
+              },
+              "href": "https://www.instagram.com/p/DgyBsjWDERb/",
+              "when": {
+                "eng": "From 2027-01-25 to 2027-02-22",
+                "jpn": "2027-01-25から2027-02-22まで"
+              }
             }
           ]
         }
