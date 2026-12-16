@@ -6,6 +6,13 @@
       {
         "date": "2026-12-15",
         "title": {
+          "eng": "Shorter share links for the Outfit studio and the House planner; older links still open the same look or house"
+        },
+        "href": "/tools/outfit-studio"
+      },
+      {
+        "date": "2026-12-15",
+        "title": {
           "eng": "The menu button on computers opens every section, tool and social link as app icons, the same as on phones"
         },
         "href": "/"

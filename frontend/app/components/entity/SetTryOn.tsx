@@ -6,7 +6,7 @@ import { useCharacter } from "@/app/components/character/character-store";
 import { useCharacterManifest } from "@/app/components/character/manifest-store";
 import { CharacterStage } from "@/app/components/model/CharacterStage";
 import { Link } from "@/i18n/navigation";
-import { EMPTY_LOOK, mergeLooks, studioHref, wearSet } from "@/lib/character";
+import { EMPTY_LOOK, idsFromPicks, lookHref, mergeLooks, wearSet } from "@/lib/character";
 
 export interface SetTryOnProps {
   setSlug: string;
@@ -29,8 +29,8 @@ export function SetTryOn({ setSlug, label, fallback }: SetTryOnProps) {
         : EMPTY_LOOK,
     [manifest, set, saved],
   );
-  const studio = set && (
-    <Link href={studioHref(set.pieces)} className="link inline-flex min-h-11 items-center text-small">
+  const studio = manifest && set && (
+    <Link href={lookHref(manifest, idsFromPicks(manifest, wearSet(manifest, {}, set)))} className="link inline-flex min-h-11 items-center text-small">
       {t("openStudio")}
     </Link>
   );

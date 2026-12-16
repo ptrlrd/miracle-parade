@@ -1,3 +1,5 @@
+import { isDecimalToken, MalformedLink, openLink, sealLink, type ByteReader, type ByteWriter } from "./packed-link";
+
 export type Surface = "floor" | "wall";
 export type Turn = 0 | 1 | 2 | 3;
 
@@ -52,6 +54,11 @@ export const MAX_SIDE = 16;
 export const MAX_ROOMS = 4;
 export const MAX_ITEMS_PER_ROOM = 120;
 export const PLAN_PARAM = "plan";
+export const HOUSE_PARAM = "h";
+export const HOUSE_LINK_VERSION = 1;
+const PIECE_ID = /^[A-Za-z0-9]{1,64}$/;
+const MAX_PIECE_ID_LENGTH = 64;
+const MAX_DISTINCT = MAX_ROOMS * (MAX_ITEMS_PER_ROOM + 2);
 
 export type Catalog = ReadonlyMap<string, PlannerPiece>;
 
@@ -195,6 +202,161 @@ export function decodePlan(text: string | null | undefined, catalog: Catalog): R
     rooms.push(room);
   }
   return rooms.length > 0 ? rooms : null;
+}
+
+function representable(rooms: readonly Room[]): boolean {
+  if (rooms.length < 1 || rooms.length > MAX_ROOMS) return false;
+  return rooms.every(
+    (room) =>
+      Number.isInteger(room.w) &&
+      Number.isInteger(room.h) &&
+      room.w >= MIN_SIDE &&
+      room.w <= MAX_SIDE &&
+      room.h >= MIN_SIDE &&
+      room.h <= MAX_SIDE &&
+      (room.floor === undefined || PIECE_ID.test(room.floor)) &&
+      (room.wall === undefined || PIECE_ID.test(room.wall)) &&
+      room.items.length <= MAX_ITEMS_PER_ROOM &&
+      room.items.every(
+        (item) =>
+          PIECE_ID.test(item.id) &&
+          Number.isInteger(item.x) &&
+          Number.isInteger(item.y) &&
+          item.x >= 0 &&
+          item.y >= 0 &&
+          item.x < room.w &&
+          item.y < room.h &&
+          [0, 1, 2, 3].includes(item.turn),
+      ),
+  );
+}
+
+function usedIds(rooms: readonly Room[]): { numbers: number[]; names: string[] } {
+  const all = new Set<string>();
+  for (const room of rooms) {
+    if (room.floor !== undefined) all.add(room.floor);
+    if (room.wall !== undefined) all.add(room.wall);
+    for (const item of room.items) all.add(item.id);
+  }
+  const numbers = [...all].filter(isDecimalToken).map(Number).sort((a, b) => a - b);
+  const names = [...all].filter((id) => !isDecimalToken(id)).sort((a, b) => (a < b ? -1 : 1));
+  return { numbers, names };
+}
+
+function writePlan(writer: ByteWriter, rooms: readonly Room[]): void {
+  const { numbers, names } = usedIds(rooms);
+  const index = new Map<string, number>();
+  writer.varint(numbers.length);
+  numbers.forEach((id, at) => {
+    writer.varint(at === 0 ? id : id - numbers[at - 1] - 1);
+    index.set(String(id), at);
+  });
+  writer.varint(names.length);
+  names.forEach((id, at) => {
+    writer.varint(id.length).ascii(id);
+    index.set(id, numbers.length + at);
+  });
+  writer.varint(rooms.length);
+  for (const room of rooms) {
+    writer.byte((room.w - MIN_SIDE) * 16 + (room.h - MIN_SIDE));
+    writer.varint(room.items.length * 4 + (room.floor !== undefined ? 2 : 0) + (room.wall !== undefined ? 1 : 0));
+    if (room.floor !== undefined) writer.varint(index.get(room.floor)!);
+    if (room.wall !== undefined) writer.varint(index.get(room.wall)!);
+    for (const item of room.items) {
+      writer.varint(index.get(item.id)! * 4 + item.turn);
+      writer.byte(item.y * room.w + item.x);
+    }
+  }
+}
+
+function readPlan(reader: ByteReader): Room[] {
+  const ids: string[] = [];
+  const numberCount = reader.bounded(MAX_DISTINCT);
+  let previous = -1;
+  for (let at = 0; at < numberCount; at += 1) {
+    const id = previous + reader.varint() + 1;
+    const text = String(id);
+    if (!isDecimalToken(text)) throw new MalformedLink("piece number");
+    ids.push(text);
+    previous = id;
+  }
+  const nameCount = reader.bounded(MAX_DISTINCT - numberCount);
+  let last = "";
+  for (let at = 0; at < nameCount; at += 1) {
+    const id = reader.ascii(reader.bounded(MAX_PIECE_ID_LENGTH, 1));
+    if (!PIECE_ID.test(id) || isDecimalToken(id) || (at > 0 && id <= last)) throw new MalformedLink("piece name");
+    ids.push(id);
+    last = id;
+  }
+  const used = new Set<number>();
+  const pick = (at: number) => {
+    if (at >= ids.length) throw new MalformedLink("piece index");
+    used.add(at);
+    return ids[at];
+  };
+  const rooms: Room[] = [];
+  const roomCount = reader.bounded(MAX_ROOMS, 1);
+  for (let at = 0; at < roomCount; at += 1) {
+    const size = reader.byte();
+    const w = (size >> 4) + MIN_SIDE;
+    const h = (size & 15) + MIN_SIDE;
+    if (w > MAX_SIDE || h > MAX_SIDE) throw new MalformedLink("room size");
+    const header = reader.bounded(MAX_ITEMS_PER_ROOM * 4 + 3);
+    const room: Room = { w, h, items: [] };
+    if (header & 2) room.floor = pick(reader.varint());
+    if (header & 1) room.wall = pick(reader.varint());
+    for (let count = 0; count < header >> 2; count += 1) {
+      const tag = reader.varint();
+      const id = pick(Math.floor(tag / 4));
+      const cell = reader.byte();
+      if (cell >= w * h) throw new MalformedLink("cell");
+      room.items.push({ id, x: cell % w, y: Math.floor(cell / w), turn: (tag % 4) as Turn });
+    }
+    rooms.push(room);
+  }
+  if (used.size !== ids.length) throw new MalformedLink("unused piece");
+  return rooms;
+}
+
+export function packPlan(rooms: readonly Room[]): string | null {
+  if (!representable(rooms)) return null;
+  return sealLink(HOUSE_LINK_VERSION, (writer) => writePlan(writer, rooms));
+}
+
+export function unpackPlan(text: string | null | undefined): Room[] | null {
+  return openLink(text, HOUSE_LINK_VERSION, readPlan);
+}
+
+function fitsCatalog(rooms: readonly Room[], catalog: Catalog): boolean {
+  return rooms.every(
+    (room) =>
+      (room.floor === undefined || catalog.get(room.floor)?.surface === "floor") &&
+      (room.wall === undefined || catalog.get(room.wall)?.surface === "wall") &&
+      room.items.every((item) => {
+        const piece = catalog.get(item.id);
+        if (!piece || piece.surface) return false;
+        const placed = clampInto(room, item, piece);
+        return placed.x === item.x && placed.y === item.y;
+      }),
+  );
+}
+
+export function decodePackedPlan(text: string | null | undefined, catalog: Catalog): Room[] | null {
+  const rooms = unpackPlan(text);
+  return rooms && fitsCatalog(rooms, catalog) ? rooms : null;
+}
+
+export function planFromSearch(search: string, catalog: Catalog): Room[] | null {
+  const params = new URLSearchParams(search);
+  if (params.has(HOUSE_PARAM)) return decodePackedPlan(params.get(HOUSE_PARAM), catalog);
+  return decodePlan(params.get(PLAN_PARAM), catalog);
+}
+
+export function writePlanParams(params: URLSearchParams, rooms: readonly Room[]): void {
+  const packed = packPlan(rooms);
+  params.delete(packed === null ? HOUSE_PARAM : PLAN_PARAM);
+  if (packed === null) params.set(PLAN_PARAM, encodePlan(rooms));
+  else params.set(HOUSE_PARAM, packed);
 }
 
 export function levelOf(rooms: readonly Room[]): number | null {
