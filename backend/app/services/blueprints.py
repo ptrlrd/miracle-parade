@@ -2,14 +2,14 @@ import logging
 import re
 import uuid
 from collections import Counter
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
-from sqlalchemy import delete, func, select
+from sqlalchemy import delete, func, literal, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
-from app.models import Blueprint, BlueprintLike, BlueprintReport, Entity
+from app.models import Blueprint, BlueprintCreator, BlueprintLike, BlueprintReport, Entity
 from app.serialize import public_condition
 from app.services import uploads
 from app.services.editing import Actor, Forbidden, Invalid, NotFound
@@ -34,7 +34,14 @@ PAGE_SIZE = 24
 USING_MAX = 12
 HIDE_AT_REPORTS = 3
 SIZES = {"small": (0, 15), "medium": (16, 35), "large": (36, None)}
-SORTS = ("liked", "new")
+SORTS = ("liked", "new", "trending")
+IMAGES_MAX = 6
+REMIXES_SHOWN = 12
+PICKS_MAX = 6
+PICKS_DAYS = 7
+TRENDING_DAYS = 14
+TRENDING_HALF_LIFE_HOURS = 72
+QUERY_MAX = 60
 SAVES_PER_MINUTE = 6
 REF = re.compile(r"[a-z-]{2,20}\.[A-Za-z0-9_-]{1,40}")
 
@@ -44,7 +51,29 @@ def _require_person(actor: Actor) -> None:
         raise Forbidden("Blueprints are shared by people, not bots.")
 
 
-def payload(blueprint: Blueprint) -> dict[str, Any]:
+def _picture(key: str) -> dict[str, str]:
+    return {"large": uploads.public_url(key), "small": uploads.public_url(key, "-640")}
+
+
+def creator_card(creator: BlueprintCreator | None) -> dict[str, str] | None:
+    if creator is None:
+        return None
+    return {"handle": creator.handle, "name": creator.name}
+
+
+def creators_of(session: Session, user_ids: set[uuid.UUID]) -> dict[uuid.UUID, BlueprintCreator]:
+    if not user_ids:
+        return {}
+    found = session.scalars(select(BlueprintCreator).where(BlueprintCreator.user_id.in_(user_ids)))
+    return {creator.user_id: creator for creator in found}
+
+
+def payloads(session: Session, found: list[Blueprint]) -> list[dict[str, Any]]:
+    creators = creators_of(session, {blueprint.user_id for blueprint in found})
+    return [payload(blueprint, creators.get(blueprint.user_id)) for blueprint in found]
+
+
+def payload(blueprint: Blueprint, by: BlueprintCreator | None = None) -> dict[str, Any]:
     return {
         "id": str(blueprint.id),
         "server": blueprint.server,
@@ -56,19 +85,35 @@ def payload(blueprint: Blueprint) -> dict[str, Any]:
         "styleTags": list(blueprint.style_tags),
         "pieces": list(blueprint.pieces),
         "pieceCount": blueprint.piece_count,
-        "image": {
-            "large": uploads.public_url(blueprint.image),
-            "small": uploads.public_url(blueprint.image, "-640"),
-        }
-        if blueprint.image
-        else None,
+        "image": _picture(blueprint.images[0]) if blueprint.images else None,
+        "images": [_picture(key) for key in blueprint.images],
+        "by": creator_card(by),
+        "remixOf": str(blueprint.remix_of) if blueprint.remix_of else None,
+        "comments": blueprint.comments,
         "likes": blueprint.likes,
         "sharedOn": blueprint.created_at.astimezone(UTC).date().isoformat(),
     }
 
 
-def own_payload(blueprint: Blueprint) -> dict[str, Any]:
-    return {**payload(blueprint), "hidden": blueprint.hidden}
+def own_payload(session: Session, blueprint: Blueprint) -> dict[str, Any]:
+    by = session.get(BlueprintCreator, blueprint.user_id)
+    return {**payload(blueprint, by), "hidden": blueprint.hidden}
+
+
+def detail_payload(session: Session, blueprint: Blueprint) -> dict[str, Any]:
+    by = session.get(BlueprintCreator, blueprint.user_id)
+    source = session.get(Blueprint, blueprint.remix_of) if blueprint.remix_of else None
+    remixes = session.scalars(
+        select(Blueprint)
+        .where(Blueprint.remix_of == blueprint.id, Blueprint.hidden.is_(False))
+        .order_by(Blueprint.likes.desc(), Blueprint.created_at.desc())
+        .limit(REMIXES_SHOWN)
+    ).all()
+    return {
+        **payload(blueprint, by),
+        "remixSource": payloads(session, [source])[0] if source and not source.hidden else None,
+        "remixes": payloads(session, list(remixes)),
+    }
 
 
 def _tags(values: list[int], allowed: frozenset[int], most: int, label: str) -> list[int]:
@@ -116,6 +161,7 @@ def _fields(session: Session, body: dict[str, Any]) -> dict[str, Any]:
         raise Invalid("Pick at least one place or room.")
     pieces = clean_pieces(session, body.get("pieces", []))
     return {
+        "remix_of": _remix_source(session, body.get("remixOf")),
         "server": body["server"],
         "title": title,
         "code": clean_code(body.get("code", ""), "blueprint code"),
@@ -126,6 +172,19 @@ def _fields(session: Session, body: dict[str, Any]) -> dict[str, Any]:
         "pieces": pieces,
         "piece_count": sum(piece["qty"] for piece in pieces),
     }
+
+
+def _remix_source(session: Session, value: Any) -> uuid.UUID | None:
+    if not value:
+        return None
+    try:
+        source_id = uuid.UUID(str(value))
+    except ValueError as wrong:
+        raise Invalid("The blueprint this remixes was not found.") from wrong
+    source = session.get(Blueprint, source_id)
+    if source is None or source.hidden:
+        raise Invalid("The blueprint this remixes was not found.")
+    return source.id
 
 
 def create(session: Session, actor: Actor, body: dict[str, Any]) -> Blueprint:
@@ -139,6 +198,9 @@ def create(session: Session, actor: Actor, body: dict[str, Any]) -> Blueprint:
     session.add(blueprint)
     session.flush()
     session.refresh(blueprint)
+    from app.services import blueprint_social
+
+    blueprint_social.announce_post(session, blueprint)
     return blueprint
 
 
@@ -154,7 +216,10 @@ def update(
     session: Session, actor: Actor, blueprint_id: uuid.UUID, body: dict[str, Any]
 ) -> Blueprint:
     blueprint = _own(session, actor, blueprint_id)
-    for name, value in _fields(session, body).items():
+    fields = _fields(session, body)
+    if fields["remix_of"] == blueprint.id:
+        raise Invalid("A blueprint can't be a remix of itself.")
+    for name, value in fields.items():
         setattr(blueprint, name, value)
     blueprint.updated_at = datetime.now(UTC)
     session.flush()
@@ -166,10 +231,31 @@ def delete_own(session: Session, actor: Actor, blueprint_id: uuid.UUID) -> None:
     session.flush()
 
 
+def _set_images(blueprint: Blueprint, keys: list[str]) -> None:
+    blueprint.images = keys
+    blueprint.image = keys[0] if keys else ""
+    blueprint.updated_at = datetime.now(UTC)
+
+
 def set_image(session: Session, actor: Actor, blueprint_id: uuid.UUID, raw: bytes) -> Blueprint:
     blueprint = _own(session, actor, blueprint_id)
-    blueprint.image = uploads.store_screenshot(f"blueprints/{blueprint.id}", raw)
-    blueprint.updated_at = datetime.now(UTC)
+    if len(blueprint.images) >= IMAGES_MAX:
+        raise Invalid(f"A blueprint can have up to {IMAGES_MAX} pictures.")
+    key = uploads.store_screenshot(f"blueprints/{blueprint.id}", raw)
+    if key not in blueprint.images:
+        _set_images(blueprint, [*blueprint.images, key])
+    session.flush()
+    return blueprint
+
+
+def arrange_images(
+    session: Session, actor: Actor, blueprint_id: uuid.UUID, order: list[int]
+) -> Blueprint:
+    blueprint = _own(session, actor, blueprint_id)
+    keys = list(blueprint.images)
+    if len(set(order)) != len(order) or any(not 0 <= at < len(keys) for at in order):
+        raise Invalid("The picture order does not match this blueprint's pictures.")
+    _set_images(blueprint, [keys[at] for at in order])
     session.flush()
     return blueprint
 
@@ -184,8 +270,22 @@ def listing(
     size: str | None = None,
     sort: str = "liked",
     page: int = 1,
+    q: str | None = None,
+    creator: str | None = None,
+    owners: list[uuid.UUID] | None = None,
 ) -> dict[str, Any]:
     query = select(Blueprint).where(Blueprint.hidden.is_(False))
+    if q and (words := q.strip()[:QUERY_MAX]):
+        escaped = words.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+        query = query.where(Blueprint.title.ilike(f"%{escaped}%", escape="\\"))
+    if creator:
+        query = query.where(
+            Blueprint.user_id.in_(
+                select(BlueprintCreator.user_id).where(BlueprintCreator.handle == creator.lower())
+            )
+        )
+    if owners is not None:
+        query = query.where(Blueprint.user_id.in_(owners) if owners else literal(False))
     if server:
         query = query.where(Blueprint.server == server)
     if place is not None:
@@ -200,21 +300,72 @@ def listing(
         if most is not None:
             query = query.where(Blueprint.piece_count <= most)
     total = session.scalar(select(func.count()).select_from(query.subquery())) or 0
-    order = (
-        (Blueprint.created_at.desc(),)
-        if sort == "new"
-        else (Blueprint.likes.desc(), Blueprint.created_at.desc())
-    )
     page = max(1, page)
+    if sort == "trending":
+        heat = trending_heat()
+        query = query.outerjoin(heat, heat.c.blueprint_id == Blueprint.id)
+        order = (
+            func.coalesce(heat.c.heat, 0).desc(),
+            Blueprint.likes.desc(),
+            Blueprint.created_at.desc(),
+        )
+    elif sort == "new":
+        order = (Blueprint.created_at.desc(),)
+    else:
+        order = (Blueprint.likes.desc(), Blueprint.created_at.desc())
     found = session.scalars(
         query.order_by(*order, Blueprint.id).offset((page - 1) * PAGE_SIZE).limit(PAGE_SIZE)
     ).all()
     return {
-        "items": [payload(blueprint) for blueprint in found],
+        "items": payloads(session, list(found)),
         "total": total,
         "page": page,
         "pageSize": PAGE_SIZE,
     }
+
+
+def trending_heat():
+    age_hours = func.extract("epoch", func.now() - BlueprintLike.created_at) / 3600
+    return (
+        select(
+            BlueprintLike.blueprint_id,
+            func.sum(func.power(0.5, age_hours / TRENDING_HALF_LIFE_HOURS)).label("heat"),
+        )
+        .where(BlueprintLike.created_at > func.now() - timedelta(days=TRENDING_DAYS))
+        .group_by(BlueprintLike.blueprint_id)
+        .subquery()
+    )
+
+
+def picks(session: Session) -> list[dict[str, Any]]:
+    recent = (
+        select(BlueprintLike.blueprint_id, func.count().label("fresh"))
+        .where(BlueprintLike.created_at > func.now() - timedelta(days=PICKS_DAYS))
+        .group_by(BlueprintLike.blueprint_id)
+        .subquery()
+    )
+    found = list(
+        session.scalars(
+            select(Blueprint)
+            .join(recent, recent.c.blueprint_id == Blueprint.id)
+            .where(Blueprint.hidden.is_(False))
+            .order_by(recent.c.fresh.desc(), Blueprint.likes.desc(), Blueprint.created_at.desc())
+            .limit(PICKS_MAX)
+        ).all()
+    )
+    if len(found) < PICKS_MAX:
+        seen = {blueprint.id for blueprint in found}
+        found += [
+            blueprint
+            for blueprint in session.scalars(
+                select(Blueprint)
+                .where(Blueprint.hidden.is_(False))
+                .order_by(Blueprint.likes.desc(), Blueprint.created_at.desc())
+                .limit(PICKS_MAX * 2)
+            ).all()
+            if blueprint.id not in seen
+        ][: PICKS_MAX - len(found)]
+    return payloads(session, found)
 
 
 def facets(session: Session, server: str | None = None) -> dict[str, Any]:
@@ -251,7 +402,7 @@ def using(session: Session, ref: str) -> list[dict[str, Any]]:
         .order_by(Blueprint.likes.desc(), Blueprint.created_at.desc())
         .limit(USING_MAX)
     ).all()
-    return [payload(blueprint) for blueprint in found]
+    return payloads(session, list(found))
 
 
 def mine(session: Session, actor: Actor) -> dict[str, Any]:
@@ -265,9 +416,10 @@ def mine(session: Session, actor: Actor) -> dict[str, Any]:
         select(BlueprintLike.blueprint_id).where(BlueprintLike.user_id == actor.user_id)
     ).all()
     return {
-        "blueprints": [own_payload(blueprint) for blueprint in found],
+        "blueprints": [own_payload(session, blueprint) for blueprint in found],
         "liked": [str(blueprint_id) for blueprint_id in liked],
         "max": OWN_MAX,
+        "imagesMax": IMAGES_MAX,
         "uploads": uploads.enabled(),
     }
 
@@ -276,11 +428,17 @@ def like(session: Session, actor: Actor, blueprint_id: uuid.UUID, liked: bool) -
     _require_person(actor)
     blueprint = detail(session, blueprint_id)
     if liked:
-        session.execute(
+        added = session.execute(
             insert(BlueprintLike)
             .values(blueprint_id=blueprint.id, user_id=actor.user_id)
             .on_conflict_do_nothing()
         )
+        if added.rowcount:
+            from app.services import blueprint_social
+
+            blueprint_social.notify(
+                session, blueprint.user_id, "like", actor.user_id, blueprint_id=blueprint.id
+            )
     else:
         session.execute(
             delete(BlueprintLike).where(

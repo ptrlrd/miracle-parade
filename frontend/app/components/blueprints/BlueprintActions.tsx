@@ -3,10 +3,11 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { Flag, Heart, Pencil } from "lucide-react";
+import { Flag, Heart, Pencil, Shuffle } from "lucide-react";
 import { useAccount } from "@/app/components/account/account-store";
 import { Notice } from "@/app/components/contribute/shared";
 import { ConfirmButton } from "@/app/components/tools/FriendBoard";
+import { SaveButton } from "./SocialParts";
 import { Button, buttonClasses } from "@/app/components/ui";
 import { Link, useRouter } from "@/i18n/navigation";
 import { BLUEPRINTS_PATH, SHARE_PATH } from "@/lib/blueprints";
@@ -21,6 +22,7 @@ interface Standing {
 
 export function BlueprintActions({ id, likes: startLikes }: { id: string; likes: number }) {
   const t = useTranslations("blueprints");
+  const ts = useTranslations("blueprintSocial");
   const fb = useTranslations("friendBoard");
   const router = useRouter();
   const pathname = usePathname();
@@ -138,6 +140,16 @@ export function BlueprintActions({ id, likes: startLikes }: { id: string; likes:
           {t("likes", { count: Math.max(0, likes) })}
         </span>
       </div>
+      <SaveButton blueprintId={id} />
+      {me && (
+        <Link
+          href={`${SHARE_PATH}?remix=${id}`}
+          className={cn(buttonClasses({ variant: "quiet", size: "sm" }), "min-h-11 self-start")}
+        >
+          <Shuffle aria-hidden className="size-4" strokeWidth={2.6} />
+          {ts("remixThis")}
+        </Link>
+      )}
       {notice && <Notice tone={notice.tone}>{notice.text}</Notice>}
       {known && (
         <div className="flex flex-wrap items-center gap-2">

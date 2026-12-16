@@ -3,7 +3,7 @@
 import { Suspense, useEffect, useId, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { ChevronLeft, ChevronRight, SlidersHorizontal } from "lucide-react";
+import { ChevronLeft, ChevronRight, Search, SlidersHorizontal } from "lucide-react";
 import {
   BlueprintCard,
   usePieceIndex,
@@ -11,7 +11,8 @@ import {
 } from "@/app/components/blueprints/BlueprintParts";
 import { ItemPicker } from "@/app/components/tools/ItemPicker";
 import { Segmented } from "@/app/components/ui/Segmented";
-import { Button, EmptyState, SectionMark, Select, buttonClasses, chipClasses } from "@/app/components/ui";
+import { Button, EmptyState, SectionMark, Select, TextInput, buttonClasses, chipClasses } from "@/app/components/ui";
+import { useSocial } from "./social-store";
 import { Link } from "@/i18n/navigation";
 import {
   BLUEPRINT_SERVERS,
@@ -19,6 +20,7 @@ import {
   BLUEPRINT_SORTS,
   EMPTY_QUERY,
   PIECE_KINDS,
+  QUERY_MAX,
   SHARE_PATH,
   blueprintSearch,
   pageCount,
@@ -126,6 +128,7 @@ function TagFilter({
 
 function GalleryView({ tags, search }: { tags: BlueprintTags; search: string }) {
   const t = useTranslations("blueprints");
+  const ts = useTranslations("blueprintSocial");
   const fb = useTranslations("friendBoard");
   const serverName = useTranslations("server.short");
   const uid = useId();
@@ -138,10 +141,28 @@ function GalleryView({ tags, search }: { tags: BlueprintTags; search: string }) 
   const [pieceRound, setPieceRound] = useState(0);
   const resultsRef = useRef<HTMLElement>(null);
 
+  const social = useSocial({ eager: true });
+  const signedIn = social.status === "ready";
+  const [typed, setTyped] = useState(query.q);
+  const [typedFor, setTypedFor] = useState(query.q);
+  if (typedFor !== query.q) {
+    setTypedFor(query.q);
+    setTyped(query.q);
+  }
+
+  useEffect(() => {
+    const next = typed.trim().slice(0, QUERY_MAX);
+    if (next === parseBlueprintQuery(key).q) return;
+    const timer = window.setTimeout(() => {
+      writeUrl({ ...parseBlueprintQuery(key), q: next, page: 1 }, false);
+    }, 350);
+    return () => window.clearTimeout(timer);
+  }, [typed, key]);
+
   useEffect(() => {
     let current = true;
-    editorApi
-      .blueprints(parseBlueprintQuery(key))
+    const wanted = parseBlueprintQuery(key);
+    (wanted.following ? editorApi.blueprintFeed(wanted.page) : editorApi.blueprints(wanted))
       .then((page) => {
         if (current) setLoaded({ key, round, page });
       })
@@ -159,8 +180,10 @@ function GalleryView({ tags, search }: { tags: BlueprintTags; search: string }) 
   const page = loaded?.page ?? null;
   const facets = page?.facets ?? null;
   const pages = page ? pageCount(page.total, page.pageSize) : 1;
-  const filtered = query.place !== null || query.style !== null || Boolean(query.piece) || Boolean(query.size);
-  const nothingShared = page !== null && page.total === 0 && !filtered && !query.server;
+  const filtered =
+    query.place !== null || query.style !== null || Boolean(query.piece) || Boolean(query.size) || Boolean(query.q);
+  const nothingShared = page !== null && page.total === 0 && !filtered && !query.server && !query.following;
+  const feedOnly = query.following;
   const activeFilters = [query.place, query.style, query.piece || null, query.size || null].filter(
     (value) => value !== null,
   ).length;
@@ -241,6 +264,36 @@ function GalleryView({ tags, search }: { tags: BlueprintTags; search: string }) 
 
   return (
     <div className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-center gap-3">
+        {signedIn && (
+          <Segmented
+            legend={ts("show")}
+            name={`${uid}-feed`}
+            className="auto-cols-max self-start [&>label]:px-3.5 [&>label]:whitespace-nowrap"
+            value={query.following ? "following" : "everyone"}
+            onChange={(next) => writeUrl({ ...EMPTY_QUERY, following: next === "following" }, false)}
+            options={[
+              { value: "everyone" as const, label: ts("everyone") },
+              { value: "following" as const, label: ts("followingTab") },
+            ]}
+          />
+        )}
+        {!feedOnly && (
+          <label className="relative flex min-w-0 flex-1 basis-64 items-center">
+            <span className="sr-only">{ts("searchLabel")}</span>
+            <Search aria-hidden className="pointer-events-none absolute left-3 size-4 text-muted" strokeWidth={2.6} />
+            <TextInput
+              type="search"
+              value={typed}
+              onChange={(event) => setTyped(event.target.value)}
+              maxLength={QUERY_MAX}
+              placeholder={ts("searchPlaceholder")}
+              className="w-full pl-9"
+            />
+          </label>
+        )}
+      </div>
+      {!feedOnly && (
       <Segmented
         legend={t("server")}
         name={`${uid}-server`}
@@ -252,9 +305,10 @@ function GalleryView({ tags, search }: { tags: BlueprintTags; search: string }) 
           ...BLUEPRINT_SERVERS.map((server) => ({ value: server, label: serverName(server) })),
         ]}
       />
+      )}
 
-      <div className={cn("grid gap-4 lg:gap-6", !nothingShared && "lg:grid-cols-[17rem_minmax(0,1fr)]")}>
-        <aside aria-labelledby={`${uid}-filters`} className={cn("min-w-0", nothingShared && "hidden")}>
+      <div className={cn("grid gap-4 lg:gap-6", !nothingShared && !feedOnly && "lg:grid-cols-[17rem_minmax(0,1fr)]")}>
+        <aside aria-labelledby={`${uid}-filters`} className={cn("min-w-0", (nothingShared || feedOnly) && "hidden")}>
           <Button
             variant="secondary"
             className="w-full lg:hidden"
@@ -292,7 +346,7 @@ function GalleryView({ tags, search }: { tags: BlueprintTags; search: string }) 
                 </span>
               )}
             </div>
-            <label className="flex min-w-0 items-center gap-2 text-fine font-bold">
+            <label className={cn("flex min-w-0 items-center gap-2 text-fine font-bold", feedOnly && "hidden")}>
               {t("sort")}
               <Select
                 value={query.sort}
@@ -345,7 +399,7 @@ function GalleryView({ tags, search }: { tags: BlueprintTags; search: string }) 
                 )
               }
             >
-              {filtered || query.server ? t("emptyFiltered") : t("empty")}
+              {feedOnly ? ts("emptyFeed") : filtered || query.server ? t("emptyFiltered") : t("empty")}
             </EmptyState>
           )}
           {page && page.items.length > 0 && (

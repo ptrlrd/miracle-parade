@@ -4,12 +4,16 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getSiteFormatter } from "@/i18n/server-format";
 import { BlueprintActions } from "@/app/components/blueprints/BlueprintActions";
+import { BlueprintComments } from "@/app/components/blueprints/BlueprintComments";
+import { BlueprintImages } from "@/app/components/blueprints/BlueprintImages";
+import { BlueprintGrid } from "@/app/components/blueprints/BlueprintGrid";
+import { ByLine, FollowButton } from "@/app/components/blueprints/SocialParts";
 import { BlueprintPicture, CopyBlueprintCode } from "@/app/components/blueprints/BlueprintParts";
 import { IconTile, LeafHeading, SectionMark, Tag } from "@/app/components/ui";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { resolveRefs } from "@/lib/api";
-import { BLUEPRINTS_PATH, groupPieces, pieceKind, tagNames, type Blueprint } from "@/lib/blueprints";
+import { BLUEPRINTS_PATH, creatorHref, groupPieces, pieceKind, tagNames, type Blueprint } from "@/lib/blueprints";
 import { getBlueprint, getBlueprintTags } from "@/lib/blueprints-server";
 import { entityHref } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
@@ -100,7 +104,7 @@ async function Detail({ params }: Props) {
     ).catch(() => [] as Entity[]),
     summarize(blueprint, locale),
   ]);
-  const seo = await getTranslations("seo");
+  const [seo, social] = await Promise.all([getTranslations("seo"), getTranslations("blueprintSocial")]);
   const byId = new Map<string, Entity>(entities.map((entity) => [entity.id, entity]));
   const placeNames = tagNames(tags.places);
   const styleNames = tagNames(tags.styles);
@@ -139,8 +143,21 @@ async function Detail({ params }: Props) {
       description,
       inLanguage: HTML_LANG[locale],
       dateCreated: blueprint.sharedOn,
-      ...(blueprint.image ? { image: blueprint.image.large } : {}),
+      ...(blueprint.images.length > 0 ? { image: blueprint.images.map((image) => image.large) } : {}),
+      ...(blueprint.by
+        ? {
+            author: {
+              "@type": "Person",
+              name: blueprint.by.name,
+              url: absoluteUrl(localePath(creatorHref(blueprint.by.handle), locale)),
+            },
+          }
+        : {}),
       ...(blueprint.creator ? { creator: { "@type": "Person", name: blueprint.creator } } : {}),
+      commentCount: blueprint.comments,
+      ...(blueprint.remixSource
+        ? { isBasedOn: absoluteUrl(localePath(`${BLUEPRINTS_PATH}/${blueprint.remixSource.id}`, locale)) }
+        : {}),
       keywords: [...places, ...styles].join(", ") || undefined,
       interactionStatistic: {
         "@type": "InteractionCounter",
@@ -175,6 +192,23 @@ async function Detail({ params }: Props) {
       </p>
       <header className="mt-1.5">
         <h1 className="break-words">{blueprint.title}</h1>
+        {blueprint.by && (
+          <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-small">
+            <ByLine by={blueprint.by} />
+            <FollowButton handle={blueprint.by.handle} />
+          </div>
+        )}
+        {blueprint.remixSource && (
+          <p className="mt-1.5 text-small">
+            {t.rich("remixOf", {
+              title: () => (
+                <Link href={`${BLUEPRINTS_PATH}/${blueprint.remixSource!.id}`} className="link font-bold">
+                  {blueprint.remixSource!.title}
+                </Link>
+              ),
+            })}
+          </p>
+        )}
         {(places.length > 0 || styles.length > 0) && (
           <div className="mt-2 flex flex-wrap gap-1.5">
             {places.map((name) => (
@@ -194,19 +228,8 @@ async function Detail({ params }: Props) {
 
       <div className="mt-4 grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-7">
         <div className="min-w-0">
-          {blueprint.image ? (
-            <a href={blueprint.image.large} target="_blank" rel="noopener" className="block rounded-ctl">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={blueprint.image.large}
-                alt={t("pictureOf", { title: blueprint.title })}
-                width={1600}
-                height={1000}
-                decoding="async"
-                fetchPriority="high"
-                className="w-full rounded-ctl border-4 border-snow bg-panel-edge object-contain"
-              />
-            </a>
+          {blueprint.images.length > 0 ? (
+            <BlueprintImages images={blueprint.images} title={blueprint.title} />
           ) : (
             <BlueprintPicture image={null} title={blueprint.title} large />
           )}
@@ -285,6 +308,21 @@ async function Detail({ params }: Props) {
           );
         })}
       </section>
+
+      {blueprint.remixes.length > 0 && (
+        <section aria-labelledby="remixes" className="mt-8">
+          <LeafHeading
+            id="remixes"
+            title={social("remixes")}
+            tone="furniture"
+            variant="article"
+            count={blueprint.remixes.length}
+          />
+          <BlueprintGrid blueprints={blueprint.remixes} tags={tags} />
+        </section>
+      )}
+
+      <BlueprintComments blueprintId={blueprint.id} ownerHandle={blueprint.by?.handle ?? null} />
     </article>
   );
 }

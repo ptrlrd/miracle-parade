@@ -2,7 +2,16 @@ import { readReply, type AskOutcome, type AskStatus } from "@/lib/ask-site";
 import {
   blueprintParams,
   type Blueprint,
+  type BlueprintComment,
+  type BlueprintDetail,
   type BlueprintFields,
+  type CollectionPage,
+  type CollectionSummary,
+  type CreatorPage,
+  type CreatorProfile,
+  type MyCollection,
+  type SiteNotification,
+  type SocialMe,
   type BlueprintPage,
   type BlueprintQuery,
   type MyBlueprints,
@@ -744,7 +753,50 @@ export const editorApi = {
     call<{ removed: string }>("POST", `/api/editor/posts/${enc(postId)}/remove`),
   blueprints: (filters: BlueprintQuery) =>
     call<BlueprintPage>("GET", `/api/editor/blueprints/list${query(blueprintParams(filters))}`),
-  blueprint: (id: string) => call<{ blueprint: Blueprint }>("GET", `/api/editor/blueprints/${enc(id)}`),
+  blueprint: (id: string) => call<{ blueprint: BlueprintDetail }>("GET", `/api/editor/blueprints/${enc(id)}`),
+  blueprintPicks: () => call<{ blueprints: Blueprint[] }>("GET", "/api/editor/blueprints/picks"),
+  blueprintFeed: (page: number) => call<BlueprintPage>("GET", `/api/editor/blueprints/feed${query({ page: String(page) })}`),
+  blueprintSocial: () => call<SocialMe>("GET", "/api/editor/blueprints/me"),
+  saveCreatorProfile: (body: { handle: string; name: string; bio: string }) =>
+    call<{ profile: CreatorProfile }>("POST", "/api/editor/blueprints/me", body),
+  creatorPage: (handle: string) => call<CreatorPage>("GET", `/api/editor/blueprints/creators/${enc(handle)}`),
+  followCreator: (handle: string, following: boolean) =>
+    call<{ following: boolean; followers: number }>("POST", `/api/editor/blueprints/creators/${enc(handle)}/follow`, {
+      following,
+    }),
+  notifications: () => call<{ unread: number; items: SiteNotification[] }>("GET", "/api/editor/blueprints/notifications"),
+  readNotifications: () => call<{ unread: number }>("POST", "/api/editor/blueprints/notifications/read"),
+  myCollections: () => call<{ collections: MyCollection[]; max: number }>("GET", "/api/editor/blueprints/collections/mine"),
+  collection: (id: string) => call<CollectionPage>("GET", `/api/editor/blueprints/collections/${enc(id)}`),
+  createCollection: (body: { title: string; note: string; public: boolean }) =>
+    call<{ collection: CollectionSummary }>("POST", "/api/editor/blueprints/collections", body),
+  updateCollection: (id: string, body: { title: string; note: string; public: boolean }) =>
+    call<{ collection: CollectionSummary }>("POST", `/api/editor/blueprints/collections/${enc(id)}`, body),
+  deleteCollection: (id: string) =>
+    call<{ deleted: string }>("POST", `/api/editor/blueprints/collections/${enc(id)}/delete`),
+  collectBlueprint: (blueprintId: string, collectionId: string | null, keep: boolean) =>
+    call<{ collection: string; kept: boolean }>("POST", "/api/editor/blueprints/collect", {
+      blueprintId,
+      ...(collectionId ? { collectionId } : {}),
+      keep,
+    }),
+  blueprintComments: (id: string) =>
+    call<{ comments: BlueprintComment[] }>("GET", `/api/editor/blueprints/${enc(id)}/comments`),
+  commentOnBlueprint: (id: string, body: string, parentId: string | null) =>
+    call<{ comment: BlueprintComment }>("POST", `/api/editor/blueprints/${enc(id)}/comments`, {
+      body,
+      ...(parentId ? { parentId } : {}),
+    }),
+  deleteComment: (id: string) => call<{ deleted: string }>("POST", `/api/editor/blueprints/comments/${enc(id)}/delete`),
+  reportComment: (id: string) => call<{ reported: string }>("POST", `/api/editor/blueprints/comments/${enc(id)}/report`),
+  scanBlueprint: (data: string, locale: string) =>
+    call<{ screen: "list" | "scene"; pieces: { ref: string; qty: number; sure: boolean }[]; unmatched: string[] }>(
+      "POST",
+      "/api/editor/blueprints/scan",
+      { data, locale },
+    ),
+  arrangeBlueprintImages: (id: string, order: number[]) =>
+    call<{ blueprint: OwnBlueprint }>("POST", `/api/editor/blueprints/${enc(id)}/images`, { order }),
   blueprintsUsing: (ref: string) =>
     call<{ blueprints: Blueprint[] }>("GET", `/api/editor/blueprints/using/${enc(ref)}`),
   myBlueprints: () => call<MyBlueprints>("GET", "/api/editor/blueprints/mine"),

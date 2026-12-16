@@ -10,7 +10,7 @@ export const OTHER_TOOLS = [
   { href: "/tools/flower-breeding", key: "flowers", art: "flower" },
   { href: "/tools/gifts", key: "gifts", art: "gift" },
   { href: "/tools/friend-board", key: "friends", art: "friend" },
-  { href: "/blueprints", key: "blueprints", art: "blueprint" },
+  { href: "/minicorner", key: "blueprints", art: "blueprint" },
   { href: "/tools/code-board", key: "codeBoard", art: "megaphone" },
   { href: "/tools/trade-board", key: "tradeBoard", art: "trade" },
   { href: "/tools/questions", key: "questions", art: "question" },

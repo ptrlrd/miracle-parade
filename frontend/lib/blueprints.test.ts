@@ -12,6 +12,8 @@ import {
   isBlueprintId,
   pageCount,
   parseBlueprintQuery,
+  threadComments,
+  isHandle,
   previewPieces,
   readBlueprintTags,
   removePiece,
@@ -27,6 +29,8 @@ describe("the gallery address", () => {
     expect(
       parseBlueprintQuery("server=asia&place=101&style=9&piece=furniture.1269&size=medium&sort=new&page=3"),
     ).toEqual({
+      following: false,
+      q: "",
       server: "asia",
       place: 101,
       style: 9,
@@ -43,6 +47,8 @@ describe("the gallery address", () => {
     ).toEqual(EMPTY_QUERY);
     expect(parseBlueprintQuery("page=501").page).toBe(1);
     expect(parseBlueprintQuery("piece=furniture.<b>").piece).toBe("");
+    expect(parseBlueprintQuery(`q=${"x".repeat(80)}`).q).toHaveLength(60);
+    expect(parseBlueprintQuery("sort=trending&following=1")).toMatchObject({ sort: "trending", following: true });
   });
 
   it("writes only what differs from the defaults", () => {
@@ -149,6 +155,7 @@ describe("checking a blueprint", () => {
     expect(checkBlueprint(draft)).toEqual({
       ok: true,
       blueprint: {
+        remixOf: null,
         server: "europe",
         title: "Cozy koi pond",
         code: "BP-7Q2K-99",
@@ -198,11 +205,20 @@ describe("checking a blueprint", () => {
       pieces: [{ ref: "furniture.5", qty: 1 }],
       pieceCount: 1,
       image: null,
+      images: [],
+      by: null,
+      remixOf: "0a1c2a5e-0d7b-4c11-9a8e-2b3c4d5e6f70",
+      comments: 0,
       likes: 3,
       sharedOn: "2026-12-10",
     };
     const back = draftOfBlueprint(saved);
-    expect(back).toMatchObject({ server: "asia", title: "Reading nook", placeTags: [106] });
+    expect(back).toMatchObject({
+      server: "asia",
+      title: "Reading nook",
+      placeTags: [106],
+      remixOf: "0a1c2a5e-0d7b-4c11-9a8e-2b3c4d5e6f70",
+    });
     expect(back.pieces).not.toBe(saved.pieces);
   });
 });
@@ -245,5 +261,25 @@ describe("tag names", () => {
 
   it("copes with a missing table", () => {
     expect(readBlueprintTags(null, "eng")).toEqual({ places: [], styles: [] });
+  });
+});
+
+describe("comment threads", () => {
+  const comment = (id: string, parentId: string | null) => ({ id, parentId, body: id, by: null, at: "2026-12-16T00:00:00Z" });
+
+  it("puts replies under the comment they answer and keeps orphans", () => {
+    const threads = threadComments([comment("a", null), comment("b", "a"), comment("c", null), comment("d", "gone")]);
+    expect(threads.map(({ top, replies }) => [top.id, replies.map((each) => each.id)])).toEqual([
+      ["a", ["b"]],
+      ["c", []],
+      ["d", []],
+    ]);
+  });
+
+  it("checks handles", () => {
+    expect(isHandle("cozy_maker")).toBe(true);
+    expect(isHandle("ab")).toBe(false);
+    expect(isHandle("-dash")).toBe(false);
+    expect(isHandle("Upper")).toBe(false);
   });
 });

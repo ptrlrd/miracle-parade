@@ -6,6 +6,13 @@
       {
         "date": "2026-12-16",
         "title": {
+          "eng": "Blueprints are now MiniCorner, and it got social: creator profiles you can follow, comments, saves and shareable collections, up to 6 pictures, remixes, a Trending sort and notifications"
+        },
+        "href": "/minicorner"
+      },
+      {
+        "date": "2026-12-16",
+        "title": {
           "eng": "Links to the wiki now show a rich picture card on X, Discord and Reddit, and every page has a Share button"
         },
         "href": "/tools"
