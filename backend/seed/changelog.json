@@ -4,6 +4,13 @@
   "datasets": {
     "site-changes": [
       {
+        "date": "2026-12-16",
+        "title": {
+          "eng": "Site search now finds tools and pages like the Outfit studio and Calendar"
+        },
+        "href": "/search?q=outfit%20studio"
+      },
+      {
         "date": "2026-12-15",
         "title": {
           "eng": "Shared Outfit studio links now show the look's picture in Discord, X and Reddit previews"
