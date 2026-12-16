@@ -6,6 +6,13 @@
       {
         "date": "2026-12-16",
         "title": {
+          "eng": "Every recipe by Chef Level on one page, with shareable level cards"
+        },
+        "href": "/recipes/by-chef-level"
+      },
+      {
+        "date": "2026-12-16",
+        "title": {
           "eng": "Site search now finds tools and pages like the Outfit studio and Calendar"
         },
         "href": "/search?q=outfit%20studio"

@@ -3159,6 +3159,29 @@
       "crafting": "Ver objetos"
     }
   },
+  "chefLevels": {
+    "title": "Recetas por nivel culinario",
+    "metaTitle": "Recetas de {game} por nivel culinario ({first}–{last})",
+    "metaTitlePlain": "Recetas de {game} por nivel culinario e ingredientes",
+    "lead": "Todos los platos que puedes cocinar, agrupados por el nivel culinario que los desbloquea, con sus ingredientes, el utensilio de cocina y su precio de venta. Comparte cada nivel como imagen.",
+    "metaDescription": "Las {count} recetas de cocina de {game} del nivel culinario {first} al {last}: ingredientes, utensilio de cocina y rango de precio de venta de cada plato.",
+    "finderLink": "Descubre qué puedes cocinar con lo que tienes",
+    "browseLink": "Todos los platos por nivel culinario",
+    "jumpLabel": "Ir a un nivel culinario",
+    "jumpLevel": "Nivel {level}",
+    "other": "Otras recetas",
+    "otherShort": "Sin nivel culinario",
+    "otherNote": "Platos sin nivel culinario registrado, como las recetas secretas y las que se aprenden de los vecinos.",
+    "dishes": "{count, plural, one {# plato} other {# platos}}",
+    "reach": "Cómo alcanzarlo: {requirement}",
+    "ingredients": "Ingredientes",
+    "share": "Compartir este nivel",
+    "shareTitle": "Compartir: {level}",
+    "shareAlt": "Imagen de todos los platos: {level}",
+    "sharePost": "Todos los platos de {game} del {level}, con ingredientes y precios de venta. #PetitPlanet",
+    "priceRange": "{low}–{high}",
+    "priceFrom": "desde {low}"
+  },
   "wiki": {
     "lead": "Secciones creadas por los jugadores para todo lo que las demás secciones no cubren. Cualquiera que haya iniciado sesión puede añadir una página o crear una sección nueva.",
     "empty": "Todavía no se ha creado ninguna sección de la comunidad. Anímate a crear la primera.",

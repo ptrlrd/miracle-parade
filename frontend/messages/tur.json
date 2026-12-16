@@ -3159,6 +3159,29 @@
       "crafting": "Eşyaları gör"
     }
   },
+  "chefLevels": {
+    "title": "Aşçı Seviyesine göre tarifler",
+    "metaTitle": "{game} Aşçı Seviyesine göre tarifler ({first}–{last}) ve malzemeler",
+    "metaTitlePlain": "{game} Aşçı Seviyesine göre tarifler ve malzemeler",
+    "lead": "Pişirebileceğin tüm yemekler, kilidini açan Aşçı Seviyesine göre gruplandı; malzemeleri, pişirme aleti ve satış fiyatıyla. Her seviyeyi görsel olarak paylaşabilirsin.",
+    "metaDescription": "{game} içindeki {count} yemek tarifi, Aşçı Seviyesi {first} ile {last} arasında: her yemeğin malzemeleri, pişirme aleti ve satış fiyatı aralığı.",
+    "finderLink": "Elindekilerle ne pişirebileceğini bul",
+    "browseLink": "Tüm yemekleri Aşçı Seviyesine göre gör",
+    "jumpLabel": "Bir Aşçı Seviyesine git",
+    "jumpLevel": "Seviye {level}",
+    "other": "Diğer tarifler",
+    "otherShort": "Aşçı Seviyesine bağlı değil",
+    "otherNote": "Aşçı Seviyesi kayıtlı olmayan yemekler; örneğin gizli tarifler ve komşulardan öğrenilen tarifler.",
+    "dishes": "{count, plural, other {# yemek}}",
+    "reach": "Ulaşmak için: {requirement}",
+    "ingredients": "Malzemeler",
+    "share": "Bu seviyeyi paylaş",
+    "shareTitle": "Paylaş: {level}",
+    "shareAlt": "{level} için tüm yemeklerin görseli",
+    "sharePost": "{game} içinde {level} için tüm yemekler, malzemeler ve satış fiyatlarıyla. #PetitPlanet",
+    "priceRange": "{low}–{high}",
+    "priceFrom": "{low}+"
+  },
   "wiki": {
     "lead": "Diğer bölümlerin kapsamadığı her şey için oyuncuların başlattığı bölümler. Oturum açan herkes sayfa ekleyebilir veya yeni bir bölüm başlatabilir.",
     "empty": "Henüz bir topluluk bölümü başlatılmadı. İlk başlatan sen ol.",

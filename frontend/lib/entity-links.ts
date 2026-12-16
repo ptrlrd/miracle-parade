@@ -1,6 +1,9 @@
 import { COMMUNITY_ROOT, communityPageHref } from "@/lib/community";
 import type { EntityKind } from "@/types/game-data";
 
+export const CHEF_LEVELS_PATH = "/recipes/by-chef-level";
+export const SECTION_PAGES: ReadonlySet<string> = new Set([CHEF_LEVELS_PATH]);
+
 export const ROUTE_SEGMENTS = [
   "neighbors",
   "npcs",

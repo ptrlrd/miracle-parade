@@ -4,6 +4,7 @@ import { PageData } from "@/app/components/server/PageData";
 import { RecipeFinder } from "@/app/components/tools/RecipeFinder";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
+import { CHEF_LEVELS_PATH } from "@/lib/chef-levels";
 import { getRecipeFinderData, getShopCurrencyName } from "@/lib/calculator-data";
 import { pageMetadata } from "@/lib/seo";
 import { TitleMark } from "@/app/components/icons/ArtMark";
@@ -44,6 +45,11 @@ export default async function RecipeFinderPage() {
             <h1>{t("recipeFinder.title")}</h1>
           </div>
           <p className="mt-2 max-w-measure text-small sm:text-base">{t("recipeFinder.lead")}</p>
+          <p className="mt-2 text-small">
+            <Link href={CHEF_LEVELS_PATH} className="link">
+              {t("chefLevels.browseLink")}
+            </Link>
+          </p>
         </header>
         <RecipeFinder recipes={data.recipes} ingredients={data.ingredients} currency={currency} />
       </div>

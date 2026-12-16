@@ -794,6 +794,45 @@
     "aliases": []
   },
   {
+    "path": "/recipes/by-chef-level",
+    "title": {
+      "chs": "按厨师等级查看配方",
+      "cht": "依廚師等級查看食譜",
+      "deu": "Rezepte nach Kochstufe",
+      "eng": "Recipes by Chef Level",
+      "fra": "Recettes par niveau en cuisine",
+      "ind": "Resep per Level Chef",
+      "ita": "Ricette per livello di cucina",
+      "jpn": "シェフレベル別のレシピ",
+      "kor": "요리 레벨별 레시피",
+      "por": "Receitas por nível de culinária",
+      "rus": "Рецепты по уровню готовки",
+      "spa": "Recetas por nivel culinario",
+      "tha": "สูตรอาหารตามเลเวลเชฟ",
+      "tur": "Aşçı Seviyesine göre tarifler",
+      "vie": "Công thức theo Cấp Đầu Bếp"
+    },
+    "body": {
+      "chs": "按解锁所需的厨师等级列出全部烹饪配方，附食材、烹饪器具和售价。",
+      "cht": "依解鎖所需的廚師等級列出全部烹飪食譜，附食材、烹飪器具和售價。",
+      "deu": "Alle Kochrezepte nach der Kochstufe, die sie freischaltet, mit Zutaten, Kochgerät und Verkaufspreis.",
+      "eng": "Every cooking recipe grouped by the Chef Level that unlocks it, with ingredients, cooking station and sell price.",
+      "fra": "Toutes les recettes de cuisine rangées par niveau en cuisine, avec ingrédients, ustensile de cuisson et prix de vente.",
+      "ind": "Semua resep masakan per Level Chef yang membukanya, dengan bahan, alat masak, dan harga jual.",
+      "ita": "Tutte le ricette di cucina per livello di cucina, con ingredienti, utensile di cottura e prezzo di vendita.",
+      "jpn": "料理のレシピを解放されるシェフレベルごとに一覧。材料、調理器具、売値つき。",
+      "kor": "모든 요리 레시피를 해제되는 요리 레벨별로 정리했습니다. 재료, 조리 도구, 판매가 포함.",
+      "por": "Todas as receitas de culinária por nível de culinária, com ingredientes, utensílio de preparo e preço de venda.",
+      "rus": "Все кулинарные рецепты по уровню готовки, на котором они открываются: ингредиенты, посуда и цена продажи.",
+      "spa": "Todas las recetas de cocina por nivel culinario, con ingredientes, utensilio de cocina y precio de venta.",
+      "tha": "สูตรอาหารทุกเมนูแบ่งตามเลเวลเชฟที่ปลดล็อก พร้อมวัตถุดิบ เครื่องครัว และราคาขาย",
+      "tur": "Tüm yemek tarifleri, kilidini açan Aşçı Seviyesine göre; malzemeler, pişirme aleti ve satış fiyatıyla.",
+      "vie": "Mọi công thức nấu ăn theo Cấp Đầu Bếp mở khóa, kèm nguyên liệu, dụng cụ nấu và giá bán."
+    },
+    "words": "recipes by chef level unlock dishes cooking level list",
+    "aliases": []
+  },
+  {
     "path": "/tools/outfit-studio",
     "title": {
       "chs": "穿搭工坊",

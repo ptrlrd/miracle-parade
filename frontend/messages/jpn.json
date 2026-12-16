@@ -3393,6 +3393,29 @@
       "crafting": "アイテムを見る"
     }
   },
+  "chefLevels": {
+    "title": "シェフレベル別のレシピ",
+    "metaTitle": "{game} シェフレベル別レシピ（Lv.{first}～{last}）と材料",
+    "metaTitlePlain": "{game} シェフレベル別レシピと材料",
+    "lead": "作れる料理をすべて、解放されるシェフレベルごとにまとめました。材料、調理器具、売値も載っています。レベルごとに画像で共有できます。",
+    "metaDescription": "{game}の料理{count}品をシェフLv.{first}～{last}ごとに一覧。各料理の材料、調理器具、売値の幅がわかります。",
+    "finderLink": "手持ちの材料で作れる料理を探す",
+    "browseLink": "シェフレベル別に全料理を見る",
+    "jumpLabel": "シェフレベルへ移動",
+    "jumpLevel": "Lv.{level}",
+    "other": "その他のレシピ",
+    "otherShort": "シェフレベルと関係なし",
+    "otherNote": "シェフレベルの記録がない料理です。秘伝のレシピや住民から教わるレシピなど。",
+    "dishes": "{count, plural, other {#品}}",
+    "reach": "到達条件：{requirement}",
+    "ingredients": "材料",
+    "share": "このレベルを共有",
+    "shareTitle": "{level}を共有",
+    "shareAlt": "{level}の全料理の画像",
+    "sharePost": "{game}の{level}で作れる料理まとめ。材料と売値つき。#PetitPlanet",
+    "priceRange": "{low}～{high}",
+    "priceFrom": "{low}～"
+  },
   "wiki": {
     "lead": "ほかのセクションに収まらない話題のために、プレイヤーが立ち上げたセクションです。ログインすれば誰でもページを追加したり、新しいセクションを始めたりできます。",
     "empty": "コミュニティのセクションはまだありません。最初のセクションを始めてみませんか。",
