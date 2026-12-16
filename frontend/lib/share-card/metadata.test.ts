@@ -9,7 +9,7 @@ describe("share card metadata", () => {
     const shared = shareMeta("eng", { title: "Isaki", description: "d", href: "/neighbors/isaki" });
     expect(shared.images).toEqual([
       {
-        url: "https://miracleparade.com/og/eng/neighbors/isaki.png?v=1",
+        url: "https://miracleparade.com/og/eng/neighbors/isaki.png?v=2",
         width: 1200,
         height: 630,
         alt: "Isaki - Miracle Parade",
@@ -37,7 +37,7 @@ describe("share card metadata", () => {
     const meta = await pageMetadata("/tools/gifts", { title: "プレゼント検索", description: "説明" });
     expect(meta.alternates?.canonical).toBe("/jpn/tools/gifts");
     expect(meta.openGraph?.images).toEqual([
-      expect.objectContaining({ url: "https://miracleparade.com/og/jpn/tools/gifts.png?v=1", width: 1200, height: 630 }),
+      expect.objectContaining({ url: "https://miracleparade.com/og/jpn/tools/gifts.png?v=2", width: 1200, height: 630 }),
     ]);
     expect(meta.twitter).toEqual({ card: "summary_large_image", images: meta.openGraph?.images });
   });
