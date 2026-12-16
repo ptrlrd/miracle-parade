@@ -3,7 +3,7 @@ import type { NextRequest } from "next/server";
 import { DEFAULT_LOCALE, isLocale } from "@/i18n/locales";
 import { hasCommunitySection, hasEntityPage, movedEntitySlug } from "@/lib/api";
 import { COMMUNITY_ROOT } from "@/lib/community";
-import { ROUTE_SEGMENTS } from "@/lib/entity-links";
+import { ROUTE_SEGMENTS, SECTION_PAGES } from "@/lib/entity-links";
 import { findSystem } from "@/lib/systems";
 
 const MISSING_PATH = "/not-found";
@@ -36,7 +36,7 @@ export async function proxy(req: NextRequest) {
     return NextResponse.redirect(url, 308);
   }
 
-  const detail = DETAIL.exec(path);
+  const detail = SECTION_PAGES.has(path.replace(/\/$/, "")) ? null : DETAIL.exec(path);
   if (detail && !(await hasEntityPage(detail[1] as DetailSegment, safeDecode(detail[2])))) {
     const url = req.nextUrl.clone();
     const moved = await movedEntitySlug(detail[1] as DetailSegment, safeDecode(detail[2]));

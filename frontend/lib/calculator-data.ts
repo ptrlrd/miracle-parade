@@ -1,7 +1,8 @@
-import type { Locale } from "@/i18n/locales";
+import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { getCalendar, getGuide, listEntities } from "@/lib/api";
 import { backendUrl } from "@/lib/backend";
 import { BANNER_GUIDE_SLUG, parseBanners, type Banner } from "@/lib/banners";
+import { buildLevelDishes, groupByChefLevel, levelNotes, type ChefLevelGroup } from "@/lib/chef-levels";
 import { buildCraftData, SHOP_CURRENCY, type CraftData } from "@/lib/crafting";
 import { getDataTable, type DataCell, type DataTable } from "@/lib/data-tables";
 import { localize } from "@/lib/localize";
@@ -124,4 +125,17 @@ export async function getRecipeFinderData(locale: Locale): Promise<RecipeFinderD
     cooking,
     locale,
   });
+}
+
+export async function getChefLevelGroups(locale: Locale): Promise<ChefLevelGroup[]> {
+  const [recipes, critters, crops, forage, cooking] = await Promise.all([
+    listEntities("recipe"),
+    listEntities("critter"),
+    listEntities("crop"),
+    listEntities("forage"),
+    tableIfReachable(COOKING_TABLE),
+  ]);
+  const dishes = buildLevelDishes({ recipes, entities: [...critters, ...crops, ...forage], cooking, locale });
+  const collator = new Intl.Collator(HTML_LANG[locale], { sensitivity: "base" });
+  return groupByChefLevel(dishes, levelNotes(cooking, locale), collator.compare);
 }

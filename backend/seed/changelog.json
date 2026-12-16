@@ -4,6 +4,13 @@
   "datasets": {
     "site-changes": [
       {
+        "date": "2026-12-16",
+        "title": {
+          "eng": "Every recipe by Chef Level on one page, with shareable level cards"
+        },
+        "href": "/recipes/by-chef-level"
+      },
+      {
         "date": "2026-12-15",
         "title": {
           "eng": "Shared Outfit studio links now show the look's picture in Discord, X and Reddit previews"

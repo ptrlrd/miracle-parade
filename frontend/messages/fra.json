@@ -3156,6 +3156,29 @@
       "crafting": "Voir les objets"
     }
   },
+  "chefLevels": {
+    "title": "Recettes par niveau en cuisine",
+    "metaTitle": "Recettes {game} par niveau en cuisine ({first}–{last})",
+    "metaTitlePlain": "Recettes {game} par niveau en cuisine et ingrédients",
+    "lead": "Tous les plats à cuisiner, rangés selon le niveau en cuisine qui les débloque, avec leurs ingrédients, l'ustensile de cuisson et leur prix de vente. Partage chaque niveau en image.",
+    "metaDescription": "Les {count} recettes de cuisine de {game}, du niveau en cuisine {first} au {last} : ingrédients, ustensile de cuisson et fourchette de prix de vente de chaque plat.",
+    "finderLink": "Trouve ce que tu peux cuisiner avec ce que tu as",
+    "browseLink": "Tous les plats par niveau en cuisine",
+    "jumpLabel": "Aller à un niveau en cuisine",
+    "jumpLevel": "Niveau {level}",
+    "other": "Autres recettes",
+    "otherShort": "Sans niveau en cuisine",
+    "otherNote": "Plats sans niveau en cuisine connu, comme les recettes secrètes et celles apprises auprès des voisins.",
+    "dishes": "{count, plural, one {# plat} other {# plats}}",
+    "reach": "Pour l'atteindre : {requirement}",
+    "ingredients": "Ingrédients",
+    "share": "Partager ce niveau",
+    "shareTitle": "Partager : {level}",
+    "shareAlt": "Image de tous les plats : {level}",
+    "sharePost": "Tous les plats de {game} pour {level}, avec ingrédients et prix de vente. #PetitPlanet",
+    "priceRange": "{low}–{high}",
+    "priceFrom": "dès {low}"
+  },
   "wiki": {
     "lead": "Des sections lancées par les joueurs, pour tout ce que les autres sections ne couvrent pas. Toute personne connectée peut ajouter une page ou lancer une nouvelle section.",
     "empty": "Aucune section communautaire n'a encore été lancée. Lance la toute première.",

@@ -3156,6 +3156,29 @@
       "crafting": "Xem vật phẩm"
     }
   },
+  "chefLevels": {
+    "title": "Công thức theo Cấp Đầu Bếp",
+    "metaTitle": "Công thức {game} theo Cấp Đầu Bếp ({first}–{last}) và nguyên liệu",
+    "metaTitlePlain": "Công thức {game} theo Cấp Đầu Bếp và nguyên liệu",
+    "lead": "Mọi món bạn có thể nấu, xếp theo Cấp Đầu Bếp mở khóa món đó, kèm nguyên liệu, dụng cụ nấu và giá bán. Chia sẻ từng cấp dưới dạng hình ảnh.",
+    "metaDescription": "Tất cả {count} công thức nấu ăn trong {game} theo Cấp Đầu Bếp {first} đến {last}: nguyên liệu, dụng cụ nấu và khoảng giá bán của từng món.",
+    "finderLink": "Xem bạn nấu được gì với những thứ đang có",
+    "browseLink": "Xem mọi món theo Cấp Đầu Bếp",
+    "jumpLabel": "Đến một Cấp Đầu Bếp",
+    "jumpLevel": "Cấp {level}",
+    "other": "Công thức khác",
+    "otherShort": "Không theo Cấp Đầu Bếp",
+    "otherNote": "Các món chưa ghi nhận Cấp Đầu Bếp, như công thức bí mật và công thức học từ hàng xóm.",
+    "dishes": "{count, plural, other {# món}}",
+    "reach": "Cách đạt: {requirement}",
+    "ingredients": "Nguyên liệu",
+    "share": "Chia sẻ cấp này",
+    "shareTitle": "Chia sẻ {level}",
+    "shareAlt": "Hình tất cả món ở {level}",
+    "sharePost": "Mọi món trong {game} ở {level}, kèm nguyên liệu và giá bán. #PetitPlanet",
+    "priceRange": "{low}–{high}",
+    "priceFrom": "từ {low}"
+  },
   "wiki": {
     "lead": "Các mục do người chơi lập ra, dành cho mọi thứ mà những mục khác chưa có. Ai đã đăng nhập cũng có thể thêm trang hoặc lập một mục mới.",
     "empty": "Chưa có mục cộng đồng nào. Hãy là người đầu tiên lập một mục.",

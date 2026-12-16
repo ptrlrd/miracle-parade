@@ -3156,6 +3156,29 @@
       "crafting": "查看物品"
     }
   },
+  "chefLevels": {
+    "title": "按厨师等级查看配方",
+    "metaTitle": "{game}厨师等级配方大全（{first}–{last}级）含食材",
+    "metaTitlePlain": "{game}厨师等级配方大全（含食材）",
+    "lead": "按解锁所需的厨师等级列出所有可烹饪的料理，附上食材、烹饪器具和售价。每个等级都可以分享为图片。",
+    "metaDescription": "{game}全部{count}道料理，按厨师等级{first}至{last}分组，列出每道料理的食材、烹饪器具和售价范围。",
+    "finderLink": "看看手头的食材能做什么",
+    "browseLink": "按厨师等级查看全部料理",
+    "jumpLabel": "跳转到厨师等级",
+    "jumpLevel": "{level}级",
+    "other": "其他配方",
+    "otherShort": "与厨师等级无关",
+    "otherNote": "没有记录厨师等级的料理，例如秘方和从邻居那里学到的配方。",
+    "dishes": "{count, plural, other {#道料理}}",
+    "reach": "升级条件：{requirement}",
+    "ingredients": "食材",
+    "share": "分享这个等级",
+    "shareTitle": "分享{level}",
+    "shareAlt": "{level}全部料理的图片",
+    "sharePost": "{game}{level}的全部料理，附食材和售价。#PetitPlanet",
+    "priceRange": "{low}–{high}",
+    "priceFrom": "{low}起"
+  },
   "wiki": {
     "lead": "由玩家创建的版块，用来收录其他版块没有涵盖的内容。登录后任何人都可以添加页面或创建新版块。",
     "empty": "还没有人创建社区版块。来创建第一个吧。",

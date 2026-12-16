@@ -3405,6 +3405,29 @@
       "crafting": "See items"
     }
   },
+  "chefLevels": {
+    "title": "Recipes by Chef Level",
+    "metaTitle": "{game} Recipes by Chef Level ({first}–{last}) with Ingredients",
+    "metaTitlePlain": "{game} Recipes by Chef Level with Ingredients",
+    "lead": "Every dish you can cook, grouped by the Chef Level that unlocks it, with its ingredients, where you cook it and what it sells for. Share any level as a picture.",
+    "metaDescription": "All {count} cooking recipes in {game} by Chef Level {first} to {last}: the ingredients, cooking station and sell price range of every dish.",
+    "finderLink": "Find what you can cook with what you have",
+    "browseLink": "See every dish by Chef Level",
+    "jumpLabel": "Jump to a Chef Level",
+    "jumpLevel": "Level {level}",
+    "other": "Other recipes",
+    "otherShort": "Not tied to a Chef Level",
+    "otherNote": "Dishes with no Chef Level on record, such as secret recipes and recipes learned from neighbors.",
+    "dishes": "{count, plural, one {# dish} other {# dishes}}",
+    "reach": "To reach it: {requirement}",
+    "ingredients": "Ingredients",
+    "share": "Share this level",
+    "shareTitle": "Share {level}",
+    "shareAlt": "Picture of every dish at {level}",
+    "sharePost": "Every {game} dish at {level}, with ingredients and sell prices. #PetitPlanet",
+    "priceRange": "{low}–{high}",
+    "priceFrom": "{low}+"
+  },
   "discordBot": {
     "pageTitle": "Mobai, a Petit Planet Discord Bot",
     "title": "Mobai, the Discord bot",

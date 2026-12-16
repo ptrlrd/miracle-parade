@@ -3156,6 +3156,29 @@
       "crafting": "Lihat barang"
     }
   },
+  "chefLevels": {
+    "title": "Resep per Level Chef",
+    "metaTitle": "Resep {game} per Level Chef ({first}–{last}) dan Bahannya",
+    "metaTitlePlain": "Resep {game} per Level Chef dan Bahannya",
+    "lead": "Semua hidangan yang bisa kamu masak, dikelompokkan menurut Level Chef yang membukanya, lengkap dengan bahan, alat masak, dan harga jualnya. Bagikan tiap level sebagai gambar.",
+    "metaDescription": "Semua {count} resep masakan di {game} menurut Level Chef {first} sampai {last}: bahan, alat masak, dan kisaran harga jual setiap hidangan.",
+    "finderLink": "Cari tahu apa yang bisa kamu masak dari yang kamu punya",
+    "browseLink": "Lihat semua hidangan per Level Chef",
+    "jumpLabel": "Lompat ke Level Chef",
+    "jumpLevel": "Level {level}",
+    "other": "Resep lainnya",
+    "otherShort": "Tidak terkait Level Chef",
+    "otherNote": "Hidangan tanpa catatan Level Chef, seperti resep rahasia dan resep dari tetangga.",
+    "dishes": "{count, plural, other {# hidangan}}",
+    "reach": "Cara mencapainya: {requirement}",
+    "ingredients": "Bahan",
+    "share": "Bagikan level ini",
+    "shareTitle": "Bagikan {level}",
+    "shareAlt": "Gambar semua hidangan di {level}",
+    "sharePost": "Semua hidangan {game} di {level}, lengkap dengan bahan dan harga jual. #PetitPlanet",
+    "priceRange": "{low}–{high}",
+    "priceFrom": "{low}+"
+  },
   "wiki": {
     "lead": "Bagian yang dibuat oleh para pemain, untuk segala hal yang belum tercakup di bagian lain. Siapa pun yang sudah masuk bisa menambah halaman atau memulai bagian baru.",
     "empty": "Belum ada bagian komunitas. Jadilah yang pertama memulainya.",

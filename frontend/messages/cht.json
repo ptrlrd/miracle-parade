@@ -3156,6 +3156,29 @@
       "crafting": "查看物品"
     }
   },
+  "chefLevels": {
+    "title": "依廚師等級查看食譜",
+    "metaTitle": "{game}廚師等級食譜大全（{first}–{last}級）含食材",
+    "metaTitlePlain": "{game}廚師等級食譜大全（含食材）",
+    "lead": "依解鎖所需的廚師等級列出所有可烹飪的料理，附上食材、烹飪器具和售價。每個等級都可以分享成圖片。",
+    "metaDescription": "{game}全部{count}道料理，依廚師等級{first}至{last}分組，列出每道料理的食材、烹飪器具和售價範圍。",
+    "finderLink": "看看手邊的食材能做什麼",
+    "browseLink": "依廚師等級查看全部料理",
+    "jumpLabel": "跳到廚師等級",
+    "jumpLevel": "{level}級",
+    "other": "其他食譜",
+    "otherShort": "與廚師等級無關",
+    "otherNote": "沒有記錄廚師等級的料理，例如秘方和從鄰居那裡學到的食譜。",
+    "dishes": "{count, plural, other {#道料理}}",
+    "reach": "升級條件：{requirement}",
+    "ingredients": "食材",
+    "share": "分享這個等級",
+    "shareTitle": "分享{level}",
+    "shareAlt": "{level}全部料理的圖片",
+    "sharePost": "{game}{level}的全部料理，附食材和售價。#PetitPlanet",
+    "priceRange": "{low}–{high}",
+    "priceFrom": "{low}起"
+  },
   "wiki": {
     "lead": "由玩家建立的專區，用來收錄其他專區沒有涵蓋的內容。登入後任何人都可以新增頁面或建立新專區。",
     "empty": "目前還沒有人建立社群專區。來建立第一個吧。",
