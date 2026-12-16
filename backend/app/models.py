@@ -594,3 +594,13 @@ class UninstallFeedback(Base):
     would_return: Mapped[str | None] = mapped_column(Text)
     app_version: Mapped[str | None] = mapped_column(Text)
     lang: Mapped[str | None] = mapped_column(Text)
+
+
+class StudioCard(Base):
+    __tablename__ = "studio_cards"
+
+    code: Mapped[str] = mapped_column(Text, primary_key=True)
+    key: Mapped[str] = mapped_column(Text)
+    uploader_hash: Mapped[str] = mapped_column(Text, index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    removed: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"))

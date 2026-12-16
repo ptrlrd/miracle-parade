@@ -6,6 +6,13 @@
       {
         "date": "2026-12-15",
         "title": {
+          "eng": "Shared Outfit studio links now show the look's picture in Discord, X and Reddit previews"
+        },
+        "href": "/tools/outfit-studio"
+      },
+      {
+        "date": "2026-12-15",
+        "title": {
           "eng": "The calendar now holds the event clock: one timeline with events, banners, birthdays and seasons"
         },
         "href": "/calendar"

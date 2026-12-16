@@ -2213,7 +2213,8 @@
       "textFailed": "Impossible de copier. Sélectionnez le texte de la publication et copiez-le vous-même.",
       "linkFailed": "Impossible de copier le lien. Votre barre d'adresse contient le même lien.",
       "imageFailed": "Impossible de copier l'image. Utilisez plutôt « Télécharger le PNG ».",
-      "appsFailed": "Le partage ne s'est pas ouvert. Copiez plutôt le lien."
+      "appsFailed": "Le partage ne s'est pas ouvert. Copiez plutôt le lien.",
+      "metaDescription": "Une tenue créée dans le Studio de tenues ({pieces}). Ouvrez le lien pour la voir en 3D et l'essayer."
     },
     "a11y": {
       "stage": "{name} : {pieces}. {action}",

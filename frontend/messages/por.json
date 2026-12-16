@@ -2213,7 +2213,8 @@
       "textFailed": "Não foi possível copiar. Selecione o texto da publicação e copie você mesmo.",
       "linkFailed": "Não foi possível copiar o link. Sua barra de endereço tem o mesmo link.",
       "imageFailed": "Não foi possível copiar a imagem. Use Baixar PNG em vez disso.",
-      "appsFailed": "O compartilhamento não abriu. Copie o link em vez disso."
+      "appsFailed": "O compartilhamento não abriu. Copie o link em vez disso.",
+      "metaDescription": "Um visual montado no Estúdio de roupas ({pieces}). Abra o link para vê-lo em 3D e experimentá-lo."
     },
     "a11y": {
       "stage": "{name}: {pieces}. {action}",

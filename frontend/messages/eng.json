@@ -2461,7 +2461,8 @@
       "textFailed": "Couldn't copy. Select the post text and copy it yourself.",
       "linkFailed": "Couldn't copy the link. Your address bar has the same link.",
       "imageFailed": "Couldn't copy the image. Use Download PNG instead.",
-      "appsFailed": "Sharing didn't open. Copy the link instead."
+      "appsFailed": "Sharing didn't open. Copy the link instead.",
+      "metaDescription": "A look made in the Outfit studio ({pieces}). Open the link to see it in 3D and try it on."
     },
     "a11y": {
       "stage": "{name}: {pieces}. {action}",

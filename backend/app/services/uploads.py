@@ -71,23 +71,20 @@ def _sign(key: bytes, message: str) -> bytes:
     return hmac.new(key, message.encode(), hashlib.sha256).digest()
 
 
-def _signed_put(settings: Settings, key: str, body: bytes, now: datetime) -> httpx.Request:
+def _signed(settings: Settings, method: str, key: str, body: bytes, now: datetime) -> httpx.Request:
     host = f"{settings.uploads_account_id}.r2.cloudflarestorage.com"
     path = f"/{settings.uploads_bucket}/{quote(key)}"
     stamp = now.strftime("%Y%m%dT%H%M%SZ")
     day = stamp[:8]
     payload = hashlib.sha256(body).hexdigest()
-    headers = {
-        "cache-control": CACHE,
-        "content-type": "image/webp",
-        "host": host,
-        "x-amz-content-sha256": payload,
-        "x-amz-date": stamp,
-    }
+    headers = {"host": host, "x-amz-content-sha256": payload, "x-amz-date": stamp}
+    if method == "PUT":
+        headers["cache-control"] = CACHE
+        headers["content-type"] = "image/webp"
     names = ";".join(sorted(headers))
     canonical = "\n".join(
         [
-            "PUT",
+            method,
             path,
             "",
             "".join(f"{name}:{headers[name]}\n" for name in sorted(headers)),
@@ -108,24 +105,44 @@ def _signed_put(settings: Settings, key: str, body: bytes, now: datetime) -> htt
         f"AWS4-HMAC-SHA256 Credential={settings.uploads_key_id}/{scope}, "
         f"SignedHeaders={names}, Signature={signature}"
     )
-    return httpx.Request("PUT", f"https://{host}{path}", headers=headers, content=body)
+    return httpx.Request(method, f"https://{host}{path}", headers=headers, content=body)
 
 
-def store_screenshot(prefix: str, raw: bytes, *, client: httpx.Client | None = None) -> str:
+def _send(requests: list[tuple[str, str, bytes]], client: httpx.Client | None) -> None:
     settings = get_settings()
     if not enabled(settings):
         raise UploadsOff("Picture uploads are not switched on.")
-    variants = screenshot_variants(raw)
-    key = f"{prefix}/{hashlib.sha256(variants['']).hexdigest()[:16]}"
     own = client is None
     client = client or httpx.Client(timeout=30)
     try:
         now = datetime.now(UTC)
-        for suffix, body in variants.items():
-            response = client.send(_signed_put(settings, f"{key}{suffix}.webp", body, now))
-            if response.status_code >= 300:
+        for method, key, body in requests:
+            response = client.send(_signed(settings, method, key, body, now))
+            gone = method == "DELETE" and response.status_code == 404
+            if response.status_code >= 300 and not gone:
                 raise UploadsOff(f"Storage answered {response.status_code}.")
     finally:
         if own:
             client.close()
+
+
+def put_object(key: str, body: bytes, *, client: httpx.Client | None = None) -> None:
+    _send([("PUT", key, body)], client)
+
+
+def delete_object(key: str, *, client: httpx.Client | None = None) -> None:
+    _send([("DELETE", key, b"")], client)
+
+
+def object_url(key: str, settings: Settings | None = None) -> str:
+    settings = settings or get_settings()
+    return f"{settings.uploads_public_url.rstrip('/')}/{key}"
+
+
+def store_screenshot(prefix: str, raw: bytes, *, client: httpx.Client | None = None) -> str:
+    if not enabled():
+        raise UploadsOff("Picture uploads are not switched on.")
+    variants = screenshot_variants(raw)
+    key = f"{prefix}/{hashlib.sha256(variants['']).hexdigest()[:16]}"
+    _send([("PUT", f"{key}{suffix}.webp", body) for suffix, body in variants.items()], client)
     return key
