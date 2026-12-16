@@ -3,6 +3,7 @@
 import { useEffect, useId, useState } from "react";
 import { useTranslations } from "next-intl";
 import { MarketShareCard } from "@/app/components/tools/MarketShareCard";
+import { usePlanetSaves } from "@/app/components/account/planet-saved";
 import { usePlayer } from "@/app/components/account/player-store";
 import { Link } from "@/i18n/navigation";
 import { editorApi, type PassportState } from "@/lib/editor-api";
@@ -13,6 +14,7 @@ export function PassportPanel() {
   const t = useTranslations("marketBoard.card.passport");
   const heading = useId();
   const player = usePlayer();
+  const saves = usePlanetSaves();
   const [state, setState] = useState<PassportState | null>(null);
 
   useEffect(() => {
@@ -24,7 +26,7 @@ export function PassportPanel() {
     return () => {
       current = false;
     };
-  }, []);
+  }, [saves]);
 
   function reload() {
     editorApi
@@ -57,7 +59,7 @@ export function PassportPanel() {
           <MarketShareCard
             name={state.token}
             cardPath={(format) => passportCardPath(state.token, format)}
-            stamp={passportStamp([player.name, player.starCode, player.neighbor, player.uid, state.showUid, state.photo])}
+            stamp={passportStamp([saves, state.showUid, state.photo, state.kind])}
             kind={state.kind}
             photo={state.photo}
             onPhotoChange={reload}

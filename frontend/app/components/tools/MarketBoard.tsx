@@ -47,6 +47,7 @@ import {
   Tag,
   chipClasses,
 } from "@/app/components/ui";
+import { usePlanetSaves } from "@/app/components/account/planet-saved";
 import { usePlayer } from "@/app/components/account/player-store";
 import type { Locale } from "@/i18n/locales";
 import type { PlayerProfile } from "@/lib/player-profile";
@@ -438,6 +439,7 @@ export function MarketBoard({
   const saveErrorText = useSaveErrorText();
   const memory = useMarketMemory();
   const player = usePlayer();
+  const planetSaves = usePlanetSaves();
   const account = useAccount({ eager: true });
   const me = account.status === "signedIn" ? account.me.user : null;
   const userId = me?.id ?? null;
@@ -526,7 +528,7 @@ export function MarketBoard({
     return () => {
       current = false;
     };
-  }, [userId]);
+  }, [userId, planetSaves]);
 
   useEffect(() => {
     if (!userId) return;
@@ -773,11 +775,9 @@ export function MarketBoard({
               }
               stamp={passportStamp([
                 mine.listing.savedAt,
-                player.name,
-                player.starCode,
-                player.neighbor,
-                player.uid,
+                planetSaves,
                 ownPassport?.showUid,
+                ownPassport?.kind,
               ])}
               kind={mine.listing.kind}
               photo={mine.listing.photo}

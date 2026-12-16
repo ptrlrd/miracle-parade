@@ -144,7 +144,7 @@ export function MarketShareCard({
           </a>
         </p>
       )}
-      {uid && kind === "passport" && (
+      {uid && (
         <div className="flex flex-col gap-1">
           <label className="flex min-h-11 items-center gap-2 text-small font-bold">
             <input
