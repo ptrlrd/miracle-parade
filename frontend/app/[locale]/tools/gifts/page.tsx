@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Gift } from "lucide-react";
 import { GiftFinder } from "@/app/components/tools/GiftFinder";
-import { SectionMark } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { listEntities, resolveRefs } from "@/lib/api";
@@ -19,6 +17,7 @@ import { artSource } from "@/lib/placeholder-art";
 import { pageMetadata } from "@/lib/seo";
 import type { Entity, EntityRef, Localized } from "@/types/game-data";
 import { PageData } from "@/app/components/server/PageData";
+import { TitleMark } from "@/app/components/icons/ArtMark";
 
 const REF_BATCH = 150;
 
@@ -95,10 +94,10 @@ export default async function GiftFinderPage() {
             </Link>
           </p>
           <div className="mt-1 flex items-center gap-2.5">
-            <SectionMark tone="action" icon={Gift} className="size-8 sm:size-9" />
+            <TitleMark name="gift" />
             <h1>{t("gifts.title")}</h1>
           </div>
-          <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("gifts.lead")}</p>
+          <p className="mt-2 max-w-measure text-small sm:text-base">{t("gifts.lead")}</p>
         </header>
         {neighbors.length > 0 ? (
           <GiftFinder neighbors={neighbors} />

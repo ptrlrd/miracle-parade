@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useTracking } from "@/app/components/account/tracking";
+import { useCanTrack, useTracking } from "@/app/components/account/tracking";
 import { cn } from "@/lib/cn";
 import { UNCOLLECTED_KINDS } from "@/lib/entity-links";
 import type { EntityKind } from "@/types/game-data";
@@ -52,6 +52,7 @@ export function FoundToggle({ id, kind, name, variant = "dot", className }: Foun
   const t = useTranslations("plate");
   const { found, toggle: record } = useFound(id, kind);
   const track = useTracking();
+  const popup = useCanTrack() ? undefined : "dialog";
   const toggle = () => track(record);
   if (UNCOLLECTED_KINDS.includes(kind)) return null;
   if (variant === "pill") {
@@ -59,10 +60,11 @@ export function FoundToggle({ id, kind, name, variant = "dot", className }: Foun
       <button
         type="button"
         aria-pressed={found}
+        aria-haspopup={popup}
         data-found={found}
         onClick={toggle}
         className={cn(
-          "inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full border-2 px-3.5 font-display text-base leading-none font-extrabold whitespace-nowrap transition-colors duration-150 active:translate-y-px",
+          "inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full border-2 px-3.5 sm:min-h-10 font-display text-base leading-none font-extrabold whitespace-nowrap transition-colors duration-150 active:translate-y-px",
           found
             ? "border-action-press bg-action text-action-ink"
             : "border-line bg-chip text-ink hover:border-line-strong",
@@ -79,11 +81,12 @@ export function FoundToggle({ id, kind, name, variant = "dot", className }: Foun
     <button
       type="button"
       aria-pressed={found}
+      aria-haspopup={popup}
       data-found={found}
       aria-label={t(found ? "unmarkFound" : "markFound", { name })}
       title={t(found ? "found" : "markFoundShort")}
       onClick={toggle}
-      className={cn("group/found inline-flex size-10 cursor-pointer items-center justify-center rounded-full", className)}
+      className={cn("group/found inline-flex size-11 cursor-pointer items-center justify-center rounded-full sm:size-10", className)}
     >
       <span
         className={cn(

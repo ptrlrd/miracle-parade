@@ -164,3 +164,49 @@ export function faqPageData(items: FaqItem[]) {
     })),
   };
 }
+
+export interface QaSection extends TocEntry {
+  intro: string;
+  items: FaqItem[];
+}
+
+export interface QaSplit {
+  before: string;
+  sections: QaSection[];
+}
+
+export const QA_MIN = 12;
+
+export function splitQa(markdown: string): QaSplit | null {
+  const before: string[] = [];
+  const sections: (TocEntry & { intro: string[]; items: { question: string; lines: string[] }[] })[] = [];
+  let fenced = false;
+  for (const line of markdown.split("\n")) {
+    if (togglesFence(line)) fenced = !fenced;
+    const heading = fenced ? null : headingLine(line);
+    if (heading && heading.level <= 2) {
+      sections.push({ id: headingId(heading.title), title: heading.title, intro: [], items: [] });
+      continue;
+    }
+    const current = sections.at(-1);
+    if (!current) {
+      before.push(line);
+    } else if (heading?.level === 3) {
+      current.items.push({ question: heading.title, lines: [] });
+    } else {
+      (current.items.at(-1)?.lines ?? current.intro).push(line);
+    }
+  }
+  const total = sections.reduce((sum, section) => sum + section.items.length, 0);
+  if (total < QA_MIN) return null;
+  return {
+    before: before.join("\n").trim(),
+    sections: sections.map(({ intro, items, ...entry }) => ({
+      ...entry,
+      intro: intro.join("\n").trim(),
+      items: items
+        .map(({ question, lines }) => ({ question, answer: lines.join("\n").trim() }))
+        .filter((item) => item.answer),
+    })),
+  };
+}

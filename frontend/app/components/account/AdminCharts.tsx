@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { useFormatter } from "next-intl";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { cn } from "@/lib/cn";
 
 export const SERIES = [
@@ -93,7 +93,7 @@ export function ColumnChart({
   partLabel?: string;
   empty: string;
 }) {
-  const format = useFormatter();
+  const format = useSiteFormatter();
   if (columns.length === 0 || columns.every((column) => column.value === 0)) {
     return <p className="text-small text-muted">{empty}</p>;
   }
@@ -224,7 +224,7 @@ export function RankChart({
   empty: string;
   limit?: number;
 }) {
-  const format = useFormatter();
+  const format = useSiteFormatter();
   if (rows.length === 0)
     return <p className="text-small text-muted">{empty}</p>;
   const shown = rows.slice(0, limit);
@@ -277,7 +277,7 @@ export function ShareChart({
   summary: string;
   empty: string;
 }) {
-  const format = useFormatter();
+  const format = useSiteFormatter();
   const total = parts.reduce((sum, part) => sum + part.value, 0);
   if (total === 0) return <p className="text-small text-muted">{empty}</p>;
   const percent = (value: number) =>

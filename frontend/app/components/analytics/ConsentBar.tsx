@@ -14,7 +14,7 @@ export function ConsentBar() {
   return (
     <aside
       aria-label={t("label")}
-      className="on-sheet fixed inset-x-3 bottom-[calc(var(--spacing-tabbar,4rem)+env(safe-area-inset-bottom)+0.75rem)] z-40 mx-auto flex max-w-2xl flex-wrap items-center justify-end gap-x-4 gap-y-2.5 rounded-[1.25rem] border-[3px] border-sheet-border bg-sheet px-3.5 py-2.5 text-ink shadow-[0_6px_0_var(--edge)] sm:px-4 sm:py-3 xl:bottom-3"
+      className="on-sheet fixed inset-x-3 bottom-[calc(var(--spacing-tabbar,4rem)+env(safe-area-inset-bottom)+0.75rem)] z-40 mx-auto flex max-w-2xl flex-wrap items-center justify-end gap-x-4 gap-y-2.5 rounded-[1.25rem] border-[3px] border-sheet-border bg-sheet px-3.5 py-2.5 text-ink shadow-[0_6px_0_var(--edge)] sm:px-4 sm:py-3 lg:bottom-3"
     >
       <p className="min-w-0 flex-1 basis-64 text-fine sm:text-small">
         {t.rich("body", {
@@ -26,10 +26,10 @@ export function ConsentBar() {
         })}
       </p>
       <div className="flex flex-none gap-2">
-        <Button variant="secondary" size="sm" onClick={() => setAnalyticsChoice("no")}>
+        <Button variant="secondary" size="sm" className="max-sm:min-h-11 max-sm:px-4" onClick={() => setAnalyticsChoice("no")}>
           {t("decline")}
         </Button>
-        <Button variant="secondary" size="sm" onClick={() => setAnalyticsChoice("yes")}>
+        <Button variant="secondary" size="sm" className="max-sm:min-h-11 max-sm:px-4" onClick={() => setAnalyticsChoice("yes")}>
           {t("allow")}
         </Button>
       </div>

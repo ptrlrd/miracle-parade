@@ -72,3 +72,10 @@ export async function getModelIndex(): Promise<ReadonlySet<string>> {
     return new Set();
   }
 }
+
+export const RETITLED_TABLES = ["farming"] as const;
+export type RetitledTable = (typeof RETITLED_TABLES)[number];
+
+export function isRetitled(key: string): key is RetitledTable {
+  return (RETITLED_TABLES as readonly string[]).includes(key);
+}

@@ -9,3 +9,7 @@ export function localize(text: Localized | undefined | null, locale: Locale): st
 export function hasTranslation(text: Localized | undefined | null, locale: Locale): boolean {
   return Boolean(text && text[locale]);
 }
+
+export function inEnglish(text: Localized | undefined | null, locale: Locale): boolean {
+  return locale !== DEFAULT_LOCALE && Boolean(text) && !text?.[locale] && Boolean(localize(text, locale));
+}

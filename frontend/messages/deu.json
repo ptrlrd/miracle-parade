@@ -25,13 +25,21 @@
     "marketLead": "Die gefragten Feldfrüchte in jedem Marktzeitraum.",
     "when": "Wann",
     "crops": "Gefragte Feldfrüchte",
-    "noDates": "Mit Beispieldaten werden keine Saison- und Marktdaten geladen."
+    "noDates": "Mit Beispieldaten werden keine Saison- und Marktdaten geladen.",
+    "now": "Jetzt",
+    "pastWindows": "{count, plural, one {# vergangener Zeitraum} other {# vergangene Zeiträume}}",
+    "noneLimited": "Kein Lebewesen ist auf diese Jahreszeit beschränkt.",
+    "showAll": "Alle {count} zeigen",
+    "showFewer": "Weniger anzeigen",
+    "birthdayToday": "Heute",
+    "nextBirthday": "Als Nächstes"
   },
   "planet": {
     "setMine": "Das ist mein Planet",
     "isMine": "Mein Planet",
     "showMine": "Nur anzeigen, was es auf {name} gibt",
-    "pick": "Sag dem Wiki, welchen Planeten du gewählt hast, dann zeigt es dir nur, was es dort gibt:"
+    "pick": "{planets} sind Heimatplaneten, und manche Wesen leben nur auf einem davon. Welcher ist deiner?",
+    "hideNote": "Diesen Hinweis ausblenden"
   },
   "account": {
     "title": "Dein Konto",
@@ -63,10 +71,9 @@
     "progressPercent": "{percent} %",
     "tabsLabel": "Kontobereiche",
     "tabs": {
+      "profile": "Profil",
       "collection": "Sammlung",
-      "planet": "Mein Planet",
-      "character": "Meine Figur",
-      "account": "Konto",
+      "settings": "Einstellungen",
       "code-reports": "Code-Meldungen"
     },
     "collectionLead": "Alles, was du als gefunden markiert hast, gemessen an allem, was auf der Seite steht. Tippe auf einen Bereich, um deine Funde darin zu sehen.",
@@ -107,6 +114,38 @@
       "last": "Zuletzt gemeldet",
       "handled": "Als erledigt markieren",
       "handleFailed": "Konnte nicht markiert werden. Versuch es erneut."
+    },
+    "overlay": {
+      "title": "Overlay-Anmeldungen",
+      "lead": "Das Miracle-Parade-Overlay kann sich bei deinem Konto anmelden, damit deine Gefunden-Markierungen mit der Website übereinstimmen.",
+      "count": "{count, plural, =0 {Kein Overlay ist angemeldet.} one {Ein Overlay ist angemeldet.} other {# Overlays sind angemeldet.}}",
+      "revoke": "Alle Overlays abmelden",
+      "failed": "Das hat nicht geklappt. Versuch es noch einmal."
+    },
+    "trackPromptTitle": "Melde dich an, um mitzuzählen",
+    "trackPromptBody": "Gefunden-Markierungen und dein Planet werden in deinem Konto gespeichert und sind auf jedem Gerät dabei.",
+    "notNow": "Nicht jetzt",
+    "loading": "Dein Konto wird geöffnet…",
+    "adminLink": "Admin",
+    "settings": {
+      "preferences": "Präferenzen",
+      "signInGroup": "Anmeldung",
+      "privacyGroup": "Daten und Datenschutz",
+      "languageLead": "Die Sprache der Website auf allen Seiten.",
+      "themeLead": "Wird in diesem Browser gespeichert. Bis du wählst, folgt die Website deinem Gerät.",
+      "accountTitle": "Discord-Konto",
+      "signOutLead": "Meldet dich in diesem Browser ab. Alles Gespeicherte bleibt in deinem Konto.",
+      "dataTitle": "Was wir speichern",
+      "privacyLink": "Datenschutzseite lesen",
+      "removalLink": "Auf Discord fragen"
+    },
+    "adminPage": {
+      "title": "Admin",
+      "lead": "Zahlen, Meldungen und Protokolle der Website. Nur Admins können diese Seite öffnen.",
+      "tabsLabel": "Admin-Bereiche",
+      "notAdmin": "Diese Seite ist nur für Admins. Alles andere findest du auf deiner Kontoseite.",
+      "signIn": "Melde dich mit einem Admin-Konto an, um diese Seite zu öffnen.",
+      "back": "Zurück zu deinem Konto"
     }
   },
   "news": {
@@ -128,7 +167,7 @@
       "view": "Auf X ansehen"
     },
     "itemDescription": "{title}. Offizielle Ankündigung zu Petit Planet, mit Link zum vollständigen Beitrag.",
-    "noSummary": "Zu dieser Ankündigung haben wir noch keine Zusammenfassung geschrieben. Die Details stehen im offiziellen Beitrag."
+    "readFull": "Die vollständige Ankündigung steht auf der offiziellen Website."
   },
   "nav": {
     "news": "Neuigkeiten",
@@ -167,6 +206,9 @@
       "learn": "Lernen",
       "updates": "Aktuelles",
       "community": "Community"
+    },
+    "tab": {
+      "gallery": "Galerie"
     }
   },
   "kinds": {
@@ -382,6 +424,8 @@
     "searchJump": "Springe zu",
     "searchNoResults": "Keine Treffer für",
     "searchNoResultsHint": "Versuch es mit einem kürzeren Wort oder stöbere stattdessen in einer Kategorie.",
+    "searchMore": "{count} weitere anzeigen",
+    "searchMatches": "{count} Treffer",
     "searchError": "Die Suche ist gerade nicht verfügbar. Bitte versuch es noch einmal.",
     "searchLoading": "Suche läuft",
     "searchResultCount": "Ergebnisse",
@@ -401,11 +445,11 @@
     "changeColumnDate": "Datum",
     "changePatch": "Patch {patch}",
     "searchHint": "Suche",
-    "phoneReset": "Tageswechsel in {time}",
+    "phoneReset": "Tageswechsel in {hours} Std. {minutes} Min.",
     "phoneUser": "Angemeldet als {name}",
     "phoneContribute": "Mitmachen",
     "phoneAccount": "Dein Konto",
-    "phoneSignIn": "Nicht angemeldet. Anmelden",
+    "phoneSignIn": "Nicht angemeldet",
     "menuAbout": "Über die Seite",
     "menuApi": "API",
     "menuKofi": "Ko-fi",
@@ -417,14 +461,22 @@
     "footerGuides": "Beliebte Guides",
     "footerArbor": "Stufen des Luca-Baums",
     "footerVignettes": "Vignetten",
-    "footerCodes": "Einlösecodes"
+    "footerCodes": "Einlösecodes",
+    "searchSeeAll": "Alle Ergebnisse für „{query}“",
+    "searchSubmit": "Suchen",
+    "searchPageLead": "Durchsuche alle Nachbarn, Lebewesen, Möbel, Rezepte und Datentabellen des Wikis.",
+    "searchPageEmpty": "Gib einen Namen ein, um das ganze Wiki zu durchsuchen.",
+    "searchPageCount": "{count, plural, one {# Ergebnis} other {# Ergebnisse}} für „{query}“",
+    "searchMoreIn": "Alle Treffer in {section} ansehen"
   },
   "notFound": {
     "metaTitle": "Seite nicht gefunden",
     "title": "Zwischen den Sternen verirrt",
     "body": "Diese Seite gibt es nicht, oder der Eintrag wurde noch nicht bestätigt.",
     "home": "Zurück zur Startseite",
-    "search": "Wiki durchsuchen"
+    "search": "Wiki durchsuchen",
+    "waysOut": "Oder versuch eine dieser Seiten",
+    "blueprints": "Zurück zur Bauplan-Bibliothek"
   },
   "stubs": {
     "guides": {
@@ -480,12 +532,7 @@
     }
   },
   "home": {
-    "heroTitle": "Alles über deinen <em>Petit Planet</em> an einem Ort.",
     "heroLead": "Das Community-Wiki und die Datenbank zu Petit Planet. Nachbarn, Lebewesen, Möbel, Rezepte und jeder Planetoid im Sternenmeer.",
-    "statArticles": "{count, plural, one {<n>#</n> Artikel} other {<n>#</n> Artikel}}",
-    "statNeighbors": "{count, plural, one {<n>#</n> Nachbar} other {<n>#</n> Nachbarn}}",
-    "statGallery": "{count, plural, one {<n>#</n> Galerie-Eintrag} other {<n>#</n> Galerie-Einträge}}",
-    "statPlanetoids": "{count, plural, one {<n>#</n> Planetoid} other {<n>#</n> Planetoiden}}",
     "todayTitle": "Heute auf deinem Planeten",
     "todayLead": "Wähle Saison, Wetter und Uhrzeit deines Planeten und sieh, was gerade unterwegs ist. Deine Auswahl bleibt auf diesem Gerät.",
     "cardSwitch": "Kartenansicht",
@@ -561,17 +608,20 @@
     "bannerSoon": "Endet in weniger als einer Stunde",
     "bannerUntil": "bis {date}",
     "helpStart": "Jetzt mitmachen",
-    "seasonNow": "Jetzt in der Saison:",
     "trustLine": "Alle Zahlen stammen aus dem veröffentlichten Spiel, und Spieler prüfen und korrigieren sie.",
     "trustLink": "So bleiben die Daten korrekt",
     "labelToday": "Heute",
     "labelBrowse": "Stöbern",
-    "showAll": "Alle {count} Kategorien anzeigen",
-    "learnMore": "Mehr erfahren",
-    "marketMore": "Zum heutigen Markt",
     "peopleTabs": "Nachbarn und NPCs",
-    "todayGo": "Karte {n} von {count} anzeigen",
-    "showAllTools": "Alle {count} Tools anzeigen"
+    "heroSeason": "Jetzt auf Petit Planet: {season}",
+    "heroToday": "Heute auf Petit Planet",
+    "onlyIn": "{season, select, spring {Nur im Frühling} summer {Nur im Sommer} autumn {Nur im Herbst} other {Nur im Winter}}",
+    "creatureCount": "{count, plural, one {# Lebewesen} other {# Lebewesen}}",
+    "seasonGuide": "Saison-Guide",
+    "labelMore": "Alles andere",
+    "toolsAll": "Alle {count} Tools",
+    "codesAll": "Alle {count} Codes",
+    "codesCount": "{count, plural, one {# Code} other {# Codes}}"
   },
   "browse": {
     "searchLabel": "Nach Namen filtern",
@@ -582,6 +632,8 @@
     "viewList": "Liste",
     "filters": "Filter",
     "filtersTitle": "Ergebnisse filtern",
+    "moreFilters": "Weitere Filter",
+    "fewerFilters": "Weniger Filter",
     "closeFilters": "Filter schließen",
     "clearAll": "Alle löschen",
     "clearGroup": "Löschen",
@@ -589,7 +641,7 @@
     "searchChip": "Suche",
     "remove": "Filter entfernen",
     "showResults": "Ergebnisse anzeigen",
-    "emptyTitle": "Noch keine Treffer",
+    "emptyTitle": "Keine Treffer",
     "emptyBody": "Entferne einen Filter oder such nach etwas anderem.",
     "nameColumn": "Name",
     "sortedAscending": "aufsteigend sortiert",
@@ -624,7 +676,7 @@
       "gallery": {
         "noun": "Einträge",
         "intro": "Alle Fische, Insekten, Tiere, Feldfrüchte und alles Sammelbare: wo und wann du es findest und für wie viel es sich verkauft.",
-        "searchPlaceholder": "Omni-Galerie durchsuchen"
+        "searchPlaceholder": "Galerie durchsuchen"
       },
       "furniture": {
         "noun": "Möbelstücke",
@@ -737,7 +789,10 @@
     "showMore": "Mehr anzeigen (noch {count})",
     "metaTitles": {
       "recipes": "Alle Rezepte und Zutaten"
-    }
+    },
+    "andMore": "und {count} weitere",
+    "searchWiki": "Das ganze Wiki nach „{q}“ durchsuchen",
+    "spentAt": "Ausgeben: {place}"
   },
   "detail": {
     "breadcrumb": "Brotkrumenpfad",
@@ -776,12 +831,13 @@
     "time": "Uhrzeit",
     "weather": "Wetter",
     "learnedFrom": "Gelernt durch",
+    "cookedIn": "Gekocht im",
     "makes": "Ergibt",
-    "noSpawn": "Noch keine Fundorte erfasst.",
     "noMaterials": "Noch keine Materialien erfasst.",
     "notCraftable": "Für diesen Gegenstand ist noch kein Herstellungsrezept erfasst.",
     "growIn": "Pflanzzeit",
     "lovedGifts": "Geliebte Geschenke",
+    "loves": "Liebt",
     "likedGifts": "Gemochte Geschenke",
     "dislikedGifts": "Unbeliebte Geschenke",
     "noGifts": "Noch keine Geschenkvorlieben erfasst.",
@@ -799,6 +855,8 @@
     "tabEdit": "Bearbeiten",
     "tabPlanned": "geplant, noch nicht verfügbar",
     "contents": "Inhalt",
+    "extras": "Weitere Details",
+    "formula": "Was in {name} steckt",
     "availability": "Verfügbarkeit",
     "growing": "Anbau",
     "crafting": "Herstellung",
@@ -813,8 +871,8 @@
     "status": "Status",
     "featured": "Im Fokus",
     "pieces": "Teile",
-    "pieceCount": "Anzahl der Teile",
-    "totalPrice": "Ladenpreis gesamt",
+    "pieceCount": "Teile",
+    "totalPrice": "Setpreis",
     "holds": "Inhalt",
     "related": "Verwandtes",
     "zone": "Zone",
@@ -827,54 +885,61 @@
     "onlyWeather": "Nur bei diesem Wetter: {weather}.",
     "anyWeatherNote": "Taucht bei jedem Wetter auf.",
     "lead": {
-      "critter": "<b>{name}</b> ist {type} in <i>Petit Planet</i>.",
-      "crop": "<b>{name}</b> ist eine Feldfrucht in <i>Petit Planet</i>.",
-      "forage": "<b>{name}</b> ist ein sammelbarer Gegenstand in <i>Petit Planet</i>.",
-      "neighborPlain": "<b>{name}</b> gehört zu den Nachbarn in <i>Petit Planet</i>.",
-      "furniture": "<b>{name}</b> ist ein Möbelstück in <i>Petit Planet</i> aus der Kategorie „{category}“.",
-      "clothing": "<b>{name}</b> ist ein Kleidungsstück in <i>Petit Planet</i> aus der Kategorie „{category}“.",
-      "recipe": "<b>{name}</b> ist ein Herstellungsrezept in <i>Petit Planet</i>.",
-      "dish": "<b>{name}</b> ist ein Gericht, das du in <i>Petit Planet</i> kochen kannst.",
-      "planetoid": "<b>{name}</b> ist ein Planetoid im Sternenmeer von <i>Petit Planet</i> mit dem Biom „{biome}“.",
-      "planetoidPlain": "<b>{name}</b> ist ein Ort im Sternenmeer von <i>Petit Planet</i>.",
-      "currency": "<b>{name}</b> ist eine Währung in <i>Petit Planet</i>.",
-      "shop": "<b>{name}</b> ist ein Laden in <i>Petit Planet</i>.",
-      "banner": "<b>{name}</b> ist ein Pool im Ruf des Sternenmeers in <i>Petit Planet</i>.",
+      "critter": "<b>{name}</b> lebt auf <places></places>.",
+      "critterPlain": "<b>{name}</b> ist {type} für deine Omni-Galerie.",
+      "forage": "Sammle <b>{name}</b> auf <places></places>.",
+      "foragePlain": "<b>{name}</b> ist Sammelbares für deine Omni-Galerie.",
+      "crop": "<b>{name}</b> wächst in jeder Jahreszeit.",
+      "cropSeasons": "Pflanze <b>{name}</b> im {seasons}.",
+      "neighbor": "<b>{name}</b> hat am {date} Geburtstag.",
+      "neighborPlain": "<b>{name}</b> ist einer der Nachbarn, die auf deinen Planeten ziehen können.",
+      "furniture": "<b>{name}</b> ist ein Möbelstück der Kategorie „{category}“ für dein Zuhause.",
+      "clothing": "<b>{name}</b> ist {noun} für deine Garderobe.",
+      "recipe": "Mit <b>{name}</b> stellst du <output></output> her.",
+      "recipePlain": "<b>{name}</b> ist ein Herstellungsrezept.",
+      "dish": "Koche <b>{name}</b> aus {slots}.",
+      "dishIn": "Koche <b>{name}</b> im {cookware} aus {slots}.",
+      "dishPlain": "<b>{name}</b> ist ein Gericht, das du kochen kannst.",
+      "planetoid": "<b>{name}</b> ist ein Planetoid im Sternenmeer mit dem Biom „{biome}“.",
+      "planetoidPlain": "<b>{name}</b> ist ein Ort im Sternenmeer.",
+      "currency": "<b>{name}</b> ist eine Währung.",
+      "shop": "<b>{name}</b> ist ein Laden.",
+      "banner": "<b>{name}</b> ist ein Pool im Ruf des Sternenmeers.",
       "bannerTracker": "Zähle deine Rufe mit dem <link>{tracker}</link>.",
-      "furniture-set": "<b>{name}</b> ist ein Möbelset mit {count, plural, one {# Teil} other {# Teilen}} in <i>Petit Planet</i>.",
-      "outfit-set": "<b>{name}</b> ist ein Outfit-Set mit {count, plural, one {# Teil} other {# Teilen}} in <i>Petit Planet</i>.",
+      "furniture-set": "<b>{name}</b> ist ein Möbelset mit {count, plural, one {# Teil} other {# Teilen}}.",
+      "outfit-set": "<b>{name}</b> ist ein Outfit-Set mit {count, plural, one {# Teil} other {# Teilen}}.",
       "item": {
-        "tool": "<b>{name}</b> ist ein Werkzeug in <i>Petit Planet</i>.",
-        "consumable": "<b>{name}</b> ist ein Verbrauchsgegenstand in <i>Petit Planet</i>.",
-        "farming": "<b>{name}</b> ist ein Anbauartikel in <i>Petit Planet</i>.",
-        "gift-box": "<b>{name}</b> ist eine Geschenkbox in <i>Petit Planet</i>.",
-        "blueprint": "<b>{name}</b> ist ein Party-Bauplan in <i>Petit Planet</i>.",
-        "story": "<b>{name}</b> ist ein Story-Gegenstand in <i>Petit Planet</i>, der in einer Quest verwendet wird.",
-        "other": "<b>{name}</b> ist ein Gegenstand in <i>Petit Planet</i>."
+        "tool": "<b>{name}</b> ist ein Werkzeug.",
+        "consumable": "<b>{name}</b> ist ein Verbrauchsgegenstand.",
+        "farming": "<b>{name}</b> ist ein Anbauartikel.",
+        "gift-box": "<b>{name}</b> ist eine Geschenkbox.",
+        "blueprint": "<b>{name}</b> ist ein Party-Bauplan.",
+        "story": "<b>{name}</b> ist ein Story-Gegenstand, der in einer Quest verwendet wird.",
+        "other": "<b>{name}</b> ist ein Gegenstand."
       },
       "islet": {
-        "ore": "<b>{name}</b> ist eine Sterneninsel mit Erz im Sternenmeer von <i>Petit Planet</i>.",
-        "crop": "<b>{name}</b> ist eine Sterneninsel mit Feldfrüchten im Sternenmeer von <i>Petit Planet</i>.",
-        "specialty": "<b>{name}</b> ist eine Sterneninsel mit lokalen Spezialitäten im Sternenmeer von <i>Petit Planet</i>.",
-        "saltwater-fish": "<b>{name}</b> ist eine Sterneninsel mit Salzwasserfischen im Sternenmeer von <i>Petit Planet</i>.",
-        "freshwater-fish": "<b>{name}</b> ist eine Sterneninsel mit Süßwasserfischen im Sternenmeer von <i>Petit Planet</i>.",
-        "mixed-fish": "<b>{name}</b> ist eine Sterneninsel mit Süß- und Salzwasserfischen im Sternenmeer von <i>Petit Planet</i>.",
-        "insect": "<b>{name}</b> ist eine Sterneninsel mit Insekten im Sternenmeer von <i>Petit Planet</i>.",
-        "shore": "<b>{name}</b> ist eine Sterneninsel mit Küstenlebewesen im Sternenmeer von <i>Petit Planet</i>.",
-        "gameplay": "<b>{name}</b> ist eine Gameplay-Sterneninsel im Sternenmeer von <i>Petit Planet</i>.",
-        "encounter": "<b>{name}</b> ist eine Sterneninsel der Begegnung im Sternenmeer von <i>Petit Planet</i>.",
-        "other": "<b>{name}</b> ist eine Sterneninsel im Sternenmeer von <i>Petit Planet</i>."
+        "ore": "<b>{name}</b> ist eine Sterneninsel mit Erz im Sternenmeer.",
+        "crop": "<b>{name}</b> ist eine Sterneninsel mit Feldfrüchten im Sternenmeer.",
+        "specialty": "<b>{name}</b> ist eine Sterneninsel mit lokalen Spezialitäten im Sternenmeer.",
+        "saltwater-fish": "<b>{name}</b> ist eine Sterneninsel mit Salzwasserfischen im Sternenmeer.",
+        "freshwater-fish": "<b>{name}</b> ist eine Sterneninsel mit Süßwasserfischen im Sternenmeer.",
+        "mixed-fish": "<b>{name}</b> ist eine Sterneninsel mit Süß- und Salzwasserfischen im Sternenmeer.",
+        "insect": "<b>{name}</b> ist eine Sterneninsel mit Insekten im Sternenmeer.",
+        "shore": "<b>{name}</b> ist eine Sterneninsel mit Küstenlebewesen im Sternenmeer.",
+        "gameplay": "<b>{name}</b> ist eine Gameplay-Sterneninsel im Sternenmeer.",
+        "encounter": "<b>{name}</b> ist eine Sterneninsel der Begegnung im Sternenmeer.",
+        "other": "<b>{name}</b> ist eine Sterneninsel im Sternenmeer."
       },
-      "isletEncounter": "<b>{name}</b> ist eine Sterneninsel der Begegnung im Sternenmeer von <i>Petit Planet</i>, auf der du <neighbor></neighbor> triffst.",
+      "isletEncounter": "<b>{name}</b> ist eine Sterneninsel der Begegnung im Sternenmeer, auf der du <neighbor></neighbor> triffst.",
       "isletVoyage": "Plane deine Fahrt dorthin mit dem Guide „<link>{tool}</link>“.",
-      "foundOn": "Zu finden auf <places></places>.",
-      "sells": "Verkaufspreis: {price}.",
-      "birthday": "Geburtstag: {date}.",
-      "loves": "Lieblingsgeschenke: <gifts></gifts>.",
-      "plantIn": "Pflanzzeit: {seasons}.",
+      "sells": "Verkaufspreis: {price} {currency}.",
       "set": "Gehört zum Set „{set}“.",
-      "makes": "Ergibt <output></output>.",
-      "lives": "{count, plural, one {# Lebewesen oder sammelbarer Gegenstand ist} other {# Lebewesen und sammelbare Gegenstände sind}} dort erfasst."
+      "lives": "{count, plural, one {# Lebewesen oder sammelbarer Gegenstand ist} other {# Lebewesen und sammelbare Gegenstände sind}} dort erfasst.",
+      "npcPlain": "<b>{name}</b> ist eine Figur, die du auf deinem Planeten triffst.",
+      "clothingSet": "<b>{name}</b> ist {noun} aus dem Set <set></set>.",
+      "forageTree": "<b>{name}</b> fällt von <tree></tree>.",
+      "planetoidTerrain": "<b>{name}</b> ist ein Planet mit {terrain}, und seine typische Frucht ist {fruit}.",
+      "planetoidStart": "Er ist einer der beiden Planeten, mit denen du starten kannst."
     },
     "critterNoun": {
       "fish": "ein Fisch",
@@ -892,6 +957,42 @@
     "tastes": {
       "sweet": "Süß",
       "savory": "Herzhaft"
+    },
+    "shownInEnglish": "Auf Englisch angezeigt, bis es übersetzt ist.",
+    "npc": "NPC",
+    "seeAllLiving": "Alle {count} {group, select, fish {Fische} bug {Insekten} critter {Tiere} other {Sammelobjekte}} auf {place} ansehen",
+    "poolPulls": "Was du ziehen kannst",
+    "poolExchange": "Tauschschalter",
+    "everyPool": "Alle Pools in der Datentabelle",
+    "forageKind": "Art des Sammelobjekts",
+    "shopOffer": "<shop></shop>: {price} {currency}",
+    "growsInto": "Wächst zu",
+    "whereToSpend": "Wofür du es ausgibst",
+    "setSection": "Set „{set}“",
+    "extraLabel": {
+      "role": "Rolle",
+      "kind": "Art",
+      "shopPrice": "Ladenpreis",
+      "recipe": "Rezept",
+      "droppedBy": "Fällt von",
+      "shakingDrops": "Beim Schütteln",
+      "foundAs": "Zu finden als",
+      "earnedFrom": "Erhalten durch",
+      "spentOn": "Ausgeben für",
+      "unlockedFromStart": "Von Anfang an freigeschaltet"
+    },
+    "clothingNoun": {
+      "top": "ein Oberteil",
+      "bottom": "ein Unterteil",
+      "dress": "ein Kleid",
+      "shoes": "ein Paar Schuhe",
+      "socks": "ein Paar Socken",
+      "hat": "ein Hut",
+      "accessory": "ein Accessoire",
+      "bag": "eine Tasche",
+      "hair": "eine Frisur",
+      "face": "ein Gesichtsaccessoire",
+      "other": "ein Kleidungsstück"
     }
   },
   "plate": {
@@ -1142,7 +1243,7 @@
       "icons": "Jedes Bild auf dem CDN mit Namen und Link, einschließlich der Währungs-Icons und des Bewertungssterns.",
       "updates": "Die Änderungen der Seite, die neuesten zuerst.",
       "calendar": "Saisondaten und Bauernmarkt-Zeiträume.",
-      "news": "Alle offiziellen Ankündigungen, ein Eintrag pro offiziellem Beitrag, die neuesten zuerst. `since` liefert nur neuere.",
+      "news": "Alle offiziellen Ankündigungen, ein Eintrag pro offiziellem Beitrag, die neuesten zuerst. <code>since</code> liefert nur neuere.",
       "officialPosts": "Die neuesten Beiträge des offiziellen X-Accounts des Spiels: ein Titel, ein kurzer Auszug und ein Link zum Beitrag.",
       "export": "Alle öffentlichen Einträge aller Arten in einer Antwort."
     },
@@ -1237,6 +1338,10 @@
     "blueprints": {
       "title": "Bauplan-Bibliothek",
       "body": "Ein Bauplan, den du teilst, speichert, was du eintippst, und das Bild, das du hinzufügst, und ist öffentlich, bis du ihn löschst. Deine Likes und Meldungen werden mit deinem Konto gespeichert und niemandem gezeigt."
+    },
+    "overlay": {
+      "title": "Das Overlay",
+      "body": "Das Miracle-Parade-Overlay speichert deine Einstellungen, angehefteten Einträge und Gefunden-Markierungen auf deinem Computer. Wenn du es anmeldest, bekommt es einen eigenen Schlüssel, der nur deine Gefunden-Markierungen lesen und ändern kann, und du kannst alle Overlays auf deiner Kontoseite abmelden. Wenn du es deinstallierst, öffnet sich eine kurze Umfrage; die Antworten werden ohne etwas gespeichert, das dich erkennbar macht."
     }
   },
   "about": {
@@ -1318,20 +1423,28 @@
       "decorating": "Dekorieren und Bauen",
       "events": "Events und Saisons",
       "other": "Weitere Guides"
-    }
+    },
+    "datedTitle": "{name} für {game} ({month})",
+    "qaFilter": "Fragen filtern",
+    "qaPlaceholder": "Fragen filtern, z. B. „Angeln“",
+    "qaNone": "Keine Frage passt.",
+    "qaCount": "{shown} von {total} Fragen"
   },
   "data": {
-    "lead": "Tabellen direkt aus den Daten des veröffentlichten Spiels: Ladensortiment und Preise, Erfolge, Freundschaftswerte und mehr. Jede Tabelle gibt es auch in der öffentlichen API.",
+    "lead": "Große Nachschlagetabellen für das ganze Spiel: Ladensortiment und Preise, Erfolge, Freundschaftswerte und mehr. Jede Tabelle gibt es auch in der öffentlichen API.",
     "empty": "Es wurden noch keine Datentabellen hinzugefügt.",
     "rows": "{count, plural, one {# Zeile} other {# Zeilen}}",
-    "description": "{name} in {game}: eine Tabelle mit {count} Zeilen aus den Daten des veröffentlichten Spiels.",
-    "source": "{count, plural, one {# Zeile} other {# Zeilen}}, aus den Daten des veröffentlichten Spiels.",
+    "description": "{name} in {game}: eine Tabelle mit {count} Zeilen.",
+    "source": "{count, plural, one {# Zeile} other {# Zeilen}} in dieser Tabelle.",
     "json": "Diese Tabelle als JSON abrufen",
     "sections": "Abschnitte",
     "filter": "Diese Tabelle filtern",
     "shownAll": "{total} Zeilen",
     "shownSome": "{shown} von {total} Zeilen",
     "noMatch": "In dieser Tabelle passt nichts dazu.",
+    "sameEveryRow": "In jeder Zeile gleich",
+    "clearFilter": "Filter löschen",
+    "duplicateGives": "Duplikat gibt {currency}",
     "showMore": "Mehr anzeigen (noch {count})",
     "onEntry": "In den Datentabellen",
     "seeTable": "Ganze Tabelle ansehen",
@@ -1359,7 +1472,15 @@
     },
     "dishPriceLow": "Niedrigster Verkaufspreis",
     "dishPriceHigh": "Höchster Verkaufspreis",
-    "dishPriceNote": "Ein gekochtes Gericht bringt ungefähr die Summe der Verkaufspreise seiner Zutaten. Jedes Gericht zeigt deshalb die niedrigste und die höchste Summe, von normalen bis zu üppigen Zutaten, ohne den Übungsbonus. Wunderfestmahle haben einen festen Preis."
+    "dishPriceNote": "Ein gekochtes Gericht bringt ungefähr die Summe der Verkaufspreise seiner Zutaten. Jedes Gericht zeigt deshalb die niedrigste und die höchste Summe, von normalen bis zu üppigen Zutaten, ohne den Übungsbonus. Wunderfestmahle haben einen festen Preis.",
+    "items": "{count, plural, one {# Artikel} other {# Artikel}}",
+    "filterTables": "Tabellen filtern",
+    "filterTablesPlaceholder": "Nach Name oder Thema filtern",
+    "noTableMatch": "Keine Tabelle passt zu „{query}“.",
+    "tableTitle": {
+      "farming": "Chancen auf Güteklassen"
+    },
+    "jumpTo": "Zu einem von {count} Abschnitten springen"
   },
   "install": {
     "title": "Hol dir Miracle Parade auf deinen Startbildschirm",
@@ -1442,7 +1563,7 @@
   },
   "toolsPage": {
     "title": "Tools",
-    "lead": "Kleine Helfer, die auf dem Wiki aufbauen: eine tägliche Checkliste, ein Blumenzucht-Rechner, ein Geschenkfinder, eine Event-Uhr, ein Kalender, Tabellen und Abkürzungen.",
+    "lead": "Alles, was auf dem Wiki aufbaut: eine tägliche Checkliste, Planer für Haus, Outfits und Reisen, Rechner, schnelle Nachschlagehilfen und Bretter, um andere Spieler zu finden.",
     "main": "Hier anfangen",
     "items": {
       "dailies": {
@@ -1478,7 +1599,7 @@
         "body": "Mit einem Tipp zur offiziellen Einlöseseite."
       },
       "planet": {
-        "title": "Mein Planet",
+        "title": "Dein Konto",
         "body": "Deine Nachbarn und deine Funde."
       },
       "voyage": {
@@ -1531,7 +1652,7 @@
         "body": "Frag andere Spieler zum Spiel und beantworte ihre Fragen."
       },
       "market": {
-        "title": "Marktbrett",
+        "title": "Markt",
         "body": "Finde die Planeten, die am meisten für Feldfrüchte zahlen und die gesuchten Artikel aus Glenns Glänzenden Gütern verkaufen, und trag deinen eigenen ein."
       },
       "discord": {
@@ -1558,6 +1679,13 @@
         "title": "Bauplan-Bibliothek",
         "body": "Bauplan-Codes für Zimmer und Gärten von anderen Spielern, mit allen Teilen, die jeder braucht."
       }
+    },
+    "groups": {
+      "today": "Heute",
+      "plan": "Plane deinen Planeten",
+      "collect": "Sammeln",
+      "community": "Mit anderen Spielern",
+      "reference": "Nachschlagen"
     }
   },
   "systems": {
@@ -1587,7 +1715,7 @@
       "farming": {
         "name": "Anbau",
         "blurb": "Feldfrüchte, Bäume und Dünger.",
-        "body": "Feldfrüchte werden in Güteklassen geerntet, von verkümmert und normal über üppig, seltsam und traumhaft bis zu den schillernden Königsfrüchten. Gießen, benachbarte Feldfrüchte, Schädlinge und Dünger bringen in jeder Wachstumsphase Punkte, und die Summen bestimmen die Chancen auf jede Güteklasse. Dünger wird im Komposter hergestellt, und mit den Stufen der Anbaufähigkeit schaltest du die besseren Güteklassen und die drei Dünger frei."
+        "body": "Beim Anbau versorgt dein Planet den Markt: Samen säen, bis zur Ernte pflegen und verkaufen, was du erntest. Die Guides zeigen den Tagesablauf, der Gewinnrechner vergleicht, was jede Feldfrucht einbringt, und die Tabellen enthalten die Zahlen hinter jeder Güteklasse."
       },
       "flowers": {
         "name": "Blumen",
@@ -1699,7 +1827,6 @@
     },
     "credit": "Die Paare sind aus Community-Guides zusammengetragen.",
     "fullTable": "Ganze Tabelle ansehen",
-    "faqTitle": "Fragen",
     "faq": {
       "random": {
         "q": "Ist die Blumenzucht zufällig?",
@@ -1740,7 +1867,10 @@
     "noMatch": "Kein Geschenk und keine Vorliebe passt dazu.",
     "showAll": "Alle anzeigen ({count} weitere)",
     "noData": "Noch keine Geschenkdaten",
-    "empty": "Es wurden noch keine Geschenkvorlieben hinzugefügt."
+    "empty": "Es wurden noch keine Geschenkvorlieben hinzugefügt.",
+    "colGift": "Geschenk",
+    "itemsGroup": "Gegenstände",
+    "tastesGroup": "Vorlieben"
   },
   "events": {
     "title": "Event-Uhr",
@@ -1779,7 +1909,6 @@
     "birthdaysNone": "In den nächsten {days} Tagen hat kein Nachbar Geburtstag.",
     "birthdaysAll": "Alle Geburtstage im Kalender",
     "timelineTitle": "Zeitleiste",
-    "timelineNote": "Events aus den offiziellen HoYoverse-Mitteilungen, die aktuelle Saison und Banner vom Ruf des Sternenmeers in deiner Zeitzone. Auf dem Handy seitlich scrollen.",
     "today": "Heute",
     "eventsTitle": "Events",
     "phaseTag": {
@@ -1795,7 +1924,10 @@
     "untilClaimed": "Bis du alle Belohnungen abgeholt hast",
     "stageNow": "{stage} · {left}",
     "officialNotice": "Offizielle Mitteilung",
-    "eventsNote": "Die Daten sind Spielzeit in UTC+8. Countdowns folgen deiner Uhr."
+    "eventsNote": "Die Daten sind Spielzeit in UTC+8. Countdowns folgen deiner Uhr.",
+    "timelineAbout": "Events aus den offiziellen HoYoverse-Mitteilungen, die aktuelle Saison und Banner vom Ruf des Sternenmeers in deiner Zeitzone.",
+    "scrollHint": "Seitlich scrollen für mehr.",
+    "endedList": "Beendet:"
   },
   "consent": {
     "label": "Analyse-Einstellung",
@@ -1828,7 +1960,8 @@
   "changes": {
     "lead": "Was auf Miracle Parade, dem Wiki zu Petit Planet, hinzugekommen ist und sich geändert hat, das Neueste zuerst: neue Seiten, Tools, Datentabellen und Korrekturen.",
     "siteTitle": "Auf der Seite",
-    "entriesTitle": "Änderungen an Einträgen"
+    "entriesTitle": "Änderungen an Einträgen",
+    "englishOnly": "Die Änderungen an der Website sind auf Englisch geschrieben."
   },
   "voyage": {
     "title": "Sternenreise",
@@ -1853,7 +1986,10 @@
       "map": "Karte"
     },
     "chartNote": "Eine Sternenkarte der Zone, keine echte Karte: Das Spiel verteilt die Sterneninseln bei jeder Reise zufällig. Tippe auf eine Sterneninsel, um zu sehen, was es dort gibt.",
-    "schematic": "Schematische Positionen: Die Sterneninseln sind innerhalb der Zone rund um deine Haltestelle verteilt und liegen nicht dort, wo das Spiel sie platziert."
+    "schematic": "Schematische Positionen: Die Sterneninseln sind innerhalb der Zone rund um deine Haltestelle verteilt und liegen nicht dort, wo das Spiel sie platziert.",
+    "kinds": "Inselarten",
+    "viewLabel": "Anzeigen als",
+    "sameCreatures": "Dieselben Lebewesen tauchen auch auf {islets} auf."
   },
   "model": {
     "loading": "Das 3D-Modell wird geladen …",
@@ -1907,7 +2043,7 @@
     "depth": "Tiefe in Feldern",
     "sizeNote": "Die Zimmergrößen für die Hausstufen 4 und 5 sind noch nicht erfasst. Stelle jedes Zimmer so ein, wie es in deinem Haus ist.",
     "gridLabel": "Grundriss, {w} mal {h} Felder",
-    "empty": "Dieses Zimmer ist leer. Wähle unten Möbel aus, um sie aufzustellen.",
+    "empty": "Dieses Zimmer ist leer. Wähle Möbel aus der Liste, um sie aufzustellen.",
     "hint": "Tippe auf ein Möbelstück, um es auszuwählen, und zieh es dann an seinen Platz.",
     "rotate": "Drehen",
     "duplicate": "Noch eins hinzufügen",
@@ -1932,7 +2068,16 @@
     "plain": "Schlicht",
     "rating": "Geschätzte Hauswertung: {score}",
     "ratingNote": "Eine Schätzung anhand der Möbelstücke, die du aufgestellt hast. Passende Stile werden nicht mitgezählt.",
-    "hint3d": "Zieh ein Möbelstück, um es zu verschieben. Zieh am Boden, um das Zimmer zu drehen."
+    "hint3d": "Zieh ein Möbelstück, um es zu verschieben. Zieh am Boden, um das Zimmer zu drehen.",
+    "custom": "Eigene Maße",
+    "roomOptions": "Zimmeroptionen",
+    "categories": "Möbelkategorien",
+    "keys": "Mit der Tastatur: Pfeiltasten verschieben das gewählte Möbelstück um ein Feld, R dreht es und Entf entfernt es.",
+    "moved": "{name} steht jetzt in Spalte {x}, Reihe {y}.",
+    "turned": "{name} gedreht.",
+    "removed": "{name} entfernt.",
+    "added": "{name} hinzugefügt.",
+    "seeRoom": "Zum Zimmer"
   },
   "catch": {
     "title": "Was gerade unterwegs ist",
@@ -1947,8 +2092,22 @@
       "forage": "Sammelbares"
     },
     "anyTime": "Jederzeit",
+    "sortEnds": "Endet zuerst",
+    "sortPrice": "Höchster Verkaufspreis",
+    "sortRarity": "Seltenste zuerst",
+    "until": "Bis {time}",
+    "untilWeather": "Bis das Wetter wechselt",
+    "seasonOnly": "Nur diese Saison",
+    "anywhere": "Überall",
+    "everywhere": "Überall",
+    "onlyOn": "Nur auf {place}",
+    "ends": "Endet",
     "none": "Von den erfassten Einträgen ist unter diesen Bedingungen nichts unterwegs. Versuch es mit einer anderen Uhrzeit, Saison oder anderem Wetter.",
-    "note": "Einträge mit einer Beschränkung auf Uhrzeit, Saison oder Wetter stehen zuerst. Wo die Spieldaten keine Beschränkung nennen, steht der Eintrag unter jederzeit."
+    "note": "„Endet zuerst“ stellt nach oben, was zuerst verschwindet: erst ein Zeitfenster, das bald schließt, dann das Wetter, dann die Saison. Wo die Spieldaten keine Beschränkung nennen, steht der Eintrag unter jederzeit.",
+    "showGroup": "Alle {count} zeigen",
+    "jumpLabel": "Zu einem Ort springen",
+    "sellsFor": "Verkaufspreis: {price} Moneten",
+    "priceKey": "Die Zahl neben jedem Namen ist der Verkaufspreis."
   },
   "browseHour": {
     "label": "Uhrzeit",
@@ -1998,7 +2157,8 @@
       "cost": "Bezahlt für",
       "parent": "Kreuzt sich zu",
       "vignette": "Teil einer Szene"
-    }
+    },
+    "countOf": "{shown} von {total} Treffern"
   },
   "bondQuests": {
     "title": "Vertrautheitsaufträge und Bitten",
@@ -2061,7 +2221,10 @@
     "count": "{count, plural, one {# Gegenstand} other {# Gegenstände}}",
     "noMatch": "Keine Treffer. Prüfe die Schreibweise oder versuch es mit einem kürzeren Namen.",
     "showMore": "{count} weitere anzeigen",
-    "bestNote": "Die fünf Gegenstände mit dem höchsten Grundverkaufspreis in jeder Kategorie. Lebewesen sind nach ihrem Ein-Stern-Preis sortiert."
+    "bestNote": "Die fünf Gegenstände mit dem höchsten Grundverkaufspreis in jeder Kategorie. Lebewesen sind nach ihrem Ein-Stern-Preis sortiert.",
+    "noMatchIn": "Keine Treffer in {category}. Die Suche schaut nur in dieser Kategorie.",
+    "searchAll": "Alles durchsuchen",
+    "listAtRate": "Feldfrüchte zum Bauernmarkt-Kurs {percent} %"
   },
   "crafting": {
     "title": "Herstellungsrechner",
@@ -2102,7 +2265,10 @@
     "count": "{count, plural, one {# Rezept} other {# Rezepte}}",
     "noMatch": "Keine Treffer. Prüfe die Schreibweise oder versuch es mit einem kürzeren Namen.",
     "showMore": "{count} weitere anzeigen",
-    "note": "Die Zutaten der Gerichte sind so aufgeführt, wie das Spiel sie nennt. Eine allgemeine Zutat wie Frucht oder Gemüse steht also für jeden Gegenstand dieser Art."
+    "note": "Die Zutaten der Gerichte sind so aufgeführt, wie das Spiel sie nennt. Eine allgemeine Zutat wie Frucht oder Gemüse steht also für jeden Gegenstand dieser Art.",
+    "showFewer": "Weniger anzeigen",
+    "addAgain": "Noch mal hinzufügen",
+    "setInList": "{count, plural, one {Das Teil ist in deiner Liste} other {Alle # Teile sind in deiner Liste}}"
   },
   "friendBoard": {
     "title": "Freunde-Pinnwand",
@@ -2172,7 +2338,8 @@
     "copied": "Kopiert",
     "remove": "Entfernen",
     "removeYes": "Ja, entfernen",
-    "removeFailed": "Die Karte konnte nicht entfernt werden. Versuch es noch einmal."
+    "removeFailed": "Die Karte konnte nicht entfernt werden. Versuch es noch einmal.",
+    "showAll": "Alle zeigen"
   },
   "codeBoard": {
     "title": "Codes und Gruppen",
@@ -2182,7 +2349,8 @@
       "one": "Ein Beitrag je Art pro Konto. Ein neuer Beitrag ersetzt den alten.",
       "expires": "Gruppensuchen bleiben 7 Tage. Event-Einladungen verschwinden nach ihrem Enddatum oder nach 14 Tagen, wenn keins angegeben ist.",
       "links": "Nur das Feld für die Event-Einladung nimmt einen Link an, und er muss mit https:// beginnen. Sonst nirgends Links oder @-Erwähnungen.",
-      "shown": "Ein Beitrag zeigt nur, was du eintippst, nie deinen Discord-Namen."
+      "shown": "Ein Beitrag zeigt nur, was du eintippst, nie deinen Discord-Namen.",
+      "kind": "Sei freundlich. Unfreundliche Beiträge werden entfernt."
     },
     "kinds": {
       "event": "Event-Einladungen",
@@ -2233,7 +2401,8 @@
     "toMarket": "Die heutigen Erntepreise und das Angebot von Glenns Glänzende Güter findest du auf dem Markt.",
     "rules": {
       "cap": "Bis zu 5 Verkaufs- und 5 Suchangebote pro Konto.",
-      "expires": "Ein Angebot verschwindet 7 Tage nach dem Eintragen. Lösch es früher, wenn der Tausch erledigt ist."
+      "expires": "Ein Angebot verschwindet 7 Tage nach dem Eintragen. Lösch es früher, wenn der Tausch erledigt ist.",
+      "kind": "Sei freundlich. Unfreundliche Angebote werden entfernt."
     },
     "kinds": {
       "sell": "Verkaufe",
@@ -2264,7 +2433,8 @@
     "emptyFiltered": "Keine passenden Angebote. Versuch einen anderen Server oder Gegenstand.",
     "priceEach": "{price} {coin} pro Stück",
     "noPrice": "Kein Preis angegeben",
-    "removeFailed": "Das Angebot konnte nicht entfernt werden. Versuch es noch einmal."
+    "removeFailed": "Das Angebot konnte nicht entfernt werden. Versuch es noch einmal.",
+    "filterItemHint": "Beliebiger Gegenstand"
   },
   "questions": {
     "title": "Fragen",
@@ -2272,7 +2442,8 @@
     "lead": "Frag andere Spieler zum Spiel und hilf mit, ihre Fragen zu beantworten. Lesen geht ohne Konto.",
     "rules": {
       "plain": "Nur einfacher Text. Keine Links, Webadressen oder @-Erwähnungen.",
-      "name": "Dein Discord-Name steht neben dem, was du schreibst."
+      "name": "Dein Discord-Name steht neben dem, was du schreibst.",
+      "kind": "Sei freundlich. Unfreundliche Fragen und Antworten werden entfernt."
     },
     "ask": "Frage stellen",
     "titleLabel": "Frage",
@@ -2299,7 +2470,8 @@
       "titleLong": "Die Frage darf bis zu 100 Zeichen lang sein.",
       "body": "Schreib etwas Text.",
       "bodyLong": "Der Text darf bis zu 1.000 Zeichen lang sein."
-    }
+    },
+    "searchHint": "Wörter aus einer Frage"
   },
   "askSite": {
     "open": "Frag {name}",
@@ -2510,7 +2682,11 @@
       "from": "Ab {price}",
       "topPrice": "Höchstpreis",
       "removeFailed": "Der Eintrag konnte nicht entfernt werden. Versuche es erneut.",
-      "items": "{count, plural, one {# Artikel} other {# Artikel}}"
+      "items": "{count, plural, one {# Artikel} other {# Artikel}}",
+      "noPrice": "Kein Preis angegeben",
+      "onlyGoods": "Noch keine Feldfruchtpreise, aber {count, plural, one {# Planet hat} other {# Planeten haben}} heute den Bestand von {place} eingetragen.",
+      "onlyCrops": "Noch kein Bestand von {place}, aber {count, plural, one {# Planet hat} other {# Planeten haben}} Feldfruchtpreise gepostet.",
+      "seeView": "{place} ansehen"
     },
     "filters": {
       "label": "Art",
@@ -2686,7 +2862,8 @@
     "byKindNote": "Die Stufennummern folgen der Zählung der Spieler. Zeigt eine Stufe zwei Namen, wächst auf deinem Planeten der seiner Galaxie. Parzellen pro Ausbau und die freien Luca-Frucht-Plätze stammen aus Spielerberichten.",
     "kindFruits": "Luca-Früchte",
     "kindEcology": "Blütenbäume",
-    "levelShort": "St. {level}"
+    "levelShort": "St. {level}",
+    "treePlanNote": "Stufen bis zu deinem Ziel sind hinterlegt, mit der laufenden Summe."
   },
   "recipeFinder": {
     "title": "Rezeptfinder",
@@ -2752,7 +2929,15 @@
       "crafting": "Ein Material fehlt ({count})"
     },
     "noReady": "Noch nichts nur mit dem, was du ausgewählt hast.",
-    "noAlmost": "Bei nichts fehlt genau eines."
+    "noAlmost": "Bei nichts fehlt genau eines.",
+    "groups": "Gruppen",
+    "singles": "Zutaten",
+    "groupsNote": "Eine Gruppe zählt jede Zutat dieser Art. Gruppen stehen so da, wie jedes Rezept sie schreibt, deshalb können sich zwei ähneln: Hake jede ab, die passt.",
+    "barSummary": "{ready} bereit · {almost} fast",
+    "seeResults": {
+      "cooking": "Gerichte zeigen",
+      "crafting": "Gegenstände zeigen"
+    }
   },
   "wiki": {
     "lead": "Von Spielern gestartete Bereiche für alles, was die anderen Bereiche nicht abdecken. Jeder, der angemeldet ist, kann eine Seite hinzufügen oder einen neuen Bereich starten.",
@@ -2795,7 +2980,7 @@
       "newschannel": "Für das Serverteam: Wähle den Kanal, in dem offizielle Neuigkeiten automatisch gepostet werden, sobald sie erscheinen.",
       "marketBrowse": "Die heutigen Bauernmarkt-Preise und das Angebot von Glenns Glänzende Güter, nach Server oder Gegenstand, mit Sternencodes.",
       "marketList": "Trage deinen Planeten von Discord aus ein: dein Sternencode und die drei Erntepreise dieser Woche. Danach kannst du per Knopf Preise aktualisieren, Ladenartikel hinzufügen oder entfernen oder den Eintrag zurückziehen. Mit der Option item erscheinen die Namen aus Glenns Glänzende Güter beim Tippen.",
-      "marketAlert": "add, list oder remove: eine Direktnachricht, wenn ein Planet einen gesuchten Gegenstand einträgt oder eine Ernte deinen Preis erreicht. Bis zu 10 Benachrichtigungen.",
+      "marketAlert": "Eine Direktnachricht, wenn ein Planet einen gesuchten Gegenstand einträgt oder eine Ernte deinen Preis erreicht. Lege bis zu 10 Benachrichtigungen an, sieh sie dir an oder lösche sie.",
       "marketCrops": "Die Ernten, die der Bauernmarkt im aktuellen Zeitraum sucht.",
       "currency": "Eine Währung und wofür sie verwendet wird.",
       "help": "Was Mobai kann, dazu ein Formular, um Hilfe zu erbitten oder ein Problem zu melden; es geht an das Team der Website."
@@ -2809,7 +2994,8 @@
     "marketTitle": "Markt-Befehle",
     "marketLead": "Der <market>Markt</market> in Discord: was die Planeten anderer Spieler heute zahlen und verkaufen, mit den Sternencodes für einen Besuch.",
     "timelyTitle": "Dein Fortschritt und was gerade los ist",
-    "extrasTitle": "Außerdem dabei"
+    "extrasTitle": "Außerdem dabei",
+    "copyCommand": "Befehl {command} kopieren"
   },
   "iconIndex": {
     "pageTitle": "Icon-Verzeichnis für Entwickler",
@@ -2883,7 +3069,12 @@
     "reportLabel": "Melden, dass {code} nicht geht",
     "reported": "Gemeldet, danke",
     "reportSlow": "Zu viele Meldungen. Versuch es später.",
-    "reportFailed": "Senden fehlgeschlagen. Versuch es erneut."
+    "reportFailed": "Senden fehlgeschlagen. Versuch es erneut.",
+    "noEnd": "Kein Enddatum angegeben",
+    "untilDate": "Bis {date}",
+    "reportAsk": "Hat er bei dir nicht geklappt?",
+    "reportYes": "Ja, melden",
+    "reportNo": "Abbrechen"
   },
   "images": {
     "title": "Bilder",
@@ -2911,7 +3102,6 @@
     "failed": "Die Symbole konnten nicht geladen werden. Versuch es gleich noch einmal.",
     "search": "Nach Name filtern",
     "more": "Mehr anzeigen (noch {count})",
-    "image": "Bild öffnen",
     "empty": "Hier gibt es gerade nichts zu sehen."
   },
   "neighborPlanner": {
@@ -2935,7 +3125,9 @@
     "noTalents": "Keine eigenen Vertrautheitstalente",
     "level": "Stufe {level}",
     "everyone": "Alle Nachbarn schalten frei",
-    "everyoneLead": "Das bekommst du bei jedem Nachbarn, wenn eure Vertrautheit wächst, zusätzlich zu den eigenen Talenten."
+    "everyoneLead": "Das bekommst du bei jedem Nachbarn, wenn eure Vertrautheit wächst, zusätzlich zu den eigenen Talenten.",
+    "noExpert": "Hier hat kein Nachbar die Stufe {rating} in: {skill}.",
+    "without": "{count, plural, one {# Nachbar} other {# Nachbarn}} ohne Stufe in: {skill}"
   },
   "blueprints": {
     "title": "Bauplan-Bibliothek",
@@ -3016,7 +3208,8 @@
     "rules": {
       "own": "Teile Baupläne mit dem Code, den das Spiel dir gibt, und wähle die passenden Orte.",
       "reports": "Ein Bauplan, den mehrere Spieler melden, wird ausgeblendet, bis er geprüft ist.",
-      "shown": "Ein Bauplan zeigt nur, was du eintippst, nie deinen Discord-Namen."
+      "shown": "Ein Bauplan zeigt nur, was du eintippst, nie deinen Discord-Namen.",
+      "kind": "Sei freundlich. Unfreundliche Baupläne werden entfernt."
     },
     "yours": "Deine Baupläne",
     "yoursCount": "{count} von {max}",
@@ -3068,6 +3261,59 @@
     },
     "usedIn": "In diesen Bauplänen verwendet",
     "needs": "Braucht ×{qty}",
-    "seeAllWith": "Alle Baupläne mit {name} ansehen"
+    "seeAllWith": "Alle Baupläne mit {name} ansehen",
+    "rulesTitle": "Regeln fürs Teilen",
+    "signInToShare": "Zum Teilen anmelden",
+    "detailsTitle": "Angaben zum Bauplan"
+  },
+  "overlayLink": {
+    "title": "Miracle-Parade-Overlay verbinden",
+    "lead": "Das Miracle-Parade-Overlay möchte sich bei deinem Konto anmelden, damit deine Gefunden-Markierungen im Spiel und auf der Website gleich bleiben.",
+    "warning": "Mach nur weiter, wenn du gerade in deinem eigenen Overlay auf „Mit Discord anmelden“ gedrückt hast. Wenn dir jemand diesen Link geschickt hat, schließ diese Seite.",
+    "codeLabel": "Gib den Code ein, den dein Overlay anzeigt",
+    "approve": "Overlay verbinden",
+    "done": "Das Overlay ist verbunden. Es schließt die Anmeldung in ein paar Sekunden selbst ab.",
+    "closeTab": "Du kannst diesen Tab schließen und zum Spiel zurückkehren.",
+    "expired": "Dieser Anmeldelink ist abgelaufen. Drück im Overlay noch einmal auf „Anmelden“.",
+    "missing": "Diesen Anmeldelink gibt es nicht. Drück im Overlay auf „Anmelden“, um einen neuen zu bekommen.",
+    "failed": "Etwas ist schiefgegangen. Versuch es gleich noch einmal.",
+    "privacy": "Das Overlay bekommt einen Schlüssel, der nur deine Gefunden-Markierungen lesen und ändern kann. Du kannst alle Overlays auf deiner Kontoseite abmelden.",
+    "handing": "Anmeldung wird an dein Overlay übergeben…",
+    "blocked": "Dein Browser hat dieser Seite nicht erlaubt, das Overlay zu erreichen. Kein Problem: Gib stattdessen den Code ein, den dein Overlay anzeigt."
+  },
+  "uninstall": {
+    "title": "Hilf uns, das Overlay besser zu machen",
+    "lead": "Schade, dass du gehst. Dreißig Sekunden Antworten bestimmen, was wir als Nächstes reparieren. Wenn du Hilfe brauchst, frag in unserem Discord.",
+    "discord": "Dem Discord beitreten",
+    "reasonTitle": "Was ist der Hauptgrund für die Deinstallation?",
+    "reasons": {
+      "reinstalling": "Ich installiere nur neu oder später wieder",
+      "bugs": "Technische Probleme: Abstürze, Fehler oder es ließ sich nicht öffnen",
+      "performance": "Es hat die Leistung meines Spiels verschlechtert",
+      "not-useful": "Es war für mich nicht nützlich",
+      "confusing": "Es war verwirrend oder schwer zu bedienen",
+      "missing-features": "Mir fehlen Funktionen, die ich möchte",
+      "stopped-playing": "Ich spiele Petit Planet nicht mehr",
+      "not-working": "Ich habe es nicht zum Laufen gebracht"
+    },
+    "detail": {
+      "bugs": "Was ist schiefgelaufen?",
+      "missing-features": "Was würde es für dich besser machen?"
+    },
+    "ratingTitle": "Wie war dein Eindruck insgesamt?",
+    "ratingHint": "1 ist furchtbar, 10 ist großartig.",
+    "improvementTitle": "Was könnten wir besser machen?",
+    "improvementHint": "Freiwillig, aber diese Antwort lesen wir am genauesten.",
+    "returnTitle": "Würdest du es noch einmal ausprobieren, wenn das behoben wäre?",
+    "return": {
+      "yes": "Ja",
+      "maybe": "Vielleicht",
+      "no": "Nein"
+    },
+    "send": "Feedback senden",
+    "sending": "Wird gesendet…",
+    "failed": "Senden fehlgeschlagen. Versuch es gleich noch einmal.",
+    "thanks": "Danke, dass du Miracle Parade benutzt hast.",
+    "thanksBody": "Deine Antworten fließen direkt in das ein, was wir als Nächstes reparieren und bauen."
   }
 }

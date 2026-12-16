@@ -1,10 +1,10 @@
 "use client";
 
 import { Suspense, useMemo, useState } from "react";
-import { Bug, Fish, Gem, Shell, Sprout, Trees, type LucideIcon } from "lucide-react";
+import { Bug, ChevronDown, Fish, Gem, Shell, Sprout, Trees, type LucideIcon } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { IconTile, chipClasses } from "@/app/components/ui";
+import { IconTile, LeafHeading, Segmented, chipClasses } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import type { ArtSource } from "@/lib/placeholder-art";
@@ -38,7 +38,7 @@ const SKILL_ICON: Record<string, LucideIcon> = {
   beachcombing: Shell,
   harvesting: Sprout,
 };
-const RANK: Record<PlannerRating | "none", number> = { expert: 0, enthusiast: 1, none: 2, weak: 3 };
+const RANK: Record<PlannerRating | "none", number> = { expert: 0, enthusiast: 1, weak: 2, none: 3 };
 const ORDER: PlannerRating[] = ["expert", "enthusiast", "weak"];
 
 function Name({ thing, className }: { thing: PlannerThing; className?: string }) {
@@ -79,7 +79,7 @@ function SkillPill({
         rating === "expert" && "border-section bg-section-bright text-ink",
         rating === "enthusiast" && "border-line-strong bg-chip text-ink",
         rating === "weak" && "border-dashed border-line bg-paper text-muted",
-        picked && "outline-2 outline-offset-2 outline-ink",
+        picked && "shadow-[0_3px_0_var(--color-section)]",
       )}
     >
       {Glyph && <Glyph aria-hidden className="size-3.5" strokeWidth={2.4} />}
@@ -143,13 +143,17 @@ function PlannerView({
   const skillLabel = (key: string) => skills.find((entry) => entry.key === key)?.label ?? key;
   const picked = skill ? skillLabel(skill) : "";
 
+  const inGalaxy = useMemo(
+    () => neighbors.filter((person) => !galaxy || person.galaxy?.key === galaxy),
+    [neighbors, galaxy],
+  );
   const shown = useMemo(() => {
-    const inGalaxy = neighbors.filter((person) => !galaxy || person.galaxy?.key === galaxy);
     if (!skill) return inGalaxy;
-    return [...inGalaxy].sort(
-      (a, b) => RANK[a.ratings[skill] ?? "none"] - RANK[b.ratings[skill] ?? "none"],
-    );
-  }, [neighbors, galaxy, skill]);
+    return inGalaxy
+      .filter((person) => person.ratings[skill] !== undefined)
+      .sort((a, b) => RANK[a.ratings[skill] ?? "none"] - RANK[b.ratings[skill] ?? "none"]);
+  }, [inGalaxy, skill]);
+  const without = skill ? inGalaxy.filter((person) => person.ratings[skill] === undefined) : [];
   const withRating = (rating: PlannerRating) =>
     skill ? shown.filter((person) => person.ratings[skill] === rating) : [];
   const islets = skill ? (isletsBySkill[skill] ?? []) : [];
@@ -157,62 +161,49 @@ function PlannerView({
   return (
     <div className="flex flex-col gap-5">
       <div className="panel flex flex-col gap-3.5">
-        <div>
-          <h2 id="planner-skill" className="text-small font-extrabold">
-            {t("gathering")}
-          </h2>
-          <div role="group" aria-labelledby="planner-skill" className="mt-2 flex flex-wrap gap-2">
-            <button
-              type="button"
-              aria-pressed={skill === null}
-              onClick={() => setSkill(null)}
-              className={chipClasses({ pressed: skill === null, roomy: true })}
-            >
-              {t("anySkill")}
-            </button>
-            {skills.map((entry) => {
-              const Glyph = SKILL_ICON[entry.key];
+        <fieldset className="min-w-0">
+          <legend className="text-small font-extrabold">{t("gathering")}</legend>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {[{ key: null, label: t("anySkill") }, ...skills].map((entry) => {
+              const Glyph = entry.key ? SKILL_ICON[entry.key] : undefined;
+              const on = skill === entry.key;
               return (
-                <button
-                  key={entry.key}
-                  type="button"
-                  aria-pressed={skill === entry.key}
-                  onClick={() => setSkill(entry.key)}
-                  className={chipClasses({ pressed: skill === entry.key, roomy: true })}
+                <label
+                  key={entry.key ?? "any"}
+                  className={cn(
+                    chipClasses({ pressed: on, roomy: true }),
+                    "has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus",
+                  )}
                 >
+                  <input
+                    type="radio"
+                    name="planner-skill"
+                    checked={on}
+                    onChange={() => setSkill(entry.key)}
+                    className="sr-only"
+                  />
                   {Glyph && <Glyph aria-hidden className="size-4" strokeWidth={2.4} />}
                   {entry.label}
-                </button>
+                </label>
               );
             })}
           </div>
-        </div>
+        </fieldset>
         {galaxies.length > 0 && (
-          <div>
-            <h2 id="planner-galaxy" className="text-small font-extrabold">
+          <div className="flex flex-col gap-2">
+            <p aria-hidden className="text-small font-extrabold">
               {t("galaxy")}
-            </h2>
-            <div role="group" aria-labelledby="planner-galaxy" className="mt-2 flex flex-wrap gap-2">
-              <button
-                type="button"
-                aria-pressed={galaxy === null}
-                onClick={() => setGalaxy(null)}
-                className={chipClasses({ pressed: galaxy === null })}
-              >
-                {t("allGalaxies")}
-              </button>
-              {galaxies.map((entry) => (
-                <button
-                  key={entry.key}
-                  type="button"
-                  aria-pressed={galaxy === entry.key}
-                  onClick={() => setGalaxy(entry.key)}
-                  className={chipClasses({ pressed: galaxy === entry.key })}
-                >
-                  {entry.name}
-                </button>
-              ))}
-            </div>
+            </p>
+            <Segmented
+              legend={t("galaxy")}
+              value={galaxy ?? ""}
+              onChange={(next) => setGalaxy(next || null)}
+              options={[
+                { value: "", label: t("allGalaxies") },
+                ...galaxies.map((entry) => ({ value: entry.key, label: entry.name })),
+              ]}
+              className="sm:w-fit"
+            />
           </div>
         )}
       </div>
@@ -227,6 +218,9 @@ function PlannerView({
               label={t("best", { skill: picked, rating: ratingLabels.expert ?? "" })}
               people={withRating("expert")}
             />
+            {withRating("expert").length === 0 && withRating("enthusiast").length > 0 && (
+              <p className="text-small font-bold">{t("noExpert", { skill: picked, rating: ratingLabels.expert ?? "" })}</p>
+            )}
             <People
               label={t("good", { skill: picked, rating: ratingLabels.enthusiast ?? "" })}
               people={withRating("enthusiast")}
@@ -259,7 +253,7 @@ function PlannerView({
             skills
               .filter((entry) => person.ratings[entry.key] === rating)
               .map((entry) => ({ ...entry, rating })),
-          );
+          ).sort((a, b) => Number(b.key === skill) - Number(a.key === skill));
           return (
             <li
               key={person.id}
@@ -313,12 +307,31 @@ function PlannerView({
         })}
       </ul>
 
+      {without.length > 0 && (
+        <details className="group rounded-ctl border-2 border-line bg-paper">
+          <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 px-3.5 font-extrabold [&::-webkit-details-marker]:hidden">
+            <ChevronDown
+              aria-hidden
+              className="size-4 flex-none transition-transform duration-150 group-open:rotate-180"
+              strokeWidth={3}
+            />
+            {t("without", { count: without.length, skill: picked })}
+          </summary>
+          <ul className="flex flex-wrap gap-x-4 gap-y-2 border-t-2 border-dashed border-line p-3.5 text-small font-bold">
+            {without.map((person) => (
+              <li key={person.id} className="inline-flex items-center gap-1.5">
+                {person.art && <IconTile entity={person.art} size="xs" />}
+                <Name thing={person} />
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+
       {shared.length > 0 && (
         <section aria-labelledby="planner-shared">
-          <h2 id="planner-shared" className="text-heading">
-            {t("everyone")}
-          </h2>
-          <p className="mt-1 max-w-[68ch] text-small text-muted">{t("everyoneLead")}</p>
+          <LeafHeading id="planner-shared" title={t("everyone")} tone="neighbors" variant="article" />
+          <p className="mt-1 max-w-measure text-small text-muted">{t("everyoneLead")}</p>
           <ol className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
             {shared.map((talent) => (
               <li key={`${talent.level}-${talent.name}`} className="flex items-start gap-2">

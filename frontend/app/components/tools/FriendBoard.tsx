@@ -2,11 +2,23 @@
 
 import { useEffect, useId, useState, type FormEvent } from "react";
 import { readPlayer } from "@/app/components/account/player-store";
-import { useFormatter, useTranslations } from "next-intl";
-import { Check, Copy, Trash2 } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
+import { Trash2 } from "lucide-react";
 import { useAccount } from "@/app/components/account/account-store";
 import { Notice } from "@/app/components/contribute/shared";
-import { Button, Select, Status, Tag, TextInput, buttonClasses } from "@/app/components/ui";
+import { BoardRules } from "@/app/components/tools/BoardRules";
+import {
+  Button,
+  CopyText,
+  EmptyState,
+  LeafHeading,
+  Select,
+  Status,
+  Tag,
+  TextInput,
+  buttonClasses,
+} from "@/app/components/ui";
 import { cn } from "@/lib/cn";
 import {
   ApiError,
@@ -26,7 +38,6 @@ import {
   type FriendCardDraft,
 } from "@/lib/friend-card";
 
-const COPIED_MS = 2000;
 const EMPTY: FriendCardDraft = { starCode: "", name: "", server: "", galaxy: "", note: "" };
 
 interface Filter {
@@ -47,7 +58,7 @@ interface FormNotice {
 }
 
 function useDay(): (date: string) => string {
-  const format = useFormatter();
+  const format = useSiteFormatter();
   return (date) =>
     format.dateTime(new Date(`${date}T00:00:00Z`), {
       month: "short",
@@ -56,56 +67,12 @@ function useDay(): (date: string) => string {
     });
 }
 
-export async function copyText(text: string): Promise<boolean> {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    const field = document.createElement("textarea");
-    field.value = text;
-    field.setAttribute("readonly", "");
-    field.className = "fixed opacity-0";
-    document.body.appendChild(field);
-    field.select();
-    let copied = false;
-    try {
-      copied = document.execCommand("copy");
-    } catch {
-      copied = false;
-    }
-    field.remove();
-    return copied;
-  }
-}
+
+export { copyText } from "@/app/components/ui";
 
 export function CopyCode({ code }: { code: string }) {
   const t = useTranslations("friendBoard");
-  const [copied, setCopied] = useState(false);
-
-  async function copy() {
-    const done = await copyText(code);
-    setCopied(done);
-    if (done) window.setTimeout(() => setCopied(false), COPIED_MS);
-  }
-
-  return (
-    <button
-      type="button"
-      onClick={copy}
-      aria-label={t("copy", { code })}
-      className={cn(buttonClasses({ variant: "secondary", size: "sm" }), "max-w-full")}
-    >
-      {copied ? (
-        <Check aria-hidden className="size-4 flex-none" strokeWidth={3} />
-      ) : (
-        <Copy aria-hidden className="size-4 flex-none" strokeWidth={2.6} />
-      )}
-      <span className="min-w-0 truncate tracking-wide tabular-nums">{code}</span>
-      <span role="status" className={copied ? "text-fine" : "sr-only"}>
-        {copied ? t("copied") : ""}
-      </span>
-    </button>
-  );
+  return <CopyText text={code} label={t("copy", { code })} />;
 }
 
 export function ConfirmButton({
@@ -396,6 +363,7 @@ export function FriendBoard() {
   const waiting = loaded?.filter !== filter;
   const cards = loaded?.cards ?? null;
   const filtered = Boolean(filter.server || filter.galaxy);
+  const bare = Boolean(cards && cards.length === 0 && !filtered);
 
   async function removeCard(cardId: string) {
     try {
@@ -410,57 +378,25 @@ export function FriendBoard() {
 
   return (
     <div className="flex flex-col gap-5">
-      <section aria-labelledby={`${uid}-rules`} className="rounded-ctl bg-note px-3.5 py-3">
-        <h2 id={`${uid}-rules`} className="text-lead">
-          {t("rulesTitle")}
-        </h2>
-        <ul className="mt-1.5 flex list-disc flex-col gap-1 pl-5 text-small">
-          <li>{t("rules.one")}</li>
-          <li>{t("rules.expires")}</li>
-          <li>{t("rules.links")}</li>
-          <li>{t("rules.kind")}</li>
-          <li>{t("rules.shown")}</li>
-        </ul>
-      </section>
-
-      <section aria-labelledby={`${uid}-yours`} className="panel flex flex-col gap-3">
-        <h2 id={`${uid}-yours`}>{t("yours")}</h2>
-        {(account.status === "idle" || account.status === "loading" || (userId && !mine)) && (
-          <p role="status" className="text-small text-muted">
-            {t("checking")}
-          </p>
-        )}
-        {account.status === "unavailable" && <p className="text-small">{t("unavailable")}</p>}
-        {account.status === "signedOut" && (
-          <div className="flex flex-col items-start gap-2.5">
-            <p className="max-w-[60ch] text-small">{t("signInLead")}</p>
-            <a href={signInHref("/tools/friend-board")} className={buttonClasses()}>
-              {t("signIn")}
-            </a>
-          </div>
-        )}
-        {userId && mine && (
-          <OwnCardForm
-            key={userId}
-            card={mine.card}
-            onChanged={(card) => {
-              setOwn({ userId, card });
-              reload();
-            }}
-          />
-        )}
-      </section>
+      <BoardRules
+        title={t("rulesTitle")}
+        rules={[t("rules.one"), t("rules.expires"), t("rules.links"), t("rules.kind"), t("rules.shown")]}
+      />
 
       <section aria-labelledby={`${uid}-board`} className="flex flex-col gap-3">
-        <div className="flex flex-wrap items-baseline gap-x-2.5">
-          <h2 id={`${uid}-board`}>{t("board")}</h2>
-          {cards && (
-            <span className="text-fine font-bold text-muted tabular-nums">
-              {t("count", { count: cards.length })}
-            </span>
-          )}
-        </div>
-        <div className="grid grid-cols-2 gap-2.5 sm:max-w-[30rem]">
+        <LeafHeading
+          id={`${uid}-board`}
+          title={t("board")}
+          tone="neighbors"
+          count={cards?.length}
+          className="mb-0"
+          action={
+            <a href={`#${uid}-yours`} className="link inline-flex min-h-11 items-center font-bold">
+              {t("yours")}
+            </a>
+          }
+        />
+        <div className={cn("grid grid-cols-2 gap-2.5 sm:max-w-[30rem]", bare && "hidden")}>
           <label className="flex min-w-0 flex-col gap-1 text-fine font-bold">
             {t("filterServer")}
             <Select
@@ -508,7 +444,26 @@ export function FriendBoard() {
           </div>
         )}
         {cards && cards.length === 0 && (
-          <p className="text-small text-muted">{filtered ? t("emptyFiltered") : t("empty")}</p>
+          <EmptyState
+            mark="friend"
+            action={
+              filtered ? (
+                <Button variant="secondary" size="compact" onClick={() => setFilter({ server: "", galaxy: "" })}>
+                  {t("showAll")}
+                </Button>
+              ) : account.status === "signedOut" ? (
+                <a href={signInHref("/tools/friend-board")} className={buttonClasses({ size: "compact" })}>
+                  {t("signIn")}
+                </a>
+              ) : (
+                <a href={`#${uid}-yours`} className={buttonClasses({ size: "compact" })}>
+                  {t("post")}
+                </a>
+              )
+            }
+          >
+            {filtered ? t("emptyFiltered") : t("empty")}
+          </EmptyState>
         )}
         {cards && cards.length > 0 && (
           <ul
@@ -552,6 +507,38 @@ export function FriendBoard() {
         )}
         {cards && loaded && cards.length >= loaded.limit && loaded.limit > 0 && (
           <p className="text-fine text-muted">{t("capped", { count: loaded.limit })}</p>
+        )}
+      </section>
+
+      <section
+        id={`${uid}-yours`}
+        aria-labelledby={`${uid}-yours-title`}
+        className="panel flex scroll-mt-[calc(var(--spacing-header)+1rem)] flex-col gap-3"
+      >
+        <h2 id={`${uid}-yours-title`}>{t("yours")}</h2>
+        {(account.status === "idle" || account.status === "loading" || (userId && !mine)) && (
+          <p role="status" className="text-small text-muted">
+            {t("checking")}
+          </p>
+        )}
+        {account.status === "unavailable" && <p className="text-small">{t("unavailable")}</p>}
+        {account.status === "signedOut" && (
+          <div className="flex flex-col items-start gap-2.5">
+            <p className="max-w-measure text-small">{t("signInLead")}</p>
+            <a href={signInHref("/tools/friend-board")} className={buttonClasses()}>
+              {t("signIn")}
+            </a>
+          </div>
+        )}
+        {userId && mine && (
+          <OwnCardForm
+            key={userId}
+            card={mine.card}
+            onChanged={(card) => {
+              setOwn({ userId, card });
+              reload();
+            }}
+          />
         )}
       </section>
     </div>

@@ -214,7 +214,7 @@ export function buildMarketCatalog(input: {
     .filter((section) => section.id.startsWith(SHOP_TABLE_PREFIX))
     .sort((a, b) => Number(a.id.endsWith("-offers")) - Number(b.id.endsWith("-offers")));
   for (const section of sections) {
-    const shelf = shelfTitle(localize(section.title, locale));
+    const shelf = shelfTitle(localize(section.title, locale), locale);
     for (const row of section.rows) {
       if (alwaysStocked(row.restocks) || !Array.isArray(row.item)) continue;
       for (const item of row.item) {

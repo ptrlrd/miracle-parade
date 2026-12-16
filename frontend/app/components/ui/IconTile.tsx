@@ -38,7 +38,7 @@ export function tileTone(source: ArtSource): string {
         ? "bg-tile-blue"
         : source.category === "bug"
           ? "bg-tile-plum"
-          : "bg-tile-yellow";
+          : "bg-tile-coral";
     case "crop":
       return "bg-tile-green";
     case "forage":
@@ -56,7 +56,7 @@ export function tileTone(source: ArtSource): string {
     case "currency":
       return "bg-tile-yellow";
     case "shop":
-      return "bg-tile-pink";
+      return "bg-tile";
     case "banner":
     case "islet":
       return "bg-tile-green";
@@ -99,7 +99,11 @@ export function IconTile({ entity, size = "md", round, tone, label, className }:
         className,
       )}
     >
-      <SpecimenArt source={entity} label={label} className="size-[78%]" />
+      <SpecimenArt
+        source={entity}
+        label={label}
+        className={entity.kind === "islet" && entity.icon ? "size-full" : "size-[78%]"}
+      />
     </span>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { use } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { SpecimenArt } from "@/app/components/art/SpecimenArt";
 import {
   Mark,
@@ -11,6 +11,7 @@ import {
   UnknownSlip,
   type MarkGlyphName,
 } from "@/app/components/ui";
+import { HTML_LANG } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { SEASONS, WEATHERS } from "@/types/game-data";
@@ -18,40 +19,6 @@ import { LinkPreviewContext } from "./preview-context";
 import type { BrowseLink, BrowseValue } from "./types";
 
 export type ValueVariant = "cell" | "stack" | "plate" | "card";
-
-function SlotStrip<T extends MarkGlyphName>({
-  all,
-  active,
-  label,
-  small,
-}: {
-  all: readonly T[];
-  active: readonly T[];
-  label: string;
-  small: boolean;
-}) {
-  const slot = small ? "size-3! sm:size-[13px]!" : "size-4!";
-  return (
-    <span
-      title={label}
-      className={cn(
-        "inline-flex shrink-0 items-center align-middle text-ink",
-        small ? "gap-0 sm:gap-px" : "gap-px",
-      )}
-    >
-      {all.map((name) =>
-        active.includes(name) ? (
-          <MarkGlyph key={name} name={name} className={cn(slot, small && "[stroke-width:2.2]")} />
-        ) : (
-          <span key={name} aria-hidden className={cn("inline-flex items-center justify-center", slot)}>
-            <span className="size-[3px] rounded-full bg-rule-strong" />
-          </span>
-        ),
-      )}
-      <span className="sr-only">{label}</span>
-    </span>
-  );
-}
 
 function LinkArt({ link }: { link: BrowseLink }) {
   return <SpecimenArt source={link.art} className="size-[1.125rem] shrink-0" />;
@@ -84,6 +51,7 @@ export function BrowseValueView({ value, variant = "cell", className }: BrowseVa
   const bs = useTranslations("browse");
   const t = useTranslations();
   const compact = variant === "plate" || variant === "stack";
+  const list = new Intl.ListFormat(HTML_LANG[useLocale()], { type: "conjunction" });
 
   switch (value.type) {
     case "text":
@@ -123,23 +91,28 @@ export function BrowseValueView({ value, variant = "cell", className }: BrowseVa
           ? t(`season.${name as (typeof SEASONS)[number]}`)
           : t(`weather.${name as (typeof WEATHERS)[number]}`);
       const anyLabel = t(isSeason ? "common.anySeason" : "common.anyWeather");
-      if (variant === "card") {
-        if (any) return <Mark glyph="any" label={anyLabel} className={className} />;
+      if (active.length === 0) return null;
+      if (variant === "plate" || variant === "stack") {
+        const words = any ? anyLabel : list.format(active.map(word));
         return (
-          <span className={cn("inline-flex flex-wrap justify-end gap-x-2.5 gap-y-0.5", className)}>
-            {active.map((name) => (
-              <Mark key={name} glyph={name} label={word(name)} />
-            ))}
+          <span title={words} className={cn("truncate font-bold text-ink", className)}>
+            {words}
           </span>
         );
       }
+      if (any) return <Mark glyph="any" label={anyLabel} className={className} />;
       return (
-        <SlotStrip
-          all={all}
-          active={active}
-          label={any ? anyLabel : active.map(word).join(", ")}
-          small={compact}
-        />
+        <span
+          className={cn(
+            "inline-flex flex-wrap gap-x-2.5 gap-y-0.5",
+            variant === "card" && "justify-end",
+            className,
+          )}
+        >
+          {active.map((name) => (
+            <Mark key={name} glyph={name} label={word(name)} />
+          ))}
+        </span>
       );
     }
 
@@ -189,13 +162,13 @@ export function BrowseValueView({ value, variant = "cell", className }: BrowseVa
       }
       if (variant === "plate" || variant === "stack") {
         return (
-          <span title={names} className={cn("flex min-w-0 items-baseline", className)}>
-            <span aria-hidden className="truncate">
+          <span title={names} className={cn("flex min-w-0 flex-wrap items-baseline gap-x-1 leading-tight", className)}>
+            <span aria-hidden className={value.links.length > 1 ? "min-w-0 break-words" : "min-w-0 truncate"}>
               {value.links[0].label}
             </span>
             {value.links.length > 1 && (
-              <span aria-hidden className="shrink-0 pl-1 tabular-nums">
-                +{value.links.length - 1}
+              <span aria-hidden className="whitespace-nowrap tabular-nums">
+                {bs("andMore", { count: value.links.length - 1 })}
               </span>
             )}
             <span className="sr-only">{names}</span>
@@ -220,5 +193,8 @@ export function BrowseValueView({ value, variant = "cell", className }: BrowseVa
 }
 
 export function applies(value: BrowseValue | undefined): value is BrowseValue {
-  return value !== undefined && value.type !== "none";
+  if (value === undefined || value.type === "none") return false;
+  if (value.type === "seasons") return value.seasons.length > 0;
+  if (value.type === "weather") return value.weather.length > 0;
+  return true;
 }

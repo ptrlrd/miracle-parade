@@ -25,13 +25,21 @@
     "marketLead": "每個行情時段主打的作物。",
     "when": "時間",
     "crops": "主打作物",
-    "noDates": "範例資料中沒有載入季節與行情日期。"
+    "noDates": "範例資料中沒有載入季節與行情日期。",
+    "now": "目前",
+    "pastWindows": "{count} 個已結束的時段",
+    "noneLimited": "沒有只在這個季節出現的生物。",
+    "showAll": "顯示全部 {count} 個",
+    "showFewer": "顯示較少",
+    "birthdayToday": "今天",
+    "nextBirthday": "下一個"
   },
   "planet": {
     "setMine": "這是我的星球",
     "isMine": "我的星球",
     "showMine": "只顯示在{name}找得到的內容",
-    "pick": "告訴維基你選了哪顆星球，就能只顯示在那裡找得到的內容："
+    "pick": "{planets}都是家園星球，有些生物只住在其中一顆上。你的是哪一顆？",
+    "hideNote": "隱藏這則提示"
   },
   "account": {
     "title": "你的帳號",
@@ -63,10 +71,9 @@
     "progressPercent": "{percent}%",
     "tabsLabel": "帳號分頁",
     "tabs": {
+      "profile": "個人資料",
       "collection": "收集",
-      "planet": "我的星球",
-      "character": "我的角色",
-      "account": "帳號",
+      "settings": "設定",
       "code-reports": "兌換碼回報"
     },
     "collectionLead": "你標記為已找到的所有項目，相對於網站上列出的全部項目。點一下分類，就能看到你在其中找到了什麼。",
@@ -107,6 +114,38 @@
       "last": "最近回報",
       "handled": "標為已處理",
       "handleFailed": "無法標為已處理，請重試。"
+    },
+    "overlay": {
+      "title": "懸浮視窗登入",
+      "lead": "Miracle Parade 懸浮視窗可以登入你的帳號，讓已找到標記與網站保持一致。",
+      "count": "{count, plural, =0 {沒有已登入的懸浮視窗。} other {有 # 個懸浮視窗已登入。}}",
+      "revoke": "讓所有懸浮視窗登出",
+      "failed": "操作沒有成功。請再試一次。"
+    },
+    "trackPromptTitle": "登入後即可記錄",
+    "trackPromptBody": "已找到標記和你的星球會儲存到帳號裡，在任何裝置上都看得到。",
+    "notNow": "暫不",
+    "loading": "正在開啟你的帳號…",
+    "adminLink": "管理",
+    "settings": {
+      "preferences": "偏好",
+      "signInGroup": "登入",
+      "privacyGroup": "資料與隱私",
+      "languageLead": "網站所有頁面使用的語言。",
+      "themeLead": "儲存在這個瀏覽器中。選擇之前，網站跟隨你的裝置設定。",
+      "accountTitle": "Discord 帳號",
+      "signOutLead": "在這個瀏覽器中登出。你儲存的內容都會留在帳號裡。",
+      "dataTitle": "我們保存的內容",
+      "privacyLink": "查看隱私頁面",
+      "removalLink": "到 Discord 詢問"
+    },
+    "adminPage": {
+      "title": "管理",
+      "lead": "網站數據、回報和紀錄。只有管理員能開啟這個頁面。",
+      "tabsLabel": "管理分區",
+      "notAdmin": "這個頁面只對管理員開放。其他內容都在你的帳號頁面。",
+      "signIn": "請用管理員帳號登入來開啟這個頁面。",
+      "back": "返回你的帳號"
     }
   },
   "news": {
@@ -128,7 +167,7 @@
       "view": "在 X 上查看"
     },
     "itemDescription": "{title}。《星布谷地》官方公告，附完整貼文的連結。",
-    "noSummary": "我們還沒有為這則公告撰寫摘要。詳情請見官方貼文。"
+    "readFull": "完整公告請見官方網站。"
   },
   "nav": {
     "news": "消息",
@@ -167,6 +206,9 @@
       "learn": "了解玩法",
       "updates": "最新動態",
       "community": "社群"
+    },
+    "tab": {
+      "gallery": "萬象館"
     }
   },
   "kinds": {
@@ -382,6 +424,8 @@
     "searchJump": "前往",
     "searchNoResults": "找不到符合的結果：",
     "searchNoResultsHint": "試試較短的關鍵字，或改為瀏覽分類。",
+    "searchMore": "再顯示 {count} 個",
+    "searchMatches": "{count} 個符合",
     "searchError": "目前無法搜尋，請再試一次。",
     "searchLoading": "搜尋中",
     "searchResultCount": "筆結果",
@@ -401,11 +445,11 @@
     "changeColumnDate": "日期",
     "changePatch": "版本 {patch}",
     "searchHint": "搜尋",
-    "phoneReset": "距離每日重置還有 {time}",
+    "phoneReset": "{hours}小時{minutes}分鐘後每日重置",
     "phoneUser": "目前以 {name} 的身分登入",
     "phoneContribute": "貢獻",
     "phoneAccount": "你的帳號",
-    "phoneSignIn": "尚未登入。點此登入",
+    "phoneSignIn": "尚未登入",
     "menuAbout": "關於",
     "menuApi": "API",
     "menuKofi": "Ko-fi",
@@ -417,14 +461,22 @@
     "footerGuides": "熱門攻略",
     "footerArbor": "露卡樹等級",
     "footerVignettes": "小景",
-    "footerCodes": "兌換碼"
+    "footerCodes": "兌換碼",
+    "searchSeeAll": "查看「{query}」的全部結果",
+    "searchSubmit": "搜尋",
+    "searchPageLead": "搜尋百科裡的所有鄰居、生物、家具、配方和資料表。",
+    "searchPageEmpty": "輸入名稱即可搜尋整個百科。",
+    "searchPageCount": "「{query}」共有 {count} 個結果",
+    "searchMoreIn": "在{section}中查看全部符合項目"
   },
   "notFound": {
     "metaTitle": "找不到頁面",
     "title": "迷失在群星之間",
     "body": "這個頁面不存在，或該條目尚未經過驗證。",
     "home": "回到首頁",
-    "search": "搜尋維基"
+    "search": "搜尋維基",
+    "waysOut": "或者看看這些",
+    "blueprints": "返回藍圖庫"
   },
   "stubs": {
     "guides": {
@@ -480,12 +532,7 @@
     }
   },
   "home": {
-    "heroTitle": "<em>星布谷地</em>的一切，盡在這裡。",
     "heroLead": "《星布谷地》的社群維基與資料庫。友鄰、生物、家具、配方，以及星海中的每一顆小行星。",
-    "statArticles": "{count, plural, other {<n>#</n> 篇條目}}",
-    "statNeighbors": "{count, plural, other {<n>#</n> 位友鄰}}",
-    "statGallery": "{count, plural, other {<n>#</n> 筆萬象館條目}}",
-    "statPlanetoids": "{count, plural, other {<n>#</n> 顆小行星}}",
     "todayTitle": "今天的星球",
     "todayLead": "選擇你星球的季節、天氣和時間，看看現在有什麼出沒。你的選擇只會保存在這台裝置上。",
     "cardSwitch": "卡片顯示",
@@ -561,17 +608,20 @@
     "bannerSoon": "一小時內結束",
     "bannerUntil": "至 {date}",
     "helpStart": "開始貢獻",
-    "seasonNow": "當前季節：",
     "trustLine": "所有數據都來自已發布的遊戲，並由玩家核對與修正。",
     "trustLink": "資料如何保持準確",
     "labelToday": "今日",
     "labelBrowse": "瀏覽",
-    "showAll": "顯示全部 {count} 個分類",
-    "learnMore": "了解更多",
-    "marketMore": "查看今日市場",
     "peopleTabs": "鄰居與NPC",
-    "todayGo": "顯示第 {n} 張卡片，共 {count} 張",
-    "showAllTools": "顯示全部 {count} 個工具"
+    "heroSeason": "{season}已在星布谷地開啟。",
+    "heroToday": "今日星布谷地",
+    "onlyIn": "{season, select, spring {僅限春季} summer {僅限夏季} autumn {僅限秋季} other {僅限冬季}}",
+    "creatureCount": "{count, plural, other {# 種生物}}",
+    "seasonGuide": "季節指南",
+    "labelMore": "更多內容",
+    "toolsAll": "全部 {count} 個工具",
+    "codesAll": "全部 {count} 個兌換碼",
+    "codesCount": "{count, plural, other {# 個}}"
   },
   "browse": {
     "searchLabel": "依名稱篩選",
@@ -582,6 +632,8 @@
     "viewList": "清單",
     "filters": "篩選",
     "filtersTitle": "篩選結果",
+    "moreFilters": "更多篩選",
+    "fewerFilters": "收起篩選",
     "closeFilters": "關閉篩選",
     "clearAll": "全部清除",
     "clearGroup": "清除",
@@ -589,7 +641,7 @@
     "searchChip": "搜尋",
     "remove": "移除篩選條件",
     "showResults": "顯示結果",
-    "emptyTitle": "還沒有符合的項目",
+    "emptyTitle": "沒有符合項目",
     "emptyBody": "試試移除一個篩選條件，或搜尋其他內容。",
     "nameColumn": "名稱",
     "sortedAscending": "遞增排序",
@@ -624,7 +676,7 @@
       "gallery": {
         "noun": "筆條目",
         "intro": "所有的魚、昆蟲、動物、作物和採摘素材：在哪裡、什麼時候找得到，以及售價多少。",
-        "searchPlaceholder": "搜尋萬象館"
+        "searchPlaceholder": "搜尋圖鑑"
       },
       "furniture": {
         "noun": "件家具",
@@ -737,7 +789,10 @@
     "showMore": "顯示更多（還有 {count} 個）",
     "metaTitles": {
       "recipes": "全部食譜與食材"
-    }
+    },
+    "andMore": "等 {count} 處",
+    "searchWiki": "在整個百科中搜尋「{q}」",
+    "spentAt": "用於：{place}"
   },
   "detail": {
     "breadcrumb": "導覽路徑",
@@ -776,12 +831,13 @@
     "time": "時間",
     "weather": "天氣",
     "learnedFrom": "學習來源",
+    "cookedIn": "烹飪器具",
     "makes": "成品",
-    "noSpawn": "目前還沒有地點紀錄。",
     "noMaterials": "目前還沒有素材紀錄。",
     "notCraftable": "這項物品目前還沒有製作配方的紀錄。",
     "growIn": "種植季節",
     "lovedGifts": "喜愛的禮物",
+    "loves": "喜愛",
     "likedGifts": "有好感的禮物",
     "dislikedGifts": "反感的禮物",
     "noGifts": "目前還沒有禮物喜好的紀錄。",
@@ -799,6 +855,8 @@
     "tabEdit": "編輯",
     "tabPlanned": "規劃中，尚未開放",
     "contents": "目錄",
+    "extras": "更多資訊",
+    "formula": "{name}的配方",
     "availability": "出沒條件",
     "growing": "種植",
     "crafting": "製作",
@@ -814,7 +872,7 @@
     "featured": "登場物品",
     "pieces": "套組內容",
     "pieceCount": "件數",
-    "totalPrice": "商店總價",
+    "totalPrice": "套裝價格",
     "holds": "內容物",
     "related": "相關內容",
     "zone": "區域",
@@ -827,54 +885,61 @@
     "onlyWeather": "只在這種天氣出現：{weather}。",
     "anyWeatherNote": "任何天氣都會出現。",
     "lead": {
-      "critter": "<b>{name}</b>是<i>星布谷地</i>中的{type}。",
-      "crop": "<b>{name}</b>是<i>星布谷地</i>中的一種作物。",
-      "forage": "<b>{name}</b>是<i>星布谷地</i>中的一種採摘素材。",
-      "neighborPlain": "<b>{name}</b>是<i>星布谷地</i>中的一位友鄰。",
-      "furniture": "<b>{name}</b>是<i>星布谷地</i>中的一件家具，屬於{category}分類。",
-      "clothing": "<b>{name}</b>是<i>星布谷地</i>中的一件服裝，屬於{category}分類。",
-      "recipe": "<b>{name}</b>是<i>星布谷地</i>中的一份製作配方。",
-      "dish": "<b>{name}</b>是<i>星布谷地</i>中可以烹飪的一道料理。",
-      "planetoid": "<b>{name}</b>是<i>星布谷地</i>星海中的一顆{biome}小行星。",
-      "planetoidPlain": "<b>{name}</b>是<i>星布谷地</i>星海中的一個地點。",
-      "currency": "<b>{name}</b>是<i>星布谷地</i>中的一種貨幣。",
-      "shop": "<b>{name}</b>是<i>星布谷地</i>中的一間商店。",
-      "banner": "<b>{name}</b>是<i>星布谷地</i>中的一個星海喚舟獎池。",
+      "critter": "<b>{name}</b>棲息在<places></places>。",
+      "critterPlain": "<b>{name}</b>是可以收錄進萬象館的{type}。",
+      "forage": "在<places></places>可以採到<b>{name}</b>。",
+      "foragePlain": "<b>{name}</b>是可以收錄進萬象館的採摘素材。",
+      "crop": "<b>{name}</b>在任何季節都能生長。",
+      "cropSeasons": "<b>{name}</b>適合在{seasons}種植。",
+      "neighbor": "<b>{name}</b>的生日是{date}。",
+      "neighborPlain": "<b>{name}</b>是可以搬到你星球上的友鄰之一。",
+      "furniture": "<b>{name}</b>是一件{category}類家具，可以裝點你的家。",
+      "clothing": "<b>{name}</b>是一件{noun}。",
+      "recipe": "<b>{name}</b>可以用來製作<output></output>。",
+      "recipePlain": "<b>{name}</b>是一份製作配方。",
+      "dish": "用{slots}烹飪<b>{name}</b>。",
+      "dishIn": "在{cookware}裡用{slots}烹飪<b>{name}</b>。",
+      "dishPlain": "<b>{name}</b>是一道可以烹飪的料理。",
+      "planetoid": "<b>{name}</b>是星海中的一顆{biome}小行星。",
+      "planetoidPlain": "<b>{name}</b>是星海中的一個地點。",
+      "currency": "<b>{name}</b>是一種貨幣。",
+      "shop": "<b>{name}</b>是一間商店。",
+      "banner": "<b>{name}</b>是一個星海喚舟獎池。",
       "bannerTracker": "可以用<link>{tracker}</link>記錄你的喚舟次數。",
-      "furniture-set": "<b>{name}</b>是<i>星布谷地</i>中的一個家具套組，{count, plural, other {共 # 件}}。",
-      "outfit-set": "<b>{name}</b>是<i>星布谷地</i>中的一個服飾套組，{count, plural, other {共 # 件}}。",
+      "furniture-set": "<b>{name}</b>是一個家具套組，{count, plural, other {共 # 件}}。",
+      "outfit-set": "<b>{name}</b>是一個服飾套組，{count, plural, other {共 # 件}}。",
       "item": {
-        "tool": "<b>{name}</b>是<i>星布谷地</i>中的一件工具。",
-        "consumable": "<b>{name}</b>是<i>星布谷地</i>中的一種消耗品。",
-        "farming": "<b>{name}</b>是<i>星布谷地</i>中的一種農用品。",
-        "gift-box": "<b>{name}</b>是<i>星布谷地</i>中的一個禮盒。",
-        "blueprint": "<b>{name}</b>是<i>星布谷地</i>中的一張派對藍圖。",
-        "story": "<b>{name}</b>是《<i>Petit Planet</i>》中的劇情道具，用於任務。",
-        "other": "<b>{name}</b>是<i>星布谷地</i>中的一件道具。"
+        "tool": "<b>{name}</b>是一件工具。",
+        "consumable": "<b>{name}</b>是一種消耗品。",
+        "farming": "<b>{name}</b>是一種農用品。",
+        "gift-box": "<b>{name}</b>是一個禮盒。",
+        "blueprint": "<b>{name}</b>是一張派對藍圖。",
+        "story": "<b>{name}</b>是劇情道具，用於任務。",
+        "other": "<b>{name}</b>是一件道具。"
       },
       "islet": {
-        "ore": "<b>{name}</b>是<i>星布谷地</i>星海中的一座礦石星嶼。",
-        "crop": "<b>{name}</b>是<i>星布谷地</i>星海中的一座作物星嶼。",
-        "specialty": "<b>{name}</b>是<i>星布谷地</i>星海中的一座當地特產星嶼。",
-        "saltwater-fish": "<b>{name}</b>是<i>星布谷地</i>星海中的一座海魚星嶼。",
-        "freshwater-fish": "<b>{name}</b>是<i>星布谷地</i>星海中的一座河魚星嶼。",
-        "mixed-fish": "<b>{name}</b>是<i>星布谷地</i>星海中的一座河魚和海魚星嶼。",
-        "insect": "<b>{name}</b>是<i>星布谷地</i>星海中的一座昆蟲星嶼。",
-        "shore": "<b>{name}</b>是<i>星布谷地</i>星海中的一座海岸生物星嶼。",
-        "gameplay": "<b>{name}</b>是<i>星布谷地</i>星海中的一座玩法星嶼。",
-        "encounter": "<b>{name}</b>是<i>星布谷地</i>星海中的一座邂逅星嶼。",
-        "other": "<b>{name}</b>是<i>星布谷地</i>星海中的一座星嶼。"
+        "ore": "<b>{name}</b>是星海中的一座礦石星嶼。",
+        "crop": "<b>{name}</b>是星海中的一座作物星嶼。",
+        "specialty": "<b>{name}</b>是星海中的一座當地特產星嶼。",
+        "saltwater-fish": "<b>{name}</b>是星海中的一座海魚星嶼。",
+        "freshwater-fish": "<b>{name}</b>是星海中的一座河魚星嶼。",
+        "mixed-fish": "<b>{name}</b>是星海中的一座河魚和海魚星嶼。",
+        "insect": "<b>{name}</b>是星海中的一座昆蟲星嶼。",
+        "shore": "<b>{name}</b>是星海中的一座海岸生物星嶼。",
+        "gameplay": "<b>{name}</b>是星海中的一座玩法星嶼。",
+        "encounter": "<b>{name}</b>是星海中的一座邂逅星嶼。",
+        "other": "<b>{name}</b>是星海中的一座星嶼。"
       },
-      "isletEncounter": "<b>{name}</b>是<i>星布谷地</i>星海中的一座邂逅星嶼，在那裡可以遇見<neighbor></neighbor>。",
+      "isletEncounter": "<b>{name}</b>是星海中的一座邂逅星嶼，在那裡可以遇見<neighbor></neighbor>。",
       "isletVoyage": "可以參考<link>{tool}</link>攻略來規劃行程。",
-      "foundOn": "可以在<places></places>找到。",
-      "sells": "售價為 {price}。",
-      "birthday": "生日是 {date}。",
-      "loves": "喜愛<gifts></gifts>。",
-      "plantIn": "可以在{seasons}種植。",
+      "sells": "售價為 {price} {currency}。",
       "set": "屬於{set}套組。",
-      "makes": "可以做出<output></output>。",
-      "lives": "那裡記錄了 {count, plural, other {# 種生物與採摘素材}}。"
+      "lives": "那裡記錄了 {count, plural, other {# 種生物與採摘素材}}。",
+      "npcPlain": "<b>{name}</b>是你會在自己星球上遇到的角色。",
+      "clothingSet": "<b>{name}</b>是<set></set>套裝中的{noun}。",
+      "forageTree": "<b>{name}</b>從<tree></tree>上掉落。",
+      "planetoidTerrain": "<b>{name}</b>的地形是{terrain}，招牌水果是{fruit}。",
+      "planetoidStart": "它是開局時可選的兩顆星球之一。"
     },
     "critterNoun": {
       "fish": "一種魚",
@@ -892,6 +957,42 @@
     "tastes": {
       "sweet": "甜",
       "savory": "鹹"
+    },
+    "shownInEnglish": "尚未翻譯，暫以英文顯示。",
+    "npc": "NPC",
+    "seeAllLiving": "查看{place}上的全部{count}種{group, select, fish {魚} bug {昆蟲} critter {動物} other {採摘素材}}",
+    "poolPulls": "可抽取內容",
+    "poolExchange": "兌換處",
+    "everyPool": "在資料表中查看所有獎池",
+    "forageKind": "採摘素材種類",
+    "shopOffer": "<shop></shop>：{price} {currency}",
+    "growsInto": "可種出",
+    "whereToSpend": "使用途徑",
+    "setSection": "{set}套組",
+    "extraLabel": {
+      "role": "身分",
+      "kind": "種類",
+      "shopPrice": "商店價格",
+      "recipe": "配方",
+      "droppedBy": "掉落來源",
+      "shakingDrops": "搖晃掉落",
+      "foundAs": "出現形式",
+      "earnedFrom": "取得途徑",
+      "spentOn": "用途",
+      "unlockedFromStart": "初始解鎖"
+    },
+    "clothingNoun": {
+      "top": "上衣",
+      "bottom": "下身",
+      "dress": "連身裙",
+      "shoes": "鞋子",
+      "socks": "襪子",
+      "hat": "帽子",
+      "accessory": "飾品",
+      "bag": "包包",
+      "hair": "髮型",
+      "face": "臉部裝飾",
+      "other": "服飾"
     }
   },
   "plate": {
@@ -1142,7 +1243,7 @@
       "icons": "CDN 上的每張圖片及其名稱和連結，包含貨幣圖示和評等星星。",
       "updates": "網站的更新紀錄，由新到舊排列。",
       "calendar": "季節日期與作物行情時段。",
-      "news": "每一則官方公告，每篇官方貼文一個條目，由新到舊排列。`since` 只會回傳較新的項目。",
+      "news": "每一則官方公告，每篇官方貼文一個條目，由新到舊排列。<code>since</code> 只會回傳較新的項目。",
       "officialPosts": "遊戲官方 X 帳號的最新貼文：標題、簡短節錄和貼文連結。",
       "export": "在一次回應中取得所有種類的所有公開條目。"
     },
@@ -1237,6 +1338,10 @@
     "blueprints": {
       "title": "藍圖庫",
       "body": "你分享的藍圖會保存你填寫的內容和加入的圖片，在你刪除之前公開可見。你的讚和檢舉與帳號一起保存，不會向任何人顯示。"
+    },
+    "overlay": {
+      "title": "懸浮視窗",
+      "body": "Miracle Parade 懸浮視窗會把你的設定、釘選和已找到標記存在你的電腦上。登入後，它會取得一把專用金鑰，只能讀取和修改你的已找到標記；你可以在帳號頁面讓所有懸浮視窗登出。解除安裝時會開啟一份簡短問卷，答案儲存時不含任何能辨識你的資訊。"
     }
   },
   "about": {
@@ -1318,20 +1423,28 @@
       "decorating": "裝飾與建造",
       "events": "活動與季節",
       "other": "其他攻略"
-    }
+    },
+    "datedTitle": "{game}{name}（{month}）",
+    "qaFilter": "篩選問題",
+    "qaPlaceholder": "篩選問題，例如「釣魚」",
+    "qaNone": "沒有符合的問題。",
+    "qaCount": "{total} 個問題中的 {shown} 個"
   },
   "data": {
-    "lead": "直接取自已上線遊戲資料的表格：商店商品與價格、成就、親密度數值等等。每張表格也都能透過公開 API 取得。",
+    "lead": "涵蓋整個遊戲的大型查詢表：商店貨品與價格、成就、親密度數值等等。每張表格也都可以透過公開 API 取得。",
     "empty": "目前還沒有新增任何資料表。",
     "rows": "{count, plural, other {# 列}}",
-    "description": "《{game}》的{name}：一張取自已上線遊戲資料、共 {count} 列的表格。",
-    "source": "{count, plural, other {# 列}}，取自已上線遊戲的資料。",
+    "description": "{game}中的{name}：一張共 {count} 行的表格。",
+    "source": "{count, plural, other {本表共 # 行。}}",
     "json": "以 JSON 取得這張表格",
     "sections": "段落",
     "filter": "篩選這張表格",
     "shownAll": "{total} 列",
     "shownSome": "{shown} / {total} 列",
     "noMatch": "這張表格中沒有符合的項目。",
+    "sameEveryRow": "每列相同",
+    "clearFilter": "清除篩選",
+    "duplicateGives": "重複時獲得{currency}",
     "showMore": "顯示更多（還有 {count} 列）",
     "onEntry": "資料表中的內容",
     "seeTable": "查看完整表格",
@@ -1359,7 +1472,15 @@
     },
     "dishPriceLow": "最低售價",
     "dishPriceHigh": "最高售價",
-    "dishPriceNote": "做好的料理售價大致等於所用食材的售價總和，所以每道料理顯示的是從普通到豐碩食材的最低和最高總和，未計熟練度加成。奇蹟盛宴的售價是固定的。"
+    "dishPriceNote": "做好的料理售價大致等於所用食材的售價總和，所以每道料理顯示的是從普通到豐碩食材的最低和最高總和，未計熟練度加成。奇蹟盛宴的售價是固定的。",
+    "items": "{count, plural, other {# 件}}",
+    "filterTables": "篩選表格",
+    "filterTablesPlaceholder": "依名稱或主題篩選",
+    "noTableMatch": "沒有符合「{query}」的表格。",
+    "tableTitle": {
+      "farming": "作物品級機率"
+    },
+    "jumpTo": "跳到 {count} 個分區之一"
   },
   "install": {
     "title": "把 Miracle Parade 放到主畫面",
@@ -1442,7 +1563,7 @@
   },
   "toolsPage": {
     "title": "工具",
-    "lead": "以維基為基礎的小幫手：每日檢查清單、花朵培育計算機、禮物查詢、活動時鐘、行事曆、資料表和捷徑。",
+    "lead": "以維基為基礎的各種工具：每日檢查清單、房屋、穿搭和航行的規劃器、計算機、快速查詢，以及認識其他玩家的佈告欄。",
     "main": "從這裡開始",
     "items": {
       "dailies": {
@@ -1478,7 +1599,7 @@
         "body": "一點即達官方兌換頁面的連結。"
       },
       "planet": {
-        "title": "我的星球",
+        "title": "你的帳號",
         "body": "你的友鄰和你找到的東西。"
       },
       "voyage": {
@@ -1531,7 +1652,7 @@
         "body": "向其他玩家提問並解答他們的問題。"
       },
       "market": {
-        "title": "行情佈告欄",
+        "title": "行情",
         "body": "尋找作物收購價最高的星球，以及正在販售你想要的格連商店商品的星球，也可以登記你自己的星球。"
       },
       "discord": {
@@ -1558,6 +1679,13 @@
         "title": "藍圖庫",
         "body": "其他玩家分享的房間與庭院藍圖代碼，附每個藍圖所需的全部擺件。"
       }
+    },
+    "groups": {
+      "today": "今日",
+      "plan": "規劃你的星球",
+      "collect": "收集",
+      "community": "與其他玩家",
+      "reference": "查詢資料"
     }
   },
   "systems": {
@@ -1587,7 +1715,7 @@
       "farming": {
         "name": "種植",
         "blurb": "作物、樹木和肥料。",
-        "body": "作物收成時分為不同等級，從瘦小、普通，到豐碩、異形、夢幻果王，以及各種顏色的煥彩果王。澆水、相鄰的作物、害蟲和肥料會在每個生長階段增加點數，點數總和決定各等級的出現機率。肥料在肥料桶中製作，種植能力的等級會解鎖更好的等級和三種肥料。"
+        "body": "種植是星球供應市場的方式：播下種子，照料到收成，再賣掉收穫。攻略介紹日常流程，收益計算器比較每種作物能賺多少，資料表列出每個品級背後的數字。"
       },
       "flowers": {
         "name": "花朵",
@@ -1699,7 +1827,6 @@
     },
     "credit": "這些配對整理自社群攻略。",
     "fullTable": "查看完整表格",
-    "faqTitle": "常見問題",
     "faq": {
       "random": {
         "q": "花朵培育是隨機的嗎？",
@@ -1740,7 +1867,10 @@
     "noMatch": "沒有符合的禮物或喜好。",
     "showAll": "顯示全部（還有 {count} 個）",
     "noData": "尚無禮物資料",
-    "empty": "目前還沒有新增任何禮物喜好。"
+    "empty": "目前還沒有新增任何禮物喜好。",
+    "colGift": "禮物",
+    "itemsGroup": "物品",
+    "tastesGroup": "喜好"
   },
   "events": {
     "title": "活動時鐘",
@@ -1779,7 +1909,6 @@
     "birthdaysNone": "未來 {days} 天內沒有友鄰過生日。",
     "birthdaysAll": "行事曆上的所有生日",
     "timelineTitle": "時間軸",
-    "timelineNote": "來自 HoYoverse 官方公告的活動、目前季節與星海喚舟，以你的時區顯示。手機上可左右滑動。",
     "today": "今天",
     "eventsTitle": "活動",
     "phaseTag": {
@@ -1795,7 +1924,10 @@
     "untilClaimed": "領取全部獎勵前持續開放",
     "stageNow": "{stage} · {left}",
     "officialNotice": "官方公告",
-    "eventsNote": "日期為遊戲時間（UTC+8）。倒數依你的時鐘顯示。"
+    "eventsNote": "日期為遊戲時間（UTC+8）。倒數依你的時鐘顯示。",
+    "timelineAbout": "來自 HoYoverse 官方公告的活動、目前季節與星海喚舟，以你的時區顯示。",
+    "scrollHint": "左右滑動查看更多。",
+    "endedList": "已結束："
   },
   "consent": {
     "label": "分析選項",
@@ -1828,7 +1960,8 @@
   "changes": {
     "lead": "《星布谷地》維基 Miracle Parade 新增與變更的內容，由新到舊排列：新頁面、工具、資料表和修正。",
     "siteTitle": "網站更新",
-    "entriesTitle": "條目變更"
+    "entriesTitle": "條目變更",
+    "englishOnly": "網站更新內容以英文撰寫。"
   },
   "voyage": {
     "title": "星海旅行",
@@ -1853,7 +1986,10 @@
       "map": "地圖"
     },
     "chartNote": "這是該區域的星圖，不是真正的地圖：遊戲在每次旅行時都會隨機配置星嶼。點一下星嶼，看看上面有什麼。",
-    "schematic": "示意位置：星嶼是在區域內圍繞你的車站平均分布，並非遊戲中的實際位置。"
+    "schematic": "示意位置：星嶼是在區域內圍繞你的車站平均分布，並非遊戲中的實際位置。",
+    "kinds": "小島種類",
+    "viewLabel": "顯示方式",
+    "sameCreatures": "{islets}也會出現同樣的生物。"
   },
   "model": {
     "loading": "正在載入 3D 模型…",
@@ -1907,7 +2043,7 @@
     "depth": "深度（格）",
     "sizeNote": "4 級和 5 級房屋的房間大小尚未收錄。請依照你自己的房屋設定每個房間。",
     "gridLabel": "平面圖，{w} × {h} 格",
-    "empty": "這個房間是空的。在下方挑選家具來擺放。",
+    "empty": "這個房間是空的。從家具清單中挑選來擺放。",
     "hint": "點一下家具將其選取，然後拖曳即可移動。",
     "rotate": "旋轉",
     "duplicate": "再放一件",
@@ -1932,7 +2068,16 @@
     "plain": "無",
     "rating": "預估房屋評分：{score}",
     "ratingNote": "根據你擺放的家具估算，未計入風格搭配。",
-    "hint3d": "拖曳家具即可移動，拖曳地板可以轉動房間。"
+    "hint3d": "拖曳家具即可移動，拖曳地板可以轉動房間。",
+    "custom": "自訂",
+    "roomOptions": "房間設定",
+    "categories": "家具類別",
+    "keys": "使用鍵盤：方向鍵將選取的家具移動一格，R 鍵旋轉，Delete 鍵移除。",
+    "moved": "{name}已移到第 {x} 欄、第 {y} 列。",
+    "turned": "{name}已旋轉。",
+    "removed": "{name}已移除。",
+    "added": "已新增{name}。",
+    "seeRoom": "查看房間"
   },
   "catch": {
     "title": "現在有什麼出沒",
@@ -1947,8 +2092,22 @@
       "forage": "採摘素材"
     },
     "anyTime": "任何時間",
+    "sortEnds": "最快結束",
+    "sortPrice": "售價最高",
+    "sortRarity": "最稀有",
+    "until": "到 {time} 為止",
+    "untilWeather": "天氣改變前",
+    "seasonOnly": "僅限本季",
+    "anywhere": "所有地點",
+    "everywhere": "所有地點都有",
+    "onlyOn": "僅在{place}",
+    "ends": "結束",
     "none": "已收錄的項目中沒有在這些條件下出沒的。試試其他時間、季節或天氣。",
-    "note": "有時間、季節或天氣限制的項目排在前面。遊戲資料沒有標示限制的項目，會列為任何時間。"
+    "note": "「最快結束」會把最先離開的排在最前：先是快結束的時段，然後是天氣，再來是季節。遊戲資料沒有標示限制的項目，會列為任何時間。",
+    "showGroup": "顯示全部 {count} 個",
+    "jumpLabel": "跳到某個地點",
+    "sellsFor": "售價 {price} 碎錢",
+    "priceKey": "名稱旁的數字是它的售價。"
   },
   "browseHour": {
     "label": "時間",
@@ -1998,7 +2157,8 @@
       "cost": "可用來兌換",
       "parent": "可培育出",
       "vignette": "小棲地組件"
-    }
+    },
+    "countOf": "{total} 個符合中的 {shown} 個"
   },
   "bondQuests": {
     "title": "親密度任務與委託",
@@ -2061,7 +2221,10 @@
     "count": "{count, plural, other {# 件物品}}",
     "noMatch": "沒有符合的項目。檢查一下拼字，或試試更短的名稱。",
     "showMore": "再顯示 {count} 件",
-    "bestNote": "每個分類中基礎售價最高的五件物品。生物依一星售價排名。"
+    "bestNote": "每個分類中基礎售價最高的五件物品。生物依一星售價排名。",
+    "noMatchIn": "「{category}」中沒有符合的內容。搜尋只在這個類別裡查找。",
+    "searchAll": "搜尋全部物品",
+    "listAtRate": "作物價格按農市 {percent}% 計算"
   },
   "crafting": {
     "title": "製作計算機",
@@ -2102,7 +2265,10 @@
     "count": "{count, plural, other {# 份配方}}",
     "noMatch": "沒有符合的項目。檢查一下拼字，或試試更短的名稱。",
     "showMore": "再顯示 {count} 份",
-    "note": "料理的食材依遊戲中的名稱列出，因此像水果或蔬菜這樣的大類食材，指的是該類中的任何物品。"
+    "note": "料理的食材依遊戲中的名稱列出，因此像水果或蔬菜這樣的大類食材，指的是該類中的任何物品。",
+    "showFewer": "顯示較少",
+    "addAgain": "再加一次",
+    "setInList": "{count} 件都已在你的清單裡"
   },
   "friendBoard": {
     "title": "好友佈告欄",
@@ -2172,7 +2338,8 @@
     "copied": "已複製",
     "remove": "移除",
     "removeYes": "是，移除",
-    "removeFailed": "無法移除這張名片。請再試一次。"
+    "removeFailed": "無法移除這張名片。請再試一次。",
+    "showAll": "顯示全部"
   },
   "codeBoard": {
     "title": "代碼與組隊",
@@ -2182,7 +2349,8 @@
       "one": "每個帳號每種類型只能有一則貼文，再次發布會取代原本的貼文。",
       "expires": "組隊貼文保留 7 天。活動邀請在結束日期後下架，未填結束日期則保留 14 天。",
       "links": "只有活動邀請欄位可以填寫連結，而且必須以 https:// 開頭。其他地方不能有連結或 @ 提及。",
-      "shown": "貼文只會顯示你填寫的內容，絕不會顯示你的 Discord 名稱。"
+      "shown": "貼文只會顯示你填寫的內容，絕不會顯示你的 Discord 名稱。",
+      "kind": "請友善待人。不友善的貼文會被移除。"
     },
     "kinds": {
       "event": "活動邀請",
@@ -2233,7 +2401,8 @@
     "toMarket": "今日作物價格和格連商店貨品請看行情。",
     "rules": {
       "cap": "每個帳號最多 5 則出售和 5 則徵求。",
-      "expires": "登記在發布 7 天後下架。交易完成後請盡早刪除。"
+      "expires": "登記在發布 7 天後下架。交易完成後請盡早刪除。",
+      "kind": "請友善待人。不友善的刊登會被移除。"
     },
     "kinds": {
       "sell": "出售",
@@ -2264,7 +2433,8 @@
     "emptyFiltered": "沒有符合條件的登記，試試其他伺服器或物品。",
     "priceEach": "單價 {price} {coin}",
     "noPrice": "未填寫價格",
-    "removeFailed": "無法移除這則登記，請再試一次。"
+    "removeFailed": "無法移除這則登記，請再試一次。",
+    "filterItemHint": "任何物品"
   },
   "questions": {
     "title": "問答",
@@ -2272,7 +2442,8 @@
     "lead": "向其他玩家提問，也可以幫忙解答別人的問題。瀏覽不需要帳號。",
     "rules": {
       "plain": "僅限純文字。不能有連結、網址或 @ 提及。",
-      "name": "你寫的內容旁會顯示你的 Discord 名稱。"
+      "name": "你寫的內容旁會顯示你的 Discord 名稱。",
+      "kind": "請友善待人。不友善的提問和回覆會被移除。"
     },
     "ask": "提問",
     "titleLabel": "問題",
@@ -2299,7 +2470,8 @@
       "titleLong": "問題最多 100 個字元。",
       "body": "請填寫內容。",
       "bodyLong": "內容最多 1,000 個字元。"
-    }
+    },
+    "searchHint": "問題中的字詞"
   },
   "askSite": {
     "open": "問問{name}",
@@ -2510,7 +2682,11 @@
       "from": "{price}起",
       "topPrice": "頂價",
       "removeFailed": "無法移除這則資訊。請再試一次。",
-      "items": "{count, plural, other {#件商品}}"
+      "items": "{count, plural, other {#件商品}}",
+      "noPrice": "未標價",
+      "onlyGoods": "還沒有作物價格，不過今天已有 {count} 個星球登記了{place}的庫存。",
+      "onlyCrops": "還沒有{place}的庫存，不過已有 {count} 個星球發布了作物價格。",
+      "seeView": "查看{place}"
     },
     "filters": {
       "label": "類別",
@@ -2686,7 +2862,8 @@
     "byKindNote": "等級編號依照玩家的計算方式。一個等級顯示兩個名稱時，你的星球會長出與其星系對應的那個。每次增加的農田數量與初始露卡果實槽位來自玩家回報。",
     "kindFruits": "露卡果實",
     "kindEcology": "花樹",
-    "levelShort": "Lv.{level}"
+    "levelShort": "Lv.{level}",
+    "treePlanNote": "通往目標還要升的等級會標上底色，並顯示累計總數。"
   },
   "recipeFinder": {
     "title": "配方查詢",
@@ -2752,7 +2929,15 @@
       "crafting": "只差一種素材（{count}）"
     },
     "noReady": "只靠你選的東西還做不出什麼。",
-    "noAlmost": "沒有剛好只差一種的。"
+    "noAlmost": "沒有剛好只差一種的。",
+    "groups": "類別",
+    "singles": "食材",
+    "groupsNote": "類別可以用該類的任何食材。類別按各個食譜的寫法列出，所以可能有兩個看起來很像：符合的都勾選起來。",
+    "barSummary": "{ready} 道可做 · {almost} 道差一種",
+    "seeResults": {
+      "cooking": "查看料理",
+      "crafting": "查看物品"
+    }
   },
   "wiki": {
     "lead": "由玩家建立的專區，用來收錄其他專區沒有涵蓋的內容。登入後任何人都可以新增頁面或建立新專區。",
@@ -2795,7 +2980,7 @@
       "newschannel": "供伺服器管理人員使用：選擇一個頻道，官方消息發布時會自動發到那裡。",
       "marketBrowse": "今天的農市價格和格連商店貨品，可依伺服器或物品查看，並附星空碼。",
       "marketList": "在 Discord 裡登記你的星球：填寫星空碼和本週三種作物的價格。之後可用按鈕更新價格、新增或移除商店貨品，或撤下登記。使用 item 選項時，輸入過程中會提示格連商店的貨品名稱。",
-      "marketAlert": "add、list、remove：當有星球登記了你想要的物品，或作物價格達到你設定的價格時，會私訊通知你。最多 10 則。",
+      "marketAlert": "當有星球登記了你想要的物品，或作物價格達到你設定的價格時，私訊通知你。可新增、查看和刪除最多 10 則提醒。",
       "marketCrops": "目前農市時段的指定作物。",
       "currency": "一種貨幣及其用途。",
       "help": "Mobai 能做什麼，以及一個向網站團隊求助或回報問題的表單。"
@@ -2809,7 +2994,8 @@
     "marketTitle": "行情指令",
     "marketLead": "在 Discord 裡查看<market>行情</market>：玩家星球今天的收購價和貨品，並附上可前往的星空碼。",
     "timelyTitle": "你的進度和目前動態",
-    "extrasTitle": "其他功能"
+    "extrasTitle": "其他功能",
+    "copyCommand": "複製指令 {command}"
   },
   "iconIndex": {
     "pageTitle": "給開發者的圖示索引",
@@ -2883,7 +3069,12 @@
     "reportLabel": "回報 {code} 不能用",
     "reported": "已回報，謝謝",
     "reportSlow": "回報太多，請稍後再試。",
-    "reportFailed": "傳送失敗，請重試。"
+    "reportFailed": "傳送失敗，請重試。",
+    "noEnd": "未公布截止日期",
+    "untilDate": "有效期至 {date}",
+    "reportAsk": "兌換失敗了嗎？",
+    "reportYes": "是，送出回報",
+    "reportNo": "取消"
   },
   "images": {
     "title": "圖片",
@@ -2911,7 +3102,6 @@
     "failed": "圖示載入失敗，請稍後再試。",
     "search": "依名稱篩選",
     "more": "顯示更多（還有 {count} 個）",
-    "image": "開啟圖片",
     "empty": "目前沒有內容。"
   },
   "neighborPlanner": {
@@ -2935,7 +3125,9 @@
     "noTalents": "沒有專屬親密度天賦",
     "level": "Lv {level}",
     "everyone": "所有友鄰都會解鎖",
-    "everyoneLead": "隨著親密度提升，每位友鄰都會帶來這些，另外還有各自的專屬天賦。"
+    "everyoneLead": "隨著親密度提升，每位友鄰都會帶來這些，另外還有各自的專屬天賦。",
+    "noExpert": "這裡沒有{skill}評級為「{rating}」的友鄰。",
+    "without": "{count} 位友鄰沒有{skill}評級"
   },
   "blueprints": {
     "title": "藍圖庫",
@@ -3016,7 +3208,8 @@
     "rules": {
       "own": "請用遊戲給出的代碼分享藍圖，並標註適合的場所。",
       "reports": "被多名玩家檢舉的藍圖會被隱藏，直到查核完畢。",
-      "shown": "藍圖只顯示你填寫的內容，不會顯示你的 Discord 名稱。"
+      "shown": "藍圖只顯示你填寫的內容，不會顯示你的 Discord 名稱。",
+      "kind": "請友善待人。不友善的藍圖會被移除。"
     },
     "yours": "你的藍圖",
     "yoursCount": "{count} / {max}",
@@ -3068,6 +3261,59 @@
     },
     "usedIn": "使用它的藍圖",
     "needs": "需要 ×{qty}",
-    "seeAllWith": "查看所有包含{name}的藍圖"
+    "seeAllWith": "查看所有包含{name}的藍圖",
+    "rulesTitle": "分享規則",
+    "signInToShare": "登入後分享",
+    "detailsTitle": "藍圖資訊"
+  },
+  "overlayLink": {
+    "title": "連結 Miracle Parade 懸浮視窗",
+    "lead": "Miracle Parade 懸浮視窗正在請求登入你的帳號，這樣你的已找到標記在遊戲內和網站上都會保持一致。",
+    "warning": "只有在你剛剛在自己的懸浮視窗裡按了「用 Discord 登入」時才繼續。如果這個連結是別人傳給你的，請關閉此頁面。",
+    "codeLabel": "輸入懸浮視窗顯示的代碼",
+    "approve": "連結懸浮視窗",
+    "done": "懸浮視窗已連結，幾秒內會自動完成登入。",
+    "closeTab": "你可以關閉此分頁，回到遊戲。",
+    "expired": "這個登入連結已過期。請在懸浮視窗中再按一次「登入」。",
+    "missing": "這個登入連結不存在。請在懸浮視窗中按「登入」取得新的連結。",
+    "failed": "發生了一點問題。請稍後再試。",
+    "privacy": "懸浮視窗會取得一把只能讀取和修改你的已找到標記的金鑰。你可以在帳號頁面讓所有懸浮視窗登出。",
+    "handing": "正在把登入交給你的懸浮視窗…",
+    "blocked": "你的瀏覽器不允許此頁面連線到懸浮視窗。沒關係，改為輸入懸浮視窗顯示的代碼即可。"
+  },
+  "uninstall": {
+    "title": "幫助我們改善懸浮視窗",
+    "lead": "很遺憾你要離開。花 30 秒回答，能幫我們決定接下來修什麼。如果需要協助，請到我們的 Discord 提問。",
+    "discord": "加入 Discord",
+    "reasonTitle": "你解除安裝的主要原因是什麼？",
+    "reasons": {
+      "reinstalling": "只是重新安裝，或之後會再裝",
+      "bugs": "技術問題：當機、錯誤或無法開啟",
+      "performance": "影響了遊戲效能",
+      "not-useful": "對我沒什麼用",
+      "confusing": "看不懂或不好用",
+      "missing-features": "缺少我想要的功能",
+      "stopped-playing": "我不再玩星布谷地了",
+      "not-working": "我沒能讓它正常運作"
+    },
+    "detail": {
+      "bugs": "出了什麼問題？",
+      "missing-features": "怎樣會讓它更適合你？"
+    },
+    "ratingTitle": "你的整體體驗如何？",
+    "ratingHint": "1 表示很糟，10 表示很好。",
+    "improvementTitle": "有一件我們可以做得更好的事是什麼？",
+    "improvementHint": "選填，但這是我們讀得最仔細的答案。",
+    "returnTitle": "如果修好了，你會再試試嗎？",
+    "return": {
+      "yes": "會",
+      "maybe": "也許",
+      "no": "不會"
+    },
+    "send": "送出意見",
+    "sending": "正在傳送…",
+    "failed": "傳送失敗。請稍後再試。",
+    "thanks": "感謝你使用 Miracle Parade。",
+    "thanksBody": "你的回答會直接影響我們接下來要修正和打造的內容。"
   }
 }

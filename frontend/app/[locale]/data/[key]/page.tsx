@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Table2 } from "lucide-react";
 import { ArborGlance } from "@/app/components/data/ArborGlance";
 import { DataSectionTable } from "@/app/components/data/DataSectionTable";
-import { LeafHeading, SectionMark } from "@/app/components/ui";
+import { SectionJump } from "@/app/components/data/SectionJump";
+import { JumpChips, LeafHeading, TONE_CLASS } from "@/app/components/ui";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { getGuide, listEntities } from "@/lib/api";
 import { clothingNumber, studioHref } from "@/lib/character";
-import { getDataTable, type DataTable } from "@/lib/data-tables";
+import { getDataTable, isRetitled, type DataTable } from "@/lib/data-tables";
 import { shownTable } from "@/lib/data-view";
 import { localize } from "@/lib/localize";
 import { ARBOR_TABLE } from "@/lib/luca-arbor";
@@ -27,10 +27,13 @@ import {
 import { buildTimeSlugs, PUBLIC_API_URL, TABLE_GUIDES } from "@/lib/site";
 import { systemsForTable } from "@/lib/systems";
 import { ENTITY_KINDS, type Entity } from "@/types/game-data";
+import { TitleMark } from "@/app/components/icons/ArtMark";
 
 type Props = PageProps<"/[locale]/data/[key]">;
 
 const OUTFIT_SETS = "outfit-sets";
+
+const JUMP_CHIPS_UP_TO = 10;
 
 export function generateStaticParams() {
   return buildTimeSlugs("key");
@@ -48,7 +51,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     getDataTable(key),
   ]);
   if (!table) return {};
-  const name = localize(table.title, locale);
+  const name = isRetitled(key) ? t(`data.tableTitle.${key}`) : localize(table.title, locale);
   const { title, shown } = fitTitle(name);
   const counted = t("data.description", { name, count: rowCount(table), game: GAME_NAME });
   const intro = localize(table.intro ?? {}, locale);
@@ -74,10 +77,11 @@ export default async function DataTablePage({ params }: Props) {
   if (!table) notFound();
   const guide = TABLE_GUIDES[key] ? await getGuide(TABLE_GUIDES[key]) : null;
   const byId = new Map<string, Entity>(lists.flat().map((entity) => [entity.id, entity]));
-  const name = localize(table.title, locale);
+  const name = isRetitled(key) ? t(`data.tableTitle.${key}`) : localize(table.title, locale);
   const intro = localize(table.intro ?? {}, locale);
   const url = absoluteUrl(localePath(`/data/${key}`, locale));
   const partOf = systemsForTable(key);
+  const tone = partOf[0]?.tone ?? "starsea";
   const glance = key === ARBOR_TABLE ? arborGlance(table, locale) : null;
 
   const sections = table.sections.map((section) => {
@@ -126,7 +130,7 @@ export default async function DataTablePage({ params }: Props) {
   return (
     <div className="container-page pt-5 sm:pt-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(data) }} />
-      <div className="sheet section-starsea flex flex-col gap-5 p-3.5 sm:p-[1.625rem]">
+      <div className={`sheet ${TONE_CLASS[tone]} flex flex-col gap-5 p-3.5 sm:p-[1.625rem]`}>
         <header>
           <p className="text-fine">
             <Link href="/data" className="link">
@@ -134,10 +138,10 @@ export default async function DataTablePage({ params }: Props) {
             </Link>
           </p>
           <div className="mt-1 flex items-center gap-2.5">
-            <SectionMark tone="starsea" icon={Table2} className="size-8 sm:size-9" />
+            <TitleMark name="data" />
             <h1>{name}</h1>
           </div>
-          {intro && <p className="mt-2 max-w-[68ch] text-small sm:text-base">{intro}</p>}
+          {intro && <p className="mt-2 max-w-measure text-small sm:text-base">{intro}</p>}
           {guide && (
             <p className="mt-2 text-small sm:text-base">
               <Link href={`/guides/${guide.slug}`} className="link font-extrabold">
@@ -161,19 +165,24 @@ export default async function DataTablePage({ params }: Props) {
               {t("data.json")}
             </a>
           </p>
-          {sections.length > 1 && (
-            <nav aria-label={t("data.sections")} className="mt-3 flex flex-wrap gap-1.5">
-              {sections.map((section) => (
-                <a
-                  key={section.id}
-                  href={`#${section.id}`}
-                  className="inline-flex min-h-8 items-center rounded-full border-2 border-line bg-chip px-3 text-fine font-extrabold hover:border-line-strong"
-                >
-                  {section.title}
-                  <span className="ml-1.5 text-muted tabular-nums">{section.rows.length}</span>
-                </a>
-              ))}
-            </nav>
+          {sections.length > 1 && sections.length <= JUMP_CHIPS_UP_TO && (
+            <JumpChips
+              label={t("data.sections")}
+              className="mt-3"
+              chips={sections.map((section) => ({ id: section.id, label: section.title, count: section.rows.length }))}
+            />
+          )}
+          {sections.length > JUMP_CHIPS_UP_TO && (
+            <SectionJump
+              label={t("data.sections")}
+              placeholder={t("data.jumpTo", { count: sections.length })}
+              className="mt-3 block"
+              sections={sections.map((section) => ({
+                id: section.id,
+                title: section.title,
+                count: section.rows.length,
+              }))}
+            />
           )}
         </header>
         {glance && <ArborGlance glance={glance} lang={HTML_LANG[locale]} />}
@@ -182,8 +191,7 @@ export default async function DataTablePage({ params }: Props) {
             <LeafHeading
               id={`${section.id}-title`}
               title={section.title}
-              tone="starsea"
-              icon={Table2}
+              tone={tone}
               variant="article"
               count={section.rows.length}
             />

@@ -30,4 +30,12 @@ describe("shelfTitle", () => {
     expect(shelfTitle("Furniture")).toBe("Furniture");
     expect(shelfTitle("Corner Store:")).toBe("Corner Store:");
   });
+
+  it("writes English shelf names in sentence case", () => {
+    expect(shelfTitle("Loomix Mart: Trendy Picks", "eng")).toBe("Trendy picks");
+    expect(shelfTitle("Prize Kiosk: Bazaar Style (Instrument & Entertainment)", "eng")).toBe(
+      "Bazaar style (instrument and entertainment)",
+    );
+    expect(shelfTitle("Kiosque : Mobilier & décoration", "fra")).toBe("Mobilier & décoration");
+  });
 });

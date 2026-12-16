@@ -13,9 +13,7 @@ export type IconName =
   | "chevron"
   | "arrow"
   | "history"
-  | "edit"
-  | "about"
-  | "api";
+  | "edit";
 
 const PATHS: Record<IconName, ReactNode> = {
   home: <path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z" />,
@@ -188,20 +186,6 @@ const PATHS: Record<IconName, ReactNode> = {
     <>
       <path d="M4 20l1-4.500L16.500 4a2 2 0 0 1 3 0l.500.500a2 2 0 0 1 0 3L8.500 19z" />
       <path d="m14.500 6 3.500 3.500" />
-    </>
-  ),
-  about: (
-    <>
-      <circle cx="12" cy="12" r="8.5" />
-      <path d="M12 11v5.5" />
-      <path d="M12 7.6v.2" />
-    </>
-  ),
-  api: (
-    <>
-      <path d="m8 7-5 5 5 5" />
-      <path d="m16 7 5 5-5 5" />
-      <path d="m13.500 5-3 14" />
     </>
   ),
   globe: (

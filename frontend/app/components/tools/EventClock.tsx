@@ -1,13 +1,14 @@
 "use client";
 
 import { useMemo, useSyncExternalStore } from "react";
-import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { ArrowRight } from "lucide-react";
 import { useVisitorClock } from "@/app/components/home/clock";
 import { birthdayDate, birthdayOutlook, type TodayNeighbor } from "@/app/components/home/today";
 import { ServerPicker } from "@/app/components/server/ServerPicker";
 import { useServer } from "@/app/components/server/server-store";
-import { IconTile, Tag } from "@/app/components/ui";
+import { IconTile, LeafHeading } from "@/app/components/ui";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { BANNER_GUIDE_SLUG, type Banner } from "@/lib/banners";
@@ -49,7 +50,7 @@ export function EventClock({
 }) {
   const t = useTranslations("events");
   const hs = useTranslations("home");
-  const format = useFormatter();
+  const format = useSiteFormatter();
   const locale = useLocale() as Locale;
   const server = useServer();
   const minute = useSyncExternalStore(subscribeSecond, currentMinute, serverNull);
@@ -82,42 +83,47 @@ export function EventClock({
 
   return (
     <div className="flex flex-col gap-6">
-      <ServerPicker className="flex items-center" />
       <section aria-labelledby="clock-list">
-        <h2 id="clock-list" className="mb-2.5 text-subhead">
-          {t("listTitle")}
-        </h2>
-        <ul className="flex flex-col gap-2.5">
+        <LeafHeading
+          id="clock-list"
+          title={t("listTitle")}
+          tone="action"
+          action={<ServerPicker className="flex items-center" />}
+          className="flex-wrap gap-y-1.5"
+        />
+        <ul className="flex flex-col divide-y-2 divide-dotted divide-line rounded-ctl border-2 border-line bg-paper">
           {items.map((item) => (
             <li
               key={item.key}
-              className="panel flex flex-wrap items-center justify-between gap-x-4 gap-y-2"
+              className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 px-3.5 py-2.5 sm:px-4"
             >
-              <div className="min-w-0 flex-1 basis-56">
-                <Tag>{t(`kind.${item.kind}`)}</Tag>
-                <p className="mt-1.5 font-display text-lead leading-tight font-extrabold break-words">
+              <div className="min-w-0 flex-1 basis-52">
+                <p className="leading-tight font-extrabold break-words">
                   {item.kind === "reset" ? t("dailyReset") : item.title}
+                  <span className="ml-2 text-fine font-bold text-muted">{t(`kind.${item.kind}`)}</span>
                 </p>
                 {item.detail && <p className="text-fine break-words text-muted">{item.detail}</p>}
                 <Link
                   href={KIND_HREF[item.kind]}
-                  className="link mt-1 inline-flex items-center gap-1 text-fine font-bold"
+                  className="link inline-flex min-h-8 items-center gap-1 text-fine font-bold"
                 >
                   {t(`more.${item.kind}`)}
                   <ArrowRight aria-hidden className="size-3.5" strokeWidth={2.6} />
                 </Link>
               </div>
-              <div className="flex-none sm:text-right">
-                <p className="text-fine font-bold text-muted">{t(`phase.${item.phase}`)}</p>
-                <p
-                  role="timer"
-                  className={`font-display text-heading leading-none font-extrabold tabular-nums ${
-                    item.kind !== "reset" && item.at - now < SOON_MS ? "text-tag-warning-ink" : ""
-                  }`}
-                >
-                  {left(item)}
+              <div className="flex-none text-right">
+                <p className="text-fine text-muted">
+                  {t(`phase.${item.phase}`)}{" "}
+                  <span
+                    role="timer"
+                    className={`font-display text-lead font-extrabold tabular-nums ${
+                      item.kind !== "reset" && item.at - now < SOON_MS ? "text-tag-warning-ink" : "text-ink"
+                    }`}
+                  >
+                    {left(item)}
+                  </span>
                 </p>
-                <p className="mt-1 text-fine text-muted">
+                <p className="text-fine text-muted">
                   <time dateTime={new Date(item.at).toISOString()}>
                     {localTime.format(new Date(item.at))}
                   </time>
@@ -126,14 +132,16 @@ export function EventClock({
             </li>
           ))}
         </ul>
-        <p className="mt-2.5 max-w-[68ch] text-fine text-muted">{t("localNote")}</p>
+        <p className="mt-2.5 max-w-measure text-fine text-muted">{t("localNote")}</p>
       </section>
 
       {neighbors.length > 0 && (
         <section aria-labelledby="clock-birthdays">
-          <h2 id="clock-birthdays" className="mb-2.5 text-subhead">
-            {t("birthdaysTitle", { days: BIRTHDAY_DAYS })}
-          </h2>
+          <LeafHeading
+            id="clock-birthdays"
+            title={t("birthdaysTitle", { days: BIRTHDAY_DAYS })}
+            tone="neighbors"
+          />
           {birthdays.length === 0 ? (
             <p className="text-small text-muted">{t("birthdaysNone", { days: BIRTHDAY_DAYS })}</p>
           ) : (

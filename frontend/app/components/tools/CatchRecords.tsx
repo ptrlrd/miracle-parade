@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useId, useMemo, useState, type FormEvent } from "react";
-import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { useAccount } from "@/app/components/account/account-store";
 import { Notice } from "@/app/components/contribute/shared";
 import { ConfirmButton } from "@/app/components/tools/FriendBoard";
-import { Segmented } from "@/app/components/tools/MarketParts";
-import { Button, IconTile, TextInput, buttonClasses } from "@/app/components/ui";
+import { ChevronDown } from "lucide-react";
+import { Button, IconTile, LeafHeading, Segmented, TextInput, buttonClasses } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import {
@@ -39,12 +40,12 @@ interface Loaded {
 }
 
 function useSize(): (size: number) => string {
-  const format = useFormatter();
+  const format = useSiteFormatter();
   return (size) => format.number(size, { minimumFractionDigits: 0, maximumFractionDigits: 2 });
 }
 
 function useDay(): (date: string) => string {
-  const format = useFormatter();
+  const format = useSiteFormatter();
   return (date) =>
     format.dateTime(new Date(`${date}T00:00:00Z`), {
       month: "short",
@@ -373,74 +374,19 @@ export function CatchRecords({ creatures }: { creatures: RecordCreature[] }) {
 
   return (
     <div className="flex flex-col gap-5">
-      <section aria-labelledby={`${uid}-rules`} className="rounded-ctl bg-note px-3.5 py-3">
-        <h2 id={`${uid}-rules`} className="text-lead">
-          {t("rulesTitle")}
-        </h2>
-        <ul className="mt-1.5 flex list-disc flex-col gap-1 pl-5 text-small">
-          <li>{t("rules.best")}</li>
-          <li>{t("rules.range")}</li>
-          <li>{t("rules.name")}</li>
-          <li>{t("rules.honest")}</li>
-        </ul>
-      </section>
-
-      <section aria-labelledby={`${uid}-yours`} className="panel flex flex-col gap-3">
-        <h2 id={`${uid}-yours`}>{t("yours")}</h2>
-        {(account.status === "idle" || account.status === "loading") && (
-          <p role="status" className="text-small text-muted">
-            {fb("checking")}
-          </p>
-        )}
-        {account.status === "unavailable" && <p className="text-small">{t("unavailable")}</p>}
-        {account.status === "signedOut" && (
-          <div className="flex flex-col items-start gap-2.5">
-            <p className="max-w-[60ch] text-small">{t("signInLead")}</p>
-            <a href={signInHref(RECORDS_PATH)} className={buttonClasses()}>
-              {fb("signIn")}
-            </a>
-          </div>
-        )}
-        {userId && <SubmitForm key={userId} creatures={creatures} onSaved={reload} />}
-        {userId && mine.length > 0 && (
-          <div>
-            <h3 className="text-subhead">{t("mine", { count: mine.length })}</h3>
-            <ul className="mt-1 flex flex-col">
-              {mine.map((record) => {
-                const creature = byId.get(record.creature);
-                return (
-                  <li
-                    key={record.id}
-                    className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 border-t border-line py-1.5 text-small first:border-t-0"
-                  >
-                    <span className="min-w-0 font-bold break-words">{creature?.name ?? record.creature}</span>
-                    <span className="font-extrabold tabular-nums">{t("cm", { size: size(record.sizeCm) })}</span>
-                    {record.anonymous && <span className="text-fine text-muted">{t("anonymousName")}</span>}
-                    <span className="ml-auto">
-                      <ConfirmButton
-                        label={t("delete")}
-                        confirmLabel={fb("deleteYes")}
-                        cancelLabel={fb("keep")}
-                        onConfirm={() => act(() => editorApi.deleteCatch(record.creature))}
-                      />
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        )}
-      </section>
-
       <section aria-labelledby={`${uid}-board`} className="flex flex-col gap-3">
-        <div className="flex flex-wrap items-baseline gap-x-2.5">
-          <h2 id={`${uid}-board`}>{t("board")}</h2>
-          {records && !waiting && (
-            <span className="text-fine font-bold text-muted tabular-nums">
-              {t("count", { count: records.length })}
-            </span>
-          )}
-        </div>
+        <LeafHeading
+          id={`${uid}-board`}
+          title={t("board")}
+          tone="gallery"
+          variant="article"
+          className="mb-0"
+          action={
+            records && !waiting ? (
+              <span className="font-bold text-muted tabular-nums">{t("count", { count: records.length })}</span>
+            ) : undefined
+          }
+        />
         <Segmented
           legend={t("filter")}
           name={`${uid}-filter`}
@@ -533,6 +479,69 @@ export function CatchRecords({ creatures }: { creatures: RecordCreature[] }) {
               );
             })}
           </ul>
+        )}
+      </section>
+
+      <section aria-labelledby={`${uid}-yours`} className="panel flex flex-col gap-3">
+        <LeafHeading id={`${uid}-yours`} title={t("yours")} tone="gallery" className="mb-0" />
+        <details className="group rounded-ctl bg-note">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 px-3.5 font-display font-extrabold [&::-webkit-details-marker]:hidden">
+            <ChevronDown
+              aria-hidden
+              className="size-4 flex-none transition-transform duration-150 group-open:rotate-180"
+              strokeWidth={3}
+            />
+            {t("rulesTitle")}
+          </summary>
+          <ul className="flex list-disc flex-col gap-1 px-3.5 pb-3 pl-9 text-small">
+            <li>{t("rules.best")}</li>
+            <li>{t("rules.range")}</li>
+            <li>{t("rules.name")}</li>
+            <li>{t("rules.honest")}</li>
+          </ul>
+        </details>
+        {(account.status === "idle" || account.status === "loading") && (
+          <p role="status" className="text-small text-muted">
+            {fb("checking")}
+          </p>
+        )}
+        {account.status === "unavailable" && <p className="text-small">{t("unavailable")}</p>}
+        {account.status === "signedOut" && (
+          <div className="flex flex-col items-start gap-2.5">
+            <p className="max-w-measure text-small">{t("signInLead")}</p>
+            <a href={signInHref(RECORDS_PATH)} className={buttonClasses()}>
+              {fb("signIn")}
+            </a>
+          </div>
+        )}
+        {userId && <SubmitForm key={userId} creatures={creatures} onSaved={reload} />}
+        {userId && mine.length > 0 && (
+          <div>
+            <h3 className="text-subhead">{t("mine", { count: mine.length })}</h3>
+            <ul className="mt-1 flex flex-col">
+              {mine.map((record) => {
+                const creature = byId.get(record.creature);
+                return (
+                  <li
+                    key={record.id}
+                    className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 border-t border-line py-1.5 text-small first:border-t-0"
+                  >
+                    <span className="min-w-0 font-bold break-words">{creature?.name ?? record.creature}</span>
+                    <span className="font-extrabold tabular-nums">{t("cm", { size: size(record.sizeCm) })}</span>
+                    {record.anonymous && <span className="text-fine text-muted">{t("anonymousName")}</span>}
+                    <span className="ml-auto">
+                      <ConfirmButton
+                        label={t("delete")}
+                        confirmLabel={fb("deleteYes")}
+                        cancelLabel={fb("keep")}
+                        onConfirm={() => act(() => editorApi.deleteCatch(record.creature))}
+                      />
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
         )}
       </section>
     </div>

@@ -80,9 +80,48 @@ export function lastChecked(codes: readonly RedeemCode[]): string | null {
   );
 }
 
-export function monthTitle(name: string, today: string, locale: Locale): string {
-  const month = new Intl.DateTimeFormat(HTML_LANG[locale], { month: "long", year: "numeric", timeZone: "UTC" }).format(
+export function monthLabel(today: string, locale: Locale): string {
+  return new Intl.DateTimeFormat(HTML_LANG[locale], { month: "long", year: "numeric", timeZone: "UTC" }).format(
     new Date(`${today.slice(0, 7)}-15T00:00:00Z`),
   );
-  return `${name} (${month})`;
+}
+
+export function monthTitle(name: string, today: string, locale: Locale): string {
+  return `${name} (${monthLabel(today, locale)})`;
+}
+
+const CODE_LIST_LINE = /^\s*[-*]\s+\[[^\]]*\]\([^)]*redeem\?code=[A-Za-z0-9]{4,32}[^)]*\)\s*$/;
+
+export function withoutCodeList(markdown: string): string {
+  const sections = markdown.split(/\n(?=#{2,3}\s)/);
+  return sections
+    .map((section) => {
+      const lines = section.split("\n");
+      const listed = lines.filter((line) => CODE_LIST_LINE.test(line)).length;
+      if (listed === 0) return section;
+      const rest = lines.filter((line) => !CODE_LIST_LINE.test(line));
+      const content = rest.filter((line) => line.trim() && !/^#{2,3}\s/.test(line));
+      return content.length === 0 ? "" : rest.join("\n");
+    })
+    .filter(Boolean)
+    .join("\n")
+    .trim();
+}
+
+export interface RewardPart {
+  name: string;
+  amount: number | null;
+}
+
+export function rewardParts(text: string): RewardPart[] {
+  return text
+    .split(/,\s+/)
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .map((part) => {
+      const match = part.match(/^(.*?)\s*[×x]\s*(\d[\d,]*)$/);
+      return match
+        ? { name: match[1].trim(), amount: Number(match[2].replace(/,/g, "")) }
+        : { name: part, amount: null };
+    });
 }

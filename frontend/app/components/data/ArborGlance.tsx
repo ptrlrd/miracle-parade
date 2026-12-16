@@ -1,5 +1,4 @@
 import { getTranslations } from "next-intl/server";
-import { Sprout, TreeDeciduous } from "lucide-react";
 import { LeafHeading } from "@/app/components/ui";
 import type { ArborGlance as Glance, UnlockGroup } from "@/lib/luca-arbor-glance";
 
@@ -23,7 +22,7 @@ export async function ArborGlance({ glance, lang }: { glance: Glance; lang: stri
   return (
     <>
       <section aria-labelledby="arbor-glance">
-        <LeafHeading id="arbor-glance" title={t("glance")} tone="starsea" icon={TreeDeciduous} variant="article" />
+        <LeafHeading id="arbor-glance" title={t("glance")} tone="starsea" variant="article" />
         <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
           {stats.map((stat) => (
             <div key={stat.label} className="panel flex flex-col-reverse gap-0.5 text-center">
@@ -34,8 +33,8 @@ export async function ArborGlance({ glance, lang }: { glance: Glance; lang: stri
         </dl>
       </section>
       <section aria-labelledby="arbor-kinds">
-        <LeafHeading id="arbor-kinds" title={t("byKind")} tone="starsea" icon={Sprout} variant="article" />
-        <p className="mb-3 max-w-[68ch] text-small text-muted">{t("byKindNote")}</p>
+        <LeafHeading id="arbor-kinds" title={t("byKind")} tone="starsea" variant="article" />
+        <p className="mb-3 max-w-measure text-small text-muted">{t("byKindNote")}</p>
         <ul className="grid gap-2 sm:grid-cols-2">
           {glance.groups.map((group) => (
             <li key={group.key} className="panel">

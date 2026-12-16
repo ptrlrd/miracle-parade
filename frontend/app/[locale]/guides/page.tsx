@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
-import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { getSiteFormatter } from "@/i18n/server-format";
 import { GuideCard } from "@/app/components/guides/GuideCard";
+import { guideTone } from "@/app/components/guides/guide-tone";
+import { TitleMark } from "@/app/components/icons/ArtMark";
 import { buttonClasses, LeafHeading, Tag } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
@@ -16,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function GuidesPage() {
   const [t, format, locale, guides] = await Promise.all([
     getTranslations(),
-    getFormatter(),
+    getSiteFormatter(),
     getLocale() as Promise<Locale>,
     listGuides(),
   ]);
@@ -49,8 +52,11 @@ export default async function GuidesPage() {
       />
       <div className="sheet p-4 sm:p-[1.625rem]">
         <header className="flex flex-wrap items-end justify-between gap-4">
-          <div className="max-w-[68ch]">
-            <h1>{t("nav.guides")}</h1>
+          <div className="max-w-measure">
+            <div className="flex items-center gap-2.5">
+              <TitleMark name="guides" />
+              <h1>{t("nav.guides")}</h1>
+            </div>
             <p className="mt-3 text-lead">{t("guides.lead")}</p>
           </div>
           <Link href="/contribute/guide" className={buttonClasses()}>
@@ -67,7 +73,7 @@ export default async function GuidesPage() {
             <section key={category ?? "none"} className="mt-8">
               <LeafHeading
                 title={t(`guides.category.${category ?? "other"}`)}
-                tone="starsea"
+                tone={guideTone(category)}
                 variant="article"
               />
               <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{guides.map(card)}</ul>

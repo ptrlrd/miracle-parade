@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { isSentSticker, stickerUrl } from "@/lib/ask-chat";
 import {
   editorApi,
@@ -12,7 +13,7 @@ import {
 export function AskStickersSent({ days }: { days: AskLogFilters["days"] }) {
   const t = useTranslations("account.askLog");
   const names = useTranslations("askSite.stickerNames");
-  const format = useFormatter();
+  const format = useSiteFormatter();
   const [sent, setSent] = useState<Sent | "failed" | null>(null);
 
   useEffect(() => {

@@ -68,6 +68,7 @@ export interface BrowseColumn {
   stack?: boolean;
   wideOnly?: boolean;
   glyph?: MarkGlyphName;
+  nowrap?: boolean;
 }
 
 export interface PlateLine {
@@ -81,6 +82,7 @@ export interface BrowseConfig {
   noun: string;
   searchPlaceholder: string;
   facets: BrowseFacet[];
+  primary: string[];
   sorts: BrowseSort[];
   labels: Record<string, string>;
   layout: "plates" | "line";

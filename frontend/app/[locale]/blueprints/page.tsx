@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-import { LayoutGrid, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 import { BlueprintGallery } from "@/app/components/blueprints/BlueprintGallery";
 import { PageData } from "@/app/components/server/PageData";
-import { SectionMark, buttonClasses } from "@/app/components/ui";
+import { buttonClasses } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { BLUEPRINTS_PATH, SHARE_PATH } from "@/lib/blueprints";
 import { getBlueprintTags } from "@/lib/blueprints-server";
 import { pageMetadata } from "@/lib/seo";
+import { TitleMark } from "@/app/components/icons/ArtMark";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("blueprints");
@@ -37,10 +38,10 @@ export default async function BlueprintsPage() {
               </Link>
             </p>
             <div className="mt-1 flex items-center gap-2.5">
-              <SectionMark tone="furniture" icon={LayoutGrid} className="size-8 sm:size-9" />
+              <TitleMark name="blueprint" />
               <h1>{t("blueprints.title")}</h1>
             </div>
-            <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("blueprints.lead")}</p>
+            <p className="mt-2 max-w-measure text-small sm:text-base">{t("blueprints.lead")}</p>
           </div>
           <Link href={SHARE_PATH} className={buttonClasses()}>
             <Plus aria-hidden className="size-4" strokeWidth={2.8} />

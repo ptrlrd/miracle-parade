@@ -3,8 +3,19 @@ import type { Entity, Islet, IsletZone, Localized } from "@/types/game-data";
 
 type Row = Record<string, DataCell>;
 
+const ENCOUNTER_PREFIX = /^[^:：·・–-]{1,20}?\s*(?::|：|·|・|–|\s-)\s*/u;
+
+export function withoutEncounterPrefix(name: string): string {
+  const rest = name.replace(ENCOUNTER_PREFIX, "");
+  return rest === name || !rest ? name : rest.charAt(0).toLocaleUpperCase() + rest.slice(1);
+}
+
 function plainName(name: string | undefined): string {
-  return (name ?? "").trim().toLowerCase();
+  return withoutEncounterPrefix((name ?? "").trim()).toLowerCase();
+}
+
+export function isletKey(name: string | undefined): string {
+  return plainName(name);
 }
 
 export function rowIsletName(row: Row): string | undefined {
@@ -51,4 +62,16 @@ export function zoneCell(
   return typeof cell === "object" && cell !== null && !Array.isArray(cell) && cell.eng
     ? cell
     : undefined;
+}
+
+export function isletPictures(table: DataTable | null, artUrl: string): ReadonlyMap<string, string> {
+  const pictures = new Map<string, string>();
+  if (!artUrl) return pictures;
+  for (const section of table?.sections ?? []) {
+    for (const row of section.rows) {
+      const name = plainName(rowIsletName(row));
+      if (name && typeof row.id === "number") pictures.set(name, `${artUrl}/islet-${row.id}.webp`);
+    }
+  }
+  return pictures;
 }

@@ -392,7 +392,7 @@ function ReleasePanel({ entry, onChanged }: { entry: EditorEntity; onChanged: ()
   return (
     <section className="mt-8">
       <LeafHeading title={t("release.title")} tone="starsea" variant="article" />
-      <p className="max-w-[68ch]">
+      <p className="max-w-measure">
         <b className="font-extrabold">{t(`visibility.${entry.visibility}`)}.</b>{" "}
         {t(`release.about.${entry.visibility}`)}
       </p>
@@ -481,7 +481,7 @@ function Form({
           tone="neighbors"
           variant="article"
         />
-        <p className="mb-3 max-w-[68ch] text-small">
+        <p className="mb-3 max-w-measure text-small">
           {guide ? t("editor.guide.titleHelp") : t("editor.form.namesHelp")}
         </p>
         <LocaleFields
@@ -515,7 +515,7 @@ function Form({
             tone={field === "description" ? "gallery" : "recipes"}
             variant="article"
           />
-          <p className="mb-3 max-w-[68ch] text-small">
+          <p className="mb-3 max-w-measure text-small">
             {guide ? t(`editor.guide.${field}Help`) : t(`editor.form.${field}Help`)}
           </p>
           <LocaleFields
@@ -554,7 +554,7 @@ function Form({
             tone="furniture"
             variant="article"
           />
-          {!guide && <p className="mb-3 max-w-[68ch] text-small">{t("editor.form.factsHelp")}</p>}
+          {!guide && <p className="mb-3 max-w-measure text-small">{t("editor.form.factsHelp")}</p>}
           <div className="overflow-x-auto rounded-ctl">
             <table className="wiki-table">
               <tbody>
@@ -723,7 +723,7 @@ function NewGuideBody({ me }: { me: Me }) {
     const { revision, key } = made;
     const live = revision.status === "approved" && revision.entity.slug;
     return (
-      <div className="flex max-w-[68ch] flex-col items-start gap-4">
+      <div className="flex max-w-measure flex-col items-start gap-4">
         <Notice tone="done">{live ? t("guide.published") : t("guide.sent")}</Notice>
         <p className="flex flex-wrap gap-3">
           {live ? (
@@ -747,7 +747,7 @@ function NewGuideBody({ me }: { me: Me }) {
   }
   return (
     <>
-      <p className="mb-6 max-w-[68ch]">{t("guide.intro")}</p>
+      <p className="mb-6 max-w-measure">{t("guide.intro")}</p>
       <Form
         entry={NEW_GUIDE}
         me={me}
@@ -820,7 +820,7 @@ function NewEntryBody({ me }: { me: Me }) {
     const { revision, key } = made;
     const live = revision.status === "approved" && revision.entity.slug;
     return (
-      <div className="flex max-w-[68ch] flex-col items-start gap-4">
+      <div className="flex max-w-measure flex-col items-start gap-4">
         <Notice tone="done">{live ? t("editor.add.published") : t("editor.add.sent")}</Notice>
         <p className="flex flex-wrap gap-3">
           {live ? (
@@ -863,7 +863,7 @@ function NewEntryBody({ me }: { me: Me }) {
       : {};
   return (
     <>
-      <p className="mb-5 max-w-[68ch]">{t("editor.add.intro")}</p>
+      <p className="mb-5 max-w-measure">{t("editor.add.intro")}</p>
       <div className="mb-8 flex flex-wrap gap-4">
         <Labeled label={t("editor.add.kind")}>
           <Select

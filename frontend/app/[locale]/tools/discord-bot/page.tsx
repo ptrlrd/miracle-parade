@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { PageData } from "@/app/components/server/PageData";
-import { buttonClasses } from "@/app/components/ui";
+import { TitleMark } from "@/app/components/icons/ArtMark";
+import { CopyText, LeafHeading, buttonClasses } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
-import { DISCORD_URL, MOBAI_DASHBOARD_URL, MOBAI_ICON_URL, MOBAI_INVITE_URL } from "@/lib/site";
+import { DISCORD_URL, MOBAI_DASHBOARD_URL, MOBAI_INVITE_URL } from "@/lib/site";
 
 type Command = { key: string; text: string };
 
@@ -35,13 +36,24 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata("/tools/discord-bot", { title: t("pageTitle"), description: t("lead") });
 }
 
-function CommandList({ commands, describe }: { commands: Command[]; describe: (key: string) => string }) {
+function CommandList({
+  commands,
+  describe,
+  copyLabel,
+}: {
+  commands: Command[];
+  describe: (key: string) => string;
+  copyLabel: (command: string) => string;
+}) {
   return (
     <dl className="mt-2">
       {commands.map(({ key, text }) => (
-        <div key={key} className="flex flex-col gap-0.5 border-b-2 border-dashed border-rule py-2 sm:flex-row sm:gap-4">
-          <dt className="shrink-0 font-bold text-ink sm:w-40">
-            <code className="whitespace-nowrap">{text}</code>
+        <div
+          key={key}
+          className="flex flex-col items-start gap-1 border-b-2 border-dashed border-rule py-2 sm:flex-row sm:items-center sm:gap-4"
+        >
+          <dt className="shrink-0 sm:w-44">
+            <CopyText text={text} label={copyLabel(text)} />
           </dt>
           <dd className="min-w-0 text-small">{describe(key)}</dd>
         </div>
@@ -54,6 +66,7 @@ export default async function DiscordBotPage() {
   const t = await getTranslations();
   const commandText = await getTranslations("discordBot.commands");
   const describe = (key: string) => commandText(key as Parameters<typeof commandText>[0]);
+  const copyLabel = (command: string) => t("discordBot.copyCommand", { command });
 
   return (
     <div className="container-page pt-5 sm:pt-8">
@@ -72,18 +85,10 @@ export default async function DiscordBotPage() {
             </Link>
           </p>
           <div className="mt-1 flex items-center gap-2.5">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={MOBAI_ICON_URL}
-              alt=""
-              width={100}
-              height={100}
-              decoding="async"
-              className="size-12 flex-none object-contain sm:size-14"
-            />
+            <TitleMark name="mobai" />
             <h1>{t("discordBot.title")}</h1>
           </div>
-          <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("discordBot.lead")}</p>
+          <p className="mt-2 max-w-measure text-small sm:text-base">{t("discordBot.lead")}</p>
           <div className="mt-4 flex flex-wrap gap-2.5">
             <a href={MOBAI_INVITE_URL} target="_blank" rel="noopener noreferrer" className={buttonClasses()}>
               {t("discordBot.add")}
@@ -105,18 +110,18 @@ export default async function DiscordBotPage() {
               {t("discordBot.dashboard")}
             </a>
           </div>
-          <p className="mt-2 max-w-[68ch] text-fine text-muted">{t("discordBot.addNote")}</p>
+          <p className="mt-2 max-w-measure text-fine text-muted">{t("discordBot.addNote")}</p>
         </header>
 
         <section className="panel">
-          <h2>{t("discordBot.lookupsTitle")}</h2>
-          <p className="mt-1 max-w-[68ch] text-small">{t("discordBot.lookupsLead")}</p>
-          <CommandList commands={LOOKUPS} describe={describe} />
+          <LeafHeading title={t("discordBot.lookupsTitle")} tone="starsea" className="mb-1" />
+          <p className="mt-1 max-w-measure text-small">{t("discordBot.lookupsLead")}</p>
+          <CommandList commands={LOOKUPS} describe={describe} copyLabel={copyLabel} />
         </section>
 
         <section className="panel">
-          <h2>{t("discordBot.marketTitle")}</h2>
-          <p className="mt-1 max-w-[68ch] text-small">
+          <LeafHeading title={t("discordBot.marketTitle")} tone="starsea" className="mb-1" />
+          <p className="mt-1 max-w-measure text-small">
             {t.rich("discordBot.marketLead", {
               market: (chunks) => (
                 <Link href="/market" className="link">
@@ -125,24 +130,24 @@ export default async function DiscordBotPage() {
               ),
             })}
           </p>
-          <CommandList commands={MARKET} describe={describe} />
+          <CommandList commands={MARKET} describe={describe} copyLabel={copyLabel} />
         </section>
 
         <section className="panel">
-          <h2>{t("discordBot.timelyTitle")}</h2>
-          <CommandList commands={TIMELY} describe={describe} />
+          <LeafHeading title={t("discordBot.timelyTitle")} tone="starsea" className="mb-1" />
+          <CommandList commands={TIMELY} describe={describe} copyLabel={copyLabel} />
         </section>
 
         <section className="panel">
-          <h2>{t("discordBot.extrasTitle")}</h2>
-          <ul className="mt-2 flex max-w-[68ch] list-disc flex-col gap-1.5 pl-5 text-small">
+          <LeafHeading title={t("discordBot.extrasTitle")} tone="starsea" className="mb-1" />
+          <ul className="mt-2 flex max-w-measure list-disc flex-col gap-1.5 pl-5 text-small">
             {EXTRAS.map((key) => (
               <li key={key}>{t(`discordBot.extras.${key}`)}</li>
             ))}
           </ul>
         </section>
 
-        <p className="max-w-[68ch] text-fine text-muted">{t("discordBot.unofficial")}</p>
+        <p className="max-w-measure text-fine text-muted">{t("discordBot.unofficial")}</p>
       </div>
     </div>
   );

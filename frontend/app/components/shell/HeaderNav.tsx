@@ -11,13 +11,13 @@ import { DiscordIcon, Icon, KofiIcon } from "./icons";
 import { isActive, isNew, NAV_GROUPS, NAV_ITEMS } from "./nav";
 import { NewBadge } from "./NewBadge";
 import { SectionArt } from "./SectionArt";
+import { ArtMark } from "@/app/components/icons/ArtMark";
 
 const ROW =
   "flex items-center gap-2.5 rounded-ctl p-1.5 font-display text-base leading-tight font-extrabold text-ink transition-colors duration-150 hover:bg-raise";
 const ROW_ACTIVE = "bg-raise outline-[3px] outline-action-press";
-const MARK =
-  "flex size-10 shrink-0 items-center justify-center rounded-[0.75rem] text-ink shadow-[inset_0_-3px_0_rgb(0_0_0/0.12)]";
-const HEADING = "mb-1.5 px-1.5 text-fine font-extrabold tracking-wide text-muted uppercase";
+const GLYPH = "flex size-10 shrink-0 items-center justify-center text-muted";
+const HEADING = "mb-1.5 px-1.5 text-fine font-extrabold text-muted";
 
 function CommunityGroup({ pathname, onOpen }: { pathname: string | null; onOpen: () => void }) {
   const t = useTranslations("nav");
@@ -53,8 +53,8 @@ function SiteGroup({ pathname, onOpen }: { pathname: string | null; onOpen: () =
   const site = useTranslations("site");
   const shell = useTranslations("shell");
   const pages = [
-    { href: "/about", icon: "about", label: shell("menuAbout"), tile: "bg-tile-plum" },
-    { href: "/developers", icon: "api", label: shell("menuApi"), tile: "bg-tile-green" },
+    { href: "/about", art: "book", label: shell("menuAbout") },
+    { href: "/developers", art: "code", label: shell("menuApi") },
   ] as const;
   return (
     <li className="min-w-0">
@@ -70,9 +70,7 @@ function SiteGroup({ pathname, onOpen }: { pathname: string | null; onOpen: () =
                 aria-current={active ? "page" : undefined}
                 className={cn(ROW, active && ROW_ACTIVE)}
               >
-                <span className={cn(MARK, page.tile)}>
-                  <Icon name={page.icon} className="size-5" />
-                </span>
+                <ArtMark name={page.art} className="size-10 rounded-[0.75rem]" />
                 <span className="min-w-0">{page.label}</span>
               </Link>
             </li>
@@ -80,7 +78,7 @@ function SiteGroup({ pathname, onOpen }: { pathname: string | null; onOpen: () =
         })}
         <li>
           <a href={KOFI_URL} target="_blank" rel="noopener" onClick={onOpen} className={ROW}>
-            <span className={cn(MARK, "bg-tile-coral")}>
+            <span className={GLYPH}>
               <KofiIcon className="size-5" />
             </span>
             <span className="min-w-0">{shell("menuKofi")}</span>
@@ -88,7 +86,7 @@ function SiteGroup({ pathname, onOpen }: { pathname: string | null; onOpen: () =
         </li>
         <li>
           <a href={DISCORD_URL} target="_blank" rel="noopener" onClick={onOpen} className={ROW}>
-            <span className={cn(MARK, "bg-tile-blue")}>
+            <span className={GLYPH}>
               <DiscordIcon className="size-5" />
             </span>
             <span className="min-w-0">{shell("menuDiscord")}</span>

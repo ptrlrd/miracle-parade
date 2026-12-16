@@ -112,7 +112,7 @@ function Review() {
   const [done, setDone] = useState<Record<string, Revision>>({});
   return (
     <>
-      <p className="mb-4 max-w-[68ch]">{t("review.lead")}</p>
+      <p className="mb-4 max-w-measure">{t("review.lead")}</p>
       <ListState data={data} error={error} empty={t("review.empty")}>
         {data?.map((revision) => {
           const result = done[revision.id];
@@ -160,7 +160,7 @@ function Mine() {
   const { data, error } = useLoad("mine", () => editorApi.myEdits({ limit: 100 }));
   return (
     <>
-      <p className="mb-4 max-w-[68ch]">{t("mine.lead")}</p>
+      <p className="mb-4 max-w-measure">{t("mine.lead")}</p>
       <ListState data={data} error={error} empty={t("mine.empty")}>
         {data?.map((revision) => (
           <RevisionCard key={revision.id} revision={revision} />

@@ -1,10 +1,11 @@
-import { getFormatter, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
+import { getSiteFormatter } from "@/i18n/server-format";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { localize } from "@/lib/localize";
 import type { DishDetails, DishPriceRange } from "@/types/game-data";
 
 export async function dishMetaSentences(dish: DishDetails, locale: Locale): Promise<string[]> {
-  const [t, format] = await Promise.all([getTranslations(), getFormatter()]);
+  const [t, format] = await Promise.all([getTranslations(), getSiteFormatter()]);
   const range = dish.sellPriceRange;
   const currency = t("profit.dough");
   const price =
@@ -41,7 +42,7 @@ export async function dishMetaSentences(dish: DishDetails, locale: Locale): Prom
 }
 
 export async function dishSentences(dish: DishDetails, locale: Locale): Promise<string[]> {
-  const [t, format] = await Promise.all([getTranslations(), getFormatter()]);
+  const [t, format] = await Promise.all([getTranslations(), getSiteFormatter()]);
   const list = (names: string[]) =>
     new Intl.ListFormat(HTML_LANG[locale], { type: "conjunction" }).format(names);
   const { source } = dish;
@@ -70,10 +71,7 @@ export async function dishSentences(dish: DishDetails, locale: Locale): Promise<
             ? t("dish.fromChef", { level: source.chefLevel })
             : "";
   return [
-    dish.slots.length > 0
-      ? t("dish.needs", { slots: list(dish.slots.map((slot) => localize(slot.label, locale))) })
-      : "",
-    cookware ? t("dish.cookedIn", { cookware }) : "",
+    cookware && dish.slots.length === 0 ? t("dish.cookedIn", { cookware }) : "",
     obtained,
     priceSentence(dish.sellPriceRange),
     dish.sellPriceRange && dish.sellPriceBonus !== undefined

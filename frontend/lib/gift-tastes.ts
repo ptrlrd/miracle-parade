@@ -92,7 +92,7 @@ export function giftIndex(neighbors: readonly GiftNeighbor[]): GiftEntry[] {
   const fans = (entry: GiftEntry) => entry.loves.length + entry.likes.length + entry.dislikes.length;
   return [...entries.values()].sort(
     (a, b) =>
-      fans(b) - fans(a) || a.thing.name.localeCompare(b.thing.name, undefined, { sensitivity: "base" }),
+      b.loves.length - a.loves.length || fans(b) - fans(a) || a.thing.name.localeCompare(b.thing.name, undefined, { sensitivity: "base" }),
   );
 }
 

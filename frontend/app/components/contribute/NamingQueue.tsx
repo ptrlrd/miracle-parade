@@ -167,7 +167,7 @@ function Queue({ me }: { me: Me }) {
 
   return (
     <>
-      <p className="max-w-[68ch]">{t("naming.lead")}</p>
+      <p className="max-w-measure">{t("naming.lead")}</p>
       <div className="mt-4 flex flex-wrap gap-1.5" role="group" aria-label={t("naming.filter")}>
         <button
           type="button"

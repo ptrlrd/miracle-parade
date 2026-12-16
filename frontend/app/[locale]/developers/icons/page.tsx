@@ -23,7 +23,7 @@ export default async function IconIndexPage() {
         parent={{ href: "/developers", nameKey: "developers.title" }}
       />
       <div className="sheet flex flex-col gap-4 p-4 sm:gap-5 sm:p-[1.625rem]">
-        <header className="max-w-[68ch]">
+        <header className="max-w-measure">
           <p className="text-fine">
             <Link href="/developers" className="link">
               {t("developers.title")}

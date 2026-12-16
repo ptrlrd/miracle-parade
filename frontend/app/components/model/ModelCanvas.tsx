@@ -4,13 +4,18 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/cn";
 
-export function StageNote({ children }: { children: string }) {
+export function StageNote({ children, progress = false }: { children: string; progress?: boolean }) {
   return (
     <p
       role="status"
-      className="pointer-events-none absolute inset-0 grid place-items-center px-4 text-center text-small font-bold text-muted"
+      className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-3 px-4 text-center text-small font-bold text-muted"
     >
       {children}
+      {progress && (
+        <span aria-hidden className="relative block h-1.5 w-32 overflow-hidden rounded-full bg-panel-edge">
+          <span className="stage-progress absolute inset-y-0 w-1/3 rounded-full bg-section-bright" />
+        </span>
+      )}
     </p>
   );
 }

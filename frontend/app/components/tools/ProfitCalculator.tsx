@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useId, useMemo, useState } from "react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { Plus, Star, X } from "lucide-react";
 import {
   CopyLinkButton,
@@ -12,6 +13,8 @@ import {
 import {
   Badge,
   IconTile,
+  LeafHeading,
+  Segmented,
   Tag,
   TextInput,
   UnknownSlip,
@@ -47,12 +50,15 @@ import {
   type SaleRow,
   type SellCategory,
   type Sellable,
+  type Stars,
+  unitPrice,
 } from "@/lib/profit";
 
 const PAGE = 12;
 const TOP_PER_CATEGORY = 5;
 const MARKET_PRESETS = [MARKET_MIN, MARKET_BASE, 150, MARKET_MAX];
 const ADD_ANCHOR = "add-items";
+const LIST_ANCHOR = "your-items";
 
 type View = "all" | "best";
 
@@ -103,7 +109,7 @@ function PickRow({
 
 export function ProfitCalculator({ items, currency }: { items: Sellable[]; currency: string | null }) {
   const t = useTranslations("profit");
-  const format = useFormatter();
+  const format = useSiteFormatter();
   const uid = useId();
   const catalog = useMemo(() => sellCatalogOf(items), [items]);
   const read = useCallback((params: URLSearchParams) => readSale(params, catalog), [catalog]);
@@ -136,12 +142,30 @@ export function ProfitCalculator({ items, currency }: { items: Sellable[]; curre
 
   const listPrice = (item: Sellable): string | null => {
     if (item.range) return rangeText(item.range);
-    if (item.price === undefined) return null;
-    const best = item.starPrices?.[item.starPrices.length - 1];
-    return best !== undefined && best !== item.price
-      ? t("priceRange", { low: format.number(item.price), high: money(best) })
-      : money(item.price);
+    const low = unitPrice(item, 1, sale.market);
+    if (low === undefined) return null;
+    const best = item.starPrices
+      ? unitPrice(item, item.starPrices.length as Stars, sale.market)
+      : undefined;
+    return best !== undefined && best !== low
+      ? t("priceRange", { low: format.number(low), high: money(best) })
+      : money(low);
   };
+  const totalText = summary.range
+    ? rangeText({
+        low: summary.total + summary.range.low,
+        ...(summary.range.high === undefined ? {} : { high: summary.total + summary.range.high }),
+      })
+    : money(summary.total);
+  const pickRow = (item: Sellable) => (
+    <PickRow
+      key={item.key}
+      item={item}
+      held={heldQty(item.key)}
+      price={listPrice(item)}
+      onAdd={() => change((current) => addToSale(current, item.key))}
+    />
+  );
 
   const lineLabels = (name: string) => ({
     less: t("less", { name }),
@@ -226,19 +250,12 @@ export function ProfitCalculator({ items, currency }: { items: Sellable[]; curre
       <div className="flex min-w-0 flex-col gap-4">
         <section className="panel flex flex-col gap-3" aria-labelledby={`${uid}-total`}>
           <div>
-            <h2 id={`${uid}-total`} className="font-display text-lead font-extrabold">
-              {t("total")}
-            </h2>
+            <LeafHeading id={`${uid}-total`} title={t("total")} tone="gallery" className="mb-1" />
             <p
               aria-live="polite"
               className="font-display text-title leading-none font-extrabold tabular-nums"
             >
-              {summary.range
-                ? rangeText({
-                    low: summary.total + summary.range.low,
-                    ...(summary.range.high === undefined ? {} : { high: summary.total + summary.range.high }),
-                  })
-                : money(summary.total)}
+              {totalText}
             </p>
             <p className="mt-1 text-small text-muted">
               {t("pieces", { count: summary.pieces, kinds: summary.rows.length })}
@@ -288,11 +305,18 @@ export function ProfitCalculator({ items, currency }: { items: Sellable[]; curre
           </div>
         </section>
 
-        <section aria-labelledby={`${uid}-list`} className="flex flex-col gap-2">
+        <section
+          id={LIST_ANCHOR}
+          aria-labelledby={`${uid}-list`}
+          className="flex scroll-mt-20 flex-col gap-2"
+        >
           <div className="flex flex-wrap items-center gap-2">
-            <h2 id={`${uid}-list`} className="min-w-0 flex-1 font-display text-lead font-extrabold">
-              {t("yourItems")}
-            </h2>
+            <LeafHeading
+              id={`${uid}-list`}
+              title={t("yourItems")}
+              tone="gallery"
+              className="mb-0 min-w-0 flex-1 basis-48"
+            />
             {summary.rows.length > 0 && (
               <>
                 <CopyLinkButton link={link} label={t("copyLink")} copiedLabel={t("copied")} className="min-h-10" />
@@ -320,22 +344,14 @@ export function ProfitCalculator({ items, currency }: { items: Sellable[]; curre
       </div>
 
       <section id={ADD_ANCHOR} aria-labelledby={`${uid}-add`} className="flex min-w-0 scroll-mt-20 flex-col gap-3">
-        <h2 id={`${uid}-add`} className="font-display text-lead font-extrabold">
-          {t("add")}
-        </h2>
-        <div className="flex flex-wrap gap-1.5" role="group" aria-label={t("view")}>
-          {(["all", "best"] as const).map((key) => (
-            <button
-              key={key}
-              type="button"
-              aria-pressed={view === key}
-              onClick={() => setView(key)}
-              className={chipClasses({ pressed: view === key, roomy: true })}
-            >
-              {t(`views.${key}`)}
-            </button>
-          ))}
-        </div>
+        <LeafHeading id={`${uid}-add`} title={t("add")} tone="gallery" className="mb-0" />
+        <Segmented<View>
+          legend={t("view")}
+          value={view}
+          onChange={setView}
+          options={(["all", "best"] as const).map((key) => ({ value: key, label: t(`views.${key}`) }))}
+          className="sm:w-fit"
+        />
 
         {view === "all" ? (
           <>
@@ -382,21 +398,32 @@ export function ProfitCalculator({ items, currency }: { items: Sellable[]; curre
             </div>
             <p role="status" className="text-fine text-muted tabular-nums">
               {t("count", { count: matches.length })}
+              {sale.market !== MARKET_BASE &&
+                (category === null || category === "crop") &&
+                ` · ${t("listAtRate", { percent: sale.market })}`}
             </p>
             {matches.length === 0 ? (
-              <p className="rounded-ctl bg-note px-3.5 py-2.5 font-bold">{t("noMatch")}</p>
+              category === null ? (
+                <p className="rounded-ctl bg-note px-3.5 py-2.5 font-bold">{t("noMatch")}</p>
+              ) : (
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-ctl bg-note px-3.5 py-2.5">
+                  <p className="min-w-0 flex-1 font-bold">
+                    {t("noMatchIn", { category: t(`categories.${category}`) })}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCategory(null);
+                      setShown(PAGE);
+                    }}
+                    className={cn(buttonClasses({ variant: "secondary", size: "sm" }), "min-h-11")}
+                  >
+                    {t("searchAll")}
+                  </button>
+                </div>
+              )
             ) : (
-              <ul className="flex flex-col gap-1.5">
-                {matches.slice(0, shown).map((item) => (
-                  <PickRow
-                    key={item.key}
-                    item={item}
-                    held={heldQty(item.key)}
-                    price={listPrice(item)}
-                    onAdd={() => change((current) => addToSale(current, item.key))}
-                  />
-                ))}
-              </ul>
+              <ul className="flex flex-col gap-1.5">{matches.slice(0, shown).map(pickRow)}</ul>
             )}
             {matches.length > shown && (
               <button
@@ -418,20 +445,28 @@ export function ProfitCalculator({ items, currency }: { items: Sellable[]; curre
                 <h3 className="font-display text-lead font-extrabold">
                   {t(`categories.${group.category}`)}
                 </h3>
-                <ol className="mt-2 flex flex-col gap-1.5">
-                  {group.items.map((item) => (
-                    <PickRow
-                      key={item.key}
-                      item={item}
-                      held={heldQty(item.key)}
-                      price={listPrice(item)}
-                      onAdd={() => change((current) => addToSale(current, item.key))}
-                    />
-                  ))}
-                </ol>
+                <ol className="mt-2 flex flex-col gap-1.5">{group.items.map(pickRow)}</ol>
               </section>
             ))}
           </>
+        )}
+        {summary.rows.length > 0 && (
+          <p className="sticky bottom-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom)+1.75rem)] z-20 mr-16 flex min-h-14 items-center gap-2 rounded-full border-2 border-line-strong bg-paper py-1.5 pr-1.5 pl-4 shadow-[0_3px_0_var(--edge)] lg:hidden">
+            <span className="flex min-w-0 flex-1 flex-col leading-tight">
+              <span className="truncate font-display text-lead font-extrabold tabular-nums">
+                {totalText}
+              </span>
+              <span className="truncate text-fine text-muted">
+                {t("pieces", { count: summary.pieces, kinds: summary.rows.length })}
+              </span>
+            </span>
+            <a
+              href={`#${LIST_ANCHOR}`}
+              className={cn(buttonClasses({ size: "sm" }), "min-h-11 flex-none")}
+            >
+              {t("yourItems")}
+            </a>
+          </p>
         )}
       </section>
     </div>

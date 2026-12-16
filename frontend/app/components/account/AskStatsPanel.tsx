@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { editorApi, type AskVia, type AskedQuestionRow } from "@/lib/editor-api";
 
 export function AskStatsPanel() {
   const t = useTranslations("account.askStats");
-  const format = useFormatter();
+  const format = useSiteFormatter();
   const [loaded, setLoaded] = useState<{ enabled: boolean; via?: AskVia; questions: AskedQuestionRow[] } | "failed" | null>(
     null,
   );

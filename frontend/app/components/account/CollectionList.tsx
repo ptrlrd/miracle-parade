@@ -147,14 +147,14 @@ export function CollectionList({ totals }: { totals: SectionCounts }) {
       aria-labelledby={`${uid}-title`}
       className="flex w-full flex-col gap-3"
     >
-      <div className="max-w-[68ch]">
+      <div className="max-w-measure">
         <h2 id={`${uid}-title`}>{t("account.progressTitle")}</h2>
         <p className="mt-1 text-small text-muted">
           {t("account.collectionLead")}
         </p>
       </div>
 
-      <div className="panel max-w-[68ch]">
+      <div className="panel max-w-measure">
         <div className="flex items-baseline justify-between gap-3">
           <p className="font-display text-lead font-extrabold">
             {t("account.progressOverall")}
@@ -197,7 +197,7 @@ export function CollectionList({ totals }: { totals: SectionCounts }) {
                 aria-expanded={shown}
                 aria-controls={`${uid}-${row.key}`}
                 onClick={() => setOpen(shown ? null : row.key)}
-                className="flex w-full max-w-[68ch] cursor-pointer flex-col gap-1.5 text-left"
+                className="flex w-full max-w-measure cursor-pointer flex-col gap-1.5 text-left"
               >
                 <span className="flex w-full items-center gap-2.5">
                   <SectionMark tone={row.key} className="size-7" />

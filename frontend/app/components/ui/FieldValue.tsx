@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
 
 import { cn } from "@/lib/cn";
 import type { Field } from "@/types/game-data";
@@ -21,7 +22,7 @@ export function FieldValue<T>({
   className,
 }: FieldValueProps<T>) {
   const t = useTranslations("common");
-  const format = useFormatter();
+  const format = useSiteFormatter();
 
   if (field.value === null) {
     return (

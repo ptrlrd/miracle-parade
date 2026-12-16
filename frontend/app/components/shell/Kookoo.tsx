@@ -1,30 +1,18 @@
 import { cn } from "@/lib/cn";
 
-type Flyer = { kind: "full" | "head"; x: string; y?: string; up?: string; size: string; tilt: number };
+type Flyer = { kind: "full" | "head"; x: string; y: string; size: string; tilt: number };
 
 const WIDE: Flyer[] = [
-  { kind: "full", x: "-6.5rem", y: "9rem", size: "5.25rem", tilt: -12 },
-  { kind: "head", x: "-5.25rem", y: "40rem", size: "3.75rem", tilt: 10 },
-  { kind: "full", x: "-7rem", y: "74rem", size: "4.75rem", tilt: -8 },
-  { kind: "head", x: "calc(100% + 1.75rem)", y: "20rem", size: "4.5rem", tilt: 12 },
-  { kind: "full", x: "calc(100% + 1.25rem)", y: "55rem", size: "5rem", tilt: -14 },
-  { kind: "head", x: "calc(100% + 2rem)", y: "92rem", size: "3.5rem", tilt: 6 },
-  { kind: "head", x: "5%", y: "4.3rem", size: "2.5rem", tilt: 10 },
-  { kind: "head", x: "27%", y: "4.6rem", size: "2.75rem", tilt: -8 },
-  { kind: "full", x: "47.5%", y: "7.5rem", size: "5rem", tilt: 12 },
-  { kind: "head", x: "50.5%", y: "15.5rem", size: "3.5rem", tilt: -14 },
-  { kind: "full", x: "48.4%", y: "20.5rem", size: "4.25rem", tilt: 16 },
-  { kind: "full", x: "49%", y: "27.25rem", size: "4rem", tilt: 8 },
-  { kind: "full", x: "84%", y: "3.6rem", size: "4.25rem", tilt: -10 },
-  { kind: "full", x: "17%", y: "30.75rem", size: "4.5rem", tilt: -6 },
-  { kind: "head", x: "66%", y: "30.6rem", size: "3.25rem", tilt: 14 },
-  { kind: "full", x: "4%", up: "5.5rem", size: "4.5rem", tilt: 10 },
-  { kind: "head", x: "91%", up: "8.5rem", size: "3.75rem", tilt: -12 },
+  { kind: "full", x: "-6.25rem", y: "10rem", size: "4.75rem", tilt: -12 },
+  { kind: "head", x: "calc(100% + 1.5rem)", y: "27rem", size: "3.25rem", tilt: 14 },
+  { kind: "head", x: "-5rem", y: "51rem", size: "3rem", tilt: 8 },
+  { kind: "full", x: "calc(100% + 1rem)", y: "78rem", size: "5rem", tilt: -6 },
+  { kind: "full", x: "-6.75rem", y: "118rem", size: "4.25rem", tilt: 18 },
+  { kind: "head", x: "38%", y: "4.4rem", size: "2.5rem", tilt: -10 },
 ];
 const NARROW: Flyer[] = [
-  { kind: "full", x: "30%", y: "3.8rem", size: "2rem", tilt: 8 },
-  { kind: "head", x: "58%", y: "3.85rem", size: "2rem", tilt: -8 },
-  { kind: "full", x: "calc(100% - 3.5rem)", y: "3.7rem", size: "2.25rem", tilt: 10 },
+  { kind: "full", x: "34%", y: "3.8rem", size: "2rem", tilt: 8 },
+  { kind: "head", x: "calc(100% - 3.25rem)", y: "3.9rem", size: "1.75rem", tilt: -12 },
 ];
 
 function Flock({ flyers, className }: { flyers: Flyer[]; className: string }) {
@@ -36,7 +24,7 @@ function Flock({ flyers, className }: { flyers: Flyer[]; className: string }) {
           xmlns="http://www.w3.org/2000/svg"
           viewBox="-64 -72 128 112"
           className="kookoo absolute overflow-visible"
-          style={{ left: flyer.x, top: flyer.y, bottom: flyer.up, width: flyer.size }}
+          style={{ left: flyer.x, top: flyer.y, width: flyer.size }}
         >
           <use href={`#mini-kookoo-${flyer.kind}`} transform={`rotate(${flyer.tilt})`} />
         </svg>

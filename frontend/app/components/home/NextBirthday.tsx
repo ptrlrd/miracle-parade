@@ -1,7 +1,8 @@
 "use client";
 
 import { Fragment, useMemo, type ReactNode } from "react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { IconTile } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { entityHref } from "@/lib/entity-links";
@@ -10,7 +11,7 @@ import { birthdayDate, birthdayOutlook, type TodayNeighbor } from "./today";
 
 export default function NextBirthday({ neighbors }: { neighbors: TodayNeighbor[] }) {
   const hs = useTranslations("home");
-  const format = useFormatter();
+  const format = useSiteFormatter();
   const today = useVisitorClock();
   const upcoming = useMemo(
     () => (today ? birthdayOutlook(neighbors, today, 366).soon : null),

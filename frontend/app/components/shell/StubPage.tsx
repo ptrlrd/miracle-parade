@@ -26,7 +26,7 @@ export default function StubPage({ title, lead, empty, children, planned }: Stub
   return (
     <div className="container-page pt-5 sm:pt-8">
       <div className="sheet p-4 sm:p-[1.625rem]">
-        <header className="max-w-[68ch]">
+        <header className="max-w-measure">
           <h1>{title}</h1>
           <p className="mt-3 text-lead">{lead}</p>
           {empty && (

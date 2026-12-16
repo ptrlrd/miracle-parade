@@ -9,11 +9,22 @@ export function TextInput({ className, type = "text", ...rest }: ComponentPropsW
   return <input type={type} className={cn(inputClasses(), className)} {...rest} />;
 }
 
-export function Select({ className, children, ...rest }: ComponentPropsWithoutRef<"select">) {
+export function Select({
+  className,
+  children,
+  compact = false,
+  ...rest
+}: ComponentPropsWithoutRef<"select"> & { compact?: boolean }) {
   return (
     <span className={cn("relative inline-flex min-w-0", className)}>
       <select
-        className={cn(inputClasses(), "cursor-pointer appearance-none pr-9 font-bold")}
+        className={cn(
+          compact
+            ? "h-9 w-full min-w-0 rounded-full border-2 border-line bg-paper pl-3 text-fine text-ink transition-colors duration-150 hover:border-line-strong sm:h-8"
+            : inputClasses(),
+          "cursor-pointer appearance-none font-bold",
+          compact ? "pr-8" : "pr-9",
+        )}
         {...rest}
       >
         {children}
@@ -21,7 +32,10 @@ export function Select({ className, children, ...rest }: ComponentPropsWithoutRe
       <svg
         viewBox="0 0 12 12"
         aria-hidden
-        className="pointer-events-none absolute top-1/2 right-3.5 size-3 -translate-y-1/2 text-ink"
+        className={cn(
+          "pointer-events-none absolute top-1/2 -translate-y-1/2 text-ink",
+          compact ? "right-3 size-2.5" : "right-3.5 size-3",
+        )}
         fill="none"
         stroke="currentColor"
         strokeWidth="2"

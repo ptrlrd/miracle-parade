@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Hourglass } from "lucide-react";
 import type { TodayNeighbor } from "@/app/components/home/today";
 import { EventClock } from "@/app/components/tools/EventClock";
 import { EventTimeline } from "@/app/components/tools/EventTimeline";
-import { SectionMark } from "@/app/components/ui";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { getCalendar, getGuide, listEntities } from "@/lib/api";
@@ -16,6 +14,7 @@ import { localize } from "@/lib/localize";
 import { artSource } from "@/lib/placeholder-art";
 import { pageMetadata } from "@/lib/seo";
 import { PageData } from "@/app/components/server/PageData";
+import { TitleMark } from "@/app/components/icons/ArtMark";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("events");
@@ -84,10 +83,10 @@ export default async function EventClockPage() {
             </Link>
           </p>
           <div className="mt-1 flex items-center gap-2.5">
-            <SectionMark tone="action" icon={Hourglass} className="size-8 sm:size-9" />
+            <TitleMark name="hourglass" />
             <h1>{t("events.title")}</h1>
           </div>
-          <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("events.lead")}</p>
+          <p className="mt-2 max-w-measure text-small sm:text-base">{t("events.lead")}</p>
         </header>
         <EventTimeline
           events={readGameEvents(eventsTable, locale)}

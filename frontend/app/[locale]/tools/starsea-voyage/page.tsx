@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Compass } from "lucide-react";
 import { PageData } from "@/app/components/server/PageData";
 import {
   VoyageGuide,
@@ -8,7 +7,7 @@ import {
   type VoyageThing,
   type VoyageZone,
 } from "@/app/components/tools/VoyageGuide";
-import { SectionMark, Tag } from "@/app/components/ui";
+import { Tag } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { resolveRefs } from "@/lib/api";
@@ -19,6 +18,7 @@ import { localize } from "@/lib/localize";
 import { artSource } from "@/lib/placeholder-art";
 import { pageMetadata } from "@/lib/seo";
 import type { Entity, EntityKind, Localized } from "@/types/game-data";
+import { TitleMark } from "@/app/components/icons/ArtMark";
 
 const SKILL_FOR_KIND: Record<string, string> = {
   Ore: "mining",
@@ -52,6 +52,19 @@ export async function generateMetadata(): Promise<Metadata> {
     title: t("pageTitle"),
     description: t("lead"),
   });
+}
+
+const LEAD_BREAK = /^[^:：·・–-]*?\s*[:：·・–-]\s*/u;
+
+function commonLead(names: string[]): string {
+  if (names.length < 2) return "";
+  let shared = names[0];
+  for (const name of names.slice(1)) {
+    let at = 0;
+    while (at < shared.length && at < name.length && shared[at] === name[at]) at += 1;
+    shared = shared.slice(0, at);
+  }
+  return LEAD_BREAK.exec(shared)?.[0] ?? "";
 }
 
 function isLocalized(cell: DataCell): cell is Localized {
@@ -151,10 +164,11 @@ export default async function StarseaVoyagePage() {
         companions: helpers(english(row.kind)),
       })),
     }));
-  const encounters: VoyageEncounter[] = (
-    islets?.sections.find((section) => section.id === "encounters")?.rows ?? []
-  ).map((row) => ({
-    name: read(row.islet),
+  const encounterRows =
+    islets?.sections.find((section) => section.id === "encounters")?.rows ?? [];
+  const sharedPrefix = commonLead(encounterRows.map((row) => read(row.islet)));
+  const encounters: VoyageEncounter[] = encounterRows.map((row) => ({
+    name: read(row.islet).slice(sharedPrefix.length),
     galaxy: read(row.galaxy),
     neighbors: list(row.neighbor).map(thing),
   }));
@@ -175,19 +189,15 @@ export default async function StarseaVoyagePage() {
               {t("nav.tools")}
             </Link>
           </p>
-          <div className="mt-1 flex items-center gap-2.5">
-            <SectionMark
-              tone="starsea"
-              icon={Compass}
-              className="size-8 sm:size-9"
-            />
-            <h1>{t("voyage.title")}</h1>
+          <div className="mt-1 flex flex-wrap items-center gap-2.5">
+            <TitleMark name="boat" />
+            <h1 className="min-w-0">{t("voyage.title")}</h1>
             <Tag>{t("toolsPage.items.voyage.label")}</Tag>
           </div>
-          <p className="mt-2 max-w-[68ch] text-small sm:text-base">
+          <p className="mt-2 max-w-measure text-small sm:text-base">
             {t("voyage.lead")}
           </p>
-          <p className="mt-2 max-w-[68ch] text-fine text-muted">
+          <p className="mt-2 max-w-measure text-fine text-muted">
             {t("voyage.note")}
           </p>
         </header>

@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Table2 } from "lucide-react";
-import { DataTableCard } from "@/app/components/data/DataTableCard";
-import { SectionMark } from "@/app/components/ui";
+import { DataTableIndex } from "@/app/components/data/DataTableIndex";
+import type { LeafTone } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
-import { listDataTables, type DataTableSummary } from "@/lib/data-tables";
+import { localize } from "@/lib/localize";
+import { isRetitled, listDataTables, type DataTableSummary } from "@/lib/data-tables";
 import { pageMetadata } from "@/lib/seo";
 import { PageData } from "@/app/components/server/PageData";
+import { TitleMark } from "@/app/components/icons/ArtMark";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations();
@@ -82,6 +83,17 @@ const GROUPS = [
 
 type GroupId = (typeof GROUPS)[number]["id"] | "more";
 
+const GROUP_TONE: Record<GroupId, LeafTone> = {
+  neighbors: "neighbors",
+  creatures: "gallery",
+  farming: "recipes",
+  home: "furniture",
+  starsea: "starsea",
+  shops: "shops",
+  activities: "action",
+  more: "items",
+};
+
 function grouped(tables: DataTableSummary[]): { id: GroupId; tables: DataTableSummary[] }[] {
   const placed = new Set<string>();
   const groups: { id: GroupId; tables: DataTableSummary[] }[] = GROUPS.map((group) => {
@@ -111,12 +123,12 @@ export default async function DataIndexPage() {
         descriptionKey="data.lead"
         kind="CollectionPage"
       />
-      <div className="sheet section-starsea p-3.5 sm:p-[1.625rem]">
+      <div className="sheet p-3.5 sm:p-[1.625rem]">
         <div className="flex items-center gap-2.5">
-          <SectionMark tone="starsea" icon={Table2} className="size-8 sm:size-9" />
+          <TitleMark name="data" />
           <h1>{t("nav.data")}</h1>
         </div>
-        <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("data.lead")}</p>
+        <p className="mt-2 max-w-measure text-small sm:text-base">{t("data.lead")}</p>
         <p className="mt-2 text-small">
           <Link href="/systems" className="link">
             {t("systems.fromData")}
@@ -125,36 +137,26 @@ export default async function DataIndexPage() {
         {tables.length === 0 ? (
           <p className="mt-5 text-muted">{t("data.empty")}</p>
         ) : (
-          <>
-            <nav aria-label={t("data.sections")} className="mt-4 flex flex-wrap gap-1.5">
-              {groups.map((group) => (
-                <a
-                  key={group.id}
-                  href={`#${group.id}`}
-                  className="inline-flex min-h-8 items-center rounded-full border-2 border-line bg-chip px-3 text-fine font-extrabold hover:border-line-strong"
-                >
-                  {t(`data.groups.${group.id}`)}
-                  <span className="ml-1.5 text-muted tabular-nums">{group.tables.length}</span>
-                </a>
-              ))}
-            </nav>
-            {groups.map((group) => (
-              <section key={group.id} id={group.id} aria-labelledby={`${group.id}-title`} className="mt-6">
-                <h2 id={`${group.id}-title`}>{t(`data.groups.${group.id}`)}</h2>
-                <ul className="mt-2.5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-                  {group.tables.map((table) => (
-                    <li key={table.key}>
-                      <DataTableCard
-                        table={table}
-                        locale={locale}
-                        rows={t("data.rows", { count: table.rows })}
-                      />
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))}
-          </>
+          <DataTableIndex
+            words={{
+              sections: t("data.sections"),
+              filter: t("data.filterTables"),
+              placeholder: t("data.filterTablesPlaceholder"),
+              none: t("data.noTableMatch", { query: "{query}" }),
+              clear: t("data.clearFilter"),
+            }}
+            groups={groups.map((group) => ({
+              id: group.id,
+              title: t(`data.groups.${group.id}`),
+              tone: GROUP_TONE[group.id],
+              tables: group.tables.map((table) => ({
+                key: table.key,
+                title: isRetitled(table.key) ? t(`data.tableTitle.${table.key}`) : localize(table.title, locale),
+                intro: localize(table.intro, locale),
+                rows: t("data.rows", { count: table.rows }),
+              })),
+            }))}
+          />
         )}
       </div>
     </div>

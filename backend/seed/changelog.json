@@ -4,6 +4,13 @@
   "datasets": {
     "site-changes": [
       {
+        "date": "2026-12-15",
+        "title": {
+          "eng": "A warmer, cozier redesign: cream paper pages with drawn icons, a home page that opens on the current season, wiki pages that lead with the answer, calmer filters, a search results page, copy buttons for redeem codes, and easier reading in every language"
+        },
+        "href": "/"
+      },
+      {
         "date": "2026-12-14",
         "title": {
           "eng": "The Event clock now has a timeline of every current and upcoming event, with dates, rewards and countdowns"
@@ -69,13 +76,6 @@
       {
         "date": "2026-12-12",
         "title": {
-          "eng": "New NPCs category: meet the Galactic Bazaar hosts and the characters from Neighbor stories, from Aleo and Nimue to Kate and Kathy"
-        },
-        "href": "/neighbors?type=npc"
-      },
-      {
-        "date": "2026-12-12",
-        "title": {
           "eng": "Ask Trixie or Mobai who is good for bug catching, mining or any skill and they name the best Neighbors, with a link that opens the planner on that skill"
         },
         "href": "/tools/neighbor-planner"
@@ -111,13 +111,6 @@
       {
         "date": "2026-12-12",
         "title": {
-          "eng": "Ask Trixie or Mobai who to bring for bug catching, mining or any other skill and they answer from the Neighbor Planner"
-        },
-        "href": "/tools/neighbor-planner"
-      },
-      {
-        "date": "2026-12-12",
-        "title": {
           "eng": "Follow Miracle Parade on X, Instagram, TikTok and YouTube, linked at the bottom of every page"
         },
         "href": "/about"
@@ -135,13 +128,6 @@
           "eng": "Plan your neighbors with the new Neighbor Planner: skills, Bond talents and the best companions for each islet"
         },
         "href": "/data/neighbor-planner"
-      },
-      {
-        "date": "2026-12-12",
-        "title": {
-          "eng": "The logo in the header has white lettering so it reads on the dark bar"
-        },
-        "href": "/"
       },
       {
         "date": "2026-12-12",

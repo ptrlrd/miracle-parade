@@ -16,7 +16,7 @@ import type { Messages } from "@/i18n/messages";
 import { entityHref, type RouteSegment } from "@/lib/entity-links";
 import { ingredientClasses, typeWithClass } from "@/lib/creature-class";
 import { localize } from "@/lib/localize";
-import { artSource } from "@/lib/placeholder-art";
+import { artSource, type ArtSource } from "@/lib/placeholder-art";
 import {
   BANNER_STATUSES,
   BIOMES,
@@ -88,7 +88,9 @@ export type BrowseMessageKey =
   | "browse.growthRegrows"
   | "browse.pieceCount"
   | "browse.notCraftable"
-  | "browse.hours";
+  | "browse.hours"
+  | "browse.spentAt"
+  | "nav.starsea-call";
 export type Translator = (key: BrowseMessageKey, values?: Record<string, string | number>) => string;
 
 export type BrowseLabelKey = keyof Messages["browse"]["labels"];
@@ -116,6 +118,7 @@ export interface FieldDef<E> {
 export interface DirectoryDef<E extends Entity> {
   segment: RouteSegment;
   facets: FacetDef<E>[];
+  primary?: string[];
   fields: FieldDef<E>[];
   sortValues: Record<string, (entity: E, ctx: BrowseContext) => SortValue>;
   sorts: (Omit<BrowseSort, "label"> & { label: BrowseLabelKey })[];
@@ -127,10 +130,12 @@ export interface DirectoryDef<E extends Entity> {
   rarity?: (entity: E) => number | null | undefined;
   hours?: (entity: E) => HourRange[] | null;
   keywords?: (entity: E, ctx: BrowseContext) => string[];
+  art?: (entity: E, ctx: BrowseContext) => ArtSource;
 }
 
 export const UNKNOWN = "unknown";
 export const SPENT_AT = "Where you spend it";
+const POOL_SPEND = /^That pool's/;
 
 const GALLERY_TYPES = [...CRITTER_CATEGORIES, "crop", "forage"] as const;
 type GalleryType = (typeof GALLERY_TYPES)[number];
@@ -237,7 +242,7 @@ const neighbors: DirectoryDef<Neighbor> = {
       label: "galaxy",
       value: (n, ctx) => {
         const g = n.galaxy?.value ?? null;
-        return g === null ? NONE : tags(ctx.t(`galaxy.${g}`));
+        return g === null ? UNKNOWN_VALUE : tags(ctx.t(`galaxy.${g}`));
       },
     },
     {
@@ -263,7 +268,7 @@ const neighbors: DirectoryDef<Neighbor> = {
     facts: ["birthday", "loved", "liked", "disliked", "unlock"],
   },
   columns: [
-    { field: "galaxy", stack: true },
+    { field: "galaxy", stack: true, nowrap: true },
     { field: "birthday", sortField: "birthday" },
     { field: "loved", stack: true, glyph: "gift" },
     { field: "liked", stack: true, wideOnly: true },
@@ -340,6 +345,7 @@ export function galleryHours(e: GalleryEntity): HourRange[] | null {
 
 const gallery: DirectoryDef<GalleryEntity> = {
   segment: "gallery",
+  primary: ["type", "season"],
   facets: [
     {
       key: "type",
@@ -446,7 +452,7 @@ const gallery: DirectoryDef<GalleryEntity> = {
     { key: "rarity-desc", label: "sortRarityHigh", field: "rarity", dir: "desc" },
     { key: "rarity-asc", label: "sortRarityLow", field: "rarity", dir: "asc" },
   ],
-  plate: [{ left: ["seasons"], right: "price" }, { left: ["where", "growth"] }],
+  plate: [{ left: ["seasons"] }, { left: ["where", "growth"], right: "price" }],
   preview: {
     tags: ["type"],
     facts: ["price", "seasons", "hours", "weather", "where", "growth"],
@@ -494,6 +500,7 @@ export function furnitureTypeOptions(entities: readonly Furniture[], locale: Loc
 
 const furniture: DirectoryDef<Furniture> = {
   segment: "furniture",
+  primary: ["category", "craftable"],
   facets: [
     {
       key: "set",
@@ -539,7 +546,7 @@ const furniture: DirectoryDef<Furniture> = {
     {
       key: "set",
       label: "set",
-      value: (f) => (f.setTheme.value === null ? UNKNOWN_VALUE : tags(f.setTheme.value)),
+      value: (f) => (f.setTheme.value === null ? NONE : tags(f.setTheme.value)),
     },
     {
       key: "size",
@@ -620,6 +627,8 @@ const clothing: DirectoryDef<Clothing> = {
   keywords: (c, ctx) => [ctx.t(`clothingCategory.${c.category}`)],
 };
 
+const UNSELLABLE_ITEMS: ReadonlySet<string> = new Set(["tool", "story", "gift-box", "blueprint", "other"]);
+
 const items: DirectoryDef<Item> = {
   segment: "items",
   facets: [
@@ -637,7 +646,12 @@ const items: DirectoryDef<Item> = {
       label: "category",
       value: (i, ctx) => tags(ctx.t(`itemCategory.${i.category}`)),
     },
-    { key: "price", label: "sellPrice", value: (i, ctx) => priceField(i.sellPrice, ctx) },
+    {
+      key: "price",
+      label: "sellPrice",
+      value: (i, ctx) =>
+        i.sellPrice.value === null && UNSELLABLE_ITEMS.has(i.category) ? NONE : priceField(i.sellPrice, ctx),
+    },
     {
       key: "buy",
       label: "buyPrice",
@@ -787,7 +801,7 @@ const starsea: DirectoryDef<Planetoid> = {
     {
       key: "biome",
       label: "biome",
-      value: (p, ctx) => tags(ctx.t(`biome.${p.biome}`)),
+      value: (p, ctx) => (p.biome === "unknown" ? UNKNOWN_VALUE : tags(ctx.t(`biome.${p.biome}`))),
     },
     {
       key: "critters",
@@ -799,7 +813,12 @@ const starsea: DirectoryDef<Planetoid> = {
       label: "forage",
       value: (p, ctx) => text(formatNumber(countOnPlanetoid(p, "forage", ctx), ctx)),
     },
-    { key: "unlock", label: "unlock", value: (p, ctx) => localizedField(p.unlock, ctx) },
+    {
+      key: "unlock",
+      label: "unlock",
+      value: (p, ctx) =>
+        (p.extra ?? []).some((row) => row.label.eng === "Starting planet") ? NONE : localizedField(p.unlock, ctx),
+    },
     {
       key: "critterList",
       label: "critters",
@@ -840,7 +859,9 @@ const currencies: DirectoryDef<Currency> = {
       label: "where",
       value: (c, ctx) => {
         const row = c.extra?.find((detail) => detail.label.eng === SPENT_AT);
-        return row ? text(localize(row.value, ctx.locale)) : NONE;
+        if (!row) return NONE;
+        const place = POOL_SPEND.test(row.value.eng ?? "") ? ctx.t("nav.starsea-call") : localize(row.value, ctx.locale);
+        return text(ctx.t("browse.spentAt", { place }));
       },
     },
   ],
@@ -902,7 +923,7 @@ const banners: DirectoryDef<Banner> = {
       BANNER_STATUSES.indexOf(banner.status) * CATALOG_SPAN + banner.catalogNo,
   },
   sorts: [],
-  plate: [{ left: ["status"] }, { left: ["cost"] }],
+  plate: [{ left: ["cost"] }],
   preview: { tags: ["status"], facts: ["cost"] },
   columns: [
     { field: "status", stack: true },
@@ -915,8 +936,6 @@ const banners: DirectoryDef<Banner> = {
     ),
   ],
 };
-
-const PIECES_LISTED = 4;
 
 function setDirectory<E extends FurnitureSet | OutfitSet>(
   segment: "furniture-sets" | "outfit-sets",
@@ -933,7 +952,7 @@ function setDirectory<E extends FurnitureSet | OutfitSet>(
       {
         key: "pieces",
         label: "pieceList",
-        value: (set, ctx) => links(set.pieces.slice(0, PIECES_LISTED), ctx),
+        value: (set, ctx) => links(set.pieces, ctx),
       },
     ],
     sortValues: { pieces: (set) => set.pieces.length },
@@ -948,6 +967,10 @@ function setDirectory<E extends FurnitureSet | OutfitSet>(
       { field: "pieces", stack: true },
     ],
     keywords: (set, ctx) => set.pieces.map((ref) => localize(ctx.get(ref)?.name, ctx.locale)),
+    art: (set, ctx) => {
+      const icon = set.pieces.map((ref) => ctx.get(ref)?.icon).find(Boolean);
+      return icon ? { ...artSource(set), icon } : artSource(set);
+    },
   };
 }
 
@@ -994,7 +1017,7 @@ const islets: DirectoryDef<Islet> = {
   preview: { tags: ["type", "galaxy"], facts: ["critters", "unlock"] },
   columns: [
     { field: "type", stack: true },
-    { field: "galaxy", stack: true },
+    { field: "galaxy", stack: true, nowrap: true },
     { field: "unlock", stack: true },
     { field: "critters", sortField: "critters", align: "right" },
   ],
@@ -1066,7 +1089,7 @@ export function buildBrowseData<E extends Entity>(
       href: entityHref(entity),
       name,
       description,
-      art: artSource(entity),
+      art: def.art?.(entity, ctx) ?? artSource(entity),
       catalogNo: entity.catalogNo,
       ...(def.rarity ? { rarity: def.rarity(entity) } : {}),
       ...(hours ? { hours } : {}),
@@ -1095,6 +1118,7 @@ export function buildBrowseData<E extends Entity>(
     noun: ctx.t(`browse.directories.${def.segment}.noun`),
     searchPlaceholder: ctx.t(`browse.directories.${def.segment}.searchPlaceholder`),
     facets,
+    primary: def.primary ?? def.facets.slice(0, 2).map((facet) => facet.key),
     sorts: [
       { key: "catalog", label: label("sortCatalog"), field: "catalog", dir: "asc" },
       { key: "name", label: label("sortName"), field: "name", dir: "asc" },

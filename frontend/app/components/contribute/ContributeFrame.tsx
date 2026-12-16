@@ -87,7 +87,7 @@ export function ContributeFrame({
     body = <p className="text-muted">{t("loading")}</p>;
   } else if (account.status === "unavailable") {
     body = (
-      <div className="flex max-w-[68ch] flex-col items-start gap-3">
+      <div className="flex max-w-measure flex-col items-start gap-3">
         <h2>{t("unavailableTitle")}</h2>
         <p>{t("unavailableBody")}</p>
         <Button variant="secondary" onClick={() => void refreshAccount()}>
@@ -97,7 +97,7 @@ export function ContributeFrame({
     );
   } else if (account.status === "signedOut") {
     body = (
-      <div className="flex max-w-[68ch] flex-col items-start gap-3">
+      <div className="flex max-w-measure flex-col items-start gap-3">
         <p className="text-lead">{t("lead")}</p>
         <p>{t("signInLead")}</p>
         <SignInButton />
@@ -105,7 +105,7 @@ export function ContributeFrame({
     );
   } else if (!editor) {
     body = (
-      <div className="flex max-w-[68ch] flex-col items-start gap-3">
+      <div className="flex max-w-measure flex-col items-start gap-3">
         <AccountLine me={me!} />
         <Notice>{t("unavailableBody")}</Notice>
       </div>

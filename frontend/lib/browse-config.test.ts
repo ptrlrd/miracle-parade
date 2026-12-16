@@ -143,7 +143,7 @@ describe("set lists", () => {
     expect(config.layout).toBe("plates");
   });
 
-  it("shows the number of pieces and links the first few", () => {
+  it("shows the number of pieces and links every piece", () => {
     const large = items.find((item) => item.slug === "large");
     expect(large?.fields.count).toEqual({ type: "text", text: "browse.pieceCount:6" });
     const listed = large?.fields.pieces;
@@ -152,6 +152,8 @@ describe("set lists", () => {
       "/furniture/large-2",
       "/furniture/large-3",
       "/furniture/large-4",
+      "/furniture/large-5",
+      "/furniture/large-6",
     ]);
   });
 });
@@ -256,12 +258,14 @@ describe("item list", () => {
   });
 
   it("shows the category, the sell price and a shop price only when one is known", () => {
+    const seeds = buildBrowseData(DIRECTORIES.items, [item("seeds", "farming", null, null)], ctx).items[0];
+    expect(seeds.fields.price).toEqual({ type: "unknown" });
     const spade = items.find((entry) => entry.slug === "spade");
     expect(spade?.fields.category).toEqual({ type: "tags", tags: ["itemCategory.tool"] });
     expect(spade?.fields.price).toEqual({ type: "text", text: "150", glyph: "price" });
     expect(spade?.fields.buy).toEqual({ type: "text", text: "600", glyph: "price" });
     const crate = items.find((entry) => entry.slug === "crate");
-    expect(crate?.fields.price).toEqual({ type: "unknown" });
+    expect(crate?.fields.price).toEqual({ type: "none" });
     expect(crate?.fields.buy).toEqual({ type: "none" });
   });
 });

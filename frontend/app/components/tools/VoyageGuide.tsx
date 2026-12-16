@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import {
   Anchor,
   Bug,
@@ -13,8 +13,17 @@ import {
   Waves,
   type LucideIcon,
 } from "lucide-react";
-import { useTranslations } from "next-intl";
-import { IconTile, TextInput } from "@/app/components/ui";
+import { useFormatter, useTranslations } from "next-intl";
+import {
+  Button,
+  EmptyState,
+  IconTile,
+  LeafHeading,
+  ScrollFade,
+  Segmented,
+  TextInput,
+  chipClasses,
+} from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import type { ArtSource } from "@/lib/placeholder-art";
@@ -87,15 +96,6 @@ const SPOTS: [number, number][] = [
   [68, 73],
 ];
 
-function chip(active: boolean): string {
-  return cn(
-    "inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border-2 px-3 text-fine font-extrabold transition-colors duration-150",
-    active
-      ? "border-ink bg-ink text-paper"
-      : "border-line bg-chip text-ink hover:border-line-strong",
-  );
-}
-
 function Name({ thing }: { thing: VoyageThing }) {
   return thing.href ? (
     <Link href={thing.href} className="link">
@@ -153,79 +153,126 @@ function Part({
   );
 }
 
-function Islet({ islet }: { islet: VoyageIslet }) {
+
+function Islet({
+  islet,
+  sharedWith,
+  layout,
+}: {
+  islet: VoyageIslet;
+  sharedWith: string[];
+  layout: "side" | "row";
+}) {
   const t = useTranslations("voyage");
+  const format = useFormatter();
+  const row = layout === "row";
+  const picture = VOYAGE_ART_URL && islet.id !== null;
   return (
-    <li className="flex flex-col gap-3 border-b-2 border-dashed border-line py-4 first:pt-0 last:border-b-0">
-      {VOYAGE_ART_URL && islet.id !== null && (
+    <article
+      className={cn(
+        "flex flex-col gap-3",
+        row && picture && "md:grid md:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] md:items-start md:gap-5",
+      )}
+    >
+      {picture && (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={`${VOYAGE_ART_URL}/islet-${islet.id}.webp`}
           alt={islet.name}
           loading="lazy"
-          className="aspect-video w-full max-w-xl rounded-[1.25rem] object-cover"
+          className={cn(
+            "aspect-video w-full rounded-[1.25rem] object-cover",
+            row ? "max-w-xl" : "max-h-48",
+          )}
         />
       )}
-      <div>
-        <h3 className="font-display text-subhead font-extrabold">
-          {islet.name}
-        </h3>
-        <p className="text-small text-muted">
-          {islet.kind} · {islet.unlock}
-        </p>
+      <div className="flex min-w-0 flex-col gap-3">
+        <div>
+          <h3 className="font-display text-subhead font-extrabold">{islet.name}</h3>
+          <p className="text-small text-muted">
+            {islet.kind} · {islet.unlock}
+          </p>
+        </div>
+        {islet.tiers.length > 0 && (
+          <Part label={t("tiers")}>
+            <Tiers tiers={islet.tiers} />
+          </Part>
+        )}
+        {islet.creatures.length > 0 && (
+          <Part label={t("creatures")}>
+            <ul
+              className={cn(
+                "grid grid-cols-5 gap-x-1.5 gap-y-2.5",
+                row ? "sm:grid-cols-8 lg:grid-cols-10" : "sm:grid-cols-8 lg:grid-cols-5",
+              )}
+            >
+              {islet.creatures.map((creature) => (
+                <li
+                  key={creature.name}
+                  className="min-w-0 text-center text-micro leading-[1.15] font-bold"
+                >
+                  <IconTile entity={creature.art} size="fill" className="mb-1" />
+                  <span className="line-clamp-2 break-words">
+                    <Name thing={creature} />
+                  </span>
+                </li>
+              ))}
+            </ul>
+            {sharedWith.length > 0 && (
+              <p className="mt-1.5 text-fine text-muted">
+                {t("sameCreatures", { islets: format.list(sharedWith, { type: "conjunction" }) })}
+              </p>
+            )}
+          </Part>
+        )}
+        {islet.specialties.length > 0 && (
+          <Part label={t("specialties")}>
+            <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-small font-bold">
+              {islet.specialties.map((item) => (
+                <li key={item.name} className="inline-flex items-center gap-1.5">
+                  {item.art && <IconTile entity={item.art} size="xs" />}
+                  <Name thing={item} />
+                </li>
+              ))}
+            </ul>
+          </Part>
+        )}
+        {islet.companions.length > 0 && (
+          <Part label={t("companions", { skill: islet.skill })}>
+            <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-small font-bold">
+              {islet.companions.map((neighbor) => (
+                <li key={neighbor.name} className="inline-flex items-center gap-1.5">
+                  {neighbor.art && <IconTile entity={neighbor.art} size="xs" />}
+                  <Name thing={neighbor} />
+                  <span className="font-normal text-muted">{neighbor.level}</span>
+                </li>
+              ))}
+            </ul>
+          </Part>
+        )}
       </div>
-      {islet.tiers.length > 0 && (
-        <Part label={t("tiers")}>
-          <Tiers tiers={islet.tiers} />
-        </Part>
-      )}
-      {islet.creatures.length > 0 && (
-        <Part label={t("creatures")}>
-          <ul className="grid grid-cols-5 gap-x-1.5 gap-y-2.5 sm:grid-cols-8 lg:grid-cols-12">
-            {islet.creatures.map((creature) => (
-              <li
-                key={creature.name}
-                className="min-w-0 text-center text-micro leading-[1.15] font-bold"
-              >
-                <IconTile entity={creature.art} size="fill" className="mb-1" />
-                <span className="line-clamp-2 break-words">
-                  <Name thing={creature} />
-                </span>
-              </li>
-            ))}
-          </ul>
-        </Part>
-      )}
-      {islet.specialties.length > 0 && (
-        <Part label={t("specialties")}>
-          <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-small font-bold">
-            {islet.specialties.map((item) => (
-              <li key={item.name} className="inline-flex items-center gap-1.5">
-                {item.art && <IconTile entity={item.art} size="xs" />}
-                <Name thing={item} />
-              </li>
-            ))}
-          </ul>
-        </Part>
-      )}
-      {islet.companions.length > 0 && (
-        <Part label={t("companions", { skill: islet.skill })}>
-          <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-small font-bold">
-            {islet.companions.map((neighbor) => (
-              <li
-                key={neighbor.name}
-                className="inline-flex items-center gap-1.5"
-              >
-                {neighbor.art && <IconTile entity={neighbor.art} size="xs" />}
-                <Name thing={neighbor} />
-                <span className="font-normal text-muted">{neighbor.level}</span>
-              </li>
-            ))}
-          </ul>
-        </Part>
-      )}
-    </li>
+    </article>
   );
+}
+
+const SEA =
+  "relative w-full overflow-hidden rounded-[1.5rem] bg-[radial-gradient(ellipse_at_50%_45%,var(--night-sea-mid),var(--night-sea)_75%)]";
+
+function Stars() {
+  return Array.from({ length: 40 }, (_, at) => (
+    <span
+      key={at}
+      aria-hidden
+      className={cn(
+        "absolute rounded-full bg-night-sea-ink/50",
+        at % 5 === 0 ? "size-[3px]" : "size-[2px]",
+      )}
+      style={{
+        left: `${(at * 37 + 11) % 100}%`,
+        top: `${(at * 53 + 7) % 100}%`,
+      }}
+    />
+  ));
 }
 
 function Chart({
@@ -243,40 +290,24 @@ function Chart({
 }) {
   const spots = islets.map((_, at) => SPOTS[at % SPOTS.length]);
   return (
-    <div
-      role="group"
-      aria-label={label}
-      className="relative aspect-[4/5] w-full overflow-hidden rounded-[1.5rem] bg-[radial-gradient(ellipse_at_30%_20%,var(--ground-mid),var(--ground)_70%)] sm:aspect-[16/9]"
-    >
+    <div role="group" aria-label={label} className={cn(SEA, "aspect-[4/5] sm:aspect-[16/9]")}>
       <svg
         aria-hidden
         viewBox="0 0 100 100"
         preserveAspectRatio="none"
-        className="absolute inset-0 size-full"
+        className="absolute inset-0 size-full text-night-sea-muted"
       >
         <polyline
           points={spots.map(([x, y]) => `${x},${y + 4}`).join(" ")}
           fill="none"
-          stroke="rgb(255 255 255 / 0.28)"
+          stroke="currentColor"
+          strokeOpacity="0.35"
           strokeWidth="1.5"
           strokeDasharray="5 6"
           vectorEffect="non-scaling-stroke"
         />
       </svg>
-      {Array.from({ length: 40 }, (_, at) => (
-        <span
-          key={at}
-          aria-hidden
-          className={cn(
-            "absolute rounded-full bg-snow/60",
-            at % 5 === 0 ? "size-[3px]" : "size-[2px]",
-          )}
-          style={{
-            left: `${(at * 37 + 11) % 100}%`,
-            top: `${(at * 53 + 7) % 100}%`,
-          }}
-        />
-      ))}
+      <Stars />
       {islets.map((islet, at) => {
         const [x, y] = spots[at];
         const Glyph = KIND_ICON[islet.kindKey] ?? Gem;
@@ -296,19 +327,15 @@ function Chart({
             <span
               className={cn(
                 "flex size-10 items-center justify-center rounded-full border-[3px] text-ink transition-transform duration-150 group-hover/spot:-translate-y-0.5 sm:size-12",
-                active ? "border-snow bg-highlight" : "border-snow/70 bg-paper",
+                active ? "border-night-sea-ink bg-highlight" : "border-night-sea-ink/70 bg-paper",
               )}
             >
-              <Glyph
-                aria-hidden
-                className="size-5 sm:size-6"
-                strokeWidth={2.2}
-              />
+              <Glyph aria-hidden className="size-5 sm:size-6" strokeWidth={2.2} />
             </span>
             <span
               className={cn(
-                "line-clamp-2 rounded-md px-1 text-micro leading-[1.15] font-extrabold text-snow",
-                active && "bg-snow/15",
+                "line-clamp-2 rounded-md px-1 text-micro leading-[1.15] font-extrabold text-night-sea-ink",
+                active && "bg-night-sea-ink/15",
               )}
             >
               {islet.name}
@@ -336,29 +363,9 @@ function ZoneMap({
   note: string;
 }) {
   return (
-    <div
-      role="group"
-      aria-label={zone.title}
-      className="relative w-full overflow-hidden rounded-[1.5rem] bg-[radial-gradient(ellipse_at_50%_45%,var(--ground-mid),var(--ground)_75%)] p-[4%]"
-    >
-      {Array.from({ length: 40 }, (_, at) => (
-        <span
-          key={at}
-          aria-hidden
-          className={cn(
-            "absolute rounded-full bg-snow/50",
-            at % 5 === 0 ? "size-[3px]" : "size-[2px]",
-          )}
-          style={{
-            left: `${(at * 37 + 11) % 100}%`,
-            top: `${(at * 53 + 7) % 100}%`,
-          }}
-        />
-      ))}
-      <div
-        className="relative mx-auto w-full max-w-[46rem]"
-        style={{ aspectRatio: zone.map.ratio }}
-      >
+    <div role="group" aria-label={zone.title} className={cn(SEA, "p-[4%]")}>
+      <Stars />
+      <div className="relative mx-auto w-full max-w-[46rem]" style={{ aspectRatio: zone.map.ratio }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={`${VOYAGE_ART_URL}/map-${zone.map.name}.webp`}
@@ -371,7 +378,7 @@ function ZoneMap({
             left: `${zone.map.station[0] * 100}%`,
             top: `${zone.map.station[1] * 100}%`,
           }}
-          className="absolute flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-highlight text-highlight-ink ring-[3px] ring-snow/80 sm:size-9"
+          className="absolute flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-highlight text-highlight-ink ring-[3px] ring-night-sea-ink/80 sm:size-9"
         >
           <Anchor className="size-[60%]" strokeWidth={2.4} />
         </span>
@@ -394,7 +401,7 @@ function ZoneMap({
               <span
                 className={cn(
                   "flex size-9 items-center justify-center rounded-full transition-transform duration-150 group-hover/spot:-translate-y-0.5 sm:size-11",
-                  active && "bg-highlight ring-[3px] ring-snow",
+                  active && "bg-highlight ring-[3px] ring-night-sea-ink",
                 )}
               >
                 {islet.icon ? (
@@ -402,19 +409,37 @@ function ZoneMap({
                   <img
                     src={`${VOYAGE_ART_URL}/${islet.icon}.png`}
                     alt=""
-                    className="size-[82%] object-contain drop-shadow-[0_1px_2px_var(--ground)]"
+                    className="size-[82%] object-contain drop-shadow-[0_1px_2px_var(--night-sea)]"
                   />
                 ) : null}
               </span>
-              <span className="line-clamp-2 px-0.5 font-display text-fine leading-[1.1] font-extrabold text-snow [text-shadow:0_1px_3px_var(--ground),0_0_8px_var(--ground)] sm:text-small">
+              <span className="line-clamp-2 px-0.5 font-display text-fine leading-[1.1] font-extrabold text-night-sea-ink [text-shadow:0_1px_3px_var(--night-sea),0_0_8px_var(--night-sea)] sm:text-small">
                 {islet.name.replace(/ Islet$/, "")}
               </span>
             </button>
           );
         })}
       </div>
-      <p className="relative mt-2 text-fine font-bold text-snow/80">{note}</p>
+      <p className="relative mt-2 text-fine font-bold text-night-sea-muted">{note}</p>
     </div>
+  );
+}
+
+const WIDE = "(min-width: 64rem)";
+
+function sameCreatures(islets: VoyageIslet[]): Map<string, string[]> {
+  const byList = new Map<string, string[]>();
+  const keyOf = (islet: VoyageIslet) => islet.creatures.map((creature) => creature.name).join("|");
+  for (const islet of islets) {
+    if (islet.creatures.length === 0) continue;
+    const key = keyOf(islet);
+    byList.set(key, [...(byList.get(key) ?? []), islet.name]);
+  }
+  return new Map(
+    islets.map((islet) => [
+      islet.name,
+      (byList.get(keyOf(islet)) ?? []).filter((name) => name !== islet.name),
+    ]),
   );
 }
 
@@ -426,16 +451,16 @@ export function VoyageGuide({
   encounters: VoyageEncounter[];
 }) {
   const t = useTranslations("voyage");
+  const tb = useTranslations("blueprints");
   const [zoneId, setZoneId] = useState(zones[0].id);
   const [kind, setKind] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [view, setView] = useState<"chart" | "list">("chart");
   const [picked, setPicked] = useState<string | null>(null);
+  const detail = useRef<HTMLDivElement>(null);
   const zone = zones.find((entry) => entry.id === zoneId) ?? zones[0];
-  const kinds = useMemo(
-    () => [...new Set(zone.islets.map((islet) => islet.kind))],
-    [zone],
-  );
+  const kinds = useMemo(() => [...new Set(zone.islets.map((islet) => islet.kind))], [zone]);
+  const shared = useMemo(() => sameCreatures(zone.islets), [zone]);
   const needle = query.trim().toLowerCase();
   const shown = zone.islets.filter(
     (islet) =>
@@ -446,153 +471,176 @@ export function VoyageGuide({
           thing.name.toLowerCase().includes(needle),
         )),
   );
+  const chosen = shown.find((islet) => islet.name === picked) ?? shown[0] ?? null;
+  const hasMap = Boolean(VOYAGE_ART_URL && zone.map);
 
-  const chosen =
-    zone.islets.find((islet) => islet.name === picked) ?? shown[0] ?? null;
+  function clearFilters() {
+    setQuery("");
+    setKind(null);
+  }
+
+  function pick(name: string) {
+    setPicked(name);
+    if (window.matchMedia(WIDE).matches) return;
+    window.requestAnimationFrame(() => {
+      const box = detail.current?.getBoundingClientRect();
+      if (!box || box.top < window.innerHeight * 0.6) return;
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollBy({ top: box.top - window.innerHeight * 0.3, behavior: still ? "auto" : "smooth" });
+    });
+  }
+
+  const viewSwitch = (className: string) => (
+    <Segmented
+      legend={t("viewLabel")}
+      value={view}
+      onChange={setView}
+      options={(["chart", "list"] as const).map((entry) => ({
+        value: entry,
+        label: t(entry === "chart" && VOYAGE_ART_URL ? "view.map" : `view.${entry}`),
+      }))}
+      className={className}
+    />
+  );
+
+  const noMatch = (
+    <EmptyState
+      mark="boat"
+      role="status"
+      action={
+        <Button variant="secondary" size="compact" onClick={clearFilters}>
+          {tb("clearFilters")}
+        </Button>
+      }
+    >
+      {t("noMatch")}
+    </EmptyState>
+  );
 
   return (
     <div className="flex flex-col gap-4">
-      <div
-        role="tablist"
-        aria-label={t("zones")}
-        className="flex flex-wrap gap-1.5"
-      >
-        {zones.map((entry) => (
-          <button
-            key={entry.id}
-            type="button"
-            role="tab"
-            aria-selected={entry.id === zone.id}
-            onClick={() => {
-              setZoneId(entry.id);
-              setKind(null);
-            }}
-            className={chip(entry.id === zone.id)}
-          >
-            {entry.title}
-            <span className="tabular-nums opacity-75">
-              {entry.islets.length}
-            </span>
-          </button>
-        ))}
+      <div className="flex items-center justify-between gap-3">
+        <Segmented
+          legend={t("zones")}
+          value={zone.id}
+          onChange={(next) => {
+            setZoneId(next);
+            setKind(null);
+            setPicked(null);
+          }}
+          options={zones.map((entry) => ({
+            value: entry.id,
+            label: (
+              <>
+                {entry.title} <span className="tabular-nums opacity-75">{entry.islets.length}</span>
+              </>
+            ),
+          }))}
+          className="flex-1 sm:max-w-[40rem]"
+        />
+        {viewSwitch("flex-none max-sm:hidden")}
       </div>
 
-      <div className="flex flex-wrap items-center gap-1.5">
+      <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
         <TextInput
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder={t("filter")}
           aria-label={t("filter")}
-          className="mr-1.5 max-w-64"
+          className="w-full sm:w-80"
         />
-        <button
-          type="button"
-          aria-pressed={kind === null}
-          onClick={() => setKind(null)}
-          className={chip(kind === null)}
-        >
-          {t("allKinds")}
-        </button>
-        {kinds.map((entry) => (
-          <button
-            key={entry}
-            type="button"
-            aria-pressed={kind === entry}
-            onClick={() => setKind(kind === entry ? null : entry)}
-            className={chip(kind === entry)}
-          >
-            {entry}
-          </button>
-        ))}
+        <ScrollFade className="-mx-3.5 min-w-0 overflow-x-auto px-3.5 [scrollbar-width:none] sm:mx-0 sm:flex-1 sm:overflow-visible sm:px-0">
+          <div role="group" aria-label={t("kinds")} className="flex w-max gap-1.5 sm:w-auto sm:flex-wrap">
+            <button
+              type="button"
+              aria-pressed={kind === null}
+              onClick={() => setKind(null)}
+              className={chipClasses({ pressed: kind === null, touch: true })}
+            >
+              {t("allKinds")}
+            </button>
+            {kinds.map((entry) => (
+              <button
+                key={entry}
+                type="button"
+                aria-pressed={kind === entry}
+                onClick={() => setKind(kind === entry ? null : entry)}
+                className={chipClasses({ pressed: kind === entry, touch: true })}
+              >
+                {entry}
+              </button>
+            ))}
+          </div>
+        </ScrollFade>
       </div>
 
-      <div className="flex gap-1.5">
-        {(["chart", "list"] as const).map((entry) => (
-          <button
-            key={entry}
-            type="button"
-            aria-pressed={view === entry}
-            onClick={() => setView(entry)}
-            className={chip(view === entry)}
-          >
-            {t(
-              entry === "chart" && VOYAGE_ART_URL
-                ? "view.map"
-                : `view.${entry}`,
-            )}
-          </button>
-        ))}
-      </div>
+      {viewSwitch("self-start sm:hidden")}
 
       {view === "chart" ? (
-        <>
-          {VOYAGE_ART_URL && zone.map ? (
-            <ZoneMap
-              zone={{ ...zone, map: zone.map }}
-              note={t("schematic")}
-              dimmed={(islet) => !shown.includes(islet)}
-              picked={chosen?.name ?? null}
-              onPick={setPicked}
-            />
-          ) : (
-            <Chart
-              islets={zone.islets}
-              dimmed={(islet) => !shown.includes(islet)}
-              picked={chosen?.name ?? null}
-              onPick={setPicked}
-              label={zone.title}
-            />
-          )}
-          {!(VOYAGE_ART_URL && zone.map) && (
-            <p className="text-fine text-muted">{t("chartNote")}</p>
-          )}
-          {chosen && (
-            <ul>
-              <Islet islet={chosen} />
-            </ul>
-          )}
-        </>
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
+          <div className="flex min-w-0 flex-col gap-2">
+            {hasMap && zone.map ? (
+              <ZoneMap
+                zone={{ ...zone, map: zone.map }}
+                note={t("schematic")}
+                dimmed={(islet) => !shown.includes(islet)}
+                picked={chosen?.name ?? null}
+                onPick={pick}
+              />
+            ) : (
+              <Chart
+                islets={zone.islets}
+                dimmed={(islet) => !shown.includes(islet)}
+                picked={chosen?.name ?? null}
+                onPick={pick}
+                label={zone.title}
+              />
+            )}
+            {!hasMap && <p className="text-fine text-muted">{t("chartNote")}</p>}
+          </div>
+          <div
+            ref={detail}
+            className="min-w-0 lg:sticky lg:top-[calc(var(--spacing-header)+1rem)] lg:max-h-[calc(100dvh-var(--spacing-header)-2rem)] lg:overflow-y-auto lg:overscroll-contain lg:rounded-ctl lg:bg-panel lg:p-3.5"
+          >
+            {chosen ? (
+              <Islet islet={chosen} sharedWith={shared.get(chosen.name) ?? []} layout="side" />
+            ) : (
+              noMatch
+            )}
+          </div>
+        </div>
       ) : shown.length === 0 ? (
-        <p className="text-muted">{t("noMatch")}</p>
+        noMatch
       ) : (
         <ul>
           {shown.map((islet) => (
-            <Islet key={islet.name} islet={islet} />
+            <li
+              key={islet.name}
+              className="border-b-2 border-dashed border-line py-4 first:pt-0 last:border-b-0"
+            >
+              <Islet islet={islet} sharedWith={shared.get(islet.name) ?? []} layout="row" />
+            </li>
           ))}
         </ul>
       )}
 
       {encounters.length > 0 && (
-        <section
-          aria-labelledby="voyage-encounters"
-          className="border-t-[3px] border-dotted border-line pt-4"
-        >
-          <h2 id="voyage-encounters">{t("encounters")}</h2>
-          <p className="mt-1 max-w-[68ch] text-small text-muted">
-            {t("encountersLead")}
-          </p>
+        <section aria-labelledby="voyage-encounters" className="pt-2">
+          <LeafHeading id="voyage-encounters" title={t("encounters")} tone="starsea" />
+          <p className="max-w-measure text-small text-muted">{t("encountersLead")}</p>
           <ul className="mt-2.5 grid gap-x-6 sm:grid-cols-2">
             {encounters.map((encounter) => (
               <li
                 key={encounter.name}
                 className="flex flex-wrap items-center gap-x-2.5 gap-y-1 border-b-2 border-dashed border-line py-2"
               >
-                <span className="font-display font-extrabold">
-                  {encounter.name}
-                </span>
-                <span className="text-small text-muted">
-                  {encounter.galaxy}
-                </span>
+                <span className="font-display font-extrabold">{encounter.name}</span>
+                <span className="text-small text-muted">{encounter.galaxy}</span>
                 <span className="ml-auto inline-flex items-center gap-1.5 text-small font-bold">
                   {encounter.neighbors.map((neighbor) => (
-                    <span
-                      key={neighbor.name}
-                      className="inline-flex items-center gap-1.5"
-                    >
-                      {neighbor.art && (
-                        <IconTile entity={neighbor.art} size="xs" />
-                      )}
+                    <span key={neighbor.name} className="inline-flex items-center gap-1.5">
+                      {neighbor.art && <IconTile entity={neighbor.art} size="xs" />}
                       <Name thing={neighbor} />
                     </span>
                   ))}

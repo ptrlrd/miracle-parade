@@ -25,13 +25,21 @@
     "marketLead": "The crops featured in each market window.",
     "when": "When",
     "crops": "Featured crops",
-    "noDates": "Season and market dates are not loaded on sample data."
+    "noDates": "Season and market dates are not loaded on sample data.",
+    "now": "Now",
+    "pastWindows": "{count, plural, one {# past window} other {# past windows}}",
+    "noneLimited": "No creatures are limited to this season.",
+    "showAll": "Show all {count}",
+    "showFewer": "Show fewer",
+    "birthdayToday": "Today",
+    "nextBirthday": "Next"
   },
   "planet": {
     "setMine": "This is my planet",
     "isMine": "My planet",
     "showMine": "Show only what is found on {name}",
-    "pick": "Tell the wiki which planet you chose and it can show only what is found there:"
+    "pick": "{planets} are home planets, and some creatures live on only one of them. Which one is yours?",
+    "hideNote": "Hide this note"
   },
   "account": {
     "admin": {
@@ -163,10 +171,9 @@
     "progressPercent": "{percent}%",
     "tabsLabel": "Account sections",
     "tabs": {
+      "profile": "Profile",
       "collection": "Collection",
-      "planet": "My planet",
-      "character": "My character",
-      "account": "Account",
+      "settings": "Settings",
       "admin": "Site stats",
       "market": "Market",
       "trixie-log": "Trixie",
@@ -244,10 +251,10 @@
       "stickersFailed": "Could not load the emoji counts.",
       "range": "Period",
       "ranges": {
+        "0": "All time",
         "1": "Today",
         "7": "7 days",
-        "30": "30 days",
-        "0": "All time"
+        "30": "30 days"
       },
       "loading": "Loading the log…",
       "failed": "The log could not be loaded.",
@@ -362,6 +369,31 @@
       "recent": "Latest answers",
       "rating": "{rating}/10",
       "version": "version {version}"
+    },
+    "trackPromptTitle": "Sign in to keep track",
+    "trackPromptBody": "Found marks and your planet are saved to your account, so they follow you to every device.",
+    "notNow": "Not now",
+    "loading": "Opening your account…",
+    "adminLink": "Admin",
+    "settings": {
+      "preferences": "Preferences",
+      "signInGroup": "Sign-in",
+      "privacyGroup": "Data and privacy",
+      "languageLead": "The language the site uses on every page.",
+      "themeLead": "Kept in this browser. Until you pick one, the site follows your device.",
+      "accountTitle": "Discord account",
+      "signOutLead": "Signs you out in this browser. Everything you saved stays with your account.",
+      "dataTitle": "What we keep",
+      "privacyLink": "Read the privacy page",
+      "removalLink": "Ask on Discord"
+    },
+    "adminPage": {
+      "title": "Admin",
+      "lead": "Site numbers, reports and logs. Only admins can open this page.",
+      "tabsLabel": "Admin sections",
+      "notAdmin": "This page is for admins only. Everything else is on your account page.",
+      "signIn": "Sign in with an admin account to open this page.",
+      "back": "Back to your account"
     }
   },
   "news": {
@@ -383,7 +415,7 @@
       "view": "View on X"
     },
     "itemDescription": "{title}. Official Petit Planet announcement, with a link to the full post.",
-    "noSummary": "We have not written a summary of this announcement yet. The official post has the details."
+    "readFull": "Read the full announcement on the official site."
   },
   "nav": {
     "news": "News",
@@ -422,6 +454,9 @@
       "learn": "Learn",
       "updates": "Keep up",
       "community": "Community"
+    },
+    "tab": {
+      "gallery": "Gallery"
     }
   },
   "kinds": {
@@ -637,6 +672,8 @@
     "searchJump": "Jump to",
     "searchNoResults": "No matches for",
     "searchNoResultsHint": "Try a shorter word, or browse a category instead.",
+    "searchMore": "Show {count} more",
+    "searchMatches": "{count, plural, one {# match} other {# matches}}",
     "searchError": "Search is unavailable right now. Please try again.",
     "searchLoading": "Searching",
     "searchResultCount": "results",
@@ -656,11 +693,11 @@
     "changeColumnDate": "Date",
     "changePatch": "Patch {patch}",
     "searchHint": "Search",
-    "phoneReset": "Daily reset in {time}",
+    "phoneReset": "Daily reset in {hours} h {minutes} min",
     "phoneUser": "Signed in as {name}",
     "phoneContribute": "Contribute",
     "phoneAccount": "Your account",
-    "phoneSignIn": "Not signed in. Sign in",
+    "phoneSignIn": "Not signed in",
     "menuAbout": "About",
     "menuApi": "API",
     "menuKofi": "Ko-fi",
@@ -672,14 +709,22 @@
     "footerGuides": "Popular guides",
     "footerArbor": "Luca Arbor levels",
     "footerVignettes": "Vignettes",
-    "footerCodes": "Redeem codes"
+    "footerCodes": "Redeem codes",
+    "searchSeeAll": "See all results for “{query}”",
+    "searchSubmit": "Search",
+    "searchPageLead": "Search every neighbor, creature, piece of furniture, recipe and data table on the wiki.",
+    "searchPageEmpty": "Type a name to search the whole wiki.",
+    "searchPageCount": "{count, plural, one {# result} other {# results}} for “{query}”",
+    "searchMoreIn": "See every match in {section}"
   },
   "notFound": {
     "metaTitle": "Page not found",
     "title": "Lost among the stars",
     "body": "This page does not exist, or the entry has not been verified yet.",
     "home": "Back to home",
-    "search": "Search the wiki"
+    "search": "Search the wiki",
+    "waysOut": "Or try one of these",
+    "blueprints": "Back to the blueprint library"
   },
   "stubs": {
     "guides": {
@@ -735,12 +780,7 @@
     }
   },
   "home": {
-    "heroTitle": "Everything on your <em>Petit Planet</em>, in one place.",
     "heroLead": "The community wiki and database for Petit Planet. Neighbors, creatures, furniture, recipes and every planetoid in the Starsea.",
-    "statArticles": "{count, plural, one {<n>#</n> article} other {<n>#</n> articles}}",
-    "statNeighbors": "{count, plural, one {<n>#</n> neighbor} other {<n>#</n> neighbors}}",
-    "statGallery": "{count, plural, one {<n>#</n> gallery entry} other {<n>#</n> gallery entries}}",
-    "statPlanetoids": "{count, plural, one {<n>#</n> planetoid} other {<n>#</n> planetoids}}",
     "todayTitle": "Today on your planet",
     "todayLead": "Pick your planet's season, weather and time to see what is out. Your choices stay on this device.",
     "cardSwitch": "Card view",
@@ -816,17 +856,20 @@
     "bannerSoon": "Ends within the hour",
     "bannerUntil": "until {date}",
     "helpStart": "Start contributing",
-    "seasonNow": "In season now:",
     "trustLine": "Every number comes from the released game, and players check and correct it.",
     "trustLink": "How the data is kept honest",
     "labelToday": "Today",
     "labelBrowse": "Browse",
-    "showAll": "Show all {count} categories",
-    "learnMore": "Learn more",
-    "marketMore": "See today's market",
     "peopleTabs": "Neighbors and NPCs",
-    "todayGo": "Show card {n} of {count}",
-    "showAllTools": "Show all {count} tools"
+    "heroSeason": "{season} is here on Petit Planet.",
+    "heroToday": "Today on Petit Planet.",
+    "onlyIn": "Only in {season, select, spring {spring} summer {summer} autumn {fall} other {winter}}",
+    "creatureCount": "{count, plural, one {# creature} other {# creatures}}",
+    "seasonGuide": "Season guide",
+    "labelMore": "Everything else",
+    "toolsAll": "All {count} tools",
+    "codesAll": "All {count} codes",
+    "codesCount": "{count, plural, one {# code} other {# codes}}"
   },
   "browse": {
     "searchLabel": "Filter by name",
@@ -837,6 +880,8 @@
     "viewList": "List",
     "filters": "Filters",
     "filtersTitle": "Filter results",
+    "moreFilters": "More filters",
+    "fewerFilters": "Fewer filters",
     "closeFilters": "Close filters",
     "clearAll": "Clear all",
     "clearGroup": "Clear",
@@ -844,7 +889,7 @@
     "searchChip": "Search",
     "remove": "Remove filter",
     "showResults": "Show results",
-    "emptyTitle": "Nothing matches yet",
+    "emptyTitle": "No matches",
     "emptyBody": "Try removing a filter or searching for something else.",
     "nameColumn": "Name",
     "sortedAscending": "sorted ascending",
@@ -872,14 +917,14 @@
         "searchPlaceholder": "Search neighbors"
       },
       "npcs": {
-        "noun": "npcs",
-        "intro": "The Galactic Bazaar hosts, shopkeepers and characters you meet in Neighbor stories: who they are and where to find them.",
+        "noun": "NPCs",
+        "intro": "The Galactic Bazaar hosts, shopkeepers and characters you meet in neighbor stories: who they are and where to find them.",
         "searchPlaceholder": "Search NPCs"
       },
       "gallery": {
         "noun": "entries",
         "intro": "Every fish, bug, animal, crop and forageable: where and when to find it and what it sells for.",
-        "searchPlaceholder": "Search the Omni Gallery"
+        "searchPlaceholder": "Search gallery"
       },
       "furniture": {
         "noun": "pieces",
@@ -992,7 +1037,10 @@
     "showMore": "Show more ({count} left)",
     "metaTitles": {
       "recipes": "All Recipes and Ingredients"
-    }
+    },
+    "andMore": "and {count} more",
+    "searchWiki": "Search the whole wiki for “{q}”",
+    "spentAt": "Spent at: {place}"
   },
   "detail": {
     "breadcrumb": "Breadcrumb",
@@ -1031,12 +1079,13 @@
     "time": "Time",
     "weather": "Weather",
     "learnedFrom": "Learned from",
+    "cookedIn": "Cooked in",
     "makes": "Makes",
-    "noSpawn": "No locations recorded yet.",
     "noMaterials": "No materials recorded yet.",
     "notCraftable": "No crafting recipe is recorded for this item yet.",
     "growIn": "Plant in",
     "lovedGifts": "Loved gifts",
+    "loves": "Loves",
     "likedGifts": "Liked gifts",
     "dislikedGifts": "Disliked gifts",
     "noGifts": "No gift preferences recorded yet.",
@@ -1054,6 +1103,8 @@
     "tabEdit": "Edit",
     "tabPlanned": "planned, not available yet",
     "contents": "Contents",
+    "extras": "More details",
+    "formula": "What goes into {name}",
     "availability": "Availability",
     "growing": "Growing",
     "crafting": "Crafting",
@@ -1068,8 +1119,8 @@
     "status": "Status",
     "featured": "Featured",
     "pieces": "Pieces",
-    "pieceCount": "Number of pieces",
-    "totalPrice": "Total shop price",
+    "pieceCount": "Pieces",
+    "totalPrice": "Set price",
     "holds": "What's inside",
     "related": "Related",
     "zone": "Zone",
@@ -1082,54 +1133,61 @@
     "onlyWeather": "Only in this weather: {weather}.",
     "anyWeatherNote": "It appears in any weather.",
     "lead": {
-      "critter": "The <b>{name}</b> is {type} in <i>Petit Planet</i>.",
-      "crop": "<b>{name}</b> is a crop in <i>Petit Planet</i>.",
-      "forage": "<b>{name}</b> is a forageable item in <i>Petit Planet</i>.",
-      "neighborPlain": "<b>{name}</b> is a neighbor in <i>Petit Planet</i>.",
-      "furniture": "The <b>{name}</b> is a piece of furniture in <i>Petit Planet</i>, in the {category} category.",
-      "clothing": "The <b>{name}</b> is a piece of clothing in <i>Petit Planet</i>, in the {category} category.",
-      "recipe": "<b>{name}</b> is a crafting recipe in <i>Petit Planet</i>.",
-      "dish": "<b>{name}</b> is a dish you can cook in <i>Petit Planet</i>.",
-      "planetoid": "<b>{name}</b> is a {biome} planetoid in the Starsea of <i>Petit Planet</i>.",
-      "planetoidPlain": "<b>{name}</b> is a place in the Starsea of <i>Petit Planet</i>.",
-      "currency": "<b>{name}</b> is a currency in <i>Petit Planet</i>.",
-      "shop": "<b>{name}</b> is a shop in <i>Petit Planet</i>.",
-      "banner": "<b>{name}</b> is a Starsea Call pool in <i>Petit Planet</i>.",
+      "critter": "<b>{name}</b> lives on <places></places>.",
+      "critterPlain": "<b>{name}</b> is {type} for your Omni Gallery.",
+      "forage": "Gather <b>{name}</b> on <places></places>.",
+      "foragePlain": "<b>{name}</b> is a forageable for your Omni Gallery.",
+      "crop": "<b>{name}</b> grows in any season.",
+      "cropSeasons": "Plant <b>{name}</b> in {seasons}.",
+      "neighbor": "<b>{name}</b> celebrates a birthday on {date}.",
+      "neighborPlain": "<b>{name}</b> is one of the neighbors who can move to your planet.",
+      "furniture": "<b>{name}</b> is a {category} piece for your home.",
+      "clothing": "<b>{name}</b> is {noun} for your wardrobe.",
+      "recipe": "<b>{name}</b> lets you craft <output></output>.",
+      "recipePlain": "<b>{name}</b> is a crafting recipe.",
+      "dish": "Cook <b>{name}</b> from {slots}.",
+      "dishIn": "Cook <b>{name}</b> in the {cookware} from {slots}.",
+      "dishPlain": "<b>{name}</b> is a dish you can cook.",
+      "planetoid": "<b>{name}</b> is a {biome} planetoid in the Starsea.",
+      "planetoidPlain": "<b>{name}</b> is a place in the Starsea.",
+      "currency": "<b>{name}</b> is one of the game's currencies.",
+      "shop": "You can buy things at <b>{name}</b>.",
+      "banner": "<b>{name}</b> is a Starsea Call pool.",
       "bannerTracker": "Count your calls with the <link>{tracker}</link>.",
-      "furniture-set": "<b>{name}</b> is a furniture set of {count, plural, one {# piece} other {# pieces}} in <i>Petit Planet</i>.",
-      "outfit-set": "<b>{name}</b> is an outfit set of {count, plural, one {# piece} other {# pieces}} in <i>Petit Planet</i>.",
+      "furniture-set": "The <b>{name}</b> set has {count, plural, one {# piece} other {# pieces}}.",
+      "outfit-set": "The <b>{name}</b> outfit set has {count, plural, one {# piece} other {# pieces}}.",
       "item": {
-        "tool": "The <b>{name}</b> is a tool in <i>Petit Planet</i>.",
-        "consumable": "The <b>{name}</b> is a consumable item in <i>Petit Planet</i>.",
-        "farming": "The <b>{name}</b> is a farming supply in <i>Petit Planet</i>.",
-        "gift-box": "The <b>{name}</b> is a gift box in <i>Petit Planet</i>.",
-        "blueprint": "The <b>{name}</b> is a party blueprint in <i>Petit Planet</i>.",
-        "story": "The <b>{name}</b> is a story item in <i>Petit Planet</i>, used in a quest.",
-        "other": "The <b>{name}</b> is an item in <i>Petit Planet</i>."
+        "tool": "<b>{name}</b> is a tool.",
+        "consumable": "<b>{name}</b> is a consumable item.",
+        "farming": "<b>{name}</b> is a farming supply.",
+        "gift-box": "<b>{name}</b> is a gift box.",
+        "blueprint": "<b>{name}</b> is a party blueprint.",
+        "story": "<b>{name}</b> is a story item used in a quest.",
+        "other": "<b>{name}</b> is an item."
       },
       "islet": {
-        "ore": "<b>{name}</b> is an ore islet in the Starsea of <i>Petit Planet</i>.",
-        "crop": "<b>{name}</b> is a crop islet in the Starsea of <i>Petit Planet</i>.",
-        "specialty": "<b>{name}</b> is a local specialty islet in the Starsea of <i>Petit Planet</i>.",
-        "saltwater-fish": "<b>{name}</b> is a saltwater fish islet in the Starsea of <i>Petit Planet</i>.",
-        "freshwater-fish": "<b>{name}</b> is a freshwater fish islet in the Starsea of <i>Petit Planet</i>.",
-        "mixed-fish": "<b>{name}</b> is a freshwater and saltwater fish islet in the Starsea of <i>Petit Planet</i>.",
-        "insect": "<b>{name}</b> is an insect islet in the Starsea of <i>Petit Planet</i>.",
-        "shore": "<b>{name}</b> is a shore-dweller islet in the Starsea of <i>Petit Planet</i>.",
-        "gameplay": "<b>{name}</b> is a gameplay islet in the Starsea of <i>Petit Planet</i>.",
-        "encounter": "<b>{name}</b> is an encounter islet in the Starsea of <i>Petit Planet</i>.",
-        "other": "<b>{name}</b> is an islet in the Starsea of <i>Petit Planet</i>."
+        "ore": "<b>{name}</b> is an ore islet in the Starsea.",
+        "crop": "<b>{name}</b> is a crop islet in the Starsea.",
+        "specialty": "<b>{name}</b> is a local specialty islet in the Starsea.",
+        "saltwater-fish": "<b>{name}</b> is a saltwater fish islet in the Starsea.",
+        "freshwater-fish": "<b>{name}</b> is a freshwater fish islet in the Starsea.",
+        "mixed-fish": "<b>{name}</b> is a freshwater and saltwater fish islet in the Starsea.",
+        "insect": "<b>{name}</b> is an insect islet in the Starsea.",
+        "shore": "<b>{name}</b> is a shore-dweller islet in the Starsea.",
+        "gameplay": "<b>{name}</b> is a gameplay islet in the Starsea.",
+        "encounter": "<b>{name}</b> is an encounter islet in the Starsea.",
+        "other": "<b>{name}</b> is an islet in the Starsea."
       },
-      "isletEncounter": "<b>{name}</b> is an encounter islet in the Starsea of <i>Petit Planet</i>, where you meet <neighbor></neighbor>.",
+      "isletEncounter": "Meet <neighbor></neighbor> on <b>{name}</b>, an encounter islet in the Starsea.",
       "isletVoyage": "Plan a trip there with the <link>{tool}</link> guide.",
-      "foundOn": "It can be found on <places></places>.",
-      "sells": "It sells for {price}.",
-      "birthday": "Their birthday is {date}.",
-      "loves": "They love <gifts></gifts>.",
-      "plantIn": "It can be planted in {seasons}.",
-      "set": "It belongs to the {set} set.",
-      "makes": "It makes <output></output>.",
-      "lives": "{count, plural, one {# creature or forageable is} other {# creatures and forageables are}} recorded there."
+      "sells": "It sells for {price} {currency}.",
+      "set": "It's part of the {set} set.",
+      "lives": "{count, plural, one {# creature or forageable lives} other {# creatures and forageables live}} there.",
+      "npcPlain": "<b>{name}</b> is a character you meet on your planet.",
+      "clothingSet": "<b>{name}</b> is {noun} from the <set></set> set.",
+      "forageTree": "<b>{name}</b> drops from <tree></tree>.",
+      "planetoidTerrain": "<b>{name}</b> is a planet of {terrain}, and its signature fruit is {fruit}.",
+      "planetoidStart": "It is one of the two planets you can choose to start on."
     },
     "critterNoun": {
       "fish": "a fish",
@@ -1147,6 +1205,42 @@
     "tastes": {
       "sweet": "Sweet",
       "savory": "Savory"
+    },
+    "shownInEnglish": "Shown in English until it is translated.",
+    "npc": "NPC",
+    "seeAllLiving": "See all {count} {group, select, fish {fish} bug {bugs} critter {animals} other {forageables}} on {place}",
+    "poolPulls": "What you can pull",
+    "poolExchange": "Exchange counter",
+    "everyPool": "Every pool in the data table",
+    "forageKind": "Forage kind",
+    "shopOffer": "<shop></shop>: {price} {currency}",
+    "growsInto": "Grows into",
+    "whereToSpend": "Where to spend it",
+    "setSection": "{set} set",
+    "extraLabel": {
+      "role": "Role",
+      "kind": "Kind",
+      "shopPrice": "Shop price",
+      "recipe": "Recipe",
+      "droppedBy": "Dropped by",
+      "shakingDrops": "Shaking drops",
+      "foundAs": "Found as",
+      "earnedFrom": "Earned from",
+      "spentOn": "Spent on",
+      "unlockedFromStart": "Unlocked from start"
+    },
+    "clothingNoun": {
+      "top": "a top",
+      "bottom": "a bottom",
+      "dress": "a dress",
+      "shoes": "a pair of shoes",
+      "socks": "a pair of socks",
+      "hat": "a hat",
+      "accessory": "an accessory",
+      "bag": "a bag",
+      "hair": "a hairstyle",
+      "face": "a face accessory",
+      "other": "a wardrobe piece"
     }
   },
   "plate": {
@@ -1397,7 +1491,7 @@
       "icons": "Every picture on the CDN with its name and link, including currency icons and the rating star.",
       "updates": "The site's changelog, newest first.",
       "calendar": "Season dates and crop market windows.",
-      "news": "Every official announcement, one entry per official post, newest first. `since` returns only newer ones.",
+      "news": "Every official announcement, one entry per official post, newest first. <code>since</code> returns only newer ones.",
       "officialPosts": "The newest posts of the game's official X account: a title, a short excerpt and a link to the post.",
       "export": "Every public entry of every kind in one response."
     },
@@ -1577,20 +1671,28 @@
       "decorating": "Decorating and building",
       "events": "Events and seasons",
       "other": "Other guides"
-    }
+    },
+    "datedTitle": "{game} {name} ({month})",
+    "qaFilter": "Filter questions",
+    "qaPlaceholder": "Filter questions, like “fishing”",
+    "qaNone": "No questions match.",
+    "qaCount": "{shown} of {total} questions"
   },
   "data": {
-    "lead": "Tables taken straight from the released game's data: shop stock and prices, achievements, friendship numbers and more. Every table is also in the public API.",
+    "lead": "Big lookup tables for the whole game: shop stock and prices, achievements, friendship numbers and more. Every table is also in the public API.",
     "empty": "No data tables have been added yet.",
     "rows": "{count, plural, one {# row} other {# rows}}",
-    "description": "{name} in {game}: a table of {count} rows from the released game's data.",
-    "source": "{count, plural, one {# row} other {# rows}}, from the released game's data.",
+    "description": "{name} in {game}: a table of {count} rows.",
+    "source": "{count, plural, one {# row} other {# rows}} in this table.",
     "json": "Get this table as JSON",
     "sections": "Sections",
     "filter": "Filter this table",
     "shownAll": "{total} rows",
     "shownSome": "{shown} of {total} rows",
     "noMatch": "Nothing in this table matches.",
+    "sameEveryRow": "Same in every row",
+    "clearFilter": "Clear filter",
+    "duplicateGives": "Duplicate gives {currency}",
     "showMore": "Show more ({count} left)",
     "onEntry": "In the data tables",
     "seeTable": "See the full table",
@@ -1618,7 +1720,15 @@
     },
     "dishPriceLow": "Lowest sell price",
     "dishPriceHigh": "Highest sell price",
-    "dishPriceNote": "A cooked dish sells for roughly the sum of its ingredients' sell prices, so each dish shows the lowest and highest sum, from normal to Plump ingredients, before the proficiency bonus. Miracle Feasts sell for a fixed price."
+    "dishPriceNote": "A cooked dish sells for roughly the sum of its ingredients' sell prices, so each dish shows the lowest and highest sum, from normal to Plump ingredients, before the proficiency bonus. Miracle Feasts sell for a fixed price.",
+    "items": "{count, plural, one {# item} other {# items}}",
+    "filterTables": "Filter tables",
+    "filterTablesPlaceholder": "Filter by name or topic",
+    "noTableMatch": "No tables match “{query}”.",
+    "tableTitle": {
+      "farming": "Crop grade odds"
+    },
+    "jumpTo": "Jump to one of {count} sections"
   },
   "install": {
     "title": "Keep Miracle Parade on your home screen",
@@ -1634,7 +1744,7 @@
     "link": "Add to home screen"
   },
   "daily": {
-    "pageTitle": "Daily Tracker",
+    "pageTitle": "Daily tracker",
     "title": "Daily tracker",
     "lead": "Check off what you have done today. The list clears itself at the daily reset.",
     "progress": "Today's progress",
@@ -1701,7 +1811,7 @@
   },
   "toolsPage": {
     "title": "Tools",
-    "lead": "Small helpers built on top of the wiki: a daily checklist, a flower breeding calculator, a gift finder, an event clock, a calendar, tables and shortcuts.",
+    "lead": "Everything you can use on top of the wiki: a daily checklist, planners for your house, outfits and voyages, calculators, quick lookups and boards for meeting other players.",
     "main": "Start here",
     "items": {
       "dailies": {
@@ -1737,7 +1847,7 @@
         "body": "One-tap links to the official redeem page."
       },
       "planet": {
-        "title": "My planet",
+        "title": "Your account",
         "body": "Your neighbors and what you have found."
       },
       "voyage": {
@@ -1790,7 +1900,7 @@
         "body": "Ask other players about the game and answer their questions."
       },
       "market": {
-        "title": "Market board",
+        "title": "Market",
         "body": "Find the planets paying the most for crops and selling the Glenn's Goods items you want, and list your own."
       },
       "discord": {
@@ -1810,13 +1920,20 @@
         "body": "Pick what you have and see what you can cook or craft, and what is one ingredient short."
       },
       "neighborPlanner": {
-        "title": "Neighbor Planner",
-        "body": "Which Neighbors to bring for each skill, and the Bond talents each one unlocks."
+        "title": "Neighbor planner",
+        "body": "Which neighbors to bring for each skill, and the Bond talents each one unlocks."
       },
       "blueprints": {
         "title": "Blueprint library",
         "body": "Room and garden blueprint codes from other players, with every piece each one needs."
       }
+    },
+    "groups": {
+      "today": "Today",
+      "plan": "Plan your planet",
+      "collect": "Collect",
+      "community": "With other players",
+      "reference": "Look it up"
     }
   },
   "systems": {
@@ -1839,14 +1956,14 @@
         "body": "Which fish, insects and shore creatures are out depends on the hour, the season and the weather. Every catch gets a star rating of 1 to 3 from where its size falls between that creature's smallest and largest size, and most catches come out near the smallest. Fish also differ in how big their shadow is and how hard they are to land, while insects and shore creatures have a difficulty rating by kind."
       },
       "omni-gallery": {
-        "name": "Omni-Gallery and Omnidex",
-        "blurb": "Donating creatures to the Omni-Gallery and filling the Omnidex.",
-        "body": "The Omni-Gallery is the museum run by Mors, where the creatures you catch can be donated and go on display in the Aquarium or the Insectarium. The Omnidex is the collection book: every new creature, plant, dish, furniture piece and garment you obtain adds an entry and raises your Omnidex score. That score sets your archivist rank, and each category pays out rewards at fixed entry counts."
+        "name": "Omni Gallery and Omnidex",
+        "blurb": "Donating creatures to the Omni Gallery and filling the Omnidex.",
+        "body": "The Omni Gallery is the museum run by Mors, where the creatures you catch can be donated and go on display in the Aquarium or the Insectarium. The Omnidex is the collection book: every new creature, plant, dish, furniture piece and garment you obtain adds an entry and raises your Omnidex score. That score sets your archivist rank, and each category pays out rewards at fixed entry counts."
       },
       "farming": {
         "name": "Farming",
         "blurb": "Crops, trees, fertilizer and the Composter.",
-        "body": "Crops are harvested in grades, from Stunted and Regular up to Plump, Strange, Dreamcrown and the Radiant Crown colors. Watering, neighboring crops, pests and fertilizer add points at each growth stage, and the totals set the odds of each grade. Fertilizer is made in the Composter, and Farming Skill levels unlock the better grades and the three fertilizers."
+        "body": "Farming is how your planet feeds the market: plant seeds, tend them until harvest and sell what you pick. The guides cover the daily routine, the profit calculator compares what each crop earns, and the tables hold the numbers behind every grade."
       },
       "flowers": {
         "name": "Flowers",
@@ -1866,7 +1983,7 @@
       "neighbors": {
         "name": "Neighbors",
         "blurb": "Friendship, gifts, requests, routines and Keepsakes.",
-        "body": "Your Bond with a Neighbor goes from level 1 to level 8. Each step needs one thing done first: meeting the Neighbor again in the Starsea for level 2, then one Bond Memo story task per level, and level 8 makes the Neighbor your BFF. Along the way Neighbors have gift tastes, requests, daily routines, a four-chapter Story and Keepsakes of their own."
+        "body": "Your Bond with a neighbor goes from level 1 to level 8. Each step needs one thing done first: meeting the neighbor again in the Starsea for level 2, then one Bond Memo story task per level, and level 8 makes the neighbor your BFF. Along the way neighbors have gift tastes, requests, daily routines, a four-chapter Story and Keepsakes of their own."
       },
       "home": {
         "name": "Home",
@@ -1881,7 +1998,7 @@
       "starsea-voyage": {
         "name": "Starsea Voyage",
         "blurb": "Sailing the Starsea, Islets and companions.",
-        "body": "Islets are the small islands you land on during a Starsea Voyage. Each of the three Starsea zones holds twelve of them, and you need a Star Anchor to dock at one. Every Islet has its own featured creatures and local specialties, and the Neighbors you bring along each have their own gathering skills."
+        "body": "Islets are the small islands you land on during a Starsea Voyage. Each of the three Starsea zones holds twelve of them, and you need a Star Anchor to dock at one. Every Islet has its own featured creatures and local specialties, and the neighbors you bring along each have their own gathering skills."
       },
       "starsea-call": {
         "name": "Starsea Call",
@@ -1891,12 +2008,12 @@
       "luca-arbor": {
         "name": "Luca Arbor",
         "blurb": "The Luca Arbor, its levels and Luca Fruits.",
-        "body": "The Luca Arbor grows through 43 progression nodes, each bought with Luca and each unlocking something new on your planet. Luca Fruits are placed in the slots of the Luca Arbor to restyle part of the planet: its grass, rivers, beaches, cliffs, reefs or sky. Only one fruit of each kind of change can be active at a time, and many come from a Neighbor's Keepsakes."
+        "body": "The Luca Arbor grows through 43 progression nodes, each bought with Luca and each unlocking something new on your planet. Luca Fruits are placed in the slots of the Luca Arbor to restyle part of the planet: its grass, rivers, beaches, cliffs, reefs or sky. Only one fruit of each kind of change can be active at a time, and many come from a neighbor's Keepsakes."
       },
       "weather-and-seasons": {
         "name": "Weather and seasons",
         "blurb": "Weather, seasons and seasonal events.",
-        "body": "The Weather Clock on your planet shows the weather and the Weather Forecast. Each day the game picks one kind of day, and that sets the weather hour by hour. Wonder Seasons such as the Season of Snowfall bring their own Starsea zone, seasonal Neighbors and Keepsakes."
+        "body": "The Weather Clock on your planet shows the weather and the Weather Forecast. Each day the game picks one kind of day, and that sets the weather hour by hour. Wonder Seasons such as the Season of Snowfall bring their own Starsea zone, seasonal neighbors and Keepsakes."
       },
       "money": {
         "name": "Money and shops",
@@ -1906,7 +2023,7 @@
       "archiboos": {
         "name": "Archiboos",
         "blurb": "Archiboos and the Neighbor Keepsakes they buy.",
-        "body": "Archiboos are given to Neighbors in exchange for Keepsakes. In Starcove you send them to a Neighbor's Planette to raise its Growth Stage; each stage returns a Keepsake, and the last stage gives that Neighbor's Luca Fruit. White Archiboos are the most common kind, while Snowspring Archiboos come from the Season of Snowfall's Daily Footprints and go to that season's Neighbors."
+        "body": "Archiboos are given to neighbors in exchange for Keepsakes. In Starcove you send them to a neighbor's Planette to raise its Growth Stage; each stage returns a Keepsake, and the last stage gives that neighbor's Luca Fruit. White Archiboos are the most common kind, while Snowspring Archiboos come from the Season of Snowfall's Daily Footprints and go to that season's neighbors."
       },
       "galactic-bazaar": {
         "name": "Galactic Bazaar",
@@ -1958,7 +2075,6 @@
     },
     "credit": "The pairs are gathered from community guides.",
     "fullTable": "See the full table",
-    "faqTitle": "Questions",
     "faq": {
       "random": {
         "q": "Is flower breeding random?",
@@ -1974,7 +2090,7 @@
       },
       "odds": {
         "q": "What are the odds of a new color?",
-        "a": "No official numbers have been published. Having a visitor or a Neighbor water your flowers raises the chance of a new color."
+        "a": "No official numbers have been published. Having a visitor or a neighbor water your flowers raises the chance of a new color."
       }
     }
   },
@@ -1999,7 +2115,10 @@
     "noMatch": "No gift or taste matches.",
     "showAll": "Show all ({count} more)",
     "noData": "No gift data yet",
-    "empty": "No gift tastes have been added yet."
+    "empty": "No gift tastes have been added yet.",
+    "colGift": "Gift",
+    "itemsGroup": "Items",
+    "tastesGroup": "Tastes"
   },
   "events": {
     "title": "Event clock",
@@ -2038,7 +2157,6 @@
     "birthdaysNone": "No neighbor has a birthday in the next {days} days.",
     "birthdaysAll": "All birthdays on the calendar",
     "timelineTitle": "Timeline",
-    "timelineNote": "Events from HoYoverse's official notices, the current season and Starsea Call banners, in your own time zone. Scroll sideways on a phone.",
     "today": "Today",
     "eventsTitle": "Events",
     "phaseTag": {
@@ -2054,7 +2172,10 @@
     "untilClaimed": "Until you claim every reward",
     "stageNow": "{stage} · {left}",
     "officialNotice": "Official notice",
-    "eventsNote": "Dates are the game's own, in UTC+8. Countdowns use your clock."
+    "eventsNote": "Dates are the game's own, in UTC+8. Countdowns use your clock.",
+    "timelineAbout": "Events from HoYoverse's official notices, the current season and Starsea Call banners, in your own time zone.",
+    "scrollHint": "Scroll sideways to see more.",
+    "endedList": "Ended:"
   },
   "consent": {
     "label": "Analytics choice",
@@ -2087,7 +2208,8 @@
   "changes": {
     "lead": "What has been added and changed on Miracle Parade, the Petit Planet wiki, newest first: new pages, tools, data tables and fixes.",
     "siteTitle": "On the site",
-    "entriesTitle": "Entry changes"
+    "entriesTitle": "Entry changes",
+    "englishOnly": "Site changes are written in English."
   },
   "voyage": {
     "title": "Starsea Voyage",
@@ -2112,7 +2234,10 @@
       "map": "Map"
     },
     "chartNote": "A star chart of the zone, not a real map: the game places islets at random on every voyage. Tap an islet to see what is on it.",
-    "schematic": "Schematic positions: the islets are spaced out inside the zone around your Station, not placed where the game puts them."
+    "schematic": "Schematic positions: the islets are spaced out inside the zone around your Station, not placed where the game puts them.",
+    "kinds": "Islet kinds",
+    "viewLabel": "Show as",
+    "sameCreatures": "The same creatures show up on {islets}."
   },
   "model": {
     "loading": "Loading the 3D model…",
@@ -2166,7 +2291,7 @@
     "depth": "Depth in tiles",
     "sizeNote": "Room sizes for house levels 4 and 5 are not recorded yet. Set each room to match your own house.",
     "gridLabel": "Floor plan, {w} by {h} tiles",
-    "empty": "This room is empty. Pick furniture below to place it.",
+    "empty": "This room is empty. Add furniture from the list to place it.",
     "hint": "Tap a piece to select it, then drag it to move.",
     "rotate": "Rotate",
     "duplicate": "Add another",
@@ -2191,7 +2316,16 @@
     "plain": "Plain",
     "rating": "Estimated Home Rating: {score}",
     "ratingNote": "An estimate from the pieces you placed. Style matching is not counted.",
-    "hint3d": "Drag a piece to move it. Drag the floor to turn the room."
+    "hint3d": "Drag a piece to move it. Drag the floor to turn the room.",
+    "custom": "Custom",
+    "roomOptions": "Room options",
+    "categories": "Furniture categories",
+    "keys": "With the keyboard: arrow keys move the selected piece one tile, R turns it and Delete removes it.",
+    "moved": "{name} moved to column {x}, row {y}.",
+    "turned": "{name} turned.",
+    "removed": "{name} removed.",
+    "added": "Added {name}.",
+    "seeRoom": "See the room"
   },
   "catch": {
     "title": "What's out right now",
@@ -2206,8 +2340,22 @@
       "forage": "Forage"
     },
     "anyTime": "Any time",
+    "sortEnds": "Ends soonest",
+    "sortPrice": "Sells for most",
+    "sortRarity": "Rarest first",
+    "until": "Until {time}",
+    "untilWeather": "Until the weather changes",
+    "seasonOnly": "This season only",
+    "anywhere": "Anywhere",
+    "everywhere": "Everywhere",
+    "onlyOn": "Only on {place}",
+    "ends": "Ends",
     "none": "Nothing recorded is out under these conditions. Try another time, season or weather.",
-    "note": "Entries with a time, season or weather limit come first. Where the game data gives no limit, the entry is listed as any time."
+    "note": "Ends soonest puts what leaves first at the top: a time window about to close, then weather, then the season. Where the game data gives no limit, the entry is listed as any time.",
+    "showGroup": "Show all {count}",
+    "jumpLabel": "Jump to a place",
+    "sellsFor": "Sells for {price} Dough",
+    "priceKey": "The number by each name is what it sells for."
   },
   "browseHour": {
     "label": "Time",
@@ -2257,7 +2405,8 @@
       "cost": "Spent on",
       "parent": "Breeds into",
       "vignette": "Vignette piece"
-    }
+    },
+    "countOf": "{shown} of {total} matches"
   },
   "bondQuests": {
     "title": "Bond quests and requests",
@@ -2320,7 +2469,10 @@
     "count": "{count, plural, one {# item} other {# items}}",
     "noMatch": "Nothing matches. Check the spelling or try a shorter name.",
     "showMore": "Show {count} more",
-    "bestNote": "The five items with the highest base sell price in each category. Creatures are ranked by their one-star price."
+    "bestNote": "The five items with the highest base sell price in each category. Creatures are ranked by their one-star price.",
+    "noMatchIn": "Nothing in {category} matches. The search only looks in that category.",
+    "searchAll": "Search all items",
+    "listAtRate": "crop prices at Greenmarket {percent}%"
   },
   "crafting": {
     "title": "Crafting calculator",
@@ -2361,7 +2513,10 @@
     "count": "{count, plural, one {# recipe} other {# recipes}}",
     "noMatch": "Nothing matches. Check the spelling or try a shorter name.",
     "showMore": "Show {count} more",
-    "note": "Dish ingredients are listed the way the game names them, so a broad ingredient such as Fruit or Vegetables means any item of that kind."
+    "note": "Dish ingredients are listed the way the game names them, so a broad ingredient such as Fruit or Vegetables means any item of that kind.",
+    "showFewer": "Show fewer",
+    "addAgain": "Add again",
+    "setInList": "{count, plural, one {The piece is in your list} other {All # pieces are in your list}}"
   },
   "friendBoard": {
     "title": "Friend board",
@@ -2372,7 +2527,7 @@
       "one": "One card per account. Posting again replaces it.",
       "expires": "A card comes down 14 days after you last saved it. Save it again to keep it up.",
       "links": "No links, web addresses or @ mentions.",
-      "kind": "Be kind. Cards that are not get removed.",
+      "kind": "Be kind. Unkind cards are removed.",
       "shown": "A card shows only what you type on it, never your Discord name."
     },
     "yours": "Your card",
@@ -2431,7 +2586,8 @@
     "copied": "Copied",
     "remove": "Remove",
     "removeYes": "Yes, remove it",
-    "removeFailed": "The card could not be removed. Try again."
+    "removeFailed": "The card could not be removed. Try again.",
+    "showAll": "Show all"
   },
   "codeBoard": {
     "title": "Codes and groups",
@@ -2441,7 +2597,8 @@
       "one": "One post of each kind per account. Posting again replaces it.",
       "expires": "Team-up posts stay up 7 days. Event invites come down after their end date, or after 14 days if none is given.",
       "links": "Only the event invite field takes a link, and it must start with https://. No links or @ mentions anywhere else.",
-      "shown": "A post shows only what you type on it, never your Discord name."
+      "shown": "A post shows only what you type on it, never your Discord name.",
+      "kind": "Be kind. Unkind posts are removed."
     },
     "kinds": {
       "event": "Event invites",
@@ -2492,7 +2649,8 @@
     "toMarket": "For today's crop prices and Glenn's Goods stock, see the Market.",
     "rules": {
       "cap": "Up to 5 selling and 5 wanted listings per account.",
-      "expires": "A listing comes down 7 days after you post it. Delete it sooner once the trade is done."
+      "expires": "A listing comes down 7 days after you post it. Delete it sooner once the trade is done.",
+      "kind": "Be kind. Unkind listings are removed."
     },
     "kinds": {
       "sell": "Selling",
@@ -2523,7 +2681,8 @@
     "emptyFiltered": "No listings match. Try another server or item.",
     "priceEach": "{price} {coin} each",
     "noPrice": "Price not given",
-    "removeFailed": "The listing could not be removed. Try again."
+    "removeFailed": "The listing could not be removed. Try again.",
+    "filterItemHint": "Any item"
   },
   "questions": {
     "title": "Questions",
@@ -2531,7 +2690,8 @@
     "lead": "Ask other players about the game and help answer their questions. Reading needs no account.",
     "rules": {
       "plain": "Plain text only. No links, web addresses or @ mentions.",
-      "name": "Your Discord name is shown beside what you write."
+      "name": "Your Discord name is shown beside what you write.",
+      "kind": "Be kind. Unkind questions and replies are removed."
     },
     "ask": "Ask a question",
     "titleLabel": "Question",
@@ -2558,7 +2718,8 @@
       "titleLong": "The question can be up to 100 characters.",
       "body": "Write some text.",
       "bodyLong": "The text can be up to 1,000 characters."
-    }
+    },
+    "searchHint": "Words from a question"
   },
   "askSite": {
     "open": "Ask {name}",
@@ -2769,7 +2930,11 @@
       "from": "From {price}",
       "topPrice": "Top price",
       "removeFailed": "The listing could not be removed. Try again.",
-      "items": "{count, plural, one {# item} other {# items}}"
+      "items": "{count, plural, one {# item} other {# items}}",
+      "noPrice": "Price not listed",
+      "onlyGoods": "No crop prices yet, but {count, plural, one {# planet has} other {# planets have}} listed {place} stock today.",
+      "onlyCrops": "No {place} stock yet, but {count, plural, one {# planet has} other {# planets have}} posted crop prices.",
+      "seeView": "See {place}"
     },
     "filters": {
       "label": "Item kind",
@@ -2946,7 +3111,8 @@
     "byKindNote": "Level numbers follow how players count them. Where a level shows two names, your planet grows the one for its galaxy. Farm plots per upgrade and the free Luca Fruit slots are what players report.",
     "kindFruits": "Luca Fruits",
     "kindEcology": "Flower trees",
-    "levelShort": "Lv. {level}"
+    "levelShort": "Lv. {level}",
+    "treePlanNote": "Levels still to grow toward your goal are shaded, with the running total."
   },
   "recipeFinder": {
     "title": "Recipe finder",
@@ -3012,12 +3178,20 @@
       "crafting": "One material short ({count})"
     },
     "noReady": "Nothing yet with only what you picked.",
-    "noAlmost": "Nothing is exactly one away."
+    "noAlmost": "Nothing is exactly one away.",
+    "groups": "Groups",
+    "singles": "Ingredients",
+    "groupsNote": "A group counts any ingredient of that type. Groups are listed as each recipe writes them, so two can look alike: tick every one that fits.",
+    "barSummary": "{ready} ready · {almost} one short",
+    "seeResults": {
+      "cooking": "See dishes",
+      "crafting": "See items"
+    }
   },
   "discordBot": {
     "pageTitle": "Mobai, a Petit Planet Discord Bot",
     "title": "Mobai, the Discord bot",
-    "lead": "Mobai brings the Miracle Parade wiki into your Discord server. Look up Neighbors, creatures, furniture, recipes and guides with a slash command, see what you can catch this hour, browse the Market and list your planet, and get official Petit Planet news posted to a channel.",
+    "lead": "Mobai brings the Miracle Parade wiki into your Discord server. Look up neighbors, creatures, furniture, recipes and guides with a slash command, see what you can catch this hour, browse the Market and list your planet, and get official Petit Planet news posted to a channel.",
     "add": "Add Mobai to your server",
     "join": "Join our Discord",
     "dashboard": "Open the dashboard",
@@ -3038,7 +3212,7 @@
       "recipe": "What a cooking or crafting recipe makes and what it needs.",
       "guide": "Find a guide by its title.",
       "catchnow": "Creatures you can catch at this hour on your server, rarest first.",
-      "birthdays": "The next Neighbor birthdays.",
+      "birthdays": "The next neighbor birthdays.",
       "codes": "Redeem codes players have reported, each linking to the official redeem page.",
       "reset": "How long until the daily reset on your server.",
       "news": "The latest official Petit Planet news.",
@@ -3046,7 +3220,7 @@
       "newschannel": "For server staff: choose the channel where official news is posted automatically as it comes out.",
       "marketBrowse": "Today's Greenmarket prices and Glenn's Goods stock, by server or by item, with Star Codes.",
       "marketList": "List your planet from Discord: your Star Code and this week's three crop prices. Buttons then let you update prices, add or remove shop items, or take the listing down. With the item option, Glenn's Goods names appear as you type.",
-      "marketAlert": "add, list or remove: a DM when a planet lists an item you want, or a crop at or above your price. Up to 10 alerts.",
+      "marketAlert": "Get a DM when a planet lists an item you want, or a crop at or above your price. Add, list and remove up to 10 alerts.",
       "marketCrops": "The crops featured in the current Greenmarket window.",
       "currency": "A currency and what it is used for.",
       "help": "What Mobai can do, plus a form to ask for help or report a problem, sent to the site team."
@@ -3056,10 +3230,11 @@
       "moderation": "Moderation tools for server staff: warnings, automod, audit logs, and welcome messages.",
       "community": "Polls, reminders, suggestions and scheduled announcements."
     },
-    "unofficial": "Mobai is an unofficial fan project and is not affiliated with HoYoverse. Its game data comes from the public Miracle Parade API."
+    "unofficial": "Mobai is an unofficial fan project and is not affiliated with HoYoverse. Its game data comes from the public Miracle Parade API.",
+    "copyCommand": "Copy the command {command}"
   },
   "iconIndex": {
-    "pageTitle": "Icon Index for Developers",
+    "pageTitle": "Icon index for developers",
     "title": "Icon index",
     "lead": "Every picture this site serves, with its name and its link: icons for entries, currencies and the rating star. Use them in a bot, an overlay or a tool. The same list is in the API.",
     "terms": "Small pictures are 100 pixel WebP files; where a larger PNG exists it is offered too. The art belongs to HoYoverse. Link to these files rather than copying them, and credit Miracle Parade.",
@@ -3144,7 +3319,12 @@
     "reportLabel": "Report that {code} doesn't work",
     "reported": "Reported, thanks",
     "reportSlow": "Too many reports. Try again later.",
-    "reportFailed": "Couldn't send. Try again."
+    "reportFailed": "Couldn't send. Try again.",
+    "noEnd": "No end date given",
+    "untilDate": "Until {date}",
+    "reportAsk": "Didn't work for you?",
+    "reportYes": "Yes, report it",
+    "reportNo": "Cancel"
   },
   "images": {
     "title": "Images",
@@ -3172,13 +3352,12 @@
     "failed": "The icons could not be loaded. Try again in a moment.",
     "search": "Filter by name",
     "more": "Show more ({count} left)",
-    "image": "Open image",
     "empty": "Nothing to show here right now."
   },
   "neighborPlanner": {
     "pageTitle": "Neighbor Planner: Voyage Skills and Bond Talents",
-    "title": "Neighbor Planner",
-    "lead": "Pick what you are gathering to see which Neighbors to bring on a Starsea Voyage, and plan the Bond talents each friendship unlocks.",
+    "title": "Neighbor planner",
+    "lead": "Pick what you are gathering to see which neighbors to bring on a Starsea Voyage, and plan the Bond talents each friendship unlocks.",
     "empty": "The planner data is not available right now.",
     "fullTable": "See everything as a table",
     "gathering": "What are you gathering?",
@@ -3188,15 +3367,17 @@
     "best": "Best for {skill}",
     "good": "Also good for {skill}",
     "avoid": "Weak at {skill}",
-    "nobody": "No Neighbor is especially good at {skill} here.",
+    "nobody": "No neighbor is especially good at {skill} here.",
     "islets": "Islets for {skill}",
     "noIslets": "No islet type is built around {skill}.",
     "skills": "Voyage skills",
     "talents": "Bond talents",
     "noTalents": "No Bond talents of their own",
     "level": "Lv {level}",
-    "everyone": "Every Neighbor unlocks",
-    "everyoneLead": "These come with every Neighbor as your Bond grows, on top of their own talents."
+    "everyone": "Every neighbor unlocks",
+    "everyoneLead": "These come with every neighbor as your Bond grows, on top of their own talents.",
+    "noExpert": "No neighbor here is rated {rating} for {skill}.",
+    "without": "{count, plural, one {# neighbor} other {# neighbors}} with no {skill} rating"
   },
   "blueprints": {
     "title": "Blueprint library",
@@ -3243,8 +3424,8 @@
     "pieces": "{count, plural, one {# piece} other {# pieces}}",
     "shared": "Shared {date}",
     "copy": "Copy blueprint code {code}",
-    "heading": "{place} Blueprint Code",
-    "headingPlain": "Blueprint Code",
+    "heading": "{place} blueprint code",
+    "headingPlain": "Blueprint code",
     "metaDescription": "A {place} blueprint for Petit Planet with {count, plural, one {# piece} other {# pieces}}. Copy the code {code} and see every decoration it needs.",
     "metaDescriptionPlain": "A Petit Planet blueprint with {count, plural, one {# piece} other {# pieces}}. Copy the code {code} and see every decoration it needs.",
     "creator": "Made by",
@@ -3277,7 +3458,8 @@
     "rules": {
       "own": "Share blueprints with the code the game gives you, and tag the places they suit.",
       "reports": "A blueprint reported by several players is hidden until it is checked.",
-      "shown": "A blueprint shows only what you type on it, never your Discord name."
+      "shown": "A blueprint shows only what you type on it, never your Discord name.",
+      "kind": "Be kind. Unkind blueprints are removed."
     },
     "yours": "Your blueprints",
     "yoursCount": "{count} of {max}",
@@ -3329,7 +3511,10 @@
     },
     "usedIn": "Used in these blueprints",
     "needs": "Needs ×{qty}",
-    "seeAllWith": "See all blueprints with {name}"
+    "seeAllWith": "See all blueprints with {name}",
+    "rulesTitle": "Sharing rules",
+    "signInToShare": "Sign in to share",
+    "detailsTitle": "Blueprint details"
   },
   "overlayLink": {
     "title": "Link the Miracle Parade overlay",

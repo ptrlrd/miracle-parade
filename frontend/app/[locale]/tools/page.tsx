@@ -1,12 +1,20 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { ArrowRight, Wrench } from "lucide-react";
-import { ToolCard } from "@/app/components/tools/ToolCard";
-import { SectionMark } from "@/app/components/ui";
+import { LeafHeading, Tag } from "@/app/components/ui";
+import type { LeafTone } from "@/app/components/ui/section";
 import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
-import { MAIN_TOOL as MAIN, OTHER_TOOLS as OTHERS } from "@/lib/tool-links";
+import { HERO_TOOLS, TOOL_GROUPS, toolGroup } from "@/lib/tool-links";
 import { PageData } from "@/app/components/server/PageData";
+import { ArtMark, TitleMark } from "@/app/components/icons/ArtMark";
+
+const GROUP_TONE: Record<(typeof TOOL_GROUPS)[number]["key"], LeafTone> = {
+  today: "action",
+  plan: "furniture",
+  collect: "gallery",
+  community: "neighbors",
+  reference: "recipes",
+};
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("toolsPage");
@@ -23,49 +31,79 @@ export default async function ToolsPage() {
         descriptionKey="toolsPage.lead"
         kind="CollectionPage"
       />
-      <div className="sheet section-starsea flex flex-col gap-5 p-3.5 sm:p-[1.625rem]">
+      <div className="sheet section-starsea flex flex-col gap-7 p-3.5 sm:gap-9 sm:p-[1.625rem]">
         <header>
           <div className="flex items-center gap-2.5">
-            <SectionMark tone="action" icon={Wrench} className="size-8 sm:size-9" />
+            <TitleMark name="tools" />
             <h1>{t("title")}</h1>
           </div>
-          <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("lead")}</p>
+          <p className="mt-2 max-w-measure text-small sm:text-base">{t("lead")}</p>
         </header>
-        <ul className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-          <li className="sm:col-span-2 lg:col-span-3">
-            <Link
-              href={MAIN.href}
-              className="panel flex h-full items-center gap-3.5 transition-transform duration-150 hover:-translate-y-0.5 sm:gap-5 sm:p-5"
+
+        <section aria-labelledby="tools-start">
+          <LeafHeading id="tools-start" title={t("main")} tone="action" />
+          <ul className="grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:grid-cols-4">
+            {HERO_TOOLS.map((tool) => (
+              <li key={tool.key} className="min-w-0">
+                <Link
+                  href={tool.href}
+                  className="group/hero panel flex h-full flex-col gap-2.5 p-3.5! motion-safe:transition-transform motion-safe:duration-150 motion-safe:hover:-translate-y-0.5 sm:gap-3 sm:p-5!"
+                >
+                  <ArtMark
+                    name={tool.art}
+                    className="size-16 motion-safe:transition-transform motion-safe:duration-150 group-hover/hero:-rotate-3 sm:size-24"
+                  />
+                  <span className="block font-display text-lead leading-tight font-extrabold text-ink sm:text-headline">
+                    {t(`items.${tool.key}.title`)}
+                  </span>
+                  <span className="block text-fine text-muted sm:text-small">
+                    {t(`items.${tool.key}.body`)}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <div className="gap-x-8 sm:columns-2 lg:columns-3">
+          {TOOL_GROUPS.map((group) => (
+            <section
+              key={group.key}
+              aria-labelledby={`tools-${group.key}`}
+              className="mb-7 break-inside-avoid sm:mb-8"
             >
-              <SectionMark tone="action" icon={MAIN.icon} className="size-12 sm:size-16" />
-              <span className="min-w-0 flex-1">
-                <span className="block text-fine font-extrabold text-muted">{t("main")}</span>
-                <span className="block font-display text-heading font-extrabold text-ink">
-                  {t(`items.${MAIN.key}.title`)}
-                </span>
-                <span className="mt-1 block max-w-[60ch] text-small text-muted sm:text-base">
-                  {t(`items.${MAIN.key}.body`)}
-                </span>
-              </span>
-              <span
-                aria-hidden
-                className="flex size-10 flex-none items-center justify-center rounded-full bg-action text-action-ink"
-              >
-                <ArrowRight className="size-5" strokeWidth={2.6} />
-              </span>
-            </Link>
-          </li>
-          {OTHERS.map((item) => (
-            <li key={item.key}>
-              <ToolCard
-                tool={item}
-                title={t(`items.${item.key}.title`)}
-                body={t(`items.${item.key}.body`)}
-                label={item.key === "voyage" ? t("items.voyage.label") : undefined}
+              <LeafHeading
+                id={`tools-${group.key}`}
+                title={t(`groups.${group.key}`)}
+                tone={GROUP_TONE[group.key]}
+                className="mb-1.5"
               />
-            </li>
+              <ul className="flex flex-col">
+                {toolGroup(group.tools).map((tool) => (
+                  <li key={tool.key} className="min-w-0">
+                    <Link
+                      href={tool.href}
+                      className="group/tool -mx-1.5 flex items-center gap-3 rounded-ctl px-1.5 py-2 transition-colors duration-150 hover:bg-panel"
+                    >
+                      <ArtMark name={tool.art} className="size-11 flex-none" />
+                      <span className="min-w-0 flex-1">
+                        <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                          <span className="font-display text-base leading-tight font-extrabold text-ink group-hover/tool:underline">
+                            {t(`items.${tool.key}.title`)}
+                          </span>
+                          {tool.key === "voyage" && <Tag>{t("items.voyage.label")}</Tag>}
+                        </span>
+                        <span className="mt-0.5 line-clamp-2 block text-fine text-muted">
+                          {t(`items.${tool.key}.body`)}
+                        </span>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
           ))}
-        </ul>
+        </div>
       </div>
     </div>
   );

@@ -12,7 +12,12 @@ import { fullIcon, SHARE_IMAGE, SITE_URL } from "@/lib/site";
 export const GAME_NAME = "Petit Planet";
 export const SITE_NAME = "Miracle Parade";
 
-const LOCAL_GAME_NAME: Partial<Record<Locale, string>> = { jpn: "プチプラネット" };
+const LOCAL_GAME_NAME: Partial<Record<Locale, string>> = {
+  jpn: "プチプラネット",
+  chs: "星布谷地",
+  cht: "星布谷地",
+  fra: "P'tite Planète",
+};
 
 export function gameName(locale: Locale): string {
   return LOCAL_GAME_NAME[locale] ?? GAME_NAME;

@@ -89,7 +89,7 @@ export function UninstallSurvey() {
     <div className="container-page pt-5 sm:pt-8">
       <div className="sheet p-4 sm:p-[1.625rem]">
         <form
-          className="flex max-w-[60ch] flex-col gap-6"
+          className="flex max-w-measure flex-col gap-6"
           onSubmit={(event) => {
             event.preventDefault();
             void send();
@@ -163,7 +163,7 @@ export function UninstallSurvey() {
                   className={cn(
                     "h-9 w-10 cursor-pointer rounded-ctl border-2 font-extrabold tabular-nums transition-colors",
                     rating === value
-                      ? "border-ink bg-ink text-paper"
+                      ? "border-action-press bg-action text-action-ink"
                       : "border-line bg-chip text-ink hover:border-line-strong",
                   )}
                 >

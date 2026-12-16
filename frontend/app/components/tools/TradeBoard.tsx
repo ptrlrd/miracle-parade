@@ -1,14 +1,26 @@
 "use client";
 
 import { useEffect, useId, useState, type FormEvent } from "react";
-import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { useAccount } from "@/app/components/account/account-store";
 import { readPlayer } from "@/app/components/account/player-store";
 import { Notice } from "@/app/components/contribute/shared";
 import { ConfirmButton, CopyCode } from "@/app/components/tools/FriendBoard";
 import { ItemPicker } from "@/app/components/tools/ItemPicker";
-import { Segmented } from "@/app/components/tools/MarketParts";
-import { Button, IconTile, Select, Status, Tag, TextInput, buttonClasses } from "@/app/components/ui";
+import { Segmented } from "@/app/components/ui/Segmented";
+import {
+  Button,
+  EmptyState,
+  IconTile,
+  LeafHeading,
+  Select,
+  Status,
+  Tag,
+  TextInput,
+  buttonClasses,
+} from "@/app/components/ui";
+import { BoardRules } from "@/app/components/tools/BoardRules";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
@@ -43,7 +55,7 @@ interface Loaded {
 }
 
 function useDay(): (date: string) => string {
-  const format = useFormatter();
+  const format = useSiteFormatter();
   return (date) =>
     format.dateTime(new Date(`${date}T00:00:00Z`), { month: "short", day: "numeric", timeZone: "UTC" });
 }
@@ -204,7 +216,7 @@ export function TradeBoard() {
   const records = useTranslations("catchRecords");
   const serverName = useTranslations("server.names");
   const profit = useTranslations("profit");
-  const format = useFormatter();
+  const format = useSiteFormatter();
   const locale = useLocale() as Locale;
   const day = useDay();
   const uid = useId();
@@ -266,6 +278,7 @@ export function TradeBoard() {
   const mine = userId && own ? own.listings.filter((listing) => listing.kind === kind) : [];
   const mineIds = new Set(userId && own ? own.listings.map((listing) => listing.id) : []);
   const filtered = Boolean(query.server || query.q);
+  const bare = Boolean(shown && shown.length === 0 && !waiting && !filtered && !typed);
   const coin = profit("dough");
 
   async function act(run: () => Promise<unknown>) {
@@ -289,18 +302,10 @@ export function TradeBoard() {
 
   return (
     <div className="flex flex-col gap-5">
-      <section aria-labelledby={`${uid}-rules`} className="rounded-ctl bg-note px-3.5 py-3">
-        <h2 id={`${uid}-rules`} className="text-lead">
-          {fb("rulesTitle")}
-        </h2>
-        <ul className="mt-1.5 flex list-disc flex-col gap-1 pl-5 text-small">
-          <li>{t("rules.cap")}</li>
-          <li>{t("rules.expires")}</li>
-          <li>{fb("rules.links")}</li>
-          <li>{fb("rules.kind")}</li>
-          <li>{codes("rules.shown")}</li>
-        </ul>
-      </section>
+      <BoardRules
+        title={fb("rulesTitle")}
+        rules={[t("rules.cap"), t("rules.expires"), fb("rules.links"), t("rules.kind"), codes("rules.shown")]}
+      />
 
       <Segmented
         legend={codes("kindLabel")}
@@ -311,61 +316,20 @@ export function TradeBoard() {
         className="sm:max-w-[22rem]"
       />
 
-      <section aria-labelledby={`${uid}-yours`} className="panel flex flex-col gap-3">
-        <h2 id={`${uid}-yours`}>{t(`yours.${kind}`)}</h2>
-        {(account.status === "idle" || account.status === "loading") && (
-          <p role="status" className="text-small text-muted">
-            {fb("checking")}
-          </p>
-        )}
-        {account.status === "unavailable" && <p className="text-small">{fb("unavailable")}</p>}
-        {account.status === "signedOut" && (
-          <div className="flex flex-col items-start gap-2.5">
-            <p className="max-w-[60ch] text-small">{codes("signInLead")}</p>
-            <a href={signInHref(TRADE_PATH)} className={buttonClasses()}>
-              {fb("signIn")}
-            </a>
-          </div>
-        )}
-        {userId && <ListingForm key={`${userId}:${kind}`} kind={kind} onSaved={reload} />}
-        {userId && own && own.perKind > 0 && (
-          <div>
-            <h3 className="text-subhead">{t("used", { used: mine.length, max: own.perKind })}</h3>
-            <ul className="mt-1 flex flex-col">
-              {mine.map((listing) => (
-                <li
-                  key={listing.id}
-                  className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 border-t border-line py-1.5 text-small first:border-t-0"
-                >
-                  <span className="min-w-0 font-bold break-words">
-                    {itemName(listing)} ×{listing.quantity}
-                  </span>
-                  <span className="text-fine text-muted">{codes("expires", { date: day(listing.expiresOn) })}</span>
-                  <span className="ml-auto">
-                    <ConfirmButton
-                      label={records("delete")}
-                      confirmLabel={fb("deleteYes")}
-                      cancelLabel={fb("keep")}
-                      onConfirm={() => act(() => editorApi.deleteTradeListing(listing.id))}
-                    />
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-      </section>
-
       <section aria-labelledby={`${uid}-board`} className="flex flex-col gap-3">
-        <div className="flex flex-wrap items-baseline gap-x-2.5">
-          <h2 id={`${uid}-board`}>{t(`kinds.${kind}`)}</h2>
-          {shown && !waiting && (
-            <span className="text-fine font-bold text-muted tabular-nums">
-              {t("count", { count: shown.length })}
-            </span>
-          )}
-        </div>
-        <div className="grid grid-cols-2 gap-2.5 sm:max-w-[30rem]">
+        <LeafHeading
+          id={`${uid}-board`}
+          title={t(`kinds.${kind}`)}
+          tone="neighbors"
+          count={shown && !waiting ? shown.length : undefined}
+          className="mb-0"
+          action={
+            <a href={`#${uid}-yours`} className="link inline-flex min-h-11 items-center font-bold">
+              {t(`yours.${kind}`)}
+            </a>
+          }
+        />
+        <div className={cn("grid grid-cols-2 gap-2.5 sm:max-w-[30rem]", bare && "hidden")}>
           <label className="flex min-w-0 flex-col gap-1 text-fine font-bold">
             {fb("filterServer")}
             <Select value={query.server} onChange={(event) => setQuery({ ...query, server: event.target.value })}>
@@ -385,6 +349,7 @@ export function TradeBoard() {
               onChange={(event) => setTyped(event.target.value)}
               maxLength={40}
               autoComplete="off"
+              placeholder={t("filterItemHint")}
             />
           </label>
         </div>
@@ -406,7 +371,33 @@ export function TradeBoard() {
           </div>
         )}
         {shown && shown.length === 0 && !waiting && (
-          <p className="text-small text-muted">{filtered ? t("emptyFiltered") : t("empty")}</p>
+          <EmptyState
+            mark="trade"
+            action={
+              filtered ? (
+                <Button
+                  variant="secondary"
+                  size="compact"
+                  onClick={() => {
+                    setTyped("");
+                    setQuery({ ...query, server: "", q: "" });
+                  }}
+                >
+                  {fb("showAll")}
+                </Button>
+              ) : account.status === "signedOut" ? (
+                <a href={signInHref(TRADE_PATH)} className={buttonClasses({ size: "compact" })}>
+                  {fb("signIn")}
+                </a>
+              ) : (
+                <a href={`#${uid}-yours`} className={buttonClasses({ size: "compact" })}>
+                  {t("post")}
+                </a>
+              )
+            }
+          >
+            {filtered ? t("emptyFiltered") : t("empty")}
+          </EmptyState>
         )}
         {shown && shown.length > 0 && (
           <ul
@@ -460,6 +451,55 @@ export function TradeBoard() {
         )}
         {shown && loaded && shown.length >= loaded.limit && loaded.limit > 0 && (
           <p className="text-fine text-muted">{t("capped", { count: loaded.limit })}</p>
+        )}
+      </section>
+
+      <section
+        id={`${uid}-yours`}
+        aria-labelledby={`${uid}-yours-title`}
+        className="panel flex scroll-mt-[calc(var(--spacing-header)+1rem)] flex-col gap-3"
+      >
+        <h2 id={`${uid}-yours-title`}>{t(`yours.${kind}`)}</h2>
+        {(account.status === "idle" || account.status === "loading") && (
+          <p role="status" className="text-small text-muted">
+            {fb("checking")}
+          </p>
+        )}
+        {account.status === "unavailable" && <p className="text-small">{fb("unavailable")}</p>}
+        {account.status === "signedOut" && (
+          <div className="flex flex-col items-start gap-2.5">
+            <p className="max-w-measure text-small">{codes("signInLead")}</p>
+            <a href={signInHref(TRADE_PATH)} className={buttonClasses()}>
+              {fb("signIn")}
+            </a>
+          </div>
+        )}
+        {userId && <ListingForm key={`${userId}:${kind}`} kind={kind} onSaved={reload} />}
+        {userId && own && own.perKind > 0 && (
+          <div>
+            <h3 className="text-subhead">{t("used", { used: mine.length, max: own.perKind })}</h3>
+            <ul className="mt-1 flex flex-col">
+              {mine.map((listing) => (
+                <li
+                  key={listing.id}
+                  className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 border-t border-line py-1.5 text-small first:border-t-0"
+                >
+                  <span className="min-w-0 font-bold break-words">
+                    {itemName(listing)} ×{listing.quantity}
+                  </span>
+                  <span className="text-fine text-muted">{codes("expires", { date: day(listing.expiresOn) })}</span>
+                  <span className="ml-auto">
+                    <ConfirmButton
+                      label={records("delete")}
+                      confirmLabel={fb("deleteYes")}
+                      cancelLabel={fb("keep")}
+                      onConfirm={() => act(() => editorApi.deleteTradeListing(listing.id))}
+                    />
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
         )}
       </section>
     </div>

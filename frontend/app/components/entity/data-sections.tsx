@@ -1,4 +1,5 @@
-import type { CSSProperties, ReactNode } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
+import { ScrollFade } from "@/app/components/ui/ScrollFade";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/locales";
 import type {
@@ -83,10 +84,7 @@ function Items({
           ? localize(entity.name, ctx.locale)
           : localize(item.name, ctx.locale);
         return (
-          <span
-            key={at}
-            className="mr-2 inline-flex items-center gap-1 align-middle last:mr-0"
-          >
+          <span key={at} className="mr-2 last:mr-0">
             {entity?.icon && (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -94,7 +92,7 @@ function Items({
                 alt=""
                 loading="lazy"
                 decoding="async"
-                className="size-5 flex-none object-contain"
+                className="mr-1 inline-block size-5 object-contain align-[-0.3125rem]"
               />
             )}
             {entity ? (
@@ -105,13 +103,11 @@ function Items({
               name
             )}
             {item.qty !== undefined && (everyQty || item.qty !== 1) && (
-              <span className="text-muted tabular-nums">
+              <span className="ml-1 whitespace-nowrap text-muted tabular-nums">
                 ×{ctx.number.format(item.qty)}
               </span>
             )}
-            {at < list.length - 1 && (
-              <span className="-ml-1 text-muted">,</span>
-            )}
+            {at < list.length - 1 && <span className="text-muted">,</span>}
           </span>
         );
       })}
@@ -156,7 +152,8 @@ function PartTable({
 }) {
   const headed = columns.some((column) => column.label);
   return (
-    <div className="rounded-ctl border-2 border-line bg-paper sm:overflow-x-auto">
+    <div className="overflow-hidden rounded-ctl border-2 border-line bg-paper">
+      <ScrollFade className="sm:overflow-x-auto">
       <table className="w-full border-collapse text-small max-sm:block">
         {headed && (
           <thead className="max-sm:sr-only">
@@ -165,7 +162,7 @@ function PartTable({
                 <th
                   key={at}
                   scope="col"
-                  className={`px-3 py-2 font-display font-extrabold whitespace-nowrap ${column.number ? "text-right" : ""}`}
+                  className={`px-3 py-2 align-bottom font-display leading-tight font-extrabold text-balance ${column.number ? "min-w-[3.5rem] text-right" : "min-w-[5.5rem]"}`}
                 >
                   {column.show ?? column.label}
                 </th>
@@ -206,6 +203,7 @@ function PartTable({
           ))}
         </tbody>
       </table>
+      </ScrollFade>
     </div>
   );
 }
@@ -418,29 +416,47 @@ function IsletNames({
   ctx: DataPartContext;
 }) {
   const { locale } = ctx;
-  const counts = grouped(mention.rows, (row) => text(row, "unlock", locale));
+  const unlockOf = (row: Row) => {
+    const unlock = text(row, "unlock", locale);
+    return locale === "eng" ? unlock.replace(/(?<=\S\s)Islets\b/g, "islets") : unlock;
+  };
+  const counts = grouped(mention.rows, unlockOf);
   const usual = counts.sort((a, b) => b[1].length - a[1].length)[0]?.[0];
+  const notes = counts.map(([unlock]) => unlock).filter((unlock) => unlock && unlock !== usual);
+  const mark = (unlock: string) => "*".repeat(notes.indexOf(unlock) + 1);
   return (
-    <Words>
-      {mention.rows.map((row, at) => {
-        const unlock = text(row, "unlock", locale);
-        const page = isletPage(ctx.islets ?? [], rowIsletName(row));
-        return (
-          <li key={at}>
-            {page ? (
-              <Link href={entityHref(page)} className="link">
-                {text(row, "islet", locale)}
-              </Link>
-            ) : (
-              text(row, "islet", locale)
-            )}
-            {unlock && unlock !== usual && (
-              <span className="ml-1.5 font-normal text-muted">{unlock}</span>
-            )}
-          </li>
-        );
-      })}
-    </Words>
+    <>
+      <Words>
+        {mention.rows.map((row, at) => {
+          const unlock = unlockOf(row);
+          const page = isletPage(ctx.islets ?? [], rowIsletName(row));
+          return (
+            <li key={at}>
+              {page ? (
+                <Link href={entityHref(page)} className="link">
+                  {text(row, "islet", locale)}
+                </Link>
+              ) : (
+                text(row, "islet", locale)
+              )}
+              {notes.includes(unlock) && (
+                <span className="ml-0.5 font-extrabold text-muted" title={unlock}>
+                  {mark(unlock)}
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </Words>
+      {notes.map((unlock) => (
+        <p key={unlock} className="mt-1.5 text-fine text-muted">
+          <span aria-hidden className="mr-1 font-extrabold">
+            {mark(unlock)}
+          </span>
+          {unlock}
+        </p>
+      ))}
+    </>
   );
 }
 
@@ -493,21 +509,27 @@ function RequestedFurniture({
 }) {
   const { locale } = ctx;
   const columns = mention.section.columns;
+  const homes = grouped(mention.rows, (row) => text(row, "request", locale));
   return (
-    <PartTable
-      columns={[
-        { label: label(columns, "request", locale) },
-        { label: label(columns, "group", locale) },
-        { label: label(columns, "furniture", locale) },
-        { label: label(columns, "bonus", locale), number: true },
-      ]}
-      rows={mention.rows.map((row) => [
-        text(row, "request", locale),
-        text(row, "group", locale),
-        listed(items(row, "furniture"), ctx, true),
-        figure(row, "bonus") === null ? null : `+${ctx.number.format(figure(row, "bonus") ?? 0)}`,
-      ])}
-    />
+    <>
+      {homes.map(([home, rows]) => (
+        <div key={home} className="mt-3 first:mt-0">
+          <Label>{home}</Label>
+          <PartTable
+            columns={[
+              { label: label(columns, "furniture", locale) },
+              { label: label(columns, "group", locale) },
+              { label: label(columns, "bonus", locale), number: true },
+            ]}
+            rows={rows.map((row) => [
+              listed(items(row, "furniture"), ctx, true),
+              text(row, "group", locale),
+              figure(row, "bonus") === null ? null : `+${ctx.number.format(figure(row, "bonus") ?? 0)}`,
+            ])}
+          />
+        </div>
+      ))}
+    </>
   );
 }
 
@@ -630,39 +652,18 @@ function RuledList({
   mention: DataMention;
   ctx: DataPartContext;
 }) {
-  const { locale, entity } = ctx;
   const rows = mention.rows.slice(0, LIST_ROWS);
-  const filled = (row: Row, column: DataColumn) =>
-    column.type === "items"
-      ? items(row, column.key).length > 0
-      : column.type === "number"
-        ? figure(row, column.key) !== null
-        : text(row, column.key, locale) !== "";
-  const columns = mention.section.columns.filter(
-    (column) =>
-      rows.some((row) => filled(row, column)) &&
-      !mention.rows.every((row) =>
-        items(row, column.key).some((item) => item.ref === entity.id),
-      ),
-  );
+  const columns = filledColumns(mention, ctx, rows);
   const lead = columns.find((column) => column.type !== "number") ?? columns[0];
   if (!lead) return null;
   const ordered = [lead, ...columns.filter((column) => column !== lead)];
-  const cell = (row: Row, column: DataColumn): ReactNode => {
-    if (column.type === "items") return listed(items(row, column.key), ctx);
-    if (column.type === "number") {
-      const value = figure(row, column.key);
-      return value === null ? null : ctx.number.format(value);
-    }
-    return text(row, column.key, locale) || null;
-  };
   return (
     <PartTable
       columns={ordered.map((column) => ({
-        label: localize(column.label, locale),
+        label: localize(column.label, ctx.locale),
         number: column.type === "number",
       }))}
-      rows={rows.map((row) => ordered.map((column) => cell(row, column)))}
+      rows={rows.map((row) => ordered.map((column) => cellOf(row, column, ctx)))}
     />
   );
 }
@@ -685,19 +686,94 @@ const LAYOUTS: Record<
   "neighbor-requests": NeighborRequests,
 };
 
-function layoutFor(mention: DataMention, entity: Entity) {
-  if (mention.key === "islets" && entity.kind === "critter") return IsletNames;
-  return (
-    LAYOUTS[`${mention.key}/${mention.section.id}`] ??
-    LAYOUTS[mention.key] ??
-    RuledList
+function filledColumns(mention: DataMention, ctx: DataPartContext, rows: Row[]): DataColumn[] {
+  const { locale, entity } = ctx;
+  const filled = (row: Row, column: DataColumn) =>
+    column.type === "items"
+      ? items(row, column.key).length > 0
+      : column.type === "number"
+        ? figure(row, column.key) !== null
+        : text(row, column.key, locale) !== "";
+  return mention.section.columns.filter(
+    (column) =>
+      rows.some((row) => filled(row, column)) &&
+      !mention.rows.every((row) =>
+        items(row, column.key).some((item) => item.ref === entity.id),
+      ),
   );
+}
+
+function cellOf(row: Row, column: DataColumn, ctx: DataPartContext): ReactNode {
+  if (column.type === "items") return listed(items(row, column.key), ctx);
+  if (column.type === "number") {
+    const value = figure(row, column.key);
+    return value === null ? null : ctx.number.format(value);
+  }
+  return text(row, column.key, ctx.locale) || null;
+}
+
+function OneRow({
+  mention,
+  ctx,
+  omit,
+}: {
+  mention: DataMention;
+  ctx: DataPartContext;
+  omit?: ReadonlySet<string>;
+}) {
+  const row = mention.rows[0];
+  const columns = filledColumns(mention, ctx, [row]).filter((column) => !omit?.has(column.key));
+  return (
+    <dl className="grid grid-cols-[minmax(6rem,38%)_minmax(0,1fr)] gap-x-3 text-small">
+      {columns.map((column, at) => (
+        <Fragment key={column.key}>
+          <dt className={`py-1.5 font-extrabold text-muted ${at > 0 ? "border-t-2 border-dashed border-line" : ""}`}>
+            {localize(column.label, ctx.locale)}
+          </dt>
+          <dd className={`min-w-0 py-1.5 text-pretty ${at > 0 ? "border-t-2 border-dashed border-line" : ""}`}>
+            {cellOf(row, column, ctx)}
+          </dd>
+        </Fragment>
+      ))}
+    </dl>
+  );
+}
+
+function specificLayout(mention: DataMention, entity: Entity) {
+  if (mention.key === "islets" && entity.kind === "critter") return IsletNames;
+  return LAYOUTS[`${mention.key}/${mention.section.id}`] ?? LAYOUTS[mention.key];
+}
+
+export function isOneRow(mention: DataMention, entity: Entity): boolean {
+  return mention.rows.length === 1 && !specificLayout(mention, entity);
+}
+
+function layoutFor(mention: DataMention, entity: Entity) {
+  return specificLayout(mention, entity) ?? (isOneRow(mention, entity) ? OneRow : RuledList);
+}
+
+function truncated(mention: DataMention, entity: Entity): boolean {
+  const layout = layoutFor(mention, entity);
+  if (layout === RuledList) return mention.rows.length > LIST_ROWS;
+  if (layout === Routine) {
+    const free = mention.rows.filter((row) => windowsOf(text(row, "hours", "eng" as Locale)).length === 0);
+    return free.length > WORD_ROWS;
+  }
+  return false;
 }
 
 const ACCENT: Partial<Record<Entity["kind"], string>> = {
   neighbor: "neighbors",
   critter: "gallery",
 };
+
+function accentOf(entity: Entity): CSSProperties {
+  const tone = ACCENT[entity.kind] ?? "starsea";
+  return {
+    "--accent": `var(--${tone}-deep)`,
+    "--accent-text": `var(--${tone}-text)`,
+  } as CSSProperties;
+}
 
 export function DataParts({
   mentions,
@@ -711,13 +787,11 @@ export function DataParts({
   intro?: ReactNode;
 }) {
   const tables = [...new Map(mentions.map((mention) => [mention.key, mention])).values()];
-  const tone = ACCENT[ctx.entity.kind] ?? "starsea";
-  const accent = {
-    "--accent": `var(--${tone}-deep)`,
-    "--accent-text": `var(--${tone}-text)`,
-  } as CSSProperties;
+  const cut = tables.filter((table) =>
+    mentions.some((mention) => mention.key === table.key && truncated(mention, ctx.entity)),
+  );
   return (
-    <div className="flex flex-col gap-1" style={accent}>
+    <div className="flex flex-col gap-1" style={accentOf(ctx.entity)}>
       {intro}
       {mentions.map((mention, at) => {
         const Layout = layoutFor(mention, ctx.entity);
@@ -732,13 +806,48 @@ export function DataParts({
           </div>
         );
       })}
-      <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-fine">
-        {tables.map((table) => (
-          <Link key={table.key} href={`/data/${table.key}`} className="link">
-            {tables.length > 1 ? localize(table.title, ctx.locale) : more(table)}
-          </Link>
-        ))}
-      </p>
+      {cut.length > 0 && (
+        <p className="mt-1 flex flex-wrap gap-x-4 text-fine">
+          {cut.map((table) => (
+            <Link key={table.key} href={`/data/${table.key}`} className="link py-1">
+              {tables.length > 1 ? localize(table.title, ctx.locale) : more(table)}
+            </Link>
+          ))}
+        </p>
+      )}
     </div>
+  );
+}
+
+export function OneRowFacts({
+  groups,
+  ctx,
+  omit = {},
+}: {
+  groups: { key: string; title: string; href?: string; mentions: DataMention[] }[];
+  ctx: DataPartContext;
+  omit?: Readonly<Record<string, ReadonlySet<string>>>;
+}) {
+  return (
+    <ul
+      className={`grid gap-3 ${groups.length > 1 ? "md:grid-cols-2" : "max-w-[35rem]"}`}
+      style={accentOf(ctx.entity)}
+    >
+      {groups.map((group) => (
+        <li key={group.key} className="panel min-w-0 px-4 py-3">
+          <h3 className="mb-1 font-display text-lead font-extrabold">
+            <Link href={group.href ?? `/data/${group.key}`} className="link text-ink!">
+              {group.title}
+            </Link>
+          </h3>
+          {group.mentions.map((mention) => (
+            <Fragment key={mention.section.id}>
+              {group.mentions.length > 1 && <Label>{localize(mention.section.title, ctx.locale)}</Label>}
+              <OneRow mention={mention} ctx={ctx} omit={omit[group.key]} />
+            </Fragment>
+          ))}
+        </li>
+      ))}
+    </ul>
   );
 }

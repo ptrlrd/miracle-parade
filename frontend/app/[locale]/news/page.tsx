@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
-import { getFormatter, getLocale, getTranslations } from "next-intl/server";
-import { Tag } from "@/app/components/ui";
+import { getLocale, getTranslations } from "next-intl/server";
+import { getSiteFormatter } from "@/i18n/server-format";
+import { ExternalLink } from "lucide-react";
+import { EnglishNote, LeafHeading, Tag } from "@/app/components/ui";
+import { TitleMark } from "@/app/components/icons/ArtMark";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
-import { getNews, getOfficialPosts } from "@/lib/api";
-import { localize } from "@/lib/localize";
+import { distinctNews, getNews, getOfficialPosts } from "@/lib/api";
+import { inEnglish, localize } from "@/lib/localize";
 import { pageMetadata } from "@/lib/seo";
 import { PageData } from "@/app/components/server/PageData";
 
@@ -15,9 +18,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function NewsPage() {
   const t = await getTranslations();
-  const format = await getFormatter();
+  const format = await getSiteFormatter();
   const locale = (await getLocale()) as Locale;
-  const [items, posts] = await Promise.all([getNews(), getOfficialPosts()]);
+  const [all, posts] = await Promise.all([getNews(), getOfficialPosts()]);
+  const items = distinctNews(all);
+  const englishNote = t("detail.shownInEnglish");
   const list =
     items.length === 0 ? (
       <p className="text-muted">{t("news.empty")}</p>
@@ -35,32 +40,34 @@ export default async function NewsPage() {
                   })}
                 </time>
               </p>
-              <h2 className="text-heading">
+              <h2 className="text-heading" lang={inEnglish(item.title, locale) ? "en" : undefined}>
                 <Link href={`/news/${item.id}`} className="link">
                   {localize(item.title, locale)}
                 </Link>
               </h2>
               {localize(item.summary, locale) && (
-                <p className="max-w-[72ch]">{localize(item.summary, locale)}</p>
+                <p className="max-w-measure" lang={inEnglish(item.summary, locale) ? "en" : undefined}>
+                  {localize(item.summary, locale)}
+                </p>
+              )}
+              {(inEnglish(item.title, locale) || inEnglish(item.summary, locale)) && (
+                <EnglishNote>{englishNote}</EnglishNote>
               )}
               <p className="text-small">
-                <b className="font-extrabold">{t("news.official")}:</b>{" "}
-                <a href={item.sourceUrl} target="_blank" rel="noopener" className="link">
-                  {item.curated === false ? t("news.readOfficial") : item.officialTitle}
-                </a>
+                {item.curated === false ? (
+                  <a href={item.sourceUrl} target="_blank" rel="noopener" className="link inline-flex items-center gap-1">
+                    {t("news.official")}
+                    <ExternalLink aria-hidden className="size-3.5" strokeWidth={2.6} />
+                  </a>
+                ) : (
+                  <>
+                    <b className="font-extrabold">{t("news.official")}:</b>{" "}
+                    <a href={item.sourceUrl} target="_blank" rel="noopener" className="link" lang="en">
+                      {item.officialTitle}
+                    </a>
+                  </>
+                )}
               </p>
-              {item.tags.length > 0 && (
-                <ul className="flex flex-wrap gap-1.5">
-                  {item.tags.map((tag) => (
-                    <li
-                      key={tag}
-                      className="rounded-full bg-panel-edge px-2 text-fine leading-5 font-bold"
-                    >
-                      {tag}
-                    </li>
-                  ))}
-                </ul>
-              )}
             </article>
           </li>
         ))}
@@ -75,8 +82,11 @@ export default async function NewsPage() {
         kind="CollectionPage"
       />
       <div className="sheet p-4 sm:p-[1.625rem]">
-        <header className="max-w-[68ch]">
-          <h1>{t("nav.news")}</h1>
+        <header className="max-w-measure">
+          <div className="flex items-center gap-2.5">
+            <TitleMark name="news" />
+            <h1>{t("nav.news")}</h1>
+          </div>
           <p className="mt-3 text-lead">{t("news.lead")}</p>
         </header>
         {posts.length === 0 ? (
@@ -90,15 +100,13 @@ export default async function NewsPage() {
               {list}
               <p className="mt-6 text-small text-muted">{t("news.note")}</p>
             </div>
-            <section aria-labelledby="official-posts" className="min-w-0">
-              <h2 id="official-posts" className="text-subhead">
-                {t("news.posts.title")}
-              </h2>
-              <p className="mt-1.5 text-small text-muted">{t("news.posts.note")}</p>
-              <ol className="mt-3 flex flex-col gap-3">
+            <section aria-labelledby="official-posts" className="min-w-0 max-lg:order-first">
+              <LeafHeading id="official-posts" title={t("news.posts.title")} tone="starsea" className="mb-1" />
+              <p className="text-small text-muted">{t("news.posts.note")}</p>
+              <ol className="-mx-4 mt-3 flex snap-x gap-3 overflow-x-auto px-4 pb-2 sm:-mx-[1.625rem] sm:px-[1.625rem] lg:mx-0 lg:snap-none lg:flex-col lg:overflow-visible lg:px-0 lg:pb-0">
                 {posts.map((post) => (
-                  <li key={post.id}>
-                    <article className="panel flex flex-col gap-1.5">
+                  <li key={post.id} className="w-[16.5rem] flex-none snap-start lg:w-auto">
+                    <article className="panel flex h-full flex-col gap-1.5">
                       <time dateTime={post.publishedAt} className="text-small text-muted">
                         {format.dateTime(new Date(post.publishedAt), {
                           dateStyle: "medium",
@@ -109,7 +117,7 @@ export default async function NewsPage() {
                       {post.excerpt && (
                         <p className="text-small [overflow-wrap:anywhere]">{post.excerpt}</p>
                       )}
-                      <p className="text-small">
+                      <p className="mt-auto text-small">
                         <a
                           href={post.url}
                           target="_blank"

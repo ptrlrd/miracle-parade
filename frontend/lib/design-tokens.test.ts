@@ -111,8 +111,9 @@ describe("token contrast (WCAG AA)", () => {
   const SKY = ["--ground", "--ground-mid", "--ground-low", "--ground-glow"];
   const PAPER = ["--sheet", "--paper", "--chip", "--panel"];
   const TEXT_PAIRS: [fg: string[], bg: string[]][] = [
-    [["--ground-ink", "--ground-muted", "--ground-link"], SKY],
+    [["--ground-ink", "--ground-muted", "--ground-link", "--ground-accent"], SKY],
     [["--bar-ink", "--bar-muted"], ["--bar", "--bar-raise"]],
+    [["--night-sea-ink", "--night-sea-muted"], ["--night-sea", "--night-sea-mid"]],
     [["--sheet-ink", "--sheet-muted", "--sheet-link"], [...PAPER, "--panel-edge", "--note"]],
     [["--action-bright-ink"], ["--action-bright", "--action-bright-press"]],
     [["--action-deep-ink"], ["--action-deep", "--action-deep-press"]],
@@ -145,7 +146,22 @@ describe("token contrast (WCAG AA)", () => {
       ],
       ["--paper", "--panel"],
     ],
+    [
+      ["--sheet-ink"],
+      [
+        "--neighbors-bright",
+        "--gallery-bright",
+        "--furniture-bright",
+        "--clothing-bright",
+        "--recipes-bright",
+        "--starsea-bright",
+        "--currencies-bright",
+        "--shops-bright",
+        "--items-bright",
+      ],
+    ],
     [["--rarity-common-ink"], ["--rarity-common"]],
+    [["--sheet-muted", "--sheet-link"], ["--tile", "--sheet-border"]],
     [["--rarity-rare-ink"], ["--rarity-rare"]],
     [["--rarity-stellar-ink"], ["--rarity-stellar"]],
     [["--tag-positive-ink"], ["--tag-positive"]],
@@ -159,11 +175,24 @@ describe("token contrast (WCAG AA)", () => {
   ];
 
   const UI_PAIRS: [fg: string[], bg: string[]][] = [
-    [["--ground-focus", "--ground-accent", "--ground-rule-strong"], SKY],
+    [["--ground-focus", "--ground-rule-strong"], SKY],
     [["--sheet-ink", "--line-strong"], ["--sheet", "--paper", "--panel"]],
     [["--action-bright", "--highlight"], ["--bar"]],
     [["--action-deep-press"], ["--sheet", "--paper", "--panel"]],
     [["--hour-on"], ["--sheet", "--panel-edge"]],
+    [
+      ["--art-line"],
+      [
+        "--art-tile-mustard",
+        "--art-tile-olive",
+        "--art-tile-sage",
+        "--art-tile-moss",
+        "--art-tile-slate",
+        "--art-tile-tan",
+        "--art-tile-lilac",
+        "--art-tile-rose",
+      ],
+    ],
   ];
 
   it("the browser bar color matches --bar", () => {
