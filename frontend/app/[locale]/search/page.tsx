@@ -1,17 +1,20 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { Search } from "lucide-react";
-import { TitleMark } from "@/app/components/icons/ArtMark";
+import { ArtMark, TitleMark } from "@/app/components/icons/ArtMark";
 import { SectionArt } from "@/app/components/shell/SectionArt";
-import { Button, IconTile, LeafHeading } from "@/app/components/ui";
+import { Badge, Button, IconTile, LeafHeading } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { search, searchData, type DataHit } from "@/lib/api";
 import { KIND_SEGMENT, kindHref } from "@/lib/entity-links";
+import { sitePages } from "@/lib/site-pages";
+import { searchSitePages, type SitePage } from "@/lib/site-search";
 
 const MAX_QUERY = 80;
 const PER_GROUP = 20;
+const PAGE_HITS = 8;
 
 type Props = { searchParams: Promise<{ q?: string | string[] }> };
 
@@ -60,6 +63,32 @@ function dataTables(hits: DataHit[]): { key: string; title: string; hits: DataHi
   return [...tables.values()];
 }
 
+function PageHits({ pages, title, tool, page }: { pages: SitePage[]; title: string; tool: string; page: string }) {
+  if (pages.length === 0) return null;
+  return (
+    <section aria-labelledby="search-pages" className="mt-8">
+      <LeafHeading id="search-pages" title={title} tone="action" variant="article" count={pages.length} />
+      <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        {pages.map((hit) => (
+          <li key={hit.href} className="min-w-0">
+            <Link
+              href={hit.href}
+              className="flex h-full min-h-14 items-center gap-3 rounded-ctl bg-panel p-2 pr-3 text-ink transition-colors duration-150 hover:bg-panel-edge"
+            >
+              <ArtMark name={hit.art} className="size-10 shrink-0" />
+              <span className="min-w-0 flex-1">
+                <span className="block leading-tight font-extrabold break-words">{hit.title}</span>
+                {hit.description && <span className="mt-0.5 line-clamp-2 text-fine text-muted">{hit.description}</span>}
+              </span>
+              <Badge className="shrink-0 bg-paper text-muted">{hit.tool ? tool : page}</Badge>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 async function Results({ searchParams }: Props) {
   const query = queryOf((await searchParams).q);
   const [t, locale] = await Promise.all([getTranslations(), getLocale() as Promise<Locale>]);
@@ -72,10 +101,20 @@ async function Results({ searchParams }: Props) {
       </>
     );
   }
-  const [groups, data] = await Promise.all([
+  const [groups, data, messages] = await Promise.all([
     search(query, locale, { perGroup: PER_GROUP }).catch(() => null),
     searchData(query, locale).catch(() => [] as DataHit[]),
+    getMessages(),
   ]);
+  const matchedPages = searchSitePages(sitePages(messages), query, PAGE_HITS);
+  const pageHits = (
+    <PageHits
+      pages={matchedPages}
+      title={t("shell.searchPages")}
+      tool={t("shell.searchToolBadge")}
+      page={t("shell.searchPageBadge")}
+    />
+  );
   if (!groups) {
     return (
       <>
@@ -83,11 +122,12 @@ async function Results({ searchParams }: Props) {
         <p role="alert" className="mt-6 font-bold">
           {t("shell.searchError")}
         </p>
+        {pageHits}
       </>
     );
   }
   const tables = dataTables(data);
-  const total = groups.reduce((sum, group) => sum + group.results.length, 0) + data.length;
+  const total = groups.reduce((sum, group) => sum + group.results.length, 0) + data.length + matchedPages.length;
   return (
     <>
       {form}
@@ -102,6 +142,7 @@ async function Results({ searchParams }: Props) {
           <p className="mt-1 text-small">{t("shell.searchNoResultsHint")}</p>
         </div>
       )}
+      {pageHits}
       {groups.map((group) => (
         <section key={group.kind} aria-labelledby={`search-${group.kind}`} className="mt-8">
           <LeafHeading

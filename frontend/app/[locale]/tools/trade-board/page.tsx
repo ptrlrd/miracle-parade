@@ -5,6 +5,7 @@ import { TradeBoard } from "@/app/components/tools/TradeBoard";
 import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
 import { TitleMark } from "@/app/components/icons/ArtMark";
+import { SharePage } from "@/app/components/share/SharePage";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("tradeBoard");
@@ -32,7 +33,8 @@ export default async function TradeBoardPage() {
           </p>
           <div className="mt-1 flex items-center gap-2.5">
             <TitleMark name="trade" />
-            <h1>{t("tradeBoard.title")}</h1>
+            <h1 className="min-w-0">{t("tradeBoard.title")}</h1>
+            <SharePage title={t("tradeBoard.title")} className="ms-auto shrink-0" />
           </div>
           <p className="mt-2 max-w-measure text-small sm:text-base">{t("tradeBoard.lead")}</p>
           <p className="mt-1 text-small">

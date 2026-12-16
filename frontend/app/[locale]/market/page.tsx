@@ -6,6 +6,7 @@ import type { Locale } from "@/i18n/locales";
 import { getMarketCatalog, getShopCurrencyName } from "@/lib/calculator-data";
 import { pageMetadata } from "@/lib/seo";
 import { TitleMark } from "@/app/components/icons/ArtMark";
+import { SharePage } from "@/app/components/share/SharePage";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("marketBoard");
@@ -34,7 +35,8 @@ export default async function MarketBoardPage() {
           heading={
             <div className="flex items-center gap-2.5">
               <TitleMark name="market" className="max-[380px]:hidden" />
-              <h1>{t("nav.market")}</h1>
+              <h1 className="min-w-0">{t("nav.market")}</h1>
+              <SharePage title={t("nav.market")} className="ms-auto shrink-0" />
             </div>
           }
         />

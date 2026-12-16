@@ -1,6 +1,8 @@
 import { Suspense, type ReactNode } from "react";
+import { useMessages } from "next-intl";
 
 import GlobalSearch from "@/app/components/search/GlobalSearch";
+import { sitePages } from "@/lib/site-pages";
 import BottomNav from "./BottomNav";
 import Footer from "./Footer";
 import Header from "./Header";
@@ -9,6 +11,7 @@ import { useShellStrings } from "./strings";
 
 export default function AppShell({ children }: { children: ReactNode }) {
   const s = useShellStrings();
+  const pages = sitePages(useMessages());
   return (
     <div className="flex min-h-dvh flex-1 flex-col pb-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom))] lg:pb-0">
       <a
@@ -23,7 +26,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
       </main>
       <Footer />
       <BottomNav />
-      <GlobalSearch />
+      <GlobalSearch pages={pages} />
       <Suspense fallback={null}>
         <PageCounter />
       </Suspense>

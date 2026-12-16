@@ -7,6 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { getStarseaCallData } from "@/lib/calculator-data";
 import { pageMetadata } from "@/lib/seo";
 import { TitleMark } from "@/app/components/icons/ArtMark";
+import { SharePage } from "@/app/components/share/SharePage";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("starseaCall");
@@ -38,7 +39,8 @@ export default async function StarseaCallTrackerPage() {
           </p>
           <div className="mt-1 flex items-center gap-2.5">
             <TitleMark name="wish" />
-            <h1>{t("starseaCall.title")}</h1>
+            <h1 className="min-w-0">{t("starseaCall.title")}</h1>
+            <SharePage title={t("starseaCall.title")} className="ms-auto shrink-0" />
           </div>
           <p className="mt-2 max-w-measure text-small sm:text-base">{t("starseaCall.lead")}</p>
         </header>

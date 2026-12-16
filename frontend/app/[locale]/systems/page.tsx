@@ -7,6 +7,7 @@ import { listDataTables } from "@/lib/data-tables";
 import { pageMetadata } from "@/lib/seo";
 import { inListedOrder, loadedOrNone, SYSTEMS } from "@/lib/systems";
 import { ArtMark, TitleMark } from "@/app/components/icons/ArtMark";
+import { SharePage } from "@/app/components/share/SharePage";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations();
@@ -31,7 +32,8 @@ export default async function SystemsPage() {
         <header>
           <div className="flex items-center gap-2.5">
             <TitleMark name="systems" />
-            <h1>{t("nav.systems")}</h1>
+            <h1 className="min-w-0">{t("nav.systems")}</h1>
+            <SharePage title={t("nav.systems")} className="ms-auto shrink-0" />
           </div>
           <p className="mt-2 max-w-measure text-small sm:text-base">{t("systems.lead")}</p>
         </header>

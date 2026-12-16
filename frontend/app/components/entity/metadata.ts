@@ -10,11 +10,11 @@ import { localize } from "@/lib/localize";
 import {
   alternatesFor,
   clip,
-  entityShare,
   fitTitle,
   GAME_NAME,
   gameName,
   shareMeta,
+  twitterCard,
 } from "@/lib/seo";
 import type { Entity, Recipe } from "@/types/game-data";
 import { dishMetaSentences } from "./dish-data";
@@ -380,18 +380,13 @@ export async function entityMetadata(entity: Entity | null): Promise<Metadata> {
       gameName(locale),
     );
   const href = entityHref(entity);
-  const share = entityShare(entity.icon, name);
+  const openGraph = shareMeta(locale, { title: shown, description: summary, href });
   return {
     title,
     description: summary,
     alternates: alternatesFor(href, locale),
-    openGraph: shareMeta(locale, {
-      title: shown,
-      description: summary,
-      href,
-      images: share.images,
-    }),
-    twitter: { card: share.card },
+    openGraph,
+    twitter: twitterCard(openGraph.images),
     robots: robotsFor(href),
   };
 }

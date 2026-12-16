@@ -23,11 +23,13 @@ import {
   clip,
   fitTitle,
   shareMeta,
+  twitterCard,
 } from "@/lib/seo";
 import { buildTimeSlugs, PUBLIC_API_URL, TABLE_GUIDES } from "@/lib/site";
 import { systemsForTable } from "@/lib/systems";
 import { ENTITY_KINDS, type Entity } from "@/types/game-data";
 import { TitleMark } from "@/app/components/icons/ArtMark";
+import { SharePage } from "@/app/components/share/SharePage";
 
 type Props = PageProps<"/[locale]/data/[key]">;
 
@@ -57,12 +59,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const intro = localize(table.intro ?? {}, locale);
   const description = clip(intro.length >= 70 ? intro : [intro, counted].filter(Boolean).join(" "));
   const href = `/data/${key}`;
+  const openGraph = shareMeta(locale, { title: shown, description, href });
   return {
     title,
     description,
     alternates: alternatesFor(href, locale),
-    openGraph: shareMeta(locale, { title: shown, description, href }),
-    twitter: { card: "summary_large_image" },
+    openGraph,
+    twitter: twitterCard(openGraph.images),
   };
 }
 
@@ -139,7 +142,8 @@ export default async function DataTablePage({ params }: Props) {
           </p>
           <div className="mt-1 flex items-center gap-2.5">
             <TitleMark name="data" />
-            <h1>{name}</h1>
+            <h1 className="min-w-0">{name}</h1>
+            <SharePage title={name} className="ms-auto shrink-0" />
           </div>
           {intro && <p className="mt-2 max-w-measure text-small sm:text-base">{intro}</p>}
           {guide && (

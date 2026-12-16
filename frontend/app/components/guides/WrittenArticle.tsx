@@ -21,8 +21,10 @@ import {
   clip,
   fitTitle,
   shareMeta,
+  twitterCard,
 } from "@/lib/seo";
 import type { Localized } from "@/types/game-data";
+import { SharePage } from "@/app/components/share/SharePage";
 
 export interface WrittenPage {
   id: string;
@@ -51,17 +53,18 @@ export async function writtenMetadata(
   const description = clip(
     localize(page.description, locale) || plainText(localize(page.notes, locale)).slice(0, 400),
   );
+  const share = shareMeta(locale, { title: shown, description, href });
   return {
     title,
     description,
     alternates: alternatesFor(href, locale),
     openGraph: {
-      ...shareMeta(locale, { title: shown, description, href }),
+      ...share,
       type: "article",
       publishedTime: page.createdAt,
       modifiedTime: page.updatedAt,
     },
-    twitter: { card: "summary_large_image" },
+    twitter: twitterCard(share.images),
   };
 }
 
@@ -234,6 +237,7 @@ export async function WrittenArticle({
           {tag && <Tag>{tag}</Tag>}
           <span>{t("guides.updated", { date: day(page.updatedAt) })}</span>
           {page.authors.length > 0 && <span>{t("guides.by", { names: page.authors.join(", ") })}</span>}
+          <SharePage title={name} />
         </p>
       </header>
 

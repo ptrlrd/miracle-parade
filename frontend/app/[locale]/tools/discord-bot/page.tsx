@@ -6,6 +6,7 @@ import { CopyText, LeafHeading, buttonClasses } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
 import { DISCORD_URL, MOBAI_DASHBOARD_URL, MOBAI_INVITE_URL } from "@/lib/site";
+import { SharePage } from "@/app/components/share/SharePage";
 
 type Command = { key: string; text: string };
 
@@ -86,7 +87,8 @@ export default async function DiscordBotPage() {
           </p>
           <div className="mt-1 flex items-center gap-2.5">
             <TitleMark name="mobai" />
-            <h1>{t("discordBot.title")}</h1>
+            <h1 className="min-w-0">{t("discordBot.title")}</h1>
+            <SharePage title={t("discordBot.title")} className="ms-auto shrink-0" />
           </div>
           <p className="mt-2 max-w-measure text-small sm:text-base">{t("discordBot.lead")}</p>
           <div className="mt-4 flex flex-wrap gap-2.5">

@@ -9,6 +9,7 @@ import { isRetitled, listDataTables, type DataTableSummary } from "@/lib/data-ta
 import { pageMetadata } from "@/lib/seo";
 import { PageData } from "@/app/components/server/PageData";
 import { TitleMark } from "@/app/components/icons/ArtMark";
+import { SharePage } from "@/app/components/share/SharePage";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations();
@@ -126,7 +127,8 @@ export default async function DataIndexPage() {
       <div className="sheet p-3.5 sm:p-[1.625rem]">
         <div className="flex items-center gap-2.5">
           <TitleMark name="data" />
-          <h1>{t("nav.data")}</h1>
+          <h1 className="min-w-0">{t("nav.data")}</h1>
+          <SharePage title={t("nav.data")} className="ms-auto shrink-0" />
         </div>
         <p className="mt-2 max-w-measure text-small sm:text-base">{t("data.lead")}</p>
         <p className="mt-2 text-small">

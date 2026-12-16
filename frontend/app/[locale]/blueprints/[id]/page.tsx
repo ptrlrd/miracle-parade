@@ -14,7 +14,7 @@ import { getBlueprint, getBlueprintTags } from "@/lib/blueprints-server";
 import { entityHref } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
 import { artSource } from "@/lib/placeholder-art";
-import { absoluteUrl, alternatesFor, clip, fitTitle, GAME_NAME, jsonLd, localePath, shareMeta } from "@/lib/seo";
+import { absoluteUrl, alternatesFor, clip, fitTitle, GAME_NAME, jsonLd, localePath, shareMeta, twitterCard } from "@/lib/seo";
 import { buildTimeSlugs } from "@/lib/site";
 import type { Entity, EntityKind } from "@/types/game-data";
 
@@ -48,23 +48,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { heading, description } = await summarize(blueprint, locale);
   const { title, shown } = fitTitle(blueprint.title, heading);
   const href = `${BLUEPRINTS_PATH}/${blueprint.id}`;
+  const share = shareMeta(locale, {
+    title: shown,
+    description,
+    href,
+    ...(blueprint.image
+      ? { images: [{ url: blueprint.image.large, width: 1600, height: 1000, alt: blueprint.title }] }
+      : {}),
+  });
   return {
     title,
     description,
     alternates: alternatesFor(href, locale),
     openGraph: {
-      ...shareMeta(locale, {
-        title: shown,
-        description,
-        href,
-        ...(blueprint.image
-          ? { images: [{ url: blueprint.image.large, width: 1600, height: 1000, alt: blueprint.title }] }
-          : {}),
-      }),
+      ...share,
       type: "article",
       publishedTime: `${blueprint.sharedOn}T00:00:00Z`,
     },
-    twitter: { card: "summary_large_image" },
+    twitter: twitterCard(share.images),
   };
 }
 

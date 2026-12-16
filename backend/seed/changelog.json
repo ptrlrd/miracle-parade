@@ -4,6 +4,34 @@
   "datasets": {
     "site-changes": [
       {
+        "date": "2026-12-16",
+        "title": {
+          "eng": "Links to the wiki now show a rich picture card on X, Discord and Reddit, and every page has a Share button"
+        },
+        "href": "/tools"
+      },
+      {
+        "date": "2026-12-16",
+        "title": {
+          "eng": "Every recipe by Chef Level on one page, with shareable level cards"
+        },
+        "href": "/recipes/by-chef-level"
+      },
+      {
+        "date": "2026-12-16",
+        "title": {
+          "eng": "Site search now finds tools and pages like the Outfit studio and Calendar"
+        },
+        "href": "/search?q=outfit%20studio"
+      },
+      {
+        "date": "2026-12-16",
+        "title": {
+          "eng": "The calendar now has the whole Season of Snowfall: Starry Surprise Day, New Year Fireworks, Spring Revel, Gravity Day and more"
+        },
+        "href": "/calendar"
+      },
+      {
         "date": "2026-12-15",
         "title": {
           "eng": "Shared Outfit studio links now show the look's picture in Discord, X and Reddit previews"

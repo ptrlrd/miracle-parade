@@ -4,9 +4,11 @@ import { PageData } from "@/app/components/server/PageData";
 import { RecipeFinder } from "@/app/components/tools/RecipeFinder";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
+import { CHEF_LEVELS_PATH } from "@/lib/chef-levels";
 import { getRecipeFinderData, getShopCurrencyName } from "@/lib/calculator-data";
 import { pageMetadata } from "@/lib/seo";
 import { TitleMark } from "@/app/components/icons/ArtMark";
+import { SharePage } from "@/app/components/share/SharePage";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("recipeFinder");
@@ -41,9 +43,15 @@ export default async function RecipeFinderPage() {
           </p>
           <div className="mt-1 flex items-center gap-2.5">
             <TitleMark name="pot" />
-            <h1>{t("recipeFinder.title")}</h1>
+            <h1 className="min-w-0">{t("recipeFinder.title")}</h1>
+            <SharePage title={t("recipeFinder.title")} className="ms-auto shrink-0" />
           </div>
           <p className="mt-2 max-w-measure text-small sm:text-base">{t("recipeFinder.lead")}</p>
+          <p className="mt-2 text-small">
+            <Link href={CHEF_LEVELS_PATH} className="link">
+              {t("chefLevels.browseLink")}
+            </Link>
+          </p>
         </header>
         <RecipeFinder recipes={data.recipes} ingredients={data.ingredients} currency={currency} />
       </div>

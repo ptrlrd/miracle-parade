@@ -51,7 +51,7 @@ import {
 } from "@/lib/redeem-codes";
 import { getDataTable } from "@/lib/data-tables";
 import { today } from "@/lib/today";
-import { alternatesFor, shareMeta } from "@/lib/seo";
+import { alternatesFor, shareMeta, twitterCard } from "@/lib/seo";
 import { DEFAULT_LOCALE, type Locale } from "@/i18n/locales";
 import type { Entity, Season } from "@/types/game-data";
 
@@ -60,13 +60,15 @@ export async function generateMetadata(): Promise<Metadata> {
     getLocale() as Promise<Locale>,
     getTranslations("site"),
   ]);
+  const openGraph = shareMeta(locale, {
+    title: `${t("homeTitle")} | ${t("name")}`,
+    description: t("description"),
+    href: "/",
+  });
   return {
     alternates: alternatesFor("/", locale),
-    openGraph: shareMeta(locale, {
-      title: `${t("homeTitle")} | ${t("name")}`,
-      description: t("description"),
-      href: "/",
-    }),
+    openGraph,
+    twitter: twitterCard(openGraph.images),
   };
 }
 
