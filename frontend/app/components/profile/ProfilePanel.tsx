@@ -23,7 +23,15 @@ export function hasProfileDetails(profile: CreatorProfile): boolean {
   );
 }
 
-export function ProfilePanel({ profile, scene }: { profile: CreatorProfile; scene?: ReactNode }) {
+export function ProfilePanel({
+  profile,
+  scene,
+  without = [],
+}: {
+  profile: CreatorProfile;
+  scene?: ReactNode;
+  without?: ("greeting" | "place")[];
+}) {
   const t = useTranslations("profile");
   const serverName = useTranslations("server.names");
   const galaxyName = useTranslations("galaxy");
@@ -31,10 +39,10 @@ export function ProfilePanel({ profile, scene }: { profile: CreatorProfile; scen
   const index = usePieceIndex();
   if (!hasProfileDetails(profile)) return scene ? <>{scene}</> : null;
 
-  const place = [profile.galaxy && galaxyName(profile.galaxy), profile.server && serverName(profile.server)].filter(Boolean);
+  const place = without.includes("place") ? [] : [profile.galaxy && galaxyName(profile.galaxy), profile.server && serverName(profile.server)].filter(Boolean);
   const facts: { label: string; value: string }[] = [
     ...(place.length ? [{ label: t("viewPlace"), value: place.join(" · ") }] : []),
-    ...(profile.planetName ? [{ label: t("planetName"), value: profile.planetName }] : []),
+    ...(profile.planetName && !without.includes("place") ? [{ label: t("planetName"), value: profile.planetName }] : []),
     ...(profile.homeLevel ? [{ label: t("homeLevel"), value: t("homeLevelOption", { level: profile.homeLevel }) }] : []),
     ...(profile.playTime ? [{ label: t("playTime"), value: names.time(profile.playTime) }] : []),
   ];
@@ -49,7 +57,7 @@ export function ProfilePanel({ profile, scene }: { profile: CreatorProfile; scen
           </h2>
           {profile.adult && <Tag>{t("adultBadge")}</Tag>}
         </div>
-        {profile.greeting && <p className="max-w-measure text-base font-bold break-words">{profile.greeting}</p>}
+        {profile.greeting && !without.includes("greeting") && <p className="max-w-measure text-base font-bold break-words">{profile.greeting}</p>}
         {facts.length > 0 && (
           <dl className="grid gap-x-6 gap-y-1.5 text-small sm:grid-cols-2">
             {facts.map((fact) => (
