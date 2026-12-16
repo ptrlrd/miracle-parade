@@ -68,7 +68,7 @@ def test_a_photo_is_re_encoded_and_a_new_one_replaces_the_old(login, anon, stora
     assert storage[0].headers["content-type"] == "image/jpeg"
     assert "exif" not in stored.info
     assert storage[0].url.host == "acct.r2.cloudflarestorage.com"
-    assert member.get(f"{BASE}/passport").json() == {"photo": url}
+    assert member.get(f"{BASE}/passport").json()["photo"] == url
 
     second = upload(member, portrait(400, 560, "JPEG")).json()["photo"]
     assert second != url
@@ -77,9 +77,9 @@ def test_a_photo_is_re_encoded_and_a_new_one_replaces_the_old(login, anon, stora
     assert db.scalars(select(User).where(User.username == "member")).one().passport_photo
 
     removed = member.post(f"{BASE}/passport/photo/remove")
-    assert removed.json() == {"photo": ""}
+    assert removed.json()["photo"] == ""
     assert storage[-1].method == "DELETE"
-    assert member.get(f"{BASE}/passport").json() == {"photo": ""}
+    assert member.get(f"{BASE}/passport").json()["photo"] == ""
 
 
 def test_photo_limits(login, storage, monkeypatch):
@@ -204,6 +204,24 @@ def test_a_bot_listing_of_a_linked_discord_user_gets_the_account_passport(
     assert row.user_id is None and row.linked_user_id is not None
 
 
+def test_a_bot_reads_the_passport_token_of_a_linked_person(login, anon, db, make_bot):
+    member = login("member")
+    token = member.get(f"{BASE}/passport").json()["token"]
+    bot = make_bot(name="mobai", scopes=(SCOPE_MARKET,))
+    found = bot.get(f"{BASE}/passport/linked", params={"ownerRef": "id-member"})
+    assert found.status_code == 200, found.text
+    assert found.json() == {"token": token}
+    assert bot.get(f"{BASE}/passport/linked", params={"ownerRef": "nobody-1"}).json() == {
+        "token": None
+    }
+    assert anon.get(f"{BASE}/passport/linked", params={"ownerRef": "id-member"}).status_code == 401
+    assert (
+        member.get(f"{BASE}/passport/linked", params={"ownerRef": "id-member"}).status_code == 403
+    )
+    plain = make_bot(name="other", scopes=())
+    assert plain.get(f"{BASE}/passport/linked", params={"ownerRef": "id-member"}).status_code == 403
+
+
 def test_a_hidden_listing_has_no_card_and_an_admin_can_drop_the_photo(
     login,
     anon,
@@ -226,5 +244,5 @@ def test_a_hidden_listing_has_no_card_and_an_admin_can_drop_the_photo(
     admin = login("admin")
     removed = admin.post(f"{BASE}/listings/{listing['id']}/photo/remove")
     assert removed.status_code == 200, removed.text
-    assert member.get(f"{BASE}/passport").json() == {"photo": ""}
+    assert member.get(f"{BASE}/passport").json()["photo"] == ""
     assert admin.post(f"{BASE}/listings/{listing['id']}/photo/remove").status_code == 404

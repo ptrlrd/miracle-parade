@@ -94,6 +94,10 @@ class User(Base):
         JSONB, default=dict, server_default=text("'{}'::jsonb")
     )
     passport_photo: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    passport_show_uid: Mapped[bool] = mapped_column(
+        Boolean, default=False, server_default=text("false")
+    )
+    passport_token: Mapped[str | None] = mapped_column(Text, unique=True)
 
 
 class UserSession(Base):
@@ -402,7 +406,6 @@ class MarketListing(Base):
     name: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
     crops: Mapped[list[dict[str, Any]]] = mapped_column(JSONB, default=list)
     shop: Mapped[list[Any]] = mapped_column(JSONB, default=list)
-    show_uid: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"))
     linked_user_id: Mapped[uuid.UUID | None] = mapped_column(
         ForeignKey("users.id", ondelete="SET NULL")
     )

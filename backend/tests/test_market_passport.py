@@ -1,10 +1,10 @@
 import pytest
 from sqlalchemy import select
 
-from app.models import MarketListing
+from app.models import User
 from app.services.importer import import_data
 from tests.test_blueprint_social import profile
-from tests.test_market import BASE, grown, mine, open_market, post, stocked  # noqa: F401
+from tests.test_market import BASE, LISTING, grown, mine, open_market, post, stocked  # noqa: F401
 
 CROPS = [{"id": "wheat", "price": 17}, {"id": "tomato", "price": 12}]
 PLAYER = {"name": "Mochi", "uid": "800712398", "server": "asia", "starCode": "", "neighbor": ""}
@@ -29,12 +29,17 @@ def set_player(who, **changes):
     assert saved.status_code == 200, saved.text
 
 
+def show_uid(who, show):
+    reply = who.post(f"{BASE}/passport", json={"showUid": show})
+    assert reply.status_code == 200, reply.text
+    return reply.json()
+
+
 def share(who, show=None):
     saved = post(who, crops=CROPS)
     assert saved.status_code == 200, saved.text
     if show is not None:
-        reply = who.post(f"{BASE}/mine/passport", json={"showUid": show})
-        assert reply.status_code == 200, reply.text
+        show_uid(who, show)
     return saved.json()["listing"]
 
 
@@ -43,37 +48,44 @@ def test_the_uid_stays_off_the_card_until_the_member_opts_in(login, anon, db, st
     member = login("member")
     set_player(member, neighbor="neighbor.yuzu")
     listing = share(member)
-    assert listing["showUid"] is False
+    assert member.get(f"{BASE}/passport").json()["showUid"] is False
     assert card(anon, listing)["uid"] is None
     assert "800712398" not in anon.get(f"{BASE}/listings/{listing['id']}/card").text
-    on = member.post(f"{BASE}/mine/passport", json={"showUid": True})
-    assert on.json()["listing"]["showUid"] is True
+    assert show_uid(member, True)["showUid"] is True
     assert card(anon, listing)["uid"] == "800712398"
-    assert member.post(f"{BASE}/mine/passport", json={"showUid": False}).status_code == 200
+    show_uid(member, False)
     assert card(anon, listing)["uid"] is None
 
 
-def test_a_new_save_keeps_the_choice_and_a_removed_uid_is_not_shown(login, anon, db, stocked):  # noqa: F811
+def test_the_choice_belongs_to_the_account(
+    login,
+    anon,
+    db,
+    stocked,  # noqa: F811
+    neighbors,  # noqa: F811
+):
     open_market(db)
     member = login("member")
-    set_player(member)
-    listing = share(member, show=True)
-    assert post(member, crops=CROPS).json()["listing"]["showUid"] is True
-    set_player(member, uid="")
+    set_player(member, neighbor="neighbor.yuzu")
+    show_uid(member, True)
+    listing = share(member)
+    assert card(anon, listing)["uid"] == "800712398"
+    assert post(member, crops=CROPS).status_code == 200
+    set_player(member, uid="", neighbor="neighbor.yuzu")
     assert card(anon, listing)["uid"] is None
-    assert db.scalars(select(MarketListing)).one().show_uid is True
+    assert db.scalars(select(User)).all()[0].passport_show_uid is True
 
 
-def test_opting_in_needs_an_account_a_listing_and_a_uid(login, anon, db, stocked):  # noqa: F811
+def test_opting_in_needs_an_account_and_a_uid(login, anon, db, stocked):  # noqa: F811
     open_market(db)
-    assert anon.post(f"{BASE}/mine/passport", json={"showUid": True}).status_code == 401
+    assert anon.post(f"{BASE}/passport", json={"showUid": True}).status_code == 401
     member = login("member")
-    assert member.post(f"{BASE}/mine/passport", json={"showUid": True}).status_code == 404
-    share(member)
-    refused = member.post(f"{BASE}/mine/passport", json={"showUid": True})
+    refused = member.post(f"{BASE}/passport", json={"showUid": True})
     assert refused.status_code == 422
-    assert member.post(f"{BASE}/mine/passport", json={"showUid": False}).status_code == 200
-    assert member.post(f"{BASE}/mine/passport", json={"showUid": "yes"}).status_code == 422
+    assert member.post(f"{BASE}/passport", json={"showUid": False}).status_code == 200
+    assert member.post(f"{BASE}/passport", json={"showUid": "yes"}).status_code == 422
+    set_player(member)
+    assert member.post(f"{BASE}/passport", json={"showUid": True}).status_code == 200
 
 
 def test_an_anonymous_listing_has_no_uid_or_friends(anon, db, stocked, neighbors):  # noqa: F811
@@ -81,7 +93,6 @@ def test_an_anonymous_listing_has_no_uid_or_friends(anon, db, stocked, neighbors
     saved = post(anon, crops=CROPS).json()["listing"]
     body = card(anon, saved)
     assert body["uid"] is None and body["friends"] == [] and body["favorite"] is None
-    assert "showUid" in saved
 
 
 def test_friends_come_from_the_profile_then_the_favorite(login, anon, db, stocked, neighbors):  # noqa: F811
@@ -123,4 +134,59 @@ def test_without_neighbors_the_block_is_empty(login, anon, db, stocked, neighbor
     listing = share(member)
     body = card(anon, listing)
     assert body["friends"] == [] and body["favorite"] is None and body["kind"] == "minimal"
-    assert mine(member.client)["showUid"] is False
+
+
+def test_the_passport_name_and_star_code_follow_the_profile(login, anon, db, stocked, neighbors):  # noqa: F811
+    open_market(db)
+    member = login("member")
+    listing = share(member)
+    assert card(anon, listing)["name"] == LISTING["name"]
+    assert card(anon, listing)["starCode"] == "ABCD-1234"
+    set_player(member, name="Mochi Moon", starCode="MOON-2468", neighbor="neighbor.yuzu")
+    body = card(anon, listing)
+    assert body["name"] == "Mochi Moon" and body["starCode"] == "MOON-2468"
+    set_player(member, name="Mochi Sun", starCode="", neighbor="neighbor.yuzu")
+    body = card(anon, listing)
+    assert body["name"] == "Mochi Sun" and body["starCode"] == "ABCD-1234"
+
+
+def passport_card(client, token):
+    return client.get(f"{BASE}/passports/{token}/card")
+
+
+def test_an_account_without_a_listing_has_a_profile_passport(login, anon, db, stocked, neighbors):  # noqa: F811
+    open_market(db)
+    member = login("member")
+    state = member.get(f"{BASE}/passport").json()
+    token = state["token"]
+    assert len(token) >= 16 and token == member.get(f"{BASE}/passport").json()["token"]
+    bare = passport_card(anon, token)
+    assert bare.status_code == 200
+    assert bare.json()["kind"] == "minimal" and bare.json()["crops"] == []
+    set_player(member, name="Mochi Moon", starCode="MOON-2468", neighbor="neighbor.yuzu")
+    show_uid(member, True)
+    body = passport_card(anon, token).json()
+    assert body["kind"] == "passport" and body["name"] == "Mochi Moon"
+    assert body["starCode"] == "MOON-2468" and body["uid"] == "800712398"
+    assert body["favorite"]["id"] == "neighbor.yuzu"
+    assert body["crops"] == [] and body["shop"] == []
+    assert token not in str(db.scalars(select(User)).all()[0].id)
+
+
+def test_a_live_listing_adds_its_prices_to_the_same_passport(login, anon, db, stocked, neighbors):  # noqa: F811
+    open_market(db)
+    member = login("member")
+    set_player(member, neighbor="neighbor.yuzu")
+    token = member.get(f"{BASE}/passport").json()["token"]
+    share(member)
+    body = passport_card(anon, token).json()
+    assert [crop["id"] for crop in body["crops"]] == ["wheat", "tomato"]
+    assert body["id"] == token
+
+
+def test_unknown_or_malformed_passport_tokens_are_not_found(anon, login):
+    assert passport_card(anon, "A" * 22).status_code == 404
+    assert passport_card(anon, "short").status_code == 422
+    member = login("member")
+    token = member.get(f"{BASE}/passport").json()["token"]
+    assert passport_card(anon, token[:-1] + ("A" if token[-1] != "A" else "B")).status_code == 404

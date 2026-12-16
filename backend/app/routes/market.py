@@ -4,7 +4,7 @@ import uuid
 from datetime import UTC, datetime
 from typing import Any, Literal
 
-from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, Request
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Path, Query, Request
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 
@@ -298,10 +298,25 @@ def scan(
         raise HTTPException(503, "Reading pictures is not available right now.") from off
 
 
+@router.get(
+    "/passport",
+    description="The signed-in member's passport settings: the public URL of the passport photo "
+    "(empty when there is none), the opaque passport token that addresses their passport "
+    "image, and whether their UID is shown on it.",
+)
+def passport_state(
+    request: Request,
+    principal: Principal = Depends(require_principal),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    _limit_reads(request)
+    return market.passport_state(db, principal.user)
+
+
 @router.post(
-    "/mine/passport",
-    description="Choose whether the share card of the signed-in member's listing shows "
-    "the UID from their player profile. Off by default; only the member can turn it on.",
+    "/passport",
+    description="Choose whether every passport of the signed-in member shows the UID from their "
+    "player profile. Off by default; only the member can turn it on.",
 )
 def passport(
     body: PassportIn,
@@ -312,22 +327,41 @@ def passport(
     if principal.actor.is_bot:
         raise Forbidden("Only a signed-in member sets this.")
     _limit_account_saves(request, principal)
-    listing = market.set_show_uid(db, principal.user, body.show_uid)
-    return {"listing": market.own_payload(db, listing)}
+    user = market.set_show_uid(db, principal.user, body.show_uid)
+    return market.passport_state(db, user)
 
 
 @router.get(
-    "/passport",
-    description="The signed-in member's passport photo: its public URL, or an empty string "
-    "when there is none.",
+    "/passport/linked",
+    description="The passport token of the site account linked to a Discord user, for building "
+    "the address of their passport image. Only API keys with the market:write scope may ask; "
+    "the token is null when the person has no account.",
 )
-def passport_photo(
-    request: Request,
+def linked_passport(
+    owner_ref: str = Query(alias="ownerRef", pattern=OWNER_REF),
     principal: Principal = Depends(require_principal),
     db: Session = Depends(get_session),
 ) -> dict[str, Any]:
+    market.require_market_bot(principal.actor)
+    read_limiter.check(
+        f"market-passport:{principal.actor.user_id}", market.PASSPORT_LOOKUPS_PER_MINUTE
+    )
+    return {"token": market.linked_passport_token(db, owner_ref)}
+
+
+@router.get(
+    "/passports/{token}/card",
+    description="What the passport image of one account shows: the identity from their player "
+    "profile, the photo or closest neighbors, and, when they have a live listing, its prices. "
+    "The token is opaque and unguessable. Unknown tokens answer 404.",
+)
+def passport_card(
+    request: Request,
+    token: str = Path(pattern=r"^[A-Za-z0-9_-]{16,40}$"),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
     _limit_reads(request)
-    return {"photo": market.photo_url(principal.user)}
+    return market.passport_card_payload(db, token)
 
 
 @router.post(
@@ -360,7 +394,7 @@ def passport_photo_set(
         user = market.set_photo(db, principal.user, raw)
     except uploads.UploadsOff as off:
         raise HTTPException(503, "Picture uploads are not available right now.") from off
-    return {"photo": market.photo_url(user)}
+    return market.passport_state(db, user)
 
 
 @router.post(
@@ -376,7 +410,7 @@ def passport_photo_remove(
         raise Forbidden("Only a signed-in member sets this.")
     _limit_account_saves(request, principal)
     market.clear_photo(db, principal.user)
-    return {"photo": ""}
+    return market.passport_state(db, principal.user)
 
 
 @router.post("/mine/delete")
