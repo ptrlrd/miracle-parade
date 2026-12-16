@@ -4,6 +4,13 @@
   "datasets": {
     "site-changes": [
       {
+        "date": "2026-12-17",
+        "title": {
+          "eng": "Player profiles show your character in the clothes you list"
+        },
+        "href": "/minicorner"
+      },
+      {
         "date": "2026-12-16",
         "title": {
           "eng": "The Planet Passport card of your Market listing has a new look in wide and tall shapes, shows your closest Neighbors, and can show your UID if you choose"
