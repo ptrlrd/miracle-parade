@@ -1631,6 +1631,222 @@
                 "eng": "From 2026-12-04 to 2027-01-31",
                 "jpn": "2026-12-04から2027-01-31まで"
               }
+            },
+            {
+              "id": "season-of-snowfall",
+              "kind": "event",
+              "name": {
+                "eng": "Season of Snowfall: A Leisurely Winter Day",
+                "jpn": "雪見シーズン・冬の日のひと休み"
+              },
+              "start": "2026-12-11",
+              "end": "2027-02-22",
+              "rewards": {
+                "eng": "The winter season: new story, limited-time Neighbors, Daily Footprints and seasonal events.",
+                "jpn": "冬のシーズン。新しい物語、期間限定のご近所さん、デイリートレイル、季節のイベント。"
+              },
+              "href": "https://www.instagram.com/p/DgyBsjWDERb/",
+              "when": {
+                "eng": "From 2026-12-11 to 2027-02-22",
+                "jpn": "2026-12-11から2027-02-22まで"
+              }
+            },
+            {
+              "id": "snowfall-starsea-neighbors",
+              "kind": "event",
+              "name": {
+                "eng": "Season of Snowfall Starsea: Meet Three Limited-Time Neighbors",
+                "jpn": "雪見シーズンの星海：期間限定のご近所さん3人に会おう"
+              },
+              "start": "2026-12-11",
+              "end": "2027-02-22",
+              "rewards": {
+                "eng": "Three limited-time Neighbors appear in the Starsea.",
+                "jpn": "星海に期間限定のご近所さんが3人登場。"
+              },
+              "href": "https://www.instagram.com/p/DgyBsjWDERb/",
+              "when": {
+                "eng": "From 2026-12-11 to 2027-02-22",
+                "jpn": "2026-12-11から2027-02-22まで"
+              }
+            },
+            {
+              "id": "snowfall-story",
+              "kind": "event",
+              "name": {
+                "eng": "Season of Snowfall Story: A Chance Encounter in the Snow",
+                "jpn": "雪見シーズン物語：雪の中の出会い"
+              },
+              "start": "2026-12-16",
+              "end": "2027-02-22",
+              "rewards": {
+                "eng": "A new chapter in the winter story of the Season of Snowfall.",
+                "jpn": "雪見シーズンの冬の物語に新しい章。"
+              },
+              "href": "https://www.instagram.com/p/DgyBsjWDERb/",
+              "when": {
+                "eng": "From 2026-12-16 to 2027-02-22",
+                "jpn": "2026-12-16から2027-02-22まで"
+              }
+            },
+            {
+              "id": "snowfall-daily-footprints",
+              "kind": "event",
+              "name": {
+                "eng": "Season of Snowfall Daily Footprints",
+                "jpn": "雪見シーズン・デイリートレイル"
+              },
+              "start": "2026-12-11",
+              "end": "2027-02-22",
+              "rewards": {
+                "eng": "Complete Daily Footprints to redeem Neighbor Keepsakes.",
+                "jpn": "デイリートレイルを完了して、ご近所さん記念ギフトと交換。"
+              },
+              "href": "https://www.instagram.com/p/DgyBsjWDERb/",
+              "when": {
+                "eng": "From 2026-12-11 to 2027-02-22",
+                "jpn": "2026-12-11から2027-02-22まで"
+              }
+            },
+            {
+              "id": "starry-surprise-day",
+              "kind": "event",
+              "name": {
+                "eng": "Jingle! It's Starry Surprise Day!",
+                "jpn": "星礼祭"
+              },
+              "start": "2026-12-16",
+              "end": "2026-12-28",
+              "rewards": {
+                "eng": "The holiday festival.",
+                "jpn": "冬の祝祭。"
+              },
+              "href": "https://www.instagram.com/p/DgyBsjWDERb/",
+              "when": {
+                "eng": "From 2026-12-16 to 2026-12-28",
+                "jpn": "2026-12-16から2026-12-28まで"
+              }
+            },
+            {
+              "id": "besties-made-to-match",
+              "kind": "event",
+              "name": {
+                "eng": "Besties, Made to Match!",
+                "jpn": "星トモでおそろコーデしよう"
+              },
+              "start": "2026-12-04",
+              "end": "2026-12-25",
+              "rewards": {
+                "eng": "Form a team of 3 for a guaranteed Archiboo top.",
+                "jpn": "3人でチームを組むと、Archibooのトップスを確定入手。"
+              },
+              "href": "https://www.instagram.com/p/DgyBsjWDERb/",
+              "when": {
+                "eng": "From 2026-12-04 to 2026-12-25",
+                "jpn": "2026-12-04から2026-12-25まで"
+              }
+            },
+            {
+              "id": "new-year-fireworks",
+              "kind": "event",
+              "name": {
+                "eng": "New Year Fireworks",
+                "jpn": "花火で迎える新年"
+              },
+              "start": "2026-12-31",
+              "end": "2027-01-04",
+              "rewards": {
+                "eng": "Ring in the new year with fireworks.",
+                "jpn": "花火で新年を迎えよう。"
+              },
+              "href": "https://www.instagram.com/p/DgyBsjWDERb/",
+              "when": {
+                "eng": "From 2026-12-31 to 2027-01-04",
+                "jpn": "2026-12-31から2027-01-04まで"
+              }
+            },
+            {
+              "id": "cozy-winter-check-ins",
+              "kind": "event",
+              "name": {
+                "eng": "Cozy Winter Check-Ins",
+                "jpn": "暖冬ログインボーナス"
+              },
+              "start": "2027-01-18",
+              "end": "2027-02-22",
+              "rewards": {
+                "eng": "Log in to collect winter rewards.",
+                "jpn": "ログインして冬の報酬を受け取ろう。"
+              },
+              "href": "https://www.instagram.com/p/DgyBsjWDERb/",
+              "when": {
+                "eng": "From 2027-01-18 to 2027-02-22",
+                "jpn": "2027-01-18から2027-02-22まで"
+              }
+            },
+            {
+              "id": "spring-revel-woolsome-reunion",
+              "kind": "event",
+              "name": {
+                "eng": "Spring Revel: Woolsome Reunion",
+                "jpn": "新春祭・ぽかぽか団らん"
+              },
+              "start": "2027-01-25",
+              "end": "2027-02-22",
+              "rewards": {
+                "eng": "The Spring Revel festival, with three featured events.",
+                "jpn": "3つの特集イベントがある新春のお祭り。"
+              },
+              "stages": [
+                {
+                  "name": {
+                    "eng": "Fireworks Ring Out the Old",
+                    "jpn": "花火で迎える新春"
+                  },
+                  "start": "2027-02-05",
+                  "end": "2027-02-05"
+                },
+                {
+                  "name": {
+                    "eng": "Traditions Come to Life",
+                    "jpn": "風習で楽しむ新春祭"
+                  },
+                  "start": "2027-02-06",
+                  "end": "2027-02-15"
+                },
+                {
+                  "name": {
+                    "eng": "Lanterns Light Up the Night",
+                    "jpn": "天灯祭のお祝い"
+                  },
+                  "start": "2027-02-18",
+                  "end": "2027-02-22"
+                }
+              ],
+              "href": "https://www.instagram.com/p/DgyBsjWDERb/",
+              "when": {
+                "eng": "From 2027-01-25 to 2027-02-22",
+                "jpn": "2027-01-25から2027-02-22まで"
+              }
+            },
+            {
+              "id": "gravity-day",
+              "kind": "event",
+              "name": {
+                "eng": "Gravity Day: A Starlit Encounter",
+                "jpn": "星結びの日・星輝との出会い"
+              },
+              "start": "2027-02-14",
+              "end": "2027-02-17",
+              "rewards": {
+                "eng": "A Gravity Day festival.",
+                "jpn": "星結びの日のお祭り。"
+              },
+              "href": "https://www.instagram.com/p/DgyBsjWDERb/",
+              "when": {
+                "eng": "From 2027-02-14 to 2027-02-17",
+                "jpn": "2027-02-14から2027-02-17まで"
+              }
             }
           ]
         }
