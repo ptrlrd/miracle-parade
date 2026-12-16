@@ -10,6 +10,7 @@ export const SERVER_ONLY_MESSAGES = [
   "changeType",
   "bannerStatus",
   "seo",
+  "siteSearch",
 ] as const;
 
 export function clientMessages<T extends Record<string, unknown>>(messages: T): Partial<T> {

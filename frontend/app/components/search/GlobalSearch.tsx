@@ -10,6 +10,7 @@ import { NAV_ITEMS, type NavItem, type NavItemKey } from "@/app/components/shell
 import { SectionArt } from "@/app/components/shell/SectionArt";
 import { useShellStrings } from "@/app/components/shell/strings";
 import { Badge, IconTile } from "@/app/components/ui";
+import { ArtMark } from "@/app/components/icons/ArtMark";
 import { Link, useRouter } from "@/i18n/navigation";
 import type { DataHit, SearchGroup, SearchResponse, SearchResult } from "@/lib/api";
 import type { EntityKind } from "@/types/game-data";
@@ -17,6 +18,7 @@ import { cn } from "@/lib/cn";
 import { communitySectionHref, type CommunitySection } from "@/lib/community";
 import { countSearch } from "@/lib/pulse";
 import { loadSearchIndex, searchIndex, type PreparedEntry } from "@/lib/search-index";
+import { searchSitePages, type SitePage } from "@/lib/site-search";
 import {
   CRITTER_CATEGORIES,
   CLOTHING_CATEGORIES,
@@ -32,6 +34,7 @@ import { clearRecent, readRecent, rememberSearch } from "./recent";
 
 const DEBOUNCE_MS = 150;
 const PER_GROUP = 6;
+const PAGE_HITS = 5;
 const MAX_QUERY = 80;
 const LIST_ID = "global-search-list";
 const ANCHOR_INSET = 12;
@@ -43,6 +46,7 @@ const BROWSE_KEYS: readonly NavItemKey[] = ["neighbors", "gallery", "furniture",
 const BROWSE_NAV = BROWSE_KEYS.flatMap((key) => NAV_ITEMS.filter((item) => item.key === key));
 
 type Item =
+  | { type: "page"; page: SitePage }
   | { type: "result"; result: SearchResult }
   | { type: "data"; hit: DataHit }
   | { type: "dataGroup"; hits: DataHit[] }
@@ -106,7 +110,7 @@ function anchoredFrame(anchor: SearchAnchor | undefined): { top: number; left: n
   return { top: Math.max(anchor.top - ANCHOR_INSET, VIEWPORT_MARGIN), left, width };
 }
 
-export default function GlobalSearch() {
+export default function GlobalSearch({ pages }: { pages: SitePage[] }) {
   const [request, setRequest] = useState<SearchRequest | null>(null);
 
   useEffect(() => {
@@ -129,10 +133,18 @@ export default function GlobalSearch() {
   }, []);
 
   const close = useCallback(() => setRequest(null), []);
-  return request ? <SearchDialog request={request} onClose={close} /> : null;
+  return request ? <SearchDialog request={request} pages={pages} onClose={close} /> : null;
 }
 
-function SearchDialog({ request, onClose }: { request: SearchRequest; onClose: () => void }) {
+function SearchDialog({
+  request,
+  pages,
+  onClose,
+}: {
+  request: SearchRequest;
+  pages: SitePage[];
+  onClose: () => void;
+}) {
   const locale = useLocale();
   const t = useTranslations();
   const s = useShellStrings();
@@ -178,6 +190,10 @@ function SearchDialog({ request, onClose }: { request: SearchRequest; onClose: (
     () => (index && active ? searchIndex(index, trimmed, Number.POSITIVE_INFINITY) : []),
     [index, active, trimmed],
   );
+  const pageHits = useMemo(
+    () => (active ? searchSitePages(pages, trimmed, PAGE_HITS) : []),
+    [pages, active, trimmed],
+  );
   const groups = useMemo(
     () => (instant.length > 0 ? instant : (fetched?.groups ?? [])),
     [instant, fetched],
@@ -215,6 +231,11 @@ function SearchDialog({ request, onClose }: { request: SearchRequest; onClose: (
       start += items.length;
     };
     if (active) {
+      push(
+        "pages",
+        s.searchPages,
+        pageHits.map((page): Item => ({ type: "page", page })),
+      );
       for (const group of groups) {
         const open = expanded.includes(group.kind);
         const shown = open ? group.results : group.results.slice(0, PER_GROUP);
@@ -247,7 +268,7 @@ function SearchDialog({ request, onClose }: { request: SearchRequest; onClose: (
       );
     }
     return out;
-  }, [active, communitySections, expanded, fetched, groups, recent, s, t]);
+  }, [active, communitySections, expanded, fetched, groups, pageHits, recent, s, t]);
 
   const items = useMemo(() => sections.flatMap((section) => section.items), [sections]);
   const current = Math.min(selected, Math.max(items.length - 1, 0));
@@ -259,12 +280,12 @@ function SearchDialog({ request, onClose }: { request: SearchRequest; onClose: (
     if (enterFor === null || loading) return;
     if (enterFor !== trimmed) return;
     const first = items[0];
-    if (first?.type !== "result") return;
+    if (first?.type !== "result" && first?.type !== "page") return;
     rememberSearch(trimmed);
     settled.current = null;
     countSearch(trimmed, locale, items.length, true);
     onClose();
-    router.push(first.result.href);
+    router.push(first.type === "page" ? first.page.href : first.result.href);
   }, [enterFor, loading, trimmed, items, onClose, router, locale]);
 
   useEffect(() => {
@@ -313,7 +334,9 @@ function SearchDialog({ request, onClose }: { request: SearchRequest; onClose: (
     }
     commit();
     router.push(
-      item.type === "result"
+      item.type === "page"
+        ? item.page.href
+        : item.type === "result"
         ? item.result.href
         : item.type === "data"
           ? item.hit.href
@@ -352,7 +375,7 @@ function SearchDialog({ request, onClose }: { request: SearchRequest; onClose: (
       case "Enter":
         if (e.target instanceof HTMLButtonElement) break;
         e.preventDefault();
-        if (loading) setEnterFor(trimmed);
+        if (loading && currentItem?.type !== "page") setEnterFor(trimmed);
         else if (currentItem) activate(currentItem);
         break;
     }
@@ -394,6 +417,21 @@ function SearchDialog({ request, onClose }: { request: SearchRequest; onClose: (
             {t("shell.searchMore", { count: item.count })}
           </span>
         </button>
+      );
+    }
+    if (item.type === "page") {
+      const { page } = item;
+      return (
+        <Link key={`page-${page.href}`} href={page.href} {...common} onClick={commit}>
+          <ArtMark name={page.art} className="size-10 shrink-0" />
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-small font-extrabold">
+              <Highlight text={page.title} query={trimmed} />
+            </span>
+            {page.description && <span className="block truncate text-fine text-muted">{page.description}</span>}
+          </span>
+          <Badge className="shrink-0 bg-panel text-muted">{page.tool ? s.searchToolBadge : s.searchPageBadge}</Badge>
+        </Link>
       );
     }
     if (item.type === "dataGroup") {
