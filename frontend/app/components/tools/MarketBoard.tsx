@@ -9,7 +9,8 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
-import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { ChevronRight, RefreshCw, Sprout, Store } from "lucide-react";
 import { useAccount } from "@/app/components/account/account-store";
 import { Notice } from "@/app/components/contribute/shared";
@@ -23,7 +24,6 @@ import {
   PriceFrom,
   RangeMeter,
   RowSkeleton,
-  Segmented,
   type PlanetOffer,
 } from "@/app/components/tools/MarketParts";
 import { MarketSearch } from "@/app/components/tools/MarketSearch";
@@ -32,7 +32,20 @@ import {
   useMarketMemory,
   useMinuteClock,
 } from "@/app/components/tools/market-store";
-import { Badge, Button, IconTile, Select, Status, Tag, chipClasses } from "@/app/components/ui";
+import {
+  Badge,
+  Button,
+  EmptyState,
+  IconTile,
+  LeafHeading,
+  ScrollFade,
+  SectionMark,
+  Segmented,
+  Select,
+  Status,
+  Tag,
+  chipClasses,
+} from "@/app/components/ui";
 import { usePlayer } from "@/app/components/account/player-store";
 import type { Locale } from "@/i18n/locales";
 import type { PlayerProfile } from "@/lib/player-profile";
@@ -124,13 +137,13 @@ function useShareHash(): { open: boolean; clear: () => void } {
 
 function useMoney(currency: string | null): (amount: number) => string {
   const t = useTranslations("profit");
-  const format = useFormatter();
+  const format = useSiteFormatter();
   const coin = currency ?? t("dough");
   return (amount) => t("amount", { amount: format.number(amount), currency: coin });
 }
 
 function useAge(now: number | null): (savedAt: string) => string {
-  const format = useFormatter();
+  const format = useSiteFormatter();
   return (savedAt) => {
     const saved = new Date(savedAt).getTime();
     return now === null ? "" : format.relativeTime(Math.min(saved, now), now);
@@ -233,12 +246,9 @@ function GoodsGrid({
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex items-center gap-2">
-        <div
-          role="group"
-          aria-label={t("filters.label")}
-          className="-ml-1 flex min-w-0 flex-1 gap-1.5 overflow-x-auto py-1 pr-6 pl-1 [mask-image:linear-gradient(to_right,black_calc(100%-1.5rem),transparent)]"
-        >
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+        <ScrollFade className="-mx-1 min-w-0 overflow-x-auto px-1 py-1 [scrollbar-width:none] sm:flex-1">
+          <div role="group" aria-label={t("filters.label")} className="flex w-max gap-1.5">
           {[null, ...kinds].map((each) => (
             <button
               key={each ?? "all"}
@@ -250,12 +260,13 @@ function GoodsGrid({
               {each === null ? t("filters.all") : kindLabel(each)}
             </button>
           ))}
-        </div>
+          </div>
+        </ScrollFade>
         <Select
           value={sort}
           onChange={(event) => onSort(event.target.value as GoodSort)}
           aria-label={t("sort.label")}
-          className="flex-none"
+          className="self-start sm:flex-none sm:self-auto"
         >
           {GOOD_SORTS.map((each) => (
             <option key={each} value={each}>
@@ -367,7 +378,7 @@ function CropsView({
       )}
       {others.length > 0 && (
         <section className="flex flex-col gap-2">
-          {wantedCrops.length > 0 && <h3 className="text-subhead">{t("crops.others")}</h3>}
+          {wantedCrops.length > 0 && <LeafHeading as="h3" title={t("crops.others")} tone="gallery" className="mb-0" />}
           <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {others.map((entry) => (
               <li key={entry.id} className="min-w-0">
@@ -413,7 +424,7 @@ export function MarketBoard({
   const serverName = useTranslations("server.names");
   const serverShort = useTranslations("server.short");
   const locale = useLocale() as Locale;
-  const format = useFormatter();
+  const format = useSiteFormatter();
   const uid = useId();
   const remembered = useServer();
   const now = useMinuteClock();
@@ -662,8 +673,8 @@ export function MarketBoard({
               />
             </span>
           </summary>
-          <p className="mt-1 max-w-[68ch] text-fine text-muted">{t("lead")}</p>
-          <p className="mt-1 max-w-[68ch] text-fine text-muted">{t("visitHint")}</p>
+          <p className="mt-1 max-w-measure text-fine text-muted">{t("lead")}</p>
+          <p className="mt-1 max-w-measure text-fine text-muted">{t("visitHint")}</p>
         </details>
       </header>
 
@@ -671,6 +682,7 @@ export function MarketBoard({
       {mine?.listing && (
         <section aria-labelledby={`${uid}-own`} className="panel flex flex-col gap-2">
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            <SectionMark tone="gallery" className="size-[1.375rem]" />
             <h2 id={`${uid}-own`} className="text-subhead">
               {t("own.title")}
             </h2>
@@ -774,7 +786,7 @@ export function MarketBoard({
           <p role="alert" className="text-small">
             {t("board.unreachable")}
           </p>
-          <Button variant="secondary" size="sm" onClick={reload} className="min-h-11">
+          <Button variant="secondary" onClick={reload}>
             {fb("retry")}
           </Button>
         </div>
@@ -806,12 +818,41 @@ export function MarketBoard({
             />
           )}
           {empty && (
-            <div className="panel mt-3 flex flex-col items-start gap-2.5">
-              <p className="max-w-[60ch] text-small">
-                {view === "crops" ? t("board.emptyCrops") : t("board.emptyGoods")}
-              </p>
-              <Button onClick={openList}>{t("share.open")}</Button>
-            </div>
+            <EmptyState
+              mark="market"
+              className="mt-3"
+              action={
+                <>
+                  {data.planets > 0 && (
+                    <Button
+                      variant="secondary"
+                      size="compact"
+                      onClick={() =>
+                        change((current) => ({
+                          ...current,
+                          view: view === "crops" ? "goods" : "crops",
+                          item: null,
+                        }))
+                      }
+                    >
+                      {t("board.seeView", { place: t(view === "crops" ? "views.goods" : "views.crops") })}
+                    </Button>
+                  )}
+                  <Button size="compact" onClick={openList}>
+                    {t("share.open")}
+                  </Button>
+                </>
+              }
+            >
+              {data.planets > 0
+                ? t(view === "crops" ? "board.onlyGoods" : "board.onlyCrops", {
+                    count: data.planets,
+                    place: t(view === "crops" ? "views.goods" : "views.crops"),
+                  })
+                : view === "crops"
+                  ? t("board.emptyCrops")
+                  : t("board.emptyGoods")}
+            </EmptyState>
           )}
         </div>
       )}

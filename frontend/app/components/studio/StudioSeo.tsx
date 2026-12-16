@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import { ArrowRight, ChevronDown, Shirt } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { LeafHeading } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 
@@ -14,7 +14,7 @@ export async function StudioSeo({ pieces, sets, lead }: { pieces: number; sets: 
   return (
     <section aria-labelledby="studio-about" className="grid gap-x-8 gap-y-6 border-t-4 border-dotted border-line pt-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
       <div className="min-w-0">
-        <LeafHeading title={t("heading")} id="studio-about" variant="panel" tone="clothing" icon={Shirt} />
+        <LeafHeading title={t("heading")} id="studio-about" variant="panel" tone="clothing" />
         <p className="max-w-[68ch] text-small sm:text-base">{lead}</p>
         <p className="mt-2.5 max-w-[68ch] text-small sm:text-base">{t("intro", { pieces, sets })}</p>
         <p className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-small">

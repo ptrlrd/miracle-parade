@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { PackageSearch } from "lucide-react";
 import { PageData } from "@/app/components/server/PageData";
 import { ItemFinder } from "@/app/components/tools/ItemFinder";
-import { SectionMark } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
+import { TitleMark } from "@/app/components/icons/ArtMark";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("itemFinder");
@@ -32,10 +31,10 @@ export default async function ItemFinderPage() {
             </Link>
           </p>
           <div className="mt-1 flex items-center gap-2.5">
-            <SectionMark tone="recipes" icon={PackageSearch} className="size-8 sm:size-9" />
+            <TitleMark name="finder" />
             <h1>{t("itemFinder.title")}</h1>
           </div>
-          <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("itemFinder.lead")}</p>
+          <p className="mt-2 max-w-measure text-small sm:text-base">{t("itemFinder.lead")}</p>
         </header>
         <ItemFinder />
       </div>

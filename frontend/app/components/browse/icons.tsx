@@ -93,9 +93,11 @@ export function ChevronIcon(props: IconProps) {
 export function LineIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="M2 10h2.500M8 10h4M15.500 10H18" />
-      <circle cx="6.250" cy="10" r="1.750" />
-      <circle cx="13.750" cy="10" r="1.750" />
+      <rect x="2.500" y="3" width="15" height="6" rx="2" />
+      <rect x="2.500" y="11" width="15" height="6" rx="2" />
+      <circle cx="6" cy="6" r="1" />
+      <circle cx="6" cy="14" r="1" />
+      <path d="M9 6h5.500M9 14h5.500" />
     </Icon>
   );
 }

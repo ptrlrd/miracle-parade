@@ -14,6 +14,7 @@ import {
 } from "react";
 import { FoundCount } from "@/app/components/found";
 import { useFoundMap, useFoundReady } from "@/app/components/found/found-store";
+import { useCanTrack } from "@/app/components/account/tracking";
 import { useVisitorClock } from "@/app/components/home/clock";
 import { hourLabel } from "@/app/components/home/today";
 import {
@@ -24,7 +25,6 @@ import {
   inputClasses,
   SECTION_CLASS,
   Select,
-  SectionMark,
 } from "@/app/components/ui";
 import { HTML_LANG } from "@/i18n/locales";
 import { cn } from "@/lib/cn";
@@ -32,8 +32,10 @@ import { UNFOUND_SEGMENTS } from "@/lib/entity-links";
 import { BrowseGrid, BrowseTable } from "./BrowseResults";
 import { FacetPanel } from "./FacetPanel";
 import { HoverPreview, LinkPreviewContext, useHoverPreview } from "./HoverPreview";
-import { CloseIcon, FilterIcon, GridIcon, LineIcon, ListIcon, SearchIcon } from "./icons";
+import { CloseIcon, FilterIcon, SearchIcon } from "./icons";
+import { openSearch } from "@/app/components/search/events";
 import { StarseaLine } from "./StarseaLine";
+import { ViewToggle } from "./ViewToggle";
 import {
   activeFilterCount,
   applyState,
@@ -53,19 +55,21 @@ import type {
   BrowseConfig,
   BrowseData,
   BrowseState,
-  BrowseViewMode,
   HourFilter,
 } from "./types";
+import { TitleMark } from "@/app/components/icons/ArtMark";
 
 export interface BrowseDirectoryProps extends BrowseData {
   title: string;
   intro: string;
   showcase?: ReactNode;
+  showcaseOnly?: boolean;
 }
 
 const URL_WRITE_DELAY = 250;
 const CHUNK = 60;
 const LOAD_AHEAD = "1200px 0px";
+const FEW_ENTRIES = 8;
 
 export function BrowseDirectory(props: BrowseDirectoryProps) {
   return (
@@ -91,6 +95,7 @@ function BrowseView({
   title,
   intro,
   showcase,
+  showcaseOnly = false,
   search,
 }: BrowseDirectoryProps & { search: string }) {
   const bs = useTranslations("browse");
@@ -150,6 +155,7 @@ function BrowseView({
 
   const foundMap = useFoundMap();
   const foundReady = useFoundReady();
+  const canTrack = useCanTrack();
   const { items, counts } = useMemo(
     () =>
       applyState(
@@ -186,6 +192,13 @@ function BrowseView({
     return () => observer.disconnect();
   }, [more, showMore]);
   const sort = config.sorts.find((s) => s.key === state.sort) ?? config.sorts[0];
+  const compact = allItems.length < FEW_ENTRIES && !state.q.trim();
+  const canFilter =
+    !compact &&
+    (config.facets.length > 0 ||
+      Boolean(config.hourFilter) ||
+      (canTrack && !UNFOUND_SEGMENTS.includes(config.segment)));
+  const empty = items.length === 0;
   const filterCount = activeFilterCount(state);
   const filtered = hasFilters(state);
   const narrowed = items.length !== allItems.length;
@@ -224,6 +237,8 @@ function BrowseView({
       onHour={onHour}
       clockHour={clockHour}
       onClearFacet={onClearFacet}
+      onClearAll={onClearAll}
+      filtered={filtered && !empty}
       layout={layout}
       idPrefix={`${uid}${layout}`}
     />
@@ -235,14 +250,14 @@ function BrowseView({
         <header className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
           <div className="min-w-0">
             <div className="flex items-center gap-2.5">
-              <SectionMark tone={config.segment} className="size-8 sm:size-9" />
+              <TitleMark name={config.segment} />
               <h1>{title}</h1>
             </div>
-            <p className="mt-2 max-w-[62ch] text-small sm:text-base">{intro}</p>
+            <p className="mt-2 max-w-measure text-small sm:text-base">{intro}</p>
           </div>
           <p role="status" className="flex shrink-0 flex-wrap items-center gap-1.5 text-small">
             <Badge className="px-2.5 py-0.5 text-small">{countText}</Badge>
-            {!UNFOUND_SEGMENTS.includes(config.segment) && (
+            {canTrack && !UNFOUND_SEGMENTS.includes(config.segment) && (
               <Badge className="px-2.5 py-0.5 text-small">
                 <FoundCount ids={shownIds} /> {plate("foundLabel")}
               </Badge>
@@ -252,6 +267,15 @@ function BrowseView({
 
         {showcase}
 
+        {showcaseOnly ? null : compact ? (
+          <div className="flex justify-end">
+            <ViewToggle
+              view={state.view}
+              line={config.layout === "line"}
+              onChange={(view) => commit(setView(state, view))}
+            />
+          </div>
+        ) : (
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 sm:flex">
           <div className="relative min-w-0 sm:flex-1">
             <SearchIcon className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted" />
@@ -292,6 +316,7 @@ function BrowseView({
           />
 
           <div className="col-span-2 flex items-center gap-2 sm:contents">
+            {canFilter && (
             <button
               type="button"
               onClick={() => sheet.current?.showModal()}
@@ -305,6 +330,7 @@ function BrowseView({
                 </span>
               )}
             </button>
+            )}
 
             <label className="flex min-w-0 flex-1 items-center gap-2 sm:flex-none">
               <span className="sr-only text-small text-muted lg:not-sr-only">{bs("sortLabel")}</span>
@@ -322,13 +348,19 @@ function BrowseView({
             </label>
           </div>
         </div>
+        )}
 
-        <section aria-label={bs("filtersTitle")} className="panel hidden lg:block">
-          {facetPanel("band")}
-        </section>
+        {canFilter && (
+          <section aria-label={bs("filtersTitle")} className="panel hidden lg:block">
+            {facetPanel("band")}
+          </section>
+        )}
 
         {filtered && (
-          <ul aria-label={bs("activeFilters")} className="flex flex-wrap items-center gap-1.5">
+          <ul
+            aria-label={bs("activeFilters")}
+            className={cn("flex flex-wrap items-center gap-1.5", !state.q.trim() && "lg:hidden")}
+          >
             {state.q.trim() && (
               <li>
                 <ActiveChip
@@ -367,23 +399,36 @@ function BrowseView({
                 />
               </li>
             )}
-            <li>
-              <Button variant="quiet" size="sm" onClick={onClearAll}>
-                {bs("clearAll")}
-              </Button>
-            </li>
+            {!empty && (
+              <li className="lg:hidden">
+                <Button variant="quiet" size="sm" onClick={onClearAll}>
+                  {bs("clearAll")}
+                </Button>
+              </li>
+            )}
           </ul>
         )}
 
-        {items.length === 0 ? (
+        {showcaseOnly ? null : empty ? (
           <div className="panel flex flex-col items-start gap-2 py-6">
-            <h2>{bs("emptyTitle")}</h2>
+            <h2 className="text-subhead">{bs("emptyTitle")}</h2>
             <p>{bs("emptyBody")}</p>
-            {filtered && (
-              <Button variant="primary" className="mt-2" onClick={onClearAll}>
-                {bs("clearAll")}
-              </Button>
-            )}
+            <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2">
+              {filtered && (
+                <Button variant="primary" onClick={onClearAll}>
+                  {bs("clearAll")}
+                </Button>
+              )}
+              {state.q.trim() && (
+                <button
+                  type="button"
+                  onClick={() => openSearch({ seed: state.q.trim() })}
+                  className="link inline-flex min-h-11 cursor-pointer items-center font-extrabold"
+                >
+                  {bs("searchWiki", { q: state.q.trim() })}
+                </button>
+              )}
+            </div>
           </div>
         ) : (
           <LinkPreviewContext value={linkHandlersFor}>
@@ -447,48 +492,6 @@ function BrowseView({
       </dialog>
 
       <HoverPreview active={active} config={config} />
-    </div>
-  );
-}
-
-function ViewToggle({
-  view,
-  line,
-  onChange,
-}: {
-  view: BrowseViewMode;
-  line: boolean;
-  onChange: (view: BrowseViewMode) => void;
-}) {
-  const bs = useTranslations("browse");
-  const options: { value: BrowseViewMode; label: string; icon: ReactNode }[] = [
-    line
-      ? { value: "grid", label: bs("viewLine"), icon: <LineIcon /> }
-      : { value: "grid", label: bs("viewGrid"), icon: <GridIcon /> },
-    { value: "list", label: bs("viewList"), icon: <ListIcon /> },
-  ];
-  return (
-    <div
-      role="group"
-      aria-label={bs("viewLabel")}
-      className="inline-flex shrink-0 gap-0.5 rounded-full bg-panel p-[3px] sm:order-last"
-    >
-      {options.map((option) => (
-        <button
-          key={option.value}
-          type="button"
-          aria-pressed={view === option.value}
-          aria-label={option.label}
-          title={option.label}
-          onClick={() => onChange(option.value)}
-          className={cn(
-            "inline-flex size-[2.375rem] cursor-pointer items-center justify-center rounded-full transition-colors duration-150 sm:size-[2.125rem]",
-            view === option.value ? "bg-action text-action-ink" : "text-ink hover:bg-panel-edge",
-          )}
-        >
-          {option.icon}
-        </button>
-      ))}
     </div>
   );
 }

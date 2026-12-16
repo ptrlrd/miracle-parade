@@ -11,6 +11,7 @@ import {
   clampReached,
   daysFor,
   highlightsAhead,
+  joinOptionNames,
   parseArborState,
   planTo,
   resolveGoal,
@@ -159,5 +160,25 @@ describe("saved progress", () => {
     expect(clampReached(99, levels)).toBe(5);
     expect(clampReached(0, levels)).toBe(1);
     expect(clampReached(3, [])).toBe(1);
+  });
+});
+
+describe("joinOptionNames", () => {
+  it("states a shared prefix and a shared last word once", () => {
+    expect(
+      joinOptionNames(["Luca: Starlined Meadows", "Luca: Starbloom Meadows"], " or "),
+    ).toBe("Luca: Starlined or Starbloom Meadows");
+  });
+
+  it("keeps names whole when nothing is shared", () => {
+    expect(joinOptionNames(["Ecology: Ponds", "Weather: Rain"], " or ")).toBe("Ecology: Ponds or Weather: Rain");
+  });
+
+  it("does not strip a word that would leave a name empty", () => {
+    expect(joinOptionNames(["Meadows", "Starbloom Meadows"], " or ")).toBe("Meadows or Starbloom Meadows");
+  });
+
+  it("passes a single name through", () => {
+    expect(joinOptionNames(["Luca: Roots", "Luca: Roots"], " or ")).toBe("Luca: Roots");
   });
 });

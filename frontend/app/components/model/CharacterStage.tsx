@@ -26,6 +26,8 @@ export interface StageHandle {
   pixelRatio: () => number | null;
 }
 
+const DRESS_TIMEOUT = 30_000;
+
 export function CharacterStage({
   look,
   label,
@@ -41,6 +43,8 @@ export function CharacterStage({
   onAutoRotateStop,
   ref,
   notes = true,
+  dressedOnly = false,
+  onUnavailable,
 }: {
   look: Look;
   label: string;
@@ -56,6 +60,8 @@ export function CharacterStage({
   onAutoRotateStop?: () => void;
   ref?: Ref<StageHandle>;
   notes?: boolean;
+  dressedOnly?: boolean;
+  onUnavailable?: () => void;
 }) {
   const t = useTranslations("model");
   const source = useCharacterManifest();
@@ -65,6 +71,7 @@ export function CharacterStage({
   const [failed, setFailed] = useState(false);
   const [revealed, setRevealed] = useState(false);
   const [missing, setMissing] = useState(0);
+  const [dressedKey, setDressedKey] = useState<string | null>(null);
   const listeners = useRef({ onStatus, onClipFailed, onAutoRotateStop });
   const preset = useRef(cameraPreset);
   const antialias = quality?.antialias ?? true;
@@ -123,13 +130,21 @@ export function CharacterStage({
   useEffect(() => {
     if (!scene || !outfit) return;
     let stopped = false;
-    void scene.show(outfit).then((lost) => {
-      if (!stopped) setMissing(lost);
-    });
+    scene
+      .show(outfit)
+      .then((lost) => {
+        if (stopped) return;
+        setMissing(lost);
+        if (dressedOnly && outfit.worn.length > 0 && lost >= outfit.worn.length) setFailed(true);
+        else setDressedKey(lookKey);
+      })
+      .catch(() => {
+        if (!stopped && dressedOnly) setFailed(true);
+      });
     return () => {
       stopped = true;
     };
-  }, [scene, outfit]);
+  }, [scene, outfit, lookKey, dressedOnly]);
 
   useEffect(() => {
     if (scene && motion !== undefined) scene.setMotion(motion);
@@ -166,23 +181,41 @@ export function CharacterStage({
     [scene],
   );
 
+  const dressed = !dressedOnly || (scene !== null && dressedKey === lookKey);
+  const shown = revealed && dressed;
   const unavailable = failed || source.status === "missing";
+
+  useEffect(() => {
+    if (!dressedOnly || dressed || unavailable) return;
+    const timer = window.setTimeout(() => setFailed(true), DRESS_TIMEOUT);
+    return () => window.clearTimeout(timer);
+  }, [dressedOnly, dressed, unavailable]);
+
+  useEffect(() => {
+    if (unavailable) onUnavailable?.();
+  }, [unavailable, onUnavailable]);
+
   return (
     <div
       ref={host}
       role="img"
       aria-label={label}
-      aria-busy={!unavailable && !revealed}
-      title={scene ? t("hint") : undefined}
-      className={cn("relative w-full overflow-hidden", className)}
+      aria-busy={!unavailable && !shown}
+      title={scene && dressed ? t("hint") : undefined}
+      className={cn(
+        "relative w-full overflow-hidden",
+        dressedOnly && "[&>canvas]:transition-opacity [&>canvas]:duration-300 motion-reduce:[&>canvas]:transition-none",
+        dressedOnly && !dressed && "[&>canvas]:opacity-0",
+        className,
+      )}
     >
       {notes &&
         (unavailable ? (
           <StageNote>{t("unavailable")}</StageNote>
-        ) : !revealed ? (
-          <StageNote>{t("loading")}</StageNote>
+        ) : !shown ? (
+          <StageNote progress={dressedOnly}>{t("loading")}</StageNote>
         ) : null)}
-      {revealed && missing > 0 && (
+      {shown && missing > 0 && (
         <p
           role="status"
           className="pointer-events-none absolute inset-x-0 bottom-1 px-3 text-center text-micro font-bold text-muted"

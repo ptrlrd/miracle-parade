@@ -1,48 +1,58 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-04T23:30:00.000Z",
+  "generatedAt": "2026-12-15T12:00:00.000Z",
   "title": "Design System: Miracle Parade",
   "extensions": {
     "colorMeta": {
-      "action-yellow": {
+      "action-green": {
         "role": "primary",
-        "displayName": "Action Yellow",
-        "canonical": "#ffc93c"
+        "displayName": "Planet Green (deep)",
+        "canonical": "#2f7d49",
+        "tonalRamp": [
+          "#0f2a18",
+          "#17402a",
+          "#1f5636",
+          "#276a3e",
+          "#2f7d49",
+          "#58b25a",
+          "#9fd89a",
+          "#d9f0cf"
+        ]
       },
-      "action-yellow-edge": {
+      "action-green-bright": {
         "role": "primary",
-        "displayName": "Action Yellow Edge",
-        "canonical": "#f5ae1b"
+        "displayName": "Planet Green (bright)",
+        "canonical": "#58b25a"
+      },
+      "highlight-gold": {
+        "role": "tertiary",
+        "displayName": "Tassel Gold",
+        "canonical": "#f0c27a"
       },
       "bar": {
         "role": "neutral",
-        "displayName": "Menu Bar Brown",
-        "canonical": "#3b2e27"
+        "displayName": "Slate Bar",
+        "canonical": "#414d60"
       },
-      "starlight-sky-top": {
+      "sky-top": {
         "role": "neutral",
         "displayName": "Night Sky",
-        "canonical": "#141c57"
-      },
-      "daylight-ground": {
-        "role": "neutral",
-        "displayName": "Oat Paper Ground",
-        "canonical": "#efe1bd"
+        "canonical": "#1c1727"
       },
       "sheet": {
         "role": "neutral",
-        "displayName": "Cream Sheet",
-        "canonical": "#fdf7e6"
+        "displayName": "Cream Paper",
+        "canonical": "#f8f1e2"
       },
       "panel": {
         "role": "neutral",
-        "displayName": "Oat Panel",
-        "canonical": "#f3e9cf"
+        "displayName": "Panel Oat",
+        "canonical": "#efe6d3"
       },
       "sheet-ink": {
         "role": "neutral",
         "displayName": "Sheet Ink",
-        "canonical": "#4b3627"
+        "canonical": "#1d1812"
       },
       "neighbors-bright": {
         "role": "secondary",
@@ -77,7 +87,7 @@
       },
       "title": {
         "displayName": "Title",
-        "purpose": "h1: article and directory titles."
+        "purpose": "h1: article, directory and tool titles."
       },
       "heading": {
         "displayName": "Heading",
@@ -115,27 +125,22 @@
     "shadows": [
       {
         "name": "shadow-sheet",
-        "value": "0 10px 0 rgba(10, 16, 60, 0.35)",
-        "purpose": "The solid drop edge under a sheet (Starlight). Daylight: rgba(110, 84, 40, 0.22)."
+        "value": "0 10px 0 var(--edge)",
+        "purpose": "The solid drop edge under a sheet."
       },
       {
         "name": "shadow-drop",
-        "value": "0 6px 0 rgba(10, 16, 60, 0.35)",
+        "value": "0 6px 0 var(--edge)",
         "purpose": "The hero search pill."
       },
       {
-        "name": "shadow-btn",
-        "value": "0 4px 0 #f5ae1b",
-        "purpose": "The primary button's yellow edge."
-      },
-      {
         "name": "shadow-bar",
-        "value": "0 6px 0 rgba(0, 0, 0, 0.18)",
+        "value": "0 6px 0 var(--bar-edge)",
         "purpose": "Under the menu bar."
       },
       {
         "name": "shadow-pop",
-        "value": "0 6px 0 rgba(10, 16, 60, 0.35), 0 18px 40px -12px rgba(10, 16, 60, 0.55)",
+        "value": "solid edge plus one soft shadow",
         "purpose": "The search modal and hover cards only."
       }
     ],
@@ -148,7 +153,7 @@
       {
         "name": "state",
         "value": "150ms ease",
-        "purpose": "Colour changes on controls, chips and pills."
+        "purpose": "Color changes on controls, chips and pills."
       }
     ],
     "breakpoints": [
@@ -175,78 +180,103 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The yellow pill with its drop edge.",
+      "description": "Flat planet green, leaf shaped.",
       "html": "<button class=\"ds-btn-primary\">Search</button>",
-      "css": ".ds-btn-primary{background:#ffc93c;color:#3b2e27;min-height:40px;padding:0 18px;border:0;border-radius:999px;font:800 16px \"Baloo 2\",\"Nunito\",system-ui,sans-serif;box-shadow:0 4px 0 #f5ae1b;cursor:pointer}.ds-btn-primary:active{transform:translateY(2px);box-shadow:none}.ds-btn-primary:focus-visible{outline:3px solid #4b3627;outline-offset:2px}"
+      "css": ".ds-btn-primary{background:#2f7d49;color:#fff;height:40px;padding:0 18px;border:0;border-radius:18px 18px 18px 5px;font:800 16px \"Baloo 2\",\"Nunito\",system-ui,sans-serif;cursor:pointer;transition:background 150ms ease,transform 150ms ease}.ds-btn-primary:hover{background:#276a3e}.ds-btn-primary:active{transform:scale(.97)}.ds-btn-primary:focus-visible{outline:3px solid #1d1812;outline-offset:2px}"
     },
     {
       "name": "Secondary Button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "A cream pill with a line border.",
+      "description": "Clear fill with a thin rule ring, leaf shaped.",
       "html": "<button class=\"ds-btn-secondary\">Filters</button>",
-      "css": ".ds-btn-secondary{background:#fffaf0;color:#4b3627;min-height:40px;padding:0 18px;border:2px solid #e2d3ac;border-radius:999px;font:800 16px \"Baloo 2\",\"Nunito\",system-ui,sans-serif;cursor:pointer}.ds-btn-secondary:hover{border-color:#8a7650}"
+      "css": ".ds-btn-secondary{background:transparent;color:#1d1812;height:40px;padding:0 18px;border:2px solid #dccdb0;border-radius:18px 18px 18px 5px;font:800 16px \"Baloo 2\",\"Nunito\",system-ui,sans-serif;cursor:pointer}.ds-btn-secondary:hover{border-color:#7a6650}.ds-btn-secondary:focus-visible{outline:3px solid #1d1812;outline-offset:2px}"
     },
     {
       "name": "Chip",
       "kind": "chip",
       "refersTo": "chip",
-      "description": "Filter and choice chip; selected is yellow.",
+      "description": "Filter and choice chip; selected is planet green.",
       "html": "<span class=\"ds-chip\">Spring</span> <span class=\"ds-chip ds-chip-on\">Winter</span>",
-      "css": ".ds-chip{display:inline-flex;align-items:center;min-height:32px;padding:0 11px;background:#fffaf0;color:#4b3627;border:2px solid #e2d3ac;border-radius:999px;font:800 13.5px \"Nunito\",system-ui,sans-serif}.ds-chip-on{background:#ffc93c;border-color:#f5ae1b;color:#3b2e27}"
+      "css": ".ds-chip{display:inline-flex;align-items:center;height:32px;padding:0 11px;background:#fffaf0;color:#1d1812;border:2px solid #dccdb0;border-radius:999px;font:800 13.5px \"Nunito\",system-ui,sans-serif}.ds-chip-on{background:#2f7d49;border-color:#276a3e;color:#fff}"
+    },
+    {
+      "name": "Leaf heading",
+      "kind": "custom",
+      "refersTo": "heading",
+      "description": "Article heading with the leaf marker in the section hue on a dotted rule.",
+      "html": "<div class=\"ds-leafhead\"><span class=\"ds-leaf\"></span><h2>Gifts</h2></div>",
+      "css": ".ds-leafhead{display:flex;align-items:center;gap:10px;border-bottom:4px dotted #dccdb0;padding-bottom:6px}.ds-leafhead h2{margin:0;font:800 26px/1.12 \"Baloo 2\",\"Nunito\",sans-serif;color:#1d1812}.ds-leaf{flex:none;width:22px;height:22px;border-radius:60% 10% 60% 10%;background:linear-gradient(135deg,transparent 46%,rgba(255,255,255,.55) 47% 53%,transparent 54%),#f48aa6;box-shadow:inset -3px -3px 0 rgba(0,0,0,.12)}"
     },
     {
       "name": "Sheet and panel",
       "kind": "card",
       "refersTo": "sheet",
-      "description": "Cream dotted paper with a pale border and a solid drop edge; an oat panel inside it.",
+      "description": "Dotted paper with a pale border and a solid drop edge; a panel inside it.",
       "html": "<div class=\"ds-sheet\"><div class=\"ds-panel\">A panel on a sheet</div></div>",
-      "css": ".ds-sheet{background:#fdf7e6 radial-gradient(#eadfc0 1.2px,transparent 1.4px) 0 0/16px 16px;color:#4b3627;border:5px solid #fffdf4;border-radius:30px;box-shadow:0 10px 0 rgba(10,16,60,.35);padding:26px;font:600 16px \"Nunito\",system-ui,sans-serif}.ds-panel{background:#f3e9cf;border-radius:22px;padding:16px}"
+      "css": ".ds-sheet{background:#f8f1e2 radial-gradient(#eadfc8 1.2px,transparent 1.4px) 0 0/16px 16px;color:#1d1812;border:5px solid #fffbf2;border-radius:30px;box-shadow:0 10px 0 rgba(10,6,16,.42);padding:26px;font:600 16px \"Nunito\",system-ui,sans-serif}.ds-panel{background:#efe6d3;border-radius:22px;padding:16px}"
     },
     {
       "name": "Unknown slip",
-      "kind": "badge",
+      "kind": "chip",
       "refersTo": "chip",
       "description": "A value nobody has recorded yet.",
       "html": "<span class=\"ds-unknown\">Unknown</span>",
-      "css": ".ds-unknown{display:inline-flex;padding:0 6px;border:2px dashed #8a7650;border-radius:8px;color:#6b5545;font:600 13.5px/20px \"Nunito\",system-ui,sans-serif}"
+      "css": ".ds-unknown{display:inline-flex;padding:0 6px;border:2px dashed #7a6650;border-radius:8px;color:#574b3e;font:600 13.5px/20px \"Nunito\",system-ui,sans-serif}"
     }
   ],
   "narrative": {
     "northStar": "A game wiki on a starry sky",
-    "overview": "Miracle Parade looks like a wiki that belongs to its game: rounded, friendly and bright. The page is the sky: an indigo night with drawn stars in Starlight, oat paper with faint pale stars in Daylight. A dark brown menu bar hangs from the top. All content sits on cream dotted paper sheets with big radii, a pale border and a solid drop edge; oat panels and tiles group things inside a sheet. The owner approved this direction from a static mock.",
+    "overview": "Miracle Parade looks like a wiki that belongs to its game: rounded, friendly and cozy. The page is the sky, a night of drawn stars and a few Kookoos; a slate menu bar hangs from the top; content sits on dotted paper sheets with big radii and a solid drop edge. The owner's 2026-12-15 decisions warm the paper to cream and the panels to oat, keep the slate bar and green action, put leaf markers on headings, and replace stock icon chips with one custom-drawn icon family in the style of the home Browse art.",
     "keyCharacteristics": [
-      "Cream sheets on the sky; oat panels on the sheets.",
-      "One yellow for pressing and for the current thing.",
+      "Cream paper sheets on the sky; oat panels and tiles on the sheets; nothing else is a container.",
+      "One planet green for pressing and for \"this one\".",
       "Baloo 2 for headings, navigation and buttons; Nunito for text.",
       "Solid drop edges instead of blurred shadows.",
-      "Original drawn art on pastel rounded tiles.",
-      "Entity pages are wiki articles with a coloured infobox."
+      "Leaf markers on headings; one drawn icon family where an icon is needed.",
+      "Entity pages answer first: a per-kind lead block and a section-colored infobox."
     ],
     "rules": [
       {
-        "name": "Sheet rule",
-        "body": "Content sits on a sheet; panels and tiles group inside it. Nothing else is a container."
+        "name": "The Warm Paper Rule",
+        "body": "Paper and panels are warm (cream, oat); cool color belongs to the sky, the bar and the Starsea section only.",
+        "section": "colors"
       },
       {
-        "name": "Token rule",
-        "body": "Components use token utilities and the named type steps. New colours go in app/globals.css and in the contrast test."
+        "name": "The Contrast Rule",
+        "body": "Every text and surface pair in lib/design-tokens.test.ts meets WCAG AA; a new color is added to app/globals.css and to that test together.",
+        "section": "colors"
       },
       {
-        "name": "Honest controls",
-        "body": "Nothing looks pressable that does nothing. Planned features are visibly disabled and say so."
+        "name": "The Named Step Rule",
+        "body": "Components use the text-* steps, never literal sizes.",
+        "section": "typography"
+      },
+      {
+        "name": "The Solid Edge Rule",
+        "body": "No blurred card shadows and no glow blobs. Art behind an infobox sits on a solid pastel tile with an offset edge.",
+        "section": "elevation"
       }
     ],
     "dos": [
-      "Put the answer first on an article: infobox and lead.",
-      "Show a missing value as the dashed Unknown slip.",
-      "Keep tap targets at 40px on phones."
+      "Do put content on a sheet, and group inside it with panels or tiles.",
+      "Do use token utilities, and add any new color to app/globals.css and to the contrast test.",
+      "Do keep the answer first on an article: the per-kind lead block and the infobox before anything else.",
+      "Do mark article and panel headings with the leaf in the section's hue.",
+      "Do draw any needed icon in the one custom family, in the style of the home Browse art.",
+      "Do keep sky decoration sparse and varied: no repeating stripes, no clusters, nothing over the footer.",
+      "Do show a missing value as the dashed Unknown slip."
     ],
     "donts": [
-      "No catalogue numbers, stamps or seals.",
-      "No emoji, official logos or official art.",
-      "No invented data or statistics.",
-      "No blurred card shadows or serif type."
+      "Don't put a stock icon (Lucide or any other set) in a pastel square on a heading, page title or card. Lucide is only for small functional glyphs inside controls: chevrons, close, search, copy, external link and the like.",
+      "Don't reuse one fallback icon across unrelated sections.",
+      "Don't use radial glow blobs behind art or anywhere else.",
+      "Don't use cool blue-gray for paper or panels once the warm palette lands.",
+      "Don't render a control for a feature that is not built. Planned tabs are visibly disabled and say so.",
+      "Don't print catalogue numbers, stamps or seals.",
+      "Don't use emoji or the game's logo, and never commit game art to the repo: approved game art is served from the CDN, and placeholder art is original.",
+      "Don't invent data or statistics. Counts come from the data layer.",
+      "Don't use blurred card shadows, gradients on text, or serif type."
     ]
   }
 }

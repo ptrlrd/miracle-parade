@@ -1,3 +1,4 @@
+export const ASK_DOCK_ID = "ask-dock";
 export const ASK_QUESTION_MAX = 300;
 
 export type AskKind = "answer" | "uncovered" | "declined" | "resting";

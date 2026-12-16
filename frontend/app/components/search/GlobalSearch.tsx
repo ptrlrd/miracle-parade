@@ -1,16 +1,18 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { ArrowRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useCommunitySections } from "@/app/components/shell/community-sections";
 import Modal from "@/app/components/shell/Modal";
 import { Icon } from "@/app/components/shell/icons";
-import { NAV_ITEMS, NAV_TILE, type NavItem } from "@/app/components/shell/nav";
+import { NAV_ITEMS, type NavItem, type NavItemKey } from "@/app/components/shell/nav";
 import { SectionArt } from "@/app/components/shell/SectionArt";
 import { useShellStrings } from "@/app/components/shell/strings";
-import { IconTile, Tag } from "@/app/components/ui";
+import { Badge, IconTile } from "@/app/components/ui";
 import { Link, useRouter } from "@/i18n/navigation";
 import type { DataHit, SearchGroup, SearchResponse, SearchResult } from "@/lib/api";
+import type { EntityKind } from "@/types/game-data";
 import { cn } from "@/lib/cn";
 import { communitySectionHref, type CommunitySection } from "@/lib/community";
 import { countSearch } from "@/lib/pulse";
@@ -37,10 +39,14 @@ const ANCHOR_MIN_WIDTH = 448;
 const ANCHOR_MIN_VIEWPORT = 640;
 const VIEWPORT_MARGIN = 8;
 const optionId = (index: number) => `global-search-option-${index}`;
+const BROWSE_KEYS: readonly NavItemKey[] = ["neighbors", "gallery", "furniture", "recipes", "starsea", "guides", "data"];
+const BROWSE_NAV = BROWSE_KEYS.flatMap((key) => NAV_ITEMS.filter((item) => item.key === key));
 
 type Item =
   | { type: "result"; result: SearchResult }
   | { type: "data"; hit: DataHit }
+  | { type: "dataGroup"; hits: DataHit[] }
+  | { type: "more"; kind: EntityKind; count: number }
   | { type: "recent"; query: string }
   | { type: "jump"; nav: NavItem }
   | { type: "community"; section: CommunitySection };
@@ -83,6 +89,10 @@ function Highlight({ text, query }: { text: string; query: string }) {
       {text.slice(at + query.length)}
     </>
   );
+}
+
+function dataGroupHref(hits: DataHit[]): string {
+  return hits.every((hit) => hit.href === hits[0].href) ? hits[0].href : `/data/${hits[0].key}`;
 }
 
 function anchoredFrame(anchor: SearchAnchor | undefined): { top: number; left: number; width: number } | null {
@@ -163,8 +173,9 @@ function SearchDialog({ request, onClose }: { request: SearchRequest; onClose: (
 
   const trimmed = query.trim();
   const active = trimmed.length > 0;
+  const [expanded, setExpanded] = useState<EntityKind[]>([]);
   const instant = useMemo(
-    () => (index && active ? searchIndex(index, trimmed, PER_GROUP) : []),
+    () => (index && active ? searchIndex(index, trimmed, Number.POSITIVE_INFINITY) : []),
     [index, active, trimmed],
   );
   const groups = useMemo(
@@ -205,16 +216,20 @@ function SearchDialog({ request, onClose }: { request: SearchRequest; onClose: (
     };
     if (active) {
       for (const group of groups) {
-        push(
-          group.kind,
-          t(`kindsPlural.${group.kind}`),
-          group.results.map((result) => ({ type: "result", result })),
-        );
+        const open = expanded.includes(group.kind);
+        const shown = open ? group.results : group.results.slice(0, PER_GROUP);
+        const hidden = group.results.length - shown.length;
+        push(group.kind, t(`kindsPlural.${group.kind}`), [
+          ...shown.map((result): Item => ({ type: "result", result })),
+          ...(hidden > 0 ? [{ type: "more", kind: group.kind, count: hidden } as const] : []),
+        ]);
       }
+      const tables = new Map<string, DataHit[]>();
+      for (const hit of fetched?.data ?? []) tables.set(hit.key, [...(tables.get(hit.key) ?? []), hit]);
       push(
         "data",
         t("nav.data"),
-        (fetched?.data ?? []).map((hit) => ({ type: "data", hit })),
+        [...tables.values()].map((hits): Item => (hits.length === 1 ? { type: "data", hit: hits[0] } : { type: "dataGroup", hits })),
       );
     } else {
       push(
@@ -232,7 +247,7 @@ function SearchDialog({ request, onClose }: { request: SearchRequest; onClose: (
       );
     }
     return out;
-  }, [active, communitySections, fetched, groups, recent, s, t]);
+  }, [active, communitySections, expanded, fetched, groups, recent, s, t]);
 
   const items = useMemo(() => sections.flatMap((section) => section.items), [sections]);
   const current = Math.min(selected, Math.max(items.length - 1, 0));
@@ -271,6 +286,7 @@ function SearchDialog({ request, onClose }: { request: SearchRequest; onClose: (
 
   function changeQuery(value: string) {
     setQuery(value);
+    setExpanded([]);
     setSelected(0);
     setEnterFor(null);
   }
@@ -290,12 +306,19 @@ function SearchDialog({ request, onClose }: { request: SearchRequest; onClose: (
       inputRef.current?.focus();
       return;
     }
+    if (item.type === "more") {
+      setExpanded((kinds) => [...kinds, item.kind]);
+      inputRef.current?.focus();
+      return;
+    }
     commit();
     router.push(
       item.type === "result"
         ? item.result.href
         : item.type === "data"
           ? item.hit.href
+          : item.type === "dataGroup"
+            ? dataGroupHref(item.hits)
           : item.type === "community"
             ? communitySectionHref(item.section.slug)
             : item.nav.href,
@@ -361,20 +384,51 @@ function SearchDialog({ request, onClose }: { request: SearchRequest; onClose: (
         </button>
       );
     }
+    if (item.type === "more") {
+      return (
+        <button key={`more-${item.kind}`} type="button" {...common} onClick={() => activate(item)}>
+          <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-panel-edge text-ink">
+            <Icon name="chevron" className="size-4 rotate-90" />
+          </span>
+          <span className="min-w-0 flex-1 truncate text-small font-extrabold text-ink">
+            {t("shell.searchMore", { count: item.count })}
+          </span>
+        </button>
+      );
+    }
+    if (item.type === "dataGroup") {
+      const [table] = item.hits[0].description.split(" · ");
+      return (
+        <Link key={`data-${item.hits[0].key}`} href={dataGroupHref(item.hits)} {...common} onClick={commit}>
+          <SectionArt section="data" className="size-10 rounded-[0.875rem]" />
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-small font-extrabold">
+              {table || item.hits[0].key}{" "}
+              <span className="font-bold text-muted">({t("shell.searchMatches", { count: item.hits.length })})</span>
+            </span>
+            <span className="block truncate text-fine text-muted">
+              {item.hits.map((hit, n) => (
+                <span key={`${hit.href}-${hit.name}`}>
+                  {n > 0 && ", "}
+                  <Highlight text={hit.name} query={trimmed} />
+                </span>
+              ))}
+            </span>
+          </span>
+        </Link>
+      );
+    }
     if (item.type === "data") {
+      const [table, ...part] = item.hit.description.split(" · ");
       return (
         <Link key={`data-${item.hit.href}-${item.hit.name}`} href={item.hit.href} {...common} onClick={commit}>
-          <span
-            className={cn(
-              "inline-flex size-10 shrink-0 items-center justify-center rounded-[0.875rem] border-[3px] border-snow text-ink",
-              NAV_TILE.data,
-            )}
-          >
-            <Icon name="data" />
-          </span>
+          <SectionArt section="data" className="size-10 rounded-[0.875rem]" />
           <span className="min-w-0 flex-1">
-            <span className="block truncate font-display text-lead font-extrabold">{item.hit.name}</span>
-            <span className="block truncate text-fine text-muted">{item.hit.description}</span>
+            <span className="block truncate text-small font-extrabold">
+              {table && <span className="font-bold text-muted">{table}: </span>}
+              <Highlight text={item.hit.name} query={trimmed} />
+            </span>
+            {part.length > 0 && <span className="block truncate text-fine text-muted">{part.join(" · ")}</span>}
           </span>
         </Link>
       );
@@ -416,7 +470,7 @@ function SearchDialog({ request, onClose }: { request: SearchRequest; onClose: (
             <span className="block truncate text-fine text-muted">{result.description}</span>
           )}
         </span>
-        <Tag className="shrink-0">
+        <Badge className="shrink-0 bg-panel text-muted">
           {result.kind === "critter" && isCritterCategory(result.category)
             ? t(`critterCategory.${result.category}`)
             : result.kind === "furniture" && isFurnitureCategory(result.category)
@@ -426,7 +480,7 @@ function SearchDialog({ request, onClose }: { request: SearchRequest; onClose: (
                 : result.kind === "item" && isItemCategory(result.category)
                   ? t(`itemCategory.${result.category}`)
                   : t(`kinds.${result.kind}`)}
-        </Tag>
+        </Badge>
       </Link>
     );
   }
@@ -460,7 +514,7 @@ function SearchDialog({ request, onClose }: { request: SearchRequest; onClose: (
         )}
       >
         <div className="m-2.5 mb-1 flex items-center gap-2 rounded-full border-2 border-line bg-paper py-1 pr-1.5 pl-4 transition-colors duration-150 has-[input:focus-visible]:border-ink">
-          <Icon name="search" className={cn("text-ink", loading && "animate-pulse")} />
+          <Icon name="search" className={cn("text-ink", loading && "motion-safe:animate-pulse")} />
           <input
             ref={inputRef}
             type="text"
@@ -546,6 +600,17 @@ function SearchDialog({ request, onClose }: { request: SearchRequest; onClose: (
             </div>
           ))}
 
+          {active && total > 0 && (
+            <Link
+              href={`/search?q=${encodeURIComponent(trimmed)}`}
+              onClick={commit}
+              className="link mx-2.5 mt-1 inline-flex min-h-11 items-center gap-1.5 text-small"
+            >
+              {t("shell.searchSeeAll", { query: trimmed })}
+              <ArrowRight aria-hidden className="size-4" strokeWidth={2.6} />
+            </Link>
+          )}
+
           {active && !loading && total === 0 && (
             <div className="px-4 py-10 text-center">
               <p className="text-small text-ink">
@@ -557,7 +622,25 @@ function SearchDialog({ request, onClose }: { request: SearchRequest; onClose: (
                   </>
                 )}
               </p>
-              {!failed && <p className="mt-1 text-fine text-muted">{s.searchNoResultsHint}</p>}
+              {!failed && (
+                <>
+                  <p className="mt-1 text-fine text-muted">{s.searchNoResultsHint}</p>
+                  <ul className="mt-4 flex flex-wrap justify-center gap-2">
+                    {BROWSE_NAV.map((nav) => (
+                      <li key={nav.key}>
+                        <Link
+                          href={nav.href}
+                          onClick={onClose}
+                          className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-line bg-chip py-1 pr-3.5 pl-1.5 text-small font-extrabold text-ink transition-colors duration-150 hover:border-line-strong"
+                        >
+                          <SectionArt section={nav.key} className="size-8 rounded-[0.625rem]" />
+                          {t(`nav.${nav.key}`)}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
             </div>
           )}
           {active && loading && total === 0 && (

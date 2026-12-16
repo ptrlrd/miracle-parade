@@ -40,19 +40,27 @@ export function shownTable(
   locale: Locale,
   lookup: (id: string) => Entity | undefined,
 ): { columns: ShownColumn[]; rows: ShownCell[][] } {
-  const shownItem = (item: DataItem): ShownItem => {
+  const shownItem = (item: DataItem, counted: ReadonlySet<number>): ShownItem => {
     const entity = item.ref ? lookup(item.ref) : undefined;
     return {
       name: entity ? localize(entity.name, locale) : localize(item.name, locale),
-      ...(item.qty === undefined ? {} : { qty: item.qty }),
+      ...(item.qty === undefined || counted.has(item.qty) ? {} : { qty: item.qty }),
       ...(entity ? { href: entityHref(entity) } : {}),
       ...(entity?.icon ? { icon: entity.icon } : {}),
     };
   };
-  const shownCell = (cell: DataCell): ShownCell => {
+  const amounts = new Set(columns.filter((column) => column.type === "number").map((column) => column.key));
+  const shownCell = (cell: DataCell, row: Record<string, DataCell>): ShownCell => {
     if (cell === null || cell === undefined || cell === "") return null;
     if (typeof cell === "number" || typeof cell === "string") return cell;
-    if (Array.isArray(cell)) return cell.length > 0 ? cell.map(shownItem) : null;
+    if (Array.isArray(cell)) {
+      const counted = new Set(
+        cell.length === 1
+          ? [...amounts].map((key) => row[key]).filter((value): value is number => typeof value === "number")
+          : [],
+      );
+      return cell.length > 0 ? cell.map((item) => shownItem(item, counted)) : null;
+    }
     return isLocalized(cell) ? localize(cell, locale) || null : null;
   };
   const shownColumns: ShownColumn[] = columns.map((column) => ({
@@ -62,6 +70,6 @@ export function shownTable(
   }));
   return {
     columns: shownColumns,
-    rows: rows.map((row) => shownColumns.map((column) => shownCell(row[column.key]))),
+    rows: rows.map((row) => shownColumns.map((column) => shownCell(row[column.key], row))),
   };
 }

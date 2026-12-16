@@ -10,8 +10,8 @@ import {
   type PieceIndex,
 } from "@/app/components/blueprints/BlueprintParts";
 import { ItemPicker } from "@/app/components/tools/ItemPicker";
-import { Segmented } from "@/app/components/tools/MarketParts";
-import { Button, Select, chipClasses } from "@/app/components/ui";
+import { Segmented } from "@/app/components/ui/Segmented";
+import { Button, EmptyState, SectionMark, Select, buttonClasses, chipClasses } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import {
   BLUEPRINT_SERVERS,
@@ -160,6 +160,7 @@ function GalleryView({ tags, search }: { tags: BlueprintTags; search: string }) 
   const facets = page?.facets ?? null;
   const pages = page ? pageCount(page.total, page.pageSize) : 1;
   const filtered = query.place !== null || query.style !== null || Boolean(query.piece) || Boolean(query.size);
+  const nothingShared = page !== null && page.total === 0 && !filtered && !query.server;
   const activeFilters = [query.place, query.style, query.piece || null, query.size || null].filter(
     (value) => value !== null,
   ).length;
@@ -243,7 +244,7 @@ function GalleryView({ tags, search }: { tags: BlueprintTags; search: string }) 
       <Segmented
         legend={t("server")}
         name={`${uid}-server`}
-        className="grid-flow-row grid-cols-3 sm:grid-flow-col sm:grid-cols-none"
+        className="max-w-full auto-cols-max self-start [&>label]:px-3.5 [&>label]:whitespace-nowrap"
         value={query.server || "all"}
         onChange={(next) => change({ server: next === "all" ? "" : next })}
         options={[
@@ -252,8 +253,8 @@ function GalleryView({ tags, search }: { tags: BlueprintTags; search: string }) 
         ]}
       />
 
-      <div className="grid gap-4 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-6">
-        <aside aria-labelledby={`${uid}-filters`} className="min-w-0">
+      <div className={cn("grid gap-4 lg:gap-6", !nothingShared && "lg:grid-cols-[17rem_minmax(0,1fr)]")}>
+        <aside aria-labelledby={`${uid}-filters`} className={cn("min-w-0", nothingShared && "hidden")}>
           <Button
             variant="secondary"
             className="w-full lg:hidden"
@@ -264,9 +265,12 @@ function GalleryView({ tags, search }: { tags: BlueprintTags; search: string }) 
             <SlidersHorizontal aria-hidden className="size-4" strokeWidth={2.6} />
             {activeFilters > 0 ? t("filtersActive", { count: activeFilters }) : t("filters")}
           </Button>
-          <h2 id={`${uid}-filters`} className="sr-only lg:not-sr-only lg:mb-3 lg:text-headline">
-            {t("filters")}
-          </h2>
+          <div className="sr-only lg:not-sr-only lg:mb-3 lg:flex lg:items-center lg:gap-2.5">
+            <SectionMark tone="furniture" className="size-[1.375rem]" />
+            <h2 id={`${uid}-filters`} className="lg:text-headline">
+              {t("filters")}
+            </h2>
+          </div>
           <div
             id={`${uid}-filter-panel`}
             className={cn("panel mt-3 lg:mt-0", !filtersOpen && "max-lg:hidden")}
@@ -277,8 +281,11 @@ function GalleryView({ tags, search }: { tags: BlueprintTags; search: string }) 
 
         <section ref={resultsRef} aria-labelledby={`${uid}-results`} className="flex min-w-0 scroll-mt-24 flex-col gap-3">
           <div className="flex flex-wrap items-end justify-between gap-x-3 gap-y-2">
-            <div className="flex flex-wrap items-baseline gap-x-2.5">
-              <h2 id={`${uid}-results`}>{t("results")}</h2>
+            <div className="flex flex-wrap items-center gap-x-2.5">
+              <SectionMark tone="furniture" className="size-[1.375rem]" />
+              <h2 id={`${uid}-results`} className="text-headline">
+                {t("results")}
+              </h2>
               {page && (
                 <span className="text-fine font-bold text-muted tabular-nums">
                   {t("count", { count: page.total })}
@@ -311,18 +318,35 @@ function GalleryView({ tags, search }: { tags: BlueprintTags; search: string }) 
               <p role="alert" className="text-small">
                 {t("unreachable")}
               </p>
-              <Button variant="secondary" size="sm" className="min-h-11" onClick={() => setRound(round + 1)}>
+              <Button variant="secondary" onClick={() => setRound(round + 1)}>
                 {fb("retry")}
               </Button>
             </div>
           )}
           {page && page.items.length === 0 && !waiting && (
-            <div className="flex flex-col items-start gap-2.5 rounded-ctl bg-note px-3.5 py-3">
-              <p className="text-small font-bold">{filtered || query.server ? t("emptyFiltered") : t("empty")}</p>
-              <Link href={SHARE_PATH} className="link text-small font-bold">
-                {t("share")}
-              </Link>
-            </div>
+            <EmptyState
+              mark="blueprint"
+              action={
+                filtered || query.server ? (
+                  <Button
+                    variant="secondary"
+                    size="compact"
+                    onClick={() => {
+                      setPieceRound(pieceRound + 1);
+                      writeUrl({ ...EMPTY_QUERY, sort: query.sort }, false);
+                    }}
+                  >
+                    {t("clearFilters")}
+                  </Button>
+                ) : (
+                  <Link href={SHARE_PATH} className={buttonClasses({ size: "compact" })}>
+                    {t("share")}
+                  </Link>
+                )
+              }
+            >
+              {filtered || query.server ? t("emptyFiltered") : t("empty")}
+            </EmptyState>
           )}
           {page && page.items.length > 0 && (
             <ul

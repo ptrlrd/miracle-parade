@@ -40,13 +40,13 @@ export function MyPlanetPanel({
   const living = neighbors.filter((neighbor) => neighbor.id in found).length;
 
   return (
-    <section aria-labelledby={`${uid}-title`} className="flex w-full max-w-[68ch] flex-col gap-4">
+    <section aria-labelledby={`${uid}-title`} className="flex w-full flex-col gap-4">
       <div>
         <h2 id={`${uid}-title`}>{t("planetTitle")}</h2>
         <p className="mt-1 text-small text-muted">{t("planetLead")}</p>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid max-w-[44rem] gap-3 sm:grid-cols-2">
         <label className="flex min-w-0 flex-col gap-1 text-small font-bold">
           {t("planetName")}
           <TextInput
@@ -81,7 +81,7 @@ export function MyPlanetPanel({
             </span>
           </h3>
           <p className="mt-1 text-fine text-muted">{t("planetNeighborsHint")}</p>
-          <ul className="mt-2.5 grid grid-cols-3 gap-2 sm:grid-cols-5">
+          <ul className="mt-2.5 grid grid-cols-3 gap-2 sm:grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))]">
             {neighbors.map((neighbor) => {
               const here = neighbor.id in found;
               return (
@@ -107,9 +107,6 @@ export function MyPlanetPanel({
         </div>
       )}
 
-      <p className="rounded-ctl bg-note px-3.5 py-2.5 text-small font-bold">
-        {t("savedAccount")}
-      </p>
     </section>
   );
 }

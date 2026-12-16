@@ -24,6 +24,10 @@ import { ROUTE_SEGMENTS } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
 import { artSource } from "@/lib/placeholder-art";
 import type { Entity } from "@/types/game-data";
+import { ArtMark } from "@/app/components/icons/ArtMark";
+import { DRAWN, type DrawnName } from "@/app/components/icons/drawn";
+
+const DRAWN_NAMES = Object.keys(DRAWN) as DrawnName[];
 
 const PAPER = [
   ["bg-paper", "paper"],
@@ -77,7 +81,7 @@ export default async function DesignSystemPage() {
       <div className="sheet flex flex-col gap-8 p-4 sm:p-[1.625rem]">
         <header>
           <h1>Design system</h1>
-          <p className="mt-2 max-w-[65ch] text-lead">
+          <p className="mt-2 max-w-measure text-lead">
             Cream sheets on the sky, oat panels on the sheets. Baloo 2 for headings, navigation and
             buttons; Nunito for text. <span className="text-muted">Muted text beside it.</span>
           </p>
@@ -112,6 +116,21 @@ export default async function DesignSystemPage() {
               <Swatch key={tile} className={tile} label={tile.replace("bg-", "")} />
             ))}
           </div>
+        </section>
+
+        <section>
+          <LeafHeading title="Drawn icons" tone="currencies" variant="article" />
+          <ul className="grid grid-cols-4 gap-x-3 gap-y-4 sm:grid-cols-7">
+            {DRAWN_NAMES.map((name) => (
+              <li key={name} className="flex flex-col items-center gap-1.5 text-fine">
+                <ArtMark name={name} className="size-[4.5rem]" />
+                <span className="flex items-center gap-1.5">
+                  <ArtMark name={name} className="size-7" />
+                  {name}
+                </span>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section>

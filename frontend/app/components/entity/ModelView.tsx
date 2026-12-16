@@ -14,7 +14,7 @@ import { MODELS_URL } from "@/lib/site";
 type View = "picture" | "model" | "worn";
 
 const CHIP =
-  "inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border-2 border-line bg-chip px-3 text-fine font-extrabold text-ink transition-colors duration-150 hover:border-line-strong";
+  "inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full border-2 border-line bg-chip px-3.5 text-fine sm:min-h-9 sm:px-3 font-extrabold text-ink transition-colors duration-150 hover:border-line-strong";
 
 export function ModelView({
   id,
@@ -74,7 +74,7 @@ export function ModelView({
         </div>
       )}
       {shown === "worn" && pieceId && (
-        <Link href={studioHref([pieceId])} className="link text-fine">
+        <Link href={studioHref([pieceId])} className="link inline-flex min-h-11 items-center text-fine sm:min-h-0">
           {t("openStudio")}
         </Link>
       )}

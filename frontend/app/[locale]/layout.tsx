@@ -11,6 +11,7 @@ import { messagesFor } from "@/i18n/messages";
 import { clientMessages } from "@/lib/client-messages";
 import { jsonLd, shareImages } from "@/lib/seo";
 import { PlanetSync } from "@/app/components/account/PlanetSync";
+import { TrackPrompt } from "@/app/components/account/TrackPrompt";
 import { AskSite } from "@/app/components/shell/AskSite";
 import { KookooSky } from "@/app/components/shell/Kookoo";
 import { AnalyticsTag } from "@/app/components/analytics/AnalyticsTag";
@@ -102,6 +103,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
           <PlanetSync />
           {process.env.NODE_ENV === "production" && <AnalyticsTag />}
           <ConsentBar />
+          <TrackPrompt />
           <AppShell>{children}</AppShell>
           <AskSite />
         </NextIntlClientProvider>

@@ -168,7 +168,7 @@ export function OverlayLink() {
   return (
     <div className="container-page pt-5 sm:pt-8">
       <div className="sheet p-4 sm:p-[1.625rem]">
-        <div className="flex max-w-[60ch] flex-col items-start gap-3">
+        <div className="flex max-w-measure flex-col items-start gap-3">
           <h1>{t("title")}</h1>
           {load.status === "loading" ||
           account.status === "idle" ||

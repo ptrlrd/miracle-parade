@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useId, useState, type FormEvent } from "react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { useAccount } from "@/app/components/account/account-store";
 import { Notice } from "@/app/components/contribute/shared";
 import { ConfirmButton } from "@/app/components/tools/FriendBoard";
-import { Button, TextInput, buttonClasses, inputClasses } from "@/app/components/ui";
+import { Button, EmptyState, LeafHeading, TextInput, buttonClasses, inputClasses } from "@/app/components/ui";
+import { BoardRules } from "@/app/components/tools/BoardRules";
 import { Link, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import {
@@ -31,7 +33,7 @@ const SEARCH_DELAY = 350;
 const OWN_ERRORS = ["title", "titleLong", "body", "bodyLong"];
 
 function useWhen(): (stamp: string) => string {
-  const format = useFormatter();
+  const format = useSiteFormatter();
   return (stamp) => format.dateTime(new Date(stamp), { month: "short", day: "numeric", year: "numeric" });
 }
 
@@ -89,7 +91,7 @@ function SignIn({ lead, next }: { lead: string; next: string }) {
   const fb = useTranslations("friendBoard");
   return (
     <div className="flex flex-col items-start gap-2.5">
-      <p className="max-w-[60ch] text-small">{lead}</p>
+      <p className="max-w-measure text-small">{lead}</p>
       <a href={signInHref(next)} className={buttonClasses()}>
         {fb("signIn")}
       </a>
@@ -196,6 +198,7 @@ export function QuestionList() {
   const added = extra && loaded && extra.key === loaded ? extra : null;
   const questions = first ? [...first, ...(added?.questions ?? [])] : null;
   const more = added ? added.more : (loaded?.more ?? false);
+  const bare = Boolean(questions && questions.length === 0 && !waiting && !loaded?.query.q && !typed);
 
   async function showMore() {
     if (!loaded || !questions) return;
@@ -216,32 +219,21 @@ export function QuestionList() {
 
   return (
     <div className="flex flex-col gap-5">
-      <section aria-labelledby={`${uid}-rules`} className="rounded-ctl bg-note px-3.5 py-3">
-        <h2 id={`${uid}-rules`} className="text-lead">
-          {fb("rulesTitle")}
-        </h2>
-        <ul className="mt-1.5 flex list-disc flex-col gap-1 pl-5 text-small">
-          <li>{t("rules.plain")}</li>
-          <li>{t("rules.name")}</li>
-          <li>{fb("rules.kind")}</li>
-        </ul>
-      </section>
-
-      <section aria-labelledby={`${uid}-ask`} className="panel flex flex-col gap-3">
-        <h2 id={`${uid}-ask`}>{t("ask")}</h2>
-        {(account.status === "idle" || account.status === "loading") && (
-          <p role="status" className="text-small text-muted">
-            {fb("checking")}
-          </p>
-        )}
-        {account.status === "unavailable" && <p className="text-small">{fb("unavailable")}</p>}
-        {account.status === "signedOut" && <SignIn lead={t("signInAsk")} next={QUESTIONS_PATH} />}
-        {account.status === "signedIn" && <AskForm />}
-      </section>
+      <BoardRules title={fb("rulesTitle")} rules={[t("rules.plain"), t("rules.name"), t("rules.kind")]} />
 
       <section aria-labelledby={`${uid}-list`} className="flex flex-col gap-3">
-        <h2 id={`${uid}-list`}>{t("title")}</h2>
-        <label className="flex min-w-0 flex-col gap-1 text-fine font-bold sm:max-w-[24rem]">
+        <LeafHeading
+          id={`${uid}-list`}
+          title={t("title")}
+          tone="neighbors"
+          className="mb-0"
+          action={
+            <a href={`#${uid}-ask`} className="link inline-flex min-h-11 items-center font-bold">
+              {t("ask")}
+            </a>
+          }
+        />
+        <label className={cn("flex min-w-0 flex-col gap-1 text-fine font-bold sm:max-w-[24rem]", bare && "hidden")}>
           {t("search")}
           <TextInput
             type="search"
@@ -249,6 +241,7 @@ export function QuestionList() {
             onChange={(event) => setTyped(event.target.value)}
             maxLength={60}
             autoComplete="off"
+            placeholder={t("searchHint")}
           />
         </label>
         {!loaded && (
@@ -272,9 +265,33 @@ export function QuestionList() {
           </div>
         )}
         {questions && questions.length === 0 && !waiting && (
-          <p className="rounded-ctl bg-panel px-3 py-5 text-center text-small text-muted">
+          <EmptyState
+            mark="question"
+            action={
+              loaded?.query.q ? (
+                <Button
+                  variant="secondary"
+                  size="compact"
+                  onClick={() => {
+                    setTyped("");
+                    setQuery({ ...query, q: "" });
+                  }}
+                >
+                  {fb("showAll")}
+                </Button>
+              ) : account.status === "signedOut" ? (
+                <a href={signInHref(QUESTIONS_PATH)} className={buttonClasses({ size: "compact" })}>
+                  {fb("signIn")}
+                </a>
+              ) : (
+                <a href={`#${uid}-ask`} className={buttonClasses({ size: "compact" })}>
+                  {t("ask")}
+                </a>
+              )
+            }
+          >
             {loaded?.query.q ? t("emptySearch") : t("empty")}
-          </p>
+          </EmptyState>
         )}
         {questions && questions.length > 0 && (
           <ul
@@ -303,6 +320,22 @@ export function QuestionList() {
             </Button>
           </div>
         )}
+      </section>
+
+      <section
+        id={`${uid}-ask`}
+        aria-labelledby={`${uid}-ask-title`}
+        className="panel flex scroll-mt-[calc(var(--spacing-header)+1rem)] flex-col gap-3"
+      >
+        <h2 id={`${uid}-ask-title`}>{t("ask")}</h2>
+        {(account.status === "idle" || account.status === "loading") && (
+          <p role="status" className="text-small text-muted">
+            {fb("checking")}
+          </p>
+        )}
+        {account.status === "unavailable" && <p className="text-small">{fb("unavailable")}</p>}
+        {account.status === "signedOut" && <SignIn lead={t("signInAsk")} next={QUESTIONS_PATH} />}
+        {account.status === "signedIn" && <AskForm />}
       </section>
     </div>
   );
@@ -434,7 +467,7 @@ export function QuestionPage({ id }: { id: string }) {
         <p className="text-fine text-muted">
           {t("askedBy", { name: question.author, date: when(question.askedAt) })}
         </p>
-        <p className="max-w-[68ch] break-words whitespace-pre-line">{question.body}</p>
+        <p className="max-w-measure break-words whitespace-pre-line">{question.body}</p>
         {(question.mine || admin) && (
           <div>
             <ConfirmButton
@@ -459,7 +492,7 @@ export function QuestionPage({ id }: { id: string }) {
               <p className="text-fine text-muted">
                 <span className="font-extrabold text-ink">{reply.author}</span> · {when(reply.postedAt)}
               </p>
-              <p className="mt-1 max-w-[68ch] text-small break-words whitespace-pre-line">{reply.body}</p>
+              <p className="mt-1 max-w-measure text-small break-words whitespace-pre-line">{reply.body}</p>
               {(reply.mine || admin) && (
                 <div className="mt-1">
                   <ConfirmButton

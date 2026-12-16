@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore, type FormEvent } from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { useState, useSyncExternalStore, type FormEvent } from "react";
+import { useTranslations } from "next-intl";
 import { Bell, BellOff, Check, Plus, X } from "lucide-react";
 import { useAccount } from "@/app/components/account/account-store";
-import { Button, buttonClasses, TextInput } from "@/app/components/ui";
+import { Button, buttonClasses, LeafHeading, TextInput } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { ServerPicker } from "@/app/components/server/ServerPicker";
@@ -20,7 +20,7 @@ import {
   toggleTask,
   useDaily,
 } from "./daily-store";
-import { disablePush, enablePush, pushStatus, type PushStatus } from "./push";
+import { useResetReminders } from "./use-reset-reminders";
 
 export const DEFAULT_TASKS = [
   "water",
@@ -42,12 +42,12 @@ function subscribeSecond(onChange: () => void): () => void {
 const currentSecond = () => Math.floor(Date.now() / 1000);
 const serverNull = () => null;
 
-function Ring({ done, total }: { done: number; total: number }) {
+function Ring({ done, total, className = "size-20" }: { done: number; total: number; className?: string }) {
   const radius = 34;
   const length = 2 * Math.PI * radius;
   const share = total === 0 ? 0 : done / total;
   return (
-    <svg viewBox="0 0 80 80" className="size-20 flex-none -rotate-90" aria-hidden>
+    <svg viewBox="0 0 80 80" className={cn("flex-none -rotate-90", className)} aria-hidden>
       <circle cx="40" cy="40" r={radius} fill="none" strokeWidth="9" className="stroke-panel-edge" />
       <circle
         cx="40"
@@ -121,41 +121,16 @@ function Task({
 
 function ResetAlerts() {
   const t = useTranslations("daily");
-  const locale = useLocale();
-  const resetHour = useResetHour();
-  const [status, setStatus] = useState<PushStatus | null>(null);
-  const [busy, setBusy] = useState(false);
-
-  useEffect(() => {
-    let alive = true;
-    void pushStatus().then((next) => {
-      if (alive) setStatus(next);
-    });
-    return () => {
-      alive = false;
-    };
-  }, []);
-
-  useEffect(() => {
-    if (status !== "on") return;
-    void enablePush(locale, resetHour).catch(() => undefined);
-  }, [status, locale, resetHour]);
+  const { status, busy, turnOn, turnOff } = useResetReminders();
 
   if (status === null) return null;
-  const change = (action: () => Promise<PushStatus>) => {
-    setBusy(true);
-    void action()
-      .then(setStatus)
-      .catch(() => setStatus("unavailable"))
-      .finally(() => setBusy(false));
-  };
 
   return (
     <div className="rounded-ctl bg-note px-3.5 py-3">
       <p className="font-display text-lead font-extrabold">{t("alertsTitle")}</p>
       <p className="mt-0.5 text-small">{t(`alerts.${status}`)}</p>
       {status === "off" && (
-        <Button className="mt-2.5" disabled={busy} onClick={() => change(() => enablePush(locale, resetHour))}>
+        <Button className="mt-2.5" disabled={busy} onClick={turnOn}>
           <Bell className="mr-1.5 size-4" strokeWidth={2.6} aria-hidden />
           {t("alertsOn")}
         </Button>
@@ -165,7 +140,7 @@ function ResetAlerts() {
           variant="secondary"
           className="mt-2.5"
           disabled={busy}
-          onClick={() => change(disablePush)}
+          onClick={turnOff}
         >
           <BellOff className="mr-1.5 size-4" strokeWidth={2.6} aria-hidden />
           {t("alertsOff")}
@@ -200,6 +175,17 @@ export function DailyTracker() {
   return (
     <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
       <div className="min-w-0">
+        <div className="sticky top-[calc(var(--spacing-header)+0.5rem)] z-20 mb-2 flex min-h-14 items-center gap-3 rounded-full border-2 border-line-strong bg-paper py-1.5 pr-4 pl-1.5 shadow-[0_3px_0_var(--edge)] lg:hidden">
+          <Ring done={finished} total={ids.length} className="size-10" />
+          <p className="min-w-0 flex-1 leading-tight">
+            <span className="block font-display font-extrabold tabular-nums">
+              {finished === ids.length && ready ? t("allDone") : `${t("progress")} ${ready ? `${finished}/${ids.length}` : "–"}`}
+            </span>
+            <span className="block text-fine text-muted tabular-nums">
+              {t("resetsIn")} {ready ? countdown(secondsUntilReset(now, resetHour)) : "--:--:--"}
+            </span>
+          </p>
+        </div>
         <ul className="flex flex-col gap-1.5">
           {DEFAULT_TASKS.map((id) => (
             <Task
@@ -223,7 +209,7 @@ export function DailyTracker() {
         </ul>
 
         <div className="mt-4">
-          <h3>{t("yoursTitle")}</h3>
+          <LeafHeading as="h3" title={t("yoursTitle")} tone="action" className="mb-1" />
           {signedIn ? (
             custom.length >= MAX_CUSTOM ? (
               <p className="mt-1 text-small text-muted">{t("yoursFull", { count: MAX_CUSTOM })}</p>
@@ -278,7 +264,7 @@ export function DailyTracker() {
           <div className="rounded-ctl bg-note px-3.5 py-3">
             <p className="font-display text-lead font-extrabold">{t("alertsTitle")}</p>
             <p className="mt-0.5 text-small">{t("alertsSignIn")}</p>
-            <Link href="/account" className={cn(buttonClasses({ variant: "secondary" }), "mt-2.5")}>
+            <Link href="/account" className={cn(buttonClasses(), "mt-2.5")}>
               {t("signIn")}
             </Link>
           </div>

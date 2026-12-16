@@ -1,7 +1,8 @@
 "use client";
 
 import { Fragment, useEffect, useState } from "react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { buttonClasses, chipClasses } from "@/app/components/ui/Button";
 import { cn } from "@/lib/cn";
 import {
@@ -29,7 +30,7 @@ const FIELD =
 
 export function AskLogPanel({ source = "site" }: { source?: AskLogSource }) {
   const t = useTranslations("account.askLog");
-  const format = useFormatter();
+  const format = useSiteFormatter();
   const discord = source === "discord";
   const [filters, setFilters] = useState<AskLogFilters>({
     days: 7,

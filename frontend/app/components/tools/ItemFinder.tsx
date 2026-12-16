@@ -1,9 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useId, useMemo, useState } from "react";
-import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { ChevronDown } from "lucide-react";
-import { IconTile, Tag, TextInput, buttonClasses, chipClasses } from "@/app/components/ui";
+import { IconTile, TextInput, buttonClasses, chipClasses } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import {
@@ -37,16 +38,38 @@ function keepInAddress(query: string): void {
   window.history.replaceState(window.history.state, "", url);
 }
 
-function Fact({ fact, onFind }: { fact: FinderFact; onFind: (name: string) => void }) {
+interface Finding {
+  onFind: (name: string) => void;
+  canFind: (name: string) => boolean;
+}
+
+function FindText({ text, finding, className }: { text: string; finding: Finding; className?: string }) {
   const t = useTranslations("itemFinder");
-  const format = useFormatter();
+  if (!finding.canFind(text)) return <span className={className}>{text}</span>;
+  return (
+    <button
+      type="button"
+      onClick={() => finding.onFind(text)}
+      aria-label={t("find", { name: text })}
+      className={cn("link cursor-pointer text-left", className)}
+    >
+      {text}
+    </button>
+  );
+}
+
+function Fact({ fact, finding }: { fact: FinderFact; finding: Finding }) {
+  const t = useTranslations("itemFinder");
+  const format = useSiteFormatter();
   const isNote = fact.type === "note";
   return (
     <li className="border-b-2 border-dashed border-line py-2 first:pt-0 last:border-b-0 last:pb-0">
       <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-        <Tag wrap>{isNote ? fact.label : t(`types.${fact.type}`)}</Tag>
         {isNote ? (
-          <span className="min-w-0">{fact.detail}</span>
+          <span className="min-w-0">
+            <span className="text-muted">{fact.label}</span>{" "}
+            {fact.detail && <FindText text={fact.detail} finding={finding} className="font-bold" />}
+          </span>
         ) : (
           <span className="min-w-0">
             {fact.href ? (
@@ -54,7 +77,7 @@ function Fact({ fact, onFind }: { fact: FinderFact; onFind: (name: string) => vo
                 {fact.label}
               </Link>
             ) : (
-              <span className="font-bold">{fact.label}</span>
+              <FindText text={fact.label} finding={finding} className="font-bold" />
             )}
             {fact.qty !== undefined && (
               <span className="ml-1.5 whitespace-nowrap text-muted tabular-nums">
@@ -71,7 +94,7 @@ function Fact({ fact, onFind }: { fact: FinderFact; onFind: (name: string) => vo
             <li key={part.key}>
               <button
                 type="button"
-                onClick={() => onFind(part.name)}
+                onClick={() => finding.onFind(part.name)}
                 aria-label={t("find", { name: part.name })}
                 className={chipClasses({ roomy: true })}
               >
@@ -90,17 +113,23 @@ function FactGroup({
   title,
   empty,
   facts,
-  onFind,
+  finding,
 }: {
   title: string;
   empty: string;
   facts: FinderFact[];
-  onFind: (name: string) => void;
+  finding: Finding;
 }) {
   const t = useTranslations("itemFinder");
   const [all, setAll] = useState(false);
   const ordered = useMemo(() => orderedFacts(facts), [facts]);
   const shown = all ? ordered : ordered.slice(0, FACTS_AT_FIRST);
+  const runs = shown.reduce<{ type: FinderFact["type"]; facts: FinderFact[] }[]>((list, fact) => {
+    const last = list[list.length - 1];
+    if (last && last.type === fact.type) last.facts.push(fact);
+    else list.push({ type: fact.type, facts: [fact] });
+    return list;
+  }, []);
   return (
     <section className="min-w-0">
       <h3 className="flex items-baseline gap-2 font-display text-lead font-extrabold">
@@ -112,11 +141,20 @@ function FactGroup({
       {facts.length === 0 ? (
         <p className="mt-1 text-small text-muted">{empty}</p>
       ) : (
-        <ul className="mt-1.5">
-          {shown.map((fact, at) => (
-            <Fact key={at} fact={fact} onFind={onFind} />
+        <div className="mt-1.5 flex flex-col gap-3">
+          {runs.map((run, at) => (
+            <div key={`${run.type}-${at}`}>
+              {run.type !== "note" && (
+                <h4 className="mb-1 text-fine font-extrabold text-muted">{t(`types.${run.type}`)}</h4>
+              )}
+              <ul>
+                {run.facts.map((fact, index) => (
+                  <Fact key={index} fact={fact} finding={finding} />
+                ))}
+              </ul>
+            </div>
           ))}
-        </ul>
+        </div>
       )}
       {shown.length < ordered.length && (
         <button type="button" onClick={() => setAll(true)} className={cn(chipClasses({ roomy: true }), "mt-2")}>
@@ -131,12 +169,12 @@ function Result({
   item,
   open,
   onToggle,
-  onFind,
+  finding,
 }: {
   item: FinderItem;
   open: boolean;
   onToggle: () => void;
-  onFind: (name: string) => void;
+  finding: Finding;
 }) {
   const t = useTranslations();
   const uid = useId();
@@ -180,13 +218,13 @@ function Result({
               title={t("itemFinder.sources")}
               empty={t("itemFinder.noSources")}
               facts={item.sources}
-              onFind={onFind}
+              finding={finding}
             />
             <FactGroup
               title={t("itemFinder.uses")}
               empty={t("itemFinder.noUses")}
               facts={item.uses}
-              onFind={onFind}
+              finding={finding}
             />
           </div>
           {item.href && (
@@ -230,7 +268,11 @@ export function ItemFinder() {
   const items = load.status === "ready" ? load.items : null;
   const index = useMemo(() => (items ? prepareFinder(items) : []), [items]);
   const suggestions = useMemo(() => (items ? mostUsedMaterials(items, SUGGESTIONS) : []), [items]);
-  const results = useMemo(() => searchFinder(index, query, RESULTS), [index, query]);
+  const matches = useMemo(() => searchFinder(index, query, Infinity), [index, query]);
+  const [paging, setPaging] = useState({ query: "", count: RESULTS });
+  const limit = paging.query === query ? paging.count : RESULTS;
+  const results = matches.slice(0, limit);
+  const names = useMemo(() => new Set((items ?? []).map((item) => item.name)), [items]);
   const openKey = toggled && toggled.query === query ? toggled.key : (results[0]?.key ?? null);
 
   const find = useCallback((name: string) => {
@@ -238,6 +280,10 @@ export function ItemFinder() {
     keepInAddress(name);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
+  const finding = useMemo<Finding>(
+    () => ({ onFind: find, canFind: (name) => names.has(name) }),
+    [find, names],
+  );
 
   return (
     <div className="flex flex-col gap-4">
@@ -259,7 +305,11 @@ export function ItemFinder() {
         />
         <span role="status" className="text-fine text-muted tabular-nums">
           {load.status === "loading" && t("loading")}
-          {items && query.trim() && t("count", { count: results.length })}
+          {items &&
+            query.trim() &&
+            (matches.length > results.length
+              ? t("countOf", { shown: results.length, total: matches.length })
+              : t("count", { count: matches.length }))}
         </span>
       </div>
 
@@ -312,13 +362,22 @@ export function ItemFinder() {
               onToggle={() =>
                 setToggled({ query, key: openKey === item.key ? null : item.key })
               }
-              onFind={find}
+              finding={finding}
             />
           ))}
         </ul>
       )}
+      {matches.length > results.length && (
+        <button
+          type="button"
+          onClick={() => setPaging({ query, count: limit + RESULTS })}
+          className={cn(chipClasses({ roomy: true }), "self-start")}
+        >
+          {t("showMore", { count: Math.min(RESULTS, matches.length - results.length) })}
+        </button>
+      )}
 
-      <p className="max-w-[68ch] text-fine text-muted">{t("note")}</p>
+      <p className="max-w-measure text-fine text-muted">{t("note")}</p>
     </div>
   );
 }

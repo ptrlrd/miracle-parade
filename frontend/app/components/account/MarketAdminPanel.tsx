@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { MarketReportsPanel } from "@/app/components/tools/MarketReport";
-import { Segmented } from "@/app/components/tools/MarketParts";
+import { Segmented } from "@/app/components/ui/Segmented";
 import { Button, Select } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
 import { cn } from "@/lib/cn";
@@ -65,7 +66,7 @@ function ChartFrame({
     <section className="flex min-w-0 flex-col gap-2 rounded-ctl border-2 border-line bg-paper p-3 sm:p-4">
       <div>
         <h3 className="text-subhead">{title}</h3>
-        {note && <p className="mt-0.5 max-w-[68ch] text-fine text-muted">{note}</p>}
+        {note && <p className="mt-0.5 max-w-measure text-fine text-muted">{note}</p>}
       </div>
       {children}
       {table && (
@@ -115,7 +116,7 @@ function PriceChart({
   compact?: boolean;
 }) {
   const t = useTranslations("account.market");
-  const format = useFormatter();
+  const format = useSiteFormatter();
   const [attach, width] = useWidth();
   const [active, setActive] = useState<number | null>(null);
   const plot = compact ? 104 : 168;
@@ -280,7 +281,7 @@ function PriceChart({
   );
 }
 
-function priceTable(points: readonly PricePoint[], server: GameServer, format: ReturnType<typeof useFormatter>, head: string[]) {
+function priceTable(points: readonly PricePoint[], server: GameServer, format: ReturnType<typeof useSiteFormatter>, head: string[]) {
   return (
     <DataTable
       head={head}
@@ -305,7 +306,7 @@ function priceTable(points: readonly PricePoint[], server: GameServer, format: R
 function DailyChart({ daily }: { daily: MarketDashboard["daily"] }) {
   const t = useTranslations("account.market");
   const serverName = useTranslations("server.names");
-  const format = useFormatter();
+  const format = useSiteFormatter();
   const [attach, width] = useWidth();
   const [active, setActive] = useState<number | null>(null);
   const plot = 150;
@@ -428,7 +429,7 @@ export function MarketAdminPanel() {
   const fb = useTranslations("friendBoard");
   const serverName = useTranslations("server.names");
   const profit = useTranslations("profit");
-  const format = useFormatter();
+  const format = useSiteFormatter();
   const locale = useLocale() as Locale;
   const uid = useId();
   const [server, setServer] = useState<GameServer>("america");
@@ -468,7 +469,7 @@ export function MarketAdminPanel() {
     <div className="flex flex-col gap-4">
       <div>
         <h2>{t("title")}</h2>
-        <p className="mt-1 max-w-[68ch] text-small text-muted">{t("lead")}</p>
+        <p className="mt-1 max-w-measure text-small text-muted">{t("lead")}</p>
       </div>
 
       <MarketReportsPanel stamp={attempt} onChanged={() => setAttempt((value) => value + 1)} />

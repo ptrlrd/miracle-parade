@@ -1,8 +1,8 @@
 "use client";
 
-import { useMemo, useSyncExternalStore, type ReactNode } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
-import { MarkGlyph } from "@/app/components/ui";
+import { MarkGlyph, Segmented } from "@/app/components/ui";
 import { cn } from "@/lib/cn";
 import { SEASONS, WEATHERS, type Season, type Weather } from "@/types/game-data";
 import { useVisitorClock } from "./clock";
@@ -55,55 +55,6 @@ const HOURS = Array.from({ length: 24 }, (_, hour) => hour);
 const CHIP =
   "inline-flex min-h-10 items-center gap-1.5 rounded-full border-2 border-line bg-chip px-[0.6875rem] text-fine font-extrabold whitespace-nowrap text-ink transition-colors duration-150";
 
-function ChipChoice<T extends string>({
-  legend,
-  name,
-  options,
-  value,
-  labelFor,
-  onChange,
-  disabled,
-  children,
-}: {
-  legend: string;
-  name: string;
-  options: readonly T[];
-  value: T | null;
-  labelFor: (option: T) => string;
-  onChange: (option: T) => void;
-  disabled: boolean;
-  children?: ReactNode;
-}) {
-  return (
-    <fieldset disabled={disabled} className="mt-2.5 flex min-w-0 flex-wrap items-center gap-1.5">
-      <legend className="sr-only">{legend}</legend>
-      {options.map((option) => (
-        <label
-          key={option}
-          className={cn(
-            CHIP,
-            "cursor-pointer hover:border-line-strong",
-            "has-[:checked]:border-action-press has-[:checked]:bg-action has-[:checked]:text-action-ink",
-            "has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus",
-            "has-[:disabled]:cursor-wait",
-          )}
-        >
-          <input
-            type="radio"
-            name={name}
-            value={option}
-            checked={value === option}
-            onChange={() => onChange(option)}
-            className="sr-only"
-          />
-          {labelFor(option)}
-        </label>
-      ))}
-      {children}
-    </fieldset>
-  );
-}
-
 export interface ConditionState {
   season: Season | null;
   hour: number | null;
@@ -141,28 +92,35 @@ export function ConditionControls({ state }: { state: ConditionState }) {
   const ready = state.conditions !== null;
   return (
     <>
-      <ChipChoice
+      <Segmented
         legend={hs("season")}
         name="mp-season"
-        options={SEASONS}
-        value={season}
-        labelFor={(option) => t(`season.${option}`)}
-        onChange={(option) => update({ season: option })}
+        value={season ?? ""}
+        onChange={(option) => {
+          const picked = SEASONS.find((each) => each === option);
+          if (picked) update({ season: picked });
+        }}
         disabled={!ready}
+        options={SEASONS.map((option) => ({ value: option, label: t(`season.${option}`) }))}
+        className="mt-2.5 [&>label]:px-1.5"
       />
-      <ChipChoice
-        legend={hs("weather")}
-        name="mp-weather"
-        options={WEATHERS}
-        value={weather}
-        labelFor={(option) => t(`weather.${option}`)}
-        onChange={(option) => update({ weather: option })}
-        disabled={!ready}
-      >
+      <div className="mt-1.5 flex min-w-0 items-center gap-1.5">
+        <Segmented
+          legend={hs("weather")}
+          name="mp-weather"
+          value={weather ?? ""}
+          onChange={(option) => {
+            const picked = WEATHERS.find((each) => each === option);
+            if (picked) update({ weather: picked });
+          }}
+          disabled={!ready}
+          options={WEATHERS.map((option) => ({ value: option, label: t(`weather.${option}`) }))}
+          className="flex-1 [&>label]:px-1.5"
+        />
         <label
           className={cn(
             CHIP,
-            "relative ml-auto cursor-pointer pr-2 hover:border-line-strong has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus",
+            "relative min-h-[3.25rem] flex-none cursor-pointer pr-2 hover:border-line-strong has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus",
           )}
         >
           <MarkGlyph
@@ -172,8 +130,9 @@ export function ConditionControls({ state }: { state: ConditionState }) {
           <span className="sr-only">{hs("time")}</span>
           <select
             value={hour ?? ""}
+            disabled={!ready}
             onChange={(event) => update({ hour: Number(event.target.value) })}
-            className="cursor-pointer appearance-none bg-transparent pr-3.5 font-extrabold tabular-nums outline-none"
+            className="cursor-pointer -my-2 appearance-none bg-transparent py-2 pr-3.5 font-extrabold tabular-nums outline-none"
           >
             {hour === null && <option value="">--:--</option>}
             {HOURS.map((option) => (
@@ -195,7 +154,7 @@ export function ConditionControls({ state }: { state: ConditionState }) {
             <path d="M2.5 4.5 6 8l3.5-3.5" />
           </svg>
         </label>
-      </ChipChoice>
+      </div>
 
       <p className="mt-1.5 flex min-h-6 items-center justify-end gap-2 text-micro text-muted">
         {!ready ? null : state.followsClock ? (

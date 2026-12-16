@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
-import { History } from "lucide-react";
+import { getLocale, getTranslations } from "next-intl/server";
 import ChangeList from "@/app/components/shell/ChangeList";
 import SiteChangeList from "@/app/components/shell/SiteChangeList";
-import { LeafHeading, SectionMark } from "@/app/components/ui";
+import { LeafHeading } from "@/app/components/ui";
+import { DEFAULT_LOCALE } from "@/i18n/locales";
 import { listSiteChanges, listUpdates } from "@/lib/api";
 import { pageMetadata } from "@/lib/seo";
 import { PageData } from "@/app/components/server/PageData";
+import { TitleMark } from "@/app/components/icons/ArtMark";
 
 const LATEST = 50;
 
@@ -16,7 +17,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ChangelogPage() {
-  const [t, changes, updates] = await Promise.all([
+  const [locale, t, changes, updates] = await Promise.all([
+    getLocale(),
     getTranslations(),
     listSiteChanges(),
     listUpdates({ limit: LATEST }),
@@ -32,13 +34,16 @@ export default async function ChangelogPage() {
       <div className="sheet section-starsea flex flex-col gap-6 p-3.5 sm:p-[1.625rem]">
         <header>
           <div className="flex items-center gap-2.5">
-            <SectionMark tone="starsea" icon={History} className="size-8 sm:size-9" />
+            <TitleMark name="changelog" />
             <h1>{t("nav.changelog")}</h1>
           </div>
-          <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("changes.lead")}</p>
+          <p className="mt-2 max-w-measure text-small sm:text-base">{t("changes.lead")}</p>
         </header>
         <section aria-labelledby="site-changes" className="max-w-[80ch]">
           <LeafHeading id="site-changes" title={t("changes.siteTitle")} tone="starsea" variant="article" />
+          {locale !== DEFAULT_LOCALE && changes.length > 0 && (
+            <p className="mb-2 text-small text-muted">{t("changes.englishOnly")}</p>
+          )}
           {changes.length > 0 ? (
             <SiteChangeList changes={changes} />
           ) : (

@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { editorApi, type SiteStats } from "@/lib/editor-api";
 import { AdminGrid, ChartPanel, Figures, RankChart } from "./AdminCharts";
 
 export function MobaiStatsPanel() {
   const t = useTranslations("account.admin");
-  const format = useFormatter();
+  const format = useSiteFormatter();
   const [stats, setStats] = useState<SiteStats | "failed" | null>(null);
 
   useEffect(() => {

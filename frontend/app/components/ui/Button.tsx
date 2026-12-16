@@ -3,7 +3,7 @@ import { cn } from "@/lib/cn";
 
 export interface ButtonStyle {
   variant?: "primary" | "secondary" | "quiet";
-  size?: "sm" | "md";
+  size?: "sm" | "compact" | "md";
 }
 
 const VARIANTS: Record<NonNullable<ButtonStyle["variant"]>, string> = {
@@ -16,6 +16,7 @@ const VARIANTS: Record<NonNullable<ButtonStyle["variant"]>, string> = {
 
 const SIZES: Record<NonNullable<ButtonStyle["size"]>, string> = {
   sm: "leaf-sm min-h-[31px] px-[13px] text-small",
+  compact: "leaf min-h-10 px-3.5 text-small",
   md: "leaf min-h-11 px-[18px] text-base sm:min-h-10",
 };
 
@@ -37,16 +38,21 @@ export function Button({ variant, size, className, type = "button", ...rest }: B
 }
 
 export function iconButtonClasses(): string {
-  return "inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-raise text-ink transition-[filter] duration-150 hover:brightness-110";
+  return "inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-raise sm:size-10 text-ink transition-[filter] duration-150 hover:brightness-110";
 }
 
 export function chipClasses({
   pressed = false,
   roomy = false,
-}: { pressed?: boolean; roomy?: boolean } = {}): string {
+  touch = false,
+}: { pressed?: boolean; roomy?: boolean; touch?: boolean } = {}): string {
   return cn(
     "inline-flex cursor-pointer items-center gap-1.5 rounded-full border-2 font-extrabold whitespace-nowrap transition-colors duration-150",
-    roomy ? "min-h-10 px-3.5 text-small" : "min-h-8 px-[0.6875rem] text-fine",
+    roomy
+      ? "min-h-10 px-3.5 text-small"
+      : touch
+        ? "min-h-11 px-3.5 text-fine sm:min-h-9 sm:px-3"
+        : "min-h-8 px-[0.6875rem] text-fine",
     pressed
       ? "border-action-press bg-action text-action-ink"
       : "border-line bg-chip text-ink hover:border-line-strong",

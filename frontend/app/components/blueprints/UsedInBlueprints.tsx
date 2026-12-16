@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Heart, LayoutGrid } from "lucide-react";
+import { Heart } from "lucide-react";
 import { BlueprintPicture } from "@/app/components/blueprints/BlueprintParts";
 import { LeafHeading } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
@@ -35,7 +35,6 @@ export function UsedInBlueprints({ piece, name }: { piece: string; name: string 
         id="blueprints-title"
         title={t("usedIn")}
         tone="furniture"
-        icon={LayoutGrid}
         variant="article"
       />
       <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(10.5rem,100%),1fr))] gap-2.5">

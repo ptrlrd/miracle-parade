@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-import { HeartHandshake } from "lucide-react";
 import { PageData } from "@/app/components/server/PageData";
 import {
   NeighborPlanner,
@@ -9,7 +8,6 @@ import {
   type PlannerTalent,
   type PlannerThing,
 } from "@/app/components/tools/NeighborPlanner";
-import { SectionMark } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { resolveRefs } from "@/lib/api";
@@ -20,6 +18,7 @@ import { localize } from "@/lib/localize";
 import { artSource } from "@/lib/placeholder-art";
 import { pageMetadata } from "@/lib/seo";
 import type { Entity, EntityKind, Localized } from "@/types/game-data";
+import { TitleMark } from "@/app/components/icons/ArtMark";
 
 const SKILLS = ["mining", "woodcutting", "fishing", "bug-catching", "beachcombing", "harvesting"];
 const RATING: Record<string, PlannerRating> = {
@@ -159,10 +158,10 @@ export default async function NeighborPlannerPage() {
             </Link>
           </p>
           <div className="mt-1 flex items-center gap-2.5">
-            <SectionMark tone="neighbors" icon={HeartHandshake} className="size-8 sm:size-9" />
+            <TitleMark name="heart" />
             <h1>{t("neighborPlanner.title")}</h1>
           </div>
-          <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("neighborPlanner.lead")}</p>
+          <p className="mt-2 max-w-measure text-small sm:text-base">{t("neighborPlanner.lead")}</p>
         </header>
         {neighbors.length > 0 ? (
           <NeighborPlanner

@@ -17,6 +17,9 @@ import {
   type RouteSegment,
 } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
+import { getDataTable } from "@/lib/data-tables";
+import { isletKey, isletPictures, withoutEncounterPrefix } from "@/lib/islets";
+import { VOYAGE_ART_URL } from "@/lib/site";
 import { artSource, type ArtSource } from "@/lib/placeholder-art";
 import {
   ENTITY_KINDS,
@@ -94,6 +97,16 @@ export async function getNews(): Promise<NewsItem[]> {
   return [...items].sort((a, b) => stamp(b).localeCompare(stamp(a)));
 }
 
+export function distinctNews(items: NewsItem[]): NewsItem[] {
+  const seen = new Set<string>();
+  return items.filter((item) => {
+    const key = (item.title.eng ?? item.officialTitle).trim().toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
 export async function getNewsItem(id: string): Promise<NewsItem | null> {
   return (await getNews()).find((item) => item.id === id) ?? null;
 }
@@ -131,7 +144,7 @@ export async function listEntities<K extends EntityKind>(
       limit: opts.limit,
       offset: opts.offset || undefined,
     })}`;
-    return (await backendGet<EntityByKind[K][]>(path)) ?? [];
+    return withIsletPictures((await backendGet<EntityByKind[K][]>(path)) ?? []);
   }
   let rows: Entity[] = PUBLIC[kind];
   if (opts.category) {
@@ -162,7 +175,8 @@ export async function getEntity<K extends EntityKind>(
   slug: string,
 ): Promise<EntityByKind[K] | null> {
   if (remote()) {
-    return backendGet<EntityByKind[K]>(`/api/${kind}/${encodeURIComponent(slug)}`);
+    const found = await backendGet<EntityByKind[K]>(`/api/${kind}/${encodeURIComponent(slug)}`);
+    return found ? (await withIsletPictures([found]))[0] : null;
   }
   const found = (PUBLIC[kind] as Entity[]).find((e) => e.slug === slug);
   return (found as EntityByKind[K] | undefined) ?? null;
@@ -225,6 +239,29 @@ export async function hasCommunitySection(slug: string): Promise<boolean> {
 }
 
 
+const MISSING_NAMES: Readonly<Record<string, Localized>> = {
+  "planetoid.starsea": { jpn: "星の海のスターランド" },
+};
+
+async function withIsletPictures<T extends Entity>(list: T[]): Promise<T[]> {
+  if (!list.some((entity) => entity.kind === "islet" || entity.id in MISSING_NAMES)) return list;
+  const pictures = list.some((entity) => entity.kind === "islet")
+    ? isletPictures(await getDataTable("islets"), VOYAGE_ART_URL)
+    : new Map<string, string>();
+  return list.map((entity) => {
+    if (entity.id in MISSING_NAMES) return { ...entity, name: { ...MISSING_NAMES[entity.id], ...entity.name } };
+    if (entity.kind !== "islet") return entity;
+    const picture = entity.icon ? undefined : pictures.get(isletKey(entity.name.eng));
+    const name =
+      entity.type === "encounter"
+        ? Object.fromEntries(
+            Object.entries(entity.name).map(([locale, text]) => [locale, text && withoutEncounterPrefix(text)]),
+          )
+        : entity.name;
+    return { ...entity, name, ...(picture ? { icon: picture } : {}) };
+  });
+}
+
 export async function resolveRef<K extends EntityKind>(
   ref: EntityRef<K>,
 ): Promise<EntityByKind[K] | null> {
@@ -239,7 +276,7 @@ export async function resolveRefs<K extends EntityKind>(
   if (remote()) {
     if (refs.length === 0) return [];
     const ids = refs.map((ref) => encodeURIComponent(ref.id)).join(",");
-    const found = (await backendGet<Entity[]>(`/api/entities?ids=${ids}`)) ?? [];
+    const found = await withIsletPictures((await backendGet<Entity[]>(`/api/entities?ids=${ids}`)) ?? []);
     const byId = new Map(found.map((entity) => [entity.id, entity]));
     return refs.flatMap((ref) => {
       const entity = byId.get(ref.id);
@@ -293,7 +330,10 @@ export interface BacklinkGroup {
 export async function getBacklinks(ref: EntityRef): Promise<BacklinkGroup[]> {
   if (remote()) {
     const path = `/api/${ref.kind}/${encodeURIComponent(ref.id)}/backlinks`;
-    return (await backendGet<BacklinkGroup[]>(path)) ?? [];
+    const groups = (await backendGet<BacklinkGroup[]>(path)) ?? [];
+    return Promise.all(
+      groups.map(async (group) => ({ ...group, entities: await withIsletPictures(group.entities) })),
+    );
   }
   const has = (refs: readonly EntityRef[]) => refs.some((r) => sameRef(r, ref));
   const found: Record<BacklinkRelation, Entity[]> = {

@@ -8,9 +8,10 @@ import { getGuide } from "@/lib/api";
 import { getDataTable } from "@/lib/data-tables";
 import type { Locale } from "@/i18n/locales";
 import { localize } from "@/lib/localize";
-import { monthTitle, readRedeemTable, REDEEM_GUIDE_SLUG, REDEEM_TABLE } from "@/lib/redeem-codes";
+import { monthLabel, readRedeemTable, REDEEM_GUIDE_SLUG, REDEEM_TABLE, withoutCodeList } from "@/lib/redeem-codes";
+import { guideTone } from "@/app/components/guides/guide-tone";
 import { buildTimeSlugs } from "@/lib/site";
-import { GAME_NAME } from "@/lib/seo";
+import { gameName } from "@/lib/seo";
 import { today } from "@/lib/today";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
@@ -29,8 +30,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 async function datedHeading(name: Parameters<typeof localize>[0]): Promise<string> {
-  const locale = (await getLocale()) as Locale;
-  return monthTitle(`${GAME_NAME} ${localize(name, locale)}`, await today(), locale);
+  const [locale, t] = await Promise.all([getLocale() as Promise<Locale>, getTranslations("guides")]);
+  return t("datedTitle", {
+    game: gameName(locale),
+    name: localize(name, locale),
+    month: monthLabel(await today(), locale),
+  });
 }
 
 async function Article({ params }: Props) {
@@ -42,8 +47,11 @@ async function Article({ params }: Props) {
   const dated = guide.slug === REDEEM_GUIDE_SLUG;
   const codes = dated ? readRedeemTable(await getDataTable(REDEEM_TABLE)) : [];
   const locale = (await getLocale()) as Locale;
+  const tone = guideTone(category);
   return (
     <WrittenArticle
+      tone={tone}
+      trimBody={codes.length > 0 ? withoutCodeList : undefined}
       page={guide}
       href={`/guides/${guide.slug}`}
       trail={[{ name: t("nav.guides"), path: "/guides" }]}
@@ -51,7 +59,7 @@ async function Article({ params }: Props) {
       words={{ noBody: t("guides.noBody"), footer: t("guides.footer"), edit: t("guides.edit") }}
       heading={dated ? await datedHeading(guide.name) : undefined}
       lead={
-        codes.length > 0 ? <RedeemCodeTable codes={codes} today={await today()} locale={locale} /> : undefined
+        codes.length > 0 ? <RedeemCodeTable codes={codes} today={await today()} locale={locale} tone={tone} /> : undefined
       }
     />
   );

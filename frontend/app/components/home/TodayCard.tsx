@@ -1,13 +1,14 @@
 "use client";
 
-import { useId, useMemo } from "react";
+import { useId, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
-import { HOME_CARDS, saveHomeCard, useHomeCard } from "@/app/components/tools/market-store";
+import { HOME_CARDS, saveHomeCard, useHomeCard, type HomeCard } from "@/app/components/tools/market-store";
 import { IconTile } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { entityHref } from "@/lib/entity-links";
 import { ConditionControls, usePlanetConditions } from "./conditions";
+import { useMarketToday } from "./market-data";
 import MarketToday from "./MarketToday";
 import { usePhoneLayout } from "./phone-layout";
 import { outNow, type TodayEntry } from "./today";
@@ -21,8 +22,16 @@ export interface TodayProps {
 export default function TodayCard({ entries }: TodayProps) {
   const hs = useTranslations("home");
   const uid = useId();
-  const card = useHomeCard();
+  const saved = useHomeCard();
   const phone = usePhoneLayout();
+  const market = useMarketToday(!phone);
+  const [picked, setPicked] = useState(false);
+  const marketIdle = market.status === "empty" || market.status === "unreachable";
+  const card: HomeCard = saved === "market" && !picked && marketIdle ? "today" : saved;
+  const choose = (option: HomeCard) => {
+    setPicked(true);
+    saveHomeCard(option);
+  };
   const titles = { today: hs("todayTitle"), market: hs("marketTitle") };
   const state = usePlanetConditions();
   const { conditions } = state;
@@ -54,7 +63,7 @@ export default function TodayCard({ entries }: TodayProps) {
               value={option}
               checked={card === option}
               autoComplete="off"
-              onChange={() => saveHomeCard(option)}
+              onChange={() => choose(option)}
               className="sr-only"
             />
             {titles[option]}
@@ -62,68 +71,60 @@ export default function TodayCard({ entries }: TodayProps) {
         ))}
       </fieldset>
 
-      <div className="mt-2.5 grid">
-        <div
-          inert={card !== "market"}
-          className={cn("col-start-1 row-start-1 min-w-0", card !== "market" && "invisible")}
-        >
-          <h2 id={`${uid}-market`} className="sr-only">
-            {titles.market}
-          </h2>
-          <MarketToday active={card === "market" && !phone} />
-        </div>
-        <div
-          inert={card !== "today"}
-          className={cn("col-start-1 row-start-1 min-w-0", card !== "today" && "invisible")}
-        >
-          <h2 id={`${uid}-today`} className="sr-only">
-            {titles.today}
-          </h2>
-          <p className="mt-1 text-fine text-muted">{hs("todayLead")}</p>
+      <div className="mt-2.5 min-w-0">
+        <h2 id={`${uid}-${card}`} className="sr-only">
+          {titles[card]}
+        </h2>
+        {card === "market" ? (
+          <MarketToday market={market} />
+        ) : (
+          <>
+            <p className="mt-1 text-fine text-muted">{hs("todayLead")}</p>
 
-          <ConditionControls state={state} />
+            <ConditionControls state={state} />
 
-          <div aria-live="polite" aria-busy={!ready} className="mt-1 min-h-[5.5rem]">
-            {!ready ? (
-              <p className="text-fine text-muted">{hs("loading")}</p>
-            ) : out.length === 0 ? (
-              <p className="text-small">{hs("noneAvailable")}</p>
-            ) : (
-              <>
-                <p className="sr-only">{hs("outCount", { count: out.length })}</p>
-                <ul className="grid grid-cols-5 gap-1.5 sm:gap-2">
-                  {shown.map(({ entry, places }) => (
-                    <li key={entry.art.id} className="min-w-0">
-                      <Link
-                        href={entityHref(entry)}
-                        title={places.join(", ")}
-                        className="group/out block rounded-ctl text-center text-micro leading-[1.15] text-ink"
-                      >
-                        <IconTile entity={entry.art} size="fill" className="mb-1" />
-                        <span className="line-clamp-2 break-words group-hover/out:underline">
-                          {entry.name}
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
-                  {collapsible && (
-                    <li className="min-w-0">
-                      <Link
-                        href="/tools/catch-now"
-                        className="block w-full rounded-ctl text-center text-micro leading-[1.15] text-ink"
-                      >
-                        <span className="mb-1 flex aspect-square w-full items-center justify-center rounded-ctl border-[3px] border-action-press/40 bg-action font-display text-subhead font-extrabold text-action-ink tabular-nums">
-                          +{more}
-                        </span>
-                        {hs("seeAll")}
-                      </Link>
-                    </li>
-                  )}
-                </ul>
-              </>
-            )}
-          </div>
-        </div>
+            <div aria-live="polite" aria-busy={!ready} className="mt-1 min-h-[5.5rem]">
+              {!ready ? (
+                <p className="text-fine text-muted">{hs("loading")}</p>
+              ) : out.length === 0 ? (
+                <p className="text-small">{hs("noneAvailable")}</p>
+              ) : (
+                <>
+                  <p className="sr-only">{hs("outCount", { count: out.length })}</p>
+                  <ul className="grid grid-cols-5 gap-1.5 sm:gap-2">
+                    {shown.map(({ entry, places }) => (
+                      <li key={entry.art.id} className="min-w-0">
+                        <Link
+                          href={entityHref(entry)}
+                          title={places.join(", ")}
+                          className="group/out block rounded-ctl text-center text-micro leading-[1.15] text-ink"
+                        >
+                          <IconTile entity={entry.art} size="fill" className="mb-1" />
+                          <span className="line-clamp-2 break-words group-hover/out:underline">
+                            {entry.name}
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                    {collapsible && (
+                      <li className="min-w-0">
+                        <Link
+                          href="/tools/catch-now"
+                          className="block w-full rounded-ctl text-center text-micro leading-[1.15] text-ink"
+                        >
+                          <span className="mb-1 flex aspect-square w-full items-center justify-center rounded-ctl border-[3px] border-action-press/40 bg-action font-display text-subhead font-extrabold text-action-ink tabular-nums">
+                            +{more}
+                          </span>
+                          {hs("seeAll")}
+                        </Link>
+                      </li>
+                    )}
+                  </ul>
+                </>
+              )}
+            </div>
+          </>
+        )}
       </div>
     </aside>
   );

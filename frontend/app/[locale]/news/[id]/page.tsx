@@ -1,13 +1,14 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getFormatter, getLocale, getTranslations } from "next-intl/server";
-import { buttonClasses, Tag } from "@/app/components/ui";
+import { getLocale, getTranslations } from "next-intl/server";
+import { getSiteFormatter } from "@/i18n/server-format";
+import { buttonClasses, EnglishNote, LeafHeading, Tag } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
 import { HTML_LANG } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
-import { getNews, getNewsItem } from "@/lib/api";
-import { localize } from "@/lib/localize";
+import { distinctNews, getNews, getNewsItem } from "@/lib/api";
+import { inEnglish, localize } from "@/lib/localize";
 import { absoluteUrl, alternatesFor, GAME_NAME, jsonLd, localePath, clip, fitTitle, shareMeta } from "@/lib/seo";
 import { buildTimeSlugs } from "@/lib/site";
 
@@ -48,12 +49,14 @@ async function Item({ params }: Props) {
   if (!item) notFound();
   const [t, format, locale] = await Promise.all([
     getTranslations(),
-    getFormatter(),
+    getSiteFormatter(),
     getLocale() as Promise<Locale>,
   ]);
   const title = localize(item.title, locale);
   const href = `/news/${item.id}`;
-  const others = all.filter((other) => other.id !== item.id).slice(0, 5);
+  const others = distinctNews(all.filter((other) => other.id !== item.id)).slice(0, 5);
+  const summary = localize(item.summary, locale);
+  const englishShown = inEnglish(item.title, locale) || inEnglish(item.summary, locale);
   const data = [
     {
       "@context": "https://schema.org",
@@ -91,8 +94,8 @@ async function Item({ params }: Props) {
           {t("nav.news")}
         </Link>
       </p>
-      <header className="mt-2 max-w-[72ch]">
-        <h1>{title}</h1>
+      <header className="mt-2 max-w-measure">
+        <h1 lang={inEnglish(item.title, locale) ? "en" : undefined}>{title}</h1>
         <p className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-small text-muted">
           <Tag>{t(`news.category.${item.category}`)}</Tag>
           <time dateTime={item.date}>
@@ -103,39 +106,47 @@ async function Item({ params }: Props) {
           </time>
         </p>
       </header>
-      {localize(item.summary, locale) ? (
-        <p className="mt-5 max-w-[72ch] text-lead">{localize(item.summary, locale)}</p>
-      ) : (
-        <p className="mt-5 max-w-[72ch] text-muted">{t("news.noSummary")}</p>
-      )}
-
-      <div className="panel mt-6 flex max-w-[72ch] flex-col items-start gap-2.5">
-        <p className="text-small">
-          <b className="font-extrabold">{t("news.official")}:</b> {item.officialTitle}
+      {summary && (
+        <p className="mt-5 max-w-measure text-lead" lang={inEnglish(item.summary, locale) ? "en" : undefined}>
+          {summary}
         </p>
+      )}
+      {englishShown && <EnglishNote className="mt-2">{t("detail.shownInEnglish")}</EnglishNote>}
+
+      <div className="panel mt-6 flex max-w-measure flex-col items-start gap-2.5">
+        {item.officialTitle.trim() !== (item.title.eng ?? "").trim() && (
+          <p className="text-small">
+            <b className="font-extrabold">{t("news.official")}:</b> <span lang="en">{item.officialTitle}</span>
+          </p>
+        )}
+        {!summary && <p>{t("news.readFull")}</p>}
         <a href={item.sourceUrl} target="_blank" rel="noopener" className={buttonClasses()}>
           {t("news.readOfficial")}
         </a>
         {item.curated !== false && <p className="text-fine text-muted">{t("news.note")}</p>}
       </div>
 
-      {item.tags.length > 0 && (
+      {locale === "eng" && item.tags.length > 0 && (
         <ul className="mt-5 flex flex-wrap gap-1.5">
           {item.tags.map((tag) => (
-            <li key={tag} className="rounded-full bg-panel-edge px-2 text-fine leading-5 font-bold">
-              {tag}
+            <li key={tag}>
+              <Tag>{tag}</Tag>
             </li>
           ))}
         </ul>
       )}
 
       {others.length > 0 && (
-        <section className="mt-8">
-          <h2 className="text-subhead">{t("news.more")}</h2>
-          <ul className="mt-2 flex flex-col gap-1 text-small">
+        <section aria-labelledby="more-news" className="mt-8">
+          <LeafHeading id="more-news" title={t("news.more")} tone="starsea" variant="article" />
+          <ul className="flex flex-col gap-1">
             {others.map((other) => (
               <li key={other.id}>
-                <Link href={`/news/${other.id}`} className="link">
+                <Link
+                  href={`/news/${other.id}`}
+                  className="link flex min-h-11 items-center py-2"
+                  lang={inEnglish(other.title, locale) ? "en" : undefined}
+                >
                   {localize(other.title, locale)}
                 </Link>
               </li>

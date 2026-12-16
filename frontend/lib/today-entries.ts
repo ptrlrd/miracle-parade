@@ -18,6 +18,7 @@ export async function getTodayEntries(locale: Locale): Promise<TodayEntry[]> {
         name: localize(critter.name, locale),
         catalogNo: critter.catalogNo,
         rarity: critter.rarity.value,
+        price: critter.sellPrice.value,
         rules: await Promise.all(
           critter.spawn.map(async (rule) => ({
             places: await placeNames(rule.biomes),
@@ -35,6 +36,7 @@ export async function getTodayEntries(locale: Locale): Promise<TodayEntry[]> {
         slug: item.slug,
         name: localize(item.name, locale),
         catalogNo: item.catalogNo,
+        price: item.sellPrice.value,
         rules: [{ places: await placeNames(item.locations), seasons: item.seasons }],
       })),
     )),

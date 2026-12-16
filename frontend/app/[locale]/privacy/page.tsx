@@ -22,11 +22,11 @@ export default async function PrivacyPage() {
         kind="WebPage"
       />
       <div className="sheet p-4 sm:p-[1.625rem]">
-        <header className="max-w-[68ch]">
+        <header className="max-w-measure">
           <h1>{t("title")}</h1>
           <p className="mt-3 text-lead">{t("lead")}</p>
         </header>
-        <dl className="mt-6 flex max-w-[72ch] flex-col gap-4">
+        <dl className="mt-6 flex max-w-measure flex-col gap-4">
           {POINTS.map((key) => (
             <div key={key} id={key} className="scroll-mt-24">
               <dt className="font-extrabold">{t(`${key}.title`)}</dt>

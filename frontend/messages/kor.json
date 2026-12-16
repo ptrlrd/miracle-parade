@@ -25,13 +25,21 @@
     "marketLead": "시장 기간별로 매입하는 작물입니다.",
     "when": "기간",
     "crops": "매입 작물",
-    "noDates": "샘플 데이터에서는 계절과 시장 날짜를 불러오지 않습니다."
+    "noDates": "샘플 데이터에서는 계절과 시장 날짜를 불러오지 않습니다.",
+    "now": "지금",
+    "pastWindows": "지난 기간 {count}개",
+    "noneLimited": "이 계절에만 나오는 생물은 없습니다.",
+    "showAll": "{count}개 모두 보기",
+    "showFewer": "간략히 보기",
+    "birthdayToday": "오늘",
+    "nextBirthday": "다음"
   },
   "planet": {
     "setMine": "여기가 내 플래닛이에요",
     "isMine": "내 플래닛",
     "showMine": "{name}에서 찾을 수 있는 것만 보기",
-    "pick": "어떤 플래닛을 골랐는지 알려 주면 그곳에서 찾을 수 있는 것만 보여 드려요:"
+    "pick": "{planets}은(는) 모두 고향 플래닛이고, 한쪽에만 사는 생물도 있어요. 내 플래닛은 어디인가요?",
+    "hideNote": "이 안내 숨기기"
   },
   "account": {
     "title": "내 계정",
@@ -63,10 +71,9 @@
     "progressPercent": "{percent}%",
     "tabsLabel": "계정 섹션",
     "tabs": {
+      "profile": "프로필",
       "collection": "수집",
-      "planet": "내 플래닛",
-      "character": "내 캐릭터",
-      "account": "계정",
+      "settings": "설정",
       "code-reports": "코드 신고"
     },
     "collectionLead": "사이트에 실린 전체 항목 중 발견으로 표시한 것입니다. 섹션을 누르면 그 안에서 발견한 것을 볼 수 있어요.",
@@ -107,6 +114,38 @@
       "last": "마지막 신고",
       "handled": "처리 완료",
       "handleFailed": "처리 완료로 표시하지 못했습니다. 다시 시도하세요."
+    },
+    "overlay": {
+      "title": "오버레이 로그인",
+      "lead": "Miracle Parade 오버레이가 계정에 로그인하면 발견 표시를 사이트와 똑같이 유지할 수 있어요.",
+      "count": "{count, plural, =0 {로그인된 오버레이가 없어요.} other {오버레이 #개가 로그인되어 있어요.}}",
+      "revoke": "모든 오버레이 로그아웃",
+      "failed": "처리하지 못했어요. 다시 시도하세요."
+    },
+    "trackPromptTitle": "로그인하고 기록하기",
+    "trackPromptBody": "발견 표시와 내 플래닛은 계정에 저장되어 로그인한 모든 기기에서 볼 수 있습니다.",
+    "notNow": "나중에",
+    "loading": "계정을 여는 중…",
+    "adminLink": "관리",
+    "settings": {
+      "preferences": "환경설정",
+      "signInGroup": "로그인",
+      "privacyGroup": "데이터와 개인정보",
+      "languageLead": "사이트의 모든 페이지에서 쓰는 언어입니다.",
+      "themeLead": "이 브라우저에 저장됩니다. 고르기 전까지는 기기 설정을 따릅니다.",
+      "accountTitle": "Discord 계정",
+      "signOutLead": "이 브라우저에서 로그아웃합니다. 저장한 내용은 계정에 남습니다.",
+      "dataTitle": "저장하는 정보",
+      "privacyLink": "개인정보 페이지 읽기",
+      "removalLink": "Discord에서 요청하기"
+    },
+    "adminPage": {
+      "title": "관리",
+      "lead": "사이트 수치, 신고, 기록. 관리자만 이 페이지를 열 수 있습니다.",
+      "tabsLabel": "관리 메뉴",
+      "notAdmin": "이 페이지는 관리자 전용입니다. 나머지 기능은 계정 페이지에 있습니다.",
+      "signIn": "관리자 계정으로 로그인하면 이 페이지를 열 수 있습니다.",
+      "back": "계정으로 돌아가기"
     }
   },
   "news": {
@@ -128,7 +167,7 @@
       "view": "X에서 보기"
     },
     "itemDescription": "{title}. 쁘띠플래닛 공식 공지와 전체 게시물 링크입니다.",
-    "noSummary": "이 공지의 요약은 아직 작성하지 않았습니다. 자세한 내용은 공식 게시물에서 확인하세요."
+    "readFull": "전체 공지는 공식 사이트에서 확인하세요."
   },
   "nav": {
     "news": "소식",
@@ -167,6 +206,9 @@
       "learn": "알아보기",
       "updates": "새 소식",
       "community": "커뮤니티"
+    },
+    "tab": {
+      "gallery": "박물관"
     }
   },
   "kinds": {
@@ -382,6 +424,8 @@
     "searchJump": "바로 가기",
     "searchNoResults": "검색 결과 없음:",
     "searchNoResultsHint": "더 짧은 단어로 검색하거나 카테고리를 둘러보세요.",
+    "searchMore": "{count}개 더 보기",
+    "searchMatches": "{count}개 일치",
     "searchError": "지금은 검색을 사용할 수 없습니다. 다시 시도해 주세요.",
     "searchLoading": "검색 중",
     "searchResultCount": "건",
@@ -401,11 +445,11 @@
     "changeColumnDate": "날짜",
     "changePatch": "패치 {patch}",
     "searchHint": "검색",
-    "phoneReset": "일일 초기화까지 {time}",
+    "phoneReset": "{hours}시간 {minutes}분 뒤 일일 초기화",
     "phoneUser": "{name} 님으로 로그인됨",
     "phoneContribute": "기여하기",
     "phoneAccount": "내 계정",
-    "phoneSignIn": "로그인하지 않았습니다. 로그인",
+    "phoneSignIn": "로그인하지 않았습니다",
     "menuAbout": "소개",
     "menuApi": "API",
     "menuKofi": "Ko-fi",
@@ -417,14 +461,22 @@
     "footerGuides": "인기 가이드",
     "footerArbor": "루카 나무 레벨",
     "footerVignettes": "비네트",
-    "footerCodes": "교환 코드"
+    "footerCodes": "교환 코드",
+    "searchSeeAll": "“{query}” 검색 결과 모두 보기",
+    "searchSubmit": "검색",
+    "searchPageLead": "위키의 모든 이웃, 생물, 가구, 레시피, 데이터 표를 검색합니다.",
+    "searchPageEmpty": "이름을 입력하면 위키 전체를 검색합니다.",
+    "searchPageCount": "“{query}” 검색 결과 {count}개",
+    "searchMoreIn": "{section}에서 모든 결과 보기"
   },
   "notFound": {
     "metaTitle": "페이지를 찾을 수 없음",
     "title": "별들 사이에서 길을 잃었어요",
     "body": "이 페이지는 없거나, 아직 확인되지 않은 항목입니다.",
     "home": "홈으로 돌아가기",
-    "search": "위키 검색"
+    "search": "위키 검색",
+    "waysOut": "이런 곳은 어때요",
+    "blueprints": "설계도 라이브러리로 돌아가기"
   },
   "stubs": {
     "guides": {
@@ -480,12 +532,7 @@
     }
   },
   "home": {
-    "heroTitle": "<em>쁘띠플래닛</em>의 모든 것을 한곳에.",
     "heroLead": "쁘띠플래닛 커뮤니티 위키 겸 데이터베이스입니다. 이웃, 생물, 가구, 레시피, 그리고 별바다의 모든 소행성을 담았어요.",
-    "statArticles": "{count, plural, one {문서 <n>#</n>개} other {문서 <n>#</n>개}}",
-    "statNeighbors": "{count, plural, one {이웃 <n>#</n>명} other {이웃 <n>#</n>명}}",
-    "statGallery": "{count, plural, one {박물관 항목 <n>#</n>개} other {박물관 항목 <n>#</n>개}}",
-    "statPlanetoids": "{count, plural, one {소행성 <n>#</n>개} other {소행성 <n>#</n>개}}",
     "todayTitle": "오늘의 내 플래닛",
     "todayLead": "플래닛의 계절, 날씨, 시간을 고르면 지금 만날 수 있는 것을 보여 드려요. 선택한 내용은 이 기기에 저장됩니다.",
     "cardSwitch": "카드 보기",
@@ -561,17 +608,20 @@
     "bannerSoon": "1시간 안에 종료",
     "bannerUntil": "{date}까지",
     "helpStart": "기여 시작하기",
-    "seasonNow": "지금 시즌:",
     "trustLine": "모든 수치는 출시된 게임에서 가져오며, 플레이어가 확인하고 수정합니다.",
     "trustLink": "데이터를 정확하게 유지하는 방법",
     "labelToday": "오늘",
     "labelBrowse": "둘러보기",
-    "showAll": "카테고리 {count}개 모두 보기",
-    "learnMore": "자세히 보기",
-    "marketMore": "오늘의 마켓 보기",
     "peopleTabs": "이웃과 NPC",
-    "todayGo": "카드 {count}개 중 {n}번째 보기",
-    "showAllTools": "도구 {count}개 모두 보기"
+    "heroSeason": "쁘띠플래닛에 찾아온 {season}",
+    "heroToday": "오늘의 쁘띠플래닛",
+    "onlyIn": "{season, select, spring {봄에만} summer {여름에만} autumn {가을에만} other {겨울에만}}",
+    "creatureCount": "{count, plural, other {생물 #종}}",
+    "seasonGuide": "시즌 가이드",
+    "labelMore": "그 밖의 페이지",
+    "toolsAll": "도구 {count}개 모두 보기",
+    "codesAll": "코드 {count}개 모두 보기",
+    "codesCount": "{count, plural, other {#개}}"
   },
   "browse": {
     "searchLabel": "이름으로 필터",
@@ -582,6 +632,8 @@
     "viewList": "목록",
     "filters": "필터",
     "filtersTitle": "결과 필터",
+    "moreFilters": "필터 더 보기",
+    "fewerFilters": "필터 접기",
     "closeFilters": "필터 닫기",
     "clearAll": "모두 지우기",
     "clearGroup": "지우기",
@@ -589,7 +641,7 @@
     "searchChip": "검색",
     "remove": "필터 제거",
     "showResults": "결과 보기",
-    "emptyTitle": "아직 일치하는 것이 없어요",
+    "emptyTitle": "일치하는 항목 없음",
     "emptyBody": "필터를 하나 빼거나 다른 단어로 검색해 보세요.",
     "nameColumn": "이름",
     "sortedAscending": "오름차순 정렬됨",
@@ -624,7 +676,7 @@
       "gallery": {
         "noun": "항목",
         "intro": "모든 물고기, 곤충, 동물, 작물, 채집 재료: 언제 어디서 찾을 수 있는지, 얼마에 팔리는지 정리했습니다.",
-        "searchPlaceholder": "만물 박물관 검색"
+        "searchPlaceholder": "박물관 검색"
       },
       "furniture": {
         "noun": "가구",
@@ -737,7 +789,10 @@
     "showMore": "더 보기 ({count}개 남음)",
     "metaTitles": {
       "recipes": "전체 레시피와 재료"
-    }
+    },
+    "andMore": "외 {count}곳",
+    "searchWiki": "위키 전체에서 “{q}” 검색",
+    "spentAt": "쓰는 곳: {place}"
   },
   "detail": {
     "breadcrumb": "현재 위치",
@@ -776,12 +831,13 @@
     "time": "시간",
     "weather": "날씨",
     "learnedFrom": "배우는 곳",
+    "cookedIn": "조리 도구",
     "makes": "제작 결과물",
-    "noSpawn": "아직 기록된 장소가 없습니다.",
     "noMaterials": "아직 기록된 재료가 없습니다.",
     "notCraftable": "이 아이템의 제작 레시피는 아직 기록되지 않았습니다.",
     "growIn": "심는 계절",
     "lovedGifts": "아주 좋아하는 선물",
+    "loves": "아주 좋아함",
     "likedGifts": "좋아하는 선물",
     "dislikedGifts": "싫어하는 선물",
     "noGifts": "아직 기록된 선물 취향이 없습니다.",
@@ -799,6 +855,8 @@
     "tabEdit": "편집",
     "tabPlanned": "예정됨, 아직 사용할 수 없음",
     "contents": "목차",
+    "extras": "추가 정보",
+    "formula": "{name} 재료",
     "availability": "출현 조건",
     "growing": "재배",
     "crafting": "제작",
@@ -813,8 +871,8 @@
     "status": "상태",
     "featured": "픽업",
     "pieces": "구성품",
-    "pieceCount": "구성품 수",
-    "totalPrice": "상점 가격 합계",
+    "pieceCount": "구성품",
+    "totalPrice": "세트 가격",
     "holds": "내용물",
     "related": "관련 항목",
     "zone": "구역",
@@ -827,54 +885,61 @@
     "onlyWeather": "이 날씨에만 나타납니다: {weather}.",
     "anyWeatherNote": "날씨와 상관없이 나타납니다.",
     "lead": {
-      "critter": "<b>{name}</b>은(는) <i>쁘띠플래닛</i>에 등장하는 {type}입니다.",
-      "crop": "<b>{name}</b>은(는) <i>쁘띠플래닛</i>의 작물입니다.",
-      "forage": "<b>{name}</b>은(는) <i>쁘띠플래닛</i>의 채집 재료입니다.",
-      "neighborPlain": "<b>{name}</b>은(는) <i>쁘띠플래닛</i>의 이웃입니다.",
-      "furniture": "<b>{name}</b>은(는) <i>쁘띠플래닛</i>의 가구로, {category} 카테고리에 속합니다.",
-      "clothing": "<b>{name}</b>은(는) <i>쁘띠플래닛</i>의 의상으로, {category} 카테고리에 속합니다.",
-      "recipe": "<b>{name}</b>은(는) <i>쁘띠플래닛</i>의 제작 레시피입니다.",
-      "dish": "<b>{name}</b>은(는) <i>쁘띠플래닛</i>에서 만들 수 있는 요리입니다.",
-      "planetoid": "<b>{name}</b>은(는) <i>쁘띠플래닛</i>의 별바다에 있는 {biome} 소행성입니다.",
-      "planetoidPlain": "<b>{name}</b>은(는) <i>쁘띠플래닛</i>의 별바다에 있는 장소입니다.",
-      "currency": "<b>{name}</b>은(는) <i>쁘띠플래닛</i>의 재화입니다.",
-      "shop": "<b>{name}</b>은(는) <i>쁘띠플래닛</i>의 상점입니다.",
-      "banner": "<b>{name}</b>은(는) <i>쁘띠플래닛</i>의 별바다를 부르는 배 풀입니다.",
+      "critter": "<b>{name}</b>은(는) <places></places>에 삽니다.",
+      "critterPlain": "<b>{name}</b>은(는) 만물 박물관에 등록할 수 있는 {type}입니다.",
+      "forage": "<b>{name}</b>은(는) <places></places>에서 채집할 수 있습니다.",
+      "foragePlain": "<b>{name}</b>은(는) 만물 박물관에 등록할 수 있는 채집 재료입니다.",
+      "crop": "<b>{name}</b>은(는) 어느 계절에나 자랍니다.",
+      "cropSeasons": "<b>{name}</b>은(는) {seasons}에 심으세요.",
+      "neighbor": "<b>{name}</b>의 생일은 {date}입니다.",
+      "neighborPlain": "<b>{name}</b>은(는) 당신의 행성으로 이사 올 수 있는 이웃 중 하나입니다.",
+      "furniture": "<b>{name}</b>은(는) 집을 꾸미는 {category} 가구입니다.",
+      "clothing": "<b>{name}</b>은(는) {noun}입니다.",
+      "recipe": "<b>{name}</b>(으)로 <output></output>을(를) 만들 수 있습니다.",
+      "recipePlain": "<b>{name}</b>은(는) 제작 레시피입니다.",
+      "dish": "<b>{name}</b>은(는) {slots}(으)로 요리합니다.",
+      "dishIn": "<b>{name}</b>은(는) {cookware}에서 {slots}(으)로 요리합니다.",
+      "dishPlain": "<b>{name}</b>은(는) 요리할 수 있는 음식입니다.",
+      "planetoid": "<b>{name}</b>은(는) 별바다에 있는 {biome} 소행성입니다.",
+      "planetoidPlain": "<b>{name}</b>은(는) 별바다에 있는 장소입니다.",
+      "currency": "<b>{name}</b>은(는) 재화입니다.",
+      "shop": "<b>{name}</b>은(는) 상점입니다.",
+      "banner": "<b>{name}</b>은(는) 별바다를 부르는 배 풀입니다.",
       "bannerTracker": "<link>{tracker}</link>에서 뽑기 횟수를 기록해 보세요.",
-      "furniture-set": "<b>{name}</b>은(는) <i>쁘띠플래닛</i>의 가구 세트로, {count, plural, other {가구 #개}}로 이루어져 있습니다.",
-      "outfit-set": "<b>{name}</b>은(는) <i>쁘띠플래닛</i>의 의상 세트로, {count, plural, other {의상 #개}}로 이루어져 있습니다.",
+      "furniture-set": "<b>{name}</b>은(는) 가구 세트로, {count, plural, other {가구 #개}}로 이루어져 있습니다.",
+      "outfit-set": "<b>{name}</b>은(는) 의상 세트로, {count, plural, other {의상 #개}}로 이루어져 있습니다.",
       "item": {
-        "tool": "<b>{name}</b>은(는) <i>쁘띠플래닛</i>의 도구입니다.",
-        "consumable": "<b>{name}</b>은(는) <i>쁘띠플래닛</i>의 소모품입니다.",
-        "farming": "<b>{name}</b>은(는) <i>쁘띠플래닛</i>의 농사용품입니다.",
-        "gift-box": "<b>{name}</b>은(는) <i>쁘띠플래닛</i>의 선물 상자입니다.",
-        "blueprint": "<b>{name}</b>은(는) <i>쁘띠플래닛</i>의 파티 설계도입니다.",
-        "story": "<b>{name}</b>은(는) <i>Petit Planet</i>의 스토리 아이템으로, 임무에 사용됩니다.",
-        "other": "<b>{name}</b>은(는) <i>쁘띠플래닛</i>의 아이템입니다."
+        "tool": "<b>{name}</b>은(는) 도구입니다.",
+        "consumable": "<b>{name}</b>은(는) 소모품입니다.",
+        "farming": "<b>{name}</b>은(는) 농사용품입니다.",
+        "gift-box": "<b>{name}</b>은(는) 선물 상자입니다.",
+        "blueprint": "<b>{name}</b>은(는) 파티 설계도입니다.",
+        "story": "<b>{name}</b>은(는) 스토리 아이템으로, 임무에 사용됩니다.",
+        "other": "<b>{name}</b>은(는) 아이템입니다."
       },
       "islet": {
-        "ore": "<b>{name}</b>은(는) <i>쁘띠플래닛</i>의 별바다에 있는 광석 아일랜드입니다.",
-        "crop": "<b>{name}</b>은(는) <i>쁘띠플래닛</i>의 별바다에 있는 작물 아일랜드입니다.",
-        "specialty": "<b>{name}</b>은(는) <i>쁘띠플래닛</i>의 별바다에 있는 특산물 아일랜드입니다.",
-        "saltwater-fish": "<b>{name}</b>은(는) <i>쁘띠플래닛</i>의 별바다에 있는 바닷물고기 아일랜드입니다.",
-        "freshwater-fish": "<b>{name}</b>은(는) <i>쁘띠플래닛</i>의 별바다에 있는 민물고기 아일랜드입니다.",
-        "mixed-fish": "<b>{name}</b>은(는) <i>쁘띠플래닛</i>의 별바다에 있는 민물고기와 바닷물고기 아일랜드입니다.",
-        "insect": "<b>{name}</b>은(는) <i>쁘띠플래닛</i>의 별바다에 있는 곤충 아일랜드입니다.",
-        "shore": "<b>{name}</b>은(는) <i>쁘띠플래닛</i>의 별바다에 있는 해안 생물 아일랜드입니다.",
-        "gameplay": "<b>{name}</b>은(는) <i>쁘띠플래닛</i>의 별바다에 있는 플레이 아일랜드입니다.",
-        "encounter": "<b>{name}</b>은(는) <i>쁘띠플래닛</i>의 별바다에 있는 만남 아일랜드입니다.",
-        "other": "<b>{name}</b>은(는) <i>쁘띠플래닛</i>의 별바다에 있는 아일랜드입니다."
+        "ore": "<b>{name}</b>은(는) 별바다에 있는 광석 아일랜드입니다.",
+        "crop": "<b>{name}</b>은(는) 별바다에 있는 작물 아일랜드입니다.",
+        "specialty": "<b>{name}</b>은(는) 별바다에 있는 특산물 아일랜드입니다.",
+        "saltwater-fish": "<b>{name}</b>은(는) 별바다에 있는 바닷물고기 아일랜드입니다.",
+        "freshwater-fish": "<b>{name}</b>은(는) 별바다에 있는 민물고기 아일랜드입니다.",
+        "mixed-fish": "<b>{name}</b>은(는) 별바다에 있는 민물고기와 바닷물고기 아일랜드입니다.",
+        "insect": "<b>{name}</b>은(는) 별바다에 있는 곤충 아일랜드입니다.",
+        "shore": "<b>{name}</b>은(는) 별바다에 있는 해안 생물 아일랜드입니다.",
+        "gameplay": "<b>{name}</b>은(는) 별바다에 있는 플레이 아일랜드입니다.",
+        "encounter": "<b>{name}</b>은(는) 별바다에 있는 만남 아일랜드입니다.",
+        "other": "<b>{name}</b>은(는) 별바다에 있는 아일랜드입니다."
       },
-      "isletEncounter": "<b>{name}</b>은(는) <i>쁘띠플래닛</i>의 별바다에 있는 만남 아일랜드로, 이곳에서 <neighbor></neighbor>을(를) 만납니다.",
+      "isletEncounter": "<b>{name}</b>은(는) 별바다에 있는 만남 아일랜드로, 이곳에서 <neighbor></neighbor>을(를) 만납니다.",
       "isletVoyage": "<link>{tool}</link> 가이드로 여행을 계획해 보세요.",
-      "foundOn": "<places></places>에서 찾을 수 있습니다.",
-      "sells": "판매가는 {price}입니다.",
-      "birthday": "생일은 {date}입니다.",
-      "loves": "아주 좋아하는 선물: <gifts></gifts>.",
-      "plantIn": "심을 수 있는 계절: {seasons}.",
+      "sells": "판매가는 {price} {currency}입니다.",
       "set": "{set} 세트에 속합니다.",
-      "makes": "제작 결과물: <output></output>.",
-      "lives": "이곳에는 {count, plural, one {생물과 채집 재료 #종이} other {생물과 채집 재료 #종이}} 기록되어 있습니다."
+      "lives": "이곳에는 {count, plural, one {생물과 채집 재료 #종이} other {생물과 채집 재료 #종이}} 기록되어 있습니다.",
+      "npcPlain": "<b>{name}</b>은(는) 당신의 행성에서 만나는 캐릭터입니다.",
+      "clothingSet": "<b>{name}</b>은(는) <set></set> 세트의 {noun}입니다.",
+      "forageTree": "<b>{name}</b>은(는) <tree></tree>에서 떨어집니다.",
+      "planetoidTerrain": "<b>{name}</b>은(는) {terrain} 지형의 행성이고, 대표 과일은 {fruit}입니다.",
+      "planetoidStart": "처음에 고를 수 있는 두 행성 중 하나입니다."
     },
     "critterNoun": {
       "fish": "물고기",
@@ -892,6 +957,42 @@
     "tastes": {
       "sweet": "단맛",
       "savory": "짠맛"
+    },
+    "shownInEnglish": "아직 번역되지 않아 영어로 표시합니다.",
+    "npc": "NPC",
+    "seeAllLiving": "{place}의 {group, select, fish {물고기} bug {곤충} critter {동물} other {채집 재료}} {count}종 모두 보기",
+    "poolPulls": "뽑을 수 있는 것",
+    "poolExchange": "교환소",
+    "everyPool": "데이터 표에서 모든 뽑기 보기",
+    "forageKind": "채집 재료 종류",
+    "shopOffer": "<shop></shop>: {price} {currency}",
+    "growsInto": "자라서 되는 작물",
+    "whereToSpend": "쓰는 곳",
+    "setSection": "{set} 세트",
+    "extraLabel": {
+      "role": "역할",
+      "kind": "종류",
+      "shopPrice": "상점 가격",
+      "recipe": "레시피",
+      "droppedBy": "떨어뜨리는 곳",
+      "shakingDrops": "흔들면 떨어지는 것",
+      "foundAs": "발견 형태",
+      "earnedFrom": "얻는 곳",
+      "spentOn": "쓰는 곳",
+      "unlockedFromStart": "처음부터 해금"
+    },
+    "clothingNoun": {
+      "top": "상의",
+      "bottom": "하의",
+      "dress": "원피스",
+      "shoes": "신발",
+      "socks": "양말",
+      "hat": "모자",
+      "accessory": "액세서리",
+      "bag": "가방",
+      "hair": "헤어스타일",
+      "face": "얼굴 장식",
+      "other": "의상"
     }
   },
   "plate": {
@@ -1142,7 +1243,7 @@
       "icons": "CDN에 있는 모든 그림의 이름과 링크. 재화 아이콘과 등급 별도 포함됩니다.",
       "updates": "사이트 변경 기록, 최신순.",
       "calendar": "계절 날짜와 작물 시장 기간.",
-      "news": "모든 공식 공지를 공식 게시물마다 항목 하나씩, 최신순으로 제공합니다. `since`를 쓰면 그 이후의 것만 돌려줍니다.",
+      "news": "모든 공식 공지를 공식 게시물마다 항목 하나씩, 최신순으로 제공합니다. <code>since</code>를 쓰면 그 이후의 것만 돌려줍니다.",
       "officialPosts": "게임 공식 X 계정의 최신 게시물: 제목, 짧은 발췌, 게시물 링크.",
       "export": "모든 종류의 공개 항목 전체를 응답 하나로."
     },
@@ -1237,6 +1338,10 @@
     "blueprints": {
       "title": "설계도 라이브러리",
       "body": "공유한 설계도에는 입력한 내용과 올린 사진이 저장되며, 직접 삭제할 때까지 공개됩니다. 좋아요와 신고는 계정과 함께 저장되며 누구에게도 표시되지 않습니다."
+    },
+    "overlay": {
+      "title": "오버레이",
+      "body": "Miracle Parade 오버레이는 설정, 고정 항목, 발견 표시를 사용자의 컴퓨터에 저장해요. 로그인하면 발견 표시를 읽고 바꾸는 것만 할 수 있는 전용 키를 받으며, 계정 페이지에서 모든 오버레이를 로그아웃할 수 있어요. 오버레이를 제거하면 짧은 설문이 열리고, 답변은 사용자를 식별할 수 있는 정보 없이 저장돼요."
     }
   },
   "about": {
@@ -1318,20 +1423,28 @@
       "decorating": "꾸미기와 건설",
       "events": "이벤트와 계절",
       "other": "기타 가이드"
-    }
+    },
+    "datedTitle": "{game} {name} ({month})",
+    "qaFilter": "질문 필터",
+    "qaPlaceholder": "질문 필터 (예: 낚시)",
+    "qaNone": "일치하는 질문이 없습니다.",
+    "qaCount": "질문 {total}개 중 {shown}개"
   },
   "data": {
-    "lead": "출시된 게임의 데이터에서 그대로 가져온 표입니다: 상점 상품과 가격, 업적, 친밀도 수치 등. 모든 표는 공개 API로도 제공됩니다.",
+    "lead": "게임 전체를 찾아볼 수 있는 큰 표 모음: 상점 판매 목록과 가격, 업적, 친밀도 수치 등. 모든 표는 공개 API로도 제공됩니다.",
     "empty": "아직 추가된 데이터 표가 없습니다.",
     "rows": "{count, plural, one {#행} other {#행}}",
-    "description": "{game}의 {name}: 출시된 게임 데이터에서 가져온 {count}행짜리 표입니다.",
-    "source": "{count, plural, one {#행} other {#행}}, 출시된 게임 데이터에서 가져옴.",
+    "description": "{game}의 {name}: {count}행짜리 표.",
+    "source": "이 표는 {count}행입니다.",
     "json": "이 표를 JSON으로 받기",
     "sections": "섹션",
     "filter": "이 표 필터",
     "shownAll": "{total}행",
     "shownSome": "{total}행 중 {shown}행",
     "noMatch": "이 표에 일치하는 것이 없습니다.",
+    "sameEveryRow": "모든 행 공통",
+    "clearFilter": "필터 지우기",
+    "duplicateGives": "중복 시 {currency}",
     "showMore": "더 보기 ({count}개 남음)",
     "onEntry": "데이터 표에서",
     "seeTable": "전체 표 보기",
@@ -1359,7 +1472,15 @@
     },
     "dishPriceLow": "최저 판매가",
     "dishPriceHigh": "최고 판매가",
-    "dishPriceNote": "완성된 요리의 판매가는 대략 재료 판매가의 합이므로, 각 요리에는 보통 재료부터 풍성한 재료까지로 만들었을 때의 최저 합과 최고 합을 숙련도 보너스 없이 표시합니다. 환상의 만찬은 판매가가 고정입니다."
+    "dishPriceNote": "완성된 요리의 판매가는 대략 재료 판매가의 합이므로, 각 요리에는 보통 재료부터 풍성한 재료까지로 만들었을 때의 최저 합과 최고 합을 숙련도 보너스 없이 표시합니다. 환상의 만찬은 판매가가 고정입니다.",
+    "items": "{count, plural, other {#개}}",
+    "filterTables": "표 필터",
+    "filterTablesPlaceholder": "이름이나 주제로 필터",
+    "noTableMatch": "“{query}”와 일치하는 표가 없습니다.",
+    "tableTitle": {
+      "farming": "작물 등급 확률"
+    },
+    "jumpTo": "{count}개 구역 중 하나로 이동"
   },
   "install": {
     "title": "Miracle Parade를 홈 화면에 추가하세요",
@@ -1442,7 +1563,7 @@
   },
   "toolsPage": {
     "title": "도구",
-    "lead": "위키를 바탕으로 만든 작은 도우미들: 일일 체크리스트, 꽃 교배 계산기, 선물 찾기, 이벤트 시계, 캘린더, 표, 바로 가기.",
+    "lead": "위키를 바탕으로 만든 도구 모음: 일일 체크리스트, 집과 코디와 항해 플래너, 계산기, 빠른 찾아보기, 다른 플레이어를 만나는 게시판.",
     "main": "여기서 시작하세요",
     "items": {
       "dailies": {
@@ -1478,7 +1599,7 @@
         "body": "공식 교환 페이지로 한 번에 가는 링크."
       },
       "planet": {
-        "title": "내 플래닛",
+        "title": "내 계정",
         "body": "내 이웃과 발견한 것."
       },
       "voyage": {
@@ -1531,7 +1652,7 @@
         "body": "게임에 대해 플레이어끼리 묻고 답하는 곳."
       },
       "market": {
-        "title": "시세 게시판",
+        "title": "시세",
         "body": "작물을 가장 비싸게 사 주는 플래닛과 원하는 글렌 상점 상품을 파는 플래닛을 찾고, 내 플래닛도 등록해 보세요."
       },
       "discord": {
@@ -1558,6 +1679,13 @@
         "title": "설계도 라이브러리",
         "body": "다른 플레이어가 공유한 방과 정원 설계도 코드와 각각에 필요한 모든 장식."
       }
+    },
+    "groups": {
+      "today": "오늘",
+      "plan": "플래닛 계획하기",
+      "collect": "수집",
+      "community": "다른 플레이어와",
+      "reference": "찾아보기"
     }
   },
   "systems": {
@@ -1587,7 +1715,7 @@
       "farming": {
         "name": "농사",
         "blurb": "작물, 나무, 비료.",
-        "body": "작물은 비실한, 보통부터 풍성한, 이상한, 환상의, 그리고 빛나는 과일왕 색상까지 등급별로 수확됩니다. 물 주기, 이웃한 작물, 해충, 비료가 성장 단계마다 점수를 더하고, 그 합계가 각 등급이 나올 확률을 정합니다. 비료는 비료통에서 만들며, 농사 레벨이 오르면 더 좋은 등급과 세 가지 비료가 해금됩니다."
+        "body": "농사는 행성에서 시장으로 작물을 내보내는 일입니다. 씨앗을 심고 수확할 때까지 돌본 뒤 거둔 것을 팝니다. 공략은 하루 일과를, 수익 계산기는 작물별 수입을, 표는 각 등급을 정하는 숫자를 다룹니다."
       },
       "flowers": {
         "name": "꽃",
@@ -1699,7 +1827,6 @@
     },
     "credit": "교배 조합은 커뮤니티 가이드에서 모았습니다.",
     "fullTable": "전체 표 보기",
-    "faqTitle": "자주 묻는 질문",
     "faq": {
       "random": {
         "q": "꽃 교배는 무작위인가요?",
@@ -1740,7 +1867,10 @@
     "noMatch": "일치하는 선물이나 취향이 없습니다.",
     "showAll": "모두 보기 ({count}개 더)",
     "noData": "아직 선물 데이터가 없습니다",
-    "empty": "아직 추가된 선물 취향이 없습니다."
+    "empty": "아직 추가된 선물 취향이 없습니다.",
+    "colGift": "선물",
+    "itemsGroup": "아이템",
+    "tastesGroup": "취향"
   },
   "events": {
     "title": "이벤트 시계",
@@ -1779,7 +1909,6 @@
     "birthdaysNone": "앞으로 {days}일 안에 생일인 이웃이 없습니다.",
     "birthdaysAll": "캘린더에서 모든 생일 보기",
     "timelineTitle": "타임라인",
-    "timelineNote": "HoYoverse 공식 공지의 이벤트, 현재 시즌, 별바다를 부르는 배 배너를 내 시간대로 보여 줘요. 휴대폰에서는 옆으로 넘겨 보세요.",
     "today": "오늘",
     "eventsTitle": "이벤트",
     "phaseTag": {
@@ -1795,7 +1924,10 @@
     "untilClaimed": "보상을 모두 받을 때까지",
     "stageNow": "{stage} · {left}",
     "officialNotice": "공식 공지",
-    "eventsNote": "날짜는 게임 시간(UTC+8) 기준이에요. 카운트다운은 내 시계 기준이에요."
+    "eventsNote": "날짜는 게임 시간(UTC+8) 기준이에요. 카운트다운은 내 시계 기준이에요.",
+    "timelineAbout": "HoYoverse 공식 공지의 이벤트, 현재 시즌, 별바다를 부르는 배 배너를 내 시간대로 보여 줘요.",
+    "scrollHint": "옆으로 넘겨 더 보세요.",
+    "endedList": "종료:"
   },
   "consent": {
     "label": "분석 설정",
@@ -1828,7 +1960,8 @@
   "changes": {
     "lead": "쁘띠플래닛 위키 Miracle Parade에 추가되고 바뀐 내용을 최신순으로 정리했습니다: 새 페이지, 도구, 데이터 표, 수정 사항.",
     "siteTitle": "사이트",
-    "entriesTitle": "항목 변경"
+    "entriesTitle": "항목 변경",
+    "englishOnly": "사이트 변경 사항은 영어로 작성됩니다."
   },
   "voyage": {
     "title": "별바다 여행",
@@ -1853,7 +1986,10 @@
       "map": "지도"
     },
     "chartNote": "구역을 나타낸 별 지도일 뿐 실제 지도가 아닙니다. 게임은 여행할 때마다 아일랜드를 무작위로 배치해요. 아일랜드를 누르면 그곳에 무엇이 있는지 볼 수 있습니다.",
-    "schematic": "개략적인 위치: 아일랜드는 게임이 배치하는 자리가 아니라, 정거장 주변 구역 안에 간격을 두고 늘어놓은 것입니다."
+    "schematic": "개략적인 위치: 아일랜드는 게임이 배치하는 자리가 아니라, 정거장 주변 구역 안에 간격을 두고 늘어놓은 것입니다.",
+    "kinds": "섬 종류",
+    "viewLabel": "보기 방식",
+    "sameCreatures": "{islets}에도 같은 생물이 나타납니다."
   },
   "model": {
     "loading": "3D 모델을 불러오는 중…",
@@ -2131,7 +2267,7 @@
     "depth": "세로(칸)",
     "sizeNote": "레벨 4와 5 집의 방 크기는 아직 기록되지 않았습니다. 각 방을 내 집에 맞게 설정하세요.",
     "gridLabel": "평면도, {w}×{h}칸",
-    "empty": "이 방은 비어 있습니다. 아래에서 가구를 골라 배치하세요.",
+    "empty": "이 방은 비어 있습니다. 가구 목록에서 골라 배치하세요.",
     "hint": "가구를 눌러 선택한 다음 끌어서 옮기세요.",
     "rotate": "회전",
     "duplicate": "하나 더 추가",
@@ -2156,7 +2292,16 @@
     "plain": "기본",
     "rating": "예상 집 평가: {score}",
     "ratingNote": "배치한 가구로 계산한 예상치입니다. 스타일 조합은 반영되지 않습니다.",
-    "hint3d": "가구를 끌어서 옮기세요. 바닥을 끌면 방이 회전합니다."
+    "hint3d": "가구를 끌어서 옮기세요. 바닥을 끌면 방이 회전합니다.",
+    "custom": "직접 설정",
+    "roomOptions": "방 설정",
+    "categories": "가구 카테고리",
+    "keys": "키보드: 방향키로 선택한 가구를 한 칸 옮기고, R로 회전, Delete로 제거합니다.",
+    "moved": "{name}을(를) {x}열 {y}행으로 옮겼습니다.",
+    "turned": "{name}을(를) 회전했습니다.",
+    "removed": "{name}을(를) 제거했습니다.",
+    "added": "{name}을(를) 추가했습니다.",
+    "seeRoom": "방 보기"
   },
   "catch": {
     "title": "지금 만날 수 있는 것",
@@ -2171,8 +2316,22 @@
       "forage": "채집 재료"
     },
     "anyTime": "언제든지",
+    "sortEnds": "곧 끝나는 순",
+    "sortPrice": "판매가 높은 순",
+    "sortRarity": "희귀한 순",
+    "until": "{time}까지",
+    "untilWeather": "날씨가 바뀔 때까지",
+    "seasonOnly": "이번 계절만",
+    "anywhere": "모든 장소",
+    "everywhere": "모든 곳",
+    "onlyOn": "{place}에서만",
+    "ends": "종료",
     "none": "기록된 항목 중 이 조건에서 만날 수 있는 것이 없습니다. 다른 시간, 계절 또는 날씨를 골라 보세요.",
-    "note": "시간, 계절, 날씨 제한이 있는 항목이 먼저 나옵니다. 게임 데이터에 제한이 없는 항목은 언제든지로 표시됩니다."
+    "note": "곧 끝나는 순은 먼저 사라지는 것을 위에 보여 줍니다. 곧 닫히는 시간대가 먼저, 그다음 날씨, 그다음 계절입니다. 게임 데이터에 제한이 없는 항목은 언제든지로 표시됩니다.",
+    "showGroup": "{count}개 모두 보기",
+    "jumpLabel": "장소로 이동",
+    "sellsFor": "판매가 {price} 코인",
+    "priceKey": "이름 옆의 숫자는 판매가입니다."
   },
   "browseHour": {
     "label": "시간",
@@ -2222,7 +2381,8 @@
       "cost": "교환에 쓰임",
       "parent": "교배 결과",
       "vignette": "보금자리 구성품"
-    }
+    },
+    "countOf": "{total}개 중 {shown}개 일치"
   },
   "bondQuests": {
     "title": "친밀도 임무와 부탁",
@@ -2285,7 +2445,10 @@
     "count": "{count, plural, other {아이템 #개}}",
     "noMatch": "일치하는 것이 없습니다. 철자를 확인하거나 더 짧은 이름으로 검색해 보세요.",
     "showMore": "{count}개 더 보기",
-    "bestNote": "카테고리별로 기본 판매가가 가장 높은 아이템 다섯 개입니다. 생물은 별 1개 가격을 기준으로 순위를 매깁니다."
+    "bestNote": "카테고리별로 기본 판매가가 가장 높은 아이템 다섯 개입니다. 생물은 별 1개 가격을 기준으로 순위를 매깁니다.",
+    "noMatchIn": "{category}에서 일치하는 것이 없습니다. 검색은 이 분류 안에서만 찾습니다.",
+    "searchAll": "모든 아이템 검색",
+    "listAtRate": "작물 가격은 채소 시장 {percent}% 기준"
   },
   "crafting": {
     "title": "제작 계산기",
@@ -2326,7 +2489,10 @@
     "count": "{count, plural, other {레시피 #개}}",
     "noMatch": "일치하는 것이 없습니다. 철자를 확인하거나 더 짧은 이름으로 검색해 보세요.",
     "showMore": "{count}개 더 보기",
-    "note": "요리 재료는 게임에 표시된 이름 그대로 나옵니다. 과일이나 야채 같은 넓은 범위의 재료는 그 종류의 아이템이면 무엇이든 된다는 뜻이에요."
+    "note": "요리 재료는 게임에 표시된 이름 그대로 나옵니다. 과일이나 야채 같은 넓은 범위의 재료는 그 종류의 아이템이면 무엇이든 된다는 뜻이에요.",
+    "showFewer": "간략히 보기",
+    "addAgain": "한 번 더 추가",
+    "setInList": "{count}개 모두 목록에 있습니다"
   },
   "friendBoard": {
     "title": "친구 게시판",
@@ -2337,7 +2503,7 @@
       "one": "계정당 카드 한 장입니다. 다시 올리면 기존 카드가 바뀝니다.",
       "expires": "카드는 마지막으로 저장한 지 14일 뒤에 내려갑니다. 계속 올려 두려면 다시 저장해 주세요.",
       "links": "링크, 웹 주소, @ 멘션은 쓸 수 없습니다.",
-      "kind": "서로 친절하게 대해 주세요. 그렇지 않은 카드는 제거됩니다.",
+      "kind": "서로 친절하게 대해 주세요. 불친절한 카드는 제거됩니다.",
       "shown": "카드에는 직접 입력한 내용만 표시되며, Discord 이름은 절대 표시되지 않습니다."
     },
     "yours": "내 카드",
@@ -2396,7 +2562,8 @@
     "copied": "복사했습니다",
     "remove": "제거",
     "removeYes": "네, 제거합니다",
-    "removeFailed": "카드를 제거하지 못했습니다. 다시 시도해 주세요."
+    "removeFailed": "카드를 제거하지 못했습니다. 다시 시도해 주세요.",
+    "showAll": "모두 보기"
   },
   "codeBoard": {
     "title": "코드와 모집",
@@ -2406,7 +2573,8 @@
       "one": "계정당 종류별로 글 하나만 올릴 수 있습니다. 다시 올리면 기존 글이 바뀝니다.",
       "expires": "파티 모집은 7일 동안 게시됩니다. 이벤트 초대는 종료일이 지나면, 종료일이 없으면 14일 뒤에 내려갑니다.",
       "links": "링크는 이벤트 초대 칸에만 넣을 수 있으며 https://로 시작해야 합니다. 다른 곳에는 링크나 @ 멘션을 쓸 수 없습니다.",
-      "shown": "글에는 입력한 내용만 표시되며 Discord 이름은 표시되지 않습니다."
+      "shown": "글에는 입력한 내용만 표시되며 Discord 이름은 표시되지 않습니다.",
+      "kind": "서로 친절하게 대해 주세요. 불친절한 글은 제거됩니다."
     },
     "kinds": {
       "event": "이벤트 초대",
@@ -2457,7 +2625,8 @@
     "toMarket": "오늘의 작물 가격과 글렌 상점 상품은 시세에서 확인하세요.",
     "rules": {
       "cap": "계정당 판매 5개, 구매 5개까지 등록할 수 있습니다.",
-      "expires": "등록은 올린 지 7일 뒤에 내려갑니다. 거래가 끝나면 먼저 삭제해 주세요."
+      "expires": "등록은 올린 지 7일 뒤에 내려갑니다. 거래가 끝나면 먼저 삭제해 주세요.",
+      "kind": "서로 친절하게 대해 주세요. 불친절한 등록 글은 제거됩니다."
     },
     "kinds": {
       "sell": "팝니다",
@@ -2488,7 +2657,8 @@
     "emptyFiltered": "조건에 맞는 등록이 없습니다. 다른 서버나 아이템을 선택해 보세요.",
     "priceEach": "개당 {price} {coin}",
     "noPrice": "가격 미기재",
-    "removeFailed": "등록을 삭제하지 못했습니다. 다시 시도하세요."
+    "removeFailed": "등록을 삭제하지 못했습니다. 다시 시도하세요.",
+    "filterItemHint": "모든 아이템"
   },
   "questions": {
     "title": "질문 게시판",
@@ -2496,7 +2666,8 @@
     "lead": "게임에 대해 다른 플레이어에게 질문하고, 다른 사람의 질문에 답해 보세요. 보기만 할 때는 계정이 필요 없습니다.",
     "rules": {
       "plain": "일반 텍스트만 쓸 수 있습니다. 링크, 웹 주소, @ 멘션은 쓸 수 없습니다.",
-      "name": "작성한 글 옆에 Discord 이름이 표시됩니다."
+      "name": "작성한 글 옆에 Discord 이름이 표시됩니다.",
+      "kind": "서로 친절하게 대해 주세요. 불친절한 질문과 답글은 제거됩니다."
     },
     "ask": "질문하기",
     "titleLabel": "질문",
@@ -2523,7 +2694,8 @@
       "titleLong": "질문은 100자까지 가능합니다.",
       "body": "내용을 입력하세요.",
       "bodyLong": "내용은 1,000자까지 가능합니다."
-    }
+    },
+    "searchHint": "질문에 들어간 단어"
   },
   "askSite": {
     "open": "{name}에게 물어보기",
@@ -2734,7 +2906,11 @@
       "from": "{price}부터",
       "topPrice": "상한가",
       "removeFailed": "게시글을 제거하지 못했습니다. 다시 시도하세요.",
-      "items": "{count, plural, other {상품 #개}}"
+      "items": "{count, plural, other {상품 #개}}",
+      "noPrice": "가격 미등록",
+      "onlyGoods": "아직 작물 시세는 없지만, 오늘 {count}개의 플래닛이 {place} 재고를 등록했습니다.",
+      "onlyCrops": "아직 {place} 재고는 없지만, {count}개의 플래닛이 작물 시세를 올렸습니다.",
+      "seeView": "{place} 보기"
     },
     "filters": {
       "label": "종류",
@@ -2910,7 +3086,8 @@
     "byKindNote": "레벨 번호는 플레이어가 세는 방식을 따릅니다. 한 레벨에 이름이 두 개면 행성의 은하에 맞는 쪽이 자랍니다. 업그레이드당 농지 칸 수와 기본 루카 열매 슬롯은 플레이어 제보입니다.",
     "kindFruits": "루카 열매",
     "kindEcology": "꽃나무",
-    "levelShort": "Lv.{level}"
+    "levelShort": "Lv.{level}",
+    "treePlanNote": "목표까지 더 키워야 할 레벨은 색으로 표시되고 누적 합계가 함께 나옵니다."
   },
   "recipeFinder": {
     "title": "레시피 찾기",
@@ -2976,7 +3153,15 @@
       "crafting": "재료 하나 부족 ({count})"
     },
     "noReady": "고른 것만으로는 아직 만들 수 있는 것이 없습니다.",
-    "noAlmost": "딱 하나만 모자란 것은 없습니다."
+    "noAlmost": "딱 하나만 모자란 것은 없습니다.",
+    "groups": "분류",
+    "singles": "재료",
+    "groupsNote": "분류는 그 종류의 재료라면 무엇이든 해당합니다. 분류는 레시피마다 적힌 그대로 나열되므로 비슷해 보이는 것이 둘 있을 수 있어요. 해당하는 것은 모두 선택하세요.",
+    "barSummary": "{ready}개 가능 · {almost}개 하나 부족",
+    "seeResults": {
+      "cooking": "요리 보기",
+      "crafting": "아이템 보기"
+    }
   },
   "wiki": {
     "lead": "다른 섹션에서 다루지 않는 내용을 위해 플레이어가 만든 섹션입니다. 로그인하면 누구나 페이지를 추가하거나 새 섹션을 시작할 수 있습니다.",
@@ -3019,7 +3204,7 @@
       "newschannel": "서버 스태프용: 공식 소식이 나올 때마다 자동으로 올라갈 채널을 고릅니다.",
       "marketBrowse": "오늘의 채소 시장 가격과 글렌 상점 상품을 서버별 또는 아이템별로, 별하늘 코드와 함께 보여 줍니다.",
       "marketList": "Discord에서 내 플래닛을 등록합니다. 별하늘 코드와 이번 주 작물 3종의 가격을 입력하면, 가격 갱신, 상점 상품 추가·삭제, 등록 내리기 버튼이 표시됩니다. item 옵션을 쓰면 입력하는 동안 글렌 상점 상품 이름이 제안됩니다.",
-      "marketAlert": "add, list, remove: 원하는 아이템이나 지정한 가격 이상의 작물을 등록한 플래닛이 생기면 DM으로 알려 줍니다. 최대 10개.",
+      "marketAlert": "원하는 아이템이나 지정한 가격 이상의 작물을 등록한 플래닛이 생기면 DM으로 알려 줍니다. 알림은 최대 10개까지 추가, 확인, 삭제할 수 있습니다.",
       "marketCrops": "현재 채소 시장 기간의 대상 작물.",
       "currency": "재화와 그 쓰임새.",
       "help": "Mobai가 할 수 있는 일과, 도움을 요청하거나 문제를 신고해 사이트 팀에 보내는 양식."
@@ -3033,7 +3218,8 @@
     "marketTitle": "시세 명령어",
     "marketLead": "Discord에서 보는 <market>시세</market>: 플레이어 플래닛의 오늘 매입가와 상품을, 방문할 수 있는 별하늘 코드와 함께 보여 줍니다.",
     "timelyTitle": "내 진행도와 지금 일어나는 일",
-    "extrasTitle": "그 밖의 기능"
+    "extrasTitle": "그 밖의 기능",
+    "copyCommand": "명령어 {command} 복사"
   },
   "iconIndex": {
     "pageTitle": "개발자를 위한 아이콘 색인",
@@ -3107,7 +3293,12 @@
     "reportLabel": "{code}이(가) 안 된다고 신고",
     "reported": "신고 완료, 감사합니다",
     "reportSlow": "신고가 너무 많아요. 나중에 다시 시도하세요.",
-    "reportFailed": "보내지 못했어요. 다시 시도하세요."
+    "reportFailed": "보내지 못했어요. 다시 시도하세요.",
+    "noEnd": "종료일 미공개",
+    "untilDate": "{date}까지",
+    "reportAsk": "사용이 안 됐나요?",
+    "reportYes": "네, 신고할게요",
+    "reportNo": "취소"
   },
   "images": {
     "title": "이미지",
@@ -3135,7 +3326,6 @@
     "failed": "아이콘을 불러오지 못했어요. 잠시 후 다시 시도하세요.",
     "search": "이름으로 거르기",
     "more": "더 보기 ({count}개 남음)",
-    "image": "이미지 열기",
     "empty": "지금은 표시할 내용이 없어요."
   },
   "neighborPlanner": {
@@ -3159,7 +3349,9 @@
     "noTalents": "전용 친밀도 특전 없음",
     "level": "Lv {level}",
     "everyone": "모든 이웃이 여는 특전",
-    "everyoneLead": "친밀도가 오르면 어느 이웃에게서나 얻는 특전으로, 이웃별 전용 특전과는 별개입니다."
+    "everyoneLead": "친밀도가 오르면 어느 이웃에게서나 얻는 특전으로, 이웃별 전용 특전과는 별개입니다.",
+    "noExpert": "여기에는 {skill} 등급이 “{rating}”인 이웃이 없습니다.",
+    "without": "{skill} 등급이 없는 이웃 {count}명"
   },
   "blueprints": {
     "title": "설계도 라이브러리",
@@ -3240,7 +3432,8 @@
     "rules": {
       "own": "게임에서 받은 코드로 설계도를 공유하고 어울리는 장소 태그를 붙이세요.",
       "reports": "여러 플레이어에게 신고된 설계도는 확인이 끝날 때까지 숨겨집니다.",
-      "shown": "설계도에는 입력한 내용만 표시되며 Discord 이름은 표시되지 않습니다."
+      "shown": "설계도에는 입력한 내용만 표시되며 Discord 이름은 표시되지 않습니다.",
+      "kind": "서로 친절하게 대해 주세요. 불친절한 설계도는 제거됩니다."
     },
     "yours": "내 설계도",
     "yoursCount": "{count} / {max}",
@@ -3292,6 +3485,59 @@
     },
     "usedIn": "이 장식을 쓰는 설계도",
     "needs": "×{qty} 필요",
-    "seeAllWith": "{name}이(가) 들어간 설계도 모두 보기"
+    "seeAllWith": "{name}이(가) 들어간 설계도 모두 보기",
+    "rulesTitle": "공유 규칙",
+    "signInToShare": "로그인하고 공유하기",
+    "detailsTitle": "설계도 정보"
+  },
+  "overlayLink": {
+    "title": "Miracle Parade 오버레이 연결",
+    "lead": "Miracle Parade 오버레이가 계정 로그인을 요청하고 있어요. 연결하면 발견 표시가 게임과 사이트에서 똑같이 유지돼요.",
+    "warning": "방금 내 오버레이에서 'Discord로 로그인'을 누른 경우에만 계속하세요. 누군가 이 링크를 보내 줬다면 이 페이지를 닫으세요.",
+    "codeLabel": "오버레이에 표시된 코드를 입력하세요",
+    "approve": "오버레이 연결",
+    "done": "오버레이가 연결됐어요. 몇 초 안에 로그인이 자동으로 끝나요.",
+    "closeTab": "이 탭을 닫고 게임으로 돌아가도 돼요.",
+    "expired": "이 로그인 링크는 만료됐어요. 오버레이에서 '로그인'을 다시 누르세요.",
+    "missing": "존재하지 않는 로그인 링크예요. 오버레이에서 '로그인'을 눌러 새 링크를 받으세요.",
+    "failed": "문제가 발생했어요. 잠시 후 다시 시도하세요.",
+    "privacy": "오버레이는 발견 표시를 읽고 바꾸는 것만 할 수 있는 키를 받아요. 계정 페이지에서 모든 오버레이를 로그아웃할 수 있어요.",
+    "handing": "오버레이에 로그인을 넘기는 중…",
+    "blocked": "브라우저가 이 페이지에서 오버레이로 연결하는 것을 막았어요. 괜찮아요. 대신 오버레이에 표시된 코드를 입력하세요."
+  },
+  "uninstall": {
+    "title": "오버레이 개선을 도와주세요",
+    "lead": "떠나신다니 아쉬워요. 30초만 답해 주시면 다음에 무엇을 고칠지 정하는 데 큰 도움이 돼요. 도움이 필요하면 Discord에서 물어보세요.",
+    "discord": "Discord 참여하기",
+    "reasonTitle": "제거한 가장 큰 이유는 무엇인가요?",
+    "reasons": {
+      "reinstalling": "다시 설치하는 중이거나 나중에 다시 설치할 거예요",
+      "bugs": "기술 문제: 충돌, 버그, 실행 안 됨",
+      "performance": "게임 성능이 떨어졌어요",
+      "not-useful": "나에게는 쓸모가 없었어요",
+      "confusing": "헷갈리거나 쓰기 어려웠어요",
+      "missing-features": "원하는 기능이 없어요",
+      "stopped-playing": "이제 쁘띠플래닛을 하지 않아요",
+      "not-working": "작동시키지 못했어요"
+    },
+    "detail": {
+      "bugs": "어떤 문제가 있었나요?",
+      "missing-features": "무엇이 있으면 더 좋을까요?"
+    },
+    "ratingTitle": "전체적인 경험은 어땠나요?",
+    "ratingHint": "1은 최악, 10은 최고예요.",
+    "improvementTitle": "더 잘할 수 있는 한 가지는 무엇인가요?",
+    "improvementHint": "선택 사항이지만, 가장 꼼꼼히 읽는 답변이에요.",
+    "returnTitle": "그 부분이 고쳐지면 다시 써 보실 건가요?",
+    "return": {
+      "yes": "네",
+      "maybe": "아마도",
+      "no": "아니요"
+    },
+    "send": "의견 보내기",
+    "sending": "보내는 중…",
+    "failed": "보내지 못했어요. 잠시 후 다시 시도하세요.",
+    "thanks": "Miracle Parade를 이용해 주셔서 감사해요.",
+    "thanksBody": "보내 주신 답변은 다음에 고치고 만들 것에 바로 반영돼요."
   }
 }

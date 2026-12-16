@@ -2,12 +2,13 @@ import { ModelView } from "./ModelView";
 import { EditTab, HistoryTab } from "@/app/components/contribute/ArticleTabLinks";
 import { backendUrl } from "@/lib/backend";
 import { Fragment, type ReactNode } from "react";
-import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { SpecimenArt } from "@/app/components/art/SpecimenArt";
-import { FoundTag, FoundToggle } from "@/app/components/found";
-import { MyPlanetToggle } from "@/app/components/planet/MyPlanetToggle";
+import { FoundTag } from "@/app/components/found";
 import { Icon } from "@/app/components/shell/icons";
 import {
+  EnglishNote,
   FieldValue,
   IconTile,
   Rarity,
@@ -24,6 +25,7 @@ import { rarityTier } from "@/lib/rarity";
 import { typeWithClass } from "@/lib/creature-class";
 import { entityHref, KIND_SEGMENT, sectionTitleKey, entitySegment } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
+import { sharedPrefix } from "@/lib/name-prefix";
 import { artSource } from "@/lib/placeholder-art";
 import {
   SEASONS,
@@ -36,14 +38,15 @@ import {
   type Season,
   type Weather,
 } from "@/types/game-data";
+import { ContentsSpy } from "./ContentsSpy";
 import { HoverCard } from "./HoverCard";
 import { useDetailStrings } from "./strings";
 
 export function useTypeLabel(entity: Entity): string {
   const t = useTranslations();
-  return entity.kind === "critter"
-    ? t(`critterCategory.${entity.category}`)
-    : t(`kinds.${entity.kind}`);
+  if (entity.kind === "critter") return t(`critterCategory.${entity.category}`);
+  if (entity.kind === "neighbor" && entity.role === "npc") return t("detail.npc");
+  return t(`kinds.${entity.kind}`);
 }
 
 export function useClassedTypeLabel(entity: Entity): string {
@@ -80,7 +83,7 @@ export function Crumbs({ entity }: { entity: Entity }) {
   const s = useDetailStrings();
   const type = useTypeLabel(entity);
   const segment = entitySegment(entity);
-  const crumb = "link inline-flex min-h-9 items-center";
+  const crumb = "link relative inline-flex min-h-9 items-center after:absolute after:inset-x-0 after:-inset-y-1";
   const sep = (
     <li aria-hidden className="shrink-0 text-muted">
       ›
@@ -147,11 +150,10 @@ function PlannedTab({ label, hint, slip }: { label: string; hint: string; slip: 
 }
 
 export function ArticleTabs({ entity }: { entity: Entity }) {
-  const locale = useLocale() as Locale;
   const s = useDetailStrings();
   const slip = useTranslations("plate")("planned");
   const live = Boolean(backendUrl());
-  const link = cn(TAB, "bg-panel-edge text-ink hover:brightness-105");
+  const link = cn(TAB, "relative bg-panel-edge text-ink after:absolute after:inset-x-0 after:-top-2 after:bottom-0 hover:brightness-105");
   return (
     <div className="on-sheet relative z-[1] -mb-1 flex items-end gap-1.5 px-4 sm:-mb-[5px] sm:px-[1.625rem]">
       <span aria-current="page" className={cn(TAB, "bg-sheet-border text-ink")}>
@@ -168,17 +170,6 @@ export function ArticleTabs({ entity }: { entity: Entity }) {
         ) : (
           <PlannedTab label={s.tabEdit} hint={s.tabPlanned} slip={slip} />
         )}
-        {entity.kind === "planetoid" ? (
-          <MyPlanetToggle id={entity.id} className="mb-2 max-sm:hidden" />
-        ) : (
-          <FoundToggle
-            variant="pill"
-            id={entity.id}
-            kind={entity.kind}
-            name={localize(entity.name, locale)}
-            className="mb-2 max-sm:hidden"
-          />
-        )}
       </div>
     </div>
   );
@@ -187,6 +178,8 @@ export function ArticleTabs({ entity }: { entity: Entity }) {
 export interface InfoRow {
   label: string;
   value: ReactNode;
+  eng?: string;
+  translated?: boolean;
 }
 export interface InfoGroup {
   title: string;
@@ -197,11 +190,17 @@ export function Infobox({
   entity,
   groups,
   hasModel = false,
+  lead,
+  art,
+  englishNote,
   className,
 }: {
   entity: Entity;
   groups: InfoGroup[];
   hasModel?: boolean;
+  lead?: ReactNode;
+  art?: ReactNode;
+  englishNote?: string;
   className?: string;
 }) {
   const locale = useLocale() as Locale;
@@ -210,60 +209,103 @@ export function Infobox({
     <aside
       aria-label={name}
       className={cn(
-        "infobox self-start rounded-[1.125rem] bg-panel px-[1.125rem] pt-2 pb-3",
+        "infobox overflow-hidden rounded-[1.125rem] border-[3px] border-section-bright bg-panel",
         SECTION_CLASS[KIND_SEGMENT[entity.kind]],
         className,
       )}
     >
-      {!(entity.kind === "banner" && entity.icon) && (
-        <div
-          data-tier={entity.kind === "critter" ? (rarityTier(entity.rarity.value) ?? undefined) : undefined}
-          className="infobox-pic grid place-items-center p-3 sm:p-5"
-        >
-          <ModelView id={entity.id} label={name} hasModel={hasModel}>
-            <SpecimenArt source={artSource(entity)} label={name} className="size-28 lg:size-[9.375rem]" />
-          </ModelView>
-        </div>
-      )}
-      {groups
-        .filter((group) => group.rows.length > 0)
-        .map((group) => (
-          <Fragment key={group.title}>
-            <p className="infobox-sub">{group.title}</p>
-            <dl>
-              {group.rows.map((row) => (
-                <Fragment key={row.label}>
-                  <dt>{row.label}</dt>
-                  <dd>{row.value}</dd>
-                </Fragment>
-              ))}
-            </dl>
-          </Fragment>
-        ))}
+      <p
+        aria-hidden
+        className="bg-section-bright px-4 pt-1.5 pb-2 text-center font-display text-lead leading-tight font-extrabold text-balance text-ink"
+      >
+        {name}
+      </p>
+      <div className="px-[1.125rem] pt-3 pb-3">
+        {!(entity.kind === "banner" && entity.icon) && (
+          <div
+            data-tier={entity.kind === "critter" ? (rarityTier(entity.rarity.value) ?? undefined) : undefined}
+            className="infobox-pic grid place-items-center p-3 sm:p-5"
+          >
+            <ModelView id={entity.id} label={name} hasModel={hasModel}>
+              {art ?? <SpecimenArt source={artSource(entity)} label={name} className="size-28 lg:size-[9.375rem]" />}
+            </ModelView>
+          </div>
+        )}
+        {lead}
+        {groups
+          .filter((group) => group.rows.length > 0)
+          .map((group) => (
+            <Fragment key={group.title}>
+              <p className="infobox-sub">{group.title}</p>
+              <dl>
+                {group.rows.map((row) => (
+                  <Fragment key={row.label}>
+                    <dt>{row.label}</dt>
+                    <dd>{row.value}</dd>
+                  </Fragment>
+                ))}
+              </dl>
+            </Fragment>
+          ))}
+        {englishNote && <EnglishNote className="mt-2 border-t-2 border-dashed border-panel-edge pt-2">{englishNote}</EnglishNote>}
+      </div>
     </aside>
   );
 }
 
-export function Contents({ items }: { items: { id: string; title: string }[] }) {
+export function SetCollage({ pieces, label }: { pieces: readonly Entity[]; label: string }) {
+  const locale = useLocale() as Locale;
+  return (
+    <ul
+      aria-label={label}
+      className={cn(
+        "grid w-full max-w-[13rem] gap-2",
+        pieces.length === 1 ? "grid-cols-1 max-w-[9.375rem]" : "grid-cols-2",
+      )}
+    >
+      {pieces.map((piece) => (
+        <li key={piece.id} className="aspect-square rounded-ctl bg-paper/70 p-1.5">
+          <SpecimenArt source={artSource(piece)} label={localize(piece.name, locale)} className="size-full" />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function Contents({
+  items,
+  className,
+}: {
+  items: { id: string; title: string }[];
+  className?: string;
+}) {
   const s = useDetailStrings();
   return (
-    <nav aria-label={s.contents} className="my-2 block w-fit max-w-full rounded-[1.125rem] bg-panel px-[1.125rem] py-3 text-small">
+    <nav
+      aria-label={s.contents}
+      className={cn(
+        "contents-box block w-full rounded-[1.125rem] bg-panel px-[1.125rem] py-3 text-small lg:overflow-y-auto",
+        className,
+      )}
+    >
       <p className="font-display text-lead font-extrabold">{s.contents}</p>
       <ol className="mt-1 list-decimal pl-5 leading-[1.7] marker:font-bold marker:text-muted">
         {items.map((item) => (
           <li key={item.id}>
-            <a href={`#${item.id}`} className="link inline-flex min-h-7 items-center">
+            <a href={`#${item.id}`} className="link inline-flex min-h-11 items-center lg:min-h-7">
               {item.title}
             </a>
           </li>
         ))}
       </ol>
+      <ContentsSpy ids={items.map((item) => item.id)} />
     </nav>
   );
 }
 
 const STATE_CHIP =
   "inline-flex min-h-7 items-center rounded-full border-2 px-[0.6875rem] text-fine font-extrabold whitespace-nowrap";
+const STATE_CHIP_ON = "border-section-bright bg-paper text-ink";
 
 function StateChips<T extends string>({
   all,
@@ -276,6 +318,9 @@ function StateChips<T extends string>({
   labelFor: (option: T) => string;
   summary: string;
 }) {
+  if (all.every((option) => active.includes(option))) {
+    return <span className={cn(STATE_CHIP, STATE_CHIP_ON)}>{summary}</span>;
+  }
   return (
     <>
       <span className="sr-only">{summary}</span>
@@ -285,9 +330,7 @@ function StateChips<T extends string>({
           aria-hidden
           className={cn(
             STATE_CHIP,
-            active.includes(option)
-              ? "border-action-press bg-action text-action-ink"
-              : "border-dashed border-line text-muted",
+            active.includes(option) ? STATE_CHIP_ON : "border-dashed border-line text-muted",
           )}
         >
           {labelFor(option)}
@@ -404,7 +447,7 @@ export function LocalizedField({ field }: { field: Field<Localized> }) {
 export function PreviewBody({ entity }: { entity: Entity }) {
   const locale = useLocale() as Locale;
   const t = useTranslations();
-  const format = useFormatter();
+  const format = useSiteFormatter();
   const birthday = useBirthdayFormat();
   const s = useDetailStrings();
   const type = useTypeLabel(entity);
@@ -445,16 +488,18 @@ export function PreviewBody({ entity }: { entity: Entity }) {
   );
 }
 
-export function RelTile({ entity, qty }: { entity: Entity; qty?: number }) {
+export function RelTile({ entity, qty, name }: { entity: Entity; qty?: number; name?: string }) {
   const locale = useLocale() as Locale;
+  const full = localize(entity.name, locale);
   return (
     <HoverCard card={<PreviewBody entity={entity} />}>
       <Link
         href={entityHref(entity)}
+        aria-label={name ? full : undefined}
         className="tile tile-lift flex h-full flex-col items-center rounded-[1.125rem]! border-b-4! px-1.5 py-2.5 text-center text-fine leading-tight font-extrabold text-ink"
       >
         <IconTile entity={artSource(entity)} size="lg" className="mb-1.5 size-14" />
-        <span className="line-clamp-2 break-words">{localize(entity.name, locale)}</span>
+        <span className="line-clamp-4 break-words text-balance">{name ?? full}</span>
         {qty !== undefined && (
           <span className="mt-0.5 font-display text-base font-extrabold tabular-nums">×{qty}</span>
         )}
@@ -470,14 +515,26 @@ export function RelRow({
   entities: readonly Entity[];
   qty?: Record<string, number>;
 }) {
-  return (
+  const locale = useLocale() as Locale;
+  const shared = sharedPrefix(entities.map((entity) => localize(entity.name, locale)));
+  const grid = (
     <ul className="rel-grid">
-      {entities.map((entity) => (
+      {entities.map((entity, index) => (
         <li key={entity.id} className="min-w-0">
-          <RelTile entity={entity} qty={qty?.[entity.id]} />
+          <RelTile entity={entity} qty={qty?.[entity.id]} name={shared?.names[index]} />
         </li>
       ))}
     </ul>
+  );
+  if (!shared) return grid;
+  return (
+    <div className="flex flex-col gap-2">
+      <p className="flex items-baseline gap-1.5 font-display text-small font-extrabold text-ink">
+        {shared.label}
+        <span className="text-fine text-muted tabular-nums">{entities.length}</span>
+      </p>
+      {grid}
+    </div>
   );
 }
 
@@ -523,22 +580,29 @@ export function PrevNext({ prev, next }: { prev?: Entity | null; next?: Entity |
   const s = useDetailStrings();
   if (!prev && !next) return null;
   const item =
-    "flex min-h-11 min-w-0 items-center gap-2 rounded-full border-2 border-line bg-chip px-3.5 text-small transition-colors duration-150 hover:border-line-strong";
+    "flex min-h-14 min-w-0 items-center gap-3 rounded-ctl border-2 border-line bg-chip px-3.5 py-2 text-small transition-colors duration-150 hover:border-line-strong sm:min-h-11 sm:gap-2 sm:rounded-full sm:py-0";
+  const words = "flex min-w-0 flex-col sm:flex-row sm:items-baseline sm:gap-2";
   return (
-    <nav aria-label={s.pager} className="mt-8 grid grid-cols-2 gap-2.5">
-      {prev ? (
+    <nav aria-label={s.pager} className="mt-8 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+      {prev && (
         <Link href={entityHref(prev)} rel="prev" className={item}>
           <Icon name="arrow" className="size-4 shrink-0 rotate-180" />
-          <span className="hidden text-muted sm:inline">{s.previous}</span>
-          <span className="truncate font-extrabold">{localize(prev.name, locale)}</span>
+          <span className={words}>
+            <span className="text-fine text-muted sm:text-small">{s.previous}</span>
+            <span className="line-clamp-2 font-extrabold sm:line-clamp-1">{localize(prev.name, locale)}</span>
+          </span>
         </Link>
-      ) : (
-        <span />
       )}
       {next && (
-        <Link href={entityHref(next)} rel="next" className={cn(item, "justify-end")}>
-          <span className="hidden text-muted sm:inline">{s.next}</span>
-          <span className="truncate font-extrabold">{localize(next.name, locale)}</span>
+        <Link
+          href={entityHref(next)}
+          rel="next"
+          className={cn(item, "justify-end text-right", !prev && "sm:col-start-2")}
+        >
+          <span className={cn(words, "items-end sm:justify-end")}>
+            <span className="text-fine text-muted sm:text-small">{s.next}</span>
+            <span className="line-clamp-2 font-extrabold sm:line-clamp-1">{localize(next.name, locale)}</span>
+          </span>
           <Icon name="arrow" className="size-4 shrink-0" />
         </Link>
       )}

@@ -193,3 +193,22 @@ export function daysFor(luca: number, perDay: number | null): number | null {
   if (perDay === null || perDay <= 0) return null;
   return Math.ceil(luca / perDay);
 }
+
+export function joinOptionNames(names: readonly string[], either: string): string {
+  const unique = [...new Set(names)];
+  if (unique.length < 2) return unique.join(either);
+  const prefix = /^.+?[:：]\s*/.exec(unique[0])?.[0];
+  const sharedPrefix = prefix && unique.every((name) => name.startsWith(prefix) && name.length > prefix.length);
+  const bodies = sharedPrefix ? unique.map((name) => name.slice(prefix.length)) : unique;
+  const words = bodies.map((body) => body.split(" "));
+  let tail = 0;
+  while (
+    words.every((parts) => parts.length - tail > 1) &&
+    words.every((parts) => parts[parts.length - 1 - tail] === words[0][words[0].length - 1 - tail])
+  ) {
+    tail += 1;
+  }
+  const suffix = tail > 0 ? ` ${words[0].slice(words[0].length - tail).join(" ")}` : "";
+  const heads = words.map((parts) => parts.slice(0, parts.length - tail).join(" "));
+  return `${sharedPrefix ? prefix : ""}${heads.join(either)}${suffix}`;
+}

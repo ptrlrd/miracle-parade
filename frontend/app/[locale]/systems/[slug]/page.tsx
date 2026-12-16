@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getFormatter, getLocale, getTranslations } from "next-intl/server";
-import { BookOpen, Database, Table2, Wrench } from "lucide-react";
+import { getLocale, getTranslations } from "next-intl/server";
+import { getSiteFormatter } from "@/i18n/server-format";
 import { DataTableCard } from "@/app/components/data/DataTableCard";
 import { GuideCard } from "@/app/components/guides/GuideCard";
 import { PageData } from "@/app/components/server/PageData";
 import { Icon } from "@/app/components/shell/icons";
 import { ToolCard } from "@/app/components/tools/ToolCard";
-import { buttonClasses, LeafHeading, SectionMark, TONE_CLASS } from "@/app/components/ui";
+import { buttonClasses, LeafHeading, TONE_CLASS } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { getEntity, listGuides } from "@/lib/api";
-import { listDataTables } from "@/lib/data-tables";
+import { isRetitled, listDataTables } from "@/lib/data-tables";
 import { localize } from "@/lib/localize";
 import { pageMetadata } from "@/lib/seo";
 import {
@@ -23,6 +23,7 @@ import {
   type SectionLink,
 } from "@/lib/systems";
 import { toolLink } from "@/lib/tool-links";
+import { TitleMark } from "@/app/components/icons/ArtMark";
 
 type Props = PageProps<"/[locale]/systems/[slug]">;
 
@@ -55,7 +56,7 @@ export default async function SystemPage({ params }: Props) {
   const [locale, t, format, allTables, allGuides] = await Promise.all([
     getLocale() as Promise<Locale>,
     getTranslations(),
-    getFormatter(),
+    getSiteFormatter(),
     loadedOrNone(listDataTables),
     loadedOrNone(listGuides),
   ]);
@@ -90,10 +91,10 @@ export default async function SystemPage({ params }: Props) {
             </Link>
           </p>
           <div className="mt-1 flex items-center gap-2.5">
-            <SectionMark tone={system.tone} icon={system.icon} className="size-8 sm:size-9" />
+            <TitleMark name={system.art} />
             <h1>{t(`systems.items.${system.slug}.name`)}</h1>
           </div>
-          <p className="mt-2 max-w-[68ch] text-small sm:text-base">
+          <p className="mt-2 max-w-measure text-small sm:text-base">
             {t(`systems.items.${system.slug}.body`)}
           </p>
         </header>
@@ -104,7 +105,6 @@ export default async function SystemPage({ params }: Props) {
               id="system-guides"
               title={t("systems.guides")}
               tone={system.tone}
-              icon={BookOpen}
               variant="article"
               count={guides.length}
             />
@@ -133,7 +133,6 @@ export default async function SystemPage({ params }: Props) {
               id="system-tools"
               title={t("systems.tools")}
               tone={system.tone}
-              icon={Wrench}
               variant="article"
               count={tools.length}
             />
@@ -157,7 +156,6 @@ export default async function SystemPage({ params }: Props) {
               id="system-sections"
               title={t("systems.sections")}
               tone={system.tone}
-              icon={Database}
               variant="article"
             />
             <ul className="flex flex-wrap gap-2">
@@ -179,7 +177,6 @@ export default async function SystemPage({ params }: Props) {
               id="system-tables"
               title={t("systems.tables")}
               tone={system.tone}
-              icon={Table2}
               variant="article"
               count={tables.length}
             />
@@ -190,6 +187,7 @@ export default async function SystemPage({ params }: Props) {
                     table={table}
                     locale={locale}
                     rows={t("data.rows", { count: table.rows })}
+                    title={isRetitled(table.key) ? t(`data.tableTitle.${table.key}`) : undefined}
                   />
                 </li>
               ))}

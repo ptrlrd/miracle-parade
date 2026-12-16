@@ -1,0 +1,190 @@
+import { Suspense } from "react";
+import type { Metadata } from "next";
+import { getLocale, getTranslations } from "next-intl/server";
+import { Search } from "lucide-react";
+import { TitleMark } from "@/app/components/icons/ArtMark";
+import { SectionArt } from "@/app/components/shell/SectionArt";
+import { Button, IconTile, LeafHeading } from "@/app/components/ui";
+import type { Locale } from "@/i18n/locales";
+import { Link } from "@/i18n/navigation";
+import { search, searchData, type DataHit } from "@/lib/api";
+import { KIND_SEGMENT, kindHref } from "@/lib/entity-links";
+
+const MAX_QUERY = 80;
+const PER_GROUP = 20;
+
+type Props = { searchParams: Promise<{ q?: string | string[] }> };
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations();
+  return { title: t("nav.search"), robots: { index: false, follow: true } };
+}
+
+function queryOf(value: string | string[] | undefined): string {
+  return (Array.isArray(value) ? value[0] : (value ?? "")).trim().slice(0, MAX_QUERY);
+}
+
+function SearchForm({ query, label, submit }: { query: string; label: string; submit: string }) {
+  return (
+    <form role="search" method="get" className="mt-4 flex max-w-xl gap-2">
+      <label className="relative min-w-0 flex-1">
+        <span className="sr-only">{label}</span>
+        <Search
+          aria-hidden
+          className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted"
+          strokeWidth={2.4}
+        />
+        <input
+          type="search"
+          name="q"
+          defaultValue={query}
+          maxLength={MAX_QUERY}
+          enterKeyHint="search"
+          autoComplete="off"
+          className="h-11 w-full min-w-0 rounded-full border-2 border-line bg-paper pr-4 pl-10 text-base text-ink transition-colors duration-150 placeholder:text-muted hover:border-line-strong"
+        />
+      </label>
+      <Button type="submit">{submit}</Button>
+    </form>
+  );
+}
+
+function dataTables(hits: DataHit[]): { key: string; title: string; hits: DataHit[] }[] {
+  const tables = new Map<string, { key: string; title: string; hits: DataHit[] }>();
+  for (const hit of hits) {
+    const [title] = hit.description.split(" · ");
+    const known = tables.get(hit.key) ?? { key: hit.key, title: title || hit.key, hits: [] };
+    known.hits.push(hit);
+    tables.set(hit.key, known);
+  }
+  return [...tables.values()];
+}
+
+async function Results({ searchParams }: Props) {
+  const query = queryOf((await searchParams).q);
+  const [t, locale] = await Promise.all([getTranslations(), getLocale() as Promise<Locale>]);
+  const form = <SearchForm query={query} label={t("nav.search")} submit={t("shell.searchSubmit")} />;
+  if (!query) {
+    return (
+      <>
+        {form}
+        <p className="mt-6 text-muted">{t("shell.searchPageEmpty")}</p>
+      </>
+    );
+  }
+  const [groups, data] = await Promise.all([
+    search(query, locale, { perGroup: PER_GROUP }).catch(() => null),
+    searchData(query, locale).catch(() => [] as DataHit[]),
+  ]);
+  if (!groups) {
+    return (
+      <>
+        {form}
+        <p role="alert" className="mt-6 font-bold">
+          {t("shell.searchError")}
+        </p>
+      </>
+    );
+  }
+  const tables = dataTables(data);
+  const total = groups.reduce((sum, group) => sum + group.results.length, 0) + data.length;
+  return (
+    <>
+      {form}
+      <p aria-live="polite" className="mt-3 text-small text-muted">
+        {t("shell.searchPageCount", { count: total, query })}
+      </p>
+      {total === 0 && (
+        <div className="mt-6 rounded-ctl bg-note px-3.5 py-3">
+          <p className="font-bold">
+            {t("shell.searchNoResults")} “{query}”
+          </p>
+          <p className="mt-1 text-small">{t("shell.searchNoResultsHint")}</p>
+        </div>
+      )}
+      {groups.map((group) => (
+        <section key={group.kind} aria-labelledby={`search-${group.kind}`} className="mt-8">
+          <LeafHeading
+            id={`search-${group.kind}`}
+            title={t(`kindsPlural.${group.kind}`)}
+            tone={KIND_SEGMENT[group.kind]}
+            variant="article"
+            count={group.results.length}
+          />
+          <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {group.results.map((result) => (
+              <li key={result.id} className="min-w-0">
+                <Link
+                  href={result.href}
+                  className="flex h-full min-h-14 items-center gap-3 rounded-ctl bg-panel p-2 pr-3 text-ink transition-colors duration-150 hover:bg-panel-edge"
+                >
+                  <IconTile entity={result.art} size="md" label={result.name} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block leading-tight font-extrabold break-words">{result.name}</span>
+                    {result.description && (
+                      <span className="mt-0.5 line-clamp-2 text-fine text-muted">{result.description}</span>
+                    )}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          {group.results.length >= PER_GROUP && (
+            <Link
+              href={`${kindHref(group.kind)}?q=${encodeURIComponent(query)}`}
+              className="link mt-2 inline-flex min-h-11 items-center"
+            >
+              {t("shell.searchMoreIn", { section: t(`kindsPlural.${group.kind}`), query })}
+            </Link>
+          )}
+        </section>
+      ))}
+      {tables.length > 0 && (
+        <section aria-labelledby="search-data" className="mt-8">
+          <LeafHeading id="search-data" title={t("nav.data")} tone="items" variant="article" count={data.length} />
+          <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {tables.map((table) => (
+              <li key={table.key} className="min-w-0">
+                <Link
+                  href={table.hits.every((hit) => hit.href === table.hits[0].href) ? table.hits[0].href : `/data/${table.key}`}
+                  className="flex h-full min-h-14 items-center gap-3 rounded-ctl bg-panel p-2 pr-3 text-ink transition-colors duration-150 hover:bg-panel-edge"
+                >
+                  <SectionArt section="data" className="size-10 rounded-[0.875rem]" />
+                  <span className="min-w-0 flex-1">
+                    <span className="block leading-tight font-extrabold break-words">
+                      {table.title}{" "}
+                      <span className="font-bold text-muted">({t("shell.searchMatches", { count: table.hits.length })})</span>
+                    </span>
+                    <span className="mt-0.5 line-clamp-2 text-fine text-muted">
+                      {table.hits.map((hit) => hit.name).join(", ")}
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </>
+  );
+}
+
+export default async function SearchPage(props: Props) {
+  const t = await getTranslations();
+  return (
+    <div className="container-page pt-5 sm:pt-8">
+      <div className="sheet p-4 sm:p-[1.625rem]">
+        <header className="max-w-measure">
+          <div className="flex items-center gap-2.5">
+            <TitleMark name="finder" />
+            <h1>{t("nav.search")}</h1>
+          </div>
+          <p className="mt-3 text-lead">{t("shell.searchPageLead")}</p>
+        </header>
+        <Suspense fallback={<div className="mt-4 h-11 max-w-xl rounded-full bg-panel motion-safe:animate-pulse" aria-hidden />}>
+          <Results {...props} />
+        </Suspense>
+      </div>
+    </div>
+  );
+}

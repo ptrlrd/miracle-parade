@@ -1,14 +1,26 @@
 "use client";
 
 import { useEffect, useId, useState, type FormEvent } from "react";
-import { useFormatter, useTranslations } from "next-intl";
-import { Check, Copy, ExternalLink } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
+import { ExternalLink } from "lucide-react";
 import { useAccount } from "@/app/components/account/account-store";
 import { readPlayer } from "@/app/components/account/player-store";
 import { Notice } from "@/app/components/contribute/shared";
-import { ConfirmButton, copyText } from "@/app/components/tools/FriendBoard";
-import { Segmented } from "@/app/components/tools/MarketParts";
-import { Button, Select, Status, Tag, TextInput, buttonClasses } from "@/app/components/ui";
+import { ConfirmButton } from "@/app/components/tools/FriendBoard";
+import { Segmented } from "@/app/components/ui/Segmented";
+import {
+  Button,
+  CopyText,
+  EmptyState,
+  LeafHeading,
+  Select,
+  Status,
+  Tag,
+  TextInput,
+  buttonClasses,
+} from "@/app/components/ui";
+import { BoardRules } from "@/app/components/tools/BoardRules";
 import { cn } from "@/lib/cn";
 import {
   EMPTY_POST,
@@ -29,7 +41,6 @@ import {
 } from "@/lib/editor-api";
 import { FRIEND_NOTE_MAX, FRIEND_SERVERS, textLength, tidyText } from "@/lib/friend-card";
 
-const COPIED_MS = 2000;
 const PATH = "/tools/code-board";
 
 type OwnPosts = Record<PostKind, OwnCommunityPost | null>;
@@ -52,7 +63,7 @@ interface FormNotice {
 }
 
 function useDay(): (date: string) => string {
-  const format = useFormatter();
+  const format = useSiteFormatter();
   return (date) =>
     format.dateTime(new Date(`${date}T00:00:00Z`), {
       month: "short",
@@ -67,33 +78,7 @@ function today(): string {
 
 function CopyPostCode({ code }: { code: string }) {
   const t = useTranslations("codeBoard");
-  const fb = useTranslations("friendBoard");
-  const [copied, setCopied] = useState(false);
-
-  async function copy() {
-    const done = await copyText(code);
-    setCopied(done);
-    if (done) window.setTimeout(() => setCopied(false), COPIED_MS);
-  }
-
-  return (
-    <button
-      type="button"
-      onClick={copy}
-      aria-label={t("copy", { code })}
-      className={cn(buttonClasses({ variant: "secondary", size: "sm" }), "min-h-11 max-w-full")}
-    >
-      {copied ? (
-        <Check aria-hidden className="size-4 flex-none" strokeWidth={3} />
-      ) : (
-        <Copy aria-hidden className="size-4 flex-none" strokeWidth={2.6} />
-      )}
-      <span className="min-w-0 truncate tracking-wide tabular-nums">{code}</span>
-      <span role="status" className={copied ? "text-fine" : "sr-only"}>
-        {copied ? fb("copied") : ""}
-      </span>
-    </button>
-  );
+  return <CopyText text={code} label={t("copy", { code })} />;
 }
 
 function startDraft(kind: PostKind, post: OwnCommunityPost | null): PostDraft {
@@ -358,6 +343,7 @@ export function CodeBoard() {
   const posts = loaded?.posts ?? null;
   const shown = posts && loaded?.query.kind === kind ? posts : null;
   const filtered = kind === "team" && Boolean(query.server);
+  const bare = Boolean(shown && shown.length === 0 && !filtered);
 
   async function removePost(postId: string) {
     try {
@@ -374,18 +360,10 @@ export function CodeBoard() {
 
   return (
     <div className="flex flex-col gap-5">
-      <section aria-labelledby={`${uid}-rules`} className="rounded-ctl bg-note px-3.5 py-3">
-        <h2 id={`${uid}-rules`} className="text-lead">
-          {fb("rulesTitle")}
-        </h2>
-        <ul className="mt-1.5 flex list-disc flex-col gap-1 pl-5 text-small">
-          <li>{t("rules.one")}</li>
-          <li>{t("rules.expires")}</li>
-          <li>{t("rules.links")}</li>
-          <li>{fb("rules.kind")}</li>
-          <li>{t("rules.shown")}</li>
-        </ul>
-      </section>
+      <BoardRules
+        title={fb("rulesTitle")}
+        rules={[t("rules.one"), t("rules.expires"), t("rules.links"), t("rules.kind"), t("rules.shown")]}
+      />
 
       <Segmented
         legend={t("kindLabel")}
@@ -396,45 +374,20 @@ export function CodeBoard() {
         className="sm:max-w-[34rem]"
       />
 
-      <section aria-labelledby={`${uid}-yours`} className="panel flex flex-col gap-3">
-        <h2 id={`${uid}-yours`}>{t(`yours.${kind}`)}</h2>
-        {(account.status === "idle" || account.status === "loading" || (userId && !mine)) && (
-          <p role="status" className="text-small text-muted">
-            {fb("checking")}
-          </p>
-        )}
-        {account.status === "unavailable" && <p className="text-small">{fb("unavailable")}</p>}
-        {account.status === "signedOut" && (
-          <div className="flex flex-col items-start gap-2.5">
-            <p className="max-w-[60ch] text-small">{t("signInLead")}</p>
-            <a href={signInHref(PATH)} className={buttonClasses()}>
-              {fb("signIn")}
-            </a>
-          </div>
-        )}
-        {userId && mine && (
-          <OwnPostForm
-            key={`${userId}:${kind}`}
-            kind={kind}
-            post={mine.posts[kind]}
-            onChanged={(post) => {
-              setOwn({ userId, posts: { ...mine.posts, [kind]: post } });
-              reload();
-            }}
-          />
-        )}
-      </section>
-
       <section aria-labelledby={`${uid}-board`} className="flex flex-col gap-3">
-        <div className="flex flex-wrap items-baseline gap-x-2.5">
-          <h2 id={`${uid}-board`}>{t(`kinds.${kind}`)}</h2>
-          {shown && (
-            <span className="text-fine font-bold text-muted tabular-nums">
-              {t("count", { count: shown.length })}
-            </span>
-          )}
-        </div>
-        {kind === "team" && (
+        <LeafHeading
+          id={`${uid}-board`}
+          title={t(`kinds.${kind}`)}
+          tone="neighbors"
+          count={shown?.length}
+          className="mb-0"
+          action={
+            <a href={`#${uid}-yours`} className="link inline-flex min-h-11 items-center font-bold">
+              {t(`yours.${kind}`)}
+            </a>
+          }
+        />
+        {kind === "team" && !bare && (
           <label className="flex min-w-0 flex-col gap-1 text-fine font-bold sm:max-w-[15rem]">
             {fb("filterServer")}
             <Select
@@ -468,7 +421,30 @@ export function CodeBoard() {
           </div>
         )}
         {shown && shown.length === 0 && (
-          <p className="text-small text-muted">{filtered ? t("emptyFiltered") : t("empty")}</p>
+          <EmptyState
+            mark="megaphone"
+            action={
+              filtered ? (
+                <Button
+                  variant="secondary"
+                  size="compact"
+                  onClick={() => setQuery({ kind, server: "" })}
+                >
+                  {fb("showAll")}
+                </Button>
+              ) : account.status === "signedOut" ? (
+                <a href={signInHref(PATH)} className={buttonClasses({ size: "compact" })}>
+                  {fb("signIn")}
+                </a>
+              ) : (
+                <a href={`#${uid}-yours`} className={buttonClasses({ size: "compact" })}>
+                  {t("post")}
+                </a>
+              )
+            }
+          >
+            {filtered ? t("emptyFiltered") : t("empty")}
+          </EmptyState>
         )}
         {shown && shown.length > 0 && (
           <ul
@@ -528,6 +504,39 @@ export function CodeBoard() {
         )}
         {shown && loaded && shown.length >= loaded.limit && loaded.limit > 0 && (
           <p className="text-fine text-muted">{t("capped", { count: loaded.limit })}</p>
+        )}
+      </section>
+
+      <section
+        id={`${uid}-yours`}
+        aria-labelledby={`${uid}-yours-title`}
+        className="panel flex scroll-mt-[calc(var(--spacing-header)+1rem)] flex-col gap-3"
+      >
+        <h2 id={`${uid}-yours-title`}>{t(`yours.${kind}`)}</h2>
+        {(account.status === "idle" || account.status === "loading" || (userId && !mine)) && (
+          <p role="status" className="text-small text-muted">
+            {fb("checking")}
+          </p>
+        )}
+        {account.status === "unavailable" && <p className="text-small">{fb("unavailable")}</p>}
+        {account.status === "signedOut" && (
+          <div className="flex flex-col items-start gap-2.5">
+            <p className="max-w-measure text-small">{t("signInLead")}</p>
+            <a href={signInHref(PATH)} className={buttonClasses()}>
+              {fb("signIn")}
+            </a>
+          </div>
+        )}
+        {userId && mine && (
+          <OwnPostForm
+            key={`${userId}:${kind}`}
+            kind={kind}
+            post={mine.posts[kind]}
+            onChanged={(post) => {
+              setOwn({ userId, posts: { ...mine.posts, [kind]: post } });
+              reload();
+            }}
+          />
         )}
       </section>
     </div>

@@ -1,14 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { Button } from "@/app/components/ui";
 import { editorApi, type ReportedCode } from "@/lib/editor-api";
 
 export function CodeReportsPanel() {
   const t = useTranslations("account.codeReports");
   const a = useTranslations("account.admin");
-  const format = useFormatter();
+  const format = useSiteFormatter();
   const [attempt, setAttempt] = useState(0);
   const [loaded, setLoaded] = useState<{
     attempt: number;

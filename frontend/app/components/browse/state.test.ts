@@ -8,6 +8,7 @@ import {
   parseHour,
   parseState,
   resolveHour,
+  secondaryFilterCount,
   serializeState,
   setHour,
   toggleFacet,
@@ -19,6 +20,7 @@ const config: BrowseConfig = {
   segment: "gallery",
   noun: "entries",
   searchPlaceholder: "",
+  primary: ["type"],
   facets: [
     {
       key: "type",
@@ -180,6 +182,17 @@ describe("found filter", () => {
     expect(result.counts.found).toBeUndefined();
     expect(clearFilters(state).found).toBe("all");
     expect(serializeState(state, config)).toBe("found=yes");
+  });
+});
+
+describe("filters behind More filters", () => {
+  it("counts picks outside the primary facets, including the hour", () => {
+    let state = toggleFacet(defaultState(config), "type", "fish");
+    expect(secondaryFilterCount(state, config)).toBe(0);
+    state = toggleFacet(state, "season", "winter");
+    state = toggleFound(state, "yes");
+    expect(secondaryFilterCount(state, config)).toBe(1);
+    expect(secondaryFilterCount(setHour(state, 6), config)).toBe(2);
   });
 });
 

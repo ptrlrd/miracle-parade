@@ -103,6 +103,15 @@ export function activeFilterCount(state: BrowseState): number {
   );
 }
 
+export function secondaryFilterCount(state: BrowseState, config: BrowseConfig): number {
+  return (
+    config.facets
+      .filter((facet) => !config.primary.includes(facet.key))
+      .reduce((sum, facet) => sum + (state.facets[facet.key]?.length ?? 0), 0) +
+    (state.hour === null ? 0 : 1)
+  );
+}
+
 export function hasFilters(state: BrowseState): boolean {
   return state.q.trim() !== "" || activeFilterCount(state) > 0;
 }

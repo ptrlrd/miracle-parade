@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { faqPageData, guideImageSrc, headingId, splitFaq, splitSections, tableOfContents } from "./markdown";
+import { faqPageData, guideImageSrc, headingId, splitFaq, splitQa, splitSections, tableOfContents } from "./markdown";
 
 describe("markdown helpers", () => {
   it("shows only guide pictures hosted on our own CDN", () => {
@@ -142,5 +142,18 @@ describe("markdown helpers", () => {
         },
       ],
     });
+  });
+
+  it("folds a long run of questions into sections of answers", () => {
+    const questions = Array.from({ length: 12 }, (_, at) => `### Question ${at + 1}?\n\nAnswer ${at + 1}.`);
+    const text = ["Intro line.", "", "## Basics", "", "Start here.", "", ...questions.slice(0, 6), "## Farming", "", ...questions.slice(6)].join("\n");
+    const split = splitQa(text);
+    expect(split?.before).toBe("Intro line.");
+    expect(split?.sections.map((section) => [section.title, section.intro, section.items.length])).toEqual([
+      ["Basics", "Start here.", 6],
+      ["Farming", "", 6],
+    ]);
+    expect(split?.sections[0].items[0]).toEqual({ question: "Question 1?", answer: "Answer 1." });
+    expect(splitQa(questions.slice(0, 3).join("\n"))).toBeNull();
   });
 });

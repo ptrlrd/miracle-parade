@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { ArrowLeftRight } from "lucide-react";
 import { PageData } from "@/app/components/server/PageData";
 import { TradeBoard } from "@/app/components/tools/TradeBoard";
-import { SectionMark } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
+import { TitleMark } from "@/app/components/icons/ArtMark";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("tradeBoard");
@@ -32,10 +31,10 @@ export default async function TradeBoardPage() {
             </Link>
           </p>
           <div className="mt-1 flex items-center gap-2.5">
-            <SectionMark tone="neighbors" icon={ArrowLeftRight} className="size-8 sm:size-9" />
+            <TitleMark name="trade" />
             <h1>{t("tradeBoard.title")}</h1>
           </div>
-          <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("tradeBoard.lead")}</p>
+          <p className="mt-2 max-w-measure text-small sm:text-base">{t("tradeBoard.lead")}</p>
           <p className="mt-1 text-small">
             <Link href="/market" className="link">
               {t("tradeBoard.toMarket")}

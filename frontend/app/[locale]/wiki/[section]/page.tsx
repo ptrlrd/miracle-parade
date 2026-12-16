@@ -1,7 +1,8 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { getSiteFormatter } from "@/i18n/server-format";
 import { PageList } from "@/app/components/wiki/PageList";
 import { buttonClasses, Tag } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
@@ -43,7 +44,7 @@ async function Section({ params }: Props) {
   if (pages.length === 0) notFound();
   const [t, format, locale, name] = await Promise.all([
     getTranslations(),
-    getFormatter(),
+    getSiteFormatter(),
     getLocale() as Promise<Locale>,
     sectionNameFor(section, pages[0].section),
   ]);
@@ -55,7 +56,7 @@ async function Section({ params }: Props) {
         </Link>
       </p>
       <header className="mt-2 flex flex-wrap items-end justify-between gap-4">
-        <div className="max-w-[68ch]">
+        <div className="max-w-measure">
           <h1 className="break-words">{name}</h1>
           <p className="mt-3 text-lead">{t("wiki.sectionLead", { section: name })}</p>
         </div>

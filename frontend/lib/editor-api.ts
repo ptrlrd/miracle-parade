@@ -24,6 +24,8 @@ export interface Me {
   user: {
     id: string;
     username: string;
+    discordId?: string;
+    avatar?: string | null;
     role: Role;
     isBot: boolean;
   };

@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import { Check, Copy, type LucideIcon } from "lucide-react";
+import { Check, Copy } from "lucide-react";
 import { ConfirmButton, copyText } from "@/app/components/tools/FriendBoard";
 import { ReportButton, ReportForm } from "@/app/components/tools/MarketReport";
 import { Status } from "@/app/components/ui";
@@ -10,67 +10,6 @@ import { cn } from "@/lib/cn";
 import { meterPosition } from "@/lib/market-board";
 
 const COPIED_MS = 2000;
-
-export interface SegmentOption<T extends string> {
-  value: T;
-  label: string;
-  name?: string;
-  icon?: LucideIcon;
-}
-
-export function Segmented<T extends string>({
-  legend,
-  name,
-  options,
-  value,
-  onChange,
-  className,
-}: {
-  legend: string;
-  name: string;
-  options: readonly SegmentOption<T>[];
-  value: T;
-  onChange: (value: T) => void;
-  className?: string;
-}) {
-  return (
-    <fieldset
-      className={cn(
-        "grid min-w-0 auto-cols-fr grid-flow-col gap-1 rounded-[1.125rem] border-2 border-line bg-chip p-1",
-        className,
-      )}
-    >
-      <legend className="sr-only">{legend}</legend>
-      {options.map((option) => {
-        const Icon = option.icon;
-        return (
-          <label
-            key={option.value}
-            title={option.name}
-            className={cn(
-              "flex min-h-11 min-w-0 cursor-pointer items-center justify-center gap-1.5 rounded-[0.75rem] px-1.5 py-1 text-center font-display text-small leading-[1.1] font-extrabold text-ink transition-colors duration-150",
-              "has-[:checked]:bg-action has-[:checked]:text-action-ink",
-              "has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus",
-            )}
-          >
-            <input
-              type="radio"
-              name={name}
-              value={option.value}
-              checked={value === option.value}
-              onChange={() => onChange(option.value)}
-              aria-label={option.name}
-              autoComplete="off"
-              className="sr-only"
-            />
-            {Icon && <Icon aria-hidden className="size-4 flex-none" strokeWidth={2.6} />}
-            <span className="min-w-0 break-words">{option.label}</span>
-          </label>
-        );
-      })}
-    </fieldset>
-  );
-}
 
 export function RangeMeter({ price, min, max }: { price: number; min: number; max: number }) {
   const at = meterPosition(price, min, max) * 100;
@@ -100,6 +39,9 @@ export function PriceFrom({
   className?: string;
 }) {
   const t = useTranslations("marketBoard.board");
+  if (best === null && usual === null) {
+    return <span className={cn("text-muted", className)}>{t("noPrice")}</span>;
+  }
   return (
     <span className={cn("flex flex-wrap items-baseline gap-x-1.5 tabular-nums", className)}>
       {best !== null && <b className="font-extrabold text-ink">{t("from", { price: money(best) })}</b>}
@@ -175,28 +117,32 @@ export function StarCodeRow({
       <span role="status" aria-live="polite" className="sr-only">
         {copied ? fb("copied") : ""}
       </span>
-      <span className="flex min-h-11 flex-wrap items-center gap-x-2 gap-y-0.5 pl-1 text-fine text-muted">
-        {price}
-        {offer.name && <span className="font-bold break-words text-ink">{offer.name}</span>}
-        <span>{age}</span>
-        {mine && <Status kind="added">{fb("mine")}</Status>}
-        {admin && (
-          <ConfirmButton
-            danger
-            label={fb("remove")}
-            confirmLabel={fb("removeYes")}
-            cancelLabel={fb("keep")}
-            onConfirm={() => onRemove(offer.listingId)}
-          />
-        )}
-        {!mine && (
-          <ReportButton
-            listingId={offer.listingId}
-            controls={`report-${offer.listingId}`}
-            open={reporting}
-            onToggle={() => setReporting(!reporting)}
-          />
-        )}
+      <span className="grid min-h-11 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2 pl-1 text-fine text-muted">
+        <span className="whitespace-nowrap">{price}</span>
+        <span className="min-w-0 truncate font-bold text-ink" title={offer.name || undefined}>
+          {offer.name}
+        </span>
+        <span className="flex items-center gap-2 whitespace-nowrap">
+          <span>{age}</span>
+          {mine && <Status kind="added">{fb("mine")}</Status>}
+          {admin && (
+            <ConfirmButton
+              danger
+              label={fb("remove")}
+              confirmLabel={fb("removeYes")}
+              cancelLabel={fb("keep")}
+              onConfirm={() => onRemove(offer.listingId)}
+            />
+          )}
+          {!mine && (
+            <ReportButton
+              listingId={offer.listingId}
+              controls={`report-${offer.listingId}`}
+              open={reporting}
+              onToggle={() => setReporting(!reporting)}
+            />
+          )}
+        </span>
       </span>
       {reporting && (
         <ReportForm
@@ -213,7 +159,7 @@ export function GridSkeleton({ count = 6 }: { count?: number }) {
   return (
     <ul aria-hidden className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
       {Array.from({ length: count }, (_, at) => (
-        <li key={at} className="tile flex animate-pulse flex-col gap-2 p-2">
+        <li key={at} className="tile flex motion-safe:animate-pulse flex-col gap-2 p-2">
           <span className="aspect-square w-full rounded-ctl bg-panel-edge" />
           <span className="h-4 w-4/5 rounded-full bg-panel-edge" />
           <span className="h-3.5 w-1/2 rounded-full bg-panel-edge" />
@@ -227,7 +173,7 @@ export function RowSkeleton({ count = 3 }: { count?: number }) {
   return (
     <ul aria-hidden className="grid gap-2.5 lg:grid-cols-3">
       {Array.from({ length: count }, (_, at) => (
-        <li key={at} className="tile flex animate-pulse items-center gap-3 p-3">
+        <li key={at} className="tile flex motion-safe:animate-pulse items-center gap-3 p-3">
           <span className="size-12 flex-none rounded-[0.875rem] bg-panel-edge" />
           <span className="flex flex-1 flex-col gap-2">
             <span className="h-4 w-2/3 rounded-full bg-panel-edge" />

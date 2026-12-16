@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Flower2 } from "lucide-react";
 import {
   FlowerBreeder,
   type FlowerSpeciesView,
 } from "@/app/components/tools/FlowerBreeder";
-import { LeafHeading, SectionMark } from "@/app/components/ui";
+import { LeafHeading } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { resolveRefs } from "@/lib/api";
@@ -18,6 +17,7 @@ import { faqPageData } from "@/lib/markdown";
 import { jsonLd, pageMetadata } from "@/lib/seo";
 import { ENTITY_KINDS, type Entity, type EntityKind, type EntityRef } from "@/types/game-data";
 import { PageData } from "@/app/components/server/PageData";
+import { TitleMark } from "@/app/components/icons/ArtMark";
 
 const HOW = ["same", "plant", "water", "helper", "bud", "revert"] as const;
 const QUESTIONS = ["random", "limit", "pairs", "odds"] as const;
@@ -101,10 +101,10 @@ export default async function FlowerBreedingPage() {
             </Link>
           </p>
           <div className="mt-1 flex items-center gap-2.5">
-            <SectionMark tone="action" icon={Flower2} className="size-8 sm:size-9" />
+            <TitleMark name="flower" />
             <h1>{t("flowers.title")}</h1>
           </div>
-          <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("flowers.lead")}</p>
+          <p className="mt-2 max-w-measure text-small sm:text-base">{t("flowers.lead")}</p>
         </header>
 
         {species.length > 0 ? (
@@ -114,27 +114,6 @@ export default async function FlowerBreedingPage() {
         )}
 
         <section aria-labelledby="how-breeding-works">
-          <LeafHeading
-            id="how-breeding-works"
-            title={t("flowers.howTitle")}
-            tone="starsea"
-            icon={Flower2}
-            variant="article"
-          />
-          <ul className="max-w-[68ch] list-disc space-y-1 pl-5">
-            {HOW.map((key) => (
-              <li key={key}>{t(`flowers.how.${key}`)}</li>
-            ))}
-          </ul>
-          <p className="mt-3 max-w-[68ch] text-small text-muted">
-            {t("flowers.credit")}{" "}
-            <Link href="/data/flower-breeding" className="link">
-              {t("flowers.fullTable")}
-            </Link>
-          </p>
-        </section>
-
-        <section aria-labelledby="breeding-questions">
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{
@@ -149,30 +128,32 @@ export default async function FlowerBreedingPage() {
             }}
           />
           <LeafHeading
-            id="breeding-questions"
-            title={t("flowers.faqTitle")}
-            tone="starsea"
-            icon={Flower2}
+            id="how-breeding-works"
+            title={t("flowers.howTitle")}
+            tone="action"
             variant="article"
           />
-          <ul className="grid max-w-[72ch] gap-2">
-            {QUESTIONS.map((key) => (
-              <li key={key}>
-                <details name="faq" className="panel group">
-                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 font-display text-subhead font-extrabold [&::-webkit-details-marker]:hidden">
-                    <span>{t(`flowers.faq.${key}.q`)}</span>
-                    <span
-                      aria-hidden
-                      className="shrink-0 text-muted transition-transform group-open:rotate-45 motion-reduce:transition-none"
-                    >
-                      +
-                    </span>
-                  </summary>
-                  <p className="mt-2 pb-1">{t(`flowers.faq.${key}.a`)}</p>
-                </details>
-              </li>
+          <ul className="max-w-measure list-disc space-y-1 pl-5">
+            {HOW.map((key) => (
+              <li key={key}>{t(`flowers.how.${key}`)}</li>
             ))}
           </ul>
+          <dl className="mt-5 grid gap-x-8 gap-y-4 lg:grid-cols-2">
+            {QUESTIONS.map((key) => (
+              <div key={key} className="max-w-measure">
+                <dt className="font-display text-base font-extrabold text-ink">
+                  {t(`flowers.faq.${key}.q`)}
+                </dt>
+                <dd className="mt-1 text-small">{t(`flowers.faq.${key}.a`)}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-5 max-w-measure text-small text-muted">
+            {t("flowers.credit")}{" "}
+            <Link href="/data/flower-breeding" className="link">
+              {t("flowers.fullTable")}
+            </Link>
+          </p>
         </section>
       </div>
     </div>

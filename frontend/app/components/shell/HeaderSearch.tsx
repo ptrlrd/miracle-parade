@@ -31,16 +31,16 @@ export default function HeaderSearch() {
   const known = hero !== undefined;
   const compact = hero === "shown";
 
+  const hidden = "pointer-events-none invisible min-w-0! max-w-0 opacity-0";
   const width = known
     ? compact
-      ? "max-w-[10.5rem]"
+      ? hidden
       : "max-w-[34rem]"
-    : "max-w-[34rem] [body:has([data-hero-search])_&]:max-w-[10.5rem]";
-  const shortLabel = known ? (compact ? "" : "hidden") : "hidden [body:has([data-hero-search])_&]:block";
-  const longLabel = known ? (compact ? "hidden" : "") : "[body:has([data-hero-search])_&]:hidden";
+    : "max-w-[34rem] [body:has([data-hero-search])_&]:pointer-events-none [body:has([data-hero-search])_&]:invisible [body:has([data-hero-search])_&]:min-w-0 [body:has([data-hero-search])_&]:max-w-0 [body:has([data-hero-search])_&]:opacity-0";
 
   return (
     <div
+      aria-hidden={compact || undefined}
       className={cn(
         "flex min-w-0 flex-1 px-2 max-md:hidden",
         hero === null ? "justify-center" : "justify-center [body:has([data-hero-search])_&]:justify-end",
@@ -49,10 +49,8 @@ export default function HeaderSearch() {
       <SearchTrigger
         variant="bar"
         large
-        shortClassName={shortLabel || undefined}
-        longClassName={longLabel || undefined}
         className={cn(
-          "flex w-full motion-safe:transition-[max-width] motion-safe:duration-300 motion-safe:ease-out",
+          "flex w-full motion-safe:transition-[max-width,opacity,visibility] motion-safe:duration-300 motion-safe:ease-out",
           width,
         )}
       />

@@ -11,6 +11,8 @@ import { Notice } from "@/app/components/contribute/shared";
 import {
   Button,
   IconTile,
+  LeafHeading,
+  SectionMark,
   Select,
   Status,
   TextInput,
@@ -152,19 +154,24 @@ function ShareView({ tags, edit }: { tags: BlueprintTags; edit: string | null })
     <div className="flex flex-col gap-5">
       <section aria-labelledby={`${uid}-rules`} className="rounded-ctl bg-note px-3.5 py-3">
         <h2 id={`${uid}-rules`} className="text-lead">
-          {fb("rulesTitle")}
+          {t("rulesTitle")}
         </h2>
         <ul className="mt-1.5 flex list-disc flex-col gap-1 pl-5 text-small">
           <li>{t("rules.own")}</li>
           <li>{fb("rules.links")}</li>
-          <li>{fb("rules.kind")}</li>
+          <li>{t("rules.kind")}</li>
           <li>{t("rules.reports")}</li>
           <li>{t("rules.shown")}</li>
         </ul>
       </section>
 
       <section aria-labelledby={`${uid}-form`} className="panel flex flex-col gap-3">
-        <h2 id={`${uid}-form`}>{edit ? t("editTitle") : t("share")}</h2>
+        <LeafHeading
+          id={`${uid}-form`}
+          title={account.status === "signedOut" || account.status === "unavailable" ? t("signInToShare") : edit ? t("editTitle") : t("detailsTitle")}
+          tone="furniture"
+          className="mb-0"
+        />
         {(account.status === "idle" || account.status === "loading" || (userId && !mine)) && (
           <p role="status" className="text-small text-muted">
             {fb("checking")}
@@ -173,7 +180,7 @@ function ShareView({ tags, edit }: { tags: BlueprintTags; edit: string | null })
         {account.status === "unavailable" && <p className="text-small">{t("unavailable")}</p>}
         {account.status === "signedOut" && (
           <div className="flex flex-col items-start gap-2.5">
-            <p className="max-w-[60ch] text-small">{t("signInLead")}</p>
+            <p className="max-w-measure text-small">{t("signInLead")}</p>
             <a href={signInHref(next)} className={buttonClasses()}>
               {fb("signIn")}
             </a>
@@ -208,8 +215,11 @@ function ShareView({ tags, edit }: { tags: BlueprintTags; edit: string | null })
 
       {userId && mine?.data && mine.data.blueprints.length > 0 && (
         <section aria-labelledby={`${uid}-yours`} className="flex flex-col gap-2.5">
-          <div className="flex flex-wrap items-baseline gap-x-2.5">
-            <h2 id={`${uid}-yours`}>{t("yours")}</h2>
+          <div className="flex flex-wrap items-center gap-x-2.5">
+            <SectionMark tone="furniture" className="size-[1.375rem]" />
+            <h2 id={`${uid}-yours`} className="text-headline">
+              {t("yours")}
+            </h2>
             <span className="text-fine font-bold text-muted tabular-nums">
               {t("yoursCount", { count: mine.data.blueprints.length, max: mine.data.max })}
             </span>

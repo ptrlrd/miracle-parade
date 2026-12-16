@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { UserPlus } from "lucide-react";
 import { PageData } from "@/app/components/server/PageData";
 import { FriendBoard } from "@/app/components/tools/FriendBoard";
-import { SectionMark } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
+import { TitleMark } from "@/app/components/icons/ArtMark";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("friendBoard");
@@ -32,10 +31,10 @@ export default async function FriendBoardPage() {
             </Link>
           </p>
           <div className="mt-1 flex items-center gap-2.5">
-            <SectionMark tone="neighbors" icon={UserPlus} className="size-8 sm:size-9" />
+            <TitleMark name="friend" />
             <h1>{t("friendBoard.title")}</h1>
           </div>
-          <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("friendBoard.lead")}</p>
+          <p className="mt-2 max-w-measure text-small sm:text-base">{t("friendBoard.lead")}</p>
           <p className="mt-1 text-small">
             <Link href="/tools/code-board" className="link">
               {t("codeBoard.fromFriends")}

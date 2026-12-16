@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-import { TreeDeciduous } from "lucide-react";
 import { PageData } from "@/app/components/server/PageData";
 import { LucaArborPlanner } from "@/app/components/tools/LucaArborPlanner";
-import { SectionMark } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { getArborData } from "@/lib/calculator-data";
 import { pageMetadata } from "@/lib/seo";
+import { TitleMark } from "@/app/components/icons/ArtMark";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("lucaArbor");
@@ -38,10 +37,10 @@ export default async function LucaArborPlannerPage() {
             </Link>
           </p>
           <div className="mt-1 flex items-center gap-2.5">
-            <SectionMark tone="gallery" icon={TreeDeciduous} className="size-8 sm:size-9" />
+            <TitleMark name="tree" />
             <h1>{t("lucaArbor.title")}</h1>
           </div>
-          <p className="mt-2 max-w-[68ch] text-small sm:text-base">{t("lucaArbor.lead")}</p>
+          <p className="mt-2 max-w-measure text-small sm:text-base">{t("lucaArbor.lead")}</p>
         </header>
         <LucaArborPlanner levels={levels} currency={currency} />
       </div>
