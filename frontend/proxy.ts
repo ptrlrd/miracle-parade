@@ -4,6 +4,7 @@ import { DEFAULT_LOCALE, isLocale } from "@/i18n/locales";
 import { hasCommunitySection, hasEntityPage, movedEntitySlug } from "@/lib/api";
 import { COMMUNITY_ROOT } from "@/lib/community";
 import { ROUTE_SEGMENTS, SECTION_PAGES } from "@/lib/entity-links";
+import { isPageRoute } from "@/lib/route-table";
 import { findSystem } from "@/lib/systems";
 
 const MISSING_PATH = "/not-found";
@@ -28,6 +29,9 @@ export async function proxy(req: NextRequest) {
   }
   const locale = isLocale(first) ? first : DEFAULT_LOCALE;
   const path = isLocale(first) ? pathname.slice(first.length + 1) || "/" : pathname;
+  if (path === MISSING_PATH && req.headers.get(REWRITTEN)) return NextResponse.next();
+
+  if (!isPageRoute(path)) return missing(req, locale);
 
   const npc = NPC_DETAIL.exec(path);
   if (npc) {
@@ -44,8 +48,7 @@ export async function proxy(req: NextRequest) {
       url.pathname = `${isLocale(first) ? `/${first}` : ""}/${detail[1]}/${moved}`;
       return NextResponse.redirect(url, 308);
     }
-    url.pathname = `/${locale}${MISSING_PATH}`;
-    return NextResponse.rewrite(url, rewritten(req));
+    return missing(req, locale);
   }
 
   const community = COMMUNITY.exec(path);
@@ -60,22 +63,42 @@ export async function proxy(req: NextRequest) {
         url.pathname = `${isLocale(first) ? `/${first}` : ""}${COMMUNITY_ROOT}/${moved}`;
         return NextResponse.redirect(url, 308);
       }
-      url.pathname = `/${locale}${MISSING_PATH}`;
-      return NextResponse.rewrite(url, rewritten(req));
+      return missing(req, locale);
     }
   }
 
   const system = SYSTEM.exec(path);
   if (system && !findSystem(safeDecode(system[1]))) {
-    const url = req.nextUrl.clone();
-    url.pathname = `/${locale}${MISSING_PATH}`;
-    return NextResponse.rewrite(url, rewritten(req));
+    return missing(req, locale);
   }
 
   if (isLocale(first)) return NextResponse.next();
   const url = req.nextUrl.clone();
   url.pathname = `/${DEFAULT_LOCALE}${pathname === "/" ? "" : pathname}`;
   return NextResponse.rewrite(url, rewritten(req));
+}
+
+async function missing(req: NextRequest, locale: string) {
+  const headers = new Headers({ [REWRITTEN]: "1" });
+  for (const name of ["user-agent", "accept-language", "cookie"]) {
+    const value = req.headers.get(name);
+    if (value) headers.set(name, value);
+  }
+  try {
+    const page = await fetch(`http://127.0.0.1:${process.env.PORT || "3000"}/${locale}${MISSING_PATH}`, {
+      headers,
+      cache: "no-store",
+    });
+    return new NextResponse(page.body, {
+      status: 404,
+      headers: {
+        "content-type": page.headers.get("content-type") ?? "text/html; charset=utf-8",
+        "cache-control": "public, max-age=60",
+      },
+    });
+  } catch {
+    return new NextResponse("Not found", { status: 404, headers: { "content-type": "text/plain; charset=utf-8" } });
+  }
 }
 
 function rewritten(req: NextRequest) {
