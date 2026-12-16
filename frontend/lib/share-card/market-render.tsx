@@ -149,6 +149,7 @@ function Field({
   spacing,
   lines = 1,
   last,
+  nowrap,
 }: {
   label: string;
   value: string;
@@ -158,6 +159,7 @@ function Field({
   spacing?: number;
   lines?: number;
   last?: boolean;
+  nowrap?: boolean;
 }) {
   return (
     <div
@@ -179,7 +181,7 @@ function Field({
           color: gold ? tint("gold") : tint("ink"),
           maxHeight: Math.round(size * 1.15 * lines),
           overflow: "hidden",
-          wordBreak: "break-word",
+          ...(nowrap ? { whiteSpace: "nowrap" } : { wordBreak: "break-word" }),
         }}
       >
         {value}
@@ -647,7 +649,7 @@ function MinimalCard({ model, logo, pictures }: CardProps) {
   const { width, height } = MARKET_CARD_SIZE.wide;
   const bodyHeight = 388;
   const named = model.typedName !== "";
-  const code = nameFit(model.starCode, 500, 80, 44);
+  const codeSize = Math.max(40, Math.min(80, Math.floor(450 / (Math.max(model.starCode.length, 1) * 0.72))));
   const name = nameFit(model.typedName, 500, 50, 34);
   const count = Math.max(1, model.crops.length);
   const gap = count > 3 ? 8 : 12;
@@ -670,9 +672,9 @@ function MinimalCard({ model, logo, pictures }: CardProps) {
         <Header model={model} logo={logo} kicker={18} title={50} logoSize={66} stamp={102} stampTop={4} stampRight={38} />
         <div style={{ display: "flex", height: 1, marginTop: 14, marginBottom: 16, backgroundColor: tint("rule") }} />
         <div style={row({ gap: 30, height: bodyHeight })}>
-          <div style={col({ width: 510, flexShrink: 0, justifyContent: "center", gap: 26 })}>
+          <div style={col({ width: 480, flexShrink: 0, justifyContent: "center", gap: 26 })}>
             {named ? <Field label={model.labels.name} value={model.typedName} size={name.size} labelSize={20} gold lines={name.lines} /> : null}
-            <Field label={model.labels.starCode} value={model.starCode} size={code.size} labelSize={20} spacing={3} />
+            <Field label={model.labels.starCode} value={model.starCode} size={codeSize} labelSize={20} spacing={3} nowrap />
             <Field label={model.labels.issued} value={model.issued} size={36} labelSize={20} last />
           </div>
           <div style={{ display: "flex", width: 0, borderLeft: `2px dashed ${tint("rule")}`, marginTop: 4, height: bodyHeight - 16 }} />
@@ -685,8 +687,8 @@ function MinimalCard({ model, logo, pictures }: CardProps) {
               rowHeight={rowHeight}
               rowGap={gap}
               columns={1}
-              nameCap={42}
-              priceCap={62}
+              nameCap={30}
+              priceCap={56}
             />
           </div>
         </div>
