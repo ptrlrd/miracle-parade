@@ -1,13 +1,14 @@
+import { isTrustedPictureUrl } from "./hosts";
+
 const FETCH_TIMEOUT_MS = 4000;
 const MAX_BYTES = 1_500_000;
 const CACHE_SIZE = 160;
-const TRUSTED_HOST = /^https:\/\/(?:cdn\.miracleparade\.com|miracleparade\.com)\//;
 const ACCEPTED = /^image\/(?:png|jpeg)$/;
 
 const cache = new Map<string, Promise<string | null>>();
 
 async function download(url: string): Promise<string | null> {
-  if (!TRUSTED_HOST.test(url)) return null;
+  if (!isTrustedPictureUrl(url)) return null;
   try {
     const response = await fetch(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS), cache: "no-store" });
     const type = (response.headers.get("content-type") ?? "").split(";")[0].trim();
