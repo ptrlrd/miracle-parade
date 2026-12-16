@@ -84,7 +84,6 @@ export function ProfilePanel({ profile, scene }: { profile: CreatorProfile; scen
             <PieceList refs={profile.wearing} index={index} linked />
           </div>
         )}
-        <p className="text-fine text-muted">{t("enteredByPlayer")}</p>
       </section>
     </div>
   );

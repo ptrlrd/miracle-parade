@@ -3835,8 +3835,7 @@
     "wearingSaved": "Saved to your profile.",
     "wearingSavedCharacter": "Saved to your profile, and your saved character now wears these pieces.",
     "detailsTitle": "Player details",
-    "viewPlace": "Galaxy and server",
-    "enteredByPlayer": "The player typed or picked these details. The site does not read the game."
+    "viewPlace": "Galaxy and server"
   },
   "blueprintSocial": {
     "by": "by <name></name>",
