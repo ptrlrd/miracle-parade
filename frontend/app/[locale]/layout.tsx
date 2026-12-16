@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { UNINDEXED_ROBOTS, isIndexedLocale } from "@/lib/index-policy";
 import { Baloo_2, Nunito, Zen_Maru_Gothic } from "next/font/google";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
@@ -54,6 +55,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     twitter: twitterCard(images),
     icons: { icon: SITE_ICON, apple: `${ASSETS_URL}/app-logo-180.png` },
     appleWebApp: { capable: true, title: t("name"), statusBarStyle: "black-translucent" },
+    ...(isLocale(locale) && !isIndexedLocale(locale) ? { robots: UNINDEXED_ROBOTS } : {}),
   };
 }
 

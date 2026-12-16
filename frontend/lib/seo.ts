@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { INDEXED_LOCALES } from "@/lib/index-policy";
 import { getLocale } from "next-intl/server";
 import {
   DEFAULT_LOCALE,
@@ -84,7 +85,7 @@ export function alternatesFor(
     canonical: localePath(href, locale),
     languages: {
       ...Object.fromEntries(
-        LOCALES.map((l) => [HTML_LANG[l], localePath(href, l)]),
+        INDEXED_LOCALES.map((l) => [HTML_LANG[l], localePath(href, l)]),
       ),
       "x-default": localePath(href, DEFAULT_LOCALE),
     },

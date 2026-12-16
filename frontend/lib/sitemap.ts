@@ -1,7 +1,7 @@
-import { LOCALES, isLocale, type Locale } from "@/i18n/locales";
+import { isLocale, type Locale } from "@/i18n/locales";
 import { backendGetShared, backendUrl, type SlugIndex } from "@/lib/backend";
 import { COMMUNITY_ROOT, communitySectionHref, sectionSlugsIn } from "@/lib/community";
-import { isIndexedPath } from "@/lib/index-policy";
+import { INDEXED_LOCALES, isIndexedLocale, isIndexedPath } from "@/lib/index-policy";
 import { localePath } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import { systemPaths } from "@/lib/systems";
@@ -87,14 +87,14 @@ export async function sitemapPaths(): Promise<string[]> {
 
 export function sitemapFiles(pathCount: number): string[] {
   const parts = Math.max(1, Math.ceil(pathCount / URLS_PER_FILE));
-  return LOCALES.flatMap((locale) =>
+  return INDEXED_LOCALES.flatMap((locale) =>
     Array.from({ length: parts }, (_, part) => `${locale}-${part + 1}.xml`),
   );
 }
 
 export function parseSitemapFile(file: string): { locale: Locale; part: number } | null {
   const match = /^([a-z]{3})-([1-9]\d{0,3})\.xml$/.exec(file);
-  if (!match || !isLocale(match[1])) return null;
+  if (!match || !isLocale(match[1]) || !isIndexedLocale(match[1])) return null;
   return { locale: match[1], part: Number(match[2]) };
 }
 
