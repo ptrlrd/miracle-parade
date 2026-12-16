@@ -17,7 +17,7 @@ describe("share card urls", () => {
   it("puts the locale and page path under /og with a version", () => {
     expect(shareCardPath("eng", "/neighbors/isaki")).toBe("/og/eng/neighbors/isaki.png");
     expect(shareCardPath("jpn", "/")).toBe("/og/jpn.png");
-    expect(shareCardUrl("eng", "/tools/gifts")).toBe("https://miracleparade.com/og/eng/tools/gifts.png?v=1");
+    expect(shareCardUrl("eng", "/tools/gifts")).toBe("https://miracleparade.com/og/eng/tools/gifts.png?v=2");
   });
 
   it("encodes slugs and reads them back", () => {

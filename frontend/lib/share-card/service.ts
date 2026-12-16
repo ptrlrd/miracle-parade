@@ -55,11 +55,11 @@ function pictureUrls(model: CardModel): string[] {
 
 async function draw(words: CardWords, model: CardModel, strict: boolean): Promise<ArrayBuffer | null> {
   const text = chromeText(words);
-  const { fonts, scriptReady } = await cardFonts(
+  const { fonts, scriptReady, baseReady } = await cardFonts(
     words.locale,
     `${cardText(model)}${text.tagline}${text.wordmark}${text.domain}`,
   );
-  if (strict && (!scriptReady || fonts.length === 0)) return null;
+  if (strict && (!scriptReady || !baseReady)) return null;
   const pictures = await loadPictures([...pictureUrls(model), SITE_ICON_ON_DARK, SITE_ICON]);
   return renderCard(
     model,
