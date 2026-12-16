@@ -224,7 +224,7 @@ export function BlueprintComments({ blueprintId, ownerHandle }: { blueprintId: s
         </ul>
         {notice && <Notice tone={notice.tone}>{notice.text}</Notice>}
         {social.status === "signedOut" && (
-          <a href={signInHref(pathname)} className="link self-start text-small font-bold">
+          <a rel="nofollow" href={signInHref(pathname)} className="link self-start text-small font-bold">
             {t("signInToComment")}
           </a>
         )}

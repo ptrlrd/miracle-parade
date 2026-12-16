@@ -58,7 +58,7 @@ export function ByLine({ by, className }: { by: CreatorCard | null; className?: 
 function SignInFirst({ label, className }: { label: string; className?: string }) {
   const pathname = usePathname();
   return (
-    <a href={signInHref(pathname)} className={cn(buttonClasses({ variant: "secondary", size: "sm" }), "min-h-11", className)}>
+    <a rel="nofollow" href={signInHref(pathname)} className={cn(buttonClasses({ variant: "secondary", size: "sm" }), "min-h-11", className)}>
       {label}
     </a>
   );

@@ -60,7 +60,7 @@ export function SavedBlueprints({ tags }: { tags: BlueprintTags }) {
     return (
       <div className="flex flex-col items-start gap-2.5">
         <p className="max-w-measure text-small">{t("savedSignIn")}</p>
-        <a href={signInHref(pathname)} className={buttonClasses()}>
+        <a rel="nofollow" href={signInHref(pathname)} className={buttonClasses()}>
           {fb("signIn")}
         </a>
       </div>
