@@ -221,6 +221,14 @@ class FriendCard(Base):
     server: Mapped[str] = mapped_column(Text)
     galaxy: Mapped[str] = mapped_column(Text)
     note: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    languages: Mapped[list[str]] = mapped_column(
+        ARRAY(Text), default=list, server_default=text("'{}'")
+    )
+    looking_for: Mapped[list[str]] = mapped_column(
+        ARRAY(Text), default=list, server_default=text("'{}'")
+    )
+    play_time: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    adult: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     saved_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
@@ -571,6 +579,23 @@ class BlueprintCreator(Base):
     handle: Mapped[str] = mapped_column(Text, unique=True)
     name: Mapped[str] = mapped_column(Text)
     bio: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    server: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    galaxy: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    planet_name: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    home_level: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    greeting: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    languages: Mapped[list[str]] = mapped_column(
+        ARRAY(Text), default=list, server_default=text("'{}'")
+    )
+    looking_for: Mapped[list[str]] = mapped_column(
+        ARRAY(Text), default=list, server_default=text("'{}'")
+    )
+    play_time: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    adult: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"))
+    neighbors: Mapped[list[str]] = mapped_column(
+        ARRAY(Text), default=list, server_default=text("'{}'")
+    )
+    wearing: Mapped[list[str]] = mapped_column(JSONB, default=list, server_default=text("'[]'"))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 

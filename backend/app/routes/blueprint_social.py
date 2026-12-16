@@ -31,6 +31,22 @@ class ProfileIn(BaseModel):
     handle: str = Field(max_length=40)
     name: str = Field(max_length=200)
     bio: str = Field("", max_length=1000)
+    greeting: str = Field("", max_length=300)
+    server: str = Field("", max_length=20)
+    galaxy: str = Field("", max_length=20)
+    planet_name: str = Field("", alias="planetName", max_length=200)
+    home_level: int | None = Field(None, alias="homeLevel")
+    languages: list[str] = Field(default_factory=list, max_length=20)
+    looking_for: list[str] = Field(default_factory=list, alias="lookingFor", max_length=20)
+    play_time: str = Field("", alias="playTime", max_length=20)
+    adult: bool = False
+    neighbors: list[str] = Field(default_factory=list, max_length=20)
+
+
+class WearingIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    pieces: list[str] = Field(max_length=60)
 
 
 class FollowIn(BaseModel):
@@ -132,6 +148,16 @@ def save_me(
 ) -> dict[str, Any]:
     write_limiter.check(f"creator:{actor.user_id}", 6)
     return {"profile": blueprint_social.save_profile(db, actor, body.model_dump())}
+
+
+@router.post("/me/wearing")
+def save_wearing(
+    body: WearingIn,
+    actor: Actor = Depends(require_writer_request),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    write_limiter.check(f"creator-wearing:{actor.user_id}", 20)
+    return {"profile": blueprint_social.set_wearing(db, actor, body.pieces)}
 
 
 @router.get("/creators/{handle}")

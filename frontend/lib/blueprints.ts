@@ -71,7 +71,20 @@ export interface CreatorCard {
 
 export interface CreatorProfile extends CreatorCard {
   bio: string;
+  greeting: string;
+  server: GameServer | "";
+  galaxy: "hexia" | "taffeh" | "";
+  planetName: string;
+  homeLevel: number | null;
+  languages: string[];
+  lookingFor: string[];
+  playTime: string;
+  adult: boolean;
+  neighbors: string[];
+  wearing: string[];
 }
+
+export type CreatorProfileFields = Omit<CreatorProfile, "wearing">;
 
 export interface Blueprint {
   id: string;

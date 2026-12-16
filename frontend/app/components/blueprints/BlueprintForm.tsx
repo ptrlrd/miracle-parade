@@ -331,12 +331,14 @@ export function ScanPieces({
   onPicture,
   kind = "blueprint",
   hint,
+  addLabel,
 }: {
   pieceIndex: ReturnType<typeof usePieceIndex>;
   onAdd: (pieces: BlueprintPiece[]) => void;
   onPicture: ((file: File) => void) | null;
   kind?: PostKind;
   hint?: string;
+  addLabel?: (count: number) => string;
 }) {
   const ts = useTranslations("blueprintSocial");
   const locale = useLocale();
@@ -345,6 +347,11 @@ export function ScanPieces({
   const [result, setResult] = useState<{ file: File; screen: string; found: ScanFound[]; unmatched: string[] } | null>(null);
   const [chosen, setChosen] = useState<Set<string>>(new Set());
   const [pictureUsed, setPictureUsed] = useState(false);
+  const [over, setOver] = useState(false);
+
+  function firstPicture(files: FileList | null | undefined): File | undefined {
+    return files ? [...files].find((file) => file.type.startsWith("image/")) : undefined;
+  }
 
   async function scan(file: File | undefined) {
     if (!file) return;
@@ -379,9 +386,28 @@ export function ScanPieces({
   }
 
   return (
-    <div className="flex flex-col gap-2 rounded-ctl bg-note p-3">
+    <div
+      onDragOver={(event) => {
+        event.preventDefault();
+        setOver(true);
+      }}
+      onDragLeave={() => setOver(false)}
+      onDrop={(event) => {
+        event.preventDefault();
+        setOver(false);
+        void scan(firstPicture(event.dataTransfer.files));
+      }}
+      onPaste={(event) => {
+        const file = firstPicture(event.clipboardData.files);
+        if (!file) return;
+        event.preventDefault();
+        void scan(file);
+      }}
+      className={cn("flex flex-col gap-2 rounded-ctl border-2 border-dashed p-3 transition-colors duration-150", over ? "border-action bg-panel" : "border-transparent bg-note")}
+    >
       <p className="text-small font-bold">{ts("scanTitle")}</p>
       <p className="text-fine text-muted">{hint ?? ts("scanHint")}</p>
+      <p className="text-fine text-muted">{ts("scanDropHint")}</p>
       <label
         className={cn(
           buttonClasses({ variant: "secondary", size: "sm" }),
@@ -458,7 +484,7 @@ export function ScanPieces({
                   setResult(null);
                 }}
               >
-                {ts("scanAdd", { count: chosen.size })}
+                {addLabel ? addLabel(chosen.size) : ts("scanAdd", { count: chosen.size })}
               </Button>
             )}
             {onPicture && result.screen === "scene" && !pictureUsed && (

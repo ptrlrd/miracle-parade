@@ -14,6 +14,10 @@ const DRAFT: FriendCardDraft = {
   server: "europe",
   galaxy: "hexia",
   note: "Open most evenings,\tcome pick peaches",
+  languages: ["eng", "eng", "fra"],
+  lookingFor: ["trade"],
+  playTime: "evenings",
+  adult: false,
 };
 
 function refusal(changes: Partial<FriendCardDraft>) {
@@ -31,6 +35,10 @@ describe("friend card", () => {
         server: "europe",
         galaxy: "hexia",
         note: "Open most evenings, come pick peaches",
+        languages: ["eng", "fra"],
+        lookingFor: ["trade"],
+        playTime: "evenings",
+        adult: false,
       },
     });
     expect(refusal({ name: "", note: "" })).toBeNull();
@@ -49,6 +57,15 @@ describe("friend card", () => {
     expect(refusal({ server: "" })).toBe("server:server");
     expect(refusal({ server: "moon" })).toBe("server:server");
     expect(refusal({ galaxy: "" })).toBe("galaxy:galaxy");
+  });
+
+  it("keeps the extra details to the fixed lists", () => {
+    expect(refusal({ languages: ["eng", "fra", "deu", "jpn"] })).toBe("languages:languages");
+    expect(refusal({ languages: ["xx"] })).toBe("languages:languages");
+    expect(refusal({ lookingFor: ["trade", "visit", "shop", "water", "quiet"] })).toBe("lookingFor:lookingFor");
+    expect(refusal({ lookingFor: ["pizza"] })).toBe("lookingFor:lookingFor");
+    expect(refusal({ playTime: "noon" })).toBe("playTime:playTime");
+    expect(refusal({ languages: [], lookingFor: [], playTime: "" })).toBeNull();
   });
 
   it("counts characters, not code units", () => {

@@ -9,7 +9,8 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
 from app import plaintext
-from app.models import FriendCard
+from app.models import BlueprintCreator, FriendCard
+from app.services import player_fields
 from app.services.editing import Actor, Forbidden, Invalid, NotFound
 from app.services.stats import require_admin
 
@@ -49,7 +50,7 @@ def _require_person(actor: Actor) -> None:
         raise Forbidden("Friend cards are for people, not bots.")
 
 
-def card_payload(card: FriendCard) -> dict[str, Any]:
+def card_payload(card: FriendCard, profile: str | None = None) -> dict[str, Any]:
     return {
         "id": str(card.id),
         "starCode": card.star_code,
@@ -57,22 +58,62 @@ def card_payload(card: FriendCard) -> dict[str, Any]:
         "server": card.server,
         "galaxy": card.galaxy,
         "note": card.note,
+        "languages": list(card.languages),
+        "lookingFor": list(card.looking_for),
+        "playTime": card.play_time,
+        "adult": card.adult,
+        "profile": profile,
         "postedOn": card.saved_at.astimezone(UTC).date().isoformat(),
     }
 
 
-def own_payload(card: FriendCard) -> dict[str, Any]:
-    return {**card_payload(card), "expiresOn": card.expires_at.astimezone(UTC).date().isoformat()}
+def profile_handles(session: Session, cards: list[FriendCard]) -> dict[Any, str]:
+    if not cards:
+        return {}
+    return dict(
+        session.execute(
+            select(BlueprintCreator.user_id, BlueprintCreator.handle).where(
+                BlueprintCreator.user_id.in_([card.user_id for card in cards])
+            )
+        ).all()
+    )
 
 
-def list_cards(session: Session, server: str | None, galaxy: str | None) -> dict[str, Any]:
+def own_payload(card: FriendCard, profile: str | None = None) -> dict[str, Any]:
+    return {
+        **card_payload(card, profile),
+        "expiresOn": card.expires_at.astimezone(UTC).date().isoformat(),
+    }
+
+
+def list_cards(
+    session: Session,
+    server: str | None,
+    galaxy: str | None,
+    language: str | None = None,
+    looking: str | None = None,
+    time: str | None = None,
+    adults: bool = False,
+) -> dict[str, Any]:
     query = select(FriendCard).where(FriendCard.expires_at > datetime.now(UTC))
     if server:
         query = query.where(FriendCard.server == server)
     if galaxy:
         query = query.where(FriendCard.galaxy == galaxy)
-    cards = session.scalars(query.order_by(FriendCard.saved_at.desc()).limit(LIST_LIMIT)).all()
-    return {"cards": [card_payload(card) for card in cards], "limit": LIST_LIMIT}
+    if language:
+        query = query.where(FriendCard.languages.contains([language]))
+    if looking:
+        query = query.where(FriendCard.looking_for.contains([looking]))
+    if time:
+        query = query.where(FriendCard.play_time == time)
+    if adults:
+        query = query.where(FriendCard.adult.is_(True))
+    cards = list(session.scalars(query.order_by(FriendCard.saved_at.desc()).limit(LIST_LIMIT)))
+    handles = profile_handles(session, cards)
+    return {
+        "cards": [card_payload(card, handles.get(card.user_id)) for card in cards],
+        "limit": LIST_LIMIT,
+    }
 
 
 def _own(session: Session, actor: Actor) -> FriendCard | None:
@@ -86,7 +127,8 @@ def _own(session: Session, actor: Actor) -> FriendCard | None:
 def my_card(session: Session, actor: Actor) -> dict[str, Any]:
     _require_person(actor)
     card = _own(session, actor)
-    return {"card": own_payload(card) if card else None}
+    handles = profile_handles(session, [card]) if card else {}
+    return {"card": own_payload(card, handles.get(actor.user_id)) if card else None}
 
 
 def save_card(
@@ -98,6 +140,10 @@ def save_card(
     server: str,
     galaxy: str,
     note: str,
+    languages: list[str] | None = None,
+    looking_for: list[str] | None = None,
+    play_time: str = "",
+    adult: bool = False,
 ) -> FriendCard:
     _require_person(actor)
     if server not in SERVERS:
@@ -111,6 +157,10 @@ def save_card(
         "server": server,
         "galaxy": galaxy,
         "note": clean_text(note, NOTE_MAX, "note"),
+        "languages": player_fields.languages(languages),
+        "looking_for": player_fields.looking_for(looking_for),
+        "play_time": player_fields.play_time(play_time),
+        "adult": bool(adult),
         "saved_at": now,
         "expires_at": now + timedelta(days=CARD_DAYS),
     }

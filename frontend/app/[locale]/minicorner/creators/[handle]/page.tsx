@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { BlueprintGrid } from "@/app/components/blueprints/BlueprintGrid";
 import { CreatorFollow } from "@/app/components/blueprints/CreatorFollow";
+import { ProfilePanel } from "@/app/components/profile/ProfilePanel";
 import { LeafHeading } from "@/app/components/ui";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
@@ -106,6 +107,8 @@ async function Creator({ params }: Props) {
           ))}
         </dl>
       </header>
+
+      <ProfilePanel profile={page.creator} />
 
       <section aria-labelledby="creator-blueprints" className="flex flex-col gap-3">
         <LeafHeading id="creator-blueprints" title={t("theirBlueprints")} tone="furniture" count={listed?.total ?? 0} className="mb-0" />

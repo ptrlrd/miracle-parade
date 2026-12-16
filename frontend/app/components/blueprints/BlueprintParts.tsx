@@ -20,7 +20,7 @@ const pieceMaps = new Map<string, Promise<Map<string, IndexEntry>>>();
 function loadPieceMap(locale: string): Promise<Map<string, IndexEntry>> {
   const known = pieceMaps.get(locale);
   if (known) return known;
-  const kinds: readonly string[] = [...PIECE_KINDS, "clothing"];
+  const kinds: readonly string[] = [...PIECE_KINDS, "clothing", "neighbor"];
   const pending = loadSearchIndex(locale).then(
     (index) =>
       new Map(

@@ -15,7 +15,20 @@ CARD = {
     "galaxy": "hexia",
     "note": "Open most evenings, come pick peaches",
 }
-PUBLIC_FIELDS = {"id", "starCode", "name", "server", "galaxy", "note", "postedOn"}
+PUBLIC_FIELDS = {
+    "id",
+    "starCode",
+    "name",
+    "server",
+    "galaxy",
+    "note",
+    "languages",
+    "lookingFor",
+    "playTime",
+    "adult",
+    "profile",
+    "postedOn",
+}
 
 
 def post_card(who, **changes):

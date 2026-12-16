@@ -1,4 +1,12 @@
 import { SERVERS, isServer, type GameServer } from "./daily-reset";
+import {
+  LANGUAGES_MAX,
+  LOOKING_FOR,
+  LOOKING_MAX,
+  PROFILE_LANGUAGES,
+  isPlayTime,
+  type PlayTime,
+} from "./profile-details";
 
 export const FRIEND_GALAXIES = ["hexia", "taffeh"] as const;
 export type FriendGalaxy = (typeof FRIEND_GALAXIES)[number];
@@ -16,6 +24,10 @@ export interface FriendCardDraft {
   server: string;
   galaxy: string;
   note: string;
+  languages: string[];
+  lookingFor: string[];
+  playTime: string;
+  adult: boolean;
 }
 
 export interface FriendCardFields {
@@ -24,6 +36,10 @@ export interface FriendCardFields {
   server: GameServer;
   galaxy: FriendGalaxy;
   note: string;
+  languages: string[];
+  lookingFor: string[];
+  playTime: PlayTime | "";
+  adult: boolean;
 }
 
 export type FriendCardError =
@@ -32,6 +48,9 @@ export type FriendCardError =
   | "galaxy"
   | "nameLong"
   | "noteLong"
+  | "languages"
+  | "lookingFor"
+  | "playTime"
   | "characters"
   | "mention"
   | "link";
@@ -92,5 +111,28 @@ export function checkFriendCard(draft: FriendCardDraft): FriendCardCheck {
   const note = tidyText(draft.note);
   const noteError = textError(note, FRIEND_NOTE_MAX, "noteLong");
   if (noteError) return { ok: false, field: "note", error: noteError };
-  return { ok: true, card: { starCode, name, server: draft.server, galaxy: draft.galaxy, note } };
+  const languages = [...new Set(draft.languages)];
+  if (languages.length > LANGUAGES_MAX || languages.some((each) => !(PROFILE_LANGUAGES as readonly string[]).includes(each))) {
+    return { ok: false, field: "languages", error: "languages" };
+  }
+  const lookingFor = [...new Set(draft.lookingFor)];
+  if (lookingFor.length > LOOKING_MAX || lookingFor.some((each) => !(LOOKING_FOR as readonly string[]).includes(each))) {
+    return { ok: false, field: "lookingFor", error: "lookingFor" };
+  }
+  if (draft.playTime && !isPlayTime(draft.playTime)) return { ok: false, field: "playTime", error: "playTime" };
+  const playTime = isPlayTime(draft.playTime) ? draft.playTime : "";
+  return {
+    ok: true,
+    card: {
+      starCode,
+      name,
+      server: draft.server,
+      galaxy: draft.galaxy,
+      note,
+      languages,
+      lookingFor,
+      playTime,
+      adult: draft.adult,
+    },
+  };
 }

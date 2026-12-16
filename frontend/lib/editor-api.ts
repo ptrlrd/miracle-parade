@@ -11,6 +11,7 @@ import {
   type CollectionSummary,
   type CreatorPage,
   type CreatorProfile,
+  type CreatorProfileFields,
   type MyCollection,
   type SiteNotification,
   type SocialMe,
@@ -366,6 +367,7 @@ export interface SearchTotal {
 export interface FriendCard extends FriendCardFields {
   id: string;
   postedOn: string;
+  profile: string | null;
 }
 
 export interface OwnFriendCard extends FriendCard {
@@ -686,7 +688,9 @@ export const editorApi = {
     call<{ cleared: string }>("POST", `/api/editor/codes/${enc(code)}/reports/clear`),
   removeMarketListing: (listingId: string) =>
     call<{ removed: string }>("POST", `/api/editor/market/listings/${enc(listingId)}/remove`),
-  friendCards: (params: { server?: string; galaxy?: string } = {}) =>
+  friendCards: (
+    params: { server?: string; galaxy?: string; language?: string; looking?: string; time?: string; adults?: string } = {},
+  ) =>
     call<{ cards: FriendCard[]; limit: number }>("GET", `/api/editor/friends/cards${query(params)}`),
   myFriendCard: () => call<{ card: OwnFriendCard | null }>("GET", "/api/editor/friends/mine"),
   saveFriendCard: (body: FriendCardFields) =>
@@ -764,8 +768,10 @@ export const editorApi = {
   blueprintPicks: () => call<{ blueprints: Blueprint[] }>("GET", "/api/editor/blueprints/picks"),
   blueprintFeed: (page: number) => call<BlueprintPage>("GET", `/api/editor/blueprints/feed${query({ page: String(page) })}`),
   blueprintSocial: () => call<SocialMe>("GET", "/api/editor/blueprints/me"),
-  saveCreatorProfile: (body: { handle: string; name: string; bio: string }) =>
+  saveCreatorProfile: (body: Partial<CreatorProfileFields> & { handle: string; name: string; bio: string }) =>
     call<{ profile: CreatorProfile }>("POST", "/api/editor/blueprints/me", body),
+  saveWearing: (pieces: readonly string[]) =>
+    call<{ profile: CreatorProfile }>("POST", "/api/editor/blueprints/me/wearing", { pieces }),
   creatorPage: (handle: string) => call<CreatorPage>("GET", `/api/editor/blueprints/creators/${enc(handle)}`),
   followCreator: (handle: string, following: boolean) =>
     call<{ following: boolean; followers: number }>("POST", `/api/editor/blueprints/creators/${enc(handle)}/follow`, {

@@ -1545,7 +1545,7 @@
     },
     "friendCard": {
       "title": "Friend board",
-      "body": "A friend card stores what you type on it and is public until it expires or you delete it."
+      "body": "A friend card stores what you type on it, including your Star Code, server, galaxy, languages, what you are looking for, usual play time and whether you are 18 or older, and is public until it expires or you delete it. If you also have a MiniCorner profile, the card links to it."
     },
     "codeBoard": {
       "title": "Codes and groups",
@@ -1589,7 +1589,7 @@
     },
     "blueprints": {
       "title": "MiniCorner",
-      "body": "A blueprint you share stores what you type on it and the picture you add, and is public until you delete it. Your likes and reports are saved with your account and are never shown to anyone."
+      "body": "A blueprint you share stores what you type on it and the picture you add, and is public until you delete it. Your public profile stores the details you type or pick yourself: display name, handle, greeting, about text, server, galaxy, planet name, home level, languages, what you are looking for, usual play time, whether you are 18 or older, your closest Neighbors and the clothing you say you wear. It is shown on your profile page until you change or remove it, and nothing on it is read from the game. Your likes and reports are saved with your account and are never shown to anyone."
     },
     "overlay": {
       "title": "The overlay",
@@ -2780,6 +2780,9 @@
       "galaxy": "Choose your galaxy.",
       "nameLong": "The name can be up to 20 characters.",
       "noteLong": "The note can be up to 120 characters.",
+      "languages": "Pick up to 3 languages from the list.",
+      "lookingFor": "Pick up to 4 things from the list.",
+      "playTime": "Pick a usual play time from the list.",
       "characters": "Names and notes cannot have hidden or control characters.",
       "mention": "Names and notes cannot have @ mentions.",
       "link": "Names and notes cannot have links or web addresses.",
@@ -2808,7 +2811,18 @@
     "remove": "Remove",
     "removeYes": "Yes, remove it",
     "removeFailed": "The card could not be removed. Try again.",
-    "showAll": "Show all"
+    "showAll": "Show all",
+    "filterLanguage": "Language",
+    "allLanguages": "Any language",
+    "filterLooking": "Looking for",
+    "anyLooking": "Anything",
+    "filterTime": "Plays",
+    "anyTime": "Any time",
+    "filterAudience": "Players",
+    "everyone": "Everyone",
+    "adultsOnly": "18+ only",
+    "fullProfile": "Full profile",
+    "fromProfile": "Languages, what you are looking for, play time and 18+ start from your profile. Change them here for this card only."
   },
   "codeBoard": {
     "title": "Codes and groups",
@@ -3762,6 +3776,68 @@
     "detailsTitle": "Blueprint details",
     "remixOf": "A remix of <title></title>"
   },
+  "profile": {
+    "editorTitle": "Your profile",
+    "editorLead": "One public profile for your friend card, your MiniCorner posts and what your character wears. You type or pick everything yourself, and the site never reads the game.",
+    "displayName": "Display name",
+    "greeting": "Greeting (optional)",
+    "greetingHint": "A short hello, up to {max} characters.",
+    "greetingLong": "The greeting can be up to {max} characters.",
+    "planetName": "Planet name",
+    "planetLong": "The planet name can be up to {max} characters.",
+    "homeLevel": "Home level",
+    "homeLevelOption": "Level {level}",
+    "notSet": "Not set",
+    "languages": "Languages",
+    "lookingFor": "Looking for",
+    "pickUpTo": "Pick up to {max}.",
+    "playTime": "Usual play time",
+    "adult": "I'm 18 or older",
+    "adultHint": "Shows an 18+ badge so players who want adults can find you.",
+    "adultBadge": "18+",
+    "neighbors": "Closest Neighbors",
+    "neighborsHint": "Pick up to {max} Neighbors.",
+    "findNeighbor": "Find a Neighbor",
+    "public": "Everything on this profile is public. Your Discord name is never shown.",
+    "saved": "Profile saved.",
+    "looking": {
+      "trade": "Trading",
+      "visit": "Visits",
+      "shop": "Shopping",
+      "water": "Watering swaps",
+      "quiet": "Quiet company",
+      "chat": "Chatting",
+      "collect": "Collecting",
+      "quests": "Quests",
+      "together": "Playing together"
+    },
+    "times": {
+      "mornings": "Mornings",
+      "afternoons": "Afternoons",
+      "evenings": "Evenings",
+      "nights": "Nights",
+      "varies": "It varies"
+    },
+    "wearing": "Wearing",
+    "wearingLead": "List what your character is wearing. Wrong pieces are easy to fix: remove or add pieces, then save again.",
+    "wearingNeedsProfile": "Save your profile first, then you can list what you are wearing.",
+    "wearingCount": "{count} of {max} pieces",
+    "wearingEmpty": "Nothing listed yet.",
+    "addClothing": "Add a piece of clothing",
+    "removePiece": "Remove {name}",
+    "unknownPiece": "Unknown piece",
+    "scanReplaces": "Upload a screenshot of your character or wardrobe. The pieces you confirm replace the list above.",
+    "scanUse": "{count, plural, one {Use # piece as my list} other {Use # pieces as my list}}",
+    "useCharacter": "Use my saved character",
+    "noCharacter": "No saved character on this device yet.",
+    "characterEmpty": "Your saved character is not wearing anything we can list.",
+    "saveWearing": "Save what I'm wearing",
+    "wearingSaved": "Saved to your profile.",
+    "wearingSavedCharacter": "Saved to your profile, and your saved character now wears these pieces.",
+    "detailsTitle": "Player details",
+    "viewPlace": "Galaxy and server",
+    "enteredByPlayer": "The player typed or picked these details. The site does not read the game."
+  },
   "blueprintSocial": {
     "by": "by <name></name>",
     "follow": "Follow",
@@ -3863,6 +3939,7 @@
     "viewProfile": "View your public page",
     "unreachable": "This can't be loaded right now.",
     "scanTitle": "Scan a screenshot",
+    "scanDropHint": "You can also drag a screenshot here or paste one from the clipboard.",
     "scanHint": "Upload a screenshot of the blueprint's piece list, or a picture of the built room or garden, and we'll fill in the pieces we recognize. Check the list before you share.",
     "scanButton": "Choose a screenshot",
     "scanning": "Scanning…",
