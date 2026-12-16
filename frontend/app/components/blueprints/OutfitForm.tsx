@@ -372,7 +372,7 @@ function OutfitForm({
         const data = await shrinkPicture(left[0].file);
         if (!data) {
           setPending(left);
-          setNotice({ tone: "error", text: tb("pictureTooBig"), field: "picture" });
+          setNotice({ tone: "error", text: t("pictureTooBig"), field: "picture" });
           setBusy(null);
           return;
         }
@@ -384,10 +384,10 @@ function OutfitForm({
           setPending(left);
           const text =
             error instanceof ApiError && error.status === 503
-              ? tb("errors.uploadsOff")
+              ? t("uploadsOff")
               : error instanceof ApiError && error.status === 422 && error.message
                 ? error.message
-                : tb("pictureUploadFailed");
+                : t("pictureUploadFailed");
           setNotice({ tone: "error", text, field: "picture" });
           setBusy(null);
           return;
