@@ -433,7 +433,7 @@ export function CodeBoard() {
                   {fb("showAll")}
                 </Button>
               ) : account.status === "signedOut" ? (
-                <a href={signInHref(PATH)} className={buttonClasses({ size: "compact" })}>
+                <a rel="nofollow" href={signInHref(PATH)} className={buttonClasses({ size: "compact" })}>
                   {fb("signIn")}
                 </a>
               ) : (
@@ -522,7 +522,7 @@ export function CodeBoard() {
         {account.status === "signedOut" && (
           <div className="flex flex-col items-start gap-2.5">
             <p className="max-w-measure text-small">{t("signInLead")}</p>
-            <a href={signInHref(PATH)} className={buttonClasses()}>
+            <a rel="nofollow" href={signInHref(PATH)} className={buttonClasses()}>
               {fb("signIn")}
             </a>
           </div>

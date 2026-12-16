@@ -128,7 +128,7 @@ export function BlueprintActions({ id, likes: startLikes }: { id: string; likes:
           </Button>
         ) : (
           account.status === "signedOut" && (
-            <a href={signInHref(pathname)} className={cn(buttonClasses({ variant: "secondary" }), "min-h-11")}>
+            <a rel="nofollow" href={signInHref(pathname)} className={cn(buttonClasses({ variant: "secondary" }), "min-h-11")}>
               <Heart aria-hidden className="size-4" strokeWidth={2.6} />
               {t("signInToLike")}
             </a>

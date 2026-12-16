@@ -386,7 +386,7 @@ export function TradeBoard() {
                   {fb("showAll")}
                 </Button>
               ) : account.status === "signedOut" ? (
-                <a href={signInHref(TRADE_PATH)} className={buttonClasses({ size: "compact" })}>
+                <a rel="nofollow" href={signInHref(TRADE_PATH)} className={buttonClasses({ size: "compact" })}>
                   {fb("signIn")}
                 </a>
               ) : (
@@ -469,7 +469,7 @@ export function TradeBoard() {
         {account.status === "signedOut" && (
           <div className="flex flex-col items-start gap-2.5">
             <p className="max-w-measure text-small">{codes("signInLead")}</p>
-            <a href={signInHref(TRADE_PATH)} className={buttonClasses()}>
+            <a rel="nofollow" href={signInHref(TRADE_PATH)} className={buttonClasses()}>
               {fb("signIn")}
             </a>
           </div>

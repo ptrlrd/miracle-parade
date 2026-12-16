@@ -92,7 +92,7 @@ function SignIn({ lead, next }: { lead: string; next: string }) {
   return (
     <div className="flex flex-col items-start gap-2.5">
       <p className="max-w-measure text-small">{lead}</p>
-      <a href={signInHref(next)} className={buttonClasses()}>
+      <a rel="nofollow" href={signInHref(next)} className={buttonClasses()}>
         {fb("signIn")}
       </a>
     </div>
@@ -280,7 +280,7 @@ export function QuestionList() {
                   {fb("showAll")}
                 </Button>
               ) : account.status === "signedOut" ? (
-                <a href={signInHref(QUESTIONS_PATH)} className={buttonClasses({ size: "compact" })}>
+                <a rel="nofollow" href={signInHref(QUESTIONS_PATH)} className={buttonClasses({ size: "compact" })}>
                   {fb("signIn")}
                 </a>
               ) : (

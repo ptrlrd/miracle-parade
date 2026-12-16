@@ -26,6 +26,7 @@ function SignInButton() {
   const t = useTranslations("editor");
   return (
     <a
+      rel="nofollow"
       href={signInHref("/contribute")}
       onClick={(event) => {
         event.currentTarget.href = signInHref(window.location.pathname + window.location.search);
