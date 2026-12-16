@@ -26,6 +26,14 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       { source: "/tools/events", destination: "/calendar", permanent: true },
+      { source: "/blueprints", destination: "/minicorner", permanent: true },
+      { source: "/blueprints/:path*", destination: "/minicorner/:path*", permanent: true },
+      { source: "/:locale([a-z]{3})/blueprints", destination: "/:locale/minicorner", permanent: true },
+      {
+        source: "/:locale([a-z]{3})/blueprints/:path*",
+        destination: "/:locale/minicorner/:path*",
+        permanent: true,
+      },
       {
         source: "/:locale([a-z]{3})/tools/events",
         destination: "/:locale/calendar",
@@ -34,7 +42,6 @@ const nextConfig: NextConfig = {
     ];
   },
   output: "standalone",
-  htmlLimitedBots: /.*/,
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,

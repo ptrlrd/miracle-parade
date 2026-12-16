@@ -4,6 +4,7 @@ from decimal import Decimal
 from typing import Any
 
 from sqlalchemy import (
+    BigInteger,
     Boolean,
     CheckConstraint,
     Date,
@@ -517,6 +518,13 @@ class Blueprint(Base):
     )
     piece_count: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
     image: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    images: Mapped[list[str]] = mapped_column(
+        ARRAY(Text), default=list, server_default=text("'{}'")
+    )
+    remix_of: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("blueprints.id", ondelete="SET NULL"), nullable=True
+    )
+    comments: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
     likes: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
     reports: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
     hidden: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"))
@@ -546,6 +554,95 @@ class BlueprintReport(Base):
         ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
     )
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+def _user_key(**options: Any) -> Mapped[uuid.UUID]:
+    return mapped_column(ForeignKey("users.id", ondelete="CASCADE"), **options)
+
+
+class BlueprintCreator(Base):
+    __tablename__ = "blueprint_creators"
+
+    user_id: Mapped[uuid.UUID] = _user_key(primary_key=True)
+    handle: Mapped[str] = mapped_column(Text, unique=True)
+    name: Mapped[str] = mapped_column(Text)
+    bio: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class BlueprintFollow(Base):
+    __tablename__ = "blueprint_follows"
+
+    follower_id: Mapped[uuid.UUID] = _user_key(primary_key=True)
+    creator_id: Mapped[uuid.UUID] = _user_key(primary_key=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class BlueprintCollection(Base):
+    __tablename__ = "blueprint_collections"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=_uuid)
+    user_id: Mapped[uuid.UUID] = _user_key()
+    title: Mapped[str] = mapped_column(Text)
+    note: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    public: Mapped[bool] = mapped_column(Boolean, default=True, server_default=text("true"))
+    is_saved: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class BlueprintCollectionItem(Base):
+    __tablename__ = "blueprint_collection_items"
+
+    collection_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("blueprint_collections.id", ondelete="CASCADE"), primary_key=True
+    )
+    blueprint_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("blueprints.id", ondelete="CASCADE"), primary_key=True
+    )
+    added_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class BlueprintComment(Base):
+    __tablename__ = "blueprint_comments"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=_uuid)
+    blueprint_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("blueprints.id", ondelete="CASCADE"))
+    user_id: Mapped[uuid.UUID] = _user_key()
+    parent_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("blueprint_comments.id", ondelete="CASCADE"), nullable=True
+    )
+    body: Mapped[str] = mapped_column(Text)
+    reports: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
+    hidden: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class BlueprintCommentReport(Base):
+    __tablename__ = "blueprint_comment_reports"
+
+    comment_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("blueprint_comments.id", ondelete="CASCADE"), primary_key=True
+    )
+    user_id: Mapped[uuid.UUID] = _user_key(primary_key=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class Notification(Base):
+    __tablename__ = "notifications"
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    user_id: Mapped[uuid.UUID] = _user_key()
+    kind: Mapped[str] = mapped_column(Text)
+    actor_id: Mapped[uuid.UUID | None] = _user_key(nullable=True)
+    blueprint_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("blueprints.id", ondelete="CASCADE"), nullable=True
+    )
+    comment_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("blueprint_comments.id", ondelete="CASCADE"), nullable=True
+    )
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    read_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
 class OverlayLink(Base):

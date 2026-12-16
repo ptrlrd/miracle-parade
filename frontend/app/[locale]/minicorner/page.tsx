@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Plus } from "lucide-react";
+import { Suspense } from "react";
+import { Bookmark, Plus } from "lucide-react";
+import { BlueprintPicks } from "@/app/components/blueprints/BlueprintPicks";
 import { BlueprintGallery } from "@/app/components/blueprints/BlueprintGallery";
 import { PageData } from "@/app/components/server/PageData";
 import { buttonClasses } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
-import { BLUEPRINTS_PATH, SHARE_PATH } from "@/lib/blueprints";
+import { BLUEPRINTS_PATH, SAVED_PATH, SHARE_PATH } from "@/lib/blueprints";
 import { getBlueprintTags } from "@/lib/blueprints-server";
 import { pageMetadata } from "@/lib/seo";
 import { TitleMark } from "@/app/components/icons/ArtMark";
@@ -45,11 +47,20 @@ export default async function BlueprintsPage() {
             </div>
             <p className="mt-2 max-w-measure text-small sm:text-base">{t("blueprints.lead")}</p>
           </div>
-          <Link href={SHARE_PATH} className={buttonClasses()}>
-            <Plus aria-hidden className="size-4" strokeWidth={2.8} />
-            {t("blueprints.share")}
-          </Link>
+          <div className="flex flex-wrap gap-2">
+            <Link href={SAVED_PATH} className={buttonClasses({ variant: "secondary" })}>
+              <Bookmark aria-hidden className="size-4" strokeWidth={2.6} />
+              {t("blueprintSocial.savedTitle")}
+            </Link>
+            <Link href={SHARE_PATH} className={buttonClasses()}>
+              <Plus aria-hidden className="size-4" strokeWidth={2.8} />
+              {t("blueprints.share")}
+            </Link>
+          </div>
         </header>
+        <Suspense fallback={null}>
+          <BlueprintPicks />
+        </Suspense>
         <BlueprintGallery tags={tags} />
       </div>
     </div>

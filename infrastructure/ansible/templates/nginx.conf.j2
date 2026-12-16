@@ -15,7 +15,7 @@ http {
     types_hash_max_size 2048;
     server_tokens off;
 
-    proxy_cache_path /var/cache/nginx/pages levels=1:2 keys_zone=pages:20m max_size=3g inactive=7d use_temp_path=off;
+    proxy_cache_path /var/cache/nginx/pages levels=1:2 keys_zone=pages:10m max_size=3g inactive=7d use_temp_path=off;
 
     include /etc/nginx/mime.types;
     default_type application/octet-stream;

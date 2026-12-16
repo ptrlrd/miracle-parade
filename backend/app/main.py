@@ -10,6 +10,7 @@ from app.kinds import ENTITY_KINDS
 from app.routes import (
     ask,
     auth,
+    blueprint_social,
     blueprints,
     codes,
     editor,
@@ -148,6 +149,7 @@ def create_app() -> FastAPI:
     app.include_router(market.router, include_in_schema=False)
     app.include_router(codes.router, include_in_schema=False)
     app.include_router(posts.router, include_in_schema=False)
+    app.include_router(blueprint_social.router, include_in_schema=False)
     app.include_router(blueprints.router, include_in_schema=False)
     app.include_router(records.router, include_in_schema=False)
     app.include_router(trades.router, include_in_schema=False)

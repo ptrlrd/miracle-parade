@@ -35,6 +35,10 @@ PUBLIC_FIELDS = {
     "pieces",
     "pieceCount",
     "image",
+    "images",
+    "by",
+    "remixOf",
+    "comments",
     "likes",
     "sharedOn",
 }
@@ -261,6 +265,15 @@ def test_pictures_are_resized_and_stored(login, anon, seeded, monkeypatch, db):
     assert member.post(url, json={"data": text}).status_code == 422
     assert login("editor").post(url, json={"data": png()}).status_code == 404
     assert db.scalars(select(Blueprint)).one().image.startswith("blueprints/")
+    second = member.post(url, json={"data": png(800, 500)}).json()["blueprint"]
+    assert len(second["images"]) == 2 and second["image"] == second["images"][0]
+    order = member.post(f"{BASE}/{shared['id']}/images", json={"order": [1]})
+    assert order.status_code == 200, order.text
+    arranged = order.json()["blueprint"]
+    assert [each["large"] for each in arranged["images"]] == [second["images"][1]["large"]]
+    assert member.post(f"{BASE}/{shared['id']}/images", json={"order": [3]}).status_code == 422
+    monkeypatch.setattr(blueprints, "IMAGES_MAX", 1)
+    assert member.post(url, json={"data": png(300, 200)}).status_code == 422
 
 
 def test_reads_through_nginx_are_limited_and_internal_reads_are_not(anon, seeded, monkeypatch):

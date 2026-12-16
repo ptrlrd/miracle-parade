@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useSiteFormatter } from "@/i18n/use-site-formatter";
-import { Check, Copy, Heart, Puzzle } from "lucide-react";
+import { Check, Copy, Heart, Images, MessageCircle, Puzzle } from "lucide-react";
 import { DrawnIcon } from "@/app/components/icons/ArtMark";
 import { copyText } from "@/app/components/tools/FriendBoard";
 import { IconTile, Tag, buttonClasses } from "@/app/components/ui";
@@ -238,10 +238,11 @@ export function BlueprintCard({
   mine?: boolean;
 }) {
   const t = useTranslations("blueprints");
+  const social = useTranslations("blueprintSocial");
   const fb = useTranslations("friendBoard");
   const serverName = useTranslations("server.short");
   const day = useSharedDay();
-  const href = `/blueprints/${blueprint.id}`;
+  const href = `/minicorner/${blueprint.id}`;
 
   return (
     <article className="tile flex h-full min-w-0 flex-col gap-2.5 p-2.5 sm:p-3">
@@ -257,6 +258,17 @@ export function BlueprintCard({
           </h3>
           {mine && <span className="text-fine font-bold text-muted">{fb("mine")}</span>}
         </div>
+        {blueprint.by && (
+          <p className="-mt-1 truncate text-fine text-muted">
+            {social.rich("by", {
+              name: () => (
+                <Link href={`/minicorner/creators/${blueprint.by!.handle}`} className="link font-bold">
+                  {blueprint.by!.name}
+                </Link>
+              ),
+            })}
+          </p>
+        )}
         <BlueprintTagList blueprint={blueprint} placeNames={placeNames} styleNames={styleNames} />
         <PieceStrip pieces={blueprint.pieces} index={index} />
       </div>
@@ -266,6 +278,18 @@ export function BlueprintCard({
             <Heart aria-hidden className="size-4" strokeWidth={2.4} />
             {t("likes", { count: blueprint.likes })}
           </span>
+          {blueprint.comments > 0 && (
+            <span className="inline-flex items-center gap-1 tabular-nums">
+              <MessageCircle aria-hidden className="size-4" strokeWidth={2.4} />
+              {social("commentCount", { count: blueprint.comments })}
+            </span>
+          )}
+          {blueprint.images.length > 1 && (
+            <span className="inline-flex items-center gap-1 tabular-nums">
+              <Images aria-hidden className="size-4" strokeWidth={2.4} />
+              {blueprint.images.length}
+            </span>
+          )}
           <span className="inline-flex items-center gap-1 tabular-nums">
             <Puzzle aria-hidden className="size-4" strokeWidth={2.4} />
             {t("pieces", { count: blueprint.pieceCount })}

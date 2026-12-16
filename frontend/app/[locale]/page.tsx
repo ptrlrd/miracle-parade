@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import DailyReset from "@/app/components/home/DailyReset";
 import { homeCard } from "@/app/components/home/home-styles";
@@ -22,6 +22,7 @@ import { NAV_GROUPS, type NavItemKey } from "@/app/components/shell/nav";
 import { SectionArt } from "@/app/components/shell/SectionArt";
 import { ArtMark } from "@/app/components/icons/ArtMark";
 import { IconTile, LeafHeading } from "@/app/components/ui";
+import { BlueprintPicks } from "@/app/components/blueprints/BlueprintPicks";
 import { Link } from "@/i18n/navigation";
 import { SEASON_GUIDE } from "@/lib/site";
 import { HERO_TOOLS, TOOL_LINKS } from "@/lib/tool-links";
@@ -486,6 +487,12 @@ export default async function HomePage() {
             </nav>
           </div>
         </section>
+
+        <Suspense fallback={null}>
+          <div className={homeCard}>
+            <BlueprintPicks limit={3} more />
+          </div>
+        </Suspense>
 
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
           <section aria-label={t("home.peopleTabs")} className={homeCard}>
