@@ -176,7 +176,7 @@ def test_a_listing_card_shows_the_listing(anon, db, stocked):  # noqa: F811
     card = anon.get(f"{BASE}/listings/{listing_id}/card")
     assert card.status_code == 200
     body = card.json()
-    assert body["starCode"] == "abcd-1234" and body["name"] == "Mochi"
+    assert body["starCode"] == "ABCD-1234" and body["name"] == "Mochi"
     assert [(crop["name"]["eng"], crop["price"]) for crop in body["crops"]] == [
         ("Wheat", 17),
         ("Tomato", 12),
