@@ -9,7 +9,6 @@ export const OTHER_TOOLS = [
   { href: "/tools/crafting-calculator", key: "crafting", art: "hammer" },
   { href: "/tools/flower-breeding", key: "flowers", art: "flower" },
   { href: "/tools/gifts", key: "gifts", art: "gift" },
-  { href: "/tools/events", key: "events", art: "hourglass" },
   { href: "/tools/friend-board", key: "friends", art: "friend" },
   { href: "/blueprints", key: "blueprints", art: "blueprint" },
   { href: "/tools/code-board", key: "codeBoard", art: "megaphone" },
@@ -40,7 +39,7 @@ const byKey = (key: ToolLink["key"]): ToolLink => TOOL_LINKS.find((tool) => tool
 export const HERO_TOOLS = (["dailies", "catch", "gifts", "flowers"] as const).map(byKey);
 
 export const TOOL_GROUPS = [
-  { key: "today", tools: ["events", "calendar", "codes", "market"] },
+  { key: "today", tools: ["calendar", "codes", "market"] },
   { key: "reference", tools: ["finder", "recipeFinder", "data", "systems"] },
   { key: "plan", tools: ["planner", "studio", "neighborPlanner", "arbor", "voyage", "crafting", "profit"] },
   { key: "collect", tools: ["catchRecords", "calls", "planet"] },

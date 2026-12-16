@@ -11,7 +11,7 @@
     "homeTitle": "Wiki e database di Petit Planet"
   },
   "calendar": {
-    "lead": "Compleanni dei vicini, stagioni, finestre del mercato delle colture e le creature che in Petit Planet compaiono solo in certi periodi dell'anno.",
+    "lead": "Tutti gli eventi, i banner del Richiamo del Mare Stellare, i compleanni dei vicini, le stagioni e le finestre del mercato delle colture di Petit Planet su un'unica linea del tempo, con i conti alla rovescia nel tuo fuso orario e le creature che compaiono solo in certi periodi dell'anno.",
     "birthdays": "Compleanni",
     "noBirthdays": "Nessun compleanno",
     "seasons": "Stagioni",
@@ -32,7 +32,8 @@
     "showAll": "Mostra tutti i {count}",
     "showFewer": "Mostra meno",
     "birthdayToday": "Oggi",
-    "nextBirthday": "Il prossimo"
+    "nextBirthday": "Il prossimo",
+    "pageTitle": "Calendario di Petit Planet: eventi, compleanni, stagioni e conti alla rovescia"
   },
   "planet": {
     "setMine": "Questo è il mio pianeta",
@@ -564,7 +565,7 @@
       "starsea": "biomi, creature",
       "shops": "articoli, prezzi, valute",
       "market": "Prezzi delle colture, occasioni",
-      "calendar": "Compleanni, stagioni",
+      "calendar": "Eventi, compleanni, stagioni",
       "news": "Annunci ufficiali",
       "guides": "Primi passi, consigli",
       "tools": "Tracker giornaliero, promemoria",
@@ -1370,7 +1371,7 @@
       },
       "calendar": {
         "title": "Calendario",
-        "body": "Compleanni, stagioni e finestre di mercato."
+        "body": "Eventi, conti alla rovescia, compleanni, stagioni e finestre di mercato."
       },
       "news": {
         "title": "Notizie",
@@ -1578,13 +1579,9 @@
         "title": "Cerca-regali",
         "body": "Cosa adora, gradisce e non gradisce ogni vicino."
       },
-      "events": {
-        "title": "Orologio degli eventi",
-        "body": "Conti alla rovescia per il reset giornaliero e per ciò che sta per finire."
-      },
       "calendar": {
         "title": "Calendario",
-        "body": "Compleanni, stagioni e finestre di mercato."
+        "body": "Eventi, conti alla rovescia, compleanni, stagioni e finestre di mercato."
       },
       "data": {
         "title": "Tabelle di dati",
@@ -1873,9 +1870,6 @@
     "tastesGroup": "Gusti"
   },
   "events": {
-    "title": "Orologio degli eventi",
-    "pageTitle": "Orologio degli eventi: conti alla rovescia per reset, banner e stagioni",
-    "lead": "Tutto ciò che nel gioco ha un inizio o una fine noti, dal più vicino, con il conto alla rovescia nel tuo fuso orario.",
     "loading": "Leggo il tuo orologio...",
     "listTitle": "In arrivo",
     "dailyReset": "Reset giornaliero",
@@ -1887,7 +1881,8 @@
       "reset": "Reset",
       "event": "Evento",
       "web": "Evento web",
-      "creation": "Evento creativo"
+      "creation": "Evento creativo",
+      "birthday": "Compleanno"
     },
     "phase": {
       "ends": "Termina tra",
@@ -1905,9 +1900,6 @@
     "leftMinutes": "{minutes}m",
     "leftNow": "Meno di un minuto",
     "localNote": "Gli orari sono mostrati nel fuso orario del tuo dispositivo. Reset, stagioni e finestre di mercato seguono il server di gioco che scegli qui sopra.",
-    "birthdaysTitle": "Compleanni nei prossimi {days} giorni",
-    "birthdaysNone": "Nessun vicino compie gli anni nei prossimi {days} giorni.",
-    "birthdaysAll": "Tutti i compleanni nel calendario",
     "timelineTitle": "Cronologia",
     "today": "Oggi",
     "eventsTitle": "Eventi",
@@ -1925,7 +1917,7 @@
     "stageNow": "{stage} · {left}",
     "officialNotice": "Avviso ufficiale",
     "eventsNote": "Le date sono quelle del gioco, in UTC+8. I conti alla rovescia usano il tuo orologio.",
-    "timelineAbout": "Eventi dagli avvisi ufficiali di HoYoverse, la stagione in corso e i banner del Richiamo del Mare Stellare, nel tuo fuso orario.",
+    "timelineAbout": "Eventi dagli avvisi ufficiali di HoYoverse, banner del Richiamo del Mare Stellare, stagioni, finestre del mercato delle colture e compleanni dei vicini, nel tuo fuso orario.",
     "scrollHint": "Scorri di lato per vedere altro.",
     "endedList": "Terminati:"
   },

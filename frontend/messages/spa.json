@@ -11,7 +11,7 @@
     "homeTitle": "Wiki y base de datos de Petit Planet"
   },
   "calendar": {
-    "lead": "Cumpleaños de los vecinos, temporadas, periodos del mercado de cultivos y las criaturas que solo aparecen en ciertas épocas del año en Petit Planet.",
+    "lead": "Todos los eventos, banners de la Llamada estelar, cumpleaños de los vecinos, temporadas y periodos del mercado de cultivos de Petit Planet en una sola línea de tiempo, con cuentas atrás en tu zona horaria y las criaturas que solo aparecen en ciertas épocas del año.",
     "birthdays": "Cumpleaños",
     "noBirthdays": "Sin cumpleaños",
     "seasons": "Temporadas",
@@ -32,7 +32,8 @@
     "showAll": "Mostrar los {count}",
     "showFewer": "Mostrar menos",
     "birthdayToday": "Hoy",
-    "nextBirthday": "El próximo"
+    "nextBirthday": "El próximo",
+    "pageTitle": "Calendario de Petit Planet: eventos, cumpleaños, temporadas y cuentas atrás"
   },
   "planet": {
     "setMine": "Este es mi planeta",
@@ -564,7 +565,7 @@
       "starsea": "biomas, apariciones",
       "shops": "artículos, precios, monedas",
       "market": "Precios de cultivos, hallazgos",
-      "calendar": "Cumpleaños, temporadas",
+      "calendar": "Eventos, cumpleaños, temporadas",
       "news": "Anuncios oficiales",
       "guides": "Primeros pasos, consejos",
       "tools": "Registro diario, recordatorios",
@@ -1370,7 +1371,7 @@
       },
       "calendar": {
         "title": "Calendario",
-        "body": "Cumpleaños, temporadas y periodos del mercado."
+        "body": "Eventos, cuentas atrás, cumpleaños, temporadas y periodos del mercado."
       },
       "news": {
         "title": "Noticias",
@@ -1578,13 +1579,9 @@
         "title": "Buscador de regalos",
         "body": "Lo que a cada vecino le encanta, le gusta y no le gusta."
       },
-      "events": {
-        "title": "Reloj de eventos",
-        "body": "Cuentas atrás hasta el reinicio diario y hasta lo próximo que termina."
-      },
       "calendar": {
         "title": "Calendario",
-        "body": "Cumpleaños, temporadas y periodos del mercado."
+        "body": "Eventos, cuentas atrás, cumpleaños, temporadas y periodos del mercado."
       },
       "data": {
         "title": "Tablas de datos",
@@ -1873,9 +1870,6 @@
     "tastesGroup": "Gustos"
   },
   "events": {
-    "title": "Reloj de eventos",
-    "pageTitle": "Reloj de eventos: cuentas atrás para reinicios, banners y temporadas",
-    "lead": "Todo lo que en el juego tiene un inicio o un final conocido, empezando por lo más próximo, con la cuenta atrás en tu propia zona horaria.",
     "loading": "Leyendo tu reloj...",
     "listTitle": "Próximamente",
     "dailyReset": "Reinicio diario",
@@ -1887,7 +1881,8 @@
       "reset": "Reinicio",
       "event": "Evento",
       "web": "Evento web",
-      "creation": "Evento de creación"
+      "creation": "Evento de creación",
+      "birthday": "Cumpleaños"
     },
     "phase": {
       "ends": "Termina en",
@@ -1905,9 +1900,6 @@
     "leftMinutes": "{minutes} min",
     "leftNow": "Menos de un minuto",
     "localNote": "Las horas se muestran en la zona horaria de tu dispositivo. Los reinicios, las temporadas y los periodos del mercado siguen el servidor del juego que elijas arriba.",
-    "birthdaysTitle": "Cumpleaños en los próximos {days} días",
-    "birthdaysNone": "Ningún vecino cumple años en los próximos {days} días.",
-    "birthdaysAll": "Todos los cumpleaños en el calendario",
     "timelineTitle": "Cronología",
     "today": "Hoy",
     "eventsTitle": "Eventos",
@@ -1925,7 +1917,7 @@
     "stageNow": "{stage} · {left}",
     "officialNotice": "Aviso oficial",
     "eventsNote": "Las fechas son las del juego, en UTC+8. Las cuentas atrás usan tu reloj.",
-    "timelineAbout": "Eventos de los avisos oficiales de HoYoverse, la temporada actual y los banners de la Llamada estelar, en tu zona horaria.",
+    "timelineAbout": "Eventos de los avisos oficiales de HoYoverse, banners de la Llamada estelar, temporadas, periodos del mercado de cultivos y cumpleaños de los vecinos, en tu zona horaria.",
     "scrollHint": "Desliza de lado para ver más.",
     "endedList": "Terminados:"
   },

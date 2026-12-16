@@ -11,7 +11,7 @@
     "homeTitle": "Petit Planet Wiki and Database"
   },
   "calendar": {
-    "lead": "Neighbor birthdays, seasons, crop market windows and the creatures that only show up at certain times of year in Petit Planet.",
+    "lead": "Every Petit Planet event, Starsea Call banner, Neighbor birthday, season and crop market window on one timeline, with countdowns in your own time zone and the creatures that only show up at certain times of year.",
     "birthdays": "Birthdays",
     "noBirthdays": "No birthdays",
     "seasons": "Seasons",
@@ -32,7 +32,8 @@
     "showAll": "Show all {count}",
     "showFewer": "Show fewer",
     "birthdayToday": "Today",
-    "nextBirthday": "Next"
+    "nextBirthday": "Next",
+    "pageTitle": "Petit Planet calendar: events, birthdays, seasons and countdowns"
   },
   "planet": {
     "setMine": "This is my planet",
@@ -812,7 +813,7 @@
       "starsea": "biomes, spawns",
       "shops": "stock, prices",
       "market": "Crop prices, shop finds",
-      "calendar": "Birthdays, seasons",
+      "calendar": "Events, birthdays, seasons",
       "news": "Official announcements",
       "guides": "Getting started, tips",
       "tools": "Daily tracker, reminders",
@@ -1618,7 +1619,7 @@
       },
       "calendar": {
         "title": "Calendar",
-        "body": "Birthdays, seasons and market windows."
+        "body": "Events, countdowns, birthdays, seasons and market windows."
       },
       "news": {
         "title": "News",
@@ -1826,13 +1827,9 @@
         "title": "Gift finder",
         "body": "What each neighbor loves, likes and dislikes."
       },
-      "events": {
-        "title": "Event clock",
-        "body": "Countdowns to the daily reset and to what ends next."
-      },
       "calendar": {
         "title": "Calendar",
-        "body": "Birthdays, seasons and market windows."
+        "body": "Events, countdowns, birthdays, seasons and market windows."
       },
       "data": {
         "title": "Data tables",
@@ -2121,9 +2118,6 @@
     "tastesGroup": "Tastes"
   },
   "events": {
-    "title": "Event clock",
-    "pageTitle": "Petit Planet events: timeline, countdowns and rewards",
-    "lead": "Every current and upcoming event with its dates and rewards on one timeline, plus countdowns to resets, banners and seasons in your own time zone.",
     "loading": "Reading your clock...",
     "listTitle": "Coming up",
     "dailyReset": "Daily reset",
@@ -2135,7 +2129,8 @@
       "reset": "Reset",
       "event": "Event",
       "web": "Web event",
-      "creation": "Creation event"
+      "creation": "Creation event",
+      "birthday": "Birthday"
     },
     "phase": {
       "ends": "Ends in",
@@ -2153,9 +2148,6 @@
     "leftMinutes": "{minutes}m",
     "leftNow": "Under a minute",
     "localNote": "Times are shown in your device's time zone. Resets, seasons and market windows follow the game server you pick above.",
-    "birthdaysTitle": "Birthdays in the next {days} days",
-    "birthdaysNone": "No neighbor has a birthday in the next {days} days.",
-    "birthdaysAll": "All birthdays on the calendar",
     "timelineTitle": "Timeline",
     "today": "Today",
     "eventsTitle": "Events",
@@ -2173,7 +2165,7 @@
     "stageNow": "{stage} · {left}",
     "officialNotice": "Official notice",
     "eventsNote": "Dates are the game's own, in UTC+8. Countdowns use your clock.",
-    "timelineAbout": "Events from HoYoverse's official notices, the current season and Starsea Call banners, in your own time zone.",
+    "timelineAbout": "Events from HoYoverse's official notices, Starsea Call banners, seasons, crop market windows and Neighbor birthdays, in your own time zone.",
     "scrollHint": "Scroll sideways to see more.",
     "endedList": "Ended:"
   },

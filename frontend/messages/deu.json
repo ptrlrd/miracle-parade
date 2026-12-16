@@ -11,7 +11,7 @@
     "homeTitle": "Petit Planet – Wiki und Datenbank"
   },
   "calendar": {
-    "lead": "Geburtstage der Nachbarn, Saisons, Bauernmarkt-Zeiträume und die Lebewesen, die in Petit Planet nur zu bestimmten Zeiten im Jahr auftauchen.",
+    "lead": "Alle Events, Banner vom Ruf des Sternenmeers, Geburtstage der Nachbarn, Saisons und Bauernmarkt-Zeiträume in Petit Planet auf einer Zeitleiste, mit Countdowns in deiner Zeitzone und den Lebewesen, die nur zu bestimmten Zeiten im Jahr auftauchen.",
     "birthdays": "Geburtstage",
     "noBirthdays": "Keine Geburtstage",
     "seasons": "Saisons",
@@ -32,7 +32,8 @@
     "showAll": "Alle {count} zeigen",
     "showFewer": "Weniger anzeigen",
     "birthdayToday": "Heute",
-    "nextBirthday": "Als Nächstes"
+    "nextBirthday": "Als Nächstes",
+    "pageTitle": "Petit Planet Kalender: Events, Geburtstage, Saisons und Countdowns"
   },
   "planet": {
     "setMine": "Das ist mein Planet",
@@ -564,7 +565,7 @@
       "starsea": "Biome, Vorkommen",
       "shops": "Sortiment, Preise, Währungen",
       "market": "Erntepreise, Ladenfunde",
-      "calendar": "Geburtstage, Saisons",
+      "calendar": "Events, Geburtstage, Saisons",
       "news": "Offizielle Ankündigungen",
       "guides": "Erste Schritte, Tipps",
       "tools": "Tages-Tracker, Erinnerungen",
@@ -1370,7 +1371,7 @@
       },
       "calendar": {
         "title": "Kalender",
-        "body": "Geburtstage, Saisons und Marktzeiträume."
+        "body": "Events, Countdowns, Geburtstage, Saisons und Marktzeiträume."
       },
       "news": {
         "title": "Neuigkeiten",
@@ -1578,13 +1579,9 @@
         "title": "Geschenkfinder",
         "body": "Was jeder Nachbar liebt, mag und nicht mag."
       },
-      "events": {
-        "title": "Event-Uhr",
-        "body": "Countdowns bis zum Tageswechsel und bis zu dem, was als Nächstes endet."
-      },
       "calendar": {
         "title": "Kalender",
-        "body": "Geburtstage, Saisons und Marktzeiträume."
+        "body": "Events, Countdowns, Geburtstage, Saisons und Marktzeiträume."
       },
       "data": {
         "title": "Datentabellen",
@@ -1873,9 +1870,6 @@
     "tastesGroup": "Vorlieben"
   },
   "events": {
-    "title": "Event-Uhr",
-    "pageTitle": "Event-Uhr: Countdowns zu Tageswechsel, Bannern und Saisons",
-    "lead": "Alles im Spiel mit bekanntem Beginn oder Ende, das Nächste zuerst, heruntergezählt in deiner eigenen Zeitzone.",
     "loading": "Deine Uhr wird gelesen ...",
     "listTitle": "Demnächst",
     "dailyReset": "Tageswechsel",
@@ -1887,7 +1881,8 @@
       "reset": "Tageswechsel",
       "event": "Event",
       "web": "Web-Event",
-      "creation": "Kreativ-Event"
+      "creation": "Kreativ-Event",
+      "birthday": "Geburtstag"
     },
     "phase": {
       "ends": "Endet in",
@@ -1905,9 +1900,6 @@
     "leftMinutes": "{minutes} Min.",
     "leftNow": "Weniger als eine Minute",
     "localNote": "Die Zeiten werden in der Zeitzone deines Geräts angezeigt. Tageswechsel, Saisons und Marktzeiträume richten sich nach dem Spielserver, den du oben auswählst.",
-    "birthdaysTitle": "Geburtstage in den nächsten {days} Tagen",
-    "birthdaysNone": "In den nächsten {days} Tagen hat kein Nachbar Geburtstag.",
-    "birthdaysAll": "Alle Geburtstage im Kalender",
     "timelineTitle": "Zeitleiste",
     "today": "Heute",
     "eventsTitle": "Events",
@@ -1925,7 +1917,7 @@
     "stageNow": "{stage} · {left}",
     "officialNotice": "Offizielle Mitteilung",
     "eventsNote": "Die Daten sind Spielzeit in UTC+8. Countdowns folgen deiner Uhr.",
-    "timelineAbout": "Events aus den offiziellen HoYoverse-Mitteilungen, die aktuelle Saison und Banner vom Ruf des Sternenmeers in deiner Zeitzone.",
+    "timelineAbout": "Events aus den offiziellen HoYoverse-Mitteilungen, Banner vom Ruf des Sternenmeers, Saisons, Bauernmarkt-Zeiträume und Geburtstage der Nachbarn in deiner Zeitzone.",
     "scrollHint": "Seitlich scrollen für mehr.",
     "endedList": "Beendet:"
   },

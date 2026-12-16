@@ -11,7 +11,7 @@
     "homeTitle": "Petit Planet Vikisi ve Veritabanı"
   },
   "calendar": {
-    "lead": "Petit Planet'te komşuların doğum günleri, mevsimler, mahsul pazarı dönemleri ve yılın yalnızca belirli zamanlarında ortaya çıkan canlılar.",
+    "lead": "Petit Planet'teki tüm etkinlikler, Yıldız Denizi Çağrısı afişleri, komşuların doğum günleri, mevsimler ve mahsul pazarı dönemleri tek bir zaman çizelgesinde; kendi saat diliminde geri sayımlar ve yılın yalnızca belirli zamanlarında ortaya çıkan canlılarla.",
     "birthdays": "Doğum günleri",
     "noBirthdays": "Doğum günü yok",
     "seasons": "Mevsimler",
@@ -32,7 +32,8 @@
     "showAll": "{count} sonucun hepsini göster",
     "showFewer": "Daha az göster",
     "birthdayToday": "Bugün",
-    "nextBirthday": "Sıradaki"
+    "nextBirthday": "Sıradaki",
+    "pageTitle": "Petit Planet takvimi: etkinlikler, doğum günleri, mevsimler ve geri sayımlar"
   },
   "planet": {
     "setMine": "Bu benim gezegenim",
@@ -564,7 +565,7 @@
       "starsea": "biyomlar, canlılar",
       "shops": "ürünler, fiyatlar, para birimleri",
       "market": "Mahsul fiyatları, dükkan fırsatları",
-      "calendar": "Doğum günleri, mevsimler",
+      "calendar": "Etkinlikler, doğum günleri, mevsimler",
       "news": "Resmi duyurular",
       "guides": "Başlangıç, ipuçları",
       "tools": "Günlük takipçi, hatırlatıcılar",
@@ -1370,7 +1371,7 @@
       },
       "calendar": {
         "title": "Takvim",
-        "body": "Doğum günleri, mevsimler ve pazar dönemleri."
+        "body": "Etkinlikler, geri sayımlar, doğum günleri, mevsimler ve pazar dönemleri."
       },
       "news": {
         "title": "Haberler",
@@ -1578,13 +1579,9 @@
         "title": "Hediye bulucu",
         "body": "Her komşunun favorileri, sevdikleri ve sevmedikleri."
       },
-      "events": {
-        "title": "Etkinlik saati",
-        "body": "Günlük sıfırlamaya ve sıradaki bitişe geri sayımlar."
-      },
       "calendar": {
         "title": "Takvim",
-        "body": "Doğum günleri, mevsimler ve pazar dönemleri."
+        "body": "Etkinlikler, geri sayımlar, doğum günleri, mevsimler ve pazar dönemleri."
       },
       "data": {
         "title": "Veri tabloları",
@@ -1873,9 +1870,6 @@
     "tastesGroup": "Zevkler"
   },
   "events": {
-    "title": "Etkinlik saati",
-    "pageTitle": "Etkinlik saati: sıfırlamalara, etkinlik havuzlarına ve mevsimlere geri sayım",
-    "lead": "Oyunda başlangıcı veya bitişi bilinen her şey, en yakını en üstte, kendi saat diliminde geri sayımla.",
     "loading": "Saatin okunuyor...",
     "listTitle": "Yaklaşanlar",
     "dailyReset": "Günlük sıfırlama",
@@ -1887,7 +1881,8 @@
       "reset": "Sıfırlama",
       "event": "Etkinlik",
       "web": "Web etkinliği",
-      "creation": "Yaratım etkinliği"
+      "creation": "Yaratım etkinliği",
+      "birthday": "Doğum günü"
     },
     "phase": {
       "ends": "Bitmesine",
@@ -1905,9 +1900,6 @@
     "leftMinutes": "{minutes} dk",
     "leftNow": "Bir dakikadan az",
     "localNote": "Saatler cihazının saat diliminde gösterilir. Sıfırlamalar, mevsimler ve pazar dönemleri yukarıda seçtiğin oyun sunucusuna göredir.",
-    "birthdaysTitle": "Önümüzdeki {days} gündeki doğum günleri",
-    "birthdaysNone": "Önümüzdeki {days} gün içinde doğum günü olan komşu yok.",
-    "birthdaysAll": "Takvimdeki tüm doğum günleri",
     "timelineTitle": "Zaman çizelgesi",
     "today": "Bugün",
     "eventsTitle": "Etkinlikler",
@@ -1925,7 +1917,7 @@
     "stageNow": "{stage} · {left}",
     "officialNotice": "Resmî duyuru",
     "eventsNote": "Tarihler oyunun saatine göredir, UTC+8. Geri sayımlar senin saatini kullanır.",
-    "timelineAbout": "HoYoverse'ün resmî duyurularındaki etkinlikler, mevcut sezon ve Yıldız Denizi Çağrısı afişleri, kendi saat diliminde.",
+    "timelineAbout": "HoYoverse'ün resmî duyurularındaki etkinlikler, Yıldız Denizi Çağrısı afişleri, mevsimler, mahsul pazarı dönemleri ve komşuların doğum günleri, kendi saat diliminde.",
     "scrollHint": "Daha fazlası için yana kaydır.",
     "endedList": "Sona erenler:"
   },

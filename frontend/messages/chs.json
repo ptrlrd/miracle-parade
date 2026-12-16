@@ -11,7 +11,7 @@
     "homeTitle": "《星布谷地》百科与资料库"
   },
   "calendar": {
-    "lead": "《星布谷地》中友邻的生日、季节、作物市场收购期，以及只在一年中特定时段出现的生物。",
+    "lead": "《星布谷地》的活动、星海唤舟卡池、友邻生日、季节和作物市场收购期都在一条时间线上，附带你所在时区的倒计时，以及只在一年中特定时段出现的生物。",
     "birthdays": "生日",
     "noBirthdays": "没有生日",
     "seasons": "季节",
@@ -32,7 +32,8 @@
     "showAll": "显示全部 {count} 个",
     "showFewer": "收起",
     "birthdayToday": "今天",
-    "nextBirthday": "下一个"
+    "nextBirthday": "下一个",
+    "pageTitle": "《星布谷地》日历：活动、生日、季节与倒计时"
   },
   "planet": {
     "setMine": "这是我的星球",
@@ -564,7 +565,7 @@
       "starsea": "地貌、出没生物",
       "shops": "商品、价格、货币",
       "market": "作物价格、商店货品",
-      "calendar": "生日、季节",
+      "calendar": "活动、生日、季节",
       "news": "官方公告",
       "guides": "新手入门、小技巧",
       "tools": "每日清单、提醒",
@@ -1370,7 +1371,7 @@
       },
       "calendar": {
         "title": "日历",
-        "body": "生日、季节和市场收购期。"
+        "body": "活动、倒计时、生日、季节和市场收购期。"
       },
       "news": {
         "title": "新闻",
@@ -1578,13 +1579,9 @@
         "title": "礼物查询",
         "body": "每位友邻喜爱、喜欢和反感的东西。"
       },
-      "events": {
-        "title": "活动时钟",
-        "body": "每日重置和即将结束内容的倒计时。"
-      },
       "calendar": {
         "title": "日历",
-        "body": "生日、季节和市场收购期。"
+        "body": "活动、倒计时、生日、季节和市场收购期。"
       },
       "data": {
         "title": "数据表",
@@ -1873,9 +1870,6 @@
     "tastesGroup": "喜好"
   },
   "events": {
-    "title": "活动时钟",
-    "pageTitle": "活动时钟：重置、卡池和季节的倒计时",
-    "lead": "游戏中所有已知开始或结束时间的内容，按时间由近到远排列，并以你所在的时区倒计时。",
     "loading": "正在读取你的时钟…",
     "listTitle": "即将到来",
     "dailyReset": "每日重置",
@@ -1887,7 +1881,8 @@
       "reset": "重置",
       "event": "活动",
       "web": "网页活动",
-      "creation": "创作活动"
+      "creation": "创作活动",
+      "birthday": "生日"
     },
     "phase": {
       "ends": "距离结束",
@@ -1905,9 +1900,6 @@
     "leftMinutes": "{minutes} 分",
     "leftNow": "不到一分钟",
     "localNote": "时间按你设备的时区显示。重置、季节和市场收购期以你在上方选择的游戏服务器为准。",
-    "birthdaysTitle": "未来 {days} 天内的生日",
-    "birthdaysNone": "未来 {days} 天内没有友邻过生日。",
-    "birthdaysAll": "在日历上查看全部生日",
     "timelineTitle": "时间线",
     "today": "今天",
     "eventsTitle": "活动",
@@ -1925,7 +1917,7 @@
     "stageNow": "{stage} · {left}",
     "officialNotice": "官方公告",
     "eventsNote": "日期为游戏时间（UTC+8）。倒计时按你的时钟显示。",
-    "timelineAbout": "来自 HoYoverse 官方公告的活动、当前季节和星海唤舟，以你的时区显示。",
+    "timelineAbout": "来自 HoYoverse 官方公告的活动、星海唤舟、季节、作物市场收购期和友邻生日，以你的时区显示。",
     "scrollHint": "左右滑动查看更多。",
     "endedList": "已结束："
   },

@@ -6,6 +6,13 @@
       {
         "date": "2026-12-15",
         "title": {
+          "eng": "The calendar now holds the event clock: one timeline with events, banners, birthdays and seasons"
+        },
+        "href": "/calendar"
+      },
+      {
+        "date": "2026-12-15",
+        "title": {
           "eng": "A warmer, cozier redesign: cream paper pages with drawn icons, a home page that opens on the current season, wiki pages that lead with the answer, calmer filters, a search results page, copy buttons for redeem codes, and easier reading in every language"
         },
         "href": "/"
@@ -22,7 +29,7 @@
         "title": {
           "eng": "The Event clock now has a timeline of every current and upcoming event, with dates, rewards and countdowns"
         },
-        "href": "/tools/events"
+        "href": "/calendar"
       },
       {
         "date": "2026-12-14",
@@ -1415,7 +1422,7 @@
         "title": {
           "eng": "Event clock: live countdowns to the daily reset and to when banners, seasons and crop market windows end"
         },
-        "href": "/tools/events"
+        "href": "/calendar"
       },
       {
         "date": "2026-12-06",
