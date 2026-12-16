@@ -92,6 +92,8 @@ export interface LookupJob {
   status: LookupStatus;
   why: string | null;
   position: number;
+  wait_s?: number | null;
+  paused?: boolean;
   planet: LookupPlanet | null;
   token?: string;
 }

@@ -1297,7 +1297,8 @@
       "rule": {
         "listed": "Une planète déjà inscrite avec des prix à jour répond <code>ok</code> tout de suite, sans nouvelle recherche.",
         "memory": "Un code qui a échoué dans les 10 dernières minutes reçoit aussitôt le même échec.",
-        "kept": "Les tâches terminées restent lisibles pendant 24 heures. Une tâche sans réponse est retentée, jusqu'à trois fois en tout."
+        "kept": "Les tâches terminées restent lisibles pendant 24 heures. Une tâche sans réponse est retentée, jusqu'à trois fois en tout.",
+        "waiting": "Tant qu'une tâche est en file, <code>wait_s</code> estime l'attente en secondes et <code>paused</code> vaut <code>true</code> quand les recherches sont suspendues : l'attente sera alors plus longue."
       }
     }
   },
@@ -3016,6 +3017,7 @@
       "queued": "{count, plural, one {# planète avant la tienne} other {# planètes avant la tienne}}",
       "running": "Recherche de {code}…",
       "patience": "Cela prend en général quelques secondes. Tu peux fermer cette fenêtre : la recherche continue.",
+      "paused": "Les recherches sont suspendues pour le moment, cela peut prendre du temps. Vous pouvez réessayer plus tard.",
       "stop": "Ne plus attendre",
       "found": "Voici ta planète. Vérifie que tout est juste.",
       "alreadyListed": "Cette planète est déjà sur le tableau avec les prix du jour.",

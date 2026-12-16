@@ -1297,7 +1297,8 @@
       "rule": {
         "listed": "Um planeta já anunciado com preços atuais responde <code>ok</code> na hora, sem nova busca.",
         "memory": "Um código que falhou nos últimos 10 minutos recebe a mesma falha na hora.",
-        "kept": "Tarefas terminadas ficam disponíveis por 24 horas. Uma tarefa sem resposta é tentada de novo, até três vezes no total."
+        "kept": "Tarefas terminadas ficam disponíveis por 24 horas. Uma tarefa sem resposta é tentada de novo, até três vezes no total.",
+        "waiting": "Enquanto um trabalho está na fila, <code>wait_s</code> estima a espera em segundos e <code>paused</code> é <code>true</code> quando as buscas estão pausadas, então a espera será maior."
       }
     }
   },
@@ -3016,6 +3017,7 @@
       "queued": "{count, plural, one {# planeta antes do seu} other {# planetas antes do seu}}",
       "running": "Buscando {code}…",
       "patience": "Costuma levar alguns segundos. Você pode fechar esta janela; a busca continua.",
+      "paused": "As buscas estão pausadas agora, então pode demorar. Você pode tentar de novo mais tarde.",
       "stop": "Parar de esperar",
       "found": "Aqui está seu planeta. Confira se está tudo certo.",
       "alreadyListed": "Este planeta já está no mural com os preços de hoje.",

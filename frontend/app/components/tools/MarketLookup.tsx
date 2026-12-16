@@ -137,7 +137,9 @@ export function MarketLookup({
             <WaitingDots />
             {line}
           </span>
-          <span className="text-small text-muted">{t("patience")}</span>
+          <span className="text-small text-muted">
+            {job?.paused ? t("paused") : t("patience")}
+          </span>
         </div>
         <div>
           <Button variant="secondary" onClick={onReset} className="min-h-11">

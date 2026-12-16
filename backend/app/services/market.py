@@ -122,6 +122,8 @@ class CheckedListing:
     name: str
     crops: list[dict[str, Any]]
     shop: list[Any]
+    owner_uid: int | None = None
+    fetched_at: datetime | None = None
 
 
 def account_owner(user_id: uuid.UUID) -> Owner:
@@ -529,6 +531,8 @@ def store_listing(session: Session, owner: Owner, checked: CheckedListing) -> Ma
     listing.name = checked.name
     listing.crops = checked.crops
     listing.shop = checked.shop
+    listing.owner_uid = checked.owner_uid
+    listing.fetched_at = checked.fetched_at
     listing.saved_at = now
     listing.expires_at = now + timedelta(hours=LISTING_HOURS)
     session.flush()

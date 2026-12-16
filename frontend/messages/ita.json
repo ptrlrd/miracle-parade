@@ -1297,7 +1297,8 @@
       "rule": {
         "listed": "Un pianeta già in bacheca con prezzi attuali risponde subito <code>ok</code>, senza una nuova ricerca.",
         "memory": "Un codice che non è riuscito negli ultimi 10 minuti riceve subito lo stesso errore.",
-        "kept": "I lavori finiti restano leggibili per 24 ore. Un lavoro senza risposta viene ritentato, fino a tre volte in tutto."
+        "kept": "I lavori finiti restano leggibili per 24 ore. Un lavoro senza risposta viene ritentato, fino a tre volte in tutto.",
+        "waiting": "Mentre un lavoro è in coda, <code>wait_s</code> stima l'attesa in secondi e <code>paused</code> è <code>true</code> quando le ricerche sono sospese, quindi l'attesa sarà più lunga."
       }
     }
   },
@@ -3016,6 +3017,7 @@
       "queued": "{count, plural, one {# pianeta prima del tuo} other {# pianeti prima del tuo}}",
       "running": "Ricerca di {code}…",
       "patience": "Di solito bastano pochi secondi. Puoi chiudere questa finestra: la ricerca continua.",
+      "paused": "Le ricerche sono sospese in questo momento, quindi potrebbe volerci un po'. Puoi riprovare più tardi.",
       "stop": "Smetti di aspettare",
       "found": "Ecco il tuo pianeta. Controlla che sia tutto giusto.",
       "alreadyListed": "Questo pianeta è già in bacheca con i prezzi di oggi.",

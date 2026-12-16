@@ -1297,7 +1297,8 @@
       "rule": {
         "listed": "Planet yang sudah terdaftar dengan harga terkini langsung menjawab <code>ok</code>, tanpa pencarian baru.",
         "memory": "Kode yang gagal dalam 10 menit terakhir langsung mendapat kegagalan yang sama.",
-        "kept": "Job yang selesai tetap bisa dibaca selama 24 jam. Job yang tidak mendapat jawaban dicoba lagi, total hingga tiga kali."
+        "kept": "Job yang selesai tetap bisa dibaca selama 24 jam. Job yang tidak mendapat jawaban dicoba lagi, total hingga tiga kali.",
+        "waiting": "Selama pekerjaan mengantre, <code>wait_s</code> memperkirakan lama menunggu dalam detik dan <code>paused</code> bernilai <code>true</code> saat pencarian sedang dijeda, jadi menunggunya lebih lama."
       }
     }
   },
@@ -3016,6 +3017,7 @@
       "queued": "{count, plural, other {# planet di depan planetmu}}",
       "running": "Mencari {code}…",
       "patience": "Biasanya hanya beberapa detik. Kamu boleh menutup jendela ini; pencarian tetap berjalan.",
+      "paused": "Pencarian sedang dijeda, jadi mungkin perlu waktu. Kamu bisa mencoba lagi nanti.",
       "stop": "Berhenti menunggu",
       "found": "Ini planetmu. Periksa apakah semuanya sudah benar.",
       "alreadyListed": "Planet ini sudah ada di papan dengan harga hari ini.",

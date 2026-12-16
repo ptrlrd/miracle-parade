@@ -1297,7 +1297,8 @@
       "rule": {
         "listed": "Güncel fiyatlarla zaten listelenmiş bir gezegen, yeni arama yapılmadan hemen <code>ok</code> yanıtı verir.",
         "memory": "Son 10 dakikada başarısız olan bir kod hemen aynı hatayı alır.",
-        "kept": "Biten işler 24 saat okunabilir. Yanıt alamayan bir iş toplamda en fazla üç kez yeniden denenir."
+        "kept": "Biten işler 24 saat okunabilir. Yanıt alamayan bir iş toplamda en fazla üç kez yeniden denenir.",
+        "waiting": "Bir iş sıradayken <code>wait_s</code> bekleme süresini saniye olarak tahmin eder; aramalar duraklatıldığında <code>paused</code> <code>true</code> olur ve bekleme daha uzun sürer."
       }
     }
   },
@@ -3016,6 +3017,7 @@
       "queued": "{count, plural, one {Seninkinden önce # gezegen var} other {Seninkinden önce # gezegen var}}",
       "running": "{code} aranıyor…",
       "patience": "Genellikle birkaç saniye sürer. Bu pencereyi kapatabilirsin; arama devam eder.",
+      "paused": "Aramalar şu anda duraklatıldı, bu yüzden biraz sürebilir. Daha sonra tekrar deneyebilirsin.",
       "stop": "Beklemeyi bırak",
       "found": "İşte gezegenin. Her şeyin doğru olduğunu kontrol et.",
       "alreadyListed": "Bu gezegen bugünün fiyatlarıyla zaten panoda.",

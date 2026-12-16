@@ -1297,7 +1297,8 @@
       "rule": {
         "listed": "Hành tinh đã được đăng với giá hiện tại sẽ trả về <code>ok</code> ngay, không cần tra lại.",
         "memory": "Mã thất bại trong 10 phút gần nhất sẽ nhận ngay lỗi giống vậy.",
-        "kept": "Job đã xong vẫn đọc được trong 24 giờ. Job không nhận được trả lời sẽ được thử lại, tối đa ba lần tất cả."
+        "kept": "Job đã xong vẫn đọc được trong 24 giờ. Job không nhận được trả lời sẽ được thử lại, tối đa ba lần tất cả.",
+        "waiting": "Khi một công việc đang chờ, <code>wait_s</code> ước tính thời gian chờ tính bằng giây và <code>paused</code> là <code>true</code> khi việc tra cứu đang tạm dừng, nên sẽ phải chờ lâu hơn."
       }
     }
   },
@@ -3016,6 +3017,7 @@
       "queued": "{count, plural, other {Còn # hành tinh trước bạn}}",
       "running": "Đang tra {code}…",
       "patience": "Thường chỉ mất vài giây. Bạn có thể đóng cửa sổ này; việc tra cứu vẫn tiếp tục.",
+      "paused": "Việc tra cứu đang tạm dừng nên có thể mất một lúc. Bạn có thể thử lại sau.",
       "stop": "Thôi chờ",
       "found": "Hành tinh của bạn đây. Hãy kiểm tra xem đã đúng chưa.",
       "alreadyListed": "Hành tinh này đã có trên bảng với giá hôm nay.",

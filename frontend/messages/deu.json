@@ -1297,7 +1297,8 @@
       "rule": {
         "listed": "Ein Planet, der schon mit aktuellen Preisen eingetragen ist, antwortet sofort mit <code>ok</code>, ohne neue Suche.",
         "memory": "Ein Code, der in den letzten 10 Minuten fehlschlug, bekommt sofort wieder denselben Fehler.",
-        "kept": "Beendete Aufträge bleiben 24 Stunden lesbar. Ein Auftrag ohne Antwort wird erneut versucht, insgesamt bis zu dreimal."
+        "kept": "Beendete Aufträge bleiben 24 Stunden lesbar. Ein Auftrag ohne Antwort wird erneut versucht, insgesamt bis zu dreimal.",
+        "waiting": "Solange ein Auftrag wartet, schätzt <code>wait_s</code> die Wartezeit in Sekunden, und <code>paused</code> ist <code>true</code>, wenn Abfragen pausiert sind; dann dauert es länger."
       }
     }
   },
@@ -3016,6 +3017,7 @@
       "queued": "{count, plural, one {# Planet vor deinem} other {# Planeten vor deinem}}",
       "running": "{code} wird gesucht …",
       "patience": "Das dauert meist nur ein paar Sekunden. Du kannst dieses Fenster schließen; die Suche läuft weiter.",
+      "paused": "Abfragen sind gerade pausiert, das kann also dauern. Du kannst es später noch einmal versuchen.",
       "stop": "Nicht mehr warten",
       "found": "Hier ist dein Planet. Prüf, ob alles stimmt.",
       "alreadyListed": "Dieser Planet steht schon mit den heutigen Preisen am Brett.",

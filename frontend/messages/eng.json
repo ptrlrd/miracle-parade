@@ -1545,7 +1545,8 @@
       "rule": {
         "listed": "A planet already listed with current prices answers <code>ok</code> at once, without a new lookup.",
         "memory": "A code that failed in the last 10 minutes gets the same failure again at once.",
-        "kept": "Finished jobs stay readable for 24 hours. A job that gets no answer is tried again, up to three times in all."
+        "kept": "Finished jobs stay readable for 24 hours. A job that gets no answer is tried again, up to three times in all.",
+        "waiting": "While a job is queued, <code>wait_s</code> estimates the wait in seconds and <code>paused</code> is <code>true</code> when lookups are on hold, so the wait will be longer."
       }
     }
   },
@@ -3265,6 +3266,7 @@
       "queued": "{count, plural, one {# planet ahead of yours} other {# planets ahead of yours}}",
       "running": "Looking up {code}…",
       "patience": "This usually takes a few seconds. You can close this window; the lookup keeps going.",
+      "paused": "Lookups are paused right now, so this may take a while. You can try again later.",
       "stop": "Stop waiting",
       "found": "Here's your planet. Check that it looks right.",
       "alreadyListed": "This planet is already on the board with today's prices.",

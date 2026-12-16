@@ -94,31 +94,50 @@ LOOKUP_DATA = {
 }
 
 
-def answer_ok(code=CODE, crops=None, items=None):
+OWNER_UID = 912345678012
+FETCHED_AT = 1797300000
+
+
+def answer_ok(code=CODE, crops=None, items=None, server="eu", **planet_extra):
     return {
         "status": "ok",
-        "fetched_at": 1797382873,
-        "code": code,
-        "greenmarket": {
-            "open": True,
-            "crops": crops
-            if crops is not None
-            else [
-                {"item_id": 30215, "multiplier": 203},
-                {"item_id": 30220, "multiplier": None},
-                {"item_id": 120138, "multiplier": 229},
-            ],
-        },
-        "glenn": {
-            "items": items
-            if items is not None
-            else [
-                {"item_id": 1132, "price": 380},
-                {"item_id": 1333, "price": 0},
-                {"item_id": 2000050, "price": 10},
-            ]
+        "fetched_at": FETCHED_AT,
+        "server": server,
+        "owner_uid": OWNER_UID,
+        "planet": {
+            "code": code,
+            "greenmarket": {
+                "open": True,
+                "crops": crops
+                if crops is not None
+                else [
+                    {"item_id": 30215, "multiplier": 203},
+                    {"item_id": 30220, "multiplier": None},
+                    {"item_id": 120138, "multiplier": 229},
+                ],
+            },
+            "glenn": {
+                "items": items
+                if items is not None
+                else [
+                    {"item_id": 1132, "price": 380},
+                    {"item_id": 1333, "price": 0},
+                    {"item_id": 2000050, "price": 10},
+                ]
+            },
+            **planet_extra,
         },
     }
+
+
+def without(body, *path):
+    trimmed = {**body, "planet": {**body["planet"]}}
+    *parents, last = path
+    target = trimmed
+    for key in parents:
+        target = target[key]
+    del target[last]
+    return trimmed
 
 
 @pytest.fixture()
@@ -281,7 +300,12 @@ def test_a_lookup_lists_the_planet_for_whoever_asked(anon, worker, db, stocked):
     assert sorted(sightings) == ["carrot", "furniture.1132", "furniture.1333", "wheat"]
 
     assert reply(worker, job["id"], answer_ok()).status_code == 404
-    assert db.scalar(select(MarketListing.id).where(MarketListing.star_code == CODE))
+    listing = db.scalar(select(MarketListing).where(MarketListing.star_code == CODE))
+    assert listing.owner_uid == OWNER_UID
+    assert listing.fetched_at == datetime.fromtimestamp(FETCHED_AT, UTC)
+    stored = db.get(PlanetLookup, job["id"])
+    assert stored.owner_uid == OWNER_UID
+    assert stored.fetched_at == datetime.fromtimestamp(FETCHED_AT, UTC)
 
 
 def test_a_signed_in_member_owns_the_looked_up_listing(login, worker, stocked):
@@ -417,16 +441,14 @@ def test_a_retry_without_a_pause_hands_out_at_once(anon, worker, stocked):
     "body",
     [
         {**answer_ok(), "visit": {"visit_code": "AB23CD34"}},
+        answer_ok(visit={"visit_code": "AB23CD34"}),
+        {**answer_ok(), "messages": [{"id": 1}]},
+        answer_ok(raw=[{"field": 1}]),
         {"status": "failed", "why": "down"},
         {"status": "failed", "why": "something"},
         {"status": "maybe"},
         {"status": "retry", "pause_s": 4000},
-        answer_ok(code="EUR-AB23CD99"),
-        answer_ok(crops=[{"item_id": 30215, "multiplier": 1001}]),
-        answer_ok(crops=[{"item_id": "30215", "multiplier": 100}]),
-        answer_ok(items=[{"item_id": 1132, "price": -1}]),
-        answer_ok(items=[{"item_id": 1132, "price": 1}] * 401),
-        {key: value for key, value in answer_ok().items() if key != "fetched_at"},
+        {"status": "retry", "why": 5},
         [],
     ],
 )
@@ -435,6 +457,36 @@ def test_invalid_answers_are_422_and_end_the_job(anon, worker, body, stocked):
     take(worker)
     assert reply(worker, job, body).status_code == 422
     assert follow(anon, job)["status"] == "failed"
+    assert reply(worker, job, answer_ok()).status_code == 404
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        answer_ok(code="EUR-AB23CD99"),
+        answer_ok(code="USA-AB23CD34"),
+        answer_ok(server="us"),
+        answer_ok(crops=[{"item_id": 30215, "multiplier": 1001}]),
+        answer_ok(crops=[{"item_id": "30215", "multiplier": 100}]),
+        answer_ok(items=[{"item_id": 1132, "price": -1}]),
+        answer_ok(items=[{"item_id": 1132, "price": 1}] * 401),
+        answer_ok(resets={"prices": 1000, "glenn": 2000}),
+        answer_ok(resets={"prices": "soon"}),
+        {key: value for key, value in answer_ok().items() if key != "fetched_at"},
+        {key: value for key, value in answer_ok().items() if key != "owner_uid"},
+        {**answer_ok(), "owner_uid": "912345678012"},
+        {**answer_ok(), "fetched_at": 4102444800},
+        {key: value for key, value in answer_ok().items() if key != "planet"},
+        without(answer_ok(), "planet", "glenn"),
+    ],
+)
+def test_an_ok_answer_whose_row_fails_a_check_ends_as_shape(anon, worker, db, body, stocked):
+    job = submit(anon)["id"]
+    take(worker)
+    response = reply(worker, job, body)
+    assert response.status_code == 200, response.text
+    assert (follow(anon, job)["status"], follow(anon, job)["why"]) == ("failed", "shape")
+    assert db.scalar(select(MarketListing.id)) is None
     assert reply(worker, job, answer_ok()).status_code == 404
 
 
@@ -457,6 +509,74 @@ def test_an_answer_the_site_cannot_use_fails_with_shape(anon, worker, db, crops,
     assert db.scalar(select(MarketListing.id)) is None
 
 
+def test_items_and_crops_the_site_does_not_know_are_left_out(anon, worker, stocked):
+    queued = submit(anon)
+    take(worker)
+    crops = [{"item_id": 99999, "multiplier": 150}, {"item_id": 30215, "multiplier": 100}]
+    items = [{"item_id": 424242, "price": 10}, {"item_id": 1132, "price": 380}]
+    reply(worker, queued["id"], answer_ok(crops=crops, items=items))
+    done = follow(anon, queued["id"])
+    assert done["status"] == "ok"
+    assert [crop["item_id"] for crop in done["planet"]["greenmarket"]["crops"]] == [30215]
+    assert [item["key"] for item in done["planet"]["glenn"]["items"]] == ["furniture.1132"]
+
+
+def test_an_answer_with_future_resets_is_listed(anon, worker, stocked):
+    queued = submit(anon)
+    take(worker)
+    later = int(datetime.now(UTC).timestamp()) + 3600
+    body = answer_ok(resets={"glenn": later + 3600, "prices": later})
+    assert reply(worker, queued["id"], body).status_code == 200
+    assert follow(anon, queued["id"])["status"] == "ok"
+
+
+def _mentions(value, needle):
+    if isinstance(value, dict):
+        return any(needle in str(key) or _mentions(each, needle) for key, each in value.items())
+    if isinstance(value, list):
+        return any(_mentions(each, needle) for each in value)
+    return needle in str(value)
+
+
+def test_the_owner_uid_is_never_served(anon, worker, stocked):
+    queued = submit(anon)
+    token = queued["token"]
+    take(worker)
+    reply(worker, queued["id"], answer_ok())
+    answers = [
+        anon.get(f"{JOB}/{queued['id']}"),
+        anon.post(JOB, json={"code": CODE}),
+        anon.get(f"/v1/market/planets/job/{queued['id']}"),
+        anon.get("/api/editor/market/mine", headers={TOKEN: token}),
+        anon.get("/api/editor/market/listings", params={"server": "europe"}),
+        anon.get("/api/editor/market/board", params={"server": "europe"}),
+    ]
+    assert [response.status_code for response in answers] == [200] * len(answers)
+    served = [response.json() for response in answers]
+    assert served[3]["listing"]["starCode"] == CODE
+    assert served[4]["listings"]
+    assert anon.get(f"{JOB}/{queued['id']}").json()["planet"]["code"] == CODE
+    for body in served:
+        assert not _mentions(body, "owner_uid")
+        assert not _mentions(body, "ownerUid")
+        assert not _mentions(body, str(OWNER_UID))
+        assert not _mentions(body, "fetched_at")
+        assert not _mentions(body, str(FETCHED_AT))
+
+
+def test_a_queued_job_tells_the_wait_and_whether_the_queue_is_paused(anon, worker, db, stocked):
+    first = submit(anon)
+    second = submit(anon, "EUR-AB23CD99")
+    assert (first["wait_s"], first["paused"]) == (0, False)
+    assert (second["position"], second["wait_s"]) == (1, planet_lookup.WAIT_SECONDS_EACH)
+    take(worker)
+    note = {"status": "retry", "why": "OSError", "pause_s": 600}
+    reply(worker, first["id"], note)
+    held = follow(anon, second["id"])
+    assert held["paused"] is True and held["wait_s"] == 0
+    assert follow(anon, first["id"])["wait_s"] == planet_lookup.WAIT_SECONDS_EACH
+
+
 def test_items_known_but_not_in_the_daily_pool_are_left_out(anon, worker, stocked):
     queued = submit(anon)
     take(worker)
@@ -475,6 +595,8 @@ def test_text_that_is_not_a_star_code_is_not_queued(anon, worker, stocked):
         "status": "failed",
         "why": "shape",
         "position": 0,
+        "wait_s": None,
+        "paused": False,
         "planet": None,
     }
     assert worker.get(NEXT).status_code == 204

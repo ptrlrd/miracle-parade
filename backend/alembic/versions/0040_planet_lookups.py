@@ -36,6 +36,8 @@ def upgrade() -> None:
         sa.Column("queued_at", sa.DateTime(timezone=True), nullable=False),
         sa.Column("handed_out_at", sa.DateTime(timezone=True), nullable=True),
         sa.Column("finished_at", sa.DateTime(timezone=True), nullable=True),
+        sa.Column("owner_uid", sa.BigInteger, nullable=True),
+        sa.Column("fetched_at", sa.DateTime(timezone=True), nullable=True),
         sa.CheckConstraint(
             "num_nonnulls(user_id, token_hash, owner_ref_hash) = 1",
             name="ck_planet_lookups_one_owner",
@@ -47,6 +49,10 @@ def upgrade() -> None:
     op.create_index("ix_planet_lookups_queue", "planet_lookups", ["status", "queued_at", "id"])
     op.create_index("ix_planet_lookups_code", "planet_lookups", ["code", "created_at"])
     op.create_index("ix_planet_lookups_user_id", "planet_lookups", ["user_id"])
+    op.add_column("market_listings", sa.Column("owner_uid", sa.BigInteger, nullable=True))
+    op.add_column(
+        "market_listings", sa.Column("fetched_at", sa.DateTime(timezone=True), nullable=True)
+    )
     op.create_table(
         "planet_lookup_pause",
         sa.Column("id", sa.Integer, primary_key=True, autoincrement=False),
@@ -56,6 +62,8 @@ def upgrade() -> None:
 
 def downgrade() -> None:
     op.drop_table("planet_lookup_pause")
+    op.drop_column("market_listings", "fetched_at")
+    op.drop_column("market_listings", "owner_uid")
     op.drop_index("ix_planet_lookups_user_id", table_name="planet_lookups")
     op.drop_index("ix_planet_lookups_code", table_name="planet_lookups")
     op.drop_index("ix_planet_lookups_queue", table_name="planet_lookups")

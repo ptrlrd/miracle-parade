@@ -41,13 +41,13 @@ const LOOKUP_ERRORS = [
   ["409", "many"],
   ["429", "cooldown"],
 ] as const;
-const LOOKUP_RULES = ["listed", "memory", "kept"] as const;
+const LOOKUP_RULES = ["waiting", "listed", "memory", "kept"] as const;
 const LOOKUP_EXAMPLE = `curl -X POST ${BASE}/market/planets/job \\
   -H "content-type: application/json" \\
   -d '{"code": "eur ab23cd34"}'
 
 {"id": 1, "code": "EUR-AB23CD34", "server": "eu", "status": "queued",
- "why": null, "position": 0, "planet": null}
+ "why": null, "position": 0, "wait_s": 0, "paused": false, "planet": null}
 
 curl ${BASE}/market/planets/job/1`;
 const TERMS = ["credit", "unofficial", "noArt", "changes"] as const;
