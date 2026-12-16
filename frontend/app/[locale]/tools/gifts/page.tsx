@@ -18,6 +18,7 @@ import { pageMetadata } from "@/lib/seo";
 import type { Entity, EntityRef, Localized } from "@/types/game-data";
 import { PageData } from "@/app/components/server/PageData";
 import { TitleMark } from "@/app/components/icons/ArtMark";
+import { SharePage } from "@/app/components/share/SharePage";
 
 const REF_BATCH = 150;
 
@@ -95,7 +96,8 @@ export default async function GiftFinderPage() {
           </p>
           <div className="mt-1 flex items-center gap-2.5">
             <TitleMark name="gift" />
-            <h1>{t("gifts.title")}</h1>
+            <h1 className="min-w-0">{t("gifts.title")}</h1>
+            <SharePage title={t("gifts.title")} className="ms-auto shrink-0" />
           </div>
           <p className="mt-2 max-w-measure text-small sm:text-base">{t("gifts.lead")}</p>
         </header>

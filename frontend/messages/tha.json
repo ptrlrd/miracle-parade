@@ -3602,5 +3602,24 @@
     "iconIndex": "ไอคอน, สไปรต์, แอสเซต, รายการไอคอน",
     "contribute": "ร่วมแก้ไข, แก้ไข, ช่วยเหลือ, แก้ไขวิกิ",
     "privacy": "ความเป็นส่วนตัว, คุกกี้, การติดตาม"
+  },
+  "shareCard": {
+    "tagline": "วิกิ {game}",
+    "tool": "เครื่องมือ",
+    "wiki": "วิกิ",
+    "when": "ช่วงเวลา",
+    "ingredients": "วัตถุดิบ",
+    "chefLevel": "เชฟ Lv.{level}",
+    "priceRange": "{min}–{max} {currency}"
+  },
+  "sharePage": {
+    "button": "แชร์",
+    "title": "แชร์หน้านี้",
+    "copyLink": "คัดลอกลิงก์",
+    "copied": "คัดลอกลิงก์แล้ว",
+    "copyFailed": "คัดลอกไม่ได้ ลิงก์เดียวกันอยู่ในแถบที่อยู่",
+    "postToX": "โพสต์ลง X",
+    "more": "แอปอื่น",
+    "post": "{title} #PetitPlanet"
   }
 }

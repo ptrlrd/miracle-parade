@@ -18,6 +18,7 @@ import { jsonLd, pageMetadata } from "@/lib/seo";
 import { ENTITY_KINDS, type Entity, type EntityKind, type EntityRef } from "@/types/game-data";
 import { PageData } from "@/app/components/server/PageData";
 import { TitleMark } from "@/app/components/icons/ArtMark";
+import { SharePage } from "@/app/components/share/SharePage";
 
 const HOW = ["same", "plant", "water", "helper", "bud", "revert"] as const;
 const QUESTIONS = ["random", "limit", "pairs", "odds"] as const;
@@ -102,7 +103,8 @@ export default async function FlowerBreedingPage() {
           </p>
           <div className="mt-1 flex items-center gap-2.5">
             <TitleMark name="flower" />
-            <h1>{t("flowers.title")}</h1>
+            <h1 className="min-w-0">{t("flowers.title")}</h1>
+            <SharePage title={t("flowers.title")} className="ms-auto shrink-0" />
           </div>
           <p className="mt-2 max-w-measure text-small sm:text-base">{t("flowers.lead")}</p>
         </header>

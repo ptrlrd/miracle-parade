@@ -5,6 +5,7 @@ import { QuestionList } from "@/app/components/tools/Questions";
 import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
 import { TitleMark } from "@/app/components/icons/ArtMark";
+import { SharePage } from "@/app/components/share/SharePage";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("questions");
@@ -32,7 +33,8 @@ export default async function QuestionsPage() {
           </p>
           <div className="mt-1 flex items-center gap-2.5">
             <TitleMark name="question" />
-            <h1>{t("questions.title")}</h1>
+            <h1 className="min-w-0">{t("questions.title")}</h1>
+            <SharePage title={t("questions.title")} className="ms-auto shrink-0" />
           </div>
           <p className="mt-2 max-w-measure text-small sm:text-base">{t("questions.lead")}</p>
         </header>

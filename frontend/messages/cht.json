@@ -3602,5 +3602,24 @@
     "iconIndex": "圖示, 素材, 圖示列表",
     "contribute": "貢獻, 編輯, 幫忙, 維基編輯",
     "privacy": "隱私, Cookie, 資料政策"
+  },
+  "shareCard": {
+    "tagline": "{game} Wiki",
+    "tool": "工具",
+    "wiki": "Wiki",
+    "when": "出沒",
+    "ingredients": "食材",
+    "chefLevel": "廚師 Lv.{level}",
+    "priceRange": "{min}–{max} {currency}"
+  },
+  "sharePage": {
+    "button": "分享",
+    "title": "分享此頁面",
+    "copyLink": "複製連結",
+    "copied": "已複製連結",
+    "copyFailed": "無法複製。網址列裡是同一個連結。",
+    "postToX": "發布到 X",
+    "more": "更多應用程式",
+    "post": "{title} #PetitPlanet"
   }
 }

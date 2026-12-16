@@ -3852,5 +3852,24 @@
     "iconIndex": "icons, sprites, assets, icon list",
     "contribute": "contribute, edit, help out, volunteer, wiki editing",
     "privacy": "privacy, cookies, data policy, tracking"
+  },
+  "shareCard": {
+    "tagline": "{game} Wiki",
+    "tool": "Tool",
+    "wiki": "Wiki",
+    "when": "When",
+    "ingredients": "Ingredients",
+    "chefLevel": "Chef Lv. {level}",
+    "priceRange": "{min}–{max} {currency}"
+  },
+  "sharePage": {
+    "button": "Share",
+    "title": "Share this page",
+    "copyLink": "Copy link",
+    "copied": "Link copied",
+    "copyFailed": "Couldn't copy. Your address bar has the same link.",
+    "postToX": "Post to X",
+    "more": "More apps",
+    "post": "{title} #PetitPlanet"
   }
 }

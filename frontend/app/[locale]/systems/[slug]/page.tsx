@@ -24,6 +24,7 @@ import {
 } from "@/lib/systems";
 import { toolLink } from "@/lib/tool-links";
 import { TitleMark } from "@/app/components/icons/ArtMark";
+import { SharePage } from "@/app/components/share/SharePage";
 
 type Props = PageProps<"/[locale]/systems/[slug]">;
 
@@ -92,7 +93,8 @@ export default async function SystemPage({ params }: Props) {
           </p>
           <div className="mt-1 flex items-center gap-2.5">
             <TitleMark name={system.art} />
-            <h1>{t(`systems.items.${system.slug}.name`)}</h1>
+            <h1 className="min-w-0">{t(`systems.items.${system.slug}.name`)}</h1>
+            <SharePage title={t(`systems.items.${system.slug}.name`)} className="ms-auto shrink-0" />
           </div>
           <p className="mt-2 max-w-measure text-small sm:text-base">
             {t(`systems.items.${system.slug}.body`)}

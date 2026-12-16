@@ -7,6 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { getSellables, getShopCurrencyName } from "@/lib/calculator-data";
 import { pageMetadata } from "@/lib/seo";
 import { TitleMark } from "@/app/components/icons/ArtMark";
+import { SharePage } from "@/app/components/share/SharePage";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("profit");
@@ -38,7 +39,8 @@ export default async function ProfitCalculatorPage() {
           </p>
           <div className="mt-1 flex items-center gap-2.5">
             <TitleMark name="coins" />
-            <h1>{t("profit.title")}</h1>
+            <h1 className="min-w-0">{t("profit.title")}</h1>
+            <SharePage title={t("profit.title")} className="ms-auto shrink-0" />
           </div>
           <p className="mt-2 max-w-measure text-small sm:text-base">{t("profit.lead")}</p>
         </header>

@@ -3602,5 +3602,24 @@
     "iconIndex": "biểu tượng, sprite, tài nguyên, danh sách biểu tượng",
     "contribute": "đóng góp, chỉnh sửa, giúp đỡ, sửa wiki",
     "privacy": "quyền riêng tư, cookie, theo dõi"
+  },
+  "shareCard": {
+    "tagline": "Wiki {game}",
+    "tool": "Công cụ",
+    "wiki": "Wiki",
+    "when": "Khi nào",
+    "ingredients": "Nguyên liệu",
+    "chefLevel": "Đầu bếp Lv.{level}",
+    "priceRange": "{min}–{max} {currency}"
+  },
+  "sharePage": {
+    "button": "Chia sẻ",
+    "title": "Chia sẻ trang này",
+    "copyLink": "Sao chép liên kết",
+    "copied": "Đã sao chép liên kết",
+    "copyFailed": "Không sao chép được. Thanh địa chỉ có cùng liên kết.",
+    "postToX": "Đăng lên X",
+    "more": "Ứng dụng khác",
+    "post": "{title} #PetitPlanet"
   }
 }

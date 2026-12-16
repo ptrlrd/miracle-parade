@@ -6,6 +6,13 @@
       {
         "date": "2026-12-16",
         "title": {
+          "eng": "Links to the wiki now show a rich picture card on X, Discord and Reddit, and every page has a Share button"
+        },
+        "href": "/tools"
+      },
+      {
+        "date": "2026-12-16",
+        "title": {
           "eng": "Every recipe by Chef Level on one page, with shareable level cards"
         },
         "href": "/recipes/by-chef-level"

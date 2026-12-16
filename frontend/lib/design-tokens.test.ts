@@ -2,6 +2,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
 import { BAR_COLOR } from "./site";
+import { CARD_TOKENS } from "./share-card/palette";
 
 const ROOT = join(__dirname, "..");
 const PALETTE =
@@ -13,6 +14,8 @@ const HEX = /#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b/g;
 const HEX_ALLOWED: Record<string, string[]> = {
   "lib/site.ts": ["#414d60"],
 };
+
+const TOKEN_MIRRORS = new Set(["lib/share-card/palette.ts"]);
 
 const LEGACY =
   /(?<![\w-])(?:[a-z-]+:)*(?:(?:text|bg|border(?:-[trblxyse])?|from|to|via|ring|fill|stroke|divide|outline|decoration)-(?:gold|mint|coral|lilac|sky|plate|plate-shade|plate-ink|plate-muted|plate-rule|cover|ground-raised|ground-sunk|well|positive|notice|warning|section-ink|neighbors|gallery|furniture|recipes|starsea)|bg-(?:primary|secondary|card-hover|card)|text-(?:primary|on-accent|board)|(?:border(?:-[trblxyse])?|divide|ring|outline)-(?:soft|strong)|rounded(?:-[trblse]{1,2})?-(?:card|inner|plate|control)|shadow-(?:card|lift|plate|raised|modal)|on-(?:plate|cover|board)|plate-grid(?:-stamp|-standard)?|plate-rise|stamp-in|lift|sparkle)(?:\/\d{1,3})?(?![\w-])/g;
@@ -52,6 +55,7 @@ describe("design tokens in components", () => {
   it("does not hardcode hex colors", () => {
     const hits: string[] = [];
     for (const f of files) {
+      if (TOKEN_MIRRORS.has(rel(f))) continue;
       const allowed = HEX_ALLOWED[rel(f)] ?? [];
       const src = readFileSync(f, "utf8");
       for (const m of src.matchAll(HEX)) {
@@ -229,4 +233,14 @@ describe("token contrast (WCAG AA)", () => {
       expect(check(UI_PAIRS, 3)).toEqual([]);
     });
   }
+});
+
+describe("share card palette", () => {
+  const css = readFileSync(join(ROOT, "app", "globals.css"), "utf8");
+  const dark = parseBlock(css, ":root");
+
+  it("mirrors the default look's tokens exactly", () => {
+    const drift = Object.entries(CARD_TOKENS).filter(([name, hex]) => dark[`--${name}`]?.toLowerCase() !== hex);
+    expect(drift, "Copy the value from app/globals.css into lib/share-card/palette.ts.").toEqual([]);
+  });
 });

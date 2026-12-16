@@ -10,7 +10,7 @@ import { HTML_LANG } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { distinctNews, getNews, getNewsItem } from "@/lib/api";
 import { inEnglish, localize } from "@/lib/localize";
-import { absoluteUrl, alternatesFor, GAME_NAME, jsonLd, localePath, clip, fitTitle, shareMeta } from "@/lib/seo";
+import { absoluteUrl, alternatesFor, GAME_NAME, jsonLd, localePath, clip, fitTitle, shareMeta, twitterCard } from "@/lib/seo";
 import { buildTimeSlugs } from "@/lib/site";
 
 type Props = { params: Promise<{ locale: string; id: string }> };
@@ -29,6 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     localize(item.summary, locale) || t("news.itemDescription", { title: item.officialTitle }),
   );
   const href = `/news/${item.id}`;
+  const share = shareMeta(locale, { title: shown, description, href });
   return {
     title,
     description,
@@ -36,12 +37,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     robots: UNINDEXED_ROBOTS,
     alternates: alternatesFor(href, locale),
     openGraph: {
-      ...shareMeta(locale, { title: shown, description, href }),
+      ...share,
       type: "article",
       publishedTime: `${item.date}T00:00:00Z`,
       tags: item.tags,
     },
-    twitter: { card: "summary_large_image" },
+    twitter: twitterCard(share.images),
   };
 }
 

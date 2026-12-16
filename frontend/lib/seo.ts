@@ -7,7 +7,8 @@ import {
   OG_LOCALE,
   type Locale,
 } from "@/i18n/locales";
-import { fullIcon, SHARE_IMAGE, SITE_URL } from "@/lib/site";
+import { CARD_HEIGHT, CARD_WIDTH, shareCardUrl } from "@/lib/share-card/url";
+import { SHARE_IMAGE, SITE_URL } from "@/lib/site";
 
 export const GAME_NAME = "Petit Planet";
 export const SITE_NAME = "Miracle Parade";
@@ -60,7 +61,7 @@ export function shareMeta(
     title: string;
     description: string;
     href: string;
-    images?: { url: string; width: number; height: number; alt: string }[];
+    images?: ShareImage[];
   },
 ) {
   return {
@@ -71,7 +72,7 @@ export function shareMeta(
     title: page.title,
     description: page.description,
     url: localePath(page.href, locale),
-    images: page.images ?? shareImages(),
+    images: page.images ?? shareCardImages(locale, page.href, page.title),
   };
 }
 
@@ -95,7 +96,7 @@ export function localePath(href: string, locale: Locale): string {
   return locale === DEFAULT_LOCALE ? path || "/" : `/${locale}${path}`;
 }
 
-export function shareImages() {
+export function shareImages(): ShareImage[] {
   return [
     {
       url: SHARE_IMAGE,
@@ -106,14 +107,26 @@ export function shareImages() {
   ];
 }
 
-export function entityShare(icon: string | undefined, name: string) {
-  const picture = fullIcon(icon);
-  return picture
-    ? {
-        images: [{ url: picture, width: 256, height: 256, alt: name }],
-        card: "summary" as const,
-      }
-    : { images: shareImages(), card: "summary_large_image" as const };
+export interface ShareImage {
+  url: string;
+  width: number;
+  height: number;
+  alt: string;
+}
+
+export function shareCardImages(locale: Locale, href: string, title: string): ShareImage[] {
+  return [
+    {
+      url: shareCardUrl(locale, href),
+      width: CARD_WIDTH,
+      height: CARD_HEIGHT,
+      alt: title.includes(SITE_NAME) ? title : `${title} - ${SITE_NAME}`,
+    },
+  ];
+}
+
+export function twitterCard(images: ShareImage[]) {
+  return { card: "summary_large_image" as const, images };
 }
 
 export async function pageMetadata(
@@ -123,12 +136,13 @@ export async function pageMetadata(
   const locale = (await getLocale()) as Locale;
   const { title, shown } = fitTitle(page.title);
   const description = clip(page.description);
+  const openGraph = shareMeta(locale, { title: shown, description, href });
   return {
     title,
     description,
     alternates: alternatesFor(href, locale),
-    openGraph: shareMeta(locale, { title: shown, description, href }),
-    twitter: { card: "summary_large_image" },
+    openGraph,
+    twitter: twitterCard(openGraph.images),
   };
 }
 

@@ -3602,5 +3602,24 @@
     "iconIndex": "아이콘, 에셋, 아이콘 목록",
     "contribute": "기여, 편집, 돕기, 위키 편집",
     "privacy": "개인정보, 쿠키, 데이터 정책"
+  },
+  "shareCard": {
+    "tagline": "{game} 위키",
+    "tool": "도구",
+    "wiki": "위키",
+    "when": "출현",
+    "ingredients": "재료",
+    "chefLevel": "셰프 Lv.{level}",
+    "priceRange": "{min}~{max} {currency}"
+  },
+  "sharePage": {
+    "button": "공유",
+    "title": "이 페이지 공유",
+    "copyLink": "링크 복사",
+    "copied": "링크를 복사했어요",
+    "copyFailed": "복사하지 못했어요. 주소창에 같은 링크가 있어요.",
+    "postToX": "X에 게시",
+    "more": "다른 앱",
+    "post": "{title} #PetitPlanet"
   }
 }

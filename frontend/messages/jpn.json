@@ -3836,5 +3836,24 @@
     "iconIndex": "アイコン, 素材, アイコン一覧",
     "contribute": "協力, 編集, 手伝う, ウィキ編集",
     "privacy": "プライバシー, クッキー, データの扱い"
+  },
+  "shareCard": {
+    "tagline": "{game} Wiki",
+    "tool": "ツール",
+    "wiki": "Wiki",
+    "when": "出現",
+    "ingredients": "材料",
+    "chefLevel": "シェフLv.{level}",
+    "priceRange": "{min}～{max} {currency}"
+  },
+  "sharePage": {
+    "button": "シェア",
+    "title": "このページをシェア",
+    "copyLink": "リンクをコピー",
+    "copied": "リンクをコピーしました",
+    "copyFailed": "コピーできませんでした。アドレスバーに同じリンクがあります。",
+    "postToX": "Xにポスト",
+    "more": "ほかのアプリ",
+    "post": "{title} #PetitPlanet"
   }
 }

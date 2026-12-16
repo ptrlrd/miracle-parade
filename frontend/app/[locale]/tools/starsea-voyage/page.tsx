@@ -19,6 +19,7 @@ import { artSource } from "@/lib/placeholder-art";
 import { pageMetadata } from "@/lib/seo";
 import type { Entity, EntityKind, Localized } from "@/types/game-data";
 import { TitleMark } from "@/app/components/icons/ArtMark";
+import { SharePage } from "@/app/components/share/SharePage";
 
 const SKILL_FOR_KIND: Record<string, string> = {
   Ore: "mining",
@@ -193,6 +194,7 @@ export default async function StarseaVoyagePage() {
             <TitleMark name="boat" />
             <h1 className="min-w-0">{t("voyage.title")}</h1>
             <Tag>{t("toolsPage.items.voyage.label")}</Tag>
+            <SharePage title={t("voyage.title")} className="ms-auto" />
           </div>
           <p className="mt-2 max-w-measure text-small sm:text-base">
             {t("voyage.lead")}

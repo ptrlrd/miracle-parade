@@ -19,6 +19,7 @@ import { artSource } from "@/lib/placeholder-art";
 import { pageMetadata } from "@/lib/seo";
 import type { Entity, EntityKind, Localized } from "@/types/game-data";
 import { TitleMark } from "@/app/components/icons/ArtMark";
+import { SharePage } from "@/app/components/share/SharePage";
 
 const SKILLS = ["mining", "woodcutting", "fishing", "bug-catching", "beachcombing", "harvesting"];
 const RATING: Record<string, PlannerRating> = {
@@ -159,7 +160,8 @@ export default async function NeighborPlannerPage() {
           </p>
           <div className="mt-1 flex items-center gap-2.5">
             <TitleMark name="heart" />
-            <h1>{t("neighborPlanner.title")}</h1>
+            <h1 className="min-w-0">{t("neighborPlanner.title")}</h1>
+            <SharePage title={t("neighborPlanner.title")} className="ms-auto shrink-0" />
           </div>
           <p className="mt-2 max-w-measure text-small sm:text-base">{t("neighborPlanner.lead")}</p>
         </header>
