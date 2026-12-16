@@ -8,7 +8,7 @@ import { PassportPhoto } from "@/app/components/tools/PassportPhoto";
 import { buttonClasses, Segmented } from "@/app/components/ui";
 import { cn } from "@/lib/cn";
 import { signInHref } from "@/lib/editor-api";
-import { marketCardPath, type MarketCardFormat } from "@/lib/share-card/market";
+import type { MarketCardFormat } from "@/lib/share-card/market";
 
 type Done = "image" | "link" | null;
 type Failed = "image" | "link" | null;
@@ -18,14 +18,16 @@ function canCopyImage(): boolean {
 }
 
 export function MarketShareCard({
-  listingId,
+  name,
+  cardPath,
   stamp,
   kind,
   photo,
   uid,
   onPhotoChange,
 }: {
-  listingId: string;
+  name: string;
+  cardPath: (format: MarketCardFormat) => string;
   stamp: string;
   kind: "passport" | "minimal";
   photo: string;
@@ -39,7 +41,7 @@ export function MarketShareCard({
   const [saving, setSaving] = useState(false);
   const [uidFailed, setUidFailed] = useState(false);
   const version = photo ? `-${encodeURIComponent(photo.split("/").pop() ?? "")}` : "";
-  const path = `${marketCardPath(listingId, format)}?t=${encodeURIComponent(stamp)}${uid?.shown ? "-uid" : ""}${version}${kind === "minimal" ? "-min" : ""}`;
+  const path = `${cardPath(format)}?t=${encodeURIComponent(stamp)}${uid?.shown ? "-uid" : ""}${version}${kind === "minimal" ? "-min" : ""}`;
   const [done, setDone] = useState<Done>(null);
   const [failed, setFailed] = useState<Failed>(null);
   const [broken, setBroken] = useState(false);
@@ -100,7 +102,7 @@ export function MarketShareCard({
       {kind === "passport" && (
       <Segmented
         legend={t("formatLegend")}
-        name={`${listingId}-format`}
+        name={`${name}-format`}
         value={format}
         onChange={(next) => {
           setBroken(false);
@@ -173,7 +175,7 @@ export function MarketShareCard({
             {t("copy")}
           </button>
         )}
-        <a href={path} download={`planet-passport-${listingId.slice(0, 8)}${format === "tall" ? "-tall" : ""}.png`} className={button}>
+        <a href={path} download={`planet-passport-${name.slice(0, 8)}${format === "tall" ? "-tall" : ""}.png`} className={button}>
           <Download aria-hidden className="size-4" strokeWidth={2.5} />
           {t("download")}
         </a>

@@ -1,3 +1,4 @@
+import { isTrustedPictureUrl } from "./hosts";
 import { cardPictureUrl } from "./model";
 import type { Translate } from "./model";
 
@@ -57,7 +58,6 @@ export interface MarketCardModel {
   crops: { name: string; price: string; icon: string | null }[];
   friends: MarketCardFriend[];
   favorite: MarketCardFriend | null;
-  disclaimer: string;
   domain: string;
 }
 
@@ -86,7 +86,7 @@ function friendOf(neighbor: MarketCardNeighbor): MarketCardFriend {
 const PHOTO_URL = /^https:\/\/[^\s?#]+\.(?:jpe?g|png)$/i;
 
 export function cardPhotoUrl(url: string | null | undefined): string | null {
-  return url && PHOTO_URL.test(url) ? url : null;
+  return url && PHOTO_URL.test(url) && isTrustedPictureUrl(url) ? url : null;
 }
 
 export function minimalCard(model: MarketCardModel): MarketCardModel {
@@ -137,7 +137,6 @@ export function marketCardModel(
     })),
     friends: (source.friends ?? []).slice(0, MAX_CARD_FRIENDS).map(friendOf),
     favorite,
-    disclaimer: t("marketBoard.card.disclaimer"),
     domain: t("marketBoard.card.domain"),
   };
   return model.kind === "minimal" ? minimalCard(model) : model;
@@ -159,7 +158,6 @@ export function marketCardText(model: MarketCardModel): string {
     ...model.crops.map((crop) => crop.name + crop.price),
     ...model.friends.map((friend) => friend.name),
     model.favorite?.name ?? "",
-    model.disclaimer,
     model.domain,
   ].join("");
 }
@@ -171,6 +169,24 @@ export function marketCardPath(id: string, format: MarketCardFormat = "wide"): s
 }
 
 const CARD_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+const PASSPORT_TOKEN = /^[A-Za-z0-9_-]{16,40}$/;
+
+export function passportCardPath(token: string, format: MarketCardFormat = "wide"): string {
+  return `/og/passport/${encodeURIComponent(token)}${format === "tall" ? TALL_SUFFIX : ""}.png`;
+}
+
+export function readPassportCardPath(
+  segments: readonly string[],
+): { token: string; format: MarketCardFormat } | null {
+  if (segments.length !== 2 || segments[0] !== "passport") return null;
+  const last = segments[1];
+  if (!last.endsWith(".png")) return null;
+  const stem = last.slice(0, -4);
+  const tall = stem.endsWith(TALL_SUFFIX);
+  const token = tall ? stem.slice(0, -TALL_SUFFIX.length) : stem;
+  return PASSPORT_TOKEN.test(token) ? { token, format: tall ? "tall" : "wide" } : null;
+}
 
 export function readMarketCardPath(
   segments: readonly string[],

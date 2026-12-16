@@ -3106,6 +3106,7 @@
       "everything": "Search the whole market"
     },
     "share": {
+      "makePassport": "Make your passport",
       "title": "List your planet",
       "open": "List your planet",
       "cropsTitle": "Greenmarket prices",
@@ -3240,7 +3241,6 @@
       "friends": "Best friends",
       "favorite": "Favorite neighbor",
       "anonymous": "A player",
-      "disclaimer": "Fan-made, unofficial. Not affiliated with HoYoverse.",
       "domain": "miracleparade.com",
       "title": "Share card",
       "lead": "A picture of your listing to post in Discord or anywhere else.",
@@ -3256,7 +3256,7 @@
       "linkCopied": "Link copied",
       "linkFailed": "Could not copy the link.",
       "showUid": "Show my UID on my passport",
-      "showUidHint": "Anyone who sees the card can read it. It stays off unless you turn it on.",
+      "showUidHint": "Anyone who sees a passport can read it. It applies to all your passports and stays off unless you turn it on.",
       "uidMissing": "Add your UID to your player profile to use this.",
       "uidFailed": "Could not save that choice.",
       "loading": "Drawing your card",
@@ -3301,10 +3301,7 @@
       },
       "passport": {
         "title": "Your passport",
-        "lead": "The portrait on the Planet Passport card of your Market listings. Take it once and every listing uses it.",
-        "preview": "Preview",
-        "previewNote": "Your Star Code, prices and date appear on the card when you post on the Market.",
-        "previewNeighbor": "No photo yet. Your passport shows your favorite neighbor, or stays simple if you have not picked one.",
+        "lead": "Your Planet Passport is made from the details above: your player name, Star Code and favorite neighbor, plus an optional photo of your 3D character. It updates when you edit them, and it shows your prices while you have a listing on the Market.",
         "market": "Post on the Market"
       }
     },
@@ -4113,6 +4110,9 @@
     "makeLook": "Make a look in the Outfit studio",
     "picturesHint": "In-game screenshots of your character. The first one is the cover.",
     "dropHint": "You can also drag pictures here or paste one from the clipboard.",
+    "pictureTooBig": "The outfit was saved, but a picture is too large even after shrinking it. Try a smaller one and save again.",
+    "pictureUploadFailed": "The outfit was saved, but a picture could not be uploaded. Save again to retry.",
+    "uploadsOff": "The outfit was saved, but picture uploads are not available right now.",
     "tooManyPictures": "An outfit can have up to {max} pictures.",
     "piecesLabel": "What you're wearing ({count}/{max})",
     "piecesHint": "List the clothing so others can find each piece. Optional when you add an Outfit studio look.",

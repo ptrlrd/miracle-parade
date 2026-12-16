@@ -1,5 +1,5 @@
-import { readMarketCardPath, type MarketCardFormat } from "@/lib/share-card/market";
-import { marketCard, shareCard } from "@/lib/share-card/service";
+import { readMarketCardPath, readPassportCardPath } from "@/lib/share-card/market";
+import { marketCard, passportCard, shareCard } from "@/lib/share-card/service";
 import { readCardPath } from "@/lib/share-card/url";
 import { SHARE_IMAGE } from "@/lib/site";
 
@@ -8,7 +8,14 @@ const SHORT_CACHE = "public, max-age=300, s-maxage=600";
 
 export async function GET(_request: Request, { params }: { params: Promise<{ path: string[] }> }) {
   const segments = (await params).path;
-  if (segments[0] === "market") return marketResponse(readMarketCardPath(segments));
+  if (segments[0] === "market") {
+    const target = readMarketCardPath(segments);
+    return cardResponse(target && (() => marketCard(target.id, target.format)));
+  }
+  if (segments[0] === "passport") {
+    const target = readPassportCardPath(segments);
+    return cardResponse(target && (() => passportCard(target.token, target.format)));
+  }
   const target = readCardPath(segments);
   if (!target) return new Response("Not found", { status: 404 });
   try {
@@ -28,10 +35,10 @@ export async function GET(_request: Request, { params }: { params: Promise<{ pat
   }
 }
 
-async function marketResponse(target: { id: string; format: MarketCardFormat } | null) {
-  if (!target) return new Response("Not found", { status: 404 });
+async function cardResponse(render: (() => Promise<ArrayBuffer | null>) | null) {
+  if (!render) return new Response("Not found", { status: 404 });
   try {
-    const png = await marketCard(target.id, target.format);
+    const png = await render();
     if (!png) return new Response("Not found", { status: 404 });
     return new Response(png, {
       headers: { "Content-Type": "image/png", "Cache-Control": SHORT_CACHE },

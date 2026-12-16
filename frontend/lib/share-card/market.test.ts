@@ -6,6 +6,8 @@ import {
   marketCardPath,
   marketCardText,
   readMarketCardPath,
+  passportCardPath,
+  readPassportCardPath,
   type MarketCardNeighbor,
   type MarketCardSource,
 } from "./market";
@@ -156,6 +158,12 @@ describe("passport and minimal cards", () => {
     expect(cardPhotoUrl(PHOTO)).toBe(PHOTO);
   });
 
+  it("accepts photos served from the uploads host and refuses other hosts", () => {
+    const uploaded = "https://uploads.miracleparade.com/passport/user/abc123.jpg";
+    expect(cardPhotoUrl(uploaded)).toBe(uploaded);
+    expect(cardPhotoUrl("https://x.test/a.jpg")).toBeNull();
+  });
+
   it("counts the typed name and photo in the text the fonts must cover", () => {
     expect(marketCardText(marketCardModel({ ...full, name: "ほしのひかり" }, t, number))).toContain("ほしのひかり");
   });
@@ -178,5 +186,24 @@ describe("market card path", () => {
     expect(readMarketCardPath(["market", `${listing.id}-wide.png`])).toBeNull();
     expect(readMarketCardPath(["market"])).toBeNull();
     expect(readMarketCardPath(["eng", `${listing.id}.png`])).toBeNull();
+  });
+});
+
+describe("passport card path", () => {
+  const token = "Zk3-9_aBcdEfGhIjKlMnOp";
+
+  it("round trips an opaque token in both shapes", () => {
+    expect(passportCardPath(token)).toBe(`/og/passport/${token}.png`);
+    expect(passportCardPath(token, "tall")).toBe(`/og/passport/${token}-tall.png`);
+    expect(readPassportCardPath(["passport", `${token}.png`])).toEqual({ token, format: "wide" });
+    expect(readPassportCardPath(["passport", `${token}-tall.png`])).toEqual({ token, format: "tall" });
+  });
+
+  it("refuses short tokens, numbers and other prefixes", () => {
+    expect(readPassportCardPath(["passport", "short.png"])).toBeNull();
+    expect(readPassportCardPath(["passport", "12345.png"])).toBeNull();
+    expect(readPassportCardPath(["passport", token])).toBeNull();
+    expect(readPassportCardPath(["market", `${token}.png`])).toBeNull();
+    expect(readPassportCardPath(["passport", `${token}!.png`])).toBeNull();
   });
 });

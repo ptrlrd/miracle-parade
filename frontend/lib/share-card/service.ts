@@ -15,6 +15,7 @@ import {
   type MarketCardModel,
   type MarketCardSource,
 } from "./market";
+import { DOUGH_CARD_ICON } from "./hosts";
 import { renderMarketCard } from "./market-render";
 import { cardModel, cardWords, homeCard, type CardWords } from "./resolve";
 
@@ -131,14 +132,7 @@ function withPortrait(model: MarketCardModel, pictures: Map<string, string>): Ma
   return photo || favorite ? kept : minimalCard(kept);
 }
 
-export async function marketCard(
-  id: string,
-  format: MarketCardFormat = "wide",
-): Promise<ArrayBuffer | null> {
-  const source = await backendGetFresh<MarketCardSource>(
-    `/api/editor/market/listings/${encodeURIComponent(id)}/card`,
-  );
-  if (!source) return null;
+async function renderSource(source: MarketCardSource, format: MarketCardFormat): Promise<ArrayBuffer> {
   const words = await cardWords(DEFAULT_LOCALE);
   const wanted = marketCardModel(source, words.t, (value) => formatterFor(DEFAULT_LOCALE).number(value));
   const urls = [
@@ -146,6 +140,7 @@ export async function marketCard(
     ...wanted.friends.flatMap((friend) => friend.icon ?? []),
     ...(wanted.favorite?.icon ? [wanted.favorite.icon] : []),
     ...(wanted.photo ? [wanted.photo] : []),
+    ...(wanted.crops.length > 0 ? [DOUGH_CARD_ICON] : []),
   ];
   const pictures = await loadPictures([...urls, SITE_ICON]);
   const model = withPortrait(wanted, pictures);
@@ -154,4 +149,24 @@ export async function marketCard(
   return withSlot(() =>
     renderMarketCard(model, format, pictures.get(SITE_ICON) ?? null, pictures, [...fonts, ...glyphs]),
   );
+}
+
+export async function marketCard(
+  id: string,
+  format: MarketCardFormat = "wide",
+): Promise<ArrayBuffer | null> {
+  const source = await backendGetFresh<MarketCardSource>(
+    `/api/editor/market/listings/${encodeURIComponent(id)}/card`,
+  );
+  return source ? renderSource(source, format) : null;
+}
+
+export async function passportCard(
+  token: string,
+  format: MarketCardFormat = "wide",
+): Promise<ArrayBuffer | null> {
+  const source = await backendGetFresh<MarketCardSource>(
+    `/api/editor/market/passports/${encodeURIComponent(token)}/card`,
+  );
+  return source ? renderSource(source, format) : null;
 }

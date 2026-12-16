@@ -61,7 +61,11 @@ import {
   type MarketShopEntry,
   type OwnFriendCard,
   type OwnMarketListing,
+  type PassportState,
+  signInHref,
 } from "@/lib/editor-api";
+import { passportStamp } from "@/lib/passport-stamp";
+import { marketCardPath, passportCardPath } from "@/lib/share-card/market";
 import { entityHref } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
 import {
@@ -450,6 +454,7 @@ export function MarketBoard({
   const [stamp, setStamp] = useState(0);
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [own, setOwn] = useState<{ key: string; listing: OwnMarketListing | null } | null>(null);
+  const [passport, setPassport] = useState<{ userId: string; state: PassportState } | null>(null);
   const [friend, setFriend] = useState<{ userId: string; card: OwnFriendCard | null } | null>(null);
   const [notice, setNotice] = useState<FormNotice | null>(null);
   const [busy, setBusy] = useState(false);
@@ -508,6 +513,20 @@ export function MarketBoard({
       current = false;
     };
   }, [ownerKey, token]);
+
+  useEffect(() => {
+    if (!userId) return;
+    let current = true;
+    editorApi
+      .passportState()
+      .then((state) => {
+        if (current) setPassport({ userId, state });
+      })
+      .catch(() => undefined);
+    return () => {
+      current = false;
+    };
+  }, [userId]);
 
   useEffect(() => {
     if (!userId) return;
@@ -578,10 +597,9 @@ export function MarketBoard({
   }
 
   async function changePassportUid(shown: boolean): Promise<boolean> {
-    if (ownerKey === null) return false;
+    if (!userId) return false;
     try {
-      const saved = await editorApi.setMarketPassportUid(shown);
-      setOwn({ key: ownerKey, listing: saved.listing });
+      setPassport({ userId, state: await editorApi.setPassportUid(shown) });
       return true;
     } catch {
       return false;
@@ -590,6 +608,12 @@ export function MarketBoard({
 
   async function refreshOwn() {
     if (ownerKey === null) return;
+    if (userId) {
+      editorApi
+        .passportState()
+        .then((state) => setPassport({ userId, state }))
+        .catch(() => undefined);
+    }
     try {
       setOwn({ key: ownerKey, listing: (await editorApi.myMarketListing(token)).listing });
     } catch {
@@ -670,6 +694,14 @@ export function MarketBoard({
     </div>
   );
 
+  const ownPassport = passport && passport.userId === userId ? passport.state : null;
+  const passportHref = !settled
+    ? null
+    : !userId
+      ? signInHref("/account#passport")
+      : mine?.listing && !mine.listing.hidden
+        ? "#my-passport"
+        : "/account#passport";
   const empty = data !== null && (view === "crops" ? data.crops.length : data.shop.length) === 0;
 
   return (
@@ -677,9 +709,21 @@ export function MarketBoard({
       <header id={SHARE_ANCHOR} className="flex scroll-mt-24 flex-col gap-1.5">
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
           <div className="min-w-0">{heading}</div>
-          <Button onClick={openList} className="flex-none">
-            {mine?.listing ? t("share.update") : t("share.open")}
-          </Button>
+          <div className="flex flex-none flex-wrap items-center gap-x-4 gap-y-1">
+            {passportHref !== null &&
+              (userId && !passportHref.startsWith("#") ? (
+                <Link href="/account#passport" className="link text-small font-bold">
+                  {t("share.makePassport")}
+                </Link>
+              ) : (
+                <a href={passportHref} rel={userId ? undefined : "nofollow"} className="link text-small font-bold">
+                  {t("share.makePassport")}
+                </a>
+              ))}
+            <Button onClick={openList} className="flex-none">
+              {mine?.listing ? t("share.update") : t("share.open")}
+            </Button>
+          </div>
         </div>
         <details className="group/about min-w-0 text-small">
           <summary className="flex cursor-pointer list-none flex-wrap items-baseline gap-x-2 [&::-webkit-details-marker]:hidden">
@@ -700,7 +744,7 @@ export function MarketBoard({
 
       {notice && <Notice tone={notice.tone}>{notice.text}</Notice>}
       {mine?.listing && (
-        <section aria-labelledby={`${uid}-own`} className="panel flex flex-col gap-2">
+        <section id="my-passport" aria-labelledby={`${uid}-own`} className="panel flex scroll-mt-24 flex-col gap-2">
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
             <SectionMark tone="gallery" className="size-[1.375rem]" />
             <h2 id={`${uid}-own`} className="text-subhead">
@@ -723,14 +767,24 @@ export function MarketBoard({
           {mine.listing.hidden && <Notice>{t("own.hidden")}</Notice>}
           {!mine.listing.hidden && (
             <MarketShareCard
-              listingId={mine.listing.id}
-              stamp={mine.listing.savedAt}
+              name={mine.listing.id}
+              cardPath={(format) =>
+                ownPassport ? passportCardPath(ownPassport.token, format) : marketCardPath(mine.listing!.id, format)
+              }
+              stamp={passportStamp([
+                mine.listing.savedAt,
+                player.name,
+                player.starCode,
+                player.neighbor,
+                player.uid,
+                ownPassport?.showUid,
+              ])}
               kind={mine.listing.kind}
               photo={mine.listing.photo}
               onPhotoChange={() => void refreshOwn()}
               uid={
                 userId
-                  ? { available: player.uid !== "", shown: mine.listing.showUid, onChange: changePassportUid }
+                  ? { available: player.uid !== "", shown: ownPassport?.showUid ?? false, onChange: changePassportUid }
                   : null
               }
             />
