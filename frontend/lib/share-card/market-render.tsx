@@ -7,6 +7,15 @@ import { CARD_HEIGHT, CARD_WIDTH } from "./url";
 
 const PAGE = { display: "flex" } as const;
 
+const STAR_CODE_WIDTH = 480;
+const STAR_CODE_SPACING = 3;
+const STAR_CODE_CHAR = 0.6;
+
+export function starCodeSize(code: string): number {
+  const room = STAR_CODE_WIDTH - STAR_CODE_SPACING * code.length;
+  return Math.max(28, Math.min(84, Math.floor(room / (STAR_CODE_CHAR * Math.max(1, code.length)))));
+}
+
 function Label({ children }: { children: string }) {
   return (
     <div
@@ -149,7 +158,7 @@ export function MarketCardLayout({
                   ...PAGE,
                   fontFamily: HEADING_FONT,
                   fontWeight: 800,
-                  fontSize: model.starCode.length > 14 ? 64 : 84,
+                  fontSize: starCodeSize(model.starCode),
                   lineHeight: 1,
                   letterSpacing: 3,
                   color: token("sheet-ink"),
