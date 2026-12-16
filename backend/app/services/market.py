@@ -47,6 +47,11 @@ ANONYMOUS_SAVES_PER_DAY = 30
 ANONYMOUS_NEW_PER_DAY = 5
 BOT_SAVES_PER_MINUTE = 120
 DAY_SECONDS = 86400
+HOUR_SECONDS = 3600
+SCAN_WINDOW_SECONDS = 600
+SCANS_PER_WINDOW = 6
+SCANS_PER_HOUR = 20
+BOT_SCANS_PER_MINUTE = 120
 TOKEN_MAX = 200
 
 CROP_TABLE = "greenmarket-crops"
@@ -708,6 +713,54 @@ def listing_payload(
         "shopPrices": {key: price for key, price in stock if price is not None},
         "savedAt": _stamp(listing.saved_at),
         "expiresAt": _stamp(listing.expires_at),
+    }
+
+
+def card_payload(session: Session, listing_id: uuid.UUID) -> dict[str, Any]:
+    now = datetime.now(UTC)
+    listing = session.get(MarketListing, listing_id)
+    if (
+        listing is None
+        or listing.expires_at <= now
+        or report_count(session, listing.id) >= REPORTS_TO_HIDE
+    ):
+        raise NotFound("No such listing.")
+    data = market_data(session)
+    payload = listing_payload(listing, data.crops, now)
+    entities = _crop_entities(session, [data.crops[crop["id"]] for crop in payload["crops"]])
+    crops = []
+    for chosen in payload["crops"]:
+        shown = _crop_payload(entities, data.crops[chosen["id"]])
+        crops.append(
+            {
+                "id": shown["id"],
+                "name": shown["name"],
+                "icon": shown["icon"],
+                "price": chosen["price"],
+            }
+        )
+    sold = _public_entities(session, set(payload["shop"]))
+    shop = [
+        {
+            "id": key,
+            "name": sold[key].name or {},
+            "icon": sold[key].icon,
+            "price": payload["shopPrices"].get(key),
+        }
+        for key in payload["shop"]
+        if key in sold
+    ]
+    return {
+        "id": payload["id"],
+        "name": payload["name"],
+        "server": payload["server"],
+        "starCode": payload["starCode"],
+        "savedAt": payload["savedAt"],
+        "expiresAt": payload["expiresAt"],
+        "utcOffset": SERVER_UTC_OFFSET[listing.server],
+        "priceChangeHours": list(PRICE_CHANGE_LOCAL_HOURS),
+        "crops": crops,
+        "shop": shop,
     }
 
 

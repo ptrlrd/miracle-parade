@@ -25,7 +25,7 @@ import type { FriendCardFields } from "@/lib/friend-card";
 import type { PostFields, PostKind } from "@/lib/code-post";
 import type { MarketDashboard } from "@/lib/market-admin";
 import type { PlayerProfile } from "@/lib/player-profile";
-import type { MarketEntity, MarketListingFields } from "@/lib/market-board";
+import type { MarketEntity, MarketListingFields, MarketScan } from "@/lib/market-board";
 import type { PageKind } from "@/lib/entity-links";
 import type { TradeFields, TradeKind } from "@/lib/trade";
 import type { Entity, EntityKind, Localized, Visibility } from "@/types/game-data";
@@ -665,6 +665,11 @@ export const editorApi = {
       body,
       marketToken(token),
     ),
+  scanMarketPicture: (data: string, server: string) =>
+    call<MarketScan>("POST", "/api/editor/market/scan", {
+      data,
+      ...(server ? { server } : {}),
+    }),
   deleteMarketListing: (token: string) =>
     call<{ listing: null }>("POST", "/api/editor/market/mine/delete", {}, marketToken(token)),
   reportMarketListing: (listingId: string, body: { reason: MarketReportReason; note: string }) =>

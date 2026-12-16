@@ -633,3 +633,46 @@ export function planetStepError(draft: MarketDraft): MarketDraftError | null {
   if (!isServer(draft.server)) return "server";
   return textError(tidyText(draft.name), FRIEND_NAME_MAX, "nameLong") as MarketDraftError | null;
 }
+
+export interface MarketScanRow {
+  crop: { id: string; icon?: string | null } | null;
+  name: string;
+  price: number;
+  trend: "up" | "down";
+  check: boolean;
+}
+
+export interface MarketScan {
+  rows: MarketScanRow[];
+  readable: boolean;
+}
+
+export interface PictureRow {
+  cropId: string;
+  name: string;
+  price: string;
+  trend: "up" | "down";
+  check: boolean;
+}
+
+export function pictureRows(scan: MarketScan, crops: readonly MarketCrop[]): PictureRow[] {
+  const known = new Set(crops.map((crop) => crop.id));
+  const used = new Set<string>();
+  return scan.rows.map((row) => {
+    const id = row.crop && known.has(row.crop.id) && !used.has(row.crop.id) ? row.crop.id : "";
+    if (id) used.add(id);
+    return {
+      cropId: id,
+      name: row.name,
+      price: String(row.price),
+      trend: row.trend,
+      check: row.check || (row.crop !== null && id === ""),
+    };
+  });
+}
+
+export function pictureDraft(base: MarketDraft, rows: readonly PictureRow[]): MarketDraft {
+  const prices: Record<string, string> = {};
+  for (const row of rows) if (row.cropId) prices[row.cropId] = row.price.trim();
+  return { ...base, prices };
+}

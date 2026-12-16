@@ -18,7 +18,8 @@ from app.deps import (
     write_limiter,
 )
 from app.serialize import only_locales
-from app.services import market, notify
+from app.services import market, market_scan, notify
+from app.services.blueprint_scan import ScanUnavailable
 from app.services.editing import Actor, Forbidden
 
 router = APIRouter(prefix="/api/editor/market", tags=["market"])
@@ -49,6 +50,12 @@ class ListingIn(StrictModel):
     name: str = Field("", max_length=200)
     crops: list[CropIn] = Field(default_factory=list, max_length=200)
     shop: list[str | ShopItemIn] = Field(default_factory=list, max_length=200)
+    owner_ref: str | None = Field(None, alias="ownerRef", pattern=OWNER_REF)
+
+
+class ScanIn(StrictModel):
+    data: str = Field(max_length=12_000_000)
+    server: Server | None = None
     owner_ref: str | None = Field(None, alias="ownerRef", pattern=OWNER_REF)
 
 
@@ -128,6 +135,19 @@ def listings(
 ) -> dict[str, Any]:
     _limit_reads(request)
     return market.list_listings(db, server=server, entity=entity, since=_aware(since), limit=limit)
+
+
+@router.get(
+    "/listings/{listing_id}/card",
+    description="What the share card of one live listing shows: the planet name, server and "
+    "Star Code, the crop prices with names and icons, and the Glenn's Goods items. "
+    "Unknown, expired and hidden listings answer 404.",
+)
+def listing_card(
+    listing_id: uuid.UUID, request: Request, db: Session = Depends(get_session)
+) -> dict[str, Any]:
+    _limit_reads(request)
+    return market.card_payload(db, listing_id)
 
 
 @router.get(
@@ -217,6 +237,46 @@ def save(
     listing = market.store_listing(db, owner, checked)
     market.delete_listings(db, adopted)
     return {"listing": market.own_payload(db, listing), "token": issued}
+
+
+@router.post(
+    "/scan",
+    description="Read the three prices on a Greenmarket board from one picture. Send `data` "
+    "(an image data URL or base64) and optionally `server`; each row comes back with the "
+    "matched crop or null, the price, the trend arrow and whether the price looks wrong. "
+    "No account is needed. API keys send an ownerRef.",
+)
+def scan(
+    body: ScanIn,
+    request: Request,
+    principal: Principal | None = Depends(get_principal),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    if principal is not None and principal.actor.is_bot:
+        owner = _bot_owner(principal, body.owner_ref)
+        write_limiter.check(f"market-scan:{principal.actor.user_id}", market.BOT_SCANS_PER_MINUTE)
+        write_limiter.check(
+            f"market-scan:{owner.ref_hash}",
+            market.SCANS_PER_WINDOW,
+            window=market.SCAN_WINDOW_SECONDS,
+        )
+        write_limiter.check(
+            f"market-scan-hour:{owner.ref_hash}", market.SCANS_PER_HOUR, window=market.HOUR_SECONDS
+        )
+    else:
+        if body.owner_ref is not None:
+            raise Forbidden("Only API keys send an ownerRef.")
+        caller = _caller(request)
+        write_limiter.check(
+            f"market-scan:{caller}", market.SCANS_PER_WINDOW, window=market.SCAN_WINDOW_SECONDS
+        )
+        write_limiter.check(
+            f"market-scan-hour:{caller}", market.SCANS_PER_HOUR, window=market.HOUR_SECONDS
+        )
+    try:
+        return market_scan.scan(db, body.data, body.server)
+    except ScanUnavailable as off:
+        raise HTTPException(503, "Reading pictures is not available right now.") from off
 
 
 @router.post("/mine/delete")

@@ -6,6 +6,13 @@
       {
         "date": "2026-12-16",
         "title": {
+          "eng": "List your Greenmarket prices from one picture of the board, and share your listing as a Planet Passport card"
+        },
+        "href": "/market"
+      },
+      {
+        "date": "2026-12-16",
+        "title": {
           "eng": "Player profiles: add your server, languages, what you're looking for, closest Neighbors and what you're wearing to your MiniCorner profile, and friend cards now show languages, play time and a link to the full profile, with new filters"
         },
         "href": "/tools/friend-board"

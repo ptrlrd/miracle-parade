@@ -19,6 +19,7 @@ import { useAddressState } from "@/app/components/tools/calculator-parts";
 import { ConfirmButton } from "@/app/components/tools/FriendBoard";
 import { MarketItemSheet } from "@/app/components/tools/MarketItemSheet";
 import { MarketListSheet } from "@/app/components/tools/MarketListSheet";
+import { MarketShareCard } from "@/app/components/tools/MarketShareCard";
 import {
   GridSkeleton,
   PriceFrom,
@@ -701,6 +702,9 @@ export function MarketBoard({
           {mine.listing.cropsExpired && <Notice>{t("own.cropsExpired")}</Notice>}
           {mine.listing.shopExpired && <Notice>{t("own.shopExpired")}</Notice>}
           {mine.listing.hidden && <Notice>{t("own.hidden")}</Notice>}
+          {!mine.listing.hidden && (
+            <MarketShareCard listingId={mine.listing.id} stamp={mine.listing.savedAt} />
+          )}
           <div>
             <ConfirmButton
               label={t("own.remove")}

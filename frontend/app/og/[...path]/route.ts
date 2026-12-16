@@ -1,4 +1,5 @@
-import { shareCard } from "@/lib/share-card/service";
+import { readMarketCardPath } from "@/lib/share-card/market";
+import { marketCard, shareCard } from "@/lib/share-card/service";
 import { readCardPath } from "@/lib/share-card/url";
 import { SHARE_IMAGE } from "@/lib/site";
 
@@ -6,7 +7,9 @@ const LONG_CACHE = "public, max-age=86400, s-maxage=604800, stale-while-revalida
 const SHORT_CACHE = "public, max-age=300, s-maxage=600";
 
 export async function GET(_request: Request, { params }: { params: Promise<{ path: string[] }> }) {
-  const target = readCardPath((await params).path);
+  const segments = (await params).path;
+  if (segments[0] === "market") return marketResponse(readMarketCardPath(segments));
+  const target = readCardPath(segments);
   if (!target) return new Response("Not found", { status: 404 });
   try {
     const card = await shareCard(target.locale, target.href);
@@ -22,5 +25,18 @@ export async function GET(_request: Request, { params }: { params: Promise<{ pat
       status: 302,
       headers: { Location: SHARE_IMAGE, "Cache-Control": SHORT_CACHE },
     });
+  }
+}
+
+async function marketResponse(id: string | null) {
+  if (!id) return new Response("Not found", { status: 404 });
+  try {
+    const png = await marketCard(id);
+    if (!png) return new Response("Not found", { status: 404 });
+    return new Response(png, {
+      headers: { "Content-Type": "image/png", "Cache-Control": SHORT_CACHE },
+    });
+  } catch {
+    return new Response("Card unavailable", { status: 503, headers: { "Cache-Control": "no-store" } });
   }
 }
