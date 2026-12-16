@@ -1,3 +1,4 @@
+import { robotsFor } from "@/lib/index-policy";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getSiteFormatter } from "@/i18n/server-format";
@@ -391,5 +392,6 @@ export async function entityMetadata(entity: Entity | null): Promise<Metadata> {
       images: share.images,
     }),
     twitter: { card: share.card },
+    robots: robotsFor(href),
   };
 }
