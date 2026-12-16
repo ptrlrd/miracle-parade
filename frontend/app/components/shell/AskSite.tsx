@@ -42,9 +42,9 @@ const RING = 2 * Math.PI * 19;
 const PHONE = "(max-width: 639px)";
 const TOUCH = "(pointer: coarse)";
 const SPOT =
-  "fixed right-3 z-40 bottom-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom)+var(--ask-lift,1.75rem))] size-14 rounded-full border-[3px] border-paper shadow-[0_4px_0_var(--edge)] lg:right-5 lg:bottom-5";
+  "fixed right-3 z-40 bottom-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom)+var(--ask-lift,1.75rem))] size-14 rounded-full border-[3px] border-paper shadow-[0_4px_0_var(--edge)] lg:right-6 lg:bottom-6 lg:size-20 lg:border-4 lg:shadow-[0_5px_0_var(--edge)]";
 const WINDOW =
-  "fixed inset-x-0 top-[var(--ask-top,0px)] z-50 h-[var(--ask-height,100dvh)] sm:inset-x-auto sm:top-[4.75rem] sm:right-3 sm:bottom-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom)+6.25rem)] sm:z-40 sm:h-auto sm:w-[23.75rem] lg:top-auto lg:right-5 lg:bottom-24 lg:h-[min(35rem,calc(100dvh-11.25rem))]";
+  "fixed inset-x-0 top-[var(--ask-top,0px)] z-50 h-[var(--ask-height,100dvh)] sm:inset-x-auto sm:top-[4.75rem] sm:right-3 sm:bottom-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom)+6.25rem)] sm:z-40 sm:h-auto sm:w-[23.75rem] lg:top-auto lg:right-6 lg:bottom-32 lg:h-[min(35rem,calc(100dvh-13.25rem))]";
 const CALM = "[-webkit-tap-highlight-color:transparent] touch-manipulation";
 
 function matches(query: string): boolean {
@@ -387,7 +387,7 @@ export function AskSite() {
       <Face helper={helper} className="on-sheet size-full text-headline" />
       <span
           aria-hidden
-          className="absolute -top-1 -right-1 inline-flex size-6 items-center justify-center rounded-full border-2 border-paper bg-ask-badge font-display text-small leading-none font-extrabold text-ask-badge-ink"
+          className="absolute -top-1 -right-1 inline-flex size-6 lg:size-7 lg:text-lead items-center justify-center rounded-full border-2 border-paper bg-ask-badge font-display text-small leading-none font-extrabold text-ask-badge-ink"
         >
           {open ? "×" : "?"}
         </span>
@@ -411,7 +411,7 @@ export function AskSite() {
         >
           <span
             aria-hidden
-            className="absolute right-[1.125rem] -bottom-[0.7rem] hidden size-5 rotate-45 rounded-[0.3rem] border-r-[3px] border-b-[3px] border-panel-edge bg-sheet sm:block"
+            className="absolute right-[1.125rem] lg:right-[2.125rem] -bottom-[0.7rem] hidden size-5 rotate-45 rounded-[0.3rem] border-r-[3px] border-b-[3px] border-panel-edge bg-sheet sm:block"
           />
           <header className="flex flex-none items-center gap-2 border-b-[3px] border-dotted border-line bg-panel px-3 pt-[calc(0.5rem+env(safe-area-inset-top))] pb-2 sm:rounded-t-[1.3rem] sm:pt-2">
             <Face helper={helper} className="size-10 flex-none border-2 border-paper" />
