@@ -147,7 +147,9 @@ def save_me(
     db: Session = Depends(get_session),
 ) -> dict[str, Any]:
     write_limiter.check(f"creator:{actor.user_id}", 6)
-    return {"profile": blueprint_social.save_profile(db, actor, body.model_dump())}
+    return {
+        "profile": blueprint_social.save_profile(db, actor, body.model_dump(exclude_unset=True))
+    }
 
 
 @router.post("/me/wearing")

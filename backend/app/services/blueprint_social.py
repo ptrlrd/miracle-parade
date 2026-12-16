@@ -150,19 +150,26 @@ def save_profile(session: Session, actor: Actor, body: dict[str, Any]) -> dict[s
     name = clean_text(body.get("name", ""), NAME_MAX, "name")
     if not name:
         raise Invalid("Give your creator profile a name.")
-    bio = clean_text(body.get("bio", ""), BIO_MAX, "bio")
+    creator = session.get(BlueprintCreator, actor.user_id)
+
+    def given(field: str, default: Any) -> Any:
+        if field in body:
+            return body[field]
+        return getattr(creator, field) if creator is not None else default
+
+    bio = clean_text(given("bio", ""), BIO_MAX, "bio")
     details = {
-        "greeting": clean_text(body.get("greeting") or "", GREETING_MAX, "greeting"),
-        "server": _choice(body.get("server"), SERVERS, "server"),
-        "galaxy": _choice(body.get("galaxy"), GALAXIES, "galaxy"),
-        "planet_name": clean_text(body.get("planet_name") or "", PLANET_MAX, "planet name"),
-        "home_level": _home_level(body.get("home_level")),
-        "languages": player_fields.languages(body.get("languages")),
-        "looking_for": player_fields.looking_for(body.get("looking_for")),
-        "play_time": player_fields.play_time(body.get("play_time")),
-        "adult": bool(body.get("adult", False)),
+        "greeting": clean_text(given("greeting", "") or "", GREETING_MAX, "greeting"),
+        "server": _choice(given("server", ""), SERVERS, "server"),
+        "galaxy": _choice(given("galaxy", ""), GALAXIES, "galaxy"),
+        "planet_name": clean_text(given("planet_name", "") or "", PLANET_MAX, "planet name"),
+        "home_level": _home_level(given("home_level", None)),
+        "languages": player_fields.languages(given("languages", [])),
+        "looking_for": player_fields.looking_for(given("looking_for", [])),
+        "play_time": player_fields.play_time(given("play_time", "")),
+        "adult": bool(given("adult", False)),
         "neighbors": _public_refs(
-            session, body.get("neighbors"), "neighbor", NEIGHBORS_MAX, "neighbors"
+            session, given("neighbors", []), "neighbor", NEIGHBORS_MAX, "neighbors"
         ),
     }
     taken = session.scalar(
@@ -172,7 +179,6 @@ def save_profile(session: Session, actor: Actor, body: dict[str, Any]) -> dict[s
     )
     if taken:
         raise Invalid("That handle is taken.")
-    creator = session.get(BlueprintCreator, actor.user_id)
     if creator is None:
         creator = BlueprintCreator(
             user_id=actor.user_id, handle=handle, name=name, bio=bio, wearing=[], **details

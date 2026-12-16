@@ -67,6 +67,22 @@ def test_a_full_profile_is_saved_and_returned(login, anon, wardrobe):
     assert page["creator"] == expected
 
 
+def test_a_save_that_leaves_fields_out_keeps_what_is_stored(login, wardrobe):
+    member = login("member")
+    assert save(member).status_code == 200
+    kept = member.post(f"{BASE}/me", json={"handle": "mochi_fan", "name": "Renamed"})
+    assert kept.status_code == 200, kept.text
+    assert kept.json()["profile"] == {
+        **kept.json()["profile"],
+        "name": "Renamed",
+        **{key: value for key, value in FULL.items() if key not in ("handle", "name")},
+    }
+    cleared = save(member, languages=[], homeLevel=None, adult=False, bio="")
+    saved = cleared.json()["profile"]
+    assert saved["languages"] == [] and saved["homeLevel"] is None
+    assert saved["adult"] is False and saved["bio"] == ""
+
+
 def test_only_a_handle_and_name_are_needed(login):
     member = login("member")
     saved = profile(member, "plain")
