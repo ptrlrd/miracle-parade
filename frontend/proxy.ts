@@ -5,6 +5,7 @@ import { hasCommunitySection, hasEntityPage, movedEntitySlug } from "@/lib/api";
 import { COMMUNITY_ROOT } from "@/lib/community";
 import { ROUTE_SEGMENTS } from "@/lib/entity-links";
 import { findSystem } from "@/lib/systems";
+import { strayParamRedirect } from "@/lib/url-params";
 
 const MISSING_PATH = "/not-found";
 
@@ -18,7 +19,15 @@ const SYSTEM = /^\/systems\/([^/]+)\/?$/;
 const COMMUNITY = new RegExp(`^${COMMUNITY_ROOT}/([^/]+)(?:/([^/]+))?/?$`);
 
 export async function proxy(req: NextRequest) {
-  const { pathname } = req.nextUrl;
+  const { pathname, search } = req.nextUrl;
+  if (!req.headers.get(REWRITTEN)) {
+    const cleaned = strayParamRedirect({ method: req.method, pathname, search, headers: req.headers });
+    if (cleaned !== null) {
+      const url = req.nextUrl.clone();
+      url.search = cleaned;
+      return NextResponse.redirect(url, 301);
+    }
+  }
   const first = pathname.split("/")[1];
   if (first === DEFAULT_LOCALE) {
     if (req.headers.get(REWRITTEN)) return NextResponse.next();

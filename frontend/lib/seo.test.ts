@@ -63,4 +63,14 @@ describe("language alternates", () => {
     expect(shared.alternateLocale).not.toContain("zh_TW");
     expect(shared.url).toBe("/cht/news");
   });
+
+  it("leaves the query and hash out of canonical, alternates and share url", () => {
+    const alternates = alternatesFor("/gallery?type=fish#list", "fra")!;
+    const languages = alternates.languages as Record<string, string>;
+    expect(alternates.canonical).toBe("/fra/gallery");
+    expect(languages["x-default"]).toBe("/gallery");
+    expect(Object.values(languages).every((href) => !/[?#]/.test(href))).toBe(true);
+    expect(alternatesFor("?q=koi", "eng")!.canonical).toBe("/");
+    expect(shareMeta("eng", { title: "t", description: "d", href: "/market?server=tw" }).url).toBe("/market");
+  });
 });

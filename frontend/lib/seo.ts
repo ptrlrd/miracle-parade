@@ -70,15 +70,20 @@ export function shareMeta(
     alternateLocale: LOCALES.filter((other) => other !== locale).map((other) => OG_LOCALE[other]),
     title: page.title,
     description: page.description,
-    url: localePath(page.href, locale),
+    url: localePath(pagePath(page.href), locale),
     images: page.images ?? shareImages(),
   };
 }
 
+export function pagePath(href: string): string {
+  return href.split(/[?#]/, 1)[0] || "/";
+}
+
 export function alternatesFor(
-  href: string,
+  page: string,
   locale: Locale,
 ): Metadata["alternates"] {
+  const href = pagePath(page);
   return {
     canonical: localePath(href, locale),
     languages: {
