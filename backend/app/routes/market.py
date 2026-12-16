@@ -334,7 +334,7 @@ def passport_photo(
     "/passport/photo",
     description="Set the signed-in member's passport photo, the picture that fills the photo "
     "frame of every share card of their listings. Send `data` (base64 or an image data URL) "
-    "of a PNG, JPEG or WebP portrait with a 5 to 7 shape. It is re-encoded as WebP without "
+    "of a PNG, JPEG or WebP portrait with a 5 to 7 shape. It is re-encoded as JPEG without "
     "metadata. One picture per account; a new one replaces the old.",
 )
 def passport_photo_set(

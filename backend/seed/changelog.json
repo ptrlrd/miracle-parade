@@ -6,6 +6,13 @@
       {
         "date": "2026-12-17",
         "title": {
+          "eng": "Take a photo of your 3D character for your Market Planet Passport, and listings without an account get a simple passport"
+        },
+        "href": "/market"
+      },
+      {
+        "date": "2026-12-17",
+        "title": {
           "eng": "Player profiles show your character in the clothes you list"
         },
         "href": "/minicorner"

@@ -21,6 +21,7 @@ export interface StageHandle {
   snapshot: (options?: SnapshotOptions) => string | null;
   setCamera: (preset: CameraPreset) => void;
   zoom: (steps: number) => void;
+  pan: (right: number, up: number) => void;
   orbit: (turns: number, tilts: number) => void;
   resetView: () => void;
   pixelRatio: () => number | null;
@@ -38,6 +39,8 @@ export function CharacterStage({
   autoRotate,
   touchAction,
   still,
+  pan = false,
+  frozen = false,
   onStatus,
   onClipFailed,
   onAutoRotateStop,
@@ -55,6 +58,8 @@ export function CharacterStage({
   autoRotate?: boolean;
   touchAction?: string;
   still?: boolean;
+  pan?: boolean;
+  frozen?: boolean;
   onStatus?: (status: StageStatus) => void;
   onClipFailed?: (id: string) => void;
   onAutoRotateStop?: () => void;
@@ -90,6 +95,7 @@ export function CharacterStage({
         CharacterScene.create(element, manifest, CHARACTER_URL, {
           ...(still === undefined ? {} : { still }),
           antialias,
+          pan,
           ...(touchAction ? { touchAction } : {}),
         }),
       )
@@ -115,7 +121,7 @@ export function CharacterStage({
       setScene(null);
       setRevealed(false);
     };
-  }, [manifest, antialias, touchAction, still]);
+  }, [manifest, antialias, touchAction, still, pan]);
 
   useEffect(() => {
     if (source.status === "missing") listeners.current.onStatus?.("failed");
@@ -151,6 +157,10 @@ export function CharacterStage({
   }, [scene, motion]);
 
   useEffect(() => {
+    scene?.setFrozen(frozen);
+  }, [scene, frozen]);
+
+  useEffect(() => {
     if (scene && autoRotate !== undefined) scene.view.setAutoRotate(autoRotate);
   }, [scene, autoRotate]);
 
@@ -170,6 +180,7 @@ export function CharacterStage({
       snapshot: (options) => (scene ? scene.snapshot(options) : null),
       setCamera: (next) => scene?.setCamera(next),
       zoom: (steps) => scene?.view.zoom(steps),
+      pan: (right, up) => scene?.view.pan(right, up),
       orbit: (turns, tilts) => scene?.view.orbit(turns, tilts),
       resetView: () => {
         if (!scene) return;

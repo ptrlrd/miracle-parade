@@ -2,9 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
+import { usePathname } from "next/navigation";
 import { Check, ClipboardCopy, Download, Link2 } from "lucide-react";
+import { PassportPhoto } from "@/app/components/tools/PassportPhoto";
 import { buttonClasses, Segmented } from "@/app/components/ui";
 import { cn } from "@/lib/cn";
+import { signInHref } from "@/lib/editor-api";
 import { marketCardPath, type MarketCardFormat } from "@/lib/share-card/market";
 
 type Done = "image" | "link" | null;
@@ -17,17 +20,26 @@ function canCopyImage(): boolean {
 export function MarketShareCard({
   listingId,
   stamp,
+  kind,
+  photo,
   uid,
+  onPhotoChange,
 }: {
   listingId: string;
   stamp: string;
+  kind: "passport" | "minimal";
+  photo: string;
+  onPhotoChange: (photo: string) => void;
   uid: { available: boolean; shown: boolean; onChange: (shown: boolean) => Promise<boolean> } | null;
 }) {
   const t = useTranslations("marketBoard.card");
-  const [format, setFormat] = useState<MarketCardFormat>("wide");
+  const pathname = usePathname();
+  const [chosen, setFormat] = useState<MarketCardFormat>("wide");
+  const format: MarketCardFormat = kind === "minimal" ? "wide" : chosen;
   const [saving, setSaving] = useState(false);
   const [uidFailed, setUidFailed] = useState(false);
-  const path = `${marketCardPath(listingId, format)}?t=${encodeURIComponent(stamp)}${uid?.shown ? "-uid" : ""}`;
+  const version = photo ? `-${encodeURIComponent(photo.split("/").pop() ?? "")}` : "";
+  const path = `${marketCardPath(listingId, format)}?t=${encodeURIComponent(stamp)}${uid?.shown ? "-uid" : ""}${version}${kind === "minimal" ? "-min" : ""}`;
   const [done, setDone] = useState<Done>(null);
   const [failed, setFailed] = useState<Failed>(null);
   const [broken, setBroken] = useState(false);
@@ -85,6 +97,7 @@ export function MarketShareCard({
     <div className="flex flex-col gap-2">
       <p className="text-small font-bold">{t("title")}</p>
       <p className="text-fine text-muted">{t("lead")}</p>
+      {kind === "passport" && (
       <Segmented
         legend={t("formatLegend")}
         name={`${listingId}-format`}
@@ -98,6 +111,7 @@ export function MarketShareCard({
           { value: "tall", label: t("tall") },
         ]}
       />
+      )}
       <div
         className={cn(
           "relative w-full overflow-hidden rounded-tile border-[3px] border-paper bg-panel",
@@ -119,7 +133,16 @@ export function MarketShareCard({
           />
         )}
       </div>
-      {uid && (
+      {uid !== null && <PassportPhoto photo={photo} onChange={onPhotoChange} />}
+      {uid === null && (
+        <p className="text-fine text-muted">
+          {t("signInLead")}{" "}
+          <a rel="nofollow" href={signInHref(pathname || "/market")} className="link font-bold">
+            {t("signInLink")}
+          </a>
+        </p>
+      )}
+      {uid && kind === "passport" && (
         <div className="flex flex-col gap-1">
           <label className="flex min-h-11 items-center gap-2 text-small font-bold">
             <input

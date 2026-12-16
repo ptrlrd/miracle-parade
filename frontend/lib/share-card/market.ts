@@ -9,8 +9,12 @@ export interface MarketCardNeighbor {
   icon?: string | null;
 }
 
+export type MarketCardKind = "passport" | "minimal";
+
 export interface MarketCardSource {
   id: string;
+  kind?: MarketCardKind;
+  photo?: string | null;
   name: string;
   server: string;
   starCode: string;
@@ -30,6 +34,9 @@ export interface MarketCardFriend {
 }
 
 export interface MarketCardModel {
+  kind: MarketCardKind;
+  photo: string | null;
+  typedName: string;
   kicker: string;
   heading: string;
   stamp: { top: string; bottom: string };
@@ -76,6 +83,16 @@ function friendOf(neighbor: MarketCardNeighbor): MarketCardFriend {
   };
 }
 
+const PHOTO_URL = /^https:\/\/[^\s?#]+\.(?:jpe?g|png)$/i;
+
+export function cardPhotoUrl(url: string | null | undefined): string | null {
+  return url && PHOTO_URL.test(url) ? url : null;
+}
+
+export function minimalCard(model: MarketCardModel): MarketCardModel {
+  return { ...model, kind: "minimal", photo: null, uid: null, friends: [], favorite: null };
+}
+
 export function marketCardModel(
   source: MarketCardSource,
   t: Translate,
@@ -89,7 +106,13 @@ export function marketCardModel(
     timeZone: "UTC",
   }).format(saved);
   const uid = (source.uid ?? "").trim();
-  return {
+  const photo = cardPhotoUrl(source.photo);
+  const favorite = source.favorite ? friendOf(source.favorite) : null;
+  const wanted = source.kind ?? (photo || favorite ? "passport" : "minimal");
+  const model: MarketCardModel = {
+    kind: wanted === "passport" && (photo || favorite) ? "passport" : "minimal",
+    photo,
+    typedName: shorten(source.name, PLAYER_ROOM),
     kicker: t("marketBoard.card.kicker"),
     heading: t("marketBoard.card.heading"),
     stamp: { top: t("marketBoard.card.stampTop"), bottom: t("marketBoard.card.stampBottom") },
@@ -113,10 +136,11 @@ export function marketCardModel(
       icon: cardPictureUrl(crop.icon ?? undefined),
     })),
     friends: (source.friends ?? []).slice(0, MAX_CARD_FRIENDS).map(friendOf),
-    favorite: source.favorite ? friendOf(source.favorite) : null,
+    favorite,
     disclaimer: t("marketBoard.card.disclaimer"),
     domain: t("marketBoard.card.domain"),
   };
+  return model.kind === "minimal" ? minimalCard(model) : model;
 }
 
 export function marketCardText(model: MarketCardModel): string {
@@ -128,6 +152,7 @@ export function marketCardText(model: MarketCardModel): string {
     ...Object.values(model.labels),
     model.note,
     model.player,
+    model.typedName,
     model.uid ?? "",
     model.starCode,
     model.issued,

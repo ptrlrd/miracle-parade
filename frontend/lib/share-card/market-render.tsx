@@ -218,20 +218,20 @@ function PhotoFrame({
   width,
   height,
   model,
-  logo,
   pictures,
   scale,
 }: {
   width: number;
   height: number;
   model: MarketCardModel;
-  logo: string | null;
   pictures: Map<string, string>;
   scale: number;
 }) {
   const favorite = model.favorite;
   const portrait = favorite?.icon ? pictures.get(favorite.icon) : undefined;
+  const photo = model.photo ? pictures.get(model.photo) : undefined;
   const picture = Math.round(width * 0.66);
+  const radius = 26 * scale;
   return (
     <div
       style={{
@@ -240,15 +240,17 @@ function PhotoFrame({
         width,
         height,
         flexShrink: 0,
-        borderRadius: 26 * scale,
-        border: `${Math.max(2, 2.5 * scale)}px dashed ${tint("gold-soft")}`,
+        overflow: "hidden",
+        borderRadius: radius,
         backgroundColor: tint("tile-fill"),
       }}
     >
-      {(["tl", "tr", "bl", "br"] as const).map((at) => (
-        <Bracket key={at} at={at} size={34 * scale} inset={16 * scale} />
-      ))}
-      {favorite && portrait ? (
+      {photo ? (
+        <div style={{ position: "absolute", left: 0, top: 0, display: "flex", width, height }}>
+          {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
+          <img src={photo} width={width} height={height} style={{ objectFit: "cover" }} />
+        </div>
+      ) : favorite && portrait ? (
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12 * scale }}>
           <div
             style={{
@@ -268,9 +270,22 @@ function PhotoFrame({
             </div>
           </div>
         </div>
-      ) : logo ? (
-        <Picture src={logo} size={Math.round(width * 0.62)} fit="contain" />
       ) : null}
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          top: 0,
+          display: "flex",
+          width,
+          height,
+          borderRadius: radius,
+          border: `${Math.max(2, 2.5 * scale)}px ${photo ? "solid" : "dashed"} ${tint("gold-soft")}`,
+        }}
+      />
+      {(["tl", "tr", "bl", "br"] as const).map((at) => (
+        <Bracket key={at} at={at} size={34 * scale} inset={16 * scale} />
+      ))}
     </div>
   );
 }
@@ -565,7 +580,7 @@ interface CardProps {
 
 function WideCard({ model, logo, pictures }: CardProps) {
   const { width, height } = MARKET_CARD_SIZE.wide;
-  const identityWidth = 316;
+  const identityWidth = 296;
   const name = nameFit(model.player, identityWidth, 54, 34);
   const hasFriends = model.friends.length > 0;
   const bodyHeight = 388;
@@ -591,7 +606,7 @@ function WideCard({ model, logo, pictures }: CardProps) {
         <Header model={model} logo={logo} kicker={18} title={50} logoSize={66} stamp={102} stampTop={4} stampRight={38} />
         <div style={{ display: "flex", height: 1, marginTop: 14, marginBottom: 16, backgroundColor: tint("rule") }} />
         <div style={row({ gap: 28, height: bodyHeight })}>
-          <PhotoFrame width={228} height={bodyHeight - 8} model={model} logo={logo} pictures={pictures} scale={0.8} />
+          <PhotoFrame width={266} height={372} model={model} pictures={pictures} scale={0.8} />
           <div style={col({ width: identityWidth, flexShrink: 0, gap: 12 })}>
             <Field label={model.labels.name} value={model.player} size={name.size} labelSize={15} gold lines={name.lines} />
             {model.uid ? <Field label={model.labels.uid} value={model.uid} size={34} labelSize={15} spacing={3} /> : null}
@@ -628,6 +643,59 @@ function WideCard({ model, logo, pictures }: CardProps) {
   );
 }
 
+function MinimalCard({ model, logo, pictures }: CardProps) {
+  const { width, height } = MARKET_CARD_SIZE.wide;
+  const bodyHeight = 388;
+  const named = model.typedName !== "";
+  const code = nameFit(model.starCode, 500, 80, 44);
+  const name = nameFit(model.typedName, 500, 50, 34);
+  const count = Math.max(1, model.crops.length);
+  const gap = count > 3 ? 8 : 12;
+  const rowsHeight = bodyHeight - 52;
+  const rowHeight = Math.min(104, Math.floor((rowsHeight - gap * (count - 1)) / count));
+  return (
+    <div style={{ ...col(), position: "relative", width, height }}>
+      <Backdrop width={width} height={height} />
+      <div
+        style={{
+          position: "relative",
+          ...col({ padding: "26px 40px 0" }),
+          margin: "20px 26px 0",
+          height: 540,
+          borderRadius: 40,
+          backgroundColor: tint("panel-fill"),
+          border: `2px solid ${tint("panel-edge")}`,
+        }}
+      >
+        <Header model={model} logo={logo} kicker={18} title={50} logoSize={66} stamp={102} stampTop={4} stampRight={38} />
+        <div style={{ display: "flex", height: 1, marginTop: 14, marginBottom: 16, backgroundColor: tint("rule") }} />
+        <div style={row({ gap: 30, height: bodyHeight })}>
+          <div style={col({ width: 510, flexShrink: 0, justifyContent: "center", gap: 26 })}>
+            {named ? <Field label={model.labels.name} value={model.typedName} size={name.size} labelSize={20} gold lines={name.lines} /> : null}
+            <Field label={model.labels.starCode} value={model.starCode} size={code.size} labelSize={20} spacing={3} />
+            <Field label={model.labels.issued} value={model.issued} size={36} labelSize={20} last />
+          </div>
+          <div style={{ display: "flex", width: 0, borderLeft: `2px dashed ${tint("rule")}`, marginTop: 4, height: bodyHeight - 16 }} />
+          <div style={col({ flexGrow: 1, minWidth: 0, justifyContent: "center" })}>
+            <Prices
+              model={model}
+              pictures={pictures}
+              heading={36}
+              noteSize={19}
+              rowHeight={rowHeight}
+              rowGap={gap}
+              columns={1}
+              nameCap={42}
+              priceCap={62}
+            />
+          </div>
+        </div>
+      </div>
+      <Footer model={model} height={70} disclaimer={19} domain={22} />
+    </div>
+  );
+}
+
 function TallCard({ model, logo, pictures }: CardProps) {
   const { width, height } = MARKET_CARD_SIZE.tall;
   const identityWidth = 520;
@@ -654,10 +722,10 @@ function TallCard({ model, logo, pictures }: CardProps) {
           border: `2px solid ${tint("panel-edge")}`,
         }}
       >
-        <Header model={model} logo={logo} kicker={24} title={62} logoSize={78} stamp={138} stampTop={14} stampRight={40} />
+        <Header model={model} logo={logo} kicker={24} title={62} logoSize={78} stamp={100} stampTop={22} stampRight={52} />
         <div style={{ display: "flex", height: 1, marginTop: 22, marginBottom: 26, backgroundColor: tint("rule") }} />
         <div style={row({ gap: 36, height: 410 })}>
-          <PhotoFrame width={330} height={410} model={model} logo={logo} pictures={pictures} scale={1.1} />
+          <PhotoFrame width={293} height={410} model={model} pictures={pictures} scale={1.1} />
           <div style={col({ width: identityWidth, justifyContent: "center", gap: 30, flexGrow: 1 })}>
             <Field label={model.labels.name} value={model.player} size={name.size} labelSize={20} gold lines={name.lines} />
             {model.uid ? <Field label={model.labels.uid} value={model.uid} size={46} labelSize={20} spacing={4} /> : null}
@@ -699,6 +767,7 @@ export function MarketCardLayout({
   logo,
   pictures,
 }: CardProps & { format: MarketCardFormat }): ReactElement {
+  if (model.kind === "minimal") return <MinimalCard model={model} logo={logo} pictures={pictures} />;
   return format === "tall" ? (
     <TallCard model={model} logo={logo} pictures={pictures} />
   ) : (
@@ -715,7 +784,7 @@ export async function renderMarketCard(
 ): Promise<ArrayBuffer> {
   const response = new ImageResponse(
     <MarketCardLayout model={model} format={format} logo={logo} pictures={pictures} />,
-    { ...MARKET_CARD_SIZE[format], ...(fonts.length > 0 ? { fonts } : {}) },
+    { ...MARKET_CARD_SIZE[model.kind === "minimal" ? "wide" : format], ...(fonts.length > 0 ? { fonts } : {}) },
   );
   return response.arrayBuffer();
 }

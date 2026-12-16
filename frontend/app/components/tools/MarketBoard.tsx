@@ -588,6 +588,14 @@ export function MarketBoard({
     }
   }
 
+  async function refreshOwn() {
+    if (ownerKey === null) return;
+    try {
+      setOwn({ key: ownerKey, listing: (await editorApi.myMarketListing(token)).listing });
+    } catch {
+    }
+  }
+
   async function removeOwn() {
     if (ownerKey === null) return;
     setBusy(true);
@@ -717,6 +725,9 @@ export function MarketBoard({
             <MarketShareCard
               listingId={mine.listing.id}
               stamp={mine.listing.savedAt}
+              kind={mine.listing.kind}
+              photo={mine.listing.photo}
+              onPhotoChange={() => void refreshOwn()}
               uid={
                 userId
                   ? { available: player.uid !== "", shown: mine.listing.showUid, onChange: changePassportUid }

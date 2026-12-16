@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import eng from "@/messages/eng.json";
 import {
+  cardPhotoUrl,
   marketCardModel,
   marketCardPath,
   marketCardText,
@@ -22,8 +23,12 @@ const neighbor = (name: string, icon = `https://cdn.miracleparade.com/icons/${na
   icon,
 });
 
+const PHOTO = "https://cdn.miracleparade.com/passport/user/abc123.jpg";
+
 const listing: MarketCardSource = {
   id: "3f2c1d4e-0000-4000-8000-000000000001",
+  kind: "passport",
+  photo: PHOTO,
   name: "Mochi",
   server: "europe",
   starCode: "ABCD-1234",
@@ -101,6 +106,58 @@ describe("market card model", () => {
   it("shortens very long names and keeps other scripts whole", () => {
     expect([...marketCardModel({ ...listing, name: "N".repeat(80) }, t, number).player]).toHaveLength(24);
     expect(marketCardModel({ ...listing, name: "ほしのひかり" }, t, number).player).toBe("ほしのひかり");
+  });
+});
+
+describe("passport and minimal cards", () => {
+  const friends = [neighbor("Heyu"), neighbor("Rebella")];
+  const full: MarketCardSource = { ...listing, uid: "800712398", friends, favorite: neighbor("Yuzu") };
+
+  it("keeps the photo, UID and friends on a full passport", () => {
+    const card = marketCardModel(full, t, number);
+    expect(card.kind).toBe("passport");
+    expect(card.photo).toBe(PHOTO);
+    expect(card.uid).toBe("800712398");
+    expect(card.friends).toHaveLength(2);
+  });
+
+  it("shows the neighbor when there is no photo", () => {
+    const card = marketCardModel({ ...full, photo: "" }, t, number);
+    expect(card.kind).toBe("passport");
+    expect(card.photo).toBeNull();
+    expect(card.favorite?.name).toBe("Yuzu");
+  });
+
+  it("falls to the minimal passport with neither photo nor neighbor", () => {
+    const card = marketCardModel({ ...full, photo: null, favorite: null }, t, number);
+    expect(card.kind).toBe("minimal");
+    expect(card.uid).toBeNull();
+    expect(card.friends).toEqual([]);
+  });
+
+  it("strips everything but the code, prices, date and typed name from a minimal card", () => {
+    const card = marketCardModel({ ...full, kind: "minimal" }, t, number);
+    expect(card).toMatchObject({ kind: "minimal", photo: null, uid: null, favorite: null, friends: [] });
+    expect(card.typedName).toBe("Mochi");
+    expect(card.starCode).toBe("ABCD-1234");
+    expect(card.crops.length).toBeGreaterThan(0);
+    expect(marketCardModel({ ...full, kind: "minimal", name: "  " }, t, number).typedName).toBe("");
+  });
+
+  it("decides the kind itself when an older backend sends none", () => {
+    expect(marketCardModel({ ...full, kind: undefined }, t, number).kind).toBe("passport");
+    expect(marketCardModel({ ...listing, kind: undefined, photo: undefined }, t, number).kind).toBe("minimal");
+  });
+
+  it("ignores photo addresses that are not plain https pictures", () => {
+    for (const bad of ["http://cdn.miracleparade.com/a.jpg", "https://x.test/a.svg", "javascript:alert(1)", "https://x.test/a.jpg?x=1"]) {
+      expect(cardPhotoUrl(bad)).toBeNull();
+    }
+    expect(cardPhotoUrl(PHOTO)).toBe(PHOTO);
+  });
+
+  it("counts the typed name and photo in the text the fonts must cover", () => {
+    expect(marketCardText(marketCardModel({ ...full, name: "ほしのひかり" }, t, number))).toContain("ほしのひかり");
   });
 });
 

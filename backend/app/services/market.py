@@ -768,7 +768,7 @@ def passport_user_id(listing: MarketListing) -> uuid.UUID | None:
 
 
 def photo_url(user: User | None) -> str:
-    return uploads.public_url(user.passport_photo) if user and user.passport_photo else ""
+    return uploads.photo_url(user.passport_photo) if user and user.passport_photo else ""
 
 
 def _passport_owner(session: Session, listing: MarketListing) -> PassportOwner:
@@ -813,7 +813,7 @@ def forget_photo(key: str) -> None:
     if not key:
         return
     try:
-        uploads.delete_object(f"{key}.webp")
+        uploads.delete_object(f"{key}.jpg")
     except (uploads.UploadsOff, httpx.HTTPError):
         logger.warning("passport photo %s could not be deleted from storage", key)
 

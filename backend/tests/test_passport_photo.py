@@ -61,10 +61,12 @@ def test_a_photo_is_re_encoded_and_a_new_one_replaces_the_old(login, anon, stora
     first = upload(member, portrait(1080, 1512))
     assert first.status_code == 200, first.text
     url = first.json()["photo"]
-    assert url.startswith("https://uploads.test/passport/") and url.endswith(".webp")
+    assert url.startswith("https://uploads.test/passport/") and url.endswith(".jpg")
     assert [request.method for request in storage] == ["PUT"]
     stored = Image.open(io.BytesIO(storage[0].content))
-    assert (stored.format, stored.size) == ("WEBP", (720, 1008))
+    assert (stored.format, stored.size) == ("JPEG", (720, 1008))
+    assert storage[0].headers["content-type"] == "image/jpeg"
+    assert "exif" not in stored.info
     assert storage[0].url.host == "acct.r2.cloudflarestorage.com"
     assert member.get(f"{BASE}/passport").json() == {"photo": url}
 

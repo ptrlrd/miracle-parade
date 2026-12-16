@@ -80,7 +80,7 @@ def _signed(settings: Settings, method: str, key: str, body: bytes, now: datetim
     headers = {"host": host, "x-amz-content-sha256": payload, "x-amz-date": stamp}
     if method == "PUT":
         headers["cache-control"] = CACHE
-        headers["content-type"] = "image/webp"
+        headers["content-type"] = "image/jpeg" if key.endswith(".jpg") else "image/webp"
     names = ";".join(sorted(headers))
     canonical = "\n".join(
         [
@@ -176,8 +176,12 @@ def portrait_photo(raw: bytes) -> bytes:
     if picture.width > PHOTO_WIDTH:
         picture = picture.resize((PHOTO_WIDTH, round(PHOTO_WIDTH / PHOTO_RATIO)), Image.LANCZOS)
     out = io.BytesIO()
-    picture.save(out, "WEBP", quality=PHOTO_QUALITY, method=5)
+    picture.save(out, "JPEG", quality=PHOTO_QUALITY, optimize=True)
     return out.getvalue()
+
+
+def photo_url(key: str, settings: Settings | None = None) -> str:
+    return f"{object_url(key, settings)}.jpg" if key else ""
 
 
 def store_photo(prefix: str, raw: bytes, *, client: httpx.Client | None = None) -> str:
@@ -185,5 +189,5 @@ def store_photo(prefix: str, raw: bytes, *, client: httpx.Client | None = None) 
         raise UploadsOff("Picture uploads are not switched on.")
     body = portrait_photo(raw)
     key = f"{prefix}/{hashlib.sha256(body).hexdigest()[:16]}"
-    _send([("PUT", f"{key}.webp", body)], client)
+    _send([("PUT", f"{key}.jpg", body)], client)
     return key
