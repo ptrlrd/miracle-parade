@@ -33,6 +33,7 @@ const KEPT_FILES = 48;
 const EASE = 9;
 const ORBIT_STEP = MathUtils.degToRad(12);
 const ZOOM_STEP = 0.82;
+const PAN_STEP = 0.08;
 const IDLE_FRAMES = 30;
 
 const files = new Map<string, Promise<ArrayBuffer>>();
@@ -117,6 +118,7 @@ export interface StageOptions {
   frameCap?: number | null;
   touchAction?: string;
   autoRotate?: boolean;
+  pan?: boolean;
 }
 
 export interface SnapshotOptions {
@@ -190,7 +192,8 @@ export class OrbitStage {
     this.scene.add(new AmbientLight(undefined, AMBIENT), fill, this.camera);
 
     this.controls = new OrbitControls(this.camera, canvas);
-    this.controls.enablePan = false;
+    this.controls.enablePan = options.pan ?? false;
+    this.controls.screenSpacePanning = true;
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.09;
     this.controls.rotateSpeed = 0.9;
@@ -424,6 +427,25 @@ export class OrbitStage {
       },
       false,
     );
+  }
+
+  pan(right: number, up: number): void {
+    if (this.controls.autoRotate) {
+      this.controls.autoRotate = false;
+      this.touchListener?.();
+    }
+    this.goal = null;
+    this.camera.updateMatrix();
+    const reach = this.camera.position.distanceTo(this.controls.target);
+    const height = 2 * reach * Math.tan(MathUtils.degToRad(this.camera.fov) / 2) * PAN_STEP;
+    const shift = new Vector3()
+      .setFromMatrixColumn(this.camera.matrix, 0)
+      .multiplyScalar(right * height)
+      .addScaledVector(new Vector3().setFromMatrixColumn(this.camera.matrix, 1), up * height);
+    this.controls.target.add(shift);
+    this.camera.position.add(shift);
+    this.controls.update();
+    this.invalidate();
   }
 
   orbit(turns: number, tilts: number): void {

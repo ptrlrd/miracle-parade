@@ -144,6 +144,7 @@ export interface CollectionPage extends CollectionSummary {
 
 export interface CreatorPage {
   creator: CreatorProfile;
+  look: unknown;
   since: string;
   blueprints: number;
   outfits: number;

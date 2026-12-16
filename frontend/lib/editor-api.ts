@@ -613,6 +613,9 @@ export interface OwnMarketListing extends Omit<MarketListingFields, "shop"> {
   cropsExpired: boolean;
   shopExpired: boolean;
   hidden: boolean;
+  showUid: boolean;
+  kind: "passport" | "minimal";
+  photo: string;
 }
 
 export const MARKET_REPORT_REASONS = [
@@ -620,12 +623,14 @@ export const MARKET_REPORT_REASONS = [
   "wrong_items",
   "bad_code",
   "offensive_name",
+  "bad_photo",
   "other",
 ] as const;
 export type MarketReportReason = (typeof MARKET_REPORT_REASONS)[number];
 
 export interface ReportedListing {
   listingId: string;
+  photo: string;
   starCode: string;
   server: string;
   name: string;
@@ -665,6 +670,14 @@ export const editorApi = {
       body,
       marketToken(token),
     ),
+  setMarketPassportUid: (showUid: boolean) =>
+    call<{ listing: OwnMarketListing }>("POST", "/api/editor/market/mine/passport", { showUid }),
+  passportPhoto: () => call<{ photo: string }>("GET", "/api/editor/market/passport"),
+  setPassportPhoto: (data: string) =>
+    call<{ photo: string }>("POST", "/api/editor/market/passport/photo", { data }),
+  removePassportPhoto: () => call<{ photo: string }>("POST", "/api/editor/market/passport/photo/remove", {}),
+  removeMarketPhoto: (listingId: string) =>
+    call<{ removed: string }>("POST", `/api/editor/market/listings/${enc(listingId)}/photo/remove`),
   scanMarketPicture: (data: string, server: string) =>
     call<MarketScan>("POST", "/api/editor/market/scan", {
       data,

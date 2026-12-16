@@ -18,6 +18,7 @@ from app.models import (
     BlueprintFollow,
     Entity,
     Notification,
+    User,
 )
 from app.serialize import public_condition
 from app.services import player_fields
@@ -79,6 +80,25 @@ def profile_payload(creator: BlueprintCreator) -> dict[str, Any]:
         "neighbors": list(creator.neighbors),
         "wearing": list(creator.wearing),
     }
+
+
+BODY_LOOK_SLOTS = ("hair", "eyes", "eyebrows", "brows", "face", "blush")
+BODY_LOOK_COLORS = ("skin", "hair_color", "eye_color")
+
+
+def body_look(session: Session, creator: BlueprintCreator) -> dict[str, Any] | None:
+    user = session.get(User, creator.user_id)
+    saved = ((user.planet if user else None) or {}).get("character")
+    if not isinstance(saved, dict):
+        return None
+    worn = saved.get("pieces") if isinstance(saved.get("pieces"), dict) else {}
+    look: dict[str, Any] = {
+        "pieces": {slot: worn[slot] for slot in BODY_LOOK_SLOTS if isinstance(worn.get(slot), int)}
+    }
+    for key in BODY_LOOK_COLORS:
+        if isinstance(saved.get(key), str) and saved[key]:
+            look[key] = saved[key]
+    return look if look["pieces"] or len(look) > 1 else None
 
 
 def _public_refs(session: Session, refs: Any, kind: str, most: int, label: str) -> list[str]:
@@ -226,6 +246,7 @@ def creator_page(session: Session, handle: str) -> dict[str, Any]:
     ).all()
     return {
         "creator": profile_payload(creator),
+        "look": body_look(session, creator),
         "since": creator.created_at.astimezone(UTC).date().isoformat(),
         "blueprints": (count or 0) - (outfits or 0),
         "outfits": outfits or 0,

@@ -1,4 +1,4 @@
-import { readMarketCardPath } from "@/lib/share-card/market";
+import { readMarketCardPath, type MarketCardFormat } from "@/lib/share-card/market";
 import { marketCard, shareCard } from "@/lib/share-card/service";
 import { readCardPath } from "@/lib/share-card/url";
 import { SHARE_IMAGE } from "@/lib/site";
@@ -28,10 +28,10 @@ export async function GET(_request: Request, { params }: { params: Promise<{ pat
   }
 }
 
-async function marketResponse(id: string | null) {
-  if (!id) return new Response("Not found", { status: 404 });
+async function marketResponse(target: { id: string; format: MarketCardFormat } | null) {
+  if (!target) return new Response("Not found", { status: 404 });
   try {
-    const png = await marketCard(id);
+    const png = await marketCard(target.id, target.format);
     if (!png) return new Response("Not found", { status: 404 });
     return new Response(png, {
       headers: { "Content-Type": "image/png", "Cache-Control": SHORT_CACHE },

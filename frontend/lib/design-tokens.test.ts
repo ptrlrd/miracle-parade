@@ -15,7 +15,7 @@ const HEX_ALLOWED: Record<string, string[]> = {
   "lib/site.ts": ["#414d60"],
 };
 
-const TOKEN_MIRRORS = new Set(["lib/share-card/palette.ts"]);
+const TOKEN_MIRRORS = new Set(["lib/share-card/palette.ts", "lib/share-card/passport-palette.ts"]);
 
 const LEGACY =
   /(?<![\w-])(?:[a-z-]+:)*(?:(?:text|bg|border(?:-[trblxyse])?|from|to|via|ring|fill|stroke|divide|outline|decoration)-(?:gold|mint|coral|lilac|sky|plate|plate-shade|plate-ink|plate-muted|plate-rule|cover|ground-raised|ground-sunk|well|positive|notice|warning|section-ink|neighbors|gallery|furniture|recipes|starsea)|bg-(?:primary|secondary|card-hover|card)|text-(?:primary|on-accent|board)|(?:border(?:-[trblxyse])?|divide|ring|outline)-(?:soft|strong)|rounded(?:-[trblse]{1,2})?-(?:card|inner|plate|control)|shadow-(?:card|lift|plate|raised|modal)|on-(?:plate|cover|board)|plate-grid(?:-stamp|-standard)?|plate-rise|stamp-in|lift|sparkle)(?:\/\d{1,3})?(?![\w-])/g;

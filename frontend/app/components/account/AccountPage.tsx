@@ -15,6 +15,7 @@ import { AccountSettings } from "./AccountSettings";
 import { AccountTabs, useHash } from "./AccountTabs";
 import { ADMIN_TABS } from "./admin-tabs";
 import { MyCharacterPanel } from "./MyCharacterPanel";
+import { PassportPanel } from "./PassportPanel";
 import { PlayerForm } from "./PlayerForm";
 import {
   MyPlanetPanel,
@@ -83,6 +84,7 @@ function Profile({
         {t("savedAccount")}
       </p>
       <PlayerForm neighbors={neighbors} />
+      <PassportPanel />
       <div id="planet" className="mt-8 scroll-mt-24 border-t-4 border-dotted border-line pt-7">
         <MyPlanetPanel neighbors={neighbors} planets={planets} />
       </div>

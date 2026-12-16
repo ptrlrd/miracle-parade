@@ -229,3 +229,22 @@ def test_a_card_links_to_its_posters_profile(login, anon, db, seeded):
     assert first["profile"] == "star_gazer"
     assert with_profile.get("/api/editor/friends/mine").json()["card"]["profile"] == "star_gazer"
     assert set(CARD) <= set(by_code["AAAA-1111"]) | {"starCode"}
+
+
+def test_public_page_shows_only_the_body_look(login, anon, wardrobe):
+    member = login("member")
+    save(member)
+    assert anon.get(f"{BASE}/creators/mochi_fan").json()["look"] is None
+    saved = member.post(
+        "/api/auth/planet",
+        json={
+            "character": {
+                "pieces": {"hair": 11, "face": 12, "top": 13},
+                "skin": "tan",
+                "hair_color": "red",
+            }
+        },
+    )
+    assert saved.status_code == 200, saved.text
+    look = anon.get(f"{BASE}/creators/mochi_fan").json()["look"]
+    assert look == {"pieces": {"hair": 11, "face": 12}, "skin": "tan", "hair_color": "red"}

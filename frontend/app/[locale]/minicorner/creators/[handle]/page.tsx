@@ -5,12 +5,14 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { BlueprintGrid } from "@/app/components/blueprints/BlueprintGrid";
 import { CreatorFollow } from "@/app/components/blueprints/CreatorFollow";
 import { ProfilePanel } from "@/app/components/profile/ProfilePanel";
+import { ProfileCharacter } from "@/app/components/profile/ProfileCharacter";
 import { LeafHeading } from "@/app/components/ui";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { backendGetRecent } from "@/lib/backend";
 import { BLUEPRINTS_PATH, collectionHref, creatorHref, type BlueprintPage } from "@/lib/blueprints";
 import { getBlueprintTags, getCreatorPage } from "@/lib/blueprints-server";
+import { showsCharacter } from "@/lib/profile-look";
 import { getSiteFormatter } from "@/i18n/server-format";
 import { absoluteUrl, alternatesFor, clip, jsonLd, localePath, shareMeta, twitterCard } from "@/lib/seo";
 
@@ -79,15 +81,44 @@ async function Creator({ params }: Props) {
     { label: t("statLikes"), value: page.likes },
   ];
 
-  return (
-    <article className="sheet section-furniture flex flex-col gap-6 p-3.5 sm:p-[1.625rem]">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(data) }} />
+  const statsRow = (
+    <dl className="flex flex-wrap gap-x-5 gap-y-1 text-small">
+      {stats.map((stat) => (
+        <div key={stat.label} className="flex items-baseline gap-1.5">
+          <dt className="text-muted">{stat.label}</dt>
+          <dd className="font-extrabold tabular-nums">{format.number(stat.value)}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+  const identity = (
+    <div className="flex flex-col gap-2">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <div className="min-w-0">
+          <h1 className="break-words">{page.creator.name}</h1>
+          <p className="text-small text-muted">
+            @{page.creator.handle} · {t("since", { date: since })}
+          </p>
+        </div>
+        <CreatorFollow handle={page.creator.handle} followers={page.followers} className="ms-auto" />
+      </div>
+      {page.creator.greeting && <p className="max-w-measure text-base font-bold break-words">{page.creator.greeting}</p>}
+      {page.creator.bio && <p className="max-w-measure text-small whitespace-pre-line sm:text-base">{page.creator.bio}</p>}
+      {statsRow}
+    </div>
+  );
+
+  const crumb = (
+    <p className="text-fine">
+      <Link href={BLUEPRINTS_PATH} className="link">
+        {tb("title")}
+      </Link>
+    </p>
+  );
+  const plain = (
+    <>
       <header className="flex flex-col gap-2">
-        <p className="text-fine">
-          <Link href={BLUEPRINTS_PATH} className="link">
-            {tb("title")}
-          </Link>
-        </p>
+        {crumb}
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <div className="min-w-0">
             <h1 className="break-words">{page.creator.name}</h1>
@@ -98,17 +129,32 @@ async function Creator({ params }: Props) {
           <CreatorFollow handle={page.creator.handle} followers={page.followers} className="ms-auto" />
         </div>
         {page.creator.bio && <p className="max-w-measure text-small whitespace-pre-line sm:text-base">{page.creator.bio}</p>}
-        <dl className="flex flex-wrap gap-x-5 gap-y-1 text-small">
-          {stats.map((stat) => (
-            <div key={stat.label} className="flex items-baseline gap-1.5">
-              <dt className="text-muted">{stat.label}</dt>
-              <dd className="font-extrabold tabular-nums">{format.number(stat.value)}</dd>
-            </div>
-          ))}
-        </dl>
+        {statsRow}
       </header>
-
       <ProfilePanel profile={page.creator} />
+    </>
+  );
+
+  return (
+    <article className="sheet section-furniture flex flex-col gap-6 p-3.5 sm:p-[1.625rem]">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(data) }} />
+      {showsCharacter(page.creator.wearing) ? (
+        <ProfileCharacter
+          wearing={page.creator.wearing}
+          body={page.look}
+          name={page.creator.name}
+          crumb={crumb}
+          plain={plain}
+          beside={
+            <>
+              {identity}
+              <ProfilePanel profile={page.creator} without={["greeting"]} />
+            </>
+          }
+        />
+      ) : (
+        plain
+      )}
 
       <section aria-labelledby="creator-blueprints" className="flex flex-col gap-3">
         <LeafHeading id="creator-blueprints" title={t("theirBlueprints")} tone="furniture" count={listed?.total ?? 0} className="mb-0" />

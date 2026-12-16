@@ -577,6 +577,25 @@ export function MarketBoard({
     }
   }
 
+  async function changePassportUid(shown: boolean): Promise<boolean> {
+    if (ownerKey === null) return false;
+    try {
+      const saved = await editorApi.setMarketPassportUid(shown);
+      setOwn({ key: ownerKey, listing: saved.listing });
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  async function refreshOwn() {
+    if (ownerKey === null) return;
+    try {
+      setOwn({ key: ownerKey, listing: (await editorApi.myMarketListing(token)).listing });
+    } catch {
+    }
+  }
+
   async function removeOwn() {
     if (ownerKey === null) return;
     setBusy(true);
@@ -703,7 +722,18 @@ export function MarketBoard({
           {mine.listing.shopExpired && <Notice>{t("own.shopExpired")}</Notice>}
           {mine.listing.hidden && <Notice>{t("own.hidden")}</Notice>}
           {!mine.listing.hidden && (
-            <MarketShareCard listingId={mine.listing.id} stamp={mine.listing.savedAt} />
+            <MarketShareCard
+              listingId={mine.listing.id}
+              stamp={mine.listing.savedAt}
+              kind={mine.listing.kind}
+              photo={mine.listing.photo}
+              onPhotoChange={() => void refreshOwn()}
+              uid={
+                userId
+                  ? { available: player.uid !== "", shown: mine.listing.showUid, onChange: changePassportUid }
+                  : null
+              }
+            />
           )}
           <div>
             <ConfirmButton
