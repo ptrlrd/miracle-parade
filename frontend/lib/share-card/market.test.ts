@@ -207,3 +207,11 @@ describe("passport card path", () => {
     expect(readPassportCardPath(["passport", `${token}!.png`])).toBeNull();
   });
 });
+
+describe("passport card wording", () => {
+  it("has no fan-made disclaimer line and keeps the domain", () => {
+    expect(JSON.stringify(eng.marketBoard.card)).not.toContain("HoYoverse");
+    expect(Object.keys(eng.marketBoard.card)).not.toContain("disclaimer");
+    expect(eng.marketBoard.card.domain).toBe("miracleparade.com");
+  });
+});

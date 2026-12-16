@@ -703,26 +703,25 @@ function TallCard({ model, logo, pictures }: CardProps) {
           <Field label={model.labels.issued} value={model.issued} size={38} labelSize={20} last />
         </div>
       </div>
+      {hasPrices ? <Divider /> : null}
       {hasPrices ? (
-        <>
-          <Divider />
-          <Prices
-            model={model}
-            pictures={pictures}
-            heading={40}
-            noteSize={22}
-            rowHeight={rowHeight}
-            rowGap={gap}
-            columns={columns}
-            nameCap={columns === 2 ? 34 : 48}
-            priceCap={columns === 2 ? 48 : 64}
-          />
-        </>
+        <Prices
+          model={model}
+          pictures={pictures}
+          heading={40}
+          noteSize={22}
+          rowHeight={rowHeight}
+          rowGap={gap}
+          columns={columns}
+          nameCap={columns === 2 ? 34 : 48}
+          priceCap={columns === 2 ? 48 : 64}
+        />
       ) : null}
       <div style={{ display: "flex", flexGrow: 1 }} />
       {hasFriends ? (
         <Friends model={model} pictures={pictures} heading={40} tile={196} portrait={112} nameSize={30} gap={16} />
       ) : null}
+      {hasPrices ? null : <div style={{ display: "flex", flexGrow: 1 }} />}
       <Domain model={model} size={30} right={52} bottom={24} />
     </Panel>
   );
