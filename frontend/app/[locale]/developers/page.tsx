@@ -94,10 +94,10 @@ export default async function DevelopersPage() {
             {ENDPOINTS.map(([path, key]) => (
               <div
                 key={path}
-                className="flex flex-col gap-1 border-t border-panel-edge py-2.5 sm:grid sm:grid-cols-[minmax(0,19rem)_minmax(0,1fr)] sm:gap-4"
+                className="flex flex-col gap-2 border-t border-panel-edge py-3 sm:grid sm:grid-cols-[minmax(0,19rem)_minmax(0,1fr)] sm:items-baseline sm:gap-x-6 sm:py-3.5"
               >
                 <dt className="min-w-0">
-                  <code className="inline-block max-w-full rounded-tag bg-panel-edge px-2 py-0.5 font-bold [overflow-wrap:anywhere]">
+                  <code className="block w-fit max-w-full overflow-x-auto whitespace-nowrap rounded-tag bg-panel-edge px-2 py-1 font-mono font-bold">
                     GET /v1{path}
                   </code>
                 </dt>
