@@ -1,4 +1,5 @@
 import AccountButton, { AccountIconLink, SignInButton } from "@/app/components/account/AccountButton";
+import { NotificationBell } from "@/app/components/blueprints/NotificationBell";
 import SearchTrigger from "@/app/components/search/SearchTrigger";
 import HeaderSearch from "./HeaderSearch";
 import { backendUrl } from "@/lib/backend";
@@ -18,6 +19,7 @@ export default function Header() {
           <span className="flex-1 md:hidden" />
           <SearchTrigger variant="icon" className="md:hidden" />
           {backendUrl() && <AccountIconLink className="sm:hidden" />}
+          {backendUrl() && <NotificationBell />}
           <LocaleSwitcher className="hidden xl:inline-flex" />
           {backendUrl() && <AccountButton className="max-sm:hidden" />}
           {backendUrl() && <SignInButton className="max-sm:hidden" />}

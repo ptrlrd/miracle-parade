@@ -3,7 +3,7 @@
 import { Suspense, useEffect, useId, useMemo, useRef, useState, type FormEvent } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { ImagePlus, Minus, Pencil, Plus, X } from "lucide-react";
+import { ImagePlus, Minus, Pencil, Plus, ScanSearch, X } from "lucide-react";
 import { useAccount } from "@/app/components/account/account-store";
 import { readPlayer } from "@/app/components/account/player-store";
 import { usePieceIndex } from "@/app/components/blueprints/BlueprintParts";
@@ -27,6 +27,7 @@ import {
   CREATOR_MAX,
   EMPTY_BLUEPRINT,
   IMAGE_QUALITIES,
+  IMAGES_MAX,
   NOTE_MAX,
   PIECES_MAX,
   PIECE_KINDS,
@@ -40,11 +41,14 @@ import {
   draftOfBlueprint,
   fitImage,
   fitsUpload,
+  isBlueprintId,
   removePiece,
   setQty,
   toggleTag,
+  type Blueprint,
   type BlueprintDraft,
   type BlueprintError,
+  type BlueprintPiece,
   type BlueprintTags,
   type MyBlueprints,
   type OwnBlueprint,
@@ -117,10 +121,11 @@ export function BlueprintShare({ tags }: { tags: BlueprintTags }) {
 }
 
 function ShareFromUrl({ tags }: { tags: BlueprintTags }) {
-  return <ShareView tags={tags} edit={useSearchParams().get("edit")} />;
+  const params = useSearchParams();
+  return <ShareView tags={tags} edit={params.get("edit")} remix={params.get("remix")} />;
 }
 
-function ShareView({ tags, edit }: { tags: BlueprintTags; edit: string | null }) {
+function ShareView({ tags, edit, remix = null }: { tags: BlueprintTags; edit: string | null; remix?: string | null }) {
   const t = useTranslations("blueprints");
   const fb = useTranslations("friendBoard");
   const pathname = usePathname();
@@ -203,7 +208,9 @@ function ShareView({ tags, edit }: { tags: BlueprintTags; edit: string | null })
             key={editing?.id ?? "new"}
             tags={tags}
             existing={editing}
+            remix={edit ? null : remix}
             uploads={mine.data.uploads}
+            imagesMax={mine.data.imagesMax ?? IMAGES_MAX}
             onSaved={(saved) => {
               const data = mine.data!;
               const others = data.blueprints.filter((each) => each.id !== saved.id);
@@ -310,6 +317,165 @@ function TagPicker({
   );
 }
 
+interface ScanFound {
+  ref: string;
+  qty: number;
+  sure: boolean;
+}
+
+function ScanPieces({
+  pieceIndex,
+  onAdd,
+  onPicture,
+}: {
+  pieceIndex: ReturnType<typeof usePieceIndex>;
+  onAdd: (pieces: BlueprintPiece[]) => void;
+  onPicture: ((file: File) => void) | null;
+}) {
+  const ts = useTranslations("blueprintSocial");
+  const locale = useLocale();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [result, setResult] = useState<{ file: File; screen: string; found: ScanFound[]; unmatched: string[] } | null>(null);
+  const [chosen, setChosen] = useState<Set<string>>(new Set());
+  const [pictureUsed, setPictureUsed] = useState(false);
+
+  async function scan(file: File | undefined) {
+    if (!file) return;
+    setError(null);
+    setResult(null);
+    setPictureUsed(false);
+    if (!file.type.startsWith("image/")) {
+      setError(ts("scanNotPicture"));
+      return;
+    }
+    setBusy(true);
+    try {
+      const data = await shrinkPicture(file);
+      if (!data) {
+        setError(ts("scanTooBig"));
+        return;
+      }
+      const found = await editorApi.scanBlueprint(data, locale);
+      setResult({ file, screen: found.screen, found: found.pieces, unmatched: found.unmatched });
+      setChosen(new Set(found.pieces.map((piece) => piece.ref)));
+    } catch (failure) {
+      setError(
+        failure instanceof ApiError && failure.status === 503
+          ? ts("scanOff")
+          : failure instanceof ApiError && failure.status === 429
+            ? ts("scanSlow")
+            : ts("scanFailed"),
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="flex flex-col gap-2 rounded-ctl bg-note p-3">
+      <p className="text-small font-bold">{ts("scanTitle")}</p>
+      <p className="text-fine text-muted">{ts("scanHint")}</p>
+      <label
+        className={cn(
+          buttonClasses({ variant: "secondary", size: "sm" }),
+          "relative min-h-11 self-start overflow-hidden focus-within:outline-[3px] focus-within:outline-offset-2 focus-within:outline-focus",
+          busy && "pointer-events-none opacity-60",
+        )}
+      >
+        <ScanSearch aria-hidden className="size-4" strokeWidth={2.6} />
+        {busy ? ts("scanning") : ts("scanButton")}
+        <input
+          type="file"
+          accept="image/png,image/jpeg,image/webp"
+          disabled={busy}
+          onChange={(event) => {
+            void scan(event.target.files?.[0]);
+            event.target.value = "";
+          }}
+          className="absolute inset-0 cursor-pointer opacity-0"
+        />
+      </label>
+      {busy && (
+        <p role="status" className="text-fine text-muted">
+          {ts("scanWait")}
+        </p>
+      )}
+      {error && <Notice tone="error">{error}</Notice>}
+      {result && (
+        <div className="flex flex-col gap-2">
+          <p role="status" className="text-fine font-bold">
+            {result.found.length === 0
+              ? ts("scanNothing")
+              : ts(result.screen === "list" ? "scanFoundList" : "scanFoundScene", { count: result.found.length })}
+          </p>
+          {result.found.length > 0 && (
+            <ul className="flex flex-col gap-1">
+              {result.found.map((piece) => {
+                const name = pieceIndex?.get(piece.ref)?.name ?? piece.ref;
+                const on = chosen.has(piece.ref);
+                return (
+                  <li key={piece.ref}>
+                    <label className="flex min-h-11 items-center gap-2 rounded-ctl bg-paper px-2.5 text-small">
+                      <input
+                        type="checkbox"
+                        checked={on}
+                        onChange={() => {
+                          const next = new Set(chosen);
+                          if (on) next.delete(piece.ref);
+                          else next.add(piece.ref);
+                          setChosen(next);
+                        }}
+                        className="size-4 accent-[var(--action)]"
+                      />
+                      <span className="min-w-0 flex-1 truncate font-bold">{name}</span>
+                      {!piece.sure && <span className="text-fine text-muted">{ts("scanCheck")}</span>}
+                      <span className="flex-none tabular-nums">×{piece.qty}</span>
+                    </label>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          {result.unmatched.length > 0 && (
+            <p className="text-fine text-muted">{ts("scanUnmatched", { names: result.unmatched.join(", ") })}</p>
+          )}
+          <div className="flex flex-wrap gap-2">
+            {result.found.length > 0 && (
+              <Button
+                type="button"
+                size="sm"
+                className="min-h-11"
+                disabled={chosen.size === 0}
+                onClick={() => {
+                  onAdd(result.found.filter((piece) => chosen.has(piece.ref)).map(({ ref, qty }) => ({ ref, qty })));
+                  setResult(null);
+                }}
+              >
+                {ts("scanAdd", { count: chosen.size })}
+              </Button>
+            )}
+            {onPicture && result.screen === "scene" && !pictureUsed && (
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                className="min-h-11"
+                onClick={() => {
+                  onPicture(result.file);
+                  setPictureUsed(true);
+                }}
+              >
+                {ts("scanUsePicture")}
+              </Button>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function PieceSearch({ onAdd, invalid }: { onAdd: (ref: string) => void; invalid: boolean }) {
   const t = useTranslations("blueprints");
   const trade = useTranslations("tradeBoard");
@@ -387,39 +553,85 @@ function PieceSearch({ onAdd, invalid }: { onAdd: (ref: string) => void; invalid
   );
 }
 
-function startDraft(existing: OwnBlueprint | null): BlueprintDraft {
+function startDraft(existing: OwnBlueprint | null, remix: string | null): BlueprintDraft {
   if (existing) return draftOfBlueprint(existing);
   const player = readPlayer();
-  return { ...EMPTY_BLUEPRINT, server: player.server, creator: player.name };
+  return {
+    ...EMPTY_BLUEPRINT,
+    server: player.server,
+    creator: player.name,
+    remixOf: remix && isBlueprintId(remix) ? remix.toLowerCase() : "",
+  };
+}
+
+interface PendingPicture {
+  file: File;
+  preview: string;
 }
 
 function BlueprintForm({
   tags,
   existing,
+  remix,
   uploads,
+  imagesMax,
   onSaved,
 }: {
   tags: BlueprintTags;
   existing: OwnBlueprint | null;
+  remix: string | null;
   uploads: boolean;
+  imagesMax: number;
   onSaved: (saved: OwnBlueprint) => void;
 }) {
+  const ts = useTranslations("blueprintSocial");
   const t = useTranslations("blueprints");
   const fb = useTranslations("friendBoard");
   const serverName = useTranslations("server.names");
   const router = useRouter();
   const uid = useId();
   const pieceIndex = usePieceIndex();
-  const [draft, setDraft] = useState<BlueprintDraft>(() => startDraft(existing));
-  const [picture, setPicture] = useState<{ file: File; preview: string } | null>(null);
+  const [draft, setDraft] = useState<BlueprintDraft>(() => startDraft(existing, remix));
+  const [pending, setPending] = useState<PendingPicture[]>([]);
+  const [current, setCurrent] = useState<OwnBlueprint | null>(existing);
+  const [source, setSource] = useState<Blueprint | null>(null);
   const [busy, setBusy] = useState<"saving" | "uploading" | null>(null);
   const [savedId, setSavedId] = useState<string | null>(existing?.id ?? null);
   const [notice, setNotice] = useState<FormNotice | null>(null);
 
   useEffect(() => {
-    if (!picture) return;
-    return () => URL.revokeObjectURL(picture.preview);
-  }, [picture]);
+    return () => {
+      for (const each of pending) URL.revokeObjectURL(each.preview);
+    };
+  }, [pending]);
+
+  const remixId = draft.remixOf;
+  useEffect(() => {
+    if (!isBlueprintId(remixId)) return;
+    let live = true;
+    editorApi
+      .blueprint(remixId)
+      .then((found) => {
+        if (!live) return;
+        setSource(found.blueprint);
+        if (!existing) {
+          setDraft((now) =>
+            now.pieces.length === 0 && now.placeTags.length === 0
+              ? {
+                  ...now,
+                  placeTags: [...found.blueprint.placeTags],
+                  styleTags: [...found.blueprint.styleTags],
+                  pieces: found.blueprint.pieces.map((piece) => ({ ...piece })),
+                }
+              : now,
+          );
+        }
+      })
+      .catch(() => live && setSource(null));
+    return () => {
+      live = false;
+    };
+  }, [remixId, existing]);
 
   const set = (field: "server" | "title" | "code" | "creator" | "note") => (event: { target: { value: string } }) =>
     setDraft({ ...draft, [field]: event.target.value });
@@ -440,14 +652,39 @@ function BlueprintForm({
     return fb("errors.failed");
   }
 
-  function choosePicture(file: File | undefined) {
-    if (!file) return;
-    if (!file.type.startsWith("image/")) {
+  const kept = current?.images ?? [];
+  const room = Math.max(0, imagesMax - kept.length - pending.length);
+
+  function choosePictures(files: FileList | null) {
+    if (!files || files.length === 0) return;
+    const chosen = [...files];
+    if (chosen.some((file) => !file.type.startsWith("image/"))) {
       setNotice({ tone: "error", text: t("pictureFailed"), field: "picture" });
       return;
     }
-    setPicture({ file, preview: URL.createObjectURL(file) });
-    if (notice?.field === "picture") setNotice(null);
+    if (chosen.length > room) {
+      setNotice({ tone: "error", text: ts("tooManyPictures", { max: imagesMax }), field: "picture" });
+    } else if (notice?.field === "picture") {
+      setNotice(null);
+    }
+    setPending([
+      ...pending,
+      ...chosen.slice(0, room).map((file) => ({ file, preview: URL.createObjectURL(file) })),
+    ]);
+  }
+
+  async function arrange(order: number[]) {
+    if (!current) return;
+    setBusy("uploading");
+    try {
+      const saved = (await editorApi.arrangeBlueprintImages(current.id, order)).blueprint;
+      setCurrent(saved);
+      onSaved(saved);
+    } catch (error) {
+      setNotice({ tone: "error", text: errorText(error), field: "picture" });
+    } finally {
+      setBusy(null);
+    }
   }
 
   async function submit(event: FormEvent) {
@@ -469,26 +706,38 @@ function BlueprintForm({
       return;
     }
     setSavedId(saved.id);
+    setCurrent(saved);
     onSaved(saved);
-    if (picture && uploads) {
+    if (pending.length > 0 && uploads) {
       setBusy("uploading");
-      const data = await shrinkPicture(picture.file);
-      if (!data) {
-        setNotice({ tone: "error", text: t("pictureTooBig"), field: "picture" });
-        setBusy(null);
-        return;
+      const left = [...pending];
+      while (left.length > 0) {
+        const data = await shrinkPicture(left[0].file);
+        if (!data) {
+          setPending(left);
+          setNotice({ tone: "error", text: t("pictureTooBig"), field: "picture" });
+          setBusy(null);
+          return;
+        }
+        try {
+          saved = (await editorApi.blueprintImage(saved.id, data)).blueprint;
+          setCurrent(saved);
+          onSaved(saved);
+        } catch (error) {
+          setPending(left);
+          const text =
+            error instanceof ApiError && error.status === 503
+              ? t("errors.uploadsOff")
+              : error instanceof ApiError && error.status === 422 && error.message
+                ? error.message
+                : t("pictureUploadFailed");
+          setNotice({ tone: "error", text, field: "picture" });
+          setBusy(null);
+          return;
+        }
+        left.shift();
       }
-      try {
-        saved = (await editorApi.blueprintImage(saved.id, data)).blueprint;
-        onSaved(saved);
-      } catch (error) {
-        const text =
-          error instanceof ApiError && error.status === 503 ? t("errors.uploadsOff") : t("pictureUploadFailed");
-        setNotice({ tone: "error", text, field: "picture" });
-        setBusy(null);
-        return;
-      }
-      setPicture(null);
+      setPending([]);
     }
     setBusy(null);
     if (saved.hidden) {
@@ -506,11 +755,28 @@ function BlueprintForm({
   const labelClasses = "flex min-w-0 flex-col gap-1 text-small font-bold";
   const hintClasses = "text-fine font-normal text-muted";
   const total = draft.pieces.reduce((sum, piece) => sum + piece.qty, 0);
-  const shownPicture = picture?.preview ?? existing?.image?.small ?? null;
 
   return (
     <form onSubmit={submit} noValidate className="flex flex-col gap-4">
       {existing?.hidden && <Notice tone="error">{t("hidden")}</Notice>}
+      {isBlueprintId(draft.remixOf) && (
+        <div className="flex flex-wrap items-center gap-2 rounded-ctl bg-note px-3 py-2 text-small">
+          <span className="min-w-0 flex-1">
+            {source
+              ? t.rich("remixOf", {
+                  title: () => (
+                    <Link href={`${BLUEPRINTS_PATH}/${source.id}`} className="link font-bold">
+                      {source.title}
+                    </Link>
+                  ),
+                })
+              : ts("remixing")}
+          </span>
+          <Button type="button" variant="quiet" size="sm" className="min-h-9" onClick={() => setDraft({ ...draft, remixOf: "" })}>
+            {ts("notARemix")}
+          </Button>
+        </div>
+      )}
       <div className="grid gap-3 sm:grid-cols-2">
         <label className={labelClasses}>
           {t("server")}
@@ -606,6 +872,22 @@ function BlueprintForm({
       <fieldset className="flex min-w-0 flex-col gap-2.5">
         <legend className="text-small font-bold">{t("piecesLabel")}</legend>
         <p className="-mt-1 text-fine text-muted">{t("piecesHint")}</p>
+        <ScanPieces
+          pieceIndex={pieceIndex}
+          onAdd={(found) => {
+            let next = draft.pieces;
+            for (const piece of found) {
+              const had = next.find((each) => each.ref === piece.ref);
+              next = had ? setQty(next, piece.ref, had.qty + piece.qty) : [...next, piece];
+            }
+            setDraft({ ...draft, pieces: next });
+          }}
+          onPicture={
+            uploads && room > 0
+              ? (file) => setPending((now) => [...now, { file, preview: URL.createObjectURL(file) }])
+              : null
+          }
+        />
         <PieceSearch
           invalid={Boolean(invalid("pieces"))}
           onAdd={(ref) => setDraft({ ...draft, pieces: addPiece(draft.pieces, ref) })}
@@ -698,33 +980,95 @@ function BlueprintForm({
 
       {uploads && (
         <div className="flex min-w-0 flex-col gap-2">
-          <label className={labelClasses}>
-            {t("picture")}
-            <span className={hintClasses}>{t("pictureHint")}</span>
-            <span
+          <div className={labelClasses}>
+            {ts("picturesLabel", { max: imagesMax })}
+            <span className={hintClasses}>{ts("picturesHint")}</span>
+          </div>
+          {(kept.length > 0 || pending.length > 0) && (
+            <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+              {kept.map((image, index) => (
+                <li key={image.small} className="flex min-w-0 flex-col gap-1">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={image.small}
+                    alt={t("picturePreview")}
+                    className="aspect-[16/10] w-full rounded-ctl border-[3px] border-snow bg-panel-edge object-cover"
+                  />
+                  <span className="flex flex-wrap items-center gap-1">
+                    {index === 0 ? (
+                      <span className="rounded-full bg-tile-green px-2 text-fine font-extrabold text-ink">{ts("cover")}</span>
+                    ) : (
+                      <Button
+                        type="button"
+                        variant="quiet"
+                        size="sm"
+                        className="min-h-9"
+                        disabled={busy !== null}
+                        onClick={() => arrange([index, ...kept.map((_, at) => at).filter((at) => at !== index)])}
+                      >
+                        {ts("makeCover")}
+                      </Button>
+                    )}
+                    <Button
+                      type="button"
+                      variant="quiet"
+                      size="sm"
+                      className="min-h-9"
+                      disabled={busy !== null}
+                      aria-label={ts("removePicture", { number: index + 1 })}
+                      onClick={() => arrange(kept.map((_, at) => at).filter((at) => at !== index))}
+                    >
+                      <X aria-hidden className="size-4" strokeWidth={2.6} />
+                    </Button>
+                  </span>
+                </li>
+              ))}
+              {pending.map((each, index) => (
+                <li key={each.preview} className="flex min-w-0 flex-col gap-1">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={each.preview}
+                    alt={t("picturePreview")}
+                    className="aspect-[16/10] w-full rounded-ctl border-[3px] border-dashed border-line bg-panel-edge object-cover"
+                  />
+                  <span className="flex flex-wrap items-center gap-1">
+                    <span className="text-fine text-muted">{ts("notUploaded")}</span>
+                    <Button
+                      type="button"
+                      variant="quiet"
+                      size="sm"
+                      className="min-h-9"
+                      aria-label={ts("removePicture", { number: kept.length + index + 1 })}
+                      onClick={() => setPending(pending.filter((other) => other !== each))}
+                    >
+                      <X aria-hidden className="size-4" strokeWidth={2.6} />
+                    </Button>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {room > 0 && (
+            <label
               className={cn(
                 buttonClasses({ variant: "secondary" }),
-                "relative mt-1 min-h-11 self-start overflow-hidden focus-within:outline-[3px] focus-within:outline-offset-2 focus-within:outline-focus",
+                "relative min-h-11 self-start overflow-hidden focus-within:outline-[3px] focus-within:outline-offset-2 focus-within:outline-focus",
               )}
             >
               <ImagePlus aria-hidden className="size-4" strokeWidth={2.6} />
-              {shownPicture ? t("pictureChange") : t("pictureChoose")}
+              {kept.length + pending.length > 0 ? ts("addPictures") : t("pictureChoose")}
               <input
                 type="file"
+                multiple
                 accept="image/png,image/jpeg,image/webp"
                 aria-invalid={invalid("picture")}
-                onChange={(event) => choosePicture(event.target.files?.[0])}
+                onChange={(event) => {
+                  choosePictures(event.target.files);
+                  event.target.value = "";
+                }}
                 className="absolute inset-0 cursor-pointer opacity-0"
               />
-            </span>
-          </label>
-          {shownPicture && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={shownPicture}
-              alt={t("picturePreview")}
-              className="aspect-[16/10] w-full max-w-sm rounded-ctl border-[3px] border-snow bg-panel-edge object-cover"
-            />
+            </label>
           )}
         </div>
       )}

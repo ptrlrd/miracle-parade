@@ -4,12 +4,23 @@ import { tidyText, textError } from "./friend-card";
 import { localize } from "./localize";
 import type { Localized } from "@/types/game-data";
 
-export const BLUEPRINTS_PATH = "/blueprints";
-export const SHARE_PATH = "/blueprints/share";
+export const BLUEPRINTS_PATH = "/minicorner";
+export const SHARE_PATH = "/minicorner/share";
+export const SAVED_PATH = "/minicorner/saved";
+export const CREATORS_PATH = "/minicorner/creators";
+export const COLLECTIONS_PATH = "/minicorner/collections";
+export const IMAGES_MAX = 6;
+export const QUERY_MAX = 60;
+export const HANDLE_MAX = 20;
+export const NAME_MAX = 30;
+export const BIO_MAX = 160;
+export const COMMENT_MAX = 500;
+export const COLLECTION_TITLE_MAX = 40;
+export const COLLECTION_NOTE_MAX = 200;
 export const BLUEPRINT_SERVERS = SERVERS;
 export const BLUEPRINT_SIZES = ["small", "medium", "large"] as const;
 export type BlueprintSize = (typeof BLUEPRINT_SIZES)[number];
-export const BLUEPRINT_SORTS = ["liked", "new"] as const;
+export const BLUEPRINT_SORTS = ["liked", "trending", "new"] as const;
 export type BlueprintSort = (typeof BLUEPRINT_SORTS)[number];
 export const PIECE_KINDS = ["furniture", "forage", "crop", "item"] as const;
 export const PIECE_GROUPS = ["furniture", "plants", "other"] as const;
@@ -43,6 +54,20 @@ export interface BlueprintPiece {
   qty: number;
 }
 
+export interface BlueprintImage {
+  large: string;
+  small: string;
+}
+
+export interface CreatorCard {
+  handle: string;
+  name: string;
+}
+
+export interface CreatorProfile extends CreatorCard {
+  bio: string;
+}
+
 export interface Blueprint {
   id: string;
   server: GameServer;
@@ -54,9 +79,102 @@ export interface Blueprint {
   styleTags: number[];
   pieces: BlueprintPiece[];
   pieceCount: number;
-  image: { large: string; small: string } | null;
+  image: BlueprintImage | null;
+  images: BlueprintImage[];
+  by: CreatorCard | null;
+  remixOf: string | null;
+  comments: number;
   likes: number;
   sharedOn: string;
+}
+
+export interface BlueprintDetail extends Blueprint {
+  remixSource: Blueprint | null;
+  remixes: Blueprint[];
+}
+
+export interface BlueprintComment {
+  id: string;
+  parentId: string | null;
+  body: string;
+  by: CreatorCard | null;
+  at: string;
+}
+
+export interface CollectionSummary {
+  id: string;
+  title: string;
+  note: string;
+  public: boolean;
+  saved: boolean;
+  count: number;
+  cover: string | null;
+}
+
+export interface MyCollection extends CollectionSummary {
+  holds: string[];
+}
+
+export interface CollectionPage extends CollectionSummary {
+  by: CreatorCard | null;
+  mine: boolean;
+  blueprints: Blueprint[];
+}
+
+export interface CreatorPage {
+  creator: CreatorProfile;
+  since: string;
+  blueprints: number;
+  likes: number;
+  followers: number;
+  collections: CollectionSummary[];
+}
+
+export interface SocialMe {
+  profile: CreatorProfile | null;
+  following: string[];
+  unread: number;
+}
+
+export type NotificationKind = "like" | "comment" | "reply" | "follow" | "post" | "remix";
+
+export interface SiteNotification {
+  id: number;
+  kind: NotificationKind;
+  by: CreatorCard | null;
+  blueprint: { id: string; title: string } | null;
+  comment: string;
+  at: string;
+  read: boolean;
+}
+
+export const HANDLE = /^[a-z0-9][a-z0-9_-]{2,19}$/;
+
+export function isHandle(value: string): boolean {
+  return HANDLE.test(value);
+}
+
+export function creatorHref(handle: string): string {
+  return `${CREATORS_PATH}/${handle}`;
+}
+
+export function collectionHref(id: string): string {
+  return `${COLLECTIONS_PATH}/${id}`;
+}
+
+export function threadComments(comments: readonly BlueprintComment[]): { top: BlueprintComment; replies: BlueprintComment[] }[] {
+  const byId = new Map(comments.map((comment) => [comment.id, comment]));
+  const threads = new Map<string, { top: BlueprintComment; replies: BlueprintComment[] }>();
+  for (const comment of comments) {
+    if (!comment.parentId) threads.set(comment.id, { top: comment, replies: [] });
+  }
+  for (const comment of comments) {
+    if (!comment.parentId) continue;
+    const thread = threads.get(comment.parentId);
+    if (thread) thread.replies.push(comment);
+    else if (!byId.has(comment.parentId)) threads.set(comment.id, { top: comment, replies: [] });
+  }
+  return [...threads.values()];
 }
 
 export interface OwnBlueprint extends Blueprint {
@@ -81,10 +199,13 @@ export interface MyBlueprints {
   blueprints: OwnBlueprint[];
   liked: string[];
   max: number;
+  imagesMax: number;
   uploads: boolean;
 }
 
 export interface BlueprintQuery {
+  following: boolean;
+  q: string;
   server: GameServer | "";
   place: number | null;
   style: number | null;
@@ -95,6 +216,8 @@ export interface BlueprintQuery {
 }
 
 export const EMPTY_QUERY: BlueprintQuery = {
+  following: false,
+  q: "",
   server: "",
   place: null,
   style: null,
@@ -124,19 +247,24 @@ export function parseBlueprintQuery(search: string | URLSearchParams): Blueprint
   const size = params.get("size");
   const sort = params.get("sort");
   const piece = params.get("piece") ?? "";
+  const q = (params.get("q") ?? "").trim().slice(0, QUERY_MAX);
   return {
+    following: params.get("following") === "1",
+    q,
     server: isServer(server) ? server : "",
     place: wholeNumber(params.get("place"), 99_999),
     style: wholeNumber(params.get("style"), 99_999),
     piece: isPieceRef(piece) ? piece : "",
     size: (BLUEPRINT_SIZES as readonly (string | null)[]).includes(size) ? (size as BlueprintSize) : "",
-    sort: sort === "new" ? "new" : "liked",
+    sort: sort === "new" || sort === "trending" ? sort : "liked",
     page: wholeNumber(params.get("page"), PAGE_LAST) ?? 1,
   };
 }
 
 export function blueprintParams(query: BlueprintQuery): Record<string, string> {
   const params: Record<string, string> = {};
+  if (query.following) params.following = "1";
+  if (query.q) params.q = query.q;
   if (query.server) params.server = query.server;
   if (query.place !== null) params.place = String(query.place);
   if (query.style !== null) params.style = String(query.style);
@@ -205,6 +333,7 @@ export function fitsUpload(dataUrl: string): boolean {
 }
 
 export interface BlueprintDraft {
+  remixOf: string;
   server: string;
   title: string;
   code: string;
@@ -216,6 +345,7 @@ export interface BlueprintDraft {
 }
 
 export interface BlueprintFields {
+  remixOf: string | null;
   server: GameServer;
   title: string;
   code: string;
@@ -227,6 +357,7 @@ export interface BlueprintFields {
 }
 
 export const EMPTY_BLUEPRINT: BlueprintDraft = {
+  remixOf: "",
   server: "",
   title: "",
   code: "",
@@ -303,6 +434,7 @@ export function checkBlueprint(draft: BlueprintDraft): BlueprintCheck {
   return {
     ok: true,
     blueprint: {
+      remixOf: isBlueprintId(draft.remixOf) ? draft.remixOf.toLowerCase() : null,
       server: draft.server,
       title: titleText.text,
       code,
@@ -317,6 +449,7 @@ export function checkBlueprint(draft: BlueprintDraft): BlueprintCheck {
 
 export function draftOfBlueprint(blueprint: Blueprint): BlueprintDraft {
   return {
+    remixOf: blueprint.remixOf ?? "",
     server: blueprint.server,
     title: blueprint.title,
     code: blueprint.code,

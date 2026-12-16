@@ -1,0 +1,194 @@
+import base64
+import difflib
+import io
+import json
+import logging
+import re
+import unicodedata
+from typing import Any
+
+import httpx
+from PIL import Image, ImageOps, UnidentifiedImageError
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app.config import get_settings
+from app.models import Entity
+from app.serialize import public_condition
+from app.services.blueprints import PIECE_KINDS, QTY_MAX
+from app.services.editing import Actor, Forbidden, Invalid
+from app.services.uploads import FORMATS, MAX_BYTES, MAX_SIDE
+
+logger = logging.getLogger("miracleparade.blueprints")
+
+SCAN_WIDTH = 1600
+SCAN_QUALITY = 85
+SCAN_TIMEOUT = 90.0
+SCAN_TOKENS = 2000
+ITEMS_MAX = 80
+CLOSE_ENOUGH = 0.82
+CATALOG_KINDS = ("furniture", "forage", "crop")
+JSON_BLOCK = re.compile(r"\{.*\}", re.DOTALL)
+NOT_WORD = re.compile(r"[\W_]+", re.UNICODE)
+
+SYSTEM_PROMPT = (
+    "You read screenshots from the cozy game Petit Planet and list the decorations in them. "
+    "Answer with JSON only, in this shape: "
+    '{"screen": "list" or "scene", "items": [{"name": "...", "qty": 1}]}. '
+    "If the screenshot shows a list of items with names, such as a blueprint's piece list, "
+    'set "screen" to "list", copy every item name exactly as written, in its language, '
+    "and use the count shown next to it (1 if there is none). "
+    'If it shows a decorated room or outdoor area, set "screen" to "scene", name each distinct '
+    "decoration you can see using the closest English name from the catalog below, and estimate "
+    "how many of each are visible. Leave out characters, creatures, walls, floors, ground and sky. "
+    f"List at most {ITEMS_MAX} items. If you are unsure of a name, leave that item out."
+)
+
+
+class ScanUnavailable(Exception):
+    pass
+
+
+def enabled() -> bool:
+    return bool(get_settings().ask_url.strip())
+
+
+def picture_url(raw: bytes) -> str:
+    if len(raw) > MAX_BYTES:
+        raise Invalid("The picture can be up to 8 MB.")
+    try:
+        picture = Image.open(io.BytesIO(raw))
+        if picture.format not in FORMATS:
+            raise Invalid("The picture has to be a PNG, JPEG or WebP.")
+        if max(picture.size) > MAX_SIDE:
+            raise Invalid("The picture is too large.")
+        picture.load()
+    except (UnidentifiedImageError, OSError) as broken:
+        raise Invalid("That file is not a picture.") from broken
+    picture = ImageOps.exif_transpose(picture).convert("RGB")
+    picture.thumbnail((SCAN_WIDTH, SCAN_WIDTH))
+    out = io.BytesIO()
+    picture.save(out, "JPEG", quality=SCAN_QUALITY)
+    return "data:image/jpeg;base64," + base64.b64encode(out.getvalue()).decode()
+
+
+def plain(name: str) -> str:
+    return NOT_WORD.sub("", unicodedata.normalize("NFKC", name).casefold())
+
+
+def catalog(session: Session) -> list[tuple[str, str, dict[str, str]]]:
+    found = session.execute(
+        select(Entity.key, Entity.kind, Entity.name).where(
+            Entity.kind.in_(PIECE_KINDS), public_condition()
+        )
+    ).all()
+    return [(key, kind, name or {}) for key, kind, name in found]
+
+
+def prompt_catalog(pieces: list[tuple[str, str, dict[str, str]]]) -> str:
+    names = sorted(
+        {name.get("eng", "") for _key, kind, name in pieces if kind in CATALOG_KINDS} - {""}
+    )
+    return "Catalog of decoration names:\n" + "\n".join(names)
+
+
+def read_answer(text: str) -> tuple[str, list[tuple[str, int]]]:
+    found = JSON_BLOCK.search(text or "")
+    if not found:
+        return "scene", []
+    try:
+        data = json.loads(found.group(0))
+    except ValueError:
+        return "scene", []
+    screen = "list" if isinstance(data, dict) and data.get("screen") == "list" else "scene"
+    items: list[tuple[str, int]] = []
+    for entry in (data.get("items") if isinstance(data, dict) else None) or []:
+        if not isinstance(entry, dict):
+            continue
+        name = entry.get("name")
+        qty = entry.get("qty", 1)
+        if not isinstance(name, str) or not name.strip():
+            continue
+        if not isinstance(qty, int) or isinstance(qty, bool):
+            qty = 1
+        items.append((name.strip()[:80], min(QTY_MAX, max(1, qty))))
+    return screen, items[:ITEMS_MAX]
+
+
+def match(
+    pieces: list[tuple[str, str, dict[str, str]]],
+    seen: list[tuple[str, int]],
+    locale: str,
+) -> dict[str, Any]:
+    exact: dict[str, str] = {}
+    nearby: dict[str, str] = {}
+    for key, _kind, names in pieces:
+        for lang, name in names.items():
+            if not isinstance(name, str) or not name:
+                continue
+            exact.setdefault(plain(name), key)
+            if lang in (locale, "eng"):
+                nearby.setdefault(plain(name), key)
+    totals: dict[str, int] = {}
+    unsure: set[str] = set()
+    unmatched: list[str] = []
+    for name, qty in seen:
+        wanted = plain(name)
+        key = exact.get(wanted)
+        if key is None and wanted:
+            close = difflib.get_close_matches(wanted, nearby, n=1, cutoff=CLOSE_ENOUGH)
+            if close:
+                key = nearby[close[0]]
+                unsure.add(key)
+        if key is None:
+            unmatched.append(name)
+            continue
+        totals[key] = min(QTY_MAX, totals.get(key, 0) + qty)
+    return {
+        "pieces": [
+            {"ref": key, "qty": qty, "sure": key not in unsure} for key, qty in totals.items()
+        ],
+        "unmatched": list(dict.fromkeys(unmatched)),
+    }
+
+
+def call_model(image_url: str, catalog_text: str) -> str:
+    settings = get_settings()
+    headers = {"content-type": "application/json"}
+    if settings.ask_key:
+        headers["authorization"] = f"Bearer {settings.ask_key}"
+    body = {
+        "model": settings.ask_model,
+        "messages": [
+            {"role": "system", "content": f"{SYSTEM_PROMPT}\n\n{catalog_text}"},
+            {
+                "role": "user",
+                "content": [
+                    {"type": "text", "text": "List the decorations in this screenshot."},
+                    {"type": "image_url", "image_url": {"url": image_url}},
+                ],
+            },
+        ],
+        "temperature": 0.1,
+        "max_tokens": SCAN_TOKENS,
+        "stream": False,
+    }
+    try:
+        response = httpx.post(settings.ask_url, json=body, headers=headers, timeout=SCAN_TIMEOUT)
+        response.raise_for_status()
+        content = response.json()["choices"][0]["message"]["content"]
+    except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError) as wrong:
+        logger.warning("blueprint scan failed: %s", wrong.__class__.__name__)
+        raise ScanUnavailable(wrong.__class__.__name__) from wrong
+    return content if isinstance(content, str) else ""
+
+
+def scan(session: Session, actor: Actor, raw: bytes, locale: str) -> dict[str, Any]:
+    if actor.is_bot:
+        raise Forbidden("Scans are for people, not bots.")
+    if not enabled():
+        raise ScanUnavailable("off")
+    image_url = picture_url(raw)
+    pieces = catalog(session)
+    screen, seen = read_answer(call_model(image_url, prompt_catalog(pieces)))
+    return {"screen": screen, **match(pieces, seen, locale)}

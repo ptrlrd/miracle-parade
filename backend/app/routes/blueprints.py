@@ -17,7 +17,7 @@ router = APIRouter(prefix="/api/editor/blueprints", tags=["blueprints"])
 
 Server = Literal["america", "europe", "asia", "tw"]
 Size = Literal["small", "medium", "large"]
-Sort = Literal["liked", "new"]
+Sort = Literal["liked", "new", "trending"]
 IMAGE_CHARS = 2_000_000
 
 
@@ -39,6 +39,7 @@ class BlueprintIn(BaseModel):
     place_tags: list[int] = Field(default_factory=list, alias="placeTags", max_length=10)
     style_tags: list[int] = Field(default_factory=list, alias="styleTags", max_length=10)
     pieces: list[PieceIn] = Field(default_factory=list, max_length=400)
+    remix_of: uuid.UUID | None = Field(None, alias="remixOf")
 
     def as_body(self) -> dict[str, Any]:
         return {
@@ -50,6 +51,7 @@ class BlueprintIn(BaseModel):
             "placeTags": self.place_tags,
             "styleTags": self.style_tags,
             "pieces": [piece.model_dump() for piece in self.pieces],
+            "remixOf": str(self.remix_of) if self.remix_of else None,
         }
 
 
@@ -65,7 +67,7 @@ class LikeIn(BaseModel):
     liked: bool
 
 
-def _read_check(request: Request) -> None:
+def read_check(request: Request) -> None:
     caller = request.headers.get("x-real-ip")
     if caller:
         read_limiter.check(f"{caller}|blueprints", get_settings().read_rate_limit_per_minute)
@@ -81,18 +83,29 @@ def listing(
     size: Size | None = None,
     sort: Sort = "liked",
     page: int = Query(1, ge=1, le=500),
+    q: str | None = Query(None, max_length=60),
+    creator: str | None = Query(None, max_length=40),
     db: Session = Depends(get_session),
 ) -> dict[str, Any]:
-    _read_check(request)
+    read_check(request)
     found = blueprints.listing(
-        db, server=server, place=place, style=style, piece=piece, size=size, sort=sort, page=page
+        db,
+        server=server,
+        place=place,
+        style=style,
+        piece=piece,
+        size=size,
+        sort=sort,
+        page=page,
+        q=q,
+        creator=creator,
     )
     return {**found, "facets": blueprints.facets(db, server)}
 
 
 @router.get("/using/{ref}")
 def using(ref: str, request: Request, db: Session = Depends(get_session)) -> dict[str, Any]:
-    _read_check(request)
+    read_check(request)
     return {"blueprints": blueprints.using(db, ref)}
 
 
@@ -105,8 +118,8 @@ def mine(actor: Actor = Depends(require_actor), db: Session = Depends(get_sessio
 def detail(
     blueprint_id: uuid.UUID, request: Request, db: Session = Depends(get_session)
 ) -> dict[str, Any]:
-    _read_check(request)
-    return {"blueprint": blueprints.payload(blueprints.detail(db, blueprint_id))}
+    read_check(request)
+    return {"blueprint": blueprints.detail_payload(db, blueprints.detail(db, blueprint_id))}
 
 
 @router.post("")
@@ -116,7 +129,7 @@ def create(
     db: Session = Depends(get_session),
 ) -> dict[str, Any]:
     write_limiter.check(f"blueprint:{actor.user_id}", blueprints.SAVES_PER_MINUTE)
-    return {"blueprint": blueprints.own_payload(blueprints.create(db, actor, body.as_body()))}
+    return {"blueprint": blueprints.own_payload(db, blueprints.create(db, actor, body.as_body()))}
 
 
 @router.post("/{blueprint_id}")
@@ -128,7 +141,7 @@ def update(
 ) -> dict[str, Any]:
     write_limiter.check(f"blueprint:{actor.user_id}", blueprints.SAVES_PER_MINUTE)
     saved = blueprints.update(db, actor, blueprint_id, body.as_body())
-    return {"blueprint": blueprints.own_payload(saved)}
+    return {"blueprint": blueprints.own_payload(db, saved)}
 
 
 @router.post("/{blueprint_id}/image")
@@ -148,7 +161,7 @@ def image(
         saved = blueprints.set_image(db, actor, blueprint_id, raw)
     except uploads.UploadsOff as off:
         raise HTTPException(503, "Picture uploads are not available right now.") from off
-    return {"blueprint": blueprints.own_payload(saved)}
+    return {"blueprint": blueprints.own_payload(db, saved)}
 
 
 @router.post("/{blueprint_id}/delete")
