@@ -5,21 +5,18 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { BlueprintGrid } from "@/app/components/blueprints/BlueprintGrid";
 import { CreatorFollow } from "@/app/components/blueprints/CreatorFollow";
 import { ProfilePanel } from "@/app/components/profile/ProfilePanel";
-import { SAMPLE_WEARING } from "@/app/components/profile/ProfileCharacter";
-import { PlanetHeader, PortraitCard, RoundPortrait, type SceneVariant } from "@/app/components/profile/ProfileScenes";
+import { ProfileCharacter } from "@/app/components/profile/ProfileCharacter";
 import { LeafHeading } from "@/app/components/ui";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { backendGetRecent } from "@/lib/backend";
 import { BLUEPRINTS_PATH, collectionHref, creatorHref, type BlueprintPage } from "@/lib/blueprints";
 import { getBlueprintTags, getCreatorPage } from "@/lib/blueprints-server";
+import { showsCharacter } from "@/lib/profile-look";
 import { getSiteFormatter } from "@/i18n/server-format";
 import { absoluteUrl, alternatesFor, clip, jsonLd, localePath, shareMeta, twitterCard } from "@/lib/seo";
 
-type Props = {
-  params: Promise<{ locale: string; handle: string }>;
-  searchParams: Promise<{ v?: string }>;
-};
+type Props = { params: Promise<{ locale: string; handle: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { handle } = await params;
@@ -41,14 +38,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-async function Creator({ params, searchParams }: Props) {
+async function Creator({ params }: Props) {
   const { handle } = await params;
-  const { v } = await searchParams;
-  const variant = v === "a" || v === "b" || v === "c" ? (v as SceneVariant) : null;
   const page = await getCreatorPage(handle);
   if (!page) notFound();
   const locale = (await getLocale()) as Locale;
-  const galaxyName = await getTranslations("galaxy");
   const [t, tb, outfit, tags, format, listed, outfits] = await Promise.all([
     getTranslations("blueprintSocial"),
     getTranslations("blueprints"),
@@ -114,71 +108,52 @@ async function Creator({ params, searchParams }: Props) {
     </div>
   );
 
+  const crumb = (
+    <p className="text-fine">
+      <Link href={BLUEPRINTS_PATH} className="link">
+        {tb("title")}
+      </Link>
+    </p>
+  );
+  const plain = (
+    <>
+      <header className="flex flex-col gap-2">
+        {crumb}
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <div className="min-w-0">
+            <h1 className="break-words">{page.creator.name}</h1>
+            <p className="text-small text-muted">
+              @{page.creator.handle} · {t("since", { date: since })}
+            </p>
+          </div>
+          <CreatorFollow handle={page.creator.handle} followers={page.followers} className="ms-auto" />
+        </div>
+        {page.creator.bio && <p className="max-w-measure text-small whitespace-pre-line sm:text-base">{page.creator.bio}</p>}
+        {statsRow}
+      </header>
+      <ProfilePanel profile={page.creator} />
+    </>
+  );
+
   return (
     <article className="sheet section-furniture flex flex-col gap-6 p-3.5 sm:p-[1.625rem]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(data) }} />
-      {variant === "a" && (
-        <>
-          <p className="text-fine">
-            <Link href={BLUEPRINTS_PATH} className="link">
-              {tb("title")}
-            </Link>
-          </p>
-          <div className="grid items-start gap-5 md:grid-cols-[minmax(0,1fr)_2fr]">
-            <PortraitCard wearing={SAMPLE_WEARING} name={page.creator.name} />
-            <div className="flex min-w-0 flex-col gap-3">
+      {showsCharacter(page.creator.wearing) ? (
+        <ProfileCharacter
+          wearing={page.creator.wearing}
+          body={page.look}
+          name={page.creator.name}
+          crumb={crumb}
+          plain={plain}
+          beside={
+            <>
               {identity}
               <ProfilePanel profile={page.creator} without={["greeting"]} />
-            </div>
-          </div>
-        </>
-      )}
-      {variant === "b" && (
-        <>
-          <p className="text-fine">
-            <Link href={BLUEPRINTS_PATH} className="link">
-              {tb("title")}
-            </Link>
-          </p>
-          <PlanetHeader
-            wearing={SAMPLE_WEARING}
-            name={page.creator.name}
-            handle={page.creator.handle}
-            greeting={page.creator.greeting}
-            galaxy={page.creator.galaxy ? galaxyName(page.creator.galaxy) : undefined}
-            planet={page.creator.planetName}
-            action={<CreatorFollow handle={page.creator.handle} followers={page.followers} className="rounded-ctl bg-paper/85 px-3 py-1.5" />}
-          />
-          <div className="flex flex-col gap-2">
-            {page.creator.bio && <p className="max-w-measure text-small whitespace-pre-line sm:text-base">{page.creator.bio}</p>}
-            {statsRow}
-          </div>
-          <ProfilePanel profile={page.creator} without={["greeting", "place"]} />
-        </>
-      )}
-      {variant !== "a" && variant !== "b" && (
-        <>
-          <header className="flex flex-col gap-2">
-            <p className="text-fine">
-              <Link href={BLUEPRINTS_PATH} className="link">
-                {tb("title")}
-              </Link>
-            </p>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-              {variant === "c" && <RoundPortrait wearing={SAMPLE_WEARING} name={page.creator.name} />}
-              <div className="min-w-0">
-                <h1 className="break-words">{page.creator.name}</h1>
-                <p className="text-small text-muted">
-                  @{page.creator.handle} · {t("since", { date: since })}
-                </p>
-              </div>
-              <CreatorFollow handle={page.creator.handle} followers={page.followers} className="ms-auto" />
-            </div>
-            {page.creator.bio && <p className="max-w-measure text-small whitespace-pre-line sm:text-base">{page.creator.bio}</p>}
-            {statsRow}
-          </header>
-          <ProfilePanel profile={page.creator} />
-        </>
+            </>
+          }
+        />
+      ) : (
+        plain
       )}
 
       <section aria-labelledby="creator-blueprints" className="flex flex-col gap-3">

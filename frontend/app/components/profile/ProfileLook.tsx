@@ -1,39 +1,38 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { useCharacterManifest } from "@/app/components/character/manifest-store";
 import { CharacterStage } from "@/app/components/model/CharacterStage";
-import type { CameraPreset } from "@/app/components/model/character-scene";
-import { EMPTY_LOOK, wear, type Look } from "@/lib/character";
+import { profileLook } from "@/lib/profile-look";
 
 export default function ProfileLook({
   wearing,
+  body,
   name,
-  className,
-  cameraPreset = "full",
-  autoRotate = true,
+  onUnavailable,
 }: {
-  wearing: number[];
+  wearing: string[];
+  body: unknown;
   name: string;
-  className?: string;
-  cameraPreset?: CameraPreset;
-  autoRotate?: boolean;
+  onUnavailable: () => void;
 }) {
   const t = useTranslations("profile");
   const source = useCharacterManifest();
   const manifest = source.status === "ready" ? source.manifest : null;
-  const look: Look = useMemo(
-    () => (manifest ? { pieces: wearing.reduce((picks, id) => wear(manifest, picks, id), {}) } : EMPTY_LOOK),
-    [manifest, wearing],
-  );
+  const look = useMemo(() => (manifest ? profileLook(manifest, body, wearing) : null), [manifest, body, wearing]);
+  const empty = manifest !== null && look === null;
+  useEffect(() => {
+    if (empty) onUnavailable();
+  }, [empty, onUnavailable]);
+  if (!look) return null;
   return (
     <CharacterStage
       look={look}
       label={t("characterLabel", { name })}
-      cameraPreset={cameraPreset}
-      autoRotate={autoRotate}
-      className={className}
+      dressedOnly
+      onUnavailable={onUnavailable}
+      className="h-full"
     />
   );
 }

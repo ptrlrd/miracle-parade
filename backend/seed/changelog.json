@@ -4,6 +4,13 @@
   "datasets": {
     "site-changes": [
       {
+        "date": "2026-12-17",
+        "title": {
+          "eng": "Player profiles show your character in the clothes you list"
+        },
+        "href": "/minicorner"
+      },
+      {
         "date": "2026-12-16",
         "title": {
           "eng": "Player profiles: add your server, languages, what you're looking for, closest Neighbors and what you're wearing to your MiniCorner profile, and friend cards now show languages, play time and a link to the full profile, with new filters"
