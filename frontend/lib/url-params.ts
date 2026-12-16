@@ -40,6 +40,9 @@ export const MARKETING_PARAMS: ReadonlySet<string> = new Set([
   "wbraid",
   "fbclid",
   "msclkid",
+  "rdt_cid",
+  "ttclid",
+  "twclid",
   "ref",
 ]);
 const MARKETING_PREFIX = "utm_";

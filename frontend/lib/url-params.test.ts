@@ -78,7 +78,7 @@ describe("cleanSearch", () => {
   });
 
   it("keeps marketing params everywhere", () => {
-    const search = "?utm_source=reddit&utm_medium=social&utm_campaign=x&gclid=a&gbraid=b&wbraid=c&fbclid=d&msclkid=e&ref=f";
+    const search = "?utm_source=reddit&utm_medium=social&utm_campaign=x&gclid=a&gbraid=b&wbraid=c&fbclid=d&msclkid=e&rdt_cid=g&ttclid=h&twclid=i&ref=f";
     expect(cleanSearch("/", search)).toBeNull();
     expect(cleanSearch("/gallery/starlit-koi", `${search}&junk=1`)).toBe(search);
     expect(cleanSearch("/", "?utm_=1")).toBe("");
