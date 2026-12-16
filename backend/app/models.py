@@ -496,12 +496,16 @@ class Blueprint(Base):
         CheckConstraint(
             "server IN ('', 'america', 'europe', 'asia', 'tw')", name="ck_blueprints_server"
         ),
+        CheckConstraint("kind IN ('blueprint', 'outfit')", name="ck_blueprints_kind"),
         Index("ix_blueprints_listing", "hidden", "created_at"),
+        Index("ix_blueprints_kind_listing", "kind", "hidden", "created_at"),
         Index("ix_blueprints_owner", "user_id"),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=_uuid)
     user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    kind: Mapped[str] = mapped_column(Text, default="blueprint", server_default=text("'blueprint'"))
+    look: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
     server: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
     title: Mapped[str] = mapped_column(Text)
     code: Mapped[str] = mapped_column(Text)

@@ -18,6 +18,7 @@ router = APIRouter(prefix="/api/editor/blueprints", tags=["blueprints"])
 Server = Literal["america", "europe", "asia", "tw"]
 Size = Literal["small", "medium", "large"]
 Sort = Literal["liked", "new", "trending"]
+Kind = Literal["blueprint", "outfit"]
 IMAGE_CHARS = 2_000_000
 
 
@@ -31,9 +32,11 @@ class PieceIn(BaseModel):
 class BlueprintIn(BaseModel):
     model_config = ConfigDict(extra="forbid", populate_by_name=True)
 
-    server: Server
+    kind: Kind | None = None
+    look: str = Field("", max_length=500)
+    server: Server | Literal[""] | None = None
     title: str = Field(max_length=300)
-    code: str = Field(max_length=80)
+    code: str = Field("", max_length=80)
     note: str = Field("", max_length=1000)
     creator: str = Field("", max_length=200)
     place_tags: list[int] = Field(default_factory=list, alias="placeTags", max_length=10)
@@ -43,6 +46,8 @@ class BlueprintIn(BaseModel):
 
     def as_body(self) -> dict[str, Any]:
         return {
+            "kind": self.kind,
+            "look": self.look,
             "server": self.server,
             "title": self.title,
             "code": self.code,
@@ -85,6 +90,7 @@ def listing(
     page: int = Query(1, ge=1, le=500),
     q: str | None = Query(None, max_length=60),
     creator: str | None = Query(None, max_length=40),
+    kind: Kind = "blueprint",
     db: Session = Depends(get_session),
 ) -> dict[str, Any]:
     read_check(request)
@@ -99,6 +105,7 @@ def listing(
         page=page,
         q=q,
         creator=creator,
+        kind=kind,
     )
     return {**found, "facets": blueprints.facets(db, server)}
 

@@ -1,7 +1,7 @@
 import base64
 import binascii
 import uuid
-from typing import Any
+from typing import Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from pydantic import BaseModel, ConfigDict, Field
@@ -73,6 +73,7 @@ class ScanIn(BaseModel):
 
     data: str = Field(max_length=12_000_000)
     locale: str = Field("eng", max_length=3)
+    kind: Literal["blueprint", "outfit"] = "blueprint"
 
 
 @router.post("/scan")
@@ -90,15 +91,19 @@ def scan(
         raise Invalid("The picture could not be read.") from wrong
     locale = body.locale if body.locale in LOCALES else "eng"
     try:
-        return blueprint_scan.scan(db, actor, raw, locale)
+        return blueprint_scan.scan(db, actor, raw, locale, body.kind)
     except blueprint_scan.ScanUnavailable as off:
         raise HTTPException(503, "Scanning is not available right now.") from off
 
 
 @router.get("/picks")
-def picks(request: Request, db: Session = Depends(get_session)) -> dict[str, Any]:
+def picks(
+    request: Request,
+    kind: Literal["blueprint", "outfit"] = "blueprint",
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
     read_check(request)
-    return {"blueprints": blueprints.picks(db)}
+    return {"blueprints": blueprints.picks(db, kind)}
 
 
 @router.get("/feed")

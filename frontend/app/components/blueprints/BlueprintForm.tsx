@@ -52,6 +52,7 @@ import {
   type BlueprintTags,
   type MyBlueprints,
   type OwnBlueprint,
+  type PostKind,
   type TagGroup,
 } from "@/lib/blueprints";
 import { cn } from "@/lib/cn";
@@ -88,7 +89,7 @@ async function decode(file: File): Promise<CanvasImageSource & { width: number; 
   }
 }
 
-async function shrinkPicture(file: File): Promise<string | null> {
+export async function shrinkPicture(file: File): Promise<string | null> {
   let source: CanvasImageSource & { width: number; height: number };
   try {
     source = await decode(file);
@@ -151,7 +152,8 @@ function ShareView({ tags, edit, remix = null }: { tags: BlueprintTags; edit: st
   }, [userId]);
 
   const mine = own && own.userId === userId ? own : null;
-  const editing = edit && mine?.data ? (mine.data.blueprints.find((each) => each.id === edit) ?? null) : null;
+  const listed = mine?.data ? mine.data.blueprints.filter((each) => each.kind !== "outfit") : [];
+  const editing = edit ? (listed.find((each) => each.id === edit) ?? null) : null;
   const full = mine?.data ? mine.data.blueprints.length >= mine.data.max : false;
   const next = edit ? `${pathname}?edit=${encodeURIComponent(edit)}` : pathname;
 
@@ -220,7 +222,7 @@ function ShareView({ tags, edit, remix = null }: { tags: BlueprintTags; edit: st
         )}
       </section>
 
-      {userId && mine?.data && mine.data.blueprints.length > 0 && (
+      {userId && mine?.data && listed.length > 0 && (
         <section aria-labelledby={`${uid}-yours`} className="flex flex-col gap-2.5">
           <div className="flex flex-wrap items-center gap-x-2.5">
             <SectionMark tone="furniture" className="size-[1.375rem]" />
@@ -232,7 +234,7 @@ function ShareView({ tags, edit, remix = null }: { tags: BlueprintTags; edit: st
             </span>
           </div>
           <ul className="grid gap-2 sm:grid-cols-2">
-            {mine.data.blueprints.map((each) => (
+            {listed.map((each) => (
               <li key={each.id} className="flex min-w-0 items-center gap-2 rounded-ctl bg-panel p-2 pl-3">
                 <span className="flex min-w-0 flex-1 flex-col">
                   {each.hidden ? (
@@ -323,14 +325,18 @@ interface ScanFound {
   sure: boolean;
 }
 
-function ScanPieces({
+export function ScanPieces({
   pieceIndex,
   onAdd,
   onPicture,
+  kind = "blueprint",
+  hint,
 }: {
   pieceIndex: ReturnType<typeof usePieceIndex>;
   onAdd: (pieces: BlueprintPiece[]) => void;
   onPicture: ((file: File) => void) | null;
+  kind?: PostKind;
+  hint?: string;
 }) {
   const ts = useTranslations("blueprintSocial");
   const locale = useLocale();
@@ -356,7 +362,7 @@ function ScanPieces({
         setError(ts("scanTooBig"));
         return;
       }
-      const found = await editorApi.scanBlueprint(data, locale);
+      const found = await editorApi.scanBlueprint(data, locale, kind);
       setResult({ file, screen: found.screen, found: found.pieces, unmatched: found.unmatched });
       setChosen(new Set(found.pieces.map((piece) => piece.ref)));
     } catch (failure) {
@@ -375,7 +381,7 @@ function ScanPieces({
   return (
     <div className="flex flex-col gap-2 rounded-ctl bg-note p-3">
       <p className="text-small font-bold">{ts("scanTitle")}</p>
-      <p className="text-fine text-muted">{ts("scanHint")}</p>
+      <p className="text-fine text-muted">{hint ?? ts("scanHint")}</p>
       <label
         className={cn(
           buttonClasses({ variant: "secondary", size: "sm" }),
@@ -476,7 +482,17 @@ function ScanPieces({
   );
 }
 
-function PieceSearch({ onAdd, invalid }: { onAdd: (ref: string) => void; invalid: boolean }) {
+export function PieceSearch({
+  onAdd,
+  invalid,
+  kinds = PIECE_KINDS,
+  label,
+}: {
+  onAdd: (ref: string) => void;
+  invalid: boolean;
+  kinds?: readonly string[];
+  label?: string;
+}) {
   const t = useTranslations("blueprints");
   const trade = useTranslations("tradeBoard");
   const records = useTranslations("catchRecords");
@@ -501,12 +517,12 @@ function PieceSearch({ onAdd, invalid }: { onAdd: (ref: string) => void; invalid
     };
   }, [locale]);
 
-  const matches = useMemo(() => (index ? pickItems(index, search, PIECE_KINDS) : []), [index, search]);
+  const matches = useMemo(() => (index ? pickItems(index, search, kinds) : []), [index, search, kinds]);
 
   return (
     <div className="flex min-w-0 flex-col gap-1.5">
       <label className="flex min-w-0 flex-col gap-1 text-small font-bold">
-        {t("addPiece")}
+        {label ?? t("addPiece")}
         <input
           ref={field}
           type="search"

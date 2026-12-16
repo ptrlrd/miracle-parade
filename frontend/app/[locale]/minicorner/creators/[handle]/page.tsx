@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: alternatesFor(href, locale),
     openGraph: { ...share, type: "profile" },
     twitter: twitterCard(share.images),
-    ...(page.blueprints === 0 ? { robots: { index: false, follow: true } } : {}),
+    ...(page.blueprints + page.outfits === 0 ? { robots: { index: false, follow: true } } : {}),
   };
 }
 
@@ -40,12 +40,18 @@ async function Creator({ params }: Props) {
   const page = await getCreatorPage(handle);
   if (!page) notFound();
   const locale = (await getLocale()) as Locale;
-  const [t, tb, tags, format, listed] = await Promise.all([
+  const [t, tb, outfit, tags, format, listed, outfits] = await Promise.all([
     getTranslations("blueprintSocial"),
     getTranslations("blueprints"),
+    getTranslations("outfitPosts"),
     getBlueprintTags(locale),
     getSiteFormatter(),
     backendGetRecent<BlueprintPage>(`/api/editor/blueprints/list?creator=${page.creator.handle}&sort=new`),
+    page.outfits > 0
+      ? backendGetRecent<BlueprintPage>(
+          `/api/editor/blueprints/list?creator=${page.creator.handle}&sort=new&kind=outfit`,
+        )
+      : null,
   ]);
   const href = creatorHref(page.creator.handle);
   const url = absoluteUrl(localePath(href, locale));
@@ -68,6 +74,7 @@ async function Creator({ params }: Props) {
   };
   const stats = [
     { label: t("statBlueprints"), value: page.blueprints },
+    { label: outfit("title"), value: page.outfits },
     { label: t("statLikes"), value: page.likes },
   ];
 
@@ -108,6 +115,13 @@ async function Creator({ params }: Props) {
           <p className="text-small text-muted">{t("noBlueprintsYet")}</p>
         )}
       </section>
+
+      {outfits && outfits.items.length > 0 && (
+        <section aria-labelledby="creator-outfits" className="flex flex-col gap-3">
+          <LeafHeading id="creator-outfits" title={outfit("title")} tone="furniture" count={outfits.total} className="mb-0" />
+          <BlueprintGrid blueprints={outfits.items} tags={tags} />
+        </section>
+      )}
 
       {page.collections.length > 0 && (
         <section aria-labelledby="creator-collections" className="flex flex-col gap-3">

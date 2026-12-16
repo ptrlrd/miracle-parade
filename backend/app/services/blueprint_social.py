@@ -117,6 +117,9 @@ def creator_page(session: Session, handle: str) -> dict[str, Any]:
     count, likes = session.execute(
         select(func.count(), func.coalesce(func.sum(Blueprint.likes), 0)).where(*shown)
     ).one()
+    outfits = session.scalar(
+        select(func.count()).select_from(Blueprint).where(*shown, Blueprint.kind == "outfit")
+    )
     followers = session.scalar(
         select(func.count())
         .select_from(BlueprintFollow)
@@ -134,7 +137,8 @@ def creator_page(session: Session, handle: str) -> dict[str, Any]:
     return {
         "creator": profile_payload(creator),
         "since": creator.created_at.astimezone(UTC).date().isoformat(),
-        "blueprints": count or 0,
+        "blueprints": (count or 0) - (outfits or 0),
+        "outfits": outfits or 0,
         "likes": int(likes or 0),
         "followers": followers or 0,
         "collections": [_collection_summary(session, each) for each in collections],
@@ -633,4 +637,4 @@ def report_comment(session: Session, actor: Actor, comment_id: uuid.UUID) -> Non
 def feed(session: Session, actor: Actor, page: int) -> dict[str, Any]:
     from app.services.blueprints import listing
 
-    return listing(session, sort="new", page=page, owners=following_ids(session, actor))
+    return listing(session, sort="new", page=page, owners=following_ids(session, actor), kind=None)
