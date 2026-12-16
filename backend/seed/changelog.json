@@ -13,6 +13,13 @@
       {
         "date": "2026-12-15",
         "title": {
+          "eng": "The menu button on computers opens every section, tool and social link as app icons, the same as on phones"
+        },
+        "href": "/"
+      },
+      {
+        "date": "2026-12-15",
+        "title": {
           "eng": "A warmer, cozier redesign: cream paper pages with drawn icons, a home page that opens on the current season, wiki pages that lead with the answer, calmer filters, a search results page, copy buttons for redeem codes, and easier reading in every language"
         },
         "href": "/"
