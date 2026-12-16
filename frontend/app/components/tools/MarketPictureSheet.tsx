@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState, type DragEvent, type FormEvent } from "react";
+import { useId, useMemo, useRef, useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { ArrowDown, ArrowUp, ImagePlus, X } from "lucide-react";
+import { usePictureDrop, usePicturePasteAnywhere } from "@/app/components/PictureDrop";
 import { Notice } from "@/app/components/contribute/shared";
 import Modal from "@/app/components/shell/Modal";
 import { SheetClose } from "@/app/components/tools/MarketItemSheet";
@@ -56,7 +57,6 @@ export function MarketPictureSheet({
   const [draft, setDraft] = useState<MarketDraft>(initial);
   const [phase, setPhase] = useState<Phase>("idle");
   const [rows, setRows] = useState<PictureRow[]>([]);
-  const [over, setOver] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const scanning = useRef(false);
@@ -98,28 +98,9 @@ export function MarketPictureSheet({
     }
   }
 
-  const scanRef = useRef(scan);
-  useEffect(() => {
-    scanRef.current = scan;
-  });
-  useEffect(() => {
-    function pasted(event: ClipboardEvent) {
-      const file = [...(event.clipboardData?.files ?? [])].find((each) =>
-        each.type.startsWith("image/"),
-      );
-      if (!file) return;
-      event.preventDefault();
-      void scanRef.current(file);
-    }
-    window.addEventListener("paste", pasted);
-    return () => window.removeEventListener("paste", pasted);
-  }, []);
-
-  function dropped(event: DragEvent) {
-    event.preventDefault();
-    setOver(false);
-    void scan([...event.dataTransfer.files].find((file) => file.type.startsWith("image/")));
-  }
+  const picked = (files: File[]) => void scan(files[0]);
+  usePicturePasteAnywhere(picked);
+  const { over, handlers } = usePictureDrop(picked);
 
   function patch(at: number, change: Partial<PictureRow>) {
     setRows(rows.map((row, index) => (index === at ? { ...row, ...change } : row)));
@@ -248,12 +229,7 @@ export function MarketPictureSheet({
 
               {phase !== "rows" && (
                 <label
-                  onDragOver={(event) => {
-                    event.preventDefault();
-                    setOver(true);
-                  }}
-                  onDragLeave={() => setOver(false)}
-                  onDrop={dropped}
+                  {...handlers}
                   className={cn(
                     "relative flex min-h-48 cursor-pointer flex-col items-center justify-center gap-2 rounded-ctl border-2 border-dashed px-4 py-8 text-center transition-colors duration-150 focus-within:outline-[3px] focus-within:outline-offset-2 focus-within:outline-focus",
                     over ? "border-action bg-panel" : "border-line-strong bg-note",

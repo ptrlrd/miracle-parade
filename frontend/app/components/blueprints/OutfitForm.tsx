@@ -5,16 +5,14 @@ import {
   useEffect,
   useId,
   useState,
-  type ClipboardEvent,
-  type DragEvent,
   type FormEvent,
-  type ReactNode,
 } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { ImagePlus, Pencil, X } from "lucide-react";
 import { useAccount } from "@/app/components/account/account-store";
 import { PieceSearch, ScanPieces, shrinkPicture } from "@/app/components/blueprints/BlueprintForm";
+import { PictureDropBox, imagesFrom } from "@/app/components/PictureDrop";
 import { usePieceIndex } from "@/app/components/blueprints/BlueprintParts";
 import { readCharacter, setCharacter } from "@/app/components/character/character-store";
 import { useCharacterManifest } from "@/app/components/character/manifest-store";
@@ -207,55 +205,6 @@ function ShareView({ edit, look }: { edit: string | null; look: string }) {
           </ul>
         </section>
       )}
-    </div>
-  );
-}
-
-function imagesFrom(files: FileList | null | undefined): File[] {
-  return files ? [...files].filter((file) => file.type.startsWith("image/")) : [];
-}
-
-function PictureDrop({
-  onFiles,
-  hint,
-  children,
-}: {
-  onFiles: (files: File[]) => void;
-  hint: string;
-  children: ReactNode;
-}) {
-  const [over, setOver] = useState(false);
-
-  function drop(event: DragEvent<HTMLDivElement>) {
-    event.preventDefault();
-    setOver(false);
-    const files = imagesFrom(event.dataTransfer.files);
-    if (files.length > 0) onFiles(files);
-  }
-
-  function paste(event: ClipboardEvent<HTMLDivElement>) {
-    const files = imagesFrom(event.clipboardData.files);
-    if (files.length === 0) return;
-    event.preventDefault();
-    onFiles(files);
-  }
-
-  return (
-    <div
-      onDragOver={(event) => {
-        event.preventDefault();
-        setOver(true);
-      }}
-      onDragLeave={() => setOver(false)}
-      onDrop={drop}
-      onPaste={paste}
-      className={cn(
-        "flex min-w-0 flex-col gap-2 rounded-ctl border-2 border-dashed p-3 transition-colors duration-150",
-        over ? "border-action bg-note" : "border-line",
-      )}
-    >
-      {children}
-      <p className="text-fine text-muted">{hint}</p>
     </div>
   );
 }
@@ -541,7 +490,7 @@ function OutfitForm({
             {ts("picturesLabel", { max: imagesMax })}
             <span className={hintClasses}>{t("picturesHint")}</span>
           </div>
-          <PictureDrop onFiles={choosePictures} hint={t("dropHint")}>
+          <PictureDropBox onFiles={choosePictures} hint={t("dropHint")}>
             {(kept.length > 0 || pending.length > 0) && (
               <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                 {kept.map((image, index) => (
@@ -630,7 +579,7 @@ function OutfitForm({
                 />
               </label>
             )}
-          </PictureDrop>
+          </PictureDropBox>
         </div>
       )}
 

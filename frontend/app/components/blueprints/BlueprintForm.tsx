@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { ImagePlus, Minus, Pencil, Plus, ScanSearch, X } from "lucide-react";
 import { useAccount } from "@/app/components/account/account-store";
 import { readPlayer } from "@/app/components/account/player-store";
+import { PictureDropBox, usePictureDrop } from "@/app/components/PictureDrop";
 import { usePieceIndex } from "@/app/components/blueprints/BlueprintParts";
 import { Notice } from "@/app/components/contribute/shared";
 import {
@@ -347,11 +348,7 @@ export function ScanPieces({
   const [result, setResult] = useState<{ file: File; screen: string; found: ScanFound[]; unmatched: string[] } | null>(null);
   const [chosen, setChosen] = useState<Set<string>>(new Set());
   const [pictureUsed, setPictureUsed] = useState(false);
-  const [over, setOver] = useState(false);
-
-  function firstPicture(files: FileList | null | undefined): File | undefined {
-    return files ? [...files].find((file) => file.type.startsWith("image/")) : undefined;
-  }
+  const { over, handlers } = usePictureDrop((files) => void scan(files[0]));
 
   async function scan(file: File | undefined) {
     if (!file) return;
@@ -387,22 +384,7 @@ export function ScanPieces({
 
   return (
     <div
-      onDragOver={(event) => {
-        event.preventDefault();
-        setOver(true);
-      }}
-      onDragLeave={() => setOver(false)}
-      onDrop={(event) => {
-        event.preventDefault();
-        setOver(false);
-        void scan(firstPicture(event.dataTransfer.files));
-      }}
-      onPaste={(event) => {
-        const file = firstPicture(event.clipboardData.files);
-        if (!file) return;
-        event.preventDefault();
-        void scan(file);
-      }}
+      {...handlers}
       className={cn("flex flex-col gap-2 rounded-ctl border-2 border-dashed p-3 transition-colors duration-150", over ? "border-action bg-panel" : "border-transparent bg-note")}
     >
       <p className="text-small font-bold">{ts("scanTitle")}</p>
@@ -697,9 +679,9 @@ function BlueprintForm({
   const kept = current?.images ?? [];
   const room = Math.max(0, imagesMax - kept.length - pending.length);
 
-  function choosePictures(files: FileList | null) {
-    if (!files || files.length === 0) return;
-    const chosen = [...files];
+  function choosePictures(files: File[]) {
+    if (files.length === 0) return;
+    const chosen = files;
     if (chosen.some((file) => !file.type.startsWith("image/"))) {
       setNotice({ tone: "error", text: t("pictureFailed"), field: "picture" });
       return;
@@ -1026,92 +1008,94 @@ function BlueprintForm({
             {ts("picturesLabel", { max: imagesMax })}
             <span className={hintClasses}>{ts("picturesHint")}</span>
           </div>
-          {(kept.length > 0 || pending.length > 0) && (
-            <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {kept.map((image, index) => (
-                <li key={image.small} className="flex min-w-0 flex-col gap-1">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={image.small}
-                    alt={t("picturePreview")}
-                    className="aspect-[16/10] w-full rounded-ctl border-[3px] border-snow bg-panel-edge object-cover"
-                  />
-                  <span className="flex flex-wrap items-center gap-1">
-                    {index === 0 ? (
-                      <span className="rounded-full bg-tile-green px-2 text-fine font-extrabold text-ink">{ts("cover")}</span>
-                    ) : (
+          <PictureDropBox onFiles={choosePictures} hint={ts("picturesDropHint")}>
+            {(kept.length > 0 || pending.length > 0) && (
+              <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                {kept.map((image, index) => (
+                  <li key={image.small} className="flex min-w-0 flex-col gap-1">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={image.small}
+                      alt={t("picturePreview")}
+                      className="aspect-[16/10] w-full rounded-ctl border-[3px] border-snow bg-panel-edge object-cover"
+                    />
+                    <span className="flex flex-wrap items-center gap-1">
+                      {index === 0 ? (
+                        <span className="rounded-full bg-tile-green px-2 text-fine font-extrabold text-ink">{ts("cover")}</span>
+                      ) : (
+                        <Button
+                          type="button"
+                          variant="quiet"
+                          size="sm"
+                          className="min-h-9"
+                          disabled={busy !== null}
+                          onClick={() => arrange([index, ...kept.map((_, at) => at).filter((at) => at !== index)])}
+                        >
+                          {ts("makeCover")}
+                        </Button>
+                      )}
                       <Button
                         type="button"
                         variant="quiet"
                         size="sm"
                         className="min-h-9"
                         disabled={busy !== null}
-                        onClick={() => arrange([index, ...kept.map((_, at) => at).filter((at) => at !== index)])}
+                        aria-label={ts("removePicture", { number: index + 1 })}
+                        onClick={() => arrange(kept.map((_, at) => at).filter((at) => at !== index))}
                       >
-                        {ts("makeCover")}
+                        <X aria-hidden className="size-4" strokeWidth={2.6} />
                       </Button>
-                    )}
-                    <Button
-                      type="button"
-                      variant="quiet"
-                      size="sm"
-                      className="min-h-9"
-                      disabled={busy !== null}
-                      aria-label={ts("removePicture", { number: index + 1 })}
-                      onClick={() => arrange(kept.map((_, at) => at).filter((at) => at !== index))}
-                    >
-                      <X aria-hidden className="size-4" strokeWidth={2.6} />
-                    </Button>
-                  </span>
-                </li>
-              ))}
-              {pending.map((each, index) => (
-                <li key={each.preview} className="flex min-w-0 flex-col gap-1">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={each.preview}
-                    alt={t("picturePreview")}
-                    className="aspect-[16/10] w-full rounded-ctl border-[3px] border-dashed border-line bg-panel-edge object-cover"
-                  />
-                  <span className="flex flex-wrap items-center gap-1">
-                    <span className="text-fine text-muted">{ts("notUploaded")}</span>
-                    <Button
-                      type="button"
-                      variant="quiet"
-                      size="sm"
-                      className="min-h-9"
-                      aria-label={ts("removePicture", { number: kept.length + index + 1 })}
-                      onClick={() => setPending(pending.filter((other) => other !== each))}
-                    >
-                      <X aria-hidden className="size-4" strokeWidth={2.6} />
-                    </Button>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
-          {room > 0 && (
-            <label
-              className={cn(
-                buttonClasses({ variant: "secondary" }),
-                "relative min-h-11 self-start overflow-hidden focus-within:outline-[3px] focus-within:outline-offset-2 focus-within:outline-focus",
-              )}
-            >
-              <ImagePlus aria-hidden className="size-4" strokeWidth={2.6} />
-              {kept.length + pending.length > 0 ? ts("addPictures") : t("pictureChoose")}
-              <input
-                type="file"
-                multiple
-                accept="image/png,image/jpeg,image/webp"
-                aria-invalid={invalid("picture")}
-                onChange={(event) => {
-                  choosePictures(event.target.files);
-                  event.target.value = "";
-                }}
-                className="absolute inset-0 cursor-pointer opacity-0"
-              />
-            </label>
-          )}
+                    </span>
+                  </li>
+                ))}
+                {pending.map((each, index) => (
+                  <li key={each.preview} className="flex min-w-0 flex-col gap-1">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={each.preview}
+                      alt={t("picturePreview")}
+                      className="aspect-[16/10] w-full rounded-ctl border-[3px] border-dashed border-line bg-panel-edge object-cover"
+                    />
+                    <span className="flex flex-wrap items-center gap-1">
+                      <span className="text-fine text-muted">{ts("notUploaded")}</span>
+                      <Button
+                        type="button"
+                        variant="quiet"
+                        size="sm"
+                        className="min-h-9"
+                        aria-label={ts("removePicture", { number: kept.length + index + 1 })}
+                        onClick={() => setPending(pending.filter((other) => other !== each))}
+                      >
+                        <X aria-hidden className="size-4" strokeWidth={2.6} />
+                      </Button>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {room > 0 && (
+              <label
+                className={cn(
+                  buttonClasses({ variant: "secondary" }),
+                  "relative min-h-11 self-start overflow-hidden focus-within:outline-[3px] focus-within:outline-offset-2 focus-within:outline-focus",
+                )}
+              >
+                <ImagePlus aria-hidden className="size-4" strokeWidth={2.6} />
+                {kept.length + pending.length > 0 ? ts("addPictures") : t("pictureChoose")}
+                <input
+                  type="file"
+                  multiple
+                  accept="image/png,image/jpeg,image/webp"
+                  aria-invalid={invalid("picture")}
+                  onChange={(event) => {
+                    choosePictures([...(event.target.files ?? [])]);
+                    event.target.value = "";
+                  }}
+                  className="absolute inset-0 cursor-pointer opacity-0"
+                />
+              </label>
+            )}
+          </PictureDropBox>
         </div>
       )}
 

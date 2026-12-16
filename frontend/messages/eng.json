@@ -3989,6 +3989,7 @@
     "unreachable": "This can't be loaded right now.",
     "scanTitle": "Scan a screenshot",
     "scanDropHint": "You can also drag a screenshot here or paste one from the clipboard.",
+    "picturesDropHint": "You can also drag pictures here or paste one from the clipboard.",
     "scanHint": "Upload a screenshot of the blueprint's piece list, or a picture of the built room or garden, and we'll fill in the pieces we recognize. Check the list before you share.",
     "scanButton": "Choose a screenshot",
     "scanning": "Scanning…",
