@@ -16,8 +16,8 @@ import {
   idsFromPicks,
   isOptional,
   knownPicks,
+  lookHref,
   resolveOutfit,
-  studioHref,
   takeOff,
   wear,
   type Look,
@@ -80,7 +80,7 @@ export function MyCharacterPanel({ wardrobe }: { wardrobe: Wardrobe }) {
           </div>
           <div className="flex flex-wrap items-center gap-2 lg:mt-2">
             <Link
-              href={studioHref(idsFromPicks(manifest, picks), colors)}
+              href={lookHref(manifest, idsFromPicks(manifest, picks), colors)}
               className={buttonClasses({ variant: "secondary", size: "sm" })}
             >
               {t("characterStudio")}

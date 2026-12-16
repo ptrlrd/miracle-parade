@@ -142,3 +142,13 @@ def test_sync_codes_refuses_an_empty_or_broken_feed(db):
         sync_codes(db, feed_client({"codes": []}), now=NOW)
     with pytest.raises(CodesSyncError):
         sync_codes(db, feed_client({}, status=500), now=NOW)
+
+
+def test_sync_record_is_not_served_publicly(db, anon):
+    db.add(
+        Dataset(key="redeem-codes-feed", data={"seen": {"PTPL1204": {"firstSeen": "2026-12-16"}}})
+    )
+    db.commit()
+    for base in ("/api", "/v1"):
+        assert anon.get(f"{base}/datasets/redeem-codes-feed").status_code == 404
+        assert "redeem-codes-feed" not in [t["key"] for t in anon.get(f"{base}/datasets").json()]

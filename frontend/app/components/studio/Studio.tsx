@@ -28,12 +28,13 @@ import type { CameraPreset, Motion } from "@/app/components/model/character-scen
 import { Button, IconTile, buttonClasses } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
 import {
-  decodeStudioParams,
   fullSearch,
+  isPackedStudioLink,
   isPoseId,
   linkHasUnknownParts,
   resolveOutfit,
   sameLook,
+  studioLinkParams,
   type CharacterManifest,
 } from "@/lib/character";
 import { actionName, findAction, isMenuAction, resolveAction } from "@/lib/character-actions";
@@ -153,12 +154,7 @@ function StudioApp({
   const [state, dispatch] = useReducer(
     (current: StudioState, event: StudioEvent) => reduceStudio(manifest, current, event),
     null,
-    () => {
-      const params = decodeStudioParams(window.location.search);
-      const ids = params.ids.filter((id) => String(id) in manifest.pieces);
-      const present = ids.length > 0 || Object.keys(params.colors).length > 0 || params.full;
-      return createStudioState(manifest, readCharacter(), { ...params, ids, present });
-    },
+    () => createStudioState(manifest, readCharacter(), studioLinkParams(manifest, window.location.search)),
   );
   const dirty = useRef(false);
   const stage = useRef<StageHandle | null>(null);
@@ -173,6 +169,7 @@ function StudioApp({
   const [unavailable, setUnavailable] = useState<ReadonlySet<string>>(() => new Set());
   const [voice] = useState(() => new StudioVoice());
   const [linkIssue] = useState(() => linkHasUnknownParts(manifest, window.location.search));
+  const [packedLink] = useState(() => isPackedStudioLink(window.location.search));
   const { announce, notify } = voice;
 
   const send = useCallback((event: StudioEvent) => {
@@ -250,12 +247,14 @@ function StudioApp({
     linkChecked.current = true;
     if (!linkIssue && !badPose) return;
     if (badPose) dispatch({ type: "action", id: null });
+    const discard = packedLink && badPose;
+    if (discard) dispatch({ type: "reset" });
     dirty.current = true;
     const url = new URL(window.location.href);
-    url.search = isDraft(manifest, state) ? fullSearch(manifest, state.look, null) : "";
+    url.search = !discard && isDraft(manifest, state) ? fullSearch(manifest, state.look, null) : "";
     window.history.replaceState(window.history.state, "", url);
     voice.notify(t("badLink"), LONG_NOTICE);
-  }, [index, actions.status, linkIssue, badPose, manifest, state, voice, t]);
+  }, [index, actions.status, linkIssue, badPose, packedLink, manifest, state, voice, t]);
 
   const outfit = useMemo(() => resolveOutfit(manifest, state.look), [manifest, state.look]);
   const worn = useMemo(() => outfit.worn.map((entry) => entry.piece), [outfit]);

@@ -14,8 +14,11 @@ from app.serialize import only_locales
 from app.services import datatables, dishes, public, retrieval
 from app.services import news as news_service
 from app.services import social as social_service
+from app.services.code_feed import MEMORY as CODE_FEED_MEMORY
 
 router = APIRouter(tags=["public"])
+
+PRIVATE_DATASETS = frozenset({CODE_FEED_MEMORY})
 
 
 def _locale(value: str | None) -> str:
@@ -280,6 +283,8 @@ def dataset_mentions(
     "both, and a bound is left out when it is not known.",
 )
 def dataset(key: str, langs: str | None = LANGS, db: Session = Depends(get_session)) -> Any:
+    if key in PRIVATE_DATASETS:
+        raise HTTPException(404, "Not found.")
     served = datatables.table(db, key)
     if served is not None:
         return _only(served, langs)
