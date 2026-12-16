@@ -387,6 +387,6 @@ export async function entityMetadata(entity: Entity | null): Promise<Metadata> {
     alternates: alternatesFor(href, locale),
     openGraph,
     twitter: twitterCard(openGraph.images),
-    robots: robotsFor(href),
+    robots: robotsFor(href, locale),
   };
 }

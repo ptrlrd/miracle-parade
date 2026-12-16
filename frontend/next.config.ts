@@ -34,6 +34,7 @@ const nextConfig: NextConfig = {
     ];
   },
   output: "standalone",
+  htmlLimitedBots: /.*/,
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,

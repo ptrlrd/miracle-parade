@@ -17,6 +17,12 @@ describe("index policy", () => {
     }
   });
 
+  it("keeps only the chosen languages in the index", () => {
+    expect(robotsFor("/recipes/mount-veggie-mash", "rus")).toBeUndefined();
+    expect(robotsFor("/recipes/mount-veggie-mash", "fra")).toEqual({ index: false, follow: true });
+    expect(robotsFor("/", "chs")).toEqual({ index: false, follow: true });
+  });
+
   it("drops left-out articles from the sitemap paths", () => {
     const paths = detailPaths({ clothing: ["starry-curls"], recipes: ["mount-veggie-mash"], items: ["shovel"] }).filter(isIndexedPath);
     expect(paths).toEqual(["/recipes/mount-veggie-mash"]);

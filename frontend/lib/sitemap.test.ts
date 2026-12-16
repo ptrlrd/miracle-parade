@@ -1,5 +1,5 @@
+import { INDEXED_LOCALES } from "@/lib/index-policy";
 import { describe, expect, it } from "vitest";
-import { LOCALES } from "@/i18n/locales";
 import {
   parseSitemapFile,
   sitemapFiles,
@@ -11,14 +11,16 @@ import {
 
 describe("sitemaps", () => {
   it("lists one file per locale while the paths fit in one", () => {
-    expect(sitemapFiles(STATIC_PATHS.length)).toEqual(LOCALES.map((locale) => `${locale}-1.xml`));
+    expect(sitemapFiles(STATIC_PATHS.length)).toEqual(INDEXED_LOCALES.map((locale) => `${locale}-1.xml`));
+    expect(parseSitemapFile("fra-1.xml")).toBeNull();
+    expect(parseSitemapFile("rus-1.xml")).toEqual({ locale: "rus", part: 1 });
     expect(sitemapIndexXml(10)).toContain("<loc>https://miracleparade.com/sitemaps/kor-1.xml</loc>");
   });
 
   it("splits a locale into several files past the limit", () => {
     const files = sitemapFiles(URLS_PER_FILE * 2 + 1);
-    expect(files).toHaveLength(LOCALES.length * 3);
-    expect(files.slice(0, 4)).toEqual(["eng-1.xml", "eng-2.xml", "eng-3.xml", "chs-1.xml"]);
+    expect(files).toHaveLength(INDEXED_LOCALES.length * 3);
+    expect(files.slice(0, 4)).toEqual(["eng-1.xml", "eng-2.xml", "eng-3.xml", "rus-1.xml"]);
   });
 
   it("keeps every file within the sitemap limit", () => {

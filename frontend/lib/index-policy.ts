@@ -1,3 +1,7 @@
+import type { Locale } from "@/i18n/locales";
+
+export const INDEXED_LOCALES: readonly Locale[] = ["eng", "rus", "tha", "kor", "vie", "cht", "jpn"];
+
 export const UNINDEXED_SECTIONS: readonly string[] = [
   "clothing",
   "items",
@@ -13,6 +17,11 @@ export function isIndexedPath(path: string): boolean {
   return !(parts.length >= 2 && UNINDEXED_SECTIONS.includes(parts[0]));
 }
 
-export function robotsFor(path: string): typeof UNINDEXED_ROBOTS | undefined {
+export function isIndexedLocale(locale: string): boolean {
+  return (INDEXED_LOCALES as readonly string[]).includes(locale);
+}
+
+export function robotsFor(path: string, locale?: Locale): typeof UNINDEXED_ROBOTS | undefined {
+  if (locale && !isIndexedLocale(locale)) return UNINDEXED_ROBOTS;
   return isIndexedPath(path) ? undefined : UNINDEXED_ROBOTS;
 }

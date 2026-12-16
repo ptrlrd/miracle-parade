@@ -1,3 +1,4 @@
+import { INDEXED_LOCALES } from "@/lib/index-policy";
 import { describe, expect, it } from "vitest";
 import { LOCALES } from "@/i18n/locales";
 import { alternatesFor, clip, fitTitle, localePath, shareMeta } from "@/lib/seo";
@@ -37,16 +38,16 @@ describe("fitTitle", () => {
 });
 
 describe("language alternates", () => {
-  it("lists every locale and an x-default", () => {
+  it("lists only the indexed locales and an x-default", () => {
     const alternates = alternatesFor("/gallery/starlit-koi", "kor")!;
     const languages = alternates.languages as Record<string, string>;
     expect(alternates.canonical).toBe("/kor/gallery/starlit-koi");
-    expect(Object.keys(languages)).toHaveLength(LOCALES.length + 1);
+    expect(Object.keys(languages)).toHaveLength(INDEXED_LOCALES.length + 1);
     expect(languages["x-default"]).toBe("/gallery/starlit-koi");
     expect(languages.en).toBe("/gallery/starlit-koi");
-    expect(languages["zh-Hans"]).toBe("/chs/gallery/starlit-koi");
     expect(languages["zh-Hant"]).toBe("/cht/gallery/starlit-koi");
-    expect(languages.id).toBe("/ind/gallery/starlit-koi");
+    expect(languages["zh-Hans"]).toBeUndefined();
+    expect(languages.id).toBeUndefined();
   });
 
   it("keeps English unprefixed and prefixes the rest", () => {
