@@ -1,4 +1,4 @@
-// @ts-expect-error
+// @ts-expect-error next ships this compiled module without type declarations
 import { match, compile } from "next/dist/compiled/path-to-regexp";
 import { describe, expect, it } from "vitest";
 import { isPageRoute } from "@/lib/route-table";
