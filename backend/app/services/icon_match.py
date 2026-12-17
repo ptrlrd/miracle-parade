@@ -3,7 +3,7 @@ import logging
 import threading
 import time
 from collections.abc import Callable
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import Future, ThreadPoolExecutor
 from dataclasses import dataclass
 from typing import Any
 
@@ -35,6 +35,8 @@ RETRY_SECONDS = 60.0
 BADGE_PIXELS_MAX = 4000
 REFINE_TOP = 8
 COARSE_SIZE = SIZES[1]
+CACHE_MAX = 4000
+WAIT_SECONDS = 20.0
 
 
 @dataclass
@@ -81,47 +83,73 @@ def signature(key: str, raw: bytes) -> Signature | None:
 
 _signatures: dict[tuple[str, str], Signature] = {}
 _failed: dict[tuple[str, str], float] = {}
-_loading: set[tuple[str, str]] = set()
+_loading: dict[tuple[str, str], Future[Signature | None]] = {}
+_generation = 0
 _lock = threading.Lock()
+
+
+def _remember(store: dict[tuple[str, str], Any], entry: tuple[str, str], value: Any) -> None:
+    store.pop(entry, None)
+    store[entry] = value
+    while len(store) > CACHE_MAX:
+        del store[next(iter(store))]
 
 
 def signatures_for(
     entries: list[tuple[str, str]], fetch: Callable[[str], bytes | None]
 ) -> list[Signature]:
     now = time.monotonic()
+    found: dict[tuple[str, str], Signature] = {}
+    mine: dict[tuple[str, str], Future[Signature | None]] = {}
+    waiting: dict[tuple[str, str], Future[Signature | None]] = {}
     with _lock:
-        missing = [
-            entry
-            for entry in entries
-            if entry not in _signatures
-            and entry not in _loading
-            and now - _failed.get(entry, -RETRY_SECONDS) >= RETRY_SECONDS
-        ]
-        _loading.update(missing)
+        generation = _generation
+        for entry in entries:
+            if entry in _signatures:
+                found[entry] = _signatures[entry]
+            elif entry in _loading:
+                waiting[entry] = _loading[entry]
+            elif now - _failed.get(entry, -RETRY_SECONDS) >= RETRY_SECONDS:
+                mine[entry] = _loading[entry] = Future()
 
-    def load(entry: tuple[str, str]) -> tuple[tuple[str, str], Signature | None]:
-        raw = fetch(entry[1])
-        return entry, signature(entry[0], raw) if raw else None
-
-    if missing:
+    def load(entry: tuple[str, str]) -> Signature | None:
         try:
-            with ThreadPoolExecutor(max_workers=ICON_WORKERS) as pool:
-                loaded = list(pool.map(load, missing))
-        finally:
-            with _lock:
-                _loading.difference_update(missing)
+            raw = fetch(entry[1])
+            return signature(entry[0], raw) if raw else None
+        except Exception as wrong:
+            logger.warning("icon load failed: %s", wrong.__class__.__name__)
+            return None
+
+    if mine:
+        with ThreadPoolExecutor(max_workers=ICON_WORKERS) as pool:
+            loaded = list(pool.map(load, mine))
         with _lock:
-            for entry, found in loaded:
-                if found:
-                    _signatures[entry] = found
-                else:
-                    _failed[entry] = time.monotonic()
-    with _lock:
-        return [_signatures[entry] for entry in entries if entry in _signatures]
+            for entry, signed in zip(mine, loaded, strict=True):
+                if _loading.get(entry) is mine[entry]:
+                    del _loading[entry]
+                if generation == _generation:
+                    if signed:
+                        _remember(_signatures, entry, signed)
+                    else:
+                        _remember(_failed, entry, time.monotonic())
+        for entry, signed in zip(mine, loaded, strict=True):
+            mine[entry].set_result(signed)
+            if signed:
+                found[entry] = signed
+    for entry, pending in waiting.items():
+        try:
+            signed = pending.result(timeout=WAIT_SECONDS)
+        except Exception:
+            continue
+        if signed:
+            found[entry] = signed
+    return [found[entry] for entry in entries if entry in found]
 
 
 def forget_signatures() -> None:
+    global _generation
     with _lock:
+        _generation += 1
         _signatures.clear()
         _failed.clear()
         _loading.clear()
@@ -237,7 +265,9 @@ def score(
 ) -> float:
     best = 1e9
     for size in sizes or tuple(found.sizes):
-        template = found.sizes[size]
+        template = found.sizes.get(size)
+        if template is None:
+            continue
         tried: dict[tuple[int, int], float] = {}
         for dx in COARSE:
             for dy in COARSE:
@@ -257,10 +287,14 @@ def best_match(
     if len(candidates) < 2:
         return None
     coarse = sorted(
-        (score(crop, allowed, found, (COARSE_SIZE,)), found.key, found) for found in candidates
+        (
+            (score(crop, allowed, found, (COARSE_SIZE,)), index)
+            for index, found in enumerate(candidates)
+        ),
     )
     ranked = sorted(
-        (score(crop, allowed, found), key) for _first, key, found in coarse[:REFINE_TOP]
+        (score(crop, allowed, candidates[index]), candidates[index].key)
+        for _first, index in coarse[:REFINE_TOP]
     )
     if len(ranked) < 2:
         return None
