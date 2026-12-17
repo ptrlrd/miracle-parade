@@ -15,7 +15,7 @@ import type {
   SpawnRule,
 } from "@/types/game-data";
 import { FIXTURES } from "@/fixtures";
-import { BROWSE_KINDS, listedIn } from "./entity-links";
+import { BROWSE_KINDS, entityHref, KIND_SEGMENT, listedIn } from "./entity-links";
 import {
   buildBrowseData,
   DIRECTORIES,
@@ -312,27 +312,55 @@ describe("furniture types", () => {
 
 describe("Omnidex list", () => {
   const ctx: BrowseContext = { locale: "eng", t: (key) => key, get: () => undefined, all: [] };
-  const listed = BROWSE_KINDS.gallery.flatMap((kind) =>
-    (FIXTURES[kind] as Entity[]).filter((entity) => listedIn("gallery", entity)),
-  );
+  const bare: Entity = {
+    id: "recipe.2019999",
+    slug: "plain-porridge",
+    kind: "recipe",
+    catalogNo: 999,
+    name: { eng: "Plain Porridge" },
+    description: { eng: "" },
+    visibility: "public",
+    outputQty: 1,
+    materials: [],
+    unlock: { value: null },
+  } as Entity;
+  const listed = [
+    ...BROWSE_KINDS.gallery.flatMap((kind) =>
+      ((FIXTURES[kind] ?? []) as Entity[]).filter((entity) => listedIn("gallery", entity)),
+    ),
+    bare,
+  ];
   const { config, items } = buildBrowseData(DIRECTORIES.gallery as DirectoryDef<Entity>, listed, ctx);
+  const dishes = listed.filter((entity) => entity.kind === "recipe");
 
   it("lists dishes next to creatures, crops and forage but not crafting recipes", () => {
-    const kinds = new Set(items.map((item) => item.kind));
-    expect(kinds).toEqual(new Set(["critter", "crop", "forage", "recipe"]));
-    const dishes = items.filter((item) => item.kind === "recipe");
-    expect(dishes.length).toBeGreaterThan(0);
-    expect(dishes.every((item) => item.href.startsWith("/recipes/"))).toBe(true);
+    expect(new Set(items.map((item) => item.kind))).toEqual(
+      new Set(["critter", "crop", "forage", "recipe"]),
+    );
+    expect(dishes.length).toBeGreaterThan(2);
     expect(items.some((item) => item.name.endsWith("Recipe"))).toBe(false);
   });
 
-  it("offers dishes as a type and filters on it", () => {
-    const type = config.facets.find((facet) => facet.key === "type");
-    expect(type?.options.map((option) => option.value)).toContain("dish");
+  it("links every entry to its own section, never to the gallery", () => {
+    for (const item of items) {
+      const entity = listed.find((each) => each.id === item.id) as Entity;
+      expect(item.href).toBe(entityHref(entity));
+      expect(item.href.startsWith(`/${KIND_SEGMENT[entity.kind]}/`)).toBe(true);
+    }
+    expect(items.filter((item) => item.kind === "recipe").every((item) => item.href.startsWith("/recipes/"))).toBe(true);
+  });
+
+  it("returns every dish from the Dish type, with or without a dish type row", () => {
     const state = { ...defaultState(config), facets: { type: ["dish"] } };
     const shown = applyState(items, state, config).items;
-    expect(shown.length).toBeGreaterThan(0);
-    expect(shown.every((item) => item.kind === "recipe")).toBe(true);
+    expect(shown.map((item) => item.id).sort()).toEqual(dishes.map((dish) => dish.id).sort());
+  });
+
+  it("keeps dish types out of the Type options", () => {
+    const type = config.facets.find((facet) => facet.key === "type");
+    const values = type?.options.map((option) => option.value) ?? [];
+    expect(values).toContain("dish");
+    expect(values.sort()).toEqual(["bug", "critter", "crop", "dish", "fish", "forage"].sort());
   });
 
   it("finds a dish by its dish type", () => {
@@ -340,10 +368,7 @@ describe("Omnidex list", () => {
     expect(applyState(items, state, config).items.map((item) => item.slug)).toContain("seared-sunfish");
   });
 
-  it("lists only items that count as an ingredient", () => {
-    const item = { kind: "item", id: "item.a", countsAs: [{ key: "x" }] };
-    expect(listedIn("gallery", item)).toBe(true);
-    expect(listedIn("gallery", { kind: "item", id: "item.b", countsAs: [] })).toBe(false);
+  it("recognizes cooking recipes only", () => {
     expect(listedIn("gallery", { kind: "recipe", id: "recipe.furniture-card" })).toBe(false);
     expect(listedIn("recipes", { kind: "recipe", id: "recipe.furniture-card" })).toBe(true);
   });

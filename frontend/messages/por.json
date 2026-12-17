@@ -251,8 +251,7 @@
     "critter": "Animal"
   },
   "omnidexType": {
-    "dish": "Prato",
-    "ingredient": "Ingrediente"
+    "dish": "Prato"
   },
   "season": {
     "spring": "Primavera",

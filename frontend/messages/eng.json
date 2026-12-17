@@ -505,8 +505,7 @@
     "critter": "Animal"
   },
   "omnidexType": {
-    "dish": "Dish",
-    "ingredient": "Ingredient"
+    "dish": "Dish"
   },
   "season": {
     "spring": "Spring",
@@ -932,8 +931,8 @@
       },
       "gallery": {
         "noun": "entries",
-        "intro": "Every fish, bug, animal, crop, forageable and cooked dish: where and when to find it and what it sells for.",
-        "searchPlaceholder": "Search the Omnidex"
+        "intro": "Every fish, bug, animal, crop, forageable and cooked dish in the game, with the details for each.",
+        "searchPlaceholder": "Search Omnidex"
       },
       "furniture": {
         "noun": "pieces",

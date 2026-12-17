@@ -251,8 +251,7 @@
     "critter": "Tier"
   },
   "omnidexType": {
-    "dish": "Gericht",
-    "ingredient": "Zutat"
+    "dish": "Gericht"
   },
   "season": {
     "spring": "Frühling",

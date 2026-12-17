@@ -251,8 +251,7 @@
     "critter": "动物"
   },
   "omnidexType": {
-    "dish": "料理",
-    "ingredient": "食材"
+    "dish": "料理"
   },
   "season": {
     "spring": "春季",

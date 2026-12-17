@@ -251,8 +251,7 @@
     "critter": "Животное"
   },
   "omnidexType": {
-    "dish": "Блюдо",
-    "ingredient": "Ингредиент"
+    "dish": "Блюдо"
   },
   "season": {
     "spring": "Весна",

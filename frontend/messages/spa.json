@@ -251,8 +251,7 @@
     "critter": "Animal"
   },
   "omnidexType": {
-    "dish": "Plato",
-    "ingredient": "Ingrediente"
+    "dish": "Plato"
   },
   "season": {
     "spring": "Primavera",

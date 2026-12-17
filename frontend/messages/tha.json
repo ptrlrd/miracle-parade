@@ -251,8 +251,7 @@
     "critter": "สัตว์"
   },
   "omnidexType": {
-    "dish": "อาหาร",
-    "ingredient": "วัตถุดิบ"
+    "dish": "อาหาร"
   },
   "season": {
     "spring": "ฤดูใบไม้ผลิ",

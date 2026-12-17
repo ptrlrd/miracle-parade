@@ -251,8 +251,7 @@
     "critter": "동물"
   },
   "omnidexType": {
-    "dish": "요리",
-    "ingredient": "식재료"
+    "dish": "요리"
   },
   "season": {
     "spring": "봄",

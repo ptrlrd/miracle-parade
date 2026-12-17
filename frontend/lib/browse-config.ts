@@ -70,7 +70,7 @@ export type BrowseMessageKey =
   | `neighborRole.${NeighborRole}`
   | `bannerStatus.${BannerStatus}`
   | `critterCategory.${CritterCategory}`
-  | `omnidexType.${"dish" | "ingredient"}`
+  | "omnidexType.dish"
   | `kinds.${Entity["kind"]}`
   | "common.unknown"
   | "common.yes"
@@ -138,7 +138,7 @@ export const UNKNOWN = "unknown";
 export const SPENT_AT = "Where you spend it";
 const POOL_SPEND = /^That pool's/;
 
-const GALLERY_TYPES = [...CRITTER_CATEGORIES, "crop", "forage", "dish", "ingredient"] as const;
+const GALLERY_TYPES = [...CRITTER_CATEGORIES, "crop", "forage", "dish"] as const;
 type GalleryType = (typeof GALLERY_TYPES)[number];
 
 const NONE: BrowseValue = { type: "none" };
@@ -294,13 +294,12 @@ const npcs: DirectoryDef<Neighbor> = {
 function galleryType(e: OmnidexEntity): GalleryType {
   if (e.kind === "critter") return e.category;
   if (e.kind === "recipe") return "dish";
-  if (e.kind === "item") return "ingredient";
   return e.kind;
 }
 
 function galleryTypeLabel(type: GalleryType, ctx: BrowseContext): string {
   if (type === "crop" || type === "forage") return ctx.t(`kinds.${type}`);
-  if (type === "dish" || type === "ingredient") return ctx.t(`omnidexType.${type}`);
+  if (type === "dish") return ctx.t("omnidexType.dish");
   return ctx.t(`critterCategory.${type}`);
 }
 
@@ -407,9 +406,7 @@ const gallery: DirectoryDef<OmnidexEntity> = {
       key: "type",
       label: "type",
       value: (e, ctx) => {
-        const label = galleryTypeLabel(galleryType(e), ctx);
-        const dish = dishTypeText(e, ctx.locale);
-        return tags(dish ?? typeWithClass(e, label, ctx.locale));
+        return tags(typeWithClass(e, galleryTypeLabel(galleryType(e), ctx), ctx.locale));
       },
     },
     {
@@ -486,6 +483,7 @@ const gallery: DirectoryDef<OmnidexEntity> = {
     { field: "type", stack: true },
     { field: "rarity", sortField: "rarity", stack: true },
     { field: "seasons", stack: true },
+    { field: "dish", stack: true, wideOnly: true },
     { field: "where", stack: true },
     { field: "price", sortField: "price", align: "right" },
   ],

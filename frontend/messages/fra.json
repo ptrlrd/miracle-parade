@@ -251,8 +251,7 @@
     "critter": "Animal"
   },
   "omnidexType": {
-    "dish": "Plat",
-    "ingredient": "Ingrédient"
+    "dish": "Plat"
   },
   "season": {
     "spring": "Printemps",
