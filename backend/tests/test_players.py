@@ -510,3 +510,136 @@ def test_best_friends_need_the_profile_scope(login, make_bot, db, four_neighbors
         == 403
     )
     assert member.get("/api/editor/blueprints/me").json()["profile"]["neighbors"] == []
+
+
+def in_game(member, name, planet=""):
+    body = {"player": {"name": name}}
+    if planet:
+        body["name"] = planet
+    saved = member.post("/api/auth/planet", json=body)
+    assert saved.status_code == 200, saved.text
+
+
+def test_the_site_refuses_more_than_three_best_friends(login, db, four_neighbors):
+    keys = three_neighbors(db)
+    assert len(keys) == 4
+    member = login("member")
+    in_game(member, "Mochi")
+    refused = member.post("/api/editor/blueprints/me/neighbors", json={"neighbors": keys})
+    assert refused.status_code == 422 and "up to 3" in refused.json()["detail"]
+    assert db.scalars(select(BlueprintCreator)).first() is None
+    assert (
+        member.post("/api/editor/blueprints/me/neighbors", json={"neighbors": keys[:3]}).status_code
+        == 200
+    )
+
+
+def clash_once(monkeypatch, handle):
+    from app.services import blueprint_social
+
+    real = blueprint_social._free_handle
+
+    def first_clashes(session, name, avoid):
+        return handle if not avoid else real(session, name, avoid)
+
+    monkeypatch.setattr(blueprint_social, "_free_handle", first_clashes)
+
+
+def test_a_handle_taken_between_the_check_and_the_save_gets_the_next_one_on_the_site(
+    login, db, four_neighbors, monkeypatch
+):
+    first = three_neighbors(db)[0]
+    owner = login("editor")
+    assert (
+        owner.post(
+            "/api/editor/blueprints/me", json={"handle": "mochi", "name": "Other"}
+        ).status_code
+        == 200
+    )
+    member = login("member")
+    in_game(member, "Mochi")
+    clash_once(monkeypatch, "mochi")
+    made = member.post("/api/editor/blueprints/me/neighbors", json={"neighbors": [first]})
+    assert made.status_code == 200, made.text
+    assert made.json()["profile"]["handle"] == "mochi2"
+
+
+def test_a_handle_clash_on_the_bot_route_keeps_the_saved_profile(
+    login, make_bot, db, four_neighbors, monkeypatch
+):
+    first = three_neighbors(db)[0]
+    owner = login("editor")
+    owner.post("/api/editor/blueprints/me", json={"handle": "mochi", "name": "Other"})
+    login("member")
+    bot = make_bot(name="mobai", scopes=(SCOPE_PROFILE,))
+    clash_once(monkeypatch, "mochi")
+    saved = bot.post(
+        URL.format(id="id-member"),
+        json={
+            "username": "member",
+            "player": {"name": "Mochi"},
+            "planetName": "Clover",
+            "friends": [first],
+        },
+    )
+    assert saved.status_code == 200, saved.text
+    body = saved.json()
+    assert "friendsRefused" not in body and body["planetName"] == "Clover"
+    assert body["player"]["name"] == "Mochi"
+    db.expire_all()
+    creator = creator_of(db, "id-member")
+    assert (creator.handle, creator.neighbors) == ("mochi2", [first])
+
+
+def test_derived_handles_always_pass_the_handle_rules(login, db, four_neighbors):
+    from app.services.blueprint_social import HANDLE
+
+    first = three_neighbors(db)[0]
+    long_name = "abcdefghijklmnopqrstuvwx"
+    separator_name = "abcdefghijklmnop_-xyz"
+    seen = []
+    for who, name in (
+        ("member", long_name),
+        ("editor", long_name),
+        ("admin", separator_name),
+    ):
+        member = login(who)
+        in_game(member, name)
+        made = member.post("/api/editor/blueprints/me/neighbors", json={"neighbors": [first]})
+        assert made.status_code == 200, made.text
+        seen.append(made.json()["profile"]["handle"])
+    assert seen == ["abcdefghijklmnopq", "abcdefghijklmnopq2", "abcdefghijklmnop"]
+    for handle in seen:
+        assert HANDLE.fullmatch(handle) and handle[-1].isalnum()
+    assert (
+        login("member")
+        .post("/api/editor/blueprints/me", json={"handle": seen[0], "name": "Same"})
+        .status_code
+        == 200
+    )
+
+
+def test_a_long_planet_name_is_cut_to_the_creator_limit(login, make_bot, db, four_neighbors):
+    first = three_neighbors(db)[0]
+    member = login("member")
+    in_game(member, "Abcdefghij" * 2 + "Klmn", "Planet" * 6)
+    made = member.post("/api/editor/blueprints/me/neighbors", json={"neighbors": [first]})
+    assert made.status_code == 200, made.text
+    profile = made.json()["profile"]
+    assert profile["name"] == "Abcdefghij" * 2 + "Klmn"
+    assert profile["planetName"] == "Planet" * 3 + "Pl"
+    bot = make_bot(name="mobai", scopes=(SCOPE_PROFILE,))
+    login("editor")
+    saved = bot.post(
+        URL.format(id="id-editor"),
+        json={
+            "username": "x",
+            "player": {"name": "Zyxwvutsrq"},
+            "planetName": "Moon" * 10,
+            "friends": [first],
+        },
+    )
+    assert saved.status_code == 200 and "friendsRefused" not in saved.json(), saved.text
+    db.expire_all()
+    creator = creator_of(db, "id-editor")
+    assert creator.name == "Zyxwvutsrq" and creator.planet_name == "Moon" * 5

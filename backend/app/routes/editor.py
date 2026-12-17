@@ -165,9 +165,12 @@ def discord_player(
 @router.post(
     "/players/discord/{discord_id}",
     description="Save the in-game details of one Discord user, making their account when needed. "
-    "An optional friends list of up to 3 neighbor keys sets their best friends, replacing the "
-    "list (empty clears it, leaving it out keeps it); an account with no MiniCorner profile "
-    "answers friendsRefused no-creator-profile and no profile is made. "
+    "An optional friends list of up to 3 public neighbor keys sets their best friends, replacing "
+    "the list (empty clears it, leaving it out keeps it). An account with no MiniCorner profile "
+    "gets one made from its saved in-game name; with no in-game name the details are still "
+    "saved and the answer carries friendsRefused no-in-game-name. A friends list that is not "
+    "valid answers 422 and nothing in the request is saved, so send the details again without "
+    "friends. "
     "Only API keys with the profile:write scope may save.",
 )
 def save_discord_player(

@@ -267,7 +267,7 @@ def test_neighbors_are_set_apart_from_the_rest(login, anon, wardrobe):
     ]
 
 
-def test_neighbors_need_a_profile_and_make_none(login, db, wardrobe):
+def test_neighbors_without_an_in_game_name_are_refused_and_make_no_profile(login, db, wardrobe):
     member = login("member")
     refused = member.post(f"{BASE}/me/neighbors", json={"neighbors": ["neighbor.mochi"]})
     assert refused.status_code == 422
@@ -280,9 +280,8 @@ def test_neighbors_need_a_profile_and_make_none(login, db, wardrobe):
     [
         ["neighbor.unknown"],
         ["clothing.x"],
-        ["neighbor.mochi"] * 2 + [f"neighbor.n{n}" for n in range(3)],
     ],
 )
-def test_neighbors_refuse_unknown_and_too_many(login, wardrobe, neighbors):
+def test_neighbors_refuse_unknown_and_non_neighbors(login, wardrobe, neighbors):
     member = login("member")
     assert member.post(f"{BASE}/me/neighbors", json={"neighbors": neighbors}).status_code == 422

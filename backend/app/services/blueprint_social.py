@@ -7,8 +7,10 @@ from typing import Any
 
 from sqlalchemy import delete, func, select, update
 from sqlalchemy.dialects.postgresql import insert
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from app import plaintext
 from app.models import (
     Blueprint,
     BlueprintCollection,
@@ -151,6 +153,10 @@ def checked_neighbors(session: Session, neighbors: Any) -> list[str]:
 
 NEEDS_IN_GAME_NAME = "no-in-game-name"
 GENERATED_HANDLE_PREFIX = "player"
+HANDLE_MAX = 20
+SUFFIX_LIMIT = 1000
+STEM_MAX = HANDLE_MAX - len(str(SUFFIX_LIMIT - 1))
+HANDLE_ATTEMPTS = 5
 
 
 class NeedsInGameName(Invalid):
@@ -158,14 +164,16 @@ class NeedsInGameName(Invalid):
 
 
 def _handle_stem(name: str) -> str:
-    stem = re.sub(r"[^a-z0-9_-]", "", name.lower()).lstrip("_-")[:16]
+    stem = re.sub(r"[^a-z0-9_-]", "", name.lower()).lstrip("_-")[:STEM_MAX].strip("_-")
     return stem if len(stem) >= 3 and stem not in RESERVED_HANDLES else ""
 
 
-def _free_handle(session: Session, name: str) -> str:
+def _free_handle(session: Session, name: str, avoid: set[str]) -> str:
     def taken(handle: str) -> bool:
-        return handle in RESERVED_HANDLES or (
-            session.scalar(
+        return (
+            handle in RESERVED_HANDLES
+            or handle in avoid
+            or session.scalar(
                 select(BlueprintCreator.user_id).where(BlueprintCreator.handle == handle)
             )
             is not None
@@ -174,7 +182,7 @@ def _free_handle(session: Session, name: str) -> str:
     stem = _handle_stem(name)
     if stem and not taken(stem):
         return stem
-    for number in range(2, 1000) if stem else ():
+    for number in range(2, SUFFIX_LIMIT) if stem else ():
         candidate = f"{stem}{number}"
         if not taken(candidate):
             return candidate
@@ -182,6 +190,14 @@ def _free_handle(session: Session, name: str) -> str:
         candidate = f"{GENERATED_HANDLE_PREFIX}{secrets.randbelow(900000) + 100000}"
         if not taken(candidate):
             return candidate
+
+
+def _fitted(value: Any, limit: int, label: str) -> str:
+    text = plaintext.tidy(value if isinstance(value, str) else "")[:limit].rstrip()
+    try:
+        return clean_text(text, limit, label)
+    except Invalid:
+        return ""
 
 
 def creator_from_game_profile(session: Session, actor: Actor) -> BlueprintCreator:
@@ -192,24 +208,35 @@ def creator_from_game_profile(session: Session, actor: Actor) -> BlueprintCreato
     user = session.get(User, actor.user_id)
     saved = ((user.planet if user else None) or {}).get("player")
     saved = saved if isinstance(saved, dict) else {}
-    name = clean_text(saved.get("name") or "", NAME_MAX, "name")
+    name = _fitted(saved.get("name"), NAME_MAX, "name")
     if not name:
         raise NeedsInGameName("Save your in-game name first, then pick your best friends.")
-    planet = ((user.planet if user else None) or {}).get("name") or ""
+    planet = _fitted(((user.planet if user else None) or {}).get("name"), PLANET_MAX, "planet name")
     server = saved.get("server") or ""
-    creator = BlueprintCreator(
-        user_id=actor.user_id,
-        handle=_free_handle(session, name),
-        name=name,
-        bio="",
-        wearing=[],
-        server=server if server in SERVERS else "",
-        planet_name=clean_text(planet, PLANET_MAX, "planet name"),
-        neighbors=[],
-    )
-    session.add(creator)
-    session.flush()
-    return creator
+    tried: set[str] = set()
+    for _ in range(HANDLE_ATTEMPTS):
+        handle = _free_handle(session, name, tried)
+        creator = BlueprintCreator(
+            user_id=actor.user_id,
+            handle=handle,
+            name=name,
+            bio="",
+            wearing=[],
+            server=server if server in SERVERS else "",
+            planet_name=planet,
+            neighbors=[],
+        )
+        try:
+            with session.begin_nested():
+                session.add(creator)
+                session.flush()
+        except IntegrityError:
+            if (existing := session.get(BlueprintCreator, actor.user_id)) is not None:
+                return existing
+            tried.add(handle)
+            continue
+        return creator
+    raise Invalid("That name is busy right now. Try again in a moment.")
 
 
 def set_neighbors(session: Session, actor: Actor, neighbors: Any) -> dict[str, Any]:
