@@ -236,6 +236,12 @@ export function MarketPictureSheet({
               </div>
 
               {phase !== "rows" && (
+                <Notice>
+                  {p("boardTip")}
+                  <span className="mt-0.5 block font-normal">{p("boardTipDetail")}</span>
+                </Notice>
+              )}
+              {phase !== "rows" && (
                 <label
                   {...handlers}
                   className={cn(
@@ -271,6 +277,7 @@ export function MarketPictureSheet({
               {phase === "rows" && (
                 <div className="flex flex-col gap-2">
                   <p className="text-small font-bold">{p("found")}</p>
+                  <Notice>{p("mistakes")}</Notice>
                   <ul className="flex flex-col gap-2">
                     {rows.map((row, at) => {
                       const crop = rowCrop(row);

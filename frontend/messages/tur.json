@@ -2926,6 +2926,11 @@
         "emptyLead": "Yukarıya oyun içi adını ve Yıldız Kodunu ekle, pasaportun burada görünsün.",
         "emptyAction": "Pasaportumu yap"
       }
+    },
+    "picture": {
+      "boardTip": "Oyunda pazar panon görünecek şekilde bir ekran görüntüsü al.",
+      "boardTipDetail": "Organik Pazar tezgâhının önünde dur; fiyat panosu net görünsün ve önünü hiçbir şey kapatmasın.",
+      "mistakes": "Tarama bazen bir fiyatı yanlış okur. Paylaşmadan önce sayıları kontrol et ve elle düzelt."
     }
   },
   "starseaCall": {

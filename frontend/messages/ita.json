@@ -2926,6 +2926,11 @@
         "emptyLead": "Aggiungi qui sopra il nome nel gioco e il Codice stellare, e il tuo passaporto comparirà qui.",
         "emptyAction": "Crea il mio passaporto"
       }
+    },
+    "picture": {
+      "boardTip": "Fai uno screenshot nel gioco con la bacheca del mercato ben visibile.",
+      "boardTipDetail": "Mettiti davanti alla bancarella del Mercato giornaliero, così la lavagna dei prezzi è nitida e nulla la copre.",
+      "mistakes": "La scansione a volte sbaglia un prezzo. Controlla i numeri e correggili a mano prima di pubblicare."
     }
   },
   "starseaCall": {

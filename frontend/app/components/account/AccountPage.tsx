@@ -114,13 +114,18 @@ function Profile({
       <p className="mb-6 max-w-[44rem] rounded-ctl bg-note px-3.5 py-2.5 text-small font-bold">
         {t("savedAccount")}
       </p>
-      <PlayerForm />
+      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:items-start lg:gap-10">
+        <PlayerForm />
+        <div
+          id="character"
+          className="mt-8 scroll-mt-24 border-t-4 border-dotted border-line pt-7 lg:mt-0 lg:border-t-0 lg:pt-0"
+        >
+          <MyCharacterPanel />
+        </div>
+      </div>
       <PassportPanel />
       <div id="planet" className="mt-8 scroll-mt-24 border-t-4 border-dotted border-line pt-7">
         <MyPlanetPanel neighbors={neighbors} planets={planets} />
-      </div>
-      <div id="character" className="mt-8 scroll-mt-24 border-t-4 border-dotted border-line pt-7">
-        <MyCharacterPanel />
       </div>
     </div>
   );

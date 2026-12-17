@@ -2926,6 +2926,11 @@
         "emptyLead": "Ajoute ci-dessus ton nom en jeu et ton code stellaire, et ton passeport apparaîtra ici.",
         "emptyAction": "Créer mon passeport"
       }
+    },
+    "picture": {
+      "boardTip": "Fais une capture d'écran dans le jeu avec ton tableau du marché bien visible.",
+      "boardTipDetail": "Place-toi devant l'étal de la bourse verte pour que le tableau des prix soit net et que rien ne le cache.",
+      "mistakes": "La lecture se trompe parfois sur un prix. Vérifie les chiffres et corrige-les à la main avant de publier."
     }
   },
   "starseaCall": {

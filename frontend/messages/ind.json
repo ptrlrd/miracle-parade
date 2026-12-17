@@ -2926,6 +2926,11 @@
         "emptyLead": "Isi nama dalam game dan Star Code di atas, lalu paspormu muncul di sini.",
         "emptyAction": "Buat pasporku"
       }
+    },
+    "picture": {
+      "boardTip": "Ambil tangkapan layar di dalam game dengan papan pasarmu terlihat.",
+      "boardTipDetail": "Berdirilah di depan lapak Greenmarket agar papan harga terlihat jelas dan tidak ada yang menutupinya.",
+      "mistakes": "Hasil pindai kadang salah membaca harga. Periksa angkanya dan perbaiki secara manual sebelum memposting."
     }
   },
   "starseaCall": {
