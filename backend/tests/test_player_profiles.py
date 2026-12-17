@@ -1,5 +1,7 @@
 import pytest
+from sqlalchemy import func, select
 
+from app.models import BlueprintCreator
 from app.services.importer import import_data
 from tests.test_blueprint_outfits import HAT, SCARF, worn
 from tests.test_blueprint_social import profile
@@ -265,13 +267,12 @@ def test_neighbors_are_set_apart_from_the_rest(login, anon, wardrobe):
     ]
 
 
-def test_neighbors_create_a_profile_when_there_is_none(login, wardrobe):
+def test_neighbors_need_a_profile_and_make_none(login, db, wardrobe):
     member = login("member")
-    saved = member.post(f"{BASE}/me/neighbors", json={"neighbors": ["neighbor.mochi"]})
-    assert saved.status_code == 200, saved.text
-    made = saved.json()["profile"]
-    assert made["neighbors"] == ["neighbor.mochi"] and made["handle"] and made["name"]
-    assert member.get(f"{BASE}/me").json()["profile"]["handle"] == made["handle"]
+    refused = member.post(f"{BASE}/me/neighbors", json={"neighbors": ["neighbor.mochi"]})
+    assert refused.status_code == 422
+    assert member.get(f"{BASE}/me").json()["profile"] is None
+    assert db.scalar(select(func.count()).select_from(BlueprintCreator)) == 0
 
 
 @pytest.mark.parametrize(

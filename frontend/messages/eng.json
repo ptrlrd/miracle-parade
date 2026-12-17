@@ -3308,6 +3308,8 @@
           "title": "Best friends (up to 3 neighbors)",
           "hint": "These are the small portraits in the Best friends row. They are the same Closest Neighbors as on your MiniCorner profile, so changing them here changes them there.",
           "find": "Find a best friend",
+          "needProfile": "Best friends are chosen on your MiniCorner profile. Make one there and they will show up on your passport.",
+          "makeProfile": "Make your MiniCorner profile",
           "saving": "Saving...",
           "failed": "Could not save your best friends. Try again."
         }
