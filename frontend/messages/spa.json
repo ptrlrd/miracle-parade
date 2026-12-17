@@ -2201,7 +2201,49 @@
       "q3": "¿Cómo comparto un estilo?",
       "a3": "Pulsa Compartir para crear una tarjeta con tu estilo, su nombre y sus prendas. Copia la imagen o el enlace, o publícala directamente en X, Facebook, Reddit o Bluesky. El enlace abre para cualquiera el mismo atuendo, con los mismos colores y la misma pose."
     },
-    "badLink": "Parte de ese enlace no está en el estudio, así que se omitió."
+    "badLink": "Parte de ese enlace no está en el estudio, así que se omitió.",
+    "scan": {
+      "title": "Escanear mi look",
+      "howTitle": "Cómo escanear",
+      "step1": "En el juego, abre la app My Look (la pantalla Dress Up).",
+      "step2": "Ve a la pestaña Conjuntos y haz una captura de pantalla.",
+      "step3": "Para el pelo, los ojos, las cejas y el tono de piel, abre cada pestaña de Apariencia y haz una captura de cada una.",
+      "step4": "Añade hasta {max} capturas abajo y pulsa Escanear.",
+      "accuracy": "Una captura de cada pestaña da resultados exactos. Una sola captura de Conjuntos con una mezcla personalizada es solo una estimación.",
+      "fallback": "Cualquier otra captura de tu personaje también sirve, pero es menos precisa.",
+      "privacy": "Tus capturas se leen una vez y no se guardan. La esquina con tu ID de jugador nunca se lee.",
+      "hint": "Elige, suelta o pega capturas. Tu personaje no cambia hasta que pulses Aplicar.",
+      "choose": "Añadir capturas",
+      "pictures": "{count} de {max} capturas",
+      "remove": "Quitar la captura {number}",
+      "scan": "Escanear ({count})",
+      "scanning": "Escaneando...",
+      "wait": "Leyendo tus capturas. Puede tardar hasta un minuto.",
+      "nothing": "No se reconoció nada. Prueba con la pantalla Dress Up, una pestaña cada vez.",
+      "found": "{count, plural, one {Se encontró # elemento. Revísalo antes de aplicar.} other {Se encontraron # elementos. Revísalos antes de aplicar.}}",
+      "howName": "Leído del nombre",
+      "howNameClose": "Leído del nombre, ortografía no exacta",
+      "howIcon": "Reconocido por el icono resaltado",
+      "howVisual": "Mejor coincidencia visual, revísala",
+      "howColor": "Color aproximado",
+      "skinTone": "Tono de piel",
+      "outfitSet": "Conjunto: {name}",
+      "pickByHand": "No encontrado en la wiki: {name}. Elígelo a mano.",
+      "keeps": "Los espacios no escaneados se quedan como están.",
+      "apply": "Aplicar",
+      "startOver": "Empezar de nuevo",
+      "cancel": "Cancelar",
+      "worn": "{count, plural, one {Se aplicó # elemento escaneado} other {Se aplicaron # elementos escaneados}}",
+      "skinMissing": "El tono de piel {name} aún no está en el vestidor.",
+      "skippedCovered": "Tu pelo está oculto por un accesorio de cabeza, así que no se adivinó. Añade una captura de la pestaña Apariencia > Peinado.",
+      "skippedAppearance": "El pelo, los ojos y las cejas solo se leen desde sus pestañas de Apariencia. Añade una captura de cada una para incluirlos.",
+      "outerLayer": "Se lleva sobre la parte de arriba. El vestidor solo lleva una prenda superior a la vez: elige esta o la camisa.",
+      "alternatives": "Otras opciones",
+      "partialSet": "Solo {found} de {total} piezas de este conjunto están en el vestidor.",
+      "pictureOther": "La captura {number} no es la pantalla Dress Up, así que se leyó con menos precisión.",
+      "pictureSkipped": "La captura {number} se omitió para que los escaneos sean breves.",
+      "pictureFailed": "No se pudo leer la captura {number}."
+    }
   },
   "look": {
     "skin": "Tono de piel",
@@ -2926,6 +2968,11 @@
         "emptyLead": "Añade arriba tu nombre en el juego y tu código estelar, y tu pasaporte aparecerá aquí.",
         "emptyAction": "Crear mi pasaporte"
       }
+    },
+    "picture": {
+      "boardTip": "Haz una captura de pantalla en el juego con tu tablón del mercado a la vista.",
+      "boardTipDetail": "Colócate frente al puesto del mercado verde para que el tablón de precios se vea claro y nada lo tape.",
+      "mistakes": "El escaneo a veces se equivoca con un precio. Revisa los números y corrígelos a mano antes de publicar."
     }
   },
   "starseaCall": {

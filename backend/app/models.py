@@ -739,3 +739,26 @@ class StudioCard(Base):
     uploader_hash: Mapped[str] = mapped_column(Text, index=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     removed: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"))
+
+
+class ScanEvent(Base):
+    __tablename__ = "scan_events"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=_uuid)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), index=True
+    )
+    source: Mapped[str] = mapped_column(Text)
+    signed_in: Mapped[bool] = mapped_column(Boolean, default=False)
+    pictures: Mapped[int] = mapped_column(Integer, default=0)
+    dress_up: Mapped[int] = mapped_column(Integer, default=0)
+    ordinary: Mapped[int] = mapped_column(Integer, default=0)
+    by_name: Mapped[int] = mapped_column(Integer, default=0)
+    by_icon: Mapped[int] = mapped_column(Integer, default=0)
+    by_visual: Mapped[int] = mapped_column(Integer, default=0)
+    found_nothing: Mapped[int] = mapped_column(Integer, default=0)
+    skipped_covered: Mapped[int] = mapped_column(Integer, default=0)
+    confidence: Mapped[float | None] = mapped_column(Float)
+    outcome: Mapped[str] = mapped_column(Text)
+    duration_ms: Mapped[int | None] = mapped_column(Integer)
+    changed: Mapped[int | None] = mapped_column(Integer)

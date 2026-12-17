@@ -2201,7 +2201,49 @@
       "q3": "Làm sao để chia sẻ diện mạo?",
       "a3": "Nhấn Chia sẻ để tạo thẻ hình ảnh có diện mạo, tên và các món đồ của bạn. Sao chép ảnh hoặc liên kết, hoặc đăng thẳng lên X, Facebook, Reddit hay Bluesky. Liên kết sẽ mở đúng bộ đồ, màu sắc và tư thế đó cho bất kỳ ai."
     },
-    "badLink": "Một phần của liên kết đó không có trong studio nên đã được bỏ qua."
+    "badLink": "Một phần của liên kết đó không có trong studio nên đã được bỏ qua.",
+    "scan": {
+      "title": "Quét diện mạo của tôi",
+      "howTitle": "Cách quét",
+      "step1": "Trong game, mở ứng dụng My Look (màn hình Dress Up).",
+      "step2": "Vào thẻ Trang phục rồi chụp màn hình.",
+      "step3": "Với tóc, mắt, lông mày và màu da, hãy mở từng thẻ Ngoại hình và chụp màn hình từng thẻ.",
+      "step4": "Thêm tối đa {max} ảnh chụp màn hình bên dưới, rồi nhấn Quét.",
+      "accuracy": "Ảnh chụp từng thẻ cho kết quả chính xác. Chỉ một ảnh thẻ Trang phục với bộ phối tự chọn thì chỉ là đoán.",
+      "fallback": "Ảnh chụp khác của nhân vật cũng dùng được nhưng kém chính xác hơn.",
+      "privacy": "Ảnh chụp của bạn chỉ được đọc một lần và không được lưu. Góc có ID người chơi không bao giờ được đọc.",
+      "hint": "Chọn, kéo thả hoặc dán ảnh chụp. Nhân vật không thay đổi cho đến khi bạn nhấn Áp dụng.",
+      "choose": "Thêm ảnh chụp",
+      "pictures": "{count}/{max} ảnh chụp",
+      "remove": "Xóa ảnh chụp {number}",
+      "scan": "Quét ({count})",
+      "scanning": "Đang quét...",
+      "wait": "Đang đọc ảnh chụp của bạn. Có thể mất tới một phút.",
+      "nothing": "Không nhận ra gì cả. Hãy thử màn hình Dress Up, từng thẻ một.",
+      "found": "Tìm thấy {count} mục. Hãy kiểm tra trước khi áp dụng.",
+      "howName": "Đọc từ tên",
+      "howNameClose": "Đọc từ tên, chính tả chưa khớp hoàn toàn",
+      "howIcon": "Nhận ra từ biểu tượng được tô sáng",
+      "howVisual": "Khớp hình ảnh tốt nhất, hãy kiểm tra",
+      "howColor": "Màu gần đúng",
+      "skinTone": "Màu da",
+      "outfitSet": "Bộ trang phục: {name}",
+      "pickByHand": "Không tìm thấy trên wiki: {name}. Hãy chọn thủ công.",
+      "keeps": "Các ô không được quét sẽ giữ nguyên.",
+      "apply": "Áp dụng",
+      "startOver": "Bắt đầu lại",
+      "cancel": "Hủy",
+      "worn": "Đã áp dụng {count} mục đã quét",
+      "skinMissing": "Màu da {name} chưa có trong tủ đồ.",
+      "skippedCovered": "Tóc của bạn bị phụ kiện đội đầu che nên không được đoán. Hãy thêm ảnh chụp thẻ Ngoại hình > Kiểu tóc.",
+      "skippedAppearance": "Tóc, mắt và lông mày chỉ được đọc từ thẻ Ngoại hình của từng thứ. Hãy thêm ảnh chụp của mỗi thẻ để đưa vào.",
+      "outerLayer": "Mặc bên ngoài áo trong. Tủ đồ chỉ mặc một áo mỗi lần, hãy chọn cái này hoặc áo sơ mi.",
+      "alternatives": "Gợi ý khác",
+      "partialSet": "Bộ này chỉ có {found} trên {total} món trong tủ đồ.",
+      "pictureOther": "Ảnh chụp {number} không phải màn hình Dress Up nên được đọc kém chính xác hơn.",
+      "pictureSkipped": "Ảnh chụp {number} đã bị bỏ qua để giữ cho lần quét ngắn.",
+      "pictureFailed": "Không thể đọc ảnh chụp {number}."
+    }
   },
   "look": {
     "skin": "Màu Da",
@@ -2926,6 +2968,11 @@
         "emptyLead": "Thêm tên trong game và Mã Trời Sao ở trên, hộ chiếu của bạn sẽ hiện ở đây.",
         "emptyAction": "Làm hộ chiếu của tôi"
       }
+    },
+    "picture": {
+      "boardTip": "Chụp ảnh màn hình trong game sao cho thấy rõ bảng chợ của bạn.",
+      "boardTipDetail": "Hãy đứng trước quầy Chợ Xanh để bảng giá hiện rõ và không có gì che khuất.",
+      "mistakes": "Đôi khi việc quét đọc sai giá. Hãy kiểm tra các con số và sửa bằng tay trước khi đăng."
     }
   },
   "starseaCall": {

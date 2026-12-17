@@ -2201,7 +2201,49 @@
       "q3": "Comment partager une tenue ?",
       "a3": "Appuie sur Partager pour créer une carte illustrée avec ta tenue, son nom et ses pièces. Copie l'image ou le lien, ou publie-la directement sur X, Facebook, Reddit ou Bluesky. Le lien ouvre la même tenue, avec les mêmes couleurs et la même pose, pour tout le monde."
     },
-    "badLink": "Une partie de ce lien n'existe pas dans le studio, elle a donc été ignorée."
+    "badLink": "Une partie de ce lien n'existe pas dans le studio, elle a donc été ignorée.",
+    "scan": {
+      "title": "Scanner mon look",
+      "howTitle": "Comment scanner",
+      "step1": "Dans le jeu, ouvrez l'application My Look (l'écran Dress Up).",
+      "step2": "Allez dans l'onglet Tenues et faites une capture d'écran.",
+      "step3": "Pour les cheveux, les yeux, les sourcils et le teint, ouvrez chaque onglet Apparence et faites une capture de chacun.",
+      "step4": "Ajoutez jusqu'à {max} captures ci-dessous, puis appuyez sur Scanner.",
+      "accuracy": "Une capture de chaque onglet donne des résultats exacts. Une seule capture de l'onglet Tenues avec un mélange personnalisé n'est qu'une estimation.",
+      "fallback": "Toute autre capture de votre personnage fonctionne aussi, mais elle est moins précise.",
+      "privacy": "Vos captures sont lues une seule fois et ne sont pas conservées. Le coin avec votre identifiant de joueur n'est jamais lu.",
+      "hint": "Choisissez, déposez ou collez des captures. Rien ne change sur votre personnage tant que vous n'appuyez pas sur Appliquer.",
+      "choose": "Ajouter des captures",
+      "pictures": "{count} sur {max} captures",
+      "remove": "Retirer la capture {number}",
+      "scan": "Scanner ({count})",
+      "scanning": "Analyse en cours...",
+      "wait": "Lecture de vos captures. Cela peut prendre jusqu'à une minute.",
+      "nothing": "Rien n'a été reconnu. Essayez l'écran Dress Up, un onglet à la fois.",
+      "found": "{count, plural, one {# élément trouvé. Vérifiez-le avant d'appliquer.} other {# éléments trouvés. Vérifiez-les avant d'appliquer.}}",
+      "howName": "Lu d'après le nom",
+      "howNameClose": "Lu d'après le nom, orthographe approximative",
+      "howIcon": "Reconnu d'après l'icône en surbrillance",
+      "howVisual": "Meilleure correspondance visuelle, à vérifier",
+      "howColor": "Couleur approximative",
+      "skinTone": "Teint",
+      "outfitSet": "Ensemble : {name}",
+      "pickByHand": "Introuvable sur le wiki : {name}. Choisissez-le à la main.",
+      "keeps": "Les emplacements non scannés restent inchangés.",
+      "apply": "Appliquer",
+      "startOver": "Recommencer",
+      "cancel": "Annuler",
+      "worn": "{count, plural, one {# élément scanné appliqué} other {# éléments scannés appliqués}}",
+      "skinMissing": "Le teint {name} n'est pas encore dans l'habilleur.",
+      "skippedCovered": "Vos cheveux sont cachés par un couvre-chef, ils n'ont donc pas été devinés. Ajoutez une capture de l'onglet Apparence > Coiffure.",
+      "skippedAppearance": "Les cheveux, les yeux et les sourcils ne sont lus que depuis leurs onglets Apparence. Ajoutez une capture de chacun pour les inclure.",
+      "outerLayer": "Porté par-dessus le haut. L'habilleur ne porte qu'un haut à la fois : choisissez celui-ci ou la chemise.",
+      "alternatives": "Autres suggestions",
+      "partialSet": "Seulement {found} pièces sur {total} de cet ensemble sont dans l'habilleur.",
+      "pictureOther": "La capture {number} n'est pas l'écran Dress Up, elle a donc été lue moins précisément.",
+      "pictureSkipped": "La capture {number} a été ignorée pour garder des scans courts.",
+      "pictureFailed": "La capture {number} n'a pas pu être lue."
+    }
   },
   "look": {
     "skin": "Couleur de peau",
@@ -2926,6 +2968,11 @@
         "emptyLead": "Ajoute ci-dessus ton nom en jeu et ton code stellaire, et ton passeport apparaîtra ici.",
         "emptyAction": "Créer mon passeport"
       }
+    },
+    "picture": {
+      "boardTip": "Fais une capture d'écran dans le jeu avec ton tableau du marché bien visible.",
+      "boardTipDetail": "Place-toi devant l'étal de la bourse verte pour que le tableau des prix soit net et que rien ne le cache.",
+      "mistakes": "La lecture se trompe parfois sur un prix. Vérifie les chiffres et corrige-les à la main avant de publier."
     }
   },
   "starseaCall": {

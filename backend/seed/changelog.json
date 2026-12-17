@@ -6,9 +6,23 @@
       {
         "date": "2026-12-17",
         "title": {
+          "eng": "Your account page now shows your character beside your in-game details"
+        },
+        "href": "/account#character"
+      },
+      {
+        "date": "2026-12-17",
+        "title": {
           "eng": "New Planet Passport page: make a shareable card with your Star Code, and find it in the top menu"
         },
         "href": "/tools/passport"
+      },
+      {
+        "date": "2026-12-17",
+        "title": {
+          "eng": "Scan my look now reads screenshots of the game's Dress Up screen, up to six at once: names are matched exactly in every language, and the highlighted icon is matched to the wiki when there is no name"
+        },
+        "href": "/tools/outfit-studio"
       },
       {
         "date": "2026-12-17",

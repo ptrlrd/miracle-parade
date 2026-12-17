@@ -2201,7 +2201,49 @@
       "q3": "怎样分享造型？",
       "a3": "点击“分享”即可生成一张包含造型、名称和服饰的图片卡片。你可以复制图片或链接，也可以直接发布到 X、Facebook、Reddit 或 Bluesky。任何人打开链接都会看到同样的服饰、颜色和姿势。"
     },
-    "badLink": "链接中有部分内容不在工作室里，已略过。"
+    "badLink": "链接中有部分内容不在工作室里，已略过。",
+    "scan": {
+      "title": "扫描我的造型",
+      "howTitle": "如何扫描",
+      "step1": "在游戏中打开 My Look 应用（Dress Up 界面）。",
+      "step2": "进入“套装”标签页并截图。",
+      "step3": "头发、眼睛、眉毛和肤色，请打开“外观”下的每个标签页，分别截图。",
+      "step4": "在下方最多添加 {max} 张截图，然后点击“扫描”。",
+      "accuracy": "每个标签页各一张截图可得到准确结果。只用一张自定义搭配的“套装”截图只是大致推测。",
+      "fallback": "角色的其他截图也可以，但准确度较低。",
+      "privacy": "你的截图只会被读取一次，不会被保存。带有玩家 ID 的角落不会被读取。",
+      "hint": "选择、拖入或粘贴截图。点击“应用”之前，角色不会有任何变化。",
+      "choose": "添加截图",
+      "pictures": "{count}/{max} 张截图",
+      "remove": "移除截图 {number}",
+      "scan": "扫描（{count}）",
+      "scanning": "正在扫描...",
+      "wait": "正在读取你的截图，最多可能需要一分钟。",
+      "nothing": "没有识别到任何内容。请试试 Dress Up 界面，一次一个标签页。",
+      "found": "找到 {count} 项。应用前请先检查。",
+      "howName": "根据名称读取",
+      "howNameClose": "根据名称读取，拼写不完全一致",
+      "howIcon": "根据高亮图标识别",
+      "howVisual": "最佳视觉匹配，请检查",
+      "howColor": "近似颜色",
+      "skinTone": "肤色",
+      "outfitSet": "套装：{name}",
+      "pickByHand": "在百科中未找到：{name}。请手动选择。",
+      "keeps": "未扫描的部位保持不变。",
+      "apply": "应用",
+      "startOver": "重新开始",
+      "cancel": "取消",
+      "worn": "已应用 {count} 项扫描结果",
+      "skinMissing": "肤色 {name} 暂未收录到换装器中。",
+      "skippedCovered": "头发被头饰遮住了，所以没有猜测。请添加“外观 > 发型”标签页的截图。",
+      "skippedAppearance": "头发、眼睛和眉毛只能从各自的“外观”标签页读取。请为每一项添加截图。",
+      "outerLayer": "穿在上衣外面。换装器一次只能穿一件上衣，请选择这件或衬衫。",
+      "alternatives": "其他候选",
+      "partialSet": "此套装在换装器中只有 {found}/{total} 件。",
+      "pictureOther": "截图 {number} 不是 Dress Up 界面，因此识别精度较低。",
+      "pictureSkipped": "为了控制扫描时长，已跳过截图 {number}。",
+      "pictureFailed": "无法读取截图 {number}。"
+    }
   },
   "look": {
     "skin": "肤色",
@@ -2926,6 +2968,11 @@
         "emptyLead": "先在上方填写游戏内名字和星空码，护照就会出现在这里。",
         "emptyAction": "制作我的护照"
       }
+    },
+    "picture": {
+      "boardTip": "在游戏中截一张图，并让行情板出现在画面里。",
+      "boardTipDetail": "站在菜市摊位前，让价格板清晰可见，不要有东西挡住。",
+      "mistakes": "识别有时会把价格读错。发布前请核对数字，并手动修正。"
     }
   },
   "starseaCall": {
