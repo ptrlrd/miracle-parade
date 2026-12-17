@@ -1,6 +1,6 @@
 "use client";
 
-import { Bookmark, Redo2, RotateCcw, Shuffle, Undo2 } from "lucide-react";
+import { Bookmark, Redo2, RotateCcw, ScanSearch, Shuffle, Undo2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/cn";
 import { ActionPicker } from "./ActionPicker";
@@ -78,6 +78,15 @@ export function StudioToolbar({
         className={stageButton()}
       >
         <RotateCcw aria-hidden className={ICON} strokeWidth={ICON_STROKE} />
+      </button>
+      <button
+        type="button"
+        aria-label={t("scan")}
+        title={t("scan")}
+        onClick={() => openDialog({ name: "scan" })}
+        className={stageButton()}
+      >
+        <ScanSearch aria-hidden className={ICON} strokeWidth={ICON_STROKE} />
       </button>
       <button
         type="button"

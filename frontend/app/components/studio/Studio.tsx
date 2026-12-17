@@ -10,6 +10,7 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
+import dynamic from "next/dynamic";
 import { Bookmark, Check, Share2, Shirt, Undo } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useCharacterActions } from "@/app/components/character/actions-store";
@@ -74,6 +75,8 @@ import { NoticeChip, SpokenRegion, StudioVoice } from "./studio-voice";
 import { ViewControls } from "./ViewControls";
 import { WardrobePanel } from "./WardrobePanel";
 import { WearingSheet } from "./WearingSheet";
+
+const ScanLookDialog = dynamic(() => import("./ScanLookDialog"), { ssr: false });
 
 const WEAR_EVENT = "mp-wear-change";
 const REDUCED = "(prefers-reduced-motion: reduce)";
@@ -536,6 +539,7 @@ function StudioApp({
           }}
         />
       )}
+      {dialog?.name === "scan" && <ScanLookDialog onClose={close} />}
       {dialog?.name === "saved" && <SavedLooksDialog looks={savedLooks} onLoad={loadSaved} onClose={close} />}
       {dialog?.name === "share" && (
         <ShareDialog

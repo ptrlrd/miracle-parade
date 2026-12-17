@@ -2241,6 +2241,30 @@
     "piecesMissing": "{count, plural, one {# piece could not be loaded} other {# pieces could not be loaded}}"
   },
   "studio": {
+    "scan": {
+      "title": "Scan a screenshot",
+      "hint": "Pick, drop or paste a screenshot of your character. We find the clothing and you choose what to wear. Nothing changes until you press Wear these.",
+      "choose": "Choose a screenshot",
+      "scanning": "Scanning...",
+      "wait": "Reading your screenshot. This can take up to a minute.",
+      "signIn": "Sign in to scan a screenshot of your character.",
+      "signInButton": "Sign in",
+      "notPicture": "That file is not a picture.",
+      "tooBig": "That picture is too big to scan.",
+      "off": "Scanning is not available right now. Pick pieces by hand instead.",
+      "slow": "Too many scans at once. Try again in a minute.",
+      "unreadable": "That picture could not be read. Try a clearer screenshot of your character.",
+      "failed": "The screenshot could not be scanned. Try again or pick pieces by hand.",
+      "nothing": "No clothing was recognized. Try a clearer screenshot.",
+      "found": "{count, plural, one {Found # piece. Guesses from a picture can be wrong, so check each one.} other {Found # pieces. Guesses from a picture can be wrong, so check each one.}}",
+      "check": "check this",
+      "noModel": "no 3D model",
+      "unmatched": "Not recognized: {names}.",
+      "replaces": "One piece per slot. If two checked pieces share a slot, the lower one is worn.",
+      "wear": "Wear these",
+      "cancel": "Cancel",
+      "worn": "{count, plural, one {Now wearing # scanned piece} other {Now wearing # scanned pieces}}"
+    },
     "title": "Outfit studio",
     "pageTitle": "Outfit studio: dress up your character in 3D",
     "lead": "Dress up a character in 3D with every outfit set and piece of clothing on the wiki, strike a pose, then save the look or share it as a picture.",
@@ -2362,6 +2386,7 @@
       "undo": "Undo",
       "redo": "Redo",
       "reset": "Reset outfit",
+      "scan": "Scan a screenshot",
       "saved": "{count, plural, =0 {Saved looks} one {# saved look} other {# saved looks}}"
     },
     "actions": {

@@ -6,6 +6,13 @@
       {
         "date": "2026-12-17",
         "title": {
+          "eng": "The Outfit studio can now scan a screenshot of your character and dress the 3D character in the clothing it finds"
+        },
+        "href": "/tools/outfit-studio"
+      },
+      {
+        "date": "2026-12-17",
+        "title": {
           "eng": "Best friends now sit in the About you in the game form, and your first best friend is the big picture on your Planet Passport"
         },
         "href": "/account"
