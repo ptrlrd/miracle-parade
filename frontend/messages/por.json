@@ -33,7 +33,7 @@
     "showFewer": "Mostrar menos",
     "birthdayToday": "Hoje",
     "nextBirthday": "O próximo",
-    "pageTitle": "Calendário de Petit Planet: eventos, aniversários, estações e contagens regressivas"
+    "pageTitle": "Event Center de Petit Planet: eventos, aniversários, estações e contagens regressivas"
   },
   "planet": {
     "setMine": "Este é o meu planeta",
@@ -167,11 +167,11 @@
   },
   "nav": {
     "news": "Notícias",
-    "calendar": "Calendário",
+    "calendar": "Event Center",
     "home": "Início",
     "neighbors": "Vizinhos",
     "npcs": "NPCs",
-    "gallery": "Omnigaleria",
+    "gallery": "Omnidex",
     "furniture": "Móveis",
     "furniture-sets": "Conjuntos de móveis",
     "clothing": "Roupas",
@@ -188,7 +188,7 @@
     "systems": "Sistemas",
     "data": "Dados",
     "images": "Imagens",
-    "guides": "Guias",
+    "guides": "Life Guide",
     "tools": "Ferramentas",
     "changelog": "Histórico de mudanças",
     "search": "Buscar",
@@ -204,7 +204,7 @@
       "community": "Comunidade"
     },
     "tab": {
-      "gallery": "Galeria"
+      "gallery": "Omnidex"
     }
   },
   "kinds": {
@@ -249,6 +249,9 @@
     "fish": "Peixe",
     "bug": "Inseto",
     "critter": "Animal"
+  },
+  "omnidexType": {
+    "dish": "Prato"
   },
   "season": {
     "spring": "Primavera",
@@ -555,7 +558,6 @@
     "tileBlurb": {
       "neighbors": "presentes, aniversários",
       "npcs": "Bazar, histórias",
-      "gallery": "peixes, insetos, plantações",
       "furniture": "conjuntos, tamanhos",
       "clothing": "partes de cima, chapéus, sapatos",
       "recipes": "materiais",
@@ -575,7 +577,8 @@
       "islets": "criaturas, especialidades",
       "furniture-sets": "todas as peças de um conjunto",
       "outfit-sets": "todas as peças de um visual",
-      "images": "Emojis, figurinhas, todos os ícones"
+      "images": "Emojis, figurinhas, todos os ícones",
+      "gallery": "peixes, insetos, plantações, pratos"
     },
     "neighborsAll": "Todos os {count} vizinhos",
     "npcsAll": "Todos os {count} NPCs",
@@ -673,9 +676,7 @@
         "searchPlaceholder": "Buscar NPCs"
       },
       "gallery": {
-        "noun": "entradas",
-        "intro": "Todos os peixes, insetos, animais, plantações e itens de coleta: onde e quando encontrar cada um e por quanto se vende.",
-        "searchPlaceholder": "Buscar na galeria"
+        "noun": "entradas"
       },
       "furniture": {
         "noun": "móveis",
@@ -783,7 +784,8 @@
       "cost": "Custa",
       "pieceCount": "Peças",
       "pieceList": "Peças do conjunto",
-      "countsAs": "Conta como"
+      "countsAs": "Conta como",
+      "dishType": "Tipo de prato"
     },
     "showMore": "Mostrar mais (faltam {count})",
     "metaTitles": {
@@ -950,7 +952,7 @@
     "view3d": "Ver em 3D",
     "viewPicture": "Voltar à imagem",
     "tryOn": "Experimentar",
-    "openStudio": "Abrir no estúdio de roupas",
+    "openStudio": "Abrir no My Look",
     "countsAs": "Conta como",
     "taste": "Sabor",
     "tastes": {
@@ -1303,7 +1305,7 @@
       "body": "Peça a um administrador no servidor do Miracle Parade no Discord e sua conta será apagada."
     },
     "friendCard": {
-      "title": "Mural de amigos",
+      "title": "Yoohoo",
       "body": "Um cartão de amigo guarda o que você escreve nele e fica público até expirar ou até você apagá-lo."
     },
     "codeBoard": {
@@ -1359,7 +1361,7 @@
         "body": "Lojas, conquistas, tamanhos e outras listas que você pode ordenar e pesquisar."
       },
       "guides": {
-        "title": "Guias",
+        "title": "Life Guide",
         "body": "Escritos por jogadores, para começar e para os detalhes mais finos."
       },
       "dailies": {
@@ -1367,7 +1369,7 @@
         "body": "Uma lista de tarefas que se limpa sozinha no reinício diário."
       },
       "calendar": {
-        "title": "Calendário",
+        "title": "Event Center",
         "body": "Eventos, contagens regressivas, aniversários, estações e períodos do mercado."
       },
       "news": {
@@ -1577,7 +1579,7 @@
         "body": "O que cada vizinho adora, curte e não curte."
       },
       "calendar": {
-        "title": "Calendário",
+        "title": "Event Center",
         "body": "Eventos, contagens regressivas, aniversários, estações e períodos do mercado."
       },
       "data": {
@@ -1602,7 +1604,7 @@
         "label": "Mapa interativo"
       },
       "studio": {
-        "title": "Estúdio de roupas",
+        "title": "My Look",
         "body": "Experimente roupas e conjuntos inteiros em 3D."
       },
       "catch": {
@@ -1630,7 +1632,7 @@
         "body": "Escolha móveis, um conjunto inteiro ou pratos e receba uma lista única com todos os materiais necessários."
       },
       "friends": {
-        "title": "Mural de amigos",
+        "title": "Yoohoo",
         "body": "Compartilhe seu Código Estelar e encontre jogadores para adicionar no seu servidor."
       },
       "codeBoard": {
@@ -1739,7 +1741,7 @@
       "appearance": {
         "name": "Aparência",
         "blurb": "Roupas, penteados e tintura de cabelo.",
-        "body": "O guarda-roupa agrupa as peças em conjuntos com nome, e alguns conjuntos vêm com penteados e estilos de olhos. No salão Magia Capilar, pares de flores são trocados por tintura de cabelo: as flores tingem a cor base e as Bolhas Mágicas tingem as mechas. O estúdio de roupas permite experimentar roupas e conjuntos inteiros em 3D."
+        "body": "O guarda-roupa agrupa as peças em conjuntos com nome, e alguns conjuntos vêm com penteados e estilos de olhos. No salão Magia Capilar, pares de flores são trocados por tintura de cabelo: as flores tingem a cor base e as Bolhas Mágicas tingem as mechas. O My Look permite experimentar roupas e conjuntos inteiros em 3D."
       },
       "starsea-voyage": {
         "name": "Passeio Estelar",
@@ -1987,8 +1989,8 @@
     "piecesMissing": "{count, plural, one {# peça não pôde ser carregada} other {# peças não puderam ser carregadas}}"
   },
   "studio": {
-    "title": "Estúdio de roupas",
-    "pageTitle": "Estúdio de roupas: vista seu personagem em 3D",
+    "title": "My Look",
+    "pageTitle": "My Look: vista seu personagem em 3D",
     "lead": "Vista um personagem em 3D com todos os conjuntos de roupas e todas as peças da wiki, faça uma pose e depois salve o visual ou compartilhe como imagem.",
     "stageLabel": "Seu personagem com a roupa escolhida",
     "none": "Nenhum",
@@ -2000,13 +2002,7 @@
     "tryOn": "Experimentar",
     "tryOnSaved": "Mostrado no seu personagem salvo.",
     "tryOnDefault": "Mostrado no personagem inicial do jogo.",
-    "openStudio": "Abrir no estúdio de roupas",
-    "tabs": {
-      "label": "Guarda-roupa",
-      "outfits": "Conjuntos",
-      "clothing": "Roupas",
-      "appearance": "Cabelo e Maquiagem"
-    },
+    "openStudio": "Abrir no My Look",
     "slots": {
       "hair": "Penteados",
       "eyes": "Olhos",
@@ -2025,44 +2021,11 @@
       "handheld": "Itens de Mão"
     },
     "appearance": {
-      "label": "Cabelo e Maquiagem",
-      "hair": "Penteado",
       "eyes": "Olhos",
       "brows": "Sobrancelhas",
       "skin": "Tom de pele",
       "hairColor": "Cor do cabelo",
       "eyeColor": "Cor dos olhos"
-    },
-    "swatches": {
-      "skin": {
-        "1": "Clara",
-        "2": "Rosada",
-        "3": "Bronzeada",
-        "4": "Escura"
-      },
-      "hair": {
-        "1": "Preto",
-        "2": "Castanho",
-        "3": "Loiro",
-        "4": "Ruivo",
-        "5": "Creme",
-        "6": "Verde-azulado",
-        "277": "Iridescente"
-      },
-      "eye": {
-        "1": "Castanho",
-        "2": "Âmbar",
-        "3": "Verde",
-        "4": "Azul",
-        "5": "Laranja",
-        "6": "Vermelho",
-        "7": "Rosa",
-        "8": "Grafite",
-        "9": "Roxo",
-        "10": "Lima",
-        "11": "Cinza",
-        "12": "Ameixa"
-      }
     },
     "search": {
       "label": "Buscar conjuntos e roupas",
@@ -2086,7 +2049,6 @@
     "pieceCount": "{count, plural, one {# peça} other {# peças}}",
     "unnamed": "{slot} {id}",
     "customLook": "Visual personalizado",
-    "ownColorName": "Cor própria",
     "details": {
       "open": "Detalhes",
       "openFor": "Detalhes de {name}",
@@ -2201,8 +2163,8 @@
       "copyLink": "Copiar link",
       "apps": "Compartilhar por apps",
       "postLabel": "Prévia da publicação",
-      "post": "Confira minha roupa “{name}” ({count, plural, one {# peça} other {# peças}}) no estúdio de roupas da Miracle Parade! #PetitPlanet {url}",
-      "redditTitle": "Minha roupa “{name}” no estúdio de roupas de Petit Planet",
+      "post": "Confira minha roupa “{name}” ({count, plural, one {# peça} other {# peças}}) no My Look da Miracle Parade! #PetitPlanet {url}",
+      "redditTitle": "Minha roupa “{name}” no My Look de Petit Planet",
       "includesCharacter": "O link guarda o visual inteiro, incluindo o cabelo, os olhos e as cores do seu personagem.",
       "cardPieces": "{count, plural, one {# peça} other {# peças}}",
       "postTo": "Publicar",
@@ -2210,7 +2172,7 @@
       "linkFailed": "Não foi possível copiar o link. Sua barra de endereço tem o mesmo link.",
       "imageFailed": "Não foi possível copiar a imagem. Use Baixar PNG em vez disso.",
       "appsFailed": "O compartilhamento não abriu. Copie o link em vez disso.",
-      "metaDescription": "Um visual montado no Estúdio de roupas ({pieces}). Abra o link para vê-lo em 3D e experimentá-lo."
+      "metaDescription": "Um visual montado no My Look ({pieces}). Abra o link para vê-lo em 3D e experimentá-lo."
     },
     "a11y": {
       "stage": "{name}: {pieces}. {action}",
@@ -2483,7 +2445,7 @@
     "setInList": "{count, plural, one {A peça está na sua lista} other {As # peças estão na sua lista}}"
   },
   "friendBoard": {
-    "title": "Mural de amigos",
+    "title": "Yoohoo",
     "pageTitle": "Códigos de amigo de Petit Planet: compartilhe seu Código Estelar e encontre jogadores para adicionar",
     "lead": "Publique seu Código Estelar para que outros jogadores possam adicionar você ou visitar seu planeta, e encontre jogadores no seu servidor. Não é preciso ter conta para ler o mural.",
     "rulesTitle": "Regras do mural",
@@ -2602,7 +2564,7 @@
     "ends": "Termina em {date}",
     "copy": "Copiar o código {code}",
     "removeFailed": "Não foi possível remover a publicação. Tente de novo.",
-    "toFriends": "Procurando jogadores para adicionar? Veja o mural de amigos.",
+    "toFriends": "Procurando jogadores para adicionar? Veja o Yoohoo.",
     "fromFriends": "Convites de evento e buscas de grupo ficam no mural Códigos e grupos.",
     "toLibrary": "Procurando códigos de projeto? Agora eles têm a própria biblioteca, com imagens e todas as peças de que cada um precisa."
   },
@@ -2869,9 +2831,8 @@
     },
     "own": {
       "title": "Seu anúncio",
-      "summary": "Preços de plantações: {crops} · Itens de loja: {goods}",
-      "cropsExpired": "Os preços da Feira Verde mudaram desde que você publicou. Atualize seu anúncio para que voltem a aparecer.",
-      "shopExpired": "A Loja do Glenn foi reabastecida desde que você publicou. Atualize seu anúncio com os itens de hoje.",
+      "cropsExpired": "Os preços da Feira Verde mudaram desde que você publicou.",
+      "shopExpired": "A Loja do Glenn foi reabastecida desde que você publicou.",
       "remove": "Remover meu anúncio",
       "hidden": "Seu anúncio está oculto enquanto um moderador analisa as denúncias."
     },

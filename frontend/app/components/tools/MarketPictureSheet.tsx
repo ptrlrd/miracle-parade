@@ -1,12 +1,13 @@
 "use client";
 
 import { StarCodeInput } from "@/app/components/ui/StarCodeInput";
-import { useId, useMemo, useRef, useState, type FormEvent } from "react";
+import { useId, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { ArrowDown, ArrowUp, ImagePlus, X } from "lucide-react";
 import { usePictureDrop, usePicturePasteAnywhere } from "@/app/components/PictureDrop";
 import { Notice } from "@/app/components/contribute/shared";
 import Modal from "@/app/components/shell/Modal";
+import { RemoveListing } from "@/app/components/tools/MarketParts";
 import { SheetClose } from "@/app/components/tools/MarketItemSheet";
 import { Segmented } from "@/app/components/ui/Segmented";
 import { Button, IconTile, Select } from "@/app/components/ui";
@@ -40,6 +41,9 @@ export function MarketPictureSheet({
   now,
   onSubmit,
   onByHand,
+  onRemove,
+  removing,
+  share,
   onClose,
 }: {
   catalog: MarketCatalog;
@@ -49,6 +53,9 @@ export function MarketPictureSheet({
   now: number | null;
   onSubmit: (listing: MarketListingFields) => Promise<string | null>;
   onByHand: (draft: MarketDraft) => void;
+  onRemove: (() => Promise<string | null>) | null;
+  removing: boolean;
+  share: ReactNode;
   onClose: () => void;
 }) {
   const t = useTranslations("marketBoard.share");
@@ -148,7 +155,7 @@ export function MarketPictureSheet({
 
   async function submit(event: FormEvent) {
     event.preventDefault();
-    if (phase !== "rows") return;
+    if (removing || phase !== "rows") return;
     const refused = fail();
     if (refused) {
       setProblem(refused);
@@ -348,6 +355,7 @@ export function MarketPictureSheet({
               )}
             </>
           )}
+          {updating && share}
         </div>
 
         <footer className="flex flex-none flex-col gap-2 border-t-2 border-line bg-sheet px-3.5 pt-3 pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:rounded-b-[1.5rem] sm:px-5 sm:pb-5">
@@ -358,7 +366,7 @@ export function MarketPictureSheet({
             </Button>
             <Button
               type="submit"
-              disabled={busy || !ready || phase !== "rows"}
+              disabled={busy || removing || !ready || phase !== "rows"}
               className="min-h-12 flex-1"
             >
               {busy ? fb("saving") : updating ? t("update") : t("post")}
@@ -373,6 +381,7 @@ export function MarketPictureSheet({
           >
             {p("byHand")}
           </Button>
+          {updating && <RemoveListing onRemove={onRemove} removing={removing} saving={busy} />}
         </footer>
       </form>
     </Modal>

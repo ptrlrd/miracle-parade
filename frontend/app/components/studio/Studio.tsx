@@ -44,6 +44,7 @@ import { actionName, findAction, isMenuAction, resolveAction } from "@/lib/chara
 import { cn } from "@/lib/cn";
 import type { SavedLook } from "@/lib/saved-looks";
 import { studioUrl } from "@/lib/share-text";
+import { placeOrSets } from "@/lib/studio-categories";
 import { RETURN_PARAM, WEAR_EVENT, studioReturn, withReturn } from "@/lib/studio-return";
 import {
   baseOf,
@@ -68,7 +69,7 @@ import {
   StudioContext,
   type AppearanceTab,
   type StudioDialogName,
-  type StudioTab,
+  type StudioCategory,
   type StudioValue,
 } from "./studio-context";
 import { StudioSettings } from "./StudioSettings";
@@ -193,7 +194,7 @@ function StudioApp({
   const stage = useRef<StageHandle | null>(null);
   const backdrop = useRef<HTMLDivElement | null>(null);
   const wardrobePanel = useRef<HTMLDivElement | null>(null);
-  const [tab, setTab] = useState<StudioTab>("outfits");
+  const [tab, setTab] = useState<StudioCategory>("sets");
   const [slot, setSlot] = useState("");
   const [sub, setSub] = useState<AppearanceTab>("hair");
   const [dialog, setDialog] = useState<StudioDialogName | null>(null);
@@ -344,14 +345,10 @@ function StudioApp({
 
   const goTo = useCallback(
     (target: string) => {
-      const piece = manifest.slots.find((entry) => entry.id === target);
-      if (piece?.bodyLook && (target === "hair" || target === "eyes" || target === "eyebrows")) {
-        setTab("appearance");
-        setSub(target);
-      } else {
-        setTab("clothing");
-        setSlot(target);
-      }
+      const place = placeOrSets(manifest, target);
+      setTab(place.category);
+      if (place.sub) setSub(place.sub);
+      else if (place.slot) setSlot(place.slot);
       window.requestAnimationFrame(() =>
         wardrobePanel.current?.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" }),
       );

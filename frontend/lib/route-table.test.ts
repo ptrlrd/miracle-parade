@@ -19,6 +19,10 @@ describe("page route table", () => {
     expect([...PAGE_ROUTES].sort()).toEqual(pagesUnder(join(process.cwd(), "app", "[locale]"), "").sort());
   });
 
+  it("keeps the list sorted and free of duplicates", () => {
+    expect([...PAGE_ROUTES]).toEqual([...new Set(PAGE_ROUTES)].sort());
+  });
+
   it("knows real pages and refuses made-up ones", () => {
     for (const path of ["/", "/furniture", "/furniture/simple-brazier-stand", "/tools/gifts", "/wiki/tips/fishing", "/recipes/by-chef-level", "/guides/"]) {
       expect(isPageRoute(path)).toBe(true);

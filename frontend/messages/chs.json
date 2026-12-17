@@ -33,7 +33,7 @@
     "showFewer": "收起",
     "birthdayToday": "今天",
     "nextBirthday": "下一个",
-    "pageTitle": "《星布谷地》日历：活动、生日、季节与倒计时"
+    "pageTitle": "《星布谷地》Event Center：活动、生日、季节与倒计时"
   },
   "planet": {
     "setMine": "这是我的星球",
@@ -167,11 +167,11 @@
   },
   "nav": {
     "news": "新闻",
-    "calendar": "日历",
+    "calendar": "Event Center",
     "home": "首页",
     "neighbors": "友邻",
     "npcs": "NPC",
-    "gallery": "万象馆",
+    "gallery": "Omnidex",
     "furniture": "家具",
     "furniture-sets": "家具套组",
     "clothing": "服饰",
@@ -188,7 +188,7 @@
     "systems": "玩法",
     "data": "数据",
     "images": "图片",
-    "guides": "攻略",
+    "guides": "Life Guide",
     "tools": "工具",
     "changelog": "更新日志",
     "search": "搜索",
@@ -204,7 +204,7 @@
       "community": "社区"
     },
     "tab": {
-      "gallery": "万象馆"
+      "gallery": "Omnidex"
     }
   },
   "kinds": {
@@ -249,6 +249,9 @@
     "fish": "鱼",
     "bug": "昆虫",
     "critter": "动物"
+  },
+  "omnidexType": {
+    "dish": "料理"
   },
   "season": {
     "spring": "春季",
@@ -555,7 +558,6 @@
     "tileBlurb": {
       "neighbors": "礼物、生日",
       "npcs": "集市、故事",
-      "gallery": "鱼、昆虫、作物",
       "furniture": "套组、尺寸",
       "clothing": "上装、帽子、鞋子",
       "recipes": "材料",
@@ -575,7 +577,8 @@
       "islets": "生物、特产",
       "furniture-sets": "套组里的每一件家具",
       "outfit-sets": "套装里的每一件服饰",
-      "images": "表情、贴纸和所有图标"
+      "images": "表情、贴纸和所有图标",
+      "gallery": "鱼、昆虫、作物、料理"
     },
     "neighborsAll": "全部 {count} 位友邻",
     "npcsAll": "全部 {count} 位NPC",
@@ -673,9 +676,7 @@
         "searchPlaceholder": "搜索NPC"
       },
       "gallery": {
-        "noun": "个条目",
-        "intro": "所有的鱼、昆虫、动物、作物和采集物：在哪里、什么时候能找到，以及售价多少。",
-        "searchPlaceholder": "搜索图鉴"
+        "noun": "个条目"
       },
       "furniture": {
         "noun": "件家具",
@@ -783,7 +784,8 @@
       "cost": "消耗",
       "pieceCount": "件数",
       "pieceList": "套组内容",
-      "countsAs": "食材类别"
+      "countsAs": "食材类别",
+      "dishType": "菜肴类型"
     },
     "showMore": "显示更多（还有 {count} 项）",
     "metaTitles": {
@@ -950,7 +952,7 @@
     "view3d": "3D 查看",
     "viewPicture": "返回图片",
     "tryOn": "试穿",
-    "openStudio": "在穿搭工坊中打开",
+    "openStudio": "在My Look中打开",
     "countsAs": "食材类别",
     "taste": "口味",
     "tastes": {
@@ -1303,7 +1305,7 @@
       "body": "在 Miracle Parade 的 Discord 服务器中联系管理员，你的账号就会被删除。"
     },
     "friendCard": {
-      "title": "好友板",
+      "title": "Yoohoo",
       "body": "好友名片会保存你在上面填写的内容，在过期或被你删除之前都是公开的。"
     },
     "codeBoard": {
@@ -1359,7 +1361,7 @@
         "body": "商店、成就、尺寸等可以排序和搜索的列表。"
       },
       "guides": {
-        "title": "攻略",
+        "title": "Life Guide",
         "body": "由玩家撰写，既有新手入门，也有进阶细节。"
       },
       "dailies": {
@@ -1367,7 +1369,7 @@
         "body": "一份会在每日重置时自动清空的清单。"
       },
       "calendar": {
-        "title": "日历",
+        "title": "Event Center",
         "body": "活动、倒计时、生日、季节和市场收购期。"
       },
       "news": {
@@ -1577,7 +1579,7 @@
         "body": "每位友邻喜爱、喜欢和反感的东西。"
       },
       "calendar": {
-        "title": "日历",
+        "title": "Event Center",
         "body": "活动、倒计时、生日、季节和市场收购期。"
       },
       "data": {
@@ -1602,7 +1604,7 @@
         "label": "互动地图"
       },
       "studio": {
-        "title": "穿搭工坊",
+        "title": "My Look",
         "body": "以 3D 方式试穿服饰和整套套装。"
       },
       "catch": {
@@ -1630,7 +1632,7 @@
         "body": "挑选家具、整套套组或菜肴，得到一份所需全部材料的清单。"
       },
       "friends": {
-        "title": "好友板",
+        "title": "Yoohoo",
         "body": "分享你的星空码，寻找同服务器的玩家加好友。"
       },
       "codeBoard": {
@@ -1739,7 +1741,7 @@
       "appearance": {
         "name": "穿搭",
         "blurb": "服装、发型和染发。",
-        "body": "衣橱会把服饰按名称归为套装，有些套装还附带发型和眼型。在魔发小铺，可以用成对的花朵兑换染发剂：花朵染底色，魔发泡泡染挑染色。在穿搭工坊里，可以用 3D 试穿单件服饰和整套套装。"
+        "body": "衣橱会把服饰按名称归为套装，有些套装还附带发型和眼型。在魔发小铺，可以用成对的花朵兑换染发剂：花朵染底色，魔发泡泡染挑染色。在My Look里，可以用 3D 试穿单件服饰和整套套装。"
       },
       "starsea-voyage": {
         "name": "星海旅行",
@@ -1987,8 +1989,8 @@
     "piecesMissing": "{count, plural, other {有 # 个部件无法加载}}"
   },
   "studio": {
-    "title": "穿搭工坊",
-    "pageTitle": "穿搭工坊：以 3D 方式装扮你的角色",
+    "title": "My Look",
+    "pageTitle": "My Look：以 3D 方式装扮你的角色",
     "lead": "用百科里的每一套服装套装和每一件服饰以 3D 方式装扮角色，摆个姿势，然后保存造型或分享成图片。",
     "stageLabel": "穿着所选服饰的角色",
     "none": "无",
@@ -2000,13 +2002,7 @@
     "tryOn": "试穿",
     "tryOnSaved": "展示在你保存的角色身上。",
     "tryOnDefault": "展示在游戏初始角色身上。",
-    "openStudio": "在搭配工作室中打开",
-    "tabs": {
-      "label": "服饰柜",
-      "outfits": "套装",
-      "clothing": "服饰",
-      "appearance": "妆发"
-    },
+    "openStudio": "在My Look中打开",
     "slots": {
       "hair": "发型",
       "eyes": "眼睛",
@@ -2025,44 +2021,11 @@
       "handheld": "手持饰品"
     },
     "appearance": {
-      "label": "妆发",
-      "hair": "发型",
       "eyes": "眼睛",
       "brows": "眉形",
       "skin": "肤色",
       "hairColor": "发色",
       "eyeColor": "瞳色"
-    },
-    "swatches": {
-      "skin": {
-        "1": "白皙",
-        "2": "红润",
-        "3": "小麦色",
-        "4": "深色"
-      },
-      "hair": {
-        "1": "黑色",
-        "2": "棕色",
-        "3": "金色",
-        "4": "红色",
-        "5": "奶油色",
-        "6": "青绿色",
-        "277": "幻彩"
-      },
-      "eye": {
-        "1": "棕色",
-        "2": "琥珀色",
-        "3": "绿色",
-        "4": "蓝色",
-        "5": "橙色",
-        "6": "红色",
-        "7": "粉色",
-        "8": "炭灰色",
-        "9": "紫色",
-        "10": "青柠色",
-        "11": "灰色",
-        "12": "梅紫色"
-      }
     },
     "search": {
       "label": "搜索套装和服饰",
@@ -2086,7 +2049,6 @@
     "pieceCount": "{count, plural, other {# 件}}",
     "unnamed": "{slot} {id}",
     "customLook": "自定义造型",
-    "ownColorName": "原本的颜色",
     "details": {
       "open": "详情",
       "openFor": "{name}的详情",
@@ -2151,7 +2113,7 @@
       "setFeaturesSet": "使用套装的发型和眼睛",
       "setFeaturesMine": "保留我的"
     },
-    "loading": "正在打开穿搭工坊…",
+    "loading": "正在打开My Look…",
     "wearingCount": "{count, plural, other {穿戴中 #}}",
     "wearingTitle": "当前穿戴",
     "change": "更换{slot}",
@@ -2201,8 +2163,8 @@
       "copyLink": "复制链接",
       "apps": "通过应用分享",
       "postLabel": "帖子预览",
-      "post": "来看看我在 Miracle Parade 穿搭工坊里搭配的“{name}”造型（{count, plural, other {# 件}}）！#PetitPlanet {url}",
-      "redditTitle": "我在 Petit Planet 穿搭工坊里的“{name}”造型",
+      "post": "来看看我在 Miracle Parade My Look里搭配的“{name}”造型（{count, plural, other {# 件}}）！#PetitPlanet {url}",
+      "redditTitle": "我在 Petit Planet My Look里的“{name}”造型",
       "includesCharacter": "链接包含完整造型，包括角色的发型、眼睛和颜色。",
       "cardPieces": "{count, plural, other {# 件}}",
       "postTo": "发布",
@@ -2210,7 +2172,7 @@
       "linkFailed": "无法复制链接。地址栏里就是同一个链接。",
       "imageFailed": "无法复制图片。请改用“下载 PNG”。",
       "appsFailed": "未能打开分享。请改为复制链接。",
-      "metaDescription": "在穿搭工坊搭配的造型（{pieces}）。打开链接即可查看 3D 效果并试穿。"
+      "metaDescription": "在My Look搭配的造型（{pieces}）。打开链接即可查看 3D 效果并试穿。"
     },
     "a11y": {
       "stage": "{name}：{pieces}。{action}",
@@ -2223,7 +2185,7 @@
     },
     "seo": {
       "heading": "以 3D 方式装扮你的 Petit Planet 角色",
-      "intro": "穿搭工坊收录了百科中的 {pieces} 件服饰和 {sets} 套服装套装。一键试穿整套，或逐件混搭；更换发型、眼睛和肤色，再挑一个姿势。喜欢的造型可以保存在这台设备上，也可以分享一张图片卡片，附带能打开同一造型的链接。",
+      "intro": "My Look收录了百科中的 {pieces} 件服饰和 {sets} 套服装套装。一键试穿整套，或逐件混搭；更换发型、眼睛和肤色，再挑一个姿势。喜欢的造型可以保存在这台设备上，也可以分享一张图片卡片，附带能打开同一造型的链接。",
       "clothingLink": "浏览所有服饰",
       "setsLink": "浏览所有服装套装",
       "faqHeading": "常见问题",
@@ -2483,9 +2445,9 @@
     "setInList": "{count} 件都已在你的清单里"
   },
   "friendBoard": {
-    "title": "好友板",
+    "title": "Yoohoo",
     "pageTitle": "《星布谷地》好友码：分享你的星空码，寻找可以添加的玩家",
-    "lead": "发布你的星空码，让其他玩家加你为好友或拜访你的星球，也可以寻找同服务器的玩家。浏览好友板不需要账号。",
+    "lead": "发布你的星空码，让其他玩家加你为好友或拜访你的星球，也可以寻找同服务器的玩家。浏览Yoohoo不需要账号。",
     "rulesTitle": "发布规则",
     "rules": {
       "one": "每个账号一张名片。再次发布会替换原来的名片。",
@@ -2496,7 +2458,7 @@
     },
     "yours": "你的名片",
     "checking": "正在检查你的账号…",
-    "signInLead": "使用 Discord 登录即可发布名片。好友板上绝不会显示你的 Discord 名称。",
+    "signInLead": "使用 Discord 登录即可发布名片。Yoohoo上绝不会显示你的 Discord 名称。",
     "signIn": "使用 Discord 登录",
     "unavailable": "暂时无法登录，因此无法发布名片。",
     "starCode": "星空码",
@@ -2514,7 +2476,7 @@
     "delete": "删除我的名片",
     "deleteYes": "是，删除",
     "keep": "保留",
-    "saved": "你的名片已在好友板上。",
+    "saved": "你的名片已在Yoohoo上。",
     "deleted": "你的名片已删除。",
     "expires": "展示到 {date}。再保存一次可以延长展示时间。",
     "errors": {
@@ -2541,7 +2503,7 @@
     "loading": "正在加载名片…",
     "empty": "这里还没有名片。来发布第一张吧。",
     "emptyFiltered": "没有符合的名片。试试其他服务器或星系。",
-    "unreachable": "暂时无法连接好友板。",
+    "unreachable": "暂时无法连接Yoohoo。",
     "retry": "重试",
     "noName": "未命名玩家",
     "mine": "你的",
@@ -2602,7 +2564,7 @@
     "ends": "{date} 结束",
     "copy": "复制代码 {code}",
     "removeFailed": "无法移除该帖子，请重试。",
-    "toFriends": "想找玩家加好友？去好友看板看看。",
+    "toFriends": "想找玩家加好友？去Yoohoo看看。",
     "fromFriends": "活动邀请和组队帖都在“代码与组队”看板。",
     "toLibrary": "在找蓝图代码？它们现在有了自己的蓝图页面，附图片和每个蓝图所需的全部摆件。"
   },
@@ -2869,9 +2831,8 @@
     },
     "own": {
       "title": "你的信息",
-      "summary": "作物价格：{crops} · 商店商品：{goods}",
-      "cropsExpired": "你发布之后菜市价格已经变动。更新你的信息即可重新显示。",
-      "shopExpired": "你发布之后格连商店已经补货。更新你的信息以显示今天的商品。",
+      "cropsExpired": "你发布之后菜市价格已经变动。",
+      "shopExpired": "你发布之后格连商店已经补货。",
       "remove": "移除我的信息",
       "hidden": "在管理员处理举报期间，你的信息暂时被隐藏。"
     },

@@ -33,7 +33,7 @@
     "showFewer": "Weniger anzeigen",
     "birthdayToday": "Heute",
     "nextBirthday": "Als Nächstes",
-    "pageTitle": "Petit Planet Kalender: Events, Geburtstage, Saisons und Countdowns"
+    "pageTitle": "Petit Planet Event Center: Events, Geburtstage, Saisons und Countdowns"
   },
   "planet": {
     "setMine": "Das ist mein Planet",
@@ -167,11 +167,11 @@
   },
   "nav": {
     "news": "Neuigkeiten",
-    "calendar": "Kalender",
+    "calendar": "Event Center",
     "home": "Startseite",
     "neighbors": "Nachbarn",
     "npcs": "NPCs",
-    "gallery": "Omni-Galerie",
+    "gallery": "Omnidex",
     "furniture": "Möbel",
     "furniture-sets": "Möbelsets",
     "clothing": "Kleidung",
@@ -188,7 +188,7 @@
     "systems": "Systeme",
     "data": "Daten",
     "images": "Bilder",
-    "guides": "Guides",
+    "guides": "Life Guide",
     "tools": "Tools",
     "changelog": "Änderungen",
     "search": "Suche",
@@ -204,7 +204,7 @@
       "community": "Community"
     },
     "tab": {
-      "gallery": "Galerie"
+      "gallery": "Omnidex"
     }
   },
   "kinds": {
@@ -249,6 +249,9 @@
     "fish": "Fisch",
     "bug": "Insekt",
     "critter": "Tier"
+  },
+  "omnidexType": {
+    "dish": "Gericht"
   },
   "season": {
     "spring": "Frühling",
@@ -555,7 +558,6 @@
     "tileBlurb": {
       "neighbors": "Geschenke, Geburtstage",
       "npcs": "Basar, Geschichten",
-      "gallery": "Fische, Insekten, Feldfrüchte",
       "furniture": "Sets, Größen",
       "clothing": "Oberteile, Hüte, Schuhe",
       "recipes": "Materialien",
@@ -575,7 +577,8 @@
       "islets": "Lebewesen, Spezialitäten",
       "furniture-sets": "alle Teile eines Sets",
       "outfit-sets": "alle Teile eines Outfits",
-      "images": "Emojis, Sticker, alle Symbole"
+      "images": "Emojis, Sticker, alle Symbole",
+      "gallery": "Fische, Insekten, Feldfrüchte, Gerichte"
     },
     "neighborsAll": "Alle {count} Nachbarn",
     "npcsAll": "Alle {count} NPCs",
@@ -673,9 +676,7 @@
         "searchPlaceholder": "NPCs suchen"
       },
       "gallery": {
-        "noun": "Einträge",
-        "intro": "Alle Fische, Insekten, Tiere, Feldfrüchte und alles Sammelbare: wo und wann du es findest und für wie viel es sich verkauft.",
-        "searchPlaceholder": "Galerie durchsuchen"
+        "noun": "Einträge"
       },
       "furniture": {
         "noun": "Möbelstücke",
@@ -783,7 +784,8 @@
       "cost": "Kosten",
       "pieceCount": "Teile",
       "pieceList": "Teile des Sets",
-      "countsAs": "Zählt als"
+      "countsAs": "Zählt als",
+      "dishType": "Art des Gerichts"
     },
     "showMore": "Mehr anzeigen (noch {count})",
     "metaTitles": {
@@ -950,7 +952,7 @@
     "view3d": "In 3D ansehen",
     "viewPicture": "Zurück zum Bild",
     "tryOn": "Anprobieren",
-    "openStudio": "Im Outfit-Studio öffnen",
+    "openStudio": "Im My Look öffnen",
     "countsAs": "Zählt als",
     "taste": "Geschmack",
     "tastes": {
@@ -1303,7 +1305,7 @@
       "body": "Frag einen Admin auf dem Discord-Server von Miracle Parade, und dein Konto wird gelöscht."
     },
     "friendCard": {
-      "title": "Freunde-Pinnwand",
+      "title": "Yoohoo",
       "body": "Eine Freundeskarte speichert, was du darauf schreibst, und ist öffentlich, bis sie abläuft oder du sie löschst."
     },
     "codeBoard": {
@@ -1359,7 +1361,7 @@
         "body": "Läden, Erfolge, Größen und andere Listen, die du sortieren und durchsuchen kannst."
       },
       "guides": {
-        "title": "Guides",
+        "title": "Life Guide",
         "body": "Von Spielern geschrieben, für den Einstieg und für die Feinheiten."
       },
       "dailies": {
@@ -1367,7 +1369,7 @@
         "body": "Eine Checkliste, die sich beim Tageswechsel von selbst leert."
       },
       "calendar": {
-        "title": "Kalender",
+        "title": "Event Center",
         "body": "Events, Countdowns, Geburtstage, Saisons und Marktzeiträume."
       },
       "news": {
@@ -1577,7 +1579,7 @@
         "body": "Was jeder Nachbar liebt, mag und nicht mag."
       },
       "calendar": {
-        "title": "Kalender",
+        "title": "Event Center",
         "body": "Events, Countdowns, Geburtstage, Saisons und Marktzeiträume."
       },
       "data": {
@@ -1602,7 +1604,7 @@
         "label": "Interaktive Karte"
       },
       "studio": {
-        "title": "Outfit-Studio",
+        "title": "My Look",
         "body": "Probiere Kleidung und ganze Outfit-Sets in 3D an."
       },
       "catch": {
@@ -1630,7 +1632,7 @@
         "body": "Wähle Möbel, ein ganzes Set oder Gerichte und erhalte eine Liste aller Materialien, die du brauchst."
       },
       "friends": {
-        "title": "Freunde-Pinnwand",
+        "title": "Yoohoo",
         "body": "Teile deinen Sternencode und finde Spieler auf deinem Server."
       },
       "codeBoard": {
@@ -1739,7 +1741,7 @@
       "appearance": {
         "name": "Aussehen",
         "blurb": "Outfits, Frisuren und Haarfärbung.",
-        "body": "Der Kleiderschrank fasst Kleidungsstücke zu benannten Sets zusammen, und zu manchen Sets gehören Frisuren und Augenstile. Im Friseursalon „Magische Haarpracht“ tauschst du Blumenpaare gegen Haarfarbe: Blumen färben die Grundfarbe und Zauberschäume die Strähnchen. Im Outfit-Studio kannst du Kleidung und ganze Outfit-Sets in 3D anprobieren."
+        "body": "Der Kleiderschrank fasst Kleidungsstücke zu benannten Sets zusammen, und zu manchen Sets gehören Frisuren und Augenstile. Im Friseursalon „Magische Haarpracht“ tauschst du Blumenpaare gegen Haarfarbe: Blumen färben die Grundfarbe und Zauberschäume die Strähnchen. Im My Look kannst du Kleidung und ganze Outfit-Sets in 3D anprobieren."
       },
       "starsea-voyage": {
         "name": "Sternenreise",
@@ -1987,8 +1989,8 @@
     "piecesMissing": "{count, plural, one {# Teil konnte nicht geladen werden} other {# Teile konnten nicht geladen werden}}"
   },
   "studio": {
-    "title": "Outfit-Studio",
-    "pageTitle": "Outfit-Studio: Style deine Figur in 3D",
+    "title": "My Look",
+    "pageTitle": "My Look: Style deine Figur in 3D",
     "lead": "Style eine Figur in 3D mit jedem Outfit-Set und jedem Kleidungsstück aus dem Wiki, wähle eine Pose und speichere den Look oder teile ihn als Bild.",
     "stageLabel": "Deine Figur im gewählten Outfit",
     "none": "Nichts",
@@ -2000,13 +2002,7 @@
     "tryOn": "Anprobieren",
     "tryOnSaved": "Gezeigt an deinem gespeicherten Charakter.",
     "tryOnDefault": "Gezeigt am Startcharakter des Spiels.",
-    "openStudio": "Im Outfit-Studio öffnen",
-    "tabs": {
-      "label": "Kleiderschrank",
-      "outfits": "Outfits",
-      "clothing": "Kleidung",
-      "appearance": "Styling"
-    },
+    "openStudio": "Im My Look öffnen",
     "slots": {
       "hair": "Frisuren",
       "eyes": "Augen",
@@ -2025,44 +2021,11 @@
       "handheld": "Gehaltene Accessoires"
     },
     "appearance": {
-      "label": "Styling",
-      "hair": "Frisur",
       "eyes": "Augen",
       "brows": "Augenbrauen",
       "skin": "Hautfarbe",
       "hairColor": "Haarfarbe",
       "eyeColor": "Augenfarbe"
-    },
-    "swatches": {
-      "skin": {
-        "1": "Hell",
-        "2": "Rosig",
-        "3": "Gebräunt",
-        "4": "Dunkel"
-      },
-      "hair": {
-        "1": "Schwarz",
-        "2": "Braun",
-        "3": "Blond",
-        "4": "Rot",
-        "5": "Creme",
-        "6": "Petrol",
-        "277": "Schillernd"
-      },
-      "eye": {
-        "1": "Braun",
-        "2": "Bernstein",
-        "3": "Grün",
-        "4": "Blau",
-        "5": "Orange",
-        "6": "Rot",
-        "7": "Rosa",
-        "8": "Anthrazit",
-        "9": "Lila",
-        "10": "Limette",
-        "11": "Grau",
-        "12": "Pflaume"
-      }
     },
     "search": {
       "label": "Sets und Kleidung durchsuchen",
@@ -2086,7 +2049,6 @@
     "pieceCount": "{count, plural, one {# Teil} other {# Teile}}",
     "unnamed": "{slot} {id}",
     "customLook": "Eigener Look",
-    "ownColorName": "Eigene Farbe",
     "details": {
       "open": "Details",
       "openFor": "Details zu {name}",
@@ -2201,8 +2163,8 @@
       "copyLink": "Link kopieren",
       "apps": "Über Apps teilen",
       "postLabel": "Beitragsvorschau",
-      "post": "Schaut euch mein Outfit „{name}“ ({count, plural, one {# Teil} other {# Teile}}) im Outfit-Studio von Miracle Parade an! #PetitPlanet {url}",
-      "redditTitle": "Mein Outfit „{name}“ im Petit-Planet-Outfit-Studio",
+      "post": "Schaut euch mein Outfit „{name}“ ({count, plural, one {# Teil} other {# Teile}}) im My Look von Miracle Parade an! #PetitPlanet {url}",
+      "redditTitle": "Mein Outfit „{name}“ im Petit-Planet-My Look",
       "includesCharacter": "Der Link enthält den ganzen Look, auch Frisur, Augen und Farben deiner Figur.",
       "cardPieces": "{count, plural, one {# Teil} other {# Teile}}",
       "postTo": "Posten",
@@ -2210,7 +2172,7 @@
       "linkFailed": "Der Link ließ sich nicht kopieren. In deiner Adressleiste steht derselbe Link.",
       "imageFailed": "Das Bild ließ sich nicht kopieren. Nutze stattdessen „PNG herunterladen“.",
       "appsFailed": "Teilen hat sich nicht geöffnet. Kopiere stattdessen den Link.",
-      "metaDescription": "Ein Look aus dem Outfit-Studio ({pieces}). Öffne den Link, um ihn in 3D zu sehen und anzuprobieren."
+      "metaDescription": "Ein Look aus dem My Look ({pieces}). Öffne den Link, um ihn in 3D zu sehen und anzuprobieren."
     },
     "a11y": {
       "stage": "{name}: {pieces}. {action}",
@@ -2483,7 +2445,7 @@
     "setInList": "{count, plural, one {Das Teil ist in deiner Liste} other {Alle # Teile sind in deiner Liste}}"
   },
   "friendBoard": {
-    "title": "Freunde-Pinnwand",
+    "title": "Yoohoo",
     "pageTitle": "Petit Planet Freundescodes: Sternencode teilen und Spieler zum Hinzufügen finden",
     "lead": "Poste deinen Sternencode, damit andere Spieler dich hinzufügen oder deinen Planeten besuchen können, und finde Spieler auf deinem Server. Zum Lesen der Pinnwand brauchst du kein Konto.",
     "rulesTitle": "Regeln der Pinnwand",
@@ -2602,7 +2564,7 @@
     "ends": "Endet am {date}",
     "copy": "Code {code} kopieren",
     "removeFailed": "Der Beitrag konnte nicht entfernt werden. Versuch es noch einmal.",
-    "toFriends": "Du suchst Spieler zum Hinzufügen? Schau aufs Freundesbrett.",
+    "toFriends": "Du suchst Spieler zum Hinzufügen? Schau bei Yoohoo vorbei.",
     "fromFriends": "Event-Einladungen und Gruppensuchen stehen auf dem Brett „Codes und Gruppen“.",
     "toLibrary": "Suchst du Bauplan-Codes? Die haben jetzt eine eigene Bibliothek, mit Bildern und allen Teilen, die jeder braucht."
   },
@@ -2869,9 +2831,8 @@
     },
     "own": {
       "title": "Dein Eintrag",
-      "summary": "Feldfruchtpreise: {crops} · Ladenartikel: {goods}",
-      "cropsExpired": "Die Bauernmarkt-Preise haben sich seit deinem Post geändert. Aktualisiere deinen Eintrag, damit sie wieder erscheinen.",
-      "shopExpired": "Glenns Glänzende Güter hat seit deinem Post neue Ware bekommen. Aktualisiere deinen Eintrag mit den Artikeln von heute.",
+      "cropsExpired": "Die Bauernmarkt-Preise haben sich seit deinem Post geändert.",
+      "shopExpired": "Glenns Glänzende Güter hat seit deinem Post neue Ware bekommen.",
       "remove": "Meinen Eintrag entfernen",
       "hidden": "Dein Eintrag ist ausgeblendet, bis ein Moderator die Meldungen geprüft hat."
     },

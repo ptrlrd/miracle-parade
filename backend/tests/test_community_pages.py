@@ -2,7 +2,7 @@ import pytest
 from sqlalchemy import func, select
 
 from app.deps import create_limiter
-from app.kinds import FieldError, entity_path, section_name
+from app.kinds import FieldError, entity_path, section_name, site_path
 from app.services import notify
 from app.services.indexnow import changed_paths
 
@@ -171,6 +171,9 @@ def test_a_renamed_page_keeps_its_section_and_its_address(anon, login, seeded):
 def test_paths_and_review_messages_name_the_section():
     assert entity_path("page", "wave", {"section": "Emotes & Poses"}) == "/wiki/emotes-poses/wave"
     assert entity_path("critter", "starlit-koi", {"category": "fish"}) == "/gallery/starlit-koi"
+    assert site_path("critter", "starlit-koi", {"category": "fish"}) == "/gallery/starlit-koi"
+    assert site_path("recipe", "tea") == "/recipes/tea"
+    assert site_path("page", "wave", {"section": "Emotes & Poses"}) == "/wiki/emotes-poses/wave"
     assert entity_path("guide", "making-money") == "/guides/making-money"
     revision = {
         "author": {"username": "bo"},

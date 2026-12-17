@@ -1,4 +1,5 @@
 import { isLocale, type Locale } from "@/i18n/locales";
+import { currentPath } from "@/lib/moved-routes";
 import { SITE_URL } from "@/lib/site";
 
 export const CARD_PATH = "/og";
@@ -28,7 +29,7 @@ export function readCardPath(segments: readonly string[]): { locale: Locale; hre
   parts[parts.length - 1] = last.slice(0, -PNG.length);
   const [locale, ...rest] = parts;
   if (!isLocale(locale) || rest.some((part) => part === "" || part.includes("/"))) return null;
-  return { locale, href: rest.length === 0 ? "/" : `/${rest.join("/")}` };
+  return { locale, href: rest.length === 0 ? "/" : currentPath(`/${rest.join("/")}`) };
 }
 
 function decodeSafely(value: string): string {

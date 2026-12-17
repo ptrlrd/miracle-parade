@@ -12,16 +12,28 @@ const japanese = sitePages(mergeMessages(eng as MessageTree, jpn as MessageTree)
 const hrefs = (query: string, pages = english, limit = 5) => searchSitePages(pages, query, limit).map((page) => page.href);
 
 describe("site page search", () => {
-  it("finds the Outfit studio by its full title first", () => {
+  it("finds My Look by its title and by its old name", () => {
+    expect(hrefs("my look")[0]).toBe("/tools/outfit-studio");
+    expect(hrefs("MY LOOK")[0]).toBe("/tools/outfit-studio");
+    expect(hrefs("ＭＹ　ＬＯＯＫ")[0]).toBe("/tools/outfit-studio");
     expect(hrefs("outfit studio")[0]).toBe("/tools/outfit-studio");
     expect(hrefs("Outfit Studio")[0]).toBe("/tools/outfit-studio");
-    expect(hrefs("ＯＵＴＦＩＴ　ＳＴＵＤＩＯ")[0]).toBe("/tools/outfit-studio");
     expect(hrefs("outfit-studio")[0]).toBe("/tools/outfit-studio");
+  });
+
+  it("finds the renamed sections by their old names", () => {
+    expect(hrefs("friend board")[0]).toBe("/tools/friend-board");
+    expect(hrefs("yoohoo")[0]).toBe("/tools/friend-board");
+    expect(hrefs("gallery")).toContain("/gallery");
+    expect(hrefs("omnidex")[0]).toBe("/gallery");
+    expect(hrefs("guides")).toContain("/guides");
+    expect(hrefs("life guide")[0]).toBe("/guides");
+    expect(hrefs("event center")[0]).toBe("/calendar");
   });
 
   it("finds a tool by one word of its title", () => {
     expect(hrefs("studio")).toContain("/tools/outfit-studio");
-    expect(hrefs("outfit")[0]).toBe("/tools/outfit-studio");
+    expect(hrefs("outfit")).toContain("/tools/outfit-studio");
   });
 
   it("finds tools by their keywords", () => {
@@ -46,7 +58,6 @@ describe("site page search", () => {
   it("finds the Japanese title and still knows the English one", () => {
     const studio = jpn.toolsPage.items.studio.title;
     expect(searchSitePages(japanese, studio, 5)[0]).toMatchObject({ href: "/tools/outfit-studio", title: studio });
-    expect(hrefs("スタジオ", japanese)).toContain("/tools/outfit-studio");
     expect(hrefs("着せ替え", japanese)[0]).toBe("/tools/outfit-studio");
     expect(hrefs("outfit studio", japanese)[0]).toBe("/tools/outfit-studio");
   });

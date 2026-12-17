@@ -33,7 +33,7 @@
     "showFewer": "간략히 보기",
     "birthdayToday": "오늘",
     "nextBirthday": "다음",
-    "pageTitle": "쁘띠플래닛 캘린더: 이벤트, 생일, 계절, 카운트다운"
+    "pageTitle": "쁘띠플래닛 Event Center: 이벤트, 생일, 계절, 카운트다운"
   },
   "planet": {
     "setMine": "여기가 내 플래닛이에요",
@@ -167,11 +167,11 @@
   },
   "nav": {
     "news": "소식",
-    "calendar": "캘린더",
+    "calendar": "Event Center",
     "home": "홈",
     "neighbors": "이웃",
     "npcs": "NPC",
-    "gallery": "만물 박물관",
+    "gallery": "Omnidex",
     "furniture": "가구",
     "furniture-sets": "가구 세트",
     "clothing": "의상",
@@ -188,7 +188,7 @@
     "systems": "시스템",
     "data": "데이터",
     "images": "이미지",
-    "guides": "가이드",
+    "guides": "Life Guide",
     "tools": "도구",
     "changelog": "변경 기록",
     "search": "검색",
@@ -204,7 +204,7 @@
       "community": "커뮤니티"
     },
     "tab": {
-      "gallery": "박물관"
+      "gallery": "Omnidex"
     }
   },
   "kinds": {
@@ -249,6 +249,9 @@
     "fish": "물고기",
     "bug": "곤충",
     "critter": "동물"
+  },
+  "omnidexType": {
+    "dish": "요리"
   },
   "season": {
     "spring": "봄",
@@ -555,7 +558,6 @@
     "tileBlurb": {
       "neighbors": "선물, 생일",
       "npcs": "바자회, 스토리",
-      "gallery": "물고기, 곤충, 작물",
       "furniture": "세트, 크기",
       "clothing": "상의, 모자, 신발",
       "recipes": "재료",
@@ -575,7 +577,8 @@
       "islets": "생물, 특산물",
       "furniture-sets": "세트의 모든 가구",
       "outfit-sets": "세트의 모든 의상",
-      "images": "이모지, 스티커, 모든 아이콘"
+      "images": "이모지, 스티커, 모든 아이콘",
+      "gallery": "물고기, 곤충, 작물, 요리"
     },
     "neighborsAll": "이웃 {count}명 모두 보기",
     "npcsAll": "NPC {count}명 모두",
@@ -673,9 +676,7 @@
         "searchPlaceholder": "NPC 검색"
       },
       "gallery": {
-        "noun": "항목",
-        "intro": "모든 물고기, 곤충, 동물, 작물, 채집 재료: 언제 어디서 찾을 수 있는지, 얼마에 팔리는지 정리했습니다.",
-        "searchPlaceholder": "박물관 검색"
+        "noun": "항목"
       },
       "furniture": {
         "noun": "가구",
@@ -783,7 +784,8 @@
       "cost": "비용",
       "pieceCount": "구성품 수",
       "pieceList": "세트 구성품",
-      "countsAs": "식재료 분류"
+      "countsAs": "식재료 분류",
+      "dishType": "요리 종류"
     },
     "showMore": "더 보기 ({count}개 남음)",
     "metaTitles": {
@@ -950,7 +952,7 @@
     "view3d": "3D로 보기",
     "viewPicture": "사진으로 돌아가기",
     "tryOn": "입어 보기",
-    "openStudio": "의상 스튜디오에서 열기",
+    "openStudio": "My Look에서 열기",
     "countsAs": "식재료 분류",
     "taste": "맛",
     "tastes": {
@@ -1303,7 +1305,7 @@
       "body": "Miracle Parade Discord 서버에서 관리자에게 요청하면 계정을 삭제해 드립니다."
     },
     "friendCard": {
-      "title": "친구 게시판",
+      "title": "Yoohoo",
       "body": "친구 카드에는 직접 입력한 내용이 저장되며, 만료되거나 삭제할 때까지 공개됩니다."
     },
     "codeBoard": {
@@ -1359,7 +1361,7 @@
         "body": "상점, 업적, 크기 등 정렬하고 검색할 수 있는 목록입니다."
       },
       "guides": {
-        "title": "가이드",
+        "title": "Life Guide",
         "body": "플레이어가 쓴, 입문부터 세세한 요령까지 다루는 글입니다."
       },
       "dailies": {
@@ -1367,7 +1369,7 @@
         "body": "일일 초기화 때 저절로 비워지는 체크리스트입니다."
       },
       "calendar": {
-        "title": "캘린더",
+        "title": "Event Center",
         "body": "이벤트, 카운트다운, 생일, 계절, 시장 기간."
       },
       "news": {
@@ -1577,7 +1579,7 @@
         "body": "이웃마다 아주 좋아하는 것, 좋아하는 것, 싫어하는 것."
       },
       "calendar": {
-        "title": "캘린더",
+        "title": "Event Center",
         "body": "이벤트, 카운트다운, 생일, 계절, 시장 기간."
       },
       "data": {
@@ -1602,7 +1604,7 @@
         "label": "인터랙티브 지도"
       },
       "studio": {
-        "title": "의상 스튜디오",
+        "title": "My Look",
         "body": "의상과 의상 세트 전체를 3D로 입어 보세요."
       },
       "catch": {
@@ -1630,7 +1632,7 @@
         "body": "가구, 세트 전체 또는 요리를 고르면 필요한 재료를 하나의 목록으로 보여 줍니다."
       },
       "friends": {
-        "title": "친구 게시판",
+        "title": "Yoohoo",
         "body": "별하늘 코드를 공유하고 같은 서버에서 친구로 추가할 플레이어를 찾아보세요."
       },
       "codeBoard": {
@@ -1739,7 +1741,7 @@
       "appearance": {
         "name": "외모",
         "blurb": "의상, 헤어스타일, 머리 염색.",
-        "body": "옷장에서는 의상이 이름 붙은 세트로 묶여 있고, 일부 세트에는 헤어스타일과 눈 스타일이 함께 들어 있습니다. 마법 헤어숍에서는 꽃 한 쌍을 염색약으로 교환합니다. 꽃으로는 기본 색을, 매직 헤어 버블로는 포인트 색을 염색합니다. 의상 스튜디오에서는 의상과 의상 세트 전체를 3D로 입어 볼 수 있습니다."
+        "body": "옷장에서는 의상이 이름 붙은 세트로 묶여 있고, 일부 세트에는 헤어스타일과 눈 스타일이 함께 들어 있습니다. 마법 헤어숍에서는 꽃 한 쌍을 염색약으로 교환합니다. 꽃으로는 기본 색을, 매직 헤어 버블로는 포인트 색을 염색합니다. My Look에서는 의상과 의상 세트 전체를 3D로 입어 볼 수 있습니다."
       },
       "starsea-voyage": {
         "name": "별바다 여행",
@@ -1987,8 +1989,8 @@
     "piecesMissing": "{count, plural, one {#개를 불러오지 못했습니다} other {#개를 불러오지 못했습니다}}"
   },
   "studio": {
-    "title": "의상 스튜디오",
-    "pageTitle": "의상 스튜디오: 내 캐릭터를 3D로 꾸미기",
+    "title": "My Look",
+    "pageTitle": "My Look: 내 캐릭터를 3D로 꾸미기",
     "lead": "위키에 있는 모든 의상 세트와 의상으로 캐릭터를 3D로 꾸미고, 포즈를 정한 다음 모습을 저장하거나 이미지로 공유해 보세요.",
     "stageLabel": "선택한 의상을 입은 내 캐릭터",
     "none": "없음",
@@ -2000,13 +2002,7 @@
     "tryOn": "입어 보기",
     "tryOnSaved": "저장한 캐릭터에 입혀 보여 줍니다.",
     "tryOnDefault": "게임 기본 캐릭터에 입혀 보여 줍니다.",
-    "openStudio": "코디 스튜디오에서 열기",
-    "tabs": {
-      "label": "의상 보관함",
-      "outfits": "세트",
-      "clothing": "의상",
-      "appearance": "헤어&메이크업"
-    },
+    "openStudio": "My Look에서 열기",
     "slots": {
       "hair": "헤어스타일",
       "eyes": "눈",
@@ -2025,44 +2021,11 @@
       "handheld": "손 액세서리"
     },
     "appearance": {
-      "label": "헤어&메이크업",
-      "hair": "헤어",
       "eyes": "눈",
       "brows": "눈썹 모양",
       "skin": "피부색",
       "hairColor": "헤어 컬러",
       "eyeColor": "눈동자 색"
-    },
-    "swatches": {
-      "skin": {
-        "1": "밝은 톤",
-        "2": "발그레한 톤",
-        "3": "구릿빛",
-        "4": "어두운 톤"
-      },
-      "hair": {
-        "1": "블랙",
-        "2": "브라운",
-        "3": "블론드",
-        "4": "레드",
-        "5": "크림",
-        "6": "틸",
-        "277": "무지갯빛"
-      },
-      "eye": {
-        "1": "브라운",
-        "2": "앰버",
-        "3": "그린",
-        "4": "블루",
-        "5": "오렌지",
-        "6": "레드",
-        "7": "핑크",
-        "8": "차콜",
-        "9": "퍼플",
-        "10": "라임",
-        "11": "그레이",
-        "12": "플럼"
-      }
     },
     "search": {
       "label": "세트와 의상 검색",
@@ -2086,7 +2049,6 @@
     "pieceCount": "{count, plural, other {#벌}}",
     "unnamed": "{slot} {id}",
     "customLook": "나만의 스타일",
-    "ownColorName": "직접 고른 색",
     "details": {
       "open": "상세 정보",
       "openFor": "{name} 상세 정보",
@@ -2201,8 +2163,8 @@
       "copyLink": "링크 복사",
       "apps": "앱으로 공유",
       "postLabel": "게시물 미리보기",
-      "post": "Miracle Parade 의상 스튜디오에서 만든 내 “{name}” 코디({count, plural, other {#벌}})를 구경해 보세요! #PetitPlanet {url}",
-      "redditTitle": "Petit Planet 의상 스튜디오에서 만든 내 “{name}” 코디",
+      "post": "Miracle Parade My Look에서 만든 내 “{name}” 코디({count, plural, other {#벌}})를 구경해 보세요! #PetitPlanet {url}",
+      "redditTitle": "Petit Planet My Look에서 만든 내 “{name}” 코디",
       "includesCharacter": "링크에는 캐릭터의 헤어, 눈, 색까지 스타일 전체가 담겨 있어요.",
       "cardPieces": "{count, plural, other {#벌}}",
       "postTo": "게시하기",
@@ -2210,7 +2172,7 @@
       "linkFailed": "링크를 복사하지 못했습니다. 주소창에 같은 링크가 있습니다.",
       "imageFailed": "이미지를 복사하지 못했습니다. 대신 PNG 다운로드를 사용해 주세요.",
       "appsFailed": "공유 창이 열리지 않았습니다. 대신 링크를 복사해 주세요.",
-      "metaDescription": "의상 스튜디오에서 만든 스타일({pieces})입니다. 링크를 열어 3D로 보고 입어 보세요."
+      "metaDescription": "My Look에서 만든 스타일({pieces})입니다. 링크를 열어 3D로 보고 입어 보세요."
     },
     "a11y": {
       "stage": "{name}: {pieces}. {action}",
@@ -2483,7 +2445,7 @@
     "setInList": "{count}개 모두 목록에 있습니다"
   },
   "friendBoard": {
-    "title": "친구 게시판",
+    "title": "Yoohoo",
     "pageTitle": "쁘띠플래닛 친구 코드: 별하늘 코드를 공유하고 친구로 추가할 플레이어 찾기",
     "lead": "별하늘 코드를 올려 다른 플레이어가 나를 친구로 추가하거나 내 플래닛을 방문할 수 있게 하고, 같은 서버의 플레이어를 찾아보세요. 게시판을 보는 데는 계정이 필요 없습니다.",
     "rulesTitle": "게시판 규칙",
@@ -2602,7 +2564,7 @@
     "ends": "{date} 종료",
     "copy": "코드 {code} 복사",
     "removeFailed": "글을 삭제하지 못했습니다. 다시 시도하세요.",
-    "toFriends": "친구 추가할 플레이어를 찾나요? 친구 게시판을 확인하세요.",
+    "toFriends": "친구 추가할 플레이어를 찾나요? Yoohoo을 확인하세요.",
     "fromFriends": "이벤트 초대와 파티 모집은 코드와 모집 게시판에 있습니다.",
     "toLibrary": "설계도 코드를 찾으세요? 이제 사진과 필요한 장식 목록이 있는 설계도 페이지가 따로 있습니다."
   },
@@ -2869,9 +2831,8 @@
     },
     "own": {
       "title": "내 게시글",
-      "summary": "작물 가격: {crops} · 상점 상품: {goods}",
-      "cropsExpired": "게시한 뒤 채소 시장 가격이 바뀌었습니다. 게시글을 업데이트하면 다시 표시됩니다.",
-      "shopExpired": "게시한 뒤 글렌 상점 상품이 교체되었습니다. 게시글을 업데이트해 오늘의 상품을 올려 주세요.",
+      "cropsExpired": "게시한 뒤 채소 시장 가격이 바뀌었습니다.",
+      "shopExpired": "게시한 뒤 글렌 상점 상품이 교체되었습니다.",
       "remove": "내 게시글 삭제",
       "hidden": "운영자가 신고를 검토하는 동안 내 게시글이 숨겨집니다."
     },

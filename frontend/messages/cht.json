@@ -33,7 +33,7 @@
     "showFewer": "顯示較少",
     "birthdayToday": "今天",
     "nextBirthday": "下一個",
-    "pageTitle": "《星布谷地》行事曆：活動、生日、季節與倒數計時"
+    "pageTitle": "《星布谷地》Event Center：活動、生日、季節與倒數計時"
   },
   "planet": {
     "setMine": "這是我的星球",
@@ -167,11 +167,11 @@
   },
   "nav": {
     "news": "消息",
-    "calendar": "行事曆",
+    "calendar": "Event Center",
     "home": "首頁",
     "neighbors": "友鄰",
     "npcs": "NPC",
-    "gallery": "萬象館",
+    "gallery": "Omnidex",
     "furniture": "家具",
     "furniture-sets": "家具套組",
     "clothing": "服裝",
@@ -188,7 +188,7 @@
     "systems": "玩法",
     "data": "資料",
     "images": "圖片",
-    "guides": "攻略",
+    "guides": "Life Guide",
     "tools": "工具",
     "changelog": "更新紀錄",
     "search": "搜尋",
@@ -204,7 +204,7 @@
       "community": "社群"
     },
     "tab": {
-      "gallery": "萬象館"
+      "gallery": "Omnidex"
     }
   },
   "kinds": {
@@ -249,6 +249,9 @@
     "fish": "魚",
     "bug": "昆蟲",
     "critter": "動物"
+  },
+  "omnidexType": {
+    "dish": "料理"
   },
   "season": {
     "spring": "春季",
@@ -555,7 +558,6 @@
     "tileBlurb": {
       "neighbors": "禮物、生日",
       "npcs": "集市、故事",
-      "gallery": "魚、昆蟲、作物",
       "furniture": "套組、尺寸",
       "clothing": "上身、帽子、鞋子",
       "recipes": "素材",
@@ -575,7 +577,8 @@
       "islets": "生物、特產",
       "furniture-sets": "套組裡的每一件家具",
       "outfit-sets": "套組裡的每一件服裝",
-      "images": "表情、貼圖和所有圖示"
+      "images": "表情、貼圖和所有圖示",
+      "gallery": "魚、昆蟲、作物、料理"
     },
     "neighborsAll": "全部 {count} 位友鄰",
     "npcsAll": "全部 {count} 位NPC",
@@ -673,9 +676,7 @@
         "searchPlaceholder": "搜尋NPC"
       },
       "gallery": {
-        "noun": "筆條目",
-        "intro": "所有的魚、昆蟲、動物、作物和採摘素材：在哪裡、什麼時候找得到，以及售價多少。",
-        "searchPlaceholder": "搜尋圖鑑"
+        "noun": "筆條目"
       },
       "furniture": {
         "noun": "件家具",
@@ -783,7 +784,8 @@
       "cost": "消耗",
       "pieceCount": "件數",
       "pieceList": "套組內容",
-      "countsAs": "食材類別"
+      "countsAs": "食材類別",
+      "dishType": "料理類型"
     },
     "showMore": "顯示更多（還有 {count} 個）",
     "metaTitles": {
@@ -950,7 +952,7 @@
     "view3d": "以 3D 檢視",
     "viewPicture": "回到圖片",
     "tryOn": "試穿",
-    "openStudio": "在穿搭工作室中開啟",
+    "openStudio": "在My Look中開啟",
     "countsAs": "食材類別",
     "taste": "口味",
     "tastes": {
@@ -1303,7 +1305,7 @@
       "body": "在 Miracle Parade 的 Discord 伺服器中告訴管理員，你的帳號就會被刪除。"
     },
     "friendCard": {
-      "title": "好友佈告欄",
+      "title": "Yoohoo",
       "body": "好友名片會保存你在上面填寫的內容，在到期或你刪除之前都是公開的。"
     },
     "codeBoard": {
@@ -1359,7 +1361,7 @@
         "body": "商店、成就、大小和其他可以排序與搜尋的清單。"
       },
       "guides": {
-        "title": "攻略",
+        "title": "Life Guide",
         "body": "由玩家撰寫，從新手入門到進階細節都有。"
       },
       "dailies": {
@@ -1367,7 +1369,7 @@
         "body": "一份會在每日重置時自動清空的檢查清單。"
       },
       "calendar": {
-        "title": "行事曆",
+        "title": "Event Center",
         "body": "活動、倒數計時、生日、季節和行情時段。"
       },
       "news": {
@@ -1577,7 +1579,7 @@
         "body": "每位友鄰喜愛、有好感和反感的東西。"
       },
       "calendar": {
-        "title": "行事曆",
+        "title": "Event Center",
         "body": "活動、倒數計時、生日、季節和行情時段。"
       },
       "data": {
@@ -1602,7 +1604,7 @@
         "label": "互動地圖"
       },
       "studio": {
-        "title": "穿搭工作室",
+        "title": "My Look",
         "body": "以 3D 試穿服裝和整套套裝。"
       },
       "catch": {
@@ -1630,7 +1632,7 @@
         "body": "挑選家具、整套套組或料理，得到一份所需全部素材的清單。"
       },
       "friends": {
-        "title": "好友佈告欄",
+        "title": "Yoohoo",
         "body": "分享你的星空碼，尋找同伺服器的玩家加好友。"
       },
       "codeBoard": {
@@ -1739,7 +1741,7 @@
       "appearance": {
         "name": "造型",
         "blurb": "服裝、髮型和染髮。",
-        "body": "衣櫥會把服裝依名稱歸為套組，有些套組還附帶髮型和眼型。在魔髮小舖，可以用成對的花朵兌換染髮劑：花朵染底色，魔髮泡泡染挑染色。在穿搭工作室裡，可以用 3D 試穿單件服裝和整套套組。"
+        "body": "衣櫥會把服裝依名稱歸為套組，有些套組還附帶髮型和眼型。在魔髮小舖，可以用成對的花朵兌換染髮劑：花朵染底色，魔髮泡泡染挑染色。在My Look裡，可以用 3D 試穿單件服裝和整套套組。"
       },
       "starsea-voyage": {
         "name": "星海旅行",
@@ -1987,8 +1989,8 @@
     "piecesMissing": "{count, plural, other {有 # 個部件無法載入}}"
   },
   "studio": {
-    "title": "穿搭工作室",
-    "pageTitle": "穿搭工作室：以 3D 裝扮你的角色",
+    "title": "My Look",
+    "pageTitle": "My Look：以 3D 裝扮你的角色",
     "lead": "用維基中的每一套服飾套組和每一件服裝以 3D 裝扮角色，擺個姿勢，然後儲存造型或分享成圖片。",
     "stageLabel": "穿著所選服裝的角色",
     "none": "無",
@@ -2000,13 +2002,7 @@
     "tryOn": "試穿",
     "tryOnSaved": "展示在你儲存的角色身上。",
     "tryOnDefault": "展示在遊戲初始角色身上。",
-    "openStudio": "在搭配工作室中開啟",
-    "tabs": {
-      "label": "服飾櫃",
-      "outfits": "套裝",
-      "clothing": "服裝",
-      "appearance": "妝髮"
-    },
+    "openStudio": "在My Look中開啟",
     "slots": {
       "hair": "髮型",
       "eyes": "眼睛",
@@ -2025,44 +2021,11 @@
       "handheld": "手持飾品"
     },
     "appearance": {
-      "label": "妝髮",
-      "hair": "髮型",
       "eyes": "眼睛",
       "brows": "眉型",
       "skin": "膚色",
       "hairColor": "髮色",
       "eyeColor": "瞳色"
-    },
-    "swatches": {
-      "skin": {
-        "1": "白皙",
-        "2": "紅潤",
-        "3": "小麥色",
-        "4": "深色"
-      },
-      "hair": {
-        "1": "黑色",
-        "2": "棕色",
-        "3": "金色",
-        "4": "紅色",
-        "5": "奶油色",
-        "6": "青綠色",
-        "277": "幻彩"
-      },
-      "eye": {
-        "1": "棕色",
-        "2": "琥珀色",
-        "3": "綠色",
-        "4": "藍色",
-        "5": "橘色",
-        "6": "紅色",
-        "7": "粉紅色",
-        "8": "炭灰色",
-        "9": "紫色",
-        "10": "萊姆色",
-        "11": "灰色",
-        "12": "梅紫色"
-      }
     },
     "search": {
       "label": "搜尋套組和服裝",
@@ -2086,7 +2049,6 @@
     "pieceCount": "{count, plural, other {# 件}}",
     "unnamed": "{slot} {id}",
     "customLook": "自訂造型",
-    "ownColorName": "自訂顏色",
     "details": {
       "open": "詳情",
       "openFor": "{name}的詳情",
@@ -2151,7 +2113,7 @@
       "setFeaturesSet": "使用套組的髮型和眼睛",
       "setFeaturesMine": "保留我的"
     },
-    "loading": "正在開啟穿搭工作室…",
+    "loading": "正在開啟My Look…",
     "wearingCount": "{count, plural, other {穿戴中 #}}",
     "wearingTitle": "目前穿戴",
     "change": "更換{slot}",
@@ -2201,8 +2163,8 @@
       "copyLink": "複製連結",
       "apps": "透過應用程式分享",
       "postLabel": "貼文預覽",
-      "post": "來看看我在 Miracle Parade 穿搭工作室搭配的「{name}」造型（{count, plural, other {# 件}}）！#PetitPlanet {url}",
-      "redditTitle": "我在 Petit Planet 穿搭工作室的「{name}」造型",
+      "post": "來看看我在 Miracle Parade My Look搭配的「{name}」造型（{count, plural, other {# 件}}）！#PetitPlanet {url}",
+      "redditTitle": "我在 Petit Planet My Look的「{name}」造型",
       "includesCharacter": "連結包含完整造型，包括角色的髮型、眼睛和顏色。",
       "cardPieces": "{count, plural, other {# 件}}",
       "postTo": "發佈",
@@ -2210,7 +2172,7 @@
       "linkFailed": "無法複製連結。網址列裡就是同一個連結。",
       "imageFailed": "無法複製圖片。請改用「下載 PNG」。",
       "appsFailed": "未能開啟分享。請改為複製連結。",
-      "metaDescription": "在穿搭工作室搭配的造型（{pieces}）。打開連結即可查看 3D 效果並試穿。"
+      "metaDescription": "在My Look搭配的造型（{pieces}）。打開連結即可查看 3D 效果並試穿。"
     },
     "a11y": {
       "stage": "{name}：{pieces}。{action}",
@@ -2223,7 +2185,7 @@
     },
     "seo": {
       "heading": "以 3D 裝扮你的 Petit Planet 角色",
-      "intro": "穿搭工作室收錄了維基中的 {pieces} 件服裝和 {sets} 套服飾套組。一鍵試穿整套，或一件件混搭；更換髮型、眼睛和膚色，再挑一個姿勢。喜歡的造型可以儲存在這台裝置上，也可以分享一張圖片卡片，附上能開啟同一造型的連結。",
+      "intro": "My Look收錄了維基中的 {pieces} 件服裝和 {sets} 套服飾套組。一鍵試穿整套，或一件件混搭；更換髮型、眼睛和膚色，再挑一個姿勢。喜歡的造型可以儲存在這台裝置上，也可以分享一張圖片卡片，附上能開啟同一造型的連結。",
       "clothingLink": "瀏覽所有服裝",
       "setsLink": "瀏覽所有服飾套組",
       "faqHeading": "常見問題",
@@ -2483,7 +2445,7 @@
     "setInList": "{count} 件都已在你的清單裡"
   },
   "friendBoard": {
-    "title": "好友佈告欄",
+    "title": "Yoohoo",
     "pageTitle": "《星布谷地》好友碼：分享你的星空碼，尋找可以加好友的玩家",
     "lead": "發布你的星空碼，讓其他玩家加你好友或拜訪你的星球，也能尋找同伺服器的玩家。瀏覽佈告欄不需要帳號。",
     "rulesTitle": "佈告欄規則",
@@ -2602,7 +2564,7 @@
     "ends": "{date} 結束",
     "copy": "複製代碼 {code}",
     "removeFailed": "無法移除這則貼文，請再試一次。",
-    "toFriends": "想找玩家加好友？去好友看板看看。",
+    "toFriends": "想找玩家加好友？去Yoohoo看看。",
     "fromFriends": "活動邀請和組隊貼文都在「代碼與組隊」看板。",
     "toLibrary": "在找藍圖代碼嗎？它們現在有了自己的藍圖頁面，附圖片和每個藍圖所需的全部擺件。"
   },
@@ -2869,9 +2831,8 @@
     },
     "own": {
       "title": "你的資訊",
-      "summary": "作物價格：{crops} · 商店商品：{goods}",
-      "cropsExpired": "你發布之後農市價格已經變動。更新你的資訊即可重新顯示。",
-      "shopExpired": "你發布之後格連商店已經補貨。更新你的資訊以顯示今天的商品。",
+      "cropsExpired": "你發布之後農市價格已經變動。",
+      "shopExpired": "你發布之後格連商店已經補貨。",
       "remove": "移除我的資訊",
       "hidden": "在管理員處理檢舉期間，你的資訊暫時被隱藏。"
     },

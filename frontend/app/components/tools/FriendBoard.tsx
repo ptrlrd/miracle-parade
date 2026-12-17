@@ -1,7 +1,7 @@
 "use client";
 
 import { StarCodeInput } from "@/app/components/ui/StarCodeInput";
-import { useEffect, useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { readPlayer } from "@/app/components/account/player-store";
 import { useTranslations } from "next-intl";
 import { useSiteFormatter } from "@/i18n/use-site-formatter";
@@ -114,22 +114,38 @@ export function ConfirmButton({
   onConfirm: () => void;
 }) {
   const [asking, setAsking] = useState(false);
+  const box = useRef<HTMLSpanElement>(null);
+  const refocus = useRef(false);
+
+  useEffect(() => {
+    if (!refocus.current) return;
+    refocus.current = false;
+    box.current?.querySelector<HTMLButtonElement>("button:not([disabled])")?.focus();
+  }, [asking]);
+
+  function ask(next: boolean) {
+    refocus.current = true;
+    setAsking(next);
+  }
+
   if (!asking) {
     return (
-      <Button
-        variant="quiet"
-        size="sm"
-        disabled={disabled}
-        onClick={() => setAsking(true)}
-        className={danger ? "text-danger!" : undefined}
-      >
-        <Trash2 aria-hidden className="size-4" strokeWidth={2.6} />
-        {label}
-      </Button>
+      <span ref={box} className="inline-flex">
+        <Button
+          variant="quiet"
+          size="sm"
+          disabled={disabled}
+          onClick={() => ask(true)}
+          className={danger ? "text-danger!" : undefined}
+        >
+          <Trash2 aria-hidden className="size-4" strokeWidth={2.6} />
+          {label}
+        </Button>
+      </span>
     );
   }
   return (
-    <span className="inline-flex flex-wrap items-center gap-2">
+    <span ref={box} className="inline-flex flex-wrap items-center gap-2">
       <Button
         variant="secondary"
         size="sm"
@@ -141,7 +157,7 @@ export function ConfirmButton({
       >
         {confirmLabel}
       </Button>
-      <Button variant="quiet" size="sm" onClick={() => setAsking(false)}>
+      <Button variant="quiet" size="sm" onClick={() => ask(false)}>
         {cancelLabel}
       </Button>
     </span>

@@ -33,7 +33,7 @@
     "showFewer": "Show fewer",
     "birthdayToday": "Today",
     "nextBirthday": "Next",
-    "pageTitle": "Petit Planet calendar: events, birthdays, seasons and countdowns"
+    "pageTitle": "Petit Planet Event Center: events, birthdays, seasons and countdowns"
   },
   "planet": {
     "setMine": "This is my planet",
@@ -191,7 +191,7 @@
     "collectionShow": "Show",
     "collectionHide": "Hide",
     "characterTitle": "My character",
-    "characterLead": "This is the character your set pages, your passport photo and your public profile show. The Outfit studio is where you change it.",
+    "characterLead": "This is the character your set pages, your passport photo and your public profile show. My Look is where you change it.",
     "player": {
       "title": "About you in the game",
       "lead": "Every field is optional, and only you can see what you enter here. Your server and Star Code are filled in for you when you list your planet on the Market or add a friend card.",
@@ -421,11 +421,11 @@
   },
   "nav": {
     "news": "News",
-    "calendar": "Calendar",
+    "calendar": "Event Center",
     "home": "Home",
     "neighbors": "Neighbors",
     "npcs": "NPCs",
-    "gallery": "Omni Gallery",
+    "gallery": "Omnidex",
     "furniture": "Furniture",
     "furniture-sets": "Furniture sets",
     "clothing": "Clothing",
@@ -442,7 +442,7 @@
     "systems": "Systems",
     "data": "Data",
     "images": "Images",
-    "guides": "Guides",
+    "guides": "Life Guide",
     "tools": "Tools",
     "changelog": "Changelog",
     "search": "Search",
@@ -458,7 +458,7 @@
       "community": "Community"
     },
     "tab": {
-      "gallery": "Gallery"
+      "gallery": "Omnidex"
     }
   },
   "kinds": {
@@ -503,6 +503,9 @@
     "fish": "Fish",
     "bug": "Bug",
     "critter": "Animal"
+  },
+  "omnidexType": {
+    "dish": "Dish"
   },
   "season": {
     "spring": "Spring",
@@ -809,7 +812,7 @@
     "tileBlurb": {
       "neighbors": "gifts, birthdays",
       "npcs": "Bazaar, stories",
-      "gallery": "fish, bugs, crops",
+      "gallery": "fish, bugs, crops, dishes",
       "furniture": "sets, sizes",
       "clothing": "tops, hats, shoes",
       "recipes": "materials",
@@ -928,8 +931,8 @@
       },
       "gallery": {
         "noun": "entries",
-        "intro": "Every fish, bug, animal, crop and forageable: where and when to find it and what it sells for.",
-        "searchPlaceholder": "Search gallery"
+        "intro": "Every fish, bug, animal, crop, forageable and cooked dish in the game, with the details for each.",
+        "searchPlaceholder": "Search Omnidex"
       },
       "furniture": {
         "noun": "pieces",
@@ -1037,7 +1040,8 @@
       "cost": "Costs",
       "pieceCount": "Pieces",
       "pieceList": "Pieces in the set",
-      "countsAs": "Counts as"
+      "countsAs": "Counts as",
+      "dishType": "Dish type"
     },
     "showMore": "Show more ({count} left)",
     "metaTitles": {
@@ -1204,7 +1208,7 @@
     "view3d": "View in 3D",
     "viewPicture": "Back to picture",
     "tryOn": "Try it on",
-    "openStudio": "Open in the outfit studio",
+    "openStudio": "Open in My Look",
     "countsAs": "Counts as",
     "taste": "Taste",
     "tastes": {
@@ -1545,7 +1549,7 @@
       "body": "Changes you make to the wiki are public and show your Discord username."
     },
     "friendCard": {
-      "title": "Friend board",
+      "title": "Yoohoo",
       "body": "A friend card stores what you type on it, including your Star Code, server, galaxy, languages, what you are looking for, usual play time and whether you are 18 or older, and is public until it expires or you delete it. If you also have a MiniCorner profile, the card links to it."
     },
     "codeBoard": {
@@ -1590,7 +1594,7 @@
     },
     "blueprints": {
       "title": "MiniCorner",
-      "body": "A blueprint you share stores what you type on it and the picture you add, and is public until you delete it. Your public profile stores the details you type or pick yourself: display name, handle, greeting, about text, server, galaxy, planet name, home level, languages, what you are looking for, usual play time, whether you are 18 or older, your closest Neighbors and the avatar you made in the Outfit studio. The public profile shows that avatar: its hair, eyes, colors and clothes. It is shown on your profile page until you change or remove it, and nothing on it is read from the game. Your likes and reports are saved with your account and are never shown to anyone."
+      "body": "A blueprint you share stores what you type on it and the picture you add, and is public until you delete it. Your public profile stores the details you type or pick yourself: display name, handle, greeting, about text, server, galaxy, planet name, home level, languages, what you are looking for, usual play time, whether you are 18 or older, your closest Neighbors and the avatar you made in My Look. The public profile shows that avatar: its hair, eyes, colors and clothes. It is shown on your profile page until you change or remove it, and nothing on it is read from the game. Your likes and reports are saved with your account and are never shown to anyone."
     },
     "overlay": {
       "title": "The overlay",
@@ -1614,7 +1618,7 @@
         "body": "Shops, achievements, sizes and other lists you can sort and search."
       },
       "guides": {
-        "title": "Guides",
+        "title": "Life Guide",
         "body": "Written by players, for getting started and for the finer points."
       },
       "dailies": {
@@ -1622,7 +1626,7 @@
         "body": "A checklist that clears itself at the daily reset."
       },
       "calendar": {
-        "title": "Calendar",
+        "title": "Event Center",
         "body": "Events, countdowns, birthdays, seasons and market windows."
       },
       "news": {
@@ -1832,7 +1836,7 @@
         "body": "What each neighbor loves, likes and dislikes."
       },
       "calendar": {
-        "title": "Calendar",
+        "title": "Event Center",
         "body": "Events, countdowns, birthdays, seasons and market windows."
       },
       "data": {
@@ -1857,7 +1861,7 @@
         "label": "Interactive map"
       },
       "studio": {
-        "title": "Outfit studio",
+        "title": "My Look",
         "body": "Try on clothes and whole outfit sets in 3D."
       },
       "catch": {
@@ -1885,7 +1889,7 @@
         "body": "Pick furniture, a whole set or dishes and get one list of every material you need."
       },
       "friends": {
-        "title": "Friend board",
+        "title": "Yoohoo",
         "body": "Share your Star Code and find players to add on your server."
       },
       "codeBoard": {
@@ -1994,7 +1998,7 @@
       "appearance": {
         "name": "Appearance",
         "blurb": "Outfits, hairstyles and hair dye.",
-        "body": "The wardrobe groups clothing pieces into named sets, and some sets come with hairstyles and eye styles. At the Spellbound Salon, pairs of flowers are exchanged for hair dye: flowers dye the base color and Spellbubbles dye the highlight color. The outfit studio lets you try on clothes and whole outfit sets in 3D."
+        "body": "The wardrobe groups clothing pieces into named sets, and some sets come with hairstyles and eye styles. At the Spellbound Salon, pairs of flowers are exchanged for hair dye: flowers dye the base color and Spellbubbles dye the highlight color. My Look lets you try on clothes and whole outfit sets in 3D."
       },
       "starsea-voyage": {
         "name": "Starsea Voyage",
@@ -2270,8 +2274,8 @@
       "cancel": "Cancel",
       "worn": "{count, plural, one {Now wearing # scanned piece} other {Now wearing # scanned pieces}}"
     },
-    "title": "Outfit studio",
-    "pageTitle": "Outfit studio: dress up your character in 3D",
+    "title": "My Look",
+    "pageTitle": "My Look: dress up your character in 3D",
     "lead": "Dress up a character in 3D with every outfit set and piece of clothing on the wiki, strike a pose, then save the look or share it as a picture.",
     "stageLabel": "Your character in the chosen outfit",
     "none": "None",
@@ -2283,13 +2287,7 @@
     "tryOn": "Try it on",
     "tryOnSaved": "Shown on your saved character.",
     "tryOnDefault": "Shown on the game's starting character.",
-    "openStudio": "Open in the outfit studio",
-    "tabs": {
-      "label": "Wardrobe",
-      "outfits": "Outfits",
-      "clothing": "Clothing",
-      "appearance": "Appearance"
-    },
+    "openStudio": "Open in My Look",
     "slots": {
       "hair": "Hairstyles",
       "eyes": "Eyes",
@@ -2308,44 +2306,12 @@
       "handheld": "Handhelds"
     },
     "appearance": {
-      "label": "Appearance",
-      "hair": "Hair",
       "eyes": "Eyes",
       "brows": "Brows",
-      "skin": "Skin tone",
+      "skin": "Skin Tone",
       "hairColor": "Hair color",
-      "eyeColor": "Eye color"
-    },
-    "swatches": {
-      "skin": {
-        "1": "Fair",
-        "2": "Rosy",
-        "3": "Tan",
-        "4": "Deep"
-      },
-      "hair": {
-        "1": "Black",
-        "2": "Brown",
-        "3": "Blonde",
-        "4": "Red",
-        "5": "Cream",
-        "6": "Teal",
-        "277": "Iridescent"
-      },
-      "eye": {
-        "1": "Brown",
-        "2": "Amber",
-        "3": "Green",
-        "4": "Blue",
-        "5": "Orange",
-        "6": "Red",
-        "7": "Pink",
-        "8": "Charcoal",
-        "9": "Purple",
-        "10": "Lime",
-        "11": "Gray",
-        "12": "Plum"
-      }
+      "eyeColor": "Eye color",
+      "hairstyle": "Hairstyle"
     },
     "search": {
       "label": "Search sets and clothing",
@@ -2369,7 +2335,6 @@
     "pieceCount": "{count, plural, one {# piece} other {# pieces}}",
     "unnamed": "{slot} {id}",
     "customLook": "Custom look",
-    "ownColorName": "Own color",
     "details": {
       "open": "Details",
       "openFor": "Details for {name}",
@@ -2490,8 +2455,8 @@
       "copyLink": "Copy link",
       "apps": "Share via apps",
       "postLabel": "Post preview",
-      "post": "Check out my “{name}” outfit ({count, plural, one {# piece} other {# pieces}}) in the Miracle Parade outfit studio! #PetitPlanet {url}",
-      "redditTitle": "My “{name}” outfit in the Petit Planet outfit studio",
+      "post": "Check out my “{name}” outfit ({count, plural, one {# piece} other {# pieces}}) in My Look! #PetitPlanet {url}",
+      "redditTitle": "My “{name}” outfit in My Look for Petit Planet",
       "includesCharacter": "The link holds the whole look, including your character's hair, eyes and colors.",
       "cardPieces": "{count, plural, one {# piece} other {# pieces}}",
       "postTo": "Post it",
@@ -2499,7 +2464,7 @@
       "linkFailed": "Couldn't copy the link. Your address bar has the same link.",
       "imageFailed": "Couldn't copy the image. Use Download PNG instead.",
       "appsFailed": "Sharing didn't open. Copy the link instead.",
-      "metaDescription": "A look made in the Outfit studio ({pieces}). Open the link to see it in 3D and try it on.",
+      "metaDescription": "A look made in My Look ({pieces}). Open the link to see it in 3D and try it on.",
       "minicorner": "Post to MiniCorner"
     },
     "a11y": {
@@ -2534,7 +2499,29 @@
       "clothing": "Back to the clothing page",
       "call": "Back to the Starsea Call page",
       "creator": "Back to your public page"
-    }
+    },
+    "categories": {
+      "label": "Dress Up categories",
+      "sets": "Outfit sets",
+      "dress": "One-piece",
+      "top": "Tops",
+      "bottom": "Bottoms",
+      "socks": "Socks",
+      "shoes": "Shoes",
+      "accessories": "Accessories",
+      "appearance": "Appearance"
+    },
+    "dressUp": "Dress Up",
+    "swatch": {
+      "skin": "Skin tone #{n}",
+      "hair": "Hair color {n}",
+      "eye": "Eye color {n}",
+      "number": "#{n}",
+      "defaultHair": "Default hair color",
+      "defaultEye": "Default eye color"
+    },
+    "colorPanel": "Color",
+    "emptyCategory": "Nothing in this category yet."
   },
   "look": {
     "skin": "Skin tone",
@@ -2783,7 +2770,7 @@
     "setInList": "{count, plural, one {The piece is in your list} other {All # pieces are in your list}}"
   },
   "friendBoard": {
-    "title": "Friend board",
+    "title": "Yoohoo",
     "pageTitle": "Petit Planet friend codes: share your Star Code and find players to add",
     "lead": "Post your Star Code so other players can add you or visit your planet, and find players on your server. Reading the board needs no account.",
     "rulesTitle": "Board rules",
@@ -2917,7 +2904,7 @@
     "ends": "Ends {date}",
     "copy": "Copy code {code}",
     "removeFailed": "The post could not be removed. Try again.",
-    "toFriends": "Looking for players to add? See the Friend board.",
+    "toFriends": "Looking for players to add? See Yoohoo.",
     "fromFriends": "Event invites and team-ups are on the Codes and groups board.",
     "toLibrary": "Looking for blueprint codes? They have their own page now, MiniCorner, with pictures and every piece each one needs."
   },
@@ -3185,11 +3172,12 @@
     },
     "own": {
       "title": "Your listing",
-      "summary": "Crop prices: {crops} · Shop items: {goods}",
-      "cropsExpired": "Greenmarket prices have changed since you posted. Update your listing to show them again.",
-      "shopExpired": "Glenn's Goods has restocked since you posted. Update your listing to show today's items.",
+      "cropsExpired": "Greenmarket prices have changed since you posted.",
+      "shopExpired": "Glenn's Goods has restocked since you posted.",
       "remove": "Remove my listing",
-      "hidden": "Your listing is hidden while a moderator reviews reports on it."
+      "hidden": "Your listing is hidden while a moderator reviews reports on it.",
+      "removing": "Removing your listing...",
+      "share": "Share picture of my listing"
     },
     "board": {
       "title": "Today's market",
@@ -3339,8 +3327,8 @@
         "failed": "Could not save the photo. Try again.",
         "captureFailed": "The picture could not be taken on this device.",
         "off": "Photo uploads are not available right now.",
-        "noCharacter": "Your avatar is still the default one. Open the Outfit studio, make your look and choose \"Make this my character\" (\"Make it mine\" on a phone). The studio links you back here.",
-        "studio": "Open the Outfit studio",
+        "noCharacter": "Your avatar is still the default one. Open My Look, make your look and choose \"Make this my character\" (\"Make it mine\" on a phone). The studio links you back here.",
+        "studio": "Open My Look",
         "unavailable": "The 3D character could not be shown on this device."
       },
       "passport": {
@@ -3985,7 +3973,7 @@
     "characterLabel": "{name}'s character",
     "viewPlace": "Galaxy and server",
     "avatar": "Your avatar",
-    "avatarLead": "Your public profile shows the avatar you make in the Outfit studio: its hair, eyes, colors and clothes. Change it there and your profile follows.",
+    "avatarLead": "Your public profile shows the avatar you make in My Look: its hair, eyes, colors and clothes. Change it there and your profile follows.",
     "avatarNeedsProfile": "Save your profile first. Your avatar shows on it once it exists."
   },
   "blueprintSocial": {
@@ -4116,20 +4104,20 @@
   "outfitPosts": {
     "title": "Outfits",
     "pageTitle": "Petit Planet MiniCorner outfits: OOTD looks shared by players",
-    "lead": "Outfits of the day from Petit Planet players. See what they're wearing, open a look in the 3D Outfit studio, and share your own.",
+    "lead": "Outfits of the day from Petit Planet players. See what they're wearing, open a look in My Look, and share your own.",
     "tabsLabel": "MiniCorner sections",
     "tabBlueprints": "Blueprints",
     "tabOutfits": "Outfits",
     "share": "Share an outfit",
-    "shareLead": "Post a screenshot of your character or a look you made in the Outfit studio, and list what you're wearing.",
+    "shareLead": "Post a screenshot of your character or a look you made in My Look, and list what you're wearing.",
     "heading": "This outfit",
     "metaHeading": "Petit Planet outfit",
-    "metaDescription": "A Petit Planet outfit with {count, plural, =0 {a look you can open in 3D} one {# clothing piece} other {# clothing pieces}}. See what they're wearing and try it in the Outfit studio.",
-    "openInStudio": "Open in the Outfit studio",
+    "metaDescription": "A Petit Planet outfit with {count, plural, =0 {a look you can open in 3D} one {# clothing piece} other {# clothing pieces}}. See what they're wearing and try it in My Look.",
+    "openInStudio": "Open in My Look",
     "openInStudioHint": "Opens this look on a 3D character so you can turn it around and change pieces.",
-    "noLook": "This post has no Outfit studio look. The clothing is listed below.",
+    "noLook": "This post has no look from My Look. The clothing is listed below.",
     "wearing": "What they're wearing",
-    "noPieces": "No clothing listed. Open the look in the Outfit studio to see each piece.",
+    "noPieces": "No clothing listed. Open the look in My Look to see each piece.",
     "signInToShare": "Sign in to share an outfit",
     "signInLead": "Sign in with Discord to post outfits. Your post shows the creator name you choose, never your Discord name.",
     "detailsTitle": "Your outfit",
@@ -4138,19 +4126,19 @@
     "full": "You have {max} MiniCorner posts, which is the most one account can have. Remove one to share another.",
     "yours": "Your outfits",
     "rules": {
-      "own": "Share your own outfits: a screenshot of your character, a look from the Outfit studio, or both.",
+      "own": "Share your own outfits: a screenshot of your character, a look from My Look, or both.",
       "kind": "Be kind. Unkind posts are removed.",
       "reports": "A post reported by several players is hidden until it is checked."
     },
     "titleLabel": "Outfit name",
     "titlePlaceholder": "Rainy day at the market",
     "noteLabel": "Note (optional)",
-    "lookLabel": "Outfit studio look (optional)",
-    "lookHint": "Paste the share link or code of a look from the Outfit studio. Visitors can open it in 3D.",
+    "lookLabel": "Look from My Look (optional)",
+    "lookHint": "Paste the share link or code of a look from My Look. Visitors can open it in 3D.",
     "lookPlaceholder": "https://miracleparade.com/tools/outfit-studio?l=...",
-    "lookNoCard": "This look has no share picture yet. Share it once from the Outfit studio to make one, or add a screenshot below.",
-    "lookCardAlt": "Share picture of this Outfit studio look",
-    "makeLook": "Make a look in the Outfit studio (opens in a new tab)",
+    "lookNoCard": "This look has no share picture yet. Share it once from My Look to make one, or add a screenshot below.",
+    "lookCardAlt": "Share picture of this look from My Look",
+    "makeLook": "Make a look in My Look (opens in a new tab)",
     "picturesHint": "In-game screenshots of your character. The first one is the cover.",
     "dropHint": "You can also drag pictures here or paste one from the clipboard.",
     "pictureTooBig": "The outfit was saved, but a picture is too large even after shrinking it. Try a smaller one and save again.",
@@ -4158,25 +4146,25 @@
     "uploadsOff": "The outfit was saved, but picture uploads are not available right now.",
     "tooManyPictures": "An outfit can have up to {max} pictures.",
     "piecesLabel": "What you're wearing ({count}/{max})",
-    "piecesHint": "List the clothing so others can find each piece. Optional when you add an Outfit studio look.",
+    "piecesHint": "List the clothing so others can find each piece. Optional when you add a look from My Look.",
     "scanHint": "Upload a screenshot of your character or wardrobe and we'll fill in the clothing we recognize. Check the list before you post.",
     "addPiece": "Add clothing",
     "removePiece": "Remove {name}",
     "asCharacter": "Also save this as my character",
-    "asCharacterHint": "Puts this outfit on your saved character in the Outfit studio and around the site. Your hair, eyes and colors stay unless the look changes them.",
+    "asCharacterHint": "Puts this outfit on your saved character in My Look and around the site. Your hair, eyes and colors stay unless the look changes them.",
     "post": "Post outfit",
     "posted": "Your outfit is posted.",
     "characterSaved": "Your saved character is now wearing this outfit.",
     "characterSkipped": "Your saved character was not changed. These pieces have no 3D model yet, or the wardrobe could not load.",
     "viewPost": "View your post",
-    "openStudio": "Open the Outfit studio",
+    "openStudio": "Open My Look",
     "keepEditing": "Keep editing",
     "errors": {
       "title": "Give your outfit a name.",
       "titleLong": "That name is too long.",
       "noteLong": "That note is too long.",
-      "empty": "Add an Outfit studio look or at least one clothing piece.",
-      "look": "That doesn't look like an Outfit studio link or code.",
+      "empty": "Add a look from My Look or at least one clothing piece.",
+      "look": "That doesn't look like a My Look link or code.",
       "piecesMany": "An outfit can list up to {max} pieces."
     }
   },
@@ -4239,7 +4227,7 @@
     "crafting": "craft, materials, ingredients, cost, shopping list",
     "flowers": "flowers, breeding, hybrids, colors, cross pollinate",
     "gifts": "gifts, presents, loves, likes, favorite, friendship",
-    "friends": "friends, friend codes, add friends, players",
+    "friends": "friends, friend codes, add friends, players, friend board, yoohoo",
     "blueprints": "blueprints, designs, house codes, builds, share",
     "codeBoard": "groups, clubs, codes, community, invite",
     "tradeBoard": "trade, trading, swap, buy, sell, exchange",
@@ -4251,9 +4239,9 @@
     "calls": "gacha, pulls, wishes, banners, pity, history",
     "arbor": "luca arbor, tree, levels, upgrade, growth",
     "recipeFinder": "recipes, cooking, dishes, ingredients, what can I cook",
-    "studio": "dress up, try on, 3d, wardrobe, clothes, outfit, fashion",
+    "studio": "dress up, try on, 3d, wardrobe, clothes, outfit, fashion, outfit studio, my look",
     "planner": "home, layout, room, floor plan, furniture, decorate, design",
-    "calendar": "events, birthdays, timeline, event clock, schedule, dates",
+    "calendar": "events, birthdays, timeline, event clock, schedule, dates, calendar, event center",
     "data": "tables, spreadsheet, raw data, stats, numbers",
     "systems": "mechanics, how it works, rules, game systems",
     "codes": "redeem, codes, promo codes, gift codes, free rewards",
@@ -4261,10 +4249,10 @@
     "tools": "tools, calculators, planners, utilities",
     "news": "news, announcements, updates, patch notes",
     "changelog": "changelog, site updates, what is new, release notes",
-    "guides": "guides, walkthrough, tips, how to, beginner",
+    "guides": "guides, walkthrough, tips, how to, beginner, life guide",
     "images": "images, pictures, icons, art, wallpapers",
     "starsea-call": "gacha, banners, pulls, wishes, rates",
-    "gallery": "collection, encyclopedia, fish, bugs, critters, catalog",
+    "gallery": "omnidex, collection, encyclopedia, fish, bugs, critters, dishes, food, catalog, gallery, omni gallery",
     "neighbors": "villagers, characters, residents, birthdays",
     "shops": "stores, buy, merchants, stock",
     "currencies": "money, coins, gems, premium currency",

@@ -53,7 +53,7 @@ describe("fixtures", () => {
       forage: 8,
       furniture: 12,
       clothing: 2,
-      recipe: 10,
+      recipe: 12,
       planetoid: 6,
       currency: 2,
       shop: 2,

@@ -257,7 +257,7 @@ Chinese (both scripts), Korean and Thai use the reader's system font after the t
 
 **The Named Step Rule.** Components use the `text-*` steps above, never literal sizes.
 
-**Sentence case.** Every label, button, heading and menu group is in sentence case ("Daily tracker", "Neighbor planner"); names from the game keep the game's own capitals ("Omni Gallery", "Starsea Call", "Chef Level"). No uppercase label styling.
+**Sentence case.** Every label, button, heading and menu group is in sentence case ("Daily tracker", "Neighbor planner"); names from the game keep the game's own capitals ("Omnidex", "Starsea Call", "Chef Level"). No uppercase label styling.
 
 ## Layout
 

@@ -16,10 +16,9 @@ import { useAccount } from "@/app/components/account/account-store";
 import { Notice } from "@/app/components/contribute/shared";
 import { setServer, useServer } from "@/app/components/server/server-store";
 import { useAddressState } from "@/app/components/tools/calculator-parts";
-import { ConfirmButton } from "@/app/components/tools/FriendBoard";
+import { MarketShareCard } from "@/app/components/tools/MarketShareCard";
 import { MarketItemSheet } from "@/app/components/tools/MarketItemSheet";
 import { MarketListSheet } from "@/app/components/tools/MarketListSheet";
-import { MarketShareCard } from "@/app/components/tools/MarketShareCard";
 import {
   GridSkeleton,
   PriceFrom,
@@ -40,14 +39,12 @@ import {
   IconTile,
   LeafHeading,
   ScrollFade,
-  SectionMark,
   Segmented,
   Select,
   Status,
   Tag,
   chipClasses,
 } from "@/app/components/ui";
-import { usePlanetSaves } from "@/app/components/account/planet-saved";
 import { usePlayer } from "@/app/components/account/player-store";
 import type { Locale } from "@/i18n/locales";
 import type { PlayerProfile } from "@/lib/player-profile";
@@ -63,11 +60,10 @@ import {
   type MarketShopEntry,
   type OwnFriendCard,
   type OwnMarketListing,
-  type PassportState,
   signInHref,
 } from "@/lib/editor-api";
 import { passportStamp } from "@/lib/passport-stamp";
-import { marketCardPath, passportCardPath } from "@/lib/share-card/market";
+import { marketCardPath } from "@/lib/share-card/market";
 import { entityHref } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
 import {
@@ -316,7 +312,6 @@ function CropsView({
   locale,
   money,
   onOpen,
-  onList,
 }: {
   crops: readonly MarketCropEntry[];
   wanted: readonly string[];
@@ -324,7 +319,6 @@ function CropsView({
   locale: Locale;
   money: (amount: number) => string;
   onOpen: (id: string) => void;
-  onList: () => void;
 }) {
   const t = useTranslations("marketBoard");
   const posted = new Map(crops.map((crop) => [crop.id, crop]));
@@ -371,13 +365,17 @@ function CropsView({
             );
             return (
               <li key={crop.id} className="min-w-0">
-                <button
-                  type="button"
-                  onClick={() => (entry ? onOpen(crop.id) : onList())}
-                  className="tile tile-lift flex h-full w-full cursor-pointer flex-col justify-center gap-2 p-3 text-left"
-                >
-                  {body}
-                </button>
+                {entry ? (
+                  <button
+                    type="button"
+                    onClick={() => onOpen(crop.id)}
+                    className="tile tile-lift flex h-full w-full cursor-pointer flex-col justify-center gap-2 p-3 text-left"
+                  >
+                    {body}
+                  </button>
+                ) : (
+                  <div className="tile flex h-full w-full flex-col justify-center gap-2 p-3 text-left">{body}</div>
+                )}
               </li>
             );
           })}
@@ -440,7 +438,6 @@ export function MarketBoard({
   const saveErrorText = useSaveErrorText();
   const memory = useMarketMemory();
   const player = usePlayer();
-  const planetSaves = usePlanetSaves();
   const account = useAccount({ eager: true });
   const me = account.status === "signedIn" ? account.me.user : null;
   const userId = me?.id ?? null;
@@ -457,7 +454,6 @@ export function MarketBoard({
   const [stamp, setStamp] = useState(0);
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [own, setOwn] = useState<{ key: string; listing: OwnMarketListing | null } | null>(null);
-  const [passport, setPassport] = useState<{ userId: string; state: PassportState } | null>(null);
   const [friend, setFriend] = useState<{ userId: string; card: OwnFriendCard | null } | null>(null);
   const [notice, setNotice] = useState<FormNotice | null>(null);
   const [busy, setBusy] = useState(false);
@@ -516,20 +512,6 @@ export function MarketBoard({
       current = false;
     };
   }, [ownerKey, token]);
-
-  useEffect(() => {
-    if (!userId) return;
-    let current = true;
-    editorApi
-      .passportState()
-      .then((state) => {
-        if (current) setPassport({ userId, state });
-      })
-      .catch(() => undefined);
-    return () => {
-      current = false;
-    };
-  }, [userId, planetSaves]);
 
   useEffect(() => {
     if (!userId) return;
@@ -599,50 +581,18 @@ export function MarketBoard({
     }
   }
 
-  async function changePassportUid(shown: boolean): Promise<boolean> {
-    if (!userId) return false;
-    try {
-      setPassport({ userId, state: await editorApi.setPassportUid(shown) });
-      return true;
-    } catch {
-      return false;
-    }
-  }
-
-  async function changePassportShape(shape: "wide" | "tall"): Promise<boolean> {
-    if (!userId) return false;
-    try {
-      setPassport({ userId, state: await editorApi.setPassportShape(shape) });
-      return true;
-    } catch {
-      return false;
-    }
-  }
-
-  async function refreshOwn() {
-    if (ownerKey === null) return;
-    if (userId) {
-      editorApi
-        .passportState()
-        .then((state) => setPassport({ userId, state }))
-        .catch(() => undefined);
-    }
-    try {
-      setOwn({ key: ownerKey, listing: (await editorApi.myMarketListing(token)).listing });
-    } catch {
-    }
-  }
-
-  async function removeOwn() {
-    if (ownerKey === null) return;
+  async function removeOwn(): Promise<string | null> {
+    if (ownerKey === null) return fb("errors.failed");
     setBusy(true);
     try {
       await editorApi.deleteMarketListing(token);
       setOwn({ key: ownerKey, listing: null });
       setNotice({ tone: "done", text: t("share.deleted") });
+      closeList();
       reload();
+      return null;
     } catch (error) {
-      setNotice({ tone: "error", text: saveErrorText(error) });
+      return saveErrorText(error);
     } finally {
       setBusy(false);
     }
@@ -703,18 +653,35 @@ export function MarketBoard({
       <p className="text-small text-muted">
         {t("board.notPosted", { name: sought?.name ?? "" })}
       </p>
-      <Button onClick={openList}>{t("share.open")}</Button>
+      {!mine?.listing && <Button onClick={openList}>{t("share.open")}</Button>}
     </div>
   );
 
-  const ownPassport = passport && passport.userId === userId ? passport.state : null;
-  const passportHref = !settled
-    ? null
-    : !userId
-      ? signInHref("/account#passport")
-      : mine?.listing && !mine.listing.hidden
-        ? "#my-passport"
-        : "/account#passport";
+  const share =
+    !userId && mine?.listing && !mine.listing.hidden ? (
+      <details className="group/share mt-3 border-t-2 border-line pt-1">
+        <summary className="link flex min-h-11 cursor-pointer list-none items-center gap-1 text-small font-bold [&::-webkit-details-marker]:hidden">
+          {t("own.share")}
+          <ChevronRight
+            aria-hidden
+            className="size-3.5 transition-transform duration-150 group-open/share:rotate-90"
+            strokeWidth={3}
+          />
+        </summary>
+        <div className="pt-2">
+          <MarketShareCard
+            heading={false}
+            name={mine.listing.id}
+            cardPath={(format) => marketCardPath(mine.listing!.id, format)}
+            stamp={passportStamp([mine.listing.savedAt])}
+            kind={mine.listing.kind}
+            photo={mine.listing.photo}
+            onPhotoChange={() => undefined}
+            uid={null}
+          />
+        </div>
+      </details>
+    ) : null;
   const empty = data !== null && (view === "crops" ? data.crops.length : data.shop.length) === 0;
 
   return (
@@ -723,13 +690,13 @@ export function MarketBoard({
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
           <div className="min-w-0">{heading}</div>
           <div className="flex flex-none flex-wrap items-center gap-x-4 gap-y-1">
-            {passportHref !== null &&
-              (userId && !passportHref.startsWith("#") ? (
+            {settled &&
+              (userId ? (
                 <Link href="/account#passport" className="link text-small font-bold">
                   {t("share.makePassport")}
                 </Link>
               ) : (
-                <a href={passportHref} rel={userId ? undefined : "nofollow"} className="link text-small font-bold">
+                <a href={signInHref("/account#passport")} rel="nofollow" className="link text-small font-bold">
                   {t("share.makePassport")}
                 </a>
               ))}
@@ -757,63 +724,25 @@ export function MarketBoard({
 
       {notice && <Notice tone={notice.tone}>{notice.text}</Notice>}
       {mine?.listing && (
-        <section id="my-passport" aria-labelledby={`${uid}-own`} className="panel flex scroll-mt-24 flex-col gap-2">
-          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-            <SectionMark tone="gallery" className="size-[1.375rem]" />
-            <h2 id={`${uid}-own`} className="text-subhead">
-              {t("own.title")}
-            </h2>
-            <span className="font-display text-small font-extrabold tracking-wide tabular-nums">
-              {mine.listing.starCode}
+        <p className="-mt-1 text-fine leading-relaxed text-muted sm:-mt-2">
+          {t("own.title")} <b className="font-display text-small tracking-wide text-ink tabular-nums">{mine.listing.starCode}</b>
+          {isServer(mine.listing.server) && <> · {serverName(mine.listing.server)}</>} · {age(mine.listing.savedAt)}
+          {mine.listing.cropsExpired && (
+            <span className="ms-1 box-decoration-clone rounded-tag bg-tag-warning px-2 py-0.5 font-bold text-tag-warning-ink">
+              {t("own.cropsExpired")}
             </span>
-            {isServer(mine.listing.server) && <Tag>{serverName(mine.listing.server)}</Tag>}
-            <span className="text-fine text-muted">{age(mine.listing.savedAt)}</span>
-          </div>
-          <p className="text-fine tabular-nums">
-            {t("own.summary", {
-              crops: mine.listing.crops.length,
-              goods: mine.listing.shop.length,
-            })}
-          </p>
-          {mine.listing.cropsExpired && <Notice>{t("own.cropsExpired")}</Notice>}
-          {mine.listing.shopExpired && <Notice>{t("own.shopExpired")}</Notice>}
-          {mine.listing.hidden && <Notice>{t("own.hidden")}</Notice>}
-          {!mine.listing.hidden && (
-            <MarketShareCard
-              name={mine.listing.id}
-              cardPath={(format) =>
-                ownPassport ? passportCardPath(ownPassport.token, format) : marketCardPath(mine.listing!.id, format)
-              }
-              stamp={passportStamp([
-                mine.listing.savedAt,
-                planetSaves,
-                ownPassport?.showUid,
-                ownPassport?.kind,
-                ownPassport?.shape,
-              ])}
-              kind={mine.listing.kind}
-              photo={mine.listing.photo}
-              onPhotoChange={() => void refreshOwn()}
-              shape={
-                ownPassport ? { value: ownPassport.shape ?? "wide", onChange: changePassportShape } : undefined
-              }
-              uid={
-                userId
-                  ? { available: player.uid !== "", shown: ownPassport?.showUid ?? false, onChange: changePassportUid }
-                  : null
-              }
-            />
           )}
-          <div>
-            <ConfirmButton
-              label={t("own.remove")}
-              confirmLabel={fb("removeYes")}
-              cancelLabel={fb("keep")}
-              disabled={busy}
-              onConfirm={removeOwn}
-            />
-          </div>
-        </section>
+          {mine.listing.shopExpired && (
+            <span className="ms-1 box-decoration-clone rounded-tag bg-tag-warning px-2 py-0.5 font-bold text-tag-warning-ink">
+              {t("own.shopExpired")}
+            </span>
+          )}
+          {mine.listing.hidden && (
+            <span className="ms-1 box-decoration-clone rounded-tag bg-tag-warning px-2 py-0.5 font-bold text-tag-warning-ink">
+              {t("own.hidden")}
+            </span>
+          )}
+        </p>
       )}
 
       <div className="sticky top-[calc(var(--spacing-header)-0.375rem)] z-20 -mx-3.5 grid gap-1.5 border-b-2 border-line bg-sheet px-3.5 pt-3 pb-2 sm:-mx-[1.625rem] sm:px-[1.625rem] md:grid-cols-2 lg:grid-cols-[auto_auto_minmax(0,1fr)] lg:items-center">
@@ -917,7 +846,6 @@ export function MarketBoard({
               locale={locale}
               money={money}
               onOpen={(id) => openItem("crops", id)}
-              onList={openList}
             />
           )}
           {empty && (
@@ -941,9 +869,11 @@ export function MarketBoard({
                       {t("board.seeView", { place: t(view === "crops" ? "views.goods" : "views.crops") })}
                     </Button>
                   )}
-                  <Button size="compact" onClick={openList}>
-                    {t("share.open")}
-                  </Button>
+                  {settled && !mine?.listing && (
+                    <Button size="compact" onClick={openList}>
+                      {t("share.open")}
+                    </Button>
+                  )}
                 </>
               }
             >
@@ -1016,6 +946,9 @@ export function MarketBoard({
           recent={memory.recent}
           now={now}
           onSubmit={saveListing}
+          onRemove={mine?.listing ? removeOwn : null}
+          removing={busy}
+          share={share}
           onClose={closeList}
         />
       )}
