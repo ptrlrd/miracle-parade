@@ -205,7 +205,8 @@
     },
     "tab": {
       "gallery": "Omnidex"
-    }
+    },
+    "passport": "Hộ chiếu"
   },
   "kinds": {
     "neighbor": "Hàng xóm",
@@ -1674,6 +1675,10 @@
       "blueprints": {
         "title": "Góc Phố Nhỏ",
         "body": "Mã bản thiết kế phòng và vườn từ người chơi khác, kèm mọi món đồ mỗi bản cần."
+      },
+      "passport": {
+        "title": "Hộ chiếu hành tinh",
+        "body": "Tấm thẻ hình ảnh có tên, Mã Trời Sao và bạn thân của bạn để đăng ở bất cứ đâu."
       }
     },
     "groups": {
@@ -2513,7 +2518,8 @@
     "remove": "Gỡ bỏ",
     "removeYes": "Có, gỡ bỏ",
     "removeFailed": "Không thể gỡ bỏ thẻ. Hãy thử lại.",
-    "showAll": "Hiện tất cả"
+    "showAll": "Hiện tất cả",
+    "makePassport": "Làm hộ chiếu của bạn"
   },
   "codeBoard": {
     "title": "Mã và nhóm",
@@ -2913,6 +2919,12 @@
         "dismiss": "Bỏ qua báo cáo",
         "hidden": "Đang ẩn",
         "count": "{count, plural, other {# báo cáo}}"
+      }
+    },
+    "card": {
+      "passport": {
+        "emptyLead": "Thêm tên trong game và Mã Trời Sao ở trên, hộ chiếu của bạn sẽ hiện ở đây.",
+        "emptyAction": "Làm hộ chiếu của tôi"
       }
     }
   },
@@ -3674,7 +3686,8 @@
     "developers": "API, nhà phát triển, JSON, endpoint",
     "iconIndex": "biểu tượng, sprite, tài nguyên, danh sách biểu tượng",
     "contribute": "đóng góp, chỉnh sửa, giúp đỡ, sửa wiki",
-    "privacy": "quyền riêng tư, cookie, theo dõi"
+    "privacy": "quyền riêng tư, cookie, theo dõi",
+    "passport": "hộ chiếu, hộ chiếu hành tinh, thẻ hồ sơ, thẻ căn cước, chia sẻ mã trời sao, mã kết bạn, chia sẻ hồ sơ"
   },
   "shareCard": {
     "tagline": "Wiki {game}",
@@ -3694,5 +3707,55 @@
     "postToX": "Đăng lên X",
     "more": "Ứng dụng khác",
     "post": "{title} #PetitPlanet"
+  },
+  "passportPage": {
+    "title": "Hộ chiếu hành tinh",
+    "pageTitle": "Hộ chiếu hành tinh: thẻ chia sẻ kèm Mã Trời Sao của bạn",
+    "lead": "Tạo tấm thẻ hình ảnh có tên trong game, Mã Trời Sao và bạn thân, rồi đăng lên Discord hoặc bất cứ nơi nào người chơi hỏi mã kết bạn.",
+    "what": "Hộ chiếu hành tinh là tấm thẻ hình ảnh có tên trong game, Mã Trời Sao và tối đa ba bạn thân, với nhân vật của bạn hoặc một Hàng xóm yêu thích làm chân dung. Hãy đăng ở nơi người chơi hỏi Mã Trời Sao.",
+    "discord": "Thích dùng Discord hơn? <bot>Mobai</bot>, bot của chúng tôi, đăng giúp bạn bằng lệnh /profile share.",
+    "sampleAlt": "Hộ chiếu hành tinh mẫu của người chơi hư cấu tên Moonbeam",
+    "sampleNote": "Một ví dụ hư cấu.",
+    "action": {
+      "signIn": "Đăng nhập để làm hộ chiếu",
+      "make": "Làm hộ chiếu của tôi",
+      "edit": "Sửa hộ chiếu của tôi",
+      "makeHint": "Thêm tên và Mã Trời Sao là có thể chia sẻ ngay.",
+      "editHint": "Đổi thông tin, ảnh hoặc hình dạng, hoặc sao chép ảnh và liên kết."
+    },
+    "stepsTitle": "Cách làm",
+    "steps": {
+      "signIn": {
+        "title": "Đăng nhập bằng Discord",
+        "body": "Một cú nhấp, không cần mật khẩu mới. Tài khoản của bạn giữ hộ chiếu."
+      },
+      "details": {
+        "title": "Thêm thông tin",
+        "body": "Nhập tên trong game và Mã Trời Sao. Hãy thay đồ cho nhân vật trong <look>My Look</look> nếu muốn chân dung riêng."
+      },
+      "share": {
+        "title": "Chia sẻ",
+        "body": "Sao chép ảnh, tải về hoặc sao chép liên kết rồi đăng ở bất cứ đâu."
+      }
+    },
+    "faqTitle": "Câu hỏi",
+    "faq": {
+      "shown": {
+        "q": "Hộ chiếu của tôi có gì?",
+        "a": "Tên trong game, Mã Trời Sao, tối đa ba bạn thân và một chân dung. Nếu bạn đăng giá trên Chợ, giá cũng hiện ra."
+      },
+      "uid": {
+        "q": "UID của tôi có hiện không?",
+        "a": "Không. UID không có trên thẻ trừ khi bạn bật \"Hiện UID của tôi trên hộ chiếu\" trong phần hộ chiếu của tài khoản."
+      },
+      "shape": {
+        "q": "Tôi có đổi được hình dạng không?",
+        "a": "Được. Chọn ngang hoặc dọc trong phần hộ chiếu của tài khoản. Discord và liên kết chia sẻ dùng hình dạng đó."
+      },
+      "remove": {
+        "q": "Làm sao để xóa thông tin của tôi?",
+        "a": "Xóa trong thông tin người chơi của tài khoản và gỡ ảnh ở phần hộ chiếu. Thẻ chỉ hiện những gì bạn đã nhập."
+      }
+    }
   }
 }

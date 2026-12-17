@@ -16,6 +16,7 @@ import { useAccount } from "@/app/components/account/account-store";
 import { Notice } from "@/app/components/contribute/shared";
 import { setServer, useServer } from "@/app/components/server/server-store";
 import { useAddressState } from "@/app/components/tools/calculator-parts";
+import { PassportLink } from "@/app/components/passport/PassportLink";
 import { MarketShareCard } from "@/app/components/tools/MarketShareCard";
 import { MarketItemSheet } from "@/app/components/tools/MarketItemSheet";
 import { MarketListSheet } from "@/app/components/tools/MarketListSheet";
@@ -60,7 +61,6 @@ import {
   type MarketShopEntry,
   type OwnFriendCard,
   type OwnMarketListing,
-  signInHref,
 } from "@/lib/editor-api";
 import { passportStamp } from "@/lib/passport-stamp";
 import { marketCardPath } from "@/lib/share-card/market";
@@ -689,17 +689,8 @@ export function MarketBoard({
       <header id={SHARE_ANCHOR} className="flex scroll-mt-24 flex-col gap-1.5">
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
           <div className="min-w-0">{heading}</div>
-          <div className="flex flex-none flex-wrap items-center gap-x-4 gap-y-1">
-            {settled &&
-              (userId ? (
-                <Link href="/account#passport" className="link text-small font-bold">
-                  {t("share.makePassport")}
-                </Link>
-              ) : (
-                <a href={signInHref("/account#passport")} rel="nofollow" className="link text-small font-bold">
-                  {t("share.makePassport")}
-                </a>
-              ))}
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
+            <PassportLink label={t("share.makePassport")} size="md" />
             <Button onClick={openList} className="flex-none">
               {mine?.listing ? t("share.update") : t("share.open")}
             </Button>

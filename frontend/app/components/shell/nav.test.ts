@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ROUTE_SEGMENTS, sectionTitleKey } from "@/lib/entity-links";
-import { DATABASE_NAV, isActive, NAV_GROUPS, NAV_ITEMS } from "./nav";
+import { DATABASE_NAV, isActive, isNew, NAV_GROUPS, NAV_ITEMS, PASSPORT_ITEM } from "./nav";
 
 describe("isActive", () => {
   it("lights an entry up on its own list and pages only", () => {
@@ -44,5 +44,17 @@ describe("sections", () => {
 
   it("titles every section with its navigation name", () => {
     for (const segment of ROUTE_SEGMENTS) expect(sectionTitleKey(segment)).toBe(`nav.${segment}`);
+  });
+});
+
+describe("new badges", () => {
+  it("marks only the passport", () => {
+    expect(isNew(PASSPORT_ITEM.key)).toBe(true);
+    expect(isNew("market")).toBe(false);
+  });
+
+  it("lights the passport item up on its own page", () => {
+    expect(isActive("/tools/passport", PASSPORT_ITEM.href)).toBe(true);
+    expect(isActive("/tools/gifts", PASSPORT_ITEM.href)).toBe(false);
   });
 });

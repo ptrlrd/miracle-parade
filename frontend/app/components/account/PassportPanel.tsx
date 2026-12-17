@@ -5,6 +5,8 @@ import { useTranslations } from "next-intl";
 import { MarketShareCard } from "@/app/components/tools/MarketShareCard";
 import { usePlanetSaves } from "@/app/components/account/planet-saved";
 import { usePlayer } from "@/app/components/account/player-store";
+import { PLAYER_NAME_FIELD } from "@/app/components/account/PlayerForm";
+import { Button, EmptyState } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { editorApi, type PassportState } from "@/lib/editor-api";
 import { passportStamp } from "@/lib/passport-stamp";
@@ -53,6 +55,14 @@ export function PassportPanel() {
     }
   }
 
+  const started = player.name !== "" || player.starCode !== "";
+
+  function startFilling() {
+    const field = document.getElementById(PLAYER_NAME_FIELD);
+    field?.scrollIntoView({ block: "center" });
+    field?.focus({ preventScroll: true });
+  }
+
   return (
     <section
       id="passport"
@@ -63,7 +73,20 @@ export function PassportPanel() {
         <h2 id={heading}>{t("title")}</h2>
         <p className="mt-1 max-w-measure text-small text-muted">{t("lead")}</p>
       </div>
-      {state && (
+      {!started && (
+        <EmptyState
+          mark="planet"
+          className="max-w-[34rem]"
+          action={
+            <Button size="compact" onClick={startFilling}>
+              {t("emptyAction")}
+            </Button>
+          }
+        >
+          {t("emptyLead")}
+        </EmptyState>
+      )}
+      {started && state && (
         <div className="max-w-[34rem]">
           <MarketShareCard
             name={state.token}

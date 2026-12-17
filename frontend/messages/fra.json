@@ -205,7 +205,8 @@
     },
     "tab": {
       "gallery": "Omnidex"
-    }
+    },
+    "passport": "Passeport"
   },
   "kinds": {
     "neighbor": "Voisin",
@@ -1674,6 +1675,10 @@
       "blueprints": {
         "title": "Coin cosy",
         "body": "Codes de plan de pièces et de jardins partagés par les joueurs, avec tous les objets nécessaires."
+      },
+      "passport": {
+        "title": "Passeport de planète",
+        "body": "Une carte illustrée avec ton nom, ton code stellaire et tes meilleurs amis, à poster partout."
       }
     },
     "groups": {
@@ -2513,7 +2518,8 @@
     "remove": "Retirer",
     "removeYes": "Oui, la retirer",
     "removeFailed": "La carte n'a pas pu être retirée. Réessaie.",
-    "showAll": "Tout afficher"
+    "showAll": "Tout afficher",
+    "makePassport": "Crée ton passeport"
   },
   "codeBoard": {
     "title": "Codes et groupes",
@@ -2913,6 +2919,12 @@
         "dismiss": "Rejeter les signalements",
         "hidden": "Masquée",
         "count": "{count, plural, one {# signalement} other {# signalements}}"
+      }
+    },
+    "card": {
+      "passport": {
+        "emptyLead": "Ajoute ci-dessus ton nom en jeu et ton code stellaire, et ton passeport apparaîtra ici.",
+        "emptyAction": "Créer mon passeport"
       }
     }
   },
@@ -3674,7 +3686,8 @@
     "developers": "API, développeurs, JSON, points d'accès",
     "iconIndex": "icônes, sprites, ressources, liste d'icônes",
     "contribute": "contribuer, modifier, aider, éditer le wiki",
-    "privacy": "confidentialité, cookies, suivi"
+    "privacy": "confidentialité, cookies, suivi",
+    "passport": "passeport, passeport de planète, carte de profil, carte d'identité, partager code stellaire, code ami, partager profil"
   },
   "shareCard": {
     "tagline": "Wiki {game}",
@@ -3694,5 +3707,55 @@
     "postToX": "Publier sur X",
     "more": "Autres applis",
     "post": "{title} #PetitPlanet"
+  },
+  "passportPage": {
+    "title": "Passeport de planète",
+    "pageTitle": "Passeport de planète : une carte à partager avec ton code stellaire",
+    "lead": "Crée une carte illustrée avec ton nom en jeu, ton code stellaire et tes meilleurs amis, et poste-la sur Discord ou partout où l'on demande un code ami.",
+    "what": "Un passeport de planète est une carte illustrée avec ton nom en jeu, ton code stellaire et jusqu'à trois meilleurs amis, avec ton personnage ou un voisin préféré en portrait. Poste-le partout où l'on demande un code stellaire.",
+    "discord": "Tu préfères Discord ? <bot>Mobai</bot>, notre bot, le poste avec la commande /profile share.",
+    "sampleAlt": "Un exemple de passeport pour un joueur imaginaire, Moonbeam",
+    "sampleNote": "Un exemple inventé.",
+    "action": {
+      "signIn": "Connecte-toi pour créer ton passeport",
+      "make": "Créer mon passeport",
+      "edit": "Modifier mon passeport",
+      "makeHint": "Ajoute ton nom et ton code stellaire, et il est prêt à partager.",
+      "editHint": "Change tes informations, ta photo ou la forme, ou copie l'image et le lien."
+    },
+    "stepsTitle": "Comment ça marche",
+    "steps": {
+      "signIn": {
+        "title": "Connecte-toi avec Discord",
+        "body": "Un clic, sans nouveau mot de passe. Ton compte garde ton passeport."
+      },
+      "details": {
+        "title": "Ajoute tes informations",
+        "body": "Saisis ton nom en jeu et ton code stellaire. Habille ton personnage dans <look>My Look</look> si tu veux ton propre portrait."
+      },
+      "share": {
+        "title": "Partage-le",
+        "body": "Copie l'image, télécharge-la ou copie le lien, et poste-la où tu veux."
+      }
+    },
+    "faqTitle": "Questions",
+    "faq": {
+      "shown": {
+        "q": "Que contient mon passeport ?",
+        "a": "Ton nom en jeu, ton code stellaire, jusqu'à trois meilleurs amis et un portrait. Si tu publies des prix sur le Marché, ils s'affichent aussi."
+      },
+      "uid": {
+        "q": "Mon UID est-il affiché ?",
+        "a": "Non. Il reste hors de la carte tant que tu n'actives pas « Afficher mon UID sur mon passeport » dans la section passeport de ton compte."
+      },
+      "shape": {
+        "q": "Puis-je changer la forme ?",
+        "a": "Oui. Choisis large ou haute dans la section passeport de ton compte. Discord et les liens partagés utilisent cette forme."
+      },
+      "remove": {
+        "q": "Comment retirer mes informations ?",
+        "a": "Efface-les dans les détails de joueur de ton compte et retire la photo dans la section passeport. La carte n'affiche que ce que tu as saisi."
+      }
+    }
   }
 }

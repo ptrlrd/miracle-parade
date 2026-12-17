@@ -8,6 +8,7 @@ import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { Trash2 } from "lucide-react";
 import { useSocial } from "@/app/components/blueprints/social-store";
 import { ChipPicker, languageOptions, useDetailNames } from "@/app/components/profile/ProfileParts";
+import { PassportLink } from "@/app/components/passport/PassportLink";
 import { Link } from "@/i18n/navigation";
 import { useAccount } from "@/app/components/account/account-store";
 import { Notice } from "@/app/components/contribute/shared";
@@ -676,7 +677,10 @@ export function FriendBoard() {
         aria-labelledby={`${uid}-yours-title`}
         className="panel flex scroll-mt-[calc(var(--spacing-header)+1rem)] flex-col gap-3"
       >
-        <h2 id={`${uid}-yours-title`}>{t("yours")}</h2>
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <h2 id={`${uid}-yours-title`}>{t("yours")}</h2>
+          <PassportLink label={t("makePassport")} />
+        </div>
         {(account.status === "idle" || account.status === "loading" || (userId && !mine)) && (
           <p role="status" className="text-small text-muted">
             {t("checking")}

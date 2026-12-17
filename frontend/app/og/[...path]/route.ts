@@ -1,5 +1,6 @@
 import { readMarketCardPath, readPassportCardPath } from "@/lib/share-card/market";
-import { marketCard, passportCard, shareCard } from "@/lib/share-card/service";
+import { readSamplePassportPath } from "@/lib/share-card/sample";
+import { marketCard, passportCard, samplePassportCard, shareCard } from "@/lib/share-card/service";
 import { readCardPath } from "@/lib/share-card/url";
 import { SHARE_IMAGE } from "@/lib/site";
 
@@ -13,6 +14,8 @@ export async function GET(_request: Request, { params }: { params: Promise<{ pat
     return cardResponse(target && (() => marketCard(target.id, target.format)));
   }
   if (segments[0] === "passport") {
+    const sample = readSamplePassportPath(segments);
+    if (sample) return cardResponse(() => samplePassportCard(sample.format));
     const target = readPassportCardPath(segments);
     return cardResponse(target && (() => passportCard(target.token, target.format)));
   }

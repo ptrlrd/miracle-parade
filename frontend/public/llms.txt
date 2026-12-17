@@ -37,6 +37,7 @@ Pages are available in 15 languages. English is at the paths below; other langua
 - [Event Center](https://miracleparade.com/calendar): the event calendar with what is on now and what is coming up
 - [My Look](https://miracleparade.com/tools/outfit-studio): dress a 3D character in any clothing and share the look
 - [Yoohoo](https://miracleparade.com/tools/friend-board): friend codes players share to find each other
+- [Planet Passport](https://miracleparade.com/tools/passport): make a shareable picture card with your name, Star Code and best friends
 - [Tools](https://miracleparade.com/tools): the full list of tools
 - [Profit calculator](https://miracleparade.com/tools/profit-calculator): compare sell prices
 - [Trading board](https://miracleparade.com/tools/trade-board): player listings of items wanted and offered

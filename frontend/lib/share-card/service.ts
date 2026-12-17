@@ -17,6 +17,7 @@ import {
 } from "./market";
 import { DOUGH_CARD_ICON } from "./hosts";
 import { renderMarketCard } from "./market-render";
+import { SAMPLE_PASSPORT } from "./sample";
 import { cardModel, cardWords, homeCard, type CardWords } from "./resolve";
 
 export interface RenderedCard {
@@ -159,6 +160,10 @@ export async function marketCard(
     `/api/editor/market/listings/${encodeURIComponent(id)}/card`,
   );
   return source ? renderSource(source, format) : null;
+}
+
+export function samplePassportCard(format: MarketCardFormat = "wide"): Promise<ArrayBuffer> {
+  return renderSource(SAMPLE_PASSPORT, format);
 }
 
 export async function passportCard(
