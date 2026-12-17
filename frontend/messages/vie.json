@@ -1978,7 +1978,29 @@
     "schematic": "Vị trí mang tính sơ đồ: các Đảo Sao được dàn đều trong vùng quanh Nhà Ga của bạn, không đặt đúng nơi trò chơi đặt chúng.",
     "kinds": "Loại đảo",
     "viewLabel": "Hiển thị dạng",
-    "sameCreatures": "Các sinh vật giống hệt cũng xuất hiện ở {islets}."
+    "sameCreatures": "Các sinh vật giống hệt cũng xuất hiện ở {islets}.",
+    "tierGuide": {
+      "summary": "Cách hoạt động của bậc",
+      "intro": "Một Đảo Sao có thể xuất hiện ở tối đa ba phiên bản, ở đây gọi là bậc, và bạn nhận được bậc nào là do may rủi. Ở hầu hết các Đảo Sao, bậc 1 là 55%, bậc 2 là 35% và bậc 3 là 10%. Bậc 1 là phiên bản thường, còn bậc cao hơn thì hiếm hơn.",
+      "fourth": "Có một Đảo Sao có bậc thứ tư, xuất hiện 2% số lần. Tỷ lệ riêng của từng Đảo Sao được hiển thị ở mục Tỷ lệ từng bậc của đảo đó.",
+      "creatures": {
+        "label": "Đảo Sao cá, côn trùng và sinh vật bờ biển:",
+        "text": "Ở hầu hết các Đảo Sao kiểu này, bậc cao hơn khiến sinh vật hiếm dễ xuất hiện hơn. Đảo Sao có bậc thứ tư có thể hoạt động khác."
+      },
+      "crops": {
+        "label": "Đảo Sao cây trồng:",
+        "text": "Ở Đảo Sao có thưởng hạt giống, bậc 1 cho 10 hạt giống và 2 Nhựa Cây, còn ở một vài đảo thì bậc 2 cho 20 hạt giống và 2 Nhựa Cây."
+      },
+      "flowers": {
+        "label": "Đảo Sao hoa:",
+        "text": "Mỗi bậc có thể cho ra một biến thể màu khác của loài hoa."
+      },
+      "ore": {
+        "label": "Đảo Sao quặng:",
+        "text": "Bậc dường như không làm thay đổi các mỏ bạn có thể tìm thấy."
+      },
+      "note": "Số bậc là cách gọi riêng của trang này, tỷ lệ có thể thay đổi sau một bản cập nhật trò chơi, và các chi tiết về sinh vật, hoa và quặng chưa được xác nhận hết trong trò chơi."
+    }
   },
   "model": {
     "loading": "Đang tải mô hình 3D…",
