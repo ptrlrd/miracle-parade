@@ -298,7 +298,7 @@ export function WardrobePanel({
         <Paged items={list} render={renderEntry} resetKey={`sets:${sort}`} row={row} size="set" />
       </>
     );
-  } else if (tab === "appearance") {
+  } else if (tab === "appearance" && appearanceTabs.length > 0) {
     const targets = activeSub === "hair" || activeSub === "eyes" ? COLOR_TARGETS[activeSub] : null;
     body = (
       <div className="flex flex-col gap-2 md:gap-3">
@@ -316,7 +316,7 @@ export function WardrobePanel({
           {activeSub === "skin" ? (
             <SkinCards row={row} />
           ) : (
-            <div className="flex flex-col gap-3 md:grid md:grid-cols-[minmax(0,1fr)_12rem] md:items-start md:gap-4">
+            <div className={cn("flex flex-col gap-3", targets && "md:grid md:grid-cols-[minmax(0,1fr)_12rem] md:items-start md:gap-4")}>
               <div className="min-w-0">{slotGrid(activeSub)}</div>
               {targets && <ColorPanel name={styleName(activeSub)} targets={targets} />}
             </div>
@@ -353,7 +353,7 @@ export function WardrobePanel({
         </div>
       );
   } else {
-    body = null;
+    body = <p className="rounded-tile border-2 border-dashed border-rule-strong px-4 py-6 text-center text-small text-muted">{t("emptyCategory")}</p>;
   }
 
 

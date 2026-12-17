@@ -44,7 +44,7 @@ import { actionName, findAction, isMenuAction, resolveAction } from "@/lib/chara
 import { cn } from "@/lib/cn";
 import type { SavedLook } from "@/lib/saved-looks";
 import { studioUrl } from "@/lib/share-text";
-import { isStyleSlot, placeOfSlot } from "@/lib/studio-categories";
+import { placeOrSets } from "@/lib/studio-categories";
 import { RETURN_PARAM, WEAR_EVENT, studioReturn, withReturn } from "@/lib/studio-return";
 import {
   baseOf,
@@ -345,11 +345,10 @@ function StudioApp({
 
   const goTo = useCallback(
     (target: string) => {
-      const place = placeOfSlot(manifest, target);
-      if (!place) return;
+      const place = placeOrSets(manifest, target);
       setTab(place.category);
-      if (isStyleSlot(place.slot)) setSub(place.slot);
-      else setSlot(place.slot);
+      if (place.sub) setSub(place.sub);
+      else if (place.slot) setSlot(place.slot);
       window.requestAnimationFrame(() =>
         wardrobePanel.current?.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" }),
       );

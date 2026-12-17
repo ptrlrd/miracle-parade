@@ -5,6 +5,7 @@ import {
   STUDIO_CATEGORIES,
   categoryOfSlot,
   placeOfSlot,
+  placeOrSets,
   slotsOfCategory,
 } from "./studio-categories";
 
@@ -81,6 +82,7 @@ describe("studio categories", () => {
     expect(categoryOfSlot("hair", true)).toBe("appearance");
     expect(categoryOfSlot("eyebrows", true)).toBe("appearance");
     expect(categoryOfSlot("blush", true)).toBeNull();
+    expect(manifest.slots.find((slot) => slot.id === "blush")?.bodyLook).toBe(true);
     expect(placeOfSlot(manifest, "gloves")).toEqual({
       category: "accessories",
       slot: "gloves",
@@ -90,5 +92,25 @@ describe("studio categories", () => {
       slot: "dress",
     });
     expect(placeOfSlot(manifest, "blush")).toBeNull();
+  });
+
+  it("sends hair and eyes to the matching appearance tab", () => {
+    expect(placeOfSlot(manifest, "hair")).toEqual({ category: "appearance", slot: "hair", sub: "hair" });
+    expect(placeOfSlot(manifest, "eyebrows")).toEqual({ category: "appearance", slot: "eyebrows", sub: "eyebrows" });
+  });
+
+  it("maps old ids to their tabs and refuses ids the manifest does not know", () => {
+    expect(placeOfSlot(manifest, "hair_color")).toEqual({ category: "appearance", slot: "hair", sub: "hair" });
+    expect(placeOfSlot(manifest, "eye_color")).toEqual({ category: "appearance", slot: "eyes", sub: "eyes" });
+    expect(placeOfSlot(manifest, "outfits")).toEqual({ category: "sets", slot: "" });
+    for (const stale of ["clothing", "starlit-set", "", "toString", "constructor"]) {
+      expect(placeOfSlot(manifest, stale)).toBeNull();
+    }
+  });
+
+  it("falls back to the outfit sets tab when there is no place", () => {
+    expect(placeOrSets(manifest, "clothing")).toEqual({ category: "sets", slot: "" });
+    expect(placeOrSets(manifest, "blush")).toEqual({ category: "sets", slot: "" });
+    expect(placeOrSets(manifest, "shoes")).toEqual({ category: "shoes", slot: "shoes" });
   });
 });

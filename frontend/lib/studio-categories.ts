@@ -44,11 +44,26 @@ export function slotsOfCategory(manifest: CharacterManifest, category: StudioCat
     .map((slot) => slot.id);
 }
 
-export function placeOfSlot(
-  manifest: CharacterManifest,
-  slot: string,
-): { category: StudioCategory; slot: string } | null {
+export interface SlotPlace {
+  category: StudioCategory;
+  slot: string;
+  sub?: AppearanceTab;
+}
+
+const LEGACY_PLACES: Readonly<Record<string, SlotPlace>> = {
+  hair_color: { category: "appearance", slot: "hair", sub: "hair" },
+  eye_color: { category: "appearance", slot: "eyes", sub: "eyes" },
+  outfits: { category: "sets", slot: "" },
+};
+
+export function placeOfSlot(manifest: CharacterManifest, slot: string): SlotPlace | null {
   const entry = manifest.slots.find((candidate) => candidate.id === slot);
-  const category = categoryOfSlot(slot, entry?.bodyLook ?? false);
-  return category ? { category, slot } : null;
+  if (!entry) return Object.hasOwn(LEGACY_PLACES, slot) ? LEGACY_PLACES[slot] : null;
+  const category = categoryOfSlot(slot, entry.bodyLook);
+  if (!category) return null;
+  return isStyleSlot(slot) ? { category, slot, sub: slot } : { category, slot };
+}
+
+export function placeOrSets(manifest: CharacterManifest, slot: string): SlotPlace {
+  return placeOfSlot(manifest, slot) ?? { category: "sets", slot: "" };
 }

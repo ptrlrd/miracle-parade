@@ -9,6 +9,7 @@ import { cardButton } from "./studio-ui";
 import { CardGrid, WornMark } from "./PieceCards";
 
 const LABEL_KEY = { skin: "swatch.skin", hair_color: "swatch.hair", eye_color: "swatch.eye" } as const;
+const DEFAULT_KEY = { hair_color: "swatch.defaultHair", eye_color: "swatch.defaultEye" } as const;
 const GROUP_KEY = { skin: "appearance.skin", hair_color: "appearance.hairColor", eye_color: "appearance.eyeColor" } as const;
 
 function swatchesOf(colorKey: LookColor, manifest: ReturnType<typeof useStudio>["manifest"]): CharacterSkin[] {
@@ -91,7 +92,7 @@ function ColorChips({ colorKey }: { colorKey: Exclude<LookColor, "skin"> }) {
     else return;
     event.preventDefault();
     const target = options[next];
-    pick(target, target ? label(next - 1) : t("defaultColor"));
+    pick(target, target ? label(next - 1) : t(DEFAULT_KEY[colorKey]));
     group.current?.querySelectorAll<HTMLButtonElement>("[role=radio]")[next]?.focus();
   };
   return (
@@ -104,7 +105,7 @@ function ColorChips({ colorKey }: { colorKey: Exclude<LookColor, "skin"> }) {
     >
       {options.map((swatch, index) => {
         const active = (swatch?.id ?? null) === chosen;
-        const name = swatch ? label(index - 1) : t("defaultColor");
+        const name = swatch ? label(index - 1) : t(DEFAULT_KEY[colorKey]);
         return (
           <button
             key={swatch?.id ?? "default"}
