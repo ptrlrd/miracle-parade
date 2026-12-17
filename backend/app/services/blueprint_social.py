@@ -144,6 +144,42 @@ def set_wearing(session: Session, actor: Actor, pieces: Any) -> dict[str, Any]:
     return profile_payload(creator)
 
 
+def _fresh_handle(session: Session, username: str) -> str:
+    base = re.sub(r"[^a-z0-9_-]", "", username.lower())[:14].lstrip("_-") or "neighbor"
+    base = base.ljust(3, "0")
+    for attempt in range(1000):
+        handle = base if attempt == 0 else f"{base}{attempt}"
+        if handle in RESERVED_HANDLES:
+            continue
+        if not session.scalar(
+            select(BlueprintCreator.user_id).where(BlueprintCreator.handle == handle)
+        ):
+            return handle
+    raise Invalid("Could not pick a creator handle. Make a MiniCorner profile first.")
+
+
+def set_neighbors(session: Session, actor: Actor, neighbors: Any) -> dict[str, Any]:
+    _person(actor)
+    refs = _public_refs(session, neighbors, "neighbor", NEIGHBORS_MAX, "neighbors")
+    creator = session.get(BlueprintCreator, actor.user_id)
+    if creator is None:
+        user = session.get(User, actor.user_id)
+        username = user.username if user else ""
+        creator = BlueprintCreator(
+            user_id=actor.user_id,
+            handle=_fresh_handle(session, username),
+            name=clean_text(username, NAME_MAX, "name") or "Neighbor",
+            bio="",
+            wearing=[],
+            neighbors=refs,
+        )
+        session.add(creator)
+    else:
+        creator.neighbors = refs
+    session.flush()
+    return profile_payload(creator)
+
+
 def my_profile(session: Session, actor: Actor) -> dict[str, Any] | None:
     _person(actor)
     creator = session.get(BlueprintCreator, actor.user_id)

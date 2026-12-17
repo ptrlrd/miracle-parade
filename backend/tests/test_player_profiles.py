@@ -248,3 +248,40 @@ def test_public_page_shows_only_the_body_look(login, anon, wardrobe):
     assert saved.status_code == 200, saved.text
     look = anon.get(f"{BASE}/creators/mochi_fan").json()["look"]
     assert look == {"pieces": {"hair": 11, "face": 12}, "skin": "tan", "hair_color": "red"}
+
+
+def test_neighbors_are_set_apart_from_the_rest(login, anon, wardrobe):
+    member = login("member")
+    save(member)
+    saved = member.post(f"{BASE}/me/neighbors", json={"neighbors": []})
+    assert saved.status_code == 200, saved.text
+    profile_now = saved.json()["profile"]
+    assert profile_now["neighbors"] == []
+    assert profile_now["greeting"] == "Come say hi" and profile_now["bio"] == "Gardener"
+    again = member.post(f"{BASE}/me/neighbors", json={"neighbors": ["neighbor.mochi"]})
+    assert again.json()["profile"]["neighbors"] == ["neighbor.mochi"]
+    assert anon.get(f"{BASE}/creators/mochi_fan").json()["creator"]["neighbors"] == [
+        "neighbor.mochi"
+    ]
+
+
+def test_neighbors_create_a_profile_when_there_is_none(login, wardrobe):
+    member = login("member")
+    saved = member.post(f"{BASE}/me/neighbors", json={"neighbors": ["neighbor.mochi"]})
+    assert saved.status_code == 200, saved.text
+    made = saved.json()["profile"]
+    assert made["neighbors"] == ["neighbor.mochi"] and made["handle"] and made["name"]
+    assert member.get(f"{BASE}/me").json()["profile"]["handle"] == made["handle"]
+
+
+@pytest.mark.parametrize(
+    "neighbors",
+    [
+        ["neighbor.unknown"],
+        ["clothing.x"],
+        ["neighbor.mochi"] * 2 + [f"neighbor.n{n}" for n in range(3)],
+    ],
+)
+def test_neighbors_refuse_unknown_and_too_many(login, wardrobe, neighbors):
+    member = login("member")
+    assert member.post(f"{BASE}/me/neighbors", json={"neighbors": neighbors}).status_code == 422

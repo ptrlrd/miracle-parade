@@ -49,6 +49,12 @@ class WearingIn(BaseModel):
     pieces: list[str] = Field(max_length=60)
 
 
+class NeighborsIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    neighbors: list[str] = Field(max_length=20)
+
+
 class FollowIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -160,6 +166,16 @@ def save_wearing(
 ) -> dict[str, Any]:
     write_limiter.check(f"creator-wearing:{actor.user_id}", 20)
     return {"profile": blueprint_social.set_wearing(db, actor, body.pieces)}
+
+
+@router.post("/me/neighbors")
+def save_neighbors(
+    body: NeighborsIn,
+    actor: Actor = Depends(require_writer_request),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    write_limiter.check(f"creator-neighbors:{actor.user_id}", 20)
+    return {"profile": blueprint_social.set_neighbors(db, actor, body.neighbors)}
 
 
 @router.get("/creators/{handle}")
