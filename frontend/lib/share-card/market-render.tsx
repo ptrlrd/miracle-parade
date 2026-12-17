@@ -275,6 +275,10 @@ function PhotoFrame({
   );
 }
 
+function pillPadding(height: number): string {
+  return `0 ${Math.round(height * 0.34)}px 0 5px`;
+}
+
 function PriceRow({
   crop,
   height,
@@ -300,7 +304,7 @@ function PriceRow({
         flexBasis: 0,
         minWidth: 0,
         height,
-        padding: `0 ${Math.round(height * 0.34)}px 0 5px`,
+        padding: pillPadding(height),
         borderRadius: height * 0.4,
         backgroundColor: tint("tile-fill"),
         border: `1px solid ${tint("tile-edge")}`,
@@ -410,7 +414,9 @@ function Prices({
               priceCap={priceCap}
             />
           ))}
-          {line.length < columns ? <div style={{ display: "flex", flexGrow: 1, flexBasis: 0 }} /> : null}
+          {line.length < columns ? (
+            <div style={{ display: "flex", flexGrow: 1, flexBasis: 0, minWidth: 0, padding: pillPadding(rowHeight) }} />
+          ) : null}
         </div>
       ))}
     </div>
