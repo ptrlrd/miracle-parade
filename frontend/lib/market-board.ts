@@ -685,8 +685,17 @@ export function withCrop(rows: readonly PictureRow[], at: number, cropId: string
   return rows.map((row, index) => (index === at ? { ...row, cropId, check: false } : row));
 }
 
+export function hasDuplicateCrop(rows: readonly PictureRow[]): boolean {
+  const chosen = rows.filter((row) => row.cropId !== "").map((row) => row.cropId);
+  return new Set(chosen).size !== chosen.length;
+}
+
+export function readTwice(row: PictureRow): boolean {
+  return row.cropId === "" && row.check;
+}
+
 export function pictureDraft(base: MarketDraft, rows: readonly PictureRow[]): MarketDraft {
   const prices: Record<string, string> = {};
-  for (const row of rows) if (row.cropId) prices[row.cropId] = row.price.trim();
+  for (const row of rows) if (row.cropId && !(row.cropId in prices)) prices[row.cropId] = row.price.trim();
   return { ...base, prices };
 }

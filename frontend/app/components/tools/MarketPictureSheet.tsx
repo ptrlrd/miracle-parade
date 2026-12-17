@@ -20,8 +20,10 @@ import {
   closestGroup,
   cropArt,
   cropChoices,
+  hasDuplicateCrop,
   pictureDraft,
   pictureRows,
+  readTwice,
   wantedGroups,
   withCrop,
   type MarketCatalog,
@@ -135,6 +137,7 @@ export function MarketPictureSheet({
 
   function fail(): string | null {
     if (rows.some((row) => !row.cropId)) return p("needCrop");
+    if (hasDuplicateCrop(rows)) return p("duplicateCrop");
     const withPrices = pictureDraft(draft, rows);
     const group = groups[closestGroup(groups, withPrices.prices)] ?? [];
     const check = checkMarketDraft(withPrices, catalog, group, updating ? initial.starCode : null);
@@ -334,6 +337,11 @@ export function MarketPictureSheet({
                             className={PRICE_INPUT}
                           />
                           {wrong && <span className="w-full text-fine font-bold">{p("check")}</span>}
+                          {readTwice(row) && (
+                            <span role="status" className="w-full text-fine font-bold">
+                              {p("readTwice")}
+                            </span>
+                          )}
                         </li>
                       );
                     })}
