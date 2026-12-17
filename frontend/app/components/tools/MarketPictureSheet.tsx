@@ -19,9 +19,11 @@ import {
   checkMarketDraft,
   closestGroup,
   cropArt,
+  cropChoices,
   pictureDraft,
   pictureRows,
   wantedGroups,
+  withCrop,
   type MarketCatalog,
   type MarketDraft,
   type MarketListingFields,
@@ -115,7 +117,6 @@ export function MarketPictureSheet({
     setRows(rows.map((row, index) => (index === at ? { ...row, ...change } : row)));
   }
 
-  const taken = new Set(rows.map((row) => row.cropId));
   const rowCrop = (row: PictureRow) => catalog.crops.find((crop) => crop.id === row.cropId);
   const wrongPrice = (row: PictureRow) => {
     const crop = rowCrop(row);
@@ -293,24 +294,18 @@ export function MarketPictureSheet({
                         >
                           {crop ? <IconTile entity={cropArt(crop)} size="sm" /> : null}
                           <span className="min-w-0 flex-1 leading-tight font-extrabold break-words">
-                            {row.cropId ? (
-                              name
-                            ) : (
-                              <Select
-                                aria-label={p("pickCropFor", { name: row.name })}
-                                value={row.cropId}
-                                onChange={(event) => patch(at, { cropId: event.target.value })}
-                              >
-                                <option value="">{p("pickCrop")}</option>
-                                {catalog.crops
-                                  .filter((each) => !taken.has(each.id))
-                                  .map((each) => (
-                                    <option key={each.id} value={each.id}>
-                                      {each.name}
-                                    </option>
-                                  ))}
-                              </Select>
-                            )}
+                            <Select
+                              aria-label={p("pickCropFor", { name: row.name })}
+                              value={row.cropId}
+                              onChange={(event) => setRows(withCrop(rows, at, event.target.value))}
+                            >
+                              {!row.cropId && <option value="">{p("pickCrop")}</option>}
+                              {cropChoices(catalog.crops, rows, at).map((each) => (
+                                <option key={each.id} value={each.id}>
+                                  {each.name}
+                                </option>
+                              ))}
+                            </Select>
                             {crop && (
                               <span className="block text-fine font-normal text-muted tabular-nums">
                                 {crop.min}–{crop.max}
