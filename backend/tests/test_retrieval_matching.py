@@ -124,3 +124,10 @@ def test_neighbors_name_the_islet_where_you_meet_them():
     corpus = corpus_of([*FILLER, tika, islet])
     chunk = next(chunk for chunk in corpus.chunks if chunk.path == "/neighbors/tika")
     assert "meetOnStarseaIslet: Fruit-Laden Islet" in chunk.text
+
+
+def test_renamed_tools_answer_to_their_old_local_names():
+    aliases = {tool["path"]: tool["aliases"] for tool in retrieval.TOOLS}
+    assert "カレンダー" in aliases["/event-center"]
+    assert "穿搭工坊" in aliases["/tools/my-look"]
+    assert "Friend board" in aliases["/tools/yoohoo"]

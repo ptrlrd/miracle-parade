@@ -358,7 +358,21 @@
       "vie": "Sự kiện, đếm ngược, sinh nhật, các mùa và các đợt chợ."
     },
     "words": "calendar event events timeline countdown daily reset banner birthday birthdays season seasons market window ends",
-    "aliases": []
+    "aliases": [
+      "日历",
+      "行事曆",
+      "Kalender",
+      "Calendar",
+      "Calendrier",
+      "Calendario",
+      "カレンダー",
+      "캘린더",
+      "Calendário",
+      "Календарь",
+      "ปฏิทิน",
+      "Takvim",
+      "Lịch"
+    ]
   },
   {
     "path": "/tools/yoohoo",
@@ -397,7 +411,23 @@
       "vie": "Chia sẻ Mã Trời Sao và tìm người chơi để kết bạn trên máy chủ của bạn."
     },
     "words": "friend board friends Star Code add players server",
-    "aliases": []
+    "aliases": [
+      "好友板",
+      "好友佈告欄",
+      "Freunde-Pinnwand",
+      "Friend board",
+      "Tableau des amis",
+      "Papan teman",
+      "Bacheca amici",
+      "フレンド掲示板",
+      "친구 게시판",
+      "Mural de amigos",
+      "Доска друзей",
+      "Tablón de amigos",
+      "บอร์ดหาเพื่อน",
+      "Arkadaş panosu",
+      "Bảng kết bạn"
+    ]
   },
   {
     "path": "/tools/code-board",
@@ -869,7 +899,23 @@
       "vie": "Mặc thử trang phục và cả bộ trang phục ở dạng 3D."
     },
     "words": "outfit studio outfit clothes try on 3D",
-    "aliases": []
+    "aliases": [
+      "穿搭工坊",
+      "穿搭工作室",
+      "Outfit-Studio",
+      "Outfit studio",
+      "Studio de tenues",
+      "Studio pakaian",
+      "Studio dei completi",
+      "コーデスタジオ",
+      "의상 스튜디오",
+      "Estúdio de roupas",
+      "Примерочная",
+      "Estudio de conjuntos",
+      "สตูดิโอแต่งตัว",
+      "Kombin stüdyosu",
+      "Phòng phối đồ"
+    ]
   },
   {
     "path": "/tools/house-planner",

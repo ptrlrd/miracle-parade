@@ -151,9 +151,11 @@ def site_section(kind: str) -> str:
 
 
 def site_path(kind: str, slug: str, game: dict[str, Any] | None = None) -> str:
+    path = entity_path(kind, slug, game)
     if kind == COMMUNITY_PAGE:
-        return entity_path(kind, slug, game)
-    return f"/{site_section(kind)}/{slug}"
+        return path
+    _, section, rest = path.split("/", 2)
+    return f"/{SITE_SEGMENT.get(section, section)}/{rest}"
 
 
 def entity_path(kind: str, slug: str, game: dict[str, Any] | None = None) -> str:
