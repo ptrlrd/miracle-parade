@@ -200,12 +200,28 @@ export function withPicks(rows: readonly ScanRow[], picks: Readonly<Record<strin
   });
 }
 
+export function toggledRows(rows: readonly ScanRow[], checked: ReadonlySet<string>, key: string): Set<string> {
+  const next = new Set(checked);
+  if (next.delete(key)) return next;
+  next.add(key);
+  const taken = new Set(rows.find((row) => row.key === key && row.kind === "piece")?.slots ?? []);
+  for (const other of rows) {
+    if (other.key !== key && other.kind === "piece" && other.slots.some((slot) => taken.has(slot))) {
+      next.delete(other.key);
+    }
+  }
+  return next;
+}
+
 export function changedCount(
   rows: readonly ScanRow[],
   checked: ReadonlySet<string>,
   picks: Readonly<Record<string, number>> = {},
 ): number {
-  return rows.filter((row) => row.checked !== checked.has(row.key) || (picks[row.key] ?? 0) > 0).length;
+  return rows.filter((row) => {
+    const on = checked.has(row.key);
+    return row.checked !== on || (on && (picks[row.key] ?? 0) > 0);
+  }).length;
 }
 
 export function isUnresolved(row: ScanRow): boolean {

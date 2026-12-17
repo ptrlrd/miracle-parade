@@ -22,6 +22,7 @@ import {
   isUnresolved,
   piecesToWear,
   scanRows,
+  toggledRows,
   swatchesToSet,
   withPicks,
   type ScanRow,
@@ -330,12 +331,7 @@ export default function ScanLookDialog({ onClose }: { onClose: () => void }) {
                             type="checkbox"
                             checked={on}
                             disabled={unresolved}
-                            onChange={() => {
-                              const next = new Set(checked);
-                              if (on) next.delete(row.key);
-                              else next.add(row.key);
-                              setChecked(next);
-                            }}
+                            onChange={() => setChecked(toggledRows(rows, checked, row.key))}
                             className="size-4 flex-none accent-[var(--action)]"
                           />
                           {entry && <IconTile entity={artSource(entry)} size="xs" className="flex-none" />}

@@ -11,6 +11,7 @@ import {
   skinSwatch,
   withPicks,
   swatchesToSet,
+  toggledRows,
 } from "./studio-scan";
 
 function piece(slot: string) {
@@ -156,7 +157,8 @@ describe("alternatives and outer layers", () => {
     const picks = { [rows[0].key]: 1 };
     const wear = piecesToWear(withPicks(rows, picks), new Set([rows[0].key]));
     expect(wear.map((one) => one.id)).toEqual([2]);
-    expect(changedCount(rows, new Set(), picks)).toBe(1);
+    expect(changedCount(rows, new Set([rows[0].key]), picks)).toBe(1);
+    expect(changedCount(rows, new Set(), picks)).toBe(0);
   });
 
   it("offers a jacket over the shirt as an extra that is not worn unless chosen", () => {
@@ -169,6 +171,29 @@ describe("alternatives and outer layers", () => {
       [true, false],
     ]);
     expect(piecesToWear(rows, defaultChecked(rows)).map((one) => one.id)).toEqual([1]);
+  });
+
+  it("keys the shirt and the jacket apart and lets only one of them be ticked", () => {
+    const rows = scanRows(
+      manifest,
+      found({ items: [item({ refs: ["clothing.1"] }), item({ layer: "outer", how: "visual", refs: ["clothing.2"] })] }),
+    );
+    expect(new Set(rows.map((row) => row.key)).size).toBe(2);
+    const jacket = toggledRows(rows, defaultChecked(rows), rows[1].key);
+    expect([...jacket]).toEqual([rows[1].key]);
+    expect(piecesToWear(rows, jacket).map((one) => one.id)).toEqual([2]);
+    const shirt = toggledRows(rows, jacket, rows[0].key);
+    expect([...shirt]).toEqual([rows[0].key]);
+    expect([...toggledRows(rows, shirt, rows[0].key)]).toEqual([]);
+  });
+
+  it("leaves rows in other slots ticked when one is toggled", () => {
+    const rows = scanRows(
+      manifest,
+      found({ items: [item({ refs: ["clothing.1"] }), item({ slot: "hat", tab: "hat", refs: ["clothing.4"] })] }),
+    );
+    const next = toggledRows(rows, new Set([rows[1].key]), rows[0].key);
+    expect([...next].sort()).toEqual(rows.map((row) => row.key).sort());
   });
 });
 
