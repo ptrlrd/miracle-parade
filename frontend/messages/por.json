@@ -2003,12 +2003,6 @@
     "tryOnSaved": "Mostrado no seu personagem salvo.",
     "tryOnDefault": "Mostrado no personagem inicial do jogo.",
     "openStudio": "Abrir no estúdio de roupas",
-    "tabs": {
-      "label": "Guarda-roupa",
-      "outfits": "Conjuntos",
-      "clothing": "Roupas",
-      "appearance": "Cabelo e Maquiagem"
-    },
     "slots": {
       "hair": "Penteados",
       "eyes": "Olhos",
@@ -2027,44 +2021,11 @@
       "handheld": "Itens de Mão"
     },
     "appearance": {
-      "label": "Cabelo e Maquiagem",
-      "hair": "Penteado",
       "eyes": "Olhos",
       "brows": "Sobrancelhas",
       "skin": "Tom de pele",
       "hairColor": "Cor do cabelo",
       "eyeColor": "Cor dos olhos"
-    },
-    "swatches": {
-      "skin": {
-        "1": "Clara",
-        "2": "Rosada",
-        "3": "Bronzeada",
-        "4": "Escura"
-      },
-      "hair": {
-        "1": "Preto",
-        "2": "Castanho",
-        "3": "Loiro",
-        "4": "Ruivo",
-        "5": "Creme",
-        "6": "Verde-azulado",
-        "277": "Iridescente"
-      },
-      "eye": {
-        "1": "Castanho",
-        "2": "Âmbar",
-        "3": "Verde",
-        "4": "Azul",
-        "5": "Laranja",
-        "6": "Vermelho",
-        "7": "Rosa",
-        "8": "Grafite",
-        "9": "Roxo",
-        "10": "Lima",
-        "11": "Cinza",
-        "12": "Ameixa"
-      }
     },
     "search": {
       "label": "Buscar conjuntos e roupas",
@@ -2088,7 +2049,6 @@
     "pieceCount": "{count, plural, one {# peça} other {# peças}}",
     "unnamed": "{slot} {id}",
     "customLook": "Visual personalizado",
-    "ownColorName": "Cor própria",
     "details": {
       "open": "Detalhes",
       "openFor": "Detalhes de {name}",

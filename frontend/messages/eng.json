@@ -2288,12 +2288,6 @@
     "tryOnSaved": "Shown on your saved character.",
     "tryOnDefault": "Shown on the game's starting character.",
     "openStudio": "Open in the outfit studio",
-    "tabs": {
-      "label": "Wardrobe",
-      "outfits": "Outfits",
-      "clothing": "Clothing",
-      "appearance": "Appearance"
-    },
     "slots": {
       "hair": "Hairstyles",
       "eyes": "Eyes",
@@ -2312,44 +2306,12 @@
       "handheld": "Handhelds"
     },
     "appearance": {
-      "label": "Appearance",
-      "hair": "Hair",
+      "hairstyle": "Hairstyle",
       "eyes": "Eyes",
       "brows": "Brows",
-      "skin": "Skin tone",
+      "skin": "Skin Tone",
       "hairColor": "Hair color",
       "eyeColor": "Eye color"
-    },
-    "swatches": {
-      "skin": {
-        "1": "Fair",
-        "2": "Rosy",
-        "3": "Tan",
-        "4": "Deep"
-      },
-      "hair": {
-        "1": "Black",
-        "2": "Brown",
-        "3": "Blonde",
-        "4": "Red",
-        "5": "Cream",
-        "6": "Teal",
-        "277": "Iridescent"
-      },
-      "eye": {
-        "1": "Brown",
-        "2": "Amber",
-        "3": "Green",
-        "4": "Blue",
-        "5": "Orange",
-        "6": "Red",
-        "7": "Pink",
-        "8": "Charcoal",
-        "9": "Purple",
-        "10": "Lime",
-        "11": "Gray",
-        "12": "Plum"
-      }
     },
     "search": {
       "label": "Search sets and clothing",
@@ -2373,7 +2335,6 @@
     "pieceCount": "{count, plural, one {# piece} other {# pieces}}",
     "unnamed": "{slot} {id}",
     "customLook": "Custom look",
-    "ownColorName": "Own color",
     "details": {
       "open": "Details",
       "openFor": "Details for {name}",
@@ -2538,7 +2499,27 @@
       "clothing": "Back to the clothing page",
       "call": "Back to the Starsea Call page",
       "creator": "Back to your public page"
-    }
+    },
+    "categories": {
+      "label": "Dress Up categories",
+      "sets": "Outfit sets",
+      "dress": "One-piece",
+      "top": "Tops",
+      "bottom": "Bottoms",
+      "socks": "Socks",
+      "shoes": "Shoes",
+      "accessories": "Accessories",
+      "appearance": "Appearance"
+    },
+    "dressUp": "Dress Up",
+    "swatch": {
+      "skin": "Skin tone #{n}",
+      "hair": "Hair color {n}",
+      "eye": "Eye color {n}",
+      "number": "#{n}"
+    },
+    "defaultColor": "Default",
+    "colorPanel": "Color"
   },
   "look": {
     "skin": "Skin tone",

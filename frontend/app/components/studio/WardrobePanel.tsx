@@ -3,8 +3,9 @@
 import { useId, useMemo, useState, type ReactNode, type RefObject } from "react";
 import { ArrowDownUp, Search, X } from "lucide-react";
 import { Select } from "@/app/components/ui";
-import { isOptional, knownPicks, type CharacterPiece, type CharacterSet, type LookColor } from "@/lib/character";
+import { isOptional, knownPicks, type CharacterPiece, type CharacterSet } from "@/lib/character";
 import { cn } from "@/lib/cn";
+import { STUDIO_CATEGORIES, slotsOfCategory, type StudioCategory } from "@/lib/studio-categories";
 import { wearsExactly } from "@/lib/studio-state";
 import {
   searchEntries,
@@ -13,7 +14,8 @@ import {
   type SearchEntry,
   type StudioSort,
 } from "@/lib/studio-search";
-import { SwatchCards } from "./AppearancePanel";
+import { ColorPanel, SkinCards } from "./AppearancePanel";
+import { CategoryIcon } from "./CategoryIcons";
 import { CardGrid, NoneCard, PieceCard, type CardSize } from "./PieceCards";
 import { RovingTabs, type TabItem } from "./RovingTabs";
 import { SetCard } from "./SetGrid";
@@ -22,17 +24,18 @@ import {
   useStudio,
   useStudioNames,
   type AppearanceTab,
-  type StudioTab,
 } from "./studio-context";
 import { useNarrow } from "./studio-ui";
 
 const PAGE = 24;
 const SETS_GROUP = "sets";
-const LOOK_SLOTS = ["hair", "eyes", "eyebrows"] as const;
-const COLOR_TABS: Partial<Record<AppearanceTab, LookColor>> = {
-  skin: "skin",
-  hair_color: "hair_color",
-  eye_color: "eye_color",
+const STYLE_TABS = ["hair", "eyes", "eyebrows"] as const;
+const COLOR_TARGETS = { hair: ["hair_color"], eyes: ["eye_color"] } as const;
+const APPEARANCE_LABEL: Record<AppearanceTab, "appearance.hairstyle" | "appearance.eyes" | "appearance.brows" | "appearance.skin"> = {
+  hair: "appearance.hairstyle",
+  eyes: "appearance.eyes",
+  eyebrows: "appearance.brows",
+  skin: "appearance.skin",
 };
 
 interface Entry extends SearchEntry {
@@ -40,12 +43,15 @@ interface Entry extends SearchEntry {
   piece?: CharacterPiece;
 }
 
-function segment(selected: boolean): string {
+function categoryTab(selected: boolean): string {
   return cn(
-    "inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-full px-3 font-display text-small font-extrabold whitespace-nowrap transition-colors duration-150",
+    "inline-flex h-11 min-w-11 flex-1 cursor-pointer items-center justify-center rounded-full transition-colors duration-150",
     selected ? "bg-action text-action-ink" : "text-ink hover:bg-paper",
   );
 }
+
+const SUBTABS =
+  "-mx-3.5 flex gap-1.5 overflow-x-auto px-3.5 py-1 [scrollbar-width:none] sm:-mx-[1.625rem] sm:px-[1.625rem] md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden";
 
 const RAIL_LABEL = "min-w-0 truncate lg:line-clamp-2 lg:leading-tight lg:whitespace-normal lg:[overflow-wrap:anywhere]";
 const RAIL =
@@ -60,6 +66,15 @@ function railTab(selected: boolean): string {
   );
 }
 
+function subTab(selected: boolean): string {
+  return cn(
+    "inline-flex min-h-11 flex-none cursor-pointer items-center rounded-full border-2 px-4 text-small font-extrabold whitespace-nowrap transition-colors duration-150 focus-visible:outline-offset-1",
+    selected
+      ? "border-action-press bg-action text-action-ink"
+      : "border-line bg-chip text-ink hover:border-line-strong",
+  );
+}
+
 function Paged<T>({
   items,
   render,
@@ -68,6 +83,7 @@ function Paged<T>({
   row,
   size,
   label,
+  narrow,
 }: {
   items: readonly T[];
   render: (item: T) => ReactNode;
@@ -76,6 +92,7 @@ function Paged<T>({
   row: boolean;
   size?: CardSize;
   label?: string;
+  narrow?: boolean;
 }) {
   const t = useStudioNames().t;
   const [state, setState] = useState({ key: resetKey, limit: PAGE });
@@ -83,7 +100,7 @@ function Paged<T>({
   const rest = items.length - limit;
   return (
     <>
-      <CardGrid row={row} size={size} label={label}>
+      <CardGrid row={row} size={size} label={label} narrow={narrow}>
         {lead}
         {items.slice(0, limit).map(render)}
       </CardGrid>
@@ -114,8 +131,8 @@ export function WardrobePanel({
   panelRef,
   className,
 }: {
-  tab: StudioTab;
-  onTab: (tab: StudioTab) => void;
+  tab: StudioCategory;
+  onTab: (tab: StudioCategory) => void;
   slot: string;
   onSlot: (slot: string) => void;
   sub: AppearanceTab;
@@ -184,25 +201,31 @@ export function WardrobePanel({
     entry.set ? wearsExactly(manifest, state.look, entry.set) : entry.piece ? wornIds.has(entry.piece.id) : false;
   const sorted = (list: Entry[]) => sortEntries(list, sort, locale, isWorn);
 
-  const clothingSlots = manifest.slots.filter(
-    (entry) => !entry.bodyLook && (bySlot.get(entry.id)?.length ?? 0) > 0,
-  );
-  const activeSlot = clothingSlots.find((entry) => entry.id === slot) ?? clothingSlots[0];
-  const lookTabs: TabItem<AppearanceTab>[] = [
-    ...LOOK_SLOTS.filter((id) => (bySlot.get(id)?.length ?? 0) > 0).map((id) => ({
+  const categorySlots = tab === "sets" || tab === "appearance"
+    ? []
+    : slotsOfCategory(manifest, tab).filter((id) => (bySlot.get(id)?.length ?? 0) > 0);
+  const activeSlot = categorySlots.find((id) => id === slot) ?? categorySlots[0];
+  const appearanceTabs: TabItem<AppearanceTab>[] = [
+    ...STYLE_TABS.filter((id) => (bySlot.get(id)?.length ?? 0) > 0).map((id) => ({
       id,
-      label: t(`appearance.${id === "eyebrows" ? "brows" : id}`),
-      count: bySlot.get(id)?.length,
+      label: t(APPEARANCE_LABEL[id]),
     })),
-    ...(manifest.skins.length > 0 ? [{ id: "skin" as const, label: t("appearance.skin"), count: manifest.skins.length }] : []),
-    ...(manifest.hairColors.length > 0
-      ? [{ id: "hair_color" as const, label: t("appearance.hairColor"), count: manifest.hairColors.length + 1 }]
-      : []),
-    ...(manifest.eyeColors.length > 0
-      ? [{ id: "eye_color" as const, label: t("appearance.eyeColor"), count: manifest.eyeColors.length + 1 }]
-      : []),
+    ...(manifest.skins.length > 0 ? [{ id: "skin" as const, label: t(APPEARANCE_LABEL.skin) }] : []),
   ];
-  const activeSub = lookTabs.find((entry) => entry.id === sub)?.id ?? lookTabs[0]?.id ?? "hair";
+  const activeSub = appearanceTabs.find((entry) => entry.id === sub)?.id ?? appearanceTabs[0]?.id ?? "hair";
+  const styleName = (id: string): string => {
+    const shown = manifest.pieces[String(picks[id] ?? manifest.defaults[id])];
+    return shown ? pieceLabel(shown) : t("none");
+  };
+  const place =
+    tab === "sets"
+      ? t("categories.sets")
+      : tab === "appearance"
+        ? `${t("categories.appearance")}/${t(APPEARANCE_LABEL[activeSub])}`
+        : categorySlots.length > 1 && activeSlot
+          ? `${t(`categories.${tab}`)}/${slotLabel(activeSlot)}`
+          : t(`categories.${tab}`);
+
 
   const searching = query.trim().length > 0;
   const found = useMemo(
@@ -251,7 +274,23 @@ export function WardrobePanel({
       </div>
     );
   }
-  if (tab === "outfits") {
+  const slotGrid = (slotId: string) => {
+    const list = piecesOf(slotId);
+    return (
+      <>
+        <CountLabel hidden={row}>{t("count.items", { count: list.length })}</CountLabel>
+        <Paged
+          items={list}
+          render={renderEntry}
+          resetKey={`${slotId}:${sort}`}
+          lead={isOptional(manifest, slotId) ? <NoneCard key="none" slot={slotId} empty={!(slotId in picks)} /> : null}
+          row={row}
+          narrow={tab === "appearance" && !row}
+        />
+      </>
+    );
+  };
+  if (tab === "sets") {
     const list = sorted(entries.filter((entry) => entry.set));
     body = (
       <>
@@ -259,72 +298,66 @@ export function WardrobePanel({
         <Paged items={list} render={renderEntry} resetKey={`sets:${sort}`} row={row} size="set" />
       </>
     );
-  } else if (tab === "clothing" && activeSlot) {
-    const list = piecesOf(activeSlot.id);
-    const optional = isOptional(manifest, activeSlot.id);
+  } else if (tab === "appearance") {
+    const targets = activeSub === "hair" || activeSub === "eyes" ? COLOR_TARGETS[activeSub] : null;
     body = (
-      <div className="flex flex-col gap-2 md:gap-3 lg:grid lg:min-h-0 lg:grid-cols-[minmax(0,11.5rem)_minmax(0,1fr)] lg:gap-4">
+      <div className="flex flex-col gap-2 md:gap-3">
         <RovingTabs
-          items={clothingSlots.map((entry) => ({
-            id: entry.id,
-            label: slotLabel(entry.id),
-            count: bySlot.get(entry.id)?.length,
-            dot: entry.id in picks,
-          }))}
-          value={activeSlot.id}
-          onChange={onSlot}
-          label={t("tabs.clothing")}
-          idPrefix={ids.slot}
-          panelId={ids.slotPanel}
-          orientation={row ? "horizontal" : "vertical"}
-          className={RAIL}
-          tabClassName={railTab}
-          labelClassName={RAIL_LABEL}
-        />
-        <div id={ids.slotPanel} role="tabpanel" aria-labelledby={`${ids.slot}-${activeSlot.id}`} className="min-w-0">
-          <CountLabel hidden={row}>{t("count.items", { count: list.length })}</CountLabel>
-          <Paged
-            items={list}
-            render={renderEntry}
-            resetKey={`${activeSlot.id}:${sort}`}
-            lead={optional ? <NoneCard key="none" slot={activeSlot.id} empty={!(activeSlot.id in picks)} /> : null}
-            row={row}
-          />
-        </div>
-      </div>
-    );
-  } else {
-    const color = COLOR_TABS[activeSub];
-    const list = color ? [] : piecesOf(activeSub);
-    body = (
-      <div className="flex flex-col gap-2 md:gap-3 lg:grid lg:min-h-0 lg:grid-cols-[minmax(0,11.5rem)_minmax(0,1fr)] lg:gap-4">
-        <RovingTabs
-          items={lookTabs}
+          items={appearanceTabs}
           value={activeSub}
           onChange={onSub}
-          label={t("tabs.appearance")}
+          label={t("categories.appearance")}
           idPrefix={ids.look}
           panelId={ids.lookPanel}
-          orientation={row ? "horizontal" : "vertical"}
-          className={RAIL}
-          tabClassName={railTab}
-          labelClassName={RAIL_LABEL}
+          className={SUBTABS}
+          tabClassName={subTab}
         />
         <div id={ids.lookPanel} role="tabpanel" aria-labelledby={`${ids.look}-${activeSub}`} className="min-w-0">
-          {color ? (
-            <SwatchCards colorKey={color} row={row} />
+          {activeSub === "skin" ? (
+            <SkinCards row={row} />
           ) : (
-            <>
-              <CountLabel hidden={row}>{t("count.items", { count: list.length })}</CountLabel>
-              <Paged items={list} render={renderEntry} resetKey={`${activeSub}:${sort}`} row={row} />
-            </>
+            <div className="flex flex-col gap-3 md:grid md:grid-cols-[minmax(0,1fr)_12rem] md:items-start md:gap-4">
+              <div className="min-w-0">{slotGrid(activeSub)}</div>
+              {targets && <ColorPanel name={styleName(activeSub)} targets={targets} />}
+            </div>
           )}
         </div>
       </div>
     );
+  } else if (activeSlot) {
+    body =
+      categorySlots.length === 1 ? (
+        <div className="min-w-0">{slotGrid(activeSlot)}</div>
+      ) : (
+        <div className="flex flex-col gap-2 md:gap-3 lg:grid lg:min-h-0 lg:grid-cols-[minmax(0,11.5rem)_minmax(0,1fr)] lg:gap-4">
+          <RovingTabs
+            items={categorySlots.map((id) => ({
+              id,
+              label: slotLabel(id),
+              count: bySlot.get(id)?.length,
+              dot: id in picks,
+            }))}
+            value={activeSlot}
+            onChange={onSlot}
+            label={t(`categories.${tab}`)}
+            idPrefix={ids.slot}
+            panelId={ids.slotPanel}
+            orientation={row ? "horizontal" : "vertical"}
+            className={RAIL}
+            tabClassName={railTab}
+            labelClassName={RAIL_LABEL}
+          />
+          <div id={ids.slotPanel} role="tabpanel" aria-labelledby={`${ids.slot}-${activeSlot}`} className="min-w-0">
+            {slotGrid(activeSlot)}
+          </div>
+        </div>
+      );
+  } else {
+    body = null;
   }
 
-  const sortable = Boolean(found) || tab !== "appearance" || !COLOR_TABS[activeSub];
+
+  const sortable = Boolean(found) || !(tab === "appearance" && activeSub === "skin");
   const sortOptions = STUDIO_SORTS.map((option) => (
     <option key={option} value={option}>
       {t(`sort.${option}`)}
@@ -333,23 +366,39 @@ export function WardrobePanel({
 
   const tabs = (
     <RovingTabs
-      items={[
-        { id: "outfits" as const, label: t("tabs.outfits") },
-        { id: "clothing" as const, label: t("tabs.clothing") },
-        { id: "appearance" as const, label: t("tabs.appearance") },
-      ]}
+      items={STUDIO_CATEGORIES.map((id) => ({
+        id,
+        label: (
+          <>
+            <CategoryIcon category={id} />
+            <span className="sr-only">{t(`categories.${id}`)}</span>
+          </>
+        ),
+        title: t(`categories.${id}`),
+      }))}
       value={tab}
       onChange={(next) => {
         setQuery("");
         onTab(next);
       }}
-      label={t("tabs.label")}
+      label={t("categories.label")}
       idPrefix={ids.tab}
       panelId={ids.wardrobe}
-      className="flex gap-1 rounded-full border-2 border-line bg-panel p-1"
-      tabClassName={segment}
+      className="flex gap-0.5 max-sm:gap-0 overflow-x-auto rounded-full border-2 border-line bg-panel p-0.5 [scrollbar-width:none] max-sm:-mx-3.5 max-sm:rounded-none max-sm:border-x-0 max-sm:px-0 [&::-webkit-scrollbar]:hidden"
+      tabClassName={categoryTab}
+      labelClassName="flex items-center justify-center"
     />
   );
+
+  const heading = (
+    <div className="mt-3">
+      <h2 className="font-display text-subhead leading-tight">{t("dressUp")}</h2>
+      <p aria-live="polite" className="text-small font-bold text-muted">
+        {place}
+      </p>
+    </div>
+  );
+
 
   const searchBox = (
     <div className="mt-3 flex items-center gap-2">
@@ -410,6 +459,7 @@ export function WardrobePanel({
   return (
     <div className={cn("flex min-w-0 flex-col", className)}>
       {tabs}
+      {heading}
       {!row && searchBox}
       <div
         ref={panelRef}

@@ -2003,12 +2003,6 @@
     "tryOnSaved": "Mostrato sul tuo personaggio salvato.",
     "tryOnDefault": "Mostrato sul personaggio iniziale del gioco.",
     "openStudio": "Apri nello studio outfit",
-    "tabs": {
-      "label": "Guardaroba",
-      "outfits": "Completi",
-      "clothing": "Abbigliamento",
-      "appearance": "Trucco e acconciature"
-    },
     "slots": {
       "hair": "Acconciature",
       "eyes": "Occhi",
@@ -2027,44 +2021,11 @@
       "handheld": "Accessori da tenere in mano"
     },
     "appearance": {
-      "label": "Trucco e acconciature",
-      "hair": "Acconciatura",
       "eyes": "Occhi",
       "brows": "Forma sopracciglia",
       "skin": "Tonalità della pelle",
       "hairColor": "Colore dei capelli",
       "eyeColor": "Colore degli occhi"
-    },
-    "swatches": {
-      "skin": {
-        "1": "Chiara",
-        "2": "Rosata",
-        "3": "Abbronzata",
-        "4": "Scura"
-      },
-      "hair": {
-        "1": "Nero",
-        "2": "Castano",
-        "3": "Biondo",
-        "4": "Rosso",
-        "5": "Crema",
-        "6": "Verde acqua",
-        "277": "Iridescente"
-      },
-      "eye": {
-        "1": "Marrone",
-        "2": "Ambra",
-        "3": "Verde",
-        "4": "Azzurro",
-        "5": "Arancione",
-        "6": "Rosso",
-        "7": "Rosa",
-        "8": "Antracite",
-        "9": "Viola",
-        "10": "Lime",
-        "11": "Grigio",
-        "12": "Prugna"
-      }
     },
     "search": {
       "label": "Cerca set e capi",
@@ -2088,7 +2049,6 @@
     "pieceCount": "{count, plural, one {# capo} other {# capi}}",
     "unnamed": "{slot} {id}",
     "customLook": "Look personalizzato",
-    "ownColorName": "Colore personalizzato",
     "details": {
       "open": "Dettagli",
       "openFor": "Dettagli di {name}",

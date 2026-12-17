@@ -6,6 +6,13 @@
       {
         "date": "2026-12-17",
         "title": {
+          "eng": "The 3D dresser now follows the game's Dress Up screen: eight category tabs, then Hairstyle, Eyes, Brows and Skin Tone under Appearance, with hair and eye colors next to the chosen style"
+        },
+        "href": "/tools/outfit-studio"
+      },
+      {
+        "date": "2026-12-17",
+        "title": {
           "eng": "The Omni Gallery is now the Omnidex, and it lists every cooked dish next to the fish, bugs, crops and forage; pick Dish to browse them"
         },
         "href": "/gallery"
