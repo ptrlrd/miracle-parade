@@ -2003,12 +2003,6 @@
     "tryOnSaved": "Ditampilkan pada karakter tersimpanmu.",
     "tryOnDefault": "Ditampilkan pada karakter awal game.",
     "openStudio": "Buka di My Look",
-    "tabs": {
-      "label": "Lemari Pakaian",
-      "outfits": "Set",
-      "clothing": "Pakaian",
-      "appearance": "Makeup & Rambut"
-    },
     "slots": {
       "hair": "Gaya Rambut",
       "eyes": "Mata",
@@ -2027,44 +2021,11 @@
       "handheld": "Aksesori Genggam"
     },
     "appearance": {
-      "label": "Makeup & Rambut",
-      "hair": "Rambut",
       "eyes": "Mata",
       "brows": "Alis",
       "skin": "Warna kulit",
       "hairColor": "Warna rambut",
       "eyeColor": "Warna mata"
-    },
-    "swatches": {
-      "skin": {
-        "1": "Cerah",
-        "2": "Kemerahan",
-        "3": "Sawo matang",
-        "4": "Gelap"
-      },
-      "hair": {
-        "1": "Hitam",
-        "2": "Cokelat",
-        "3": "Pirang",
-        "4": "Merah",
-        "5": "Krem",
-        "6": "Hijau toska",
-        "277": "Pelangi"
-      },
-      "eye": {
-        "1": "Cokelat",
-        "2": "Amber",
-        "3": "Hijau",
-        "4": "Biru",
-        "5": "Oranye",
-        "6": "Merah",
-        "7": "Merah muda",
-        "8": "Arang",
-        "9": "Ungu",
-        "10": "Hijau limau",
-        "11": "Abu-abu",
-        "12": "Ungu plum"
-      }
     },
     "search": {
       "label": "Cari set dan pakaian",
@@ -2088,7 +2049,6 @@
     "pieceCount": "{count, plural, other {# item}}",
     "unnamed": "{slot} {id}",
     "customLook": "Tampilan kustom",
-    "ownColorName": "Warna sendiri",
     "details": {
       "open": "Detail",
       "openFor": "Detail {name}",

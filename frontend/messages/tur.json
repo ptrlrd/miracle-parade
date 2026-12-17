@@ -2003,12 +2003,6 @@
     "tryOnSaved": "Kayıtlı karakterinde gösteriliyor.",
     "tryOnDefault": "Oyunun başlangıç karakterinde gösteriliyor.",
     "openStudio": "Kıyafet stüdyosunda aç",
-    "tabs": {
-      "label": "Gardırop",
-      "outfits": "Kostümler",
-      "clothing": "Giysiler",
-      "appearance": "Saç ve Yüz"
-    },
     "slots": {
       "hair": "Saç Stilleri",
       "eyes": "Gözler",
@@ -2027,44 +2021,11 @@
       "handheld": "Elle Tutulan Aksesuarlar"
     },
     "appearance": {
-      "label": "Saç ve Yüz",
-      "hair": "Saç",
       "eyes": "Gözler",
       "brows": "Kaşlar",
       "skin": "Ten Rengi",
       "hairColor": "Saç rengi",
       "eyeColor": "Göz rengi"
-    },
-    "swatches": {
-      "skin": {
-        "1": "Açık",
-        "2": "Pembemsi",
-        "3": "Bronz",
-        "4": "Koyu"
-      },
-      "hair": {
-        "1": "Siyah",
-        "2": "Kahverengi",
-        "3": "Sarı",
-        "4": "Kızıl",
-        "5": "Krem",
-        "6": "Camgöbeği",
-        "277": "Yanardöner"
-      },
-      "eye": {
-        "1": "Kahverengi",
-        "2": "Kehribar",
-        "3": "Yeşil",
-        "4": "Mavi",
-        "5": "Turuncu",
-        "6": "Kırmızı",
-        "7": "Pembe",
-        "8": "Antrasit",
-        "9": "Mor",
-        "10": "Fıstık yeşili",
-        "11": "Gri",
-        "12": "Mürdüm"
-      }
     },
     "search": {
       "label": "Setlerde ve giysilerde ara",
@@ -2088,7 +2049,6 @@
     "pieceCount": "{count, plural, other {# parça}}",
     "unnamed": "{slot} {id}",
     "customLook": "Özel görünüm",
-    "ownColorName": "Kendi rengin",
     "details": {
       "open": "Ayrıntılar",
       "openFor": "{name} ayrıntıları",

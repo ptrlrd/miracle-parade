@@ -2003,12 +2003,6 @@
     "tryOnSaved": "Affiché sur votre personnage enregistré.",
     "tryOnDefault": "Affiché sur le personnage de départ du jeu.",
     "openStudio": "Ouvrir dans le My Look",
-    "tabs": {
-      "label": "Armoire à vêtements",
-      "outfits": "Tenues",
-      "clothing": "Vêtements",
-      "appearance": "Coiffure & maquillage"
-    },
     "slots": {
       "hair": "Coiffures",
       "eyes": "Yeux",
@@ -2027,44 +2021,11 @@
       "handheld": "Accessoires en main"
     },
     "appearance": {
-      "label": "Coiffure & maquillage",
-      "hair": "Coiffure",
       "eyes": "Yeux",
       "brows": "Forme de sourcils",
       "skin": "Couleur de peau",
       "hairColor": "Couleur de cheveux",
       "eyeColor": "Couleur des yeux"
-    },
-    "swatches": {
-      "skin": {
-        "1": "Claire",
-        "2": "Rosée",
-        "3": "Hâlée",
-        "4": "Foncée"
-      },
-      "hair": {
-        "1": "Noir",
-        "2": "Brun",
-        "3": "Blond",
-        "4": "Roux",
-        "5": "Crème",
-        "6": "Bleu canard",
-        "277": "Irisé"
-      },
-      "eye": {
-        "1": "Marron",
-        "2": "Ambre",
-        "3": "Vert",
-        "4": "Bleu",
-        "5": "Orange",
-        "6": "Rouge",
-        "7": "Rose",
-        "8": "Anthracite",
-        "9": "Violet",
-        "10": "Vert citron",
-        "11": "Gris",
-        "12": "Prune"
-      }
     },
     "search": {
       "label": "Rechercher des ensembles et des vêtements",
@@ -2088,7 +2049,6 @@
     "pieceCount": "{count, plural, one {# pièce} other {# pièces}}",
     "unnamed": "{slot} {id}",
     "customLook": "Tenue personnalisée",
-    "ownColorName": "Couleur personnalisée",
     "details": {
       "open": "Détails",
       "openFor": "Détails de {name}",

@@ -5,15 +5,13 @@ import { useLocale, useTranslations } from "next-intl";
 import type { Wardrobe } from "@/app/components/character/PiecePicker";
 import type { StudioPrefs } from "@/app/components/character/studio-prefs-store";
 import type { Locale } from "@/i18n/locales";
-import type { CharacterManifest, CharacterPiece, CharacterSet, CharacterSkin, Look } from "@/lib/character";
+import type { CharacterManifest, CharacterPiece, CharacterSet, Look } from "@/lib/character";
 import type { AnimIndex } from "@/lib/character-actions";
 import { localize } from "@/lib/localize";
 import type { StudioEvent, StudioState } from "@/lib/studio-state";
 import type { SetNames } from "@/lib/wardrobe";
 
-export type StudioTab = "outfits" | "clothing" | "appearance";
-export type AppearanceTab = "hair" | "eyes" | "eyebrows" | "skin" | "hair_color" | "eye_color";
-export type SwatchKind = "skin" | "hair" | "eye";
+export type { AppearanceTab, StudioCategory } from "@/lib/studio-categories";
 
 export type StudioDialogName =
   | { name: "wearing" }
@@ -69,9 +67,7 @@ export function makeStudioNames(
     return own && own !== String(piece.id) ? own : t("unnamed", { slot: slotLabel(piece.slot), id: piece.id });
   };
   const setLabel = (set: CharacterSet): string => sets[set.slug]?.name ?? localize(set.name, locale);
-  const swatchLabel = (kind: SwatchKind, swatch: CharacterSkin): string =>
-    lookup(`swatches.${kind}.${swatch.id}`) ?? (localize(swatch.name, locale) || swatch.id);
-  return { t, locale, lookup, slotLabel, pieceLabel, setLabel, swatchLabel };
+  return { t, locale, lookup, slotLabel, pieceLabel, setLabel };
 }
 
 export function useStudioNames() {

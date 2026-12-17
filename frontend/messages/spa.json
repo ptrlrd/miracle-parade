@@ -2003,12 +2003,6 @@
     "tryOnSaved": "Se muestra en tu personaje guardado.",
     "tryOnDefault": "Se muestra en el personaje inicial del juego.",
     "openStudio": "Abrir en el estudio de atuendos",
-    "tabs": {
-      "label": "Armario ropero",
-      "outfits": "Conjuntos",
-      "clothing": "Ropa",
-      "appearance": "Peinados y maquillajes"
-    },
     "slots": {
       "hair": "Peinados",
       "eyes": "Ojos",
@@ -2027,44 +2021,11 @@
       "handheld": "Accesorios de mano"
     },
     "appearance": {
-      "label": "Peinados y maquillajes",
-      "hair": "Peinado",
       "eyes": "Ojos",
       "brows": "Formas de cejas",
       "skin": "Tono de piel",
       "hairColor": "Color de pelo",
       "eyeColor": "Color de ojos"
-    },
-    "swatches": {
-      "skin": {
-        "1": "Claro",
-        "2": "Rosado",
-        "3": "Bronceado",
-        "4": "Oscuro"
-      },
-      "hair": {
-        "1": "Negro",
-        "2": "Castaño",
-        "3": "Rubio",
-        "4": "Pelirrojo",
-        "5": "Crema",
-        "6": "Verde azulado",
-        "277": "Iridiscente"
-      },
-      "eye": {
-        "1": "Marrón",
-        "2": "Ámbar",
-        "3": "Verde",
-        "4": "Azul",
-        "5": "Naranja",
-        "6": "Rojo",
-        "7": "Rosa",
-        "8": "Carbón",
-        "9": "Morado",
-        "10": "Lima",
-        "11": "Gris",
-        "12": "Ciruela"
-      }
     },
     "search": {
       "label": "Buscar conjuntos y ropa",
@@ -2088,7 +2049,6 @@
     "pieceCount": "{count, plural, one {# prenda} other {# prendas}}",
     "unnamed": "{slot} {id}",
     "customLook": "Estilo personalizado",
-    "ownColorName": "Color propio",
     "details": {
       "open": "Detalles",
       "openFor": "Detalles de {name}",

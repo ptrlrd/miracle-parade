@@ -2003,12 +2003,6 @@
     "tryOnSaved": "Hiển thị trên nhân vật bạn đã lưu.",
     "tryOnDefault": "Hiển thị trên nhân vật khởi đầu của game.",
     "openStudio": "Mở trong studio trang phục",
-    "tabs": {
-      "label": "Tủ quần áo",
-      "outfits": "Bộ",
-      "clothing": "Trang phục",
-      "appearance": "Tạo kiểu"
-    },
     "slots": {
       "hair": "Kiểu tóc",
       "eyes": "Mắt",
@@ -2027,44 +2021,11 @@
       "handheld": "Phụ kiện cầm tay"
     },
     "appearance": {
-      "label": "Tạo kiểu",
-      "hair": "Tóc",
       "eyes": "Mắt",
       "brows": "Lông mày",
       "skin": "Màu da",
       "hairColor": "Màu tóc",
       "eyeColor": "Màu mắt"
-    },
-    "swatches": {
-      "skin": {
-        "1": "Trắng",
-        "2": "Hồng hào",
-        "3": "Rám nắng",
-        "4": "Ngăm"
-      },
-      "hair": {
-        "1": "Đen",
-        "2": "Nâu",
-        "3": "Vàng",
-        "4": "Đỏ",
-        "5": "Kem",
-        "6": "Xanh mòng két",
-        "277": "Ánh cầu vồng"
-      },
-      "eye": {
-        "1": "Nâu",
-        "2": "Hổ phách",
-        "3": "Xanh lá",
-        "4": "Xanh dương",
-        "5": "Cam",
-        "6": "Đỏ",
-        "7": "Hồng",
-        "8": "Xám than",
-        "9": "Tím",
-        "10": "Xanh chanh",
-        "11": "Xám",
-        "12": "Tím mận"
-      }
     },
     "search": {
       "label": "Tìm bộ trang phục và trang phục",
@@ -2088,7 +2049,6 @@
     "pieceCount": "{count, plural, other {# món}}",
     "unnamed": "{slot} {id}",
     "customLook": "Diện mạo tự phối",
-    "ownColorName": "Màu tự chọn",
     "details": {
       "open": "Chi tiết",
       "openFor": "Chi tiết về {name}",

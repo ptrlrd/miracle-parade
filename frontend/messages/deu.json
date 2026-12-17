@@ -2003,12 +2003,6 @@
     "tryOnSaved": "Gezeigt an deinem gespeicherten Charakter.",
     "tryOnDefault": "Gezeigt am Startcharakter des Spiels.",
     "openStudio": "Im My Look öffnen",
-    "tabs": {
-      "label": "Kleiderschrank",
-      "outfits": "Outfits",
-      "clothing": "Kleidung",
-      "appearance": "Styling"
-    },
     "slots": {
       "hair": "Frisuren",
       "eyes": "Augen",
@@ -2027,44 +2021,11 @@
       "handheld": "Gehaltene Accessoires"
     },
     "appearance": {
-      "label": "Styling",
-      "hair": "Frisur",
       "eyes": "Augen",
       "brows": "Augenbrauen",
       "skin": "Hautfarbe",
       "hairColor": "Haarfarbe",
       "eyeColor": "Augenfarbe"
-    },
-    "swatches": {
-      "skin": {
-        "1": "Hell",
-        "2": "Rosig",
-        "3": "Gebräunt",
-        "4": "Dunkel"
-      },
-      "hair": {
-        "1": "Schwarz",
-        "2": "Braun",
-        "3": "Blond",
-        "4": "Rot",
-        "5": "Creme",
-        "6": "Petrol",
-        "277": "Schillernd"
-      },
-      "eye": {
-        "1": "Braun",
-        "2": "Bernstein",
-        "3": "Grün",
-        "4": "Blau",
-        "5": "Orange",
-        "6": "Rot",
-        "7": "Rosa",
-        "8": "Anthrazit",
-        "9": "Lila",
-        "10": "Limette",
-        "11": "Grau",
-        "12": "Pflaume"
-      }
     },
     "search": {
       "label": "Sets und Kleidung durchsuchen",
@@ -2088,7 +2049,6 @@
     "pieceCount": "{count, plural, one {# Teil} other {# Teile}}",
     "unnamed": "{slot} {id}",
     "customLook": "Eigener Look",
-    "ownColorName": "Eigene Farbe",
     "details": {
       "open": "Details",
       "openFor": "Details zu {name}",

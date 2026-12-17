@@ -20,6 +20,7 @@ import {
   lookSearch,
   mergeLooks,
   packLook,
+  unpackLook,
   picksFromIds,
   readLook,
   readManifest,
@@ -520,6 +521,17 @@ describe("wearRemembering", () => {
     expect(wearRemembering(manifest, { top: 40 }, 41, { top: 40 })).toEqual({
       picks: { top: 41 },
       displaced: {},
+    });
+  });
+});
+
+describe("a link made before the tabs followed the game", () => {
+  it("still decodes to the same look", () => {
+    expect(unpackLook("AR8ECRQclQkGqgQABHdhdmXgJg")).toEqual({
+      ids: [10, 31, 60, 1234],
+      colors: { skin: "3", hair_color: "277", eye_color: "0" },
+      pose: "wave",
+      full: true,
     });
   });
 });
