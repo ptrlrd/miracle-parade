@@ -2239,8 +2239,7 @@
   "look": {
     "skin": "Ten Rengi",
     "hairColor": "Saç rengi",
-    "eyeColor": "Göz rengi",
-    "ownColor": "Kendi rengin"
+    "eyeColor": "Göz rengi"
   },
   "planner": {
     "title": "Ev planlayıcı",

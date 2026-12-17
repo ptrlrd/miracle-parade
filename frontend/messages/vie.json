@@ -2239,8 +2239,7 @@
   "look": {
     "skin": "Màu Da",
     "hairColor": "Màu Tóc",
-    "eyeColor": "Màu mắt",
-    "ownColor": "Màu tự chọn"
+    "eyeColor": "Màu mắt"
   },
   "planner": {
     "title": "Lên kế hoạch nhà",

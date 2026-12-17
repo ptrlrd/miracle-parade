@@ -1,4 +1,4 @@
-import { OUTFIT_SHARE_PATH } from "@/lib/blueprints";
+import { OUTFIT_SHARE_PATH, creatorHref, isHandle } from "@/lib/blueprints";
 
 export const RETURN_PARAM = "from";
 
@@ -17,7 +17,7 @@ const BY_SLUG = {
   call: "/starsea-call/",
 } as const;
 
-export type ReturnLabel = keyof typeof FIXED | keyof typeof BY_SLUG;
+export type ReturnLabel = keyof typeof FIXED | keyof typeof BY_SLUG | "creator";
 
 export interface StudioReturn {
   key: string;
@@ -35,6 +35,9 @@ export function studioReturn(raw: string | null | undefined): StudioReturn | nul
   if (at < 0) return null;
   const label = raw.slice(0, at);
   const slug = raw.slice(at + 1);
+  if (label === "creator") {
+    return isHandle(slug) ? { key: raw, path: creatorHref(slug), label } : null;
+  }
   if (!Object.prototype.hasOwnProperty.call(BY_SLUG, label) || !SLUG.test(slug)) return null;
   return { key: raw, path: `${BY_SLUG[label as keyof typeof BY_SLUG]}${slug}`, label: label as keyof typeof BY_SLUG };
 }

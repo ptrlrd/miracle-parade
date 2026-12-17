@@ -2472,8 +2472,7 @@
   "look": {
     "skin": "肌の色",
     "hairColor": "髪の色",
-    "eyeColor": "目の色",
-    "ownColor": "もとの色"
+    "eyeColor": "目の色"
   },
   "planner": {
     "title": "ハウスプランナー",

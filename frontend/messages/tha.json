@@ -2239,8 +2239,7 @@
   "look": {
     "skin": "สีผิว",
     "hairColor": "สีผม",
-    "eyeColor": "สีดวงตา",
-    "ownColor": "สีที่กำหนดเอง"
+    "eyeColor": "สีดวงตา"
   },
   "planner": {
     "title": "ตัววางแผนบ้าน",

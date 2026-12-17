@@ -2239,8 +2239,7 @@
   "look": {
     "skin": "Tonalità della pelle",
     "hairColor": "Colore dei capelli",
-    "eyeColor": "Colore degli occhi",
-    "ownColor": "Colore personalizzato"
+    "eyeColor": "Colore degli occhi"
   },
   "planner": {
     "title": "Progetta la casa",

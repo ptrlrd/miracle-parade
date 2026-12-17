@@ -2239,8 +2239,7 @@
   "look": {
     "skin": "피부색",
     "hairColor": "헤어 컬러",
-    "eyeColor": "눈동자 색",
-    "ownColor": "직접 고른 색"
+    "eyeColor": "눈동자 색"
   },
   "planner": {
     "title": "집 플래너",

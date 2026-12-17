@@ -2239,8 +2239,7 @@
   "look": {
     "skin": "Couleur de peau",
     "hairColor": "Couleur de cheveux",
-    "eyeColor": "Couleur des yeux",
-    "ownColor": "Couleur personnalisée"
+    "eyeColor": "Couleur des yeux"
   },
   "planner": {
     "title": "Plan de maison",

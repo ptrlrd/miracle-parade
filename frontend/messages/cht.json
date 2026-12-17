@@ -2239,8 +2239,7 @@
   "look": {
     "skin": "膚色",
     "hairColor": "髮色",
-    "eyeColor": "瞳色",
-    "ownColor": "自訂顏色"
+    "eyeColor": "瞳色"
   },
   "planner": {
     "title": "房屋規劃器",

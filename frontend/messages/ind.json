@@ -2239,8 +2239,7 @@
   "look": {
     "skin": "Warna kulit",
     "hairColor": "Warna rambut",
-    "eyeColor": "Warna mata",
-    "ownColor": "Warna sendiri"
+    "eyeColor": "Warna mata"
   },
   "planner": {
     "title": "Perencana rumah",

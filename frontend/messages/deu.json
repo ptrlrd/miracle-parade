@@ -2239,8 +2239,7 @@
   "look": {
     "skin": "Hautfarbe",
     "hairColor": "Haarfarbe",
-    "eyeColor": "Augenfarbe",
-    "ownColor": "Eigene Farbe"
+    "eyeColor": "Augenfarbe"
   },
   "planner": {
     "title": "Hausplaner",

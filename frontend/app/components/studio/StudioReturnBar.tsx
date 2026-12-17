@@ -24,7 +24,14 @@ export function StudioReturnBar({ target, applied }: { target: StudioReturn | nu
           {signedOut && (
             <>
               {" "}
-              <a rel="nofollow" href={signInHref(pathname || "/account")} className="link font-bold">
+              <a
+                rel="nofollow"
+                href={signInHref(pathname || "/account")}
+                onClick={(event) => {
+                  event.currentTarget.href = signInHref(window.location.pathname + window.location.search);
+                }}
+                className="link font-bold"
+              >
                 {t("draft.signIn")}
               </a>
             </>

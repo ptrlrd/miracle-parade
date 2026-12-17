@@ -28,6 +28,7 @@ import {
   setPlanetName,
 } from "@/app/components/planet/my-planet";
 import { EMPTY_LOOK } from "@/lib/character";
+import { setSyncedUser } from "@/lib/synced-user";
 import { editorApi, type PlanetProfile } from "@/lib/editor-api";
 import type { EntityKind } from "@/types/game-data";
 import { EMPTY_PLAYER, mergePlayer } from "@/lib/player-profile";
@@ -176,6 +177,7 @@ export function PlanetSync() {
       } else {
         apply(server);
       }
+      if (!stopped) setSyncedUser(userId);
     };
 
     const steps = {
@@ -200,6 +202,7 @@ export function PlanetSync() {
     void start();
     return () => {
       stopped = true;
+      setSyncedUser(null);
       setSignOutSteps(null);
       window.clearTimeout(timer);
       window.removeEventListener(FOUND_EVENT, onChange);

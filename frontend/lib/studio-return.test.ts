@@ -19,6 +19,17 @@ describe("studioReturn", () => {
     expect(studioReturn("call:spring-1")?.path).toBe("/starsea-call/spring-1");
   });
 
+  it("maps a creator handle with the handle rule", () => {
+    expect(studioReturn("creator:peter_1")).toEqual({
+      key: "creator:peter_1",
+      path: "/minicorner/creators/peter_1",
+      label: "creator",
+    });
+    for (const bad of ["creator:", "creator:ab", "creator:Peter", "creator:a/b", "creator:../x", "creator:" + "a".repeat(21)]) {
+      expect(studioReturn(bad)).toBeNull();
+    }
+  });
+
   it("ignores unknown keys and arbitrary paths", () => {
     for (const bad of [
       "",

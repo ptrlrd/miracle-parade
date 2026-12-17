@@ -2530,14 +2530,14 @@
       "post": "Back to your outfit post",
       "set": "Back to the outfit set",
       "clothing": "Back to the clothing page",
-      "call": "Back to the Starsea Call page"
+      "call": "Back to the Starsea Call page",
+      "creator": "Back to your public page"
     }
   },
   "look": {
     "skin": "Skin tone",
     "hairColor": "Hair color",
-    "eyeColor": "Eye color",
-    "ownColor": "Own color"
+    "eyeColor": "Eye color"
   },
   "planner": {
     "title": "House planner",

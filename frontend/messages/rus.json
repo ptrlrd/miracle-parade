@@ -2239,8 +2239,7 @@
   "look": {
     "skin": "Тон кожи",
     "hairColor": "Цвет волос",
-    "eyeColor": "Цвет глаз",
-    "ownColor": "Свой цвет"
+    "eyeColor": "Цвет глаз"
   },
   "planner": {
     "title": "Планировщик дома",
