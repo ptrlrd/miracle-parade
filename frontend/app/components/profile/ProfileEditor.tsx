@@ -2,6 +2,7 @@
 
 import { useId, useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
+import { readPlanetName } from "@/app/components/planet/my-planet";
 import { readPlayer } from "@/app/components/account/player-store";
 import { PieceSearch, ScanPieces } from "@/app/components/blueprints/BlueprintForm";
 import { usePieceIndex } from "@/app/components/blueprints/BlueprintParts";
@@ -26,6 +27,7 @@ import {
   NEIGHBORS_MAX,
   PLANET_NAME_MAX,
   PLAY_TIMES,
+  profileSeed,
   PROFILE_LANGUAGES,
   WEARING_MAX,
   savedCharacterPieces,
@@ -146,19 +148,22 @@ export function ProfileEditor({ profile }: { profile: CreatorProfile | null }) {
   const errorText = useApiError();
   const pieceIndex = usePieceIndex();
   const uid = useId();
-  const [name, setName] = useState(profile?.name ?? "");
+  const [seed] = useState(() =>
+    profile ? null : profileSeed(readPlayer(), readPlanetName(), NAME_MAX),
+  );
+  const [name, setName] = useState(profile?.name ?? seed?.name ?? "");
   const [handle, setHandle] = useState(profile?.handle ?? "");
   const [greeting, setGreeting] = useState(profile?.greeting ?? "");
   const [bio, setBio] = useState(profile?.bio ?? "");
-  const [server, setServer] = useState<string>(() => profile?.server ?? readPlayer().server);
+  const [server, setServer] = useState<string>(() => profile?.server ?? seed?.server ?? "");
   const [galaxy, setGalaxy] = useState<string>(profile?.galaxy ?? "");
-  const [planetName, setPlanetName] = useState(profile?.planetName ?? "");
+  const [planetName, setPlanetName] = useState(profile?.planetName ?? seed?.planetName ?? "");
   const [homeLevel, setHomeLevel] = useState(profile?.homeLevel ? String(profile.homeLevel) : "");
   const [languages, setLanguages] = useState<string[]>(profile?.languages ?? []);
   const [lookingFor, setLookingFor] = useState<string[]>(profile?.lookingFor ?? []);
   const [playTime, setPlayTime] = useState(profile?.playTime ?? "");
   const [adult, setAdult] = useState(profile?.adult ?? false);
-  const [neighbors, setNeighbors] = useState<string[]>(profile?.neighbors ?? []);
+  const [neighbors, setNeighbors] = useState<string[]>(profile?.neighbors ?? seed?.neighbors ?? []);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<Notice>(null);
   const label = "flex min-w-0 flex-col gap-1 text-small font-bold";

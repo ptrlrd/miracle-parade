@@ -183,6 +183,7 @@ function OwnCardForm({
     return {
       ...EMPTY,
       starCode: player.starCode,
+      name: player.name.slice(0, FRIEND_NAME_MAX),
       server: player.server || profile?.server || "",
       galaxy: profile?.galaxy ?? "",
       languages: profile?.languages ?? [],

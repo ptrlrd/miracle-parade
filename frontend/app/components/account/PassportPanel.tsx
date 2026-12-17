@@ -24,8 +24,12 @@ function BestFriends() {
   const index = usePieceIndex();
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
+  const player = usePlayer();
   if (social.status !== "ready") return null;
   const friends = social.me.profile?.neighbors ?? [];
+  if (!social.me.profile && !player.name) {
+    return <p className="max-w-[34rem] text-small text-muted">{t("needName")}</p>;
+  }
 
   async function save(next: string[]) {
     setBusy(true);
