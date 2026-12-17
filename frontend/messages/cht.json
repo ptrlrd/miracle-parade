@@ -2002,7 +2002,7 @@
     "tryOn": "試穿",
     "tryOnSaved": "展示在你儲存的角色身上。",
     "tryOnDefault": "展示在遊戲初始角色身上。",
-    "openStudio": "在搭配工作室中開啟",
+    "openStudio": "在My Look中開啟",
     "slots": {
       "hair": "髮型",
       "eyes": "眼睛",
@@ -2113,7 +2113,7 @@
       "setFeaturesSet": "使用套組的髮型和眼睛",
       "setFeaturesMine": "保留我的"
     },
-    "loading": "正在開啟穿搭工作室…",
+    "loading": "正在開啟My Look…",
     "wearingCount": "{count, plural, other {穿戴中 #}}",
     "wearingTitle": "目前穿戴",
     "change": "更換{slot}",
@@ -2185,7 +2185,7 @@
     },
     "seo": {
       "heading": "以 3D 裝扮你的 Petit Planet 角色",
-      "intro": "穿搭工作室收錄了維基中的 {pieces} 件服裝和 {sets} 套服飾套組。一鍵試穿整套，或一件件混搭；更換髮型、眼睛和膚色，再挑一個姿勢。喜歡的造型可以儲存在這台裝置上，也可以分享一張圖片卡片，附上能開啟同一造型的連結。",
+      "intro": "My Look收錄了維基中的 {pieces} 件服裝和 {sets} 套服飾套組。一鍵試穿整套，或一件件混搭；更換髮型、眼睛和膚色，再挑一個姿勢。喜歡的造型可以儲存在這台裝置上，也可以分享一張圖片卡片，附上能開啟同一造型的連結。",
       "clothingLink": "瀏覽所有服裝",
       "setsLink": "瀏覽所有服飾套組",
       "faqHeading": "常見問題",
@@ -2564,7 +2564,7 @@
     "ends": "{date} 結束",
     "copy": "複製代碼 {code}",
     "removeFailed": "無法移除這則貼文，請再試一次。",
-    "toFriends": "想找玩家加好友？去好友看板看看。",
+    "toFriends": "想找玩家加好友？去Yoohoo看看。",
     "fromFriends": "活動邀請和組隊貼文都在「代碼與組隊」看板。",
     "toLibrary": "在找藍圖代碼嗎？它們現在有了自己的藍圖頁面，附圖片和每個藍圖所需的全部擺件。"
   },

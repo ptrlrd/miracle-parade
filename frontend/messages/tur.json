@@ -952,7 +952,7 @@
     "view3d": "3D görüntüle",
     "viewPicture": "Resme dön",
     "tryOn": "Üzerinde dene",
-    "openStudio": "My Looknda aç",
+    "openStudio": "My Look'ta aç",
     "countsAs": "Malzeme türü",
     "taste": "Tat",
     "tastes": {
@@ -1741,7 +1741,7 @@
       "appearance": {
         "name": "Görünüm",
         "blurb": "Kıyafetler, saç modelleri ve saç boyası.",
-        "body": "Gardırop, giysi parçalarını adlandırılmış setler hâlinde gruplar; bazı setler saç modelleri ve göz stilleriyle birlikte gelir. Sihirli Kuaför'de çiçek çiftleri saç boyasıyla takas edilir: çiçekler ana rengi, Sihirli Baloncuklar ise ışıltı rengini boyar. My Looknda giysileri ve bütün giysi setlerini 3D olarak deneyebilirsin."
+        "body": "Gardırop, giysi parçalarını adlandırılmış setler hâlinde gruplar; bazı setler saç modelleri ve göz stilleriyle birlikte gelir. Sihirli Kuaför'de çiçek çiftleri saç boyasıyla takas edilir: çiçekler ana rengi, Sihirli Baloncuklar ise ışıltı rengini boyar. My Look'ta giysileri ve bütün giysi setlerini 3D olarak deneyebilirsin."
       },
       "starsea-voyage": {
         "name": "Yıldız Denizi Yolculuğu",
@@ -2002,7 +2002,7 @@
     "tryOn": "Üzerinde dene",
     "tryOnSaved": "Kayıtlı karakterinde gösteriliyor.",
     "tryOnDefault": "Oyunun başlangıç karakterinde gösteriliyor.",
-    "openStudio": "Kıyafet stüdyosunda aç",
+    "openStudio": "My Look'ta aç",
     "slots": {
       "hair": "Saç Stilleri",
       "eyes": "Gözler",
@@ -2564,7 +2564,7 @@
     "ends": "{date} tarihinde bitiyor",
     "copy": "{code} kodunu kopyala",
     "removeFailed": "Gönderi kaldırılamadı. Tekrar dene.",
-    "toFriends": "Eklenecek oyuncu mu arıyorsun? Yoohoona bak.",
+    "toFriends": "Eklenecek oyuncu mu arıyorsun? Yoohoo'ya bak.",
     "fromFriends": "Etkinlik davetleri ve takım arama gönderileri Kodlar ve gruplar panosunda.",
     "toLibrary": "Plan kodu mu arıyorsun? Artık görselleri ve her birinin gerektirdiği tüm parçalarla kendi kütüphaneleri var."
   },

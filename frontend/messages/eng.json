@@ -2516,10 +2516,12 @@
       "skin": "Skin tone #{n}",
       "hair": "Hair color {n}",
       "eye": "Eye color {n}",
-      "number": "#{n}"
+      "number": "#{n}",
+      "defaultHair": "Default hair color",
+      "defaultEye": "Default eye color"
     },
-    "defaultColor": "Default",
-    "colorPanel": "Color"
+    "colorPanel": "Color",
+    "emptyCategory": "Nothing in this category yet."
   },
   "look": {
     "skin": "Skin tone",

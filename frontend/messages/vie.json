@@ -2002,7 +2002,7 @@
     "tryOn": "Thử mặc",
     "tryOnSaved": "Hiển thị trên nhân vật bạn đã lưu.",
     "tryOnDefault": "Hiển thị trên nhân vật khởi đầu của game.",
-    "openStudio": "Mở trong studio trang phục",
+    "openStudio": "Mở trong My Look",
     "slots": {
       "hair": "Kiểu tóc",
       "eyes": "Mắt",
@@ -2102,7 +2102,7 @@
       "paper": "Giấy nhạt"
     },
     "settings": {
-      "title": "Cài đặt phòng phối đồ",
+      "title": "Cài đặt My Look",
       "open": "Cài đặt",
       "quality": "Chất lượng xem trước",
       "qualityHint": "Nhẹ dễ chạy hơn trên điện thoại cũ; HD sắc nét nhất.",
@@ -2113,7 +2113,7 @@
       "setFeaturesSet": "Dùng tóc và mắt của bộ",
       "setFeaturesMine": "Giữ của tôi"
     },
-    "loading": "Đang mở phòng phối đồ…",
+    "loading": "Đang mở My Look…",
     "wearingCount": "{count, plural, other {Đang mặc #}}",
     "wearingTitle": "Bạn đang mặc gì",
     "change": "Đổi {slot}",
@@ -2185,14 +2185,14 @@
     },
     "seo": {
       "heading": "Phối đồ 3D cho nhân vật Petit Planet của bạn",
-      "intro": "Phòng phối đồ có {pieces} món trang phục và {sets} bộ trang phục từ wiki. Thử cả bộ chỉ với một chạm hoặc phối từng món, đổi tóc, mắt và màu da, rồi chọn một tư thế. Lưu những diện mạo bạn thích trên thiết bị này, hoặc chia sẻ thẻ hình ảnh kèm liên kết mở đúng diện mạo đó.",
+      "intro": "My Look có {pieces} món trang phục và {sets} bộ trang phục từ wiki. Thử cả bộ chỉ với một chạm hoặc phối từng món, đổi tóc, mắt và màu da, rồi chọn một tư thế. Lưu những diện mạo bạn thích trên thiết bị này, hoặc chia sẻ thẻ hình ảnh kèm liên kết mở đúng diện mạo đó.",
       "clothingLink": "Xem tất cả trang phục",
       "setsLink": "Xem tất cả bộ trang phục",
       "faqHeading": "Câu hỏi",
       "q1": "Tôi có thể dùng bộ đồ này cho nhân vật của mình không?",
       "a1": "Nhấn “Đặt làm nhân vật của tôi” và diện mạo sẽ được giữ trong trình duyệt này. Sau đó trang bộ trang phục và trang tài khoản sẽ hiển thị đồ trên nhân vật đó thay vì nhân vật khởi đầu.",
       "q2": "Sao áo hoặc quần/váy của tôi biến mất?",
-      "a2": "Một số món chiếm nhiều hơn một ô. Đồ liền thân thay cả áo lẫn quần/váy, nên khi mặc vào thì hai món kia bị cởi ra; mặc lại áo thì quần/váy trước đó cũng quay lại nếu phòng phối đồ vẫn còn nhớ.",
+      "a2": "Một số món chiếm nhiều hơn một ô. Đồ liền thân thay cả áo lẫn quần/váy, nên khi mặc vào thì hai món kia bị cởi ra; mặc lại áo thì quần/váy trước đó cũng quay lại nếu My Look vẫn còn nhớ.",
       "q3": "Làm sao để chia sẻ diện mạo?",
       "a3": "Nhấn Chia sẻ để tạo thẻ hình ảnh có diện mạo, tên và các món đồ của bạn. Sao chép ảnh hoặc liên kết, hoặc đăng thẳng lên X, Facebook, Reddit hay Bluesky. Liên kết sẽ mở đúng bộ đồ, màu sắc và tư thế đó cho bất kỳ ai."
     },

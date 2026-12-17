@@ -2002,7 +2002,7 @@
     "tryOn": "试穿",
     "tryOnSaved": "展示在你保存的角色身上。",
     "tryOnDefault": "展示在游戏初始角色身上。",
-    "openStudio": "在搭配工作室中打开",
+    "openStudio": "在My Look中打开",
     "slots": {
       "hair": "发型",
       "eyes": "眼睛",
@@ -2113,7 +2113,7 @@
       "setFeaturesSet": "使用套装的发型和眼睛",
       "setFeaturesMine": "保留我的"
     },
-    "loading": "正在打开穿搭工坊…",
+    "loading": "正在打开My Look…",
     "wearingCount": "{count, plural, other {穿戴中 #}}",
     "wearingTitle": "当前穿戴",
     "change": "更换{slot}",
@@ -2185,7 +2185,7 @@
     },
     "seo": {
       "heading": "以 3D 方式装扮你的 Petit Planet 角色",
-      "intro": "穿搭工坊收录了百科中的 {pieces} 件服饰和 {sets} 套服装套装。一键试穿整套，或逐件混搭；更换发型、眼睛和肤色，再挑一个姿势。喜欢的造型可以保存在这台设备上，也可以分享一张图片卡片，附带能打开同一造型的链接。",
+      "intro": "My Look收录了百科中的 {pieces} 件服饰和 {sets} 套服装套装。一键试穿整套，或逐件混搭；更换发型、眼睛和肤色，再挑一个姿势。喜欢的造型可以保存在这台设备上，也可以分享一张图片卡片，附带能打开同一造型的链接。",
       "clothingLink": "浏览所有服饰",
       "setsLink": "浏览所有服装套装",
       "faqHeading": "常见问题",
@@ -2447,7 +2447,7 @@
   "friendBoard": {
     "title": "Yoohoo",
     "pageTitle": "《星布谷地》好友码：分享你的星空码，寻找可以添加的玩家",
-    "lead": "发布你的星空码，让其他玩家加你为好友或拜访你的星球，也可以寻找同服务器的玩家。浏览好友板不需要账号。",
+    "lead": "发布你的星空码，让其他玩家加你为好友或拜访你的星球，也可以寻找同服务器的玩家。浏览Yoohoo不需要账号。",
     "rulesTitle": "发布规则",
     "rules": {
       "one": "每个账号一张名片。再次发布会替换原来的名片。",
@@ -2458,7 +2458,7 @@
     },
     "yours": "你的名片",
     "checking": "正在检查你的账号…",
-    "signInLead": "使用 Discord 登录即可发布名片。好友板上绝不会显示你的 Discord 名称。",
+    "signInLead": "使用 Discord 登录即可发布名片。Yoohoo上绝不会显示你的 Discord 名称。",
     "signIn": "使用 Discord 登录",
     "unavailable": "暂时无法登录，因此无法发布名片。",
     "starCode": "星空码",
@@ -2476,7 +2476,7 @@
     "delete": "删除我的名片",
     "deleteYes": "是，删除",
     "keep": "保留",
-    "saved": "你的名片已在好友板上。",
+    "saved": "你的名片已在Yoohoo上。",
     "deleted": "你的名片已删除。",
     "expires": "展示到 {date}。再保存一次可以延长展示时间。",
     "errors": {
@@ -2503,7 +2503,7 @@
     "loading": "正在加载名片…",
     "empty": "这里还没有名片。来发布第一张吧。",
     "emptyFiltered": "没有符合的名片。试试其他服务器或星系。",
-    "unreachable": "暂时无法连接好友板。",
+    "unreachable": "暂时无法连接Yoohoo。",
     "retry": "重试",
     "noName": "未命名玩家",
     "mine": "你的",
@@ -2564,7 +2564,7 @@
     "ends": "{date} 结束",
     "copy": "复制代码 {code}",
     "removeFailed": "无法移除该帖子，请重试。",
-    "toFriends": "想找玩家加好友？去好友看板看看。",
+    "toFriends": "想找玩家加好友？去Yoohoo看看。",
     "fromFriends": "活动邀请和组队帖都在“代码与组队”看板。",
     "toLibrary": "在找蓝图代码？它们现在有了自己的蓝图页面，附图片和每个蓝图所需的全部摆件。"
   },
