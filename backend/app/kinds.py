@@ -142,6 +142,22 @@ def slugify(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", ascii_name.lower()).strip("-")
 
 
+SITE_SEGMENT: dict[str, str] = {}
+
+
+def site_section(kind: str) -> str:
+    section = KIND_SECTION[kind]
+    return SITE_SEGMENT.get(section, section)
+
+
+def site_path(kind: str, slug: str, game: dict[str, Any] | None = None) -> str:
+    path = entity_path(kind, slug, game)
+    if kind == COMMUNITY_PAGE:
+        return path
+    _, section, rest = path.split("/", 2)
+    return f"/{SITE_SEGMENT.get(section, section)}/{rest}"
+
+
 def entity_path(kind: str, slug: str, game: dict[str, Any] | None = None) -> str:
     if kind == COMMUNITY_PAGE:
         return f"/{COMMUNITY_ROOT}/{slugify((game or {}).get('section') or '')}/{slug}"

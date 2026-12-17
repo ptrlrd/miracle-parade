@@ -10,6 +10,7 @@ export const OTHER_TOOLS = [
   { href: "/tools/flower-breeding", key: "flowers", art: "flower" },
   { href: "/tools/gifts", key: "gifts", art: "gift" },
   { href: "/tools/friend-board", key: "friends", art: "friend" },
+  { href: "/tools/passport", key: "passport", art: "planet" },
   { href: "/minicorner", key: "blueprints", art: "blueprint" },
   { href: "/tools/code-board", key: "codeBoard", art: "megaphone" },
   { href: "/tools/trade-board", key: "tradeBoard", art: "trade" },
@@ -43,7 +44,7 @@ export const TOOL_GROUPS = [
   { key: "reference", tools: ["finder", "recipeFinder", "data", "systems"] },
   { key: "plan", tools: ["planner", "studio", "neighborPlanner", "arbor", "voyage", "crafting", "profit"] },
   { key: "collect", tools: ["catchRecords", "calls", "planet"] },
-  { key: "community", tools: ["friends", "codeBoard", "tradeBoard", "questions", "blueprints", "discord"] },
+  { key: "community", tools: ["friends", "passport", "codeBoard", "tradeBoard", "questions", "blueprints", "discord"] },
 ] as const satisfies readonly { key: string; tools: readonly ToolLink["key"][] }[];
 
 export function toolGroup(keys: readonly ToolLink["key"][]): ToolLink[] {

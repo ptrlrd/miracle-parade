@@ -104,12 +104,14 @@ export function CardGrid({
   row = false,
   size = "piece",
   label,
+  narrow = false,
   className,
 }: {
   children: ReactNode;
   row?: boolean;
   size?: CardSize;
   label?: string;
+  narrow?: boolean;
   className?: string;
 }) {
   if (row) {
@@ -131,7 +133,8 @@ export function CardGrid({
     <ul
       aria-label={label}
       className={cn(
-        "studio-cards grid grid-cols-3 gap-2 md:grid-cols-4 lg:grid-cols-3 2xl:grid-cols-4",
+        "studio-cards grid grid-cols-3 gap-2",
+        narrow ? "md:grid-cols-3" : "md:grid-cols-4 lg:grid-cols-3 2xl:grid-cols-4",
         className,
       )}
     >

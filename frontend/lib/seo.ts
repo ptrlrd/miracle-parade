@@ -134,12 +134,12 @@ export function twitterCard(images: ShareImage[]) {
 
 export async function pageMetadata(
   href: string,
-  page: { title: string; description: string },
+  page: { title: string; description: string; images?: ShareImage[] },
 ): Promise<Metadata> {
   const locale = (await getLocale()) as Locale;
   const { title, shown } = fitTitle(page.title);
   const description = clip(page.description);
-  const openGraph = shareMeta(locale, { title: shown, description, href });
+  const openGraph = shareMeta(locale, { title: shown, description, href, images: page.images });
   return {
     title,
     description,

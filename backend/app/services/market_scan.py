@@ -11,7 +11,13 @@ from sqlalchemy.orm import Session
 
 from app.config import get_settings
 from app.services import market
-from app.services.blueprint_scan import ScanUnavailable, enabled, picture_url
+from app.services.blueprint_scan import (
+    ScanUnavailable,
+    enabled,
+    picture_url,
+    strip_uid,
+    upstream_failure,
+)
 from app.services.editing import Invalid
 
 logger = logging.getLogger("miracleparade.market")
@@ -67,7 +73,7 @@ def call_model(image_url: str) -> str:
         content = response.json()["choices"][0]["message"]["content"]
     except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError) as wrong:
         logger.warning("market scan failed: %s", wrong.__class__.__name__)
-        raise ScanUnavailable(wrong.__class__.__name__) from wrong
+        raise ScanUnavailable(wrong.__class__.__name__, upstream_failure(wrong)) from wrong
     return content if isinstance(content, str) else ""
 
 
@@ -104,7 +110,7 @@ def read_answer(text: str) -> list[tuple[str, str, int]]:
         arrow = entry.get("arrow")
         rows.append(
             (
-                icon.strip()[:60] if isinstance(icon, str) else "",
+                strip_uid(icon)[:60] if isinstance(icon, str) else "",
                 "down"
                 if isinstance(arrow, str) and arrow.strip().lower().startswith("d")
                 else "up",
@@ -192,7 +198,7 @@ def match_rows(
 
 def scan(session: Session, data: str, server: str | None) -> dict[str, Any]:
     if not enabled():
-        raise ScanUnavailable("off")
+        raise ScanUnavailable("off", transient=True)
     image_url = picture_url(decode(data))
     seen = read_answer(call_model(image_url))
     if not seen:

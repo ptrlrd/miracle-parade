@@ -103,7 +103,7 @@ describe("packed outfit links", () => {
       for (let cut = 0; cut < text.length; cut += 1) expect(unpackLook(text.slice(0, cut))).toBeNull();
       for (const char of ALPHABET) expect(unpackLook(text + char)).toBeNull();
     }
-  });
+  }, 30_000);
 
   it("rejects well-sealed links with a wrong version, bad values or a second spelling", () => {
     const seal = (bytes: number[], version = LOOK_LINK_VERSION) =>

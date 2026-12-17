@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { Check, Copy } from "lucide-react";
 import { ConfirmButton, copyText } from "@/app/components/tools/FriendBoard";
 import { ReportButton, ReportForm } from "@/app/components/tools/MarketReport";
+import { Notice } from "@/app/components/contribute/shared";
 import { Status } from "@/app/components/ui";
 import { cn } from "@/lib/cn";
 import { meterPosition } from "@/lib/market-board";
@@ -182,5 +183,42 @@ export function RowSkeleton({ count = 3 }: { count?: number }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+export function RemoveListing({
+  onRemove,
+  removing,
+  saving,
+}: {
+  onRemove: (() => Promise<string | null>) | null;
+  removing: boolean;
+  saving: boolean;
+}) {
+  const t = useTranslations("marketBoard.own");
+  const fb = useTranslations("friendBoard");
+  const [problem, setProblem] = useState<string | null>(null);
+  if (!onRemove) return null;
+  return (
+    <div className="flex flex-col items-center gap-1.5">
+      {removing ? (
+        <p role="status" className="min-h-11 content-center text-small font-bold text-muted">
+          {t("removing")}
+        </p>
+      ) : (
+        <ConfirmButton
+          label={t("remove")}
+          confirmLabel={fb("removeYes")}
+          cancelLabel={fb("keep")}
+          disabled={saving}
+          danger
+          onConfirm={() => {
+            setProblem(null);
+            void onRemove().then(setProblem);
+          }}
+        />
+      )}
+      {problem && <Notice tone="error">{problem}</Notice>}
+    </div>
   );
 }

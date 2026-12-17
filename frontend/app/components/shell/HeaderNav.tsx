@@ -8,7 +8,7 @@ import { communitySectionHref } from "@/lib/community";
 import { DISCORD_URL, KOFI_URL } from "@/lib/site";
 import { useCommunitySections } from "./community-sections";
 import { DiscordIcon, Icon, KofiIcon } from "./icons";
-import { isActive, isNew, NAV_GROUPS, NAV_ITEMS } from "./nav";
+import { isActive, isNew, NAV_GROUPS, NAV_ITEMS, PASSPORT_ITEM } from "./nav";
 import { NewBadge } from "./NewBadge";
 import { SectionArt } from "./SectionArt";
 import { ArtMark } from "@/app/components/icons/ArtMark";
@@ -185,29 +185,46 @@ function Browse({ pathname }: { pathname: string | null }) {
 
 const MARKET = NAV_ITEMS.find((item) => item.key === "market")!;
 
-function MarketLink({ pathname }: { pathname: string | null }) {
+function HeaderLink({
+  pathname,
+  href,
+  itemKey,
+  label,
+}: {
+  pathname: string | null;
+  href: string;
+  itemKey: string;
+  label: string;
+}) {
   const t = useTranslations("nav");
-  const active = isActive(pathname, MARKET.href);
+  const active = isActive(pathname, href);
   return (
     <Link
-      href={MARKET.href}
+      href={href}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "hidden min-h-[2.375rem] items-center gap-1.5 rounded-full px-3.5 font-display text-base leading-none font-extrabold whitespace-nowrap text-ink transition-colors duration-150 hover:bg-raise lg:flex",
+        "hidden min-h-[2.375rem] items-center gap-1.5 rounded-full px-3 font-display text-base leading-none font-extrabold whitespace-nowrap text-ink transition-colors duration-150 hover:bg-raise lg:flex xl:px-3.5",
         active && "bg-raise",
       )}
     >
-      {t("market")}
-      {isNew(MARKET.key) && <NewBadge label={t("new")} />}
+      {label}
+      {isNew(itemKey) && <NewBadge label={t("new")} />}
     </Link>
   );
 }
 
 function Links({ pathname }: { pathname: string | null }) {
+  const t = useTranslations("nav");
   return (
     <>
       <Browse pathname={pathname} />
-      <MarketLink pathname={pathname} />
+      <HeaderLink pathname={pathname} href={MARKET.href} itemKey={MARKET.key} label={t("market")} />
+      <HeaderLink
+        pathname={pathname}
+        href={PASSPORT_ITEM.href}
+        itemKey={PASSPORT_ITEM.key}
+        label={t("passport")}
+      />
     </>
   );
 }

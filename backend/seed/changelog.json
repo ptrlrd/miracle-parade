@@ -13,6 +13,55 @@
       {
         "date": "2026-12-17",
         "title": {
+          "eng": "Your account page now shows your character beside your in-game details"
+        },
+        "href": "/account#character"
+      },
+      {
+        "date": "2026-12-17",
+        "title": {
+          "eng": "New Planet Passport page: make a shareable card with your Star Code, and find it in the top menu"
+        },
+        "href": "/tools/passport"
+      },
+      {
+        "date": "2026-12-17",
+        "title": {
+          "eng": "Scan my look now reads screenshots of the game's Dress Up screen, up to six at once: names are matched exactly in every language, and the highlighted icon is matched to the wiki when there is no name"
+        },
+        "href": "/tools/outfit-studio"
+      },
+      {
+        "date": "2026-12-17",
+        "title": {
+          "eng": "Sections now use the game's own app names: My Look, Yoohoo, Event Center, Omnidex and Life Guide"
+        },
+        "href": "/tools"
+      },
+      {
+        "date": "2026-12-17",
+        "title": {
+          "eng": "The 3D dresser now follows the game's Dress Up screen: eight category tabs, then Hairstyle, Eyes, Brows and Skin Tone under Appearance, with hair and eye colors next to the chosen style"
+        },
+        "href": "/tools/outfit-studio"
+      },
+      {
+        "date": "2026-12-17",
+        "title": {
+          "eng": "The Omni Gallery is now the Omnidex, and it lists every cooked dish next to the fish, bugs, crops and forage; pick Dish to browse them"
+        },
+        "href": "/gallery"
+      },
+      {
+        "date": "2026-12-17",
+        "title": {
+          "eng": "The Market page is now just the market: prices and listings come first, and updating or removing your listing lives in one place"
+        },
+        "href": "/market"
+      },
+      {
+        "date": "2026-12-17",
+        "title": {
           "eng": "Your avatar now lives in the Outfit studio: change it there from your account, your profile or a set page, and your public MiniCorner profile shows the same hair, eyes, colors and clothes"
         },
         "href": "/tools/outfit-studio"

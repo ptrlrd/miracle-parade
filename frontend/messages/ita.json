@@ -33,7 +33,7 @@
     "showFewer": "Mostra meno",
     "birthdayToday": "Oggi",
     "nextBirthday": "Il prossimo",
-    "pageTitle": "Calendario di Petit Planet: eventi, compleanni, stagioni e conti alla rovescia"
+    "pageTitle": "Event Center di Petit Planet: eventi, compleanni, stagioni e conti alla rovescia"
   },
   "planet": {
     "setMine": "Questo è il mio pianeta",
@@ -167,11 +167,11 @@
   },
   "nav": {
     "news": "Notizie",
-    "calendar": "Calendario",
+    "calendar": "Event Center",
     "home": "Home",
     "neighbors": "Vicini",
     "npcs": "PNG",
-    "gallery": "Omnigalleria",
+    "gallery": "Omnidex",
     "furniture": "Arredamento",
     "furniture-sets": "Set arredamento",
     "clothing": "Abbigliamento",
@@ -188,7 +188,7 @@
     "systems": "Sistemi",
     "data": "Dati",
     "images": "Immagini",
-    "guides": "Guide",
+    "guides": "Life Guide",
     "tools": "Strumenti",
     "changelog": "Registro modifiche",
     "search": "Cerca",
@@ -204,8 +204,9 @@
       "community": "Community"
     },
     "tab": {
-      "gallery": "Galleria"
-    }
+      "gallery": "Omnidex"
+    },
+    "passport": "Passaporto"
   },
   "kinds": {
     "neighbor": "Vicino",
@@ -249,6 +250,9 @@
     "fish": "Pesce",
     "bug": "Insetto",
     "critter": "Animale"
+  },
+  "omnidexType": {
+    "dish": "Piatto"
   },
   "season": {
     "spring": "Primavera",
@@ -555,7 +559,6 @@
     "tileBlurb": {
       "neighbors": "regali, compleanni",
       "npcs": "Bazar, storie",
-      "gallery": "pesci, insetti, colture",
       "furniture": "set, dimensioni",
       "clothing": "maglie, cappelli, scarpe",
       "recipes": "materiali",
@@ -575,7 +578,8 @@
       "islets": "creature, specialità",
       "furniture-sets": "tutti i pezzi di un set",
       "outfit-sets": "tutti i pezzi di un completo",
-      "images": "Emoji, sticker, tutte le icone"
+      "images": "Emoji, sticker, tutte le icone",
+      "gallery": "pesci, insetti, colture, piatti"
     },
     "neighborsAll": "Tutti i {count} vicini",
     "npcsAll": "Tutti i {count} PNG",
@@ -673,9 +677,7 @@
         "searchPlaceholder": "Cerca PNG"
       },
       "gallery": {
-        "noun": "voci",
-        "intro": "Tutti i pesci, gli insetti, gli animali, le colture e i materiali raccoglibili: dove e quando trovarli e a quanto si vendono.",
-        "searchPlaceholder": "Cerca in galleria"
+        "noun": "voci"
       },
       "furniture": {
         "noun": "elementi",
@@ -783,7 +785,8 @@
       "cost": "Costo",
       "pieceCount": "Pezzi",
       "pieceList": "Pezzi del set",
-      "countsAs": "Conta come"
+      "countsAs": "Conta come",
+      "dishType": "Tipo di piatto"
     },
     "showMore": "Mostra altri ({count} rimasti)",
     "metaTitles": {
@@ -950,7 +953,7 @@
     "view3d": "Vedi in 3D",
     "viewPicture": "Torna all'immagine",
     "tryOn": "Provalo",
-    "openStudio": "Apri nello studio dei completi",
+    "openStudio": "Apri nello My Look",
     "countsAs": "Conta come",
     "taste": "Gusto",
     "tastes": {
@@ -1303,7 +1306,7 @@
       "body": "Chiedi a un admin nel server Discord di Miracle Parade e il tuo account verrà eliminato."
     },
     "friendCard": {
-      "title": "Bacheca amici",
+      "title": "Yoohoo",
       "body": "Una scheda amico conserva ciò che ci scrivi ed è pubblica finché non scade o non la elimini."
     },
     "codeBoard": {
@@ -1359,7 +1362,7 @@
         "body": "Negozi, obiettivi, dimensioni e altri elenchi che puoi ordinare e consultare."
       },
       "guides": {
-        "title": "Guide",
+        "title": "Life Guide",
         "body": "Scritte dai giocatori, per iniziare e per i dettagli più fini."
       },
       "dailies": {
@@ -1367,7 +1370,7 @@
         "body": "Una lista di controllo che si azzera da sola al reset giornaliero."
       },
       "calendar": {
-        "title": "Calendario",
+        "title": "Event Center",
         "body": "Eventi, conti alla rovescia, compleanni, stagioni e finestre di mercato."
       },
       "news": {
@@ -1577,7 +1580,7 @@
         "body": "Cosa adora, gradisce e non gradisce ogni vicino."
       },
       "calendar": {
-        "title": "Calendario",
+        "title": "Event Center",
         "body": "Eventi, conti alla rovescia, compleanni, stagioni e finestre di mercato."
       },
       "data": {
@@ -1602,7 +1605,7 @@
         "label": "Mappa interattiva"
       },
       "studio": {
-        "title": "Studio dei completi",
+        "title": "My Look",
         "body": "Prova capi e interi completi in 3D."
       },
       "catch": {
@@ -1630,7 +1633,7 @@
         "body": "Scegli mobili, un set intero o piatti e ottieni un'unica lista di tutti i materiali che ti servono."
       },
       "friends": {
-        "title": "Bacheca amici",
+        "title": "Yoohoo",
         "body": "Condividi il tuo Codice stellare e trova giocatori da aggiungere sul tuo server."
       },
       "codeBoard": {
@@ -1672,6 +1675,10 @@
       "blueprints": {
         "title": "Posticino",
         "body": "Codici progetto di stanze e giardini condivisi dagli altri giocatori, con tutti i pezzi che servono."
+      },
+      "passport": {
+        "title": "Passaporto del pianeta",
+        "body": "Una carta illustrata con il tuo nome, il Codice stellare e i migliori amici da pubblicare ovunque."
       }
     },
     "groups": {
@@ -1739,7 +1746,7 @@
       "appearance": {
         "name": "Aspetto",
         "blurb": "Abiti, acconciature e tinta per capelli.",
-        "body": "Il guardaroba raggruppa i capi in set con un nome, e alcuni set includono acconciature e stili degli occhi. Al Salone Incantato, coppie di fiori si scambiano con la tinta per capelli: i fiori tingono il colore di base e le Bolle chiomagiche tingono le mèches. Lo studio dei completi ti permette di provare capi e interi set di abiti in 3D."
+        "body": "Il guardaroba raggruppa i capi in set con un nome, e alcuni set includono acconciature e stili degli occhi. Al Salone Incantato, coppie di fiori si scambiano con la tinta per capelli: i fiori tingono il colore di base e le Bolle chiomagiche tingono le mèches. Lo My Look ti permette di provare capi e interi set di abiti in 3D."
       },
       "starsea-voyage": {
         "name": "Viaggio nel Mare Stellare",
@@ -1988,8 +1995,8 @@
     "piecesMissing": "{count, plural, one {Non è stato possibile caricare # pezzo} other {Non è stato possibile caricare # pezzi}}"
   },
   "studio": {
-    "title": "Studio dei completi",
-    "pageTitle": "Studio dei completi: vesti il tuo personaggio in 3D",
+    "title": "My Look",
+    "pageTitle": "My Look: vesti il tuo personaggio in 3D",
     "lead": "Vesti un personaggio in 3D con ogni set di abiti e ogni capo della wiki, scegli una posa, poi salva il look o condividilo come immagine.",
     "stageLabel": "Il tuo personaggio con il completo scelto",
     "none": "Nessuno",
@@ -2001,13 +2008,7 @@
     "tryOn": "Provalo",
     "tryOnSaved": "Mostrato sul tuo personaggio salvato.",
     "tryOnDefault": "Mostrato sul personaggio iniziale del gioco.",
-    "openStudio": "Apri nello studio outfit",
-    "tabs": {
-      "label": "Guardaroba",
-      "outfits": "Completi",
-      "clothing": "Abbigliamento",
-      "appearance": "Trucco e acconciature"
-    },
+    "openStudio": "Apri in My Look",
     "slots": {
       "hair": "Acconciature",
       "eyes": "Occhi",
@@ -2026,44 +2027,11 @@
       "handheld": "Accessori da tenere in mano"
     },
     "appearance": {
-      "label": "Trucco e acconciature",
-      "hair": "Acconciatura",
       "eyes": "Occhi",
       "brows": "Forma sopracciglia",
       "skin": "Tonalità della pelle",
       "hairColor": "Colore dei capelli",
       "eyeColor": "Colore degli occhi"
-    },
-    "swatches": {
-      "skin": {
-        "1": "Chiara",
-        "2": "Rosata",
-        "3": "Abbronzata",
-        "4": "Scura"
-      },
-      "hair": {
-        "1": "Nero",
-        "2": "Castano",
-        "3": "Biondo",
-        "4": "Rosso",
-        "5": "Crema",
-        "6": "Verde acqua",
-        "277": "Iridescente"
-      },
-      "eye": {
-        "1": "Marrone",
-        "2": "Ambra",
-        "3": "Verde",
-        "4": "Azzurro",
-        "5": "Arancione",
-        "6": "Rosso",
-        "7": "Rosa",
-        "8": "Antracite",
-        "9": "Viola",
-        "10": "Lime",
-        "11": "Grigio",
-        "12": "Prugna"
-      }
     },
     "search": {
       "label": "Cerca set e capi",
@@ -2087,7 +2055,6 @@
     "pieceCount": "{count, plural, one {# capo} other {# capi}}",
     "unnamed": "{slot} {id}",
     "customLook": "Look personalizzato",
-    "ownColorName": "Colore personalizzato",
     "details": {
       "open": "Dettagli",
       "openFor": "Dettagli di {name}",
@@ -2202,8 +2169,8 @@
       "copyLink": "Copia link",
       "apps": "Condividi con le app",
       "postLabel": "Anteprima del post",
-      "post": "Guardate il mio completo “{name}” ({count, plural, one {# capo} other {# capi}}) nello studio dei completi di Miracle Parade! #PetitPlanet {url}",
-      "redditTitle": "Il mio completo “{name}” nello studio dei completi di Petit Planet",
+      "post": "Guardate il mio completo “{name}” ({count, plural, one {# capo} other {# capi}}) nello My Look di Miracle Parade! #PetitPlanet {url}",
+      "redditTitle": "Il mio completo “{name}” nello My Look di Petit Planet",
       "includesCharacter": "Il link contiene tutto il look, compresi capelli, occhi e colori del tuo personaggio.",
       "cardPieces": "{count, plural, one {# capo} other {# capi}}",
       "postTo": "Pubblica",
@@ -2211,7 +2178,7 @@
       "linkFailed": "Impossibile copiare il link. Nella barra degli indirizzi c'è lo stesso link.",
       "imageFailed": "Impossibile copiare l'immagine. Usa invece «Scarica PNG».",
       "appsFailed": "La condivisione non si è aperta. Copia invece il link.",
-      "metaDescription": "Un look creato nello Studio dei completi ({pieces}). Apri il link per vederlo in 3D e provarlo."
+      "metaDescription": "Un look creato nello My Look ({pieces}). Apri il link per vederlo in 3D e provarlo."
     },
     "a11y": {
       "stage": "{name}: {pieces}. {action}",
@@ -2235,7 +2202,49 @@
       "q3": "Come condivido un look?",
       "a3": "Premi Condividi per creare una scheda illustrata con il tuo look, il suo nome e i suoi capi. Copia l'immagine o il link, oppure pubblicalo direttamente su X, Facebook, Reddit o Bluesky. Il link apre per chiunque lo stesso completo, con gli stessi colori e la stessa posa."
     },
-    "badLink": "Una parte di quel link non è nello studio, quindi è stata tralasciata."
+    "badLink": "Una parte di quel link non è nello studio, quindi è stata tralasciata.",
+    "scan": {
+      "title": "Scansiona il mio look",
+      "howTitle": "Come scansionare",
+      "step1": "Nel gioco, apri l'app My Look (la schermata Dress Up).",
+      "step2": "Vai alla scheda Completi e fai uno screenshot.",
+      "step3": "Per capelli, occhi, sopracciglia e carnagione, apri ogni scheda Aspetto e fai uno screenshot di ognuna.",
+      "step4": "Aggiungi fino a {max} screenshot qui sotto, poi premi Scansiona.",
+      "accuracy": "Uno screenshot per ogni scheda dà risultati esatti. Un solo screenshot di Completi con un mix personalizzato è solo una stima.",
+      "fallback": "Anche qualsiasi altro screenshot del tuo personaggio funziona, ma è meno preciso.",
+      "privacy": "I tuoi screenshot vengono letti una sola volta e non vengono conservati. L'angolo con il tuo ID giocatore non viene mai letto.",
+      "hint": "Scegli, trascina o incolla gli screenshot. Il personaggio non cambia finché non premi Applica.",
+      "choose": "Aggiungi screenshot",
+      "pictures": "{count} di {max} screenshot",
+      "remove": "Rimuovi lo screenshot {number}",
+      "scan": "Scansiona ({count})",
+      "scanning": "Scansione in corso...",
+      "wait": "Lettura degli screenshot. Può volerci fino a un minuto.",
+      "nothing": "Non è stato riconosciuto nulla. Prova con la schermata Dress Up, una scheda alla volta.",
+      "found": "{count, plural, one {Trovato # elemento. Controllalo prima di applicare.} other {Trovati # elementi. Controllali prima di applicare.}}",
+      "howName": "Letto dal nome",
+      "howNameClose": "Letto dal nome, ortografia non esatta",
+      "howIcon": "Riconosciuto dall'icona evidenziata",
+      "howVisual": "Miglior corrispondenza visiva, controlla",
+      "howColor": "Colore approssimativo",
+      "skinTone": "Carnagione",
+      "outfitSet": "Completo: {name}",
+      "pickByHand": "Non trovato nella wiki: {name}. Sceglilo a mano.",
+      "keeps": "Gli spazi non scansionati restano invariati.",
+      "apply": "Applica",
+      "startOver": "Ricomincia",
+      "cancel": "Annulla",
+      "worn": "{count, plural, one {Applicato # elemento scansionato} other {Applicati # elementi scansionati}}",
+      "skinMissing": "La carnagione {name} non è ancora nel camerino.",
+      "skippedCovered": "I tuoi capelli sono nascosti da un copricapo, quindi non sono stati indovinati. Aggiungi uno screenshot della scheda Aspetto > Acconciatura.",
+      "skippedAppearance": "Capelli, occhi e sopracciglia si leggono solo dalle loro schede Aspetto. Aggiungi uno screenshot di ognuna per includerli.",
+      "outerLayer": "Indossato sopra la parte superiore. Il camerino indossa una sola parte superiore alla volta: scegli questa o la camicia.",
+      "alternatives": "Altre ipotesi",
+      "partialSet": "Solo {found} pezzi su {total} di questo completo sono nel camerino.",
+      "pictureOther": "Lo screenshot {number} non è la schermata Dress Up, quindi è stato letto con meno precisione.",
+      "pictureSkipped": "Lo screenshot {number} è stato saltato per mantenere brevi le scansioni.",
+      "pictureFailed": "Non è stato possibile leggere lo screenshot {number}."
+    }
   },
   "look": {
     "skin": "Tonalità della pelle",
@@ -2484,7 +2493,7 @@
     "setInList": "{count, plural, one {Il pezzo è nella tua lista} other {Tutti i # pezzi sono nella tua lista}}"
   },
   "friendBoard": {
-    "title": "Bacheca amici",
+    "title": "Yoohoo",
     "pageTitle": "Codici amico di Petit Planet: condividi il tuo Codice stellare e trova giocatori da aggiungere",
     "lead": "Pubblica il tuo Codice stellare perché gli altri giocatori possano aggiungerti o visitare il tuo pianeta, e trova giocatori sul tuo server. Per leggere la bacheca non serve un account.",
     "rulesTitle": "Regole della bacheca",
@@ -2552,7 +2561,8 @@
     "remove": "Rimuovi",
     "removeYes": "Sì, rimuovila",
     "removeFailed": "Non è stato possibile rimuovere la scheda. Riprova.",
-    "showAll": "Mostra tutto"
+    "showAll": "Mostra tutto",
+    "makePassport": "Crea il tuo passaporto"
   },
   "codeBoard": {
     "title": "Codici e gruppi",
@@ -2603,7 +2613,7 @@
     "ends": "Termina il {date}",
     "copy": "Copia il codice {code}",
     "removeFailed": "Non è stato possibile rimuovere il post. Riprova.",
-    "toFriends": "Cerchi giocatori da aggiungere? Vai alla bacheca amici.",
+    "toFriends": "Cerchi giocatori da aggiungere? Vai alla Yoohoo.",
     "fromFriends": "Inviti e ricerche di gruppo sono nella bacheca Codici e gruppi.",
     "toLibrary": "Cerchi codici progetto? Ora hanno una biblioteca tutta loro, con immagini e tutti i pezzi che servono."
   },
@@ -2870,9 +2880,8 @@
     },
     "own": {
       "title": "Il tuo annuncio",
-      "summary": "Prezzi delle colture: {crops} · Oggetti del negozio: {goods}",
-      "cropsExpired": "I prezzi del Mercato giornaliero sono cambiati da quando hai pubblicato. Aggiorna il tuo annuncio per mostrarli di nuovo.",
-      "shopExpired": "Il Negozio di Glenn si è rifornito da quando hai pubblicato. Aggiorna il tuo annuncio con gli oggetti di oggi.",
+      "cropsExpired": "I prezzi del Mercato giornaliero sono cambiati da quando hai pubblicato.",
+      "shopExpired": "Il Negozio di Glenn si è rifornito da quando hai pubblicato.",
       "remove": "Rimuovi il mio annuncio",
       "hidden": "Il tuo annuncio è nascosto mentre un moderatore esamina le segnalazioni."
     },
@@ -2954,6 +2963,17 @@
         "hidden": "Nascosto",
         "count": "{count, plural, one {# segnalazione} other {# segnalazioni}}"
       }
+    },
+    "card": {
+      "passport": {
+        "emptyLead": "Aggiungi qui sopra il nome nel gioco e il Codice stellare, e il tuo passaporto comparirà qui.",
+        "emptyAction": "Crea il mio passaporto"
+      }
+    },
+    "picture": {
+      "boardTip": "Fai uno screenshot nel gioco con la bacheca del mercato ben visibile.",
+      "boardTipDetail": "Mettiti davanti alla bancarella del Mercato giornaliero, così la lavagna dei prezzi è nitida e nulla la copre.",
+      "mistakes": "La scansione a volte sbaglia un prezzo. Controlla i numeri e correggili a mano prima di pubblicare."
     }
   },
   "starseaCall": {
@@ -3714,7 +3734,8 @@
     "developers": "API, sviluppatori, JSON, endpoint",
     "iconIndex": "icone, sprite, risorse, elenco icone",
     "contribute": "contribuire, modificare, aiutare, modificare la wiki",
-    "privacy": "privacy, cookie, tracciamento"
+    "privacy": "privacy, cookie, tracciamento",
+    "passport": "passaporto, passaporto del pianeta, carta profilo, carta d'identità, condividi codice stellare, codice amico, condividi profilo"
   },
   "shareCard": {
     "tagline": "Wiki di {game}",
@@ -3734,5 +3755,55 @@
     "postToX": "Pubblica su X",
     "more": "Altre app",
     "post": "{title} #PetitPlanet"
+  },
+  "passportPage": {
+    "title": "Passaporto del pianeta",
+    "pageTitle": "Passaporto del pianeta: una carta da condividere con il tuo Codice stellare",
+    "lead": "Crea una carta illustrata con il tuo nome nel gioco, il Codice stellare e i migliori amici, e pubblicala su Discord o ovunque si chieda un codice amico.",
+    "what": "Il passaporto del pianeta è una carta illustrata con il tuo nome nel gioco, il Codice stellare e fino a tre migliori amici, con il tuo personaggio o un Vicino preferito come ritratto. Pubblicalo ovunque si chieda un Codice stellare.",
+    "discord": "Preferisci Discord? <bot>Mobai</bot>, il nostro bot, lo pubblica con il comando /profile share.",
+    "sampleAlt": "Un passaporto di esempio per un giocatore inventato di nome Moonbeam",
+    "sampleNote": "Un esempio inventato.",
+    "action": {
+      "signIn": "Accedi per creare il tuo passaporto",
+      "make": "Crea il mio passaporto",
+      "edit": "Modifica il mio passaporto",
+      "makeHint": "Aggiungi nome e Codice stellare e sarà pronto da condividere.",
+      "editHint": "Cambia i tuoi dati, la foto o la forma, oppure copia l'immagine e il link."
+    },
+    "stepsTitle": "Come funziona",
+    "steps": {
+      "signIn": {
+        "title": "Accedi con Discord",
+        "body": "Un clic, nessuna nuova password. Il tuo account conserva il passaporto."
+      },
+      "details": {
+        "title": "Aggiungi i tuoi dati",
+        "body": "Inserisci il nome nel gioco e il Codice stellare. Vesti il tuo personaggio in <look>My Look</look> se vuoi un ritratto tutto tuo."
+      },
+      "share": {
+        "title": "Condividilo",
+        "body": "Copia l'immagine, scaricala o copia il link, e pubblicala dove vuoi."
+      }
+    },
+    "faqTitle": "Domande",
+    "faq": {
+      "shown": {
+        "q": "Cosa c'è sul mio passaporto?",
+        "a": "Il tuo nome nel gioco, il Codice stellare, fino a tre migliori amici e un ritratto. Se pubblichi i prezzi sul Mercato, compaiono anche quelli."
+      },
+      "uid": {
+        "q": "Il mio UID viene mostrato?",
+        "a": "No. Resta fuori dalla carta finché non attivi «Mostra il mio UID sul passaporto» nella sezione passaporto del tuo account."
+      },
+      "shape": {
+        "q": "Posso cambiare la forma?",
+        "a": "Sì. Scegli orizzontale o verticale nella sezione passaporto del tuo account. Discord e i link condivisi usano quella forma."
+      },
+      "remove": {
+        "q": "Come rimuovo i miei dati?",
+        "a": "Cancellali nei dati del giocatore del tuo account e togli la foto nella sezione passaporto. Sulla carta compare solo ciò che hai inserito."
+      }
+    }
   }
 }
