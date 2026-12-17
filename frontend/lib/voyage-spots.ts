@@ -27,5 +27,5 @@ export function voyageSpot(
 }
 
 export function hasMeasuredSpots(zoneId: string): boolean {
-  return zoneId in VOYAGE_SPOTS;
+  return Object.hasOwn(VOYAGE_SPOTS, zoneId);
 }
