@@ -22,11 +22,29 @@ export function nameFit(text: string, width: number, largest: number, smallest: 
   return { size: Math.max(smallest - 4, Math.min(smallest, Math.floor((width * 2) / units))), lines: 2 };
 }
 
-const STAR_CODE_GLYPH = 0.66;
+const CODE_GLYPH_WIDTHS: Record<string, number> = {
+  A: 0.753, B: 0.695, C: 0.684, D: 0.774, E: 0.605, F: 0.57, G: 0.742, H: 0.78, I: 0.297, J: 0.372,
+  K: 0.688, L: 0.573, M: 0.876, N: 0.753, O: 0.796, P: 0.664, Q: 0.796, R: 0.696, S: 0.641, T: 0.632,
+  U: 0.743, V: 0.727, W: 1.12, X: 0.685, Y: 0.631, Z: 0.615,
+  a: 0.557, b: 0.61, c: 0.478, d: 0.61, e: 0.549, f: 0.382, g: 0.615, h: 0.595, i: 0.268, j: 0.273,
+  k: 0.558, l: 0.333, m: 0.889, n: 0.595, o: 0.589, p: 0.61, q: 0.61, r: 0.412, s: 0.492, t: 0.404,
+  u: 0.59, v: 0.534, w: 0.861, x: 0.559, y: 0.533, z: 0.48,
+  "-": 0.44,
+};
+const CODE_DIGIT_WIDTH = 0.6;
+const CODE_WIDEST_GLYPH = 1.12;
+const CODE_SAFETY = 1.04;
+
+export function codeUnits(code: string) {
+  return [...code].reduce(
+    (sum, char) => sum + (/[0-9]/.test(char) ? CODE_DIGIT_WIDTH : (CODE_GLYPH_WIDTHS[char] ?? CODE_WIDEST_GLYPH)),
+    0,
+  );
+}
 
 export function starCodeSize(code: string, width: number, largest: number, smallest: number, spacing: number) {
-  const units = Math.max(1, code.length);
-  const fitted = Math.floor((width - spacing * units) / (STAR_CODE_GLYPH * units));
+  const characters = [...code].length;
+  const fitted = Math.floor((width - spacing * characters) / (codeUnits(code) * CODE_SAFETY || 1));
   return Math.max(smallest, Math.min(largest, fitted));
 }
 
@@ -635,13 +653,14 @@ function WideCard({ model, logo, pictures }: CardProps) {
         <PhotoFrame width={314} height={bodyHeight} model={model} pictures={pictures} scale={0.9} />
         <div style={col({ width: identityWidth, flexShrink: 0, gap: 12 })}>
           <Field label={model.labels.name} value={model.player} size={name.size} labelSize={15} gold lines={name.lines} />
-          {model.uid ? <Field label={model.labels.uid} value={model.uid} size={34} labelSize={15} spacing={3} /> : null}
+          {model.uid ? <Field label={model.labels.uid} value={model.uid} size={34} labelSize={15} spacing={3} nowrap /> : null}
           <Field
             label={model.labels.starCode}
             value={model.starCode}
-            size={starCodeSize(model.starCode, identityWidth, 34, 14, 3)}
+            size={starCodeSize(model.starCode, identityWidth, 34, 11, 3)}
             labelSize={15}
             spacing={3}
+            nowrap
           />
           <Field label={model.labels.issued} value={model.issued} size={28} labelSize={15} last />
         </div>
@@ -698,13 +717,14 @@ function TallCard({ model, logo, pictures }: CardProps) {
         <PhotoFrame width={330} height={462} model={model} pictures={pictures} scale={1.2} />
         <div style={col({ width: identityWidth, justifyContent: "center", gap: 30, flexGrow: 1 })}>
           <Field label={model.labels.name} value={model.player} size={name.size} labelSize={20} gold lines={name.lines} />
-          {model.uid ? <Field label={model.labels.uid} value={model.uid} size={46} labelSize={20} spacing={4} /> : null}
+          {model.uid ? <Field label={model.labels.uid} value={model.uid} size={46} labelSize={20} spacing={4} nowrap /> : null}
           <Field
             label={model.labels.starCode}
             value={model.starCode}
             size={starCodeSize(model.starCode, identityWidth, 46, 18, 4)}
             labelSize={20}
             spacing={4}
+            nowrap
           />
           <Field label={model.labels.issued} value={model.issued} size={38} labelSize={20} last />
         </div>
