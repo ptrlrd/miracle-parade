@@ -621,6 +621,7 @@ export interface PassportState {
   photo: string;
   token: string;
   showUid: boolean;
+  shape: "wide" | "tall";
   hasUid: boolean;
   kind: "passport" | "minimal";
 }
@@ -679,6 +680,8 @@ export const editorApi = {
     ),
   setPassportUid: (showUid: boolean) =>
     call<PassportState>("POST", "/api/editor/market/passport", { showUid }),
+  setPassportShape: (shape: "wide" | "tall") =>
+    call<PassportState>("POST", "/api/editor/market/passport", { shape }),
   passportState: () => call<PassportState>("GET", "/api/editor/market/passport"),
   setPassportPhoto: (data: string) =>
     call<PassportState>("POST", "/api/editor/market/passport/photo", { data }),

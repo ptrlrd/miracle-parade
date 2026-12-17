@@ -24,6 +24,7 @@ export function MarketShareCard({
   kind,
   photo,
   uid,
+  shape,
   onPhotoChange,
 }: {
   name: string;
@@ -33,11 +34,13 @@ export function MarketShareCard({
   photo: string;
   onPhotoChange: (photo: string) => void;
   uid: { available: boolean; shown: boolean; onChange: (shown: boolean) => Promise<boolean> } | null;
+  shape?: { value: MarketCardFormat; onChange: (shape: MarketCardFormat) => Promise<boolean> };
 }) {
   const t = useTranslations("marketBoard.card");
   const pathname = usePathname();
   const [chosen, setFormat] = useState<MarketCardFormat>("wide");
-  const format: MarketCardFormat = kind === "minimal" ? "wide" : chosen;
+  const format: MarketCardFormat = kind === "minimal" ? "wide" : (shape?.value ?? chosen);
+  const [shapeFailed, setShapeFailed] = useState(false);
   const [saving, setSaving] = useState(false);
   const [uidFailed, setUidFailed] = useState(false);
   const version = photo ? `-${encodeURIComponent(photo.split("/").pop() ?? "")}` : "";
@@ -64,6 +67,16 @@ export function MarketShareCard({
     const saved = await uid.onChange(shown);
     setUidFailed(!saved);
     setSaving(false);
+  }
+
+  async function changeShape(next: MarketCardFormat) {
+    setBroken(false);
+    if (!shape) {
+      setFormat(next);
+      return;
+    }
+    setShapeFailed(false);
+    setShapeFailed(!(await shape.onChange(next)));
   }
 
   function copyImage() {
@@ -104,15 +117,22 @@ export function MarketShareCard({
         legend={t("formatLegend")}
         name={`${name}-format`}
         value={format}
-        onChange={(next) => {
-          setBroken(false);
-          setFormat(next);
-        }}
+        onChange={(next) => void changeShape(next)}
         options={[
           { value: "wide", label: t("wide") },
           { value: "tall", label: t("tall") },
         ]}
       />
+      )}
+      {kind === "passport" && shape && (
+        <>
+          <p className="text-fine text-muted">{t("shapeHint")}</p>
+          {shapeFailed && (
+            <p role="alert" className="text-fine font-bold text-danger">
+              {t("shapeFailed")}
+            </p>
+          )}
+        </>
       )}
       <div
         className={cn(

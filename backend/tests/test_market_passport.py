@@ -2,10 +2,12 @@ import pytest
 from sqlalchemy import select
 
 from app.models import User
+from app.services.editing import SCOPE_MARKET, SCOPE_PROFILE
 from app.services.importer import import_data
 from tests.test_blueprint_social import profile
 from tests.test_market import BASE, LISTING, grown, mine, open_market, post, stocked  # noqa: F401
 
+PROFILE = "/api/editor/players/discord/{id}"
 CROPS = [{"id": "wheat", "price": 17}, {"id": "tomato", "price": 12}]
 PLAYER = {"name": "Mochi", "uid": "800712398", "server": "asia", "starCode": "", "neighbor": ""}
 
@@ -190,3 +192,66 @@ def test_unknown_or_malformed_passport_tokens_are_not_found(anon, login):
     member = login("member")
     token = member.get(f"{BASE}/passport").json()["token"]
     assert passport_card(anon, token[:-1] + ("A" if token[-1] != "A" else "B")).status_code == 404
+
+
+def test_the_passport_shape_is_wide_until_chosen_and_read_back_everywhere(login, make_bot):
+    member = login("member")
+    token = member.get(f"{BASE}/passport").json()["token"]
+    bot = make_bot(name="mobai", scopes=(SCOPE_MARKET, SCOPE_PROFILE))
+    linked = {"ownerRef": "id-member"}
+    assert member.get(f"{BASE}/passport").json()["shape"] == "wide"
+    assert bot.get(f"{BASE}/passport/linked", params=linked).json() == {
+        "token": token,
+        "shape": "wide",
+    }
+    assert bot.get(PROFILE.format(id="id-member")).json()["shape"] == "wide"
+    chosen = member.post(f"{BASE}/passport", json={"shape": "tall"})
+    assert chosen.status_code == 200, chosen.text
+    assert chosen.json()["shape"] == "tall"
+    assert member.get(f"{BASE}/passport").json()["shape"] == "tall"
+    assert bot.get(f"{BASE}/passport/linked", params=linked).json()["shape"] == "tall"
+    assert bot.get(PROFILE.format(id="id-member")).json()["shape"] == "tall"
+
+
+def test_leaving_the_shape_out_keeps_it_and_the_uid_toggle_works_alone(login, db):
+    member = login("member")
+    set_player(member)
+    assert member.post(f"{BASE}/passport", json={"shape": "tall"}).status_code == 200
+    shown = show_uid(member, True)
+    assert shown["showUid"] is True and shown["shape"] == "tall"
+    both = member.post(f"{BASE}/passport", json={"showUid": False, "shape": "wide"}).json()
+    assert both["showUid"] is False and both["shape"] == "wide"
+    assert db.scalars(select(User)).all()[0].passport_shape == "wide"
+
+
+def test_an_unknown_shape_or_an_empty_request_is_refused(login, anon):
+    member = login("member")
+    for body in ({"shape": "square"}, {"shape": ""}, {"shape": None}, {}):
+        assert member.post(f"{BASE}/passport", json=body).status_code == 422
+    assert member.get(f"{BASE}/passport").json()["shape"] == "wide"
+    assert anon.post(f"{BASE}/passport", json={"shape": "tall"}).status_code == 401
+
+
+def test_the_bot_profile_saves_the_shape_only_when_sent(login, make_bot):
+    member = login("member")
+    bot = make_bot(name="mobai", scopes=(SCOPE_PROFILE,))
+    url = PROFILE.format(id="id-member")
+    body = {"username": "member", "player": PLAYER}
+    assert bot.post(url, json={**body, "shape": "tall"}).json()["shape"] == "tall"
+    assert bot.post(url, json=body).json()["shape"] == "tall"
+    assert member.get(f"{BASE}/passport").json()["shape"] == "tall"
+    assert bot.post(url, json={**body, "shape": "wide"}).json()["shape"] == "wide"
+    assert bot.post(url, json={**body, "shape": "round"}).status_code == 422
+    assert bot.get(url).json()["shape"] == "wide"
+
+
+def test_the_shape_needs_the_right_key_scopes(make_bot, login):
+    login("member")
+    market_only = make_bot(name="shop", scopes=(SCOPE_MARKET,))
+    profile_only = make_bot(name="prof", scopes=(SCOPE_PROFILE,))
+    url = PROFILE.format(id="id-member")
+    assert market_only.post(url, json={"shape": "tall"}).status_code == 403
+    assert (
+        profile_only.get(f"{BASE}/passport/linked", params={"ownerRef": "id-member"}).status_code
+        == 403
+    )

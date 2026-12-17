@@ -3272,6 +3272,8 @@
       "formatLegend": "Card shape",
       "wide": "Wide",
       "tall": "Tall",
+      "shapeHint": "This is the shape Discord and your shared links use.",
+      "shapeFailed": "Could not save that choice.",
       "copy": "Copy image",
       "copied": "Image copied",
       "copyFailed": "Could not copy the image. Download it instead.",

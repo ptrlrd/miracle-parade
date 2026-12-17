@@ -210,9 +210,10 @@ def test_a_bot_reads_the_passport_token_of_a_linked_person(login, anon, db, make
     bot = make_bot(name="mobai", scopes=(SCOPE_MARKET,))
     found = bot.get(f"{BASE}/passport/linked", params={"ownerRef": "id-member"})
     assert found.status_code == 200, found.text
-    assert found.json() == {"token": token}
+    assert found.json() == {"token": token, "shape": "wide"}
     assert bot.get(f"{BASE}/passport/linked", params={"ownerRef": "nobody-1"}).json() == {
-        "token": None
+        "token": None,
+        "shape": "wide",
     }
     assert anon.get(f"{BASE}/passport/linked", params={"ownerRef": "id-member"}).status_code == 401
     assert (
