@@ -3,8 +3,14 @@ from typing import Any
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.models import Entity, User
+from app.models import BlueprintCreator, Entity, User
 from app.serialize import public_condition
+from app.services.blueprint_social import (
+    NEEDS_IN_GAME_NAME,
+    NeedsInGameName,
+    checked_neighbors,
+    creator_from_game_profile,
+)
 from app.services.editing import SCOPE_PROFILE, Actor, Forbidden, Invalid
 from app.services.friends import clean_star_code
 
@@ -59,18 +65,33 @@ def _person(session: Session, discord_id: str) -> User | None:
     return session.scalar(select(User).where(User.discord_id == discord_id, User.is_bot.is_(False)))
 
 
-def _answer(user: User | None) -> dict[str, Any]:
+def _creator(session: Session, user: User | None) -> BlueprintCreator | None:
+    return session.get(BlueprintCreator, user.id) if user else None
+
+
+def _friends(session: Session, creator: BlueprintCreator | None) -> list[dict[str, str]]:
+    keys = list(creator.neighbors) if creator else []
+    if not keys:
+        return []
+    names = dict(session.execute(select(Entity.key, Entity.name).where(Entity.key.in_(keys))).all())
+    return [{"key": key, "name": (names.get(key) or {}).get("eng", "")} for key in keys]
+
+
+def _answer(session: Session, user: User | None) -> dict[str, Any]:
     planet = (user.planet or {}) if user else {}
+    creator = _creator(session, user)
     return {
         "exists": user is not None,
         "player": stored_player(planet),
         "planetName": planet.get("name") or "",
+        "hasCreatorProfile": creator is not None,
+        "friends": _friends(session, creator),
     }
 
 
 def player_for_discord(session: Session, actor: Actor, discord_id: str) -> dict[str, Any]:
     require_profile_bot(actor)
-    return _answer(_person(session, discord_id))
+    return _answer(session, _person(session, discord_id))
 
 
 def save_for_discord(
@@ -81,9 +102,11 @@ def save_for_discord(
     username: str,
     player: dict[str, str],
     planet_name: str | None = None,
+    friends: list[str] | None = None,
 ) -> dict[str, Any]:
     require_profile_bot(actor)
     check_neighbor(session, player)
+    chosen = checked_neighbors(session, friends) if friends is not None else None
     user = _person(session, discord_id)
     player = check_star_code(player, stored_player((user.planet or {}) if user else {}))
     if user is None:
@@ -94,4 +117,14 @@ def save_for_discord(
         planet["name"] = planet_name
     user.planet = planet
     session.flush()
-    return _answer(user)
+    refused = None
+    if chosen is not None:
+        try:
+            creator_from_game_profile(session, Actor(user.id, user.role)).neighbors = chosen
+        except NeedsInGameName:
+            refused = NEEDS_IN_GAME_NAME
+        session.flush()
+    answer = _answer(session, user)
+    if refused:
+        answer["friendsRefused"] = refused
+    return answer

@@ -1,10 +1,14 @@
+import pytest
 from sqlalchemy import select
 
-from app.models import Entity, User
+from app.models import BlueprintCreator, Entity, User
 from app.services import friends
 from app.services.editing import SCOPE_COLLECTIONS, SCOPE_MARKET, SCOPE_PROFILE
+from app.services.importer import import_data
+from tests.test_market import grown
 
 URL = "/api/editor/players/discord/{id}"
+NO_FRIENDS = {"hasCreatorProfile": False, "friends": []}
 PLAYER = {
     "name": "Mochi",
     "uid": "600123456",
@@ -41,17 +45,20 @@ def test_a_bot_reads_what_a_person_saved_on_the_site(login, make_bot):
         "exists": True,
         "player": None,
         "planetName": "",
+        **NO_FRIENDS,
     }
     assert bot.get(URL.format(id="nobody-here")).json() == {
         "exists": False,
         "player": None,
         "planetName": "",
+        **NO_FRIENDS,
     }
     member.post("/api/auth/planet", json={"player": PLAYER})
     assert bot.get(URL.format(id="id-member")).json() == {
         "exists": True,
         "player": PLAYER,
         "planetName": "",
+        **NO_FRIENDS,
     }
 
 
@@ -60,7 +67,7 @@ def test_saving_for_an_unknown_discord_user_makes_their_account(make_bot, db):
     sent = {"name": " Mochi ", "uid": "600123456", "server": "asia", "starCode": "asia-abcd1234"}
     saved = bot.post(URL.format(id="555000111"), json={"username": "mochi_fan", "player": sent})
     assert saved.status_code == 200, saved.text
-    assert saved.json() == {"exists": True, "player": PLAYER, "planetName": ""}
+    assert saved.json() == {"exists": True, "player": PLAYER, "planetName": "", **NO_FRIENDS}
     user = db.scalars(select(User).where(User.discord_id == "555000111")).one()
     assert (user.username, user.role, user.is_bot) == ("mochi_fan", "member", False)
     assert user.planet == {"player": PLAYER}
@@ -95,7 +102,12 @@ def test_saving_from_discord_keeps_the_rest_of_the_planet_and_the_username(login
     saved = bot.post(
         URL.format(id="id-member"), json={"username": "someone else", "player": PLAYER}
     )
-    assert saved.json() == {"exists": True, "player": PLAYER, "planetName": "Clover Hollow"}
+    assert saved.json() == {
+        "exists": True,
+        "player": PLAYER,
+        "planetName": "Clover Hollow",
+        **NO_FRIENDS,
+    }
     seen = member.get("/api/auth/planet").json()
     assert seen["player"] == PLAYER
     assert {key: seen[key] for key in planet} == planet
@@ -109,7 +121,12 @@ def test_an_all_blank_player_from_discord_clears_the_details(login, make_bot, db
     bot = make_bot(name="mobai", scopes=(SCOPE_PROFILE,))
     blank = {"name": " ", "uid": "", "server": "", "starCode": ""}
     cleared = bot.post(URL.format(id="id-member"), json={"username": "member", "player": blank})
-    assert cleared.json() == {"exists": True, "player": None, "planetName": "Clover Hollow"}
+    assert cleared.json() == {
+        "exists": True,
+        "player": None,
+        "planetName": "Clover Hollow",
+        **NO_FRIENDS,
+    }
     db.expire_all()
     stored = db.scalars(select(User).where(User.discord_id == "id-member")).one().planet
     assert "player" not in stored and stored["name"] == "Clover Hollow"
@@ -241,15 +258,25 @@ def test_the_bot_reads_and_writes_the_planet_name(login, make_bot, db):
         url, json={"username": "member", "player": PLAYER, "planetName": "  Mossball "}
     )
     assert renamed.status_code == 200, renamed.text
-    assert renamed.json() == {"exists": True, "player": PLAYER, "planetName": "Mossball"}
+    assert renamed.json() == {
+        "exists": True,
+        "player": PLAYER,
+        "planetName": "Mossball",
+        **NO_FRIENDS,
+    }
     seen = member.get("/api/auth/planet").json()
     assert seen == {**seen, **planet, "name": "Mossball"}
 
     no_details = bot.post(url, json={"username": "member", "player": {}})
-    assert no_details.json() == {"exists": True, "player": None, "planetName": "Mossball"}
+    assert no_details.json() == {
+        "exists": True,
+        "player": None,
+        "planetName": "Mossball",
+        **NO_FRIENDS,
+    }
 
     cleared = bot.post(url, json={"username": "member", "player": PLAYER, "planetName": ""})
-    assert cleared.json() == {"exists": True, "player": PLAYER, "planetName": ""}
+    assert cleared.json() == {"exists": True, "player": PLAYER, "planetName": "", **NO_FRIENDS}
     after = member.get("/api/auth/planet").json()
     assert (after["name"], after["galaxy"], after["found"]) == (
         "",
@@ -269,6 +296,217 @@ def test_a_new_account_from_discord_can_start_with_a_planet_name(make_bot, db):
         URL.format(id="444000111"),
         json={"username": "kiki", "player": {}, "planetName": "Mossball"},
     )
-    assert saved.json() == {"exists": True, "player": None, "planetName": "Mossball"}
+    assert saved.json() == {"exists": True, "player": None, "planetName": "Mossball", **NO_FRIENDS}
     user = db.scalars(select(User).where(User.discord_id == "444000111")).one()
     assert user.planet == {"name": "Mossball"}
+
+
+@pytest.fixture
+def four_neighbors(db):
+    rows = [
+        grown(f"neighbor.{name.lower()}", name) for name in ("Mochi", "Heyu", "Rebella", "Yuzu")
+    ]
+    import_data(db, {"format": 1, "entities": rows, "datasets": {}})
+    db.commit()
+
+
+def three_neighbors(db):
+    return list(
+        db.scalars(
+            select(Entity.key)
+            .where(Entity.kind == "neighbor", Entity.visibility == "public")
+            .order_by(Entity.key)
+            .limit(4)
+        )
+    )
+
+
+def make_creator(member):
+    made = member.post("/api/editor/blueprints/me", json={"handle": "mochi_fan", "name": "Mochi"})
+    assert made.status_code == 200, made.text
+
+
+def send_friends(bot, friends, **extra):
+    body = {"username": "member", "player": PLAYER, **extra}
+    if friends is not None:
+        body["friends"] = friends
+    return bot.post(URL.format(id="id-member"), json=body)
+
+
+def test_best_friends_are_set_cleared_and_left_alone_when_omitted(
+    login, make_bot, db, four_neighbors
+):
+    first, second, third, _ = three_neighbors(db)
+    member = login("member")
+    make_creator(member)
+    bot = make_bot(name="mobai", scopes=(SCOPE_PROFILE,))
+    got = bot.get(URL.format(id="id-member")).json()
+    assert got["hasCreatorProfile"] is True and got["friends"] == []
+
+    saved = send_friends(bot, [second, first, second, third])
+    assert saved.status_code == 200, saved.text
+    body = saved.json()
+    assert [each["key"] for each in body["friends"]] == [second, first, third]
+    assert all(each["name"] for each in body["friends"])
+    assert "friendsRefused" not in body
+    assert member.get("/api/editor/blueprints/me").json()["profile"]["neighbors"] == [
+        second,
+        first,
+        third,
+    ]
+    assert bot.get(URL.format(id="id-member")).json()["friends"] == body["friends"]
+
+    kept = send_friends(bot, None)
+    assert [each["key"] for each in kept.json()["friends"]] == [second, first, third]
+
+    cleared = send_friends(bot, [])
+    assert cleared.status_code == 200 and cleared.json()["friends"] == []
+    assert member.get("/api/editor/blueprints/me").json()["profile"]["neighbors"] == []
+
+
+def test_best_friends_must_be_up_to_three_public_neighbors(
+    login, make_bot, db, four_neighbors, seeded
+):
+    first, second, third, fourth = three_neighbors(db)
+    other = db.scalars(
+        select(Entity.key).where(Entity.kind != "neighbor", Entity.visibility == "public").limit(1)
+    ).one()
+    member = login("member")
+    make_creator(member)
+    bot = make_bot(name="mobai", scopes=(SCOPE_PROFILE,))
+    assert send_friends(bot, [first]).status_code == 200
+    for bad in ([first, second, third, fourth], [other], ["neighbor.nobody-at-all"]):
+        refused = send_friends(bot, bad, planetName="Changed")
+        assert refused.status_code == 422, bad
+        assert isinstance(refused.json()["detail"], str)
+    assert member.get("/api/editor/blueprints/me").json()["profile"]["neighbors"] == [first]
+    assert bot.get(URL.format(id="id-member")).json()["planetName"] == ""
+
+
+def creator_of(db, discord_id):
+    user = db.scalars(select(User).where(User.discord_id == discord_id)).one()
+    return db.get(BlueprintCreator, user.id)
+
+
+def test_best_friends_make_the_minicorner_profile_from_the_in_game_profile(
+    login, make_bot, db, four_neighbors
+):
+    first, second, _, _ = three_neighbors(db)
+    member = login("member")
+    bot = make_bot(name="mobai", scopes=(SCOPE_PROFILE,))
+    named = {**PLAYER, "name": "Mochi Fan", "neighbor": first}
+    saved = bot.post(
+        URL.format(id="id-member"),
+        json={"username": "member", "player": named, "planetName": "Clover", "friends": [second]},
+    )
+    assert saved.status_code == 200, saved.text
+    body = saved.json()
+    assert "friendsRefused" not in body and body["hasCreatorProfile"] is True
+    db.expire_all()
+    creator = creator_of(db, "id-member")
+    assert (creator.handle, creator.name) == ("mochifan", "Mochi Fan")
+    assert (creator.planet_name, creator.server, creator.neighbors) == ("Clover", "asia", [second])
+    assert (creator.bio, creator.greeting, creator.galaxy, creator.wearing) == ("", "", "", [])
+    stored = [creator.handle, creator.name, creator.bio, creator.greeting, creator.planet_name]
+    assert not any("member" in text for text in stored)
+    assert member.get("/api/editor/blueprints/me").json()["profile"]["handle"] == "mochifan"
+
+
+def test_a_taken_handle_gets_a_number_and_a_non_latin_name_a_neutral_handle(
+    login, make_bot, db, four_neighbors
+):
+    first = three_neighbors(db)[0]
+    login("member")
+    login("editor")
+    login("admin")
+    bot = make_bot(name="mobai", scopes=(SCOPE_PROFILE,))
+    momoko = "\u3082\u3082\u3053"
+    for discord_id, name in (("id-member", "Mochi"), ("id-editor", "Mochi"), ("id-admin", momoko)):
+        saved = bot.post(
+            URL.format(id=discord_id),
+            json={"username": "x", "player": {"name": name}, "friends": [first]},
+        )
+        assert saved.status_code == 200 and "friendsRefused" not in saved.json(), saved.text
+    db.expire_all()
+    assert creator_of(db, "id-member").handle == "mochi"
+    assert creator_of(db, "id-editor").handle == "mochi2"
+    neutral = creator_of(db, "id-admin")
+    assert neutral.handle.startswith("player") and neutral.handle[6:].isdigit()
+    assert neutral.name == momoko
+
+
+def test_best_friends_without_a_profile_or_an_in_game_name_are_refused(
+    login, make_bot, db, four_neighbors
+):
+    first = three_neighbors(db)[0]
+    member = login("member")
+    bot = make_bot(name="mobai", scopes=(SCOPE_PROFILE,))
+    saved = bot.post(
+        URL.format(id="id-member"),
+        json={"username": "member", "player": {}, "planetName": "Clover", "friends": [first]},
+    )
+    body = saved.json()
+    assert saved.status_code == 200 and body["friendsRefused"] == "no-in-game-name"
+    assert body["hasCreatorProfile"] is False and body["friends"] == []
+    assert body["planetName"] == "Clover"
+    assert member.get("/api/editor/blueprints/me").json()["profile"] is None
+    blank = bot.post(
+        URL.format(id="777000111"), json={"username": "new", "player": {}, "friends": [first]}
+    )
+    assert blank.json()["friendsRefused"] == "no-in-game-name"
+    assert db.scalars(select(BlueprintCreator)).first() is None
+    on_site = member.post("/api/editor/blueprints/me/neighbors", json={"neighbors": [first]})
+    assert on_site.status_code == 422 and "in-game name" in on_site.json()["detail"]
+    assert db.scalars(select(BlueprintCreator)).first() is None
+    assert "friendsRefused" not in send_friends(bot, None).json()
+
+
+def test_the_site_makes_the_profile_from_the_in_game_name_too(login, make_bot, db, four_neighbors):
+    first = three_neighbors(db)[0]
+    member = login("member")
+    member.post("/api/auth/planet", json={"player": {"name": "Yuzu Fan"}})
+    made = member.post("/api/editor/blueprints/me/neighbors", json={"neighbors": [first]})
+    assert made.status_code == 200, made.text
+    assert made.json()["profile"]["handle"] == "yuzufan"
+    assert made.json()["profile"]["neighbors"] == [first]
+
+
+def test_an_existing_profile_is_untouched_apart_from_the_friends(
+    login, make_bot, db, four_neighbors
+):
+    first, second, _, _ = three_neighbors(db)
+    member = login("member")
+    member.post("/api/auth/planet", json={"player": {"name": "Other Name"}})
+    member.post(
+        "/api/editor/blueprints/me",
+        json={"handle": "kept_handle", "name": "Kept", "bio": "hello", "neighbors": [first]},
+    )
+    bot = make_bot(name="mobai", scopes=(SCOPE_PROFILE,))
+    saved = bot.post(
+        URL.format(id="id-member"),
+        json={"username": "member", "player": {"name": "Other Name"}, "friends": [second]},
+    )
+    assert saved.status_code == 200 and "friendsRefused" not in saved.json()
+    db.expire_all()
+    creator = creator_of(db, "id-member")
+    assert (creator.handle, creator.name, creator.bio, creator.neighbors) == (
+        "kept_handle",
+        "Kept",
+        "hello",
+        [second],
+    )
+
+
+def test_best_friends_need_the_profile_scope(login, make_bot, db, four_neighbors):
+    first = three_neighbors(db)[0]
+    member = login("member")
+    make_creator(member)
+    wrong = make_bot(name="other", role="admin", scopes=(SCOPE_COLLECTIONS, SCOPE_MARKET))
+    assert send_friends(wrong, [first]).status_code == 403
+    assert (
+        member.post(
+            URL.format(id="id-member"), json={"username": "member", "friends": [first]}
+        ).status_code
+        == 403
+    )
+    assert member.get("/api/editor/blueprints/me").json()["profile"]["neighbors"] == []

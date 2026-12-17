@@ -132,6 +132,7 @@ class DiscordPlayerIn(BaseModel):
     username: str = Field("", max_length=players.USERNAME_MAX)
     player: PlayerIn = Field(default_factory=lambda: PlayerIn())
     planet_name: str | None = Field(None, alias="planetName", max_length=PLANET_NAME_MAX)
+    friends: list[str] | None = Field(None, max_length=50)
 
     @field_validator("planet_name")
     @classmethod
@@ -164,6 +165,9 @@ def discord_player(
 @router.post(
     "/players/discord/{discord_id}",
     description="Save the in-game details of one Discord user, making their account when needed. "
+    "An optional friends list of up to 3 neighbor keys sets their best friends, replacing the "
+    "list (empty clears it, leaving it out keeps it); an account with no MiniCorner profile "
+    "answers friendsRefused no-creator-profile and no profile is made. "
     "Only API keys with the profile:write scope may save.",
 )
 def save_discord_player(
@@ -186,6 +190,7 @@ def save_discord_player(
         username=username,
         player=checked.player.model_dump(by_alias=True),
         planet_name=checked.planet_name,
+        friends=checked.friends,
     )
     db.commit()
     return saved

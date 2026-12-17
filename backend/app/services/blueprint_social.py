@@ -1,5 +1,6 @@
 import logging
 import re
+import secrets
 import uuid
 from datetime import UTC, datetime
 from typing import Any
@@ -144,9 +145,77 @@ def set_wearing(session: Session, actor: Actor, pieces: Any) -> dict[str, Any]:
     return profile_payload(creator)
 
 
+def checked_neighbors(session: Session, neighbors: Any) -> list[str]:
+    return _public_refs(session, neighbors, "neighbor", NEIGHBORS_MAX, "neighbors")
+
+
+NEEDS_IN_GAME_NAME = "no-in-game-name"
+GENERATED_HANDLE_PREFIX = "player"
+
+
+class NeedsInGameName(Invalid):
+    reason = NEEDS_IN_GAME_NAME
+
+
+def _handle_stem(name: str) -> str:
+    stem = re.sub(r"[^a-z0-9_-]", "", name.lower()).lstrip("_-")[:16]
+    return stem if len(stem) >= 3 and stem not in RESERVED_HANDLES else ""
+
+
+def _free_handle(session: Session, name: str) -> str:
+    def taken(handle: str) -> bool:
+        return handle in RESERVED_HANDLES or (
+            session.scalar(
+                select(BlueprintCreator.user_id).where(BlueprintCreator.handle == handle)
+            )
+            is not None
+        )
+
+    stem = _handle_stem(name)
+    if stem and not taken(stem):
+        return stem
+    for number in range(2, 1000) if stem else ():
+        candidate = f"{stem}{number}"
+        if not taken(candidate):
+            return candidate
+    while True:
+        candidate = f"{GENERATED_HANDLE_PREFIX}{secrets.randbelow(900000) + 100000}"
+        if not taken(candidate):
+            return candidate
+
+
+def creator_from_game_profile(session: Session, actor: Actor) -> BlueprintCreator:
+    _person(actor)
+    creator = session.get(BlueprintCreator, actor.user_id)
+    if creator is not None:
+        return creator
+    user = session.get(User, actor.user_id)
+    saved = ((user.planet if user else None) or {}).get("player")
+    saved = saved if isinstance(saved, dict) else {}
+    name = clean_text(saved.get("name") or "", NAME_MAX, "name")
+    if not name:
+        raise NeedsInGameName("Save your in-game name first, then pick your best friends.")
+    planet = ((user.planet if user else None) or {}).get("name") or ""
+    server = saved.get("server") or ""
+    creator = BlueprintCreator(
+        user_id=actor.user_id,
+        handle=_free_handle(session, name),
+        name=name,
+        bio="",
+        wearing=[],
+        server=server if server in SERVERS else "",
+        planet_name=clean_text(planet, PLANET_MAX, "planet name"),
+        neighbors=[],
+    )
+    session.add(creator)
+    session.flush()
+    return creator
+
+
 def set_neighbors(session: Session, actor: Actor, neighbors: Any) -> dict[str, Any]:
-    creator = _require_profile(session, actor)
-    creator.neighbors = _public_refs(session, neighbors, "neighbor", NEIGHBORS_MAX, "neighbors")
+    refs = checked_neighbors(session, neighbors)
+    creator = creator_from_game_profile(session, actor)
+    creator.neighbors = refs
     session.flush()
     return profile_payload(creator)
 
