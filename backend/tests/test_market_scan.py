@@ -189,3 +189,30 @@ def test_a_listing_card_for_nothing_is_a_404(anon, stocked):  # noqa: F811
     missing = "00000000-0000-0000-0000-000000000000"
     assert anon.get(f"{BASE}/listings/{missing}/card").status_code == 404
     assert anon.get(f"{BASE}/listings/nope/card").status_code == 422
+
+
+def test_a_cross_site_page_cannot_spend_the_market_scans(anon, stocked, monkeypatch):  # noqa: F811
+    sent = []
+    answer_with(monkeypatch, rows_of(("tomato", "up", 20)), sent)
+    here = {"X-Real-IP": "9.9.9.8"}
+    foreign = [{"Sec-Fetch-Site": "cross-site"}, {"Origin": "https://elsewhere.example"}]
+    for extra in foreign:
+        refused = anon.post(SCAN, json={"data": png()}, headers={**here, **extra})
+        assert refused.status_code == 403
+    plain = anon.post(SCAN, content=json.dumps({"data": png()}), headers=here)
+    assert plain.status_code == 415
+    assert sent == []
+    site = get_settings().frontend_url
+    for extra in ({"Origin": site, "Sec-Fetch-Site": "same-origin"}, {}):
+        assert anon.post(SCAN, json={"data": png()}, headers={**here, **extra}).status_code == 200
+    assert len(sent) == 2
+
+
+def test_a_bot_scan_is_not_held_to_the_site_checks(make_bot, stocked, monkeypatch):  # noqa: F811
+    answer_with(monkeypatch, rows_of(("tomato", "up", 20)))
+    bot = make_bot(name="mobai", scopes=(SCOPE_MARKET,))
+    headers = {"Origin": "https://elsewhere.example", "Sec-Fetch-Site": "cross-site"}
+    response = bot.client.post(
+        SCAN, json={"data": png(), "ownerRef": "123"}, headers={**bot.headers, **headers}
+    )
+    assert response.status_code == 200, response.text

@@ -1,15 +1,15 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button, buttonClasses, LeafHeading } from "@/app/components/ui";
 import { getPathname, Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/locales";
 import { signInHref } from "@/lib/editor-api";
+import { hashOf } from "@/lib/hash";
 import type { SectionCounts } from "@/lib/api";
 import { refreshAccount, useAccount } from "./account-store";
 import { CollectionList } from "./CollectionList";
-import type { Wardrobe } from "@/app/components/character/PiecePicker";
 import { AccountHeader, AccountLoading, useOpenReports } from "./AccountFrame";
 import { AccountSettings } from "./AccountSettings";
 import { AccountTabs, useHash } from "./AccountTabs";
@@ -22,6 +22,39 @@ import {
   type PlanetChoice,
   type PlanetNeighbor,
 } from "./MyPlanetPanel";
+
+const SETTLE_MS = 4000;
+const USER_INPUT = ["wheel", "touchmove", "pointerdown", "keydown"] as const;
+
+function holdScrollOnTarget(id: string): () => void {
+  let placedAt = 0;
+  const place = () => {
+    const target = document.getElementById(id);
+    if (!target) return;
+    target.scrollIntoView({ behavior: "instant" });
+    placedAt = window.scrollY;
+  };
+  place();
+  const resting = document.getElementById(id)?.getBoundingClientRect().top ?? 0;
+  const observer = new ResizeObserver(() => {
+    const target = document.getElementById(id);
+    if (target && Math.abs(target.getBoundingClientRect().top - resting) > 4) place();
+  });
+  observer.observe(document.body);
+  const onScroll = () => {
+    if (Math.abs(window.scrollY - placedAt) > 1) stop();
+  };
+  const stop = () => {
+    observer.disconnect();
+    window.clearTimeout(timer);
+    window.removeEventListener("scroll", onScroll);
+    for (const type of USER_INPUT) window.removeEventListener(type, stop);
+  };
+  const timer = window.setTimeout(stop, SETTLE_MS);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  for (const type of USER_INPUT) window.addEventListener(type, stop, { passive: true });
+  return stop;
+}
 
 const TABS = ["profile", "collection", "settings"] as const;
 type Tab = (typeof TABS)[number];
@@ -71,11 +104,9 @@ function SignedOut({ unavailable }: { unavailable: boolean }) {
 function Profile({
   neighbors,
   planets,
-  wardrobe,
 }: {
   neighbors: PlanetNeighbor[];
   planets: PlanetChoice[];
-  wardrobe: Wardrobe;
 }) {
   const t = useTranslations("account");
   return (
@@ -83,13 +114,13 @@ function Profile({
       <p className="mb-6 max-w-[44rem] rounded-ctl bg-note px-3.5 py-2.5 text-small font-bold">
         {t("savedAccount")}
       </p>
-      <PlayerForm neighbors={neighbors} />
+      <PlayerForm />
       <PassportPanel />
       <div id="planet" className="mt-8 scroll-mt-24 border-t-4 border-dotted border-line pt-7">
         <MyPlanetPanel neighbors={neighbors} planets={planets} />
       </div>
       <div id="character" className="mt-8 scroll-mt-24 border-t-4 border-dotted border-line pt-7">
-        <MyCharacterPanel wardrobe={wardrobe} />
+        <MyCharacterPanel />
       </div>
     </div>
   );
@@ -99,12 +130,10 @@ export function AccountPage({
   neighbors,
   planets,
   totals,
-  wardrobe,
 }: {
   neighbors: PlanetNeighbor[];
   planets: PlanetChoice[];
   totals: SectionCounts;
-  wardrobe: Wardrobe;
 }) {
   const t = useTranslations("account");
   const locale = useLocale() as Locale;
@@ -114,18 +143,24 @@ export function AccountPage({
   const isAdmin = me?.user.role === "admin";
   const openReports = useOpenReports(isAdmin);
   const tab = tabFor(hash);
-  const toAdmin = isAdmin && (ADMIN_TABS as readonly string[]).includes(hash);
+  const [forwarding, setForwarding] = useState(false);
 
   useEffect(() => {
-    if (toAdmin) window.location.replace(`${getPathname({ href: "/account/admin", locale })}#${hash}`);
-  }, [toAdmin, hash, locale]);
+    if (!isAdmin) return;
+    const live = hashOf(window.location.hash);
+    if (!(ADMIN_TABS as readonly string[]).includes(live)) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setForwarding(true);
+    window.location.replace(`${getPathname({ href: "/account/admin", locale })}#${live}`);
+  }, [isAdmin, hash, locale]);
 
+  const signedIn = me !== null;
   useEffect(() => {
-    if (!me || !(PROFILE_PARTS as readonly string[]).includes(hash)) return;
-    document.getElementById(hash)?.scrollIntoView();
-  }, [me, hash]);
+    if (!signedIn || !(PROFILE_PARTS as readonly string[]).includes(hash)) return;
+    return holdScrollOnTarget(hash);
+  }, [signedIn, hash]);
 
-  const waiting = account.status === "idle" || account.status === "loading" || toAdmin;
+  const waiting = account.status === "idle" || account.status === "loading" || forwarding;
 
   return (
     <div className="container-page pt-5 sm:pt-8">
@@ -152,7 +187,7 @@ export function AccountPage({
             </div>
             <div className="mt-6">
               {tab === "profile" && (
-                <Profile neighbors={neighbors} planets={planets} wardrobe={wardrobe} />
+                <Profile neighbors={neighbors} planets={planets} />
               )}
               {tab === "collection" && <CollectionList totals={totals} />}
               {tab === "settings" && <AccountSettings me={me} />}

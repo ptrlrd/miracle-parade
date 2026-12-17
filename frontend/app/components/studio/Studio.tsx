@@ -7,9 +7,12 @@ import {
   useMemo,
   useReducer,
   useRef,
+  Suspense,
   useState,
   useSyncExternalStore,
 } from "react";
+import dynamic from "next/dynamic";
+import { useSearchParams } from "next/navigation";
 import { Bookmark, Check, Share2, Shirt, Undo } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useCharacterActions } from "@/app/components/character/actions-store";
@@ -41,6 +44,7 @@ import { actionName, findAction, isMenuAction, resolveAction } from "@/lib/chara
 import { cn } from "@/lib/cn";
 import type { SavedLook } from "@/lib/saved-looks";
 import { studioUrl } from "@/lib/share-text";
+import { RETURN_PARAM, WEAR_EVENT, studioReturn, withReturn } from "@/lib/studio-return";
 import {
   baseOf,
   canApply,
@@ -56,6 +60,7 @@ import {
 import type { SetNames } from "@/lib/wardrobe";
 import { PieceDetails, SetDetails } from "./DetailsDialog";
 import { SaveLookDialog, SavedLooksDialog } from "./SaveLookDialog";
+import { StudioReturnBar } from "./StudioReturnBar";
 import { cardIconSource } from "./share-card";
 import { ShareDialog } from "./ShareDialog";
 import {
@@ -75,7 +80,20 @@ import { ViewControls } from "./ViewControls";
 import { WardrobePanel } from "./WardrobePanel";
 import { WearingSheet } from "./WearingSheet";
 
-const WEAR_EVENT = "mp-wear-change";
+const ScanLookDialog = dynamic(() => import("./ScanLookDialog"), {
+  ssr: false,
+  loading: () => <ScanLoading />,
+});
+
+function ScanLoading() {
+  const t = useTranslations("studio");
+  return (
+    <p role="status" className="fixed inset-x-0 bottom-6 z-50 mx-auto w-fit rounded-full border-2 border-line bg-chip px-4 py-2 font-display text-small font-extrabold text-ink">
+      {t("loading")}
+    </p>
+  );
+}
+
 const REDUCED = "(prefers-reduced-motion: reduce)";
 const LONG_NOTICE = 9000;
 const SNAPSHOT = { width: 1120, height: 1260, type: "image/png" };
@@ -106,10 +124,23 @@ function qualityOf(prefs: StudioPrefs): StageQuality {
   return { antialias: true, pixelRatioCap: small ? 1.5 : 2, frameCap: null };
 }
 
-export function Studio({ wardrobe, sets }: { wardrobe: Wardrobe; sets: SetNames }) {
+export function Studio(props: { wardrobe: Wardrobe; sets: SetNames }) {
+  return (
+    <Suspense fallback={<StudioWaiting missing={false} />}>
+      <StudioSource {...props} />
+    </Suspense>
+  );
+}
+
+function StudioSource({ wardrobe, sets }: { wardrobe: Wardrobe; sets: SetNames }) {
   const source = useCharacterManifest();
+  const params = useSearchParams();
+  const query = params.toString();
+  const search = query ? `?${query}` : "";
   if (source.status === "ready") {
-    return <StudioApp key={source.version} manifest={source.manifest} wardrobe={wardrobe} sets={sets} />;
+    return (
+      <StudioApp key={source.version} manifest={source.manifest} wardrobe={wardrobe} sets={sets} search={search} />
+    );
   }
   return <StudioWaiting missing={source.status === "missing"} />;
 }
@@ -140,10 +171,12 @@ function StudioApp({
   manifest,
   wardrobe,
   sets,
+  search: arrivalSearch,
 }: {
   manifest: CharacterManifest;
   wardrobe: Wardrobe;
   sets: SetNames;
+  search: string;
 }) {
   const saved = useCharacter();
   const savedLooks = useSavedLooks();
@@ -154,7 +187,7 @@ function StudioApp({
   const [state, dispatch] = useReducer(
     (current: StudioState, event: StudioEvent) => reduceStudio(manifest, current, event),
     null,
-    () => createStudioState(manifest, readCharacter(), studioLinkParams(manifest, window.location.search)),
+    () => createStudioState(manifest, readCharacter(), studioLinkParams(manifest, arrivalSearch)),
   );
   const dirty = useRef(false);
   const stage = useRef<StageHandle | null>(null);
@@ -168,12 +201,16 @@ function StudioApp({
   const [rotateOverride, setRotateOverride] = useState<boolean | null>(null);
   const [unavailable, setUnavailable] = useState<ReadonlySet<string>>(() => new Set());
   const [voice] = useState(() => new StudioVoice());
-  const [linkIssue] = useState(() => linkHasUnknownParts(manifest, window.location.search));
-  const [packedLink] = useState(() => isPackedStudioLink(window.location.search));
+  const [linkIssue] = useState(() => linkHasUnknownParts(manifest, arrivalSearch));
+  const [packedLink] = useState(() => isPackedStudioLink(arrivalSearch));
+  const returnKey = useSearchParams().get(RETURN_PARAM);
+  const returnTo = useMemo(() => studioReturn(returnKey), [returnKey]);
+  const [applied, setApplied] = useState(false);
   const { announce, notify } = voice;
 
   const send = useCallback((event: StudioEvent) => {
     dirty.current = true;
+    setApplied(false);
     dispatch(event);
   }, []);
 
@@ -208,11 +245,11 @@ function StudioApp({
   useEffect(() => {
     if (!dirty.current) return;
     const url = new URL(window.location.href);
-    url.search = search;
+    url.search = withReturn(search, returnTo?.key);
     if (url.href === window.location.href) return;
     window.history.replaceState(window.history.state, "", url);
     window.dispatchEvent(new Event(WEAR_EVENT));
-  }, [search]);
+  }, [search, returnTo]);
 
 
   useEffect(() => {
@@ -251,10 +288,14 @@ function StudioApp({
     if (discard) dispatch({ type: "reset" });
     dirty.current = true;
     const url = new URL(window.location.href);
-    url.search = !discard && isDraft(manifest, state) ? fullSearch(manifest, state.look, null) : "";
+    url.search = withReturn(
+      !discard && isDraft(manifest, state) ? fullSearch(manifest, state.look, null) : "",
+      returnTo?.key,
+    );
     window.history.replaceState(window.history.state, "", url);
+    window.dispatchEvent(new Event(WEAR_EVENT));
     voice.notify(t("badLink"), LONG_NOTICE);
-  }, [index, actions.status, linkIssue, badPose, packedLink, manifest, state, voice, t]);
+  }, [index, actions.status, linkIssue, badPose, packedLink, manifest, state, voice, t, returnTo]);
 
   const outfit = useMemo(() => resolveOutfit(manifest, state.look), [manifest, state.look]);
   const worn = useMemo(() => outfit.worn.map((entry) => entry.piece), [outfit]);
@@ -342,7 +383,7 @@ function StudioApp({
   const apply = () => {
     setCharacter(state.look);
     dispatch({ type: "applied" });
-    notify(t("draft.applied"));
+    setApplied(true);
   };
   const loadSaved = (entry: SavedLook) => {
     send({ type: "load", look: entry.look, source: { kind: "saved", id: entry.id } });
@@ -386,6 +427,7 @@ function StudioApp({
   return (
     <StudioContext.Provider value={value}>
       <div className="flex flex-col gap-3 max-lg:pb-20 lg:gap-4">
+        <StudioReturnBar target={returnTo} applied={applied} />
         <div className={STUDIO_GRID}>
           <div className={stageWrap}>
             <StudioToolbar
@@ -536,6 +578,7 @@ function StudioApp({
           }}
         />
       )}
+      {dialog?.name === "scan" && <ScanLookDialog onClose={close} />}
       {dialog?.name === "saved" && <SavedLooksDialog looks={savedLooks} onLoad={loadSaved} onClose={close} />}
       {dialog?.name === "share" && (
         <ShareDialog

@@ -14,6 +14,7 @@ os.environ.update(
         "MP_LOCALES": "eng,chs,cht,fra,deu,spa,por,rus,jpn,kor,tha,vie,ind,tur,ita",
         "MP_CURRENT_PATCH": "",
         "MP_WRITE_RATE_LIMIT_PER_MINUTE": "1000",
+        "MP_TRUSTED_PROXY_HOSTS": "testclient",
     }
 )
 

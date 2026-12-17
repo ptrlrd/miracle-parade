@@ -3,7 +3,7 @@
 import { StarCodeInput } from "@/app/components/ui/StarCodeInput";
 import { useId, useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
-import { Button, IconTile, Select, TextInput } from "@/app/components/ui";
+import { Button, Select, TextInput } from "@/app/components/ui";
 import { SERVERS } from "@/lib/daily-reset";
 import { retargetStarCode } from "@/lib/friend-card";
 import {
@@ -12,12 +12,12 @@ import {
   type PlayerField,
   type PlayerProfile,
 } from "@/lib/player-profile";
-import type { PlanetNeighbor } from "./MyPlanetPanel";
+import { BestFriendsField } from "./BestFriendsField";
 import { setPlayer, usePlayer } from "./player-store";
 
 type Draft = Record<keyof PlayerProfile, string>;
 
-export function PlayerForm({ neighbors }: { neighbors: PlanetNeighbor[] }) {
+export function PlayerForm() {
   const t = useTranslations("account.player");
   const serverName = useTranslations("server.names");
   const uid = useId();
@@ -27,7 +27,6 @@ export function PlayerForm({ neighbors }: { neighbors: PlanetNeighbor[] }) {
   const [saved, setSaved] = useState(false);
   const draft: Draft = edit && edit.base === player ? edit.draft : player;
   const labelClasses = "flex min-w-0 flex-col gap-1 text-small font-bold";
-  const favorite = neighbors.find((neighbor) => neighbor.id === draft.neighbor);
 
   const set = (field: keyof PlayerProfile) => (event: { target: { value: string } }) => {
     setEdit({ base: player, draft: { ...draft, [field]: event.target.value } });
@@ -133,22 +132,7 @@ export function PlayerForm({ neighbors }: { neighbors: PlanetNeighbor[] }) {
             {t("starCodeHint")}
           </span>
         </label>
-        {neighbors.length > 0 && (
-          <label className={labelClasses}>
-            {t("neighbor")}
-            <span className="flex min-w-0 items-center gap-2">
-              <Select value={favorite ? draft.neighbor : ""} onChange={set("neighbor")} className="flex-1">
-                <option value="">{t("neighborNone")}</option>
-                {neighbors.map((neighbor) => (
-                  <option key={neighbor.id} value={neighbor.id}>
-                    {neighbor.name}
-                  </option>
-                ))}
-              </Select>
-              {favorite && <IconTile entity={favorite.art} size="sm" className="flex-none" />}
-            </span>
-          </label>
-        )}
+        <BestFriendsField />
       </div>
       <div className="flex flex-wrap items-center gap-3">
         <Button type="submit" className="min-h-11">

@@ -31,6 +31,7 @@ export default function ProfileLook({
       look={look}
       label={t("characterLabel", { name })}
       dressedOnly
+      autoRotate={false}
       onUnavailable={onUnavailable}
       className="h-full"
     />

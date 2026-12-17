@@ -1,19 +1,30 @@
 "use client";
 
-import { useRef, useSyncExternalStore, type ReactNode } from "react";
+import { useCallback, useRef, useSyncExternalStore, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import { useScrollEdges } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
+import { hashOf } from "@/lib/hash";
 
-function subscribeHash(onChange: () => void): () => void {
-  window.addEventListener("hashchange", onChange);
-  return () => window.removeEventListener("hashchange", onChange);
-}
-
-const readHash = () => decodeURIComponent(window.location.hash.slice(1));
+const noHash = () => "";
+const liveHash = () => hashOf(window.location.hash);
 
 export function useHash(): string {
-  return useSyncExternalStore(subscribeHash, readHash, () => "");
+  const pathname = usePathname();
+  const subscribe = useCallback(
+    (notify: () => void) => {
+      window.addEventListener("hashchange", notify);
+      window.addEventListener("popstate", notify);
+      return () => {
+        window.removeEventListener("hashchange", notify);
+        window.removeEventListener("popstate", notify);
+      };
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [pathname],
+  );
+  return useSyncExternalStore(subscribe, liveHash, noHash);
 }
 
 export interface AccountTab {

@@ -1244,6 +1244,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
           body: (
             <SetTryOn
               setSlug={entity.slug}
+              returnKey={`call:${entity.slug}`}
               label={t("studio.stageLabel")}
               fallback={tryOnFallback(featured.filter((piece) => piece.kind === "clothing"), name)}
             />
@@ -1443,7 +1444,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
           id: "try-on",
           title: t("studio.tryOn"),
           tone: KIND_SEGMENT[entity.kind],
-          body: <SetTryOn setSlug={entity.slug} label={t("studio.stageLabel")} fallback={tryOnFallback(pieces, name)} />,
+          body: <SetTryOn setSlug={entity.slug} returnKey={`set:${entity.slug}`} label={t("studio.stageLabel")} fallback={tryOnFallback(pieces, name)} />,
         });
       }
       break;

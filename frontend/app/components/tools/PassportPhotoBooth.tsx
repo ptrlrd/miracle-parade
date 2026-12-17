@@ -25,6 +25,7 @@ import {
   hasCharacter,
 } from "@/lib/passport-photo";
 import { profileLook } from "@/lib/profile-look";
+import { withReturn } from "@/lib/studio-return";
 
 const ORBIT_KEYS: Record<string, [number, number]> = {
   ArrowLeft: [-1, 0],
@@ -177,7 +178,7 @@ export default function PassportPhotoBooth({
             {waiting ? "" : t("noCharacter")}
           </p>
           {!waiting && (
-            <Link href={STUDIO_PATH} className={buttonClasses({ variant: "secondary", size: "sm" })}>
+            <Link href={withReturn(STUDIO_PATH, "passport")} className={buttonClasses({ variant: "secondary", size: "sm" })}>
               {t("studio")}
             </Link>
           )}

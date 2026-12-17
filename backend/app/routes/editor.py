@@ -133,6 +133,7 @@ class DiscordPlayerIn(BaseModel):
     player: PlayerIn = Field(default_factory=lambda: PlayerIn())
     planet_name: str | None = Field(None, alias="planetName", max_length=PLANET_NAME_MAX)
     friends: list[str] | None = Field(None, max_length=50)
+    shape: Literal["wide", "tall"] | None = None
 
     @field_validator("planet_name")
     @classmethod
@@ -149,7 +150,8 @@ def _readable(wrong: ValidationError) -> str:
 
 @router.get(
     "/players/discord/{discord_id}",
-    description="The in-game details one Discord user saved. "
+    description="The in-game details one Discord user saved, with the passport image shape "
+    "they chose. "
     "Only API keys with the profile:write scope may ask.",
 )
 def discord_player(
@@ -170,7 +172,8 @@ def discord_player(
     "gets one made from its saved in-game name; with no in-game name the details are still "
     "saved and the answer carries friendsRefused no-in-game-name. A friends list that is not "
     "valid answers 422 and nothing in the request is saved, so send the details again without "
-    "friends. "
+    "friends. An optional shape (wide or tall) sets the passport image shape, leaving it out "
+    "keeps it. "
     "Only API keys with the profile:write scope may save.",
 )
 def save_discord_player(
@@ -194,6 +197,7 @@ def save_discord_player(
         player=checked.player.model_dump(by_alias=True),
         planet_name=checked.planet_name,
         friends=checked.friends,
+        shape=checked.shape,
     )
     db.commit()
     return saved

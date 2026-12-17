@@ -86,9 +86,6 @@
     "collectionShow": "Göster",
     "collectionHide": "Gizle",
     "characterTitle": "Karakterim",
-    "characterLead": "Karakterini sana özel kılan görünümü seç. Kombin stüdyosu ve giysi sayfalarındaki deneme görünümü bu görünümle başlar.",
-    "characterStudio": "Kombin stüdyosunu aç",
-    "characterReset": "Varsayılan görünüme dön",
     "player": {
       "title": "Oyundaki bilgilerin",
       "lead": "Her alan isteğe bağlıdır ve buraya yazdıklarını yalnızca sen görebilirsin. Gezegenini Pazar'da listelediğinde veya arkadaş kartı eklediğinde sunucun ve Yıldız Kodun senin için doldurulur.",
@@ -99,8 +96,6 @@
       "serverNone": "Ayarlanmadı",
       "starCode": "Yıldız Kodu",
       "starCodeHint": "4 ila 24 harf, rakam veya tire.",
-      "neighbor": "Favori komşu",
-      "neighborNone": "Yok",
       "save": "Kaydet",
       "saved": "Kaydedildi."
     },
@@ -1340,8 +1335,7 @@
       "body": "Trixie'ye sor bölümüne yazılan sorular, sık sorulanların cevabı bir sonraki kişi için hazır olsun diye, soranı tanıtan hiçbir bilgi olmadan cevabıyla birlikte saklanır. Yanıtların çoğu doğrudan bu sitenin sayfalarından veya daha önce kaydedilmiş yanıtlardan gelir. Bunlar yetmediğinde sorunun metni ve bu sitenin sayfalarından alıntılar, yanıtı yazan dışarıdaki bir yapay zekâ sağlayıcısına gönderilir. Bununla birlikte ad, hesap, adres veya başka kişisel bilgi gönderilmez. Lütfen sohbete kişisel bilgi yazma. Her soru ve yanıtı ayrıca sohbete ait rastgele bir kimlikle en fazla bir yıl saklanır; seni tanıtan hiçbir şey içermez ve sitede neyin eksik olduğunu görmemizi sağlar. Bir yanıtı bildirebilirsin; seçtiğin neden ve isteğe bağlı not, kişisel bilgi olmadan o soruyla birlikte saklanır, bu yüzden nota kişisel bilgi yazma."
     },
     "blueprints": {
-      "title": "Minik Köşe",
-      "body": "Paylaştığın bir plan yazdıklarını ve eklediğin görseli saklar ve sen silene kadar herkese açıktır. Beğenilerin ve bildirimlerin hesabınla birlikte saklanır ve kimseye gösterilmez."
+      "title": "Minik Köşe"
     },
     "overlay": {
       "title": "Overlay",
@@ -2166,8 +2160,7 @@
     "draft": {
       "discard": "Değişiklikleri at",
       "apply": "Bunu karakterim yap",
-      "applyShort": "Uygula",
-      "applied": "Artık karakterin bu. Set sayfalarında ve hesabında görünür."
+      "applyShort": "Uygula"
     },
     "save": {
       "button": "Görünümü kaydet",
@@ -2246,8 +2239,7 @@
   "look": {
     "skin": "Ten Rengi",
     "hairColor": "Saç rengi",
-    "eyeColor": "Göz rengi",
-    "ownColor": "Kendi rengin"
+    "eyeColor": "Göz rengi"
   },
   "planner": {
     "title": "Ev planlayıcı",

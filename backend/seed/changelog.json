@@ -6,6 +6,34 @@
       {
         "date": "2026-12-17",
         "title": {
+          "eng": "Your avatar now lives in the Outfit studio: change it there from your account, your profile or a set page, and your public MiniCorner profile shows the same hair, eyes, colors and clothes"
+        },
+        "href": "/tools/outfit-studio"
+      },
+      {
+        "date": "2026-12-17",
+        "title": {
+          "eng": "Choose a wide or tall Planet Passport once and every share link, and the Discord bot, uses it"
+        },
+        "href": "/account"
+      },
+      {
+        "date": "2026-12-17",
+        "title": {
+          "eng": "The Outfit studio can now scan a screenshot of your character and dress the 3D character in the clothing it finds"
+        },
+        "href": "/tools/outfit-studio"
+      },
+      {
+        "date": "2026-12-17",
+        "title": {
+          "eng": "Best friends now sit in the About you in the game form, and your first best friend is the big picture on your Planet Passport"
+        },
+        "href": "/account"
+      },
+      {
+        "date": "2026-12-17",
+        "title": {
           "eng": "Your MiniCorner profile now starts from your in-game profile, so you no longer type your name, planet or server twice"
         },
         "href": "/account"

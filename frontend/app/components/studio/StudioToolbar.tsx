@@ -1,6 +1,6 @@
 "use client";
 
-import { Bookmark, Redo2, RotateCcw, Shuffle, Undo2 } from "lucide-react";
+import { Bookmark, Redo2, RotateCcw, ImageUp, Shuffle, Undo2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/cn";
 import { ActionPicker } from "./ActionPicker";
@@ -22,14 +22,14 @@ export function StudioToolbar({
   const { index, state, send, openDialog, manifest, announce } = useStudio();
   const a11y = useTranslations("studio.a11y");
   return (
-    <div role="toolbar" aria-label={t("label")} className={cn("flex min-w-0 items-center gap-1.5", className)}>
+    <div role="toolbar" aria-label={t("label")} className={cn("flex min-w-0 flex-wrap items-center gap-1.5", className)}>
       {index && (
         <ActionPicker
           index={index}
           value={state.action}
           unavailable={unavailable}
           onChange={(id) => send({ type: "action", id })}
-          className="w-[8.5rem] sm:w-44"
+          className="w-[8.5rem] max-sm:basis-full sm:w-44"
         />
       )}
       <button
@@ -78,6 +78,15 @@ export function StudioToolbar({
         className={stageButton()}
       >
         <RotateCcw aria-hidden className={ICON} strokeWidth={ICON_STROKE} />
+      </button>
+      <button
+        type="button"
+        aria-label={t("scan")}
+        title={t("scan")}
+        onClick={() => openDialog({ name: "scan" })}
+        className={stageButton()}
+      >
+        <ImageUp aria-hidden className={ICON} strokeWidth={ICON_STROKE} />
       </button>
       <button
         type="button"

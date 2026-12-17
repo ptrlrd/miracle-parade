@@ -86,9 +86,6 @@
     "collectionShow": "Hiện",
     "collectionHide": "Ẩn",
     "characterTitle": "Nhân vật của tôi",
-    "characterLead": "Chọn diện mạo để nhân vật mang dấu ấn của riêng bạn. Phòng phối đồ và chế độ mặc thử trên các trang trang phục sẽ bắt đầu từ diện mạo này.",
-    "characterStudio": "Mở phòng phối đồ",
-    "characterReset": "Về diện mạo mặc định",
     "player": {
       "title": "Về bạn trong game",
       "lead": "Mọi ô đều không bắt buộc, và chỉ bạn mới thấy những gì bạn nhập ở đây. Máy chủ và Mã Trời Sao của bạn sẽ được điền sẵn khi bạn đăng hành tinh lên Chợ hoặc thêm thẻ bạn bè.",
@@ -99,8 +96,6 @@
       "serverNone": "Chưa đặt",
       "starCode": "Mã Trời Sao",
       "starCodeHint": "Từ 4 đến 24 chữ cái, chữ số hoặc dấu gạch ngang.",
-      "neighbor": "Hàng xóm yêu thích",
-      "neighborNone": "Không có",
       "save": "Lưu",
       "saved": "Đã lưu."
     },
@@ -1340,8 +1335,7 @@
       "body": "Câu hỏi nhập vào Hỏi Trixie được lưu cùng câu trả lời, không kèm bất cứ thông tin nào nhận diện người hỏi, để các câu trả lời phổ biến sẵn sàng cho người tiếp theo. Phần lớn câu trả lời lấy trực tiếp từ các trang của trang web này hoặc từ câu trả lời đã lưu trước đó. Khi những nguồn đó không trả lời được, nội dung câu hỏi của bạn và các đoạn trích từ trang web này được gửi tới một nhà cung cấp AI bên ngoài để viết câu trả lời. Không có tên, tài khoản, địa chỉ hay thông tin cá nhân nào khác được gửi kèm. Vui lòng không nhập thông tin cá nhân vào cuộc trò chuyện. Mỗi câu hỏi và câu trả lời cũng được giữ tối đa một năm cùng một mã ngẫu nhiên của cuộc trò chuyện, không có gì nhận diện bạn, để chúng tôi biết trang còn thiếu gì. Bạn có thể báo cáo một câu trả lời; lý do và ghi chú không bắt buộc được lưu cùng câu hỏi đó, không kèm thông tin cá nhân, vì vậy đừng ghi thông tin cá nhân vào ghi chú."
     },
     "blueprints": {
-      "title": "Góc Phố Nhỏ",
-      "body": "Bản thiết kế bạn chia sẻ lưu những gì bạn nhập và ảnh bạn thêm, và được công khai cho đến khi bạn xóa. Lượt thích và báo cáo của bạn được lưu cùng tài khoản và không bao giờ hiển thị cho ai."
+      "title": "Góc Phố Nhỏ"
     },
     "overlay": {
       "title": "Lớp phủ",
@@ -2166,8 +2160,7 @@
     "draft": {
       "discard": "Bỏ thay đổi",
       "apply": "Đặt làm nhân vật của tôi",
-      "applyShort": "Áp dụng",
-      "applied": "Giờ đây đây là nhân vật của bạn. Nhân vật sẽ hiện trên trang bộ trang phục và trong tài khoản của bạn."
+      "applyShort": "Áp dụng"
     },
     "save": {
       "button": "Lưu diện mạo",
@@ -2246,8 +2239,7 @@
   "look": {
     "skin": "Màu Da",
     "hairColor": "Màu Tóc",
-    "eyeColor": "Màu mắt",
-    "ownColor": "Màu tự chọn"
+    "eyeColor": "Màu mắt"
   },
   "planner": {
     "title": "Lên kế hoạch nhà",

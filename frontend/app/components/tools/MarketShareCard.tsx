@@ -7,6 +7,7 @@ import { Check, ClipboardCopy, Download, Link2 } from "lucide-react";
 import { PassportPhoto } from "@/app/components/tools/PassportPhoto";
 import { buttonClasses, Segmented } from "@/app/components/ui";
 import { cn } from "@/lib/cn";
+import { createChoiceGuard, type ChoiceState } from "@/lib/choice-guard";
 import { signInHref } from "@/lib/editor-api";
 import type { MarketCardFormat } from "@/lib/share-card/market";
 
@@ -24,7 +25,9 @@ export function MarketShareCard({
   kind,
   photo,
   uid,
+  shape,
   onPhotoChange,
+  heading = true,
 }: {
   name: string;
   cardPath: (format: MarketCardFormat) => string;
@@ -32,12 +35,17 @@ export function MarketShareCard({
   kind: "passport" | "minimal";
   photo: string;
   onPhotoChange: (photo: string) => void;
+  heading?: boolean;
   uid: { available: boolean; shown: boolean; onChange: (shown: boolean) => Promise<boolean> } | null;
+  shape?: { value: MarketCardFormat; onChange: (shape: MarketCardFormat) => Promise<boolean> };
 }) {
   const t = useTranslations("marketBoard.card");
   const pathname = usePathname();
   const [chosen, setFormat] = useState<MarketCardFormat>("wide");
-  const format: MarketCardFormat = kind === "minimal" ? "wide" : chosen;
+  const [choice, setChoice] = useState<ChoiceState<MarketCardFormat>>({ pending: null, failed: false });
+  const [guard] = useState(() => createChoiceGuard<MarketCardFormat>(setChoice));
+  const format: MarketCardFormat = kind === "minimal" ? "wide" : (choice.pending ?? shape?.value ?? chosen);
+  const shapeFailed = choice.failed;
   const [saving, setSaving] = useState(false);
   const [uidFailed, setUidFailed] = useState(false);
   const version = photo ? `-${encodeURIComponent(photo.split("/").pop() ?? "")}` : "";
@@ -64,6 +72,15 @@ export function MarketShareCard({
     const saved = await uid.onChange(shown);
     setUidFailed(!saved);
     setSaving(false);
+  }
+
+  async function changeShape(next: MarketCardFormat) {
+    setBroken(false);
+    if (!shape) {
+      setFormat(next);
+      return;
+    }
+    await guard(next, shape.value, shape.onChange);
   }
 
   function copyImage() {
@@ -97,22 +114,30 @@ export function MarketShareCard({
 
   return (
     <div className="flex flex-col gap-2">
-      <p className="text-small font-bold">{t("title")}</p>
+      {heading && <p className="text-small font-bold">{t("title")}</p>}
       <p className="text-fine text-muted">{t("lead")}</p>
       {kind === "passport" && (
       <Segmented
         legend={t("formatLegend")}
         name={`${name}-format`}
         value={format}
-        onChange={(next) => {
-          setBroken(false);
-          setFormat(next);
-        }}
+        disabled={choice.pending !== null}
+        onChange={(next) => void changeShape(next)}
         options={[
           { value: "wide", label: t("wide") },
           { value: "tall", label: t("tall") },
         ]}
       />
+      )}
+      {kind === "passport" && shape && (
+        <>
+          <p className="text-fine text-muted">{t("shapeHint")}</p>
+          {shapeFailed && (
+            <p role="alert" className="text-fine font-bold text-danger">
+              {t("shapeFailed")}
+            </p>
+          )}
+        </>
       )}
       <div
         className={cn(

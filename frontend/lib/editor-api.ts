@@ -621,6 +621,7 @@ export interface PassportState {
   photo: string;
   token: string;
   showUid: boolean;
+  shape: "wide" | "tall";
   hasUid: boolean;
   kind: "passport" | "minimal";
 }
@@ -679,6 +680,8 @@ export const editorApi = {
     ),
   setPassportUid: (showUid: boolean) =>
     call<PassportState>("POST", "/api/editor/market/passport", { showUid }),
+  setPassportShape: (shape: "wide" | "tall") =>
+    call<PassportState>("POST", "/api/editor/market/passport", { shape }),
   passportState: () => call<PassportState>("GET", "/api/editor/market/passport"),
   setPassportPhoto: (data: string) =>
     call<PassportState>("POST", "/api/editor/market/passport/photo", { data }),
@@ -835,6 +838,12 @@ export const editorApi = {
       "/api/editor/blueprints/scan",
       { data, locale, kind },
     ),
+  scanOutfit: (data: string, locale: string) =>
+    call<{ screen: "list" | "scene"; pieces: { ref: string; qty: number; sure: boolean }[]; unmatched: string[] }>(
+      "POST",
+      "/api/editor/studio/scan",
+      { data, locale },
+    ),
   arrangeBlueprintImages: (id: string, order: number[]) =>
     call<{ blueprint: OwnBlueprint }>("POST", `/api/editor/blueprints/${enc(id)}/images`, { order }),
   blueprintsUsing: (ref: string) =>
@@ -907,4 +916,8 @@ export const editorApi = {
 
 export function signInHref(next: string): string {
   return `/api/auth/login${query({ next })}`;
+}
+
+export function signInHrefAt(place: { pathname: string; search: string }): string {
+  return signInHref(place.pathname + place.search);
 }

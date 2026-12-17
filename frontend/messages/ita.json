@@ -86,9 +86,6 @@
     "collectionShow": "Mostra",
     "collectionHide": "Nascondi",
     "characterTitle": "Il mio personaggio",
-    "characterLead": "Scegli l'aspetto che rende tuo il personaggio. Lo studio dei completi e la prova dei capi nelle pagine dell'abbigliamento partono da qui.",
-    "characterStudio": "Apri lo studio dei completi",
-    "characterReset": "Torna all'aspetto predefinito",
     "player": {
       "title": "Su di te nel gioco",
       "lead": "Ogni campo è facoltativo e solo tu puoi vedere ciò che inserisci qui. Il tuo server e il tuo Codice stellare vengono compilati per te quando inserisci il tuo pianeta nel Mercato o aggiungi una scheda amico.",
@@ -99,8 +96,6 @@
       "serverNone": "Non impostato",
       "starCode": "Codice stellare",
       "starCodeHint": "Da 4 a 24 lettere, cifre o trattini.",
-      "neighbor": "Vicino preferito",
-      "neighborNone": "Nessuno",
       "save": "Salva",
       "saved": "Salvato."
     },
@@ -1340,8 +1335,7 @@
       "body": "Le domande scritte in Chiedi a Trixie vengono conservate insieme alla risposta, senza nulla che identifichi chi le pone, così le risposte più comuni sono pronte per la persona successiva. La maggior parte delle risposte arriva direttamente dalle pagine di questo sito o da risposte già salvate. Quando non bastano, il testo della tua domanda ed estratti delle pagine di questo sito vengono inviati a un fornitore di IA esterno, che scrive la risposta. Non vengono inviati nome, account, indirizzo o altri dati personali. Non scrivere informazioni personali nella chat. Ogni domanda e la sua risposta vengono inoltre conservate fino a un anno con un identificativo casuale della chat, senza nulla che ti identifichi, così vediamo cosa manca al sito. Puoi segnalare una risposta; il motivo e la nota facoltativa vengono conservati con la domanda, senza dati personali, quindi non scrivere informazioni personali nella nota."
     },
     "blueprints": {
-      "title": "Posticino",
-      "body": "Un progetto che condividi conserva ciò che scrivi e l'immagine che aggiungi, ed è pubblico finché non lo elimini. I tuoi mi piace e le tue segnalazioni sono salvati con il tuo account e non vengono mai mostrati a nessuno."
+      "title": "Posticino"
     },
     "overlay": {
       "title": "L'overlay",
@@ -2166,8 +2160,7 @@
     "draft": {
       "discard": "Scarta modifiche",
       "apply": "Rendilo il mio personaggio",
-      "applyShort": "Applica",
-      "applied": "Ora questo è il tuo personaggio. Compare nelle pagine dei set e nel tuo account."
+      "applyShort": "Applica"
     },
     "save": {
       "button": "Salva look",
@@ -2246,8 +2239,7 @@
   "look": {
     "skin": "Tonalità della pelle",
     "hairColor": "Colore dei capelli",
-    "eyeColor": "Colore degli occhi",
-    "ownColor": "Colore personalizzato"
+    "eyeColor": "Colore degli occhi"
   },
   "planner": {
     "title": "Progetta la casa",

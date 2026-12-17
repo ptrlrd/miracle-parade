@@ -790,7 +790,7 @@ def _passport_owner(session: Session, user: User | None) -> PassportOwner:
     keys = [*(creator.neighbors if creator else [])][: PASSPORT_FRIENDS * 2]
     friends = _neighbor_cards(session, keys)[:PASSPORT_FRIENDS]
     chosen = _neighbor_cards(session, [favorite_key])[0:1] if favorite_key else []
-    portrait = chosen[0] if chosen else (friends[0] if friends else None)
+    portrait = friends[0] if friends else (chosen[0] if chosen else None)
     photo = photo_url(user)
     if not photo and portrait is None:
         return PassportOwner(**identity)
@@ -818,6 +818,24 @@ def set_show_uid(session: Session, user: User, show: bool) -> User:
     return user
 
 
+PASSPORT_SHAPES = ("wide", "tall")
+
+
+def set_passport_shape(session: Session, user: User, shape: str) -> User:
+    if shape not in PASSPORT_SHAPES:
+        raise Invalid("Choose wide or tall.")
+    session.refresh(user, with_for_update=True)
+    user.passport_shape = shape
+    session.flush()
+    return user
+
+
+def shown_shape(session: Session, user: User | None) -> str:
+    if user is None or _passport_owner(session, user).kind == "minimal":
+        return "wide"
+    return user.passport_shape
+
+
 def passport_token(session: Session, user: User) -> str:
     if not user.passport_token:
         session.refresh(user, with_for_update=True)
@@ -832,15 +850,18 @@ def passport_state(session: Session, user: User) -> dict[str, Any]:
         "photo": photo_url(user),
         "token": passport_token(session, user),
         "showUid": user.passport_show_uid,
+        "shape": shown_shape(session, user),
         "hasUid": bool(player_uid(user)),
         "kind": _passport_owner(session, user).kind,
     }
 
 
-def linked_passport_token(session: Session, owner_ref: str) -> str | None:
+def linked_passport(session: Session, owner_ref: str) -> dict[str, Any]:
     user_id = linked_account(session, owner_ref)
     user = session.get(User, user_id) if user_id else None
-    return passport_token(session, user) if user else None
+    if user is None:
+        return {"token": None, "shape": "wide"}
+    return {"token": passport_token(session, user), "shape": shown_shape(session, user)}
 
 
 PHOTO_PREFIX = "passport"

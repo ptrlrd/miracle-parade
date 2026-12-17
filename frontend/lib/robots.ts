@@ -4,10 +4,47 @@ const PRIVATE_PATHS = ["/api/", "/account", "/contribute", "/dev/", "/tools/ques
 
 export const PARAMETER_PATHS = "/*?";
 export const PARAMETER_EXCEPTIONS = ["/og/"];
+export const SHARE_PICTURE_PATH = "/og/";
+
+export const SHARE_PICTURE_CRAWLERS_TO_KEEP_OUT = [
+  "PerplexityBot",
+  "Perplexity-User",
+  "Reflectionbot",
+  "GPTBot",
+  "OAI-SearchBot",
+  "ChatGPT-User",
+  "CCBot",
+  "Bytespider",
+  "Amazonbot",
+  "Meta-ExternalAgent",
+  "SemrushBot",
+  "AhrefsBot",
+  "MJ12bot",
+  "DotBot",
+  "PetalBot",
+  "DataForSeoBot",
+];
 
 export function disallowedPaths(): string[] {
   const prefixes = ["", ...LOCALES.filter((locale) => locale !== DEFAULT_LOCALE).map((locale) => `/${locale}`)];
   return prefixes.flatMap((prefix) =>
     PRIVATE_PATHS.filter((path) => !(prefix && path === "/api/")).map((path) => `${prefix}${path}`),
   );
+}
+
+type RobotsGroup = { userAgent: string | string[]; allow?: string[]; disallow: string[] };
+
+export function robotsRules(): [RobotsGroup, RobotsGroup] {
+  const disallow = [...disallowedPaths(), PARAMETER_PATHS];
+  return [
+    {
+      userAgent: "*",
+      allow: ["/", ...PARAMETER_EXCEPTIONS],
+      disallow,
+    },
+    {
+      userAgent: SHARE_PICTURE_CRAWLERS_TO_KEEP_OUT,
+      disallow: [...disallow, SHARE_PICTURE_PATH],
+    },
+  ];
 }

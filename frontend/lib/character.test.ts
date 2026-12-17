@@ -13,6 +13,7 @@ import {
   hiddenMeshes,
   idsFromPicks,
   isOptional,
+  isPackedStudioLink,
   knownPicks,
   linkHasUnknownParts,
   lookHref,
@@ -366,7 +367,18 @@ describe("checking a shared link", () => {
   it("accepts a link made from known pieces, colors and a pose", () => {
     expect(linkHasUnknownParts(manifest, "?wear=11.60&pose=wave&full=1")).toBe(false);
     expect(linkHasUnknownParts(manifest, "")).toBe(false);
+    expect(linkHasUnknownParts(manifest, "?")).toBe(false);
+    expect(linkHasUnknownParts(manifest, "?from=account")).toBe(false);
+    expect(isPackedStudioLink("")).toBe(false);
+    expect(isPackedStudioLink("?")).toBe(false);
+    expect(isPackedStudioLink("?from=account")).toBe(false);
+    expect(studioLinkParams(manifest, "").present).toBe(false);
+    expect(studioLinkParams(manifest, "?")).toEqual(studioLinkParams(manifest, ""));
+    expect(studioLinkParams(manifest, "?from=account")).toEqual(studioLinkParams(manifest, ""));
     expect(linkHasUnknownParts(manifest, "?eye=0")).toBe(false);
+    expect(linkHasUnknownParts(manifest, "?wear=11.60&from=creator%3Apeter_1")).toBe(false);
+    expect(linkHasUnknownParts(manifest, "?from=set%3Asweet-dreams")).toBe(false);
+    expect(linkHasUnknownParts(manifest, "?wear=11.60&from=anything-at-all")).toBe(false);
   });
 
   it("notices pieces, colors and poses the studio does not know", () => {
@@ -374,6 +386,7 @@ describe("checking a shared link", () => {
     expect(linkHasUnknownParts(manifest, "?wear=abc")).toBe(true);
     expect(linkHasUnknownParts(manifest, "?skin=nope")).toBe(true);
     expect(linkHasUnknownParts(manifest, "?pose=Not%20A%20Pose")).toBe(true);
+    expect(linkHasUnknownParts(manifest, "?wear=99999999&from=creator%3Apeter_1")).toBe(true);
   });
 });
 

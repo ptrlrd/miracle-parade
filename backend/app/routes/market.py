@@ -5,7 +5,7 @@ from datetime import UTC, datetime
 from typing import Any, Literal
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Path, Query, Request
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
@@ -13,10 +13,12 @@ from app.db import get_session
 from app.deps import (
     Principal,
     check_csrf,
+    client_address,
     get_principal,
     read_limiter,
     require_actor,
     require_principal,
+    require_same_site_json,
     require_writer_request,
     write_limiter,
 )
@@ -72,7 +74,14 @@ class ReportIn(StrictModel):
 
 
 class PassportIn(StrictModel):
-    show_uid: bool = Field(alias="showUid")
+    show_uid: bool | None = Field(None, alias="showUid")
+    shape: Literal["wide", "tall"] | None = None
+
+    @model_validator(mode="after")
+    def _needs_a_field(self) -> "PassportIn":
+        if self.show_uid is None and self.shape is None:
+            raise ValueError("Send showUid or shape.")
+        return self
 
 
 class PhotoIn(StrictModel):
@@ -83,9 +92,7 @@ class OwnerIn(StrictModel):
     owner_ref: str | None = Field(None, alias="ownerRef", pattern=OWNER_REF)
 
 
-def _caller(request: Request) -> str:
-    peer = request.client.host if request.client else "?"
-    return request.headers.get("x-real-ip") or peer
+_caller = client_address
 
 
 def _limit_reads(request: Request) -> None:
@@ -287,6 +294,7 @@ def scan(
     else:
         if body.owner_ref is not None:
             raise Forbidden("Only API keys send an ownerRef.")
+        require_same_site_json(request)
         caller = _caller(request)
         write_limiter.check(
             f"market-scan:{caller}", market.SCANS_PER_WINDOW, window=market.SCAN_WINDOW_SECONDS
@@ -304,7 +312,7 @@ def scan(
     "/passport",
     description="The signed-in member's passport settings: the public URL of the passport photo "
     "(empty when there is none), the opaque passport token that addresses their passport "
-    "image, and whether their UID is shown on it.",
+    "image, whether their UID is shown on it, and whether the image is wide or tall.",
 )
 def passport_state(
     request: Request,
@@ -318,7 +326,8 @@ def passport_state(
 @router.post(
     "/passport",
     description="Choose whether every passport of the signed-in member shows the UID from their "
-    "player profile. Off by default; only the member can turn it on.",
+    "player profile (off by default; only the member can turn it on) and, with shape, whether "
+    "their passport image is wide or tall. Either field may be left out to keep it.",
 )
 def passport(
     body: PassportIn,
@@ -329,15 +338,19 @@ def passport(
     if principal.actor.is_bot:
         raise Forbidden("Only a signed-in member sets this.")
     _limit_account_saves(request, principal)
-    user = market.set_show_uid(db, principal.user, body.show_uid)
+    user = principal.user
+    if body.show_uid is not None:
+        user = market.set_show_uid(db, user, body.show_uid)
+    if body.shape is not None:
+        user = market.set_passport_shape(db, user, body.shape)
     return market.passport_state(db, user)
 
 
 @router.get(
     "/passport/linked",
     description="The passport token of the site account linked to a Discord user, for building "
-    "the address of their passport image. Only API keys with the market:write scope may ask; "
-    "the token is null when the person has no account.",
+    "the address of their passport image, with the shape (wide or tall) they chose. Only API keys "
+    "with the market:write scope may ask; the token is null when the person has no account.",
 )
 def linked_passport(
     owner_ref: str = Query(alias="ownerRef", pattern=OWNER_REF),
@@ -348,7 +361,7 @@ def linked_passport(
     read_limiter.check(
         f"market-passport:{principal.actor.user_id}", market.PASSPORT_LOOKUPS_PER_MINUTE
     )
-    return {"token": market.linked_passport_token(db, owner_ref)}
+    return market.linked_passport(db, owner_ref)
 
 
 @router.get(

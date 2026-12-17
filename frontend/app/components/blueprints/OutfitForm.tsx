@@ -33,6 +33,7 @@ import {
   type OwnBlueprint,
 } from "@/lib/blueprints";
 import { STUDIO_PATH } from "@/lib/character";
+import { withReturn } from "@/lib/studio-return";
 import { cn } from "@/lib/cn";
 import { ApiError, editorApi, signInHref } from "@/lib/editor-api";
 import { textLength, tidyText } from "@/lib/friend-card";
@@ -272,7 +273,7 @@ function OutfitForm({
   const [savedId, setSavedId] = useState<string | null>(existing?.id ?? null);
   const [busy, setBusy] = useState<"saving" | "uploading" | null>(null);
   const [notice, setNotice] = useState<FormNotice | null>(null);
-  const [asCharacter, setAsCharacter] = useState(true);
+  const [asCharacter, setAsCharacter] = useState(false);
   const [posted, setPosted] = useState<Posted | null>(null);
   const manifestSource = useCharacterManifest(asCharacter);
   const manifest = manifestSource.status === "ready" ? manifestSource.manifest : null;
@@ -423,7 +424,7 @@ function OutfitForm({
               {t("viewPost")}
             </Link>
           )}
-          <Link href={STUDIO_PATH} className={buttonClasses({ variant: "secondary" })}>
+          <Link href={withReturn(STUDIO_PATH, "post")} className={buttonClasses({ variant: "secondary" })}>
             {t("openStudio")}
           </Link>
           <Button type="button" variant="quiet" onClick={() => setPosted(null)}>
@@ -479,7 +480,7 @@ function OutfitForm({
         </label>
         {look.trim() && !lookCode && <p className="text-fine font-bold text-danger">{t("errors.look")}</p>}
         <LookCard code={lookCode} />
-        <Link href={STUDIO_PATH} className="link self-start text-fine font-bold">
+        <Link href={STUDIO_PATH} target="_blank" rel="noopener" className="link self-start text-fine font-bold">
           {t("makeLook")}
         </Link>
       </div>
