@@ -797,6 +797,8 @@ export const editorApi = {
     call<{ profile: CreatorProfile }>("POST", "/api/editor/blueprints/me", body),
   saveWearing: (pieces: readonly string[]) =>
     call<{ profile: CreatorProfile }>("POST", "/api/editor/blueprints/me/wearing", { pieces }),
+  saveNeighbors: (neighbors: readonly string[]) =>
+    call<{ profile: CreatorProfile }>("POST", "/api/editor/blueprints/me/neighbors", { neighbors }),
   creatorPage: (handle: string) => call<CreatorPage>("GET", `/api/editor/blueprints/creators/${enc(handle)}`),
   followCreator: (handle: string, following: boolean) =>
     call<{ following: boolean; followers: number }>("POST", `/api/editor/blueprints/creators/${enc(handle)}/follow`, {

@@ -1,13 +1,16 @@
 import logging
 import re
+import secrets
 import uuid
 from datetime import UTC, datetime
 from typing import Any
 
 from sqlalchemy import delete, func, select, update
 from sqlalchemy.dialects.postgresql import insert
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from app import plaintext
 from app.models import (
     Blueprint,
     BlueprintCollection,
@@ -140,6 +143,106 @@ def _home_level(value: Any) -> int | None:
 def set_wearing(session: Session, actor: Actor, pieces: Any) -> dict[str, Any]:
     creator = _require_profile(session, actor)
     creator.wearing = _public_refs(session, pieces, "clothing", WEARING_MAX, "clothing")
+    session.flush()
+    return profile_payload(creator)
+
+
+def checked_neighbors(session: Session, neighbors: Any) -> list[str]:
+    return _public_refs(session, neighbors, "neighbor", NEIGHBORS_MAX, "neighbors")
+
+
+NEEDS_IN_GAME_NAME = "no-in-game-name"
+GENERATED_HANDLE_PREFIX = "player"
+HANDLE_MAX = 20
+SUFFIX_LIMIT = 1000
+STEM_MAX = HANDLE_MAX - len(str(SUFFIX_LIMIT - 1))
+HANDLE_ATTEMPTS = 5
+
+
+class NeedsInGameName(Invalid):
+    reason = NEEDS_IN_GAME_NAME
+
+
+def _handle_stem(name: str) -> str:
+    stem = re.sub(r"[^a-z0-9_-]", "", name.lower()).lstrip("_-")[:STEM_MAX].strip("_-")
+    return stem if len(stem) >= 3 and stem not in RESERVED_HANDLES else ""
+
+
+def _free_handle(session: Session, name: str, avoid: set[str]) -> str:
+    def taken(handle: str) -> bool:
+        return (
+            handle in RESERVED_HANDLES
+            or handle in avoid
+            or session.scalar(
+                select(BlueprintCreator.user_id).where(BlueprintCreator.handle == handle)
+            )
+            is not None
+        )
+
+    stem = _handle_stem(name)
+    if stem and not taken(stem):
+        return stem
+    for number in range(2, SUFFIX_LIMIT) if stem else ():
+        candidate = f"{stem}{number}"
+        if not taken(candidate):
+            return candidate
+    while True:
+        candidate = f"{GENERATED_HANDLE_PREFIX}{secrets.randbelow(900000) + 100000}"
+        if not taken(candidate):
+            return candidate
+
+
+def _fitted(value: Any, limit: int, label: str) -> str:
+    text = plaintext.tidy(value if isinstance(value, str) else "")[:limit].rstrip()
+    try:
+        return clean_text(text, limit, label)
+    except Invalid:
+        return ""
+
+
+def creator_from_game_profile(session: Session, actor: Actor) -> BlueprintCreator:
+    _person(actor)
+    creator = session.get(BlueprintCreator, actor.user_id)
+    if creator is not None:
+        return creator
+    user = session.get(User, actor.user_id)
+    saved = ((user.planet if user else None) or {}).get("player")
+    saved = saved if isinstance(saved, dict) else {}
+    name = _fitted(saved.get("name"), NAME_MAX, "name")
+    if not name:
+        raise NeedsInGameName("Save your in-game name first, then pick your best friends.")
+    planet = _fitted(((user.planet if user else None) or {}).get("name"), PLANET_MAX, "planet name")
+    server = saved.get("server") or ""
+    tried: set[str] = set()
+    for _ in range(HANDLE_ATTEMPTS):
+        handle = _free_handle(session, name, tried)
+        creator = BlueprintCreator(
+            user_id=actor.user_id,
+            handle=handle,
+            name=name,
+            bio="",
+            wearing=[],
+            server=server if server in SERVERS else "",
+            planet_name=planet,
+            neighbors=[],
+        )
+        try:
+            with session.begin_nested():
+                session.add(creator)
+                session.flush()
+        except IntegrityError:
+            if (existing := session.get(BlueprintCreator, actor.user_id)) is not None:
+                return existing
+            tried.add(handle)
+            continue
+        return creator
+    raise Invalid("That name is busy right now. Try again in a moment.")
+
+
+def set_neighbors(session: Session, actor: Actor, neighbors: Any) -> dict[str, Any]:
+    refs = checked_neighbors(session, neighbors)
+    creator = creator_from_game_profile(session, actor)
+    creator.neighbors = refs
     session.flush()
     return profile_payload(creator)
 

@@ -53,6 +53,7 @@ import type { Locale } from "@/i18n/locales";
 import type { PlayerProfile } from "@/lib/player-profile";
 import { Link, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
+import { FRIEND_NAME_MAX } from "@/lib/friend-card";
 import { SERVERS, isServer, type GameServer } from "@/lib/daily-reset";
 import {
   ApiError,
@@ -189,7 +190,7 @@ function draftOf(
   return {
     starCode: memory.starCode || player.starCode || friend?.starCode || "",
     server: memory.server || player.server || friend?.server || server,
-    name: memory.name || friend?.name || "",
+    name: memory.name || friend?.name || player.name.slice(0, FRIEND_NAME_MAX),
     prices: {},
     goods: [],
     goodPrices: {},

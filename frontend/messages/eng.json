@@ -204,7 +204,7 @@
       "serverNone": "Not set",
       "starCode": "Star Code",
       "starCodeHint": "Starts with USA, EUR, ASIA or THM, then 6 to 10 letters or digits, like USA-1234567908.",
-      "neighbor": "Favorite neighbor",
+      "neighbor": "Portrait neighbor (big picture on your passport)",
       "neighborNone": "None",
       "save": "Save",
       "saved": "Saved."
@@ -3303,7 +3303,15 @@
       "passport": {
         "title": "Your passport",
         "lead": "Your Planet Passport is made from the details above: your player name, Star Code and favorite neighbor, plus an optional photo of your 3D character. It updates when you edit them, and it shows your prices while you have a listing on the Market.",
-        "market": "Post on the Market"
+        "market": "Post on the Market",
+        "friends": {
+          "title": "Best friends (up to 3 neighbors)",
+          "hint": "These are the small portraits in the Best friends row. They are the same Closest Neighbors as on your MiniCorner profile, so changing them here changes them there.",
+          "find": "Find a best friend",
+          "needName": "Save your in-game name in the form above to pick best friends. Your MiniCorner profile is made from it.",
+          "saving": "Saving...",
+          "failed": "Could not save your best friends. Try again."
+        }
       }
     },
     "report": {

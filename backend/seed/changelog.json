@@ -6,9 +6,23 @@
       {
         "date": "2026-12-17",
         "title": {
+          "eng": "Your MiniCorner profile now starts from your in-game profile, so you no longer type your name, planet or server twice"
+        },
+        "href": "/account"
+      },
+      {
+        "date": "2026-12-17",
+        "title": {
+          "eng": "You can now pick up to three best friends for your Planet Passport right on your account page"
+        },
+        "href": "/account"
+      },
+      {
+        "date": "2026-12-17",
+        "title": {
           "eng": "Star Codes now need their region prefix (USA, EUR, ASIA or THM), so a UID typed by mistake is caught before it is posted"
         },
-        "href": "/friends"
+        "href": "/tools/friend-board"
       },
       {
         "date": "2026-12-17",

@@ -17,6 +17,26 @@ export function isPlayTime(value: unknown): value is PlayTime {
   return (PLAY_TIMES as readonly unknown[]).includes(value);
 }
 
+export interface ProfileSeed {
+  name: string;
+  server: string;
+  planetName: string;
+  neighbors: string[];
+}
+
+export function profileSeed(
+  player: { name: string; server: string; neighbor: string },
+  planetName: string,
+  nameMax: number,
+): ProfileSeed {
+  return {
+    name: player.name.slice(0, nameMax),
+    server: player.server,
+    planetName: planetName.trim().slice(0, PLANET_NAME_MAX),
+    neighbors: player.neighbor ? [player.neighbor] : [],
+  };
+}
+
 export function toggled<T>(list: readonly T[], value: T, max: number): T[] {
   if (list.includes(value)) return list.filter((each) => each !== value);
   return list.length >= max ? [...list] : [...list, value];
