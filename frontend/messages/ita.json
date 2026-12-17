@@ -2869,8 +2869,8 @@
     },
     "own": {
       "title": "Il tuo annuncio",
-      "cropsExpired": "I prezzi del Mercato giornaliero sono cambiati da quando hai pubblicato. Aggiorna il tuo annuncio per mostrarli di nuovo.",
-      "shopExpired": "Il Negozio di Glenn si è rifornito da quando hai pubblicato. Aggiorna il tuo annuncio con gli oggetti di oggi.",
+      "cropsExpired": "I prezzi del Mercato giornaliero sono cambiati da quando hai pubblicato.",
+      "shopExpired": "Il Negozio di Glenn si è rifornito da quando hai pubblicato.",
       "remove": "Rimuovi il mio annuncio",
       "hidden": "Il tuo annuncio è nascosto mentre un moderatore esamina le segnalazioni."
     },

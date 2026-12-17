@@ -16,6 +16,7 @@ import { useAccount } from "@/app/components/account/account-store";
 import { Notice } from "@/app/components/contribute/shared";
 import { setServer, useServer } from "@/app/components/server/server-store";
 import { useAddressState } from "@/app/components/tools/calculator-parts";
+import { MarketShareCard } from "@/app/components/tools/MarketShareCard";
 import { MarketItemSheet } from "@/app/components/tools/MarketItemSheet";
 import { MarketListSheet } from "@/app/components/tools/MarketListSheet";
 import {
@@ -61,6 +62,8 @@ import {
   type OwnMarketListing,
   signInHref,
 } from "@/lib/editor-api";
+import { passportStamp } from "@/lib/passport-stamp";
+import { marketCardPath } from "@/lib/share-card/market";
 import { entityHref } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
 import {
@@ -578,8 +581,8 @@ export function MarketBoard({
     }
   }
 
-  async function removeOwn() {
-    if (ownerKey === null) return;
+  async function removeOwn(): Promise<string | null> {
+    if (ownerKey === null) return fb("errors.failed");
     setBusy(true);
     try {
       await editorApi.deleteMarketListing(token);
@@ -587,8 +590,9 @@ export function MarketBoard({
       setNotice({ tone: "done", text: t("share.deleted") });
       closeList();
       reload();
+      return null;
     } catch (error) {
-      setNotice({ tone: "error", text: saveErrorText(error) });
+      return saveErrorText(error);
     } finally {
       setBusy(false);
     }
@@ -653,6 +657,31 @@ export function MarketBoard({
     </div>
   );
 
+  const share =
+    !userId && mine?.listing && !mine.listing.hidden ? (
+      <details className="group/share mt-3 border-t-2 border-line pt-1">
+        <summary className="link flex min-h-11 cursor-pointer list-none items-center gap-1 text-small font-bold [&::-webkit-details-marker]:hidden">
+          {t("own.share")}
+          <ChevronRight
+            aria-hidden
+            className="size-3.5 transition-transform duration-150 group-open/share:rotate-90"
+            strokeWidth={3}
+          />
+        </summary>
+        <div className="pt-2">
+          <MarketShareCard
+            heading={false}
+            name={mine.listing.id}
+            cardPath={(format) => marketCardPath(mine.listing!.id, format)}
+            stamp={passportStamp([mine.listing.savedAt])}
+            kind={mine.listing.kind}
+            photo={mine.listing.photo}
+            onPhotoChange={() => undefined}
+            uid={null}
+          />
+        </div>
+      </details>
+    ) : null;
   const empty = data !== null && (view === "crops" ? data.crops.length : data.shop.length) === 0;
 
   return (
@@ -695,7 +724,7 @@ export function MarketBoard({
 
       {notice && <Notice tone={notice.tone}>{notice.text}</Notice>}
       {mine?.listing && (
-        <p role="status" className="-mt-1 text-fine leading-relaxed text-muted sm:-mt-2">
+        <p className="-mt-1 text-fine leading-relaxed text-muted sm:-mt-2">
           {t("own.title")} <b className="font-display text-small tracking-wide text-ink tabular-nums">{mine.listing.starCode}</b>
           {isServer(mine.listing.server) && <> · {serverName(mine.listing.server)}</>} · {age(mine.listing.savedAt)}
           {mine.listing.cropsExpired && (
@@ -919,6 +948,7 @@ export function MarketBoard({
           onSubmit={saveListing}
           onRemove={mine?.listing ? removeOwn : null}
           removing={busy}
+          share={share}
           onClose={closeList}
         />
       )}

@@ -3188,7 +3188,9 @@
       "cropsExpired": "Greenmarket prices have changed since you posted.",
       "shopExpired": "Glenn's Goods has restocked since you posted.",
       "remove": "Remove my listing",
-      "hidden": "Your listing is hidden while a moderator reviews reports on it."
+      "hidden": "Your listing is hidden while a moderator reviews reports on it.",
+      "removing": "Removing your listing...",
+      "share": "Share picture of my listing"
     },
     "board": {
       "title": "Today's market",

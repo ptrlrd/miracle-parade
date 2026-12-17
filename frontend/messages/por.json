@@ -2869,8 +2869,8 @@
     },
     "own": {
       "title": "Seu anúncio",
-      "cropsExpired": "Os preços da Feira Verde mudaram desde que você publicou. Atualize seu anúncio para que voltem a aparecer.",
-      "shopExpired": "A Loja do Glenn foi reabastecida desde que você publicou. Atualize seu anúncio com os itens de hoje.",
+      "cropsExpired": "Os preços da Feira Verde mudaram desde que você publicou.",
+      "shopExpired": "A Loja do Glenn foi reabastecida desde que você publicou.",
       "remove": "Remover meu anúncio",
       "hidden": "Seu anúncio está oculto enquanto um moderador analisa as denúncias."
     },

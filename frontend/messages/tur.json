@@ -2869,8 +2869,8 @@
     },
     "own": {
       "title": "İlanın",
-      "cropsExpired": "Sen paylaştıktan sonra Organik Pazar fiyatları değişti. Yeniden görünmeleri için ilanını güncelle.",
-      "shopExpired": "Sen paylaştıktan sonra Glenn'in Dükkanı'nın stoğu yenilendi. Bugünün eşyalarını göstermek için ilanını güncelle.",
+      "cropsExpired": "Sen paylaştıktan sonra Organik Pazar fiyatları değişti.",
+      "shopExpired": "Sen paylaştıktan sonra Glenn'in Dükkanı'nın stoğu yenilendi.",
       "remove": "İlanımı kaldır",
       "hidden": "Bir moderatör bildirimleri incelerken ilanın gizlendi."
     },

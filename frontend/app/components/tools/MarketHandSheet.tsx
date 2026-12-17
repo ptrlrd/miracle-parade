@@ -1,7 +1,7 @@
 "use client";
 
 import { StarCodeInput } from "@/app/components/ui/StarCodeInput";
-import { useId, useMemo, useState, type FormEvent } from "react";
+import { useId, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { Minus, Plus, X } from "lucide-react";
@@ -56,6 +56,7 @@ export function MarketHandSheet({
   onSubmit,
   onRemove,
   removing,
+  share,
   onClose,
 }: {
   catalog: MarketCatalog;
@@ -65,8 +66,9 @@ export function MarketHandSheet({
   recent: readonly string[];
   now: number | null;
   onSubmit: (listing: MarketListingFields) => Promise<string | null>;
-  onRemove: (() => Promise<void>) | null;
+  onRemove: (() => Promise<string | null>) | null;
   removing: boolean;
+  share: ReactNode;
   onClose: () => void;
 }) {
   const t = useTranslations("marketBoard.share");
@@ -172,6 +174,7 @@ export function MarketHandSheet({
 
   async function submit(event: FormEvent) {
     event.preventDefault();
+    if (removing) return;
     if (step < STEPS.length - 1) {
       next();
       return;
@@ -604,6 +607,7 @@ export function MarketHandSheet({
               )}
             </div>
           )}
+          {updating && step === 0 && share}
         </div>
 
         <footer className="flex flex-none flex-col gap-2 border-t-2 border-line bg-sheet px-3.5 pt-3 pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:rounded-b-[1.5rem] sm:px-5 sm:pb-5">
@@ -624,14 +628,14 @@ export function MarketHandSheet({
             </Button>
             <Button
               type="submit"
-              disabled={busy || !ready || pending !== null}
+              disabled={busy || removing || !ready || pending !== null}
               aria-describedby={pending ? `${uid}-pending` : undefined}
               className="min-h-12 flex-1"
             >
               {busy ? fb("saving") : last ? (updating ? t("update") : t("post")) : f("next")}
             </Button>
           </div>
-          {updating && step === 0 && <RemoveListing onRemove={onRemove} disabled={busy || removing} />}
+          {updating && step === 0 && <RemoveListing onRemove={onRemove} removing={removing} saving={busy} />}
         </footer>
       </form>
     </Modal>

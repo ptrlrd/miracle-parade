@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { MarketHandSheet } from "@/app/components/tools/MarketHandSheet";
 import { MarketPictureSheet } from "@/app/components/tools/MarketPictureSheet";
 import type { MarketCatalog, MarketDraft, MarketListingFields } from "@/lib/market-board";
@@ -15,6 +15,7 @@ export function MarketListSheet({
   onSubmit,
   onRemove,
   removing,
+  share,
   onClose,
 }: {
   catalog: MarketCatalog;
@@ -24,8 +25,9 @@ export function MarketListSheet({
   recent: readonly string[];
   now: number | null;
   onSubmit: (listing: MarketListingFields) => Promise<string | null>;
-  onRemove: (() => Promise<void>) | null;
+  onRemove: (() => Promise<string | null>) | null;
   removing: boolean;
+  share: ReactNode;
   onClose: () => void;
 }) {
   const [byHand, setByHand] = useState<MarketDraft | null>(null);
@@ -41,6 +43,7 @@ export function MarketListSheet({
         onSubmit={onSubmit}
         onRemove={onRemove}
         removing={removing}
+        share={share}
         onClose={onClose}
       />
     );
@@ -55,6 +58,7 @@ export function MarketListSheet({
       onSubmit={onSubmit}
       onRemove={onRemove}
       removing={removing}
+      share={share}
       onByHand={setByHand}
       onClose={onClose}
     />

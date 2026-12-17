@@ -2869,8 +2869,8 @@
     },
     "own": {
       "title": "Tin đăng của bạn",
-      "cropsExpired": "Giá Chợ Xanh đã thay đổi kể từ khi bạn đăng. Hãy cập nhật tin đăng để hiển thị lại.",
-      "shopExpired": "Tiệm Của Glenn đã đổi hàng kể từ khi bạn đăng. Hãy cập nhật tin đăng để hiển thị hàng hôm nay.",
+      "cropsExpired": "Giá Chợ Xanh đã thay đổi kể từ khi bạn đăng.",
+      "shopExpired": "Tiệm Của Glenn đã đổi hàng kể từ khi bạn đăng.",
       "remove": "Gỡ tin của tôi",
       "hidden": "Tin đăng của bạn đang bị ẩn trong khi người kiểm duyệt xem xét các báo cáo."
     },

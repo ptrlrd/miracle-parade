@@ -2869,8 +2869,8 @@
     },
     "own": {
       "title": "Postinganmu",
-      "cropsExpired": "Harga Greenmarket sudah berubah sejak kamu memposting. Perbarui postinganmu agar tampil lagi.",
-      "shopExpired": "Glenn's Goods sudah berganti stok sejak kamu memposting. Perbarui postinganmu untuk menampilkan barang hari ini.",
+      "cropsExpired": "Harga Greenmarket sudah berubah sejak kamu memposting.",
+      "shopExpired": "Glenn's Goods sudah berganti stok sejak kamu memposting.",
       "remove": "Hapus postinganku",
       "hidden": "Postinganmu disembunyikan selama moderator meninjau laporan."
     },

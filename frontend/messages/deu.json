@@ -2869,8 +2869,8 @@
     },
     "own": {
       "title": "Dein Eintrag",
-      "cropsExpired": "Die Bauernmarkt-Preise haben sich seit deinem Post geändert. Aktualisiere deinen Eintrag, damit sie wieder erscheinen.",
-      "shopExpired": "Glenns Glänzende Güter hat seit deinem Post neue Ware bekommen. Aktualisiere deinen Eintrag mit den Artikeln von heute.",
+      "cropsExpired": "Die Bauernmarkt-Preise haben sich seit deinem Post geändert.",
+      "shopExpired": "Glenns Glänzende Güter hat seit deinem Post neue Ware bekommen.",
       "remove": "Meinen Eintrag entfernen",
       "hidden": "Dein Eintrag ist ausgeblendet, bis ein Moderator die Meldungen geprüft hat."
     },

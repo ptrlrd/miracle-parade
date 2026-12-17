@@ -2869,8 +2869,8 @@
     },
     "own": {
       "title": "Tu anuncio",
-      "cropsExpired": "Los precios del mercado verde han cambiado desde que publicaste. Actualiza tu anuncio para que vuelvan a mostrarse.",
-      "shopExpired": "La tiendecita de Glenn se ha reabastecido desde que publicaste. Actualiza tu anuncio con los artículos de hoy.",
+      "cropsExpired": "Los precios del mercado verde han cambiado desde que publicaste.",
+      "shopExpired": "La tiendecita de Glenn se ha reabastecido desde que publicaste.",
       "remove": "Quitar mi anuncio",
       "hidden": "Tu anuncio está oculto mientras un moderador revisa las denuncias."
     },
