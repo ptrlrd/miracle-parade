@@ -835,6 +835,12 @@ export const editorApi = {
       "/api/editor/blueprints/scan",
       { data, locale, kind },
     ),
+  scanOutfit: (data: string, locale: string) =>
+    call<{ screen: "list" | "scene"; pieces: { ref: string; qty: number; sure: boolean }[]; unmatched: string[] }>(
+      "POST",
+      "/api/editor/studio/scan",
+      { data, locale },
+    ),
   arrangeBlueprintImages: (id: string, order: number[]) =>
     call<{ blueprint: OwnBlueprint }>("POST", `/api/editor/blueprints/${enc(id)}/images`, { order }),
   blueprintsUsing: (ref: string) =>

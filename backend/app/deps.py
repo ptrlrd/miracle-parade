@@ -44,6 +44,11 @@ def get_principal(request: Request, db: Session = Depends(get_session)) -> Princ
     return Principal(user, Actor(user.id, user.role, is_bot=user.is_bot), row)
 
 
+def client_address(request: Request) -> str:
+    peer = request.client.host if request.client else "?"
+    return request.headers.get("x-real-ip") or peer
+
+
 def require_principal(principal: Principal | None = Depends(get_principal)) -> Principal:
     if principal is None:
         raise HTTPException(401, "Sign in first.")

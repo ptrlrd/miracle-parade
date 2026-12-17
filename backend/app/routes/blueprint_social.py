@@ -98,6 +98,14 @@ class ScanIn(BaseModel):
     kind: Literal["blueprint", "outfit"] = "blueprint"
 
 
+def picture_bytes(data: str) -> bytes:
+    payload = data.split(",", 1)[1] if data.startswith("data:") else data
+    try:
+        return base64.b64decode(payload, validate=True)
+    except (binascii.Error, ValueError) as wrong:
+        raise Invalid("The picture could not be read.") from wrong
+
+
 @router.post("/scan")
 def scan(
     body: ScanIn,
@@ -106,11 +114,7 @@ def scan(
 ) -> dict[str, Any]:
     write_limiter.check(f"blueprint-scan:{actor.user_id}", 5)
     write_limiter.check(f"blueprint-scan-hour:{actor.user_id}", 30, window=3600)
-    data = body.data.split(",", 1)[1] if body.data.startswith("data:") else body.data
-    try:
-        raw = base64.b64decode(data, validate=True)
-    except (binascii.Error, ValueError) as wrong:
-        raise Invalid("The picture could not be read.") from wrong
+    raw = picture_bytes(body.data)
     locale = body.locale if body.locale in LOCALES else "eng"
     try:
         return blueprint_scan.scan(db, actor, raw, locale, body.kind)

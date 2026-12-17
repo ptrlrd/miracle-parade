@@ -13,6 +13,7 @@ from app.db import get_session
 from app.deps import (
     Principal,
     check_csrf,
+    client_address,
     get_principal,
     read_limiter,
     require_actor,
@@ -83,9 +84,7 @@ class OwnerIn(StrictModel):
     owner_ref: str | None = Field(None, alias="ownerRef", pattern=OWNER_REF)
 
 
-def _caller(request: Request) -> str:
-    peer = request.client.host if request.client else "?"
-    return request.headers.get("x-real-ip") or peer
+_caller = client_address
 
 
 def _limit_reads(request: Request) -> None:

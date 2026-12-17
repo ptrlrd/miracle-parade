@@ -17,10 +17,10 @@ import { checkedRefs, piecesToWear, scanRows, type ScanRow } from "@/lib/studio-
 import { StudioDialog } from "./StudioDialog";
 import { useStudio, useStudioNames } from "./studio-context";
 
-function failureKey(failure: unknown): "off" | "slow" | "unreadable" | "failed" {
+function failureKey(failure: unknown, signedIn: boolean): "off" | "slow" | "slowVisitor" | "unreadable" | "failed" {
   if (!(failure instanceof ApiError)) return "failed";
   if (failure.status === 503) return "off";
-  if (failure.status === 429) return "slow";
+  if (failure.status === 429) return signedIn ? "slow" : "slowVisitor";
   if (failure.status === 422) return "unreadable";
   return "failed";
 }
@@ -38,10 +38,9 @@ export default function ScanLookDialog({ onClose }: { onClose: () => void }) {
   const [rows, setRows] = useState<ScanRow[] | null>(null);
   const [unmatched, setUnmatched] = useState<string[]>([]);
   const [checked, setChecked] = useState<Set<string>>(new Set());
-  const signedIn = account.status === "signedIn";
 
   async function scan(file: File | undefined) {
-    if (!file || busy || !signedIn) return;
+    if (!file || busy) return;
     setError(null);
     setRows(null);
     if (!file.type.startsWith("image/")) {
@@ -55,13 +54,13 @@ export default function ScanLookDialog({ onClose }: { onClose: () => void }) {
         setError(t(shrunk.problem));
         return;
       }
-      const found = await editorApi.scanBlueprint(shrunk.data, locale, "outfit");
+      const found = await editorApi.scanOutfit(shrunk.data, locale);
       const next = scanRows(manifest, found.pieces);
       setRows(next);
       setUnmatched(found.unmatched);
       setChecked(checkedRefs(next));
     } catch (failure) {
-      setError(t(failureKey(failure)));
+      setError(t(failureKey(failure, account.status === "signedIn")));
     } finally {
       setBusy(false);
     }
@@ -97,13 +96,6 @@ export default function ScanLookDialog({ onClose }: { onClose: () => void }) {
         </p>
       ) : account.status === "unavailable" ? (
         <Notice tone="error">{t("off")}</Notice>
-      ) : account.status === "signedOut" ? (
-        <div className="flex flex-col items-start gap-3">
-          <p className="text-small text-muted">{t("signIn")}</p>
-          <a rel="nofollow" href={signInHref(pathname || "/tools/outfit-studio")} className={cn(buttonClasses(), "min-h-11")}>
-            {t("signInButton")}
-          </a>
-        </div>
       ) : (
         <div className="flex flex-col gap-3">
           <div
@@ -135,6 +127,13 @@ export default function ScanLookDialog({ onClose }: { onClose: () => void }) {
               />
             </label>
           </div>
+          {account.status === "signedOut" && (
+            <p className="text-fine text-muted">
+              <a rel="nofollow" href={signInHref(pathname || "/tools/outfit-studio")} className="font-bold underline">
+                {t("signInSave")}
+              </a>
+            </p>
+          )}
           {busy && (
             <p role="status" className="text-fine text-muted">
               {t("wait")}

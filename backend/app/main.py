@@ -23,6 +23,7 @@ from app.routes import (
     questions,
     records,
     studio_cards,
+    studio_scan,
     trades,
 )
 from app.services.editing import ServiceError
@@ -150,6 +151,7 @@ def create_app() -> FastAPI:
     app.include_router(codes.router, include_in_schema=False)
     app.include_router(posts.router, include_in_schema=False)
     app.include_router(blueprint_social.router, include_in_schema=False)
+    app.include_router(studio_scan.router, include_in_schema=False)
     app.include_router(blueprints.router, include_in_schema=False)
     app.include_router(records.router, include_in_schema=False)
     app.include_router(trades.router, include_in_schema=False)
