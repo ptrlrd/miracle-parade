@@ -176,6 +176,7 @@ async function call<T>(
   path: string,
   body?: unknown,
   extraHeaders: Record<string, string> = {},
+  signal?: AbortSignal,
 ): Promise<T> {
   const headers: Record<string, string> = { accept: "application/json", ...extraHeaders };
   if (method === "POST") {
@@ -188,6 +189,7 @@ async function call<T>(
     credentials: "same-origin",
     cache: "no-store",
     body: method === "POST" ? JSON.stringify(body ?? {}) : undefined,
+    signal,
   });
   if (!response.ok) {
     let message = "";
@@ -340,7 +342,45 @@ export interface SiteStats {
     languages: { lang: string; views: number }[];
     searches: { week: number; top: SearchTotal[]; empty: SearchTotal[] };
   };
+  scans: ScanReport;
   discordBot: BotReport | null;
+}
+
+export interface LookScanItem {
+  how: "name" | "icon" | "visual";
+  tab: string;
+  slot: string;
+  name: string;
+  label: string;
+  sure: boolean;
+  confidence: number;
+  refs: string[];
+  setPieces: string[] | null;
+}
+
+export interface LookScan {
+  id: string;
+  pictures: { kind: "dressUp" | "other" | "skipped"; tab: string | null; name: string | null }[];
+  items: LookScanItem[];
+  skin: number | null;
+  colors: { target: "hair" | "eyes"; hex: string }[];
+  unmatched: { tab: string; name: string }[];
+}
+
+export interface ScanReport {
+  today: number;
+  week: number;
+  month: number;
+  byDay: { date: string; count: number }[];
+  bySource: Record<string, number>;
+  pictures: { dressUp: number; ordinary: number };
+  slots: { name: number; icon: number; visual: number; nothing: number };
+  confidence: number | null;
+  applyRate: number | null;
+  correctionRate: number | null;
+  errors: number;
+  limited: number;
+  medianMs: number | null;
 }
 
 export interface BotReport {
@@ -838,12 +878,10 @@ export const editorApi = {
       "/api/editor/blueprints/scan",
       { data, locale, kind },
     ),
-  scanOutfit: (data: string, locale: string) =>
-    call<{ screen: "list" | "scene"; pieces: { ref: string; qty: number; sure: boolean }[]; unmatched: string[] }>(
-      "POST",
-      "/api/editor/studio/scan",
-      { data, locale },
-    ),
+  scanLook: (pictures: string[], locale: string, signal?: AbortSignal) =>
+    call<LookScan>("POST", "/api/editor/studio/scan", { pictures, locale }, {}, signal),
+  scanOutcome: (id: string, outcome: "applied" | "dismissed", changed: number) =>
+    call<void>("POST", "/api/editor/studio/scan/outcome", { id, outcome, changed }),
   arrangeBlueprintImages: (id: string, order: number[]) =>
     call<{ blueprint: OwnBlueprint }>("POST", `/api/editor/blueprints/${enc(id)}/images`, { order }),
   blueprintsUsing: (ref: string) =>

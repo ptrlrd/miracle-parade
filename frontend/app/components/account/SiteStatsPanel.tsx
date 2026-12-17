@@ -8,6 +8,11 @@ import { editorApi, type Role, type SearchTotal, type SiteStats } from "@/lib/ed
 import { AdminGrid, ChartPanel, ColumnChart, dayColumns, Figures, RankChart, type Rank } from "./AdminCharts";
 
 const ROLES: readonly Role[] = ["admin", "editor", "member"];
+const SOURCE_LABEL: Record<string, "srcDresser" | "srcOutfitPost" | "srcBlueprint"> = {
+  dresser: "srcDresser",
+  "outfit-post": "srcOutfitPost",
+  blueprint: "srcBlueprint",
+};
 
 export function SiteStatsPanel() {
   const t = useTranslations("account.admin");
@@ -35,6 +40,8 @@ export function SiteStatsPanel() {
   const stats = result?.stats;
   const shortDay = (date: string) =>
     format.dateTime(new Date(`${date}T00:00:00Z`), { month: "short", day: "numeric", timeZone: "UTC" });
+
+  const percent = (share: number | null) => (share === null ? t("noData") : `${Math.round(share * 100)}%`);
 
   const searchRanks = (rows: SearchTotal[]): Rank[] =>
     rows.map((row) => ({
@@ -76,7 +83,67 @@ export function SiteStatsPanel() {
               [t("activeThisWeek"), format.number(stats.accounts.activeThisWeek)],
             ]}
           />
+          <Figures
+            items={[
+              [t("scansToday"), format.number(stats.scans.today)],
+              [t("scansWeek"), format.number(stats.scans.week)],
+              [t("scansMonth"), format.number(stats.scans.month)],
+              [t("scanConfidence"), percent(stats.scans.confidence)],
+              [t("scanApply"), percent(stats.scans.applyRate)],
+              [t("scanCorrection"), percent(stats.scans.correctionRate)],
+            ]}
+          />
           <AdminGrid>
+            <ChartPanel title={t("scansByDay")}>
+              <ColumnChart
+                columns={dayColumns(
+                  stats.scans.byDay.map((row) => ({ date: row.date, value: row.count })),
+                  shortDay,
+                )}
+                summary={t("scansByDay")}
+                valueLabel={t("scansMonth")}
+                empty={t("noScans")}
+              />
+            </ChartPanel>
+            <ChartPanel title={t("scansBySource")}>
+              <RankChart
+                rows={Object.entries(stats.scans.bySource).map(([source, count]) => ({
+                  key: source,
+                  label: t(SOURCE_LABEL[source] ?? "srcBlueprint"),
+                  value: count,
+                }))}
+                empty={t("noScans")}
+              />
+            </ChartPanel>
+            <ChartPanel title={t("scanKinds")}>
+              <RankChart
+                rows={[
+                  { key: "dressUp", label: t("kindDressUp"), value: stats.scans.pictures.dressUp },
+                  { key: "ordinary", label: t("kindOrdinary"), value: stats.scans.pictures.ordinary },
+                ]}
+                empty={t("noScans")}
+              />
+            </ChartPanel>
+            <ChartPanel title={t("scanSlots")}>
+              <RankChart
+                rows={[
+                  { key: "name", label: t("slotName"), value: stats.scans.slots.name },
+                  { key: "icon", label: t("slotIcon"), value: stats.scans.slots.icon },
+                  { key: "visual", label: t("slotVisual"), value: stats.scans.slots.visual },
+                  { key: "nothing", label: t("slotNothing"), value: stats.scans.slots.nothing },
+                ]}
+                empty={t("noScans")}
+              />
+            </ChartPanel>
+            <ChartPanel title={t("scanQuality")} note={t("scanNote")}>
+              <RuledList>
+                <RuledRow label={t("scanErrors")}>{format.number(stats.scans.errors)}</RuledRow>
+                <RuledRow label={t("scanLimited")}>{format.number(stats.scans.limited)}</RuledRow>
+                <RuledRow label={t("scanMedian")}>
+                  {stats.scans.medianMs === null ? t("noData") : `${(stats.scans.medianMs / 1000).toFixed(1)} s`}
+                </RuledRow>
+              </RuledList>
+            </ChartPanel>
             <ChartPanel title={t("viewsByDay")}>
               <ColumnChart
                 columns={dayColumns(

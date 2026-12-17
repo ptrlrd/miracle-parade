@@ -7,6 +7,13 @@ export function imagesFrom(files: FileList | readonly File[] | null | undefined)
   return files ? [...files].filter((file) => file.type.startsWith("image/")) : [];
 }
 
+export function imagesFromPaste(event: {
+  defaultPrevented: boolean;
+  clipboardData: { files: FileList | readonly File[] } | null;
+}): File[] {
+  return event.defaultPrevented ? [] : imagesFrom(event.clipboardData?.files);
+}
+
 export function usePictureDrop(onFiles: (files: File[]) => void) {
   const [over, setOver] = useState(false);
 
@@ -42,7 +49,7 @@ export function usePicturePasteAnywhere(onFiles: (files: File[]) => void) {
   });
   useEffect(() => {
     function pasted(event: globalThis.ClipboardEvent) {
-      const files = imagesFrom(event.clipboardData?.files);
+      const files = imagesFromPaste(event);
       if (files.length === 0) return;
       event.preventDefault();
       latest.current(files);
