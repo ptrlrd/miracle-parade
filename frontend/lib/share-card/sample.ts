@@ -10,7 +10,7 @@ export const SAMPLE_PASSPORT: MarketCardSource = {
   id: "sample",
   kind: "passport",
   name: "Moonbeam",
-  server: "europe",
+  server: "america",
   starCode: "USA-MOONBEAM",
   savedAt: "2026-12-01T12:00:00Z",
   utcOffset: 0,
