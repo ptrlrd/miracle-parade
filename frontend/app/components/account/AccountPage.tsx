@@ -6,6 +6,7 @@ import { Button, buttonClasses, LeafHeading } from "@/app/components/ui";
 import { getPathname, Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/locales";
 import { signInHref } from "@/lib/editor-api";
+import { hashOf } from "@/lib/hash";
 import type { SectionCounts } from "@/lib/api";
 import { refreshAccount, useAccount } from "./account-store";
 import { CollectionList } from "./CollectionList";
@@ -112,8 +113,12 @@ export function AccountPage({
   const toAdmin = isAdmin && (ADMIN_TABS as readonly string[]).includes(hash);
 
   useEffect(() => {
-    if (toAdmin) window.location.replace(`${getPathname({ href: "/account/admin", locale })}#${hash}`);
-  }, [toAdmin, hash, locale]);
+    if (!toAdmin) return;
+    const live = hashOf(window.location.hash);
+    if ((ADMIN_TABS as readonly string[]).includes(live)) {
+      window.location.replace(`${getPathname({ href: "/account/admin", locale })}#${live}`);
+    }
+  }, [toAdmin, locale]);
 
   useEffect(() => {
     if (!me || !(PROFILE_PARTS as readonly string[]).includes(hash)) return;
