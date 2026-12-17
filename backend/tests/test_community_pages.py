@@ -2,7 +2,7 @@ import pytest
 from sqlalchemy import func, select
 
 from app.deps import create_limiter
-from app.kinds import FieldError, entity_path, section_name
+from app.kinds import FieldError, entity_path, section_name, site_path
 from app.services import notify
 from app.services.indexnow import changed_paths
 
@@ -142,7 +142,7 @@ def test_page_links_carry_the_section_everywhere(anon, login, seeded, db):
     assert slugs["slugs"]["wiki"] == ["emotes-poses/waving-hello"]
     changed = changed_paths(db, None, db.scalar(select(func.now())))
     assert "/wiki/emotes-poses/waving-hello" in changed
-    assert "/gallery/starlit-koi" in changed
+    assert "/omnidex/starlit-koi" in changed
 
     mine = senior.get("/api/editor/edits/mine").json()
     assert mine[0]["entity"]["sectionSlug"] == "emotes-poses"
@@ -171,6 +171,9 @@ def test_a_renamed_page_keeps_its_section_and_its_address(anon, login, seeded):
 def test_paths_and_review_messages_name_the_section():
     assert entity_path("page", "wave", {"section": "Emotes & Poses"}) == "/wiki/emotes-poses/wave"
     assert entity_path("critter", "starlit-koi", {"category": "fish"}) == "/gallery/starlit-koi"
+    assert site_path("critter", "starlit-koi", {"category": "fish"}) == "/omnidex/starlit-koi"
+    assert site_path("recipe", "tea") == "/recipes/tea"
+    assert site_path("page", "wave", {"section": "Emotes & Poses"}) == "/wiki/emotes-poses/wave"
     assert entity_path("guide", "making-money") == "/guides/making-money"
     revision = {
         "author": {"username": "bo"},

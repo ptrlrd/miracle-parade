@@ -12,7 +12,7 @@ from typing import Any
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.kinds import entity_path
+from app.kinds import site_path
 from app.models import Dataset, Entity
 from app.serialize import is_ref, public_condition, public_payloads
 from app.services import datatables
@@ -357,7 +357,7 @@ def _entity_chunks(
     english = _localize(payload.get("name"), DEFAULT_LOCALE)
     if not name or not payload.get("slug"):
         return []
-    path = entity_path(payload["kind"], payload["slug"], payload)
+    path = site_path(payload["kind"], payload["slug"], payload)
     known = [name, english] if english and english != name else [name]
     description = " ".join(_localize(payload.get("description"), locale).split())
     if payload["kind"] in ("guide", "page"):
@@ -463,7 +463,7 @@ def _loose_chunks(loose: dict[str, Any], locale: str) -> list[tuple[Chunk, list[
                 Chunk(
                     "calendar",
                     "Season calendar",
-                    "/calendar",
+                    "/event-center",
                     _clip("Seasons: " + "; ".join(seasons)),
                 ),
                 ["season calendar"],
@@ -483,7 +483,7 @@ def _loose_chunks(loose: dict[str, Any], locale: str) -> list[tuple[Chunk, list[
                 Chunk(
                     "calendar",
                     f"Greenmarket wanted crops {span}",
-                    "/calendar",
+                    "/event-center",
                     _clip(f"{span}: " + "; ".join(groups)),
                 ),
                 ["greenmarket wanted crops"],

@@ -6,9 +6,16 @@
       {
         "date": "2026-12-17",
         "title": {
+          "eng": "Sections now use the game's own app names: My Look, Yoohoo, Event Center, Omnidex and Life Guide"
+        },
+        "href": "/tools"
+      },
+      {
+        "date": "2026-12-17",
+        "title": {
           "eng": "The Omni Gallery is now the Omnidex, and it lists every cooked dish next to the fish, bugs, crops and forage; pick Dish to browse them"
         },
-        "href": "/gallery"
+        "href": "/omnidex"
       },
       {
         "date": "2026-12-17",

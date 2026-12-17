@@ -23,7 +23,7 @@
         follow_redirects: none
       loop:
         - { host: miracleparade.com, path: "/", status: 200 }
-        - { host: miracleparade.com, path: "/gallery", status: 200 }
+        - { host: miracleparade.com, path: "/omnidex", status: 200 }
         - { host: miracleparade.com, path: "/jpn/guides", status: 200 }
         - { host: miracleparade.com, path: "/sitemap.xml", status: 200 }
         - { host: miracleparade.com, path: "/no-such-page", status: 404 }

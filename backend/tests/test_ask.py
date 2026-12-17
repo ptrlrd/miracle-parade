@@ -81,11 +81,11 @@ def paths(db, question, locale="eng"):
 
 
 def test_retrieval_ranks_the_named_entry_first(db, seeded):
-    assert paths(db, "Where do I find the Starlit Koi?")[0] == "/gallery/starlit-koi"
+    assert paths(db, "Where do I find the Starlit Koi?")[0] == "/omnidex/starlit-koi"
     assert paths(db, "how do i make a moon lamp")[0] == "/furniture/moon-lamp"
     assert paths(db, "what does mochi like")[0] == "/neighbors/mochi"
-    assert paths(db, "starlit koy")[0] == "/gallery/starlit-koi"
-    assert paths(db, "STARLIT   KOI!!!")[0] == "/gallery/starlit-koi"
+    assert paths(db, "starlit koy")[0] == "/omnidex/starlit-koi"
+    assert paths(db, "STARLIT   KOI!!!")[0] == "/omnidex/starlit-koi"
 
 
 def test_retrieval_points_to_the_site_tools(db, seeded):
@@ -160,14 +160,14 @@ def test_retrieval_reads_tables_news_and_other_languages(db, seeded):
     koi.name = {**koi.name, "jpn": "ほしあかりのコイ"}
     db.commit()
     found = retrieval.retrieve(db, "starlit koi size", "eng")
-    assert {chunk.path for chunk, _ in found} >= {"/gallery/starlit-koi", "/data/creature-sizes"}
+    assert {chunk.path for chunk, _ in found} >= {"/omnidex/starlit-koi", "/data/creature-sizes"}
     row = next(
         chunk for chunk, _ in found if chunk.path == "/data/creature-sizes" and "120" in chunk.text
     )
     assert "Size max: 120" in row.text
     assert paths(db, "when is lantern night")[0] == "/news/lantern-night"
     japanese = retrieval.retrieve(db, "ほしあかりのコイはどこ", "jpn")
-    assert japanese and japanese[0][0].path == "/gallery/starlit-koi"
+    assert japanese and japanese[0][0].path == "/omnidex/starlit-koi"
     assert japanese[0][0].title == "ほしあかりのコイ"
 
 
@@ -177,7 +177,7 @@ def test_the_public_retrieve_endpoint_returns_chunks(anon, seeded):
     first = body["chunks"][0]
     assert set(first) == {"kind", "title", "path", "text", "score"}
     assert (first["path"], first["kind"], first["title"]) == (
-        "/gallery/starlit-koi",
+        "/omnidex/starlit-koi",
         "critter",
         "Starlit Koi",
     )
@@ -200,14 +200,14 @@ def test_an_answer_carries_server_side_sources(anon, db, seeded, model):
     assert (status["enabled"], status["maxLength"], status["cooldown"]) == (True, 300, 5)
     assert status["helper"] is None and status["examples"] == {}
     model.reply = (
-        "They swim at night. See [the page](https://evil.example/x) and /gallery/other-fish."
+        "They swim at night. See [the page](https://evil.example/x) and /omnidex/other-fish."
     )
     response = put(anon, "What does the  Starlit Koi eat at night?")
     assert response.status_code == 200, response.text
     body = response.json()
     assert body["kind"] == "answer" and body["cached"] is False and body["cooldown"] == 5
     assert body["via"] == "model"
-    assert body["sources"][0] == {"title": "Starlit Koi", "href": "/gallery/starlit-koi"}
+    assert body["sources"][0] == {"title": "Starlit Koi", "href": "/omnidex/starlit-koi"}
     assert all(source["href"].startswith("/") for source in body["sources"])
     assert "evil.example" not in body["answer"] and "other-fish" not in str(body["sources"])
 
@@ -224,7 +224,7 @@ def test_an_answer_carries_server_side_sources(anon, db, seeded, model):
     assert "using only the background on the game and the numbered" in system
     assert "stated in the excerpts or the background" in system and system.count("\n") == 13
     user = request["messages"][1]["content"]
-    assert "Starlit Koi (/gallery/starlit-koi)" in user
+    assert "Starlit Koi (/omnidex/starlit-koi)" in user
     assert user.startswith(
         "Your signature word in the visitor's language: Tala!\n\n"
         f"Background on the game:\n{ask.BACKGROUND}\n\nSite excerpts:\n[1] "
@@ -344,7 +344,7 @@ def test_a_failing_model_gives_a_resting_answer_that_is_not_cached(
     model.fail = failure
     body = put(anon, KOI).json()
     assert body["kind"] == "resting" and body["answer"] == ask.RESTING
-    assert body["sources"][0]["href"] == "/gallery/starlit-koi" and body["cached"] is False
+    assert body["sources"][0]["href"] == "/omnidex/starlit-koi" and body["cached"] is False
     assert db.scalars(select(AskedQuestion)).all() == []
     model.fail = None
     assert put(anon, KOI, ip="10.0.0.9").json()["kind"] == "answer"
@@ -376,10 +376,10 @@ def test_bad_questions_are_refused(anon, seeded, model):
         ("Go to www.evil.example.", "Go to [link removed]"),
         ("Try evil.com/x or //evil.example", "Try [link removed] or [link removed]"),
         ("Read [the guide](https://evil.example/a)", "Read the guide"),
-        ("Read [the koi page](/gallery/starlit-koi)", "Read the koi page (/gallery/starlit-koi)"),
+        ("Read [the koi page](/omnidex/starlit-koi)", "Read the koi page (/omnidex/starlit-koi)"),
         (
-            "On https://site.test/gallery/starlit-koi it says so",
-            "On /gallery/starlit-koi it says so",
+            "On https://site.test/omnidex/starlit-koi it says so",
+            "On /omnidex/starlit-koi it says so",
         ),
         ("javascript://alert and data://x", "[link removed] and [link removed]"),
         ("![pic](https://evil.example/p.png) text", "pic text"),
@@ -553,8 +553,8 @@ def kinds_and_paths(db, question):
 
 def test_an_entry_page_outranks_rows_that_only_mention_the_word(db, crowded):
     found = kinds_and_paths(db, "where do koi appear")
-    assert found[0] == ("critter", "/gallery/starlit-koi")
-    assert found.index(("critter", "/gallery/starlit-koi")) < found.index(
+    assert found[0] == ("critter", "/omnidex/starlit-koi")
+    assert found.index(("critter", "/omnidex/starlit-koi")) < found.index(
         ("table", "/data/creature-trivia")
     )
 
@@ -612,8 +612,8 @@ def test_rare_words_count_for_more_than_common_ones(db, crowded):
     scores = dict(
         (chunk.path, score) for chunk, score in retrieval.search(corpus, "starlit appear", limit=12)
     )
-    assert scores["/gallery/starlit-koi"] > scores.get("/data/creature-trivia", 0)
-    assert retrieval.search(corpus, "starlit appear", limit=12)[0][0].path == "/gallery/starlit-koi"
+    assert scores["/omnidex/starlit-koi"] > scores.get("/data/creature-trivia", 0)
+    assert retrieval.search(corpus, "starlit appear", limit=12)[0][0].path == "/omnidex/starlit-koi"
     assert retrieval.search(corpus, "appear") == [] or all(
         chunk.kind != "table" or "appear" in chunk.text.lower()
         for chunk, _score in retrieval.search(corpus, "appear")
@@ -626,7 +626,7 @@ def test_question_words_in_other_languages_are_ignored(db, crowded):
     assert retrieval.tokens("dónde está el Starlit Koi")[-2:] == ["starlit", "koi"]
     assert kinds_and_paths(db, "wo finde ich den Starlit Koi")[0] == (
         "critter",
-        "/gallery/starlit-koi",
+        "/omnidex/starlit-koi",
     )
 
 
@@ -790,7 +790,7 @@ def test_the_notes_answer_what_drops_a_material(db, seeded):
         "starlit koi drops",
     ):
         ranked = retrieval.ranked(db, question, "eng")
-        assert ranked.subject is not None and ranked.subject.chunk.path == "/gallery/starlit-koi"
+        assert ranked.subject is not None and ranked.subject.chunk.path == "/omnidex/starlit-koi"
         reply = notes.answer(db, question, "eng", ranked)
         assert reply is not None and "Quartz Deposit 100%" in reply, question
     table = retrieval.ranked(db, "drops", "eng")
@@ -1152,7 +1152,7 @@ def test_questions_with_no_game_term_are_refused_before_the_model(anon, db, seed
         assert (body["kind"], body["sources"], body["via"]) == ("uncovered", [], None), question
     assert model.calls == []
     assert paths(db, "how do i dye furniture")[0] == "/data/furniture-dyeing"
-    assert paths(db, "is the starlit koi friendly to strangers")[0] == "/gallery/starlit-koi"
+    assert paths(db, "is the starlit koi friendly to strangers")[0] == "/omnidex/starlit-koi"
     assert paths(db, "moon lamp")[0] == "/furniture/moon-lamp"
 
 
@@ -1377,7 +1377,7 @@ def test_every_exchange_is_logged_without_identity(anon, login, db, seeded, mode
     assert first.score and first.score > 30 and first.model_ms is None and first.ms >= 0
     assert cached.score is None and cached.answer == first.answer
     assert (modeled.upstream_ms, modeled.reasoning_tokens) == (812, 37)
-    assert modeled.model_ms is not None and modeled.sources == ["/gallery/starlit-koi"]
+    assert modeled.model_ms is not None and modeled.sources == ["/omnidex/starlit-koi"]
     assert (uncovered.answer, uncovered.sources, uncovered.chat) == ("", [], "other-chat-000001")
     assert declined.answer == "That one is off my beat!" and declined.sources == []
     assert resting.answer == "" and resting.model_ms is not None
@@ -1820,7 +1820,7 @@ def test_whole_kinds_and_classes_are_counted_and_listed_for_free(anon, db, seede
         ("how many neighbors are there list their names", "Neighbors", neighbors, "/neighbors"),
         ("list the neighbors", "Neighbors", neighbors, "/neighbors"),
         ("How many neighbor are there?", "Neighbors", neighbors, "/neighbors"),
-        ("how many fish are there", "Fish", fish, "/gallery?type=fish"),
+        ("how many fish are there", "Fish", fish, "/omnidex?type=fish"),
         ("names of all the recipes", "Recipes", recipes, "/recipes"),
         ("what guides are there", "Guides", names("guide"), "/guides"),
     ]

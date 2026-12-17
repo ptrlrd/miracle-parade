@@ -83,7 +83,7 @@ def test_misspelled_words_reach_longer_titles():
     assert "meteorite" in retrieval._near(corpus, "metior")
     assert "tika" in retrieval._near(corpus, "tikka")
     top = retrieval.search(corpus, "how do i get metior ores")[0][0]
-    assert top.path == "/gallery/meteorite-ore"
+    assert top.path == "/omnidex/meteorite-ore"
 
 
 def test_a_phrase_from_the_question_lifts_the_row_that_holds_it():
