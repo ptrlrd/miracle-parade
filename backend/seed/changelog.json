@@ -20,6 +20,13 @@
       {
         "date": "2026-12-17",
         "title": {
+          "eng": "Scan my look now reads screenshots of the game's Dress Up screen, up to six at once: names are matched exactly in every language, and the highlighted icon is matched to the wiki when there is no name"
+        },
+        "href": "/tools/outfit-studio"
+      },
+      {
+        "date": "2026-12-17",
+        "title": {
           "eng": "Sections now use the game's own app names: My Look, Yoohoo, Event Center, Omnidex and Life Guide"
         },
         "href": "/tools"
