@@ -6,15 +6,17 @@ import { useCharacter } from "@/app/components/character/character-store";
 import { useCharacterManifest } from "@/app/components/character/manifest-store";
 import { CharacterStage } from "@/app/components/model/CharacterStage";
 import { Link } from "@/i18n/navigation";
-import { EMPTY_LOOK, idsFromPicks, lookHref, mergeLooks, wearSet } from "@/lib/character";
+import { EMPTY_LOOK, STUDIO_PATH, idsFromPicks, lookHref, mergeLooks, wearSet } from "@/lib/character";
+import { withReturn } from "@/lib/studio-return";
 
 export interface SetTryOnProps {
   setSlug: string;
+  returnKey: string;
   label: string;
   fallback?: ReactNode;
 }
 
-export function SetTryOn({ setSlug, label, fallback }: SetTryOnProps) {
+export function SetTryOn({ setSlug, returnKey, label, fallback }: SetTryOnProps) {
   const t = useTranslations("studio");
   const source = useCharacterManifest();
   const saved = useCharacter();
@@ -30,7 +32,7 @@ export function SetTryOn({ setSlug, label, fallback }: SetTryOnProps) {
     [manifest, set, saved],
   );
   const studio = manifest && set && (
-    <Link href={lookHref(manifest, idsFromPicks(manifest, wearSet(manifest, {}, set)))} className="link inline-flex min-h-11 items-center text-small">
+    <Link href={withReturn(lookHref(manifest, idsFromPicks(manifest, wearSet(manifest, {}, set))), returnKey)} className="link inline-flex min-h-11 items-center text-small">
       {t("openStudio")}
     </Link>
   );
@@ -55,7 +57,7 @@ export function SetTryOn({ setSlug, label, fallback }: SetTryOnProps) {
       <p className="text-small text-muted">
         {saved ? t("tryOnSaved") : t("tryOnDefault")}{" "}
         {!saved && (
-          <Link href="/account#character" className="link">
+          <Link href={withReturn(STUDIO_PATH, returnKey)} className="link">
             {t("makeMine")}
           </Link>
         )}

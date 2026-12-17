@@ -86,9 +86,6 @@
     "collectionShow": "Mostrar",
     "collectionHide": "Ocultar",
     "characterTitle": "Mi personaje",
-    "characterLead": "Elige el aspecto que hace tuyo a tu personaje. El estudio de conjuntos y el probador de las páginas de ropa parten de él.",
-    "characterStudio": "Abrir el estudio de conjuntos",
-    "characterReset": "Volver al aspecto predeterminado",
     "player": {
       "title": "Sobre ti en el juego",
       "lead": "Todos los campos son opcionales y solo tú puedes ver lo que escribas aquí. Tu servidor y tu código estelar se rellenan solos cuando publicas tu planeta en el Mercado o añades una tarjeta de amigo.",
@@ -1338,8 +1335,7 @@
       "body": "Las preguntas escritas en Pregunta a Trixie se guardan junto con la respuesta, sin nada que identifique a quien pregunta, para que las respuestas habituales estén listas para la siguiente persona. La mayoría de las respuestas salen directamente de las páginas de este sitio o de respuestas guardadas antes. Cuando eso no basta, el texto de tu pregunta y extractos de las páginas de este sitio se envían a un proveedor de IA externo, que redacta la respuesta. No se envía con ello ningún nombre, cuenta, dirección ni otro dato personal. Por favor, no escribas información personal en el chat. Cada pregunta y su respuesta también se conservan hasta un año con un identificador aleatorio del chat, sin nada que te identifique, para que veamos qué le falta al sitio. Puedes reportar una respuesta; el motivo y la nota opcional se guardan con esa pregunta, sin datos personales, así que no escribas información personal en la nota."
     },
     "blueprints": {
-      "title": "Rinconcito",
-      "body": "Un plano que compartes guarda lo que escribes en él y la imagen que añades, y es público hasta que lo borres. Tus me gusta y denuncias se guardan con tu cuenta y nunca se muestran a nadie."
+      "title": "Rinconcito"
     },
     "overlay": {
       "title": "El overlay",
@@ -2164,8 +2160,7 @@
     "draft": {
       "discard": "Descartar cambios",
       "apply": "Que sea mi personaje",
-      "applyShort": "Aplicar",
-      "applied": "Ahora este es tu personaje. Aparece en las páginas de conjuntos y en tu cuenta."
+      "applyShort": "Aplicar"
     },
     "save": {
       "button": "Guardar estilo",
@@ -2244,8 +2239,7 @@
   "look": {
     "skin": "Tono de piel",
     "hairColor": "Color de pelo",
-    "eyeColor": "Color de ojos",
-    "ownColor": "Color propio"
+    "eyeColor": "Color de ojos"
   },
   "planner": {
     "title": "Planificador de casa",

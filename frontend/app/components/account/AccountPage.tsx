@@ -9,7 +9,6 @@ import { signInHref } from "@/lib/editor-api";
 import type { SectionCounts } from "@/lib/api";
 import { refreshAccount, useAccount } from "./account-store";
 import { CollectionList } from "./CollectionList";
-import type { Wardrobe } from "@/app/components/character/PiecePicker";
 import { AccountHeader, AccountLoading, useOpenReports } from "./AccountFrame";
 import { AccountSettings } from "./AccountSettings";
 import { AccountTabs, useHash } from "./AccountTabs";
@@ -71,11 +70,9 @@ function SignedOut({ unavailable }: { unavailable: boolean }) {
 function Profile({
   neighbors,
   planets,
-  wardrobe,
 }: {
   neighbors: PlanetNeighbor[];
   planets: PlanetChoice[];
-  wardrobe: Wardrobe;
 }) {
   const t = useTranslations("account");
   return (
@@ -89,7 +86,7 @@ function Profile({
         <MyPlanetPanel neighbors={neighbors} planets={planets} />
       </div>
       <div id="character" className="mt-8 scroll-mt-24 border-t-4 border-dotted border-line pt-7">
-        <MyCharacterPanel wardrobe={wardrobe} />
+        <MyCharacterPanel />
       </div>
     </div>
   );
@@ -99,12 +96,10 @@ export function AccountPage({
   neighbors,
   planets,
   totals,
-  wardrobe,
 }: {
   neighbors: PlanetNeighbor[];
   planets: PlanetChoice[];
   totals: SectionCounts;
-  wardrobe: Wardrobe;
 }) {
   const t = useTranslations("account");
   const locale = useLocale() as Locale;
@@ -152,7 +147,7 @@ export function AccountPage({
             </div>
             <div className="mt-6">
               {tab === "profile" && (
-                <Profile neighbors={neighbors} planets={planets} wardrobe={wardrobe} />
+                <Profile neighbors={neighbors} planets={planets} />
               )}
               {tab === "collection" && <CollectionList totals={totals} />}
               {tab === "settings" && <AccountSettings me={me} />}

@@ -6,6 +6,13 @@
       {
         "date": "2026-12-17",
         "title": {
+          "eng": "Your avatar now lives in the Outfit studio: change it there from your account, your profile or a set page, and your public MiniCorner profile shows the same hair, eyes, colors and clothes"
+        },
+        "href": "/tools/outfit-studio"
+      },
+      {
+        "date": "2026-12-17",
+        "title": {
           "eng": "The Outfit studio can now scan a screenshot of your character and dress the 3D character in the clothing it finds"
         },
         "href": "/tools/outfit-studio"

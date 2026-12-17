@@ -5,6 +5,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { BlueprintGrid } from "@/app/components/blueprints/BlueprintGrid";
 import { CreatorFollow } from "@/app/components/blueprints/CreatorFollow";
 import { ProfilePanel } from "@/app/components/profile/ProfilePanel";
+import { OwnerAvatarLink } from "@/app/components/profile/OwnerAvatarLink";
 import { ProfileCharacter } from "@/app/components/profile/ProfileCharacter";
 import { LeafHeading } from "@/app/components/ui";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
@@ -131,6 +132,7 @@ async function Creator({ params }: Props) {
         {page.creator.bio && <p className="max-w-measure text-small whitespace-pre-line sm:text-base">{page.creator.bio}</p>}
         {statsRow}
       </header>
+      <OwnerAvatarLink handle={page.creator.handle} />
       <ProfilePanel profile={page.creator} />
     </>
   );
@@ -148,6 +150,7 @@ async function Creator({ params }: Props) {
           beside={
             <>
               {identity}
+              <OwnerAvatarLink handle={page.creator.handle} />
               <ProfilePanel profile={page.creator} without={["greeting"]} />
             </>
           }

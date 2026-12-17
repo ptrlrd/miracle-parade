@@ -24,20 +24,16 @@ function named(text: Localized | undefined, locale: Locale): SetEntry {
   return eng && eng !== name ? { name, eng } : { name };
 }
 
-export async function getWardrobe(
-  locale: Locale,
-  categories?: readonly string[],
-  withEnglish = false,
-): Promise<Wardrobe> {
+async function getWardrobe(locale: Locale): Promise<Wardrobe> {
   const wardrobe: Record<string, WardrobeEntry> = {};
   for (const entity of await listEntities("clothing")) {
     const id = clothingNumber(entity.id);
-    if (!id || (categories && !categories.includes(entity.category))) continue;
+    if (!id) continue;
     const { name, eng } = named(entity.name, locale);
     wardrobe[id] = {
       name,
       slug: entity.slug,
-      ...(withEnglish && eng ? { eng } : {}),
+      ...(eng ? { eng } : {}),
       ...(entity.icon ? { icon: entity.icon } : {}),
     };
   }
@@ -46,7 +42,7 @@ export async function getWardrobe(
 
 export async function getStudioCatalog(locale: Locale): Promise<StudioCatalog> {
   const [wardrobe, sets] = await Promise.all([
-    getWardrobe(locale, undefined, true),
+    getWardrobe(locale),
     listEntities("outfit-set"),
   ]);
   const names: Record<string, SetEntry> = {};

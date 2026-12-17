@@ -86,9 +86,6 @@
     "collectionShow": "Tampilkan",
     "collectionHide": "Sembunyikan",
     "characterTitle": "Karakterku",
-    "characterLead": "Pilih tampilan yang menjadikan karakter ini milikmu. Studio pakaian dan tampilan coba pakai di halaman pakaian berangkat dari tampilan ini.",
-    "characterStudio": "Buka studio pakaian",
-    "characterReset": "Kembali ke tampilan bawaan",
     "player": {
       "title": "Tentang kamu di dalam game",
       "lead": "Semua kolom opsional, dan hanya kamu yang bisa melihat isinya. Server dan Star Code-mu akan terisi otomatis saat kamu mendaftarkan planet di Pasar atau menambahkan kartu teman.",
@@ -1338,8 +1335,7 @@
       "body": "Pertanyaan yang diketik di Tanya Trixie disimpan bersama jawabannya tanpa apa pun yang mengenali penanya, agar jawaban umum siap untuk orang berikutnya. Sebagian besar jawaban berasal langsung dari halaman situs ini atau dari jawaban yang sudah tersimpan. Jika itu tidak cukup, teks pertanyaanmu dan kutipan dari halaman situs ini dikirim ke penyedia AI luar yang menulis jawabannya. Nama, akun, alamat, atau data pribadi lain tidak ikut dikirim. Mohon jangan mengetik informasi pribadi di obrolan. Setiap pertanyaan dan jawabannya juga disimpan hingga satu tahun dengan ID acak untuk obrolan itu, tanpa apa pun yang mengenali kamu, agar kami tahu apa yang masih kurang di situs. Kamu bisa melaporkan jawaban; alasan dan catatan opsional disimpan bersama pertanyaan itu tanpa data pribadi, jadi jangan menulis informasi pribadi di catatan."
     },
     "blueprints": {
-      "title": "MiniCorner",
-      "body": "Cetak biru yang kamu bagikan menyimpan yang kamu tulis dan gambar yang kamu tambahkan, dan bersifat publik sampai kamu hapus. Suka dan laporanmu disimpan bersama akunmu dan tidak pernah ditampilkan ke siapa pun."
+      "title": "MiniCorner"
     },
     "overlay": {
       "title": "Overlay",
@@ -2164,8 +2160,7 @@
     "draft": {
       "discard": "Buang perubahan",
       "apply": "Jadikan karakterku",
-      "applyShort": "Terapkan",
-      "applied": "Sekarang ini karaktermu. Karakter ini muncul di halaman set dan di akunmu."
+      "applyShort": "Terapkan"
     },
     "save": {
       "button": "Simpan tampilan",
@@ -2244,8 +2239,7 @@
   "look": {
     "skin": "Warna kulit",
     "hairColor": "Warna rambut",
-    "eyeColor": "Warna mata",
-    "ownColor": "Warna sendiri"
+    "eyeColor": "Warna mata"
   },
   "planner": {
     "title": "Perencana rumah",

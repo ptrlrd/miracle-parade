@@ -4,12 +4,11 @@ import { useId, useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { readPlanetName } from "@/app/components/planet/my-planet";
 import { readPlayer } from "@/app/components/account/player-store";
-import { PieceSearch, ScanPieces } from "@/app/components/blueprints/BlueprintForm";
+import { PieceSearch } from "@/app/components/blueprints/BlueprintForm";
 import { usePieceIndex } from "@/app/components/blueprints/BlueprintParts";
 import { useApiError } from "@/app/components/blueprints/SocialParts";
 import { setProfile } from "@/app/components/blueprints/social-store";
-import { readCharacter, setCharacter, useCharacter } from "@/app/components/character/character-store";
-import { useCharacterManifest } from "@/app/components/character/manifest-store";
+import { MyAvatar } from "@/app/components/character/MyAvatar";
 import { Notice } from "@/app/components/contribute/shared";
 import { ChipPicker, PieceList, languageOptions } from "@/app/components/profile/ProfileParts";
 import { Button, Select, TextInput, inputClasses } from "@/app/components/ui";
@@ -17,7 +16,6 @@ import { BIO_MAX, NAME_MAX, isHandle, type CreatorProfile } from "@/lib/blueprin
 import { cn } from "@/lib/cn";
 import { editorApi } from "@/lib/editor-api";
 import { FRIEND_GALAXIES, FRIEND_SERVERS, textError, tidyText, type FriendCardError } from "@/lib/friend-card";
-import { dressInPieces } from "@/lib/outfit-post";
 import {
   GREETING_MAX,
   HOME_LEVELS,
@@ -29,112 +27,23 @@ import {
   PLAY_TIMES,
   profileSeed,
   PROFILE_LANGUAGES,
-  WEARING_MAX,
-  savedCharacterPieces,
   withPiece,
 } from "@/lib/profile-details";
 
 const NEIGHBOR_KINDS = ["neighbor"] as const;
-const CLOTHING_KINDS = ["clothing"] as const;
 
 type Notice = { tone: "done" | "error"; text: string } | null;
 
-function WearingEditor({ profile }: { profile: CreatorProfile | null }) {
+function AvatarSection({ profile }: { profile: CreatorProfile | null }) {
   const t = useTranslations("profile");
-  const fb = useTranslations("friendBoard");
-  const errorText = useApiError();
-  const pieceIndex = usePieceIndex();
-  const manifestState = useCharacterManifest(true);
-  const manifest = manifestState.status === "ready" ? manifestState.manifest : null;
-  const character = useCharacter();
-  const [list, setList] = useState<string[]>(() => profile?.wearing ?? []);
-  const [busy, setBusy] = useState(false);
-  const [notice, setNotice] = useState<Notice>(null);
-  const saved = profile?.wearing ?? [];
-  const changed = list.length !== saved.length || list.some((ref, at) => ref !== saved[at]);
-  const canUseCharacter = Boolean(manifest && pieceIndex && character);
-
-  function useSavedCharacter() {
-    if (!manifest || !pieceIndex || !character) return;
-    const refs = savedCharacterPieces(
-      character.pieces,
-      manifest.slots,
-      (id) => manifest.pieces[String(id)]?.ref ?? `clothing.${id}`,
-      (ref) => pieceIndex.has(ref),
-    );
-    if (refs.length === 0) {
-      setNotice({ tone: "error", text: t("characterEmpty") });
-      return;
-    }
-    setList(refs);
-    setNotice(null);
-  }
-
-  async function save() {
-    setBusy(true);
-    setNotice(null);
-    try {
-      const result = (await editorApi.saveWearing(list)).profile;
-      setProfile(result);
-      let dressed = false;
-      if (manifest && list.length > 0) {
-        setCharacter(dressInPieces(manifest, readCharacter(), list).look);
-        dressed = true;
-      }
-      setNotice({ tone: "done", text: dressed ? t("wearingSavedCharacter") : t("wearingSaved") });
-    } catch (failure) {
-      setNotice({ tone: "error", text: errorText(failure) });
-    } finally {
-      setBusy(false);
-    }
-  }
-
   return (
-    <section aria-labelledby="profile-wearing" className="flex flex-col gap-3 rounded-ctl bg-note p-3">
-      <h3 id="profile-wearing" className="text-lead">
-        {t("wearing")}
+    <section aria-labelledby="profile-avatar" className="flex flex-col gap-3 rounded-ctl bg-note p-3">
+      <h3 id="profile-avatar" className="text-lead">
+        {t("avatar")}
       </h3>
-      <p className="max-w-measure text-fine text-muted">{t("wearingLead")}</p>
-      {!profile && <p className="text-small font-bold">{t("wearingNeedsProfile")}</p>}
-      {profile && (
-        <>
-          <p className="text-small font-bold tabular-nums">{t("wearingCount", { count: list.length, max: WEARING_MAX })}</p>
-          {list.length > 0 ? (
-            <PieceList refs={list} index={pieceIndex} onRemove={(ref) => setList(list.filter((each) => each !== ref))} />
-          ) : (
-            <p className="text-small text-muted">{t("wearingEmpty")}</p>
-          )}
-          {list.length < WEARING_MAX && (
-            <PieceSearch
-              kinds={CLOTHING_KINDS}
-              label={t("addClothing")}
-              invalid={false}
-              onAdd={(ref) => setList(withPiece(list, ref, WEARING_MAX))}
-            />
-          )}
-          <ScanPieces
-            kind="outfit"
-            hint={t("scanReplaces")}
-            pieceIndex={pieceIndex}
-            onPicture={null}
-            addLabel={(count) => t("scanUse", { count })}
-            onAdd={(found) => {
-              setList([...new Set(found.map((piece) => piece.ref))].slice(0, WEARING_MAX));
-              setNotice(null);
-            }}
-          />
-          <div className="flex flex-wrap items-center gap-2">
-            <Button type="button" variant="secondary" size="sm" className="min-h-11" disabled={!canUseCharacter} onClick={useSavedCharacter}>
-              {t("useCharacter")}
-            </Button>
-            {!character && <span className="text-fine text-muted">{t("noCharacter")}</span>}
-          </div>
-          {notice && <Notice tone={notice.tone}>{notice.text}</Notice>}
-          <Button type="button" className="min-h-11 self-start" disabled={busy || !changed} onClick={save}>
-            {busy ? fb("saving") : t("saveWearing")}
-          </Button>
-        </>
-      )}
+      <p className="max-w-measure text-fine text-muted">{t("avatarLead")}</p>
+      {!profile && <p className="text-small font-bold">{t("avatarNeedsProfile")}</p>}
+      <MyAvatar returnKey="profile" />
     </section>
   );
 }
@@ -355,7 +264,7 @@ export function ProfileEditor({ profile }: { profile: CreatorProfile | null }) {
           {busy ? fb("saving") : profile ? ts("saveProfile") : ts("createProfile")}
         </Button>
       </form>
-      <WearingEditor profile={profile} />
+      <AvatarSection profile={profile} />
     </div>
   );
 }
