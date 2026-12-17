@@ -7,7 +7,7 @@ import { SharePage } from "@/app/components/share/SharePage";
 import { LeafHeading } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { faqPageData } from "@/lib/markdown";
-import { jsonLd, pageMetadata } from "@/lib/seo";
+import { absoluteUrl, jsonLd, pageMetadata } from "@/lib/seo";
 import { samplePassportPath } from "@/lib/share-card/sample";
 
 const STEPS = ["signIn", "details", "share"] as const;
@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata("/tools/passport", {
     title: t("pageTitle"),
     description: t("lead"),
-    images: [{ url: samplePassportPath("wide"), width: 1200, height: 630, alt: t("sampleAlt") }],
+    images: [{ url: absoluteUrl(samplePassportPath("wide")), width: 1200, height: 630, alt: t("sampleAlt") }],
   });
 }
 

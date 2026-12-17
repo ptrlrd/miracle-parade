@@ -1,6 +1,6 @@
 "use client";
 
-import { useAccount } from "@/app/components/account/account-store";
+import { useSessionView } from "@/app/components/account/session-view";
 import { buttonClasses, type ButtonStyle } from "@/app/components/ui/Button";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
@@ -11,10 +11,17 @@ export function PassportLink({
   size = "compact",
   className,
 }: ButtonStyle & { label: string; className?: string }) {
-  const account = useAccount({ eager: true });
-  const href = account.status === "signedIn" ? "/account#passport" : "/tools/passport";
+  const view = useSessionView();
+  const classes = cn(buttonClasses({ variant, size }), className);
+  if (view === "pending") {
+    return (
+      <span aria-hidden className={cn(classes, "invisible")}>
+        {label}
+      </span>
+    );
+  }
   return (
-    <Link href={href} className={cn(buttonClasses({ variant, size }), className)}>
+    <Link href={view === "signedIn" ? "/account#passport" : "/tools/passport"} className={classes}>
       {label}
     </Link>
   );
