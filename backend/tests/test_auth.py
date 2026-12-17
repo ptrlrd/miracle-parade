@@ -76,6 +76,9 @@ def test_sign_in_stores_only_id_username_avatar_and_role(make_client, discord, d
         "created_at",
         "last_login_at",
         "planet",
+        "passport_photo",
+        "passport_show_uid",
+        "passport_token",
     }
     assert user.planet == {}
 
@@ -433,7 +436,7 @@ PLAYER = {
     "name": "Mochi",
     "uid": "600123456",
     "server": "asia",
-    "starCode": "ABCD-1234",
+    "starCode": "ASIA-ABCD1234",
     "neighbor": "",
 }
 
@@ -441,7 +444,12 @@ PLAYER = {
 def test_player_details_are_saved_with_the_planet(login):
     member = login("member")
     assert "player" not in member.get("/api/auth/planet").json()
-    sent = {"name": "  Mochi ", "uid": " 600123456 ", "server": "asia", "starCode": " abcd-1234 "}
+    sent = {
+        "name": "  Mochi ",
+        "uid": " 600123456 ",
+        "server": "asia",
+        "starCode": " asia-abcd1234 ",
+    }
     saved = member.post("/api/auth/planet", json={"name": "Clover Hollow", "player": sent})
     assert saved.status_code == 200 and saved.json()["player"] == PLAYER
     assert member.get("/api/auth/planet").json()["player"] == PLAYER

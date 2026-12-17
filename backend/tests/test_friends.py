@@ -9,16 +9,31 @@ from app.models import FriendCard, User
 from app.services import friends, notify
 
 CARD = {
-    "starCode": "abcd-1234",
+    "starCode": "eur-abcd1234",
     "name": "Mochi",
     "server": "europe",
     "galaxy": "hexia",
     "note": "Open most evenings, come pick peaches",
 }
-PUBLIC_FIELDS = {"id", "starCode", "name", "server", "galaxy", "note", "postedOn"}
+PUBLIC_FIELDS = {
+    "id",
+    "starCode",
+    "name",
+    "server",
+    "galaxy",
+    "note",
+    "languages",
+    "lookingFor",
+    "playTime",
+    "adult",
+    "profile",
+    "postedOn",
+}
 
 
 def post_card(who, **changes):
+    if changes.get("server") in friends.STAR_CODE_PREFIXES and "starCode" not in changes:
+        changes["starCode"] = f"{friends.STAR_CODE_PREFIXES[changes['server']]}-ABCD1234"
     return who.post("/api/editor/friends/mine", json={**CARD, **changes})
 
 
@@ -39,11 +54,11 @@ def test_anonymous_can_read_but_not_post(anon):
 def test_member_posts_a_card_and_sees_it(login, anon):
     member = login("member")
     assert member.get("/api/editor/friends/mine").json() == {"card": None}
-    saved = post_card(member, starCode="  abcd-1234 ", name="  Mochi  ")
+    saved = post_card(member, starCode="  eur-abcd1234 ", name="  Mochi  ")
     assert saved.status_code == 200, saved.text
     card = saved.json()["card"]
     today = datetime.now(UTC).date()
-    assert card["starCode"] == "ABCD-1234"
+    assert card["starCode"] == "EUR-ABCD1234"
     assert card["name"] == "Mochi"
     assert card["postedOn"] == today.isoformat()
     assert card["expiresOn"] == (today + timedelta(days=friends.CARD_DAYS)).isoformat()
@@ -56,12 +71,12 @@ def test_member_posts_a_card_and_sees_it(login, anon):
 def test_posting_again_replaces_the_card(login, anon, db):
     member = login("member")
     first = post_card(member).json()["card"]
-    second = post_card(member, starCode="ZZZZ-9999", name="", note="").json()["card"]
+    second = post_card(member, starCode="EUR-ZZZZ9999", name="", note="").json()["card"]
     assert second["id"] == first["id"]
     assert len(db.scalars(select(FriendCard)).all()) == 1
     public = listed(anon)
     assert len(public) == 1
-    assert (public[0]["starCode"], public[0]["name"], public[0]["note"]) == ("ZZZZ-9999", "", "")
+    assert (public[0]["starCode"], public[0]["name"], public[0]["note"]) == ("EUR-ZZZZ9999", "", "")
 
 
 def test_posting_requires_the_csrf_token(login, anon):
@@ -251,7 +266,7 @@ def test_a_saved_card_is_announced_for_moderation(login, monkeypatch):
     post_card(member)
     assert len(sent) == 1
     content = sent[0]["content"]
-    assert "ABCD-1234" in content and CARD["note"] in content and "Mochi" in content
+    assert "EUR-ABCD1234" in content and CARD["note"] in content and "Mochi" in content
     assert "http://frontend.test/tools/friend-board" in content
     assert sent[0]["allowed_mentions"] == {"parse": []}
     post_card(member, note="see www.example.com")

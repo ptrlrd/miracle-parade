@@ -21,15 +21,16 @@ import {
   EMPTY_QUERY,
   PIECE_KINDS,
   QUERY_MAX,
-  SHARE_PATH,
   blueprintSearch,
   pageCount,
   parseBlueprintQuery,
   pieceKind,
+  sharePathFor,
   tagNames,
   type BlueprintPage,
   type BlueprintQuery,
   type BlueprintSort,
+  type PostKind,
   type BlueprintTags,
   type TagGroup,
 } from "@/lib/blueprints";
@@ -44,16 +45,16 @@ interface Loaded {
   page: BlueprintPage | null;
 }
 
-export function BlueprintGallery({ tags }: { tags: BlueprintTags }) {
+export function BlueprintGallery({ tags, kind = "blueprint" }: { tags: BlueprintTags; kind?: PostKind }) {
   return (
-    <Suspense fallback={<GalleryView tags={tags} search="" />}>
-      <GalleryFromUrl tags={tags} />
+    <Suspense fallback={<GalleryView tags={tags} kind={kind} search="" />}>
+      <GalleryFromUrl tags={tags} kind={kind} />
     </Suspense>
   );
 }
 
-function GalleryFromUrl({ tags }: { tags: BlueprintTags }) {
-  return <GalleryView tags={tags} search={useSearchParams().toString()} />;
+function GalleryFromUrl({ tags, kind }: { tags: BlueprintTags; kind: PostKind }) {
+  return <GalleryView tags={tags} kind={kind} search={useSearchParams().toString()} />;
 }
 
 function writeUrl(query: BlueprintQuery, push: boolean) {
@@ -126,7 +127,8 @@ function TagFilter({
   );
 }
 
-function GalleryView({ tags, search }: { tags: BlueprintTags; search: string }) {
+function GalleryView({ tags, kind, search }: { tags: BlueprintTags; kind: PostKind; search: string }) {
+  const outfits = kind === "outfit";
   const t = useTranslations("blueprints");
   const ts = useTranslations("blueprintSocial");
   const fb = useTranslations("friendBoard");
@@ -162,7 +164,7 @@ function GalleryView({ tags, search }: { tags: BlueprintTags; search: string }) 
   useEffect(() => {
     let current = true;
     const wanted = parseBlueprintQuery(key);
-    (wanted.following ? editorApi.blueprintFeed(wanted.page) : editorApi.blueprints(wanted))
+    (wanted.following ? editorApi.blueprintFeed(wanted.page) : editorApi.blueprints(wanted, kind))
       .then((page) => {
         if (current) setLoaded({ key, round, page });
       })
@@ -172,7 +174,7 @@ function GalleryView({ tags, search }: { tags: BlueprintTags; search: string }) 
     return () => {
       current = false;
     };
-  }, [key, round]);
+  }, [key, round, kind]);
 
   const placeNames = tagNames(tags.places);
   const styleNames = tagNames(tags.styles);
@@ -184,6 +186,7 @@ function GalleryView({ tags, search }: { tags: BlueprintTags; search: string }) 
     query.place !== null || query.style !== null || Boolean(query.piece) || Boolean(query.size) || Boolean(query.q);
   const nothingShared = page !== null && page.total === 0 && !filtered && !query.server && !query.following;
   const feedOnly = query.following;
+  const plain = feedOnly || outfits;
   const activeFilters = [query.place, query.style, query.piece || null, query.size || null].filter(
     (value) => value !== null,
   ).length;
@@ -287,13 +290,13 @@ function GalleryView({ tags, search }: { tags: BlueprintTags; search: string }) 
               value={typed}
               onChange={(event) => setTyped(event.target.value)}
               maxLength={QUERY_MAX}
-              placeholder={ts("searchPlaceholder")}
+              placeholder={outfits ? ts("searchOutfits") : ts("searchPlaceholder")}
               className="w-full pl-9"
             />
           </label>
         )}
       </div>
-      {!feedOnly && (
+      {!plain && (
       <Segmented
         legend={t("server")}
         name={`${uid}-server`}
@@ -307,8 +310,8 @@ function GalleryView({ tags, search }: { tags: BlueprintTags; search: string }) 
       />
       )}
 
-      <div className={cn("grid gap-4 lg:gap-6", !nothingShared && !feedOnly && "lg:grid-cols-[17rem_minmax(0,1fr)]")}>
-        <aside aria-labelledby={`${uid}-filters`} className={cn("min-w-0", (nothingShared || feedOnly) && "hidden")}>
+      <div className={cn("grid gap-4 lg:gap-6", !nothingShared && !plain && "lg:grid-cols-[17rem_minmax(0,1fr)]")}>
+        <aside aria-labelledby={`${uid}-filters`} className={cn("min-w-0", (nothingShared || plain) && "hidden")}>
           <Button
             variant="secondary"
             className="w-full lg:hidden"
@@ -338,11 +341,11 @@ function GalleryView({ tags, search }: { tags: BlueprintTags; search: string }) 
             <div className="flex flex-wrap items-center gap-x-2.5">
               <SectionMark tone="furniture" className="size-[1.375rem]" />
               <h2 id={`${uid}-results`} className="text-headline">
-                {t("results")}
+                {outfits && !feedOnly ? ts("outfitResults") : t("results")}
               </h2>
               {page && (
                 <span className="text-fine font-bold text-muted tabular-nums">
-                  {t("count", { count: page.total })}
+                  {outfits || feedOnly ? ts("postCount", { count: page.total }) : t("count", { count: page.total })}
                 </span>
               )}
             </div>
@@ -393,13 +396,19 @@ function GalleryView({ tags, search }: { tags: BlueprintTags; search: string }) 
                     {t("clearFilters")}
                   </Button>
                 ) : (
-                  <Link href={SHARE_PATH} className={buttonClasses({ size: "compact" })}>
-                    {t("share")}
+                  <Link href={sharePathFor(kind)} className={buttonClasses({ size: "compact" })}>
+                    {outfits ? ts("shareOutfit") : t("share")}
                   </Link>
                 )
               }
             >
-              {feedOnly ? ts("emptyFeed") : filtered || query.server ? t("emptyFiltered") : t("empty")}
+              {feedOnly
+                ? ts("emptyFeed")
+                : filtered || query.server
+                  ? t("emptyFiltered")
+                  : outfits
+                    ? ts("emptyOutfits")
+                    : t("empty")}
             </EmptyState>
           )}
           {page && page.items.length > 0 && (

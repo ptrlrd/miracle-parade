@@ -1,7 +1,14 @@
 import { describe, expect, it } from "vitest";
 import {
   checkFriendCard,
+  STAR_CODE_EXAMPLE,
+  STAR_CODE_PREFIXES,
   cleanStarCode,
+  retargetStarCode,
+  starCodeError,
+  starCodeServer,
+  starCodeTail,
+  typeStarCode,
   looksLikeLink,
   textLength,
   tidyText,
@@ -9,11 +16,15 @@ import {
 } from "./friend-card";
 
 const DRAFT: FriendCardDraft = {
-  starCode: " abcd-1234 ",
+  starCode: " eur-abcd1234 ",
   name: "  Mochi ",
   server: "europe",
   galaxy: "hexia",
   note: "Open most evenings,\tcome pick peaches",
+  languages: ["eng", "eng", "fra"],
+  lookingFor: ["trade"],
+  playTime: "evenings",
+  adult: false,
 };
 
 function refusal(changes: Partial<FriendCardDraft>) {
@@ -26,29 +37,108 @@ describe("friend card", () => {
     expect(checkFriendCard(DRAFT)).toEqual({
       ok: true,
       card: {
-        starCode: "ABCD-1234",
+        starCode: "EUR-ABCD1234",
         name: "Mochi",
         server: "europe",
         galaxy: "hexia",
         note: "Open most evenings, come pick peaches",
+        languages: ["eng", "fra"],
+        lookingFor: ["trade"],
+        playTime: "evenings",
+        adult: false,
       },
     });
     expect(refusal({ name: "", note: "" })).toBeNull();
   });
 
-  it("accepts only conservative Star Codes", () => {
-    expect(cleanStarCode("ab12")).toBe("AB12");
-    expect(cleanStarCode("A".repeat(24))).toBe("A".repeat(24));
-    for (const bad of ["", "abc", "A".repeat(25), "ABCD 1234", "----", "-ABCD", "AB_CD", "<b>ABCD</b>", "ＡＢＣＤ"]) {
+  it.each([
+    ["america", "USA-AB12CD34"],
+    ["europe", "EUR-AB12CD34"],
+    ["asia", "ASIA-AB12CD34"],
+    ["tw", "THM-AB12CD34"],
+  ] as const)("takes the %s prefix", (server, code) => {
+    expect(STAR_CODE_PREFIXES[server]).toBe(code.split("-")[0]);
+    expect(cleanStarCode(code, server)).toBe(code);
+    expect(cleanStarCode(code.toLowerCase(), server)).toBe(code);
+    expect(cleanStarCode(` ${code} `)).toBe(code);
+    expect(starCodeServer(code)).toBe(server);
+  });
+
+  it("takes the owner's real example, digits only after the prefix", () => {
+    expect(cleanStarCode("USA-1234567908", "america")).toBe("USA-1234567908");
+    expect(cleanStarCode("usa-1234567908")).toBe("USA-1234567908");
+    expect(STAR_CODE_EXAMPLE).toBe("USA-1234567908");
+  });
+
+  it("refuses everything else", () => {
+    for (const bad of [
+      "",
+      "abc",
+      "600123456",
+      "ASIAAB12CD34",
+      "ASIA AB12CD34",
+      "ABCD-AB12CD34",
+      "USA-AB12C",
+      "USA-AB12CD34EFG",
+      "USA--AB12CD34",
+      "USA-AB_12CD34",
+      "<b>USA</b>",
+      "ＵＳＡ-AB12CD34",
+    ]) {
       expect(cleanStarCode(bad)).toBeNull();
     }
+    expect(cleanStarCode("EUR-ABCDEF")).toBe("EUR-ABCDEF");
+    expect(cleanStarCode("EUR-ABCDEF1234")).toBe("EUR-ABCDEF1234");
+    expect(cleanStarCode("EUR-ABCDEF12345")).toBeNull();
+  });
+
+  it("refuses a prefix of another server", () => {
+    expect(cleanStarCode("USA-AB12CD34", "europe")).toBeNull();
+    expect(starCodeError("USA-AB12CD34", "europe")).toBe("codeServer");
+    expect(starCodeError("600123456", "europe")).toBe("code");
+    expect(starCodeError("EUR-AB12CD34", "europe")).toBeNull();
     expect(refusal({ starCode: "abc" })).toBe("starCode:code");
+    expect(refusal({ starCode: "ASIA-AB12CD34" })).toBe("starCode:codeServer");
+  });
+
+  it("lets an unchanged stored code through", () => {
+    expect(cleanStarCode(" old-planet ", "asia", "OLD-PLANET")).toBe("OLD-PLANET");
+    expect(cleanStarCode("OLD-PLANET2", "asia", "OLD-PLANET")).toBeNull();
+    expect(checkFriendCard({ ...DRAFT, starCode: "OLD-PLANET" }, "old-planet").ok).toBe(true);
+    expect(checkFriendCard({ ...DRAFT, starCode: "OLD-PLANET" }).ok).toBe(false);
+  });
+
+  it("builds a code from typing next to a server", () => {
+    expect(typeStarCode("ab12cd34", "asia")).toEqual({ code: "ASIA-AB12CD34", server: null });
+    expect(typeStarCode("ab 12-cd34", "asia")).toEqual({ code: "ASIA-AB12CD34", server: null });
+    expect(typeStarCode("", "asia")).toEqual({ code: "", server: null });
+    expect(typeStarCode("usa-1234567908", "asia")).toEqual({ code: "USA-1234567908", server: "america" });
+    expect(typeStarCode("thm-", "asia")).toEqual({ code: "", server: "tw" });
+    expect(typeStarCode("abcdefghijklmnop", "europe").code).toBe("EUR-ABCDEFGHIJ");
+    expect(typeStarCode("600123456", "")).toEqual({ code: "600123456", server: null });
+    expect(typeStarCode("old-planet", "asia", true)).toEqual({ code: "OLD-PLANET", server: null });
+  });
+
+  it("moves a code to another server", () => {
+    expect(retargetStarCode("USA-AB12CD34", "tw")).toBe("THM-AB12CD34");
+    expect(retargetStarCode("", "tw")).toBe("");
+    expect(retargetStarCode("OLD-PLANET", "tw")).toBe("OLD-PLANET");
+    expect(starCodeTail("ASIA-AB12CD34")).toBe("AB12CD34");
   });
 
   it("needs a server and a galaxy", () => {
     expect(refusal({ server: "" })).toBe("server:server");
     expect(refusal({ server: "moon" })).toBe("server:server");
     expect(refusal({ galaxy: "" })).toBe("galaxy:galaxy");
+  });
+
+  it("keeps the extra details to the fixed lists", () => {
+    expect(refusal({ languages: ["eng", "fra", "deu", "jpn"] })).toBe("languages:languages");
+    expect(refusal({ languages: ["xx"] })).toBe("languages:languages");
+    expect(refusal({ lookingFor: ["trade", "visit", "shop", "water", "quiet"] })).toBe("lookingFor:lookingFor");
+    expect(refusal({ lookingFor: ["pizza"] })).toBe("lookingFor:lookingFor");
+    expect(refusal({ playTime: "noon" })).toBe("playTime:playTime");
+    expect(refusal({ languages: [], lookingFor: [], playTime: "" })).toBeNull();
   });
 
   it("counts characters, not code units", () => {

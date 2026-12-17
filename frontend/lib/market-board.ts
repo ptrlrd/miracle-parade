@@ -2,7 +2,7 @@ import type { Locale } from "@/i18n/locales";
 import { RESET_LOCAL_HOUR, SERVER_UTC_OFFSET, isServer, type GameServer } from "@/lib/daily-reset";
 import type { DataTable } from "@/lib/data-tables";
 import { serverTime } from "@/lib/event-clock";
-import { FRIEND_NAME_MAX, cleanStarCode, textError, tidyText } from "@/lib/friend-card";
+import { FRIEND_NAME_MAX, readStarCode, starCodeError, textError, tidyText } from "@/lib/friend-card";
 import { localize } from "@/lib/localize";
 import { matchNames, type NamedEntry } from "@/lib/profit";
 import { normalizeQuery } from "@/lib/search-index";
@@ -298,6 +298,7 @@ export interface MarketListingFields {
 
 export type MarketDraftError =
   | "code"
+  | "codeServer"
   | "server"
   | "nameLong"
   | "characters"
@@ -341,10 +342,12 @@ export function checkMarketDraft(
   draft: MarketDraft,
   catalog: MarketCatalog,
   required: readonly string[] = [],
+  stored?: string | null,
 ): MarketDraftCheck {
-  const starCode = cleanStarCode(draft.starCode);
-  if (!starCode) return { ok: false, error: "code" };
   if (!isServer(draft.server)) return { ok: false, error: "server" };
+  const codeError = starCodeError(draft.starCode, draft.server, stored);
+  if (codeError) return { ok: false, error: codeError };
+  const starCode = draft.starCode.trim().toUpperCase();
   const name = tidyText(draft.name);
   const nameError = textError(name, FRIEND_NAME_MAX, "nameLong");
   if (nameError) return { ok: false, error: nameError as MarketDraftError };
@@ -409,7 +412,7 @@ export function parseMarketMemory(raw: string | null): MarketMemory {
   const text = (value: unknown, limit: number) =>
     typeof value === "string" && value.length <= limit ? value : "";
   return {
-    starCode: cleanStarCode(text(saved.starCode, 60)) ?? "",
+    starCode: readStarCode(text(saved.starCode, 60)),
     server: isServer(saved.server) ? saved.server : "",
     name: text(saved.name, 60),
     token: text(saved.token, 200),
@@ -628,8 +631,52 @@ export function stepPrice(typed: string | undefined, crop: MarketCrop, delta: 1 
   return String(Math.min(crop.max, Math.max(crop.min, Number(text) + delta)));
 }
 
-export function planetStepError(draft: MarketDraft): MarketDraftError | null {
-  if (!cleanStarCode(draft.starCode)) return "code";
+export function planetStepError(draft: MarketDraft, stored?: string | null): MarketDraftError | null {
   if (!isServer(draft.server)) return "server";
+  const codeError = starCodeError(draft.starCode, draft.server, stored);
+  if (codeError) return codeError;
   return textError(tidyText(draft.name), FRIEND_NAME_MAX, "nameLong") as MarketDraftError | null;
+}
+
+export interface MarketScanRow {
+  crop: { id: string; icon?: string | null } | null;
+  name: string;
+  price: number;
+  trend: "up" | "down";
+  check: boolean;
+}
+
+export interface MarketScan {
+  rows: MarketScanRow[];
+  readable: boolean;
+}
+
+export interface PictureRow {
+  cropId: string;
+  name: string;
+  price: string;
+  trend: "up" | "down";
+  check: boolean;
+}
+
+export function pictureRows(scan: MarketScan, crops: readonly MarketCrop[]): PictureRow[] {
+  const known = new Set(crops.map((crop) => crop.id));
+  const used = new Set<string>();
+  return scan.rows.map((row) => {
+    const id = row.crop && known.has(row.crop.id) && !used.has(row.crop.id) ? row.crop.id : "";
+    if (id) used.add(id);
+    return {
+      cropId: id,
+      name: row.name,
+      price: String(row.price),
+      trend: row.trend,
+      check: row.check || (row.crop !== null && id === ""),
+    };
+  });
+}
+
+export function pictureDraft(base: MarketDraft, rows: readonly PictureRow[]): MarketDraft {
+  const prices: Record<string, string> = {};
+  for (const row of rows) if (row.cropId) prices[row.cropId] = row.price.trim();
+  return { ...base, prices };
 }

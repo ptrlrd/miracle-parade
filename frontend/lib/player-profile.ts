@@ -1,5 +1,5 @@
 import { isServer, type GameServer } from "@/lib/daily-reset";
-import { cleanStarCode, tidyText } from "@/lib/friend-card";
+import { readStarCode, starCodeError, tidyText } from "@/lib/friend-card";
 
 export const PLAYER_NAME_MAX = 24;
 const UID = /^\d{6,12}$/;
@@ -29,16 +29,19 @@ export function readPlayerProfile(value: unknown): PlayerProfile {
     name: tidyText(text(saved.name)).slice(0, PLAYER_NAME_MAX),
     uid: UID.test(uid) ? uid : "",
     server: isServer(server) ? server : "",
-    starCode: cleanStarCode(text(saved.starCode)) ?? "",
+    starCode: readStarCode(text(saved.starCode)),
     neighbor: NEIGHBOR.test(text(saved.neighbor)) ? text(saved.neighbor) : "",
   };
 }
 
-export function checkPlayerDraft(draft: Record<keyof PlayerProfile, string>): PlayerCheck {
+export function checkPlayerDraft(
+  draft: Record<keyof PlayerProfile, string>,
+  stored?: string | null,
+): PlayerCheck {
   const uid = draft.uid.trim();
   if (uid && !UID.test(uid)) return { ok: false, field: "uid" };
-  const starCode = draft.starCode.trim() ? cleanStarCode(draft.starCode) : "";
-  if (starCode === null) return { ok: false, field: "starCode" };
+  const starCode = draft.starCode.trim().toUpperCase();
+  if (starCode && starCodeError(starCode, draft.server, stored)) return { ok: false, field: "starCode" };
   return {
     ok: true,
     player: {

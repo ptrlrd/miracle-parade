@@ -147,7 +147,7 @@ const CATALOG: MarketCatalog = buildMarketCatalog({
 });
 
 const DRAFT: MarketDraft = {
-  starCode: " abcd-1234 ",
+  starCode: " eur-abcd1234 ",
   server: "europe",
   name: "  Mochi ",
   prices: { tomato: "40" },
@@ -270,7 +270,7 @@ describe("a listing draft", () => {
     expect(checkMarketDraft(DRAFT, CATALOG)).toEqual({
       ok: true,
       listing: {
-        starCode: "ABCD-1234",
+        starCode: "EUR-ABCD1234",
         server: "europe",
         name: "Mochi",
         crops: [{ id: "tomato", price: 40 }],
@@ -335,14 +335,14 @@ describe("what the browser remembers", () => {
 
   it("keeps only well-formed fields", () => {
     const raw = JSON.stringify({
-      starCode: "abcd-1234",
+      starCode: "eur-abcd1234",
       server: "moon",
       name: 7,
       token: "t".repeat(43),
       recent: ["furniture.lamp", 3, "x".repeat(90)],
     });
     expect(parseMarketMemory(raw)).toEqual({
-      starCode: "ABCD-1234",
+      starCode: "EUR-ABCD1234",
       server: "",
       name: "",
       token: "t".repeat(43),

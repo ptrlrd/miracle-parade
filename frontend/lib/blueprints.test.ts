@@ -195,6 +195,9 @@ describe("checking a blueprint", () => {
   it("turns a saved blueprint back into a draft", () => {
     const saved: Blueprint = {
       id: "6f1c2a5e-0d7b-4c11-9a8e-2b3c4d5e6f70",
+      kind: "blueprint",
+      look: "",
+      lookCard: null,
       server: "asia",
       title: "Reading nook",
       code: "BP-1",

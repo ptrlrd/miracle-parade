@@ -117,16 +117,6 @@ class PlayerIn(BaseModel):
             raise ValueError("Unknown server.")
         return value
 
-    @field_validator("star_code")
-    @classmethod
-    def _a_star_code(cls, value: str) -> str:
-        if not value.strip():
-            return ""
-        try:
-            return friends.clean_star_code(value)
-        except Invalid as wrong:
-            raise ValueError(str(wrong)) from wrong
-
 
 class PushIn(BaseModel):
     endpoint: str = Field(min_length=10, max_length=1000, pattern=r"^https://")
@@ -342,6 +332,7 @@ def save_planet(
     player = body.player.model_dump(by_alias=True) if body.player else stored.get("player")
     if body.player:
         players.check_neighbor(db, player)
+        player = players.check_star_code(player, stored.get("player"))
     principal.user.planet = players.with_player(planet, player)
     db.commit()
     return _planet(principal.user.planet)

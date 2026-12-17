@@ -47,6 +47,7 @@ export const STATIC_PATHS = [
   "/tools/crafting-calculator",
   "/tools/friend-board",
   "/minicorner",
+  "/minicorner/outfits",
   "/tools/code-board",
   "/tools/trade-board",
   "/tools/questions",

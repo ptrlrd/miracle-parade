@@ -7,6 +7,11 @@ import type { Localized } from "@/types/game-data";
 export const BLUEPRINTS_PATH = "/minicorner";
 export const SHARE_PATH = "/minicorner/share";
 export const SAVED_PATH = "/minicorner/saved";
+export const OUTFITS_PATH = "/minicorner/outfits";
+export const OUTFIT_SHARE_PATH = "/minicorner/outfits/share";
+export const POST_KINDS = ["blueprint", "outfit"] as const;
+export type PostKind = (typeof POST_KINDS)[number];
+export const OUTFIT_PIECES_MAX = 30;
 export const CREATORS_PATH = "/minicorner/creators";
 export const COLLECTIONS_PATH = "/minicorner/collections";
 export const IMAGES_MAX = 6;
@@ -66,11 +71,27 @@ export interface CreatorCard {
 
 export interface CreatorProfile extends CreatorCard {
   bio: string;
+  greeting: string;
+  server: GameServer | "";
+  galaxy: "hexia" | "taffeh" | "";
+  planetName: string;
+  homeLevel: number | null;
+  languages: string[];
+  lookingFor: string[];
+  playTime: string;
+  adult: boolean;
+  neighbors: string[];
+  wearing: string[];
 }
+
+export type CreatorProfileFields = Omit<CreatorProfile, "wearing">;
 
 export interface Blueprint {
   id: string;
-  server: GameServer;
+  kind: PostKind;
+  look: string;
+  lookCard: string | null;
+  server: GameServer | "";
   title: string;
   code: string;
   note: string;
@@ -123,8 +144,10 @@ export interface CollectionPage extends CollectionSummary {
 
 export interface CreatorPage {
   creator: CreatorProfile;
+  look: unknown;
   since: string;
   blueprints: number;
+  outfits: number;
   likes: number;
   followers: number;
   collections: CollectionSummary[];
@@ -226,6 +249,59 @@ export const EMPTY_QUERY: BlueprintQuery = {
   sort: "liked",
   page: 1,
 };
+
+const LOOK_CODE = /^[A-Za-z0-9_-]{8,400}$/;
+
+export function lookCodeFrom(text: string | null | undefined): string {
+  const raw = (text ?? "").trim();
+  if (!raw) return "";
+  let code = raw;
+  if (/[/?=]/.test(raw)) {
+    try {
+      const url = new URL(raw, "https://miracleparade.com");
+      code = url.searchParams.get("l") ?? url.searchParams.get("look") ?? "";
+    } catch {
+      code = "";
+    }
+  }
+  return LOOK_CODE.test(code) ? code : "";
+}
+
+export function postPicture(post: Pick<Blueprint, "image" | "lookCard">): BlueprintImage | null {
+  if (post.image) return post.image;
+  return post.lookCard ? { large: post.lookCard, small: post.lookCard } : null;
+}
+
+export function sharePathFor(kind: PostKind): string {
+  return kind === "outfit" ? OUTFIT_SHARE_PATH : SHARE_PATH;
+}
+
+export function listPathFor(kind: PostKind): string {
+  return kind === "outfit" ? OUTFITS_PATH : BLUEPRINTS_PATH;
+}
+
+export type OutfitError = "title" | "titleLong" | "noteLong" | "empty" | "look" | "piecesMany" | "characters" | "mention" | "link";
+
+export type OutfitCheck =
+  | { ok: true; outfit: OutfitFields }
+  | { ok: false; field: "title" | "note" | "look" | "pieces"; error: OutfitError };
+
+export function checkOutfit(draft: { title: string; note: string; look: string; pieces: readonly string[] }): OutfitCheck {
+  const title = tidyText(draft.title);
+  if (!title) return { ok: false, field: "title", error: "title" };
+  const titleError = textError(title, TITLE_MAX, "nameLong");
+  if (titleError) return { ok: false, field: "title", error: titleError === "nameLong" ? "titleLong" : (titleError as OutfitError) };
+  const note = tidyText(draft.note);
+  const noteError = textError(note, NOTE_MAX, "nameLong");
+  if (noteError) return { ok: false, field: "note", error: noteError === "nameLong" ? "noteLong" : (noteError as OutfitError) };
+  const typed = draft.look.trim();
+  const look = lookCodeFrom(typed);
+  if (typed && !look) return { ok: false, field: "look", error: "look" };
+  const refs = [...new Set(draft.pieces)].filter((ref) => /^clothing\.[A-Za-z0-9_-]{1,40}$/.test(ref));
+  if (refs.length > OUTFIT_PIECES_MAX) return { ok: false, field: "pieces", error: "piecesMany" };
+  if (!look && refs.length === 0) return { ok: false, field: "pieces", error: "empty" };
+  return { ok: true, outfit: { kind: "outfit", look, title, note, pieces: refs.map((ref) => ({ ref, qty: 1 })) } };
+}
 
 export function isBlueprintId(value: string): boolean {
   return ID.test(value);
@@ -341,6 +417,14 @@ export interface BlueprintDraft {
   note: string;
   placeTags: number[];
   styleTags: number[];
+  pieces: BlueprintPiece[];
+}
+
+export interface OutfitFields {
+  kind: "outfit";
+  look: string;
+  title: string;
+  note: string;
   pieces: BlueprintPiece[];
 }
 

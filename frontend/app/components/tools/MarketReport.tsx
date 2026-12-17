@@ -255,6 +255,15 @@ export function MarketReportsPanel({ stamp, onChanged }: { stamp: number; onChan
                 {[...listing.crops, ...listing.shop].join(", ")}
               </p>
             )}
+            {listing.photo && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={listing.photo}
+                alt=""
+                loading="lazy"
+                className="aspect-[5/7] h-28 w-20 rounded-ctl border-2 border-line object-cover"
+              />
+            )}
             <div className="flex flex-wrap items-center gap-2">
               <Button
                 variant="secondary"
@@ -264,6 +273,15 @@ export function MarketReportsPanel({ stamp, onChanged }: { stamp: number; onChan
               >
                 {t("admin.dismiss")}
               </Button>
+              {listing.photo && (
+                <ConfirmButton
+                  danger
+                  label={t("admin.removePhoto")}
+                  confirmLabel={fb("removeYes")}
+                  cancelLabel={fb("keep")}
+                  onConfirm={() => act(() => editorApi.removeMarketPhoto(listing.listingId))}
+                />
+              )}
               <ConfirmButton
                 danger
                 label={fb("remove")}

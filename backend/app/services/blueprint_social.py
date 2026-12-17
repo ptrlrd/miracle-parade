@@ -16,8 +16,12 @@ from app.models import (
     BlueprintCommentReport,
     BlueprintCreator,
     BlueprintFollow,
+    Entity,
     Notification,
+    User,
 )
+from app.serialize import public_condition
+from app.services import player_fields
 from app.services.blueprints import (
     HIDE_AT_REPORTS,
     creator_card,
@@ -26,7 +30,7 @@ from app.services.blueprints import (
     payloads,
 )
 from app.services.editing import Actor, Forbidden, Invalid, NotFound
-from app.services.friends import clean_text
+from app.services.friends import GALAXIES, SERVERS, clean_text
 from app.services.stats import require_admin
 
 logger = logging.getLogger("miracleparade.blueprints")
@@ -37,6 +41,11 @@ RESERVED_HANDLES = frozenset(
 )
 NAME_MAX = 30
 BIO_MAX = 160
+PLANET_MAX = 20
+GREETING_MAX = 60
+NEIGHBORS_MAX = 3
+WEARING_MAX = 20
+HOME_LEVELS = range(1, 6)
 COLLECTION_TITLE_MAX = 40
 COLLECTION_NOTE_MAX = 200
 COLLECTIONS_MAX = 50
@@ -55,7 +64,84 @@ def _person(actor: Actor) -> None:
 
 
 def profile_payload(creator: BlueprintCreator) -> dict[str, Any]:
-    return {"handle": creator.handle, "name": creator.name, "bio": creator.bio}
+    return {
+        "handle": creator.handle,
+        "name": creator.name,
+        "bio": creator.bio,
+        "greeting": creator.greeting,
+        "server": creator.server,
+        "galaxy": creator.galaxy,
+        "planetName": creator.planet_name,
+        "homeLevel": creator.home_level,
+        "languages": list(creator.languages),
+        "lookingFor": list(creator.looking_for),
+        "playTime": creator.play_time,
+        "adult": creator.adult,
+        "neighbors": list(creator.neighbors),
+        "wearing": list(creator.wearing),
+    }
+
+
+BODY_LOOK_SLOTS = ("hair", "eyes", "eyebrows", "brows", "face", "blush")
+BODY_LOOK_COLORS = ("skin", "hair_color", "eye_color")
+
+
+def body_look(session: Session, creator: BlueprintCreator) -> dict[str, Any] | None:
+    user = session.get(User, creator.user_id)
+    saved = ((user.planet if user else None) or {}).get("character")
+    if not isinstance(saved, dict):
+        return None
+    worn = saved.get("pieces") if isinstance(saved.get("pieces"), dict) else {}
+    look: dict[str, Any] = {
+        "pieces": {slot: worn[slot] for slot in BODY_LOOK_SLOTS if isinstance(worn.get(slot), int)}
+    }
+    for key in BODY_LOOK_COLORS:
+        if isinstance(saved.get(key), str) and saved[key]:
+            look[key] = saved[key]
+    return look if look["pieces"] or len(look) > 1 else None
+
+
+def _public_refs(session: Session, refs: Any, kind: str, most: int, label: str) -> list[str]:
+    if refs is None:
+        return []
+    if not isinstance(refs, list) or not all(isinstance(each, str) for each in refs):
+        raise Invalid(f"The {label} must be a list.")
+    unique = list(dict.fromkeys(refs))
+    if len(unique) > most:
+        raise Invalid(f"Pick up to {most} for {label}.")
+    if unique:
+        known = set(
+            session.scalars(
+                select(Entity.key).where(
+                    Entity.key.in_(unique), Entity.kind == kind, public_condition()
+                )
+            )
+        )
+        if missing := [ref for ref in unique if ref not in known]:
+            raise Invalid(f"Unknown {kind}: {missing[0][:60]}.")
+    return unique
+
+
+def _choice(value: Any, allowed: tuple[str, ...], label: str) -> str:
+    text = value or ""
+    if text and text not in allowed:
+        raise Invalid(f"Pick a {label} from the list.")
+    return text
+
+
+def _home_level(value: Any) -> int | None:
+    if value is None or value == "":
+        return None
+    if not isinstance(value, int) or isinstance(value, bool) or value not in HOME_LEVELS:
+        raise Invalid("Home level is a number from 1 to 5.")
+    return value
+
+
+def set_wearing(session: Session, actor: Actor, pieces: Any) -> dict[str, Any]:
+    creator = _require_profile(session, actor)
+    creator.wearing = _public_refs(session, pieces, "clothing", WEARING_MAX, "clothing")
+    session.flush()
+    return profile_payload(creator)
 
 
 def my_profile(session: Session, actor: Actor) -> dict[str, Any] | None:
@@ -84,7 +170,28 @@ def save_profile(session: Session, actor: Actor, body: dict[str, Any]) -> dict[s
     name = clean_text(body.get("name", ""), NAME_MAX, "name")
     if not name:
         raise Invalid("Give your creator profile a name.")
-    bio = clean_text(body.get("bio", ""), BIO_MAX, "bio")
+    creator = session.get(BlueprintCreator, actor.user_id)
+
+    def given(field: str, default: Any) -> Any:
+        if field in body:
+            return body[field]
+        return getattr(creator, field) if creator is not None else default
+
+    bio = clean_text(given("bio", ""), BIO_MAX, "bio")
+    details = {
+        "greeting": clean_text(given("greeting", "") or "", GREETING_MAX, "greeting"),
+        "server": _choice(given("server", ""), SERVERS, "server"),
+        "galaxy": _choice(given("galaxy", ""), GALAXIES, "galaxy"),
+        "planet_name": clean_text(given("planet_name", "") or "", PLANET_MAX, "planet name"),
+        "home_level": _home_level(given("home_level", None)),
+        "languages": player_fields.languages(given("languages", [])),
+        "looking_for": player_fields.looking_for(given("looking_for", [])),
+        "play_time": player_fields.play_time(given("play_time", "")),
+        "adult": bool(given("adult", False)),
+        "neighbors": _public_refs(
+            session, given("neighbors", []), "neighbor", NEIGHBORS_MAX, "neighbors"
+        ),
+    }
     taken = session.scalar(
         select(BlueprintCreator.user_id).where(
             BlueprintCreator.handle == handle, BlueprintCreator.user_id != actor.user_id
@@ -92,12 +199,15 @@ def save_profile(session: Session, actor: Actor, body: dict[str, Any]) -> dict[s
     )
     if taken:
         raise Invalid("That handle is taken.")
-    creator = session.get(BlueprintCreator, actor.user_id)
     if creator is None:
-        creator = BlueprintCreator(user_id=actor.user_id, handle=handle, name=name, bio=bio)
+        creator = BlueprintCreator(
+            user_id=actor.user_id, handle=handle, name=name, bio=bio, wearing=[], **details
+        )
         session.add(creator)
     else:
         creator.handle, creator.name, creator.bio = handle, name, bio
+        for field, value in details.items():
+            setattr(creator, field, value)
     session.flush()
     return profile_payload(creator)
 
@@ -117,6 +227,9 @@ def creator_page(session: Session, handle: str) -> dict[str, Any]:
     count, likes = session.execute(
         select(func.count(), func.coalesce(func.sum(Blueprint.likes), 0)).where(*shown)
     ).one()
+    outfits = session.scalar(
+        select(func.count()).select_from(Blueprint).where(*shown, Blueprint.kind == "outfit")
+    )
     followers = session.scalar(
         select(func.count())
         .select_from(BlueprintFollow)
@@ -133,8 +246,10 @@ def creator_page(session: Session, handle: str) -> dict[str, Any]:
     ).all()
     return {
         "creator": profile_payload(creator),
+        "look": body_look(session, creator),
         "since": creator.created_at.astimezone(UTC).date().isoformat(),
-        "blueprints": count or 0,
+        "blueprints": (count or 0) - (outfits or 0),
+        "outfits": outfits or 0,
         "likes": int(likes or 0),
         "followers": followers or 0,
         "collections": [_collection_summary(session, each) for each in collections],
@@ -633,4 +748,4 @@ def report_comment(session: Session, actor: Actor, comment_id: uuid.UUID) -> Non
 def feed(session: Session, actor: Actor, page: int) -> dict[str, Any]:
     from app.services.blueprints import listing
 
-    return listing(session, sort="new", page=page, owners=following_ids(session, actor))
+    return listing(session, sort="new", page=page, owners=following_ids(session, actor), kind=None)

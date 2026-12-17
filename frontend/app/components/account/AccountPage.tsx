@@ -15,6 +15,7 @@ import { AccountSettings } from "./AccountSettings";
 import { AccountTabs, useHash } from "./AccountTabs";
 import { ADMIN_TABS } from "./admin-tabs";
 import { MyCharacterPanel } from "./MyCharacterPanel";
+import { PassportPanel } from "./PassportPanel";
 import { PlayerForm } from "./PlayerForm";
 import {
   MyPlanetPanel,
@@ -24,8 +25,8 @@ import {
 
 const TABS = ["profile", "collection", "settings"] as const;
 type Tab = (typeof TABS)[number];
-const PROFILE_PARTS = ["planet", "character"] as const;
-const ALIASES: Record<string, Tab> = { planet: "profile", character: "profile", account: "settings" };
+const PROFILE_PARTS = ["planet", "character", "passport"] as const;
+const ALIASES: Record<string, Tab> = { planet: "profile", character: "profile", passport: "profile", account: "settings" };
 
 function tabFor(hash: string): Tab {
   if ((TABS as readonly string[]).includes(hash)) return hash as Tab;
@@ -83,6 +84,7 @@ function Profile({
         {t("savedAccount")}
       </p>
       <PlayerForm neighbors={neighbors} />
+      <PassportPanel />
       <div id="planet" className="mt-8 scroll-mt-24 border-t-4 border-dotted border-line pt-7">
         <MyPlanetPanel neighbors={neighbors} planets={planets} />
       </div>

@@ -9,11 +9,21 @@ import { BlueprintImages } from "@/app/components/blueprints/BlueprintImages";
 import { BlueprintGrid } from "@/app/components/blueprints/BlueprintGrid";
 import { ByLine, FollowButton } from "@/app/components/blueprints/SocialParts";
 import { BlueprintPicture, CopyBlueprintCode } from "@/app/components/blueprints/BlueprintParts";
-import { IconTile, LeafHeading, SectionMark, Tag } from "@/app/components/ui";
+import { IconTile, LeafHeading, SectionMark, Tag, buttonClasses } from "@/app/components/ui";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { resolveRefs } from "@/lib/api";
-import { BLUEPRINTS_PATH, creatorHref, groupPieces, pieceKind, tagNames, type Blueprint } from "@/lib/blueprints";
+import {
+  BLUEPRINTS_PATH,
+  creatorHref,
+  groupPieces,
+  listPathFor,
+  pieceKind,
+  postPicture,
+  tagNames,
+  type Blueprint,
+} from "@/lib/blueprints";
+import { cn } from "@/lib/cn";
 import { getBlueprint, getBlueprintTags } from "@/lib/blueprints-server";
 import { entityHref } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
@@ -34,6 +44,13 @@ async function placeName(blueprint: Blueprint, locale: Locale): Promise<string> 
 }
 
 async function summarize(blueprint: Blueprint, locale: Locale): Promise<{ heading: string; description: string }> {
+  if (blueprint.kind === "outfit") {
+    const outfit = await getTranslations("outfitPosts");
+    return {
+      heading: outfit("metaHeading"),
+      description: clip(blueprint.note || outfit("metaDescription", { count: blueprint.pieceCount })),
+    };
+  }
   const [t, place] = await Promise.all([getTranslations("blueprints"), placeName(blueprint, locale)]);
   const heading = place ? t("heading", { place }) : t("headingPlain");
   const description =
@@ -58,7 +75,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     href,
     ...(blueprint.image
       ? { images: [{ url: blueprint.image.large, width: 1600, height: 1000, alt: blueprint.title }] }
-      : {}),
+      : blueprint.lookCard
+        ? { images: [{ url: blueprint.lookCard, width: 1200, height: 630, alt: blueprint.title }] }
+        : {}),
   });
   return {
     title,
@@ -104,7 +123,15 @@ async function Detail({ params }: Props) {
     ).catch(() => [] as Entity[]),
     summarize(blueprint, locale),
   ]);
-  const [seo, social] = await Promise.all([getTranslations("seo"), getTranslations("blueprintSocial")]);
+  const [seo, social, outfit] = await Promise.all([
+    getTranslations("seo"),
+    getTranslations("blueprintSocial"),
+    getTranslations("outfitPosts"),
+  ]);
+  const isOutfit = blueprint.kind === "outfit";
+  const listPath = listPathFor(blueprint.kind);
+  const listName = isOutfit ? outfit("title") : t("title");
+  const picture = postPicture(blueprint);
   const byId = new Map<string, Entity>(entities.map((entity) => [entity.id, entity]));
   const placeNames = tagNames(tags.places);
   const styleNames = tagNames(tags.styles);
@@ -125,6 +152,7 @@ async function Detail({ params }: Props) {
       itemListElement: [
         { name: seo("home"), path: "/" },
         { name: t("title"), path: BLUEPRINTS_PATH },
+        ...(isOutfit ? [{ name: listName, path: listPath }] : []),
         { name: blueprint.title, path: href },
       ].map((crumb, at) => ({
         "@type": "ListItem",
@@ -143,7 +171,11 @@ async function Detail({ params }: Props) {
       description,
       inLanguage: HTML_LANG[locale],
       dateCreated: blueprint.sharedOn,
-      ...(blueprint.images.length > 0 ? { image: blueprint.images.map((image) => image.large) } : {}),
+      ...(blueprint.images.length > 0
+        ? { image: blueprint.images.map((image) => image.large) }
+        : picture
+          ? { image: picture.large }
+          : {}),
       ...(blueprint.by
         ? {
             author: {
@@ -164,13 +196,13 @@ async function Detail({ params }: Props) {
         interactionType: "https://schema.org/LikeAction",
         userInteractionCount: blueprint.likes,
       },
-      isPartOf: { "@type": "CollectionPage", name: t("title"), url: absoluteUrl(localePath(BLUEPRINTS_PATH, locale)) },
+      isPartOf: { "@type": "CollectionPage", name: listName, url: absoluteUrl(localePath(listPath, locale)) },
       about: { "@type": "VideoGame", name: GAME_NAME, publisher: "HoYoverse" },
     },
   ];
 
   const facts: { label: string; value: ReactNode }[] = [
-    { label: t("server"), value: serverName(blueprint.server) },
+    ...(blueprint.server ? [{ label: t("server"), value: serverName(blueprint.server) }] : []),
     ...(blueprint.creator ? [{ label: t("creator"), value: blueprint.creator }] : []),
     { label: t("piecesLabel"), value: t("pieces", { count: blueprint.pieceCount }) },
     { label: t("sharedLabel"), value: <time dateTime={blueprint.sharedOn}>{shared}</time> },
@@ -189,6 +221,16 @@ async function Detail({ params }: Props) {
         <Link href={BLUEPRINTS_PATH} className="link">
           {t("title")}
         </Link>
+        {isOutfit && (
+          <>
+            <span aria-hidden className="px-1.5 text-muted">
+              /
+            </span>
+            <Link href={listPath} className="link">
+              {listName}
+            </Link>
+          </>
+        )}
       </p>
       <header className="mt-1.5">
         <h1 className="break-words">{blueprint.title}</h1>
@@ -230,6 +272,17 @@ async function Detail({ params }: Props) {
         <div className="min-w-0">
           {blueprint.images.length > 0 ? (
             <BlueprintImages images={blueprint.images} title={blueprint.title} />
+          ) : blueprint.lookCard ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={blueprint.lookCard}
+              alt={t("pictureOf", { title: blueprint.title })}
+              width={1200}
+              height={630}
+              decoding="async"
+              fetchPriority="high"
+              className="w-full rounded-ctl border-4 border-snow bg-panel-edge object-contain"
+            />
           ) : (
             <BlueprintPicture image={null} title={blueprint.title} large />
           )}
@@ -242,9 +295,34 @@ async function Detail({ params }: Props) {
         </div>
 
         <aside aria-labelledby="blueprint-code" className="panel flex h-max flex-col gap-3">
-          <LeafHeading id="blueprint-code" title={heading} tone="furniture" className="mb-0" />
-          <CopyBlueprintCode code={blueprint.code} className="self-start text-base" />
-          <p className="text-fine text-muted">{t("howTo")}</p>
+          <LeafHeading
+            id="blueprint-code"
+            title={isOutfit ? outfit("heading") : heading}
+            tone="furniture"
+            className="mb-0"
+          />
+          {isOutfit ? (
+            blueprint.look ? (
+              <>
+                <Link
+                  href={`/tools/outfit-studio?l=${blueprint.look}`}
+                  rel="nofollow"
+                  prefetch={false}
+                  className={cn(buttonClasses(), "min-h-11 self-start")}
+                >
+                  {outfit("openInStudio")}
+                </Link>
+                <p className="text-fine text-muted">{outfit("openInStudioHint")}</p>
+              </>
+            ) : (
+              <p className="text-fine text-muted">{outfit("noLook")}</p>
+            )
+          ) : (
+            <>
+              <CopyBlueprintCode code={blueprint.code} className="self-start text-base" />
+              <p className="text-fine text-muted">{t("howTo")}</p>
+            </>
+          )}
           <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1.5 border-t-2 border-dotted border-line pt-3 text-small">
             {facts.map((fact) => (
               <div key={fact.label} className="contents">
@@ -253,26 +331,30 @@ async function Detail({ params }: Props) {
               </div>
             ))}
           </dl>
-          <BlueprintActions id={blueprint.id} likes={blueprint.likes} />
+          <BlueprintActions id={blueprint.id} likes={blueprint.likes} kind={blueprint.kind} />
         </aside>
       </div>
 
       <section aria-labelledby="required" className="mt-8">
         <LeafHeading
           id="required"
-          title={t("required")}
+          title={isOutfit ? outfit("wearing") : t("required")}
           tone="furniture"
           variant="article"
           count={blueprint.pieceCount}
         />
-        {groups.length === 0 && <p className="text-small text-muted">{t("noPieces")}</p>}
+        {groups.length === 0 && (
+          <p className="text-small text-muted">{isOutfit ? outfit("noPieces") : t("noPieces")}</p>
+        )}
         {groups.map(({ group, pieces }) => {
           return (
             <div key={group} className="mt-4 first:mt-0">
-              <h3 className="mb-2 flex items-center gap-2 text-subhead">
-                <SectionMark tone="furniture" className="size-4" />
-                {t(`groups.${group}`)}
-              </h3>
+              {!isOutfit && (
+                <h3 className="mb-2 flex items-center gap-2 text-subhead">
+                  <SectionMark tone="furniture" className="size-4" />
+                  {t(`groups.${group}`)}
+                </h3>
+              )}
               <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(13rem,100%),1fr))] gap-2">
                 {pieces.map((piece) => {
                   const entity = byId.get(piece.ref);

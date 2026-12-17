@@ -659,6 +659,12 @@ export class CharacterScene {
     else this.stage.showWhole(instant);
   }
 
+  setFrozen(frozen: boolean): void {
+    this.mixer.timeScale = frozen ? 0 : 1;
+    if (frozen) this.stage.setAutoRotate(false);
+    this.stage.invalidate();
+  }
+
   setMotion(motion: Motion | null): void {
     const reframe = motion?.still !== this.motion?.still;
     this.motion = motion;

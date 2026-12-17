@@ -9,7 +9,14 @@ from sqlalchemy import delete, func, literal, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
-from app.models import Blueprint, BlueprintCreator, BlueprintLike, BlueprintReport, Entity
+from app.models import (
+    Blueprint,
+    BlueprintCreator,
+    BlueprintLike,
+    BlueprintReport,
+    Entity,
+    StudioCard,
+)
 from app.serialize import public_condition
 from app.services import uploads
 from app.services.editing import Actor, Forbidden, Invalid, NotFound
@@ -25,6 +32,10 @@ PLACES_MAX = 2
 STYLES_MAX = 2
 PIECE_KINDS = ("furniture", "forage", "crop", "item")
 PIECES_MAX = 150
+KINDS = ("blueprint", "outfit")
+OUTFIT_PIECE_KINDS = ("clothing",)
+OUTFIT_PIECES_MAX = 30
+LOOK = re.compile(r"[A-Za-z0-9_-]{8,400}")
 QTY_MAX = 999
 TITLE_MAX = 60
 NOTE_MAX = 200
@@ -68,14 +79,33 @@ def creators_of(session: Session, user_ids: set[uuid.UUID]) -> dict[uuid.UUID, B
     return {creator.user_id: creator for creator in found}
 
 
+def look_cards(session: Session, found: list[Blueprint]) -> dict[str, str]:
+    codes = {blueprint.look for blueprint in found if blueprint.look and not blueprint.images}
+    if not codes:
+        return {}
+    cards = session.scalars(
+        select(StudioCard).where(StudioCard.code.in_(codes), StudioCard.removed.is_(False))
+    )
+    return {card.code: uploads.object_url(card.key) for card in cards}
+
+
 def payloads(session: Session, found: list[Blueprint]) -> list[dict[str, Any]]:
     creators = creators_of(session, {blueprint.user_id for blueprint in found})
-    return [payload(blueprint, creators.get(blueprint.user_id)) for blueprint in found]
+    cards = look_cards(session, found)
+    return [
+        payload(blueprint, creators.get(blueprint.user_id), cards.get(blueprint.look))
+        for blueprint in found
+    ]
 
 
-def payload(blueprint: Blueprint, by: BlueprintCreator | None = None) -> dict[str, Any]:
+def payload(
+    blueprint: Blueprint, by: BlueprintCreator | None = None, look_card: str | None = None
+) -> dict[str, Any]:
     return {
+        "lookCard": look_card,
         "id": str(blueprint.id),
+        "kind": blueprint.kind,
+        "look": blueprint.look,
         "server": blueprint.server,
         "title": blueprint.title,
         "code": blueprint.code,
@@ -96,12 +126,10 @@ def payload(blueprint: Blueprint, by: BlueprintCreator | None = None) -> dict[st
 
 
 def own_payload(session: Session, blueprint: Blueprint) -> dict[str, Any]:
-    by = session.get(BlueprintCreator, blueprint.user_id)
-    return {**payload(blueprint, by), "hidden": blueprint.hidden}
+    return {**payloads(session, [blueprint])[0], "hidden": blueprint.hidden}
 
 
 def detail_payload(session: Session, blueprint: Blueprint) -> dict[str, Any]:
-    by = session.get(BlueprintCreator, blueprint.user_id)
     source = session.get(Blueprint, blueprint.remix_of) if blueprint.remix_of else None
     remixes = session.scalars(
         select(Blueprint)
@@ -110,7 +138,7 @@ def detail_payload(session: Session, blueprint: Blueprint) -> dict[str, Any]:
         .limit(REMIXES_SHOWN)
     ).all()
     return {
-        **payload(blueprint, by),
+        **payloads(session, [blueprint])[0],
         "remixSource": payloads(session, [source])[0] if source and not source.hidden else None,
         "remixes": payloads(session, list(remixes)),
     }
@@ -125,23 +153,37 @@ def _tags(values: list[int], allowed: frozenset[int], most: int, label: str) -> 
     return tags
 
 
-def clean_pieces(session: Session, pieces: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def clean_pieces(
+    session: Session,
+    pieces: list[dict[str, Any]],
+    kinds: tuple[str, ...] = PIECE_KINDS,
+    most: int = PIECES_MAX,
+) -> list[dict[str, Any]]:
+    outfit = kinds == OUTFIT_PIECE_KINDS
     counts: dict[str, int] = {}
     for piece in pieces:
         ref = str(piece.get("ref", ""))
         qty = piece.get("qty")
-        if not REF.fullmatch(ref) or ref.split(".", 1)[0] not in PIECE_KINDS:
-            raise Invalid("A piece is not furniture, a plant or an item.")
+        if not REF.fullmatch(ref) or ref.split(".", 1)[0] not in kinds:
+            raise Invalid(
+                "A piece is not clothing."
+                if outfit
+                else "A piece is not furniture, a plant or an item."
+            )
         if not isinstance(qty, int) or isinstance(qty, bool) or not 1 <= qty <= QTY_MAX:
             raise Invalid(f"Each piece needs a count from 1 to {QTY_MAX}.")
-        counts[ref] = min(counts.get(ref, 0) + qty, QTY_MAX)
-    if len(counts) > PIECES_MAX:
-        raise Invalid(f"A blueprint can list up to {PIECES_MAX} different pieces.")
+        counts[ref] = 1 if outfit else min(counts.get(ref, 0) + qty, QTY_MAX)
+    if len(counts) > most:
+        raise Invalid(
+            f"An outfit can list up to {most} pieces."
+            if outfit
+            else f"A blueprint can list up to {most} different pieces."
+        )
     if counts:
         known = set(
             session.scalars(
                 select(Entity.key).where(
-                    Entity.key.in_(counts), Entity.kind.in_(PIECE_KINDS), public_condition()
+                    Entity.key.in_(counts), Entity.kind.in_(kinds), public_condition()
                 )
             )
         )
@@ -150,7 +192,51 @@ def clean_pieces(session: Session, pieces: list[dict[str, Any]]) -> list[dict[st
     return [{"ref": ref, "qty": qty} for ref, qty in counts.items()]
 
 
+def kind_of(body: dict[str, Any]) -> str:
+    kind = body.get("kind") or "blueprint"
+    if kind not in KINDS:
+        raise Invalid("A post is a blueprint or an outfit.")
+    return kind
+
+
+def _outfit_fields(session: Session, body: dict[str, Any]) -> dict[str, Any]:
+    title = clean_text(body.get("title", ""), TITLE_MAX, "title")
+    if not title:
+        raise Invalid("Give the outfit a name.")
+    if body.get("code"):
+        raise Invalid("An outfit has no blueprint code.")
+    server = body.get("server") or ""
+    if server and server not in SERVERS:
+        raise Invalid("That server is not one of the game's servers.")
+    if body.get("placeTags"):
+        raise Invalid("Places and rooms are for blueprints.")
+    look = str(body.get("look") or "").strip()
+    if look and not LOOK.fullmatch(look):
+        raise Invalid("That Outfit studio look could not be read.")
+    pieces = clean_pieces(session, body.get("pieces", []), OUTFIT_PIECE_KINDS, OUTFIT_PIECES_MAX)
+    if not look and not pieces:
+        raise Invalid("Add an Outfit studio look or at least one piece of clothing.")
+    return {
+        "kind": "outfit",
+        "look": look,
+        "remix_of": _remix_source(session, body.get("remixOf"), "outfit"),
+        "server": server,
+        "title": title,
+        "code": "",
+        "note": clean_text(body.get("note", ""), NOTE_MAX, "note"),
+        "creator": clean_text(body.get("creator", ""), CREATOR_MAX, "creator name"),
+        "place_tags": [],
+        "style_tags": _tags(body.get("styleTags", []), STYLE_TAGS, STYLES_MAX, "styles"),
+        "pieces": pieces,
+        "piece_count": len(pieces),
+    }
+
+
 def _fields(session: Session, body: dict[str, Any]) -> dict[str, Any]:
+    if kind_of(body) == "outfit":
+        return _outfit_fields(session, body)
+    if body.get("look"):
+        raise Invalid("Only outfits carry an Outfit studio look.")
     if body.get("server") not in SERVERS:
         raise Invalid("Pick the server the blueprint was shared on.")
     title = clean_text(body.get("title", ""), TITLE_MAX, "title")
@@ -161,7 +247,9 @@ def _fields(session: Session, body: dict[str, Any]) -> dict[str, Any]:
         raise Invalid("Pick at least one place or room.")
     pieces = clean_pieces(session, body.get("pieces", []))
     return {
-        "remix_of": _remix_source(session, body.get("remixOf")),
+        "kind": "blueprint",
+        "look": "",
+        "remix_of": _remix_source(session, body.get("remixOf"), "blueprint"),
         "server": body["server"],
         "title": title,
         "code": clean_code(body.get("code", ""), "blueprint code"),
@@ -174,7 +262,7 @@ def _fields(session: Session, body: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def _remix_source(session: Session, value: Any) -> uuid.UUID | None:
+def _remix_source(session: Session, value: Any, kind: str) -> uuid.UUID | None:
     if not value:
         return None
     try:
@@ -184,6 +272,8 @@ def _remix_source(session: Session, value: Any) -> uuid.UUID | None:
     source = session.get(Blueprint, source_id)
     if source is None or source.hidden:
         raise Invalid("The blueprint this remixes was not found.")
+    if source.kind != kind:
+        raise Invalid("A remix has to be the same kind of post as the original.")
     return source.id
 
 
@@ -216,7 +306,9 @@ def update(
     session: Session, actor: Actor, blueprint_id: uuid.UUID, body: dict[str, Any]
 ) -> Blueprint:
     blueprint = _own(session, actor, blueprint_id)
-    fields = _fields(session, body)
+    fields = _fields(session, {**body, "kind": body.get("kind") or blueprint.kind})
+    if fields["kind"] != blueprint.kind:
+        raise Invalid("A post can't change between blueprint and outfit.")
     if fields["remix_of"] == blueprint.id:
         raise Invalid("A blueprint can't be a remix of itself.")
     for name, value in fields.items():
@@ -273,8 +365,11 @@ def listing(
     q: str | None = None,
     creator: str | None = None,
     owners: list[uuid.UUID] | None = None,
+    kind: str | None = "blueprint",
 ) -> dict[str, Any]:
     query = select(Blueprint).where(Blueprint.hidden.is_(False))
+    if kind is not None:
+        query = query.where(Blueprint.kind == kind)
     if q and (words := q.strip()[:QUERY_MAX]):
         escaped = words.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
         query = query.where(Blueprint.title.ilike(f"%{escaped}%", escape="\\"))
@@ -337,7 +432,7 @@ def trending_heat():
     )
 
 
-def picks(session: Session) -> list[dict[str, Any]]:
+def picks(session: Session, kind: str = "blueprint") -> list[dict[str, Any]]:
     recent = (
         select(BlueprintLike.blueprint_id, func.count().label("fresh"))
         .where(BlueprintLike.created_at > func.now() - timedelta(days=PICKS_DAYS))
@@ -348,7 +443,7 @@ def picks(session: Session) -> list[dict[str, Any]]:
         session.scalars(
             select(Blueprint)
             .join(recent, recent.c.blueprint_id == Blueprint.id)
-            .where(Blueprint.hidden.is_(False))
+            .where(Blueprint.hidden.is_(False), Blueprint.kind == kind)
             .order_by(recent.c.fresh.desc(), Blueprint.likes.desc(), Blueprint.created_at.desc())
             .limit(PICKS_MAX)
         ).all()
@@ -359,7 +454,7 @@ def picks(session: Session) -> list[dict[str, Any]]:
             blueprint
             for blueprint in session.scalars(
                 select(Blueprint)
-                .where(Blueprint.hidden.is_(False))
+                .where(Blueprint.hidden.is_(False), Blueprint.kind == kind)
                 .order_by(Blueprint.likes.desc(), Blueprint.created_at.desc())
                 .limit(PICKS_MAX * 2)
             ).all()
@@ -370,7 +465,7 @@ def picks(session: Session) -> list[dict[str, Any]]:
 
 def facets(session: Session, server: str | None = None) -> dict[str, Any]:
     query = select(Blueprint.place_tags, Blueprint.style_tags, Blueprint.piece_count).where(
-        Blueprint.hidden.is_(False)
+        Blueprint.hidden.is_(False), Blueprint.kind == "blueprint"
     )
     if server:
         query = query.where(Blueprint.server == server)
@@ -398,7 +493,11 @@ def using(session: Session, ref: str) -> list[dict[str, Any]]:
         return []
     found = session.scalars(
         select(Blueprint)
-        .where(Blueprint.hidden.is_(False), Blueprint.pieces.contains([{"ref": ref}]))
+        .where(
+            Blueprint.hidden.is_(False),
+            Blueprint.kind == "blueprint",
+            Blueprint.pieces.contains([{"ref": ref}]),
+        )
         .order_by(Blueprint.likes.desc(), Blueprint.created_at.desc())
         .limit(USING_MAX)
     ).all()

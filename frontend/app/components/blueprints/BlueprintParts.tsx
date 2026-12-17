@@ -8,7 +8,7 @@ import { DrawnIcon } from "@/app/components/icons/ArtMark";
 import { copyText } from "@/app/components/tools/FriendBoard";
 import { IconTile, Tag, buttonClasses } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
-import { PIECE_KINDS, previewPieces, type Blueprint, type BlueprintPiece } from "@/lib/blueprints";
+import { PIECE_KINDS, postPicture, previewPieces, type Blueprint, type BlueprintPiece } from "@/lib/blueprints";
 import { cn } from "@/lib/cn";
 import { entityHref } from "@/lib/entity-links";
 import { artSource } from "@/lib/placeholder-art";
@@ -20,7 +20,7 @@ const pieceMaps = new Map<string, Promise<Map<string, IndexEntry>>>();
 function loadPieceMap(locale: string): Promise<Map<string, IndexEntry>> {
   const known = pieceMaps.get(locale);
   if (known) return known;
-  const kinds: readonly string[] = PIECE_KINDS;
+  const kinds: readonly string[] = [...PIECE_KINDS, "clothing", "neighbor"];
   const pending = loadSearchIndex(locale).then(
     (index) =>
       new Map(
@@ -247,7 +247,7 @@ export function BlueprintCard({
   return (
     <article className="tile flex h-full min-w-0 flex-col gap-2.5 p-2.5 sm:p-3">
       <Link href={href} className="block rounded-ctl" tabIndex={-1} aria-hidden>
-        <BlueprintPicture image={blueprint.image} title={blueprint.title} />
+        <BlueprintPicture image={postPicture(blueprint)} title={blueprint.title} />
       </Link>
       <div className="flex min-w-0 flex-col gap-2 px-0.5">
         <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
@@ -294,10 +294,10 @@ export function BlueprintCard({
             <Puzzle aria-hidden className="size-4" strokeWidth={2.4} />
             {t("pieces", { count: blueprint.pieceCount })}
           </span>
-          <span>{serverName(blueprint.server)}</span>
+          {blueprint.server && <span>{serverName(blueprint.server)}</span>}
           <span>{t("shared", { date: day(blueprint.sharedOn) })}</span>
         </p>
-        <CopyBlueprintCode code={blueprint.code} className="self-start" />
+        {blueprint.code && <CopyBlueprintCode code={blueprint.code} className="self-start" />}
       </div>
     </article>
   );

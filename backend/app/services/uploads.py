@@ -80,7 +80,7 @@ def _signed(settings: Settings, method: str, key: str, body: bytes, now: datetim
     headers = {"host": host, "x-amz-content-sha256": payload, "x-amz-date": stamp}
     if method == "PUT":
         headers["cache-control"] = CACHE
-        headers["content-type"] = "image/webp"
+        headers["content-type"] = "image/jpeg" if key.endswith(".jpg") else "image/webp"
     names = ";".join(sorted(headers))
     canonical = "\n".join(
         [
@@ -145,4 +145,49 @@ def store_screenshot(prefix: str, raw: bytes, *, client: httpx.Client | None = N
     variants = screenshot_variants(raw)
     key = f"{prefix}/{hashlib.sha256(variants['']).hexdigest()[:16]}"
     _send([("PUT", f"{key}{suffix}.webp", body) for suffix, body in variants.items()], client)
+    return key
+
+
+PHOTO_RATIO = 5 / 7
+PHOTO_RATIO_SLACK = 0.03
+PHOTO_MAX_BYTES = 1_500_000
+PHOTO_MIN_WIDTH = 360
+PHOTO_MAX_WIDTH = 1440
+PHOTO_WIDTH = 720
+PHOTO_QUALITY = 86
+
+
+def portrait_photo(raw: bytes) -> bytes:
+    if len(raw) > PHOTO_MAX_BYTES:
+        raise Invalid("The photo can be up to 1.5 MB.")
+    try:
+        picture = Image.open(io.BytesIO(raw))
+        if picture.format not in FORMATS:
+            raise Invalid("The photo has to be a PNG, JPEG or WebP.")
+        width, height = picture.size
+        if not PHOTO_MIN_WIDTH <= width <= PHOTO_MAX_WIDTH or height > PHOTO_MAX_WIDTH * 2:
+            raise Invalid("The photo is the wrong size.")
+        if abs(width / height - PHOTO_RATIO) > PHOTO_RATIO_SLACK:
+            raise Invalid("The photo has to be a portrait with a 5 to 7 shape.")
+        picture.load()
+    except (UnidentifiedImageError, OSError, Image.DecompressionBombError) as broken:
+        raise Invalid("That file is not a picture.") from broken
+    picture = picture.convert("RGB")
+    if picture.width > PHOTO_WIDTH:
+        picture = picture.resize((PHOTO_WIDTH, round(PHOTO_WIDTH / PHOTO_RATIO)), Image.LANCZOS)
+    out = io.BytesIO()
+    picture.save(out, "JPEG", quality=PHOTO_QUALITY, optimize=True)
+    return out.getvalue()
+
+
+def photo_url(key: str, settings: Settings | None = None) -> str:
+    return f"{object_url(key, settings)}.jpg" if key else ""
+
+
+def store_photo(prefix: str, raw: bytes, *, client: httpx.Client | None = None) -> str:
+    if not enabled():
+        raise UploadsOff("Picture uploads are not switched on.")
+    body = portrait_photo(raw)
+    key = f"{prefix}/{hashlib.sha256(body).hexdigest()[:16]}"
+    _send([("PUT", f"{key}.jpg", body)], client)
     return key

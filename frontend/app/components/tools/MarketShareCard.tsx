@@ -1,0 +1,196 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
+import { usePathname } from "next/navigation";
+import { Check, ClipboardCopy, Download, Link2 } from "lucide-react";
+import { PassportPhoto } from "@/app/components/tools/PassportPhoto";
+import { buttonClasses, Segmented } from "@/app/components/ui";
+import { cn } from "@/lib/cn";
+import { signInHref } from "@/lib/editor-api";
+import type { MarketCardFormat } from "@/lib/share-card/market";
+
+type Done = "image" | "link" | null;
+type Failed = "image" | "link" | null;
+
+function canCopyImage(): boolean {
+  return typeof ClipboardItem !== "undefined" && typeof navigator.clipboard?.write === "function";
+}
+
+export function MarketShareCard({
+  name,
+  cardPath,
+  stamp,
+  kind,
+  photo,
+  uid,
+  onPhotoChange,
+}: {
+  name: string;
+  cardPath: (format: MarketCardFormat) => string;
+  stamp: string;
+  kind: "passport" | "minimal";
+  photo: string;
+  onPhotoChange: (photo: string) => void;
+  uid: { available: boolean; shown: boolean; onChange: (shown: boolean) => Promise<boolean> } | null;
+}) {
+  const t = useTranslations("marketBoard.card");
+  const pathname = usePathname();
+  const [chosen, setFormat] = useState<MarketCardFormat>("wide");
+  const format: MarketCardFormat = kind === "minimal" ? "wide" : chosen;
+  const [saving, setSaving] = useState(false);
+  const [uidFailed, setUidFailed] = useState(false);
+  const version = photo ? `-${encodeURIComponent(photo.split("/").pop() ?? "")}` : "";
+  const path = `${cardPath(format)}?t=${encodeURIComponent(stamp)}${uid?.shown ? "-uid" : ""}${version}${kind === "minimal" ? "-min" : ""}`;
+  const [done, setDone] = useState<Done>(null);
+  const [failed, setFailed] = useState<Failed>(null);
+  const [broken, setBroken] = useState(false);
+  const [abilities, setAbilities] = useState({ image: false });
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => setAbilities({ image: canCopyImage() }));
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+  useEffect(() => {
+    if (!done) return;
+    const timer = window.setTimeout(() => setDone(null), 2400);
+    return () => window.clearTimeout(timer);
+  }, [done]);
+
+  async function changeUid(shown: boolean) {
+    if (!uid) return;
+    setSaving(true);
+    setUidFailed(false);
+    const saved = await uid.onChange(shown);
+    setUidFailed(!saved);
+    setSaving(false);
+  }
+
+  function copyImage() {
+    const blob = fetch(path).then((response) => {
+      if (!response.ok) throw new Error("card");
+      return response.blob();
+    });
+    setFailed(null);
+    void navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]).then(
+      () => setDone("image"),
+      () => setFailed("image"),
+    );
+  }
+
+  function copyLink() {
+    setFailed(null);
+    const url = `${window.location.origin}${path}`;
+    if (!navigator.clipboard?.writeText) {
+      setFailed("link");
+      return;
+    }
+    void navigator.clipboard.writeText(url).then(
+      () => setDone("link"),
+      () => setFailed("link"),
+    );
+  }
+
+  const status = done === "image" ? t("copied") : done === "link" ? t("linkCopied") : "";
+  const problem = failed === "image" ? t("copyFailed") : failed === "link" ? t("linkFailed") : "";
+  const button = cn(buttonClasses({ variant: "secondary", size: "sm" }), "min-h-11");
+
+  return (
+    <div className="flex flex-col gap-2">
+      <p className="text-small font-bold">{t("title")}</p>
+      <p className="text-fine text-muted">{t("lead")}</p>
+      {kind === "passport" && (
+      <Segmented
+        legend={t("formatLegend")}
+        name={`${name}-format`}
+        value={format}
+        onChange={(next) => {
+          setBroken(false);
+          setFormat(next);
+        }}
+        options={[
+          { value: "wide", label: t("wide") },
+          { value: "tall", label: t("tall") },
+        ]}
+      />
+      )}
+      <div
+        className={cn(
+          "relative w-full overflow-hidden rounded-tile border-[3px] border-paper bg-panel",
+          format === "wide" ? "aspect-[1200/630] max-w-[34rem]" : "aspect-[1080/1350] max-w-[22rem]",
+        )}
+      >
+        {broken ? (
+          <p role="status" className="grid size-full place-items-center px-4 text-center text-small font-bold text-muted">
+            {t("failed")}
+          </p>
+        ) : (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={path}
+            alt={t("alt")}
+            loading="lazy"
+            onError={() => setBroken(true)}
+            className="size-full object-contain"
+          />
+        )}
+      </div>
+      {uid !== null && <PassportPhoto photo={photo} onChange={onPhotoChange} />}
+      {uid === null && (
+        <p className="text-fine text-muted">
+          {t("signInLead")}{" "}
+          <a rel="nofollow" href={signInHref(pathname || "/market")} className="link font-bold">
+            {t("signInLink")}
+          </a>
+        </p>
+      )}
+      {uid && (
+        <div className="flex flex-col gap-1">
+          <label className="flex min-h-11 items-center gap-2 text-small font-bold">
+            <input
+              type="checkbox"
+              checked={uid.shown}
+              disabled={(!uid.available && !uid.shown) || saving}
+              onChange={(event) => void changeUid(event.target.checked)}
+              className="size-4 accent-[var(--action)]"
+            />
+            {t("showUid")}
+          </label>
+          <p className="text-fine text-muted">{uid.available ? t("showUidHint") : t("uidMissing")}</p>
+          {uidFailed && (
+            <p role="alert" className="text-fine font-bold text-danger">
+              {t("uidFailed")}
+            </p>
+          )}
+        </div>
+      )}
+      <div className="flex flex-wrap gap-2">
+        {abilities.image && (
+          <button type="button" onClick={copyImage} className={button}>
+            {done === "image" ? (
+              <Check aria-hidden className="size-4" strokeWidth={2.5} />
+            ) : (
+              <ClipboardCopy aria-hidden className="size-4" strokeWidth={2.5} />
+            )}
+            {t("copy")}
+          </button>
+        )}
+        <a href={path} download={`planet-passport-${name.slice(0, 8)}${format === "tall" ? "-tall" : ""}.png`} className={button}>
+          <Download aria-hidden className="size-4" strokeWidth={2.5} />
+          {t("download")}
+        </a>
+        <button type="button" onClick={copyLink} className={button}>
+          {done === "link" ? (
+            <Check aria-hidden className="size-4" strokeWidth={2.5} />
+          ) : (
+            <Link2 aria-hidden className="size-4" strokeWidth={2.5} />
+          )}
+          {t("copyLink")}
+        </button>
+      </div>
+      <p role="status" className="min-h-5 text-fine font-bold">
+        {problem || status}
+      </p>
+    </div>
+  );
+}

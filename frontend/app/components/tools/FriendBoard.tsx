@@ -1,10 +1,14 @@
 "use client";
 
+import { StarCodeInput } from "@/app/components/ui/StarCodeInput";
 import { useEffect, useId, useState, type FormEvent } from "react";
 import { readPlayer } from "@/app/components/account/player-store";
 import { useTranslations } from "next-intl";
 import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { Trash2 } from "lucide-react";
+import { useSocial } from "@/app/components/blueprints/social-store";
+import { ChipPicker, languageOptions, useDetailNames } from "@/app/components/profile/ProfileParts";
+import { Link } from "@/i18n/navigation";
 import { useAccount } from "@/app/components/account/account-store";
 import { Notice } from "@/app/components/contribute/shared";
 import { BoardRules } from "@/app/components/tools/BoardRules";
@@ -19,6 +23,7 @@ import {
   TextInput,
   buttonClasses,
 } from "@/app/components/ui";
+import { creatorHref, type CreatorProfile } from "@/lib/blueprints";
 import { cn } from "@/lib/cn";
 import {
   ApiError,
@@ -27,23 +32,41 @@ import {
   type FriendCard,
   type OwnFriendCard,
 } from "@/lib/editor-api";
+import { LANGUAGES_MAX, LOOKING_FOR, LOOKING_MAX, PLAY_TIMES, PROFILE_LANGUAGES } from "@/lib/profile-details";
 import {
   FRIEND_GALAXIES,
   FRIEND_NAME_MAX,
   FRIEND_NOTE_MAX,
   FRIEND_SERVERS,
   checkFriendCard,
+  retargetStarCode,
   textLength,
   tidyText,
   type FriendCardDraft,
 } from "@/lib/friend-card";
 
-const EMPTY: FriendCardDraft = { starCode: "", name: "", server: "", galaxy: "", note: "" };
+const EMPTY: FriendCardDraft = {
+  starCode: "",
+  name: "",
+  server: "",
+  galaxy: "",
+  note: "",
+  languages: [],
+  lookingFor: [],
+  playTime: "",
+  adult: false,
+};
 
 interface Filter {
   server: string;
   galaxy: string;
+  language: string;
+  looking: string;
+  time: string;
+  adults: "" | "true";
 }
+
+const NO_FILTER: Filter = { server: "", galaxy: "", language: "", looking: "", time: "", adults: "" };
 
 interface Loaded {
   filter: Filter;
@@ -132,30 +155,46 @@ function draftOf(card: OwnFriendCard): FriendCardDraft {
     server: card.server,
     galaxy: card.galaxy,
     note: card.note,
+    languages: card.languages,
+    lookingFor: card.lookingFor,
+    playTime: card.playTime,
+    adult: card.adult,
   };
 }
 
 function OwnCardForm({
   card,
+  profile,
   onChanged,
 }: {
   card: OwnFriendCard | null;
+  profile: CreatorProfile | null;
   onChanged: (card: OwnFriendCard | null) => void;
 }) {
   const t = useTranslations("friendBoard");
   const serverName = useTranslations("server.names");
   const galaxyName = useTranslations("galaxy");
+  const tp = useTranslations("profile");
   const day = useDay();
   const uid = useId();
   const [draft, setDraft] = useState<FriendCardDraft>(() => {
     if (card) return draftOf(card);
     const player = readPlayer();
-    return { ...EMPTY, starCode: player.starCode, server: player.server };
+    return {
+      ...EMPTY,
+      starCode: player.starCode,
+      server: player.server || profile?.server || "",
+      galaxy: profile?.galaxy ?? "",
+      languages: profile?.languages ?? [],
+      lookingFor: profile?.lookingFor ?? [],
+      playTime: profile?.playTime ?? "",
+      adult: profile?.adult ?? false,
+    };
   });
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<FormNotice | null>(null);
 
-  const set = (field: keyof FriendCardDraft) => (event: { target: { value: string } }) =>
+  const set = (field: "starCode" | "name" | "server" | "galaxy" | "note" | "playTime") => (event: { target: { value: string } }) =>
     setDraft({ ...draft, [field]: event.target.value });
   const invalid = (field: keyof FriendCardDraft) =>
     notice?.tone === "error" && notice.field === field ? true : undefined;
@@ -170,7 +209,7 @@ function OwnCardForm({
 
   async function submit(event: FormEvent) {
     event.preventDefault();
-    const check = checkFriendCard(draft);
+    const check = checkFriendCard(draft, card?.starCode);
     if (!check.ok) {
       setNotice({ tone: "error", text: t(`errors.${check.error}`), field: check.field });
       return;
@@ -214,13 +253,10 @@ function OwnCardForm({
       <div className="grid gap-3 sm:grid-cols-2">
         <label className={labelClasses}>
           {t("starCode")}
-          <TextInput
+          <StarCodeInput
             value={draft.starCode}
-            onChange={set("starCode")}
-            maxLength={40}
-            autoComplete="off"
-            autoCapitalize="characters"
-            spellCheck={false}
+            server={draft.server}
+            onCode={(code, server) => setDraft({ ...draft, starCode: code, server: server ?? draft.server })}
             aria-invalid={invalid("starCode")}
             aria-describedby={`${uid}-code-hint`}
             required
@@ -246,7 +282,9 @@ function OwnCardForm({
           {t("server")}
           <Select
             value={draft.server}
-            onChange={set("server")}
+            onChange={(event) =>
+              setDraft({ ...draft, server: event.target.value, starCode: retargetStarCode(draft.starCode, event.target.value) })
+            }
             aria-invalid={invalid("server")}
             required
           >
@@ -288,7 +326,48 @@ function OwnCardForm({
             aria-invalid={invalid("note")}
           />
         </label>
+        <div className="sm:col-span-2">
+          <ChipPicker
+            legend={tp("languages")}
+            hint={tp("pickUpTo", { max: LANGUAGES_MAX })}
+            options={languageOptions(PROFILE_LANGUAGES)}
+            selected={draft.languages}
+            max={LANGUAGES_MAX}
+            onChange={(languages) => setDraft({ ...draft, languages })}
+          />
+        </div>
+        <div className="sm:col-span-2">
+          <ChipPicker
+            legend={tp("lookingFor")}
+            hint={tp("pickUpTo", { max: LOOKING_MAX })}
+            options={LOOKING_FOR.map((tag) => ({ value: tag, label: tp(`looking.${tag}`) }))}
+            selected={draft.lookingFor}
+            max={LOOKING_MAX}
+            onChange={(lookingFor) => setDraft({ ...draft, lookingFor })}
+          />
+        </div>
+        <label className={labelClasses}>
+          {tp("playTime")}
+          <Select value={draft.playTime} onChange={set("playTime")} aria-invalid={invalid("playTime")}>
+            <option value="">{tp("notSet")}</option>
+            {PLAY_TIMES.map((time) => (
+              <option key={time} value={time}>
+                {tp(`times.${time}`)}
+              </option>
+            ))}
+          </Select>
+        </label>
+        <label className="flex min-h-11 items-center gap-2.5 self-end rounded-ctl bg-note px-3 text-small font-bold">
+          <input
+            type="checkbox"
+            checked={draft.adult}
+            onChange={(event) => setDraft({ ...draft, adult: event.target.checked })}
+            className="size-4 flex-none accent-[var(--action)]"
+          />
+          {tp("adult")}
+        </label>
       </div>
+      {profile && <p className="text-fine text-muted">{t("fromProfile")}</p>}
       {notice && <Notice tone={notice.tone}>{notice.text}</Notice>}
       <div className="flex flex-wrap items-center gap-2">
         <Button type="submit" disabled={busy}>
@@ -315,14 +394,19 @@ export function FriendBoard() {
   const t = useTranslations("friendBoard");
   const serverName = useTranslations("server.names");
   const galaxyName = useTranslations("galaxy");
+  const tp = useTranslations("profile");
+  const names = useDetailNames();
   const day = useDay();
   const uid = useId();
   const account = useAccount({ eager: true });
+  const social = useSocial({ eager: true });
+  const profile = social.status === "ready" ? social.me.profile : null;
+  const socialSettled = social.status === "ready" || social.status === "unavailable" || social.status === "signedOut";
   const me = account.status === "signedIn" ? account.me.user : null;
   const userId = me?.id ?? null;
   const admin = me?.role === "admin";
 
-  const [filter, setFilter] = useState<Filter>({ server: "", galaxy: "" });
+  const [filter, setFilter] = useState<Filter>(NO_FILTER);
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [own, setOwn] = useState<{ userId: string; card: OwnFriendCard | null } | null>(null);
   const [removeFailed, setRemoveFailed] = useState(false);
@@ -362,7 +446,7 @@ export function FriendBoard() {
   const mine = own && own.userId === userId ? own : null;
   const waiting = loaded?.filter !== filter;
   const cards = loaded?.cards ?? null;
-  const filtered = Boolean(filter.server || filter.galaxy);
+  const filtered = Object.values(filter).some(Boolean);
   const bare = Boolean(cards && cards.length === 0 && !filtered);
 
   async function removeCard(cardId: string) {
@@ -396,7 +480,7 @@ export function FriendBoard() {
             </a>
           }
         />
-        <div className={cn("grid grid-cols-2 gap-2.5 sm:max-w-[30rem]", bare && "hidden")}>
+        <div className={cn("grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6", bare && "hidden")}>
           <label className="flex min-w-0 flex-col gap-1 text-fine font-bold">
             {t("filterServer")}
             <Select
@@ -425,6 +509,49 @@ export function FriendBoard() {
               ))}
             </Select>
           </label>
+          <label className="flex min-w-0 flex-col gap-1 text-fine font-bold">
+            {t("filterLanguage")}
+            <Select value={filter.language} onChange={(event) => setFilter({ ...filter, language: event.target.value })}>
+              <option value="">{t("allLanguages")}</option>
+              {languageOptions(PROFILE_LANGUAGES).map((language) => (
+                <option key={language.value} value={language.value}>
+                  {language.label}
+                </option>
+              ))}
+            </Select>
+          </label>
+          <label className="flex min-w-0 flex-col gap-1 text-fine font-bold">
+            {t("filterLooking")}
+            <Select value={filter.looking} onChange={(event) => setFilter({ ...filter, looking: event.target.value })}>
+              <option value="">{t("anyLooking")}</option>
+              {LOOKING_FOR.map((tag) => (
+                <option key={tag} value={tag}>
+                  {tp(`looking.${tag}`)}
+                </option>
+              ))}
+            </Select>
+          </label>
+          <label className="flex min-w-0 flex-col gap-1 text-fine font-bold">
+            {t("filterTime")}
+            <Select value={filter.time} onChange={(event) => setFilter({ ...filter, time: event.target.value })}>
+              <option value="">{t("anyTime")}</option>
+              {PLAY_TIMES.map((time) => (
+                <option key={time} value={time}>
+                  {tp(`times.${time}`)}
+                </option>
+              ))}
+            </Select>
+          </label>
+          <label className="flex min-w-0 flex-col gap-1 text-fine font-bold">
+            {t("filterAudience")}
+            <Select
+              value={filter.adults}
+              onChange={(event) => setFilter({ ...filter, adults: event.target.value === "true" ? "true" : "" })}
+            >
+              <option value="">{t("everyone")}</option>
+              <option value="true">{t("adultsOnly")}</option>
+            </Select>
+          </label>
         </div>
 
         {removeFailed && <Notice tone="error">{t("removeFailed")}</Notice>}
@@ -448,7 +575,7 @@ export function FriendBoard() {
             mark="friend"
             action={
               filtered ? (
-                <Button variant="secondary" size="compact" onClick={() => setFilter({ server: "", galaxy: "" })}>
+                <Button variant="secondary" size="compact" onClick={() => setFilter(NO_FILTER)}>
                   {t("showAll")}
                 </Button>
               ) : account.status === "signedOut" ? (
@@ -482,7 +609,19 @@ export function FriendBoard() {
                 <div className="flex flex-wrap gap-1.5">
                   <Tag>{serverName(card.server)}</Tag>
                   <Tag>{galaxyName(card.galaxy)}</Tag>
+                  {card.playTime && <Tag>{names.time(card.playTime)}</Tag>}
+                  {card.adult && <Tag>{tp("adultBadge")}</Tag>}
                 </div>
+                {(card.languages.length > 0 || card.lookingFor.length > 0) && (
+                  <div className="flex flex-wrap gap-1.5">
+                    {card.languages.map((code) => (
+                      <Tag key={code}>{names.language(code)}</Tag>
+                    ))}
+                    {card.lookingFor.map((tag) => (
+                      <Tag key={tag}>{names.looking(tag)}</Tag>
+                    ))}
+                  </div>
+                )}
                 {card.note && <p className="text-small break-words">{card.note}</p>}
                 <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-1">
                   <CopyCode code={card.starCode} />
@@ -490,6 +629,11 @@ export function FriendBoard() {
                     {t("posted", { date: day(card.postedOn) })}
                   </span>
                 </div>
+                {card.profile && (
+                  <Link href={creatorHref(card.profile)} className="link self-start text-small font-bold">
+                    {t("fullProfile")}
+                  </Link>
+                )}
                 {admin && (
                   <div>
                     <ConfirmButton
@@ -530,10 +674,16 @@ export function FriendBoard() {
             </a>
           </div>
         )}
-        {userId && mine && (
+        {userId && mine && !socialSettled && (
+          <p role="status" className="text-small text-muted">
+            {t("checking")}
+          </p>
+        )}
+        {userId && mine && socialSettled && (
           <OwnCardForm
             key={userId}
             card={mine.card}
+            profile={profile}
             onChanged={(card) => {
               setOwn({ userId, card });
               reload();

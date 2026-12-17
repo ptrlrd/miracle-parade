@@ -4,6 +4,69 @@
   "datasets": {
     "site-changes": [
       {
+        "date": "2026-12-17",
+        "title": {
+          "eng": "Star Codes now need their region prefix (USA, EUR, ASIA or THM), so a UID typed by mistake is caught before it is posted"
+        },
+        "href": "/friends"
+      },
+      {
+        "date": "2026-12-17",
+        "title": {
+          "eng": "New guide: Starry Surprise Day, with dates, balloon rewards, Loomix Mart prices and the gift exchange"
+        },
+        "href": "/guides/starry-surprise-day"
+      },
+      {
+        "date": "2026-12-17",
+        "title": {
+          "eng": "New guide: Neighbor hangouts at Bond Lv. 7"
+        },
+        "href": "/guides/neighbor-hangouts"
+      },
+      {
+        "date": "2026-12-17",
+        "title": {
+          "eng": "Guides updated: one-time Vignettes, how Strength works, when to cook rare fish, meeting seasonal Neighbors, saving Strange and Plump crops, and Rare and Abundant islets"
+        },
+        "href": "/guides"
+      },
+      {
+        "date": "2026-12-17",
+        "title": {
+          "eng": "Make your Planet Passport from your player profile: your name, Star Code, favorite Neighbor and an optional photo of your 3D character, in wide and tall shapes, with or without a Market listing"
+        },
+        "href": "/account"
+      },
+      {
+        "date": "2026-12-17",
+        "title": {
+          "eng": "Player profiles show your character in the clothes you list"
+        },
+        "href": "/minicorner"
+      },
+      {
+        "date": "2026-12-16",
+        "title": {
+          "eng": "List your Greenmarket prices from one picture of the board, and share your listing as a Planet Passport card"
+        },
+        "href": "/market"
+      },
+      {
+        "date": "2026-12-16",
+        "title": {
+          "eng": "Player profiles: add your server, languages, what you're looking for, closest Neighbors and what you're wearing to your MiniCorner profile, and friend cards now show languages, play time and a link to the full profile, with new filters"
+        },
+        "href": "/tools/friend-board"
+      },
+      {
+        "date": "2026-12-16",
+        "title": {
+          "eng": "MiniCorner now has Outfits: post a screenshot of your character or an Outfit studio look, list what you're wearing, and save the outfit to your character in one step"
+        },
+        "href": "/minicorner/outfits"
+      },
+      {
         "date": "2026-12-16",
         "title": {
           "eng": "Blueprints are now MiniCorner, and it got social: creator profiles you can follow, comments, saves and shareable collections, up to 6 pictures, remixes, a Trending sort and notifications"

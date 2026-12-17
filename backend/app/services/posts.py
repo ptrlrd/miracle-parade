@@ -158,7 +158,12 @@ def save_post(
         if server not in SERVERS:
             raise Invalid("Pick a server.")
         fields["server"] = server
-        fields["star_code"] = clean_star_code(star_code)
+        current = session.scalar(
+            select(CommunityPost.star_code).where(
+                CommunityPost.user_id == actor.user_id, CommunityPost.kind == kind
+            )
+        )
+        fields["star_code"] = clean_star_code(star_code, server, current)
     session.execute(delete(CommunityPost).where(CommunityPost.expires_at <= now))
     session.execute(
         insert(CommunityPost)

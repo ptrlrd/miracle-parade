@@ -5,10 +5,13 @@ import {
   type BlueprintComment,
   type BlueprintDetail,
   type BlueprintFields,
+  type OutfitFields,
+  type PostKind as MiniCornerKind,
   type CollectionPage,
   type CollectionSummary,
   type CreatorPage,
   type CreatorProfile,
+  type CreatorProfileFields,
   type MyCollection,
   type SiteNotification,
   type SocialMe,
@@ -22,7 +25,7 @@ import type { FriendCardFields } from "@/lib/friend-card";
 import type { PostFields, PostKind } from "@/lib/code-post";
 import type { MarketDashboard } from "@/lib/market-admin";
 import type { PlayerProfile } from "@/lib/player-profile";
-import type { MarketEntity, MarketListingFields } from "@/lib/market-board";
+import type { MarketEntity, MarketListingFields, MarketScan } from "@/lib/market-board";
 import type { PageKind } from "@/lib/entity-links";
 import type { TradeFields, TradeKind } from "@/lib/trade";
 import type { Entity, EntityKind, Localized, Visibility } from "@/types/game-data";
@@ -364,6 +367,7 @@ export interface SearchTotal {
 export interface FriendCard extends FriendCardFields {
   id: string;
   postedOn: string;
+  profile: string | null;
 }
 
 export interface OwnFriendCard extends FriendCard {
@@ -609,6 +613,16 @@ export interface OwnMarketListing extends Omit<MarketListingFields, "shop"> {
   cropsExpired: boolean;
   shopExpired: boolean;
   hidden: boolean;
+  kind: "passport" | "minimal";
+  photo: string;
+}
+
+export interface PassportState {
+  photo: string;
+  token: string;
+  showUid: boolean;
+  hasUid: boolean;
+  kind: "passport" | "minimal";
 }
 
 export const MARKET_REPORT_REASONS = [
@@ -616,12 +630,14 @@ export const MARKET_REPORT_REASONS = [
   "wrong_items",
   "bad_code",
   "offensive_name",
+  "bad_photo",
   "other",
 ] as const;
 export type MarketReportReason = (typeof MARKET_REPORT_REASONS)[number];
 
 export interface ReportedListing {
   listingId: string;
+  photo: string;
   starCode: string;
   server: string;
   name: string;
@@ -661,6 +677,19 @@ export const editorApi = {
       body,
       marketToken(token),
     ),
+  setPassportUid: (showUid: boolean) =>
+    call<PassportState>("POST", "/api/editor/market/passport", { showUid }),
+  passportState: () => call<PassportState>("GET", "/api/editor/market/passport"),
+  setPassportPhoto: (data: string) =>
+    call<PassportState>("POST", "/api/editor/market/passport/photo", { data }),
+  removePassportPhoto: () => call<PassportState>("POST", "/api/editor/market/passport/photo/remove", {}),
+  removeMarketPhoto: (listingId: string) =>
+    call<{ removed: string }>("POST", `/api/editor/market/listings/${enc(listingId)}/photo/remove`),
+  scanMarketPicture: (data: string, server: string) =>
+    call<MarketScan>("POST", "/api/editor/market/scan", {
+      data,
+      ...(server ? { server } : {}),
+    }),
   deleteMarketListing: (token: string) =>
     call<{ listing: null }>("POST", "/api/editor/market/mine/delete", {}, marketToken(token)),
   reportMarketListing: (listingId: string, body: { reason: MarketReportReason; note: string }) =>
@@ -684,7 +713,9 @@ export const editorApi = {
     call<{ cleared: string }>("POST", `/api/editor/codes/${enc(code)}/reports/clear`),
   removeMarketListing: (listingId: string) =>
     call<{ removed: string }>("POST", `/api/editor/market/listings/${enc(listingId)}/remove`),
-  friendCards: (params: { server?: string; galaxy?: string } = {}) =>
+  friendCards: (
+    params: { server?: string; galaxy?: string; language?: string; looking?: string; time?: string; adults?: string } = {},
+  ) =>
     call<{ cards: FriendCard[]; limit: number }>("GET", `/api/editor/friends/cards${query(params)}`),
   myFriendCard: () => call<{ card: OwnFriendCard | null }>("GET", "/api/editor/friends/mine"),
   saveFriendCard: (body: FriendCardFields) =>
@@ -751,14 +782,21 @@ export const editorApi = {
     call<{ post: null }>("POST", "/api/editor/posts/mine/delete", { kind }),
   removeCommunityPost: (postId: string) =>
     call<{ removed: string }>("POST", `/api/editor/posts/${enc(postId)}/remove`),
-  blueprints: (filters: BlueprintQuery) =>
-    call<BlueprintPage>("GET", `/api/editor/blueprints/list${query(blueprintParams(filters))}`),
+  blueprints: (filters: BlueprintQuery, kind: MiniCornerKind = "blueprint") =>
+    call<BlueprintPage>(
+      "GET",
+      `/api/editor/blueprints/list${query({ ...blueprintParams(filters), ...(kind === "outfit" ? { kind } : {}) })}`,
+    ),
+  studioCard: (code: string) =>
+    call<{ card: { url: string; width: number; height: number } }>("GET", `/api/editor/studio-cards/${enc(code)}`),
   blueprint: (id: string) => call<{ blueprint: BlueprintDetail }>("GET", `/api/editor/blueprints/${enc(id)}`),
   blueprintPicks: () => call<{ blueprints: Blueprint[] }>("GET", "/api/editor/blueprints/picks"),
   blueprintFeed: (page: number) => call<BlueprintPage>("GET", `/api/editor/blueprints/feed${query({ page: String(page) })}`),
   blueprintSocial: () => call<SocialMe>("GET", "/api/editor/blueprints/me"),
-  saveCreatorProfile: (body: { handle: string; name: string; bio: string }) =>
+  saveCreatorProfile: (body: Partial<CreatorProfileFields> & { handle: string; name: string; bio: string }) =>
     call<{ profile: CreatorProfile }>("POST", "/api/editor/blueprints/me", body),
+  saveWearing: (pieces: readonly string[]) =>
+    call<{ profile: CreatorProfile }>("POST", "/api/editor/blueprints/me/wearing", { pieces }),
   creatorPage: (handle: string) => call<CreatorPage>("GET", `/api/editor/blueprints/creators/${enc(handle)}`),
   followCreator: (handle: string, following: boolean) =>
     call<{ following: boolean; followers: number }>("POST", `/api/editor/blueprints/creators/${enc(handle)}/follow`, {
@@ -789,20 +827,20 @@ export const editorApi = {
     }),
   deleteComment: (id: string) => call<{ deleted: string }>("POST", `/api/editor/blueprints/comments/${enc(id)}/delete`),
   reportComment: (id: string) => call<{ reported: string }>("POST", `/api/editor/blueprints/comments/${enc(id)}/report`),
-  scanBlueprint: (data: string, locale: string) =>
+  scanBlueprint: (data: string, locale: string, kind: MiniCornerKind = "blueprint") =>
     call<{ screen: "list" | "scene"; pieces: { ref: string; qty: number; sure: boolean }[]; unmatched: string[] }>(
       "POST",
       "/api/editor/blueprints/scan",
-      { data, locale },
+      { data, locale, kind },
     ),
   arrangeBlueprintImages: (id: string, order: number[]) =>
     call<{ blueprint: OwnBlueprint }>("POST", `/api/editor/blueprints/${enc(id)}/images`, { order }),
   blueprintsUsing: (ref: string) =>
     call<{ blueprints: Blueprint[] }>("GET", `/api/editor/blueprints/using/${enc(ref)}`),
   myBlueprints: () => call<MyBlueprints>("GET", "/api/editor/blueprints/mine"),
-  shareBlueprint: (body: BlueprintFields) =>
+  shareBlueprint: (body: BlueprintFields | OutfitFields) =>
     call<{ blueprint: OwnBlueprint }>("POST", "/api/editor/blueprints", body),
-  updateBlueprint: (id: string, body: BlueprintFields) =>
+  updateBlueprint: (id: string, body: BlueprintFields | OutfitFields) =>
     call<{ blueprint: OwnBlueprint }>("POST", `/api/editor/blueprints/${enc(id)}`, body),
   blueprintImage: (id: string, data: string) =>
     call<{ blueprint: OwnBlueprint }>("POST", `/api/editor/blueprints/${enc(id)}/image`, { data }),

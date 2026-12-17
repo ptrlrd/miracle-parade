@@ -1,8 +1,10 @@
+import base64
+import binascii
 import uuid
 from datetime import UTC, datetime
 from typing import Any, Literal
 
-from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, Request
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Path, Query, Request
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 
@@ -14,18 +16,21 @@ from app.deps import (
     get_principal,
     read_limiter,
     require_actor,
+    require_principal,
     require_writer_request,
     write_limiter,
 )
 from app.serialize import only_locales
-from app.services import market, notify
-from app.services.editing import Actor, Forbidden
+from app.services import market, market_scan, notify, uploads
+from app.services.blueprint_scan import ScanUnavailable
+from app.services.editing import Actor, Forbidden, Invalid
 
 router = APIRouter(prefix="/api/editor/market", tags=["market"])
 
 Server = Literal["america", "europe", "asia", "tw"]
 TOKEN_HEADER = "x-market-token"
 OWNER_REF = r"^[A-Za-z0-9_-]{2,40}$"
+PHOTO_CHARS = 2_100_000
 ENTITY_ID = r"^[A-Za-z0-9._-]{1,80}$"
 
 
@@ -52,10 +57,26 @@ class ListingIn(StrictModel):
     owner_ref: str | None = Field(None, alias="ownerRef", pattern=OWNER_REF)
 
 
+class ScanIn(StrictModel):
+    data: str = Field(max_length=12_000_000)
+    server: Server | None = None
+    owner_ref: str | None = Field(None, alias="ownerRef", pattern=OWNER_REF)
+
+
 class ReportIn(StrictModel):
-    reason: Literal["wrong_price", "wrong_items", "bad_code", "offensive_name", "other"]
+    reason: Literal[
+        "wrong_price", "wrong_items", "bad_code", "offensive_name", "bad_photo", "other"
+    ]
     note: str = Field("", max_length=600)
     owner_ref: str | None = Field(None, alias="ownerRef", pattern=OWNER_REF)
+
+
+class PassportIn(StrictModel):
+    show_uid: bool = Field(alias="showUid")
+
+
+class PhotoIn(StrictModel):
+    data: str = Field(max_length=PHOTO_CHARS)
 
 
 class OwnerIn(StrictModel):
@@ -131,6 +152,21 @@ def listings(
 
 
 @router.get(
+    "/listings/{listing_id}/card",
+    description="What the share card of one live listing shows: the planet name, server and "
+    "Star Code, the crop prices with names and icons, and the Glenn's Goods items. "
+    "Includes the poster's UID only when they chose to show it, and the closest "
+    "neighbors of their profile when they have one. Unknown, expired and hidden "
+    "listings answer 404.",
+)
+def listing_card(
+    listing_id: uuid.UUID, request: Request, db: Session = Depends(get_session)
+) -> dict[str, Any]:
+    _limit_reads(request)
+    return market.card_payload(db, listing_id)
+
+
+@router.get(
     "/board",
     description="One server's market today: the best posted price for each crop with the "
     "planets paying it, and each Glenn's Goods item with the planets selling it since the "
@@ -197,8 +233,10 @@ def save(
         _limit_anonymous_saves(request)
         owner = token
 
+    current = market.find_listing(db, owner) if owner is not None else None
     checked = market.check_listing(
         db,
+        stored_star_code=current.star_code if current else None,
         star_code=body.star_code,
         server=body.server,
         name=body.name,
@@ -214,9 +252,167 @@ def save(
             window=market.DAY_SECONDS,
         )
         issued, owner = market.new_token_owner()
-    listing = market.store_listing(db, owner, checked)
+    linked = (
+        market.linked_account(db, body.owner_ref) if owner.ref_hash and body.owner_ref else None
+    )
+    listing = market.store_listing(db, owner, checked, linked)
     market.delete_listings(db, adopted)
     return {"listing": market.own_payload(db, listing), "token": issued}
+
+
+@router.post(
+    "/scan",
+    description="Read the three prices on a Greenmarket board from one picture. Send `data` "
+    "(an image data URL or base64) and optionally `server`; each row comes back with the "
+    "matched crop or null, the price, the trend arrow and whether the price looks wrong. "
+    "No account is needed. API keys send an ownerRef.",
+)
+def scan(
+    body: ScanIn,
+    request: Request,
+    principal: Principal | None = Depends(get_principal),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    if principal is not None and principal.actor.is_bot:
+        owner = _bot_owner(principal, body.owner_ref)
+        write_limiter.check(f"market-scan:{principal.actor.user_id}", market.BOT_SCANS_PER_MINUTE)
+        write_limiter.check(
+            f"market-scan:{owner.ref_hash}",
+            market.SCANS_PER_WINDOW,
+            window=market.SCAN_WINDOW_SECONDS,
+        )
+        write_limiter.check(
+            f"market-scan-hour:{owner.ref_hash}", market.SCANS_PER_HOUR, window=market.HOUR_SECONDS
+        )
+    else:
+        if body.owner_ref is not None:
+            raise Forbidden("Only API keys send an ownerRef.")
+        caller = _caller(request)
+        write_limiter.check(
+            f"market-scan:{caller}", market.SCANS_PER_WINDOW, window=market.SCAN_WINDOW_SECONDS
+        )
+        write_limiter.check(
+            f"market-scan-hour:{caller}", market.SCANS_PER_HOUR, window=market.HOUR_SECONDS
+        )
+    try:
+        return market_scan.scan(db, body.data, body.server)
+    except ScanUnavailable as off:
+        raise HTTPException(503, "Reading pictures is not available right now.") from off
+
+
+@router.get(
+    "/passport",
+    description="The signed-in member's passport settings: the public URL of the passport photo "
+    "(empty when there is none), the opaque passport token that addresses their passport "
+    "image, and whether their UID is shown on it.",
+)
+def passport_state(
+    request: Request,
+    principal: Principal = Depends(require_principal),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    _limit_reads(request)
+    return market.passport_state(db, principal.user)
+
+
+@router.post(
+    "/passport",
+    description="Choose whether every passport of the signed-in member shows the UID from their "
+    "player profile. Off by default; only the member can turn it on.",
+)
+def passport(
+    body: PassportIn,
+    request: Request,
+    principal: Principal = Depends(require_principal),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    if principal.actor.is_bot:
+        raise Forbidden("Only a signed-in member sets this.")
+    _limit_account_saves(request, principal)
+    user = market.set_show_uid(db, principal.user, body.show_uid)
+    return market.passport_state(db, user)
+
+
+@router.get(
+    "/passport/linked",
+    description="The passport token of the site account linked to a Discord user, for building "
+    "the address of their passport image. Only API keys with the market:write scope may ask; "
+    "the token is null when the person has no account.",
+)
+def linked_passport(
+    owner_ref: str = Query(alias="ownerRef", pattern=OWNER_REF),
+    principal: Principal = Depends(require_principal),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    market.require_market_bot(principal.actor)
+    read_limiter.check(
+        f"market-passport:{principal.actor.user_id}", market.PASSPORT_LOOKUPS_PER_MINUTE
+    )
+    return {"token": market.linked_passport_token(db, owner_ref)}
+
+
+@router.get(
+    "/passports/{token}/card",
+    description="What the passport image of one account shows: the identity from their player "
+    "profile, the photo or closest neighbors, and, when they have a live listing, its prices. "
+    "The token is opaque and unguessable. Unknown tokens answer 404.",
+)
+def passport_card(
+    request: Request,
+    token: str = Path(pattern=r"^[A-Za-z0-9_-]{16,40}$"),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    _limit_reads(request)
+    return market.passport_card_payload(db, token)
+
+
+@router.post(
+    "/passport/photo",
+    description="Set the signed-in member's passport photo, the picture that fills the photo "
+    "frame of every share card of their listings. Send `data` (base64 or an image data URL) "
+    "of a PNG, JPEG or WebP portrait with a 5 to 7 shape. It is re-encoded as JPEG without "
+    "metadata. One picture per account; a new one replaces the old.",
+)
+def passport_photo_set(
+    body: PhotoIn,
+    request: Request,
+    principal: Principal = Depends(require_principal),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    if principal.actor.is_bot:
+        raise Forbidden("Only a signed-in member sets this.")
+    _limit_account_saves(request, principal)
+    write_limiter.check(
+        f"market-photo:{principal.actor.user_id}",
+        market.PHOTOS_PER_HOUR,
+        window=market.HOUR_SECONDS,
+    )
+    data = body.data.split(",", 1)[1] if body.data.startswith("data:") else body.data
+    try:
+        raw = base64.b64decode(data, validate=True)
+    except (binascii.Error, ValueError) as wrong:
+        raise Invalid("The photo could not be read.") from wrong
+    try:
+        user = market.set_photo(db, principal.user, raw)
+    except uploads.UploadsOff as off:
+        raise HTTPException(503, "Picture uploads are not available right now.") from off
+    return market.passport_state(db, user)
+
+
+@router.post(
+    "/passport/photo/remove",
+    description="Remove the signed-in member's passport photo and delete it from storage.",
+)
+def passport_photo_remove(
+    request: Request,
+    principal: Principal = Depends(require_principal),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    if principal.actor.is_bot:
+        raise Forbidden("Only a signed-in member sets this.")
+    _limit_account_saves(request, principal)
+    market.clear_photo(db, principal.user)
+    return market.passport_state(db, principal.user)
 
 
 @router.post("/mine/delete")
@@ -235,6 +431,20 @@ def delete_mine(
         raise HTTPException(401, "Send the edit token of the listing.")
     market.delete_listings(db, owners)
     return {"listing": None}
+
+
+@router.post(
+    "/listings/{listing_id}/photo/remove",
+    description="Admins only: delete the passport photo of the account that posted this "
+    "listing.",
+)
+def remove_photo(
+    listing_id: uuid.UUID,
+    actor: Actor = Depends(require_writer_request),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    market.remove_listing_photo(db, actor, listing_id)
+    return {"removed": str(listing_id)}
 
 
 @router.post("/listings/{listing_id}/remove")

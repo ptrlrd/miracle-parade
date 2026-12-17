@@ -19,7 +19,7 @@ TEAM = {
     "kind": "team",
     "title": "Fishing trip to the reef",
     "server": "europe",
-    "starCode": "abcd-1234",
+    "starCode": "eur-abcd1234",
     "note": "Evenings, bring bait",
 }
 PUBLIC_FIELDS = {
@@ -68,7 +68,7 @@ def test_a_member_keeps_one_post_of_each_kind(login, anon, db):
     )
     assert event["expiresOn"] == (today + timedelta(days=14)).isoformat()
     team = save(member, TEAM).json()["post"]
-    assert (team["server"], team["starCode"]) == ("europe", "ABCD-1234")
+    assert (team["server"], team["starCode"]) == ("europe", "EUR-ABCD1234")
     assert team["expiresOn"] == (today + timedelta(days=7)).isoformat()
 
     again = save(member, EVENT, title="Lantern night two").json()["post"]
@@ -173,7 +173,7 @@ def test_bad_posts_are_refused(login, anon, post, changes):
 
 def test_fields_of_other_kinds_are_not_stored(login):
     member = login("member")
-    event = save(member, EVENT, server="asia", starCode="ABCD-1234").json()["post"]
+    event = save(member, EVENT, server="asia", starCode="ASIA-ABCD1234").json()["post"]
     assert (event["server"], event["starCode"]) == ("", "")
     team = save(member, TEAM, code="BP-7Q2K-99", link="https://example.com/x").json()["post"]
     assert (team["code"], team["link"], team["endsOn"]) == ("", "", None)

@@ -6,14 +6,14 @@ from sqlalchemy import select, update
 
 from app.config import get_settings
 from app.models import MarketListing, MarketObservation, MarketReport, User
-from app.services import market, notify, push
+from app.services import friends, market, notify, push
 from app.services.editing import SCOPE_COLLECTIONS, SCOPE_MARKET
 from app.services.importer import import_data
 
 BASE = "/api/editor/market"
 TOKEN = "X-Market-Token"
 LISTING = {
-    "starCode": "abcd-1234",
+    "starCode": "eur-abcd1234",
     "server": "europe",
     "name": "Mochi",
     "crops": [{"id": "tomato", "price": 40}],
@@ -189,6 +189,9 @@ def post(who, token=None, ip=None, **changes):
         headers[TOKEN] = token
     if ip:
         headers["X-Real-IP"] = ip
+    server = changes.get("server")
+    if server in friends.STAR_CODE_PREFIXES and "starCode" not in changes:
+        changes["starCode"] = f"{friends.STAR_CODE_PREFIXES[server]}-ABCD1234"
     body = {**LISTING, **changes}
     if headers:
         return who.post(f"{BASE}/mine", json=body, headers=headers)
@@ -224,12 +227,12 @@ def age(db, listing_id, **ago):
 
 def test_a_visitor_posts_without_an_account_and_gets_a_token_once(anon, db, stocked):
     assert listed(anon) == []
-    saved = post(anon, starCode="  abcd-1234 ", name="  Mochi  ")
+    saved = post(anon, starCode="  eur-abcd1234 ", name="  Mochi  ")
     assert saved.status_code == 200, saved.text
     body = saved.json()
     token, listing = body["token"], body["listing"]
     assert len(token) >= 32
-    assert listing["starCode"] == "ABCD-1234" and listing["name"] == "Mochi"
+    assert listing["starCode"] == "EUR-ABCD1234" and listing["name"] == "Mochi"
     assert listing["crops"] == [{"id": "tomato", "price": 40}]
     assert listing["shop"] == ["furniture.star-lamp"]
     saved_at = datetime.fromisoformat(listing["savedAt"])
@@ -250,10 +253,10 @@ def test_a_visitor_posts_without_an_account_and_gets_a_token_once(anon, db, stoc
 def test_the_token_updates_and_deletes_the_listing(anon, db, stocked):
     first = post(anon).json()
     token = first["token"]
-    again = post(anon, token=token, starCode="ZZZZ-9999", name="", shop=[]).json()
+    again = post(anon, token=token, starCode="EUR-ZZZZ9999", name="", shop=[]).json()
     assert again["token"] is None
     assert again["listing"]["id"] == first["listing"]["id"]
-    assert again["listing"]["starCode"] == "ZZZZ-9999" and again["listing"]["shop"] == []
+    assert again["listing"]["starCode"] == "EUR-ZZZZ9999" and again["listing"]["shop"] == []
     assert len(db.scalars(select(MarketListing)).all()) == 1
 
     stranger = post(anon, token="not-the-token").json()
@@ -300,7 +303,7 @@ def test_a_signed_in_member_owns_by_account(login, anon, db, stocked):
     stored = db.scalars(select(MarketListing)).one()
     assert stored.user_id == user.id and stored.token_hash is None
     assert mine(member.client) == saved.json()["listing"]
-    again = post(member, starCode="ZZZZ-9999").json()["listing"]
+    again = post(member, starCode="EUR-ZZZZ9999").json()["listing"]
     assert again["id"] == saved.json()["listing"]["id"]
     assert len(listed(anon)) == 1
     text = anon.get(f"{BASE}/listings").text + anon.get(f"{BASE}/board?server=europe").text
@@ -313,11 +316,11 @@ def test_a_signed_in_member_owns_by_account(login, anon, db, stocked):
 def test_signing_in_adopts_the_listing_posted_with_a_token(login, anon, db, stocked):
     token = post(anon).json()["token"]
     member = login("member")
-    assert mine(member.client, token)["starCode"] == "ABCD-1234"
-    saved = post(member, token=token, starCode="ZZZZ-9999")
+    assert mine(member.client, token)["starCode"] == "EUR-ABCD1234"
+    saved = post(member, token=token, starCode="EUR-ZZZZ9999")
     assert saved.status_code == 200, saved.text
     stored = db.scalars(select(MarketListing)).one()
-    assert stored.user_id is not None and stored.star_code == "ZZZZ-9999"
+    assert stored.user_id is not None and stored.star_code == "EUR-ZZZZ9999"
     assert mine(anon, token) is None
 
 
@@ -330,7 +333,7 @@ def test_a_bot_posts_for_a_person_by_owner_reference(make_bot, anon, db, stocked
     assert stored.owner_ref_hash and "1234567890" not in stored.owner_ref_hash
     assert stored.user_id is None and stored.token_hash is None
 
-    other = bot.post(f"{BASE}/mine", json={**LISTING, "ownerRef": "555", "starCode": "OTHER-1"})
+    other = bot.post(f"{BASE}/mine", json={**LISTING, "ownerRef": "555", "starCode": "EUR-OTHER1"})
     assert other.status_code == 200
     again = bot.post(f"{BASE}/mine", json={**LISTING, "ownerRef": "1234567890", "name": "Kiki"})
     assert again.json()["listing"]["id"] == saved.json()["listing"]["id"]
@@ -341,7 +344,7 @@ def test_a_bot_posts_for_a_person_by_owner_reference(make_bot, anon, db, stocked
     assert bot.get(f"{BASE}/mine", params={"ownerRef": "999"}).json() == {"listing": None}
     assert "1234567890" not in anon.get(f"{BASE}/listings").text
     assert bot.post(f"{BASE}/mine/delete", json={"ownerRef": "1234567890"}).status_code == 200
-    assert [entry["starCode"] for entry in listed(anon)] == ["OTHER-1"]
+    assert [entry["starCode"] for entry in listed(anon)] == ["EUR-OTHER1"]
 
 
 def test_bots_need_the_scope_and_an_owner_reference(make_bot, login, anon, stocked):
@@ -511,17 +514,17 @@ def pin_turns(monkeypatch, *, reset_ago, prices_ago):
 
 def test_shop_stock_goes_stale_at_the_daily_reset(anon, db, stocked, monkeypatch):
     pin_turns(monkeypatch, reset_ago=timedelta(hours=2), prices_ago=timedelta(hours=20))
-    old = post(anon, ip="10.0.0.1", starCode="OLD-PLANET").json()
-    new = post(anon, ip="10.0.0.2", starCode="NEW-PLANET", shop=["clothing.straw-hat"]).json()
+    old = post(anon, ip="10.0.0.1", starCode="EUR-OLDPLANET").json()
+    new = post(anon, ip="10.0.0.2", starCode="EUR-NEWPLANET", shop=["clothing.straw-hat"]).json()
     age(db, old["listing"]["id"], hours=3)
 
     by_code = {entry["starCode"]: entry for entry in listed(anon)}
-    assert by_code["OLD-PLANET"]["shop"] == []
-    assert by_code["OLD-PLANET"]["crops"] == LISTING["crops"]
-    assert by_code["NEW-PLANET"]["shop"] == ["clothing.straw-hat"]
+    assert by_code["EUR-OLDPLANET"]["shop"] == []
+    assert by_code["EUR-OLDPLANET"]["crops"] == LISTING["crops"]
+    assert by_code["EUR-NEWPLANET"]["shop"] == ["clothing.straw-hat"]
     assert listed(anon, entity="furniture.star-lamp") == []
     assert [entry["starCode"] for entry in listed(anon, entity="clothing.straw-hat")] == [
-        "NEW-PLANET"
+        "EUR-NEWPLANET"
     ]
     assert len(listed(anon, entity="tomato")) == 2
 
@@ -536,13 +539,13 @@ def test_shop_stock_goes_stale_at_the_daily_reset(anon, db, stocked, monkeypatch
 
 def test_crop_prices_go_stale_at_the_next_price_change(anon, db, stocked, monkeypatch):
     pin_turns(monkeypatch, reset_ago=timedelta(hours=10), prices_ago=timedelta(hours=2))
-    old = post(anon, ip="10.0.0.1", starCode="OLD-PLANET").json()
-    post(anon, ip="10.0.0.2", starCode="NEW-PLANET", crops=[{"id": "pumpkin", "price": 90}])
+    old = post(anon, ip="10.0.0.1", starCode="EUR-OLDPLANET").json()
+    post(anon, ip="10.0.0.2", starCode="EUR-NEWPLANET", crops=[{"id": "pumpkin", "price": 90}])
     age(db, old["listing"]["id"], hours=3)
 
     by_code = {entry["starCode"]: entry for entry in listed(anon)}
-    assert by_code["OLD-PLANET"]["crops"] == []
-    assert by_code["OLD-PLANET"]["shop"] == ["furniture.star-lamp"]
+    assert by_code["EUR-OLDPLANET"]["crops"] == []
+    assert by_code["EUR-OLDPLANET"]["shop"] == ["furniture.star-lamp"]
     assert listed(anon, entity="tomato") == []
     today = board(anon)
     assert [crop["id"] for crop in today["crops"]] == ["pumpkin"]
@@ -553,9 +556,9 @@ def test_crop_prices_go_stale_at_the_next_price_change(anon, db, stocked, monkey
 
 def test_the_board_ranks_prices_and_counts_planets(anon, db, stocked):
     posts = [
-        ("AAAA-1", "Ann", 30, ["furniture.star-lamp"]),
-        ("BBBB-2", "Ben", 48, ["furniture.star-lamp", "furniture.cloud-sofa"]),
-        ("CCCC-3", "", 12, []),
+        ("EUR-AAAA01", "Ann", 30, ["furniture.star-lamp"]),
+        ("EUR-BBBB02", "Ben", 48, ["furniture.star-lamp", "furniture.cloud-sofa"]),
+        ("EUR-CCCC03", "", 12, []),
     ]
     open_market(db)
     for index, (code, name, price, shop) in enumerate(posts):
@@ -564,7 +567,7 @@ def test_the_board_ranks_prices_and_counts_planets(anon, db, stocked):
             crops.append({"id": "pumpkin", "price": 50})
         assert post(anon, ip=f"10.0.0.{index}", starCode=code, name=name, crops=crops, shop=shop)
     asia = [{"id": "tomato", "price": 20}, {"id": "wheat", "price": 6}]
-    assert post(anon, ip="10.0.0.7", server="asia", starCode="ASIA-1", crops=asia)
+    assert post(anon, ip="10.0.0.7", server="asia", starCode="ASIA-000001", crops=asia)
 
     today = board(anon, langs="jpn")
     assert today["server"] == "europe" and today["planets"] == 3
@@ -588,9 +591,9 @@ def test_the_board_ranks_prices_and_counts_planets(anon, db, stocked):
     assert pumpkin["entity"] is None and pumpkin["wanted"] is True
     assert tomato["name"] == {"jpn": "Tomatoのなまえ", "eng": "Tomato"}
     assert [(offer["starCode"], offer["price"]) for offer in tomato["offers"]] == [
-        ("BBBB-2", 48),
-        ("AAAA-1", 30),
-        ("CCCC-3", 12),
+        ("EUR-BBBB02", 48),
+        ("EUR-AAAA01", 30),
+        ("EUR-CCCC03", 12),
     ]
     assert set(tomato["offers"][0]) == {"listingId", "starCode", "name", "savedAt", "price"}
     assert (pumpkin["id"], pumpkin["best"], pumpkin["planets"]) == ("pumpkin", 50, 1)
@@ -598,7 +601,7 @@ def test_the_board_ranks_prices_and_counts_planets(anon, db, stocked):
     lamp, sofa = today["shop"]
     assert (lamp["id"], lamp["price"], lamp["planets"]) == ("furniture.star-lamp", 300, 2)
     assert (sofa["id"], sofa["price"], sofa["planets"]) == ("furniture.cloud-sofa", 900, 1)
-    assert {offer["starCode"] for offer in lamp["offers"]} == {"AAAA-1", "BBBB-2"}
+    assert {offer["starCode"] for offer in lamp["offers"]} == {"EUR-AAAA01", "EUR-BBBB02"}
     assert set(lamp["offers"][0]) == {"listingId", "starCode", "name", "savedAt", "price"}
     assert lamp["best"] is None and lamp["offers"][0]["price"] is None
 
@@ -620,15 +623,15 @@ def test_the_board_counts_a_planet_once(anon, login, stocked):
 
 
 def test_listings_filter_by_server_entity_and_since(anon, db, stocked):
-    first = post(anon, ip="10.0.0.1", starCode="AAAA-1").json()["listing"]
-    second = post(
-        anon, ip="10.0.0.2", starCode="BBBB-2", server="asia", shop=["clothing.straw-hat"]
-    ).json()["listing"]
+    first = post(anon, ip="10.0.0.1", starCode="EUR-AAAA01").json()["listing"]
+    second = post(anon, ip="10.0.0.2", server="asia", shop=["clothing.straw-hat"]).json()["listing"]
     age(db, first["id"], minutes=30)
 
-    assert [entry["starCode"] for entry in listed(anon)] == ["BBBB-2", "AAAA-1"]
-    assert [entry["starCode"] for entry in listed(anon, server="europe")] == ["AAAA-1"]
-    assert [entry["starCode"] for entry in listed(anon, entity="clothing.straw-hat")] == ["BBBB-2"]
+    assert [entry["starCode"] for entry in listed(anon)] == ["ASIA-ABCD1234", "EUR-AAAA01"]
+    assert [entry["starCode"] for entry in listed(anon, server="europe")] == ["EUR-AAAA01"]
+    assert [entry["starCode"] for entry in listed(anon, entity="clothing.straw-hat")] == [
+        "ASIA-ABCD1234"
+    ]
     assert listed(anon, server="europe", entity="clothing.straw-hat") == []
     assert len(listed(anon, limit=1)) == 1
 
@@ -668,9 +671,9 @@ def test_anonymous_saves_have_a_daily_cap(anon, stocked, monkeypatch):
 def test_new_anonymous_listings_have_a_daily_cap(anon, stocked, monkeypatch):
     monkeypatch.setattr(market, "SAVES_PER_MINUTE", 100)
     monkeypatch.setattr(market, "ANONYMOUS_NEW_PER_DAY", 2)
-    first = post(anon, ip="10.3.3.3", starCode="AAAA-1")
-    assert post(anon, ip="10.3.3.3", starCode="BBBB-2").status_code == 200
-    assert post(anon, ip="10.3.3.3", starCode="CCCC-3").status_code == 429
+    first = post(anon, ip="10.3.3.3", starCode="EUR-AAAA01")
+    assert post(anon, ip="10.3.3.3", starCode="EUR-BBBB02").status_code == 200
+    assert post(anon, ip="10.3.3.3", starCode="EUR-CCCC03").status_code == 429
     assert post(anon, ip="10.3.3.3", token=first.json()["token"]).status_code == 200
     assert post(anon, ip="10.3.3.3", starCode="bad").status_code == 422
     assert len(listed(anon)) == 2
@@ -695,7 +698,7 @@ def test_admin_removes_a_listing(login, anon, db, stocked, caplog):
     assert listed(anon) == []
     admin_id = db.scalar(select(User.id).where(User.username == "admin"))
     assert listing["id"] in caplog.text and str(admin_id) in caplog.text
-    assert "ABCD-1234" in caplog.text
+    assert "EUR-ABCD1234" in caplog.text
     assert admin.post(url).status_code == 404
 
 
@@ -873,14 +876,14 @@ def test_a_save_is_recorded_in_the_history_without_the_star_code(anon, db, stock
     now = datetime.now(UTC)
     assert crop.window_start == market.last_price_change("europe", now)
     assert shop.window_start == market.last_reset("europe", now)
-    assert crop.planet_hash == shop.planet_hash == market.planet_hash("europe", "ABCD-1234")
-    assert crop.planet_hash != market.planet_hash("asia", "ABCD-1234")
+    assert crop.planet_hash == shop.planet_hash == market.planet_hash("europe", "EUR-ABCD1234")
+    assert crop.planet_hash != market.planet_hash("asia", "EUR-ABCD1234")
     stored = " ".join(
         str(value)
         for row in (crop, shop)
         for value in (row.server, row.kind, row.item, row.planet_hash)
     )
-    for secret in ("ABCD-1234", "Mochi", saved["token"]):
+    for secret in ("EUR-ABCD1234", "Mochi", saved["token"]):
         assert secret not in stored
 
 
@@ -892,7 +895,7 @@ def test_history_keeps_one_row_per_planet_item_and_window(anon, db, stocked, mon
         ("europe", "shop", "furniture.star-lamp", None),
         ("europe", "crop", "tomato", 41),
     ]
-    post(anon, ip="10.0.0.3", starCode="OTHER-1", crops=[{"id": "tomato", "price": 20}], shop=[])
+    post(anon, ip="10.0.0.3", starCode="EUR-OTHER1", crops=[{"id": "tomato", "price": 20}], shop=[])
     assert len(history_rows(db)) == 3
 
     later = datetime.now(UTC) + timedelta(hours=9)
@@ -907,30 +910,35 @@ def test_history_keeps_one_row_per_planet_item_and_window(anon, db, stocked, mon
 
 def test_history_survives_delete_and_expiry_but_not_an_admin_removal(anon, login, db, stocked):
     kept = post(anon, ip="10.0.0.1").json()
-    junk = post(anon, ip="10.0.0.2", starCode="JUNK-0001").json()
+    junk = post(anon, ip="10.0.0.2", starCode="EUR-JUNK0001").json()
     assert len(history_rows(db)) == 4
     removed = login("admin").post(f"{BASE}/listings/{junk['listing']['id']}/remove")
     assert removed.status_code == 200, removed.text
     rows = db.scalars(select(MarketObservation)).all()
     assert len(rows) == 2
-    assert {row.planet_hash for row in rows} == {market.planet_hash("europe", "ABCD-1234")}
+    assert {row.planet_hash for row in rows} == {market.planet_hash("europe", "EUR-ABCD1234")}
 
     anon.post(f"{BASE}/mine/delete", headers={TOKEN: kept["token"]})
     assert listed(anon) == [] and len(history_rows(db)) == 2
-    post(anon, ip="10.0.0.3", starCode="THIRD-0001", crops=[], shop=["clothing.straw-hat"])
+    post(anon, ip="10.0.0.3", starCode="EUR-THIRD0001", crops=[], shop=["clothing.straw-hat"])
     db.execute(update(MarketListing).values(expires_at=datetime.now(UTC) - timedelta(hours=1)))
     db.commit()
-    post(anon, ip="10.0.0.4", starCode="FOURTH-001", crops=[], shop=["clothing.straw-hat"])
+    post(anon, ip="10.0.0.4", starCode="EUR-FOURTH001", crops=[], shop=["clothing.straw-hat"])
     assert len(db.scalars(select(MarketListing)).all()) == 1
     assert len(history_rows(db)) == 4
 
 
 def test_admins_read_the_history_with_filters_and_crop_windows(anon, login, db, stocked):
-    post(anon, ip="10.0.0.1", starCode="AAAA-1", crops=[{"id": "tomato", "price": 20}])
-    post(anon, ip="10.0.0.2", starCode="BBBB-2", crops=[{"id": "tomato", "price": 40}])
-    post(anon, ip="10.0.0.3", starCode="CCCC-3", crops=[{"id": "tomato", "price": 45}], shop=[])
+    post(anon, ip="10.0.0.1", starCode="EUR-AAAA01", crops=[{"id": "tomato", "price": 20}])
+    post(anon, ip="10.0.0.2", starCode="EUR-BBBB02", crops=[{"id": "tomato", "price": 40}])
+    post(anon, ip="10.0.0.3", starCode="EUR-CCCC03", crops=[{"id": "tomato", "price": 45}], shop=[])
     post(
-        anon, ip="10.0.0.4", starCode="DDDD-4", server="asia", crops=[], shop=["clothing.straw-hat"]
+        anon,
+        ip="10.0.0.4",
+        starCode="ASIA-DDDD04",
+        server="asia",
+        crops=[],
+        shop=["clothing.straw-hat"],
     )
     admin = login("admin")
 
@@ -949,7 +957,7 @@ def test_admins_read_the_history_with_filters_and_crop_windows(anon, login, db, 
         "planet",
     }
     assert all(len(row["planet"]) == 16 for row in body["rows"])
-    for secret in ("AAAA-1", "BBBB-2", "Mochi"):
+    for secret in ("EUR-AAAA01", "EUR-BBBB02", "Mochi"):
         assert secret not in everything.text
     assert body["cropWindows"] == [
         {
@@ -993,7 +1001,7 @@ def test_only_admins_read_the_history(anon, login, make_bot, stocked):
 
 def test_history_does_not_leak_into_public_answers(anon, db, stocked):
     post(anon)
-    planet = market.planet_hash("europe", "ABCD-1234")
+    planet = market.planet_hash("europe", "EUR-ABCD1234")
     public = [
         anon.get(f"{BASE}/catalog"),
         anon.get(f"{BASE}/listings"),
@@ -1030,7 +1038,7 @@ def test_shop_items_take_an_optional_price_in_either_shape(anon, db, stocked):
     assert mine(anon, saved.json()["token"])["shopPrices"] == {"furniture.cloud-sofa": 450}
     assert [entry["id"] for entry in listed(anon, entity="furniture.cloud-sofa")] == [listing["id"]]
 
-    plain = post(anon, ip="10.0.0.2", starCode="PLAIN-1")
+    plain = post(anon, ip="10.0.0.2", starCode="EUR-PLAIN1")
     assert plain.json()["listing"]["shop"] == ["furniture.star-lamp"]
     assert plain.json()["listing"]["shopPrices"] == {}
 
@@ -1073,7 +1081,7 @@ def test_shop_price_edges_are_accepted(anon, stocked):
 
 def test_the_board_sorts_shop_offers_cheapest_first(anon, db, stocked, monkeypatch):
     pin_turns(monkeypatch, reset_ago=timedelta(hours=1), prices_ago=timedelta(hours=1))
-    prices = [("AAAA-1", 300), ("BBBB-2", None), ("CCCC-3", 150), ("DDDD-4", 150)]
+    prices = [("EUR-AAAA01", 300), ("EUR-BBBB02", None), ("EUR-CCCC03", 150), ("EUR-DDDD04", 150)]
     for index, (code, price) in enumerate(prices):
         item = {"id": "furniture.star-lamp", "price": price} if price else "furniture.star-lamp"
         saved = post(anon, ip=f"10.0.0.{index}", starCode=code, shop=[item, "clothing.straw-hat"])
@@ -1081,17 +1089,17 @@ def test_the_board_sorts_shop_offers_cheapest_first(anon, db, stocked, monkeypat
     hat, lamp = sorted(board(anon)["shop"], key=lambda item: item["id"])
     assert (lamp["price"], lamp["best"], lamp["planets"]) == (300, 150, 4)
     assert [(offer["starCode"], offer["price"]) for offer in lamp["offers"]] == [
-        ("DDDD-4", 150),
-        ("CCCC-3", 150),
-        ("AAAA-1", 300),
-        ("BBBB-2", None),
+        ("EUR-DDDD04", 150),
+        ("EUR-CCCC03", 150),
+        ("EUR-AAAA01", 300),
+        ("EUR-BBBB02", None),
     ]
     assert (hat["price"], hat["best"]) == (230, None)
     assert [offer["starCode"] for offer in hat["offers"]] == [
-        "DDDD-4",
-        "CCCC-3",
-        "BBBB-2",
-        "AAAA-1",
+        "EUR-DDDD04",
+        "EUR-CCCC03",
+        "EUR-BBBB02",
+        "EUR-AAAA01",
     ]
 
 
@@ -1153,7 +1161,7 @@ def test_anyone_reports_a_listing_and_the_channel_hears(anon, db, stocked, sent)
     content = sent[0]["content"]
     for part in (
         "Star Code does not work",
-        "ABCD-1234",
+        "EUR-ABCD1234",
         "Mochi",
         "europe",
         "Code does not work",
@@ -1172,7 +1180,7 @@ def test_report_message_neutralizes_mentions_and_clips():
         {
             "reason": "offensive_name",
             "note": "@everyone look `here`",
-            "starCode": "ABCD-1234",
+            "starCode": "EUR-ABCD1234",
             "server": "asia",
             "name": "@here",
             "crops": [],
@@ -1232,7 +1240,7 @@ def test_a_reporter_reports_a_listing_once_and_not_their_own(anon, login, db, st
     )
     assert report(member, listing["id"]).status_code == 200
     assert report(member, listing["id"]).status_code == 409
-    mine = post(member, starCode="MINE-0001").json()["listing"]
+    mine = post(member, starCode="EUR-MINE0001").json()["listing"]
     assert report(member, mine["id"]).status_code == 422
     assert len(db.scalars(select(MarketReport)).all()) == 2 and len(sent) == 2
 
@@ -1245,7 +1253,7 @@ def test_a_reporter_reports_a_listing_once_and_not_their_own(anon, login, db, st
 
 def test_reports_are_rate_limited(anon, stocked, sent, monkeypatch):
     ids = [
-        post(anon, ip=f"10.0.1.{at}", starCode=f"CODE-{at:04d}").json()["listing"]["id"]
+        post(anon, ip=f"10.0.1.{at}", starCode=f"EUR-CODE{at:04d}").json()["listing"]["id"]
         for at in range(4)
     ]
     monkeypatch.setattr(market, "REPORTS_PER_MINUTE", 2)
@@ -1263,7 +1271,7 @@ def test_reports_are_rate_limited(anon, stocked, sent, monkeypatch):
 def test_three_reporters_hide_a_listing_until_an_admin_acts(anon, login, db, stocked, sent):
     saved = post(anon, ip="10.0.0.1").json()
     listing = saved["listing"]
-    other = post(anon, ip="10.0.0.5", starCode="OTHER-1").json()["listing"]
+    other = post(anon, ip="10.0.0.5", starCode="EUR-OTHER1").json()["listing"]
     for at in (2, 3):
         assert report(anon, listing["id"], ip=f"10.0.0.{at}").status_code == 200
     assert len(listed(anon)) == 2 and board(anon)["planets"] == 2
@@ -1274,7 +1282,7 @@ def test_three_reporters_hide_a_listing_until_an_admin_acts(anon, login, db, sto
     assert board(anon)["planets"] == 1
     assert listed(anon, entity="tomato") == [listed(anon)[0]]
     own = mine(anon, saved["token"])
-    assert own["hidden"] is True and own["starCode"] == "ABCD-1234"
+    assert own["hidden"] is True and own["starCode"] == "EUR-ABCD1234"
     assert "Reports: 3 (hidden until an admin reviews it)" in sent[-1]["content"]
     assert "hidden" not in listed(anon)[0]
 
@@ -1286,7 +1294,7 @@ def test_three_reporters_hide_a_listing_until_an_admin_acts(anon, login, db, sto
     entry = body["listings"][0]
     assert (entry["listingId"], entry["starCode"], entry["hidden"]) == (
         listing["id"],
-        "ABCD-1234",
+        "EUR-ABCD1234",
         True,
     )
     assert entry["crops"] == ["Tomato 40"] and entry["shop"] == ["Star Lamp"]
@@ -1305,7 +1313,7 @@ def test_three_reporters_hide_a_listing_until_an_admin_acts(anon, login, db, sto
 
 def test_removing_or_expiring_a_listing_clears_its_reports(anon, login, db, stocked, sent):
     first = post(anon, ip="10.0.0.1").json()["listing"]
-    second = post(anon, ip="10.0.0.2", starCode="SECOND-1").json()["listing"]
+    second = post(anon, ip="10.0.0.2", starCode="EUR-SECOND1").json()["listing"]
     report(anon, first["id"], ip="10.0.0.8")
     report(anon, second["id"], ip="10.0.0.8")
     assert login("admin").post(f"{BASE}/listings/{first['id']}/remove").status_code == 200
@@ -1314,7 +1322,7 @@ def test_removing_or_expiring_a_listing_clears_its_reports(anon, login, db, stoc
     ]
     db.execute(update(MarketListing).values(expires_at=datetime.now(UTC) - timedelta(minutes=1)))
     db.commit()
-    post(anon, ip="10.0.0.3", starCode="THIRD-1")
+    post(anon, ip="10.0.0.3", starCode="EUR-THIRD1")
     assert db.scalars(select(MarketReport)).all() == []
 
 
@@ -1345,7 +1353,9 @@ def test_a_bot_reports_for_a_person(make_bot, anon, db, stocked, sent):
     assert hashes == {market.reporter_hash("ref:111"), market.reporter_hash("ref:222")}
     assert all("111" not in each for each in hashes)
 
-    theirs = bot.post(f"{BASE}/mine", json={**LISTING, "starCode": "BOT-0001", "ownerRef": "333"})
+    theirs = bot.post(
+        f"{BASE}/mine", json={**LISTING, "starCode": "EUR-BOT0001", "ownerRef": "333"}
+    )
     own_url = f"{BASE}/listings/{theirs.json()['listing']['id']}/report"
     assert bot.post(own_url, json={"reason": "other", "ownerRef": "333"}).status_code == 422
     unscoped = make_bot(name="reader", scopes=(SCOPE_COLLECTIONS,))
@@ -1419,8 +1429,8 @@ def test_the_dashboard_counts_days_goods_and_headlines(anon, login, db, stocked,
     observe(db, "europe", "crop", "tomato", 20, day_one, "p1", seen=day_one)
     db.commit()
     first = post(anon, ip="10.0.0.1").json()["listing"]
-    post(anon, ip="10.0.0.2", starCode="SECOND-1")
-    post(anon, ip="10.0.0.3", starCode="ASIA-0001", server="asia")
+    post(anon, ip="10.0.0.2", starCode="EUR-SECOND1")
+    post(anon, ip="10.0.0.3", starCode="ASIA-000001", server="asia")
     for at in range(3):
         assert report(anon, first["id"], ip=f"10.5.0.{at}").status_code == 200
 
@@ -1446,7 +1456,7 @@ def test_the_dashboard_counts_days_goods_and_headlines(anon, login, db, stocked,
         230,
     )
     text = login("admin", "second").get(f"{BASE}/dashboard").text
-    assert "planet_hash" not in text and market.planet_hash("europe", "ABCD-1234") not in text
+    assert "planet_hash" not in text and market.planet_hash("europe", "EUR-ABCD1234") not in text
 
 
 def test_only_admins_open_the_dashboard(anon, login, make_bot, stocked):
@@ -1511,9 +1521,10 @@ def test_the_report_feed_starts_at_the_cursor(anon, make_bot, db, stocked, sent)
         "source": "site",
         "listing": {
             "id": listing["id"],
-            "starCode": "ABCD-1234",
+            "starCode": "EUR-ABCD1234",
             "server": "europe",
             "name": "Mochi",
+            "photo": "",
             "crops": site["listing"]["crops"],
             "shop": site["listing"]["shop"],
             "savedAt": site["listing"]["savedAt"],
@@ -1538,7 +1549,7 @@ def test_the_report_feed_pages_oldest_first(anon, make_bot, db, stocked, sent):
     bot = make_bot(name="mobai", scopes=("market:write",))
     start = feed(bot)["now"]
     listing = post(anon, ip="10.0.0.1").json()["listing"]
-    other = post(anon, ip="10.0.0.9", starCode="OTHER-001").json()["listing"]
+    other = post(anon, ip="10.0.0.9", starCode="EUR-OTHER001").json()["listing"]
     for at, target in enumerate((listing, other, listing)):
         assert report(anon, target["id"], ip=f"10.6.0.{at}", note=f"n{at}").status_code == 200
     page = feed(bot, since=start, limit=2)

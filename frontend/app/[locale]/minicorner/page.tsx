@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { Bookmark, Plus } from "lucide-react";
 import { BlueprintPicks } from "@/app/components/blueprints/BlueprintPicks";
 import { BlueprintGallery } from "@/app/components/blueprints/BlueprintGallery";
+import { MiniCornerTabs } from "@/app/components/blueprints/MiniCornerTabs";
 import { PageData } from "@/app/components/server/PageData";
 import { buttonClasses } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
@@ -58,6 +59,7 @@ export default async function BlueprintsPage() {
             </Link>
           </div>
         </header>
+        <MiniCornerTabs current="blueprint" />
         <Suspense fallback={null}>
           <BlueprintPicks />
         </Suspense>

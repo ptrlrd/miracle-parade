@@ -128,7 +128,7 @@ def add_listing(
     )
     if entity is None:
         raise Invalid("Pick an item from the list.")
-    code = clean_star_code(star_code)
+    code = clean_star_code(star_code, server)
     cleaned = clean_text(note, NOTE_MAX, "note")
     now = datetime.now(UTC)
     session.execute(delete(TradeListing).where(TradeListing.expires_at <= now))

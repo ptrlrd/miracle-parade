@@ -15,7 +15,7 @@ from sqlalchemy.orm import Session
 from app.config import get_settings
 from app.models import Entity
 from app.serialize import public_condition
-from app.services.blueprints import PIECE_KINDS, QTY_MAX
+from app.services.blueprints import OUTFIT_PIECE_KINDS, PIECE_KINDS, QTY_MAX
 from app.services.editing import Actor, Forbidden, Invalid
 from app.services.uploads import FORMATS, MAX_BYTES, MAX_SIDE
 
@@ -26,6 +26,7 @@ SCAN_QUALITY = 85
 SCAN_TIMEOUT = 90.0
 SCAN_TOKENS = 2000
 ITEMS_MAX = 80
+OUTFIT_ITEMS_MAX = 20
 CLOSE_ENOUGH = 0.82
 CATALOG_KINDS = ("furniture", "forage", "crop")
 JSON_BLOCK = re.compile(r"\{.*\}", re.DOTALL)
@@ -42,6 +43,19 @@ SYSTEM_PROMPT = (
     "decoration you can see using the closest English name from the catalog below, and estimate "
     "how many of each are visible. Leave out characters, creatures, walls, floors, ground and sky. "
     f"List at most {ITEMS_MAX} items. If you are unsure of a name, leave that item out."
+)
+
+OUTFIT_PROMPT = (
+    "You read screenshots from the cozy game Petit Planet and list the clothing in them. "
+    "Answer with JSON only, in this shape: "
+    '{"screen": "list" or "scene", "items": [{"name": "...", "qty": 1}]}. '
+    "If the screenshot shows a list of clothing with names, such as a wardrobe or an outfit's "
+    'piece list, set "screen" to "list" and copy every item name exactly as written, in its '
+    'language. If it shows a character, set "screen" to "scene" and name each piece of clothing '
+    "the character wears (hat, top, bottom, one-piece, socks, shoes, accessories) using the "
+    "closest English name from the catalog below. Use 1 for every count. Leave out furniture, "
+    f"scenery and other characters. List at most {OUTFIT_ITEMS_MAX} items. If you are unsure of "
+    "a name, leave that item out."
 )
 
 
@@ -76,20 +90,24 @@ def plain(name: str) -> str:
     return NOT_WORD.sub("", unicodedata.normalize("NFKC", name).casefold())
 
 
-def catalog(session: Session) -> list[tuple[str, str, dict[str, str]]]:
+def catalog(
+    session: Session, kinds: tuple[str, ...] = PIECE_KINDS
+) -> list[tuple[str, str, dict[str, str]]]:
     found = session.execute(
         select(Entity.key, Entity.kind, Entity.name).where(
-            Entity.kind.in_(PIECE_KINDS), public_condition()
+            Entity.kind.in_(kinds), public_condition()
         )
     ).all()
     return [(key, kind, name or {}) for key, kind, name in found]
 
 
-def prompt_catalog(pieces: list[tuple[str, str, dict[str, str]]]) -> str:
-    names = sorted(
-        {name.get("eng", "") for _key, kind, name in pieces if kind in CATALOG_KINDS} - {""}
-    )
-    return "Catalog of decoration names:\n" + "\n".join(names)
+def prompt_catalog(
+    pieces: list[tuple[str, str, dict[str, str]]],
+    kinds: tuple[str, ...] = CATALOG_KINDS,
+    label: str = "decoration",
+) -> str:
+    names = sorted({name.get("eng", "") for _key, kind, name in pieces if kind in kinds} - {""})
+    return f"Catalog of {label} names:\n" + "\n".join(names)
 
 
 def read_answer(text: str) -> tuple[str, list[tuple[str, int]]]:
@@ -152,7 +170,12 @@ def match(
     }
 
 
-def call_model(image_url: str, catalog_text: str) -> str:
+def call_model(
+    image_url: str,
+    catalog_text: str,
+    prompt: str = SYSTEM_PROMPT,
+    ask: str = "List the decorations in this screenshot.",
+) -> str:
     settings = get_settings()
     headers = {"content-type": "application/json"}
     if settings.ask_key:
@@ -160,11 +183,11 @@ def call_model(image_url: str, catalog_text: str) -> str:
     body = {
         "model": settings.ask_model,
         "messages": [
-            {"role": "system", "content": f"{SYSTEM_PROMPT}\n\n{catalog_text}"},
+            {"role": "system", "content": f"{prompt}\n\n{catalog_text}"},
             {
                 "role": "user",
                 "content": [
-                    {"type": "text", "text": "List the decorations in this screenshot."},
+                    {"type": "text", "text": ask},
                     {"type": "image_url", "image_url": {"url": image_url}},
                 ],
             },
@@ -183,12 +206,28 @@ def call_model(image_url: str, catalog_text: str) -> str:
     return content if isinstance(content, str) else ""
 
 
-def scan(session: Session, actor: Actor, raw: bytes, locale: str) -> dict[str, Any]:
+def scan(
+    session: Session, actor: Actor, raw: bytes, locale: str, kind: str = "blueprint"
+) -> dict[str, Any]:
     if actor.is_bot:
         raise Forbidden("Scans are for people, not bots.")
     if not enabled():
         raise ScanUnavailable("off")
     image_url = picture_url(raw)
-    pieces = catalog(session)
-    screen, seen = read_answer(call_model(image_url, prompt_catalog(pieces)))
-    return {"screen": screen, **match(pieces, seen, locale)}
+    if kind == "outfit":
+        pieces = catalog(session, OUTFIT_PIECE_KINDS)
+        answer = call_model(
+            image_url,
+            prompt_catalog(pieces, OUTFIT_PIECE_KINDS, "clothing"),
+            OUTFIT_PROMPT,
+            "List the clothing in this screenshot.",
+        )
+        screen, seen = read_answer(answer)
+        seen = [(name, 1) for name, _qty in seen[:OUTFIT_ITEMS_MAX]]
+    else:
+        pieces = catalog(session)
+        screen, seen = read_answer(call_model(image_url, prompt_catalog(pieces)))
+    found = match(pieces, seen, locale)
+    if kind == "outfit":
+        found["pieces"] = [{**piece, "qty": 1} for piece in found["pieces"]]
+    return {"screen": screen, **found}

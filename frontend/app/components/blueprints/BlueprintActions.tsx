@@ -10,7 +10,7 @@ import { ConfirmButton } from "@/app/components/tools/FriendBoard";
 import { SaveButton } from "./SocialParts";
 import { Button, buttonClasses } from "@/app/components/ui";
 import { Link, useRouter } from "@/i18n/navigation";
-import { BLUEPRINTS_PATH, SHARE_PATH } from "@/lib/blueprints";
+import { SHARE_PATH, listPathFor, sharePathFor, type PostKind } from "@/lib/blueprints";
 import { cn } from "@/lib/cn";
 import { ApiError, editorApi, signInHref } from "@/lib/editor-api";
 
@@ -20,7 +20,15 @@ interface Standing {
   liked: boolean;
 }
 
-export function BlueprintActions({ id, likes: startLikes }: { id: string; likes: number }) {
+export function BlueprintActions({
+  id,
+  likes: startLikes,
+  kind = "blueprint",
+}: {
+  id: string;
+  likes: number;
+  kind?: PostKind;
+}) {
   const t = useTranslations("blueprints");
   const ts = useTranslations("blueprintSocial");
   const fb = useTranslations("friendBoard");
@@ -106,7 +114,7 @@ export function BlueprintActions({ id, likes: startLikes }: { id: string; likes:
     try {
       if (asAdmin) await editorApi.removeBlueprint(id);
       else await editorApi.deleteBlueprint(id);
-      router.push(BLUEPRINTS_PATH);
+      router.push(listPathFor(kind));
       router.refresh();
     } catch (error) {
       setNotice({ tone: "error", text: errorText(error) });
@@ -141,7 +149,7 @@ export function BlueprintActions({ id, likes: startLikes }: { id: string; likes:
         </span>
       </div>
       <SaveButton blueprintId={id} />
-      {me && (
+      {me && kind === "blueprint" && (
         <Link
           href={`${SHARE_PATH}?remix=${id}`}
           className={cn(buttonClasses({ variant: "quiet", size: "sm" }), "min-h-11 self-start")}
@@ -156,7 +164,7 @@ export function BlueprintActions({ id, likes: startLikes }: { id: string; likes:
           {known.mine && (
             <>
               <Link
-                href={`${SHARE_PATH}?edit=${id}`}
+                href={`${sharePathFor(kind)}?edit=${id}`}
                 className={cn(buttonClasses({ variant: "quiet", size: "sm" }), "min-h-11")}
               >
                 <Pencil aria-hidden className="size-4" strokeWidth={2.6} />

@@ -1,6 +1,7 @@
 from sqlalchemy import select
 
 from app.models import Entity, User
+from app.services import friends
 from app.services.editing import SCOPE_COLLECTIONS, SCOPE_MARKET, SCOPE_PROFILE
 
 URL = "/api/editor/players/discord/{id}"
@@ -8,7 +9,7 @@ PLAYER = {
     "name": "Mochi",
     "uid": "600123456",
     "server": "asia",
-    "starCode": "ABCD-1234",
+    "starCode": "ASIA-ABCD1234",
     "neighbor": "",
 }
 
@@ -56,7 +57,7 @@ def test_a_bot_reads_what_a_person_saved_on_the_site(login, make_bot):
 
 def test_saving_for_an_unknown_discord_user_makes_their_account(make_bot, db):
     bot = make_bot(name="mobai", scopes=(SCOPE_PROFILE,))
-    sent = {"name": " Mochi ", "uid": "600123456", "server": "asia", "starCode": "abcd-1234"}
+    sent = {"name": " Mochi ", "uid": "600123456", "server": "asia", "starCode": "asia-abcd1234"}
     saved = bot.post(URL.format(id="555000111"), json={"username": "mochi_fan", "player": sent})
     assert saved.status_code == 200, saved.text
     assert saved.json() == {"exists": True, "player": PLAYER, "planetName": ""}
@@ -122,7 +123,7 @@ def test_bad_player_details_from_discord_are_refused_readably(make_bot, db):
         ({"uid": "12345"}, "A UID is 6 to 12 digits."),
         ({"uid": "12a456"}, "A UID is 6 to 12 digits."),
         ({"server": "moon"}, "Unknown server."),
-        ({"starCode": "a!"}, "A Star Code is 4 to 24 letters, digits or dashes."),
+        ({"starCode": "a!"}, friends.STAR_CODE_HELP),
         ({"name": "x" * 25}, "The player name can be up to 24 characters."),
     ):
         refused = bot.post(url, json={"username": "mochi", "player": bad})

@@ -1,5 +1,6 @@
 "use client";
 
+import { announcePlanetSaved } from "./planet-saved";
 import { useEffect } from "react";
 import {
   CHARACTER_EVENT,
@@ -130,6 +131,7 @@ export function PlanetSync() {
         if (stopped) return;
         adoptFound(saved.found);
         if (sent === changes) writeSync({ user: userId, dirty: false });
+        announcePlanetSaved();
         if (hasPendingFound()) timer = window.setTimeout(() => void push(), PUSH_DELAY);
       } catch {
       }

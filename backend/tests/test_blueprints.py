@@ -25,6 +25,9 @@ POND = {
 }
 PUBLIC_FIELDS = {
     "id",
+    "kind",
+    "look",
+    "lookCard",
     "server",
     "title",
     "code",

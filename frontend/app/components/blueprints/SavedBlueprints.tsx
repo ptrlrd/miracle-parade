@@ -18,12 +18,14 @@ import {
 } from "@/lib/blueprints";
 import { cn } from "@/lib/cn";
 import { editorApi, signInHref } from "@/lib/editor-api";
-import { CreatorProfileForm, useApiError } from "./SocialParts";
+import { ProfileEditor } from "@/app/components/profile/ProfileEditor";
+import { useApiError } from "./SocialParts";
 import { changeCollections, loadCollections, useCollections, useSocial } from "./social-store";
 
 export function SavedBlueprints({ tags }: { tags: BlueprintTags }) {
   const t = useTranslations("blueprintSocial");
   const fb = useTranslations("friendBoard");
+  const tp = useTranslations("profile");
   const uid = useId();
   const pathname = usePathname();
   const social = useSocial({ eager: true });
@@ -130,14 +132,14 @@ export function SavedBlueprints({ tags }: { tags: BlueprintTags }) {
   return (
     <div className="flex flex-col gap-6">
       <section aria-labelledby={`${uid}-profile`} className="panel flex flex-col gap-3">
-        <LeafHeading id={`${uid}-profile`} title={t("yourProfile")} tone="furniture" className="mb-0" />
-        <p className="max-w-measure text-small">{t("profileLead")}</p>
+        <LeafHeading id={`${uid}-profile`} title={tp("editorTitle")} tone="furniture" className="mb-0" />
+        <p className="max-w-measure text-small">{tp("editorLead")}</p>
         {profile && (
           <Link href={creatorHref(profile.handle)} className="link self-start text-small font-bold">
             {t("viewProfile")}
           </Link>
         )}
-        <CreatorProfileForm profile={profile} />
+        <ProfileEditor profile={profile} />
       </section>
 
       <section aria-labelledby={`${uid}-lists`} className="flex flex-col gap-3">

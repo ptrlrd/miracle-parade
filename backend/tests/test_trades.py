@@ -5,7 +5,7 @@ import pytest
 from sqlalchemy import select, update
 
 from app.models import Entity, TradeListing, User
-from app.services import notify, trades
+from app.services import friends, notify, trades
 
 BASE = "/api/editor/trades"
 LAMP = "furniture.moon-lamp"
@@ -16,12 +16,14 @@ LISTING = {
     "quantity": 2,
     "price": 300,
     "server": "europe",
-    "starCode": "abcd-1234",
+    "starCode": "eur-abcd1234",
     "note": "Evenings only",
 }
 
 
 def add(who, **changes):
+    if changes.get("server") in friends.STAR_CODE_PREFIXES and "starCode" not in changes:
+        changes["starCode"] = f"{friends.STAR_CODE_PREFIXES[changes['server']]}-ABCD1234"
     return who.post(f"{BASE}/mine", json={**LISTING, **changes})
 
 
@@ -39,13 +41,13 @@ def test_anonymous_can_read_but_not_post(anon, seeded):
 
 def test_a_member_lists_an_item_and_everyone_sees_it(login, anon, db, seeded):
     member = login("member")
-    saved = add(member, starCode=" abcd-1234 ", note="  Evenings   only ")
+    saved = add(member, starCode=" eur-abcd1234 ", note="  Evenings   only ")
     assert saved.status_code == 200, saved.text
     listing = saved.json()["listing"]
     today = datetime.now(UTC).date()
     assert listing["item"]["id"] == LAMP and listing["item"]["slug"] == "moon-lamp"
     assert listing["item"]["name"]["eng"] == "Moon Lamp"
-    assert (listing["quantity"], listing["price"], listing["starCode"]) == (2, 300, "ABCD-1234")
+    assert (listing["quantity"], listing["price"], listing["starCode"]) == (2, 300, "EUR-ABCD1234")
     assert listing["note"] == "Evenings only"
     assert listing["expiresOn"] == (today + timedelta(days=7)).isoformat()
     wanted = add(member, kind="wanted", item=MELON, price=None, quantity=10).json()["listing"]
@@ -186,7 +188,7 @@ def test_a_new_listing_is_announced_for_moderation(login, monkeypatch, seeded):
     assert len(sent) == 1
     content = sent[0]["content"]
     assert "Trade listing saved (Selling)" in content and "Moon Lamp" in content
-    assert "x2, 300 each" in content and "ABCD-1234" in content
+    assert "x2, 300 each" in content and "EUR-ABCD1234" in content
     assert "http://frontend.test/tools/trade-board" in content
     assert sent[0]["allowed_mentions"] == {"parse": []}
     add(member, note="see www.example.com")

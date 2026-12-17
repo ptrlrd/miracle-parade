@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 from app.models import Entity, User
 from app.serialize import public_condition
 from app.services.editing import SCOPE_PROFILE, Actor, Forbidden, Invalid
+from app.services.friends import clean_star_code
 
 PLAYER_FIELDS = ("name", "uid", "server", "starCode", "neighbor")
 SAVES_PER_MINUTE = 6
@@ -43,6 +44,17 @@ def check_neighbor(session: Session, player: dict[str, str] | None) -> None:
         raise Invalid("Pick a neighbor from the list.")
 
 
+def check_star_code(player: dict[str, str], stored: dict[str, str] | None = None) -> dict[str, str]:
+    code = (player.get("starCode") or "").strip()
+    if not code:
+        return {**player, "starCode": ""}
+    kept = (stored or {}).get("starCode") or None
+    return {
+        **player,
+        "starCode": clean_star_code(code, player.get("server") or None, kept),
+    }
+
+
 def _person(session: Session, discord_id: str) -> User | None:
     return session.scalar(select(User).where(User.discord_id == discord_id, User.is_bot.is_(False)))
 
@@ -73,6 +85,7 @@ def save_for_discord(
     require_profile_bot(actor)
     check_neighbor(session, player)
     user = _person(session, discord_id)
+    player = check_star_code(player, stored_player((user.planet or {}) if user else {}))
     if user is None:
         user = User(discord_id=discord_id, username=username, role="member", planet={})
         session.add(user)

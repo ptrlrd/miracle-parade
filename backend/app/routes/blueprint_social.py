@@ -1,7 +1,7 @@
 import base64
 import binascii
 import uuid
-from typing import Any
+from typing import Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from pydantic import BaseModel, ConfigDict, Field
@@ -31,6 +31,22 @@ class ProfileIn(BaseModel):
     handle: str = Field(max_length=40)
     name: str = Field(max_length=200)
     bio: str = Field("", max_length=1000)
+    greeting: str = Field("", max_length=300)
+    server: str = Field("", max_length=20)
+    galaxy: str = Field("", max_length=20)
+    planet_name: str = Field("", alias="planetName", max_length=200)
+    home_level: int | None = Field(None, alias="homeLevel")
+    languages: list[str] = Field(default_factory=list, max_length=20)
+    looking_for: list[str] = Field(default_factory=list, alias="lookingFor", max_length=20)
+    play_time: str = Field("", alias="playTime", max_length=20)
+    adult: bool = False
+    neighbors: list[str] = Field(default_factory=list, max_length=20)
+
+
+class WearingIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    pieces: list[str] = Field(max_length=60)
 
 
 class FollowIn(BaseModel):
@@ -73,6 +89,7 @@ class ScanIn(BaseModel):
 
     data: str = Field(max_length=12_000_000)
     locale: str = Field("eng", max_length=3)
+    kind: Literal["blueprint", "outfit"] = "blueprint"
 
 
 @router.post("/scan")
@@ -90,15 +107,19 @@ def scan(
         raise Invalid("The picture could not be read.") from wrong
     locale = body.locale if body.locale in LOCALES else "eng"
     try:
-        return blueprint_scan.scan(db, actor, raw, locale)
+        return blueprint_scan.scan(db, actor, raw, locale, body.kind)
     except blueprint_scan.ScanUnavailable as off:
         raise HTTPException(503, "Scanning is not available right now.") from off
 
 
 @router.get("/picks")
-def picks(request: Request, db: Session = Depends(get_session)) -> dict[str, Any]:
+def picks(
+    request: Request,
+    kind: Literal["blueprint", "outfit"] = "blueprint",
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
     read_check(request)
-    return {"blueprints": blueprints.picks(db)}
+    return {"blueprints": blueprints.picks(db, kind)}
 
 
 @router.get("/feed")
@@ -126,7 +147,19 @@ def save_me(
     db: Session = Depends(get_session),
 ) -> dict[str, Any]:
     write_limiter.check(f"creator:{actor.user_id}", 6)
-    return {"profile": blueprint_social.save_profile(db, actor, body.model_dump())}
+    return {
+        "profile": blueprint_social.save_profile(db, actor, body.model_dump(exclude_unset=True))
+    }
+
+
+@router.post("/me/wearing")
+def save_wearing(
+    body: WearingIn,
+    actor: Actor = Depends(require_writer_request),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    write_limiter.check(f"creator-wearing:{actor.user_id}", 20)
+    return {"profile": blueprint_social.set_wearing(db, actor, body.pieces)}
 
 
 @router.get("/creators/{handle}")

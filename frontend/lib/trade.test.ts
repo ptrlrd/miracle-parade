@@ -7,7 +7,7 @@ const DRAFT: TradeDraft = {
   quantity: "2",
   price: "300",
   server: "europe",
-  starCode: "abcd-1234",
+  starCode: "eur-abcd1234",
   note: " evenings  only ",
 };
 
@@ -21,7 +21,7 @@ describe("checking a trade listing", () => {
         quantity: 2,
         price: 300,
         server: "europe",
-        starCode: "ABCD-1234",
+        starCode: "EUR-ABCD1234",
         note: "evenings only",
       },
     });

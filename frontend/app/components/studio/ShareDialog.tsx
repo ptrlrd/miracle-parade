@@ -3,6 +3,8 @@
 import { useEffect, useId, useMemo, useState, type ReactNode, type RefObject } from "react";
 import { Check, ClipboardCopy, Download, Link2, MessageSquareText, Share2 } from "lucide-react";
 import { buttonClasses } from "@/app/components/ui";
+import { Link } from "@/i18n/navigation";
+import { OUTFIT_SHARE_PATH, lookCodeFrom } from "@/lib/blueprints";
 import { cn } from "@/lib/cn";
 import { fileSlug, shareLinks, type ShareChannel } from "@/lib/share-text";
 import { offerShareCard } from "@/lib/studio-share";
@@ -41,6 +43,7 @@ export function ShareDialog({
   const { t } = useStudioNames();
   const id = useId();
   const count = pieces.length;
+  const lookCode = lookCodeFrom(url);
   const [post, setPost] = useState(() => t("share.post", { name: title, count, url }));
   const [card, setCard] = useState<{ blob: Blob; src: string } | null>(null);
   const [done, setDone] = useState<Done>(null);
@@ -212,6 +215,16 @@ export function ShareDialog({
             <ShareButton onClick={() => copyText(url, "link")} icon={done === "link" ? Check : Link2}>
               {t("share.copyLink")}
             </ShareButton>
+            {lookCode && (
+              <Link
+                href={`${OUTFIT_SHARE_PATH}?look=${lookCode}`}
+                rel="nofollow"
+                prefetch={false}
+                className={cn(buttonClasses({ size: "sm" }), "min-h-11")}
+              >
+                {t("share.minicorner")}
+              </Link>
+            )}
           </div>
           <p role="status" className="min-h-5 text-fine font-bold text-ink">
             {status}

@@ -50,16 +50,16 @@ export function glyphsToSubset(text: string): string {
   return [...unique].sort().join("");
 }
 
-async function fetchFont(spec: FontSpec, text?: string): Promise<CardFont> {
+async function fetchFont(spec: FontSpec, text?: string, timeout = FETCH_TIMEOUT_MS): Promise<CardFont> {
   const css = await fetch(fontCssUrl(spec.name, spec.weight, text), {
-    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+    signal: AbortSignal.timeout(timeout),
     cache: "no-store",
   });
   if (!css.ok) throw new Error(`Font CSS ${spec.name} answered ${css.status}`);
   const source = CSS_URL.exec(await css.text())?.[1];
   if (!source) throw new Error(`Font CSS ${spec.name} has no TrueType source`);
   const file = await fetch(source.replace(/^['"]|['"]$/g, ""), {
-    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+    signal: AbortSignal.timeout(timeout),
     cache: "no-store",
   });
   if (!file.ok) throw new Error(`Font ${spec.name} answered ${file.status}`);
@@ -94,7 +94,12 @@ function loadBaseFonts(): Promise<CardFont[]> {
 
 const subsets = new Map<string, Promise<CardFont | null>>();
 
-function loadSubset(name: string, weight: CardFont["weight"], text: string): Promise<CardFont | null> {
+function loadSubset(
+  name: string,
+  weight: CardFont["weight"],
+  text: string,
+  timeout = FETCH_TIMEOUT_MS,
+): Promise<CardFont | null> {
   const key = `${name}|${weight}|${text}`;
   const known = subsets.get(key);
   if (known) {
@@ -102,7 +107,7 @@ function loadSubset(name: string, weight: CardFont["weight"], text: string): Pro
     subsets.set(key, known);
     return known;
   }
-  const loading = fetchFont({ name, weight }, text).catch(() => {
+  const loading = fetchFont({ name, weight }, text, timeout).catch(() => {
     subsets.delete(key);
     return null;
   });
@@ -129,4 +134,40 @@ export async function cardFonts(
     scriptReady: !script || !glyphs || scriptFonts.length === SCRIPT_WEIGHTS.length,
     baseReady: base.length === BASE_FONTS.length,
   };
+}
+
+const GLYPH_TIMEOUT_MS = 4000;
+const GLYPH_WEIGHT = 700;
+const GLYPH_FALLBACK_FONT = "Noto Sans";
+
+const GLYPH_SCRIPTS: { font: string; test: RegExp }[] = [
+  { font: "Noto Sans JP", test: /[\u3040-\u30ff\u31f0-\u31ff\uff66-\uff9f]/u },
+  { font: "Noto Sans KR", test: /[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]/u },
+  { font: "Noto Sans Thai", test: /[\u0e00-\u0e7f]/u },
+  { font: "Noto Sans Arabic", test: /[\u0600-\u06ff\u0750-\u077f]/u },
+  { font: "Noto Sans Hebrew", test: /[\u0590-\u05ff]/u },
+  { font: "Noto Sans Devanagari", test: /[\u0900-\u097f]/u },
+];
+const EUROPEAN = /[\u0370-\u03ff\u0400-\u052f\u1e00-\u1fff]/u;
+const HAN = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/u;
+
+export const GLYPH_FAMILIES = [...GLYPH_SCRIPTS.map((script) => script.font), "Noto Sans SC", GLYPH_FALLBACK_FONT];
+
+export function glyphFontNames(text: string): string[] {
+  const glyphs = glyphsToSubset(text);
+  if (!glyphs) return [];
+  const names = GLYPH_SCRIPTS.filter((script) => script.test.test(glyphs)).map((script) => script.font);
+  const kana = names.includes("Noto Sans JP");
+  const korean = names.includes("Noto Sans KR");
+  if (HAN.test(glyphs) && !kana && !korean) names.push("Noto Sans SC");
+  if (EUROPEAN.test(glyphs)) names.push(GLYPH_FALLBACK_FONT);
+  return names;
+}
+
+export async function glyphFonts(text: string): Promise<CardFont[]> {
+  const glyphs = glyphsToSubset(text);
+  const loaded = await Promise.all(
+    glyphFontNames(text).map((name) => loadSubset(name, GLYPH_WEIGHT, glyphs, GLYPH_TIMEOUT_MS)),
+  );
+  return loaded.filter((font): font is CardFont => font !== null);
 }
