@@ -18,6 +18,7 @@ import {
   type RouteSegment,
 } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
+import { currentPath } from "@/lib/moved-routes";
 import { getDataTable } from "@/lib/data-tables";
 import { isletKey, isletPictures, withoutEncounterPrefix } from "@/lib/islets";
 import { VOYAGE_ART_URL } from "@/lib/site";
@@ -449,7 +450,11 @@ export async function search(
   const perGroup = opts.perGroup ?? 5;
   if (remote()) {
     const path = `/api/search${buildQuery({ q: query.trim(), lang: locale, limit: perGroup })}`;
-    return (await backendGetFresh<SearchResponse>(path))?.groups ?? [];
+    const found = (await backendGetFresh<SearchResponse>(path))?.groups ?? [];
+    return found.map((group) => ({
+      ...group,
+      results: group.results.map((result) => ({ ...result, href: currentPath(result.href) })),
+    }));
   }
   const groups: (SearchGroup & { best: number })[] = [];
   for (const kind of ENTITY_KINDS) {

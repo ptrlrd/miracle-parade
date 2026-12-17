@@ -49,6 +49,8 @@ describe("studio share cards", () => {
 
   it("takes the card code from a share url", () => {
     expect(cardCodeFromUrl(`https://miracleparade.com/jpn/tools/my-look?l=${SHARED}`)).toBe(SHARED);
+    expect(cardCodeFromUrl(`https://miracleparade.com/tools/outfit-studio?l=${SHARED}`)).toBe(SHARED);
+    expect(cardCodeFromUrl(`https://miracleparade.com/jpn/tools/outfit-studio?l=${SHARED}`)).toBe(SHARED);
     expect(cardCodeFromUrl("https://miracleparade.com/tools/my-look?wear=1.2")).toBeNull();
     expect(cardCodeFromUrl("not a url")).toBeNull();
   });
