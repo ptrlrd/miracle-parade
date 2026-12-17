@@ -657,7 +657,7 @@ function WideCard({ model, logo, pictures }: CardProps) {
           <Field
             label={model.labels.starCode}
             value={model.starCode}
-            size={starCodeSize(model.starCode, identityWidth, 34, 11, 3)}
+            size={starCodeSize(model.starCode, identityWidth, 34, 14, 3)}
             labelSize={15}
             spacing={3}
             nowrap
