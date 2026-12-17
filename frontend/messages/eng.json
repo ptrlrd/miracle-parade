@@ -2251,6 +2251,8 @@
       "signInButton": "Sign in",
       "notPicture": "That file is not a picture.",
       "tooBig": "That picture is too big to scan.",
+      "unreadablePicture": "That picture could not be read. Try a PNG or JPG.",
+      "checking": "Checking your account...",
       "off": "Scanning is not available right now. Pick pieces by hand instead.",
       "slow": "Too many scans at once. Try again in a minute.",
       "unreadable": "That picture could not be read. Try a clearer screenshot of your character.",
@@ -3329,8 +3331,9 @@
         "market": "Post on the Market",
         "friends": {
           "title": "Best friends",
-          "hint": "Pick up to 3 neighbors. The first one is the big picture on your passport when you have no 3D photo. To change the first, remove it and the next one moves up. These are the same Closest Neighbors as on your MiniCorner profile, and they save as soon as you change them.",
+          "hint": "Up to 3. The first is the big picture on your passport. Changes save as you make them.",
           "find": "Find a best friend",
+          "placeholder": "Search neighbors",
           "needName": "Save your in-game name first to pick best friends. Your MiniCorner profile is made from it.",
           "saving": "Saving...",
           "failed": "Could not save your best friends. Try again."

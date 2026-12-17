@@ -3,9 +3,9 @@
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { ScanSearch } from "lucide-react";
+import { ImageUp } from "lucide-react";
 import { useAccount } from "@/app/components/account/account-store";
-import { shrinkPicture } from "@/app/components/blueprints/BlueprintForm";
+import { shrinkPictureResult } from "@/app/components/blueprints/BlueprintForm";
 import { usePieceIndex } from "@/app/components/blueprints/BlueprintParts";
 import { Notice } from "@/app/components/contribute/shared";
 import { usePictureDrop, usePicturePasteAnywhere } from "@/app/components/PictureDrop";
@@ -29,7 +29,7 @@ export default function ScanLookDialog({ onClose }: { onClose: () => void }) {
   const t = useTranslations("studio.scan");
   const locale = useLocale();
   const pathname = usePathname();
-  const account = useAccount();
+  const account = useAccount({ eager: true });
   const { manifest, send, announce } = useStudio();
   const { slotLabel, pieceLabel } = useStudioNames();
   const pieceIndex = usePieceIndex();
@@ -50,12 +50,12 @@ export default function ScanLookDialog({ onClose }: { onClose: () => void }) {
     }
     setBusy(true);
     try {
-      const data = await shrinkPicture(file);
-      if (!data) {
-        setError(t("tooBig"));
+      const shrunk = await shrinkPictureResult(file);
+      if (shrunk.problem) {
+        setError(t(shrunk.problem));
         return;
       }
-      const found = await editorApi.scanBlueprint(data, locale, "outfit");
+      const found = await editorApi.scanBlueprint(shrunk.data, locale, "outfit");
       const next = scanRows(manifest, found.pieces);
       setRows(next);
       setUnmatched(found.unmatched);
@@ -91,7 +91,13 @@ export default function ScanLookDialog({ onClose }: { onClose: () => void }) {
 
   return (
     <StudioDialog title={t("title")} onClose={onClose} footer={footer || undefined}>
-      {account.status === "signedOut" ? (
+      {account.status === "idle" || account.status === "loading" ? (
+        <p role="status" className="text-small text-muted">
+          {t("checking")}
+        </p>
+      ) : account.status === "unavailable" ? (
+        <Notice tone="error">{t("off")}</Notice>
+      ) : account.status === "signedOut" ? (
         <div className="flex flex-col items-start gap-3">
           <p className="text-small text-muted">{t("signIn")}</p>
           <a rel="nofollow" href={signInHref(pathname || "/tools/outfit-studio")} className={cn(buttonClasses(), "min-h-11")}>
@@ -112,15 +118,15 @@ export default function ScanLookDialog({ onClose }: { onClose: () => void }) {
               className={cn(
                 buttonClasses({ variant: "secondary", size: "sm" }),
                 "relative min-h-11 self-start overflow-hidden focus-within:outline-[3px] focus-within:outline-offset-2 focus-within:outline-focus",
-                (busy || !signedIn) && "pointer-events-none opacity-60",
+                busy && "pointer-events-none opacity-60",
               )}
             >
-              <ScanSearch aria-hidden className="size-4" strokeWidth={2.6} />
+              <ImageUp aria-hidden className="size-4" strokeWidth={2.6} />
               {busy ? t("scanning") : t("choose")}
               <input
                 type="file"
                 accept="image/png,image/jpeg,image/webp"
-                disabled={busy || !signedIn}
+                disabled={busy}
                 onChange={(event) => {
                   void scan(event.target.files?.[0]);
                   event.target.value = "";

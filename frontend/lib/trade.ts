@@ -67,13 +67,14 @@ export function pickItems(
   query: string,
   kinds: readonly string[] = TRADE_ITEM_KINDS,
   limit = TRADE_MATCHES,
+  exclude: readonly string[] = [],
 ): IndexEntry[] {
   const wanted = normalizeQuery(query);
   if (!wanted) return [];
   const starts: IndexEntry[] = [];
   const holds: IndexEntry[] = [];
   for (const item of index) {
-    if (!kinds.includes(item.entry.kind)) continue;
+    if (!kinds.includes(item.entry.kind) || exclude.includes(item.entry.id)) continue;
     if (item.names.some((name) => name.startsWith(wanted))) starts.push(item.entry);
     else if (item.names.some((name) => name.includes(wanted))) holds.push(item.entry);
   }

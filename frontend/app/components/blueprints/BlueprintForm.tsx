@@ -90,28 +90,34 @@ async function decode(file: File): Promise<CanvasImageSource & { width: number; 
   }
 }
 
-export async function shrinkPicture(file: File): Promise<string | null> {
+export async function shrinkPictureResult(
+  file: File,
+): Promise<{ data: string; problem?: undefined } | { data: null; problem: "unreadablePicture" | "tooBig" }> {
   let source: CanvasImageSource & { width: number; height: number };
   try {
     source = await decode(file);
   } catch {
-    return null;
+    return { data: null, problem: "unreadablePicture" };
   }
   const size = fitImage(source.width, source.height);
-  if (size.width === 0) return null;
+  if (size.width === 0) return { data: null, problem: "unreadablePicture" };
   const canvas = document.createElement("canvas");
   canvas.width = size.width;
   canvas.height = size.height;
   const context = canvas.getContext("2d");
-  if (!context) return null;
+  if (!context) return { data: null, problem: "tooBig" };
   context.drawImage(source, 0, 0, size.width, size.height);
   for (const quality of IMAGE_QUALITIES) {
     for (const type of PICTURE_TYPES) {
       const url = canvas.toDataURL(type, quality);
-      if (url.startsWith(`data:${type}`) && fitsUpload(url)) return url;
+      if (url.startsWith(`data:${type}`) && fitsUpload(url)) return { data: url };
     }
   }
-  return null;
+  return { data: null, problem: "tooBig" };
+}
+
+export async function shrinkPicture(file: File): Promise<string | null> {
+  return (await shrinkPictureResult(file)).data;
 }
 
 export function BlueprintShare({ tags }: { tags: BlueprintTags }) {
@@ -496,12 +502,16 @@ export function PieceSearch({
   kinds = PIECE_KINDS,
   label,
   disabled = false,
+  exclude,
+  placeholder,
 }: {
   onAdd: (ref: string) => void;
   invalid: boolean;
   kinds?: readonly string[];
   label?: string;
   disabled?: boolean;
+  exclude?: readonly string[];
+  placeholder?: string;
 }) {
   const t = useTranslations("blueprints");
   const trade = useTranslations("tradeBoard");
@@ -527,13 +537,17 @@ export function PieceSearch({
     };
   }, [locale]);
 
-  const matches = useMemo(() => (index ? pickItems(index, search, kinds) : []), [index, search, kinds]);
+  const matches = useMemo(
+    () => (index ? pickItems(index, search, kinds, undefined, exclude) : []),
+    [index, search, kinds, exclude],
+  );
 
   return (
     <div className="flex min-w-0 flex-col gap-1.5">
       <label className="flex min-w-0 flex-col gap-1 text-small font-bold">
-        {label ?? t("addPiece")}
+        {placeholder ? null : (label ?? t("addPiece"))}
         <input
+          aria-label={placeholder ? (label ?? t("addPiece")) : undefined}
           ref={field}
           type="search"
           value={search}
@@ -542,7 +556,7 @@ export function PieceSearch({
             if (event.key === "Enter") event.preventDefault();
           }}
           disabled={disabled}
-          placeholder={records("creaturePlaceholder")}
+          placeholder={placeholder ?? records("creaturePlaceholder")}
           autoComplete="off"
           spellCheck={false}
           aria-invalid={invalid || undefined}

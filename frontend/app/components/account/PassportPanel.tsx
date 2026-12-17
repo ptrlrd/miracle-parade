@@ -61,6 +61,7 @@ export function PassportPanel() {
             cardPath={(format) => passportCardPath(state.token, format)}
             stamp={passportStamp([saves, state.showUid, state.photo, state.kind])}
             kind={state.kind}
+            heading={false}
             photo={state.photo}
             onPhotoChange={reload}
             uid={{ available: player.uid !== "", shown: state.showUid, onChange: changeUid }}

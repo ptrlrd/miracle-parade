@@ -25,6 +25,7 @@ export function MarketShareCard({
   photo,
   uid,
   onPhotoChange,
+  heading = true,
 }: {
   name: string;
   cardPath: (format: MarketCardFormat) => string;
@@ -32,6 +33,7 @@ export function MarketShareCard({
   kind: "passport" | "minimal";
   photo: string;
   onPhotoChange: (photo: string) => void;
+  heading?: boolean;
   uid: { available: boolean; shown: boolean; onChange: (shown: boolean) => Promise<boolean> } | null;
 }) {
   const t = useTranslations("marketBoard.card");
@@ -97,7 +99,7 @@ export function MarketShareCard({
 
   return (
     <div className="flex flex-col gap-2">
-      <p className="text-small font-bold">{t("title")}</p>
+      {heading && <p className="text-small font-bold">{t("title")}</p>}
       <p className="text-fine text-muted">{t("lead")}</p>
       {kind === "passport" && (
       <Segmented

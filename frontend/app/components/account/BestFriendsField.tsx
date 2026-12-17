@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { PieceSearch } from "@/app/components/blueprints/BlueprintForm";
 import { usePieceIndex } from "@/app/components/blueprints/BlueprintParts";
@@ -21,11 +21,14 @@ export function BestFriendsField() {
   const player = usePlayer();
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
+  const inFlight = useRef(false);
   if (social.status !== "ready") return null;
   const friends = social.me.profile?.neighbors ?? [];
   const needsName = !social.me.profile && !player.name;
 
   async function save(next: string[]) {
+    if (inFlight.current) return;
+    inFlight.current = true;
     setBusy(true);
     setFailed(false);
     try {
@@ -34,6 +37,7 @@ export function BestFriendsField() {
     } catch {
       setFailed(true);
     } finally {
+      inFlight.current = false;
       setBusy(false);
     }
   }
@@ -41,7 +45,12 @@ export function BestFriendsField() {
   return (
     <div className="flex min-w-0 flex-col gap-2 sm:col-span-2" role="group" aria-label={t("title")}>
       <div className="flex flex-col gap-1">
-        <span className="text-small font-bold">{t("title")}</span>
+        <div className="flex items-baseline justify-between gap-2">
+          <span className="text-small font-bold">{t("title")}</span>
+          <span role="status" className="text-fine text-muted">
+            {busy ? t("saving") : ""}
+          </span>
+        </div>
         <span className="text-fine text-muted">{needsName ? t("needName") : t("hint")}</span>
       </div>
       {!needsName && friends.length > 0 && (
@@ -55,14 +64,13 @@ export function BestFriendsField() {
         <PieceSearch
           kinds={NEIGHBOR_KINDS}
           label={t("find")}
+          placeholder={t("placeholder")}
+          exclude={friends}
           invalid={false}
           disabled={busy}
           onAdd={(ref) => void save(withPiece(friends, ref, NEIGHBORS_MAX))}
         />
       )}
-      <p role="status" className="min-h-5 text-small text-muted">
-        {busy ? t("saving") : ""}
-      </p>
       {failed && <Notice tone="error">{t("failed")}</Notice>}
     </div>
   );

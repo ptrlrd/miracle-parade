@@ -70,6 +70,10 @@ describe("picking an item", () => {
     expect(pickItems(index, "lamp").map((each) => each.id)).toEqual(["a"]);
   });
 
+  it("leaves out excluded ids before applying the cap", () => {
+    expect(pickItems(index, "moon", undefined, 2, ["a"]).map((each) => each.id)).toEqual(["b", "e"]);
+  });
+
   it("returns nothing for an empty search and caps the list", () => {
     expect(pickItems(index, "  ")).toEqual([]);
     expect(pickItems(index, "moon", undefined, 2)).toHaveLength(2);
