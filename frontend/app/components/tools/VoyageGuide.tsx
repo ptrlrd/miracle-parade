@@ -28,6 +28,7 @@ import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import type { ArtSource } from "@/lib/placeholder-art";
 import { VOYAGE_ART_URL } from "@/lib/site";
+import { hasMeasuredSpots } from "@/lib/voyage-spots";
 
 export interface VoyageThing {
   name: string;
@@ -583,7 +584,7 @@ export function VoyageGuide({
             {hasMap && zone.map ? (
               <ZoneMap
                 zone={{ ...zone, map: zone.map }}
-                note={t("schematic")}
+                note={t(hasMeasuredSpots(zone.id) ? "measuredNote" : "schematic")}
                 dimmed={(islet) => !shown.includes(islet)}
                 picked={chosen?.name ?? null}
                 onPick={pick}

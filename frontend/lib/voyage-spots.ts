@@ -25,3 +25,7 @@ export function voyageSpot(
     ? (VOYAGE_SPOTS[zoneId]?.[isletId] ?? null)
     : null;
 }
+
+export function hasMeasuredSpots(zoneId: string): boolean {
+  return zoneId in VOYAGE_SPOTS;
+}

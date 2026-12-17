@@ -1976,6 +1976,7 @@
     },
     "chartNote": "Bölgenin bir yıldız haritası, gerçek bir harita değil: oyun adacıkları her yolculukta rastgele yerleştirir. Üzerinde ne olduğunu görmek için bir adacığa dokun.",
     "schematic": "Şematik konumlar: adacıklar, oyunun koyduğu yerlere değil, bölge içinde İstasyonunun çevresine aralıklı olarak yerleştirilmiştir.",
+    "measuredNote": "Adacıklar, oyundaki bölge haritasında göründükleri yerlere yerleştirilmiştir. Konumlar oyuncular tarafından ölçüldü ve biraz kayık olabilir. Üzerinde ne olduğunu görmek için bir adacığa dokun.",
     "kinds": "Adacık türleri",
     "viewLabel": "Görünüm",
     "sameCreatures": "Aynı canlılar {islets} üzerinde de görülür."

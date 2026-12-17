@@ -1976,6 +1976,7 @@
     },
     "chartNote": "Una carta estelar de la zona, no un mapa real: el juego coloca los islastros al azar en cada viaje. Toca un islastro para ver qué hay en él.",
     "schematic": "Posiciones esquemáticas: los islastros están repartidos dentro de la zona alrededor de tu Estación, no colocados donde los pone el juego.",
+    "measuredNote": "Los islastros están colocados donde aparecen en el mapa de la zona del juego. Las posiciones las midieron jugadores y pueden estar un poco desviadas. Toca un islastro para ver qué hay en él.",
     "kinds": "Tipos de islote",
     "viewLabel": "Ver como",
     "sameCreatures": "Las mismas criaturas aparecen en {islets}."
