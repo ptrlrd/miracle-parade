@@ -6,6 +6,13 @@
       {
         "date": "2026-12-17",
         "title": {
+          "eng": "Star Codes now need their region prefix (USA, EUR, ASIA or THM), so a UID typed by mistake is caught before it is posted"
+        },
+        "href": "/friends"
+      },
+      {
+        "date": "2026-12-17",
+        "title": {
           "eng": "New guide: Starry Surprise Day, with dates, balloon rewards, Loomix Mart prices and the gift exchange"
         },
         "href": "/guides/starry-surprise-day"

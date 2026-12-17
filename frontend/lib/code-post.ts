@@ -1,5 +1,5 @@
 import { isServer, type GameServer } from "./daily-reset";
-import { FRIEND_NOTE_MAX, cleanStarCode, textError, tidyText, type FriendCardError } from "./friend-card";
+import { FRIEND_NOTE_MAX, starCodeError, textError, tidyText, type FriendCardError } from "./friend-card";
 
 export const POST_KINDS = ["event", "team"] as const;
 export type PostKind = (typeof POST_KINDS)[number];
@@ -79,7 +79,12 @@ export function endDateFits(value: string, today: string): boolean {
   return day >= start && day <= start + EVENT_AHEAD_DAYS * DAY_MS;
 }
 
-export function checkPost(kind: PostKind, draft: PostDraft, today: string): PostCheck {
+export function checkPost(
+  kind: PostKind,
+  draft: PostDraft,
+  today: string,
+  stored?: string | null,
+): PostCheck {
   const title = tidyText(draft.title);
   if (!title) return { ok: false, field: "title", error: "title" };
   const titleError = textError(title, POST_TITLE_MAX, "nameLong");
@@ -108,8 +113,9 @@ export function checkPost(kind: PostKind, draft: PostDraft, today: string): Post
     }
   } else {
     if (!isServer(draft.server)) return { ok: false, field: "server", error: "server" };
-    const starCode = cleanStarCode(draft.starCode);
-    if (!starCode) return { ok: false, field: "starCode", error: "code" };
+    const codeError = starCodeError(draft.starCode, draft.server, stored);
+    if (codeError) return { ok: false, field: "starCode", error: codeError };
+    const starCode = draft.starCode.trim().toUpperCase();
     post.server = draft.server;
     post.starCode = starCode;
   }

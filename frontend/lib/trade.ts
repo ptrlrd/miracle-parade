@@ -1,5 +1,5 @@
 import { isServer, type GameServer } from "./daily-reset";
-import { FRIEND_NOTE_MAX, cleanStarCode, textError, tidyText, type FriendCardError } from "./friend-card";
+import { FRIEND_NOTE_MAX, starCodeError, textError, tidyText, type FriendCardError } from "./friend-card";
 import { normalizeQuery, type IndexEntry, type PreparedEntry } from "./search-index";
 
 export const TRADE_PATH = "/tools/trade-board";
@@ -50,8 +50,9 @@ export function checkTrade(kind: TradeKind, draft: TradeDraft): TradeCheck {
   const price = draft.price.trim() ? whole(draft.price, TRADE_PRICE_MAX) : null;
   if (draft.price.trim() && price === null) return { ok: false, field: "price", error: "price" };
   if (!isServer(draft.server)) return { ok: false, field: "server", error: "server" };
-  const starCode = cleanStarCode(draft.starCode);
-  if (!starCode) return { ok: false, field: "starCode", error: "code" };
+  const codeError = starCodeError(draft.starCode, draft.server);
+  if (codeError) return { ok: false, field: "starCode", error: codeError };
+  const starCode = draft.starCode.trim().toUpperCase();
   const note = tidyText(draft.note);
   const noteError = textError(note, FRIEND_NOTE_MAX, "noteLong");
   if (noteError) return { ok: false, field: "note", error: noteError };

@@ -1,5 +1,6 @@
 "use client";
 
+import { StarCodeInput } from "@/app/components/ui/StarCodeInput";
 import { useEffect, useId, useState, type FormEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useSiteFormatter } from "@/i18n/use-site-formatter";
@@ -33,7 +34,7 @@ import {
   type TradeListing,
 } from "@/lib/editor-api";
 import { entityHref, type PageLink } from "@/lib/entity-links";
-import { FRIEND_NOTE_MAX, FRIEND_SERVERS, textLength, tidyText } from "@/lib/friend-card";
+import { FRIEND_NOTE_MAX, FRIEND_SERVERS, retargetStarCode, textLength, tidyText } from "@/lib/friend-card";
 import { localize } from "@/lib/localize";
 import type { IndexEntry } from "@/lib/search-index";
 import { TRADE_KINDS, TRADE_PATH, checkTrade, type TradeDraft, type TradeKind } from "@/lib/trade";
@@ -154,7 +155,9 @@ function ListingForm({ kind, onSaved }: { kind: TradeKind; onSaved: () => void }
           {fb("server")}
           <Select
             value={isServer(draft.server) ? draft.server : ""}
-            onChange={set("server")}
+            onChange={(event) =>
+              setDraft({ ...draft, server: event.target.value, starCode: retargetStarCode(draft.starCode, event.target.value) })
+            }
             aria-invalid={invalid("server")}
             required
           >
@@ -168,13 +171,10 @@ function ListingForm({ kind, onSaved }: { kind: TradeKind; onSaved: () => void }
         </label>
         <label className={labelClasses}>
           {fb("starCode")}
-          <TextInput
+          <StarCodeInput
             value={draft.starCode}
-            onChange={set("starCode")}
-            maxLength={40}
-            autoComplete="off"
-            autoCapitalize="characters"
-            spellCheck={false}
+            server={draft.server}
+            onCode={(code, server) => setDraft({ ...draft, starCode: code, server: server ?? draft.server })}
             aria-invalid={invalid("starCode")}
             aria-describedby={`${uid}-star-hint`}
             required

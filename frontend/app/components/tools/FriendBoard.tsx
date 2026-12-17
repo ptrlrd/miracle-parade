@@ -1,5 +1,6 @@
 "use client";
 
+import { StarCodeInput } from "@/app/components/ui/StarCodeInput";
 import { useEffect, useId, useState, type FormEvent } from "react";
 import { readPlayer } from "@/app/components/account/player-store";
 import { useTranslations } from "next-intl";
@@ -38,6 +39,7 @@ import {
   FRIEND_NOTE_MAX,
   FRIEND_SERVERS,
   checkFriendCard,
+  retargetStarCode,
   textLength,
   tidyText,
   type FriendCardDraft,
@@ -207,7 +209,7 @@ function OwnCardForm({
 
   async function submit(event: FormEvent) {
     event.preventDefault();
-    const check = checkFriendCard(draft);
+    const check = checkFriendCard(draft, card?.starCode);
     if (!check.ok) {
       setNotice({ tone: "error", text: t(`errors.${check.error}`), field: check.field });
       return;
@@ -251,13 +253,10 @@ function OwnCardForm({
       <div className="grid gap-3 sm:grid-cols-2">
         <label className={labelClasses}>
           {t("starCode")}
-          <TextInput
+          <StarCodeInput
             value={draft.starCode}
-            onChange={set("starCode")}
-            maxLength={40}
-            autoComplete="off"
-            autoCapitalize="characters"
-            spellCheck={false}
+            server={draft.server}
+            onCode={(code, server) => setDraft({ ...draft, starCode: code, server: server ?? draft.server })}
             aria-invalid={invalid("starCode")}
             aria-describedby={`${uid}-code-hint`}
             required
@@ -283,7 +282,9 @@ function OwnCardForm({
           {t("server")}
           <Select
             value={draft.server}
-            onChange={set("server")}
+            onChange={(event) =>
+              setDraft({ ...draft, server: event.target.value, starCode: retargetStarCode(draft.starCode, event.target.value) })
+            }
             aria-invalid={invalid("server")}
             required
           >

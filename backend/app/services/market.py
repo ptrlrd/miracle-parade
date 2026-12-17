@@ -487,11 +487,12 @@ def check_listing(
     name: str,
     crops: list[tuple[str, int]],
     shop: list[tuple[str, int | None]],
+    stored_star_code: str | None = None,
 ) -> CheckedListing:
     if server not in SERVERS:
         raise Invalid("Pick a server.")
     checked = CheckedListing(
-        star_code=clean_star_code(star_code),
+        star_code=clean_star_code(star_code, server, stored_star_code),
         server=server,
         name=clean_text(name, NAME_MAX, "name"),
         crops=_checked_crops(session, crops),

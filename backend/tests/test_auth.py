@@ -436,7 +436,7 @@ PLAYER = {
     "name": "Mochi",
     "uid": "600123456",
     "server": "asia",
-    "starCode": "ABCD-1234",
+    "starCode": "ASIA-ABCD1234",
     "neighbor": "",
 }
 
@@ -444,7 +444,12 @@ PLAYER = {
 def test_player_details_are_saved_with_the_planet(login):
     member = login("member")
     assert "player" not in member.get("/api/auth/planet").json()
-    sent = {"name": "  Mochi ", "uid": " 600123456 ", "server": "asia", "starCode": " abcd-1234 "}
+    sent = {
+        "name": "  Mochi ",
+        "uid": " 600123456 ",
+        "server": "asia",
+        "starCode": " asia-abcd1234 ",
+    }
     saved = member.post("/api/auth/planet", json={"name": "Clover Hollow", "player": sent})
     assert saved.status_code == 200 and saved.json()["player"] == PLAYER
     assert member.get("/api/auth/planet").json()["player"] == PLAYER

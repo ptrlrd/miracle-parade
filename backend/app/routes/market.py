@@ -233,8 +233,10 @@ def save(
         _limit_anonymous_saves(request)
         owner = token
 
+    current = market.find_listing(db, owner) if owner is not None else None
     checked = market.check_listing(
         db,
+        stored_star_code=current.star_code if current else None,
         star_code=body.star_code,
         server=body.server,
         name=body.name,

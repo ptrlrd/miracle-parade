@@ -13,8 +13,8 @@ describe("player profile", () => {
     expect(readPlayerProfile(null)).toEqual(EMPTY_PLAYER);
     expect(readPlayerProfile("x")).toEqual(EMPTY_PLAYER);
     expect(
-      readPlayerProfile({ name: "  Mochi   Star ", uid: "123456789", server: "asia", starCode: "abcd-1234" }),
-    ).toEqual({ name: "Mochi Star", uid: "123456789", server: "asia", starCode: "ABCD-1234", neighbor: "" });
+      readPlayerProfile({ name: "  Mochi   Star ", uid: "123456789", server: "asia", starCode: "asia-abcd1234" }),
+    ).toEqual({ name: "Mochi Star", uid: "123456789", server: "asia", starCode: "ASIA-ABCD1234", neighbor: "" });
     expect(readPlayerProfile({ name: 5, uid: "12ab", server: "moon", starCode: "!" })).toEqual(EMPTY_PLAYER);
     expect(readPlayerProfile({ name: "x".repeat(40) }).name).toHaveLength(24);
   });
@@ -30,8 +30,8 @@ describe("player profile", () => {
       checkPlayerDraft({
         name: " Kiki ",
         uid: " 600123456 ",
-        server: "europe",
-        starCode: " qaqd-6fyb ",
+        server: "asia",
+        starCode: "asia-qaqd6fyb",
         neighbor: "neighbor.mochi",
       }),
     ).toEqual({
@@ -39,8 +39,8 @@ describe("player profile", () => {
       player: {
         name: "Kiki",
         uid: "600123456",
-        server: "europe",
-        starCode: "QAQD-6FYB",
+        server: "asia",
+        starCode: "ASIA-QAQD6FYB",
         neighbor: "neighbor.mochi",
       },
     });
@@ -66,9 +66,9 @@ describe("player profile", () => {
   it("fills gaps on this device from the account", () => {
     expect(
       mergePlayer(
-        { name: "Kiki", uid: "", server: "", starCode: "MINE-0001", neighbor: "" },
-        { name: "Old", uid: "123456", server: "asia", starCode: "ACCT-0001", neighbor: "neighbor.12" },
+        { name: "Kiki", uid: "", server: "", starCode: "EUR-MINE0001", neighbor: "" },
+        { name: "Old", uid: "123456", server: "asia", starCode: "ASIA-ACCT0001", neighbor: "neighbor.12" },
       ),
-    ).toEqual({ name: "Kiki", uid: "123456", server: "asia", starCode: "MINE-0001", neighbor: "neighbor.12" });
+    ).toEqual({ name: "Kiki", uid: "123456", server: "asia", starCode: "EUR-MINE0001", neighbor: "neighbor.12" });
   });
 });

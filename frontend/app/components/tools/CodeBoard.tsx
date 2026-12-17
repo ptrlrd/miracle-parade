@@ -1,5 +1,6 @@
 "use client";
 
+import { StarCodeInput } from "@/app/components/ui/StarCodeInput";
 import { useEffect, useId, useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { useSiteFormatter } from "@/i18n/use-site-formatter";
@@ -39,7 +40,7 @@ import {
   type CommunityPost,
   type OwnCommunityPost,
 } from "@/lib/editor-api";
-import { FRIEND_NOTE_MAX, FRIEND_SERVERS, textLength, tidyText } from "@/lib/friend-card";
+import { FRIEND_NOTE_MAX, FRIEND_SERVERS, retargetStarCode, textLength, tidyText } from "@/lib/friend-card";
 
 const PATH = "/tools/code-board";
 
@@ -128,7 +129,7 @@ function OwnPostForm({
 
   async function submit(event: FormEvent) {
     event.preventDefault();
-    const check = checkPost(kind, draft, today());
+    const check = checkPost(kind, draft, today(), post?.starCode);
     if (!check.ok) {
       setNotice({ tone: "error", text: checkText(check.error), field: check.field });
       return;
@@ -223,7 +224,9 @@ function OwnPostForm({
               {fb("server")}
               <Select
                 value={isServer(draft.server) ? draft.server : ""}
-                onChange={set("server")}
+                onChange={(event) =>
+                  setDraft({ ...draft, server: event.target.value, starCode: retargetStarCode(draft.starCode, event.target.value) })
+                }
                 aria-invalid={invalid("server")}
                 required
               >
@@ -237,13 +240,10 @@ function OwnPostForm({
             </label>
             <label className={labelClasses}>
               {fb("starCode")}
-              <TextInput
+              <StarCodeInput
                 value={draft.starCode}
-                onChange={set("starCode")}
-                maxLength={40}
-                autoComplete="off"
-                autoCapitalize="characters"
-                spellCheck={false}
+                server={draft.server}
+                onCode={(code, server) => setDraft({ ...draft, starCode: code, server: server ?? draft.server })}
                 aria-invalid={invalid("starCode")}
                 aria-describedby={`${uid}-star-hint`}
                 required

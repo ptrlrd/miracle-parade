@@ -108,10 +108,10 @@ describe("checking a post", () => {
   });
 
   it("checks a team-up post", () => {
-    const draft = { ...EMPTY_POST, title: "Reef fishing", server: "europe", starCode: "abcd-1234" };
+    const draft = { ...EMPTY_POST, title: "Reef fishing", server: "europe", starCode: "eur-abcd1234" };
     expect(checkPost("team", draft, TODAY)).toMatchObject({
       ok: true,
-      post: { server: "europe", starCode: "ABCD-1234", code: "", link: "" },
+      post: { server: "europe", starCode: "EUR-ABCD1234", code: "", link: "" },
     });
     expect(checkPost("team", { ...draft, server: "" }, TODAY)).toMatchObject({ field: "server", error: "server" });
     expect(checkPost("team", { ...draft, starCode: "abc" }, TODAY)).toMatchObject({ field: "starCode", error: "code" });

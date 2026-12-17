@@ -1,9 +1,11 @@
 "use client";
 
+import { StarCodeInput } from "@/app/components/ui/StarCodeInput";
 import { useId, useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { Button, IconTile, Select, TextInput } from "@/app/components/ui";
 import { SERVERS } from "@/lib/daily-reset";
+import { retargetStarCode } from "@/lib/friend-card";
 import {
   PLAYER_NAME_MAX,
   checkPlayerDraft,
@@ -35,7 +37,7 @@ export function PlayerForm({ neighbors }: { neighbors: PlanetNeighbor[] }) {
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    const checked = checkPlayerDraft(draft);
+    const checked = checkPlayerDraft(draft, player.starCode);
     if (!checked.ok) {
       setWrong(checked.field);
       setSaved(false);
@@ -86,7 +88,20 @@ export function PlayerForm({ neighbors }: { neighbors: PlanetNeighbor[] }) {
         </label>
         <label className={labelClasses}>
           {t("server")}
-          <Select value={draft.server} onChange={set("server")}>
+          <Select
+            value={draft.server}
+            onChange={(event) => {
+              setEdit({
+                base: player,
+                draft: {
+                  ...draft,
+                  server: event.target.value,
+                  starCode: retargetStarCode(draft.starCode, event.target.value),
+                },
+              });
+              setSaved(false);
+            }}
+          >
             <option value="">{t("serverNone")}</option>
             {SERVERS.map((server) => (
               <option key={server} value={server}>
@@ -97,13 +112,14 @@ export function PlayerForm({ neighbors }: { neighbors: PlanetNeighbor[] }) {
         </label>
         <label className={labelClasses}>
           {t("starCode")}
-          <TextInput
+          <StarCodeInput
             value={draft.starCode}
-            onChange={set("starCode")}
-            maxLength={40}
-            autoComplete="off"
-            autoCapitalize="characters"
-            spellCheck={false}
+            server={draft.server}
+            onCode={(code, server) => {
+              setEdit({ base: player, draft: { ...draft, starCode: code, server: server ?? draft.server } });
+              setSaved(false);
+              if (wrong === "starCode") setWrong(null);
+            }}
             aria-invalid={wrong === "starCode"}
             aria-describedby={`${uid}-code-hint`}
           />

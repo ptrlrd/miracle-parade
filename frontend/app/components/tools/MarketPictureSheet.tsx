@@ -1,5 +1,6 @@
 "use client";
 
+import { StarCodeInput } from "@/app/components/ui/StarCodeInput";
 import { useId, useMemo, useRef, useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { ArrowDown, ArrowUp, ImagePlus, X } from "lucide-react";
@@ -8,8 +9,9 @@ import { Notice } from "@/app/components/contribute/shared";
 import Modal from "@/app/components/shell/Modal";
 import { SheetClose } from "@/app/components/tools/MarketItemSheet";
 import { Segmented } from "@/app/components/ui/Segmented";
-import { Button, IconTile, Select, TextInput } from "@/app/components/ui";
+import { Button, IconTile, Select } from "@/app/components/ui";
 import { cn } from "@/lib/cn";
+import { retargetStarCode } from "@/lib/friend-card";
 import { SERVERS, isServer, type GameServer } from "@/lib/daily-reset";
 import { ApiError, editorApi } from "@/lib/editor-api";
 import {
@@ -127,7 +129,7 @@ export function MarketPictureSheet({
     if (rows.some((row) => !row.cropId)) return p("needCrop");
     const withPrices = pictureDraft(draft, rows);
     const group = groups[closestGroup(groups, withPrices.prices)] ?? [];
-    const check = checkMarketDraft(withPrices, catalog, group);
+    const check = checkMarketDraft(withPrices, catalog, group, updating ? initial.starCode : null);
     if (check.ok) return null;
     if (check.error === "code" || check.error === "server") return fb(`errors.${check.error}`);
     if (check.error === "wantedMissing") {
@@ -154,7 +156,7 @@ export function MarketPictureSheet({
     }
     const withPrices = pictureDraft(draft, rows);
     const group = groups[closestGroup(groups, withPrices.prices)] ?? [];
-    const check = checkMarketDraft(withPrices, catalog, group);
+    const check = checkMarketDraft(withPrices, catalog, group, updating ? initial.starCode : null);
     if (!check.ok) return;
     setBusy(true);
     const failure = await onSubmit(check.listing);
@@ -189,13 +191,10 @@ export function MarketPictureSheet({
             <>
               <label className={labelClasses}>
                 {fb("starCode")}
-                <TextInput
+                <StarCodeInput
                   value={draft.starCode}
-                  onChange={(event) => setDraft({ ...draft, starCode: event.target.value })}
-                  maxLength={40}
-                  autoComplete="off"
-                  autoCapitalize="characters"
-                  spellCheck={false}
+                  server={draft.server}
+                  onCode={(code, server) => setDraft({ ...draft, starCode: code, server: server ?? draft.server })}
                   required
                   className="h-12 font-display text-lead font-extrabold tracking-wide sm:h-12 sm:text-lead"
                 />
@@ -206,7 +205,7 @@ export function MarketPictureSheet({
                   legend={fb("server")}
                   name={`${uid}-server`}
                   value={draft.server}
-                  onChange={(server) => setDraft({ ...draft, server })}
+                  onChange={(server) => setDraft({ ...draft, server, starCode: retargetStarCode(draft.starCode, server) })}
                   options={SERVERS.map((id) => ({ value: id as string, label: serverName(id) }))}
                   className="max-sm:hidden"
                 />
@@ -214,7 +213,9 @@ export function MarketPictureSheet({
                   {fb("server")}
                   <Select
                     value={draft.server}
-                    onChange={(event) => setDraft({ ...draft, server: event.target.value })}
+                    onChange={(event) =>
+                      setDraft({ ...draft, server: event.target.value, starCode: retargetStarCode(draft.starCode, event.target.value) })
+                    }
                     required
                   >
                     <option value="">{fb("chooseServer")}</option>

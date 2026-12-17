@@ -141,13 +141,13 @@ def test_the_passport_name_and_star_code_follow_the_profile(login, anon, db, sto
     member = login("member")
     listing = share(member)
     assert card(anon, listing)["name"] == LISTING["name"]
-    assert card(anon, listing)["starCode"] == "ABCD-1234"
-    set_player(member, name="Mochi Moon", starCode="MOON-2468", neighbor="neighbor.yuzu")
+    assert card(anon, listing)["starCode"] == "EUR-ABCD1234"
+    set_player(member, name="Mochi Moon", starCode="ASIA-MOON2468", neighbor="neighbor.yuzu")
     body = card(anon, listing)
-    assert body["name"] == "Mochi Moon" and body["starCode"] == "MOON-2468"
+    assert body["name"] == "Mochi Moon" and body["starCode"] == "ASIA-MOON2468"
     set_player(member, name="Mochi Sun", starCode="", neighbor="neighbor.yuzu")
     body = card(anon, listing)
-    assert body["name"] == "Mochi Sun" and body["starCode"] == "ABCD-1234"
+    assert body["name"] == "Mochi Sun" and body["starCode"] == "EUR-ABCD1234"
 
 
 def passport_card(client, token):
@@ -163,11 +163,11 @@ def test_an_account_without_a_listing_has_a_profile_passport(login, anon, db, st
     bare = passport_card(anon, token)
     assert bare.status_code == 200
     assert bare.json()["kind"] == "minimal" and bare.json()["crops"] == []
-    set_player(member, name="Mochi Moon", starCode="MOON-2468", neighbor="neighbor.yuzu")
+    set_player(member, name="Mochi Moon", starCode="ASIA-MOON2468", neighbor="neighbor.yuzu")
     show_uid(member, True)
     body = passport_card(anon, token).json()
     assert body["kind"] == "passport" and body["name"] == "Mochi Moon"
-    assert body["starCode"] == "MOON-2468" and body["uid"] == "800712398"
+    assert body["starCode"] == "ASIA-MOON2468" and body["uid"] == "800712398"
     assert body["favorite"]["id"] == "neighbor.yuzu"
     assert body["crops"] == [] and body["shop"] == []
     assert token not in str(db.scalars(select(User)).all()[0].id)

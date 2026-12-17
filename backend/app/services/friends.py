@@ -24,13 +24,36 @@ NAME_MAX = 20
 NOTE_MAX = 120
 SAVES_PER_MINUTE = 5
 
-STAR_CODE = re.compile(r"[A-Z0-9][A-Z0-9-]{2,22}[A-Z0-9]")
+STAR_CODE_PREFIXES = {"america": "USA", "europe": "EUR", "asia": "ASIA", "tw": "THM"}
+STAR_CODE_TAIL_MIN = 6
+STAR_CODE_TAIL_MAX = 10
+STAR_CODE = re.compile(
+    rf"({'|'.join(STAR_CODE_PREFIXES.values())})-[A-Z0-9]{{{STAR_CODE_TAIL_MIN},{STAR_CODE_TAIL_MAX}}}"
+)
+STAR_CODE_HELP = (
+    "A Star Code starts with USA, EUR, ASIA or THM, then a dash and 6 to 10 letters or digits, "
+    "like USA-1234567908."
+)
 
 
-def clean_star_code(value: str) -> str:
+def star_code_server(code: str) -> str | None:
+    prefix = code.strip().upper().split("-", 1)[0]
+    for server, known in STAR_CODE_PREFIXES.items():
+        if known == prefix:
+            return server
+    return None
+
+
+def clean_star_code(value: str, server: str | None = None, stored: str | None = None) -> str:
     code = value.strip().upper()
+    if stored is not None and code == stored.strip().upper():
+        return code
     if not STAR_CODE.fullmatch(code):
-        raise Invalid("A Star Code is 4 to 24 letters, digits or dashes.")
+        raise Invalid(STAR_CODE_HELP)
+    if server and star_code_server(code) != server:
+        raise Invalid(
+            f"A Star Code for the {server} server starts with {STAR_CODE_PREFIXES[server]}-."
+        )
     return code
 
 
@@ -150,9 +173,10 @@ def save_card(
         raise Invalid("Pick a server.")
     if galaxy not in GALAXIES:
         raise Invalid("Pick a galaxy.")
+    current = _own(session, actor)
     now = datetime.now(UTC)
     fields = {
-        "star_code": clean_star_code(star_code),
+        "star_code": clean_star_code(star_code, server, current.star_code if current else None),
         "name": clean_text(name, NAME_MAX, "name"),
         "server": server,
         "galaxy": galaxy,

@@ -191,44 +191,44 @@ def test_bad_friend_card_details_are_refused(login, anon, changes):
 def test_friend_cards_filter_by_the_new_details(login, anon):
     first, second, third = login("member", "one"), login("member", "two"), login("member", "three")
     post_card(
-        first, starCode="AAAA-1111", languages=["eng"], lookingFor=["trade"], playTime="nights"
+        first, starCode="EUR-AAAA1111", languages=["eng"], lookingFor=["trade"], playTime="nights"
     )
     post_card(
         second,
-        starCode="BBBB-2222",
+        starCode="EUR-BBBB2222",
         languages=["fra", "eng"],
         lookingFor=["chat", "trade"],
         playTime="evenings",
         adult=True,
     )
-    post_card(third, starCode="CCCC-3333")
+    post_card(third, starCode="EUR-CCCC3333")
 
     def codes(**params):
         return sorted(card["starCode"] for card in listed(anon, **params))
 
-    assert codes() == ["AAAA-1111", "BBBB-2222", "CCCC-3333"]
-    assert codes(language="eng") == ["AAAA-1111", "BBBB-2222"]
-    assert codes(language="fra") == ["BBBB-2222"]
-    assert codes(looking="trade") == ["AAAA-1111", "BBBB-2222"]
-    assert codes(looking="chat") == ["BBBB-2222"]
-    assert codes(time="nights") == ["AAAA-1111"]
-    assert codes(adults="true") == ["BBBB-2222"]
-    assert codes(adults="false") == ["AAAA-1111", "BBBB-2222", "CCCC-3333"]
-    assert codes(language="eng", time="evenings") == ["BBBB-2222"]
+    assert codes() == ["EUR-AAAA1111", "EUR-BBBB2222", "EUR-CCCC3333"]
+    assert codes(language="eng") == ["EUR-AAAA1111", "EUR-BBBB2222"]
+    assert codes(language="fra") == ["EUR-BBBB2222"]
+    assert codes(looking="trade") == ["EUR-AAAA1111", "EUR-BBBB2222"]
+    assert codes(looking="chat") == ["EUR-BBBB2222"]
+    assert codes(time="nights") == ["EUR-AAAA1111"]
+    assert codes(adults="true") == ["EUR-BBBB2222"]
+    assert codes(adults="false") == ["EUR-AAAA1111", "EUR-BBBB2222", "EUR-CCCC3333"]
+    assert codes(language="eng", time="evenings") == ["EUR-BBBB2222"]
     assert codes(language="deu") == []
 
 
 def test_a_card_links_to_its_posters_profile(login, anon, db, seeded):
     with_profile, without = login("member", "one"), login("member", "two")
     profile(with_profile, "star_gazer")
-    first = post_card(with_profile, starCode="AAAA-1111").json()["card"]
-    post_card(without, starCode="BBBB-2222")
+    first = post_card(with_profile, starCode="EUR-AAAA1111").json()["card"]
+    post_card(without, starCode="EUR-BBBB2222")
     by_code = {card["starCode"]: card for card in listed(anon)}
-    assert by_code["AAAA-1111"]["profile"] == "star_gazer"
-    assert by_code["BBBB-2222"]["profile"] is None
+    assert by_code["EUR-AAAA1111"]["profile"] == "star_gazer"
+    assert by_code["EUR-BBBB2222"]["profile"] is None
     assert first["profile"] == "star_gazer"
     assert with_profile.get("/api/editor/friends/mine").json()["card"]["profile"] == "star_gazer"
-    assert set(CARD) <= set(by_code["AAAA-1111"]) | {"starCode"}
+    assert set(CARD) <= set(by_code["EUR-AAAA1111"]) | {"starCode"}
 
 
 def test_public_page_shows_only_the_body_look(login, anon, wardrobe):

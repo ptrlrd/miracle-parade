@@ -1,5 +1,6 @@
 "use client";
 
+import { StarCodeInput } from "@/app/components/ui/StarCodeInput";
 import { useId, useMemo, useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { useSiteFormatter } from "@/i18n/use-site-formatter";
@@ -12,7 +13,7 @@ import { Segmented } from "@/app/components/ui/Segmented";
 import { Button, IconTile, Select, TextInput, chipClasses } from "@/app/components/ui";
 import { cn } from "@/lib/cn";
 import { SERVERS, isServer, type GameServer } from "@/lib/daily-reset";
-import { FRIEND_NAME_MAX, textLength, tidyText } from "@/lib/friend-card";
+import { FRIEND_NAME_MAX, retargetStarCode, textLength, tidyText } from "@/lib/friend-card";
 import {
   MAX_MARKET_GOODS,
   PRICE_CHANGE_LOCAL_HOURS,
@@ -130,7 +131,7 @@ export function MarketHandSheet({
 
   function stepProblem(at: number): string | null {
     if (at === 0) {
-      const error = planetStepError(draft);
+      const error = planetStepError(draft, updating ? initial.starCode : null);
       return error ? fb(`errors.${error as "code" | "server" | "nameLong" | "characters" | "mention" | "link"}`) : null;
     }
     if (at === 1) {
@@ -145,7 +146,7 @@ export function MarketHandSheet({
     }
     const wrong = picked.find(badGood);
     if (wrong) return t("errors.goodPrice", { name: wrong.name, max: goodPriceCeiling(wrong) });
-    const check = checkMarketDraft(draft, catalog, group);
+    const check = checkMarketDraft(draft, catalog, group, updating ? initial.starCode : null);
     if (check.ok) return null;
     if (check.error === "empty") return t("errors.empty");
     if (check.error === "tooMany") return t("errors.tooMany", { max: MAX_MARKET_GOODS });
@@ -170,7 +171,7 @@ export function MarketHandSheet({
       next();
       return;
     }
-    const check = checkMarketDraft(draft, catalog, group);
+    const check = checkMarketDraft(draft, catalog, group, updating ? initial.starCode : null);
     if (stepProblem(step) || !check.ok) {
       setTried(step);
       return;
@@ -347,13 +348,10 @@ export function MarketHandSheet({
             <div className="flex flex-col gap-3">
               <label className={labelClasses}>
                 {fb("starCode")}
-                <TextInput
+                <StarCodeInput
                   value={draft.starCode}
-                  onChange={(event) => setDraft({ ...draft, starCode: event.target.value })}
-                  maxLength={40}
-                  autoComplete="off"
-                  autoCapitalize="characters"
-                  spellCheck={false}
+                  server={draft.server}
+                  onCode={(code, server) => setDraft({ ...draft, starCode: code, server: server ?? draft.server })}
                   enterKeyHint="next"
                   required
                   className="h-12 font-display text-lead font-extrabold tracking-wide sm:h-12 sm:text-lead"
@@ -366,7 +364,7 @@ export function MarketHandSheet({
                   legend={fb("server")}
                   name={`${uid}-server`}
                   value={draft.server}
-                  onChange={(server) => setDraft({ ...draft, server })}
+                  onChange={(server) => setDraft({ ...draft, server, starCode: retargetStarCode(draft.starCode, server) })}
                   options={SERVERS.map((id) => ({ value: id as string, label: serverName(id) }))}
                   className="max-sm:hidden"
                 />
@@ -374,7 +372,9 @@ export function MarketHandSheet({
                   {fb("server")}
                   <Select
                     value={draft.server}
-                    onChange={(event) => setDraft({ ...draft, server: event.target.value })}
+                    onChange={(event) =>
+                      setDraft({ ...draft, server: event.target.value, starCode: retargetStarCode(draft.starCode, event.target.value) })
+                    }
                     required
                   >
                     <option value="">{fb("chooseServer")}</option>
