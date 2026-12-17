@@ -1989,7 +1989,7 @@
       },
       "crops": {
         "label": "Feldfrüchte-Sterneninseln:",
-        "text": "Wo eine Sterneninsel Samen gibt, bringt Stufe 1 10 Samen und 2 Baumsaft, und auf mehreren davon bringt Stufe 2 20 Samen und 2 Baumsaft."
+        "text": "Auf manchen Feldfrüchte-Sterneninseln, die Samen geben, bringt eine höhere Stufe mehr Samen."
       },
       "flowers": {
         "label": "Blumen-Sterneninseln:",

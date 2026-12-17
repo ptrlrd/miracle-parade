@@ -1989,7 +1989,7 @@
       },
       "crops": {
         "label": "Ürün adacıkları:",
-        "text": "Tohum veren bir adacıkta Kademe 1 10 tohum ve 2 Reçine verir; birkaçında Kademe 2 20 tohum ve 2 Reçine verir."
+        "text": "Tohum veren bazı ürün adacıklarında daha yüksek bir kademe daha fazla tohum verir."
       },
       "flowers": {
         "label": "Çiçek adacıkları:",

@@ -2246,7 +2246,7 @@
       },
       "crops": {
         "label": "Crop islets:",
-        "text": "Where an islet rewards seeds, tier 1 gives 10 seeds and 2 Tree Sap, and on several of them tier 2 gives 20 seeds and 2 Tree Sap."
+        "text": "On some crop islets that reward seeds, a higher tier gives more seeds."
       },
       "flowers": {
         "label": "Flower islets:",

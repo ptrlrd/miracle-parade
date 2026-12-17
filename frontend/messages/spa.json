@@ -1989,7 +1989,7 @@
       },
       "crops": {
         "label": "Islastros de cultivos:",
-        "text": "Donde un islastro da semillas, el nivel 1 da 10 semillas y 2 de savia, y en varios de ellos el nivel 2 da 20 semillas y 2 de savia."
+        "text": "En algunos islastros de cultivos que dan semillas, un nivel más alto da más semillas."
       },
       "flowers": {
         "label": "Islastros de flores:",

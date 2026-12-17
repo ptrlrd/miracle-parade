@@ -1989,7 +1989,7 @@
       },
       "crops": {
         "label": "Astroilhas de plantações:",
-        "text": "Onde uma astroilha dá sementes, o nível 1 dá 10 sementes e 2 Resina, e em várias delas o nível 2 dá 20 sementes e 2 Resina."
+        "text": "Em algumas astroilhas de plantações que dão sementes, um nível mais alto dá mais sementes."
       },
       "flowers": {
         "label": "Astroilhas de flores:",

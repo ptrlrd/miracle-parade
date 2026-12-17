@@ -1989,7 +1989,7 @@
       },
       "crops": {
         "label": "Îlots de cultures :",
-        "text": "Quand un îlot donne des graines, le rang 1 en donne 10 avec 2 sèves d'arbre, et sur plusieurs d'entre eux le rang 2 en donne 20 avec 2 sèves d'arbre."
+        "text": "Sur certains îlots de cultures qui donnent des graines, un rang plus élevé donne plus de graines."
       },
       "flowers": {
         "label": "Îlots de fleurs :",

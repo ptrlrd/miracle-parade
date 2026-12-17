@@ -1989,7 +1989,7 @@
       },
       "crops": {
         "label": "Isolette di coltivazioni:",
-        "text": "Dove un'Isoletta dà semi, il livello 1 ne dà 10 più 2 Linfa d'albero, e su diverse di esse il livello 2 ne dà 20 più 2 Linfa d'albero."
+        "text": "Su alcune isolette di coltivazioni che danno semi, un livello più alto dà più semi."
       },
       "flowers": {
         "label": "Isolette di fiori:",

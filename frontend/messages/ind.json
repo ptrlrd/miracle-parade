@@ -1989,7 +1989,7 @@
       },
       "crops": {
         "label": "Islet tanaman:",
-        "text": "Di Islet yang memberi benih, tingkat 1 memberi 10 benih dan 2 Tree Sap, dan di beberapa di antaranya tingkat 2 memberi 20 benih dan 2 Tree Sap."
+        "text": "Di beberapa Islet tanaman yang memberi benih, tingkat yang lebih tinggi memberi lebih banyak benih."
       },
       "flowers": {
         "label": "Islet bunga:",
