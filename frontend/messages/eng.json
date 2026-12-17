@@ -3185,9 +3185,8 @@
     },
     "own": {
       "title": "Your listing",
-      "summary": "Crop prices: {crops} · Shop items: {goods}",
-      "cropsExpired": "Greenmarket prices have changed since you posted. Update your listing to show them again.",
-      "shopExpired": "Glenn's Goods has restocked since you posted. Update your listing to show today's items.",
+      "cropsExpired": "Greenmarket prices have changed since you posted.",
+      "shopExpired": "Glenn's Goods has restocked since you posted.",
       "remove": "Remove my listing",
       "hidden": "Your listing is hidden while a moderator reviews reports on it."
     },

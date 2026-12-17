@@ -2869,7 +2869,6 @@
     },
     "own": {
       "title": "Tin đăng của bạn",
-      "summary": "Giá cây trồng: {crops} · Vật phẩm cửa hàng: {goods}",
       "cropsExpired": "Giá Chợ Xanh đã thay đổi kể từ khi bạn đăng. Hãy cập nhật tin đăng để hiển thị lại.",
       "shopExpired": "Tiệm Của Glenn đã đổi hàng kể từ khi bạn đăng. Hãy cập nhật tin đăng để hiển thị hàng hôm nay.",
       "remove": "Gỡ tin của tôi",

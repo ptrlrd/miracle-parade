@@ -7,6 +7,7 @@ import { ArrowDown, ArrowUp, ImagePlus, X } from "lucide-react";
 import { usePictureDrop, usePicturePasteAnywhere } from "@/app/components/PictureDrop";
 import { Notice } from "@/app/components/contribute/shared";
 import Modal from "@/app/components/shell/Modal";
+import { RemoveListing } from "@/app/components/tools/MarketParts";
 import { SheetClose } from "@/app/components/tools/MarketItemSheet";
 import { Segmented } from "@/app/components/ui/Segmented";
 import { Button, IconTile, Select } from "@/app/components/ui";
@@ -40,6 +41,8 @@ export function MarketPictureSheet({
   now,
   onSubmit,
   onByHand,
+  onRemove,
+  removing,
   onClose,
 }: {
   catalog: MarketCatalog;
@@ -49,6 +52,8 @@ export function MarketPictureSheet({
   now: number | null;
   onSubmit: (listing: MarketListingFields) => Promise<string | null>;
   onByHand: (draft: MarketDraft) => void;
+  onRemove: (() => Promise<void>) | null;
+  removing: boolean;
   onClose: () => void;
 }) {
   const t = useTranslations("marketBoard.share");
@@ -373,6 +378,7 @@ export function MarketPictureSheet({
           >
             {p("byHand")}
           </Button>
+          {updating && <RemoveListing onRemove={onRemove} disabled={busy || removing} />}
         </footer>
       </form>
     </Modal>

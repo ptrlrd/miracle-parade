@@ -184,3 +184,27 @@ export function RowSkeleton({ count = 3 }: { count?: number }) {
     </ul>
   );
 }
+
+export function RemoveListing({
+  onRemove,
+  disabled,
+}: {
+  onRemove: (() => Promise<void>) | null;
+  disabled: boolean;
+}) {
+  const t = useTranslations("marketBoard.own");
+  const fb = useTranslations("friendBoard");
+  if (!onRemove) return null;
+  return (
+    <div className="self-center">
+      <ConfirmButton
+        label={t("remove")}
+        confirmLabel={fb("removeYes")}
+        cancelLabel={fb("keep")}
+        disabled={disabled}
+        danger
+        onConfirm={() => void onRemove()}
+      />
+    </div>
+  );
+}

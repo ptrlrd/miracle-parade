@@ -13,6 +13,8 @@ export function MarketListSheet({
   recent,
   now,
   onSubmit,
+  onRemove,
+  removing,
   onClose,
 }: {
   catalog: MarketCatalog;
@@ -22,6 +24,8 @@ export function MarketListSheet({
   recent: readonly string[];
   now: number | null;
   onSubmit: (listing: MarketListingFields) => Promise<string | null>;
+  onRemove: (() => Promise<void>) | null;
+  removing: boolean;
   onClose: () => void;
 }) {
   const [byHand, setByHand] = useState<MarketDraft | null>(null);
@@ -35,6 +39,8 @@ export function MarketListSheet({
         recent={recent}
         now={now}
         onSubmit={onSubmit}
+        onRemove={onRemove}
+        removing={removing}
         onClose={onClose}
       />
     );
@@ -47,6 +53,8 @@ export function MarketListSheet({
       updating={updating}
       now={now}
       onSubmit={onSubmit}
+      onRemove={onRemove}
+      removing={removing}
       onByHand={setByHand}
       onClose={onClose}
     />

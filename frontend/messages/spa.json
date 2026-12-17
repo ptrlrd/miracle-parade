@@ -2869,7 +2869,6 @@
     },
     "own": {
       "title": "Tu anuncio",
-      "summary": "Precios de cultivos: {crops} · Artículos de tienda: {goods}",
       "cropsExpired": "Los precios del mercado verde han cambiado desde que publicaste. Actualiza tu anuncio para que vuelvan a mostrarse.",
       "shopExpired": "La tiendecita de Glenn se ha reabastecido desde que publicaste. Actualiza tu anuncio con los artículos de hoy.",
       "remove": "Quitar mi anuncio",

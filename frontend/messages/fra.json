@@ -2869,7 +2869,6 @@
     },
     "own": {
       "title": "Ton annonce",
-      "summary": "Prix des cultures : {crops} · Articles de boutique : {goods}",
       "cropsExpired": "Les prix de la bourse verte ont changé depuis ta publication. Mets ton annonce à jour pour les afficher de nouveau.",
       "shopExpired": "La Boutique de Glenn a été réapprovisionnée depuis ta publication. Mets ton annonce à jour avec les articles du jour.",
       "remove": "Retirer mon annonce",

@@ -2869,7 +2869,6 @@
     },
     "own": {
       "title": "Postinganmu",
-      "summary": "Harga tanaman panen: {crops} · Barang toko: {goods}",
       "cropsExpired": "Harga Greenmarket sudah berubah sejak kamu memposting. Perbarui postinganmu agar tampil lagi.",
       "shopExpired": "Glenn's Goods sudah berganti stok sejak kamu memposting. Perbarui postinganmu untuk menampilkan barang hari ini.",
       "remove": "Hapus postinganku",

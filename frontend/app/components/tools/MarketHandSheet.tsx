@@ -7,6 +7,7 @@ import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { Minus, Plus, X } from "lucide-react";
 import { Notice } from "@/app/components/contribute/shared";
 import Modal from "@/app/components/shell/Modal";
+import { RemoveListing } from "@/app/components/tools/MarketParts";
 import { roundButtonClasses } from "@/app/components/tools/calculator-parts";
 import { SheetClose } from "@/app/components/tools/MarketItemSheet";
 import { Segmented } from "@/app/components/ui/Segmented";
@@ -53,6 +54,8 @@ export function MarketHandSheet({
   recent,
   now,
   onSubmit,
+  onRemove,
+  removing,
   onClose,
 }: {
   catalog: MarketCatalog;
@@ -62,6 +65,8 @@ export function MarketHandSheet({
   recent: readonly string[];
   now: number | null;
   onSubmit: (listing: MarketListingFields) => Promise<string | null>;
+  onRemove: (() => Promise<void>) | null;
+  removing: boolean;
   onClose: () => void;
 }) {
   const t = useTranslations("marketBoard.share");
@@ -626,6 +631,7 @@ export function MarketHandSheet({
               {busy ? fb("saving") : last ? (updating ? t("update") : t("post")) : f("next")}
             </Button>
           </div>
+          {updating && step === 0 && <RemoveListing onRemove={onRemove} disabled={busy || removing} />}
         </footer>
       </form>
     </Modal>

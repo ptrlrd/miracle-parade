@@ -2869,7 +2869,6 @@
     },
     "own": {
       "title": "Dein Eintrag",
-      "summary": "Feldfruchtpreise: {crops} · Ladenartikel: {goods}",
       "cropsExpired": "Die Bauernmarkt-Preise haben sich seit deinem Post geändert. Aktualisiere deinen Eintrag, damit sie wieder erscheinen.",
       "shopExpired": "Glenns Glänzende Güter hat seit deinem Post neue Ware bekommen. Aktualisiere deinen Eintrag mit den Artikeln von heute.",
       "remove": "Meinen Eintrag entfernen",

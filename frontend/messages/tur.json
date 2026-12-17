@@ -2869,7 +2869,6 @@
     },
     "own": {
       "title": "İlanın",
-      "summary": "Mahsul fiyatları: {crops} · Dükkan eşyaları: {goods}",
       "cropsExpired": "Sen paylaştıktan sonra Organik Pazar fiyatları değişti. Yeniden görünmeleri için ilanını güncelle.",
       "shopExpired": "Sen paylaştıktan sonra Glenn'in Dükkanı'nın stoğu yenilendi. Bugünün eşyalarını göstermek için ilanını güncelle.",
       "remove": "İlanımı kaldır",
