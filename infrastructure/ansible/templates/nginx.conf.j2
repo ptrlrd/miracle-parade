@@ -38,6 +38,22 @@ http {
         "~*(private|no-store)" 1;
     }
 
+    map $http_user_agent $card_crawler {
+        default $crawler_key;
+        "~*(twitterbot|discordbot|slackbot|slack-imgproxy|telegrambot|whatsapp|facebookexternalhit|linkedinbot|redditbot|pinterest|mastodon|bluesky|cardyb|iframely|embedly|mobai)" "";
+    }
+
+    map $uri $card_uri {
+        default 0;
+        "~^/og/" 1;
+    }
+
+    map "$card_uri:$card_crawler" $card_crawler_key {
+        default "";
+        "~^1:(?<card_agent>.+)$" $card_agent;
+    }
+
+    limit_req_zone $card_crawler_key zone=crawler_cards:2m rate=30r/m;
     limit_req_zone $crawler_key zone=crawlers:2m rate=2r/s;
     limit_req_status 429;
     limit_req_log_level warn;
@@ -141,6 +157,7 @@ http {
 
         location / {
             limit_req zone=crawlers burst=20 nodelay;
+            limit_req zone=crawler_cards burst=5 nodelay;
             proxy_pass $mp_frontend;
             proxy_cache pages;
             proxy_cache_key "$scheme$host$request_uri|$http_rsc|$http_next_router_prefetch|$http_next_router_segment_prefetch";
