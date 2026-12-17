@@ -26,7 +26,7 @@ describe("starCodeSize", () => {
   });
 });
 
-const WIDE_CODES = ["USA-GKC7XEXM", "ASIA-WWWWWWWWWW", "THM-MMMMMMMMMM", "EUR-1111111111", "USA-WWWWWWWWWW"];
+const WIDE_CODES = ["USA-GKC7XEXM", "ASIA-WWWWWWWWWW", "THM-MMMMMMMMMM", "EUR-1111111111", "USA-WWWWWWWWWW", "EUR-8888888888", "USA-0000000000", "EUR-9999999999"];
 
 describe("starCodeSize with the widest glyphs", () => {
   for (const slot of SLOTS) {
@@ -44,6 +44,10 @@ describe("starCodeSize with the widest glyphs", () => {
 
   it("shrinks the production code below the largest size in the narrow column", () => {
     expect(starCodeSize("USA-GKC7XEXM", 300, 34, 14, 3)).toBeLessThan(33);
+  });
+
+  it("measures every digit at the bundled font's advance width of 0.6 em", () => {
+    for (const digit of "0123456789") expect(codeUnits(digit)).toBeCloseTo(0.6, 5);
   });
 
   it("measures the widest letter wider than a digit", () => {

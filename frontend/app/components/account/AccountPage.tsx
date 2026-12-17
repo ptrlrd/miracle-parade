@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button, buttonClasses, LeafHeading } from "@/app/components/ui";
 import { getPathname, Link } from "@/i18n/navigation";
@@ -27,10 +27,12 @@ const SETTLE_MS = 4000;
 const USER_INPUT = ["wheel", "touchmove", "pointerdown", "keydown"] as const;
 
 function holdScrollOnTarget(id: string): () => void {
+  let placedAt = 0;
   const place = () => {
     const target = document.getElementById(id);
     if (!target) return;
     target.scrollIntoView({ behavior: "instant" });
+    placedAt = window.scrollY;
   };
   place();
   const resting = document.getElementById(id)?.getBoundingClientRect().top ?? 0;
@@ -39,12 +41,17 @@ function holdScrollOnTarget(id: string): () => void {
     if (target && Math.abs(target.getBoundingClientRect().top - resting) > 4) place();
   });
   observer.observe(document.body);
+  const onScroll = () => {
+    if (Math.abs(window.scrollY - placedAt) > 1) stop();
+  };
   const stop = () => {
     observer.disconnect();
     window.clearTimeout(timer);
+    window.removeEventListener("scroll", onScroll);
     for (const type of USER_INPUT) window.removeEventListener(type, stop);
   };
   const timer = window.setTimeout(stop, SETTLE_MS);
+  window.addEventListener("scroll", onScroll, { passive: true });
   for (const type of USER_INPUT) window.addEventListener(type, stop, { passive: true });
   return stop;
 }
@@ -136,22 +143,24 @@ export function AccountPage({
   const isAdmin = me?.user.role === "admin";
   const openReports = useOpenReports(isAdmin);
   const tab = tabFor(hash);
-  const toAdmin = isAdmin && (ADMIN_TABS as readonly string[]).includes(hash);
+  const [forwarding, setForwarding] = useState(false);
 
   useEffect(() => {
-    if (!toAdmin) return;
+    if (!isAdmin) return;
     const live = hashOf(window.location.hash);
-    if ((ADMIN_TABS as readonly string[]).includes(live)) {
-      window.location.replace(`${getPathname({ href: "/account/admin", locale })}#${live}`);
-    }
-  }, [toAdmin, locale]);
+    if (!(ADMIN_TABS as readonly string[]).includes(live)) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setForwarding(true);
+    window.location.replace(`${getPathname({ href: "/account/admin", locale })}#${live}`);
+  }, [isAdmin, hash, locale]);
 
+  const signedIn = me !== null;
   useEffect(() => {
-    if (!me || !(PROFILE_PARTS as readonly string[]).includes(hash)) return;
+    if (!signedIn || !(PROFILE_PARTS as readonly string[]).includes(hash)) return;
     return holdScrollOnTarget(hash);
-  }, [me, hash]);
+  }, [signedIn, hash]);
 
-  const waiting = account.status === "idle" || account.status === "loading" || toAdmin;
+  const waiting = account.status === "idle" || account.status === "loading" || forwarding;
 
   return (
     <div className="container-page pt-5 sm:pt-8">

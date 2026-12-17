@@ -135,7 +135,8 @@ export function Studio(props: { wardrobe: Wardrobe; sets: SetNames }) {
 function StudioSource({ wardrobe, sets }: { wardrobe: Wardrobe; sets: SetNames }) {
   const source = useCharacterManifest();
   const params = useSearchParams();
-  const search = `?${params.toString()}`;
+  const query = params.toString();
+  const search = query ? `?${query}` : "";
   if (source.status === "ready") {
     return (
       <StudioApp key={source.version} manifest={source.manifest} wardrobe={wardrobe} sets={sets} search={search} />
