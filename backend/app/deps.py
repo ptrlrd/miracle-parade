@@ -121,6 +121,11 @@ class RateLimiter:
             if record:
                 hits.append(now)
 
+    def refund(self, key: str) -> None:
+        with self._lock:
+            if self._hits[key]:
+                self._hits[key].pop()
+
     def record(self, key: str) -> None:
         with self._lock:
             self._hits[key].append(time.monotonic())

@@ -25,6 +25,7 @@ def upgrade() -> None:
         sa.Column("by_icon", sa.Integer, nullable=False),
         sa.Column("by_visual", sa.Integer, nullable=False),
         sa.Column("found_nothing", sa.Integer, nullable=False),
+        sa.Column("skipped_covered", sa.Integer, nullable=False, server_default=sa.text("0")),
         sa.Column("confidence", sa.Float),
         sa.Column("outcome", sa.Text, nullable=False),
         sa.Column("duration_ms", sa.Integer),

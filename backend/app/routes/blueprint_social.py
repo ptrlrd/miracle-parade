@@ -122,8 +122,7 @@ def scan(
     try:
         found = blueprint_scan.scan(db, actor, raw, locale, body.kind)
     except blueprint_scan.ScanUnavailable as off:
-        scan_stats.record(db, source, True, "error")
-        db.commit()
+        scan_stats.record_now(db, source, True, "error")
         raise HTTPException(503, "Scanning is not available right now.") from off
     scan_stats.record(
         db,
@@ -138,6 +137,7 @@ def scan(
             "by_icon": 0,
             "by_visual": len(found["pieces"]),
             "found_nothing": len(found["unmatched"]),
+            "skipped_covered": 0,
             "confidence": None,
         },
         round((time.monotonic() - started) * 1000),

@@ -2229,7 +2229,15 @@
       "startOver": "Baştan başla",
       "cancel": "İptal",
       "worn": "{count, plural, one {# taranan öğe uygulandı} other {# taranan öğe uygulandı}}",
-      "skinMissing": "{name} ten rengi henüz soyunma odasında yok."
+      "skinMissing": "{name} ten rengi henüz soyunma odasında yok.",
+      "skippedCovered": "Saçların başlıkla örtülü olduğu için tahmin edilmedi. Görünüm > Saç Stili sekmesinin ekran görüntüsünü ekle.",
+      "skippedAppearance": "Saç, göz ve kaşlar yalnızca Görünüm sekmelerinden okunur. Dahil etmek için her birinin ekran görüntüsünü ekle.",
+      "outerLayer": "Üstlüğün üzerine giyilir. Soyunma odası aynı anda tek üst giysi giyer; bunu veya gömleği seç.",
+      "alternatives": "Diğer tahminler",
+      "partialSet": "Bu setin {total} parçasından yalnızca {found} tanesi soyunma odasında var.",
+      "pictureOther": "{number}. ekran görüntüsü Dress Up ekranı değil, bu yüzden daha az doğru okundu.",
+      "pictureSkipped": "{number}. ekran görüntüsü taramaları kısa tutmak için atlandı.",
+      "pictureFailed": "{number}. ekran görüntüsü okunamadı."
     }
   },
   "look": {

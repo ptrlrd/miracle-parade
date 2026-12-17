@@ -2229,7 +2229,15 @@
       "startOver": "Empezar de nuevo",
       "cancel": "Cancelar",
       "worn": "{count, plural, one {Se aplicó # elemento escaneado} other {Se aplicaron # elementos escaneados}}",
-      "skinMissing": "El tono de piel {name} aún no está en el vestidor."
+      "skinMissing": "El tono de piel {name} aún no está en el vestidor.",
+      "skippedCovered": "Tu pelo está oculto por un accesorio de cabeza, así que no se adivinó. Añade una captura de la pestaña Apariencia > Peinado.",
+      "skippedAppearance": "El pelo, los ojos y las cejas solo se leen desde sus pestañas de Apariencia. Añade una captura de cada una para incluirlos.",
+      "outerLayer": "Se lleva sobre la parte de arriba. El vestidor solo lleva una prenda superior a la vez: elige esta o la camisa.",
+      "alternatives": "Otras opciones",
+      "partialSet": "Solo {found} de {total} piezas de este conjunto están en el vestidor.",
+      "pictureOther": "La captura {number} no es la pantalla Dress Up, así que se leyó con menos precisión.",
+      "pictureSkipped": "La captura {number} se omitió para que los escaneos sean breves.",
+      "pictureFailed": "No se pudo leer la captura {number}."
     }
   },
   "look": {

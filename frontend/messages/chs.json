@@ -2229,7 +2229,15 @@
       "startOver": "重新开始",
       "cancel": "取消",
       "worn": "已应用 {count} 项扫描结果",
-      "skinMissing": "肤色 {name} 暂未收录到换装器中。"
+      "skinMissing": "肤色 {name} 暂未收录到换装器中。",
+      "skippedCovered": "头发被头饰遮住了，所以没有猜测。请添加“外观 > 发型”标签页的截图。",
+      "skippedAppearance": "头发、眼睛和眉毛只能从各自的“外观”标签页读取。请为每一项添加截图。",
+      "outerLayer": "穿在上衣外面。换装器一次只能穿一件上衣，请选择这件或衬衫。",
+      "alternatives": "其他候选",
+      "partialSet": "此套装在换装器中只有 {found}/{total} 件。",
+      "pictureOther": "截图 {number} 不是 Dress Up 界面，因此识别精度较低。",
+      "pictureSkipped": "为了控制扫描时长，已跳过截图 {number}。",
+      "pictureFailed": "无法读取截图 {number}。"
     }
   },
   "look": {

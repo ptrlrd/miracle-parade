@@ -56,6 +56,11 @@ def wardrobe(db):
             clothing(7, "shoes", eng="Sunflower Shoes"),
             clothing(8, "hat", eng="Red Jester Hat"),
             clothing(9, "top", eng="Starry Curls"),
+            clothing(20, "top", eng="Sheep Puffer Jacket", desc="A puffy jacket with sheep"),
+            clothing(21, "top", eng="Simple Denim Jacket", desc="A blue jacket"),
+            clothing(22, "top", eng="Fluffy Sheep Coat", desc="A dark coat"),
+            clothing(24, "hat", eng="Navy Cap", desc="A navy cap"),
+            clothing(25, "hair", eng="Messy Short Hair"),
             outfit_set(1, ["clothing.4", "clothing.5"], eng="Sproutling", jpn="スプラウトリング"),
         ]
     )
@@ -164,19 +169,95 @@ def test_the_character_box_leaves_out_the_option_grid_the_buttons_and_the_user_i
     assert (header_left, header_top, header_right) == (0, 0, 2000)
 
 
-def test_the_corner_with_the_user_id_is_blanked_for_ordinary_pictures():
-    white = Image.new("RGB", (1000, 500), (255, 255, 255))
-    masked = scan.mask_corner(white)
-    assert masked.getpixel((950, 490)) == (128, 128, 128)
-    assert masked.getpixel((10, 10)) == (255, 255, 255)
-    assert white.getpixel((950, 490)) == (255, 255, 255)
+SIZES = [
+    (2000, 837),
+    (1920, 1080),
+    (1280, 720),
+    (390, 844),
+    (2532, 1170),
+    (4000, 1000),
+    (3000, 64),
+    (64, 64),
+    (16, 16),
+]
+
+
+@pytest.mark.parametrize("size", SIZES)
+def test_every_crop_stays_above_the_blanked_bottom_for_any_picture_shape(size):
+    width, height = size
+    start = round(scan.BOTTOM_MASK * height)
+    for box in (
+        scan.character_box(width, height),
+        scan.panel_box(width, height),
+        scan.header_box(width, height),
+    ):
+        left, top, right, bottom = box
+        assert 0 <= left < right <= width and 0 <= top < bottom <= height, box
+    for box in (scan.character_box(width, height), scan.panel_box(width, height)):
+        assert box[3] <= start or height < 32
+    picture = Image.new("RGB", size, (255, 255, 255))
+    masked = scan.mask_bottom(picture)
+    assert masked.getpixel((width - 1, height - 1)) == (128, 128, 128)
+    assert masked.getpixel((0, height - 1)) == (128, 128, 128)
+    assert masked.getpixel((width // 2, 0)) == (255, 255, 255)
+    assert picture.getpixel((width - 1, height - 1)) == (255, 255, 255)
+
+
+@pytest.mark.parametrize("size", SIZES)
+def test_ordinary_pictures_lose_the_whole_bottom_strip(size):
+    width, height = size
+    masked = scan.mask_bottom(Image.new("RGB", size, (255, 255, 255)), scan.ORDINARY_BOTTOM_MASK)
+    assert masked.getpixel((width // 2, height - 1)) == (128, 128, 128)
+    assert masked.getpixel((width // 2, 0)) == (255, 255, 255)
+
+
+def test_the_model_never_sees_the_bottom_of_a_screenshot(db, wardrobe, monkeypatch):
+    sent = []
+    answers(
+        monkeypatch,
+        [
+            json.dumps({"dressUp": True, "icon": 8, "tab": "hairstyle", "name": "Starry Curls"}),
+            '{"hex": ""}',
+        ],
+        sent,
+    )
+    marked = Image.new("RGB", (2000, 837), (255, 255, 255))
+    ImageDraw.Draw(marked).rectangle((0, 780, 2000, 837), fill=(255, 0, 0))
+    out = io.BytesIO()
+    marked.save(out, "PNG")
+    scan.scan(db, PEOPLE, [out.getvalue()], "eng")
+    for call in sent:
+        url = call["messages"][1]["content"][1]["image_url"]["url"]
+        shown = Image.open(io.BytesIO(base64.b64decode(url.split(",", 1)[1]))).convert("RGB")
+        reds = [
+            shown.getpixel((x, y)) for x in range(0, shown.width, 8) for y in range(shown.height)
+        ]
+        assert not any(r > 200 and g < 60 and b < 60 for r, g, b in reds)
+
+
+def test_item_names_with_uid_inside_are_kept_but_ids_are_not():
+    for name in ("Liquid Shirt", "Guide Cap", "Druid Robe"):
+        assert scan.clean_name(name) == name
+    for name in ("UID: 5", "uid", "600307253", "X 1234567"):
+        assert scan.clean_name(name) is None
+
+
+def test_tiny_and_broken_pictures_are_refused_not_crashed():
+    with pytest.raises(scan.Invalid):
+        scan.open_picture(picture(10, 10))
+    good = picture(100, 100)
+    with pytest.raises(scan.Invalid):
+        scan.open_picture(good[: len(good) // 2])
+    with pytest.raises(scan.Invalid):
+        scan.open_picture(b"not a picture at all")
+    assert scan.describe_slot("top", {"type": "shirt", "colors": 5}) == "shirt"
 
 
 def test_visual_candidates_are_shortlisted_by_slot_and_description(wardrobe):
     hats = scan.shortlist(
         wardrobe, "hat", {"type": "beret", "colors": ["navy"], "features": ["star"]}
     )
-    assert [piece.key for piece in hats] == ["clothing.4"]
+    assert [piece.key for piece in hats] == ["clothing.4", "clothing.24"]
     assert scan.shortlist(wardrobe, "hat", {"type": "boots"}) == []
     assert (
         scan.shortlist(wardrobe, "top", {"type": "shirt", "colors": ["white"]})[0].key
@@ -200,6 +281,8 @@ def item(how, tab, ref, sure=False):
         "how": how,
         "tab": tab,
         "slot": tab,
+        "layer": "base",
+        "alternatives": [],
         "name": ref,
         "label": ref,
         "sure": sure,
@@ -305,6 +388,8 @@ def test_a_custom_mix_is_read_visually_in_three_calls_from_the_character_column(
             "name": "navy beret",
             "label": "Navy Beret",
             "slot": "hat",
+            "layer": "base",
+            "alternatives": [],
             "confidence": 0.35,
             "sure": False,
             "refs": ["clothing.4"],
@@ -504,3 +589,185 @@ def test_a_category_tab_without_a_name_is_read_from_the_checked_icon(db, monkeyp
     ]
     assert found["colors"] == [{"target": "hair", "hex": "#aa2200"}]
     assert len(sent) == 2
+
+
+CUSTOM_MIX = {
+    "hat": {"type": "beret", "colors": ["navy"], "features": ["yellow star", "blue gem"]},
+    "hair": {"visible": False, "coveredBy": "hat", "type": "curls", "colors": ["red"]},
+    "top": {"type": "shirt", "colors": ["white"], "features": ["sailor collar", "neckerchief"]},
+    "outer": {"type": "jacket", "colors": ["dark"], "features": ["puffy", "sheep"]},
+    "bottom": {"type": "shorts", "colors": ["cream"], "features": ["zigzag"]},
+    "held": None,
+}
+
+
+def custom_mix(db, monkeypatch, choice, sent=None):
+    answers(
+        monkeypatch,
+        [
+            json.dumps({"dressUp": True, "icon": 1, "name": ""}),
+            json.dumps(CUSTOM_MIX),
+            json.dumps(choice),
+        ],
+        sent,
+    )
+    return scan.scan(db, PEOPLE, [picture()], "eng")
+
+
+def test_hair_hidden_under_a_hat_is_not_guessed_and_the_player_is_pointed_to_the_tab(
+    db, wardrobe, monkeypatch
+):
+    sent = []
+    found = custom_mix(db, monkeypatch, {"hat": ["Navy Beret"], "hair": ["Messy Short Hair"]}, sent)
+    assert len(sent) == 3
+    assert "Messy Short Hair" not in sent[2]["messages"][1]["content"][0]["text"]
+    assert all(item["slot"] != "hair" for item in found["items"])
+    assert {"slot": "hair", "reason": "covered"} in found["skipped"]
+    assert {"slot": "eyes", "reason": "appearance"} in found["skipped"]
+    assert scan.hair_hidden({"visible": True, "coveredBy": ""}) is False
+    assert scan.hair_hidden({"visible": True, "coveredBy": "hood"}) is True
+    assert scan.hair_hidden({"type": "curls"}) is True
+
+
+def test_a_jacket_over_the_shirt_is_described_separately_and_kept_as_an_extra_layer(
+    db, wardrobe, monkeypatch
+):
+    sent = []
+    found = custom_mix(
+        db, monkeypatch, {"top": ["Sailor Shirt"], "outer": ["Sheep Puffer Jacket"]}, sent
+    )
+    menu = sent[2]["messages"][1]["content"][0]["text"]
+    assert "outer:" in menu and "Sheep Puffer Jacket" in menu
+    outer_menu = menu.split("outer:")[1]
+    assert "Sailor Shirt" not in outer_menu.split("\n\n")[0]
+    layers = {(item["slot"], item["layer"]): item["refs"] for item in found["items"]}
+    assert layers[("top", "base")] == ["clothing.5"]
+    assert layers[("top", "outer")] == ["clothing.20"]
+
+
+def test_each_visual_slot_offers_up_to_three_candidates_in_the_same_calls(
+    db, wardrobe, monkeypatch
+):
+    sent = []
+    found = custom_mix(
+        db,
+        monkeypatch,
+        {
+            "hat": ["Navy Beret", "Navy Cap", "Red Jester Hat", "Navy Beret", "Not Listed"],
+            "outer": "Fluffy Sheep Coat",
+        },
+        sent,
+    )
+    assert len(sent) == 3
+    by_layer = {(item["slot"], item["layer"]): item for item in found["items"]}
+    hat = by_layer[("hat", "base")]
+    assert hat["refs"] == ["clothing.4"]
+    assert [other["ref"] for other in hat["alternatives"]] == ["clothing.24"]
+    assert by_layer[("top", "outer")]["refs"] == ["clothing.22"]
+    assert scan.read_choices('{"hat": ["x"]}', {"hat": [wardrobe.clothing[3]]}) == {}
+
+
+def test_covered_slots_are_counted_for_the_stats(db, wardrobe, monkeypatch):
+    from app.services import scan_stats
+
+    found = custom_mix(db, monkeypatch, {"hat": ["Navy Beret"]})
+    assert scan_stats.summarize(found)["skipped_covered"] == 1
+
+
+def test_a_name_shared_by_two_categories_is_not_sure_and_set_pieces_are_known_ones(db, wardrobe):
+    db.add_all([clothing(30, "hat", eng="Twin Name"), clothing(31, "accessory", eng="Twin Name")])
+    db.add(outfit_set(2, ["clothing.4", "clothing.9999"], eng="Half Set"))
+    db.commit()
+    catalog = scan.load_catalog(db)
+    twin = scan.named_item(catalog, "accessories", "Twin Name", "eng")
+    assert twin["sure"] is False and len(twin["refs"]) == 2
+    half = scan.named_item(catalog, "sets", "Half Set", "eng")
+    assert half["setPieces"] == ["clothing.4"]
+    assert "sets" in catalog.indexes
+    again = scan.named_item(catalog, "sets", "Half Set", "eng")
+    assert again == half
+
+
+def test_one_failing_picture_does_not_discard_the_others(db, wardrobe, monkeypatch):
+    replies = [json.dumps({"dressUp": True, "icon": 1, "name": "Sproutling"})]
+    calls = []
+
+    def post(url, json=None, headers=None, timeout=None):
+        calls.append(1)
+        if len(calls) == 2:
+            raise httpx.ConnectError("down")
+        return httpx.Response(
+            200,
+            json={"choices": [{"message": {"content": replies[0]}}]},
+            request=httpx.Request("POST", url),
+        )
+
+    monkeypatch.setattr(get_settings(), "ask_url", "http://helper.test/v1/chat/completions")
+    monkeypatch.setattr(httpx, "post", post)
+    found = scan.scan(db, PEOPLE, [picture(color=(1, 2, 3)), picture(color=(4, 5, 6))], "eng")
+    kinds = sorted(entry["kind"] for entry in found["pictures"])
+    assert kinds == ["dressUp", "failed"]
+    assert found["items"][0]["setPieces"] == ["clothing.4", "clothing.5"]
+
+
+def test_when_every_picture_fails_nothing_is_charged(anon, seeded, monkeypatch):
+    monkeypatch.setattr(get_settings(), "ask_url", "http://helper.test/v1/chat/completions")
+
+    def post(url, json=None, headers=None, timeout=None):
+        raise httpx.ConnectError("down")
+
+    monkeypatch.setattr(httpx, "post", post)
+    here = {"X-Real-IP": "9.9.8.50"}
+    for _ in range(5):
+        assert anon.post(STUDIO_SCAN, json={"pictures": [png()]}, headers=here).status_code == 503
+    answers(monkeypatch, [json.dumps({"dressUp": True, "icon": 0})])
+    for _ in range(3):
+        assert anon.post(STUDIO_SCAN, json={"pictures": [png()]}, headers=here).status_code == 200
+    assert anon.post(STUDIO_SCAN, json={"pictures": [png()]}, headers=here).status_code == 429
+
+
+def test_the_catalog_connection_is_released_before_the_model_is_asked(db, wardrobe, monkeypatch):
+    order = []
+    original = db.commit
+    monkeypatch.setattr(db, "commit", lambda: (order.append("commit"), original())[1])
+    answers(monkeypatch, [json.dumps({"dressUp": True, "icon": 0})])
+    real = httpx.post
+
+    def watching(*args, **kwargs):
+        order.append("model")
+        return real(*args, **kwargs)
+
+    monkeypatch.setattr(httpx, "post", watching)
+    scan.scan(db, PEOPLE, [picture()], "eng")
+    assert order[0] == "commit" and "model" in order
+
+
+def test_icon_signatures_are_fetched_outside_the_lock_and_failures_are_retried(monkeypatch):
+    from app.services import icon_match
+
+    icons = shapes()
+    url, (_icon, raw) = next(iter(icons.items()))
+    icon_match.forget_signatures()
+    entries = [("a", url)]
+    reached = []
+
+    def nested(link):
+        reached.append(icon_match.signatures_for([], lambda _u: None))
+        return None
+
+    icon_match.signatures_for(entries, nested)
+    assert reached == [[]]
+    assert icon_match.signatures_for(entries, lambda _u: raw) == []
+    clock = [icon_match.time.monotonic() + icon_match.RETRY_SECONDS + 1]
+    monkeypatch.setattr(icon_match.time, "monotonic", lambda: clock[0])
+    assert len(icon_match.signatures_for(entries, lambda _u: raw)) == 1
+    other = [("a", url + "?v=2")]
+    fetched = []
+    icon_match.signatures_for(other, lambda link: fetched.append(link) or raw)
+    assert fetched == [url + "?v=2"]
+
+
+def test_a_screen_flooded_with_yellow_is_not_searched_for_a_badge():
+    from app.services import icon_match
+
+    assert icon_match.find_badge(Image.new("RGB", (2000, 837), (255, 238, 107))) is None

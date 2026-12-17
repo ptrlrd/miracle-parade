@@ -757,6 +757,7 @@ class ScanEvent(Base):
     by_icon: Mapped[int] = mapped_column(Integer, default=0)
     by_visual: Mapped[int] = mapped_column(Integer, default=0)
     found_nothing: Mapped[int] = mapped_column(Integer, default=0)
+    skipped_covered: Mapped[int] = mapped_column(Integer, default=0)
     confidence: Mapped[float | None] = mapped_column(Float)
     outcome: Mapped[str] = mapped_column(Text)
     duration_ms: Mapped[int | None] = mapped_column(Integer)

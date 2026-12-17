@@ -14,6 +14,17 @@ export function imagesFromPaste(event: {
   return event.defaultPrevented ? [] : imagesFrom(event.clipboardData?.files);
 }
 
+export function takePaste(
+  event: { clipboardData: { files: FileList | readonly File[] } | null; preventDefault: () => void },
+  onFiles: (files: File[]) => void,
+): boolean {
+  const files = imagesFrom(event.clipboardData?.files);
+  if (files.length === 0) return false;
+  event.preventDefault();
+  onFiles(files);
+  return true;
+}
+
 export function usePictureDrop(onFiles: (files: File[]) => void) {
   const [over, setOver] = useState(false);
 
@@ -32,10 +43,7 @@ export function usePictureDrop(onFiles: (files: File[]) => void) {
       if (files.length > 0) onFiles(files);
     },
     onPaste(event: ClipboardEvent<HTMLElement>) {
-      const files = imagesFrom(event.clipboardData.files);
-      if (files.length === 0) return;
-      event.preventDefault();
-      onFiles(files);
+      takePaste(event, onFiles);
     },
   };
 

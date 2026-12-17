@@ -18,6 +18,9 @@ export interface ScanRow {
   sure: boolean;
   confidence: number;
   pieces: CharacterPiece[];
+  choices: CharacterPiece[];
+  outer: boolean;
+  partial: { found: number; total: number } | null;
   swatch: ScanSwatch | null;
   slots: string[];
   checked: boolean;
@@ -43,13 +46,15 @@ function pieceFor(manifest: CharacterManifest, ref: string): CharacterPiece | nu
   return id === null ? null : (manifest.pieces[String(id)] ?? null);
 }
 
-function pickPiece(manifest: CharacterManifest, item: LookScanItem): CharacterPiece | null {
+function candidatePieces(manifest: CharacterManifest, item: LookScanItem): CharacterPiece[] {
   const wanted = SLOT_OF_CATEGORY[item.slot];
-  for (const ref of item.refs) {
+  const refs = [...item.refs, ...item.alternatives.map((other) => other.ref)];
+  const found: CharacterPiece[] = [];
+  for (const ref of refs) {
     const piece = pieceFor(manifest, ref);
-    if (piece && (!wanted || piece.slot === wanted)) return piece;
+    if (piece && (!wanted || piece.slot === wanted) && !found.includes(piece)) found.push(piece);
   }
-  return null;
+  return found;
 }
 
 function rgb(color: string): [number, number, number] {
@@ -74,8 +79,9 @@ export function nearestSwatch(swatches: readonly CharacterSkin[], hex: string): 
 }
 
 export function skinSwatch(manifest: CharacterManifest, number: number): CharacterSkin | null {
-  const byName = manifest.skins.find((skin) => /^#?\s*(\d+)$/.exec(skin.name.eng ?? "")?.[1] === String(number));
-  return byName ?? manifest.skins.find((skin) => skin.id === String(number)) ?? manifest.skins[number - 1] ?? null;
+  return (
+    manifest.skins.find((skin) => /^#\s*(\d+)$/.exec(skin.name.eng ?? "")?.[1] === String(number)) ?? null
+  );
 }
 
 function slotsOf(pieces: readonly CharacterPiece[]): string[] {
@@ -92,16 +98,35 @@ function itemRow(manifest: CharacterManifest, item: LookScanItem, index: number)
     sure: item.sure,
     confidence: item.confidence,
     swatch: null,
+    outer: item.layer === "outer",
+    partial: null,
   };
   if (item.setPieces) {
     const pieces = item.setPieces
       .map((ref) => pieceFor(manifest, ref))
       .filter((piece): piece is CharacterPiece => piece !== null);
-    return { ...base, kind: "set", pieces, slots: slotsOf(pieces), checked: item.sure && pieces.length > 0 };
+    const whole = pieces.length === item.setPieces.length;
+    return {
+      ...base,
+      kind: "set",
+      sure: item.sure && whole,
+      partial: whole ? null : { found: pieces.length, total: item.setPieces.length },
+      pieces,
+      choices: [],
+      slots: slotsOf(pieces),
+      checked: item.sure && whole && pieces.length > 0,
+    };
   }
-  const piece = pickPiece(manifest, item);
-  const pieces = piece ? [piece] : [];
-  return { ...base, kind: "piece", pieces, slots: slotsOf(pieces), checked: item.sure && pieces.length > 0 };
+  const choices = candidatePieces(manifest, item);
+  const pieces = choices.slice(0, 1);
+  return {
+    ...base,
+    kind: "piece",
+    pieces,
+    choices,
+    slots: slotsOf(pieces),
+    checked: item.sure && !base.outer && pieces.length > 0,
+  };
 }
 
 export function scanRows(manifest: CharacterManifest, found: LookScan): ScanRow[] {
@@ -117,25 +142,31 @@ export function scanRows(manifest: CharacterManifest, found: LookScan): ScanRow[
       sure: skin !== null,
       confidence: 0.95,
       pieces: [],
+      choices: [],
+      outer: false,
+      partial: null,
       swatch: skin ? { key: "skin", id: skin.id, color: skin.color } : null,
       slots: [],
       checked: skin !== null,
     });
   }
-  for (const color of found.colors) {
+  for (const [index, color] of found.colors.entries()) {
     const target: LookColor = color.target === "hair" ? "hair_color" : "eye_color";
     const near = nearestSwatch(color.target === "hair" ? manifest.hairColors : manifest.eyeColors, color.hex);
     rows.push({
-      key: target,
+      key: `${target}:${index}`,
       how: "color",
       kind: "color",
       label: color.hex,
       seen: color.hex,
       sure: false,
       confidence: 0.4,
+      slots: [color.target],
       pieces: [],
+      choices: [],
+      outer: false,
+      partial: null,
       swatch: near ? { key: target, id: near.id, color: near.color } : null,
-      slots: [],
       checked: false,
     });
   }
@@ -162,8 +193,19 @@ export function swatchesToSet(rows: readonly ScanRow[], checked: ReadonlySet<str
   return rows.filter((row) => row.swatch && checked.has(row.key)).map((row) => row.swatch as ScanSwatch);
 }
 
-export function changedCount(rows: readonly ScanRow[], checked: ReadonlySet<string>): number {
-  return rows.filter((row) => row.checked && !checked.has(row.key)).length;
+export function withPicks(rows: readonly ScanRow[], picks: Readonly<Record<string, number>>): ScanRow[] {
+  return rows.map((row) => {
+    const choice = row.choices[picks[row.key] ?? 0];
+    return choice ? { ...row, pieces: [choice], slots: [choice.slot] } : row;
+  });
+}
+
+export function changedCount(
+  rows: readonly ScanRow[],
+  checked: ReadonlySet<string>,
+  picks: Readonly<Record<string, number>> = {},
+): number {
+  return rows.filter((row) => row.checked !== checked.has(row.key) || (picks[row.key] ?? 0) > 0).length;
 }
 
 export function isUnresolved(row: ScanRow): boolean {

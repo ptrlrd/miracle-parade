@@ -2229,7 +2229,15 @@
       "startOver": "重新開始",
       "cancel": "取消",
       "worn": "已套用 {count} 項掃描結果",
-      "skinMissing": "膚色 {name} 尚未收錄到換裝器中。"
+      "skinMissing": "膚色 {name} 尚未收錄到換裝器中。",
+      "skippedCovered": "頭髮被頭飾遮住了，所以沒有猜測。請加入「外觀 > 髮型」分頁的截圖。",
+      "skippedAppearance": "頭髮、眼睛和眉毛只能從各自的「外觀」分頁讀取。請為每一項加入截圖。",
+      "outerLayer": "穿在上衣外面。換裝器一次只能穿一件上衣，請選擇這件或襯衫。",
+      "alternatives": "其他候選",
+      "partialSet": "此套裝在換裝器中只有 {found}/{total} 件。",
+      "pictureOther": "截圖 {number} 不是 Dress Up 畫面，因此辨識精度較低。",
+      "pictureSkipped": "為了控制掃描時間，已略過截圖 {number}。",
+      "pictureFailed": "無法讀取截圖 {number}。"
     }
   },
   "look": {

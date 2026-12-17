@@ -46,6 +46,7 @@ def test_a_row_holds_counts_only(db):
         "by_icon",
         "by_visual",
         "found_nothing",
+        "skipped_covered",
         "confidence",
         "outcome",
         "duration_ms",
@@ -97,6 +98,7 @@ def event(db, days_ago=0, **fields):
         "by_icon": 0,
         "by_visual": 0,
         "found_nothing": 0,
+        "skipped_covered": 0,
         "confidence": 0.95,
         "outcome": "applied",
         "duration_ms": 1000,
@@ -131,7 +133,7 @@ def test_the_report_aggregates_and_forgets_old_rows(db):
     assert (report["today"], report["week"], report["month"]) == (1, 2, 3)
     assert report["bySource"] == {"dresser": 2, "outfit-post": 1}
     assert report["pictures"] == {"dressUp": 2, "ordinary": 1}
-    assert report["slots"] == {"name": 1, "icon": 1, "visual": 2, "nothing": 0}
+    assert report["slots"] == {"name": 1, "icon": 1, "visual": 2, "nothing": 0, "covered": 0}
     assert report["confidence"] == round((0.95 + 0.75 + 0.35 * 2) / 4, 3)
     assert report["applyRate"] == round(2 / 3, 3)
     assert report["correctionRate"] == round(1 / 2, 3)
@@ -153,3 +155,26 @@ def test_the_numbers_are_admin_only_and_never_public(login, anon, db, seeded):
     for path in ("/v1/export", "/v1/health", "/v1/updates", "/v1/clothing"):
         text = anon.get(path).text
         assert "scan_events" not in text and "applyRate" not in text
+
+
+def test_a_failing_statistics_write_never_breaks_a_scan_or_the_limit(anon, seeded, monkeypatch):
+    answer_with(monkeypatch, json.dumps(QUIET))
+
+    def broken(*args, **kwargs):
+        raise RuntimeError("table missing")
+
+    monkeypatch.setattr(scan_stats, "ScanEvent", broken)
+    here = {"X-Real-IP": "9.9.8.60"}
+    for _ in range(3):
+        response = anon.post(STUDIO_SCAN, json={"pictures": [png()]}, headers=here)
+        assert response.status_code == 200
+        assert response.json()["id"] is None
+    assert anon.post(STUDIO_SCAN, json={"pictures": [png()]}, headers=here).status_code == 429
+
+
+def test_old_rows_are_forgotten_when_a_new_one_is_written(db):
+    event(db, days_ago=200)
+    db.commit()
+    scan_stats.record(db, "dresser", False, "shown", {"pictures": 1})
+    db.commit()
+    assert len(rows(db)) == 1

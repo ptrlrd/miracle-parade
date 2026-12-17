@@ -2229,7 +2229,15 @@
       "startOver": "Ricomincia",
       "cancel": "Annulla",
       "worn": "{count, plural, one {Applicato # elemento scansionato} other {Applicati # elementi scansionati}}",
-      "skinMissing": "La carnagione {name} non è ancora nel camerino."
+      "skinMissing": "La carnagione {name} non è ancora nel camerino.",
+      "skippedCovered": "I tuoi capelli sono nascosti da un copricapo, quindi non sono stati indovinati. Aggiungi uno screenshot della scheda Aspetto > Acconciatura.",
+      "skippedAppearance": "Capelli, occhi e sopracciglia si leggono solo dalle loro schede Aspetto. Aggiungi uno screenshot di ognuna per includerli.",
+      "outerLayer": "Indossato sopra la parte superiore. Il camerino indossa una sola parte superiore alla volta: scegli questa o la camicia.",
+      "alternatives": "Altre ipotesi",
+      "partialSet": "Solo {found} pezzi su {total} di questo completo sono nel camerino.",
+      "pictureOther": "Lo screenshot {number} non è la schermata Dress Up, quindi è stato letto con meno precisione.",
+      "pictureSkipped": "Lo screenshot {number} è stato saltato per mantenere brevi le scansioni.",
+      "pictureFailed": "Non è stato possibile leggere lo screenshot {number}."
     }
   },
   "look": {

@@ -1,3 +1,4 @@
+import logging
 import uuid
 from datetime import UTC, datetime, timedelta
 from typing import Any
@@ -7,6 +8,7 @@ from sqlalchemy.orm import Session
 
 from app.models import ScanEvent
 
+logger = logging.getLogger("miracleparade.studio")
 KEEP_DAYS = 180
 DAY_ROWS = 14
 LIMITED_ROWS_PER_DAY = 500
@@ -28,6 +30,9 @@ def summarize(found: dict[str, Any]) -> dict[str, Any]:
         "by_icon": sum(1 for item in items if item["how"] == "icon"),
         "by_visual": sum(1 for item in items if item["how"] == "visual"),
         "found_nothing": len(found.get("unmatched", [])),
+        "skipped_covered": sum(
+            1 for skip in found.get("skipped", []) if skip["reason"] == "covered"
+        ),
         "confidence": round(sum(confidences) / len(confidences), 3) if confidences else None,
     }
 
@@ -40,25 +45,45 @@ def record(
     summary: dict[str, Any] | None = None,
     duration_ms: int | None = None,
 ) -> uuid.UUID | None:
-    if outcome == "limited":
-        since = datetime.now(UTC) - timedelta(days=1)
-        today = session.scalar(
+    try:
+        with session.begin_nested():
+            if outcome == "limited" and _limited_rows(session) >= LIMITED_ROWS_PER_DAY:
+                return None
+            event = ScanEvent(
+                source=source,
+                signed_in=signed_in,
+                outcome=outcome,
+                duration_ms=duration_ms,
+                **(summary or {}),
+            )
+            session.add(event)
+            session.flush()
+            forget_old(session)
+        return event.id
+    except Exception as wrong:
+        logger.warning("scan statistics not written: %s", wrong.__class__.__name__)
+        return None
+
+
+def record_now(session: Session, *args: Any, **kwargs: Any) -> None:
+    record(session, *args, **kwargs)
+    try:
+        session.commit()
+    except Exception as wrong:
+        logger.warning("scan statistics not saved: %s", wrong.__class__.__name__)
+        session.rollback()
+
+
+def _limited_rows(session: Session) -> int:
+    since = datetime.now(UTC) - timedelta(days=1)
+    return (
+        session.scalar(
             select(func.count())
             .select_from(ScanEvent)
             .where(ScanEvent.outcome == "limited", ScanEvent.created_at > since)
         )
-        if (today or 0) >= LIMITED_ROWS_PER_DAY:
-            return None
-    event = ScanEvent(
-        source=source,
-        signed_in=signed_in,
-        outcome=outcome,
-        duration_ms=duration_ms,
-        **(summary or {}),
+        or 0
     )
-    session.add(event)
-    session.flush()
-    return event.id
 
 
 def answer(session: Session, event_id: uuid.UUID, outcome: str, changed: int) -> bool:
@@ -104,6 +129,7 @@ def report(session: Session) -> dict[str, Any]:
             func.coalesce(func.sum(ScanEvent.by_icon), 0),
             func.coalesce(func.sum(ScanEvent.by_visual), 0),
             func.coalesce(func.sum(ScanEvent.found_nothing), 0),
+            func.coalesce(func.sum(ScanEvent.skipped_covered), 0),
         ).where(done, month)
     ).one()
     slots_found = func.coalesce(
@@ -142,6 +168,7 @@ def report(session: Session) -> dict[str, Any]:
             "icon": int(sums[3]),
             "visual": int(sums[4]),
             "nothing": int(sums[5]),
+            "covered": int(sums[6]),
         },
         "confidence": round(float(weighted[0]) / int(weighted[1]), 3) if weighted[1] else None,
         "applyRate": round(applied / answered, 3) if answered else None,

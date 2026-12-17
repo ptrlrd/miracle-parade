@@ -2229,7 +2229,15 @@
       "startOver": "Recomeçar",
       "cancel": "Cancelar",
       "worn": "{count, plural, one {# item escaneado aplicado} other {# itens escaneados aplicados}}",
-      "skinMissing": "O tom de pele {name} ainda não está no provador."
+      "skinMissing": "O tom de pele {name} ainda não está no provador.",
+      "skippedCovered": "Seu cabelo está escondido por um acessório de cabeça, então não foi adivinhado. Adicione uma captura da aba Aparência > Penteado.",
+      "skippedAppearance": "Cabelo, olhos e sobrancelhas só são lidos nas abas de Aparência. Adicione uma captura de cada um para incluí-los.",
+      "outerLayer": "Usado por cima da parte de cima. O provador usa uma peça superior por vez: escolha esta ou a camisa.",
+      "alternatives": "Outras opções",
+      "partialSet": "Apenas {found} de {total} peças deste conjunto estão no provador.",
+      "pictureOther": "A captura {number} não é a tela Dress Up, então foi lida com menos precisão.",
+      "pictureSkipped": "A captura {number} foi ignorada para manter os escaneamentos curtos.",
+      "pictureFailed": "Não foi possível ler a captura {number}."
     }
   },
   "look": {

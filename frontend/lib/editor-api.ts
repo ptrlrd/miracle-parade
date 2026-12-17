@@ -355,16 +355,19 @@ export interface LookScanItem {
   sure: boolean;
   confidence: number;
   refs: string[];
+  layer: "base" | "outer";
+  alternatives: { ref: string; label: string }[];
   setPieces: string[] | null;
 }
 
 export interface LookScan {
-  id: string;
-  pictures: { kind: "dressUp" | "other" | "skipped"; tab: string | null; name: string | null }[];
+  id: string | null;
+  pictures: { kind: "dressUp" | "other" | "skipped" | "failed"; tab: string | null; name: string | null }[];
   items: LookScanItem[];
   skin: number | null;
   colors: { target: "hair" | "eyes"; hex: string }[];
   unmatched: { tab: string; name: string }[];
+  skipped: { slot: string; reason: "covered" | "appearance" }[];
 }
 
 export interface ScanReport {
@@ -374,7 +377,7 @@ export interface ScanReport {
   byDay: { date: string; count: number }[];
   bySource: Record<string, number>;
   pictures: { dressUp: number; ordinary: number };
-  slots: { name: number; icon: number; visual: number; nothing: number };
+  slots: { name: number; icon: number; visual: number; nothing: number; covered: number };
   confidence: number | null;
   applyRate: number | null;
   correctionRate: number | null;

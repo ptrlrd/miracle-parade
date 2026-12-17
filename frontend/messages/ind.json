@@ -2229,7 +2229,15 @@
       "startOver": "Mulai ulang",
       "cancel": "Batal",
       "worn": "{count} item hasil pindai diterapkan",
-      "skinMissing": "Warna kulit {name} belum ada di lemari pakaian."
+      "skinMissing": "Warna kulit {name} belum ada di lemari pakaian.",
+      "skippedCovered": "Rambutmu tertutup aksesori kepala sehingga tidak ditebak. Tambahkan tangkapan layar tab Penampilan > Gaya Rambut.",
+      "skippedAppearance": "Rambut, mata, dan alis hanya dibaca dari tab Penampilan masing-masing. Tambahkan tangkapan layar masing-masing untuk menyertakannya.",
+      "outerLayer": "Dipakai di atas atasan. Lemari pakaian hanya memakai satu atasan sekaligus, jadi pilih ini atau kemejanya.",
+      "alternatives": "Tebakan lain",
+      "partialSet": "Hanya {found} dari {total} bagian set ini yang ada di lemari pakaian.",
+      "pictureOther": "Tangkapan layar {number} bukan layar Dress Up, jadi dibaca dengan kurang akurat.",
+      "pictureSkipped": "Tangkapan layar {number} dilewati agar pemindaian tetap singkat.",
+      "pictureFailed": "Tangkapan layar {number} tidak dapat dibaca."
     }
   },
   "look": {

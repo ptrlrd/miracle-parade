@@ -9,6 +9,7 @@ import {
   piecesToWear,
   scanRows,
   skinSwatch,
+  withPicks,
   swatchesToSet,
 } from "./studio-scan";
 
@@ -57,13 +58,15 @@ function item(over: Partial<LookScanItem>): LookScanItem {
     sure: true,
     confidence: 0.95,
     refs: ["clothing.1"],
+    layer: "base",
+    alternatives: [],
     setPieces: null,
     ...over,
   };
 }
 
 function found(over: Partial<LookScan>): LookScan {
-  return { id: "x", pictures: [], items: [], skin: null, colors: [], unmatched: [], ...over };
+  return { id: "x", pictures: [], items: [], skin: null, colors: [], unmatched: [], skipped: [], ...over };
 }
 
 describe("scanRows", () => {
@@ -99,6 +102,8 @@ describe("scanRows", () => {
   it("finds a skin tone by its number and a color by the nearest swatch", () => {
     expect(skinSwatch(manifest, 7)?.id).toBe("b");
     expect(skinSwatch(manifest, 1)?.id).toBe("a");
+    expect(skinSwatch(manifest, 2)).toBeNull();
+    expect(skinSwatch(manifest, 8)).toBeNull();
     expect(nearestSwatch(manifest.hairColors, "#d03828")?.id).toBe("red");
     expect(nearestSwatch(manifest.hairColors, "nonsense")).toBeNull();
     const rows = scanRows(manifest, found({ skin: 7, colors: [{ target: "hair", hex: "#2838b8" }] }));
@@ -129,6 +134,59 @@ describe("applying", () => {
     const first = rows[0].key;
     checked.delete(first);
     expect(changedCount(rows, checked)).toBe(1);
+  });
+});
+
+describe("alternatives and outer layers", () => {
+  const guess = item({
+    how: "visual",
+    sure: false,
+    refs: ["clothing.1"],
+    alternatives: [{ ref: "clothing.2", label: "Other top" }, { ref: "clothing.999", label: "No model" }, { ref: "clothing.3", label: "Wrong slot" }],
+  });
+
+  it("keeps the first guess and offers the alternatives that fit the slot", () => {
+    const [row] = scanRows(manifest, found({ items: [guess] }));
+    expect(row.pieces[0].id).toBe(1);
+    expect(row.choices.map((one) => one.id)).toEqual([1, 2]);
+  });
+
+  it("wears the alternative the player picked and counts it as a change", () => {
+    const rows = scanRows(manifest, found({ items: [guess] }));
+    const picks = { [rows[0].key]: 1 };
+    const wear = piecesToWear(withPicks(rows, picks), new Set([rows[0].key]));
+    expect(wear.map((one) => one.id)).toEqual([2]);
+    expect(changedCount(rows, new Set(), picks)).toBe(1);
+  });
+
+  it("offers a jacket over the shirt as an extra that is not worn unless chosen", () => {
+    const rows = scanRows(
+      manifest,
+      found({ items: [item({ refs: ["clothing.1"] }), item({ layer: "outer", how: "visual", sure: true, refs: ["clothing.2"] })] }),
+    );
+    expect(rows.map((row) => [row.outer, row.checked])).toEqual([
+      [false, true],
+      [true, false],
+    ]);
+    expect(piecesToWear(rows, defaultChecked(rows)).map((one) => one.id)).toEqual([1]);
+  });
+});
+
+describe("sets and colors", () => {
+  it("does not auto-apply a set the dresser has only partly", () => {
+    const [row] = scanRows(manifest, found({ items: [item({ slot: "sets", tab: "sets", setPieces: ["clothing.4", "clothing.999", "clothing.998"], refs: ["outfit-set.s"] })] }));
+    expect(row.partial).toEqual({ found: 1, total: 3 });
+    expect([row.checked, row.sure]).toEqual([false, false]);
+  });
+
+  it("gives every color row its own key", () => {
+    const rows = scanRows(manifest, found({ colors: [{ target: "hair", hex: "#c03020" }, { target: "hair", hex: "#2030c0" }] }));
+    expect(new Set(rows.map((row) => row.key)).size).toBe(2);
+  });
+
+  it("counts ticked rows the scan had left unchecked as changes too", () => {
+    const rows = scanRows(manifest, found({ items: [item({ how: "visual", sure: false })] }));
+    expect(changedCount(rows, new Set([rows[0].key]))).toBe(1);
   });
 });
 

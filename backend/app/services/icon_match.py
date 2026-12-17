@@ -1,6 +1,7 @@
 import io
 import logging
 import threading
+import time
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
@@ -30,6 +31,10 @@ SIZES = (31, 34, 37)
 COARSE = range(-6, 7, 2)
 ACCEPT_MAX = 14.0
 ACCEPT_RATIO = 1.35
+RETRY_SECONDS = 60.0
+BADGE_PIXELS_MAX = 4000
+REFINE_TOP = 8
+COARSE_SIZE = SIZES[1]
 
 
 @dataclass
@@ -74,30 +79,52 @@ def signature(key: str, raw: bytes) -> Signature | None:
     return Signature(key, sizes)
 
 
-_signatures: dict[str, Signature | None] = {}
+_signatures: dict[tuple[str, str], Signature] = {}
+_failed: dict[tuple[str, str], float] = {}
+_loading: set[tuple[str, str]] = set()
 _lock = threading.Lock()
 
 
 def signatures_for(
     entries: list[tuple[str, str]], fetch: Callable[[str], bytes | None]
 ) -> list[Signature]:
+    now = time.monotonic()
     with _lock:
-        missing = [(key, url) for key, url in entries if key not in _signatures]
-        if missing:
+        missing = [
+            entry
+            for entry in entries
+            if entry not in _signatures
+            and entry not in _loading
+            and now - _failed.get(entry, -RETRY_SECONDS) >= RETRY_SECONDS
+        ]
+        _loading.update(missing)
 
-            def load(entry: tuple[str, str]) -> tuple[str, Signature | None]:
-                raw = fetch(entry[1])
-                return entry[0], signature(entry[0], raw) if raw else None
+    def load(entry: tuple[str, str]) -> tuple[tuple[str, str], Signature | None]:
+        raw = fetch(entry[1])
+        return entry, signature(entry[0], raw) if raw else None
 
+    if missing:
+        try:
             with ThreadPoolExecutor(max_workers=ICON_WORKERS) as pool:
-                for key, found in pool.map(load, missing):
-                    _signatures[key] = found
-        return [found for key, _url in entries if (found := _signatures.get(key))]
+                loaded = list(pool.map(load, missing))
+        finally:
+            with _lock:
+                _loading.difference_update(missing)
+        with _lock:
+            for entry, found in loaded:
+                if found:
+                    _signatures[entry] = found
+                else:
+                    _failed[entry] = time.monotonic()
+    with _lock:
+        return [_signatures[entry] for entry in entries if entry in _signatures]
 
 
 def forget_signatures() -> None:
     with _lock:
         _signatures.clear()
+        _failed.clear()
+        _loading.clear()
 
 
 def find_badge(picture: Image.Image) -> Badge | None:
@@ -115,6 +142,8 @@ def find_badge(picture: Image.Image) -> Badge | None:
     )
     columns = region.width
     lit = {index for index, value in enumerate(yellow.getdata()) if value}
+    if len(lit) > BADGE_PIXELS_MAX:
+        return None
     pixels = region.load()
     seen: set[int] = set()
     best: tuple[float, Badge] | None = None
@@ -203,9 +232,12 @@ def _distance(
     return sum(ImageStat.Stat(difference, window).mean) / 3
 
 
-def score(crop: Image.Image, allowed: Image.Image, found: Signature) -> float:
+def score(
+    crop: Image.Image, allowed: Image.Image, found: Signature, sizes: tuple[int, ...] | None = None
+) -> float:
     best = 1e9
-    for size, template in found.sizes.items():
+    for size in sizes or tuple(found.sizes):
+        template = found.sizes[size]
         tried: dict[tuple[int, int], float] = {}
         for dx in COARSE:
             for dy in COARSE:
@@ -222,7 +254,14 @@ def score(crop: Image.Image, allowed: Image.Image, found: Signature) -> float:
 def best_match(
     crop: Image.Image, allowed: Image.Image, candidates: list[Signature]
 ) -> tuple[str, float, float] | None:
-    ranked = sorted((score(crop, allowed, found), found.key) for found in candidates)
+    if len(candidates) < 2:
+        return None
+    coarse = sorted(
+        (score(crop, allowed, found, (COARSE_SIZE,)), found.key, found) for found in candidates
+    )
+    ranked = sorted(
+        (score(crop, allowed, found), key) for _first, key, found in coarse[:REFINE_TOP]
+    )
     if len(ranked) < 2:
         return None
     (first, key), (second, _other) = ranked[0], ranked[1]

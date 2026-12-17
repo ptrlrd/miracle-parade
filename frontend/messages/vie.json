@@ -2229,7 +2229,15 @@
       "startOver": "Bắt đầu lại",
       "cancel": "Hủy",
       "worn": "Đã áp dụng {count} mục đã quét",
-      "skinMissing": "Màu da {name} chưa có trong tủ đồ."
+      "skinMissing": "Màu da {name} chưa có trong tủ đồ.",
+      "skippedCovered": "Tóc của bạn bị phụ kiện đội đầu che nên không được đoán. Hãy thêm ảnh chụp thẻ Ngoại hình > Kiểu tóc.",
+      "skippedAppearance": "Tóc, mắt và lông mày chỉ được đọc từ thẻ Ngoại hình của từng thứ. Hãy thêm ảnh chụp của mỗi thẻ để đưa vào.",
+      "outerLayer": "Mặc bên ngoài áo trong. Tủ đồ chỉ mặc một áo mỗi lần, hãy chọn cái này hoặc áo sơ mi.",
+      "alternatives": "Gợi ý khác",
+      "partialSet": "Bộ này chỉ có {found} trên {total} món trong tủ đồ.",
+      "pictureOther": "Ảnh chụp {number} không phải màn hình Dress Up nên được đọc kém chính xác hơn.",
+      "pictureSkipped": "Ảnh chụp {number} đã bị bỏ qua để giữ cho lần quét ngắn.",
+      "pictureFailed": "Không thể đọc ảnh chụp {number}."
     }
   },
   "look": {

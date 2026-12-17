@@ -10,7 +10,7 @@ import { usePieceIndex } from "@/app/components/blueprints/BlueprintParts";
 import { Notice } from "@/app/components/contribute/shared";
 import { usePictureDrop, usePicturePasteAnywhere } from "@/app/components/PictureDrop";
 import { Button, IconTile, buttonClasses } from "@/app/components/ui";
-import { ApiError, editorApi, signInHref } from "@/lib/editor-api";
+import { ApiError, editorApi, signInHref, type LookScan } from "@/lib/editor-api";
 import { cn } from "@/lib/cn";
 import { LatestRequest } from "@/lib/latest-request";
 import { artSource } from "@/lib/placeholder-art";
@@ -23,6 +23,7 @@ import {
   piecesToWear,
   scanRows,
   swatchesToSet,
+  withPicks,
   type ScanRow,
 } from "@/lib/studio-scan";
 import { StudioDialog } from "./StudioDialog";
@@ -55,17 +56,15 @@ export default function ScanLookDialog({ onClose }: { onClose: () => void }) {
   const [busy, setBusy] = useState(false);
   const [adding, setAdding] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [result, setResult] = useState<{ id: string; rows: ScanRow[]; unmatched: string[] } | null>(null);
+  const [result, setResult] = useState<{ id: string | null; rows: ScanRow[]; unmatched: string[]; skipped: LookScan["skipped"]; pictures: LookScan["pictures"] } | null>(null);
   const [checked, setChecked] = useState<Set<string>>(new Set());
+  const [picks, setPicks] = useState<Record<string, number>>({});
   const latest = useRef(new LatestRequest());
   const nextId = useRef(1);
   const answered = useRef(false);
   const picturesRef = useRef<Picture[]>([]);
   const busyRef = useRef(false);
-
-  useEffect(() => {
-    picturesRef.current = pictures;
-  }, [pictures]);
+  const reserved = useRef(0);
 
   useEffect(() => {
     const requests = latest.current;
@@ -73,14 +72,15 @@ export default function ScanLookDialog({ onClose }: { onClose: () => void }) {
   }, []);
 
   function addFiles(files: File[]) {
-    if (result || busyRef.current) return;
+    if (result || busyRef.current || files.length === 0) return;
     setError(null);
-    const room = SCAN_PICTURES_MAX - picturesRef.current.length;
+    const room = SCAN_PICTURES_MAX - picturesRef.current.length - reserved.current;
     const images = files.filter((file) => file.type.startsWith("image/")).slice(0, Math.max(room, 0));
     if (images.length === 0) {
-      setError(t(files.length > 0 && room > 0 ? "notPicture" : "tooMany", { max: SCAN_PICTURES_MAX }));
+      setError(t(room > 0 ? "notPicture" : "tooMany", { max: SCAN_PICTURES_MAX }));
       return;
     }
+    reserved.current += images.length;
     setAdding(true);
     void Promise.all(images.map((file) => shrinkPictureResult(file, SCAN_PICTURE_CHARS_MAX)))
       .then((shrunk) => {
@@ -90,10 +90,14 @@ export default function ScanLookDialog({ onClose }: { onClose: () => void }) {
           else added.push({ id: nextId.current++, data: one.data });
         }
         if (added.length > 0) {
-          setPictures((current) => [...current, ...added].slice(0, SCAN_PICTURES_MAX));
+          picturesRef.current = [...picturesRef.current, ...added];
+          setPictures(picturesRef.current);
         }
       })
-      .finally(() => setAdding(false));
+      .finally(() => {
+        reserved.current -= images.length;
+        setAdding(reserved.current > 0);
+      });
   }
 
   const { over, handlers } = usePictureDrop(addFiles);
@@ -118,8 +122,11 @@ export default function ScanLookDialog({ onClose }: { onClose: () => void }) {
         id: found.id,
         rows,
         unmatched: [...new Set(found.unmatched.map((miss) => miss.name).filter(Boolean))],
+        skipped: found.skipped,
+        pictures: found.pictures,
       });
       setChecked(defaultChecked(rows));
+      setPicks({});
       answered.current = false;
     } catch (failure) {
       if (!latest.current.isCurrent(id)) return;
@@ -133,7 +140,7 @@ export default function ScanLookDialog({ onClose }: { onClose: () => void }) {
   }
 
   function report(outcome: "applied" | "dismissed", changed: number) {
-    if (!result || answered.current) return;
+    if (!result?.id || answered.current) return;
     answered.current = true;
     void editorApi.scanOutcome(result.id, outcome, changed).catch(() => undefined);
   }
@@ -149,12 +156,14 @@ export default function ScanLookDialog({ onClose }: { onClose: () => void }) {
     busyRef.current = false;
     setBusy(false);
     setResult(null);
+    picturesRef.current = [];
     setPictures([]);
     setChecked(new Set());
+    setPicks({});
     setError(null);
   }
 
-  const rows = result?.rows ?? [];
+  const rows = result ? withPicks(result.rows, picks) : [];
   const wearing = piecesToWear(rows, checked);
   const swatches = swatchesToSet(rows, checked);
   const total = wearing.length + swatches.length;
@@ -163,7 +172,7 @@ export default function ScanLookDialog({ onClose }: { onClose: () => void }) {
     for (const piece of wearing) send({ type: "wear", id: piece.id });
     for (const swatch of swatches) send({ type: "color", key: swatch.key, value: swatch.id });
     announce(t("worn", { count: total }));
-    report("applied", changedCount(rows, checked));
+    report("applied", changedCount(rows, checked, picks));
     onClose();
   }
 
@@ -266,7 +275,10 @@ export default function ScanLookDialog({ onClose }: { onClose: () => void }) {
                           type="button"
                           disabled={busy}
                           aria-label={t("remove", { number: index + 1 })}
-                          onClick={() => setPictures((current) => current.filter((one) => one.id !== picture.id))}
+                          onClick={() => {
+                            picturesRef.current = picturesRef.current.filter((one) => one.id !== picture.id);
+                            setPictures(picturesRef.current);
+                          }}
                           className="inline-flex size-11 flex-none cursor-pointer items-center justify-center rounded-full hover:bg-raise"
                         >
                           <X aria-hidden className="size-4" strokeWidth={2.5} />
@@ -340,15 +352,50 @@ export default function ScanLookDialog({ onClose }: { onClose: () => void }) {
                               {row.slots.length > 0 ? `${row.slots.map(slotLabel).join(", ")} · ` : ""}
                               {rowDetail(row)}
                             </span>
+                            {row.outer && <span className="text-fine text-muted">{t("outerLayer")}</span>}
+                            {row.partial && (
+                              <span className="text-fine text-muted">{t("partialSet", row.partial)}</span>
+                            )}
                           </span>
                         </label>
+                        {row.choices.length > 1 && (
+                          <label className="mt-1 flex items-center gap-2 pl-9 text-fine text-muted">
+                            <span className="flex-none">{t("alternatives")}</span>
+                            <select
+                              value={picks[row.key] ?? 0}
+                              onChange={(event) => setPicks({ ...picks, [row.key]: Number(event.target.value) })}
+                              className="min-h-11 min-w-0 flex-1 rounded-ctl bg-paper px-2 text-small text-ink"
+                            >
+                              {row.choices.map((choice, index) => (
+                                <option key={choice.id} value={index}>
+                                  {pieceLabel(choice)}
+                                </option>
+                              ))}
+                            </select>
+                          </label>
+                        )}
                       </li>
                     );
                   })}
                 </ul>
               )}
+              {result.pictures.map((picture, index) =>
+                picture.kind === "dressUp" ? null : (
+                  <p key={index} className="text-fine text-muted">
+                    {t(picture.kind === "other" ? "pictureOther" : picture.kind === "failed" ? "pictureFailed" : "pictureSkipped", {
+                      number: index + 1,
+                    })}
+                  </p>
+                ),
+              )}
               {result.unmatched.length > 0 && (
                 <p className="text-fine text-muted">{t("unmatched", { names: result.unmatched.join(", ") })}</p>
+              )}
+              {result.skipped.some((skip) => skip.reason === "covered") && (
+                <p className="text-fine text-muted">{t("skippedCovered")}</p>
+              )}
+              {result.skipped.some((skip) => skip.reason === "appearance") && (
+                <p className="text-fine text-muted">{t("skippedAppearance")}</p>
               )}
               {rows.length > 0 && <p className="text-fine text-muted">{t("keeps")}</p>}
             </div>

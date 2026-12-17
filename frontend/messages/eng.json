@@ -123,7 +123,8 @@
       "scanLimited": "Rate limited",
       "scanMedian": "Median scan time",
       "noData": "No data",
-      "scanNote": "Confidence is set by how a slot was found: name 95%, close name 70%, icon 60% to 95% by how clearly it beat the runner-up, visual guess 35%. It is averaged over the slots found. Apply rate is applied scans out of scans the player answered. Changed slots are results the player unchecked before applying."
+      "scanNote": "Confidence is set by how a slot was found: name 95%, close name 70%, icon 60% to 95% by how clearly it beat the runner-up, visual guess 35%. It is averaged over the slots found. Apply rate is applied scans out of scans the player answered. Changed slots are results the player unchecked before applying.",
+      "slotCovered": "Skipped, hair hidden by headwear"
     },
     "market": {
       "title": "Market",
@@ -2321,7 +2322,15 @@
       "startOver": "Start over",
       "cancel": "Cancel",
       "worn": "{count, plural, one {Applied # scanned item} other {Applied # scanned items}}",
-      "skinMissing": "Skin tone {name} is not in the dresser yet."
+      "skinMissing": "Skin tone {name} is not in the dresser yet.",
+      "skippedCovered": "Your hair is hidden by headwear, so it was not guessed. Add a screenshot of the Appearance > Hairstyle tab.",
+      "skippedAppearance": "Hair, eyes and brows are only read from their Appearance tabs. Add a screenshot of each to include them.",
+      "outerLayer": "Worn over the top. The dresser wears one top at a time, so choose this or the shirt.",
+      "alternatives": "Other guesses",
+      "partialSet": "Only {found} of {total} pieces of this set are in the dresser.",
+      "pictureOther": "Screenshot {number} is not the Dress Up screen, so it was read less accurately.",
+      "pictureSkipped": "Screenshot {number} was skipped to keep scans short.",
+      "pictureFailed": "Screenshot {number} could not be read."
     },
     "title": "My Look",
     "pageTitle": "My Look: dress up your character in 3D",

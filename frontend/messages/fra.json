@@ -2229,7 +2229,15 @@
       "startOver": "Recommencer",
       "cancel": "Annuler",
       "worn": "{count, plural, one {# élément scanné appliqué} other {# éléments scannés appliqués}}",
-      "skinMissing": "Le teint {name} n'est pas encore dans l'habilleur."
+      "skinMissing": "Le teint {name} n'est pas encore dans l'habilleur.",
+      "skippedCovered": "Vos cheveux sont cachés par un couvre-chef, ils n'ont donc pas été devinés. Ajoutez une capture de l'onglet Apparence > Coiffure.",
+      "skippedAppearance": "Les cheveux, les yeux et les sourcils ne sont lus que depuis leurs onglets Apparence. Ajoutez une capture de chacun pour les inclure.",
+      "outerLayer": "Porté par-dessus le haut. L'habilleur ne porte qu'un haut à la fois : choisissez celui-ci ou la chemise.",
+      "alternatives": "Autres suggestions",
+      "partialSet": "Seulement {found} pièces sur {total} de cet ensemble sont dans l'habilleur.",
+      "pictureOther": "La capture {number} n'est pas l'écran Dress Up, elle a donc été lue moins précisément.",
+      "pictureSkipped": "La capture {number} a été ignorée pour garder des scans courts.",
+      "pictureFailed": "La capture {number} n'a pas pu être lue."
     }
   },
   "look": {

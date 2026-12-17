@@ -39,7 +39,7 @@ class StudioScanIn(BaseModel):
     locale: str = Field("eng", max_length=3)
 
 
-def charge(request: Request, principal: Principal | None) -> Actor:
+def charge(request: Request, principal: Principal | None) -> tuple[Actor, list[str]]:
     if principal is None:
         require_same_site_json(request)
         caller = client_address(request)
@@ -49,14 +49,17 @@ def charge(request: Request, principal: Principal | None) -> Actor:
         write_limiter.check(
             f"studio-scan-hour:{caller}", VISITOR_SCANS_PER_HOUR, window=HOUR_SECONDS
         )
-        return Actor(uuid.uuid4(), "visitor")
+        return Actor(uuid.uuid4(), "visitor"), [
+            f"studio-scan:{caller}",
+            f"studio-scan-hour:{caller}",
+        ]
     check_csrf(request, principal)
     actor = principal.actor
     write_limiter.check(f"blueprint-scan:{actor.user_id}", MEMBER_SCANS_PER_MINUTE)
     write_limiter.check(
         f"blueprint-scan-hour:{actor.user_id}", MEMBER_SCANS_PER_HOUR, window=HOUR_SECONDS
     )
-    return actor
+    return actor, [f"blueprint-scan:{actor.user_id}", f"blueprint-scan-hour:{actor.user_id}"]
 
 
 @router.post("/scan")
@@ -70,11 +73,10 @@ def scan(
         raise Forbidden("Scans are for people, not bots.")
     signed_in = principal is not None
     try:
-        actor = charge(request, principal)
+        actor, keys = charge(request, principal)
     except HTTPException as refused:
         if refused.status_code == 429:
-            scan_stats.record(db, "dresser", signed_in, "limited")
-            db.commit()
+            scan_stats.record_now(db, "dresser", signed_in, "limited")
         raise
     raws = [picture_bytes(picture) for picture in body.pictures]
     locale = body.locale if body.locale in LOCALES else "eng"
@@ -82,8 +84,9 @@ def scan(
     try:
         found = dress_up_scan.scan(db, actor, raws, locale)
     except dress_up_scan.ScanUnavailable as off:
-        scan_stats.record(db, "dresser", signed_in, "error")
-        db.commit()
+        for key in keys:
+            write_limiter.refund(key)
+        scan_stats.record_now(db, "dresser", signed_in, "error")
         raise HTTPException(503, "Scanning is not available right now.") from off
     event = scan_stats.record(
         db,
@@ -93,7 +96,7 @@ def scan(
         scan_stats.summarize(found),
         round((time.monotonic() - started) * 1000),
     )
-    return {**found, "id": str(event)}
+    return {**found, "id": str(event) if event else None}
 
 
 class ScanOutcomeIn(BaseModel):

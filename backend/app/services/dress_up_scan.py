@@ -43,7 +43,10 @@ CHARACTER_BOX = (0.35, 0.14, 0.69, 0.91)
 CHARACTER_SHIFT = 0.049
 HEADER_HEIGHT = 0.20
 PANEL_BOX = (0.70, 0.14, 1.0, 0.91)
-CORNER_MASK = (0.75, 0.93)
+BOTTOM_MASK = 0.92
+ORDINARY_BOTTOM_MASK = 0.88
+PICTURE_MIN = 16
+RETRY_STATUSES = (429, 502, 503, 504)
 
 ICON_TABS = ("sets", "dress", "top", "bottom", "socks", "shoes", "accessories", "appearance")
 APPEARANCE_TABS = {"hairstyle": "hair", "hair": "hair", "eyes": "eyes", "brows": "eyebrows"}
@@ -66,8 +69,14 @@ VISUAL_SLOTS: dict[str, tuple[str, ...]] = {
     "bottom": ("bottom",),
     "socks": ("socks",),
     "shoes": ("shoes",),
+    "outer": ("top",),
     "held": ("accessory", "bag"),
 }
+OUTER_WORDS = frozenset(
+    {"jacket", "coat", "cardigan", "hoodie", "blazer", "vest", "tailcoat", "parka", "puffer"}
+)
+ALTERNATIVES_MAX = 3
+APPEARANCE_SLOTS = ("hair", "eyes", "eyebrows")
 SHORTLIST = 14
 HOW_RANK = {"visual": 0, "icon": 1, "name": 2}
 VISUAL_TABS = ("sets", "dress", "top", "bottom", "socks", "shoes", "accessories")
@@ -81,6 +90,7 @@ CLOSE_MARGIN = 0.03
 CLOSE_MIN_LENGTH = 4
 NAME_MAX = 60
 UID_DIGITS = re.compile(r"\d{6,}")
+UID_WORD = re.compile(r"\buid\b", re.IGNORECASE)
 SKIN_NAME = re.compile(r"#\s*(\d{1,3})")
 HEX = re.compile(r"#[0-9a-fA-F]{6}")
 JSON_BLOCK = re.compile(r"\{.*\}", re.DOTALL)
@@ -102,21 +112,26 @@ HEADER_PROMPT = (
 DESCRIBE_PROMPT = (
     "This picture shows one chibi character from the game Petit Planet, front-facing, on a plain "
     "background. Describe what the character wears, slot by slot. Answer JSON only: "
-    '{"hat": null, "hair": {"type": "...", "colors": ["..."], "features": ["..."]}, "top": null, '
-    '"dress": null, "bottom": null, "socks": null, "shoes": null, "held": null}. '
-    'Use null for a slot that is empty or not visible. "dress" is a one-piece outfit or a full '
-    'suit. "held" is an object in the hand, on the back or another accessory. "type" is the '
-    'plain garment word (for example "beret", "shorts", "jacket", "boots"). "colors" are the main '
-    'colors in simple words. "features" are up to three distinctive details such as patterns, '
-    "ribbons, stars or animals. Do not guess hidden parts."
+    '{"hat": null, "hair": {"visible": true, "coveredBy": "", "type": "...", "colors": ["..."], '
+    '"features": ["..."]}, "top": null, "outer": null, "dress": null, "bottom": null, '
+    '"socks": null, "shoes": null, "held": null}. '
+    'Use null for a slot that is empty or not visible. "top" is the shirt or upper garment next '
+    'to the body. "outer" is a jacket, coat, cardigan, hoodie or vest worn over the top, also when '
+    'it hangs off the shoulders; use null when there is none. "dress" is a one-piece outfit or a '
+    'full suit. "held" is an object in the hand, on the back or another accessory. For "hair", '
+    'set "visible" to true only when most of the hairstyle can be seen, and put what hides it '
+    '(for example "hat" or "hood") in "coveredBy", or an empty string when nothing does. "type" '
+    'is the plain garment word (for example "beret", "shorts", "jacket", "boots"). "colors" are '
+    'the main colors in simple words. "features" are up to three distinctive details such as '
+    "patterns, ribbons, stars or animals. Do not guess hidden parts."
 )
 
 CHOOSE_PROMPT = (
     "This picture shows one chibi character from the game Petit Planet. For each slot below there "
-    "is a list of candidate pieces. Choose the one name from that slot's list that best matches "
-    "what the character wears in that slot, or null when none of them fits or the slot is empty. "
-    "Answer JSON only, with the slot names as keys and the chosen name copied exactly from the "
-    "list as values."
+    "is a list of candidate pieces. For each slot give the names from that slot's list that best "
+    f"match what the character wears in that slot, best first, at most {ALTERNATIVES_MAX}, or an "
+    "empty list when none of them fits or the slot is empty. Answer JSON only, with the slot names "
+    "as keys and lists of names copied exactly from the list as values."
 )
 
 COLOR_PROMPT = (
@@ -148,6 +163,7 @@ class Candidate:
 class Catalog:
     sets: list[Candidate]
     clothing: list[Candidate]
+    indexes: dict[str, dict[str, list[Candidate]]] = field(default_factory=dict)
 
 
 class Budget:
@@ -181,8 +197,12 @@ def open_picture(raw: bytes) -> Image.Image:
         if max(picture.size) > MAX_SIDE:
             raise Invalid("The picture is too large.")
         picture.load()
-    except (UnidentifiedImageError, OSError) as broken:
+    except (UnidentifiedImageError, OSError, ValueError, SyntaxError, EOFError) as broken:
         raise Invalid("That file is not a picture.") from broken
+    except Image.DecompressionBombError as bomb:
+        raise Invalid("The picture is too large.") from bomb
+    if min(picture.size) < PICTURE_MIN:
+        raise Invalid("The picture is too small.")
     return ImageOps.exif_transpose(picture).convert("RGB")
 
 
@@ -197,7 +217,7 @@ def character_box(width: int, height: int) -> tuple[int, int, int, int]:
 
 
 def header_box(width: int, height: int) -> tuple[int, int, int, int]:
-    return 0, 0, width, round(HEADER_HEIGHT * height)
+    return 0, 0, width, max(1, round(HEADER_HEIGHT * height))
 
 
 def panel_box(width: int, height: int) -> tuple[int, int, int, int]:
@@ -205,11 +225,10 @@ def panel_box(width: int, height: int) -> tuple[int, int, int, int]:
     return round(left * width), round(top * height), round(right * width), round(bottom * height)
 
 
-def mask_corner(picture: Image.Image) -> Image.Image:
+def mask_bottom(picture: Image.Image, start: float = BOTTOM_MASK) -> Image.Image:
     width, height = picture.size
     masked = picture.copy()
-    left, top = CORNER_MASK
-    masked.paste((128, 128, 128), (round(left * width), round(top * height), width, height))
+    masked.paste((128, 128, 128), (0, min(height - 1, round(start * height)), width, height))
     return masked
 
 
@@ -250,6 +269,10 @@ def ask_model(system: str, user: str, image_url: str, budget: Budget) -> str:
     }
     try:
         response = httpx.post(settings.ask_url, json=body, headers=headers, timeout=CALL_TIMEOUT)
+        if response.status_code in RETRY_STATUSES:
+            response = httpx.post(
+                settings.ask_url, json=body, headers=headers, timeout=CALL_TIMEOUT
+            )
         response.raise_for_status()
         content = response.json()["choices"][0]["message"]["content"]
     except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError) as wrong:
@@ -275,7 +298,7 @@ def clean_name(value: Any) -> str | None:
     text = unicodedata.normalize("NFKC", value).strip()
     if not text or len(text) > NAME_MAX:
         return None
-    if UID_DIGITS.search(text) or "uid" in text.casefold():
+    if UID_DIGITS.search(text) or UID_WORD.search(text):
         return None
     return text
 
@@ -379,10 +402,7 @@ def _close(
     return spelled[scored[0][1]], scored[0][0]
 
 
-def match_name(pool: list[Candidate], name: str) -> tuple[list[Candidate], bool] | None:
-    wanted = plain(name)
-    if not wanted:
-        return None
+def spelling_index(pool: list[Candidate]) -> dict[str, list[Candidate]]:
     spelled: dict[str, list[Candidate]] = {}
     for candidate in pool:
         for text in candidate.names.values():
@@ -390,8 +410,19 @@ def match_name(pool: list[Candidate], name: str) -> tuple[list[Candidate], bool]
                 found = spelled.setdefault(plain(text), [])
                 if candidate not in found:
                     found.append(candidate)
+    return spelled
+
+
+def match_name(
+    pool: list[Candidate], name: str, spelled: dict[str, list[Candidate]] | None = None
+) -> tuple[list[Candidate], bool] | None:
+    wanted = plain(name)
+    if not wanted:
+        return None
+    spelled = spelled if spelled is not None else spelling_index(pool)
     if wanted in spelled:
-        return spelled[wanted], True
+        exact = spelled[wanted]
+        return exact, len({candidate.category for candidate in exact}) == 1
     if len(wanted) < CLOSE_MIN_LENGTH:
         return None
     nearby = _close(wanted, spelled)
@@ -411,7 +442,11 @@ def label_of(candidate: Candidate, locale: str) -> str:
 
 
 def named_item(catalog: Catalog, tab: str, name: str, locale: str) -> dict[str, Any] | None:
-    found = match_name(pool_for(catalog, tab), name)
+    pool = pool_for(catalog, tab)
+    index = catalog.indexes.get(tab)
+    if index is None:
+        index = catalog.indexes[tab] = spelling_index(pool)
+    found = match_name(pool, name, index)
     if found is None:
         return None
     matches, sure = found
@@ -425,8 +460,15 @@ def named_item(catalog: Catalog, tab: str, name: str, locale: str) -> dict[str, 
         "sure": sure,
         "confidence": CONFIDENCE_NAME if sure else CONFIDENCE_NAME_CLOSE,
         "refs": [match.key for match in matches[:4]],
-        "setPieces": first.pieces if tab == "sets" else None,
+        "layer": "base",
+        "alternatives": [],
+        "setPieces": known_pieces(catalog, first.pieces) if tab == "sets" else None,
     }
+
+
+def known_pieces(catalog: Catalog, keys: list[str]) -> list[str]:
+    known = {piece.key for piece in catalog.clothing}
+    return [key for key in keys if key in known]
 
 
 def slot_of(tab: str, piece: Candidate) -> str:
@@ -466,6 +508,8 @@ def icon_item(
         "sure": True,
         "confidence": round(CONFIDENCE_ICON + (CONFIDENCE_ICON_MAX - CONFIDENCE_ICON) * margin, 2),
         "refs": [key],
+        "layer": "base",
+        "alternatives": [],
         "setPieces": None,
     }
 
@@ -496,6 +540,8 @@ def description_words(entry: Any) -> tuple[set[str], set[str]]:
 def shortlist(catalog: Catalog, slot: str, entry: Any, size: int = SHORTLIST) -> list[Candidate]:
     kind_words, other_words = description_words(entry)
     pool = [piece for piece in catalog.clothing if piece.category in VISUAL_SLOTS[slot]]
+    if slot == "outer":
+        pool = [piece for piece in pool if tokens(piece.names.get("eng", "")) & OUTER_WORDS]
     scored = []
     for piece in pool:
         in_name = tokens(piece.names.get("eng", ""))
@@ -513,61 +559,92 @@ def read_description(text: str) -> dict[str, dict[str, Any]]:
     return {slot: data[slot] for slot in VISUAL_SLOTS if isinstance(data.get(slot), dict)}
 
 
-def read_choices(text: str, lists: dict[str, list[Candidate]]) -> dict[str, Candidate]:
+def hair_hidden(entry: dict[str, Any]) -> bool:
+    cover = entry.get("coveredBy")
+    return entry.get("visible") is not True or (isinstance(cover, str) and bool(cover.strip()))
+
+
+def read_choices(text: str, lists: dict[str, list[Candidate]]) -> dict[str, list[Candidate]]:
     data = json_object(text)
-    chosen: dict[str, Candidate] = {}
+    chosen: dict[str, list[Candidate]] = {}
     for slot, candidates in lists.items():
-        name = data.get(slot)
-        if not isinstance(name, str):
-            continue
-        for candidate in candidates:
-            if plain(candidate.names.get("eng", "")) == plain(name):
-                chosen[slot] = candidate
-                break
+        names = data.get(slot)
+        names = [names] if isinstance(names, str) else names
+        ordered: list[Candidate] = []
+        for name in names if isinstance(names, list) else []:
+            if not isinstance(name, str):
+                continue
+            found = next(
+                (
+                    candidate
+                    for candidate in candidates
+                    if plain(candidate.names.get("eng", "")) == plain(name)
+                ),
+                None,
+            )
+            if found and found not in ordered:
+                ordered.append(found)
+        if ordered:
+            chosen[slot] = ordered[:ALTERNATIVES_MAX]
     return chosen
 
 
 def describe_slot(slot: str, entry: dict[str, Any]) -> str:
     kind = _text(entry.get("type"))
-    colors = [value for value in entry.get("colors", []) if isinstance(value, str)][:3]
+    listed = entry.get("colors")
+    colors = (
+        [value for value in listed if isinstance(value, str)][:3]
+        if isinstance(listed, list)
+        else []
+    )
     return " ".join([*colors, kind or slot]).strip()[:NAME_MAX]
 
 
 def visual_items(
     catalog: Catalog, character_url: str, locale: str, budget: Budget
-) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, str]]]:
     described = read_description(
         ask_model(DESCRIBE_PROMPT, "Describe the outfit.", character_url, budget)
     )
+    skipped: list[dict[str, str]] = []
+    if "hair" in described and hair_hidden(described["hair"]):
+        skipped.append({"slot": "hair", "reason": "covered"})
+        del described["hair"]
     lists = {slot: shortlist(catalog, slot, entry) for slot, entry in described.items()}
     lists = {slot: pieces for slot, pieces in lists.items() if pieces}
-    chosen: dict[str, Candidate] = {}
+    chosen: dict[str, list[Candidate]] = {}
     if lists:
         menu = "\n\n".join(
             f"{slot}:\n" + "\n".join(f"- {piece.names.get('eng', piece.key)}" for piece in pieces)
             for slot, pieces in lists.items()
         )
         chosen = read_choices(ask_model(CHOOSE_PROMPT, menu, character_url, budget), lists)
-    items = [
-        {
-            "how": "visual",
-            "tab": slot,
-            "slot": piece.category,
-            "name": describe_slot(slot, described[slot]),
-            "label": label_of(piece, locale),
-            "sure": False,
-            "confidence": CONFIDENCE_VISUAL,
-            "refs": [piece.key],
-            "setPieces": None,
-        }
-        for slot, piece in chosen.items()
-    ]
+    items = []
+    for slot, pieces in chosen.items():
+        piece = pieces[0]
+        items.append(
+            {
+                "how": "visual",
+                "tab": slot,
+                "slot": piece.category,
+                "layer": "outer" if slot == "outer" else "base",
+                "name": describe_slot(slot, described[slot]),
+                "label": label_of(piece, locale),
+                "sure": False,
+                "confidence": CONFIDENCE_VISUAL,
+                "refs": [piece.key],
+                "alternatives": [
+                    {"ref": other.key, "label": label_of(other, locale)} for other in pieces[1:]
+                ],
+                "setPieces": None,
+            }
+        )
     missing = [
         {"tab": slot, "name": describe_slot(slot, entry)}
         for slot, entry in described.items()
         if slot not in chosen
     ]
-    return items, missing
+    return items, missing, skipped
 
 
 @dataclass
@@ -579,10 +656,11 @@ class PictureResult:
     unmatched: list[dict[str, Any]] = field(default_factory=list)
     skin: int | None = None
     colors: list[dict[str, str]] = field(default_factory=list)
+    skipped: list[dict[str, str]] = field(default_factory=list)
 
 
 def read_picture(raw: bytes, catalog: Catalog, locale: str, budget: Budget) -> PictureResult:
-    picture = open_picture(raw)
+    picture = mask_bottom(open_picture(raw))
     width, height = picture.size
     header = read_header(
         ask_model(
@@ -622,11 +700,12 @@ def read_picture(raw: bytes, catalog: Catalog, locale: str, budget: Budget) -> P
         return result
     if tab in VISUAL_TABS and budget.visual_read():
         crop = picture.crop(character_box(width, height))
-        visual, missing = visual_items(
+        visual, missing, skipped = visual_items(
             catalog, encode(crop, CHARACTER_HEIGHT, "height"), locale, budget
         )
         result.items.extend(visual)
         result.unmatched.extend(missing)
+        result.skipped.extend(skipped)
     return result
 
 
@@ -635,7 +714,8 @@ def read_other(
 ) -> PictureResult:
     if not budget.visual_read() or not budget.call():
         return PictureResult("skipped")
-    masked = mask_corner(open_picture(raw))
+    masked = mask_bottom(open_picture(raw), ORDINARY_BOTTOM_MASK)
+    masked.thumbnail((FULL_WIDTH, FULL_WIDTH))
     out = io.BytesIO()
     masked.save(out, "JPEG", quality=QUALITY)
     found = blueprint_scan.scan(session, actor, out.getvalue(), locale, "outfit")
@@ -653,18 +733,43 @@ def read_other(
                 "sure": bool(piece["sure"]),
                 "confidence": CONFIDENCE_VISUAL,
                 "refs": [piece["ref"]],
+                "layer": "base",
+                "alternatives": [],
                 "setPieces": None,
             }
         )
-    result.unmatched = [{"tab": "", "name": name} for name in found["unmatched"]]
+    result.unmatched = [
+        {"tab": "", "name": clean}
+        for clean in (clean_name(name) for name in found["unmatched"])
+        if clean
+    ]
     return result
+
+
+def skipped_slots(
+    results: list[PictureResult], items: dict[str, dict[str, Any]]
+) -> list[dict[str, str]]:
+    read_visually = any(result.skipped for result in results) or any(
+        item["how"] == "visual" for item in items.values()
+    )
+    if not read_visually:
+        return []
+    covered = any(skip["slot"] == "hair" for result in results for skip in result.skipped)
+    skipped = []
+    for slot in APPEARANCE_SLOTS:
+        if items.get(slot):
+            continue
+        reason = "covered" if slot == "hair" and covered else "appearance"
+        skipped.append({"slot": slot, "reason": reason})
+    return skipped
 
 
 def merge(results: list[PictureResult]) -> dict[str, Any]:
     items: dict[str, dict[str, Any]] = {}
     for result in results:
         for item in result.items:
-            key = item["slot"] or item["refs"][0]
+            key = f"{item['slot']}:outer" if item["layer"] == "outer" else item["slot"]
+            key = key or item["refs"][0]
             old = items.get(key)
             if old is None or HOW_RANK[item["how"]] > HOW_RANK[old["how"]]:
                 items[key] = item
@@ -682,6 +787,7 @@ def merge(results: list[PictureResult]) -> dict[str, Any]:
         "pictures": [
             {"kind": result.kind, "tab": result.tab, "name": result.name} for result in results
         ],
+        "skipped": skipped_slots(results, items),
         "items": sorted(items.values(), key=lambda item: (item["slot"] != "sets", item["slot"])),
         "skin": skins[0] if skins else None,
         "colors": [{"target": target, "hex": hex_} for target, hex_ in colors.items()],
@@ -697,20 +803,28 @@ def scan(session: Session, actor: Actor, pictures: list[bytes], locale: str) -> 
     if not pictures or len(pictures) > PICTURES_MAX:
         raise Invalid(f"Send between 1 and {PICTURES_MAX} pictures.")
     catalog = load_catalog(session)
+    session.commit()
     budget = Budget()
     for raw in pictures:
         open_picture(raw)
 
     def one(raw: bytes) -> PictureResult:
-        return read_picture(raw, catalog, locale, budget)
+        try:
+            return read_picture(raw, catalog, locale, budget)
+        except ScanUnavailable:
+            return PictureResult("failed")
 
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
         results = list(pool.map(one, pictures))
     final: list[PictureResult] = []
     for raw, result in zip(pictures, results, strict=True):
-        final.append(
-            read_other(session, actor, raw, catalog, locale, budget)
-            if result.kind == "other"
-            else result
-        )
+        if result.kind != "other":
+            final.append(result)
+            continue
+        try:
+            final.append(read_other(session, actor, raw, catalog, locale, budget))
+        except ScanUnavailable:
+            final.append(PictureResult("failed"))
+    if all(result.kind == "failed" for result in final):
+        raise ScanUnavailable("every picture failed")
     return merge(final)

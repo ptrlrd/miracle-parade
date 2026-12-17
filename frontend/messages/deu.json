@@ -2229,7 +2229,15 @@
       "startOver": "Neu beginnen",
       "cancel": "Abbrechen",
       "worn": "{count, plural, one {# gescannter Eintrag angewendet} other {# gescannte Einträge angewendet}}",
-      "skinMissing": "Der Hautton {name} ist noch nicht im Ankleider."
+      "skinMissing": "Der Hautton {name} ist noch nicht im Ankleider.",
+      "skippedCovered": "Deine Haare sind von einer Kopfbedeckung verdeckt und wurden deshalb nicht geraten. Füge einen Screenshot des Reiters Aussehen > Frisur hinzu.",
+      "skippedAppearance": "Haare, Augen und Brauen werden nur von ihren Reitern unter Aussehen gelesen. Füge von jedem einen Screenshot hinzu.",
+      "outerLayer": "Über dem Oberteil getragen. Der Ankleider trägt nur ein Oberteil auf einmal, wähle also dieses oder das Hemd.",
+      "alternatives": "Andere Vorschläge",
+      "partialSet": "Nur {found} von {total} Teilen dieses Sets sind im Ankleider.",
+      "pictureOther": "Screenshot {number} ist nicht der Dress-Up-Bildschirm und wurde daher ungenauer gelesen.",
+      "pictureSkipped": "Screenshot {number} wurde übersprungen, damit Scans kurz bleiben.",
+      "pictureFailed": "Screenshot {number} konnte nicht gelesen werden."
     }
   },
   "look": {
