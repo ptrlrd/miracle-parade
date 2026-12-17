@@ -86,9 +86,6 @@
     "collectionShow": "Anzeigen",
     "collectionHide": "Ausblenden",
     "characterTitle": "Meine Figur",
-    "characterLead": "Wähle das Aussehen, das deine Figur zu deiner macht. Das Outfit-Studio und die Anprobe auf den Kleidungsseiten gehen davon aus.",
-    "characterStudio": "Outfit-Studio öffnen",
-    "characterReset": "Zurück zum Standardaussehen",
     "player": {
       "title": "Über dich im Spiel",
       "lead": "Jedes Feld ist freiwillig, und nur du siehst, was du hier einträgst. Dein Server und dein Sternencode werden für dich ausgefüllt, wenn du deinen Planeten auf dem Markt einträgst oder eine Freundeskarte anlegst.",
@@ -1338,8 +1335,7 @@
       "body": "Fragen, die du bei „Frag Trixie“ eingibst, werden zusammen mit der Antwort gespeichert, aber ohne etwas, das dich erkennbar macht, damit häufige Antworten für die nächste Person bereitstehen. Die meisten Antworten stammen direkt von den Seiten dieser Website oder aus gespeicherten früheren Antworten. Reicht das nicht, werden der Text deiner Frage und Auszüge aus den Seiten dieser Website an einen externen KI-Anbieter gesendet, der die Antwort schreibt. Name, Konto, Adresse oder andere persönliche Angaben werden dabei nicht mitgesendet. Bitte gib im Chat keine persönlichen Informationen ein. Jede Frage wird außerdem mit ihrer Antwort und einer zufälligen Kennung für den Chat bis zu ein Jahr aufbewahrt, ohne etwas, das dich erkennbar macht, damit wir sehen, was der Website fehlt. Du kannst eine Antwort melden; der Grund und die optionale Notiz werden ohne persönliche Angaben zusammen mit der Frage gespeichert, schreib also bitte keine persönlichen Daten in die Notiz."
     },
     "blueprints": {
-      "title": "MiniCorner",
-      "body": "Ein Bauplan, den du teilst, speichert, was du eintippst, und das Bild, das du hinzufügst, und ist öffentlich, bis du ihn löschst. Deine Likes und Meldungen werden mit deinem Konto gespeichert und niemandem gezeigt."
+      "title": "MiniCorner"
     },
     "overlay": {
       "title": "Das Overlay",
@@ -2164,8 +2160,7 @@
     "draft": {
       "discard": "Änderungen verwerfen",
       "apply": "Als meine Figur übernehmen",
-      "applyShort": "Übernehmen",
-      "applied": "Das ist jetzt deine Figur. Sie erscheint auf Set-Seiten und in deinem Konto."
+      "applyShort": "Übernehmen"
     },
     "save": {
       "button": "Look speichern",

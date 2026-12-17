@@ -12,6 +12,7 @@ import { messagesFor } from "@/i18n/messages";
 import { clientMessages } from "@/lib/client-messages";
 import { jsonLd, shareCardImages, shareImages, twitterCard } from "@/lib/seo";
 import { PlanetSync } from "@/app/components/account/PlanetSync";
+import { WearingSync } from "@/app/components/account/WearingSync";
 import { TrackPrompt } from "@/app/components/account/TrackPrompt";
 import { AskSite } from "@/app/components/shell/AskSite";
 import { KookooSky } from "@/app/components/shell/Kookoo";
@@ -104,6 +105,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
         <KookooSky />
         <NextIntlClientProvider locale={locale} messages={clientMessages(messages)} timeZone="UTC">
           <PlanetSync />
+          <WearingSync />
           {process.env.NODE_ENV === "production" && <AnalyticsTag />}
           <ConsentBar />
           <TrackPrompt />

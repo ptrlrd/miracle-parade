@@ -42,6 +42,7 @@ import { actionName, findAction, isMenuAction, resolveAction } from "@/lib/chara
 import { cn } from "@/lib/cn";
 import type { SavedLook } from "@/lib/saved-looks";
 import { studioUrl } from "@/lib/share-text";
+import { returnFromSearch, withReturn } from "@/lib/studio-return";
 import {
   baseOf,
   canApply,
@@ -57,6 +58,7 @@ import {
 import type { SetNames } from "@/lib/wardrobe";
 import { PieceDetails, SetDetails } from "./DetailsDialog";
 import { SaveLookDialog, SavedLooksDialog } from "./SaveLookDialog";
+import { StudioReturnBar } from "./StudioReturnBar";
 import { cardIconSource } from "./share-card";
 import { ShareDialog } from "./ShareDialog";
 import {
@@ -173,10 +175,13 @@ function StudioApp({
   const [voice] = useState(() => new StudioVoice());
   const [linkIssue] = useState(() => linkHasUnknownParts(manifest, window.location.search));
   const [packedLink] = useState(() => isPackedStudioLink(window.location.search));
+  const [returnTo] = useState(() => returnFromSearch(window.location.search));
+  const [applied, setApplied] = useState(false);
   const { announce, notify } = voice;
 
   const send = useCallback((event: StudioEvent) => {
     dirty.current = true;
+    setApplied(false);
     dispatch(event);
   }, []);
 
@@ -211,11 +216,11 @@ function StudioApp({
   useEffect(() => {
     if (!dirty.current) return;
     const url = new URL(window.location.href);
-    url.search = search;
+    url.search = withReturn(search, returnTo?.key);
     if (url.href === window.location.href) return;
     window.history.replaceState(window.history.state, "", url);
     window.dispatchEvent(new Event(WEAR_EVENT));
-  }, [search]);
+  }, [search, returnTo]);
 
 
   useEffect(() => {
@@ -254,10 +259,13 @@ function StudioApp({
     if (discard) dispatch({ type: "reset" });
     dirty.current = true;
     const url = new URL(window.location.href);
-    url.search = !discard && isDraft(manifest, state) ? fullSearch(manifest, state.look, null) : "";
+    url.search = withReturn(
+      !discard && isDraft(manifest, state) ? fullSearch(manifest, state.look, null) : "",
+      returnTo?.key,
+    );
     window.history.replaceState(window.history.state, "", url);
     voice.notify(t("badLink"), LONG_NOTICE);
-  }, [index, actions.status, linkIssue, badPose, packedLink, manifest, state, voice, t]);
+  }, [index, actions.status, linkIssue, badPose, packedLink, manifest, state, voice, t, returnTo]);
 
   const outfit = useMemo(() => resolveOutfit(manifest, state.look), [manifest, state.look]);
   const worn = useMemo(() => outfit.worn.map((entry) => entry.piece), [outfit]);
@@ -345,6 +353,7 @@ function StudioApp({
   const apply = () => {
     setCharacter(state.look);
     dispatch({ type: "applied" });
+    setApplied(true);
     notify(t("draft.applied"));
   };
   const loadSaved = (entry: SavedLook) => {
@@ -389,6 +398,7 @@ function StudioApp({
   return (
     <StudioContext.Provider value={value}>
       <div className="flex flex-col gap-3 max-lg:pb-20 lg:gap-4">
+        <StudioReturnBar target={returnTo} applied={applied} />
         <div className={STUDIO_GRID}>
           <div className={stageWrap}>
             <StudioToolbar

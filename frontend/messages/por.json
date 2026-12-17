@@ -86,9 +86,6 @@
     "collectionShow": "Mostrar",
     "collectionHide": "Ocultar",
     "characterTitle": "Meu personagem",
-    "characterLead": "Escolha o visual que deixa o personagem com a sua cara. O estúdio de roupas e o provador nas páginas de roupas partem dele.",
-    "characterStudio": "Abrir o estúdio de roupas",
-    "characterReset": "Voltar ao visual padrão",
     "player": {
       "title": "Sobre você no jogo",
       "lead": "Todos os campos são opcionais, e só você vê o que preencher aqui. Seu servidor e seu Código Estelar são preenchidos para você ao anunciar seu planeta no Mercado ou adicionar um cartão de amigo.",
@@ -1338,8 +1335,7 @@
       "body": "As perguntas digitadas em Pergunte à Trixie são guardadas junto com a resposta, sem nada que identifique quem perguntou, para que as respostas mais comuns fiquem prontas para a próxima pessoa. A maioria das respostas vem direto das páginas deste site ou de respostas já salvas. Quando isso não basta, o texto da sua pergunta e trechos das páginas deste site são enviados a um provedor de IA externo, que escreve a resposta. Nenhum nome, conta, endereço ou outro dado pessoal é enviado junto. Por favor, não digite informações pessoais no chat. Cada pergunta e sua resposta também ficam guardadas por até um ano com um identificador aleatório da conversa, sem nada que identifique você, para vermos o que falta no site. Você pode denunciar uma resposta; o motivo e a nota opcional ficam guardados com a pergunta, sem dados pessoais, então não escreva informações pessoais na nota."
     },
     "blueprints": {
-      "title": "Cantinho",
-      "body": "Um projeto que você compartilha guarda o que você digita e a imagem que você adiciona, e fica público até você excluí-lo. Suas curtidas e denúncias são salvas com sua conta e nunca são mostradas a ninguém."
+      "title": "Cantinho"
     },
     "overlay": {
       "title": "O overlay",
@@ -2164,8 +2160,7 @@
     "draft": {
       "discard": "Descartar alterações",
       "apply": "Usar como meu personagem",
-      "applyShort": "Aplicar",
-      "applied": "Este é seu personagem agora. Ele aparece nas páginas de conjuntos e na sua conta."
+      "applyShort": "Aplicar"
     },
     "save": {
       "button": "Salvar visual",
