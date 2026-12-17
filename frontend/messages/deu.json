@@ -171,7 +171,7 @@
     "home": "Startseite",
     "neighbors": "Nachbarn",
     "npcs": "NPCs",
-    "gallery": "Omni-Galerie",
+    "gallery": "Omnidex",
     "furniture": "Möbel",
     "furniture-sets": "Möbelsets",
     "clothing": "Kleidung",
@@ -204,7 +204,7 @@
       "community": "Community"
     },
     "tab": {
-      "gallery": "Galerie"
+      "gallery": "Omnidex"
     }
   },
   "kinds": {
@@ -249,6 +249,10 @@
     "fish": "Fisch",
     "bug": "Insekt",
     "critter": "Tier"
+  },
+  "omnidexType": {
+    "dish": "Gericht",
+    "ingredient": "Zutat"
   },
   "season": {
     "spring": "Frühling",
@@ -555,7 +559,6 @@
     "tileBlurb": {
       "neighbors": "Geschenke, Geburtstage",
       "npcs": "Basar, Geschichten",
-      "gallery": "Fische, Insekten, Feldfrüchte",
       "furniture": "Sets, Größen",
       "clothing": "Oberteile, Hüte, Schuhe",
       "recipes": "Materialien",
@@ -575,7 +578,8 @@
       "islets": "Lebewesen, Spezialitäten",
       "furniture-sets": "alle Teile eines Sets",
       "outfit-sets": "alle Teile eines Outfits",
-      "images": "Emojis, Sticker, alle Symbole"
+      "images": "Emojis, Sticker, alle Symbole",
+      "gallery": "Fische, Insekten, Feldfrüchte, Gerichte"
     },
     "neighborsAll": "Alle {count} Nachbarn",
     "npcsAll": "Alle {count} NPCs",
@@ -673,9 +677,7 @@
         "searchPlaceholder": "NPCs suchen"
       },
       "gallery": {
-        "noun": "Einträge",
-        "intro": "Alle Fische, Insekten, Tiere, Feldfrüchte und alles Sammelbare: wo und wann du es findest und für wie viel es sich verkauft.",
-        "searchPlaceholder": "Galerie durchsuchen"
+        "noun": "Einträge"
       },
       "furniture": {
         "noun": "Möbelstücke",
@@ -783,7 +785,8 @@
       "cost": "Kosten",
       "pieceCount": "Teile",
       "pieceList": "Teile des Sets",
-      "countsAs": "Zählt als"
+      "countsAs": "Zählt als",
+      "dishType": "Art des Gerichts"
     },
     "showMore": "Mehr anzeigen (noch {count})",
     "metaTitles": {

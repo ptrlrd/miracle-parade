@@ -171,7 +171,7 @@
     "home": "Início",
     "neighbors": "Vizinhos",
     "npcs": "NPCs",
-    "gallery": "Omnigaleria",
+    "gallery": "Omnidex",
     "furniture": "Móveis",
     "furniture-sets": "Conjuntos de móveis",
     "clothing": "Roupas",
@@ -204,7 +204,7 @@
       "community": "Comunidade"
     },
     "tab": {
-      "gallery": "Galeria"
+      "gallery": "Omnidex"
     }
   },
   "kinds": {
@@ -249,6 +249,10 @@
     "fish": "Peixe",
     "bug": "Inseto",
     "critter": "Animal"
+  },
+  "omnidexType": {
+    "dish": "Prato",
+    "ingredient": "Ingrediente"
   },
   "season": {
     "spring": "Primavera",
@@ -555,7 +559,6 @@
     "tileBlurb": {
       "neighbors": "presentes, aniversários",
       "npcs": "Bazar, histórias",
-      "gallery": "peixes, insetos, plantações",
       "furniture": "conjuntos, tamanhos",
       "clothing": "partes de cima, chapéus, sapatos",
       "recipes": "materiais",
@@ -575,7 +578,8 @@
       "islets": "criaturas, especialidades",
       "furniture-sets": "todas as peças de um conjunto",
       "outfit-sets": "todas as peças de um visual",
-      "images": "Emojis, figurinhas, todos os ícones"
+      "images": "Emojis, figurinhas, todos os ícones",
+      "gallery": "peixes, insetos, plantações, pratos"
     },
     "neighborsAll": "Todos os {count} vizinhos",
     "npcsAll": "Todos os {count} NPCs",
@@ -673,9 +677,7 @@
         "searchPlaceholder": "Buscar NPCs"
       },
       "gallery": {
-        "noun": "entradas",
-        "intro": "Todos os peixes, insetos, animais, plantações e itens de coleta: onde e quando encontrar cada um e por quanto se vende.",
-        "searchPlaceholder": "Buscar na galeria"
+        "noun": "entradas"
       },
       "furniture": {
         "noun": "móveis",
@@ -783,7 +785,8 @@
       "cost": "Custa",
       "pieceCount": "Peças",
       "pieceList": "Peças do conjunto",
-      "countsAs": "Conta como"
+      "countsAs": "Conta como",
+      "dishType": "Tipo de prato"
     },
     "showMore": "Mostrar mais (faltam {count})",
     "metaTitles": {

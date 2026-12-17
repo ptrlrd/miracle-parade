@@ -13,7 +13,7 @@ import type {
 import type { MarkGlyphName } from "@/app/components/ui";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import type { Messages } from "@/i18n/messages";
-import { entityHref, type RouteSegment } from "@/lib/entity-links";
+import { entityHref, isDish, type RouteSegment } from "@/lib/entity-links";
 import { ingredientClasses, typeWithClass } from "@/lib/creature-class";
 import { localize } from "@/lib/localize";
 import { artSource, type ArtSource } from "@/lib/placeholder-art";
@@ -43,7 +43,7 @@ import {
   type ClothingCategory,
   type Currency,
   type FurnitureCategory,
-  type GalleryEntity,
+  type OmnidexEntity,
   type HourRange,
   type Islet,
   type IsletType,
@@ -70,6 +70,7 @@ export type BrowseMessageKey =
   | `neighborRole.${NeighborRole}`
   | `bannerStatus.${BannerStatus}`
   | `critterCategory.${CritterCategory}`
+  | `omnidexType.${"dish" | "ingredient"}`
   | `kinds.${Entity["kind"]}`
   | "common.unknown"
   | "common.yes"
@@ -137,7 +138,7 @@ export const UNKNOWN = "unknown";
 export const SPENT_AT = "Where you spend it";
 const POOL_SPEND = /^That pool's/;
 
-const GALLERY_TYPES = [...CRITTER_CATEGORIES, "crop", "forage"] as const;
+const GALLERY_TYPES = [...CRITTER_CATEGORIES, "crop", "forage", "dish", "ingredient"] as const;
 type GalleryType = (typeof GALLERY_TYPES)[number];
 
 const NONE: BrowseValue = { type: "none" };
@@ -290,17 +291,28 @@ const npcs: DirectoryDef<Neighbor> = {
   keywords: () => [],
 };
 
-function galleryType(e: GalleryEntity): GalleryType {
-  return e.kind === "critter" ? e.category : e.kind;
+function galleryType(e: OmnidexEntity): GalleryType {
+  if (e.kind === "critter") return e.category;
+  if (e.kind === "recipe") return "dish";
+  if (e.kind === "item") return "ingredient";
+  return e.kind;
 }
 
 function galleryTypeLabel(type: GalleryType, ctx: BrowseContext): string {
-  return type === "crop" || type === "forage"
-    ? ctx.t(`kinds.${type}`)
-    : ctx.t(`critterCategory.${type}`);
+  if (type === "crop" || type === "forage") return ctx.t(`kinds.${type}`);
+  if (type === "dish" || type === "ingredient") return ctx.t(`omnidexType.${type}`);
+  return ctx.t(`critterCategory.${type}`);
 }
 
-function galleryClassOptions(ctx: BrowseContext, entities: readonly GalleryEntity[]): BrowseOption[] {
+const DISH_TYPE_LABEL = "Dish type";
+
+function dishTypeText(e: OmnidexEntity, locale: Locale): string | null {
+  if (e.kind !== "recipe") return null;
+  const row = e.extra?.find((detail) => detail.label.eng === DISH_TYPE_LABEL);
+  return (row && localize(row.value, locale)) || null;
+}
+
+function galleryClassOptions(ctx: BrowseContext, entities: readonly OmnidexEntity[]): BrowseOption[] {
   const named = new Map<string, string>();
   for (const e of entities) {
     for (const each of ingredientClasses(e)) {
@@ -313,25 +325,26 @@ function galleryClassOptions(ctx: BrowseContext, entities: readonly GalleryEntit
     .sort((a, b) => a.label.localeCompare(b.label, HTML_LANG[ctx.locale]));
 }
 
-function gallerySeasons(e: GalleryEntity): Season[] {
+function gallerySeasons(e: OmnidexEntity): Season[] {
   if (e.kind === "crop") return e.seasons;
   if (e.kind === "forage") return e.seasons ?? [...SEASONS];
+  if (e.kind !== "critter") return [];
   return unique(e.spawn.flatMap((rule) => rule.seasons ?? SEASONS));
 }
 
-function galleryWeather(e: GalleryEntity): Weather[] {
+function galleryWeather(e: OmnidexEntity): Weather[] {
   if (e.kind !== "critter") return [];
   return unique(e.spawn.flatMap((rule) => rule.weather ?? WEATHERS));
 }
 
-function galleryPlanetoids(e: GalleryEntity): EntityRef<"planetoid">[] {
+function galleryPlanetoids(e: OmnidexEntity): EntityRef<"planetoid">[] {
   const refs =
     e.kind === "critter" ? e.spawn.flatMap((rule) => rule.biomes) : e.kind === "forage" ? e.locations : [];
   const seen = new Set<string>();
   return refs.filter((ref) => (seen.has(ref.id) ? false : (seen.add(ref.id), true)));
 }
 
-export function galleryHours(e: GalleryEntity): HourRange[] | null {
+export function galleryHours(e: OmnidexEntity): HourRange[] | null {
   if (e.kind !== "critter" || e.spawn.length === 0) return null;
   if (e.spawn.some((rule) => !rule.hours?.length)) return null;
   const seen = new Set<string>();
@@ -343,7 +356,7 @@ export function galleryHours(e: GalleryEntity): HourRange[] | null {
     });
 }
 
-const gallery: DirectoryDef<GalleryEntity> = {
+const gallery: DirectoryDef<OmnidexEntity> = {
   segment: "gallery",
   primary: ["type", "season"],
   facets: [
@@ -393,7 +406,11 @@ const gallery: DirectoryDef<GalleryEntity> = {
     {
       key: "type",
       label: "type",
-      value: (e, ctx) => tags(typeWithClass(e, galleryTypeLabel(galleryType(e), ctx), ctx.locale)),
+      value: (e, ctx) => {
+        const label = galleryTypeLabel(galleryType(e), ctx);
+        const dish = dishTypeText(e, ctx.locale);
+        return tags(dish ?? typeWithClass(e, label, ctx.locale));
+      },
     },
     {
       key: "rarity",
@@ -403,7 +420,15 @@ const gallery: DirectoryDef<GalleryEntity> = {
         return { type: "rarity", value: e.rarity.value ?? 1 };
       },
     },
-    { key: "price", label: "sellPrice", value: (e, ctx) => priceField(e.sellPrice, ctx) },
+    { key: "price", label: "sellPrice", value: (e, ctx) => (e.kind === "recipe" ? NONE : priceField(e.sellPrice, ctx)) },
+    {
+      key: "dish",
+      label: "dishType",
+      value: (e, ctx) => {
+        const type = dishTypeText(e, ctx.locale);
+        return type ? tags(type) : NONE;
+      },
+    },
     {
       key: "seasons",
       label: "seasons",
@@ -443,7 +468,7 @@ const gallery: DirectoryDef<GalleryEntity> = {
     },
   ],
   sortValues: {
-    price: (e) => e.sellPrice.value,
+    price: (e) => (e.kind === "recipe" ? null : e.sellPrice.value),
     rarity: (e) => (e.kind === "critter" ? e.rarity.value : null),
   },
   sorts: [
@@ -452,10 +477,10 @@ const gallery: DirectoryDef<GalleryEntity> = {
     { key: "rarity-desc", label: "sortRarityHigh", field: "rarity", dir: "desc" },
     { key: "rarity-asc", label: "sortRarityLow", field: "rarity", dir: "asc" },
   ],
-  plate: [{ left: ["seasons"] }, { left: ["where", "growth"], right: "price" }],
+  plate: [{ left: ["seasons", "dish"] }, { left: ["where", "growth"], right: "price" }],
   preview: {
     tags: ["type"],
-    facts: ["price", "seasons", "hours", "weather", "where", "growth"],
+    facts: ["dish", "price", "seasons", "hours", "weather", "where", "growth"],
   },
   columns: [
     { field: "type", stack: true },
@@ -468,6 +493,7 @@ const gallery: DirectoryDef<GalleryEntity> = {
   hours: galleryHours,
   keywords: (e, ctx) => [
     galleryTypeLabel(galleryType(e), ctx),
+    dishTypeText(e, ctx.locale) ?? "",
     ...ingredientClasses(e).map((each) => localize(each.name, ctx.locale)),
   ],
 };
@@ -688,7 +714,7 @@ function recipeSet(recipe: Recipe, ctx: BrowseContext): string | null {
 }
 
 function recipeType(recipe: Recipe): "cooking" | "crafting" {
-  return /^recipe\.20\d{5}$/.test(recipe.id) ? "cooking" : "crafting";
+  return isDish(recipe) ? "cooking" : "crafting";
 }
 
 const recipes: DirectoryDef<Recipe> = {
@@ -1034,7 +1060,7 @@ const islets: DirectoryDef<Islet> = {
 
 export interface DirectoryEntities {
   neighbors: Neighbor;
-  gallery: GalleryEntity;
+  gallery: OmnidexEntity;
   furniture: Furniture;
   clothing: Clothing;
   recipes: Recipe;

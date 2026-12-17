@@ -6,6 +6,7 @@ import type {
   Furniture,
   FurnitureSet,
   Galaxy,
+  Entity,
   GalleryEntity,
   Islet,
   IsletType,
@@ -13,6 +14,8 @@ import type {
   ItemCategory,
   SpawnRule,
 } from "@/types/game-data";
+import { FIXTURES } from "@/fixtures";
+import { BROWSE_KINDS, listedIn } from "./entity-links";
 import {
   buildBrowseData,
   DIRECTORIES,
@@ -20,6 +23,7 @@ import {
   furnitureTypeValue,
   galleryHours,
   type BrowseContext,
+  type DirectoryDef,
 } from "./browse-config";
 
 function critter(spawn: Partial<SpawnRule>[]): GalleryEntity {
@@ -303,5 +307,44 @@ describe("furniture types", () => {
       { value: "crafting-tables", label: "Crafting Tables" },
       { value: "paths-bridges", label: "Wege & Brücken" },
     ]);
+  });
+});
+
+describe("Omnidex list", () => {
+  const ctx: BrowseContext = { locale: "eng", t: (key) => key, get: () => undefined, all: [] };
+  const listed = BROWSE_KINDS.gallery.flatMap((kind) =>
+    (FIXTURES[kind] as Entity[]).filter((entity) => listedIn("gallery", entity)),
+  );
+  const { config, items } = buildBrowseData(DIRECTORIES.gallery as DirectoryDef<Entity>, listed, ctx);
+
+  it("lists dishes next to creatures, crops and forage but not crafting recipes", () => {
+    const kinds = new Set(items.map((item) => item.kind));
+    expect(kinds).toEqual(new Set(["critter", "crop", "forage", "recipe"]));
+    const dishes = items.filter((item) => item.kind === "recipe");
+    expect(dishes.length).toBeGreaterThan(0);
+    expect(dishes.every((item) => item.href.startsWith("/recipes/"))).toBe(true);
+    expect(items.some((item) => item.name.endsWith("Recipe"))).toBe(false);
+  });
+
+  it("offers dishes as a type and filters on it", () => {
+    const type = config.facets.find((facet) => facet.key === "type");
+    expect(type?.options.map((option) => option.value)).toContain("dish");
+    const state = { ...defaultState(config), facets: { type: ["dish"] } };
+    const shown = applyState(items, state, config).items;
+    expect(shown.length).toBeGreaterThan(0);
+    expect(shown.every((item) => item.kind === "recipe")).toBe(true);
+  });
+
+  it("finds a dish by its dish type", () => {
+    const state = { ...defaultState(config), q: "main dish" };
+    expect(applyState(items, state, config).items.map((item) => item.slug)).toContain("seared-sunfish");
+  });
+
+  it("lists only items that count as an ingredient", () => {
+    const item = { kind: "item", id: "item.a", countsAs: [{ key: "x" }] };
+    expect(listedIn("gallery", item)).toBe(true);
+    expect(listedIn("gallery", { kind: "item", id: "item.b", countsAs: [] })).toBe(false);
+    expect(listedIn("gallery", { kind: "recipe", id: "recipe.furniture-card" })).toBe(false);
+    expect(listedIn("recipes", { kind: "recipe", id: "recipe.furniture-card" })).toBe(true);
   });
 });

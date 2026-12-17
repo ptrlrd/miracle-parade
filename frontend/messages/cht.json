@@ -171,7 +171,7 @@
     "home": "首頁",
     "neighbors": "友鄰",
     "npcs": "NPC",
-    "gallery": "萬象館",
+    "gallery": "Omnidex",
     "furniture": "家具",
     "furniture-sets": "家具套組",
     "clothing": "服裝",
@@ -204,7 +204,7 @@
       "community": "社群"
     },
     "tab": {
-      "gallery": "萬象館"
+      "gallery": "Omnidex"
     }
   },
   "kinds": {
@@ -249,6 +249,10 @@
     "fish": "魚",
     "bug": "昆蟲",
     "critter": "動物"
+  },
+  "omnidexType": {
+    "dish": "料理",
+    "ingredient": "食材"
   },
   "season": {
     "spring": "春季",
@@ -555,7 +559,6 @@
     "tileBlurb": {
       "neighbors": "禮物、生日",
       "npcs": "集市、故事",
-      "gallery": "魚、昆蟲、作物",
       "furniture": "套組、尺寸",
       "clothing": "上身、帽子、鞋子",
       "recipes": "素材",
@@ -575,7 +578,8 @@
       "islets": "生物、特產",
       "furniture-sets": "套組裡的每一件家具",
       "outfit-sets": "套組裡的每一件服裝",
-      "images": "表情、貼圖和所有圖示"
+      "images": "表情、貼圖和所有圖示",
+      "gallery": "魚、昆蟲、作物、料理"
     },
     "neighborsAll": "全部 {count} 位友鄰",
     "npcsAll": "全部 {count} 位NPC",
@@ -673,9 +677,7 @@
         "searchPlaceholder": "搜尋NPC"
       },
       "gallery": {
-        "noun": "筆條目",
-        "intro": "所有的魚、昆蟲、動物、作物和採摘素材：在哪裡、什麼時候找得到，以及售價多少。",
-        "searchPlaceholder": "搜尋圖鑑"
+        "noun": "筆條目"
       },
       "furniture": {
         "noun": "件家具",
@@ -783,7 +785,8 @@
       "cost": "消耗",
       "pieceCount": "件數",
       "pieceList": "套組內容",
-      "countsAs": "食材類別"
+      "countsAs": "食材類別",
+      "dishType": "料理類型"
     },
     "showMore": "顯示更多（還有 {count} 個）",
     "metaTitles": {

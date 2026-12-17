@@ -6,6 +6,13 @@
       {
         "date": "2026-12-17",
         "title": {
+          "eng": "The Omni Gallery is now the Omnidex, and it lists every cooked dish next to the fish, bugs, crops and forage; pick Dish to browse them"
+        },
+        "href": "/gallery"
+      },
+      {
+        "date": "2026-12-17",
+        "title": {
           "eng": "Your avatar now lives in the Outfit studio: change it there from your account, your profile or a set page, and your public MiniCorner profile shows the same hair, eyes, colors and clothes"
         },
         "href": "/tools/outfit-studio"

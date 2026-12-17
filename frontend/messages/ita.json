@@ -171,7 +171,7 @@
     "home": "Home",
     "neighbors": "Vicini",
     "npcs": "PNG",
-    "gallery": "Omnigalleria",
+    "gallery": "Omnidex",
     "furniture": "Arredamento",
     "furniture-sets": "Set arredamento",
     "clothing": "Abbigliamento",
@@ -204,7 +204,7 @@
       "community": "Community"
     },
     "tab": {
-      "gallery": "Galleria"
+      "gallery": "Omnidex"
     }
   },
   "kinds": {
@@ -249,6 +249,10 @@
     "fish": "Pesce",
     "bug": "Insetto",
     "critter": "Animale"
+  },
+  "omnidexType": {
+    "dish": "Piatto",
+    "ingredient": "Ingrediente"
   },
   "season": {
     "spring": "Primavera",
@@ -555,7 +559,6 @@
     "tileBlurb": {
       "neighbors": "regali, compleanni",
       "npcs": "Bazar, storie",
-      "gallery": "pesci, insetti, colture",
       "furniture": "set, dimensioni",
       "clothing": "maglie, cappelli, scarpe",
       "recipes": "materiali",
@@ -575,7 +578,8 @@
       "islets": "creature, specialità",
       "furniture-sets": "tutti i pezzi di un set",
       "outfit-sets": "tutti i pezzi di un completo",
-      "images": "Emoji, sticker, tutte le icone"
+      "images": "Emoji, sticker, tutte le icone",
+      "gallery": "pesci, insetti, colture, piatti"
     },
     "neighborsAll": "Tutti i {count} vicini",
     "npcsAll": "Tutti i {count} PNG",
@@ -673,9 +677,7 @@
         "searchPlaceholder": "Cerca PNG"
       },
       "gallery": {
-        "noun": "voci",
-        "intro": "Tutti i pesci, gli insetti, gli animali, le colture e i materiali raccoglibili: dove e quando trovarli e a quanto si vendono.",
-        "searchPlaceholder": "Cerca in galleria"
+        "noun": "voci"
       },
       "furniture": {
         "noun": "elementi",
@@ -783,7 +785,8 @@
       "cost": "Costo",
       "pieceCount": "Pezzi",
       "pieceList": "Pezzi del set",
-      "countsAs": "Conta come"
+      "countsAs": "Conta come",
+      "dishType": "Tipo di piatto"
     },
     "showMore": "Mostra altri ({count} rimasti)",
     "metaTitles": {

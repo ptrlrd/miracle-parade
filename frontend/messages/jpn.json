@@ -417,7 +417,7 @@
     "tools": "ツール",
     "search": "検索",
     "language": "言語",
-    "gallery": "オムニ図鑑",
+    "gallery": "Omnidex",
     "starsea": "星の海",
     "currencies": "通貨",
     "islets": "スターランド",
@@ -437,7 +437,7 @@
       "community": "コミュニティ"
     },
     "tab": {
-      "gallery": "図鑑"
+      "gallery": "Omnidex"
     }
   },
   "common": {
@@ -581,6 +581,10 @@
     "bug": "虫",
     "critter": "動物"
   },
+  "omnidexType": {
+    "dish": "料理",
+    "ingredient": "材料"
+  },
   "season": {
     "spring": "春",
     "summer": "夏",
@@ -632,7 +636,6 @@
     "tileBlurb": {
       "neighbors": "贈り物、誕生日",
       "npcs": "バザール、ストーリー",
-      "gallery": "魚、虫、作物",
       "furniture": "シリーズ、サイズ",
       "clothing": "トップス、ぼうし、くつ",
       "recipes": "素材",
@@ -652,7 +655,8 @@
       "islets": "生き物、特産品",
       "furniture-sets": "セットの家具一覧",
       "outfit-sets": "セットの衣装一覧",
-      "images": "絵文字、スタンプ、全アイコン"
+      "images": "絵文字、スタンプ、全アイコン",
+      "gallery": "魚、虫、作物、料理"
     },
     "neighborsAll": "ご近所さん全{count}人",
     "npcsAll": "NPC全{count}人",
@@ -742,9 +746,7 @@
         "searchPlaceholder": "NPCを検索"
       },
       "gallery": {
-        "noun": "図鑑",
-        "intro": "魚、虫、動物、作物、採集物のすべて。出現する場所と時期、売値がわかります。",
-        "searchPlaceholder": "図鑑を検索"
+        "noun": "図鑑"
       },
       "furniture": {
         "noun": "家具",
@@ -852,7 +854,8 @@
       "cost": "必要なもの",
       "pieceCount": "点数",
       "pieceList": "セットの内容",
-      "countsAs": "食材の分類"
+      "countsAs": "食材の分類",
+      "dishType": "料理の種類"
     },
     "sortedAscending": "昇順で並び替え中",
     "sortedDescending": "降順で並び替え中",
