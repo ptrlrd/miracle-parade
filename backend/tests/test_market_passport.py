@@ -95,7 +95,7 @@ def test_an_anonymous_listing_has_no_uid_or_friends(anon, db, stocked, neighbors
     assert body["uid"] is None and body["friends"] == [] and body["favorite"] is None
 
 
-def test_friends_come_from_the_profile_then_the_favorite(login, anon, db, stocked, neighbors):  # noqa: F811
+def test_first_best_friend_is_the_portrait_not_the_favorite(login, anon, db, stocked, neighbors):  # noqa: F811
     open_market(db)
     member = login("member")
     set_player(member, neighbor="neighbor.yuzu")
@@ -125,7 +125,7 @@ def test_friends_come_from_the_profile_then_the_favorite(login, anon, db, stocke
         "neighbor.rebella",
         "neighbor.medowlyn",
     ]
-    assert body["favorite"]["id"] == "neighbor.yuzu"
+    assert body["favorite"]["id"] == "neighbor.heyu"
 
 
 def test_without_neighbors_the_block_is_empty(login, anon, db, stocked, neighbors):  # noqa: F811

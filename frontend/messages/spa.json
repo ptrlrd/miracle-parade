@@ -99,8 +99,6 @@
       "serverNone": "Sin definir",
       "starCode": "Código estelar",
       "starCodeHint": "De 4 a 24 letras, dígitos o guiones.",
-      "neighbor": "Vecino favorito",
-      "neighborNone": "Ninguno",
       "save": "Guardar",
       "saved": "Guardado."
     },

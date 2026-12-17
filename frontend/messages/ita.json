@@ -99,8 +99,6 @@
       "serverNone": "Non impostato",
       "starCode": "Codice stellare",
       "starCodeHint": "Da 4 a 24 lettere, cifre o trattini.",
-      "neighbor": "Vicino preferito",
-      "neighborNone": "Nessuno",
       "save": "Salva",
       "saved": "Salvato."
     },

@@ -99,8 +99,6 @@
       "serverNone": "未设置",
       "starCode": "星空码",
       "starCodeHint": "4 到 24 个字母、数字或连字符。",
-      "neighbor": "最喜欢的友邻",
-      "neighborNone": "无",
       "save": "保存",
       "saved": "已保存。"
     },

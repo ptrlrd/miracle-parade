@@ -204,8 +204,6 @@
       "serverNone": "Not set",
       "starCode": "Star Code",
       "starCodeHint": "Starts with USA, EUR, ASIA or THM, then 6 to 10 letters or digits, like USA-1234567908.",
-      "neighbor": "Portrait neighbor (big picture on your passport)",
-      "neighborNone": "None",
       "save": "Save",
       "saved": "Saved."
     },
@@ -3271,7 +3269,7 @@
         "change": "Change photo",
         "remove": "Remove photo",
         "alt": "Your passport photo",
-        "none": "Without a photo your passport shows your favorite neighbor, or stays simple if you have not picked one.",
+        "none": "Without a photo your passport shows your first best friend, or stays simple if you have not picked any.",
         "removeFailed": "Could not remove the photo.",
         "removed": "Photo removed"
       },
@@ -3302,13 +3300,13 @@
       },
       "passport": {
         "title": "Your passport",
-        "lead": "Your Planet Passport is made from the details above: your player name, Star Code and favorite neighbor, plus an optional photo of your 3D character. It updates when you edit them, and it shows your prices while you have a listing on the Market.",
+        "lead": "Your Planet Passport is made from the details above: your player name, Star Code and best friends (the first one is the big picture), plus an optional photo of your 3D character. It updates when you edit them, and it shows your prices while you have a listing on the Market.",
         "market": "Post on the Market",
         "friends": {
-          "title": "Best friends (up to 3 neighbors)",
-          "hint": "These are the small portraits in the Best friends row. They are the same Closest Neighbors as on your MiniCorner profile, so changing them here changes them there.",
+          "title": "Best friends",
+          "hint": "Pick up to 3 neighbors. The first one is the big picture on your passport when you have no 3D photo. To change the first, remove it and the next one moves up. These are the same Closest Neighbors as on your MiniCorner profile, and they save as soon as you change them.",
           "find": "Find a best friend",
-          "needName": "Save your in-game name in the form above to pick best friends. Your MiniCorner profile is made from it.",
+          "needName": "Save your in-game name first to pick best friends. Your MiniCorner profile is made from it.",
           "saving": "Saving...",
           "failed": "Could not save your best friends. Try again."
         }

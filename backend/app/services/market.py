@@ -790,7 +790,7 @@ def _passport_owner(session: Session, user: User | None) -> PassportOwner:
     keys = [*(creator.neighbors if creator else [])][: PASSPORT_FRIENDS * 2]
     friends = _neighbor_cards(session, keys)[:PASSPORT_FRIENDS]
     chosen = _neighbor_cards(session, [favorite_key])[0:1] if favorite_key else []
-    portrait = chosen[0] if chosen else (friends[0] if friends else None)
+    portrait = friends[0] if friends else (chosen[0] if chosen else None)
     photo = photo_url(user)
     if not photo and portrait is None:
         return PassportOwner(**identity)

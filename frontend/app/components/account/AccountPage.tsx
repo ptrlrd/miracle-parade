@@ -83,7 +83,7 @@ function Profile({
       <p className="mb-6 max-w-[44rem] rounded-ctl bg-note px-3.5 py-2.5 text-small font-bold">
         {t("savedAccount")}
       </p>
-      <PlayerForm neighbors={neighbors} />
+      <PlayerForm />
       <PassportPanel />
       <div id="planet" className="mt-8 scroll-mt-24 border-t-4 border-dotted border-line pt-7">
         <MyPlanetPanel neighbors={neighbors} planets={planets} />

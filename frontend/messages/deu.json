@@ -99,8 +99,6 @@
       "serverNone": "Nicht festgelegt",
       "starCode": "Sternencode",
       "starCodeHint": "4 bis 24 Buchstaben, Ziffern oder Bindestriche.",
-      "neighbor": "Lieblingsnachbar",
-      "neighborNone": "Keiner",
       "save": "Speichern",
       "saved": "Gespeichert."
     },

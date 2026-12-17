@@ -203,8 +203,6 @@
       "serverNone": "未設定",
       "starCode": "星空コード",
       "starCodeHint": "英数字とハイフンで4～24文字。",
-      "neighbor": "お気に入りのご近所さん",
-      "neighborNone": "なし",
       "save": "保存",
       "saved": "保存しました。"
     },

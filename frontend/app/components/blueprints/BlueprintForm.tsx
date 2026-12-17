@@ -495,11 +495,13 @@ export function PieceSearch({
   invalid,
   kinds = PIECE_KINDS,
   label,
+  disabled = false,
 }: {
   onAdd: (ref: string) => void;
   invalid: boolean;
   kinds?: readonly string[];
   label?: string;
+  disabled?: boolean;
 }) {
   const t = useTranslations("blueprints");
   const trade = useTranslations("tradeBoard");
@@ -536,6 +538,10 @@ export function PieceSearch({
           type="search"
           value={search}
           onChange={(event) => setSearch(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key === "Enter") event.preventDefault();
+          }}
+          disabled={disabled}
           placeholder={records("creaturePlaceholder")}
           autoComplete="off"
           spellCheck={false}
@@ -549,6 +555,7 @@ export function PieceSearch({
           <li key={entry.id}>
             <button
               type="button"
+              disabled={disabled}
               onClick={() => {
                 onAdd(entry.id);
                 setSearch("");
