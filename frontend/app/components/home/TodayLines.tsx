@@ -91,7 +91,7 @@ export function ResetLine() {
   const resetHour = useResetHour();
   return (
     <TodayLine
-      href="/calendar#coming-up"
+      href="/event-center#coming-up"
       mark={<DrawnMark name="hourglass" />}
       label={hs("resetTitle")}
       value={
@@ -126,7 +126,7 @@ export function BirthdayLine({ neighbors }: { neighbors: TodayNeighbor[] }) {
             });
   return (
     <TodayLine
-      href={next ? entityHref({ kind: "neighbor", slug: next.neighbor.slug }) : "/calendar"}
+      href={next ? entityHref({ kind: "neighbor", slug: next.neighbor.slug }) : "/event-center"}
       mark={
         next ? (
           <IconTile entity={next.neighbor.art} size="md" className="size-11" />

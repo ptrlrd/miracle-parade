@@ -305,7 +305,7 @@ async function Detail({ params }: Props) {
             blueprint.look ? (
               <>
                 <Link
-                  href={`/tools/outfit-studio?l=${blueprint.look}`}
+                  href={`/tools/my-look?l=${blueprint.look}`}
                   rel="nofollow"
                   prefetch={false}
                   className={cn(buttonClasses(), "min-h-11 self-start")}

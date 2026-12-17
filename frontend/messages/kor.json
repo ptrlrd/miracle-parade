@@ -33,7 +33,7 @@
     "showFewer": "간략히 보기",
     "birthdayToday": "오늘",
     "nextBirthday": "다음",
-    "pageTitle": "쁘띠플래닛 캘린더: 이벤트, 생일, 계절, 카운트다운"
+    "pageTitle": "쁘띠플래닛 Event Center: 이벤트, 생일, 계절, 카운트다운"
   },
   "planet": {
     "setMine": "여기가 내 플래닛이에요",
@@ -167,11 +167,11 @@
   },
   "nav": {
     "news": "소식",
-    "calendar": "캘린더",
+    "calendar": "Event Center",
     "home": "홈",
     "neighbors": "이웃",
     "npcs": "NPC",
-    "gallery": "Omnidex",
+    "omnidex": "Omnidex",
     "furniture": "가구",
     "furniture-sets": "가구 세트",
     "clothing": "의상",
@@ -188,7 +188,7 @@
     "systems": "시스템",
     "data": "데이터",
     "images": "이미지",
-    "guides": "가이드",
+    "guides": "Life Guide",
     "tools": "도구",
     "changelog": "변경 기록",
     "search": "검색",
@@ -204,7 +204,7 @@
       "community": "커뮤니티"
     },
     "tab": {
-      "gallery": "Omnidex"
+      "omnidex": "Omnidex"
     }
   },
   "kinds": {
@@ -578,7 +578,7 @@
       "furniture-sets": "세트의 모든 가구",
       "outfit-sets": "세트의 모든 의상",
       "images": "이모지, 스티커, 모든 아이콘",
-      "gallery": "물고기, 곤충, 작물, 요리"
+      "omnidex": "물고기, 곤충, 작물, 요리"
     },
     "neighborsAll": "이웃 {count}명 모두 보기",
     "npcsAll": "NPC {count}명 모두",
@@ -675,7 +675,7 @@
         "intro": "은하 바자회의 진행자와 상인, 이웃 스토리에서 만나는 캐릭터들: 어떤 인물인지, 어디서 만날 수 있는지 정리했어요.",
         "searchPlaceholder": "NPC 검색"
       },
-      "gallery": {
+      "omnidex": {
         "noun": "항목"
       },
       "furniture": {
@@ -952,7 +952,7 @@
     "view3d": "3D로 보기",
     "viewPicture": "사진으로 돌아가기",
     "tryOn": "입어 보기",
-    "openStudio": "의상 스튜디오에서 열기",
+    "openStudio": "My Look에서 열기",
     "countsAs": "식재료 분류",
     "taste": "맛",
     "tastes": {
@@ -1199,7 +1199,7 @@
       "descriptionField": "요약",
       "descriptionHelp": "가이드가 다루는 내용을 한두 문장으로 적어 주세요. 목록과 검색 결과에 표시됩니다.",
       "notesField": "본문",
-      "notesHelp": "Markdown으로 작성합니다: 줄을 ##로 시작하면 섹션 제목, -로 시작하면 목록 항목이 되고, **굵게** 표시할 수 있으며, [단어](/gallery/some-entry)로 위키 페이지에 링크할 수 있습니다. 섹션은 목차가 됩니다.",
+      "notesHelp": "Markdown으로 작성합니다: 줄을 ##로 시작하면 섹션 제목, -로 시작하면 목록 항목이 되고, **굵게** 표시할 수 있으며, [단어](/omnidex/some-entry)로 위키 페이지에 링크할 수 있습니다. 섹션은 목차가 됩니다.",
       "detailsTitle": "상세 정보",
       "preview": "미리보기",
       "sent": "가이드를 검토 요청했습니다. 편집자가 승인하면 사이트에 표시됩니다.",
@@ -1305,7 +1305,7 @@
       "body": "Miracle Parade Discord 서버에서 관리자에게 요청하면 계정을 삭제해 드립니다."
     },
     "friendCard": {
-      "title": "친구 게시판",
+      "title": "Yoohoo",
       "body": "친구 카드에는 직접 입력한 내용이 저장되며, 만료되거나 삭제할 때까지 공개됩니다."
     },
     "codeBoard": {
@@ -1361,7 +1361,7 @@
         "body": "상점, 업적, 크기 등 정렬하고 검색할 수 있는 목록입니다."
       },
       "guides": {
-        "title": "가이드",
+        "title": "Life Guide",
         "body": "플레이어가 쓴, 입문부터 세세한 요령까지 다루는 글입니다."
       },
       "dailies": {
@@ -1369,7 +1369,7 @@
         "body": "일일 초기화 때 저절로 비워지는 체크리스트입니다."
       },
       "calendar": {
-        "title": "캘린더",
+        "title": "Event Center",
         "body": "이벤트, 카운트다운, 생일, 계절, 시장 기간."
       },
       "news": {
@@ -1579,7 +1579,7 @@
         "body": "이웃마다 아주 좋아하는 것, 좋아하는 것, 싫어하는 것."
       },
       "calendar": {
-        "title": "캘린더",
+        "title": "Event Center",
         "body": "이벤트, 카운트다운, 생일, 계절, 시장 기간."
       },
       "data": {
@@ -1604,7 +1604,7 @@
         "label": "인터랙티브 지도"
       },
       "studio": {
-        "title": "의상 스튜디오",
+        "title": "My Look",
         "body": "의상과 의상 세트 전체를 3D로 입어 보세요."
       },
       "catch": {
@@ -1632,7 +1632,7 @@
         "body": "가구, 세트 전체 또는 요리를 고르면 필요한 재료를 하나의 목록으로 보여 줍니다."
       },
       "friends": {
-        "title": "친구 게시판",
+        "title": "Yoohoo",
         "body": "별하늘 코드를 공유하고 같은 서버에서 친구로 추가할 플레이어를 찾아보세요."
       },
       "codeBoard": {
@@ -1741,7 +1741,7 @@
       "appearance": {
         "name": "외모",
         "blurb": "의상, 헤어스타일, 머리 염색.",
-        "body": "옷장에서는 의상이 이름 붙은 세트로 묶여 있고, 일부 세트에는 헤어스타일과 눈 스타일이 함께 들어 있습니다. 마법 헤어숍에서는 꽃 한 쌍을 염색약으로 교환합니다. 꽃으로는 기본 색을, 매직 헤어 버블로는 포인트 색을 염색합니다. 의상 스튜디오에서는 의상과 의상 세트 전체를 3D로 입어 볼 수 있습니다."
+        "body": "옷장에서는 의상이 이름 붙은 세트로 묶여 있고, 일부 세트에는 헤어스타일과 눈 스타일이 함께 들어 있습니다. 마법 헤어숍에서는 꽃 한 쌍을 염색약으로 교환합니다. 꽃으로는 기본 색을, 매직 헤어 버블로는 포인트 색을 염색합니다. My Look에서는 의상과 의상 세트 전체를 3D로 입어 볼 수 있습니다."
       },
       "starsea-voyage": {
         "name": "별바다 여행",
@@ -1989,8 +1989,8 @@
     "piecesMissing": "{count, plural, one {#개를 불러오지 못했습니다} other {#개를 불러오지 못했습니다}}"
   },
   "studio": {
-    "title": "의상 스튜디오",
-    "pageTitle": "의상 스튜디오: 내 캐릭터를 3D로 꾸미기",
+    "title": "My Look",
+    "pageTitle": "My Look: 내 캐릭터를 3D로 꾸미기",
     "lead": "위키에 있는 모든 의상 세트와 의상으로 캐릭터를 3D로 꾸미고, 포즈를 정한 다음 모습을 저장하거나 이미지로 공유해 보세요.",
     "stageLabel": "선택한 의상을 입은 내 캐릭터",
     "none": "없음",
@@ -2203,8 +2203,8 @@
       "copyLink": "링크 복사",
       "apps": "앱으로 공유",
       "postLabel": "게시물 미리보기",
-      "post": "Miracle Parade 의상 스튜디오에서 만든 내 “{name}” 코디({count, plural, other {#벌}})를 구경해 보세요! #PetitPlanet {url}",
-      "redditTitle": "Petit Planet 의상 스튜디오에서 만든 내 “{name}” 코디",
+      "post": "Miracle Parade My Look에서 만든 내 “{name}” 코디({count, plural, other {#벌}})를 구경해 보세요! #PetitPlanet {url}",
+      "redditTitle": "Petit Planet My Look에서 만든 내 “{name}” 코디",
       "includesCharacter": "링크에는 캐릭터의 헤어, 눈, 색까지 스타일 전체가 담겨 있어요.",
       "cardPieces": "{count, plural, other {#벌}}",
       "postTo": "게시하기",
@@ -2212,7 +2212,7 @@
       "linkFailed": "링크를 복사하지 못했습니다. 주소창에 같은 링크가 있습니다.",
       "imageFailed": "이미지를 복사하지 못했습니다. 대신 PNG 다운로드를 사용해 주세요.",
       "appsFailed": "공유 창이 열리지 않았습니다. 대신 링크를 복사해 주세요.",
-      "metaDescription": "의상 스튜디오에서 만든 스타일({pieces})입니다. 링크를 열어 3D로 보고 입어 보세요."
+      "metaDescription": "My Look에서 만든 스타일({pieces})입니다. 링크를 열어 3D로 보고 입어 보세요."
     },
     "a11y": {
       "stage": "{name}: {pieces}. {action}",
@@ -2485,7 +2485,7 @@
     "setInList": "{count}개 모두 목록에 있습니다"
   },
   "friendBoard": {
-    "title": "친구 게시판",
+    "title": "Yoohoo",
     "pageTitle": "쁘띠플래닛 친구 코드: 별하늘 코드를 공유하고 친구로 추가할 플레이어 찾기",
     "lead": "별하늘 코드를 올려 다른 플레이어가 나를 친구로 추가하거나 내 플래닛을 방문할 수 있게 하고, 같은 서버의 플레이어를 찾아보세요. 게시판을 보는 데는 계정이 필요 없습니다.",
     "rulesTitle": "게시판 규칙",
@@ -2604,7 +2604,7 @@
     "ends": "{date} 종료",
     "copy": "코드 {code} 복사",
     "removeFailed": "글을 삭제하지 못했습니다. 다시 시도하세요.",
-    "toFriends": "친구 추가할 플레이어를 찾나요? 친구 게시판을 확인하세요.",
+    "toFriends": "친구 추가할 플레이어를 찾나요? Yoohoo을 확인하세요.",
     "fromFriends": "이벤트 초대와 파티 모집은 코드와 모집 게시판에 있습니다.",
     "toLibrary": "설계도 코드를 찾으세요? 이제 사진과 필요한 장식 목록이 있는 설계도 페이지가 따로 있습니다."
   },
@@ -3706,7 +3706,7 @@
     "guides": "가이드, 공략, 팁, 초보자",
     "images": "이미지, 사진, 아이콘, 일러스트, 배경화면",
     "starsea-call": "가챠, 뽑기, 배너, 확률",
-    "gallery": "도감, 컬렉션, 물고기, 곤충, 생물",
+    "omnidex": "도감, 컬렉션, 물고기, 곤충, 생물",
     "neighbors": "주민, 캐릭터, 생일",
     "shops": "상점, 구매, 상인",
     "currencies": "돈, 코인, 재화, 유료 재화",

@@ -17,7 +17,7 @@ import {
 import type { BrowseConfig, BrowseItem, BrowseState } from "./types";
 
 const config: BrowseConfig = {
-  segment: "gallery",
+  segment: "omnidex",
   noun: "entries",
   searchPlaceholder: "",
   primary: ["type"],
@@ -67,7 +67,7 @@ function item(
     id: `x.${name}`,
     kind: "critter",
     slug: name,
-    href: `/gallery/${name}`,
+    href: `/omnidex/${name}`,
     name,
     description: "",
     art: { id: `x.${name}`, kind: "critter" },

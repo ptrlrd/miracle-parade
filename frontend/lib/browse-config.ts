@@ -356,7 +356,7 @@ export function galleryHours(e: OmnidexEntity): HourRange[] | null {
 }
 
 const gallery: DirectoryDef<OmnidexEntity> = {
-  segment: "gallery",
+  segment: "omnidex",
   primary: ["type", "season"],
   facets: [
     {
@@ -1058,7 +1058,7 @@ const islets: DirectoryDef<Islet> = {
 
 export interface DirectoryEntities {
   neighbors: Neighbor;
-  gallery: OmnidexEntity;
+  omnidex: OmnidexEntity;
   furniture: Furniture;
   clothing: Clothing;
   recipes: Recipe;
@@ -1076,7 +1076,7 @@ export interface DirectoryEntities {
 export const DIRECTORIES: { [S in RouteSegment]: DirectoryDef<DirectoryEntities[S]> } = {
   neighbors,
   npcs,
-  gallery,
+  omnidex: gallery,
   furniture,
   clothing,
   recipes,

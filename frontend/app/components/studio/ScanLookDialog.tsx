@@ -131,7 +131,7 @@ export default function ScanLookDialog({ onClose }: { onClose: () => void }) {
             <p className="text-fine text-muted">
               <a
                 rel="nofollow"
-                href={signInHref(pathname || "/tools/outfit-studio")}
+                href={signInHref(pathname || "/tools/my-look")}
                 className="inline-flex min-h-11 items-center font-bold underline"
               >
                 {t("signInSave")}

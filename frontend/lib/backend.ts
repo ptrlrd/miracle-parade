@@ -100,6 +100,18 @@ export interface SlugIndex {
   redirects: Record<string, Record<string, string>>;
 }
 
+const SEGMENT_OF_SECTION: Record<string, string> = { gallery: "omnidex" };
+
+function renamedKeys<T>(table: Record<string, T> | undefined): Record<string, T> {
+  return Object.fromEntries(
+    Object.entries(table ?? {}).map(([section, value]) => [SEGMENT_OF_SECTION[section] ?? section, value]),
+  );
+}
+
+export function slugIndexBySegment(index: SlugIndex | null): SlugIndex {
+  return { slugs: renamedKeys(index?.slugs), redirects: renamedKeys(index?.redirects) };
+}
+
 const SLUG_INDEX_TTL_MS = 30_000;
 let slugIndex: { at: number; sets: Record<string, Set<string>>; data: SlugIndex } | null = null;
 let slugIndexLoading: Promise<void> | null = null;
@@ -110,8 +122,9 @@ export async function getSlugIndex(): Promise<{
 }> {
   if (!slugIndex || Date.now() - slugIndex.at > SLUG_INDEX_TTL_MS) {
     slugIndexLoading ??= backendGetFresh<SlugIndex>("/api/slugs")
-      .then((data) => {
-        if (!data) throw new Error("Backend has no /api/slugs");
+      .then((raw) => {
+        if (!raw) throw new Error("Backend has no /api/slugs");
+        const data = slugIndexBySegment(raw);
         const sets = Object.fromEntries(
           Object.entries(data.slugs).map(([segment, slugs]) => [segment, new Set(slugs)]),
         );

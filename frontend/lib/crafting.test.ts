@@ -192,7 +192,7 @@ describe("reading recipes", () => {
         { key: MILK.id, qty: 1 },
       ],
     });
-    expect(materials.get(WHEAT.id)?.href).toBe("/gallery/wheat");
+    expect(materials.get(WHEAT.id)?.href).toBe("/omnidex/wheat");
     expect(materials.get("name:fruit")).toEqual({ key: "name:fruit", name: "Fruit" });
   });
 

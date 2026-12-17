@@ -24,7 +24,7 @@ export const COMMUNITY_NAV: NavItem[] = NAV_SECTIONS.filter((s) => !isSection(s.
 export const NAV_ITEMS: NavItem[] = [HOME, ...DATABASE_NAV, ...COMMUNITY_NAV];
 
 export const NAV_GROUPS = [
-  { key: "collect", items: ["neighbors", "npcs", "gallery", "recipes", "items"] },
+  { key: "collect", items: ["neighbors", "npcs", "omnidex", "recipes", "items"] },
   { key: "style", items: ["furniture", "furniture-sets", "clothing", "outfit-sets"] },
   { key: "explore", items: ["starsea", "islets", "starsea-call", "shops", "market", "currencies"] },
   { key: "learn", items: ["systems", "guides", "data", "images", "tools"] },
@@ -47,7 +47,7 @@ export const NAV_TILE: Record<NavItemKey, string> = {
   home: "bg-tile-yellow",
   neighbors: "bg-tile-pink",
   npcs: "bg-tile-yellow",
-  gallery: "bg-tile-blue",
+  omnidex: "bg-tile-blue",
   furniture: "bg-tile-plum",
   "furniture-sets": "bg-tile-coral",
   clothing: "bg-tile-blue",

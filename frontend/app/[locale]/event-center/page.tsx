@@ -28,7 +28,7 @@ import { SharePage } from "@/app/components/share/SharePage";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations();
-  return pageMetadata("/calendar", { title: t("calendar.pageTitle"), description: t("calendar.lead") });
+  return pageMetadata("/event-center", { title: t("calendar.pageTitle"), description: t("calendar.lead") });
 }
 
 const MONTHS = Array.from({ length: 12 }, (_, i) => i + 1);
@@ -172,7 +172,7 @@ export default async function CalendarPage() {
   return (
     <div className="container-page pt-5 sm:pt-8">
       <PageData
-        href="/calendar"
+        href="/event-center"
         titleKey="nav.calendar"
         descriptionKey="calendar.lead"
         kind="WebPage"

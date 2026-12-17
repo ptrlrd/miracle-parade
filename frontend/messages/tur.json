@@ -33,7 +33,7 @@
     "showFewer": "Daha az göster",
     "birthdayToday": "Bugün",
     "nextBirthday": "Sıradaki",
-    "pageTitle": "Petit Planet takvimi: etkinlikler, doğum günleri, mevsimler ve geri sayımlar"
+    "pageTitle": "Petit Planet Event Centeri: etkinlikler, doğum günleri, mevsimler ve geri sayımlar"
   },
   "planet": {
     "setMine": "Bu benim gezegenim",
@@ -167,11 +167,11 @@
   },
   "nav": {
     "news": "Haberler",
-    "calendar": "Takvim",
+    "calendar": "Event Center",
     "home": "Ana sayfa",
     "neighbors": "Komşular",
     "npcs": "NPC'ler",
-    "gallery": "Omnidex",
+    "omnidex": "Omnidex",
     "furniture": "Mobilya",
     "furniture-sets": "Mobilya setleri",
     "clothing": "Giysi",
@@ -188,7 +188,7 @@
     "systems": "Sistemler",
     "data": "Veriler",
     "images": "Görseller",
-    "guides": "Rehberler",
+    "guides": "Life Guide",
     "tools": "Araçlar",
     "changelog": "Değişiklik günlüğü",
     "search": "Ara",
@@ -204,7 +204,7 @@
       "community": "Topluluk"
     },
     "tab": {
-      "gallery": "Omnidex"
+      "omnidex": "Omnidex"
     }
   },
   "kinds": {
@@ -578,7 +578,7 @@
       "furniture-sets": "bir setin tüm parçaları",
       "outfit-sets": "bir kombinin tüm parçaları",
       "images": "Emojiler, çıkartmalar, tüm simgeler",
-      "gallery": "balıklar, böcekler, mahsuller, yemekler"
+      "omnidex": "balıklar, böcekler, mahsuller, yemekler"
     },
     "neighborsAll": "{count} komşunun tümü",
     "npcsAll": "{count} NPC'nin tümü",
@@ -675,7 +675,7 @@
         "intro": "Galaktik Pazar'ın sunucuları, satıcıları ve komşu hikâyelerinde tanıştığın karakterler: kim olduklarını ve nerede bulunduklarını gör.",
         "searchPlaceholder": "NPC ara"
       },
-      "gallery": {
+      "omnidex": {
         "noun": "kayıt"
       },
       "furniture": {
@@ -952,7 +952,7 @@
     "view3d": "3D görüntüle",
     "viewPicture": "Resme dön",
     "tryOn": "Üzerinde dene",
-    "openStudio": "Kombin stüdyosunda aç",
+    "openStudio": "My Looknda aç",
     "countsAs": "Malzeme türü",
     "taste": "Tat",
     "tastes": {
@@ -1199,7 +1199,7 @@
       "descriptionField": "Özet",
       "descriptionHelp": "Rehberin neyi ele aldığına dair bir iki cümle. Listelerde ve arama sonuçlarında gösterilir.",
       "notesField": "Metin",
-      "notesHelp": "Markdown ile yazılır: bölüm başlığı için satıra ## ile, liste öğesi için - ile başla, **kalın** kullan ve bir viki sayfasına bağlantı vermek için [sözcükler](/gallery/some-entry) yaz. Bölümler içindekiler tablosunu oluşturur.",
+      "notesHelp": "Markdown ile yazılır: bölüm başlığı için satıra ## ile, liste öğesi için - ile başla, **kalın** kullan ve bir viki sayfasına bağlantı vermek için [sözcükler](/omnidex/some-entry) yaz. Bölümler içindekiler tablosunu oluşturur.",
       "detailsTitle": "Ayrıntılar",
       "preview": "Önizleme",
       "sent": "Rehberin incelemeye gönderildi. Bir editör onayladığında sitede görünür.",
@@ -1305,7 +1305,7 @@
       "body": "Miracle Parade Discord sunucusunda bir yöneticiye söyle, hesabın silinsin."
     },
     "friendCard": {
-      "title": "Arkadaş panosu",
+      "title": "Yoohoo",
       "body": "Arkadaş kartı, üzerine yazdıklarını saklar ve süresi dolana ya da sen silene kadar herkese açıktır."
     },
     "codeBoard": {
@@ -1361,7 +1361,7 @@
         "body": "Sıralayıp arayabileceğin dükkanlar, başarımlar, boyutlar ve diğer listeler."
       },
       "guides": {
-        "title": "Rehberler",
+        "title": "Life Guide",
         "body": "Oyuncuların yazdığı, hem başlangıç hem de ince ayrıntılar için."
       },
       "dailies": {
@@ -1369,7 +1369,7 @@
         "body": "Günlük sıfırlamada kendiliğinden temizlenen bir kontrol listesi."
       },
       "calendar": {
-        "title": "Takvim",
+        "title": "Event Center",
         "body": "Etkinlikler, geri sayımlar, doğum günleri, mevsimler ve pazar dönemleri."
       },
       "news": {
@@ -1579,7 +1579,7 @@
         "body": "Her komşunun favorileri, sevdikleri ve sevmedikleri."
       },
       "calendar": {
-        "title": "Takvim",
+        "title": "Event Center",
         "body": "Etkinlikler, geri sayımlar, doğum günleri, mevsimler ve pazar dönemleri."
       },
       "data": {
@@ -1604,7 +1604,7 @@
         "label": "Etkileşimli harita"
       },
       "studio": {
-        "title": "Kombin stüdyosu",
+        "title": "My Look",
         "body": "Giysileri ve bütün giysi setlerini 3D olarak dene."
       },
       "catch": {
@@ -1632,7 +1632,7 @@
         "body": "Mobilya, bütün bir set veya yemek seç; gereken tüm malzemeleri tek bir listede gör."
       },
       "friends": {
-        "title": "Arkadaş panosu",
+        "title": "Yoohoo",
         "body": "Yıldız Kodunu paylaş ve sunucunda ekleyebileceğin oyuncuları bul."
       },
       "codeBoard": {
@@ -1741,7 +1741,7 @@
       "appearance": {
         "name": "Görünüm",
         "blurb": "Kıyafetler, saç modelleri ve saç boyası.",
-        "body": "Gardırop, giysi parçalarını adlandırılmış setler hâlinde gruplar; bazı setler saç modelleri ve göz stilleriyle birlikte gelir. Sihirli Kuaför'de çiçek çiftleri saç boyasıyla takas edilir: çiçekler ana rengi, Sihirli Baloncuklar ise ışıltı rengini boyar. Kombin stüdyosunda giysileri ve bütün giysi setlerini 3D olarak deneyebilirsin."
+        "body": "Gardırop, giysi parçalarını adlandırılmış setler hâlinde gruplar; bazı setler saç modelleri ve göz stilleriyle birlikte gelir. Sihirli Kuaför'de çiçek çiftleri saç boyasıyla takas edilir: çiçekler ana rengi, Sihirli Baloncuklar ise ışıltı rengini boyar. My Looknda giysileri ve bütün giysi setlerini 3D olarak deneyebilirsin."
       },
       "starsea-voyage": {
         "name": "Yıldız Denizi Yolculuğu",
@@ -1989,8 +1989,8 @@
     "piecesMissing": "{count, plural, one {# parça yüklenemedi} other {# parça yüklenemedi}}"
   },
   "studio": {
-    "title": "Kombin stüdyosu",
-    "pageTitle": "Kombin stüdyosu: karakterini 3D olarak giydir",
+    "title": "My Look",
+    "pageTitle": "My Look: karakterini 3D olarak giydir",
     "lead": "Vikideki her giysi seti ve her giysiyle bir karakteri 3D olarak giydir, bir poz seç, sonra görünümü kaydet ya da resim olarak paylaş.",
     "stageLabel": "Seçilen kombinle karakterin",
     "none": "Yok",
@@ -2203,8 +2203,8 @@
       "copyLink": "Bağlantıyı kopyala",
       "apps": "Uygulamalarla paylaş",
       "postLabel": "Gönderi önizlemesi",
-      "post": "Miracle Parade kombin stüdyosundaki “{name}” kombinime ({count, plural, other {# parça}}) bir bakın! #PetitPlanet {url}",
-      "redditTitle": "Petit Planet kombin stüdyosundaki “{name}” kombinim",
+      "post": "Miracle Parade My Lookndaki “{name}” kombinime ({count, plural, other {# parça}}) bir bakın! #PetitPlanet {url}",
+      "redditTitle": "Petit Planet My Lookndaki “{name}” kombinim",
       "includesCharacter": "Bağlantı, karakterinin saçı, gözleri ve renkleri dahil tüm görünümü taşır.",
       "cardPieces": "{count, plural, other {# parça}}",
       "postTo": "Paylaş",
@@ -2212,7 +2212,7 @@
       "linkFailed": "Bağlantı kopyalanamadı. Adres çubuğunda aynı bağlantı var.",
       "imageFailed": "Görsel kopyalanamadı. Bunun yerine PNG indir'i kullan.",
       "appsFailed": "Paylaşım açılmadı. Bunun yerine bağlantıyı kopyala.",
-      "metaDescription": "Kombin stüdyosunda hazırlanmış bir görünüm ({pieces}). 3D görmek ve denemek için bağlantıyı aç."
+      "metaDescription": "My Looknda hazırlanmış bir görünüm ({pieces}). 3D görmek ve denemek için bağlantıyı aç."
     },
     "a11y": {
       "stage": "{name}: {pieces}. {action}",
@@ -2485,7 +2485,7 @@
     "setInList": "{count} parçanın hepsi listende"
   },
   "friendBoard": {
-    "title": "Arkadaş panosu",
+    "title": "Yoohoo",
     "pageTitle": "Petit Planet arkadaş kodları: Yıldız Kodunu paylaş ve ekleyebileceğin oyuncuları bul",
     "lead": "Diğer oyuncuların seni ekleyebilmesi veya gezegenini ziyaret edebilmesi için Yıldız Kodunu paylaş ve sunucundaki oyuncuları bul. Panoyu okumak için hesap gerekmez.",
     "rulesTitle": "Pano kuralları",
@@ -2604,7 +2604,7 @@
     "ends": "{date} tarihinde bitiyor",
     "copy": "{code} kodunu kopyala",
     "removeFailed": "Gönderi kaldırılamadı. Tekrar dene.",
-    "toFriends": "Eklenecek oyuncu mu arıyorsun? Arkadaş panosuna bak.",
+    "toFriends": "Eklenecek oyuncu mu arıyorsun? Yoohoona bak.",
     "fromFriends": "Etkinlik davetleri ve takım arama gönderileri Kodlar ve gruplar panosunda.",
     "toLibrary": "Plan kodu mu arıyorsun? Artık görselleri ve her birinin gerektirdiği tüm parçalarla kendi kütüphaneleri var."
   },
@@ -3706,7 +3706,7 @@
     "guides": "rehberler, ipuçları, yeni başlayanlar",
     "images": "görseller, resimler, simgeler, duvar kâğıtları",
     "starsea-call": "gacha, bannerlar, çekilişler, oranlar",
-    "gallery": "koleksiyon, ansiklopedi, balıklar, böcekler, canlılar",
+    "omnidex": "koleksiyon, ansiklopedi, balıklar, böcekler, canlılar",
     "neighbors": "sakinler, karakterler, doğum günleri",
     "shops": "dükkânlar, satın al, tüccarlar",
     "currencies": "para, jeton, para birimi, premium para",

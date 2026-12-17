@@ -33,7 +33,7 @@
     "showFewer": "收起",
     "birthdayToday": "今天",
     "nextBirthday": "下一个",
-    "pageTitle": "《星布谷地》日历：活动、生日、季节与倒计时"
+    "pageTitle": "《星布谷地》Event Center：活动、生日、季节与倒计时"
   },
   "planet": {
     "setMine": "这是我的星球",
@@ -167,11 +167,11 @@
   },
   "nav": {
     "news": "新闻",
-    "calendar": "日历",
+    "calendar": "Event Center",
     "home": "首页",
     "neighbors": "友邻",
     "npcs": "NPC",
-    "gallery": "Omnidex",
+    "omnidex": "Omnidex",
     "furniture": "家具",
     "furniture-sets": "家具套组",
     "clothing": "服饰",
@@ -188,7 +188,7 @@
     "systems": "玩法",
     "data": "数据",
     "images": "图片",
-    "guides": "攻略",
+    "guides": "Life Guide",
     "tools": "工具",
     "changelog": "更新日志",
     "search": "搜索",
@@ -204,7 +204,7 @@
       "community": "社区"
     },
     "tab": {
-      "gallery": "Omnidex"
+      "omnidex": "Omnidex"
     }
   },
   "kinds": {
@@ -578,7 +578,7 @@
       "furniture-sets": "套组里的每一件家具",
       "outfit-sets": "套装里的每一件服饰",
       "images": "表情、贴纸和所有图标",
-      "gallery": "鱼、昆虫、作物、料理"
+      "omnidex": "鱼、昆虫、作物、料理"
     },
     "neighborsAll": "全部 {count} 位友邻",
     "npcsAll": "全部 {count} 位NPC",
@@ -675,7 +675,7 @@
         "intro": "银河集市的主持人、店主，以及在友邻故事中遇到的角色：他们是谁、在哪里能找到他们。",
         "searchPlaceholder": "搜索NPC"
       },
-      "gallery": {
+      "omnidex": {
         "noun": "个条目"
       },
       "furniture": {
@@ -952,7 +952,7 @@
     "view3d": "3D 查看",
     "viewPicture": "返回图片",
     "tryOn": "试穿",
-    "openStudio": "在穿搭工坊中打开",
+    "openStudio": "在My Look中打开",
     "countsAs": "食材类别",
     "taste": "口味",
     "tastes": {
@@ -1199,7 +1199,7 @@
       "descriptionField": "摘要",
       "descriptionHelp": "用一两句话说明攻略的内容。会显示在列表和搜索结果中。",
       "notesField": "正文",
-      "notesHelp": "使用 Markdown 书写：以 ## 开头的一行是小节标题，以 - 开头是列表项，用 **粗体** 表示加粗，用 [文字](/gallery/some-entry) 链接到百科页面。各小节会组成目录。",
+      "notesHelp": "使用 Markdown 书写：以 ## 开头的一行是小节标题，以 - 开头是列表项，用 **粗体** 表示加粗，用 [文字](/omnidex/some-entry) 链接到百科页面。各小节会组成目录。",
       "detailsTitle": "详情",
       "preview": "预览",
       "sent": "你的攻略已提交审核。编辑通过后就会显示在站点上。",
@@ -1305,7 +1305,7 @@
       "body": "在 Miracle Parade 的 Discord 服务器中联系管理员，你的账号就会被删除。"
     },
     "friendCard": {
-      "title": "好友板",
+      "title": "Yoohoo",
       "body": "好友名片会保存你在上面填写的内容，在过期或被你删除之前都是公开的。"
     },
     "codeBoard": {
@@ -1361,7 +1361,7 @@
         "body": "商店、成就、尺寸等可以排序和搜索的列表。"
       },
       "guides": {
-        "title": "攻略",
+        "title": "Life Guide",
         "body": "由玩家撰写，既有新手入门，也有进阶细节。"
       },
       "dailies": {
@@ -1369,7 +1369,7 @@
         "body": "一份会在每日重置时自动清空的清单。"
       },
       "calendar": {
-        "title": "日历",
+        "title": "Event Center",
         "body": "活动、倒计时、生日、季节和市场收购期。"
       },
       "news": {
@@ -1579,7 +1579,7 @@
         "body": "每位友邻喜爱、喜欢和反感的东西。"
       },
       "calendar": {
-        "title": "日历",
+        "title": "Event Center",
         "body": "活动、倒计时、生日、季节和市场收购期。"
       },
       "data": {
@@ -1604,7 +1604,7 @@
         "label": "互动地图"
       },
       "studio": {
-        "title": "穿搭工坊",
+        "title": "My Look",
         "body": "以 3D 方式试穿服饰和整套套装。"
       },
       "catch": {
@@ -1632,7 +1632,7 @@
         "body": "挑选家具、整套套组或菜肴，得到一份所需全部材料的清单。"
       },
       "friends": {
-        "title": "好友板",
+        "title": "Yoohoo",
         "body": "分享你的星空码，寻找同服务器的玩家加好友。"
       },
       "codeBoard": {
@@ -1741,7 +1741,7 @@
       "appearance": {
         "name": "穿搭",
         "blurb": "服装、发型和染发。",
-        "body": "衣橱会把服饰按名称归为套装，有些套装还附带发型和眼型。在魔发小铺，可以用成对的花朵兑换染发剂：花朵染底色，魔发泡泡染挑染色。在穿搭工坊里，可以用 3D 试穿单件服饰和整套套装。"
+        "body": "衣橱会把服饰按名称归为套装，有些套装还附带发型和眼型。在魔发小铺，可以用成对的花朵兑换染发剂：花朵染底色，魔发泡泡染挑染色。在My Look里，可以用 3D 试穿单件服饰和整套套装。"
       },
       "starsea-voyage": {
         "name": "星海旅行",
@@ -1989,8 +1989,8 @@
     "piecesMissing": "{count, plural, other {有 # 个部件无法加载}}"
   },
   "studio": {
-    "title": "穿搭工坊",
-    "pageTitle": "穿搭工坊：以 3D 方式装扮你的角色",
+    "title": "My Look",
+    "pageTitle": "My Look：以 3D 方式装扮你的角色",
     "lead": "用百科里的每一套服装套装和每一件服饰以 3D 方式装扮角色，摆个姿势，然后保存造型或分享成图片。",
     "stageLabel": "穿着所选服饰的角色",
     "none": "无",
@@ -2203,8 +2203,8 @@
       "copyLink": "复制链接",
       "apps": "通过应用分享",
       "postLabel": "帖子预览",
-      "post": "来看看我在 Miracle Parade 穿搭工坊里搭配的“{name}”造型（{count, plural, other {# 件}}）！#PetitPlanet {url}",
-      "redditTitle": "我在 Petit Planet 穿搭工坊里的“{name}”造型",
+      "post": "来看看我在 Miracle Parade My Look里搭配的“{name}”造型（{count, plural, other {# 件}}）！#PetitPlanet {url}",
+      "redditTitle": "我在 Petit Planet My Look里的“{name}”造型",
       "includesCharacter": "链接包含完整造型，包括角色的发型、眼睛和颜色。",
       "cardPieces": "{count, plural, other {# 件}}",
       "postTo": "发布",
@@ -2212,7 +2212,7 @@
       "linkFailed": "无法复制链接。地址栏里就是同一个链接。",
       "imageFailed": "无法复制图片。请改用“下载 PNG”。",
       "appsFailed": "未能打开分享。请改为复制链接。",
-      "metaDescription": "在穿搭工坊搭配的造型（{pieces}）。打开链接即可查看 3D 效果并试穿。"
+      "metaDescription": "在My Look搭配的造型（{pieces}）。打开链接即可查看 3D 效果并试穿。"
     },
     "a11y": {
       "stage": "{name}：{pieces}。{action}",
@@ -2485,7 +2485,7 @@
     "setInList": "{count} 件都已在你的清单里"
   },
   "friendBoard": {
-    "title": "好友板",
+    "title": "Yoohoo",
     "pageTitle": "《星布谷地》好友码：分享你的星空码，寻找可以添加的玩家",
     "lead": "发布你的星空码，让其他玩家加你为好友或拜访你的星球，也可以寻找同服务器的玩家。浏览好友板不需要账号。",
     "rulesTitle": "发布规则",
@@ -3706,7 +3706,7 @@
     "guides": "攻略, 指南, 技巧, 新手",
     "images": "图片, 图标, 插画, 壁纸",
     "starsea-call": "抽卡, 卡池, 祈愿, 概率",
-    "gallery": "图鉴, 收藏, 鱼, 虫子, 生物",
+    "omnidex": "图鉴, 收藏, 鱼, 虫子, 生物",
     "neighbors": "居民, 角色, 生日",
     "shops": "商店, 购买, 商人",
     "currencies": "货币, 金币, 付费货币",

@@ -9,7 +9,7 @@ import { SharePage } from "@/app/components/share/SharePage";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("friendBoard");
-  return pageMetadata("/tools/friend-board", { title: t("pageTitle"), description: t("lead") });
+  return pageMetadata("/tools/yoohoo", { title: t("pageTitle"), description: t("lead") });
 }
 
 export default async function FriendBoardPage() {
@@ -18,7 +18,7 @@ export default async function FriendBoardPage() {
   return (
     <div className="container-page pt-5 sm:pt-8">
       <PageData
-        href="/tools/friend-board"
+        href="/tools/yoohoo"
         titleKey="friendBoard.pageTitle"
         descriptionKey="friendBoard.lead"
         kind="WebApplication"

@@ -33,7 +33,7 @@
     "showFewer": "たたむ",
     "birthdayToday": "今日",
     "nextBirthday": "次",
-    "pageTitle": "Petit Planet カレンダー：イベント・誕生日・季節・カウントダウン"
+    "pageTitle": "Petit Planet Event Center：イベント・誕生日・季節・カウントダウン"
   },
   "planet": {
     "setMine": "この星に住んでいる",
@@ -400,7 +400,7 @@
   },
   "nav": {
     "news": "ニュース",
-    "calendar": "カレンダー",
+    "calendar": "Event Center",
     "home": "ホーム",
     "neighbors": "ご近所さん",
     "npcs": "NPC",
@@ -413,11 +413,11 @@
     "systems": "システム",
     "data": "データ",
     "images": "画像",
-    "guides": "ガイド",
+    "guides": "Life Guide",
     "tools": "ツール",
     "search": "検索",
     "language": "言語",
-    "gallery": "Omnidex",
+    "omnidex": "Omnidex",
     "starsea": "星の海",
     "currencies": "通貨",
     "islets": "スターランド",
@@ -437,7 +437,7 @@
       "community": "コミュニティ"
     },
     "tab": {
-      "gallery": "Omnidex"
+      "omnidex": "Omnidex"
     }
   },
   "common": {
@@ -655,7 +655,7 @@
       "furniture-sets": "セットの家具一覧",
       "outfit-sets": "セットの衣装一覧",
       "images": "絵文字、スタンプ、全アイコン",
-      "gallery": "魚、虫、作物、料理"
+      "omnidex": "魚、虫、作物、料理"
     },
     "neighborsAll": "ご近所さん全{count}人",
     "npcsAll": "NPC全{count}人",
@@ -744,7 +744,7 @@
         "intro": "ギャラクシーバザールの司会者や店主、ご近所さんのストーリーで出会うキャラクターたち。どんな人で、どこで会えるかをまとめています。",
         "searchPlaceholder": "NPCを検索"
       },
-      "gallery": {
+      "omnidex": {
         "noun": "図鑑"
       },
       "furniture": {
@@ -1132,7 +1132,7 @@
     "view3d": "3Dで見る",
     "viewPicture": "画像に戻す",
     "tryOn": "試着する",
-    "openStudio": "コーデスタジオで開く",
+    "openStudio": "My Lookで開く",
     "countsAs": "食材の分類",
     "taste": "味",
     "tastes": {
@@ -1432,7 +1432,7 @@
       "descriptionField": "概要",
       "descriptionHelp": "ガイドの内容を1〜2文で。一覧や検索結果に表示されます。",
       "notesField": "本文",
-      "notesHelp": "Markdownで書きます。行頭に ## で見出し、- でリスト項目、**太字** で強調、[文字](/gallery/some-entry) でウィキのページへのリンクになります。見出しは目次になります。",
+      "notesHelp": "Markdownで書きます。行頭に ## で見出し、- でリスト項目、**太字** で強調、[文字](/omnidex/some-entry) でウィキのページへのリンクになります。見出しは目次になります。",
       "detailsTitle": "詳細",
       "preview": "プレビュー",
       "sent": "ガイドをレビューに送りました。編集者が承認すると公開されます。",
@@ -1538,7 +1538,7 @@
       "body": "Miracle ParadeのDiscordサーバーで管理者に依頼すれば、アカウントを削除します。"
     },
     "friendCard": {
-      "title": "フレンド掲示板",
+      "title": "Yoohoo",
       "body": "フレンドカードには入力した内容が保存され、期限が切れるか自分で削除するまで公開されます。"
     },
     "codeBoard": {
@@ -1594,7 +1594,7 @@
         "body": "ショップ、実績、サイズなど、並べ替えや検索ができる一覧です。"
       },
       "guides": {
-        "title": "ガイド",
+        "title": "Life Guide",
         "body": "はじめての人にも、やり込みたい人にも役立つ、プレイヤーによるガイドです。"
       },
       "dailies": {
@@ -1602,7 +1602,7 @@
         "body": "デイリーリセットで自動的にクリアされるチェックリストです。"
       },
       "calendar": {
-        "title": "カレンダー",
+        "title": "Event Center",
         "body": "イベント、カウントダウン、誕生日、季節、マーケットの期間。"
       },
       "news": {
@@ -1812,7 +1812,7 @@
         "body": "ご近所さんの好きなもの、苦手なもの。"
       },
       "calendar": {
-        "title": "カレンダー",
+        "title": "Event Center",
         "body": "イベント、カウントダウン、誕生日、季節、マーケットの期間。"
       },
       "data": {
@@ -1837,7 +1837,7 @@
         "label": "インタラクティブマップ"
       },
       "studio": {
-        "title": "コーデスタジオ",
+        "title": "My Look",
         "body": "服やコーデセットを3Dで試着。"
       },
       "catch": {
@@ -1865,7 +1865,7 @@
         "body": "家具、シリーズまるごと、料理を選ぶと、必要な素材が1つのリストにまとまります。"
       },
       "friends": {
-        "title": "フレンド掲示板",
+        "title": "Yoohoo",
         "body": "星空コードを共有して、同じサーバーのフレンドを探せます。"
       },
       "codeBoard": {
@@ -1974,7 +1974,7 @@
       "appearance": {
         "name": "おしゃれ",
         "blurb": "コーデ、髪型、ヘアカラー。",
-        "body": "クローゼットでは服が名前つきのセットにまとめられていて、髪型や目の形がついてくるセットもあります。スペルサロンでは2色の花の組み合わせを髪色と交換でき、花は全体の髪色を、スペルバブルはハイライトカラーを染めます。コーデスタジオでは、服やコーデセットを3Dで試着できます。"
+        "body": "クローゼットでは服が名前つきのセットにまとめられていて、髪型や目の形がついてくるセットもあります。スペルサロンでは2色の花の組み合わせを髪色と交換でき、花は全体の髪色を、スペルバブルはハイライトカラーを染めます。My Lookでは、服やコーデセットを3Dで試着できます。"
       },
       "starsea-voyage": {
         "name": "星の海の旅",
@@ -2222,8 +2222,8 @@
     "piecesMissing": "{count}点のアイテムを読み込めませんでした"
   },
   "studio": {
-    "title": "コーデスタジオ",
-    "pageTitle": "コーデスタジオ：キャラクターを3Dで着せ替え",
+    "title": "My Look",
+    "pageTitle": "My Look：キャラクターを3Dで着せ替え",
     "lead": "Wikiにあるすべてのコーデセットと服でキャラクターを3Dで着せ替えて、ポーズを決めたら、コーデを保存したり画像でシェアしたりできます。",
     "stageLabel": "選んだコーデを着たキャラクター",
     "none": "なし",
@@ -2235,7 +2235,7 @@
     "tryOn": "試着",
     "tryOnSaved": "保存したキャラクターに着せています。",
     "tryOnDefault": "ゲーム初期のキャラクターに着せています。",
-    "openStudio": "コーデスタジオで開く",
+    "openStudio": "My Lookで開く",
     "tabs": {
       "label": "クローゼット",
       "outfits": "セット",
@@ -2436,8 +2436,8 @@
       "copyLink": "リンクをコピー",
       "apps": "アプリでシェア",
       "postLabel": "投稿のプレビュー",
-      "post": "Miracle Paradeのコーデスタジオで作った「{name}」コーデ（{count, plural, other {#点}}）を見て！ #PetitPlanet {url}",
-      "redditTitle": "Petit Planetのコーデスタジオで作った「{name}」コーデ",
+      "post": "Miracle ParadeのMy Lookで作った「{name}」コーデ（{count, plural, other {#点}}）を見て！ #PetitPlanet {url}",
+      "redditTitle": "Petit PlanetのMy Lookで作った「{name}」コーデ",
       "includesCharacter": "リンクには、キャラクターの髪型・目・色まで含めたコーデ全体が入っています。",
       "cardPieces": "{count, plural, other {#点}}",
       "postTo": "投稿する",
@@ -2445,7 +2445,7 @@
       "linkFailed": "リンクをコピーできませんでした。アドレスバーに同じリンクがあります。",
       "imageFailed": "画像をコピーできませんでした。代わりに「PNGをダウンロード」を使ってください。",
       "appsFailed": "シェアを開けませんでした。代わりにリンクをコピーしてください。",
-      "metaDescription": "コーデスタジオで作ったコーデ（{pieces}）。リンクを開くと3Dで見て試着できます。"
+      "metaDescription": "My Lookで作ったコーデ（{pieces}）。リンクを開くと3Dで見て試着できます。"
     },
     "a11y": {
       "stage": "{name}：{pieces}。{action}",
@@ -2718,7 +2718,7 @@
     "setInList": "{count}点すべてリストに入っています"
   },
   "friendBoard": {
-    "title": "フレンド掲示板",
+    "title": "Yoohoo",
     "pageTitle": "Petit Planet フレンドコード掲示板：星空コードを共有してフレンドを探そう",
     "lead": "星空コードを投稿すると、ほかのプレイヤーにフレンド追加してもらったり、星を訪問してもらえます。同じサーバーのプレイヤーも探せます。掲示板を見るだけならアカウントは不要です。",
     "rulesTitle": "掲示板のルール",
@@ -2837,7 +2837,7 @@
     "ends": "{date}まで",
     "copy": "コード {code} をコピー",
     "removeFailed": "投稿を削除できませんでした。もう一度お試しください。",
-    "toFriends": "フレンドを探すならフレンド掲示板へ。",
+    "toFriends": "フレンドを探すならYoohooへ。",
     "fromFriends": "イベント招待とメンバー募集は「コードと募集の掲示板」にあります。",
     "toLibrary": "設計図コードをお探しですか？画像と必要なアイテム一覧つきの設計図ページができました。"
   },
@@ -3940,7 +3940,7 @@
     "guides": "ガイド, 攻略, コツ, 初心者",
     "images": "画像, 写真, アイコン, イラスト, 壁紙",
     "starsea-call": "ガチャ, ピックアップ, 召喚, 排出率",
-    "gallery": "図鑑, コレクション, 魚, 虫, 生き物",
+    "omnidex": "図鑑, コレクション, 魚, 虫, 生き物",
     "neighbors": "住人, キャラクター, 誕生日",
     "shops": "お店, 購入, 商人, 品ぞろえ",
     "currencies": "お金, コイン, 通貨, 課金通貨",

@@ -33,7 +33,7 @@
     "showFewer": "Thu gọn",
     "birthdayToday": "Hôm nay",
     "nextBirthday": "Kế tiếp",
-    "pageTitle": "Lịch Petit Planet: sự kiện, sinh nhật, các mùa và đếm ngược"
+    "pageTitle": "Event Center Petit Planet: sự kiện, sinh nhật, các mùa và đếm ngược"
   },
   "planet": {
     "setMine": "Đây là hành tinh của tôi",
@@ -167,11 +167,11 @@
   },
   "nav": {
     "news": "Tin tức",
-    "calendar": "Lịch",
+    "calendar": "Event Center",
     "home": "Trang chủ",
     "neighbors": "Hàng xóm",
     "npcs": "NPC",
-    "gallery": "Omnidex",
+    "omnidex": "Omnidex",
     "furniture": "Nội thất",
     "furniture-sets": "Bộ nội thất",
     "clothing": "Trang phục",
@@ -188,7 +188,7 @@
     "systems": "Hệ thống",
     "data": "Dữ liệu",
     "images": "Hình ảnh",
-    "guides": "Hướng dẫn",
+    "guides": "Life Guide",
     "tools": "Công cụ",
     "changelog": "Nhật ký thay đổi",
     "search": "Tìm kiếm",
@@ -204,7 +204,7 @@
       "community": "Cộng đồng"
     },
     "tab": {
-      "gallery": "Omnidex"
+      "omnidex": "Omnidex"
     }
   },
   "kinds": {
@@ -578,7 +578,7 @@
       "furniture-sets": "mọi món trong một bộ",
       "outfit-sets": "mọi món của một bộ đồ",
       "images": "Biểu tượng cảm xúc, nhãn dán, mọi biểu tượng",
-      "gallery": "cá, côn trùng, cây trồng, món ăn"
+      "omnidex": "cá, côn trùng, cây trồng, món ăn"
     },
     "neighborsAll": "Tất cả {count} hàng xóm",
     "npcsAll": "Tất cả {count} NPC",
@@ -675,7 +675,7 @@
         "intro": "Người dẫn chương trình, chủ quầy ở Chợ Thiên Hà và các nhân vật gặp trong câu chuyện hàng xóm: họ là ai và tìm họ ở đâu.",
         "searchPlaceholder": "Tìm NPC"
       },
-      "gallery": {
+      "omnidex": {
         "noun": "mục"
       },
       "furniture": {
@@ -952,7 +952,7 @@
     "view3d": "Xem 3D",
     "viewPicture": "Quay lại hình ảnh",
     "tryOn": "Mặc thử",
-    "openStudio": "Mở trong phòng phối đồ",
+    "openStudio": "Mở trong My Look",
     "countsAs": "Được tính là",
     "taste": "Vị",
     "tastes": {
@@ -1199,7 +1199,7 @@
       "descriptionField": "Tóm tắt",
       "descriptionHelp": "Một hoặc hai câu về nội dung bài hướng dẫn. Hiển thị trong danh sách và kết quả tìm kiếm.",
       "notesField": "Nội dung",
-      "notesHelp": "Viết bằng Markdown: bắt đầu dòng bằng ## để tạo tiêu đề phần, - để tạo mục danh sách, dùng **in đậm**, và [chữ](/gallery/some-entry) để liên kết tới một trang wiki. Các phần sẽ trở thành mục lục.",
+      "notesHelp": "Viết bằng Markdown: bắt đầu dòng bằng ## để tạo tiêu đề phần, - để tạo mục danh sách, dùng **in đậm**, và [chữ](/omnidex/some-entry) để liên kết tới một trang wiki. Các phần sẽ trở thành mục lục.",
       "detailsTitle": "Chi tiết",
       "preview": "Xem trước",
       "sent": "Bài hướng dẫn của bạn đã được gửi duyệt. Nó sẽ xuất hiện trên trang khi biên tập viên chấp thuận.",
@@ -1305,7 +1305,7 @@
       "body": "Hãy nhờ một quản trị viên trong máy chủ Discord của Miracle Parade và tài khoản của bạn sẽ được xóa."
     },
     "friendCard": {
-      "title": "Bảng kết bạn",
+      "title": "Yoohoo",
       "body": "Thẻ kết bạn lưu những gì bạn nhập vào và ở chế độ công khai cho đến khi hết hạn hoặc bạn xóa nó."
     },
     "codeBoard": {
@@ -1361,7 +1361,7 @@
         "body": "Cửa hàng, thành tựu, kích thước và các danh sách khác mà bạn có thể sắp xếp và tìm kiếm."
       },
       "guides": {
-        "title": "Hướng dẫn",
+        "title": "Life Guide",
         "body": "Do người chơi viết, cho lúc mới bắt đầu và cho cả những chi tiết tinh tế hơn."
       },
       "dailies": {
@@ -1369,7 +1369,7 @@
         "body": "Một danh sách việc cần làm tự xóa vào lúc làm mới hằng ngày."
       },
       "calendar": {
-        "title": "Lịch",
+        "title": "Event Center",
         "body": "Sự kiện, đếm ngược, sinh nhật, các mùa và các đợt chợ."
       },
       "news": {
@@ -1579,7 +1579,7 @@
         "body": "Mỗi hàng xóm yêu thích, thích và không thích gì."
       },
       "calendar": {
-        "title": "Lịch",
+        "title": "Event Center",
         "body": "Sự kiện, đếm ngược, sinh nhật, các mùa và các đợt chợ."
       },
       "data": {
@@ -1604,7 +1604,7 @@
         "label": "Bản đồ tương tác"
       },
       "studio": {
-        "title": "Phòng phối đồ",
+        "title": "My Look",
         "body": "Mặc thử trang phục và cả bộ trang phục ở dạng 3D."
       },
       "catch": {
@@ -1632,7 +1632,7 @@
         "body": "Chọn nội thất, cả một bộ hoặc món ăn để nhận một danh sách gồm mọi nguyên liệu bạn cần."
       },
       "friends": {
-        "title": "Bảng kết bạn",
+        "title": "Yoohoo",
         "body": "Chia sẻ Mã Trời Sao và tìm người chơi để kết bạn trên máy chủ của bạn."
       },
       "codeBoard": {
@@ -1741,7 +1741,7 @@
       "appearance": {
         "name": "Ngoại hình",
         "blurb": "Trang phục, kiểu tóc và thuốc nhuộm tóc.",
-        "body": "Tủ quần áo gom các món trang phục thành những bộ có tên, và một số bộ đi kèm kiểu tóc và kiểu mắt. Tại Tiệm Tóc Ma Thuật, các cặp hoa được đổi lấy thuốc nhuộm tóc: hoa nhuộm màu nền còn Bọt Tóc Ma Thuật nhuộm màu highlight. Phòng phối đồ cho bạn thử trang phục và cả bộ trang phục dưới dạng 3D."
+        "body": "Tủ quần áo gom các món trang phục thành những bộ có tên, và một số bộ đi kèm kiểu tóc và kiểu mắt. Tại Tiệm Tóc Ma Thuật, các cặp hoa được đổi lấy thuốc nhuộm tóc: hoa nhuộm màu nền còn Bọt Tóc Ma Thuật nhuộm màu highlight. My Look cho bạn thử trang phục và cả bộ trang phục dưới dạng 3D."
       },
       "starsea-voyage": {
         "name": "Du Hành Biển Sao",
@@ -1989,8 +1989,8 @@
     "piecesMissing": "{count, plural, other {Không tải được # món}}"
   },
   "studio": {
-    "title": "Phòng phối đồ",
-    "pageTitle": "Phòng phối đồ: phối đồ cho nhân vật của bạn ở dạng 3D",
+    "title": "My Look",
+    "pageTitle": "My Look: phối đồ cho nhân vật của bạn ở dạng 3D",
     "lead": "Phối đồ 3D cho nhân vật với mọi bộ trang phục và mọi món đồ trên wiki, tạo dáng, rồi lưu diện mạo hoặc chia sẻ dưới dạng hình ảnh.",
     "stageLabel": "Nhân vật của bạn trong bộ đồ đã chọn",
     "none": "Không có",
@@ -2203,8 +2203,8 @@
       "copyLink": "Sao chép liên kết",
       "apps": "Chia sẻ qua ứng dụng",
       "postLabel": "Xem trước bài đăng",
-      "post": "Xem bộ đồ “{name}” của mình ({count, plural, other {# món}}) trong phòng phối đồ của Miracle Parade nhé! #PetitPlanet {url}",
-      "redditTitle": "Bộ đồ “{name}” của mình trong phòng phối đồ Petit Planet",
+      "post": "Xem bộ đồ “{name}” của mình ({count, plural, other {# món}}) trong My Look của Miracle Parade nhé! #PetitPlanet {url}",
+      "redditTitle": "Bộ đồ “{name}” của mình trong My Look Petit Planet",
       "includesCharacter": "Liên kết chứa toàn bộ diện mạo, gồm cả tóc, mắt và màu sắc của nhân vật.",
       "cardPieces": "{count, plural, other {# món}}",
       "postTo": "Đăng",
@@ -2212,7 +2212,7 @@
       "linkFailed": "Không sao chép được liên kết. Thanh địa chỉ có cùng liên kết đó.",
       "imageFailed": "Không sao chép được ảnh. Hãy dùng Tải PNG thay thế.",
       "appsFailed": "Không mở được chia sẻ. Hãy sao chép liên kết thay thế.",
-      "metaDescription": "Diện mạo phối trong Phòng phối đồ ({pieces}). Mở liên kết để xem 3D và mặc thử."
+      "metaDescription": "Diện mạo phối trong My Look ({pieces}). Mở liên kết để xem 3D và mặc thử."
     },
     "a11y": {
       "stage": "{name}: {pieces}. {action}",
@@ -2485,7 +2485,7 @@
     "setInList": "Cả {count} món đã có trong danh sách"
   },
   "friendBoard": {
-    "title": "Bảng kết bạn",
+    "title": "Yoohoo",
     "pageTitle": "Mã kết bạn Petit Planet: chia sẻ Mã Trời Sao và tìm người chơi để kết bạn",
     "lead": "Đăng Mã Trời Sao để người chơi khác có thể kết bạn hoặc ghé thăm hành tinh của bạn, và tìm người chơi trên máy chủ của bạn. Xem bảng không cần tài khoản.",
     "rulesTitle": "Quy định của bảng",
@@ -2604,7 +2604,7 @@
     "ends": "Kết thúc {date}",
     "copy": "Sao chép mã {code}",
     "removeFailed": "Không gỡ được bài đăng. Hãy thử lại.",
-    "toFriends": "Tìm người chơi để kết bạn? Xem bảng kết bạn.",
+    "toFriends": "Tìm người chơi để kết bạn? Xem Yoohoo.",
     "fromFriends": "Lời mời sự kiện và bài tìm nhóm nằm ở bảng Mã và nhóm.",
     "toLibrary": "Đang tìm mã bản thiết kế? Giờ chúng có thư viện riêng, kèm ảnh và mọi món đồ mỗi bản cần."
   },
@@ -3706,7 +3706,7 @@
     "guides": "hướng dẫn, mẹo, người mới",
     "images": "hình ảnh, biểu tượng, minh họa, hình nền",
     "starsea-call": "gacha, banner, quay, tỉ lệ",
-    "gallery": "bộ sưu tập, bách khoa, cá, côn trùng, sinh vật",
+    "omnidex": "bộ sưu tập, bách khoa, cá, côn trùng, sinh vật",
     "neighbors": "cư dân, nhân vật, sinh nhật",
     "shops": "cửa hàng, mua, thương nhân",
     "currencies": "tiền, xu, tiền tệ, tiền tệ cao cấp",

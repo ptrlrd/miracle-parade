@@ -33,7 +33,7 @@
     "showFewer": "Afficher moins",
     "birthdayToday": "Aujourd'hui",
     "nextBirthday": "Le prochain",
-    "pageTitle": "Calendrier de P'tite Planète : événements, anniversaires, saisons et comptes à rebours"
+    "pageTitle": "Event Center de P'tite Planète : événements, anniversaires, saisons et comptes à rebours"
   },
   "planet": {
     "setMine": "C'est ma planète",
@@ -167,11 +167,11 @@
   },
   "nav": {
     "news": "Actualités",
-    "calendar": "Calendrier",
+    "calendar": "Event Center",
     "home": "Accueil",
     "neighbors": "Voisins",
     "npcs": "PNJ",
-    "gallery": "Omnidex",
+    "omnidex": "Omnidex",
     "furniture": "Mobilier",
     "furniture-sets": "Ensembles de mobilier",
     "clothing": "Vêtements",
@@ -188,7 +188,7 @@
     "systems": "Systèmes",
     "data": "Données",
     "images": "Images",
-    "guides": "Guides",
+    "guides": "Life Guide",
     "tools": "Outils",
     "changelog": "Journal des modifications",
     "search": "Rechercher",
@@ -204,7 +204,7 @@
       "community": "Communauté"
     },
     "tab": {
-      "gallery": "Omnidex"
+      "omnidex": "Omnidex"
     }
   },
   "kinds": {
@@ -578,7 +578,7 @@
       "furniture-sets": "toutes les pièces d'un ensemble",
       "outfit-sets": "toutes les pièces d'une tenue",
       "images": "Émojis, stickers, toutes les icônes",
-      "gallery": "poissons, insectes, cultures, plats"
+      "omnidex": "poissons, insectes, cultures, plats"
     },
     "neighborsAll": "Les {count} voisins",
     "npcsAll": "Les {count} PNJ",
@@ -675,7 +675,7 @@
         "intro": "Les animateurs et marchands du Bazar galactique et les personnages des histoires de voisins : qui ils sont et où les trouver.",
         "searchPlaceholder": "Rechercher des PNJ"
       },
-      "gallery": {
+      "omnidex": {
         "noun": "entrées"
       },
       "furniture": {
@@ -952,7 +952,7 @@
     "view3d": "Voir en 3D",
     "viewPicture": "Revenir à l'image",
     "tryOn": "Essayer",
-    "openStudio": "Ouvrir dans le studio de tenues",
+    "openStudio": "Ouvrir dans le My Look",
     "countsAs": "Compte comme",
     "taste": "Goût",
     "tastes": {
@@ -1199,7 +1199,7 @@
       "descriptionField": "Résumé",
       "descriptionHelp": "Une ou deux phrases sur le contenu du guide. Affiché dans les listes et les résultats de recherche.",
       "notesField": "Texte",
-      "notesHelp": "Rédigé en Markdown : commence une ligne par ## pour un titre de section, par - pour un élément de liste, utilise **gras**, et [des mots](/gallery/some-entry) pour un lien vers une page du wiki. Les sections forment le sommaire.",
+      "notesHelp": "Rédigé en Markdown : commence une ligne par ## pour un titre de section, par - pour un élément de liste, utilise **gras**, et [des mots](/omnidex/some-entry) pour un lien vers une page du wiki. Les sections forment le sommaire.",
       "detailsTitle": "Détails",
       "preview": "Aperçu",
       "sent": "Ton guide a été envoyé en relecture. Il apparaîtra sur le site une fois approuvé par un éditeur.",
@@ -1305,7 +1305,7 @@
       "body": "Demande à un admin sur le serveur Discord de Miracle Parade et ton compte sera supprimé."
     },
     "friendCard": {
-      "title": "Tableau des amis",
+      "title": "Yoohoo",
       "body": "Une carte d'ami conserve ce que tu y écris et reste publique jusqu'à son expiration ou jusqu'à ce que tu la supprimes."
     },
     "codeBoard": {
@@ -1361,7 +1361,7 @@
         "body": "Boutiques, succès, tailles et autres listes à trier et à parcourir."
       },
       "guides": {
-        "title": "Guides",
+        "title": "Life Guide",
         "body": "Écrits par des joueurs, pour bien débuter comme pour les détails les plus fins."
       },
       "dailies": {
@@ -1369,7 +1369,7 @@
         "body": "Une liste de tâches qui se vide toute seule à la réinitialisation quotidienne."
       },
       "calendar": {
-        "title": "Calendrier",
+        "title": "Event Center",
         "body": "Événements, comptes à rebours, anniversaires, saisons et périodes du marché."
       },
       "news": {
@@ -1579,7 +1579,7 @@
         "body": "Ce que chaque voisin adore, aime et n'aime pas."
       },
       "calendar": {
-        "title": "Calendrier",
+        "title": "Event Center",
         "body": "Événements, comptes à rebours, anniversaires, saisons et périodes du marché."
       },
       "data": {
@@ -1604,7 +1604,7 @@
         "label": "Carte interactive"
       },
       "studio": {
-        "title": "Studio de tenues",
+        "title": "My Look",
         "body": "Essaie des vêtements et des tenues complètes en 3D."
       },
       "catch": {
@@ -1632,7 +1632,7 @@
         "body": "Choisis des meubles, un ensemble entier ou des plats et obtiens une seule liste de tous les matériaux nécessaires."
       },
       "friends": {
-        "title": "Tableau des amis",
+        "title": "Yoohoo",
         "body": "Partage ton code stellaire et trouve des joueurs à ajouter sur ton serveur."
       },
       "codeBoard": {
@@ -1741,7 +1741,7 @@
       "appearance": {
         "name": "Apparence",
         "blurb": "Tenues, coiffures et teinture capillaire.",
-        "body": "La garde-robe regroupe les vêtements en ensembles nommés, et certains ensembles s'accompagnent de coiffures et de styles d'yeux. Au Salon Magicoiff, des paires de fleurs s'échangent contre de la teinture capillaire : les fleurs teignent la couleur de base et les Bulles enchantées teignent les mèches. Le studio de tenues permet d'essayer des vêtements et des ensembles complets en 3D."
+        "body": "La garde-robe regroupe les vêtements en ensembles nommés, et certains ensembles s'accompagnent de coiffures et de styles d'yeux. Au Salon Magicoiff, des paires de fleurs s'échangent contre de la teinture capillaire : les fleurs teignent la couleur de base et les Bulles enchantées teignent les mèches. Le My Look permet d'essayer des vêtements et des ensembles complets en 3D."
       },
       "starsea-voyage": {
         "name": "Voyage stellaire",
@@ -1989,8 +1989,8 @@
     "piecesMissing": "{count, plural, one {# pièce n'a pas pu être chargée} other {# pièces n'ont pas pu être chargées}}"
   },
   "studio": {
-    "title": "Studio de tenues",
-    "pageTitle": "Studio de tenues : habille ton personnage en 3D",
+    "title": "My Look",
+    "pageTitle": "My Look : habille ton personnage en 3D",
     "lead": "Habille un personnage en 3D avec tous les ensembles de tenues et tous les vêtements du wiki, choisis une pose, puis enregistre la tenue ou partage-la en image.",
     "stageLabel": "Ton personnage dans la tenue choisie",
     "none": "Aucun",
@@ -2002,7 +2002,7 @@
     "tryOn": "Essayer",
     "tryOnSaved": "Affiché sur votre personnage enregistré.",
     "tryOnDefault": "Affiché sur le personnage de départ du jeu.",
-    "openStudio": "Ouvrir dans le studio de tenues",
+    "openStudio": "Ouvrir dans le My Look",
     "tabs": {
       "label": "Armoire à vêtements",
       "outfits": "Tenues",
@@ -2203,8 +2203,8 @@
       "copyLink": "Copier le lien",
       "apps": "Partager via une appli",
       "postLabel": "Aperçu de la publication",
-      "post": "Découvrez ma tenue « {name} » ({count, plural, one {# pièce} other {# pièces}}) dans le studio de tenues de Miracle Parade ! #PetitPlanet {url}",
-      "redditTitle": "Ma tenue « {name} » dans le studio de tenues de Petit Planet",
+      "post": "Découvrez ma tenue « {name} » ({count, plural, one {# pièce} other {# pièces}}) dans le My Look de Miracle Parade ! #PetitPlanet {url}",
+      "redditTitle": "Ma tenue « {name} » dans le My Look de Petit Planet",
       "includesCharacter": "Le lien contient toute la tenue, y compris la coiffure, les yeux et les couleurs de ton personnage.",
       "cardPieces": "{count, plural, one {# pièce} other {# pièces}}",
       "postTo": "Publier",
@@ -2212,7 +2212,7 @@
       "linkFailed": "Impossible de copier le lien. Votre barre d'adresse contient le même lien.",
       "imageFailed": "Impossible de copier l'image. Utilisez plutôt « Télécharger le PNG ».",
       "appsFailed": "Le partage ne s'est pas ouvert. Copiez plutôt le lien.",
-      "metaDescription": "Une tenue créée dans le Studio de tenues ({pieces}). Ouvrez le lien pour la voir en 3D et l'essayer."
+      "metaDescription": "Une tenue créée dans le My Look ({pieces}). Ouvrez le lien pour la voir en 3D et l'essayer."
     },
     "a11y": {
       "stage": "{name} : {pieces}. {action}",
@@ -2485,7 +2485,7 @@
     "setInList": "{count, plural, one {La pièce est dans ta liste} other {Les # pièces sont dans ta liste}}"
   },
   "friendBoard": {
-    "title": "Tableau des amis",
+    "title": "Yoohoo",
     "pageTitle": "Codes d'ami P'tite Planète : partage ton code stellaire et trouve des joueurs à ajouter",
     "lead": "Publie ton code stellaire pour que d'autres joueurs puissent t'ajouter ou visiter ta planète, et trouve des joueurs sur ton serveur. Aucun compte n'est nécessaire pour lire le tableau.",
     "rulesTitle": "Règles du tableau",
@@ -2604,7 +2604,7 @@
     "ends": "Fin le {date}",
     "copy": "Copier le code {code}",
     "removeFailed": "La publication n'a pas pu être retirée. Réessaie.",
-    "toFriends": "Tu cherches des joueurs à ajouter ? Va voir le tableau des amis.",
+    "toFriends": "Tu cherches des joueurs à ajouter ? Va voir le Yoohoo.",
     "fromFriends": "Les invitations et recherches de groupe sont sur le tableau Codes et groupes.",
     "toLibrary": "Tu cherches des codes de plan ? Ils ont maintenant leur propre bibliothèque, avec des images et tous les objets nécessaires."
   },
@@ -3706,7 +3706,7 @@
     "guides": "guides, astuces, conseils, débutant",
     "images": "images, icônes, illustrations, fonds d'écran",
     "starsea-call": "gacha, bannières, tirages, taux",
-    "gallery": "collection, encyclopédie, poissons, insectes, créatures",
+    "omnidex": "collection, encyclopédie, poissons, insectes, créatures",
     "neighbors": "habitants, personnages, anniversaires",
     "shops": "boutiques, acheter, marchands",
     "currencies": "argent, pièces, monnaie, monnaie premium",

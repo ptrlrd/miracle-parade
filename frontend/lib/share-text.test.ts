@@ -3,13 +3,13 @@ import { fileSlug, shareLinks, studioUrl } from "./share-text";
 
 describe("studioUrl", () => {
   it("builds the absolute address with the locale prefix", () => {
-    expect(studioUrl("eng", "?wear=1&full=1")).toBe("https://miracleparade.com/tools/outfit-studio?wear=1&full=1");
-    expect(studioUrl("jpn", "")).toBe("https://miracleparade.com/jpn/tools/outfit-studio");
+    expect(studioUrl("eng", "?wear=1&full=1")).toBe("https://miracleparade.com/tools/my-look?wear=1&full=1");
+    expect(studioUrl("jpn", "")).toBe("https://miracleparade.com/jpn/tools/my-look");
   });
 });
 
 describe("shareLinks", () => {
-  const url = "https://miracleparade.com/fra/tools/outfit-studio?wear=1.2&full=1";
+  const url = "https://miracleparade.com/fra/tools/my-look?wear=1.2&full=1";
 
   it("encodes the post for X and Bluesky without repeating the link", () => {
     const links = shareLinks({ url, text: `Ma tenue « Étoile » & co ${url}`, title: "Ma tenue" });

@@ -77,7 +77,7 @@ describe("the character a post saves", () => {
 describe("outfit post fields", () => {
   it("reads a look code from a code or a pasted studio link", () => {
     expect(lookCodeFrom("AREHwNgDAAAAANsHAwpnbG92ZS1wb3NlGXg")).toBe("AREHwNgDAAAAANsHAwpnbG92ZS1wb3NlGXg");
-    expect(lookCodeFrom("https://miracleparade.com/tools/outfit-studio?l=AREHwNgDAAAAANsH")).toBe("AREHwNgDAAAAANsH");
+    expect(lookCodeFrom("https://miracleparade.com/tools/my-look?l=AREHwNgDAAAAANsH")).toBe("AREHwNgDAAAAANsH");
     expect(lookCodeFrom("/minicorner/outfits/share?look=AREHwNgDAAAAANsH")).toBe("AREHwNgDAAAAANsH");
     expect(lookCodeFrom("https://example.com/?wear=1.2")).toBe("");
     expect(lookCodeFrom("short")).toBe("");

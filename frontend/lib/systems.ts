@@ -7,14 +7,15 @@ import {
   type RouteSegment,
 } from "@/lib/entity-links";
 import type { ToolHref } from "@/lib/tool-links";
+import type { LeafTone } from "@/app/components/ui/section";
 import type { MarkName } from "@/app/components/icons/ArtMark";
 import type { EntityKind } from "@/types/game-data";
 
-export type SectionHref = `/${RouteSegment}` | `/${RouteSegment}/${string}` | "/calendar";
+export type SectionHref = `/${RouteSegment}` | `/${RouteSegment}/${string}` | "/event-center";
 
 export interface GameSystem {
   slug: string;
-  tone: RouteSegment | "action";
+  tone: LeafTone;
   art: MarkName;
   tables: readonly string[];
   guides: readonly string[];
@@ -30,7 +31,7 @@ export const SYSTEMS = [
     tables: ["catching", "creature-sizes", "creature-trivia"],
     guides: [],
     tools: ["/tools/catch-now"],
-    sections: ["/gallery"],
+    sections: ["/omnidex"],
   },
   {
     slug: "omni-gallery",
@@ -39,7 +40,7 @@ export const SYSTEMS = [
     tables: ["omni-gallery", "omnidex"],
     guides: [],
     tools: [],
-    sections: ["/gallery"],
+    sections: ["/omnidex"],
   },
   {
     slug: "farming",
@@ -48,7 +49,7 @@ export const SYSTEMS = [
     tables: ["farming", "crop-grades", "growth-stages", "drops"],
     guides: ["farming"],
     tools: ["/tools/profit-calculator"],
-    sections: ["/gallery", "/items"],
+    sections: ["/omnidex", "/items"],
   },
   {
     slug: "flowers",
@@ -112,7 +113,7 @@ export const SYSTEMS = [
     tone: "clothing",
     tables: ["outfit-sets", "hair-dye"],
     guides: [],
-    tools: ["/tools/outfit-studio"],
+    tools: ["/tools/my-look"],
     sections: ["/clothing", "/outfit-sets"],
   },
   {
@@ -149,7 +150,7 @@ export const SYSTEMS = [
     tables: ["weather", "season-of-snowfall"],
     guides: ["current-event-walkthrough"],
     tools: [],
-    sections: ["/calendar"],
+    sections: ["/event-center"],
   },
   {
     slug: "money",

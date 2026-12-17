@@ -80,7 +80,7 @@ const DESK_CODES = 3;
 const DESK_POOLS = 4;
 const SEASON_TILES = 6;
 const PHONE_SEASON_TILES = 4;
-const CORE_SECTIONS = ["neighbors", "gallery", "furniture", "recipes", "starsea"] as const;
+const CORE_SECTIONS = ["neighbors", "omnidex", "furniture", "recipes", "starsea"] as const;
 type CoreSection = (typeof CORE_SECTIONS)[number];
 
 function SeeAll({ full, short }: { full: string; short: string }) {
@@ -268,7 +268,7 @@ export default async function HomePage() {
 
   const coreCounts: Record<CoreSection, number> = {
     neighbors: neighbors.length,
-    gallery: gallery.length,
+    omnidex: gallery.length,
     furniture: furniture.length,
     recipes: recipes.length,
     starsea: planetoids.length,

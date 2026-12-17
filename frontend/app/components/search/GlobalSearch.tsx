@@ -42,7 +42,7 @@ const ANCHOR_MIN_WIDTH = 448;
 const ANCHOR_MIN_VIEWPORT = 640;
 const VIEWPORT_MARGIN = 8;
 const optionId = (index: number) => `global-search-option-${index}`;
-const BROWSE_KEYS: readonly NavItemKey[] = ["neighbors", "gallery", "furniture", "recipes", "starsea", "guides", "data"];
+const BROWSE_KEYS: readonly NavItemKey[] = ["neighbors", "omnidex", "furniture", "recipes", "starsea", "guides", "data"];
 const BROWSE_NAV = BROWSE_KEYS.flatMap((key) => NAV_ITEMS.filter((item) => item.key === key));
 
 type Item =

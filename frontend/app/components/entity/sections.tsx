@@ -103,12 +103,12 @@ export function Crumbs({ entity }: { entity: Entity }) {
             {t(sectionTitleKey(segment))}
           </Link>
         </li>
-        {segment === "gallery" && (
+        {segment === "omnidex" && (
           <>
             {sep}
             <li className="shrink-0 max-[26rem]:hidden">
               <Link
-                href={`/gallery?type=${entity.kind === "critter" ? entity.category : entity.kind}`}
+                href={`/omnidex?type=${entity.kind === "critter" ? entity.category : entity.kind}`}
                 className={crumb}
               >
                 {type}
@@ -119,7 +119,7 @@ export function Crumbs({ entity }: { entity: Entity }) {
             </li>
           </>
         )}
-        {segment !== "gallery" && sep}
+        {segment !== "omnidex" && sep}
         <li aria-current="page" className="min-w-0 truncate">
           {localize(entity.name, locale)}
         </li>

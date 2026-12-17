@@ -10,7 +10,7 @@ import { useShellStrings } from "./strings";
 
 const SOCIAL_ICON = { X: XIcon, Instagram: InstagramIcon, TikTok: TikTokIcon, YouTube: YouTubeIcon };
 const FOOTER_SECTIONS = DATABASE_NAV.filter((item) =>
-  (["neighbors", "gallery", "furniture", "recipes", "starsea"] as const).some((key) => key === item.key),
+  (["neighbors", "omnidex", "furniture", "recipes", "starsea"] as const).some((key) => key === item.key),
 );
 const POPULAR_GUIDES = [
   { href: "/guides/luca-arbor-levels", label: "footerArbor" },

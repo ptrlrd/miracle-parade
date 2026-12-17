@@ -325,12 +325,12 @@ describe("Omnidex list", () => {
     unlock: { value: null },
   } as Entity;
   const listed = [
-    ...BROWSE_KINDS.gallery.flatMap((kind) =>
-      ((FIXTURES[kind] ?? []) as Entity[]).filter((entity) => listedIn("gallery", entity)),
+    ...BROWSE_KINDS.omnidex.flatMap((kind) =>
+      ((FIXTURES[kind] ?? []) as Entity[]).filter((entity) => listedIn("omnidex", entity)),
     ),
     bare,
   ];
-  const { config, items } = buildBrowseData(DIRECTORIES.gallery as DirectoryDef<Entity>, listed, ctx);
+  const { config, items } = buildBrowseData(DIRECTORIES.omnidex as DirectoryDef<Entity>, listed, ctx);
   const dishes = listed.filter((entity) => entity.kind === "recipe");
 
   it("lists dishes next to creatures, crops and forage but not crafting recipes", () => {
@@ -369,7 +369,7 @@ describe("Omnidex list", () => {
   });
 
   it("recognizes cooking recipes only", () => {
-    expect(listedIn("gallery", { kind: "recipe", id: "recipe.furniture-card" })).toBe(false);
+    expect(listedIn("omnidex", { kind: "recipe", id: "recipe.furniture-card" })).toBe(false);
     expect(listedIn("recipes", { kind: "recipe", id: "recipe.furniture-card" })).toBe(true);
   });
 });

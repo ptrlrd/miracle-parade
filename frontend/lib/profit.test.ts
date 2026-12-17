@@ -180,7 +180,7 @@ describe("reading sell prices", () => {
       name: "Calico Koi",
       kind: "critter",
       category: "fish",
-      href: "/gallery/calico-koi",
+      href: "/omnidex/calico-koi",
       icon: "https://cdn.example/koi.webp",
       price: 35,
       starPrices: [35, 39, 1045],

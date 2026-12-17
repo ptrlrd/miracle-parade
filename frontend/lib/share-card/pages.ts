@@ -75,7 +75,7 @@ export function directorySegment(href: string): RouteSegment | null {
 export const SEGMENT_TONE: Record<RouteSegment, CardTone> = {
   neighbors: "neighbors",
   npcs: "neighbors",
-  gallery: "gallery",
+  omnidex: "gallery",
   furniture: "furniture",
   "furniture-sets": "furniture",
   clothing: "clothing",

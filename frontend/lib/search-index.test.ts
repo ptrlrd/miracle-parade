@@ -33,7 +33,7 @@ describe("searching the index in the browser", () => {
   it("builds the page address and art from the entry", () => {
     const [group] = searchIndex(index, "chub", 5);
     expect(group.kind).toBe("critter");
-    expect(group.results[0].href).toBe("/gallery/pale-chub");
+    expect(group.results[0].href).toBe("/omnidex/pale-chub");
     expect(group.results[0].art).toEqual({ id: "critter.1", kind: "critter", category: "fish" });
   });
 

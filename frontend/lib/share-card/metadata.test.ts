@@ -29,7 +29,7 @@ describe("share card metadata", () => {
   });
 
   it("sends a large picture card to X with the same image", () => {
-    const images = shareCardImages("kor", "/calendar", "Calendar");
+    const images = shareCardImages("kor", "/event-center", "Calendar");
     expect(twitterCard(images)).toEqual({ card: "summary_large_image", images });
   });
 
