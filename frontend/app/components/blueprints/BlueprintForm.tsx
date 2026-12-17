@@ -42,6 +42,7 @@ import {
   draftOfBlueprint,
   fitImage,
   fitsUpload,
+  IMAGE_CHARS_MAX,
   isBlueprintId,
   removePiece,
   setQty,
@@ -92,6 +93,7 @@ async function decode(file: File): Promise<CanvasImageSource & { width: number; 
 
 export async function shrinkPictureResult(
   file: File,
+  maxChars = IMAGE_CHARS_MAX,
 ): Promise<{ data: string; problem?: undefined } | { data: null; problem: "unreadablePicture" | "tooBig" }> {
   let source: CanvasImageSource & { width: number; height: number };
   try {
@@ -110,7 +112,7 @@ export async function shrinkPictureResult(
   for (const quality of IMAGE_QUALITIES) {
     for (const type of PICTURE_TYPES) {
       const url = canvas.toDataURL(type, quality);
-      if (url.startsWith(`data:${type}`) && fitsUpload(url)) return { data: url };
+      if (url.startsWith(`data:${type}`) && fitsUpload(url, maxChars)) return { data: url };
     }
   }
   return { data: null, problem: "tooBig" };

@@ -33,7 +33,7 @@
     "showFewer": "Tampilkan lebih sedikit",
     "birthdayToday": "Hari ini",
     "nextBirthday": "Berikutnya",
-    "pageTitle": "Kalender Petit Planet: event, ulang tahun, musim, dan hitung mundur"
+    "pageTitle": "Event Center Petit Planet: event, ulang tahun, musim, dan hitung mundur"
   },
   "planet": {
     "setMine": "Ini planetku",
@@ -167,11 +167,11 @@
   },
   "nav": {
     "news": "Berita",
-    "calendar": "Kalender",
+    "calendar": "Event Center",
     "home": "Beranda",
     "neighbors": "Tetangga",
     "npcs": "NPC",
-    "gallery": "Omni-Gallery",
+    "gallery": "Omnidex",
     "furniture": "Furnitur",
     "furniture-sets": "Set furnitur",
     "clothing": "Pakaian",
@@ -188,7 +188,7 @@
     "systems": "Sistem",
     "data": "Data",
     "images": "Gambar",
-    "guides": "Panduan",
+    "guides": "Life Guide",
     "tools": "Alat",
     "changelog": "Catatan perubahan",
     "search": "Cari",
@@ -204,8 +204,9 @@
       "community": "Komunitas"
     },
     "tab": {
-      "gallery": "Galeri"
-    }
+      "gallery": "Omnidex"
+    },
+    "passport": "Paspor"
   },
   "kinds": {
     "neighbor": "Tetangga",
@@ -249,6 +250,9 @@
     "fish": "Ikan",
     "bug": "Serangga",
     "critter": "Satwa"
+  },
+  "omnidexType": {
+    "dish": "Hidangan"
   },
   "season": {
     "spring": "Musim Semi",
@@ -555,7 +559,6 @@
     "tileBlurb": {
       "neighbors": "hadiah, ulang tahun",
       "npcs": "Bazar, cerita",
-      "gallery": "ikan, serangga, tanaman panen",
       "furniture": "set, ukuran",
       "clothing": "atasan, topi, sepatu",
       "recipes": "material",
@@ -575,7 +578,8 @@
       "islets": "hewan, produk lokal",
       "furniture-sets": "semua item dalam satu set",
       "outfit-sets": "semua item dalam satu set pakaian",
-      "images": "Emoji, stiker, semua ikon"
+      "images": "Emoji, stiker, semua ikon",
+      "gallery": "ikan, serangga, tanaman panen, hidangan"
     },
     "neighborsAll": "Semua {count} Tetangga",
     "npcsAll": "Semua {count} NPC",
@@ -673,9 +677,7 @@
         "searchPlaceholder": "Cari NPC"
       },
       "gallery": {
-        "noun": "entri",
-        "intro": "Semua ikan, serangga, satwa, tanaman panen, dan temuan alam: di mana dan kapan menemukannya serta berapa harga jualnya.",
-        "searchPlaceholder": "Cari galeri"
+        "noun": "entri"
       },
       "furniture": {
         "noun": "furnitur",
@@ -783,7 +785,8 @@
       "cost": "Biaya",
       "pieceCount": "Jumlah item",
       "pieceList": "Item dalam set",
-      "countsAs": "Dihitung sebagai"
+      "countsAs": "Dihitung sebagai",
+      "dishType": "Jenis hidangan"
     },
     "showMore": "Tampilkan lagi (sisa {count})",
     "metaTitles": {
@@ -950,7 +953,7 @@
     "view3d": "Lihat dalam 3D",
     "viewPicture": "Kembali ke gambar",
     "tryOn": "Coba pakai",
-    "openStudio": "Buka di studio pakaian",
+    "openStudio": "Buka di My Look",
     "countsAs": "Dihitung sebagai",
     "taste": "Rasa",
     "tastes": {
@@ -1303,7 +1306,7 @@
       "body": "Minta kepada admin di server Discord Miracle Parade dan akunmu akan dihapus."
     },
     "friendCard": {
-      "title": "Papan teman",
+      "title": "Yoohoo",
       "body": "Kartu teman menyimpan apa yang kamu ketik di dalamnya dan bersifat publik sampai kedaluwarsa atau kamu hapus."
     },
     "codeBoard": {
@@ -1359,7 +1362,7 @@
         "body": "Toko, pencapaian, ukuran, dan daftar lain yang bisa kamu urutkan dan cari."
       },
       "guides": {
-        "title": "Panduan",
+        "title": "Life Guide",
         "body": "Ditulis oleh pemain, untuk memulai dan untuk hal-hal yang lebih mendalam."
       },
       "dailies": {
@@ -1367,7 +1370,7 @@
         "body": "Daftar periksa yang mengosongkan dirinya sendiri saat reset harian."
       },
       "calendar": {
-        "title": "Kalender",
+        "title": "Event Center",
         "body": "Event, hitung mundur, ulang tahun, musim, dan periode pasar."
       },
       "news": {
@@ -1577,7 +1580,7 @@
         "body": "Apa yang disukai, disenangi, dan dibenci setiap Tetangga."
       },
       "calendar": {
-        "title": "Kalender",
+        "title": "Event Center",
         "body": "Event, hitung mundur, ulang tahun, musim, dan periode pasar."
       },
       "data": {
@@ -1602,7 +1605,7 @@
         "label": "Peta interaktif"
       },
       "studio": {
-        "title": "Studio pakaian",
+        "title": "My Look",
         "body": "Coba pakaian dan seluruh set pakaian dalam 3D."
       },
       "catch": {
@@ -1630,7 +1633,7 @@
         "body": "Pilih furnitur, satu set utuh, atau hidangan dan dapatkan satu daftar berisi semua material yang kamu butuhkan."
       },
       "friends": {
-        "title": "Papan teman",
+        "title": "Yoohoo",
         "body": "Bagikan Star Code-mu dan temukan pemain untuk ditambahkan di servermu."
       },
       "codeBoard": {
@@ -1672,6 +1675,10 @@
       "blueprints": {
         "title": "MiniCorner",
         "body": "Kode cetak biru ruangan dan taman dari pemain lain, beserta semua bagian yang dibutuhkan."
+      },
+      "passport": {
+        "title": "Paspor Planet",
+        "body": "Kartu bergambar berisi namamu, Star Code, dan sahabat terbaik untuk dibagikan di mana saja."
       }
     },
     "groups": {
@@ -1739,7 +1746,7 @@
       "appearance": {
         "name": "Penampilan",
         "blurb": "Pakaian, gaya rambut, dan pewarna rambut.",
-        "body": "Lemari pakaian mengelompokkan pakaian ke dalam set bernama, dan sebagian set dilengkapi gaya rambut dan gaya mata. Di Spellbound Salon, sepasang bunga ditukar dengan pewarna rambut: bunga mewarnai warna dasar dan Spellbubble mewarnai highlight rambut. Studio pakaian memungkinkanmu mencoba pakaian dan set pakaian lengkap dalam 3D."
+        "body": "Lemari pakaian mengelompokkan pakaian ke dalam set bernama, dan sebagian set dilengkapi gaya rambut dan gaya mata. Di Spellbound Salon, sepasang bunga ditukar dengan pewarna rambut: bunga mewarnai warna dasar dan Spellbubble mewarnai highlight rambut. My Look memungkinkanmu mencoba pakaian dan set pakaian lengkap dalam 3D."
       },
       "starsea-voyage": {
         "name": "Starsea Voyage",
@@ -2009,8 +2016,8 @@
     "piecesMissing": "{count, plural, other {# bagian tidak bisa dimuat}}"
   },
   "studio": {
-    "title": "Studio pakaian",
-    "pageTitle": "Studio pakaian: dandani karaktermu dalam 3D",
+    "title": "My Look",
+    "pageTitle": "My Look: dandani karaktermu dalam 3D",
     "lead": "Dandani karakter dalam 3D dengan setiap set pakaian dan setiap pakaian di wiki, pilih pose, lalu simpan tampilannya atau bagikan sebagai gambar.",
     "stageLabel": "Karaktermu dengan pakaian yang dipilih",
     "none": "Tidak ada",
@@ -2022,13 +2029,7 @@
     "tryOn": "Coba pakai",
     "tryOnSaved": "Ditampilkan pada karakter tersimpanmu.",
     "tryOnDefault": "Ditampilkan pada karakter awal game.",
-    "openStudio": "Buka di studio pakaian",
-    "tabs": {
-      "label": "Lemari Pakaian",
-      "outfits": "Set",
-      "clothing": "Pakaian",
-      "appearance": "Makeup & Rambut"
-    },
+    "openStudio": "Buka di My Look",
     "slots": {
       "hair": "Gaya Rambut",
       "eyes": "Mata",
@@ -2047,44 +2048,11 @@
       "handheld": "Aksesori Genggam"
     },
     "appearance": {
-      "label": "Makeup & Rambut",
-      "hair": "Rambut",
       "eyes": "Mata",
       "brows": "Alis",
       "skin": "Warna kulit",
       "hairColor": "Warna rambut",
       "eyeColor": "Warna mata"
-    },
-    "swatches": {
-      "skin": {
-        "1": "Cerah",
-        "2": "Kemerahan",
-        "3": "Sawo matang",
-        "4": "Gelap"
-      },
-      "hair": {
-        "1": "Hitam",
-        "2": "Cokelat",
-        "3": "Pirang",
-        "4": "Merah",
-        "5": "Krem",
-        "6": "Hijau toska",
-        "277": "Pelangi"
-      },
-      "eye": {
-        "1": "Cokelat",
-        "2": "Amber",
-        "3": "Hijau",
-        "4": "Biru",
-        "5": "Oranye",
-        "6": "Merah",
-        "7": "Merah muda",
-        "8": "Arang",
-        "9": "Ungu",
-        "10": "Hijau limau",
-        "11": "Abu-abu",
-        "12": "Ungu plum"
-      }
     },
     "search": {
       "label": "Cari set dan pakaian",
@@ -2108,7 +2076,6 @@
     "pieceCount": "{count, plural, other {# item}}",
     "unnamed": "{slot} {id}",
     "customLook": "Tampilan kustom",
-    "ownColorName": "Warna sendiri",
     "details": {
       "open": "Detail",
       "openFor": "Detail {name}",
@@ -2223,8 +2190,8 @@
       "copyLink": "Salin tautan",
       "apps": "Bagikan lewat aplikasi",
       "postLabel": "Pratinjau postingan",
-      "post": "Lihat pakaian “{name}” milikku ({count, plural, other {# item}}) di studio pakaian Miracle Parade! #PetitPlanet {url}",
-      "redditTitle": "Pakaian “{name}” milikku di studio pakaian Petit Planet",
+      "post": "Lihat pakaian “{name}” milikku ({count, plural, other {# item}}) di My Look Miracle Parade! #PetitPlanet {url}",
+      "redditTitle": "Pakaian “{name}” milikku di My Look Petit Planet",
       "includesCharacter": "Tautan ini memuat seluruh tampilan, termasuk rambut, mata, dan warna karaktermu.",
       "cardPieces": "{count, plural, other {# item}}",
       "postTo": "Posting",
@@ -2232,7 +2199,7 @@
       "linkFailed": "Tidak bisa menyalin tautan. Bilah alamatmu berisi tautan yang sama.",
       "imageFailed": "Tidak bisa menyalin gambar. Gunakan Unduh PNG saja.",
       "appsFailed": "Berbagi tidak terbuka. Salin tautannya saja.",
-      "metaDescription": "Tampilan yang dibuat di Studio pakaian ({pieces}). Buka tautannya untuk melihatnya dalam 3D dan mencobanya."
+      "metaDescription": "Tampilan yang dibuat di My Look ({pieces}). Buka tautannya untuk melihatnya dalam 3D dan mencobanya."
     },
     "a11y": {
       "stage": "{name}: {pieces}. {action}",
@@ -2256,7 +2223,49 @@
       "q3": "Bagaimana cara membagikan tampilan?",
       "a3": "Tekan Bagikan untuk membuat kartu gambar berisi tampilan, namanya, dan item-itemnya. Salin gambar atau tautannya, atau langsung posting ke X, Facebook, Reddit, atau Bluesky. Tautan itu membuka pakaian, warna, dan pose yang sama untuk siapa pun."
     },
-    "badLink": "Sebagian tautan itu tidak ada di studio, jadi dilewati."
+    "badLink": "Sebagian tautan itu tidak ada di studio, jadi dilewati.",
+    "scan": {
+      "title": "Pindai penampilanku",
+      "howTitle": "Cara memindai",
+      "step1": "Di dalam game, buka aplikasi My Look (layar Dress Up).",
+      "step2": "Buka tab Pakaian lalu ambil tangkapan layar.",
+      "step3": "Untuk rambut, mata, alis, dan warna kulit, buka setiap tab Penampilan dan ambil tangkapan layar masing-masing.",
+      "step4": "Tambahkan hingga {max} tangkapan layar di bawah, lalu tekan Pindai.",
+      "accuracy": "Tangkapan layar setiap tab memberi hasil yang tepat. Satu tangkapan layar tab Pakaian dengan campuran kustom hanyalah tebakan.",
+      "fallback": "Tangkapan layar lain dari karaktermu juga bisa dipakai, tetapi kurang akurat.",
+      "privacy": "Tangkapan layarmu dibaca sekali dan tidak disimpan. Sudut dengan ID pemainmu tidak pernah dibaca.",
+      "hint": "Pilih, jatuhkan, atau tempel tangkapan layar. Karaktermu tidak berubah sampai kamu menekan Terapkan.",
+      "choose": "Tambah tangkapan layar",
+      "pictures": "{count} dari {max} tangkapan layar",
+      "remove": "Hapus tangkapan layar {number}",
+      "scan": "Pindai ({count})",
+      "scanning": "Memindai...",
+      "wait": "Membaca tangkapan layarmu. Ini bisa memakan waktu hingga satu menit.",
+      "nothing": "Tidak ada yang dikenali. Coba layar Dress Up, satu tab pada satu waktu.",
+      "found": "Ditemukan {count} item. Periksa sebelum menerapkan.",
+      "howName": "Dibaca dari nama",
+      "howNameClose": "Dibaca dari nama, ejaan tidak persis",
+      "howIcon": "Dikenali dari ikon yang disorot",
+      "howVisual": "Kecocokan visual terbaik, periksa lagi",
+      "howColor": "Warna perkiraan",
+      "skinTone": "Warna kulit",
+      "outfitSet": "Set pakaian: {name}",
+      "pickByHand": "Tidak ditemukan di wiki: {name}. Pilih secara manual.",
+      "keeps": "Slot yang tidak dipindai tetap seperti semula.",
+      "apply": "Terapkan",
+      "startOver": "Mulai ulang",
+      "cancel": "Batal",
+      "worn": "{count} item hasil pindai diterapkan",
+      "skinMissing": "Warna kulit {name} belum ada di lemari pakaian.",
+      "skippedCovered": "Rambutmu tertutup aksesori kepala sehingga tidak ditebak. Tambahkan tangkapan layar tab Penampilan > Gaya Rambut.",
+      "skippedAppearance": "Rambut, mata, dan alis hanya dibaca dari tab Penampilan masing-masing. Tambahkan tangkapan layar masing-masing untuk menyertakannya.",
+      "outerLayer": "Dipakai di atas atasan. Lemari pakaian hanya memakai satu atasan sekaligus, jadi pilih ini atau kemejanya.",
+      "alternatives": "Tebakan lain",
+      "partialSet": "Hanya {found} dari {total} bagian set ini yang ada di lemari pakaian.",
+      "pictureOther": "Tangkapan layar {number} bukan layar Dress Up, jadi dibaca dengan kurang akurat.",
+      "pictureSkipped": "Tangkapan layar {number} dilewati agar pemindaian tetap singkat.",
+      "pictureFailed": "Tangkapan layar {number} tidak dapat dibaca."
+    }
   },
   "look": {
     "skin": "Warna kulit",
@@ -2505,7 +2514,7 @@
     "setInList": "Semua {count} barang sudah ada di daftarmu"
   },
   "friendBoard": {
-    "title": "Papan teman",
+    "title": "Yoohoo",
     "pageTitle": "Kode teman Petit Planet: bagikan Star Code-mu dan temukan pemain untuk ditambahkan",
     "lead": "Posting Star Code-mu supaya pemain lain bisa menambahkanmu atau mengunjungi planetmu, dan temukan pemain di servermu. Membaca papan tidak perlu akun.",
     "rulesTitle": "Aturan papan",
@@ -2573,7 +2582,8 @@
     "remove": "Hapus",
     "removeYes": "Ya, hapus",
     "removeFailed": "Kartu tidak bisa dihapus. Coba lagi.",
-    "showAll": "Tampilkan semua"
+    "showAll": "Tampilkan semua",
+    "makePassport": "Buat paspormu"
   },
   "codeBoard": {
     "title": "Kode dan grup",
@@ -2624,7 +2634,7 @@
     "ends": "Berakhir {date}",
     "copy": "Salin kode {code}",
     "removeFailed": "Kiriman tidak bisa dihapus. Coba lagi.",
-    "toFriends": "Mencari pemain untuk ditambahkan? Lihat papan teman.",
+    "toFriends": "Mencari pemain untuk ditambahkan? Lihat Yoohoo.",
     "fromFriends": "Undangan event dan ajakan main bareng ada di papan Kode dan grup.",
     "toLibrary": "Mencari kode cetak biru? Sekarang ada perpustakaannya sendiri, lengkap dengan gambar dan semua bagian yang dibutuhkan."
   },
@@ -2891,9 +2901,8 @@
     },
     "own": {
       "title": "Postinganmu",
-      "summary": "Harga tanaman panen: {crops} · Barang toko: {goods}",
-      "cropsExpired": "Harga Greenmarket sudah berubah sejak kamu memposting. Perbarui postinganmu agar tampil lagi.",
-      "shopExpired": "Glenn's Goods sudah berganti stok sejak kamu memposting. Perbarui postinganmu untuk menampilkan barang hari ini.",
+      "cropsExpired": "Harga Greenmarket sudah berubah sejak kamu memposting.",
+      "shopExpired": "Glenn's Goods sudah berganti stok sejak kamu memposting.",
       "remove": "Hapus postinganku",
       "hidden": "Postinganmu disembunyikan selama moderator meninjau laporan."
     },
@@ -2975,6 +2984,17 @@
         "hidden": "Disembunyikan",
         "count": "{count, plural, other {# laporan}}"
       }
+    },
+    "card": {
+      "passport": {
+        "emptyLead": "Isi nama dalam game dan Star Code di atas, lalu paspormu muncul di sini.",
+        "emptyAction": "Buat pasporku"
+      }
+    },
+    "picture": {
+      "boardTip": "Ambil tangkapan layar di dalam game dengan papan pasarmu terlihat.",
+      "boardTipDetail": "Berdirilah di depan lapak Greenmarket agar papan harga terlihat jelas dan tidak ada yang menutupinya.",
+      "mistakes": "Hasil pindai kadang salah membaca harga. Periksa angkanya dan perbaiki secara manual sebelum memposting."
     }
   },
   "starseaCall": {
@@ -3735,7 +3755,8 @@
     "developers": "API, pengembang, JSON, endpoint",
     "iconIndex": "ikon, sprite, aset, daftar ikon",
     "contribute": "berkontribusi, edit, bantu, edit wiki",
-    "privacy": "privasi, cookie, pelacakan"
+    "privacy": "privasi, cookie, pelacakan",
+    "passport": "paspor, paspor planet, kartu profil, kartu identitas, bagikan star code, kode teman, bagikan profil"
   },
   "shareCard": {
     "tagline": "Wiki {game}",
@@ -3755,5 +3776,55 @@
     "postToX": "Posting ke X",
     "more": "Aplikasi lain",
     "post": "{title} #PetitPlanet"
+  },
+  "passportPage": {
+    "title": "Paspor Planet",
+    "pageTitle": "Paspor Planet: kartu yang bisa dibagikan dengan Star Code-mu",
+    "lead": "Buat kartu bergambar berisi nama dalam game, Star Code, dan sahabat terbaikmu, lalu posting di Discord atau di mana pun pemain meminta kode teman.",
+    "what": "Paspor Planet adalah kartu bergambar berisi nama dalam game, Star Code, dan hingga tiga sahabat terbaik, dengan karaktermu atau Tetangga favorit sebagai potret. Posting di mana pun pemain menanyakan Star Code.",
+    "discord": "Lebih suka Discord? <bot>Mobai</bot>, bot kami, bisa memostingnya dengan perintah /profile share.",
+    "sampleAlt": "Contoh Paspor Planet untuk pemain rekaan bernama Moonbeam",
+    "sampleNote": "Contoh rekaan.",
+    "action": {
+      "signIn": "Masuk untuk membuat paspormu",
+      "make": "Buat pasporku",
+      "edit": "Ubah pasporku",
+      "makeHint": "Isi nama dan Star Code, lalu paspormu siap dibagikan.",
+      "editHint": "Ubah data, foto, atau bentuknya, atau salin gambar dan tautannya."
+    },
+    "stepsTitle": "Cara kerjanya",
+    "steps": {
+      "signIn": {
+        "title": "Masuk dengan Discord",
+        "body": "Satu klik, tanpa kata sandi baru. Akunmu menyimpan paspormu."
+      },
+      "details": {
+        "title": "Isi datamu",
+        "body": "Masukkan nama dalam game dan Star Code. Dandani karaktermu di <look>My Look</look> jika ingin potret sendiri."
+      },
+      "share": {
+        "title": "Bagikan",
+        "body": "Salin gambar, unduh, atau salin tautannya, lalu posting di mana saja."
+      }
+    },
+    "faqTitle": "Pertanyaan",
+    "faq": {
+      "shown": {
+        "q": "Apa isi pasporku?",
+        "a": "Nama dalam game, Star Code, hingga tiga sahabat terbaik, dan sebuah potret. Jika kamu memasang harga di Pasar, harga itu juga tampil."
+      },
+      "uid": {
+        "q": "Apakah UID-ku ditampilkan?",
+        "a": "Tidak. UID tidak muncul di kartu kecuali kamu menyalakan \"Tampilkan UID-ku di pasporku\" di bagian paspor pada akunmu."
+      },
+      "shape": {
+        "q": "Bisakah aku mengubah bentuknya?",
+        "a": "Bisa. Pilih lebar atau tinggi di bagian paspor pada akunmu. Discord dan tautan yang dibagikan memakai bentuk itu."
+      },
+      "remove": {
+        "q": "Bagaimana cara menghapus datamu?",
+        "a": "Kosongkan di data pemain pada akunmu, lalu lepas foto di bagian paspor. Kartu hanya menampilkan apa yang kamu isi."
+      }
+    }
   }
 }

@@ -4,10 +4,30 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { Button, RuledList, RuledRow } from "@/app/components/ui";
-import { editorApi, type Role, type SearchTotal, type SiteStats } from "@/lib/editor-api";
+import { editorApi, type Role, type ScanReport, type SearchTotal, type SiteStats } from "@/lib/editor-api";
 import { AdminGrid, ChartPanel, ColumnChart, dayColumns, Figures, RankChart, type Rank } from "./AdminCharts";
 
 const ROLES: readonly Role[] = ["admin", "editor", "member"];
+const NO_SCANS: ScanReport = {
+  today: 0,
+  week: 0,
+  month: 0,
+  byDay: [],
+  bySource: {},
+  pictures: { dressUp: 0, ordinary: 0 },
+  slots: { name: 0, icon: 0, visual: 0, nothing: 0, covered: 0 },
+  confidence: null,
+  applyRate: null,
+  correctionRate: null,
+  errors: 0,
+  limited: 0,
+  medianMs: null,
+};
+const SOURCE_LABEL: Record<string, "srcDresser" | "srcOutfitPost" | "srcBlueprint"> = {
+  dresser: "srcDresser",
+  "outfit-post": "srcOutfitPost",
+  blueprint: "srcBlueprint",
+};
 
 export function SiteStatsPanel() {
   const t = useTranslations("account.admin");
@@ -33,8 +53,11 @@ export function SiteStatsPanel() {
 
   const result = loaded?.attempt === attempt ? loaded : null;
   const stats = result?.stats;
+  const scans = stats?.scans ?? NO_SCANS;
   const shortDay = (date: string) =>
     format.dateTime(new Date(`${date}T00:00:00Z`), { month: "short", day: "numeric", timeZone: "UTC" });
+
+  const percent = (share: number | null) => (share === null ? t("noData") : `${Math.round(share * 100)}%`);
 
   const searchRanks = (rows: SearchTotal[]): Rank[] =>
     rows.map((row) => ({
@@ -76,7 +99,68 @@ export function SiteStatsPanel() {
               [t("activeThisWeek"), format.number(stats.accounts.activeThisWeek)],
             ]}
           />
+          <Figures
+            items={[
+              [t("scansToday"), format.number(scans.today)],
+              [t("scansWeek"), format.number(scans.week)],
+              [t("scansMonth"), format.number(scans.month)],
+              [t("scanConfidence"), percent(scans.confidence)],
+              [t("scanApply"), percent(scans.applyRate)],
+              [t("scanCorrection"), percent(scans.correctionRate)],
+            ]}
+          />
           <AdminGrid>
+            <ChartPanel title={t("scansByDay")}>
+              <ColumnChart
+                columns={dayColumns(
+                  scans.byDay.map((row) => ({ date: row.date, value: row.count })),
+                  shortDay,
+                )}
+                summary={t("scansByDay")}
+                valueLabel={t("scansMonth")}
+                empty={t("noScans")}
+              />
+            </ChartPanel>
+            <ChartPanel title={t("scansBySource")}>
+              <RankChart
+                rows={Object.entries(scans.bySource).map(([source, count]) => ({
+                  key: source,
+                  label: SOURCE_LABEL[source] ? t(SOURCE_LABEL[source]) : source,
+                  value: count,
+                }))}
+                empty={t("noScans")}
+              />
+            </ChartPanel>
+            <ChartPanel title={t("scanKinds")}>
+              <RankChart
+                rows={[
+                  { key: "dressUp", label: t("kindDressUp"), value: scans.pictures.dressUp },
+                  { key: "ordinary", label: t("kindOrdinary"), value: scans.pictures.ordinary },
+                ]}
+                empty={t("noScans")}
+              />
+            </ChartPanel>
+            <ChartPanel title={t("scanSlots")}>
+              <RankChart
+                rows={[
+                  { key: "name", label: t("slotName"), value: scans.slots.name },
+                  { key: "icon", label: t("slotIcon"), value: scans.slots.icon },
+                  { key: "visual", label: t("slotVisual"), value: scans.slots.visual },
+                  { key: "nothing", label: t("slotNothing"), value: scans.slots.nothing },
+                  { key: "covered", label: t("slotCovered"), value: scans.slots.covered },
+                ]}
+                empty={t("noScans")}
+              />
+            </ChartPanel>
+            <ChartPanel title={t("scanQuality")} note={t("scanNote")}>
+              <RuledList>
+                <RuledRow label={t("scanErrors")}>{format.number(scans.errors)}</RuledRow>
+                <RuledRow label={t("scanLimited")}>{format.number(scans.limited)}</RuledRow>
+                <RuledRow label={t("scanMedian")}>
+                  {scans.medianMs === null ? t("noData") : `${(scans.medianMs / 1000).toFixed(1)} s`}
+                </RuledRow>
+              </RuledList>
+            </ChartPanel>
             <ChartPanel title={t("viewsByDay")}>
               <ColumnChart
                 columns={dayColumns(

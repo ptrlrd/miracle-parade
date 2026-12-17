@@ -31,9 +31,11 @@ export const NAV_GROUPS = [
   { key: "updates", items: ["calendar", "news", "changelog"] },
 ] as const satisfies readonly { key: string; items: readonly NavKey[] }[];
 
-export const NEW_SECTIONS: readonly NavItemKey[] = ["market"];
+export const PASSPORT_ITEM = { key: "passport", href: "/tools/passport" } as const;
 
-export function isNew(key: NavItemKey): boolean {
+export const NEW_SECTIONS: readonly string[] = [PASSPORT_ITEM.key];
+
+export function isNew(key: string): boolean {
   return NEW_SECTIONS.includes(key);
 }
 

@@ -79,6 +79,7 @@ export const PAGE_ROUTES: readonly string[] = [
   "/tools/luca-arbor-planner",
   "/tools/neighbor-planner",
   "/tools/outfit-studio",
+  "/tools/passport",
   "/tools/profit-calculator",
   "/tools/questions",
   "/tools/questions/[id]",

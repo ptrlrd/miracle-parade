@@ -29,7 +29,7 @@ http {
 
     map $http_user_agent $crawler_key {
         default "";
-        "~*(googlebot|google-inspectiontool|storebot-google|googleother|bingbot|bingpreview|yandexbot|duckduckbot|applebot|naver|yeti|baiduspider)" "";
+        "~*(googlebot|google-inspectiontool|storebot-google|googleother|bingbot|bingpreview|yandexbot|duckduckbot|kagibot|applebot|naver|yeti|baiduspider)" "";
         "~*(bot|crawl|spider|slurp|scrape)" $http_user_agent;
     }
 
@@ -131,6 +131,11 @@ http {
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto https;
         proxy_set_header X-MP-Rewritten "";
+
+        location = /api/editor/studio/scan {
+            client_max_body_size 8m;
+            proxy_pass $mp_backend;
+        }
 
         location ~ ^/api/(auth/|editor/|me$) {
             proxy_pass $mp_backend;

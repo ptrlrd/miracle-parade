@@ -1,5 +1,6 @@
 import base64
 import binascii
+import time
 import uuid
 from typing import Any, Literal
 
@@ -12,12 +13,13 @@ from app.db import get_session
 from app.deps import (
     Principal,
     get_principal,
+    refund_scan,
     require_actor,
     require_writer_request,
     write_limiter,
 )
 from app.routes.blueprints import read_check
-from app.services import blueprint_scan, blueprint_social, blueprints
+from app.services import blueprint_scan, blueprint_social, blueprints, scan_stats
 from app.services.editing import Actor, Invalid
 
 LOCALES = frozenset(GAME_LOCALES.split(","))
@@ -116,10 +118,37 @@ def scan(
     write_limiter.check(f"blueprint-scan-hour:{actor.user_id}", 30, window=3600)
     raw = picture_bytes(body.data)
     locale = body.locale if body.locale in LOCALES else "eng"
+    source = "outfit-post" if body.kind == "outfit" else "blueprint"
+    started = time.monotonic()
     try:
-        return blueprint_scan.scan(db, actor, raw, locale, body.kind)
+        found = blueprint_scan.scan(db, actor, raw, locale, body.kind)
     except blueprint_scan.ScanUnavailable as off:
+        refund_scan(
+            off,
+            [f"blueprint-scan:{actor.user_id}", f"blueprint-scan-hour:{actor.user_id}"],
+            str(actor.user_id),
+        )
+        scan_stats.record_now(db, source, True, "error")
         raise HTTPException(503, "Scanning is not available right now.") from off
+    scan_stats.record(
+        db,
+        source,
+        True,
+        "shown",
+        {
+            "pictures": 1,
+            "dress_up": 0,
+            "ordinary": 1,
+            "by_name": 0,
+            "by_icon": 0,
+            "by_visual": len(found["pieces"]),
+            "found_nothing": len(found["unmatched"]),
+            "skipped_covered": 0,
+            "confidence": None,
+        },
+        round((time.monotonic() - started) * 1000),
+    )
+    return found
 
 
 @router.get("/picks")

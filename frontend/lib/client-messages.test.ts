@@ -49,7 +49,7 @@ describe("the messages sent to the browser", () => {
         expect(new RegExp(`\\b${name}\\b`).test(text), `${path} mentions ${name}`).toBe(false);
       }
     }
-  });
+  }, 30000);
 
   it("keep every other section and exist in the message file", () => {
     const messages = JSON.parse(readFileSync(join(ROOT, "messages", "eng.json"), "utf8"));

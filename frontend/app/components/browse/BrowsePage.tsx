@@ -10,7 +10,7 @@ import {
   type BrowseContext,
   type DirectoryDef,
 } from "@/lib/browse-config";
-import { sectionTitleKey, SEGMENT_KINDS, inSegment, type RouteSegment } from "@/lib/entity-links";
+import { BROWSE_KINDS, listedIn, sectionTitleKey, type RouteSegment } from "@/lib/entity-links";
 import { ENTITY_KINDS, type Entity } from "@/types/game-data";
 import { BrowseDirectory } from "./BrowseDirectory";
 import type { BrowseData } from "./types";
@@ -32,9 +32,9 @@ export async function loadBrowseData(segment: RouteSegment): Promise<BrowseData>
       return entity?.kind === ref.kind ? entity : undefined;
     },
   };
-  const kinds = SEGMENT_KINDS[segment];
+  const kinds = BROWSE_KINDS[segment];
   const entities = kinds.flatMap((kind) =>
-    all.filter((entity) => entity.kind === kind && inSegment(segment, entity)),
+    all.filter((entity) => entity.kind === kind && listedIn(segment, entity)),
   );
   return buildBrowseData(DIRECTORIES[segment] as DirectoryDef<Entity>, entities, ctx);
 }

@@ -19,13 +19,20 @@ import { useCommunitySections } from "./community-sections";
 import { DiscordIcon, Icon, InstagramIcon, KofiIcon, TikTokIcon, XIcon, YouTubeIcon } from "./icons";
 import LocaleSwitcher from "./LocaleSwitcher";
 import Modal from "./Modal";
-import { isActive, isNew, NAV_ITEMS } from "./nav";
+import { isActive, isNew, NAV_ITEMS, PASSPORT_ITEM, type NavItemKey } from "./nav";
 import { NewBadge } from "./NewBadge";
-import { SectionArt } from "./SectionArt";
+import { SectionArt, type ArtKey } from "./SectionArt";
 import { ArtMark } from "@/app/components/icons/ArtMark";
 import { useShellStrings } from "./strings";
 
-const APPS = NAV_ITEMS.filter((item) => item.key !== "home");
+const APPS: { key: NavItemKey | typeof PASSPORT_ITEM.key; href: string }[] = NAV_ITEMS.filter((item) => item.key !== "home").flatMap((item) =>
+  item.key === "market" ? [item, PASSPORT_ITEM] : [item],
+);
+const appArt = (active: boolean) =>
+  cn(
+    "size-[3.75rem] rounded-[1.25rem] transition-transform duration-150 group-hover/app:-translate-y-0.5",
+    active && "outline-[3px] outline-offset-2 outline-action-press",
+  );
 const SOCIAL_APPS = {
   X: { icon: XIcon, tile: "bg-social-x text-snow" },
   Instagram: { icon: InstagramIcon, tile: "bg-(image:--social-instagram) text-snow" },
@@ -186,13 +193,11 @@ function Menu({ pathname }: { pathname: string | null }) {
                       className="group/app flex flex-col items-center gap-1.5 rounded-ctl text-center"
                     >
                       <span className="relative">
-                        <SectionArt
-                          section={item.key}
-                          className={cn(
-                            "size-[3.75rem] rounded-[1.25rem] transition-transform duration-150 group-hover/app:-translate-y-0.5",
-                            active && "outline-[3px] outline-offset-2 outline-action-press",
-                          )}
-                        />
+                        {item.key === PASSPORT_ITEM.key ? (
+                          <ArtMark name="planet" className={appArt(active)} />
+                        ) : (
+                          <SectionArt section={item.key as ArtKey} className={appArt(active)} />
+                        )}
                         {isNew(item.key) && (
                           <NewBadge decorative label={t("new")} className="absolute -top-1.5 -right-3" />
                         )}

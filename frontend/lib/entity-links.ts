@@ -65,6 +65,24 @@ export const SEGMENT_KINDS: Record<RouteSegment, EntityKind[]> = {
   islets: ["islet"],
 };
 
+export const BROWSE_KINDS: Record<RouteSegment, EntityKind[]> = {
+  ...SEGMENT_KINDS,
+  gallery: [...SEGMENT_KINDS.gallery, "recipe"],
+};
+
+export function isDish(recipe: { id: string }): boolean {
+  return /^recipe\.20\d{5}$/.test(recipe.id);
+}
+
+export function listedIn(
+  segment: RouteSegment,
+  entity: { kind: string; id: string; role?: string },
+): boolean {
+  if (!inSegment(segment, entity)) return false;
+  if (segment !== "gallery") return true;
+  return entity.kind === "recipe" ? isDish(entity) : true;
+}
+
 export const KIND_LABEL: Record<EntityKind, string> = {
   neighbor: "Neighbor",
   critter: "Creature",

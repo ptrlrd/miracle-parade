@@ -33,7 +33,7 @@
     "showFewer": "Daha az göster",
     "birthdayToday": "Bugün",
     "nextBirthday": "Sıradaki",
-    "pageTitle": "Petit Planet takvimi: etkinlikler, doğum günleri, mevsimler ve geri sayımlar"
+    "pageTitle": "Petit Planet Event Centeri: etkinlikler, doğum günleri, mevsimler ve geri sayımlar"
   },
   "planet": {
     "setMine": "Bu benim gezegenim",
@@ -167,11 +167,11 @@
   },
   "nav": {
     "news": "Haberler",
-    "calendar": "Takvim",
+    "calendar": "Event Center",
     "home": "Ana sayfa",
     "neighbors": "Komşular",
     "npcs": "NPC'ler",
-    "gallery": "Evrensel Galeri",
+    "gallery": "Omnidex",
     "furniture": "Mobilya",
     "furniture-sets": "Mobilya setleri",
     "clothing": "Giysi",
@@ -188,7 +188,7 @@
     "systems": "Sistemler",
     "data": "Veriler",
     "images": "Görseller",
-    "guides": "Rehberler",
+    "guides": "Life Guide",
     "tools": "Araçlar",
     "changelog": "Değişiklik günlüğü",
     "search": "Ara",
@@ -204,8 +204,9 @@
       "community": "Topluluk"
     },
     "tab": {
-      "gallery": "Galeri"
-    }
+      "gallery": "Omnidex"
+    },
+    "passport": "Pasaport"
   },
   "kinds": {
     "neighbor": "Komşu",
@@ -249,6 +250,9 @@
     "fish": "Balık",
     "bug": "Böcek",
     "critter": "Hayvan"
+  },
+  "omnidexType": {
+    "dish": "Yemek"
   },
   "season": {
     "spring": "İlkbahar",
@@ -555,7 +559,6 @@
     "tileBlurb": {
       "neighbors": "hediyeler, doğum günleri",
       "npcs": "Pazar, hikâyeler",
-      "gallery": "balıklar, böcekler, mahsuller",
       "furniture": "setler, boyutlar",
       "clothing": "üst giyim, şapka, ayakkabı",
       "recipes": "malzemeler",
@@ -575,7 +578,8 @@
       "islets": "canlılar, yöresel ürünler",
       "furniture-sets": "bir setin tüm parçaları",
       "outfit-sets": "bir kombinin tüm parçaları",
-      "images": "Emojiler, çıkartmalar, tüm simgeler"
+      "images": "Emojiler, çıkartmalar, tüm simgeler",
+      "gallery": "balıklar, böcekler, mahsuller, yemekler"
     },
     "neighborsAll": "{count} komşunun tümü",
     "npcsAll": "{count} NPC'nin tümü",
@@ -673,9 +677,7 @@
         "searchPlaceholder": "NPC ara"
       },
       "gallery": {
-        "noun": "kayıt",
-        "intro": "Tüm balıklar, böcekler, hayvanlar, mahsuller ve toplanan malzemeler: nerede ve ne zaman bulunur, kaça satılır.",
-        "searchPlaceholder": "Galeride ara"
+        "noun": "kayıt"
       },
       "furniture": {
         "noun": "parça",
@@ -783,7 +785,8 @@
       "cost": "Maliyet",
       "pieceCount": "Parça sayısı",
       "pieceList": "Setteki parçalar",
-      "countsAs": "Malzeme türü"
+      "countsAs": "Malzeme türü",
+      "dishType": "Yemek türü"
     },
     "showMore": "Daha fazla göster ({count} kaldı)",
     "metaTitles": {
@@ -950,7 +953,7 @@
     "view3d": "3D görüntüle",
     "viewPicture": "Resme dön",
     "tryOn": "Üzerinde dene",
-    "openStudio": "Kombin stüdyosunda aç",
+    "openStudio": "My Look'ta aç",
     "countsAs": "Malzeme türü",
     "taste": "Tat",
     "tastes": {
@@ -1303,7 +1306,7 @@
       "body": "Miracle Parade Discord sunucusunda bir yöneticiye söyle, hesabın silinsin."
     },
     "friendCard": {
-      "title": "Arkadaş panosu",
+      "title": "Yoohoo",
       "body": "Arkadaş kartı, üzerine yazdıklarını saklar ve süresi dolana ya da sen silene kadar herkese açıktır."
     },
     "codeBoard": {
@@ -1359,7 +1362,7 @@
         "body": "Sıralayıp arayabileceğin dükkanlar, başarımlar, boyutlar ve diğer listeler."
       },
       "guides": {
-        "title": "Rehberler",
+        "title": "Life Guide",
         "body": "Oyuncuların yazdığı, hem başlangıç hem de ince ayrıntılar için."
       },
       "dailies": {
@@ -1367,7 +1370,7 @@
         "body": "Günlük sıfırlamada kendiliğinden temizlenen bir kontrol listesi."
       },
       "calendar": {
-        "title": "Takvim",
+        "title": "Event Center",
         "body": "Etkinlikler, geri sayımlar, doğum günleri, mevsimler ve pazar dönemleri."
       },
       "news": {
@@ -1577,7 +1580,7 @@
         "body": "Her komşunun favorileri, sevdikleri ve sevmedikleri."
       },
       "calendar": {
-        "title": "Takvim",
+        "title": "Event Center",
         "body": "Etkinlikler, geri sayımlar, doğum günleri, mevsimler ve pazar dönemleri."
       },
       "data": {
@@ -1602,7 +1605,7 @@
         "label": "Etkileşimli harita"
       },
       "studio": {
-        "title": "Kombin stüdyosu",
+        "title": "My Look",
         "body": "Giysileri ve bütün giysi setlerini 3D olarak dene."
       },
       "catch": {
@@ -1630,7 +1633,7 @@
         "body": "Mobilya, bütün bir set veya yemek seç; gereken tüm malzemeleri tek bir listede gör."
       },
       "friends": {
-        "title": "Arkadaş panosu",
+        "title": "Yoohoo",
         "body": "Yıldız Kodunu paylaş ve sunucunda ekleyebileceğin oyuncuları bul."
       },
       "codeBoard": {
@@ -1672,6 +1675,10 @@
       "blueprints": {
         "title": "Minik Köşe",
         "body": "Diğer oyunculardan oda ve bahçe plan kodları, her birinin gerektirdiği tüm parçalarla."
+      },
+      "passport": {
+        "title": "Gezegen Pasaportu",
+        "body": "Adın, Yıldız Kodun ve en iyi arkadaşlarınla her yerde paylaşabileceğin bir görsel kart."
       }
     },
     "groups": {
@@ -1739,7 +1746,7 @@
       "appearance": {
         "name": "Görünüm",
         "blurb": "Kıyafetler, saç modelleri ve saç boyası.",
-        "body": "Gardırop, giysi parçalarını adlandırılmış setler hâlinde gruplar; bazı setler saç modelleri ve göz stilleriyle birlikte gelir. Sihirli Kuaför'de çiçek çiftleri saç boyasıyla takas edilir: çiçekler ana rengi, Sihirli Baloncuklar ise ışıltı rengini boyar. Kombin stüdyosunda giysileri ve bütün giysi setlerini 3D olarak deneyebilirsin."
+        "body": "Gardırop, giysi parçalarını adlandırılmış setler hâlinde gruplar; bazı setler saç modelleri ve göz stilleriyle birlikte gelir. Sihirli Kuaför'de çiçek çiftleri saç boyasıyla takas edilir: çiçekler ana rengi, Sihirli Baloncuklar ise ışıltı rengini boyar. My Look'ta giysileri ve bütün giysi setlerini 3D olarak deneyebilirsin."
       },
       "starsea-voyage": {
         "name": "Yıldız Denizi Yolculuğu",
@@ -2009,8 +2016,8 @@
     "piecesMissing": "{count, plural, one {# parça yüklenemedi} other {# parça yüklenemedi}}"
   },
   "studio": {
-    "title": "Kombin stüdyosu",
-    "pageTitle": "Kombin stüdyosu: karakterini 3D olarak giydir",
+    "title": "My Look",
+    "pageTitle": "My Look: karakterini 3D olarak giydir",
     "lead": "Vikideki her giysi seti ve her giysiyle bir karakteri 3D olarak giydir, bir poz seç, sonra görünümü kaydet ya da resim olarak paylaş.",
     "stageLabel": "Seçilen kombinle karakterin",
     "none": "Yok",
@@ -2022,13 +2029,7 @@
     "tryOn": "Üzerinde dene",
     "tryOnSaved": "Kayıtlı karakterinde gösteriliyor.",
     "tryOnDefault": "Oyunun başlangıç karakterinde gösteriliyor.",
-    "openStudio": "Kıyafet stüdyosunda aç",
-    "tabs": {
-      "label": "Gardırop",
-      "outfits": "Kostümler",
-      "clothing": "Giysiler",
-      "appearance": "Saç ve Yüz"
-    },
+    "openStudio": "My Look'ta aç",
     "slots": {
       "hair": "Saç Stilleri",
       "eyes": "Gözler",
@@ -2047,44 +2048,11 @@
       "handheld": "Elle Tutulan Aksesuarlar"
     },
     "appearance": {
-      "label": "Saç ve Yüz",
-      "hair": "Saç",
       "eyes": "Gözler",
       "brows": "Kaşlar",
       "skin": "Ten Rengi",
       "hairColor": "Saç rengi",
       "eyeColor": "Göz rengi"
-    },
-    "swatches": {
-      "skin": {
-        "1": "Açık",
-        "2": "Pembemsi",
-        "3": "Bronz",
-        "4": "Koyu"
-      },
-      "hair": {
-        "1": "Siyah",
-        "2": "Kahverengi",
-        "3": "Sarı",
-        "4": "Kızıl",
-        "5": "Krem",
-        "6": "Camgöbeği",
-        "277": "Yanardöner"
-      },
-      "eye": {
-        "1": "Kahverengi",
-        "2": "Kehribar",
-        "3": "Yeşil",
-        "4": "Mavi",
-        "5": "Turuncu",
-        "6": "Kırmızı",
-        "7": "Pembe",
-        "8": "Antrasit",
-        "9": "Mor",
-        "10": "Fıstık yeşili",
-        "11": "Gri",
-        "12": "Mürdüm"
-      }
     },
     "search": {
       "label": "Setlerde ve giysilerde ara",
@@ -2108,7 +2076,6 @@
     "pieceCount": "{count, plural, other {# parça}}",
     "unnamed": "{slot} {id}",
     "customLook": "Özel görünüm",
-    "ownColorName": "Kendi rengin",
     "details": {
       "open": "Ayrıntılar",
       "openFor": "{name} ayrıntıları",
@@ -2223,8 +2190,8 @@
       "copyLink": "Bağlantıyı kopyala",
       "apps": "Uygulamalarla paylaş",
       "postLabel": "Gönderi önizlemesi",
-      "post": "Miracle Parade kombin stüdyosundaki “{name}” kombinime ({count, plural, other {# parça}}) bir bakın! #PetitPlanet {url}",
-      "redditTitle": "Petit Planet kombin stüdyosundaki “{name}” kombinim",
+      "post": "Miracle Parade My Lookndaki “{name}” kombinime ({count, plural, other {# parça}}) bir bakın! #PetitPlanet {url}",
+      "redditTitle": "Petit Planet My Lookndaki “{name}” kombinim",
       "includesCharacter": "Bağlantı, karakterinin saçı, gözleri ve renkleri dahil tüm görünümü taşır.",
       "cardPieces": "{count, plural, other {# parça}}",
       "postTo": "Paylaş",
@@ -2232,7 +2199,7 @@
       "linkFailed": "Bağlantı kopyalanamadı. Adres çubuğunda aynı bağlantı var.",
       "imageFailed": "Görsel kopyalanamadı. Bunun yerine PNG indir'i kullan.",
       "appsFailed": "Paylaşım açılmadı. Bunun yerine bağlantıyı kopyala.",
-      "metaDescription": "Kombin stüdyosunda hazırlanmış bir görünüm ({pieces}). 3D görmek ve denemek için bağlantıyı aç."
+      "metaDescription": "My Looknda hazırlanmış bir görünüm ({pieces}). 3D görmek ve denemek için bağlantıyı aç."
     },
     "a11y": {
       "stage": "{name}: {pieces}. {action}",
@@ -2256,7 +2223,49 @@
       "q3": "Bir görünümü nasıl paylaşırım?",
       "a3": "Görünümün, adı ve parçalarıyla resimli bir kart oluşturmak için Paylaş'a bas. Resmi ya da bağlantıyı kopyala veya doğrudan X, Facebook, Reddit ya da Bluesky'da paylaş. Bağlantı herkese aynı kıyafeti, renkleri ve pozu açar."
     },
-    "badLink": "Bu bağlantının bir kısmı stüdyoda yok, o yüzden atlandı."
+    "badLink": "Bu bağlantının bir kısmı stüdyoda yok, o yüzden atlandı.",
+    "scan": {
+      "title": "Görünümümü tara",
+      "howTitle": "Nasıl taranır",
+      "step1": "Oyunda My Look uygulamasını (Dress Up ekranı) aç.",
+      "step2": "Kıyafetler sekmesine git ve ekran görüntüsü al.",
+      "step3": "Saç, göz, kaş ve ten rengi için Görünüm altındaki her sekmeyi aç ve her birinin ekran görüntüsünü al.",
+      "step4": "Aşağıya en fazla {max} ekran görüntüsü ekle, sonra Tara'ya bas.",
+      "accuracy": "Her sekmenin ekran görüntüsü kesin sonuç verir. Özel bir karışım içeren tek bir Kıyafetler görüntüsü yalnızca bir tahmindir.",
+      "fallback": "Karakterinin herhangi bir ekran görüntüsü de işe yarar ama daha az doğrudur.",
+      "privacy": "Ekran görüntülerin bir kez okunur ve saklanmaz. Oyuncu kimliğinin olduğu köşe asla okunmaz.",
+      "hint": "Ekran görüntülerini seç, bırak veya yapıştır. Uygula'ya basana kadar karakterinde hiçbir şey değişmez.",
+      "choose": "Ekran görüntüsü ekle",
+      "pictures": "{count} / {max} ekran görüntüsü",
+      "remove": "{number}. ekran görüntüsünü kaldır",
+      "scan": "Tara ({count})",
+      "scanning": "Taranıyor...",
+      "wait": "Ekran görüntülerin okunuyor. Bu bir dakikaya kadar sürebilir.",
+      "nothing": "Hiçbir şey tanınmadı. Dress Up ekranını, her seferinde bir sekme olacak şekilde dene.",
+      "found": "{count, plural, one {# öğe bulundu. Uygulamadan önce kontrol et.} other {# öğe bulundu. Uygulamadan önce kontrol et.}}",
+      "howName": "Addan okundu",
+      "howNameClose": "Addan okundu, yazım tam değil",
+      "howIcon": "Vurgulanan simgeden tanındı",
+      "howVisual": "En iyi görsel eşleşme, kontrol et",
+      "howColor": "Yaklaşık renk",
+      "skinTone": "Ten rengi",
+      "outfitSet": "Kıyafet seti: {name}",
+      "pickByHand": "Wiki'de bulunamadı: {name}. Elle seç.",
+      "keeps": "Taranmayan yerler olduğu gibi kalır.",
+      "apply": "Uygula",
+      "startOver": "Baştan başla",
+      "cancel": "İptal",
+      "worn": "{count, plural, one {# taranan öğe uygulandı} other {# taranan öğe uygulandı}}",
+      "skinMissing": "{name} ten rengi henüz soyunma odasında yok.",
+      "skippedCovered": "Saçların başlıkla örtülü olduğu için tahmin edilmedi. Görünüm > Saç Stili sekmesinin ekran görüntüsünü ekle.",
+      "skippedAppearance": "Saç, göz ve kaşlar yalnızca Görünüm sekmelerinden okunur. Dahil etmek için her birinin ekran görüntüsünü ekle.",
+      "outerLayer": "Üstlüğün üzerine giyilir. Soyunma odası aynı anda tek üst giysi giyer; bunu veya gömleği seç.",
+      "alternatives": "Diğer tahminler",
+      "partialSet": "Bu setin {total} parçasından yalnızca {found} tanesi soyunma odasında var.",
+      "pictureOther": "{number}. ekran görüntüsü Dress Up ekranı değil, bu yüzden daha az doğru okundu.",
+      "pictureSkipped": "{number}. ekran görüntüsü taramaları kısa tutmak için atlandı.",
+      "pictureFailed": "{number}. ekran görüntüsü okunamadı."
+    }
   },
   "look": {
     "skin": "Ten Rengi",
@@ -2505,7 +2514,7 @@
     "setInList": "{count} parçanın hepsi listende"
   },
   "friendBoard": {
-    "title": "Arkadaş panosu",
+    "title": "Yoohoo",
     "pageTitle": "Petit Planet arkadaş kodları: Yıldız Kodunu paylaş ve ekleyebileceğin oyuncuları bul",
     "lead": "Diğer oyuncuların seni ekleyebilmesi veya gezegenini ziyaret edebilmesi için Yıldız Kodunu paylaş ve sunucundaki oyuncuları bul. Panoyu okumak için hesap gerekmez.",
     "rulesTitle": "Pano kuralları",
@@ -2573,7 +2582,8 @@
     "remove": "Kaldır",
     "removeYes": "Evet, kaldır",
     "removeFailed": "Kart kaldırılamadı. Tekrar dene.",
-    "showAll": "Tümünü göster"
+    "showAll": "Tümünü göster",
+    "makePassport": "Pasaportunu yap"
   },
   "codeBoard": {
     "title": "Kodlar ve gruplar",
@@ -2624,7 +2634,7 @@
     "ends": "{date} tarihinde bitiyor",
     "copy": "{code} kodunu kopyala",
     "removeFailed": "Gönderi kaldırılamadı. Tekrar dene.",
-    "toFriends": "Eklenecek oyuncu mu arıyorsun? Arkadaş panosuna bak.",
+    "toFriends": "Eklenecek oyuncu mu arıyorsun? Yoohoo'ya bak.",
     "fromFriends": "Etkinlik davetleri ve takım arama gönderileri Kodlar ve gruplar panosunda.",
     "toLibrary": "Plan kodu mu arıyorsun? Artık görselleri ve her birinin gerektirdiği tüm parçalarla kendi kütüphaneleri var."
   },
@@ -2891,9 +2901,8 @@
     },
     "own": {
       "title": "İlanın",
-      "summary": "Mahsul fiyatları: {crops} · Dükkan eşyaları: {goods}",
-      "cropsExpired": "Sen paylaştıktan sonra Organik Pazar fiyatları değişti. Yeniden görünmeleri için ilanını güncelle.",
-      "shopExpired": "Sen paylaştıktan sonra Glenn'in Dükkanı'nın stoğu yenilendi. Bugünün eşyalarını göstermek için ilanını güncelle.",
+      "cropsExpired": "Sen paylaştıktan sonra Organik Pazar fiyatları değişti.",
+      "shopExpired": "Sen paylaştıktan sonra Glenn'in Dükkanı'nın stoğu yenilendi.",
       "remove": "İlanımı kaldır",
       "hidden": "Bir moderatör bildirimleri incelerken ilanın gizlendi."
     },
@@ -2975,6 +2984,17 @@
         "hidden": "Gizli",
         "count": "{count, plural, other {# bildirim}}"
       }
+    },
+    "card": {
+      "passport": {
+        "emptyLead": "Yukarıya oyun içi adını ve Yıldız Kodunu ekle, pasaportun burada görünsün.",
+        "emptyAction": "Pasaportumu yap"
+      }
+    },
+    "picture": {
+      "boardTip": "Oyunda pazar panon görünecek şekilde bir ekran görüntüsü al.",
+      "boardTipDetail": "Organik Pazar tezgâhının önünde dur; fiyat panosu net görünsün ve önünü hiçbir şey kapatmasın.",
+      "mistakes": "Tarama bazen bir fiyatı yanlış okur. Paylaşmadan önce sayıları kontrol et ve elle düzelt."
     }
   },
   "starseaCall": {
@@ -3735,7 +3755,8 @@
     "developers": "API, geliştiriciler, JSON, uç noktalar",
     "iconIndex": "simgeler, spritelar, varlıklar, simge listesi",
     "contribute": "katkı, düzenle, yardım et, viki düzenleme",
-    "privacy": "gizlilik, çerezler, izleme"
+    "privacy": "gizlilik, çerezler, izleme",
+    "passport": "pasaport, gezegen pasaportu, profil kartı, kimlik kartı, yıldız kodu paylaş, arkadaş kodu, profil paylaş"
   },
   "shareCard": {
     "tagline": "{game} Wiki",
@@ -3755,5 +3776,55 @@
     "postToX": "X'te paylaş",
     "more": "Diğer uygulamalar",
     "post": "{title} #PetitPlanet"
+  },
+  "passportPage": {
+    "title": "Gezegen Pasaportu",
+    "pageTitle": "Gezegen Pasaportu: Yıldız Kodunla paylaşılabilir bir kart",
+    "lead": "Oyun içi adın, Yıldız Kodun ve en iyi arkadaşlarınla bir görsel kart yap, Discord'da ya da arkadaş kodu istenen her yerde paylaş.",
+    "what": "Gezegen Pasaportu; oyun içi adın, Yıldız Kodun ve üç en iyi arkadaşına kadar yer alan bir görsel karttır. Portre olarak karakterin ya da favori Komşun kullanılır. Yıldız Kodu istenen her yerde paylaşabilirsin.",
+    "discord": "Discord'u mu tercih edersin? Botumuz <bot>Mobai</bot> bunu /profile share komutuyla paylaşır.",
+    "sampleAlt": "Moonbeam adlı hayali bir oyuncunun örnek Gezegen Pasaportu",
+    "sampleNote": "Hayali bir örnek.",
+    "action": {
+      "signIn": "Pasaportunu yapmak için oturum aç",
+      "make": "Pasaportumu yap",
+      "edit": "Pasaportumu düzenle",
+      "makeHint": "Adını ve Yıldız Kodunu ekle, paylaşıma hazır.",
+      "editHint": "Bilgilerini, fotoğrafını ya da şeklini değiştir, görseli ve bağlantıyı kopyala."
+    },
+    "stepsTitle": "Nasıl çalışır",
+    "steps": {
+      "signIn": {
+        "title": "Discord ile oturum aç",
+        "body": "Tek tık, yeni şifre yok. Pasaportunu hesabın saklar."
+      },
+      "details": {
+        "title": "Bilgilerini ekle",
+        "body": "Oyun içi adını ve Yıldız Kodunu gir. Kendi portreni istiyorsan karakterini <look>My Look</look> içinde giydir."
+      },
+      "share": {
+        "title": "Paylaş",
+        "body": "Görseli kopyala, indir ya da bağlantıyı kopyala ve istediğin yerde paylaş."
+      }
+    },
+    "faqTitle": "Sorular",
+    "faq": {
+      "shown": {
+        "q": "Pasaportumda neler var?",
+        "a": "Oyun içi adın, Yıldız Kodun, üç en iyi arkadaşına kadar ve bir portre. Pazar'da fiyat paylaşırsan onlar da görünür."
+      },
+      "uid": {
+        "q": "UID'm gösteriliyor mu?",
+        "a": "Hayır. Hesabının pasaport bölümünde \"UID'mi pasaportumda göster\"i açmadıkça karta girmez."
+      },
+      "shape": {
+        "q": "Şekli değiştirebilir miyim?",
+        "a": "Evet. Hesabının pasaport bölümünde yatay ya da dikey seç. Discord ve paylaşılan bağlantılar bu şekli kullanır."
+      },
+      "remove": {
+        "q": "Bilgilerimi nasıl kaldırırım?",
+        "a": "Hesabındaki oyuncu bilgilerinden sil ve pasaport bölümünden fotoğrafı kaldır. Kartta yalnızca senin girdiğin şeyler görünür."
+      }
+    }
   }
 }

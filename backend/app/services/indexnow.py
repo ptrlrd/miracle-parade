@@ -9,7 +9,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
-from app.kinds import entity_path
+from app.kinds import site_path
 from app.models import Entity, SearchSubmission
 from app.serialize import public_condition
 
@@ -38,7 +38,7 @@ def changed_paths(session: Session, since: datetime | None, until: datetime) -> 
     if since is not None:
         query = query.where(Entity.updated_at > since)
     return [
-        entity_path(kind, quote(slug, safe=""), game)
+        site_path(kind, quote(slug, safe=""), game)
         for kind, slug, game in session.execute(query.order_by(Entity.section, Entity.catalog_no))
     ]
 

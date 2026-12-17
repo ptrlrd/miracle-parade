@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { movedRules } from "./lib/moved-routes";
 
 const backend = (process.env.MP_API_URL ?? "").replace(/\/+$/, "");
 const assets = "https://cdn.miracleparade.com/icons";
@@ -19,21 +20,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      { source: "/tools/market-board", destination: "/market", permanent: true },
-      {
-        source: "/:locale([a-z]{3})/tools/market-board",
-        destination: "/:locale/market",
-        permanent: true,
-      },
+      ...movedRules(),
       { source: "/tools/events", destination: "/calendar", permanent: true },
-      { source: "/blueprints", destination: "/minicorner", permanent: true },
-      { source: "/blueprints/:path*", destination: "/minicorner/:path*", permanent: true },
-      { source: "/:locale([a-z]{3})/blueprints", destination: "/:locale/minicorner", permanent: true },
-      {
-        source: "/:locale([a-z]{3})/blueprints/:path*",
-        destination: "/:locale/minicorner/:path*",
-        permanent: true,
-      },
       {
         source: "/:locale([a-z]{3})/tools/events",
         destination: "/:locale/calendar",

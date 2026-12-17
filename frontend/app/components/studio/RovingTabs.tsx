@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useRef, type KeyboardEvent, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 export interface TabItem<T extends string> {
@@ -8,6 +8,7 @@ export interface TabItem<T extends string> {
   label: ReactNode;
   count?: number;
   dot?: boolean;
+  title?: string;
 }
 
 const NEXT: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
@@ -36,8 +37,16 @@ export function RovingTabs<T extends string>({
   labelClassName?: string;
 }) {
   const list = useRef<HTMLDivElement>(null);
+  const current = items.some((item) => item.id === value) ? value : items[0]?.id;
+  useEffect(() => {
+    const strip = list.current;
+    const selected = strip?.querySelector<HTMLElement>("[aria-selected=true]");
+    if (!strip || !selected || strip.scrollWidth <= strip.clientWidth) return;
+    const offset = selected.getBoundingClientRect().left - strip.getBoundingClientRect().left;
+    strip.scrollLeft += offset - (strip.clientWidth - selected.offsetWidth) / 2;
+  }, [value]);
   const move = (event: KeyboardEvent<HTMLDivElement>) => {
-    const at = items.findIndex((item) => item.id === value);
+    const at = items.findIndex((item) => item.id === current);
     let next = at;
     if (event.key in NEXT) next = (at + NEXT[event.key] + items.length) % items.length;
     else if (event.key === "Home") next = 0;
@@ -60,7 +69,7 @@ export function RovingTabs<T extends string>({
       className={className}
     >
       {items.map((item) => {
-        const selected = item.id === value;
+        const selected = item.id === current;
         return (
           <button
             key={item.id}
@@ -69,6 +78,7 @@ export function RovingTabs<T extends string>({
             role="tab"
             aria-selected={selected}
             aria-controls={panelId}
+            title={item.title}
             tabIndex={selected ? 0 : -1}
             onClick={() => onChange(item.id)}
             className={tabClassName(selected)}

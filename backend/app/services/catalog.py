@@ -4,7 +4,7 @@ from typing import Any
 
 from sqlalchemy.orm import Session
 
-from app.kinds import KIND_SECTION
+from app.kinds import KIND_SECTION, site_section
 from app.services import datatables, notes, pool_dates, retrieval
 
 GROUP_NAMES: dict[str, dict[str, list[str]]] = retrieval.SHARED["groups"]
@@ -120,7 +120,7 @@ def groups_of(payloads: list[dict[str, Any]]) -> list[Group]:
     for payload in payloads:
         kind = payload.get("kind")
         if kind in KIND_GROUPS:
-            add(kind, f"/{KIND_SECTION[kind]}", GROUP_NAMES[kind], payload)
+            add(kind, f"/{site_section(kind)}", GROUP_NAMES[kind], payload)
         if kind == "critter":
             for key, category in CATEGORY_GROUPS.items():
                 if payload.get("category") == category:

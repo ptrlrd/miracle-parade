@@ -5,6 +5,11 @@ import { useTranslations } from "next-intl";
 import { MarketShareCard } from "@/app/components/tools/MarketShareCard";
 import { usePlanetSaves } from "@/app/components/account/planet-saved";
 import { usePlayer } from "@/app/components/account/player-store";
+import { useProfileSynced } from "@/app/components/account/session-view";
+import { passportPanelView } from "@/lib/passport-gate";
+import { playerIsEmpty } from "@/lib/player-profile";
+import { PLAYER_NAME_FIELD } from "@/app/components/account/PlayerForm";
+import { Button, EmptyState } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { editorApi, type PassportState } from "@/lib/editor-api";
 import { passportStamp } from "@/lib/passport-stamp";
@@ -16,13 +21,16 @@ export function PassportPanel() {
   const player = usePlayer();
   const saves = usePlanetSaves();
   const [state, setState] = useState<PassportState | null>(null);
+  const [stateTried, setStateTried] = useState(false);
+  const synced = useProfileSynced();
 
   useEffect(() => {
     let current = true;
     editorApi
       .passportState()
       .then((next) => current && setState(next))
-      .catch(() => undefined);
+      .catch(() => undefined)
+      .finally(() => current && setStateTried(true));
     return () => {
       current = false;
     };
@@ -53,6 +61,19 @@ export function PassportPanel() {
     }
   }
 
+  const view = passportPanelView({
+    playerEmpty: playerIsEmpty(player),
+    serverHasPassport: state?.kind === "passport",
+    profileSynced: synced,
+    stateTried,
+  });
+
+  function startFilling() {
+    const field = document.getElementById(PLAYER_NAME_FIELD);
+    field?.scrollIntoView({ block: "center" });
+    field?.focus({ preventScroll: true });
+  }
+
   return (
     <section
       id="passport"
@@ -63,7 +84,21 @@ export function PassportPanel() {
         <h2 id={heading}>{t("title")}</h2>
         <p className="mt-1 max-w-measure text-small text-muted">{t("lead")}</p>
       </div>
-      {state && (
+      {view === "loading" && <div aria-hidden className="h-[4.5rem] max-w-[34rem] rounded-ctl bg-raise" />}
+      {view === "empty" && (
+        <EmptyState
+          mark="planet"
+          className="max-w-[34rem]"
+          action={
+            <Button size="compact" onClick={startFilling}>
+              {t("emptyAction")}
+            </Button>
+          }
+        >
+          {t("emptyLead")}
+        </EmptyState>
+      )}
+      {view === "card" && state && (
         <div className="max-w-[34rem]">
           <MarketShareCard
             name={state.token}

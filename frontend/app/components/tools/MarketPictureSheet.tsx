@@ -1,12 +1,13 @@
 "use client";
 
 import { StarCodeInput } from "@/app/components/ui/StarCodeInput";
-import { useId, useMemo, useRef, useState, type FormEvent } from "react";
+import { useId, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { ArrowDown, ArrowUp, ImagePlus, X } from "lucide-react";
 import { usePictureDrop, usePicturePasteAnywhere } from "@/app/components/PictureDrop";
 import { Notice } from "@/app/components/contribute/shared";
 import Modal from "@/app/components/shell/Modal";
+import { RemoveListing } from "@/app/components/tools/MarketParts";
 import { SheetClose } from "@/app/components/tools/MarketItemSheet";
 import { Segmented } from "@/app/components/ui/Segmented";
 import { Button, IconTile, Select } from "@/app/components/ui";
@@ -18,9 +19,13 @@ import {
   checkMarketDraft,
   closestGroup,
   cropArt,
+  cropChoices,
+  hasDuplicateCrop,
   pictureDraft,
   pictureRows,
+  readTwice,
   wantedGroups,
+  withCrop,
   type MarketCatalog,
   type MarketDraft,
   type MarketListingFields,
@@ -40,6 +45,9 @@ export function MarketPictureSheet({
   now,
   onSubmit,
   onByHand,
+  onRemove,
+  removing,
+  share,
   onClose,
 }: {
   catalog: MarketCatalog;
@@ -49,6 +57,9 @@ export function MarketPictureSheet({
   now: number | null;
   onSubmit: (listing: MarketListingFields) => Promise<string | null>;
   onByHand: (draft: MarketDraft) => void;
+  onRemove: (() => Promise<string | null>) | null;
+  removing: boolean;
+  share: ReactNode;
   onClose: () => void;
 }) {
   const t = useTranslations("marketBoard.share");
@@ -108,7 +119,6 @@ export function MarketPictureSheet({
     setRows(rows.map((row, index) => (index === at ? { ...row, ...change } : row)));
   }
 
-  const taken = new Set(rows.map((row) => row.cropId));
   const rowCrop = (row: PictureRow) => catalog.crops.find((crop) => crop.id === row.cropId);
   const wrongPrice = (row: PictureRow) => {
     const crop = rowCrop(row);
@@ -127,6 +137,7 @@ export function MarketPictureSheet({
 
   function fail(): string | null {
     if (rows.some((row) => !row.cropId)) return p("needCrop");
+    if (hasDuplicateCrop(rows)) return p("duplicateCrop");
     const withPrices = pictureDraft(draft, rows);
     const group = groups[closestGroup(groups, withPrices.prices)] ?? [];
     const check = checkMarketDraft(withPrices, catalog, group, updating ? initial.starCode : null);
@@ -148,7 +159,7 @@ export function MarketPictureSheet({
 
   async function submit(event: FormEvent) {
     event.preventDefault();
-    if (phase !== "rows") return;
+    if (removing || phase !== "rows") return;
     const refused = fail();
     if (refused) {
       setProblem(refused);
@@ -229,6 +240,12 @@ export function MarketPictureSheet({
               </div>
 
               {phase !== "rows" && (
+                <Notice>
+                  {p("boardTip")}
+                  <span className="mt-0.5 block font-normal">{p("boardTipDetail")}</span>
+                </Notice>
+              )}
+              {phase !== "rows" && (
                 <label
                   {...handlers}
                   className={cn(
@@ -264,6 +281,7 @@ export function MarketPictureSheet({
               {phase === "rows" && (
                 <div className="flex flex-col gap-2">
                   <p className="text-small font-bold">{p("found")}</p>
+                  <Notice>{p("mistakes")}</Notice>
                   <ul className="flex flex-col gap-2">
                     {rows.map((row, at) => {
                       const crop = rowCrop(row);
@@ -279,24 +297,18 @@ export function MarketPictureSheet({
                         >
                           {crop ? <IconTile entity={cropArt(crop)} size="sm" /> : null}
                           <span className="min-w-0 flex-1 leading-tight font-extrabold break-words">
-                            {row.cropId ? (
-                              name
-                            ) : (
-                              <Select
-                                aria-label={p("pickCropFor", { name: row.name })}
-                                value={row.cropId}
-                                onChange={(event) => patch(at, { cropId: event.target.value })}
-                              >
-                                <option value="">{p("pickCrop")}</option>
-                                {catalog.crops
-                                  .filter((each) => !taken.has(each.id))
-                                  .map((each) => (
-                                    <option key={each.id} value={each.id}>
-                                      {each.name}
-                                    </option>
-                                  ))}
-                              </Select>
-                            )}
+                            <Select
+                              aria-label={p("pickCropFor", { name: row.name })}
+                              value={row.cropId}
+                              onChange={(event) => setRows(withCrop(rows, at, event.target.value))}
+                            >
+                              {!row.cropId && <option value="">{p("pickCrop")}</option>}
+                              {cropChoices(catalog.crops, rows, at).map((each) => (
+                                <option key={each.id} value={each.id}>
+                                  {each.name}
+                                </option>
+                              ))}
+                            </Select>
                             {crop && (
                               <span className="block text-fine font-normal text-muted tabular-nums">
                                 {crop.min}–{crop.max}
@@ -325,6 +337,11 @@ export function MarketPictureSheet({
                             className={PRICE_INPUT}
                           />
                           {wrong && <span className="w-full text-fine font-bold">{p("check")}</span>}
+                          {readTwice(row) && (
+                            <span role="status" className="w-full text-fine font-bold">
+                              {p("readTwice")}
+                            </span>
+                          )}
                         </li>
                       );
                     })}
@@ -348,6 +365,7 @@ export function MarketPictureSheet({
               )}
             </>
           )}
+          {updating && share}
         </div>
 
         <footer className="flex flex-none flex-col gap-2 border-t-2 border-line bg-sheet px-3.5 pt-3 pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:rounded-b-[1.5rem] sm:px-5 sm:pb-5">
@@ -358,7 +376,7 @@ export function MarketPictureSheet({
             </Button>
             <Button
               type="submit"
-              disabled={busy || !ready || phase !== "rows"}
+              disabled={busy || removing || !ready || phase !== "rows"}
               className="min-h-12 flex-1"
             >
               {busy ? fb("saving") : updating ? t("update") : t("post")}
@@ -373,6 +391,7 @@ export function MarketPictureSheet({
           >
             {p("byHand")}
           </Button>
+          {updating && <RemoveListing onRemove={onRemove} removing={removing} saving={busy} />}
         </footer>
       </form>
     </Modal>
