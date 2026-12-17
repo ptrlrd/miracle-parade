@@ -76,6 +76,9 @@ def test_sign_in_stores_only_id_username_avatar_and_role(make_client, discord, d
         "created_at",
         "last_login_at",
         "planet",
+        "passport_photo",
+        "passport_show_uid",
+        "passport_token",
     }
     assert user.planet == {}
 
