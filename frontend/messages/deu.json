@@ -2926,6 +2926,11 @@
         "emptyLead": "Trag oben deinen Spielernamen und Sternencode ein, dann erscheint hier dein Reisepass.",
         "emptyAction": "Meinen Reisepass erstellen"
       }
+    },
+    "picture": {
+      "boardTip": "Mach im Spiel einen Screenshot, auf dem dein Marktbrett zu sehen ist.",
+      "boardTipDetail": "Stell dich vor den Stand am Bauernmarkt, damit die Preistafel gut lesbar ist und nichts sie verdeckt.",
+      "mistakes": "Beim Einlesen wird manchmal ein Preis falsch erkannt. Prüfe die Zahlen und korrigiere sie von Hand, bevor du eintragst."
     }
   },
   "starseaCall": {

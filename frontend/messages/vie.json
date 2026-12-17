@@ -2926,6 +2926,11 @@
         "emptyLead": "Thêm tên trong game và Mã Trời Sao ở trên, hộ chiếu của bạn sẽ hiện ở đây.",
         "emptyAction": "Làm hộ chiếu của tôi"
       }
+    },
+    "picture": {
+      "boardTip": "Chụp ảnh màn hình trong game sao cho thấy rõ bảng chợ của bạn.",
+      "boardTipDetail": "Hãy đứng trước quầy Chợ Xanh để bảng giá hiện rõ và không có gì che khuất.",
+      "mistakes": "Đôi khi việc quét đọc sai giá. Hãy kiểm tra các con số và sửa bằng tay trước khi đăng."
     }
   },
   "starseaCall": {

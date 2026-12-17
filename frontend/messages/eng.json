@@ -3261,6 +3261,9 @@
       "pickCropFor": "Crop for the row read as {name}",
       "check": "This price looks off. Check it against your board.",
       "needCrop": "Choose the crop for every row before listing.",
+      "boardTip": "Take a screenshot in the game with your market board visible.",
+      "boardTipDetail": "Stand in front of the Greenmarket stall so the price board is clear and nothing covers it.",
+      "mistakes": "The scan sometimes gets a price wrong. Check the numbers and fix them by hand before posting.",
       "byHand": "Enter prices by hand"
     },
     "card": {

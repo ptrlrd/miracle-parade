@@ -2926,6 +2926,11 @@
         "emptyLead": "Añade arriba tu nombre en el juego y tu código estelar, y tu pasaporte aparecerá aquí.",
         "emptyAction": "Crear mi pasaporte"
       }
+    },
+    "picture": {
+      "boardTip": "Haz una captura de pantalla en el juego con tu tablón del mercado a la vista.",
+      "boardTipDetail": "Colócate frente al puesto del mercado verde para que el tablón de precios se vea claro y nada lo tape.",
+      "mistakes": "El escaneo a veces se equivoca con un precio. Revisa los números y corrígelos a mano antes de publicar."
     }
   },
   "starseaCall": {
