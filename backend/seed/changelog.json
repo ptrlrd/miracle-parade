@@ -6,6 +6,27 @@
       {
         "date": "2026-12-17",
         "title": {
+          "eng": "New guide: Starry Surprise Day, with dates, balloon rewards, Loomix Mart prices and the gift exchange"
+        },
+        "href": "/guides/starry-surprise-day"
+      },
+      {
+        "date": "2026-12-17",
+        "title": {
+          "eng": "New guide: Neighbor hangouts at Bond Lv. 7"
+        },
+        "href": "/guides/neighbor-hangouts"
+      },
+      {
+        "date": "2026-12-17",
+        "title": {
+          "eng": "Guides updated: one-time Vignettes, how Strength works, when to cook rare fish, meeting seasonal Neighbors, saving Strange and Plump crops, and Rare and Abundant islets"
+        },
+        "href": "/guides"
+      },
+      {
+        "date": "2026-12-17",
+        "title": {
           "eng": "Make your Planet Passport from your player profile: your name, Star Code, favorite Neighbor and an optional photo of your 3D character, in wide and tall shapes, with or without a Market listing"
         },
         "href": "/account"
