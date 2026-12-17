@@ -13,7 +13,9 @@ import type {
 import type { MarkGlyphName } from "@/app/components/ui";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import type { Messages } from "@/i18n/messages";
-import { entityHref, isDish, type RouteSegment } from "@/lib/entity-links";
+import { levelAnchor } from "@/lib/chef-levels";
+import { partLabel, type DishListing, type DishSource } from "@/lib/dish-listing";
+import { CHEF_LEVELS_PATH, entityHref, isDish, type RouteSegment } from "@/lib/entity-links";
 import { ingredientClasses, typeWithClass } from "@/lib/creature-class";
 import { localize } from "@/lib/localize";
 import { artSource, type ArtSource } from "@/lib/placeholder-art";
@@ -83,6 +85,7 @@ export type BrowseMessageKey =
   | `itemCategory.${ItemCategory}`
   | `isletType.${IsletType}`
   | `recipeType.${"crafting" | "cooking"}`
+  | "recipeFinder.chefLevel"
   | `browse.labels.${BrowseLabelKey}`
   | `browse.directories.${RouteSegment}.${"noun" | "intro" | "searchPlaceholder"}`
   | "browse.growthDays"
@@ -101,6 +104,7 @@ export interface BrowseContext {
   t: Translator;
   get: (ref: EntityRef) => Entity | undefined;
   all: readonly Entity[];
+  dishes?: ReadonlyMap<string, DishListing>;
 }
 
 export interface FacetDef<E> {
@@ -700,10 +704,88 @@ const items: DirectoryDef<Item> = {
 };
 
 function recipeMaterials(recipe: Recipe, ctx: BrowseContext): BrowseValue {
+  const dish = ctx.dishes?.get(recipe.id);
+  if (dish) return dishNeeds(dish);
   const list = recipe.materials
     .map((m) => toLink(m.item, ctx, m.qty))
     .filter((l): l is BrowseLink => l !== null);
   return list.length > 0 ? { type: "links", links: list } : NONE;
+}
+
+function dishNeeds(dish: DishListing): BrowseValue {
+  const needs = dish.needs.map((need) => ({
+    qty: need.qty,
+    parts: need.parts.map((part) => ({
+      label: part.label,
+      ...(part.href ? { href: part.href } : {}),
+      ...(part.art ? { art: part.art } : {}),
+    })),
+  }));
+  return needs.length > 0 ? { type: "needs", needs } : NONE;
+}
+
+export function dishUnlock(source: DishSource, ctx: Pick<BrowseContext, "t">): BrowseValue {
+  if (source.level !== null) {
+    return {
+      type: "text",
+      text: ctx.t("recipeFinder.chefLevel", { level: source.level }),
+      href: `${CHEF_LEVELS_PATH}#${levelAnchor(source.level)}`,
+    };
+  }
+  const other = source.obtained ?? source.secret;
+  return other ? { type: "text", text: other, href: `${CHEF_LEVELS_PATH}#${levelAnchor(null)}` } : NONE;
+}
+
+function recipeUnlock(recipe: Recipe, ctx: BrowseContext): BrowseValue {
+  const dish = ctx.dishes?.get(recipe.id);
+  return dish ? dishUnlock(dish.source, ctx) : localizedField(recipe.unlock, ctx);
+}
+
+export function recipeIngredientOptions(
+  ctx: BrowseContext,
+  entities: readonly Recipe[],
+): BrowseOption[] {
+  const seen = new Map<string, BrowseOption & { uses: number }>();
+  const note = (value: string, label: string) => {
+    const known = seen.get(value);
+    if (known) known.uses += 1;
+    else seen.set(value, { value, label, uses: 1 });
+  };
+  for (const recipe of entities) {
+    const dish = ctx.dishes?.get(recipe.id);
+    if (dish) {
+      for (const need of dish.needs) {
+        for (const part of need.parts) note(part.facet, partLabel(part.label));
+      }
+      continue;
+    }
+    for (const { item } of recipe.materials) {
+      const target = ctx.get(item);
+      if (target) note(target.slug, localize(target.name, ctx.locale));
+    }
+  }
+  const collator = new Intl.Collator(HTML_LANG[ctx.locale]);
+  return [...seen.values()]
+    .sort((a, b) => b.uses - a.uses || collator.compare(a.label, b.label))
+    .map(({ value, label }) => ({ value, label }));
+}
+
+export function recipeIngredientValues(recipe: Recipe, ctx: BrowseContext): string[] {
+  const dish = ctx.dishes?.get(recipe.id);
+  if (dish) return [...new Set(dish.needs.flatMap((need) => need.parts.map((part) => part.facet)))];
+  return recipe.materials.map((m) => ctx.get(m.item)?.slug).filter((s): s is string => Boolean(s));
+}
+
+function recipeQuantity(recipe: Recipe, ctx: BrowseContext): number {
+  const dish = ctx.dishes?.get(recipe.id);
+  if (dish) return dish.needs.reduce((sum, need) => sum + need.qty, 0);
+  return recipe.materials.reduce((sum, m) => sum + m.qty, 0);
+}
+
+function recipeIngredientNames(recipe: Recipe, ctx: BrowseContext): string[] {
+  const dish = ctx.dishes?.get(recipe.id);
+  if (dish) return dish.needs.flatMap((need) => need.parts.map((part) => partLabel(part.label)));
+  return recipe.materials.map((m) => localize(ctx.get(m.item)?.name, ctx.locale));
 }
 
 function recipeSet(recipe: Recipe, ctx: BrowseContext): string | null {
@@ -729,21 +811,9 @@ const recipes: DirectoryDef<Recipe> = {
     },
     {
       key: "material",
-      label: "material",
-      options: (ctx, entities) => {
-        const seen = new Map<string, BrowseOption>();
-        for (const recipe of entities) {
-          for (const { item } of recipe.materials) {
-            const target = ctx.get(item);
-            if (target && !seen.has(target.slug)) {
-              seen.set(target.slug, { value: target.slug, label: localize(target.name, ctx.locale) });
-            }
-          }
-        }
-        return [...seen.values()].sort((a, b) => a.label.localeCompare(b.label, HTML_LANG[ctx.locale]));
-      },
-      values: (recipe, ctx) =>
-        recipe.materials.map((m) => ctx.get(m.item)?.slug).filter((s): s is string => Boolean(s)),
+      label: "madeWith",
+      options: recipeIngredientOptions,
+      values: recipeIngredientValues,
     },
     {
       key: "set",
@@ -777,11 +847,11 @@ const recipes: DirectoryDef<Recipe> = {
         return link ? { type: "links", links: [link] } : NONE;
       },
     },
-    { key: "materials", label: "materials", value: recipeMaterials },
-    { key: "unlock", label: "unlock", value: (recipe, ctx) => localizedField(recipe.unlock, ctx) },
+    { key: "materials", label: "madeWith", value: recipeMaterials },
+    { key: "unlock", label: "unlock", value: recipeUnlock },
   ],
   sortValues: {
-    materials: (recipe) => recipe.materials.reduce((sum, m) => sum + m.qty, 0),
+    materials: recipeQuantity,
   },
   sorts: [{ key: "materials", label: "sortMaterials", field: "materials", dir: "asc" }],
   plate: [{ left: ["materials"] }],
@@ -791,10 +861,7 @@ const recipes: DirectoryDef<Recipe> = {
     { field: "materials", sortField: "materials", stack: true },
     { field: "unlock", stack: true },
   ],
-  keywords: (recipe, ctx) => [
-    ...recipe.materials.map((m) => localize(ctx.get(m.item)?.name, ctx.locale)),
-    recipeSet(recipe, ctx) ?? "",
-  ],
+  keywords: (recipe, ctx) => [...recipeIngredientNames(recipe, ctx), recipeSet(recipe, ctx) ?? ""],
 };
 
 function onPlanetoid(planetoid: Planetoid, kind: "critter" | "forage", ctx: BrowseContext): Entity[] {

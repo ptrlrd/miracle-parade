@@ -11,7 +11,8 @@ import {
   type DirectoryDef,
 } from "@/lib/browse-config";
 import { BROWSE_KINDS, listedIn, sectionTitleKey, type RouteSegment } from "@/lib/entity-links";
-import { ENTITY_KINDS, type Entity } from "@/types/game-data";
+import { buildDishListing } from "@/lib/dish-listing";
+import { ENTITY_KINDS, type Entity, type Recipe } from "@/types/game-data";
 import { BrowseDirectory } from "./BrowseDirectory";
 import type { BrowseData } from "./types";
 
@@ -31,6 +32,15 @@ export async function loadBrowseData(segment: RouteSegment): Promise<BrowseData>
       const entity = byId.get(ref.id);
       return entity?.kind === ref.kind ? entity : undefined;
     },
+    ...(segment === "recipes"
+      ? {
+          dishes: buildDishListing({
+            recipes: all.filter((entity): entity is Recipe => entity.kind === "recipe"),
+            entities: all,
+            locale,
+          }),
+        }
+      : {}),
   };
   const kinds = BROWSE_KINDS[segment];
   const entities = kinds.flatMap((kind) =>

@@ -4,6 +4,13 @@
   "datasets": {
     "site-changes": [
       {
+        "date": "2026-12-18",
+        "title": {
+          "eng": "Recipes: dishes now list their ingredients and Chef Level, and the Made with filter follows Crafting or Cooking"
+        },
+        "href": "/recipes"
+      },
+      {
         "date": "2026-12-17",
         "title": {
           "eng": "New Planet Passport page: make a shareable card with your Star Code, and find it in the top menu"

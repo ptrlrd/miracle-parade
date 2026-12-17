@@ -776,7 +776,7 @@
       "craftable": "Üretilebilir",
       "crafts": "Ürettiği",
       "materials": "Malzemeler",
-      "material": "Kullandığı malzeme",
+      "madeWith": "Yapımında kullanılan",
       "critters": "Canlılar",
       "forage": "Toplanan Malzemeler",
       "keeper": "Dükkân sahibi",

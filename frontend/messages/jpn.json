@@ -845,7 +845,7 @@
       "growth": "成長",
       "craftable": "クラフト可",
       "crafts": "作れるもの",
-      "material": "使う素材",
+      "madeWith": "使う素材・食材",
       "critters": "生き物",
       "forage": "採集物",
       "keeper": "店主",

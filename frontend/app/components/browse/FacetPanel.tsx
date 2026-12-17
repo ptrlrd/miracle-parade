@@ -8,7 +8,7 @@ import { Button, chipClasses, MarkGlyph, Rarity, Select } from "@/app/components
 import { cn } from "@/lib/cn";
 import { UNFOUND_SEGMENTS } from "@/lib/entity-links";
 import { CheckIcon, ChevronIcon, CloseIcon } from "./icons";
-import { HOUR_NOW, resolveHour, secondaryFilterCount } from "./state";
+import { HOUR_NOW, offeredOptions, resolveHour, secondaryFilterCount } from "./state";
 import type { BrowseConfig, BrowseOption, BrowseState, FoundFilter, HourFilter } from "./types";
 
 const VISIBLE_OPTIONS = 8;
@@ -168,12 +168,14 @@ export function FacetPanel({
 
   const facetGroup = (facet: BrowseConfig["facets"][number]) => {
     const picked = state.facets[facet.key] ?? [];
-    const collapsible = facet.options.length > VISIBLE_OPTIONS + 1;
+    const offered = offeredOptions(facet.options, counts[facet.key], picked);
+    if (offered.length === 0) return null;
+    const collapsible = offered.length > VISIBLE_OPTIONS + 1;
     const expanded = collapsible && Boolean(open[facet.key]);
     const shown =
       collapsible && !expanded
-        ? facet.options.filter((o, i) => i < VISIBLE_OPTIONS || picked.includes(o.value))
-        : facet.options;
+        ? offered.filter((o, i) => i < VISIBLE_OPTIONS || picked.includes(o.value))
+        : offered;
     return (
       <Group
         key={facet.key}
@@ -182,7 +184,7 @@ export function FacetPanel({
         layout={layout}
         picked={picked.length}
         onClear={() => onClearFacet(facet.key)}
-        hiddenCount={facet.options.length - shown.length}
+        hiddenCount={offered.length - shown.length}
         expanded={expanded}
         onExpand={() => setOpen((o) => ({ ...o, [facet.key]: !o[facet.key] }))}
       >

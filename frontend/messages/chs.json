@@ -776,7 +776,7 @@
       "craftable": "可制作",
       "crafts": "制作成品",
       "materials": "材料",
-      "material": "使用材料",
+      "madeWith": "所用材料",
       "critters": "生物",
       "forage": "采集物",
       "keeper": "店主",

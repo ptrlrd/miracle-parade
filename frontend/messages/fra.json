@@ -776,7 +776,7 @@
       "craftable": "Fabricable",
       "crafts": "Fabrique",
       "materials": "Matériaux",
-      "material": "Utilise le matériau",
+      "madeWith": "Fait avec",
       "critters": "Créatures",
       "forage": "Cueillette",
       "keeper": "Tenue par",

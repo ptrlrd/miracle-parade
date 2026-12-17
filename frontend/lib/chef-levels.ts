@@ -71,7 +71,7 @@ function localized(cell: DataCell): Localized | undefined {
   return typeof cell === "object" && cell !== null && !Array.isArray(cell) ? cell : undefined;
 }
 
-function plainClass(name: string): string {
+export function plainClass(name: string): string {
   return normalizeQuery(name).replace(GRADE, "").replace(/s$/, "");
 }
 

@@ -1,0 +1,190 @@
+import { describe, expect, it } from "vitest";
+import { applyState, defaultState } from "@/app/components/browse/state";
+import type { Crop, Recipe } from "@/types/game-data";
+import { buildDishListing, partLabel, slugify } from "./dish-listing";
+import { buildBrowseData, DIRECTORIES, dishUnlock, type BrowseContext, type DirectoryDef } from "./browse-config";
+
+const base = { description: {}, visibility: "public" as const };
+
+function crop(id: string, name: string, classes: string[]): Crop {
+  return {
+    ...base,
+    id: `crop.${id}`,
+    slug: slugify(name),
+    kind: "crop",
+    catalogNo: Number(id),
+    name: { eng: name },
+    icon: `https://cdn.example/${id}.webp`,
+    seasons: [],
+    growthDays: { value: null },
+    regrows: { value: null },
+    seedPrice: { value: null },
+    sellPrice: { value: null },
+    countsAs: classes.map((each) => ({ key: slugify(each), name: { eng: each } })),
+  };
+}
+
+function dish(id: string, name: string, ingredients: string, extra: { label: string; value: string }[] = []): Recipe {
+  return {
+    ...base,
+    id: `recipe.${id}`,
+    slug: slugify(name),
+    kind: "recipe",
+    catalogNo: Number(id),
+    name: { eng: name },
+    icon: `https://cdn.example/${id}.webp`,
+    outputQty: 1,
+    materials: [],
+    unlock: { value: null },
+    extra: [
+      { label: { eng: "Ingredients" }, value: { eng: ingredients } },
+      ...extra.map((row) => ({ label: { eng: row.label }, value: { eng: row.value } })),
+    ],
+  };
+}
+
+const BOARD = {
+  ...base,
+  id: "recipe.112519",
+  slug: "inspo-card-board",
+  kind: "recipe",
+  catalogNo: 1,
+  name: { eng: "Inspo Card: Board" },
+  outputQty: 1,
+  materials: [{ item: { kind: "crop", id: "crop.1" }, qty: 4 }],
+  unlock: { value: null },
+} as Recipe;
+
+const TOMATO = crop("1", "Tomato", ["Tomato", "Vegetables"]);
+const APPLE = crop("2", "Apple", ["Fruit"]);
+const SOUP = dish("2010001", "Tomato Soup", "Tomato + Vegetables", [{ label: "Cooked in", value: "Pot · from Chef Level 3" }]);
+const PIE = dish("2010002", "Apple Pie", "Fruit (Rare) / Flower + Apple + Apple", [{ label: "Recipe", value: "Secret recipe" }]);
+const BARE = dish("2010003", "Mystery Plate", "Egg", []);
+
+const recipes = [SOUP, PIE, BARE, BOARD];
+const entities = [TOMATO, APPLE];
+
+describe("dish listing", () => {
+  const listing = buildDishListing({ recipes, entities, locale: "eng" });
+
+  it("lists only dishes and keeps crafting recipes out", () => {
+    expect([...listing.keys()].sort()).toEqual([SOUP.id, PIE.id, BARE.id].sort());
+  });
+
+  it("links a named item to its page and a category to the gallery class", () => {
+    const [tomato, vegetables] = listing.get(SOUP.id)!.needs.map((need) => need.parts[0]);
+    expect(tomato.href).toBe("/gallery/tomato");
+    expect(vegetables.href).toBe("/gallery?class=vegetables");
+    expect(vegetables.facet).toBe("vegetable");
+  });
+
+  it("keeps alternatives in one need and counts repeats", () => {
+    const needs = listing.get(PIE.id)!.needs;
+    expect(needs[0].parts.map((part) => partLabel(part.label))).toEqual(["Flower", "Fruit"]);
+    expect(needs.find((need) => need.parts[0].facet === "apple")?.qty).toBe(2);
+  });
+
+  it("leaves a category with no known class unlinked", () => {
+    const egg = listing.get(BARE.id)!.needs[0].parts[0];
+    expect(egg.href).toBeUndefined();
+    expect(egg.facet).toBe("egg");
+  });
+
+  it("reads the chef level and the secret recipe note", () => {
+    expect(listing.get(SOUP.id)!.source).toEqual({ level: 3, secret: null, obtained: null });
+    expect(listing.get(PIE.id)!.source).toEqual({ level: null, secret: "Secret recipe", obtained: null });
+  });
+});
+
+describe("dish unlock text", () => {
+  const ctx = { t: (key: string, values?: Record<string, string | number>) => `${key}:${values?.level ?? ""}` };
+
+  it("names the chef level and links to its group", () => {
+    expect(dishUnlock({ level: 3, secret: null, obtained: null }, ctx as never)).toEqual({
+      type: "text",
+      text: "recipeFinder.chefLevel:3",
+      href: "/recipes/by-chef-level#level-3",
+    });
+  });
+
+  it("prefers where the recipe is obtained over the secret note", () => {
+    const value = dishUnlock({ level: null, secret: "Secret recipe", obtained: "Neighbor gifts" }, ctx as never);
+    expect(value).toMatchObject({ text: "Neighbor gifts", href: "/recipes/by-chef-level#level-other" });
+  });
+
+  it("shows nothing rather than Unknown when the data has no source", () => {
+    expect(dishUnlock({ level: null, secret: null, obtained: null }, ctx as never)).toEqual({ type: "none" });
+  });
+});
+
+describe("recipes directory", () => {
+  const listing = buildDishListing({ recipes, entities, locale: "eng" });
+  const all = [...entities, ...recipes];
+  const ctx: BrowseContext = {
+    locale: "eng",
+    t: (key) => key,
+    get: (ref) => all.find((entity) => entity.id === ref.id && entity.kind === ref.kind),
+    all,
+    dishes: listing,
+  };
+  const { config, items } = buildBrowseData(DIRECTORIES.recipes as DirectoryDef<Recipe>, recipes, ctx);
+  const facet = config.facets.find((each) => each.key === "material")!;
+  const withType = (type: string[]) => ({ ...defaultState(config), facets: { type } });
+  const offered = (type: string[]) => {
+    const { counts } = applyState(items, withType(type), config);
+    return Object.entries(counts.material)
+      .filter(([, count]) => count > 0)
+      .map(([value]) => value)
+      .sort();
+  };
+
+  it("offers ingredients for dishes and materials for crafting in one facet", () => {
+    expect(facet.options.map((option) => option.value)).toEqual(
+      expect.arrayContaining(["tomato", "vegetable", "fruit", "flower", "apple", "egg"]),
+    );
+  });
+
+  it("counts only ingredients while Cooking is chosen", () => {
+    expect(offered(["cooking"])).toEqual(["apple", "egg", "flower", "fruit", "tomato", "vegetable"]);
+  });
+
+  it("counts only materials while Crafting is chosen", () => {
+    expect(offered(["crafting"])).toEqual(["tomato"]);
+  });
+
+  it("counts both when no type is chosen", () => {
+    const { counts } = applyState(items, defaultState(config), config);
+    expect(counts.material.tomato).toBe(2);
+    expect(counts.material.egg).toBe(1);
+  });
+
+  it("filters dishes by a category and by a named item", () => {
+    const run = (value: string) =>
+      applyState(items, { ...defaultState(config), facets: { material: [value] } }, config).items.map((item) => item.slug);
+    expect(run("fruit")).toEqual(["apple-pie"]);
+    expect(run("tomato").sort()).toEqual(["inspo-card-board", "tomato-soup"]);
+  });
+
+  it("shapes the ingredient cell and finds dishes by ingredient name", () => {
+    const pie = items.find((item) => item.slug === "apple-pie")!;
+    expect(pie.fields.materials).toMatchObject({ type: "needs" });
+    const needs = pie.fields.materials.type === "needs" ? pie.fields.materials.needs : [];
+    expect(needs.map((need) => [need.parts.map((part) => part.label), need.qty])).toEqual([
+      [["Flower", "Fruit (Rare)"], 1],
+      [["Apple"], 2],
+    ]);
+    expect(applyState(items, { ...defaultState(config), q: "flower" }, config).items.map((item) => item.slug)).toEqual(["apple-pie"]);
+  });
+
+  it("keeps crafting materials as links and sorts dishes by slot count", () => {
+    const board = items.find((item) => item.slug === "inspo-card-board")!;
+    expect(board.fields.materials).toMatchObject({ type: "links" });
+    expect(board.sort.materials).toBe(4);
+    expect(items.find((item) => item.slug === "apple-pie")!.sort.materials).toBe(3);
+  });
+
+  it("never says Unknown for a dish with no known source", () => {
+    const bare = items.find((item) => item.slug === "mystery-plate")!;
+    expect(bare.fields.unlock).toEqual({ type: "none" });
+  });
+});

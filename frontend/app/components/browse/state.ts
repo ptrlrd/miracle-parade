@@ -2,6 +2,7 @@ import { hourInRange } from "@/app/components/home/today";
 import type {
   BrowseConfig,
   BrowseItem,
+  BrowseOption,
   BrowseState,
   BrowseViewMode,
   FoundFilter,
@@ -142,6 +143,17 @@ function compare(a: BrowseItem, b: BrowseItem, field: string, dir: 1 | -1, lang:
   }
   if (typeof x === "number" && typeof y === "number") return (x - y) * dir;
   return String(x).localeCompare(String(y), lang, { numeric: true, sensitivity: "base" }) * dir;
+}
+
+export const LONG_FACET = 8;
+
+export function offeredOptions(
+  options: readonly BrowseOption[],
+  counts: Readonly<Record<string, number>> | undefined,
+  picked: readonly string[],
+): BrowseOption[] {
+  if (options.length <= LONG_FACET || !counts) return [...options];
+  return options.filter((option) => picked.includes(option.value) || (counts[option.value] ?? 0) > 0);
 }
 
 export interface BrowseResult {
