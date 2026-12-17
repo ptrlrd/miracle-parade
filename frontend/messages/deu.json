@@ -205,7 +205,8 @@
     },
     "tab": {
       "gallery": "Omnidex"
-    }
+    },
+    "passport": "Reisepass"
   },
   "kinds": {
     "neighbor": "Nachbar",
@@ -1674,6 +1675,10 @@
       "blueprints": {
         "title": "MiniCorner",
         "body": "Bauplan-Codes für Zimmer und Gärten von anderen Spielern, mit allen Teilen, die jeder braucht."
+      },
+      "passport": {
+        "title": "Planet-Reisepass",
+        "body": "Eine Bildkarte mit deinem Namen, Sternencode und besten Freunden zum Teilen überall."
       }
     },
     "groups": {
@@ -2513,7 +2518,8 @@
     "remove": "Entfernen",
     "removeYes": "Ja, entfernen",
     "removeFailed": "Die Karte konnte nicht entfernt werden. Versuch es noch einmal.",
-    "showAll": "Alle zeigen"
+    "showAll": "Alle zeigen",
+    "makePassport": "Erstelle deinen Reisepass"
   },
   "codeBoard": {
     "title": "Codes und Gruppen",
@@ -2913,6 +2919,12 @@
         "dismiss": "Meldungen verwerfen",
         "hidden": "Ausgeblendet",
         "count": "{count, plural, one {# Meldung} other {# Meldungen}}"
+      }
+    },
+    "card": {
+      "passport": {
+        "emptyLead": "Trag oben deinen Spielernamen und Sternencode ein, dann erscheint hier dein Reisepass.",
+        "emptyAction": "Meinen Reisepass erstellen"
       }
     }
   },
@@ -3674,7 +3686,8 @@
     "developers": "API, Entwickler, JSON, Endpunkte",
     "iconIndex": "Icons, Sprites, Assets, Icon-Liste",
     "contribute": "mitmachen, bearbeiten, helfen, Wiki bearbeiten",
-    "privacy": "Datenschutz, Cookies, Tracking"
+    "privacy": "Datenschutz, Cookies, Tracking",
+    "passport": "reisepass, planet-reisepass, profilkarte, ausweis, sternencode teilen, freundescode, profil teilen"
   },
   "shareCard": {
     "tagline": "{game}-Wiki",
@@ -3694,5 +3707,55 @@
     "postToX": "Auf X posten",
     "more": "Weitere Apps",
     "post": "{title} #PetitPlanet"
+  },
+  "passportPage": {
+    "title": "Planet-Reisepass",
+    "pageTitle": "Planet-Reisepass: eine teilbare Karte mit deinem Sternencode",
+    "lead": "Erstelle eine Bildkarte mit deinem Spielernamen, Sternencode und besten Freunden und poste sie auf Discord oder überall, wo nach Freundescodes gefragt wird.",
+    "what": "Ein Planet-Reisepass ist eine Bildkarte mit deinem Spielernamen, deinem Sternencode und bis zu drei besten Freunden. Als Porträt dient dein Charakter oder ein Lieblingsnachbar. Poste ihn überall, wo nach einem Sternencode gefragt wird.",
+    "discord": "Lieber auf Discord? <bot>Mobai</bot>, unser Bot, postet ihn mit dem Befehl /profile share.",
+    "sampleAlt": "Ein Beispiel-Reisepass für die erfundene Spielerin Moonbeam",
+    "sampleNote": "Ein erfundenes Beispiel.",
+    "action": {
+      "signIn": "Anmelden und Reisepass erstellen",
+      "make": "Meinen Reisepass erstellen",
+      "edit": "Meinen Reisepass bearbeiten",
+      "makeHint": "Trag Namen und Sternencode ein, schon kannst du ihn teilen.",
+      "editHint": "Ändere deine Angaben, das Foto oder die Form, oder kopiere Bild und Link."
+    },
+    "stepsTitle": "So geht's",
+    "steps": {
+      "signIn": {
+        "title": "Mit Discord anmelden",
+        "body": "Ein Klick, kein neues Passwort. Dein Konto bewahrt deinen Reisepass auf."
+      },
+      "details": {
+        "title": "Angaben ergänzen",
+        "body": "Gib deinen Spielernamen und Sternencode ein. Kleide deinen Charakter in <look>My Look</look> ein, wenn du ein eigenes Porträt möchtest."
+      },
+      "share": {
+        "title": "Teilen",
+        "body": "Kopiere das Bild, lade es herunter oder kopiere den Link und poste es, wo du willst."
+      }
+    },
+    "faqTitle": "Fragen",
+    "faq": {
+      "shown": {
+        "q": "Was steht auf meinem Reisepass?",
+        "a": "Dein Spielername, Sternencode, bis zu drei beste Freunde und ein Porträt. Wenn du Preise auf dem Markt einträgst, erscheinen auch sie."
+      },
+      "uid": {
+        "q": "Wird meine UID angezeigt?",
+        "a": "Nein. Sie bleibt von der Karte fern, solange du im Reisepass-Bereich deines Kontos nicht „UID auf meinem Reisepass zeigen“ einschaltest."
+      },
+      "shape": {
+        "q": "Kann ich die Form ändern?",
+        "a": "Ja. Wähle im Reisepass-Bereich deines Kontos Quer- oder Hochformat. Discord und geteilte Links verwenden diese Form."
+      },
+      "remove": {
+        "q": "Wie entferne ich meine Angaben?",
+        "a": "Lösche sie in den Spielerdaten deines Kontos und nimm das Foto im Reisepass-Bereich heraus. Auf der Karte erscheint nur, was du eingegeben hast."
+      }
+    }
   }
 }

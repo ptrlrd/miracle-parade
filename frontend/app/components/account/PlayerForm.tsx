@@ -15,6 +15,8 @@ import {
 import { BestFriendsField } from "./BestFriendsField";
 import { setPlayer, usePlayer } from "./player-store";
 
+export const PLAYER_NAME_FIELD = "player-name-field";
+
 type Draft = Record<keyof PlayerProfile, string>;
 
 export function PlayerForm() {
@@ -62,7 +64,7 @@ export function PlayerForm() {
       <div className="grid gap-3 sm:grid-cols-2">
         <label className={labelClasses}>
           {t("name")}
-          <TextInput value={draft.name} onChange={set("name")} maxLength={PLAYER_NAME_MAX} autoComplete="off" />
+          <TextInput id={PLAYER_NAME_FIELD} value={draft.name} onChange={set("name")} maxLength={PLAYER_NAME_MAX} autoComplete="off" />
         </label>
         <label className={labelClasses}>
           {t("uid")}

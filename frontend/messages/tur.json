@@ -205,7 +205,8 @@
     },
     "tab": {
       "gallery": "Omnidex"
-    }
+    },
+    "passport": "Pasaport"
   },
   "kinds": {
     "neighbor": "Komşu",
@@ -1674,6 +1675,10 @@
       "blueprints": {
         "title": "Minik Köşe",
         "body": "Diğer oyunculardan oda ve bahçe plan kodları, her birinin gerektirdiği tüm parçalarla."
+      },
+      "passport": {
+        "title": "Gezegen Pasaportu",
+        "body": "Adın, Yıldız Kodun ve en iyi arkadaşlarınla her yerde paylaşabileceğin bir görsel kart."
       }
     },
     "groups": {
@@ -2513,7 +2518,8 @@
     "remove": "Kaldır",
     "removeYes": "Evet, kaldır",
     "removeFailed": "Kart kaldırılamadı. Tekrar dene.",
-    "showAll": "Tümünü göster"
+    "showAll": "Tümünü göster",
+    "makePassport": "Pasaportunu yap"
   },
   "codeBoard": {
     "title": "Kodlar ve gruplar",
@@ -2913,6 +2919,12 @@
         "dismiss": "Bildirimleri kapat",
         "hidden": "Gizli",
         "count": "{count, plural, other {# bildirim}}"
+      }
+    },
+    "card": {
+      "passport": {
+        "emptyLead": "Yukarıya oyun içi adını ve Yıldız Kodunu ekle, pasaportun burada görünsün.",
+        "emptyAction": "Pasaportumu yap"
       }
     }
   },
@@ -3674,7 +3686,8 @@
     "developers": "API, geliştiriciler, JSON, uç noktalar",
     "iconIndex": "simgeler, spritelar, varlıklar, simge listesi",
     "contribute": "katkı, düzenle, yardım et, viki düzenleme",
-    "privacy": "gizlilik, çerezler, izleme"
+    "privacy": "gizlilik, çerezler, izleme",
+    "passport": "pasaport, gezegen pasaportu, profil kartı, kimlik kartı, yıldız kodu paylaş, arkadaş kodu, profil paylaş"
   },
   "shareCard": {
     "tagline": "{game} Wiki",
@@ -3694,5 +3707,55 @@
     "postToX": "X'te paylaş",
     "more": "Diğer uygulamalar",
     "post": "{title} #PetitPlanet"
+  },
+  "passportPage": {
+    "title": "Gezegen Pasaportu",
+    "pageTitle": "Gezegen Pasaportu: Yıldız Kodunla paylaşılabilir bir kart",
+    "lead": "Oyun içi adın, Yıldız Kodun ve en iyi arkadaşlarınla bir görsel kart yap, Discord'da ya da arkadaş kodu istenen her yerde paylaş.",
+    "what": "Gezegen Pasaportu; oyun içi adın, Yıldız Kodun ve üç en iyi arkadaşına kadar yer alan bir görsel karttır. Portre olarak karakterin ya da favori Komşun kullanılır. Yıldız Kodu istenen her yerde paylaşabilirsin.",
+    "discord": "Discord'u mu tercih edersin? Botumuz <bot>Mobai</bot> bunu /profile share komutuyla paylaşır.",
+    "sampleAlt": "Moonbeam adlı hayali bir oyuncunun örnek Gezegen Pasaportu",
+    "sampleNote": "Hayali bir örnek.",
+    "action": {
+      "signIn": "Pasaportunu yapmak için oturum aç",
+      "make": "Pasaportumu yap",
+      "edit": "Pasaportumu düzenle",
+      "makeHint": "Adını ve Yıldız Kodunu ekle, paylaşıma hazır.",
+      "editHint": "Bilgilerini, fotoğrafını ya da şeklini değiştir, görseli ve bağlantıyı kopyala."
+    },
+    "stepsTitle": "Nasıl çalışır",
+    "steps": {
+      "signIn": {
+        "title": "Discord ile oturum aç",
+        "body": "Tek tık, yeni şifre yok. Pasaportunu hesabın saklar."
+      },
+      "details": {
+        "title": "Bilgilerini ekle",
+        "body": "Oyun içi adını ve Yıldız Kodunu gir. Kendi portreni istiyorsan karakterini <look>My Look</look> içinde giydir."
+      },
+      "share": {
+        "title": "Paylaş",
+        "body": "Görseli kopyala, indir ya da bağlantıyı kopyala ve istediğin yerde paylaş."
+      }
+    },
+    "faqTitle": "Sorular",
+    "faq": {
+      "shown": {
+        "q": "Pasaportumda neler var?",
+        "a": "Oyun içi adın, Yıldız Kodun, üç en iyi arkadaşına kadar ve bir portre. Pazar'da fiyat paylaşırsan onlar da görünür."
+      },
+      "uid": {
+        "q": "UID'm gösteriliyor mu?",
+        "a": "Hayır. Hesabının pasaport bölümünde \"UID'mi pasaportumda göster\"i açmadıkça karta girmez."
+      },
+      "shape": {
+        "q": "Şekli değiştirebilir miyim?",
+        "a": "Evet. Hesabının pasaport bölümünde yatay ya da dikey seç. Discord ve paylaşılan bağlantılar bu şekli kullanır."
+      },
+      "remove": {
+        "q": "Bilgilerimi nasıl kaldırırım?",
+        "a": "Hesabındaki oyuncu bilgilerinden sil ve pasaport bölümünden fotoğrafı kaldır. Kartta yalnızca senin girdiğin şeyler görünür."
+      }
+    }
   }
 }

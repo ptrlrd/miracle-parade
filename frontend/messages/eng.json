@@ -459,7 +459,8 @@
     },
     "tab": {
       "gallery": "Omnidex"
-    }
+    },
+    "passport": "Passport"
   },
   "kinds": {
     "neighbor": "Neighbor",
@@ -1931,6 +1932,10 @@
       "blueprints": {
         "title": "MiniCorner",
         "body": "Blueprint codes from other players, with pictures, every piece each one needs, comments and creators to follow."
+      },
+      "passport": {
+        "title": "Planet Passport",
+        "body": "A picture card with your name, Star Code and best friends to post anywhere."
       }
     },
     "groups": {
@@ -2853,7 +2858,8 @@
     "everyone": "Everyone",
     "adultsOnly": "18+ only",
     "fullProfile": "Full profile",
-    "fromProfile": "Languages, what you are looking for, play time and 18+ start from your profile. Change them here for this card only."
+    "fromProfile": "Languages, what you are looking for, play time and 18+ start from your profile. Change them here for this card only.",
+    "makePassport": "Make your passport"
   },
   "codeBoard": {
     "title": "Codes and groups",
@@ -3343,7 +3349,9 @@
           "needName": "Save your in-game name first to pick best friends. Your MiniCorner profile is made from it.",
           "saving": "Saving...",
           "failed": "Could not save your best friends. Try again."
-        }
+        },
+        "emptyLead": "Add your in-game name and Star Code above, and your passport shows up here.",
+        "emptyAction": "Make my passport"
       }
     },
     "report": {
@@ -4260,7 +4268,8 @@
     "developers": "api, developers, json, endpoints, open data",
     "iconIndex": "icons, sprites, assets, icon list",
     "contribute": "contribute, edit, help out, volunteer, wiki editing",
-    "privacy": "privacy, cookies, data policy, tracking"
+    "privacy": "privacy, cookies, data policy, tracking",
+    "passport": "passport, planet passport, profile card, id card, share star code, friend code card, profile share"
   },
   "shareCard": {
     "tagline": "{game} Wiki",
@@ -4280,5 +4289,55 @@
     "postToX": "Post to X",
     "more": "More apps",
     "post": "{title} #PetitPlanet"
+  },
+  "passportPage": {
+    "title": "Planet Passport",
+    "pageTitle": "Planet Passport: a shareable card with your Star Code",
+    "lead": "Make a picture card with your in-game name, Star Code and best friends, and post it in Discord or anywhere players ask for a friend code.",
+    "what": "A Planet Passport is a picture card with your in-game name, your Star Code and up to three best friends, with your character or a favorite Neighbor as the portrait. Post it wherever players ask for a Star Code.",
+    "discord": "Prefer Discord? <bot>Mobai</bot>, our bot, posts it with the /profile share command.",
+    "sampleAlt": "A sample Planet Passport for a made-up player named Moonbeam",
+    "sampleNote": "A made-up example.",
+    "action": {
+      "signIn": "Sign in to make your passport",
+      "make": "Make my passport",
+      "edit": "Edit my passport",
+      "makeHint": "Add your name and Star Code, and it is ready to share.",
+      "editHint": "Change your details, photo or shape, or copy the image and link."
+    },
+    "stepsTitle": "How it works",
+    "steps": {
+      "signIn": {
+        "title": "Sign in with Discord",
+        "body": "One click, no new password. Your account keeps your passport."
+      },
+      "details": {
+        "title": "Add your details",
+        "body": "Enter your in-game name and Star Code. Dress your character in <look>My Look</look> if you want your own portrait."
+      },
+      "share": {
+        "title": "Share it",
+        "body": "Copy the image, download it or copy the link, and post it anywhere."
+      }
+    },
+    "faqTitle": "Questions",
+    "faq": {
+      "shown": {
+        "q": "What is on my passport?",
+        "a": "Your in-game name, Star Code, up to three best friends and a portrait. If you post prices on the Market, those show too."
+      },
+      "uid": {
+        "q": "Is my UID shown?",
+        "a": "No. It stays off the card unless you turn on \"Show my UID on my passport\" in the passport section of your account."
+      },
+      "shape": {
+        "q": "Can I change the shape?",
+        "a": "Yes. Choose wide or tall in the passport section of your account. Discord and shared links use that shape."
+      },
+      "remove": {
+        "q": "How do I remove my details?",
+        "a": "Clear them in the player details of your account, and take the photo off in the passport section. Nothing shows on the card that you have not entered."
+      }
+    }
   }
 }

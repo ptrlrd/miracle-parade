@@ -205,7 +205,8 @@
     },
     "tab": {
       "gallery": "Omnidex"
-    }
+    },
+    "passport": "Passaporte"
   },
   "kinds": {
     "neighbor": "Vizinho",
@@ -1674,6 +1675,10 @@
       "blueprints": {
         "title": "Cantinho",
         "body": "Códigos de projeto de cômodos e jardins de outros jogadores, com todas as peças de que cada um precisa."
+      },
+      "passport": {
+        "title": "Passaporte do planeta",
+        "body": "Um cartão ilustrado com seu nome, Código Estelar e melhores amigos para postar em qualquer lugar."
       }
     },
     "groups": {
@@ -2513,7 +2518,8 @@
     "remove": "Remover",
     "removeYes": "Sim, remover",
     "removeFailed": "Não foi possível remover o cartão. Tente de novo.",
-    "showAll": "Ver tudo"
+    "showAll": "Ver tudo",
+    "makePassport": "Crie seu passaporte"
   },
   "codeBoard": {
     "title": "Códigos e grupos",
@@ -2913,6 +2919,12 @@
         "dismiss": "Descartar denúncias",
         "hidden": "Oculto",
         "count": "{count, plural, one {# denúncia} other {# denúncias}}"
+      }
+    },
+    "card": {
+      "passport": {
+        "emptyLead": "Adicione acima seu nome no jogo e Código Estelar, e seu passaporte aparece aqui.",
+        "emptyAction": "Criar meu passaporte"
       }
     }
   },
@@ -3674,7 +3686,8 @@
     "developers": "API, desenvolvedores, JSON, endpoints",
     "iconIndex": "ícones, sprites, recursos, lista de ícones",
     "contribute": "contribuir, editar, ajudar, editar a wiki",
-    "privacy": "privacidade, cookies, rastreamento"
+    "privacy": "privacidade, cookies, rastreamento",
+    "passport": "passaporte, passaporte do planeta, cartão de perfil, identidade, compartilhar código estelar, código de amigo, compartilhar perfil"
   },
   "shareCard": {
     "tagline": "Wiki de {game}",
@@ -3694,5 +3707,55 @@
     "postToX": "Postar no X",
     "more": "Mais apps",
     "post": "{title} #PetitPlanet"
+  },
+  "passportPage": {
+    "title": "Passaporte do planeta",
+    "pageTitle": "Passaporte do planeta: um cartão para compartilhar com seu Código Estelar",
+    "lead": "Crie um cartão ilustrado com seu nome no jogo, Código Estelar e melhores amigos e poste no Discord ou onde pedirem um código de amigo.",
+    "what": "O passaporte do planeta é um cartão ilustrado com seu nome no jogo, seu Código Estelar e até três melhores amigos, com seu personagem ou um Vizinho favorito como retrato. Poste onde pedirem um Código Estelar.",
+    "discord": "Prefere o Discord? O <bot>Mobai</bot>, nosso bot, posta com o comando /profile share.",
+    "sampleAlt": "Um passaporte de exemplo para um jogador inventado chamado Moonbeam",
+    "sampleNote": "Um exemplo inventado.",
+    "action": {
+      "signIn": "Entre para criar seu passaporte",
+      "make": "Criar meu passaporte",
+      "edit": "Editar meu passaporte",
+      "makeHint": "Adicione seu nome e Código Estelar e ele já pode ser compartilhado.",
+      "editHint": "Mude seus dados, a foto ou o formato, ou copie a imagem e o link."
+    },
+    "stepsTitle": "Como funciona",
+    "steps": {
+      "signIn": {
+        "title": "Entre com o Discord",
+        "body": "Um clique, sem senha nova. Sua conta guarda seu passaporte."
+      },
+      "details": {
+        "title": "Adicione seus dados",
+        "body": "Digite seu nome no jogo e o Código Estelar. Vista seu personagem no <look>My Look</look> se quiser um retrato seu."
+      },
+      "share": {
+        "title": "Compartilhe",
+        "body": "Copie a imagem, baixe ou copie o link e poste onde quiser."
+      }
+    },
+    "faqTitle": "Perguntas",
+    "faq": {
+      "shown": {
+        "q": "O que aparece no meu passaporte?",
+        "a": "Seu nome no jogo, Código Estelar, até três melhores amigos e um retrato. Se você postar preços no Mercado, eles também aparecem."
+      },
+      "uid": {
+        "q": "Meu UID aparece?",
+        "a": "Não. Ele fica fora do cartão a menos que você ative \"Mostrar meu UID no passaporte\" na seção de passaporte da sua conta."
+      },
+      "shape": {
+        "q": "Posso mudar o formato?",
+        "a": "Pode. Escolha horizontal ou vertical na seção de passaporte da sua conta. O Discord e os links compartilhados usam esse formato."
+      },
+      "remove": {
+        "q": "Como removo meus dados?",
+        "a": "Limpe-os nos dados de jogador da sua conta e tire a foto na seção de passaporte. O cartão só mostra o que você preencheu."
+      }
+    }
   }
 }

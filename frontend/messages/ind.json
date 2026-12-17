@@ -205,7 +205,8 @@
     },
     "tab": {
       "gallery": "Omnidex"
-    }
+    },
+    "passport": "Paspor"
   },
   "kinds": {
     "neighbor": "Tetangga",
@@ -1674,6 +1675,10 @@
       "blueprints": {
         "title": "MiniCorner",
         "body": "Kode cetak biru ruangan dan taman dari pemain lain, beserta semua bagian yang dibutuhkan."
+      },
+      "passport": {
+        "title": "Paspor Planet",
+        "body": "Kartu bergambar berisi namamu, Star Code, dan sahabat terbaik untuk dibagikan di mana saja."
       }
     },
     "groups": {
@@ -2513,7 +2518,8 @@
     "remove": "Hapus",
     "removeYes": "Ya, hapus",
     "removeFailed": "Kartu tidak bisa dihapus. Coba lagi.",
-    "showAll": "Tampilkan semua"
+    "showAll": "Tampilkan semua",
+    "makePassport": "Buat paspormu"
   },
   "codeBoard": {
     "title": "Kode dan grup",
@@ -2913,6 +2919,12 @@
         "dismiss": "Tolak laporan",
         "hidden": "Disembunyikan",
         "count": "{count, plural, other {# laporan}}"
+      }
+    },
+    "card": {
+      "passport": {
+        "emptyLead": "Isi nama dalam game dan Star Code di atas, lalu paspormu muncul di sini.",
+        "emptyAction": "Buat pasporku"
       }
     }
   },
@@ -3674,7 +3686,8 @@
     "developers": "API, pengembang, JSON, endpoint",
     "iconIndex": "ikon, sprite, aset, daftar ikon",
     "contribute": "berkontribusi, edit, bantu, edit wiki",
-    "privacy": "privasi, cookie, pelacakan"
+    "privacy": "privasi, cookie, pelacakan",
+    "passport": "paspor, paspor planet, kartu profil, kartu identitas, bagikan star code, kode teman, bagikan profil"
   },
   "shareCard": {
     "tagline": "Wiki {game}",
@@ -3694,5 +3707,55 @@
     "postToX": "Posting ke X",
     "more": "Aplikasi lain",
     "post": "{title} #PetitPlanet"
+  },
+  "passportPage": {
+    "title": "Paspor Planet",
+    "pageTitle": "Paspor Planet: kartu yang bisa dibagikan dengan Star Code-mu",
+    "lead": "Buat kartu bergambar berisi nama dalam game, Star Code, dan sahabat terbaikmu, lalu posting di Discord atau di mana pun pemain meminta kode teman.",
+    "what": "Paspor Planet adalah kartu bergambar berisi nama dalam game, Star Code, dan hingga tiga sahabat terbaik, dengan karaktermu atau Tetangga favorit sebagai potret. Posting di mana pun pemain menanyakan Star Code.",
+    "discord": "Lebih suka Discord? <bot>Mobai</bot>, bot kami, bisa memostingnya dengan perintah /profile share.",
+    "sampleAlt": "Contoh Paspor Planet untuk pemain rekaan bernama Moonbeam",
+    "sampleNote": "Contoh rekaan.",
+    "action": {
+      "signIn": "Masuk untuk membuat paspormu",
+      "make": "Buat pasporku",
+      "edit": "Ubah pasporku",
+      "makeHint": "Isi nama dan Star Code, lalu paspormu siap dibagikan.",
+      "editHint": "Ubah data, foto, atau bentuknya, atau salin gambar dan tautannya."
+    },
+    "stepsTitle": "Cara kerjanya",
+    "steps": {
+      "signIn": {
+        "title": "Masuk dengan Discord",
+        "body": "Satu klik, tanpa kata sandi baru. Akunmu menyimpan paspormu."
+      },
+      "details": {
+        "title": "Isi datamu",
+        "body": "Masukkan nama dalam game dan Star Code. Dandani karaktermu di <look>My Look</look> jika ingin potret sendiri."
+      },
+      "share": {
+        "title": "Bagikan",
+        "body": "Salin gambar, unduh, atau salin tautannya, lalu posting di mana saja."
+      }
+    },
+    "faqTitle": "Pertanyaan",
+    "faq": {
+      "shown": {
+        "q": "Apa isi pasporku?",
+        "a": "Nama dalam game, Star Code, hingga tiga sahabat terbaik, dan sebuah potret. Jika kamu memasang harga di Pasar, harga itu juga tampil."
+      },
+      "uid": {
+        "q": "Apakah UID-ku ditampilkan?",
+        "a": "Tidak. UID tidak muncul di kartu kecuali kamu menyalakan \"Tampilkan UID-ku di pasporku\" di bagian paspor pada akunmu."
+      },
+      "shape": {
+        "q": "Bisakah aku mengubah bentuknya?",
+        "a": "Bisa. Pilih lebar atau tinggi di bagian paspor pada akunmu. Discord dan tautan yang dibagikan memakai bentuk itu."
+      },
+      "remove": {
+        "q": "Bagaimana cara menghapus datamu?",
+        "a": "Kosongkan di data pemain pada akunmu, lalu lepas foto di bagian paspor. Kartu hanya menampilkan apa yang kamu isi."
+      }
+    }
   }
 }

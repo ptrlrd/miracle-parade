@@ -205,7 +205,8 @@
     },
     "tab": {
       "gallery": "Omnidex"
-    }
+    },
+    "passport": "Pasaporte"
   },
   "kinds": {
     "neighbor": "Vecino",
@@ -1674,6 +1675,10 @@
       "blueprints": {
         "title": "Rinconcito",
         "body": "Códigos de plano de habitaciones y jardines de otros jugadores, con todas las piezas que necesita cada uno."
+      },
+      "passport": {
+        "title": "Pasaporte del planeta",
+        "body": "Una tarjeta ilustrada con tu nombre, código estelar y mejores amigos para publicar donde quieras."
       }
     },
     "groups": {
@@ -2513,7 +2518,8 @@
     "remove": "Quitar",
     "removeYes": "Sí, quitarla",
     "removeFailed": "No se pudo quitar la tarjeta. Inténtalo de nuevo.",
-    "showAll": "Ver todo"
+    "showAll": "Ver todo",
+    "makePassport": "Crea tu pasaporte"
   },
   "codeBoard": {
     "title": "Códigos y grupos",
@@ -2913,6 +2919,12 @@
         "dismiss": "Descartar denuncias",
         "hidden": "Oculto",
         "count": "{count, plural, one {# denuncia} other {# denuncias}}"
+      }
+    },
+    "card": {
+      "passport": {
+        "emptyLead": "Añade arriba tu nombre en el juego y tu código estelar, y tu pasaporte aparecerá aquí.",
+        "emptyAction": "Crear mi pasaporte"
       }
     }
   },
@@ -3674,7 +3686,8 @@
     "developers": "API, desarrolladores, JSON, endpoints",
     "iconIndex": "iconos, sprites, recursos, lista de iconos",
     "contribute": "contribuir, editar, ayudar, editar la wiki",
-    "privacy": "privacidad, cookies, seguimiento"
+    "privacy": "privacidad, cookies, seguimiento",
+    "passport": "pasaporte, pasaporte del planeta, tarjeta de perfil, identificación, compartir código estelar, código de amigo, compartir perfil"
   },
   "shareCard": {
     "tagline": "Wiki de {game}",
@@ -3694,5 +3707,55 @@
     "postToX": "Publicar en X",
     "more": "Más apps",
     "post": "{title} #PetitPlanet"
+  },
+  "passportPage": {
+    "title": "Pasaporte del planeta",
+    "pageTitle": "Pasaporte del planeta: una tarjeta para compartir con tu código estelar",
+    "lead": "Crea una tarjeta ilustrada con tu nombre en el juego, código estelar y mejores amigos, y publícala en Discord o donde pidan un código de amigo.",
+    "what": "El pasaporte del planeta es una tarjeta ilustrada con tu nombre en el juego, tu código estelar y hasta tres mejores amigos, con tu personaje o un vecino favorito como retrato. Publícalo donde pidan un código estelar.",
+    "discord": "¿Prefieres Discord? <bot>Mobai</bot>, nuestro bot, lo publica con el comando /profile share.",
+    "sampleAlt": "Un pasaporte de ejemplo para un jugador inventado llamado Moonbeam",
+    "sampleNote": "Un ejemplo inventado.",
+    "action": {
+      "signIn": "Inicia sesión para crear tu pasaporte",
+      "make": "Crear mi pasaporte",
+      "edit": "Editar mi pasaporte",
+      "makeHint": "Añade tu nombre y tu código estelar y ya puedes compartirlo.",
+      "editHint": "Cambia tus datos, la foto o la forma, o copia la imagen y el enlace."
+    },
+    "stepsTitle": "Cómo funciona",
+    "steps": {
+      "signIn": {
+        "title": "Inicia sesión con Discord",
+        "body": "Un clic, sin contraseña nueva. Tu cuenta guarda tu pasaporte."
+      },
+      "details": {
+        "title": "Añade tus datos",
+        "body": "Escribe tu nombre en el juego y tu código estelar. Viste a tu personaje en <look>My Look</look> si quieres tu propio retrato."
+      },
+      "share": {
+        "title": "Compártelo",
+        "body": "Copia la imagen, descárgala o copia el enlace y publícala donde quieras."
+      }
+    },
+    "faqTitle": "Preguntas",
+    "faq": {
+      "shown": {
+        "q": "¿Qué aparece en mi pasaporte?",
+        "a": "Tu nombre en el juego, código estelar, hasta tres mejores amigos y un retrato. Si publicas precios en el Mercado, también se muestran."
+      },
+      "uid": {
+        "q": "¿Se muestra mi UID?",
+        "a": "No. Se queda fuera de la tarjeta a menos que actives «Mostrar mi UID en mi pasaporte» en la sección de pasaporte de tu cuenta."
+      },
+      "shape": {
+        "q": "¿Puedo cambiar la forma?",
+        "a": "Sí. Elige horizontal o vertical en la sección de pasaporte de tu cuenta. Discord y los enlaces compartidos usan esa forma."
+      },
+      "remove": {
+        "q": "¿Cómo quito mis datos?",
+        "a": "Bórralos en los datos de jugador de tu cuenta y quita la foto en la sección de pasaporte. La tarjeta solo muestra lo que tú escribiste."
+      }
+    }
   }
 }

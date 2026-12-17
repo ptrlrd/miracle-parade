@@ -430,6 +430,61 @@
     ]
   },
   {
+    "path": "/tools/passport",
+    "title": {
+      "chs": "星球护照",
+      "cht": "星球護照",
+      "deu": "Planet-Reisepass",
+      "eng": "Planet Passport",
+      "fra": "Passeport de planète",
+      "ind": "Paspor Planet",
+      "ita": "Passaporto del pianeta",
+      "jpn": "プラネットパスポート",
+      "kor": "플래닛 여권",
+      "por": "Passaporte do planeta",
+      "rus": "Паспорт планеты",
+      "spa": "Pasaporte del planeta",
+      "tha": "พาสปอร์ตดาว",
+      "tur": "Gezegen Pasaportu",
+      "vie": "Hộ chiếu hành tinh"
+    },
+    "body": {
+      "chs": "一张带有玩家名、星空码和好友的图片卡片，可发到任何地方。",
+      "cht": "一張帶有玩家名、星空碼和好友的圖片卡片，可發到任何地方。",
+      "deu": "Eine Bildkarte mit deinem Namen, Sternencode und besten Freunden zum Teilen überall.",
+      "eng": "A picture card with your name, Star Code and best friends to post anywhere.",
+      "fra": "Une carte illustrée avec ton nom, ton code stellaire et tes meilleurs amis, à poster partout.",
+      "ind": "Kartu bergambar berisi namamu, Star Code, dan sahabat terbaik untuk dibagikan di mana saja.",
+      "ita": "Una carta illustrata con il tuo nome, il Codice stellare e i migliori amici da pubblicare ovunque.",
+      "jpn": "名前・星空コード・親友をのせた画像カード。どこにでも投稿できます。",
+      "kor": "이름, 별하늘 코드, 절친이 담긴 그림 카드를 어디에든 올려 보세요.",
+      "por": "Um cartão ilustrado com seu nome, Código Estelar e melhores amigos para postar em qualquer lugar.",
+      "rus": "Карточка с вашим именем, звёздным кодом и лучшими друзьями, которой можно поделиться где угодно.",
+      "spa": "Una tarjeta ilustrada con tu nombre, código estelar y mejores amigos para publicar donde quieras.",
+      "tha": "การ์ดรูปภาพที่มีชื่อ รหัสดาว และเพื่อนสนิทของคุณ แชร์ได้ทุกที่",
+      "tur": "Adın, Yıldız Kodun ve en iyi arkadaşlarınla her yerde paylaşabileceğin bir görsel kart.",
+      "vie": "Tấm thẻ hình ảnh có tên, Mã Trời Sao và bạn thân của bạn để đăng ở bất cứ đâu."
+    },
+    "words": "passport planet passport picture card",
+    "aliases": [
+      "护照",
+      "護照",
+      "Reisepass",
+      "Passport",
+      "Passeport",
+      "Paspor",
+      "Passaporto",
+      "パスポート",
+      "여권",
+      "Passaporte",
+      "Паспорт",
+      "Pasaporte",
+      "พาสปอร์ต",
+      "Pasaport",
+      "Hộ chiếu"
+    ]
+  },
+  {
     "path": "/tools/code-board",
     "title": {
       "chs": "代码与组队",

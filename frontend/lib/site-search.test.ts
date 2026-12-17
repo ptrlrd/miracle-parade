@@ -21,6 +21,11 @@ describe("site page search", () => {
     expect(hrefs("outfit-studio")[0]).toBe("/tools/outfit-studio");
   });
 
+  it("finds the passport page", () => {
+    expect(hrefs("passport")[0]).toBe("/tools/passport");
+    expect(hrefs("planet passport")[0]).toBe("/tools/passport");
+  });
+
   it("finds the renamed sections by their old names", () => {
     expect(hrefs("friend board")[0]).toBe("/tools/friend-board");
     expect(hrefs("yoohoo")[0]).toBe("/tools/friend-board");
