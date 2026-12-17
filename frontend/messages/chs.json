@@ -3088,6 +3088,7 @@
     "anyChef": "不限厨师等级",
     "chefLevel": "厨师等级 {level}",
     "chefNote": "没有厨师等级记录的菜肴会保留在列表中。",
+    "gradeNote": "物品会计入它所属的每个类别，所以手里的苹果可以满足“水果”栏位。“精选”和“星辉”栏位只接受标明该品质的物品，品质未知的物品不会填入。",
     "chefFrom": "厨师等级 {level} 起",
     "strength": "力气 {amount}",
     "sells": "售价 {amount} {currency}",

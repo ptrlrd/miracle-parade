@@ -8,7 +8,6 @@ import {
   MarkGlyph,
   Rarity,
   Tag,
-  UnknownSlip,
   type MarkGlyphName,
 } from "@/app/components/ui";
 import { HTML_LANG } from "@/i18n/locales";
@@ -300,9 +299,6 @@ export function BrowseValueView({ value, variant = "cell", className }: BrowseVa
       }
       return <span className={className}>{names}</span>;
     }
-
-    case "unknown":
-      return <UnknownSlip className={className} />;
 
     case "none":
       if (variant !== "cell") return null;

@@ -3543,6 +3543,7 @@
     "anyChef": "Any Chef Level",
     "chefLevel": "Chef Level {level}",
     "chefNote": "Dishes with no Chef Level on record stay in the list.",
+    "gradeNote": "An item counts for every group it belongs to, so a held Apple fills a Fruit slot. Rare and Stellar slots only take items listed with that quality; an item of unknown quality never fills one.",
     "chefFrom": "From Chef Level {level}",
     "strength": "Strength {amount}",
     "sells": "Sells for {amount} {currency}",

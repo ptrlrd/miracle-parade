@@ -14,7 +14,7 @@ import type { MarkGlyphName } from "@/app/components/ui";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import type { Messages } from "@/i18n/messages";
 import { levelAnchor } from "@/lib/chef-levels";
-import { partLabel, type DishListing, type DishSource } from "@/lib/dish-listing";
+import { extraText, partLabel, type DishListing, type DishSource } from "@/lib/dish-listing";
 import { CHEF_LEVELS_PATH, entityHref, isDish, type RouteSegment } from "@/lib/entity-links";
 import { ingredientClasses, typeWithClass } from "@/lib/creature-class";
 import { localize } from "@/lib/localize";
@@ -146,7 +146,6 @@ const GALLERY_TYPES = [...CRITTER_CATEGORIES, "crop", "forage", "dish"] as const
 type GalleryType = (typeof GALLERY_TYPES)[number];
 
 const NONE: BrowseValue = { type: "none" };
-const UNKNOWN_VALUE: BrowseValue = { type: "unknown" };
 
 const text = (value: string, glyph?: MarkGlyphName): BrowseValue =>
   glyph ? { type: "text", text: value, glyph } : { type: "text", text: value };
@@ -157,11 +156,11 @@ function formatNumber(value: number, ctx: BrowseContext): string {
 }
 
 function priceField(field: Field<number>, ctx: BrowseContext): BrowseValue {
-  return field.value === null ? UNKNOWN_VALUE : text(formatNumber(field.value, ctx), "price");
+  return field.value === null ? NONE : text(formatNumber(field.value, ctx), "price");
 }
 
 function localizedField(field: Field<Localized>, ctx: BrowseContext): BrowseValue {
-  return field.value === null ? UNKNOWN_VALUE : text(localize(field.value, ctx.locale));
+  return field.value === null ? NONE : text(localize(field.value, ctx.locale));
 }
 
 function toLink(ref: EntityRef, ctx: BrowseContext, qty?: number): BrowseLink | null {
@@ -247,7 +246,7 @@ const neighbors: DirectoryDef<Neighbor> = {
       label: "galaxy",
       value: (n, ctx) => {
         const g = n.galaxy?.value ?? null;
-        return g === null ? UNKNOWN_VALUE : tags(ctx.t(`galaxy.${g}`));
+        return g === null ? NONE : tags(ctx.t(`galaxy.${g}`));
       },
     },
     {
@@ -255,7 +254,7 @@ const neighbors: DirectoryDef<Neighbor> = {
       label: "birthday",
       value: (n, ctx) => {
         const b = n.birthday.value;
-        return b === null ? UNKNOWN_VALUE : text(formatBirthday(b.month, b.day, ctx), "birthday");
+        return b === null ? NONE : text(formatBirthday(b.month, b.day, ctx), "birthday");
       },
     },
     { key: "loved", label: "loved", value: (n, ctx) => links(n.lovedGifts, ctx) },
@@ -462,7 +461,7 @@ const gallery: DirectoryDef<OmnidexEntity> = {
       label: "growth",
       value: (e, ctx) => {
         if (e.kind !== "crop") return NONE;
-        if (e.growthDays.value === null) return UNKNOWN_VALUE;
+        if (e.growthDays.value === null) return NONE;
         const days = e.growthDays.value;
         return text(ctx.t(e.regrows.value ? "browse.growthRegrows" : "browse.growthDays", { days }));
       },
@@ -579,7 +578,7 @@ const furniture: DirectoryDef<Furniture> = {
     {
       key: "size",
       label: "size",
-      value: (f) => (f.size.value === null ? UNKNOWN_VALUE : text(`${f.size.value.w} × ${f.size.value.h}`)),
+      value: (f) => (f.size.value === null ? NONE : text(`${f.size.value.w} × ${f.size.value.h}`)),
     },
     { key: "price", label: "sellPrice", value: (f, ctx) => priceField(f.sellPrice, ctx) },
     {
@@ -738,7 +737,10 @@ export function dishUnlock(source: DishSource, ctx: Pick<BrowseContext, "t">): B
 
 function recipeUnlock(recipe: Recipe, ctx: BrowseContext): BrowseValue {
   const dish = ctx.dishes?.get(recipe.id);
-  return dish ? dishUnlock(dish.source, ctx) : localizedField(recipe.unlock, ctx);
+  if (dish) return dishUnlock(dish.source, ctx);
+  if (recipe.unlock.value !== null) return localizedField(recipe.unlock, ctx);
+  const obtained = extraText(recipe.extra, "obtained from", ctx.locale);
+  return obtained ? text(obtained) : NONE;
 }
 
 export function recipeIngredientOptions(
@@ -892,7 +894,7 @@ const starsea: DirectoryDef<Planetoid> = {
     {
       key: "biome",
       label: "biome",
-      value: (p, ctx) => (p.biome === "unknown" ? UNKNOWN_VALUE : tags(ctx.t(`biome.${p.biome}`))),
+      value: (p, ctx) => (p.biome === "unknown" ? NONE : tags(ctx.t(`biome.${p.biome}`))),
     },
     {
       key: "critters",

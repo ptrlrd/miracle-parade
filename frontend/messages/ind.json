@@ -3088,6 +3088,7 @@
     "anyChef": "Level Chef apa pun",
     "chefLevel": "Level Chef {level}",
     "chefNote": "Hidangan tanpa Level Chef yang tercatat tetap ada di daftar.",
+    "gradeNote": "Satu item dihitung untuk setiap grup tempat ia berada, jadi Apel yang kamu pegang memenuhi slot Buah. Slot Langka dan Stellar hanya menerima item yang tercatat dengan kualitas itu; item dengan kualitas tak diketahui tidak pernah mengisinya.",
     "chefFrom": "Mulai Level Chef {level}",
     "strength": "Energi {amount}",
     "sells": "Harga jual {amount} {currency}",

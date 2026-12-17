@@ -3088,6 +3088,7 @@
     "anyChef": "Tout Niveau en cuisine",
     "chefLevel": "Niveau en cuisine {level}",
     "chefNote": "Les plats sans Niveau en cuisine enregistré restent dans la liste.",
+    "gradeNote": "Un objet compte pour chaque groupe auquel il appartient : une pomme en main remplit donc un emplacement Fruit. Les emplacements Rare et Stellaire n’acceptent que les objets listés avec cette qualité ; un objet de qualité inconnue n’en remplit jamais.",
     "chefFrom": "À partir du Niveau en cuisine {level}",
     "strength": "Force {amount}",
     "sells": "Se vend {amount} {currency}",

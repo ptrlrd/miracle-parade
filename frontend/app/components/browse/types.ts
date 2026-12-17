@@ -31,7 +31,6 @@ export type BrowseValue =
   | { type: "seasons"; seasons: Season[] }
   | { type: "weather"; weather: Weather[] }
   | { type: "links"; links: BrowseLink[] }
-  | { type: "unknown" }
   | { type: "none" };
 
 export type SortValue = number | string | null;

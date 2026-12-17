@@ -3088,6 +3088,7 @@
     "anyChef": "不限廚師等級",
     "chefLevel": "廚師等級 {level}",
     "chefNote": "沒有廚師等級紀錄的料理會保留在列表中。",
+    "gradeNote": "物品會計入它所屬的每個類別，所以手上的蘋果可以滿足「水果」欄位。「精選」和「星輝」欄位只接受標明該品質的物品，品質未知的物品不會填入。",
     "chefFrom": "廚師等級 {level} 起",
     "strength": "體力 {amount}",
     "sells": "售價 {amount} {currency}",

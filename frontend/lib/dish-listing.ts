@@ -52,7 +52,7 @@ export function partLabel(label: string): string {
   return label.replace(TRAILING_GRADE, "").trim();
 }
 
-function extraText(extra: readonly ExtraDetail[] | undefined, label: string, locale: Locale): string | null {
+export function extraText(extra: readonly ExtraDetail[] | undefined, label: string, locale: Locale): string | null {
   const row = extra?.find((each) => normalizeQuery(each.label.eng ?? "") === label);
   const value: Localized | undefined = row?.value;
   return (value && localize(value, locale)) || null;

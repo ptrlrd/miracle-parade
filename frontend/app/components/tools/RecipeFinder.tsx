@@ -85,8 +85,8 @@ export function RecipeFinder({
   );
   const levels = useMemo(() => chefLevels(recipes), [recipes]);
   const results = useMemo(
-    () => findRecipes(recipes, { mode, held, counting, chef, sort }),
-    [recipes, mode, held, counting, chef, sort],
+    () => findRecipes(recipes, { mode, held, counting, chef, sort, groups: names }),
+    [recipes, mode, held, counting, chef, sort, names],
   );
 
   if (recipes.length === 0) {
@@ -227,6 +227,7 @@ export function RecipeFinder({
           <div>
             <LeafHeading id={`${uid}-pick`} title={t(`pick.${mode}`)} tone="recipes" className="mb-1" />
             <p className="text-small text-muted">{t(`pickNote.${mode}`)}</p>
+            {mode === "cooking" && <p className="mt-1 text-small text-muted">{t("gradeNote")}</p>}
           </div>
           <TextInput
             type="search"

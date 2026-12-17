@@ -3088,6 +3088,7 @@
     "anyChef": "Cualquier Nivel culinario",
     "chefLevel": "Nivel culinario {level}",
     "chefNote": "Los platos sin Nivel culinario registrado se quedan en la lista.",
+    "gradeNote": "Un objeto cuenta para cada grupo al que pertenece, así que una Manzana que tengas llena un espacio de Fruta. Los espacios Raro y Estelar solo aceptan objetos listados con esa calidad; un objeto de calidad desconocida nunca los llena.",
     "chefFrom": "Desde el Nivel culinario {level}",
     "strength": "Energía {amount}",
     "sells": "Se vende por {amount} {currency}",

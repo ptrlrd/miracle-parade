@@ -1,6 +1,7 @@
 import type { Locale } from "@/i18n/locales";
 import type { DataCell, DataItem, DataTable } from "@/lib/data-tables";
 import { entityHref } from "@/lib/entity-links";
+import { ingredientClasses } from "@/lib/creature-class";
 import { ingredientGroups } from "@/lib/item-finder";
 import { localize } from "@/lib/localize";
 import { dishPrices, shortKey, type PriceRange } from "@/lib/profit";
@@ -20,6 +21,10 @@ export const COOKING_TABLE = "cooking";
 const INGREDIENTS = "ingredients";
 const DISHES_SECTION = "dishes";
 const NAMED_KINDS: EntityKind[] = ["crop", "forage", "critter"];
+const FISH_CLASSES = new Set(["freshwater fish", "saltwater fish"]);
+const GRADE_IN_NAME = /\((rare|stellar)\)/i;
+const GRADE_VALUE = { rare: 2, stellar: 3 } as const;
+const CLASS_KEY = "class:";
 
 export interface FinderIngredient {
   key: string;
@@ -29,11 +34,13 @@ export interface FinderIngredient {
   kind?: EntityKind;
   category?: string;
   icon?: string;
+  groups?: string[];
 }
 
 export interface RecipeNeed {
   options: string[];
   qty: number;
+  accepts?: string[];
 }
 
 export interface FinderRecipe {
@@ -85,6 +92,36 @@ export interface RecipeMatch {
 export interface FinderResults {
   ready: RecipeMatch[];
   almost: RecipeMatch[];
+}
+
+function classPlain(name: string): string {
+  return normalizeQuery(name).replace(/\s*\((rare|stellar)\)\s*$/, "").replace(/s$/, "");
+}
+
+function classKey(plain: string, grade?: number): string {
+  return `${CLASS_KEY}${plain}${grade ? `#${grade}` : ""}`;
+}
+
+function entityClasses(entity: Entity): string[] {
+  const names: string[] = [];
+  if (entity.kind === "critter") {
+    const own = normalizeQuery(entity.creatureClass?.eng ?? "");
+    if (own) names.push(own);
+    if (FISH_CLASSES.has(own)) names.push("fish");
+  } else {
+    for (const each of ingredientClasses(entity)) names.push(each.name.eng ?? "");
+  }
+  return [...new Set(names.map(classPlain).filter(Boolean))];
+}
+
+function entityGrade(entity: Entity): number | undefined {
+  const grade = entity.kind === "critter" ? entity.rarity?.value : "cookingGrade" in entity ? entity.cookingGrade : undefined;
+  return grade === 2 || grade === 3 ? grade : undefined;
+}
+
+export function entityGroups(entity: Entity): string[] {
+  const grade = entityGrade(entity);
+  return entityClasses(entity).flatMap((plain) => [classKey(plain), ...(grade ? [classKey(plain, grade)] : [])]);
 }
 
 function extraValue(extra: readonly ExtraDetail[] | undefined, label: string): Localized | undefined {
@@ -153,12 +190,19 @@ export function buildRecipeFinder(input: RecipeFinderInput): RecipeFinderData {
       kind: entity.kind,
       ...("category" in entity && entity.category ? { category: entity.category } : {}),
       ...(entity.icon ? { icon: entity.icon } : {}),
+      ...(entityGroups(entity).length > 0 ? { groups: entityGroups(entity) } : {}),
     }));
   const countPlain = (english: string, shown: string, mode: RecipeMode) => {
     const plain = normalizeQuery(english);
     const entity = named.get(plain);
     return entity ? countEntity(entity, mode) : count(`name:${plain}`, mode, () => ({ name: shown }));
   };
+
+  const members = new Map<string, Entity[]>();
+  for (const entity of input.entities) {
+    if (!NAMED_KINDS.includes(entity.kind)) continue;
+    for (const key of entityGroups(entity)) members.set(key, [...(members.get(key) ?? []), entity]);
+  }
 
   const recipes: FinderRecipe[] = [];
   for (const recipe of input.recipes) {
@@ -210,8 +254,21 @@ export function buildRecipeFinder(input: RecipeFinderInput): RecipeFinderData {
       ].sort();
       const id = options.join("|");
       const need = needs.get(id);
-      if (need) need.qty += 1;
-      else needs.set(id, { options, qty: 1 });
+      if (need) {
+        need.qty += 1;
+        return;
+      }
+      const classes = [
+        ...new Set(
+          group.flatMap((name) => {
+            const grade = GRADE_IN_NAME.exec(name)?.[1].toLowerCase() as keyof typeof GRADE_VALUE | undefined;
+            const key = classKey(classPlain(name), grade ? GRADE_VALUE[grade] : undefined);
+            return members.has(key) ? [key] : [];
+          }),
+        ),
+      ];
+      for (const key of classes) for (const entity of members.get(key) ?? []) countEntity(entity, "cooking");
+      needs.set(id, { options, qty: 1, ...(classes.length > 0 ? { accepts: [...options, ...classes] } : {}) });
     });
     const price = prices.get(recipe.id);
     recipes.push({
@@ -286,33 +343,64 @@ export function setHeldQty(
   return key in held ? { ...held, [key]: Math.max(1, heldQty(qty)) } : { ...held };
 }
 
+export type HeldGroups = ReadonlyMap<string, { groups?: readonly string[] }>;
+
+function covers(need: RecipeNeed, key: string, groups: HeldGroups | undefined): boolean {
+  const accepts = need.accepts ?? need.options;
+  return accepts.includes(key) || (groups?.get(key)?.groups ?? []).some((group) => accepts.includes(group));
+}
+
+function shortages(
+  needs: readonly RecipeNeed[],
+  held: Readonly<Record<string, number>>,
+  groups: HeldGroups | undefined,
+): number[] {
+  const keys = Object.keys(held).filter((key) => held[key] > 0);
+  const edges = needs.map((need) => keys.filter((key) => covers(need, key, groups)));
+  const filled = new Map<string, number[]>();
+  const place = (need: number, seen: Set<string>): boolean => {
+    for (const key of edges[need]) {
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const owners = filled.get(key) ?? [];
+      if (owners.length < held[key]) {
+        filled.set(key, [...owners, need]);
+        return true;
+      }
+      for (let at = 0; at < owners.length; at += 1) {
+        if (place(owners[at], seen)) {
+          owners[at] = need;
+          return true;
+        }
+      }
+    }
+    return false;
+  };
+  return needs.map((need, at) => {
+    let short = 0;
+    for (let unit = 0; unit < need.qty; unit += 1) if (!place(at, new Set())) short += 1;
+    return short;
+  });
+}
+
 export function matchRecipe(
   recipe: FinderRecipe,
   held: Readonly<Record<string, number>>,
   counting: boolean,
+  groups?: HeldGroups,
 ): RecipeMatch {
   const missing: MissingNeed[] = [];
   if (!counting) {
     for (const need of recipe.needs) {
-      if (!need.options.some((key) => (held[key] ?? 0) > 0)) missing.push({ need, short: need.qty });
+      if (!Object.keys(held).some((key) => held[key] > 0 && covers(need, key, groups))) {
+        missing.push({ need, short: need.qty });
+      }
     }
     return { recipe, met: recipe.needs.length - missing.length, missing };
   }
-  const left = new Map<string, number>();
-  for (const need of recipe.needs) {
-    for (const key of need.options) left.set(key, held[key] ?? 0);
-  }
-  const ordered = [...recipe.needs].sort((a, b) => a.options.length - b.options.length);
-  for (const need of ordered) {
-    let short = need.qty;
-    const richest = [...need.options].sort((a, b) => left.get(b)! - left.get(a)!);
-    for (const key of richest) {
-      const taken = Math.min(short, left.get(key)!);
-      left.set(key, left.get(key)! - taken);
-      short -= taken;
-    }
-    if (short > 0) missing.push({ need, short });
-  }
+  shortages(recipe.needs, held, groups).forEach((short, at) => {
+    if (short > 0) missing.push({ need: recipe.needs[at], short });
+  });
   return { recipe, met: recipe.needs.length - missing.length, missing };
 }
 
@@ -322,6 +410,7 @@ export interface FinderQuery {
   counting: boolean;
   chef: number | null;
   sort: RecipeSort;
+  groups?: HeldGroups;
 }
 
 function sortValue(recipe: FinderRecipe, sort: RecipeSort): number {
@@ -336,7 +425,7 @@ export function findRecipes(recipes: readonly FinderRecipe[], query: FinderQuery
   for (const recipe of recipes) {
     if (recipe.mode !== query.mode) continue;
     if (query.mode === "cooking" && query.chef !== null && (recipe.chef ?? 0) > query.chef) continue;
-    const match = matchRecipe(recipe, query.held, query.counting);
+    const match = matchRecipe(recipe, query.held, query.counting, query.groups);
     if (match.missing.length === 0) ready.push(match);
     else if (match.missing.length === 1 && match.met > 0) almost.push(match);
   }

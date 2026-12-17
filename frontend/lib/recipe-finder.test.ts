@@ -13,7 +13,7 @@ import {
   toggleHeld,
   type FinderQuery,
 } from "./recipe-finder";
-import type { Forage, Furniture, Recipe } from "@/types/game-data";
+import type { Crop, Critter, Forage, Furniture, Recipe } from "@/types/game-data";
 
 const base = { description: {}, visibility: "public" as const };
 
@@ -279,5 +279,113 @@ describe("what the visitor holds", () => {
     expect(parseFinderState('{"mode":"baking","sort":"luck","chef":-1}')).toEqual(EMPTY_FINDER);
     expect(parseFinderState("nope")).toEqual(EMPTY_FINDER);
     expect(parseFinderState(null)).toEqual(EMPTY_FINDER);
+  });
+});
+
+function crop(id: string, name: string, classes: string[], cookingGrade?: 2 | 3): Crop {
+  return {
+    ...base,
+    id: `crop.${id}`,
+    slug: name.toLowerCase().replace(/ /g, "-"),
+    kind: "crop",
+    catalogNo: Number(id),
+    name: { eng: name },
+    seasons: [],
+    growthDays: { value: null },
+    regrows: { value: null },
+    seedPrice: { value: null },
+    sellPrice: { value: null },
+    countsAs: classes.map((each) => ({ key: each.toLowerCase(), name: { eng: each } })),
+    ...(cookingGrade ? { cookingGrade } : {}),
+  };
+}
+
+function carp(): Critter {
+  return {
+    ...base,
+    id: "critter.30",
+    slug: "carp",
+    kind: "critter",
+    catalogNo: 30,
+    name: { eng: "Carp" },
+    category: "fish",
+    rarity: { value: 1 },
+    sellPrice: { value: null },
+    spawn: [],
+    creatureClass: { eng: "Freshwater Fish" },
+  } as Critter;
+}
+
+describe("held items against categories", () => {
+  const APPLE = crop("20", "Apple", ["Fruit", "Apple"]);
+  const PEAR = crop("21", "Pear", ["Fruit"]);
+  const RARE_PEAR = crop("22", "Shiny Pear", ["Fruit"], 2);
+  const ROSE = crop("23", "Rose", ["Flower"]);
+  const RARE_ROSE = crop("24", "Gold Rose", ["Flower"], 2);
+  const GRAIN = crop("25", "Wheat", ["Wheat", "Grains"]);
+  const CARP = carp();
+  const JUICE = dish("300", "Fruit Juice", "Fruit");
+  const DUO = dish("301", "Fruit Duo", "Fruit + Fruit");
+  const APPLE_TART = dish("302", "Apple Tart", "Apple + Wheat");
+  const BOUQUET = dish("303", "Rare Bouquet", "Flower (Rare)");
+  const GRILL = dish("304", "Grilled Fish", "Fish + Grains");
+  const data = buildRecipeFinder({
+    recipes: [JUICE, DUO, APPLE_TART, BOUQUET, GRILL],
+    entities: [APPLE, PEAR, RARE_PEAR, ROSE, RARE_ROSE, GRAIN, CARP],
+    cooking: null,
+    locale: "eng",
+  });
+  const groups = new Map(data.ingredients.map((each) => [each.key, each]));
+  const ready = (held: Record<string, number>, counting = false) =>
+    names(findRecipes(data.recipes, query({ held, counting, groups })).ready).sort();
+  const almost = (held: Record<string, number>, counting = false) =>
+    names(findRecipes(data.recipes, query({ held, counting, groups })).almost).sort();
+
+  it("offers every item of a used category to pick", () => {
+    expect(data.ingredients.map((each) => each.key)).toEqual(
+      expect.arrayContaining([APPLE.id, PEAR.id, RARE_ROSE.id, CARP.id, GRAIN.id]),
+    );
+  });
+
+  it("lets a held item fill a category slot it belongs to", () => {
+    expect(ready({ [APPLE.id]: 1 })).toEqual(["Fruit Duo", "Fruit Juice"]);
+    expect(ready({ [PEAR.id]: 1 })).toEqual(["Fruit Duo", "Fruit Juice"]);
+    expect(ready({ [CARP.id]: 1, [GRAIN.id]: 1 })).toEqual(["Grilled Fish"]);
+  });
+
+  it("lets a held item fill a slot that names it, and its category too", () => {
+    expect(ready({ [APPLE.id]: 1, [GRAIN.id]: 1 })).toEqual(["Apple Tart", "Fruit Duo", "Fruit Juice"]);
+    expect(ready({ [PEAR.id]: 1, [GRAIN.id]: 1 })).toEqual(["Fruit Duo", "Fruit Juice"]);
+  });
+
+  it("does not let an item outside the category fill it", () => {
+    expect(ready({ [ROSE.id]: 1 })).toEqual([]);
+  });
+
+  it("needs two fruit items for two fruit slots when counting, and never spends one twice", () => {
+    expect(ready({ [APPLE.id]: 1 }, true)).toEqual(["Fruit Juice"]);
+    const duo = matchRecipe(data.recipes.find((each) => each.name === "Fruit Duo")!, { [APPLE.id]: 1 }, true, groups);
+    expect(duo.missing.map((each) => each.short)).toEqual([1]);
+    expect(ready({ [APPLE.id]: 1, [PEAR.id]: 1 }, true)).toEqual(["Fruit Duo", "Fruit Juice"]);
+    expect(ready({ [APPLE.id]: 2 }, true)).toEqual(["Fruit Duo", "Fruit Juice"]);
+  });
+
+  it("reassigns items so a named slot and a category slot can share what is held", () => {
+    const tart = dish("305", "Apple Fruit Tart", "Apple + Fruit");
+    const both = buildRecipeFinder({ recipes: [tart], entities: [APPLE, PEAR], cooking: null, locale: "eng" });
+    const held = { [APPLE.id]: 1, [PEAR.id]: 1 };
+    expect(findRecipes(both.recipes, query({ held, counting: true })).ready).toHaveLength(0);
+    const lookup = new Map(both.ingredients.map((each) => [each.key, each]));
+    expect(findRecipes(both.recipes, query({ held, counting: true, groups: lookup })).ready).toHaveLength(1);
+    expect(findRecipes(both.recipes, query({ held: { [APPLE.id]: 1 }, counting: true, groups: lookup })).ready).toHaveLength(0);
+  });
+
+  it("counts a rare slot only for an item known to be rare", () => {
+    expect(ready({ [ROSE.id]: 1 })).toEqual([]);
+    expect(ready({ [RARE_ROSE.id]: 1 })).toEqual(["Rare Bouquet"]);
+  });
+
+  it("uses the same logic for the one-short list", () => {
+    expect(almost({ [GRAIN.id]: 1 })).toEqual(["Apple Tart", "Grilled Fish"]);
   });
 });

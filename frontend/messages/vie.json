@@ -3088,6 +3088,7 @@
     "anyChef": "Mọi Cấp Đầu Bếp",
     "chefLevel": "Cấp Đầu Bếp {level}",
     "chefNote": "Món chưa ghi nhận Cấp Đầu Bếp vẫn ở lại trong danh sách.",
+    "gradeNote": "Một vật phẩm được tính cho mọi nhóm mà nó thuộc về, nên Táo bạn có sẽ lấp ô Trái cây. Ô Hiếm và Stellar chỉ nhận vật phẩm được ghi chất lượng đó; vật phẩm chưa rõ chất lượng sẽ không lấp được.",
     "chefFrom": "Từ Cấp Đầu Bếp {level}",
     "strength": "Sức Mạnh {amount}",
     "sells": "Bán được {amount} {currency}",
