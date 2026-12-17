@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { PARAMETER_EXCEPTIONS, PARAMETER_PATHS, disallowedPaths } from "./robots";
+import {
+  PARAMETER_EXCEPTIONS,
+  PARAMETER_PATHS,
+  SHARE_PICTURE_CRAWLERS_TO_KEEP_OUT,
+  disallowedPaths,
+  robotsRules,
+} from "./robots";
 
 describe("robots", () => {
   it("keeps every language's edit and account pages out of crawls", () => {
@@ -15,5 +21,33 @@ describe("robots", () => {
   it("keeps filtered and shared-link addresses out of crawls but lets share pictures through", () => {
     expect(PARAMETER_PATHS).toBe("/*?");
     expect(PARAMETER_EXCEPTIONS.every((path) => path.length > PARAMETER_PATHS.length)).toBe(true);
+  });
+
+  it("keeps the AI and SEO crawler group out of share pictures", () => {
+    const [, crawlers] = robotsRules();
+    expect(crawlers.userAgent).toEqual(SHARE_PICTURE_CRAWLERS_TO_KEEP_OUT);
+    for (const agent of ["GPTBot", "CCBot", "Bytespider", "AhrefsBot", "DataForSeoBot"]) {
+      expect(crawlers.userAgent).toContain(agent);
+    }
+    expect(crawlers.disallow).toContain("/og/");
+    expect(crawlers).not.toHaveProperty("allow");
+  });
+
+  it("gives the AI and SEO crawler group every disallow the wildcard group has", () => {
+    const [wildcard, crawlers] = robotsRules();
+    for (const path of wildcard.disallow) {
+      expect(crawlers.disallow).toContain(path);
+    }
+    expect(crawlers.disallow).toContain("/contribute");
+    expect(crawlers.disallow).toContain("/jpn/contribute");
+    expect(crawlers.disallow).toContain(PARAMETER_PATHS);
+  });
+
+  it("leaves the wildcard group as it was", () => {
+    const [wildcard] = robotsRules();
+    expect(wildcard.userAgent).toBe("*");
+    expect(wildcard.allow).toEqual(["/", ...PARAMETER_EXCEPTIONS]);
+    expect(wildcard.disallow).toEqual([...disallowedPaths(), PARAMETER_PATHS]);
+    expect(wildcard.disallow).not.toContain("/og/");
   });
 });
