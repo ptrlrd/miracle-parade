@@ -6,15 +6,16 @@
       {
         "date": "2026-12-17",
         "title": {
-<<<<<<< HEAD
-          "eng": "The Market page is now just the market: prices and listings come first, and updating or removing your listing lives in one place"
-        },
-        "href": "/market"
-=======
           "eng": "The Omni Gallery is now the Omnidex, and it lists every cooked dish next to the fish, bugs, crops and forage; pick Dish to browse them"
         },
         "href": "/gallery"
->>>>>>> omnidex
+      },
+      {
+        "date": "2026-12-17",
+        "title": {
+          "eng": "The Market page is now just the market: prices and listings come first, and updating or removing your listing lives in one place"
+        },
+        "href": "/market"
       },
       {
         "date": "2026-12-17",
