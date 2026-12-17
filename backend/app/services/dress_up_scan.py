@@ -4,7 +4,9 @@ import io
 import json
 import logging
 import re
+import struct
 import threading
+import time
 import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
@@ -19,7 +21,13 @@ from app.config import get_settings
 from app.models import Entity
 from app.serialize import public_condition
 from app.services import blueprint_scan, icon_match
-from app.services.blueprint_scan import ScanUnavailable, enabled, plain
+from app.services.blueprint_scan import (
+    ScanUnavailable,
+    enabled,
+    plain,
+    strip_uid,
+    upstream_failure,
+)
 from app.services.editing import Actor, Forbidden, Invalid
 from app.services.uploads import FORMATS, MAX_BYTES, MAX_SIDE
 
@@ -46,7 +54,9 @@ PANEL_BOX = (0.70, 0.14, 1.0, 0.91)
 BOTTOM_MASK = 0.92
 ORDINARY_BOTTOM_MASK = 0.88
 PICTURE_MIN = 16
-RETRY_STATUSES = (429, 502, 503, 504)
+RETRY_STATUSES = (502, 503, 504)
+SCAN_SECONDS = 150.0
+CALL_SECONDS_MIN = 5.0
 
 ICON_TABS = ("sets", "dress", "top", "bottom", "socks", "shoes", "accessories", "appearance")
 APPEARANCE_TABS = {"hairstyle": "hair", "hair": "hair", "eyes": "eyes", "brows": "eyebrows"}
@@ -170,7 +180,14 @@ class Budget:
     def __init__(self, calls: int = MODEL_CALLS_MAX, visual: int = VISUAL_READS_MAX):
         self.calls = calls
         self.visual = visual
+        self.deadline = time.monotonic() + SCAN_SECONDS
         self.lock = threading.Lock()
+
+    def remaining(self) -> float:
+        return self.deadline - time.monotonic()
+
+    def can_call(self) -> bool:
+        return self.remaining() >= CALL_SECONDS_MIN and self.call()
 
     def call(self) -> bool:
         with self.lock:
@@ -197,13 +214,20 @@ def open_picture(raw: bytes) -> Image.Image:
         if max(picture.size) > MAX_SIDE:
             raise Invalid("The picture is too large.")
         picture.load()
-    except (UnidentifiedImageError, OSError, ValueError, SyntaxError, EOFError) as broken:
+        if min(picture.size) < PICTURE_MIN:
+            raise Invalid("The picture is too small.")
+        return ImageOps.exif_transpose(picture).convert("RGB")
+    except (
+        UnidentifiedImageError,
+        OSError,
+        ValueError,
+        SyntaxError,
+        EOFError,
+        struct.error,
+    ) as broken:
         raise Invalid("That file is not a picture.") from broken
     except Image.DecompressionBombError as bomb:
         raise Invalid("The picture is too large.") from bomb
-    if min(picture.size) < PICTURE_MIN:
-        raise Invalid("The picture is too small.")
-    return ImageOps.exif_transpose(picture).convert("RGB")
 
 
 def character_box(width: int, height: int) -> tuple[int, int, int, int]:
@@ -244,8 +268,12 @@ def encode(picture: Image.Image, longest: int, by: str = "width") -> str:
     return "data:image/jpeg;base64," + base64.b64encode(out.getvalue()).decode()
 
 
+def call_timeout(budget: Budget) -> float:
+    return max(1.0, min(CALL_TIMEOUT, budget.remaining()))
+
+
 def ask_model(system: str, user: str, image_url: str, budget: Budget) -> str:
-    if not budget.call():
+    if not budget.can_call():
         return ""
     settings = get_settings()
     headers = {"content-type": "application/json"}
@@ -268,16 +296,18 @@ def ask_model(system: str, user: str, image_url: str, budget: Budget) -> str:
         "stream": False,
     }
     try:
-        response = httpx.post(settings.ask_url, json=body, headers=headers, timeout=CALL_TIMEOUT)
-        if response.status_code in RETRY_STATUSES:
+        response = httpx.post(
+            settings.ask_url, json=body, headers=headers, timeout=call_timeout(budget)
+        )
+        if response.status_code in RETRY_STATUSES and budget.can_call():
             response = httpx.post(
-                settings.ask_url, json=body, headers=headers, timeout=CALL_TIMEOUT
+                settings.ask_url, json=body, headers=headers, timeout=call_timeout(budget)
             )
         response.raise_for_status()
         content = response.json()["choices"][0]["message"]["content"]
     except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError) as wrong:
         logger.warning("dress up scan failed: %s", wrong.__class__.__name__)
-        raise ScanUnavailable(wrong.__class__.__name__) from wrong
+        raise ScanUnavailable(wrong.__class__.__name__, upstream_failure(wrong)) from wrong
     return content if isinstance(content, str) else ""
 
 
@@ -597,7 +627,7 @@ def describe_slot(slot: str, entry: dict[str, Any]) -> str:
         if isinstance(listed, list)
         else []
     )
-    return " ".join([*colors, kind or slot]).strip()[:NAME_MAX]
+    return strip_uid(" ".join([*colors, kind or slot]))[:NAME_MAX]
 
 
 def visual_items(
@@ -657,6 +687,10 @@ class PictureResult:
     skin: int | None = None
     colors: list[dict[str, str]] = field(default_factory=list)
     skipped: list[dict[str, str]] = field(default_factory=list)
+    transient: bool = False
+
+    def has_content(self) -> bool:
+        return bool(self.items or self.unmatched or self.colors or self.skin is not None)
 
 
 def read_picture(raw: bytes, catalog: Catalog, locale: str, budget: Budget) -> PictureResult:
@@ -673,12 +707,29 @@ def read_picture(raw: bytes, catalog: Catalog, locale: str, budget: Budget) -> P
     if not header.dress_up:
         return PictureResult("other")
     result = PictureResult("dressUp", header.tab, header.name)
+    try:
+        read_dress_up(picture, header, result, catalog, locale, budget)
+    except ScanUnavailable:
+        if not result.has_content():
+            raise
+    return result
+
+
+def read_dress_up(
+    picture: Image.Image,
+    header: Header,
+    result: PictureResult,
+    catalog: Catalog,
+    locale: str,
+    budget: Budget,
+) -> None:
+    width, height = picture.size
     tab, name = header.tab, header.name
     if tab == "skin":
         result.skin = skin_number(name)
         if name and result.skin is None:
             result.unmatched.append({"tab": "skin", "name": name})
-        return result
+        return
     item = None
     if name and tab:
         item = named_item(catalog, tab, name, locale)
@@ -697,7 +748,7 @@ def read_picture(raw: bytes, catalog: Catalog, locale: str, budget: Budget) -> P
             )
             if color:
                 result.colors.append({"target": tab, "hex": color})
-        return result
+        return
     if tab in VISUAL_TABS and budget.visual_read():
         crop = picture.crop(character_box(width, height))
         visual, missing, skipped = visual_items(
@@ -706,19 +757,25 @@ def read_picture(raw: bytes, catalog: Catalog, locale: str, budget: Budget) -> P
         result.items.extend(visual)
         result.unmatched.extend(missing)
         result.skipped.extend(skipped)
-    return result
 
 
 def read_other(
     session: Session, actor: Actor, raw: bytes, catalog: Catalog, locale: str, budget: Budget
 ) -> PictureResult:
-    if not budget.visual_read() or not budget.call():
+    if budget.remaining() < CALL_SECONDS_MIN or not budget.visual_read() or not budget.call():
         return PictureResult("skipped")
     masked = mask_bottom(open_picture(raw), ORDINARY_BOTTOM_MASK)
     masked.thumbnail((FULL_WIDTH, FULL_WIDTH))
     out = io.BytesIO()
     masked.save(out, "JPEG", quality=QUALITY)
-    found = blueprint_scan.scan(session, actor, out.getvalue(), locale, "outfit")
+    found = blueprint_scan.scan(
+        session,
+        actor,
+        out.getvalue(),
+        locale,
+        "outfit",
+        timeout=call_timeout(budget),
+    )
     labels = {piece.key: piece for piece in catalog.clothing}
     result = PictureResult("other")
     for piece in found["pieces"]:
@@ -799,7 +856,7 @@ def scan(session: Session, actor: Actor, pictures: list[bytes], locale: str) -> 
     if actor.is_bot:
         raise Forbidden("Scans are for people, not bots.")
     if not enabled():
-        raise ScanUnavailable("off")
+        raise ScanUnavailable("off", transient=True)
     if not pictures or len(pictures) > PICTURES_MAX:
         raise Invalid(f"Send between 1 and {PICTURES_MAX} pictures.")
     catalog = load_catalog(session)
@@ -811,8 +868,8 @@ def scan(session: Session, actor: Actor, pictures: list[bytes], locale: str) -> 
     def one(raw: bytes) -> PictureResult:
         try:
             return read_picture(raw, catalog, locale, budget)
-        except ScanUnavailable:
-            return PictureResult("failed")
+        except ScanUnavailable as failure:
+            return PictureResult("failed", transient=failure.transient)
 
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
         results = list(pool.map(one, pictures))
@@ -823,8 +880,8 @@ def scan(session: Session, actor: Actor, pictures: list[bytes], locale: str) -> 
             continue
         try:
             final.append(read_other(session, actor, raw, catalog, locale, budget))
-        except ScanUnavailable:
-            final.append(PictureResult("failed"))
+        except ScanUnavailable as failure:
+            final.append(PictureResult("failed", transient=failure.transient))
     if all(result.kind == "failed" for result in final):
-        raise ScanUnavailable("every picture failed")
+        raise ScanUnavailable("every picture failed", all(result.transient for result in final))
     return merge(final)

@@ -718,7 +718,7 @@ def test_when_every_picture_fails_nothing_is_charged(anon, seeded, monkeypatch):
 
     monkeypatch.setattr(httpx, "post", post)
     here = {"X-Real-IP": "9.9.8.50"}
-    for _ in range(5):
+    for _ in range(3):
         assert anon.post(STUDIO_SCAN, json={"pictures": [png()]}, headers=here).status_code == 503
     answers(monkeypatch, [json.dumps({"dressUp": True, "icon": 0})])
     for _ in range(3):
@@ -771,3 +771,226 @@ def test_a_screen_flooded_with_yellow_is_not_searched_for_a_badge():
     from app.services import icon_match
 
     assert icon_match.find_badge(Image.new("RGB", (2000, 837), (255, 238, 107))) is None
+
+
+def failing(monkeypatch, make):
+    calls = []
+
+    def post(url, json=None, headers=None, timeout=None):
+        calls.append(timeout)
+        return make(url)
+
+    monkeypatch.setattr(get_settings(), "ask_url", "http://helper.test/v1/chat/completions")
+    monkeypatch.setattr(httpx, "post", post)
+    return calls
+
+
+def status(code):
+    return lambda url: httpx.Response(code, json={}, request=httpx.Request("POST", url))
+
+
+def test_a_rejected_picture_is_not_refunded_so_the_quota_still_fills(anon, seeded, monkeypatch):
+    failing(monkeypatch, status(400))
+    here = {"X-Real-IP": "9.9.8.51"}
+    for _ in range(3):
+        assert anon.post(STUDIO_SCAN, json={"pictures": [png()]}, headers=here).status_code == 503
+    assert anon.post(STUDIO_SCAN, json={"pictures": [png()]}, headers=here).status_code == 429
+
+
+def test_refunds_for_upstream_failures_stop_after_a_small_hourly_cap(anon, seeded, monkeypatch):
+    failing(monkeypatch, status(500))
+    here = {"X-Real-IP": "9.9.8.52"}
+    codes = [
+        anon.post(STUDIO_SCAN, json={"pictures": [png()]}, headers=here).status_code
+        for _ in range(8)
+    ]
+    assert codes[:3] == [503, 503, 503]
+    assert 429 in codes
+
+
+def test_a_rate_limited_model_is_not_asked_twice(db, wardrobe, monkeypatch):
+    calls = failing(monkeypatch, status(429))
+    with pytest.raises(scan.ScanUnavailable) as failure:
+        scan.scan(db, PEOPLE, [picture()], "eng")
+    assert len(calls) == 1
+    assert failure.value.transient is True
+
+
+def test_a_retry_is_charged_to_the_call_budget(monkeypatch):
+    calls = failing(monkeypatch, status(503))
+    with pytest.raises(scan.ScanUnavailable):
+        scan.ask_model("s", "u", "data:image/jpeg;base64,AA==", scan.Budget(calls=2))
+    assert len(calls) == 2
+    calls.clear()
+    with pytest.raises(scan.ScanUnavailable):
+        scan.ask_model("s", "u", "data:image/jpeg;base64,AA==", scan.Budget(calls=1))
+    assert len(calls) == 1
+
+
+def test_a_scan_past_its_deadline_asks_nothing(monkeypatch):
+    calls = failing(monkeypatch, status(200))
+    budget = scan.Budget()
+    budget.deadline = scan.time.monotonic() - 1
+    assert scan.ask_model("s", "u", "data:image/jpeg;base64,AA==", budget) == ""
+    assert calls == []
+    live = scan.Budget()
+    failing(monkeypatch, status(503))
+    with pytest.raises(scan.ScanUnavailable):
+        scan.ask_model("s", "u", "data:image/jpeg;base64,AA==", live)
+    assert all(timeout <= scan.CALL_TIMEOUT for timeout in calls)
+
+
+def test_a_failed_color_read_keeps_the_name_match(db, wardrobe, monkeypatch):
+    replies = [json.dumps({"dressUp": True, "icon": 8, "tab": "hairstyle", "name": "Starry Curls"})]
+    calls = []
+
+    def post(url, json=None, headers=None, timeout=None):
+        calls.append(1)
+        if len(calls) > 1:
+            raise httpx.ConnectError("down")
+        return httpx.Response(
+            200,
+            json={"choices": [{"message": {"content": replies[0]}}]},
+            request=httpx.Request("POST", url),
+        )
+
+    monkeypatch.setattr(get_settings(), "ask_url", "http://helper.test/v1/chat/completions")
+    monkeypatch.setattr(httpx, "post", post)
+    found = scan.scan(db, PEOPLE, [picture()], "eng")
+    assert [entry["kind"] for entry in found["pictures"]] == ["dressUp"]
+    assert found["items"][0]["refs"] == ["clothing.1"]
+    assert found["colors"] == []
+
+
+def test_a_starved_picture_is_skipped_not_failed(db, wardrobe, monkeypatch):
+    answers(monkeypatch, [json.dumps({"dressUp": False})])
+    monkeypatch.setattr(scan, "MODEL_CALLS_MAX", 0)
+    original = scan.Budget
+    monkeypatch.setattr(scan, "Budget", lambda: original(calls=0))
+    found = scan.scan(db, PEOPLE, [picture()], "eng")
+    assert [entry["kind"] for entry in found["pictures"]] == ["skipped"]
+
+
+def test_model_text_loses_user_id_digits_before_it_reaches_the_client():
+    named = scan.describe_slot("top", {"type": "shirt 600307253", "colors": ["UID red"]})
+    assert "600307253" not in named and "uid" not in named.casefold()
+    assert "shirt" in named and "red" in named
+    from app.services import blueprint_scan, market_scan
+
+    _screen, seen = blueprint_scan.read_answer(
+        json.dumps({"items": [{"name": "Moon Lamp 600307253", "qty": 1}]})
+    )
+    assert seen == [("Moon Lamp", 1)]
+    rows = market_scan.read_answer(
+        json.dumps({"rows": [{"icon": "carrot 123456789", "arrow": "up", "price": 5}]})
+    )
+    assert rows[0][0] == "carrot"
+
+
+def test_one_exception_class_serves_every_scan_service():
+    from app.services import blueprint_scan, market_scan
+
+    assert scan.ScanUnavailable is blueprint_scan.ScanUnavailable
+    assert market_scan.ScanUnavailable is blueprint_scan.ScanUnavailable
+
+
+def test_the_ordinary_screenshot_path_releases_the_connection_before_its_model_call(
+    db, wardrobe, monkeypatch
+):
+    order = []
+    original = db.commit
+    monkeypatch.setattr(db, "commit", lambda: (order.append("commit"), original())[1])
+    answers(monkeypatch, [json.dumps({"dressUp": False}), json.dumps({"items": []})])
+    real = httpx.post
+
+    def watching(*args, **kwargs):
+        order.append("model")
+        return real(*args, **kwargs)
+
+    monkeypatch.setattr(httpx, "post", watching)
+    scan.scan(db, PEOPLE, [picture()], "eng")
+    models = [at for at, step in enumerate(order) if step == "model"]
+    assert len(models) == 2
+    assert "commit" in order[models[0] + 1 : models[1]]
+
+
+def test_an_icon_waits_for_the_load_already_in_flight(monkeypatch):
+    import threading
+
+    from app.services import icon_match
+
+    _url, (_icon, raw) = next(iter(shapes().items()))
+    icon_match.forget_signatures()
+    gate = threading.Event()
+    started = threading.Event()
+    fetched = []
+
+    def slow(link):
+        fetched.append(link)
+        started.set()
+        gate.wait(5)
+        return raw
+
+    entries = [("a", "https://cdn.miracleparade.com/icons/a.png")]
+    results = []
+    first = threading.Thread(
+        target=lambda: results.append(icon_match.signatures_for(entries, slow))
+    )
+    first.start()
+    assert started.wait(5)
+    second = threading.Thread(
+        target=lambda: results.append(icon_match.signatures_for(entries, slow))
+    )
+    second.start()
+    gate.set()
+    first.join(5)
+    second.join(5)
+    assert len(fetched) == 1
+    assert [len(found) for found in results] == [1, 1]
+
+
+def test_one_icon_that_raises_does_not_sink_the_others():
+    from app.services import icon_match
+
+    _url, (_icon, raw) = next(iter(shapes().items()))
+    icon_match.forget_signatures()
+
+    def fetch(link):
+        if link.endswith("bad.png"):
+            raise RuntimeError("boom")
+        return raw
+
+    entries = [("bad", "u/bad.png"), ("good", "u/good.png")]
+    assert [found.key for found in icon_match.signatures_for(entries, fetch)] == ["good"]
+
+
+def test_the_icon_cache_is_bounded_and_a_reset_is_not_undone(monkeypatch):
+    from app.services import icon_match
+
+    _url, (_icon, raw) = next(iter(shapes().items()))
+    icon_match.forget_signatures()
+    monkeypatch.setattr(icon_match, "CACHE_MAX", 3)
+    icon_match.signatures_for([(str(n), f"u/{n}") for n in range(6)], lambda _u: raw)
+    assert len(icon_match._signatures) == 3
+
+    def resetting(_link):
+        icon_match.forget_signatures()
+        return raw
+
+    icon_match.signatures_for([("late", "u/late")], resetting)
+    assert icon_match._signatures == {}
+    assert icon_match._loading == {}
+
+
+def test_matching_survives_a_missing_size_and_equal_candidates():
+    from app.services import icon_match
+
+    crop = Image.new("RGB", (icon_match.WORK, icon_match.WORK), (10, 10, 10))
+    allowed = Image.new("L", (icon_match.WORK, icon_match.WORK), 255)
+    tile = (Image.new("RGB", (34, 34), (10, 10, 10)), Image.new("L", (34, 34), 255))
+    sparse = icon_match.Signature(
+        "a", {31: (Image.new("RGB", (31, 31)), Image.new("L", (31, 31), 255))}
+    )
+    same = [icon_match.Signature("k", {34: tile}), icon_match.Signature("k", {34: tile})]
+    assert icon_match.best_match(crop, allowed, [sparse, sparse]) is None
+    icon_match.best_match(crop, allowed, same)

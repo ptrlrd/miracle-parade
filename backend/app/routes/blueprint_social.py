@@ -13,6 +13,7 @@ from app.db import get_session
 from app.deps import (
     Principal,
     get_principal,
+    refund_scan,
     require_actor,
     require_writer_request,
     write_limiter,
@@ -122,6 +123,11 @@ def scan(
     try:
         found = blueprint_scan.scan(db, actor, raw, locale, body.kind)
     except blueprint_scan.ScanUnavailable as off:
+        refund_scan(
+            off,
+            [f"blueprint-scan:{actor.user_id}", f"blueprint-scan-hour:{actor.user_id}"],
+            str(actor.user_id),
+        )
         scan_stats.record_now(db, source, True, "error")
         raise HTTPException(503, "Scanning is not available right now.") from off
     scan_stats.record(

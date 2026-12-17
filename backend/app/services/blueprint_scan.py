@@ -4,6 +4,7 @@ import io
 import json
 import logging
 import re
+import struct
 import unicodedata
 from typing import Any
 
@@ -31,6 +32,7 @@ CLOSE_ENOUGH = 0.82
 CATALOG_KINDS = ("furniture", "forage", "crop")
 JSON_BLOCK = re.compile(r"\{.*\}", re.DOTALL)
 NOT_WORD = re.compile(r"[\W_]+", re.UNICODE)
+UID_TOKEN = re.compile(r"\d{6,}|\buid\b", re.IGNORECASE)
 
 SYSTEM_PROMPT = (
     "You read screenshots from the cozy game Petit Planet and list the decorations in them. "
@@ -60,7 +62,20 @@ OUTFIT_PROMPT = (
 
 
 class ScanUnavailable(Exception):
-    pass
+    def __init__(self, reason: str = "", transient: bool = False):
+        super().__init__(reason)
+        self.transient = transient
+
+
+def strip_uid(text: str) -> str:
+    return " ".join(UID_TOKEN.sub(" ", text).split())
+
+
+def upstream_failure(wrong: Exception) -> bool:
+    if isinstance(wrong, httpx.HTTPStatusError):
+        code = wrong.response.status_code
+        return code == 429 or code >= 500
+    return isinstance(wrong, httpx.TransportError)
 
 
 def enabled() -> bool:
@@ -77,9 +92,18 @@ def picture_url(raw: bytes) -> str:
         if max(picture.size) > MAX_SIDE:
             raise Invalid("The picture is too large.")
         picture.load()
-    except (UnidentifiedImageError, OSError) as broken:
+        picture = ImageOps.exif_transpose(picture).convert("RGB")
+    except (
+        UnidentifiedImageError,
+        OSError,
+        ValueError,
+        SyntaxError,
+        EOFError,
+        struct.error,
+    ) as broken:
         raise Invalid("That file is not a picture.") from broken
-    picture = ImageOps.exif_transpose(picture).convert("RGB")
+    except Image.DecompressionBombError as bomb:
+        raise Invalid("The picture is too large.") from bomb
     picture.thumbnail((SCAN_WIDTH, SCAN_WIDTH))
     out = io.BytesIO()
     picture.save(out, "JPEG", quality=SCAN_QUALITY)
@@ -125,7 +149,8 @@ def read_answer(text: str) -> tuple[str, list[tuple[str, int]]]:
             continue
         name = entry.get("name")
         qty = entry.get("qty", 1)
-        if not isinstance(name, str) or not name.strip():
+        name = strip_uid(name) if isinstance(name, str) else name
+        if not isinstance(name, str) or not name:
             continue
         if not isinstance(qty, int) or isinstance(qty, bool):
             qty = 1
@@ -175,6 +200,7 @@ def call_model(
     catalog_text: str,
     prompt: str = SYSTEM_PROMPT,
     ask: str = "List the decorations in this screenshot.",
+    timeout: float = SCAN_TIMEOUT,
 ) -> str:
     settings = get_settings()
     headers = {"content-type": "application/json"}
@@ -197,36 +223,44 @@ def call_model(
         "stream": False,
     }
     try:
-        response = httpx.post(settings.ask_url, json=body, headers=headers, timeout=SCAN_TIMEOUT)
+        response = httpx.post(settings.ask_url, json=body, headers=headers, timeout=timeout)
         response.raise_for_status()
         content = response.json()["choices"][0]["message"]["content"]
     except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError) as wrong:
         logger.warning("blueprint scan failed: %s", wrong.__class__.__name__)
-        raise ScanUnavailable(wrong.__class__.__name__) from wrong
+        raise ScanUnavailable(wrong.__class__.__name__, upstream_failure(wrong)) from wrong
     return content if isinstance(content, str) else ""
 
 
 def scan(
-    session: Session, actor: Actor, raw: bytes, locale: str, kind: str = "blueprint"
+    session: Session,
+    actor: Actor,
+    raw: bytes,
+    locale: str,
+    kind: str = "blueprint",
+    timeout: float = SCAN_TIMEOUT,
 ) -> dict[str, Any]:
     if actor.is_bot:
         raise Forbidden("Scans are for people, not bots.")
     if not enabled():
-        raise ScanUnavailable("off")
+        raise ScanUnavailable("off", transient=True)
     image_url = picture_url(raw)
     if kind == "outfit":
         pieces = catalog(session, OUTFIT_PIECE_KINDS)
+        session.commit()
         answer = call_model(
             image_url,
             prompt_catalog(pieces, OUTFIT_PIECE_KINDS, "clothing"),
             OUTFIT_PROMPT,
             "List the clothing in this screenshot.",
+            timeout,
         )
         screen, seen = read_answer(answer)
         seen = [(name, 1) for name, _qty in seen[:OUTFIT_ITEMS_MAX]]
     else:
         pieces = catalog(session)
-        screen, seen = read_answer(call_model(image_url, prompt_catalog(pieces)))
+        session.commit()
+        screen, seen = read_answer(call_model(image_url, prompt_catalog(pieces), timeout=timeout))
     found = match(pieces, seen, locale)
     if kind == "outfit":
         found["pieces"] = [{**piece, "qty": 1} for piece in found["pieces"]]

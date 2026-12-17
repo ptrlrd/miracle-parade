@@ -135,10 +135,24 @@ class RateLimiter:
             self._hits.clear()
 
 
+SCAN_REFUNDS_PER_HOUR = 3
+HOUR_SECONDS = 3600
+
 write_limiter = RateLimiter()
 read_limiter = RateLimiter()
 export_limiter = RateLimiter()
 create_limiter = RateLimiter()
+
+
+def refund_scan(failure: Exception, keys: list[str], who: str) -> None:
+    if not getattr(failure, "transient", False):
+        return
+    try:
+        write_limiter.check(f"scan-refund:{who}", SCAN_REFUNDS_PER_HOUR, window=HOUR_SECONDS)
+    except HTTPException:
+        return
+    for key in keys:
+        write_limiter.refund(key)
 
 
 def check_csrf(request: Request, principal: Principal) -> None:

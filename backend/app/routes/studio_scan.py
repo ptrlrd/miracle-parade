@@ -12,6 +12,7 @@ from app.deps import (
     check_csrf,
     client_address,
     get_principal,
+    refund_scan,
     require_same_site_json,
     write_limiter,
 )
@@ -84,8 +85,7 @@ def scan(
     try:
         found = dress_up_scan.scan(db, actor, raws, locale)
     except dress_up_scan.ScanUnavailable as off:
-        for key in keys:
-            write_limiter.refund(key)
+        refund_scan(off, keys, str(actor.user_id) if signed_in else client_address(request))
         scan_stats.record_now(db, "dresser", signed_in, "error")
         raise HTTPException(503, "Scanning is not available right now.") from off
     event = scan_stats.record(
