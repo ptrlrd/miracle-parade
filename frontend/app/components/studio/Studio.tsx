@@ -42,7 +42,7 @@ import { actionName, findAction, isMenuAction, resolveAction } from "@/lib/chara
 import { cn } from "@/lib/cn";
 import type { SavedLook } from "@/lib/saved-looks";
 import { studioUrl } from "@/lib/share-text";
-import { returnFromSearch, withReturn } from "@/lib/studio-return";
+import { WEAR_EVENT, returnFromSearch, withReturn } from "@/lib/studio-return";
 import {
   baseOf,
   canApply,
@@ -92,7 +92,6 @@ function ScanLoading() {
   );
 }
 
-const WEAR_EVENT = "mp-wear-change";
 const REDUCED = "(prefers-reduced-motion: reduce)";
 const LONG_NOTICE = 9000;
 const SNAPSHOT = { width: 1120, height: 1260, type: "image/png" };
@@ -276,6 +275,7 @@ function StudioApp({
       returnTo?.key,
     );
     window.history.replaceState(window.history.state, "", url);
+    window.dispatchEvent(new Event(WEAR_EVENT));
     voice.notify(t("badLink"), LONG_NOTICE);
   }, [index, actions.status, linkIssue, badPose, packedLink, manifest, state, voice, t, returnTo]);
 

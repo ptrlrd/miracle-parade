@@ -29,6 +29,7 @@ import {
 } from "@/app/components/planet/my-planet";
 import { EMPTY_LOOK } from "@/lib/character";
 import { setSyncedUser } from "@/lib/synced-user";
+import { syncRetryDelay } from "@/lib/sync-retry";
 import { editorApi, type PlanetProfile } from "@/lib/editor-api";
 import type { EntityKind } from "@/types/game-data";
 import { EMPTY_PLAYER, mergePlayer } from "@/lib/player-profile";
@@ -94,6 +95,10 @@ export function PlanetSync() {
     let applying = false;
     let changes = 0;
     let timer: number | undefined;
+    let retryTimer: number | undefined;
+    let running = false;
+    let adopted = false;
+    let failures = 0;
 
     const adoptFound = (server: Record<string, string>) => {
       applying = true;
@@ -146,14 +151,14 @@ export function PlanetSync() {
       timer = window.setTimeout(() => void push(), PUSH_DELAY);
     };
 
-    const start = async () => {
+    const start = async (): Promise<boolean> => {
       let server: PlanetProfile;
       try {
         server = await editorApi.planet();
       } catch {
-        return;
+        return false;
       }
-      if (stopped) return;
+      if (stopped) return true;
       const mine = localProfile();
       if (!known) {
         keepAddsOnly();
@@ -178,6 +183,33 @@ export function PlanetSync() {
         apply(server);
       }
       if (!stopped) setSyncedUser(userId);
+      return true;
+    };
+
+    const begin = async () => {
+      if (running || adopted || stopped) return;
+      running = true;
+      window.clearTimeout(retryTimer);
+      let done = false;
+      try {
+        done = await start();
+      } catch {
+        done = false;
+      }
+      running = false;
+      if (done) {
+        adopted = true;
+        return;
+      }
+      failures += 1;
+      const delay = syncRetryDelay(failures);
+      if (!stopped && delay !== null) retryTimer = window.setTimeout(() => void begin(), delay);
+    };
+
+    const onOnline = () => {
+      if (adopted || running) return;
+      failures = 0;
+      void begin();
     };
 
     const steps = {
@@ -198,13 +230,16 @@ export function PlanetSync() {
     window.addEventListener(DAILY_EVENT, onChange);
     window.addEventListener(CHARACTER_EVENT, onChange);
     window.addEventListener(PLAYER_EVENT, onChange);
+    window.addEventListener("online", onOnline);
     setSignOutSteps(steps);
-    void start();
+    void begin();
     return () => {
       stopped = true;
       setSyncedUser(null);
       setSignOutSteps(null);
       window.clearTimeout(timer);
+      window.clearTimeout(retryTimer);
+      window.removeEventListener("online", onOnline);
       window.removeEventListener(FOUND_EVENT, onChange);
       window.removeEventListener(PLANET_EVENT, onChange);
       window.removeEventListener(DAILY_EVENT, onChange);

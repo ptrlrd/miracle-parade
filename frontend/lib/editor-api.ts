@@ -917,3 +917,7 @@ export const editorApi = {
 export function signInHref(next: string): string {
   return `/api/auth/login${query({ next })}`;
 }
+
+export function signInHrefAt(place: { pathname: string; search: string }): string {
+  return signInHref(place.pathname + place.search);
+}

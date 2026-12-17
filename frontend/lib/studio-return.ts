@@ -1,6 +1,7 @@
 import { OUTFIT_SHARE_PATH, creatorHref, isHandle } from "@/lib/blueprints";
 
 export const RETURN_PARAM = "from";
+export const WEAR_EVENT = "mp-wear-change";
 
 const SLUG = /^[a-z0-9][a-z0-9_-]{0,79}$/;
 

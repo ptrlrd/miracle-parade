@@ -5,6 +5,11 @@ afterEach(() => setSyncedUser(null));
 
 describe("synced user", () => {
   it("is ready only for the user the sync resolved for", () => {
+    setSyncedUser("a");
+    expect(isSyncedFor("a", getSyncedUser())).toBe(true);
+    expect(isSyncedFor("b", getSyncedUser())).toBe(false);
+    setSyncedUser(null);
+    expect(isSyncedFor("a", getSyncedUser())).toBe(false);
     expect(isSyncedFor("a", null)).toBe(false);
     expect(isSyncedFor(null, null)).toBe(false);
     expect(isSyncedFor("a", "b")).toBe(false);

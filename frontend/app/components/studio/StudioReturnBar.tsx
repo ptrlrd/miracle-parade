@@ -1,17 +1,32 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useAccount } from "@/app/components/account/account-store";
 import { buttonClasses } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
-import { signInHref } from "@/lib/editor-api";
-import type { StudioReturn } from "@/lib/studio-return";
+import { signInHref, signInHrefAt } from "@/lib/editor-api";
+import { WEAR_EVENT, type StudioReturn } from "@/lib/studio-return";
+
+function subscribeToLocation(onChange: () => void): () => void {
+  window.addEventListener(WEAR_EVENT, onChange);
+  window.addEventListener("popstate", onChange);
+  return () => {
+    window.removeEventListener(WEAR_EVENT, onChange);
+    window.removeEventListener("popstate", onChange);
+  };
+}
+
+function currentSignInHref(): string {
+  return signInHrefAt(window.location);
+}
 
 export function StudioReturnBar({ target, applied }: { target: StudioReturn | null; applied: boolean }) {
   const t = useTranslations("studio");
   const account = useAccount();
   const pathname = usePathname();
+  const signIn = useSyncExternalStore(subscribeToLocation, currentSignInHref, () => signInHref(pathname || "/account"));
   if (!target && !applied) return null;
   const signedIn = account.status === "signedIn";
   const signedOut = account.status === "signedOut";
@@ -26,10 +41,7 @@ export function StudioReturnBar({ target, applied }: { target: StudioReturn | nu
               {" "}
               <a
                 rel="nofollow"
-                href={signInHref(pathname || "/account")}
-                onClick={(event) => {
-                  event.currentTarget.href = signInHref(window.location.pathname + window.location.search);
-                }}
+                href={signIn}
                 className="link font-bold"
               >
                 {t("draft.signIn")}

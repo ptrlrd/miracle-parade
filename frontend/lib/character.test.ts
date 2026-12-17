@@ -369,6 +369,7 @@ describe("checking a shared link", () => {
     expect(linkHasUnknownParts(manifest, "?eye=0")).toBe(false);
     expect(linkHasUnknownParts(manifest, "?wear=11.60&from=creator%3Apeter_1")).toBe(false);
     expect(linkHasUnknownParts(manifest, "?from=set%3Asweet-dreams")).toBe(false);
+    expect(linkHasUnknownParts(manifest, "?wear=11.60&from=anything-at-all")).toBe(false);
   });
 
   it("notices pieces, colors and poses the studio does not know", () => {
@@ -376,6 +377,7 @@ describe("checking a shared link", () => {
     expect(linkHasUnknownParts(manifest, "?wear=abc")).toBe(true);
     expect(linkHasUnknownParts(manifest, "?skin=nope")).toBe(true);
     expect(linkHasUnknownParts(manifest, "?pose=Not%20A%20Pose")).toBe(true);
+    expect(linkHasUnknownParts(manifest, "?wear=99999999&from=creator%3Apeter_1")).toBe(true);
   });
 });
 
