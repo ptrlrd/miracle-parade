@@ -19,7 +19,6 @@ SECTIONS = frozenset(
     {
         "neighbors",
         "gallery",
-        "omnidex",
         "furniture",
         "clothing",
         "recipes",
@@ -38,7 +37,6 @@ SECTIONS = frozenset(
         "data",
         "tools",
         "calendar",
-        "event-center",
         "dailies",
         "changelog",
         "about",

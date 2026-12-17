@@ -171,7 +171,7 @@
     "home": "Inicio",
     "neighbors": "Vecinos",
     "npcs": "PNJ",
-    "omnidex": "Omnidex",
+    "gallery": "Omnidex",
     "furniture": "Muebles",
     "furniture-sets": "Conjuntos de muebles",
     "clothing": "Ropa",
@@ -204,7 +204,7 @@
       "community": "Comunidad"
     },
     "tab": {
-      "omnidex": "Omnidex"
+      "gallery": "Omnidex"
     }
   },
   "kinds": {
@@ -578,7 +578,7 @@
       "furniture-sets": "todas las piezas de un conjunto",
       "outfit-sets": "todas las prendas de un conjunto",
       "images": "Emojis, stickers y todos los iconos",
-      "omnidex": "peces, insectos, cultivos, platos"
+      "gallery": "peces, insectos, cultivos, platos"
     },
     "neighborsAll": "Los {count} vecinos",
     "npcsAll": "Los {count} PNJ",
@@ -675,7 +675,7 @@
         "intro": "Los anfitriones y tenderos del Bazar galáctico y los personajes de las historias de vecinos: quiénes son y dónde encontrarlos.",
         "searchPlaceholder": "Buscar PNJ"
       },
-      "omnidex": {
+      "gallery": {
         "noun": "entradas"
       },
       "furniture": {
@@ -1199,7 +1199,7 @@
       "descriptionField": "Resumen",
       "descriptionHelp": "Una o dos frases sobre lo que trata la guía. Se muestra en las listas y en los resultados de búsqueda.",
       "notesField": "Texto",
-      "notesHelp": "Se escribe en Markdown: empieza una línea con ## para un título de sección, con - para un elemento de lista, usa **negrita**, y [palabras](/omnidex/some-entry) para enlazar a una página de la wiki. Las secciones forman el índice.",
+      "notesHelp": "Se escribe en Markdown: empieza una línea con ## para un título de sección, con - para un elemento de lista, usa **negrita**, y [palabras](/gallery/some-entry) para enlazar a una página de la wiki. Las secciones forman el índice.",
       "detailsTitle": "Detalles",
       "preview": "Vista previa",
       "sent": "Tu guía se envió a revisión. Aparecerá en el sitio cuando un editor la apruebe.",
@@ -3666,7 +3666,7 @@
     "guides": "guías, consejos, trucos, principiantes",
     "images": "imágenes, iconos, ilustraciones, fondos de pantalla",
     "starsea-call": "gacha, banners, tiradas, probabilidades",
-    "omnidex": "colección, enciclopedia, peces, insectos, criaturas",
+    "gallery": "colección, enciclopedia, peces, insectos, criaturas",
     "neighbors": "habitantes, personajes, cumpleaños",
     "shops": "tiendas, comprar, comerciantes",
     "currencies": "dinero, monedas, divisa, moneda premium",

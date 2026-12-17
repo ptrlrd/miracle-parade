@@ -7,7 +7,7 @@ Pages are available in 15 languages. English is at the paths below; other langua
 ## Wiki
 
 - [Neighbors](https://miracleparade.com/neighbors): every neighbor with birthday, loved and liked gifts, how to meet them, routine and bond rewards
-- [Omnidex](https://miracleparade.com/omnidex): fish, animals, bugs, crops, flowers and cooked dishes with rarity, sell prices by catch size, where and when they appear, and what they count as in cooking
+- [Omnidex](https://miracleparade.com/gallery): fish, animals, bugs, crops, flowers and cooked dishes with rarity, sell prices by catch size, where and when they appear, and what they count as in cooking
 - [Recipes](https://miracleparade.com/recipes): dishes and crafting recipes with ingredients and the creatures that fit each slot
 - [Furniture](https://miracleparade.com/furniture): furniture, sets and sizes
 - [Clothing](https://miracleparade.com/clothing): tops, hats, shoes and outfit sets
@@ -34,9 +34,9 @@ Pages are available in 15 languages. English is at the paths below; other langua
 ## Tools
 
 - [Market](https://miracleparade.com/market): crop prices and shop stock that players post each day
-- [Event Center](https://miracleparade.com/event-center): the event calendar with what is on now and what is coming up
-- [My Look](https://miracleparade.com/tools/my-look): dress a 3D character in any clothing and share the look
-- [Yoohoo](https://miracleparade.com/tools/yoohoo): friend codes players share to find each other
+- [Event Center](https://miracleparade.com/calendar): the event calendar with what is on now and what is coming up
+- [My Look](https://miracleparade.com/tools/outfit-studio): dress a 3D character in any clothing and share the look
+- [Yoohoo](https://miracleparade.com/tools/friend-board): friend codes players share to find each other
 - [Tools](https://miracleparade.com/tools): the full list of tools
 - [Profit calculator](https://miracleparade.com/tools/profit-calculator): compare sell prices
 - [Trading board](https://miracleparade.com/tools/trade-board): player listings of items wanted and offered

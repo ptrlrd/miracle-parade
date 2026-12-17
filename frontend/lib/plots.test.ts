@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { parsePlots } from "./plots";
 
-const TOMATO = "T /omnidex/tomato 30220_tomato.webp Tomato";
-const MELON = "M /omnidex/melon 120008_melon.webp Melon";
+const TOMATO = "T /gallery/tomato 30220_tomato.webp Tomato";
+const MELON = "M /gallery/melon 120008_melon.webp Melon";
 
 describe("parsePlots", () => {
   it("reads the kinds, then one row of plots per line", () => {
@@ -19,14 +19,14 @@ describe("parsePlots", () => {
 
   it("keeps labels with spaces", () => {
     const plots = parsePlots(
-      "P /omnidex/plump-tomato 30222_plump.webp Plump Tomato\n---\nP",
+      "P /gallery/plump-tomato 30222_plump.webp Plump Tomato\n---\nP",
     );
     expect(plots?.kinds[0].label).toBe("Plump Tomato");
   });
 
   it("refuses icons and links that leave the site", () => {
     expect(
-      parsePlots("T /omnidex/tomato https://example.com/a.webp Tomato\n---\nT"),
+      parsePlots("T /gallery/tomato https://example.com/a.webp Tomato\n---\nT"),
     ).toBeNull();
     expect(
       parsePlots("T //example.com 30220_tomato.webp Tomato\n---\nT"),

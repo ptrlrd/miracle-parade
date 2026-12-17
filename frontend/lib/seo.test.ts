@@ -39,8 +39,8 @@ describe("fitTitle", () => {
 
 describe("language alternates", () => {
   it("keeps a canonical and lists language alternates only for indexed locales", () => {
-    const alternates = alternatesFor("/omnidex/starlit-koi", "kor")!;
-    expect(alternates.canonical).toBe("/kor/omnidex/starlit-koi");
+    const alternates = alternatesFor("/gallery/starlit-koi", "kor")!;
+    expect(alternates.canonical).toBe("/kor/gallery/starlit-koi");
     const languages = (alternates.languages ?? {}) as Record<string, string>;
     expect(Object.keys(languages)).toHaveLength(INDEXED_LOCALES.length > 1 ? INDEXED_LOCALES.length + 1 : 0);
     expect(languages["zh-Hans"]).toBeUndefined();

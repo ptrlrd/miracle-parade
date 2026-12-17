@@ -171,7 +171,7 @@
     "home": "Início",
     "neighbors": "Vizinhos",
     "npcs": "NPCs",
-    "omnidex": "Omnidex",
+    "gallery": "Omnidex",
     "furniture": "Móveis",
     "furniture-sets": "Conjuntos de móveis",
     "clothing": "Roupas",
@@ -204,7 +204,7 @@
       "community": "Comunidade"
     },
     "tab": {
-      "omnidex": "Omnidex"
+      "gallery": "Omnidex"
     }
   },
   "kinds": {
@@ -578,7 +578,7 @@
       "furniture-sets": "todas as peças de um conjunto",
       "outfit-sets": "todas as peças de um visual",
       "images": "Emojis, figurinhas, todos os ícones",
-      "omnidex": "peixes, insetos, plantações, pratos"
+      "gallery": "peixes, insetos, plantações, pratos"
     },
     "neighborsAll": "Todos os {count} vizinhos",
     "npcsAll": "Todos os {count} NPCs",
@@ -675,7 +675,7 @@
         "intro": "Os anfitriões e lojistas do Bazar Galáctico e os personagens das histórias dos vizinhos: quem são e onde encontrá-los.",
         "searchPlaceholder": "Buscar NPCs"
       },
-      "omnidex": {
+      "gallery": {
         "noun": "entradas"
       },
       "furniture": {
@@ -1199,7 +1199,7 @@
       "descriptionField": "Resumo",
       "descriptionHelp": "Uma ou duas frases sobre o que o guia aborda. Aparece em listas e nos resultados de busca.",
       "notesField": "Texto",
-      "notesHelp": "Escrito em Markdown: comece uma linha com ## para um título de seção, - para um item de lista, use **negrito** e [palavras](/omnidex/some-entry) para criar um link para uma página da wiki. As seções formam o sumário.",
+      "notesHelp": "Escrito em Markdown: comece uma linha com ## para um título de seção, - para um item de lista, use **negrito** e [palavras](/gallery/some-entry) para criar um link para uma página da wiki. As seções formam o sumário.",
       "detailsTitle": "Detalhes",
       "preview": "Prévia",
       "sent": "Seu guia foi enviado para revisão. Ele aparece no site assim que um editor aprovar.",
@@ -3666,7 +3666,7 @@
     "guides": "guias, dicas, truques, iniciantes",
     "images": "imagens, ícones, ilustrações, papéis de parede",
     "starsea-call": "gacha, banners, giros, taxas",
-    "omnidex": "coleção, enciclopédia, peixes, insetos, criaturas",
+    "gallery": "coleção, enciclopédia, peixes, insetos, criaturas",
     "neighbors": "moradores, personagens, aniversários",
     "shops": "lojas, comprar, comerciantes",
     "currencies": "dinheiro, moedas, moeda premium",

@@ -1,9 +1,4 @@
 export const MOVED_ROUTES: readonly (readonly [from: string, to: string])[] = [
-  ["/tools/outfit-studio", "/tools/my-look"],
-  ["/tools/friend-board", "/tools/yoohoo"],
-  ["/calendar", "/event-center"],
-  ["/tools/events", "/event-center"],
-  ["/gallery", "/omnidex"],
   ["/tools/market-board", "/market"],
   ["/blueprints", "/minicorner"],
 ];

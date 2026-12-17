@@ -124,9 +124,9 @@ def groups_of(payloads: list[dict[str, Any]]) -> list[Group]:
         if kind == "critter":
             for key, category in CATEGORY_GROUPS.items():
                 if payload.get("category") == category:
-                    add(key, f"/omnidex?type={category}", GROUP_NAMES[key], payload)
+                    add(key, f"/gallery?type={category}", GROUP_NAMES[key], payload)
         if kind in ("crop", "forage"):
-            found[kind].path = f"/omnidex?type={kind}"
+            found[kind].path = f"/gallery?type={kind}"
         if kind == "recipe" and _is_dish(payload):
             add("dish", "/recipes", GROUP_NAMES["dish"], payload)
         if kind in INGREDIENT_KINDS:
@@ -138,7 +138,7 @@ def groups_of(payloads: list[dict[str, Any]]) -> list[Group]:
             for key, name in classes:
                 if isinstance(key, str) and isinstance(name, dict) and name:
                     names = {locale: [text] for locale, text in name.items() if text}
-                    add(f"class:{key}", f"/omnidex?class={key}", names, payload)
+                    add(f"class:{key}", f"/gallery?class={key}", names, payload)
     return list(found.values())
 
 

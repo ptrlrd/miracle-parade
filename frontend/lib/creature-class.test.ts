@@ -25,7 +25,7 @@ describe("the ingredient class of a creature", () => {
   });
 
   it("links to the gallery filtered on the class", () => {
-    expect(classHref("sea-urchin")).toBe("/omnidex?class=sea-urchin");
+    expect(classHref("sea-urchin")).toBe("/gallery?class=sea-urchin");
   });
 
   it("groups creatures by class in the order they arrive", () => {

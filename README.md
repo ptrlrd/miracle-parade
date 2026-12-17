@@ -75,11 +75,11 @@ miracle-parade/
 |---|---|---|
 | Home | `/` | Search, counts, today's planner, recent changes, next birthday |
 | Neighbors | `/neighbors`, `/neighbors/[slug]` | Birthdays, roles, loved gifts |
-| Omnidex | `/omnidex`, `/omnidex/[slug]` | Fish, insects, shore life, crops, materials and cooked dishes (dishes link to `/recipes/[slug]`), filterable by planet |
+| Omnidex | `/gallery`, `/gallery/[slug]` | Fish, insects, shore life, crops, materials and cooked dishes (dishes link to `/recipes/[slug]`), filterable by planet |
 | Furniture | `/furniture`, `/furniture/[slug]` | Categories, size, shop and sell prices, how it is made |
 | Recipes | `/recipes`, `/recipes/[slug]` | Crafting recipes with materials, and dishes with ingredients |
 | Starsea | `/starsea`, `/starsea/[slug]` | The planets, and "this is my planet" |
-| Event Center | `/event-center` | Birthdays by month, season dates, seasonal creatures, crop market |
+| Event Center | `/calendar` | Birthdays by month, season dates, seasonal creatures, crop market |
 | News | `/news`, `/news/[id]` | Every official announcement, one page each |
 | Life Guide | `/guides`, `/guides/[slug]` | Community-written guides, by category |
 | Changelog | `/changelog` | What changed on the wiki |

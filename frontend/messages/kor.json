@@ -171,7 +171,7 @@
     "home": "홈",
     "neighbors": "이웃",
     "npcs": "NPC",
-    "omnidex": "Omnidex",
+    "gallery": "Omnidex",
     "furniture": "가구",
     "furniture-sets": "가구 세트",
     "clothing": "의상",
@@ -204,7 +204,7 @@
       "community": "커뮤니티"
     },
     "tab": {
-      "omnidex": "Omnidex"
+      "gallery": "Omnidex"
     }
   },
   "kinds": {
@@ -578,7 +578,7 @@
       "furniture-sets": "세트의 모든 가구",
       "outfit-sets": "세트의 모든 의상",
       "images": "이모지, 스티커, 모든 아이콘",
-      "omnidex": "물고기, 곤충, 작물, 요리"
+      "gallery": "물고기, 곤충, 작물, 요리"
     },
     "neighborsAll": "이웃 {count}명 모두 보기",
     "npcsAll": "NPC {count}명 모두",
@@ -675,7 +675,7 @@
         "intro": "은하 바자회의 진행자와 상인, 이웃 스토리에서 만나는 캐릭터들: 어떤 인물인지, 어디서 만날 수 있는지 정리했어요.",
         "searchPlaceholder": "NPC 검색"
       },
-      "omnidex": {
+      "gallery": {
         "noun": "항목"
       },
       "furniture": {
@@ -1199,7 +1199,7 @@
       "descriptionField": "요약",
       "descriptionHelp": "가이드가 다루는 내용을 한두 문장으로 적어 주세요. 목록과 검색 결과에 표시됩니다.",
       "notesField": "본문",
-      "notesHelp": "Markdown으로 작성합니다: 줄을 ##로 시작하면 섹션 제목, -로 시작하면 목록 항목이 되고, **굵게** 표시할 수 있으며, [단어](/omnidex/some-entry)로 위키 페이지에 링크할 수 있습니다. 섹션은 목차가 됩니다.",
+      "notesHelp": "Markdown으로 작성합니다: 줄을 ##로 시작하면 섹션 제목, -로 시작하면 목록 항목이 되고, **굵게** 표시할 수 있으며, [단어](/gallery/some-entry)로 위키 페이지에 링크할 수 있습니다. 섹션은 목차가 됩니다.",
       "detailsTitle": "상세 정보",
       "preview": "미리보기",
       "sent": "가이드를 검토 요청했습니다. 편집자가 승인하면 사이트에 표시됩니다.",
@@ -3666,7 +3666,7 @@
     "guides": "가이드, 공략, 팁, 초보자",
     "images": "이미지, 사진, 아이콘, 일러스트, 배경화면",
     "starsea-call": "가챠, 뽑기, 배너, 확률",
-    "omnidex": "도감, 컬렉션, 물고기, 곤충, 생물",
+    "gallery": "도감, 컬렉션, 물고기, 곤충, 생물",
     "neighbors": "주민, 캐릭터, 생일",
     "shops": "상점, 구매, 상인",
     "currencies": "돈, 코인, 재화, 유료 재화",

@@ -26,9 +26,9 @@ export interface PreparedEntry {
 
 const SECTION: Record<string, string> = {
   neighbor: "neighbors",
-  critter: "omnidex",
-  crop: "omnidex",
-  forage: "omnidex",
+  critter: "gallery",
+  crop: "gallery",
+  forage: "gallery",
   furniture: "furniture",
   clothing: "clothing",
   recipe: "recipes",

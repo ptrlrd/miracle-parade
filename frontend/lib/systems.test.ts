@@ -132,10 +132,10 @@ describe("system lookups", () => {
 
 describe("section links", () => {
   it("labels a section with its own title and the icon of its navigation entry", () => {
-    expect(sectionLink("/omnidex")).toEqual({
-      href: "/omnidex",
-      icon: "omnidex",
-      titleKey: "nav.omnidex",
+    expect(sectionLink("/gallery")).toEqual({
+      href: "/gallery",
+      icon: "gallery",
+      titleKey: "nav.gallery",
     });
     expect(sectionLink("/islets")).toMatchObject({ icon: "islets", titleKey: "nav.islets" });
     expect(sectionLink("/currencies")).toMatchObject({ icon: "currencies", titleKey: "nav.currencies" });
@@ -143,8 +143,8 @@ describe("section links", () => {
       icon: "outfit-sets",
       titleKey: "nav.outfit-sets",
     });
-    expect(sectionLink("/event-center")).toEqual({
-      href: "/event-center",
+    expect(sectionLink("/calendar")).toEqual({
+      href: "/calendar",
       icon: "calendar",
       titleKey: "nav.calendar",
     });

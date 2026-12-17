@@ -17,8 +17,6 @@ def pulse(client, **body):
         ("/tools/starsea-call-tracker", "/tools/starsea-call-tracker"),
         ("/furniture-sets/moonlit-room", "/furniture-sets/moonlit-room"),
         ("/outfit-sets/stage-night", "/outfit-sets/stage-night"),
-        ("/omnidex/starlit-koi", "/omnidex/starlit-koi"),
-        ("/event-center", "/event-center"),
         ("/items/tin-shovel", "/items/tin-shovel"),
         ("/islets/ember-reef", "/islets/ember-reef"),
         ("/wiki", "/wiki"),

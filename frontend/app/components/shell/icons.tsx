@@ -32,7 +32,7 @@ const PATHS: Record<IconName, ReactNode> = {
       <path d="M14.5 3.5h6v4.2h-3.2L15.5 9.5V7.7h-1z" />
     </>
   ),
-  omnidex: (
+  gallery: (
     <>
       <rect x="3.5" y="3.5" width="7" height="7" rx="2" />
       <rect x="13.5" y="3.5" width="7" height="7" rx="2" />

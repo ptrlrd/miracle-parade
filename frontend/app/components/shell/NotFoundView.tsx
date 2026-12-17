@@ -8,7 +8,7 @@ import { Link } from "@/i18n/navigation";
 const WAYS_OUT = [
   { href: "/guides", key: "nav.guides" },
   { href: "/guides/redeem-codes", key: "shell.footerCodes" },
-  { href: "/event-center", key: "nav.calendar" },
+  { href: "/calendar", key: "nav.calendar" },
   { href: "/data", key: "nav.data" },
 ] as const;
 

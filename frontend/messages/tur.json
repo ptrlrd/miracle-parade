@@ -171,7 +171,7 @@
     "home": "Ana sayfa",
     "neighbors": "Komşular",
     "npcs": "NPC'ler",
-    "omnidex": "Omnidex",
+    "gallery": "Omnidex",
     "furniture": "Mobilya",
     "furniture-sets": "Mobilya setleri",
     "clothing": "Giysi",
@@ -204,7 +204,7 @@
       "community": "Topluluk"
     },
     "tab": {
-      "omnidex": "Omnidex"
+      "gallery": "Omnidex"
     }
   },
   "kinds": {
@@ -578,7 +578,7 @@
       "furniture-sets": "bir setin tüm parçaları",
       "outfit-sets": "bir kombinin tüm parçaları",
       "images": "Emojiler, çıkartmalar, tüm simgeler",
-      "omnidex": "balıklar, böcekler, mahsuller, yemekler"
+      "gallery": "balıklar, böcekler, mahsuller, yemekler"
     },
     "neighborsAll": "{count} komşunun tümü",
     "npcsAll": "{count} NPC'nin tümü",
@@ -675,7 +675,7 @@
         "intro": "Galaktik Pazar'ın sunucuları, satıcıları ve komşu hikâyelerinde tanıştığın karakterler: kim olduklarını ve nerede bulunduklarını gör.",
         "searchPlaceholder": "NPC ara"
       },
-      "omnidex": {
+      "gallery": {
         "noun": "kayıt"
       },
       "furniture": {
@@ -1199,7 +1199,7 @@
       "descriptionField": "Özet",
       "descriptionHelp": "Rehberin neyi ele aldığına dair bir iki cümle. Listelerde ve arama sonuçlarında gösterilir.",
       "notesField": "Metin",
-      "notesHelp": "Markdown ile yazılır: bölüm başlığı için satıra ## ile, liste öğesi için - ile başla, **kalın** kullan ve bir viki sayfasına bağlantı vermek için [sözcükler](/omnidex/some-entry) yaz. Bölümler içindekiler tablosunu oluşturur.",
+      "notesHelp": "Markdown ile yazılır: bölüm başlığı için satıra ## ile, liste öğesi için - ile başla, **kalın** kullan ve bir viki sayfasına bağlantı vermek için [sözcükler](/gallery/some-entry) yaz. Bölümler içindekiler tablosunu oluşturur.",
       "detailsTitle": "Ayrıntılar",
       "preview": "Önizleme",
       "sent": "Rehberin incelemeye gönderildi. Bir editör onayladığında sitede görünür.",
@@ -3666,7 +3666,7 @@
     "guides": "rehberler, ipuçları, yeni başlayanlar",
     "images": "görseller, resimler, simgeler, duvar kâğıtları",
     "starsea-call": "gacha, bannerlar, çekilişler, oranlar",
-    "omnidex": "koleksiyon, ansiklopedi, balıklar, böcekler, canlılar",
+    "gallery": "koleksiyon, ansiklopedi, balıklar, böcekler, canlılar",
     "neighbors": "sakinler, karakterler, doğum günleri",
     "shops": "dükkânlar, satın al, tüccarlar",
     "currencies": "para, jeton, para birimi, premium para",

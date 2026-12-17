@@ -4,7 +4,7 @@ import { detailPaths } from "@/lib/sitemap";
 
 describe("index policy", () => {
   it("keeps directories and well-performing articles in the index", () => {
-    for (const path of ["/", "/clothing", "/items", "/news", "/recipes/mount-veggie-mash", "/furniture/simple-brazier-stand", "/guides/home-rating", "/omnidex/baobab-tree"]) {
+    for (const path of ["/", "/clothing", "/items", "/news", "/recipes/mount-veggie-mash", "/furniture/simple-brazier-stand", "/guides/home-rating", "/gallery/baobab-tree"]) {
       expect(isIndexedPath(path)).toBe(true);
       expect(robotsFor(path)).toBeUndefined();
     }

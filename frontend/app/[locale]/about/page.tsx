@@ -11,11 +11,11 @@ import { SITE_URL } from "@/lib/site";
 const REPOSITORY = "https://github.com/ptrlrd/miracle-parade";
 
 const INSIDE = [
-  { key: "entries", href: "/omnidex" },
+  { key: "entries", href: "/gallery" },
   { key: "data", href: "/data" },
   { key: "guides", href: "/guides" },
   { key: "dailies", href: "/dailies" },
-  { key: "calendar", href: "/event-center" },
+  { key: "calendar", href: "/calendar" },
   { key: "news", href: "/news" },
 ] as const;
 const HONEST = ["numbers", "tips", "edits", "changes"] as const;

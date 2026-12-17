@@ -11,9 +11,9 @@ def production(monkeypatch):
 
 
 def test_page_urls_leave_the_default_locale_unprefixed():
-    assert page_urls("https://example.com/", ["eng", "jpn"], ["/omnidex/starlit-koi"]) == [
-        "https://example.com/omnidex/starlit-koi",
-        "https://example.com/jpn/omnidex/starlit-koi",
+    assert page_urls("https://example.com/", ["eng", "jpn"], ["/gallery/starlit-koi"]) == [
+        "https://example.com/gallery/starlit-koi",
+        "https://example.com/jpn/gallery/starlit-koi",
     ]
 
 
@@ -37,8 +37,8 @@ def test_public_pages_are_sent_once_and_again_only_when_they_change(db, seeded, 
     assert first["submitted"] == len(urls) > 0
     assert sent[0]["host"] == "miracleparade.com"
     assert sent[0]["keyLocation"] == f"https://miracleparade.com/{sent[0]['key']}.txt"
-    assert "https://miracleparade.com/omnidex/starlit-koi" in urls
-    assert "https://miracleparade.com/jpn/omnidex/starlit-koi" in urls
+    assert "https://miracleparade.com/gallery/starlit-koi" in urls
+    assert "https://miracleparade.com/jpn/gallery/starlit-koi" in urls
     assert not any("hidden-moon" in url or "void-ray" in url for url in urls)
 
     assert submit_changes(db, send) == {"submitted": 0}
@@ -49,8 +49,8 @@ def test_public_pages_are_sent_once_and_again_only_when_they_change(db, seeded, 
     db.commit()
     assert submit_changes(db, send)["submitted"] == 2
     assert sent[1]["urlList"] == [
-        "https://miracleparade.com/omnidex/starlit-koi",
-        "https://miracleparade.com/jpn/omnidex/starlit-koi",
+        "https://miracleparade.com/gallery/starlit-koi",
+        "https://miracleparade.com/jpn/gallery/starlit-koi",
     ]
 
 

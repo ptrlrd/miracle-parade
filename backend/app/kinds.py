@@ -142,7 +142,7 @@ def slugify(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", ascii_name.lower()).strip("-")
 
 
-SITE_SEGMENT = {"gallery": "omnidex"}
+SITE_SEGMENT: dict[str, str] = {}
 
 
 def site_section(kind: str) -> str:

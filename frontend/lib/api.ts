@@ -6,7 +6,6 @@ import {
   backendGetFresh,
   backendUrl,
   getSlugIndex,
-  slugIndexBySegment,
   query as buildQuery,
   type SlugIndex,
 } from "@/lib/backend";
@@ -214,10 +213,10 @@ export type SectionCounts = Partial<Record<RouteSegment, number>>;
 
 export async function sectionCounts(): Promise<SectionCounts> {
   if (remote()) {
-    const index = slugIndexBySegment(await backendGetShared<SlugIndex>("/api/slugs"));
+    const index = await backendGetShared<SlugIndex>("/api/slugs");
     return Object.fromEntries(
       ROUTE_SEGMENTS.flatMap((segment) => {
-        const slugs = index.slugs[segment];
+        const slugs = index?.slugs?.[segment];
         return Array.isArray(slugs) ? [[segment, slugs.length]] : [];
       }),
     );

@@ -43,7 +43,7 @@ export default async function CodeBoardPage() {
             </Link>
           </p>
           <p className="mt-1 text-small">
-            <Link href="/tools/yoohoo" className="link">
+            <Link href="/tools/friend-board" className="link">
               {t("codeBoard.toFriends")}
             </Link>
           </p>

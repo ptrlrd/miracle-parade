@@ -83,7 +83,7 @@ def test_misspelled_words_reach_longer_titles():
     assert "meteorite" in retrieval._near(corpus, "metior")
     assert "tika" in retrieval._near(corpus, "tikka")
     top = retrieval.search(corpus, "how do i get metior ores")[0][0]
-    assert top.path == "/omnidex/meteorite-ore"
+    assert top.path == "/gallery/meteorite-ore"
 
 
 def test_a_phrase_from_the_question_lifts_the_row_that_holds_it():
@@ -128,6 +128,6 @@ def test_neighbors_name_the_islet_where_you_meet_them():
 
 def test_renamed_tools_answer_to_their_old_local_names():
     aliases = {tool["path"]: tool["aliases"] for tool in retrieval.TOOLS}
-    assert "カレンダー" in aliases["/event-center"]
-    assert "穿搭工坊" in aliases["/tools/my-look"]
-    assert "Friend board" in aliases["/tools/yoohoo"]
+    assert "カレンダー" in aliases["/calendar"]
+    assert "穿搭工坊" in aliases["/tools/outfit-studio"]
+    assert "Friend board" in aliases["/tools/friend-board"]

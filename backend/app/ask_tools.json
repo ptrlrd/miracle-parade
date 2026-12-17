@@ -322,7 +322,7 @@
     "aliases": []
   },
   {
-    "path": "/event-center",
+    "path": "/calendar",
     "title": {
       "chs": "Event Center",
       "cht": "Event Center",
@@ -375,7 +375,7 @@
     ]
   },
   {
-    "path": "/tools/yoohoo",
+    "path": "/tools/friend-board",
     "title": {
       "chs": "Yoohoo",
       "cht": "Yoohoo",
@@ -863,7 +863,7 @@
     "aliases": []
   },
   {
-    "path": "/tools/my-look",
+    "path": "/tools/outfit-studio",
     "title": {
       "chs": "My Look",
       "cht": "My Look",

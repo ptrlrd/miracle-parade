@@ -171,7 +171,7 @@
     "home": "首页",
     "neighbors": "友邻",
     "npcs": "NPC",
-    "omnidex": "Omnidex",
+    "gallery": "Omnidex",
     "furniture": "家具",
     "furniture-sets": "家具套组",
     "clothing": "服饰",
@@ -204,7 +204,7 @@
       "community": "社区"
     },
     "tab": {
-      "omnidex": "Omnidex"
+      "gallery": "Omnidex"
     }
   },
   "kinds": {
@@ -578,7 +578,7 @@
       "furniture-sets": "套组里的每一件家具",
       "outfit-sets": "套装里的每一件服饰",
       "images": "表情、贴纸和所有图标",
-      "omnidex": "鱼、昆虫、作物、料理"
+      "gallery": "鱼、昆虫、作物、料理"
     },
     "neighborsAll": "全部 {count} 位友邻",
     "npcsAll": "全部 {count} 位NPC",
@@ -675,7 +675,7 @@
         "intro": "银河集市的主持人、店主，以及在友邻故事中遇到的角色：他们是谁、在哪里能找到他们。",
         "searchPlaceholder": "搜索NPC"
       },
-      "omnidex": {
+      "gallery": {
         "noun": "个条目"
       },
       "furniture": {
@@ -1199,7 +1199,7 @@
       "descriptionField": "摘要",
       "descriptionHelp": "用一两句话说明攻略的内容。会显示在列表和搜索结果中。",
       "notesField": "正文",
-      "notesHelp": "使用 Markdown 书写：以 ## 开头的一行是小节标题，以 - 开头是列表项，用 **粗体** 表示加粗，用 [文字](/omnidex/some-entry) 链接到百科页面。各小节会组成目录。",
+      "notesHelp": "使用 Markdown 书写：以 ## 开头的一行是小节标题，以 - 开头是列表项，用 **粗体** 表示加粗，用 [文字](/gallery/some-entry) 链接到百科页面。各小节会组成目录。",
       "detailsTitle": "详情",
       "preview": "预览",
       "sent": "你的攻略已提交审核。编辑通过后就会显示在站点上。",
@@ -3666,7 +3666,7 @@
     "guides": "攻略, 指南, 技巧, 新手",
     "images": "图片, 图标, 插画, 壁纸",
     "starsea-call": "抽卡, 卡池, 祈愿, 概率",
-    "omnidex": "图鉴, 收藏, 鱼, 虫子, 生物",
+    "gallery": "图鉴, 收藏, 鱼, 虫子, 生物",
     "neighbors": "居民, 角色, 生日",
     "shops": "商店, 购买, 商人",
     "currencies": "货币, 金币, 付费货币",

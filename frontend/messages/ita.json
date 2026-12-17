@@ -171,7 +171,7 @@
     "home": "Home",
     "neighbors": "Vicini",
     "npcs": "PNG",
-    "omnidex": "Omnidex",
+    "gallery": "Omnidex",
     "furniture": "Arredamento",
     "furniture-sets": "Set arredamento",
     "clothing": "Abbigliamento",
@@ -204,7 +204,7 @@
       "community": "Community"
     },
     "tab": {
-      "omnidex": "Omnidex"
+      "gallery": "Omnidex"
     }
   },
   "kinds": {
@@ -578,7 +578,7 @@
       "furniture-sets": "tutti i pezzi di un set",
       "outfit-sets": "tutti i pezzi di un completo",
       "images": "Emoji, sticker, tutte le icone",
-      "omnidex": "pesci, insetti, colture, piatti"
+      "gallery": "pesci, insetti, colture, piatti"
     },
     "neighborsAll": "Tutti i {count} vicini",
     "npcsAll": "Tutti i {count} PNG",
@@ -675,7 +675,7 @@
         "intro": "I presentatori e i venditori del Bazar galattico e i personaggi delle storie dei vicini: chi sono e dove trovarli.",
         "searchPlaceholder": "Cerca PNG"
       },
-      "omnidex": {
+      "gallery": {
         "noun": "voci"
       },
       "furniture": {
@@ -1199,7 +1199,7 @@
       "descriptionField": "Riassunto",
       "descriptionHelp": "Una o due frasi su ciò che tratta la guida. Appare negli elenchi e nei risultati di ricerca.",
       "notesField": "Testo",
-      "notesHelp": "Si scrive in Markdown: inizia una riga con ## per il titolo di una sezione, con - per una voce di elenco, usa **grassetto**, e [parole](/omnidex/some-entry) per un link a una pagina della wiki. Le sezioni formano l'indice.",
+      "notesHelp": "Si scrive in Markdown: inizia una riga con ## per il titolo di una sezione, con - per una voce di elenco, usa **grassetto**, e [parole](/gallery/some-entry) per un link a una pagina della wiki. Le sezioni formano l'indice.",
       "detailsTitle": "Dettagli",
       "preview": "Anteprima",
       "sent": "La tua guida è stata inviata per la revisione. Apparirà sul sito quando un editor l'avrà approvata.",
@@ -3666,7 +3666,7 @@
     "guides": "guide, consigli, trucchi, principianti",
     "images": "immagini, icone, illustrazioni, sfondi",
     "starsea-call": "gacha, banner, evocazioni, probabilità",
-    "omnidex": "collezione, enciclopedia, pesci, insetti, creature",
+    "gallery": "collezione, enciclopedia, pesci, insetti, creature",
     "neighbors": "abitanti, personaggi, compleanni",
     "shops": "negozi, comprare, mercanti",
     "currencies": "soldi, monete, valuta, valuta premium",

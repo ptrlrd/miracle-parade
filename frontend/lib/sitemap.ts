@@ -1,5 +1,5 @@
 import { isLocale, type Locale } from "@/i18n/locales";
-import { backendGetShared, backendUrl, slugIndexBySegment, type SlugIndex } from "@/lib/backend";
+import { backendGetShared, backendUrl, type SlugIndex } from "@/lib/backend";
 import { COMMUNITY_ROOT, communitySectionHref, sectionSlugsIn } from "@/lib/community";
 import { INDEXED_LOCALES, isIndexedLocale, isIndexedPath } from "@/lib/index-policy";
 import { localePath } from "@/lib/seo";
@@ -12,7 +12,7 @@ export const STATIC_PATHS = [
   "/",
   "/neighbors",
   "/npcs",
-  "/omnidex",
+  "/gallery",
   "/furniture",
   "/clothing",
   "/recipes",
@@ -26,7 +26,7 @@ export const STATIC_PATHS = [
   "/outfit-sets",
   "/items",
   "/islets",
-  "/event-center",
+  "/calendar",
   "/news",
   ...systemPaths(),
   "/data",
@@ -40,12 +40,12 @@ export const STATIC_PATHS = [
   "/tools/gifts",
   "/tools/starsea-voyage",
   "/tools/neighbor-planner",
-  "/tools/my-look",
+  "/tools/outfit-studio",
   "/tools/house-planner",
   "/tools/item-finder",
   "/tools/profit-calculator",
   "/tools/crafting-calculator",
-  "/tools/yoohoo",
+  "/tools/friend-board",
   "/minicorner",
   "/minicorner/outfits",
   "/tools/code-board",
@@ -80,7 +80,7 @@ export async function sitemapPaths(): Promise<string[]> {
   const paths = [...STATIC_PATHS];
   if (!backendUrl()) return paths;
   const index = await backendGetShared<SlugIndex>("/api/slugs");
-  paths.push(...detailPaths(slugIndexBySegment(index).slugs).filter(isIndexedPath));
+  paths.push(...detailPaths(index?.slugs ?? {}).filter(isIndexedPath));
   const tables = await backendGetShared<{ key: string }[]>("/api/datasets");
   for (const table of tables ?? []) paths.push(`/data/${table.key}`);
   return paths;

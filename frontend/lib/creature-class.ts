@@ -32,7 +32,7 @@ export function typeWithClass(entity: Entity, typeLabel: string, locale: Locale)
 }
 
 export function classHref(classKey: string): string {
-  return `/omnidex?class=${encodeURIComponent(classKey)}`;
+  return `/gallery?class=${encodeURIComponent(classKey)}`;
 }
 
 export function groupByClass(entities: readonly Entity[]): ClassGroup[] {

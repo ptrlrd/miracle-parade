@@ -71,7 +71,7 @@ describe("community links", () => {
   });
 
   it("leaves every other kind on its own segment", () => {
-    expect(entityHref({ kind: "critter", slug: "starlit-koi" })).toBe("/omnidex/starlit-koi");
+    expect(entityHref({ kind: "critter", slug: "starlit-koi" })).toBe("/gallery/starlit-koi");
     expect(entityHref({ kind: "islet", slug: "ember-reef", sectionSlug: "music" })).toBe(
       "/islets/ember-reef",
     );
@@ -97,12 +97,12 @@ describe("community links", () => {
     ]);
     expect(
       detailPaths({
-        omnidex: ["starlit-koi"],
+        gallery: ["starlit-koi"],
         guides: ["あ"],
         wiki: ["music/first-song", "music/second-song", "emotes/wave"],
       }),
     ).toEqual([
-      "/omnidex/starlit-koi",
+      "/gallery/starlit-koi",
       "/guides/%E3%81%82",
       "/wiki/music",
       "/wiki/emotes",

@@ -351,10 +351,10 @@ describe("the outfit in the address", () => {
   });
 
   it("links into the studio", () => {
-    expect(studioHref([60, 70])).toBe("/tools/my-look?wear=60.70");
-    expect(studioHref([])).toBe("/tools/my-look");
+    expect(studioHref([60, 70])).toBe("/tools/outfit-studio?wear=60.70");
+    expect(studioHref([])).toBe("/tools/outfit-studio");
     expect(studioHref([60], { skin: "3", hair_color: "6", eye_color: "0" })).toBe(
-      "/tools/my-look?wear=60&skin=3&hair=6&eye=0",
+      "/tools/outfit-studio?wear=60&skin=3&hair=6&eye=0",
     );
     expect(decodeColors("?wear=60&skin=3&hair=6&eye=0")).toEqual({ skin: "3", hair_color: "6", eye_color: "0" });
     expect(decodeColors("?skin=a%20b&hair=" + "x".repeat(30))).toEqual({});
@@ -400,7 +400,7 @@ describe("checking a packed link", () => {
     expect(lookSearch(manifest, [11, 60], { skin: "2", hair_color: "0" }, { pose: "wave", full: true })).toBe(search);
     expect(lookSearch(manifest, [41, 60, 11], { skin: "2", hair_color: "0" }, { pose: "wave", full: true })).toBe(search);
     expect(lookSearch(manifest, [999])).toBe("");
-    expect(lookHref(manifest, [60])).toBe(`/tools/my-look${lookSearch(manifest, [60])}`);
+    expect(lookHref(manifest, [60])).toBe(`/tools/outfit-studio${lookSearch(manifest, [60])}`);
     expect(linkHasUnknownParts(manifest, search)).toBe(false);
     expect(studioLinkParams(manifest, search)).toEqual({
       ids: [11, 60],
@@ -450,9 +450,9 @@ describe("readLook", () => {
 
 describe("the studio address with pose and full looks", () => {
   it("adds a pose and the full flag only when asked", () => {
-    expect(studioHref([60], {}, { pose: "wave" })).toBe("/tools/my-look?wear=60&pose=wave");
-    expect(studioHref([60], {}, { pose: "Bad Pose!" })).toBe("/tools/my-look?wear=60");
-    expect(studioHref([], {}, { full: true })).toBe("/tools/my-look?full=1");
+    expect(studioHref([60], {}, { pose: "wave" })).toBe("/tools/outfit-studio?wear=60&pose=wave");
+    expect(studioHref([60], {}, { pose: "Bad Pose!" })).toBe("/tools/outfit-studio?wear=60");
+    expect(studioHref([], {}, { full: true })).toBe("/tools/outfit-studio?full=1");
   });
 
   it("decodes every parameter and drops a malformed pose", () => {

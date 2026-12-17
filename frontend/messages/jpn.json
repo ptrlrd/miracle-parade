@@ -417,7 +417,7 @@
     "tools": "ツール",
     "search": "検索",
     "language": "言語",
-    "omnidex": "Omnidex",
+    "gallery": "Omnidex",
     "starsea": "星の海",
     "currencies": "通貨",
     "islets": "スターランド",
@@ -437,7 +437,7 @@
       "community": "コミュニティ"
     },
     "tab": {
-      "omnidex": "Omnidex"
+      "gallery": "Omnidex"
     }
   },
   "common": {
@@ -655,7 +655,7 @@
       "furniture-sets": "セットの家具一覧",
       "outfit-sets": "セットの衣装一覧",
       "images": "絵文字、スタンプ、全アイコン",
-      "omnidex": "魚、虫、作物、料理"
+      "gallery": "魚、虫、作物、料理"
     },
     "neighborsAll": "ご近所さん全{count}人",
     "npcsAll": "NPC全{count}人",
@@ -744,7 +744,7 @@
         "intro": "ギャラクシーバザールの司会者や店主、ご近所さんのストーリーで出会うキャラクターたち。どんな人で、どこで会えるかをまとめています。",
         "searchPlaceholder": "NPCを検索"
       },
-      "omnidex": {
+      "gallery": {
         "noun": "図鑑"
       },
       "furniture": {
@@ -1432,7 +1432,7 @@
       "descriptionField": "概要",
       "descriptionHelp": "ガイドの内容を1〜2文で。一覧や検索結果に表示されます。",
       "notesField": "本文",
-      "notesHelp": "Markdownで書きます。行頭に ## で見出し、- でリスト項目、**太字** で強調、[文字](/omnidex/some-entry) でウィキのページへのリンクになります。見出しは目次になります。",
+      "notesHelp": "Markdownで書きます。行頭に ## で見出し、- でリスト項目、**太字** で強調、[文字](/gallery/some-entry) でウィキのページへのリンクになります。見出しは目次になります。",
       "detailsTitle": "詳細",
       "preview": "プレビュー",
       "sent": "ガイドをレビューに送りました。編集者が承認すると公開されます。",
@@ -3900,7 +3900,7 @@
     "guides": "ガイド, 攻略, コツ, 初心者",
     "images": "画像, 写真, アイコン, イラスト, 壁紙",
     "starsea-call": "ガチャ, ピックアップ, 召喚, 排出率",
-    "omnidex": "図鑑, コレクション, 魚, 虫, 生き物",
+    "gallery": "図鑑, コレクション, 魚, 虫, 生き物",
     "neighbors": "住人, キャラクター, 誕生日",
     "shops": "お店, 購入, 商人, 品ぞろえ",
     "currencies": "お金, コイン, 通貨, 課金通貨",

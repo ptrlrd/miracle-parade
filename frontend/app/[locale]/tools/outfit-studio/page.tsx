@@ -76,7 +76,7 @@ export default async function OutfitStudioPage() {
   return (
     <div className="container-page pt-5 sm:pt-8">
       <PageData
-        href="/tools/my-look"
+        href="/tools/outfit-studio"
         titleKey="studio.pageTitle"
         descriptionKey="studio.lead"
         kind="WebApplication"

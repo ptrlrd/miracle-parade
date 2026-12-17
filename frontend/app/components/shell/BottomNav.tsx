@@ -30,7 +30,7 @@ function Tabs({ pathname }: { pathname: string | null }) {
                 >
                   <SectionArt section={item.key} className="size-8 rounded-[0.5625rem]" />
                   <span className="line-clamp-1 max-w-full break-all">
-                    {item.key === "omnidex" ? t("tab.omnidex") : t(item.key)}
+                    {item.key === "gallery" ? t("tab.gallery") : t(item.key)}
                   </span>
                 </Link>
               </li>

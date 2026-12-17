@@ -3,7 +3,7 @@ import type { RouteSegment } from "@/lib/entity-links";
 export const SECTION_CLASS: Record<RouteSegment, string> = {
   neighbors: "section-neighbors",
   npcs: "section-neighbors",
-  omnidex: "section-gallery",
+  gallery: "section-gallery",
   furniture: "section-furniture",
   clothing: "section-clothing",
   recipes: "section-recipes",
@@ -17,10 +17,9 @@ export const SECTION_CLASS: Record<RouteSegment, string> = {
   islets: "section-islets",
 };
 
-export type LeafTone = RouteSegment | "gallery" | "action";
+export type LeafTone = RouteSegment | "action";
 
 export const TONE_CLASS: Record<LeafTone, string> = {
   ...SECTION_CLASS,
-  gallery: "section-gallery",
   action: "section-action",
 };

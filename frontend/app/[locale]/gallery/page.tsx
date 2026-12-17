@@ -7,7 +7,7 @@ import { listEntities } from "@/lib/api";
 import { entityHref } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
 
-export const generateMetadata = () => browseMetadata("omnidex");
+export const generateMetadata = () => browseMetadata("gallery");
 
 export default async function GalleryPage() {
   const locale = (await getLocale()) as Locale;
@@ -25,7 +25,7 @@ export default async function GalleryPage() {
           <MyPlanetNote planets={planets} />
         </Suspense>
       </div>
-      <BrowsePage segment="omnidex" />
+      <BrowsePage segment="gallery" />
     </>
   );
 }

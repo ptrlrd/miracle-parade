@@ -171,7 +171,7 @@
     "home": "Startseite",
     "neighbors": "Nachbarn",
     "npcs": "NPCs",
-    "omnidex": "Omnidex",
+    "gallery": "Omnidex",
     "furniture": "Möbel",
     "furniture-sets": "Möbelsets",
     "clothing": "Kleidung",
@@ -204,7 +204,7 @@
       "community": "Community"
     },
     "tab": {
-      "omnidex": "Omnidex"
+      "gallery": "Omnidex"
     }
   },
   "kinds": {
@@ -578,7 +578,7 @@
       "furniture-sets": "alle Teile eines Sets",
       "outfit-sets": "alle Teile eines Outfits",
       "images": "Emojis, Sticker, alle Symbole",
-      "omnidex": "Fische, Insekten, Feldfrüchte, Gerichte"
+      "gallery": "Fische, Insekten, Feldfrüchte, Gerichte"
     },
     "neighborsAll": "Alle {count} Nachbarn",
     "npcsAll": "Alle {count} NPCs",
@@ -675,7 +675,7 @@
         "intro": "Die Gastgeber und Händler des Galaktischen Basars und die Figuren aus den Nachbargeschichten: wer sie sind und wo du sie findest.",
         "searchPlaceholder": "NPCs suchen"
       },
-      "omnidex": {
+      "gallery": {
         "noun": "Einträge"
       },
       "furniture": {
@@ -1199,7 +1199,7 @@
       "descriptionField": "Zusammenfassung",
       "descriptionHelp": "Ein oder zwei Sätze dazu, worum es im Guide geht. Wird in Listen und Suchergebnissen angezeigt.",
       "notesField": "Text",
-      "notesHelp": "Geschrieben in Markdown: Beginne eine Zeile mit ## für eine Abschnittsüberschrift, mit - für einen Listenpunkt, nutze **fett** und [Wörter](/omnidex/some-entry), um auf eine Wiki-Seite zu verlinken. Aus den Abschnitten wird das Inhaltsverzeichnis.",
+      "notesHelp": "Geschrieben in Markdown: Beginne eine Zeile mit ## für eine Abschnittsüberschrift, mit - für einen Listenpunkt, nutze **fett** und [Wörter](/gallery/some-entry), um auf eine Wiki-Seite zu verlinken. Aus den Abschnitten wird das Inhaltsverzeichnis.",
       "detailsTitle": "Details",
       "preview": "Vorschau",
       "sent": "Dein Guide wurde zur Prüfung gesendet. Er erscheint auf der Seite, sobald ein Editor ihn freigibt.",
@@ -3666,7 +3666,7 @@
     "guides": "Anleitungen, Tipps, Einsteiger",
     "images": "Bilder, Icons, Artworks, Hintergründe",
     "starsea-call": "Gacha, Banner, Ziehungen, Raten",
-    "omnidex": "Sammlung, Lexikon, Fische, Insekten, Tiere",
+    "gallery": "Sammlung, Lexikon, Fische, Insekten, Tiere",
     "neighbors": "Bewohner, Figuren, Geburtstage",
     "shops": "Läden, kaufen, Händler",
     "currencies": "Geld, Münzen, Währung, Premiumwährung",

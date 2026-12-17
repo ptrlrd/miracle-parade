@@ -150,10 +150,10 @@ describe("references", () => {
   });
 
   it("builds hrefs per route section", async () => {
-    expect(await hrefForRef(ref("critter", "starlit-koi"))).toBe("/omnidex/starlit-koi");
+    expect(await hrefForRef(ref("critter", "starlit-koi"))).toBe("/gallery/starlit-koi");
     expect(await hrefForRef(ref("planetoid", "pearl-shoal"))).toBe("/starsea/pearl-shoal");
     expect(kindHref("neighbor")).toBe("/neighbors");
-    expect(kindHref("forage")).toBe("/omnidex");
+    expect(kindHref("forage")).toBe("/gallery");
   });
 });
 

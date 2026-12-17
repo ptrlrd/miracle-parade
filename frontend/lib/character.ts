@@ -91,7 +91,7 @@ export interface Outfit {
 export const OWN_COLOR = "0";
 export const EMPTY_LOOK: Look = { pieces: {} };
 export const HAIR_SLOT = "hair";
-export const STUDIO_PATH = "/tools/my-look";
+export const STUDIO_PATH = "/tools/outfit-studio";
 export const WEAR_PARAM = "wear";
 export const POSE_PARAM = "pose";
 export const FULL_PARAM = "full";

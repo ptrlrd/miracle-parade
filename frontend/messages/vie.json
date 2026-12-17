@@ -171,7 +171,7 @@
     "home": "Trang chủ",
     "neighbors": "Hàng xóm",
     "npcs": "NPC",
-    "omnidex": "Omnidex",
+    "gallery": "Omnidex",
     "furniture": "Nội thất",
     "furniture-sets": "Bộ nội thất",
     "clothing": "Trang phục",
@@ -204,7 +204,7 @@
       "community": "Cộng đồng"
     },
     "tab": {
-      "omnidex": "Omnidex"
+      "gallery": "Omnidex"
     }
   },
   "kinds": {
@@ -578,7 +578,7 @@
       "furniture-sets": "mọi món trong một bộ",
       "outfit-sets": "mọi món của một bộ đồ",
       "images": "Biểu tượng cảm xúc, nhãn dán, mọi biểu tượng",
-      "omnidex": "cá, côn trùng, cây trồng, món ăn"
+      "gallery": "cá, côn trùng, cây trồng, món ăn"
     },
     "neighborsAll": "Tất cả {count} hàng xóm",
     "npcsAll": "Tất cả {count} NPC",
@@ -675,7 +675,7 @@
         "intro": "Người dẫn chương trình, chủ quầy ở Chợ Thiên Hà và các nhân vật gặp trong câu chuyện hàng xóm: họ là ai và tìm họ ở đâu.",
         "searchPlaceholder": "Tìm NPC"
       },
-      "omnidex": {
+      "gallery": {
         "noun": "mục"
       },
       "furniture": {
@@ -1199,7 +1199,7 @@
       "descriptionField": "Tóm tắt",
       "descriptionHelp": "Một hoặc hai câu về nội dung bài hướng dẫn. Hiển thị trong danh sách và kết quả tìm kiếm.",
       "notesField": "Nội dung",
-      "notesHelp": "Viết bằng Markdown: bắt đầu dòng bằng ## để tạo tiêu đề phần, - để tạo mục danh sách, dùng **in đậm**, và [chữ](/omnidex/some-entry) để liên kết tới một trang wiki. Các phần sẽ trở thành mục lục.",
+      "notesHelp": "Viết bằng Markdown: bắt đầu dòng bằng ## để tạo tiêu đề phần, - để tạo mục danh sách, dùng **in đậm**, và [chữ](/gallery/some-entry) để liên kết tới một trang wiki. Các phần sẽ trở thành mục lục.",
       "detailsTitle": "Chi tiết",
       "preview": "Xem trước",
       "sent": "Bài hướng dẫn của bạn đã được gửi duyệt. Nó sẽ xuất hiện trên trang khi biên tập viên chấp thuận.",
@@ -3666,7 +3666,7 @@
     "guides": "hướng dẫn, mẹo, người mới",
     "images": "hình ảnh, biểu tượng, minh họa, hình nền",
     "starsea-call": "gacha, banner, quay, tỉ lệ",
-    "omnidex": "bộ sưu tập, bách khoa, cá, côn trùng, sinh vật",
+    "gallery": "bộ sưu tập, bách khoa, cá, côn trùng, sinh vật",
     "neighbors": "cư dân, nhân vật, sinh nhật",
     "shops": "cửa hàng, mua, thương nhân",
     "currencies": "tiền, xu, tiền tệ, tiền tệ cao cấp",

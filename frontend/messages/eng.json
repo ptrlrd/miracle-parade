@@ -425,7 +425,7 @@
     "home": "Home",
     "neighbors": "Neighbors",
     "npcs": "NPCs",
-    "omnidex": "Omnidex",
+    "gallery": "Omnidex",
     "furniture": "Furniture",
     "furniture-sets": "Furniture sets",
     "clothing": "Clothing",
@@ -458,7 +458,7 @@
       "community": "Community"
     },
     "tab": {
-      "omnidex": "Omnidex"
+      "gallery": "Omnidex"
     }
   },
   "kinds": {
@@ -812,7 +812,7 @@
     "tileBlurb": {
       "neighbors": "gifts, birthdays",
       "npcs": "Bazaar, stories",
-      "omnidex": "fish, bugs, crops, dishes",
+      "gallery": "fish, bugs, crops, dishes",
       "furniture": "sets, sizes",
       "clothing": "tops, hats, shoes",
       "recipes": "materials",
@@ -929,7 +929,7 @@
         "intro": "The Galactic Bazaar hosts, shopkeepers and characters you meet in neighbor stories: who they are and where to find them.",
         "searchPlaceholder": "Search NPCs"
       },
-      "omnidex": {
+      "gallery": {
         "noun": "entries",
         "intro": "Every fish, bug, animal, crop, forageable and cooked dish in the game, with the details for each.",
         "searchPlaceholder": "Search Omnidex"
@@ -1455,7 +1455,7 @@
       "descriptionField": "Summary",
       "descriptionHelp": "One or two sentences on what the guide covers. Shown in lists and in search results.",
       "notesField": "Text",
-      "notesHelp": "Written in Markdown: start a line with ## for a section heading, - for a list item, use **bold**, and [words](/omnidex/some-entry) to link to a wiki page. Sections become the table of contents.",
+      "notesHelp": "Written in Markdown: start a line with ## for a section heading, - for a list item, use **bold**, and [words](/gallery/some-entry) to link to a wiki page. Sections become the table of contents.",
       "detailsTitle": "Details",
       "preview": "Preview",
       "sent": "Your guide was sent for review. It appears on the site once an editor approves it.",
@@ -4135,7 +4135,7 @@
     "noteLabel": "Note (optional)",
     "lookLabel": "Look from My Look (optional)",
     "lookHint": "Paste the share link or code of a look from My Look. Visitors can open it in 3D.",
-    "lookPlaceholder": "https://miracleparade.com/tools/my-look?l=...",
+    "lookPlaceholder": "https://miracleparade.com/tools/outfit-studio?l=...",
     "lookNoCard": "This look has no share picture yet. Share it once from My Look to make one, or add a screenshot below.",
     "lookCardAlt": "Share picture of this look from My Look",
     "makeLook": "Make a look in My Look (opens in a new tab)",
@@ -4252,7 +4252,7 @@
     "guides": "guides, walkthrough, tips, how to, beginner, life guide",
     "images": "images, pictures, icons, art, wallpapers",
     "starsea-call": "gacha, banners, pulls, wishes, rates",
-    "omnidex": "omnidex, collection, encyclopedia, fish, bugs, critters, dishes, food, catalog, gallery, omni gallery",
+    "gallery": "omnidex, collection, encyclopedia, fish, bugs, critters, dishes, food, catalog, gallery, omni gallery",
     "neighbors": "villagers, characters, residents, birthdays",
     "shops": "stores, buy, merchants, stock",
     "currencies": "money, coins, gems, premium currency",

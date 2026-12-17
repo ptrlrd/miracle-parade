@@ -21,8 +21,8 @@ const SOON_MS = 72 * 3_600_000;
 
 const KIND_HREF: Record<ClockKind, string> = {
   banner: `/guides/${BANNER_GUIDE_SLUG}`,
-  season: "/event-center#seasons",
-  market: "/event-center#market",
+  season: "/calendar#seasons",
+  market: "/calendar#market",
   reset: "/dailies",
 };
 

@@ -24,7 +24,7 @@ describe("sitemaps", () => {
   });
 
   it("keeps every file within the sitemap limit", () => {
-    const paths = Array.from({ length: URLS_PER_FILE + 5 }, (_, n) => `/omnidex/item-${n}`);
+    const paths = Array.from({ length: URLS_PER_FILE + 5 }, (_, n) => `/gallery/item-${n}`);
     const first = sitemapXml(paths, "fra", 1)!;
     const second = sitemapXml(paths, "fra", 2)!;
     expect(first.match(/<url>/g)).toHaveLength(URLS_PER_FILE);

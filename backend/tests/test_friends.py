@@ -267,7 +267,7 @@ def test_a_saved_card_is_announced_for_moderation(login, monkeypatch):
     assert len(sent) == 1
     content = sent[0]["content"]
     assert "EUR-ABCD1234" in content and CARD["note"] in content and "Mochi" in content
-    assert "http://frontend.test/tools/yoohoo" in content
+    assert "http://frontend.test/tools/friend-board" in content
     assert sent[0]["allowed_mentions"] == {"parse": []}
     post_card(member, note="see www.example.com")
     member.post("/api/editor/friends/mine/delete")

@@ -7,7 +7,7 @@ export const SECTION_PAGES: ReadonlySet<string> = new Set([CHEF_LEVELS_PATH]);
 export const ROUTE_SEGMENTS = [
   "neighbors",
   "npcs",
-  "omnidex",
+  "gallery",
   "furniture",
   "clothing",
   "recipes",
@@ -32,9 +32,9 @@ export interface PageLink {
 
 export const KIND_SEGMENT: Record<EntityKind, RouteSegment> = {
   neighbor: "neighbors",
-  critter: "omnidex",
-  crop: "omnidex",
-  forage: "omnidex",
+  critter: "gallery",
+  crop: "gallery",
+  forage: "gallery",
   furniture: "furniture",
   clothing: "clothing",
   recipe: "recipes",
@@ -51,7 +51,7 @@ export const KIND_SEGMENT: Record<EntityKind, RouteSegment> = {
 export const SEGMENT_KINDS: Record<RouteSegment, EntityKind[]> = {
   neighbors: ["neighbor"],
   npcs: ["neighbor"],
-  omnidex: ["critter", "crop", "forage"],
+  gallery: ["critter", "crop", "forage"],
   furniture: ["furniture"],
   clothing: ["clothing"],
   recipes: ["recipe"],
@@ -67,7 +67,7 @@ export const SEGMENT_KINDS: Record<RouteSegment, EntityKind[]> = {
 
 export const BROWSE_KINDS: Record<RouteSegment, EntityKind[]> = {
   ...SEGMENT_KINDS,
-  omnidex: [...SEGMENT_KINDS.omnidex, "recipe"],
+  gallery: [...SEGMENT_KINDS.gallery, "recipe"],
 };
 
 export function isDish(recipe: { id: string }): boolean {
@@ -79,7 +79,7 @@ export function listedIn(
   entity: { kind: string; id: string; role?: string },
 ): boolean {
   if (!inSegment(segment, entity)) return false;
-  if (segment !== "omnidex") return true;
+  if (segment !== "gallery") return true;
   return entity.kind === "recipe" ? isDish(entity) : true;
 }
 
@@ -164,7 +164,7 @@ export function entityHref(entity: PageLink): string {
 export const SECTION_LETTER: Record<RouteSegment, string> = {
   neighbors: "N",
   npcs: "P",
-  omnidex: "G",
+  gallery: "G",
   furniture: "F",
   clothing: "C",
   recipes: "R",
@@ -189,7 +189,7 @@ export function catalogCode(entity: { kind: EntityKind; catalogNo: number }): st
 export const NAV_SECTIONS = [
   { key: "neighbors", href: "/neighbors" },
   { key: "npcs", href: "/npcs" },
-  { key: "omnidex", href: "/omnidex" },
+  { key: "gallery", href: "/gallery" },
   { key: "furniture", href: "/furniture" },
   { key: "furniture-sets", href: "/furniture-sets" },
   { key: "clothing", href: "/clothing" },
@@ -202,7 +202,7 @@ export const NAV_SECTIONS = [
   { key: "shops", href: "/shops" },
   { key: "market", href: "/market" },
   { key: "currencies", href: "/currencies" },
-  { key: "calendar", href: "/event-center" },
+  { key: "calendar", href: "/calendar" },
   { key: "news", href: "/news" },
   { key: "systems", href: "/systems" },
   { key: "data", href: "/data" },

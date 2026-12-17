@@ -7,13 +7,13 @@ function nextOf(href: string): string | null {
 
 describe("signInHrefAt", () => {
   it("carries the path and the whole query as one next value", () => {
-    const href = signInHrefAt({ pathname: "/fra/tools/my-look", search: "?wear=11.60&from=creator%3Apeter_1&pose=wave" });
+    const href = signInHrefAt({ pathname: "/fra/tools/outfit-studio", search: "?wear=11.60&from=creator%3Apeter_1&pose=wave" });
     expect(href.startsWith("/api/auth/login?next=")).toBe(true);
     expect(href).not.toContain("&pose");
-    expect(nextOf(href)).toBe("/fra/tools/my-look?wear=11.60&from=creator%3Apeter_1&pose=wave");
+    expect(nextOf(href)).toBe("/fra/tools/outfit-studio?wear=11.60&from=creator%3Apeter_1&pose=wave");
   });
 
   it("matches the plain form when there is no query", () => {
-    expect(signInHrefAt({ pathname: "/tools/my-look", search: "" })).toBe(signInHref("/tools/my-look"));
+    expect(signInHrefAt({ pathname: "/tools/outfit-studio", search: "" })).toBe(signInHref("/tools/outfit-studio"));
   });
 });

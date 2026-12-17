@@ -13,32 +13,32 @@ const hrefs = (query: string, pages = english, limit = 5) => searchSitePages(pag
 
 describe("site page search", () => {
   it("finds My Look by its title and by its old name", () => {
-    expect(hrefs("my look")[0]).toBe("/tools/my-look");
-    expect(hrefs("MY LOOK")[0]).toBe("/tools/my-look");
-    expect(hrefs("ＭＹ　ＬＯＯＫ")[0]).toBe("/tools/my-look");
-    expect(hrefs("outfit studio")[0]).toBe("/tools/my-look");
-    expect(hrefs("Outfit Studio")[0]).toBe("/tools/my-look");
-    expect(hrefs("outfit-studio")[0]).toBe("/tools/my-look");
+    expect(hrefs("my look")[0]).toBe("/tools/outfit-studio");
+    expect(hrefs("MY LOOK")[0]).toBe("/tools/outfit-studio");
+    expect(hrefs("ＭＹ　ＬＯＯＫ")[0]).toBe("/tools/outfit-studio");
+    expect(hrefs("outfit studio")[0]).toBe("/tools/outfit-studio");
+    expect(hrefs("Outfit Studio")[0]).toBe("/tools/outfit-studio");
+    expect(hrefs("outfit-studio")[0]).toBe("/tools/outfit-studio");
   });
 
   it("finds the renamed sections by their old names", () => {
-    expect(hrefs("friend board")[0]).toBe("/tools/yoohoo");
-    expect(hrefs("yoohoo")[0]).toBe("/tools/yoohoo");
-    expect(hrefs("gallery")).toContain("/omnidex");
-    expect(hrefs("omnidex")[0]).toBe("/omnidex");
+    expect(hrefs("friend board")[0]).toBe("/tools/friend-board");
+    expect(hrefs("yoohoo")[0]).toBe("/tools/friend-board");
+    expect(hrefs("gallery")).toContain("/gallery");
+    expect(hrefs("omnidex")[0]).toBe("/gallery");
     expect(hrefs("guides")).toContain("/guides");
     expect(hrefs("life guide")[0]).toBe("/guides");
-    expect(hrefs("event center")[0]).toBe("/event-center");
+    expect(hrefs("event center")[0]).toBe("/calendar");
   });
 
   it("finds a tool by one word of its title", () => {
-    expect(hrefs("studio")).toContain("/tools/my-look");
-    expect(hrefs("outfit")).toContain("/tools/my-look");
+    expect(hrefs("studio")).toContain("/tools/outfit-studio");
+    expect(hrefs("outfit")).toContain("/tools/outfit-studio");
   });
 
   it("finds tools by their keywords", () => {
-    expect(hrefs("dress up")[0]).toBe("/tools/my-look");
-    expect(hrefs("wardrobe")[0]).toBe("/tools/my-look");
+    expect(hrefs("dress up")[0]).toBe("/tools/outfit-studio");
+    expect(hrefs("wardrobe")[0]).toBe("/tools/outfit-studio");
     expect(hrefs("floor plan")[0]).toBe("/tools/house-planner");
     expect(hrefs("presents")[0]).toBe("/tools/gifts");
     expect(hrefs("greenmarket")[0]).toBe("/market");
@@ -46,20 +46,20 @@ describe("site page search", () => {
   });
 
   it("ranks an exact title above keyword matches", () => {
-    expect(hrefs("calendar")[0]).toBe("/event-center");
-    expect(hrefs("event clock")[0]).toBe("/event-center");
-    expect(hrefs("birthdays")).toContain("/event-center");
+    expect(hrefs("calendar")[0]).toBe("/calendar");
+    expect(hrefs("event clock")[0]).toBe("/calendar");
+    expect(hrefs("birthdays")).toContain("/calendar");
   });
 
   it("ignores accents and case", () => {
-    expect(hrefs("CALENDÁR")[0]).toBe("/event-center");
+    expect(hrefs("CALENDÁR")[0]).toBe("/calendar");
   });
 
   it("finds the Japanese title and still knows the English one", () => {
     const studio = jpn.toolsPage.items.studio.title;
-    expect(searchSitePages(japanese, studio, 5)[0]).toMatchObject({ href: "/tools/my-look", title: studio });
-    expect(hrefs("着せ替え", japanese)[0]).toBe("/tools/my-look");
-    expect(hrefs("outfit studio", japanese)[0]).toBe("/tools/my-look");
+    expect(searchSitePages(japanese, studio, 5)[0]).toMatchObject({ href: "/tools/outfit-studio", title: studio });
+    expect(hrefs("着せ替え", japanese)[0]).toBe("/tools/outfit-studio");
+    expect(hrefs("outfit studio", japanese)[0]).toBe("/tools/outfit-studio");
   });
 
   it("finds nothing for unrelated words or a single letter", () => {

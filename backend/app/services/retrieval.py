@@ -463,7 +463,7 @@ def _loose_chunks(loose: dict[str, Any], locale: str) -> list[tuple[Chunk, list[
                 Chunk(
                     "calendar",
                     "Season calendar",
-                    "/event-center",
+                    "/calendar",
                     _clip("Seasons: " + "; ".join(seasons)),
                 ),
                 ["season calendar"],
@@ -483,7 +483,7 @@ def _loose_chunks(loose: dict[str, Any], locale: str) -> list[tuple[Chunk, list[
                 Chunk(
                     "calendar",
                     f"Greenmarket wanted crops {span}",
-                    "/event-center",
+                    "/calendar",
                     _clip(f"{span}: " + "; ".join(groups)),
                 ),
                 ["greenmarket wanted crops"],

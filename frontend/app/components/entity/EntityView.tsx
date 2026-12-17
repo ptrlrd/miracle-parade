@@ -1855,7 +1855,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
                   {group.entities.length > LIVING_PREVIEW && (
                     <p className="mt-2.5">
                       <Link
-                        href={`/omnidex?planet=${encodeURIComponent(entity.id)}&type=${group.key}`}
+                        href={`/gallery?planet=${encodeURIComponent(entity.id)}&type=${group.key}`}
                         className="link inline-flex min-h-11 items-center font-extrabold"
                       >
                         {t("detail.seeAllLiving", { count: group.entities.length, group: group.key, place: name })}

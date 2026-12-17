@@ -19,7 +19,15 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
-    return movedRules();
+    return [
+      ...movedRules(),
+      { source: "/tools/events", destination: "/calendar", permanent: true },
+      {
+        source: "/:locale([a-z]{3})/tools/events",
+        destination: "/:locale/calendar",
+        permanent: true,
+      },
+    ];
   },
   output: "standalone",
   cacheComponents: true,

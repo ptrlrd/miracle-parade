@@ -171,7 +171,7 @@
     "home": "Beranda",
     "neighbors": "Tetangga",
     "npcs": "NPC",
-    "omnidex": "Omnidex",
+    "gallery": "Omnidex",
     "furniture": "Furnitur",
     "furniture-sets": "Set furnitur",
     "clothing": "Pakaian",
@@ -204,7 +204,7 @@
       "community": "Komunitas"
     },
     "tab": {
-      "omnidex": "Omnidex"
+      "gallery": "Omnidex"
     }
   },
   "kinds": {
@@ -578,7 +578,7 @@
       "furniture-sets": "semua item dalam satu set",
       "outfit-sets": "semua item dalam satu set pakaian",
       "images": "Emoji, stiker, semua ikon",
-      "omnidex": "ikan, serangga, tanaman panen, hidangan"
+      "gallery": "ikan, serangga, tanaman panen, hidangan"
     },
     "neighborsAll": "Semua {count} Tetangga",
     "npcsAll": "Semua {count} NPC",
@@ -675,7 +675,7 @@
         "intro": "Para pembawa acara dan pedagang di Bazar Galaksi serta tokoh dalam cerita tetangga: siapa mereka dan di mana menemukannya.",
         "searchPlaceholder": "Cari NPC"
       },
-      "omnidex": {
+      "gallery": {
         "noun": "entri"
       },
       "furniture": {
@@ -1199,7 +1199,7 @@
       "descriptionField": "Ringkasan",
       "descriptionHelp": "Satu atau dua kalimat tentang isi panduan. Ditampilkan di daftar dan di hasil pencarian.",
       "notesField": "Teks",
-      "notesHelp": "Ditulis dalam Markdown: awali baris dengan ## untuk judul bagian, - untuk butir daftar, gunakan **tebal**, dan [kata](/omnidex/some-entry) untuk menautkan ke halaman wiki. Bagian-bagian menjadi daftar isi.",
+      "notesHelp": "Ditulis dalam Markdown: awali baris dengan ## untuk judul bagian, - untuk butir daftar, gunakan **tebal**, dan [kata](/gallery/some-entry) untuk menautkan ke halaman wiki. Bagian-bagian menjadi daftar isi.",
       "detailsTitle": "Detail",
       "preview": "Pratinjau",
       "sent": "Panduanmu dikirim untuk ditinjau. Panduan muncul di situs setelah disetujui editor.",
@@ -3666,7 +3666,7 @@
     "guides": "panduan, tips, trik, pemula",
     "images": "gambar, ikon, ilustrasi, wallpaper",
     "starsea-call": "gacha, banner, tarikan, peluang",
-    "omnidex": "koleksi, ensiklopedia, ikan, serangga, makhluk",
+    "gallery": "koleksi, ensiklopedia, ikan, serangga, makhluk",
     "neighbors": "penghuni, karakter, ulang tahun",
     "shops": "toko, beli, pedagang",
     "currencies": "uang, koin, mata uang, mata uang premium",

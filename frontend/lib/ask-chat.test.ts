@@ -134,7 +134,7 @@ describe("the chat thread", () => {
   });
 
   it("turns a reply into a message", () => {
-    const sources = [{ title: "Koi", href: "/omnidex/koi" }];
+    const sources = [{ title: "Koi", href: "/gallery/koi" }];
     const base = { cached: false, cooldown: 5, report: null };
     expect(replyMessage({ ...base, kind: "answer", answer: "At night.", sources, written: true })).toMatchObject({
       kind: "answer",
@@ -176,7 +176,7 @@ describe("the chat thread", () => {
   it("restores a saved thread and drops anything odd", () => {
     const saved = JSON.stringify([
       { id: 9, kind: "question", text: "where is the koi", sources: [], seconds: 0 },
-      { id: 10, kind: "answer", text: "At night.", sources: [{ title: "Koi", href: "/omnidex/koi" }, { title: "Bad", href: "https://evil.example" }] },
+      { id: 10, kind: "answer", text: "At night.", sources: [{ title: "Koi", href: "/gallery/koi" }, { title: "Bad", href: "https://evil.example" }] },
       { id: 11, kind: "wait", text: "", seconds: 30 },
       { id: 12, kind: "poem", text: "x" },
       { kind: "answer", text: 5 },
@@ -184,7 +184,7 @@ describe("the chat thread", () => {
     ]);
     expect(readThread(saved)).toMatchObject([
       { id: 1, kind: "question", text: "where is the koi", sources: [], seconds: 0 },
-      { id: 2, kind: "answer", text: "At night.", sources: [{ title: "Koi", href: "/omnidex/koi" }], seconds: 0 },
+      { id: 2, kind: "answer", text: "At night.", sources: [{ title: "Koi", href: "/gallery/koi" }], seconds: 0 },
     ]);
     expect(readThread("not json")).toMatchObject([]);
     expect(readThread('{"a":1}')).toMatchObject([]);

@@ -70,7 +70,7 @@ def friend_card_message(card: dict[str, Any], frontend_url: str) -> dict[str, An
     ]
     if card["note"]:
         lines.append(f"> {_clip(card['note'])}")
-    lines.append(f"See the board: {frontend_url.rstrip('/')}/tools/yoohoo")
+    lines.append(f"See the board: {frontend_url.rstrip('/')}/tools/friend-board")
     return {"content": "\n".join(lines), "allowed_mentions": {"parse": []}}
 
 

@@ -63,13 +63,13 @@ describe("studioReturn", () => {
 
 describe("withReturn", () => {
   it("appends the key to a bare path, a query and a search", () => {
-    expect(withReturn("/tools/my-look", "account")).toBe("/tools/my-look?from=account");
-    expect(withReturn("/tools/my-look?l=x", "set:a-b")).toBe("/tools/my-look?l=x&from=set%3Aa-b");
+    expect(withReturn("/tools/outfit-studio", "account")).toBe("/tools/outfit-studio?from=account");
+    expect(withReturn("/tools/outfit-studio?l=x", "set:a-b")).toBe("/tools/outfit-studio?l=x&from=set%3Aa-b");
     expect(withReturn("", "post")).toBe("?from=post");
   });
 
   it("leaves the link alone for a key it does not know", () => {
-    expect(withReturn("/tools/my-look", "https://x.y")).toBe("/tools/my-look");
-    expect(withReturn("/tools/my-look", null)).toBe("/tools/my-look");
+    expect(withReturn("/tools/outfit-studio", "https://x.y")).toBe("/tools/outfit-studio");
+    expect(withReturn("/tools/outfit-studio", null)).toBe("/tools/outfit-studio");
   });
 });

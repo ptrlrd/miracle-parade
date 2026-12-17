@@ -171,7 +171,7 @@
     "home": "首頁",
     "neighbors": "友鄰",
     "npcs": "NPC",
-    "omnidex": "Omnidex",
+    "gallery": "Omnidex",
     "furniture": "家具",
     "furniture-sets": "家具套組",
     "clothing": "服裝",
@@ -204,7 +204,7 @@
       "community": "社群"
     },
     "tab": {
-      "omnidex": "Omnidex"
+      "gallery": "Omnidex"
     }
   },
   "kinds": {
@@ -578,7 +578,7 @@
       "furniture-sets": "套組裡的每一件家具",
       "outfit-sets": "套組裡的每一件服裝",
       "images": "表情、貼圖和所有圖示",
-      "omnidex": "魚、昆蟲、作物、料理"
+      "gallery": "魚、昆蟲、作物、料理"
     },
     "neighborsAll": "全部 {count} 位友鄰",
     "npcsAll": "全部 {count} 位NPC",
@@ -675,7 +675,7 @@
         "intro": "銀河集市的主持人、店主，以及在友鄰故事中遇到的角色：他們是誰、在哪裡能找到他們。",
         "searchPlaceholder": "搜尋NPC"
       },
-      "omnidex": {
+      "gallery": {
         "noun": "筆條目"
       },
       "furniture": {
@@ -1199,7 +1199,7 @@
       "descriptionField": "摘要",
       "descriptionHelp": "用一兩句話說明攻略的內容。會顯示在清單和搜尋結果中。",
       "notesField": "正文",
-      "notesHelp": "以 Markdown 撰寫：行首加上 ## 是段落標題，- 是清單項目，用 **粗體** 標示粗體，用 [文字](/omnidex/some-entry) 連結到維基頁面。各段落會成為目錄。",
+      "notesHelp": "以 Markdown 撰寫：行首加上 ## 是段落標題，- 是清單項目，用 **粗體** 標示粗體，用 [文字](/gallery/some-entry) 連結到維基頁面。各段落會成為目錄。",
       "detailsTitle": "詳細資料",
       "preview": "預覽",
       "sent": "你的攻略已送出審核。編輯核准後就會顯示在網站上。",
@@ -3666,7 +3666,7 @@
     "guides": "攻略, 指南, 技巧, 新手",
     "images": "圖片, 圖示, 插畫, 桌布",
     "starsea-call": "抽卡, 卡池, 祈願, 機率",
-    "omnidex": "圖鑑, 收藏, 魚, 蟲子, 生物",
+    "gallery": "圖鑑, 收藏, 魚, 蟲子, 生物",
     "neighbors": "居民, 角色, 生日",
     "shops": "商店, 購買, 商人",
     "currencies": "貨幣, 金幣, 付費貨幣",
