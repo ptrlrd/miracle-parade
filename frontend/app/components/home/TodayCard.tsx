@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
+import { useId, useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { HOME_CARDS, saveHomeCard, useHomeCard, type HomeCard } from "@/app/components/tools/market-store";
 import { IconTile } from "@/app/components/ui";
@@ -25,13 +25,8 @@ export default function TodayCard({ entries }: TodayProps) {
   const saved = useHomeCard();
   const phone = usePhoneLayout();
   const market = useMarketToday(!phone);
-  const [picked, setPicked] = useState(false);
-  const marketIdle = market.status === "empty" || market.status === "unreachable";
-  const card: HomeCard = saved === "market" && !picked && marketIdle ? "today" : saved;
-  const choose = (option: HomeCard) => {
-    setPicked(true);
-    saveHomeCard(option);
-  };
+  const card: HomeCard = saved;
+  const choose = (option: HomeCard) => saveHomeCard(option);
   const titles = { today: hs("todayTitle"), market: hs("marketTitle") };
   const state = usePlanetConditions();
   const { conditions } = state;
