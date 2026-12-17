@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "@/lib/cn";
 import { useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -53,7 +54,7 @@ export function StudioReturnBar({ target, applied }: { target: StudioReturn | nu
       {target && (
         <Link
           href={target.path}
-          className={applied ? buttonClasses({ variant: "primary", size: "compact" }) : "link inline-flex min-h-11 items-center font-bold"}
+          className={applied ? cn(buttonClasses({ variant: "primary", size: "compact" }), "min-h-11") : "link inline-flex min-h-11 items-center font-bold"}
         >
           {t(`return.${target.label}`)}
         </Link>

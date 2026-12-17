@@ -129,7 +129,11 @@ export default function ScanLookDialog({ onClose }: { onClose: () => void }) {
           </div>
           {account.status === "signedOut" && (
             <p className="text-fine text-muted">
-              <a rel="nofollow" href={signInHref(pathname || "/tools/outfit-studio")} className="font-bold underline">
+              <a
+                rel="nofollow"
+                href={signInHref(pathname || "/tools/outfit-studio")}
+                className="inline-flex min-h-11 items-center font-bold underline"
+              >
                 {t("signInSave")}
               </a>
             </p>

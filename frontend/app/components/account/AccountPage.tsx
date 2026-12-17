@@ -23,6 +23,32 @@ import {
   type PlanetNeighbor,
 } from "./MyPlanetPanel";
 
+const SETTLE_MS = 4000;
+const USER_INPUT = ["wheel", "touchmove", "pointerdown", "keydown"] as const;
+
+function holdScrollOnTarget(id: string): () => void {
+  const place = () => {
+    const target = document.getElementById(id);
+    if (!target) return;
+    target.scrollIntoView({ behavior: "instant" });
+  };
+  place();
+  const resting = document.getElementById(id)?.getBoundingClientRect().top ?? 0;
+  const observer = new ResizeObserver(() => {
+    const target = document.getElementById(id);
+    if (target && Math.abs(target.getBoundingClientRect().top - resting) > 4) place();
+  });
+  observer.observe(document.body);
+  const stop = () => {
+    observer.disconnect();
+    window.clearTimeout(timer);
+    for (const type of USER_INPUT) window.removeEventListener(type, stop);
+  };
+  const timer = window.setTimeout(stop, SETTLE_MS);
+  for (const type of USER_INPUT) window.addEventListener(type, stop, { passive: true });
+  return stop;
+}
+
 const TABS = ["profile", "collection", "settings"] as const;
 type Tab = (typeof TABS)[number];
 const PROFILE_PARTS = ["planet", "character", "passport"] as const;
@@ -122,7 +148,7 @@ export function AccountPage({
 
   useEffect(() => {
     if (!me || !(PROFILE_PARTS as readonly string[]).includes(hash)) return;
-    document.getElementById(hash)?.scrollIntoView();
+    return holdScrollOnTarget(hash);
   }, [me, hash]);
 
   const waiting = account.status === "idle" || account.status === "loading" || toAdmin;

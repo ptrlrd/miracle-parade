@@ -38,6 +38,7 @@ export function MyAvatar({ returnKey, className }: { returnKey: string; classNam
         <CharacterStage
           look={saved ?? EMPTY_LOOK}
           label={t("stageLabel")}
+          autoRotate={false}
           className="infobox-pic h-[22rem] sm:h-[26rem]"
         />
       </div>

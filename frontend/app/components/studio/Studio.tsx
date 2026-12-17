@@ -7,10 +7,12 @@ import {
   useMemo,
   useReducer,
   useRef,
+  Suspense,
   useState,
   useSyncExternalStore,
 } from "react";
 import dynamic from "next/dynamic";
+import { useSearchParams } from "next/navigation";
 import { Bookmark, Check, Share2, Shirt, Undo } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useCharacterActions } from "@/app/components/character/actions-store";
@@ -42,7 +44,7 @@ import { actionName, findAction, isMenuAction, resolveAction } from "@/lib/chara
 import { cn } from "@/lib/cn";
 import type { SavedLook } from "@/lib/saved-looks";
 import { studioUrl } from "@/lib/share-text";
-import { WEAR_EVENT, returnFromSearch, withReturn } from "@/lib/studio-return";
+import { RETURN_PARAM, WEAR_EVENT, studioReturn, withReturn } from "@/lib/studio-return";
 import {
   baseOf,
   canApply,
@@ -122,10 +124,22 @@ function qualityOf(prefs: StudioPrefs): StageQuality {
   return { antialias: true, pixelRatioCap: small ? 1.5 : 2, frameCap: null };
 }
 
-export function Studio({ wardrobe, sets }: { wardrobe: Wardrobe; sets: SetNames }) {
+export function Studio(props: { wardrobe: Wardrobe; sets: SetNames }) {
+  return (
+    <Suspense fallback={<StudioWaiting missing={false} />}>
+      <StudioSource {...props} />
+    </Suspense>
+  );
+}
+
+function StudioSource({ wardrobe, sets }: { wardrobe: Wardrobe; sets: SetNames }) {
   const source = useCharacterManifest();
+  const params = useSearchParams();
+  const search = `?${params.toString()}`;
   if (source.status === "ready") {
-    return <StudioApp key={source.version} manifest={source.manifest} wardrobe={wardrobe} sets={sets} />;
+    return (
+      <StudioApp key={source.version} manifest={source.manifest} wardrobe={wardrobe} sets={sets} search={search} />
+    );
   }
   return <StudioWaiting missing={source.status === "missing"} />;
 }
@@ -156,10 +170,12 @@ function StudioApp({
   manifest,
   wardrobe,
   sets,
+  search: arrivalSearch,
 }: {
   manifest: CharacterManifest;
   wardrobe: Wardrobe;
   sets: SetNames;
+  search: string;
 }) {
   const saved = useCharacter();
   const savedLooks = useSavedLooks();
@@ -170,7 +186,7 @@ function StudioApp({
   const [state, dispatch] = useReducer(
     (current: StudioState, event: StudioEvent) => reduceStudio(manifest, current, event),
     null,
-    () => createStudioState(manifest, readCharacter(), studioLinkParams(manifest, window.location.search)),
+    () => createStudioState(manifest, readCharacter(), studioLinkParams(manifest, arrivalSearch)),
   );
   const dirty = useRef(false);
   const stage = useRef<StageHandle | null>(null);
@@ -184,9 +200,10 @@ function StudioApp({
   const [rotateOverride, setRotateOverride] = useState<boolean | null>(null);
   const [unavailable, setUnavailable] = useState<ReadonlySet<string>>(() => new Set());
   const [voice] = useState(() => new StudioVoice());
-  const [linkIssue] = useState(() => linkHasUnknownParts(manifest, window.location.search));
-  const [packedLink] = useState(() => isPackedStudioLink(window.location.search));
-  const [returnTo] = useState(() => returnFromSearch(window.location.search));
+  const [linkIssue] = useState(() => linkHasUnknownParts(manifest, arrivalSearch));
+  const [packedLink] = useState(() => isPackedStudioLink(arrivalSearch));
+  const returnKey = useSearchParams().get(RETURN_PARAM);
+  const returnTo = useMemo(() => studioReturn(returnKey), [returnKey]);
   const [applied, setApplied] = useState(false);
   const { announce, notify } = voice;
 
@@ -366,7 +383,6 @@ function StudioApp({
     setCharacter(state.look);
     dispatch({ type: "applied" });
     setApplied(true);
-    notify(t("draft.applied"));
   };
   const loadSaved = (entry: SavedLook) => {
     send({ type: "load", look: entry.look, source: { kind: "saved", id: entry.id } });

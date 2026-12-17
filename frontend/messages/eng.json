@@ -2444,7 +2444,7 @@
     "draft": {
       "discard": "Discard changes",
       "apply": "Make this my character",
-      "applyShort": "Apply",
+      "applyShort": "Make it mine",
       "applied": "This is your character now.",
       "appliedSignedIn": "It is saved to your account and shows on set pages, your passport photo and your public profile.",
       "appliedLocal": "It is kept in this browser and shows on set pages. Sign in to keep it on your account.",
@@ -2518,7 +2518,7 @@
       "setsLink": "Browse all outfit sets",
       "faqHeading": "Questions",
       "q1": "Can I use the outfit on my own character?",
-      "a1": "Press “Make this my character” and the look is kept in this browser. Set pages and your account page then show clothes on that character instead of the starting one.",
+      "a1": "Press “Make this my character” (“Make it mine” on a phone) and the look is kept in this browser. Set pages and your account page then show clothes on that character instead of the starting one.",
       "q2": "Why did my top or bottom disappear?",
       "a2": "Some pieces take more than one slot. A one-piece replaces both the top and the bottoms, so wearing one takes the other two off, and putting a top back on brings back the bottoms you had before when the studio still remembers them.",
       "q3": "How do I share a look?",
@@ -3339,7 +3339,7 @@
         "failed": "Could not save the photo. Try again.",
         "captureFailed": "The picture could not be taken on this device.",
         "off": "Photo uploads are not available right now.",
-        "noCharacter": "Your avatar is still the default one. Open the Outfit studio, make your look and choose \"Make this my character\". The studio links you back here.",
+        "noCharacter": "Your avatar is still the default one. Open the Outfit studio, make your look and choose \"Make this my character\" (\"Make it mine\" on a phone). The studio links you back here.",
         "studio": "Open the Outfit studio",
         "unavailable": "The 3D character could not be shown on this device."
       },
