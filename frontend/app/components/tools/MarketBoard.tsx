@@ -609,6 +609,16 @@ export function MarketBoard({
     }
   }
 
+  async function changePassportShape(shape: "wide" | "tall"): Promise<boolean> {
+    if (!userId) return false;
+    try {
+      setPassport({ userId, state: await editorApi.setPassportShape(shape) });
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   async function refreshOwn() {
     if (ownerKey === null) return;
     if (userId) {
@@ -783,6 +793,9 @@ export function MarketBoard({
               kind={mine.listing.kind}
               photo={mine.listing.photo}
               onPhotoChange={() => void refreshOwn()}
+              shape={
+                ownPassport ? { value: ownPassport.shape ?? "wide", onChange: changePassportShape } : undefined
+              }
               uid={
                 userId
                   ? { available: player.uid !== "", shown: ownPassport?.showUid ?? false, onChange: changePassportUid }

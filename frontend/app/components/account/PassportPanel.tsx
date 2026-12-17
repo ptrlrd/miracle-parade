@@ -8,7 +8,7 @@ import { usePlayer } from "@/app/components/account/player-store";
 import { Link } from "@/i18n/navigation";
 import { editorApi, type PassportState } from "@/lib/editor-api";
 import { passportStamp } from "@/lib/passport-stamp";
-import { passportCardPath } from "@/lib/share-card/market";
+import { passportCardPath, type MarketCardFormat } from "@/lib/share-card/market";
 
 export function PassportPanel() {
   const t = useTranslations("marketBoard.card.passport");
@@ -44,6 +44,15 @@ export function PassportPanel() {
     }
   }
 
+  async function changeShape(shape: MarketCardFormat): Promise<boolean> {
+    try {
+      setState(await editorApi.setPassportShape(shape));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   return (
     <section
       id="passport"
@@ -63,6 +72,7 @@ export function PassportPanel() {
             kind={state.kind}
             heading={false}
             photo={state.photo}
+            shape={{ value: state.shape ?? "wide", onChange: changeShape }}
             onPhotoChange={reload}
             uid={{ available: player.uid !== "", shown: state.showUid, onChange: changeUid }}
           />

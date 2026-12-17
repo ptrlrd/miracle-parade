@@ -818,6 +818,18 @@ def set_show_uid(session: Session, user: User, show: bool) -> User:
     return user
 
 
+PASSPORT_SHAPES = ("wide", "tall")
+
+
+def set_passport_shape(session: Session, user: User, shape: str) -> User:
+    if shape not in PASSPORT_SHAPES:
+        raise Invalid("Choose wide or tall.")
+    session.refresh(user, with_for_update=True)
+    user.passport_shape = shape
+    session.flush()
+    return user
+
+
 def passport_token(session: Session, user: User) -> str:
     if not user.passport_token:
         session.refresh(user, with_for_update=True)
@@ -832,15 +844,18 @@ def passport_state(session: Session, user: User) -> dict[str, Any]:
         "photo": photo_url(user),
         "token": passport_token(session, user),
         "showUid": user.passport_show_uid,
+        "shape": user.passport_shape,
         "hasUid": bool(player_uid(user)),
         "kind": _passport_owner(session, user).kind,
     }
 
 
-def linked_passport_token(session: Session, owner_ref: str) -> str | None:
+def linked_passport(session: Session, owner_ref: str) -> dict[str, Any]:
     user_id = linked_account(session, owner_ref)
     user = session.get(User, user_id) if user_id else None
-    return passport_token(session, user) if user else None
+    if user is None:
+        return {"token": None, "shape": "wide"}
+    return {"token": passport_token(session, user), "shape": user.passport_shape}
 
 
 PHOTO_PREFIX = "passport"
