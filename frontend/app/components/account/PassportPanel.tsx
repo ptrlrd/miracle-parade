@@ -68,7 +68,7 @@ export function PassportPanel() {
           <MarketShareCard
             name={state.token}
             cardPath={(format) => passportCardPath(state.token, format)}
-            stamp={passportStamp([saves, state.showUid, state.photo, state.kind])}
+            stamp={passportStamp([saves, state.showUid, state.photo, state.kind, state.shape])}
             kind={state.kind}
             heading={false}
             photo={state.photo}

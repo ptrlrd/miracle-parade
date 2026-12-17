@@ -7,6 +7,7 @@ import { Check, ClipboardCopy, Download, Link2 } from "lucide-react";
 import { PassportPhoto } from "@/app/components/tools/PassportPhoto";
 import { buttonClasses, Segmented } from "@/app/components/ui";
 import { cn } from "@/lib/cn";
+import { createChoiceGuard, type ChoiceState } from "@/lib/choice-guard";
 import { signInHref } from "@/lib/editor-api";
 import type { MarketCardFormat } from "@/lib/share-card/market";
 
@@ -41,8 +42,10 @@ export function MarketShareCard({
   const t = useTranslations("marketBoard.card");
   const pathname = usePathname();
   const [chosen, setFormat] = useState<MarketCardFormat>("wide");
-  const format: MarketCardFormat = kind === "minimal" ? "wide" : (shape?.value ?? chosen);
-  const [shapeFailed, setShapeFailed] = useState(false);
+  const [choice, setChoice] = useState<ChoiceState<MarketCardFormat>>({ pending: null, failed: false });
+  const [guard] = useState(() => createChoiceGuard<MarketCardFormat>(setChoice));
+  const format: MarketCardFormat = kind === "minimal" ? "wide" : (choice.pending ?? shape?.value ?? chosen);
+  const shapeFailed = choice.failed;
   const [saving, setSaving] = useState(false);
   const [uidFailed, setUidFailed] = useState(false);
   const version = photo ? `-${encodeURIComponent(photo.split("/").pop() ?? "")}` : "";
@@ -77,8 +80,7 @@ export function MarketShareCard({
       setFormat(next);
       return;
     }
-    setShapeFailed(false);
-    setShapeFailed(!(await shape.onChange(next)));
+    await guard(next, shape.value, shape.onChange);
   }
 
   function copyImage() {
@@ -119,6 +121,7 @@ export function MarketShareCard({
         legend={t("formatLegend")}
         name={`${name}-format`}
         value={format}
+        disabled={choice.pending !== null}
         onChange={(next) => void changeShape(next)}
         options={[
           { value: "wide", label: t("wide") },

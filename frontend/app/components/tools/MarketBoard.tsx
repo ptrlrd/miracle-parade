@@ -789,6 +789,7 @@ export function MarketBoard({
                 planetSaves,
                 ownPassport?.showUid,
                 ownPassport?.kind,
+                ownPassport?.shape,
               ])}
               kind={mine.listing.kind}
               photo={mine.listing.photo}

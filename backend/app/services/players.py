@@ -13,6 +13,7 @@ from app.services.blueprint_social import (
 )
 from app.services.editing import SCOPE_PROFILE, Actor, Forbidden, Invalid
 from app.services.friends import clean_star_code
+from app.services.market import shown_shape
 
 PLAYER_FIELDS = ("name", "uid", "server", "starCode", "neighbor")
 SAVES_PER_MINUTE = 6
@@ -86,7 +87,7 @@ def _answer(session: Session, user: User | None) -> dict[str, Any]:
         "planetName": planet.get("name") or "",
         "hasCreatorProfile": creator is not None,
         "friends": _friends(session, creator),
-        "shape": user.passport_shape if user else "wide",
+        "shape": shown_shape(session, user),
     }
 
 
