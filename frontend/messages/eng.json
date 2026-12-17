@@ -425,7 +425,7 @@
     "home": "Home",
     "neighbors": "Neighbors",
     "npcs": "NPCs",
-    "gallery": "Omni Gallery",
+    "gallery": "Omnidex",
     "furniture": "Furniture",
     "furniture-sets": "Furniture sets",
     "clothing": "Clothing",
@@ -458,7 +458,7 @@
       "community": "Community"
     },
     "tab": {
-      "gallery": "Gallery"
+      "gallery": "Omnidex"
     }
   },
   "kinds": {
@@ -503,6 +503,9 @@
     "fish": "Fish",
     "bug": "Bug",
     "critter": "Animal"
+  },
+  "omnidexType": {
+    "dish": "Dish"
   },
   "season": {
     "spring": "Spring",
@@ -809,7 +812,7 @@
     "tileBlurb": {
       "neighbors": "gifts, birthdays",
       "npcs": "Bazaar, stories",
-      "gallery": "fish, bugs, crops",
+      "gallery": "fish, bugs, crops, dishes",
       "furniture": "sets, sizes",
       "clothing": "tops, hats, shoes",
       "recipes": "materials",
@@ -928,8 +931,8 @@
       },
       "gallery": {
         "noun": "entries",
-        "intro": "Every fish, bug, animal, crop and forageable: where and when to find it and what it sells for.",
-        "searchPlaceholder": "Search gallery"
+        "intro": "Every fish, bug, animal, crop, forageable and cooked dish in the game, with the details for each.",
+        "searchPlaceholder": "Search Omnidex"
       },
       "furniture": {
         "noun": "pieces",
@@ -1037,7 +1040,8 @@
       "cost": "Costs",
       "pieceCount": "Pieces",
       "pieceList": "Pieces in the set",
-      "countsAs": "Counts as"
+      "countsAs": "Counts as",
+      "dishType": "Dish type"
     },
     "showMore": "Show more ({count} left)",
     "metaTitles": {
@@ -4265,7 +4269,7 @@
     "guides": "guides, walkthrough, tips, how to, beginner",
     "images": "images, pictures, icons, art, wallpapers",
     "starsea-call": "gacha, banners, pulls, wishes, rates",
-    "gallery": "collection, encyclopedia, fish, bugs, critters, catalog",
+    "gallery": "omnidex, collection, encyclopedia, fish, bugs, critters, dishes, food, catalog",
     "neighbors": "villagers, characters, residents, birthdays",
     "shops": "stores, buy, merchants, stock",
     "currencies": "money, coins, gems, premium currency",

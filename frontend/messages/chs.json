@@ -171,7 +171,7 @@
     "home": "首页",
     "neighbors": "友邻",
     "npcs": "NPC",
-    "gallery": "万象馆",
+    "gallery": "Omnidex",
     "furniture": "家具",
     "furniture-sets": "家具套组",
     "clothing": "服饰",
@@ -204,7 +204,7 @@
       "community": "社区"
     },
     "tab": {
-      "gallery": "万象馆"
+      "gallery": "Omnidex"
     }
   },
   "kinds": {
@@ -249,6 +249,9 @@
     "fish": "鱼",
     "bug": "昆虫",
     "critter": "动物"
+  },
+  "omnidexType": {
+    "dish": "料理"
   },
   "season": {
     "spring": "春季",
@@ -555,7 +558,6 @@
     "tileBlurb": {
       "neighbors": "礼物、生日",
       "npcs": "集市、故事",
-      "gallery": "鱼、昆虫、作物",
       "furniture": "套组、尺寸",
       "clothing": "上装、帽子、鞋子",
       "recipes": "材料",
@@ -575,7 +577,8 @@
       "islets": "生物、特产",
       "furniture-sets": "套组里的每一件家具",
       "outfit-sets": "套装里的每一件服饰",
-      "images": "表情、贴纸和所有图标"
+      "images": "表情、贴纸和所有图标",
+      "gallery": "鱼、昆虫、作物、料理"
     },
     "neighborsAll": "全部 {count} 位友邻",
     "npcsAll": "全部 {count} 位NPC",
@@ -673,9 +676,7 @@
         "searchPlaceholder": "搜索NPC"
       },
       "gallery": {
-        "noun": "个条目",
-        "intro": "所有的鱼、昆虫、动物、作物和采集物：在哪里、什么时候能找到，以及售价多少。",
-        "searchPlaceholder": "搜索图鉴"
+        "noun": "个条目"
       },
       "furniture": {
         "noun": "件家具",
@@ -783,7 +784,8 @@
       "cost": "消耗",
       "pieceCount": "件数",
       "pieceList": "套组内容",
-      "countsAs": "食材类别"
+      "countsAs": "食材类别",
+      "dishType": "菜肴类型"
     },
     "showMore": "显示更多（还有 {count} 项）",
     "metaTitles": {

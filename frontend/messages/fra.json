@@ -171,7 +171,7 @@
     "home": "Accueil",
     "neighbors": "Voisins",
     "npcs": "PNJ",
-    "gallery": "Omni-galerie",
+    "gallery": "Omnidex",
     "furniture": "Mobilier",
     "furniture-sets": "Ensembles de mobilier",
     "clothing": "Vêtements",
@@ -204,7 +204,7 @@
       "community": "Communauté"
     },
     "tab": {
-      "gallery": "Galerie"
+      "gallery": "Omnidex"
     }
   },
   "kinds": {
@@ -249,6 +249,9 @@
     "fish": "Poisson",
     "bug": "Insecte",
     "critter": "Animal"
+  },
+  "omnidexType": {
+    "dish": "Plat"
   },
   "season": {
     "spring": "Printemps",
@@ -555,7 +558,6 @@
     "tileBlurb": {
       "neighbors": "cadeaux, anniversaires",
       "npcs": "Bazar, histoires",
-      "gallery": "poissons, insectes, cultures",
       "furniture": "ensembles, tailles",
       "clothing": "hauts, chapeaux, chaussures",
       "recipes": "matériaux",
@@ -575,7 +577,8 @@
       "islets": "créatures, spécialités",
       "furniture-sets": "toutes les pièces d'un ensemble",
       "outfit-sets": "toutes les pièces d'une tenue",
-      "images": "Émojis, stickers, toutes les icônes"
+      "images": "Émojis, stickers, toutes les icônes",
+      "gallery": "poissons, insectes, cultures, plats"
     },
     "neighborsAll": "Les {count} voisins",
     "npcsAll": "Les {count} PNJ",
@@ -673,9 +676,7 @@
         "searchPlaceholder": "Rechercher des PNJ"
       },
       "gallery": {
-        "noun": "entrées",
-        "intro": "Tous les poissons, insectes, animaux, cultures et objets à récolter : où et quand les trouver, et leur prix de vente.",
-        "searchPlaceholder": "Chercher"
+        "noun": "entrées"
       },
       "furniture": {
         "noun": "meubles",
@@ -783,7 +784,8 @@
       "cost": "Coût",
       "pieceCount": "Pièces",
       "pieceList": "Pièces de l'ensemble",
-      "countsAs": "Compte comme"
+      "countsAs": "Compte comme",
+      "dishType": "Type de plat"
     },
     "showMore": "Afficher plus ({count} restants)",
     "metaTitles": {

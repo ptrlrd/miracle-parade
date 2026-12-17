@@ -394,6 +394,7 @@ export type Entity = EntityByKind[EntityKind];
 export const GALLERY_KINDS = ["critter", "crop", "forage"] as const;
 export type GalleryKind = (typeof GALLERY_KINDS)[number];
 export type GalleryEntity = EntityByKind[GalleryKind];
+export type OmnidexEntity = GalleryEntity | Recipe;
 
 
 export const CHANGE_TYPES = ["added", "updated", "corrected", "verified"] as const;

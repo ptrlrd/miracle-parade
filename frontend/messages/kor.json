@@ -171,7 +171,7 @@
     "home": "홈",
     "neighbors": "이웃",
     "npcs": "NPC",
-    "gallery": "만물 박물관",
+    "gallery": "Omnidex",
     "furniture": "가구",
     "furniture-sets": "가구 세트",
     "clothing": "의상",
@@ -204,7 +204,7 @@
       "community": "커뮤니티"
     },
     "tab": {
-      "gallery": "박물관"
+      "gallery": "Omnidex"
     }
   },
   "kinds": {
@@ -249,6 +249,9 @@
     "fish": "물고기",
     "bug": "곤충",
     "critter": "동물"
+  },
+  "omnidexType": {
+    "dish": "요리"
   },
   "season": {
     "spring": "봄",
@@ -555,7 +558,6 @@
     "tileBlurb": {
       "neighbors": "선물, 생일",
       "npcs": "바자회, 스토리",
-      "gallery": "물고기, 곤충, 작물",
       "furniture": "세트, 크기",
       "clothing": "상의, 모자, 신발",
       "recipes": "재료",
@@ -575,7 +577,8 @@
       "islets": "생물, 특산물",
       "furniture-sets": "세트의 모든 가구",
       "outfit-sets": "세트의 모든 의상",
-      "images": "이모지, 스티커, 모든 아이콘"
+      "images": "이모지, 스티커, 모든 아이콘",
+      "gallery": "물고기, 곤충, 작물, 요리"
     },
     "neighborsAll": "이웃 {count}명 모두 보기",
     "npcsAll": "NPC {count}명 모두",
@@ -673,9 +676,7 @@
         "searchPlaceholder": "NPC 검색"
       },
       "gallery": {
-        "noun": "항목",
-        "intro": "모든 물고기, 곤충, 동물, 작물, 채집 재료: 언제 어디서 찾을 수 있는지, 얼마에 팔리는지 정리했습니다.",
-        "searchPlaceholder": "박물관 검색"
+        "noun": "항목"
       },
       "furniture": {
         "noun": "가구",
@@ -783,7 +784,8 @@
       "cost": "비용",
       "pieceCount": "구성품 수",
       "pieceList": "세트 구성품",
-      "countsAs": "식재료 분류"
+      "countsAs": "식재료 분류",
+      "dishType": "요리 종류"
     },
     "showMore": "더 보기 ({count}개 남음)",
     "metaTitles": {

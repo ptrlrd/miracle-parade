@@ -30,7 +30,7 @@ WORLD:
 - Paper: content sits on dotted-paper sheets with big radii (30px), a pale border and a solid offset drop edge; panels and tiles group content inside a sheet. The palette warms up: warm cream paper sheets and warm oat panels replace the cool blue-white and blue-gray. The slate menu bar and the green action buttons stay.
 - Type: Baloo 2 for headings, navigation and buttons; Nunito for text; Zen Maru Gothic for Japanese.
 - Action: one planet green for pressing and for the current thing. Chips are pale pills; selected is green. Static tags must not look pressable.
-- Section hues: Neighbors pink, Omni Gallery leaf green, Furniture plum, Recipes coral, Starsea blue; used for leaf markers and the infobox band.
+- Section hues: Neighbors pink, Omnidex leaf green, Furniture plum, Recipes coral, Starsea blue; used for leaf markers and the infobox band.
 - Headings: article and panel headings carry the leaf marker in the section hue. No icon on a heading, and never one fallback icon shared by unrelated sections.
 - Icons: no stock icon chips (Lucide glyphs on pastel squares) on headings, titles or cards. Where an icon is genuinely needed (tool cards, the phone tab bar, page titles), it comes from one custom-drawn family in the style of the home page Browse art. Lucide stays for small functional glyphs inside controls (chevrons, close, search, copy, external link).
 - Art: game art from the CDN where approved, original drawings otherwise, on pastel rounded tiles; neighbors in round portraits. No glow blobs: art sits on a solid pastel tile with an offset edge.

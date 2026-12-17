@@ -7,7 +7,7 @@ Pages are available in 15 languages. English is at the paths below; other langua
 ## Wiki
 
 - [Neighbors](https://miracleparade.com/neighbors): every neighbor with birthday, loved and liked gifts, how to meet them, routine and bond rewards
-- [Omni Gallery](https://miracleparade.com/gallery): fish, animals, bugs, crops and flowers with rarity, sell prices by catch size, where and when they appear, and what they count as in cooking
+- [Omnidex](https://miracleparade.com/gallery): fish, animals, bugs, crops, flowers and cooked dishes with rarity, sell prices by catch size, where and when they appear, and what they count as in cooking
 - [Recipes](https://miracleparade.com/recipes): dishes and crafting recipes with ingredients and the creatures that fit each slot
 - [Furniture](https://miracleparade.com/furniture): furniture, sets and sizes
 - [Clothing](https://miracleparade.com/clothing): tops, hats, shoes and outfit sets

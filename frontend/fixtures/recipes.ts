@@ -25,6 +25,28 @@ function furnitureRecipe(
   };
 }
 
+function dish(
+  gameId: string,
+  slug: string,
+  name: string,
+  dishType: string,
+  ingredients: string,
+  description: string,
+): Recipe {
+  return {
+    ...base("recipe", slug, { name, description }),
+    id: `recipe.${gameId}`,
+    outputQty: 1,
+    materials: [],
+    unlock: unknown(),
+    taste: ["sweet"],
+    extra: [
+      { label: en("Ingredients"), value: en(ingredients) },
+      { label: en("Dish type"), value: en(dishType) },
+    ],
+  };
+}
+
 export const recipes: Recipe[] = [
   furnitureRecipe(
     "stargazer-telescope",
@@ -99,4 +121,6 @@ export const recipes: Recipe[] = [
     unknown(),
     "0.2",
   ),
+  dish("2010001", "honey-fruit-tea", "Honey Fruit Tea", "Drink · Simple", "Fruit + Flower", "A sweet tea brewed from fruit and a blossom."),
+  dish("2010002", "seared-sunfish", "Seared Sunfish", "Main Dish · Simple", "Fish + Herb", "A pan-seared fish with a crisp skin."),
 ];

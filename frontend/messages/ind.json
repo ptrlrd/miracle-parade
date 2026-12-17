@@ -171,7 +171,7 @@
     "home": "Beranda",
     "neighbors": "Tetangga",
     "npcs": "NPC",
-    "gallery": "Omni-Gallery",
+    "gallery": "Omnidex",
     "furniture": "Furnitur",
     "furniture-sets": "Set furnitur",
     "clothing": "Pakaian",
@@ -204,7 +204,7 @@
       "community": "Komunitas"
     },
     "tab": {
-      "gallery": "Galeri"
+      "gallery": "Omnidex"
     }
   },
   "kinds": {
@@ -249,6 +249,9 @@
     "fish": "Ikan",
     "bug": "Serangga",
     "critter": "Satwa"
+  },
+  "omnidexType": {
+    "dish": "Hidangan"
   },
   "season": {
     "spring": "Musim Semi",
@@ -555,7 +558,6 @@
     "tileBlurb": {
       "neighbors": "hadiah, ulang tahun",
       "npcs": "Bazar, cerita",
-      "gallery": "ikan, serangga, tanaman panen",
       "furniture": "set, ukuran",
       "clothing": "atasan, topi, sepatu",
       "recipes": "material",
@@ -575,7 +577,8 @@
       "islets": "hewan, produk lokal",
       "furniture-sets": "semua item dalam satu set",
       "outfit-sets": "semua item dalam satu set pakaian",
-      "images": "Emoji, stiker, semua ikon"
+      "images": "Emoji, stiker, semua ikon",
+      "gallery": "ikan, serangga, tanaman panen, hidangan"
     },
     "neighborsAll": "Semua {count} Tetangga",
     "npcsAll": "Semua {count} NPC",
@@ -673,9 +676,7 @@
         "searchPlaceholder": "Cari NPC"
       },
       "gallery": {
-        "noun": "entri",
-        "intro": "Semua ikan, serangga, satwa, tanaman panen, dan temuan alam: di mana dan kapan menemukannya serta berapa harga jualnya.",
-        "searchPlaceholder": "Cari galeri"
+        "noun": "entri"
       },
       "furniture": {
         "noun": "furnitur",
@@ -783,7 +784,8 @@
       "cost": "Biaya",
       "pieceCount": "Jumlah item",
       "pieceList": "Item dalam set",
-      "countsAs": "Dihitung sebagai"
+      "countsAs": "Dihitung sebagai",
+      "dishType": "Jenis hidangan"
     },
     "showMore": "Tampilkan lagi (sisa {count})",
     "metaTitles": {

@@ -171,7 +171,7 @@
     "home": "หน้าแรก",
     "neighbors": "เพื่อนบ้าน",
     "npcs": "NPC",
-    "gallery": "แกลลอรีโอมนิ",
+    "gallery": "Omnidex",
     "furniture": "เฟอร์นิเจอร์",
     "furniture-sets": "ชุดเฟอร์นิเจอร์",
     "clothing": "เสื้อผ้า",
@@ -204,7 +204,7 @@
       "community": "ชุมชน"
     },
     "tab": {
-      "gallery": "แกลลอรี"
+      "gallery": "Omnidex"
     }
   },
   "kinds": {
@@ -249,6 +249,9 @@
     "fish": "ปลา",
     "bug": "แมลง",
     "critter": "สัตว์"
+  },
+  "omnidexType": {
+    "dish": "อาหาร"
   },
   "season": {
     "spring": "ฤดูใบไม้ผลิ",
@@ -555,7 +558,6 @@
     "tileBlurb": {
       "neighbors": "ของขวัญ วันเกิด",
       "npcs": "ตลาดนัด, เรื่องราว",
-      "gallery": "ปลา แมลง พืชผล",
       "furniture": "เซ็ต ขนาด",
       "clothing": "เสื้อ หมวก รองเท้า",
       "recipes": "วัสดุ",
@@ -575,7 +577,8 @@
       "islets": "สิ่งมีชีวิต ของขึ้นชื่อ",
       "furniture-sets": "ทุกชิ้นในเซ็ต",
       "outfit-sets": "ทุกชิ้นในชุด",
-      "images": "อีโมจิ สติกเกอร์ ไอคอนทั้งหมด"
+      "images": "อีโมจิ สติกเกอร์ ไอคอนทั้งหมด",
+      "gallery": "ปลา แมลง พืชผล อาหาร"
     },
     "neighborsAll": "เพื่อนบ้านทั้ง {count} คน",
     "npcsAll": "NPC ทั้งหมด {count} คน",
@@ -673,9 +676,7 @@
         "searchPlaceholder": "ค้นหา NPC"
       },
       "gallery": {
-        "noun": "รายการ",
-        "intro": "ปลา แมลง สัตว์ พืชผล และวัสดุที่เก็บได้ทุกชนิด: หาได้ที่ไหน เมื่อไร และขายได้เท่าไร",
-        "searchPlaceholder": "ค้นหาแกลลอรี"
+        "noun": "รายการ"
       },
       "furniture": {
         "noun": "ชิ้น",
@@ -783,7 +784,8 @@
       "cost": "ค่าใช้จ่าย",
       "pieceCount": "จำนวนชิ้น",
       "pieceList": "ชิ้นในเซ็ต",
-      "countsAs": "นับเป็น"
+      "countsAs": "นับเป็น",
+      "dishType": "ประเภทอาหาร"
     },
     "showMore": "แสดงเพิ่มเติม (เหลืออีก {count})",
     "metaTitles": {

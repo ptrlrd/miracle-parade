@@ -32,7 +32,7 @@ A database of the game's facts, with a community editing layer on top for what t
 
 ## Capabilities and Constraints
 
-- Sections: Neighbors, Omni Gallery (fish, bugs, critters, crops, forage), Furniture, Recipes, Starsea (planetoids), Guides, Tools, Changelog.
+- Sections: Neighbors, Omnidex (fish, bugs, critters, crops, forage, cooked dishes), Furniture, Recipes, Starsea (planetoids), Guides, Tools, Changelog.
 - Global search, filterable directories with grid and table views, entity pages cross-linked in both directions.
 - One look in Trixie's colors, dark (a night sky) or light (a pale sky), with Kookoos flying among the stars. It follows the system setting until the visitor picks one.
 - All languages the game ships; interface and editorial text machine-translated from English as a base, human edits take precedence.
