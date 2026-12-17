@@ -32,6 +32,7 @@ class Settings(BaseSettings):
 
     frontend_url: str = "http://localhost:3000"
     cors_origins: str = "http://localhost:3000"
+    trusted_proxy_hosts: str = ""
 
     cookie_secure: bool = False
     session_ttl_hours: int = 168
@@ -59,6 +60,10 @@ class Settings(BaseSettings):
     @property
     def locale_list(self) -> list[str]:
         return [x.strip() for x in self.locales.split(",") if x.strip()]
+
+    @property
+    def trusted_proxy_list(self) -> list[str]:
+        return [x.strip() for x in self.trusted_proxy_hosts.split(",") if x.strip()]
 
     @property
     def cors_origin_list(self) -> list[str]:

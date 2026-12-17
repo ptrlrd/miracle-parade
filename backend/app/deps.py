@@ -1,3 +1,4 @@
+import ipaddress
 import threading
 import time
 from collections import defaultdict, deque
@@ -44,9 +45,51 @@ def get_principal(request: Request, db: Session = Depends(get_session)) -> Princ
     return Principal(user, Actor(user.id, user.role, is_bot=user.is_bot), row)
 
 
+def _trusted_peer(peer: str) -> bool:
+    if peer in get_settings().trusted_proxy_list:
+        return True
+    try:
+        address = ipaddress.ip_address(peer)
+    except ValueError:
+        return False
+    if isinstance(address, ipaddress.IPv6Address) and address.ipv4_mapped:
+        address = address.ipv4_mapped
+    return address.is_loopback or address.is_private
+
+
+def rate_key(address: str) -> str:
+    try:
+        parsed = ipaddress.ip_address(address.strip())
+    except ValueError:
+        return address
+    if isinstance(parsed, ipaddress.IPv6Address):
+        if parsed.ipv4_mapped:
+            return str(parsed.ipv4_mapped)
+        return str(ipaddress.ip_network(f"{parsed}/64", strict=False))
+    return str(parsed)
+
+
 def client_address(request: Request) -> str:
     peer = request.client.host if request.client else "?"
-    return request.headers.get("x-real-ip") or peer
+    forwarded = request.headers.get("x-real-ip") if _trusted_peer(peer) else None
+    return rate_key(forwarded or peer)
+
+
+def site_origins() -> set[str]:
+    settings = get_settings()
+    found = [settings.frontend_url, settings.site_url, *settings.cors_origin_list]
+    return {origin.strip().rstrip("/").lower() for origin in found if origin.strip()}
+
+
+def require_same_site_json(request: Request) -> None:
+    if request.headers.get("sec-fetch-site", "").lower() == "cross-site":
+        raise HTTPException(403, "This request has to come from the site.")
+    origin = request.headers.get("origin")
+    if origin is not None and origin.strip().rstrip("/").lower() not in site_origins():
+        raise HTTPException(403, "This request has to come from the site.")
+    kind = request.headers.get("content-type", "").split(";", 1)[0].strip().lower()
+    if kind != "application/json":
+        raise HTTPException(415, "Send JSON.")
 
 
 def require_principal(principal: Principal | None = Depends(get_principal)) -> Principal:

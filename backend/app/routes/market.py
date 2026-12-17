@@ -18,6 +18,7 @@ from app.deps import (
     read_limiter,
     require_actor,
     require_principal,
+    require_same_site_json,
     require_writer_request,
     write_limiter,
 )
@@ -293,6 +294,7 @@ def scan(
     else:
         if body.owner_ref is not None:
             raise Forbidden("Only API keys send an ownerRef.")
+        require_same_site_json(request)
         caller = _caller(request)
         write_limiter.check(
             f"market-scan:{caller}", market.SCANS_PER_WINDOW, window=market.SCAN_WINDOW_SECONDS
