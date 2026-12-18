@@ -25,6 +25,7 @@ import { SeasonalCreatures, type SeasonalCreature } from "@/app/components/calen
 import { seasonForMonth } from "@/app/components/home/today";
 import { cn } from "@/lib/cn";
 import { SharePage } from "@/app/components/share/SharePage";
+import { withMessages } from "@/app/components/shell/withMessages";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations();
@@ -42,7 +43,7 @@ function limitedSeasons(critter: Critter): Season[] | null {
   return found.size > 0 && found.size < SEASONS.length ? [...found] : null;
 }
 
-export default async function CalendarPage() {
+async function CalendarPage() {
   const t = await getTranslations();
   const format = await getSiteFormatter();
   const locale = (await getLocale()) as Locale;
@@ -345,3 +346,5 @@ export default async function CalendarPage() {
     </div>
   );
 }
+
+export default withMessages(["calendar", "events"], CalendarPage);

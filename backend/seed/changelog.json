@@ -6,6 +6,27 @@
       {
         "date": "2026-12-17",
         "title": {
+          "eng": "Chinese and Korean text now uses fonts that draw the right character shapes for its language, and pages outside Japanese load much less font data"
+        },
+        "href": "/changelog"
+      },
+      {
+        "date": "2026-12-17",
+        "title": {
+          "eng": "Pages load lighter: list pages, the home page and recipe pages send much less data up front"
+        },
+        "href": "/gallery"
+      },
+      {
+        "date": "2026-12-17",
+        "title": {
+          "eng": "Sign out is now easy to find: a button at the bottom of your account page and an entry in the menu"
+        },
+        "href": "/account"
+      },
+      {
+        "date": "2026-12-17",
+        "title": {
           "eng": "Recipes: dishes now list their ingredients and Chef Level, and the Made with filter follows Crafting or Cooking"
         },
         "href": "/recipes"

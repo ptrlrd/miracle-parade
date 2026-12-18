@@ -6,13 +6,14 @@ import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { BLUEPRINTS_PATH } from "@/lib/blueprints";
 import { getBlueprintTags } from "@/lib/blueprints-server";
+import { withMessages } from "@/app/components/shell/withMessages";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("blueprintSocial");
   return { title: t("savedTitle"), robots: { index: false, follow: false } };
 }
 
-export default async function SavedPage() {
+async function SavedPage() {
   const locale = (await getLocale()) as Locale;
   const [t, tb, tags] = await Promise.all([
     getTranslations("blueprintSocial"),
@@ -39,3 +40,5 @@ export default async function SavedPage() {
     </div>
   );
 }
+
+export default withMessages(["catchRecords", "tradeBoard"], SavedPage);

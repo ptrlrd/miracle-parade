@@ -47,6 +47,11 @@ describe("language alternates", () => {
     expect(languages.id).toBeUndefined();
   });
 
+  it("gives a translated page its own canonical and no links to the other languages", () => {
+    expect(alternatesFor("/gallery/starlit-koi", "jpn")).toEqual({ canonical: "/jpn/gallery/starlit-koi" });
+    expect(alternatesFor("/gallery/starlit-koi", "eng")).toEqual({ canonical: "/gallery/starlit-koi" });
+  });
+
   it("keeps English unprefixed and prefixes the rest", () => {
     expect(localePath("/", "eng")).toBe("/");
     expect(LOCALES.filter((locale) => locale !== "eng").map((locale) => localePath("/", locale))).toEqual(

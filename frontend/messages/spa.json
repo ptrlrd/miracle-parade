@@ -130,7 +130,6 @@
       "languageLead": "El idioma del sitio en todas las páginas.",
       "themeLead": "Se guarda en este navegador. Hasta que elijas, el sitio sigue a tu dispositivo.",
       "accountTitle": "Cuenta de Discord",
-      "signOutLead": "Cierra tu sesión en este navegador. Todo lo que guardaste sigue en tu cuenta.",
       "dataTitle": "Qué guardamos",
       "privacyLink": "Leer la página de privacidad",
       "removalLink": "Pedirlo en Discord"
@@ -794,7 +793,9 @@
     },
     "andMore": "y {count} más",
     "searchWiki": "Buscar «{q}» en toda la wiki",
-    "spentAt": "Se gasta en: {place}"
+    "spentAt": "Se gasta en: {place}",
+    "loadFailed": "No se pudo cargar la lista completa, así que estos resultados pueden estar incompletos.",
+    "tryAgain": "Reintentar"
   },
   "detail": {
     "breadcrumb": "Ruta de navegación",
@@ -1271,7 +1272,7 @@
     "lead": "Miracle Parade guarda lo mínimo posible sobre ti. Esto es todo.",
     "reading": {
       "title": "Leer el sitio",
-      "body": "No hace falta una cuenta y no hay anuncios. Usamos Google Tag Manager para cargar las estadísticas de visitas de Google Analytics, y así ver qué páginas se leen. Cuando se carga, los scripts de Google pueden establecer cookies y recibir tu dirección de red y datos básicos de tu navegador. El propio sitio también guarda dos totales diarios: cuántas veces se abrió cada página y qué palabras se buscaron. Con ellos no se guarda nada que te identifique, ni cookie, ni cuenta, ni dirección de red."
+      "body": "No hace falta una cuenta y no hay anuncios. Usamos Google Analytics directamente para recoger las estadísticas de visitas, y así ver qué páginas se leen. Cuando se carga, los scripts de Google pueden establecer cookies y recibir tu dirección de red y datos básicos de tu navegador. El propio sitio también guarda dos totales diarios: cuántas veces se abrió cada página y qué palabras se buscaron. Con ellos no se guarda nada que te identifique, ni cookie, ni cuenta, ni dirección de red."
     },
     "analytics": {
       "title": "Preferencia de analíticas",

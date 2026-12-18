@@ -130,7 +130,6 @@
       "languageLead": "O idioma do site em todas as páginas.",
       "themeLead": "Fica salvo neste navegador. Até você escolher, o site segue o seu aparelho.",
       "accountTitle": "Conta do Discord",
-      "signOutLead": "Sai da sua conta neste navegador. Tudo o que você salvou continua na sua conta.",
       "dataTitle": "O que guardamos",
       "privacyLink": "Ler a página de privacidade",
       "removalLink": "Pedir no Discord"
@@ -794,7 +793,9 @@
     },
     "andMore": "e mais {count}",
     "searchWiki": "Buscar “{q}” em toda a wiki",
-    "spentAt": "Gasto em: {place}"
+    "spentAt": "Gasto em: {place}",
+    "loadFailed": "Não foi possível carregar a lista completa, então estes resultados podem estar incompletos.",
+    "tryAgain": "Tentar de novo"
   },
   "detail": {
     "breadcrumb": "Trilha de navegação",
@@ -1271,7 +1272,7 @@
     "lead": "O Miracle Parade guarda o mínimo possível sobre você. Isto é tudo.",
     "reading": {
       "title": "Ao ler o site",
-      "body": "Não é preciso ter conta e não há anúncios. Usamos o Google Tag Manager para carregar estatísticas de visitas do Google Analytics, para sabermos quais páginas são lidas. Quando ele é carregado, os scripts do Google podem definir cookies e receber seu endereço de rede e informações básicas sobre seu navegador. O próprio site também guarda dois totais diários: quantas vezes cada página foi aberta e quais palavras foram pesquisadas. Nada que identifique você é guardado com eles, nem cookie, nem conta, nem endereço de rede."
+      "body": "Não é preciso ter conta e não há anúncios. Usamos o Google Analytics diretamente para coletar estatísticas de visitas, para sabermos quais páginas são lidas. Quando ele é carregado, os scripts do Google podem definir cookies e receber seu endereço de rede e informações básicas sobre seu navegador. O próprio site também guarda dois totais diários: quantas vezes cada página foi aberta e quais palavras foram pesquisadas. Nada que identifique você é guardado com eles, nem cookie, nem conta, nem endereço de rede."
     },
     "analytics": {
       "title": "Escolha sobre estatísticas",

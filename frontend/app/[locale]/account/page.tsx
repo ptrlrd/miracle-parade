@@ -5,13 +5,14 @@ import type { Locale } from "@/i18n/locales";
 import { listEntities, sectionCounts } from "@/lib/api";
 import { localize } from "@/lib/localize";
 import { artSource } from "@/lib/placeholder-art";
+import { withMessages } from "@/app/components/shell/withMessages";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("account");
   return { title: t("title"), robots: { index: false, follow: false } };
 }
 
-export default async function Page() {
+async function Page() {
   const locale = (await getLocale()) as Locale;
   const [neighbors, planetoids, totals] = await Promise.all([
     listEntities("neighbor"),
@@ -30,3 +31,5 @@ export default async function Page() {
     />
   );
 }
+
+export default withMessages(["biome", "browse", "catchRecords", "daily", "detail", "marketBoard", "privacy", "profit", "shareCard", "studio", "tradeBoard"], Page);

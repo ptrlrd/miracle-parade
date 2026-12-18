@@ -19,6 +19,7 @@ import type { Entity, EntityRef, Localized } from "@/types/game-data";
 import { PageData } from "@/app/components/server/PageData";
 import { TitleMark } from "@/app/components/icons/ArtMark";
 import { SharePage } from "@/app/components/share/SharePage";
+import { withMessages } from "@/app/components/shell/withMessages";
 
 const REF_BATCH = 150;
 
@@ -37,7 +38,7 @@ async function entitiesFor(refs: EntityRef[]): Promise<Map<string, Entity>> {
   return new Map(found.flat().map((entity) => [entity.id, entity]));
 }
 
-export default async function GiftFinderPage() {
+async function GiftFinderPage() {
   const [locale, t, list] = await Promise.all([
     getLocale() as Promise<Locale>,
     getTranslations(),
@@ -110,3 +111,5 @@ export default async function GiftFinderPage() {
     </div>
   );
 }
+
+export default withMessages(["gifts"], GiftFinderPage);

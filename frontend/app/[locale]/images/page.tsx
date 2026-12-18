@@ -20,6 +20,7 @@ import {
 import { localize } from "@/lib/localize";
 import { pageMetadata } from "@/lib/seo";
 import { TitleMark } from "@/app/components/icons/ArtMark";
+import { withMessages } from "@/app/components/shell/withMessages";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("images");
@@ -45,7 +46,7 @@ async function loadIcons(locale: Locale): Promise<IconEntry[]> {
   }
 }
 
-export default async function ImagesPage() {
+async function ImagesPage() {
   const locale = (await getLocale()) as Locale;
   const [t, tAll, banners, icons] = await Promise.all([
     getTranslations("images"),
@@ -209,3 +210,5 @@ export default async function ImagesPage() {
     </div>
   );
 }
+
+export default withMessages(["images"], ImagesPage);

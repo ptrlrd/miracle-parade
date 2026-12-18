@@ -64,52 +64,52 @@ colors:
   planet-shade: "#2f7d49"
 typography:
   hero:
-    fontFamily: "Baloo 2, Zen Maru Gothic, Nunito, sans-serif"
+    fontFamily: "Baloo 2, Nunito, system-ui, sans-serif"
     fontSize: "clamp(2.25rem, 1.3rem + 4.2vw, 3.75rem)"
     fontWeight: 800
     lineHeight: 0.98
   title:
-    fontFamily: "Baloo 2, Zen Maru Gothic, Nunito, sans-serif"
+    fontFamily: "Baloo 2, Nunito, system-ui, sans-serif"
     fontSize: "clamp(2rem, 1.5rem + 2.2vw, 2.875rem)"
     fontWeight: 800
     lineHeight: 1.02
   heading:
-    fontFamily: "Baloo 2, Zen Maru Gothic, Nunito, sans-serif"
+    fontFamily: "Baloo 2, Nunito, system-ui, sans-serif"
     fontSize: "clamp(1.375rem, 1.25rem + 0.6vw, 1.6875rem)"
     fontWeight: 800
     lineHeight: 1.12
   headline:
-    fontFamily: "Baloo 2, Zen Maru Gothic, Nunito, sans-serif"
+    fontFamily: "Baloo 2, Nunito, system-ui, sans-serif"
     fontSize: "clamp(1.3125rem, 1.22rem + 0.4vw, 1.5rem)"
     fontWeight: 800
     lineHeight: 1.1
   subhead:
-    fontFamily: "Baloo 2, Zen Maru Gothic, Nunito, sans-serif"
+    fontFamily: "Baloo 2, Nunito, system-ui, sans-serif"
     fontSize: "1.1875rem"
     fontWeight: 800
     lineHeight: 1.15
   lead:
-    fontFamily: "Nunito, Zen Maru Gothic, system-ui, sans-serif"
+    fontFamily: "Nunito, system-ui, sans-serif"
     fontSize: "1.0625rem"
     fontWeight: 600
     lineHeight: 1.6
   small:
-    fontFamily: "Nunito, Zen Maru Gothic, system-ui, sans-serif"
+    fontFamily: "Nunito, system-ui, sans-serif"
     fontSize: "0.9375rem"
     fontWeight: 600
     lineHeight: 1.45
   body:
-    fontFamily: "Nunito, Zen Maru Gothic, system-ui, sans-serif"
+    fontFamily: "Nunito, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 600
     lineHeight: 1.5
   fine:
-    fontFamily: "Nunito, Zen Maru Gothic, system-ui, sans-serif"
+    fontFamily: "Nunito, system-ui, sans-serif"
     fontSize: "0.84375rem"
     fontWeight: 600
     lineHeight: 1.42
   micro:
-    fontFamily: "Nunito, Zen Maru Gothic, system-ui, sans-serif"
+    fontFamily: "Nunito, system-ui, sans-serif"
     fontSize: "0.75rem"
     fontWeight: 600
     lineHeight: 1.33
@@ -239,10 +239,12 @@ Art sits on six pastels (`tile-pink`, `-blue`, `-green`, `-plum`, `-yellow`, `-c
 
 ## Typography
 
-**Display Font:** Baloo 2 (with Zen Maru Gothic, Nunito)
-**Body Font:** Nunito (with Zen Maru Gothic, system-ui)
+**Display Font:** Baloo 2 (with Nunito, system-ui)
+**Body Font:** Nunito (with system-ui)
 
 **Character:** A round, chunky display face over a soft rounded sans: friendly and game-like without being childish.
+
+**CJK and Thai.** The Latin faces carry no CJK glyphs, so the language of the page picks the fallback. Japanese pages add Zen Maru Gothic (downloaded in slices, only when a page has Japanese text) and the Japanese system faces. Simplified Chinese, Traditional Chinese, Korean and Thai pages use their own system faces (PingFang, Microsoft YaHei or JhengHei, Apple SD Gothic Neo or Malgun Gothic, Noto Sans CJK) and never a Japanese font. Every other page ends in `system-ui`, so CJK text on it takes the visitor's own regional glyphs; text whose language is known carries a `lang` attribute so it resolves to its own stack.
 
 ### Hierarchy
 - **Hero** (800, clamp(2.25rem to 3.75rem), 0.98): the home page headline only.

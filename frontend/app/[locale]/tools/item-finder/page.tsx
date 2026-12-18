@@ -6,13 +6,14 @@ import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
 import { TitleMark } from "@/app/components/icons/ArtMark";
 import { SharePage } from "@/app/components/share/SharePage";
+import { withMessages } from "@/app/components/shell/withMessages";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("itemFinder");
   return pageMetadata("/tools/item-finder", { title: t("pageTitle"), description: t("lead") });
 }
 
-export default async function ItemFinderPage() {
+async function ItemFinderPage() {
   const t = await getTranslations();
 
   return (
@@ -43,3 +44,5 @@ export default async function ItemFinderPage() {
     </div>
   );
 }
+
+export default withMessages(["itemFinder"], ItemFinderPage);

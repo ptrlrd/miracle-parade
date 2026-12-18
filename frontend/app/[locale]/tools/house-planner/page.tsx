@@ -8,6 +8,7 @@ import { getHouseNames, getPlannerPieces } from "@/lib/planner-furniture";
 import { pageMetadata } from "@/lib/seo";
 import { TitleMark } from "@/app/components/icons/ArtMark";
 import { SharePage } from "@/app/components/share/SharePage";
+import { withMessages } from "@/app/components/shell/withMessages";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("planner");
@@ -17,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default async function HousePlannerPage() {
+async function HousePlannerPage() {
   const [locale, t] = await Promise.all([getLocale() as Promise<Locale>, getTranslations()]);
   const [pieces, houseNames] = await Promise.all([getPlannerPieces(locale), getHouseNames(locale)]);
 
@@ -49,3 +50,5 @@ export default async function HousePlannerPage() {
     </div>
   );
 }
+
+export default withMessages(["detail", "planner", "voyage"], HousePlannerPage);

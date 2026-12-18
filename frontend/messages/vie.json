@@ -130,7 +130,6 @@
       "languageLead": "Ngôn ngữ của trang trên mọi trang.",
       "themeLead": "Được lưu trong trình duyệt này. Cho đến khi bạn chọn, trang sẽ theo thiết bị của bạn.",
       "accountTitle": "Tài khoản Discord",
-      "signOutLead": "Đăng xuất trên trình duyệt này. Mọi thứ bạn đã lưu vẫn ở trong tài khoản.",
       "dataTitle": "Những gì chúng tôi lưu",
       "privacyLink": "Đọc trang quyền riêng tư",
       "removalLink": "Yêu cầu trên Discord"
@@ -794,7 +793,9 @@
     },
     "andMore": "và {count} nơi khác",
     "searchWiki": "Tìm “{q}” trên toàn bộ wiki",
-    "spentAt": "Dùng tại: {place}"
+    "spentAt": "Dùng tại: {place}",
+    "loadFailed": "Không tải được danh sách đầy đủ nên các kết quả này có thể chưa đủ.",
+    "tryAgain": "Thử lại"
   },
   "detail": {
     "breadcrumb": "Đường dẫn",
@@ -1271,7 +1272,7 @@
     "lead": "Miracle Parade lưu càng ít thông tin về bạn càng tốt. Dưới đây là toàn bộ.",
     "reading": {
       "title": "Khi đọc trang",
-      "body": "Không cần tài khoản và không có quảng cáo. Chúng tôi dùng Google Tag Manager để tải số liệu thống kê lượt truy cập từ Google Analytics, nhờ đó biết được trang nào được đọc. Khi được tải, các tập lệnh của Google có thể đặt cookie và nhận địa chỉ mạng cùng thông tin cơ bản về trình duyệt của bạn. Bản thân trang web cũng lưu hai tổng số hằng ngày: mỗi trang được mở bao nhiêu lần và những từ nào được tìm kiếm. Không có gì nhận dạng bạn được lưu cùng với chúng, không cookie, tài khoản hay địa chỉ mạng."
+      "body": "Không cần tài khoản và không có quảng cáo. Chúng tôi dùng trực tiếp Google Analytics để thu thập số liệu thống kê lượt truy cập, nhờ đó biết được trang nào được đọc. Khi được tải, các tập lệnh của Google có thể đặt cookie và nhận địa chỉ mạng cùng thông tin cơ bản về trình duyệt của bạn. Bản thân trang web cũng lưu hai tổng số hằng ngày: mỗi trang được mở bao nhiêu lần và những từ nào được tìm kiếm. Không có gì nhận dạng bạn được lưu cùng với chúng, không cookie, tài khoản hay địa chỉ mạng."
     },
     "analytics": {
       "title": "Lựa chọn về phân tích",

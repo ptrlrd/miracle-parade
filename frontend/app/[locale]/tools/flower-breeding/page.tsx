@@ -19,6 +19,7 @@ import { ENTITY_KINDS, type Entity, type EntityKind, type EntityRef } from "@/ty
 import { PageData } from "@/app/components/server/PageData";
 import { TitleMark } from "@/app/components/icons/ArtMark";
 import { SharePage } from "@/app/components/share/SharePage";
+import { withMessages } from "@/app/components/shell/withMessages";
 
 const HOW = ["same", "plant", "water", "helper", "bud", "revert"] as const;
 const QUESTIONS = ["random", "limit", "pairs", "odds"] as const;
@@ -54,7 +55,7 @@ function shortName(name: string, species: string): string {
     : name;
 }
 
-export default async function FlowerBreedingPage() {
+async function FlowerBreedingPage() {
   const [locale, t, table, cheatSheet] = await Promise.all([
     getLocale() as Promise<Locale>,
     getTranslations(),
@@ -182,3 +183,5 @@ export default async function FlowerBreedingPage() {
     </div>
   );
 }
+
+export default withMessages(["flowers"], FlowerBreedingPage);

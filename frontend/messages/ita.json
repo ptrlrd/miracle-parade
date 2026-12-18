@@ -130,7 +130,6 @@
       "languageLead": "La lingua del sito in tutte le pagine.",
       "themeLead": "Salvato in questo browser. Finché non scegli, il sito segue il tuo dispositivo.",
       "accountTitle": "Account Discord",
-      "signOutLead": "Esci da questo browser. Tutto ciò che hai salvato resta nel tuo account.",
       "dataTitle": "Cosa conserviamo",
       "privacyLink": "Leggi la pagina sulla privacy",
       "removalLink": "Chiedi su Discord"
@@ -794,7 +793,9 @@
     },
     "andMore": "e altri {count}",
     "searchWiki": "Cerca «{q}» in tutta la wiki",
-    "spentAt": "Si spende: {place}"
+    "spentAt": "Si spende: {place}",
+    "loadFailed": "Non è stato possibile caricare l'elenco completo, quindi questi risultati potrebbero essere incompleti.",
+    "tryAgain": "Riprova"
   },
   "detail": {
     "breadcrumb": "Percorso di navigazione",
@@ -1271,7 +1272,7 @@
     "lead": "Miracle Parade conserva su di te il meno possibile. Ecco tutto.",
     "reading": {
       "title": "Leggere il sito",
-      "body": "Non serve un account e non ci sono pubblicità. Usiamo Google Tag Manager per caricare le statistiche sui visitatori di Google Analytics, così possiamo vedere quali pagine vengono lette. Quando è caricato, gli script di Google possono impostare cookie e ricevere il tuo indirizzo di rete e dati di base sul tuo browser. Il sito stesso conserva anche due totali giornalieri: quante volte è stata aperta ciascuna pagina e quali parole sono state cercate. Insieme a questi non viene conservato nulla che ti identifichi, nessun cookie, account o indirizzo di rete."
+      "body": "Non serve un account e non ci sono pubblicità. Usiamo direttamente Google Analytics per raccogliere le statistiche sui visitatori, così possiamo vedere quali pagine vengono lette. Quando è caricato, gli script di Google possono impostare cookie e ricevere il tuo indirizzo di rete e dati di base sul tuo browser. Il sito stesso conserva anche due totali giornalieri: quante volte è stata aperta ciascuna pagina e quali parole sono state cercate. Insieme a questi non viene conservato nulla che ti identifichi, nessun cookie, account o indirizzo di rete."
     },
     "analytics": {
       "title": "Scelta sulle statistiche",

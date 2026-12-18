@@ -131,6 +131,15 @@ export async function getCalendar(): Promise<CalendarData | null> {
   return backendGet<CalendarData>("/api/datasets/calendar");
 }
 
+export async function listEntitiesFor<K extends EntityKind>(
+  kind: K,
+  locale: Locale,
+): Promise<EntityByKind[K][]> {
+  if (!remote()) return listEntities(kind);
+  const path = `/api/${kind}${buildQuery({ langs: locale })}`;
+  return withIsletPictures((await backendGetShared<EntityByKind[K][]>(path)) ?? []);
+}
+
 export async function listEntities<K extends EntityKind>(
   kind: K,
   opts: ListOptions = {},

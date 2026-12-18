@@ -10,6 +10,7 @@ import type {
 } from "./types";
 
 const RESERVED = new Set(["q", "sort", "view", "found", "hour"]);
+export const CHUNK = 60;
 const HOURS_IN_DAY = 24;
 export const HOUR_NOW = "now";
 
@@ -110,6 +111,14 @@ export function secondaryFilterCount(state: BrowseState, config: BrowseConfig): 
       .filter((facet) => !config.primary.includes(facet.key))
       .reduce((sum, facet) => sum + (state.facets[facet.key]?.length ?? 0), 0) +
     (state.hour === null ? 0 : 1)
+  );
+}
+
+export function isDefaultQuery(state: BrowseState, config: BrowseConfig): boolean {
+  return (
+    state.q.trim() === "" &&
+    activeFilterCount(state) === 0 &&
+    state.sort === (config.sorts[0]?.key ?? "catalog")
   );
 }
 

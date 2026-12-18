@@ -406,7 +406,6 @@
       "languageLead": "The language the site uses on every page.",
       "themeLead": "Kept in this browser. Until you pick one, the site follows your device.",
       "accountTitle": "Discord account",
-      "signOutLead": "Signs you out in this browser. Everything you saved stays with your account.",
       "dataTitle": "What we keep",
       "privacyLink": "Read the privacy page",
       "removalLink": "Ask on Discord"
@@ -925,6 +924,8 @@
     "searchChip": "Search",
     "remove": "Remove filter",
     "showResults": "Show results",
+    "loadFailed": "The full list could not be loaded, so these results may be incomplete.",
+    "tryAgain": "Try again",
     "emptyTitle": "No matches",
     "emptyBody": "Try removing a filter or searching for something else.",
     "nameColumn": "Name",
@@ -1554,7 +1555,7 @@
     "lead": "Miracle Parade keeps as little about you as it can. This is all of it.",
     "reading": {
       "title": "Reading the site",
-      "body": "No account is needed and there are no ads. We use Google Tag Manager to load visitor statistics from Google Analytics, so we can see which pages are read. When it is loaded, Google's scripts may set cookies and receive your network address and basic details about your browser. The site itself also keeps two daily totals: how many times each page was opened, and which words were searched for. Nothing that identifies you is stored with them, no cookie, account or network address."
+      "body": "No account is needed and there are no ads. We use Google Analytics directly to collect visitor statistics, so we can see which pages are read. When it is loaded, Google's scripts may set cookies and receive your network address and basic details about your browser. The site itself also keeps two daily totals: how many times each page was opened, and which words were searched for. Nothing that identifies you is stored with them, no cookie, account or network address."
     },
     "analytics": {
       "title": "Analytics choice",

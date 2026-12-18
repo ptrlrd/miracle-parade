@@ -9,6 +9,7 @@ import { Link } from "@/i18n/navigation";
 import { faqPageData } from "@/lib/markdown";
 import { absoluteUrl, jsonLd, pageMetadata } from "@/lib/seo";
 import { samplePassportPath } from "@/lib/share-card/sample";
+import { withMessages } from "@/app/components/shell/withMessages";
 
 const STEPS = ["signIn", "details", "share"] as const;
 const QUESTIONS = ["shown", "uid", "shape", "remove"] as const;
@@ -22,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default async function PassportPage() {
+async function PassportPage() {
   const t = await getTranslations("passportPage");
   const nav = await getTranslations("nav");
 
@@ -129,3 +130,5 @@ export default async function PassportPage() {
     </div>
   );
 }
+
+export default withMessages(["biome", "browse", "detail", "marketBoard", "passportPage", "profit", "shareCard"], PassportPage);

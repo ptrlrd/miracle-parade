@@ -9,7 +9,7 @@ import { mainLinkProps, TileFacts } from "./BrowseResults";
 import { BrowseValueView } from "./BrowseValueView";
 import type { PreviewHandlers } from "./HoverPreview";
 import { LinkPreviewContext } from "./preview-context";
-import type { BrowseConfig, BrowseItem, BrowseLink } from "./types";
+import type { BrowseConfig, BrowseCard, BrowseLink } from "./types";
 
 function Resident({ link }: { link: BrowseLink }) {
   const previewHandlers = use(LinkPreviewContext);
@@ -33,9 +33,9 @@ export function StarseaLine({
   config,
   handlersFor,
 }: {
-  items: BrowseItem[];
+  items: BrowseCard[];
   config: BrowseConfig;
-  handlersFor: (item: BrowseItem) => PreviewHandlers;
+  handlersFor: (item: BrowseCard) => PreviewHandlers;
 }) {
   const bs = useTranslations("browse");
   const stops = config.stops ?? [];

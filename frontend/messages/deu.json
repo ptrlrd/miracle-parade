@@ -130,7 +130,6 @@
       "languageLead": "Die Sprache der Website auf allen Seiten.",
       "themeLead": "Wird in diesem Browser gespeichert. Bis du wählst, folgt die Website deinem Gerät.",
       "accountTitle": "Discord-Konto",
-      "signOutLead": "Meldet dich in diesem Browser ab. Alles Gespeicherte bleibt in deinem Konto.",
       "dataTitle": "Was wir speichern",
       "privacyLink": "Datenschutzseite lesen",
       "removalLink": "Auf Discord fragen"
@@ -794,7 +793,9 @@
     },
     "andMore": "und {count} weitere",
     "searchWiki": "Das ganze Wiki nach „{q}“ durchsuchen",
-    "spentAt": "Ausgeben: {place}"
+    "spentAt": "Ausgeben: {place}",
+    "loadFailed": "Die vollständige Liste konnte nicht geladen werden, deshalb sind diese Ergebnisse vielleicht unvollständig.",
+    "tryAgain": "Erneut versuchen"
   },
   "detail": {
     "breadcrumb": "Brotkrumenpfad",
@@ -1271,7 +1272,7 @@
     "lead": "Miracle Parade speichert so wenig über dich wie möglich. Das hier ist alles.",
     "reading": {
       "title": "Die Seite lesen",
-      "body": "Du brauchst kein Konto, und es gibt keine Werbung. Wir nutzen Google Tag Manager, um Besucherstatistiken von Google Analytics zu laden, damit wir sehen, welche Seiten gelesen werden. Wenn das geladen ist, können die Skripte von Google Cookies setzen und deine Netzwerkadresse sowie grundlegende Angaben zu deinem Browser erhalten. Die Seite selbst führt außerdem zwei Tagessummen: wie oft jede Seite geöffnet wurde und nach welchen Wörtern gesucht wurde. Nichts, was dich identifiziert, wird mit ihnen gespeichert, kein Cookie, kein Konto und keine Netzwerkadresse."
+      "body": "Du brauchst kein Konto, und es gibt keine Werbung. Wir nutzen Google Analytics direkt, um Besucherstatistiken zu erfassen, damit wir sehen, welche Seiten gelesen werden. Wenn das geladen ist, können die Skripte von Google Cookies setzen und deine Netzwerkadresse sowie grundlegende Angaben zu deinem Browser erhalten. Die Seite selbst führt außerdem zwei Tagessummen: wie oft jede Seite geöffnet wurde und nach welchen Wörtern gesucht wurde. Nichts, was dich identifiziert, wird mit ihnen gespeichert, kein Cookie, kein Konto und keine Netzwerkadresse."
     },
     "analytics": {
       "title": "Analyse-Einstellung",

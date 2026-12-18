@@ -82,13 +82,16 @@ export function ruleMatches(rule: TodayRule, now: PlanetConditions): boolean {
   return true;
 }
 
-export interface OutNow {
-  entry: TodayEntry;
+export interface OutNow<E extends { rules: TodayRule[] } = TodayEntry> {
+  entry: E;
   places: string[];
 }
 
-export function outNow(entries: readonly TodayEntry[], now: PlanetConditions): OutNow[] {
-  const out: OutNow[] = [];
+export function outNow<E extends { rules: TodayRule[] }>(
+  entries: readonly E[],
+  now: PlanetConditions,
+): OutNow<E>[] {
+  const out: OutNow<E>[] = [];
   for (const entry of entries) {
     const places = new Set<string>();
     for (const rule of entry.rules) {
@@ -98,6 +101,40 @@ export function outNow(entries: readonly TodayEntry[], now: PlanetConditions): O
     if (places.size > 0) out.push({ entry, places: [...places] });
   }
   return out;
+}
+
+export const CARD_ROW = 5;
+
+export type TodayCardEntry = Pick<TodayEntry, "art" | "kind" | "slug" | "name" | "rules">;
+
+export interface TodayCardData {
+  entries: TodayCardEntry[];
+  counts: number[];
+}
+
+export function conditionIndex({ season, hour, weather }: PlanetConditions): number {
+  return (SEASONS.indexOf(season) * 24 + hour) * WEATHERS.length + WEATHERS.indexOf(weather);
+}
+
+export function todayCardData(entries: readonly TodayEntry[]): TodayCardData {
+  const counts: number[] = new Array(SEASONS.length * 24 * WEATHERS.length).fill(0);
+  const shown = new Set<TodayEntry>();
+  for (const season of SEASONS) {
+    for (let hour = 0; hour < 24; hour++) {
+      for (const weather of WEATHERS) {
+        const now = { season, hour, weather };
+        const out = outNow(entries, now);
+        counts[conditionIndex(now)] = out.length;
+        for (const { entry } of out.slice(0, CARD_ROW)) shown.add(entry);
+      }
+    }
+  }
+  return {
+    entries: entries
+      .filter((entry) => shown.has(entry))
+      .map(({ art, kind, slug, name, rules }) => ({ art, kind, slug, name, rules })),
+    counts,
+  };
 }
 
 export function daysUntilBirthday(

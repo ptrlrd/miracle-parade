@@ -14,15 +14,15 @@ import { cn } from "@/lib/cn";
 import { applies, BrowseValueView } from "./BrowseValueView";
 import type { PreviewHandlers } from "./HoverPreview";
 import { SortArrow } from "./icons";
-import type { BrowseConfig, BrowseItem, BrowseLink, BrowseSort, BrowseValue } from "./types";
+import type { BrowseConfig, BrowseCard, BrowseLink, BrowseSort, BrowseValue } from "./types";
 
 interface ResultsProps {
-  items: BrowseItem[];
+  items: BrowseCard[];
   config: BrowseConfig;
-  handlersFor: (item: BrowseItem) => PreviewHandlers;
+  handlersFor: (item: BrowseCard) => PreviewHandlers;
 }
 
-export function TileFacts({ item, config }: { item: BrowseItem; config: BrowseConfig }) {
+export function TileFacts({ item, config }: { item: BrowseCard; config: BrowseConfig }) {
   const lines = config.plate
     .map((line) => ({
       draw: line.draw,
@@ -91,7 +91,7 @@ export function mainLinkProps(handlers: PreviewHandlers) {
 const LABELED = /^(.{1,30}?)\s*[:：]\s*(\S.*)$/u;
 const COMMON_LABEL = 3;
 
-function commonLabels(items: readonly BrowseItem[]): ReadonlySet<string> {
+function commonLabels(items: readonly BrowseCard[]): ReadonlySet<string> {
   const counts = new Map<string, number>();
   for (const item of items) {
     const label = LABELED.exec(item.name)?.[1];
@@ -111,7 +111,7 @@ export function EntityTile({
   handlers,
   labels = new Set(),
 }: {
-  item: BrowseItem;
+  item: BrowseCard;
   config: BrowseConfig;
   handlers: PreviewHandlers;
   labels?: ReadonlySet<string>;

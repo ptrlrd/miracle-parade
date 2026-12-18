@@ -3,6 +3,7 @@ import {
   applyState,
   clearFilters,
   defaultState,
+  isDefaultQuery,
   nextSortForField,
   offeredOptions,
   outAtHour,
@@ -122,6 +123,20 @@ describe("browse URL state", () => {
       expect(query).toBe(key === "catalog" ? "" : `sort=${key}`);
       expect(parseState(query, config).sort).toBe(key);
     }
+  });
+});
+
+describe("default query", () => {
+  it("ignores the view and nothing else", () => {
+    const base = defaultState(config);
+    expect(isDefaultQuery(base, config)).toBe(true);
+    expect(isDefaultQuery({ ...base, view: "list" }, config)).toBe(true);
+    expect(isDefaultQuery({ ...base, q: " " }, config)).toBe(true);
+    expect(isDefaultQuery({ ...base, q: "ko" }, config)).toBe(false);
+    expect(isDefaultQuery({ ...base, sort: "name" }, config)).toBe(false);
+    expect(isDefaultQuery({ ...base, found: "yes" }, config)).toBe(false);
+    expect(isDefaultQuery({ ...base, hour: 3 }, config)).toBe(false);
+    expect(isDefaultQuery({ ...base, facets: { type: ["fish"] } }, config)).toBe(false);
   });
 });
 

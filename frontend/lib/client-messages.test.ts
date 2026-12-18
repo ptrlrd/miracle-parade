@@ -1,61 +1,86 @@
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { clientMessages, SERVER_ONLY_MESSAGES } from "./client-messages";
+import { clientMessages, pickMessages, SHELL_MESSAGES } from "./client-messages";
+import {
+  appFiles,
+  clientNamespaces,
+  clientReachable,
+  closure,
+  dynamicReads,
+  layoutChain,
+  pageFiles,
+  read,
+  ROOT_DIR,
+} from "./message-usage";
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const IMPORT = /(?:from|import)\s*\(?\s*["']([^"']+)["']/g;
-const READS_MESSAGES = /useTranslations|useMessages/;
+const ENGLISH = JSON.parse(readFileSync(join(ROOT_DIR, "messages", "eng.json"), "utf8")) as Record<string, unknown>;
+const SHELL: ReadonlySet<string> = new Set(SHELL_MESSAGES);
+const LOCALE_FOLDER = join(ROOT_DIR, "app", "[locale]");
+const DECLARATION = /(?:<PageMessages\s+names=\{|withMessages\()\[([^\]]*)\]/g;
 
-function sources(folder: string): string[] {
-  return readdirSync(folder).flatMap((name) => {
-    const path = join(folder, name);
-    if (statSync(path).isDirectory()) return sources(path);
-    return /\.tsx?$/.test(name) && !name.includes(".test.") ? [path] : [];
-  });
-}
-
-function target(owner: string, spec: string): string | null {
-  const base = spec.startsWith("@/") ? join(ROOT, spec.slice(2)) : spec.startsWith(".") ? resolve(dirname(owner), spec) : null;
-  if (!base) return null;
-  const options = [base, `${base}.ts`, `${base}.tsx`, join(base, "index.ts"), join(base, "index.tsx")];
-  return options.find((path) => existsSync(path) && statSync(path).isFile()) ?? null;
-}
-
-function clientFiles(): string[] {
-  const all = ["app", "lib", "i18n"].flatMap((folder) => sources(join(ROOT, folder)));
-  const seen = new Set<string>();
-  const waiting = all.filter((path) => /^\s*["']use client["']/.test(readFileSync(path, "utf8")));
-  while (waiting.length > 0) {
-    const path = waiting.pop()!;
-    if (seen.has(path)) continue;
-    seen.add(path);
-    for (const [, spec] of readFileSync(path, "utf8").matchAll(IMPORT)) {
-      const next = target(path, spec);
-      if (next && !seen.has(next)) waiting.push(next);
+function declared(files: Iterable<string>): Set<string> {
+  const names = new Set<string>();
+  for (const path of files) {
+    for (const [, list] of read(path).matchAll(DECLARATION)) {
+      for (const [, name] of list.matchAll(/["']([A-Za-z]+)["']/g)) names.add(name);
     }
   }
-  return [...seen];
+  return names;
+}
+
+function shellEntries(): string[] {
+  return ["layout.tsx", "not-found.tsx", "loading.tsx", "error.tsx"]
+    .map((name) => join(LOCALE_FOLDER, name))
+    .filter((path) => appFiles().includes(path));
 }
 
 describe("the messages sent to the browser", () => {
-  it("leave out only the sections no browser component reads", () => {
-    const files = clientFiles().filter((path) => READS_MESSAGES.test(readFileSync(path, "utf8")));
-    expect(files.length).toBeGreaterThan(20);
-    for (const path of files) {
-      const text = readFileSync(path, "utf8");
-      for (const name of SERVER_ONLY_MESSAGES) {
-        expect(new RegExp(`\\b${name}\\b`).test(text), `${path} mentions ${name}`).toBe(false);
-      }
-    }
+  it("send the shell sections that exist and nothing else", () => {
+    for (const name of SHELL_MESSAGES) expect(ENGLISH).toHaveProperty(name);
+    const sent = Object.keys(clientMessages(ENGLISH));
+    expect(sent.sort()).toEqual([...SHELL_MESSAGES].sort());
+  });
+
+  it("pick only the sections asked for", () => {
+    expect(Object.keys(pickMessages({ a: 1, b: 2, c: 3 }, ["a", "c", "missing"]))).toEqual(["a", "c"]);
+  });
+
+  it("never read a section by a name computed at run time", () => {
+    const offenders = appFiles().filter((path) => clientReachable().has(path) && dynamicReads(path));
+    expect(offenders).toEqual([]);
+  });
+
+  it("cover everything the layout and its fallbacks read in the browser", () => {
+    const needed = clientNamespaces(closure(shellEntries()));
+    const missing = [...needed].filter((name) => !SHELL.has(name));
+    expect(missing).toEqual([]);
   }, 30000);
 
-  it("keep every other section and exist in the message file", () => {
-    const messages = JSON.parse(readFileSync(join(ROOT, "messages", "eng.json"), "utf8"));
-    for (const name of SERVER_ONLY_MESSAGES) expect(messages).toHaveProperty(name);
-    const sent = clientMessages(messages);
-    expect(Object.keys(sent)).toHaveLength(Object.keys(messages).length - SERVER_ONLY_MESSAGES.length);
-    expect(sent).toHaveProperty("nav");
-  });
+  it("keep no shell section that the layout never reads", () => {
+    const needed = clientNamespaces(closure(shellEntries()));
+    const spare = SHELL_MESSAGES.filter((name) => !needed.has(name));
+    const tiny = spare.filter((name) => JSON.stringify(ENGLISH[name]).length > 1100);
+    expect(tiny).toEqual([]);
+  }, 30000);
+
+  it("have every page ship the sections its browser components read", () => {
+    const pages = pageFiles();
+    expect(pages.length).toBeGreaterThan(40);
+    const problems: string[] = [];
+    for (const page of pages) {
+      const files = closure([page]);
+      const shipped = declared(closure([page, ...layoutChain(page)]));
+      for (const name of clientNamespaces(files)) {
+        if (!SHELL.has(name) && !shipped.has(name)) problems.push(`${page.replace(ROOT_DIR, "")} needs ${name}`);
+      }
+    }
+    expect(problems).toEqual([]);
+  }, 60000);
+
+  it("only name sections that exist", () => {
+    for (const path of appFiles()) {
+      for (const name of declared([path])) expect(ENGLISH, `${path} declares ${name}`).toHaveProperty(name);
+    }
+  }, 30000);
 });

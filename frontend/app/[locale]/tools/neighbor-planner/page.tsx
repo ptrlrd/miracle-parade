@@ -20,6 +20,7 @@ import { pageMetadata } from "@/lib/seo";
 import type { Entity, EntityKind, Localized } from "@/types/game-data";
 import { TitleMark } from "@/app/components/icons/ArtMark";
 import { SharePage } from "@/app/components/share/SharePage";
+import { withMessages } from "@/app/components/shell/withMessages";
 
 const SKILLS = ["mining", "woodcutting", "fishing", "bug-catching", "beachcombing", "harvesting"];
 const RATING: Record<string, PlannerRating> = {
@@ -47,7 +48,7 @@ function skillKey(english: string): string {
   return english.toLowerCase().replace(/\s+/g, "-");
 }
 
-export default async function NeighborPlannerPage() {
+async function NeighborPlannerPage() {
   const [locale, t, planner, companions] = await Promise.all([
     getLocale() as Promise<Locale>,
     getTranslations(),
@@ -186,3 +187,5 @@ export default async function NeighborPlannerPage() {
     </div>
   );
 }
+
+export default withMessages(["neighborPlanner"], NeighborPlannerPage);

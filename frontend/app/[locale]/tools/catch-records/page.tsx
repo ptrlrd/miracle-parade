@@ -11,13 +11,14 @@ import { artSource } from "@/lib/placeholder-art";
 import { pageMetadata } from "@/lib/seo";
 import { TitleMark } from "@/app/components/icons/ArtMark";
 import { SharePage } from "@/app/components/share/SharePage";
+import { withMessages } from "@/app/components/shell/withMessages";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("catchRecords");
   return pageMetadata("/tools/catch-records", { title: t("pageTitle"), description: t("lead") });
 }
 
-export default async function CatchRecordsPage() {
+async function CatchRecordsPage() {
   const [locale, t] = await Promise.all([getLocale() as Promise<Locale>, getTranslations()]);
   const critters = await listEntities("critter");
   const creatures: RecordCreature[] = critters.map((critter) => ({
@@ -57,3 +58,5 @@ export default async function CatchRecordsPage() {
     </div>
   );
 }
+
+export default withMessages(["catchRecords"], CatchRecordsPage);

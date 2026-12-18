@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { UNINDEXED_ROBOTS, isIndexedLocale } from "@/lib/index-policy";
-import { Baloo_2, Nunito, Zen_Maru_Gothic } from "next/font/google";
+import { GOOGLE_ONLY_ROBOTS, isIndexedLocale } from "@/lib/index-policy";
+import { Baloo_2, Nunito } from "next/font/google";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
@@ -15,6 +15,7 @@ import { PlanetSync } from "@/app/components/account/PlanetSync";
 import { WearingSync } from "@/app/components/account/WearingSync";
 import { TrackPrompt } from "@/app/components/account/TrackPrompt";
 import { AskSite } from "@/app/components/shell/AskSite";
+import JapaneseFontLoader from "@/app/components/shell/JapaneseFontLoader";
 import { KookooSky } from "@/app/components/shell/Kookoo";
 import { AnalyticsTag } from "@/app/components/analytics/AnalyticsTag";
 import { ConsentBar } from "@/app/components/analytics/ConsentBar";
@@ -33,14 +34,6 @@ const heading = Baloo_2({
   display: "swap",
 });
 
-const jp = Zen_Maru_Gothic({
-  variable: "--font-jp",
-  weight: ["500", "700", "900"],
-  subsets: ["latin"],
-  preload: false,
-  display: "swap",
-});
-
 export function generateStaticParams() {
   return PRERENDERED_LOCALES.map((locale) => ({ locale }));
 }
@@ -56,7 +49,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     twitter: twitterCard(images),
     icons: { icon: SITE_ICON, apple: `${ASSETS_URL}/app-logo-180.png` },
     appleWebApp: { capable: true, title: t("name"), statusBarStyle: "black-translucent" },
-    ...(isLocale(locale) && !isIndexedLocale(locale) ? { robots: UNINDEXED_ROBOTS } : {}),
+    ...(isLocale(locale) && !isIndexedLocale(locale) ? { robots: GOOGLE_ONLY_ROBOTS } : {}),
   };
 }
 
@@ -73,7 +66,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
       lang={HTML_LANG[locale]}
       data-theme={DEFAULT_LOOK}
       data-scroll-behavior="smooth"
-      className={`${text.variable} ${heading.variable} ${jp.variable} h-full antialiased`}
+      className={`${text.variable} ${heading.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
@@ -102,6 +95,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
         />
       </head>
       <body className="flex min-h-full flex-col">
+        {locale === "jpn" && <JapaneseFontLoader />}
         <KookooSky />
         <NextIntlClientProvider locale={locale} messages={clientMessages(messages)} timeZone="UTC">
           <PlanetSync />

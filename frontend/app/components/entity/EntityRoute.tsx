@@ -8,6 +8,7 @@ import { localize } from "@/lib/localize";
 import { absoluteUrl, GAME_NAME, jsonLd, localePath } from "@/lib/seo";
 import { fullIcon } from "@/lib/site";
 import type { Entity } from "@/types/game-data";
+import { PageMessages } from "@/app/components/shell/PageMessages";
 import { EntityView } from "./EntityView";
 import { entityDescription } from "./metadata";
 
@@ -102,8 +103,10 @@ async function Breadcrumbs({ entity }: { entity: Entity }) {
 
 export function EntityRoute({ lookup }: { lookup: Promise<Entity | null> }) {
   return (
-    <Suspense fallback={<EntityDetailSkeleton />}>
-      <Resolved lookup={lookup} />
-    </Suspense>
+    <PageMessages names={["catchRecords", "detail", "studio"]}>
+      <Suspense fallback={<EntityDetailSkeleton />}>
+        <Resolved lookup={lookup} />
+      </Suspense>
+    </PageMessages>
   );
 }

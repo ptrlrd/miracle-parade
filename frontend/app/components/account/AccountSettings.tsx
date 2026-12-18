@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { AnalyticsChoice } from "@/app/components/analytics/AnalyticsChoice";
 import { useResetReminders } from "@/app/components/daily/use-reset-reminders";
@@ -10,7 +10,6 @@ import { Link, useRouter } from "@/i18n/navigation";
 import type { Me } from "@/lib/editor-api";
 import { DISCORD_URL } from "@/lib/site";
 import { applyLook, DEFAULT_LOOK, readLook, subscribeLook, type Look } from "@/lib/theme";
-import { signOut } from "./account-store";
 import { OverlaySignIns } from "./OverlaySignIns";
 import { SettingGroup, SettingRow } from "./SettingRow";
 
@@ -82,27 +81,6 @@ function RemindersRow() {
   );
 }
 
-function SignOutRow() {
-  const t = useTranslations("account.settings");
-  const e = useTranslations("editor");
-  const [leaving, setLeaving] = useState(false);
-  return (
-    <SettingRow label={e("signOut")} description={t("signOutLead")}>
-      <Button
-        variant="secondary"
-        size="sm"
-        disabled={leaving}
-        onClick={() => {
-          setLeaving(true);
-          void signOut().finally(() => setLeaving(false));
-        }}
-      >
-        {e("signOut")}
-      </Button>
-    </SettingRow>
-  );
-}
-
 export function AccountSettings({ me }: { me: Me }) {
   const t = useTranslations("account");
   const e = useTranslations("editor");
@@ -130,7 +108,6 @@ export function AccountSettings({ me }: { me: Me }) {
           </Link>
         </SettingRow>
         <OverlaySignIns />
-        <SignOutRow />
       </SettingGroup>
 
       <SettingGroup title={t("settings.privacyGroup")}>

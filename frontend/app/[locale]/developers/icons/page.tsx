@@ -5,13 +5,14 @@ import { PageData } from "@/app/components/server/PageData";
 import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
 import { PUBLIC_API_URL } from "@/lib/site";
+import { withMessages } from "@/app/components/shell/withMessages";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("iconIndex");
   return pageMetadata("/developers/icons", { title: t("pageTitle"), description: t("lead") });
 }
 
-export default async function IconIndexPage() {
+async function IconIndexPage() {
   const t = await getTranslations();
   return (
     <div className="container-page pt-5 sm:pt-8">
@@ -41,3 +42,5 @@ export default async function IconIndexPage() {
     </div>
   );
 }
+
+export default withMessages(["iconIndex"], IconIndexPage);

@@ -6,13 +6,14 @@ import { pageMetadata } from "@/lib/seo";
 import { PageData } from "@/app/components/server/PageData";
 import { TitleMark } from "@/app/components/icons/ArtMark";
 import { SharePage } from "@/app/components/share/SharePage";
+import { withMessages } from "@/app/components/shell/withMessages";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("daily");
   return pageMetadata("/dailies", { title: t("pageTitle"), description: t("lead") });
 }
 
-export default async function DailiesPage() {
+async function DailiesPage() {
   const t = await getTranslations();
   return (
     <div className="container-page pt-5 sm:pt-8">
@@ -41,3 +42,5 @@ export default async function DailiesPage() {
     </div>
   );
 }
+
+export default withMessages(["daily"], DailiesPage);

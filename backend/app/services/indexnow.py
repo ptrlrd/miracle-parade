@@ -19,6 +19,8 @@ ENDPOINT = "https://api.indexnow.org/indexnow"
 DEFAULT_LOCALE = "eng"
 URLS_PER_REQUEST = 10_000
 
+UNINDEXED_SECTIONS = ("clothing", "items", "furniture-sets", "outfit-sets", "news")
+
 Sender = Callable[[dict[str, Any]], int]
 
 
@@ -31,16 +33,22 @@ def page_urls(site_url: str, locales: list[str], paths: list[str]) -> list[str]:
     ]
 
 
+def is_submittable(path: str) -> bool:
+    parts = [part for part in path.split("?")[0].split("/") if part]
+    return not (len(parts) >= 2 and parts[0] in UNINDEXED_SECTIONS)
+
+
 def changed_paths(session: Session, since: datetime | None, until: datetime) -> list[str]:
     query = select(Entity.kind, Entity.slug, Entity.game).where(
         public_condition(), Entity.updated_at <= until
     )
     if since is not None:
         query = query.where(Entity.updated_at > since)
-    return [
+    paths = (
         site_path(kind, quote(slug, safe=""), game)
         for kind, slug, game in session.execute(query.order_by(Entity.section, Entity.catalog_no))
-    ]
+    )
+    return [path for path in paths if is_submittable(path)]
 
 
 def _send(body: dict[str, Any]) -> int:

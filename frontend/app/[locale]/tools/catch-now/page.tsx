@@ -8,13 +8,14 @@ import { pageMetadata } from "@/lib/seo";
 import { getTodayEntries } from "@/lib/today-entries";
 import { TitleMark } from "@/app/components/icons/ArtMark";
 import { SharePage } from "@/app/components/share/SharePage";
+import { withMessages } from "@/app/components/shell/withMessages";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("catch");
   return pageMetadata("/tools/catch-now", { title: t("pageTitle"), description: t("lead") });
 }
 
-export default async function CatchNowPage() {
+async function CatchNowPage() {
   const [locale, t] = await Promise.all([getLocale() as Promise<Locale>, getTranslations()]);
   const entries = await getTodayEntries(locale);
 
@@ -46,3 +47,5 @@ export default async function CatchNowPage() {
     </div>
   );
 }
+
+export default withMessages(["browse", "catch", "home"], CatchNowPage);

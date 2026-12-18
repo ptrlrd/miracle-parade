@@ -12,13 +12,14 @@ import { Link } from "@/i18n/navigation";
 import { BLUEPRINTS_PATH, OUTFITS_PATH, OUTFIT_SHARE_PATH, SAVED_PATH } from "@/lib/blueprints";
 import { getBlueprintTags } from "@/lib/blueprints-server";
 import { pageMetadata } from "@/lib/seo";
+import { withMessages } from "@/app/components/shell/withMessages";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("outfitPosts");
   return pageMetadata(OUTFITS_PATH, { title: t("pageTitle"), description: t("lead") });
 }
 
-export default async function OutfitsPage() {
+async function OutfitsPage() {
   const locale = (await getLocale()) as Locale;
   const [t, tags] = await Promise.all([getTranslations(), getBlueprintTags(locale)]);
 
@@ -63,3 +64,5 @@ export default async function OutfitsPage() {
     </div>
   );
 }
+
+export default withMessages(["catchRecords", "tradeBoard"], OutfitsPage);

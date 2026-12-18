@@ -14,13 +14,14 @@ import { getBlueprintTags } from "@/lib/blueprints-server";
 import { pageMetadata } from "@/lib/seo";
 import { TitleMark } from "@/app/components/icons/ArtMark";
 import { SharePage } from "@/app/components/share/SharePage";
+import { withMessages } from "@/app/components/shell/withMessages";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("blueprints");
   return pageMetadata(BLUEPRINTS_PATH, { title: t("pageTitle"), description: t("lead") });
 }
 
-export default async function BlueprintsPage() {
+async function BlueprintsPage() {
   const locale = (await getLocale()) as Locale;
   const [t, tags] = await Promise.all([getTranslations(), getBlueprintTags(locale)]);
 
@@ -68,3 +69,5 @@ export default async function BlueprintsPage() {
     </div>
   );
 }
+
+export default withMessages(["catchRecords", "tradeBoard"], BlueprintsPage);

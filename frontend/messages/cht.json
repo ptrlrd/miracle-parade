@@ -130,7 +130,6 @@
       "languageLead": "網站所有頁面使用的語言。",
       "themeLead": "儲存在這個瀏覽器中。選擇之前，網站跟隨你的裝置設定。",
       "accountTitle": "Discord 帳號",
-      "signOutLead": "在這個瀏覽器中登出。你儲存的內容都會留在帳號裡。",
       "dataTitle": "我們保存的內容",
       "privacyLink": "查看隱私頁面",
       "removalLink": "到 Discord 詢問"
@@ -794,7 +793,9 @@
     },
     "andMore": "等 {count} 處",
     "searchWiki": "在整個百科中搜尋「{q}」",
-    "spentAt": "用於：{place}"
+    "spentAt": "用於：{place}",
+    "loadFailed": "無法載入完整清單，所以這些結果可能不完整。",
+    "tryAgain": "重試"
   },
   "detail": {
     "breadcrumb": "導覽路徑",
@@ -1271,7 +1272,7 @@
     "lead": "Miracle Parade 盡可能少保存與你有關的資料。以下就是全部。",
     "reading": {
       "title": "瀏覽網站",
-      "body": "不需要帳號，也沒有廣告。我們使用 Google Tag Manager 載入 Google Analytics 的訪客統計，以便了解哪些頁面有人閱讀。載入後，Google 的指令碼可能會設定 cookie，並收到你的網路位址和瀏覽器的基本資訊。網站本身也會保存兩項每日總數：每個頁面被開啟的次數，以及被搜尋過的字詞。這些總數不會連同儲存任何能識別你身分的資料，沒有 cookie、帳號或網路位址。"
+      "body": "不需要帳號，也沒有廣告。我們直接使用 Google Analytics 收集訪客統計，以便了解哪些頁面有人閱讀。載入後，Google 的指令碼可能會設定 cookie，並收到你的網路位址和瀏覽器的基本資訊。網站本身也會保存兩項每日總數：每個頁面被開啟的次數，以及被搜尋過的字詞。這些總數不會連同儲存任何能識別你身分的資料，沒有 cookie、帳號或網路位址。"
     },
     "analytics": {
       "title": "分析選項",

@@ -9,6 +9,7 @@ import { Link } from "@/i18n/navigation";
 import { getChefLevelGroups } from "@/lib/calculator-data";
 import { CHEF_LEVELS_PATH, levelAnchor, levelRange } from "@/lib/chef-levels";
 import { alternatesFor, clip, gameName, shareMeta } from "@/lib/seo";
+import { withMessages } from "@/app/components/shell/withMessages";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = (await getLocale()) as Locale;
@@ -27,7 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function RecipesByChefLevelPage() {
+async function RecipesByChefLevelPage() {
   const locale = (await getLocale()) as Locale;
   const [t, groups] = await Promise.all([getTranslations(), getChefLevelGroups(locale)]);
   const game = gameName(locale);
@@ -82,3 +83,5 @@ export default async function RecipesByChefLevelPage() {
     </div>
   );
 }
+
+export default withMessages(["studio"], RecipesByChefLevelPage);
