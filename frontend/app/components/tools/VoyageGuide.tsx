@@ -4,6 +4,7 @@ import { useMemo, useRef, useState } from "react";
 import {
   Anchor,
   Bug,
+  ChevronRight,
   Fish,
   Gamepad2,
   Gem,
@@ -28,6 +29,7 @@ import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import type { ArtSource } from "@/lib/placeholder-art";
 import { VOYAGE_ART_URL } from "@/lib/site";
+import { hasMeasuredSpots } from "@/lib/voyage-spots";
 
 export interface VoyageThing {
   name: string;
@@ -103,6 +105,37 @@ function Name({ thing }: { thing: VoyageThing }) {
     </Link>
   ) : (
     <>{thing.name}</>
+  );
+}
+
+const TIER_NOTES = ["creatures", "crops", "flowers", "ore"] as const;
+
+function TierGuide() {
+  const t = useTranslations("voyage.tierGuide");
+  return (
+    <details className="panel group">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 font-display text-subhead font-extrabold [&::-webkit-details-marker]:hidden">
+        {t("summary")}
+        <ChevronRight
+          aria-hidden
+          className="size-5 shrink-0 text-muted transition-transform duration-150 group-open:rotate-90 motion-reduce:transition-none"
+          strokeWidth={3}
+        />
+      </summary>
+      <div className="mt-2 flex max-w-[68ch] flex-col gap-2 pb-1 text-small">
+        <p>{t("intro")}</p>
+        <p>{t("fourth")}</p>
+        <ul className="flex flex-col gap-1.5">
+          {TIER_NOTES.map((key) => (
+            <li key={key}>
+              <span className="font-extrabold">{t(`${key}.label`)}</span>{" "}
+              {t(`${key}.text`)}
+            </li>
+          ))}
+        </ul>
+        <p className="text-fine text-muted">{t("note")}</p>
+      </div>
+    </details>
   );
 }
 
@@ -519,6 +552,7 @@ export function VoyageGuide({
 
   return (
     <div className="flex flex-col gap-4">
+      <TierGuide />
       <div className="flex items-center justify-between gap-3">
         <Segmented
           legend={t("zones")}
@@ -583,7 +617,7 @@ export function VoyageGuide({
             {hasMap && zone.map ? (
               <ZoneMap
                 zone={{ ...zone, map: zone.map }}
-                note={t("schematic")}
+                note={t(hasMeasuredSpots(zone.id) ? "measuredNote" : "schematic")}
                 dimmed={(islet) => !shown.includes(islet)}
                 picked={chosen?.name ?? null}
                 onPick={pick}

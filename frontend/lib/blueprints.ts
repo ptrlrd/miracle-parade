@@ -404,8 +404,8 @@ export function fitImage(width: number, height: number, maxWidth = IMAGE_MAX_WID
   return { width: maxWidth, height: Math.max(1, Math.round((height * maxWidth) / width)) };
 }
 
-export function fitsUpload(dataUrl: string): boolean {
-  return dataUrl.startsWith("data:image/") && dataUrl.length <= IMAGE_CHARS_MAX;
+export function fitsUpload(dataUrl: string, maxChars = IMAGE_CHARS_MAX): boolean {
+  return dataUrl.startsWith("data:image/") && dataUrl.length <= maxChars;
 }
 
 export interface BlueprintDraft {

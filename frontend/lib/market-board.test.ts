@@ -10,6 +10,11 @@ import {
   checkMarketDraft,
   closestGroup,
   cropArt,
+  cropChoices,
+  hasDuplicateCrop,
+  pictureDraft,
+  pictureRows,
+  readTwice,
   cropPriceFits,
   goodKinds,
   goodPriceCeiling,
@@ -28,11 +33,13 @@ import {
   rememberGoods,
   searchMarket,
   timeLeft,
+  withCrop,
   wantedFirst,
   wantedGroups,
   writeMarketAddress,
   type MarketCatalog,
   type MarketDraft,
+  type PictureRow,
 } from "./market-board";
 
 const RICE_ICON = "https://cdn.miracleparade.com/icons/market/rice.webp";
@@ -675,5 +682,75 @@ describe("crop price helpers", () => {
     expect(planetStepError({ ...DRAFT, starCode: "abc" })).toBe("code");
     expect(planetStepError({ ...DRAFT, server: "" })).toBe("server");
     expect(planetStepError({ ...DRAFT, name: "@mochi" })).toBe("mention");
+  });
+});
+
+describe("fixing a scanned crop", () => {
+  const row = (cropId: string, check = false): PictureRow => ({
+    cropId,
+    name: "scanned",
+    price: "10",
+    trend: "up",
+    check,
+  });
+  const ids = (rows: readonly PictureRow[]) => rows.map((each) => each.cropId);
+
+  it("offers the row's own crop and every crop no other row has", () => {
+    const rows = [row("rice"), row("wheat")];
+    const offered = cropChoices(CATALOG.crops, rows, 0).map((crop) => crop.id);
+    expect(offered).toContain("rice");
+    expect(offered).not.toContain("wheat");
+    expect(offered).toContain("tomato");
+  });
+
+  it("offers every unused crop for a row with no crop", () => {
+    const offered = cropChoices(CATALOG.crops, [row(""), row("rice")], 0).map((crop) => crop.id);
+    expect(offered).not.toContain("rice");
+    expect(offered).toContain("wheat");
+  });
+
+  it("changes one row's crop and clears its doubt flag", () => {
+    const next = withCrop([row("rice", true), row("wheat")], 0, "tomato");
+    expect(ids(next)).toEqual(["tomato", "wheat"]);
+    expect(next[0].check).toBe(false);
+    expect(next[0].price).toBe("10");
+  });
+
+  it("refuses a crop another row already has", () => {
+    expect(ids(withCrop([row("rice"), row("wheat")], 0, "wheat"))).toEqual(["rice", "wheat"]);
+  });
+});
+
+describe("a scan that reads the same crop twice", () => {
+  const scanned = (...crops: (string | null)[]) => ({
+    readable: true,
+    rows: crops.map((id, index) => ({
+      crop: id ? { id, icon: null } : null,
+      name: `row ${index}`,
+      price: 10 + index,
+      trend: "up" as const,
+      check: false,
+    })),
+  });
+
+  it("keeps the crop on the first row only and flags the later one", () => {
+    const rows = pictureRows(scanned("rice", "rice", "wheat") as never, CATALOG.crops);
+    expect(rows.map((row) => row.cropId)).toEqual(["rice", "", "wheat"]);
+    expect(rows.map(readTwice)).toEqual([false, true, false]);
+    expect(hasDuplicateCrop(rows)).toBe(false);
+  });
+
+  it("does not flag a row the scan could not match at all", () => {
+    const rows = pictureRows(scanned(null, "rice") as never, CATALOG.crops);
+    expect(rows.map(readTwice)).toEqual([false, false]);
+  });
+
+  it("never lets a later row overwrite an earlier price", () => {
+    const rows = [
+      { cropId: "rice", name: "a", price: "10", trend: "up" as const, check: false },
+      { cropId: "rice", name: "b", price: "99", trend: "up" as const, check: false },
+    ];
+    expect(hasDuplicateCrop(rows)).toBe(true);
+    expect(pictureDraft(DRAFT, rows).prices).toEqual({ rice: "10" });
   });
 });

@@ -1983,9 +1983,32 @@
     },
     "chartNote": "Uma carta estelar da zona, não um mapa de verdade: o jogo posiciona as astroilhas ao acaso em cada passeio. Toque em uma astroilha para ver o que há nela.",
     "schematic": "Posições esquemáticas: as astroilhas estão espaçadas dentro da zona ao redor da sua Estação, não onde o jogo as coloca.",
+    "measuredNote": "As astroilhas ficam onde aparecem no mapa da zona dentro do jogo. As posições foram medidas por jogadores e podem estar um pouco fora do lugar. Toque em uma astroilha para ver o que há nela.",
     "kinds": "Tipos de ilhota",
     "viewLabel": "Ver como",
-    "sameCreatures": "As mesmas criaturas aparecem em {islets}."
+    "sameCreatures": "As mesmas criaturas aparecem em {islets}.",
+    "tierGuide": {
+      "summary": "Como funcionam os níveis",
+      "intro": "Uma astroilha pode aparecer em até três versões, chamadas de níveis aqui, e é o acaso que decide qual você recebe. Na maioria das astroilhas, o nível 1 tem 55%, o nível 2 tem 35% e o nível 3 tem 10%. O nível 1 é a versão comum, e os níveis mais altos são mais raros.",
+      "fourth": "Uma astroilha tem um quarto nível, que aparece em 2% das vezes. As chances de cada astroilha aparecem abaixo das suas chances de nível.",
+      "creatures": {
+        "label": "Astroilhas de peixes, insetos e criaturas da praia:",
+        "text": "Na maioria dessas astroilhas, um nível mais alto torna as criaturas raras mais prováveis. A astroilha com um quarto nível pode funcionar de outro jeito."
+      },
+      "crops": {
+        "label": "Astroilhas de plantações:",
+        "text": "Em algumas astroilhas de plantações que dão sementes, um nível mais alto dá mais sementes."
+      },
+      "flowers": {
+        "label": "Astroilhas de flores:",
+        "text": "Cada nível pode mostrar uma variante de cor diferente da flor."
+      },
+      "ore": {
+        "label": "Astroilhas de minério:",
+        "text": "O nível parece não mudar quais jazidas você pode encontrar."
+      },
+      "note": "Os números dos níveis são os nomes deste site, as chances podem mudar com uma atualização do jogo, e nem todos os detalhes sobre criaturas, flores e minério foram confirmados no jogo."
+    }
   },
   "model": {
     "loading": "Carregando o modelo 3D…",
@@ -2201,7 +2224,49 @@
       "q3": "Como compartilho um visual?",
       "a3": "Toque em Compartilhar para criar um cartão com seu visual, o nome e as peças. Copie a imagem ou o link, ou publique direto no X, Facebook, Reddit ou Bluesky. O link abre a mesma roupa, com as mesmas cores e a mesma pose, para qualquer pessoa."
     },
-    "badLink": "Parte desse link não existe no estúdio, então foi deixada de fora."
+    "badLink": "Parte desse link não existe no estúdio, então foi deixada de fora.",
+    "scan": {
+      "title": "Escanear meu visual",
+      "howTitle": "Como escanear",
+      "step1": "No jogo, abra o app My Look (a tela Dress Up).",
+      "step2": "Vá para a aba Conjuntos e tire uma captura de tela.",
+      "step3": "Para cabelo, olhos, sobrancelhas e tom de pele, abra cada aba de Aparência e tire uma captura de cada uma.",
+      "step4": "Adicione até {max} capturas abaixo e toque em Escanear.",
+      "accuracy": "Uma captura de cada aba dá resultados exatos. Uma única captura de Conjuntos com uma mistura personalizada é só um palpite.",
+      "fallback": "Qualquer outra captura do seu personagem também funciona, mas é menos precisa.",
+      "privacy": "Suas capturas são lidas uma vez e não são guardadas. O canto com o seu ID de jogador nunca é lido.",
+      "hint": "Escolha, solte ou cole capturas. Nada muda no seu personagem até você tocar em Aplicar.",
+      "choose": "Adicionar capturas",
+      "pictures": "{count} de {max} capturas",
+      "remove": "Remover a captura {number}",
+      "scan": "Escanear ({count})",
+      "scanning": "Escaneando...",
+      "wait": "Lendo suas capturas. Isso pode levar até um minuto.",
+      "nothing": "Nada foi reconhecido. Tente a tela Dress Up, uma aba por vez.",
+      "found": "{count, plural, one {# item encontrado. Confira antes de aplicar.} other {# itens encontrados. Confira antes de aplicar.}}",
+      "howName": "Lido pelo nome",
+      "howNameClose": "Lido pelo nome, grafia não exata",
+      "howIcon": "Reconhecido pelo ícone destacado",
+      "howVisual": "Melhor correspondência visual, confira",
+      "howColor": "Cor aproximada",
+      "skinTone": "Tom de pele",
+      "outfitSet": "Conjunto: {name}",
+      "pickByHand": "Não encontrado na wiki: {name}. Escolha à mão.",
+      "keeps": "Os espaços não escaneados continuam como estão.",
+      "apply": "Aplicar",
+      "startOver": "Recomeçar",
+      "cancel": "Cancelar",
+      "worn": "{count, plural, one {# item escaneado aplicado} other {# itens escaneados aplicados}}",
+      "skinMissing": "O tom de pele {name} ainda não está no provador.",
+      "skippedCovered": "Seu cabelo está escondido por um acessório de cabeça, então não foi adivinhado. Adicione uma captura da aba Aparência > Penteado.",
+      "skippedAppearance": "Cabelo, olhos e sobrancelhas só são lidos nas abas de Aparência. Adicione uma captura de cada um para incluí-los.",
+      "outerLayer": "Usado por cima da parte de cima. O provador usa uma peça superior por vez: escolha esta ou a camisa.",
+      "alternatives": "Outras opções",
+      "partialSet": "Apenas {found} de {total} peças deste conjunto estão no provador.",
+      "pictureOther": "A captura {number} não é a tela Dress Up, então foi lida com menos precisão.",
+      "pictureSkipped": "A captura {number} foi ignorada para manter os escaneamentos curtos.",
+      "pictureFailed": "Não foi possível ler a captura {number}."
+    }
   },
   "look": {
     "skin": "Tom de pele",
@@ -2926,6 +2991,11 @@
         "emptyLead": "Adicione acima seu nome no jogo e Código Estelar, e seu passaporte aparece aqui.",
         "emptyAction": "Criar meu passaporte"
       }
+    },
+    "picture": {
+      "boardTip": "Tire uma captura de tela no jogo com o seu mural do mercado visível.",
+      "boardTipDetail": "Fique em frente à barraca da Feira Verde para que o quadro de preços fique nítido e nada o cubra.",
+      "mistakes": "A leitura às vezes erra um preço. Confira os números e corrija-os à mão antes de publicar."
     }
   },
   "starseaCall": {

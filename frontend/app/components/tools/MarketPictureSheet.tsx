@@ -19,9 +19,13 @@ import {
   checkMarketDraft,
   closestGroup,
   cropArt,
+  cropChoices,
+  hasDuplicateCrop,
   pictureDraft,
   pictureRows,
+  readTwice,
   wantedGroups,
+  withCrop,
   type MarketCatalog,
   type MarketDraft,
   type MarketListingFields,
@@ -115,7 +119,6 @@ export function MarketPictureSheet({
     setRows(rows.map((row, index) => (index === at ? { ...row, ...change } : row)));
   }
 
-  const taken = new Set(rows.map((row) => row.cropId));
   const rowCrop = (row: PictureRow) => catalog.crops.find((crop) => crop.id === row.cropId);
   const wrongPrice = (row: PictureRow) => {
     const crop = rowCrop(row);
@@ -134,6 +137,7 @@ export function MarketPictureSheet({
 
   function fail(): string | null {
     if (rows.some((row) => !row.cropId)) return p("needCrop");
+    if (hasDuplicateCrop(rows)) return p("duplicateCrop");
     const withPrices = pictureDraft(draft, rows);
     const group = groups[closestGroup(groups, withPrices.prices)] ?? [];
     const check = checkMarketDraft(withPrices, catalog, group, updating ? initial.starCode : null);
@@ -236,6 +240,12 @@ export function MarketPictureSheet({
               </div>
 
               {phase !== "rows" && (
+                <Notice>
+                  {p("boardTip")}
+                  <span className="mt-0.5 block font-normal">{p("boardTipDetail")}</span>
+                </Notice>
+              )}
+              {phase !== "rows" && (
                 <label
                   {...handlers}
                   className={cn(
@@ -271,6 +281,7 @@ export function MarketPictureSheet({
               {phase === "rows" && (
                 <div className="flex flex-col gap-2">
                   <p className="text-small font-bold">{p("found")}</p>
+                  <Notice>{p("mistakes")}</Notice>
                   <ul className="flex flex-col gap-2">
                     {rows.map((row, at) => {
                       const crop = rowCrop(row);
@@ -286,24 +297,18 @@ export function MarketPictureSheet({
                         >
                           {crop ? <IconTile entity={cropArt(crop)} size="sm" /> : null}
                           <span className="min-w-0 flex-1 leading-tight font-extrabold break-words">
-                            {row.cropId ? (
-                              name
-                            ) : (
-                              <Select
-                                aria-label={p("pickCropFor", { name: row.name })}
-                                value={row.cropId}
-                                onChange={(event) => patch(at, { cropId: event.target.value })}
-                              >
-                                <option value="">{p("pickCrop")}</option>
-                                {catalog.crops
-                                  .filter((each) => !taken.has(each.id))
-                                  .map((each) => (
-                                    <option key={each.id} value={each.id}>
-                                      {each.name}
-                                    </option>
-                                  ))}
-                              </Select>
-                            )}
+                            <Select
+                              aria-label={p("pickCropFor", { name: row.name })}
+                              value={row.cropId}
+                              onChange={(event) => setRows(withCrop(rows, at, event.target.value))}
+                            >
+                              {!row.cropId && <option value="">{p("pickCrop")}</option>}
+                              {cropChoices(catalog.crops, rows, at).map((each) => (
+                                <option key={each.id} value={each.id}>
+                                  {each.name}
+                                </option>
+                              ))}
+                            </Select>
                             {crop && (
                               <span className="block text-fine font-normal text-muted tabular-nums">
                                 {crop.min}–{crop.max}
@@ -332,6 +337,11 @@ export function MarketPictureSheet({
                             className={PRICE_INPUT}
                           />
                           {wrong && <span className="w-full text-fine font-bold">{p("check")}</span>}
+                          {readTwice(row) && (
+                            <span role="status" className="w-full text-fine font-bold">
+                              {p("readTwice")}
+                            </span>
+                          )}
                         </li>
                       );
                     })}
