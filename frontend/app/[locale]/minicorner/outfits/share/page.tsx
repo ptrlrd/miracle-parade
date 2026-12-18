@@ -4,13 +4,14 @@ import { OutfitShare } from "@/app/components/blueprints/OutfitForm";
 import { TitleMark } from "@/app/components/icons/ArtMark";
 import { Link } from "@/i18n/navigation";
 import { OUTFITS_PATH } from "@/lib/blueprints";
+import { withMessages } from "@/app/components/shell/withMessages";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("outfitPosts");
   return { title: t("share"), robots: { index: false, follow: true } };
 }
 
-export default async function ShareOutfitPage() {
+async function ShareOutfitPage() {
   const t = await getTranslations("outfitPosts");
   return (
     <div className="container-page pt-5 sm:pt-8">
@@ -32,3 +33,5 @@ export default async function ShareOutfitPage() {
     </div>
   );
 }
+
+export default withMessages(["catchRecords", "outfitPosts", "tradeBoard"], ShareOutfitPage);

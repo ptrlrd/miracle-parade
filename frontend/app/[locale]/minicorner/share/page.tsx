@@ -6,13 +6,14 @@ import { Link } from "@/i18n/navigation";
 import { BLUEPRINTS_PATH } from "@/lib/blueprints";
 import { getBlueprintTags } from "@/lib/blueprints-server";
 import { TitleMark } from "@/app/components/icons/ArtMark";
+import { withMessages } from "@/app/components/shell/withMessages";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("blueprints");
   return { title: t("share"), robots: { index: false, follow: true } };
 }
 
-export default async function ShareBlueprintPage() {
+async function ShareBlueprintPage() {
   const locale = (await getLocale()) as Locale;
   const [t, tags] = await Promise.all([getTranslations("blueprints"), getBlueprintTags(locale)]);
 
@@ -36,3 +37,5 @@ export default async function ShareBlueprintPage() {
     </div>
   );
 }
+
+export default withMessages(["catchRecords", "tradeBoard"], ShareBlueprintPage);

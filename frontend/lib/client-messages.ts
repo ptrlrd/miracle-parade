@@ -1,20 +1,51 @@
-export const SERVER_ONLY_MESSAGES = [
-  "systems",
-  "toolsPage",
-  "stubs",
-  "dish",
-  "bondQuests",
-  "isletType",
-  "relation",
-  "biome",
-  "changeType",
-  "bannerStatus",
-  "seo",
-  "siteSearch",
-  "shareCard",
+export const SHELL_MESSAGES = [
+  "account",
+  "askSite",
+  "avatar",
+  "blueprintSocial",
+  "blueprints",
+  "browseHour",
+  "changes",
+  "clothingCategory",
+  "common",
+  "consent",
+  "critterCategory",
+  "data",
+  "editor",
+  "friendBoard",
+  "furnitureCategory",
+  "galaxy",
+  "install",
+  "itemCategory",
+  "kinds",
+  "kindsPlural",
+  "look",
+  "model",
+  "nav",
+  "notFound",
+  "planet",
+  "plate",
+  "profile",
+  "pronouns",
+  "recipeType",
+  "season",
+  "server",
+  "sharePage",
+  "shell",
+  "site",
+  "theme",
+  "weather",
+  "wiki",
 ] as const;
 
+export function pickMessages<T extends Record<string, unknown>>(
+  messages: T,
+  names: readonly string[],
+): Partial<T> {
+  const wanted: ReadonlySet<string> = new Set(names);
+  return Object.fromEntries(Object.entries(messages).filter(([name]) => wanted.has(name))) as Partial<T>;
+}
+
 export function clientMessages<T extends Record<string, unknown>>(messages: T): Partial<T> {
-  const hidden: ReadonlySet<string> = new Set(SERVER_ONLY_MESSAGES);
-  return Object.fromEntries(Object.entries(messages).filter(([name]) => !hidden.has(name))) as Partial<T>;
+  return pickMessages(messages, SHELL_MESSAGES);
 }

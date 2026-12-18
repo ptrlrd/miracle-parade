@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { QuestionPage } from "@/app/components/tools/Questions";
+import { withMessages } from "@/app/components/shell/withMessages";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("questions");
   return { title: t("title"), robots: { index: false, follow: false } };
 }
 
-export default async function QuestionRoute({ params }: { params: Promise<{ id: string }> }) {
+async function QuestionRoute({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
 
   return (
@@ -18,3 +19,5 @@ export default async function QuestionRoute({ params }: { params: Promise<{ id: 
     </div>
   );
 }
+
+export default withMessages(["catchRecords", "questions"], QuestionRoute);

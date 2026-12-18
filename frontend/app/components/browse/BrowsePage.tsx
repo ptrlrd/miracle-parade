@@ -15,6 +15,7 @@ import { buildDishListing } from "@/lib/dish-listing";
 import { ENTITY_KINDS, type Entity, type Recipe } from "@/types/game-data";
 import { BrowseDirectory } from "./BrowseDirectory";
 import type { BrowseData } from "./types";
+import { PageMessages } from "@/app/components/shell/PageMessages";
 
 export async function loadBrowseData(segment: RouteSegment): Promise<BrowseData> {
   const [locale, t, lists] = await Promise.all([
@@ -93,7 +94,7 @@ export async function BrowsePage({ segment, showcase, showcaseOnly = false }: Br
     },
   };
   return (
-    <>
+    <PageMessages names={["browse", "recipeFinder"]}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(listed) }} />
       <BrowseDirectory
         config={data.config}
@@ -103,6 +104,6 @@ export async function BrowsePage({ segment, showcase, showcaseOnly = false }: Br
         showcase={showcase}
         showcaseOnly={showcaseOnly}
       />
-    </>
+    </PageMessages>
   );
 }

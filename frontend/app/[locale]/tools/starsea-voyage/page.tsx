@@ -21,6 +21,7 @@ import { voyageSpot } from "@/lib/voyage-spots";
 import type { Entity, EntityKind, Localized } from "@/types/game-data";
 import { TitleMark } from "@/app/components/icons/ArtMark";
 import { SharePage } from "@/app/components/share/SharePage";
+import { withMessages } from "@/app/components/shell/withMessages";
 
 const SKILL_FOR_KIND: Record<string, string> = {
   Ore: "mining",
@@ -73,7 +74,7 @@ function isLocalized(cell: DataCell): cell is Localized {
   return typeof cell === "object" && cell !== null && !Array.isArray(cell);
 }
 
-export default async function StarseaVoyagePage() {
+async function StarseaVoyagePage() {
   const [locale, t, islets, companions] = await Promise.all([
     getLocale() as Promise<Locale>,
     getTranslations(),
@@ -216,3 +217,5 @@ export default async function StarseaVoyagePage() {
     </div>
   );
 }
+
+export default withMessages(["voyage"], StarseaVoyagePage);

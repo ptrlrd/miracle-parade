@@ -18,6 +18,7 @@ import { cardCodeFromSearch, lookClothing, matchingSetName, searchFrom } from "@
 import { getStudioCatalog } from "@/lib/wardrobe";
 import { localePath, pageMetadata } from "@/lib/seo";
 import { TitleMark } from "@/app/components/icons/ArtMark";
+import { withMessages } from "@/app/components/shell/withMessages";
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
@@ -65,7 +66,7 @@ async function RequestTime() {
   return null;
 }
 
-export default async function OutfitStudioPage() {
+async function OutfitStudioPage() {
   const [locale, t] = await Promise.all([getLocale() as Promise<Locale>, getTranslations()]);
   const catalog = await getStudioCatalog(locale);
   if (MODELS_URL) {
@@ -106,3 +107,5 @@ export default async function OutfitStudioPage() {
     </div>
   );
 }
+
+export default withMessages(["catchRecords", "studio", "tradeBoard"], OutfitStudioPage);

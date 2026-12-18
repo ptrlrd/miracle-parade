@@ -7,13 +7,14 @@ import { getMarketCatalog, getShopCurrencyName } from "@/lib/calculator-data";
 import { pageMetadata } from "@/lib/seo";
 import { TitleMark } from "@/app/components/icons/ArtMark";
 import { SharePage } from "@/app/components/share/SharePage";
+import { withMessages } from "@/app/components/shell/withMessages";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("marketBoard");
   return pageMetadata("/market", { title: t("pageTitle"), description: t("lead") });
 }
 
-export default async function MarketBoardPage() {
+async function MarketBoardPage() {
   const [locale, t] = await Promise.all([getLocale() as Promise<Locale>, getTranslations()]);
   const [catalog, currency] = await Promise.all([
     getMarketCatalog(locale),
@@ -44,3 +45,5 @@ export default async function MarketBoardPage() {
     </div>
   );
 }
+
+export default withMessages(["biome", "browse", "catchRecords", "detail", "marketBoard", "profit", "shareCard", "studio", "tradeBoard"], MarketBoardPage);

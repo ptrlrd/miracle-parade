@@ -1,3 +1,4 @@
+import { withMessages } from "@/app/components/shell/withMessages";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -65,7 +66,7 @@ async function Article({ params }: Props) {
   );
 }
 
-export default function GuidePage(props: Props) {
+function GuidePage(props: Props) {
   return (
     <div className="container-page pt-5 sm:pt-8">
       <Suspense fallback={<div className="sheet h-96 p-4 motion-safe:animate-pulse" aria-hidden />}>
@@ -74,3 +75,5 @@ export default function GuidePage(props: Props) {
     </div>
   );
 }
+
+export default withMessages(["codes"], GuidePage);

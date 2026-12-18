@@ -8,6 +8,7 @@ import { getStarseaCallData } from "@/lib/calculator-data";
 import { pageMetadata } from "@/lib/seo";
 import { TitleMark } from "@/app/components/icons/ArtMark";
 import { SharePage } from "@/app/components/share/SharePage";
+import { withMessages } from "@/app/components/shell/withMessages";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("starseaCall");
@@ -17,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default async function StarseaCallTrackerPage() {
+async function StarseaCallTrackerPage() {
   const [locale, t] = await Promise.all([getLocale() as Promise<Locale>, getTranslations()]);
   const { pools, costs, banners } = await getStarseaCallData(locale);
 
@@ -49,3 +50,5 @@ export default async function StarseaCallTrackerPage() {
     </div>
   );
 }
+
+export default withMessages(["starseaCall"], StarseaCallTrackerPage);

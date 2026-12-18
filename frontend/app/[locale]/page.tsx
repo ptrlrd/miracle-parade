@@ -55,6 +55,7 @@ import { today } from "@/lib/today";
 import { alternatesFor, shareMeta, twitterCard } from "@/lib/seo";
 import { DEFAULT_LOCALE, type Locale } from "@/i18n/locales";
 import type { Entity, Season } from "@/types/game-data";
+import { withMessages } from "@/app/components/shell/withMessages";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [locale, t] = await Promise.all([
@@ -183,7 +184,7 @@ async function SeasonStrip({
   );
 }
 
-export default async function HomePage() {
+async function HomePage() {
   const [locale, t] = await Promise.all([getLocale(), getTranslations()]);
   const [
     everyone,
@@ -554,3 +555,5 @@ export default async function HomePage() {
     </div>
   );
 }
+
+export default withMessages(["home", "marketBoard", "profit"], HomePage);
