@@ -1983,6 +1983,7 @@
     },
     "chartNote": "Uma carta estelar da zona, não um mapa de verdade: o jogo posiciona as astroilhas ao acaso em cada passeio. Toque em uma astroilha para ver o que há nela.",
     "schematic": "Posições esquemáticas: as astroilhas estão espaçadas dentro da zona ao redor da sua Estação, não onde o jogo as coloca.",
+    "measuredNote": "As astroilhas ficam onde aparecem no mapa da zona dentro do jogo. As posições foram medidas por jogadores e podem estar um pouco fora do lugar. Toque em uma astroilha para ver o que há nela.",
     "kinds": "Tipos de ilhota",
     "viewLabel": "Ver como",
     "sameCreatures": "As mesmas criaturas aparecem em {islets}.",

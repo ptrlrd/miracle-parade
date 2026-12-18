@@ -1983,6 +1983,7 @@
     },
     "chartNote": "Une carte stellaire de la zone, pas une vraie carte : le jeu place les îlots au hasard à chaque voyage. Touche un îlot pour voir ce qui s'y trouve.",
     "schematic": "Positions schématiques : les îlots sont répartis dans la zone autour de ta Gare, et non placés là où le jeu les met.",
+    "measuredNote": "Les îlots sont placés là où ils apparaissent sur la carte de la zone dans le jeu. Les positions ont été mesurées par des joueurs et peuvent être légèrement décalées. Touche un îlot pour voir ce qui s'y trouve.",
     "kinds": "Types d'îlots",
     "viewLabel": "Afficher en",
     "sameCreatures": "Les mêmes créatures apparaissent sur {islets}.",

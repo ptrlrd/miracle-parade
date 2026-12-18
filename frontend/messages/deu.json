@@ -1983,6 +1983,7 @@
     },
     "chartNote": "Eine Sternenkarte der Zone, keine echte Karte: Das Spiel verteilt die Sterneninseln bei jeder Reise zufällig. Tippe auf eine Sterneninsel, um zu sehen, was es dort gibt.",
     "schematic": "Schematische Positionen: Die Sterneninseln sind innerhalb der Zone rund um deine Haltestelle verteilt und liegen nicht dort, wo das Spiel sie platziert.",
+    "measuredNote": "Die Sterneninseln liegen dort, wo sie auf der Zonenkarte im Spiel zu sehen sind. Die Positionen wurden von Spielern ausgemessen und können leicht abweichen. Tippe auf eine Sterneninsel, um zu sehen, was es dort gibt.",
     "kinds": "Inselarten",
     "viewLabel": "Anzeigen als",
     "sameCreatures": "Dieselben Lebewesen tauchen auch auf {islets} auf.",

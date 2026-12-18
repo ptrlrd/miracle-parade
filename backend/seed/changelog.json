@@ -6,6 +6,13 @@
       {
         "date": "2026-12-17",
         "title": {
+          "eng": "Starsea Voyage map: islets in the Season of Snowfall zone now sit where they are on the in-game zone map"
+        },
+        "href": "/tools/starsea-voyage"
+      },
+      {
+        "date": "2026-12-17",
+        "title": {
           "eng": "Starsea Voyage now explains islet tiers: how often each shows up and what a higher tier changes"
         },
         "href": "/tools/starsea-voyage"

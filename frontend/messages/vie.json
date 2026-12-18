@@ -1983,6 +1983,7 @@
     },
     "chartNote": "Đây là bản đồ sao của vùng, không phải bản đồ thật: trò chơi đặt các Đảo Sao ngẫu nhiên trong mỗi chuyến du hành. Chạm vào một Đảo Sao để xem trên đó có gì.",
     "schematic": "Vị trí mang tính sơ đồ: các Đảo Sao được dàn đều trong vùng quanh Nhà Ga của bạn, không đặt đúng nơi trò chơi đặt chúng.",
+    "measuredNote": "Các Đảo Sao được đặt đúng chỗ chúng xuất hiện trên bản đồ vùng trong trò chơi. Vị trí do người chơi đo nên có thể lệch một chút. Chạm vào một Đảo Sao để xem trên đó có gì.",
     "kinds": "Loại đảo",
     "viewLabel": "Hiển thị dạng",
     "sameCreatures": "Các sinh vật giống hệt cũng xuất hiện ở {islets}.",

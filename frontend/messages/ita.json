@@ -1983,6 +1983,7 @@
     },
     "chartNote": "Una carta stellare della zona, non una vera mappa: a ogni viaggio il gioco dispone le Isolette a caso. Tocca un'Isoletta per vedere cosa c'è.",
     "schematic": "Posizioni schematiche: le Isolette sono distribuite nella zona intorno alla tua Stazione, non dove le colloca il gioco.",
+    "measuredNote": "Le Isolette sono collocate dove compaiono sulla mappa della zona nel gioco. Le posizioni sono state misurate dai giocatori e possono essere leggermente imprecise. Tocca un'Isoletta per vedere cosa c'è.",
     "kinds": "Tipi di isoletta",
     "viewLabel": "Mostra come",
     "sameCreatures": "Le stesse creature compaiono anche su {islets}.",
