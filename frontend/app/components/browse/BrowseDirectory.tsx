@@ -30,6 +30,8 @@ import { HTML_LANG } from "@/i18n/locales";
 import { cn } from "@/lib/cn";
 import { UNFOUND_SEGMENTS } from "@/lib/entity-links";
 import { useBrowseIndex } from "./browse-index";
+import { createSearchReporter } from "./search-report";
+import { countSearch } from "@/lib/pulse";
 import { listPhase, listView, needsFullList } from "./browse-view";
 import { BrowseGrid, BrowseTable } from "./BrowseResults";
 import { FacetPanel } from "./FacetPanel";
@@ -106,7 +108,8 @@ function BrowseView({
   const bs = useTranslations("browse");
   const bh = useTranslations("browseHour");
   const plate = useTranslations("plate");
-  const lang = HTML_LANG[useLocale()];
+  const locale = useLocale();
+  const lang = HTML_LANG[locale];
   const uid = useId();
   const clockHour = useVisitorClock()?.hour ?? null;
   const [state, setState] = useState<BrowseState>(() => parseState(search, config));
@@ -183,6 +186,14 @@ function BrowseView({
   const { everything, items, counts, total, matches } = view;
   const phase = listPhase(needsIndex, everything, failed);
   const waiting = phase === "waiting";
+  const reporter = useMemo(
+    () => createSearchReporter((query, results) => countSearch(query, locale, results, false)),
+    [locale],
+  );
+  useEffect(() => {
+    reporter.update(state.q, phase === "ready" ? matches : null);
+    return reporter.cancel;
+  }, [reporter, state.q, matches, phase]);
   const shownIds = useMemo(() => items.map((item) => item.id), [items]);
   const stateKey = serializeState(state, config);
   const [loaded, setLoaded] = useState({ key: stateKey, count: CHUNK });
