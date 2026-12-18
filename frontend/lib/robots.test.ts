@@ -3,6 +3,7 @@ import {
   PARAMETER_EXCEPTIONS,
   PARAMETER_PATHS,
   SHARE_PICTURE_CRAWLERS_TO_KEEP_OUT,
+  SEARCH_ENGINE_WITHOUT_TRANSLATIONS,
   disallowedPaths,
   robotsRules,
 } from "./robots";
@@ -49,5 +50,19 @@ describe("robots", () => {
     expect(wildcard.allow).toEqual(["/", ...PARAMETER_EXCEPTIONS]);
     expect(wildcard.disallow).toEqual([...disallowedPaths(), PARAMETER_PATHS]);
     expect(wildcard.disallow).not.toContain("/og/");
+  });
+
+  it("keeps Google out of the translated folders and leaves the other rules in place", () => {
+    const [wildcard, , google] = robotsRules();
+    expect(google.userAgent).toBe(SEARCH_ENGINE_WITHOUT_TRANSLATIONS);
+    for (const folder of ["chs", "cht", "fra", "deu", "spa", "por", "rus", "jpn", "kor", "tha", "vie", "ind", "tur", "ita"]) {
+      expect(google.disallow).toContain(`/${folder}/`);
+      expect(wildcard.disallow).not.toContain(`/${folder}/`);
+    }
+    expect(google.disallow).not.toContain("/eng/");
+    expect(google.allow).toEqual(["/", ...PARAMETER_EXCEPTIONS]);
+    expect(google.disallow).toContain(PARAMETER_PATHS);
+    expect(google.disallow).toContain("/contribute");
+    expect(google.disallow).toContain("/api/");
   });
 });
