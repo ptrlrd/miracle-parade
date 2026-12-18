@@ -32,9 +32,18 @@ export function disallowedPaths(): string[] {
   );
 }
 
+export const SEARCH_ENGINE_WITHOUT_TRANSLATIONS = "Googlebot";
+
+export function translatedFolders(): string[] {
+  return LOCALES.filter((locale) => locale !== DEFAULT_LOCALE).flatMap((locale) => [
+    `/${locale}/`,
+    `/${locale}$`,
+  ]);
+}
+
 type RobotsGroup = { userAgent: string | string[]; allow?: string[]; disallow: string[] };
 
-export function robotsRules(): [RobotsGroup, RobotsGroup] {
+export function robotsRules(): [RobotsGroup, RobotsGroup, RobotsGroup] {
   const disallow = [...disallowedPaths(), PARAMETER_PATHS];
   return [
     {
@@ -45,6 +54,11 @@ export function robotsRules(): [RobotsGroup, RobotsGroup] {
     {
       userAgent: SHARE_PICTURE_CRAWLERS_TO_KEEP_OUT,
       disallow: [...disallow, SHARE_PICTURE_PATH],
+    },
+    {
+      userAgent: SEARCH_ENGINE_WITHOUT_TRANSLATIONS,
+      allow: ["/", ...PARAMETER_EXCEPTIONS],
+      disallow: [...PRIVATE_PATHS, ...translatedFolders(), PARAMETER_PATHS],
     },
   ];
 }

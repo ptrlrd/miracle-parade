@@ -1,8 +1,10 @@
+import { DEFAULT_LOCALE, LOCALES } from "@/i18n/locales";
 import { describe, expect, it } from "vitest";
 import {
   PARAMETER_EXCEPTIONS,
   PARAMETER_PATHS,
   SHARE_PICTURE_CRAWLERS_TO_KEEP_OUT,
+  SEARCH_ENGINE_WITHOUT_TRANSLATIONS,
   disallowedPaths,
   robotsRules,
 } from "./robots";
@@ -49,5 +51,32 @@ describe("robots", () => {
     expect(wildcard.allow).toEqual(["/", ...PARAMETER_EXCEPTIONS]);
     expect(wildcard.disallow).toEqual([...disallowedPaths(), PARAMETER_PATHS]);
     expect(wildcard.disallow).not.toContain("/og/");
+  });
+
+  it("keeps Google out of the translated folders and leaves the other rules in place", () => {
+    const [wildcard, , google] = robotsRules();
+    expect(google.userAgent).toBe("Googlebot");
+    expect(SEARCH_ENGINE_WITHOUT_TRANSLATIONS).toBe("Googlebot");
+    const translated = LOCALES.filter((locale) => locale !== DEFAULT_LOCALE);
+    expect(translated.length).toBeGreaterThan(0);
+    for (const locale of translated) {
+      expect(google.disallow).toContain(`/${locale}/`);
+      expect(google.disallow).toContain(`/${locale}$`);
+      expect(wildcard.disallow).not.toContain(`/${locale}/`);
+      expect(wildcard.disallow).not.toContain(`/${locale}$`);
+    }
+    expect(google.disallow).not.toContain(`/${DEFAULT_LOCALE}/`);
+    expect(google.allow).toEqual(["/", ...PARAMETER_EXCEPTIONS]);
+  });
+
+  it("covers every wildcard disallow for Google", () => {
+    const [wildcard, , google] = robotsRules();
+    const folders = google.disallow.filter((path) => path.endsWith("/") && path.length === 5);
+    for (const path of wildcard.disallow) {
+      const covered =
+        google.disallow.includes(path) || folders.some((folder) => path.startsWith(folder));
+      expect(covered, path).toBe(true);
+    }
+    expect(google.disallow).toContain(PARAMETER_PATHS);
   });
 });
