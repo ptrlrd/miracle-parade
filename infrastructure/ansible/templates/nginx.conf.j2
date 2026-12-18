@@ -132,8 +132,8 @@ http {
         proxy_set_header X-Forwarded-Proto https;
         proxy_set_header X-MP-Rewritten "";
 
-        location = /api/editor/studio/scan {
-            client_max_body_size 8m;
+        location ~ ^/api/editor/(studio|market|blueprints)/scan$ {
+            client_max_body_size 12m;
             proxy_pass $mp_backend;
         }
 
