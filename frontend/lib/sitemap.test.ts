@@ -4,13 +4,17 @@ import robots from "@/app/robots";
 import { describe, expect, it } from "vitest";
 import {
   detailPaths,
+  lastmodValue,
   parseSitemapFile,
   sitemapFiles,
   sitemapIndexXml,
   sitemapXml,
   STATIC_PATHS,
+  withLastmod,
   URLS_PER_FILE,
 } from "./sitemap";
+
+const plain = (paths: string[]) => paths.map((path) => ({ path }));
 
 describe("sitemaps", () => {
   it("lists one file per locale while the paths fit in one", () => {
@@ -27,7 +31,7 @@ describe("sitemaps", () => {
   });
 
   it("keeps every file within the sitemap limit", () => {
-    const paths = Array.from({ length: URLS_PER_FILE + 5 }, (_, n) => `/gallery/item-${n}`);
+    const paths = plain(Array.from({ length: URLS_PER_FILE + 5 }, (_, n) => `/gallery/item-${n}`));
     const first = sitemapXml(paths, "fra", 1)!;
     const second = sitemapXml(paths, "fra", 2)!;
     expect(first.match(/<url>/g)).toHaveLength(URLS_PER_FILE);
@@ -37,10 +41,10 @@ describe("sitemaps", () => {
   });
 
   it("prefixes every locale but English", () => {
-    expect(sitemapXml(["/", "/news"], "eng", 1)).toContain(
+    expect(sitemapXml(plain(["/", "/news"]), "eng", 1)).toContain(
       "<loc>https://miracleparade.com/</loc></url>\n<url><loc>https://miracleparade.com/news</loc>",
     );
-    expect(sitemapXml(["/", "/news"], "cht", 1)).toContain(
+    expect(sitemapXml(plain(["/", "/news"]), "cht", 1)).toContain(
       "<loc>https://miracleparade.com/cht</loc></url>\n<url><loc>https://miracleparade.com/cht/news</loc>",
     );
   });
@@ -77,7 +81,7 @@ describe("sitemaps", () => {
       "/news",
       ...detailPaths({ clothing: ["starry-curls"], news: ["167638"], items: ["shovel"], recipes: ["mount-veggie-mash"] }).filter(isIndexedPath),
     ];
-    const xml = sitemapXml(paths, "jpn", 1)!;
+    const xml = sitemapXml(plain(paths), "jpn", 1)!;
     expect(xml).toContain("https://miracleparade.com/jpn/recipes/mount-veggie-mash");
     expect(xml).toContain("https://miracleparade.com/jpn/clothing</loc>");
     expect(xml).not.toContain("starry-curls");
@@ -88,5 +92,28 @@ describe("sitemaps", () => {
   it("does not point crawlers at the all-languages index from robots.txt", () => {
     expect(robots().sitemap).toBe("https://miracleparade.com/sitemap.xml");
     expect(JSON.stringify(robots())).not.toContain("sitemap-all");
+  });
+
+  it("gives a page its own modification time and leaves it off pages without one", () => {
+    const modified = new Map([
+      ["/guides/making-money", "2026-12-01T08:30:00+00:00"],
+      ["/news/1", "2026-11-20"],
+    ]);
+    const entries = withLastmod(["/guides/making-money", "/news/1", "/about", "/tools"], modified);
+    const xml = sitemapXml(entries, "eng", 1)!;
+    expect(xml).toContain(
+      "<loc>https://miracleparade.com/guides/making-money</loc><lastmod>2026-12-01T08:30:00+00:00</lastmod>",
+    );
+    expect(xml).toContain("<loc>https://miracleparade.com/news/1</loc><lastmod>2026-11-20</lastmod>");
+    expect(xml).toContain("<url><loc>https://miracleparade.com/about</loc></url>");
+    expect(xml.match(/<lastmod>/g)).toHaveLength(2);
+  });
+
+  it("keeps only valid W3C datetimes", () => {
+    expect(lastmodValue("2026-12-01T08:30:00.123456+00:00")).toBe("2026-12-01T08:30:00.123456+00:00");
+    expect(lastmodValue("2026-12-01T08:30:00")).toBe("2026-12-01");
+    expect(lastmodValue("2026-12-01")).toBe("2026-12-01");
+    expect(lastmodValue("yesterday")).toBeUndefined();
+    expect(lastmodValue(undefined)).toBeUndefined();
   });
 });
