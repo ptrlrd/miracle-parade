@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { chipClasses } from "@/app/components/ui";
 import type { AnalyticsChoice as Choice } from "@/lib/analytics-consent";
+import { analyticsTagLoaded } from "./AnalyticsTag";
 import { setAnalyticsChoice, useAnalyticsState } from "./analytics-store";
 
 export function AnalyticsChoice() {
@@ -13,6 +14,7 @@ export function AnalyticsChoice() {
 
   const choose = (choice: Choice) => {
     setAnalyticsChoice(choice);
+    if (choice === "no" && analyticsTagLoaded()) window.location.reload();
   };
   const status =
     state.choice === "yes"
