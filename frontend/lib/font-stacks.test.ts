@@ -30,4 +30,16 @@ describe("font stacks", () => {
     expect(rule(":lang(zh-Hant)")).toMatch(/PingFang TC[\s\S]*Microsoft JhengHei[\s\S]*Noto Sans CJK TC/);
     expect(rule(":lang(ko)")).toMatch(/Apple SD Gothic Neo[\s\S]*Malgun Gothic[\s\S]*Noto Sans CJK KR/);
   });
+
+  it("keeps Baloo 2, which has no Cyrillic, out of the Russian stacks", () => {
+    const russian = rule(":lang(ru)");
+    expect(russian).toMatch(/--font-display/);
+    expect(russian).not.toMatch(/font-heading/);
+    expect(russian).not.toMatch(JAPANESE);
+  });
+
+  it("lets headings with a lang attribute keep the display stack", () => {
+    expect(css).toMatch(/\[lang\]:not\(html, h1, h2, h3\) \{\s*font-family: var\(--font-sans\)/);
+    expect(css).toMatch(/h1,\s*h2,\s*h3 \{\s*font-family: var\(--font-display\)/);
+  });
 });
