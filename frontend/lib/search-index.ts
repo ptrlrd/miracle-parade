@@ -50,12 +50,16 @@ const INSIDE = 40;
 const TYPO = 20;
 const DESCRIPTION = 10;
 const ID_EXACT = 300;
-const ID_PREFIX = 200;
+const ID_PREFIX = 5;
+const MIN_ID_DIGITS = 2;
 const CATALOG_EXACT = 300;
 
-export function itemNumber(id: string): string | null {
-  const part = id.split(".")[1];
-  return part && /^\d+$/.test(part) ? part : null;
+export function itemNumber(id: unknown): string | null {
+  if (typeof id !== "string") return null;
+  const dot = id.indexOf(".");
+  if (dot < 0) return null;
+  const rest = id.slice(dot + 1);
+  return /^\d+$/.test(rest) ? rest : null;
 }
 
 function numberPoints(entry: IndexEntry, q: string): { points: number; by: "id" | "catalog" } | null {
@@ -63,7 +67,7 @@ function numberPoints(entry: IndexEntry, q: string): { points: number; by: "id" 
     return String(entry.catalogNo) === q.slice(1) ? { points: CATALOG_EXACT, by: "catalog" } : null;
   }
   const number = itemNumber(entry.id);
-  if (!number) return null;
+  if (!number || q.length < MIN_ID_DIGITS) return null;
   if (number === q) return { points: ID_EXACT, by: "id" };
   if (number.startsWith(q)) return { points: ID_PREFIX, by: "id" };
   return null;

@@ -60,8 +60,13 @@ describe("searching the index in the browser", () => {
       expect(run("60377")).toEqual(["Sun Hat:id", "Long Coat:id"]);
     });
 
-    it("then falls back to name matches", () => {
-      expect(run("603")).toEqual(["Sun Hat:id", "Long Coat:id", "Table 603:-"]);
+    it("ranks name matches above ID prefix matches", () => {
+      expect(run("603")).toEqual(["Table 603:-", "Sun Hat:id", "Long Coat:id"]);
+    });
+
+    it("uses names only for a single digit", () => {
+      expect(run("1")).toEqual([]);
+      expect(run("6")).toEqual(["Table 603:-"]);
     });
 
     it("matches the collection number only with a hash", () => {

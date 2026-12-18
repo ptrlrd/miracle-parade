@@ -11,7 +11,7 @@ export function EntityNumbers({ entity }: { entity: { id: string; catalogNo?: nu
       {itemId && <span>{t("itemId", { value: itemId })}</span>}
       {itemId && collectionNo && <span aria-hidden>·</span>}
       {collectionNo && <span>{t("collectionNo", { value: collectionNo })}</span>}
-      {itemId && <CopyText bare text={itemId} label={t("copyItemId")} />}
+      {itemId && <CopyText bare text={itemId} label={t("copyItemId", { value: itemId })} />}
     </p>
   );
 }

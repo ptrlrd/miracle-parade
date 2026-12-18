@@ -1085,7 +1085,7 @@
   "detail": {
     "itemId": "ID {value}",
     "collectionNo": "No. {value}",
-    "copyItemId": "Copy item ID",
+    "copyItemId": "Copy item ID {value}",
     "breadcrumb": "Breadcrumb",
     "details": "Details",
     "notes": "Notes",
