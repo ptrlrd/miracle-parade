@@ -11,7 +11,7 @@ import { FoundTag } from "@/app/components/found";
 import { IconTile, Rarity, RuledList, RuledRow, Tag } from "@/app/components/ui";
 import { applies, BrowseValueView } from "./BrowseValueView";
 import type { PreviewHandlers } from "./preview-context";
-import type { BrowseConfig, BrowseItem, BrowseLink } from "./types";
+import type { BrowseConfig, BrowseCard, BrowseLink } from "./types";
 
 export { LinkPreviewContext, type PreviewHandlers } from "./preview-context";
 
@@ -22,7 +22,7 @@ const OPEN_DELAY = 350;
 const SWITCH_DELAY = 90;
 
 type ActivePreview =
-  | { type: "item"; item: BrowseItem; style: CSSProperties }
+  | { type: "item"; item: BrowseCard; style: CSSProperties }
   | { type: "link"; link: BrowseLink; style: CSSProperties };
 
 function previewsEnabled(): boolean {
@@ -95,7 +95,7 @@ export function useHoverPreview({ previewItems }: { previewItems: boolean }) {
   );
 
   const handlersFor = useCallback(
-    (item: BrowseItem): PreviewHandlers => ({
+    (item: BrowseCard): PreviewHandlers => ({
       onPointerEnter(event) {
         if (!previewItems || event.pointerType !== "mouse" || !previewsEnabled()) return;
         const anchor = anchorOf(event.currentTarget);

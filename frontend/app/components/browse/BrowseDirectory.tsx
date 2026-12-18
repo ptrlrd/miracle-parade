@@ -29,6 +29,7 @@ import {
 import { HTML_LANG } from "@/i18n/locales";
 import { cn } from "@/lib/cn";
 import { UNFOUND_SEGMENTS } from "@/lib/entity-links";
+import { useBrowseIndex } from "./browse-index";
 import { BrowseGrid, BrowseTable } from "./BrowseResults";
 import { FacetPanel } from "./FacetPanel";
 import { HoverPreview, LinkPreviewContext, useHoverPreview } from "./HoverPreview";
@@ -41,7 +42,9 @@ import {
   applyState,
   clearFacet,
   clearFilters,
+  CHUNK,
   hasFilters,
+  isDefaultQuery,
   nextSortForField,
   HOUR_NOW,
   parseState,
@@ -52,14 +55,17 @@ import {
   toggleFound,
 } from "./state";
 import type {
+  BrowseCard,
   BrowseConfig,
-  BrowseData,
+  BrowseListing,
   BrowseState,
   HourFilter,
 } from "./types";
 import { TitleMark } from "@/app/components/icons/ArtMark";
 
-export interface BrowseDirectoryProps extends BrowseData {
+export interface BrowseDirectoryProps {
+  listing: BrowseListing;
+  indexUrl: string;
   title: string;
   intro: string;
   showcase?: ReactNode;
@@ -67,7 +73,6 @@ export interface BrowseDirectoryProps extends BrowseData {
 }
 
 const URL_WRITE_DELAY = 250;
-const CHUNK = 60;
 const LOAD_AHEAD = "1200px 0px";
 const FEW_ENTRIES = 8;
 
@@ -90,14 +95,15 @@ function writeUrl(query: string) {
 }
 
 function BrowseView({
-  config,
-  items: allItems,
+  listing,
+  indexUrl,
   title,
   intro,
   showcase,
   showcaseOnly = false,
   search,
 }: BrowseDirectoryProps & { search: string }) {
+  const { config } = listing;
   const bs = useTranslations("browse");
   const bh = useTranslations("browseHour");
   const plate = useTranslations("plate");
@@ -156,28 +162,44 @@ function BrowseView({
   const foundMap = useFoundMap();
   const foundReady = useFoundReady();
   const canTrack = useCanTrack();
-  const { items, counts } = useMemo(
+  const tracking = canTrack && !UNFOUND_SEGMENTS.includes(config.segment);
+  const { index, request } = useBrowseIndex(indexUrl);
+  const everything = listing.everything ?? index;
+  const needsIndex = listing.everything === null && (tracking || !isDefaultQuery(state, config));
+  useEffect(() => {
+    if (needsIndex) request();
+  }, [needsIndex, request]);
+  const result = useMemo(
     () =>
-      applyState(
-        allItems,
-        state,
-        config,
-        lang,
-        foundReady ? (id) => id in foundMap : undefined,
-        clockHour,
-      ),
-    [allItems, state, config, lang, foundMap, foundReady, clockHour],
+      everything
+        ? applyState(
+            everything,
+            state,
+            config,
+            lang,
+            foundReady ? (id) => id in foundMap : undefined,
+            clockHour,
+          )
+        : { items: listing.cards, counts: listing.counts },
+    [everything, listing, state, config, lang, foundMap, foundReady, clockHour],
   );
+  const { items, counts } = result;
+  const total = everything ? everything.length : listing.total;
+  const matches = everything ? items.length : listing.total;
+  const waiting = needsIndex && !everything;
   const shownIds = useMemo(() => items.map((item) => item.id), [items]);
   const stateKey = serializeState(state, config);
   const [loaded, setLoaded] = useState({ key: stateKey, count: CHUNK });
   const count = loaded.key === stateKey ? loaded.count : CHUNK;
-  const visible = useMemo(() => items.slice(0, count), [items, count]);
-  const more = count < items.length;
-  const showMore = useCallback(
-    () => setLoaded({ key: stateKey, count: count + CHUNK }),
-    [stateKey, count],
-  );
+  const visible = useMemo<BrowseCard[]>(() => items.slice(0, count), [items, count]);
+  const more = count < matches;
+  const showMore = useCallback(() => {
+    if (!everything) {
+      request();
+      if (count > items.length) return;
+    }
+    setLoaded({ key: stateKey, count: count + CHUNK });
+  }, [everything, request, items.length, stateKey, count]);
   const sentinel = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const node = sentinel.current;
@@ -192,26 +214,27 @@ function BrowseView({
     return () => observer.disconnect();
   }, [more, showMore]);
   const sort = config.sorts.find((s) => s.key === state.sort) ?? config.sorts[0];
-  const compact = allItems.length < FEW_ENTRIES && !state.q.trim();
+  const compact = total < FEW_ENTRIES && !state.q.trim();
   const canFilter =
     !compact &&
     (config.facets.length > 0 ||
       Boolean(config.hourFilter) ||
-      (canTrack && !UNFOUND_SEGMENTS.includes(config.segment)));
-  const empty = items.length === 0;
+      tracking);
+  const empty = matches === 0;
   const filterCount = activeFilterCount(state);
   const filtered = hasFilters(state);
-  const narrowed = items.length !== allItems.length;
+  const narrowed = matches !== total;
   const plain = (chunks: ReactNode) => chunks;
   const countText = narrowed
     ? bs.rich("countSome", {
-        shown: items.length,
-        total: allItems.length,
+        shown: matches,
+        total,
         noun: config.noun,
         n: plain,
       })
-    : bs.rich("countAll", { total: allItems.length, noun: config.noun, n: plain });
+    : bs.rich("countAll", { total, noun: config.noun, n: plain });
 
+  const intent = listing.everything === null ? request : undefined;
   const { active, handlersFor, linkHandlersFor } = useHoverPreview({ previewItems: true });
 
   const sheet = useRef<HTMLDialogElement>(null);
@@ -257,7 +280,7 @@ function BrowseView({
           </div>
           <p role="status" className="flex shrink-0 flex-wrap items-center gap-1.5 text-small">
             <Badge className="px-2.5 py-0.5 text-small">{countText}</Badge>
-            {canTrack && !UNFOUND_SEGMENTS.includes(config.segment) && (
+            {tracking && (
               <Badge className="px-2.5 py-0.5 text-small">
                 <FoundCount ids={shownIds} /> {plate("foundLabel")}
               </Badge>
@@ -276,7 +299,11 @@ function BrowseView({
             />
           </div>
         ) : (
-        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 sm:flex">
+        <div
+          onFocusCapture={intent}
+          onPointerDownCapture={intent}
+          className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 sm:flex"
+        >
           <div className="relative min-w-0 sm:flex-1">
             <SearchIcon className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted" />
             <input
@@ -351,7 +378,12 @@ function BrowseView({
         )}
 
         {canFilter && (
-          <section aria-label={bs("filtersTitle")} className="panel hidden lg:block">
+          <section
+            aria-label={bs("filtersTitle")}
+            onFocusCapture={intent}
+            onPointerDownCapture={intent}
+            className="panel hidden lg:block"
+          >
             {facetPanel("band")}
           </section>
         )}
@@ -431,34 +463,40 @@ function BrowseView({
             </div>
           </div>
         ) : (
-          <LinkPreviewContext value={linkHandlersFor}>
-            {state.view === "list" ? (
-              <BrowseTable
-                items={visible}
-                config={config}
-                handlersFor={handlersFor}
-                sort={sort}
-                onSort={onSortField}
-              />
-            ) : config.layout === "line" ? (
-              <StarseaLine items={visible} config={config} handlersFor={handlersFor} />
-            ) : (
-              <BrowseGrid items={visible} config={config} handlersFor={handlersFor} />
-            )}
-            {more && (
-              <div ref={sentinel} className="flex justify-center pt-1">
-                <Button variant="secondary" onClick={showMore}>
-                  {bs("showMore", { count: items.length - count })}
-                </Button>
-              </div>
-            )}
-          </LinkPreviewContext>
+          <div
+            aria-busy={waiting}
+            className={cn("flex flex-col gap-4 transition-opacity", waiting && "opacity-60")}
+          >
+            <LinkPreviewContext value={linkHandlersFor}>
+              {state.view === "list" ? (
+                <BrowseTable
+                  items={visible}
+                  config={config}
+                  handlersFor={handlersFor}
+                  sort={sort}
+                  onSort={onSortField}
+                />
+              ) : config.layout === "line" ? (
+                <StarseaLine items={visible} config={config} handlersFor={handlersFor} />
+              ) : (
+                <BrowseGrid items={visible} config={config} handlersFor={handlersFor} />
+              )}
+              {more && (
+                <div ref={sentinel} className="flex justify-center pt-1">
+                  <Button variant="secondary" onClick={showMore}>
+                    {bs("showMore", { count: matches - count })}
+                  </Button>
+                </div>
+              )}
+            </LinkPreviewContext>
+          </div>
         )}
       </div>
 
       <dialog
         ref={sheet}
         aria-labelledby={`${uid}sheet-title`}
+        onFocusCapture={intent}
         onClick={(event) => {
           if (event.target === event.currentTarget) event.currentTarget.close();
         }}
@@ -486,7 +524,7 @@ function BrowseView({
           </Button>
           <Button className="flex-1" onClick={() => sheet.current?.close()}>
             {bs("showResults")}
-            <span className="tabular-nums">{items.length}</span>
+            <span className="tabular-nums">{matches}</span>
           </Button>
         </div>
       </dialog>
@@ -511,4 +549,4 @@ function ActiveChip({ label, onRemove }: { label: string; onRemove: () => void }
   );
 }
 
-export type { BrowseConfig, BrowseData };
+export type { BrowseConfig, BrowseListing };

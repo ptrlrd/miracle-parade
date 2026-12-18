@@ -35,7 +35,7 @@ export type BrowseValue =
 
 export type SortValue = number | string | null;
 
-export interface BrowseItem {
+export interface BrowseCard {
   id: string;
   kind: EntityKind;
   slug: string;
@@ -45,12 +45,17 @@ export interface BrowseItem {
   art: ArtSource;
   catalogNo: number;
   rarity?: number | null;
+  fields: Record<string, BrowseValue>;
+}
+
+export interface BrowseItem extends BrowseCard {
   search: string;
   hours?: HourRange[];
   facets: Record<string, string[]>;
   sort: Record<string, SortValue>;
-  fields: Record<string, BrowseValue>;
 }
+
+export type BrowseCounts = Record<string, Record<string, number>>;
 
 export interface BrowseOption {
   value: string;
@@ -107,6 +112,14 @@ export interface BrowseConfig {
 export interface BrowseData {
   config: BrowseConfig;
   items: BrowseItem[];
+}
+
+export interface BrowseListing {
+  config: BrowseConfig;
+  total: number;
+  cards: BrowseCard[];
+  counts: BrowseCounts;
+  everything: BrowseItem[] | null;
 }
 
 export type BrowseViewMode = "grid" | "list";
