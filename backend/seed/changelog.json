@@ -13,6 +13,13 @@
       {
         "date": "2026-12-17",
         "title": {
+          "eng": "Starsea Voyage now explains islet tiers: how often each shows up and what a higher tier changes"
+        },
+        "href": "/tools/starsea-voyage"
+      },
+      {
+        "date": "2026-12-17",
+        "title": {
           "eng": "Your account page now shows your character beside your in-game details"
         },
         "href": "/account#character"

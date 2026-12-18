@@ -1986,7 +1986,29 @@
     "measuredNote": "Los islastros están colocados donde aparecen en el mapa de la zona del juego. Las posiciones las midieron jugadores y pueden estar un poco desviadas. Toca un islastro para ver qué hay en él.",
     "kinds": "Tipos de islote",
     "viewLabel": "Ver como",
-    "sameCreatures": "Las mismas criaturas aparecen en {islets}."
+    "sameCreatures": "Las mismas criaturas aparecen en {islets}.",
+    "tierGuide": {
+      "summary": "Cómo funcionan los niveles",
+      "intro": "Un islastro puede aparecer en hasta tres versiones, que aquí llamamos niveles, y el azar decide cuál te toca. En la mayoría de los islastros, el nivel 1 tiene un 55 %, el nivel 2 un 35 % y el nivel 3 un 10 %. El nivel 1 es la versión sencilla y los niveles más altos son más raros.",
+      "fourth": "Un islastro tiene un cuarto nivel, que aparece el 2 % de las veces. Las probabilidades de cada islastro se muestran bajo sus probabilidades de nivel.",
+      "creatures": {
+        "label": "Islastros de peces, insectos y criaturas de la orilla:",
+        "text": "En la mayoría de estos islastros, un nivel más alto hace más probables las criaturas raras. El islastro con un cuarto nivel podría funcionar de otra manera."
+      },
+      "crops": {
+        "label": "Islastros de cultivos:",
+        "text": "En algunos islastros de cultivos que dan semillas, un nivel más alto da más semillas."
+      },
+      "flowers": {
+        "label": "Islastros de flores:",
+        "text": "Cada nivel podría mostrar una variante de color distinta de la flor."
+      },
+      "ore": {
+        "label": "Islastros de mineral:",
+        "text": "El nivel no parece cambiar los yacimientos que puedes encontrar."
+      },
+      "note": "Los números de nivel son las etiquetas propias de este sitio, las probabilidades pueden cambiar con una actualización del juego y no todos los detalles sobre criaturas, flores y mineral están confirmados en el juego."
+    }
   },
   "model": {
     "loading": "Cargando el modelo 3D…",

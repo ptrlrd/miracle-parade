@@ -1986,7 +1986,29 @@
     "measuredNote": "As astroilhas ficam onde aparecem no mapa da zona dentro do jogo. As posições foram medidas por jogadores e podem estar um pouco fora do lugar. Toque em uma astroilha para ver o que há nela.",
     "kinds": "Tipos de ilhota",
     "viewLabel": "Ver como",
-    "sameCreatures": "As mesmas criaturas aparecem em {islets}."
+    "sameCreatures": "As mesmas criaturas aparecem em {islets}.",
+    "tierGuide": {
+      "summary": "Como funcionam os níveis",
+      "intro": "Uma astroilha pode aparecer em até três versões, chamadas de níveis aqui, e é o acaso que decide qual você recebe. Na maioria das astroilhas, o nível 1 tem 55%, o nível 2 tem 35% e o nível 3 tem 10%. O nível 1 é a versão comum, e os níveis mais altos são mais raros.",
+      "fourth": "Uma astroilha tem um quarto nível, que aparece em 2% das vezes. As chances de cada astroilha aparecem abaixo das suas chances de nível.",
+      "creatures": {
+        "label": "Astroilhas de peixes, insetos e criaturas da praia:",
+        "text": "Na maioria dessas astroilhas, um nível mais alto torna as criaturas raras mais prováveis. A astroilha com um quarto nível pode funcionar de outro jeito."
+      },
+      "crops": {
+        "label": "Astroilhas de plantações:",
+        "text": "Em algumas astroilhas de plantações que dão sementes, um nível mais alto dá mais sementes."
+      },
+      "flowers": {
+        "label": "Astroilhas de flores:",
+        "text": "Cada nível pode mostrar uma variante de cor diferente da flor."
+      },
+      "ore": {
+        "label": "Astroilhas de minério:",
+        "text": "O nível parece não mudar quais jazidas você pode encontrar."
+      },
+      "note": "Os números dos níveis são os nomes deste site, as chances podem mudar com uma atualização do jogo, e nem todos os detalhes sobre criaturas, flores e minério foram confirmados no jogo."
+    }
   },
   "model": {
     "loading": "Carregando o modelo 3D…",
