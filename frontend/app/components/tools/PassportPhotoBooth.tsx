@@ -12,18 +12,20 @@ import { ActionPicker } from "@/app/components/studio/ActionPicker";
 import { StudioDialog } from "@/app/components/studio/StudioDialog";
 import { stageButton } from "@/app/components/studio/studio-ui";
 import { Button, buttonClasses } from "@/app/components/ui";
+import { PhotoBackdrop } from "@/app/components/tools/PhotoBackdrop";
+import { PhotoBackgroundPicker } from "@/app/components/tools/PhotoBackgroundPicker";
 import { Link } from "@/i18n/navigation";
 import { resolveAction } from "@/lib/character-actions";
 import { STUDIO_PATH, resolveOutfit } from "@/lib/character";
 import { ApiError, editorApi } from "@/lib/editor-api";
 import {
-  BACKDROP_CSS,
   PHOTO_RATIO,
   PHOTO_SIZE,
   blobBase64,
   composePhoto,
   hasCharacter,
 } from "@/lib/passport-photo";
+import { readBackground, writeBackground, type PhotoBackgroundId } from "@/lib/passport-backgrounds";
 import { profileLook } from "@/lib/profile-look";
 import { withReturn } from "@/lib/studio-return";
 
@@ -59,7 +61,13 @@ export default function PassportPhotoBooth({
   const [status, setStatus] = useState<StageStatus>("loading");
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState("");
+  const [background, setBackground] = useState<PhotoBackgroundId>(readBackground);
   const own = hasCharacter(saved);
+
+  const chooseBackground = (id: PhotoBackgroundId) => {
+    setBackground(id);
+    writeBackground(id);
+  };
 
   useEffect(() => {
     if (own) return;
@@ -138,7 +146,7 @@ export default function PassportPhotoBooth({
     setBusy(true);
     setProblem("");
     try {
-      const picture = await composePhoto(figure);
+      const picture = await composePhoto(figure, background);
       const result = await editorApi.setPassportPhoto(await blobBase64(picture));
       onSaved(result.photo);
     } catch (error) {
@@ -192,9 +200,10 @@ export default function PassportPhotoBooth({
             role="group"
             aria-label={t("frame")}
             onKeyDown={keys}
-            style={{ backgroundImage: BACKDROP_CSS, aspectRatio: `${PHOTO_RATIO.width} / ${PHOTO_RATIO.height}` }}
+            style={{ aspectRatio: `${PHOTO_RATIO.width} / ${PHOTO_RATIO.height}` }}
             className="relative isolate mx-auto w-[min(100%,calc(46dvh*5/7))] shrink-0 overflow-hidden md:mx-0 md:w-[min(18rem,calc(56dvh*5/7))] rounded-tile border-[3px] border-paper outline-offset-2 focus-visible:outline-[3px] focus-visible:outline-focus"
           >
+            <PhotoBackdrop id={background} className="absolute inset-0 -z-10 size-full" />
             <CharacterStage
               ref={handle}
               look={look}
@@ -271,6 +280,7 @@ export default function PassportPhotoBooth({
                 </button>
               </div>
             </div>
+            <PhotoBackgroundPicker value={background} onChange={chooseBackground} />
             <p className="text-fine text-muted">{t("keys")}</p>
           </div>
           </div>
