@@ -16,25 +16,29 @@ export type RecipeSort = (typeof RECIPE_SORTS)[number];
 
 export const MAX_HELD_QTY = 999;
 export const MAX_HELD_KINDS = 400;
+const MAX_MATCH_WORK = 60000;
 export const COOKING_TABLE = "cooking";
 
 const INGREDIENTS = "ingredients";
 const DISHES_SECTION = "dishes";
 const NAMED_KINDS: EntityKind[] = ["crop", "forage", "critter"];
 const FISH_CLASSES = new Set(["freshwater fish", "saltwater fish"]);
-const GRADE_IN_NAME = /\((rare|stellar)\)/i;
+const GRADE_IN_NAME = /\(\s*(rare|stellar)\s*\)/i;
 const GRADE_VALUE = { rare: 2, stellar: 3 } as const;
 const CLASS_KEY = "class:";
 
 export interface FinderIngredient {
   key: string;
   name: string;
-  modes: RecipeMode[];
-  uses: number;
+  modes?: RecipeMode[];
   kind?: EntityKind;
   category?: string;
   icon?: string;
   groups?: string[];
+}
+
+export function inMode(item: Pick<FinderIngredient, "modes">, mode: RecipeMode): boolean {
+  return item.modes ? item.modes.includes(mode) : mode === "cooking";
 }
 
 export interface RecipeNeed {
@@ -95,7 +99,7 @@ export interface FinderResults {
 }
 
 function classPlain(name: string): string {
-  return normalizeQuery(name).replace(/\s*\((rare|stellar)\)\s*$/, "").replace(/s$/, "");
+  return normalizeQuery(name).replace(/\s*\(\s*(rare|stellar)\s*\)\s*$/, "").replace(/s$/, "");
 }
 
 function classKey(plain: string, grade?: number): string {
@@ -176,22 +180,38 @@ export function buildRecipeFinder(input: RecipeFinderInput): RecipeFinderData {
   const prices = dishPrices(input.cooking);
   const facts = dishFacts(input.cooking);
   const ingredients = new Map<string, FinderIngredient>();
-
-  const count = (key: string, mode: RecipeMode, fresh: () => Omit<FinderIngredient, "key" | "modes" | "uses">) => {
-    const held = ingredients.get(key) ?? { key, ...fresh(), modes: [], uses: 0 };
-    if (!held.modes.includes(mode)) held.modes.push(mode);
-    held.uses += 1;
-    ingredients.set(key, held);
-    return key;
+  const uses = new Map<string, number>();
+  const groupCache = new Map<string, string[]>();
+  const groupsOf = (entity: Entity) => {
+    const cached = groupCache.get(entity.id);
+    if (cached) return cached;
+    const groups = entityGroups(entity);
+    groupCache.set(entity.id, groups);
+    return groups;
   };
-  const countEntity = (entity: Entity, mode: RecipeMode) =>
-    count(entity.id, mode, () => ({
+
+  const describe = (entity: Entity): Omit<FinderIngredient, "key"> => {
+    const groups = groupsOf(entity);
+    return {
       name: localize(entity.name, locale),
       kind: entity.kind,
       ...("category" in entity && entity.category ? { category: entity.category } : {}),
       ...(entity.icon ? { icon: entity.icon } : {}),
-      ...(entityGroups(entity).length > 0 ? { groups: entityGroups(entity) } : {}),
-    }));
+      ...(groups.length > 0 ? { groups } : {}),
+    };
+  };
+  const count = (key: string, mode: RecipeMode, fresh: () => Omit<FinderIngredient, "key">) => {
+    const held: FinderIngredient = ingredients.get(key) ?? { key, ...fresh(), modes: [] };
+    held.modes = [...new Set([...(held.modes ?? ["cooking" as const]), mode])];
+    uses.set(key, (uses.get(key) ?? 0) + 1);
+    ingredients.set(key, held);
+    return key;
+  };
+  const countEntity = (entity: Entity, mode: RecipeMode) => count(entity.id, mode, () => describe(entity));
+  const countMember = (entity: Entity) => {
+    if (!ingredients.has(entity.id)) ingredients.set(entity.id, { key: entity.id, ...describe(entity) });
+    uses.set(entity.id, (uses.get(entity.id) ?? 0) + 1);
+  };
   const countPlain = (english: string, shown: string, mode: RecipeMode) => {
     const plain = normalizeQuery(english);
     const entity = named.get(plain);
@@ -201,7 +221,7 @@ export function buildRecipeFinder(input: RecipeFinderInput): RecipeFinderData {
   const members = new Map<string, Entity[]>();
   for (const entity of input.entities) {
     if (!NAMED_KINDS.includes(entity.kind)) continue;
-    for (const key of entityGroups(entity)) members.set(key, [...(members.get(key) ?? []), entity]);
+    for (const key of groupsOf(entity)) members.set(key, [...(members.get(key) ?? []), entity]);
   }
 
   const recipes: FinderRecipe[] = [];
@@ -267,7 +287,7 @@ export function buildRecipeFinder(input: RecipeFinderInput): RecipeFinderData {
           }),
         ),
       ];
-      for (const key of classes) for (const entity of members.get(key) ?? []) countEntity(entity, "cooking");
+      for (const key of classes) for (const entity of members.get(key) ?? []) countMember(entity);
       needs.set(id, { options, qty: 1, ...(classes.length > 0 ? { accepts: [...options, ...classes] } : {}) });
     });
     const price = prices.get(recipe.id);
@@ -287,7 +307,7 @@ export function buildRecipeFinder(input: RecipeFinderInput): RecipeFinderData {
   return {
     recipes,
     ingredients: [...ingredients.values()].sort(
-      (a, b) => b.uses - a.uses || a.name.localeCompare(b.name),
+      (a, b) => (uses.get(b.key) ?? 0) - (uses.get(a.key) ?? 0) || a.name.localeCompare(b.name),
     ),
   };
 }
@@ -358,7 +378,20 @@ function shortages(
   const keys = Object.keys(held).filter((key) => held[key] > 0);
   const edges = needs.map((need) => keys.filter((key) => covers(need, key, groups)));
   const filled = new Map<string, number[]>();
+  const takeFree = (need: number): boolean => {
+    for (const key of edges[need]) {
+      const owners = filled.get(key) ?? [];
+      if (owners.length < held[key]) {
+        filled.set(key, [...owners, need]);
+        return true;
+      }
+    }
+    return false;
+  };
+  const units = needs.reduce((sum, need) => sum + need.qty, 0);
+  const work = units * edges.reduce((sum, list) => sum + list.length, 0);
   const place = (need: number, seen: Set<string>): boolean => {
+    if (work > MAX_MATCH_WORK) return takeFree(need);
     for (const key of edges[need]) {
       if (seen.has(key)) continue;
       seen.add(key);

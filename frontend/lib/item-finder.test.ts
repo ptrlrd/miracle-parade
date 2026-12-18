@@ -361,6 +361,7 @@ describe("reading requests and ingredients", () => {
   it("splits ingredients into slots and alternatives", () => {
     expect(ingredientGroups("Fruit / Flower + Flower")).toEqual([["Fruit", "Flower"], ["Flower"]]);
     expect(ingredientGroups("")).toEqual([]);
+    expect(ingredientGroups("??? + Wheat + ... / !!")).toEqual([["Wheat"]]);
     expect(ingredientGroups("Veggie Meat Dish + Veggie / Meat Dish")).toEqual([
       ["Veggie"],
       ["Meat Dish"],

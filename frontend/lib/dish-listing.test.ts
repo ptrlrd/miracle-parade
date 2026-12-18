@@ -107,6 +107,15 @@ describe("dish unlock text", () => {
     });
   });
 
+  it("links a level with no group of its own to the other-levels anchor", () => {
+    const link = (level: number | null | undefined) =>
+      (dishUnlock({ level, secret: null, obtained: null } as never, ctx as never) as { href: string }).href;
+    expect(link(0)).toBe("/recipes/by-chef-level#level-other");
+    expect(link(2.5)).toBe("/recipes/by-chef-level#level-other");
+    expect(link(-1)).toBe("/recipes/by-chef-level#level-other");
+    expect(link(3)).toBe("/recipes/by-chef-level#level-3");
+  });
+
   it("prefers where the recipe is obtained over the secret note", () => {
     const value = dishUnlock({ level: null, secret: "Secret recipe", obtained: "Neighbor gifts" }, ctx as never);
     expect(value).toMatchObject({ text: "Neighbor gifts", href: "/recipes/by-chef-level#level-other" });
@@ -181,6 +190,24 @@ describe("recipes directory", () => {
     expect(board.fields.materials).toMatchObject({ type: "links" });
     expect(board.sort.materials).toBe(4);
     expect(items.find((item) => item.slug === "apple-pie")!.sort.materials).toBe(3);
+  });
+
+  it("shows where a crafting recipe is obtained, or a dash when the data has none", () => {
+    const crafted = (id: string, extra: Recipe["extra"]): Recipe => ({
+      ...BOARD,
+      id: `recipe.${id}`,
+      slug: `crafted-${id}`,
+      extra,
+    });
+    const quest = crafted("9001", [{ label: { eng: "Obtained from" }, value: { eng: "Quest reward" } }]);
+    const bare = crafted("9002", undefined);
+    const built = buildBrowseData(DIRECTORIES.recipes as DirectoryDef<Recipe>, [quest, bare], {
+      ...ctx,
+      all: [...all, quest, bare],
+    });
+    const unlock = (slug: string) => built.items.find((item) => item.slug === slug)!.fields.unlock;
+    expect(unlock("crafted-9001")).toEqual({ type: "text", text: "Quest reward" });
+    expect(unlock("crafted-9002")).toEqual({ type: "none" });
   });
 
   it("never says Unknown for a dish with no known source", () => {

@@ -182,6 +182,8 @@ export function requestSubjects(request: string, details: string): string[] {
   return [...new Set(names.filter(Boolean).map((name) => name.toLowerCase()))];
 }
 
+const NAMED_TEXT = /[\p{L}\p{N}]/u;
+
 export function ingredientGroups(text: string): string[][] {
   const groups = text
     .split("+")
@@ -189,7 +191,7 @@ export function ingredientGroups(text: string): string[][] {
       part
         .split("/")
         .map((name) => name.trim())
-        .filter(Boolean),
+        .filter((name) => NAMED_TEXT.test(name)),
     )
     .filter((group) => group.length > 0);
   const joined = new Map(

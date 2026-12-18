@@ -14,6 +14,7 @@ import { HTML_LANG } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { SEASONS, WEATHERS } from "@/types/game-data";
+import { needSequence } from "./need-sequence";
 import { LinkPreviewContext } from "./preview-context";
 import type { BrowseLink, BrowseNeed, BrowseNeedPart, BrowseValue } from "./types";
 
@@ -72,17 +73,18 @@ function NeedPills({ needs, className }: { needs: BrowseNeed[]; className?: stri
           key={at}
           className="inline-flex min-h-7 items-center gap-1 rounded-full border-2 border-line bg-chip px-2 text-fine leading-tight font-bold"
         >
-          {need.parts.map((part, index) => (
-            <Fragment key={part.href ?? part.label}>
-              {index > 0 && (
+          {needSequence(need.parts).map((token, index) =>
+            token.type === "either" ? (
+              <Fragment key={index}>
                 <span aria-hidden className="text-muted">
                   /
                 </span>
-              )}
-              <NeedPart part={part} />
-              {index > 0 && <span className="sr-only">{t("either")}</span>}
-            </Fragment>
-          ))}
+                <span className="sr-only">{t("either")}</span>
+              </Fragment>
+            ) : (
+              <NeedPart key={index} part={token.part} />
+            ),
+          )}
           {need.qty > 1 && <span className="text-muted tabular-nums">×{need.qty}</span>}
         </li>
       ))}

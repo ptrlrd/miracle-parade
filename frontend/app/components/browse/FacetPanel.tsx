@@ -163,7 +163,6 @@ export function FacetPanel({
     : "grid grid-cols-1 gap-x-8 gap-y-2.5 xl:grid-cols-[fit-content(58%)_minmax(0,1fr)]";
   const lead = config.facets.filter((facet) => config.primary.includes(facet.key));
   const rest = config.facets.filter((facet) => !config.primary.includes(facet.key));
-  const hasMore = rest.length > 0 || Boolean(config.hourFilter);
   const moreId = `${idPrefix}-more`;
 
   const facetGroup = (facet: BrowseConfig["facets"][number]) => {
@@ -265,6 +264,8 @@ export function FacetPanel({
     </Group>
   );
 
+  const restGroups = rest.map(facetGroup);
+  const hasMore = Boolean(config.hourFilter) || restGroups.some(Boolean);
   const clear = !roomy && filtered;
 
   return (
@@ -284,7 +285,7 @@ export function FacetPanel({
             !moreOpen && "hidden",
           )}
         >
-          {rest.map(facetGroup)}
+          {restGroups}
           {hourGroup}
         </div>
       )}
