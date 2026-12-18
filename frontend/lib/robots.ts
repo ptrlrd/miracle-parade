@@ -35,7 +35,10 @@ export function disallowedPaths(): string[] {
 export const SEARCH_ENGINE_WITHOUT_TRANSLATIONS = "Googlebot";
 
 export function translatedFolders(): string[] {
-  return LOCALES.filter((locale) => locale !== DEFAULT_LOCALE).map((locale) => `/${locale}/`);
+  return LOCALES.filter((locale) => locale !== DEFAULT_LOCALE).flatMap((locale) => [
+    `/${locale}/`,
+    `/${locale}$`,
+  ]);
 }
 
 type RobotsGroup = { userAgent: string | string[]; allow?: string[]; disallow: string[] };

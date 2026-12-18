@@ -92,8 +92,10 @@ const DATE_PREFIX = /^\d{4}-\d{2}-\d{2}/;
 
 export function lastmodValue(raw: unknown): string | undefined {
   if (typeof raw !== "string") return undefined;
-  if (FULL_TIMESTAMP.test(raw)) return raw;
-  return DATE_PREFIX.exec(raw)?.[0];
+  const value = FULL_TIMESTAMP.test(raw) ? raw : DATE_PREFIX.exec(raw)?.[0];
+  if (!value || !Number.isFinite(Date.parse(value))) return undefined;
+  const day = value.slice(0, 10);
+  return new Date(`${day}T00:00:00Z`).toISOString().startsWith(day) ? value : undefined;
 }
 
 export function withLastmod(paths: string[], modified: Map<string, string | undefined>): SitemapEntry[] {
@@ -108,24 +110,37 @@ interface Stamped {
   updatedAt?: string;
 }
 
+export const TIMESTAMP_SOURCE_TIMEOUT_MS = 3000;
+
+async function timestampSource<T>(path: string): Promise<T[]> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<null>((resolve) => {
+    timer = setTimeout(() => resolve(null), TIMESTAMP_SOURCE_TIMEOUT_MS);
+  });
+  try {
+    const found = await Promise.race([backendGetShared<T[]>(path), timeout]);
+    return Array.isArray(found) ? found : [];
+  } catch {
+    return [];
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export async function modifiedTimes(): Promise<Map<string, string | undefined>> {
-  const [guides, pages, news, tables] = await Promise.all([
-    backendGetShared<Stamped[]>("/api/guide"),
-    backendGetShared<(Stamped & { sectionSlug: string })[]>("/api/page"),
-    backendGetShared<{ id: string; publishedAt?: string; date?: string }[]>("/api/datasets/news"),
-    backendGetShared<{ key: string; updatedAt?: string }[]>("/api/datasets"),
+  const [guides, pages, tables] = await Promise.all([
+    timestampSource<Stamped>("/api/guide"),
+    timestampSource<Stamped & { sectionSlug: string }>("/api/page"),
+    timestampSource<{ key: string; updatedAt?: string }>("/api/datasets"),
   ]);
   const modified = new Map<string, string | undefined>();
-  for (const guide of guides ?? []) {
+  for (const guide of guides) {
     modified.set(`/guides/${encodeURIComponent(guide.slug)}`, guide.updatedAt);
   }
-  for (const page of pages ?? []) {
+  for (const page of pages) {
     modified.set(communityPageHref(page.sectionSlug, page.slug), page.updatedAt);
   }
-  for (const item of news ?? []) {
-    modified.set(`/news/${encodeURIComponent(item.id)}`, item.publishedAt ?? item.date);
-  }
-  for (const table of tables ?? []) modified.set(`/data/${table.key}`, table.updatedAt);
+  for (const table of tables) modified.set(`/data/${table.key}`, table.updatedAt);
   return modified;
 }
 

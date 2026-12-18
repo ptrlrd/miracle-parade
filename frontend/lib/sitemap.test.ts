@@ -97,14 +97,14 @@ describe("sitemaps", () => {
   it("gives a page its own modification time and leaves it off pages without one", () => {
     const modified = new Map([
       ["/guides/making-money", "2026-12-01T08:30:00+00:00"],
-      ["/news/1", "2026-11-20"],
+      ["/data/crops", "2026-11-20"],
     ]);
-    const entries = withLastmod(["/guides/making-money", "/news/1", "/about", "/tools"], modified);
+    const entries = withLastmod(["/guides/making-money", "/data/crops", "/about", "/tools"], modified);
     const xml = sitemapXml(entries, "eng", 1)!;
     expect(xml).toContain(
       "<loc>https://miracleparade.com/guides/making-money</loc><lastmod>2026-12-01T08:30:00+00:00</lastmod>",
     );
-    expect(xml).toContain("<loc>https://miracleparade.com/news/1</loc><lastmod>2026-11-20</lastmod>");
+    expect(xml).toContain("<loc>https://miracleparade.com/data/crops</loc><lastmod>2026-11-20</lastmod>");
     expect(xml).toContain("<url><loc>https://miracleparade.com/about</loc></url>");
     expect(xml.match(/<lastmod>/g)).toHaveLength(2);
   });
@@ -113,6 +113,8 @@ describe("sitemaps", () => {
     expect(lastmodValue("2026-12-01T08:30:00.123456+00:00")).toBe("2026-12-01T08:30:00.123456+00:00");
     expect(lastmodValue("2026-12-01T08:30:00")).toBe("2026-12-01");
     expect(lastmodValue("2026-12-01")).toBe("2026-12-01");
+    expect(lastmodValue("2026-13-45")).toBeUndefined();
+    expect(lastmodValue("2026-02-31T10:00:00Z")).toBeUndefined();
     expect(lastmodValue("yesterday")).toBeUndefined();
     expect(lastmodValue(undefined)).toBeUndefined();
   });

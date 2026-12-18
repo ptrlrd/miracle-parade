@@ -1,6 +1,6 @@
-import { SITEMAP_HEADERS, sitemapIndexXml, sitemapEntries } from "@/lib/sitemap";
+import { SITEMAP_HEADERS, sitemapIndexXml, sitemapPaths } from "@/lib/sitemap";
 
 export async function GET() {
-  const entries = await sitemapEntries();
-  return new Response(sitemapIndexXml(entries.length), { headers: SITEMAP_HEADERS });
+  const paths = await sitemapPaths();
+  return new Response(sitemapIndexXml(paths.length), { headers: SITEMAP_HEADERS });
 }
