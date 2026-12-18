@@ -8,6 +8,11 @@ from tests.conftest import sign_in
 from tests.data import UNNAMED_KEY
 
 
+def marker_cookie(response):
+    cookies = response.headers.get_list("set-cookie")
+    return next((c for c in cookies if c.startswith("mp_signed_in=")), None)
+
+
 def test_login_redirects_to_discord_with_minimal_scopes():
     from app.discord import SCOPES, DiscordClient
 
@@ -34,6 +39,20 @@ def test_callback_maps_guild_roles_to_site_roles(make_client, discord, db):
         assert me["user"]["username"] == expected
         assert me["csrfToken"]
     assert "fetch_member_roles:guild-1" in discord.calls
+
+
+def test_callback_sets_a_short_lived_signed_in_marker(make_client, discord):
+    discord.register("m", discord_id="d-m", username="m", roles=[])
+    response = sign_in(make_client(), "m")
+    marker = marker_cookie(response)
+    assert marker.startswith("mp_signed_in=1;")
+    assert "Max-Age=120" in marker and "Path=/" in marker and "SameSite=lax" in marker
+    assert "httponly" not in marker.lower()
+
+
+def test_callback_failure_sets_no_marker(make_client):
+    response = sign_in(make_client(), "never-registered")
+    assert marker_cookie(response) is None
 
 
 def test_not_a_guild_member_is_a_member(make_client, discord):
@@ -155,7 +174,10 @@ def test_csrf_token_of_another_session_is_refused(login, seeded):
 
 def test_logout_ends_the_session(login, db):
     user = login("member")
-    assert user.post("/api/auth/logout").status_code == 204
+    response = user.post("/api/auth/logout")
+    assert response.status_code == 204
+    cleared = marker_cookie(response)
+    assert "Max-Age=0" in cleared
     assert user.get("/api/me").status_code == 401
     assert db.scalars(select(UserSession)).all() == []
 

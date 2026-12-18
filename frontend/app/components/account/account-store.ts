@@ -8,6 +8,7 @@ export type Account =
   | { status: "signedIn"; me: Me };
 
 const HINT_KEY = "mp-signed-in";
+const MARKER_COOKIE = "mp_signed_in";
 const IDLE: Account = { status: "idle" };
 
 let state: Account = IDLE;
@@ -27,7 +28,24 @@ function hint(): boolean {
   }
 }
 
+function takeMarker(): boolean {
+  try {
+    const found = document.cookie.split("; ").some((part) => part === `${MARKER_COOKIE}=1`);
+    if (found) document.cookie = `${MARKER_COOKIE}=; Max-Age=0; Path=/`;
+    return found;
+  } catch {
+    return false;
+  }
+}
+
+function shouldAsk(): boolean {
+  const marked = takeMarker();
+  if (marked) setHint(true);
+  return marked || hint();
+}
+
 function setHint(on: boolean): void {
+  if (!on) takeMarker();
   try {
     if (on) window.localStorage.setItem(HINT_KEY, "1");
     else window.localStorage.removeItem(HINT_KEY);
@@ -37,6 +55,7 @@ function setHint(on: boolean): void {
 
 async function load(): Promise<void> {
   asked = true;
+  takeMarker();
   if (state.status === "idle") set({ status: "loading" });
   try {
     const me = await editorApi.me();
@@ -49,6 +68,7 @@ async function load(): Promise<void> {
       setHint(false);
       set({ status: "signedOut" });
     } else {
+      asked = false;
       set({ status: "unavailable" });
     }
   }
@@ -87,6 +107,14 @@ function subscribe(listener: () => void): () => void {
   return () => listeners.delete(listener);
 }
 
+export function askAccount(eager: boolean): void {
+  if (!asked && (eager || shouldAsk())) void load();
+}
+
+export function currentAccount(): Account {
+  return state;
+}
+
 export function useAccount({ eager = false }: { eager?: boolean } = {}): Account {
   const account = useSyncExternalStore(
     subscribe,
@@ -94,7 +122,7 @@ export function useAccount({ eager = false }: { eager?: boolean } = {}): Account
     () => IDLE,
   );
   useEffect(() => {
-    if (!asked && (eager || hint())) void load();
+    askAccount(eager);
   }, [eager]);
   return account;
 }

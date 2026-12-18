@@ -27,6 +27,8 @@ from app.services.editing import Invalid
 router = APIRouter(prefix="/api", tags=["auth"])
 
 STATE_COOKIE = "mp_oauth_state"
+SIGNED_IN_MARKER_COOKIE = "mp_signed_in"
+SIGNED_IN_MARKER_SECONDS = 120
 MAX_FOUND = 10_000
 MAX_ID = 120
 MAX_SLOTS = 24
@@ -266,6 +268,14 @@ def callback(
         secure=settings.cookie_secure,
         path="/",
     )
+    response.set_cookie(
+        SIGNED_IN_MARKER_COOKIE,
+        "1",
+        max_age=SIGNED_IN_MARKER_SECONDS,
+        samesite="lax",
+        secure=settings.cookie_secure,
+        path="/",
+    )
     return response
 
 
@@ -280,6 +290,7 @@ def logout(
         auth_service.logout(db, principal.session.id)
     response = Response(status_code=204)
     response.delete_cookie(SESSION_COOKIE, path="/")
+    response.delete_cookie(SIGNED_IN_MARKER_COOKIE, path="/")
     return response
 
 
