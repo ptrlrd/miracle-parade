@@ -13,7 +13,9 @@ import type {
 import type { MarkGlyphName } from "@/app/components/ui";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import type { Messages } from "@/i18n/messages";
-import { entityHref, isDish, type RouteSegment } from "@/lib/entity-links";
+import { levelAnchor } from "@/lib/chef-levels";
+import { extraText, partLabel, type DishListing, type DishSource } from "@/lib/dish-listing";
+import { CHEF_LEVELS_PATH, entityHref, isDish, type RouteSegment } from "@/lib/entity-links";
 import { ingredientClasses, typeWithClass } from "@/lib/creature-class";
 import { localize } from "@/lib/localize";
 import { artSource, type ArtSource } from "@/lib/placeholder-art";
@@ -83,6 +85,7 @@ export type BrowseMessageKey =
   | `itemCategory.${ItemCategory}`
   | `isletType.${IsletType}`
   | `recipeType.${"crafting" | "cooking"}`
+  | "recipeFinder.chefLevel"
   | `browse.labels.${BrowseLabelKey}`
   | `browse.directories.${RouteSegment}.${"noun" | "intro" | "searchPlaceholder"}`
   | "browse.growthDays"
@@ -101,6 +104,7 @@ export interface BrowseContext {
   t: Translator;
   get: (ref: EntityRef) => Entity | undefined;
   all: readonly Entity[];
+  dishes?: ReadonlyMap<string, DishListing>;
 }
 
 export interface FacetDef<E> {
@@ -142,7 +146,6 @@ const GALLERY_TYPES = [...CRITTER_CATEGORIES, "crop", "forage", "dish"] as const
 type GalleryType = (typeof GALLERY_TYPES)[number];
 
 const NONE: BrowseValue = { type: "none" };
-const UNKNOWN_VALUE: BrowseValue = { type: "unknown" };
 
 const text = (value: string, glyph?: MarkGlyphName): BrowseValue =>
   glyph ? { type: "text", text: value, glyph } : { type: "text", text: value };
@@ -153,11 +156,11 @@ function formatNumber(value: number, ctx: BrowseContext): string {
 }
 
 function priceField(field: Field<number>, ctx: BrowseContext): BrowseValue {
-  return field.value === null ? UNKNOWN_VALUE : text(formatNumber(field.value, ctx), "price");
+  return field.value === null ? NONE : text(formatNumber(field.value, ctx), "price");
 }
 
 function localizedField(field: Field<Localized>, ctx: BrowseContext): BrowseValue {
-  return field.value === null ? UNKNOWN_VALUE : text(localize(field.value, ctx.locale));
+  return field.value === null ? NONE : text(localize(field.value, ctx.locale));
 }
 
 function toLink(ref: EntityRef, ctx: BrowseContext, qty?: number): BrowseLink | null {
@@ -243,7 +246,7 @@ const neighbors: DirectoryDef<Neighbor> = {
       label: "galaxy",
       value: (n, ctx) => {
         const g = n.galaxy?.value ?? null;
-        return g === null ? UNKNOWN_VALUE : tags(ctx.t(`galaxy.${g}`));
+        return g === null ? NONE : tags(ctx.t(`galaxy.${g}`));
       },
     },
     {
@@ -251,7 +254,7 @@ const neighbors: DirectoryDef<Neighbor> = {
       label: "birthday",
       value: (n, ctx) => {
         const b = n.birthday.value;
-        return b === null ? UNKNOWN_VALUE : text(formatBirthday(b.month, b.day, ctx), "birthday");
+        return b === null ? NONE : text(formatBirthday(b.month, b.day, ctx), "birthday");
       },
     },
     { key: "loved", label: "loved", value: (n, ctx) => links(n.lovedGifts, ctx) },
@@ -458,7 +461,7 @@ const gallery: DirectoryDef<OmnidexEntity> = {
       label: "growth",
       value: (e, ctx) => {
         if (e.kind !== "crop") return NONE;
-        if (e.growthDays.value === null) return UNKNOWN_VALUE;
+        if (e.growthDays.value === null) return NONE;
         const days = e.growthDays.value;
         return text(ctx.t(e.regrows.value ? "browse.growthRegrows" : "browse.growthDays", { days }));
       },
@@ -575,7 +578,7 @@ const furniture: DirectoryDef<Furniture> = {
     {
       key: "size",
       label: "size",
-      value: (f) => (f.size.value === null ? UNKNOWN_VALUE : text(`${f.size.value.w} × ${f.size.value.h}`)),
+      value: (f) => (f.size.value === null ? NONE : text(`${f.size.value.w} × ${f.size.value.h}`)),
     },
     { key: "price", label: "sellPrice", value: (f, ctx) => priceField(f.sellPrice, ctx) },
     {
@@ -700,10 +703,91 @@ const items: DirectoryDef<Item> = {
 };
 
 function recipeMaterials(recipe: Recipe, ctx: BrowseContext): BrowseValue {
+  const dish = ctx.dishes?.get(recipe.id);
+  if (dish) return dishNeeds(dish);
   const list = recipe.materials
     .map((m) => toLink(m.item, ctx, m.qty))
     .filter((l): l is BrowseLink => l !== null);
   return list.length > 0 ? { type: "links", links: list } : NONE;
+}
+
+function dishNeeds(dish: DishListing): BrowseValue {
+  const needs = dish.needs.map((need) => ({
+    qty: need.qty,
+    parts: need.parts.map((part) => ({
+      label: part.label,
+      ...(part.href ? { href: part.href } : {}),
+      ...(part.art ? { art: part.art } : {}),
+    })),
+  }));
+  return needs.length > 0 ? { type: "needs", needs } : NONE;
+}
+
+export function dishUnlock(source: DishSource, ctx: Pick<BrowseContext, "t">): BrowseValue {
+  if (source.level !== null) {
+    return {
+      type: "text",
+      text: ctx.t("recipeFinder.chefLevel", { level: source.level }),
+      href: `${CHEF_LEVELS_PATH}#${levelAnchor(source.level)}`,
+    };
+  }
+  const other = source.obtained ?? source.secret;
+  return other ? { type: "text", text: other, href: `${CHEF_LEVELS_PATH}#${levelAnchor(null)}` } : NONE;
+}
+
+function recipeUnlock(recipe: Recipe, ctx: BrowseContext): BrowseValue {
+  const dish = ctx.dishes?.get(recipe.id);
+  if (dish) return dishUnlock(dish.source, ctx);
+  if (recipe.unlock.value !== null) return localizedField(recipe.unlock, ctx);
+  const obtained = extraText(recipe.extra, "obtained from", ctx.locale);
+  return obtained ? text(obtained) : NONE;
+}
+
+export function recipeIngredientOptions(
+  ctx: BrowseContext,
+  entities: readonly Recipe[],
+): BrowseOption[] {
+  const seen = new Map<string, BrowseOption & { uses: number }>();
+  const note = (value: string, label: string) => {
+    const known = seen.get(value);
+    if (known) known.uses += 1;
+    else seen.set(value, { value, label, uses: 1 });
+  };
+  for (const recipe of entities) {
+    const dish = ctx.dishes?.get(recipe.id);
+    if (dish) {
+      for (const need of dish.needs) {
+        for (const part of need.parts) note(part.facet, partLabel(part.label));
+      }
+      continue;
+    }
+    for (const { item } of recipe.materials) {
+      const target = ctx.get(item);
+      if (target) note(target.slug, localize(target.name, ctx.locale));
+    }
+  }
+  const collator = new Intl.Collator(HTML_LANG[ctx.locale]);
+  return [...seen.values()]
+    .sort((a, b) => b.uses - a.uses || collator.compare(a.label, b.label))
+    .map(({ value, label }) => ({ value, label }));
+}
+
+export function recipeIngredientValues(recipe: Recipe, ctx: BrowseContext): string[] {
+  const dish = ctx.dishes?.get(recipe.id);
+  if (dish) return [...new Set(dish.needs.flatMap((need) => need.parts.map((part) => part.facet)))];
+  return recipe.materials.map((m) => ctx.get(m.item)?.slug).filter((s): s is string => Boolean(s));
+}
+
+function recipeQuantity(recipe: Recipe, ctx: BrowseContext): number {
+  const dish = ctx.dishes?.get(recipe.id);
+  if (dish) return dish.needs.reduce((sum, need) => sum + need.qty, 0);
+  return recipe.materials.reduce((sum, m) => sum + m.qty, 0);
+}
+
+function recipeIngredientNames(recipe: Recipe, ctx: BrowseContext): string[] {
+  const dish = ctx.dishes?.get(recipe.id);
+  if (dish) return dish.needs.flatMap((need) => need.parts.map((part) => partLabel(part.label)));
+  return recipe.materials.map((m) => localize(ctx.get(m.item)?.name, ctx.locale));
 }
 
 function recipeSet(recipe: Recipe, ctx: BrowseContext): string | null {
@@ -729,21 +813,9 @@ const recipes: DirectoryDef<Recipe> = {
     },
     {
       key: "material",
-      label: "material",
-      options: (ctx, entities) => {
-        const seen = new Map<string, BrowseOption>();
-        for (const recipe of entities) {
-          for (const { item } of recipe.materials) {
-            const target = ctx.get(item);
-            if (target && !seen.has(target.slug)) {
-              seen.set(target.slug, { value: target.slug, label: localize(target.name, ctx.locale) });
-            }
-          }
-        }
-        return [...seen.values()].sort((a, b) => a.label.localeCompare(b.label, HTML_LANG[ctx.locale]));
-      },
-      values: (recipe, ctx) =>
-        recipe.materials.map((m) => ctx.get(m.item)?.slug).filter((s): s is string => Boolean(s)),
+      label: "madeWith",
+      options: recipeIngredientOptions,
+      values: recipeIngredientValues,
     },
     {
       key: "set",
@@ -777,11 +849,11 @@ const recipes: DirectoryDef<Recipe> = {
         return link ? { type: "links", links: [link] } : NONE;
       },
     },
-    { key: "materials", label: "materials", value: recipeMaterials },
-    { key: "unlock", label: "unlock", value: (recipe, ctx) => localizedField(recipe.unlock, ctx) },
+    { key: "materials", label: "madeWith", value: recipeMaterials },
+    { key: "unlock", label: "unlock", value: recipeUnlock },
   ],
   sortValues: {
-    materials: (recipe) => recipe.materials.reduce((sum, m) => sum + m.qty, 0),
+    materials: recipeQuantity,
   },
   sorts: [{ key: "materials", label: "sortMaterials", field: "materials", dir: "asc" }],
   plate: [{ left: ["materials"] }],
@@ -791,10 +863,7 @@ const recipes: DirectoryDef<Recipe> = {
     { field: "materials", sortField: "materials", stack: true },
     { field: "unlock", stack: true },
   ],
-  keywords: (recipe, ctx) => [
-    ...recipe.materials.map((m) => localize(ctx.get(m.item)?.name, ctx.locale)),
-    recipeSet(recipe, ctx) ?? "",
-  ],
+  keywords: (recipe, ctx) => [...recipeIngredientNames(recipe, ctx), recipeSet(recipe, ctx) ?? ""],
 };
 
 function onPlanetoid(planetoid: Planetoid, kind: "critter" | "forage", ctx: BrowseContext): Entity[] {
@@ -825,7 +894,7 @@ const starsea: DirectoryDef<Planetoid> = {
     {
       key: "biome",
       label: "biome",
-      value: (p, ctx) => (p.biome === "unknown" ? UNKNOWN_VALUE : tags(ctx.t(`biome.${p.biome}`))),
+      value: (p, ctx) => (p.biome === "unknown" ? NONE : tags(ctx.t(`biome.${p.biome}`))),
     },
     {
       key: "critters",

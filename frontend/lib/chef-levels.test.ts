@@ -202,6 +202,9 @@ describe("grouping by chef level", () => {
   it("names anchors and the level range", () => {
     expect(levelAnchor(3)).toBe("level-3");
     expect(levelAnchor(null)).toBe("level-other");
+    expect(levelAnchor(0)).toBe("level-other");
+    expect(levelAnchor(2.5)).toBe("level-other");
+    expect(levelAnchor(undefined)).toBe("level-other");
     expect(levelRange(groups)).toEqual({ first: 1, last: 3 });
     expect(levelRange([])).toBeNull();
   });

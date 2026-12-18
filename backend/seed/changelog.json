@@ -6,6 +6,13 @@
       {
         "date": "2026-12-17",
         "title": {
+          "eng": "Recipes: dishes now list their ingredients and Chef Level, and the Made with filter follows Crafting or Cooking"
+        },
+        "href": "/recipes"
+      },
+      {
+        "date": "2026-12-17",
+        "title": {
           "eng": "Starsea Voyage map: islets in the Season of Snowfall zone now sit where they are on the in-game zone map"
         },
         "href": "/tools/starsea-voyage"

@@ -7,7 +7,6 @@ import {
   IconTile,
   MarkGlyph,
   Rarity,
-  UnknownSlip,
   type MarkGlyphName,
 } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
@@ -24,7 +23,6 @@ interface ResultsProps {
 }
 
 export function TileFacts({ item, config }: { item: BrowseItem; config: BrowseConfig }) {
-  const unknown = useTranslations("common")("unknown");
   const lines = config.plate
     .map((line) => ({
       draw: line.draw,
@@ -49,14 +47,7 @@ export function TileFacts({ item, config }: { item: BrowseItem; config: BrowseCo
               className="ml-auto inline-flex shrink-0 items-center font-extrabold text-ink tabular-nums"
             >
               <span className="sr-only">{config.labels[line.right]}: </span>
-              {item.fields[line.right].type === "unknown" ? (
-                <UnknownSlip className="leading-4!">
-                  <span aria-hidden>?</span>
-                  <span className="sr-only">{unknown}</span>
-                </UnknownSlip>
-              ) : (
-                <BrowseValueView value={item.fields[line.right]} variant="plate" />
-              )}
+              <BrowseValueView value={item.fields[line.right]} variant="plate" />
             </span>
           )}
         </div>

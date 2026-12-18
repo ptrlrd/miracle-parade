@@ -231,7 +231,7 @@ describe("islet list", () => {
     expect(mine?.fields.critters).toEqual({ type: "text", text: "2" });
     const pier = items.find((entry) => entry.slug === "pier");
     expect(pier?.fields.galaxy).toEqual({ type: "none" });
-    expect(pier?.fields.unlock).toEqual({ type: "unknown" });
+    expect(pier?.fields.unlock).toEqual({ type: "none" });
   });
 });
 
@@ -263,7 +263,7 @@ describe("item list", () => {
 
   it("shows the category, the sell price and a shop price only when one is known", () => {
     const seeds = buildBrowseData(DIRECTORIES.items, [item("seeds", "farming", null, null)], ctx).items[0];
-    expect(seeds.fields.price).toEqual({ type: "unknown" });
+    expect(seeds.fields.price).toEqual({ type: "none" });
     const spade = items.find((entry) => entry.slug === "spade");
     expect(spade?.fields.category).toEqual({ type: "tags", tags: ["itemCategory.tool"] });
     expect(spade?.fields.price).toEqual({ type: "text", text: "150", glyph: "price" });

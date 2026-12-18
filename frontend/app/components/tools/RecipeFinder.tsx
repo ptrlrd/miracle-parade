@@ -25,6 +25,7 @@ import {
   RECIPE_SORTS,
   chefLevels,
   findRecipes,
+  inMode,
   setHeldQty,
   toggleHeld,
   type FinderIngredient,
@@ -74,19 +75,19 @@ export function RecipeFinder({
   const names = useMemo(() => new Map(ingredients.map((item) => [item.key, item])), [ingredients]);
   const index = useMemo(() => prepareNames(ingredients), [ingredients]);
   const offered = useMemo(
-    () => matchNames(index, query, (item) => item.modes.includes(mode)),
+    () => matchNames(index, query, (item) => inMode(item, mode)),
     [index, query, mode],
   );
   const groups = useMemo(() => offered.filter((item) => !item.kind), [offered]);
   const singles = useMemo(() => offered.filter((item) => item.kind), [offered]);
   const mine = useMemo(
-    () => ingredients.filter((item) => item.modes.includes(mode) && held[item.key] > 0),
+    () => ingredients.filter((item) => inMode(item, mode) && held[item.key] > 0),
     [ingredients, mode, held],
   );
   const levels = useMemo(() => chefLevels(recipes), [recipes]);
   const results = useMemo(
-    () => findRecipes(recipes, { mode, held, counting, chef, sort }),
-    [recipes, mode, held, counting, chef, sort],
+    () => findRecipes(recipes, { mode, held, counting, chef, sort, groups: names }),
+    [recipes, mode, held, counting, chef, sort, names],
   );
 
   if (recipes.length === 0) {
@@ -227,6 +228,7 @@ export function RecipeFinder({
           <div>
             <LeafHeading id={`${uid}-pick`} title={t(`pick.${mode}`)} tone="recipes" className="mb-1" />
             <p className="text-small text-muted">{t(`pickNote.${mode}`)}</p>
+            {mode === "cooking" && <p className="mt-1 text-small text-muted">{t("gradeNote")}</p>}
           </div>
           <TextInput
             type="search"
@@ -315,7 +317,10 @@ export function RecipeFinder({
                   changeFinder((current) => ({
                     held: Object.fromEntries(
                       Object.entries(current.held).filter(
-                        ([key]) => !names.get(key)?.modes.includes(mode),
+                        ([key]) => {
+                          const item = names.get(key);
+                          return !(item && inMode(item, mode));
+                        },
                       ),
                     ),
                   }))

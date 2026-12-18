@@ -14,7 +14,7 @@ const LEVELS_SECTION = "chef-levels";
 const COOKED_IN = "cooked in";
 const CHEF_LEVEL = /chef level\s*(\d+)/i;
 const STATION_END = /\s*[·・]\s*/;
-const GRADE = /\s*\((rare|stellar)\)\s*$/;
+const GRADE = /\s*\(\s*(rare|stellar)\s*\)\s*$/;
 const GROUP_KEY = "name:";
 const FISH_CLASSES = new Set(["freshwater fish", "saltwater fish"]);
 const ODD_GRADES = /^(plump|stunted) /;
@@ -59,8 +59,13 @@ export interface ChefLevelGroup extends LevelNote {
   dishes: LevelDish[];
 }
 
-export function levelAnchor(level: number | null): string {
-  return level === null ? OTHER_LEVEL_ANCHOR : `level-${level}`;
+export function groupLevel(level: number | null | undefined): number | null {
+  return typeof level === "number" && Number.isInteger(level) && level > 0 ? level : null;
+}
+
+export function levelAnchor(level: number | null | undefined): string {
+  const grouped = groupLevel(level);
+  return grouped === null ? OTHER_LEVEL_ANCHOR : `level-${grouped}`;
 }
 
 function cellItems(cell: DataCell): DataItem[] {
@@ -71,7 +76,7 @@ function localized(cell: DataCell): Localized | undefined {
   return typeof cell === "object" && cell !== null && !Array.isArray(cell) ? cell : undefined;
 }
 
-function plainClass(name: string): string {
+export function plainClass(name: string): string {
   return normalizeQuery(name).replace(GRADE, "").replace(/s$/, "");
 }
 
@@ -224,7 +229,7 @@ export function groupByChefLevel(
 ): ChefLevelGroup[] {
   const byLevel = new Map<number | null, LevelDish[]>();
   for (const dish of dishes) {
-    const level = dish.level !== null && Number.isInteger(dish.level) && dish.level > 0 ? dish.level : null;
+    const level = groupLevel(dish.level);
     const list = byLevel.get(level) ?? [];
     list.push(level === dish.level ? dish : { ...dish, level });
     byLevel.set(level, list);

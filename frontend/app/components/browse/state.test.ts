@@ -4,6 +4,7 @@ import {
   clearFilters,
   defaultState,
   nextSortForField,
+  offeredOptions,
   outAtHour,
   parseHour,
   parseState,
@@ -331,5 +332,23 @@ describe("browse hour filter", () => {
     expect(parseState("hour=18", config).hour).toBeNull();
     expect(serializeState(setHour(defaultState(config), 18), config)).toBe("");
     expect(applyState(pool, setHour(defaultState(config), 12), config).items).toHaveLength(7);
+  });
+});
+
+describe("offered facet options", () => {
+  const many = Array.from({ length: 12 }, (_, at) => ({ value: `v${at}`, label: `V${at}` }));
+  const counts = Object.fromEntries(many.map((option, at) => [option.value, at < 3 ? at + 1 : 0]));
+
+  it("drops long-list options that match nothing right now", () => {
+    expect(offeredOptions(many, counts, []).map((option) => option.value)).toEqual(["v0", "v1", "v2"].filter((v) => counts[v] > 0));
+  });
+
+  it("keeps a picked option even when it matches nothing", () => {
+    expect(offeredOptions(many, counts, ["v9"]).map((option) => option.value)).toContain("v9");
+  });
+
+  it("leaves short lists alone so their chips do not jump", () => {
+    const short = many.slice(0, 4);
+    expect(offeredOptions(short, { v0: 0, v1: 0, v2: 0, v3: 0 }, [])).toHaveLength(4);
   });
 });

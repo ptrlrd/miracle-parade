@@ -12,14 +12,25 @@ export interface BrowseLink {
   description: string;
 }
 
+export interface BrowseNeedPart {
+  label: string;
+  href?: string;
+  art?: ArtSource;
+}
+
+export interface BrowseNeed {
+  qty: number;
+  parts: BrowseNeedPart[];
+}
+
 export type BrowseValue =
-  | { type: "text"; text: string; glyph?: MarkGlyphName }
+  | { type: "text"; text: string; glyph?: MarkGlyphName; href?: string }
+  | { type: "needs"; needs: BrowseNeed[] }
   | { type: "tags"; tags: string[] }
   | { type: "rarity"; value: number }
   | { type: "seasons"; seasons: Season[] }
   | { type: "weather"; weather: Weather[] }
   | { type: "links"; links: BrowseLink[] }
-  | { type: "unknown" }
   | { type: "none" };
 
 export type SortValue = number | string | null;

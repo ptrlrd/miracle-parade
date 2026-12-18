@@ -1,6 +1,6 @@
 "use client";
 
-import { use } from "react";
+import { Fragment, use } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { SpecimenArt } from "@/app/components/art/SpecimenArt";
 import {
@@ -8,15 +8,15 @@ import {
   MarkGlyph,
   Rarity,
   Tag,
-  UnknownSlip,
   type MarkGlyphName,
 } from "@/app/components/ui";
 import { HTML_LANG } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { SEASONS, WEATHERS } from "@/types/game-data";
+import { needSequence } from "./need-sequence";
 import { LinkPreviewContext } from "./preview-context";
-import type { BrowseLink, BrowseValue } from "./types";
+import type { BrowseLink, BrowseNeed, BrowseNeedPart, BrowseValue } from "./types";
 
 export type ValueVariant = "cell" | "stack" | "plate" | "card";
 
@@ -38,6 +38,120 @@ function InlineLink({ link }: { link: BrowseLink }) {
       <span className="link truncate group-hover/link:underline">{link.label}</span>
       {link.qty !== undefined && <span className="text-muted tabular-nums">×{link.qty}</span>}
     </Link>
+  );
+}
+
+type Translate = ReturnType<typeof useTranslations<"recipeFinder">>;
+
+function needName(need: BrowseNeed, t: Translate): string {
+  const name = need.parts.map((part) => part.label).join(t("either"));
+  return need.qty > 1 ? t("times", { name, count: need.qty }) : name;
+}
+
+function NeedPart({ part }: { part: BrowseNeedPart }) {
+  const inner = (
+    <>
+      {part.art && <SpecimenArt source={part.art} className="size-[1.125rem] shrink-0" />}
+      <span>{part.label}</span>
+    </>
+  );
+  return part.href ? (
+    <Link href={part.href} className="link inline-flex items-center gap-1 rounded-[4px] hover:underline">
+      {inner}
+    </Link>
+  ) : (
+    <span className="inline-flex items-center gap-1">{inner}</span>
+  );
+}
+
+function NeedPills({ needs, className }: { needs: BrowseNeed[]; className?: string }) {
+  const t = useTranslations("recipeFinder");
+  return (
+    <ul className={cn("flex flex-wrap gap-1", className)}>
+      {needs.map((need, at) => (
+        <li
+          key={at}
+          className="inline-flex min-h-7 items-center gap-1 rounded-full border-2 border-line bg-chip px-2 text-fine leading-tight font-bold"
+        >
+          {needSequence(need.parts).map((token, index) =>
+            token.type === "either" ? (
+              <Fragment key={index}>
+                <span aria-hidden className="text-muted">
+                  /
+                </span>
+                <span className="sr-only">{t("either")}</span>
+              </Fragment>
+            ) : (
+              <NeedPart key={index} part={token.part} />
+            ),
+          )}
+          {need.qty > 1 && <span className="text-muted tabular-nums">×{need.qty}</span>}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function NeedsView({
+  needs,
+  variant,
+  className,
+}: {
+  needs: BrowseNeed[];
+  variant: ValueVariant;
+  className?: string;
+}) {
+  const t = useTranslations("recipeFinder");
+  const bs = useTranslations("browse");
+  const names = needs.map((need) => needName(need, t)).join(", ");
+  if (variant === "cell") return <NeedPills needs={needs} className={className} />;
+  if (variant === "card") {
+    return (
+      <span className={cn("inline-flex flex-wrap justify-end gap-x-2.5 gap-y-1", className)}>
+        {needs.map((need, at) => (
+          <span key={at} className="inline-flex items-center gap-1">
+            {need.parts[0]?.art && <SpecimenArt source={need.parts[0].art} className="size-[1.125rem] shrink-0" />}
+            {needName(need, t)}
+          </span>
+        ))}
+      </span>
+    );
+  }
+  if (variant === "plate") {
+    const shown = needs.slice(0, needs.length > 3 ? 2 : 3);
+    const rest = needs.length - shown.length;
+    return (
+      <span className="flex w-full min-w-0 flex-col">
+        {shown.map((need, at) => (
+          <span key={at} aria-hidden className="flex items-baseline justify-between gap-1.5">
+            <span className="truncate">{need.parts.map((part) => part.label).join(t("either"))}</span>
+            {need.qty > 1 && <span className="shrink-0 font-extrabold text-ink tabular-nums">×{need.qty}</span>}
+          </span>
+        ))}
+        {rest > 0 && (
+          <span aria-hidden className="tabular-nums">
+            {bs("moreOptions", { count: rest })}
+          </span>
+        )}
+        <span className="sr-only">{names}</span>
+      </span>
+    );
+  }
+  const pictured = needs.flatMap((need) => (need.parts[0]?.art ? [need.parts[0].art] : [])).slice(0, 4);
+  return (
+    <span title={names} className={cn("inline-flex min-w-0 items-center gap-1.5", className)}>
+      {pictured.length > 0 && (
+        <span aria-hidden className="flex shrink-0 -space-x-1">
+          {pictured.map((art, at) => (
+            <SpecimenArt key={at} source={art} className="size-[1.125rem] rounded-full" />
+          ))}
+        </span>
+      )}
+      <span aria-hidden className="truncate">
+        {names}
+      </span>
+      <span className="sr-only">{names}</span>
+    </span>
   );
 }
 
@@ -63,7 +177,17 @@ export function BrowseValueView({ value, variant = "cell", className }: BrowseVa
           </span>
         );
       }
+      if (value.href && variant === "cell") {
+        return (
+          <Link href={value.href} className={cn("link", className)}>
+            {value.text}
+          </Link>
+        );
+      }
       return <span className={className}>{value.text}</span>;
+
+    case "needs":
+      return <NeedsView needs={value.needs} variant={variant} className={className} />;
 
     case "tags":
       if (variant === "card") {
@@ -177,9 +301,6 @@ export function BrowseValueView({ value, variant = "cell", className }: BrowseVa
       }
       return <span className={className}>{names}</span>;
     }
-
-    case "unknown":
-      return <UnknownSlip className={className} />;
 
     case "none":
       if (variant !== "cell") return null;

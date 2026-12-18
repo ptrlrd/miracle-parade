@@ -8,7 +8,7 @@ import { Button, chipClasses, MarkGlyph, Rarity, Select } from "@/app/components
 import { cn } from "@/lib/cn";
 import { UNFOUND_SEGMENTS } from "@/lib/entity-links";
 import { CheckIcon, ChevronIcon, CloseIcon } from "./icons";
-import { HOUR_NOW, resolveHour, secondaryFilterCount } from "./state";
+import { HOUR_NOW, offeredOptions, resolveHour, secondaryFilterCount } from "./state";
 import type { BrowseConfig, BrowseOption, BrowseState, FoundFilter, HourFilter } from "./types";
 
 const VISIBLE_OPTIONS = 8;
@@ -163,17 +163,18 @@ export function FacetPanel({
     : "grid grid-cols-1 gap-x-8 gap-y-2.5 xl:grid-cols-[fit-content(58%)_minmax(0,1fr)]";
   const lead = config.facets.filter((facet) => config.primary.includes(facet.key));
   const rest = config.facets.filter((facet) => !config.primary.includes(facet.key));
-  const hasMore = rest.length > 0 || Boolean(config.hourFilter);
   const moreId = `${idPrefix}-more`;
 
   const facetGroup = (facet: BrowseConfig["facets"][number]) => {
     const picked = state.facets[facet.key] ?? [];
-    const collapsible = facet.options.length > VISIBLE_OPTIONS + 1;
+    const offered = offeredOptions(facet.options, counts[facet.key], picked);
+    if (offered.length === 0) return null;
+    const collapsible = offered.length > VISIBLE_OPTIONS + 1;
     const expanded = collapsible && Boolean(open[facet.key]);
     const shown =
       collapsible && !expanded
-        ? facet.options.filter((o, i) => i < VISIBLE_OPTIONS || picked.includes(o.value))
-        : facet.options;
+        ? offered.filter((o, i) => i < VISIBLE_OPTIONS || picked.includes(o.value))
+        : offered;
     return (
       <Group
         key={facet.key}
@@ -182,7 +183,7 @@ export function FacetPanel({
         layout={layout}
         picked={picked.length}
         onClear={() => onClearFacet(facet.key)}
-        hiddenCount={facet.options.length - shown.length}
+        hiddenCount={offered.length - shown.length}
         expanded={expanded}
         onExpand={() => setOpen((o) => ({ ...o, [facet.key]: !o[facet.key] }))}
       >
@@ -263,6 +264,8 @@ export function FacetPanel({
     </Group>
   );
 
+  const restGroups = rest.map(facetGroup);
+  const hasMore = Boolean(config.hourFilter) || restGroups.some(Boolean);
   const clear = !roomy && filtered;
 
   return (
@@ -282,7 +285,7 @@ export function FacetPanel({
             !moreOpen && "hidden",
           )}
         >
-          {rest.map(facetGroup)}
+          {restGroups}
           {hourGroup}
         </div>
       )}
