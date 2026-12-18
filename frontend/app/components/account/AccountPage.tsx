@@ -12,6 +12,7 @@ import { refreshAccount, useAccount } from "./account-store";
 import { CollectionList } from "./CollectionList";
 import { AccountHeader, AccountLoading, useOpenReports } from "./AccountFrame";
 import { AccountSettings } from "./AccountSettings";
+import { SignOutButton } from "./SignOutButton";
 import { AccountTabs, useHash } from "./AccountTabs";
 import { ADMIN_TABS } from "./admin-tabs";
 import { MyCharacterPanel } from "./MyCharacterPanel";
@@ -196,6 +197,9 @@ export function AccountPage({
               )}
               {tab === "collection" && <CollectionList totals={totals} />}
               {tab === "settings" && <AccountSettings me={me} />}
+            </div>
+            <div className="mt-10 border-t-4 border-dotted border-line pt-6">
+              <SignOutButton className="w-full sm:w-auto" />
             </div>
           </>
         )}

@@ -6,6 +6,13 @@
       {
         "date": "2026-12-17",
         "title": {
+          "eng": "Sign out is now easy to find: a button at the bottom of your account page and an entry in the menu"
+        },
+        "href": "/account"
+      },
+      {
+        "date": "2026-12-17",
+        "title": {
           "eng": "Recipes: dishes now list their ingredients and Chef Level, and the Made with filter follows Crafting or Cooking"
         },
         "href": "/recipes"

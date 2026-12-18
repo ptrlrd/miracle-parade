@@ -4,6 +4,7 @@ import { Suspense, useCallback, useRef, useState, useSyncExternalStore, type Rea
 import { useTranslations } from "next-intl";
 import { UserRound } from "lucide-react";
 import { SignInLink } from "@/app/components/account/AccountButton";
+import { SignOutButton } from "@/app/components/account/SignOutButton";
 import { useAccount } from "@/app/components/account/account-store";
 import { iconButtonClasses } from "@/app/components/ui/Button";
 import { InstallLink } from "@/app/components/install/InstallLink";
@@ -167,7 +168,10 @@ function Menu({ pathname }: { pathname: string | null }) {
             </div>
             <h2 className="mt-2 text-headline leading-tight">{site("name")}</h2>
             {account.status === "signedIn" ? (
-              <p className="text-fine font-bold text-muted">{shell("phoneUser", { name: account.me.user.username })}</p>
+              <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                <p className="text-fine font-bold text-muted">{shell("phoneUser", { name: account.me.user.username })}</p>
+                <SignOutButton size="compact" />
+              </div>
             ) : (
               <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1.5">
                 <p className="text-fine font-bold text-muted">{shell("phoneSignIn")}</p>
