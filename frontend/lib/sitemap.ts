@@ -1,4 +1,4 @@
-import { isLocale, type Locale } from "@/i18n/locales";
+import { isLocale, LOCALES, type Locale } from "@/i18n/locales";
 import { backendGetShared, backendUrl, type SlugIndex } from "@/lib/backend";
 import { COMMUNITY_ROOT, communitySectionHref, sectionSlugsIn } from "@/lib/community";
 import { INDEXED_LOCALES, isIndexedLocale, isIndexedPath } from "@/lib/index-policy";
@@ -87,16 +87,22 @@ export async function sitemapPaths(): Promise<string[]> {
   return paths;
 }
 
-export function sitemapFiles(pathCount: number): string[] {
+export function sitemapFiles(
+  pathCount: number,
+  locales: readonly Locale[] = INDEXED_LOCALES,
+): string[] {
   const parts = Math.max(1, Math.ceil(pathCount / URLS_PER_FILE));
-  return INDEXED_LOCALES.flatMap((locale) =>
+  return locales.flatMap((locale) =>
     Array.from({ length: parts }, (_, part) => `${locale}-${part + 1}.xml`),
   );
 }
 
-export function parseSitemapFile(file: string): { locale: Locale; part: number } | null {
+export function parseSitemapFile(
+  file: string,
+  allLocales = false,
+): { locale: Locale; part: number } | null {
   const match = /^([a-z]{3})-([1-9]\d{0,3})\.xml$/.exec(file);
-  if (!match || !isLocale(match[1]) || !isIndexedLocale(match[1])) return null;
+  if (!match || !isLocale(match[1]) || !(allLocales || isIndexedLocale(match[1]))) return null;
   return { locale: match[1], part: Number(match[2]) };
 }
 
@@ -104,9 +110,10 @@ function escapeXml(text: string): string {
   return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-export function sitemapIndexXml(pathCount: number): string {
-  const entries = sitemapFiles(pathCount)
-    .map((file) => `<sitemap><loc>${SITE_URL}/sitemaps/${file}</loc></sitemap>`)
+export function sitemapIndexXml(pathCount: number, allLocales = false): string {
+  const directory = allLocales ? "sitemaps-all" : "sitemaps";
+  const entries = sitemapFiles(pathCount, allLocales ? LOCALES : INDEXED_LOCALES)
+    .map((file) => `<sitemap><loc>${SITE_URL}/${directory}/${file}</loc></sitemap>`)
     .join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</sitemapindex>\n`;
 }

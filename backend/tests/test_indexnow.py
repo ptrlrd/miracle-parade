@@ -1,8 +1,18 @@
-from sqlalchemy import select
+import re
+from pathlib import Path
+
+import pytest
+from sqlalchemy import func, select
 
 from app.config import get_settings
 from app.models import Entity, SearchSubmission
-from app.services.indexnow import page_urls, submit_changes
+from app.services.indexnow import (
+    UNINDEXED_SECTIONS,
+    changed_paths,
+    is_submittable,
+    page_urls,
+    submit_changes,
+)
 
 
 def production(monkeypatch):
@@ -60,3 +70,42 @@ def test_a_refused_submission_is_tried_again(db, seeded, monkeypatch):
     db.commit()
     assert db.scalar(select(SearchSubmission)) is None
     assert submit_changes(db, lambda body: 202)["submitted"] > 0
+
+
+def test_left_out_sections_are_never_submitted():
+    for path in ["/clothing/starry-curls", "/items/shovel", "/news/167638", "/outfit-sets/mocha"]:
+        assert not is_submittable(path)
+    for path in [
+        "/clothing",
+        "/gallery/starlit-koi",
+        "/furniture/moon-lamp",
+        "/guides/home-rating",
+    ]:
+        assert is_submittable(path)
+
+
+def test_changed_paths_skip_left_out_sections(db, seeded):
+    lamp = db.scalar(select(Entity).where(Entity.slug == "moon-lamp"))
+    assert "/furniture/moon-lamp" in changed_paths(db, None, db.scalar(select(func.now())))
+    lamp.kind = "clothing"
+    db.commit()
+    assert "/clothing/moon-lamp" not in changed_paths(db, None, db.scalar(select(func.now())))
+
+
+def test_every_locale_is_submitted_for_a_page(db, seeded, monkeypatch):
+    production(monkeypatch)
+    monkeypatch.setattr(get_settings(), "locales", "eng,jpn,fra,chs")
+    sent = []
+    submit_changes(db, lambda body: sent.append(body) or 200)
+    urls = sent[0]["urlList"]
+    for prefix in ["", "/jpn", "/fra", "/chs"]:
+        assert f"https://miracleparade.com{prefix}/gallery/starlit-koi" in urls
+
+
+def test_left_out_sections_match_the_site():
+    source = Path(__file__).resolve().parents[2] / "frontend" / "lib" / "index-policy.ts"
+    if not source.exists():
+        pytest.skip("the site source is not mounted")
+    block = re.search(r"UNINDEXED_SECTIONS[^=]*=\s*\[(.*?)\]", source.read_text(), re.S)
+    assert block is not None
+    assert tuple(re.findall(r'"([^"]+)"', block.group(1))) == UNINDEXED_SECTIONS
