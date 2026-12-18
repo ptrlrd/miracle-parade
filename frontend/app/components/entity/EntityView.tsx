@@ -85,6 +85,7 @@ import { isDish, shopOffer } from "./metadata";
 import { DishIngredients, DishLinks } from "./dish";
 import { dishSentences } from "./dish-data";
 import { detailStrings } from "./strings";
+import { EntityNumbers } from "./EntityNumbers";
 import { SharePage } from "@/app/components/share/SharePage";
 
 interface Materials {
@@ -2157,6 +2158,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
               )}
               <SharePage title={name} />
             </div>
+            <EntityNumbers entity={entity} />
             {entity.kind === "critter" && <BiggestCatch creature={entity.id} />}
             {leadBlock && <div className="mt-4">{leadBlock}</div>}
           </header>

@@ -708,6 +708,8 @@
     "searchNoResults": "No matches for",
     "searchNoResultsHint": "Try a shorter word, or browse a category instead.",
     "searchMore": "Show {count} more",
+    "searchMatchId": "ID {value}",
+    "searchMatchNo": "No. {value}",
     "searchMatches": "{count, plural, one {# match} other {# matches}}",
     "searchError": "Search is unavailable right now. Please try again.",
     "searchLoading": "Searching",
@@ -1081,6 +1083,9 @@
     "spentAt": "Spent at: {place}"
   },
   "detail": {
+    "itemId": "ID {value}",
+    "collectionNo": "No. {value}",
+    "copyItemId": "Copy item ID",
     "breadcrumb": "Breadcrumb",
     "details": "Details",
     "notes": "Notes",

@@ -394,6 +394,7 @@ export interface SearchResult {
   description: string;
   href: string;
   catalogNo: number;
+  matchedBy?: "id" | "catalog";
   art: ArtSource;
   category?: string;
   icon?: string;

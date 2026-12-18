@@ -42,4 +42,39 @@ describe("searching the index in the browser", () => {
     expect(withinTypos("bench", "beach", 1)).toBe(true);
     expect(withinTypos("bench", "branch", 1)).toBe(false);
   });
+
+  describe("by number", () => {
+    const numbered = prepareIndex([
+      { id: "clothing.60377", kind: "clothing", slug: "sun-hat", name: "Sun Hat", catalogNo: 71 },
+      { id: "clothing.603770", kind: "clothing", slug: "long-coat", name: "Long Coat", catalogNo: 72 },
+      { id: "furniture.1965", kind: "furniture", slug: "lamp", name: "Lamp", catalogNo: 71 },
+      { id: "furniture.2000", kind: "furniture", slug: "table-2000", name: "Table 603", catalogNo: 5 },
+      { id: "crop.sprout", kind: "crop", slug: "sprout", name: "Sprout", catalogNo: 0 },
+    ]);
+    const run = (query: string) =>
+      searchIndex(numbered, query, 10).flatMap((group) =>
+        group.results.map((result) => `${result.name}:${result.matchedBy ?? "-"}`),
+      );
+
+    it("puts the exact item ID first, then IDs that start with it", () => {
+      expect(run("60377")).toEqual(["Sun Hat:id", "Long Coat:id"]);
+    });
+
+    it("then falls back to name matches", () => {
+      expect(run("603")).toEqual(["Sun Hat:id", "Long Coat:id", "Table 603:-"]);
+    });
+
+    it("matches the collection number only with a hash", () => {
+      expect(run("#71")).toEqual(["Sun Hat:catalog", "Lamp:catalog"]);
+      expect(run("#9")).toEqual([]);
+    });
+
+    it("finds a name that contains digits by its name", () => {
+      expect(run("table 603")).toEqual(["Table 603:-"]);
+    });
+
+    it("does not tag name matches", () => {
+      expect(run("lamp")).toEqual(["Lamp:-"]);
+    });
+  });
 });

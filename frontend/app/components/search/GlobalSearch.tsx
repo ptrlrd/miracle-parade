@@ -17,7 +17,7 @@ import type { EntityKind } from "@/types/game-data";
 import { cn } from "@/lib/cn";
 import { communitySectionHref, type CommunitySection } from "@/lib/community";
 import { countSearch } from "@/lib/pulse";
-import { loadSearchIndex, searchIndex, type PreparedEntry } from "@/lib/search-index";
+import { itemNumber, loadSearchIndex, searchIndex, type PreparedEntry } from "@/lib/search-index";
 import { searchSitePages, type SitePage } from "@/lib/site-search";
 import {
   CRITTER_CATEGORIES,
@@ -508,6 +508,13 @@ function SearchDialog({
             <span className="block truncate text-fine text-muted">{result.description}</span>
           )}
         </span>
+        {result.matchedBy && (
+          <span className="shrink-0 text-fine font-bold tabular-nums text-muted">
+            {result.matchedBy === "id"
+              ? t("shell.searchMatchId", { value: itemNumber(result.id) ?? "" })
+              : t("shell.searchMatchNo", { value: result.catalogNo })}
+          </span>
+        )}
         <Badge className="shrink-0 bg-panel text-muted">
           {result.kind === "critter" && isCritterCategory(result.category)
             ? t(`critterCategory.${result.category}`)

@@ -49,6 +49,25 @@ const WORD_PREFIX = 60;
 const INSIDE = 40;
 const TYPO = 20;
 const DESCRIPTION = 10;
+const ID_EXACT = 300;
+const ID_PREFIX = 200;
+const CATALOG_EXACT = 300;
+
+export function itemNumber(id: string): string | null {
+  const part = id.split(".")[1];
+  return part && /^\d+$/.test(part) ? part : null;
+}
+
+function numberPoints(entry: IndexEntry, q: string): { points: number; by: "id" | "catalog" } | null {
+  if (q.startsWith("#")) {
+    return String(entry.catalogNo) === q.slice(1) ? { points: CATALOG_EXACT, by: "catalog" } : null;
+  }
+  const number = itemNumber(entry.id);
+  if (!number) return null;
+  if (number === q) return { points: ID_EXACT, by: "id" };
+  if (number.startsWith(q)) return { points: ID_PREFIX, by: "id" };
+  return null;
+}
 
 export function normalizeQuery(text: string): string {
   return text
@@ -128,7 +147,7 @@ function entryHref(entry: IndexEntry): string {
   return `/${SECTION[entry.kind]}/${encodeURIComponent(entry.slug)}`;
 }
 
-function toResult(entry: IndexEntry): SearchResult {
+function toResult(entry: IndexEntry, matchedBy?: "id" | "catalog"): SearchResult {
   return {
     ref: { kind: entry.kind, id: entry.id },
     id: entry.id,
@@ -138,6 +157,7 @@ function toResult(entry: IndexEntry): SearchResult {
     description: entry.description ?? "",
     href: entryHref(entry),
     catalogNo: entry.catalogNo,
+    ...(matchedBy ? { matchedBy } : {}),
     art: {
       id: entry.id,
       kind: entry.kind,
@@ -155,17 +175,27 @@ export function searchIndex(index: PreparedEntry[], query: string, perGroup: num
   const q = normalizeQuery(query);
   if (!q) return [];
   const spaceless = isSpaceless(q);
+  const catalogOnly = /^#\d+$/.test(q);
+  const numeric = catalogOnly || /^\d+$/.test(q);
   let scored = index
-    .map((item) => ({ item, points: exactPoints(item, q, spaceless) }))
+    .map((item) => {
+      const number = numeric ? numberPoints(item.entry, q) : null;
+      const named = catalogOnly ? 0 : exactPoints(item, q, spaceless);
+      return {
+        item,
+        points: Math.max(number?.points ?? 0, named),
+        by: number && number.points >= named ? number.by : undefined,
+      };
+    })
     .filter((hit) => hit.points > 0);
-  const limit = spaceless || q.includes(" ") ? 0 : allowedTypos(q.length);
+  const limit = spaceless || numeric || q.includes(" ") ? 0 : allowedTypos(q.length);
   if (limit > 0 && !scored.some((hit) => hit.points > DESCRIPTION)) {
     const close = index
-      .map((item) => ({ item, points: typoPoints(item, q, limit) }))
+      .map((item) => ({ item, points: typoPoints(item, q, limit), by: undefined }))
       .filter((hit) => hit.points > 0);
     scored = [...close, ...scored];
   }
-  const byKind = new Map<EntityKind, { item: PreparedEntry; points: number }[]>();
+  const byKind = new Map<EntityKind, { item: PreparedEntry; points: number; by?: "id" | "catalog" }[]>();
   for (const hit of scored) {
     const list = byKind.get(hit.item.entry.kind) ?? [];
     list.push(hit);
@@ -176,7 +206,7 @@ export function searchIndex(index: PreparedEntry[], query: string, perGroup: num
       const top = hits
         .sort((a, b) => b.points - a.points || a.item.entry.catalogNo - b.item.entry.catalogNo)
         .slice(0, perGroup);
-      return { kind, best: top[0].points, results: top.map((hit) => toResult(hit.item.entry)) };
+      return { kind, best: top[0].points, results: top.map((hit) => toResult(hit.item.entry, hit.by)) };
     })
     .sort((a, b) => b.best - a.best)
     .map(({ kind, results }) => ({ kind, results }));
