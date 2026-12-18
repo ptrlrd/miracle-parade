@@ -16,7 +16,6 @@ import { WearingSync } from "@/app/components/account/WearingSync";
 import { TrackPrompt } from "@/app/components/account/TrackPrompt";
 import { AskSite } from "@/app/components/shell/AskSite";
 import { KookooSky } from "@/app/components/shell/Kookoo";
-import { AnalyticsTag } from "@/app/components/analytics/AnalyticsTag";
 import { ConsentBar } from "@/app/components/analytics/ConsentBar";
 import { ASSETS_URL, BAR_COLOR, SITE_ICON, SITE_URL, SOCIAL_LINKS } from "@/lib/site";
 import { DEFAULT_LOOK, LOOK_INIT_SCRIPT } from "@/lib/theme";
@@ -106,7 +105,6 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
         <NextIntlClientProvider locale={locale} messages={clientMessages(messages)} timeZone="UTC">
           <PlanetSync />
           <WearingSync />
-          {process.env.NODE_ENV === "production" && <AnalyticsTag />}
           <ConsentBar />
           <TrackPrompt />
           <AppShell>{children}</AppShell>

@@ -1,10 +1,5 @@
 export const SITE_URL = "https://miracleparade.com";
 export const PUBLIC_API_URL = "https://api.miracleparade.com";
-export const TAG_MANAGER_IDS = ["GTM-NTJ8CT9V", "GTM-5LM26NBQ"] as const;
-const tagManagerScript = (id: string) =>
-  `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({"gtm.start":new Date().getTime(),event:"gtm.js"});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src="https://www.googletagmanager.com/gtm.js?id="+i;f.parentNode.insertBefore(j,f);})(window,document,"script","dataLayer","${id}")`;
-export const TAG_MANAGER_SCRIPT =
-  TAG_MANAGER_IDS.map(tagManagerScript).join(";\n");
 export const ASSETS_URL = "https://cdn.miracleparade.com/icons";
 export const SITE_ICON = `${ASSETS_URL}/site-logo.png`;
 export const SITE_ICON_ON_DARK = `${ASSETS_URL}/site-logo-light-text.png`;
