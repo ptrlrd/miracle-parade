@@ -925,6 +925,8 @@
     "searchChip": "Search",
     "remove": "Remove filter",
     "showResults": "Show results",
+    "loadFailed": "The full list could not be loaded, so these results may be incomplete.",
+    "tryAgain": "Try again",
     "emptyTitle": "No matches",
     "emptyBody": "Try removing a filter or searching for something else.",
     "nameColumn": "Name",

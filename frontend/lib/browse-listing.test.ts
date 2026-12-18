@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyState, CHUNK, defaultState } from "@/app/components/browse/state";
+import { CHUNK } from "@/app/components/browse/state";
 import type { BrowseConfig, BrowseData, BrowseItem } from "@/app/components/browse/types";
 import { firstListing, toCard } from "./browse-listing";
 
@@ -57,7 +57,9 @@ describe("firstListing", () => {
     expect(listing.everything).toBeNull();
     expect(listing.total).toBe(200);
     expect(listing.cards).toHaveLength(CHUNK);
-    expect(listing.cards[0].id).toBe("critter.199");
+    expect(listing.cards.map((card) => card.id)).toEqual(
+      Array.from({ length: CHUNK }, (_, at) => `critter.${199 - at}`),
+    );
     for (const card of listing.cards) {
       expect(Object.keys(card)).not.toEqual(expect.arrayContaining(["search"]));
       expect(card).not.toHaveProperty("facets");
@@ -69,8 +71,7 @@ describe("firstListing", () => {
   it("matches the counts of the full list in the default state", () => {
     const all = data(200);
     const listing = firstListing(all, "en");
-    expect(listing.counts).toEqual(applyState(all.items, defaultState(config), config, "en").counts);
-    expect(listing.counts.type).toEqual({ fish: 100, bug: 100 });
+    expect(listing.counts).toEqual({ type: { fish: 100, bug: 100 } });
   });
 
   it("sends a small list whole and skips the cards", () => {

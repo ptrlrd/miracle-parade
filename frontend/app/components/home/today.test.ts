@@ -33,6 +33,7 @@ const ENTRIES: TodayEntry[] = [
   entry(8, [{ places: ["Nowhere"], seasons: [], hours: [[3, 3]], weather: [] }]),
   entry(9, [{ places: ["Cave"], hours: [[12, 13]] }, { places: ["Pond"], weather: ["clear"] }]),
   entry(10, [{ places: ["Ridge"], seasons: ["autumn"], hours: [[5, 9]] }]),
+  ...Array.from({ length: 8 }, (_, at) => entry(11 + at, [{ places: ["Frozen pond"], seasons: ["winter"], hours: [[10, 11]] }])),
 ];
 
 describe("todayCardData", () => {
@@ -62,6 +63,19 @@ describe("todayCardData", () => {
         }
       }
     }
+  });
+
+  it("keeps exactly the first row when more creatures are out than the row holds", () => {
+    const noon = { season: "winter", hour: 10, weather: "clear" } as const;
+    const { entries, counts } = todayCardData(ENTRIES);
+    const out = outNow(ENTRIES, noon);
+    expect(out.length).toBeGreaterThan(CARD_ROW + 2);
+    expect(counts[conditionIndex(noon)]).toBe(out.length);
+    const kept = new Set(entries.map((row) => row.slug));
+    for (const { entry } of out.slice(0, CARD_ROW)) expect(kept.has(entry.slug)).toBe(true);
+    for (const { entry } of out.slice(CARD_ROW + 1)) expect(kept.has(entry.slug)).toBe(false);
+    expect(outNow(entries, noon).length).toBeGreaterThanOrEqual(CARD_ROW);
+    expect(outNow(entries, noon).length).toBeLessThan(out.length);
   });
 
   it("drops creatures that never reach the first row and the fields the card does not show", () => {

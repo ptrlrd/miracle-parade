@@ -30,6 +30,7 @@ import { HTML_LANG } from "@/i18n/locales";
 import { cn } from "@/lib/cn";
 import { UNFOUND_SEGMENTS } from "@/lib/entity-links";
 import { useBrowseIndex } from "./browse-index";
+import { listPhase, listView, needsFullList } from "./browse-view";
 import { BrowseGrid, BrowseTable } from "./BrowseResults";
 import { FacetPanel } from "./FacetPanel";
 import { HoverPreview, LinkPreviewContext, useHoverPreview } from "./HoverPreview";
@@ -44,7 +45,6 @@ import {
   clearFilters,
   CHUNK,
   hasFilters,
-  isDefaultQuery,
   nextSortForField,
   HOUR_NOW,
   parseState,
@@ -163,30 +163,27 @@ function BrowseView({
   const foundReady = useFoundReady();
   const canTrack = useCanTrack();
   const tracking = canTrack && !UNFOUND_SEGMENTS.includes(config.segment);
-  const { index, request } = useBrowseIndex(indexUrl);
-  const everything = listing.everything ?? index;
-  const needsIndex = listing.everything === null && (tracking || !isDefaultQuery(state, config));
+  const { index, failed, request } = useBrowseIndex(indexUrl);
+  const needsIndex = needsFullList(listing, state, config, tracking);
   useEffect(() => {
     if (needsIndex) request();
   }, [needsIndex, request]);
-  const result = useMemo(
+  const view = useMemo(
     () =>
-      everything
-        ? applyState(
-            everything,
-            state,
-            config,
-            lang,
-            foundReady ? (id) => id in foundMap : undefined,
-            clockHour,
-          )
-        : { items: listing.cards, counts: listing.counts },
-    [everything, listing, state, config, lang, foundMap, foundReady, clockHour],
+      listView(
+        listing,
+        index,
+        state,
+        config,
+        lang,
+        foundReady ? (id) => id in foundMap : undefined,
+        clockHour,
+      ),
+    [listing, index, state, config, lang, foundMap, foundReady, clockHour],
   );
-  const { items, counts } = result;
-  const total = everything ? everything.length : listing.total;
-  const matches = everything ? items.length : listing.total;
-  const waiting = needsIndex && !everything;
+  const { everything, items, counts, total, matches } = view;
+  const phase = listPhase(needsIndex, everything, failed);
+  const waiting = phase === "waiting";
   const shownIds = useMemo(() => items.map((item) => item.id), [items]);
   const stateKey = serializeState(state, config);
   const [loaded, setLoaded] = useState({ key: stateKey, count: CHUNK });
@@ -439,6 +436,15 @@ function BrowseView({
               </li>
             )}
           </ul>
+        )}
+
+        {phase === "failed" && (
+          <div role="alert" className="panel flex flex-wrap items-center gap-x-4 gap-y-2">
+            <p className="min-w-0 flex-1 basis-56 font-bold">{bs("loadFailed")}</p>
+            <Button variant="secondary" size="sm" onClick={request}>
+              {bs("tryAgain")}
+            </Button>
+          </div>
         )}
 
         {showcaseOnly ? null : empty ? (
