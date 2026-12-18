@@ -11,15 +11,9 @@ import { ConditionControls, usePlanetConditions } from "./conditions";
 import { useMarketToday } from "./market-data";
 import MarketToday from "./MarketToday";
 import { usePhoneLayout } from "./phone-layout";
-import { outNow, type TodayEntry } from "./today";
+import { CARD_ROW, conditionIndex, outNow, type TodayCardData } from "./today";
 
-const ROW = 5;
-
-export interface TodayProps {
-  entries: TodayEntry[];
-}
-
-export default function TodayCard({ entries }: TodayProps) {
+export default function TodayCard({ entries, counts }: TodayCardData) {
   const hs = useTranslations("home");
   const uid = useId();
   const saved = useHomeCard();
@@ -32,9 +26,10 @@ export default function TodayCard({ entries }: TodayProps) {
   const { conditions } = state;
   const out = useMemo(() => (conditions ? outNow(entries, conditions) : []), [entries, conditions]);
   const ready = conditions !== null;
-  const collapsible = out.length > ROW;
-  const shown = collapsible ? out.slice(0, ROW - 1) : out;
-  const more = out.length - shown.length;
+  const total = conditions ? counts[conditionIndex(conditions)] : 0;
+  const collapsible = total > CARD_ROW;
+  const shown = collapsible ? out.slice(0, CARD_ROW - 1) : out;
+  const more = total - shown.length;
 
   return (
     <aside
@@ -81,11 +76,11 @@ export default function TodayCard({ entries }: TodayProps) {
             <div aria-live="polite" aria-busy={!ready} className="mt-1 min-h-[5.5rem]">
               {!ready ? (
                 <p className="text-fine text-muted">{hs("loading")}</p>
-              ) : out.length === 0 ? (
+              ) : total === 0 ? (
                 <p className="text-small">{hs("noneAvailable")}</p>
               ) : (
                 <>
-                  <p className="sr-only">{hs("outCount", { count: out.length })}</p>
+                  <p className="sr-only">{hs("outCount", { count: total })}</p>
                   <ul className="grid grid-cols-5 gap-1.5 sm:gap-2">
                     {shown.map(({ entry, places }) => (
                       <li key={entry.art.id} className="min-w-0">

@@ -14,7 +14,7 @@ import {
   MarketLine,
   ResetLine,
 } from "@/app/components/home/TodayLines";
-import { seasonForMonth, type TodayEntry, type TodayNeighbor } from "@/app/components/home/today";
+import { seasonForMonth, todayCardData, type TodayEntry, type TodayNeighbor } from "@/app/components/home/today";
 import SearchTrigger from "@/app/components/search/SearchTrigger";
 import { ChangeList, Icon } from "@/app/components/shell";
 import SiteChangeList from "@/app/components/shell/SiteChangeList";
@@ -332,7 +332,7 @@ async function HomePage() {
           </p>
         </div>
         <div className="min-w-0 max-lg:hidden">
-          <TodayCard entries={entries} />
+          <TodayCard {...todayCardData(entries)} />
         </div>
       </section>
 
