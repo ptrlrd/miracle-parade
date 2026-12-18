@@ -233,6 +233,11 @@
   stroke-width: 3.25;
 }
 
+@theme {
+  --font-sans: var(--font-text), system-ui, "Segoe UI", sans-serif;
+  --font-display: var(--font-heading), var(--font-text), system-ui, "Segoe UI", sans-serif;
+}
+
 @theme inline {
   --container-measure: var(--measure);
   --color-ask-badge: var(--ask-badge);
@@ -307,13 +312,6 @@
   --shadow-bar: 0 6px 0 var(--bar-edge);
   --text-shadow-hero: var(--hero-shadow);
   --shadow-pop: 0 6px 0 var(--edge), 0 18px 40px -12px rgba(20, 10, 30, 0.5);
-
-  --font-sans:
-    var(--font-text), var(--font-jp), "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic UI",
-    "Meiryo", system-ui, sans-serif;
-  --font-display:
-    var(--font-heading), var(--font-jp), var(--font-text), "Hiragino Maru Gothic ProN",
-    "Yu Gothic UI", system-ui, sans-serif;
 
   --text-micro: 0.75rem;
   --text-micro--line-height: 1rem;
@@ -581,18 +579,13 @@ body::after {
     letter-spacing: 0;
   }
 
-  :is(:lang(en), :lang(fr), :lang(de), :lang(es), :lang(pt), :lang(vi), :lang(id), :lang(tr), :lang(it), :lang(ja)) {
+  :lang(ja) {
     --font-sans:
-      var(--font-text), var(--font-jp), "Hiragino Maru Gothic ProN", "Hiragino Sans",
+      var(--font-text), var(--font-jp, "Hiragino Maru Gothic ProN"), "Hiragino Sans",
       "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
     --font-display:
-      var(--font-heading), var(--font-jp), var(--font-text), "Hiragino Maru Gothic ProN",
+      var(--font-heading), var(--font-jp, "Hiragino Maru Gothic ProN"), var(--font-text),
       "Yu Gothic UI", system-ui, sans-serif;
-  }
-
-  :lang(ru) {
-    --font-sans: var(--font-text), system-ui, "Segoe UI", sans-serif;
-    --font-display: var(--font-text), system-ui, "Segoe UI", sans-serif;
   }
 
   :lang(zh-Hans) {

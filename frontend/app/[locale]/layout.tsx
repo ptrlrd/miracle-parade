@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { GOOGLE_ONLY_ROBOTS, isIndexedLocale } from "@/lib/index-policy";
-import { Baloo_2, Nunito, Zen_Maru_Gothic } from "next/font/google";
+import { Baloo_2, Nunito } from "next/font/google";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
@@ -15,6 +15,7 @@ import { PlanetSync } from "@/app/components/account/PlanetSync";
 import { WearingSync } from "@/app/components/account/WearingSync";
 import { TrackPrompt } from "@/app/components/account/TrackPrompt";
 import { AskSite } from "@/app/components/shell/AskSite";
+import JapaneseFontLoader from "@/app/components/shell/JapaneseFontLoader";
 import { KookooSky } from "@/app/components/shell/Kookoo";
 import { AnalyticsTag } from "@/app/components/analytics/AnalyticsTag";
 import { ConsentBar } from "@/app/components/analytics/ConsentBar";
@@ -30,14 +31,6 @@ const text = Nunito({
 const heading = Baloo_2({
   variable: "--font-heading",
   subsets: ["latin", "latin-ext"],
-  display: "swap",
-});
-
-const jp = Zen_Maru_Gothic({
-  variable: "--font-jp",
-  weight: ["500", "700", "900"],
-  subsets: ["latin"],
-  preload: false,
   display: "swap",
 });
 
@@ -73,7 +66,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
       lang={HTML_LANG[locale]}
       data-theme={DEFAULT_LOOK}
       data-scroll-behavior="smooth"
-      className={`${text.variable} ${heading.variable} ${jp.variable} h-full antialiased`}
+      className={`${text.variable} ${heading.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
@@ -102,6 +95,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
         />
       </head>
       <body className="flex min-h-full flex-col">
+        {locale === "jpn" && <JapaneseFontLoader />}
         <KookooSky />
         <NextIntlClientProvider locale={locale} messages={clientMessages(messages)} timeZone="UTC">
           <PlanetSync />

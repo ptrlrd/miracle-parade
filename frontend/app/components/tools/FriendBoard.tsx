@@ -45,6 +45,7 @@ import {
   tidyText,
   type FriendCardDraft,
 } from "@/lib/friend-card";
+import { scriptLang } from "@/lib/text-lang";
 
 const EMPTY: FriendCardDraft = {
   starCode: "",
@@ -621,7 +622,7 @@ export function FriendBoard() {
             {cards.map((card) => (
               <li key={card.id} className="panel flex min-w-0 flex-col gap-2">
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <h3 className="min-w-0 text-lead break-words">{card.name || t("noName")}</h3>
+                  <h3 className="min-w-0 text-lead break-words" lang={scriptLang(card.name)}>{card.name || t("noName")}</h3>
                   {mine?.card?.id === card.id && <Status kind="added">{t("mine")}</Status>}
                 </div>
                 <div className="flex flex-wrap gap-1.5">
@@ -640,7 +641,7 @@ export function FriendBoard() {
                     ))}
                   </div>
                 )}
-                {card.note && <p className="text-small break-words">{card.note}</p>}
+                {card.note && <p className="text-small break-words" lang={scriptLang(card.note)}>{card.note}</p>}
                 <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-1">
                   <CopyCode code={card.starCode} />
                   <span className="text-fine text-muted">

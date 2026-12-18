@@ -17,6 +17,7 @@ import {
   type ReportedListing,
 } from "@/lib/editor-api";
 import { textLength, tidyText } from "@/lib/friend-card";
+import { scriptLang } from "@/lib/text-lang";
 
 const NOTE_MAX = 200;
 
@@ -236,7 +237,7 @@ export function MarketReportsPanel({ stamp, onChanged }: { stamp: number; onChan
               <span className="font-display text-lead font-extrabold tracking-wide break-all tabular-nums">
                 {listing.starCode}
               </span>
-              {listing.name && <span className="text-small font-bold break-words">{listing.name}</span>}
+              {listing.name && <span className="text-small font-bold break-words" lang={scriptLang(listing.name)}>{listing.name}</span>}
               <Tag>{serverName(listing.server as "america" | "europe" | "asia" | "tw")}</Tag>
               <Status kind={listing.hidden ? "updated" : "verified"}>
                 {listing.hidden ? t("admin.hidden") : t("admin.count", { count: listing.reports.length })}
