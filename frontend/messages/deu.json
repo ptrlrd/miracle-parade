@@ -1985,7 +1985,29 @@
     "schematic": "Schematische Positionen: Die Sterneninseln sind innerhalb der Zone rund um deine Haltestelle verteilt und liegen nicht dort, wo das Spiel sie platziert.",
     "kinds": "Inselarten",
     "viewLabel": "Anzeigen als",
-    "sameCreatures": "Dieselben Lebewesen tauchen auch auf {islets} auf."
+    "sameCreatures": "Dieselben Lebewesen tauchen auch auf {islets} auf.",
+    "tierGuide": {
+      "summary": "So funktionieren Stufen",
+      "intro": "Eine Sterneninsel kann in bis zu drei Versionen auftauchen, die hier Stufen heißen, und der Zufall entscheidet, welche du bekommst. Auf den meisten Sterneninseln liegt Stufe 1 bei 55 %, Stufe 2 bei 35 % und Stufe 3 bei 10 %. Stufe 1 ist die einfache Version, höhere Stufen sind seltener.",
+      "fourth": "Eine Sterneninsel hat eine vierte Stufe, die in 2 % der Fälle erscheint. Die Chancen der einzelnen Sterneninsel stehen unter ihren Stufenchancen.",
+      "creatures": {
+        "label": "Sterneninseln mit Fischen, Insekten und Küstenlebewesen:",
+        "text": "Auf den meisten dieser Sterneninseln machen höhere Stufen seltenere Lebewesen wahrscheinlicher. Die Sterneninsel mit der vierten Stufe kann davon abweichen."
+      },
+      "crops": {
+        "label": "Feldfrüchte-Sterneninseln:",
+        "text": "Auf manchen Feldfrüchte-Sterneninseln, die Samen geben, bringt eine höhere Stufe mehr Samen."
+      },
+      "flowers": {
+        "label": "Blumen-Sterneninseln:",
+        "text": "Jede Stufe zeigt womöglich eine andere Farbvariante der Blume."
+      },
+      "ore": {
+        "label": "Erz-Sterneninseln:",
+        "text": "Die Stufe scheint nicht zu ändern, welche Vorkommen du findest."
+      },
+      "note": "Die Stufennummern sind die Bezeichnungen dieser Seite, die Chancen können sich mit einem Spiel-Update ändern, und die Angaben zu Lebewesen, Blumen und Erz sind noch nicht alle im Spiel bestätigt."
+    }
   },
   "model": {
     "loading": "Das 3D-Modell wird geladen …",

@@ -1985,7 +1985,29 @@
     "schematic": "Şematik konumlar: adacıklar, oyunun koyduğu yerlere değil, bölge içinde İstasyonunun çevresine aralıklı olarak yerleştirilmiştir.",
     "kinds": "Adacık türleri",
     "viewLabel": "Görünüm",
-    "sameCreatures": "Aynı canlılar {islets} üzerinde de görülür."
+    "sameCreatures": "Aynı canlılar {islets} üzerinde de görülür.",
+    "tierGuide": {
+      "summary": "Kademeler nasıl işler",
+      "intro": "Bir adacık en fazla üç sürümle karşına çıkabilir; burada bunlara kademe diyoruz ve hangisini alacağına şans karar verir. Çoğu adacıkta Kademe 1 %55, Kademe 2 %35, Kademe 3 %10 ihtimalle gelir. Kademe 1 sade sürümdür, yüksek kademeler ise daha nadirdir.",
+      "fourth": "Bir adacığın dördüncü bir kademesi vardır ve zamanın %2'sinde çıkar. Her adacığın kendi ihtimalleri, o adacığın kademe olasılıkları bölümünde gösterilir.",
+      "creatures": {
+        "label": "Balık, böcek ve kıyı canlısı adacıkları:",
+        "text": "Bu adacıkların çoğunda daha yüksek kademe, nadir canlıların çıkma ihtimalini artırır. Dördüncü kademesi olan adacık farklı çalışıyor olabilir."
+      },
+      "crops": {
+        "label": "Ürün adacıkları:",
+        "text": "Tohum veren bazı ürün adacıklarında daha yüksek bir kademe daha fazla tohum verir."
+      },
+      "flowers": {
+        "label": "Çiçek adacıkları:",
+        "text": "Her kademe çiçeğin farklı bir renk çeşidini gösterebilir."
+      },
+      "ore": {
+        "label": "Maden adacıkları:",
+        "text": "Kademe, bulabileceğin yatakları değiştirmiyor gibi görünüyor."
+      },
+      "note": "Kademe numaraları bu sitenin kendi adlandırmasıdır, ihtimaller bir oyun güncellemesiyle değişebilir ve canlılar, çiçekler ve madenle ilgili ayrıntıların hepsi oyunda doğrulanmış değildir."
+    }
   },
   "model": {
     "loading": "3D model yükleniyor…",

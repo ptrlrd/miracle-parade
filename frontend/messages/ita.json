@@ -1985,7 +1985,29 @@
     "schematic": "Posizioni schematiche: le Isolette sono distribuite nella zona intorno alla tua Stazione, non dove le colloca il gioco.",
     "kinds": "Tipi di isoletta",
     "viewLabel": "Mostra come",
-    "sameCreatures": "Le stesse creature compaiono anche su {islets}."
+    "sameCreatures": "Le stesse creature compaiono anche su {islets}.",
+    "tierGuide": {
+      "summary": "Come funzionano i livelli",
+      "intro": "Un'Isoletta può comparire in un massimo di tre versioni, qui chiamate livelli, e a decidere quale ottieni è il caso. Sulla maggior parte delle Isolette il livello 1 ha il 55%, il livello 2 il 35% e il livello 3 il 10%. Il livello 1 è la versione semplice, mentre i livelli più alti sono più rari.",
+      "fourth": "Un'Isoletta ha un quarto livello, che compare il 2% delle volte. Le probabilità di ogni Isoletta sono mostrate sotto le sue probabilità dei livelli.",
+      "creatures": {
+        "label": "Isolette di pesci, insetti e creature della riva:",
+        "text": "Sulla maggior parte di queste Isolette, un livello più alto rende più probabili le creature rare. L'Isoletta con un quarto livello potrebbe funzionare in modo diverso."
+      },
+      "crops": {
+        "label": "Isolette di coltivazioni:",
+        "text": "Su alcune isolette di coltivazioni che danno semi, un livello più alto dà più semi."
+      },
+      "flowers": {
+        "label": "Isolette di fiori:",
+        "text": "Ogni livello potrebbe mostrare una variante di colore diversa del fiore."
+      },
+      "ore": {
+        "label": "Isolette di minerali:",
+        "text": "Il livello non sembra cambiare i giacimenti che puoi trovare."
+      },
+      "note": "I numeri dei livelli sono le etichette di questo sito, le probabilità possono cambiare con un aggiornamento del gioco e non tutti i dettagli su creature, fiori e minerali sono stati confermati nel gioco."
+    }
   },
   "model": {
     "loading": "Caricamento del modello 3D…",

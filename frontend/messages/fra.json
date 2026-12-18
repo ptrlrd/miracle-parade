@@ -1985,7 +1985,29 @@
     "schematic": "Positions schématiques : les îlots sont répartis dans la zone autour de ta Gare, et non placés là où le jeu les met.",
     "kinds": "Types d'îlots",
     "viewLabel": "Afficher en",
-    "sameCreatures": "Les mêmes créatures apparaissent sur {islets}."
+    "sameCreatures": "Les mêmes créatures apparaissent sur {islets}.",
+    "tierGuide": {
+      "summary": "Comment fonctionnent les rangs",
+      "intro": "Un îlot peut apparaître sous trois versions au plus, appelées rangs ici, et c'est le hasard qui décide de celle que tu obtiens. Sur la plupart des îlots, le rang 1 a 55 % de chances, le rang 2 35 % et le rang 3 10 %. Le rang 1 est la version simple, et les rangs supérieurs sont plus rares.",
+      "fourth": "Un îlot a un quatrième rang, qui apparaît dans 2 % des cas. Les chances propres à chaque îlot sont affichées sous ses chances de rang.",
+      "creatures": {
+        "label": "Îlots de poissons, d'insectes et de créatures du rivage :",
+        "text": "Sur la plupart de ces îlots, un rang plus élevé rend les créatures plus rares plus probables. L'îlot doté d'un quatrième rang peut fonctionner différemment."
+      },
+      "crops": {
+        "label": "Îlots de cultures :",
+        "text": "Sur certains îlots de cultures qui donnent des graines, un rang plus élevé donne plus de graines."
+      },
+      "flowers": {
+        "label": "Îlots de fleurs :",
+        "text": "Chaque rang peut faire apparaître une variante de couleur différente de la fleur."
+      },
+      "ore": {
+        "label": "Îlots de minerai :",
+        "text": "Le rang ne semble pas changer les gisements que tu peux trouver."
+      },
+      "note": "Les numéros de rang sont les noms propres à ce site, les chances peuvent changer avec une mise à jour du jeu, et les détails sur les créatures, les fleurs et le minerai ne sont pas tous confirmés en jeu."
+    }
   },
   "model": {
     "loading": "Chargement du modèle 3D…",

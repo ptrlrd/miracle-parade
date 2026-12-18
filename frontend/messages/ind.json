@@ -1985,7 +1985,29 @@
     "schematic": "Posisi skematis: Islet disebar di dalam zona di sekitar Stasiun-mu, bukan diletakkan di tempat game menaruhnya.",
     "kinds": "Jenis pulau",
     "viewLabel": "Tampilkan sebagai",
-    "sameCreatures": "Hewan yang sama juga muncul di {islets}."
+    "sameCreatures": "Hewan yang sama juga muncul di {islets}.",
+    "tierGuide": {
+      "summary": "Cara kerja tingkat",
+      "intro": "Sebuah Islet bisa muncul dalam hingga tiga versi, yang di sini disebut tingkat, dan keberuntunganlah yang menentukan versi mana yang kamu dapat. Di sebagian besar Islet, tingkat 1 peluangnya 55%, tingkat 2 35%, dan tingkat 3 10%. Tingkat 1 adalah versi biasa, sedangkan tingkat yang lebih tinggi lebih langka.",
+      "fourth": "Satu Islet punya tingkat keempat yang muncul 2% dari waktu. Peluang masing-masing Islet ditampilkan di bagian peluang tingkat miliknya.",
+      "creatures": {
+        "label": "Islet ikan, serangga, dan makhluk pantai:",
+        "text": "Di sebagian besar Islet seperti ini, tingkat yang lebih tinggi membuat hewan langka lebih mungkin muncul. Islet dengan tingkat keempat mungkin berbeda."
+      },
+      "crops": {
+        "label": "Islet tanaman:",
+        "text": "Di beberapa Islet tanaman yang memberi benih, tingkat yang lebih tinggi memberi lebih banyak benih."
+      },
+      "flowers": {
+        "label": "Islet bunga:",
+        "text": "Setiap tingkat mungkin menampilkan varian warna bunga yang berbeda."
+      },
+      "ore": {
+        "label": "Islet bijih:",
+        "text": "Tingkat tampaknya tidak mengubah deposit yang bisa kamu temukan."
+      },
+      "note": "Nomor tingkat adalah sebutan situs ini sendiri, peluangnya bisa berubah setelah pembaruan game, dan rincian soal hewan, bunga, dan bijih belum semuanya dipastikan di dalam game."
+    }
   },
   "model": {
     "loading": "Memuat model 3D…",

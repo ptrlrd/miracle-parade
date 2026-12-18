@@ -2271,7 +2271,29 @@
     "schematic": "Schematic positions: the islets are spaced out inside the zone around your Station, not placed where the game puts them.",
     "kinds": "Islet kinds",
     "viewLabel": "Show as",
-    "sameCreatures": "The same creatures show up on {islets}."
+    "sameCreatures": "The same creatures show up on {islets}.",
+    "tierGuide": {
+      "summary": "How tiers work",
+      "intro": "An islet can show up in up to three versions, called tiers here, and chance decides which one you get. On most islets tier 1 is 55%, tier 2 is 35% and tier 3 is 10%. Tier 1 is the plain version, and higher tiers are rarer.",
+      "fourth": "One islet has a fourth tier that shows up 2% of the time. Each islet's own chances are listed under its tier chances.",
+      "creatures": {
+        "label": "Fish, bug and shore-dweller islets:",
+        "text": "On most of these islets a higher tier tends to make rarer creatures more likely. The islet with a fourth tier may work differently."
+      },
+      "crops": {
+        "label": "Crop islets:",
+        "text": "On some crop islets that reward seeds, a higher tier gives more seeds."
+      },
+      "flowers": {
+        "label": "Flower islets:",
+        "text": "Each tier may show a different color variant of the flower."
+      },
+      "ore": {
+        "label": "Ore islets:",
+        "text": "The tier does not seem to change which deposits you find."
+      },
+      "note": "Tier numbers are this site's own labels, the odds can change with a game update, and not all of the creature, flower and ore details have been confirmed in game."
+    }
   },
   "model": {
     "loading": "Loading the 3D model…",
