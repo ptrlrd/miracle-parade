@@ -40,7 +40,6 @@ import { StarseaLine } from "./StarseaLine";
 import { ViewToggle } from "./ViewToggle";
 import {
   activeFilterCount,
-  applyState,
   clearFacet,
   clearFilters,
   CHUNK,
