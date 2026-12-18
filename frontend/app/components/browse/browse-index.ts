@@ -17,13 +17,47 @@ function subscribe(listener: () => void): () => void {
   };
 }
 
-async function fetchItems(url: string): Promise<BrowseItem[]> {
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`Browse index answered ${response.status}`);
-  const data: unknown = await response.json();
+export const INDEX_TIMEOUT_MS = 15000;
+
+export function validItems(data: unknown): BrowseItem[] | null {
   const items = (data as { items?: unknown } | null)?.items;
-  if (!Array.isArray(items)) throw new Error("Browse index has no items");
-  return items as BrowseItem[];
+  if (!Array.isArray(items)) return null;
+  const sound = items.every(
+    (item) =>
+      typeof item === "object" &&
+      item !== null &&
+      typeof item.id === "string" &&
+      typeof item.slug === "string" &&
+      typeof item.href === "string" &&
+      typeof item.name === "string" &&
+      typeof item.fields === "object" &&
+      item.fields !== null,
+  );
+  return sound ? (items as BrowseItem[]) : null;
+}
+
+export async function fetchBrowseItems(url: string, timeoutMs = INDEX_TIMEOUT_MS): Promise<BrowseItem[]> {
+  const controller = new AbortController();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const expired = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => {
+      controller.abort();
+      reject(new Error("Browse index timed out"));
+    }, timeoutMs);
+  });
+  const answer = (async () => {
+    const response = await fetch(url, { signal: controller.signal });
+    if (!response.ok) throw new Error(`Browse index answered ${response.status}`);
+    const items = validItems(await response.json());
+    if (!items) throw new Error("Browse index has no usable items");
+    return items;
+  })();
+  try {
+    return await Promise.race([answer, expired]);
+  } finally {
+    clearTimeout(timer);
+    answer.catch(() => undefined);
+  }
 }
 
 export type BrowseIndexStatus = "idle" | "loading" | "loaded" | "failed";
@@ -37,7 +71,7 @@ export function browseIndexStatus(url: string): BrowseIndexStatus {
 export function requestBrowseIndex(url: string): void {
   if (loaded.has(url) || loading.has(url)) return;
   failed.delete(url);
-  const pending = fetchItems(url)
+  const pending = fetchBrowseItems(url)
     .then((items) => {
       loaded.set(url, items);
     })

@@ -32,7 +32,7 @@ import { UNFOUND_SEGMENTS } from "@/lib/entity-links";
 import { useBrowseIndex } from "./browse-index";
 import { createSearchReporter } from "./search-report";
 import { countSearch } from "@/lib/pulse";
-import { listPhase, listView, needsFullList } from "./browse-view";
+import { canShowMore, listPhase, listView, nextShownCount, needsFullList } from "./browse-view";
 import { BrowseGrid, BrowseTable } from "./BrowseResults";
 import { FacetPanel } from "./FacetPanel";
 import { HoverPreview, LinkPreviewContext, useHoverPreview } from "./HoverPreview";
@@ -167,9 +167,6 @@ function BrowseView({
   const tracking = canTrack && !UNFOUND_SEGMENTS.includes(config.segment);
   const { index, failed, request } = useBrowseIndex(indexUrl);
   const needsIndex = needsFullList(listing, state, config, tracking);
-  useEffect(() => {
-    if (needsIndex) request();
-  }, [needsIndex, request]);
   const view = useMemo(
     () =>
       listView(
@@ -196,17 +193,19 @@ function BrowseView({
   }, [reporter, state.q, matches, phase]);
   const shownIds = useMemo(() => items.map((item) => item.id), [items]);
   const stateKey = serializeState(state, config);
+  useEffect(() => {
+    if (needsIndex) request();
+  }, [needsIndex, request, stateKey]);
   const [loaded, setLoaded] = useState({ key: stateKey, count: CHUNK });
   const count = loaded.key === stateKey ? loaded.count : CHUNK;
   const visible = useMemo<BrowseCard[]>(() => items.slice(0, count), [items, count]);
-  const more = count < matches;
+  const available = items.length;
+  const more = canShowMore(phase, count < matches);
   const showMore = useCallback(() => {
-    if (!everything) {
-      request();
-      if (count > items.length) return;
-    }
-    setLoaded({ key: stateKey, count: count + CHUNK });
-  }, [everything, request, items.length, stateKey, count]);
+    if (!everything) request();
+    const next = nextShownCount(everything !== null, count, available);
+    if (next !== null) setLoaded({ key: stateKey, count: next });
+  }, [everything, request, available, stateKey, count, setLoaded]);
   const sentinel = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const node = sentinel.current;

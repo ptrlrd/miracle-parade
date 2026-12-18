@@ -793,7 +793,9 @@
     },
     "andMore": "et {count} de plus",
     "searchWiki": "Rechercher « {q} » dans tout le wiki",
-    "spentAt": "Dépensé : {place}"
+    "spentAt": "Dépensé : {place}",
+    "loadFailed": "La liste complète n'a pas pu être chargée, ces résultats sont donc peut-être incomplets.",
+    "tryAgain": "Réessayer"
   },
   "detail": {
     "breadcrumb": "Fil d'Ariane",

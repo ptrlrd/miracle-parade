@@ -793,7 +793,9 @@
     },
     "andMore": "y {count} más",
     "searchWiki": "Buscar «{q}» en toda la wiki",
-    "spentAt": "Se gasta en: {place}"
+    "spentAt": "Se gasta en: {place}",
+    "loadFailed": "No se pudo cargar la lista completa, así que estos resultados pueden estar incompletos.",
+    "tryAgain": "Reintentar"
   },
   "detail": {
     "breadcrumb": "Ruta de navegación",

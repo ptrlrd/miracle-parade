@@ -793,7 +793,9 @@
     },
     "andMore": "等 {count} 處",
     "searchWiki": "在整個百科中搜尋「{q}」",
-    "spentAt": "用於：{place}"
+    "spentAt": "用於：{place}",
+    "loadFailed": "無法載入完整清單，所以這些結果可能不完整。",
+    "tryAgain": "重試"
   },
   "detail": {
     "breadcrumb": "導覽路徑",

@@ -793,7 +793,9 @@
     },
     "andMore": "ve {count} yer daha",
     "searchWiki": "Tüm vikide “{q}” ara",
-    "spentAt": "Harcandığı yer: {place}"
+    "spentAt": "Harcandığı yer: {place}",
+    "loadFailed": "Tam liste yüklenemedi, bu yüzden bu sonuçlar eksik olabilir.",
+    "tryAgain": "Tekrar dene"
   },
   "detail": {
     "breadcrumb": "Sayfa yolu",

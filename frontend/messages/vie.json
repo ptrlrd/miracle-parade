@@ -793,7 +793,9 @@
     },
     "andMore": "và {count} nơi khác",
     "searchWiki": "Tìm “{q}” trên toàn bộ wiki",
-    "spentAt": "Dùng tại: {place}"
+    "spentAt": "Dùng tại: {place}",
+    "loadFailed": "Không tải được danh sách đầy đủ nên các kết quả này có thể chưa đủ.",
+    "tryAgain": "Thử lại"
   },
   "detail": {
     "breadcrumb": "Đường dẫn",

@@ -793,7 +793,9 @@
     },
     "andMore": "等 {count} 处",
     "searchWiki": "在整个百科中搜索“{q}”",
-    "spentAt": "用于：{place}"
+    "spentAt": "用于：{place}",
+    "loadFailed": "无法加载完整列表，所以这些结果可能不完整。",
+    "tryAgain": "重试"
   },
   "detail": {
     "breadcrumb": "面包屑导航",

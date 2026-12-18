@@ -793,7 +793,9 @@
     },
     "andMore": "und {count} weitere",
     "searchWiki": "Das ganze Wiki nach „{q}“ durchsuchen",
-    "spentAt": "Ausgeben: {place}"
+    "spentAt": "Ausgeben: {place}",
+    "loadFailed": "Die vollständige Liste konnte nicht geladen werden, deshalb sind diese Ergebnisse vielleicht unvollständig.",
+    "tryAgain": "Erneut versuchen"
   },
   "detail": {
     "breadcrumb": "Brotkrumenpfad",

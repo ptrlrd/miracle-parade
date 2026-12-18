@@ -793,7 +793,9 @@
     },
     "andMore": "dan {count} lainnya",
     "searchWiki": "Cari “{q}” di seluruh wiki",
-    "spentAt": "Dipakai di: {place}"
+    "spentAt": "Dipakai di: {place}",
+    "loadFailed": "Daftar lengkap tidak bisa dimuat, jadi hasil ini mungkin belum lengkap.",
+    "tryAgain": "Coba lagi"
   },
   "detail": {
     "breadcrumb": "Jejak navigasi",

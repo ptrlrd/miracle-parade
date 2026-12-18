@@ -870,7 +870,9 @@
     },
     "andMore": "ほか{count}か所",
     "searchWiki": "wiki全体で「{q}」を検索",
-    "spentAt": "使い道：{place}"
+    "spentAt": "使い道：{place}",
+    "loadFailed": "全リストを読み込めなかったため、この結果は不完全かもしれません。",
+    "tryAgain": "もう一度試す"
   },
   "biome": {
     "meadow": "草原",

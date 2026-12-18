@@ -1,4 +1,4 @@
-import { applyState, isDefaultQuery } from "./state";
+import { applyState, CHUNK, isDefaultQuery } from "./state";
 import type {
   BrowseCard,
   BrowseConfig,
@@ -53,4 +53,13 @@ export type ListPhase = "ready" | "waiting" | "failed";
 export function listPhase(needsIndex: boolean, everything: unknown, failed: boolean): ListPhase {
   if (!needsIndex || everything) return "ready";
   return failed ? "failed" : "waiting";
+}
+
+export function canShowMore(phase: ListPhase, more: boolean): boolean {
+  return more && phase !== "failed";
+}
+
+export function nextShownCount(haveFullList: boolean, count: number, available: number): number | null {
+  if (!haveFullList && count > available) return null;
+  return count + CHUNK;
 }

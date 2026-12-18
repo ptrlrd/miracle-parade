@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { listPhase, listView, needsFullList } from "./browse-view";
+import { canShowMore, listPhase, listView, needsFullList, nextShownCount } from "./browse-view";
 import { defaultState, parseState } from "./state";
 import type { BrowseConfig, BrowseItem, BrowseListing } from "./types";
 
@@ -126,5 +126,23 @@ describe("listPhase", () => {
     expect(listPhase(false, null, true)).toBe("ready");
     expect(listPhase(true, ALL, false)).toBe("ready");
     expect(listPhase(true, ALL, true)).toBe("ready");
+  });
+});
+
+describe("canShowMore", () => {
+  it("offers more only while there is more and the list has not failed", () => {
+    expect(canShowMore("ready", true)).toBe(true);
+    expect(canShowMore("waiting", true)).toBe(true);
+    expect(canShowMore("failed", true)).toBe(false);
+    expect(canShowMore("ready", false)).toBe(false);
+    expect(canShowMore("failed", false)).toBe(false);
+  });
+});
+
+describe("nextShownCount", () => {
+  it("grows by one page, but waits for the list instead of growing past what it has", () => {
+    expect(nextShownCount(true, 60, 771)).toBe(120);
+    expect(nextShownCount(false, 60, 60)).toBe(120);
+    expect(nextShownCount(false, 120, 60)).toBeNull();
   });
 });
