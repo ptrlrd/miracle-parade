@@ -6,6 +6,13 @@
       {
         "date": "2026-12-19",
         "title": {
+          "eng": "Update my card photo: after you change your outfit, one tap retakes your passport photo with the same pose, framing and background"
+        },
+        "href": "/account"
+      },
+      {
+        "date": "2026-12-19",
+        "title": {
           "eng": "Import from UID on your passport now also updates your saved outfit, so your passport card shows what you really wear"
         },
         "href": "/account"

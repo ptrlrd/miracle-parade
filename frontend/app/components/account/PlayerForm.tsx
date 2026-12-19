@@ -29,6 +29,7 @@ import {
   savedLookFromPreview,
   type ImportField,
 } from "@/lib/enka-import";
+import { CardPhotoNote } from "./CardPhotoNote";
 import { BestFriendsField } from "./BestFriendsField";
 import { setPlayer, usePlayer } from "./player-store";
 
@@ -288,9 +289,7 @@ export function PlayerForm() {
           <p role="status" className="text-small">
             {t("lookSaved")}
           </p>
-          <a href="#passport" className="link inline-flex min-h-11 items-center text-small font-bold">
-            {t("lookRetake")}
-          </a>
+          <CardPhotoNote />
         </div>
       )}
       {friendsFailed && <Notice tone="error">{t("friendsFailed")}</Notice>}

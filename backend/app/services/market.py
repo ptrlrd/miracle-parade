@@ -917,6 +917,7 @@ def passport_token(session: Session, user: User) -> str:
 def passport_state(session: Session, user: User) -> dict[str, Any]:
     return {
         "photo": photo_url(user),
+        "recipe": user.passport_recipe if user.passport_photo else None,
         "token": passport_token(session, user),
         "showUid": user.passport_show_uid,
         "shape": shown_shape(session, user),
@@ -950,11 +951,14 @@ def forget_photo(key: str) -> None:
         logger.warning("passport photo %s could not be deleted from storage", key)
 
 
-def set_photo(session: Session, user: User, raw: bytes) -> User:
+def set_photo(
+    session: Session, user: User, raw: bytes, recipe: dict[str, Any] | None = None
+) -> User:
     session.refresh(user, with_for_update=True)
     key = uploads.store_photo(f"{PHOTO_PREFIX}/{user.id}", raw)
     previous = user.passport_photo
     user.passport_photo = key
+    user.passport_recipe = recipe
     session.flush()
     if previous != key:
         forget_photo(previous)
@@ -965,6 +969,7 @@ def clear_photo(session: Session, user: User) -> User:
     session.refresh(user, with_for_update=True)
     previous = user.passport_photo
     user.passport_photo = ""
+    user.passport_recipe = None
     session.flush()
     forget_photo(previous)
     return user

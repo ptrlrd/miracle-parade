@@ -5,17 +5,21 @@ import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { Camera, Trash2 } from "lucide-react";
 import { Button } from "@/app/components/ui";
+import { UpdateCardPhoto } from "@/app/components/tools/UpdateCardPhoto";
 import { editorApi } from "@/lib/editor-api";
+import type { PhotoRecipe } from "@/lib/passport-recipe";
 
 const PassportPhotoBooth = dynamic(() => import("./PassportPhotoBooth"), { ssr: false });
 
 export function PassportPhoto({
   photo,
   onChange,
+  recipe,
   lead = true,
 }: {
   photo: string;
   onChange: (photo: string) => void;
+  recipe?: PhotoRecipe | null;
   lead?: boolean;
 }) {
   const t = useTranslations("marketBoard.card.photo");
@@ -53,6 +57,7 @@ export function PassportPhoto({
           <Camera aria-hidden className="size-4" strokeWidth={2.5} />
           {photo ? t("change") : t("use")}
         </Button>
+        {photo && recipe && <UpdateCardPhoto recipe={recipe} onUpdated={onChange} />}
         {photo && (
           <Button variant="quiet" size="sm" className="min-h-11" disabled={busy} onClick={() => void remove()}>
             <Trash2 aria-hidden className="size-4" strokeWidth={2.5} />
@@ -61,6 +66,7 @@ export function PassportPhoto({
         )}
       </div>
       {!photo && <p className="text-fine text-muted">{t("none")}</p>}
+      {photo && recipe === null && <p className="text-fine text-muted">{t("retakeOnce")}</p>}
       {problem && (
         <p role="alert" className="text-fine font-bold text-danger">
           {problem}

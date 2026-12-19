@@ -1,0 +1,110 @@
+import { describe, expect, it } from "vitest";
+import {
+  frameOf,
+  makeRecipe,
+  readRecipe,
+  readView,
+  recipeBackground,
+  viewOf,
+  type PhotoRecipe,
+} from "./passport-recipe";
+
+const VIEW = { turn: 0.4, tilt: 1.5, zoom: 0.8, x: 0.01, y: -0.02, z: 0 };
+const RECIPE: PhotoRecipe = { v: 1, bg: "meadow", pose: "wave", at: 1.25, view: VIEW };
+
+describe("reading a recipe", () => {
+  it("round trips through JSON", () => {
+    expect(readRecipe(JSON.parse(JSON.stringify(RECIPE)))).toEqual(RECIPE);
+    expect(readRecipe({ ...RECIPE, pose: null })).toEqual({ ...RECIPE, pose: null });
+  });
+
+  it("rejects what the server would reject", () => {
+    const broken: unknown[] = [
+      null,
+      "recipe",
+      [],
+      { ...RECIPE, v: 2 },
+      { ...RECIPE, bg: "Not A Background" },
+      { ...RECIPE, pose: "wave; drop" },
+      { ...RECIPE, pose: "x".repeat(81) },
+      { ...RECIPE, pose: undefined },
+      { ...RECIPE, at: -1 },
+      { ...RECIPE, at: 601 },
+      { ...RECIPE, at: Number.NaN },
+      { ...RECIPE, view: null },
+      { ...RECIPE, view: { ...VIEW, zoom: 0 } },
+      { ...RECIPE, view: { ...VIEW, tilt: 4 } },
+      { ...RECIPE, view: { ...VIEW, x: Number.POSITIVE_INFINITY } },
+      { ...RECIPE, view: { ...VIEW, y: "0" } },
+      { ...RECIPE, view: { turn: 0, tilt: 1 } },
+    ];
+    for (const value of broken) expect(readRecipe(value)).toBeNull();
+  });
+
+  it("drops fields it does not know", () => {
+    expect(readRecipe({ ...RECIPE, extra: 1, view: { ...VIEW, extra: 1 } })).toEqual(RECIPE);
+  });
+
+  it("falls back to the default background for an id this site no longer has", () => {
+    expect(recipeBackground(RECIPE)).toBe("meadow");
+    expect(recipeBackground({ ...RECIPE, bg: "retired" })).toBe("sky");
+  });
+
+  it("reads a bare view", () => {
+    expect(readView(VIEW)).toEqual(VIEW);
+    expect(readView({ ...VIEW, turn: 9 })).toBeNull();
+  });
+});
+
+describe("making a recipe", () => {
+  it("rounds the numbers and keeps a menu pose", () => {
+    const made = makeRecipe({
+      background: "night",
+      pose: "wave",
+      at: 1.2345678,
+      view: { ...VIEW, turn: 0.123456789 },
+    });
+    expect(made).toEqual({ ...RECIPE, bg: "night", at: 1.23457, view: { ...VIEW, turn: 0.12346 } });
+  });
+
+  it("uses time zero when nothing was playing and no pose for an idle shot", () => {
+    expect(makeRecipe({ background: "sky", pose: null, at: null, view: VIEW })).toMatchObject({
+      pose: null,
+      at: 0,
+    });
+  });
+
+  it("refuses a view that cannot be stored", () => {
+    expect(makeRecipe({ background: "sky", pose: null, at: 0, view: { ...VIEW, zoom: Number.NaN } })).toBeNull();
+    expect(makeRecipe({ background: "sky", pose: "bad pose", at: 0, view: VIEW })?.pose).toBeNull();
+  });
+});
+
+describe("the camera frame", () => {
+  const fit = { center: [0.1, 0.9, -0.05] as const, distance: 3.2 };
+
+  it("returns the same camera after a round trip", () => {
+    const frame = frameOf(VIEW, fit);
+    const back = viewOf(frame, fit);
+    for (const key of Object.keys(VIEW) as (keyof typeof VIEW)[]) {
+      expect(back[key]).toBeCloseTo(VIEW[key], 9);
+    }
+  });
+
+  it("keeps the same framing relative to a differently sized character", () => {
+    const small = frameOf(VIEW, fit);
+    const taller = frameOf(VIEW, { center: [0.1, 1.1, -0.05], distance: 4 });
+    expect(taller.distance / small.distance).toBeCloseTo(4 / 3.2, 9);
+    expect(taller.direction).toEqual(small.direction);
+    expect(taller.target[1] - 1.1).toBeCloseTo(((small.target[1] - 0.9) / 3.2) * 4, 9);
+  });
+
+  it("reads the direction the way the stage turns", () => {
+    const view = viewOf({ target: fit.center, direction: [0, 0, 2], distance: 3.2 }, fit);
+    expect(view.turn).toBeCloseTo(0, 9);
+    expect(view.tilt).toBeCloseTo(Math.PI / 2, 9);
+    expect(view.zoom).toBeCloseTo(1, 9);
+    const side = viewOf({ target: fit.center, direction: [1, 0, 0], distance: 3.2 }, fit);
+    expect(side.turn).toBeCloseTo(Math.PI / 2, 9);
+  });
+});

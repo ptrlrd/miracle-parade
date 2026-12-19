@@ -3605,7 +3605,21 @@
         "alt": "Your passport photo",
         "none": "Without a photo your passport shows your first best friend, or stays simple if you have not picked any.",
         "removeFailed": "Could not remove the photo.",
-        "removed": "Photo removed"
+        "removed": "Photo removed",
+        "update": "Update my card photo",
+        "updating": "Updating your card photo",
+        "updated": "Your card photo is updated.",
+        "updateHint": "Retakes the photo with your saved look and the same pose, framing and background.",
+        "retakeOnce": "Retake your card photo once with the photo booth. After that, updating it is one tap.",
+        "updateProblem": {
+          "load": "Your character could not be loaded, so your photo was not changed. Try again.",
+          "pose": "The pose in this photo is no longer available. Use Change photo to retake it.",
+          "pieces": "Some of your pieces did not load, so your photo was not changed. Try again.",
+          "blank": "The picture came out empty, so your photo was not changed. Try again.",
+          "off": "Photo uploads are not available right now.",
+          "limit": "You have updated your photo a lot just now. Try again in a little while.",
+          "failed": "Could not update the photo. Try again."
+        }
       },
       "booth": {
         "title": "Photo booth",

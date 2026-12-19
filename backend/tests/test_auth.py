@@ -100,6 +100,7 @@ def test_sign_in_stores_only_id_username_avatar_and_role(make_client, discord, d
         "passport_token",
         "passport_shape",
         "passport_theme",
+        "passport_recipe",
     }
     assert user.planet == {}
 
