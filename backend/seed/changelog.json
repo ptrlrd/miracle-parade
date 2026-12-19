@@ -13,6 +13,13 @@
       {
         "date": "2026-12-18",
         "title": {
+          "eng": "New GreenNote page gathers farming in one place: every Farming Skill level with its rewards, crop grades, fertilizers, pests, flower breeding, selling and the Luca Arbor"
+        },
+        "href": "/greennote"
+      },
+      {
+        "date": "2026-12-18",
+        "title": {
           "eng": "Characters with no saved look now wear the starter outfit instead of showing a bare body, and the outfit studio opens on it"
         },
         "href": "/tools/outfit-studio"

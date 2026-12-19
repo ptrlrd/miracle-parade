@@ -1911,6 +1911,10 @@
         "title": "Game systems",
         "body": "Each part of the game with its guides, tools and tables."
       },
+      "greennote": {
+        "title": "GreenNote",
+        "body": "Farming Skill levels, crop grades, fertilizers, flowers and selling in one place."
+      },
       "codes": {
         "title": "Redeem codes",
         "body": "One-tap links to the official redeem page."
@@ -2108,6 +2112,86 @@
         "blurb": "Quests, daily tasks, achievements, titles, ranks and reactions.",
         "body": "Quests are called Memos, and they run through each neighbor's story and the planet's story. Daily Footprints in the Footprints Journal hand out one set of four tasks a day, and a game day runs from 06:00 to 05:59. Achievements, titles, skill ranks and Reactions are the longer goals, each listed with how it is earned."
       }
+    }
+  },
+  "greennote": {
+    "title": "GreenNote",
+    "pageTitle": "GreenNote: Farming Skill levels, crop grades, fertilizers and flowers",
+    "description": "Everything about farming in one place: every Farming Skill level and its rewards, what raises crop quality, growth stages, fertilizers, pests, flower breeding and selling.",
+    "lead": "GreenNote is the farming app in Petit Planet. This page gathers everything the wiki has about farming in one place: each Farming Skill level, how crop quality works, fertilizers, pests, flowers and selling, with links to the full tables, tools and guides. Start with the skill levels, or jump to the topic you need.",
+    "jump": "On this page",
+    "fullTable": "See the full table",
+    "cropsLink": "Crops in the Omnidex",
+    "tools": "Farming tools",
+    "guides": "Farming guides",
+    "levels": {
+      "title": "Farming Skill levels",
+      "lead": "What to do to reach each level and what it gives you.",
+      "level": "Level {level}",
+      "short": "Lv."
+    },
+    "sections": {
+      "grades": {
+        "title": "Crop grades",
+        "lead": "Every harvest comes out in a grade. The rarer grades need a higher Farming Skill level and the right care."
+      },
+      "stages": {
+        "title": "Growth stages",
+        "lead": "How many stages each crop grows through, and the plants that have their stages listed."
+      },
+      "fertilizers": {
+        "title": "Fertilizers and the composter",
+        "lead": "The composter turns materials into fertilizers. Each one needs a Farming Skill level to mix."
+      },
+      "pests": {
+        "title": "Pests",
+        "lead": "Care and neighbors change the odds that pests show up on a plant."
+      },
+      "rare": {
+        "title": "Plump, Strange, Dreamcrown and Radiant Crown",
+        "lead": "The odds of the rare grades, and how many Radiant Crown colors the wiki tracks."
+      },
+      "flowers": {
+        "title": "Flower breeding",
+        "lead": "Which two flowers of the same species make which new color. Use the tool to plan a cross, or the cheat sheet for a ready layout."
+      },
+      "selling": {
+        "title": "Selling crops",
+        "lead": "Greenmarket prices move between a low and a high around each crop's base price."
+      },
+      "arbor": {
+        "title": "Luca Arbor",
+        "lead": "The tree behind your farming unlocks, its progression nodes and the fruits that restyle your planet."
+      }
+    },
+    "facts": {
+      "skillLevel": "Skill level {level}",
+      "stageCount": "{stages, plural, one {# growth stage} other {# growth stages}}",
+      "plantsLabel": "Trees, shrubs and flowers",
+      "plants": "{trees} trees, {shrubs} shrubs and {flowers} flowers have every stage listed.",
+      "pestLow": "Lowest pest chance listed",
+      "pestHigh": "Highest pest chance listed",
+      "pestDetail": "{chance}% chance at {points} pest points",
+      "oddsOne": "One-stage crops at their best",
+      "oddsTwo": "Two-stage crops at their best",
+      "odds": "At {points} quality points: Plump or Strange {rare}%, Dreamcrown {top}% if its condition is met.",
+      "radiantLabel": "Radiant Crown colors",
+      "radiant": "{variants} variants across {crops} crops, each favored by a plant color nearby.",
+      "pairsLabel": "Breeding pairs",
+      "pairs": "{count} pairs listed.",
+      "colorsLabel": "Flower colors",
+      "colors": "{count} colors with their rarity and how to get them.",
+      "exampleLabel": "Example",
+      "example": "{a} + {b} makes {result}.",
+      "marketLabel": "Greenmarket",
+      "market": "Buys {count} crops.",
+      "price": "Base price {base}, market {min} to {max}.",
+      "nodesLabel": "Progression nodes",
+      "nodes": "{count} nodes with what each unlocks.",
+      "rewardsLabel": "Level rewards",
+      "rewards": "{count} levels with their rewards.",
+      "fruitsLabel": "Luca Fruits",
+      "fruits": "{count} fruits that change your grass, rivers, beaches, cliffs, reefs or sky."
     }
   },
   "flowers": {
@@ -4397,6 +4481,7 @@
     "neighborPlanner": "neighbors, villagers, move in, friendship, invite",
     "calls": "gacha, pulls, wishes, banners, pity, history",
     "arbor": "luca arbor, tree, levels, upgrade, growth",
+    "greennote": "farming, farming skill, crops, plump, strange, dreamcrown, radiant crown, fertilizer, composter, pests, greenmarket, green note, farm",
     "recipeFinder": "recipes, cooking, dishes, ingredients, what can I cook",
     "studio": "dress up, try on, 3d, wardrobe, clothes, outfit, fashion, outfit studio, my look",
     "planner": "home, layout, room, floor plan, furniture, decorate, design",
