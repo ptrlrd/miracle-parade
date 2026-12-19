@@ -1664,7 +1664,7 @@
     },
     "none": {
       "title": "Sharing",
-      "body": "We do not sell anything about you. Visitor statistics are processed by Google as described above, and only when analytics is on. Questions Trixie cannot answer from the site are sent to the outside AI provider as described in the Ask Trixie section. Nothing else is shared with anyone."
+      "body": "We do not sell anything about you. Visitor statistics are processed by Google as described above, and only when analytics is on. Questions Trixie cannot answer from the site are sent to the outside AI provider as described in the Ask Trixie section. If you use Import from UID, the UID you type is sent to an outside player lookup service to read that player's public in-game profile. Nothing else is shared with anyone."
     },
     "removal": {
       "title": "Removal",
