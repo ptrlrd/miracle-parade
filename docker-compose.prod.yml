@@ -56,6 +56,8 @@ services:
       MPU_R2_ACCESS_KEY_ID: ${MPU_R2_ACCESS_KEY_ID:-}
       MPU_R2_SECRET_ACCESS: ${MPU_R2_SECRET_ACCESS:-}
       MP_UID_IMPORT_ENABLED: ${MP_UID_IMPORT_ENABLED:-true}
+      MP_UID_IMPORT_ANONYMOUS_ENABLED: ${MP_UID_IMPORT_ANONYMOUS_ENABLED:-true}
+      MP_ANONYMOUS_PASSPORT_PHOTOS: ${MP_ANONYMOUS_PASSPORT_PHOTOS:-true}
       MPU_R2_BUCKET: ${MPU_R2_BUCKET:-}
       MPU_R2_PUBLIC_KEY: ${MPU_R2_PUBLIC_KEY:-}
     command: sh -c "alembic upgrade head && (python -m app.cli import-data seed/changelog.json || true) && (python -m app.cli import-data seed/guides.json || true) && (python -m app.cli import-data seed/characters.json || true) && uvicorn app.main:app --host 0.0.0.0 --port 8820 --forwarded-allow-ips 127.0.0.1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
