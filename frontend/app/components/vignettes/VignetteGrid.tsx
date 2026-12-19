@@ -7,8 +7,10 @@ import { Segmented } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import {
+  closeStep,
   filterTiles,
   openTileId,
+  type OpenOrigin,
   STAR_LEVELS,
   type FieldLabels,
   type TileItem,
@@ -44,6 +46,11 @@ function writeHash(id: string | null): void {
   window.dispatchEvent(new Event("vignette-hash"));
 }
 
+function leaveTile(origin: OpenOrigin): void {
+  if (closeStep(origin) === "back") window.history.back();
+  else writeHash(null);
+}
+
 function Stars({ count }: { count: number | null }) {
   const t = useTranslations("vignettes");
   if (count === null) return null;
@@ -66,11 +73,11 @@ function ItemList({ items }: { items: TileItem[] }) {
             <img src={item.icon} alt="" loading="lazy" decoding="async" className="size-8 flex-none object-contain" />
           )}
           {item.href ? (
-            <Link href={item.href} className="link">
+            <Link href={item.href} className="link min-w-0 [overflow-wrap:anywhere]">
               {item.name}
             </Link>
           ) : (
-            <span>{item.name}</span>
+            <span className="min-w-0 [overflow-wrap:anywhere]">{item.name}</span>
           )}
           {item.qty !== undefined && <span className="text-muted tabular-nums">×{item.qty}</span>}
         </li>
@@ -176,13 +183,13 @@ function TileDialog({
         if (event.target === event.currentTarget) closing.current();
       }}
       className={cn(
-        "sheet m-auto max-h-[min(88dvh,46rem)] w-[calc(100%-2rem)] max-w-lg flex-col overflow-hidden p-0 text-ink backdrop:bg-scrim/70 open:flex",
-        "max-sm:mb-0 max-sm:max-h-[88dvh] max-sm:w-full max-sm:max-w-none max-sm:rounded-b-none max-sm:border-b-0",
+        "sheet m-auto box-border max-h-[min(88dvh,46rem)] w-[calc(100%-2rem)] max-w-[min(32rem,calc(100vw-2rem))] min-w-0 flex-col overflow-hidden p-0 text-ink backdrop:bg-scrim/70 open:flex",
+        "max-sm:mb-0 max-sm:max-h-[88dvh] max-sm:w-full max-sm:max-w-full max-sm:rounded-b-none max-sm:border-b-0",
       )}
     >
       <div className="flex items-center justify-between gap-3 border-b-2 border-panel py-2 pr-2 pl-4 sm:pl-5">
         <div className="min-w-0">
-          <h2 id={`${id}title`} className="text-subhead break-words">
+          <h2 id={`${id}title`} className="text-subhead [overflow-wrap:anywhere] hyphens-auto">
             {tile.name}
           </h2>
           <Stars count={tile.stars} />
@@ -217,7 +224,15 @@ export function VignetteGrid({
   const openId = openTileId(hash, everyTile);
   const open = everyTile.find((tile) => tile.id === openId) ?? null;
   const wanted = stars === ALL ? null : Number(stars);
-  const close = useCallback(() => writeHash(null), []);
+  const origin = useRef<OpenOrigin>("direct");
+  useEffect(() => {
+    if (openId === null) origin.current = "direct";
+  }, [openId]);
+  const openTile = useCallback((id: string) => {
+    origin.current = "pushed";
+    writeHash(id);
+  }, []);
+  const close = useCallback(() => leaveTile(origin.current), []);
 
   return (
     <div className="flex flex-col gap-5">
@@ -241,15 +256,15 @@ export function VignetteGrid({
             </h2>
             <ul className="mt-2.5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
               {tiles.map((tile) => (
-                <li key={tile.id}>
+                <li key={tile.id} className="min-w-0">
                   <button
                     type="button"
                     aria-haspopup="dialog"
-                    onClick={() => writeHash(tile.id)}
+                    onClick={() => openTile(tile.id)}
                     className="panel flex h-full min-h-24 w-full cursor-pointer flex-col items-start justify-between gap-2 text-start transition-transform duration-150 hover:-translate-y-0.5"
                   >
-                    <span className="font-display text-base font-extrabold break-words text-ink">{tile.name}</span>
-                    <span className="flex w-full items-center justify-between gap-2 text-fine text-muted">
+                    <span className="max-w-full font-display text-base font-extrabold [overflow-wrap:anywhere] hyphens-auto text-ink">{tile.name}</span>
+                    <span className="flex w-full min-w-0 items-center justify-between gap-2 text-fine text-muted">
                       <Stars count={tile.stars} />
                       <span className="tabular-nums">{tile.size}</span>
                     </span>

@@ -165,3 +165,11 @@ describe("helpers", () => {
     expect(splitLines("a; b；c ;")).toEqual(["a", "b", "c"]);
   });
 });
+
+describe("closing a tile", () => {
+  it("goes back when this page pushed the entry and replaces when it was opened by a link", async () => {
+    const { closeStep } = await import("./vignettes");
+    expect(closeStep("pushed")).toBe("back");
+    expect(closeStep("direct")).toBe("replace");
+  });
+});

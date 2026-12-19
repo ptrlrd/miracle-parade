@@ -215,6 +215,12 @@ export function wantedKinds(table: DataTable): string[] {
   return [...kinds];
 }
 
+export type OpenOrigin = "pushed" | "direct";
+
+export function closeStep(origin: OpenOrigin): "back" | "replace" {
+  return origin === "pushed" ? "back" : "replace";
+}
+
 export function openTileId(hash: string, tiles: readonly { id: string }[]): string | null {
   const wanted = decodeHash(hash);
   return wanted && tiles.some((tile) => tile.id === wanted) ? wanted : null;
