@@ -1,6 +1,7 @@
 import type { DrawnName } from "@/app/components/icons/drawn";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { localize } from "@/lib/localize";
+import type { ShopListing } from "@/lib/shop-listing";
 import { fullIcon } from "@/lib/site";
 import type {
   Entity,
@@ -60,6 +61,7 @@ export interface CardContext {
   number: (value: number) => string;
   date: (month: number, day: number) => string;
   resolved: ReadonlyMap<string, Entity>;
+  listings?: readonly ShopListing[];
 }
 
 export const MAX_FACTS = 3;
@@ -152,6 +154,20 @@ function money(ctx: CardContext, value: number | null | undefined): string {
 function priceFact(ctx: CardContext, label: string, value: number | null | undefined): CardFact | null {
   const shown = money(ctx, value);
   return shown ? { label, value: shown } : null;
+}
+
+const SHOWN_LISTINGS = 2;
+
+function shopFact(ctx: CardContext): CardFact | null {
+  const lines = (ctx.listings ?? []).slice(0, SHOWN_LISTINGS).map((listing) => {
+    const line = ctx.t("detail.shopListing", {
+      price: ctx.number(listing.price),
+      currency: listing.currency,
+      shop: listing.shop,
+    });
+    return listing.temporary ? `${line} ${ctx.t("detail.shopListingLimited")}` : line;
+  });
+  return lines.length > 0 ? { label: ctx.t("detail.buyPrice"), value: shorten(lines.join(" · "), VALUE_ROOM) } : null;
 }
 
 const hh = (hour: number) => `${String(hour).padStart(2, "0")}:00`;
@@ -358,7 +374,7 @@ function factsFor(entity: Entity, ctx: CardContext): CardFact[] {
       case "furniture":
         return [
           extraFact(entity, SOURCE_LABELS, locale),
-          priceFact(ctx, t("detail.buyPrice"), entity.buyPrice?.value),
+          shopFact(ctx),
           entity.setTheme.value ? { label: t("detail.set"), value: entity.setTheme.value } : null,
           priceFact(ctx, t("detail.sellPrice"), entity.sellPrice.value),
         ];
@@ -370,7 +386,7 @@ function factsFor(entity: Entity, ctx: CardContext): CardFact[] {
       case "item":
         return [
           extraFact(entity, SOURCE_LABELS, locale),
-          priceFact(ctx, t("detail.buyPrice"), entity.buyPrice.value),
+          shopFact(ctx),
           priceFact(ctx, t("detail.sellPrice"), entity.sellPrice.value),
         ];
       case "recipe":

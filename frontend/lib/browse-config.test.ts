@@ -237,7 +237,13 @@ describe("islet list", () => {
 });
 
 describe("item list", () => {
-  const ctx: BrowseContext = { locale: "eng", t: (key) => key, get: () => undefined, all: [] };
+  const ctx: BrowseContext = {
+    locale: "eng",
+    t: (key) => key,
+    get: () => undefined,
+    all: [],
+    shopPrices: new Map([["item.spade", 450]]),
+  };
   const { config, items } = buildBrowseData(
     DIRECTORIES.items,
     [
@@ -268,10 +274,17 @@ describe("item list", () => {
     const spade = items.find((entry) => entry.slug === "spade");
     expect(spade?.fields.category).toEqual({ type: "tags", tags: ["itemCategory.tool"] });
     expect(spade?.fields.price).toEqual({ type: "text", text: "150", glyph: "price" });
-    expect(spade?.fields.buy).toEqual({ type: "text", text: "600", glyph: "price" });
+    expect(spade?.fields.buy).toEqual({ type: "text", text: "450", glyph: "price" });
     const crate = items.find((entry) => entry.slug === "crate");
     expect(crate?.fields.price).toEqual({ type: "none" });
     expect(crate?.fields.buy).toEqual({ type: "none" });
+  });
+
+  it("ignores the generic list price when no shop sells the item", () => {
+    const plan = items.find((entry) => entry.slug === "plan");
+    const listed = buildBrowseData(DIRECTORIES.items, [item("plan", "blueprint", 40, 900)], ctx).items[0];
+    expect(plan?.fields.buy).toEqual({ type: "none" });
+    expect(listed.fields.buy).toEqual({ type: "none" });
   });
 });
 
