@@ -13,7 +13,7 @@ export async function browseMetadata(segment: RouteSegment): Promise<Metadata> {
   const t = await getTranslations();
   return pageMetadata(`/${segment}`, {
     title: segment === "recipes" ? t("browse.metaTitles.recipes") : t(sectionTitleKey(segment)),
-    description: t(`browse.directories.${segment}.intro`),
+    description: segment === "gallery" ? t("browse.metaDescriptions.gallery") : t(`browse.directories.${segment}.intro`),
   });
 }
 
@@ -35,7 +35,7 @@ export async function BrowsePage({ segment, showcase, showcaseOnly = false }: Br
     "@id": url,
     url,
     name: `${t(sectionTitleKey(segment))} - ${GAME_NAME}`,
-    description: t(`browse.directories.${segment}.intro`),
+    description: segment === "gallery" ? t("browse.metaDescriptions.gallery") : t(`browse.directories.${segment}.intro`),
     isPartOf: { "@type": "WebSite", name: t("site.name"), url: absoluteUrl("/") },
     about: { "@type": "VideoGame", name: GAME_NAME, publisher: "HoYoverse" },
     mainEntity: {

@@ -989,7 +989,7 @@
       },
       "gallery": {
         "noun": "entries",
-        "intro": "Fauna, plants and food, laid out like the game's own collection book: aquatic creatures, land creatures, shore-dwellers, crops, flowers, wild plants, forageables and dishes. Entries are numbered in game order.",
+        "intro": "Fauna, Plants and Food, laid out like the game's own book. Aquatic Creatures are fish, Land Creatures are bugs, and Shore-Dwellers are the crabs, shrimp, shellfish and other animals you catch along the water. Entries are numbered in game order.",
         "searchPlaceholder": "Search Omnidex"
       },
       "furniture": {
@@ -1104,6 +1104,9 @@
     "showMore": "Show more ({count} left)",
     "metaTitles": {
       "recipes": "All Recipes and Ingredients"
+    },
+    "metaDescriptions": {
+      "gallery": "Every fish, bug, animal, crop, flower, forageable and cooked dish in Petit Planet, in the Omnidex's own game order, with seasons, locations and prices."
     },
     "andMore": "and {count} more",
     "searchWiki": "Search the whole wiki for “{q}”",
