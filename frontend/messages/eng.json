@@ -1816,6 +1816,30 @@
     "iosShareOther": "Tap <b>Share</b> <icon></icon> in your browser's address bar or menu",
     "link": "Add to home screen"
   },
+  "vignettes": {
+    "title": "Vignettes",
+    "pageTitle": "Vignettes: every setup, what it needs and where it goes",
+    "lead": "Vignettes are small outdoor scenes from the Vignette app: pick a spot on your planet that fits the setup area, place the listed items and follow the placement rules. Each one pays Footprints and raises your Decorating Skill, and a few attract a new creature. Open a tile to see what it needs.",
+    "guideLink": "Read the Vignettes guide",
+    "dataLink": "See the data table",
+    "pageLink": "Open the Vignette grid",
+    "unavailable": "The Vignette list is not available right now. Try again in a moment.",
+    "skillTitle": "Decorating Skill levels",
+    "level": "Level {level}",
+    "blueprints": "Blueprints",
+    "stars": "{count, plural, one {# star} other {# stars}}",
+    "starsShort": "{count, plural, one {# star} other {# stars}}",
+    "allStars": "All",
+    "filterStars": "Show by star rating",
+    "close": "Close",
+    "size": "Setup area",
+    "items": "Items",
+    "needs": "Also needs",
+    "rules": "Placement",
+    "neighbor": "Neighbor",
+    "attracts": "Attracts",
+    "reward": "Reward"
+  },
   "daily": {
     "pageTitle": "Daily tracker",
     "title": "Daily tracker",
@@ -1987,6 +2011,10 @@
       "arbor": {
         "title": "Luca Arbor planner",
         "body": "How much Luca to your next unlock, and every level on the way."
+      },
+      "vignettes": {
+        "title": "Vignettes",
+        "body": "Every Vignette setup in a grid: what it needs, the placement rule and the reward, plus the Decorating Skill levels."
       },
       "recipeFinder": {
         "title": "Recipe finder",
@@ -4482,6 +4510,7 @@
     "calls": "gacha, pulls, wishes, banners, pity, history",
     "arbor": "luca arbor, tree, levels, upgrade, growth",
     "greennote": "farming, farming skill, crops, plump, strange, dreamcrown, radiant crown, fertilizer, composter, pests, greenmarket, green note, farm",
+    "vignettes": "vignettes, scenes, decorating, decorating skill, setups, footprints, placement, inspo cards",
     "recipeFinder": "recipes, cooking, dishes, ingredients, what can I cook",
     "studio": "dress up, try on, 3d, wardrobe, clothes, outfit, fashion, outfit studio, my look",
     "planner": "home, layout, room, floor plan, furniture, decorate, design",

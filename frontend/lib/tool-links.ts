@@ -22,6 +22,7 @@ export const OTHER_TOOLS = [
   { href: "/tools/starsea-call-tracker", key: "calls", art: "wish" },
   { href: "/tools/luca-arbor-planner", key: "arbor", art: "tree" },
   { href: "/tools/recipe-finder", key: "recipeFinder", art: "pot" },
+  { href: "/vignettes", key: "vignettes", art: "cottage" },
   { href: "/tools/outfit-studio", key: "studio", art: "mannequin" },
   { href: "/tools/house-planner", key: "planner", art: "cottage" },
   { href: "/calendar", key: "calendar", art: "calendar" },
@@ -42,7 +43,7 @@ export const HERO_TOOLS = (["dailies", "catch", "gifts", "flowers"] as const).ma
 
 export const TOOL_GROUPS = [
   { key: "today", tools: ["calendar", "codes", "market"] },
-  { key: "reference", tools: ["finder", "recipeFinder", "data", "systems", "greennote"] },
+  { key: "reference", tools: ["finder", "recipeFinder", "vignettes", "data", "systems", "greennote"] },
   { key: "plan", tools: ["planner", "studio", "neighborPlanner", "arbor", "voyage", "crafting", "profit"] },
   { key: "collect", tools: ["catchRecords", "calls", "planet"] },
   { key: "community", tools: ["friends", "passport", "codeBoard", "tradeBoard", "questions", "blueprints", "discord"] },
