@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { UidImport } from "@/app/components/ui/UidImport";
 import { usePlayer } from "@/app/components/account/player-store";
 import { Button } from "@/app/components/ui";
-import { importOutcome, lookFromPreview } from "@/lib/enka-import";
+import { importOutcome, lookFromPreview } from "@/lib/uid-import";
 import { StudioDialog } from "./StudioDialog";
 import { useStudio } from "./studio-context";
 

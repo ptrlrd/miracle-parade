@@ -13,10 +13,11 @@ import {
   savedLookFromPreview,
   playerFromPreview,
   starCodeConflict,
+  starCodeShownServer,
   UID_PATTERN,
   previewIsEmpty,
-  type EnkaPreview,
-} from "./enka-import";
+  type UidPreview,
+} from "./uid-import";
 import { hasCharacter } from "./passport-photo";
 import { EMPTY_DRAFT, type MarketCatalog } from "./market-board";
 
@@ -45,7 +46,7 @@ const manifest = readManifest({
   },
 }) as CharacterManifest;
 
-function preview(change: Partial<EnkaPreview> = {}): EnkaPreview {
+function preview(change: Partial<UidPreview> = {}): UidPreview {
   return {
     uid: "700123456",
     server: "asia",
@@ -135,6 +136,15 @@ describe("starCodeConflict", () => {
     expect(starCodeConflict("", "asia")).toBeNull();
     expect(starCodeConflict("OLD-PLANET", "asia")).toBeNull();
     expect(starCodeConflict("USA-AB12CD34", null)).toBeNull();
+  });
+});
+
+describe("starCodeShownServer", () => {
+  it("shows the prefix the code really has while it is rejected", () => {
+    expect(starCodeShownServer("USA-1234567890", "asia")).toBe("america");
+    expect(starCodeShownServer("ASIA-1234567890", "asia")).toBe("asia");
+    expect(starCodeShownServer("", "asia")).toBe("asia");
+    expect(starCodeShownServer("OLD-PLANET", "asia")).toBe("asia");
   });
 });
 

@@ -6,7 +6,7 @@ import { MarketImportSheet } from "@/app/components/tools/MarketImportSheet";
 import { MarketPictureSheet } from "@/app/components/tools/MarketPictureSheet";
 import { useImportStatus } from "@/app/components/ui/UidImport";
 import type { GameServer } from "@/lib/daily-reset";
-import type { ImportOutcome } from "@/lib/enka-import";
+import type { ImportOutcome } from "@/lib/uid-import";
 import {
   planetStepError,
   type MarketCatalog,

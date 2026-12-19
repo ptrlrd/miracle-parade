@@ -88,8 +88,6 @@
     "characterTitle": "Karakterim",
     "player": {
       "title": "Oyundaki bilgilerin",
-      "lead": "Her alan isteğe bağlıdır ve buraya yazdıklarını yalnızca sen görebilirsin. Gezegenini Pazar'da listelediğinde veya arkadaş kartı eklediğinde sunucun ve Yıldız Kodun senin için doldurulur.",
-      "name": "Oyuncu adı",
       "uid": "UID",
       "uidHint": "Yalnızca rakam, 6 ila 12 hane.",
       "server": "Sunucu",
@@ -2870,7 +2868,6 @@
       "title": "Gezegenini listele",
       "open": "Gezegenini listele",
       "cropsTitle": "Organik Pazar fiyatları",
-      "cropsHint": "Organik Pazar'ının normal kalite için şu anda ödediği fiyatı yaz. Fiyatlar sunucu saatiyle 12:00 ve 20:00'de değişir.",
       "cropsSearch": "Mahsul ara",
       "whichGroup": "Pazarın hangi üçünü arıyor?",
       "required": "Zorunlu",
@@ -2888,7 +2885,6 @@
       "post": "Gezegenimi listele",
       "update": "İlanımı güncelle",
       "cancel": "Vazgeç",
-      "saved": "Gezegenin 24 saat boyunca panoda.",
       "deleted": "İlanın kaldırıldı.",
       "remembered": "Yıldız Kodun, sunucun ve ilanının düzenleme anahtarı bu cihazda kalır; böylece bir sonraki güncelleme hızlı olur.",
       "errors": {
@@ -2954,7 +2950,6 @@
     },
     "form": {
       "step": "Adım {step}/{total}",
-      "planet": "Gezegenin",
       "back": "Geri",
       "next": "İleri",
       "lower": "{name} fiyatını düşür",

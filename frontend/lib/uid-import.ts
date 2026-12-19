@@ -38,7 +38,7 @@ export interface ImportOutcome {
   undo?: () => void;
 }
 
-export interface EnkaPreview {
+export interface UidPreview {
   uid: string;
   server: string | null;
   name: string;
@@ -66,7 +66,11 @@ export function starCodeConflict(code: string, server: string | null): GameServe
   return own && isServer(server) && own !== server ? server : null;
 }
 
-export function foundFields(preview: EnkaPreview): ImportField[] {
+export function starCodeShownServer(code: string, server: string): string {
+  return (starCodeConflict(code, server) && starCodeServer(code)) || server;
+}
+
+export function foundFields(preview: UidPreview): ImportField[] {
   const found: ImportField[] = [];
   if (tidyText(preview.name)) found.push("name");
   if (tidyText(preview.planet)) found.push("planet");
@@ -78,7 +82,7 @@ export function foundFields(preview: EnkaPreview): ImportField[] {
 }
 
 export function importOutcome(
-  preview: EnkaPreview,
+  preview: UidPreview,
   uses: readonly ImportField[],
   extra: {
     left: number;
@@ -97,7 +101,7 @@ export function importOutcome(
   };
 }
 
-export function friendsFromPreview(preview: EnkaPreview): string[] {
+export function friendsFromPreview(preview: UidPreview): string[] {
   return preview.neighbors.slice(0, NEIGHBORS_MAX);
 }
 
@@ -110,7 +114,7 @@ export function importProblem(status: number | null): ImportProblem {
   return "unavailable";
 }
 
-export function previewIsEmpty(preview: EnkaPreview): boolean {
+export function previewIsEmpty(preview: UidPreview): boolean {
   return (
     !preview.name &&
     !preview.planet &&
@@ -122,13 +126,13 @@ export function previewIsEmpty(preview: EnkaPreview): boolean {
   );
 }
 
-export function planetFromPreview(preview: EnkaPreview, current: string, max: number): string {
+export function planetFromPreview(preview: UidPreview, current: string, max: number): string {
   return tidyText(preview.planet).slice(0, max) || current;
 }
 
 export function playerFromPreview(
   draft: Record<keyof PlayerProfile, string>,
-  preview: EnkaPreview,
+  preview: UidPreview,
 ): Record<keyof PlayerProfile, string> {
   const server: GameServer | "" = isServer(preview.server) ? preview.server : "";
   const name = tidyText(preview.name).slice(0, PLAYER_NAME_MAX);
@@ -143,7 +147,7 @@ export function playerFromPreview(
 
 export function marketFromPreview(
   draft: MarketDraft,
-  preview: EnkaPreview,
+  preview: UidPreview,
   catalog: MarketCatalog,
 ): { draft: MarketDraft; left: number; leftBy: LeftBy; planet: string; codeServer: GameServer | null } {
   const prices = { ...draft.prices };
@@ -190,7 +194,7 @@ export function marketFromPreview(
 
 export function lookFromPreview(
   manifest: CharacterManifest,
-  preview: EnkaPreview,
+  preview: UidPreview,
 ): { look: Look; worn: number; left: number; overlap: number } | null {
   const known = preview.look.pieces.filter((id) => String(id) in manifest.pieces);
   if (known.length === 0) return null;
@@ -218,7 +222,7 @@ export interface SavedLook {
 
 export function savedLookFromPreview(
   manifest: CharacterManifest,
-  preview: EnkaPreview,
+  preview: UidPreview,
   current: Look | null,
 ): SavedLook | null {
   const found = lookFromPreview(manifest, preview);

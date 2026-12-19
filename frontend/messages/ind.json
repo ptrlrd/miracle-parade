@@ -88,8 +88,6 @@
     "characterTitle": "Karakterku",
     "player": {
       "title": "Tentang kamu di dalam game",
-      "lead": "Semua kolom opsional, dan hanya kamu yang bisa melihat isinya. Server dan Star Code-mu akan terisi otomatis saat kamu mendaftarkan planet di Pasar atau menambahkan kartu teman.",
-      "name": "Nama pemain",
       "uid": "UID",
       "uidHint": "Hanya angka, 6 sampai 12 digit.",
       "server": "Server",
@@ -2870,7 +2868,6 @@
       "title": "Daftarkan planetmu",
       "open": "Daftarkan planetmu",
       "cropsTitle": "Harga Greenmarket",
-      "cropsHint": "Ketik harga yang dibayar Greenmarket-mu saat ini untuk tingkat biasa. Harga berubah pukul 12:00 dan 20:00 waktu server.",
       "cropsSearch": "Cari tanaman panen",
       "whichGroup": "Tiga tanaman mana yang dicari pasarmu?",
       "required": "Wajib",
@@ -2888,7 +2885,6 @@
       "post": "Daftarkan planetku",
       "update": "Perbarui postinganku",
       "cancel": "Batal",
-      "saved": "Planetmu tampil di papan selama 24 jam.",
       "deleted": "Postinganmu sudah dihapus.",
       "remembered": "Star Code, server, dan kunci edit postinganmu disimpan di perangkat ini agar pembaruan berikutnya cepat.",
       "errors": {
@@ -2954,7 +2950,6 @@
     },
     "form": {
       "step": "Langkah {step} dari {total}",
-      "planet": "Planetmu",
       "back": "Kembali",
       "next": "Lanjut",
       "lower": "Turunkan harga {name}",

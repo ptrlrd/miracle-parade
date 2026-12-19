@@ -88,8 +88,6 @@
     "characterTitle": "Il mio personaggio",
     "player": {
       "title": "Su di te nel gioco",
-      "lead": "Ogni campo è facoltativo e solo tu puoi vedere ciò che inserisci qui. Il tuo server e il tuo Codice stellare vengono compilati per te quando inserisci il tuo pianeta nel Mercato o aggiungi una scheda amico.",
-      "name": "Nome giocatore",
       "uid": "UID",
       "uidHint": "Solo cifre, da 6 a 12.",
       "server": "Server",
@@ -2870,7 +2868,6 @@
       "title": "Inserisci il tuo pianeta",
       "open": "Inserisci il tuo pianeta",
       "cropsTitle": "Prezzi del Mercato giornaliero",
-      "cropsHint": "Scrivi quanto paga in questo momento il tuo Mercato giornaliero per la qualità normale. I prezzi cambiano alle 12:00 e alle 20:00, ora del server.",
       "cropsSearch": "Cerca colture",
       "whichGroup": "Quali tre cerca il tuo mercato?",
       "required": "Obbligatorio",
@@ -2888,7 +2885,6 @@
       "post": "Inserisci il mio pianeta",
       "update": "Aggiorna il mio annuncio",
       "cancel": "Annulla",
-      "saved": "Il tuo pianeta resta in bacheca per 24 ore.",
       "deleted": "Il tuo annuncio è stato rimosso.",
       "remembered": "Il tuo Codice stellare, il server e una chiave di modifica del tuo annuncio restano su questo dispositivo, così il prossimo aggiornamento è veloce.",
       "errors": {
@@ -2954,7 +2950,6 @@
     },
     "form": {
       "step": "Passo {step} di {total}",
-      "planet": "Il tuo pianeta",
       "back": "Indietro",
       "next": "Avanti",
       "lower": "Abbassa il prezzo di {name}",

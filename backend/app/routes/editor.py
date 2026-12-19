@@ -16,7 +16,7 @@ from app.deps import (
     write_limiter,
 )
 from app.routes.auth import PLANET_NAME_MAX, CharacterIn, PlayerIn
-from app.services import collections, editing, enka, insights, notify, players, stats
+from app.services import collections, editing, insights, notify, players, stats, uid_import
 from app.services.editing import Actor, Invalid
 
 router = APIRouter(prefix="/api/editor", tags=["editor"])
@@ -229,15 +229,15 @@ def save_discord_look(
     db: Session = Depends(get_session),
 ) -> dict[str, Any]:
     players.require_profile_bot(actor)
-    if not enka.enabled():
-        raise enka.EnkaOff("Importing from a UID is switched off.")
-    user = enka.account_for_discord(db, discord_id)
-    write_limiter.check(f"enka-look-key:{actor.user_id}", enka.KEY_LOOKUPS_PER_MINUTE)
-    write_limiter.check(f"enka-look:{discord_id}", enka.LOOKUPS_PER_MINUTE)
+    if not uid_import.enabled():
+        raise uid_import.UidImportOff("Importing from a UID is switched off.")
+    user = uid_import.account_for_discord(db, discord_id)
+    write_limiter.check(f"uid-look-key:{actor.user_id}", uid_import.KEY_LOOKUPS_PER_MINUTE)
+    write_limiter.check(f"uid-look:{discord_id}", uid_import.LOOKUPS_PER_MINUTE)
     write_limiter.check(
-        f"enka-look-hour:{discord_id}", enka.LOOKUPS_PER_HOUR, window=enka.HOUR_SECONDS
+        f"uid-look-hour:{discord_id}", uid_import.LOOKUPS_PER_HOUR, window=uid_import.HOUR_SECONDS
     )
-    answer = enka.look_for_uid(db, body.uid, user)
+    answer = uid_import.look_for_uid(db, body.uid, user)
     look = answer.pop("look")
     if look is None:
         db.rollback()

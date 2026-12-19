@@ -22,7 +22,7 @@ import {
   type OwnBlueprint,
 } from "@/lib/blueprints";
 import type { Look } from "@/lib/character";
-import type { EnkaPreview } from "@/lib/enka-import";
+import type { UidPreview } from "@/lib/uid-import";
 import type { FriendCardFields } from "@/lib/friend-card";
 import type { PostFields, PostKind } from "@/lib/code-post";
 import type { MarketDashboard } from "@/lib/market-admin";
@@ -888,8 +888,8 @@ export const editorApi = {
       "/api/editor/blueprints/scan",
       { data, locale, kind },
     ),
-  importStatus: () => call<{ available: boolean }>("GET", "/api/editor/enka/status"),
-  importPlayer: (uid: string) => call<EnkaPreview>("POST", "/api/editor/enka/preview", { uid }),
+  importStatus: () => call<{ available: boolean }>("GET", "/api/editor/uid-import/status"),
+  importPlayer: (uid: string) => call<UidPreview>("POST", "/api/editor/uid-import/preview", { uid }),
   scanLook: (pictures: string[], locale: string, signal?: AbortSignal) =>
     call<LookScan>("POST", "/api/editor/studio/scan", { pictures, locale }, {}, signal),
   scanOutcome: (id: string, outcome: "applied" | "dismissed", changed: number) =>

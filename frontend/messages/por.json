@@ -88,8 +88,6 @@
     "characterTitle": "Meu personagem",
     "player": {
       "title": "Sobre você no jogo",
-      "lead": "Todos os campos são opcionais, e só você vê o que preencher aqui. Seu servidor e seu Código Estelar são preenchidos para você ao anunciar seu planeta no Mercado ou adicionar um cartão de amigo.",
-      "name": "Nome do jogador",
       "uid": "UID",
       "uidHint": "Apenas dígitos, de 6 a 12.",
       "server": "Servidor",
@@ -2870,7 +2868,6 @@
       "title": "Anuncie seu planeta",
       "open": "Anuncie seu planeta",
       "cropsTitle": "Preços da Feira Verde",
-      "cropsHint": "Digite quanto sua Feira Verde paga agora pela qualidade normal. Os preços mudam às 12:00 e às 20:00, no horário do servidor.",
       "cropsSearch": "Buscar plantações",
       "whichGroup": "Quais três a sua feira procura?",
       "required": "Obrigatório",
@@ -2888,7 +2885,6 @@
       "post": "Anunciar meu planeta",
       "update": "Atualizar meu anúncio",
       "cancel": "Cancelar",
-      "saved": "Seu planeta fica no mural por 24 horas.",
       "deleted": "Seu anúncio foi removido.",
       "remembered": "Seu Código Estelar, seu servidor e uma chave de edição do seu anúncio ficam neste dispositivo, para que a próxima atualização seja rápida.",
       "errors": {
@@ -2954,7 +2950,6 @@
     },
     "form": {
       "step": "Passo {step} de {total}",
-      "planet": "Seu planeta",
       "back": "Voltar",
       "next": "Avançar",
       "lower": "Baixar o preço de {name}",

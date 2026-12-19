@@ -14,7 +14,6 @@ from app.routes import (
     blueprints,
     codes,
     editor,
-    enka,
     feedback,
     friends,
     market,
@@ -26,6 +25,7 @@ from app.routes import (
     studio_cards,
     studio_scan,
     trades,
+    uid_import,
 )
 from app.services.editing import ServiceError
 
@@ -153,7 +153,7 @@ def create_app() -> FastAPI:
     app.include_router(posts.router, include_in_schema=False)
     app.include_router(blueprint_social.router, include_in_schema=False)
     app.include_router(studio_scan.router, include_in_schema=False)
-    app.include_router(enka.router, include_in_schema=False)
+    app.include_router(uid_import.router, include_in_schema=False)
     app.include_router(blueprints.router, include_in_schema=False)
     app.include_router(records.router, include_in_schema=False)
     app.include_router(trades.router, include_in_schema=False)
