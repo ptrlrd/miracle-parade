@@ -56,10 +56,10 @@ export function starCodeSize(code: string, width: number, largest: number, small
 const PRICE_DIGIT = 0.55;
 const ROW_SAFETY = 8;
 
-export function priceRowSizes(height: number, nameCap: number, priceCap: number) {
+export function priceRowSizes(height: number, nameCap: number, priceCap: number, scale = 1) {
   return {
-    name: Math.min(Math.round(height * 0.47), nameCap),
-    price: Math.min(Math.round(height * 0.62), priceCap),
+    name: Math.min(Math.round(height * 0.47 * scale), nameCap),
+    price: Math.min(Math.round(height * 0.62 * scale), priceCap),
   };
 }
 
@@ -348,11 +348,13 @@ function PriceRow({
   priceCap,
   rowWidth,
   chromeCap,
+  typeScale,
   c,
 }: {
   crop: MarketCardModel["crops"][number];
   rowWidth: number;
   chromeCap: number;
+  typeScale: number;
   height: number;
   picture: string | undefined;
   dough: string | undefined;
@@ -363,7 +365,7 @@ function PriceRow({
   const base = chromeHeight(height, chromeCap);
   const chip = base - 10;
   const coin = Math.round(base * 0.5);
-  const sizes = priceRowSizes(height, nameCap, priceCap);
+  const sizes = priceRowSizes(height, nameCap, priceCap, typeScale);
   const name = priceNameLayout(crop.name, priceNameRoom(rowWidth, height, crop.price, sizes.price, chromeCap), sizes.name, height);
   return (
     <div
@@ -451,11 +453,13 @@ function Prices({
   priceCap,
   width,
   chromeCap = 72,
+  typeScale = 1,
   c,
 }: {
   model: MarketCardModel;
   width: number;
   chromeCap?: number;
+  typeScale?: number;
   pictures: Map<string, string>;
   heading: number;
   noteSize: number;
@@ -490,6 +494,7 @@ function Prices({
               nameCap={nameCap}
               priceCap={priceCap}
               chromeCap={chromeCap}
+              typeScale={typeScale}
               rowWidth={Math.floor((width - rowGap * (columns - 1)) / columns)}
               c={c}
             />
@@ -811,8 +816,8 @@ function TallCard({ model, logo, pictures, theme }: CardProps) {
   const hasFriends = model.friends.length > 0;
   const hasPrices = model.crops.length > 0;
   const lines = Math.max(1, model.crops.length);
-  const friendsBlock = hasFriends ? 44 + 10 + 196 + 24 : 0;
-  const rowsHeight = 1242 - 127 - 462 - 52 - 58 - friendsBlock - (hasFriends ? 28 : 0);
+  const friendsBlock = hasFriends ? 44 + 10 + 140 + 24 : 0;
+  const rowsHeight = 1242 - 127 - 462 - 52 - 58 - friendsBlock - (hasFriends ? 20 : 0);
   const gap = hasFriends ? 12 : 18;
   const rowHeight = Math.min(128, Math.floor((rowsHeight - gap * (lines - 1)) / lines));
   return (
@@ -849,13 +854,14 @@ function TallCard({ model, logo, pictures, theme }: CardProps) {
           columns={1}
           width={972}
           chromeCap={96}
+          typeScale={1.2}
           nameCap={48}
           priceCap={64}
         />
       ) : null}
       <div style={{ display: "flex", flexGrow: 1 }} />
       {hasFriends ? (
-        <Friends c={c} model={model} pictures={pictures} heading={40} tile={196} portrait={112} nameSize={30} gap={16} />
+        <Friends c={c} model={model} pictures={pictures} heading={40} tile={140} portrait={78} nameSize={28} gap={16} />
       ) : null}
       {hasPrices ? null : <div style={{ display: "flex", flexGrow: 1 }} />}
       <Domain model={model} size={30} right={52} bottom={24} c={c} />

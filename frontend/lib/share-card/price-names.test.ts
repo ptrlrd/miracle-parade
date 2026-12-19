@@ -101,4 +101,11 @@ describe("price row names", () => {
     expect(layout.lines).toBeGreaterThan(1);
     expect(layout.size).toBeGreaterThanOrEqual(15);
   });
+
+  it("sets the tall card's four-crop rows at least as large as the wide card's", () => {
+    const wide = priceRowSizes(72, 31, 44);
+    const tall = priceRowSizes(67, 48, 64, 1.2);
+    expect(tall.name).toBeGreaterThanOrEqual(wide.name);
+    expect(tall.price).toBeGreaterThanOrEqual(wide.price);
+  });
 });
