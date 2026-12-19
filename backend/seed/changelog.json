@@ -6,6 +6,13 @@
       {
         "date": "2026-12-18",
         "title": {
+          "eng": "Vignette tiles now carry their game number, the Omnidex sorts forage by the game's own tabs, Farming Skill levels link their seeds and fertilizer, and the Starry Surprise tab shows in the shop lists"
+        },
+        "href": "/vignettes"
+      },
+      {
+        "date": "2026-12-18",
+        "title": {
           "eng": "The Omnidex now follows the game's collection book: Fauna, Plants and Food with their tabs, in game order, numbered, with a grouped view"
         },
         "href": "/gallery"

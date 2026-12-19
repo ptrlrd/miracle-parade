@@ -294,7 +294,11 @@ def test_a_slot_naming_one_ingredient_lists_that_entry(anon, db, seeded):
                         "taste": ["sweet", "savory"],
                     },
                 ),
-                entity("forage.avocado", "Avocado", {"sellPrice": 30, "shopPrice": 90}),
+                entity(
+                    "forage.avocado",
+                    "Avocado",
+                    {"sellPrice": 30, "shopPrice": 90, "subCategory": "forageables"},
+                ),
                 entity(
                     "furniture.avocado",
                     "Avocado",
@@ -315,6 +319,7 @@ def test_a_slot_naming_one_ingredient_lists_that_entry(anon, db, seeded):
     assert graded["expandable"] is False
     assert page["taste"] == ["sweet", "savory"]
     assert anon.get("/v1/forage/avocado").json()["shopPrice"] == 90
+    assert anon.get("/v1/forage/avocado").json()["subCategory"] == "forageables"
     assert anon.get("/v1/furniture/avocado").json()["subCategory"] == "Potted Plants"
     assert anon.get("/v1/critter/pond-skater").json()["habitat"] == "Lowlake"
     assert "habitat" not in anon.get("/v1/critter/starlit-koi").json()

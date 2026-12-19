@@ -75,6 +75,7 @@ TASTES = ("sweet", "savory")
 GALAXIES = ("hexia", "taffeh")
 NEIGHBOR_ROLES = ("neighbor", "npc")
 CRITTER_CATEGORIES = ("fish", "bug", "critter")
+FORAGE_SUB_CATEGORIES = ("flowers", "wild", "forageables", "materials")
 FURNITURE_CATEGORIES = (
     "basic",
     "functional",
@@ -379,6 +380,7 @@ KIND_FIELDS: dict[str, dict[str, FieldSpec]] = {
         "seasons": plain(seasons),
         "sellPrice": fact(integer()),
         "shopPrice": plain(integer()),
+        "subCategory": plain(one_of(*FORAGE_SUB_CATEGORIES)),
         **INGREDIENT_FIELDS,
     },
     "furniture": {
