@@ -20,6 +20,13 @@
       {
         "date": "2026-12-18",
         "title": {
+          "eng": "Starsea Voyage zone maps are easier to tap on phones: crowded islets no longer cover each other, and two islets almost on top of each other open a short chooser"
+        },
+        "href": "/tools/starsea-voyage"
+      },
+      {
+        "date": "2026-12-18",
+        "title": {
           "eng": "Search by item ID or collection number: type 60377 or #71 in search, and entry pages now show both"
         },
         "href": "/changelog"
