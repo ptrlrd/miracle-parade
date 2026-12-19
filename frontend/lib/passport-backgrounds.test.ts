@@ -83,6 +83,16 @@ describe("photo background registry", () => {
     }
   });
 
+  it("paints nothing for an empty or negative size", () => {
+    for (const entry of PHOTO_BACKGROUNDS) {
+      for (const [width, height] of [[0, 100], [-5, 100], [100, 0], [Number.NaN, 100]]) {
+        const { context, calls } = mockContext();
+        expect(() => paintBackground(entry.id, context, width, height)).not.toThrow();
+        expect(calls.filter((call) => call.startsWith("fill"))).toEqual([]);
+      }
+    }
+  });
+
   it("draws stars from a fixed seed", () => {
     const run = (seed: number) => {
       const next = seeded(seed);

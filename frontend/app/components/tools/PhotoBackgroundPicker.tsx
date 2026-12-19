@@ -18,7 +18,7 @@ export function PhotoBackgroundPicker({
       <p aria-hidden className="text-fine font-bold text-muted">
         {t("backgrounds")}
       </p>
-      <div className="grid grid-cols-4 items-stretch gap-x-1 gap-y-1">
+      <div className="grid grid-cols-[repeat(4,minmax(0,1fr))] items-stretch gap-x-1 gap-y-1">
         {PHOTO_BACKGROUNDS.map((entry) => {
           const active = entry.id === value;
           const name = t(`background.${entry.id}`);
@@ -39,7 +39,7 @@ export function PhotoBackgroundPicker({
                   active ? "border-action ring-2 ring-action" : "border-line",
                 )}
               />
-              <span className={cn("w-full text-center text-fine leading-tight text-balance wrap-anywhere", active ? "font-extrabold" : "font-bold text-muted")}>
+              <span className={cn("line-clamp-2 w-full min-w-0 text-center text-micro leading-tight text-balance break-words hyphens-auto md:text-fine", active ? "font-extrabold" : "font-bold text-muted")}>
                 {name}
               </span>
             </button>

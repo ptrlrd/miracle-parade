@@ -295,15 +295,22 @@ function paper(context: CanvasRenderingContext2D, width: number, height: number)
   floor(context, width, height);
 }
 
+function sized(paint: Painter): Painter {
+  return (context, width, height) => {
+    if (!(width > 0) || !(height > 0)) return;
+    paint(context, width, height);
+  };
+}
+
 export const PHOTO_BACKGROUNDS: readonly PhotoBackground[] = [
-  { id: "sky", paint: sky },
-  { id: "dawn", paint: dawn },
-  { id: "sunset", paint: sunset },
-  { id: "night", paint: night },
-  { id: "starsea", paint: starsea },
-  { id: "meadow", paint: meadow },
-  { id: "snowfall", paint: snowfall },
-  { id: "paper", paint: paper },
+  { id: "sky", paint: sized(sky) },
+  { id: "dawn", paint: sized(dawn) },
+  { id: "sunset", paint: sized(sunset) },
+  { id: "night", paint: sized(night) },
+  { id: "starsea", paint: sized(starsea) },
+  { id: "meadow", paint: sized(meadow) },
+  { id: "snowfall", paint: sized(snowfall) },
+  { id: "paper", paint: sized(paper) },
 ];
 
 export function isBackgroundId(value: unknown): value is PhotoBackgroundId {
