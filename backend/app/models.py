@@ -419,6 +419,32 @@ class MarketListing(Base):
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 
+class AnonymousPassport(Base):
+    __tablename__ = "anonymous_passports"
+    __table_args__ = (Index("ix_anonymous_passports_expires", "expires_at"),)
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=_uuid)
+    token_hash: Mapped[str] = mapped_column(Text, unique=True)
+    public_token: Mapped[str] = mapped_column(Text, unique=True)
+    name: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    planet_name: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    server: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    star_code: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    uid: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    show_uid: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"))
+    neighbor: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    friends: Mapped[list[str]] = mapped_column(
+        ARRAY(Text), default=list, server_default=text("'{}'")
+    )
+    shape: Mapped[str] = mapped_column(Text, default="wide", server_default=text("'wide'"))
+    theme: Mapped[str] = mapped_column(Text, default="classic", server_default=text("'classic'"))
+    photo: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    recipe: Mapped[dict[str, Any] | None] = mapped_column(JSONB, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    saved_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
 class MarketObservation(Base):
     __tablename__ = "market_history"
     __table_args__ = (

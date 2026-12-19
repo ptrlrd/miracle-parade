@@ -31,6 +31,8 @@ class Settings(BaseSettings):
     ask_cooldown: int = 5
 
     uid_import_enabled: bool = False
+    uid_import_anonymous_enabled: bool = True
+    anonymous_passport_photos: bool = True
     uid_import_url: str = "https://enka.network/api/pp/uid/"
     uid_import_user_agent: str = "MiracleParade/1.0 (+https://miracleparade.com)"
     uid_import_timeout: float = 6.0

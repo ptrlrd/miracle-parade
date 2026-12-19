@@ -3781,21 +3781,14 @@
     "sampleAlt": "Un exemple de passeport pour un joueur imaginaire, Moonbeam",
     "sampleNote": "Un exemple inventé.",
     "action": {
-      "signIn": "Connecte-toi pour créer ton passeport",
       "make": "Créer mon passeport",
       "edit": "Modifier mon passeport",
-      "makeHint": "Ajoute ton nom et ton code stellaire, et il est prêt à partager.",
       "editHint": "Change tes informations, ta photo ou la forme, ou copie l'image et le lien."
     },
     "stepsTitle": "Comment ça marche",
     "steps": {
-      "signIn": {
-        "title": "Connecte-toi avec Discord",
-        "body": "Un clic, sans nouveau mot de passe. Ton compte garde ton passeport."
-      },
       "details": {
-        "title": "Ajoute tes informations",
-        "body": "Saisis ton nom en jeu et ton code stellaire. Habille ton personnage dans <look>My Look</look> si tu veux ton propre portrait."
+        "title": "Ajoute tes informations"
       },
       "share": {
         "title": "Partage-le",
@@ -3809,16 +3802,13 @@
         "a": "Ton nom en jeu, ton code stellaire, jusqu'à trois meilleurs amis et un portrait. Si tu publies des prix sur le Marché, ils s'affichent aussi."
       },
       "uid": {
-        "q": "Mon UID est-il affiché ?",
-        "a": "Non. Il reste hors de la carte tant que tu n'actives pas « Afficher mon UID sur mon passeport » dans la section passeport de ton compte."
+        "q": "Mon UID est-il affiché ?"
       },
       "shape": {
-        "q": "Puis-je changer la forme ?",
-        "a": "Oui. Choisis large ou haute dans la section passeport de ton compte. Discord et les liens partagés utilisent cette forme."
+        "q": "Puis-je changer la forme ?"
       },
       "remove": {
-        "q": "Comment retirer mes informations ?",
-        "a": "Efface-les dans les détails de joueur de ton compte et retire la photo dans la section passeport. La carte n'affiche que ce que tu as saisi."
+        "q": "Comment retirer mes informations ?"
       }
     }
   }

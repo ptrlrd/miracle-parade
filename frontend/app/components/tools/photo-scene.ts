@@ -7,13 +7,16 @@ import { editorApi } from "@/lib/editor-api";
 import { hasCharacter } from "@/lib/passport-photo";
 import { profileLook } from "@/lib/profile-look";
 
-export function usePhotoLook(manifest: CharacterManifest | null): { look: Look | null; starterOutfit: boolean } {
+export function usePhotoLook(
+  manifest: CharacterManifest | null,
+  skip = false,
+): { look: Look | null; starterOutfit: boolean } {
   const saved = useCharacter();
   const own = hasCharacter(saved);
   const [wearing, setWearing] = useState<string[] | null>(null);
 
   useEffect(() => {
-    if (own) return;
+    if (own || skip) return;
     let current = true;
     editorApi
       .blueprintSocial()
@@ -22,7 +25,7 @@ export function usePhotoLook(manifest: CharacterManifest | null): { look: Look |
     return () => {
       current = false;
     };
-  }, [own]);
+  }, [own, skip]);
 
   const look = useMemo(() => {
     if (!manifest) return null;

@@ -22,10 +22,11 @@ from app.deps import (
     require_writer_request,
     write_limiter,
 )
+from app.routes.auth import PlayerIn
 from app.serialize import only_locales
-from app.services import market, market_scan, notify, uploads
+from app.services import anonymous_passport, market, market_scan, notify, uploads
 from app.services.blueprint_scan import ScanUnavailable
-from app.services.editing import Actor, Forbidden, Invalid
+from app.services.editing import Actor, Forbidden, Invalid, NotFound
 
 router = APIRouter(prefix="/api/editor/market", tags=["market"])
 
@@ -83,6 +84,23 @@ class PassportIn(StrictModel):
         if self.show_uid is None and self.shape is None and self.theme is None:
             raise ValueError("Send showUid, shape or theme.")
         return self
+
+
+class AnonymousPassportIn(StrictModel):
+    player: PlayerIn
+    planet_name: str = Field("", alias="planetName", max_length=40)
+    friends: list[str] = Field(default_factory=list, max_length=3)
+    show_uid: bool = Field(False, alias="showUid")
+    shape: Literal["wide", "tall"] = "wide"
+    theme: Literal["classic", "sunset", "night", "starsea", "paper"] = "classic"
+
+
+class AnonymousPhotoIn(StrictModel):
+    data: str = Field(max_length=PHOTO_CHARS)
+
+
+class ClaimIn(StrictModel):
+    overwrite: bool = False
 
 
 class RecipeViewIn(StrictModel):
@@ -277,7 +295,8 @@ def save(
             market.ANONYMOUS_NEW_PER_DAY,
             window=market.DAY_SECONDS,
         )
-        issued, owner = market.new_token_owner()
+        if owner is None or not anonymous_passport.exists(db, owner.token_hash or ""):
+            issued, owner = market.new_token_owner()
     linked = (
         market.linked_account(db, body.owner_ref) if owner.ref_hash and body.owner_ref else None
     )
@@ -389,9 +408,10 @@ def linked_passport(
 
 @router.get(
     "/passports/{token}/card",
-    description="What the passport image of one account shows: the identity from their player "
-    "profile, the photo or closest neighbors, and, when they have a live listing, its prices. "
-    "The token is opaque and unguessable. Unknown tokens answer 404.",
+    description="What the passport image of one account, or of one passport made without an "
+    "account, shows: the identity, the photo or closest neighbors, and, when there is a live "
+    "listing, its prices. The token is opaque and unguessable. Unknown or expired tokens "
+    "answer 404.",
 )
 def passport_card(
     request: Request,
@@ -399,7 +419,187 @@ def passport_card(
     db: Session = Depends(get_session),
 ) -> dict[str, Any]:
     _limit_reads(request)
-    return market.passport_card_payload(db, token)
+    try:
+        return market.passport_card_payload(db, token)
+    except NotFound:
+        return market.anonymous_card_payload(db, token)
+
+
+def _anonymous_key(request: Request) -> str | None:
+    owner = _token(request)
+    return owner.token_hash if owner else None
+
+
+def _limit_anonymous_passports(request: Request) -> str:
+    require_same_site_json(request)
+    caller = _caller(request)
+    write_limiter.check(f"anon-passport:{caller}", anonymous_passport.SAVES_PER_MINUTE)
+    write_limiter.check(
+        f"anon-passport-day:{caller}",
+        anonymous_passport.SAVES_PER_DAY,
+        window=market.DAY_SECONDS,
+    )
+    return caller
+
+
+@router.get(
+    "/anonymous-passport",
+    description="The passport made on this device without an account, found by the device key "
+    "sent in the x-market-token header: the details, the public passport token that addresses "
+    "its image, the picture if there is one and when it expires. `passport` is null when there "
+    "is none or it expired.",
+)
+def anonymous_passport_state(
+    request: Request, db: Session = Depends(get_session)
+) -> dict[str, Any]:
+    _limit_reads(request)
+    key = _anonymous_key(request)
+    row = anonymous_passport.live(db, key) if key else None
+    return {"passport": anonymous_passport.state(db, row) if row else None}
+
+
+@router.post(
+    "/anonymous-passport",
+    description="Make or update the passport of a visitor who is not signed in. The passport "
+    "belongs to the device key in the x-market-token header; with no key a new one is issued "
+    "and returned as `token`, to be kept on the device. The details are checked exactly as "
+    "for a member (in-game name, Star Code, UID, server, favorite neighbor and up to three best "
+    "friends from the public neighbors). A passport expires 30 days after it was last saved.",
+)
+def anonymous_passport_save(
+    body: AnonymousPassportIn,
+    request: Request,
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    caller = _limit_anonymous_passports(request)
+    owner = _token(request)
+    current = anonymous_passport.find(db, owner.token_hash) if owner and owner.token_hash else None
+    details = anonymous_passport.check_details(
+        db,
+        player=body.player.model_dump(by_alias=True),
+        planet_name=body.planet_name,
+        friends=body.friends,
+        show_uid=body.show_uid,
+        shape=body.shape,
+        theme=body.theme,
+        stored=current,
+    )
+    issued: str | None = None
+    if owner is None or current is None:
+        write_limiter.check(
+            f"anon-passport-new:{caller}",
+            anonymous_passport.NEW_PER_DAY,
+            window=market.DAY_SECONDS,
+        )
+    if owner is None:
+        issued, owner = market.new_token_owner()
+    if owner.token_hash is None:
+        raise Invalid("The device key is missing.")
+    row, _ = anonymous_passport.store(db, owner.token_hash, details)
+    return {"passport": anonymous_passport.state(db, row), "token": issued}
+
+
+@router.post(
+    "/anonymous-passport/photo",
+    description="Set the picture of a passport made without an account: the 3D character in "
+    "the fixed default pose, framing and background, drawn by the site after a UID import. "
+    "Send `data` (base64 or an image data URL) of a PNG, JPEG or WebP portrait with a 5 to 7 "
+    "shape; it is re-encoded as JPEG without metadata. One picture per passport; a new one "
+    "replaces the old, and it is deleted with the passport. Answers 503 when pictures for "
+    "passports without an account are switched off.",
+)
+def anonymous_passport_photo(
+    body: AnonymousPhotoIn,
+    request: Request,
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    caller = _limit_anonymous_passports(request)
+    key = _anonymous_key(request)
+    row = anonymous_passport.live(db, key) if key else None
+    if row is None:
+        raise anonymous_passport.missing()
+    write_limiter.check(
+        f"anon-photo-hour:{caller}",
+        anonymous_passport.PHOTOS_PER_HOUR,
+        window=market.HOUR_SECONDS,
+    )
+    write_limiter.check(
+        f"anon-photo-day:{caller}", anonymous_passport.PHOTOS_PER_DAY, window=market.DAY_SECONDS
+    )
+    write_limiter.check(
+        f"anon-photo-key:{row.token_hash}",
+        anonymous_passport.PHOTOS_PER_HOUR,
+        window=market.HOUR_SECONDS,
+    )
+    write_limiter.check(
+        "anon-photo-total",
+        anonymous_passport.PHOTOS_PER_DAY_TOTAL,
+        window=market.DAY_SECONDS,
+    )
+    data = body.data.split(",", 1)[1] if body.data.startswith("data:") else body.data
+    try:
+        raw = base64.b64decode(data, validate=True)
+    except (binascii.Error, ValueError) as wrong:
+        raise Invalid("The photo could not be read.") from wrong
+    try:
+        row = anonymous_passport.set_photo(db, row, raw)
+    except uploads.UploadsOff as off:
+        raise HTTPException(503, "Picture uploads are not available right now.") from off
+    return {"passport": anonymous_passport.state(db, row)}
+
+
+@router.post(
+    "/anonymous-passport/photo/remove",
+    description="Remove the picture of the passport made on this device without an account and "
+    "delete it from storage.",
+)
+def anonymous_passport_photo_remove(
+    request: Request, db: Session = Depends(get_session)
+) -> dict[str, Any]:
+    _limit_anonymous_passports(request)
+    key = _anonymous_key(request)
+    row = anonymous_passport.live(db, key) if key else None
+    if row is None:
+        raise anonymous_passport.missing()
+    return {"passport": anonymous_passport.state(db, anonymous_passport.clear_photo(db, row))}
+
+
+@router.post(
+    "/anonymous-passport/delete",
+    description="Delete the passport made on this device without an account, and its picture.",
+)
+def anonymous_passport_delete(
+    request: Request, db: Session = Depends(get_session)
+) -> dict[str, Any]:
+    _limit_anonymous_passports(request)
+    key = _anonymous_key(request)
+    row = anonymous_passport.find(db, key) if key else None
+    if row is not None:
+        anonymous_passport.remove(db, row)
+    return {"passport": None}
+
+
+@router.post(
+    "/anonymous-passport/claim",
+    description="Move the passport made on this device without an account to the signed-in "
+    "member's account, picture included. When the account already has passport details, "
+    "answers 409 until the member confirms with `overwrite` set to true. The device passport "
+    "is gone afterwards.",
+)
+def anonymous_passport_claim(
+    body: ClaimIn,
+    request: Request,
+    principal: Principal = Depends(require_principal),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    if principal.actor.is_bot:
+        raise Forbidden("Only a signed-in member sets this.")
+    _limit_account_saves(request, principal)
+    key = _anonymous_key(request)
+    row = anonymous_passport.live(db, key) if key else None
+    if row is None:
+        raise anonymous_passport.missing()
+    return anonymous_passport.claim(db, principal.actor, principal.user, row, body.overwrite)
 
 
 @router.post(

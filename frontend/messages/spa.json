@@ -3781,21 +3781,14 @@
     "sampleAlt": "Un pasaporte de ejemplo para un jugador inventado llamado Moonbeam",
     "sampleNote": "Un ejemplo inventado.",
     "action": {
-      "signIn": "Inicia sesión para crear tu pasaporte",
       "make": "Crear mi pasaporte",
       "edit": "Editar mi pasaporte",
-      "makeHint": "Añade tu nombre y tu código estelar y ya puedes compartirlo.",
       "editHint": "Cambia tus datos, la foto o la forma, o copia la imagen y el enlace."
     },
     "stepsTitle": "Cómo funciona",
     "steps": {
-      "signIn": {
-        "title": "Inicia sesión con Discord",
-        "body": "Un clic, sin contraseña nueva. Tu cuenta guarda tu pasaporte."
-      },
       "details": {
-        "title": "Añade tus datos",
-        "body": "Escribe tu nombre en el juego y tu código estelar. Viste a tu personaje en <look>My Look</look> si quieres tu propio retrato."
+        "title": "Añade tus datos"
       },
       "share": {
         "title": "Compártelo",
@@ -3809,16 +3802,13 @@
         "a": "Tu nombre en el juego, código estelar, hasta tres mejores amigos y un retrato. Si publicas precios en el Mercado, también se muestran."
       },
       "uid": {
-        "q": "¿Se muestra mi UID?",
-        "a": "No. Se queda fuera de la tarjeta a menos que actives «Mostrar mi UID en mi pasaporte» en la sección de pasaporte de tu cuenta."
+        "q": "¿Se muestra mi UID?"
       },
       "shape": {
-        "q": "¿Puedo cambiar la forma?",
-        "a": "Sí. Elige horizontal o vertical en la sección de pasaporte de tu cuenta. Discord y los enlaces compartidos usan esa forma."
+        "q": "¿Puedo cambiar la forma?"
       },
       "remove": {
-        "q": "¿Cómo quito mis datos?",
-        "a": "Bórralos en los datos de jugador de tu cuenta y quita la foto en la sección de pasaporte. La tarjeta solo muestra lo que tú escribiste."
+        "q": "¿Cómo quito mis datos?"
       }
     }
   }

@@ -3781,21 +3781,14 @@
     "sampleAlt": "Um passaporte de exemplo para um jogador inventado chamado Moonbeam",
     "sampleNote": "Um exemplo inventado.",
     "action": {
-      "signIn": "Entre para criar seu passaporte",
       "make": "Criar meu passaporte",
       "edit": "Editar meu passaporte",
-      "makeHint": "Adicione seu nome e Código Estelar e ele já pode ser compartilhado.",
       "editHint": "Mude seus dados, a foto ou o formato, ou copie a imagem e o link."
     },
     "stepsTitle": "Como funciona",
     "steps": {
-      "signIn": {
-        "title": "Entre com o Discord",
-        "body": "Um clique, sem senha nova. Sua conta guarda seu passaporte."
-      },
       "details": {
-        "title": "Adicione seus dados",
-        "body": "Digite seu nome no jogo e o Código Estelar. Vista seu personagem no <look>My Look</look> se quiser um retrato seu."
+        "title": "Adicione seus dados"
       },
       "share": {
         "title": "Compartilhe",
@@ -3809,16 +3802,13 @@
         "a": "Seu nome no jogo, Código Estelar, até três melhores amigos e um retrato. Se você postar preços no Mercado, eles também aparecem."
       },
       "uid": {
-        "q": "Meu UID aparece?",
-        "a": "Não. Ele fica fora do cartão a menos que você ative \"Mostrar meu UID no passaporte\" na seção de passaporte da sua conta."
+        "q": "Meu UID aparece?"
       },
       "shape": {
-        "q": "Posso mudar o formato?",
-        "a": "Pode. Escolha horizontal ou vertical na seção de passaporte da sua conta. O Discord e os links compartilhados usam esse formato."
+        "q": "Posso mudar o formato?"
       },
       "remove": {
-        "q": "Como removo meus dados?",
-        "a": "Limpe-os nos dados de jogador da sua conta e tire a foto na seção de passaporte. O cartão só mostra o que você preencheu."
+        "q": "Como removo meus dados?"
       }
     }
   }

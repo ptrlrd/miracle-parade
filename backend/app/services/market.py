@@ -16,6 +16,7 @@ from sqlalchemy.orm import Session
 
 from app.config import get_settings
 from app.models import (
+    AnonymousPassport,
     BlueprintCreator,
     Dataset,
     Entity,
@@ -831,28 +832,79 @@ def _player(user: User | None) -> dict[str, Any]:
     return ((user.planet or {}) if user else {}).get("player") or {}
 
 
-def _passport_owner(session: Session, user: User | None) -> PassportOwner:
-    if user is None:
-        return PassportOwner()
-    player = _player(user)
-    identity = {"name": player.get("name") or "", "star_code": player.get("starCode") or ""}
-    favorite_key = player.get("neighbor") or ""
-    creator = session.get(BlueprintCreator, user.id)
-    keys = [*(creator.neighbors if creator else [])][: PASSPORT_FRIENDS * 2]
+def _owner_from(
+    session: Session,
+    *,
+    identity: dict[str, str],
+    favorite_key: str,
+    friend_keys: list[str],
+    photo: str,
+    uid: str | None,
+) -> PassportOwner:
+    keys = friend_keys[: PASSPORT_FRIENDS * 2]
     friends = _neighbor_cards(session, keys)[:PASSPORT_FRIENDS]
     chosen = _neighbor_cards(session, [favorite_key])[0:1] if favorite_key else []
     portrait = friends[0] if friends else (chosen[0] if chosen else None)
-    photo = photo_url(user)
     if not photo and portrait is None:
         return PassportOwner(**identity)
     return PassportOwner(
         kind="passport",
         photo=photo,
-        uid=player_uid(user) if user.passport_show_uid else None,
+        uid=uid,
         friends=tuple(friends or chosen),
         favorite=portrait,
         **identity,
     )
+
+
+def _passport_owner(session: Session, user: User | None) -> PassportOwner:
+    if user is None:
+        return PassportOwner()
+    player = _player(user)
+    creator = session.get(BlueprintCreator, user.id)
+    return _owner_from(
+        session,
+        identity={"name": player.get("name") or "", "star_code": player.get("starCode") or ""},
+        favorite_key=player.get("neighbor") or "",
+        friend_keys=[*(creator.neighbors if creator else [])],
+        photo=photo_url(user),
+        uid=player_uid(user) if user.passport_show_uid else None,
+    )
+
+
+def anonymous_owner(session: Session, row: AnonymousPassport) -> PassportOwner:
+    return _owner_from(
+        session,
+        identity={"name": row.name, "star_code": row.star_code},
+        favorite_key=row.neighbor,
+        friend_keys=list(row.friends),
+        photo=uploads.photo_url(row.photo) if row.photo else "",
+        uid=row.uid if row.show_uid and row.uid else None,
+    )
+
+
+def live_anonymous_passport(session: Session, token_hash: str | None) -> AnonymousPassport | None:
+    if not token_hash:
+        return None
+    row = session.scalar(
+        select(AnonymousPassport).where(AnonymousPassport.token_hash == token_hash)
+    )
+    if row is None or row.expires_at <= datetime.now(UTC):
+        return None
+    return row
+
+
+def _listing_subject(session: Session, listing: MarketListing) -> tuple[PassportOwner, str]:
+    user = _listing_user(session, listing)
+    if user is None:
+        row = live_anonymous_passport(session, listing.token_hash)
+        if row is not None:
+            return anonymous_owner(session, row), shown_anonymous_theme(row)
+    return _passport_owner(session, user), shown_theme(user)
+
+
+def shown_anonymous_theme(row: AnonymousPassport) -> str:
+    return row.theme if row.theme in PASSPORT_THEMES else "classic"
 
 
 def _listing_user(session: Session, listing: MarketListing) -> User | None:
@@ -979,7 +1031,22 @@ def remove_listing_photo(session: Session, actor: Actor, listing_id: uuid.UUID) 
     require_admin(actor)
     listing = session.get(MarketListing, listing_id)
     user = _listing_user(session, listing) if listing else None
-    if user is None or not user.passport_photo:
+    if user is None:
+        row = live_anonymous_passport(session, listing.token_hash) if listing else None
+        if row is None or not row.photo:
+            raise NotFound("That listing has no photo.")
+        previous, row.photo, row.recipe = row.photo, "", None
+        session.flush()
+        forget_photo(previous)
+        logger.warning(
+            "passport photo of listing %s (anonymous passport %s) removed by admin %s at %s",
+            listing_id,
+            row.id,
+            actor.user_id,
+            datetime.now(UTC).isoformat(timespec="seconds"),
+        )
+        return
+    if not user.passport_photo:
         raise NotFound("That listing has no photo.")
     clear_photo(session, user)
     logger.warning(
@@ -1033,8 +1100,7 @@ def _listing_card(session: Session, listing: MarketListing, now: datetime) -> di
         for key in payload["shop"]
         if key in sold
     ]
-    user = _listing_user(session, listing)
-    owner = _passport_owner(session, user)
+    owner, theme = _listing_subject(session, listing)
     return {
         "id": payload["id"],
         "kind": owner.kind,
@@ -1049,18 +1115,18 @@ def _listing_card(session: Session, listing: MarketListing, now: datetime) -> di
         "uid": owner.uid,
         "friends": owner.friends,
         "favorite": owner.favorite,
-        "theme": shown_theme(user),
+        "theme": theme,
         "crops": crops,
         "shop": shop,
     }
 
 
-def _profile_card(session: Session, user: User, now: datetime) -> dict[str, Any]:
-    owner = _passport_owner(session, user)
-    server = _player(user).get("server")
+def _profile_payload(
+    owner: PassportOwner, token: str | None, server: str | None, theme: str, now: datetime
+) -> dict[str, Any]:
     zone = server if server in SERVER_UTC_OFFSET else "america"
     return {
-        "id": user.passport_token,
+        "id": token,
         "kind": owner.kind,
         "photo": owner.photo,
         "name": owner.name,
@@ -1073,10 +1139,37 @@ def _profile_card(session: Session, user: User, now: datetime) -> dict[str, Any]
         "uid": owner.uid,
         "friends": owner.friends,
         "favorite": owner.favorite,
-        "theme": shown_theme(user),
+        "theme": theme,
         "crops": [],
         "shop": [],
     }
+
+
+def _profile_card(session: Session, user: User, now: datetime) -> dict[str, Any]:
+    return _profile_payload(
+        _passport_owner(session, user),
+        user.passport_token,
+        _player(user).get("server"),
+        shown_theme(user),
+        now,
+    )
+
+
+def anonymous_card_payload(session: Session, token: str) -> dict[str, Any]:
+    now = datetime.now(UTC)
+    row = (
+        session.scalar(select(AnonymousPassport).where(AnonymousPassport.public_token == token))
+        if 16 <= len(token) <= 40
+        else None
+    )
+    if row is None or row.expires_at <= now:
+        raise NotFound("No such passport.")
+    listing = live_listing(session, [Owner(token_hash=row.token_hash)])
+    if listing is not None and _visible(session, listing, now):
+        return {**_listing_card(session, listing, now), "id": token}
+    return _profile_payload(
+        anonymous_owner(session, row), token, row.server, shown_anonymous_theme(row), now
+    )
 
 
 def passport_card_payload(session: Session, token: str) -> dict[str, Any]:
@@ -1105,7 +1198,7 @@ def passport_card_payload(session: Session, token: str) -> dict[str, Any]:
 def own_payload(session: Session, listing: MarketListing) -> dict[str, Any]:
     now = datetime.now(UTC)
     payload = listing_payload(listing, market_data(session).crops, now)
-    owner = _passport_owner(session, _listing_user(session, listing))
+    owner, _ = _listing_subject(session, listing)
     return {
         **payload,
         "kind": owner.kind,
@@ -1323,7 +1416,10 @@ def _item_names(session: Session, listing: MarketListing) -> tuple[list[str], li
 
 def _poster_photo(session: Session, listing: MarketListing) -> str:
     user_id = passport_user_id(listing)
-    return photo_url(session.get(User, user_id) if user_id else None)
+    if user_id is None:
+        row = live_anonymous_passport(session, listing.token_hash)
+        return uploads.photo_url(row.photo) if row and row.photo else ""
+    return photo_url(session.get(User, user_id))
 
 
 def report_listing(

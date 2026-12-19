@@ -3781,21 +3781,14 @@
     "sampleAlt": "Moonbeam adlı hayali bir oyuncunun örnek Gezegen Pasaportu",
     "sampleNote": "Hayali bir örnek.",
     "action": {
-      "signIn": "Pasaportunu yapmak için oturum aç",
       "make": "Pasaportumu yap",
       "edit": "Pasaportumu düzenle",
-      "makeHint": "Adını ve Yıldız Kodunu ekle, paylaşıma hazır.",
       "editHint": "Bilgilerini, fotoğrafını ya da şeklini değiştir, görseli ve bağlantıyı kopyala."
     },
     "stepsTitle": "Nasıl çalışır",
     "steps": {
-      "signIn": {
-        "title": "Discord ile oturum aç",
-        "body": "Tek tık, yeni şifre yok. Pasaportunu hesabın saklar."
-      },
       "details": {
-        "title": "Bilgilerini ekle",
-        "body": "Oyun içi adını ve Yıldız Kodunu gir. Kendi portreni istiyorsan karakterini <look>My Look</look> içinde giydir."
+        "title": "Bilgilerini ekle"
       },
       "share": {
         "title": "Paylaş",
@@ -3809,16 +3802,13 @@
         "a": "Oyun içi adın, Yıldız Kodun, üç en iyi arkadaşına kadar ve bir portre. Pazar'da fiyat paylaşırsan onlar da görünür."
       },
       "uid": {
-        "q": "UID'm gösteriliyor mu?",
-        "a": "Hayır. Hesabının pasaport bölümünde \"UID'mi pasaportumda göster\"i açmadıkça karta girmez."
+        "q": "UID'm gösteriliyor mu?"
       },
       "shape": {
-        "q": "Şekli değiştirebilir miyim?",
-        "a": "Evet. Hesabının pasaport bölümünde yatay ya da dikey seç. Discord ve paylaşılan bağlantılar bu şekli kullanır."
+        "q": "Şekli değiştirebilir miyim?"
       },
       "remove": {
-        "q": "Bilgilerimi nasıl kaldırırım?",
-        "a": "Hesabındaki oyuncu bilgilerinden sil ve pasaport bölümünden fotoğrafı kaldır. Kartta yalnızca senin girdiğin şeyler görünür."
+        "q": "Bilgilerimi nasıl kaldırırım?"
       }
     }
   }

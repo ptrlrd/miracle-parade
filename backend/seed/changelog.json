@@ -6,6 +6,13 @@
       {
         "date": "2026-12-19",
         "title": {
+          "eng": "The Planet Passport is free for everyone: make one without signing in, import your player from your UID to put your character on it, and move it to your account whenever you sign in"
+        },
+        "href": "/tools/passport"
+      },
+      {
+        "date": "2026-12-19",
+        "title": {
           "eng": "Import from UID is simpler: one UID field with an Import button on your account, clearer messages, and a Try again button if your best friends do not save"
         },
         "href": "/account"
