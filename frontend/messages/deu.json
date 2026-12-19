@@ -88,14 +88,11 @@
     "characterTitle": "Meine Figur",
     "player": {
       "title": "Über dich im Spiel",
-      "lead": "Jedes Feld ist freiwillig, und nur du siehst, was du hier einträgst. Dein Server und dein Sternencode werden für dich ausgefüllt, wenn du deinen Planeten auf dem Markt einträgst oder eine Freundeskarte anlegst.",
-      "name": "Spielername",
       "uid": "UID",
       "uidHint": "Nur Ziffern, 6 bis 12.",
       "server": "Server",
       "serverNone": "Nicht festgelegt",
       "starCode": "Sternencode",
-      "starCodeHint": "4 bis 24 Buchstaben, Ziffern oder Bindestriche.",
       "save": "Speichern",
       "saved": "Gespeichert."
     },
@@ -2551,7 +2548,6 @@
     "deleted": "Deine Karte wurde gelöscht.",
     "expires": "An der Pinnwand bis {date}. Speichere sie erneut, damit sie länger bleibt.",
     "errors": {
-      "code": "Ein Sternencode besteht aus 4 bis 24 Buchstaben, Ziffern oder Bindestrichen.",
       "server": "Wähle deinen Server.",
       "galaxy": "Wähle deine Galaxie.",
       "nameLong": "Der Name darf höchstens 20 Zeichen lang sein.",
@@ -2870,7 +2866,6 @@
       "title": "Trag deinen Planeten ein",
       "open": "Trag deinen Planeten ein",
       "cropsTitle": "Bauernmarkt-Preise",
-      "cropsHint": "Gib ein, was dein Bauernmarkt gerade für die normale Güte zahlt. Die Preise ändern sich um 12:00 und 20:00 Uhr Serverzeit.",
       "cropsSearch": "Feldfrüchte suchen",
       "whichGroup": "Welche drei sucht dein Markt?",
       "required": "Pflichtfeld",
@@ -2888,7 +2883,6 @@
       "post": "Meinen Planeten eintragen",
       "update": "Meinen Eintrag aktualisieren",
       "cancel": "Abbrechen",
-      "saved": "Dein Planet steht 24 Stunden auf dem Brett.",
       "deleted": "Dein Eintrag wurde entfernt.",
       "remembered": "Dein Sternencode, dein Server und ein Bearbeitungsschlüssel für deinen Eintrag bleiben auf diesem Gerät, damit die nächste Aktualisierung schnell geht.",
       "errors": {
@@ -2954,7 +2948,6 @@
     },
     "form": {
       "step": "Schritt {step} von {total}",
-      "planet": "Dein Planet",
       "back": "Zurück",
       "next": "Weiter",
       "lower": "Preis für {name} senken",

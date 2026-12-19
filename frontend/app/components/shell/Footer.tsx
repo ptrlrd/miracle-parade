@@ -111,7 +111,7 @@ export default function Footer() {
         </section>
       </div>
       <div className="flex flex-col items-center gap-2 border-t-2 border-rule pt-5 text-center">
-        <p className="max-w-measure">{t("site.disclaimer")}</p>
+        <p className="max-w-measure" data-nosnippet>{t("site.disclaimer")}</p>
         {!backendUrl() && <Status kind="sample">{t("site.sampleDataNotice")}</Status>}
       </div>
     </footer>

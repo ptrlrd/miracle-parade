@@ -30,10 +30,10 @@ class Settings(BaseSettings):
     ask_timeout: float = 20.0
     ask_cooldown: int = 5
 
-    enka_enabled: bool = False
-    enka_url: str = "https://enka.network/api/pp/uid/"
-    enka_user_agent: str = "MiracleParade/1.0 (+https://miracleparade.com)"
-    enka_timeout: float = 6.0
+    uid_import_enabled: bool = False
+    uid_import_url: str = "https://enka.network/api/pp/uid/"
+    uid_import_user_agent: str = "MiracleParade/1.0 (+https://miracleparade.com)"
+    uid_import_timeout: float = 6.0
     studio_manifest_url: str = "https://cdn.miracleparade.com/icons/models/c/manifest.json"
 
     frontend_url: str = "http://localhost:3000"

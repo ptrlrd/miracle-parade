@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Check, ClipboardCopy, Download, Link2 } from "lucide-react";
 import { CardThemePicker } from "@/app/components/tools/CardThemePicker";
 import { PassportPhoto } from "@/app/components/tools/PassportPhoto";
+import type { PhotoRecipe } from "@/lib/passport-recipe";
 import { buttonClasses, Segmented } from "@/app/components/ui";
 import { cn } from "@/lib/cn";
 import { createChoiceGuard, type ChoiceState } from "@/lib/choice-guard";
@@ -31,6 +32,7 @@ export function MarketShareCard({
   shape,
   theme,
   onPhotoChange,
+  recipe,
   heading = true,
 }: {
   name: string;
@@ -39,6 +41,7 @@ export function MarketShareCard({
   kind: "passport" | "minimal";
   photo: string;
   onPhotoChange: (photo: string) => void;
+  recipe?: PhotoRecipe | null;
   heading?: boolean;
   uid: { available: boolean; shown: boolean; onChange: (shown: boolean) => Promise<boolean> } | null;
   shape?: { value: MarketCardFormat; onChange: (shape: MarketCardFormat) => Promise<boolean> };
@@ -130,7 +133,7 @@ export function MarketShareCard({
 
   const status = done === "image" ? t("copied") : done === "link" ? t("linkCopied") : "";
   const problem = failed === "image" ? t("copyFailed") : failed === "link" ? t("linkFailed") : "";
-  const button = cn(buttonClasses({ variant: "secondary", size: "sm" }), "min-h-11");
+  const button = cn(buttonClasses({ variant: "secondary", size: "sm" }), "min-h-11!");
 
   return (
     <div className="flex flex-col gap-2">
@@ -196,7 +199,7 @@ export function MarketShareCard({
           />
         )}
       </div>
-      {uid !== null && <PassportPhoto photo={photo} onChange={onPhotoChange} />}
+      {uid !== null && <PassportPhoto photo={photo} onChange={onPhotoChange} recipe={recipe} />}
       {uid === null && (
         <p className="text-fine text-muted">
           {t("signInLead")}{" "}

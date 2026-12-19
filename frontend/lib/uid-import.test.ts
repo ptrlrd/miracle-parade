@@ -13,12 +13,19 @@ import {
   savedLookFromPreview,
   playerFromPreview,
   starCodeConflict,
+  starCodeShownServer,
   UID_PATTERN,
   previewIsEmpty,
-  type EnkaPreview,
-} from "./enka-import";
+  type UidPreview,
+} from "./uid-import";
 import { hasCharacter } from "./passport-photo";
-import { EMPTY_DRAFT, type MarketCatalog } from "./market-board";
+import {
+  EMPTY_DRAFT,
+  closestGroup,
+  missingWanted,
+  wantedGroups,
+  type MarketCatalog,
+} from "./market-board";
 
 function piece(slot: string) {
   return { file: `p/${slot}.glb`, name: { eng: slot }, slot, hides: [], attach: null };
@@ -45,7 +52,7 @@ const manifest = readManifest({
   },
 }) as CharacterManifest;
 
-function preview(change: Partial<EnkaPreview> = {}): EnkaPreview {
+function preview(change: Partial<UidPreview> = {}): UidPreview {
   return {
     uid: "700123456",
     server: "asia",
@@ -135,6 +142,15 @@ describe("starCodeConflict", () => {
     expect(starCodeConflict("", "asia")).toBeNull();
     expect(starCodeConflict("OLD-PLANET", "asia")).toBeNull();
     expect(starCodeConflict("USA-AB12CD34", null)).toBeNull();
+  });
+});
+
+describe("starCodeShownServer", () => {
+  it("shows the prefix the code really has while it is rejected", () => {
+    expect(starCodeShownServer("USA-1234567890", "asia")).toBe("america");
+    expect(starCodeShownServer("ASIA-1234567890", "asia")).toBe("asia");
+    expect(starCodeShownServer("", "asia")).toBe("asia");
+    expect(starCodeShownServer("OLD-PLANET", "asia")).toBe("asia");
   });
 });
 
@@ -322,5 +338,30 @@ describe("count wording", () => {
       expect(text).toContain("plural, =1 {");
       expect(text).not.toContain("plural, one");
     }
+  });
+});
+
+describe("marketFromPreview against this week's required crops", () => {
+  const weekly: MarketCatalog = {
+    ...catalog,
+    crops: [...catalog.crops, { id: "rice", name: "Rice", min: 5, max: 30 }],
+    periods: [{ start: "2026-12-14T06:00:00", end: "2026-12-21T05:59:59", groups: [["tomato", "rice"]] }],
+  };
+  const inWeek = Date.UTC(2026, 11, 16, 12, 0);
+
+  it("reports the required crops the import left without a price", () => {
+    const start = { ...EMPTY_DRAFT, server: "asia" };
+    const { draft } = marketFromPreview(start, preview(), weekly);
+    const groups = wantedGroups(weekly.periods, "asia", inWeek);
+    const group = groups[closestGroup(groups, draft.prices)];
+    expect(missingWanted(draft, weekly, group).map((crop) => crop.id)).toEqual(["rice"]);
+  });
+
+  it("does not require imported crops that are not this week's", () => {
+    const start = { ...EMPTY_DRAFT, server: "asia", prices: { wheat: "10" } };
+    const { draft } = marketFromPreview(start, preview(), weekly);
+    const required = wantedGroups(weekly.periods, "asia", inWeek)[0];
+    expect(required).not.toContain("wheat");
+    expect(missingWanted(draft, weekly, required).map((crop) => crop.id)).toEqual(["rice"]);
   });
 });

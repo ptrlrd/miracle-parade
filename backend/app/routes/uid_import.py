@@ -6,10 +6,10 @@ from sqlalchemy.orm import Session
 
 from app.db import get_session
 from app.deps import Principal, check_csrf, require_principal, write_limiter
-from app.services import enka
+from app.services import uid_import
 from app.services.editing import Forbidden
 
-router = APIRouter(prefix="/api/editor/enka", tags=["enka"])
+router = APIRouter(prefix="/api/editor/uid-import", tags=["uid-import"])
 
 
 class PreviewIn(BaseModel):
@@ -20,7 +20,7 @@ class PreviewIn(BaseModel):
 
 @router.get("/status")
 def status(_principal: Principal = Depends(require_principal)) -> dict[str, Any]:
-    return {"available": enka.enabled()}
+    return {"available": uid_import.enabled()}
 
 
 @router.post("/preview")
@@ -33,9 +33,11 @@ def preview(
     if principal.actor.is_bot:
         raise Forbidden("Importing a player is for people, not bots.")
     check_csrf(request, principal)
-    if not enka.enabled():
-        raise enka.EnkaOff("Importing from a UID is switched off.")
+    if not uid_import.enabled():
+        raise uid_import.UidImportOff("Importing from a UID is switched off.")
     who = str(principal.actor.user_id)
-    write_limiter.check(f"enka:{who}", enka.LOOKUPS_PER_MINUTE)
-    write_limiter.check(f"enka-hour:{who}", enka.LOOKUPS_PER_HOUR, window=enka.HOUR_SECONDS)
-    return enka.preview(db, body.uid)
+    write_limiter.check(f"uid-import:{who}", uid_import.LOOKUPS_PER_MINUTE)
+    write_limiter.check(
+        f"uid-import-hour:{who}", uid_import.LOOKUPS_PER_HOUR, window=uid_import.HOUR_SECONDS
+    )
+    return uid_import.preview(db, body.uid)

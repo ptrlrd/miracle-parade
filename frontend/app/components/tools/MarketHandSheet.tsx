@@ -7,7 +7,7 @@ import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { Minus, Plus, X } from "lucide-react";
 import { Notice } from "@/app/components/contribute/shared";
 import { ImportNotice } from "@/app/components/ui/UidImport";
-import { starCodeConflict, type ImportOutcome } from "@/lib/enka-import";
+import { starCodeConflict, starCodeShownServer, type ImportOutcome } from "@/lib/uid-import";
 import Modal from "@/app/components/shell/Modal";
 import { RemoveListing } from "@/app/components/tools/MarketParts";
 import { roundButtonClasses } from "@/app/components/tools/calculator-parts";
@@ -16,7 +16,7 @@ import { Segmented } from "@/app/components/ui/Segmented";
 import { Button, IconTile, Select, TextInput, chipClasses } from "@/app/components/ui";
 import { cn } from "@/lib/cn";
 import { SERVERS, isServer, type GameServer } from "@/lib/daily-reset";
-import { FRIEND_NAME_MAX, retargetStarCode, textLength, tidyText } from "@/lib/friend-card";
+import { FRIEND_NAME_MAX, retargetStarCode, starCodeServer, textLength, tidyText } from "@/lib/friend-card";
 import {
   MAX_MARKET_GOODS,
   PRICE_CHANGE_LOCAL_HOURS,
@@ -163,7 +163,12 @@ export function MarketHandSheet({
 
   const codeMismatch =
     importNote?.codeServer != null && starCodeConflict(draft.starCode, draft.server) !== null;
-  const codeMismatchText = codeMismatch ? imp("codeServer", { server: draftServer ? serverName(draftServer) : "" }) : null;
+  const codeMismatchText = codeMismatch
+    ? imp("codeServer", {
+        typed: serverName(starCodeServer(draft.starCode) ?? "america"),
+        server: draftServer ? serverName(draftServer) : "",
+      })
+    : null;
 
   function stepProblem(at: number): string | null {
     if (at === 0) {
@@ -191,6 +196,7 @@ export function MarketHandSheet({
   }
 
   const problem = tried >= step ? stepProblem(step) : null;
+  const shownProblem = problem === codeMismatchText ? null : problem;
   const pending = ready && step === 1 && guided && tried < 1 ? stepProblem(1) : null;
 
   function next() {
@@ -367,7 +373,7 @@ export function MarketHandSheet({
           <IconTile entity={artOf(good)} size="sm" />
           <span className="text-fine leading-tight font-extrabold break-words">{good.name}</span>
           {good.price ? (
-            <span className="text-fine tabular-nums">{format.number(good.price)}</span>
+            <span className="text-fine tabular-nums">{t("priceFixed", { price: format.number(good.price) })}</span>
           ) : null}
         </button>
       </li>
@@ -444,7 +450,7 @@ export function MarketHandSheet({
                 {fb("starCode")}
                 <StarCodeInput
                   value={draft.starCode}
-                  server={draft.server}
+                  server={starCodeShownServer(draft.starCode, draft.server)}
                   onCode={(code, server) => setDraft({ ...draft, starCode: code, server: server ?? draft.server })}
                   enterKeyHint="next"
                   required
@@ -584,66 +590,71 @@ export function MarketHandSheet({
               </p>
               {full && (
                 <p id={`${uid}-full`} role="status" className="text-small font-bold">
-                  {t("goodsFull")}
+                  {t("goodsFull", { max: MAX_MARKET_GOODS })}
                 </p>
               )}
               {picked.length > 0 && (
-                <ul className="flex flex-col gap-2" aria-label={t("goodsPicked")}>
-                  {shownPicked.map((good) => {
-                    const custom = customOpen.has(good.id);
-                    const wrong = custom && badGood(good);
-                    return (
-                      <li
-                        key={good.id}
-                        className={cn(
-                          "flex flex-wrap items-center gap-x-2.5 gap-y-1.5 rounded-ctl border-2 bg-paper px-2.5 py-1.5",
-                          wrong ? "border-tag-warning-ink" : "border-line",
-                        )}
-                      >
-                        <IconTile entity={artOf(good)} size="sm" />
-                        <span className="min-w-0 flex-1 leading-tight font-extrabold break-words">
-                          {good.name}
-                          {!custom && good.price ? (
-                            <span className="block text-fine font-normal text-muted tabular-nums">
-                              {t("priceFixed", { price: format.number(good.price) })}
-                            </span>
-                          ) : null}
-                        </span>
-                        {custom && (
-                          <input
-                            type="text"
-                            inputMode="numeric"
-                            pattern="[0-9]*"
-                            autoComplete="off"
-                            aria-label={t("goodPrice", { name: good.name })}
-                            aria-invalid={wrong || undefined}
-                            value={draft.goodPrices[good.id] ?? ""}
-                            onChange={(event) => setDraft(setCustomPrice(draft, good, event.target.value))}
-                            onBlur={() => settleCustom(good)}
-                            className={cn(PRICE_INPUT, "w-24")}
-                          />
-                        )}
-                        <button
-                          type="button"
-                          onClick={() => toggleActive(good)}
-                          aria-label={t("removeNamed", { name: good.name })}
-                          className={cn(roundButtonClasses(), "size-11")}
+                <div className="flex flex-col gap-2">
+                  <p id={`${uid}-picked`} className="text-fine font-extrabold">
+                    {t("goodsPicked")}
+                  </p>
+                  <ul className="flex flex-col gap-2" aria-labelledby={`${uid}-picked`}>
+                    {shownPicked.map((good) => {
+                      const custom = customOpen.has(good.id);
+                      const wrong = custom && badGood(good);
+                      return (
+                        <li
+                          key={good.id}
+                          className={cn(
+                            "flex flex-wrap items-center gap-x-2.5 gap-y-1.5 rounded-ctl border-2 bg-paper px-2.5 py-1.5",
+                            wrong ? "border-tag-warning-ink" : "border-line",
+                          )}
                         >
-                          <X aria-hidden className="size-4" strokeWidth={3} />
-                        </button>
-                        <Button
-                          variant="quiet"
-                          size="sm"
-                          aria-expanded={custom}
-                          onClick={() => toggleCustom(good)}
-                          className="min-h-11! w-full justify-start"
-                        >
-                          {custom ? t("usualPrice") : t("differentPrice")}
-                        </Button>
-                      </li>
-                    );
-                  })}
-                </ul>
+                          <IconTile entity={artOf(good)} size="sm" />
+                          <span className="min-w-0 flex-1 leading-tight font-extrabold break-words">
+                            {good.name}
+                            {!custom && good.price ? (
+                              <span className="block text-fine font-normal text-muted tabular-nums">
+                                {t("priceFixed", { price: format.number(good.price) })}
+                              </span>
+                            ) : null}
+                          </span>
+                          {custom && (
+                            <input
+                              type="text"
+                              inputMode="numeric"
+                              pattern="[0-9]*"
+                              autoComplete="off"
+                              aria-label={t("goodPrice", { name: good.name })}
+                              aria-invalid={wrong || undefined}
+                              value={draft.goodPrices[good.id] ?? ""}
+                              onChange={(event) => setDraft(setCustomPrice(draft, good, event.target.value))}
+                              onBlur={() => settleCustom(good)}
+                              className={cn(PRICE_INPUT, "w-24")}
+                            />
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => toggleActive(good)}
+                            aria-label={t("removeNamed", { name: good.name })}
+                            className={cn(roundButtonClasses(), "size-11")}
+                          >
+                            <X aria-hidden className="size-4" strokeWidth={3} />
+                          </button>
+                          <Button
+                            variant="quiet"
+                            size="sm"
+                            aria-expanded={custom}
+                            onClick={() => toggleCustom(good)}
+                            className="min-h-11! w-full justify-start"
+                          >
+                            {custom ? t("usualPrice") : t("differentPrice")}
+                          </Button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
               )}
               {picked.length > PICKED_VISIBLE && (
                 <div>
@@ -742,7 +753,7 @@ export function MarketHandSheet({
         </div>
 
         <footer className="flex flex-none flex-col gap-2 border-t-2 border-line bg-sheet px-3.5 pt-3 pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:rounded-b-[1.5rem] sm:px-5 sm:pb-5">
-          {(problem || failure) && <Notice tone="error">{problem ?? failure}</Notice>}
+          {(shownProblem || failure) && <Notice tone="error">{shownProblem ?? failure}</Notice>}
           {pending && (
             <p id={`${uid}-pending`} className="text-small font-bold">
               {pending}

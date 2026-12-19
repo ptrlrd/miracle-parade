@@ -22,11 +22,12 @@ import {
   type OwnBlueprint,
 } from "@/lib/blueprints";
 import type { Look } from "@/lib/character";
-import type { EnkaPreview } from "@/lib/enka-import";
+import type { UidPreview } from "@/lib/uid-import";
 import type { FriendCardFields } from "@/lib/friend-card";
 import type { PostFields, PostKind } from "@/lib/code-post";
 import type { MarketDashboard } from "@/lib/market-admin";
 import type { PlayerProfile } from "@/lib/player-profile";
+import type { PhotoRecipe } from "@/lib/passport-recipe";
 import type { MarketEntity, MarketListingFields, MarketScan } from "@/lib/market-board";
 import type { PageKind } from "@/lib/entity-links";
 import type { TradeFields, TradeKind } from "@/lib/trade";
@@ -664,6 +665,7 @@ export interface OwnMarketListing extends Omit<MarketListingFields, "shop"> {
 
 export interface PassportState {
   photo: string;
+  recipe: unknown;
   token: string;
   showUid: boolean;
   shape: "wide" | "tall";
@@ -731,8 +733,8 @@ export const editorApi = {
   setPassportTheme: (theme: CardThemeId) =>
     call<PassportState>("POST", "/api/editor/market/passport", { theme }),
   passportState: () => call<PassportState>("GET", "/api/editor/market/passport"),
-  setPassportPhoto: (data: string) =>
-    call<PassportState>("POST", "/api/editor/market/passport/photo", { data }),
+  setPassportPhoto: (data: string, recipe: PhotoRecipe | null = null) =>
+    call<PassportState>("POST", "/api/editor/market/passport/photo", recipe ? { data, recipe } : { data }),
   removePassportPhoto: () => call<PassportState>("POST", "/api/editor/market/passport/photo/remove", {}),
   removeMarketPhoto: (listingId: string) =>
     call<{ removed: string }>("POST", `/api/editor/market/listings/${enc(listingId)}/photo/remove`),
@@ -886,8 +888,8 @@ export const editorApi = {
       "/api/editor/blueprints/scan",
       { data, locale, kind },
     ),
-  importStatus: () => call<{ available: boolean }>("GET", "/api/editor/enka/status"),
-  importPlayer: (uid: string) => call<EnkaPreview>("POST", "/api/editor/enka/preview", { uid }),
+  importStatus: () => call<{ available: boolean }>("GET", "/api/editor/uid-import/status"),
+  importPlayer: (uid: string) => call<UidPreview>("POST", "/api/editor/uid-import/preview", { uid }),
   scanLook: (pictures: string[], locale: string, signal?: AbortSignal) =>
     call<LookScan>("POST", "/api/editor/studio/scan", { pictures, locale }, {}, signal),
   scanOutcome: (id: string, outcome: "applied" | "dismissed", changed: number) =>

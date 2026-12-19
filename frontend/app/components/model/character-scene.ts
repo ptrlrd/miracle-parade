@@ -659,6 +659,23 @@ export class CharacterScene {
     else this.stage.showWhole(instant);
   }
 
+  playingClip(): string | null {
+    return this.mode === "clip" && this.playing ? this.playing.entry.id : null;
+  }
+
+  playbackTime(): number | null {
+    return this.mode === "clip" && this.playing ? this.playing.action.time : null;
+  }
+
+  seek(time: number): boolean {
+    const current = this.playing;
+    if (this.mode !== "clip" || !current) return false;
+    current.action.time = Math.min(Math.max(time, 0), current.clip.duration);
+    this.mixer.update(0);
+    this.stage.invalidate();
+    return true;
+  }
+
   setFrozen(frozen: boolean): void {
     this.mixer.timeScale = frozen ? 0 : 1;
     if (frozen) this.stage.setAutoRotate(false);

@@ -7,7 +7,7 @@ vi.mock("./passport-backgrounds", async (original) => ({
   paintBackground: (id: string) => order.push(`paint:${id}`),
 }));
 
-import { PHOTO_RATIO, PHOTO_SIZE, composePhoto, hasCharacter } from "./passport-photo";
+import { FIGURE_SAMPLE, PHOTO_RATIO, PHOTO_SIZE, composePhoto, hasCharacter, hasFigure } from "./passport-photo";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -52,5 +52,44 @@ describe("passport photo", () => {
     expect(hasCharacter({ pieces: {} })).toBe(false);
     expect(hasCharacter({ pieces: { top: 40 } })).toBe(true);
     expect(hasCharacter({ pieces: {}, skin: "2" } as { pieces: Record<string, number> })).toBe(true);
+  });
+});
+
+describe("checking a captured figure", () => {
+  function sampled(alpha: (at: number, total: number) => number) {
+    const total = FIGURE_SAMPLE.width * FIGURE_SAMPLE.height;
+    const data = new Uint8ClampedArray(total * 4);
+    for (let at = 0; at < total; at += 1) data[at * 4 + 3] = alpha(at, total);
+    const context = { drawImage: () => undefined, getImageData: () => ({ data }) };
+    vi.stubGlobal("document", { createElement: () => ({ width: 0, height: 0, getContext: () => context }) });
+    vi.stubGlobal(
+      "Image",
+      class {
+        onload: () => void = () => undefined;
+        set src(_: string) {
+          queueMicrotask(() => this.onload());
+        }
+      },
+    );
+  }
+
+  it("rejects a frame with nothing drawn in it", async () => {
+    sampled(() => 0);
+    expect(await hasFigure("blank.png")).toBe(false);
+  });
+
+  it("rejects a frame with only faint specks", async () => {
+    sampled((at) => (at % 2 === 0 ? 10 : 0));
+    expect(await hasFigure("specks.png")).toBe(false);
+  });
+
+  it("accepts a frame where the character covers part of it", async () => {
+    sampled((at, total) => (at < total * 0.3 ? 255 : 0));
+    expect(await hasFigure("figure.png")).toBe(true);
+  });
+
+  it("rejects a frame that covers too little", async () => {
+    sampled((at, total) => (at < total * 0.02 ? 255 : 0));
+    expect(await hasFigure("sliver.png")).toBe(false);
   });
 });

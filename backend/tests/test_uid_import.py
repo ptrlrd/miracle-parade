@@ -6,12 +6,12 @@ import httpx
 import pytest
 
 from app.config import get_settings
-from app.services import enka, studio_look
+from app.services import studio_look, uid_import
 from app.services.editing import SCOPE_PROFILE
 from app.services.importer import import_data
 from tests.test_market import grown, row, section, sold, species
 
-BASE = "/api/editor/enka"
+BASE = "/api/editor/uid-import"
 UID = "700123456"
 
 
@@ -96,10 +96,10 @@ def market(db):
 
 @pytest.fixture(autouse=True)
 def switched_on(monkeypatch):
-    monkeypatch.setattr(get_settings(), "enka_enabled", True)
-    enka.reset_cache()
+    monkeypatch.setattr(get_settings(), "uid_import_enabled", True)
+    uid_import.reset_cache()
     yield
-    enka.reset_cache()
+    uid_import.reset_cache()
 
 
 class Upstream:
@@ -107,7 +107,7 @@ class Upstream:
         self.calls = []
         self.payload, self.status, self.fail = payload, status, fail
         self.hold = None
-        monkeypatch.setattr(enka.httpx, "stream", self)
+        monkeypatch.setattr(uid_import.httpx, "stream", self)
 
     @contextlib.contextmanager
     def __call__(self, method, url, headers=None, timeout=None, follow_redirects=None):
@@ -155,9 +155,9 @@ def test_a_player_is_mapped_to_site_shapes(login, market, monkeypatch):
         "dropped": {"pieces": 2, "neighbors": 1, "crops": 1, "shop": 1},
     }
     sent = upstream.calls[0]
-    assert sent["url"] == f"https://enka.network/api/pp/uid/{UID}"
-    assert sent["headers"]["user-agent"] == get_settings().enka_user_agent
-    assert sent["timeout"] == get_settings().enka_timeout
+    assert sent["url"] == f"{get_settings().uid_import_url}{UID}"
+    assert sent["headers"]["user-agent"] == get_settings().uid_import_user_agent
+    assert sent["timeout"] == get_settings().uid_import_timeout
     assert sent["follow"] is False
 
 
@@ -184,22 +184,22 @@ def test_a_second_request_is_served_from_memory(login, market, monkeypatch):
     assert ask(who).status_code == 200
     assert ask(who).status_code == 200
     assert len(upstream.calls) == 1
-    expires = enka._cache[UID][0]
-    assert expires - enka.time.monotonic() > enka.CACHE_MIN_SECONDS - 5
+    expires = uid_import._cache[UID][0]
+    assert expires - uid_import.time.monotonic() > uid_import.CACHE_MIN_SECONDS - 5
 
 
 def test_a_long_ttl_is_honored_up_to_the_ceiling():
-    assert enka._cache_for(500) == 500
-    assert enka._cache_for(5) == enka.CACHE_MIN_SECONDS
-    assert enka._cache_for("soon") == enka.CACHE_MIN_SECONDS
-    assert enka._cache_for(10**7) == enka.CACHE_MAX_SECONDS
+    assert uid_import._cache_for(500) == 500
+    assert uid_import._cache_for(5) == uid_import.CACHE_MIN_SECONDS
+    assert uid_import._cache_for("soon") == uid_import.CACHE_MIN_SECONDS
+    assert uid_import._cache_for(10**7) == uid_import.CACHE_MAX_SECONDS
 
 
 def test_an_expired_entry_is_fetched_again(login, market, monkeypatch):
     upstream = Upstream(monkeypatch, player())
     who = login("member")
     ask(who)
-    enka._cache[UID] = (0.0, enka._cache[UID][1])
+    uid_import._cache[UID] = (0.0, uid_import._cache[UID][1])
     ask(who)
     assert len(upstream.calls) == 2
 
@@ -235,7 +235,7 @@ def test_garbage_is_unavailable(login, market, monkeypatch, payload):
 
 
 def test_switched_off_answers_unavailable_without_calling_out(login, monkeypatch):
-    monkeypatch.setattr(get_settings(), "enka_enabled", False)
+    monkeypatch.setattr(get_settings(), "uid_import_enabled", False)
     upstream = Upstream(monkeypatch, player())
     who = login("member")
     assert who.get(f"{BASE}/status").json() == {"available": False}
@@ -277,12 +277,12 @@ def test_each_player_is_limited(login, market, monkeypatch):
 
 
 def test_regions_map_to_servers():
-    assert enka.region_server("ASIA") == "asia"
-    assert enka.region_server("eu") == "europe"
-    assert enka.region_server("NA") == "america"
-    assert enka.region_server("THM") == "tw"
-    assert enka.region_server("MARS") is None
-    assert enka.region_server(None) is None
+    assert uid_import.region_server("ASIA") == "asia"
+    assert uid_import.region_server("eu") == "europe"
+    assert uid_import.region_server("NA") == "america"
+    assert uid_import.region_server("THM") == "tw"
+    assert uid_import.region_server("MARS") is None
+    assert uid_import.region_server(None) is None
 
 
 def test_a_redirect_is_not_followed(login, market, monkeypatch):
@@ -292,14 +292,14 @@ def test_a_redirect_is_not_followed(login, market, monkeypatch):
 
 
 def test_an_oversized_body_is_refused(login, market, monkeypatch):
-    big = b'{"player_info": {}, "pad": "' + b"x" * (enka.BODY_MAX_BYTES + 10) + b'"}'
+    big = b'{"player_info": {}, "pad": "' + b"x" * (uid_import.BODY_MAX_BYTES + 10) + b'"}'
     Upstream(monkeypatch, big)
     assert ask(login("member")).status_code == 502
-    assert UID not in enka._cache
+    assert UID not in uid_import._cache
 
 
 def test_long_lists_and_strings_are_cut_before_mapping():
-    reduced = enka.reduce(
+    reduced = uid_import.reduce(
         {
             "region": "NA",
             "player_info": {
@@ -317,10 +317,10 @@ def test_long_lists_and_strings_are_cut_before_mapping():
             },
         }
     )
-    assert len(reduced["name"]) == enka.NAME_MAX
-    assert len(reduced["neighbors"]) == enka.LIST_MAX
-    assert len(reduced["pieces"]) == enka.LIST_MAX
-    assert len(reduced["crops"]) == enka.LIST_MAX - 1
+    assert len(reduced["name"]) == uid_import.NAME_MAX
+    assert len(reduced["neighbors"]) == uid_import.LIST_MAX
+    assert len(reduced["pieces"]) == uid_import.LIST_MAX
+    assert len(reduced["crops"]) == uid_import.LIST_MAX - 1
     assert reduced["stall"] == []
 
 
@@ -343,9 +343,9 @@ def test_the_real_shapes_are_read(login, market, monkeypatch):
 
 
 def test_a_negative_or_boolean_ttl_is_clamped():
-    assert enka._cache_for(-5) == enka.CACHE_MIN_SECONDS
-    assert enka._cache_for(True) == enka.CACHE_MIN_SECONDS
-    assert enka._cache_for(None) == enka.CACHE_MIN_SECONDS
+    assert uid_import._cache_for(-5) == uid_import.CACHE_MIN_SECONDS
+    assert uid_import._cache_for(True) == uid_import.CACHE_MIN_SECONDS
+    assert uid_import._cache_for(None) == uid_import.CACHE_MIN_SECONDS
 
 
 def test_concurrent_lookups_for_one_uid_share_one_request(market, monkeypatch, db):
@@ -354,7 +354,7 @@ def test_concurrent_lookups_for_one_uid_share_one_request(market, monkeypatch, d
     results = []
 
     def look():
-        results.append(enka.fetch(UID)["name"])
+        results.append(uid_import.fetch(UID)["name"])
 
     threads = [threading.Thread(target=look) for _ in range(5)]
     for thread in threads:
@@ -376,8 +376,8 @@ def test_a_failure_is_shared_by_waiting_lookups(market, monkeypatch):
 
     def look():
         try:
-            enka.fetch(UID)
-        except enka.EnkaUnavailable as failure:
+            uid_import.fetch(UID)
+        except uid_import.UidImportUnavailable as failure:
             errors.append(failure)
 
     threads = [threading.Thread(target=look) for _ in range(3)]
@@ -396,10 +396,10 @@ def test_a_failure_is_shared_by_waiting_lookups(market, monkeypatch):
 def test_upstream_requests_are_bounded(monkeypatch):
     slots = threading.BoundedSemaphore(1)
     slots.acquire()
-    monkeypatch.setattr(enka, "_upstream_slots", slots)
-    monkeypatch.setattr(get_settings(), "enka_timeout", 0.05)
-    with pytest.raises(enka.EnkaSlow):
-        enka.fetch(UID)
+    monkeypatch.setattr(uid_import, "_upstream_slots", slots)
+    monkeypatch.setattr(get_settings(), "uid_import_timeout", 0.05)
+    with pytest.raises(uid_import.UidImportSlow):
+        uid_import.fetch(UID)
 
 
 LOOK_URL = "/api/editor/players/discord/{id}/look"
@@ -535,7 +535,7 @@ def test_a_look_follows_the_same_switch_and_upstream_errors(
     assert bot.post(url, json={"uid": UID}).status_code == 404
     Upstream(monkeypatch, fail=httpx.ReadTimeout("slow"))
     assert bot.post(url, {"uid": "700123457"}).status_code == 504
-    monkeypatch.setattr(get_settings(), "enka_enabled", False)
+    monkeypatch.setattr(get_settings(), "uid_import_enabled", False)
     upstream = Upstream(monkeypatch, player())
     assert bot.post(url, json={"uid": UID}).status_code == 503
     assert upstream.calls == []
@@ -546,8 +546,8 @@ def test_a_look_is_rate_limited_per_discord_user(login, bot, market, studio, mon
     login("admin")
     Upstream(monkeypatch, player())
     codes = [bot.post(LOOK_URL.format(id="id-member"), {"uid": UID}).status_code for _ in range(8)]
-    assert codes[: enka.LOOKUPS_PER_MINUTE] == [200] * enka.LOOKUPS_PER_MINUTE
-    assert codes[enka.LOOKUPS_PER_MINUTE :] == [429, 429]
+    assert codes[: uid_import.LOOKUPS_PER_MINUTE] == [200] * uid_import.LOOKUPS_PER_MINUTE
+    assert codes[uid_import.LOOKUPS_PER_MINUTE :] == [429, 429]
     assert bot.post(LOOK_URL.format(id="id-admin"), {"uid": UID}).status_code == 200
 
 
@@ -559,10 +559,10 @@ def test_an_unreachable_studio_manifest_is_unavailable(login, bot, market, monke
 
 
 def test_a_long_region_is_dropped_before_it_is_remembered():
-    reduced = enka.reduce({"region": "A" * 900_000, "player_info": {}})
+    reduced = uid_import.reduce({"region": "A" * 900_000, "player_info": {}})
     assert reduced["region"] is None
-    assert enka.reduce({"region": "ASIA", "player_info": {}})["region"] == "ASIA"
-    assert enka.reduce({"region": ["ASIA"], "player_info": {}})["region"] is None
+    assert uid_import.reduce({"region": "ASIA", "player_info": {}})["region"] == "ASIA"
+    assert uid_import.reduce({"region": ["ASIA"], "player_info": {}})["region"] is None
 
 
 def test_a_huge_number_from_upstream_is_ignored_not_a_crash(login, market, monkeypatch):
@@ -581,8 +581,8 @@ def test_a_huge_number_from_upstream_is_ignored_not_a_crash(login, market, monke
     response = ask(login("member"))
     assert response.status_code == 200, response.text
     assert [crop["id"] for crop in response.json()["market"]["crops"]] == ["wheat"]
-    assert enka._whole(2**53) is None
-    assert enka._whole(2**53 - 1) == 2**53 - 1
+    assert uid_import._whole(2**53) is None
+    assert uid_import._whole(2**53 - 1) == 2**53 - 1
 
 
 def test_deeply_nested_json_is_unreadable_not_a_crash(login, market, monkeypatch):
@@ -603,7 +603,7 @@ def test_a_throttled_upstream_is_asked_again_after_a_few_seconds(login, market, 
     upstream = Upstream(monkeypatch, status=429)
     who = login("member")
     ask(who)
-    enka._cache[UID] = (0.0, enka._cache[UID][1])
+    uid_import._cache[UID] = (0.0, uid_import._cache[UID][1])
     ask(who)
     assert len(upstream.calls) == 2
 
@@ -611,7 +611,7 @@ def test_a_throttled_upstream_is_asked_again_after_a_few_seconds(login, market, 
 class Dripping:
     def __init__(self, monkeypatch, pause):
         self.pause, self.calls = pause, 0
-        monkeypatch.setattr(enka.httpx, "stream", self)
+        monkeypatch.setattr(uid_import.httpx, "stream", self)
 
     status_code = 200
 
@@ -627,7 +627,7 @@ class Dripping:
 
 
 def test_a_slow_drip_is_cut_off_by_a_total_deadline(login, market, monkeypatch):
-    monkeypatch.setattr(enka, "DEADLINE_SECONDS", 0.2)
+    monkeypatch.setattr(uid_import, "DEADLINE_SECONDS", 0.2)
     Dripping(monkeypatch, 0.05)
     started = time.monotonic()
     assert ask(login("member")).status_code == 504
@@ -646,7 +646,7 @@ def test_non_ascii_digits_are_refused_by_both_routes(login, bot, monkeypatch, ui
 def test_a_look_is_limited_per_api_key_across_discord_users(
     login, bot, market, studio, monkeypatch
 ):
-    monkeypatch.setattr(enka, "KEY_LOOKUPS_PER_MINUTE", 3)
+    monkeypatch.setattr(uid_import, "KEY_LOOKUPS_PER_MINUTE", 3)
     for name in ("member", "admin", "editor"):
         login(name)
     Upstream(monkeypatch, player())

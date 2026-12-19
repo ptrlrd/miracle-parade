@@ -12,23 +12,25 @@ import type { Look } from "@/lib/character";
 import { useTranslations } from "next-intl";
 import { Button, Select, TextInput } from "@/app/components/ui";
 import { SERVERS, isServer } from "@/lib/daily-reset";
-import { retargetStarCode } from "@/lib/friend-card";
+import { retargetStarCode, starCodeServer } from "@/lib/friend-card";
 import {
   PLAYER_NAME_MAX,
   checkPlayerDraft,
   type PlayerField,
   type PlayerProfile,
 } from "@/lib/player-profile";
-import { UidImport } from "@/app/components/ui/UidImport";
+import { ImportNotice, useImportAvailable, useImportRunner } from "@/app/components/ui/UidImport";
 import {
   friendsFromPreview,
   importOutcome,
   starCodeConflict,
+  starCodeShownServer,
   planetFromPreview,
   playerFromPreview,
   savedLookFromPreview,
   type ImportField,
-} from "@/lib/enka-import";
+} from "@/lib/uid-import";
+import { CardPhotoNote, usePhotoState } from "./CardPhotoNote";
 import { BestFriendsField } from "./BestFriendsField";
 import { setPlayer, usePlayer } from "./player-store";
 
@@ -63,6 +65,7 @@ export function PlayerForm() {
   const serverName = useTranslations("server.names");
   const uid = useId();
   const player = usePlayer();
+  const importAvailable = useImportAvailable();
   const [edit, setEdit] = useState<{ base: PlayerProfile; draft: Draft } | null>(null);
   const [wrong, setWrong] = useState<PlayerField | null>(null);
   const [importedServer, setImportedServer] = useState<string | null>(null);
@@ -74,8 +77,55 @@ export function PlayerForm() {
   const planet = usePlanetName();
   const [updateLook, setUpdateLook] = useState(true);
   const [lookSaved, setLookSaved] = useState(false);
+  const [photoState, setRetake] = usePhotoState();
   const draft: Draft = edit && edit.base === player ? edit.draft : player;
   const codeMismatch = importedServer !== null && starCodeConflict(draft.starCode, draft.server) !== null;
+  const { phase, run, undo } = useImportRunner({
+    onImport: async (preview) => {
+      const before = { edit, staged };
+      const friends = friendsFromPreview(preview);
+      const hasPieces = preview.look.pieces.length + preview.dropped.pieces > 0;
+      const studio = hasPieces ? await settledManifest() : null;
+      const unread = hasPieces && studio?.status !== "ready";
+      const look =
+        studio?.status === "ready"
+          ? savedLookFromPreview(studio.manifest, preview, readCharacter())
+          : null;
+      const imported = playerFromPreview(draft, preview);
+      setEdit({ base: player, draft: imported });
+      setImportedServer(starCodeConflict(imported.starCode, imported.server) ? imported.server : null);
+      setStaged({
+        planet: preview.planet ? planetFromPreview(preview, planet, PLANET_NAME_MAX) : null,
+        friends: friends.length > 0 ? friends : null,
+        look: look ? { look: look.look, worn: look.worn, replaces: look.replaced } : null,
+      });
+      setUpdateLook(true);
+      setLookSaved(false);
+      setWrong(null);
+      setSaved(false);
+      setFriendsFailed(false);
+      const uses: ImportField[] = ["name", "server", "planet", "neighbors"];
+      const lookLeft = unread
+        ? 0
+        : look
+          ? look.left
+          : preview.look.pieces.length + preview.dropped.pieces;
+      if (look) uses.push("look");
+      return importOutcome(preview, uses, {
+        left: preview.dropped.neighbors + lookLeft,
+        leftBy: { neighbors: preview.dropped.neighbors, pieces: lookLeft },
+        overlap: look?.overlap,
+        lookUnread: unread,
+        undo: () => {
+          setImportedServer(null);
+          setEdit(before.edit);
+          setStaged(before.staged);
+        },
+      });
+    },
+    stamp: JSON.stringify([draft, staged]),
+    onBusy: setImporting,
+  });
   const labelClasses = "flex min-w-0 flex-col gap-1 text-small font-bold";
 
   const set = (field: keyof PlayerProfile) => (event: { target: { value: string } }) => {
@@ -104,16 +154,19 @@ export function PlayerForm() {
     setLookSaved(Boolean(staged.look && updateLook));
     const friends = staged.friends;
     setEdit(null);
-    setStaged(NOTHING_STAGED);
+    setStaged(friends ? { ...NOTHING_STAGED, friends } : NOTHING_STAGED);
     setWrong(null);
     setFriendsFailed(false);
     setSaved(true);
-    if (friends) {
-      setSaving(true);
-      const ok = await saveFriends(friends);
-      setSaving(false);
-      setFriendsFailed(!ok);
-    }
+    if (friends) await commitFriends(friends);
+  };
+
+  const commitFriends = async (friends: string[]) => {
+    setSaving(true);
+    const ok = await saveFriends(friends);
+    setSaving(false);
+    setFriendsFailed(!ok);
+    if (ok) setStaged((now) => (now.friends === friends ? { ...now, friends: null } : now));
   };
 
   return (
@@ -128,79 +181,50 @@ export function PlayerForm() {
         <p className="mt-1 max-w-measure text-small text-muted">{t("lead")}</p>
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
-        <UidImport
-          initialUid={draft.uid}
-          hint={imp("hints.player")}
-          disabled={saving}
-          onBusy={setImporting}
-          stamp={JSON.stringify([draft, staged])}
-          onImport={async (preview) => {
-            const before = { edit, staged };
-            const friends = friendsFromPreview(preview);
-            const hasPieces = preview.look.pieces.length + preview.dropped.pieces > 0;
-            const studio = hasPieces ? await settledManifest() : null;
-            const unread = hasPieces && studio?.status !== "ready";
-            const look =
-              studio?.status === "ready"
-                ? savedLookFromPreview(studio.manifest, preview, readCharacter())
-                : null;
-            const imported = playerFromPreview(draft, preview);
-            setEdit({ base: player, draft: imported });
-            setImportedServer(starCodeConflict(imported.starCode, imported.server) ? imported.server : null);
-            setStaged({
-              planet: preview.planet ? planetFromPreview(preview, planet, PLANET_NAME_MAX) : null,
-              friends: friends.length > 0 ? friends : null,
-              look: look ? { look: look.look, worn: look.worn, replaces: look.replaced } : null,
-            });
-            setUpdateLook(true);
-            setLookSaved(false);
-            setWrong(null);
-            setSaved(false);
-            setFriendsFailed(false);
-            const uses: ImportField[] = ["name", "server", "planet", "neighbors"];
-            const lookLeft = unread
-              ? 0
-              : look
-                ? look.left
-                : preview.look.pieces.length + preview.dropped.pieces;
-            if (look) uses.push("look");
-            return importOutcome(preview, uses, {
-              left: preview.dropped.neighbors + lookLeft,
-              leftBy: { neighbors: preview.dropped.neighbors, pieces: lookLeft },
-              overlap: look?.overlap,
-              lookUnread: unread,
-              undo: () => {
-                setImportedServer(null);
-                setEdit(before.edit);
-                setStaged(before.staged);
-              },
-            });
-          }}
-        />
-        <label className={labelClasses}>
-          {t("name")}
-          <TextInput id={PLAYER_NAME_FIELD} value={draft.name} onChange={set("name")} maxLength={PLAYER_NAME_MAX} autoComplete="off" />
-        </label>
-        <label className={labelClasses}>
-          {t("uid")}
-          <TextInput
-            value={draft.uid}
-            onChange={set("uid")}
-            inputMode="numeric"
-            pattern="[0-9]*"
-            maxLength={12}
-            autoComplete="off"
-            spellCheck={false}
-            aria-invalid={wrong === "uid"}
-            aria-describedby={`${uid}-uid-hint`}
-          />
+        <div className={`${labelClasses} sm:col-span-2`}>
+          <label htmlFor={`${uid}-uid`}>{t("uid")}</label>
+          <div className="flex items-start gap-2">
+            <TextInput
+              id={`${uid}-uid`}
+              className="min-w-0 flex-1"
+              value={draft.uid}
+              onChange={set("uid")}
+              onKeyDown={(event) => {
+                if (event.key !== "Enter" || !importAvailable) return;
+                event.preventDefault();
+                if (!saving) void run(draft.uid);
+              }}
+              inputMode="numeric"
+              pattern="[0-9]*"
+              maxLength={12}
+              autoComplete="off"
+              spellCheck={false}
+              aria-invalid={wrong === "uid"}
+              aria-describedby={`${uid}-uid-hint`}
+            />
+            {importAvailable && (
+              <Button
+                type="button"
+                className="min-h-11 flex-none"
+                disabled={importing || saving}
+                onClick={() => void run(draft.uid)}
+              >
+                {importing ? imp("loading") : imp("button")}
+              </Button>
+            )}
+          </div>
           <span
             id={`${uid}-uid-hint`}
             role={wrong === "uid" ? "alert" : undefined}
             className={wrong === "uid" ? "text-fine font-bold text-danger" : "text-fine font-normal text-muted"}
           >
-            {t("uidHint")}
+            {importAvailable && wrong !== "uid" ? imp("hints.player") : t("uidHint")}
           </span>
+          <ImportNotice phase={phase} onUndo={undo} />
+        </div>
+        <label className={labelClasses}>
+          {t("name")}
+          <TextInput id={PLAYER_NAME_FIELD} value={draft.name} onChange={set("name")} maxLength={PLAYER_NAME_MAX} autoComplete="off" />
         </label>
         <label className={labelClasses}>
           {t("server")}
@@ -230,7 +254,7 @@ export function PlayerForm() {
           {t("starCode")}
           <StarCodeInput
             value={draft.starCode}
-            server={draft.server}
+            server={starCodeShownServer(draft.starCode, draft.server)}
             onCode={(code, server) => {
               setEdit({ base: player, draft: { ...draft, starCode: code, server: server ?? draft.server } });
               setSaved(false);
@@ -246,17 +270,20 @@ export function PlayerForm() {
               wrong === "starCode" ? "text-fine font-bold text-danger" : "text-fine font-normal text-muted"
             }
           >
-            {codeMismatch ? imp("codeServer", { server: isServer(draft.server) ? serverName(draft.server) : "" }) : t("starCodeHint")}
+            {codeMismatch ? imp("codeServer", {
+                  typed: serverName(starCodeServer(draft.starCode) ?? "america"),
+                  server: isServer(draft.server) ? serverName(draft.server) : "",
+                }) : t("starCodeHint")}
           </span>
         </label>
-        <BestFriendsField staged={staged.friends} />
+        <BestFriendsField staged={staged.friends} unsaved={friendsFailed} />
       </div>
       <div className="flex flex-wrap items-center gap-3">
         <Button type="submit" className="min-h-11" disabled={importing || saving}>
           {t("save")}
         </Button>
         <span role="status" className="text-small text-muted">
-          {saved ? t("saved") : ""}
+          {saving ? t("savingFriends") : saved ? t("saved") : ""}
         </span>
       </div>
       {staged.planet !== null && staged.planet !== planet && (
@@ -279,21 +306,33 @@ export function PlayerForm() {
                 ? t("lookReplaces")
                 : t("lookStaged")
               : t("lookKept")}
-            {updateLook && ` ${t("lookCard")}`}
+            {updateLook && photoState.hasPhoto && ` ${t("lookCard")}`}
           </p>
         </div>
       )}
       {lookSaved && !staged.look && (
         <div className="flex flex-col gap-1 rounded-ctl bg-note p-3">
           <p role="status" className="text-small">
-            {t("lookSaved")}
+            {photoState.hasPhoto ? t("lookSaved") : t("lookSavedPlain")}
           </p>
-          <a href="#passport" className="link inline-flex min-h-11 items-center text-small font-bold">
-            {t("lookRetake")}
-          </a>
+          <CardPhotoNote state={photoState} onUpdated={() => setRetake(false)} />
         </div>
       )}
-      {friendsFailed && <Notice tone="error">{t("friendsFailed")}</Notice>}
+      {friendsFailed && staged.friends && (
+        <Notice tone="error">
+          {t("friendsFailed")}{" "}
+          <Button
+            type="button"
+            variant="quiet"
+            size="sm"
+            className="min-h-11!"
+            disabled={saving}
+            onClick={() => void commitFriends(staged.friends ?? [])}
+          >
+            {t("friendsRetry")}
+          </Button>
+        </Notice>
+      )}
     </form>
   );
 }

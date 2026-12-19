@@ -8,6 +8,7 @@ import { cn } from "@/lib/cn";
 import { StageNote } from "./ModelCanvas";
 import type { CameraPreset, CharacterScene, Motion } from "./character-scene";
 import type { SnapshotOptions } from "./orbit-stage";
+import type { PhotoView } from "@/lib/passport-recipe";
 
 export type StageStatus = "loading" | "ready" | "failed";
 
@@ -25,6 +26,16 @@ export interface StageHandle {
   orbit: (turns: number, tilts: number) => void;
   resetView: () => void;
   pixelRatio: () => number | null;
+  readView: () => PhotoView | null;
+  showView: (view: PhotoView) => boolean;
+  playingClip: () => string | null;
+  playbackTime: () => number | null;
+  seek: (time: number) => boolean;
+}
+
+export interface DressedState {
+  worn: number;
+  lost: number;
 }
 
 const DRESS_TIMEOUT = 30_000;
@@ -42,6 +53,7 @@ export function CharacterStage({
   pan = false,
   frozen = false,
   onStatus,
+  onDressed,
   onClipFailed,
   onAutoRotateStop,
   ref,
@@ -61,6 +73,7 @@ export function CharacterStage({
   pan?: boolean;
   frozen?: boolean;
   onStatus?: (status: StageStatus) => void;
+  onDressed?: (state: DressedState) => void;
   onClipFailed?: (id: string) => void;
   onAutoRotateStop?: () => void;
   ref?: Ref<StageHandle>;
@@ -77,12 +90,12 @@ export function CharacterStage({
   const [revealed, setRevealed] = useState(false);
   const [missing, setMissing] = useState(0);
   const [dressedKey, setDressedKey] = useState<string | null>(null);
-  const listeners = useRef({ onStatus, onClipFailed, onAutoRotateStop });
+  const listeners = useRef({ onStatus, onDressed, onClipFailed, onAutoRotateStop });
   const preset = useRef(cameraPreset);
   const antialias = quality?.antialias ?? true;
 
   useEffect(() => {
-    listeners.current = { onStatus, onClipFailed, onAutoRotateStop };
+    listeners.current = { onStatus, onDressed, onClipFailed, onAutoRotateStop };
   });
 
   useEffect(() => {
@@ -143,6 +156,7 @@ export function CharacterStage({
         setMissing(lost);
         if (dressedOnly && outfit.worn.length > 0 && lost >= outfit.worn.length) setFailed(true);
         else setDressedKey(lookKey);
+        listeners.current.onDressed?.({ worn: outfit.worn.length, lost });
       })
       .catch(() => {
         if (!stopped && dressedOnly) setFailed(true);
@@ -188,6 +202,11 @@ export function CharacterStage({
         else scene.view.resetView();
       },
       pixelRatio: () => (scene ? scene.pixelRatio : null),
+      readView: () => (scene ? scene.view.readView() : null),
+      showView: (view) => (scene ? scene.view.showView(view) : false),
+      playingClip: () => (scene ? scene.playingClip() : null),
+      playbackTime: () => (scene ? scene.playbackTime() : null),
+      seek: (time) => (scene ? scene.seek(time) : false),
     }),
     [scene],
   );

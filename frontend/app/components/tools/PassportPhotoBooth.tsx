@@ -1,13 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useRef, useState, type KeyboardEvent } from "react";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Camera, Minus, Pause, Play, Plus, RotateCcw } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useCharacterActions } from "@/app/components/character/actions-store";
-import { useCharacter } from "@/app/components/character/character-store";
 import { useCharacterManifest } from "@/app/components/character/manifest-store";
 import { CharacterStage, type StageHandle, type StageStatus } from "@/app/components/model/CharacterStage";
-import type { Motion } from "@/app/components/model/character-scene";
 import { ActionPicker } from "@/app/components/studio/ActionPicker";
 import { StudioDialog } from "@/app/components/studio/StudioDialog";
 import { stageButton } from "@/app/components/studio/studio-ui";
@@ -15,18 +13,18 @@ import { Button } from "@/app/components/ui";
 import { PhotoBackdrop } from "@/app/components/tools/PhotoBackdrop";
 import { PhotoBackgroundPicker } from "@/app/components/tools/PhotoBackgroundPicker";
 import { Link } from "@/i18n/navigation";
-import { resolveAction } from "@/lib/character-actions";
-import { STUDIO_PATH, resolveOutfit, withStarter } from "@/lib/character";
+import { isMenuAction } from "@/lib/character-actions";
+import { STUDIO_PATH } from "@/lib/character";
 import { ApiError, editorApi } from "@/lib/editor-api";
 import {
   PHOTO_RATIO,
   PHOTO_SIZE,
   blobBase64,
   composePhoto,
-  hasCharacter,
 } from "@/lib/passport-photo";
+import { makeRecipe } from "@/lib/passport-recipe";
 import { readBackground, writeBackground, type PhotoBackgroundId } from "@/lib/passport-backgrounds";
-import { profileLook } from "@/lib/profile-look";
+import { usePhotoLook, usePhotoMotion } from "@/app/components/tools/photo-scene";
 import { withReturn } from "@/lib/studio-return";
 
 const ORBIT_KEYS: Record<string, [number, number]> = {
@@ -47,13 +45,11 @@ export default function PassportPhotoBooth({
 }) {
   const t = useTranslations("marketBoard.card.booth");
   const view = useTranslations("studio.view");
-  const saved = useCharacter();
   const source = useCharacterManifest(true);
   const manifest = source.status === "ready" ? source.manifest : null;
   const actions = useCharacterActions();
   const index = actions.status === "ready" ? actions.index : null;
   const handle = useRef<StageHandle>(null);
-  const [wearing, setWearing] = useState<string[] | null>(null);
   const [pose, setPose] = useState<string | null>(null);
   const [frozen, setFrozen] = useState(false);
   const [autoRotate, setAutoRotate] = useState(true);
@@ -62,54 +58,13 @@ export default function PassportPhotoBooth({
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState("");
   const [background, setBackground] = useState<PhotoBackgroundId>(readBackground);
-  const own = hasCharacter(saved);
+  const { look, starterOutfit } = usePhotoLook(manifest);
+  const { motion } = usePhotoMotion(manifest, look, index, pose, unavailable);
 
   const chooseBackground = (id: PhotoBackgroundId) => {
     setBackground(id);
     writeBackground(id);
   };
-
-  useEffect(() => {
-    if (own) return;
-    let current = true;
-    editorApi
-      .blueprintSocial()
-      .then((me) => current && setWearing(me.profile?.wearing ?? []))
-      .catch(() => current && setWearing([]));
-    return () => {
-      current = false;
-    };
-  }, [own]);
-
-  const look = useMemo(() => {
-    if (!manifest) return null;
-    if (own && saved) return saved;
-    if (wearing && wearing.length > 0) return profileLook(manifest, saved, wearing);
-    return wearing ? withStarter(manifest, saved) : null;
-  }, [manifest, own, saved, wearing]);
-  const starterOutfit = !own && wearing !== null && wearing.length === 0;
-
-  const worn = useMemo(
-    () => (manifest && look ? resolveOutfit(manifest, look).worn.map((entry) => entry.piece) : []),
-    [manifest, look],
-  );
-  const resolved = index ? resolveAction(index, worn, pose) : null;
-  const clipId = resolved?.clip?.id ?? null;
-  const clipBroken = clipId ? unavailable.has(clipId) : false;
-  const motion = useMemo<Motion | null>(
-    () =>
-      resolved
-        ? {
-            clip: clipBroken ? null : resolved.clip,
-            rest: resolved.rest && !unavailable.has(resolved.rest.id) ? resolved.rest : null,
-            still: resolved.still,
-            handheldVisible: resolved.handheldVisible,
-            playing: Boolean(resolved.clip) && !clipBroken,
-          }
-        : null,
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [index, clipId, clipBroken, resolved?.handheldVisible, resolved?.still, resolved?.rest?.id, unavailable],
-  );
 
   const stopRotation = () => setAutoRotate(false);
   const pick = (id: string | null) => {
@@ -140,6 +95,8 @@ export default function PassportPhotoBooth({
   };
 
   async function use() {
+    const view = handle.current?.readView();
+    const at = handle.current?.playbackTime() ?? null;
     const figure = handle.current?.snapshot({ width: PHOTO_SIZE.width, height: PHOTO_SIZE.height, type: "image/png" });
     if (!figure) {
       setProblem(t("captureFailed"));
@@ -149,7 +106,10 @@ export default function PassportPhotoBooth({
     setProblem("");
     try {
       const picture = await composePhoto(figure, background);
-      const result = await editorApi.setPassportPhoto(await blobBase64(picture));
+      const recipe = view
+        ? makeRecipe({ background, pose: index && isMenuAction(index, pose) ? pose : null, at, view })
+        : null;
+      const result = await editorApi.setPassportPhoto(await blobBase64(picture), recipe);
       onSaved(result.photo);
     } catch (error) {
       setProblem(error instanceof ApiError && error.status === 503 ? t("off") : t("failed"));

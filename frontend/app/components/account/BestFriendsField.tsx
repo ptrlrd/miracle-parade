@@ -14,7 +14,7 @@ import { NEIGHBORS_MAX, withPiece } from "@/lib/profile-details";
 
 const NEIGHBOR_KINDS = ["neighbor"] as const;
 
-export function BestFriendsField({ staged = null }: { staged?: string[] | null }) {
+export function BestFriendsField({ staged = null, unsaved = false }: { staged?: string[] | null; unsaved?: boolean }) {
   const t = useTranslations("marketBoard.card.passport.friends");
   const social = useSocial();
   const index = usePieceIndex();
@@ -53,7 +53,7 @@ export function BestFriendsField({ staged = null }: { staged?: string[] | null }
           </span>
         </div>
         <span className="text-fine text-muted">
-          {staged ? t("staged") : needsName ? t("needName") : t("hint")}
+          {staged ? (unsaved ? t("unsaved") : t("staged")) : needsName ? t("needName") : t("hint")}
         </span>
       </div>
       {(staged || !needsName) && friends.length > 0 && (

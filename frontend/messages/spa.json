@@ -88,14 +88,11 @@
     "characterTitle": "Mi personaje",
     "player": {
       "title": "Sobre ti en el juego",
-      "lead": "Todos los campos son opcionales y solo tú puedes ver lo que escribas aquí. Tu servidor y tu código estelar se rellenan solos cuando publicas tu planeta en el Mercado o añades una tarjeta de amigo.",
-      "name": "Nombre de jugador",
       "uid": "UID",
       "uidHint": "Solo dígitos, de 6 a 12.",
       "server": "Servidor",
       "serverNone": "Sin definir",
       "starCode": "Código estelar",
-      "starCodeHint": "De 4 a 24 letras, dígitos o guiones.",
       "save": "Guardar",
       "saved": "Guardado."
     },
@@ -2551,7 +2548,6 @@
     "deleted": "Tu tarjeta se eliminó.",
     "expires": "En el tablón hasta el {date}. Guárdala de nuevo para mantenerla más tiempo.",
     "errors": {
-      "code": "Un código estelar tiene de 4 a 24 letras, dígitos o guiones.",
       "server": "Elige tu servidor.",
       "galaxy": "Elige tu galaxia.",
       "nameLong": "El nombre puede tener hasta 20 caracteres.",
@@ -2870,7 +2866,6 @@
       "title": "Anuncia tu planeta",
       "open": "Anuncia tu planeta",
       "cropsTitle": "Precios del mercado verde",
-      "cropsHint": "Escribe lo que tu mercado verde paga ahora mismo por la calidad normal. Los precios cambian a las 12:00 y a las 20:00, hora del servidor.",
       "cropsSearch": "Buscar cultivos",
       "whichGroup": "¿Qué tres busca tu mercado?",
       "required": "Obligatorio",
@@ -2888,7 +2883,6 @@
       "post": "Anunciar mi planeta",
       "update": "Actualizar mi anuncio",
       "cancel": "Cancelar",
-      "saved": "Tu planeta estará en el tablón durante 24 horas.",
       "deleted": "Tu anuncio se ha quitado.",
       "remembered": "Tu código estelar, tu servidor y una clave de edición de tu anuncio se quedan en este dispositivo para que la próxima actualización sea rápida.",
       "errors": {
@@ -2954,7 +2948,6 @@
     },
     "form": {
       "step": "Paso {step} de {total}",
-      "planet": "Tu planeta",
       "back": "Atrás",
       "next": "Siguiente",
       "lower": "Bajar el precio de {name}",

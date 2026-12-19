@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useCallback, useEffect, useId, useState } from "react";
 import { useTranslations } from "next-intl";
 import { MarketShareCard } from "@/app/components/tools/MarketShareCard";
 import { usePlanetSaves } from "@/app/components/account/planet-saved";
@@ -13,6 +13,8 @@ import { Button, EmptyState } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { ApiError, editorApi, type PassportState } from "@/lib/editor-api";
 import type { SaveOutcome } from "@/lib/latest-saver";
+import { PHOTO_CHANGED_EVENT } from "@/lib/passport-photo";
+import { readRecipe } from "@/lib/passport-recipe";
 import { passportStamp } from "@/lib/passport-stamp";
 import { cardThemeId, type CardThemeId } from "@/lib/share-card/card-themes";
 import { passportCardPath, type MarketCardFormat } from "@/lib/share-card/market";
@@ -38,12 +40,17 @@ export function PassportPanel() {
     };
   }, [saves]);
 
-  function reload() {
+  const reload = useCallback(() => {
     editorApi
       .passportState()
       .then(setState)
       .catch(() => undefined);
-  }
+  }, []);
+
+  useEffect(() => {
+    window.addEventListener(PHOTO_CHANGED_EVENT, reload);
+    return () => window.removeEventListener(PHOTO_CHANGED_EVENT, reload);
+  }, [reload]);
 
   async function changeUid(shown: boolean): Promise<boolean> {
     try {
@@ -121,6 +128,7 @@ export function PassportPanel() {
             shape={{ value: state.shape ?? "wide", onChange: changeShape }}
             theme={{ value: cardThemeId(state.theme), onChange: changeTheme }}
             onPhotoChange={reload}
+            recipe={readRecipe(state.recipe)}
             uid={{ available: player.uid !== "", shown: state.showUid, onChange: changeUid }}
           />
           <Link href="/market" className="link mt-3 inline-flex min-h-11 items-center text-small font-bold">

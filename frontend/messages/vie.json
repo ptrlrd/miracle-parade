@@ -88,14 +88,11 @@
     "characterTitle": "Nhân vật của tôi",
     "player": {
       "title": "Về bạn trong game",
-      "lead": "Mọi ô đều không bắt buộc, và chỉ bạn mới thấy những gì bạn nhập ở đây. Máy chủ và Mã Trời Sao của bạn sẽ được điền sẵn khi bạn đăng hành tinh lên Chợ hoặc thêm thẻ bạn bè.",
-      "name": "Tên người chơi",
       "uid": "UID",
       "uidHint": "Chỉ gồm chữ số, từ 6 đến 12.",
       "server": "Máy chủ",
       "serverNone": "Chưa đặt",
       "starCode": "Mã Trời Sao",
-      "starCodeHint": "Từ 4 đến 24 chữ cái, chữ số hoặc dấu gạch ngang.",
       "save": "Lưu",
       "saved": "Đã lưu."
     },
@@ -2551,7 +2548,6 @@
     "deleted": "Thẻ của bạn đã được xóa.",
     "expires": "Hiển thị trên bảng đến {date}. Hãy lưu lại để giữ thẻ lâu hơn.",
     "errors": {
-      "code": "Mã Trời Sao gồm 4 đến 24 chữ cái, chữ số hoặc dấu gạch ngang.",
       "server": "Hãy chọn máy chủ của bạn.",
       "galaxy": "Hãy chọn thiên hà của bạn.",
       "nameLong": "Tên dài tối đa 20 ký tự.",
@@ -2870,7 +2866,6 @@
       "title": "Đăng hành tinh của bạn",
       "open": "Đăng hành tinh của bạn",
       "cropsTitle": "Giá Chợ Xanh",
-      "cropsHint": "Nhập giá Chợ Xanh của bạn đang thu mua cho hạng thường. Giá thay đổi lúc 12:00 và 20:00 theo giờ máy chủ.",
       "cropsSearch": "Tìm cây trồng",
       "whichGroup": "Chợ của bạn thu mua ba loại nào?",
       "required": "Bắt buộc",
@@ -2888,7 +2883,6 @@
       "post": "Đăng hành tinh của tôi",
       "update": "Cập nhật tin của tôi",
       "cancel": "Hủy",
-      "saved": "Hành tinh của bạn có mặt trên bảng trong 24 giờ.",
       "deleted": "Tin đăng của bạn đã được gỡ.",
       "remembered": "Mã Trời Sao, máy chủ và khóa chỉnh sửa tin đăng của bạn được lưu trên thiết bị này để lần cập nhật sau nhanh hơn.",
       "errors": {
@@ -2954,7 +2948,6 @@
     },
     "form": {
       "step": "Bước {step}/{total}",
-      "planet": "Hành tinh của bạn",
       "back": "Quay lại",
       "next": "Tiếp",
       "lower": "Giảm giá {name}",

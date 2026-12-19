@@ -85,8 +85,26 @@ class PassportIn(StrictModel):
         return self
 
 
+class RecipeViewIn(StrictModel):
+    turn: float = Field(ge=-7, le=7)
+    tilt: float = Field(ge=0, le=3.2)
+    zoom: float = Field(ge=0.05, le=5)
+    x: float = Field(ge=-10, le=10)
+    y: float = Field(ge=-10, le=10)
+    z: float = Field(ge=-10, le=10)
+
+
+class RecipeIn(StrictModel):
+    v: Literal[1]
+    bg: str = Field(pattern=r"^[a-z]{2,16}$")
+    pose: str | None = Field(None, pattern=r"^[A-Za-z0-9_.:-]{1,80}$")
+    at: float = Field(ge=0, le=600)
+    view: RecipeViewIn
+
+
 class PhotoIn(StrictModel):
     data: str = Field(max_length=PHOTO_CHARS)
+    recipe: RecipeIn | None = None
 
 
 class OwnerIn(StrictModel):
@@ -389,7 +407,9 @@ def passport_card(
     description="Set the signed-in member's passport photo, the picture that fills the photo "
     "frame of every share card of their listings. Send `data` (base64 or an image data URL) "
     "of a PNG, JPEG or WebP portrait with a 5 to 7 shape. It is re-encoded as JPEG without "
-    "metadata. One picture per account; a new one replaces the old.",
+    "metadata. One picture per account; a new one replaces the old. Send `recipe` (version, "
+    "background, pose, animation time and camera view) when the picture was taken from the "
+    "3D character so the site can retake it later; without it the account keeps no recipe.",
 )
 def passport_photo_set(
     body: PhotoIn,
@@ -411,7 +431,8 @@ def passport_photo_set(
     except (binascii.Error, ValueError) as wrong:
         raise Invalid("The photo could not be read.") from wrong
     try:
-        user = market.set_photo(db, principal.user, raw)
+        recipe = body.recipe.model_dump() if body.recipe else None
+        user = market.set_photo(db, principal.user, raw, recipe)
     except uploads.UploadsOff as off:
         raise HTTPException(503, "Picture uploads are not available right now.") from off
     return market.passport_state(db, user)

@@ -41,6 +41,28 @@ export async function composePhoto(figure: string, background: PhotoBackgroundId
   return encode(canvas);
 }
 
+export const FIGURE_SAMPLE = { width: 36, height: 50 } as const;
+export const FIGURE_MIN_COVER = 0.04;
+export const PHOTO_CHANGED_EVENT = "mp-passport-photo-change";
+
+export async function hasFigure(figure: string): Promise<boolean> {
+  const { width, height } = FIGURE_SAMPLE;
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const context = canvas.getContext("2d", { willReadFrequently: true });
+  if (!context) return false;
+  context.drawImage(await load(figure), 0, 0, width, height);
+  const { data } = context.getImageData(0, 0, width, height);
+  let covered = 0;
+  for (let at = 3; at < data.length; at += 4) if (data[at] > 16) covered += 1;
+  return covered / (width * height) >= FIGURE_MIN_COVER;
+}
+
+export function announcePhotoChange(): void {
+  window.dispatchEvent(new Event(PHOTO_CHANGED_EVENT));
+}
+
 export function blobBase64(blob: Blob): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();

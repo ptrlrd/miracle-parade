@@ -20,6 +20,7 @@ import {
   WebGLRenderer,
   type Material,
 } from "three";
+import { frameOf, viewOf, type PhotoView } from "@/lib/passport-recipe";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 
@@ -470,6 +471,38 @@ export class OrbitStage {
       },
       false,
     );
+  }
+
+  readView(): PhotoView | null {
+    const fit = this.fit;
+    if (!fit) return null;
+    const offset = this.camera.position.clone().sub(this.controls.target);
+    const target = this.goal?.target ?? this.controls.target;
+    const direction = this.goal?.direction ?? offset.clone().normalize();
+    return viewOf(
+      {
+        target: target.toArray(),
+        direction: direction.toArray(),
+        distance: this.goal?.distance ?? offset.length(),
+      },
+      { center: fit.center.toArray(), distance: fit.distance },
+    );
+  }
+
+  showView(view: PhotoView): boolean {
+    const fit = this.fit;
+    if (!fit) return false;
+    const frame = frameOf(view, { center: fit.center.toArray(), distance: fit.distance });
+    this.controls.autoRotate = false;
+    this.settle(
+      {
+        target: new Vector3().fromArray(frame.target),
+        distance: MathUtils.clamp(frame.distance, this.controls.minDistance, this.controls.maxDistance),
+        direction: new Vector3().fromArray(frame.direction),
+      },
+      true,
+    );
+    return true;
   }
 
   follow(target: Vector3, delta: number): void {

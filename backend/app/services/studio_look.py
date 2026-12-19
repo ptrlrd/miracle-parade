@@ -257,7 +257,7 @@ def _download() -> Manifest | None:
         with httpx.stream(
             "GET",
             settings.studio_manifest_url,
-            headers={"user-agent": settings.enka_user_agent, "accept": "application/json"},
+            headers={"user-agent": settings.uid_import_user_agent, "accept": "application/json"},
             timeout=MANIFEST_TIMEOUT_SECONDS,
             follow_redirects=False,
         ) as response:

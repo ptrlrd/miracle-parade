@@ -88,14 +88,11 @@
     "characterTitle": "Il mio personaggio",
     "player": {
       "title": "Su di te nel gioco",
-      "lead": "Ogni campo è facoltativo e solo tu puoi vedere ciò che inserisci qui. Il tuo server e il tuo Codice stellare vengono compilati per te quando inserisci il tuo pianeta nel Mercato o aggiungi una scheda amico.",
-      "name": "Nome giocatore",
       "uid": "UID",
       "uidHint": "Solo cifre, da 6 a 12.",
       "server": "Server",
       "serverNone": "Non impostato",
       "starCode": "Codice stellare",
-      "starCodeHint": "Da 4 a 24 lettere, cifre o trattini.",
       "save": "Salva",
       "saved": "Salvato."
     },
@@ -2551,7 +2548,6 @@
     "deleted": "La tua scheda è stata eliminata.",
     "expires": "In bacheca fino al {date}. Salvala di nuovo per tenerla più a lungo.",
     "errors": {
-      "code": "Un Codice stellare ha da 4 a 24 lettere, cifre o trattini.",
       "server": "Scegli il tuo server.",
       "galaxy": "Scegli la tua galassia.",
       "nameLong": "Il nome può avere al massimo 20 caratteri.",
@@ -2870,7 +2866,6 @@
       "title": "Inserisci il tuo pianeta",
       "open": "Inserisci il tuo pianeta",
       "cropsTitle": "Prezzi del Mercato giornaliero",
-      "cropsHint": "Scrivi quanto paga in questo momento il tuo Mercato giornaliero per la qualità normale. I prezzi cambiano alle 12:00 e alle 20:00, ora del server.",
       "cropsSearch": "Cerca colture",
       "whichGroup": "Quali tre cerca il tuo mercato?",
       "required": "Obbligatorio",
@@ -2888,7 +2883,6 @@
       "post": "Inserisci il mio pianeta",
       "update": "Aggiorna il mio annuncio",
       "cancel": "Annulla",
-      "saved": "Il tuo pianeta resta in bacheca per 24 ore.",
       "deleted": "Il tuo annuncio è stato rimosso.",
       "remembered": "Il tuo Codice stellare, il server e una chiave di modifica del tuo annuncio restano su questo dispositivo, così il prossimo aggiornamento è veloce.",
       "errors": {
@@ -2954,7 +2948,6 @@
     },
     "form": {
       "step": "Passo {step} di {total}",
-      "planet": "Il tuo pianeta",
       "back": "Indietro",
       "next": "Avanti",
       "lower": "Abbassa il prezzo di {name}",

@@ -11,7 +11,7 @@ import { Button, TextInput } from "@/app/components/ui";
 import { ImportNotice, useImportRunner } from "@/app/components/ui/UidImport";
 import { StarCodeInput } from "@/app/components/ui/StarCodeInput";
 import { isServer, type GameServer } from "@/lib/daily-reset";
-import { importOutcome, marketFromPreview, type ImportField, type ImportOutcome } from "@/lib/enka-import";
+import { importOutcome, marketFromPreview, type ImportField, type ImportOutcome } from "@/lib/uid-import";
 import { starCodeError } from "@/lib/friend-card";
 import type { MarketCatalog, MarketDraft } from "@/lib/market-board";
 

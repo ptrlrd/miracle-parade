@@ -13,9 +13,9 @@ import {
   cleanUid,
   importProblem,
   previewIsEmpty,
-  type EnkaPreview,
+  type UidPreview,
   type ImportOutcome,
-} from "@/lib/enka-import";
+} from "@/lib/uid-import";
 
 export type ImportPhase =
   | { kind: "idle" }
@@ -64,7 +64,7 @@ export function useImportRunner({
   stamp,
   onBusy,
 }: {
-  onImport: (preview: EnkaPreview) => ImportOutcome | null | Promise<ImportOutcome | null>;
+  onImport: (preview: UidPreview) => ImportOutcome | null | Promise<ImportOutcome | null>;
   stamp?: unknown;
   onBusy?: (busy: boolean) => void;
 }) {
@@ -211,7 +211,6 @@ export function ImportNotice({
 
 export function UidImport({
   initialUid = "",
-  hint,
   title,
   disabled = false,
   stamp,
@@ -219,12 +218,11 @@ export function UidImport({
   onImport,
 }: {
   initialUid?: string;
-  hint?: string;
   title?: string | null;
   disabled?: boolean;
   stamp?: unknown;
   onBusy?: (busy: boolean) => void;
-  onImport: (preview: EnkaPreview) => ImportOutcome | null | Promise<ImportOutcome | null>;
+  onImport: (preview: UidPreview) => ImportOutcome | null | Promise<ImportOutcome | null>;
 }) {
   const t = useTranslations("uidImport");
   const id = useId();
@@ -250,15 +248,10 @@ export function UidImport({
       aria-label={heading ? undefined : t("title")}
       className="flex min-w-0 flex-col gap-2 rounded-ctl bg-note p-3 sm:col-span-2"
     >
-      {(heading || hint) && (
-        <div>
-          {heading && (
-            <span id={`${id}-title`} className="text-small font-bold">
-              {heading}
-            </span>
-          )}
-          {hint && <p className="text-fine text-muted">{hint}</p>}
-        </div>
+      {heading && (
+        <span id={`${id}-title`} className="text-small font-bold">
+          {heading}
+        </span>
       )}
       <div className="flex flex-wrap items-end gap-2">
         <label className="flex min-w-0 flex-1 flex-col gap-1 text-fine font-bold">

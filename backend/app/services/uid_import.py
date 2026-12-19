@@ -14,7 +14,7 @@ from app.serialize import public_condition
 from app.services import market, studio_look
 from app.services.editing import NotFound, ServiceError
 
-logger = logging.getLogger("miracleparade.enka")
+logger = logging.getLogger("miracleparade.uid_import")
 
 LOOKUPS_PER_MINUTE = 6
 LOOKUPS_PER_HOUR = 40
@@ -47,15 +47,15 @@ REGIONS = {
 }
 
 
-class EnkaOff(ServiceError):
+class UidImportOff(ServiceError):
     status = 503
 
 
-class EnkaUnavailable(ServiceError):
+class UidImportUnavailable(ServiceError):
     status = 502
 
 
-class EnkaSlow(ServiceError):
+class UidImportSlow(ServiceError):
     status = 504
 
 
@@ -73,7 +73,7 @@ _upstream_slots = threading.BoundedSemaphore(UPSTREAM_SLOTS)
 
 
 def enabled() -> bool:
-    return get_settings().enka_enabled
+    return get_settings().uid_import_enabled
 
 
 def reset_cache() -> None:
@@ -189,14 +189,14 @@ def _remembered(uid: str) -> Any | None:
 
 def _download(uid: str) -> dict[str, Any]:
     settings = get_settings()
-    if not _upstream_slots.acquire(timeout=settings.enka_timeout):
-        raise EnkaSlow("The player lookup is busy. Try again in a minute.")
+    if not _upstream_slots.acquire(timeout=settings.uid_import_timeout):
+        raise UidImportSlow("The player lookup is busy. Try again in a minute.")
     try:
         with httpx.stream(
             "GET",
-            f"{settings.enka_url}{uid}",
-            headers={"user-agent": settings.enka_user_agent, "accept": "application/json"},
-            timeout=settings.enka_timeout,
+            f"{settings.uid_import_url}{uid}",
+            headers={"user-agent": settings.uid_import_user_agent, "accept": "application/json"},
+            timeout=settings.uid_import_timeout,
             follow_redirects=False,
         ) as response:
             if response.status_code in (400, 404):
@@ -205,31 +205,31 @@ def _download(uid: str) -> dict[str, Any]:
             if response.status_code == 429 or response.status_code >= 500:
                 _remember(uid, UPSTREAM_FAILURE_SECONDS, "unavailable")
             if response.status_code != 200:
-                logger.warning("enka answered %s", response.status_code)
-                raise EnkaUnavailable("The player lookup is not answering.")
+                logger.warning("upstream answered %s", response.status_code)
+                raise UidImportUnavailable("The player lookup is not answering.")
             body = bytearray()
             deadline = time.monotonic() + DEADLINE_SECONDS
             for chunk in response.iter_bytes():
                 body.extend(chunk)
                 if time.monotonic() > deadline:
-                    raise EnkaSlow("The player lookup took too long.")
+                    raise UidImportSlow("The player lookup took too long.")
                 if len(body) > BODY_MAX_BYTES:
-                    logger.warning("enka body too large")
-                    raise EnkaUnavailable("The player lookup sent something unreadable.")
+                    logger.warning("upstream body too large")
+                    raise UidImportUnavailable("The player lookup sent something unreadable.")
     except httpx.TimeoutException as slow:
-        logger.warning("enka timed out")
-        raise EnkaSlow("The player lookup took too long.") from slow
+        logger.warning("upstream timed out")
+        raise UidImportSlow("The player lookup took too long.") from slow
     except httpx.HTTPError as down:
-        logger.warning("enka failed: %s", down.__class__.__name__)
-        raise EnkaUnavailable("The player lookup is not answering.") from down
+        logger.warning("upstream failed: %s", down.__class__.__name__)
+        raise UidImportUnavailable("The player lookup is not answering.") from down
     finally:
         _upstream_slots.release()
     try:
         raw = json.loads(bytes(body))
     except (ValueError, RecursionError) as wrong:
-        raise EnkaUnavailable("The player lookup sent something unreadable.") from wrong
+        raise UidImportUnavailable("The player lookup sent something unreadable.") from wrong
     if not isinstance(raw, dict) or not isinstance(raw.get("player_info"), dict):
-        raise EnkaUnavailable("The player lookup sent something unreadable.")
+        raise UidImportUnavailable("The player lookup sent something unreadable.")
     reduced = reduce(raw)
     _remember(uid, _cache_for(raw.get("ttl")), reduced)
     return reduced
@@ -240,7 +240,7 @@ def fetch(uid: str) -> dict[str, Any]:
     if cached == "missing":
         raise NotFound("No player has that UID.")
     if cached == "unavailable":
-        raise EnkaUnavailable("The player lookup is not answering.")
+        raise UidImportUnavailable("The player lookup is not answering.")
     if cached is not None:
         return cached
     with _cache_lock:
@@ -249,12 +249,12 @@ def fetch(uid: str) -> dict[str, Any]:
         if flight is None:
             flight = _flights[uid] = _Flight()
     if not leader:
-        if not flight.done.wait(get_settings().enka_timeout * 2):
-            raise EnkaSlow("The player lookup took too long.")
+        if not flight.done.wait(get_settings().uid_import_timeout * 2):
+            raise UidImportSlow("The player lookup took too long.")
         if flight.error is not None:
             raise flight.error
         if flight.value is None:
-            raise EnkaUnavailable("The player lookup is not answering.")
+            raise UidImportUnavailable("The player lookup is not answering.")
         return flight.value
     try:
         flight.value = _download(uid)

@@ -102,6 +102,7 @@ class User(Base):
     passport_theme: Mapped[str] = mapped_column(
         Text, default="classic", server_default=text("'classic'")
     )
+    passport_recipe: Mapped[dict[str, Any] | None] = mapped_column(JSONB, nullable=True)
 
 
 class UserSession(Base):

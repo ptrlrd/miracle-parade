@@ -2,7 +2,7 @@
   "site": {
     "name": "Miracle Parade",
     "tagline": "A community wiki and database for Petit Planet",
-    "description": "Unofficial fan-made wiki and database for Petit Planet: neighbors, creatures, crops, furniture, recipes and planetoids.",
+    "description": "Miracle Parade is a fan-made Petit Planet wiki and database: look up Neighbors, furniture, recipes, creatures and planetoids, plus redeem codes and market prices.",
     "disclaimer": "Miracle Parade is an unofficial fan site. It is not affiliated with, endorsed by or sponsored by HoYoverse or miHoYo. Petit Planet and all related names are trademarks of their respective owners.",
     "sampleDataNotice": "Development preview: all entries are placeholder sample data.",
     "developers": "Developers & API",
@@ -221,8 +221,8 @@
     "characterLead": "This is the character your set pages, your passport photo and your public profile show. My Look is where you change it.",
     "player": {
       "title": "About you in the game",
-      "lead": "Every field is optional, and only you can see what you enter here. Your server and Star Code are filled in for you when you list your planet on the Market or add a friend card.",
-      "name": "Player name",
+      "lead": "Everything here is optional. Your server and Star Code are filled in for you when you list your planet on the Market or add a friend card.",
+      "name": "In-game name",
       "uid": "UID",
       "uidHint": "Digits only, 6 to 12.",
       "server": "Server",
@@ -231,15 +231,20 @@
       "starCodeHint": "Starts with USA, EUR, ASIA or THM, then 6 to 10 letters or digits, like USA-1234567908.",
       "save": "Save",
       "saved": "Saved.",
+      "savingFriends": "Saving your best friends…",
       "planetStaged": "Your planet name will be set to {name} when you save.",
-      "friendsFailed": "Your details were saved, but your best friends could not be saved yet. Add them below.",
+      "friendsFailed": "Your details are saved. Your best friends are not saved yet.",
       "lookUpdate": "{count, plural, =1 {Update my outfit too (# piece worn)} other {Update my outfit too (# pieces worn)}}",
-      "lookStaged": "Your saved outfit will be set to what that player wears when you save.",
-      "lookCard": "Your passport card photo does not change by itself. Retake it after saving to show the new look.",
-      "lookSaved": "Your saved outfit is updated. Your passport card photo stays as it was until you retake it.",
-      "lookRetake": "Retake my card photo",
-      "lookReplaces": "Your saved outfit will be replaced when you save. Your skin, hair and eye colors stay. Untick to keep your current look.",
-      "lookKept": "Your current look stays as it is."
+      "lookStaged": "Your saved outfit will be set to what your character wears when you save.",
+      "lookCard": "Your passport photo still shows the old look until you update it.",
+      "lookSaved": "Your outfit is saved. Your passport photo still shows the old look.",
+      "lookSavedPlain": "Your outfit is saved.",
+      "lookTake": "Take my passport photo",
+      "lookRetake": "Update my passport photo",
+      "lookOneTap": "One tap updates it to your new look.",
+      "lookReplaces": "Your saved outfit will be replaced when you save. Skin, hair and eye colors stay.",
+      "lookKept": "Your current look stays as it is.",
+      "friendsRetry": "Try again"
     },
     "askStats": {
       "title": "Ask the site: most asked",
@@ -2613,7 +2618,7 @@
       "reset": "Reset outfit",
       "scan": "Scan a screenshot",
       "saved": "{count, plural, =0 {Saved looks} one {# saved look} other {# saved looks}}",
-      "uid": "Import my look from a UID"
+      "uid": "Import from UID"
     },
     "actions": {
       "label": "Pose",
@@ -2782,10 +2787,10 @@
     "emptyCategory": "Nothing in this category yet.",
     "uid": {
       "title": "Import from UID",
-      "lead": "Puts the clothes your character is wearing in the game onto the model. Your current look is replaced and you can undo it.",
+      "lead": "Puts the outfit your character wears in the game onto your character. Your current look is replaced. Undo in the toolbar brings it back.",
       "close": "Close",
       "worn": "{count, plural, =1 {Imported # piece} other {Imported # pieces}}",
-      "colors": "Skin, hair and eye colors are not imported. Pick them in the studio."
+      "colors": "Skin, hair and eye colors stay the same."
     }
   },
   "look": {
@@ -3406,16 +3411,16 @@
       "title": "List your planet",
       "open": "List your planet",
       "cropsTitle": "Greenmarket prices",
-      "cropsHint": "Type what your Greenmarket pays for a regular one right now. Prices change at 12:00 and 20:00 server time.",
+      "cropsHint": "Type what your Greenmarket pays for each crop today.",
       "cropsSearch": "Search crops",
       "whichGroup": "Which three does your market want?",
       "required": "Required",
       "missing": "Add the price for {crops}: every listing needs this week's market prices.",
       "noCatalog": "The crop and item lists are not reachable right now.",
       "goodsTitle": "Glenn's Goods today",
-      "goodsHint": "Optional: tap what your Glenn's Goods has today. Shop prices are fixed, so there is nothing to type.",
+      "goodsHint": "Tap what your Glenn's Goods sells today.",
       "goodsPicked": "Picked today",
-      "goodsFull": "You have picked the most you can list, so the other items are turned off. Remove one to pick another.",
+      "goodsFull": "You can list up to {max} items. Remove one to pick another.",
       "showAllPicked": "Show all {count} picked",
       "showFewerPicked": "Show fewer",
       "priceFixed": "{price} Dough",
@@ -3433,7 +3438,7 @@
       "post": "List my planet",
       "update": "Update my listing",
       "cancel": "Cancel",
-      "saved": "Your planet is on the board for 24 hours.",
+      "saved": "Your planet is listed for 24 hours.",
       "deleted": "Your listing was removed.",
       "remembered": "Your Star Code, server and an edit key for your listing stay on this device, so the next update is quick.",
       "errors": {
@@ -3446,13 +3451,13 @@
       }
     },
     "import": {
-      "title": "List your prices",
-      "lead": "Enter your UID and Star Code. Your server, in-game name, planet name and crop prices are filled in for you.",
+      "title": "List your planet",
+      "lead": "Type your UID and Star Code. Your server, name, planet and prices fill in from your UID.",
       "uid": "UID",
-      "button": "Import and review",
+      "button": "Import from UID",
       "importing": "Importing",
       "checking": "Checking whether importing is available.",
-      "otherWays": "Or fill it in another way",
+      "otherWays": "Or without a UID",
       "byHand": "Enter prices by hand",
       "picture": "List from a picture"
     },
@@ -3512,7 +3517,7 @@
     },
     "form": {
       "step": "Step {step} of {total}",
-      "planet": "Your planet",
+      "planet": "Your details",
       "back": "Back",
       "next": "Next",
       "lower": "Lower the price of {name}",
@@ -3605,7 +3610,21 @@
         "alt": "Your passport photo",
         "none": "Without a photo your passport shows your first best friend, or stays simple if you have not picked any.",
         "removeFailed": "Could not remove the photo.",
-        "removed": "Photo removed"
+        "removed": "Photo removed",
+        "update": "Update my passport photo",
+        "updating": "Updating your passport photo",
+        "updated": "Your passport photo is updated.",
+        "updateHint": "Retakes the photo with your saved look and the same pose, framing and background.",
+        "retakeOnce": "Retake your passport photo once with the photo booth. After that, updating it is one tap.",
+        "updateProblem": {
+          "load": "Your character could not be loaded, so your photo was not changed. Try again.",
+          "pose": "The pose in this photo is no longer available. Use Change photo to retake it.",
+          "pieces": "Some of your pieces did not load, so your photo was not changed. Try again.",
+          "blank": "The picture came out empty, so your photo was not changed. Try again.",
+          "off": "Photo uploads are not available right now.",
+          "limit": "You have updated your photo a lot just now. Try again in a little while.",
+          "failed": "Could not update the photo. Try again."
+        }
       },
       "booth": {
         "title": "Photo booth",
@@ -3646,7 +3665,7 @@
       },
       "passport": {
         "title": "Your passport",
-        "lead": "Your Planet Passport is made from the details above: your player name, Star Code and best friends (the first one is the big picture), plus an optional photo of your 3D character. It updates when you edit them, and it shows your prices while you have a listing on the Market.",
+        "lead": "Your Planet Passport is made from the details above: your in-game name, Star Code and best friends (the first one is the big picture), plus an optional photo of your 3D character. It updates when you edit them, and it shows your prices while you have a listing on the Market.",
         "market": "Post on the Market",
         "friends": {
           "title": "Best friends",
@@ -3656,7 +3675,8 @@
           "needName": "Save your in-game name first to pick best friends. Your MiniCorner profile is made from it.",
           "saving": "Saving...",
           "failed": "Could not save your best friends. Try again.",
-          "staged": "Imported from your profile. They are saved when you save your details."
+          "staged": "Imported from your profile. They are saved when you save your details.",
+          "unsaved": "These best friends are not saved yet."
         },
         "emptyLead": "Add your in-game name and Star Code above, and your passport shows up here.",
         "emptyAction": "Make my passport"
@@ -4654,25 +4674,25 @@
   "uidImport": {
     "title": "Import from UID",
     "hints": {
-      "player": "Fills in the form below from your public in-game profile. Review it, then save."
+      "player": "Type your UID and press Import. Check what filled in, then press Save."
     },
-    "uid": "In-game UID",
-    "codeServer": "This planet is on the {server} server, so the Star Code has to be the one for this planet. Enter it before you go on.",
+    "uid": "UID",
+    "codeServer": "Your Star Code is for {typed}, but this planet is on {server}. Enter the {server} Star Code.",
     "button": "Import",
     "loading": "Importing",
-    "waiting": "Looking up your profile.",
+    "waiting": "Getting your details.",
     "filled": "Filled in: {fields}.",
     "onlyServer": "Only your server was found on that profile.",
     "missing": "Not found on the profile: {fields}.",
     "left": {
-      "other": "{count, plural, =1 {# thing was left out because the site does not list it yet.} other {# things were left out because the site does not list them yet.}}",
-      "pieces": "{count, plural, =1 {# outfit piece is not something the site lists yet.} other {# outfit pieces are not something the site lists yet.}}",
-      "neighbors": "{count, plural, =1 {# favorite Neighbor is not something the site lists yet.} other {# favorite Neighbors are not something the site lists yet.}}",
-      "crops": "{count, plural, =1 {# crop price could not be used because the crop is unknown or the price is out of range.} other {# crop prices could not be used because the crop is unknown or the price is out of range.}}",
-      "shop": "{count, plural, =1 {# stall item is not something the site lists yet.} other {# stall items are not something the site lists yet.}}"
+      "other": "{count, plural, =1 {# item could not be shown, so it was left out.} other {# items could not be shown, so they were left out.}}",
+      "pieces": "{count, plural, =1 {# outfit piece could not be shown, so it was left out.} other {# outfit pieces could not be shown, so they were left out.}}",
+      "neighbors": "{count, plural, =1 {# best friend could not be matched.} other {# best friends could not be matched.}}",
+      "crops": "{count, plural, =1 {# crop price did not fit the Greenmarket list.} other {# crop prices did not fit the Greenmarket list.}}",
+      "shop": "{count, plural, =1 {# Glenn's Goods item could not be matched.} other {# Glenn's Goods items could not be matched.}}"
     },
-    "lookUnread": "Your outfit could not be read this time, so it was left as it is. Try importing again in a moment.",
-    "overlap": "{count, plural, =1 {# piece shares a slot with another one, so only one of them fits.} other {# pieces share a slot with another one, so only one of each fits.}}",
+    "lookUnread": "Your outfit could not be read, so it was not changed. Press Import again in a moment.",
+    "overlap": "{count, plural, =1 {# outfit piece clashes with another, so only one was kept.} other {# outfit pieces clash with another, so only one was kept.}}",
     "listing": "Listing as {name} on {server}.",
     "listingName": "Listing as {name}.",
     "listingServer": "Listing on {server}.",
@@ -4682,18 +4702,18 @@
       "name": "in-game name",
       "planet": "planet name",
       "server": "server",
-      "neighbors": "favorite Neighbors",
+      "neighbors": "best friends",
       "prices": "market prices",
       "look": "outfit"
     },
     "problems": {
       "badUid": "A UID is 6 to 12 digits.",
       "notFound": "No player has that UID. Check the digits.",
-      "slow": "The lookup took too long. Try again in a minute.",
-      "unavailable": "The lookup is not available right now. You can still fill it in by hand.",
-      "limited": "Too many lookups. Wait a minute and try again.",
+      "slow": "That took too long. Press Import again in a minute.",
+      "unavailable": "Import is not available right now. You can still enter your details by hand.",
+      "limited": "Please wait a minute, then press Import again.",
       "off": "Importing from a UID is not available right now.",
-      "nothing": "Nothing from that profile could be matched. You can still fill it in by hand."
+      "nothing": "Nothing was found for that UID. You can still enter your details by hand."
     }
   }
 }

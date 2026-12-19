@@ -252,3 +252,74 @@ def test_a_hidden_listing_has_no_card_and_an_admin_can_drop_the_photo(
     assert removed.status_code == 200, removed.text
     assert member.get(f"{BASE}/passport").json()["photo"] == ""
     assert admin.post(f"{BASE}/listings/{listing['id']}/photo/remove").status_code == 404
+
+
+RECIPE = {
+    "v": 1,
+    "bg": "meadow",
+    "pose": "wave",
+    "at": 1.25,
+    "view": {"turn": 0.4, "tilt": 1.5, "zoom": 0.8, "x": 0.01, "y": -0.02, "z": 0},
+}
+
+
+def with_recipe(who, recipe):
+    return who.post(f"{BASE}/passport/photo", json={"data": portrait(), "recipe": recipe})
+
+
+def test_a_recipe_is_stored_with_the_photo_and_read_back(login, storage, db):
+    member = login("member")
+    assert member.get(f"{BASE}/passport").json()["recipe"] is None
+    saved = with_recipe(member, RECIPE)
+    assert saved.status_code == 200, saved.text
+    assert saved.json()["recipe"] == RECIPE
+    assert member.get(f"{BASE}/passport").json()["recipe"] == RECIPE
+    stored = db.scalars(select(User).where(User.username == "member")).one()
+    assert stored.passport_recipe == RECIPE
+
+
+def test_a_recipe_without_a_pose_is_kept(login, storage):
+    member = login("member")
+    idle = {**RECIPE, "pose": None}
+    assert with_recipe(member, idle).json()["recipe"] == idle
+
+
+def test_a_plain_upload_or_removal_drops_the_recipe(login, storage):
+    member = login("member")
+    with_recipe(member, RECIPE)
+    assert upload(member).json()["recipe"] is None
+    with_recipe(member, RECIPE)
+    removed = member.post(f"{BASE}/passport/photo/remove").json()
+    assert removed["recipe"] is None and removed["photo"] == ""
+    assert member.get(f"{BASE}/passport").json()["recipe"] is None
+
+
+def test_a_new_recipe_replaces_the_old_one(login, storage):
+    member = login("member")
+    with_recipe(member, RECIPE)
+    newer = {**RECIPE, "bg": "sky", "at": 0}
+    assert with_recipe(member, newer).json()["recipe"] == newer
+
+
+@pytest.mark.parametrize(
+    "broken",
+    [
+        {**RECIPE, "v": 2},
+        {**RECIPE, "bg": "Not A Background!"},
+        {**RECIPE, "pose": "x" * 81},
+        {**RECIPE, "pose": "wave; drop"},
+        {**RECIPE, "at": -1},
+        {**RECIPE, "at": 601},
+        {**RECIPE, "extra": 1},
+        {**RECIPE, "view": {**RECIPE["view"], "zoom": 0}},
+        {**RECIPE, "view": {**RECIPE["view"], "x": 11}},
+        {**RECIPE, "view": {**RECIPE["view"], "tilt": 4}},
+        {**RECIPE, "view": {"turn": 0, "tilt": 1}},
+        {k: v for k, v in RECIPE.items() if k != "view"},
+    ],
+)
+def test_a_malformed_recipe_is_refused_and_nothing_is_stored(login, storage, broken):
+    member = login("member")
+    assert with_recipe(member, broken).status_code == 422
+    assert storage == []
+    assert member.get(f"{BASE}/passport").json()["recipe"] is None
