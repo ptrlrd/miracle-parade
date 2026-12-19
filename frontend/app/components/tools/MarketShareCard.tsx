@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { usePathname } from "next/navigation";
 import { Check, ClipboardCopy, Download, Link2 } from "lucide-react";
@@ -9,6 +9,7 @@ import { PassportPhoto } from "@/app/components/tools/PassportPhoto";
 import { buttonClasses, Segmented } from "@/app/components/ui";
 import { cn } from "@/lib/cn";
 import { createChoiceGuard, type ChoiceState } from "@/lib/choice-guard";
+import { createLatestSaver, type LatestSaverState, type SaveOutcome } from "@/lib/latest-saver";
 import { signInHref } from "@/lib/editor-api";
 import type { CardThemeId } from "@/lib/share-card/card-themes";
 import type { MarketCardFormat } from "@/lib/share-card/market";
@@ -41,7 +42,7 @@ export function MarketShareCard({
   heading?: boolean;
   uid: { available: boolean; shown: boolean; onChange: (shown: boolean) => Promise<boolean> } | null;
   shape?: { value: MarketCardFormat; onChange: (shape: MarketCardFormat) => Promise<boolean> };
-  theme?: { value: CardThemeId; onChange: (theme: CardThemeId) => Promise<boolean> };
+  theme?: { value: CardThemeId; onChange: (theme: CardThemeId) => Promise<SaveOutcome> };
 }) {
   const t = useTranslations("marketBoard.card");
   const pathname = usePathname();
@@ -50,8 +51,18 @@ export function MarketShareCard({
   const [guard] = useState(() => createChoiceGuard<MarketCardFormat>(setChoice));
   const format: MarketCardFormat = kind === "minimal" ? "wide" : (choice.pending ?? shape?.value ?? chosen);
   const shapeFailed = choice.failed;
-  const [themeChoice, setThemeChoice] = useState<ChoiceState<CardThemeId>>({ pending: null, failed: false });
-  const [themeGuard] = useState(() => createChoiceGuard<CardThemeId>(setThemeChoice));
+  const [themeChoice, setThemeChoice] = useState<LatestSaverState<CardThemeId>>({ shown: null, failed: false });
+  const themeRef = useRef(theme);
+  useEffect(() => {
+    themeRef.current = theme;
+  });
+  const [chooseTheme] = useState(() =>
+    createLatestSaver<CardThemeId>({
+      saved: () => themeRef.current?.value ?? "classic",
+      save: (next) => themeRef.current?.onChange(next) ?? Promise.resolve("failed"),
+      notify: setThemeChoice,
+    }),
+  );
   const [saving, setSaving] = useState(false);
   const [uidFailed, setUidFailed] = useState(false);
   const version = photo ? `-${encodeURIComponent(photo.split("/").pop() ?? "")}` : "";
@@ -87,12 +98,6 @@ export function MarketShareCard({
       return;
     }
     await guard(next, shape.value, shape.onChange);
-  }
-
-  async function changeTheme(next: CardThemeId) {
-    if (!theme) return;
-    setBroken(false);
-    await themeGuard(next, theme.value, theme.onChange);
   }
 
   function copyImage() {
@@ -154,10 +159,11 @@ export function MarketShareCard({
       {theme && (
         <>
           <CardThemePicker
-            value={theme.value}
-            pending={themeChoice.pending}
-            disabled={themeChoice.pending !== null}
-            onChange={(next) => void changeTheme(next)}
+            shown={themeChoice.shown ?? theme.value}
+            onChange={(next) => {
+              setBroken(false);
+              chooseTheme(next);
+            }}
           />
           {themeChoice.failed && (
             <p role="alert" className="text-fine font-bold text-danger">

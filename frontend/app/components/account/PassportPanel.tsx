@@ -11,7 +11,8 @@ import { playerIsEmpty } from "@/lib/player-profile";
 import { PLAYER_NAME_FIELD } from "@/app/components/account/PlayerForm";
 import { Button, EmptyState } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
-import { editorApi, type PassportState } from "@/lib/editor-api";
+import { ApiError, editorApi, type PassportState } from "@/lib/editor-api";
+import type { SaveOutcome } from "@/lib/latest-saver";
 import { passportStamp } from "@/lib/passport-stamp";
 import { cardThemeId, type CardThemeId } from "@/lib/share-card/card-themes";
 import { passportCardPath, type MarketCardFormat } from "@/lib/share-card/market";
@@ -62,12 +63,12 @@ export function PassportPanel() {
     }
   }
 
-  async function changeTheme(theme: CardThemeId): Promise<boolean> {
+  async function changeTheme(theme: CardThemeId): Promise<SaveOutcome> {
     try {
       setState(await editorApi.setPassportTheme(theme));
-      return true;
-    } catch {
-      return false;
+      return "saved";
+    } catch (error) {
+      return error instanceof ApiError && error.status !== 429 ? "failed" : "retry";
     }
   }
 

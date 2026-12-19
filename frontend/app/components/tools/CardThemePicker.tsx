@@ -5,24 +5,19 @@ import { cn } from "@/lib/cn";
 import { CARD_THEMES, cardThemeSwatch, type CardThemeId } from "@/lib/share-card/card-themes";
 
 export function CardThemePicker({
-  value,
-  pending,
-  disabled,
+  shown,
   onChange,
 }: {
-  value: CardThemeId;
-  pending: CardThemeId | null;
-  disabled: boolean;
+  shown: CardThemeId;
   onChange: (theme: CardThemeId) => void;
 }) {
   const t = useTranslations("marketBoard.card.theme");
-  const shown = pending ?? value;
   return (
     <div role="group" aria-label={t("legend")} className="flex flex-col gap-1">
       <p aria-hidden className="text-fine font-bold text-muted">
         {t("legend")}
       </p>
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(4.25rem,1fr))] items-stretch gap-1">
+      <div className="grid grid-cols-5 items-stretch gap-1">
         {CARD_THEMES.map((id) => {
           const active = id === shown;
           const name = t(`names.${id}`);
@@ -32,9 +27,8 @@ export function CardThemePicker({
               type="button"
               aria-pressed={active}
               title={name}
-              disabled={disabled}
               onClick={() => onChange(id)}
-              className="flex min-h-11 min-w-11 cursor-pointer flex-col items-center justify-start gap-0.5 rounded-tile p-0.5 text-ink outline-offset-2 focus-visible:outline-[3px] focus-visible:outline-focus disabled:cursor-wait"
+              className="flex min-h-11 min-w-0 cursor-pointer flex-col items-center justify-start gap-0.5 rounded-tile p-0.5 text-ink outline-offset-2 focus-visible:outline-[3px] focus-visible:outline-focus"
             >
               <span
                 aria-hidden
@@ -43,7 +37,7 @@ export function CardThemePicker({
               />
               <span
                 className={cn(
-                  "line-clamp-2 w-full min-w-0 text-center text-fine leading-tight text-balance break-words",
+                  "line-clamp-2 w-full min-w-0 text-center text-micro leading-tight text-balance break-words hyphens-auto sm:text-fine",
                   active ? "font-extrabold" : "font-bold text-muted",
                 )}
               >
