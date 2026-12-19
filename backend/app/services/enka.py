@@ -1,3 +1,4 @@
+import json
 import logging
 import threading
 import time
@@ -19,6 +20,10 @@ CACHE_MIN_SECONDS = 60
 CACHE_MAX_SECONDS = 3600
 CACHE_ENTRIES_MAX = 1000
 NAME_MAX = 80
+TAG_MAX = 64
+BODY_MAX_BYTES = 1_000_000
+LIST_MAX = 32
+UPSTREAM_SLOTS = 4
 NEIGHBOR_ID_KEYS = ("npc_id", "npc_config_id", "config_id", "id")
 REGIONS = {
     "america": "america",
@@ -46,8 +51,17 @@ class EnkaSlow(ServiceError):
     status = 504
 
 
+class _Flight:
+    def __init__(self) -> None:
+        self.done = threading.Event()
+        self.value: dict[str, Any] | None = None
+        self.error: ServiceError | None = None
+
+
 _cache: dict[str, tuple[float, Any]] = {}
 _cache_lock = threading.Lock()
+_flights: dict[str, _Flight] = {}
+_upstream_slots = threading.BoundedSemaphore(UPSTREAM_SLOTS)
 
 
 def enabled() -> bool:
@@ -64,7 +78,7 @@ def _whole(value: Any) -> int | None:
 
 
 def _items(value: Any) -> list[Any]:
-    return value if isinstance(value, list) else []
+    return value[:LIST_MAX] if isinstance(value, list) else []
 
 
 def _fields(value: Any) -> dict[str, Any]:
@@ -74,7 +88,7 @@ def _fields(value: Any) -> dict[str, Any]:
 def _text(value: Any) -> str:
     if not isinstance(value, str):
         return ""
-    return "".join(ch for ch in value if ch.isprintable()).strip()[:NAME_MAX]
+    return "".join(ch for ch in value[: NAME_MAX * 4] if ch.isprintable()).strip()[:NAME_MAX]
 
 
 def _neighbor_id(entry: Any) -> int | None:
@@ -106,7 +120,7 @@ def reduce(raw: Any) -> dict[str, Any]:
             _fields(shelf).get("crop_tag"),
             _whole(_fields(shelf).get("price_multiplier")),
         )
-        if isinstance(tag, str) and tag and multiplier and multiplier > 0:
+        if isinstance(tag, str) and 0 < len(tag) <= TAG_MAX and multiplier and multiplier > 0:
             crops.append((tag, multiplier))
     stall = []
     for slot in _items(_fields(info.get("stall_info")).get("slot_info_list")):
@@ -158,34 +172,40 @@ def _remembered(uid: str) -> Any | None:
         return entry[1]
 
 
-def fetch(uid: str) -> dict[str, Any]:
-    cached = _remembered(uid)
-    if cached == "missing":
-        raise NotFound("No player has that UID.")
-    if cached is not None:
-        return cached
+def _download(uid: str) -> dict[str, Any]:
     settings = get_settings()
+    if not _upstream_slots.acquire(timeout=settings.enka_timeout):
+        raise EnkaSlow("The player lookup is busy. Try again in a minute.")
     try:
-        response = httpx.get(
+        with httpx.stream(
+            "GET",
             f"{settings.enka_url}{uid}",
             headers={"user-agent": settings.enka_user_agent, "accept": "application/json"},
             timeout=settings.enka_timeout,
             follow_redirects=False,
-        )
+        ) as response:
+            if response.status_code in (400, 404):
+                _remember(uid, CACHE_MIN_SECONDS, "missing")
+                raise NotFound("No player has that UID.")
+            if response.status_code != 200:
+                logger.warning("enka answered %s", response.status_code)
+                raise EnkaUnavailable("The player lookup is not answering.")
+            body = bytearray()
+            for chunk in response.iter_bytes():
+                body.extend(chunk)
+                if len(body) > BODY_MAX_BYTES:
+                    logger.warning("enka body too large")
+                    raise EnkaUnavailable("The player lookup sent something unreadable.")
     except httpx.TimeoutException as slow:
         logger.warning("enka timed out")
         raise EnkaSlow("The player lookup took too long.") from slow
     except httpx.HTTPError as down:
         logger.warning("enka failed: %s", down.__class__.__name__)
         raise EnkaUnavailable("The player lookup is not answering.") from down
-    if response.status_code in (400, 404):
-        _remember(uid, CACHE_MIN_SECONDS, "missing")
-        raise NotFound("No player has that UID.")
-    if response.status_code != 200:
-        logger.warning("enka answered %s", response.status_code)
-        raise EnkaUnavailable("The player lookup is not answering.")
+    finally:
+        _upstream_slots.release()
     try:
-        raw = response.json()
+        raw = json.loads(bytes(body))
     except ValueError as wrong:
         raise EnkaUnavailable("The player lookup sent something unreadable.") from wrong
     if not isinstance(raw, dict) or not isinstance(raw.get("player_info"), dict):
@@ -193,6 +213,37 @@ def fetch(uid: str) -> dict[str, Any]:
     reduced = reduce(raw)
     _remember(uid, _cache_for(raw.get("ttl")), reduced)
     return reduced
+
+
+def fetch(uid: str) -> dict[str, Any]:
+    cached = _remembered(uid)
+    if cached == "missing":
+        raise NotFound("No player has that UID.")
+    if cached is not None:
+        return cached
+    with _cache_lock:
+        flight = _flights.get(uid)
+        leader = flight is None
+        if flight is None:
+            flight = _flights[uid] = _Flight()
+    if not leader:
+        if not flight.done.wait(get_settings().enka_timeout * 2):
+            raise EnkaSlow("The player lookup took too long.")
+        if flight.error is not None:
+            raise flight.error
+        if flight.value is None:
+            raise EnkaUnavailable("The player lookup is not answering.")
+        return flight.value
+    try:
+        flight.value = _download(uid)
+    except ServiceError as failure:
+        flight.error = failure
+        raise
+    finally:
+        with _cache_lock:
+            _flights.pop(uid, None)
+        flight.done.set()
+    return flight.value
 
 
 def region_server(region: Any) -> str | None:

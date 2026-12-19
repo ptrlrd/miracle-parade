@@ -1,4 +1,10 @@
-import { picksFromIds, withStarter, type CharacterManifest, type Look } from "@/lib/character";
+import {
+  knownPicks,
+  picksFromIds,
+  withStarter,
+  type CharacterManifest,
+  type Look,
+} from "@/lib/character";
 import { isServer, type GameServer } from "@/lib/daily-reset";
 import { FRIEND_NAME_MAX, retargetStarCode, tidyText } from "@/lib/friend-card";
 import {
@@ -9,6 +15,19 @@ import {
   type MarketDraft,
 } from "@/lib/market-board";
 import { PLAYER_NAME_MAX, type PlayerProfile } from "@/lib/player-profile";
+import { NEIGHBORS_MAX } from "@/lib/profile-details";
+
+export const PLANET_NAME_LIMIT = 40;
+
+export type ImportField = "name" | "planet" | "server" | "neighbors" | "prices" | "look";
+
+export interface ImportOutcome {
+  left: number;
+  filled: ImportField[];
+  missing: ImportField[];
+  overlap?: number;
+  undo?: () => void;
+}
 
 export interface EnkaPreview {
   uid: string;
@@ -28,6 +47,38 @@ export interface EnkaPreview {
 export type ImportProblem = "notFound" | "slow" | "unavailable" | "limited" | "off" | "badUid";
 
 export const UID_PATTERN = /^\d{6,12}$/;
+
+export function cleanUid(typed: string): string {
+  return typed.replace(/[\s\u2010-\u2015-]+/g, "");
+}
+
+export function foundFields(preview: EnkaPreview): ImportField[] {
+  const found: ImportField[] = [];
+  if (tidyText(preview.name)) found.push("name");
+  if (tidyText(preview.planet)) found.push("planet");
+  if (isServer(preview.server)) found.push("server");
+  if (preview.neighbors.length > 0) found.push("neighbors");
+  if (preview.market.crops.length > 0 || preview.market.shop.length > 0) found.push("prices");
+  if (preview.look.pieces.length > 0) found.push("look");
+  return found;
+}
+
+export function importOutcome(
+  preview: EnkaPreview,
+  uses: readonly ImportField[],
+  extra: { left: number; overlap?: number; undo?: () => void },
+): ImportOutcome {
+  const found = foundFields(preview);
+  return {
+    ...extra,
+    filled: uses.filter((field) => found.includes(field)),
+    missing: uses.filter((field) => !found.includes(field)),
+  };
+}
+
+export function friendsFromPreview(preview: EnkaPreview): string[] {
+  return preview.neighbors.slice(0, NEIGHBORS_MAX);
+}
 
 export function importProblem(status: number | null): ImportProblem {
   if (status === 404) return "notFound";
@@ -73,7 +124,7 @@ export function marketFromPreview(
   draft: MarketDraft,
   preview: EnkaPreview,
   catalog: MarketCatalog,
-): { draft: MarketDraft; left: number } {
+): { draft: MarketDraft; left: number; planet: string } {
   const prices = { ...draft.prices };
   let left = 0;
   for (const found of preview.market.crops) {
@@ -94,8 +145,9 @@ export function marketFromPreview(
     goodPrices[good.id] = fits ? String(found.price) : (goodPrices[good.id] ?? (good.price ? String(good.price) : ""));
   }
   const server: GameServer | "" = isServer(preview.server) ? preview.server : "";
-  const name = tidyText(preview.planet).slice(0, FRIEND_NAME_MAX);
+  const name = tidyText(preview.name).slice(0, FRIEND_NAME_MAX);
   return {
+    planet: tidyText(preview.planet).slice(0, PLANET_NAME_LIMIT),
     draft: {
       ...draft,
       name: name || draft.name,
@@ -112,13 +164,19 @@ export function marketFromPreview(
 export function lookFromPreview(
   manifest: CharacterManifest,
   preview: EnkaPreview,
-): { look: Look; worn: number; left: number } | null {
+): { look: Look; worn: number; left: number; overlap: number } | null {
   const known = preview.look.pieces.filter((id) => String(id) in manifest.pieces);
   if (known.length === 0) return null;
   const pieces = picksFromIds(manifest, known);
+  const look = withStarter(manifest, { pieces });
+  const shown = Object.values(knownPicks(manifest, look.pieces)).filter(
+    (id) => !manifest.slots.find((slot) => slot.id === manifest.pieces[String(id)]?.slot)?.bodyLook,
+  );
+  const kept = Object.keys(knownPicks(manifest, pieces)).length;
   return {
-    look: withStarter(manifest, { pieces }),
-    worn: known.length,
+    look,
+    worn: shown.length,
     left: preview.look.pieces.length - known.length + preview.dropped.pieces,
+    overlap: known.length - kept,
   };
 }

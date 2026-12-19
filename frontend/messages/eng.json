@@ -230,7 +230,9 @@
       "starCode": "Star Code",
       "starCodeHint": "Starts with USA, EUR, ASIA or THM, then 6 to 10 letters or digits, like USA-1234567908.",
       "save": "Save",
-      "saved": "Saved."
+      "saved": "Saved.",
+      "planetStaged": "Your planet name will be set to {name} when you save.",
+      "friendsFailed": "Your details were saved, but your best friends could not be saved yet. Add them below."
     },
     "askStats": {
       "title": "Ask the site: most asked",
@@ -3428,6 +3430,17 @@
         "refused": "The listing was not accepted. Check it and try again."
       }
     },
+    "import": {
+      "title": "List your prices",
+      "lead": "Enter your UID and Star Code. Your server, in-game name, planet name and crop prices are filled in for you.",
+      "uid": "UID",
+      "button": "Import and review",
+      "importing": "Importing",
+      "checking": "Checking whether importing is available.",
+      "otherWays": "Or fill it in another way",
+      "byHand": "Enter prices by hand",
+      "picture": "List from a picture"
+    },
     "own": {
       "title": "Your listing",
       "cropsExpired": "Greenmarket prices have changed since you posted.",
@@ -3627,7 +3640,8 @@
           "placeholder": "Search neighbors",
           "needName": "Save your in-game name first to pick best friends. Your MiniCorner profile is made from it.",
           "saving": "Saving...",
-          "failed": "Could not save your best friends. Try again."
+          "failed": "Could not save your best friends. Try again.",
+          "staged": "Imported from your profile. They are saved when you save your details."
         },
         "emptyLead": "Add your in-game name and Star Code above, and your passport shows up here.",
         "emptyAction": "Make my passport"
@@ -4624,21 +4638,36 @@
   },
   "uidImport": {
     "title": "Import from UID",
-    "hint": "Fills in the form from your public in-game profile. Nothing is saved until you save.",
+    "hints": {
+      "player": "Fills in the form below from your public in-game profile. Review it, then save."
+    },
     "uid": "In-game UID",
     "button": "Import",
     "loading": "Importing",
     "waiting": "Looking up your profile.",
-    "done": "Filled in from your profile. Review it, then save.",
-    "doneLeft": "{count, plural, one {Filled in from your profile. # thing could not be matched and was left out. Review it, then save.} other {Filled in from your profile. # things could not be matched and were left out. Review it, then save.}}",
+    "filled": "Filled in: {fields}.",
+    "onlyServer": "Only your server was found on that profile.",
+    "missing": "Not found on the profile: {fields}.",
+    "left": "{count, plural, one {# thing was left out because the site does not list it yet.} other {# things were left out because the site does not list them yet.}}",
+    "overlap": "{count, plural, one {# piece shares a slot with another one, so only one of them fits.} other {# pieces share a slot with another one, so only one of each fits.}}",
+    "undo": "Undo import",
+    "undone": "Import undone.",
+    "fields": {
+      "name": "in-game name",
+      "planet": "planet name",
+      "server": "server",
+      "neighbors": "favorite Neighbors",
+      "prices": "market prices",
+      "look": "outfit"
+    },
     "problems": {
       "badUid": "A UID is 6 to 12 digits.",
       "notFound": "No player has that UID. Check the digits.",
       "slow": "The lookup took too long. Try again in a minute.",
-      "unavailable": "The lookup is not available right now. You can still fill the form in by hand.",
+      "unavailable": "The lookup is not available right now. You can still fill it in by hand.",
       "limited": "Too many lookups. Wait a minute and try again.",
       "off": "Importing from a UID is not available right now.",
-      "nothing": "Nothing from that profile could be matched. You can still fill the form in by hand."
+      "nothing": "Nothing from that profile could be matched. You can still fill it in by hand."
     }
   }
 }

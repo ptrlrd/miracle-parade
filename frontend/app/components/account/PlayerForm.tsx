@@ -2,6 +2,10 @@
 
 import { StarCodeInput } from "@/app/components/ui/StarCodeInput";
 import { useId, useState, type FormEvent } from "react";
+import { Notice } from "@/app/components/contribute/shared";
+import { PLANET_NAME_MAX, setPlanetName, usePlanetName } from "@/app/components/planet/my-planet";
+import { setProfile } from "@/app/components/blueprints/social-store";
+import { editorApi } from "@/lib/editor-api";
 import { useTranslations } from "next-intl";
 import { Button, Select, TextInput } from "@/app/components/ui";
 import { SERVERS } from "@/lib/daily-reset";
@@ -13,22 +17,50 @@ import {
   type PlayerProfile,
 } from "@/lib/player-profile";
 import { UidImport } from "@/app/components/ui/UidImport";
-import { playerFromPreview } from "@/lib/enka-import";
+import {
+  friendsFromPreview,
+  importOutcome,
+  planetFromPreview,
+  playerFromPreview,
+} from "@/lib/enka-import";
 import { BestFriendsField } from "./BestFriendsField";
 import { setPlayer, usePlayer } from "./player-store";
 
 export const PLAYER_NAME_FIELD = "player-name-field";
 
 type Draft = Record<keyof PlayerProfile, string>;
+type Staged = { planet: string | null; friends: string[] | null };
+
+const NOTHING_STAGED: Staged = { planet: null, friends: null };
+const FRIEND_SAVE_ATTEMPTS = 4;
+const FRIEND_SAVE_WAIT = 1500;
+
+async function saveFriends(friends: string[]): Promise<boolean> {
+  for (let attempt = 0; attempt < FRIEND_SAVE_ATTEMPTS; attempt += 1) {
+    try {
+      setProfile((await editorApi.saveNeighbors(friends)).profile);
+      return true;
+    } catch {
+      await new Promise((resolve) => setTimeout(resolve, FRIEND_SAVE_WAIT));
+    }
+  }
+  return false;
+}
 
 export function PlayerForm() {
   const t = useTranslations("account.player");
+  const imp = useTranslations("uidImport");
   const serverName = useTranslations("server.names");
   const uid = useId();
   const player = usePlayer();
   const [edit, setEdit] = useState<{ base: PlayerProfile; draft: Draft } | null>(null);
   const [wrong, setWrong] = useState<PlayerField | null>(null);
   const [saved, setSaved] = useState(false);
+  const [staged, setStaged] = useState<Staged>(NOTHING_STAGED);
+  const [importing, setImporting] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [friendsFailed, setFriendsFailed] = useState(false);
+  const planet = usePlanetName();
   const draft: Draft = edit && edit.base === player ? edit.draft : player;
   const labelClasses = "flex min-w-0 flex-col gap-1 text-small font-bold";
 
@@ -38,8 +70,9 @@ export function PlayerForm() {
     if (wrong === field) setWrong(null);
   };
 
-  const submit = (event: FormEvent) => {
+  const submit = async (event: FormEvent) => {
     event.preventDefault();
+    if (importing || saving) return;
     const checked = checkPlayerDraft(draft, player.starCode);
     if (!checked.ok) {
       setWrong(checked.field);
@@ -47,14 +80,24 @@ export function PlayerForm() {
       return;
     }
     setPlayer(checked.player);
+    if (staged.planet !== null) setPlanetName(staged.planet);
+    const friends = staged.friends;
     setEdit(null);
+    setStaged(NOTHING_STAGED);
     setWrong(null);
+    setFriendsFailed(false);
     setSaved(true);
+    if (friends) {
+      setSaving(true);
+      const ok = await saveFriends(friends);
+      setSaving(false);
+      setFriendsFailed(!ok);
+    }
   };
 
   return (
     <form
-      onSubmit={submit}
+      onSubmit={(event) => void submit(event)}
       noValidate
       aria-labelledby={`${uid}-title`}
       className="flex w-full max-w-[44rem] flex-col gap-3"
@@ -66,11 +109,28 @@ export function PlayerForm() {
       <div className="grid gap-3 sm:grid-cols-2">
         <UidImport
           initialUid={draft.uid}
+          hint={imp("hints.player")}
+          disabled={saving}
+          onBusy={setImporting}
+          stamp={JSON.stringify([draft, staged])}
           onImport={(preview) => {
+            const before = { edit, staged };
+            const friends = friendsFromPreview(preview);
             setEdit({ base: player, draft: playerFromPreview(draft, preview) });
+            setStaged({
+              planet: preview.planet ? planetFromPreview(preview, planet, PLANET_NAME_MAX) : null,
+              friends: friends.length > 0 ? friends : null,
+            });
             setWrong(null);
             setSaved(false);
-            return { left: preview.dropped.neighbors };
+            setFriendsFailed(false);
+            return importOutcome(preview, ["name", "server", "planet", "neighbors"], {
+              left: preview.dropped.neighbors,
+              undo: () => {
+                setEdit(before.edit);
+                setStaged(before.staged);
+              },
+            });
           }}
         />
         <label className={labelClasses}>
@@ -145,16 +205,20 @@ export function PlayerForm() {
             {t("starCodeHint")}
           </span>
         </label>
-        <BestFriendsField />
+        <BestFriendsField staged={staged.friends} />
       </div>
       <div className="flex flex-wrap items-center gap-3">
-        <Button type="submit" className="min-h-11">
+        <Button type="submit" className="min-h-11" disabled={importing || saving}>
           {t("save")}
         </Button>
         <span role="status" className="text-small text-muted">
           {saved ? t("saved") : ""}
         </span>
       </div>
+      {staged.planet !== null && staged.planet !== planet && (
+        <p className="text-fine text-muted">{t("planetStaged", { name: staged.planet })}</p>
+      )}
+      {friendsFailed && <Notice tone="error">{t("friendsFailed")}</Notice>}
     </form>
   );
 }

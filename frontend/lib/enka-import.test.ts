@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { readManifest, resolveOutfit, type CharacterManifest } from "./character";
 import {
+  cleanUid,
+  foundFields,
+  friendsFromPreview,
+  importOutcome,
   importProblem,
   lookFromPreview,
   marketFromPreview,
@@ -113,7 +117,7 @@ describe("planetFromPreview", () => {
 
 describe("marketFromPreview", () => {
   it("fills crop prices and stall items the catalog knows and counts the rest", () => {
-    const { draft, left } = marketFromPreview(EMPTY_DRAFT, preview(), catalog);
+    const { draft, left, planet } = marketFromPreview(EMPTY_DRAFT, preview(), catalog);
     expect(draft.prices).toEqual({ tomato: "31" });
     expect(draft.goods).toEqual(["furniture.1", "furniture.2", "furniture.3"]);
     expect(draft.goodPrices).toEqual({
@@ -121,14 +125,15 @@ describe("marketFromPreview", () => {
       "furniture.2": "200",
       "furniture.3": "",
     });
-    expect(draft.name).toBe("Test Planet");
+    expect(draft.name).toBe("Pip Tester");
+    expect(planet).toBe("Test Planet");
     expect(draft.server).toBe("asia");
     expect(left).toBe(2 + 1 + 1 + 1);
   });
 
   it("keeps what is already in the draft", () => {
     const start = { ...EMPTY_DRAFT, name: "Mine", prices: { wheat: "10" }, goods: ["furniture.3"] };
-    const { draft } = marketFromPreview(start, preview({ planet: "", server: null }), catalog);
+    const { draft } = marketFromPreview(start, preview({ name: "", server: null }), catalog);
     expect(draft.name).toBe("Mine");
     expect(draft.prices).toEqual({ wheat: "10", tomato: "31" });
     expect(draft.goods).toEqual(["furniture.3", "furniture.1", "furniture.2"]);
@@ -138,8 +143,9 @@ describe("marketFromPreview", () => {
 describe("lookFromPreview", () => {
   it("wears the pieces the studio has", () => {
     const found = lookFromPreview(manifest, preview());
-    expect(found?.worn).toBe(2);
+    expect(found?.worn).toBeGreaterThanOrEqual(2);
     expect(found?.left).toBe(1 + 2);
+    expect(found?.overlap).toBe(0);
     expect(found?.look.pieces).toMatchObject({ hat: 30, top: 41 });
   });
 
@@ -147,6 +153,13 @@ describe("lookFromPreview", () => {
     const found = lookFromPreview(manifest, preview({ look: { pieces: [30] } }));
     const worn = resolveOutfit(manifest, found!.look).worn.map((entry) => entry.piece.id);
     expect(worn).toEqual(expect.arrayContaining([30, 60372, 60386, 60387, 60388]));
+  });
+
+  it("counts what the studio shows and reports pieces that share a slot", () => {
+    const found = lookFromPreview(manifest, preview({ look: { pieces: [30, 60536, 41] } }));
+    expect(found?.overlap).toBe(1);
+    const shown = Object.values(found!.look.pieces).filter((id) => manifest.pieces[String(id)]);
+    expect(found?.worn).toBe(shown.length);
   });
 
   it("answers nothing when no piece is known", () => {
@@ -179,5 +192,34 @@ describe("importProblem", () => {
     expect(importProblem(422)).toBe("badUid");
     expect(importProblem(502)).toBe("unavailable");
     expect(importProblem(null)).toBe("unavailable");
+  });
+});
+
+describe("cleanUid", () => {
+  it("drops spaces and dashes and keeps every digit", () => {
+    expect(cleanUid(" 700 123-456 ")).toBe("700123456");
+    expect(cleanUid("7001234567890")).toBe("7001234567890");
+    expect(cleanUid("700\u2013123\u00a0456")).toBe("700123456");
+  });
+});
+
+describe("importOutcome", () => {
+  it("says what was filled and what was not found", () => {
+    const sparse = preview({ name: "", neighbors: [], market: { open: false, crops: [], shop: [] } });
+    const outcome = importOutcome(sparse, ["name", "server", "neighbors", "prices"], { left: 0 });
+    expect(outcome.filled).toEqual(["server"]);
+    expect(outcome.missing).toEqual(["name", "neighbors", "prices"]);
+  });
+
+  it("finds every field on a full profile", () => {
+    expect(foundFields(preview())).toEqual(["name", "planet", "server", "neighbors", "prices", "look"]);
+  });
+});
+
+describe("friendsFromPreview", () => {
+  it("keeps the order and stops at the number a profile holds", () => {
+    const neighbors = ["neighbor.1010", "neighbor.1018", "neighbor.1017", "neighbor.5"];
+    expect(friendsFromPreview(preview({ neighbors }))).toEqual(neighbors.slice(0, 3));
+    expect(friendsFromPreview(preview({ neighbors: [] }))).toEqual([]);
   });
 });

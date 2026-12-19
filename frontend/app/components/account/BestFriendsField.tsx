@@ -14,7 +14,7 @@ import { NEIGHBORS_MAX, withPiece } from "@/lib/profile-details";
 
 const NEIGHBOR_KINDS = ["neighbor"] as const;
 
-export function BestFriendsField() {
+export function BestFriendsField({ staged = null }: { staged?: string[] | null }) {
   const t = useTranslations("marketBoard.card.passport.friends");
   const social = useSocial();
   const index = usePieceIndex();
@@ -23,7 +23,8 @@ export function BestFriendsField() {
   const [failed, setFailed] = useState(false);
   const inFlight = useRef(false);
   if (social.status !== "ready") return null;
-  const friends = social.me.profile?.neighbors ?? [];
+  const saved = social.me.profile?.neighbors ?? [];
+  const friends = staged ?? saved;
   const needsName = !social.me.profile && !player.name;
 
   async function save(next: string[]) {
@@ -51,16 +52,18 @@ export function BestFriendsField() {
             {busy ? t("saving") : ""}
           </span>
         </div>
-        <span className="text-fine text-muted">{needsName ? t("needName") : t("hint")}</span>
+        <span className="text-fine text-muted">
+          {staged ? t("staged") : needsName ? t("needName") : t("hint")}
+        </span>
       </div>
-      {!needsName && friends.length > 0 && (
+      {(staged || !needsName) && friends.length > 0 && (
         <PieceList
           refs={friends}
           index={index}
-          onRemove={busy ? undefined : (ref) => void save(friends.filter((each) => each !== ref))}
+          onRemove={busy || staged ? undefined : (ref) => void save(friends.filter((each) => each !== ref))}
         />
       )}
-      {!needsName && friends.length < NEIGHBORS_MAX && (
+      {!staged && !needsName && friends.length < NEIGHBORS_MAX && (
         <PieceSearch
           kinds={NEIGHBOR_KINDS}
           label={t("find")}

@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { UidImport } from "@/app/components/ui/UidImport";
 import { usePlayer } from "@/app/components/account/player-store";
 import { Button } from "@/app/components/ui";
-import { lookFromPreview } from "@/lib/enka-import";
+import { importOutcome, lookFromPreview } from "@/lib/enka-import";
 import { StudioDialog } from "./StudioDialog";
 import { useStudio } from "./studio-context";
 
@@ -27,12 +27,13 @@ export default function UidLookDialog({ onClose }: { onClose: () => void }) {
         <p className="text-small">{t("lead")}</p>
         <UidImport
           initialUid={player.uid}
+          title={null}
           onImport={(preview) => {
             const found = lookFromPreview(manifest, preview);
             if (!found) return null;
             send({ type: "load", look: found.look, source: { kind: "custom" } });
             announce(t("worn", { count: found.worn }));
-            return { left: found.left };
+            return importOutcome(preview, ["look"], { left: found.left, overlap: found.overlap });
           }}
         />
         <p className="text-fine text-muted">{t("colors")}</p>

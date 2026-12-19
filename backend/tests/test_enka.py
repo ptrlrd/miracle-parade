@@ -1,3 +1,6 @@
+import contextlib
+import threading
+
 import httpx
 import pytest
 
@@ -101,18 +104,27 @@ class Upstream:
     def __init__(self, monkeypatch, payload=None, status=200, fail=None):
         self.calls = []
         self.payload, self.status, self.fail = payload, status, fail
-        monkeypatch.setattr(enka.httpx, "get", self)
+        self.hold = None
+        monkeypatch.setattr(enka.httpx, "stream", self)
 
-    def __call__(self, url, headers=None, timeout=None, follow_redirects=None):
-        self.calls.append({"url": url, "headers": headers, "timeout": timeout})
+    @contextlib.contextmanager
+    def __call__(self, method, url, headers=None, timeout=None, follow_redirects=None):
+        self.calls.append(
+            {"url": url, "headers": headers, "timeout": timeout, "follow": follow_redirects}
+        )
+        if self.hold:
+            self.hold.wait(5)
         if self.fail:
             raise self.fail
         request = httpx.Request("GET", url)
         if self.status != 200:
-            return httpx.Response(self.status, request=request)
-        if self.payload == "junk":
-            return httpx.Response(200, content=b"<html>", request=request)
-        return httpx.Response(200, json=self.payload, request=request)
+            yield httpx.Response(self.status, request=request)
+        elif self.payload == "junk":
+            yield httpx.Response(200, content=b"<html>", request=request)
+        elif isinstance(self.payload, bytes):
+            yield httpx.Response(200, content=self.payload, request=request)
+        else:
+            yield httpx.Response(200, json=self.payload, request=request)
 
 
 def ask(who, uid=UID):
@@ -144,6 +156,7 @@ def test_a_player_is_mapped_to_site_shapes(login, market, monkeypatch):
     assert sent["url"] == f"https://enka.network/api/pp/uid/{UID}"
     assert sent["headers"]["user-agent"] == get_settings().enka_user_agent
     assert sent["timeout"] == get_settings().enka_timeout
+    assert sent["follow"] is False
 
 
 def test_unreadable_shapes_do_not_break_the_preview(login, market, monkeypatch):
@@ -268,3 +281,120 @@ def test_regions_map_to_servers():
     assert enka.region_server("THM") == "tw"
     assert enka.region_server("MARS") is None
     assert enka.region_server(None) is None
+
+
+def test_a_redirect_is_not_followed(login, market, monkeypatch):
+    upstream = Upstream(monkeypatch, status=302)
+    assert ask(login("member")).status_code == 502
+    assert upstream.calls[0]["follow"] is False
+
+
+def test_an_oversized_body_is_refused(login, market, monkeypatch):
+    big = b'{"player_info": {}, "pad": "' + b"x" * (enka.BODY_MAX_BYTES + 10) + b'"}'
+    Upstream(monkeypatch, big)
+    assert ask(login("member")).status_code == 502
+    assert UID not in enka._cache
+
+
+def test_long_lists_and_strings_are_cut_before_mapping():
+    reduced = enka.reduce(
+        {
+            "region": "NA",
+            "player_info": {
+                "nickname": "n" * 100_000,
+                "social_most_favor_npc_list": list(range(1, 500)),
+                "social_limbs_data": [{"config_id": number} for number in range(1, 500)],
+                "crop_market_info": {
+                    "crop_on_shelf_list": [
+                        {"crop_tag": "t" * 10_000, "price_multiplier": 100},
+                        *[{"crop_tag": f"c{n}", "price_multiplier": 100} for n in range(500)],
+                    ],
+                    "extra": {"anything": 1},
+                },
+                "stall_info": {"slot_info_list": []},
+            },
+        }
+    )
+    assert len(reduced["name"]) == enka.NAME_MAX
+    assert len(reduced["neighbors"]) == enka.LIST_MAX
+    assert len(reduced["pieces"]) == enka.LIST_MAX
+    assert len(reduced["crops"]) == enka.LIST_MAX - 1
+    assert reduced["stall"] == []
+
+
+def test_the_real_shapes_are_read(login, market, monkeypatch):
+    Upstream(
+        monkeypatch,
+        {
+            **player(
+                social_most_favor_npc_list=[1010, 501, 1017],
+                stall_info={"slot_info_list": []},
+            ),
+            "region": "NA",
+        },
+    )
+    body = ask(login("member")).json()
+    assert body["server"] == "america"
+    assert body["neighbors"] == ["neighbor.501"]
+    assert body["dropped"]["neighbors"] == 2
+    assert body["market"]["shop"] == []
+
+
+def test_a_negative_or_boolean_ttl_is_clamped():
+    assert enka._cache_for(-5) == enka.CACHE_MIN_SECONDS
+    assert enka._cache_for(True) == enka.CACHE_MIN_SECONDS
+    assert enka._cache_for(None) == enka.CACHE_MIN_SECONDS
+
+
+def test_concurrent_lookups_for_one_uid_share_one_request(market, monkeypatch, db):
+    upstream = Upstream(monkeypatch, player())
+    upstream.hold = threading.Event()
+    results = []
+
+    def look():
+        results.append(enka.fetch(UID)["name"])
+
+    threads = [threading.Thread(target=look) for _ in range(5)]
+    for thread in threads:
+        thread.start()
+    while not upstream.calls:
+        threading.Event().wait(0.01)
+    threading.Event().wait(0.1)
+    upstream.hold.set()
+    for thread in threads:
+        thread.join(5)
+    assert results == ["Pip Tester"] * 5
+    assert len(upstream.calls) == 1
+
+
+def test_a_failure_is_shared_by_waiting_lookups(market, monkeypatch):
+    upstream = Upstream(monkeypatch, status=500)
+    upstream.hold = threading.Event()
+    errors = []
+
+    def look():
+        try:
+            enka.fetch(UID)
+        except enka.EnkaUnavailable as failure:
+            errors.append(failure)
+
+    threads = [threading.Thread(target=look) for _ in range(3)]
+    for thread in threads:
+        thread.start()
+    while not upstream.calls:
+        threading.Event().wait(0.01)
+    threading.Event().wait(0.1)
+    upstream.hold.set()
+    for thread in threads:
+        thread.join(5)
+    assert len(errors) == 3
+    assert len(upstream.calls) == 1
+
+
+def test_upstream_requests_are_bounded(monkeypatch):
+    slots = threading.BoundedSemaphore(1)
+    slots.acquire()
+    monkeypatch.setattr(enka, "_upstream_slots", slots)
+    monkeypatch.setattr(get_settings(), "enka_timeout", 0.05)
+    with pytest.raises(enka.EnkaSlow):
+        enka.fetch(UID)

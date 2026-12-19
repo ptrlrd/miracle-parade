@@ -2,25 +2,35 @@
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { useTranslations } from "next-intl";
+import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { useAccount } from "@/app/components/account/account-store";
 import { Notice } from "@/app/components/contribute/shared";
 import { Button, TextInput } from "@/app/components/ui";
 import { ApiError, editorApi } from "@/lib/editor-api";
-import { UID_PATTERN, importProblem, previewIsEmpty, type EnkaPreview } from "@/lib/enka-import";
+import {
+  UID_PATTERN,
+  cleanUid,
+  importProblem,
+  previewIsEmpty,
+  type EnkaPreview,
+  type ImportOutcome,
+} from "@/lib/enka-import";
 
-type Outcome = { left: number } | null;
-type Phase =
+export type ImportPhase =
   | { kind: "idle" }
   | { kind: "loading" }
   | { kind: "problem"; key: string }
-  | { kind: "done"; left: number };
+  | { kind: "done"; outcome: ImportOutcome }
+  | { kind: "undone" };
+
+export type ImportStatus = "unknown" | "on" | "off";
 
 let knownAvailable: boolean | null = null;
 
-export function useImportAvailable(): boolean {
+export function useImportStatus(): ImportStatus {
   const account = useAccount();
   const signedIn = account.status === "signedIn";
-  const [available, setAvailable] = useState(knownAvailable === true);
+  const [available, setAvailable] = useState<boolean | null>(knownAvailable);
   useEffect(() => {
     if (!signedIn || knownAvailable !== null) return;
     let live = true;
@@ -30,66 +40,182 @@ export function useImportAvailable(): boolean {
         knownAvailable = status.available;
         if (live) setAvailable(status.available);
       })
-      .catch(() => undefined);
+      .catch(() => {
+        knownAvailable = false;
+        if (live) setAvailable(false);
+      });
     return () => {
       live = false;
     };
   }, [signedIn]);
-  return signedIn && available;
+  if (account.status === "idle" || account.status === "loading") return "unknown";
+  if (!signedIn) return "off";
+  if (available === null) return "unknown";
+  return available ? "on" : "off";
 }
 
-export function UidImport({
-  initialUid = "",
+export function useImportAvailable(): boolean {
+  return useImportStatus() === "on";
+}
+
+export function useImportRunner({
   onImport,
+  stamp,
+  onBusy,
 }: {
-  initialUid?: string;
-  onImport: (preview: EnkaPreview) => Outcome;
+  onImport: (preview: EnkaPreview) => ImportOutcome | null;
+  stamp?: unknown;
+  onBusy?: (busy: boolean) => void;
 }) {
-  const t = useTranslations("uidImport");
-  const id = useId();
-  const available = useImportAvailable();
-  const [uid, setUid] = useState(initialUid);
-  const [phase, setPhase] = useState<Phase>({ kind: "idle" });
+  const [phase, setPhase] = useState<ImportPhase>({ kind: "idle" });
   const busy = useRef(false);
+  const baseline = useRef<unknown>(undefined);
+  const armed = useRef(false);
 
-  if (!available) return null;
+  useEffect(() => {
+    if (phase.kind !== "done" || !phase.outcome.undo) return;
+    if (!armed.current) {
+      armed.current = true;
+      baseline.current = stamp;
+      return;
+    }
+    if (baseline.current !== stamp) {
+      setPhase({ kind: "done", outcome: { ...phase.outcome, undo: undefined } });
+    }
+  }, [stamp, phase]);
 
-  async function run() {
-    const typed = uid.trim();
+  async function run(typed: string) {
     if (busy.current) return;
-    if (!UID_PATTERN.test(typed)) {
+    const uid = cleanUid(typed);
+    if (!UID_PATTERN.test(uid)) {
       setPhase({ kind: "problem", key: "badUid" });
       return;
     }
     busy.current = true;
+    armed.current = false;
+    onBusy?.(true);
     setPhase({ kind: "loading" });
     try {
-      const preview = await editorApi.importPlayer(typed);
+      const preview = await editorApi.importPlayer(uid);
       const outcome = previewIsEmpty(preview) ? null : onImport(preview);
-      setPhase(outcome ? { kind: "done", left: outcome.left } : { kind: "problem", key: "nothing" });
+      if (outcome && outcome.filled.length > 0) setPhase({ kind: "done", outcome });
+      else setPhase({ kind: "problem", key: "nothing" });
     } catch (failure) {
       const key = importProblem(failure instanceof ApiError ? failure.status : null);
       if (key === "off") knownAvailable = false;
       setPhase({ kind: "problem", key });
     } finally {
       busy.current = false;
+      onBusy?.(false);
     }
   }
+
+  function undo() {
+    if (phase.kind !== "done" || !phase.outcome.undo) return;
+    phase.outcome.undo();
+    setPhase({ kind: "undone" });
+  }
+
+  return { phase, run, undo, setPhase };
+}
+
+export function ImportNotice({
+  phase,
+  onUndo,
+}: {
+  phase: ImportPhase;
+  onUndo?: () => void;
+}) {
+  const t = useTranslations("uidImport");
+  const format = useSiteFormatter();
+  if (phase.kind === "loading") {
+    return (
+      <p role="status" className="text-fine text-muted">
+        {t("waiting")}
+      </p>
+    );
+  }
+  if (phase.kind === "problem") {
+    return <Notice tone="error">{t(`problems.${phase.key}` as "problems.nothing")}</Notice>;
+  }
+  if (phase.kind === "undone") return <Notice tone="info">{t("undone")}</Notice>;
+  if (phase.kind !== "done") return null;
+  const { filled, missing, left, overlap, undo } = phase.outcome;
+  const names = (fields: typeof filled) =>
+    format.list(
+      fields.map((field) => t(`fields.${field}`)),
+      { type: "conjunction" },
+    );
+  const onlyServer = filled.length === 1 && filled[0] === "server";
+  const clean = missing.length === 0 && left === 0 && !overlap && !onlyServer;
+  return (
+    <Notice tone={clean ? "done" : "info"}>
+      <span className="block">
+        {onlyServer ? t("onlyServer") : t("filled", { fields: names(filled) })}
+        {missing.length > 0 && ` ${t("missing", { fields: names(missing) })}`}
+        {left > 0 && ` ${t("left", { count: left })}`}
+        {!!overlap && overlap > 0 && ` ${t("overlap", { count: overlap })}`}
+      </span>
+      {undo && onUndo && (
+        <Button type="button" variant="quiet" size="sm" className="mt-1 min-h-11" onClick={onUndo}>
+          {t("undo")}
+        </Button>
+      )}
+    </Notice>
+  );
+}
+
+export function UidImport({
+  initialUid = "",
+  hint,
+  title,
+  disabled = false,
+  stamp,
+  onBusy,
+  onImport,
+}: {
+  initialUid?: string;
+  hint?: string;
+  title?: string | null;
+  disabled?: boolean;
+  stamp?: unknown;
+  onBusy?: (busy: boolean) => void;
+  onImport: (preview: EnkaPreview) => ImportOutcome | null;
+}) {
+  const t = useTranslations("uidImport");
+  const id = useId();
+  const available = useImportAvailable();
+  const [uid, setUid] = useState(initialUid);
+  const { phase, run, undo } = useImportRunner({ onImport, stamp, onBusy });
+
+  if (!available) return null;
+
+  const heading = title === undefined ? t("title") : title;
+  const loading = phase.kind === "loading";
 
   function onKey(event: KeyboardEvent) {
     if (event.key !== "Enter") return;
     event.preventDefault();
-    void run();
+    if (!disabled) void run(uid);
   }
 
   return (
-    <div role="group" aria-labelledby={`${id}-title`} className="flex min-w-0 flex-col gap-2 rounded-ctl bg-note p-3 sm:col-span-2">
-      <div>
-        <span id={`${id}-title`} className="text-small font-bold">
-          {t("title")}
-        </span>
-        <p className="text-fine text-muted">{t("hint")}</p>
-      </div>
+    <div
+      role="group"
+      aria-labelledby={heading ? `${id}-title` : undefined}
+      aria-label={heading ? undefined : t("title")}
+      className="flex min-w-0 flex-col gap-2 rounded-ctl bg-note p-3 sm:col-span-2"
+    >
+      {(heading || hint) && (
+        <div>
+          {heading && (
+            <span id={`${id}-title`} className="text-small font-bold">
+              {heading}
+            </span>
+          )}
+          {hint && <p className="text-fine text-muted">{hint}</p>}
+        </div>
+      )}
       <div className="flex flex-wrap items-end gap-2">
         <label className="flex min-w-0 flex-1 flex-col gap-1 text-fine font-bold">
           {t("uid")}
@@ -98,25 +224,20 @@ export function UidImport({
             onChange={(event) => setUid(event.target.value)}
             onKeyDown={onKey}
             inputMode="numeric"
-            pattern="[0-9]*"
-            maxLength={12}
             autoComplete="off"
             spellCheck={false}
           />
         </label>
-        <Button type="button" className="min-h-11" disabled={phase.kind === "loading"} onClick={() => void run()}>
-          {phase.kind === "loading" ? t("loading") : t("button")}
+        <Button
+          type="button"
+          className="min-h-11"
+          disabled={loading || disabled}
+          onClick={() => void run(uid)}
+        >
+          {loading ? t("loading") : t("button")}
         </Button>
       </div>
-      {phase.kind === "loading" && (
-        <p role="status" className="text-fine text-muted">
-          {t("waiting")}
-        </p>
-      )}
-      {phase.kind === "problem" && <Notice tone="error">{t(`problems.${phase.key}` as "problems.nothing")}</Notice>}
-      {phase.kind === "done" && (
-        <Notice tone="done">{phase.left > 0 ? t("doneLeft", { count: phase.left }) : t("done")}</Notice>
-      )}
+      <ImportNotice phase={phase} onUndo={undo} />
     </div>
   );
 }

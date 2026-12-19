@@ -5,10 +5,9 @@ import { useId, useMemo, useState, type FormEvent, type ReactNode } from "react"
 import { useTranslations } from "next-intl";
 import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { Minus, Plus, X } from "lucide-react";
-import { usePlayer } from "@/app/components/account/player-store";
 import { Notice } from "@/app/components/contribute/shared";
-import { UidImport } from "@/app/components/ui/UidImport";
-import { marketFromPreview } from "@/lib/enka-import";
+import { ImportNotice } from "@/app/components/ui/UidImport";
+import type { ImportOutcome } from "@/lib/enka-import";
 import Modal from "@/app/components/shell/Modal";
 import { RemoveListing } from "@/app/components/tools/MarketParts";
 import { roundButtonClasses } from "@/app/components/tools/calculator-parts";
@@ -60,6 +59,8 @@ export function MarketHandSheet({
   onRemove,
   removing,
   share,
+  startAt = 0,
+  imported = null,
   onClose,
 }: {
   catalog: MarketCatalog;
@@ -72,6 +73,8 @@ export function MarketHandSheet({
   onRemove: (() => Promise<string | null>) | null;
   removing: boolean;
   share: ReactNode;
+  startAt?: number;
+  imported?: { outcome: ImportOutcome; before: MarketDraft } | null;
   onClose: () => void;
 }) {
   const t = useTranslations("marketBoard.share");
@@ -81,9 +84,9 @@ export function MarketHandSheet({
   const serverName = useTranslations("server.names");
   const format = useSiteFormatter();
   const uid = useId();
-  const player = usePlayer();
   const [draft, setDraft] = useState<MarketDraft>(initial);
-  const [step, setStep] = useState(0);
+  const [importNote, setImportNote] = useState(imported);
+  const [step, setStep] = useState(startAt);
   const [tried, setTried] = useState(-1);
   const [groupAt, setGroupAt] = useState<number | null>(null);
   const [cropQuery, setCropQuery] = useState("");
@@ -356,16 +359,24 @@ export function MarketHandSheet({
               {fb("checking")}
             </p>
           )}
-          {ready && step === 0 && (
-            <div className="flex flex-col gap-3">
-              <UidImport
-                initialUid={player.uid}
-                onImport={(preview) => {
-                  const filled = marketFromPreview(draft, preview, catalog);
-                  setDraft(filled.draft);
-                  return { left: filled.left };
+          {ready && importNote && (
+            <div className="mb-3">
+              <ImportNotice
+                phase={{
+                  kind: "done",
+                  outcome: draft === initial ? importNote.outcome : { ...importNote.outcome, undo: undefined },
+                }}
+                onUndo={() => {
+                  importNote.outcome.undo?.();
+                  setDraft(importNote.before);
+                  setStep(0);
+                  setImportNote(null);
                 }}
               />
+            </div>
+          )}
+          {ready && step === 0 && (
+            <div className="flex flex-col gap-3">
               <label className={labelClasses}>
                 {fb("starCode")}
                 <StarCodeInput
