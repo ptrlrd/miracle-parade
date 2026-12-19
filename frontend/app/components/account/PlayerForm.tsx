@@ -30,7 +30,7 @@ import {
   savedLookFromPreview,
   type ImportField,
 } from "@/lib/uid-import";
-import { CardPhotoNote } from "./CardPhotoNote";
+import { CardPhotoNote, usePhotoState } from "./CardPhotoNote";
 import { BestFriendsField } from "./BestFriendsField";
 import { setPlayer, usePlayer } from "./player-store";
 
@@ -77,6 +77,7 @@ export function PlayerForm() {
   const planet = usePlanetName();
   const [updateLook, setUpdateLook] = useState(true);
   const [lookSaved, setLookSaved] = useState(false);
+  const [photoState, setRetake] = usePhotoState();
   const draft: Draft = edit && edit.base === player ? edit.draft : player;
   const codeMismatch = importedServer !== null && starCodeConflict(draft.starCode, draft.server) !== null;
   const { phase, run, undo } = useImportRunner({
@@ -282,7 +283,7 @@ export function PlayerForm() {
           {t("save")}
         </Button>
         <span role="status" className="text-small text-muted">
-          {saved ? t("saved") : ""}
+          {saving ? t("savingFriends") : saved ? t("saved") : ""}
         </span>
       </div>
       {staged.planet !== null && staged.planet !== planet && (
@@ -305,16 +306,16 @@ export function PlayerForm() {
                 ? t("lookReplaces")
                 : t("lookStaged")
               : t("lookKept")}
-            {updateLook && ` ${t("lookCard")}`}
+            {updateLook && photoState.hasPhoto && ` ${t("lookCard")}`}
           </p>
         </div>
       )}
       {lookSaved && !staged.look && (
         <div className="flex flex-col gap-1 rounded-ctl bg-note p-3">
           <p role="status" className="text-small">
-            {t("lookSaved")}
+            {photoState.hasPhoto ? t("lookSaved") : t("lookSavedPlain")}
           </p>
-          <CardPhotoNote />
+          <CardPhotoNote state={photoState} onUpdated={() => setRetake(false)} />
         </div>
       )}
       {friendsFailed && staged.friends && (

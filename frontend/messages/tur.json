@@ -93,7 +93,6 @@
       "server": "Sunucu",
       "serverNone": "Ayarlanmadı",
       "starCode": "Yıldız Kodu",
-      "starCodeHint": "4 ila 24 harf, rakam veya tire.",
       "save": "Kaydet",
       "saved": "Kaydedildi."
     },
@@ -2549,7 +2548,6 @@
     "deleted": "Kartın silindi.",
     "expires": "{date} tarihine kadar panoda. Daha uzun kalması için tekrar kaydet.",
     "errors": {
-      "code": "Yıldız Kodu 4 ila 24 harf, rakam veya tireden oluşur.",
       "server": "Sunucunu seç.",
       "galaxy": "Galaksini seç.",
       "nameLong": "Ad en fazla 20 karakter olabilir.",

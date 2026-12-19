@@ -6,20 +6,27 @@ import { UpdateCardPhoto } from "@/app/components/tools/UpdateCardPhoto";
 import { editorApi } from "@/lib/editor-api";
 import { readRecipe, type PhotoRecipe } from "@/lib/passport-recipe";
 
-export function CardPhotoNote() {
-  const t = useTranslations("account.player");
-  const photo = useTranslations("marketBoard.card.photo");
-  const [recipe, setRecipe] = useState<PhotoRecipe | null>(null);
-  const [retake, setRetake] = useState(false);
+export type PhotoState = {
+  hasPhoto: boolean | null;
+  recipe: PhotoRecipe | null;
+  retake: boolean;
+};
+
+export function usePhotoState(): [PhotoState, (retake: boolean) => void] {
+  const [state, setState] = useState<PhotoState>({ hasPhoto: null, recipe: null, retake: false });
 
   useEffect(() => {
     let current = true;
     editorApi
       .passportState()
-      .then((state) => {
+      .then((passport) => {
         if (!current) return;
-        setRecipe(state.photo ? readRecipe(state.recipe) : null);
-        setRetake(Boolean(state.photo) && readRecipe(state.recipe) === null);
+        const recipe = passport.photo ? readRecipe(passport.recipe) : null;
+        setState({
+          hasPhoto: Boolean(passport.photo),
+          recipe,
+          retake: Boolean(passport.photo) && recipe === null,
+        });
       })
       .catch(() => undefined);
     return () => {
@@ -27,12 +34,35 @@ export function CardPhotoNote() {
     };
   }, []);
 
-  if (recipe) {
+  return [state, (retake) => setState((now) => ({ ...now, retake }))];
+}
+
+export function CardPhotoNote({
+  state,
+  onUpdated,
+}: {
+  state: PhotoState;
+  onUpdated: () => void;
+}) {
+  const t = useTranslations("account.player");
+  const photo = useTranslations("marketBoard.card.photo");
+
+  if (state.hasPhoto === null) return null;
+
+  if (!state.hasPhoto) {
+    return (
+      <a href="#passport" className="link inline-flex min-h-11 items-center text-small font-bold">
+        {t("lookTake")}
+      </a>
+    );
+  }
+
+  if (state.recipe) {
     return (
       <>
         <p className="text-fine text-muted">{t("lookOneTap")}</p>
         <div className="flex flex-wrap items-center gap-2">
-          <UpdateCardPhoto recipe={recipe} onUpdated={() => setRetake(false)} />
+          <UpdateCardPhoto recipe={state.recipe} onUpdated={onUpdated} />
         </div>
       </>
     );
@@ -43,7 +73,7 @@ export function CardPhotoNote() {
       <a href="#passport" className="link inline-flex min-h-11 items-center text-small font-bold">
         {t("lookRetake")}
       </a>
-      {retake && <p className="text-fine text-muted">{photo("retakeOnce")}</p>}
+      {state.retake && <p className="text-fine text-muted">{photo("retakeOnce")}</p>}
     </>
   );
 }

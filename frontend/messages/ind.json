@@ -93,7 +93,6 @@
       "server": "Server",
       "serverNone": "Belum diatur",
       "starCode": "Star Code",
-      "starCodeHint": "4 sampai 24 huruf, angka, atau tanda hubung.",
       "save": "Simpan",
       "saved": "Tersimpan."
     },
@@ -2549,7 +2548,6 @@
     "deleted": "Kartumu sudah dihapus.",
     "expires": "Tampil di papan sampai {date}. Simpan lagi supaya tampil lebih lama.",
     "errors": {
-      "code": "Star Code terdiri dari 4 sampai 24 huruf, angka, atau tanda hubung.",
       "server": "Pilih servermu.",
       "galaxy": "Pilih galaksimu.",
       "nameLong": "Nama maksimal 20 karakter.",

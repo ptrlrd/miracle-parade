@@ -93,7 +93,6 @@
       "server": "Máy chủ",
       "serverNone": "Chưa đặt",
       "starCode": "Mã Trời Sao",
-      "starCodeHint": "Từ 4 đến 24 chữ cái, chữ số hoặc dấu gạch ngang.",
       "save": "Lưu",
       "saved": "Đã lưu."
     },
@@ -2549,7 +2548,6 @@
     "deleted": "Thẻ của bạn đã được xóa.",
     "expires": "Hiển thị trên bảng đến {date}. Hãy lưu lại để giữ thẻ lâu hơn.",
     "errors": {
-      "code": "Mã Trời Sao gồm 4 đến 24 chữ cái, chữ số hoặc dấu gạch ngang.",
       "server": "Hãy chọn máy chủ của bạn.",
       "galaxy": "Hãy chọn thiên hà của bạn.",
       "nameLong": "Tên dài tối đa 20 ký tự.",

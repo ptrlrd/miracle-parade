@@ -93,7 +93,6 @@
       "server": "Server",
       "serverNone": "Nicht festgelegt",
       "starCode": "Sternencode",
-      "starCodeHint": "4 bis 24 Buchstaben, Ziffern oder Bindestriche.",
       "save": "Speichern",
       "saved": "Gespeichert."
     },
@@ -2549,7 +2548,6 @@
     "deleted": "Deine Karte wurde gelöscht.",
     "expires": "An der Pinnwand bis {date}. Speichere sie erneut, damit sie länger bleibt.",
     "errors": {
-      "code": "Ein Sternencode besteht aus 4 bis 24 Buchstaben, Ziffern oder Bindestrichen.",
       "server": "Wähle deinen Server.",
       "galaxy": "Wähle deine Galaxie.",
       "nameLong": "Der Name darf höchstens 20 Zeichen lang sein.",

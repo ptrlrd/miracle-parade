@@ -93,7 +93,6 @@
       "server": "Servidor",
       "serverNone": "Sin definir",
       "starCode": "Código estelar",
-      "starCodeHint": "De 4 a 24 letras, dígitos o guiones.",
       "save": "Guardar",
       "saved": "Guardado."
     },
@@ -2549,7 +2548,6 @@
     "deleted": "Tu tarjeta se eliminó.",
     "expires": "En el tablón hasta el {date}. Guárdala de nuevo para mantenerla más tiempo.",
     "errors": {
-      "code": "Un código estelar tiene de 4 a 24 letras, dígitos o guiones.",
       "server": "Elige tu servidor.",
       "galaxy": "Elige tu galaxia.",
       "nameLong": "El nombre puede tener hasta 20 caracteres.",

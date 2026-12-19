@@ -93,7 +93,6 @@
       "server": "伺服器",
       "serverNone": "未設定",
       "starCode": "星空碼",
-      "starCodeHint": "4 到 24 個字母、數字或連字號。",
       "save": "儲存",
       "saved": "已儲存。"
     },
@@ -2549,7 +2548,6 @@
     "deleted": "你的名片已刪除。",
     "expires": "顯示到 {date}。再儲存一次可以延長顯示時間。",
     "errors": {
-      "code": "星空碼為 4 到 24 個字母、數字或連字號。",
       "server": "請選擇你的伺服器。",
       "galaxy": "請選擇你的星系。",
       "nameLong": "名稱最多 20 個字元。",

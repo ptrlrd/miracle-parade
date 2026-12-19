@@ -93,7 +93,6 @@
       "server": "Serveur",
       "serverNone": "Non défini",
       "starCode": "Code stellaire",
-      "starCodeHint": "De 4 à 24 lettres, chiffres ou tirets.",
       "save": "Enregistrer",
       "saved": "Enregistré."
     },
@@ -2549,7 +2548,6 @@
     "deleted": "Ta carte a été supprimée.",
     "expires": "Sur le tableau jusqu'au {date}. Enregistre-la de nouveau pour la garder plus longtemps.",
     "errors": {
-      "code": "Un code stellaire compte 4 à 24 lettres, chiffres ou tirets.",
       "server": "Choisis ton serveur.",
       "galaxy": "Choisis ta galaxie.",
       "nameLong": "Le nom peut compter jusqu'à 20 caractères.",
