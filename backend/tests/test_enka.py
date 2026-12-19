@@ -1,5 +1,6 @@
 import contextlib
 import threading
+import time
 
 import httpx
 import pytest
@@ -555,3 +556,114 @@ def test_an_unreachable_studio_manifest_is_unavailable(login, bot, market, monke
     Upstream(monkeypatch, player())
     monkeypatch.setattr(get_settings(), "studio_manifest_url", "")
     assert bot.post(LOOK_URL.format(id="id-member"), {"uid": UID}).status_code == 503
+
+
+def test_a_long_region_is_dropped_before_it_is_remembered():
+    reduced = enka.reduce({"region": "A" * 900_000, "player_info": {}})
+    assert reduced["region"] is None
+    assert enka.reduce({"region": "ASIA", "player_info": {}})["region"] == "ASIA"
+    assert enka.reduce({"region": ["ASIA"], "player_info": {}})["region"] is None
+
+
+def test_a_huge_number_from_upstream_is_ignored_not_a_crash(login, market, monkeypatch):
+    huge = 10**400
+    Upstream(
+        monkeypatch,
+        player(
+            crop_market_info={
+                "crop_on_shelf_list": [
+                    {"crop_tag": "Tomato-chs", "price_multiplier": huge},
+                    {"crop_tag": "Wheat-chs", "price_multiplier": 1},
+                ]
+            }
+        ),
+    )
+    response = ask(login("member"))
+    assert response.status_code == 200, response.text
+    assert [crop["id"] for crop in response.json()["market"]["crops"]] == ["wheat"]
+    assert enka._whole(2**53) is None
+    assert enka._whole(2**53 - 1) == 2**53 - 1
+
+
+def test_deeply_nested_json_is_unreadable_not_a_crash(login, market, monkeypatch):
+    Upstream(monkeypatch, b"[" * 200_000)
+    assert ask(login("member")).status_code == 502
+
+
+@pytest.mark.parametrize("status", [429, 500, 503])
+def test_a_throttled_upstream_is_not_asked_again_at_once(login, market, monkeypatch, status):
+    upstream = Upstream(monkeypatch, status=status)
+    who = login("member")
+    assert ask(who).status_code == 502
+    assert ask(who).status_code == 502
+    assert len(upstream.calls) == 1
+
+
+def test_a_throttled_upstream_is_asked_again_after_a_few_seconds(login, market, monkeypatch):
+    upstream = Upstream(monkeypatch, status=429)
+    who = login("member")
+    ask(who)
+    enka._cache[UID] = (0.0, enka._cache[UID][1])
+    ask(who)
+    assert len(upstream.calls) == 2
+
+
+class Dripping:
+    def __init__(self, monkeypatch, pause):
+        self.pause, self.calls = pause, 0
+        monkeypatch.setattr(enka.httpx, "stream", self)
+
+    status_code = 200
+
+    @contextlib.contextmanager
+    def __call__(self, method, url, **kwargs):
+        self.calls += 1
+        yield self
+
+    def iter_bytes(self):
+        for _ in range(500):
+            time.sleep(self.pause)
+            yield b" "
+
+
+def test_a_slow_drip_is_cut_off_by_a_total_deadline(login, market, monkeypatch):
+    monkeypatch.setattr(enka, "DEADLINE_SECONDS", 0.2)
+    Dripping(monkeypatch, 0.05)
+    started = time.monotonic()
+    assert ask(login("member")).status_code == 504
+    assert time.monotonic() - started < 2
+
+
+@pytest.mark.parametrize("uid", ["７００１２３４５６", "۷۰۰۱۲۳۴۵۶"])
+def test_non_ascii_digits_are_refused_by_both_routes(login, bot, monkeypatch, uid):
+    upstream = Upstream(monkeypatch, player())
+    login("member")
+    assert ask(login("member"), uid).status_code == 422
+    assert bot.post(LOOK_URL.format(id="id-member"), {"uid": uid}).status_code == 422
+    assert upstream.calls == []
+
+
+def test_a_look_is_limited_per_api_key_across_discord_users(
+    login, bot, market, studio, monkeypatch
+):
+    monkeypatch.setattr(enka, "KEY_LOOKUPS_PER_MINUTE", 3)
+    for name in ("member", "admin", "editor"):
+        login(name)
+    Upstream(monkeypatch, player())
+    codes = [
+        bot.post(LOOK_URL.format(id=f"id-{name}"), {"uid": UID}).status_code
+        for name in ("member", "admin", "editor", "member")
+    ]
+    assert codes == [200, 200, 200, 429]
+
+
+def test_unknown_accounts_do_not_spend_limits_or_create_limiter_keys(
+    bot, market, studio, monkeypatch
+):
+    from app.deps import write_limiter
+
+    Upstream(monkeypatch, player())
+    before = set(write_limiter._hits)
+    for number in range(10):
+        assert bot.post(LOOK_URL.format(id=f"id-nobody{number}"), {"uid": UID}).status_code == 404
+    assert set(write_limiter._hits) == before

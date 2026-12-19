@@ -21,6 +21,7 @@ MANIFEST_BYTES_MAX = 4_000_000
 MANIFEST_TTL_SECONDS = 600
 MANIFEST_FAILURE_SECONDS = 30
 MANIFEST_TIMEOUT_SECONDS = 6.0
+MANIFEST_DEADLINE_SECONDS = 10.0
 
 
 class LookUnavailable(ServiceError):
@@ -240,17 +241,18 @@ def look_from_ids(
     }
 
 
-_cache: dict[str, Any] = {"until": 0.0, "value": None}
+_cache: dict[str, Any] = {"until": 0.0, "value": None, "refreshing": None}
 _cache_lock = threading.Lock()
 
 
 def reset_cache() -> None:
     with _cache_lock:
-        _cache.update(until=0.0, value=None)
+        _cache.update(until=0.0, value=None, refreshing=None)
 
 
 def _download() -> Manifest | None:
     settings = get_settings()
+    deadline = time.monotonic() + MANIFEST_DEADLINE_SECONDS
     try:
         with httpx.stream(
             "GET",
@@ -264,24 +266,46 @@ def _download() -> Manifest | None:
             body = bytearray()
             for chunk in response.iter_bytes():
                 body.extend(chunk)
-                if len(body) > MANIFEST_BYTES_MAX:
+                if len(body) > MANIFEST_BYTES_MAX or time.monotonic() > deadline:
                     return None
         return read_manifest(json.loads(bytes(body)))
-    except (httpx.HTTPError, ValueError):
+    except (httpx.HTTPError, ValueError, RecursionError):
         logger.warning("studio manifest could not be read")
         return None
+
+
+def _refresh() -> None:
+    found = None
+    try:
+        found = _download()
+    finally:
+        with _cache_lock:
+            previous = _cache["value"]
+            kept = found or previous
+            wait = MANIFEST_TTL_SECONDS if found else MANIFEST_FAILURE_SECONDS
+            refreshing = _cache["refreshing"]
+            _cache.update(until=time.monotonic() + wait, value=kept, refreshing=None)
+        refreshing.set()
 
 
 def manifest() -> Manifest:
     if not get_settings().studio_manifest_url:
         raise LookUnavailable("Saving a look is not set up.")
     with _cache_lock:
-        if _cache["until"] > time.monotonic():
+        fresh = _cache["until"] > time.monotonic()
+        found = _cache["value"]
+        leading = not fresh and _cache["refreshing"] is None
+        pending = _cache["refreshing"]
+        if leading:
+            pending = _cache["refreshing"] = threading.Event()
+    if leading:
+        _refresh()
+        with _cache_lock:
             found = _cache["value"]
-        else:
-            found = _download()
-            wait = MANIFEST_TTL_SECONDS if found else MANIFEST_FAILURE_SECONDS
-            _cache.update(until=time.monotonic() + wait, value=found)
+    elif not fresh and found is None and pending is not None:
+        pending.wait(MANIFEST_DEADLINE_SECONDS + MANIFEST_TIMEOUT_SECONDS)
+        with _cache_lock:
+            found = _cache["value"]
     if found is None:
         raise LookUnavailable("The outfit studio is not answering.")
     return found

@@ -15,7 +15,7 @@ router = APIRouter(prefix="/api/editor/enka", tags=["enka"])
 class PreviewIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    uid: str = Field(pattern=r"^\d{6,12}$")
+    uid: str = Field(pattern=r"^[0-9]{6,12}$")
 
 
 @router.get("/status")

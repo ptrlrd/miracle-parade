@@ -18,6 +18,7 @@ logger = logging.getLogger("miracleparade.enka")
 
 LOOKUPS_PER_MINUTE = 6
 LOOKUPS_PER_HOUR = 40
+KEY_LOOKUPS_PER_MINUTE = 30
 HOUR_SECONDS = 3600
 CACHE_MIN_SECONDS = 60
 CACHE_MAX_SECONDS = 3600
@@ -27,6 +28,10 @@ TAG_MAX = 64
 BODY_MAX_BYTES = 1_000_000
 LIST_MAX = 32
 UPSTREAM_SLOTS = 4
+REGION_MAX = 16
+INT_MAX = 2**53
+DEADLINE_SECONDS = 10.0
+UPSTREAM_FAILURE_SECONDS = 5
 NEIGHBOR_ID_KEYS = ("npc_id", "npc_config_id", "config_id", "id")
 REGIONS = {
     "america": "america",
@@ -77,7 +82,9 @@ def reset_cache() -> None:
 
 
 def _whole(value: Any) -> int | None:
-    return value if isinstance(value, int) and not isinstance(value, bool) else None
+    if isinstance(value, bool) or not isinstance(value, int) or abs(value) >= INT_MAX:
+        return None
+    return value
 
 
 def _items(value: Any) -> list[Any]:
@@ -102,6 +109,11 @@ def _neighbor_id(entry: Any) -> int | None:
         if (number := _whole(found.get(key))) is not None:
             return number
     return None
+
+
+def _region(raw: Any) -> str | None:
+    region = raw.get("region") if isinstance(raw, dict) else None
+    return region if isinstance(region, str) and len(region) <= REGION_MAX else None
 
 
 def reduce(raw: Any) -> dict[str, Any]:
@@ -137,7 +149,7 @@ def reduce(raw: Any) -> dict[str, Any]:
         if (number := _neighbor_id(entry)) is not None and number > 0
     ]
     return {
-        "region": raw.get("region") if isinstance(raw, dict) else None,
+        "region": _region(raw),
         "name": _text(info.get("nickname")),
         "planet": _text(info.get("main_land_name")),
         "neighbors": list(dict.fromkeys(neighbors)),
@@ -190,12 +202,17 @@ def _download(uid: str) -> dict[str, Any]:
             if response.status_code in (400, 404):
                 _remember(uid, CACHE_MIN_SECONDS, "missing")
                 raise NotFound("No player has that UID.")
+            if response.status_code == 429 or response.status_code >= 500:
+                _remember(uid, UPSTREAM_FAILURE_SECONDS, "unavailable")
             if response.status_code != 200:
                 logger.warning("enka answered %s", response.status_code)
                 raise EnkaUnavailable("The player lookup is not answering.")
             body = bytearray()
+            deadline = time.monotonic() + DEADLINE_SECONDS
             for chunk in response.iter_bytes():
                 body.extend(chunk)
+                if time.monotonic() > deadline:
+                    raise EnkaSlow("The player lookup took too long.")
                 if len(body) > BODY_MAX_BYTES:
                     logger.warning("enka body too large")
                     raise EnkaUnavailable("The player lookup sent something unreadable.")
@@ -209,7 +226,7 @@ def _download(uid: str) -> dict[str, Any]:
         _upstream_slots.release()
     try:
         raw = json.loads(bytes(body))
-    except ValueError as wrong:
+    except (ValueError, RecursionError) as wrong:
         raise EnkaUnavailable("The player lookup sent something unreadable.") from wrong
     if not isinstance(raw, dict) or not isinstance(raw.get("player_info"), dict):
         raise EnkaUnavailable("The player lookup sent something unreadable.")
@@ -222,6 +239,8 @@ def fetch(uid: str) -> dict[str, Any]:
     cached = _remembered(uid)
     if cached == "missing":
         raise NotFound("No player has that UID.")
+    if cached == "unavailable":
+        raise EnkaUnavailable("The player lookup is not answering.")
     if cached is not None:
         return cached
     with _cache_lock:

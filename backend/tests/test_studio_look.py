@@ -1,5 +1,7 @@
 import contextlib
 import json
+import threading
+import time
 from pathlib import Path
 
 import httpx
@@ -73,3 +75,59 @@ def test_no_manifest_address_is_unavailable(fresh, monkeypatch):
     monkeypatch.setattr(get_settings(), "studio_manifest_url", "")
     with pytest.raises(studio_look.LookUnavailable):
         studio_look.manifest()
+
+
+class Dripping:
+    def __init__(self, monkeypatch, chunks, pause):
+        self.chunks, self.pause = chunks, pause
+        monkeypatch.setattr(studio_look.httpx, "stream", self)
+
+    @contextlib.contextmanager
+    def __call__(self, method, url, **kwargs):
+        yield self
+
+    status_code = 200
+
+    def iter_bytes(self):
+        for _ in range(self.chunks):
+            time.sleep(self.pause)
+            yield b" "
+
+
+def test_a_slow_drip_is_cut_off_by_a_total_deadline(fresh, monkeypatch):
+    monkeypatch.setattr(studio_look, "MANIFEST_DEADLINE_SECONDS", 0.2)
+    Dripping(monkeypatch, chunks=200, pause=0.05)
+    started = time.monotonic()
+    with pytest.raises(studio_look.LookUnavailable):
+        studio_look.manifest()
+    assert time.monotonic() - started < 2
+
+
+def test_an_expired_manifest_is_served_while_one_caller_refreshes(fresh, monkeypatch):
+    body = json.dumps(CASES["manifest"]).encode()
+    served = Served(monkeypatch, body)
+    first = studio_look.manifest()
+    studio_look._cache["until"] = 0.0
+    release = threading.Event()
+    started = threading.Event()
+
+    @contextlib.contextmanager
+    def held(method, url, **kwargs):
+        started.set()
+        release.wait(5)
+        yield httpx.Response(200, content=body, request=httpx.Request("GET", url))
+
+    monkeypatch.setattr(studio_look.httpx, "stream", held)
+    leader = threading.Thread(target=studio_look.manifest)
+    leader.start()
+    assert started.wait(5)
+    answers = []
+    follower = threading.Thread(target=lambda: answers.append(studio_look.manifest()))
+    follower.start()
+    follower.join(1)
+    served_while_refreshing = list(answers)
+    release.set()
+    leader.join(5)
+    assert not follower.is_alive()
+    assert served_while_refreshing == [first]
+    assert served.calls == 1

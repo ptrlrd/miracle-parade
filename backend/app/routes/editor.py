@@ -207,7 +207,7 @@ def save_discord_player(
 
 
 class DiscordLookIn(StrictModel):
-    uid: str = Field(pattern=r"^\d{6,12}$")
+    uid: str = Field(pattern=r"^[0-9]{6,12}$")
 
 
 @router.post(
@@ -219,7 +219,7 @@ class DiscordLookIn(StrictModel):
     "and colors saved, how many pieces were worn, how many were left out, how many shared a "
     "slot with another piece, and whether an earlier look was replaced. The account must "
     "exist (404 otherwise); an unknown UID answers 404, a lookup switched off answers 503 and "
-    "too many tries for one Discord user answer 429. "
+    "too many tries for one Discord user or one API key answer 429. "
     "Only API keys with the profile:write scope may save.",
 )
 def save_discord_look(
@@ -231,11 +231,12 @@ def save_discord_look(
     players.require_profile_bot(actor)
     if not enka.enabled():
         raise enka.EnkaOff("Importing from a UID is switched off.")
+    user = enka.account_for_discord(db, discord_id)
+    write_limiter.check(f"enka-look-key:{actor.user_id}", enka.KEY_LOOKUPS_PER_MINUTE)
     write_limiter.check(f"enka-look:{discord_id}", enka.LOOKUPS_PER_MINUTE)
     write_limiter.check(
         f"enka-look-hour:{discord_id}", enka.LOOKUPS_PER_HOUR, window=enka.HOUR_SECONDS
     )
-    user = enka.account_for_discord(db, discord_id)
     answer = enka.look_for_uid(db, body.uid, user)
     look = answer.pop("look")
     if look is None:
