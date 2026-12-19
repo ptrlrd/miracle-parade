@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyState, defaultState } from "@/app/components/browse/state";
+import { applyState, defaultState, parseState } from "@/app/components/browse/state";
 import type {
   Banner,
   BannerStatus,
@@ -25,7 +25,7 @@ import {
   type BrowseContext,
   type DirectoryDef,
 } from "./browse-config";
-import { OMNIDEX_TABS } from "./omnidex-tabs";
+import { OMNIDEX_LEGACY_TYPES, OMNIDEX_TABS } from "./omnidex-tabs";
 
 function critter(spawn: Partial<SpawnRule>[]): GalleryEntity {
   return {
@@ -395,6 +395,16 @@ describe("Omnidex list", () => {
     expect(config.bar?.categories.map((category) => category.value)).toEqual(["fauna", "plants", "food"]);
     expect(config.bar?.links.map((link) => link.href)).toEqual(["/furniture", "/clothing"]);
     expect(config.facets.filter((facet) => facet.bar).map((facet) => facet.key)).toEqual(["cat", "type"]);
+  });
+
+  it("opens every old type link on the right tabs", () => {
+    const tabsFor = (type: string) => applyState(items, parseState(`type=${type}`, config), config).items;
+    for (const [type, tabs] of Object.entries(OMNIDEX_LEGACY_TYPES)) {
+      const shown = tabsFor(type);
+      expect(shown.length).toBeGreaterThan(0);
+      expect(shown.every((item) => (tabs as readonly string[]).includes(item.facets.type[0]))).toBe(true);
+    }
+    expect(tabsFor("nope")).toHaveLength(items.length);
   });
 
   it("recognizes cooking recipes only", () => {

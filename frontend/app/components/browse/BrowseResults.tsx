@@ -246,6 +246,11 @@ export function BrowseTable({
             <th scope="col" className="w-10 p-0!">
               <span className="sr-only">{bs("markColumn")}</span>
             </th>
+            {config.numbered && (
+              <th scope="col" className="w-12 py-0.5! whitespace-nowrap">
+                {bs("numberColumn")}
+              </th>
+            )}
             <th scope="col" aria-sort={ariaSort("name")} className="py-0.5! pl-1!">
               <SortHeader label={bs("nameColumn")} field="name" sort={sort} onSort={onSort} />
             </th>
@@ -285,6 +290,9 @@ export function BrowseTable({
                 <td className="p-0! align-top md:align-middle">
                   <FoundToggle id={item.id} kind={item.kind} name={item.name} />
                 </td>
+                {config.numbered && (
+                  <td className="text-fine text-muted tabular-nums">{omnidexNumber(item.catalogNo)}</td>
+                )}
                 <th scope="row" className="relative w-full max-w-0 py-1! pl-1! text-left font-semibold md:w-auto md:max-w-none">
                   <Link
                     href={item.href}

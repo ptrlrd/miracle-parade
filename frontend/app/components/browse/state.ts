@@ -47,7 +47,9 @@ export function parseState(search: string, config: BrowseConfig): BrowseState {
   for (const facet of config.facets) {
     if (RESERVED.has(facet.key)) continue;
     const allowed = new Set(facet.options.map((o) => o.value));
-    const picked = [...new Set(params.getAll(facet.key))].filter((v) => allowed.has(v));
+    const legacy = config.bar?.tabFacet === facet.key ? config.bar.legacy : {};
+    const asked = params.getAll(facet.key).flatMap((v) => (allowed.has(v) ? [v] : (legacy[v] ?? [])));
+    const picked = [...new Set(asked)].filter((v) => allowed.has(v));
     if (picked.length > 0) state.facets[facet.key] = picked;
   }
   return state;
@@ -103,13 +105,16 @@ export function setGrouped(state: BrowseState, grouped: boolean): BrowseState {
   return { ...state, grouped };
 }
 
-export function barSelection(state: BrowseState, config: BrowseConfig): { category: string | null; tab: string | null } {
+export function barSelection(
+  state: BrowseState,
+  config: BrowseConfig,
+): { category: string | null; tabs: string[] } {
   const bar = config.bar;
-  if (!bar) return { category: null, tab: null };
-  const tab = state.facets[bar.tabFacet]?.[0] ?? null;
+  if (!bar) return { category: null, tabs: [] };
+  const tabs = state.facets[bar.tabFacet] ?? [];
   const direct = state.facets[bar.categoryFacet]?.[0] ?? null;
-  const owner = tab ? bar.categories.find((category) => category.tabs.includes(tab)) : undefined;
-  return { category: direct ?? owner?.value ?? null, tab };
+  const owner = tabs.length > 0 ? bar.categories.find((category) => category.tabs.includes(tabs[0])) : undefined;
+  return { category: direct ?? owner?.value ?? null, tabs };
 }
 
 export function pickCategory(state: BrowseState, config: BrowseConfig, category: string | null): BrowseState {

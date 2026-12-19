@@ -56,6 +56,12 @@ const config: BrowseConfig = {
       { value: "plants", label: "Plants", tabs: ["crops"] },
     ],
     links: [],
+    legacy: {
+      fish: ["aquatic"],
+      bug: ["land"],
+      crop: ["crops"],
+      forage: ["crops", "land"],
+    },
   },
 };
 
@@ -175,10 +181,10 @@ describe("Omnidex bar selection", () => {
   it("picking a tab drops the category and picking a category drops the tab", () => {
     const tab = pickTab(defaultState(config), config, "land");
     expect(tab.facets).toEqual({ type: ["land"] });
-    expect(barSelection(tab, config)).toEqual({ category: "fauna", tab: "land" });
+    expect(barSelection(tab, config)).toEqual({ category: "fauna", tabs: ["land"] });
     const category = pickCategory(tab, config, "plants");
     expect(category.facets).toEqual({ cat: ["plants"] });
-    expect(barSelection(category, config)).toEqual({ category: "plants", tab: null });
+    expect(barSelection(category, config)).toEqual({ category: "plants", tabs: [] });
     expect(pickCategory(category, config, null).facets).toEqual({});
   });
 
@@ -189,5 +195,20 @@ describe("Omnidex bar selection", () => {
     expect(isDefaultQuery(defaultState(config), config)).toBe(true);
     expect(panelFilterCount(tab, config)).toBe(0);
     expect(panelFilterCount({ ...tab, found: "yes" }, config)).toBe(1);
+  });
+});
+
+describe("old type links", () => {
+  it("maps each old value to the new state", () => {
+    expect(parseState("type=fish", config).facets).toEqual({ type: ["aquatic"] });
+    expect(parseState("type=bug", config).facets).toEqual({ type: ["land"] });
+    expect(parseState("type=crop", config).facets).toEqual({ type: ["crops"] });
+    expect(parseState("type=forage", config).facets).toEqual({ type: ["crops", "land"] });
+    expect(parseState("type=aquatic&type=fish", config).facets).toEqual({ type: ["aquatic"] });
+  });
+
+  it("falls back to everything for unknown values and writes new params", () => {
+    expect(parseState("type=nope", config).facets).toEqual({});
+    expect(serializeState(parseState("type=fish", config), config)).toBe("type=aquatic");
   });
 });

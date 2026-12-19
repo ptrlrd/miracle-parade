@@ -87,6 +87,7 @@ export interface BrowseBar {
   tabFacet: string;
   categories: BrowseBarCategory[];
   links: BrowseBarLink[];
+  legacy: Record<string, string[]>;
 }
 
 export interface BrowseSort {

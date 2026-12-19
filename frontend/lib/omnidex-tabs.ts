@@ -23,17 +23,18 @@ const TYPE_LABEL = "Type";
 const FLOWER_TYPES = new Set(["flower"]);
 const WILD_TYPES = new Set(["tree", "shrub"]);
 
-const TYPE_TABS: Readonly<Record<string, OmnidexTab>> = {
-  fish: "aquatic",
-  bug: "land",
-  critter: "shore",
-  crop: "crops",
-  forage: "forageables",
-  dish: "dishes",
+export const OMNIDEX_LEGACY_TYPES: Readonly<Record<string, readonly OmnidexTab[]>> = {
+  fish: ["aquatic"],
+  bug: ["land"],
+  critter: ["shore"],
+  crop: ["crops"],
+  forage: ["flowers", "wild", "forageables"],
+  dish: ["dishes"],
 };
 
 export function omnidexTabForType(type: string): string {
-  return TYPE_TABS[type] ?? type;
+  const tabs = OMNIDEX_LEGACY_TYPES[type];
+  return tabs ? tabs[tabs.length - 1] : type;
 }
 
 export function omnidexCategoryOf(tab: string): OmnidexCategory | null {

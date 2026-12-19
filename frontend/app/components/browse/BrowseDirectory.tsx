@@ -259,8 +259,8 @@ function BrowseView({
   const bar = config.bar;
   const selection = barSelection(state, config);
   const groups = useMemo(
-    () => (bar && state.grouped && state.view === "grid" ? groupByTab(visible, config, counts) : null),
-    [bar, state.grouped, state.view, visible, config, counts],
+    () => (bar && state.grouped ? groupByTab(visible, config, counts) : null),
+    [bar, state.grouped, visible, config, counts],
   );
   const onSortField = (field: string) => {
     const next = nextSortForField(config, state.sort, field);
@@ -400,10 +400,10 @@ function BrowseView({
               config={config}
               bar={bar}
               category={selection.category}
-              tab={selection.tab}
+              tabs={selection.tabs}
               counts={counts}
               grouped={state.grouped}
-              canGroup={state.view === "grid"}
+              canGroup
               onCategory={(category) => commit(pickCategory(state, config, category))}
               onTab={(tab) => commit(pickTab(state, config, tab))}
               onGrouped={(grouped) => commit(setGrouped(state, grouped))}
@@ -511,7 +511,27 @@ function BrowseView({
             className={cn("flex flex-col gap-4 transition-opacity", waiting && "opacity-60")}
           >
             <LinkPreviewContext value={linkHandlersFor}>
-              {state.view === "list" ? (
+              {groups ? (
+                groups.map((group) => (
+                  <section key={group.tab} aria-labelledby={`${uid}-group-${group.tab}`} className="flex flex-col gap-2.5">
+                    <h2 id={`${uid}-group-${group.tab}`} className="flex items-baseline gap-2 text-subhead">
+                      {group.label}
+                      <span className="text-small font-bold text-muted tabular-nums">{group.count}</span>
+                    </h2>
+                    {state.view === "list" ? (
+                      <BrowseTable
+                        items={group.items}
+                        config={config}
+                        handlersFor={handlersFor}
+                        sort={sort}
+                        onSort={onSortField}
+                      />
+                    ) : (
+                      <BrowseGrid items={group.items} config={config} handlersFor={handlersFor} />
+                    )}
+                  </section>
+                ))
+              ) : state.view === "list" ? (
                 <BrowseTable
                   items={visible}
                   config={config}
@@ -521,16 +541,6 @@ function BrowseView({
                 />
               ) : config.layout === "line" ? (
                 <StarseaLine items={visible} config={config} handlersFor={handlersFor} />
-              ) : groups ? (
-                groups.map((group) => (
-                  <section key={group.tab} aria-labelledby={`${uid}-group-${group.tab}`} className="flex flex-col gap-2.5">
-                    <h2 id={`${uid}-group-${group.tab}`} className="flex items-baseline gap-2 text-subhead">
-                      {group.label}
-                      <span className="text-small font-bold text-muted tabular-nums">{group.count}</span>
-                    </h2>
-                    <BrowseGrid items={group.items} config={config} handlersFor={handlersFor} />
-                  </section>
-                ))
               ) : (
                 <BrowseGrid items={visible} config={config} handlersFor={handlersFor} />
               )}

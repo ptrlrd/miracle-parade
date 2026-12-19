@@ -938,6 +938,7 @@
     "allTab": "All",
     "groupByTab": "Group by tab",
     "entryNumber": "No. {number}",
+    "numberColumn": "No.",
     "viewLabel": "View",
     "viewGrid": "Grid",
     "viewList": "List",
@@ -988,7 +989,7 @@
       },
       "gallery": {
         "noun": "entries",
-        "intro": "Every fish, bug, animal, crop, forageable and cooked dish in the game, with the details for each.",
+        "intro": "Fauna, plants and food, laid out like the game's own collection book: aquatic creatures, land creatures, shore-dwellers, crops, flowers, wild plants, forageables and dishes. Entries are numbered in game order.",
         "searchPlaceholder": "Search Omnidex"
       },
       "furniture": {

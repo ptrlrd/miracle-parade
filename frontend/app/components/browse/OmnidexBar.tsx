@@ -11,7 +11,7 @@ export interface OmnidexBarProps {
   config: BrowseConfig;
   bar: BrowseBar;
   category: string | null;
-  tab: string | null;
+  tabs: string[];
   counts: Record<string, Record<string, number>>;
   grouped: boolean;
   canGroup: boolean;
@@ -70,7 +70,7 @@ export function OmnidexBar({
   config,
   bar,
   category,
-  tab,
+  tabs,
   counts,
   grouped,
   canGroup,
@@ -90,7 +90,7 @@ export function OmnidexBar({
     <div className="flex min-w-0 flex-col gap-1.5 sm:flex-row sm:items-start sm:gap-4">
       <div className="flex min-w-0 flex-col gap-1.5 sm:flex-1">
         <Rail label={bs("categoryLabel")} selected={category ?? ""}>
-          <Pill pressed={category === null && tab === null} count={total} onClick={() => onCategory(null)}>
+          <Pill pressed={category === null && tabs.length === 0} count={total} onClick={() => onCategory(null)}>
             {bs("allTab")}
           </Pill>
           {bar.categories.map((each) => (
@@ -114,16 +114,16 @@ export function OmnidexBar({
           ))}
         </Rail>
         {open && open.tabs.length > 1 && (
-          <Rail label={bs("tabLabel")} selected={tab ?? ""}>
+          <Rail label={bs("tabLabel")} selected={tabs.join(",")}>
             <Pill
-              pressed={tab === null}
+              pressed={tabs.length === 0}
               count={open.tabs.reduce((sum, each) => sum + (tabCounts[each] ?? 0), 0)}
               onClick={() => onCategory(open.value)}
             >
               {bs("allTab")}
             </Pill>
             {open.tabs.map((each) => (
-              <Pill key={each} pressed={tab === each} count={tabCounts[each] ?? 0} onClick={() => onTab(each)}>
+              <Pill key={each} pressed={tabs.includes(each)} count={tabCounts[each] ?? 0} onClick={() => onTab(each)}>
                 {tabLabels.get(each) ?? each}
               </Pill>
             ))}

@@ -9,6 +9,7 @@ import {
   omnidexOrder,
   omnidexTab,
   omnidexTabForType,
+  OMNIDEX_LEGACY_TYPES,
 } from "./omnidex-tabs";
 import { listedIn } from "./entity-links";
 
@@ -91,5 +92,18 @@ describe("Omnidex order", () => {
     expect(omnidexNumber(0)).toBeNull();
     expect(omnidexNumber(undefined)).toBeNull();
     expect(omnidexNumber(Number.NaN)).toBeNull();
+  });
+});
+
+describe("old type values", () => {
+  it("covers every value the old Type filter accepted and lands each in real tabs", () => {
+    expect(Object.keys(OMNIDEX_LEGACY_TYPES).sort()).toEqual(["bug", "critter", "crop", "dish", "fish", "forage"]);
+    expect(OMNIDEX_LEGACY_TYPES.fish).toEqual(["aquatic"]);
+    expect(OMNIDEX_LEGACY_TYPES.bug).toEqual(["land"]);
+    expect(OMNIDEX_LEGACY_TYPES.critter).toEqual(["shore"]);
+    expect(OMNIDEX_LEGACY_TYPES.crop).toEqual(["crops"]);
+    expect(OMNIDEX_LEGACY_TYPES.forage).toEqual(["flowers", "wild", "forageables"]);
+    expect(OMNIDEX_LEGACY_TYPES.dish).toEqual(["dishes"]);
+    for (const tabs of Object.values(OMNIDEX_LEGACY_TYPES)) for (const tab of tabs) expect(OMNIDEX_TABS).toContain(tab);
   });
 });

@@ -21,6 +21,7 @@ import { ingredientClasses, typeWithClass } from "@/lib/creature-class";
 import { localize } from "@/lib/localize";
 import {
   OMNIDEX_CATEGORIES,
+  OMNIDEX_LEGACY_TYPES,
   OMNIDEX_LINKS,
   OMNIDEX_TABS,
   omnidexCategoryOf,
@@ -320,6 +321,7 @@ function galleryBar(ctx: BrowseContext): BrowseBar {
       label: ctx.t(`omnidex.categories.${category.key}`),
       tabs: [...category.tabs],
     })),
+    legacy: Object.fromEntries(Object.entries(OMNIDEX_LEGACY_TYPES).map(([type, tabs]) => [type, [...tabs]])),
     links: OMNIDEX_LINKS.map((link) => ({ label: ctx.t(`omnidex.links.${link.key}`), href: link.href })),
   };
 }
