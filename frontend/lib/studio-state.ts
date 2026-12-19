@@ -7,6 +7,7 @@ import {
   wear,
   wearRemembering,
   wearSet,
+  withStarter,
   type CharacterManifest,
   type CharacterSet,
   type Look,
@@ -69,6 +70,8 @@ export function baseOf(
   saved: Look | null,
 ): { look: Look; source: LookSource } {
   if (saved) return { look: { ...saved, pieces: knownPicks(manifest, saved.pieces) }, source: CUSTOM };
+  const starter = withStarter(manifest, null);
+  if (Object.keys(starter.pieces).length > 0) return { look: starter, source: CUSTOM };
   const featured = featuredSet(manifest);
   return featured
     ? { look: setLook(manifest, featured), source: { kind: "set", slug: featured.slug } }
