@@ -619,7 +619,8 @@ export function HousePlanner({
 
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-small">
             <span className="font-extrabold">{t("pieces", { count })}</span>
-            {count > 0 && (
+            {count > 0 && totals.unpriced === count && <span>{t("noneSold", { count })}</span>}
+            {count > 0 && totals.unpriced < count && (
               <span>
                 {t("cost", { price: format.number(totals.total) })}
                 {totals.unpriced > 0 && (

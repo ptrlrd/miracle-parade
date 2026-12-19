@@ -347,7 +347,7 @@ function BrowseView({
                   commit({ ...state, q: "" });
                   searchInput.current?.focus();
                 }}
-                className="absolute top-1/2 right-1 inline-flex size-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-ink hover:bg-raise"
+                className="absolute top-1/2 right-1 inline-flex size-9 -translate-y-1/2 before:absolute before:-inset-1 before:content-[''] cursor-pointer items-center justify-center rounded-full text-ink hover:bg-raise"
               >
                 <CloseIcon />
               </button>

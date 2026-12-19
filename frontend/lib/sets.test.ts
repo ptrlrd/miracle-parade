@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import type { Entity, FurnitureSet, OutfitSet } from "@/types/game-data";
-import { buyTotal, setPage, type SetKind } from "./sets";
+import { createTranslator } from "use-intl";
+import messages from "@/messages/eng.json";
+import type { ShopListing } from "@/lib/shop-listing";
+import { setPage, setTotals, type SetKind } from "./sets";
 
 function set(kind: SetKind, name: string): FurnitureSet | OutfitSet {
   return {
@@ -15,14 +18,65 @@ function set(kind: SetKind, name: string): FurnitureSet | OutfitSet {
   };
 }
 
-describe("buyTotal", () => {
-  it("adds up the shop price of every piece", () => {
-    expect(buyTotal([300, 1200])).toBe(1500);
+const listing = (price: number, currencyKey = "Dough", shop = "Glenn's Goods"): ShopListing => ({
+  shop,
+  sectionId: "s",
+  price,
+  currency: currencyKey,
+  currencyKey,
+  temporary: false,
+});
+
+describe("setTotals", () => {
+  it("totals a fully listed set in one currency", () => {
+    const result = setTotals([[listing(300)], [listing(1200)]]);
+    expect(result.unsold).toBe(0);
+    expect(result.totals).toEqual([{ currency: "Dough", currencyKey: "Dough", total: 1500, covered: 2 }]);
   });
 
-  it("gives no total when any piece has no shop price", () => {
-    expect(buyTotal([300, null])).toBeNull();
-    expect(buyTotal([])).toBeNull();
+  it("totals only the listed pieces when some are not sold", () => {
+    const result = setTotals([[listing(300)], [], [listing(900)], []]);
+    expect(result.unsold).toBe(2);
+    expect(result.totals).toEqual([{ currency: "Dough", currencyKey: "Dough", total: 1200, covered: 2 }]);
+  });
+
+  it("gives no total when no piece is sold", () => {
+    expect(setTotals([[], []])).toEqual({ totals: [], unsold: 2 });
+    expect(setTotals([])).toEqual({ totals: [], unsold: 0 });
+  });
+
+  it("keeps currencies apart, Dough first, and uses the cheapest listing per currency", () => {
+    const result = setTotals([
+      [listing(600, "Footprint"), listing(500), listing(450, "Dough", "Other")],
+      [listing(400, "Footprint")],
+    ]);
+    expect(result.totals.map((entry) => [entry.currencyKey, entry.total, entry.covered])).toEqual([
+      ["Dough", 450, 1],
+      ["Footprint", 1000, 2],
+    ]);
+  });
+});
+
+describe("set and planner wording", () => {
+  const t = createTranslator({ locale: "eng", messages: messages as never }) as unknown as (
+    key: string,
+    values: Record<string, string | number>,
+  ) => string;
+
+  it("says how many pieces a partial total covers", () => {
+    expect(t("detail.setPartialTotal", { price: "3,200", currency: "Dough", covered: 6 })).toBe(
+      "3,200 Dough for 6 pieces sold in shops",
+    );
+    expect(t("detail.setPartialTotal", { price: "300", currency: "Dough", covered: 1 })).toBe(
+      "300 Dough for 1 piece sold in shops",
+    );
+    expect(t("detail.setUnsold", { count: 4 })).toBe("4 pieces are not sold in shops");
+    expect(t("detail.setUnsold", { count: 1 })).toBe("1 piece is not sold in shops");
+  });
+
+  it("says nothing is sold instead of a zero price", () => {
+    expect(t("planner.noneSold", { count: 3 })).toBe("None of these pieces are sold in shops");
+    expect(t("planner.noneSold", { count: 1 })).toBe("This piece is not sold in shops");
   });
 });
 

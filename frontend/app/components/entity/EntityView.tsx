@@ -40,8 +40,8 @@ const COOKING_TABLE = "cooking";
 import { inEnglish, localize } from "@/lib/localize";
 import { parseStarPrices, STAR_PRICES } from "@/lib/profit";
 import { DOUGH_ICON } from "@/lib/site";
-import { buyTotal, setPage } from "@/lib/sets";
-import { cheapestDough, listingsFromMentions, type ShopListing } from "@/lib/shop-listing";
+import { setPage, setTotals } from "@/lib/sets";
+import { listingsFromMentions, type ShopListing } from "@/lib/shop-listing";
 import { clothingNumber, studioHref } from "@/lib/character";
 import { withSetIcon } from "@/lib/set-art";
 import { shelfTitle, shopShelves } from "@/lib/shop-stock";
@@ -1416,15 +1416,25 @@ export async function EntityView({ entity }: { entity: Entity }) {
         )
           ? first
           : null;
-      const shopTotal = oneShop ? offers.reduce((sum, offer) => sum + (offer?.price ?? 0), 0) : null;
-      const total =
-        entity.kind === "furniture-set"
-          ? buyTotal(
-              pieces.map((piece, index) =>
-                cheapestDough(listingsFromMentions(piece.id, pieceMentions[index], locale as Locale)),
-              ),
-            )
-          : null;
+      const { totals, unsold } = setTotals(
+        pieces.map((piece, index) => listingsFromMentions(piece.id, pieceMentions[index], locale as Locale)),
+      );
+      const totalRows = totals.map((entry) => ({
+        label: s.totalPrice,
+        value:
+          entry.covered === pieces.length
+            ? `${format.number(entry.total)} ${entry.currency}`
+            : [
+                t("detail.setPartialTotal", {
+                  price: format.number(entry.total),
+                  currency: entry.currency,
+                  covered: entry.covered,
+                }),
+                unsold > 0 ? t("detail.setUnsold", { count: unsold }) : "",
+              ]
+                .filter(Boolean)
+                .join("; "),
+      }));
       const collage = pieces.filter((piece) => piece.icon).slice(0, 4);
       if (collage.length > 0) infoArt = <SetCollage pieces={collage} label={name} />;
       lead.push(t.rich(`detail.lead.${entity.kind}`, { ...rich, name, count: pieces.length }));
@@ -1433,11 +1443,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
           title: s.details,
           rows: [
             ...(oneShop?.page ? [{ label: t("itemFinder.types.shop"), value: <EntityLink entity={oneShop.page} /> }] : []),
-            ...(oneShop && shopTotal !== null
-              ? [{ label: s.totalPrice, value: `${format.number(shopTotal)} ${oneShop.currency}` }]
-              : total !== null
-                ? [{ label: s.totalPrice, value: <Dough amount={format.number(total)} /> }]
-                : []),
+            ...totalRows,
             ...(pieces.length > 0
               ? [
                   {
