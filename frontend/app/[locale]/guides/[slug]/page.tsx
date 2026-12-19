@@ -8,6 +8,8 @@ import { WrittenArticle, writtenMetadata } from "@/app/components/guides/Written
 import { getGuide } from "@/lib/api";
 import { getDataTable } from "@/lib/data-tables";
 import type { Locale } from "@/i18n/locales";
+import { Link } from "@/i18n/navigation";
+import { VIGNETTES_TABLE } from "@/lib/vignettes";
 import { localize } from "@/lib/localize";
 import { monthLabel, readRedeemTable, REDEEM_GUIDE_SLUG, REDEEM_TABLE, withoutCodeList } from "@/lib/redeem-codes";
 import { guideTone } from "@/app/components/guides/guide-tone";
@@ -60,7 +62,18 @@ async function Article({ params }: Props) {
       words={{ noBody: t("guides.noBody"), footer: t("guides.footer"), edit: t("guides.edit") }}
       heading={dated ? await datedHeading(guide.name) : undefined}
       lead={
-        codes.length > 0 ? <RedeemCodeTable codes={codes} today={await today()} locale={locale} tone={tone} /> : undefined
+        codes.length > 0 ? (
+          <RedeemCodeTable codes={codes} today={await today()} locale={locale} tone={tone} />
+        ) : guide.slug === VIGNETTES_TABLE ? (
+          <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-small sm:text-base">
+            <Link href="/vignettes" className="link font-extrabold">
+              {t("vignettes.pageLink")}
+            </Link>
+            <Link href={`/data/${VIGNETTES_TABLE}`} className="link font-extrabold">
+              {t("vignettes.dataLink")}
+            </Link>
+          </p>
+        ) : undefined
       }
     />
   );

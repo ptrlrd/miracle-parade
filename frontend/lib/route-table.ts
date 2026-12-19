@@ -88,6 +88,7 @@ export const PAGE_ROUTES: readonly string[] = [
   "/tools/starsea-voyage",
   "/tools/trade-board",
   "/uninstall",
+  "/vignettes",
   "/wiki",
   "/wiki/[section]",
   "/wiki/[section]/[slug]",
