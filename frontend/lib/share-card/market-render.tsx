@@ -16,8 +16,12 @@ const HEADING = `"${HEADING_FONT}", ${GLYPHS}`;
 const TEXT = `"${TEXT_FONT}", ${GLYPHS}`;
 const CJK_GLYPH = /[ᄀ-ᇿ⺀-鿿ꥠ-꥿가-퟿豈-﫿＀-￯]/u;
 
+function textUnits(text: string): number {
+  return [...text].reduce((sum, char) => sum + (CJK_GLYPH.test(char) ? 1.02 : 0.58), 0) || 1;
+}
+
 export function nameFit(text: string, width: number, largest: number, smallest: number) {
-  const units = [...text].reduce((sum, char) => sum + (CJK_GLYPH.test(char) ? 1.02 : 0.58), 0) || 1;
+  const units = textUnits(text);
   const single = Math.floor(width / units);
   if (single >= smallest) return { size: Math.min(largest, single), lines: 1 };
   return { size: Math.max(smallest - 4, Math.min(smallest, Math.floor((width * 2) / units))), lines: 2 };
@@ -47,6 +51,39 @@ export function starCodeSize(code: string, width: number, largest: number, small
   const characters = [...code].length;
   const fitted = Math.floor((width - spacing * characters) / (codeUnits(code) * CODE_SAFETY || 1));
   return Math.max(smallest, Math.min(largest, fitted));
+}
+
+const PRICE_DIGIT = 0.55;
+const ROW_SAFETY = 8;
+
+export function priceRowSizes(height: number, nameCap: number, priceCap: number) {
+  return {
+    name: Math.min(Math.round(height * 0.47), nameCap),
+    price: Math.min(Math.round(height * 0.62), priceCap),
+  };
+}
+
+function chromeHeight(height: number, cap: number): number {
+  return Math.min(height, cap);
+}
+
+export function priceNameRoom(rowWidth: number, height: number, price: string, priceSize: number, cap: number): number {
+  const base = chromeHeight(height, cap);
+  const fixed = 2 + (height * 0.34 + 5) + (base - 10) + base * 0.5 + 3 * base * 0.24;
+  return Math.floor(rowWidth - fixed - [...price].length * priceSize * PRICE_DIGIT - ROW_SAFETY);
+}
+
+export function priceNameLayout(name: string, room: number, size: number, height: number) {
+  const units = textUnits(name);
+  if (units * size <= room) return { size, lines: 1 };
+  const floor = Math.max(15, Math.round(size * 0.78));
+  const single = Math.floor(room / units);
+  if (single >= floor) return { size: single, lines: 1 };
+  const options = [2, 3].map((lines) => ({
+    lines,
+    size: Math.max(12, Math.min(size, Math.floor((height - 12) / (lines * 1.1 + 0.1)), Math.floor((room * lines * 0.85) / units))),
+  }));
+  return options.find((option) => option.size >= 18) ?? options.reduce((best, option) => (option.size > best.size ? option : best));
 }
 
 const row = (extra: CSSProperties = {}): CSSProperties => ({ display: "flex", flexDirection: "row", ...extra });
@@ -309,9 +346,13 @@ function PriceRow({
   dough,
   nameCap,
   priceCap,
+  rowWidth,
+  chromeCap,
   c,
 }: {
   crop: MarketCardModel["crops"][number];
+  rowWidth: number;
+  chromeCap: number;
   height: number;
   picture: string | undefined;
   dough: string | undefined;
@@ -319,12 +360,15 @@ function PriceRow({
   priceCap: number;
   c: CardColors;
 }) {
-  const chip = height - 10;
-  const coin = Math.round(height * 0.5);
+  const base = chromeHeight(height, chromeCap);
+  const chip = base - 10;
+  const coin = Math.round(base * 0.5);
+  const sizes = priceRowSizes(height, nameCap, priceCap);
+  const name = priceNameLayout(crop.name, priceNameRoom(rowWidth, height, crop.price, sizes.price, chromeCap), sizes.name, height);
   return (
     <div
       style={{
-        ...row({ alignItems: "center", gap: height * 0.24 }),
+        ...row({ alignItems: "center", gap: base * 0.24 }),
         flexGrow: 1,
         flexBasis: 0,
         minWidth: 0,
@@ -354,11 +398,13 @@ function PriceRow({
           minWidth: 0,
           fontFamily: TEXT,
           fontWeight: 800,
-          fontSize: Math.min(Math.round(height * 0.47), nameCap),
+          fontSize: name.size,
           lineHeight: 1.1,
           color: c.ink,
-          whiteSpace: "nowrap",
           overflow: "hidden",
+          ...(name.lines === 1
+            ? { whiteSpace: "nowrap" }
+            : { flexBasis: 0, maxHeight: Math.ceil(name.size * 1.1 * name.lines), wordBreak: "break-word" }),
         }}
       >
         {crop.name}
@@ -382,7 +428,7 @@ function PriceRow({
           display: "flex",
           fontFamily: HEADING,
           fontWeight: 800,
-          fontSize: Math.min(Math.round(height * 0.62), priceCap),
+          fontSize: sizes.price,
           lineHeight: 1.1,
           color: c.gold,
         }}
@@ -403,9 +449,13 @@ function Prices({
   columns,
   nameCap,
   priceCap,
+  width,
+  chromeCap = 72,
   c,
 }: {
   model: MarketCardModel;
+  width: number;
+  chromeCap?: number;
   pictures: Map<string, string>;
   heading: number;
   noteSize: number;
@@ -439,6 +489,8 @@ function Prices({
               dough={pictures.get(DOUGH_CARD_ICON)}
               nameCap={nameCap}
               priceCap={priceCap}
+              chromeCap={chromeCap}
+              rowWidth={Math.floor((width - rowGap * (columns - 1)) / columns)}
               c={c}
             />
           ))}
@@ -727,6 +779,7 @@ function WideCard({ model, logo, pictures, theme }: CardProps) {
               rowHeight={rowHeight}
               rowGap={gap}
               columns={1}
+              width={408}
               nameCap={31}
               priceCap={44}
             />
@@ -757,12 +810,11 @@ function TallCard({ model, logo, pictures, theme }: CardProps) {
   const name = nameFit(model.player, identityWidth, 64, 40);
   const hasFriends = model.friends.length > 0;
   const hasPrices = model.crops.length > 0;
-  const columns = hasFriends ? 2 : 1;
-  const lines = Math.max(1, Math.ceil(model.crops.length / columns));
+  const lines = Math.max(1, model.crops.length);
   const friendsBlock = hasFriends ? 44 + 10 + 196 + 24 : 0;
-  const rowsHeight = 1242 - 127 - 462 - 52 - 58 - friendsBlock;
+  const rowsHeight = 1242 - 127 - 462 - 52 - 58 - friendsBlock - (hasFriends ? 28 : 0);
   const gap = hasFriends ? 12 : 18;
-  const rowHeight = Math.min(columns === 2 ? 88 : 128, Math.floor((rowsHeight - gap * (lines - 1)) / lines));
+  const rowHeight = Math.min(128, Math.floor((rowsHeight - gap * (lines - 1)) / lines));
   return (
     <Panel width={width} height={height} radius={56} padding="44px 52px 64px" theme={theme}>
       <Header model={model} logo={logo} kicker={24} title={62} logoSize={78} stamp={108} stampTop={28} stampRight={52} c={c} />
@@ -794,9 +846,11 @@ function TallCard({ model, logo, pictures, theme }: CardProps) {
           noteSize={22}
           rowHeight={rowHeight}
           rowGap={gap}
-          columns={columns}
-          nameCap={columns === 2 ? 34 : 48}
-          priceCap={columns === 2 ? 48 : 64}
+          columns={1}
+          width={972}
+          chromeCap={96}
+          nameCap={48}
+          priceCap={64}
         />
       ) : null}
       <div style={{ display: "flex", flexGrow: 1 }} />
@@ -844,6 +898,7 @@ function MinimalCard({ model, logo, pictures, theme }: CardProps) {
               rowHeight={rowHeight}
               rowGap={gap}
               columns={1}
+              width={566}
               nameCap={32}
               priceCap={58}
             />
