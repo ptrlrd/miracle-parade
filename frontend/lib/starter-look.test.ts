@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { knownPicks, readManifest, resolveOutfit, STARTER_PIECE_IDS, withStarter, type CharacterManifest } from "./character";
-import { baseOf, createStudioState } from "./studio-state";
+import { baseOf, createStudioState, reduceStudio } from "./studio-state";
 
 function piece(slot: string, extra: Record<string, unknown> = {}) {
   return { file: `p/${slot}.glb`, name: { eng: slot }, slot, hides: [], attach: null, ...extra };
@@ -154,11 +154,23 @@ describe("resolveOutfit with the starter fallback", () => {
 });
 
 describe("studio opening look", () => {
-  it("opens on the starter look as the unsaved base", () => {
+  it("opens with no chosen pieces and the starter outfit worn", () => {
     const state = createStudioState(manifest, null, null);
     expect(state.base).toEqual(state.look);
-    expect(state.look.pieces.top).toBe(60372);
+    expect(state.look.pieces).toEqual({});
+    expect(state.look.skin).toBe("1");
+    const wornIds = resolveOutfit(manifest, state.look).worn.map((entry) => entry.piece.id);
+    expect(wornIds).toEqual(expect.arrayContaining([60372, 60386, 60387, 60388]));
+    expect(knownPicks(manifest, state.look.pieces)).toEqual({});
     expect(baseOf(manifest, { pieces: { top: 70 } }).look.pieces).toEqual({ top: 70 });
+  });
+
+  it("saves only what the player picked", () => {
+    const opened = createStudioState(manifest, null, null);
+    const next = reduceStudio(manifest, opened, { type: "wear", id: 71 });
+    expect(next.look.pieces).toEqual({ hat: 71 });
+    const wornIds = resolveOutfit(manifest, next.look).worn.map((entry) => entry.piece.id);
+    expect(wornIds).toEqual(expect.arrayContaining([71, 60372, 60386]));
   });
 });
 

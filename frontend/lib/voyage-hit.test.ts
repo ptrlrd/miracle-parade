@@ -186,3 +186,55 @@ describe("label placement against icons", () => {
   });
 });
 
+describe("label placement on a Snowfall-shaped map at 360", () => {
+  const phone: LabelMetrics = { fontPx: 13.5, iconPx: 36, maxWidth: 328 * 0.26, measure: (text) => text.length * 7.4 };
+  const SNOWFALL: [string, number, number][] = [
+    ["Snowmine", 0.3791, 0.7707],
+    ["Snowtide", 0.474, 0.4448],
+    ["Snowy Boardwalk", 0.5425, 0.717],
+    ["Beach", 0.2447, 0.6578],
+    ["Snowfield", 0.4805, 0.8629],
+    ["Snowberry", 0.6983, 0.7427],
+    ["Pinespring", 0.0512, 0.5498],
+    ["Snowspring", 0.3831, 0.595],
+    ["Countryside", 0.5779, 0.3228],
+    ["Lobster", 0.6574, 0.4607],
+    ["Little Pond", 0.6709, 0.595],
+    ["Islet of Paths", 0.9208, 0.6548],
+  ];
+  const spots = SNOWFALL.map(([name, x, y]) => spot(name, x, y));
+  const MARGIN = 4;
+
+  function check(width: number, height: number, station: { x: number; y: number }) {
+    const block = squareAround({ x: station.x * width, y: station.y * height }, 32);
+    const placed = placeLabels(spots, width, height, phone, [block]);
+    for (const item of placed) {
+      const label = item.label;
+      expect(label.left, `${item.id} left`).toBeGreaterThanOrEqual(MARGIN);
+      expect(label.right, `${item.id} right`).toBeLessThanOrEqual(width - MARGIN);
+      expect(label.top, `${item.id} top`).toBeGreaterThanOrEqual(MARGIN);
+      expect(overlapArea(label, block), `${item.id} over the station`).toBe(0);
+      expect(overlapArea(label, squareAround(item.center, phone.iconPx)), `${item.id} over its icon`).toBe(0);
+    }
+    return placed;
+  }
+
+  it("keeps a label at the left edge fully inside the map", () => {
+    const placed = check(328, 420, { x: 0.5, y: 0.2 });
+    const pinespring = placed.find((item) => item.id === "Pinespring");
+    expect(pinespring?.label.left).toBeGreaterThanOrEqual(MARGIN);
+  });
+
+  it("keeps every label off the station anchor wherever it sits near an islet", () => {
+    for (const [, x, y] of SNOWFALL) check(328, 420, { x, y: Math.min(0.95, y + 0.07) });
+  });
+
+  it("holds at the phone widths in between and is deterministic", () => {
+    for (const width of [320, 328, 344, 360]) {
+      const one = check(width, 420, { x: 0.7, y: 0.8 });
+      const two = check(width, 420, { x: 0.7, y: 0.8 });
+      expect(one.map((item) => item.side)).toEqual(two.map((item) => item.side));
+    }
+  });
+});
+

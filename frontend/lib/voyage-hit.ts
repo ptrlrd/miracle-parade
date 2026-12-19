@@ -18,7 +18,15 @@ export type LabelSide =
   | "belowRight"
   | "belowLeft"
   | "aboveRight"
-  | "aboveLeft";
+  | "aboveLeft"
+  | "belowStart"
+  | "belowEnd"
+  | "aboveStart"
+  | "aboveEnd"
+  | "rightUp"
+  | "rightDown"
+  | "leftUp"
+  | "leftDown";
 
 export interface LabelMetrics {
   fontPx: number;
@@ -62,18 +70,28 @@ const SIDES: LabelSide[] = [
   "belowLeft",
   "aboveRight",
   "aboveLeft",
+  "belowStart",
+  "belowEnd",
+  "aboveStart",
+  "aboveEnd",
+  "rightUp",
+  "rightDown",
+  "leftUp",
+  "leftDown",
 ];
 const CORNER = 0.6;
 const ICON_CLEARANCE = 0.85;
 const SIDE_PENALTY = 0.5;
 const LINE_HEIGHT = 1.1;
 const LABEL_PAD = 4;
-const OUTSIDE_WEIGHT = 4;
+const OUTSIDE_WEIGHT = 200;
+const EDGE_MARGIN = 4;
+const BLOCK_WEIGHT = 200;
 const ROW_TOLERANCE = 22;
 const PASSES = 4;
 const LABEL_WEIGHT = 3;
-const ICON_WEIGHT = 4;
-const OWN_ICON_WEIGHT = 200;
+const ICON_WEIGHT = 100;
+const OWN_ICON_WEIGHT = 100000;
 
 export function distance(a: Point, b: Point): number {
   return Math.hypot(a.x - b.x, a.y - b.y);
@@ -148,6 +166,16 @@ export function labelRect(
 ): Rect {
   const { width, height } = labelSize(text, metrics);
   const reach = metrics.iconPx / 2;
+  if (side === "belowStart" || side === "belowEnd" || side === "aboveStart" || side === "aboveEnd") {
+    const top = side.startsWith("below") ? center.y + reach : center.y - reach - height;
+    const left = side.endsWith("Start") ? center.x - reach : center.x + reach - width;
+    return { left, top, right: left + width, bottom: top + height };
+  }
+  if (side === "rightUp" || side === "rightDown" || side === "leftUp" || side === "leftDown") {
+    const left = side.startsWith("right") ? center.x + reach : center.x - reach - width;
+    const top = side.endsWith("Up") ? center.y - height : center.y;
+    return { left, top, right: left + width, bottom: top + height };
+  }
   if (side === "below") {
     const top = center.y + reach;
     return { left: center.x - width / 2, top, right: center.x + width / 2, bottom: top + height };
@@ -179,20 +207,23 @@ export function labelRect(
   return { left: right - width, top: center.y - height / 2, right, bottom: center.y + height / 2 };
 }
 
-export function outsideArea(rect: Rect, width: number, height: number): number {
+export function outsideArea(rect: Rect, width: number, height: number, margin = 0): number {
   const area = (rect.right - rect.left) * (rect.bottom - rect.top);
-  const inside = overlapArea(rect, { left: 0, top: 0, right: width, bottom: height });
+  const inside = overlapArea(rect, { left: margin, top: margin, right: width - margin, bottom: height - margin });
   return area - inside;
 }
 
+const HORIZONTAL_SLIDE = new Set<LabelSide>(["below", "above", "belowStart", "belowEnd", "aboveStart", "aboveEnd"]);
+const VERTICAL_SLIDE = new Set<LabelSide>(["left", "right", "rightUp", "rightDown", "leftUp", "leftDown"]);
+
 function slideInside(rect: Rect, side: LabelSide, width: number, height: number): Rect {
   const along = (low: number, size: number, limit: number) =>
-    size > limit ? low : Math.min(Math.max(low, 0), limit - size);
-  if (side === "below" || side === "above") {
+    size > limit - EDGE_MARGIN * 2 ? low : Math.min(Math.max(low, EDGE_MARGIN), limit - EDGE_MARGIN - size);
+  if (HORIZONTAL_SLIDE.has(side)) {
     const left = along(rect.left, rect.right - rect.left, width);
     return { ...rect, left, right: left + (rect.right - rect.left) };
   }
-  if (side === "left" || side === "right") {
+  if (VERTICAL_SLIDE.has(side)) {
     const top = along(rect.top, rect.bottom - rect.top, height);
     return { ...rect, top, bottom: top + (rect.bottom - rect.top) };
   }
@@ -239,8 +270,8 @@ export function placeLabels(
 
   const cost = (item: (typeof ordered)[number], rank: number): number => {
     const rect = rects.get(item.id) as Rect;
-    let score = SIDE_PENALTY * rank + OUTSIDE_WEIGHT * outsideArea(rect, width, height);
-    for (const block of blocks) score += ICON_WEIGHT * overlapArea(rect, block);
+    let score = SIDE_PENALTY * rank + OUTSIDE_WEIGHT * outsideArea(rect, width, height, EDGE_MARGIN);
+    for (const block of blocks) score += BLOCK_WEIGHT * overlapArea(rect, block);
     score += OWN_ICON_WEIGHT * overlapArea(rect, squareAround(item.center, metrics.iconPx));
     for (const other of ordered) {
       if (other.id === item.id) continue;

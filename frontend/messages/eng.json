@@ -3388,10 +3388,10 @@
         "legend": "Card look",
         "names": {
           "classic": "Classic",
-          "sunset": "Sky: sunset",
-          "night": "Sky: starry night",
+          "sunset": "Sunset",
+          "night": "Starry night",
           "starsea": "Starsea",
-          "paper": "Passport paper"
+          "paper": "Paper"
         }
       },
       "copy": "Copy image",
