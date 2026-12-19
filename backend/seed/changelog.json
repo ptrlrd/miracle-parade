@@ -4,6 +4,13 @@
   "datasets": {
     "site-changes": [
       {
+        "date": "2026-12-19",
+        "title": {
+          "eng": "Import from UID: type your in-game UID to fill in your profile, passport, market listing and outfit studio look"
+        },
+        "href": "/account"
+      },
+      {
         "date": "2026-12-18",
         "title": {
           "eng": "Vignette tiles now carry their game number, the Omnidex sorts forage by the game's own tabs, Farming Skill levels link their seeds and fertilizer, and the Starry Surprise tab shows in the shop lists"

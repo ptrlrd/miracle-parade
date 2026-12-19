@@ -5,7 +5,10 @@ import { useId, useMemo, useState, type FormEvent, type ReactNode } from "react"
 import { useTranslations } from "next-intl";
 import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { Minus, Plus, X } from "lucide-react";
+import { usePlayer } from "@/app/components/account/player-store";
 import { Notice } from "@/app/components/contribute/shared";
+import { UidImport } from "@/app/components/ui/UidImport";
+import { marketFromPreview } from "@/lib/enka-import";
 import Modal from "@/app/components/shell/Modal";
 import { RemoveListing } from "@/app/components/tools/MarketParts";
 import { roundButtonClasses } from "@/app/components/tools/calculator-parts";
@@ -78,6 +81,7 @@ export function MarketHandSheet({
   const serverName = useTranslations("server.names");
   const format = useSiteFormatter();
   const uid = useId();
+  const player = usePlayer();
   const [draft, setDraft] = useState<MarketDraft>(initial);
   const [step, setStep] = useState(0);
   const [tried, setTried] = useState(-1);
@@ -354,6 +358,14 @@ export function MarketHandSheet({
           )}
           {ready && step === 0 && (
             <div className="flex flex-col gap-3">
+              <UidImport
+                initialUid={player.uid}
+                onImport={(preview) => {
+                  const filled = marketFromPreview(draft, preview, catalog);
+                  setDraft(filled.draft);
+                  return { left: filled.left };
+                }}
+              />
               <label className={labelClasses}>
                 {fb("starCode")}
                 <StarCodeInput

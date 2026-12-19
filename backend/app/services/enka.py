@@ -1,0 +1,283 @@
+import logging
+import threading
+import time
+from typing import Any
+
+import httpx
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app.config import get_settings
+from app.models import Entity
+from app.serialize import public_condition
+from app.services import market
+from app.services.editing import NotFound, ServiceError
+
+logger = logging.getLogger("miracleparade.enka")
+
+CACHE_MIN_SECONDS = 60
+CACHE_MAX_SECONDS = 3600
+CACHE_ENTRIES_MAX = 1000
+NAME_MAX = 80
+NEIGHBOR_ID_KEYS = ("npc_id", "npc_config_id", "config_id", "id")
+REGIONS = {
+    "america": "america",
+    "na": "america",
+    "usa": "america",
+    "us": "america",
+    "europe": "europe",
+    "eu": "europe",
+    "asia": "asia",
+    "tw": "tw",
+    "thm": "tw",
+    "taiwan": "tw",
+}
+
+
+class EnkaOff(ServiceError):
+    status = 503
+
+
+class EnkaUnavailable(ServiceError):
+    status = 502
+
+
+class EnkaSlow(ServiceError):
+    status = 504
+
+
+_cache: dict[str, tuple[float, Any]] = {}
+_cache_lock = threading.Lock()
+
+
+def enabled() -> bool:
+    return get_settings().enka_enabled
+
+
+def reset_cache() -> None:
+    with _cache_lock:
+        _cache.clear()
+
+
+def _whole(value: Any) -> int | None:
+    return value if isinstance(value, int) and not isinstance(value, bool) else None
+
+
+def _items(value: Any) -> list[Any]:
+    return value if isinstance(value, list) else []
+
+
+def _fields(value: Any) -> dict[str, Any]:
+    return value if isinstance(value, dict) else {}
+
+
+def _text(value: Any) -> str:
+    if not isinstance(value, str):
+        return ""
+    return "".join(ch for ch in value if ch.isprintable()).strip()[:NAME_MAX]
+
+
+def _neighbor_id(entry: Any) -> int | None:
+    if (number := _whole(entry)) is not None:
+        return number
+    found = _fields(entry)
+    for key in NEIGHBOR_ID_KEYS:
+        if (number := _whole(found.get(key))) is not None:
+            return number
+    return None
+
+
+def reduce(raw: Any) -> dict[str, Any]:
+    body = _fields(raw)
+    info = _fields(body.get("player_info"))
+    limbs = [
+        number
+        for limb in _items(info.get("social_limbs_data"))
+        if (number := _whole(_fields(limb).get("config_id"))) and number > 0
+    ]
+    styles = []
+    for attribute in _items(_fields(info.get("appearance_attrib_data")).get("equiped_attrib_list")):
+        number = _whole(_fields(_fields(attribute).get("style_info")).get("style_id"))
+        if number and number > 0:
+            styles.append(number)
+    crops = []
+    for shelf in _items(_fields(info.get("crop_market_info")).get("crop_on_shelf_list")):
+        tag, multiplier = (
+            _fields(shelf).get("crop_tag"),
+            _whole(_fields(shelf).get("price_multiplier")),
+        )
+        if isinstance(tag, str) and tag and multiplier and multiplier > 0:
+            crops.append((tag, multiplier))
+    stall = []
+    for slot in _items(_fields(info.get("stall_info")).get("slot_info_list")):
+        found = _fields(slot)
+        item = _whole(found.get("item_config_id"))
+        if item and item > 0:
+            stall.append((item, _whole(found.get("unit_price"))))
+    neighbors = [
+        number
+        for entry in _items(info.get("social_most_favor_npc_list"))
+        if (number := _neighbor_id(entry)) is not None and number > 0
+    ]
+    return {
+        "region": raw.get("region") if isinstance(raw, dict) else None,
+        "name": _text(info.get("nickname")),
+        "planet": _text(info.get("main_land_name")),
+        "neighbors": list(dict.fromkeys(neighbors)),
+        "pieces": list(dict.fromkeys([*limbs, *styles])),
+        "cropsOpen": info.get("is_crop_market_open") is True,
+        "crops": crops,
+        "stall": stall,
+    }
+
+
+def _cache_for(ttl: Any) -> int:
+    seconds = _whole(ttl) or 0
+    return min(max(seconds, CACHE_MIN_SECONDS), CACHE_MAX_SECONDS)
+
+
+def _remember(uid: str, seconds: int, value: Any) -> None:
+    now = time.monotonic()
+    with _cache_lock:
+        if len(_cache) >= CACHE_ENTRIES_MAX:
+            for key in [key for key, (expires, _) in _cache.items() if expires <= now]:
+                del _cache[key]
+        while len(_cache) >= CACHE_ENTRIES_MAX:
+            del _cache[min(_cache, key=lambda key: _cache[key][0])]
+        _cache[uid] = (now + seconds, value)
+
+
+def _remembered(uid: str) -> Any | None:
+    with _cache_lock:
+        entry = _cache.get(uid)
+        if entry is None:
+            return None
+        if entry[0] <= time.monotonic():
+            del _cache[uid]
+            return None
+        return entry[1]
+
+
+def fetch(uid: str) -> dict[str, Any]:
+    cached = _remembered(uid)
+    if cached == "missing":
+        raise NotFound("No player has that UID.")
+    if cached is not None:
+        return cached
+    settings = get_settings()
+    try:
+        response = httpx.get(
+            f"{settings.enka_url}{uid}",
+            headers={"user-agent": settings.enka_user_agent, "accept": "application/json"},
+            timeout=settings.enka_timeout,
+            follow_redirects=False,
+        )
+    except httpx.TimeoutException as slow:
+        logger.warning("enka timed out")
+        raise EnkaSlow("The player lookup took too long.") from slow
+    except httpx.HTTPError as down:
+        logger.warning("enka failed: %s", down.__class__.__name__)
+        raise EnkaUnavailable("The player lookup is not answering.") from down
+    if response.status_code in (400, 404):
+        _remember(uid, CACHE_MIN_SECONDS, "missing")
+        raise NotFound("No player has that UID.")
+    if response.status_code != 200:
+        logger.warning("enka answered %s", response.status_code)
+        raise EnkaUnavailable("The player lookup is not answering.")
+    try:
+        raw = response.json()
+    except ValueError as wrong:
+        raise EnkaUnavailable("The player lookup sent something unreadable.") from wrong
+    if not isinstance(raw, dict) or not isinstance(raw.get("player_info"), dict):
+        raise EnkaUnavailable("The player lookup sent something unreadable.")
+    reduced = reduce(raw)
+    _remember(uid, _cache_for(raw.get("ttl")), reduced)
+    return reduced
+
+
+def region_server(region: Any) -> str | None:
+    return REGIONS.get(region.strip().lower()) if isinstance(region, str) else None
+
+
+def _public_keys(session: Session, keys: list[str]) -> set[str]:
+    if not keys:
+        return set()
+    return set(session.scalars(select(Entity.key).where(Entity.key.in_(keys), public_condition())))
+
+
+def _crop_prices(
+    session: Session, found: list[tuple[str, int]]
+) -> tuple[list[dict[str, Any]], int]:
+    if not found:
+        return [], 0
+    crops = market.market_data(session).crops
+    by_name = {crop.name["chs"]: crop for crop in crops.values() if crop.name.get("chs")}
+    tags = [tag for tag, _ in found if tag not in by_name]
+    if tags:
+        rows = session.execute(
+            select(Entity.key, Entity.name["chs"].astext).where(
+                Entity.kind == "crop", Entity.name["chs"].astext.in_(tags), public_condition()
+            )
+        ).all()
+        by_entity = {crop.entity: crop for crop in crops.values() if crop.entity}
+        for key, chs in rows:
+            if key in by_entity:
+                by_name.setdefault(chs, by_entity[key])
+    priced: dict[str, int] = {}
+    for tag, multiplier in found:
+        crop = by_name.get(tag)
+        if crop is None or crop.base is None or crop.key in priced:
+            continue
+        priced[crop.key] = min(max(round(crop.base * multiplier / 100), crop.low), crop.high)
+    result = [{"id": key, "price": price} for key, price in priced.items()]
+    return result[: market.MAX_CROPS], len(found) - len(result[: market.MAX_CROPS])
+
+
+def _stall_items(
+    session: Session, found: list[tuple[int, int | None]]
+) -> tuple[list[dict[str, Any]], int]:
+    if not found:
+        return [], 0
+    pool = market.shop_pool(session)
+    by_number = {key.split(".", 1)[1]: key for key in pool if "." in key}
+    wanted = {number: price for number, price in found if str(number) in by_number}
+    keys = [by_number[str(number)] for number in wanted]
+    public = _public_keys(session, keys)
+    shop: list[dict[str, Any]] = []
+    for number, price in wanted.items():
+        key = by_number[str(number)]
+        if key not in public or any(item["id"] == key for item in shop):
+            continue
+        ceiling = market.shop_price_ceiling(pool[key])
+        fits = price is not None and 1 <= price <= ceiling
+        shop.append({"id": key, "price": price if fits else None})
+    shop = shop[: market.MAX_SHOP_ITEMS]
+    return shop, len({number for number, _ in found}) - len(shop)
+
+
+def preview(session: Session, uid: str) -> dict[str, Any]:
+    reduced = fetch(uid)
+    pieces = reduced["pieces"]
+    shown = _public_keys(session, [f"clothing.{number}" for number in pieces])
+    worn = [number for number in pieces if f"clothing.{number}" in shown]
+    friends = _public_keys(session, [f"neighbor.{number}" for number in reduced["neighbors"]])
+    neighbors = [
+        f"neighbor.{number}" for number in reduced["neighbors"] if f"neighbor.{number}" in friends
+    ]
+    crops, crops_dropped = _crop_prices(session, reduced["crops"])
+    shop, shop_dropped = _stall_items(session, reduced["stall"])
+    return {
+        "uid": uid,
+        "server": region_server(reduced["region"]),
+        "name": reduced["name"],
+        "planet": reduced["planet"],
+        "neighbors": neighbors,
+        "look": {"pieces": worn},
+        "market": {"open": reduced["cropsOpen"], "crops": crops, "shop": shop},
+        "dropped": {
+            "pieces": len(pieces) - len(worn),
+            "neighbors": len(reduced["neighbors"]) - len(neighbors),
+            "crops": crops_dropped,
+            "shop": shop_dropped,
+        },
+    }

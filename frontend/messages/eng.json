@@ -2603,7 +2603,8 @@
       "redo": "Redo",
       "reset": "Reset outfit",
       "scan": "Scan a screenshot",
-      "saved": "{count, plural, =0 {Saved looks} one {# saved look} other {# saved looks}}"
+      "saved": "{count, plural, =0 {Saved looks} one {# saved look} other {# saved looks}}",
+      "uid": "Import my look from a UID"
     },
     "actions": {
       "label": "Pose",
@@ -2769,7 +2770,14 @@
       "defaultEye": "Default eye color"
     },
     "colorPanel": "Color",
-    "emptyCategory": "Nothing in this category yet."
+    "emptyCategory": "Nothing in this category yet.",
+    "uid": {
+      "title": "Import from UID",
+      "lead": "Puts the clothes your character is wearing in the game onto the model. Your current look is replaced and you can undo it.",
+      "close": "Close",
+      "worn": "{count, plural, one {Imported # piece} other {Imported # pieces}}",
+      "colors": "Skin, hair and eye colors are not imported. Pick them in the studio."
+    }
   },
   "look": {
     "skin": "Skin tone",
@@ -4612,6 +4620,25 @@
         "q": "How do I remove my details?",
         "a": "Clear them in the player details of your account, and take the photo off in the passport section. Nothing shows on the card that you have not entered."
       }
+    }
+  },
+  "uidImport": {
+    "title": "Import from UID",
+    "hint": "Fills in the form from your public in-game profile. Nothing is saved until you save.",
+    "uid": "In-game UID",
+    "button": "Import",
+    "loading": "Importing",
+    "waiting": "Looking up your profile.",
+    "done": "Filled in from your profile. Review it, then save.",
+    "doneLeft": "{count, plural, one {Filled in from your profile. # thing could not be matched and was left out. Review it, then save.} other {Filled in from your profile. # things could not be matched and were left out. Review it, then save.}}",
+    "problems": {
+      "badUid": "A UID is 6 to 12 digits.",
+      "notFound": "No player has that UID. Check the digits.",
+      "slow": "The lookup took too long. Try again in a minute.",
+      "unavailable": "The lookup is not available right now. You can still fill the form in by hand.",
+      "limited": "Too many lookups. Wait a minute and try again.",
+      "off": "Importing from a UID is not available right now.",
+      "nothing": "Nothing from that profile could be matched. You can still fill the form in by hand."
     }
   }
 }

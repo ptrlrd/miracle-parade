@@ -12,6 +12,8 @@ import {
   type PlayerField,
   type PlayerProfile,
 } from "@/lib/player-profile";
+import { UidImport } from "@/app/components/ui/UidImport";
+import { playerFromPreview } from "@/lib/enka-import";
 import { BestFriendsField } from "./BestFriendsField";
 import { setPlayer, usePlayer } from "./player-store";
 
@@ -62,6 +64,15 @@ export function PlayerForm() {
         <p className="mt-1 max-w-measure text-small text-muted">{t("lead")}</p>
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
+        <UidImport
+          initialUid={draft.uid}
+          onImport={(preview) => {
+            setEdit({ base: player, draft: playerFromPreview(draft, preview) });
+            setWrong(null);
+            setSaved(false);
+            return { left: preview.dropped.neighbors };
+          }}
+        />
         <label className={labelClasses}>
           {t("name")}
           <TextInput id={PLAYER_NAME_FIELD} value={draft.name} onChange={set("name")} maxLength={PLAYER_NAME_MAX} autoComplete="off" />

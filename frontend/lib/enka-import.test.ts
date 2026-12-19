@@ -1,0 +1,183 @@
+import { describe, expect, it } from "vitest";
+import { readManifest, resolveOutfit, type CharacterManifest } from "./character";
+import {
+  importProblem,
+  lookFromPreview,
+  marketFromPreview,
+  planetFromPreview,
+  playerFromPreview,
+  previewIsEmpty,
+  type EnkaPreview,
+} from "./enka-import";
+import { EMPTY_DRAFT, type MarketCatalog } from "./market-board";
+
+function piece(slot: string) {
+  return { file: `p/${slot}.glb`, name: { eng: slot }, slot, hides: [], attach: null };
+}
+
+const manifest = readManifest({
+  body: { file: "body.glb" },
+  slots: [
+    { id: "hat", label: { eng: "Hat" } },
+    { id: "top", label: { eng: "Top" } },
+    { id: "bottom", label: { eng: "Bottom" } },
+    { id: "shoes", label: { eng: "Shoes" } },
+    { id: "socks", label: { eng: "Socks" } },
+  ],
+  pieces: {
+    "30": piece("hat"),
+    "41": piece("top"),
+    "60372": piece("top"),
+    "60386": piece("bottom"),
+    "60387": piece("shoes"),
+    "60388": piece("socks"),
+    "60536": piece("hat"),
+    "60381": piece("hat"),
+  },
+}) as CharacterManifest;
+
+function preview(change: Partial<EnkaPreview> = {}): EnkaPreview {
+  return {
+    uid: "700123456",
+    server: "asia",
+    name: "Pip Tester",
+    planet: "Test Planet",
+    neighbors: ["neighbor.501"],
+    look: { pieces: [30, 41, 999] },
+    market: {
+      open: true,
+      crops: [
+        { id: "tomato", price: 31 },
+        { id: "wheat", price: 9999 },
+        { id: "ghost", price: 5 },
+      ],
+      shop: [
+        { id: "furniture.1", price: 6 },
+        { id: "furniture.2", price: null },
+        { id: "furniture.3", price: 99_999_999 },
+        { id: "furniture.4", price: 3 },
+      ],
+    },
+    dropped: { pieces: 2, neighbors: 1, crops: 1, shop: 1 },
+    ...change,
+  };
+}
+
+const catalog: MarketCatalog = {
+  crops: [
+    { id: "tomato", name: "Tomato", min: 12, max: 48 },
+    { id: "wheat", name: "Wheat", min: 6, max: 24 },
+  ],
+  goods: [
+    { id: "furniture.1", name: "Lamp", kind: "furniture", shelf: "Daily", price: 100 },
+    { id: "furniture.2", name: "Sofa", kind: "furniture", shelf: "Daily", price: 200 },
+    { id: "furniture.3", name: "Rug", kind: "furniture", shelf: "Daily" },
+  ],
+  periods: [],
+};
+
+describe("playerFromPreview", () => {
+  const draft = { name: "Old", uid: "", server: "", starCode: "", neighbor: "" };
+
+  it("fills the draft from the profile", () => {
+    expect(playerFromPreview(draft, preview())).toEqual({
+      name: "Pip Tester",
+      uid: "700123456",
+      server: "asia",
+      starCode: "",
+      neighbor: "neighbor.501",
+    });
+  });
+
+  it("keeps what is typed when the profile has nothing to add", () => {
+    const typed = { name: "Mine", uid: "111111", server: "europe", starCode: "", neighbor: "neighbor.9" };
+    const result = playerFromPreview(typed, preview({ name: "", server: null, neighbors: [] }));
+    expect(result).toEqual({ ...typed, uid: "700123456" });
+  });
+
+  it("ignores a server the site does not know", () => {
+    expect(playerFromPreview(draft, preview({ server: "mars" })).server).toBe("");
+  });
+
+  it("cuts a long name to the passport limit", () => {
+    expect(playerFromPreview(draft, preview({ name: "x".repeat(60) })).name).toHaveLength(24);
+  });
+});
+
+describe("planetFromPreview", () => {
+  it("keeps the current name when the profile has none", () => {
+    expect(planetFromPreview(preview({ planet: "" }), "Mine", 40)).toBe("Mine");
+    expect(planetFromPreview(preview({ planet: "y".repeat(80) }), "Mine", 40)).toHaveLength(40);
+  });
+});
+
+describe("marketFromPreview", () => {
+  it("fills crop prices and stall items the catalog knows and counts the rest", () => {
+    const { draft, left } = marketFromPreview(EMPTY_DRAFT, preview(), catalog);
+    expect(draft.prices).toEqual({ tomato: "31" });
+    expect(draft.goods).toEqual(["furniture.1", "furniture.2", "furniture.3"]);
+    expect(draft.goodPrices).toEqual({
+      "furniture.1": "6",
+      "furniture.2": "200",
+      "furniture.3": "",
+    });
+    expect(draft.name).toBe("Test Planet");
+    expect(draft.server).toBe("asia");
+    expect(left).toBe(2 + 1 + 1 + 1);
+  });
+
+  it("keeps what is already in the draft", () => {
+    const start = { ...EMPTY_DRAFT, name: "Mine", prices: { wheat: "10" }, goods: ["furniture.3"] };
+    const { draft } = marketFromPreview(start, preview({ planet: "", server: null }), catalog);
+    expect(draft.name).toBe("Mine");
+    expect(draft.prices).toEqual({ wheat: "10", tomato: "31" });
+    expect(draft.goods).toEqual(["furniture.3", "furniture.1", "furniture.2"]);
+  });
+});
+
+describe("lookFromPreview", () => {
+  it("wears the pieces the studio has", () => {
+    const found = lookFromPreview(manifest, preview());
+    expect(found?.worn).toBe(2);
+    expect(found?.left).toBe(1 + 2);
+    expect(found?.look.pieces).toMatchObject({ hat: 30, top: 41 });
+  });
+
+  it("never leaves the body bare", () => {
+    const found = lookFromPreview(manifest, preview({ look: { pieces: [30] } }));
+    const worn = resolveOutfit(manifest, found!.look).worn.map((entry) => entry.piece.id);
+    expect(worn).toEqual(expect.arrayContaining([30, 60372, 60386, 60387, 60388]));
+  });
+
+  it("answers nothing when no piece is known", () => {
+    expect(lookFromPreview(manifest, preview({ look: { pieces: [999] } }))).toBeNull();
+    expect(lookFromPreview(manifest, preview({ look: { pieces: [] } }))).toBeNull();
+  });
+});
+
+describe("previewIsEmpty", () => {
+  it("is true only when nothing came back", () => {
+    const nothing = preview({
+      server: null,
+      name: "",
+      planet: "",
+      neighbors: [],
+      look: { pieces: [] },
+      market: { open: false, crops: [], shop: [] },
+    });
+    expect(previewIsEmpty(nothing)).toBe(true);
+    expect(previewIsEmpty({ ...nothing, name: "Pip" })).toBe(false);
+  });
+});
+
+describe("importProblem", () => {
+  it("names each failure", () => {
+    expect(importProblem(404)).toBe("notFound");
+    expect(importProblem(504)).toBe("slow");
+    expect(importProblem(429)).toBe("limited");
+    expect(importProblem(503)).toBe("off");
+    expect(importProblem(422)).toBe("badUid");
+    expect(importProblem(502)).toBe("unavailable");
+    expect(importProblem(null)).toBe("unavailable");
+  });
+});

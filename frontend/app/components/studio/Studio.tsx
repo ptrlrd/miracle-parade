@@ -82,6 +82,11 @@ import { ViewControls } from "./ViewControls";
 import { WardrobePanel } from "./WardrobePanel";
 import { WearingSheet } from "./WearingSheet";
 
+const UidLookDialog = dynamic(() => import("./UidLookDialog"), {
+  ssr: false,
+  loading: () => <ScanLoading />,
+});
+
 const ScanLookDialog = dynamic(() => import("./ScanLookDialog"), {
   ssr: false,
   loading: () => <ScanLoading />,
@@ -580,6 +585,7 @@ function StudioApp({
         />
       )}
       {dialog?.name === "scan" && <ScanLookDialog onClose={close} />}
+      {dialog?.name === "uid" && <UidLookDialog onClose={close} />}
       {dialog?.name === "saved" && <SavedLooksDialog looks={savedLooks} onLoad={loadSaved} onClose={close} />}
       {dialog?.name === "share" && (
         <ShareDialog

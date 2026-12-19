@@ -1,7 +1,8 @@
 "use client";
 
-import { Bookmark, Redo2, RotateCcw, ImageUp, Shuffle, Undo2 } from "lucide-react";
+import { Bookmark, IdCard, Redo2, RotateCcw, ImageUp, Shuffle, Undo2 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useImportAvailable } from "@/app/components/ui/UidImport";
 import { cn } from "@/lib/cn";
 import { ActionPicker } from "./ActionPicker";
 import { useStudio } from "./studio-context";
@@ -21,6 +22,7 @@ export function StudioToolbar({
   const t = useTranslations("studio.toolbar");
   const { index, state, send, openDialog, manifest, announce } = useStudio();
   const a11y = useTranslations("studio.a11y");
+  const canImport = useImportAvailable();
   return (
     <div role="toolbar" aria-label={t("label")} className={cn("flex min-w-0 flex-wrap items-center gap-1.5", className)}>
       {index && (
@@ -88,6 +90,17 @@ export function StudioToolbar({
       >
         <ImageUp aria-hidden className={ICON} strokeWidth={ICON_STROKE} />
       </button>
+      {canImport && (
+        <button
+          type="button"
+          aria-label={t("uid")}
+          title={t("uid")}
+          onClick={() => openDialog({ name: "uid" })}
+          className={stageButton()}
+        >
+          <IdCard aria-hidden className={ICON} strokeWidth={ICON_STROKE} />
+        </button>
+      )}
       <button
         type="button"
         aria-label={t("saved", { count: savedCount })}

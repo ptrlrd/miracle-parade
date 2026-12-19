@@ -108,4 +108,4 @@ async function OutfitStudioPage() {
   );
 }
 
-export default withMessages(["catchRecords", "studio", "tradeBoard"], OutfitStudioPage);
+export default withMessages(["catchRecords", "studio", "tradeBoard", "uidImport"], OutfitStudioPage);

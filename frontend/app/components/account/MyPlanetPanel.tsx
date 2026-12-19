@@ -11,6 +11,8 @@ import {
   usePlanetName,
 } from "@/app/components/planet/my-planet";
 import { IconTile, Select, TextInput } from "@/app/components/ui";
+import { UidImport } from "@/app/components/ui/UidImport";
+import { planetFromPreview } from "@/lib/enka-import";
 import { cn } from "@/lib/cn";
 import type { ArtSource } from "@/lib/placeholder-art";
 
@@ -47,6 +49,13 @@ export function MyPlanetPanel({
       </div>
 
       <div className="grid max-w-[44rem] gap-3 sm:grid-cols-2">
+        <UidImport
+          onImport={(preview) => {
+            if (!preview.planet) return null;
+            setPlanetName(planetFromPreview(preview, name, PLANET_NAME_MAX));
+            return { left: 0 };
+          }}
+        />
         <label className="flex min-w-0 flex-col gap-1 text-small font-bold">
           {t("planetName")}
           <TextInput

@@ -1,0 +1,270 @@
+import httpx
+import pytest
+
+from app.config import get_settings
+from app.services import enka
+from app.services.importer import import_data
+from tests.test_market import grown, row, section, sold, species
+
+BASE = "/api/editor/enka"
+UID = "700123456"
+
+
+def player(**info):
+    base = {
+        "nickname": "Pip Tester",
+        "main_land_name": "Test Planet",
+        "social_most_favor_npc_list": [{"npc_id": 501}, 777, "odd"],
+        "social_limbs_data": [
+            {"slot_id": 1, "config_id": 0, "color_id": 0},
+            {"slot_id": 2, "config_id": 90001, "color_id": 0},
+            {"slot_id": 3, "config_id": 90002, "color_id": 0},
+            {"slot_id": 4, "config_id": 99999, "color_id": 0},
+        ],
+        "appearance_attrib_data": {
+            "equiped_attrib_list": [
+                {"attrib_type": 4, "style_info": {"style_id": 90003}},
+                {"attrib_type": 1, "color_info": {"source_style_id": 90003}},
+            ]
+        },
+        "is_crop_market_open": True,
+        "crop_market_info": {
+            "crop_on_shelf_list": [
+                {"crop_tag": "Tomato-chs", "price_multiplier": 130},
+                {"crop_tag": "Wheat-chs", "price_multiplier": 1},
+                {"crop_tag": "Mystery-chs", "price_multiplier": 80},
+            ]
+        },
+        "stall_info": {
+            "slot_info_list": [
+                {"item_config_id": 30219, "item_count": 1, "unit_price": 6},
+                {"item_config_id": 30220, "item_count": 1, "unit_price": 99999},
+                {"item_config_id": 11111, "item_count": 1, "unit_price": 5},
+            ]
+        },
+    }
+    return {"uid": UID, "region": "ASIA", "ttl": 10, "player_info": {**base, **info}}
+
+
+@pytest.fixture()
+def market(db):
+    import_data(
+        db,
+        {
+            "format": 1,
+            "entities": [
+                grown("crop.tomato", "Tomato"),
+                grown("clothing.90001", "Hat"),
+                grown("clothing.90002", "Shirt", visibility="held"),
+                grown("clothing.90003", "Bangs"),
+                grown("neighbor.501", "Mochi"),
+                sold("furniture.30219", "Lamp"),
+                sold("furniture.30220", "Sofa"),
+            ],
+            "datasets": {
+                "greenmarket-crops": {
+                    "title": {"eng": "Crops"},
+                    "sections": [
+                        section(
+                            "crops",
+                            [
+                                species("tomato", "Tomato", 12, 48, "crop.tomato"),
+                                species("wheat", "Wheat", 6, 24),
+                            ],
+                        )
+                    ],
+                },
+                "shops": {
+                    "title": {"eng": "Shops"},
+                    "sections": [
+                        section(
+                            "glenn-things",
+                            [row("furniture.30219", 100), row("furniture.30220", 100)],
+                        )
+                    ],
+                },
+            },
+        },
+    )
+    db.commit()
+
+
+@pytest.fixture(autouse=True)
+def switched_on(monkeypatch):
+    monkeypatch.setattr(get_settings(), "enka_enabled", True)
+    enka.reset_cache()
+    yield
+    enka.reset_cache()
+
+
+class Upstream:
+    def __init__(self, monkeypatch, payload=None, status=200, fail=None):
+        self.calls = []
+        self.payload, self.status, self.fail = payload, status, fail
+        monkeypatch.setattr(enka.httpx, "get", self)
+
+    def __call__(self, url, headers=None, timeout=None, follow_redirects=None):
+        self.calls.append({"url": url, "headers": headers, "timeout": timeout})
+        if self.fail:
+            raise self.fail
+        request = httpx.Request("GET", url)
+        if self.status != 200:
+            return httpx.Response(self.status, request=request)
+        if self.payload == "junk":
+            return httpx.Response(200, content=b"<html>", request=request)
+        return httpx.Response(200, json=self.payload, request=request)
+
+
+def ask(who, uid=UID):
+    return who.post(f"{BASE}/preview", json={"uid": uid})
+
+
+def test_a_player_is_mapped_to_site_shapes(login, market, monkeypatch):
+    upstream = Upstream(monkeypatch, player())
+    response = ask(login("member"))
+    assert response.status_code == 200, response.text
+    assert response.json() == {
+        "uid": UID,
+        "server": "asia",
+        "name": "Pip Tester",
+        "planet": "Test Planet",
+        "neighbors": ["neighbor.501"],
+        "look": {"pieces": [90001, 90003]},
+        "market": {
+            "open": True,
+            "crops": [{"id": "tomato", "price": 31}, {"id": "wheat", "price": 6}],
+            "shop": [
+                {"id": "furniture.30219", "price": 6},
+                {"id": "furniture.30220", "price": None},
+            ],
+        },
+        "dropped": {"pieces": 2, "neighbors": 1, "crops": 1, "shop": 1},
+    }
+    sent = upstream.calls[0]
+    assert sent["url"] == f"https://enka.network/api/pp/uid/{UID}"
+    assert sent["headers"]["user-agent"] == get_settings().enka_user_agent
+    assert sent["timeout"] == get_settings().enka_timeout
+
+
+def test_unreadable_shapes_do_not_break_the_preview(login, market, monkeypatch):
+    Upstream(
+        monkeypatch,
+        player(
+            social_most_favor_npc_list="none",
+            social_limbs_data=None,
+            appearance_attrib_data=[],
+            crop_market_info={"crop_on_shelf_list": [None, {"crop_tag": 3}]},
+            stall_info=7,
+        ),
+    )
+    body = ask(login("member")).json()
+    assert body["look"] == {"pieces": []}
+    assert body["market"] == {"open": True, "crops": [], "shop": []}
+    assert body["neighbors"] == []
+
+
+def test_a_second_request_is_served_from_memory(login, market, monkeypatch):
+    upstream = Upstream(monkeypatch, player())
+    who = login("member")
+    assert ask(who).status_code == 200
+    assert ask(who).status_code == 200
+    assert len(upstream.calls) == 1
+    expires = enka._cache[UID][0]
+    assert expires - enka.time.monotonic() > enka.CACHE_MIN_SECONDS - 5
+
+
+def test_a_long_ttl_is_honored_up_to_the_ceiling():
+    assert enka._cache_for(500) == 500
+    assert enka._cache_for(5) == enka.CACHE_MIN_SECONDS
+    assert enka._cache_for("soon") == enka.CACHE_MIN_SECONDS
+    assert enka._cache_for(10**7) == enka.CACHE_MAX_SECONDS
+
+
+def test_an_expired_entry_is_fetched_again(login, market, monkeypatch):
+    upstream = Upstream(monkeypatch, player())
+    who = login("member")
+    ask(who)
+    enka._cache[UID] = (0.0, enka._cache[UID][1])
+    ask(who)
+    assert len(upstream.calls) == 2
+
+
+def test_an_unknown_uid_is_not_found_and_remembered(login, market, monkeypatch):
+    upstream = Upstream(monkeypatch, status=400)
+    who = login("member")
+    assert ask(who).status_code == 404
+    assert ask(who).status_code == 404
+    assert len(upstream.calls) == 1
+
+
+def test_a_slow_lookup_is_a_gateway_timeout(login, market, monkeypatch):
+    Upstream(monkeypatch, fail=httpx.ReadTimeout("slow"))
+    assert ask(login("member")).status_code == 504
+
+
+@pytest.mark.parametrize("status", [429, 500, 503])
+def test_an_unhappy_upstream_is_unavailable(login, market, monkeypatch, status):
+    Upstream(monkeypatch, status=status)
+    assert ask(login("member")).status_code == 502
+
+
+def test_a_network_error_is_unavailable(login, market, monkeypatch):
+    Upstream(monkeypatch, fail=httpx.ConnectError("down"))
+    assert ask(login("member")).status_code == 502
+
+
+@pytest.mark.parametrize("payload", ["junk", [], {"uid": UID}])
+def test_garbage_is_unavailable(login, market, monkeypatch, payload):
+    Upstream(monkeypatch, payload)
+    assert ask(login("member")).status_code == 502
+
+
+def test_switched_off_answers_unavailable_without_calling_out(login, monkeypatch):
+    monkeypatch.setattr(get_settings(), "enka_enabled", False)
+    upstream = Upstream(monkeypatch, player())
+    who = login("member")
+    assert who.get(f"{BASE}/status").json() == {"available": False}
+    assert ask(who).status_code == 503
+    assert upstream.calls == []
+
+
+def test_status_says_available_when_on(login):
+    assert login("member").get(f"{BASE}/status").json() == {"available": True}
+
+
+def test_signed_out_visitors_are_refused(anon, monkeypatch):
+    upstream = Upstream(monkeypatch, player())
+    assert anon.post(f"{BASE}/preview", json={"uid": UID}).status_code == 401
+    assert anon.get(f"{BASE}/status").status_code == 401
+    assert upstream.calls == []
+
+
+def test_the_csrf_token_is_required(login, monkeypatch):
+    who = login("member")
+    Upstream(monkeypatch, player())
+    assert who.client.post(f"{BASE}/preview", json={"uid": UID}).status_code == 403
+
+
+@pytest.mark.parametrize("uid", ["", "12345", "1234567890123", "12ab5678", "../etc", " 700123456"])
+def test_only_digits_are_accepted(login, monkeypatch, uid):
+    upstream = Upstream(monkeypatch, player())
+    assert ask(login("member"), uid).status_code == 422
+    assert upstream.calls == []
+
+
+def test_each_player_is_limited(login, market, monkeypatch):
+    Upstream(monkeypatch, player())
+    who = login("member")
+    codes = [ask(who).status_code for _ in range(8)]
+    assert codes[:6] == [200] * 6
+    assert codes[6:] == [429, 429]
+    assert ask(login("editor")).status_code == 200
+
+
+def test_regions_map_to_servers():
+    assert enka.region_server("ASIA") == "asia"
+    assert enka.region_server("eu") == "europe"
+    assert enka.region_server("NA") == "america"
+    assert enka.region_server("THM") == "tw"
+    assert enka.region_server("MARS") is None
+    assert enka.region_server(None) is None
