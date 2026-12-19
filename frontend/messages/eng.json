@@ -2276,6 +2276,10 @@
     "chartNote": "A star chart of the zone, not a real map: the game places islets at random on every voyage. Tap an islet to see what is on it.",
     "schematic": "Schematic positions: the islets are spaced out inside the zone around your Station, not placed where the game puts them.",
     "measuredNote": "Islets are placed where they appear on the in-game zone map. Positions were measured by players and may be slightly off. Tap an islet to see what is on it.",
+    "chooser": {
+      "title": "Which islet?",
+      "open": "Choose between {islets}"
+    },
     "kinds": "Islet kinds",
     "viewLabel": "Show as",
     "sameCreatures": "The same creatures show up on {islets}.",
