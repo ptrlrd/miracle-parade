@@ -7,7 +7,7 @@ import { PLANET_NAME_MAX, setPlanetName, usePlanetName } from "@/app/components/
 import { setProfile } from "@/app/components/blueprints/social-store";
 import { editorApi } from "@/lib/editor-api";
 import { readCharacter, setCharacter } from "@/app/components/character/character-store";
-import { useCharacterManifest } from "@/app/components/character/manifest-store";
+import { settledManifest } from "@/app/components/character/manifest-store";
 import type { Look } from "@/lib/character";
 import { useTranslations } from "next-intl";
 import { Button, Select, TextInput } from "@/app/components/ui";
@@ -72,8 +72,8 @@ export function PlayerForm() {
   const [saving, setSaving] = useState(false);
   const [friendsFailed, setFriendsFailed] = useState(false);
   const planet = usePlanetName();
-  const studio = useCharacterManifest(true);
   const [updateLook, setUpdateLook] = useState(true);
+  const [lookSaved, setLookSaved] = useState(false);
   const draft: Draft = edit && edit.base === player ? edit.draft : player;
   const codeMismatch = importedServer !== null && starCodeConflict(draft.starCode, draft.server) !== null;
   const labelClasses = "flex min-w-0 flex-col gap-1 text-small font-bold";
@@ -101,6 +101,7 @@ export function PlayerForm() {
     setPlayer(checked.player);
     if (staged.planet !== null) setPlanetName(staged.planet);
     if (staged.look && updateLook) setCharacter(staged.look.look);
+    setLookSaved(Boolean(staged.look && updateLook));
     const friends = staged.friends;
     setEdit(null);
     setStaged(NOTHING_STAGED);
@@ -133,11 +134,14 @@ export function PlayerForm() {
           disabled={saving}
           onBusy={setImporting}
           stamp={JSON.stringify([draft, staged])}
-          onImport={(preview) => {
+          onImport={async (preview) => {
             const before = { edit, staged };
             const friends = friendsFromPreview(preview);
+            const hasPieces = preview.look.pieces.length + preview.dropped.pieces > 0;
+            const studio = hasPieces ? await settledManifest() : null;
+            const unread = hasPieces && studio?.status !== "ready";
             const look =
-              studio.status === "ready"
+              studio?.status === "ready"
                 ? savedLookFromPreview(studio.manifest, preview, readCharacter())
                 : null;
             const imported = playerFromPreview(draft, preview);
@@ -149,21 +153,22 @@ export function PlayerForm() {
               look: look ? { look: look.look, worn: look.worn, replaces: look.replaced } : null,
             });
             setUpdateLook(true);
+            setLookSaved(false);
             setWrong(null);
             setSaved(false);
             setFriendsFailed(false);
             const uses: ImportField[] = ["name", "server", "planet", "neighbors"];
-            const lookLeft =
-              studio.status !== "ready"
-                ? 0
-                : look
-                  ? look.left
-                  : preview.look.pieces.length + preview.dropped.pieces;
+            const lookLeft = unread
+              ? 0
+              : look
+                ? look.left
+                : preview.look.pieces.length + preview.dropped.pieces;
             if (look) uses.push("look");
             return importOutcome(preview, uses, {
               left: preview.dropped.neighbors + lookLeft,
               leftBy: { neighbors: preview.dropped.neighbors, pieces: lookLeft },
               overlap: look?.overlap,
+              lookUnread: unread,
               undo: () => {
                 setImportedServer(null);
                 setEdit(before.edit);
@@ -259,12 +264,12 @@ export function PlayerForm() {
       )}
       {staged.look && (
         <div className="flex flex-col gap-1 rounded-ctl bg-note p-3">
-          <label className="flex items-start gap-2 text-small font-bold">
+          <label className="flex min-h-11 cursor-pointer items-center gap-2 text-small font-bold">
             <input
               type="checkbox"
               checked={updateLook}
               onChange={(event) => setUpdateLook(event.target.checked)}
-              className="mt-1 size-4"
+              className="size-4 flex-none accent-[var(--action)]"
             />
             <span>{t("lookUpdate", { count: staged.look.worn })}</span>
           </label>
@@ -274,7 +279,18 @@ export function PlayerForm() {
                 ? t("lookReplaces")
                 : t("lookStaged")
               : t("lookKept")}
+            {updateLook && ` ${t("lookCard")}`}
           </p>
+        </div>
+      )}
+      {lookSaved && !staged.look && (
+        <div className="flex flex-col gap-1 rounded-ctl bg-note p-3">
+          <p role="status" className="text-small">
+            {t("lookSaved")}
+          </p>
+          <a href="#passport" className="link inline-flex min-h-11 items-center text-small font-bold">
+            {t("lookRetake")}
+          </a>
         </div>
       )}
       {friendsFailed && <Notice tone="error">{t("friendsFailed")}</Notice>}

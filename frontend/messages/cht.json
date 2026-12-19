@@ -2877,7 +2877,6 @@
       "missing": "請填寫{crops}的價格：每則資訊都需要本週的農市價格。",
       "noCatalog": "暫時無法取得作物和商品清單。",
       "goodsTitle": "今天的格連商店",
-      "goodsHint": "選填：加入值得專程來買的商品。已填入通常價格，如有不同請修改。",
       "goodPrice": "{name}的價格",
       "goodsCount": "{count}/{max}",
       "goodsSearch": "搜尋格連商店商品",

@@ -282,7 +282,7 @@ describe("a listing draft", () => {
         server: "europe",
         name: "Mochi",
         crops: [{ id: "tomato", price: 40 }],
-        shop: ["furniture.lamp"],
+        shop: [{ id: "furniture.lamp", price: 300 }],
       },
     });
   });
@@ -292,7 +292,7 @@ describe("a listing draft", () => {
       { ...DRAFT, goods: ["furniture.lamp", "furniture.lamp", "furniture.shelf", "clothing.hat"] },
       CATALOG,
     );
-    expect(result.ok && result.listing.shop).toEqual(["furniture.lamp"]);
+    expect(result.ok && result.listing.shop).toEqual([{ id: "furniture.lamp", price: 300 }]);
   });
 
   it("is refused with the reason", () => {
@@ -580,14 +580,17 @@ describe("shop item prices in a draft", () => {
   const priced = (goodPrices: Record<string, string>, goods = ["furniture.lamp", "furniture.sofa"]) =>
     checkMarketDraft({ ...DRAFT, goods, goodPrices }, CATALOG);
 
-  it("sends the id alone when no price is given and the pair when one is", () => {
+  it("sends the usual price when none is typed and the typed one when there is one", () => {
     const result = priced({ "furniture.lamp": " 250 ", "furniture.sofa": "" });
     expect(result.ok && result.listing.shop).toEqual([
       { id: "furniture.lamp", price: 250 },
-      "furniture.sofa",
+      { id: "furniture.sofa", price: 900 },
     ]);
     const plain = priced({});
-    expect(plain.ok && plain.listing.shop).toEqual(["furniture.lamp", "furniture.sofa"]);
+    expect(plain.ok && plain.listing.shop).toEqual([
+      { id: "furniture.lamp", price: 300 },
+      { id: "furniture.sofa", price: 900 },
+    ]);
   });
 
   it("allows 1 up to twice the usual price", () => {
@@ -603,7 +606,7 @@ describe("shop item prices in a draft", () => {
 
   it("ignores prices of items that are not picked", () => {
     const result = priced({ "furniture.sofa": "5000" }, ["furniture.lamp"]);
-    expect(result.ok && result.listing.shop).toEqual(["furniture.lamp"]);
+    expect(result.ok && result.listing.shop).toEqual([{ id: "furniture.lamp", price: 300 }]);
   });
 
   it("checks a crop price against its range", () => {

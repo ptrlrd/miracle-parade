@@ -2877,7 +2877,6 @@
       "missing": "Tambahkan harga {crops}: setiap postingan memerlukan harga pasar minggu ini.",
       "noCatalog": "Daftar tanaman panen dan barang sedang tidak dapat dijangkau.",
       "goodsTitle": "Glenn's Goods hari ini",
-      "goodsHint": "Opsional: tambahkan barang toko yang layak didatangi. Harga biasanya sudah terisi; ubah jika hargamu berbeda.",
       "goodPrice": "Harga {name}",
       "goodsCount": "{count}/{max}",
       "goodsSearch": "Cari barang Glenn's Goods",

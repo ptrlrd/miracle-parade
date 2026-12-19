@@ -64,7 +64,7 @@ export function useImportRunner({
   stamp,
   onBusy,
 }: {
-  onImport: (preview: EnkaPreview) => ImportOutcome | null;
+  onImport: (preview: EnkaPreview) => ImportOutcome | null | Promise<ImportOutcome | null>;
   stamp?: unknown;
   onBusy?: (busy: boolean) => void;
 }) {
@@ -109,7 +109,8 @@ export function useImportRunner({
     try {
       const preview = await editorApi.importPlayer(uid);
       if (attempt.current !== mine) return;
-      const outcome = previewIsEmpty(preview) ? null : onImport(preview);
+      const outcome = previewIsEmpty(preview) ? null : await onImport(preview);
+      if (attempt.current !== mine) return;
       if (outcome && outcome.filled.length > 0) setPhase({ kind: "done", outcome });
       else setPhase({ kind: "problem", key: "nothing" });
     } catch (failure) {
@@ -164,7 +165,7 @@ export function ImportNotice({
   }
   if (phase.kind === "undone") return <Notice tone="info">{t("undone")}</Notice>;
   if (phase.kind !== "done") return null;
-  const { filled, missing, left, leftBy, listing, overlap, undo } = phase.outcome;
+  const { filled, missing, left, leftBy, listing, overlap, lookUnread, undo } = phase.outcome;
   const names = (fields: typeof filled) =>
     format.list(
       fields.map((field) => t(`fields.${field}`)),
@@ -187,7 +188,8 @@ export function ImportNotice({
           : ""
     : "";
   const onlyServer = filled.length === 1 && filled[0] === "server";
-  const clean = missing.length === 0 && leftOut.length === 0 && !overlap && !onlyServer;
+  const clean =
+    missing.length === 0 && leftOut.length === 0 && !overlap && !onlyServer && !lookUnread;
   return (
     <Notice tone={clean ? "done" : "info"}>
       <span className="block">
@@ -195,10 +197,11 @@ export function ImportNotice({
         {missing.length > 0 && ` ${t("missing", { fields: names(missing) })}`}
         {leftOut.map((text) => ` ${text}`).join("")}
         {!!overlap && overlap > 0 && ` ${t("overlap", { count: overlap })}`}
+        {lookUnread && ` ${t("lookUnread")}`}
       </span>
       {listed && <span className="mt-1 block font-bold">{listed}</span>}
       {undo && onUndo && (
-        <Button type="button" variant="quiet" size="sm" className="mt-1 min-h-11" onClick={onUndo}>
+        <Button type="button" variant="quiet" size="sm" className="mt-1 min-h-11!" onClick={onUndo}>
           {t("undo")}
         </Button>
       )}
@@ -221,7 +224,7 @@ export function UidImport({
   disabled?: boolean;
   stamp?: unknown;
   onBusy?: (busy: boolean) => void;
-  onImport: (preview: EnkaPreview) => ImportOutcome | null;
+  onImport: (preview: EnkaPreview) => ImportOutcome | null | Promise<ImportOutcome | null>;
 }) {
   const t = useTranslations("uidImport");
   const id = useId();

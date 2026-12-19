@@ -2877,7 +2877,6 @@
       "missing": "Hãy thêm giá của {crops}: mọi tin đăng đều cần giá chợ của tuần này.",
       "noCatalog": "Hiện không truy cập được danh sách cây trồng và vật phẩm.",
       "goodsTitle": "Tiệm Của Glenn hôm nay",
-      "goodsHint": "Không bắt buộc: thêm những vật phẩm cửa hàng đáng để ghé qua. Giá thông thường đã được điền sẵn; hãy sửa nếu giá của bạn khác.",
       "goodPrice": "Giá của {name}",
       "goodsCount": "{count}/{max}",
       "goodsSearch": "Tìm vật phẩm của Tiệm Của Glenn",

@@ -5,7 +5,7 @@ import re
 import secrets
 import threading
 import uuid
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
@@ -74,6 +74,9 @@ SHOP_TABLE = "shops"
 SHOP_SECTION_PREFIX = "glenn-"
 SHOP_OFFERS_SECTION = "glenn-offers"
 ALWAYS_STOCKED = "always in stock"
+SHELF_PREFIX = re.compile(r"^[^:：]*[:：]\s*")
+SHELF_WORD = re.compile(r"^\(?[A-Z][a-z]+\)?$")
+PER_DAY = re.compile(r"(\d+)\s+a day", re.IGNORECASE)
 ICON_PREFIX = "https://cdn.miracleparade.com/"
 ICON_MAX = 300
 HISTORY_KINDS = ("crop", "shop")
@@ -126,11 +129,19 @@ class Period:
 
 
 @dataclass(frozen=True)
+class Shelf:
+    id: str
+    name: str
+    per_day: int | None
+
+
+@dataclass(frozen=True)
 class MarketData:
     version: tuple[Any, ...]
     crops: dict[str, Crop]
     shop: dict[str, int | None]
     periods: tuple[Period, ...]
+    shelves: dict[str, "Shelf"] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -291,7 +302,29 @@ def _always_stocked(row: dict[str, Any]) -> bool:
     return isinstance(text, str) and text.strip().lower().startswith(ALWAYS_STOCKED)
 
 
-def _read_shop_pool(snapshot: datatables.Snapshot) -> dict[str, int | None]:
+def _shelf_name(title: Any) -> str:
+    english = title.get("eng") if isinstance(title, dict) else title
+    text = english if isinstance(english, str) else ""
+    shelf = SHELF_PREFIX.sub("", text) or text
+    words = shelf.replace(" & ", " and ").split(" ")
+    return " ".join(
+        word.lower() if at > 0 and SHELF_WORD.match(word) else word for at, word in enumerate(words)
+    )
+
+
+def _shelf_per_day(rows: list[Any]) -> int | None:
+    for row in rows:
+        restocks = row.get("restocks") if isinstance(row, dict) else None
+        text = restocks.get("eng") if isinstance(restocks, dict) else restocks
+        found = PER_DAY.search(text) if isinstance(text, str) else None
+        if found and int(found.group(1)) > 0:
+            return int(found.group(1))
+    return None
+
+
+def _read_shop_pool(
+    snapshot: datatables.Snapshot,
+) -> tuple[dict[str, int | None], dict[str, Shelf]]:
     table = next((each for each in snapshot.tables if each.key == SHOP_TABLE), None)
     sections = [
         section
@@ -300,8 +333,11 @@ def _read_shop_pool(snapshot: datatables.Snapshot) -> dict[str, int | None]:
     ]
     sections.sort(key=lambda section: section.get("id") == SHOP_OFFERS_SECTION)
     pool: dict[str, int | None] = {}
+    shelves: dict[str, Shelf] = {}
     for section in sections:
-        for row in section.get("rows", []):
+        rows = section.get("rows", [])
+        shelf = Shelf(str(section["id"]), _shelf_name(section.get("title")), _shelf_per_day(rows))
+        for row in rows:
             if _always_stocked(row):
                 continue
             price = row.get("price") if isinstance(row.get("price"), int) else None
@@ -309,7 +345,8 @@ def _read_shop_pool(snapshot: datatables.Snapshot) -> dict[str, int | None]:
             for item in cell if isinstance(cell, list) else []:
                 if isinstance(item, dict) and item.get("ref"):
                     pool.setdefault(item["ref"], price)
-    return pool
+                    shelves.setdefault(item["ref"], shelf)
+    return pool, shelves
 
 
 def market_data(session: Session) -> MarketData:
@@ -323,11 +360,13 @@ def market_data(session: Session) -> MarketData:
         if current is None or current.version != snapshot.version:
             crops = _read_crops(snapshot)
             calendar = session.get(Dataset, CALENDAR_KEY)
+            pool, shelves = _read_shop_pool(snapshot)
             current = _market_data = MarketData(
                 snapshot.version,
                 crops,
-                _read_shop_pool(snapshot),
+                pool,
                 _read_periods(calendar.data if calendar else None, crops),
+                shelves,
             )
     return current
 
@@ -379,6 +418,16 @@ def _crop_entities(session: Session, crops: list[Crop]) -> dict[str, Entity]:
     return _public_entities(session, {crop.entity for crop in crops if crop.entity})
 
 
+def _shop_payload(data: MarketData, key: str, price: int | None) -> dict[str, Any]:
+    described: dict[str, Any] = {"id": key, "price": price}
+    shelf = data.shelves.get(key)
+    if shelf is not None:
+        described["shelf"] = {"id": shelf.id, "name": shelf.name}
+        if shelf.per_day:
+            described["perDay"] = shelf.per_day
+    return described
+
+
 def catalog(session: Session) -> dict[str, Any]:
     data = market_data(session)
     sold = _public_entities(session, set(data.shop))
@@ -386,7 +435,9 @@ def catalog(session: Session) -> dict[str, Any]:
     entities = _crop_entities(session, crops)
     return {
         "crops": [_crop_payload(entities, crop) for crop in crops],
-        "shop": [{"id": key, "price": price} for key, price in data.shop.items() if key in sold],
+        "shop": [
+            _shop_payload(data, key, price) for key, price in data.shop.items() if key in sold
+        ],
         "limits": {"crops": MAX_CROPS, "shop": MAX_SHOP_ITEMS, "hours": LISTING_HOURS},
         "servers": {
             server: {

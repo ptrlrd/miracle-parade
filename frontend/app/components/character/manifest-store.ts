@@ -40,6 +40,18 @@ function subscribe(listener: () => void): () => void {
   return () => listeners.delete(listener);
 }
 
+export function settledManifest(): Promise<ManifestState> {
+  if (state.status === "ready" || state.status === "missing") return Promise.resolve(state);
+  if (state.status === "idle") void (MODELS_URL ? load() : set({ status: "missing" }));
+  return new Promise((resolve) => {
+    const stop = subscribe(() => {
+      if (state.status !== "ready" && state.status !== "missing") return;
+      stop();
+      resolve(state);
+    });
+  });
+}
+
 export function useCharacterManifest(wanted = true): ManifestState {
   const current = useSyncExternalStore(
     subscribe,

@@ -48,6 +48,7 @@ import { matchNames, prepareNames } from "@/lib/profit";
 
 const STEPS = ["planet", "crops", "goods"] as const;
 const PICKER_PAGE = 8;
+const PICKED_VISIBLE = 4;
 const PRICE_INPUT =
   "h-11 min-w-0 rounded-full border-2 border-line bg-paper px-2 text-center text-base font-extrabold text-ink tabular-nums placeholder:font-normal placeholder:text-muted hover:border-line-strong";
 
@@ -103,6 +104,7 @@ export function MarketHandSheet({
   const [query, setQuery] = useState("");
   const [customOpen, setCustomOpen] = useState(() => customPriceIds(initial, catalog.goods));
   const [shown, setShown] = useState(PICKER_PAGE);
+  const [allPicked, setAllPicked] = useState(false);
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);
 
@@ -154,6 +156,10 @@ export function MarketHandSheet({
     const typed = (draft.goodPrices[good.id] ?? "").trim();
     return typed !== "" && !(Number(typed) >= 1 && Number(typed) <= goodPriceCeiling(good));
   };
+
+  const shownPicked = allPicked
+    ? picked
+    : picked.filter((good, at) => at < PICKED_VISIBLE || badGood(good));
 
   const codeMismatch =
     importNote?.codeServer != null && starCodeConflict(draft.starCode, draft.server) !== null;
@@ -208,6 +214,7 @@ export function MarketHandSheet({
       setTried(step);
       return;
     }
+    setCustomOpen((open) => new Set([...open].filter((id) => !emptyCustom(id))));
     setBusy(true);
     const refused = await onSubmit(check.listing);
     setBusy(false);
@@ -238,6 +245,20 @@ export function MarketHandSheet({
         return rest;
       });
     }
+  }
+
+  function emptyCustom(id: string): boolean {
+    return (draft.goodPrices[id] ?? "").trim() === "";
+  }
+
+  function settleCustom(good: MarketGood) {
+    if (!emptyCustom(good.id)) return;
+    setDraft(resetPrice(draft, good));
+    setCustomOpen((open) => {
+      const rest = new Set(open);
+      rest.delete(good.id);
+      return rest;
+    });
   }
 
   function toggleCustom(good: MarketGood) {
@@ -334,6 +355,7 @@ export function MarketHandSheet({
           type="button"
           aria-pressed={pressed}
           disabled={full && !pressed}
+          aria-describedby={full && !pressed ? `${uid}-full` : undefined}
           onClick={() => toggleActive(good)}
           className={cn(
             "flex min-h-24 w-full cursor-pointer flex-col items-center justify-center gap-1 rounded-ctl border-2 px-1.5 py-2 text-center transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-55",
@@ -509,7 +531,7 @@ export function MarketHandSheet({
                     size="sm"
                     aria-expanded={moreCrops}
                     onClick={() => setMoreCrops(!moreCrops)}
-                    className="min-h-11"
+                    className="min-h-11!"
                   >
                     {f("otherCrops")}
                   </Button>
@@ -560,9 +582,14 @@ export function MarketHandSheet({
                   {t("goodsCount", { count: picked.length, max: MAX_MARKET_GOODS })}
                 </span>
               </p>
+              {full && (
+                <p id={`${uid}-full`} role="status" className="text-small font-bold">
+                  {t("goodsFull")}
+                </p>
+              )}
               {picked.length > 0 && (
                 <ul className="flex flex-col gap-2" aria-label={t("goodsPicked")}>
-                  {picked.map((good) => {
+                  {shownPicked.map((good) => {
                     const custom = customOpen.has(good.id);
                     const wrong = custom && badGood(good);
                     return (
@@ -592,6 +619,7 @@ export function MarketHandSheet({
                             aria-invalid={wrong || undefined}
                             value={draft.goodPrices[good.id] ?? ""}
                             onChange={(event) => setDraft(setCustomPrice(draft, good, event.target.value))}
+                            onBlur={() => settleCustom(good)}
                             className={cn(PRICE_INPUT, "w-24")}
                           />
                         )}
@@ -608,7 +636,7 @@ export function MarketHandSheet({
                           size="sm"
                           aria-expanded={custom}
                           onClick={() => toggleCustom(good)}
-                          className="min-h-11 w-full justify-start"
+                          className="min-h-11! w-full justify-start"
                         >
                           {custom ? t("usualPrice") : t("differentPrice")}
                         </Button>
@@ -616,6 +644,19 @@ export function MarketHandSheet({
                     );
                   })}
                 </ul>
+              )}
+              {picked.length > PICKED_VISIBLE && (
+                <div>
+                  <Button
+                    variant="quiet"
+                    size="sm"
+                    aria-expanded={allPicked}
+                    className="min-h-11!"
+                    onClick={() => setAllPicked(!allPicked)}
+                  >
+                    {allPicked ? t("showFewerPicked") : t("showAllPicked", { count: picked.length })}
+                  </Button>
+                </div>
               )}
               <TextInput
                 type="search"
@@ -645,7 +686,7 @@ export function MarketHandSheet({
                       <Button
                         variant="quiet"
                         size="sm"
-                        className="min-h-11"
+                        className="min-h-11!"
                         onClick={() => setShown(shown + PICKER_PAGE)}
                       >
                         {t("showMore")}

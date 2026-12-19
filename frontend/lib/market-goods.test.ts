@@ -65,6 +65,15 @@ describe("the Glenn's Goods picker", () => {
     expect(back.goodPrices.lamp).toBe("300");
   });
 
+  it("saves the fixed price when the different-price box is emptied", () => {
+    const emptied = setCustomPrice(toggleGood(DRAFT, LAMP), LAMP, "");
+    expect(emptied.goodPrices.lamp).toBe("");
+    const check = checkMarketDraft(emptied, CATALOG);
+    expect(check.ok && check.listing.shop).toEqual([{ id: "lamp", price: 300 }]);
+    const bare = checkMarketDraft(setCustomPrice(toggleGood(DRAFT, TAPE), TAPE, ""), CATALOG);
+    expect(bare.ok && bare.listing.shop).toEqual(["tape"]);
+  });
+
   it("loads an existing listing, opening the escape hatch only for custom prices", () => {
     const loaded = {
       ...DRAFT,

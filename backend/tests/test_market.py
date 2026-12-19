@@ -462,6 +462,13 @@ def test_the_catalog_lists_what_can_be_posted(anon, db, stocked):
         "furniture.cloud-sofa": 900,
         "clothing.straw-hat": 230,
     }
+    by_id = {item["id"]: item for item in catalog["shop"]}
+    assert by_id["furniture.star-lamp"]["shelf"] == {
+        "id": "glenn-furniture",
+        "name": "glenn-furniture",
+    }
+    assert by_id["furniture.star-lamp"]["perDay"] == 1
+    assert by_id["clothing.straw-hat"]["shelf"]["id"] == "glenn-hats"
     assert catalog["limits"] == {"crops": 60, "shop": 40, "hours": 24}
     assert catalog["servers"]["europe"] == {
         "utcOffset": 1,
@@ -469,6 +476,35 @@ def test_the_catalog_lists_what_can_be_posted(anon, db, stocked):
         "priceChangeHours": [12, 20],
         "wanted": [["wheat", "pumpkin"], ["wheat", "tomato"]],
     }
+
+
+def test_the_catalog_names_each_shelf_in_sentence_case_with_its_daily_count(anon, db):
+    shelf = section(
+        "glenn-living",
+        [row("furniture.star-lamp", 300, "Daily rotation, 3 a day")],
+    )
+    shelf["title"] = {"eng": "Glenn's Goods: Living Room & Decor Items"}
+    odd = section("glenn-plain", [row("clothing.straw-hat", 230, "Daily rotation")])
+    odd["title"] = {"eng": "Hats"}
+    import_data(
+        db,
+        {
+            **MARKET_DATA,
+            "datasets": {
+                **MARKET_DATA["datasets"],
+                "shops": {**MARKET_DATA["datasets"]["shops"], "sections": [shelf, odd]},
+            },
+        },
+    )
+    db.commit()
+    by_id = {item["id"]: item for item in anon.get(f"{BASE}/catalog").json()["shop"]}
+    assert by_id["furniture.star-lamp"]["shelf"] == {
+        "id": "glenn-living",
+        "name": "Living room and decor items",
+    }
+    assert by_id["furniture.star-lamp"]["perDay"] == 3
+    assert by_id["clothing.straw-hat"]["shelf"] == {"id": "glenn-plain", "name": "Hats"}
+    assert "perDay" not in by_id["clothing.straw-hat"]
 
 
 def test_the_shop_pool_follows_the_dataset(anon, db, stocked):

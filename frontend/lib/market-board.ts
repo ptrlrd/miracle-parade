@@ -384,7 +384,7 @@ export function checkMarketDraft(
     if (!good) continue;
     const typed = (draft.goodPrices[id] ?? "").trim();
     if (typed === "") {
-      shop.push(id);
+      shop.push(good.price ? { id, price: good.price } : id);
       continue;
     }
     const price = /^\d{1,7}$/.test(typed) ? Number(typed) : 0;

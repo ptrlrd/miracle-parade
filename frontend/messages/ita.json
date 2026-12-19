@@ -2877,7 +2877,6 @@
       "missing": "Aggiungi il prezzo di {crops}: ogni annuncio deve avere i prezzi del mercato di questa settimana.",
       "noCatalog": "Gli elenchi di colture e oggetti non sono raggiungibili in questo momento.",
       "goodsTitle": "Il Negozio di Glenn oggi",
-      "goodsHint": "Facoltativo: aggiungi gli oggetti del negozio per cui vale il viaggio. Il prezzo abituale è già inserito; cambialo se il tuo è diverso.",
       "goodPrice": "Prezzo di {name}",
       "goodsCount": "{count}/{max}",
       "goodsSearch": "Cerca oggetti del Negozio di Glenn",

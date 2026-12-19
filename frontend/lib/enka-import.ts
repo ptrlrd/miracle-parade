@@ -34,6 +34,7 @@ export interface ImportOutcome {
   filled: ImportField[];
   missing: ImportField[];
   overlap?: number;
+  lookUnread?: boolean;
   undo?: () => void;
 }
 
@@ -84,6 +85,7 @@ export function importOutcome(
     leftBy?: LeftBy;
     listing?: { name: string; server: GameServer | "" };
     overlap?: number;
+    lookUnread?: boolean;
     undo?: () => void;
   },
 ): ImportOutcome {
