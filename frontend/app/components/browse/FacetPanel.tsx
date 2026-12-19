@@ -161,8 +161,9 @@ export function FacetPanel({
   const grid = roomy
     ? "flex flex-col gap-5"
     : "grid grid-cols-1 gap-x-8 gap-y-2.5 xl:grid-cols-[fit-content(58%)_minmax(0,1fr)]";
-  const lead = config.facets.filter((facet) => config.primary.includes(facet.key));
-  const rest = config.facets.filter((facet) => !config.primary.includes(facet.key));
+  const panelFacets = config.facets.filter((facet) => !facet.bar);
+  const lead = panelFacets.filter((facet) => config.primary.includes(facet.key));
+  const rest = panelFacets.filter((facet) => !config.primary.includes(facet.key));
   const moreId = `${idPrefix}-more`;
 
   const facetGroup = (facet: BrowseConfig["facets"][number]) => {

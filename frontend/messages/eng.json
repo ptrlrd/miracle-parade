@@ -534,6 +534,27 @@
   "omnidexType": {
     "dish": "Dish"
   },
+  "omnidex": {
+    "categories": {
+      "fauna": "Fauna",
+      "plants": "Plants",
+      "food": "Food"
+    },
+    "tabs": {
+      "aquatic": "Aquatic Creatures",
+      "land": "Land Creatures",
+      "shore": "Shore-Dwellers",
+      "crops": "Crops",
+      "flowers": "Flowers",
+      "wild": "Wild Plants",
+      "forageables": "Forageables",
+      "dishes": "Dishes"
+    },
+    "links": {
+      "furniture": "Furniture",
+      "clothing": "Clothing"
+    }
+  },
   "season": {
     "spring": "Spring",
     "summer": "Summer",
@@ -912,6 +933,11 @@
     "searchLabel": "Filter by name",
     "clearSearch": "Clear search",
     "sortLabel": "Sort",
+    "categoryLabel": "Category",
+    "tabLabel": "Tab",
+    "allTab": "All",
+    "groupByTab": "Group by tab",
+    "entryNumber": "No. {number}",
     "viewLabel": "View",
     "viewGrid": "Grid",
     "viewList": "List",

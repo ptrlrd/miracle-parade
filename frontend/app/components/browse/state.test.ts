@@ -104,6 +104,7 @@ describe("browse URL state", () => {
       hour: null,
       sort: "name",
       view: "list",
+      grouped: false,
     });
     expect(serializeState(state, config)).toBe(
       "q=ko&type=fish&type=bug&season=winter&found=no&sort=name&view=list",

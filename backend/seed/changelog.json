@@ -6,6 +6,13 @@
       {
         "date": "2026-12-18",
         "title": {
+          "eng": "The Omnidex now follows the game's collection book: Fauna, Plants and Food with their tabs, in game order, numbered, with a grouped view"
+        },
+        "href": "/gallery"
+      },
+      {
+        "date": "2026-12-18",
+        "title": {
           "eng": "Characters with no saved look now wear the starter outfit instead of showing a bare body, and the outfit studio opens on it"
         },
         "href": "/tools/outfit-studio"

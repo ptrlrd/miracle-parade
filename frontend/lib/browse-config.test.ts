@@ -25,6 +25,7 @@ import {
   type BrowseContext,
   type DirectoryDef,
 } from "./browse-config";
+import { OMNIDEX_TABS } from "./omnidex-tabs";
 
 function critter(spawn: Partial<SpawnRule>[]): GalleryEntity {
   return {
@@ -351,7 +352,7 @@ describe("Omnidex list", () => {
   });
 
   it("returns every dish from the Dish type, with or without a dish type row", () => {
-    const state = { ...defaultState(config), facets: { type: ["dish"] } };
+    const state = { ...defaultState(config), facets: { type: ["dishes"] } };
     const shown = applyState(items, state, config).items;
     expect(shown.map((item) => item.id).sort()).toEqual(dishes.map((dish) => dish.id).sort());
   });
@@ -359,13 +360,41 @@ describe("Omnidex list", () => {
   it("keeps dish types out of the Type options", () => {
     const type = config.facets.find((facet) => facet.key === "type");
     const values = type?.options.map((option) => option.value) ?? [];
-    expect(values).toContain("dish");
-    expect(values.sort()).toEqual(["bug", "critter", "crop", "dish", "fish", "forage"].sort());
+    expect(values).toContain("dishes");
+    expect(values).toEqual(OMNIDEX_TABS.filter((tab) => values.includes(tab)));
   });
 
   it("finds a dish by its dish type", () => {
     const state = { ...defaultState(config), q: "main dish" };
     expect(applyState(items, state, config).items.map((item) => item.slug)).toContain("seared-sunfish");
+  });
+
+  it("starts in game order and leads with the default sort", () => {
+    expect(config.sorts[0]).toMatchObject({ key: "game", field: "game", dir: "asc" });
+    const order = applyState(items, defaultState(config), config).items;
+    const tabs = order.map((item) => item.facets.type[0]);
+    const seen = [...new Set(tabs)];
+    expect(tabs).toEqual([...tabs].sort((a, b) => seen.indexOf(a) - seen.indexOf(b)));
+    expect(seen.indexOf("aquatic")).toBeLessThan(seen.indexOf("land"));
+    expect(seen.indexOf("land")).toBeLessThan(seen.indexOf("shore"));
+    expect(seen.at(-1)).toBe("dishes");
+  });
+
+  it("puts every entry in exactly one tab and one category", () => {
+    for (const item of items) {
+      expect(item.facets.type).toHaveLength(1);
+      expect(item.facets.cat).toHaveLength(1);
+    }
+    const counts = applyState(items, defaultState(config), config).counts;
+    expect(Object.values(counts.type).reduce((a, b) => a + b, 0)).toBe(items.length);
+    expect(Object.values(counts.cat).reduce((a, b) => a + b, 0)).toBe(items.length);
+  });
+
+  it("numbers cards and carries the bar", () => {
+    expect(config.numbered).toBe(true);
+    expect(config.bar?.categories.map((category) => category.value)).toEqual(["fauna", "plants", "food"]);
+    expect(config.bar?.links.map((link) => link.href)).toEqual(["/furniture", "/clothing"]);
+    expect(config.facets.filter((facet) => facet.bar).map((facet) => facet.key)).toEqual(["cat", "type"]);
   });
 
   it("recognizes cooking recipes only", () => {

@@ -1,0 +1,71 @@
+import { localize } from "@/lib/localize";
+import type { OmnidexEntity } from "@/types/game-data";
+
+export const OMNIDEX_CATEGORIES = [
+  { key: "fauna", tabs: ["aquatic", "land", "shore"] },
+  { key: "plants", tabs: ["crops", "flowers", "wild", "forageables"] },
+  { key: "food", tabs: ["dishes"] },
+] as const;
+
+export type OmnidexCategory = (typeof OMNIDEX_CATEGORIES)[number]["key"];
+export type OmnidexTab = (typeof OMNIDEX_CATEGORIES)[number]["tabs"][number];
+
+export const OMNIDEX_TABS: readonly OmnidexTab[] = OMNIDEX_CATEGORIES.flatMap((category) => category.tabs);
+
+export const OMNIDEX_LINKS = [
+  { key: "furniture", href: "/furniture" },
+  { key: "clothing", href: "/clothing" },
+] as const;
+
+const TAB_SPAN = 100000;
+const UNNUMBERED = TAB_SPAN - 1;
+const TYPE_LABEL = "Type";
+const FLOWER_TYPES = new Set(["flower"]);
+const WILD_TYPES = new Set(["tree", "shrub"]);
+
+const TYPE_TABS: Readonly<Record<string, OmnidexTab>> = {
+  fish: "aquatic",
+  bug: "land",
+  critter: "shore",
+  crop: "crops",
+  forage: "forageables",
+  dish: "dishes",
+};
+
+export function omnidexTabForType(type: string): string {
+  return TYPE_TABS[type] ?? type;
+}
+
+export function omnidexCategoryOf(tab: string): OmnidexCategory | null {
+  return OMNIDEX_CATEGORIES.find((category) => (category.tabs as readonly string[]).includes(tab))?.key ?? null;
+}
+
+function typeText(e: OmnidexEntity): string {
+  const row = e.extra?.find((detail) => detail.label.eng === TYPE_LABEL);
+  return ((row && localize(row.value, "eng")) || "").trim().toLowerCase();
+}
+
+export function omnidexTab(e: OmnidexEntity): OmnidexTab {
+  switch (e.kind) {
+    case "critter":
+      return e.category === "fish" ? "aquatic" : e.category === "bug" ? "land" : "shore";
+    case "crop":
+      return "crops";
+    case "recipe":
+      return "dishes";
+    case "forage": {
+      const type = typeText(e);
+      if (FLOWER_TYPES.has(type)) return "flowers";
+      if (WILD_TYPES.has(type)) return "wild";
+      return "forageables";
+    }
+  }
+}
+
+export function omnidexNumber(catalogNo: number | null | undefined): number | null {
+  return typeof catalogNo === "number" && Number.isFinite(catalogNo) && catalogNo > 0 ? catalogNo : null;
+}
+
+export function omnidexOrder(tab: OmnidexTab, catalogNo: number | null | undefined): number {
+  return OMNIDEX_TABS.indexOf(tab) * TAB_SPAN + Math.min(omnidexNumber(catalogNo) ?? UNNUMBERED, UNNUMBERED);
+}

@@ -34,22 +34,27 @@ import { createSearchReporter } from "./search-report";
 import { countSearch } from "@/lib/pulse";
 import { canShowMore, listPhase, listView, nextShownCount, needsFullList } from "./browse-view";
 import { BrowseGrid, BrowseTable } from "./BrowseResults";
+import { groupByTab } from "./browse-groups";
 import { FacetPanel } from "./FacetPanel";
+import { OmnidexBar } from "./OmnidexBar";
 import { HoverPreview, LinkPreviewContext, useHoverPreview } from "./HoverPreview";
 import { CloseIcon, FilterIcon, SearchIcon } from "./icons";
 import { openSearch } from "@/app/components/search/events";
 import { StarseaLine } from "./StarseaLine";
 import { ViewToggle } from "./ViewToggle";
 import {
-  activeFilterCount,
+  barSelection,
   clearFacet,
   clearFilters,
   CHUNK,
-  hasFilters,
+  panelFilterCount,
   nextSortForField,
   HOUR_NOW,
   parseState,
+  pickCategory,
+  pickTab,
   serializeState,
+  setGrouped,
   setHour,
   setView,
   toggleFacet,
@@ -227,8 +232,8 @@ function BrowseView({
       Boolean(config.hourFilter) ||
       tracking);
   const empty = matches === 0;
-  const filterCount = activeFilterCount(state);
-  const filtered = hasFilters(state);
+  const filterCount = panelFilterCount(state, config);
+  const filtered = state.q.trim() !== "" || filterCount > 0;
   const narrowed = matches !== total;
   const plain = (chunks: ReactNode) => chunks;
   const countText = narrowed
@@ -251,6 +256,12 @@ function BrowseView({
   const onHour = (hour: HourFilter) => commit(setHour(state, hour));
   const onClearFacet = (facet: string) => commit(clearFacet(state, facet));
   const onClearAll = () => commit(clearFilters(state));
+  const bar = config.bar;
+  const selection = barSelection(state, config);
+  const groups = useMemo(
+    () => (bar && state.grouped && state.view === "grid" ? groupByTab(visible, config, counts) : null),
+    [bar, state.grouped, state.view, visible, config, counts],
+  );
   const onSortField = (field: string) => {
     const next = nextSortForField(config, state.sort, field);
     if (next) commit({ ...state, sort: next });
@@ -383,6 +394,23 @@ function BrowseView({
         </div>
         )}
 
+        {bar && !compact && (
+          <div onFocusCapture={intent} onPointerDownCapture={intent} className="min-w-0">
+            <OmnidexBar
+              config={config}
+              bar={bar}
+              category={selection.category}
+              tab={selection.tab}
+              counts={counts}
+              grouped={state.grouped}
+              canGroup={state.view === "grid"}
+              onCategory={(category) => commit(pickCategory(state, config, category))}
+              onTab={(tab) => commit(pickTab(state, config, tab))}
+              onGrouped={(grouped) => commit(setGrouped(state, grouped))}
+            />
+          </div>
+        )}
+
         {canFilter && (
           <section
             aria-label={bs("filtersTitle")}
@@ -407,7 +435,7 @@ function BrowseView({
                 />
               </li>
             )}
-            {config.facets.flatMap((facet) =>
+            {config.facets.filter((facet) => !facet.bar).flatMap((facet) =>
               (state.facets[facet.key] ?? []).map((value) => (
                 <li key={`${facet.key}:${value}`} className="lg:hidden">
                   <ActiveChip
@@ -493,6 +521,16 @@ function BrowseView({
                 />
               ) : config.layout === "line" ? (
                 <StarseaLine items={visible} config={config} handlersFor={handlersFor} />
+              ) : groups ? (
+                groups.map((group) => (
+                  <section key={group.tab} aria-labelledby={`${uid}-group-${group.tab}`} className="flex flex-col gap-2.5">
+                    <h2 id={`${uid}-group-${group.tab}`} className="flex items-baseline gap-2 text-subhead">
+                      {group.label}
+                      <span className="text-small font-bold text-muted tabular-nums">{group.count}</span>
+                    </h2>
+                    <BrowseGrid items={group.items} config={config} handlersFor={handlersFor} />
+                  </section>
+                ))
               ) : (
                 <BrowseGrid items={visible} config={config} handlersFor={handlersFor} />
               )}

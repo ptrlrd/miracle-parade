@@ -11,6 +11,7 @@ import {
 } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
+import { omnidexNumber } from "@/lib/omnidex-tabs";
 import { applies, BrowseValueView } from "./BrowseValueView";
 import type { PreviewHandlers } from "./HoverPreview";
 import { SortArrow } from "./icons";
@@ -116,7 +117,9 @@ export function EntityTile({
   handlers: PreviewHandlers;
   labels?: ReadonlySet<string>;
 }) {
+  const bs = useTranslations("browse");
   const { label, rest } = splitName(item.name, labels);
+  const entryNumber = config.numbered ? omnidexNumber(item.catalogNo) : null;
   const icon = (
     <IconTile
       entity={item.art}
@@ -129,6 +132,11 @@ export function EntityTile({
     <div className="tile tile-lift relative flex h-full min-w-0 flex-col p-2 sm:p-2.5">
       {icon}
       <div className="flex flex-1 flex-col gap-0.5 px-1 pt-2 pb-0.5">
+        {entryNumber !== null && (
+          <span className="text-micro font-bold text-muted tabular-nums">
+            {bs("entryNumber", { number: entryNumber })}
+          </span>
+        )}
         {label && (
           <span aria-hidden className="text-micro font-extrabold text-section-text">
             {label}

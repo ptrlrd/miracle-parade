@@ -7,6 +7,7 @@ import {
 } from "@/lib/data-tables";
 import { DataSectionTable } from "@/app/components/data/DataSectionTable";
 import { DataParts, isOneRow, OneRowFacts, type DataPartContext } from "@/app/components/entity/data-sections";
+import { omnidexTabForType } from "@/lib/omnidex-tabs";
 import { rowRefs, shownTable } from "@/lib/data-view";
 import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
@@ -1856,7 +1857,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
                   {group.entities.length > LIVING_PREVIEW && (
                     <p className="mt-2.5">
                       <Link
-                        href={`/gallery?planet=${encodeURIComponent(entity.id)}&type=${group.key}`}
+                        href={`/gallery?planet=${encodeURIComponent(entity.id)}&type=${omnidexTabForType(group.key)}`}
                         className="link inline-flex min-h-11 items-center font-extrabold"
                       >
                         {t("detail.seeAllLiving", { count: group.entities.length, group: group.key, place: name })}

@@ -68,6 +68,25 @@ export interface BrowseFacet {
   key: string;
   label: string;
   options: BrowseOption[];
+  bar?: boolean;
+}
+
+export interface BrowseBarCategory {
+  value: string;
+  label: string;
+  tabs: string[];
+}
+
+export interface BrowseBarLink {
+  label: string;
+  href: string;
+}
+
+export interface BrowseBar {
+  categoryFacet: string;
+  tabFacet: string;
+  categories: BrowseBarCategory[];
+  links: BrowseBarLink[];
 }
 
 export interface BrowseSort {
@@ -107,6 +126,8 @@ export interface BrowseConfig {
   columns: BrowseColumn[];
   stops?: string[];
   hourFilter?: boolean;
+  bar?: BrowseBar;
+  numbered?: boolean;
 }
 
 export interface BrowseData {
@@ -135,4 +156,5 @@ export interface BrowseState {
   hour: HourFilter;
   sort: string;
   view: BrowseViewMode;
+  grouped: boolean;
 }
