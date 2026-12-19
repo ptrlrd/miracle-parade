@@ -54,7 +54,7 @@ const run = (state: StudioState, ...events: StudioEvent[]) =>
 const fresh = () => createStudioState(manifest, null, null);
 
 describe("the starting look", () => {
-  it("opens on the featured set when nothing is saved", () => {
+  it("opens on the featured set when nothing is saved and no starter pieces exist", () => {
     const state = fresh();
     expect(state.look).toEqual({ pieces: { dress: 30, hat: 60 } });
     expect(state.source).toEqual({ kind: "set", slug: "gown" });

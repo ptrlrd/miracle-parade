@@ -9,6 +9,7 @@ import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { search, searchData, type DataHit } from "@/lib/api";
 import { KIND_SEGMENT, kindHref } from "@/lib/entity-links";
+import { itemNumber } from "@/lib/search-index";
 import { sitePages } from "@/lib/site-pages";
 import { searchSitePages, type SitePage } from "@/lib/site-search";
 
@@ -162,6 +163,13 @@ async function Results({ searchParams }: Props) {
                   <IconTile entity={result.art} size="md" label={result.name} />
                   <span className="min-w-0 flex-1">
                     <span className="block leading-tight font-extrabold break-words">{result.name}</span>
+                    {result.matchedBy && (
+                      <span className="block text-fine font-bold tabular-nums text-muted">
+                        {result.matchedBy === "id"
+                          ? t("shell.searchMatchId", { value: itemNumber(result.id) ?? "" })
+                          : t("shell.searchMatchNo", { value: result.catalogNo })}
+                      </span>
+                    )}
                     {result.description && (
                       <span className="mt-0.5 line-clamp-2 text-fine text-muted">{result.description}</span>
                     )}

@@ -7,6 +7,7 @@ import {
 } from "@/lib/data-tables";
 import { DataSectionTable } from "@/app/components/data/DataSectionTable";
 import { DataParts, isOneRow, OneRowFacts, type DataPartContext } from "@/app/components/entity/data-sections";
+import { omnidexTabForType } from "@/lib/omnidex-tabs";
 import { rowRefs, shownTable } from "@/lib/data-view";
 import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
@@ -39,7 +40,8 @@ const COOKING_TABLE = "cooking";
 import { inEnglish, localize } from "@/lib/localize";
 import { parseStarPrices, STAR_PRICES } from "@/lib/profit";
 import { DOUGH_ICON } from "@/lib/site";
-import { buyTotal, setPage } from "@/lib/sets";
+import { setPage, setTotals } from "@/lib/sets";
+import { listingsFromMentions, type ShopListing } from "@/lib/shop-listing";
 import { clothingNumber, studioHref } from "@/lib/character";
 import { withSetIcon } from "@/lib/set-art";
 import { shelfTitle, shopShelves } from "@/lib/shop-stock";
@@ -85,6 +87,7 @@ import { isDish, shopOffer } from "./metadata";
 import { DishIngredients, DishLinks } from "./dish";
 import { dishSentences } from "./dish-data";
 import { detailStrings } from "./strings";
+import { EntityNumbers } from "./EntityNumbers";
 import { SharePage } from "@/app/components/share/SharePage";
 
 interface Materials {
@@ -550,6 +553,23 @@ export async function EntityView({ entity }: { entity: Entity }) {
       currency: offer.currency,
     });
   };
+  const listings = listingsFromMentions(entity.id, ownMentions, locale as Locale);
+  const listingLine = (listing: ShopListing): ReactNode => {
+    const page = allShops.find((shop) => shop.stock && listing.sectionId.startsWith(shop.stock.prefix)) ?? null;
+    return (
+      <span key={`${listing.shop}-${listing.currencyKey}`} className="block">
+        {t.rich("detail.shopListingLinked", {
+          shop: () => (page ? <EntityLink entity={page} /> : listing.shop),
+          price: format.number(listing.price),
+          currency: listing.currency,
+        })}
+        {listing.temporary ? ` ${t("detail.shopListingLimited")}` : ""}
+      </span>
+    );
+  };
+  const listingValue = (): ReactNode => listings.map(listingLine);
+  const listingRow = (): { label: string; value: ReactNode }[] =>
+    listings.length > 0 ? [{ label: s.buyPrice, value: listingValue() }] : [];
   const sellsLines = new Set<string>();
   const sells = (price: number): string => {
     const line = t("detail.lead.sells", { price: format.number(price), currency: dough });
@@ -920,9 +940,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
           rows: [
             { label: s.type, value: <TypeWord entity={entity} /> },
             { label: s.sellPrice, value: <SellPrice field={entity.sellPrice} /> },
-            ...(entity.shopPrice === undefined
-              ? []
-              : [{ label: s.buyPrice, value: <Dough amount={format.number(entity.shopPrice)} /> }]),
+            ...listingRow(),
             ...inherited,
           ],
         },
@@ -1019,10 +1037,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
           title: s.details,
           rows: [
             { label: s.category, value: category },
-            ...(offer ? [{ label: t("itemFinder.types.shop"), value: offerValue(offer) }] : []),
-            ...(entity.buyPrice.value !== null && !offer
-              ? [{ label: s.buyPrice, value: <Price field={entity.buyPrice} /> }]
-              : []),
+            ...listingRow(),
             { label: s.sellPrice, value: <SellPrice field={entity.sellPrice} /> },
             ...added,
           ],
@@ -1392,7 +1407,8 @@ export async function EntityView({ entity }: { entity: Entity }) {
     case "furniture-set":
     case "outfit-set": {
       const pieces = await resolveRefs(entity.pieces);
-      const offers = await Promise.all(pieces.map(async (piece) => offerOf(await getDataMentions(piece.id))));
+      const pieceMentions = await Promise.all(pieces.map((piece) => getDataMentions(piece.id)));
+      const offers = pieceMentions.map((mentions) => offerOf(mentions));
       const first = offers[0];
       const oneShop =
         first?.page && first.price !== null && offers.every(
@@ -1400,8 +1416,25 @@ export async function EntityView({ entity }: { entity: Entity }) {
         )
           ? first
           : null;
-      const shopTotal = oneShop ? offers.reduce((sum, offer) => sum + (offer?.price ?? 0), 0) : null;
-      const total = entity.kind === "furniture-set" ? buyTotal(pieces) : null;
+      const { totals, unsold } = setTotals(
+        pieces.map((piece, index) => listingsFromMentions(piece.id, pieceMentions[index], locale as Locale)),
+      );
+      const totalRows = totals.map((entry) => ({
+        label: s.totalPrice,
+        value:
+          entry.covered === pieces.length
+            ? `${format.number(entry.total)} ${entry.currency}`
+            : [
+                t("detail.setPartialTotal", {
+                  price: format.number(entry.total),
+                  currency: entry.currency,
+                  covered: entry.covered,
+                }),
+                unsold > 0 ? t("detail.setUnsold", { count: unsold }) : "",
+              ]
+                .filter(Boolean)
+                .join("; "),
+      }));
       const collage = pieces.filter((piece) => piece.icon).slice(0, 4);
       if (collage.length > 0) infoArt = <SetCollage pieces={collage} label={name} />;
       lead.push(t.rich(`detail.lead.${entity.kind}`, { ...rich, name, count: pieces.length }));
@@ -1410,11 +1443,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
           title: s.details,
           rows: [
             ...(oneShop?.page ? [{ label: t("itemFinder.types.shop"), value: <EntityLink entity={oneShop.page} /> }] : []),
-            ...(oneShop && shopTotal !== null
-              ? [{ label: s.totalPrice, value: `${format.number(shopTotal)} ${oneShop.currency}` }]
-              : total !== null
-                ? [{ label: s.totalPrice, value: <Dough amount={format.number(total)} /> }]
-                : []),
+            ...totalRows,
             ...(pieces.length > 0
               ? [
                   {
@@ -1473,7 +1502,6 @@ export async function EntityView({ entity }: { entity: Entity }) {
       chips.push(<Tag key="category">{category}</Tag>);
       const offer = shopOffer(ownMentions, locale as Locale);
       const furnitureOffer = offerOf(ownMentions);
-      const buyPrice = entity.buyPrice?.value ?? offer?.price ?? null;
       const obtained = (entity.extra ?? []).find((row) => SOURCE_ROWS.has(row.label.eng ?? ""));
       lead.push(t.rich("detail.lead.furniture", { ...rich, name, category: category.toLowerCase() }));
       if (offer && offer.price !== null) leadColumns[SHOP_TABLE] = new Set(["price", "currency"]);
@@ -1498,14 +1526,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
                   <UnknownSlip />
                 ),
             },
-            ...(buyPrice !== null
-              ? [
-                  {
-                    label: s.buyPrice,
-                    value: offer?.currency ? `${format.number(buyPrice)} ${offer.currency}` : format.number(buyPrice),
-                  },
-                ]
-              : []),
+            ...listingRow(),
             {
               label: s.size,
               value: <Value field={entity.size}>{(value) => `${value.w} × ${value.h} ${s.tiles}`}</Value>,
@@ -1531,9 +1552,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
               label: s.size,
               value: <Value field={entity.size}>{(value) => `${value.w} × ${value.h} ${s.tiles}`}</Value>,
             },
-            ...(entity.buyPrice && entity.buyPrice.value !== null
-              ? [{ label: s.buyPrice, value: <Price field={entity.buyPrice} /> }]
-              : []),
+            ...listingRow(),
             { label: s.sellPrice, value: <SellPrice field={entity.sellPrice} /> },
             ...added,
           ],
@@ -1855,7 +1874,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
                   {group.entities.length > LIVING_PREVIEW && (
                     <p className="mt-2.5">
                       <Link
-                        href={`/gallery?planet=${encodeURIComponent(entity.id)}&type=${group.key}`}
+                        href={`/gallery?planet=${encodeURIComponent(entity.id)}&type=${omnidexTabForType(group.key)}`}
                         className="link inline-flex min-h-11 items-center font-extrabold"
                       >
                         {t("detail.seeAllLiving", { count: group.entities.length, group: group.key, place: name })}
@@ -2157,6 +2176,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
               )}
               <SharePage title={name} />
             </div>
+            <EntityNumbers entity={entity} />
             {entity.kind === "critter" && <BiggestCatch creature={entity.id} />}
             {leadBlock && <div className="mt-4">{leadBlock}</div>}
           </header>

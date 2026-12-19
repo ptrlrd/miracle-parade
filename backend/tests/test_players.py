@@ -8,7 +8,7 @@ from app.services.importer import import_data
 from tests.test_market import grown
 
 URL = "/api/editor/players/discord/{id}"
-NO_FRIENDS = {"hasCreatorProfile": False, "friends": [], "shape": "wide"}
+NO_FRIENDS = {"hasCreatorProfile": False, "friends": [], "shape": "wide", "theme": "classic"}
 PLAYER = {
     "name": "Mochi",
     "uid": "600123456",

@@ -33,6 +33,7 @@ export const SOCIAL_LINKS = [
 export const SEASON_GUIDE: string | null = "season-of-snowfall";
 export const TABLE_GUIDES: Record<string, string> = {
   "season-of-snowfall": "season-of-snowfall",
+  vignettes: "vignettes",
 };
 export const DISCORD_URL = "https://discord.gg/gEMDpw6hFD";
 export const MOBAI_ICON_URL =

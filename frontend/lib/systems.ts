@@ -47,7 +47,7 @@ export const SYSTEMS = [
     tone: "gallery",
     tables: ["farming", "crop-grades", "growth-stages", "drops"],
     guides: ["farming"],
-    tools: ["/tools/profit-calculator"],
+    tools: ["/greennote", "/tools/profit-calculator"],
     sections: ["/gallery", "/items"],
   },
   {
@@ -103,7 +103,7 @@ export const SYSTEMS = [
     tone: "furniture",
     tables: ["upgrades", "home-rating", "vignettes", "furniture-dyeing"],
     guides: ["house-upgrades", "home-rating", "vignettes", "how-to-unlock-terraforming"],
-    tools: ["/tools/house-planner", "/minicorner"],
+    tools: ["/tools/house-planner", "/minicorner", "/vignettes"],
     sections: ["/furniture", "/furniture-sets"],
   },
   {

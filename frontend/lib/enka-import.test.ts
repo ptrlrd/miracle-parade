@@ -1,0 +1,326 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { readManifest, resolveOutfit, type CharacterManifest, type Look } from "./character";
+import {
+  cleanUid,
+  foundFields,
+  friendsFromPreview,
+  importOutcome,
+  importProblem,
+  lookFromPreview,
+  marketFromPreview,
+  planetFromPreview,
+  savedLookFromPreview,
+  playerFromPreview,
+  starCodeConflict,
+  UID_PATTERN,
+  previewIsEmpty,
+  type EnkaPreview,
+} from "./enka-import";
+import { hasCharacter } from "./passport-photo";
+import { EMPTY_DRAFT, type MarketCatalog } from "./market-board";
+
+function piece(slot: string) {
+  return { file: `p/${slot}.glb`, name: { eng: slot }, slot, hides: [], attach: null };
+}
+
+const manifest = readManifest({
+  body: { file: "body.glb" },
+  slots: [
+    { id: "hat", label: { eng: "Hat" } },
+    { id: "top", label: { eng: "Top" } },
+    { id: "bottom", label: { eng: "Bottom" } },
+    { id: "shoes", label: { eng: "Shoes" } },
+    { id: "socks", label: { eng: "Socks" } },
+  ],
+  pieces: {
+    "30": piece("hat"),
+    "41": piece("top"),
+    "60372": piece("top"),
+    "60386": piece("bottom"),
+    "60387": piece("shoes"),
+    "60388": piece("socks"),
+    "60536": piece("hat"),
+    "60381": piece("hat"),
+  },
+}) as CharacterManifest;
+
+function preview(change: Partial<EnkaPreview> = {}): EnkaPreview {
+  return {
+    uid: "700123456",
+    server: "asia",
+    name: "Pip Tester",
+    planet: "Test Planet",
+    neighbors: ["neighbor.501"],
+    look: { pieces: [30, 41, 999] },
+    market: {
+      open: true,
+      crops: [
+        { id: "tomato", price: 31 },
+        { id: "wheat", price: 9999 },
+        { id: "ghost", price: 5 },
+      ],
+      shop: [
+        { id: "furniture.1", price: 6 },
+        { id: "furniture.2", price: null },
+        { id: "furniture.3", price: 99_999_999 },
+        { id: "furniture.4", price: 3 },
+      ],
+    },
+    dropped: { pieces: 2, neighbors: 1, crops: 1, shop: 1 },
+    ...change,
+  };
+}
+
+const catalog: MarketCatalog = {
+  crops: [
+    { id: "tomato", name: "Tomato", min: 12, max: 48 },
+    { id: "wheat", name: "Wheat", min: 6, max: 24 },
+  ],
+  goods: [
+    { id: "furniture.1", name: "Lamp", kind: "furniture", shelf: "Daily", price: 100 },
+    { id: "furniture.2", name: "Sofa", kind: "furniture", shelf: "Daily", price: 200 },
+    { id: "furniture.3", name: "Rug", kind: "furniture", shelf: "Daily" },
+  ],
+  periods: [],
+};
+
+describe("playerFromPreview", () => {
+  const draft = { name: "Old", uid: "", server: "", starCode: "", neighbor: "" };
+
+  it("fills the draft from the profile", () => {
+    expect(playerFromPreview(draft, preview())).toEqual({
+      name: "Pip Tester",
+      uid: "700123456",
+      server: "asia",
+      starCode: "",
+      neighbor: "neighbor.501",
+    });
+  });
+
+  it("keeps what is typed when the profile has nothing to add", () => {
+    const typed = { name: "Mine", uid: "111111", server: "europe", starCode: "", neighbor: "neighbor.9" };
+    const result = playerFromPreview(typed, preview({ name: "", server: null, neighbors: [] }));
+    expect(result).toEqual({ ...typed, uid: "700123456" });
+  });
+
+  it("ignores a server the site does not know", () => {
+    expect(playerFromPreview(draft, preview({ server: "mars" })).server).toBe("");
+  });
+
+  it("keeps a typed Star Code as it is when the profile is on another server", () => {
+    const typed = { ...draft, server: "america", starCode: "USA-AB12CD34" };
+    const result = playerFromPreview(typed, preview({ server: "asia" }));
+    expect(result.starCode).toBe("USA-AB12CD34");
+    expect(result.server).toBe("asia");
+    expect(starCodeConflict(result.starCode, result.server)).toBe("asia");
+  });
+
+  it("cuts a long name to the passport limit", () => {
+    expect(playerFromPreview(draft, preview({ name: "x".repeat(60) })).name).toHaveLength(24);
+  });
+});
+
+describe("planetFromPreview", () => {
+  it("keeps the current name when the profile has none", () => {
+    expect(planetFromPreview(preview({ planet: "" }), "Mine", 40)).toBe("Mine");
+    expect(planetFromPreview(preview({ planet: "y".repeat(80) }), "Mine", 40)).toHaveLength(40);
+  });
+});
+
+describe("starCodeConflict", () => {
+  it("names the imported server only when the code belongs to another one", () => {
+    expect(starCodeConflict("USA-AB12CD34", "asia")).toBe("asia");
+    expect(starCodeConflict("ASIA-AB12CD34", "asia")).toBeNull();
+    expect(starCodeConflict("", "asia")).toBeNull();
+    expect(starCodeConflict("OLD-PLANET", "asia")).toBeNull();
+    expect(starCodeConflict("USA-AB12CD34", null)).toBeNull();
+  });
+});
+
+describe("marketFromPreview star codes", () => {
+  it("does not re-prefix a typed code and reports the imported server", () => {
+    const start = { ...EMPTY_DRAFT, server: "america", starCode: "USA-AB12CD34" };
+    const found = marketFromPreview(start, preview({ server: "asia" }), catalog);
+    expect(found.draft.starCode).toBe("USA-AB12CD34");
+    expect(found.draft.server).toBe("asia");
+    expect(found.codeServer).toBe("asia");
+  });
+
+  it("reports nothing when the servers agree", () => {
+    const start = { ...EMPTY_DRAFT, server: "asia", starCode: "ASIA-AB12CD34" };
+    const found = marketFromPreview(start, preview({ server: "asia" }), catalog);
+    expect(found.draft.starCode).toBe("ASIA-AB12CD34");
+    expect(found.codeServer).toBeNull();
+  });
+});
+
+describe("marketFromPreview", () => {
+  it("fills crop prices and stall items the catalog knows and counts the rest", () => {
+    const { draft, left, leftBy, planet } = marketFromPreview(EMPTY_DRAFT, preview(), catalog);
+    expect(draft.prices).toEqual({ tomato: "31" });
+    expect(draft.goods).toEqual(["furniture.1", "furniture.2", "furniture.3"]);
+    expect(draft.goodPrices).toEqual({
+      "furniture.1": "6",
+      "furniture.2": "200",
+      "furniture.3": "",
+    });
+    expect(draft.name).toBe("Pip Tester");
+    expect(planet).toBe("Test Planet");
+    expect(draft.server).toBe("asia");
+    expect(left).toBe(2 + 1 + 1 + 1);
+    expect(leftBy).toEqual({ crops: 3, shop: 2 });
+  });
+
+  it("keeps what is already in the draft", () => {
+    const start = { ...EMPTY_DRAFT, name: "Mine", prices: { wheat: "10" }, goods: ["furniture.3"] };
+    const { draft } = marketFromPreview(start, preview({ name: "", server: null }), catalog);
+    expect(draft.name).toBe("Mine");
+    expect(draft.prices).toEqual({ wheat: "10", tomato: "31" });
+    expect(draft.goods).toEqual(["furniture.3", "furniture.1", "furniture.2"]);
+  });
+});
+
+describe("lookFromPreview", () => {
+  it("wears the pieces the studio has", () => {
+    const found = lookFromPreview(manifest, preview());
+    expect(found?.worn).toBeGreaterThanOrEqual(2);
+    expect(found?.left).toBe(1 + 2);
+    expect(found?.overlap).toBe(0);
+    expect(found?.look.pieces).toMatchObject({ hat: 30, top: 41 });
+  });
+
+  it("never leaves the body bare", () => {
+    const found = lookFromPreview(manifest, preview({ look: { pieces: [30] } }));
+    const worn = resolveOutfit(manifest, found!.look).worn.map((entry) => entry.piece.id);
+    expect(worn).toEqual(expect.arrayContaining([30, 60372, 60386, 60387, 60388]));
+  });
+
+  it("counts what the studio shows and reports pieces that share a slot", () => {
+    const found = lookFromPreview(manifest, preview({ look: { pieces: [30, 60536, 41] } }));
+    expect(found?.overlap).toBe(1);
+    const shown = Object.values(found!.look.pieces).filter((id) => manifest.pieces[String(id)]);
+    expect(found?.worn).toBe(shown.length);
+  });
+
+  it("answers nothing when no piece is known", () => {
+    expect(lookFromPreview(manifest, preview({ look: { pieces: [999] } }))).toBeNull();
+    expect(lookFromPreview(manifest, preview({ look: { pieces: [] } }))).toBeNull();
+  });
+});
+
+describe("previewIsEmpty", () => {
+  it("is true only when nothing came back", () => {
+    const nothing = preview({
+      server: null,
+      name: "",
+      planet: "",
+      neighbors: [],
+      look: { pieces: [] },
+      market: { open: false, crops: [], shop: [] },
+    });
+    expect(previewIsEmpty(nothing)).toBe(true);
+    expect(previewIsEmpty({ ...nothing, name: "Pip" })).toBe(false);
+  });
+});
+
+describe("importProblem", () => {
+  it("names each failure", () => {
+    expect(importProblem(404)).toBe("notFound");
+    expect(importProblem(504)).toBe("slow");
+    expect(importProblem(429)).toBe("limited");
+    expect(importProblem(503)).toBe("off");
+    expect(importProblem(422)).toBe("badUid");
+    expect(importProblem(502)).toBe("unavailable");
+    expect(importProblem(null)).toBe("unavailable");
+  });
+});
+
+describe("cleanUid", () => {
+  it("drops spaces and dashes and keeps every digit", () => {
+    expect(cleanUid(" 700 123-456 ")).toBe("700123456");
+    expect(cleanUid("7001234567890")).toBe("7001234567890");
+    expect(cleanUid("700\u2013123\u00a0456")).toBe("700123456");
+    expect(cleanUid("\uff17\uff10\uff10\uff11\uff12\uff13\uff14\uff15\uff16")).toBe("700123456");
+    expect(UID_PATTERN.test("\u06f7\u06f0\u06f0\u06f1\u06f2\u06f3")).toBe(false);
+  });
+});
+
+describe("importOutcome", () => {
+  it("says what was filled and what was not found", () => {
+    const sparse = preview({ name: "", neighbors: [], market: { open: false, crops: [], shop: [] } });
+    const outcome = importOutcome(sparse, ["name", "server", "neighbors", "prices"], { left: 0 });
+    expect(outcome.filled).toEqual(["server"]);
+    expect(outcome.missing).toEqual(["name", "neighbors", "prices"]);
+  });
+
+  it("finds every field on a full profile", () => {
+    expect(foundFields(preview())).toEqual(["name", "planet", "server", "neighbors", "prices", "look"]);
+  });
+});
+
+describe("friendsFromPreview", () => {
+  it("keeps the order and stops at the number a profile holds", () => {
+    const neighbors = ["neighbor.1010", "neighbor.1018", "neighbor.1017", "neighbor.5"];
+    expect(friendsFromPreview(preview({ neighbors }))).toEqual(neighbors.slice(0, 3));
+    expect(friendsFromPreview(preview({ neighbors: [] }))).toEqual([]);
+  });
+});
+
+interface SharedCase {
+  name: string;
+  ids: number[];
+  dropped: number;
+  current: Look | null;
+  expected: { look: Look; worn: number; left: number; overlap: number; replaced: boolean } | null;
+}
+
+const shared = JSON.parse(
+  readFileSync(new URL("../../backend/tests/fixtures/look_cases.json", import.meta.url), "utf8"),
+) as { manifest: unknown; cases: SharedCase[] };
+const sharedManifest = readManifest(shared.manifest) as CharacterManifest;
+
+describe("savedLookFromPreview", () => {
+  for (const each of shared.cases) {
+    it(`matches the shared case: ${each.name}`, () => {
+      const found = savedLookFromPreview(
+        sharedManifest,
+        preview({ look: { pieces: each.ids }, dropped: { pieces: each.dropped, neighbors: 0, crops: 0, shop: 0 } }),
+        each.current,
+      );
+      if (each.expected === null) {
+        expect(found).toBeNull();
+        return;
+      }
+      expect(found).toEqual(each.expected);
+    });
+  }
+
+  it("gives a saved look the passport card picks up and dresses the imported pieces", () => {
+    const found = savedLookFromPreview(sharedManifest, preview({ look: { pieces: [10, 20] } }), null);
+    expect(found).not.toBeNull();
+    const look = (found as NonNullable<typeof found>).look;
+    expect(hasCharacter(look)).toBe(true);
+    const worn = resolveOutfit(sharedManifest, look).worn.map((entry) => entry.piece.id);
+    expect(worn).toEqual(expect.arrayContaining([10, 20, 60386, 60387, 60388]));
+    expect(hasCharacter({ pieces: {} })).toBe(false);
+  });
+});
+
+describe("count wording", () => {
+  it("picks the singular by an exact match so no locale's plural rules are needed", () => {
+    const messages = JSON.parse(readFileSync(new URL("../messages/eng.json", import.meta.url), "utf8")) as {
+      uidImport: Record<string, unknown>;
+      studio: { uid: { worn: string } };
+    };
+    const counted = [
+      ...Object.values(messages.uidImport.left as Record<string, string>),
+      messages.uidImport.overlap as string,
+      messages.studio.uid.worn,
+    ];
+    for (const text of counted) {
+      expect(text).toContain("plural, =1 {");
+      expect(text).not.toContain("plural, one");
+    }
+  });
+});

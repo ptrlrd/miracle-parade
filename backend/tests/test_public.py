@@ -1072,3 +1072,54 @@ def test_search_index_version_changes_with_any_row(db, seeded):
     db.commit()
     changed = public_service._index_version(db)
     assert changed != first and changed[:2] == first[:2]
+
+
+def test_search_finds_entries_by_item_id_and_catalog_number(db, anon, seeded):
+    def furniture(key, slug, name, visibility="public"):
+        return {
+            "key": key,
+            "kind": "furniture",
+            "visibility": visibility,
+            "slug": slug,
+            "name": {"eng": name},
+            "description": {"eng": "A test piece."},
+            "game": {"category": "functional"},
+        }
+
+    import_data(
+        db,
+        {
+            "format": 1,
+            "entities": [
+                furniture("furniture.60377", "sun-lamp", "Sun Lamp"),
+                furniture("furniture.603770", "long-lamp", "Long Lamp"),
+                furniture("furniture.60399", "secret-lamp", "Secret Lamp", "held"),
+                furniture("furniture.8", "edition-lamp", "Lamp 60377 Edition"),
+            ],
+        },
+    )
+    db.commit()
+
+    def results(query):
+        groups = anon.get("/api/search", params={"q": query}).json()["groups"]
+        return [r for g in groups for r in g["results"]]
+
+    by_id = results("60377")
+    assert [r["slug"] for r in by_id] == ["sun-lamp", "edition-lamp", "long-lamp"]
+    assert [r.get("matchedBy") for r in by_id] == ["id", None, "id"]
+    assert results("60399") == []
+    assert [r["slug"] for r in results("0060377")] == ["sun-lamp", "long-lamp"]
+    prefix = results("6037")
+    assert prefix[0]["slug"] == "edition-lamp"
+    assert {r["slug"]: r.get("matchedBy") for r in prefix} == {
+        "edition-lamp": None,
+        "sun-lamp": "id",
+        "long-lamp": "id",
+    }
+    assert results("603771") == []
+
+    number = results("60377")[0]["catalogNo"]
+    by_number = results(f"#{number}")
+    assert by_number and all(r["catalogNo"] == number for r in by_number)
+    assert all(r["matchedBy"] == "catalog" for r in by_number)
+    assert "secret-lamp" not in [r["slug"] for r in results("#1")]

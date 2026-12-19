@@ -13,6 +13,7 @@ export interface DataItem {
   name: Localized;
   qty?: number;
   ref?: string;
+  itemId?: number;
 }
 
 export type DataCell = Localized | number | DataItem[] | string | null | undefined;

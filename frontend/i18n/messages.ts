@@ -37,3 +37,21 @@ export function messagesFor(locale: Locale): Promise<Messages> {
   }
   return catalog;
 }
+
+export function hasOwnValue(tree: MessageTree, path: string): boolean {
+  let node: string | MessageTree | undefined = tree;
+  for (const part of path.split(".")) {
+    if (typeof node !== "object" || node === null) return false;
+    node = node[part];
+  }
+  return typeof node === "string" && node !== "";
+}
+
+export async function hasOwnMessage(locale: Locale, path: string): Promise<boolean> {
+  if (locale === DEFAULT_LOCALE) return true;
+  try {
+    return hasOwnValue((await import(`@/messages/${locale}.json`)).default as MessageTree, path);
+  } catch {
+    return false;
+  }
+}

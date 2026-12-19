@@ -11,6 +11,7 @@ import {
 } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
+import { omnidexNumber } from "@/lib/omnidex-tabs";
 import { applies, BrowseValueView } from "./BrowseValueView";
 import type { PreviewHandlers } from "./HoverPreview";
 import { SortArrow } from "./icons";
@@ -116,7 +117,9 @@ export function EntityTile({
   handlers: PreviewHandlers;
   labels?: ReadonlySet<string>;
 }) {
+  const bs = useTranslations("browse");
   const { label, rest } = splitName(item.name, labels);
+  const entryNumber = config.numbered ? omnidexNumber(item.catalogNo) : null;
   const icon = (
     <IconTile
       entity={item.art}
@@ -129,6 +132,11 @@ export function EntityTile({
     <div className="tile tile-lift relative flex h-full min-w-0 flex-col p-2 sm:p-2.5">
       {icon}
       <div className="flex flex-1 flex-col gap-0.5 px-1 pt-2 pb-0.5">
+        {entryNumber !== null && (
+          <span className="text-micro font-bold text-muted tabular-nums">
+            {bs("entryNumber", { number: entryNumber })}
+          </span>
+        )}
         {label && (
           <span aria-hidden className="text-micro font-extrabold text-section-text">
             {label}
@@ -238,6 +246,11 @@ export function BrowseTable({
             <th scope="col" className="w-10 p-0!">
               <span className="sr-only">{bs("markColumn")}</span>
             </th>
+            {config.numbered && (
+              <th scope="col" className="w-12 py-0.5! whitespace-nowrap">
+                {bs("numberColumn")}
+              </th>
+            )}
             <th scope="col" aria-sort={ariaSort("name")} className="py-0.5! pl-1!">
               <SortHeader label={bs("nameColumn")} field="name" sort={sort} onSort={onSort} />
             </th>
@@ -277,6 +290,9 @@ export function BrowseTable({
                 <td className="p-0! align-top md:align-middle">
                   <FoundToggle id={item.id} kind={item.kind} name={item.name} />
                 </td>
+                {config.numbered && (
+                  <td className="text-fine text-muted tabular-nums">{omnidexNumber(item.catalogNo)}</td>
+                )}
                 <th scope="row" className="relative w-full max-w-0 py-1! pl-1! text-left font-semibold md:w-auto md:max-w-none">
                   <Link
                     href={item.href}

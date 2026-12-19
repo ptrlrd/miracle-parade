@@ -2877,7 +2877,6 @@
       "missing": "Gib den Preis für {crops} ein: Jeder Eintrag braucht die Marktpreise dieser Woche.",
       "noCatalog": "Die Listen der Feldfrüchte und Artikel sind gerade nicht erreichbar.",
       "goodsTitle": "Glenns Glänzende Güter heute",
-      "goodsHint": "Optional: Füge die Ladenartikel hinzu, für die sich die Reise lohnt. Der übliche Preis ist eingetragen; ändere ihn, wenn deiner abweicht.",
       "goodPrice": "Preis für {name}",
       "goodsCount": "{count}/{max}",
       "goodsSearch": "Artikel aus Glenns Glänzenden Gütern suchen",

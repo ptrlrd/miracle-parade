@@ -58,7 +58,7 @@ export function CopyText({
       title={bare ? label : undefined}
       className={cn(
         buttonClasses({ variant: "secondary", size: "sm" }),
-        bare ? "min-h-11 min-w-11 px-0 sm:min-h-9 sm:min-w-9" : "min-h-11 max-w-full sm:min-h-[31px]",
+        bare ? "min-h-11! min-w-11 px-0 sm:min-h-9! sm:min-w-9" : "min-h-11! max-w-full sm:min-h-[31px]!",
         className,
       )}
     >

@@ -25,6 +25,7 @@ import {
   shareMeta,
   twitterCard,
 } from "@/lib/seo";
+import { VIGNETTES_TABLE } from "@/lib/vignettes";
 import { buildTimeSlugs, PUBLIC_API_URL, TABLE_GUIDES } from "@/lib/site";
 import { systemsForTable } from "@/lib/systems";
 import { ENTITY_KINDS, type Entity } from "@/types/game-data";
@@ -150,6 +151,13 @@ export default async function DataTablePage({ params }: Props) {
             <p className="mt-2 text-small sm:text-base">
               <Link href={`/guides/${guide.slug}`} className="link font-extrabold">
                 {localize(guide.name, locale)}
+              </Link>
+            </p>
+          )}
+          {key === VIGNETTES_TABLE && (
+            <p className="mt-2 text-small sm:text-base">
+              <Link href="/vignettes" className="link font-extrabold">
+                {t("vignettes.pageLink")}
               </Link>
             </p>
           )}

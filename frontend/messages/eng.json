@@ -230,7 +230,16 @@
       "starCode": "Star Code",
       "starCodeHint": "Starts with USA, EUR, ASIA or THM, then 6 to 10 letters or digits, like USA-1234567908.",
       "save": "Save",
-      "saved": "Saved."
+      "saved": "Saved.",
+      "planetStaged": "Your planet name will be set to {name} when you save.",
+      "friendsFailed": "Your details were saved, but your best friends could not be saved yet. Add them below.",
+      "lookUpdate": "{count, plural, =1 {Update my outfit too (# piece worn)} other {Update my outfit too (# pieces worn)}}",
+      "lookStaged": "Your saved outfit will be set to what that player wears when you save.",
+      "lookCard": "Your passport card photo does not change by itself. Retake it after saving to show the new look.",
+      "lookSaved": "Your saved outfit is updated. Your passport card photo stays as it was until you retake it.",
+      "lookRetake": "Retake my card photo",
+      "lookReplaces": "Your saved outfit will be replaced when you save. Your skin, hair and eye colors stay. Untick to keep your current look.",
+      "lookKept": "Your current look stays as it is."
     },
     "askStats": {
       "title": "Ask the site: most asked",
@@ -534,6 +543,27 @@
   "omnidexType": {
     "dish": "Dish"
   },
+  "omnidex": {
+    "categories": {
+      "fauna": "Fauna",
+      "plants": "Plants",
+      "food": "Food"
+    },
+    "tabs": {
+      "aquatic": "Aquatic Creatures",
+      "land": "Land Creatures",
+      "shore": "Shore-Dwellers",
+      "crops": "Crops",
+      "flowers": "Flowers",
+      "wild": "Wild Plants",
+      "forageables": "Forageables",
+      "dishes": "Dishes"
+    },
+    "links": {
+      "furniture": "Furniture",
+      "clothing": "Clothing"
+    }
+  },
   "season": {
     "spring": "Spring",
     "summer": "Summer",
@@ -708,6 +738,8 @@
     "searchNoResults": "No matches for",
     "searchNoResultsHint": "Try a shorter word, or browse a category instead.",
     "searchMore": "Show {count} more",
+    "searchMatchId": "ID {value}",
+    "searchMatchNo": "No. {value}",
     "searchMatches": "{count, plural, one {# match} other {# matches}}",
     "searchError": "Search is unavailable right now. Please try again.",
     "searchLoading": "Searching",
@@ -910,6 +942,12 @@
     "searchLabel": "Filter by name",
     "clearSearch": "Clear search",
     "sortLabel": "Sort",
+    "categoryLabel": "Category",
+    "tabLabel": "Tab",
+    "allTab": "All",
+    "groupByTab": "Group by tab",
+    "entryNumber": "No. {number}",
+    "numberColumn": "No.",
     "viewLabel": "View",
     "viewGrid": "Grid",
     "viewList": "List",
@@ -960,7 +998,7 @@
       },
       "gallery": {
         "noun": "entries",
-        "intro": "Every fish, bug, animal, crop, forageable and cooked dish in the game, with the details for each.",
+        "intro": "Fauna, Plants and Food, laid out like the game's own book. Aquatic Creatures are fish, Land Creatures are bugs, and Shore-Dwellers are the crabs, shrimp, shellfish and other animals you catch along the water. Entries are numbered in game order.",
         "searchPlaceholder": "Search Omnidex"
       },
       "furniture": {
@@ -1076,11 +1114,17 @@
     "metaTitles": {
       "recipes": "All Recipes and Ingredients"
     },
+    "metaDescriptions": {
+      "gallery": "Every fish, bug, animal, crop, flower, forageable and cooked dish in Petit Planet, in the Omnidex's own game order, with seasons, locations and prices."
+    },
     "andMore": "and {count} more",
     "searchWiki": "Search the whole wiki for “{q}”",
     "spentAt": "Spent at: {place}"
   },
   "detail": {
+    "itemId": "ID {value}",
+    "collectionNo": "No. {value}",
+    "copyItemId": "Copy item ID {value}",
     "breadcrumb": "Breadcrumb",
     "details": "Details",
     "notes": "Notes",
@@ -1252,6 +1296,11 @@
     "everyPool": "Every pool in the data table",
     "forageKind": "Forage kind",
     "shopOffer": "<shop></shop>: {price} {currency}",
+    "setPartialTotal": "{price} {currency} for {covered, plural, one {# piece} other {# pieces}} sold in shops",
+    "setUnsold": "{count, plural, one {# piece is} other {# pieces are}} not sold in shops",
+    "shopListing": "{price} {currency} at {shop}",
+    "shopListingLinked": "{price} {currency} at <shop></shop>",
+    "shopListingLimited": "(limited-time offer)",
     "growsInto": "Grows into",
     "whereToSpend": "Where to spend it",
     "setSection": "{set} set",
@@ -1615,7 +1664,7 @@
     },
     "none": {
       "title": "Sharing",
-      "body": "We do not sell anything about you. Visitor statistics are processed by Google as described above, and only when analytics is on. Questions Trixie cannot answer from the site are sent to the outside AI provider as described in the Ask Trixie section. Nothing else is shared with anyone."
+      "body": "We do not sell anything about you. Visitor statistics are processed by Google as described above, and only when analytics is on. Questions Trixie cannot answer from the site are sent to the outside AI provider as described in the Ask Trixie section. If you use Import from UID, the UID you type is sent to an outside player lookup service to read that player's public in-game profile. Nothing else is shared with anyone."
     },
     "removal": {
       "title": "Removal",
@@ -1781,6 +1830,32 @@
     "iosShareOther": "Tap <b>Share</b> <icon></icon> in your browser's address bar or menu",
     "link": "Add to home screen"
   },
+  "vignettes": {
+    "title": "Vignettes",
+    "pageTitle": "Vignettes: every setup, what it needs and where it goes",
+    "lead": "Vignettes are small outdoor scenes from the Vignette app: pick a spot on your planet that fits the setup area, place the listed items and follow the placement rules. Each one pays Footprints and raises your Decorating Skill, and a few attract a new creature. Open a tile to see what it needs.",
+    "guideLink": "Read the Vignettes guide",
+    "dataLink": "See the data table",
+    "pageLink": "Open the Vignette grid",
+    "unavailable": "The Vignette list is not available right now. Try again in a moment.",
+    "skillTitle": "Decorating Skill levels",
+    "level": "Level {level}",
+    "blueprints": "Blueprints",
+    "stars": "{count, plural, one {# star} other {# stars}}",
+    "starsShort": "{count, plural, one {# star} other {# stars}}",
+    "allStars": "All",
+    "filterStars": "Show by star rating",
+    "number": "No. {number}",
+    "special": "Special",
+    "close": "Close",
+    "size": "Setup area",
+    "items": "Items",
+    "needs": "Also needs",
+    "rules": "Placement",
+    "neighbor": "Neighbor",
+    "attracts": "Attracts",
+    "reward": "Reward"
+  },
   "daily": {
     "pageTitle": "Daily tracker",
     "title": "Daily tracker",
@@ -1876,6 +1951,10 @@
         "title": "Game systems",
         "body": "Each part of the game with its guides, tools and tables."
       },
+      "greennote": {
+        "title": "GreenNote",
+        "body": "Farming Skill levels, crop grades, fertilizers, flowers and selling in one place."
+      },
       "codes": {
         "title": "Redeem codes",
         "body": "One-tap links to the official redeem page."
@@ -1948,6 +2027,10 @@
       "arbor": {
         "title": "Luca Arbor planner",
         "body": "How much Luca to your next unlock, and every level on the way."
+      },
+      "vignettes": {
+        "title": "Vignettes",
+        "body": "Every Vignette setup in a grid: what it needs, the placement rule and the reward, plus the Decorating Skill levels."
       },
       "recipeFinder": {
         "title": "Recipe finder",
@@ -2073,6 +2156,87 @@
         "blurb": "Quests, daily tasks, achievements, titles, ranks and reactions.",
         "body": "Quests are called Memos, and they run through each neighbor's story and the planet's story. Daily Footprints in the Footprints Journal hand out one set of four tasks a day, and a game day runs from 06:00 to 05:59. Achievements, titles, skill ranks and Reactions are the longer goals, each listed with how it is earned."
       }
+    }
+  },
+  "greennote": {
+    "title": "GreenNote",
+    "pageTitle": "GreenNote: Farming Skill levels, crop grades, fertilizers and flowers",
+    "description": "Everything about farming in one place: every Farming Skill level and its rewards, what raises crop quality, growth stages, fertilizers, pests, flower breeding and selling.",
+    "lead": "GreenNote is the farming app in Petit Planet. This page gathers everything the wiki has about farming in one place: each Farming Skill level, how crop quality works, fertilizers, pests, flowers and selling, with links to the full tables, tools and guides. Start with the skill levels, or jump to the topic you need.",
+    "jump": "On this page",
+    "fullTable": "See the full table",
+    "cropsLink": "Crops in the Omnidex",
+    "tools": "Farming tools",
+    "guides": "Farming guides",
+    "levels": {
+      "title": "Farming Skill levels",
+      "lead": "What to do to reach each level and what it gives you.",
+      "level": "Level {level}",
+      "short": "Lv.",
+      "unlocked": "Seeds and fertilizer unlocked"
+    },
+    "sections": {
+      "grades": {
+        "title": "Crop grades",
+        "lead": "Every harvest comes out in a grade. The rarer grades need a higher Farming Skill level and the right care."
+      },
+      "stages": {
+        "title": "Growth stages",
+        "lead": "How many stages each crop grows through, and the plants that have their stages listed."
+      },
+      "fertilizers": {
+        "title": "Fertilizers and the composter",
+        "lead": "The composter turns materials into fertilizers. Each one needs a Farming Skill level to mix."
+      },
+      "pests": {
+        "title": "Pests",
+        "lead": "Care and neighbors change the odds that pests show up on a plant."
+      },
+      "rare": {
+        "title": "Plump, Strange, Dreamcrown and Radiant Crown",
+        "lead": "The odds of the rare grades, and how many Radiant Crown colors the wiki tracks."
+      },
+      "flowers": {
+        "title": "Flower breeding",
+        "lead": "Which two flowers of the same species make which new color. Use the tool to plan a cross, or the cheat sheet for a ready layout."
+      },
+      "selling": {
+        "title": "Selling crops",
+        "lead": "Greenmarket prices move between a low and a high around each crop's base price."
+      },
+      "arbor": {
+        "title": "Luca Arbor",
+        "lead": "The tree behind your farming unlocks, its progression nodes and the fruits that restyle your planet."
+      }
+    },
+    "facts": {
+      "skillLevel": "Skill level {level}",
+      "stageCount": "{stages, plural, one {# growth stage} other {# growth stages}}",
+      "plantsLabel": "Trees, shrubs and flowers",
+      "plants": "{trees} trees, {shrubs} shrubs and {flowers} flowers have every stage listed.",
+      "pestLow": "Lowest pest chance listed",
+      "pestHigh": "Highest pest chance listed",
+      "pestDetail": "{chance}% chance at {points} pest points",
+      "oddsOne": "One-stage crops at their best",
+      "oddsTwo": "Two-stage crops at their best",
+      "odds": "At {points} quality points: Plump or Strange {rare}%, Dreamcrown {top}% if its condition is met.",
+      "radiantLabel": "Radiant Crown colors",
+      "radiant": "{variants} variants across {crops} crops, each favored by a plant color nearby.",
+      "pairsLabel": "Breeding pairs",
+      "pairs": "{count} pairs listed.",
+      "colorsLabel": "Flower colors",
+      "colors": "{count} colors with their rarity and how to get them.",
+      "exampleLabel": "Example",
+      "example": "{a} + {b} makes {result}.",
+      "marketLabel": "Greenmarket",
+      "market": "Buys {count} crops.",
+      "price": "Base price {base}, market {min} to {max}.",
+      "nodesLabel": "Progression nodes",
+      "nodes": "{count} nodes with what each unlocks.",
+      "rewardsLabel": "Level rewards",
+      "rewards": "{count} levels with their rewards.",
+      "fruitsLabel": "Luca Fruits",
+      "fruits": "{count} fruits that change your grass, rivers, beaches, cliffs, reefs or sky."
     }
   },
   "flowers": {
@@ -2271,6 +2435,10 @@
     "chartNote": "A star chart of the zone, not a real map: the game places islets at random on every voyage. Tap an islet to see what is on it.",
     "schematic": "Schematic positions: the islets are spaced out inside the zone around your Station, not placed where the game puts them.",
     "measuredNote": "Islets are placed where they appear on the in-game zone map. Positions were measured by players and may be slightly off. Tap an islet to see what is on it.",
+    "chooser": {
+      "title": "Which islet?",
+      "open": "Choose between {islets}"
+    },
     "kinds": "Islet kinds",
     "viewLabel": "Show as",
     "sameCreatures": "The same creatures show up on {islets}.",
@@ -2444,7 +2612,8 @@
       "redo": "Redo",
       "reset": "Reset outfit",
       "scan": "Scan a screenshot",
-      "saved": "{count, plural, =0 {Saved looks} one {# saved look} other {# saved looks}}"
+      "saved": "{count, plural, =0 {Saved looks} one {# saved look} other {# saved looks}}",
+      "uid": "Import my look from a UID"
     },
     "actions": {
       "label": "Pose",
@@ -2492,6 +2661,8 @@
     "wearingTitle": "What you're wearing",
     "change": "Change {slot}",
     "changeShort": "Change",
+    "starterTag": "Starter",
+    "starterNote": "Starter outfit",
     "resetOutfit": "Reset outfit",
     "draft": {
       "discard": "Discard changes",
@@ -2608,7 +2779,14 @@
       "defaultEye": "Default eye color"
     },
     "colorPanel": "Color",
-    "emptyCategory": "Nothing in this category yet."
+    "emptyCategory": "Nothing in this category yet.",
+    "uid": {
+      "title": "Import from UID",
+      "lead": "Puts the clothes your character is wearing in the game onto the model. Your current look is replaced and you can undo it.",
+      "close": "Close",
+      "worn": "{count, plural, =1 {Imported # piece} other {Imported # pieces}}",
+      "colors": "Skin, hair and eye colors are not imported. Pick them in the studio."
+    }
   },
   "look": {
     "skin": "Skin tone",
@@ -2637,6 +2815,7 @@
     "remove": "Remove",
     "pieces": "{count, plural, one {# piece} other {# pieces}}",
     "cost": "Shop price: {price} Dough",
+    "noneSold": "{count, plural, one {This piece is not sold in shops} other {None of these pieces are sold in shops}}",
     "unpriced": "({count, plural, one {# piece has} other {# pieces have}} no shop price)",
     "overlap": "{count, plural, one {# piece overlaps} other {# pieces overlap}}",
     "clearRoom": "Clear room",
@@ -3234,7 +3413,15 @@
       "missing": "Add the price for {crops}: every listing needs this week's market prices.",
       "noCatalog": "The crop and item lists are not reachable right now.",
       "goodsTitle": "Glenn's Goods today",
-      "goodsHint": "Optional: add the shop items worth the trip. The usual price is filled in; change it if yours differs.",
+      "goodsHint": "Optional: tap what your Glenn's Goods has today. Shop prices are fixed, so there is nothing to type.",
+      "goodsPicked": "Picked today",
+      "goodsFull": "You have picked the most you can list, so the other items are turned off. Remove one to pick another.",
+      "showAllPicked": "Show all {count} picked",
+      "showFewerPicked": "Show fewer",
+      "priceFixed": "{price} Dough",
+      "shelfPerDay": "Shows {count} a day",
+      "differentPrice": "Different price today?",
+      "usualPrice": "Use the usual price",
       "goodPrice": "Price of {name}",
       "goodsCount": "{count}/{max}",
       "goodsSearch": "Search Glenn's Goods items",
@@ -3257,6 +3444,17 @@
         "tooMany": "You can list up to {max} shop items.",
         "refused": "The listing was not accepted. Check it and try again."
       }
+    },
+    "import": {
+      "title": "List your prices",
+      "lead": "Enter your UID and Star Code. Your server, in-game name, planet name and crop prices are filled in for you.",
+      "uid": "UID",
+      "button": "Import and review",
+      "importing": "Importing",
+      "checking": "Checking whether importing is available.",
+      "otherWays": "Or fill it in another way",
+      "byHand": "Enter prices by hand",
+      "picture": "List from a picture"
     },
     "own": {
       "title": "Your listing",
@@ -3373,6 +3571,16 @@
       "tall": "Tall",
       "shapeHint": "This is the shape Discord and your shared links use.",
       "shapeFailed": "Could not save that choice.",
+      "theme": {
+        "legend": "Card look",
+        "names": {
+          "classic": "Classic",
+          "sunset": "Sunset",
+          "night": "Starry night",
+          "starsea": "Starsea",
+          "paper": "Paper"
+        }
+      },
       "copy": "Copy image",
       "copied": "Image copied",
       "copyFailed": "Could not copy the image. Download it instead.",
@@ -3420,9 +3628,21 @@
         "failed": "Could not save the photo. Try again.",
         "captureFailed": "The picture could not be taken on this device.",
         "off": "Photo uploads are not available right now.",
-        "noCharacter": "Your avatar is still the default one. Open My Look, make your look and choose \"Make this my character\" (\"Make it mine\" on a phone). The studio links you back here.",
         "studio": "Open My Look",
-        "unavailable": "The 3D character could not be shown on this device."
+        "starterHint": "You're wearing the starter outfit.",
+        "starterChange": "Change it in My Look.",
+        "unavailable": "The 3D character could not be shown on this device.",
+        "backgrounds": "Background",
+        "background": {
+          "sky": "Sky",
+          "dawn": "Dawn",
+          "sunset": "Sunset",
+          "night": "Starry night",
+          "starsea": "Starsea",
+          "meadow": "Meadow",
+          "snowfall": "Snowfall",
+          "paper": "Pale paper"
+        }
       },
       "passport": {
         "title": "Your passport",
@@ -3435,7 +3655,8 @@
           "placeholder": "Search neighbors",
           "needName": "Save your in-game name first to pick best friends. Your MiniCorner profile is made from it.",
           "saving": "Saving...",
-          "failed": "Could not save your best friends. Try again."
+          "failed": "Could not save your best friends. Try again.",
+          "staged": "Imported from your profile. They are saved when you save your details."
         },
         "emptyLead": "Add your in-game name and Star Code above, and your passport shows up here.",
         "emptyAction": "Make my passport"
@@ -4334,6 +4555,8 @@
     "neighborPlanner": "neighbors, villagers, move in, friendship, invite",
     "calls": "gacha, pulls, wishes, banners, pity, history",
     "arbor": "luca arbor, tree, levels, upgrade, growth",
+    "greennote": "farming, farming skill, crops, plump, strange, dreamcrown, radiant crown, fertilizer, composter, pests, greenmarket, green note, farm",
+    "vignettes": "vignettes, scenes, decorating, decorating skill, setups, footprints, placement, inspo cards",
     "recipeFinder": "recipes, cooking, dishes, ingredients, what can I cook",
     "studio": "dress up, try on, 3d, wardrobe, clothes, outfit, fashion, outfit studio, my look",
     "planner": "home, layout, room, floor plan, furniture, decorate, design",
@@ -4426,6 +4649,51 @@
         "q": "How do I remove my details?",
         "a": "Clear them in the player details of your account, and take the photo off in the passport section. Nothing shows on the card that you have not entered."
       }
+    }
+  },
+  "uidImport": {
+    "title": "Import from UID",
+    "hints": {
+      "player": "Fills in the form below from your public in-game profile. Review it, then save."
+    },
+    "uid": "In-game UID",
+    "codeServer": "This planet is on the {server} server, so the Star Code has to be the one for this planet. Enter it before you go on.",
+    "button": "Import",
+    "loading": "Importing",
+    "waiting": "Looking up your profile.",
+    "filled": "Filled in: {fields}.",
+    "onlyServer": "Only your server was found on that profile.",
+    "missing": "Not found on the profile: {fields}.",
+    "left": {
+      "other": "{count, plural, =1 {# thing was left out because the site does not list it yet.} other {# things were left out because the site does not list them yet.}}",
+      "pieces": "{count, plural, =1 {# outfit piece is not something the site lists yet.} other {# outfit pieces are not something the site lists yet.}}",
+      "neighbors": "{count, plural, =1 {# favorite Neighbor is not something the site lists yet.} other {# favorite Neighbors are not something the site lists yet.}}",
+      "crops": "{count, plural, =1 {# crop price could not be used because the crop is unknown or the price is out of range.} other {# crop prices could not be used because the crop is unknown or the price is out of range.}}",
+      "shop": "{count, plural, =1 {# stall item is not something the site lists yet.} other {# stall items are not something the site lists yet.}}"
+    },
+    "lookUnread": "Your outfit could not be read this time, so it was left as it is. Try importing again in a moment.",
+    "overlap": "{count, plural, =1 {# piece shares a slot with another one, so only one of them fits.} other {# pieces share a slot with another one, so only one of each fits.}}",
+    "listing": "Listing as {name} on {server}.",
+    "listingName": "Listing as {name}.",
+    "listingServer": "Listing on {server}.",
+    "undo": "Undo import",
+    "undone": "Import undone.",
+    "fields": {
+      "name": "in-game name",
+      "planet": "planet name",
+      "server": "server",
+      "neighbors": "favorite Neighbors",
+      "prices": "market prices",
+      "look": "outfit"
+    },
+    "problems": {
+      "badUid": "A UID is 6 to 12 digits.",
+      "notFound": "No player has that UID. Check the digits.",
+      "slow": "The lookup took too long. Try again in a minute.",
+      "unavailable": "The lookup is not available right now. You can still fill it in by hand.",
+      "limited": "Too many lookups. Wait a minute and try again.",
+      "off": "Importing from a UID is not available right now.",
+      "nothing": "Nothing from that profile could be matched. You can still fill it in by hand."
     }
   }
 }

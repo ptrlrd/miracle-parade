@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyState, defaultState } from "@/app/components/browse/state";
+import { applyState, defaultState, parseState } from "@/app/components/browse/state";
 import type {
   Banner,
   BannerStatus,
@@ -25,6 +25,7 @@ import {
   type BrowseContext,
   type DirectoryDef,
 } from "./browse-config";
+import { OMNIDEX_LEGACY_TYPES, OMNIDEX_TABS } from "./omnidex-tabs";
 
 function critter(spawn: Partial<SpawnRule>[]): GalleryEntity {
   return {
@@ -236,7 +237,13 @@ describe("islet list", () => {
 });
 
 describe("item list", () => {
-  const ctx: BrowseContext = { locale: "eng", t: (key) => key, get: () => undefined, all: [] };
+  const ctx: BrowseContext = {
+    locale: "eng",
+    t: (key) => key,
+    get: () => undefined,
+    all: [],
+    shopPrices: new Map([["item.spade", 450]]),
+  };
   const { config, items } = buildBrowseData(
     DIRECTORIES.items,
     [
@@ -267,10 +274,17 @@ describe("item list", () => {
     const spade = items.find((entry) => entry.slug === "spade");
     expect(spade?.fields.category).toEqual({ type: "tags", tags: ["itemCategory.tool"] });
     expect(spade?.fields.price).toEqual({ type: "text", text: "150", glyph: "price" });
-    expect(spade?.fields.buy).toEqual({ type: "text", text: "600", glyph: "price" });
+    expect(spade?.fields.buy).toEqual({ type: "text", text: "450", glyph: "price" });
     const crate = items.find((entry) => entry.slug === "crate");
     expect(crate?.fields.price).toEqual({ type: "none" });
     expect(crate?.fields.buy).toEqual({ type: "none" });
+  });
+
+  it("ignores the generic list price when no shop sells the item", () => {
+    const plan = items.find((entry) => entry.slug === "plan");
+    const listed = buildBrowseData(DIRECTORIES.items, [item("plan", "blueprint", 40, 900)], ctx).items[0];
+    expect(plan?.fields.buy).toEqual({ type: "none" });
+    expect(listed.fields.buy).toEqual({ type: "none" });
   });
 });
 
@@ -351,7 +365,7 @@ describe("Omnidex list", () => {
   });
 
   it("returns every dish from the Dish type, with or without a dish type row", () => {
-    const state = { ...defaultState(config), facets: { type: ["dish"] } };
+    const state = { ...defaultState(config), facets: { type: ["dishes"] } };
     const shown = applyState(items, state, config).items;
     expect(shown.map((item) => item.id).sort()).toEqual(dishes.map((dish) => dish.id).sort());
   });
@@ -359,13 +373,74 @@ describe("Omnidex list", () => {
   it("keeps dish types out of the Type options", () => {
     const type = config.facets.find((facet) => facet.key === "type");
     const values = type?.options.map((option) => option.value) ?? [];
-    expect(values).toContain("dish");
-    expect(values.sort()).toEqual(["bug", "critter", "crop", "dish", "fish", "forage"].sort());
+    expect(values).toContain("dishes");
+    expect(values).toEqual(OMNIDEX_TABS.filter((tab) => values.includes(tab)));
   });
 
   it("finds a dish by its dish type", () => {
     const state = { ...defaultState(config), q: "main dish" };
     expect(applyState(items, state, config).items.map((item) => item.slug)).toContain("seared-sunfish");
+  });
+
+  it("starts in game order and leads with the default sort", () => {
+    expect(config.sorts[0]).toMatchObject({ key: "game", field: "game", dir: "asc" });
+    const order = applyState(items, defaultState(config), config).items;
+    const tabs = order.map((item) => item.facets.type[0]);
+    const seen = [...new Set(tabs)];
+    expect(tabs).toEqual([...tabs].sort((a, b) => seen.indexOf(a) - seen.indexOf(b)));
+    expect(seen.indexOf("aquatic")).toBeLessThan(seen.indexOf("land"));
+    expect(seen.indexOf("land")).toBeLessThan(seen.indexOf("shore"));
+    expect(seen.at(-1)).toBe("dishes");
+  });
+
+  it("puts every entry in exactly one tab and one category", () => {
+    for (const item of items) {
+      expect(item.facets.type).toHaveLength(1);
+      expect(item.facets.cat).toHaveLength(1);
+    }
+    const counts = applyState(items, defaultState(config), config).counts;
+    expect(Object.values(counts.type).reduce((a, b) => a + b, 0)).toBe(items.length);
+    expect(Object.values(counts.cat).reduce((a, b) => a + b, 0)).toBe(items.length);
+  });
+
+  it("numbers cards and carries the bar", () => {
+    expect(config.numbered).toBe(true);
+    expect(config.bar?.categories.map((category) => category.value)).toEqual(["fauna", "plants", "food"]);
+    expect(config.bar?.links.map((link) => link.href)).toEqual(["/furniture", "/clothing"]);
+    expect(config.facets.filter((facet) => facet.bar).map((facet) => facet.key)).toEqual(["cat", "type"]);
+  });
+
+  it("opens every old type link on the right tabs", () => {
+    const tabsFor = (type: string) => applyState(items, parseState(`type=${type}`, config), config).items;
+    for (const [type, tabs] of Object.entries(OMNIDEX_LEGACY_TYPES)) {
+      const shown = tabsFor(type);
+      expect(shown.length).toBeGreaterThan(0);
+      expect(shown.every((item) => (tabs as readonly string[]).includes(item.facets.type[0]))).toBe(true);
+    }
+    expect(tabsFor("nope")).toHaveLength(items.length);
+  });
+
+  it("sorts Common creatures as the lowest rarity in both directions", () => {
+    const make = (slug: string, rarity: number | null, no: number) =>
+      ({
+        id: `critter.${no}`,
+        slug,
+        kind: "critter",
+        catalogNo: no,
+        category: "fish",
+        name: { eng: slug },
+        description: { eng: "" },
+        visibility: "public",
+        rarity: { value: rarity },
+        sellPrice: { value: 10 },
+        spawn: [],
+      }) as unknown as Entity;
+    const rows = [make("rare", 2, 1), make("common", null, 2), make("stellar", 3, 3)];
+    const built = buildBrowseData(DIRECTORIES.gallery as DirectoryDef<Entity>, rows, ctx);
+    const order = (sort: string) =>
+      applyState(built.items, { ...defaultState(built.config), sort }, built.config).items.map((item) => item.slug);
+    expect(order("rarity-asc")).toEqual(["common", "rare", "stellar"]);
+    expect(order("rarity-desc")).toEqual(["stellar", "rare", "common"]);
   });
 
   it("recognizes cooking recipes only", () => {

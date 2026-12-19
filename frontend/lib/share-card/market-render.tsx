@@ -3,7 +3,8 @@ import { ImageResponse } from "next/og";
 import { GLYPH_FAMILIES, HEADING_FONT, TEXT_FONT, type CardFont } from "./fonts";
 import { MAX_CARD_FRIENDS, type MarketCardFormat, type MarketCardModel } from "./market";
 import { DOUGH_CARD_ICON } from "./hosts";
-import { tint } from "./passport-palette";
+import { CardThemeArt } from "./card-theme-art";
+import { cardTheme, cardThemeFill, DEFAULT_CARD_THEME, type CardColors, type CardThemeId } from "./card-themes";
 
 export const MARKET_CARD_SIZE = {
   wide: { width: 1200, height: 630 },
@@ -15,8 +16,12 @@ const HEADING = `"${HEADING_FONT}", ${GLYPHS}`;
 const TEXT = `"${TEXT_FONT}", ${GLYPHS}`;
 const CJK_GLYPH = /[ᄀ-ᇿ⺀-鿿ꥠ-꥿가-퟿豈-﫿＀-￯]/u;
 
+function textUnits(text: string): number {
+  return [...text].reduce((sum, char) => sum + (CJK_GLYPH.test(char) ? 1.02 : 0.58), 0) || 1;
+}
+
 export function nameFit(text: string, width: number, largest: number, smallest: number) {
-  const units = [...text].reduce((sum, char) => sum + (CJK_GLYPH.test(char) ? 1.02 : 0.58), 0) || 1;
+  const units = textUnits(text);
   const single = Math.floor(width / units);
   if (single >= smallest) return { size: Math.min(largest, single), lines: 1 };
   return { size: Math.max(smallest - 4, Math.min(smallest, Math.floor((width * 2) / units))), lines: 2 };
@@ -48,6 +53,39 @@ export function starCodeSize(code: string, width: number, largest: number, small
   return Math.max(smallest, Math.min(largest, fitted));
 }
 
+const PRICE_DIGIT = 0.55;
+const ROW_SAFETY = 8;
+
+export function priceRowSizes(height: number, nameCap: number, priceCap: number, scale = 1) {
+  return {
+    name: Math.min(Math.round(height * 0.47 * scale), nameCap),
+    price: Math.min(Math.round(height * 0.62 * scale), priceCap),
+  };
+}
+
+function chromeHeight(height: number, cap: number): number {
+  return Math.min(height, cap);
+}
+
+export function priceNameRoom(rowWidth: number, height: number, price: string, priceSize: number, cap: number): number {
+  const base = chromeHeight(height, cap);
+  const fixed = 2 + (height * 0.34 + 5) + (base - 10) + base * 0.5 + 3 * base * 0.24;
+  return Math.floor(rowWidth - fixed - [...price].length * priceSize * PRICE_DIGIT - ROW_SAFETY);
+}
+
+export function priceNameLayout(name: string, room: number, size: number, height: number) {
+  const units = textUnits(name);
+  if (units * size <= room) return { size, lines: 1 };
+  const floor = Math.max(15, Math.round(size * 0.78));
+  const single = Math.floor(room / units);
+  if (single >= floor) return { size: single, lines: 1 };
+  const options = [2, 3].map((lines) => ({
+    lines,
+    size: Math.max(12, Math.min(size, Math.floor((height - 12) / (lines * 1.1 + 0.1)), Math.floor((room * lines * 0.85) / units))),
+  }));
+  return options.find((option) => option.size >= 18) ?? options.reduce((best, option) => (option.size > best.size ? option : best));
+}
+
 const row = (extra: CSSProperties = {}): CSSProperties => ({ display: "flex", flexDirection: "row", ...extra });
 const col = (extra: CSSProperties = {}): CSSProperties => ({ display: "flex", flexDirection: "column", ...extra });
 
@@ -69,7 +107,7 @@ function Picture({ src, size, round, fit = "cover" }: { src: string; size: numbe
   );
 }
 
-function StampText({ children, size }: { children: string; size: number }) {
+function StampText({ children, size, c }: { children: string; size: number; c: CardColors }) {
   return (
     <div
       style={{
@@ -81,7 +119,7 @@ function StampText({ children, size }: { children: string; size: number }) {
         whiteSpace: "nowrap",
         letterSpacing: size * 0.12,
         textTransform: "uppercase",
-        color: tint("gold"),
+        color: c.gold,
       }}
     >
       {children}
@@ -89,7 +127,7 @@ function StampText({ children, size }: { children: string; size: number }) {
   );
 }
 
-function Stamp({ size, top, bottom }: { size: number; top: string; bottom: string }) {
+function Stamp({ size, top, bottom, c }: { size: number; top: string; bottom: string; c: CardColors }) {
   const small = Math.round(size * 0.092);
   const star = Math.round(size * 0.26);
   return (
@@ -99,7 +137,7 @@ function Stamp({ size, top, bottom }: { size: number; top: string; bottom: strin
         width: size,
         height: size,
         borderRadius: size,
-        border: `${Math.max(2, Math.round(size * 0.022))}px dashed ${tint("gold")}`,
+        border: `${Math.max(2, Math.round(size * 0.022))}px dashed ${c.gold}`,
         transform: "rotate(-9deg)",
       }}
     >
@@ -109,20 +147,20 @@ function Stamp({ size, top, bottom }: { size: number; top: string; bottom: strin
           width: size * 0.78,
           height: size * 0.78,
           borderRadius: size,
-          border: `1px solid ${tint("gold-soft")}`,
+          border: `1px solid ${c.goldSoft}`,
         }}
       >
-        <StampText size={small}>{top}</StampText>
+        <StampText size={small} c={c}>{top}</StampText>
         <svg width={star} height={star} viewBox="0 0 24 24">
-          <path d="M12 1.8l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.4l-6.3 3.8 1.5-7.1L1.8 9.2 9 8.4z" fill={tint("gold")} />
+          <path d="M12 1.8l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.4l-6.3 3.8 1.5-7.1L1.8 9.2 9 8.4z" fill={c.gold} />
         </svg>
-        <StampText size={small}>{bottom}</StampText>
+        <StampText size={small} c={c}>{bottom}</StampText>
       </div>
     </div>
   );
 }
 
-function Label({ children, size }: { children: string; size: number }) {
+function Label({ children, size, c }: { children: string; size: number; c: CardColors }) {
   return (
     <div
       style={{
@@ -133,7 +171,7 @@ function Label({ children, size }: { children: string; size: number }) {
         lineHeight: 1.1,
         letterSpacing: size * 0.22,
         textTransform: "uppercase",
-        color: tint("ink-faint"),
+        color: c.inkFaint,
       }}
     >
       {children}
@@ -151,6 +189,7 @@ function Field({
   lines = 1,
   last,
   nowrap,
+  c,
 }: {
   label: string;
   value: string;
@@ -161,16 +200,17 @@ function Field({
   lines?: number;
   last?: boolean;
   nowrap?: boolean;
+  c: CardColors;
 }) {
   return (
     <div
       style={{
         ...col({ gap: Math.round(labelSize * 0.35) }),
         paddingBottom: last ? 0 : Math.round(size * 0.28),
-        borderBottom: last ? "none" : `1px solid ${tint("rule")}`,
+        borderBottom: last ? "none" : `1px solid ${c.rule}`,
       }}
     >
-      <Label size={labelSize}>{label}</Label>
+      <Label size={labelSize} c={c}>{label}</Label>
       <div
         style={{
           display: "flex",
@@ -179,7 +219,7 @@ function Field({
           fontSize: size,
           lineHeight: 1.1,
           letterSpacing: spacing ?? 0,
-          color: gold ? tint("gold") : tint("ink"),
+          color: gold ? c.gold : c.ink,
           maxHeight: Math.round(size * 1.15 * lines),
           overflow: "hidden",
           ...(nowrap ? { whiteSpace: "nowrap" } : { wordBreak: "break-word" }),
@@ -193,8 +233,8 @@ function Field({
 
 type Corner = "tl" | "tr" | "bl" | "br";
 
-function Bracket({ at, size, inset }: { at: Corner; size: number; inset: number }) {
-  const edge = `3px solid ${tint("gold")}`;
+function Bracket({ at, size, inset, c }: { at: Corner; size: number; inset: number; c: CardColors }) {
+  const edge = `3px solid ${c.gold}`;
   const radius = "10px";
   return (
     <div
@@ -223,12 +263,14 @@ function PhotoFrame({
   model,
   pictures,
   scale,
+  c,
 }: {
   width: number;
   height: number;
   model: MarketCardModel;
   pictures: Map<string, string>;
   scale: number;
+  c: CardColors;
 }) {
   const favorite = model.favorite;
   const portrait = favorite?.icon ? pictures.get(favorite.icon) : undefined;
@@ -245,7 +287,7 @@ function PhotoFrame({
         flexShrink: 0,
         overflow: "hidden",
         borderRadius: radius,
-        backgroundColor: tint("tile-fill"),
+        backgroundColor: c.tileFill,
       }}
     >
       {photo ? (
@@ -260,15 +302,15 @@ function PhotoFrame({
               display: "flex",
               padding: 5 * scale,
               borderRadius: picture,
-              border: `${3 * scale}px solid ${tint("gold")}`,
-              backgroundColor: tint("portrait-fill"),
+              border: `${3 * scale}px solid ${c.gold}`,
+              backgroundColor: c.portraitFill,
             }}
           >
             <Picture src={portrait} size={picture} round />
           </div>
           <div style={col({ alignItems: "center", gap: 2 * scale })}>
-            <Label size={13 * scale}>{model.labels.favorite}</Label>
-            <div style={{ display: "flex", fontFamily: HEADING, fontWeight: 800, fontSize: 30 * scale, lineHeight: 1.1, color: tint("ink") }}>
+            <Label size={13 * scale} c={c}>{model.labels.favorite}</Label>
+            <div style={{ display: "flex", fontFamily: HEADING, fontWeight: 800, fontSize: 30 * scale, lineHeight: 1.1, color: c.ink }}>
               {favorite.name}
             </div>
           </div>
@@ -283,11 +325,11 @@ function PhotoFrame({
           width,
           height,
           borderRadius: radius,
-          border: `${Math.max(2, 2.5 * scale)}px ${photo ? "solid" : "dashed"} ${tint("gold-soft")}`,
+          border: `${Math.max(2, 2.5 * scale)}px ${photo ? "solid" : "dashed"} ${c.goldSoft}`,
         }}
       />
       {(["tl", "tr", "bl", "br"] as const).map((at) => (
-        <Bracket key={at} at={at} size={34 * scale} inset={16 * scale} />
+        <Bracket key={at} at={at} size={34 * scale} inset={16 * scale} c={c} />
       ))}
     </div>
   );
@@ -304,28 +346,39 @@ function PriceRow({
   dough,
   nameCap,
   priceCap,
+  rowWidth,
+  chromeCap,
+  typeScale,
+  c,
 }: {
   crop: MarketCardModel["crops"][number];
+  rowWidth: number;
+  chromeCap: number;
+  typeScale: number;
   height: number;
   picture: string | undefined;
   dough: string | undefined;
   nameCap: number;
   priceCap: number;
+  c: CardColors;
 }) {
-  const chip = height - 10;
-  const coin = Math.round(height * 0.5);
+  const base = chromeHeight(height, chromeCap);
+  const chip = base - 10;
+  const coin = Math.round(base * 0.5);
+  const sizes = priceRowSizes(height, nameCap, priceCap, typeScale);
+  const name = priceNameLayout(crop.name, priceNameRoom(rowWidth, height, crop.price, sizes.price, chromeCap), sizes.name, height);
   return (
     <div
       style={{
-        ...row({ alignItems: "center", gap: height * 0.24 }),
+        ...row({ alignItems: "center", gap: base * 0.24 }),
         flexGrow: 1,
         flexBasis: 0,
         minWidth: 0,
         height,
         padding: pillPadding(height),
         borderRadius: height * 0.4,
-        backgroundColor: tint("tile-fill"),
-        border: `1px solid ${tint("tile-edge")}`,
+        backgroundColor: c.tileFill,
+        border: `1px solid ${c.tileEdge}`,
       }}
     >
       <div
@@ -335,7 +388,7 @@ function PriceRow({
           height: chip,
           flexShrink: 0,
           borderRadius: chip * 0.34,
-          backgroundColor: tint("chip-fill"),
+          backgroundColor: c.chipFill,
         }}
       >
         {picture ? <Picture src={picture} size={Math.round(chip * 0.84)} fit="contain" /> : null}
@@ -347,11 +400,13 @@ function PriceRow({
           minWidth: 0,
           fontFamily: TEXT,
           fontWeight: 800,
-          fontSize: Math.min(Math.round(height * 0.47), nameCap),
+          fontSize: name.size,
           lineHeight: 1.1,
-          color: tint("ink"),
-          whiteSpace: "nowrap",
+          color: c.ink,
           overflow: "hidden",
+          ...(name.lines === 1
+            ? { whiteSpace: "nowrap" }
+            : { flexBasis: 0, maxHeight: Math.ceil(name.size * 1.1 * name.lines), wordBreak: "break-word" }),
         }}
       >
         {crop.name}
@@ -365,8 +420,8 @@ function PriceRow({
             height: coin,
             flexShrink: 0,
             borderRadius: coin,
-            backgroundColor: tint("coin"),
-            border: `${Math.max(2, Math.round(coin * 0.14))}px solid ${tint("coin-edge")}`,
+            backgroundColor: c.coin,
+            border: `${Math.max(2, Math.round(coin * 0.14))}px solid ${c.coinEdge}`,
           }}
         />
       )}
@@ -375,9 +430,9 @@ function PriceRow({
           display: "flex",
           fontFamily: HEADING,
           fontWeight: 800,
-          fontSize: Math.min(Math.round(height * 0.62), priceCap),
+          fontSize: sizes.price,
           lineHeight: 1.1,
-          color: tint("gold"),
+          color: c.gold,
         }}
       >
         {crop.price}
@@ -396,8 +451,15 @@ function Prices({
   columns,
   nameCap,
   priceCap,
+  width,
+  chromeCap = 72,
+  typeScale = 1,
+  c,
 }: {
   model: MarketCardModel;
+  width: number;
+  chromeCap?: number;
+  typeScale?: number;
   pictures: Map<string, string>;
   heading: number;
   noteSize: number;
@@ -406,16 +468,17 @@ function Prices({
   rowHeight: number;
   rowGap: number;
   columns: 1 | 2;
+  c: CardColors;
 }) {
   const lines: MarketCardModel["crops"][] = [];
   for (let at = 0; at < model.crops.length; at += columns) lines.push(model.crops.slice(at, at + columns));
   return (
     <div style={col({ gap: rowGap + 2, minWidth: 0 })}>
       <div style={row({ alignItems: "center", justifyContent: "space-between", gap: 12 })}>
-        <div style={{ display: "flex", fontFamily: HEADING, fontWeight: 800, fontSize: heading, lineHeight: 1.1, color: tint("ink") }}>
+        <div style={{ display: "flex", fontFamily: HEADING, fontWeight: 800, fontSize: heading, lineHeight: 1.1, color: c.ink }}>
           {model.labels.prices}
         </div>
-        <div style={{ display: "flex", fontFamily: TEXT, fontWeight: 700, fontSize: noteSize, lineHeight: 1.1, color: tint("ink-soft") }}>
+        <div style={{ display: "flex", fontFamily: TEXT, fontWeight: 700, fontSize: noteSize, lineHeight: 1.1, color: c.inkSoft }}>
           {model.note}
         </div>
       </div>
@@ -430,6 +493,10 @@ function Prices({
               dough={pictures.get(DOUGH_CARD_ICON)}
               nameCap={nameCap}
               priceCap={priceCap}
+              chromeCap={chromeCap}
+              typeScale={typeScale}
+              rowWidth={Math.floor((width - rowGap * (columns - 1)) / columns)}
+              c={c}
             />
           ))}
           {line.length < columns ? (
@@ -449,6 +516,7 @@ function Friends({
   portrait,
   nameSize,
   gap,
+  c,
 }: {
   model: MarketCardModel;
   pictures: Map<string, string>;
@@ -457,10 +525,11 @@ function Friends({
   portrait: number;
   nameSize: number;
   gap: number;
+  c: CardColors;
 }) {
   return (
     <div style={col({ gap: gap * 0.6 })}>
-      <div style={{ display: "flex", fontFamily: HEADING, fontWeight: 800, fontSize: heading, lineHeight: 1.1, color: tint("ink") }}>
+      <div style={{ display: "flex", fontFamily: HEADING, fontWeight: 800, fontSize: heading, lineHeight: 1.1, color: c.ink }}>
         {model.labels.friends}
       </div>
       <div style={row({ gap })}>
@@ -476,8 +545,8 @@ function Friends({
                 minWidth: 0,
                 height: tile,
                 borderRadius: tile * 0.16,
-                backgroundColor: tint("tile-fill"),
-                border: `1px solid ${tint("tile-edge")}`,
+                backgroundColor: c.tileFill,
+                border: `1px solid ${c.tileEdge}`,
               }}
             >
               <div
@@ -485,8 +554,8 @@ function Friends({
                   display: "flex",
                   padding: Math.max(2, portrait * 0.05),
                   borderRadius: portrait,
-                  border: `${Math.max(2, Math.round(portrait * 0.045))}px solid ${tint("gold")}`,
-                  backgroundColor: tint("portrait-fill"),
+                  border: `${Math.max(2, Math.round(portrait * 0.045))}px solid ${c.gold}`,
+                  backgroundColor: c.portraitFill,
                 }}
               >
                 {src ? <Picture src={src} size={portrait} round /> : <div style={{ display: "flex", width: portrait, height: portrait }} />}
@@ -498,7 +567,7 @@ function Friends({
                   fontWeight: 800,
                   fontSize: nameSize,
                   lineHeight: 1.1,
-                  color: tint("ink"),
+                  color: c.ink,
                   whiteSpace: "nowrap",
                 }}
               >
@@ -524,6 +593,7 @@ function Header({
   stamp,
   stampTop,
   stampRight,
+  c,
 }: {
   model: MarketCardModel;
   logo: string | null;
@@ -533,6 +603,7 @@ function Header({
   stamp: number;
   stampTop: number;
   stampRight: number;
+  c: CardColors;
 }) {
   return (
     <>
@@ -548,24 +619,36 @@ function Header({
               lineHeight: 1.1,
               letterSpacing: kicker * 0.26,
               textTransform: "uppercase",
-              color: tint("gold"),
+              color: c.gold,
             }}
           >
             {model.kicker}
           </div>
-          <div style={{ display: "flex", fontFamily: HEADING, fontWeight: 800, fontSize: title, lineHeight: 1.05, color: tint("ink") }}>
+          <div style={{ display: "flex", fontFamily: HEADING, fontWeight: 800, fontSize: title, lineHeight: 1.05, color: c.ink }}>
             {model.heading}
           </div>
         </div>
       </div>
       <div style={{ position: "absolute", top: stampTop, right: stampRight, display: "flex" }}>
-        <Stamp size={stamp} top={model.stamp.top} bottom={model.stamp.bottom} />
+        <Stamp size={stamp} top={model.stamp.top} bottom={model.stamp.bottom} c={c} />
       </div>
     </>
   );
 }
 
-function Domain({ model, size, right, bottom }: { model: MarketCardModel; size: number; right: number; bottom: number }) {
+function Domain({
+  model,
+  size,
+  right,
+  bottom,
+  c,
+}: {
+  model: MarketCardModel;
+  size: number;
+  right: number;
+  bottom: number;
+  c: CardColors;
+}) {
   return (
     <div
       style={{
@@ -577,7 +660,7 @@ function Domain({ model, size, right, bottom }: { model: MarketCardModel; size: 
         fontWeight: 800,
         fontSize: size,
         lineHeight: 1.1,
-        color: tint("ink-soft"),
+        color: c.inkSoft,
       }}
     >
       {model.domain}
@@ -590,27 +673,49 @@ function Panel({
   height,
   radius,
   padding,
+  theme,
   children,
 }: {
   width: number;
   height: number;
   radius: number;
   padding: string;
+  theme: CardThemeId;
   children: ReactNode;
 }) {
+  const c = cardTheme(theme).colors;
+  const fill = cardThemeFill(theme);
+  if (!fill) {
+    return (
+      <div
+        style={{
+          position: "relative",
+          ...col({ padding }),
+          width,
+          height,
+          borderRadius: radius,
+          backgroundColor: c.panel,
+          border: `2px solid ${c.edge}`,
+        }}
+      >
+        {children}
+      </div>
+    );
+  }
   return (
     <div
       style={{
         position: "relative",
-        ...col({ padding }),
+        ...col({ overflow: "hidden" }),
         width,
         height,
         borderRadius: radius,
-        backgroundColor: tint("panel-fill"),
-        border: `2px solid ${tint("panel-edge")}`,
+        backgroundImage: fill,
+        border: `2px solid ${c.edge}`,
       }}
     >
-      {children}
+      <CardThemeArt theme={theme} width={width - 4} height={height - 4} radius={radius} />
+      <div style={{ position: "relative", ...col({ padding }), width: width - 4, height: height - 4 }}>{children}</div>
     </div>
   );
 }
@@ -619,21 +724,23 @@ interface CardProps {
   model: MarketCardModel;
   logo: string | null;
   pictures: Map<string, string>;
+  theme: CardThemeId;
 }
 
-function Rule({ top, bottom }: { top: number; bottom: number }) {
-  return <div style={{ display: "flex", height: 1, marginTop: top, marginBottom: bottom, backgroundColor: tint("rule") }} />;
+function Rule({ top, bottom, c }: { top: number; bottom: number; c: CardColors }) {
+  return <div style={{ display: "flex", height: 1, marginTop: top, marginBottom: bottom, backgroundColor: c.rule }} />;
 }
 
-function Divider({ height, vertical }: { height?: number; vertical?: boolean }) {
+function Divider({ height, vertical, c }: { height?: number; vertical?: boolean; c: CardColors }) {
   return vertical ? (
-    <div style={{ display: "flex", width: 0, borderLeft: `2px dashed ${tint("rule")}`, marginTop: 4, height }} />
+    <div style={{ display: "flex", width: 0, borderLeft: `2px dashed ${c.rule}`, marginTop: 4, height }} />
   ) : (
-    <div style={{ display: "flex", height: 0, marginTop: 26, marginBottom: 24, borderTop: `2px dashed ${tint("rule")}` }} />
+    <div style={{ display: "flex", height: 0, marginTop: 26, marginBottom: 24, borderTop: `2px dashed ${c.rule}` }} />
   );
 }
 
-function WideCard({ model, logo, pictures }: CardProps) {
+function WideCard({ model, logo, pictures, theme }: CardProps) {
+  const c = cardTheme(theme).colors;
   const { width, height } = MARKET_CARD_SIZE.wide;
   const identityWidth = 300;
   const name = nameFit(model.player, identityWidth, 56, 34);
@@ -646,15 +753,16 @@ function WideCard({ model, logo, pictures }: CardProps) {
   const gap = count > 3 ? 7 : 10;
   const rowHeight = Math.min(hasFriends ? 72 : 88, Math.floor((rowsHeight - gap * (count - 1)) / count));
   return (
-    <Panel width={width} height={height} radius={44} padding="28px 44px 0">
-      <Header model={model} logo={logo} kicker={18} title={50} logoSize={66} stamp={108} stampTop={12} stampRight={40} />
-      <Rule top={14} bottom={16} />
+    <Panel width={width} height={height} radius={44} padding="28px 44px 0" theme={theme}>
+      <Header model={model} logo={logo} kicker={18} title={50} logoSize={66} stamp={108} stampTop={12} stampRight={40} c={c} />
+      <Rule top={14} bottom={16} c={c} />
       <div style={row({ gap: 28, height: bodyHeight })}>
-        <PhotoFrame width={314} height={bodyHeight} model={model} pictures={pictures} scale={0.9} />
+        <PhotoFrame width={314} height={bodyHeight} model={model} pictures={pictures} scale={0.9} c={c} />
         <div style={col({ width: identityWidth, flexShrink: 0, gap: 12 })}>
-          <Field label={model.labels.name} value={model.player} size={name.size} labelSize={15} gold lines={name.lines} />
-          {model.uid ? <Field label={model.labels.uid} value={model.uid} size={34} labelSize={15} spacing={3} nowrap /> : null}
+          <Field label={model.labels.name} value={model.player} size={name.size} labelSize={15} gold lines={name.lines} c={c} />
+          {model.uid ? <Field label={model.labels.uid} value={model.uid} size={34} labelSize={15} spacing={3} nowrap c={c} /> : null}
           <Field
+            c={c}
             label={model.labels.starCode}
             value={model.starCode}
             size={starCodeSize(model.starCode, identityWidth, 34, 14, 3)}
@@ -662,12 +770,13 @@ function WideCard({ model, logo, pictures }: CardProps) {
             spacing={3}
             nowrap
           />
-          <Field label={model.labels.issued} value={model.issued} size={28} labelSize={15} last />
+          <Field label={model.labels.issued} value={model.issued} size={28} labelSize={15} last c={c} />
         </div>
-        {hasPrices || hasFriends ? <Divider vertical height={bodyHeight - 16} /> : null}
+        {hasPrices || hasFriends ? <Divider vertical height={bodyHeight - 16} c={c} /> : null}
         <div style={col({ flexGrow: 1, minWidth: 0, gap: 14, justifyContent: hasPrices ? "flex-start" : "center" })}>
           {hasPrices ? (
             <Prices
+              c={c}
               model={model}
               pictures={pictures}
               heading={30}
@@ -675,12 +784,14 @@ function WideCard({ model, logo, pictures }: CardProps) {
               rowHeight={rowHeight}
               rowGap={gap}
               columns={1}
+              width={408}
               nameCap={31}
               priceCap={44}
             />
           ) : null}
           {hasFriends ? (
             <Friends
+              c={c}
               model={model}
               pictures={pictures}
               heading={hasPrices ? 28 : 34}
@@ -692,33 +803,34 @@ function WideCard({ model, logo, pictures }: CardProps) {
           ) : null}
         </div>
       </div>
-      <Domain model={model} size={22} right={44} bottom={20} />
+      <Domain model={model} size={22} right={44} bottom={20} c={c} />
     </Panel>
   );
 }
 
-function TallCard({ model, logo, pictures }: CardProps) {
+function TallCard({ model, logo, pictures, theme }: CardProps) {
+  const c = cardTheme(theme).colors;
   const { width, height } = MARKET_CARD_SIZE.tall;
   const identityWidth = 500;
   const name = nameFit(model.player, identityWidth, 64, 40);
   const hasFriends = model.friends.length > 0;
   const hasPrices = model.crops.length > 0;
-  const columns = hasFriends ? 2 : 1;
-  const lines = Math.max(1, Math.ceil(model.crops.length / columns));
-  const friendsBlock = hasFriends ? 44 + 10 + 196 + 24 : 0;
-  const rowsHeight = 1242 - 127 - 462 - 52 - 58 - friendsBlock;
+  const lines = Math.max(1, model.crops.length);
+  const friendsBlock = hasFriends ? 44 + 10 + 140 + 24 : 0;
+  const rowsHeight = 1242 - 127 - 462 - 52 - 58 - friendsBlock - (hasFriends ? 20 : 0);
   const gap = hasFriends ? 12 : 18;
-  const rowHeight = Math.min(columns === 2 ? 88 : 128, Math.floor((rowsHeight - gap * (lines - 1)) / lines));
+  const rowHeight = Math.min(128, Math.floor((rowsHeight - gap * (lines - 1)) / lines));
   return (
-    <Panel width={width} height={height} radius={56} padding="44px 52px 64px">
-      <Header model={model} logo={logo} kicker={24} title={62} logoSize={78} stamp={108} stampTop={28} stampRight={52} />
-      <Rule top={22} bottom={26} />
+    <Panel width={width} height={height} radius={56} padding="44px 52px 64px" theme={theme}>
+      <Header model={model} logo={logo} kicker={24} title={62} logoSize={78} stamp={108} stampTop={28} stampRight={52} c={c} />
+      <Rule top={22} bottom={26} c={c} />
       <div style={row({ gap: 36, height: 462 })}>
-        <PhotoFrame width={330} height={462} model={model} pictures={pictures} scale={1.2} />
+        <PhotoFrame width={330} height={462} model={model} pictures={pictures} scale={1.2} c={c} />
         <div style={col({ width: identityWidth, justifyContent: "center", gap: 30, flexGrow: 1 })}>
-          <Field label={model.labels.name} value={model.player} size={name.size} labelSize={20} gold lines={name.lines} />
-          {model.uid ? <Field label={model.labels.uid} value={model.uid} size={46} labelSize={20} spacing={4} nowrap /> : null}
+          <Field label={model.labels.name} value={model.player} size={name.size} labelSize={20} gold lines={name.lines} c={c} />
+          {model.uid ? <Field label={model.labels.uid} value={model.uid} size={46} labelSize={20} spacing={4} nowrap c={c} /> : null}
           <Field
+            c={c}
             label={model.labels.starCode}
             value={model.starCode}
             size={starCodeSize(model.starCode, identityWidth, 46, 18, 4)}
@@ -726,34 +838,39 @@ function TallCard({ model, logo, pictures }: CardProps) {
             spacing={4}
             nowrap
           />
-          <Field label={model.labels.issued} value={model.issued} size={38} labelSize={20} last />
+          <Field label={model.labels.issued} value={model.issued} size={38} labelSize={20} last c={c} />
         </div>
       </div>
-      {hasPrices ? <Divider /> : null}
+      {hasPrices ? <Divider c={c} /> : null}
       {hasPrices ? (
         <Prices
+          c={c}
           model={model}
           pictures={pictures}
           heading={40}
           noteSize={22}
           rowHeight={rowHeight}
           rowGap={gap}
-          columns={columns}
-          nameCap={columns === 2 ? 34 : 48}
-          priceCap={columns === 2 ? 48 : 64}
+          columns={1}
+          width={972}
+          chromeCap={96}
+          typeScale={1.2}
+          nameCap={48}
+          priceCap={64}
         />
       ) : null}
       <div style={{ display: "flex", flexGrow: 1 }} />
       {hasFriends ? (
-        <Friends model={model} pictures={pictures} heading={40} tile={196} portrait={112} nameSize={30} gap={16} />
+        <Friends c={c} model={model} pictures={pictures} heading={40} tile={140} portrait={78} nameSize={28} gap={16} />
       ) : null}
       {hasPrices ? null : <div style={{ display: "flex", flexGrow: 1 }} />}
-      <Domain model={model} size={30} right={52} bottom={24} />
+      <Domain model={model} size={30} right={52} bottom={24} c={c} />
     </Panel>
   );
 }
 
-function MinimalCard({ model, logo, pictures }: CardProps) {
+function MinimalCard({ model, logo, pictures, theme }: CardProps) {
+  const c = cardTheme(theme).colors;
   const { width, height } = MARKET_CARD_SIZE.wide;
   const bodyHeight = 440;
   const identityWidth = 480;
@@ -766,19 +883,20 @@ function MinimalCard({ model, logo, pictures }: CardProps) {
   const rowsHeight = bodyHeight - 56;
   const rowHeight = Math.min(112, Math.floor((rowsHeight - gap * (count - 1)) / count));
   return (
-    <Panel width={width} height={height} radius={44} padding="28px 44px 0">
-      <Header model={model} logo={logo} kicker={18} title={50} logoSize={66} stamp={108} stampTop={12} stampRight={40} />
-      <Rule top={14} bottom={16} />
+    <Panel width={width} height={height} radius={44} padding="28px 44px 0" theme={theme}>
+      <Header model={model} logo={logo} kicker={18} title={50} logoSize={66} stamp={108} stampTop={12} stampRight={40} c={c} />
+      <Rule top={14} bottom={16} c={c} />
       <div style={row({ gap: 30, height: bodyHeight })}>
         <div style={col({ width: identityWidth, flexShrink: 0, justifyContent: "center", gap: 26 })}>
-          {named ? <Field label={model.labels.name} value={model.typedName} size={name.size} labelSize={20} gold lines={name.lines} /> : null}
-          <Field label={model.labels.starCode} value={model.starCode} size={codeSize} labelSize={20} spacing={3} nowrap />
-          <Field label={model.labels.issued} value={model.issued} size={36} labelSize={20} last />
+          {named ? <Field label={model.labels.name} value={model.typedName} size={name.size} labelSize={20} gold lines={name.lines} c={c} /> : null}
+          <Field label={model.labels.starCode} value={model.starCode} size={codeSize} labelSize={20} spacing={3} nowrap c={c} />
+          <Field label={model.labels.issued} value={model.issued} size={36} labelSize={20} last c={c} />
         </div>
-        {hasPrices ? <Divider vertical height={bodyHeight - 16} /> : null}
+        {hasPrices ? <Divider vertical height={bodyHeight - 16} c={c} /> : null}
         {hasPrices ? (
           <div style={col({ flexGrow: 1, minWidth: 0, justifyContent: "center" })}>
             <Prices
+              c={c}
               model={model}
               pictures={pictures}
               heading={36}
@@ -786,13 +904,14 @@ function MinimalCard({ model, logo, pictures }: CardProps) {
               rowHeight={rowHeight}
               rowGap={gap}
               columns={1}
+              width={566}
               nameCap={32}
               priceCap={58}
             />
           </div>
         ) : null}
       </div>
-      <Domain model={model} size={22} right={44} bottom={20} />
+      <Domain model={model} size={22} right={44} bottom={20} c={c} />
     </Panel>
   );
 }
@@ -802,12 +921,13 @@ export function MarketCardLayout({
   format,
   logo,
   pictures,
-}: CardProps & { format: MarketCardFormat }): ReactElement {
-  if (model.kind === "minimal") return <MinimalCard model={model} logo={logo} pictures={pictures} />;
+  theme = DEFAULT_CARD_THEME,
+}: Omit<CardProps, "theme"> & { format: MarketCardFormat; theme?: CardThemeId }): ReactElement {
+  if (model.kind === "minimal") return <MinimalCard model={model} logo={logo} pictures={pictures} theme={theme} />;
   return format === "tall" ? (
-    <TallCard model={model} logo={logo} pictures={pictures} />
+    <TallCard model={model} logo={logo} pictures={pictures} theme={theme} />
   ) : (
-    <WideCard model={model} logo={logo} pictures={pictures} />
+    <WideCard model={model} logo={logo} pictures={pictures} theme={theme} />
   );
 }
 
@@ -817,9 +937,10 @@ export async function renderMarketCard(
   logo: string | null,
   pictures: Map<string, string>,
   fonts: CardFont[],
+  theme: CardThemeId = DEFAULT_CARD_THEME,
 ): Promise<ArrayBuffer> {
   const response = new ImageResponse(
-    <MarketCardLayout model={model} format={format} logo={logo} pictures={pictures} />,
+    <MarketCardLayout model={model} format={format} logo={logo} pictures={pictures} theme={theme} />,
     { ...MARKET_CARD_SIZE[model.kind === "minimal" ? "wide" : format], ...(fonts.length > 0 ? { fonts } : {}) },
   );
   return response.arrayBuffer();

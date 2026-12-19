@@ -9,7 +9,7 @@ import type {
   HourFilter,
 } from "./types";
 
-const RESERVED = new Set(["q", "sort", "view", "found", "hour"]);
+const RESERVED = new Set(["q", "sort", "view", "found", "hour", "grouped"]);
 export const CHUNK = 60;
 const HOURS_IN_DAY = 24;
 export const HOUR_NOW = "now";
@@ -30,7 +30,7 @@ export function outAtHour(item: Pick<BrowseItem, "hours">, hour: number): boolea
 }
 
 export function defaultState(config: BrowseConfig): BrowseState {
-  return { q: "", facets: {}, found: "all", hour: null, sort: config.sorts[0]?.key ?? "catalog", view: "grid" };
+  return { q: "", facets: {}, found: "all", hour: null, sort: config.sorts[0]?.key ?? "catalog", view: "grid", grouped: false };
 }
 
 export function parseState(search: string, config: BrowseConfig): BrowseState {
@@ -40,13 +40,16 @@ export function parseState(search: string, config: BrowseConfig): BrowseState {
   const sort = params.get("sort");
   if (sort && config.sorts.some((s) => s.key === sort)) state.sort = sort;
   if (params.get("view") === "list") state.view = "list";
+  if (config.bar && params.get("grouped") === "1") state.grouped = true;
   const found = params.get("found");
   if (found === "yes" || found === "no") state.found = found;
   if (config.hourFilter) state.hour = parseHour(params.get("hour"));
   for (const facet of config.facets) {
     if (RESERVED.has(facet.key)) continue;
     const allowed = new Set(facet.options.map((o) => o.value));
-    const picked = [...new Set(params.getAll(facet.key))].filter((v) => allowed.has(v));
+    const legacy = config.bar?.tabFacet === facet.key ? config.bar.legacy : {};
+    const asked = params.getAll(facet.key).flatMap((v) => (allowed.has(v) ? [v] : (legacy[v] ?? [])));
+    const picked = [...new Set(asked)].filter((v) => allowed.has(v));
     if (picked.length > 0) state.facets[facet.key] = picked;
   }
   return state;
@@ -63,6 +66,7 @@ export function serializeState(state: BrowseState, config: BrowseConfig): string
   if (config.hourFilter && state.hour !== null) params.set("hour", String(state.hour));
   if (state.sort !== (config.sorts[0]?.key ?? "catalog")) params.set("sort", state.sort);
   if (state.view !== "grid") params.set("view", state.view);
+  if (config.bar && state.grouped) params.set("grouped", "1");
   return params.toString();
 }
 
@@ -97,6 +101,41 @@ export function setView(state: BrowseState, view: BrowseViewMode): BrowseState {
   return { ...state, view };
 }
 
+export function setGrouped(state: BrowseState, grouped: boolean): BrowseState {
+  return { ...state, grouped };
+}
+
+export function barSelection(
+  state: BrowseState,
+  config: BrowseConfig,
+): { category: string | null; tabs: string[] } {
+  const bar = config.bar;
+  if (!bar) return { category: null, tabs: [] };
+  const tabs = state.facets[bar.tabFacet] ?? [];
+  const direct = state.facets[bar.categoryFacet]?.[0] ?? null;
+  const owner = tabs.length > 0 ? bar.categories.find((category) => category.tabs.includes(tabs[0])) : undefined;
+  return { category: direct ?? owner?.value ?? null, tabs };
+}
+
+export function pickCategory(state: BrowseState, config: BrowseConfig, category: string | null): BrowseState {
+  const bar = config.bar;
+  if (!bar) return state;
+  const facets = { ...state.facets };
+  delete facets[bar.tabFacet];
+  if (category) facets[bar.categoryFacet] = [category];
+  else delete facets[bar.categoryFacet];
+  return { ...state, facets };
+}
+
+export function pickTab(state: BrowseState, config: BrowseConfig, tab: string): BrowseState {
+  const bar = config.bar;
+  if (!bar) return state;
+  const facets = { ...state.facets };
+  delete facets[bar.categoryFacet];
+  facets[bar.tabFacet] = [tab];
+  return { ...state, facets };
+}
+
 export function activeFilterCount(state: BrowseState): number {
   return (
     Object.values(state.facets).reduce((sum, values) => sum + values.length, 0) +
@@ -105,10 +144,21 @@ export function activeFilterCount(state: BrowseState): number {
   );
 }
 
+export function panelFilterCount(state: BrowseState, config: BrowseConfig): number {
+  const barKeys = new Set(config.facets.filter((facet) => facet.bar).map((facet) => facet.key));
+  return (
+    Object.entries(state.facets)
+      .filter(([key]) => !barKeys.has(key))
+      .reduce((sum, [, values]) => sum + values.length, 0) +
+    (state.found === "all" ? 0 : 1) +
+    (state.hour === null ? 0 : 1)
+  );
+}
+
 export function secondaryFilterCount(state: BrowseState, config: BrowseConfig): number {
   return (
     config.facets
-      .filter((facet) => !config.primary.includes(facet.key))
+      .filter((facet) => !facet.bar && !config.primary.includes(facet.key))
       .reduce((sum, facet) => sum + (state.facets[facet.key]?.length ?? 0), 0) +
     (state.hour === null ? 0 : 1)
   );
@@ -117,6 +167,7 @@ export function secondaryFilterCount(state: BrowseState, config: BrowseConfig): 
 export function isDefaultQuery(state: BrowseState, config: BrowseConfig): boolean {
   return (
     state.q.trim() === "" &&
+    !state.grouped &&
     activeFilterCount(state) === 0 &&
     state.sort === (config.sorts[0]?.key ?? "catalog")
   );
@@ -134,9 +185,9 @@ function matchesQuery(item: BrowseItem, tokens: string[]): boolean {
   return tokens.every((token) => item.search.includes(token));
 }
 
-function matchesFacets(item: BrowseItem, state: BrowseState, skip?: string): boolean {
+function matchesFacets(item: BrowseItem, state: BrowseState, skip?: ReadonlySet<string>): boolean {
   for (const [key, picked] of Object.entries(state.facets)) {
-    if (key === skip || picked.length === 0) continue;
+    if (skip?.has(key) || picked.length === 0) continue;
     const own = item.facets[key] ?? [];
     if (!picked.some((value) => own.includes(value))) return false;
   }
@@ -186,9 +237,11 @@ export function applyState(
   const foundOk = (item: BrowseItem) =>
     !isFound || state.found === "all" || isFound(item.id) === (state.found === "yes");
 
+  const barKeys = new Set(config.facets.filter((facet) => facet.bar).map((facet) => facet.key));
   const counts: BrowseResult["counts"] = {};
   for (const facet of config.facets) {
-    const pool = byQuery.filter((item) => foundOk(item) && matchesFacets(item, state, facet.key));
+    const skip = facet.bar ? barKeys : new Set([facet.key]);
+    const pool = byQuery.filter((item) => foundOk(item) && matchesFacets(item, state, skip));
     const tally: Record<string, number> = {};
     for (const option of facet.options) tally[option.value] = 0;
     for (const item of pool) {
@@ -214,7 +267,22 @@ export function applyState(
         compare(a, b, sort.field, dir, lang) || (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0),
     );
   }
-  return { items, counts };
+  return { items: state.grouped ? groupedByTab(items, config) : items, counts };
+}
+
+export function tabOrder(config: BrowseConfig): string[] {
+  return config.bar?.categories.flatMap((category) => category.tabs) ?? [];
+}
+
+export function groupedByTab(items: BrowseItem[], config: BrowseConfig): BrowseItem[] {
+  const bar = config.bar;
+  if (!bar) return items;
+  const order = new Map(tabOrder(config).map((tab, index) => [tab, index]));
+  const rank = (item: BrowseItem) => order.get(item.facets[bar.tabFacet]?.[0] ?? "") ?? order.size;
+  return items
+    .map((item, index) => ({ item, index }))
+    .sort((a, b) => rank(a.item) - rank(b.item) || a.index - b.index)
+    .map((entry) => entry.item);
 }
 
 export function nextSortForField(

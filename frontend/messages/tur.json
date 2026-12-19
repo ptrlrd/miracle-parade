@@ -2877,7 +2877,6 @@
       "missing": "{crops} fiyatını ekle: her ilanda bu haftanın pazar fiyatları gerekir.",
       "noCatalog": "Mahsul ve eşya listelerine şu anda ulaşılamıyor.",
       "goodsTitle": "Bugün Glenn'in Dükkanı",
-      "goodsHint": "İsteğe bağlı: yolculuğa değecek dükkan eşyalarını ekle. Olağan fiyat yazılı gelir; seninki farklıysa değiştir.",
       "goodPrice": "{name} fiyatı",
       "goodsCount": "{count}/{max}",
       "goodsSearch": "Glenn'in Dükkanı eşyalarında ara",

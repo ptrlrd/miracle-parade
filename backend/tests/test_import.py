@@ -444,3 +444,11 @@ def test_a_name_a_person_edited_is_never_replaced(db, login):
     db.commit()
     db.refresh(entity)
     assert entity.name["eng"] == "Sturdy Stool"
+
+
+def test_a_forage_entry_takes_one_of_the_book_tabs_as_its_sub_category():
+    for tab in ("flowers", "wild", "forageables", "materials"):
+        assert validate_value("forage", "subCategory", tab) == tab
+    for bad in ("Flowers", "crops", "", 3):
+        with pytest.raises(FieldError):
+            validate_value("forage", "subCategory", bad)

@@ -1,4 +1,5 @@
 import { COMMUNITY_ROOT, communityPageHref } from "@/lib/community";
+import { isOmnidexMaterial } from "@/lib/omnidex-tabs";
 import type { EntityKind } from "@/types/game-data";
 
 export const CHEF_LEVELS_PATH = "/recipes/by-chef-level";
@@ -76,10 +77,11 @@ export function isDish(recipe: { id: string }): boolean {
 
 export function listedIn(
   segment: RouteSegment,
-  entity: { kind: string; id: string; role?: string },
+  entity: { kind: string; id: string; role?: string; subCategory?: unknown },
 ): boolean {
   if (!inSegment(segment, entity)) return false;
   if (segment !== "gallery") return true;
+  if (isOmnidexMaterial(entity)) return false;
   return entity.kind === "recipe" ? isDish(entity) : true;
 }
 

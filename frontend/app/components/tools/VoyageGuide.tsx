@@ -1,6 +1,13 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type FocusEvent,
+} from "react";
 import {
   Anchor,
   Bug,
@@ -29,6 +36,7 @@ import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import type { ArtSource } from "@/lib/placeholder-art";
 import { VOYAGE_ART_URL } from "@/lib/site";
+import { clipPath, hitAreas, placeLabels, squareAround } from "@/lib/voyage-hit";
 import { hasMeasuredSpots } from "@/lib/voyage-spots";
 
 export interface VoyageThing {
@@ -380,6 +388,46 @@ function Chart({
   );
 }
 
+let measureContext: CanvasRenderingContext2D | null | undefined;
+
+function textMeasurer(face: string | null, fontPx: number): (text: string) => number {
+  if (!face) return (text) => text.length * fontPx * 0.6;
+  measureContext ??= document.createElement("canvas").getContext("2d");
+  const context = measureContext;
+  if (!context) return (text) => text.length * fontPx * 0.6;
+  const [weight, family] = face.split("|");
+  context.font = `${weight} ${fontPx}px ${family}`;
+  return (text) => context.measureText(text).width;
+}
+
+const ZONE_BOX = "relative mx-auto w-full max-w-[46rem]";
+const ROOMY = "(min-width: 40rem)";
+const DEFAULT_WIDTH = 320;
+
+function useBox(ratio: number) {
+  const box = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(DEFAULT_WIDTH);
+  const [roomy, setRoomy] = useState(false);
+  useLayoutEffect(() => {
+    const element = box.current;
+    if (!element) return;
+    const query = window.matchMedia(ROOMY);
+    const read = () => {
+      setWidth(element.getBoundingClientRect().width || DEFAULT_WIDTH);
+      setRoomy(query.matches);
+    };
+    read();
+    const observer = new ResizeObserver(read);
+    observer.observe(element);
+    query.addEventListener("change", read);
+    return () => {
+      observer.disconnect();
+      query.removeEventListener("change", read);
+    };
+  }, [ratio]);
+  return { box, width, height: width / ratio, roomy };
+}
+
 function ZoneMap({
   zone,
   dimmed,
@@ -395,10 +443,74 @@ function ZoneMap({
   onPick: (name: string) => void;
   note: string;
 }) {
+  const t = useTranslations("voyage");
+  const { box, width, height, roomy } = useBox(zone.map.ratio);
+  const [hot, setHot] = useState<string | null>(null);
+  const [focused, setFocused] = useState<string | null>(null);
+  const [choosing, setChoosing] = useState<string | null>(null);
+  const [face, setFace] = useState<string | null>(null);
+  const chooser = useRef<HTMLDivElement>(null);
+  const opener = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    const read = () => {
+      const label = box.current?.querySelector("[data-label]");
+      if (!label) return;
+      const style = getComputedStyle(label);
+      setFace(`${style.fontWeight}|${style.fontFamily}`);
+    };
+    read();
+    document.fonts.ready.then(read);
+  }, [box, zone.id]);
+
+  const placed = useMemo(() => {
+    const fontPx = roomy ? 15 : 13.5;
+    const metrics = {
+      fontPx,
+      iconPx: roomy ? 44 : 36,
+      maxWidth: width * (roomy ? 0.2 : 0.26),
+      measure: textMeasurer(face, fontPx),
+    };
+    const spots = zone.islets.map((islet, at) => {
+      const fallback = SPOTS[at % SPOTS.length];
+      const [x, y] = islet.spot ?? [fallback[0] / 100, fallback[1] / 100];
+      return { id: islet.name, text: shortName(islet.name), x, y };
+    });
+    const station = squareAround(
+      { x: zone.map.station[0] * width, y: zone.map.station[1] * height },
+      roomy ? 36 : 32,
+    );
+    return placeLabels(spots, width, height, metrics, [station]);
+  }, [zone, width, height, roomy, face]);
+  const areas = useMemo(() => hitAreas(placed), [placed]);
+  const isletsByName = useMemo(
+    () => new Map(zone.islets.map((islet) => [islet.name, islet])),
+    [zone],
+  );
+  const iconSize = roomy ? 44 : 36;
+  const open = areas.find((area) => area.key === choosing) ?? null;
+
+  useEffect(() => {
+    if (!open) return;
+    chooser.current?.querySelector<HTMLButtonElement>("button")?.focus();
+    const away = (event: PointerEvent) => {
+      const target = event.target as Node;
+      if (chooser.current?.contains(target) || opener.current?.contains(target)) return;
+      setChoosing(null);
+    };
+    document.addEventListener("pointerdown", away);
+    return () => document.removeEventListener("pointerdown", away);
+  }, [open]);
+
+  function closeChooser() {
+    setChoosing(null);
+    opener.current?.focus();
+  }
+
   return (
     <div role="group" aria-label={zone.title} className={cn(SEA, "p-[4%]")}>
       <Stars />
-      <div className="relative mx-auto w-full max-w-[46rem]" style={{ aspectRatio: zone.map.ratio }}>
+      <div ref={box} className={ZONE_BOX} style={{ aspectRatio: zone.map.ratio }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={`${VOYAGE_ART_URL}/map-${zone.map.name}.webp`}
@@ -415,26 +527,34 @@ function ZoneMap({
         >
           <Anchor className="size-[60%]" strokeWidth={2.4} />
         </span>
-        {zone.islets.map((islet, at) => {
-          const fallback = SPOTS[at % SPOTS.length];
-          const [x, y] = islet.spot ?? [fallback[0] / 100, fallback[1] / 100];
+        {placed.map((spot) => {
+          const islet = isletsByName.get(spot.id);
+          if (!islet) return null;
           const active = picked === islet.name;
+          const lit = [hot, focused].some((key) => key?.split("|").includes(spot.id));
+          const wraps = spot.label.bottom - spot.label.top > (roomy ? 15 : 13.5) * 1.6;
           return (
-            <button
+            <div
               key={islet.name}
-              type="button"
-              aria-pressed={active}
-              onClick={() => onPick(islet.name)}
-              style={{ left: `${x * 100}%`, top: `${y * 100}%` }}
+              aria-hidden
               className={cn(
-                "group/spot absolute flex w-[26%] -translate-x-1/2 -translate-y-1/2 cursor-pointer flex-col items-center text-center transition-opacity duration-150 sm:w-[20%]",
+                "pointer-events-none absolute inset-0 transition-opacity duration-150",
                 dimmed(islet) && "opacity-30",
               )}
             >
               <span
+                style={{
+                  left: spot.center.x,
+                  top: spot.center.y,
+                  width: iconSize,
+                  height: iconSize,
+                }}
                 className={cn(
-                  "flex size-9 items-center justify-center rounded-full transition-transform duration-150 group-hover/spot:-translate-y-0.5 sm:size-11",
+                  "absolute flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full transition-transform duration-150",
+                  lit && "-translate-y-[calc(50%+2px)]",
                   active && "bg-highlight ring-[3px] ring-night-sea-ink",
+                  focused?.split("|").includes(spot.id) &&
+                    "outline-2 outline-offset-2 outline-night-sea-ink",
                 )}
               >
                 {islet.icon ? (
@@ -446,16 +566,123 @@ function ZoneMap({
                   />
                 ) : null}
               </span>
-              <span className="line-clamp-2 px-0.5 font-display text-fine leading-[1.1] font-extrabold text-night-sea-ink [text-shadow:0_1px_3px_var(--night-sea),0_0_8px_var(--night-sea)] sm:text-small">
-                {islet.name.replace(/ Islet$/, "")}
+              <span
+                data-label
+                style={{
+                  left: spot.label.left,
+                  top: spot.label.top,
+                  width: spot.label.right - spot.label.left,
+                  height: spot.label.bottom - spot.label.top,
+                }}
+                className={cn(
+                  "absolute flex justify-center text-center font-display text-fine leading-[1.1] font-extrabold text-night-sea-ink [text-shadow:0_1px_3px_var(--night-sea),0_0_8px_var(--night-sea)] sm:text-small",
+                  spot.side.startsWith("above")
+                    ? "items-end"
+                    : spot.side.startsWith("below")
+                      ? "items-start"
+                      : "items-center",
+                  !wraps && "whitespace-nowrap",
+                )}
+              >
+                <span className={cn("px-0.5", wraps && "line-clamp-2")}>{shortName(islet.name)}</span>
               </span>
-            </button>
+            </div>
           );
         })}
+        {areas.map((area) => {
+          const members = area.members.map((member) => member.id);
+          const style = {
+            left: area.rect.left,
+            top: area.rect.top,
+            width: area.rect.right - area.rect.left,
+            height: area.rect.bottom - area.rect.top,
+            clipPath: clipPath(area),
+          };
+          const events = {
+            onPointerEnter: () => setHot(area.key),
+            onPointerLeave: () => setHot(null),
+            onFocus: (event: FocusEvent<HTMLButtonElement>) =>
+              setFocused(event.currentTarget.matches(":focus-visible") ? area.key : null),
+            onBlur: () => setFocused(null),
+          };
+          const className = "absolute cursor-pointer touch-manipulation bg-transparent outline-none";
+          if (members.length === 1) {
+            return (
+              <button
+                key={area.key}
+                type="button"
+                aria-label={members[0]}
+                aria-pressed={picked === members[0]}
+                onClick={() => onPick(members[0])}
+                style={style}
+                className={className}
+                {...events}
+              />
+            );
+          }
+          return (
+            <button
+              key={area.key}
+              ref={choosing === area.key ? opener : undefined}
+              type="button"
+              aria-label={t("chooser.open", {
+                islets: members.map(shortName).join(", "),
+              })}
+              aria-haspopup="dialog"
+              aria-expanded={choosing === area.key}
+              onClick={(event) => {
+                opener.current = event.currentTarget;
+                setChoosing(choosing === area.key ? null : area.key);
+              }}
+              onKeyDown={(event) => {
+                if (event.key === "Escape") closeChooser();
+              }}
+              style={style}
+              className={className}
+              {...events}
+            />
+          );
+        })}
+        {open && (
+          <div
+            ref={chooser}
+            role="dialog"
+            aria-label={t("chooser.title")}
+            onKeyDown={(event) => {
+              if (event.key === "Escape") {
+                event.stopPropagation();
+                closeChooser();
+              }
+            }}
+            style={{
+              left: Math.min(Math.max(open.center.x, 80), Math.max(width - 80, 80)),
+              top: open.rect.bottom + 4,
+            }}
+            className="absolute z-10 flex w-40 -translate-x-1/2 flex-col rounded-ctl bg-paper p-1 text-ink shadow-pop"
+          >
+            {open.members.map((member) => (
+              <button
+                key={member.id}
+                type="button"
+                onClick={() => {
+                  onPick(member.id);
+                  closeChooser();
+                }}
+                className="min-h-11 cursor-pointer rounded-tag px-3 text-start text-small font-bold hover:bg-highlight"
+              >
+                {member.id}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
       <p className="relative mt-2 text-fine font-bold text-night-sea-muted">{note}</p>
     </div>
   );
+}
+
+function shortName(name: string): string {
+  return name.replace(/ Islet$/, "");
 }
 
 const WIDE = "(min-width: 64rem)";

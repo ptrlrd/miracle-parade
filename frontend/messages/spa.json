@@ -2877,7 +2877,6 @@
       "missing": "Añade el precio de {crops}: cada anuncio necesita los precios del mercado de esta semana.",
       "noCatalog": "Las listas de cultivos y artículos no están disponibles en este momento.",
       "goodsTitle": "La tiendecita de Glenn hoy",
-      "goodsHint": "Opcional: añade los artículos de tienda que merecen el viaje. El precio habitual ya está puesto; cámbialo si el tuyo es distinto.",
       "goodPrice": "Precio de {name}",
       "goodsCount": "{count}/{max}",
       "goodsSearch": "Buscar artículos de La tiendecita de Glenn",

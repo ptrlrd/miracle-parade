@@ -19,6 +19,7 @@ export type StudioDialogName =
   | { name: "saved" }
   | { name: "share" }
   | { name: "scan" }
+  | { name: "uid" }
   | { name: "settings" }
   | { name: "set"; slug: string }
   | { name: "piece"; id: number };

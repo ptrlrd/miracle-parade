@@ -2877,7 +2877,6 @@
       "missing": "Adicione o preço de {crops}: todo anúncio precisa dos preços da feira desta semana.",
       "noCatalog": "As listas de plantações e itens não estão acessíveis no momento.",
       "goodsTitle": "Loja do Glenn hoje",
-      "goodsHint": "Opcional: adicione os itens de loja que valem a viagem. O preço habitual já vem preenchido; altere se o seu for diferente.",
       "goodPrice": "Preço de {name}",
       "goodsCount": "{count}/{max}",
       "goodsSearch": "Buscar itens da Loja do Glenn",

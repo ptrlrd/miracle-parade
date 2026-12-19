@@ -16,6 +16,8 @@ const WORDS: Record<string, string> = {
   "detail.loves": "Loves",
   "detail.where": "Where",
   "detail.sellPrice": "Sell price",
+  "detail.buyPrice": "Shop price",
+  "detail.shopListingLimited": "(limited-time offer)",
   "detail.cookedIn": "Cooked in",
   "detail.pieces": "Pieces",
   "shareCard.when": "When",
@@ -30,6 +32,7 @@ const WORDS: Record<string, string> = {
 };
 
 function translate(key: string, values?: Record<string, string | number>): string {
+  if (key === "detail.shopListing") return `${values?.price} ${values?.currency} at ${values?.shop}`;
   if (key === "shareCard.chefLevel") return `Chef Lv. ${values?.level}`;
   if (key === "shareCard.priceRange") return `${values?.min}–${values?.max} ${values?.currency}`;
   if (key === "browse.pieceCount") return `${values?.count} pieces`;
@@ -235,5 +238,39 @@ describe("share card model", () => {
     expect(
       textCard({ tone: "tools", eyebrow: "Tool", title: "Gift finder", summary: "", art: { kind: "drawn", name: "gift" } }),
     ).toEqual({ tone: "tools", eyebrow: "Tool", title: "Gift finder", art: { kind: "drawn", name: "gift" }, facts: [] });
+  });
+
+  it("prints a shop price on a furniture card only from a real listing", () => {
+    const wallpaper = {
+      id: "furniture.2449",
+      slug: "starry-surprise-night-wallpaper",
+      kind: "furniture",
+      catalogNo: 1,
+      name: { eng: "Starry Surprise Night Wallpaper" },
+      description: {},
+      visibility: "public",
+      category: "fixtures",
+      setTheme: { value: null },
+      size: { value: null },
+      buyPrice: { value: 1090 },
+      sellPrice: { value: 60 },
+    } as unknown as Entity;
+    const labels = (card: ReturnType<typeof entityCard>) => card.facts.map((fact) => `${fact.label}: ${fact.value}`);
+    expect(labels(entityCard(wallpaper, context()))).toEqual(["Sell price: 60 Dough"]);
+    const listing = {
+      shop: "Loomix Mart",
+      sectionId: "loomix-trendy-picks",
+      price: 600,
+      currency: "Footprint",
+      currencyKey: "Footprint",
+      temporary: false,
+    };
+    expect(labels(entityCard(wallpaper, { ...context(), listings: [listing] }))).toEqual([
+      "Shop price: 600 Footprint at Loomix Mart",
+      "Sell price: 60 Dough",
+    ]);
+    expect(labels(entityCard(wallpaper, { ...context(), listings: [{ ...listing, temporary: true }] }))[0]).toBe(
+      "Shop price: 600 Footprint at Loomix Mart (limited-time offer)",
+    );
   });
 });

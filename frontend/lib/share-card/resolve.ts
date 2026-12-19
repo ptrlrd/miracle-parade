@@ -11,9 +11,10 @@ import {
   resolveRefs,
   sectionCounts,
 } from "@/lib/api";
-import { getDataTable } from "@/lib/data-tables";
+import { getDataMentions, getDataTable } from "@/lib/data-tables";
 import { inSegment, ROUTE_SEGMENTS, SEGMENT_KINDS, type RouteSegment } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
+import { listingsFromMentions } from "@/lib/shop-listing";
 import { gameName, SITE_NAME } from "@/lib/seo";
 import { findSystem } from "@/lib/systems";
 import type { Entity } from "@/types/game-data";
@@ -48,7 +49,11 @@ export async function cardWords(locale: Locale): Promise<CardWords> {
   return { t, locale };
 }
 
-function context(words: CardWords, resolved: ReadonlyMap<string, Entity>): CardContext {
+function context(
+  words: CardWords,
+  resolved: ReadonlyMap<string, Entity>,
+  listings: CardContext["listings"] = [],
+): CardContext {
   const format = formatterFor(words.locale);
   return {
     locale: words.locale,
@@ -57,6 +62,7 @@ function context(words: CardWords, resolved: ReadonlyMap<string, Entity>): CardC
     date: (month, day) =>
       format.dateTime(new Date(Date.UTC(2024, month - 1, day)), { month: "long", day: "numeric", timeZone: "UTC" }),
     resolved,
+    listings,
   };
 }
 
@@ -93,7 +99,16 @@ async function findEntity(segment: RouteSegment, slug: string): Promise<Entity |
 async function entityModel(words: CardWords, entity: Entity): Promise<CardModel> {
   const refs = refsToResolve(entity);
   const resolved = refs.length > 0 ? await resolveRefs(refs).catch(() => []) : [];
-  return entityCard(entity, context(words, new Map(resolved.map((found) => [found.id, found]))));
+  const sold = entity.kind === "furniture" || entity.kind === "item";
+  const mentions = sold ? await getDataMentions(entity.id).catch(() => []) : [];
+  return entityCard(
+    entity,
+    context(
+      words,
+      new Map(resolved.map((found) => [found.id, found])),
+      listingsFromMentions(entity.id, mentions, words.locale),
+    ),
+  );
 }
 
 async function directoryModel(words: CardWords, segment: RouteSegment): Promise<CardModel> {

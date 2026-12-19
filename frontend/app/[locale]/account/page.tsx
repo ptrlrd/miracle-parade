@@ -32,4 +32,4 @@ async function Page() {
   );
 }
 
-export default withMessages(["biome", "browse", "catchRecords", "daily", "detail", "marketBoard", "privacy", "profit", "shareCard", "studio", "tradeBoard"], Page);
+export default withMessages(["biome", "browse", "catchRecords", "daily", "detail", "marketBoard", "privacy", "profit", "shareCard", "studio", "tradeBoard", "uidImport"], Page);

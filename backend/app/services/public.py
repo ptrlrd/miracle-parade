@@ -5,7 +5,7 @@ import unicodedata
 from dataclasses import dataclass, field
 from typing import Any
 
-from sqlalchemy import case, func, or_, select
+from sqlalchemy import case, false, func, or_, select
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
@@ -257,28 +257,70 @@ def _score(payload: dict[str, Any], q: str, locale: str) -> int:
     return 0
 
 
+NUMBER_EXACT_SCORE = 1000
+ID_PREFIX_SCORE = 5
+MIN_ID_DIGITS = 2
+
+
+def _number_filter(q: str) -> tuple[Any, Any, str] | None:
+    if re.fullmatch(r"#\d+", q):
+        return Entity.catalog_no == int(q[1:]), false(), "catalog"
+    if re.fullmatch(rf"\d{{{MIN_ID_DIGITS},}}", q):
+        number = q.lstrip("0") or "0"
+        exact = Entity.key.in_([f"{kind}.{number}" for kind in ENTITY_KINDS])
+        prefix = or_(*(Entity.key.like(f"{kind}.{number}%") for kind in ENTITY_KINDS))
+        return exact, prefix, "id"
+    return None
+
+
 def search(session: Session, query: str, locale: str, per_group: int = 5) -> dict[str, Any]:
     q = _normalize(query)
     groups: list[dict[str, Any]] = []
+    matched_by: dict[str, str] = {}
     if q:
         pattern = _like(query.strip())
         in_name = _any_name_like(pattern)
-        rows = session.execute(
-            select(Entity.id, Entity.kind, Entity.name, Entity.description)
-            .where(
-                public_condition(),
-                or_(
-                    in_name,
-                    Entity.description[locale].astext.ilike(pattern, escape="\\"),
-                    Entity.description[DEFAULT_LOCALE].astext.ilike(pattern, escape="\\"),
-                ),
+        by_number = _number_filter(q)
+        by_name = or_(
+            in_name,
+            Entity.description[locale].astext.ilike(pattern, escape="\\"),
+            Entity.description[DEFAULT_LOCALE].astext.ilike(pattern, escape="\\"),
+        )
+        if by_number and by_number[2] == "catalog":
+            matching = by_number[0]
+        elif by_number:
+            matching = or_(by_name, by_number[1])
+        else:
+            matching = by_name
+        order = [case((in_name, 0), else_=1), Entity.catalog_no, _name_in(locale)]
+        if by_number and by_number[2] == "id":
+            order.insert(
+                0,
+                case((by_number[0], 0), (in_name, 1), (by_name, 2), else_=3),
             )
-            .order_by(case((in_name, 0), else_=1), Entity.catalog_no)
+        rows = session.execute(
+            select(
+                Entity.id,
+                Entity.kind,
+                Entity.name,
+                Entity.description,
+                by_number[0] if by_number else false(),
+                by_number[1] if by_number else false(),
+            )
+            .where(public_condition(), matching)
+            .order_by(*order)
             .limit(SEARCH_CANDIDATES)
         )
         ranked: dict[str, list[tuple[Any, int]]] = {}
-        for entity_id, kind, name, description in rows:
-            score = _score({"name": name, "description": description}, q, locale)
+        for entity_id, kind, name, description, exact, prefix in rows:
+            if exact and by_number:
+                matched_by[entity_id] = by_number[2]
+                score = NUMBER_EXACT_SCORE
+            else:
+                score = _score({"name": name, "description": description}, q, locale)
+                if score == 0 and prefix and by_number:
+                    matched_by[entity_id] = by_number[2]
+                    score = ID_PREFIX_SCORE
             if score > 0:
                 ranked.setdefault(kind, []).append((entity_id, score))
         winners: list[tuple[str, list[tuple[Any, int]]]] = []
@@ -295,7 +337,9 @@ def search(session: Session, query: str, locale: str, per_group: int = 5) -> dic
             groups.append(
                 {
                     "kind": kind,
-                    "results": [_search_result(payloads[i], locale) for i, _ in hits],
+                    "results": [
+                        _search_result(payloads[i], locale, matched_by.get(i)) for i, _ in hits
+                    ],
                     "best": hits[0][1],
                 }
             )
@@ -308,7 +352,9 @@ def search(session: Session, query: str, locale: str, per_group: int = 5) -> dic
     }
 
 
-def _search_result(payload: dict[str, Any], locale: str) -> dict[str, Any]:
+def _search_result(
+    payload: dict[str, Any], locale: str, matched_by: str | None = None
+) -> dict[str, Any]:
     art: dict[str, Any] = {"id": payload["id"], "kind": payload["kind"]}
     if payload.get("icon"):
         art["icon"] = payload["icon"]
@@ -335,6 +381,8 @@ def _search_result(payload: dict[str, Any], locale: str) -> dict[str, Any]:
         result["icon"] = payload["icon"]
     if payload.get("sectionSlug"):
         result["sectionSlug"] = payload["sectionSlug"]
+    if matched_by:
+        result["matchedBy"] = matched_by
     return result
 
 

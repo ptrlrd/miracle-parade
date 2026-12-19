@@ -3,6 +3,7 @@ import { listEntities } from "@/lib/api";
 import { getDataTable, getModelIndex } from "@/lib/data-tables";
 import type { PlannerPiece, Surface } from "@/lib/house-plan";
 import { localize } from "@/lib/localize";
+import { doughPrices } from "@/lib/shop-listing";
 import type { ExtraDetail, Localized } from "@/types/game-data";
 
 const PLAIN_ID = /^furniture\.([A-Za-z0-9]+)$/;
@@ -23,12 +24,17 @@ function listed(text: string): string[] {
 
 export async function getPlannerPieces(locale: Locale): Promise<PlannerPiece[]> {
   const pieces: PlannerPiece[] = [];
-  const [entities, models] = await Promise.all([listEntities("furniture"), getModelIndex()]);
+  const [entities, models, shops] = await Promise.all([
+    listEntities("furniture"),
+    getModelIndex(),
+    getDataTable("shops"),
+  ]);
+  const prices = doughPrices(shops, locale);
   for (const entity of entities) {
     const id = PLAIN_ID.exec(entity.id)?.[1];
     const size = entity.size.value;
     if (!id || !size) continue;
-    const price = entity.buyPrice?.value;
+    const price = prices.get(entity.id);
     const surface = SURFACE_TYPES[detail(entity.extra, "Type")];
     const quality = detail(entity.extra, "Quality");
     const colors = listed(detail(entity.extra, "Color"));

@@ -76,11 +76,12 @@ class ReportIn(StrictModel):
 class PassportIn(StrictModel):
     show_uid: bool | None = Field(None, alias="showUid")
     shape: Literal["wide", "tall"] | None = None
+    theme: Literal["classic", "sunset", "night", "starsea", "paper"] | None = None
 
     @model_validator(mode="after")
     def _needs_a_field(self) -> "PassportIn":
-        if self.show_uid is None and self.shape is None:
-            raise ValueError("Send showUid or shape.")
+        if self.show_uid is None and self.shape is None and self.theme is None:
+            raise ValueError("Send showUid, shape or theme.")
         return self
 
 
@@ -327,7 +328,8 @@ def passport_state(
     "/passport",
     description="Choose whether every passport of the signed-in member shows the UID from their "
     "player profile (off by default; only the member can turn it on) and, with shape, whether "
-    "their passport image is wide or tall. Either field may be left out to keep it.",
+    "their passport image is wide or tall and, with theme, its look (classic, sunset, night, "
+    "starsea or paper). Any field may be left out to keep it.",
 )
 def passport(
     body: PassportIn,
@@ -343,14 +345,17 @@ def passport(
         user = market.set_show_uid(db, user, body.show_uid)
     if body.shape is not None:
         user = market.set_passport_shape(db, user, body.shape)
+    if body.theme is not None:
+        user = market.set_passport_theme(db, user, body.theme)
     return market.passport_state(db, user)
 
 
 @router.get(
     "/passport/linked",
     description="The passport token of the site account linked to a Discord user, for building "
-    "the address of their passport image, with the shape (wide or tall) they chose. Only API keys "
-    "with the market:write scope may ask; the token is null when the person has no account.",
+    "the address of their passport image, with the shape (wide or tall) and theme they chose. "
+    "Only API keys with the market:write scope may ask; the token is null when the person has no "
+    "account.",
 )
 def linked_passport(
     owner_ref: str = Query(alias="ownerRef", pattern=OWNER_REF),

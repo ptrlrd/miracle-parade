@@ -1,4 +1,5 @@
 import type {
+  BrowseBar,
   BrowseColumn,
   BrowseConfig,
   BrowseData,
@@ -18,11 +19,21 @@ import { extraText, partLabel, type DishListing, type DishSource } from "@/lib/d
 import { CHEF_LEVELS_PATH, entityHref, isDish, type RouteSegment } from "@/lib/entity-links";
 import { ingredientClasses, typeWithClass } from "@/lib/creature-class";
 import { localize } from "@/lib/localize";
+import {
+  OMNIDEX_CATEGORIES,
+  OMNIDEX_LEGACY_TYPES,
+  OMNIDEX_LINKS,
+  OMNIDEX_TABS,
+  omnidexCategoryOf,
+  omnidexOrder,
+  omnidexTab,
+  type OmnidexCategory,
+  type OmnidexTab,
+} from "@/lib/omnidex-tabs";
 import { artSource, type ArtSource } from "@/lib/placeholder-art";
 import {
   BANNER_STATUSES,
   BIOMES,
-  CRITTER_CATEGORIES,
   CLOTHING_CATEGORIES,
   FURNITURE_CATEGORIES,
   GALAXIES,
@@ -72,7 +83,9 @@ export type BrowseMessageKey =
   | `neighborRole.${NeighborRole}`
   | `bannerStatus.${BannerStatus}`
   | `critterCategory.${CritterCategory}`
-  | "omnidexType.dish"
+  | `omnidex.tabs.${OmnidexTab}`
+  | `omnidex.categories.${OmnidexCategory}`
+  | `omnidex.links.${(typeof OMNIDEX_LINKS)[number]["key"]}`
   | `kinds.${Entity["kind"]}`
   | "common.unknown"
   | "common.yes"
@@ -105,10 +118,12 @@ export interface BrowseContext {
   get: (ref: EntityRef) => Entity | undefined;
   all: readonly Entity[];
   dishes?: ReadonlyMap<string, DishListing>;
+  shopPrices?: ReadonlyMap<string, number>;
 }
 
 export interface FacetDef<E> {
   key: string;
+  bar?: boolean;
   label: BrowseLabelKey;
   options: (ctx: BrowseContext, entities: readonly E[]) => BrowseOption[];
   values: (entity: E, ctx: BrowseContext) => string[];
@@ -134,6 +149,9 @@ export interface DirectoryDef<E extends Entity> {
   stops?: string[];
   rarity?: (entity: E) => number | null | undefined;
   hours?: (entity: E) => HourRange[] | null;
+  bar?: (ctx: BrowseContext) => BrowseBar;
+  defaultSort?: { key: string; field: string };
+  numbered?: boolean;
   keywords?: (entity: E, ctx: BrowseContext) => string[];
   art?: (entity: E, ctx: BrowseContext) => ArtSource;
 }
@@ -141,9 +159,6 @@ export interface DirectoryDef<E extends Entity> {
 export const UNKNOWN = "unknown";
 export const SPENT_AT = "Where you spend it";
 const POOL_SPEND = /^That pool's/;
-
-const GALLERY_TYPES = [...CRITTER_CATEGORIES, "crop", "forage", "dish"] as const;
-type GalleryType = (typeof GALLERY_TYPES)[number];
 
 const NONE: BrowseValue = { type: "none" };
 
@@ -294,16 +309,22 @@ const npcs: DirectoryDef<Neighbor> = {
   keywords: () => [],
 };
 
-function galleryType(e: OmnidexEntity): GalleryType {
-  if (e.kind === "critter") return e.category;
-  if (e.kind === "recipe") return "dish";
-  return e.kind;
+function galleryTypeLabel(tab: OmnidexTab, ctx: BrowseContext): string {
+  return ctx.t(`omnidex.tabs.${tab}`);
 }
 
-function galleryTypeLabel(type: GalleryType, ctx: BrowseContext): string {
-  if (type === "crop" || type === "forage") return ctx.t(`kinds.${type}`);
-  if (type === "dish") return ctx.t("omnidexType.dish");
-  return ctx.t(`critterCategory.${type}`);
+function galleryBar(ctx: BrowseContext): BrowseBar {
+  return {
+    categoryFacet: "cat",
+    tabFacet: "type",
+    categories: OMNIDEX_CATEGORIES.map((category) => ({
+      value: category.key,
+      label: ctx.t(`omnidex.categories.${category.key}`),
+      tabs: [...category.tabs],
+    })),
+    legacy: Object.fromEntries(Object.entries(OMNIDEX_LEGACY_TYPES).map(([type, tabs]) => [type, [...tabs]])),
+    links: OMNIDEX_LINKS.map((link) => ({ label: ctx.t(`omnidex.links.${link.key}`), href: link.href })),
+  };
 }
 
 const DISH_TYPE_LABEL = "Dish type";
@@ -360,14 +381,28 @@ export function galleryHours(e: OmnidexEntity): HourRange[] | null {
 
 const gallery: DirectoryDef<OmnidexEntity> = {
   segment: "gallery",
-  primary: ["type", "season"],
+  primary: ["season", "rarity"],
+  bar: galleryBar,
+  defaultSort: { key: "game", field: "game" },
+  numbered: true,
   facets: [
+    {
+      key: "cat",
+      label: "type",
+      bar: true,
+      options: (ctx) =>
+        OMNIDEX_CATEGORIES.map((category) => ({
+          value: category.key,
+          label: ctx.t(`omnidex.categories.${category.key}`),
+        })),
+      values: (e) => [omnidexCategoryOf(omnidexTab(e)) ?? "fauna"],
+    },
     {
       key: "type",
       label: "type",
-      options: (ctx) =>
-        GALLERY_TYPES.map((type) => ({ value: type, label: galleryTypeLabel(type, ctx) })),
-      values: (e) => [galleryType(e)],
+      bar: true,
+      options: (ctx) => OMNIDEX_TABS.map((tab) => ({ value: tab, label: galleryTypeLabel(tab, ctx) })),
+      values: (e) => [omnidexTab(e)],
     },
     {
       key: "class",
@@ -409,7 +444,7 @@ const gallery: DirectoryDef<OmnidexEntity> = {
       key: "type",
       label: "type",
       value: (e, ctx) => {
-        return tags(typeWithClass(e, galleryTypeLabel(galleryType(e), ctx), ctx.locale));
+        return tags(typeWithClass(e, galleryTypeLabel(omnidexTab(e), ctx), ctx.locale));
       },
     },
     {
@@ -468,8 +503,9 @@ const gallery: DirectoryDef<OmnidexEntity> = {
     },
   ],
   sortValues: {
+    game: (e) => omnidexOrder(omnidexTab(e), e.catalogNo),
     price: (e) => (e.kind === "recipe" ? null : e.sellPrice.value),
-    rarity: (e) => (e.kind === "critter" ? e.rarity.value : null),
+    rarity: (e) => (e.kind === "critter" ? (e.rarity.value ?? 1) : null),
   },
   sorts: [
     { key: "price-desc", label: "sortPriceHigh", field: "price", dir: "desc" },
@@ -493,7 +529,7 @@ const gallery: DirectoryDef<OmnidexEntity> = {
   rarity: (e) => (e.kind === "critter" ? e.rarity.value : undefined),
   hours: galleryHours,
   keywords: (e, ctx) => [
-    galleryTypeLabel(galleryType(e), ctx),
+    galleryTypeLabel(omnidexTab(e), ctx),
     dishTypeText(e, ctx.locale) ?? "",
     ...ingredientClasses(e).map((each) => localize(each.name, ctx.locale)),
   ],
@@ -682,7 +718,10 @@ const items: DirectoryDef<Item> = {
     {
       key: "buy",
       label: "buyPrice",
-      value: (i, ctx) => (i.buyPrice.value === null ? NONE : priceField(i.buyPrice, ctx)),
+      value: (i, ctx) => {
+        const price = ctx.shopPrices?.get(i.id);
+        return price === undefined ? NONE : text(formatNumber(price, ctx), "price");
+      },
     },
   ],
   sortValues: {
@@ -1202,7 +1241,7 @@ export function buildBrowseData<E extends Entity>(
       if (used.has(UNKNOWN) && !options.some((o) => o.value === UNKNOWN)) {
         options.push({ value: UNKNOWN, label: ctx.t("common.unknown") });
       }
-      return { key: facet.key, label: label(facet.label), options };
+      return { key: facet.key, label: label(facet.label), options, ...(facet.bar ? { bar: true } : {}) };
     })
     .filter((facet) => facet.options.length > 1);
 
@@ -1213,7 +1252,9 @@ export function buildBrowseData<E extends Entity>(
     facets,
     primary: def.primary ?? def.facets.slice(0, 2).map((facet) => facet.key),
     sorts: [
-      { key: "catalog", label: label("sortCatalog"), field: "catalog", dir: "asc" },
+      def.defaultSort
+        ? { ...def.defaultSort, label: label("sortCatalog"), dir: "asc" as const }
+        : { key: "catalog", label: label("sortCatalog"), field: "catalog", dir: "asc" as const },
       { key: "name", label: label("sortName"), field: "name", dir: "asc" },
       { key: "name-desc", label: label("sortNameDesc"), field: "name", dir: "desc" },
       ...def.sorts.map((sort) => ({ ...sort, label: label(sort.label) })),
@@ -1224,6 +1265,8 @@ export function buildBrowseData<E extends Entity>(
     preview: def.preview,
     columns: def.columns,
     ...(def.stops ? { stops: def.stops } : {}),
+    ...(def.bar ? { bar: def.bar(ctx) } : {}),
+    ...(def.numbered ? { numbered: true } : {}),
     ...(items.some((item) => item.hours) ? { hourFilter: true } : {}),
   };
 

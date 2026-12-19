@@ -23,6 +23,7 @@ import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { rarityTier } from "@/lib/rarity";
 import { typeWithClass } from "@/lib/creature-class";
+import { isOmnidexMaterial, omnidexTab } from "@/lib/omnidex-tabs";
 import { entityHref, KIND_SEGMENT, sectionTitleKey, entitySegment } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
 import { sharedPrefix } from "@/lib/name-prefix";
@@ -108,7 +109,15 @@ export function Crumbs({ entity }: { entity: Entity }) {
             {sep}
             <li className="shrink-0 max-[26rem]:hidden">
               <Link
-                href={`/gallery?type=${entity.kind === "critter" ? entity.category : entity.kind}`}
+                href={
+                  isOmnidexMaterial(entity)
+                    ? "/gallery"
+                    : `/gallery?type=${
+                        entity.kind === "critter" || entity.kind === "crop" || entity.kind === "forage"
+                          ? omnidexTab(entity)
+                          : entity.kind
+                      }`
+                }
                 className={crumb}
               >
                 {type}

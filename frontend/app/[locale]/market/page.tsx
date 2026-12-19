@@ -46,4 +46,4 @@ async function MarketBoardPage() {
   );
 }
 
-export default withMessages(["biome", "browse", "catchRecords", "detail", "marketBoard", "profit", "shareCard", "studio", "tradeBoard"], MarketBoardPage);
+export default withMessages(["biome", "browse", "catchRecords", "detail", "marketBoard", "profit", "shareCard", "studio", "tradeBoard", "uidImport"], MarketBoardPage);

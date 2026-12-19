@@ -4,6 +4,90 @@
   "datasets": {
     "site-changes": [
       {
+        "date": "2026-12-19",
+        "title": {
+          "eng": "Import from UID on your passport now also updates your saved outfit, so your passport card shows what you really wear"
+        },
+        "href": "/account"
+      },
+      {
+        "date": "2026-12-19",
+        "title": {
+          "eng": "Import from UID: type your in-game UID to fill in your profile, passport, market listing and outfit studio look"
+        },
+        "href": "/account"
+      },
+      {
+        "date": "2026-12-18",
+        "title": {
+          "eng": "Vignette tiles now carry their game number, the Omnidex sorts forage by the game's own tabs, Farming Skill levels link their seeds and fertilizer, and the Starry Surprise tab shows in the shop lists"
+        },
+        "href": "/vignettes"
+      },
+      {
+        "date": "2026-12-18",
+        "title": {
+          "eng": "The Omnidex now follows the game's collection book: Fauna, Plants and Food with their tabs, in game order, numbered, with a grouped view"
+        },
+        "href": "/gallery"
+      },
+      {
+        "date": "2026-12-18",
+        "title": {
+          "eng": "New GreenNote page gathers farming in one place: every Farming Skill level with its rewards, crop grades, fertilizers, pests, flower breeding, selling and the Luca Arbor"
+        },
+        "href": "/greennote"
+      },
+      {
+        "date": "2026-12-18",
+        "title": {
+          "eng": "New Vignettes page: a grid of every Vignette setup, each opening to what it needs, where it goes and what it pays, plus the Decorating Skill levels"
+        },
+        "href": "/vignettes"
+      },
+      {
+        "date": "2026-12-18",
+        "title": {
+          "eng": "Shop prices on furniture and item pages now come only from what a shop really charges, with the shop and currency named"
+        },
+        "href": "/furniture"
+      },
+      {
+        "date": "2026-12-18",
+        "title": {
+          "eng": "Characters with no saved look now wear the starter outfit instead of showing a bare body, and the outfit studio opens on it"
+        },
+        "href": "/tools/outfit-studio"
+      },
+      {
+        "date": "2026-12-18",
+        "title": {
+          "eng": "Passport card themes: pick Sunset, Starry night, Starsea or Paper for your passport image"
+        },
+        "href": "/tools/passport"
+      },
+      {
+        "date": "2026-12-18",
+        "title": {
+          "eng": "Starsea Voyage zone maps are easier to tap on phones: crowded islets no longer cover each other, and two islets almost on top of each other open a short chooser"
+        },
+        "href": "/tools/starsea-voyage"
+      },
+      {
+        "date": "2026-12-18",
+        "title": {
+          "eng": "Search by item ID or collection number: type 60377 or #71 in search, and entry pages now show both"
+        },
+        "href": "/changelog"
+      },
+      {
+        "date": "2026-12-18",
+        "title": {
+          "eng": "Passport photos now have eight backgrounds to choose from"
+        },
+        "href": "/tools/passport"
+      },
+      {
         "date": "2026-12-17",
         "title": {
           "eng": "Chinese and Korean text now uses fonts that draw the right character shapes for its language, and pages outside Japanese load much less font data"

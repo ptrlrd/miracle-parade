@@ -34,6 +34,7 @@ import {
   fullSearch,
   isPackedStudioLink,
   isPoseId,
+  knownPicks,
   linkHasUnknownParts,
   resolveOutfit,
   sameLook,
@@ -80,6 +81,11 @@ import { NoticeChip, SpokenRegion, StudioVoice } from "./studio-voice";
 import { ViewControls } from "./ViewControls";
 import { WardrobePanel } from "./WardrobePanel";
 import { WearingSheet } from "./WearingSheet";
+
+const UidLookDialog = dynamic(() => import("./UidLookDialog"), {
+  ssr: false,
+  loading: () => <ScanLoading />,
+});
 
 const ScanLookDialog = dynamic(() => import("./ScanLookDialog"), {
   ssr: false,
@@ -402,7 +408,10 @@ function StudioApp({
     stage.current?.resetView();
   };
   const shareUrl = studioUrl(locale, search);
-  const clothes = worn.filter((piece) => !manifest.slots.find((entry) => entry.id === piece.slot)?.bodyLook);
+  const chosenIds = new Set(Object.values(knownPicks(manifest, state.look.pieces)));
+  const clothes = worn.filter(
+    (piece) => chosenIds.has(piece.id) && !manifest.slots.find((entry) => entry.id === piece.slot)?.bodyLook,
+  );
   const cardPieces = clothes.map((piece) => ({
     name: pieceLabel(piece),
     icon: cardIconSource(wardrobe[piece.id]?.icon),
@@ -576,6 +585,7 @@ function StudioApp({
         />
       )}
       {dialog?.name === "scan" && <ScanLookDialog onClose={close} />}
+      {dialog?.name === "uid" && <UidLookDialog onClose={close} />}
       {dialog?.name === "saved" && <SavedLooksDialog looks={savedLooks} onLoad={loadSaved} onClose={close} />}
       {dialog?.name === "share" && (
         <ShareDialog

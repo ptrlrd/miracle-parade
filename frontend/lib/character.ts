@@ -90,6 +90,9 @@ export interface Outfit {
 
 export const OWN_COLOR = "0";
 export const EMPTY_LOOK: Look = { pieces: {} };
+export const STARTER_PIECE_IDS: readonly number[] = [60372, 60386, 60387, 60388, 60536, 60381];
+export const STARTER_SKIN = "1";
+const COVER_SLOTS = ["top", "bottom", "shoes", "socks"];
 export const HAIR_SLOT = "hair";
 export const STUDIO_PATH = "/tools/outfit-studio";
 export const WEAR_PARAM = "wear";
@@ -338,7 +341,38 @@ function chosenSwatch(
   return swatches.some((swatch) => swatch.id === wanted) ? (wanted ?? null) : fallback;
 }
 
-export function resolveOutfit(manifest: CharacterManifest, look: Look): Outfit {
+function starterPicks(manifest: CharacterManifest): Record<string, number> {
+  const picks: Record<string, number> = {};
+  for (const id of STARTER_PIECE_IDS) {
+    const piece = manifest.pieces[String(id)];
+    if (piece && !(piece.slot in picks)) picks[piece.slot] = id;
+  }
+  return picks;
+}
+
+export function withStarter(manifest: CharacterManifest, look: Look | null): Look {
+  const starter = starterPicks(manifest);
+  const skin = manifest.skins.some((entry) => entry.id === STARTER_SKIN) ? STARTER_SKIN : undefined;
+  if (!look) return { ...(skin ? { skin } : {}), pieces: knownPicks(manifest, starter) };
+  const picks = knownPicks(manifest, look.pieces);
+  if (Object.keys(picks).length === 0) {
+    return { ...look, skin: look.skin ?? skin, pieces: knownPicks(manifest, starter) };
+  }
+  const blocked = new Set<string>();
+  for (const id of Object.values(picks)) {
+    for (const slot of manifest.pieces[String(id)]?.blocks ?? []) blocked.add(slot);
+  }
+  const filled = { ...picks };
+  for (const slot of COVER_SLOTS) {
+    if (slot in filled || blocked.has(slot) || !(slot in starter)) continue;
+    filled[slot] = starter[slot];
+    for (const other of manifest.pieces[String(starter[slot])]?.blocks ?? []) blocked.add(other);
+  }
+  return { ...look, pieces: filled };
+}
+
+export function resolveOutfit(manifest: CharacterManifest, saved: Look): Outfit {
+  const look = withStarter(manifest, saved);
   const picks = knownPicks(manifest, look.pieces);
   const chosen = new Map<string, CharacterPiece>();
   const blocked = new Set<string>();
