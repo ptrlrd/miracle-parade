@@ -497,6 +497,11 @@ function SearchDialog({
       );
     }
     const { result } = item;
+    const matchNote = result.matchedBy
+      ? result.matchedBy === "id"
+        ? t("shell.searchMatchId", { value: itemNumber(result.id) ?? "" })
+        : t("shell.searchMatchNo", { value: result.catalogNo })
+      : null;
     return (
       <Link key={result.id} href={result.href} {...common} onClick={commit}>
         <IconTile entity={result.art} size="md" className="size-10" />
@@ -504,16 +509,15 @@ function SearchDialog({
           <span className="block truncate text-small font-extrabold">
             <Highlight text={result.name} query={trimmed} />
           </span>
+          {matchNote && (
+            <span className="block truncate text-fine font-bold tabular-nums text-muted sm:hidden">{matchNote}</span>
+          )}
           {result.description && (
             <span className="block truncate text-fine text-muted">{result.description}</span>
           )}
         </span>
-        {result.matchedBy && (
-          <span className="shrink-0 text-fine font-bold tabular-nums text-muted">
-            {result.matchedBy === "id"
-              ? t("shell.searchMatchId", { value: itemNumber(result.id) ?? "" })
-              : t("shell.searchMatchNo", { value: result.catalogNo })}
-          </span>
+        {matchNote && (
+          <span className="hidden shrink-0 text-fine font-bold tabular-nums text-muted sm:block">{matchNote}</span>
         )}
         <Badge className="shrink-0 bg-panel text-muted">
           {result.kind === "critter" && isCritterCategory(result.category)

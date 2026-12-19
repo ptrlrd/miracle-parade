@@ -1105,12 +1105,18 @@ def test_search_finds_entries_by_item_id_and_catalog_number(db, anon, seeded):
         return [r for g in groups for r in g["results"]]
 
     by_id = results("60377")
-    assert [r["slug"] for r in by_id] == ["sun-lamp", "edition-lamp"]
-    assert by_id[0]["matchedBy"] == "id"
-    assert "matchedBy" not in by_id[1]
+    assert [r["slug"] for r in by_id] == ["sun-lamp", "edition-lamp", "long-lamp"]
+    assert [r.get("matchedBy") for r in by_id] == ["id", None, "id"]
     assert results("60399") == []
-    assert [r["slug"] for r in results("0060377")][:1] == ["sun-lamp"]
-    assert "sun-lamp" not in [r["slug"] for r in results("6037")]
+    assert [r["slug"] for r in results("0060377")] == ["sun-lamp", "long-lamp"]
+    prefix = results("6037")
+    assert prefix[0]["slug"] == "edition-lamp"
+    assert {r["slug"]: r.get("matchedBy") for r in prefix} == {
+        "edition-lamp": None,
+        "sun-lamp": "id",
+        "long-lamp": "id",
+    }
+    assert results("603771") == []
 
     number = results("60377")[0]["catalogNo"]
     by_number = results(f"#{number}")
