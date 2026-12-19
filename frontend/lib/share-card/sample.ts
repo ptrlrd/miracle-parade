@@ -38,3 +38,21 @@ export function readSamplePassportPath(segments: readonly string[]): { format: M
   if (segments[1] === `${SAMPLE_PASSPORT_STEM}-tall.png`) return { format: "tall" };
   return null;
 }
+
+const CROP_ICONS = {
+  wheat: "https://cdn.miracleparade.com/icons/crops/wheat.png",
+  tomato: "https://cdn.miracleparade.com/icons/crops/tomato.png",
+  pumpkin: "https://cdn.miracleparade.com/icons/crops/pumpkin.png",
+  berry: "https://cdn.miracleparade.com/icons/crops/berry.png",
+};
+
+export const SAMPLE_PASSPORT_WITH_PRICES: MarketCardSource = {
+  ...SAMPLE_PASSPORT,
+  uid: "800712398",
+  crops: [
+    { id: "crop.wheat", name: { eng: "Puff Wheat" }, icon: CROP_ICONS.wheat, price: 17 },
+    { id: "crop.tomato", name: { eng: "Sugar Tomato" }, icon: CROP_ICONS.tomato, price: 12 },
+    { id: "crop.pumpkin", name: { eng: "Sun Pumpkin" }, icon: CROP_ICONS.pumpkin, price: 31 },
+    { id: "crop.berry", name: { eng: "Bramble Berry" }, icon: CROP_ICONS.berry, price: 9 },
+  ],
+};

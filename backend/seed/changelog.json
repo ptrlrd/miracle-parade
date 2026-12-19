@@ -6,6 +6,13 @@
       {
         "date": "2026-12-18",
         "title": {
+          "eng": "Passport card themes: pick Sky: sunset, Sky: starry night, Starsea or Passport paper for your passport image"
+        },
+        "href": "/tools/passport"
+      },
+      {
+        "date": "2026-12-18",
+        "title": {
           "eng": "Search by item ID or collection number: type 60377 or #71 in search, and entry pages now show both"
         },
         "href": "/changelog"

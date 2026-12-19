@@ -16,6 +16,7 @@ import {
   type MarketCardSource,
 } from "./market";
 import { DOUGH_CARD_ICON } from "./hosts";
+import { cardThemeId } from "./card-themes";
 import { renderMarketCard } from "./market-render";
 import { SAMPLE_PASSPORT } from "./sample";
 import { cardModel, cardWords, homeCard, type CardWords } from "./resolve";
@@ -148,7 +149,14 @@ async function renderSource(source: MarketCardSource, format: MarketCardFormat):
   const text = marketCardText(model);
   const [{ fonts }, glyphs] = await Promise.all([cardFonts(DEFAULT_LOCALE, text), glyphFonts(text)]);
   return withSlot(() =>
-    renderMarketCard(model, format, pictures.get(SITE_ICON) ?? null, pictures, [...fonts, ...glyphs]),
+    renderMarketCard(
+      model,
+      format,
+      pictures.get(SITE_ICON) ?? null,
+      pictures,
+      [...fonts, ...glyphs],
+      cardThemeId(source.theme),
+    ),
   );
 }
 

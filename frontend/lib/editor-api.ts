@@ -1,4 +1,5 @@
 import { readReply, type AskOutcome, type AskStatus } from "@/lib/ask-site";
+import type { CardThemeId } from "@/lib/share-card/card-themes";
 import {
   blueprintParams,
   type Blueprint,
@@ -665,6 +666,7 @@ export interface PassportState {
   token: string;
   showUid: boolean;
   shape: "wide" | "tall";
+  theme: CardThemeId;
   hasUid: boolean;
   kind: "passport" | "minimal";
 }
@@ -725,6 +727,8 @@ export const editorApi = {
     call<PassportState>("POST", "/api/editor/market/passport", { showUid }),
   setPassportShape: (shape: "wide" | "tall") =>
     call<PassportState>("POST", "/api/editor/market/passport", { shape }),
+  setPassportTheme: (theme: CardThemeId) =>
+    call<PassportState>("POST", "/api/editor/market/passport", { theme }),
   passportState: () => call<PassportState>("GET", "/api/editor/market/passport"),
   setPassportPhoto: (data: string) =>
     call<PassportState>("POST", "/api/editor/market/passport/photo", { data }),

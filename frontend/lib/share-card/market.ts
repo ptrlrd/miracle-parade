@@ -25,6 +25,7 @@ export interface MarketCardSource {
   uid?: string | null;
   friends?: MarketCardNeighbor[];
   favorite?: MarketCardNeighbor | null;
+  theme?: string | null;
   crops: { id: string; name: Record<string, string>; icon?: string | null; price: number }[];
   shop: { id: string; name: Record<string, string>; icon?: string | null; price?: number | null }[];
 }
