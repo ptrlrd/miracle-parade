@@ -3781,21 +3781,14 @@
     "sampleAlt": "Ein Beispiel-Reisepass für die erfundene Spielerin Moonbeam",
     "sampleNote": "Ein erfundenes Beispiel.",
     "action": {
-      "signIn": "Anmelden und Reisepass erstellen",
       "make": "Meinen Reisepass erstellen",
       "edit": "Meinen Reisepass bearbeiten",
-      "makeHint": "Trag Namen und Sternencode ein, schon kannst du ihn teilen.",
       "editHint": "Ändere deine Angaben, das Foto oder die Form, oder kopiere Bild und Link."
     },
     "stepsTitle": "So geht's",
     "steps": {
-      "signIn": {
-        "title": "Mit Discord anmelden",
-        "body": "Ein Klick, kein neues Passwort. Dein Konto bewahrt deinen Reisepass auf."
-      },
       "details": {
-        "title": "Angaben ergänzen",
-        "body": "Gib deinen Spielernamen und Sternencode ein. Kleide deinen Charakter in <look>My Look</look> ein, wenn du ein eigenes Porträt möchtest."
+        "title": "Angaben ergänzen"
       },
       "share": {
         "title": "Teilen",
@@ -3809,16 +3802,13 @@
         "a": "Dein Spielername, Sternencode, bis zu drei beste Freunde und ein Porträt. Wenn du Preise auf dem Markt einträgst, erscheinen auch sie."
       },
       "uid": {
-        "q": "Wird meine UID angezeigt?",
-        "a": "Nein. Sie bleibt von der Karte fern, solange du im Reisepass-Bereich deines Kontos nicht „UID auf meinem Reisepass zeigen“ einschaltest."
+        "q": "Wird meine UID angezeigt?"
       },
       "shape": {
-        "q": "Kann ich die Form ändern?",
-        "a": "Ja. Wähle im Reisepass-Bereich deines Kontos Quer- oder Hochformat. Discord und geteilte Links verwenden diese Form."
+        "q": "Kann ich die Form ändern?"
       },
       "remove": {
-        "q": "Wie entferne ich meine Angaben?",
-        "a": "Lösche sie in den Spielerdaten deines Kontos und nimm das Foto im Reisepass-Bereich heraus. Auf der Karte erscheint nur, was du eingegeben hast."
+        "q": "Wie entferne ich meine Angaben?"
       }
     }
   }

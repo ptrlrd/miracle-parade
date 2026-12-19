@@ -1682,6 +1682,10 @@
     "overlay": {
       "title": "The overlay",
       "body": "The Miracle Parade overlay keeps your settings, pins and found marks on your computer. If you sign it in, it gets its own key that can only read and change your found marks, and you can sign every overlay out from your account page. If you uninstall it, a short survey opens; its answers are stored without anything that identifies you."
+    },
+    "passport": {
+      "title": "Passports made without signing in",
+      "body": "A passport made without an account stores the in-game name, planet name, server, Star Code, UID, favorite Neighbor, best friends, theme and shape you enter, and, if you import from your UID, a picture of your character in a default pose. Anyone with the link to the passport image can see what is on it; your UID is on the image only if you choose to show it. Your browser keeps a private key for it, and we store only a scrambled copy of that key. It is deleted 30 days after you last save it or when you delete it, and the picture goes with it. If you sign in later, you can move it to your account."
     }
   },
   "about": {
@@ -3599,8 +3603,8 @@
       "uidFailed": "Could not save that choice.",
       "loading": "Drawing your card",
       "failed": "The card could not be drawn right now.",
-      "signInLead": "Want a full passport with your own character on it?",
-      "signInLink": "Sign in",
+      "signInLead": "Add your name, best friends and character to make a full passport.",
+      "signInLink": "Make a passport",
       "photo": {
         "title": "Passport photo",
         "lead": "A picture of your 3D character that fills the portrait on your passport. It is kept on your account, so every listing you post uses it, including ones posted from Discord.",
@@ -4630,21 +4634,20 @@
     "sampleAlt": "A sample Planet Passport for a made-up player named Moonbeam",
     "sampleNote": "A made-up example.",
     "action": {
-      "signIn": "Sign in to make your passport",
       "make": "Make my passport",
       "edit": "Edit my passport",
-      "makeHint": "Add your name and Star Code, and it is ready to share.",
+      "makeHint": "No account needed. Add your name and Star Code, and it is ready to share.",
       "editHint": "Change your details, photo or shape, or copy the image and link."
     },
     "stepsTitle": "How it works",
     "steps": {
-      "signIn": {
-        "title": "Sign in with Discord",
-        "body": "One click, no new password. Your account keeps your passport."
-      },
       "details": {
         "title": "Add your details",
-        "body": "Enter your in-game name and Star Code. Dress your character in <look>My Look</look> if you want your own portrait."
+        "body": "Type your in-game name and Star Code, or import them from your UID. Pick up to three best friends."
+      },
+      "portrait": {
+        "title": "Pick a portrait",
+        "body": "Import from your UID to put your character on the card, or choose a favorite Neighbor. Sign in to pose your character in <look>My Look</look> and the photo booth."
       },
       "share": {
         "title": "Share it",
@@ -4657,17 +4660,21 @@
         "q": "What is on my passport?",
         "a": "Your in-game name, Star Code, up to three best friends and a portrait. If you post prices on the Market, those show too."
       },
+      "account": {
+        "q": "Do I need an account?",
+        "a": "No. Anyone can make a passport. Signing in with Discord keeps it on every device and unlocks the photo booth, where you choose your character's pose, angle and background."
+      },
       "uid": {
         "q": "Is my UID shown?",
-        "a": "No. It stays off the card unless you turn on \"Show my UID on my passport\" in the passport section of your account."
+        "a": "No. It stays off the card unless you turn on \"Show my UID on my passport\"."
       },
       "shape": {
         "q": "Can I change the shape?",
-        "a": "Yes. Choose wide or tall in the passport section of your account. Discord and shared links use that shape."
+        "a": "Yes. Choose wide or tall under your card, and the link and download use that shape."
       },
       "remove": {
         "q": "How do I remove my details?",
-        "a": "Clear them in the player details of your account, and take the photo off in the passport section. Nothing shows on the card that you have not entered."
+        "a": "Press \"Delete my passport\" under your card. If you signed in, clear your player details and take the photo off in the passport section of your account."
       }
     }
   },
@@ -4714,6 +4721,75 @@
       "limited": "Please wait a minute, then press Import again.",
       "off": "Importing from a UID is not available right now.",
       "nothing": "Nothing was found for that UID. You can still enter your details by hand."
+    }
+  },
+  "passportMaker": {
+    "title": "Make your passport",
+    "lead": "No account needed. Add your details, or import them from your UID, and your passport is ready to copy, download and share.",
+    "keep": "It is saved under a private key kept in this browser and deleted {days} days after you last save it. Sign in with Discord any time to keep it on your account.",
+    "fields": {
+      "uid": "UID",
+      "uidHint": "Optional. Import fills in your name, server, planet, best friends and your character.",
+      "name": "In-game name",
+      "planetName": "Planet name",
+      "server": "Server",
+      "serverNone": "Choose a server",
+      "starCode": "Star Code",
+      "starCodeHint": "Optional. Looks like USA-1234567908.",
+      "favorite": "Favorite Neighbor",
+      "favoriteHint": "Shown as your portrait when you have no best friends or no character picture.",
+      "friends": "Best friends",
+      "friendsHint": "Up to three Neighbors. The first one is your portrait unless you import your character.",
+      "find": "Find a Neighbor",
+      "placeholder": "Type a Neighbor's name"
+    },
+    "errors": {
+      "name": "Add your in-game name.",
+      "uid": "A UID is 6 to 12 digits.",
+      "starCode": "Check the Star Code and the server.",
+      "failed": "Could not save your passport. Try again in a moment.",
+      "limited": "That is a lot of saves. Wait a minute and try again."
+    },
+    "save": "Save my passport",
+    "saving": "Saving",
+    "saved": "Saved. Your passport is below.",
+    "yourCard": "Your passport",
+    "expires": "{count, plural, =0 {Kept until you save it again.} =1 {Kept for 1 more day. Saving again keeps it for {days}.} other {Kept for # more days. Saving again keeps it for {days}.}}",
+    "portrait": {
+      "title": "Portrait",
+      "character": "Your character is on the card in the default pose.",
+      "neighbor": "The portrait is your favorite Neighbor. Import your player from your UID to put your character on the card.",
+      "drawing": "Drawing your character",
+      "failed": "Could not draw your character just now, so your Neighbor is on the card. Import again to retry.",
+      "off": "Character pictures are not available right now, so your Neighbor is on the card.",
+      "remove": "Remove my picture",
+      "removeFailed": "Could not remove the picture.",
+      "alt": "Your character on the passport"
+    },
+    "signIn": {
+      "pose": "Want to choose a pose, angle or background? Signing in unlocks the photo booth.",
+      "more": "It also keeps your passport on every device.",
+      "button": "Sign in with Discord"
+    },
+    "delete": {
+      "button": "Delete my passport",
+      "confirm": "Delete it for good",
+      "cancel": "Keep it",
+      "done": "Deleted. Nothing is kept on this device or our server.",
+      "failed": "Could not delete it. Try again."
+    },
+    "claim": {
+      "title": "Keep the passport you made",
+      "body": "Before signing in you made a passport for {name} on this device. Move it to your account?",
+      "bodyPlain": "Before signing in you made a passport on this device. Move it to your account?",
+      "move": "Move it to my account",
+      "moving": "Moving",
+      "conflict": "Your account already has passport details. Replace them with the passport from this device?",
+      "replace": "Replace what is on my account",
+      "keep": "Not now",
+      "done": "Moved. It is on your account now.",
+      "friends": "Your best friends were not moved because your account has no in-game name yet.",
+      "failed": "Could not move it. Try again."
     }
   }
 }

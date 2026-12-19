@@ -9,6 +9,7 @@ import { CharacterStage, type DressedState, type StageHandle, type StageStatus }
 import { PhotoBackdrop } from "@/app/components/tools/PhotoBackdrop";
 import { usePhotoLook, usePhotoMotion } from "@/app/components/tools/photo-scene";
 import { Button } from "@/app/components/ui";
+import type { Look } from "@/lib/character";
 import { ApiError, editorApi } from "@/lib/editor-api";
 import {
   PHOTO_SIZE,
@@ -19,7 +20,7 @@ import {
 } from "@/lib/passport-photo";
 import { recipeBackground, type PhotoRecipe } from "@/lib/passport-recipe";
 
-type Reason = "load" | "pose" | "pieces" | "blank" | "off" | "limit" | "failed";
+export type Reason = "load" | "pose" | "pieces" | "blank" | "off" | "limit" | "failed";
 
 const PREVIEW = { width: 100, height: 140 } as const;
 const CLIP_PATIENCE = 12_000;
@@ -37,14 +38,23 @@ function frames(count: number): Promise<void> {
   });
 }
 
-function PhotoRetake({
+export type PhotoUpload = (data: string, recipe: PhotoRecipe) => Promise<string>;
+
+const uploadToAccount: PhotoUpload = async (data, recipe) =>
+  (await editorApi.setPassportPhoto(data, recipe)).photo;
+
+export function PhotoRetake({
   recipe,
   onDone,
   onFail,
+  look: given = null,
+  upload = uploadToAccount,
 }: {
   recipe: PhotoRecipe;
   onDone: (photo: string) => void;
   onFail: (reason: Reason) => void;
+  look?: Look | null;
+  upload?: PhotoUpload;
 }) {
   const t = useTranslations("marketBoard.card.photo");
   const source = useCharacterManifest(true);
@@ -55,7 +65,8 @@ function PhotoRetake({
   const [status, setStatus] = useState<StageStatus>("loading");
   const [dressed, setDressed] = useState<DressedState | null>(null);
   const [unavailable, setUnavailable] = useState<ReadonlySet<string>>(new Set());
-  const { look } = usePhotoLook(manifest);
+  const { look: own } = usePhotoLook(manifest, given !== null);
+  const look = given ?? own;
   const { motion, resolved, clipBroken } = usePhotoMotion(manifest, look, index, recipe.pose, unavailable);
   const started = useRef(false);
   const ended = useRef(false);
@@ -113,9 +124,9 @@ function PhotoRetake({
       if (!figure || !(await hasFigure(figure))) return end("blank");
       const picture = await composePhoto(figure, recipeBackground(recipe));
       if (ended.current) return;
-      const result = await editorApi.setPassportPhoto(await blobBase64(picture), recipe);
+      const photo = await upload(await blobBase64(picture), recipe);
       announcePhotoChange();
-      end(null, result.photo);
+      end(null, photo);
     }
 
     run().catch((error: unknown) => {
@@ -123,7 +134,7 @@ function PhotoRetake({
       else if (error instanceof ApiError && error.status === 429) end("limit");
       else end("failed");
     });
-  }, [end, ready, dressed, resolved, recipe]);
+  }, [end, ready, dressed, resolved, recipe, upload]);
 
   return (
     <div role="status" className="order-last flex basis-full items-center gap-3">

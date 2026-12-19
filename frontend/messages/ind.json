@@ -3781,21 +3781,14 @@
     "sampleAlt": "Contoh Paspor Planet untuk pemain rekaan bernama Moonbeam",
     "sampleNote": "Contoh rekaan.",
     "action": {
-      "signIn": "Masuk untuk membuat paspormu",
       "make": "Buat pasporku",
       "edit": "Ubah pasporku",
-      "makeHint": "Isi nama dan Star Code, lalu paspormu siap dibagikan.",
       "editHint": "Ubah data, foto, atau bentuknya, atau salin gambar dan tautannya."
     },
     "stepsTitle": "Cara kerjanya",
     "steps": {
-      "signIn": {
-        "title": "Masuk dengan Discord",
-        "body": "Satu klik, tanpa kata sandi baru. Akunmu menyimpan paspormu."
-      },
       "details": {
-        "title": "Isi datamu",
-        "body": "Masukkan nama dalam game dan Star Code. Dandani karaktermu di <look>My Look</look> jika ingin potret sendiri."
+        "title": "Isi datamu"
       },
       "share": {
         "title": "Bagikan",
@@ -3809,16 +3802,13 @@
         "a": "Nama dalam game, Star Code, hingga tiga sahabat terbaik, dan sebuah potret. Jika kamu memasang harga di Pasar, harga itu juga tampil."
       },
       "uid": {
-        "q": "Apakah UID-ku ditampilkan?",
-        "a": "Tidak. UID tidak muncul di kartu kecuali kamu menyalakan \"Tampilkan UID-ku di pasporku\" di bagian paspor pada akunmu."
+        "q": "Apakah UID-ku ditampilkan?"
       },
       "shape": {
-        "q": "Bisakah aku mengubah bentuknya?",
-        "a": "Bisa. Pilih lebar atau tinggi di bagian paspor pada akunmu. Discord dan tautan yang dibagikan memakai bentuk itu."
+        "q": "Bisakah aku mengubah bentuknya?"
       },
       "remove": {
-        "q": "Bagaimana cara menghapus datamu?",
-        "a": "Kosongkan di data pemain pada akunmu, lalu lepas foto di bagian paspor. Kartu hanya menampilkan apa yang kamu isi."
+        "q": "Bagaimana cara menghapus datamu?"
       }
     }
   }

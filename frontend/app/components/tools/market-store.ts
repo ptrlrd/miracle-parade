@@ -52,6 +52,14 @@ export function saveMarketMemory(next: MarketMemory): void {
   write(MEMORY_KEY, JSON.stringify(next));
 }
 
+export function readMarketToken(): string {
+  return parseMarketMemory(read(MEMORY_KEY)).token;
+}
+
+export function rememberMarketToken(token: string): void {
+  saveMarketMemory({ ...parseMarketMemory(read(MEMORY_KEY)), token });
+}
+
 export function useHomeCard(): HomeCard {
   const saved = useSyncExternalStore(subscribe, () => read(HOME_CARD_KEY), serverNull);
   return saved === "today" ? "today" : "market";

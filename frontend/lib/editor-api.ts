@@ -674,6 +674,29 @@ export interface PassportState {
   kind: "passport" | "minimal";
 }
 
+export interface AnonymousPassportState extends PassportState {
+  player: PlayerProfile;
+  planetName: string;
+  friends: string[];
+  expiresAt: string;
+  photosAvailable: boolean;
+}
+
+export interface AnonymousPassportBody {
+  player: PlayerProfile;
+  planetName: string;
+  friends: string[];
+  showUid: boolean;
+  shape: "wide" | "tall";
+  theme: CardThemeId;
+}
+
+export interface ClaimedPassport extends PassportState {
+  player: PlayerProfile | null;
+  planetName: string;
+  friendsRefused?: string;
+}
+
 export const MARKET_REPORT_REASONS = [
   "wrong_price",
   "wrong_items",
@@ -733,6 +756,48 @@ export const editorApi = {
   setPassportTheme: (theme: CardThemeId) =>
     call<PassportState>("POST", "/api/editor/market/passport", { theme }),
   passportState: () => call<PassportState>("GET", "/api/editor/market/passport"),
+  anonymousPassport: (token: string) =>
+    call<{ passport: AnonymousPassportState | null }>(
+      "GET",
+      "/api/editor/market/anonymous-passport",
+      undefined,
+      marketToken(token),
+    ),
+  saveAnonymousPassport: (body: AnonymousPassportBody, token: string) =>
+    call<{ passport: AnonymousPassportState; token: string | null }>(
+      "POST",
+      "/api/editor/market/anonymous-passport",
+      body,
+      marketToken(token),
+    ),
+  setAnonymousPassportPhoto: (data: string, token: string) =>
+    call<{ passport: AnonymousPassportState }>(
+      "POST",
+      "/api/editor/market/anonymous-passport/photo",
+      { data },
+      marketToken(token),
+    ),
+  removeAnonymousPassportPhoto: (token: string) =>
+    call<{ passport: AnonymousPassportState }>(
+      "POST",
+      "/api/editor/market/anonymous-passport/photo/remove",
+      {},
+      marketToken(token),
+    ),
+  deleteAnonymousPassport: (token: string) =>
+    call<{ passport: null }>(
+      "POST",
+      "/api/editor/market/anonymous-passport/delete",
+      {},
+      marketToken(token),
+    ),
+  claimAnonymousPassport: (token: string, overwrite: boolean) =>
+    call<ClaimedPassport>(
+      "POST",
+      "/api/editor/market/anonymous-passport/claim",
+      { overwrite },
+      marketToken(token),
+    ),
   setPassportPhoto: (data: string, recipe: PhotoRecipe | null = null) =>
     call<PassportState>("POST", "/api/editor/market/passport/photo", recipe ? { data, recipe } : { data }),
   removePassportPhoto: () => call<PassportState>("POST", "/api/editor/market/passport/photo/remove", {}),
@@ -889,6 +954,10 @@ export const editorApi = {
       { data, locale, kind },
     ),
   importStatus: () => call<{ available: boolean }>("GET", "/api/editor/uid-import/status"),
+  importAnonymousStatus: () =>
+    call<{ available: boolean }>("GET", "/api/editor/uid-import/anonymous/status"),
+  importPlayerAnonymous: (uid: string) =>
+    call<UidPreview>("POST", "/api/editor/uid-import/anonymous/preview", { uid }),
   importPlayer: (uid: string) => call<UidPreview>("POST", "/api/editor/uid-import/preview", { uid }),
   scanLook: (pictures: string[], locale: string, signal?: AbortSignal) =>
     call<LookScan>("POST", "/api/editor/studio/scan", { pictures, locale }, {}, signal),

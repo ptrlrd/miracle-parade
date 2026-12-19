@@ -55,6 +55,29 @@ export function useImportStatus(): ImportStatus {
   return available ? "on" : "off";
 }
 
+let knownAnonymousAvailable: boolean | null = null;
+
+export function useAnonymousImportAvailable(): boolean {
+  const [available, setAvailable] = useState<boolean | null>(knownAnonymousAvailable);
+  useEffect(() => {
+    if (knownAnonymousAvailable !== null) return;
+    let live = true;
+    editorApi
+      .importAnonymousStatus()
+      .then((status) => {
+        knownAnonymousAvailable = status.available;
+        if (live) setAvailable(status.available);
+      })
+      .catch(() => {
+        if (live) setAvailable(false);
+      });
+    return () => {
+      live = false;
+    };
+  }, []);
+  return available === true;
+}
+
 export function useImportAvailable(): boolean {
   return useImportStatus() === "on";
 }
@@ -63,10 +86,12 @@ export function useImportRunner({
   onImport,
   stamp,
   onBusy,
+  anonymous = false,
 }: {
   onImport: (preview: UidPreview) => ImportOutcome | null | Promise<ImportOutcome | null>;
   stamp?: unknown;
   onBusy?: (busy: boolean) => void;
+  anonymous?: boolean;
 }) {
   const [phase, setPhase] = useState<ImportPhase>({ kind: "idle" });
   const busy = useRef(false);
@@ -107,7 +132,9 @@ export function useImportRunner({
     onBusy?.(true);
     setPhase({ kind: "loading" });
     try {
-      const preview = await editorApi.importPlayer(uid);
+      const preview = anonymous
+        ? await editorApi.importPlayerAnonymous(uid)
+        : await editorApi.importPlayer(uid);
       if (attempt.current !== mine) return;
       const outcome = previewIsEmpty(preview) ? null : await onImport(preview);
       if (attempt.current !== mine) return;

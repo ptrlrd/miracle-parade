@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useId, useState } from "react";
 import { useTranslations } from "next-intl";
+import { ClaimOffer } from "@/app/components/passport/ClaimOffer";
 import { MarketShareCard } from "@/app/components/tools/MarketShareCard";
 import { usePlanetSaves } from "@/app/components/account/planet-saved";
 import { usePlayer } from "@/app/components/account/player-store";
@@ -102,6 +103,7 @@ export function PassportPanel() {
         <h2 id={heading}>{t("title")}</h2>
         <p className="mt-1 max-w-measure text-small text-muted">{t("lead")}</p>
       </div>
+      <ClaimOffer />
       {view === "loading" && <div aria-hidden className="h-[4.5rem] max-w-[34rem] rounded-ctl bg-raise" />}
       {view === "empty" && (
         <EmptyState

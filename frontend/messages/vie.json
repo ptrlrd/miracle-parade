@@ -3781,21 +3781,14 @@
     "sampleAlt": "Hộ chiếu hành tinh mẫu của người chơi hư cấu tên Moonbeam",
     "sampleNote": "Một ví dụ hư cấu.",
     "action": {
-      "signIn": "Đăng nhập để làm hộ chiếu",
       "make": "Làm hộ chiếu của tôi",
       "edit": "Sửa hộ chiếu của tôi",
-      "makeHint": "Thêm tên và Mã Trời Sao là có thể chia sẻ ngay.",
       "editHint": "Đổi thông tin, ảnh hoặc hình dạng, hoặc sao chép ảnh và liên kết."
     },
     "stepsTitle": "Cách làm",
     "steps": {
-      "signIn": {
-        "title": "Đăng nhập bằng Discord",
-        "body": "Một cú nhấp, không cần mật khẩu mới. Tài khoản của bạn giữ hộ chiếu."
-      },
       "details": {
-        "title": "Thêm thông tin",
-        "body": "Nhập tên trong game và Mã Trời Sao. Hãy thay đồ cho nhân vật trong <look>My Look</look> nếu muốn chân dung riêng."
+        "title": "Thêm thông tin"
       },
       "share": {
         "title": "Chia sẻ",
@@ -3809,16 +3802,13 @@
         "a": "Tên trong game, Mã Trời Sao, tối đa ba bạn thân và một chân dung. Nếu bạn đăng giá trên Chợ, giá cũng hiện ra."
       },
       "uid": {
-        "q": "UID của tôi có hiện không?",
-        "a": "Không. UID không có trên thẻ trừ khi bạn bật \"Hiện UID của tôi trên hộ chiếu\" trong phần hộ chiếu của tài khoản."
+        "q": "UID của tôi có hiện không?"
       },
       "shape": {
-        "q": "Tôi có đổi được hình dạng không?",
-        "a": "Được. Chọn ngang hoặc dọc trong phần hộ chiếu của tài khoản. Discord và liên kết chia sẻ dùng hình dạng đó."
+        "q": "Tôi có đổi được hình dạng không?"
       },
       "remove": {
-        "q": "Làm sao để xóa thông tin của tôi?",
-        "a": "Xóa trong thông tin người chơi của tài khoản và gỡ ảnh ở phần hộ chiếu. Thẻ chỉ hiện những gì bạn đã nhập."
+        "q": "Làm sao để xóa thông tin của tôi?"
       }
     }
   }

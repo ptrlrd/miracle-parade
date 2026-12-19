@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import { usePathname } from "next/navigation";
 import { Check, ClipboardCopy, Download, Link2 } from "lucide-react";
 import { CardThemePicker } from "@/app/components/tools/CardThemePicker";
 import { PassportPhoto } from "@/app/components/tools/PassportPhoto";
@@ -11,7 +10,7 @@ import { buttonClasses, Segmented } from "@/app/components/ui";
 import { cn } from "@/lib/cn";
 import { createChoiceGuard, type ChoiceState } from "@/lib/choice-guard";
 import { createLatestSaver, type LatestSaverState, type SaveOutcome } from "@/lib/latest-saver";
-import { signInHref } from "@/lib/editor-api";
+import { Link } from "@/i18n/navigation";
 import type { CardThemeId } from "@/lib/share-card/card-themes";
 import type { MarketCardFormat } from "@/lib/share-card/market";
 
@@ -34,6 +33,7 @@ export function MarketShareCard({
   onPhotoChange,
   recipe,
   heading = true,
+  photoControls,
 }: {
   name: string;
   cardPath: (format: MarketCardFormat) => string;
@@ -43,12 +43,12 @@ export function MarketShareCard({
   onPhotoChange: (photo: string) => void;
   recipe?: PhotoRecipe | null;
   heading?: boolean;
+  photoControls?: ReactNode;
   uid: { available: boolean; shown: boolean; onChange: (shown: boolean) => Promise<boolean> } | null;
   shape?: { value: MarketCardFormat; onChange: (shape: MarketCardFormat) => Promise<boolean> };
   theme?: { value: CardThemeId; onChange: (theme: CardThemeId) => Promise<SaveOutcome> };
 }) {
   const t = useTranslations("marketBoard.card");
-  const pathname = usePathname();
   const [chosen, setFormat] = useState<MarketCardFormat>("wide");
   const [choice, setChoice] = useState<ChoiceState<MarketCardFormat>>({ pending: null, failed: false });
   const [guard] = useState(() => createChoiceGuard<MarketCardFormat>(setChoice));
@@ -199,13 +199,16 @@ export function MarketShareCard({
           />
         )}
       </div>
-      {uid !== null && <PassportPhoto photo={photo} onChange={onPhotoChange} recipe={recipe} />}
-      {uid === null && (
+      {photoControls}
+      {photoControls === undefined && uid !== null && (
+        <PassportPhoto photo={photo} onChange={onPhotoChange} recipe={recipe} />
+      )}
+      {photoControls === undefined && uid === null && (
         <p className="text-fine text-muted">
           {t("signInLead")}{" "}
-          <a rel="nofollow" href={signInHref(pathname || "/market")} className="link font-bold">
+          <Link href="/tools/passport" className="link font-bold">
             {t("signInLink")}
-          </a>
+          </Link>
         </p>
       )}
       {uid && (

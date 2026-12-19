@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { PageData } from "@/app/components/server/PageData";
 import { PassportAction } from "@/app/components/passport/PassportAction";
+import { PassportMaker } from "@/app/components/passport/PassportMaker";
 import { TitleMark } from "@/app/components/icons/ArtMark";
 import { SharePage } from "@/app/components/share/SharePage";
 import { LeafHeading } from "@/app/components/ui";
@@ -11,8 +12,8 @@ import { absoluteUrl, jsonLd, pageMetadata } from "@/lib/seo";
 import { samplePassportPath } from "@/lib/share-card/sample";
 import { withMessages } from "@/app/components/shell/withMessages";
 
-const STEPS = ["signIn", "details", "share"] as const;
-const QUESTIONS = ["shown", "uid", "shape", "remove"] as const;
+const STEPS = ["details", "portrait", "share"] as const;
+const QUESTIONS = ["shown", "account", "uid", "shape", "remove"] as const;
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("passportPage");
@@ -78,6 +79,8 @@ async function PassportPage() {
           </figure>
         </section>
 
+        <PassportMaker />
+
         <section aria-labelledby="passport-steps">
           <LeafHeading id="passport-steps" title={t("stepsTitle")} tone="action" />
           <ol className="mt-3 grid gap-3 sm:grid-cols-3 sm:gap-4">
@@ -87,8 +90,8 @@ async function PassportPage() {
                   {index + 1}. {t(`steps.${key}.title`)}
                 </span>
                 <span className="text-small">
-                  {key === "details"
-                    ? t.rich("steps.details.body", {
+                  {key === "portrait"
+                    ? t.rich("steps.portrait.body", {
                         look: (chunks) => (
                           <Link href="/tools/outfit-studio" className="link">
                             {chunks}
@@ -131,4 +134,4 @@ async function PassportPage() {
   );
 }
 
-export default withMessages(["biome", "browse", "detail", "marketBoard", "passportPage", "profit", "shareCard"], PassportPage);
+export default withMessages(["biome", "browse", "catchRecords", "detail", "marketBoard", "passportMaker", "passportPage", "profit", "shareCard", "studio", "tradeBoard", "uidImport"], PassportPage);

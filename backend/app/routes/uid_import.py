@@ -4,8 +4,16 @@ from fastapi import APIRouter, Depends, Request
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 
+from app.config import get_settings
 from app.db import get_session
-from app.deps import Principal, check_csrf, require_principal, write_limiter
+from app.deps import (
+    Principal,
+    check_csrf,
+    client_address,
+    require_principal,
+    require_same_site_json,
+    write_limiter,
+)
 from app.services import uid_import
 from app.services.editing import Forbidden
 
@@ -39,5 +47,34 @@ def preview(
     write_limiter.check(f"uid-import:{who}", uid_import.LOOKUPS_PER_MINUTE)
     write_limiter.check(
         f"uid-import-hour:{who}", uid_import.LOOKUPS_PER_HOUR, window=uid_import.HOUR_SECONDS
+    )
+    return uid_import.preview(db, body.uid)
+
+
+@router.get("/anonymous/status")
+def anonymous_status() -> dict[str, Any]:
+    return {"available": uid_import.enabled() and get_settings().uid_import_anonymous_enabled}
+
+
+@router.post("/anonymous/preview")
+def anonymous_preview(
+    body: PreviewIn,
+    request: Request,
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    require_same_site_json(request)
+    if not uid_import.enabled() or not get_settings().uid_import_anonymous_enabled:
+        raise uid_import.UidImportOff("Importing from a UID is switched off.")
+    who = client_address(request)
+    write_limiter.check(f"uid-import-anon:{who}", uid_import.ANONYMOUS_LOOKUPS_PER_MINUTE)
+    write_limiter.check(
+        f"uid-import-anon-hour:{who}",
+        uid_import.ANONYMOUS_LOOKUPS_PER_HOUR,
+        window=uid_import.HOUR_SECONDS,
+    )
+    write_limiter.check(
+        f"uid-import-anon-day:{who}",
+        uid_import.ANONYMOUS_LOOKUPS_PER_DAY,
+        window=uid_import.DAY_SECONDS,
     )
     return uid_import.preview(db, body.uid)

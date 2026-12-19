@@ -5,7 +5,6 @@ import { usePlayer } from "@/app/components/account/player-store";
 import { useProfileSynced, useSessionView } from "@/app/components/account/session-view";
 import { buttonClasses } from "@/app/components/ui/Button";
 import { Link } from "@/i18n/navigation";
-import { signInHref } from "@/lib/editor-api";
 import { playerIsEmpty } from "@/lib/player-profile";
 
 export function PassportAction() {
@@ -18,17 +17,18 @@ export function PassportAction() {
     return (
       <div className="min-h-[4.5rem]">
         <span aria-hidden className={`${buttonClasses()} invisible`}>
-          {t("signIn")}
+          {t("make")}
         </span>
       </div>
     );
   }
   if (view === "signedOut") {
     return (
-      <div className="min-h-[4.5rem]">
-        <a rel="nofollow" href={signInHref("/account#passport")} className={buttonClasses()}>
-          {t("signIn")}
+      <div className="flex min-h-[4.5rem] flex-col items-start gap-1.5">
+        <a href="#make-passport" className={buttonClasses()}>
+          {t("make")}
         </a>
+        <p className="text-fine text-muted">{t("makeHint")}</p>
       </div>
     );
   }
