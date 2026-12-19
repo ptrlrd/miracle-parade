@@ -2501,6 +2501,8 @@
     "wearingTitle": "What you're wearing",
     "change": "Change {slot}",
     "changeShort": "Change",
+    "starterTag": "Starter",
+    "starterNote": "Starter outfit",
     "resetOutfit": "Reset outfit",
     "draft": {
       "discard": "Discard changes",
@@ -3439,8 +3441,9 @@
         "failed": "Could not save the photo. Try again.",
         "captureFailed": "The picture could not be taken on this device.",
         "off": "Photo uploads are not available right now.",
-        "noCharacter": "Your avatar is still the default one. Open My Look, make your look and choose \"Make this my character\" (\"Make it mine\" on a phone). The studio links you back here.",
         "studio": "Open My Look",
+        "starterHint": "You're wearing the starter outfit.",
+        "starterChange": "Change it in My Look.",
         "unavailable": "The 3D character could not be shown on this device.",
         "backgrounds": "Background",
         "background": {

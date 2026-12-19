@@ -4,7 +4,7 @@ import { ArrowRight, RotateCcw, X } from "lucide-react";
 import { pieceHref } from "@/app/components/character/PiecePicker";
 import { Button, IconTile } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
-import { isOptional, knownPicks } from "@/lib/character";
+import { isOptional, knownPicks, STARTER_PIECE_IDS } from "@/lib/character";
 import { StudioDialog } from "./StudioDialog";
 import { useStudio, useStudioNames } from "./studio-context";
 
@@ -37,7 +37,9 @@ export function WearingSheet({ onClose }: { onClose: () => void }) {
           const name = pieceLabel(piece);
           const slot = slotLabel(piece.slot);
           const href = pieceHref(piece, wardrobe);
-          const removable = isOptional(manifest, piece.slot) && picks[piece.slot] === piece.id;
+          const chosen = picks[piece.slot] === piece.id;
+          const starter = !chosen && STARTER_PIECE_IDS.includes(piece.id);
+          const removable = isOptional(manifest, piece.slot) && chosen;
           return (
             <li
               key={piece.id}
@@ -53,7 +55,14 @@ export function WearingSheet({ onClose }: { onClose: () => void }) {
                 ) : (
                   <span className="block text-small font-bold break-words">{name}</span>
                 )}
-                <span className="block text-micro text-muted">{slot}</span>
+                <span className="flex flex-wrap items-center gap-1.5 text-micro text-muted">
+                  {slot}
+                  {starter && (
+                    <span title={t("starterNote")} className="rounded-full border-2 border-line bg-chip px-1.5 font-extrabold text-ink">
+                      {t("starterTag")}
+                    </span>
+                  )}
+                </span>
               </span>
               <span className="flex flex-none items-center gap-1.5">
                 <button

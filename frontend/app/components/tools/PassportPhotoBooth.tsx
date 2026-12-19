@@ -11,12 +11,12 @@ import type { Motion } from "@/app/components/model/character-scene";
 import { ActionPicker } from "@/app/components/studio/ActionPicker";
 import { StudioDialog } from "@/app/components/studio/StudioDialog";
 import { stageButton } from "@/app/components/studio/studio-ui";
-import { Button, buttonClasses } from "@/app/components/ui";
+import { Button } from "@/app/components/ui";
 import { PhotoBackdrop } from "@/app/components/tools/PhotoBackdrop";
 import { PhotoBackgroundPicker } from "@/app/components/tools/PhotoBackgroundPicker";
 import { Link } from "@/i18n/navigation";
 import { resolveAction } from "@/lib/character-actions";
-import { STUDIO_PATH, resolveOutfit } from "@/lib/character";
+import { STUDIO_PATH, resolveOutfit, withStarter } from "@/lib/character";
 import { ApiError, editorApi } from "@/lib/editor-api";
 import {
   PHOTO_RATIO,
@@ -84,8 +84,10 @@ export default function PassportPhotoBooth({
   const look = useMemo(() => {
     if (!manifest) return null;
     if (own && saved) return saved;
-    return wearing && wearing.length > 0 ? profileLook(manifest, saved, wearing) : null;
+    if (wearing && wearing.length > 0) return profileLook(manifest, saved, wearing);
+    return wearing ? withStarter(manifest, saved) : null;
   }, [manifest, own, saved, wearing]);
+  const starterOutfit = !own && wearing !== null && wearing.length === 0;
 
   const worn = useMemo(
     () => (manifest && look ? resolveOutfit(manifest, look).worn.map((entry) => entry.piece) : []),
@@ -155,7 +157,6 @@ export default function PassportPhotoBooth({
     }
   }
 
-  const waiting = manifest === null || (!own && wearing === null);
   const ready = look !== null && status === "ready";
 
   return (
@@ -181,19 +182,18 @@ export default function PassportPhotoBooth({
       }
     >
       {!look ? (
-        <div className="flex flex-col items-start gap-3">
-          <p role="status" className="max-w-measure text-small">
-            {waiting ? "" : t("noCharacter")}
-          </p>
-          {!waiting && (
-            <Link href={withReturn(STUDIO_PATH, "passport")} className={buttonClasses({ variant: "secondary", size: "sm" })}>
-              {t("studio")}
-            </Link>
-          )}
-        </div>
+        <p role="status" className="min-h-5 text-small" />
       ) : (
         <div className="flex flex-col gap-3">
           <p className="max-w-measure text-small text-muted max-md:[@media(height<700px)]:hidden">{t("lead")}</p>
+          {starterOutfit && (
+            <p className="max-w-measure text-small font-bold">
+              {t("starterHint")}{" "}
+              <Link href={withReturn(STUDIO_PATH, "passport")} className="link inline-flex min-h-11 items-center">
+                {t("starterChange")}
+              </Link>
+            </p>
+          )}
           <div className="grid grid-cols-1 gap-x-5 gap-y-2 md:grid-cols-[auto_minmax(0,1fr)] md:items-start md:gap-y-3">
           <div
             tabIndex={0}

@@ -34,6 +34,7 @@ import {
   fullSearch,
   isPackedStudioLink,
   isPoseId,
+  knownPicks,
   linkHasUnknownParts,
   resolveOutfit,
   sameLook,
@@ -402,7 +403,10 @@ function StudioApp({
     stage.current?.resetView();
   };
   const shareUrl = studioUrl(locale, search);
-  const clothes = worn.filter((piece) => !manifest.slots.find((entry) => entry.id === piece.slot)?.bodyLook);
+  const chosenIds = new Set(Object.values(knownPicks(manifest, state.look.pieces)));
+  const clothes = worn.filter(
+    (piece) => chosenIds.has(piece.id) && !manifest.slots.find((entry) => entry.id === piece.slot)?.bodyLook,
+  );
   const cardPieces = clothes.map((piece) => ({
     name: pieceLabel(piece),
     icon: cardIconSource(wardrobe[piece.id]?.icon),

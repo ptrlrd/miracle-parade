@@ -92,7 +92,7 @@ export const OWN_COLOR = "0";
 export const EMPTY_LOOK: Look = { pieces: {} };
 export const STARTER_PIECE_IDS: readonly number[] = [60372, 60386, 60387, 60388, 60536, 60381];
 export const STARTER_SKIN = "1";
-const COVER_SLOTS = ["top", "bottom"];
+const COVER_SLOTS = ["top", "bottom", "shoes", "socks"];
 export const HAIR_SLOT = "hair";
 export const STUDIO_PATH = "/tools/outfit-studio";
 export const WEAR_PARAM = "wear";
@@ -364,7 +364,9 @@ export function withStarter(manifest: CharacterManifest, look: Look | null): Loo
   }
   const filled = { ...picks };
   for (const slot of COVER_SLOTS) {
-    if (!(slot in filled) && !blocked.has(slot) && slot in starter) filled[slot] = starter[slot];
+    if (slot in filled || blocked.has(slot) || !(slot in starter)) continue;
+    filled[slot] = starter[slot];
+    for (const other of manifest.pieces[String(starter[slot])]?.blocks ?? []) blocked.add(other);
   }
   return { ...look, pieces: filled };
 }
