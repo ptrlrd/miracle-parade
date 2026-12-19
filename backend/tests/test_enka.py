@@ -5,7 +5,8 @@ import httpx
 import pytest
 
 from app.config import get_settings
-from app.services import enka
+from app.services import enka, studio_look
+from app.services.editing import SCOPE_PROFILE
 from app.services.importer import import_data
 from tests.test_market import grown, row, section, sold, species
 
@@ -398,3 +399,159 @@ def test_upstream_requests_are_bounded(monkeypatch):
     monkeypatch.setattr(get_settings(), "enka_timeout", 0.05)
     with pytest.raises(enka.EnkaSlow):
         enka.fetch(UID)
+
+
+LOOK_URL = "/api/editor/players/discord/{id}/look"
+
+
+def studio_piece(slot):
+    return {"file": f"p/{slot}.glb", "name": {"eng": slot}, "slot": slot}
+
+
+STUDIO = {
+    "body": {"file": "body.glb"},
+    "slots": [{"id": "hat"}, {"id": "hair", "body": True}, {"id": "top"}],
+    "skins": [{"id": "1", "color": "#ffccaa"}],
+    "pieces": {
+        "90001": studio_piece("hat"),
+        "90003": studio_piece("hair"),
+        "60372": studio_piece("top"),
+    },
+}
+
+
+@pytest.fixture()
+def studio(monkeypatch):
+    monkeypatch.setattr(studio_look, "manifest", lambda: studio_look.read_manifest(STUDIO))
+
+
+@pytest.fixture()
+def bot(make_bot):
+    return make_bot(name="mobai", scopes=(SCOPE_PROFILE,))
+
+
+def saved_character(db, name="id-member"):
+    from sqlalchemy import select
+
+    from app.models import User
+
+    db.expire_all()
+    user = db.scalar(select(User).where(User.discord_id == name))
+    return (user.planet or {}).get("character")
+
+
+def test_a_bot_saves_the_look_of_a_uid_for_a_linked_account(
+    login, bot, market, studio, monkeypatch, db
+):
+    login("member")
+    Upstream(monkeypatch, player())
+    response = bot.post(LOOK_URL.format(id="id-member"), {"uid": UID})
+    assert response.status_code == 200, response.text
+    assert response.json() == {
+        "uid": UID,
+        "saved": True,
+        "pieces": {"hat": 90001, "hair": 90003, "top": 60372},
+        "colors": {},
+        "worn": 2,
+        "left": 2,
+        "overlap": 0,
+        "replaced": False,
+    }
+    assert saved_character(db) == {"pieces": {"hat": 90001, "hair": 90003, "top": 60372}}
+
+
+def test_a_saved_look_is_replaced_and_its_colors_are_kept(
+    login, bot, market, studio, monkeypatch, db
+):
+    who = login("member")
+    saved = who.post(
+        "/api/auth/planet",
+        json={"character": {"pieces": {"top": 60372}, "skin": "2", "hair_color": "4"}},
+    )
+    assert saved.status_code == 200, saved.text
+    Upstream(monkeypatch, player())
+    body = bot.post(LOOK_URL.format(id="id-member"), {"uid": UID}).json()
+    assert body["replaced"] is True
+    assert body["colors"] == {"skin": "2", "hair_color": "4"}
+    assert saved_character(db)["skin"] == "2"
+    assert who.get("/api/auth/planet").json()["character"]["pieces"]["hat"] == 90001
+
+
+def test_the_rest_of_the_planet_is_untouched_by_a_saved_look(
+    login, bot, market, studio, monkeypatch, db
+):
+    who = login("member")
+    who.post("/api/auth/planet", json={"name": "Home", "galaxy": "g1"})
+    Upstream(monkeypatch, player())
+    bot.post(LOOK_URL.format(id="id-member"), {"uid": UID})
+    planet = who.get("/api/auth/planet").json()
+    assert (planet["name"], planet["galaxy"]) == ("Home", "g1")
+
+
+def test_a_look_with_nothing_the_studio_knows_saves_nothing(
+    login, bot, market, studio, monkeypatch, db
+):
+    login("member")
+    Upstream(monkeypatch, player(social_limbs_data=[], appearance_attrib_data={}))
+    body = bot.post(LOOK_URL.format(id="id-member"), {"uid": UID}).json()
+    assert body["saved"] is False
+    assert (body["pieces"], body["colors"], body["worn"]) == ({}, {}, 0)
+    assert saved_character(db) is None
+
+
+def test_an_account_that_does_not_exist_is_refused_before_any_lookup(
+    bot, market, studio, monkeypatch
+):
+    upstream = Upstream(monkeypatch, player())
+    assert bot.post(LOOK_URL.format(id="id-nobody"), {"uid": UID}).status_code == 404
+    assert upstream.calls == []
+
+
+def test_only_keys_with_the_profile_scope_may_save_a_look(login, make_bot, anon, market, studio):
+    login("member")
+    url = LOOK_URL.format(id="id-member")
+    assert anon.post(url, json={"uid": UID}).status_code in (401, 403)
+    assert login("admin").post(url, json={"uid": UID}).status_code == 403
+    other = make_bot(name="other", role="admin", scopes=("market:write",))
+    assert other.post(url, json={"uid": UID}).status_code == 403
+
+
+def test_a_bad_uid_or_extra_field_is_refused(login, bot, market, studio, monkeypatch):
+    login("member")
+    upstream = Upstream(monkeypatch, player())
+    url = LOOK_URL.format(id="id-member")
+    assert bot.post(url, json={"uid": "12"}).status_code == 422
+    assert bot.post(url, json={"uid": UID, "extra": 1}).status_code == 422
+    assert upstream.calls == []
+
+
+def test_a_look_follows_the_same_switch_and_upstream_errors(
+    login, bot, market, studio, monkeypatch
+):
+    login("member")
+    url = LOOK_URL.format(id="id-member")
+    Upstream(monkeypatch, status=400)
+    assert bot.post(url, json={"uid": UID}).status_code == 404
+    Upstream(monkeypatch, fail=httpx.ReadTimeout("slow"))
+    assert bot.post(url, {"uid": "700123457"}).status_code == 504
+    monkeypatch.setattr(get_settings(), "enka_enabled", False)
+    upstream = Upstream(monkeypatch, player())
+    assert bot.post(url, json={"uid": UID}).status_code == 503
+    assert upstream.calls == []
+
+
+def test_a_look_is_rate_limited_per_discord_user(login, bot, market, studio, monkeypatch):
+    login("member")
+    login("admin")
+    Upstream(monkeypatch, player())
+    codes = [bot.post(LOOK_URL.format(id="id-member"), {"uid": UID}).status_code for _ in range(8)]
+    assert codes[: enka.LOOKUPS_PER_MINUTE] == [200] * enka.LOOKUPS_PER_MINUTE
+    assert codes[enka.LOOKUPS_PER_MINUTE :] == [429, 429]
+    assert bot.post(LOOK_URL.format(id="id-admin"), {"uid": UID}).status_code == 200
+
+
+def test_an_unreachable_studio_manifest_is_unavailable(login, bot, market, monkeypatch):
+    login("member")
+    Upstream(monkeypatch, player())
+    monkeypatch.setattr(get_settings(), "studio_manifest_url", "")
+    assert bot.post(LOOK_URL.format(id="id-member"), {"uid": UID}).status_code == 503

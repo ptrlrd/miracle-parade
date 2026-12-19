@@ -6,6 +6,9 @@ import { Notice } from "@/app/components/contribute/shared";
 import { PLANET_NAME_MAX, setPlanetName, usePlanetName } from "@/app/components/planet/my-planet";
 import { setProfile } from "@/app/components/blueprints/social-store";
 import { editorApi } from "@/lib/editor-api";
+import { readCharacter, setCharacter } from "@/app/components/character/character-store";
+import { useCharacterManifest } from "@/app/components/character/manifest-store";
+import type { Look } from "@/lib/character";
 import { useTranslations } from "next-intl";
 import { Button, Select, TextInput } from "@/app/components/ui";
 import { SERVERS } from "@/lib/daily-reset";
@@ -22,6 +25,8 @@ import {
   importOutcome,
   planetFromPreview,
   playerFromPreview,
+  savedLookFromPreview,
+  type ImportField,
 } from "@/lib/enka-import";
 import { BestFriendsField } from "./BestFriendsField";
 import { setPlayer, usePlayer } from "./player-store";
@@ -29,9 +34,13 @@ import { setPlayer, usePlayer } from "./player-store";
 export const PLAYER_NAME_FIELD = "player-name-field";
 
 type Draft = Record<keyof PlayerProfile, string>;
-type Staged = { planet: string | null; friends: string[] | null };
+type Staged = {
+  planet: string | null;
+  friends: string[] | null;
+  look: { look: Look; worn: number; replaces: boolean } | null;
+};
 
-const NOTHING_STAGED: Staged = { planet: null, friends: null };
+const NOTHING_STAGED: Staged = { planet: null, friends: null, look: null };
 const FRIEND_SAVE_ATTEMPTS = 4;
 const FRIEND_SAVE_WAIT = 1500;
 
@@ -61,6 +70,8 @@ export function PlayerForm() {
   const [saving, setSaving] = useState(false);
   const [friendsFailed, setFriendsFailed] = useState(false);
   const planet = usePlanetName();
+  const studio = useCharacterManifest(true);
+  const [updateLook, setUpdateLook] = useState(true);
   const draft: Draft = edit && edit.base === player ? edit.draft : player;
   const labelClasses = "flex min-w-0 flex-col gap-1 text-small font-bold";
 
@@ -81,6 +92,7 @@ export function PlayerForm() {
     }
     setPlayer(checked.player);
     if (staged.planet !== null) setPlanetName(staged.planet);
+    if (staged.look && updateLook) setCharacter(staged.look.look);
     const friends = staged.friends;
     setEdit(null);
     setStaged(NOTHING_STAGED);
@@ -116,16 +128,32 @@ export function PlayerForm() {
           onImport={(preview) => {
             const before = { edit, staged };
             const friends = friendsFromPreview(preview);
+            const look =
+              studio.status === "ready"
+                ? savedLookFromPreview(studio.manifest, preview, readCharacter())
+                : null;
             setEdit({ base: player, draft: playerFromPreview(draft, preview) });
             setStaged({
               planet: preview.planet ? planetFromPreview(preview, planet, PLANET_NAME_MAX) : null,
               friends: friends.length > 0 ? friends : null,
+              look: look ? { look: look.look, worn: look.worn, replaces: look.replaced } : null,
             });
+            setUpdateLook(true);
             setWrong(null);
             setSaved(false);
             setFriendsFailed(false);
-            return importOutcome(preview, ["name", "server", "planet", "neighbors"], {
-              left: preview.dropped.neighbors,
+            const uses: ImportField[] = ["name", "server", "planet", "neighbors"];
+            const lookLeft =
+              studio.status !== "ready"
+                ? 0
+                : look
+                  ? look.left
+                  : preview.look.pieces.length + preview.dropped.pieces;
+            if (look) uses.push("look");
+            return importOutcome(preview, uses, {
+              left: preview.dropped.neighbors + lookLeft,
+              leftBy: { neighbors: preview.dropped.neighbors, pieces: lookLeft },
+              overlap: look?.overlap,
               undo: () => {
                 setEdit(before.edit);
                 setStaged(before.staged);
@@ -217,6 +245,26 @@ export function PlayerForm() {
       </div>
       {staged.planet !== null && staged.planet !== planet && (
         <p className="text-fine text-muted">{t("planetStaged", { name: staged.planet })}</p>
+      )}
+      {staged.look && (
+        <div className="flex flex-col gap-1 rounded-ctl bg-note p-3">
+          <label className="flex items-start gap-2 text-small font-bold">
+            <input
+              type="checkbox"
+              checked={updateLook}
+              onChange={(event) => setUpdateLook(event.target.checked)}
+              className="mt-1 size-4"
+            />
+            <span>{t("lookUpdate", { count: staged.look.worn })}</span>
+          </label>
+          <p className="text-fine text-muted">
+            {updateLook
+              ? staged.look.replaces
+                ? t("lookReplaces")
+                : t("lookStaged")
+              : t("lookKept")}
+          </p>
+        </div>
       )}
       {friendsFailed && <Notice tone="error">{t("friendsFailed")}</Notice>}
     </form>

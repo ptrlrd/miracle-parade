@@ -1,4 +1,5 @@
 import {
+  LOOK_COLORS,
   knownPicks,
   picksFromIds,
   withStarter,
@@ -21,8 +22,15 @@ export const PLANET_NAME_LIMIT = 40;
 
 export type ImportField = "name" | "planet" | "server" | "neighbors" | "prices" | "look";
 
+export type LeftKind = "pieces" | "neighbors" | "crops" | "shop";
+export type LeftBy = Partial<Record<LeftKind, number>>;
+
+export const LEFT_KINDS: readonly LeftKind[] = ["pieces", "neighbors", "crops", "shop"];
+
 export interface ImportOutcome {
   left: number;
+  leftBy?: LeftBy;
+  listing?: { name: string; server: GameServer | "" };
   filled: ImportField[];
   missing: ImportField[];
   overlap?: number;
@@ -66,7 +74,13 @@ export function foundFields(preview: EnkaPreview): ImportField[] {
 export function importOutcome(
   preview: EnkaPreview,
   uses: readonly ImportField[],
-  extra: { left: number; overlap?: number; undo?: () => void },
+  extra: {
+    left: number;
+    leftBy?: LeftBy;
+    listing?: { name: string; server: GameServer | "" };
+    overlap?: number;
+    undo?: () => void;
+  },
 ): ImportOutcome {
   const found = foundFields(preview);
   return {
@@ -124,20 +138,21 @@ export function marketFromPreview(
   draft: MarketDraft,
   preview: EnkaPreview,
   catalog: MarketCatalog,
-): { draft: MarketDraft; left: number; planet: string } {
+): { draft: MarketDraft; left: number; leftBy: LeftBy; planet: string } {
   const prices = { ...draft.prices };
-  let left = 0;
+  let cropsLeft = 0;
+  let shopLeft = 0;
   for (const found of preview.market.crops) {
     const crop = catalog.crops.find((each) => each.id === found.id);
     if (crop && cropPriceFits(crop, String(found.price))) prices[crop.id] = String(found.price);
-    else left += 1;
+    else cropsLeft += 1;
   }
   const goods = [...draft.goods];
   const goodPrices = { ...draft.goodPrices };
   for (const found of preview.market.shop) {
     const good = catalog.goods.find((each) => each.id === found.id);
     if (!good || (!goods.includes(good.id) && goods.length >= MAX_MARKET_GOODS)) {
-      left += 1;
+      shopLeft += 1;
       continue;
     }
     if (!goods.includes(good.id)) goods.push(good.id);
@@ -157,7 +172,11 @@ export function marketFromPreview(
       goods,
       goodPrices,
     },
-    left: left + preview.dropped.crops + preview.dropped.shop,
+    left: cropsLeft + shopLeft + preview.dropped.crops + preview.dropped.shop,
+    leftBy: {
+      crops: cropsLeft + preview.dropped.crops,
+      shop: shopLeft + preview.dropped.shop,
+    },
   };
 }
 
@@ -179,4 +198,32 @@ export function lookFromPreview(
     left: preview.look.pieces.length - known.length + preview.dropped.pieces,
     overlap: known.length - kept,
   };
+}
+
+export interface SavedLook {
+  look: Look;
+  worn: number;
+  left: number;
+  overlap: number;
+  replaced: boolean;
+}
+
+export function savedLookFromPreview(
+  manifest: CharacterManifest,
+  preview: EnkaPreview,
+  current: Look | null,
+): SavedLook | null {
+  const found = lookFromPreview(manifest, preview);
+  if (!found) return null;
+  const look: Look = { ...found.look };
+  for (const key of LOOK_COLORS) {
+    const kept = current?.[key];
+    if (kept) look[key] = kept;
+  }
+  const before = Object.entries(current?.pieces ?? {});
+  const now = look.pieces;
+  const replaced =
+    before.length > 0 &&
+    (before.length !== Object.keys(now).length || before.some(([slot, id]) => now[slot] !== id));
+  return { look, worn: found.worn, left: found.left, overlap: found.overlap, replaced };
 }

@@ -11,10 +11,6 @@ from app.services.editing import Forbidden
 
 router = APIRouter(prefix="/api/editor/enka", tags=["enka"])
 
-LOOKUPS_PER_MINUTE = 6
-LOOKUPS_PER_HOUR = 40
-HOUR_SECONDS = 3600
-
 
 class PreviewIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -40,6 +36,6 @@ def preview(
     if not enka.enabled():
         raise enka.EnkaOff("Importing from a UID is switched off.")
     who = str(principal.actor.user_id)
-    write_limiter.check(f"enka:{who}", LOOKUPS_PER_MINUTE)
-    write_limiter.check(f"enka-hour:{who}", LOOKUPS_PER_HOUR, window=HOUR_SECONDS)
+    write_limiter.check(f"enka:{who}", enka.LOOKUPS_PER_MINUTE)
+    write_limiter.check(f"enka-hour:{who}", enka.LOOKUPS_PER_HOUR, window=enka.HOUR_SECONDS)
     return enka.preview(db, body.uid)

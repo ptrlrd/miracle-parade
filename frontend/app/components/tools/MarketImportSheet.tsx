@@ -11,7 +11,7 @@ import { Button, TextInput } from "@/app/components/ui";
 import { ImportNotice, useImportRunner } from "@/app/components/ui/UidImport";
 import { StarCodeInput } from "@/app/components/ui/StarCodeInput";
 import { isServer } from "@/lib/daily-reset";
-import { importOutcome, marketFromPreview, type ImportOutcome } from "@/lib/enka-import";
+import { importOutcome, marketFromPreview, type ImportField, type ImportOutcome } from "@/lib/enka-import";
 import { starCodeError } from "@/lib/friend-card";
 import type { MarketCatalog, MarketDraft } from "@/lib/market-board";
 
@@ -49,14 +49,23 @@ export function MarketImportSheet({
 
   const start: MarketDraft = { ...initial, starCode, server };
 
-  const { phase, run } = useImportRunner({
+  const { phase, run, cancel } = useImportRunner({
     onBusy: setRunning,
     onImport: (preview) => {
       const filled = marketFromPreview(start, preview, catalog);
       const hadPlanet = planet;
       if (filled.planet && !planet) setPlanetName(filled.planet);
-      const outcome = importOutcome(preview, ["name", "planet", "server", "prices"], {
+      const keptPlanet = Boolean(planet);
+      const uses: ImportField[] = keptPlanet
+        ? ["name", "server", "prices"]
+        : ["name", "planet", "server", "prices"];
+      const outcome = importOutcome(preview, uses, {
         left: filled.left,
+        leftBy: filled.leftBy,
+        listing: {
+          name: filled.draft.name,
+          server: isServer(filled.draft.server) ? filled.draft.server : "",
+        },
         undo: () => setPlanetName(hadPlanet),
       });
       onImported(filled.draft, outcome, initial);
@@ -142,8 +151,10 @@ export function MarketImportSheet({
                 type="button"
                 variant="secondary"
                 className="min-h-12"
-                disabled={running}
-                onClick={() => onByHand(carried())}
+                onClick={() => {
+                  cancel();
+                  onByHand(carried());
+                }}
               >
                 {m("byHand")}
               </Button>
@@ -151,8 +162,10 @@ export function MarketImportSheet({
                 type="button"
                 variant="secondary"
                 className="min-h-12"
-                disabled={running}
-                onClick={() => onPicture(carried())}
+                onClick={() => {
+                  cancel();
+                  onPicture(carried());
+                }}
               >
                 {m("picture")}
               </Button>
@@ -162,7 +175,14 @@ export function MarketImportSheet({
         </div>
 
         <footer className="flex flex-none items-center gap-2 border-t-2 border-line bg-sheet px-3.5 pt-3 pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:rounded-b-[1.5rem] sm:px-5 sm:pb-5">
-          <Button variant="secondary" disabled={running} onClick={onClose} className="min-h-12">
+          <Button
+            variant="secondary"
+            onClick={() => {
+              cancel();
+              onClose();
+            }}
+            className="min-h-12"
+          >
             {t("cancel")}
           </Button>
           <Button type="submit" disabled={running || pending} className="min-h-12 flex-1">

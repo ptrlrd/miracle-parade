@@ -232,7 +232,11 @@
       "save": "Save",
       "saved": "Saved.",
       "planetStaged": "Your planet name will be set to {name} when you save.",
-      "friendsFailed": "Your details were saved, but your best friends could not be saved yet. Add them below."
+      "friendsFailed": "Your details were saved, but your best friends could not be saved yet. Add them below.",
+      "lookUpdate": "{count, plural, =1 {Update my outfit too (# piece worn)} other {Update my outfit too (# pieces worn)}}",
+      "lookStaged": "Your saved outfit will be set to what that player wears when you save, so your passport card shows it.",
+      "lookReplaces": "Your saved outfit will be replaced when you save. Your skin, hair and eye colors stay. Untick to keep your current look.",
+      "lookKept": "Your current look stays as it is."
     },
     "askStats": {
       "title": "Ask the site: most asked",
@@ -2777,7 +2781,7 @@
       "title": "Import from UID",
       "lead": "Puts the clothes your character is wearing in the game onto the model. Your current look is replaced and you can undo it.",
       "close": "Close",
-      "worn": "{count, plural, one {Imported # piece} other {Imported # pieces}}",
+      "worn": "{count, plural, =1 {Imported # piece} other {Imported # pieces}}",
       "colors": "Skin, hair and eye colors are not imported. Pick them in the studio."
     }
   },
@@ -4648,8 +4652,17 @@
     "filled": "Filled in: {fields}.",
     "onlyServer": "Only your server was found on that profile.",
     "missing": "Not found on the profile: {fields}.",
-    "left": "{count, plural, one {# thing was left out because the site does not list it yet.} other {# things were left out because the site does not list them yet.}}",
-    "overlap": "{count, plural, one {# piece shares a slot with another one, so only one of them fits.} other {# pieces share a slot with another one, so only one of each fits.}}",
+    "left": {
+      "other": "{count, plural, =1 {# thing was left out because the site does not list it yet.} other {# things were left out because the site does not list them yet.}}",
+      "pieces": "{count, plural, =1 {# outfit piece is not something the site lists yet.} other {# outfit pieces are not something the site lists yet.}}",
+      "neighbors": "{count, plural, =1 {# favorite Neighbor is not something the site lists yet.} other {# favorite Neighbors are not something the site lists yet.}}",
+      "crops": "{count, plural, =1 {# crop price could not be used because the crop is unknown or the price is out of range.} other {# crop prices could not be used because the crop is unknown or the price is out of range.}}",
+      "shop": "{count, plural, =1 {# stall item is not something the site lists yet.} other {# stall items are not something the site lists yet.}}"
+    },
+    "overlap": "{count, plural, =1 {# piece shares a slot with another one, so only one of them fits.} other {# pieces share a slot with another one, so only one of each fits.}}",
+    "listing": "Listing as {name} on {server}.",
+    "listingName": "Listing as {name}.",
+    "listingServer": "Listing on {server}.",
     "undo": "Undo import",
     "undone": "Import undone.",
     "fields": {

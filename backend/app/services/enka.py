@@ -9,13 +9,16 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
-from app.models import Entity
+from app.models import Entity, User
 from app.serialize import public_condition
-from app.services import market
+from app.services import market, studio_look
 from app.services.editing import NotFound, ServiceError
 
 logger = logging.getLogger("miracleparade.enka")
 
+LOOKUPS_PER_MINUTE = 6
+LOOKUPS_PER_HOUR = 40
+HOUR_SECONDS = 3600
 CACHE_MIN_SECONDS = 60
 CACHE_MAX_SECONDS = 3600
 CACHE_ENTRIES_MAX = 1000
@@ -332,3 +335,29 @@ def preview(session: Session, uid: str) -> dict[str, Any]:
             "shop": shop_dropped,
         },
     }
+
+
+def account_for_discord(session: Session, discord_id: str) -> User:
+    user = session.scalar(select(User).where(User.discord_id == discord_id, User.is_bot.is_(False)))
+    if user is None:
+        raise NotFound("No account for that Discord user.")
+    return user
+
+
+def look_for_uid(session: Session, uid: str, user: User) -> dict[str, Any]:
+    studio = studio_look.manifest()
+    found = preview(session, uid)
+    session.refresh(user, with_for_update=True)
+    saved = ((user.planet or {}).get("character")) or {}
+    ids = found["look"]["pieces"]
+    made = studio_look.look_from_ids(studio, ids, found["dropped"]["pieces"], saved)
+    if made is None:
+        return {
+            "uid": uid,
+            "look": None,
+            "worn": 0,
+            "left": len(ids) + found["dropped"]["pieces"],
+            "overlap": 0,
+            "replaced": False,
+        }
+    return {"uid": uid, **made}

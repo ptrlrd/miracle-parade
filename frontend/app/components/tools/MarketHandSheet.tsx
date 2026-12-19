@@ -86,6 +86,7 @@ export function MarketHandSheet({
   const uid = useId();
   const [draft, setDraft] = useState<MarketDraft>(initial);
   const [importNote, setImportNote] = useState(imported);
+  const [importUndone, setImportUndone] = useState(false);
   const [step, setStep] = useState(startAt);
   const [tried, setTried] = useState(-1);
   const [groupAt, setGroupAt] = useState<number | null>(null);
@@ -359,18 +360,24 @@ export function MarketHandSheet({
               {fb("checking")}
             </p>
           )}
+          {ready && importUndone && !importNote && (
+            <div className="mb-3">
+              <ImportNotice phase={{ kind: "undone" }} />
+            </div>
+          )}
           {ready && importNote && (
             <div className="mb-3">
               <ImportNotice
                 phase={{
                   kind: "done",
-                  outcome: draft === initial ? importNote.outcome : { ...importNote.outcome, undo: undefined },
+                  outcome: draft === initial ? importNote.outcome : { ...importNote.outcome, undo: undefined, listing: undefined },
                 }}
                 onUndo={() => {
                   importNote.outcome.undo?.();
                   setDraft(importNote.before);
                   setStep(0);
                   setImportNote(null);
+                  setImportUndone(true);
                 }}
               />
             </div>

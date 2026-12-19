@@ -8,6 +8,7 @@ import { Notice } from "@/app/components/contribute/shared";
 import { Button, TextInput } from "@/app/components/ui";
 import { ApiError, editorApi } from "@/lib/editor-api";
 import {
+  LEFT_KINDS,
   UID_PATTERN,
   cleanUid,
   importProblem,
@@ -71,6 +72,14 @@ export function useImportRunner({
   const busy = useRef(false);
   const baseline = useRef<unknown>(undefined);
   const armed = useRef(false);
+  const attempt = useRef(0);
+
+  useEffect(
+    () => () => {
+      attempt.current += 1;
+    },
+    [],
+  );
 
   useEffect(() => {
     if (phase.kind !== "done" || !phase.outcome.undo) return;
@@ -93,21 +102,35 @@ export function useImportRunner({
     }
     busy.current = true;
     armed.current = false;
+    attempt.current += 1;
+    const mine = attempt.current;
     onBusy?.(true);
     setPhase({ kind: "loading" });
     try {
       const preview = await editorApi.importPlayer(uid);
+      if (attempt.current !== mine) return;
       const outcome = previewIsEmpty(preview) ? null : onImport(preview);
       if (outcome && outcome.filled.length > 0) setPhase({ kind: "done", outcome });
       else setPhase({ kind: "problem", key: "nothing" });
     } catch (failure) {
+      if (attempt.current !== mine) return;
       const key = importProblem(failure instanceof ApiError ? failure.status : null);
       if (key === "off") knownAvailable = false;
       setPhase({ kind: "problem", key });
     } finally {
-      busy.current = false;
-      onBusy?.(false);
+      if (attempt.current === mine) {
+        busy.current = false;
+        onBusy?.(false);
+      }
     }
+  }
+
+  function cancel() {
+    if (!busy.current) return;
+    attempt.current += 1;
+    busy.current = false;
+    onBusy?.(false);
+    setPhase({ kind: "idle" });
   }
 
   function undo() {
@@ -116,7 +139,7 @@ export function useImportRunner({
     setPhase({ kind: "undone" });
   }
 
-  return { phase, run, undo, setPhase };
+  return { phase, run, undo, cancel, setPhase };
 }
 
 export function ImportNotice({
@@ -127,6 +150,7 @@ export function ImportNotice({
   onUndo?: () => void;
 }) {
   const t = useTranslations("uidImport");
+  const serverName = useTranslations("server.names");
   const format = useSiteFormatter();
   if (phase.kind === "loading") {
     return (
@@ -140,22 +164,39 @@ export function ImportNotice({
   }
   if (phase.kind === "undone") return <Notice tone="info">{t("undone")}</Notice>;
   if (phase.kind !== "done") return null;
-  const { filled, missing, left, overlap, undo } = phase.outcome;
+  const { filled, missing, left, leftBy, listing, overlap, undo } = phase.outcome;
   const names = (fields: typeof filled) =>
     format.list(
       fields.map((field) => t(`fields.${field}`)),
       { type: "conjunction" },
     );
+  const leftOut = leftBy
+    ? LEFT_KINDS.filter((kind) => (leftBy[kind] ?? 0) > 0).map((kind) =>
+        t(`left.${kind}`, { count: leftBy[kind] ?? 0 }),
+      )
+    : left > 0
+      ? [t("left.other", { count: left })]
+      : [];
+  const listed = listing
+    ? listing.name && listing.server
+      ? t("listing", { name: listing.name, server: serverName(listing.server) })
+      : listing.name
+        ? t("listingName", { name: listing.name })
+        : listing.server
+          ? t("listingServer", { server: serverName(listing.server) })
+          : ""
+    : "";
   const onlyServer = filled.length === 1 && filled[0] === "server";
-  const clean = missing.length === 0 && left === 0 && !overlap && !onlyServer;
+  const clean = missing.length === 0 && leftOut.length === 0 && !overlap && !onlyServer;
   return (
     <Notice tone={clean ? "done" : "info"}>
       <span className="block">
         {onlyServer ? t("onlyServer") : t("filled", { fields: names(filled) })}
         {missing.length > 0 && ` ${t("missing", { fields: names(missing) })}`}
-        {left > 0 && ` ${t("left", { count: left })}`}
+        {leftOut.map((text) => ` ${text}`).join("")}
         {!!overlap && overlap > 0 && ` ${t("overlap", { count: overlap })}`}
       </span>
+      {listed && <span className="mt-1 block font-bold">{listed}</span>}
       {undo && onUndo && (
         <Button type="button" variant="quiet" size="sm" className="mt-1 min-h-11" onClick={onUndo}>
           {t("undo")}

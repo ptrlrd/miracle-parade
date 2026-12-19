@@ -15,8 +15,8 @@ from app.deps import (
     require_writer_request,
     write_limiter,
 )
-from app.routes.auth import PLANET_NAME_MAX, PlayerIn
-from app.services import collections, editing, insights, notify, players, stats
+from app.routes.auth import PLANET_NAME_MAX, CharacterIn, PlayerIn
+from app.services import collections, editing, enka, insights, notify, players, stats
 from app.services.editing import Actor, Invalid
 
 router = APIRouter(prefix="/api/editor", tags=["editor"])
@@ -204,6 +204,52 @@ def save_discord_player(
     )
     db.commit()
     return saved
+
+
+class DiscordLookIn(StrictModel):
+    uid: str = Field(pattern=r"^\d{6,12}$")
+
+
+@router.post(
+    "/players/discord/{discord_id}/look",
+    description="Look up an in-game UID and save the outfit that player is wearing as the saved "
+    "look of the account signed in with one Discord user, so their passport card shows it. "
+    "Only pieces the outfit studio knows are used, the body is never left bare, and the saved "
+    "skin, hair and eye colors are kept. The answer says whether a look was saved, the pieces "
+    "and colors saved, how many pieces were worn, how many were left out, how many shared a "
+    "slot with another piece, and whether an earlier look was replaced. The account must "
+    "exist (404 otherwise); an unknown UID answers 404, a lookup switched off answers 503 and "
+    "too many tries for one Discord user answer 429. "
+    "Only API keys with the profile:write scope may save.",
+)
+def save_discord_look(
+    body: DiscordLookIn,
+    discord_id: str = Path(pattern=DISCORD_ID),
+    actor: Actor = Depends(require_actor),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    players.require_profile_bot(actor)
+    if not enka.enabled():
+        raise enka.EnkaOff("Importing from a UID is switched off.")
+    write_limiter.check(f"enka-look:{discord_id}", enka.LOOKUPS_PER_MINUTE)
+    write_limiter.check(
+        f"enka-look-hour:{discord_id}", enka.LOOKUPS_PER_HOUR, window=enka.HOUR_SECONDS
+    )
+    user = enka.account_for_discord(db, discord_id)
+    answer = enka.look_for_uid(db, body.uid, user)
+    look = answer.pop("look")
+    if look is None:
+        db.rollback()
+        return {**answer, "saved": False, "pieces": {}, "colors": {}}
+    try:
+        character = CharacterIn.model_validate(look).model_dump(exclude_none=True)
+    except ValidationError as wrong:
+        db.rollback()
+        raise Invalid(_readable(wrong)) from wrong
+    user.planet = {**(user.planet or {}), "character": character}
+    db.commit()
+    colors = {key: value for key, value in character.items() if key != "pieces"}
+    return {**answer, "saved": True, "pieces": character["pieces"], "colors": colors}
 
 
 class BotServerIn(StrictModel):

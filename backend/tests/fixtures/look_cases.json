@@ -1,0 +1,367 @@
+{
+  "manifest": {
+    "body": {
+      "file": "body.glb"
+    },
+    "slots": [
+      {
+        "id": "hat",
+        "label": {
+          "eng": "Hat"
+        }
+      },
+      {
+        "id": "hair",
+        "label": {
+          "eng": "Hair"
+        },
+        "body": true
+      },
+      {
+        "id": "top",
+        "label": {
+          "eng": "Top"
+        }
+      },
+      {
+        "id": "bottom",
+        "label": {
+          "eng": "Bottom"
+        }
+      },
+      {
+        "id": "shoes",
+        "label": {
+          "eng": "Shoes"
+        }
+      },
+      {
+        "id": "socks",
+        "label": {
+          "eng": "Socks"
+        }
+      }
+    ],
+    "skins": [
+      {
+        "id": "1",
+        "name": "Light",
+        "color": "#ffccaa"
+      },
+      {
+        "id": "2",
+        "name": "Tan",
+        "color": "#aa8866"
+      }
+    ],
+    "pieces": {
+      "10": {
+        "file": "p/hat.glb",
+        "name": {
+          "eng": "hat"
+        },
+        "slot": "hat",
+        "hides": [],
+        "attach": null
+      },
+      "11": {
+        "file": "p/hair.glb",
+        "name": {
+          "eng": "hair"
+        },
+        "slot": "hair",
+        "hides": [],
+        "attach": null
+      },
+      "20": {
+        "file": "p/top.glb",
+        "name": {
+          "eng": "top"
+        },
+        "slot": "top",
+        "hides": [],
+        "attach": null
+      },
+      "21": {
+        "file": "p/top.glb",
+        "name": {
+          "eng": "top"
+        },
+        "slot": "top",
+        "hides": [],
+        "attach": null,
+        "blocks": [
+          "bottom"
+        ]
+      },
+      "30": {
+        "file": "p/bottom.glb",
+        "name": {
+          "eng": "bottom"
+        },
+        "slot": "bottom",
+        "hides": [],
+        "attach": null
+      },
+      "41": {
+        "file": "p/shoes.glb",
+        "name": {
+          "eng": "shoes"
+        },
+        "slot": "shoes",
+        "hides": [],
+        "attach": null,
+        "gameSlots": [
+          5
+        ]
+      },
+      "42": {
+        "file": "p/socks.glb",
+        "name": {
+          "eng": "socks"
+        },
+        "slot": "socks",
+        "hides": [],
+        "attach": null,
+        "gameSlots": [
+          5
+        ]
+      },
+      "60372": {
+        "file": "p/top.glb",
+        "name": {
+          "eng": "top"
+        },
+        "slot": "top",
+        "hides": [],
+        "attach": null
+      },
+      "60386": {
+        "file": "p/bottom.glb",
+        "name": {
+          "eng": "bottom"
+        },
+        "slot": "bottom",
+        "hides": [],
+        "attach": null
+      },
+      "60387": {
+        "file": "p/shoes.glb",
+        "name": {
+          "eng": "shoes"
+        },
+        "slot": "shoes",
+        "hides": [],
+        "attach": null
+      },
+      "60388": {
+        "file": "p/socks.glb",
+        "name": {
+          "eng": "socks"
+        },
+        "slot": "socks",
+        "hides": [],
+        "attach": null
+      },
+      "60536": {
+        "file": "p/hat.glb",
+        "name": {
+          "eng": "hat"
+        },
+        "slot": "hat",
+        "hides": [],
+        "attach": null
+      },
+      "60381": {
+        "file": "p/hat.glb",
+        "name": {
+          "eng": "hat"
+        },
+        "slot": "hat",
+        "hides": [],
+        "attach": null
+      },
+      "99": {
+        "slot": "hat"
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "plain outfit gets the starter cover",
+      "ids": [
+        10,
+        20,
+        30,
+        999
+      ],
+      "dropped": 1,
+      "current": null,
+      "expected": {
+        "look": {
+          "pieces": {
+            "hat": 10,
+            "top": 20,
+            "bottom": 30,
+            "shoes": 60387,
+            "socks": 60388
+          }
+        },
+        "worn": 5,
+        "left": 2,
+        "overlap": 0,
+        "replaced": false
+      }
+    },
+    {
+      "name": "a dress blocks the bottom it was listed with",
+      "ids": [
+        21,
+        30
+      ],
+      "dropped": 0,
+      "current": null,
+      "expected": {
+        "look": {
+          "pieces": {
+            "bottom": 30,
+            "top": 60372,
+            "shoes": 60387,
+            "socks": 60388
+          }
+        },
+        "worn": 4,
+        "left": 0,
+        "overlap": 1,
+        "replaced": false
+      }
+    },
+    {
+      "name": "pieces sharing a game slot keep the later one",
+      "ids": [
+        41,
+        42
+      ],
+      "dropped": 0,
+      "current": null,
+      "expected": {
+        "look": {
+          "pieces": {
+            "socks": 42,
+            "top": 60372,
+            "bottom": 60386,
+            "shoes": 60387
+          }
+        },
+        "worn": 4,
+        "left": 0,
+        "overlap": 1,
+        "replaced": false
+      }
+    },
+    {
+      "name": "body look slots are not counted as worn",
+      "ids": [
+        11,
+        10
+      ],
+      "dropped": 0,
+      "current": null,
+      "expected": {
+        "look": {
+          "pieces": {
+            "hair": 11,
+            "hat": 10,
+            "top": 60372,
+            "bottom": 60386,
+            "shoes": 60387,
+            "socks": 60388
+          }
+        },
+        "worn": 5,
+        "left": 0,
+        "overlap": 0,
+        "replaced": false
+      }
+    },
+    {
+      "name": "saved colors are kept and a different outfit is a replacement",
+      "ids": [
+        10
+      ],
+      "dropped": 2,
+      "current": {
+        "pieces": {
+          "hair": 11,
+          "hat": 10
+        },
+        "skin": "2",
+        "hair_color": "3"
+      },
+      "expected": {
+        "look": {
+          "pieces": {
+            "hat": 10,
+            "top": 60372,
+            "bottom": 60386,
+            "shoes": 60387,
+            "socks": 60388
+          },
+          "skin": "2",
+          "hair_color": "3"
+        },
+        "worn": 5,
+        "left": 2,
+        "overlap": 0,
+        "replaced": true
+      }
+    },
+    {
+      "name": "the same pieces are not a replacement",
+      "ids": [
+        60372
+      ],
+      "dropped": 0,
+      "current": {
+        "pieces": {
+          "top": 60372,
+          "bottom": 60386,
+          "shoes": 60387,
+          "socks": 60388
+        }
+      },
+      "expected": {
+        "look": {
+          "pieces": {
+            "top": 60372,
+            "bottom": 60386,
+            "shoes": 60387,
+            "socks": 60388
+          }
+        },
+        "worn": 4,
+        "left": 0,
+        "overlap": 0,
+        "replaced": false
+      }
+    },
+    {
+      "name": "nothing the studio knows gives no look",
+      "ids": [
+        999,
+        98,
+        99
+      ],
+      "dropped": 4,
+      "current": null,
+      "expected": null
+    },
+    {
+      "name": "an empty list gives no look",
+      "ids": [],
+      "dropped": 3,
+      "current": null,
+      "expected": null
+    }
+  ]
+}

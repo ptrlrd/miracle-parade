@@ -33,7 +33,11 @@ export default function UidLookDialog({ onClose }: { onClose: () => void }) {
             if (!found) return null;
             send({ type: "load", look: found.look, source: { kind: "custom" } });
             announce(t("worn", { count: found.worn }));
-            return importOutcome(preview, ["look"], { left: found.left, overlap: found.overlap });
+            return importOutcome(preview, ["look"], {
+              left: found.left,
+              leftBy: { pieces: found.left },
+              overlap: found.overlap,
+            });
           }}
         />
         <p className="text-fine text-muted">{t("colors")}</p>

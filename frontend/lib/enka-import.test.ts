@@ -1,5 +1,6 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { readManifest, resolveOutfit, type CharacterManifest } from "./character";
+import { readManifest, resolveOutfit, type CharacterManifest, type Look } from "./character";
 import {
   cleanUid,
   foundFields,
@@ -9,10 +10,12 @@ import {
   lookFromPreview,
   marketFromPreview,
   planetFromPreview,
+  savedLookFromPreview,
   playerFromPreview,
   previewIsEmpty,
   type EnkaPreview,
 } from "./enka-import";
+import { hasCharacter } from "./passport-photo";
 import { EMPTY_DRAFT, type MarketCatalog } from "./market-board";
 
 function piece(slot: string) {
@@ -117,7 +120,7 @@ describe("planetFromPreview", () => {
 
 describe("marketFromPreview", () => {
   it("fills crop prices and stall items the catalog knows and counts the rest", () => {
-    const { draft, left, planet } = marketFromPreview(EMPTY_DRAFT, preview(), catalog);
+    const { draft, left, leftBy, planet } = marketFromPreview(EMPTY_DRAFT, preview(), catalog);
     expect(draft.prices).toEqual({ tomato: "31" });
     expect(draft.goods).toEqual(["furniture.1", "furniture.2", "furniture.3"]);
     expect(draft.goodPrices).toEqual({
@@ -129,6 +132,7 @@ describe("marketFromPreview", () => {
     expect(planet).toBe("Test Planet");
     expect(draft.server).toBe("asia");
     expect(left).toBe(2 + 1 + 1 + 1);
+    expect(leftBy).toEqual({ crops: 3, shop: 2 });
   });
 
   it("keeps what is already in the draft", () => {
@@ -221,5 +225,63 @@ describe("friendsFromPreview", () => {
     const neighbors = ["neighbor.1010", "neighbor.1018", "neighbor.1017", "neighbor.5"];
     expect(friendsFromPreview(preview({ neighbors }))).toEqual(neighbors.slice(0, 3));
     expect(friendsFromPreview(preview({ neighbors: [] }))).toEqual([]);
+  });
+});
+
+interface SharedCase {
+  name: string;
+  ids: number[];
+  dropped: number;
+  current: Look | null;
+  expected: { look: Look; worn: number; left: number; overlap: number; replaced: boolean } | null;
+}
+
+const shared = JSON.parse(
+  readFileSync(new URL("../../backend/tests/fixtures/look_cases.json", import.meta.url), "utf8"),
+) as { manifest: unknown; cases: SharedCase[] };
+const sharedManifest = readManifest(shared.manifest) as CharacterManifest;
+
+describe("savedLookFromPreview", () => {
+  for (const each of shared.cases) {
+    it(`matches the shared case: ${each.name}`, () => {
+      const found = savedLookFromPreview(
+        sharedManifest,
+        preview({ look: { pieces: each.ids }, dropped: { pieces: each.dropped, neighbors: 0, crops: 0, shop: 0 } }),
+        each.current,
+      );
+      if (each.expected === null) {
+        expect(found).toBeNull();
+        return;
+      }
+      expect(found).toEqual(each.expected);
+    });
+  }
+
+  it("gives a saved look the passport card picks up and dresses the imported pieces", () => {
+    const found = savedLookFromPreview(sharedManifest, preview({ look: { pieces: [10, 20] } }), null);
+    expect(found).not.toBeNull();
+    const look = (found as NonNullable<typeof found>).look;
+    expect(hasCharacter(look)).toBe(true);
+    const worn = resolveOutfit(sharedManifest, look).worn.map((entry) => entry.piece.id);
+    expect(worn).toEqual(expect.arrayContaining([10, 20, 60386, 60387, 60388]));
+    expect(hasCharacter({ pieces: {} })).toBe(false);
+  });
+});
+
+describe("count wording", () => {
+  it("picks the singular by an exact match so no locale's plural rules are needed", () => {
+    const messages = JSON.parse(readFileSync(new URL("../messages/eng.json", import.meta.url), "utf8")) as {
+      uidImport: Record<string, unknown>;
+      studio: { uid: { worn: string } };
+    };
+    const counted = [
+      ...Object.values(messages.uidImport.left as Record<string, string>),
+      messages.uidImport.overlap as string,
+      messages.studio.uid.worn,
+    ];
+    for (const text of counted) {
+      expect(text).toContain("plural, =1 {");
+      expect(text).not.toContain("plural, one");
+    }
   });
 });
