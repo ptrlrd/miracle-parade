@@ -12,18 +12,20 @@ import { ActionPicker } from "@/app/components/studio/ActionPicker";
 import { StudioDialog } from "@/app/components/studio/StudioDialog";
 import { stageButton } from "@/app/components/studio/studio-ui";
 import { Button, buttonClasses } from "@/app/components/ui";
+import { PhotoBackdrop } from "@/app/components/tools/PhotoBackdrop";
+import { PhotoBackgroundPicker } from "@/app/components/tools/PhotoBackgroundPicker";
 import { Link } from "@/i18n/navigation";
 import { resolveAction } from "@/lib/character-actions";
 import { STUDIO_PATH, resolveOutfit } from "@/lib/character";
 import { ApiError, editorApi } from "@/lib/editor-api";
 import {
-  BACKDROP_CSS,
   PHOTO_RATIO,
   PHOTO_SIZE,
   blobBase64,
   composePhoto,
   hasCharacter,
 } from "@/lib/passport-photo";
+import { readBackground, writeBackground, type PhotoBackgroundId } from "@/lib/passport-backgrounds";
 import { profileLook } from "@/lib/profile-look";
 import { withReturn } from "@/lib/studio-return";
 
@@ -59,7 +61,13 @@ export default function PassportPhotoBooth({
   const [status, setStatus] = useState<StageStatus>("loading");
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState("");
+  const [background, setBackground] = useState<PhotoBackgroundId>(readBackground);
   const own = hasCharacter(saved);
+
+  const chooseBackground = (id: PhotoBackgroundId) => {
+    setBackground(id);
+    writeBackground(id);
+  };
 
   useEffect(() => {
     if (own) return;
@@ -138,7 +146,7 @@ export default function PassportPhotoBooth({
     setBusy(true);
     setProblem("");
     try {
-      const picture = await composePhoto(figure);
+      const picture = await composePhoto(figure, background);
       const result = await editorApi.setPassportPhoto(await blobBase64(picture));
       onSaved(result.photo);
     } catch (error) {
@@ -185,16 +193,17 @@ export default function PassportPhotoBooth({
         </div>
       ) : (
         <div className="flex flex-col gap-3">
-          <p className="max-w-measure text-small text-muted">{t("lead")}</p>
-          <div className="flex flex-col gap-3 md:flex-row md:items-start md:gap-5">
+          <p className="max-w-measure text-small text-muted max-md:[@media(height<700px)]:hidden">{t("lead")}</p>
+          <div className="grid grid-cols-1 gap-x-5 gap-y-2 md:grid-cols-[auto_minmax(0,1fr)] md:items-start md:gap-y-3">
           <div
             tabIndex={0}
             role="group"
             aria-label={t("frame")}
             onKeyDown={keys}
-            style={{ backgroundImage: BACKDROP_CSS, aspectRatio: `${PHOTO_RATIO.width} / ${PHOTO_RATIO.height}` }}
-            className="relative isolate mx-auto w-[min(100%,calc(46dvh*5/7))] shrink-0 overflow-hidden md:mx-0 md:w-[min(18rem,calc(56dvh*5/7))] rounded-tile border-[3px] border-paper outline-offset-2 focus-visible:outline-[3px] focus-visible:outline-focus"
+            style={{ aspectRatio: `${PHOTO_RATIO.width} / ${PHOTO_RATIO.height}` }}
+            className="relative isolate mx-auto w-[min(100%,calc(36dvh*5/7))] max-md:[@media(height<700px)]:w-[min(100%,calc(28dvh*5/7))] shrink-0 overflow-hidden md:col-start-1 md:row-span-2 md:row-start-1 md:mx-0 md:w-[min(18rem,calc(56dvh*5/7))] rounded-tile border-[3px] border-paper outline-offset-2 focus-visible:outline-[3px] focus-visible:outline-focus"
           >
+            <PhotoBackdrop id={background} className="absolute inset-0 -z-10 size-full" />
             <CharacterStage
               ref={handle}
               look={look}
@@ -219,7 +228,10 @@ export default function PassportPhotoBooth({
               </p>
             )}
           </div>
-          <div className="mx-auto flex w-[min(100%,26rem)] flex-col gap-3 md:mx-0 md:min-w-0 md:flex-1">
+          <div className="mx-auto w-[min(100%,26rem)] md:hidden">
+            <PhotoBackgroundPicker value={background} onChange={chooseBackground} />
+          </div>
+          <div className="mx-auto flex w-[min(100%,26rem)] flex-col gap-3 md:col-start-2 md:row-start-1 md:row-span-2 md:mx-0 md:min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               {index && (
                 <ActionPicker index={index} value={pose} unavailable={unavailable} onChange={pick} className="min-w-0 flex-1" />
@@ -272,6 +284,9 @@ export default function PassportPhotoBooth({
               </div>
             </div>
             <p className="text-fine text-muted">{t("keys")}</p>
+            <div className="hidden md:block">
+              <PhotoBackgroundPicker value={background} onChange={chooseBackground} />
+            </div>
           </div>
           </div>
         </div>

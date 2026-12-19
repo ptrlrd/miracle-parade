@@ -1,5 +1,44 @@
-import { describe, expect, it } from "vitest";
-import { PHOTO_RATIO, PHOTO_SIZE, hasCharacter } from "./passport-photo";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+const order: string[] = [];
+
+vi.mock("./passport-backgrounds", async (original) => ({
+  ...(await original<typeof import("./passport-backgrounds")>()),
+  paintBackground: (id: string) => order.push(`paint:${id}`),
+}));
+
+import { PHOTO_RATIO, PHOTO_SIZE, composePhoto, hasCharacter } from "./passport-photo";
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  order.length = 0;
+});
+
+describe("composing the photo", () => {
+  it("paints the chosen background before drawing the figure", async () => {
+    const context = { drawImage: () => order.push("figure") };
+    const canvas = {
+      width: 0,
+      height: 0,
+      getContext: () => context,
+      toBlob: (done: (blob: Blob) => void) => done(new Blob(["x"], { type: "image/webp" })),
+    };
+    vi.stubGlobal("document", { createElement: () => canvas });
+    vi.stubGlobal(
+      "Image",
+      class {
+        onload: () => void = () => undefined;
+        set src(_: string) {
+          queueMicrotask(() => this.onload());
+        }
+      },
+    );
+    await composePhoto("figure.png", "meadow");
+    expect(order).toEqual(["paint:meadow", "figure"]);
+    expect(canvas.width).toBe(PHOTO_SIZE.width);
+    expect(canvas.height).toBe(PHOTO_SIZE.height);
+  });
+});
 
 describe("passport photo", () => {
   it("captures at the shape of the frame and at least twice its largest drawn size", () => {

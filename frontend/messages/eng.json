@@ -3427,7 +3427,18 @@
         "off": "Photo uploads are not available right now.",
         "noCharacter": "Your avatar is still the default one. Open My Look, make your look and choose \"Make this my character\" (\"Make it mine\" on a phone). The studio links you back here.",
         "studio": "Open My Look",
-        "unavailable": "The 3D character could not be shown on this device."
+        "unavailable": "The 3D character could not be shown on this device.",
+        "backgrounds": "Background",
+        "background": {
+          "sky": "Sky",
+          "dawn": "Dawn",
+          "sunset": "Sunset",
+          "night": "Starry night",
+          "starsea": "Starsea",
+          "meadow": "Meadow",
+          "snowfall": "Snowfall",
+          "paper": "Pale paper"
+        }
       },
       "passport": {
         "title": "Your passport",

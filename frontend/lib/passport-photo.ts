@@ -1,24 +1,8 @@
-import { tint } from "@/lib/share-card/passport-palette";
+import { paintBackground, type PhotoBackgroundId } from "@/lib/passport-backgrounds";
 
 export const PHOTO_RATIO = { width: 5, height: 7 } as const;
 export const PHOTO_SIZE = { width: 720, height: 1008 } as const;
 export const PHOTO_QUALITY = 0.9;
-
-export function backdropGradient(context: CanvasRenderingContext2D, width: number, height: number): void {
-  const sky = context.createLinearGradient(0, 0, 0, height);
-  sky.addColorStop(0, tint("backdrop-sky"));
-  sky.addColorStop(0.46, tint("backdrop-mid"));
-  sky.addColorStop(1, tint("backdrop-ground"));
-  context.fillStyle = sky;
-  context.fillRect(0, 0, width, height);
-  const glow = context.createRadialGradient(width * 0.5, height * 0.5, 0, width * 0.5, height * 0.5, height * 0.55);
-  glow.addColorStop(0, tint("blob-gold"));
-  glow.addColorStop(1, tint("blob-gold-clear"));
-  context.fillStyle = glow;
-  context.fillRect(0, 0, width, height);
-}
-
-export const BACKDROP_CSS = `radial-gradient(circle at 50% 50%, ${tint("blob-gold")} 0%, ${tint("blob-gold-clear")} 55%), linear-gradient(180deg, ${tint("backdrop-sky")} 0%, ${tint("backdrop-mid")} 46%, ${tint("backdrop-ground")} 100%)`;
 
 function load(source: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
@@ -45,14 +29,14 @@ function encode(canvas: HTMLCanvasElement): Promise<Blob> {
   });
 }
 
-export async function composePhoto(figure: string): Promise<Blob> {
+export async function composePhoto(figure: string, background: PhotoBackgroundId): Promise<Blob> {
   const { width, height } = PHOTO_SIZE;
   const canvas = document.createElement("canvas");
   canvas.width = width;
   canvas.height = height;
   const context = canvas.getContext("2d");
   if (!context) throw new Error("canvas");
-  backdropGradient(context, width, height);
+  paintBackground(background, context, width, height);
   context.drawImage(await load(figure), 0, 0, width, height);
   return encode(canvas);
 }

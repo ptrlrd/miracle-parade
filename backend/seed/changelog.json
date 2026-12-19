@@ -11,6 +11,13 @@
         "href": "/changelog"
       },
       {
+        "date": "2026-12-18",
+        "title": {
+          "eng": "Passport photos now have eight backgrounds to choose from"
+        },
+        "href": "/tools/passport"
+      },
+      {
         "date": "2026-12-17",
         "title": {
           "eng": "Chinese and Korean text now uses fonts that draw the right character shapes for its language, and pages outside Japanese load much less font data"
