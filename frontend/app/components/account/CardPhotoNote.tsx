@@ -29,9 +29,12 @@ export function CardPhotoNote() {
 
   if (recipe) {
     return (
-      <div className="flex flex-wrap items-center gap-2">
-        <UpdateCardPhoto recipe={recipe} onUpdated={() => setRetake(false)} />
-      </div>
+      <>
+        <p className="text-fine text-muted">{t("lookOneTap")}</p>
+        <div className="flex flex-wrap items-center gap-2">
+          <UpdateCardPhoto recipe={recipe} onUpdated={() => setRetake(false)} />
+        </div>
+      </>
     );
   }
 

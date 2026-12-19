@@ -126,7 +126,7 @@ function PhotoRetake({
   }, [end, ready, dressed, resolved, recipe]);
 
   return (
-    <div role="status" className="flex basis-full items-center gap-3">
+    <div role="status" className="order-last flex basis-full items-center gap-3">
       {look && (
         <div
           style={{ width: PREVIEW.width, height: PREVIEW.height }}
@@ -156,10 +156,14 @@ function PhotoRetake({
 export function UpdateCardPhoto({
   recipe,
   onUpdated,
+  onWorking,
+  disabled = false,
   className,
 }: {
   recipe: PhotoRecipe;
   onUpdated: (photo: string) => void;
+  onWorking?: (working: boolean) => void;
+  disabled?: boolean;
   className?: string;
 }) {
   const t = useTranslations("marketBoard.card.photo");
@@ -172,11 +176,13 @@ export function UpdateCardPhoto({
     locked.current = true;
     setMessage(null);
     setWorking(true);
+    onWorking?.(true);
   };
 
   const finish = (reason: Reason | null, photo = "") => {
     locked.current = false;
     setWorking(false);
+    onWorking?.(false);
     setMessage({ reason });
     if (!reason) onUpdated(photo);
   };
@@ -186,8 +192,8 @@ export function UpdateCardPhoto({
       <Button
         variant="secondary"
         size="sm"
-        className={className ?? "min-h-11"}
-        disabled={working}
+        className={className ?? "min-h-11!"}
+        disabled={working || disabled}
         title={t("updateHint")}
         onClick={start}
       >
@@ -198,7 +204,11 @@ export function UpdateCardPhoto({
       {message && (
         <p
           role={message.reason ? "alert" : "status"}
-          className={message.reason ? "basis-full text-fine font-bold text-danger" : "basis-full text-fine font-bold"}
+          className={
+            message.reason
+              ? "order-last basis-full text-fine font-bold text-danger"
+              : "order-last basis-full text-fine font-bold"
+          }
         >
           {message.reason ? t(`updateProblem.${message.reason}`) : t("updated")}
         </p>

@@ -133,7 +133,7 @@ export function MarketShareCard({
 
   const status = done === "image" ? t("copied") : done === "link" ? t("linkCopied") : "";
   const problem = failed === "image" ? t("copyFailed") : failed === "link" ? t("linkFailed") : "";
-  const button = cn(buttonClasses({ variant: "secondary", size: "sm" }), "min-h-11");
+  const button = cn(buttonClasses({ variant: "secondary", size: "sm" }), "min-h-11!");
 
   return (
     <div className="flex flex-col gap-2">
