@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
+import { hasOwnMessage } from "@/i18n/messages";
 import { absoluteUrl, GAME_NAME, jsonLd, localePath, pageMetadata } from "@/lib/seo";
 import { firstListing } from "@/lib/browse-listing";
 import { loadBrowseData } from "@/lib/browse-load";
@@ -9,11 +10,21 @@ import { sectionTitleKey, type RouteSegment } from "@/lib/entity-links";
 import { PageMessages } from "@/app/components/shell/PageMessages";
 import { BrowseDirectory } from "./BrowseDirectory";
 
+type DescriptionKey = "browse.metaDescriptions.gallery" | `browse.directories.${RouteSegment}.intro`;
+
+async function descriptionKey(segment: RouteSegment, locale: Locale): Promise<DescriptionKey> {
+  if (segment === "gallery" && (await hasOwnMessage(locale, "browse.metaDescriptions.gallery"))) {
+    return "browse.metaDescriptions.gallery";
+  }
+  return `browse.directories.${segment}.intro`;
+}
+
 export async function browseMetadata(segment: RouteSegment): Promise<Metadata> {
   const t = await getTranslations();
+  const locale = (await getLocale()) as Locale;
   return pageMetadata(`/${segment}`, {
     title: segment === "recipes" ? t("browse.metaTitles.recipes") : t(sectionTitleKey(segment)),
-    description: segment === "gallery" ? t("browse.metaDescriptions.gallery") : t(`browse.directories.${segment}.intro`),
+    description: t(await descriptionKey(segment, locale)),
   });
 }
 
@@ -35,7 +46,7 @@ export async function BrowsePage({ segment, showcase, showcaseOnly = false }: Br
     "@id": url,
     url,
     name: `${t(sectionTitleKey(segment))} - ${GAME_NAME}`,
-    description: segment === "gallery" ? t("browse.metaDescriptions.gallery") : t(`browse.directories.${segment}.intro`),
+    description: t(await descriptionKey(segment, locale)),
     isPartOf: { "@type": "WebSite", name: t("site.name"), url: absoluteUrl("/") },
     about: { "@type": "VideoGame", name: GAME_NAME, publisher: "HoYoverse" },
     mainEntity: {

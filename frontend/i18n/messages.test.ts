@@ -103,3 +103,16 @@ describe("message loading", () => {
     expect(mergeMessages(base, { group: "flat" } as MessageTree)).toEqual(base);
   });
 });
+
+describe("own message values", () => {
+  it("tells a locale's own value from a fallback", async () => {
+    const { hasOwnMessage, hasOwnValue } = await import("./messages");
+    expect(hasOwnValue({ a: { b: "x" } }, "a.b")).toBe(true);
+    expect(hasOwnValue({ a: { b: "" } }, "a.b")).toBe(false);
+    expect(hasOwnValue({ a: {} }, "a.b")).toBe(false);
+    expect(hasOwnValue({ a: "x" }, "a.b.c")).toBe(false);
+    expect(await hasOwnMessage("eng", "browse.metaDescriptions.gallery")).toBe(true);
+    expect(await hasOwnMessage("fra", "browse.metaDescriptions.gallery")).toBe(false);
+    expect(await hasOwnMessage("fra", "site.name")).toBe(true);
+  });
+});
