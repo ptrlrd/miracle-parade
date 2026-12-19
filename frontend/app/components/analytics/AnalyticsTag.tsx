@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { isProductionHost } from "@/lib/analytics-host";
 import { ANALYTICS_ID } from "@/lib/site";
 import { useAnalyticsState } from "./analytics-store";
 
@@ -11,7 +12,7 @@ const FALLBACK_DELAY_MS = 1500;
 const INIT_SCRIPT = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","${ANALYTICS_ID}")`;
 
 function inject() {
-  if (document.getElementById(TAG_ELEMENT_ID)) return;
+  if (!isProductionHost(window.location.hostname) || document.getElementById(TAG_ELEMENT_ID)) return;
   const init = document.createElement("script");
   init.id = TAG_ELEMENT_ID;
   init.text = INIT_SCRIPT;
@@ -26,7 +27,7 @@ export function AnalyticsTag() {
   const load = useAnalyticsState()?.load ?? false;
 
   useEffect(() => {
-    if (!load || document.getElementById(TAG_ELEMENT_ID)) return;
+    if (!load || !isProductionHost(window.location.hostname) || document.getElementById(TAG_ELEMENT_ID)) return;
     const idle = window.requestIdleCallback as typeof window.requestIdleCallback | undefined;
     if (idle) {
       const handle = idle(inject, { timeout: IDLE_TIMEOUT_MS });
