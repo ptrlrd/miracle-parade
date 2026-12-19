@@ -47,7 +47,7 @@ export const SYSTEMS = [
     tone: "gallery",
     tables: ["farming", "crop-grades", "growth-stages", "drops"],
     guides: ["farming"],
-    tools: ["/tools/profit-calculator"],
+    tools: ["/greennote", "/tools/profit-calculator"],
     sections: ["/gallery", "/items"],
   },
   {

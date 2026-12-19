@@ -28,6 +28,7 @@ export const PAGE_ROUTES: readonly string[] = [
   "/furniture/[slug]",
   "/gallery",
   "/gallery/[slug]",
+  "/greennote",
   "/guides",
   "/guides/[slug]",
   "/images",
