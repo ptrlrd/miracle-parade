@@ -225,8 +225,9 @@ describe("the market catalog", () => {
         icon: "https://cdn.test/lamp.webp",
         price: 300,
         shelf: "Furniture",
+        perDay: 1,
       },
-      { id: "furniture.sofa", name: "Sofa", kind: "furniture", price: 900, shelf: "Furniture" },
+      { id: "furniture.sofa", name: "Sofa", kind: "furniture", price: 900, shelf: "Furniture", perDay: 1 },
     ]);
   });
 

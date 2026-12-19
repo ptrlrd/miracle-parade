@@ -26,6 +26,7 @@ const CROP_KEY = /^[a-z0-9][a-z0-9-]{0,39}$/;
 const ICON_PREFIX = "https://cdn.miracleparade.com/";
 const SHOP_TABLE_PREFIX = "glenn-";
 const ALWAYS_STOCKED = "always in stock";
+const PER_DAY = /(\d+)\s+a day/i;
 const HOUR_MS = 3_600_000;
 const DAY_MS = 24 * HOUR_MS;
 
@@ -54,6 +55,7 @@ export interface MarketGood {
   icon?: string;
   price?: number;
   shelf: string;
+  perDay?: number;
 }
 
 export interface MarketPeriod {
@@ -193,6 +195,16 @@ function alwaysStocked(restocks: unknown): boolean {
   return text.trim().toLowerCase().startsWith(ALWAYS_STOCKED);
 }
 
+function shelfPerDay(rows: readonly { restocks?: unknown }[]): number | undefined {
+  for (const row of rows) {
+    const text =
+      typeof row.restocks === "string" ? row.restocks : ((row.restocks as Localized | null)?.eng ?? "");
+    const count = Number(PER_DAY.exec(text)?.[1]);
+    if (count > 0) return count;
+  }
+  return undefined;
+}
+
 export function buildMarketCatalog(input: {
   crops: DataTable | null | undefined;
   grown: readonly Grown[];
@@ -215,6 +227,7 @@ export function buildMarketCatalog(input: {
     .sort((a, b) => Number(a.id.endsWith("-offers")) - Number(b.id.endsWith("-offers")));
   for (const section of sections) {
     const shelf = shelfTitle(localize(section.title, locale), locale);
+    const perDay = shelfPerDay(section.rows);
     for (const row of section.rows) {
       if (alwaysStocked(row.restocks) || !Array.isArray(row.item)) continue;
       for (const item of row.item) {
@@ -227,6 +240,7 @@ export function buildMarketCatalog(input: {
           ...(entity.icon ? { icon: entity.icon } : {}),
           ...(typeof row.price === "number" ? { price: row.price } : {}),
           shelf,
+          ...(perDay ? { perDay } : {}),
         });
       }
     }

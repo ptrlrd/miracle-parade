@@ -37,6 +37,13 @@ import {
   type MarketGood,
   type MarketListingFields,
 } from "@/lib/market-board";
+import {
+  customPriceIds,
+  groupGoodsByShelf,
+  resetPrice,
+  setCustomPrice,
+  toggleGood,
+} from "@/lib/market-goods";
 import { matchNames, prepareNames } from "@/lib/profit";
 
 const STEPS = ["planet", "crops", "goods"] as const;
@@ -93,6 +100,7 @@ export function MarketHandSheet({
   const [cropQuery, setCropQuery] = useState("");
   const [moreCrops, setMoreCrops] = useState(false);
   const [query, setQuery] = useState("");
+  const [customOpen, setCustomOpen] = useState(() => customPriceIds(initial, catalog.goods));
   const [shown, setShown] = useState(PICKER_PAGE);
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);
@@ -125,12 +133,13 @@ export function MarketHandSheet({
   const searching = query.trim() !== "";
   const matches = useMemo(
     () =>
-      searching ? matchNames(goodsIndex, query, (good) => !draft.goods.includes(good.id)) : [],
-    [searching, goodsIndex, query, draft.goods],
+      searching ? matchNames(goodsIndex, query) : [],
+    [searching, goodsIndex, query],
   );
   const remembered = recent
     .flatMap((id) => goodsById.get(id) ?? [])
     .filter((good) => !draft.goods.includes(good.id));
+  const shelves = useMemo(() => groupGoodsByShelf(catalog.goods), [catalog.goods]);
 
   const cropNames = (ids: readonly string[]) =>
     format.list(
@@ -140,6 +149,7 @@ export function MarketHandSheet({
   const typedPrice = (crop: MarketCrop) => (draft.prices[crop.id] ?? "").trim();
   const badCrop = (crop: MarketCrop) => typedPrice(crop) !== "" && !cropPriceFits(crop, typedPrice(crop));
   const badGood = (good: MarketGood) => {
+    if (!customOpen.has(good.id)) return false;
     const typed = (draft.goodPrices[good.id] ?? "").trim();
     return typed !== "" && !(Number(typed) >= 1 && Number(typed) <= goodPriceCeiling(good));
   };
@@ -213,12 +223,25 @@ export function MarketHandSheet({
     setDraft({ ...draft, prices });
   }
 
-  function addGood(good: MarketGood) {
-    if (full || draft.goods.includes(good.id)) return;
-    setDraft({
-      ...draft,
-      goods: [...draft.goods, good.id],
-      goodPrices: { ...draft.goodPrices, [good.id]: good.price ? String(good.price) : "" },
+  function toggleActive(good: MarketGood) {
+    setDraft(toggleGood(draft, good));
+    if (draft.goods.includes(good.id)) {
+      setCustomOpen((open) => {
+        const rest = new Set(open);
+        rest.delete(good.id);
+        return rest;
+      });
+    }
+  }
+
+  function toggleCustom(good: MarketGood) {
+    const open = customOpen.has(good.id);
+    if (open) setDraft(resetPrice(draft, good));
+    setCustomOpen((held) => {
+      const rest = new Set(held);
+      if (open) rest.delete(good.id);
+      else rest.add(good.id);
+      return rest;
     });
   }
 
@@ -297,27 +320,31 @@ export function MarketHandSheet({
     );
   };
 
-  const goodOption = (good: MarketGood) => (
-    <li
-      key={good.id}
-      className="flex min-h-14 items-center gap-2.5 rounded-ctl border-2 border-line bg-paper px-2.5 py-1"
-    >
-      <IconTile entity={artOf(good)} size="sm" />
-      <span className="min-w-0 flex-1">
-        <span className="block leading-tight font-extrabold break-words">{good.name}</span>
-        <span className="block text-fine text-muted">{good.shelf}</span>
-      </span>
-      <button
-        type="button"
-        disabled={full}
-        onClick={() => addGood(good)}
-        aria-label={t("addNamed", { name: good.name })}
-        className={cn(roundButtonClasses(), "size-11")}
-      >
-        <Plus aria-hidden className="size-4" strokeWidth={3} />
-      </button>
-    </li>
-  );
+  const goodTile = (good: MarketGood) => {
+    const pressed = draft.goods.includes(good.id);
+    return (
+      <li key={good.id}>
+        <button
+          type="button"
+          aria-pressed={pressed}
+          disabled={full && !pressed}
+          onClick={() => toggleActive(good)}
+          className={cn(
+            "flex min-h-24 w-full cursor-pointer flex-col items-center justify-center gap-1 rounded-ctl border-2 px-1.5 py-2 text-center transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-55",
+            pressed
+              ? "border-action-press bg-action text-action-ink"
+              : "border-line bg-paper text-ink hover:border-line-strong",
+          )}
+        >
+          <IconTile entity={artOf(good)} size="sm" />
+          <span className="text-fine leading-tight font-extrabold break-words">{good.name}</span>
+          {good.price ? (
+            <span className="text-fine tabular-nums">{format.number(good.price)}</span>
+          ) : null}
+        </button>
+      </li>
+    );
+  };
 
   const labelClasses = "flex min-w-0 flex-col gap-1 text-small font-bold";
   const stepTitle = [f("planet"), t("cropsTitle"), t("goodsTitle")][step];
@@ -527,50 +554,60 @@ export function MarketHandSheet({
                 </span>
               </p>
               {picked.length > 0 && (
-                <ul className="flex flex-col gap-2">
-                  {picked.map((good) => (
-                    <li
-                      key={good.id}
-                      className={cn(
-                        "flex min-h-14 items-center gap-2.5 rounded-ctl border-2 bg-paper px-2.5 py-1.5",
-                        badGood(good) ? "border-tag-warning-ink" : "border-line",
-                      )}
-                    >
-                      <IconTile entity={artOf(good)} size="sm" />
-                      <span className="min-w-0 flex-1 leading-tight font-extrabold break-words">
-                        {good.name}
-                      </span>
-                      <input
-                        type="text"
-                        inputMode="numeric"
-                        pattern="[0-9]*"
-                        autoComplete="off"
-                        aria-label={t("goodPrice", { name: good.name })}
-                        aria-invalid={badGood(good) || undefined}
-                        value={draft.goodPrices[good.id] ?? ""}
-                        onChange={(event) =>
-                          setDraft({
-                            ...draft,
-                            goodPrices: {
-                              ...draft.goodPrices,
-                              [good.id]: event.target.value.replace(/\D/g, "").slice(0, 7),
-                            },
-                          })
-                        }
-                        className={cn(PRICE_INPUT, "w-24")}
-                      />
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setDraft({ ...draft, goods: draft.goods.filter((id) => id !== good.id) })
-                        }
-                        aria-label={t("removeNamed", { name: good.name })}
-                        className={cn(roundButtonClasses(), "size-11")}
+                <ul className="flex flex-col gap-2" aria-label={t("goodsPicked")}>
+                  {picked.map((good) => {
+                    const custom = customOpen.has(good.id);
+                    const wrong = custom && badGood(good);
+                    return (
+                      <li
+                        key={good.id}
+                        className={cn(
+                          "flex flex-wrap items-center gap-x-2.5 gap-y-1.5 rounded-ctl border-2 bg-paper px-2.5 py-1.5",
+                          wrong ? "border-tag-warning-ink" : "border-line",
+                        )}
                       >
-                        <X aria-hidden className="size-4" strokeWidth={3} />
-                      </button>
-                    </li>
-                  ))}
+                        <IconTile entity={artOf(good)} size="sm" />
+                        <span className="min-w-0 flex-1 leading-tight font-extrabold break-words">
+                          {good.name}
+                          {!custom && good.price ? (
+                            <span className="block text-fine font-normal text-muted tabular-nums">
+                              {t("priceFixed", { price: format.number(good.price) })}
+                            </span>
+                          ) : null}
+                        </span>
+                        {custom && (
+                          <input
+                            type="text"
+                            inputMode="numeric"
+                            pattern="[0-9]*"
+                            autoComplete="off"
+                            aria-label={t("goodPrice", { name: good.name })}
+                            aria-invalid={wrong || undefined}
+                            value={draft.goodPrices[good.id] ?? ""}
+                            onChange={(event) => setDraft(setCustomPrice(draft, good, event.target.value))}
+                            className={cn(PRICE_INPUT, "w-24")}
+                          />
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => toggleActive(good)}
+                          aria-label={t("removeNamed", { name: good.name })}
+                          className={cn(roundButtonClasses(), "size-11")}
+                        >
+                          <X aria-hidden className="size-4" strokeWidth={3} />
+                        </button>
+                        <Button
+                          variant="quiet"
+                          size="sm"
+                          aria-expanded={custom}
+                          onClick={() => toggleCustom(good)}
+                          className="min-h-11 w-full justify-start"
+                        >
+                          {custom ? t("usualPrice") : t("differentPrice")}
+                        </Button>
+                      </li>
+                    );
+                  })}
                 </ul>
               )}
               <TextInput
@@ -585,9 +622,7 @@ export function MarketHandSheet({
                 autoComplete="off"
                 enterKeyHint="search"
                 onKeyDown={(event) => {
-                  if (event.key !== "Enter") return;
-                  event.preventDefault();
-                  if (matches[0]) addGood(matches[0]);
+                  if (event.key === "Enter") event.preventDefault();
                 }}
               />
               {searching && matches.length === 0 && (
@@ -595,7 +630,9 @@ export function MarketHandSheet({
               )}
               {searching && matches.length > 0 && (
                 <>
-                  <ul className="grid gap-1.5 sm:grid-cols-2">{matches.slice(0, shown).map(goodOption)}</ul>
+                  <ul className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+                    {matches.slice(0, shown).map(goodTile)}
+                  </ul>
                   {matches.length > shown && (
                     <div>
                       <Button
@@ -619,7 +656,7 @@ export function MarketHandSheet({
                         <button
                           type="button"
                           disabled={full}
-                          onClick={() => addGood(good)}
+                          onClick={() => toggleActive(good)}
                           aria-label={t("addNamed", { name: good.name })}
                           className={cn(
                             chipClasses({ roomy: true }),
@@ -635,6 +672,22 @@ export function MarketHandSheet({
                   </ul>
                 </div>
               )}
+              {!searching &&
+                shelves.map((shelf) => (
+                  <section key={shelf.shelf} className="flex flex-col gap-1.5">
+                    <h3 className="flex flex-wrap items-baseline justify-between gap-x-3 text-small font-extrabold">
+                      {shelf.shelf}
+                      {shelf.perDay ? (
+                        <span className="text-fine font-normal text-muted">
+                          {t("shelfPerDay", { count: shelf.perDay })}
+                        </span>
+                      ) : null}
+                    </h3>
+                    <ul className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+                      {shelf.goods.map(goodTile)}
+                    </ul>
+                  </section>
+                ))}
             </div>
           )}
           {updating && step === 0 && share}
