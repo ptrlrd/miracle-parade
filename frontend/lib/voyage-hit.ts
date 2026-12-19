@@ -73,6 +73,7 @@ const ROW_TOLERANCE = 22;
 const PASSES = 4;
 const LABEL_WEIGHT = 3;
 const ICON_WEIGHT = 4;
+const OWN_ICON_WEIGHT = 200;
 
 export function distance(a: Point, b: Point): number {
   return Math.hypot(a.x - b.x, a.y - b.y);
@@ -184,6 +185,20 @@ export function outsideArea(rect: Rect, width: number, height: number): number {
   return area - inside;
 }
 
+function slideInside(rect: Rect, side: LabelSide, width: number, height: number): Rect {
+  const along = (low: number, size: number, limit: number) =>
+    size > limit ? low : Math.min(Math.max(low, 0), limit - size);
+  if (side === "below" || side === "above") {
+    const left = along(rect.left, rect.right - rect.left, width);
+    return { ...rect, left, right: left + (rect.right - rect.left) };
+  }
+  if (side === "left" || side === "right") {
+    const top = along(rect.top, rect.bottom - rect.top, height);
+    return { ...rect, top, bottom: top + (rect.bottom - rect.top) };
+  }
+  return rect;
+}
+
 export function readingOrder<T extends { center: Point }>(items: T[]): T[] {
   const byTop = [...items].sort(
     (a, b) => a.center.y - b.center.y || a.center.x - b.center.x,
@@ -219,16 +234,18 @@ export function placeLabels(
   const ordered = readingOrder(base);
   const choice = new Map<string, number>(ordered.map((item) => [item.id, 0]));
   const rectOf = (item: (typeof ordered)[number], rank: number) =>
-    labelRect(item.text, item.center, SIDES[rank], metrics);
+    slideInside(labelRect(item.text, item.center, SIDES[rank], metrics), SIDES[rank], width, height);
   const rects = new Map<string, Rect>(ordered.map((item) => [item.id, rectOf(item, 0)]));
 
   const cost = (item: (typeof ordered)[number], rank: number): number => {
     const rect = rects.get(item.id) as Rect;
     let score = SIDE_PENALTY * rank + OUTSIDE_WEIGHT * outsideArea(rect, width, height);
     for (const block of blocks) score += ICON_WEIGHT * overlapArea(rect, block);
+    score += OWN_ICON_WEIGHT * overlapArea(rect, squareAround(item.center, metrics.iconPx));
     for (const other of ordered) {
       if (other.id === item.id) continue;
       score += ICON_WEIGHT * overlapArea(rect, other.icon);
+      score += ICON_WEIGHT * overlapArea(rect, squareAround(other.center, metrics.iconPx));
       score += LABEL_WEIGHT * overlapArea(rect, rects.get(other.id) as Rect);
     }
     return score;

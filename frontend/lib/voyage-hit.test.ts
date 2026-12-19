@@ -145,3 +145,44 @@ describe("reading order", () => {
     expect(readingOrder(items).map((item) => item.id)).toEqual(["a", "b", "c", "d"]);
   });
 });
+
+describe("label placement against icons", () => {
+  const phone: LabelMetrics = { fontPx: 13.5, iconPx: 36, maxWidth: 94, measure: (text) => text.length * 7.2 };
+
+  function seeded(seed: number): () => number {
+    let state = seed;
+    return () => {
+      state = (state * 1664525 + 1013904223) % 4294967296;
+      return state / 4294967296;
+    };
+  }
+
+  function scene(seed: number, count: number): Spot[] {
+    const next = seeded(seed);
+    const names = ["Pinespring", "Reef", "Waterwheel", "Night Bamboo", "Garlic Garden", "Lakeheart", "Seaside", "Cabin"];
+    return Array.from({ length: count }, (_, at) => spot(`${names[at % names.length]}${at}`, 0.06 + next() * 0.88, 0.08 + next() * 0.84));
+  }
+
+  it("never puts a label over its own icon", () => {
+    for (let seed = 1; seed <= 60; seed += 1) {
+      const placed = placeLabels(scene(seed, 4 + (seed % 9)), 360, 420, phone);
+      for (const item of placed) {
+        expect(overlapArea(item.label, squareAround(item.center, phone.iconPx)), `seed ${seed} ${item.id} ${item.side}`).toBe(0);
+      }
+    }
+  });
+
+  it("keeps a lone label at the left edge clear of its icon", () => {
+    const placed = placeLabels([spot("Pinespring", 0.04, 0.5)], 360, 420, phone);
+    expect(overlapArea(placed[0].label, squareAround(placed[0].center, phone.iconPx))).toBe(0);
+  });
+
+  it("never puts a label over another icon when the islets are spread out", () => {
+    const spread = [spot("Pinespring", 0.2, 0.2), spot("Reef", 0.7, 0.25), spot("Cabin", 0.3, 0.7), spot("Seaside", 0.75, 0.75)];
+    const placed = placeLabels(spread, 360, 420, phone);
+    for (const item of placed)
+      for (const other of placed)
+        if (other.id !== item.id) expect(overlapArea(item.label, squareAround(other.center, phone.iconPx))).toBe(0);
+  });
+});
+
