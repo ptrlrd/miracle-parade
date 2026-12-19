@@ -3378,6 +3378,16 @@
       "tall": "Tall",
       "shapeHint": "This is the shape Discord and your shared links use.",
       "shapeFailed": "Could not save that choice.",
+      "theme": {
+        "legend": "Card look",
+        "names": {
+          "classic": "Classic",
+          "sunset": "Sky: sunset",
+          "night": "Sky: starry night",
+          "starsea": "Starsea",
+          "paper": "Passport paper"
+        }
+      },
       "copy": "Copy image",
       "copied": "Image copied",
       "copyFailed": "Could not copy the image. Download it instead.",

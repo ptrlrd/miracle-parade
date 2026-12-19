@@ -134,6 +134,7 @@ class DiscordPlayerIn(BaseModel):
     planet_name: str | None = Field(None, alias="planetName", max_length=PLANET_NAME_MAX)
     friends: list[str] | None = Field(None, max_length=50)
     shape: Literal["wide", "tall"] | None = None
+    theme: Literal["classic", "sunset", "night", "starsea", "paper"] | None = None
 
     @field_validator("planet_name")
     @classmethod
@@ -151,7 +152,7 @@ def _readable(wrong: ValidationError) -> str:
 @router.get(
     "/players/discord/{discord_id}",
     description="The in-game details one Discord user saved, with the passport image shape "
-    "they chose. "
+    "and theme they chose. "
     "Only API keys with the profile:write scope may ask.",
 )
 def discord_player(
@@ -173,7 +174,8 @@ def discord_player(
     "saved and the answer carries friendsRefused no-in-game-name. A friends list that is not "
     "valid answers 422 and nothing in the request is saved, so send the details again without "
     "friends. An optional shape (wide or tall) sets the passport image shape, leaving it out "
-    "keeps it. "
+    "keeps it. An optional theme (classic, sunset, night, starsea or paper) sets the passport "
+    "image look the same way. "
     "Only API keys with the profile:write scope may save.",
 )
 def save_discord_player(
@@ -198,6 +200,7 @@ def save_discord_player(
         planet_name=checked.planet_name,
         friends=checked.friends,
         shape=checked.shape,
+        theme=checked.theme,
     )
     db.commit()
     return saved

@@ -13,6 +13,7 @@ import { Button, EmptyState } from "@/app/components/ui";
 import { Link } from "@/i18n/navigation";
 import { editorApi, type PassportState } from "@/lib/editor-api";
 import { passportStamp } from "@/lib/passport-stamp";
+import { cardThemeId, type CardThemeId } from "@/lib/share-card/card-themes";
 import { passportCardPath, type MarketCardFormat } from "@/lib/share-card/market";
 
 export function PassportPanel() {
@@ -61,6 +62,15 @@ export function PassportPanel() {
     }
   }
 
+  async function changeTheme(theme: CardThemeId): Promise<boolean> {
+    try {
+      setState(await editorApi.setPassportTheme(theme));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   const view = passportPanelView({
     playerEmpty: playerIsEmpty(player),
     serverHasPassport: state?.kind === "passport",
@@ -103,11 +113,12 @@ export function PassportPanel() {
           <MarketShareCard
             name={state.token}
             cardPath={(format) => passportCardPath(state.token, format)}
-            stamp={passportStamp([saves, state.showUid, state.photo, state.kind, state.shape])}
+            stamp={passportStamp([saves, state.showUid, state.photo, state.kind, state.shape, state.theme])}
             kind={state.kind}
             heading={false}
             photo={state.photo}
             shape={{ value: state.shape ?? "wide", onChange: changeShape }}
+            theme={{ value: cardThemeId(state.theme), onChange: changeTheme }}
             onPhotoChange={reload}
             uid={{ available: player.uid !== "", shown: state.showUid, onChange: changeUid }}
           />
