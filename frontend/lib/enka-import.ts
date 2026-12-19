@@ -7,7 +7,7 @@ import {
   type Look,
 } from "@/lib/character";
 import { isServer, type GameServer } from "@/lib/daily-reset";
-import { FRIEND_NAME_MAX, retargetStarCode, tidyText } from "@/lib/friend-card";
+import { FRIEND_NAME_MAX, starCodeServer, tidyText } from "@/lib/friend-card";
 import {
   MAX_MARKET_GOODS,
   cropPriceFits,
@@ -54,10 +54,15 @@ export interface EnkaPreview {
 
 export type ImportProblem = "notFound" | "slow" | "unavailable" | "limited" | "off" | "badUid";
 
-export const UID_PATTERN = /^\d{6,12}$/;
+export const UID_PATTERN = /^[0-9]{6,12}$/;
 
 export function cleanUid(typed: string): string {
-  return typed.replace(/[\s\u2010-\u2015-]+/g, "");
+  return typed.normalize("NFKC").replace(/[\s\u2010-\u2015-]+/g, "");
+}
+
+export function starCodeConflict(code: string, server: string | null): GameServer | null {
+  const own = starCodeServer(code);
+  return own && isServer(server) && own !== server ? server : null;
 }
 
 export function foundFields(preview: EnkaPreview): ImportField[] {
@@ -129,7 +134,7 @@ export function playerFromPreview(
     name: name || draft.name,
     uid: preview.uid,
     server: server || draft.server,
-    starCode: server ? retargetStarCode(draft.starCode, server) : draft.starCode,
+    starCode: draft.starCode,
     neighbor: preview.neighbors[0] ?? draft.neighbor,
   };
 }
@@ -138,7 +143,7 @@ export function marketFromPreview(
   draft: MarketDraft,
   preview: EnkaPreview,
   catalog: MarketCatalog,
-): { draft: MarketDraft; left: number; leftBy: LeftBy; planet: string } {
+): { draft: MarketDraft; left: number; leftBy: LeftBy; planet: string; codeServer: GameServer | null } {
   const prices = { ...draft.prices };
   let cropsLeft = 0;
   let shopLeft = 0;
@@ -167,11 +172,12 @@ export function marketFromPreview(
       ...draft,
       name: name || draft.name,
       server: server || draft.server,
-      starCode: server ? retargetStarCode(draft.starCode, server) : draft.starCode,
+      starCode: draft.starCode,
       prices,
       goods,
       goodPrices,
     },
+    codeServer: starCodeConflict(draft.starCode, server),
     left: cropsLeft + shopLeft + preview.dropped.crops + preview.dropped.shop,
     leftBy: {
       crops: cropsLeft + preview.dropped.crops,

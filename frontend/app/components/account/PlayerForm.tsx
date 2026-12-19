@@ -11,7 +11,7 @@ import { useCharacterManifest } from "@/app/components/character/manifest-store"
 import type { Look } from "@/lib/character";
 import { useTranslations } from "next-intl";
 import { Button, Select, TextInput } from "@/app/components/ui";
-import { SERVERS } from "@/lib/daily-reset";
+import { SERVERS, isServer } from "@/lib/daily-reset";
 import { retargetStarCode } from "@/lib/friend-card";
 import {
   PLAYER_NAME_MAX,
@@ -23,6 +23,7 @@ import { UidImport } from "@/app/components/ui/UidImport";
 import {
   friendsFromPreview,
   importOutcome,
+  starCodeConflict,
   planetFromPreview,
   playerFromPreview,
   savedLookFromPreview,
@@ -64,6 +65,7 @@ export function PlayerForm() {
   const player = usePlayer();
   const [edit, setEdit] = useState<{ base: PlayerProfile; draft: Draft } | null>(null);
   const [wrong, setWrong] = useState<PlayerField | null>(null);
+  const [importedServer, setImportedServer] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
   const [staged, setStaged] = useState<Staged>(NOTHING_STAGED);
   const [importing, setImporting] = useState(false);
@@ -73,6 +75,7 @@ export function PlayerForm() {
   const studio = useCharacterManifest(true);
   const [updateLook, setUpdateLook] = useState(true);
   const draft: Draft = edit && edit.base === player ? edit.draft : player;
+  const codeMismatch = importedServer !== null && starCodeConflict(draft.starCode, draft.server) !== null;
   const labelClasses = "flex min-w-0 flex-col gap-1 text-small font-bold";
 
   const set = (field: keyof PlayerProfile) => (event: { target: { value: string } }) => {
@@ -85,6 +88,11 @@ export function PlayerForm() {
     event.preventDefault();
     if (importing || saving) return;
     const checked = checkPlayerDraft(draft, player.starCode);
+    if (codeMismatch) {
+      setWrong("starCode");
+      setSaved(false);
+      return;
+    }
     if (!checked.ok) {
       setWrong(checked.field);
       setSaved(false);
@@ -132,7 +140,9 @@ export function PlayerForm() {
               studio.status === "ready"
                 ? savedLookFromPreview(studio.manifest, preview, readCharacter())
                 : null;
-            setEdit({ base: player, draft: playerFromPreview(draft, preview) });
+            const imported = playerFromPreview(draft, preview);
+            setEdit({ base: player, draft: imported });
+            setImportedServer(starCodeConflict(imported.starCode, imported.server) ? imported.server : null);
             setStaged({
               planet: preview.planet ? planetFromPreview(preview, planet, PLANET_NAME_MAX) : null,
               friends: friends.length > 0 ? friends : null,
@@ -155,6 +165,7 @@ export function PlayerForm() {
               leftBy: { neighbors: preview.dropped.neighbors, pieces: lookLeft },
               overlap: look?.overlap,
               undo: () => {
+                setImportedServer(null);
                 setEdit(before.edit);
                 setStaged(before.staged);
               },
@@ -230,7 +241,7 @@ export function PlayerForm() {
               wrong === "starCode" ? "text-fine font-bold text-danger" : "text-fine font-normal text-muted"
             }
           >
-            {t("starCodeHint")}
+            {codeMismatch ? imp("codeServer", { server: isServer(draft.server) ? serverName(draft.server) : "" }) : t("starCodeHint")}
           </span>
         </label>
         <BestFriendsField staged={staged.friends} />

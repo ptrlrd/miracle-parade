@@ -4651,6 +4651,7 @@
       "player": "Fills in the form below from your public in-game profile. Review it, then save."
     },
     "uid": "In-game UID",
+    "codeServer": "This planet is on the {server} server, so the Star Code has to be the one for this planet. Enter it before you go on.",
     "button": "Import",
     "loading": "Importing",
     "waiting": "Looking up your profile.",

@@ -7,7 +7,7 @@ import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { Minus, Plus, X } from "lucide-react";
 import { Notice } from "@/app/components/contribute/shared";
 import { ImportNotice } from "@/app/components/ui/UidImport";
-import type { ImportOutcome } from "@/lib/enka-import";
+import { starCodeConflict, type ImportOutcome } from "@/lib/enka-import";
 import Modal from "@/app/components/shell/Modal";
 import { RemoveListing } from "@/app/components/tools/MarketParts";
 import { roundButtonClasses } from "@/app/components/tools/calculator-parts";
@@ -81,13 +81,14 @@ export function MarketHandSheet({
   removing: boolean;
   share: ReactNode;
   startAt?: number;
-  imported?: { outcome: ImportOutcome; before: MarketDraft } | null;
+  imported?: { outcome: ImportOutcome; before: MarketDraft; codeServer: GameServer | null } | null;
   onClose: () => void;
 }) {
   const t = useTranslations("marketBoard.share");
   const f = useTranslations("marketBoard.form");
   const board = useTranslations("marketBoard.board");
   const fb = useTranslations("friendBoard");
+  const imp = useTranslations("uidImport");
   const serverName = useTranslations("server.names");
   const format = useSiteFormatter();
   const uid = useId();
@@ -154,8 +155,13 @@ export function MarketHandSheet({
     return typed !== "" && !(Number(typed) >= 1 && Number(typed) <= goodPriceCeiling(good));
   };
 
+  const codeMismatch =
+    importNote?.codeServer != null && starCodeConflict(draft.starCode, draft.server) !== null;
+  const codeMismatchText = codeMismatch ? imp("codeServer", { server: draftServer ? serverName(draftServer) : "" }) : null;
+
   function stepProblem(at: number): string | null {
     if (at === 0) {
+      if (codeMismatchText) return codeMismatchText;
       const error = planetStepError(draft, updating ? initial.starCode : null);
       return error ? fb(`errors.${error as "code" | "server" | "nameLong" | "characters" | "mention" | "link"}`) : null;
     }
@@ -411,6 +417,7 @@ export function MarketHandSheet({
           )}
           {ready && step === 0 && (
             <div className="flex flex-col gap-3">
+              {codeMismatchText && <Notice tone="error">{codeMismatchText}</Notice>}
               <label className={labelClasses}>
                 {fb("starCode")}
                 <StarCodeInput

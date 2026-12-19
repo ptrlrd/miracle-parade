@@ -12,6 +12,8 @@ import {
   planetFromPreview,
   savedLookFromPreview,
   playerFromPreview,
+  starCodeConflict,
+  UID_PATTERN,
   previewIsEmpty,
   type EnkaPreview,
 } from "./enka-import";
@@ -106,6 +108,14 @@ describe("playerFromPreview", () => {
     expect(playerFromPreview(draft, preview({ server: "mars" })).server).toBe("");
   });
 
+  it("keeps a typed Star Code as it is when the profile is on another server", () => {
+    const typed = { ...draft, server: "america", starCode: "USA-AB12CD34" };
+    const result = playerFromPreview(typed, preview({ server: "asia" }));
+    expect(result.starCode).toBe("USA-AB12CD34");
+    expect(result.server).toBe("asia");
+    expect(starCodeConflict(result.starCode, result.server)).toBe("asia");
+  });
+
   it("cuts a long name to the passport limit", () => {
     expect(playerFromPreview(draft, preview({ name: "x".repeat(60) })).name).toHaveLength(24);
   });
@@ -115,6 +125,33 @@ describe("planetFromPreview", () => {
   it("keeps the current name when the profile has none", () => {
     expect(planetFromPreview(preview({ planet: "" }), "Mine", 40)).toBe("Mine");
     expect(planetFromPreview(preview({ planet: "y".repeat(80) }), "Mine", 40)).toHaveLength(40);
+  });
+});
+
+describe("starCodeConflict", () => {
+  it("names the imported server only when the code belongs to another one", () => {
+    expect(starCodeConflict("USA-AB12CD34", "asia")).toBe("asia");
+    expect(starCodeConflict("ASIA-AB12CD34", "asia")).toBeNull();
+    expect(starCodeConflict("", "asia")).toBeNull();
+    expect(starCodeConflict("OLD-PLANET", "asia")).toBeNull();
+    expect(starCodeConflict("USA-AB12CD34", null)).toBeNull();
+  });
+});
+
+describe("marketFromPreview star codes", () => {
+  it("does not re-prefix a typed code and reports the imported server", () => {
+    const start = { ...EMPTY_DRAFT, server: "america", starCode: "USA-AB12CD34" };
+    const found = marketFromPreview(start, preview({ server: "asia" }), catalog);
+    expect(found.draft.starCode).toBe("USA-AB12CD34");
+    expect(found.draft.server).toBe("asia");
+    expect(found.codeServer).toBe("asia");
+  });
+
+  it("reports nothing when the servers agree", () => {
+    const start = { ...EMPTY_DRAFT, server: "asia", starCode: "ASIA-AB12CD34" };
+    const found = marketFromPreview(start, preview({ server: "asia" }), catalog);
+    expect(found.draft.starCode).toBe("ASIA-AB12CD34");
+    expect(found.codeServer).toBeNull();
   });
 });
 
@@ -204,6 +241,8 @@ describe("cleanUid", () => {
     expect(cleanUid(" 700 123-456 ")).toBe("700123456");
     expect(cleanUid("7001234567890")).toBe("7001234567890");
     expect(cleanUid("700\u2013123\u00a0456")).toBe("700123456");
+    expect(cleanUid("\uff17\uff10\uff10\uff11\uff12\uff13\uff14\uff15\uff16")).toBe("700123456");
+    expect(UID_PATTERN.test("\u06f7\u06f0\u06f0\u06f1\u06f2\u06f3")).toBe(false);
   });
 });
 

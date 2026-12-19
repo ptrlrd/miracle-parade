@@ -2,7 +2,7 @@ import { isServer, type GameServer } from "@/lib/daily-reset";
 import { readStarCode, starCodeError, tidyText } from "@/lib/friend-card";
 
 export const PLAYER_NAME_MAX = 24;
-const UID = /^\d{6,12}$/;
+const UID = /^[0-9]{6,12}$/;
 const NEIGHBOR = /^neighbor\.[A-Za-z0-9._-]{1,110}$/;
 
 export interface PlayerProfile {

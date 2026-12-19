@@ -66,7 +66,7 @@ export const MAX_CARD_CROPS = 4;
 export const MAX_CARD_FRIENDS = 3;
 const PLAYER_ROOM = 24;
 const NEIGHBOR_ROOM = 12;
-const UID = /^\d{6,12}$/;
+const UID = /^[0-9]{6,12}$/;
 
 function shorten(text: string, room: number): string {
   const letters = [...text.trim()];

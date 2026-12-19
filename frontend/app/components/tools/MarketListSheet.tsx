@@ -5,6 +5,7 @@ import { MarketHandSheet } from "@/app/components/tools/MarketHandSheet";
 import { MarketImportSheet } from "@/app/components/tools/MarketImportSheet";
 import { MarketPictureSheet } from "@/app/components/tools/MarketPictureSheet";
 import { useImportStatus } from "@/app/components/ui/UidImport";
+import type { GameServer } from "@/lib/daily-reset";
 import type { ImportOutcome } from "@/lib/enka-import";
 import {
   planetStepError,
@@ -16,7 +17,11 @@ import {
 type Stage =
   | { name: "import" }
   | { name: "picture"; draft: MarketDraft }
-  | { name: "hand"; draft: MarketDraft; imported: { outcome: ImportOutcome; before: MarketDraft } | null };
+  | {
+      name: "hand";
+      draft: MarketDraft;
+      imported: { outcome: ImportOutcome; before: MarketDraft; codeServer: GameServer | null } | null;
+    };
 
 export function MarketListSheet({
   catalog,
@@ -46,7 +51,10 @@ export function MarketListSheet({
   const status = useImportStatus();
   const [stage, setStage] = useState<Stage>({ name: "import" });
   if (stage.name === "hand") {
-    const reviewed = stage.imported !== null && planetStepError(stage.draft, updating ? initial.starCode : null) === null;
+    const reviewed =
+      stage.imported !== null &&
+      stage.imported.codeServer === null &&
+      planetStepError(stage.draft, updating ? initial.starCode : null) === null;
     return (
       <MarketHandSheet
         catalog={catalog}
@@ -73,8 +81,8 @@ export function MarketListSheet({
         updating={updating}
         pending={status === "unknown"}
         share={share}
-        onImported={(draft, outcome, before) =>
-          setStage({ name: "hand", draft, imported: { outcome, before } })
+        onImported={(draft, outcome, before, codeServer) =>
+          setStage({ name: "hand", draft, imported: { outcome, before, codeServer } })
         }
         onByHand={(draft) => setStage({ name: "hand", draft, imported: null })}
         onPicture={(draft) => setStage({ name: "picture", draft })}

@@ -10,7 +10,7 @@ import { SheetClose } from "@/app/components/tools/MarketItemSheet";
 import { Button, TextInput } from "@/app/components/ui";
 import { ImportNotice, useImportRunner } from "@/app/components/ui/UidImport";
 import { StarCodeInput } from "@/app/components/ui/StarCodeInput";
-import { isServer } from "@/lib/daily-reset";
+import { isServer, type GameServer } from "@/lib/daily-reset";
 import { importOutcome, marketFromPreview, type ImportField, type ImportOutcome } from "@/lib/enka-import";
 import { starCodeError } from "@/lib/friend-card";
 import type { MarketCatalog, MarketDraft } from "@/lib/market-board";
@@ -31,7 +31,12 @@ export function MarketImportSheet({
   updating: boolean;
   pending: boolean;
   share: ReactNode;
-  onImported: (draft: MarketDraft, outcome: ImportOutcome, before: MarketDraft) => void;
+  onImported: (
+    draft: MarketDraft,
+    outcome: ImportOutcome,
+    before: MarketDraft,
+    codeServer: GameServer | null,
+  ) => void;
   onByHand: (draft: MarketDraft) => void;
   onPicture: (draft: MarketDraft) => void;
   onClose: () => void;
@@ -68,7 +73,7 @@ export function MarketImportSheet({
         },
         undo: () => setPlanetName(hadPlanet),
       });
-      onImported(filled.draft, outcome, initial);
+      onImported(filled.draft, outcome, initial, filled.codeServer);
       return outcome;
     },
   });
