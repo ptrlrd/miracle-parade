@@ -217,6 +217,7 @@ def test_the_passport_shape_is_wide_until_chosen_and_read_back_everywhere(login,
     assert bot.get(f"{BASE}/passport/linked", params=linked).json() == {
         "token": token,
         "shape": "wide",
+        "theme": "classic",
     }
     assert bot.get(PROFILE.format(id="id-member")).json()["shape"] == "wide"
     assert stored_shape(db) == "wide"
@@ -227,6 +228,63 @@ def test_the_passport_shape_is_wide_until_chosen_and_read_back_everywhere(login,
     assert member.get(f"{BASE}/passport").json()["shape"] == "tall"
     assert bot.get(f"{BASE}/passport/linked", params=linked).json()["shape"] == "tall"
     assert bot.get(PROFILE.format(id="id-member")).json()["shape"] == "tall"
+
+
+def stored_theme(db, discord_id="id-member"):
+    db.expire_all()
+    return db.scalars(select(User).where(User.discord_id == discord_id)).one().passport_theme
+
+
+def test_the_passport_theme_is_classic_until_chosen_and_read_back_everywhere(
+    login,
+    anon,
+    make_bot,
+    db,
+    stocked,  # noqa: F811
+    neighbors,
+):
+    open_market(db)
+    member = login("member")
+    set_player(member, neighbor="neighbor.yuzu")
+    state = member.get(f"{BASE}/passport").json()
+    token = state["token"]
+    bot = make_bot(name="mobai", scopes=(SCOPE_MARKET, SCOPE_PROFILE))
+    linked = {"ownerRef": "id-member"}
+    assert state["theme"] == "classic" and stored_theme(db) == "classic"
+    assert passport_card(anon, token).json()["theme"] == "classic"
+    chosen = member.post(f"{BASE}/passport", json={"theme": "sunset"})
+    assert chosen.status_code == 200, chosen.text
+    assert chosen.json()["theme"] == "sunset" and chosen.json()["shape"] == "wide"
+    assert stored_theme(db) == "sunset"
+    assert member.get(f"{BASE}/passport").json()["theme"] == "sunset"
+    assert bot.get(f"{BASE}/passport/linked", params=linked).json()["theme"] == "sunset"
+    assert bot.get(PROFILE.format(id="id-member")).json()["theme"] == "sunset"
+    assert passport_card(anon, token).json()["theme"] == "sunset"
+    both = member.post(f"{BASE}/passport", json={"theme": "paper", "shape": "tall"}).json()
+    assert both["theme"] == "paper" and both["shape"] == "tall"
+    kept = member.post(f"{BASE}/passport", json={"shape": "wide"}).json()
+    assert kept["theme"] == "paper"
+    listing = post(member, crops=CROPS).json()["listing"]
+    assert card(anon, listing)["theme"] == "paper"
+
+
+def test_an_unknown_theme_is_refused_and_the_bot_can_set_one(login, make_bot, db):
+    member = login("member")
+    set_player(member)
+    refused = ({"theme": "neon"}, {"theme": ""}, {"theme": None}, {"showUid": None, "theme": None})
+    for body in refused:
+        assert member.post(f"{BASE}/passport", json=body).status_code == 422, body
+    assert stored_theme(db) == "classic"
+    bot = make_bot(name="mobai", scopes=(SCOPE_MARKET, SCOPE_PROFILE))
+    url = PROFILE.format(id="id-member")
+    saved = bot.post(url, json={"username": "m", "player": PLAYER, "theme": "night"})
+    assert saved.status_code == 200, saved.text
+    assert saved.json()["theme"] == "night" and stored_theme(db) == "night"
+    kept = bot.post(url, json={"username": "m", "player": PLAYER})
+    assert kept.json()["theme"] == "night"
+    wrong = bot.post(url, json={"username": "m", "player": PLAYER, "theme": "neon"})
+    assert wrong.status_code == 422
+    assert stored_theme(db) == "night"
 
 
 def test_a_minimal_passport_reports_wide_and_keeps_the_choice(login, make_bot, db):

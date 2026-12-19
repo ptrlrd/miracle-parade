@@ -99,6 +99,9 @@ class User(Base):
     )
     passport_token: Mapped[str | None] = mapped_column(Text, unique=True)
     passport_shape: Mapped[str] = mapped_column(Text, default="wide", server_default=text("'wide'"))
+    passport_theme: Mapped[str] = mapped_column(
+        Text, default="classic", server_default=text("'classic'")
+    )
 
 
 class UserSession(Base):

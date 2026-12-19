@@ -13,7 +13,7 @@ from app.services.blueprint_social import (
 )
 from app.services.editing import SCOPE_PROFILE, Actor, Forbidden, Invalid
 from app.services.friends import clean_star_code
-from app.services.market import shown_shape
+from app.services.market import shown_shape, shown_theme
 
 PLAYER_FIELDS = ("name", "uid", "server", "starCode", "neighbor")
 SAVES_PER_MINUTE = 6
@@ -88,6 +88,7 @@ def _answer(session: Session, user: User | None) -> dict[str, Any]:
         "hasCreatorProfile": creator is not None,
         "friends": _friends(session, creator),
         "shape": shown_shape(session, user),
+        "theme": shown_theme(user),
     }
 
 
@@ -106,6 +107,7 @@ def save_for_discord(
     planet_name: str | None = None,
     friends: list[str] | None = None,
     shape: str | None = None,
+    theme: str | None = None,
 ) -> dict[str, Any]:
     require_profile_bot(actor)
     check_neighbor(session, player)
@@ -121,6 +123,8 @@ def save_for_discord(
     user.planet = planet
     if shape is not None:
         user.passport_shape = shape
+    if theme is not None:
+        user.passport_theme = theme
     session.flush()
     refused = None
     if chosen is not None:

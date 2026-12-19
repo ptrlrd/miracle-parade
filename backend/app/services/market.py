@@ -830,6 +830,24 @@ def set_passport_shape(session: Session, user: User, shape: str) -> User:
     return user
 
 
+PASSPORT_THEMES = ("classic", "sunset", "night", "starsea", "paper")
+
+
+def set_passport_theme(session: Session, user: User, theme: str) -> User:
+    if theme not in PASSPORT_THEMES:
+        raise Invalid("Choose classic, sunset, night, starsea or paper.")
+    session.refresh(user, with_for_update=True)
+    user.passport_theme = theme
+    session.flush()
+    return user
+
+
+def shown_theme(user: User | None) -> str:
+    if user is None or user.passport_theme not in PASSPORT_THEMES:
+        return "classic"
+    return user.passport_theme
+
+
 def shown_shape(session: Session, user: User | None) -> str:
     if user is None or _passport_owner(session, user).kind == "minimal":
         return "wide"
@@ -851,6 +869,7 @@ def passport_state(session: Session, user: User) -> dict[str, Any]:
         "token": passport_token(session, user),
         "showUid": user.passport_show_uid,
         "shape": shown_shape(session, user),
+        "theme": shown_theme(user),
         "hasUid": bool(player_uid(user)),
         "kind": _passport_owner(session, user).kind,
     }
@@ -860,8 +879,12 @@ def linked_passport(session: Session, owner_ref: str) -> dict[str, Any]:
     user_id = linked_account(session, owner_ref)
     user = session.get(User, user_id) if user_id else None
     if user is None:
-        return {"token": None, "shape": "wide"}
-    return {"token": passport_token(session, user), "shape": shown_shape(session, user)}
+        return {"token": None, "shape": "wide", "theme": "classic"}
+    return {
+        "token": passport_token(session, user),
+        "shape": shown_shape(session, user),
+        "theme": shown_theme(user),
+    }
 
 
 PHOTO_PREFIX = "passport"
@@ -954,7 +977,8 @@ def _listing_card(session: Session, listing: MarketListing, now: datetime) -> di
         for key in payload["shop"]
         if key in sold
     ]
-    owner = _passport_owner(session, _listing_user(session, listing))
+    user = _listing_user(session, listing)
+    owner = _passport_owner(session, user)
     return {
         "id": payload["id"],
         "kind": owner.kind,
@@ -969,6 +993,7 @@ def _listing_card(session: Session, listing: MarketListing, now: datetime) -> di
         "uid": owner.uid,
         "friends": owner.friends,
         "favorite": owner.favorite,
+        "theme": shown_theme(user),
         "crops": crops,
         "shop": shop,
     }
@@ -992,6 +1017,7 @@ def _profile_card(session: Session, user: User, now: datetime) -> dict[str, Any]
         "uid": owner.uid,
         "friends": owner.friends,
         "favorite": owner.favorite,
+        "theme": shown_theme(user),
         "crops": [],
         "shop": [],
     }
