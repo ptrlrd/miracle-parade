@@ -105,6 +105,7 @@ export interface BrowseContext {
   get: (ref: EntityRef) => Entity | undefined;
   all: readonly Entity[];
   dishes?: ReadonlyMap<string, DishListing>;
+  shopPrices?: ReadonlyMap<string, number>;
 }
 
 export interface FacetDef<E> {
@@ -682,7 +683,10 @@ const items: DirectoryDef<Item> = {
     {
       key: "buy",
       label: "buyPrice",
-      value: (i, ctx) => (i.buyPrice.value === null ? NONE : priceField(i.buyPrice, ctx)),
+      value: (i, ctx) => {
+        const price = ctx.shopPrices?.get(i.id);
+        return price === undefined ? NONE : text(formatNumber(price, ctx), "price");
+      },
     },
   ],
   sortValues: {

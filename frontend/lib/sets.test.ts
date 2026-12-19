@@ -1,23 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { Entity, Furniture, FurnitureSet, OutfitSet } from "@/types/game-data";
+import type { Entity, FurnitureSet, OutfitSet } from "@/types/game-data";
 import { buyTotal, setPage, type SetKind } from "./sets";
-
-function piece(slug: string, buyPrice?: number | null): Furniture {
-  return {
-    id: `furniture.${slug}`,
-    slug,
-    kind: "furniture",
-    catalogNo: 1,
-    name: { eng: slug },
-    description: { eng: "" },
-    visibility: "public",
-    setTheme: { value: null },
-    category: "other",
-    size: { value: null },
-    sellPrice: { value: null },
-    ...(buyPrice === undefined ? {} : { buyPrice: { value: buyPrice } }),
-  };
-}
 
 function set(kind: SetKind, name: string): FurnitureSet | OutfitSet {
   return {
@@ -33,13 +16,12 @@ function set(kind: SetKind, name: string): FurnitureSet | OutfitSet {
 }
 
 describe("buyTotal", () => {
-  it("adds up the buy price of every piece", () => {
-    expect(buyTotal([piece("lamp", 300), piece("bed", 1200)])).toBe(1500);
+  it("adds up the shop price of every piece", () => {
+    expect(buyTotal([300, 1200])).toBe(1500);
   });
 
-  it("gives no total when any piece has no known buy price", () => {
-    expect(buyTotal([piece("lamp", 300), piece("bed")])).toBeNull();
-    expect(buyTotal([piece("lamp", 300), piece("rug", null)])).toBeNull();
+  it("gives no total when any piece has no shop price", () => {
+    expect(buyTotal([300, null])).toBeNull();
     expect(buyTotal([])).toBeNull();
   });
 });

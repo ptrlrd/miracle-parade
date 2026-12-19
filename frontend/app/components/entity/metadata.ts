@@ -112,10 +112,8 @@ async function leadSentences(entity: Entity, name: string, locale: Locale): Prom
         sells(entity.sellPrice.value),
       ];
     case "item": {
-      const buyPrice = entity.buyPrice.value;
       return [
         t.markup(`detail.lead.item.${entity.category}`, { ...plain, name }),
-        buyPrice === null ? "" : `${t("detail.buyPrice")}: ${format.number(buyPrice)}`,
         sells(entity.sellPrice.value),
       ];
     }
@@ -145,7 +143,6 @@ async function leadSentences(entity: Entity, name: string, locale: Locale): Prom
       ];
     }
     case "furniture": {
-      const buyPrice = entity.buyPrice?.value ?? null;
       return [
         t.markup("detail.lead.furniture", {
           ...plain,
@@ -153,7 +150,6 @@ async function leadSentences(entity: Entity, name: string, locale: Locale): Prom
           category: t(`furnitureCategory.${entity.category}`).toLowerCase(),
         }),
         entity.setTheme.value ? t("detail.lead.set", { set: entity.setTheme.value }) : "",
-        buyPrice === null ? "" : `${t("detail.buyPrice")}: ${format.number(buyPrice)}`,
         sells(entity.sellPrice.value),
       ];
     }
@@ -300,16 +296,13 @@ async function obtainedSentences(entity: Entity, locale: Locale): Promise<string
 
 export async function entityDescription(entity: Entity, locale: Locale): Promise<string> {
   const name = localize(entity.name, locale);
-  const [[first, ...all], [shop, ...obtained], t] = await Promise.all([
+  const [[first, ...all], [shop, ...obtained]] = await Promise.all([
     leadSentences(entity, name, locale),
     obtainedSentences(entity, locale).then((found) => (found.length > 0 ? found : [""])),
-    getTranslations(),
   ]);
-  const shopPrice = `${t("detail.buyPrice")}:`;
-  const facts = shop ? all.filter((fact) => !fact.startsWith(shopPrice)) : all;
   const written = entity.description[locale] ?? "";
   const stop = IDEOGRAPHIC_STOP.has(locale) ? "。" : ".";
-  return [first, shop, ...obtained, ...sourceSentences(entity, locale), ...facts, written]
+  return [first, shop, ...obtained, ...sourceSentences(entity, locale), ...all, written]
     .map((text) => sentence(text, stop))
     .filter(Boolean)
     .join(" ");
