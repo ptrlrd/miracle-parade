@@ -504,7 +504,7 @@ const gallery: DirectoryDef<OmnidexEntity> = {
   sortValues: {
     game: (e) => omnidexOrder(omnidexTab(e), e.catalogNo),
     price: (e) => (e.kind === "recipe" ? null : e.sellPrice.value),
-    rarity: (e) => (e.kind === "critter" ? e.rarity.value : null),
+    rarity: (e) => (e.kind === "critter" ? (e.rarity.value ?? 1) : null),
   },
   sorts: [
     { key: "price-desc", label: "sortPriceHigh", field: "price", dir: "desc" },

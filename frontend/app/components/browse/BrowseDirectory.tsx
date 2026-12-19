@@ -335,7 +335,8 @@ function BrowseView({
               enterKeyHint="search"
               className={cn(
                 inputClasses(),
-                "pr-11 pl-10 [&::-webkit-search-cancel-button]:appearance-none",
+                state.q ? "pr-11" : "pr-3",
+                "pl-10 [&::-webkit-search-cancel-button]:appearance-none",
               )}
             />
             {state.q && (

@@ -407,6 +407,29 @@ describe("Omnidex list", () => {
     expect(tabsFor("nope")).toHaveLength(items.length);
   });
 
+  it("sorts Common creatures as the lowest rarity in both directions", () => {
+    const make = (slug: string, rarity: number | null, no: number) =>
+      ({
+        id: `critter.${no}`,
+        slug,
+        kind: "critter",
+        catalogNo: no,
+        category: "fish",
+        name: { eng: slug },
+        description: { eng: "" },
+        visibility: "public",
+        rarity: { value: rarity },
+        sellPrice: { value: 10 },
+        spawn: [],
+      }) as unknown as Entity;
+    const rows = [make("rare", 2, 1), make("common", null, 2), make("stellar", 3, 3)];
+    const built = buildBrowseData(DIRECTORIES.gallery as DirectoryDef<Entity>, rows, ctx);
+    const order = (sort: string) =>
+      applyState(built.items, { ...defaultState(built.config), sort }, built.config).items.map((item) => item.slug);
+    expect(order("rarity-asc")).toEqual(["common", "rare", "stellar"]);
+    expect(order("rarity-desc")).toEqual(["stellar", "rare", "common"]);
+  });
+
   it("recognizes cooking recipes only", () => {
     expect(listedIn("gallery", { kind: "recipe", id: "recipe.furniture-card" })).toBe(false);
     expect(listedIn("recipes", { kind: "recipe", id: "recipe.furniture-card" })).toBe(true);
