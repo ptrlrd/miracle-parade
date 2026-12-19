@@ -22,7 +22,7 @@ export const PASSPORT_TOKENS = {
   "floor-shadow-clear": "rgba(22, 32, 44, 0)",
   "dawn-top": "#b4d3ea",
   "dawn-mid": "#f4dacd",
-  "dawn-low": "#f7c3a4",
+  "dawn-low": "#f0a98a",
   "dawn-sun": "rgba(255, 238, 205, 0.8)",
   "dawn-sun-clear": "rgba(255, 238, 205, 0)",
   "sunset-top": "#4d4390",
@@ -57,7 +57,7 @@ export const PASSPORT_TOKENS = {
   "snow-ground": "rgba(255, 255, 255, 0.85)",
   "snow-ground-clear": "rgba(255, 255, 255, 0)",
   "paper": "#f6edd8",
-  "paper-low": "#ecdfc2",
+  "paper-low": "#decb9e",
   "paper-dot": "rgba(120, 92, 58, 0.3)",
 } as const;
 

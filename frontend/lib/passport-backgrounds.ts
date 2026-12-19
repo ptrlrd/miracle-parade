@@ -79,7 +79,7 @@ function floor(context: CanvasRenderingContext2D, width: number, height: number)
 }
 
 function awayFromFigure(x: number, y: number): boolean {
-  return Math.abs(x - 0.5) < 0.24 && y > 0.06 && y < 0.95;
+  return Math.abs(x - 0.5) < 0.27 && y > 0.06 && y < 0.95;
 }
 
 function scatter(
@@ -150,9 +150,9 @@ function sunset(context: CanvasRenderingContext2D, width: number, height: number
     [0.52, "sunset-mid"],
     [1, "sunset-low"],
   ]);
-  cloud(context, width * 0.17, height * 0.16, width * 0.12, "sunset-cloud");
-  cloud(context, width * 0.84, height * 0.27, width * 0.1, "sunset-cloud-deep");
-  cloud(context, width * 0.1, height * 0.5, width * 0.08, "sunset-cloud-deep");
+  cloud(context, width * 0.11, height * 0.12, width * 0.075, "sunset-cloud");
+  cloud(context, width * 0.88, height * 0.22, width * 0.07, "sunset-cloud-deep");
+  cloud(context, width * 0.09, height * 0.46, width * 0.065, "sunset-cloud-deep");
   floor(context, width, height);
 }
 
