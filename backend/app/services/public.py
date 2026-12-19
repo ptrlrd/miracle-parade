@@ -265,7 +265,8 @@ def _number_filter(q: str) -> tuple[Any, str] | None:
     if re.fullmatch(r"#\d+", q):
         return Entity.catalog_no == int(q[1:]), "catalog"
     if re.fullmatch(rf"\d{{{MIN_ID_DIGITS},}}", q):
-        return Entity.id.op("~")(r"^[^.]+\." + q + "$"), "id"
+        number = q.lstrip("0") or "0"
+        return Entity.key.in_([f"{kind}.{number}" for kind in ENTITY_KINDS]), "id"
     return None
 
 
@@ -288,7 +289,7 @@ def search(session: Session, query: str, locale: str, per_group: int = 5) -> dic
             matching = or_(by_name, by_number[0])
         else:
             matching = by_name
-        order = [case((in_name, 0), else_=1), Entity.catalog_no]
+        order = [case((in_name, 0), else_=1), Entity.catalog_no, _name_in(locale)]
         if by_number and by_number[1] == "id":
             order.insert(0, case((by_number[0], 0), else_=1))
         rows = session.execute(

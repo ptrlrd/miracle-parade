@@ -1109,6 +1109,7 @@ def test_search_finds_entries_by_item_id_and_catalog_number(db, anon, seeded):
     assert by_id[0]["matchedBy"] == "id"
     assert "matchedBy" not in by_id[1]
     assert results("60399") == []
+    assert [r["slug"] for r in results("0060377")][:1] == ["sun-lamp"]
     assert "sun-lamp" not in [r["slug"] for r in results("6037")]
 
     number = results("60377")[0]["catalogNo"]
