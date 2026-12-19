@@ -56,13 +56,16 @@ export function MarketShareCard({
   useEffect(() => {
     themeRef.current = theme;
   });
-  const [chooseTheme] = useState(() =>
-    createLatestSaver<CardThemeId>({
+  const themeSaver = useRef<((next: CardThemeId) => void) | null>(null);
+
+  function chooseTheme(next: CardThemeId) {
+    themeSaver.current ??= createLatestSaver<CardThemeId>({
       saved: () => themeRef.current?.value ?? "classic",
-      save: (next) => themeRef.current?.onChange(next) ?? Promise.resolve("failed"),
+      save: (value) => themeRef.current?.onChange(value) ?? Promise.resolve("failed"),
       notify: setThemeChoice,
-    }),
-  );
+    });
+    themeSaver.current(next);
+  }
   const [saving, setSaving] = useState(false);
   const [uidFailed, setUidFailed] = useState(false);
   const version = photo ? `-${encodeURIComponent(photo.split("/").pop() ?? "")}` : "";
