@@ -18,6 +18,8 @@ export interface TileItem {
 export interface VignetteTile {
   id: string;
   group: string;
+  number: number | null;
+  special: boolean;
   name: string;
   stars: number | null;
   size: string;
@@ -130,6 +132,13 @@ export function tileIds(names: readonly string[]): string[] {
   });
 }
 
+export function orderTiles<T extends { number: number | null; special: boolean }>(tiles: readonly T[]): T[] {
+  const rank = (tile: T) => (tile.special ? 2 : tile.number === null ? 1 : 0);
+  return [...tiles].sort(
+    (a, b) => rank(a) - rank(b) || (rank(a) === 0 ? (a.number ?? 0) - (b.number ?? 0) : 0),
+  );
+}
+
 export function shapeVignettes(
   table: DataTable,
   locale: Locale,
@@ -140,10 +149,8 @@ export function shapeVignettes(
   const ids = tileIds(english);
   let at = 0;
   return sections
-    .map((section: DataSection) => ({
-      id: section.id,
-      title: localize(section.title, locale),
-      tiles: section.rows.flatMap((row): VignetteTile[] => {
+    .map((section: DataSection) => {
+      const tiles = section.rows.flatMap((row): VignetteTile[] => {
         const id = ids[at++];
         const name = textOf(row.name, locale);
         if (!name) return [];
@@ -151,6 +158,8 @@ export function shapeVignettes(
           {
             id,
             group: section.id,
+            number: numberOf(row.number),
+            special: textOf(row.special, "eng") !== "",
             name,
             stars: numberOf(row.stars),
             size: textOf(row.size, locale),
@@ -162,8 +171,9 @@ export function shapeVignettes(
             rewards: itemsOf(row.reward, locale, lookup),
           },
         ];
-      }),
-    }))
+      });
+      return { id: section.id, title: localize(section.title, locale), tiles: orderTiles(tiles) };
+    })
     .filter((group) => group.tiles.length > 0);
 }
 

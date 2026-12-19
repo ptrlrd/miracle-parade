@@ -1836,6 +1836,8 @@
     "starsShort": "{count, plural, one {# star} other {# stars}}",
     "allStars": "All",
     "filterStars": "Show by star rating",
+    "number": "No. {number}",
+    "special": "Special",
     "close": "Close",
     "size": "Setup area",
     "items": "Items",
@@ -2161,7 +2163,8 @@
       "title": "Farming Skill levels",
       "lead": "What to do to reach each level and what it gives you.",
       "level": "Level {level}",
-      "short": "Lv."
+      "short": "Lv.",
+      "unlocked": "Seeds and fertilizer unlocked"
     },
     "sections": {
       "grades": {

@@ -6,7 +6,7 @@ import type { Localized } from "@/types/game-data";
 export const SHOP_TABLE = "shops";
 export const DOUGH = "Dough";
 const SHOP_NAME_END = /[:：]/;
-const TEMPORARY_SECTION = /offer/;
+const TEMPORARY_SECTION = /offer|event/;
 
 export interface ShopListing {
   shop: string;

@@ -99,6 +99,41 @@ describe("farmingLevels", () => {
     expect(levels[0].rewards[0].href).toBe("/gallery/rice-seeds");
   });
 
+  it("links a reward by its game id and lists the seeds and fertilizer a level unlocks", () => {
+    const withIds: DataTable = {
+      title: { eng: "Farming" },
+      sections: [
+        {
+          id: "levels",
+          title: { eng: "Levels" },
+          columns: [],
+          rows: [
+            {
+              level: 3,
+              reward: [{ name: { eng: "Wheat Seeds" }, qty: 10, itemId: 30212 }],
+              unlockedItems: [
+                { name: { eng: "Wheat Seeds" }, itemId: 30212 },
+                { name: { eng: "YieldBoost Fertilizer" }, itemId: 20080 },
+              ],
+            },
+          ],
+        },
+      ],
+    };
+    const seeds = { id: "item.30212", slug: "wheat-seeds", kind: "item", name: { eng: "Wheat Seeds" } } as unknown as Entity;
+    const [level] = farmingLevels(withIds, "eng", (id) => (id === "item.30212" ? seeds : undefined));
+    expect(level.rewards[0].href).toBe("/items/wheat-seeds");
+    expect(level.unlocked.map((item) => [item.name, item.href])).toEqual([
+      ["Wheat Seeds", "/items/wheat-seeds"],
+      ["YieldBoost Fertilizer", undefined],
+    ]);
+    expect(neededRefs({ farming: withIds })).toEqual([{ kind: "item", id: "item.30212" }, { kind: "item", id: "item.20080" }]);
+  });
+
+  it("shows no unlocked items and no extra ids when the data carries none", () => {
+    expect(farmingLevels(farming, "eng", none).every((level) => level.unlocked.length === 0)).toBe(true);
+  });
+
   it("returns nothing when the table or section is missing", () => {
     expect(farmingLevels(null, "eng", none)).toEqual([]);
     expect(farmingLevels({ title: {}, sections: [] }, "eng", none)).toEqual([]);

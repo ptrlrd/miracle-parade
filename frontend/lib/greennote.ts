@@ -33,6 +33,7 @@ export interface FarmingLevel {
   goal: string;
   perk: string;
   rewards: RewardItem[];
+  unlocked: RewardItem[];
 }
 
 export interface Fact {
@@ -148,18 +149,26 @@ export function entityRefs(ids: Iterable<string>): EntityRef[] {
   return refs;
 }
 
+export function itemRefOf(item: DataItem): string | undefined {
+  if (item.ref) return item.ref;
+  return typeof item.itemId === "number" && Number.isInteger(item.itemId) ? `item.${item.itemId}` : undefined;
+}
+
 function itemRefs(rows: Record<string, DataCell>[], keys: readonly string[]): string[] {
   const ids: string[] = [];
   for (const row of rows) {
     for (const key of keys) {
-      for (const item of itemsOf(row[key])) if (item.ref) ids.push(item.ref);
+      for (const item of itemsOf(row[key])) {
+        const ref = itemRefOf(item);
+        if (ref) ids.push(ref);
+      }
     }
   }
   return ids;
 }
 
 export function neededRefs(tables: GreennoteTables): EntityRef[] {
-  const levels = itemRefs(rowsOf(tables.farming, "levels"), ["reward"]);
+  const levels = itemRefs(rowsOf(tables.farming, "levels"), ["reward", "unlockedItems"]);
   const pair = itemRefs(rowsOf(tables["flower-breeding"], "pairs").slice(0, 1), [
     "parentA",
     "parentB",
@@ -169,7 +178,8 @@ export function neededRefs(tables: GreennoteTables): EntityRef[] {
 }
 
 function shownItem(item: DataItem, locale: Locale, lookup: Lookup): RewardItem {
-  const entity = item.ref ? lookup(item.ref) : undefined;
+  const ref = itemRefOf(item);
+  const entity = ref ? lookup(ref) : undefined;
   return {
     name: entity ? localize(entity.name, locale) : localize(item.name, locale),
     ...(typeof item.qty === "number" ? { qty: item.qty } : {}),
@@ -199,6 +209,7 @@ export function farmingLevels(
           goal: text(row.goal, locale),
           perk: text(row.perk, locale),
           rewards: itemsOf(row.reward).map((item) => shownItem(item, locale, lookup)),
+          unlocked: itemsOf(row.unlockedItems).map((item) => shownItem(item, locale, lookup)),
         },
       ];
     })

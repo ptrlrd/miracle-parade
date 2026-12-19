@@ -23,6 +23,7 @@ import {
   summaryFacts,
   type GreennoteTableKey,
   type GreennoteTables,
+  type RewardItem,
   type Say,
 } from "@/lib/greennote";
 import { localize } from "@/lib/localize";
@@ -47,6 +48,29 @@ async function loadTable(key: GreennoteTableKey): Promise<DataTable | null> {
 async function loadTables(): Promise<GreennoteTables> {
   const loaded = await Promise.all(GREENNOTE_TABLES.map(loadTable));
   return Object.fromEntries(GREENNOTE_TABLES.map((key, at) => [key, loaded[at]]));
+}
+
+function ItemChips({ items }: { items: RewardItem[] }) {
+  if (items.length === 0) return null;
+  return (
+    <ul className="mt-1.5 flex flex-wrap gap-1.5">
+      {items.map((reward, at) => (
+        <li key={`${reward.name}-${at}`} className="min-w-0 max-w-full">
+          {reward.href ? (
+            <Link href={reward.href} className={`${chip} link`}>
+              <span className="min-w-0 wrap-anywhere">{reward.name}</span>
+              {reward.qty !== undefined && <span className="tabular-nums">×{reward.qty}</span>}
+            </Link>
+          ) : (
+            <span className={chip}>
+              <span className="min-w-0 wrap-anywhere">{reward.name}</span>
+              {reward.qty !== undefined && <span className="tabular-nums">×{reward.qty}</span>}
+            </span>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 const chip =
@@ -126,24 +150,12 @@ export default async function GreenNotePage() {
                   <div className="min-w-0">
                     {entry.goal && <p className="font-extrabold text-ink">{entry.goal}</p>}
                     {entry.perk && <p className="mt-0.5 text-small">{entry.perk}</p>}
-                    {entry.rewards.length > 0 && (
-                      <ul className="mt-1.5 flex flex-wrap gap-1.5">
-                        {entry.rewards.map((reward, at) => (
-                          <li key={`${reward.name}-${at}`} className="min-w-0 max-w-full">
-                            {reward.href ? (
-                              <Link href={reward.href} className={`${chip} link`}>
-                                <span className="min-w-0 wrap-anywhere">{reward.name}</span>
-                                {reward.qty !== undefined && <span className="tabular-nums">×{reward.qty}</span>}
-                              </Link>
-                            ) : (
-                              <span className={chip}>
-                                <span className="min-w-0 wrap-anywhere">{reward.name}</span>
-                                {reward.qty !== undefined && <span className="tabular-nums">×{reward.qty}</span>}
-                              </span>
-                            )}
-                          </li>
-                        ))}
-                      </ul>
+                    <ItemChips items={entry.rewards} />
+                    {entry.unlocked.length > 0 && (
+                      <>
+                        <p className="mt-2 text-fine font-extrabold text-muted">{t("greennote.levels.unlocked")}</p>
+                        <ItemChips items={entry.unlocked} />
+                      </>
                     )}
                   </div>
                 </li>

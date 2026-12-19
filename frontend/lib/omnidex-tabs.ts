@@ -1,5 +1,5 @@
 import { localize } from "@/lib/localize";
-import type { OmnidexEntity } from "@/types/game-data";
+import { FORAGE_SUB_CATEGORIES, type ForageSubCategory, type OmnidexEntity } from "@/types/game-data";
 
 export const OMNIDEX_CATEGORIES = [
   { key: "fauna", tabs: ["aquatic", "land", "shore"] },
@@ -41,6 +41,22 @@ export function omnidexCategoryOf(tab: string): OmnidexCategory | null {
   return OMNIDEX_CATEGORIES.find((category) => (category.tabs as readonly string[]).includes(tab))?.key ?? null;
 }
 
+const FORAGE_TABS: Readonly<Record<Exclude<ForageSubCategory, "materials">, OmnidexTab>> = {
+  flowers: "flowers",
+  wild: "wild",
+  forageables: "forageables",
+};
+
+function forageSubCategory(e: OmnidexEntity): ForageSubCategory | null {
+  if (e.kind !== "forage") return null;
+  const value: unknown = e.subCategory;
+  return FORAGE_SUB_CATEGORIES.find((each) => each === value) ?? null;
+}
+
+export function isOmnidexMaterial(e: { kind: string; subCategory?: unknown }): boolean {
+  return e.kind === "forage" && e.subCategory === "materials";
+}
+
 function typeText(e: OmnidexEntity): string {
   const row = e.extra?.find((detail) => detail.label.eng === TYPE_LABEL);
   return ((row && localize(row.value, "eng")) || "").trim().toLowerCase();
@@ -55,6 +71,8 @@ export function omnidexTab(e: OmnidexEntity): OmnidexTab {
     case "recipe":
       return "dishes";
     case "forage": {
+      const sub = forageSubCategory(e);
+      if (sub) return sub === "materials" ? "forageables" : FORAGE_TABS[sub];
       const type = typeText(e);
       if (FLOWER_TYPES.has(type)) return "flowers";
       if (WILD_TYPES.has(type)) return "wild";

@@ -4,6 +4,7 @@ import {
   fieldLabels,
   filterTiles,
   openTileId,
+  orderTiles,
   shapeVignettes,
   skillLevels,
   slugify,
@@ -110,6 +111,53 @@ describe("vignette tiles", () => {
   it("reads stars and size", () => {
     expect(groups[0].tiles[0]).toMatchObject({ stars: 1, size: "6 x 6" });
     expect(groups[0].tiles[1].size).toBe("");
+  });
+});
+
+describe("numbered tiles", () => {
+  const numbered: DataTable = {
+    title: text("Vignettes"),
+    sections: [
+      {
+        id: "story",
+        title: text("Story"),
+        columns: [],
+        rows: [
+          { name: text("Ninth"), number: 9 },
+          { name: text("First"), number: 1 },
+          { name: text("Birthday"), special: text("Special") },
+          { name: text("Unnumbered") },
+          { name: text("Fifth"), number: 5 },
+        ],
+      },
+    ],
+  };
+
+  it("orders a group by game number with unnumbered tiles next and specials last", () => {
+    const tiles = shapeVignettes(numbered, "eng", () => undefined)[0].tiles;
+    expect(tiles.map((tile) => tile.name)).toEqual(["First", "Fifth", "Ninth", "Unnumbered", "Birthday"]);
+    expect(tiles.map((tile) => tile.number)).toEqual([1, 5, 9, null, null]);
+    expect(tiles.map((tile) => tile.special)).toEqual([false, false, false, false, true]);
+  });
+
+  it("keeps the ids of the unordered data", () => {
+    const tiles = shapeVignettes(numbered, "eng", () => undefined)[0].tiles;
+    expect(Object.fromEntries(tiles.map((tile) => [tile.name, tile.id])).Ninth).toBe("ninth");
+  });
+
+  it("behaves as before when no row has a number or special flag", () => {
+    const tiles = shapeVignettes(table, "eng", lookup)[0].tiles;
+    expect(tiles.map((tile) => tile.name)).toEqual(["Seating Nook", "Breezy Flowerbed"]);
+    expect(tiles.every((tile) => tile.number === null && !tile.special)).toBe(true);
+  });
+
+  it("sorts without mutating its input", () => {
+    const input = [
+      { number: 2, special: false },
+      { number: 1, special: false },
+    ];
+    expect(orderTiles(input).map((tile) => tile.number)).toEqual([1, 2]);
+    expect(input.map((tile) => tile.number)).toEqual([2, 1]);
   });
 });
 

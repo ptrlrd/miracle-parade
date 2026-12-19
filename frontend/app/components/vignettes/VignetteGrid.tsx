@@ -63,6 +63,17 @@ function Stars({ count }: { count: number | null }) {
   );
 }
 
+function Tags({ tile }: { tile: Pick<VignetteTile, "number" | "special"> }) {
+  const t = useTranslations("vignettes");
+  if (tile.number === null && !tile.special) return null;
+  return (
+    <span className="flex flex-wrap items-center gap-1.5 text-fine font-bold text-muted">
+      {tile.number !== null && <span className="tabular-nums">{t("number", { number: tile.number })}</span>}
+      {tile.special && <span className="rounded-full bg-raise px-2 text-ink">{t("special")}</span>}
+    </span>
+  );
+}
+
 function ItemList({ items }: { items: TileItem[] }) {
   return (
     <ul className="flex flex-col gap-1.5">
@@ -192,6 +203,7 @@ function TileDialog({
           <h2 id={`${id}title`} className="text-subhead [overflow-wrap:anywhere] hyphens-auto">
             {tile.name}
           </h2>
+          <Tags tile={tile} />
           <Stars count={tile.stars} />
         </div>
         <button
@@ -263,7 +275,10 @@ export function VignetteGrid({
                     onClick={() => openTile(tile.id)}
                     className="panel flex h-full min-h-24 w-full cursor-pointer flex-col items-start justify-between gap-2 text-start transition-transform duration-150 hover:-translate-y-0.5"
                   >
-                    <span className="max-w-full font-display text-base font-extrabold [overflow-wrap:anywhere] hyphens-auto text-ink">{tile.name}</span>
+                    <span className="flex max-w-full flex-col gap-1">
+                      <Tags tile={tile} />
+                      <span className="max-w-full font-display text-base font-extrabold [overflow-wrap:anywhere] hyphens-auto text-ink">{tile.name}</span>
+                    </span>
                     <span className="flex w-full min-w-0 items-center justify-between gap-2 text-fine text-muted">
                       <Stars count={tile.stars} />
                       <span className="tabular-nums">{tile.size}</span>

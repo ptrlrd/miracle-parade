@@ -148,8 +148,12 @@ export interface Crop extends EntityBase<"crop"> {
   cooksInto?: EntityRef<"recipe">[];
 }
 
+export const FORAGE_SUB_CATEGORIES = ["flowers", "wild", "forageables", "materials"] as const;
+export type ForageSubCategory = (typeof FORAGE_SUB_CATEGORIES)[number];
+
 export interface Forage extends EntityBase<"forage"> {
   locations: EntityRef<"planetoid">[];
+  subCategory?: ForageSubCategory;
   seasons?: Season[];
   sellPrice: Field<number>;
   shopPrice?: number;

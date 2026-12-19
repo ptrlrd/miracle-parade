@@ -79,6 +79,30 @@ describe("shop listings from an entry's mentions", () => {
     expect(both[0]).toMatchObject({ price: 480, temporary: false });
   });
 
+  it("marks an event tab listing as limited time and still prefers a permanent one", () => {
+    const eventOnly = listingsFromMentions(
+      ID,
+      [mention("loomix-event-starry-surprise", "Loomix Mart", [row(600, FOOTPRINT)])],
+      "eng",
+    );
+    expect(eventOnly).toHaveLength(1);
+    expect(eventOnly[0]).toMatchObject({ price: 600, temporary: true });
+    const both = listingsFromMentions(
+      ID,
+      [
+        mention("loomix-event-starry-surprise", "Loomix Mart", [row(600, FOOTPRINT)]),
+        mention("loomix-trendy-picks", "Loomix Mart", [row(900, FOOTPRINT)]),
+      ],
+      "eng",
+    );
+    expect(both[0]).toMatchObject({ price: 900, temporary: false });
+  });
+
+  it("does not mark an ordinary tab as limited time", () => {
+    const found = listingsFromMentions(ID, [mention("loomix-stellar-paths", "Loomix Mart", [row(2000, FOOTPRINT)])], "eng");
+    expect(found[0].temporary).toBe(false);
+  });
+
   it("has no listing when no shop sells the entry", () => {
     expect(listingsFromMentions(ID, [], "eng")).toEqual([]);
     const other = { ...mention("x", "Other", []), key: "furniture-sets" };
