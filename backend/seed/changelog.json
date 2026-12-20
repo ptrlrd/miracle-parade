@@ -6,6 +6,13 @@
       {
         "date": "2026-12-20",
         "title": {
+          "eng": "Creature sizes show each creature as a bar on one scale per section, with its smallest and largest size printed beside it"
+        },
+        "href": "/data/creature-sizes"
+      },
+      {
+        "date": "2026-12-20",
+        "title": {
           "eng": "Flower breeding lists each species as parent flowers and the flower they make, with a flower icon on every name"
         },
         "href": "/data/flower-breeding"

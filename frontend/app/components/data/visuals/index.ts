@@ -1,3 +1,4 @@
+import { CreatureSizeBars } from "./CreatureSizeBars";
 import { FlowerBreedingList } from "./FlowerBreedingList";
 import { HairDyeGrid } from "./HairDyeGrid";
 import type { DataVisual } from "./types";
@@ -5,6 +6,7 @@ import type { DataVisual } from "./types";
 const VISUALS: Partial<Record<string, DataVisual>> = {
   "hair-dye": { sections: ["combinations"], View: HairDyeGrid },
   "flower-breeding": { sections: ["pairs"], View: FlowerBreedingList },
+  "creature-sizes": { sections: ["fish", "insect", "critter"], View: CreatureSizeBars },
 };
 
 export function visualFor(key: string, sectionId: string): DataVisual | undefined {

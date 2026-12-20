@@ -98,6 +98,7 @@
   --dye-yellow: #f5d45e;
   --dye-orange: #f39a50;
   --dye-black: #3f3631;
+  --size-range: #58b25a;
   --snow: #ffffff;
   --night-sea: #1c1727;
   --night-sea-mid: #2b2440;
@@ -216,6 +217,7 @@
   --dye-yellow: #e9bb2f;
   --dye-orange: #e27a2c;
   --dye-black: #2a221e;
+  --size-range: #2f7d49;
 }
 
 .kookoo-sky {
@@ -293,6 +295,7 @@
   --color-dye-yellow: var(--dye-yellow);
   --color-dye-orange: var(--dye-orange);
   --color-dye-black: var(--dye-black);
+  --color-size-range: var(--size-range);
 
   --color-surface: var(--c-surface);
   --color-ink: var(--c-ink);
