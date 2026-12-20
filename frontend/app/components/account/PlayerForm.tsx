@@ -77,6 +77,7 @@ export function PlayerForm() {
   const planet = usePlanetName();
   const [updateLook, setUpdateLook] = useState(true);
   const [lookSaved, setLookSaved] = useState(false);
+  const [photoRefreshed, setPhotoRefreshed] = useState(false);
   const [photoState, setRetake] = usePhotoState();
   const draft: Draft = edit && edit.base === player ? edit.draft : player;
   const codeMismatch = importedServer !== null && starCodeConflict(draft.starCode, draft.server) !== null;
@@ -152,6 +153,7 @@ export function PlayerForm() {
     if (staged.planet !== null) setPlanetName(staged.planet);
     if (staged.look && updateLook) setCharacter(staged.look.look);
     setLookSaved(Boolean(staged.look && updateLook));
+    setPhotoRefreshed(false);
     const friends = staged.friends;
     setEdit(null);
     setStaged(friends ? { ...NOTHING_STAGED, friends } : NOTHING_STAGED);
@@ -313,9 +315,12 @@ export function PlayerForm() {
       {lookSaved && !staged.look && (
         <div className="flex flex-col gap-1 rounded-ctl bg-note p-3">
           <p role="status" className="text-small">
-            {photoState.hasPhoto ? t("lookSaved") : t("lookSavedPlain")}
+            {photoState.hasPhoto && !photoRefreshed ? t("lookSaved") : t("lookSavedPlain")}
           </p>
-          <CardPhotoNote state={photoState} onUpdated={() => setRetake(false)} />
+          <CardPhotoNote state={photoState} onUpdated={() => {
+              setRetake(false);
+              setPhotoRefreshed(true);
+            }} />
         </div>
       )}
       {friendsFailed && staged.friends && (
