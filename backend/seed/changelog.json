@@ -6,6 +6,13 @@
       {
         "date": "2026-12-20",
         "title": {
+          "eng": "Flower breeding lists each species as parent flowers and the flower they make, with a flower icon on every name"
+        },
+        "href": "/data/flower-breeding"
+      },
+      {
+        "date": "2026-12-20",
+        "title": {
           "eng": "On phones the hair dye table starts from a flower color you pick and shows its nine results as a short list; the full grid stays on wider screens"
         },
         "href": "/data/hair-dye"
