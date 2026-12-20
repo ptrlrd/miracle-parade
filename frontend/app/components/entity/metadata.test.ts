@@ -4,7 +4,7 @@ vi.mock("next-intl/server", () => ({}));
 vi.mock("@/lib/api", () => ({}));
 vi.mock("@/lib/data-tables", () => ({}));
 
-import { shopSentence, tableSentences } from "./metadata";
+import { shopSentence, sourceSentences, tableSentences, withoutRepeats } from "./metadata";
 
 const shelf = (id: string, title: Record<string, string>, row: Record<string, unknown>) => ({
   key: "shops",
@@ -79,5 +79,26 @@ describe("table sources in page summaries", () => {
       mention("traffic-quiz", "Starsea Traffic Quiz", "questions", "Questions and answers"),
     ];
     expect(tableSentences(mentions as never, "eng")).toEqual([]);
+  });
+});
+
+describe("repeated sources in page summaries", () => {
+  const entity = (rows: { label: string; value: string }[]) =>
+    ({ extra: rows.map((row) => ({ label: { eng: row.label }, value: { eng: row.value } })) }) as never;
+
+  it("states a table source once when the data row names it too", () => {
+    const sources = sourceSentences(entity([{ label: "Obtained from", value: "Neighbor Keepsakes" }]), "eng");
+    expect(withoutRepeats(["Neighbor Keepsakes", "Floradise"], sources)).toEqual(["Floradise"]);
+  });
+
+  it("keeps a source row the summary does not already say", () => {
+    const sources = sourceSentences(entity([{ label: "Obtained from", value: "Garden Party" }]), "eng");
+    expect(withoutRepeats(["Neighbor Keepsakes"], sources)).toEqual(["Neighbor Keepsakes"]);
+  });
+
+  it("drops the how-to-get row when the shop sentence already names the shop", () => {
+    const rows = entity([{ label: "How to get", value: "Glenn's Goods: 130 Dough" }]);
+    expect(sourceSentences(rows, "eng", "Glenn's Goods")).toEqual([]);
+    expect(sourceSentences(rows, "eng")).toEqual(["How to get: Glenn's Goods: 130 Dough"]);
   });
 });

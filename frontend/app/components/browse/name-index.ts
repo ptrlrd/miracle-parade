@@ -8,3 +8,13 @@ export function unlistedItems<T extends Pick<BrowseCard, "href">>(
   const shown = new Set(listing.cards.map((card) => card.href));
   return items.filter((item) => !shown.has(item.href));
 }
+
+const ESCAPES: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+
+export function escapeHtml(text: string): string {
+  return text.replace(/[&<>"']/g, (char) => ESCAPES[char]);
+}
+
+export function nameIndexHtml(items: readonly Pick<BrowseCard, "href" | "name">[], prefix: string): string {
+  return items.map((item) => `<a href="${escapeHtml(prefix + item.href)}">${escapeHtml(item.name)}</a>`).join("");
+}

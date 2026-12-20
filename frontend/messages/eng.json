@@ -1116,7 +1116,7 @@
       "dishType": "Dish type"
     },
     "showMore": "Show more ({count} left)",
-    "nameIndex": "More entries by name ({count})",
+    "nameIndex": "All other entries, A to Z ({count})",
     "metaTitles": {
       "recipes": "All Recipes and Ingredients"
     },
@@ -1334,7 +1334,7 @@
       "bag": "a bag",
       "hair": "a hairstyle",
       "face": "a face accessory",
-      "other": "a wardrobe piece"
+      "other": "an outfit piece"
     }
   },
   "plate": {

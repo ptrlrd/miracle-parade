@@ -1,22 +1,25 @@
-import { getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
+import { DEFAULT_LOCALE, type Locale } from "@/i18n/locales";
+import { nameIndexHtml } from "./name-index";
 import type { BrowseCard } from "./types";
 
-export async function NameIndex({ items }: { items: readonly Pick<BrowseCard, "href" | "name">[] }) {
+export function NameIndex({
+  title,
+  locale,
+  items,
+}: {
+  title: string;
+  locale: Locale;
+  items: readonly Pick<BrowseCard, "href" | "name">[];
+}) {
   if (items.length === 0) return null;
-  const t = await getTranslations("browse");
+  const prefix = locale === DEFAULT_LOCALE ? "" : `/${locale}`;
   return (
     <details className="container-page mt-4 pb-6">
-      <summary className="cursor-pointer font-extrabold">{t("nameIndex", { count: items.length })}</summary>
-      <ul className="mt-3 columns-2 gap-x-6 text-small sm:columns-3 lg:columns-4">
-        {items.map((item) => (
-          <li key={item.href} className="break-inside-avoid py-0.5">
-            <Link href={item.href} className="link">
-              {item.name}
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <summary className="flex min-h-11 cursor-pointer items-center font-extrabold">{title}</summary>
+      <div
+        className="mt-3 columns-2 gap-x-6 text-small sm:columns-3 lg:columns-4 [&>a]:link [&>a]:block [&>a]:break-inside-avoid [&>a]:py-0.5"
+        dangerouslySetInnerHTML={{ __html: nameIndexHtml(items, prefix) }}
+      />
     </details>
   );
 }

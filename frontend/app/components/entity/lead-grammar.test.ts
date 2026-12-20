@@ -55,4 +55,13 @@ describe("lead sentences", () => {
     expect(sentence("other")).toBe("Sample is a miscellaneous piece for your home.");
     expect(sentence("unlisted")).toBe("Sample is a miscellaneous piece for your home.");
   });
+
+  it("does not call a wardrobe piece a wardrobe piece for the wardrobe", () => {
+    const sentence = t.rich("detail.lead.clothing", {
+      ...plain,
+      name,
+      noun: t("detail.clothingNoun.other"),
+    }) as string;
+    expect(sentence).toBe("Sample is an outfit piece for your wardrobe.");
+  });
 });

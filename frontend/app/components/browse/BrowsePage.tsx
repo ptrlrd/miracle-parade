@@ -41,7 +41,7 @@ export async function BrowsePage({ segment, showcase, showcaseOnly = false }: Br
   const data = await loadBrowseData(segment, locale);
   const url = absoluteUrl(localePath(`/${segment}`, locale));
   const listing = firstListing(data, HTML_LANG[locale]);
-  const unlisted = showcaseOnly ? [] : unlistedItems(data.items, listing);
+  const unlisted = showcaseOnly ? [] : unlistedItems(data.items, listing).map(({ href, name }) => ({ href, name }));
   const listed = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -57,7 +57,6 @@ export async function BrowsePage({ segment, showcase, showcaseOnly = false }: Br
       itemListElement: data.items.map((item, index) => ({
         "@type": "ListItem",
         position: index + 1,
-        name: item.name,
         url: absoluteUrl(localePath(item.href, locale)),
       })),
     },
@@ -73,7 +72,7 @@ export async function BrowsePage({ segment, showcase, showcaseOnly = false }: Br
         showcase={showcase}
         showcaseOnly={showcaseOnly}
       />
-      <NameIndex items={unlisted} />
+      <NameIndex locale={locale} title={t("browse.nameIndex", { count: unlisted.length })} items={unlisted} />
     </PageMessages>
   );
 }

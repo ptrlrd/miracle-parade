@@ -14,7 +14,7 @@ export default function Brand({ className }: { className?: string }) {
       )}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={SITE_ICON_ON_DARK} alt="" className="size-7 flex-none object-contain xl:size-8" />
+      <img src={SITE_ICON_ON_DARK} alt="" width={32} height={32} className="size-7 flex-none object-contain xl:size-8" />
       <span className="truncate max-[22.4rem]:sr-only">{t("name")}</span>
     </Link>
   );
