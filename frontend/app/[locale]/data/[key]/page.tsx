@@ -4,6 +4,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { ArborGlance } from "@/app/components/data/ArborGlance";
 import { DataSectionTable } from "@/app/components/data/DataSectionTable";
 import { SectionJump } from "@/app/components/data/SectionJump";
+import { visualFor } from "@/app/components/data/visuals";
 import { JumpChips, LeafHeading, TONE_CLASS } from "@/app/components/ui";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
@@ -87,6 +88,14 @@ export default async function DataTablePage({ params }: Props) {
   const partOf = systemsForTable(key);
   const tone = partOf[0]?.tone ?? "starsea";
   const glance = key === ARBOR_TABLE ? arborGlance(table, locale) : null;
+  const visuals = await Promise.all(
+    table.sections.map((section) => {
+      const visual = visualFor(key, section.id);
+      return visual
+        ? visual.View({ table, section, locale, lookup: (id) => byId.get(id) })
+        : null;
+    }),
+  );
 
   const sections = table.sections.map((section) => {
     const shown = shownTable(section.columns, section.rows, locale, (id) => byId.get(id));
@@ -198,18 +207,36 @@ export default async function DataTablePage({ params }: Props) {
           )}
         </header>
         {glance && <ArborGlance glance={glance} lang={HTML_LANG[locale]} />}
-        {sections.map((section) => (
-          <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`}>
-            <LeafHeading
-              id={`${section.id}-title`}
-              title={section.title}
-              tone={tone}
-              variant="article"
-              count={section.rows.length}
-            />
+        {sections.map((section, at) => {
+          const visual = visuals[at];
+          const text = (
             <DataSectionTable columns={section.columns} rows={section.rows} lang={HTML_LANG[locale]} />
-          </section>
-        ))}
+          );
+          return (
+            <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`}>
+              <LeafHeading
+                id={`${section.id}-title`}
+                title={section.title}
+                tone={tone}
+                variant="article"
+                count={section.rows.length}
+              />
+              {visual ? (
+                <>
+                  {visual}
+                  <details className="mt-4">
+                    <summary className="link flex min-h-11 items-center font-extrabold">
+                      {t("data.textVersion", { count: section.rows.length })}
+                    </summary>
+                    <div className="mt-3">{text}</div>
+                  </details>
+                </>
+              ) : (
+                text
+              )}
+            </section>
+          );
+        })}
       </div>
     </div>
   );
