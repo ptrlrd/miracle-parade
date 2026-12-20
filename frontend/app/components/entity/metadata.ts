@@ -180,17 +180,32 @@ async function leadSentences(entity: Entity, name: string, locale: Locale): Prom
   }
 }
 
+function sameShop(value: string, shop: string): boolean {
+  const named = value.split(SHOP_NAME_END)[0].trim();
+  return (
+    value.startsWith(shop) ||
+    named === shop ||
+    named.startsWith(`${shop} `) ||
+    shop.startsWith(`${named} `)
+  );
+}
+
 export function sourceSentences(entity: Entity, locale: Locale, soldBy = ""): string[] {
   const rows = entity.extra ?? [];
   const dish = isDish(entity)
     ? DISH_LABELS.flatMap((label) => rows.filter((row) => row.label.eng === label))
     : [];
   const sources = rows.filter(
-    (row) =>
-      SOURCE_LABELS.has(row.label.eng ?? "") &&
-      !(soldBy && localize(row.value, locale).startsWith(soldBy)),
+    (row) => SOURCE_LABELS.has(row.label.eng ?? "") && !(soldBy && sameShop(localize(row.value, locale), soldBy)),
   );
   return [...dish, ...sources].map((row) => `${localize(row.label, locale)}: ${localize(row.value, locale)}`);
+}
+
+export function withoutStatedSources(sources: readonly string[], stated: readonly string[]): string[] {
+  return sources.filter((source) => {
+    const value = source.slice(source.indexOf(": ") + 2).trim();
+    return !value || !stated.some((other) => other.includes(value));
+  });
 }
 
 export function withoutRepeats(sentences: readonly string[], stated: readonly string[]): string[] {
@@ -218,7 +233,7 @@ export function shopOffer(
   if (!shelf) return null;
   const shop = localize(shelf.section.title, locale).split(SHOP_NAME_END)[0].trim();
   if (!shop) return null;
-  const { price, currency } = shelf.rows[0] ?? {};
+  const { price, currency } = shelf.rows.find((row) => typeof row.price === "number" && row.price > 0) ?? {};
   const money =
     typeof currency === "object" && currency !== null && !Array.isArray(currency)
       ? localize(currency as Parameters<typeof localize>[0], locale)
@@ -317,9 +332,10 @@ export async function entityDescription(entity: Entity, locale: Locale): Promise
   ]);
   const [shop = "", ...obtained] = found.sentences;
   const sources = sourceSentences(entity, locale, found.soldBy);
+  const kept = withoutRepeats(obtained, sources);
   const written = entity.description[locale] ?? "";
   const stop = IDEOGRAPHIC_STOP.has(locale) ? "。" : ".";
-  return [first, shop, ...withoutRepeats(obtained, sources), ...sources, ...all, written]
+  return [first, shop, ...kept, ...withoutStatedSources(sources, kept), ...all, written]
     .map((text) => sentence(text, stop))
     .filter(Boolean)
     .join(" ");
