@@ -3144,7 +3144,6 @@
     "quantity": "Jumlah {name}",
     "remove": "Hapus {name}",
     "either": " atau ",
-    "times": "{name} ×{count}",
     "missing": "Kurang: {name}",
     "missingQty": "Kurang: {count} {name} lagi",
     "chef": "Level Chef-mu",
@@ -3179,9 +3178,6 @@
     },
     "noReady": "Belum ada yang bisa dibuat hanya dengan yang kamu pilih.",
     "noAlmost": "Tidak ada yang kurang tepat satu.",
-    "groups": "Kelompok",
-    "singles": "Bahan",
-    "groupsNote": "Kelompok menghitung bahan apa pun dari jenis itu. Kelompok ditulis seperti yang tertulis di tiap resep, jadi dua bisa tampak mirip: centang semua yang cocok.",
     "barSummary": "{ready} siap · {almost} kurang satu",
     "seeResults": {
       "cooking": "Lihat hidangan",

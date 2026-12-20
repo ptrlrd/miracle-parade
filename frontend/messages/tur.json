@@ -3144,7 +3144,6 @@
     "quantity": "{name} adedi",
     "remove": "{name}: kaldır",
     "either": " veya ",
-    "times": "{name} ×{count}",
     "missing": "Eksik: {name}",
     "missingQty": "Eksik: {count} tane daha {name}",
     "chef": "Aşçı Seviyen",
@@ -3179,9 +3178,6 @@
     },
     "noReady": "Yalnızca seçtiklerinle henüz yapılabilecek bir şey yok.",
     "noAlmost": "Tam olarak bir eksiği olan yok.",
-    "groups": "Gruplar",
-    "singles": "Malzemeler",
-    "groupsNote": "Bir grup, o türden her malzemeyi sayar. Gruplar her tarifin yazdığı gibi listelenir, bu yüzden ikisi birbirine benzeyebilir: uyanların hepsini işaretle.",
     "barSummary": "{ready} hazır · {almost} bir eksik",
     "seeResults": {
       "cooking": "Yemekleri gör",

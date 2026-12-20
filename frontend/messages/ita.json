@@ -3144,7 +3144,6 @@
     "quantity": "Quantità di {name}",
     "remove": "Rimuovi {name}",
     "either": " o ",
-    "times": "{name} ×{count}",
     "missing": "Manca: {name}",
     "missingQty": "Manca: altri {count} di {name}",
     "chef": "Il tuo Livello di Cucina",
@@ -3179,9 +3178,6 @@
     },
     "noReady": "Ancora niente con solo ciò che hai scelto.",
     "noAlmost": "A niente manca esattamente un elemento.",
-    "groups": "Gruppi",
-    "singles": "Ingredienti",
-    "groupsNote": "Un gruppo vale per qualsiasi ingrediente di quel tipo. I gruppi sono elencati come li scrive ogni ricetta, quindi due possono sembrare uguali: spunta tutti quelli che vanno bene.",
     "barSummary": "{ready} pronte · {almost} a uno",
     "seeResults": {
       "cooking": "Vedi piatti",

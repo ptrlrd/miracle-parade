@@ -26,9 +26,11 @@ import {
   chefLevels,
   findRecipes,
   inMode,
+  sectionIngredients,
   setHeldQty,
   toggleHeld,
   type FinderIngredient,
+  type IngredientSection,
   type MissingNeed,
   type RecipeFinderData,
   type RecipeMatch,
@@ -36,7 +38,7 @@ import {
   type RecipeSort,
 } from "@/lib/recipe-finder";
 
-const CHIP_PAGE = 24;
+const SECTION_PAGE = 12;
 const GROUP_PAGE = 12;
 const RESULT_PAGE = 12;
 const PICK_ANCHOR = "pick-ingredients";
@@ -71,7 +73,7 @@ export function RecipeFinder({
   const sort: RecipeSort = mode === "crafting" && state.sort === "strength" ? "match" : state.sort;
 
   const [query, setQuery] = useState("");
-  const [chips, setChips] = useState(CHIP_PAGE);
+  const [opened, setOpened] = useState<Record<string, boolean>>({});
   const [groupChips, setGroupChips] = useState(GROUP_PAGE);
   const [shownReady, setShownReady] = useState(RESULT_PAGE);
   const [shownAlmost, setShownAlmost] = useState(RESULT_PAGE);
@@ -83,7 +85,10 @@ export function RecipeFinder({
     [index, query, mode],
   );
   const groups = useMemo(() => offered.filter((item) => !item.kind), [offered]);
-  const singles = useMemo(() => offered.filter((item) => item.kind), [offered]);
+  const sections = useMemo(
+    () => sectionIngredients(offered.filter((item) => item.kind)),
+    [offered],
+  );
   const mine = useMemo(
     () => ingredients.filter((item) => inMode(item, mode) && held[item.key] > 0),
     [ingredients, mode, held],
@@ -99,6 +104,10 @@ export function RecipeFinder({
   }
 
   const coin = currency ?? t("dough");
+  const sectionLabel = (section: IngredientSection) =>
+    mode === "crafting" && (section === "fruitFlowers" || section === "other")
+      ? (`craftingSections.${section}` as const)
+      : (`sections.${section}` as const);
   const resetPages = () => {
     setShownReady(RESULT_PAGE);
     setShownAlmost(RESULT_PAGE);
@@ -236,7 +245,7 @@ export function RecipeFinder({
           onChange={(key) => {
             changeFinder(() => ({ mode: key }));
             setQuery("");
-            setChips(CHIP_PAGE);
+            setOpened({});
             setGroupChips(GROUP_PAGE);
             resetPages();
           }}
@@ -259,7 +268,7 @@ export function RecipeFinder({
             value={query}
             onChange={(event) => {
               setQuery(event.target.value);
-              setChips(CHIP_PAGE);
+              setOpened({});
               setGroupChips(GROUP_PAGE);
             }}
             placeholder={t(`search.${mode}`)}
@@ -273,33 +282,30 @@ export function RecipeFinder({
             <p className="rounded-ctl bg-note px-3.5 py-2.5 font-bold">{t("noIngredient")}</p>
           ) : (
             <>
-              {singles.length > 0 && (
-                <div className="flex flex-col gap-1.5">
-                  {groups.length > 0 && (
-                    <h3 id={`${uid}-singles`} className="font-display text-small font-extrabold">
-                      {t("singles")}
+              {sections.map(({ section, items }) => {
+                const heading = `${uid}-section-${section}`;
+                const open = opened[section] === true;
+                const shown = open ? items : items.slice(0, SECTION_PAGE);
+                return (
+                  <div key={section} className="flex flex-col gap-1.5">
+                    <h3 id={heading} className="font-display text-small font-extrabold">
+                      {t(sectionLabel(section))}
                     </h3>
-                  )}
-                  <div
-                    className="flex flex-wrap gap-1.5"
-                    role="group"
-                    {...(groups.length > 0
-                      ? { "aria-labelledby": `${uid}-singles` }
-                      : { "aria-label": t(`pick.${mode}`) })}
-                  >
-                    {singles.slice(0, chips).map(ingredientChip)}
+                    <div className="flex flex-wrap gap-1.5" role="group" aria-labelledby={heading}>
+                      {shown.map(ingredientChip)}
+                    </div>
+                    {items.length > shown.length && (
+                      <button
+                        type="button"
+                        onClick={() => setOpened((current) => ({ ...current, [section]: true }))}
+                        className={cn(chipClasses({ touch: true }), "self-start")}
+                      >
+                        {t("showMore", { count: items.length - shown.length })}
+                      </button>
+                    )}
                   </div>
-                  {singles.length > chips && (
-                    <button
-                      type="button"
-                      onClick={() => setChips((count) => count + CHIP_PAGE * 2)}
-                      className={cn(chipClasses({ roomy: true }), "self-start")}
-                    >
-                      {t("showMore", { count: singles.length - chips })}
-                    </button>
-                  )}
-                </div>
-              )}
+                );
+              })}
               {groups.length > 0 && (
                 <div className="flex flex-col gap-1.5">
                   <h3 id={`${uid}-groups`} className="font-display text-small font-extrabold">

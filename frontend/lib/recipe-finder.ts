@@ -37,6 +37,62 @@ export interface FinderIngredient {
   groups?: string[];
 }
 
+export const INGREDIENT_SECTIONS = [
+  "fish",
+  "seafood",
+  "grains",
+  "fruitFlowers",
+  "vegetables",
+  "dairy",
+  "eggs",
+  "meat",
+  "bugs",
+  "other",
+] as const;
+export type IngredientSection = (typeof INGREDIENT_SECTIONS)[number];
+
+const SECTION_BY_CATEGORY: Record<string, IngredientSection> = {
+  fish: "fish",
+  critter: "seafood",
+  bug: "bugs",
+};
+
+const SECTION_BY_GROUP: [string, IngredientSection][] = [
+  [`${CLASS_KEY}grain`, "grains"],
+  [`${CLASS_KEY}fruit`, "fruitFlowers"],
+  [`${CLASS_KEY}flower`, "fruitFlowers"],
+  [`${CLASS_KEY}vegetable`, "vegetables"],
+  [`${CLASS_KEY}milk`, "dairy"],
+  [`${CLASS_KEY}egg`, "eggs"],
+  [`${CLASS_KEY}meat`, "meat"],
+];
+
+export function ingredientSection(item: Pick<FinderIngredient, "category" | "groups">): IngredientSection {
+  const byCategory = item.category ? SECTION_BY_CATEGORY[item.category] : undefined;
+  if (byCategory) return byCategory;
+  const groups = item.groups ?? [];
+  return SECTION_BY_GROUP.find(([group]) => groups.includes(group))?.[1] ?? "other";
+}
+
+export interface IngredientSectionList<T> {
+  section: IngredientSection;
+  items: T[];
+}
+
+export function sectionIngredients<T extends Pick<FinderIngredient, "category" | "groups">>(
+  items: readonly T[],
+): IngredientSectionList<T>[] {
+  const buckets = new Map<IngredientSection, T[]>();
+  for (const item of items) {
+    const section = ingredientSection(item);
+    buckets.set(section, [...(buckets.get(section) ?? []), item]);
+  }
+  return INGREDIENT_SECTIONS.flatMap((section) => {
+    const found = buckets.get(section);
+    return found ? [{ section, items: found }] : [];
+  });
+}
+
 export function inMode(item: Pick<FinderIngredient, "modes">, mode: RecipeMode): boolean {
   return item.modes ? item.modes.includes(mode) : mode === "cooking";
 }

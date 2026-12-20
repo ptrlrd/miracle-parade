@@ -3144,7 +3144,6 @@
     "quantity": "Số lượng {name}",
     "remove": "Gỡ bỏ {name}",
     "either": " hoặc ",
-    "times": "{name} ×{count}",
     "missing": "Thiếu: {name}",
     "missingQty": "Thiếu: {count} {name} nữa",
     "chef": "Cấp Đầu Bếp của bạn",
@@ -3179,9 +3178,6 @@
     },
     "noReady": "Chưa có gì làm được chỉ với những thứ bạn đã chọn.",
     "noAlmost": "Không có gì thiếu đúng một thứ.",
-    "groups": "Nhóm",
-    "singles": "Nguyên liệu",
-    "groupsNote": "Một nhóm tính mọi nguyên liệu thuộc loại đó. Các nhóm được liệt kê theo cách mỗi công thức ghi, nên có thể có hai nhóm trông giống nhau: hãy đánh dấu tất cả nhóm phù hợp.",
     "barSummary": "{ready} làm được · {almost} thiếu một",
     "seeResults": {
       "cooking": "Xem món",

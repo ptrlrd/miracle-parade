@@ -3144,7 +3144,6 @@
     "quantity": "{name}的数量",
     "remove": "移除{name}",
     "either": "或",
-    "times": "{name} ×{count}",
     "missing": "缺少：{name}",
     "missingQty": "缺少：还需 {count} 个{name}",
     "chef": "你的厨师等级",
@@ -3179,9 +3178,6 @@
     },
     "noReady": "仅凭你选的东西还做不出什么。",
     "noAlmost": "没有刚好只差一种的。",
-    "groups": "类别",
-    "singles": "食材",
-    "groupsNote": "类别可以用该类的任何食材。类别按各个配方的写法列出，所以可能有两个看起来很像：符合的都勾选上。",
     "barSummary": "{ready} 道可做 · {almost} 道差一种",
     "seeResults": {
       "cooking": "查看料理",

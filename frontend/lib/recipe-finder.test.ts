@@ -8,6 +8,8 @@ import {
   dishFacts,
   findRecipes,
   inMode,
+  ingredientSection,
+  sectionIngredients,
   matchRecipe,
   parseFinderState,
   setHeldQty,
@@ -528,5 +530,40 @@ describe("matching cost", () => {
       ],
     };
     expect(matchRecipe(recipe, { a: 1, b: 1 }, true).missing).toEqual([]);
+  });
+});
+
+describe("picker sections", () => {
+  it("files single ingredients by category first and by the group they count as next", () => {
+    expect(ingredientSection({ category: "fish", groups: ["class:fish"] })).toBe("fish");
+    expect(ingredientSection({ category: "critter", groups: ["class:crab"] })).toBe("seafood");
+    expect(ingredientSection({ category: "bug" })).toBe("bugs");
+    expect(ingredientSection({ groups: ["class:rice", "class:grain"] })).toBe("grains");
+    expect(ingredientSection({ groups: ["class:melon", "class:fruit"] })).toBe("fruitFlowers");
+    expect(ingredientSection({ groups: ["class:flower"] })).toBe("fruitFlowers");
+    expect(ingredientSection({ groups: ["class:potato", "class:vegetable"] })).toBe("vegetables");
+    expect(ingredientSection({ groups: ["class:milk"] })).toBe("dairy");
+    expect(ingredientSection({ groups: ["class:egg"] })).toBe("eggs");
+    expect(ingredientSection({ groups: ["class:meat"] })).toBe("meat");
+  });
+
+  it("falls back to other for anything the data does not place", () => {
+    expect(ingredientSection({})).toBe("other");
+    expect(ingredientSection({ groups: ["class:mushroom"] })).toBe("other");
+  });
+
+  it("orders sections as listed, keeps item order inside each, and drops empty ones", () => {
+    const items = [
+      { key: "a", groups: ["class:vegetable"] },
+      { key: "b", category: "fish" },
+      { key: "c" },
+      { key: "d", groups: ["class:vegetable"] },
+    ];
+    expect(sectionIngredients(items).map((each) => [each.section, each.items.map((i) => i.key)])).toEqual([
+      ["fish", ["b"]],
+      ["vegetables", ["a", "d"]],
+      ["other", ["c"]],
+    ]);
+    expect(sectionIngredients([])).toEqual([]);
   });
 });

@@ -3144,7 +3144,6 @@
     "quantity": "Quantité de {name}",
     "remove": "Retirer {name}",
     "either": " ou ",
-    "times": "{name} ×{count}",
     "missing": "Il manque : {name}",
     "missingQty": "Il manque : encore {count} × {name}",
     "chef": "Ton Niveau en cuisine",
@@ -3179,9 +3178,6 @@
     },
     "noReady": "Rien pour l'instant avec seulement ce que tu as choisi.",
     "noAlmost": "Rien à exactement un élément près.",
-    "groups": "Groupes",
-    "singles": "Ingrédients",
-    "groupsNote": "Un groupe accepte n'importe quel ingrédient de ce type. Les groupes sont listés tels que chaque recette les écrit, donc deux peuvent se ressembler : coche tous ceux qui conviennent.",
     "barSummary": "{ready} prêts · {almost} à un près",
     "seeResults": {
       "cooking": "Voir les plats",

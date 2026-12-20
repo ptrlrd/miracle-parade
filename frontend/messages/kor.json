@@ -3144,7 +3144,6 @@
     "quantity": "{name} 수량",
     "remove": "{name} 제거",
     "either": " 또는 ",
-    "times": "{name} ×{count}",
     "missing": "부족: {name}",
     "missingQty": "부족: {name} {count}개 더",
     "chef": "나의 요리 레벨",
@@ -3179,9 +3178,6 @@
     },
     "noReady": "고른 것만으로는 아직 만들 수 있는 것이 없습니다.",
     "noAlmost": "딱 하나만 모자란 것은 없습니다.",
-    "groups": "분류",
-    "singles": "재료",
-    "groupsNote": "분류는 그 종류의 재료라면 무엇이든 해당합니다. 분류는 레시피마다 적힌 그대로 나열되므로 비슷해 보이는 것이 둘 있을 수 있어요. 해당하는 것은 모두 선택하세요.",
     "barSummary": "{ready}개 가능 · {almost}개 하나 부족",
     "seeResults": {
       "cooking": "요리 보기",

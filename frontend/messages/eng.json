@@ -3920,9 +3920,24 @@
     },
     "noReady": "Nothing yet with only what you picked.",
     "noAlmost": "Nothing is exactly one away.",
-    "groups": "Groups",
-    "singles": "Ingredients",
-    "groupsNote": "A group counts any ingredient of that type. Groups are listed as each recipe writes them, so two can look alike: tick every one that fits.",
+    "groups": "Groups we count together",
+    "groupsNote": "Some recipes ask for any fruit or any fish. Tap one to count any item in that group.",
+    "sections": {
+      "fish": "Fish",
+      "seafood": "Shellfish and seafood",
+      "grains": "Grains",
+      "fruitFlowers": "Fruit and flowers",
+      "vegetables": "Vegetables",
+      "dairy": "Dairy",
+      "eggs": "Eggs",
+      "meat": "Meat",
+      "bugs": "Bugs",
+      "other": "Other ingredients"
+    },
+    "craftingSections": {
+      "fruitFlowers": "Flowers",
+      "other": "Other materials"
+    },
     "barSummary": "{ready} ready · {almost} one short",
     "seeResults": {
       "cooking": "See dishes",
