@@ -120,7 +120,7 @@ export function RecipeFinder({
         const item = names.get(key);
         const art = pictured(item);
         return (
-          <span key={key} className="inline-flex items-center gap-1">
+          <span key={key} className="inline-flex min-h-7 items-center gap-1">
             {at > 0 && <span>{t("either")}</span>}
             {art && <IconTile entity={art} size="xs" />}
             <span>{item?.name ?? key}</span>

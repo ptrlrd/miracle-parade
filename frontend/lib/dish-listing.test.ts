@@ -242,7 +242,7 @@ describe("recipes Made with facet follows the type facet", () => {
   const { config, items } = buildBrowseData(DIRECTORIES.recipes as DirectoryDef<Recipe>, recipes, ctx);
   const facet = config.facets.find((each) => each.key === "material")!;
   const shown = (type: string[], picked: string[] = []) => {
-    const state = { ...defaultState(config), facets: type.length > 0 ? { type } : {} };
+    const state = { ...defaultState(config), facets: type.length > 0 ? { type } : ({} as Record<string, string[]>) };
     const { counts } = applyState(items, state, config);
     return offeredOptions(facet.options, counts.material, picked).map((option) => option.value).sort();
   };
@@ -266,7 +266,9 @@ describe("recipes Made with facet follows the type facet", () => {
   it("never offers an option that leaves the list empty", () => {
     for (const type of [[], ["cooking"], ["crafting"], ["crafting", "cooking"]]) {
       for (const value of shown(type)) {
-        const state = { ...defaultState(config), facets: { ...(type.length > 0 ? { type } : {}), material: [value] } };
+        const facets: Record<string, string[]> = { material: [value] };
+        if (type.length > 0) facets.type = type;
+        const state = { ...defaultState(config), facets };
         expect(applyState(items, state, config).items.length).toBeGreaterThan(0);
       }
     }
