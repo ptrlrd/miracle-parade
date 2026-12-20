@@ -26,7 +26,7 @@ import { artSource } from "@/lib/placeholder-art";
 import { entityPart, FactStrip, Formula, LovesRow, type Fact, type FormulaPart } from "./lead-blocks";
 import { getBacklinks, getEntity, getGuide, listEntities, refOf, resolveRef, resolveRefs, resolveRefsInOrder } from "@/lib/api";
 import type { BacklinkRelation } from "@/lib/api";
-import { HTML_LANG, type Locale } from "@/i18n/locales";
+import { DEFAULT_LOCALE, HTML_LANG, type Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { splitSections } from "@/lib/markdown";
 import { bannerParts } from "@/lib/banner-tables";
@@ -1503,7 +1503,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
       const offer = shopOffer(ownMentions, locale as Locale);
       const furnitureOffer = offerOf(ownMentions);
       const obtained = (entity.extra ?? []).find((row) => SOURCE_ROWS.has(row.label.eng ?? ""));
-      lead.push(t.rich("detail.lead.furniture", { ...rich, name, category: category.toLowerCase(), kind: entity.category }));
+      lead.push(t.rich(locale === DEFAULT_LOCALE ? "detail.lead.furnitureKind" : "detail.lead.furniture", { ...rich, name, category: category.toLowerCase(), kind: entity.category }));
       if (offer && offer.price !== null) leadColumns[SHOP_TABLE] = new Set(["price", "currency"]);
       if (recipes.length === 0 && obtained && (!offer || localize(obtained.value, locale).includes(offer.shop))) {
         inLead.add(localize(obtained.label, locale));

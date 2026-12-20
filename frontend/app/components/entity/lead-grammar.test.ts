@@ -19,7 +19,7 @@ const RAW_KEY = /[a-z]+\.[a-z]+|\{|\}|undefined/;
 const leads: [string, string][] = [
   ...FURNITURE_CATEGORIES.map((category): [string, string] => [
     `furniture ${category}`,
-    t.rich("detail.lead.furniture", { ...plain, name, category, kind: category }) as string,
+    t.rich("detail.lead.furnitureKind", { ...plain, name, category, kind: category }) as string,
   ]),
   ...CLOTHING_CATEGORIES.map((category): [string, string] => [
     `clothing ${category}`,
@@ -49,7 +49,7 @@ describe("lead sentences", () => {
 
   it("uses the right article for every furniture category", () => {
     const sentence = (category: string) =>
-      t.rich("detail.lead.furniture", { ...plain, name, category, kind: category }) as string;
+      t.rich("detail.lead.furnitureKind", { ...plain, name, category, kind: category }) as string;
     expect(sentence("outdoor")).toBe("Sample is an outdoor piece for your home.");
     expect(sentence("fixtures")).toBe("Sample is an interior fixture for your home.");
     expect(sentence("other")).toBe("Sample is a miscellaneous piece for your home.");

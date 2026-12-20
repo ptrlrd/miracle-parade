@@ -144,7 +144,7 @@ async function leadSentences(entity: Entity, name: string, locale: Locale): Prom
     }
     case "furniture": {
       return [
-        t.markup("detail.lead.furniture", {
+        t.markup(locale === DEFAULT_LOCALE ? "detail.lead.furnitureKind" : "detail.lead.furniture", {
           ...plain,
           name,
           category: t(`furnitureCategory.${entity.category}`).toLowerCase(),
