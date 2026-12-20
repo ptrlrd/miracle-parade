@@ -440,9 +440,26 @@ class AnonymousPassport(Base):
     theme: Mapped[str] = mapped_column(Text, default="classic", server_default=text("'classic'"))
     photo: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
     recipe: Mapped[dict[str, Any] | None] = mapped_column(JSONB, nullable=True)
+    look: Mapped[dict[str, Any] | None] = mapped_column(JSONB, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     saved_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class AnonymousPassportReport(Base):
+    __tablename__ = "anonymous_passport_reports"
+    __table_args__ = (
+        UniqueConstraint("passport_id", "reporter_hash", name="uq_anonymous_passport_reporter"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=_uuid)
+    passport_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("anonymous_passports.id", ondelete="CASCADE"), index=True
+    )
+    reason: Mapped[str] = mapped_column(Text)
+    note: Mapped[str] = mapped_column(Text, default="", server_default=text("''"))
+    reporter_hash: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
 
 
 class MarketObservation(Base):

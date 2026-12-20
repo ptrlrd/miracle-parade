@@ -3,15 +3,14 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { announcePlanetSaved } from "@/app/components/account/planet-saved";
-import { setPlayer } from "@/app/components/account/player-store";
 import { reloadSocial } from "@/app/components/blueprints/social-store";
 import { Notice } from "@/app/components/contribute/shared";
-import { setPlanetName } from "@/app/components/planet/my-planet";
 import { readMarketToken } from "@/app/components/tools/market-store";
 import { Button } from "@/app/components/ui";
+import { readCharacter } from "@/app/components/character/character-store";
+import { applyClaim, replacesOutfit } from "./apply-claim";
 import { ApiError, editorApi, type AnonymousPassportState } from "@/lib/editor-api";
 import { announcePhotoChange } from "@/lib/passport-photo";
-import { readPlayerProfile } from "@/lib/player-profile";
 
 type Phase = "ready" | "moving" | "conflict" | "done" | "failed" | "later";
 
@@ -38,8 +37,7 @@ export function ClaimOffer() {
     setPhase("moving");
     try {
       const answer = await editorApi.claimAnonymousPassport(readMarketToken(), overwrite);
-      setPlayer(readPlayerProfile(answer.player));
-      setPlanetName(answer.planetName);
+      applyClaim(answer);
       reloadSocial();
       announcePlanetSaved();
       announcePhotoChange();
@@ -59,12 +57,13 @@ export function ClaimOffer() {
     );
   }
   if (!found || phase === "later") return null;
+  const outfitAtStake = replacesOutfit(found.look, readCharacter());
 
   return (
     <section aria-label={t("title")} className="flex max-w-[34rem] flex-col gap-2 rounded-ctl bg-note p-3.5">
       <p className="text-small font-bold">
         {phase === "conflict"
-          ? t("conflict")
+          ? t(outfitAtStake ? "conflictOutfit" : "conflict")
           : found.player.name
             ? t("body", { name: found.player.name })
             : t("bodyPlain")}

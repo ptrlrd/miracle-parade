@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactElement } from "react";
 import { ImageResponse } from "next/og";
+import { withinDeadline } from "./symbols";
 import { drawnDataUrl, drawnTone } from "./drawn-svg";
 import { fitCard } from "./fit";
 import { HEADING_FONT, TEXT_FONT, type CardFont } from "./fonts";
@@ -387,5 +388,5 @@ export async function renderCard(
     height: CARD_HEIGHT,
     ...(fonts.length > 0 ? { fonts } : {}),
   });
-  return response.arrayBuffer();
+  return withinDeadline(response.arrayBuffer());
 }

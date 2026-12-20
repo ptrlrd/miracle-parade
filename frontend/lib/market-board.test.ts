@@ -12,6 +12,7 @@ import {
   cropArt,
   cropChoices,
   hasDuplicateCrop,
+  keptDeviceToken,
   pictureDraft,
   pictureRows,
   readTwice,
@@ -756,5 +757,16 @@ describe("a scan that reads the same crop twice", () => {
     ];
     expect(hasDuplicateCrop(rows)).toBe(true);
     expect(pictureDraft(DRAFT, rows).prices).toEqual({ rice: "10" });
+  });
+});
+
+
+describe("keptDeviceToken", () => {
+  it("keeps the device key when a signed-in save issues none", () => {
+    expect(keptDeviceToken("device-key", null)).toBe("device-key");
+  });
+
+  it("takes a newly issued key", () => {
+    expect(keptDeviceToken("", "fresh")).toBe("fresh");
   });
 });

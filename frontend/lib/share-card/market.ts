@@ -1,4 +1,5 @@
 import { isTrustedPictureUrl } from "./hosts";
+import { withoutSymbols } from "./symbols";
 import { cardPictureUrl } from "./model";
 import type { Translate } from "./model";
 
@@ -88,6 +89,10 @@ const PHOTO_URL = /^https:\/\/[^\s?#]+\.(?:jpe?g|png)$/i;
 
 export function cardPhotoUrl(url: string | null | undefined): string | null {
   return url && PHOTO_URL.test(url) && isTrustedPictureUrl(url) ? url : null;
+}
+
+export function withoutNameSymbols(model: MarketCardModel): MarketCardModel {
+  return { ...model, player: withoutSymbols(model.player), typedName: withoutSymbols(model.typedName) };
 }
 
 export function minimalCard(model: MarketCardModel): MarketCardModel {

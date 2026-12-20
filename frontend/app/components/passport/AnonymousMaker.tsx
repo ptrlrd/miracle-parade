@@ -22,8 +22,9 @@ import {
   daysLeft,
   draftFromPreview,
   draftFromState,
+  PASSPORT_IMPORT_FIELDS,
   PASSPORT_KEEP_DAYS,
-  portraitDue,
+  withLook,
   type PassportDraft,
 } from "@/lib/anonymous-passport";
 import {
@@ -37,18 +38,15 @@ import { retargetStarCode } from "@/lib/friend-card";
 import type { SaveOutcome } from "@/lib/latest-saver";
 import { passportStamp } from "@/lib/passport-stamp";
 import { PLAYER_NAME_MAX } from "@/lib/player-profile";
-import { readRecipe } from "@/lib/passport-recipe";
 import { cardThemeId, type CardThemeId } from "@/lib/share-card/card-themes";
 import { passportCardPath, type MarketCardFormat } from "@/lib/share-card/market";
 import { importOutcome, savedLookFromPreview, starCodeShownServer, type ImportField } from "@/lib/uid-import";
-import { PLANET_NAME_MAX } from "@/app/components/planet/my-planet";
 
-const PortraitCapture = dynamic(() => import("./PortraitCapture").then((loaded) => loaded.PortraitCapture), {
+const VisitorCharacter = dynamic(() => import("./VisitorCharacter").then((loaded) => loaded.VisitorCharacter), {
   ssr: false,
 });
 
 type Wrong = "name" | "uid" | "starCode";
-type Capture = "idle" | "drawing" | "failed" | "off";
 const FRIENDS_MAX = 3;
 const NEIGHBOR_KINDS = ["neighbor"] as const;
 
@@ -116,9 +114,6 @@ export function AnonymousMaker() {
   const [problem, setProblem] = useState("");
   const [saved, setSaved] = useState(false);
   const [staged, setStaged] = useState<Look | null>(null);
-  const [capture, setCapture] = useState<Capture>("idle");
-  const [removing, setRemoving] = useState(false);
-  const [photoProblem, setPhotoProblem] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState<"idle" | "asking" | "failed" | "done">("idle");
 
   useEffect(() => {
@@ -162,11 +157,10 @@ export function AnonymousMaker() {
       const made = studio?.status === "ready" ? savedLookFromPreview(studio.manifest, preview, null) : null;
       setDraft(draftFromPreview(draft, preview));
       setStaged(made ? made.look : null);
-      setCapture("idle");
       setWrong(null);
       setSaved(false);
       setProblem("");
-      const uses: ImportField[] = ["name", "server", "planet", "neighbors"];
+      const uses: ImportField[] = [...PASSPORT_IMPORT_FIELDS];
       if (made) uses.push("look");
       const lookLeft = unread ? 0 : made ? made.left : preview.look.pieces.length + preview.dropped.pieces;
       return importOutcome(preview, uses, {
@@ -192,7 +186,11 @@ export function AnonymousMaker() {
       setState(result.passport);
       return result.passport;
     } catch (error) {
-      setProblem(error instanceof ApiError && error.status === 429 ? t("errors.limited") : t("errors.failed"));
+      setProblem(
+        error instanceof ApiError && error.status === 429
+          ? t(error.message === "limit:day" ? "errors.limitedDay" : "errors.limited")
+          : t("errors.failed"),
+      );
       return null;
     }
   }
@@ -209,32 +207,16 @@ export function AnonymousMaker() {
     setWrong(null);
     setProblem("");
     setSaving(true);
-    const passport = await persist(checked.body);
+    const passport = await persist(withLook(checked.body, staged));
     setSaving(false);
     if (!passport) return;
     setSaved(true);
-    setPhotoProblem(false);
-    if (portraitDue(staged !== null, passport)) setCapture("drawing");
-    else if (staged !== null && !passport.photosAvailable) setCapture("off");
-    else setCapture("idle");
+    setStaged(null);
   }
 
   async function quick(changes: Partial<Pick<AnonymousPassportBody, "showUid" | "shape" | "theme">>) {
     if (!state) return null;
     return persist(bodyFromState(state, changes));
-  }
-
-  async function removePicture() {
-    setRemoving(true);
-    setPhotoProblem(false);
-    try {
-      setState((await editorApi.removeAnonymousPassportPhoto(tokenRef.current)).passport);
-      setStaged(null);
-    } catch {
-      setPhotoProblem(true);
-    } finally {
-      setRemoving(false);
-    }
   }
 
   async function deletePassport() {
@@ -243,7 +225,6 @@ export function AnonymousMaker() {
       setState(null);
       setDraft(EMPTY_DRAFT);
       setStaged(null);
-      setCapture("idle");
       setSaved(false);
       setConfirmDelete("done");
     } catch {
@@ -259,6 +240,7 @@ export function AnonymousMaker() {
   );
   const remaining = state && clock !== null ? daysLeft(state.expiresAt, clock) : null;
   const busy = saving || importing;
+  const portraitShown = state !== null && (state.friends.length > 0 || state.player.neighbor !== "");
 
   if (!ready || !looked) {
     return <div aria-hidden className="min-h-40 rounded-ctl bg-raise" />;
@@ -270,9 +252,19 @@ export function AnonymousMaker() {
         <h2 id={`${id}-title`}>{t("title")}</h2>
         <p className="mt-1 max-w-measure text-small text-muted">{t("lead")}</p>
         <p className="mt-1 max-w-measure text-fine text-muted">{t("keep", { days: PASSPORT_KEEP_DAYS })}</p>
+        {state?.hidden && (
+          <Notice tone="error" className="mt-2 max-w-measure">
+            {t("hidden")}
+          </Notice>
+        )}
       </div>
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:gap-10">
-        <form onSubmit={(event) => void submit(event)} noValidate className="flex w-full max-w-[44rem] flex-col gap-3">
+        <form
+          id="make-passport-form"
+          onSubmit={(event) => void submit(event)}
+          noValidate
+          className="flex w-full max-w-[44rem] scroll-mt-24 flex-col gap-3"
+        >
           <div className="grid gap-3 sm:grid-cols-2">
             <div className={`${label} sm:col-span-2`}>
               <label htmlFor={`${id}-uid`}>{t("fields.uid")}</label>
@@ -318,15 +310,24 @@ export function AnonymousMaker() {
               />
               {wrong === "name" && hint(true, t("errors.name"))}
             </label>
-            <label className={label}>
-              {t("fields.planetName")}
-              <TextInput
-                value={draft.planetName}
-                onChange={(event) => change({ planetName: event.target.value })}
-                maxLength={PLANET_NAME_MAX}
-                autoComplete="off"
-              />
-            </label>
+            <NeighborPick
+              label={t("fields.favorite")}
+              hint={t("fields.favoriteHint")}
+              find={t("fields.find")}
+              placeholder={t("fields.placeholder")}
+              refs={draft.neighbor ? [draft.neighbor] : []}
+              max={1}
+              onChange={(next) => change({ neighbor: next[0] ?? "" })}
+            />
+            <NeighborPick
+              label={t("fields.friends")}
+              hint={t("fields.friendsHint")}
+              find={t("fields.find")}
+              placeholder={t("fields.placeholder")}
+              refs={draft.friends}
+              max={FRIENDS_MAX}
+              onChange={(next) => change({ friends: next })}
+            />
             <label className={label}>
               {t("fields.server")}
               <Select
@@ -356,24 +357,6 @@ export function AnonymousMaker() {
               />
               {hint(wrong === "starCode", wrong === "starCode" ? t("errors.starCode") : t("fields.starCodeHint"))}
             </label>
-            <NeighborPick
-              label={t("fields.favorite")}
-              hint={t("fields.favoriteHint")}
-              find={t("fields.find")}
-              placeholder={t("fields.placeholder")}
-              refs={draft.neighbor ? [draft.neighbor] : []}
-              max={1}
-              onChange={(next) => change({ neighbor: next[0] ?? "" })}
-            />
-            <NeighborPick
-              label={t("fields.friends")}
-              hint={t("fields.friendsHint")}
-              find={t("fields.find")}
-              placeholder={t("fields.placeholder")}
-              refs={draft.friends}
-              max={FRIENDS_MAX}
-              onChange={(next) => change({ friends: next })}
-            />
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <Button type="submit" className="min-h-11" disabled={busy}>
@@ -392,10 +375,10 @@ export function AnonymousMaker() {
                 name={state.token}
                 heading={false}
                 cardPath={(format) => passportCardPath(state.token, format)}
-                stamp={passportStamp([state.showUid, state.photo, state.kind, state.shape, state.theme, state.friends.join(), JSON.stringify(state.player)])}
+                stamp={passportStamp([state.showUid, state.kind, state.shape, state.theme, state.friends.join(), JSON.stringify(state.player)])}
                 kind={state.kind}
-                photo={state.photo}
-                recipe={readRecipe(state.recipe)}
+                photo=""
+                recipe={null}
                 onPhotoChange={() => undefined}
                 shape={{
                   value: state.shape,
@@ -410,75 +393,38 @@ export function AnonymousMaker() {
                 }}
                 uid={{
                   available: state.hasUid,
+                  missing: t("character.uidMissing"),
                   shown: state.showUid,
                   onChange: async (shown) => (await quick({ showUid: shown })) !== null,
                 }}
                 photoControls={
-                  <div className="flex flex-col gap-2">
-                    <p className="text-small font-bold">{t("portrait.title")}</p>
-                    {capture === "drawing" && staged && (
-                      <>
-                        <p role="status" className="text-fine font-bold text-muted">
-                          {t("portrait.drawing")}
-                        </p>
-                        <PortraitCapture
-                          look={staged}
-                          token={token}
-                          onSaved={(passport) => setState(passport)}
-                          onFail={(reason) => {
-                            setCapture(reason === "off" ? "off" : "failed");
-                            setStaged(null);
-                          }}
-                        />
-                      </>
-                    )}
-                    {state.photo ? (
-                      <div className="flex flex-wrap items-center gap-2">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={state.photo}
-                          alt={t("portrait.alt")}
-                          width={72}
-                          height={101}
-                          className="aspect-[5/7] h-[6.3rem] w-[4.5rem] rounded-ctl border-2 border-line object-cover"
-                        />
-                        <div className="flex min-w-0 flex-1 flex-col items-start gap-1">
-                          <p className="text-fine text-muted">{t("portrait.character")}</p>
-                          <Button variant="quiet" size="sm" className="min-h-11!" disabled={removing} onClick={() => void removePicture()}>
-                            {t("portrait.remove")}
-                          </Button>
-                        </div>
-                      </div>
+                  <div className="flex flex-col gap-3">
+                    {state.look ? (
+                      <VisitorCharacter look={state.look} />
                     ) : (
-                      capture !== "drawing" && (
-                        <p className="text-fine text-muted">
-                          {capture === "failed"
-                            ? t("portrait.failed")
-                            : capture === "off"
-                              ? t("portrait.off")
-                              : t("portrait.neighbor")}
-                        </p>
-                      )
+                      <p className="text-fine text-muted">{t("character.none")}</p>
                     )}
-                    {photoProblem && (
-                      <p role="alert" className="text-fine font-bold text-danger">
-                        {t("portrait.removeFailed")}
-                      </p>
-                    )}
+                    <p className="text-fine text-muted">{t(portraitShown ? "character.linkNote" : "character.linkNoteBare")}</p>
                     <p className="text-fine text-muted">
                       {t("signIn.pose")} {t("signIn.more")}
                     </p>
                     <a
                       rel="nofollow"
                       href={signInHref("/tools/passport")}
-                      className={buttonClasses({ variant: "secondary", size: "sm" })}
+                      className={`${buttonClasses({ variant: "secondary", size: "sm" })} min-h-11!`}
                     >
                       {t("signIn.button")}
                     </a>
                   </div>
                 }
               />
-              {remaining !== null && <p className="text-fine text-muted">{t("expires", { count: remaining, days: PASSPORT_KEEP_DAYS })}</p>}
+              {remaining !== null && (
+                <p className="text-fine text-muted">
+                  {remaining >= PASSPORT_KEEP_DAYS
+                    ? t("expiresFull", { days: PASSPORT_KEEP_DAYS })
+                    : t("expires", { count: remaining })}
+                </p>
+              )}
               <div className="flex flex-wrap items-center gap-2">
                 {confirmDelete === "asking" ? (
                   <>

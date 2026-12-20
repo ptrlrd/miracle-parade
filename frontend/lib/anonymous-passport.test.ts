@@ -2,12 +2,13 @@ import { describe, expect, it } from "vitest";
 import {
   DEFAULT_PORTRAIT_RECIPE,
   EMPTY_DRAFT,
+  PASSPORT_IMPORT_FIELDS,
   bodyFromState,
   checkDraft,
   daysLeft,
   draftFromPreview,
   draftFromState,
-  portraitDue,
+  withLook,
 } from "@/lib/anonymous-passport";
 import type { AnonymousPassportState } from "@/lib/editor-api";
 import { readRecipe } from "@/lib/passport-recipe";
@@ -18,15 +19,13 @@ const STATE: AnonymousPassportState = {
   player: { name: "Pip", uid: "800712398", server: "asia", starCode: "", neighbor: "neighbor.yuzu" },
   planetName: "Moonlit",
   friends: ["neighbor.heyu"],
-  photo: "",
-  recipe: null,
   showUid: true,
   shape: "tall",
   theme: "night",
   hasUid: true,
   kind: "passport",
   expiresAt: "2026-12-30T00:00:00+00:00",
-  photosAvailable: true,
+  look: null,
 };
 
 const PREVIEW: UidPreview = {
@@ -108,13 +107,14 @@ describe("state and drafts", () => {
   });
 });
 
-describe("portraitDue", () => {
-  it("needs an import, a UID and pictures switched on", () => {
-    expect(portraitDue(true, STATE)).toBe(true);
-    expect(portraitDue(false, STATE)).toBe(false);
-    expect(portraitDue(true, null)).toBe(false);
-    expect(portraitDue(true, { ...STATE, hasUid: false })).toBe(false);
-    expect(portraitDue(true, { ...STATE, photosAvailable: false })).toBe(false);
+describe("withLook", () => {
+  const body = bodyFromState(STATE, {});
+
+  it("sends the outfit only when one was imported", () => {
+    const look = { pieces: { hat: 10 } };
+    expect(withLook(body, look)).toEqual({ ...body, look });
+    expect(withLook(body, null)).toBe(body);
+    expect("look" in bodyFromState(STATE, { shape: "wide" })).toBe(false);
   });
 });
 
@@ -125,5 +125,12 @@ describe("daysLeft", () => {
     expect(daysLeft(STATE.expiresAt, end - 5 * 86_400_000)).toBe(5);
     expect(daysLeft(STATE.expiresAt, end + 1000)).toBe(0);
     expect(daysLeft("nope", end)).toBe(0);
+  });
+});
+
+describe("visitor import fields", () => {
+  it("lists only what the visitor form shows", () => {
+    expect(PASSPORT_IMPORT_FIELDS).not.toContain("planet");
+    expect(PASSPORT_IMPORT_FIELDS).toEqual(["name", "server", "neighbors"]);
   });
 });

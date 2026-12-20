@@ -25,6 +25,7 @@ from sqlalchemy.orm import sessionmaker  # noqa: E402
 
 from alembic import command  # noqa: E402
 from alembic.config import Config  # noqa: E402
+from app import db as database  # noqa: E402
 from app.config import get_settings  # noqa: E402
 from app.db import get_session  # noqa: E402
 from app.deps import (  # noqa: E402
@@ -71,7 +72,7 @@ def engine():
 
 
 @pytest.fixture()
-def session_factory(engine):
+def session_factory(engine, monkeypatch):
     tables = ", ".join(table.name for table in Base.metadata.sorted_tables)
     with engine.begin() as connection:
         connection.execute(text(f"TRUNCATE {tables} RESTART IDENTITY CASCADE"))
@@ -79,7 +80,9 @@ def session_factory(engine):
     read_limiter.reset()
     export_limiter.reset()
     create_limiter.reset()
-    return sessionmaker(bind=engine, expire_on_commit=False)
+    factory = sessionmaker(bind=engine, expire_on_commit=False)
+    monkeypatch.setattr(database, "SessionLocal", factory)
+    return factory
 
 
 @pytest.fixture()
