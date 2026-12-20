@@ -1503,7 +1503,7 @@ export async function EntityView({ entity }: { entity: Entity }) {
       const offer = shopOffer(ownMentions, locale as Locale);
       const furnitureOffer = offerOf(ownMentions);
       const obtained = (entity.extra ?? []).find((row) => SOURCE_ROWS.has(row.label.eng ?? ""));
-      lead.push(t.rich("detail.lead.furniture", { ...rich, name, category: category.toLowerCase() }));
+      lead.push(t.rich("detail.lead.furniture", { ...rich, name, category: category.toLowerCase(), kind: entity.category }));
       if (offer && offer.price !== null) leadColumns[SHOP_TABLE] = new Set(["price", "currency"]);
       if (recipes.length === 0 && obtained && (!offer || localize(obtained.value, locale).includes(offer.shop))) {
         inLead.add(localize(obtained.label, locale));

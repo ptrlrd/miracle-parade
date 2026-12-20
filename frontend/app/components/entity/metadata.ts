@@ -148,6 +148,7 @@ async function leadSentences(entity: Entity, name: string, locale: Locale): Prom
           ...plain,
           name,
           category: t(`furnitureCategory.${entity.category}`).toLowerCase(),
+          kind: entity.category,
         }),
         entity.setTheme.value ? t("detail.lead.set", { set: entity.setTheme.value }) : "",
         sells(entity.sellPrice.value),
