@@ -37,6 +37,8 @@ function Cell({ cell, number }: { cell: ShownCell; number: Intl.NumberFormat }):
             <img
               src={item.icon}
               alt=""
+              width={24}
+              height={24}
               loading="lazy"
               decoding="async"
               className="size-6 flex-none object-contain"
