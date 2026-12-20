@@ -9,8 +9,8 @@ import httpx
 from app.config import get_settings
 from app.db import SessionLocal
 from app.security import sign_session
+from app.services import anonymous_passport, indexnow, notify, push
 from app.services import auth as auth_service
-from app.services import indexnow, notify, push
 from app.services.code_feed import CodesSyncError, sync_codes
 from app.services.editing import ALL_SCOPES
 from app.services.importer import ImportError_, import_data
@@ -45,6 +45,10 @@ def main(argv: list[str] | None = None) -> int:
     revoke.add_argument("name")
 
     commands.add_parser("vapid-keys", help="print a new key pair for web push")
+    commands.add_parser(
+        "clear-anonymous-photos",
+        help="delete stored pictures of passports made without an account (idempotent)",
+    )
     commands.add_parser("reset-push", help="wait for the daily reset, then notify subscribers")
     commands.add_parser("send-reset-push", help="notify subscribers of the daily reset now")
     dev = commands.add_parser(
@@ -112,6 +116,10 @@ def main(argv: list[str] | None = None) -> int:
             count = auth_service.revoke_keys(session, args.name)
             session.commit()
             print(f"Revoked {count} key(s).")
+        elif args.command == "clear-anonymous-photos":
+            cleared = anonymous_passport.clear_stored_photos(session)
+            session.commit()
+            print(f"Cleared {cleared} picture(s).")
         elif args.command == "vapid-keys":
             public, private = push.new_keys()
             print(f"MP_VAPID_PUBLIC_KEY={public}")

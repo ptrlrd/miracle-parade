@@ -77,4 +77,12 @@ def anonymous_preview(
         uid_import.ANONYMOUS_LOOKUPS_PER_DAY,
         window=uid_import.DAY_SECONDS,
     )
-    return uid_import.preview(db, body.uid)
+
+    def count_lookup() -> None:
+        write_limiter.check(
+            "uid-import-anon-total",
+            uid_import.ANONYMOUS_LOOKUPS_PER_DAY_TOTAL,
+            window=uid_import.DAY_SECONDS,
+        )
+
+    return uid_import.preview(db, body.uid, on_lookup=count_lookup)

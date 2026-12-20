@@ -1,3 +1,4 @@
+import type { Look } from "@/lib/character";
 import type { AnonymousPassportBody, AnonymousPassportState } from "@/lib/editor-api";
 import { DEFAULT_BACKGROUND } from "@/lib/passport-backgrounds";
 import { RECIPE_VERSION, type PhotoRecipe } from "@/lib/passport-recipe";
@@ -106,6 +107,10 @@ export function bodyFromState(
   };
 }
 
+export function withLook(body: AnonymousPassportBody, look: Look | null): AnonymousPassportBody {
+  return look ? { ...body, look } : body;
+}
+
 export function draftFromPreview(draft: PassportDraft, preview: UidPreview): PassportDraft {
   const player = playerFromPreview(
     {
@@ -128,10 +133,6 @@ export function draftFromPreview(draft: PassportDraft, preview: UidPreview): Pas
     planetName: planetFromPreview(preview, draft.planetName, PLANET_NAME_LIMIT),
     friends: friends.length > 0 ? friends : draft.friends,
   };
-}
-
-export function portraitDue(staged: boolean, state: AnonymousPassportState | null): boolean {
-  return staged && state !== null && state.hasUid && state.photosAvailable;
 }
 
 export function daysLeft(expiresAt: string, now: number): number {

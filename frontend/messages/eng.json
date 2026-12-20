@@ -4737,9 +4737,9 @@
       "starCode": "Star Code",
       "starCodeHint": "Optional. Looks like USA-1234567908.",
       "favorite": "Favorite Neighbor",
-      "favoriteHint": "Shown as your portrait when you have no best friends or no character picture.",
+      "favoriteHint": "Shown as your portrait when you have no best friends.",
       "friends": "Best friends",
-      "friendsHint": "Up to three Neighbors. The first one is your portrait unless you import your character.",
+      "friendsHint": "Up to three Neighbors. The first one is your portrait.",
       "find": "Find a Neighbor",
       "placeholder": "Type a Neighbor's name"
     },
@@ -4755,16 +4755,13 @@
     "saved": "Saved. Your passport is below.",
     "yourCard": "Your passport",
     "expires": "{count, plural, =0 {Kept until you save it again.} =1 {Kept for 1 more day. Saving again keeps it for {days}.} other {Kept for # more days. Saving again keeps it for {days}.}}",
-    "portrait": {
-      "title": "Portrait",
-      "character": "Your character is on the card in the default pose.",
-      "neighbor": "The portrait is your favorite Neighbor. Import your player from your UID to put your character on the card.",
-      "drawing": "Drawing your character",
-      "failed": "Could not draw your character just now, so your Neighbor is on the card. Import again to retry.",
-      "off": "Character pictures are not available right now, so your Neighbor is on the card.",
-      "remove": "Remove my picture",
-      "removeFailed": "Could not remove the picture.",
-      "alt": "Your character on the passport"
+    "character": {
+      "title": "Your character",
+      "loading": "Drawing your character",
+      "failed": "Could not draw your character just now. Import again to retry.",
+      "alt": "Your character in the default pose",
+      "none": "Import your player from your UID to see your character here.",
+      "linkNote": "The link and the image show your favorite Neighbor. Your character is drawn on this page from the player you imported."
     },
     "signIn": {
       "pose": "Want to choose a pose, angle or background? Signing in unlocks the photo booth.",

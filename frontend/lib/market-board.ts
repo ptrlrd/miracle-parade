@@ -414,6 +414,10 @@ export const EMPTY_MEMORY: MarketMemory = {
   recent: [],
 };
 
+export function keptDeviceToken(current: string, issued: string | null): string {
+  return issued ?? current;
+}
+
 export function parseMarketMemory(raw: string | null): MarketMemory {
   let data: unknown = null;
   try {

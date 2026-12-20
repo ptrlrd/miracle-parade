@@ -18,6 +18,7 @@ SIZES = {"": 1600, "-640": 640}
 FORMATS = ("PNG", "JPEG", "WEBP")
 QUALITY = 82
 CACHE = "public, max-age=31536000, immutable"
+REQUEST_TIMEOUT = 30
 
 
 class UploadsOff(Exception):
@@ -44,6 +45,13 @@ def public_url(key: str, size: str = "", settings: Settings | None = None) -> st
     return f"{settings.uploads_public_url.rstrip('/')}/{key}{size}.webp"
 
 
+def bare_rgb(picture: Image.Image) -> Image.Image:
+    converted = picture.convert("RGB")
+    bare = Image.new("RGB", converted.size)
+    bare.paste(converted)
+    return bare
+
+
 def screenshot_variants(raw: bytes) -> dict[str, bytes]:
     if len(raw) > MAX_BYTES:
         raise Invalid("The picture can be up to 8 MB.")
@@ -56,7 +64,7 @@ def screenshot_variants(raw: bytes) -> dict[str, bytes]:
         picture.load()
     except (UnidentifiedImageError, OSError) as broken:
         raise Invalid("That file is not a picture.") from broken
-    picture = ImageOps.exif_transpose(picture).convert("RGB")
+    picture = bare_rgb(ImageOps.exif_transpose(picture))
     variants: dict[str, bytes] = {}
     for suffix, width in SIZES.items():
         copy = picture.copy()
@@ -108,12 +116,16 @@ def _signed(settings: Settings, method: str, key: str, body: bytes, now: datetim
     return httpx.Request(method, f"https://{host}{path}", headers=headers, content=body)
 
 
-def _send(requests: list[tuple[str, str, bytes]], client: httpx.Client | None) -> None:
+def _send(
+    requests: list[tuple[str, str, bytes]],
+    client: httpx.Client | None,
+    timeout: float = REQUEST_TIMEOUT,
+) -> None:
     settings = get_settings()
     if not enabled(settings):
         raise UploadsOff("Picture uploads are not switched on.")
     own = client is None
-    client = client or httpx.Client(timeout=30)
+    client = client or httpx.Client(timeout=timeout)
     try:
         now = datetime.now(UTC)
         for method, key, body in requests:
@@ -130,8 +142,10 @@ def put_object(key: str, body: bytes, *, client: httpx.Client | None = None) -> 
     _send([("PUT", key, body)], client)
 
 
-def delete_object(key: str, *, client: httpx.Client | None = None) -> None:
-    _send([("DELETE", key, b"")], client)
+def delete_object(
+    key: str, *, client: httpx.Client | None = None, timeout: float = REQUEST_TIMEOUT
+) -> None:
+    _send([("DELETE", key, b"")], client, timeout)
 
 
 def object_url(key: str, settings: Settings | None = None) -> str:
@@ -172,7 +186,7 @@ def portrait_photo(raw: bytes) -> bytes:
         picture.load()
     except (UnidentifiedImageError, OSError, Image.DecompressionBombError) as broken:
         raise Invalid("That file is not a picture.") from broken
-    picture = picture.convert("RGB")
+    picture = bare_rgb(picture)
     if picture.width > PHOTO_WIDTH:
         picture = picture.resize((PHOTO_WIDTH, round(PHOTO_WIDTH / PHOTO_RATIO)), Image.LANCZOS)
     out = io.BytesIO()

@@ -674,12 +674,12 @@ export interface PassportState {
   kind: "passport" | "minimal";
 }
 
-export interface AnonymousPassportState extends PassportState {
+export interface AnonymousPassportState extends Omit<PassportState, "photo" | "recipe"> {
   player: PlayerProfile;
   planetName: string;
   friends: string[];
   expiresAt: string;
-  photosAvailable: boolean;
+  look: Look | null;
 }
 
 export interface AnonymousPassportBody {
@@ -689,6 +689,7 @@ export interface AnonymousPassportBody {
   showUid: boolean;
   shape: "wide" | "tall";
   theme: CardThemeId;
+  look?: Look;
 }
 
 export interface ClaimedPassport extends PassportState {
@@ -768,20 +769,6 @@ export const editorApi = {
       "POST",
       "/api/editor/market/anonymous-passport",
       body,
-      marketToken(token),
-    ),
-  setAnonymousPassportPhoto: (data: string, token: string) =>
-    call<{ passport: AnonymousPassportState }>(
-      "POST",
-      "/api/editor/market/anonymous-passport/photo",
-      { data },
-      marketToken(token),
-    ),
-  removeAnonymousPassportPhoto: (token: string) =>
-    call<{ passport: AnonymousPassportState }>(
-      "POST",
-      "/api/editor/market/anonymous-passport/photo/remove",
-      {},
       marketToken(token),
     ),
   deleteAnonymousPassport: (token: string) =>

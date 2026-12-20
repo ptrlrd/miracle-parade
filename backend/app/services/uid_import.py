@@ -2,6 +2,7 @@ import json
 import logging
 import threading
 import time
+from collections.abc import Callable
 from typing import Any
 
 import httpx
@@ -22,6 +23,7 @@ KEY_LOOKUPS_PER_MINUTE = 30
 ANONYMOUS_LOOKUPS_PER_MINUTE = 3
 ANONYMOUS_LOOKUPS_PER_HOUR = 12
 ANONYMOUS_LOOKUPS_PER_DAY = 30
+ANONYMOUS_LOOKUPS_PER_DAY_TOTAL = 1000
 HOUR_SECONDS = 3600
 DAY_SECONDS = 86400
 CACHE_MIN_SECONDS = 60
@@ -239,7 +241,7 @@ def _download(uid: str) -> dict[str, Any]:
     return reduced
 
 
-def fetch(uid: str) -> dict[str, Any]:
+def fetch(uid: str, on_lookup: Callable[[], None] | None = None) -> dict[str, Any]:
     cached = _remembered(uid)
     if cached == "missing":
         raise NotFound("No player has that UID.")
@@ -261,8 +263,10 @@ def fetch(uid: str) -> dict[str, Any]:
             raise UidImportUnavailable("The player lookup is not answering.")
         return flight.value
     try:
+        if on_lookup is not None:
+            on_lookup()
         flight.value = _download(uid)
-    except ServiceError as failure:
+    except Exception as failure:
         flight.error = failure
         raise
     finally:
@@ -332,8 +336,10 @@ def _stall_items(
     return shop, len({number for number, _ in found}) - len(shop)
 
 
-def preview(session: Session, uid: str) -> dict[str, Any]:
-    reduced = fetch(uid)
+def preview(
+    session: Session, uid: str, on_lookup: Callable[[], None] | None = None
+) -> dict[str, Any]:
+    reduced = fetch(uid, on_lookup)
     pieces = reduced["pieces"]
     shown = _public_keys(session, [f"clothing.{number}" for number in pieces])
     worn = [number for number in pieces if f"clothing.{number}" in shown]

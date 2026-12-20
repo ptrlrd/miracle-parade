@@ -17,6 +17,7 @@ from sqlalchemy.orm import Session
 from app.config import get_settings
 from app.models import (
     AnonymousPassport,
+    AnonymousPassportReport,
     BlueprintCreator,
     Dataset,
     Entity,
@@ -872,13 +873,28 @@ def _passport_owner(session: Session, user: User | None) -> PassportOwner:
     )
 
 
+def anonymous_report_count(session: Session, passport_id: uuid.UUID) -> int:
+    return (
+        session.scalar(
+            select(func.count())
+            .select_from(AnonymousPassportReport)
+            .where(AnonymousPassportReport.passport_id == passport_id)
+        )
+        or 0
+    )
+
+
+def anonymous_hidden(session: Session, row: AnonymousPassport) -> bool:
+    return anonymous_report_count(session, row.id) >= REPORTS_TO_HIDE
+
+
 def anonymous_owner(session: Session, row: AnonymousPassport) -> PassportOwner:
     return _owner_from(
         session,
         identity={"name": row.name, "star_code": row.star_code},
         favorite_key=row.neighbor,
         friend_keys=list(row.friends),
-        photo=uploads.photo_url(row.photo) if row.photo else "",
+        photo="",
         uid=row.uid if row.show_uid and row.uid else None,
     )
 
@@ -889,7 +905,7 @@ def live_anonymous_passport(session: Session, token_hash: str | None) -> Anonymo
     row = session.scalar(
         select(AnonymousPassport).where(AnonymousPassport.token_hash == token_hash)
     )
-    if row is None or row.expires_at <= datetime.now(UTC):
+    if row is None or row.expires_at <= datetime.now(UTC) or anonymous_hidden(session, row):
         return None
     return row
 
@@ -1031,22 +1047,7 @@ def remove_listing_photo(session: Session, actor: Actor, listing_id: uuid.UUID) 
     require_admin(actor)
     listing = session.get(MarketListing, listing_id)
     user = _listing_user(session, listing) if listing else None
-    if user is None:
-        row = live_anonymous_passport(session, listing.token_hash) if listing else None
-        if row is None or not row.photo:
-            raise NotFound("That listing has no photo.")
-        previous, row.photo, row.recipe = row.photo, "", None
-        session.flush()
-        forget_photo(previous)
-        logger.warning(
-            "passport photo of listing %s (anonymous passport %s) removed by admin %s at %s",
-            listing_id,
-            row.id,
-            actor.user_id,
-            datetime.now(UTC).isoformat(timespec="seconds"),
-        )
-        return
-    if not user.passport_photo:
+    if user is None or not user.passport_photo:
         raise NotFound("That listing has no photo.")
     clear_photo(session, user)
     logger.warning(
@@ -1162,7 +1163,7 @@ def anonymous_card_payload(session: Session, token: str) -> dict[str, Any]:
         if 16 <= len(token) <= 40
         else None
     )
-    if row is None or row.expires_at <= now:
+    if row is None or row.expires_at <= now or anonymous_hidden(session, row):
         raise NotFound("No such passport.")
     listing = live_listing(session, [Owner(token_hash=row.token_hash)])
     if listing is not None and _visible(session, listing, now):
@@ -1417,8 +1418,7 @@ def _item_names(session: Session, listing: MarketListing) -> tuple[list[str], li
 def _poster_photo(session: Session, listing: MarketListing) -> str:
     user_id = passport_user_id(listing)
     if user_id is None:
-        row = live_anonymous_passport(session, listing.token_hash)
-        return uploads.photo_url(row.photo) if row and row.photo else ""
+        return ""
     return photo_url(session.get(User, user_id))
 
 

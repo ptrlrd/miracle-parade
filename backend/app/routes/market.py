@@ -22,7 +22,7 @@ from app.deps import (
     require_writer_request,
     write_limiter,
 )
-from app.routes.auth import PlayerIn
+from app.routes.auth import CharacterIn, PlayerIn
 from app.serialize import only_locales
 from app.services import anonymous_passport, market, market_scan, notify, uploads
 from app.services.blueprint_scan import ScanUnavailable
@@ -93,10 +93,7 @@ class AnonymousPassportIn(StrictModel):
     show_uid: bool = Field(False, alias="showUid")
     shape: Literal["wide", "tall"] = "wide"
     theme: Literal["classic", "sunset", "night", "starsea", "paper"] = "classic"
-
-
-class AnonymousPhotoIn(StrictModel):
-    data: str = Field(max_length=PHOTO_CHARS)
+    look: CharacterIn | None = None
 
 
 class ClaimIn(StrictModel):
@@ -464,11 +461,13 @@ def anonymous_passport_state(
     "belongs to the device key in the x-market-token header; with no key a new one is issued "
     "and returned as `token`, to be kept on the device. The details are checked exactly as "
     "for a member (in-game name, Star Code, UID, server, favorite neighbor and up to three best "
-    "friends from the public neighbors). A passport expires 30 days after it was last saved.",
+    "friends from the public neighbors). A passport expires 30 days after it was last saved, and "
+    "never lives longer than 90 days after it was made.",
 )
 def anonymous_passport_save(
     body: AnonymousPassportIn,
     request: Request,
+    tasks: BackgroundTasks,
     db: Session = Depends(get_session),
 ) -> dict[str, Any]:
     caller = _limit_anonymous_passports(request)
@@ -482,10 +481,11 @@ def anonymous_passport_save(
         show_uid=body.show_uid,
         shape=body.shape,
         theme=body.theme,
+        look=body.look.model_dump(exclude_none=True) if body.look else None,
         stored=current,
     )
     issued: str | None = None
-    if owner is None or current is None:
+    if owner is None or current is None or current.expires_at <= datetime.now(UTC):
         write_limiter.check(
             f"anon-passport-new:{caller}",
             anonymous_passport.NEW_PER_DAY,
@@ -496,72 +496,8 @@ def anonymous_passport_save(
     if owner.token_hash is None:
         raise Invalid("The device key is missing.")
     row, _ = anonymous_passport.store(db, owner.token_hash, details)
+    tasks.add_task(anonymous_passport.purge_expired)
     return {"passport": anonymous_passport.state(db, row), "token": issued}
-
-
-@router.post(
-    "/anonymous-passport/photo",
-    description="Set the picture of a passport made without an account: the 3D character in "
-    "the fixed default pose, framing and background, drawn by the site after a UID import. "
-    "Send `data` (base64 or an image data URL) of a PNG, JPEG or WebP portrait with a 5 to 7 "
-    "shape; it is re-encoded as JPEG without metadata. One picture per passport; a new one "
-    "replaces the old, and it is deleted with the passport. Answers 503 when pictures for "
-    "passports without an account are switched off.",
-)
-def anonymous_passport_photo(
-    body: AnonymousPhotoIn,
-    request: Request,
-    db: Session = Depends(get_session),
-) -> dict[str, Any]:
-    caller = _limit_anonymous_passports(request)
-    key = _anonymous_key(request)
-    row = anonymous_passport.live(db, key) if key else None
-    if row is None:
-        raise anonymous_passport.missing()
-    write_limiter.check(
-        f"anon-photo-hour:{caller}",
-        anonymous_passport.PHOTOS_PER_HOUR,
-        window=market.HOUR_SECONDS,
-    )
-    write_limiter.check(
-        f"anon-photo-day:{caller}", anonymous_passport.PHOTOS_PER_DAY, window=market.DAY_SECONDS
-    )
-    write_limiter.check(
-        f"anon-photo-key:{row.token_hash}",
-        anonymous_passport.PHOTOS_PER_HOUR,
-        window=market.HOUR_SECONDS,
-    )
-    write_limiter.check(
-        "anon-photo-total",
-        anonymous_passport.PHOTOS_PER_DAY_TOTAL,
-        window=market.DAY_SECONDS,
-    )
-    data = body.data.split(",", 1)[1] if body.data.startswith("data:") else body.data
-    try:
-        raw = base64.b64decode(data, validate=True)
-    except (binascii.Error, ValueError) as wrong:
-        raise Invalid("The photo could not be read.") from wrong
-    try:
-        row = anonymous_passport.set_photo(db, row, raw)
-    except uploads.UploadsOff as off:
-        raise HTTPException(503, "Picture uploads are not available right now.") from off
-    return {"passport": anonymous_passport.state(db, row)}
-
-
-@router.post(
-    "/anonymous-passport/photo/remove",
-    description="Remove the picture of the passport made on this device without an account and "
-    "delete it from storage.",
-)
-def anonymous_passport_photo_remove(
-    request: Request, db: Session = Depends(get_session)
-) -> dict[str, Any]:
-    _limit_anonymous_passports(request)
-    key = _anonymous_key(request)
-    row = anonymous_passport.live(db, key) if key else None
-    if row is None:
-        raise anonymous_passport.missing()
-    return {"passport": anonymous_passport.state(db, anonymous_passport.clear_photo(db, row))}
 
 
 @router.post(
@@ -600,6 +536,71 @@ def anonymous_passport_claim(
     if row is None:
         raise anonymous_passport.missing()
     return anonymous_passport.claim(db, principal.actor, principal.user, row, body.overwrite)
+
+
+@router.post(
+    "/passports/{token}/report",
+    description="Report a passport made without an account, from its public card, for its "
+    "name or Star Code. Send a reason and an optional note. Each reporter counts once per "
+    "passport; after 3 reports the passport is hidden until an admin reviews it. Anyone may "
+    "report; nothing private is returned.",
+)
+def report_anonymous_passport(
+    body: ReportIn,
+    request: Request,
+    tasks: BackgroundTasks,
+    token: str = Path(pattern=r"^[A-Za-z0-9_-]{16,40}$"),
+    principal: Principal | None = Depends(get_principal),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    if body.owner_ref is not None:
+        raise Forbidden("Only API keys send an ownerRef.")
+    if principal is not None and principal.actor.is_bot:
+        raise Forbidden("Reports from API keys go through listings.")
+    if principal is not None:
+        check_csrf(request, principal)
+        reporter = f"user:{principal.actor.user_id}"
+    else:
+        require_same_site_json(request)
+        reporter = f"ip:{_caller(request)}"
+    key = market.reporter_hash(reporter)
+    write_limiter.check(f"passport-report:{key}", market.REPORTS_PER_MINUTE)
+    write_limiter.check(
+        f"passport-report-day:{key}", market.REPORTS_PER_DAY, window=market.DAY_SECONDS
+    )
+    summary = anonymous_passport.report(
+        db, token, reporter=reporter, reason=body.reason, note=body.note
+    )
+    tasks.add_task(
+        notify.send_market,
+        notify.passport_report_message(summary, get_settings().frontend_url),
+    )
+    return {"reported": token}
+
+
+@router.get(
+    "/anonymous-passports",
+    description="Admins only: the live passports made without an account, newest save first, "
+    "with the name, Star Code, created and last-saved times and report counts.",
+)
+def anonymous_passports_admin(
+    actor: Actor = Depends(require_actor), db: Session = Depends(get_session)
+) -> dict[str, Any]:
+    return anonymous_passport.admin_list(db, actor)
+
+
+@router.post(
+    "/anonymous-passports/{reference}/delete",
+    description="Admins only: delete a passport made without an account, by its public token "
+    "or id.",
+)
+def anonymous_passport_admin_delete(
+    reference: str = Path(pattern=r"^[A-Za-z0-9_-]{16,40}$"),
+    actor: Actor = Depends(require_writer_request),
+    db: Session = Depends(get_session),
+) -> dict[str, Any]:
+    anonymous_passport.admin_delete(db, actor, reference)
+    return {"deleted": reference}
 
 
 @router.post(

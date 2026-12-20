@@ -1,7 +1,7 @@
 import ipaddress
 import threading
 import time
-from collections import defaultdict, deque
+from collections import deque
 from dataclasses import dataclass
 
 from fastapi import Depends, HTTPException, Request
@@ -103,36 +103,77 @@ def require_actor(principal: Principal = Depends(require_principal)) -> Actor:
 
 
 class RateLimiter:
+    MAX_KEYS = 50_000
+    SWEEP_SECONDS = 60
+    DEFAULT_WINDOW = 86_400
+
     def __init__(self) -> None:
-        self._hits: dict[str, deque[float]] = defaultdict(deque)
+        self._hits: dict[str, deque[float]] = {}
+        self._windows: dict[str, int] = {}
+        self._swept = time.monotonic()
         self._lock = threading.Lock()
+
+    def _drop_if_empty(self, key: str) -> None:
+        if key in self._hits and not self._hits[key]:
+            del self._hits[key]
+            self._windows.pop(key, None)
+
+    def _sweep(self, now: float) -> None:
+        if now - self._swept >= self.SWEEP_SECONDS:
+            self._swept = now
+            for key in list(self._hits):
+                hits = self._hits[key]
+                window = self._windows.get(key, self.DEFAULT_WINDOW)
+                while hits and now - hits[0] > window:
+                    hits.popleft()
+                self._drop_if_empty(key)
+        if len(self._hits) > self.MAX_KEYS:
+            oldest = sorted(self._hits, key=lambda key: self._hits[key][-1])
+            for key in oldest[: len(self._hits) - self.MAX_KEYS * 9 // 10]:
+                del self._hits[key]
+                self._windows.pop(key, None)
 
     def check(self, key: str, limit: int, window: int = 60, record: bool = True) -> None:
         now = time.monotonic()
         with self._lock:
-            hits = self._hits[key]
-            while hits and now - hits[0] > window:
-                hits.popleft()
-            if len(hits) >= limit:
-                retry = max(1, int(window - (now - hits[0])) + 1)
-                raise HTTPException(
-                    429, "Too many requests. Slow down.", headers={"Retry-After": str(retry)}
-                )
+            self._sweep(now)
+            hits = self._hits.get(key)
+            if hits is not None:
+                while hits and now - hits[0] > window:
+                    hits.popleft()
+                if len(hits) >= limit:
+                    retry = max(1, int(window - (now - hits[0])) + 1)
+                    raise HTTPException(
+                        429,
+                        "Too many requests. Slow down.",
+                        headers={"Retry-After": str(retry)},
+                    )
             if record:
-                hits.append(now)
+                self._hits.setdefault(key, deque()).append(now)
+                self._windows[key] = max(window, self._windows.get(key, 0))
+            else:
+                self._drop_if_empty(key)
 
     def refund(self, key: str) -> None:
         with self._lock:
-            if self._hits[key]:
-                self._hits[key].pop()
+            hits = self._hits.get(key)
+            if hits:
+                hits.pop()
+                self._drop_if_empty(key)
 
     def record(self, key: str) -> None:
         with self._lock:
-            self._hits[key].append(time.monotonic())
+            self._hits.setdefault(key, deque()).append(time.monotonic())
+            self._windows.setdefault(key, self.DEFAULT_WINDOW)
 
     def reset(self) -> None:
         with self._lock:
             self._hits.clear()
+            self._windows.clear()
+
+    def size(self) -> int:
+        with self._lock:
+            return len(self._hits)
 
 
 SCAN_REFUNDS_PER_HOUR = 3
