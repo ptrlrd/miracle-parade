@@ -1841,7 +1841,16 @@
     "tableTitle": {
       "farming": "Crop grade odds"
     },
-    "jumpTo": "Jump to one of {count} sections"
+    "jumpTo": "Jump to one of {count} sections",
+    "textVersion": "Text version: {count, plural, one {# row} other {# rows}}"
+  },
+  "hairDye": {
+    "caption": "Hair dye color for each pair of flower colors",
+    "region": "Hair dye color grid",
+    "corner": "Flower colors",
+    "same": "Same color, no pair",
+    "none": "No pair recorded",
+    "scrollHint": "Swipe sideways to see every color."
   },
   "install": {
     "title": "Keep Miracle Parade on your home screen",

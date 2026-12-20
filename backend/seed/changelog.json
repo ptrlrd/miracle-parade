@@ -4,6 +4,13 @@
   "datasets": {
     "site-changes": [
       {
+        "date": "2026-12-20",
+        "title": {
+          "eng": "The hair dye table shows the flower color pairs as a color grid, with the text table below it"
+        },
+        "href": "/data/hair-dye"
+      },
+      {
         "date": "2026-12-19",
         "title": {
           "eng": "List pages hold their layout steady while they load, and shop prices in descriptions skip free first purchases"
