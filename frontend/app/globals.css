@@ -88,6 +88,17 @@
   --items-bright: #d3a273;
   --items-deep: #87592f;
   --items-text: #6c4524;
+  --dye-white: #fbf7ee;
+  --dye-red: #d9454f;
+  --dye-pink: #f39abe;
+  --dye-purple: #a57fdc;
+  --dye-blue: #5d8fe8;
+  --dye-teal: #3fb9b0;
+  --dye-green: #7cc350;
+  --dye-yellow: #f5d45e;
+  --dye-orange: #f39a50;
+  --dye-black: #3f3631;
+  --size-range: #58b25a;
   --snow: #ffffff;
   --night-sea: #1c1727;
   --night-sea-mid: #2b2440;
@@ -195,6 +206,18 @@
 
   --sheet: #fcf7eb;
   --scrim: #2f3a4b;
+
+  --dye-white: #f5f1e6;
+  --dye-red: #c4303b;
+  --dye-pink: #e4779f;
+  --dye-purple: #8556c0;
+  --dye-blue: #3669cc;
+  --dye-teal: #22978f;
+  --dye-green: #4f9a31;
+  --dye-yellow: #e9bb2f;
+  --dye-orange: #e27a2c;
+  --dye-black: #2a221e;
+  --size-range: #2f7d49;
 }
 
 .kookoo-sky {
@@ -262,6 +285,17 @@
   --color-night-sea-ink: var(--night-sea-ink);
   --color-night-sea-muted: var(--night-sea-muted);
   --color-hour-on: var(--hour-on);
+  --color-dye-white: var(--dye-white);
+  --color-dye-red: var(--dye-red);
+  --color-dye-pink: var(--dye-pink);
+  --color-dye-purple: var(--dye-purple);
+  --color-dye-blue: var(--dye-blue);
+  --color-dye-teal: var(--dye-teal);
+  --color-dye-green: var(--dye-green);
+  --color-dye-yellow: var(--dye-yellow);
+  --color-dye-orange: var(--dye-orange);
+  --color-dye-black: var(--dye-black);
+  --color-size-range: var(--size-range);
 
   --color-surface: var(--c-surface);
   --color-ink: var(--c-ink);

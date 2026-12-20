@@ -3132,7 +3132,6 @@
       "cooking": "Buscar ingredientes",
       "crafting": "Buscar materiais"
     },
-    "noIngredient": "Nada com esse nome.",
     "showMore": "Mostrar mais {count}",
     "picked": "{count, plural, =0 {Nada escolhido ainda} one {# escolhido} other {# escolhidos}}",
     "counting": "Contar quantidades",
@@ -3144,7 +3143,6 @@
     "quantity": "Quantidade de {name}",
     "remove": "Remover {name}",
     "either": " ou ",
-    "times": "{name} ×{count}",
     "missing": "Falta: {name}",
     "missingQty": "Falta: mais {count} de {name}",
     "chef": "Seu Nível de culinária",
@@ -3179,9 +3177,6 @@
     },
     "noReady": "Nada ainda só com o que você escolheu.",
     "noAlmost": "Nada está a exatamente um de distância.",
-    "groups": "Grupos",
-    "singles": "Ingredientes",
-    "groupsNote": "Um grupo aceita qualquer ingrediente desse tipo. Os grupos aparecem como cada receita os escreve, então dois podem parecer iguais: marque todos os que servirem.",
     "barSummary": "{ready} prontas · {almost} quase",
     "seeResults": {
       "cooking": "Ver pratos",
@@ -3204,6 +3199,7 @@
     "dishes": "{count, plural, one {# prato} other {# pratos}}",
     "reach": "Como alcançar: {requirement}",
     "ingredients": "Ingredientes",
+    "needTimes": "{name} ×{count}",
     "share": "Compartilhar este nível",
     "shareTitle": "Compartilhar: {level}",
     "shareAlt": "Imagem de todos os pratos: {level}",

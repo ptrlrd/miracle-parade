@@ -11,6 +11,7 @@ import { birthdayDate, birthdayOutlook, type TodayNeighbor } from "./today";
 
 export default function NextBirthday({ neighbors }: { neighbors: TodayNeighbor[] }) {
   const hs = useTranslations("home");
+  const hi = useTranslations("homeIntro");
   const format = useSiteFormatter();
   const today = useVisitorClock();
   const upcoming = useMemo(
@@ -18,7 +19,18 @@ export default function NextBirthday({ neighbors }: { neighbors: TodayNeighbor[]
     [neighbors, today],
   );
 
-  if (!upcoming) return <p className="min-h-16 text-fine text-muted">{hs("loading")}</p>;
+  if (!upcoming)
+    return (
+      <p className="min-h-16 text-fine text-muted">
+        {hi.rich("birthdayPending", {
+          link: (chunks: ReactNode) => (
+            <Link href="/calendar" className="link">
+              {chunks}
+            </Link>
+          ),
+        })}
+      </p>
+    );
   if (upcoming.length === 0) return <p>{hs("noBirthdays")}</p>;
 
   const dayMonth = (birthday: TodayNeighbor["birthday"]) =>

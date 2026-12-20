@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo } from "react";
+import { useId, useMemo, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { HOME_CARDS, saveHomeCard, useHomeCard, type HomeCard } from "@/app/components/tools/market-store";
 import { IconTile } from "@/app/components/ui";
@@ -15,6 +15,7 @@ import { CARD_ROW, conditionIndex, outNow, type TodayCardData } from "./today";
 
 export default function TodayCard({ entries, counts }: TodayCardData) {
   const hs = useTranslations("home");
+  const hi = useTranslations("homeIntro");
   const uid = useId();
   const saved = useHomeCard();
   const phone = usePhoneLayout();
@@ -75,7 +76,15 @@ export default function TodayCard({ entries, counts }: TodayCardData) {
 
             <div aria-live="polite" aria-busy={!ready} className="mt-1 min-h-[5.5rem]">
               {!ready ? (
-                <p className="text-fine text-muted">{hs("loading")}</p>
+                <p className="text-fine text-muted">
+                  {hi.rich("todayPending", {
+                    link: (chunks: ReactNode) => (
+                      <Link href="/tools/catch-now" className="link">
+                        {chunks}
+                      </Link>
+                    ),
+                  })}
+                </p>
               ) : total === 0 ? (
                 <p className="text-small">{hs("noneAvailable")}</p>
               ) : (

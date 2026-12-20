@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { ServerPicker } from "@/app/components/server/ServerPicker";
@@ -67,6 +68,7 @@ function Column({
 
 export default function MarketToday({ market }: { market: MarketState }) {
   const hs = useTranslations("home");
+  const hi = useTranslations("homeIntro");
   const mt = useTranslations("marketBoard");
   const pt = useTranslations("profit");
   const format = useSiteFormatter();
@@ -94,9 +96,17 @@ export default function MarketToday({ market }: { market: MarketState }) {
     <>
       <p className="sr-only">{hs("marketLead")}</p>
       <ServerPicker className="mt-1 flex items-center" />
-      <div aria-live="polite" aria-busy={status === "loading"} className="mt-2.5">
+      <div aria-live="polite" aria-busy={status === "loading"} className="mt-2.5 min-h-[10.25rem]">
         {status === "loading" ? (
-          <p className="text-fine text-muted">{mt("board.loading")}</p>
+          <p className="text-fine text-muted">
+            {hi.rich("marketPending", {
+              link: (chunks: ReactNode) => (
+                <Link href={MARKET_PATH} className="link">
+                  {chunks}
+                </Link>
+              ),
+            })}
+          </p>
         ) : status === "posted" ? (
           <div className="grid grid-cols-2 gap-x-2.5">
             <Column title={mt("views.crops")} view="crops" server={server} rows={crops} />

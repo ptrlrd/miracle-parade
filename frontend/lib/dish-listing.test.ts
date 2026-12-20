@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyState, defaultState } from "@/app/components/browse/state";
+import { applyState, defaultState, offeredOptions } from "@/app/components/browse/state";
 import type { Crop, Recipe } from "@/types/game-data";
 import { buildDishListing, partLabel, slugify } from "./dish-listing";
 import { buildBrowseData, DIRECTORIES, dishUnlock, type BrowseContext, type DirectoryDef } from "./browse-config";
@@ -213,5 +213,68 @@ describe("recipes directory", () => {
   it("never says Unknown for a dish with no known source", () => {
     const bare = items.find((item) => item.slug === "mystery-plate")!;
     expect(bare.fields.unlock).toEqual({ type: "none" });
+  });
+});
+
+describe("recipes Made with facet follows the type facet", () => {
+  const woods = ["Oak", "Pine", "Birch", "Cedar", "Elm"].map((name, at) => crop(String(10 + at), `${name} Log`, []));
+  const planks = woods.map((wood, at) => ({
+    ...BOARD,
+    id: `recipe.${3000 + at}`,
+    slug: `plank-${at}`,
+    catalogNo: 3000 + at,
+    name: { eng: `Plank ${at}` },
+    materials: [{ item: { kind: "crop" as const, id: wood.id }, qty: 2 }],
+  })) as Recipe[];
+  const foods = ["Plum", "Fig", "Leek", "Oat", "Bean"].map((name, at) => crop(String(20 + at), name, []));
+  const meals = foods.map((food, at) => dish(String(2020000 + at), `Meal ${at}`, food.name.eng ?? ""));
+  const recipes = [...planks, ...meals];
+  const entities = [...woods, ...foods];
+  const listing = buildDishListing({ recipes, entities, locale: "eng" });
+  const all = [...entities, ...recipes];
+  const ctx: BrowseContext = {
+    locale: "eng",
+    t: (key) => key,
+    get: (ref) => all.find((entity) => entity.id === ref.id && entity.kind === ref.kind),
+    all,
+    dishes: listing,
+  };
+  const { config, items } = buildBrowseData(DIRECTORIES.recipes as DirectoryDef<Recipe>, recipes, ctx);
+  const facet = config.facets.find((each) => each.key === "material")!;
+  const shown = (type: string[], picked: string[] = []) => {
+    const state = { ...defaultState(config), facets: type.length > 0 ? { type } : ({} as Record<string, string[]>) };
+    const { counts } = applyState(items, state, config);
+    return offeredOptions(facet.options, counts.material, picked).map((option) => option.value).sort();
+  };
+  const woodSlugs = woods.map((wood) => wood.slug).sort();
+  const foodSlugs = foods.map((food) => food.slug).sort();
+
+  it("offers only cooking ingredients with Cooking chosen", () => {
+    expect(shown(["cooking"])).toEqual(foodSlugs);
+  });
+
+  it("offers only crafting materials with Crafting chosen", () => {
+    expect(shown(["crafting"])).toEqual(woodSlugs);
+  });
+
+  it("offers everything with both types chosen or none chosen", () => {
+    const everything = [...woodSlugs, ...foodSlugs].sort();
+    expect(shown(["crafting", "cooking"])).toEqual(everything);
+    expect(shown([])).toEqual(everything);
+  });
+
+  it("never offers an option that leaves the list empty", () => {
+    for (const type of [[], ["cooking"], ["crafting"], ["crafting", "cooking"]]) {
+      for (const value of shown(type)) {
+        const facets: Record<string, string[]> = { material: [value] };
+        if (type.length > 0) facets.type = type;
+        const state = { ...defaultState(config), facets };
+        expect(applyState(items, state, config).items.length).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it("keeps a picked option in view so the empty list can be undone", () => {
+    expect(shown(["cooking"], [woodSlugs[0]])).toContain(woodSlugs[0]);
   });
 });

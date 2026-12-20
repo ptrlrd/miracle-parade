@@ -9,7 +9,7 @@ import { localize } from "@/lib/localize";
 import { ARBOR_TABLE, buildArborData, type ArborData } from "@/lib/luca-arbor";
 import { buildMarketCatalog, type MarketCatalog } from "@/lib/market-board";
 import { buildSellables, type Sellable } from "@/lib/profit";
-import { buildRecipeFinder, COOKING_TABLE, type RecipeFinderData } from "@/lib/recipe-finder";
+import { buildRecipeFinder, COOKING_TABLE, type RecipeFinderIndex } from "@/lib/recipe-finder";
 import {
   buildCosts,
   buildPools,
@@ -110,7 +110,7 @@ export async function getArborData(locale: Locale): Promise<ArborData> {
   return buildArborData(await tableIfReachable(ARBOR_TABLE), locale);
 }
 
-export async function getRecipeFinderData(locale: Locale): Promise<RecipeFinderData> {
+export async function getRecipeFinderData(locale: Locale): Promise<RecipeFinderIndex> {
   const [recipes, critters, crops, forage, furniture, cooking] = await Promise.all([
     listEntities("recipe"),
     listEntities("critter"),

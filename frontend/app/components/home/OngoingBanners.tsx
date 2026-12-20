@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useSyncExternalStore, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useServer } from "@/app/components/server/server-store";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
@@ -49,19 +49,32 @@ export default function OngoingBanners({
   limit,
   row,
   className,
+  href,
 }: {
   banners: Banner[];
+  href?: string;
   limit?: number;
   row?: boolean;
   className?: string;
 }) {
   const t = useTranslations("home");
+  const hi = useTranslations("homeIntro");
   const locale = useLocale() as Locale;
   const running = useLiveBanners(banners);
   const timeLeft = useTimeLeft();
 
   if (running === null)
-    return <p className="min-h-16 text-fine text-muted">{t("loading")}</p>;
+    return (
+      <p className="min-h-16 text-fine text-muted">
+        {hi.rich("bannersPending", {
+          link: (chunks: ReactNode) => (
+            <Link href={href ?? "/starsea-call"} className="link">
+              {chunks}
+            </Link>
+          ),
+        })}
+      </p>
+    );
   const date = new Intl.DateTimeFormat(HTML_LANG[locale], {
     month: "short",
     day: "numeric",

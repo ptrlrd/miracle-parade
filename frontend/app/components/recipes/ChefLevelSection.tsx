@@ -31,7 +31,7 @@ function priceWords(price: PriceRange, t: Translate, format: Formatter, currency
 
 function needName(need: DishNeed, t: Translate): string {
   const name = need.parts.map((part) => part.name).join(" / ");
-  return need.qty > 1 ? t("recipeFinder.times", { name, count: need.qty }) : name;
+  return need.qty > 1 ? t("chefLevels.needTimes", { name, count: need.qty }) : name;
 }
 
 function NeedChip({ need, t }: { need: DishNeed; t: Translate }) {

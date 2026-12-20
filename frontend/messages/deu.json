@@ -3132,7 +3132,6 @@
       "cooking": "Zutaten suchen",
       "crafting": "Materialien suchen"
     },
-    "noIngredient": "Nichts mit diesem Namen.",
     "showMore": "{count} weitere anzeigen",
     "picked": "{count, plural, =0 {Noch nichts ausgewählt} other {# ausgewählt}}",
     "counting": "Mengen zählen",
@@ -3144,7 +3143,6 @@
     "quantity": "Anzahl von {name}",
     "remove": "{name} entfernen",
     "either": " oder ",
-    "times": "{name} ×{count}",
     "missing": "Fehlt: {name}",
     "missingQty": "Fehlt: noch {count} × {name}",
     "chef": "Deine Kochstufe",
@@ -3179,9 +3177,6 @@
     },
     "noReady": "Noch nichts nur mit dem, was du ausgewählt hast.",
     "noAlmost": "Bei nichts fehlt genau eines.",
-    "groups": "Gruppen",
-    "singles": "Zutaten",
-    "groupsNote": "Eine Gruppe zählt jede Zutat dieser Art. Gruppen stehen so da, wie jedes Rezept sie schreibt, deshalb können sich zwei ähneln: Hake jede ab, die passt.",
     "barSummary": "{ready} bereit · {almost} fast",
     "seeResults": {
       "cooking": "Gerichte zeigen",
@@ -3204,6 +3199,7 @@
     "dishes": "{count, plural, one {# Gericht} other {# Gerichte}}",
     "reach": "So erreichst du sie: {requirement}",
     "ingredients": "Zutaten",
+    "needTimes": "{name} ×{count}",
     "share": "Diese Stufe teilen",
     "shareTitle": "{level} teilen",
     "shareAlt": "Bild aller Gerichte für {level}",

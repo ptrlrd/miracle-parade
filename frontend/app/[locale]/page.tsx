@@ -307,14 +307,21 @@ async function HomePage() {
     <div className="container-page">
       <section
         aria-labelledby="home-title"
-        className="grid items-center gap-x-[1.875rem] gap-y-6 px-1 pt-5 pb-5 sm:pt-11 sm:pb-[1.875rem] lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]"
+        className="grid items-center gap-x-[1.875rem] gap-y-4 px-1 pt-5 pb-5 sm:pt-11 sm:pb-[1.875rem] lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]"
       >
-        <div className="min-w-0">
-          <h1 id="home-title" className="max-w-[14em] text-hero text-balance text-shadow-hero">
-            {title}
+        <div className="min-w-0 lg:col-start-1 lg:row-start-1">
+          <h1 id="home-title" className="px-1 text-small font-extrabold text-muted">
+            {t("homeIntro.heroName")}
           </h1>
-          <p className="mt-3 max-w-[34em] text-base text-muted max-sm:hidden sm:text-lead">
-            {t("home.heroLead")}
+          <h2 className="mt-1.5 max-w-[14em] text-hero text-balance text-shadow-hero">{title}</h2>
+          <p className="mt-2 max-w-[34em] px-1 text-small text-muted">
+            {t.rich("homeIntro.oneLine", {
+              link: (chunks) => (
+                <Link href="/about" className="link">
+                  {chunks}
+                </Link>
+              ),
+            })}
           </p>
           {seasonal.length > 0 && (
             <SeasonStrip
@@ -324,20 +331,8 @@ async function HomePage() {
             />
           )}
           <SearchTrigger variant="hero" className="mt-5 sm:mt-6" />
-          <p className="mt-3 max-w-[34em] px-1 text-small text-muted max-sm:hidden">
-            {t("home.trustLine")}{" "}
-            <Link href="/about#about-honest" className="link">
-              {t("home.trustLink")}
-            </Link>
-          </p>
         </div>
-        <div className="min-w-0 max-lg:hidden">
-          <TodayCard {...todayCardData(entries)} />
-        </div>
-      </section>
-
-      <div className="flex flex-col gap-6 pb-8 lg:gap-7">
-        <section aria-labelledby="home-today-list" className={cn(homeCard, "gap-0 lg:hidden")}>
+        <section aria-labelledby="home-today-list" className={cn(homeCard, "-mx-1 gap-0 lg:hidden")}>
           <LeafHeading
             id="home-today-list"
             title={t("home.labelToday")}
@@ -352,7 +347,20 @@ async function HomePage() {
             <MarketLine />
           </ul>
         </section>
+        <div className="flex min-w-0 flex-col gap-3 px-1 text-small text-muted lg:col-start-1 lg:row-start-2 lg:mt-4 lg:max-w-[34em]">
+          <p className="max-sm:hidden">
+            {t("home.trustLine")}{" "}
+            <Link href="/about#about-honest" className="link">
+              {t("home.trustLink")}
+            </Link>
+          </p>
+        </div>
+        <div className="min-w-0 max-lg:hidden lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <TodayCard {...todayCardData(entries)} />
+        </div>
+      </section>
 
+      <div className="flex flex-col gap-6 pb-8 lg:gap-7">
         <section aria-label={t("home.labelToday")} className="grid grid-cols-3 gap-5 max-lg:hidden">
           <section aria-labelledby="home-reset" className={homeCard}>
             <LeafHeading id="home-reset" title={t("home.resetTitle")} tone="action" className="mb-0" />
@@ -400,7 +408,7 @@ async function HomePage() {
                 className="mb-0"
                 action={<ArrowLink href={bannersHref}>{t("home.bannersMore")}</ArrowLink>}
               />
-              <OngoingBanners banners={banners} limit={DESK_POOLS} row />
+              <OngoingBanners banners={banners} href={bannersHref} limit={DESK_POOLS} row />
             </section>
           )}
         </section>
@@ -556,4 +564,4 @@ async function HomePage() {
   );
 }
 
-export default withMessages(["home", "marketBoard", "profit"], HomePage);
+export default withMessages(["home", "homeIntro", "marketBoard", "profit"], HomePage);

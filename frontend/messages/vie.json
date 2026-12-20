@@ -3132,7 +3132,6 @@
       "cooking": "Tìm nguyên liệu nấu ăn",
       "crafting": "Tìm nguyên liệu chế tạo"
     },
-    "noIngredient": "Không có gì mang tên đó.",
     "showMore": "Xem thêm {count}",
     "picked": "{count, plural, =0 {Chưa chọn gì} other {Đã chọn #}}",
     "counting": "Đếm số lượng",
@@ -3144,7 +3143,6 @@
     "quantity": "Số lượng {name}",
     "remove": "Gỡ bỏ {name}",
     "either": " hoặc ",
-    "times": "{name} ×{count}",
     "missing": "Thiếu: {name}",
     "missingQty": "Thiếu: {count} {name} nữa",
     "chef": "Cấp Đầu Bếp của bạn",
@@ -3179,9 +3177,6 @@
     },
     "noReady": "Chưa có gì làm được chỉ với những thứ bạn đã chọn.",
     "noAlmost": "Không có gì thiếu đúng một thứ.",
-    "groups": "Nhóm",
-    "singles": "Nguyên liệu",
-    "groupsNote": "Một nhóm tính mọi nguyên liệu thuộc loại đó. Các nhóm được liệt kê theo cách mỗi công thức ghi, nên có thể có hai nhóm trông giống nhau: hãy đánh dấu tất cả nhóm phù hợp.",
     "barSummary": "{ready} làm được · {almost} thiếu một",
     "seeResults": {
       "cooking": "Xem món",
@@ -3204,6 +3199,7 @@
     "dishes": "{count, plural, other {# món}}",
     "reach": "Cách đạt: {requirement}",
     "ingredients": "Nguyên liệu",
+    "needTimes": "{name} ×{count}",
     "share": "Chia sẻ cấp này",
     "shareTitle": "Chia sẻ {level}",
     "shareAlt": "Hình tất cả món ở {level}",

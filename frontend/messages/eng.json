@@ -957,6 +957,18 @@
     "codesAll": "All {count} codes",
     "codesCount": "{count, plural, one {# code} other {# codes}}"
   },
+  "homeIntro": {
+    "heroName": "Miracle Parade, a Petit Planet wiki and database",
+    "oneLine": "A cozy corner of the Starsea for Petit Planet players, where every Neighbor, recipe, creature and piece of furniture is gathered in one place, with guides and tools to help your planet bloom. <link>Learn more about Miracle Parade</link>",
+    "resetPending": "Your server's daily reset time and countdown. <link>Open the calendar</link>",
+    "birthdayPending": "See which Neighbor has a birthday next. <link>Open the calendar</link>",
+    "bannersPending": "See which limited Starsea Call pools are running. <link>How it works</link>",
+    "todayPending": "See which creatures are out on your planet. <link>Open the catch tool</link>",
+    "marketPending": "Crop prices and shop finds that players posted for your server. <link>Open the market</link>",
+    "birthdayLine": "Next Neighbor birthday",
+    "bannersLine": "Limited Starsea Call pools",
+    "marketLine": "Crop prices and shop finds"
+  },
   "browse": {
     "searchLabel": "Filter by name",
     "clearSearch": "Clear search",
@@ -1709,6 +1721,10 @@
     "title": "About Miracle Parade",
     "description": "What Miracle Parade is, why it exists, where its numbers come from and how to help. An unofficial community wiki, database and public API for Petit Planet.",
     "lead": "Miracle Parade is an unofficial community wiki, database and public API for Petit Planet. It is free to read and free to build on.",
+    "introTitle": "What this site is",
+    "introGame": "Petit Planet is a game about looking after your own small planet, with Neighbors to befriend, crops to grow, recipes to cook and furniture to collect.",
+    "introCounts": "Miracle Parade keeps a page for each one: {neighbors, number} Neighbors, {furniture, number} pieces of furniture and {recipes, number} recipes so far, along with the creatures of the Starsea.",
+    "introTools": "You will also find guides, plus tools such as the <market>market board</market> and the <passport>planet passport</passport>.",
     "whyTitle": "Why it exists",
     "whyBody": "This site is a digital love letter to my wife, who loves this game. I built it for her, and I keep it open so that everyone else who loves the game can use it too.",
     "insideTitle": "What is on the site",
@@ -1841,7 +1857,27 @@
     "tableTitle": {
       "farming": "Crop grade odds"
     },
-    "jumpTo": "Jump to one of {count} sections"
+    "jumpTo": "Jump to one of {count} sections",
+    "textVersion": "Text version: {count, plural, one {# row} other {# rows}}"
+  },
+  "hairDye": {
+    "caption": "Hair dye color for each pair of flower colors",
+    "region": "Hair dye color grid",
+    "corner": "Flower colors",
+    "same": "Same color, no pair",
+    "none": "No pair recorded",
+    "pickColor": "Pick a flower color",
+    "pairWith": "{color} flowers with each other color",
+    "pairSentence": "{color} and {other} dye {result}"
+  },
+  "flowerBreeding": {
+    "sentence": "{first} crossed with {second} gives {result}",
+    "other": "Other"
+  },
+  "creatureSizes": {
+    "scale": "Every bar in a section shares one scale, from 0 to {max}.",
+    "range": "Size {min} to {max}",
+    "missing": "Size not recorded"
   },
   "install": {
     "title": "Keep Miracle Parade on your home screen",
@@ -3873,7 +3909,8 @@
       "cooking": "Search ingredients",
       "crafting": "Search materials"
     },
-    "noIngredient": "Nothing by that name.",
+    "noIngredient": "No ingredient matches \"{query}\". Try a shorter word.",
+    "clearSearch": "Clear search",
     "showMore": "Show {count} more",
     "picked": "{count, plural, =0 {Nothing picked yet} one {# picked} other {# picked}}",
     "counting": "Count quantities",
@@ -3885,7 +3922,7 @@
     "quantity": "How many {name} you have",
     "remove": "Remove {name}",
     "either": " or ",
-    "times": "{name} ×{count}",
+    "times": "×{count}",
     "missing": "Missing: {name}",
     "missingQty": "Missing: {count} more {name}",
     "chef": "Your Chef Level",
@@ -3919,10 +3956,34 @@
       "crafting": "One material short ({count})"
     },
     "noReady": "Nothing yet with only what you picked.",
+    "noReadyHint": {
+      "cooking": "Add more ingredients to see dishes. Dishes one ingredient short are listed below.",
+      "crafting": "Add more materials to see items. Items one material short are listed below."
+    },
     "noAlmost": "Nothing is exactly one away.",
-    "groups": "Groups",
-    "singles": "Ingredients",
-    "groupsNote": "A group counts any ingredient of that type. Groups are listed as each recipe writes them, so two can look alike: tick every one that fits.",
+    "index": {
+      "label": "Every recipe in the finder",
+      "cooking": "All dishes and their ingredients",
+      "unrecorded": "Ingredients not recorded yet."
+    },
+    "groups": "Groups we count together",
+    "groupsNote": "Some recipes ask for any fruit or any fish. Tap one to count any item in that group.",
+    "sections": {
+      "fish": "Fish",
+      "seafood": "Shellfish and seafood",
+      "grains": "Grains",
+      "fruitFlowers": "Fruit and flowers",
+      "vegetables": "Vegetables",
+      "dairy": "Dairy",
+      "eggs": "Eggs",
+      "meat": "Meat",
+      "bugs": "Bugs",
+      "other": "Other ingredients"
+    },
+    "craftingSections": {
+      "fruitFlowers": "Flowers",
+      "other": "Other materials"
+    },
     "barSummary": "{ready} ready · {almost} one short",
     "seeResults": {
       "cooking": "See dishes",
@@ -3945,6 +4006,7 @@
     "dishes": "{count, plural, one {# dish} other {# dishes}}",
     "reach": "To reach it: {requirement}",
     "ingredients": "Ingredients",
+    "needTimes": "{name} ×{count}",
     "share": "Share this level",
     "shareTitle": "Share {level}",
     "shareAlt": "Picture of every dish at {level}",

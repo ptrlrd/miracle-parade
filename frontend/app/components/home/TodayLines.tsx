@@ -105,6 +105,7 @@ export function ResetLine() {
 
 export function BirthdayLine({ neighbors }: { neighbors: TodayNeighbor[] }) {
   const hs = useTranslations("home");
+  const hi = useTranslations("homeIntro");
   const format = useSiteFormatter();
   const today = useVisitorClock();
   const next = useMemo(
@@ -114,7 +115,7 @@ export function BirthdayLine({ neighbors }: { neighbors: TodayNeighbor[] }) {
   if (next === null) return null;
   const when =
     next === undefined
-      ? hs("loading")
+      ? hi("birthdayLine")
       : next.days === 0
         ? hs("birthdayToday")
         : next.days === 1
@@ -135,7 +136,7 @@ export function BirthdayLine({ neighbors }: { neighbors: TodayNeighbor[] }) {
         )
       }
       label={hs("birthdayTitle")}
-      value={next ? next.neighbor.name : hs("loading")}
+      value={next ? next.neighbor.name : hi("birthdayLine")}
       aside={next ? when : undefined}
     />
   );
@@ -143,6 +144,7 @@ export function BirthdayLine({ neighbors }: { neighbors: TodayNeighbor[] }) {
 
 export function BannerLine({ banners, href }: { banners: Banner[]; href: string }) {
   const hs = useTranslations("home");
+  const hi = useTranslations("homeIntro");
   const running = useLiveBanners(banners);
   const timeLeft = useTimeLeft();
   const first = running?.[0];
@@ -152,7 +154,7 @@ export function BannerLine({ banners, href }: { banners: Banner[]; href: string 
       href={first?.banner.href ?? href}
       mark={<DrawnMark name="starsea-call" />}
       label={hs("bannersTitle")}
-      value={first ? first.banner.name : hs("loading")}
+      value={first ? first.banner.name : hi("bannersLine")}
       aside={
         first ? (
           <>
@@ -182,6 +184,7 @@ export function CodesLine({ codes, href }: { codes: string[]; href: string }) {
 
 export function MarketLine() {
   const hs = useTranslations("home");
+  const hi = useTranslations("homeIntro");
   const mt = useTranslations("marketBoard");
   const pt = useTranslations("profit");
   const format = useSiteFormatter();
@@ -199,7 +202,7 @@ export function MarketLine() {
         crop
           ? undefined
           : status === "loading"
-            ? mt("board.loading")
+            ? hi("marketLine")
             : status === "unreachable"
               ? mt("board.unreachable")
               : hs("marketNone")
