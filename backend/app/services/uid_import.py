@@ -282,6 +282,10 @@ def _public_keys(session: Session, keys: list[str]) -> set[str]:
     return set(session.scalars(select(Entity.key).where(Entity.key.in_(keys), public_condition())))
 
 
+def crop_price(base: int, multiplier: int, low: int, high: int) -> int:
+    return min(max((base * multiplier + 99) // 100, low), high)
+
+
 def _crop_prices(
     session: Session, found: list[tuple[str, int]]
 ) -> tuple[list[dict[str, Any]], int]:
@@ -305,7 +309,7 @@ def _crop_prices(
         crop = by_name.get(tag)
         if crop is None or crop.base is None or crop.key in priced:
             continue
-        priced[crop.key] = min(max(round(crop.base * multiplier / 100), crop.low), crop.high)
+        priced[crop.key] = crop_price(crop.base, multiplier, crop.low, crop.high)
     result = [{"id": key, "price": price} for key, price in priced.items()]
     return result[: market.MAX_CROPS], len(found) - len(result[: market.MAX_CROPS])
 
