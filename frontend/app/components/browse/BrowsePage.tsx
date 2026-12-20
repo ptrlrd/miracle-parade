@@ -51,6 +51,8 @@ async function BrowseContent({ segment, showcase, showcaseOnly = false }: Browse
   const url = absoluteUrl(localePath(`/${segment}`, locale));
   const listing = firstListing(data, HTML_LANG[locale]);
   const shown = shownItems(listing);
+  const foldedIn = (item: { href: string }) => item.href.includes("#");
+  const pages = (shown.some(foldedIn) ? data.items : shown).filter((item) => !foldedIn(item));
   const unlisted = showcaseOnly ? [] : unlistedItems(data.items, listing).map(({ href, name }) => ({ href, name }));
   const listed = {
     "@context": "https://schema.org",
@@ -63,8 +65,8 @@ async function BrowseContent({ segment, showcase, showcaseOnly = false }: Browse
     about: { "@type": "VideoGame", name: GAME_NAME, publisher: "HoYoverse" },
     mainEntity: {
       "@type": "ItemList",
-      numberOfItems: shown.length,
-      itemListElement: shown.map((item, index) => ({
+      numberOfItems: pages.length,
+      itemListElement: pages.map((item, index) => ({
         "@type": "ListItem",
         position: index + 1,
         url: absoluteUrl(localePath(item.href, locale)),

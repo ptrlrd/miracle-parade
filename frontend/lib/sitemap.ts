@@ -6,6 +6,7 @@ import {
   communitySectionHref,
   sectionSlugsIn,
 } from "@/lib/community";
+import { isInspoCard } from "@/lib/inspo";
 import { INDEXED_LOCALES, isIndexedLocale, isIndexedPath } from "@/lib/index-policy";
 import { localePath } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
@@ -76,7 +77,9 @@ export const STATIC_PATHS = [
 
 export function detailPaths(slugs: SlugIndex["slugs"]): string[] {
   const paths: string[] = [];
-  for (const [segment, listed] of Object.entries(slugs)) {
+  for (const [segment, all] of Object.entries(slugs)) {
+    const listed =
+      segment === "recipes" ? all.filter((slug) => !isInspoCard({ kind: "recipe", slug })) : all;
     if (`/${segment}` === COMMUNITY_ROOT) {
       for (const section of sectionSlugsIn(listed)) paths.push(communitySectionHref(section));
     }

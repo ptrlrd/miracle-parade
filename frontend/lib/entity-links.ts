@@ -1,4 +1,5 @@
 import { COMMUNITY_ROOT, communityPageHref } from "@/lib/community";
+import { inspoCardPath } from "@/lib/inspo";
 import type { EntityKind } from "@/types/game-data";
 
 export const CHEF_LEVELS_PATH = "/recipes/by-chef-level";
@@ -153,12 +154,16 @@ export function kindHref(kind: EntityKind): string {
   return `/${KIND_SEGMENT[kind]}`;
 }
 
-export function entityHref(entity: PageLink): string {
+export function entityPath(entity: PageLink): string {
   if (entity.kind === "guide") return `/guides/${entity.slug}`;
   if (entity.kind === "page") {
     return entity.sectionSlug ? communityPageHref(entity.sectionSlug, entity.slug) : COMMUNITY_ROOT;
   }
   return `/${KIND_SEGMENT[entity.kind]}/${entity.slug}`;
+}
+
+export function entityHref(entity: PageLink): string {
+  return (entity.kind === "recipe" && inspoCardPath(entity.slug)) || entityPath(entity);
 }
 
 export const SECTION_LETTER: Record<RouteSegment, string> = {

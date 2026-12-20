@@ -6,6 +6,13 @@
       {
         "date": "2026-12-19",
         "title": {
+          "eng": "Inspo Card recipes now live on the page of the furniture they craft, under How to craft it"
+        },
+        "href": "/furniture"
+      },
+      {
+        "date": "2026-12-19",
+        "title": {
           "eng": "The Omnidex has a Materials tab for ores, woods, sap and shells that were missing from every list"
         },
         "href": "/gallery?type=materials"

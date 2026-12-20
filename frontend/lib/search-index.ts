@@ -1,5 +1,6 @@
 import type { SearchGroup, SearchResult } from "@/lib/api";
 import { COMMUNITY_ROOT, communityPageHref } from "@/lib/community";
+import { inspoCardPath } from "@/lib/inspo";
 import type { EntityKind } from "@/types/game-data";
 
 export interface IndexEntry {
@@ -148,7 +149,7 @@ function entryHref(entry: IndexEntry): string {
   if ((entry.kind as string) === "page") {
     return entry.sectionSlug ? communityPageHref(entry.sectionSlug, entry.slug) : COMMUNITY_ROOT;
   }
-  return `/${SECTION[entry.kind]}/${encodeURIComponent(entry.slug)}`;
+  return (entry.kind === "recipe" && inspoCardPath(entry.slug)) || `/${SECTION[entry.kind]}/${encodeURIComponent(entry.slug)}`;
 }
 
 function toResult(entry: IndexEntry, matchedBy?: "id" | "catalog"): SearchResult {

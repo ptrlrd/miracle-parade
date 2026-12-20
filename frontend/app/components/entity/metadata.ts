@@ -1,11 +1,12 @@
-import { robotsFor } from "@/lib/index-policy";
+import { robotsFor, UNINDEXED_ROBOTS } from "@/lib/index-policy";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getSiteFormatter } from "@/i18n/server-format";
 import { DEFAULT_LOCALE, HTML_LANG, type Locale } from "@/i18n/locales";
 import { resolveRef, resolveRefs, resolveRefsInOrder } from "@/lib/api";
 import { getDataMentions } from "@/lib/data-tables";
-import { entityHref } from "@/lib/entity-links";
+import { entityPath } from "@/lib/entity-links";
+import { isInspoCard } from "@/lib/inspo";
 import { localize } from "@/lib/localize";
 import {
   alternatesFor,
@@ -388,7 +389,7 @@ export async function entityMetadata(entity: Entity | null): Promise<Metadata> {
                   : `${name} (${kind})`,
       gameName(locale),
     );
-  const href = entityHref(entity);
+  const href = entityPath(entity);
   const openGraph = shareMeta(locale, { title: shown, description: summary, href });
   return {
     title,
@@ -396,6 +397,6 @@ export async function entityMetadata(entity: Entity | null): Promise<Metadata> {
     alternates: alternatesFor(href, locale),
     openGraph,
     twitter: twitterCard(openGraph.images),
-    robots: robotsFor(href, locale),
+    robots: isInspoCard(entity) ? UNINDEXED_ROBOTS : robotsFor(href, locale),
   };
 }

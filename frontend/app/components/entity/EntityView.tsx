@@ -86,6 +86,7 @@ import {
 import { isDish, shopOffer } from "./metadata";
 import { DishIngredients, DishLinks } from "./dish";
 import { dishSentences } from "./dish-data";
+import { CRAFT_SECTION_ID, isInspoCard } from "@/lib/inspo";
 import { detailStrings } from "./strings";
 import { EntityNumbers } from "./EntityNumbers";
 import { SharePage } from "@/app/components/share/SharePage";
@@ -1489,9 +1490,11 @@ export async function EntityView({ entity }: { entity: Entity }) {
         recipes.map(async (recipe) => ({ recipe, materials: await resolveMaterials(recipe.materials) })),
       );
       shown = shown.filter((relation) => relation !== "craftedFrom");
+      const cardSource = (recipe: Recipe) =>
+        (recipe.extra ?? []).find((row) => row.label.eng === OBTAINED_ROW);
       hasUnknown =
         isUnknown(entity.size, entity.sellPrice) ||
-        recipes.some((recipe) => isUnknown(recipe.unlock));
+        recipes.some((recipe) => isUnknown(recipe.unlock) && !(isInspoCard(recipe) && cardSource(recipe)));
       const category = s.furnitureCategory[entity.category];
       const ownSet = setPage(
         linked("partOf"),
@@ -1565,12 +1568,51 @@ export async function EntityView({ entity }: { entity: Entity }) {
           })),
         },
       ];
+      const folded = crafting.some(({ recipe }) => isInspoCard(recipe));
       if (crafting.length > 0) sections.push({
-        id: "get",
-        title: s.acquisition.furniture,
+        id: folded ? CRAFT_SECTION_ID : "get",
+        title: folded ? s.craftIt : s.acquisition.furniture,
         tone: "furniture",
         body:
-          crafting.map(({ recipe, materials }) => (
+          crafting.map(({ recipe, materials }) => isInspoCard(recipe) ? (
+                <Fragment key={recipe.id}>
+                  <SubHeading>{localize(recipe.name, locale)}</SubHeading>
+                  {localize(recipe.description, locale) && (
+                    <Para>{localize(recipe.description, locale)}</Para>
+                  )}
+                  {materials.items.length > 0 ? (
+                    <MaterialsTable materials={materials} head={[s.material, s.quantity]} />
+                  ) : (
+                    quiet(s.noMaterials)
+                  )}
+                  {recipe.outputQty > 1 && (
+                    <p className="mt-2.5 text-small">
+                      <span className="font-extrabold">{s.makes}:</span> ×{recipe.outputQty}
+                    </p>
+                  )}
+                  <p className="mt-2.5 text-small">
+                    <span className="font-extrabold">{s.learnedFrom}:</span>{" "}
+                    {recipe.unlock.value === null && cardSource(recipe) ? (
+                      localize(cardSource(recipe)?.value, locale)
+                    ) : (
+                      <LocalizedField field={recipe.unlock} />
+                    )}
+                  </p>
+                  {(recipe.extra ?? [])
+                    .filter((row) => row.label.eng !== OBTAINED_ROW)
+                    .map((row, at) => (
+                      <p key={at} className="mt-1.5 text-small">
+                        <span className="font-extrabold">{localize(row.label, locale)}:</span>{" "}
+                        <span lang={english(row.value) ? "en" : undefined}>{localize(row.value, locale)}</span>
+                      </p>
+                    ))}
+                  {localize(recipe.notes, locale) && (
+                    <div className="mt-3">
+                      {asWritten(recipe.notes, <Markdown>{localize(recipe.notes, locale)}</Markdown>)}
+                    </div>
+                  )}
+                </Fragment>
+              ) : (
                 <Fragment key={recipe.id}>
                   <SubHeading>
                     <EntityLink entity={recipe} />
