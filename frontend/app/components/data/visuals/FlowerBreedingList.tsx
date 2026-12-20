@@ -38,7 +38,7 @@ function Name({ flower, strong = false }: { flower: Flower; strong?: boolean }) 
   );
 }
 
-export async function FlowerBreedingList({ table, section, locale, lookup }: DataVisualProps) {
+export async function FlowerBreedingList({ section, locale, lookup }: DataVisualProps) {
   const t = await getTranslations("flowerBreeding");
 
   const flowerOf = (cell: DataCell | undefined): Flower => {
