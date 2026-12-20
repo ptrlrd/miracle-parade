@@ -4748,20 +4748,24 @@
       "uid": "A UID is 6 to 12 digits.",
       "starCode": "Check the Star Code and the server.",
       "failed": "Could not save your passport. Try again in a moment.",
-      "limited": "That is a lot of saves. Wait a minute and try again."
+      "limited": "That is a lot of saves. Wait a minute and try again.",
+      "limitedDay": "You have reached the limit for today. Try again tomorrow."
     },
     "save": "Save my passport",
     "saving": "Saving",
     "saved": "Saved. Your passport is below.",
     "yourCard": "Your passport",
-    "expires": "{count, plural, =0 {Kept until you save it again.} =1 {Kept for 1 more day. Saving again keeps it for {days}.} other {Kept for # more days. Saving again keeps it for {days}.}}",
+    "expires": "{count, plural, =0 {Kept for less than a day after your last save.} one {Kept for 1 more day after your last save.} other {Kept for # more days after your last save.}}",
+    "expiresFull": "Kept for {days} days after your last save.",
     "character": {
       "title": "Your character",
       "loading": "Drawing your character",
-      "failed": "Could not draw your character just now. Import again to retry.",
+      "failed": "Could not draw your character just now. Reload the page to try again.",
       "alt": "Your character in the default pose",
       "none": "Import your player from your UID to see your character here.",
-      "linkNote": "The link and the image show your favorite Neighbor. Your character is drawn on this page from the player you imported."
+      "uidMissing": "Add your UID above and save to use this.",
+      "linkNote": "The link and the image show your favorite Neighbor or first best friend as your portrait. Your character is drawn on this page.",
+      "linkNoteBare": "The link and the image show your name and Star Code. Add a favorite Neighbor or a best friend to give them a portrait. Your character is drawn on this page."
     },
     "signIn": {
       "pose": "Want to choose a pose, angle or background? Signing in unlocks the photo booth.",

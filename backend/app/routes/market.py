@@ -427,13 +427,29 @@ def _anonymous_key(request: Request) -> str | None:
     return owner.token_hash if owner else None
 
 
-def _limit_anonymous_passports(request: Request) -> str:
+def _limited(key: str, limit: int, window: int = 60) -> None:
+    try:
+        write_limiter.check(key, limit, window=window)
+    except HTTPException as refused:
+        daily = window >= market.DAY_SECONDS
+        raise HTTPException(
+            429, "limit:day" if daily else "limit:minute", headers=refused.headers
+        ) from refused
+
+
+def _limit_anonymous_passports(request: Request, appearance: bool = False) -> str:
     require_same_site_json(request)
     caller = _caller(request)
-    write_limiter.check(f"anon-passport:{caller}", anonymous_passport.SAVES_PER_MINUTE)
-    write_limiter.check(
-        f"anon-passport-day:{caller}",
-        anonymous_passport.SAVES_PER_DAY,
+    kind = "anon-passport-look" if appearance else "anon-passport"
+    _limited(
+        f"{kind}:{caller}",
+        anonymous_passport.APPEARANCE_PER_MINUTE
+        if appearance
+        else anonymous_passport.SAVES_PER_MINUTE,
+    )
+    _limited(
+        f"{kind}-day:{caller}",
+        anonymous_passport.APPEARANCE_PER_DAY if appearance else anonymous_passport.SAVES_PER_DAY,
         window=market.DAY_SECONDS,
     )
     return caller
@@ -470,23 +486,35 @@ def anonymous_passport_save(
     tasks: BackgroundTasks,
     db: Session = Depends(get_session),
 ) -> dict[str, Any]:
-    caller = _limit_anonymous_passports(request)
+    require_same_site_json(request)
     owner = _token(request)
     current = anonymous_passport.find(db, owner.token_hash) if owner and owner.token_hash else None
+    player = body.player.model_dump(by_alias=True)
+    look = body.look.model_dump(exclude_none=True) if body.look else None
+    caller = _limit_anonymous_passports(
+        request,
+        appearance=anonymous_passport.appearance_only(
+            current,
+            player=player,
+            planet_name=body.planet_name,
+            friends=body.friends,
+            look=look,
+        ),
+    )
     details = anonymous_passport.check_details(
         db,
-        player=body.player.model_dump(by_alias=True),
+        player=player,
         planet_name=body.planet_name,
         friends=body.friends,
         show_uid=body.show_uid,
         shape=body.shape,
         theme=body.theme,
-        look=body.look.model_dump(exclude_none=True) if body.look else None,
+        look=look,
         stored=current,
     )
     issued: str | None = None
     if owner is None or current is None or current.expires_at <= datetime.now(UTC):
-        write_limiter.check(
+        _limited(
             f"anon-passport-new:{caller}",
             anonymous_passport.NEW_PER_DAY,
             window=market.DAY_SECONDS,

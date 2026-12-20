@@ -370,3 +370,41 @@ def test_a_global_daily_cap_covers_visitor_lookups_that_reach_the_outside(
         codes.append(sent.status_code)
     assert codes == [200, 200, 429, 200]
     assert len(upstream.calls) == 2
+
+
+def test_appearance_changes_do_not_use_the_strict_save_limit(anon, neighbors):
+    token = make(anon, ip="10.9.1.1").json()["token"]
+    themes = ["sunset", "night", "starsea", "paper", "classic"] * 3
+    for theme in themes:
+        sent = make(anon, token, ip="10.9.1.1", theme=theme)
+        assert sent.status_code == 200, sent.text
+    sent = make(anon, token, ip="10.9.1.1", shape="tall", showUid=True)
+    assert sent.status_code == 200
+    assert len(themes) + 1 > anonymous_passport.SAVES_PER_MINUTE
+    for number in range(anonymous_passport.SAVES_PER_MINUTE + 1):
+        sent = make(anon, token, ip="10.9.1.1", planetName=f"Edit {number}")
+        if sent.status_code == 429:
+            break
+    assert sent.status_code == 429
+    assert sent.json()["detail"] == "limit:minute"
+
+
+def test_a_daily_limit_says_so(make_client, neighbors, monkeypatch):
+    monkeypatch.setattr(anonymous_passport, "NEW_PER_DAY", 1)
+    assert make(make_client(), ip="10.9.2.1").status_code == 200
+    refused = make(make_client(), ip="10.9.2.1")
+    assert refused.status_code == 429
+    assert refused.json()["detail"] == "limit:day"
+    assert int(refused.headers["retry-after"]) > 3600
+
+
+def test_the_favorite_is_not_repeated_as_a_best_friend(anon, neighbors):
+    public = make(anon).json()["passport"]["token"]
+    shown = card(anon, public)
+    assert shown["friends"] == []
+    assert shown["favorite"]["id"] == "neighbor.yuzu"
+    with_friend = make(
+        anon, make(anon, ip="10.9.3.1").json()["token"], ip="10.9.3.1", friends=["neighbor.heyu"]
+    )
+    again = card(anon, with_friend.json()["passport"]["token"])
+    assert [friend["id"] for friend in again["friends"]] == ["neighbor.heyu"]

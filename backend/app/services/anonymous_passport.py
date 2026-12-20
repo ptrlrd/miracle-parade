@@ -31,7 +31,9 @@ CLEANUP_TIMEOUT = 5
 ADMIN_LIST_LIMIT = 200
 SAVES_PER_MINUTE = 6
 SAVES_PER_DAY = 40
-NEW_PER_DAY = 3
+APPEARANCE_PER_MINUTE = 30
+APPEARANCE_PER_DAY = 500
+NEW_PER_DAY = 20
 
 
 @dataclass(frozen=True)
@@ -124,6 +126,28 @@ def purge_expired(batch: int | None = None) -> int:
             session.delete(row)
         session.commit()
     return len(rows)
+
+
+def appearance_only(
+    row: AnonymousPassport | None,
+    *,
+    player: dict[str, str],
+    planet_name: str,
+    friends: list[str],
+    look: dict[str, Any] | None,
+) -> bool:
+    return (
+        row is not None
+        and row.expires_at > datetime.now(UTC)
+        and look is None
+        and row.name == (player.get("name") or "").strip()
+        and row.uid == (player.get("uid") or "").strip()
+        and row.server == (player.get("server") or "")
+        and row.star_code == (player.get("starCode") or "").strip()
+        and row.neighbor == (player.get("neighbor") or "").strip()
+        and row.planet_name == planet_name.strip()
+        and list(row.friends) == friends
+    )
 
 
 def exists(session: Session, token_hash: str) -> bool:

@@ -761,15 +761,17 @@ function WideCard({ model, logo, pictures, theme }: CardProps) {
         <div style={col({ width: identityWidth, flexShrink: 0, gap: 12 })}>
           <Field label={model.labels.name} value={model.player} size={name.size} labelSize={15} gold lines={name.lines} c={c} />
           {model.uid ? <Field label={model.labels.uid} value={model.uid} size={34} labelSize={15} spacing={3} nowrap c={c} /> : null}
-          <Field
-            c={c}
-            label={model.labels.starCode}
-            value={model.starCode}
-            size={starCodeSize(model.starCode, identityWidth, 34, 14, 3)}
-            labelSize={15}
-            spacing={3}
-            nowrap
-          />
+          {model.starCode ? (
+            <Field
+              c={c}
+              label={model.labels.starCode}
+              value={model.starCode}
+              size={starCodeSize(model.starCode, identityWidth, 34, 14, 3)}
+              labelSize={15}
+              spacing={3}
+              nowrap
+            />
+          ) : null}
           <Field label={model.labels.issued} value={model.issued} size={28} labelSize={15} last c={c} />
         </div>
         {hasPrices || hasFriends ? <Divider vertical height={bodyHeight - 16} c={c} /> : null}
@@ -829,15 +831,17 @@ function TallCard({ model, logo, pictures, theme }: CardProps) {
         <div style={col({ width: identityWidth, justifyContent: "center", gap: 30, flexGrow: 1 })}>
           <Field label={model.labels.name} value={model.player} size={name.size} labelSize={20} gold lines={name.lines} c={c} />
           {model.uid ? <Field label={model.labels.uid} value={model.uid} size={46} labelSize={20} spacing={4} nowrap c={c} /> : null}
-          <Field
-            c={c}
-            label={model.labels.starCode}
-            value={model.starCode}
-            size={starCodeSize(model.starCode, identityWidth, 46, 18, 4)}
-            labelSize={20}
-            spacing={4}
-            nowrap
-          />
+          {model.starCode ? (
+            <Field
+              c={c}
+              label={model.labels.starCode}
+              value={model.starCode}
+              size={starCodeSize(model.starCode, identityWidth, 46, 18, 4)}
+              labelSize={20}
+              spacing={4}
+              nowrap
+            />
+          ) : null}
           <Field label={model.labels.issued} value={model.issued} size={38} labelSize={20} last c={c} />
         </div>
       </div>
@@ -889,7 +893,9 @@ function MinimalCard({ model, logo, pictures, theme }: CardProps) {
       <div style={row({ gap: 30, height: bodyHeight })}>
         <div style={col({ width: identityWidth, flexShrink: 0, justifyContent: "center", gap: 26 })}>
           {named ? <Field label={model.labels.name} value={model.typedName} size={name.size} labelSize={20} gold lines={name.lines} c={c} /> : null}
-          <Field label={model.labels.starCode} value={model.starCode} size={codeSize} labelSize={20} spacing={3} nowrap c={c} />
+          {model.starCode ? (
+            <Field label={model.labels.starCode} value={model.starCode} size={codeSize} labelSize={20} spacing={3} nowrap c={c} />
+          ) : null}
           <Field label={model.labels.issued} value={model.issued} size={36} labelSize={20} last c={c} />
         </div>
         {hasPrices ? <Divider vertical height={bodyHeight - 16} c={c} /> : null}

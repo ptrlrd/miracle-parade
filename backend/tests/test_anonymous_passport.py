@@ -125,14 +125,19 @@ def test_a_good_star_code_and_friends_are_kept(anon, neighbors):
 
 def test_saves_are_limited_per_address(anon, neighbors):
     token = make(anon, ip="10.0.0.1").json()["token"]
-    codes = [make(anon, token, ip="10.0.0.1").status_code for _ in range(7)]
+    codes = [make(anon, token, ip="10.0.0.1", planetName=f"P{n}").status_code for n in range(7)]
     assert codes[:4] == [200] * 4
     assert 429 in codes[4:]
     assert make(anon, token, ip="10.0.0.2").status_code == 200
 
 
-def test_new_passports_are_limited_per_address(make_client, neighbors):
-    codes = [make(make_client(), ip="10.0.0.9").status_code for _ in range(5)]
+def test_new_passports_are_limited_per_address(make_client, neighbors, monkeypatch):
+    monkeypatch.setattr(anonymous_passport, "SAVES_PER_MINUTE", 1000)
+    monkeypatch.setattr(anonymous_passport, "SAVES_PER_DAY", 1000)
+    codes = [
+        make(make_client(), ip="10.0.0.9").status_code
+        for _ in range(anonymous_passport.NEW_PER_DAY + 2)
+    ]
     assert codes == [200] * anonymous_passport.NEW_PER_DAY + [429, 429]
     assert make(make_client(), ip="10.0.0.10").status_code == 200
 

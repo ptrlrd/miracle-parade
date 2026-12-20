@@ -113,7 +113,7 @@ export function PieceList({
                 type="button"
                 variant="quiet"
                 size="sm"
-                className="min-h-11 flex-none"
+                className="min-h-11 min-w-11 flex-none"
                 aria-label={t("removePiece", { name })}
                 onClick={() => onRemove(ref)}
               >

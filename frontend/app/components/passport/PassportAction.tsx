@@ -25,7 +25,7 @@ export function PassportAction() {
   if (view === "signedOut") {
     return (
       <div className="flex min-h-[4.5rem] flex-col items-start gap-1.5">
-        <a href="#make-passport" className={buttonClasses()}>
+        <a href="#make-passport-form" className={buttonClasses()}>
           {t("make")}
         </a>
         <p className="text-fine text-muted">{t("makeHint")}</p>

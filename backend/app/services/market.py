@@ -841,6 +841,7 @@ def _owner_from(
     friend_keys: list[str],
     photo: str,
     uid: str | None,
+    repeat_favorite: bool = True,
 ) -> PassportOwner:
     keys = friend_keys[: PASSPORT_FRIENDS * 2]
     friends = _neighbor_cards(session, keys)[:PASSPORT_FRIENDS]
@@ -852,7 +853,7 @@ def _owner_from(
         kind="passport",
         photo=photo,
         uid=uid,
-        friends=tuple(friends or chosen),
+        friends=tuple(friends or (chosen if repeat_favorite else [])),
         favorite=portrait,
         **identity,
     )
@@ -896,6 +897,7 @@ def anonymous_owner(session: Session, row: AnonymousPassport) -> PassportOwner:
         friend_keys=list(row.friends),
         photo="",
         uid=row.uid if row.show_uid and row.uid else None,
+        repeat_favorite=False,
     )
 
 

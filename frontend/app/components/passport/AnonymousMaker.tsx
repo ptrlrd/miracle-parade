@@ -40,7 +40,6 @@ import { PLAYER_NAME_MAX } from "@/lib/player-profile";
 import { cardThemeId, type CardThemeId } from "@/lib/share-card/card-themes";
 import { passportCardPath, type MarketCardFormat } from "@/lib/share-card/market";
 import { importOutcome, savedLookFromPreview, starCodeShownServer, type ImportField } from "@/lib/uid-import";
-import { PLANET_NAME_MAX } from "@/app/components/planet/my-planet";
 
 const VisitorCharacter = dynamic(() => import("./VisitorCharacter").then((loaded) => loaded.VisitorCharacter), {
   ssr: false,
@@ -186,7 +185,11 @@ export function AnonymousMaker() {
       setState(result.passport);
       return result.passport;
     } catch (error) {
-      setProblem(error instanceof ApiError && error.status === 429 ? t("errors.limited") : t("errors.failed"));
+      setProblem(
+        error instanceof ApiError && error.status === 429
+          ? t(error.message === "limit:day" ? "errors.limitedDay" : "errors.limited")
+          : t("errors.failed"),
+      );
       return null;
     }
   }
@@ -236,6 +239,7 @@ export function AnonymousMaker() {
   );
   const remaining = state && clock !== null ? daysLeft(state.expiresAt, clock) : null;
   const busy = saving || importing;
+  const portraitShown = state !== null && (state.friends.length > 0 || state.player.neighbor !== "");
 
   if (!ready || !looked) {
     return <div aria-hidden className="min-h-40 rounded-ctl bg-raise" />;
@@ -249,7 +253,12 @@ export function AnonymousMaker() {
         <p className="mt-1 max-w-measure text-fine text-muted">{t("keep", { days: PASSPORT_KEEP_DAYS })}</p>
       </div>
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:gap-10">
-        <form onSubmit={(event) => void submit(event)} noValidate className="flex w-full max-w-[44rem] flex-col gap-3">
+        <form
+          id="make-passport-form"
+          onSubmit={(event) => void submit(event)}
+          noValidate
+          className="flex w-full max-w-[44rem] scroll-mt-24 flex-col gap-3"
+        >
           <div className="grid gap-3 sm:grid-cols-2">
             <div className={`${label} sm:col-span-2`}>
               <label htmlFor={`${id}-uid`}>{t("fields.uid")}</label>
@@ -295,15 +304,24 @@ export function AnonymousMaker() {
               />
               {wrong === "name" && hint(true, t("errors.name"))}
             </label>
-            <label className={label}>
-              {t("fields.planetName")}
-              <TextInput
-                value={draft.planetName}
-                onChange={(event) => change({ planetName: event.target.value })}
-                maxLength={PLANET_NAME_MAX}
-                autoComplete="off"
-              />
-            </label>
+            <NeighborPick
+              label={t("fields.favorite")}
+              hint={t("fields.favoriteHint")}
+              find={t("fields.find")}
+              placeholder={t("fields.placeholder")}
+              refs={draft.neighbor ? [draft.neighbor] : []}
+              max={1}
+              onChange={(next) => change({ neighbor: next[0] ?? "" })}
+            />
+            <NeighborPick
+              label={t("fields.friends")}
+              hint={t("fields.friendsHint")}
+              find={t("fields.find")}
+              placeholder={t("fields.placeholder")}
+              refs={draft.friends}
+              max={FRIENDS_MAX}
+              onChange={(next) => change({ friends: next })}
+            />
             <label className={label}>
               {t("fields.server")}
               <Select
@@ -333,24 +351,6 @@ export function AnonymousMaker() {
               />
               {hint(wrong === "starCode", wrong === "starCode" ? t("errors.starCode") : t("fields.starCodeHint"))}
             </label>
-            <NeighborPick
-              label={t("fields.favorite")}
-              hint={t("fields.favoriteHint")}
-              find={t("fields.find")}
-              placeholder={t("fields.placeholder")}
-              refs={draft.neighbor ? [draft.neighbor] : []}
-              max={1}
-              onChange={(next) => change({ neighbor: next[0] ?? "" })}
-            />
-            <NeighborPick
-              label={t("fields.friends")}
-              hint={t("fields.friendsHint")}
-              find={t("fields.find")}
-              placeholder={t("fields.placeholder")}
-              refs={draft.friends}
-              max={FRIENDS_MAX}
-              onChange={(next) => change({ friends: next })}
-            />
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <Button type="submit" className="min-h-11" disabled={busy}>
@@ -387,6 +387,7 @@ export function AnonymousMaker() {
                 }}
                 uid={{
                   available: state.hasUid,
+                  missing: t("character.uidMissing"),
                   shown: state.showUid,
                   onChange: async (shown) => (await quick({ showUid: shown })) !== null,
                 }}
@@ -397,21 +398,27 @@ export function AnonymousMaker() {
                     ) : (
                       <p className="text-fine text-muted">{t("character.none")}</p>
                     )}
-                    <p className="text-fine text-muted">{t("character.linkNote")}</p>
+                    <p className="text-fine text-muted">{t(portraitShown ? "character.linkNote" : "character.linkNoteBare")}</p>
                     <p className="text-fine text-muted">
                       {t("signIn.pose")} {t("signIn.more")}
                     </p>
                     <a
                       rel="nofollow"
                       href={signInHref("/tools/passport")}
-                      className={buttonClasses({ variant: "secondary", size: "sm" })}
+                      className={`${buttonClasses({ variant: "secondary", size: "sm" })} min-h-11!`}
                     >
                       {t("signIn.button")}
                     </a>
                   </div>
                 }
               />
-              {remaining !== null && <p className="text-fine text-muted">{t("expires", { count: remaining, days: PASSPORT_KEEP_DAYS })}</p>}
+              {remaining !== null && (
+                <p className="text-fine text-muted">
+                  {remaining >= PASSPORT_KEEP_DAYS
+                    ? t("expiresFull", { days: PASSPORT_KEEP_DAYS })
+                    : t("expires", { count: remaining })}
+                </p>
+              )}
               <div className="flex flex-wrap items-center gap-2">
                 {confirmDelete === "asking" ? (
                   <>
