@@ -310,12 +310,10 @@ async function HomePage() {
         className="grid items-center gap-x-[1.875rem] gap-y-6 px-1 pt-5 pb-5 sm:pt-11 sm:pb-[1.875rem] lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]"
       >
         <div className="min-w-0">
-          <h1 id="home-title" className="max-w-[14em] text-hero text-balance text-shadow-hero">
-            {title}
+          <h1 id="home-title" className="px-1 text-small font-extrabold text-muted">
+            {t("homeIntro.heroName")}
           </h1>
-          <p className="mt-3 max-w-[34em] text-base text-muted max-sm:hidden sm:text-lead">
-            {t("home.heroLead")}
-          </p>
+          <h2 className="mt-1.5 max-w-[14em] text-hero text-balance text-shadow-hero">{title}</h2>
           {seasonal.length > 0 && (
             <SeasonStrip
               season={season}
@@ -324,6 +322,24 @@ async function HomePage() {
             />
           )}
           <SearchTrigger variant="hero" className="mt-5 sm:mt-6" />
+          <div className="mt-4 flex max-w-[34em] flex-col gap-2 px-1 text-small text-muted">
+            <p>
+              {t("homeIntro.introGame", {
+                neighbors: neighbors.length,
+                furniture: furniture.length,
+                recipes: recipes.length,
+              })}
+            </p>
+            <p>
+              {t.rich("homeIntro.introSite", {
+                link: (chunks) => (
+                  <Link href="/about" className="link">
+                    {chunks}
+                  </Link>
+                ),
+              })}
+            </p>
+          </div>
           <p className="mt-3 max-w-[34em] px-1 text-small text-muted max-sm:hidden">
             {t("home.trustLine")}{" "}
             <Link href="/about#about-honest" className="link">
@@ -400,7 +416,7 @@ async function HomePage() {
                 className="mb-0"
                 action={<ArrowLink href={bannersHref}>{t("home.bannersMore")}</ArrowLink>}
               />
-              <OngoingBanners banners={banners} limit={DESK_POOLS} row />
+              <OngoingBanners banners={banners} href={bannersHref} limit={DESK_POOLS} row />
             </section>
           )}
         </section>
@@ -556,4 +572,4 @@ async function HomePage() {
   );
 }
 
-export default withMessages(["home", "marketBoard", "profit"], HomePage);
+export default withMessages(["home", "homeIntro", "marketBoard", "profit"], HomePage);

@@ -957,6 +957,19 @@
     "codesAll": "All {count} codes",
     "codesCount": "{count, plural, one {# code} other {# codes}}"
   },
+  "homeIntro": {
+    "heroName": "Miracle Parade, a Petit Planet wiki and database",
+    "introGame": "Petit Planet is a game about looking after your own small planet, with Neighbors to befriend, crops to grow, recipes to cook and furniture to collect. Miracle Parade keeps a page for each one: {neighbors, number} Neighbors, {furniture, number} pieces of furniture and {recipes, number} recipes so far, along with the creatures of the Starsea.",
+    "introSite": "You will also find guides, plus tools such as the market board and the planet passport. Miracle Parade is an unofficial fan site run by a player. <link>About this site</link>",
+    "resetPending": "Your server's daily reset time and countdown. <link>Open the calendar</link>",
+    "birthdayPending": "See which Neighbor has a birthday next. <link>Open the calendar</link>",
+    "bannersPending": "See which limited Starsea Call pools are running. <link>How it works</link>",
+    "todayPending": "See which creatures are out on your planet. <link>Open the catch tool</link>",
+    "marketPending": "Crop prices and shop finds that players posted for your server. <link>Open the market</link>",
+    "birthdayLine": "Next Neighbor birthday",
+    "bannersLine": "Limited Starsea Call pools",
+    "marketLine": "Crop prices and shop finds"
+  },
   "browse": {
     "searchLabel": "Filter by name",
     "clearSearch": "Clear search",
