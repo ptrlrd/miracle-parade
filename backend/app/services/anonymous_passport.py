@@ -5,11 +5,18 @@ from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import httpx
-from sqlalchemy import select
+from sqlalchemy import null, select
 from sqlalchemy.orm import Session
 
 from app import db as database
-from app.models import AnonymousPassport, AnonymousPassportReport, BlueprintCreator, User
+from app.models import (
+    AnonymousPassport,
+    AnonymousPassportReport,
+    BlueprintCreator,
+    MarketListing,
+    MarketReport,
+    User,
+)
 from app.security import new_token
 from app.services import market, players, studio_look, uploads
 from app.services.blueprint_social import (
@@ -210,7 +217,7 @@ def clear_stored_photos(session: Session) -> int:
         except (uploads.UploadsOff, httpx.HTTPError):
             logger.warning("passport photo %s could not be deleted from storage", row.photo)
             continue
-        row.photo, row.recipe = "", None
+        row.photo, row.recipe = "", null()
         session.flush()
         cleared += 1
     return cleared
@@ -236,6 +243,7 @@ def state(session: Session, row: AnonymousPassport) -> dict[str, Any]:
         "hasUid": bool(row.uid),
         "kind": owner.kind,
         "expiresAt": row.expires_at.isoformat(),
+        "hidden": market.anonymous_hidden(session, row),
     }
 
 
@@ -363,6 +371,69 @@ def admin_delete(session: Session, actor: Actor, reference: str) -> None:
     )
 
 
+def _add_report(session: Session, row: AnonymousPassport, key: str, reason: str, note: str) -> None:
+    known = session.scalar(
+        select(AnonymousPassportReport.id).where(
+            AnonymousPassportReport.passport_id == row.id,
+            AnonymousPassportReport.reporter_hash == key,
+        )
+    )
+    if known is None:
+        session.add(
+            AnonymousPassportReport(
+                id=uuid.uuid4(),
+                passport_id=row.id,
+                reason=reason,
+                note=note,
+                reporter_hash=key,
+                created_at=datetime.now(UTC),
+            )
+        )
+
+
+def _mirror_to_listing(
+    session: Session, row: AnonymousPassport, key: str, reason: str, note: str
+) -> None:
+    listing = session.scalar(
+        select(MarketListing).where(
+            MarketListing.token_hash == row.token_hash,
+            MarketListing.expires_at > datetime.now(UTC),
+        )
+    )
+    if listing is None:
+        return
+    known = session.scalar(
+        select(MarketReport.id).where(
+            MarketReport.listing_id == listing.id, MarketReport.reporter_hash == key
+        )
+    )
+    if known is None:
+        session.add(
+            MarketReport(
+                id=uuid.uuid4(),
+                listing_id=listing.id,
+                reason=reason,
+                note=note,
+                reporter_hash=key,
+                source="site",
+                created_at=datetime.now(UTC),
+            )
+        )
+
+
+def report_with_listing(
+    session: Session, listing_id: uuid.UUID, *, reporter: str, reason: str, note: str
+) -> None:
+    listing = session.get(MarketListing, listing_id)
+    if listing is None or listing.token_hash is None:
+        return
+    row = find(session, listing.token_hash)
+    if row is None or row.expires_at <= datetime.now(UTC):
+        return
+    _add_report(session, row, market.reporter_hash(reporter), reason, note)
+    session.flush()
+
+
 def report(
     session: Session, token: str, *, reporter: str, reason: str, note: str
 ) -> dict[str, Any]:
@@ -381,16 +452,8 @@ def report(
     )
     if known is not None:
         raise Conflict("You already reported this passport.")
-    session.add(
-        AnonymousPassportReport(
-            id=uuid.uuid4(),
-            passport_id=row.id,
-            reason=reason,
-            note=cleaned,
-            reporter_hash=key,
-            created_at=datetime.now(UTC),
-        )
-    )
+    _add_report(session, row, key, reason, cleaned)
+    _mirror_to_listing(session, row, key, reason, cleaned)
     session.flush()
     count = market.anonymous_report_count(session, row.id)
     return {

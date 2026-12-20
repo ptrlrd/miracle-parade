@@ -791,6 +791,10 @@ def report(
         note=body.note,
         source="bot" if by_bot else "site",
     )
+    if not by_bot:
+        anonymous_passport.report_with_listing(
+            db, listing_id, reporter=reporter, reason=body.reason, note=summary["note"]
+        )
     tasks.add_task(
         notify.send_market, notify.market_report_message(summary, get_settings().frontend_url)
     )

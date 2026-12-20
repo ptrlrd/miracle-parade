@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { MarketReportsPanel } from "@/app/components/tools/MarketReport";
+import { VisitorPassportsPanel } from "./VisitorPassportsPanel";
 import { Segmented } from "@/app/components/ui/Segmented";
 import { Button, Select } from "@/app/components/ui";
 import type { Locale } from "@/i18n/locales";
@@ -473,6 +474,8 @@ export function MarketAdminPanel() {
       </div>
 
       <MarketReportsPanel stamp={attempt} onChanged={() => setAttempt((value) => value + 1)} />
+
+      <VisitorPassportsPanel />
 
       <div className="grid gap-2 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)] md:items-end">
         <Segmented

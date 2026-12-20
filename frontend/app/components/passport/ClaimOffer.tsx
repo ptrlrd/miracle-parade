@@ -8,14 +8,9 @@ import { Notice } from "@/app/components/contribute/shared";
 import { readMarketToken } from "@/app/components/tools/market-store";
 import { Button } from "@/app/components/ui";
 import { readCharacter } from "@/app/components/character/character-store";
-import type { Look } from "@/lib/character";
-import { applyClaim } from "./apply-claim";
+import { applyClaim, replacesOutfit } from "./apply-claim";
 import { ApiError, editorApi, type AnonymousPassportState } from "@/lib/editor-api";
 import { announcePhotoChange } from "@/lib/passport-photo";
-
-function hasPieces(look: Look | null): boolean {
-  return look !== null && Object.keys(look.pieces).length > 0;
-}
 
 type Phase = "ready" | "moving" | "conflict" | "done" | "failed" | "later";
 
@@ -62,12 +57,13 @@ export function ClaimOffer() {
     );
   }
   if (!found || phase === "later") return null;
+  const outfitAtStake = replacesOutfit(found.look, readCharacter());
 
   return (
     <section aria-label={t("title")} className="flex max-w-[34rem] flex-col gap-2 rounded-ctl bg-note p-3.5">
       <p className="text-small font-bold">
         {phase === "conflict"
-          ? t("conflict")
+          ? t(outfitAtStake ? "conflictOutfit" : "conflict")
           : found.player.name
             ? t("body", { name: found.player.name })
             : t("bodyPlain")}

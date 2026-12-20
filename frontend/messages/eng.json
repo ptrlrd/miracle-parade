@@ -155,6 +155,19 @@
       "goodsAverage": "average {average} {coin}",
       "goodsUsual": "usual {usual} {coin}",
       "goodsNoPrice": "no posted price",
+      "passports": {
+        "title": "Visitor passports",
+        "empty": "No visitor passports right now.",
+        "hidden": "Hidden",
+        "cols": {
+          "name": "Name",
+          "starCode": "Star Code",
+          "server": "Server",
+          "created": "Created",
+          "saved": "Last saved",
+          "reports": "Reports"
+        }
+      },
       "showData": "Show data",
       "cols": {
         "window": "Window (server time)",
@@ -4726,10 +4739,11 @@
   "passportMaker": {
     "title": "Make your passport",
     "lead": "No account needed. Add your details, or import them from your UID, and your passport is ready to copy, download and share.",
+    "hidden": "Your passport is hidden while we review reports about it. Nobody can see it until a moderator has looked at it.",
     "keep": "It is saved under a private key kept in this browser and deleted {days} days after you last save it. Sign in with Discord any time to keep it on your account.",
     "fields": {
       "uid": "UID",
-      "uidHint": "Optional. Import fills in your name, server, planet, best friends and your character.",
+      "uidHint": "Optional. Import fills in your name, server, best friends and your outfit.",
       "name": "In-game name",
       "planetName": "Planet name",
       "server": "Server",

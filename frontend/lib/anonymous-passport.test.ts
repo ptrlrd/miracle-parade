@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   DEFAULT_PORTRAIT_RECIPE,
   EMPTY_DRAFT,
+  PASSPORT_IMPORT_FIELDS,
   bodyFromState,
   checkDraft,
   daysLeft,
@@ -124,5 +125,12 @@ describe("daysLeft", () => {
     expect(daysLeft(STATE.expiresAt, end - 5 * 86_400_000)).toBe(5);
     expect(daysLeft(STATE.expiresAt, end + 1000)).toBe(0);
     expect(daysLeft("nope", end)).toBe(0);
+  });
+});
+
+describe("visitor import fields", () => {
+  it("lists only what the visitor form shows", () => {
+    expect(PASSPORT_IMPORT_FIELDS).not.toContain("planet");
+    expect(PASSPORT_IMPORT_FIELDS).toEqual(["name", "server", "neighbors"]);
   });
 });

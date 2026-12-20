@@ -4,12 +4,14 @@ import { DEFAULT_BACKGROUND } from "@/lib/passport-backgrounds";
 import { RECIPE_VERSION, type PhotoRecipe } from "@/lib/passport-recipe";
 import { PLAYER_NAME_MAX, checkPlayerDraft, type PlayerField } from "@/lib/player-profile";
 import { PLANET_NAME_LIMIT, friendsFromPreview, planetFromPreview, playerFromPreview } from "@/lib/uid-import";
-import type { UidPreview } from "@/lib/uid-import";
+import type { ImportField, UidPreview } from "@/lib/uid-import";
 import { cardThemeId, type CardThemeId } from "@/lib/share-card/card-themes";
 import { tidyText } from "@/lib/friend-card";
 import { NEIGHBORS_MAX } from "@/lib/profile-details";
 
 export const PASSPORT_KEEP_DAYS = 30;
+
+export const PASSPORT_IMPORT_FIELDS: readonly ImportField[] = ["name", "server", "neighbors"];
 
 const DEGREE = Math.PI / 180;
 

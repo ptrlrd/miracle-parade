@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactElement, ReactNode } from "react";
 import { ImageResponse } from "next/og";
+import { withinDeadline } from "./symbols";
 import { GLYPH_FAMILIES, HEADING_FONT, TEXT_FONT, type CardFont } from "./fonts";
 import { MAX_CARD_FRIENDS, type MarketCardFormat, type MarketCardModel } from "./market";
 import { DOUGH_CARD_ICON } from "./hosts";
@@ -949,5 +950,5 @@ export async function renderMarketCard(
     <MarketCardLayout model={model} format={format} logo={logo} pictures={pictures} theme={theme} />,
     { ...MARKET_CARD_SIZE[model.kind === "minimal" ? "wide" : format], ...(fonts.length > 0 ? { fonts } : {}) },
   );
-  return response.arrayBuffer();
+  return withinDeadline(response.arrayBuffer());
 }

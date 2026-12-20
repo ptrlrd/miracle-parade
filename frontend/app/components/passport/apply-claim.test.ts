@@ -40,3 +40,14 @@ describe("claiming a passport", () => {
     expect("character" in planetPayload()).toBe(false);
   });
 });
+
+describe("the replace prompt", () => {
+  it("mentions the outfit only when both sides have one", async () => {
+    const { replacesOutfit } = await import("./apply-claim");
+    const worn = { pieces: { top: 1 } };
+    expect(replacesOutfit(worn, worn)).toBe(true);
+    expect(replacesOutfit(worn, null)).toBe(false);
+    expect(replacesOutfit(null, worn)).toBe(false);
+    expect(replacesOutfit({ pieces: {} }, worn)).toBe(false);
+  });
+});

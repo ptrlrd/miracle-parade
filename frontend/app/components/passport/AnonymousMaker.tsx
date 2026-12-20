@@ -22,6 +22,7 @@ import {
   daysLeft,
   draftFromPreview,
   draftFromState,
+  PASSPORT_IMPORT_FIELDS,
   PASSPORT_KEEP_DAYS,
   withLook,
   type PassportDraft,
@@ -159,7 +160,7 @@ export function AnonymousMaker() {
       setWrong(null);
       setSaved(false);
       setProblem("");
-      const uses: ImportField[] = ["name", "server", "planet", "neighbors"];
+      const uses: ImportField[] = [...PASSPORT_IMPORT_FIELDS];
       if (made) uses.push("look");
       const lookLeft = unread ? 0 : made ? made.left : preview.look.pieces.length + preview.dropped.pieces;
       return importOutcome(preview, uses, {
@@ -251,6 +252,11 @@ export function AnonymousMaker() {
         <h2 id={`${id}-title`}>{t("title")}</h2>
         <p className="mt-1 max-w-measure text-small text-muted">{t("lead")}</p>
         <p className="mt-1 max-w-measure text-fine text-muted">{t("keep", { days: PASSPORT_KEEP_DAYS })}</p>
+        {state?.hidden && (
+          <Notice tone="error" className="mt-2 max-w-measure">
+            {t("hidden")}
+          </Notice>
+        )}
       </div>
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:gap-10">
         <form

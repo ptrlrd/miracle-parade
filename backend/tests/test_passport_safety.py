@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 from fastapi import HTTPException
 from PIL import Image
-from sqlalchemy import func, select
+from sqlalchemy import func, select, text
 
 from app.deps import RateLimiter
 from app.models import AnonymousPassport, AnonymousPassportReport, User
@@ -22,8 +22,8 @@ from tests.test_anonymous_passport import (  # noqa: F401
     make,
     passport_card,
 )
-from tests.test_market import BASE, TOKEN  # noqa: F401
-from tests.test_market_passport import neighbors  # noqa: F401
+from tests.test_market import BASE, TOKEN, open_market, post, stocked  # noqa: F401
+from tests.test_market_passport import CROPS, neighbors  # noqa: F401
 from tests.test_passport_photo import portrait, storage, upload  # noqa: F401
 from tests.test_uid_import import (  # noqa: F401
     Upstream,
@@ -75,12 +75,14 @@ def test_the_cleanup_deletes_stored_pictures_and_is_idempotent(anon, db, neighbo
     make(anon)
     row = db.scalars(select(AnonymousPassport)).one()
     row.photo = "anon-passport/legacy/abc"
+    row.recipe = {"v": 1}
     db.commit()
     assert anonymous_passport.clear_stored_photos(db) == 1
     db.commit()
     assert [request.method for request in storage] == ["DELETE"]
     assert storage[0].url.path.endswith("/anon-passport/legacy/abc.jpg")
     assert db.scalars(select(AnonymousPassport)).one().photo == ""
+    assert db.scalar(text("select recipe is null from anonymous_passports")) is True
     assert anonymous_passport.clear_stored_photos(db) == 0
     assert len(storage) == 1
 
@@ -213,6 +215,44 @@ def test_three_reports_hide_a_visitor_passport(make_client, anon, login, db, nei
     assert passport_card(anon, public).status_code == 404
     entry = login("admin").get(ADMIN).json()["passports"][0]
     assert entry["reports"] == 3 and entry["hidden"] is True
+
+
+def listing_of(anon, db):
+    open_market(db)
+    token = make(anon).json()["token"]
+    saved = post(anon, token=token, crops=CROPS)
+    assert saved.status_code == 200, saved.text
+    return token, saved.json()["listing"]["id"]
+
+
+def test_reporting_a_passport_reports_its_listing_too(make_client, anon, db, stocked, neighbors):
+    token, listing_id = listing_of(anon, db)
+    public = public_of(anon, token)
+    for number in range(market.REPORTS_TO_HIDE):
+        assert report(make_client(), public, ip=f"10.8.0.{number}").status_code == 200
+    assert anon.get(f"{BASE}/listings/{listing_id}/card").status_code == 404
+    assert passport_card(anon, public).status_code == 404
+    shown = keep(anon, token).json()["passport"]
+    assert shown["hidden"] is True
+
+
+def test_reporting_a_listing_reports_its_passport_too(make_client, anon, db, stocked, neighbors):
+    token, listing_id = listing_of(anon, db)
+    public = public_of(anon, token)
+    for number in range(market.REPORTS_TO_HIDE):
+        sent = make_client().post(
+            f"{BASE}/listings/{listing_id}/report",
+            json={"reason": "offensive_name"},
+            headers={"X-Real-IP": f"10.9.0.{number}"},
+        )
+        assert sent.status_code == 200, sent.text
+    assert passport_card(anon, public).status_code == 404
+    assert keep(anon, token).json()["passport"]["hidden"] is True
+
+
+def test_a_passport_that_is_not_reported_is_not_hidden(anon, neighbors):
+    token = make(anon).json()["token"]
+    assert keep(anon, token).json()["passport"]["hidden"] is False
 
 
 def test_a_reporter_counts_once_and_is_limited(make_client, anon, db, neighbors):
