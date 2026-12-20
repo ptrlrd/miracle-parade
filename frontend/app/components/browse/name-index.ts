@@ -9,6 +9,12 @@ export function unlistedItems<T extends Pick<BrowseCard, "href">>(
   return items.filter((item) => !shown.has(item.href));
 }
 
+export function shownItems<T extends Pick<BrowseCard, "href">>(
+  listing: { cards: readonly Pick<BrowseCard, "href">[]; everything: readonly T[] | null },
+): readonly Pick<BrowseCard, "href">[] {
+  return listing.everything ?? listing.cards;
+}
+
 const ESCAPES: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 
 export function escapeHtml(text: string): string {

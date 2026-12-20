@@ -10,7 +10,7 @@ import { sectionTitleKey, type RouteSegment } from "@/lib/entity-links";
 import { PageMessages } from "@/app/components/shell/PageMessages";
 import { BrowseDirectory } from "./BrowseDirectory";
 import { NameIndex } from "./NameIndex";
-import { unlistedItems } from "./name-index";
+import { shownItems, unlistedItems } from "./name-index";
 
 type DescriptionKey = "browse.metaDescriptions.gallery" | `browse.directories.${RouteSegment}.intro`;
 
@@ -41,6 +41,7 @@ export async function BrowsePage({ segment, showcase, showcaseOnly = false }: Br
   const data = await loadBrowseData(segment, locale);
   const url = absoluteUrl(localePath(`/${segment}`, locale));
   const listing = firstListing(data, HTML_LANG[locale]);
+  const shown = shownItems(listing);
   const unlisted = showcaseOnly ? [] : unlistedItems(data.items, listing).map(({ href, name }) => ({ href, name }));
   const listed = {
     "@context": "https://schema.org",
@@ -53,8 +54,8 @@ export async function BrowsePage({ segment, showcase, showcaseOnly = false }: Br
     about: { "@type": "VideoGame", name: GAME_NAME, publisher: "HoYoverse" },
     mainEntity: {
       "@type": "ItemList",
-      numberOfItems: data.items.length,
-      itemListElement: data.items.map((item, index) => ({
+      numberOfItems: shown.length,
+      itemListElement: shown.map((item, index) => ({
         "@type": "ListItem",
         position: index + 1,
         url: absoluteUrl(localePath(item.href, locale)),

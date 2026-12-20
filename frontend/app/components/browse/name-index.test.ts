@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { escapeHtml, nameIndexHtml, unlistedItems } from "./name-index";
+import { escapeHtml, nameIndexHtml, shownItems, unlistedItems } from "./name-index";
 
 const item = (href: string) => ({ href });
 
@@ -27,5 +27,17 @@ describe("nameIndexHtml", () => {
     expect(nameIndexHtml([{ href: "/recipes/a-b", name: "A & B" }], "/fra")).toBe(
       '<a href="/fra/recipes/a-b">A &amp; B</a>',
     );
+  });
+});
+
+describe("shownItems", () => {
+  it("is the first cards when the list is longer than a screenful", () => {
+    const cards = [item("/a"), item("/b")];
+    expect(shownItems({ cards, everything: null })).toEqual(cards);
+  });
+
+  it("is the whole list when it all fits", () => {
+    const everything = [item("/a"), item("/b")];
+    expect(shownItems({ cards: [], everything })).toEqual(everything);
   });
 });
