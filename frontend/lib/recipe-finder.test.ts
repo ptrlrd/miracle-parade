@@ -5,6 +5,7 @@ import {
   MAX_HELD_QTY,
   buildRecipeFinder,
   chefLevels,
+  echoQuery,
   dishFacts,
   findRecipes,
   inMode,
@@ -576,5 +577,31 @@ describe("picker sections", () => {
       ["other", ["c"]],
     ]);
     expect(sectionIngredients([])).toEqual([]);
+  });
+});
+
+describe("inherited category names", () => {
+  it("never maps an inherited object member to a section", () => {
+    for (const category of ["constructor", "toString", "__proto__", "hasOwnProperty"]) {
+      expect(ingredientSection({ category })).toBe("other");
+    }
+  });
+});
+
+describe("echoQuery", () => {
+  it("trims and keeps short text", () => {
+    expect(echoQuery("  rice ")).toBe("rice");
+  });
+
+  it("cuts on a code point boundary", () => {
+    const long = "\u{1F41F}".repeat(50);
+    const echoed = echoQuery(long);
+    expect(echoed).toBe("\u{1F41F}".repeat(40) + "\u2026");
+    expect(echoed.includes("\uFFFD")).toBe(false);
+    expect(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])/.test(echoed)).toBe(false);
+  });
+
+  it("leaves text of exactly the limit alone", () => {
+    expect(echoQuery("a".repeat(40))).toBe("a".repeat(40));
   });
 });

@@ -3970,6 +3970,7 @@
     "dishes": "{count, plural, one {# dish} other {# dishes}}",
     "reach": "To reach it: {requirement}",
     "ingredients": "Ingredients",
+    "needTimes": "{name} ×{count}",
     "share": "Share this level",
     "shareTitle": "Share {level}",
     "shareAlt": "Picture of every dish at {level}",

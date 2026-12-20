@@ -3199,6 +3199,7 @@
     "dishes": "{count, plural, other {# เมนู}}",
     "reach": "เงื่อนไข: {requirement}",
     "ingredients": "วัตถุดิบ",
+    "needTimes": "{name} ×{count}",
     "share": "แชร์เลเวลนี้",
     "shareTitle": "แชร์{level}",
     "shareAlt": "รูปอาหารทุกเมนูของ{level}",

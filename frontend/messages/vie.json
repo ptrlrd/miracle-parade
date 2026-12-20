@@ -3199,6 +3199,7 @@
     "dishes": "{count, plural, other {# món}}",
     "reach": "Cách đạt: {requirement}",
     "ingredients": "Nguyên liệu",
+    "needTimes": "{name} ×{count}",
     "share": "Chia sẻ cấp này",
     "shareTitle": "Chia sẻ {level}",
     "shareAlt": "Hình tất cả món ở {level}",

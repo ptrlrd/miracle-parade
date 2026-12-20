@@ -3199,6 +3199,7 @@
     "dishes": "{count, plural, one {# блюдо} few {# блюда} many {# блюд} other {# блюда}}",
     "reach": "Как достичь: {requirement}",
     "ingredients": "Ингредиенты",
+    "needTimes": "{name} ×{count}",
     "share": "Поделиться уровнем",
     "shareTitle": "Поделиться: {level}",
     "shareAlt": "Картинка со всеми блюдами: {level}",

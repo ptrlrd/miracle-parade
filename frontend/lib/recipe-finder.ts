@@ -67,8 +67,19 @@ const SECTION_BY_GROUP: [string, IngredientSection][] = [
   [`${CLASS_KEY}meat`, "meat"],
 ];
 
+const ECHO_LIMIT = 40;
+
+export function echoQuery(query: string): string {
+  const text = query.trim();
+  const points = Array.from(text);
+  return points.length > ECHO_LIMIT ? `${points.slice(0, ECHO_LIMIT).join("")}\u2026` : text;
+}
+
 export function ingredientSection(item: Pick<FinderIngredient, "category" | "groups">): IngredientSection {
-  const byCategory = item.category ? SECTION_BY_CATEGORY[item.category] : undefined;
+  const byCategory =
+    item.category && Object.hasOwn(SECTION_BY_CATEGORY, item.category)
+      ? SECTION_BY_CATEGORY[item.category]
+      : undefined;
   if (byCategory) return byCategory;
   const groups = item.groups ?? [];
   return SECTION_BY_GROUP.find(([group]) => groups.includes(group))?.[1] ?? "other";

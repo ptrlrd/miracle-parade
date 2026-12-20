@@ -3199,6 +3199,7 @@
     "dishes": "{count, plural, other {# hidangan}}",
     "reach": "Cara mencapainya: {requirement}",
     "ingredients": "Bahan",
+    "needTimes": "{name} ×{count}",
     "share": "Bagikan level ini",
     "shareTitle": "Bagikan {level}",
     "shareAlt": "Gambar semua hidangan di {level}",

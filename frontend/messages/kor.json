@@ -3199,6 +3199,7 @@
     "dishes": "{count, plural, other {요리 #개}}",
     "reach": "달성 조건: {requirement}",
     "ingredients": "재료",
+    "needTimes": "{name} ×{count}",
     "share": "이 레벨 공유",
     "shareTitle": "{level} 공유",
     "shareAlt": "{level}의 모든 요리 이미지",

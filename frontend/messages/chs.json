@@ -3199,6 +3199,7 @@
     "dishes": "{count, plural, other {#道料理}}",
     "reach": "升级条件：{requirement}",
     "ingredients": "食材",
+    "needTimes": "{name} ×{count}",
     "share": "分享这个等级",
     "shareTitle": "分享{level}",
     "shareAlt": "{level}全部料理的图片",

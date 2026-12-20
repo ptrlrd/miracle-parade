@@ -3199,6 +3199,7 @@
     "dishes": "{count, plural, one {# prato} other {# pratos}}",
     "reach": "Como alcançar: {requirement}",
     "ingredients": "Ingredientes",
+    "needTimes": "{name} ×{count}",
     "share": "Compartilhar este nível",
     "shareTitle": "Compartilhar: {level}",
     "shareAlt": "Imagem de todos os pratos: {level}",

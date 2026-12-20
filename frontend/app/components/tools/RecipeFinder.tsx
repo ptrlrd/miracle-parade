@@ -24,6 +24,7 @@ import {
   RECIPE_MODES,
   RECIPE_SORTS,
   chefLevels,
+  echoQuery,
   findRecipes,
   inMode,
   sectionIngredients,
@@ -37,13 +38,6 @@ import {
   type RecipeNeed,
   type RecipeSort,
 } from "@/lib/recipe-finder";
-
-const ECHO_LIMIT = 40;
-
-function echoQuery(query: string): string {
-  const text = query.trim();
-  return text.length > ECHO_LIMIT ? `${text.slice(0, ECHO_LIMIT)}\u2026` : text;
-}
 
 const SECTION_PAGE = 12;
 const GROUP_PAGE = 12;

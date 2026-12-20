@@ -3433,6 +3433,7 @@
     "dishes": "{count, plural, other {#品}}",
     "reach": "到達条件：{requirement}",
     "ingredients": "材料",
+    "needTimes": "{name} ×{count}",
     "share": "このレベルを共有",
     "shareTitle": "{level}を共有",
     "shareAlt": "{level}の全料理の画像",
