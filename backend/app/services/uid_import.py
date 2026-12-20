@@ -159,7 +159,8 @@ def reduce(raw: Any) -> dict[str, Any]:
         "name": _text(info.get("nickname")),
         "planet": _text(info.get("main_land_name")),
         "neighbors": list(dict.fromkeys(neighbors)),
-        "pieces": list(dict.fromkeys([*limbs, *styles])),
+        "pieces": list(dict.fromkeys([*(limb for limb in limbs if limb not in styles), *styles])),
+        "styleOnly": [number for number in dict.fromkeys(styles) if number not in limbs],
         "cropsOpen": info.get("is_crop_market_open") is True,
         "crops": crops,
         "stall": stall,
@@ -347,6 +348,7 @@ def preview(
     pieces = reduced["pieces"]
     shown = _public_keys(session, [f"clothing.{number}" for number in pieces])
     worn = [number for number in pieces if f"clothing.{number}" in shown]
+    unnamed = [number for number in reduced["styleOnly"] if f"clothing.{number}" not in shown]
     friends = _public_keys(session, [f"neighbor.{number}" for number in reduced["neighbors"]])
     neighbors = [
         f"neighbor.{number}" for number in reduced["neighbors"] if f"neighbor.{number}" in friends
@@ -362,7 +364,7 @@ def preview(
         "look": {"pieces": worn},
         "market": {"open": reduced["cropsOpen"], "crops": crops, "shop": shop},
         "dropped": {
-            "pieces": len(pieces) - len(worn),
+            "pieces": len(pieces) - len(worn) - len(unnamed),
             "neighbors": len(reduced["neighbors"]) - len(neighbors),
             "crops": crops_dropped,
             "shop": shop_dropped,

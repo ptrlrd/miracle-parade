@@ -203,12 +203,17 @@ export function lookFromPreview(
   const shown = Object.values(knownPicks(manifest, look.pieces)).filter(
     (id) => !manifest.slots.find((slot) => slot.id === manifest.pieces[String(id)]?.slot)?.bodyLook,
   );
-  const kept = Object.keys(knownPicks(manifest, pieces)).length;
+  const kept = new Set(Object.values(knownPicks(manifest, pieces)));
+  const clashed = [...new Set(known)].filter(
+    (id) =>
+      !kept.has(id) &&
+      !manifest.slots.find((slot) => slot.id === manifest.pieces[String(id)]?.slot)?.bodyLook,
+  );
   return {
     look,
     worn: shown.length,
     left: preview.look.pieces.length - known.length + preview.dropped.pieces,
-    overlap: known.length - kept,
+    overlap: clashed.length,
   };
 }
 

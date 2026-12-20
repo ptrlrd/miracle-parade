@@ -226,7 +226,12 @@ def look_from_ids(
         for id_ in known_picks(manifest, look["pieces"]).values()
         if not manifest.body_look(manifest.pieces[id_].slot)
     ]
-    kept = len(known_picks(manifest, picks))
+    kept = set(known_picks(manifest, picks).values())
+    clashed = [
+        id_
+        for id_ in dict.fromkeys(known)
+        if id_ not in kept and not manifest.body_look(manifest.pieces[id_].slot)
+    ]
     current = current or {}
     for key in LOOK_COLORS:
         if isinstance(current.get(key), str) and current[key]:
@@ -236,7 +241,7 @@ def look_from_ids(
         "look": look,
         "worn": len(shown),
         "left": len(ids) - len(known) + dropped,
-        "overlap": len(known) - kept,
+        "overlap": len(clashed),
         "replaced": bool(before) and before != look["pieces"],
     }
 
