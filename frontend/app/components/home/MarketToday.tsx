@@ -96,7 +96,7 @@ export default function MarketToday({ market }: { market: MarketState }) {
     <>
       <p className="sr-only">{hs("marketLead")}</p>
       <ServerPicker className="mt-1 flex items-center" />
-      <div aria-live="polite" aria-busy={status === "loading"} className="mt-2.5">
+      <div aria-live="polite" aria-busy={status === "loading"} className="mt-2.5 min-h-[10.25rem]">
         {status === "loading" ? (
           <p className="text-fine text-muted">
             {hi.rich("marketPending", {

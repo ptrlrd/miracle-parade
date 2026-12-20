@@ -307,9 +307,9 @@ async function HomePage() {
     <div className="container-page">
       <section
         aria-labelledby="home-title"
-        className="grid items-center gap-x-[1.875rem] gap-y-6 px-1 pt-5 pb-5 sm:pt-11 sm:pb-[1.875rem] lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]"
+        className="grid items-center gap-x-[1.875rem] gap-y-4 px-1 pt-5 pb-5 sm:pt-11 sm:pb-[1.875rem] lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]"
       >
-        <div className="min-w-0">
+        <div className="min-w-0 lg:col-start-1 lg:row-start-1">
           <h1 id="home-title" className="px-1 text-small font-extrabold text-muted">
             {t("homeIntro.heroName")}
           </h1>
@@ -322,7 +322,24 @@ async function HomePage() {
             />
           )}
           <SearchTrigger variant="hero" className="mt-5 sm:mt-6" />
-          <div className="mt-4 flex max-w-[34em] flex-col gap-2 px-1 text-small text-muted">
+        </div>
+        <section aria-labelledby="home-today-list" className={cn(homeCard, "-mx-1 gap-0 lg:hidden")}>
+          <LeafHeading
+            id="home-today-list"
+            title={t("home.labelToday")}
+            tone="action"
+            className="mb-1"
+          />
+          <ul className="flex flex-col divide-y-2 divide-dashed divide-line">
+            <ResetLine />
+            <BirthdayLine neighbors={birthdayNeighbors} />
+            {banners.length > 0 && <BannerLine banners={banners} href={bannersHref} />}
+            {codes.length > 0 && <CodesLine codes={codes} href={codesHref} />}
+            <MarketLine />
+          </ul>
+        </section>
+        <div className="flex min-w-0 flex-col gap-3 px-1 text-small text-muted lg:col-start-1 lg:row-start-2 lg:mt-4 lg:max-w-[34em]">
+          <div className="flex flex-col gap-2">
             <p>
               {t("homeIntro.introGame", {
                 neighbors: neighbors.length,
@@ -340,35 +357,19 @@ async function HomePage() {
               })}
             </p>
           </div>
-          <p className="mt-3 max-w-[34em] px-1 text-small text-muted max-sm:hidden">
+          <p className="max-sm:hidden">
             {t("home.trustLine")}{" "}
             <Link href="/about#about-honest" className="link">
               {t("home.trustLink")}
             </Link>
           </p>
         </div>
-        <div className="min-w-0 max-lg:hidden">
+        <div className="min-w-0 max-lg:hidden lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <TodayCard {...todayCardData(entries)} />
         </div>
       </section>
 
       <div className="flex flex-col gap-6 pb-8 lg:gap-7">
-        <section aria-labelledby="home-today-list" className={cn(homeCard, "gap-0 lg:hidden")}>
-          <LeafHeading
-            id="home-today-list"
-            title={t("home.labelToday")}
-            tone="action"
-            className="mb-1"
-          />
-          <ul className="flex flex-col divide-y-2 divide-dashed divide-line">
-            <ResetLine />
-            <BirthdayLine neighbors={birthdayNeighbors} />
-            {banners.length > 0 && <BannerLine banners={banners} href={bannersHref} />}
-            {codes.length > 0 && <CodesLine codes={codes} href={codesHref} />}
-            <MarketLine />
-          </ul>
-        </section>
-
         <section aria-label={t("home.labelToday")} className="grid grid-cols-3 gap-5 max-lg:hidden">
           <section aria-labelledby="home-reset" className={homeCard}>
             <LeafHeading id="home-reset" title={t("home.resetTitle")} tone="action" className="mb-0" />
