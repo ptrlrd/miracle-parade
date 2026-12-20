@@ -111,11 +111,13 @@ export function EntityTile({
   config,
   handlers,
   labels = new Set(),
+  eager = false,
 }: {
   item: BrowseCard;
   config: BrowseConfig;
   handlers: PreviewHandlers;
   labels?: ReadonlySet<string>;
+  eager?: boolean;
 }) {
   const bs = useTranslations("browse");
   const { label, rest } = splitName(item.name, labels);
@@ -123,6 +125,8 @@ export function EntityTile({
   const icon = (
     <IconTile
       entity={item.art}
+      label={item.name}
+      eager={eager}
       size="fill"
       round={false}
       className="aspect-[16/11]! [&>svg]:size-auto! [&>svg]:h-[82%]!"
@@ -166,13 +170,21 @@ export function EntityTile({
   );
 }
 
+const FIRST_ROW = 6;
+
 export function BrowseGrid({ items, config, handlersFor }: ResultsProps) {
   const labels = useMemo(() => commonLabels(items), [items]);
   return (
     <ul className="tile-grid">
-      {items.map((item) => (
+      {items.map((item, index) => (
         <li key={item.id} data-preview-anchor className="min-w-0">
-          <EntityTile item={item} config={config} handlers={handlersFor(item)} labels={labels} />
+          <EntityTile
+            item={item}
+            config={config}
+            handlers={handlersFor(item)}
+            labels={labels}
+            eager={index < FIRST_ROW}
+          />
         </li>
       ))}
     </ul>
