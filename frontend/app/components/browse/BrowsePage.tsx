@@ -9,6 +9,8 @@ import { loadBrowseData } from "@/lib/browse-load";
 import { sectionTitleKey, type RouteSegment } from "@/lib/entity-links";
 import { PageMessages } from "@/app/components/shell/PageMessages";
 import { BrowseDirectory } from "./BrowseDirectory";
+import { NameIndex } from "./NameIndex";
+import { unlistedItems } from "./name-index";
 
 type DescriptionKey = "browse.metaDescriptions.gallery" | `browse.directories.${RouteSegment}.intro`;
 
@@ -28,8 +30,6 @@ export async function browseMetadata(segment: RouteSegment): Promise<Metadata> {
   });
 }
 
-const LISTED = 100;
-
 export interface BrowsePageProps {
   segment: RouteSegment;
   showcase?: ReactNode;
@@ -40,6 +40,8 @@ export async function BrowsePage({ segment, showcase, showcaseOnly = false }: Br
   const [t, locale] = await Promise.all([getTranslations(), getLocale() as Promise<Locale>]);
   const data = await loadBrowseData(segment, locale);
   const url = absoluteUrl(localePath(`/${segment}`, locale));
+  const listing = firstListing(data, HTML_LANG[locale]);
+  const unlisted = showcaseOnly ? [] : unlistedItems(data.items, listing);
   const listed = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -52,7 +54,7 @@ export async function BrowsePage({ segment, showcase, showcaseOnly = false }: Br
     mainEntity: {
       "@type": "ItemList",
       numberOfItems: data.items.length,
-      itemListElement: data.items.slice(0, LISTED).map((item, index) => ({
+      itemListElement: data.items.map((item, index) => ({
         "@type": "ListItem",
         position: index + 1,
         name: item.name,
@@ -64,13 +66,14 @@ export async function BrowsePage({ segment, showcase, showcaseOnly = false }: Br
     <PageMessages names={["browse", "recipeFinder"]}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(listed) }} />
       <BrowseDirectory
-        listing={firstListing(data, HTML_LANG[locale])}
+        listing={listing}
         indexUrl={`/browse-index/${segment}.${locale}.json`}
         title={t(sectionTitleKey(segment))}
         intro={t(`browse.directories.${segment}.intro`)}
         showcase={showcase}
         showcaseOnly={showcaseOnly}
       />
+      <NameIndex items={unlisted} />
     </PageMessages>
   );
 }
