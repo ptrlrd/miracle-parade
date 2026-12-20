@@ -38,6 +38,13 @@ import {
   type RecipeSort,
 } from "@/lib/recipe-finder";
 
+const ECHO_LIMIT = 40;
+
+function echoQuery(query: string): string {
+  const text = query.trim();
+  return text.length > ECHO_LIMIT ? `${text.slice(0, ECHO_LIMIT)}\u2026` : text;
+}
+
 const SECTION_PAGE = 12;
 const GROUP_PAGE = 12;
 const RESULT_PAGE = 12;
@@ -280,7 +287,9 @@ export function RecipeFinder({
           />
           {offered.length === 0 ? (
             <div className="flex flex-col items-start gap-2 rounded-ctl bg-note px-3.5 py-2.5">
-              <p className="font-bold">{t("noIngredient", { query: query.trim() })}</p>
+              <p className="max-w-full font-bold [overflow-wrap:anywhere]">
+                {t("noIngredient", { query: echoQuery(query) })}
+              </p>
               <button
                 type="button"
                 onClick={() => {
@@ -288,7 +297,7 @@ export function RecipeFinder({
                   setOpened({});
                   setGroupChips(GROUP_PAGE);
                 }}
-                className={cn(buttonClasses({ variant: "secondary", size: "sm" }), "min-h-11")}
+                className={buttonClasses({ variant: "secondary", size: "touch" })}
               >
                 {t("clearSearch")}
               </button>
@@ -368,7 +377,7 @@ export function RecipeFinder({
                     ),
                   }))
                 }
-                className={cn(buttonClasses({ variant: "secondary", size: "sm" }), "min-h-11")}
+                className={buttonClasses({ variant: "secondary", size: "touch" })}
               >
                 {t("clear")}
               </button>
@@ -423,7 +432,7 @@ export function RecipeFinder({
           </span>
           <a
             href={`#${RESULTS_ANCHOR}`}
-            className={cn(buttonClasses({ size: "sm" }), "min-h-11 flex-none")}
+            className={cn(buttonClasses({ size: "touch" }), "flex-none")}
           >
             {t(`seeResults.${mode}`)}
           </a>
