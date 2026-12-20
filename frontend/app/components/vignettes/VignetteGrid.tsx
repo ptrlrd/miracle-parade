@@ -81,7 +81,7 @@ function ItemList({ items }: { items: TileItem[] }) {
         <li key={n} className="flex items-center gap-2">
           {item.icon && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={item.icon} alt="" loading="lazy" decoding="async" className="size-8 flex-none object-contain" />
+            <img src={item.icon} alt="" width={32} height={32} loading="lazy" decoding="async" className="size-8 flex-none object-contain" />
           )}
           {item.href ? (
             <Link href={item.href} className="link min-w-0 [overflow-wrap:anywhere]">

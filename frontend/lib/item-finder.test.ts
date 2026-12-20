@@ -225,14 +225,14 @@ describe("building the item finder index", () => {
     expect(index.get(BENCH.id)!.sources).toContainEqual({
       type: "craft",
       label: "Inspo Card: DIY Bench",
-      href: "/recipes/inspo-card-diy-bench",
+      href: "/furniture/diy-bench#craft",
       parts: [
         { key: BROKEN.id, name: "Broken Wood", qty: 5 },
         { key: TIMBER.id, name: "Raw Timber", qty: 2 },
       ],
     });
     expect(index.get(BROKEN.id)!.uses).toEqual([
-      { type: "recipe", label: "DIY Bench", href: "/recipes/inspo-card-diy-bench", qty: 5 },
+      { type: "recipe", label: "DIY Bench", href: "/furniture/diy-bench#craft", qty: 5 },
     ]);
     expect(index.get(BENCH_CARD.id)!.uses).toEqual([
       { type: "teaches", label: "DIY Bench", href: "/furniture/diy-bench" },

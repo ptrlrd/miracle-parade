@@ -4,7 +4,13 @@ vi.mock("next-intl/server", () => ({}));
 vi.mock("@/lib/api", () => ({}));
 vi.mock("@/lib/data-tables", () => ({}));
 
-import { shopSentence, tableSentences } from "./metadata";
+import {
+  shopSentence,
+  sourceSentences,
+  tableSentences,
+  withoutRepeats,
+  withoutStatedSources,
+} from "./metadata";
 
 const shelf = (id: string, title: Record<string, string>, row: Record<string, unknown>) => ({
   key: "shops",
@@ -28,6 +34,28 @@ describe("shop sentence in page summaries", () => {
       "Sold at: Glenn's Goods (1,420 Dough)",
     );
     expect(shopSentence(mentions as never, "販売", "jpn", number)).toBe("販売: グレンの雑貨店 (1,420 ドウ)");
+  });
+
+  it("skips free first purchases and prices the regular listing", () => {
+    const mentions = [
+      {
+        ...shelf("loomix-star-anchor", { eng: "Loomix Mart Daily New: Star Anchor" }, {}),
+        rows: [
+          { price: 0, currency: { eng: "Footprint" } },
+          { price: 300, currency: { eng: "Footprint" } },
+        ],
+      },
+    ];
+    expect(shopSentence(mentions as never, "Sold at", "eng", number)).toBe(
+      "Sold at: Loomix Mart Daily New (300 Footprint)",
+    );
+  });
+
+  it("leaves the price out when every listing is zero", () => {
+    const mentions = [
+      { ...shelf("free-gift", { eng: "Loomix Mart: Gift" }, {}), rows: [{ price: 0, currency: { eng: "Footprint" } }] },
+    ];
+    expect(shopSentence(mentions as never, "Sold at", "eng", number)).toBe("Sold at: Loomix Mart");
   });
 
   it("says nothing when no shop sells it", () => {
@@ -79,5 +107,38 @@ describe("table sources in page summaries", () => {
       mention("traffic-quiz", "Starsea Traffic Quiz", "questions", "Questions and answers"),
     ];
     expect(tableSentences(mentions as never, "eng")).toEqual([]);
+  });
+});
+
+describe("repeated sources in page summaries", () => {
+  const entity = (rows: { label: string; value: string }[]) =>
+    ({ extra: rows.map((row) => ({ label: { eng: row.label }, value: { eng: row.value } })) }) as never;
+
+  it("states a table source once when the data row names it too", () => {
+    const sources = sourceSentences(entity([{ label: "Obtained from", value: "Neighbor Keepsakes" }]), "eng");
+    expect(withoutRepeats(["Neighbor Keepsakes", "Floradise"], sources)).toEqual(["Floradise"]);
+  });
+
+  it("keeps a source row the summary does not already say", () => {
+    const sources = sourceSentences(entity([{ label: "Obtained from", value: "Garden Party" }]), "eng");
+    expect(withoutRepeats(["Neighbor Keepsakes"], sources)).toEqual(["Neighbor Keepsakes"]);
+  });
+
+  it("drops the how-to-get row when the shop sentence already names the shop", () => {
+    const rows = entity([{ label: "How to get", value: "Glenn's Goods: 130 Dough" }]);
+    expect(sourceSentences(rows, "eng", "Glenn's Goods")).toEqual([]);
+    expect(sourceSentences(rows, "eng")).toEqual(["How to get: Glenn's Goods: 130 Dough"]);
+  });
+
+  it("treats a shop and its daily section as the same shop", () => {
+    const rows = entity([{ label: "How to get", value: "Loomix Mart: 300 Footprint" }]);
+    expect(sourceSentences(rows, "eng", "Loomix Mart Daily New")).toEqual([]);
+    expect(sourceSentences(rows, "eng", "Glenn's Goods")).toEqual(["How to get: Loomix Mart: 300 Footprint"]);
+  });
+
+  it("says a source once when the table sentence already names it", () => {
+    const sources = ["Obtained from: Neighbor Keepsakes"];
+    expect(withoutStatedSources(sources, ["Season of Snowfall: Neighbor Keepsakes"])).toEqual([]);
+    expect(withoutStatedSources(sources, ["Floradise"])).toEqual(sources);
   });
 });

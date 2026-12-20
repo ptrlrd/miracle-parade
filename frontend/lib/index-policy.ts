@@ -12,6 +12,8 @@ export const UNINDEXED_SECTIONS: readonly string[] = [
 
 export const UNINDEXED_ROBOTS = { index: false, follow: true } as const;
 
+export const UNINDEXED_HEADER = "noindex, follow";
+
 export const GOOGLE_ONLY_ROBOTS = { googleBot: { index: false, follow: true } } as const;
 
 export function isIndexedPath(path: string): boolean {

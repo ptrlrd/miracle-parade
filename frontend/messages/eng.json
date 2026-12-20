@@ -575,6 +575,7 @@
       "flowers": "Flowers",
       "wild": "Wild Plants",
       "forageables": "Forageables",
+      "materials": "Materials",
       "dishes": "Dishes"
     },
     "links": {
@@ -1129,6 +1130,7 @@
       "dishType": "Dish type"
     },
     "showMore": "Show more ({count} left)",
+    "nameIndex": "All other entries, A to Z ({count})",
     "metaTitles": {
       "recipes": "All Recipes and Ingredients"
     },
@@ -1179,6 +1181,7 @@
     "time": "Time",
     "weather": "Weather",
     "learnedFrom": "Learned from",
+    "craftIt": "How to craft it",
     "cookedIn": "Cooked in",
     "makes": "Makes",
     "noMaterials": "No materials recorded yet.",
@@ -1242,6 +1245,7 @@
       "neighbor": "<b>{name}</b> celebrates a birthday on {date}.",
       "neighborPlain": "<b>{name}</b> is one of the neighbors who can move to your planet.",
       "furniture": "<b>{name}</b> is a {category} piece for your home.",
+      "furnitureKind": "<b>{name}</b> is {kind, select, basic {a basic furniture piece} functional {a functional piece} fixtures {an interior fixture} decor {a decor piece} greenery {a greenery piece} outdoor {an outdoor piece} facilities {a facilities piece} plants {a plant} other {a miscellaneous piece}} for your home.",
       "clothing": "<b>{name}</b> is {noun} for your wardrobe.",
       "recipe": "<b>{name}</b> lets you craft <output></output>.",
       "recipePlain": "<b>{name}</b> is a crafting recipe.",
@@ -1345,7 +1349,7 @@
       "bag": "a bag",
       "hair": "a hairstyle",
       "face": "a face accessory",
-      "other": "a wardrobe piece"
+      "other": "an outfit piece"
     }
   },
   "plate": {

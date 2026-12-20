@@ -183,6 +183,15 @@
       },
       "99": {
         "slot": "hat"
+      },
+      "12": {
+        "file": "p/hair.glb",
+        "name": {
+          "eng": "hair"
+        },
+        "slot": "hair",
+        "hides": [],
+        "attach": null
       }
     }
   },
@@ -262,6 +271,32 @@
     {
       "name": "body look slots are not counted as worn",
       "ids": [
+        11,
+        10
+      ],
+      "dropped": 0,
+      "current": null,
+      "expected": {
+        "look": {
+          "pieces": {
+            "hair": 11,
+            "hat": 10,
+            "top": 60372,
+            "bottom": 60386,
+            "shoes": 60387,
+            "socks": 60388
+          }
+        },
+        "worn": 5,
+        "left": 0,
+        "overlap": 0,
+        "replaced": false
+      }
+    },
+    {
+      "name": "a body look listed in both lists keeps the later one without a clash",
+      "ids": [
+        12,
         11,
         10
       ],

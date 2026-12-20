@@ -1,5 +1,5 @@
 import { COMMUNITY_ROOT, communityPageHref } from "@/lib/community";
-import { isOmnidexMaterial } from "@/lib/omnidex-tabs";
+import { inspoCardPath } from "@/lib/inspo";
 import type { EntityKind } from "@/types/game-data";
 
 export const CHEF_LEVELS_PATH = "/recipes/by-chef-level";
@@ -77,11 +77,10 @@ export function isDish(recipe: { id: string }): boolean {
 
 export function listedIn(
   segment: RouteSegment,
-  entity: { kind: string; id: string; role?: string; subCategory?: unknown },
+  entity: { kind: string; id: string; role?: string },
 ): boolean {
   if (!inSegment(segment, entity)) return false;
   if (segment !== "gallery") return true;
-  if (isOmnidexMaterial(entity)) return false;
   return entity.kind === "recipe" ? isDish(entity) : true;
 }
 
@@ -155,12 +154,16 @@ export function kindHref(kind: EntityKind): string {
   return `/${KIND_SEGMENT[kind]}`;
 }
 
-export function entityHref(entity: PageLink): string {
+export function entityPath(entity: PageLink): string {
   if (entity.kind === "guide") return `/guides/${entity.slug}`;
   if (entity.kind === "page") {
     return entity.sectionSlug ? communityPageHref(entity.sectionSlug, entity.slug) : COMMUNITY_ROOT;
   }
   return `/${KIND_SEGMENT[entity.kind]}/${entity.slug}`;
+}
+
+export function entityHref(entity: PageLink): string {
+  return (entity.kind === "recipe" && inspoCardPath(entity.slug)) || entityPath(entity);
 }
 
 export const SECTION_LETTER: Record<RouteSegment, string> = {

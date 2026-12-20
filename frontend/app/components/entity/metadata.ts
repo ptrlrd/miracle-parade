@@ -1,11 +1,12 @@
-import { robotsFor } from "@/lib/index-policy";
+import { robotsFor, UNINDEXED_ROBOTS } from "@/lib/index-policy";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getSiteFormatter } from "@/i18n/server-format";
 import { DEFAULT_LOCALE, HTML_LANG, type Locale } from "@/i18n/locales";
 import { resolveRef, resolveRefs, resolveRefsInOrder } from "@/lib/api";
 import { getDataMentions } from "@/lib/data-tables";
-import { entityHref } from "@/lib/entity-links";
+import { entityPath } from "@/lib/entity-links";
+import { isInspoCard } from "@/lib/inspo";
 import { localize } from "@/lib/localize";
 import {
   alternatesFor,
@@ -144,10 +145,11 @@ async function leadSentences(entity: Entity, name: string, locale: Locale): Prom
     }
     case "furniture": {
       return [
-        t.markup("detail.lead.furniture", {
+        t.markup(locale === DEFAULT_LOCALE ? "detail.lead.furnitureKind" : "detail.lead.furniture", {
           ...plain,
           name,
           category: t(`furnitureCategory.${entity.category}`).toLowerCase(),
+          kind: entity.category,
         }),
         entity.setTheme.value ? t("detail.lead.set", { set: entity.setTheme.value }) : "",
         sells(entity.sellPrice.value),
@@ -178,14 +180,36 @@ async function leadSentences(entity: Entity, name: string, locale: Locale): Prom
   }
 }
 
-function sourceSentences(entity: Entity, locale: Locale): string[] {
+function sameShop(value: string, shop: string): boolean {
+  const named = value.split(SHOP_NAME_END)[0].trim();
+  return (
+    value.startsWith(shop) ||
+    named === shop ||
+    named.startsWith(`${shop} `) ||
+    shop.startsWith(`${named} `)
+  );
+}
+
+export function sourceSentences(entity: Entity, locale: Locale, soldBy = ""): string[] {
   const rows = entity.extra ?? [];
   const dish = isDish(entity)
     ? DISH_LABELS.flatMap((label) => rows.filter((row) => row.label.eng === label))
     : [];
-  return [...dish, ...rows.filter((row) => SOURCE_LABELS.has(row.label.eng ?? ""))].map(
-    (row) => `${localize(row.label, locale)}: ${localize(row.value, locale)}`,
+  const sources = rows.filter(
+    (row) => SOURCE_LABELS.has(row.label.eng ?? "") && !(soldBy && sameShop(localize(row.value, locale), soldBy)),
   );
+  return [...dish, ...sources].map((row) => `${localize(row.label, locale)}: ${localize(row.value, locale)}`);
+}
+
+export function withoutStatedSources(sources: readonly string[], stated: readonly string[]): string[] {
+  return sources.filter((source) => {
+    const value = source.slice(source.indexOf(": ") + 2).trim();
+    return !value || !stated.some((other) => other.includes(value));
+  });
+}
+
+export function withoutRepeats(sentences: readonly string[], stated: readonly string[]): string[] {
+  return sentences.filter((sentence) => !stated.some((other) => other !== sentence && other.includes(sentence)));
 }
 
 const SHOP_TABLE = "shops";
@@ -209,7 +233,7 @@ export function shopOffer(
   if (!shelf) return null;
   const shop = localize(shelf.section.title, locale).split(SHOP_NAME_END)[0].trim();
   if (!shop) return null;
-  const { price, currency } = shelf.rows[0] ?? {};
+  const { price, currency } = shelf.rows.find((row) => typeof row.price === "number" && row.price > 0) ?? {};
   const money =
     typeof currency === "object" && currency !== null && !Array.isArray(currency)
       ? localize(currency as Parameters<typeof localize>[0], locale)
@@ -280,29 +304,38 @@ const WITH_SOURCES: ReadonlySet<Entity["kind"]> = new Set([
   "item",
 ]);
 
-async function obtainedSentences(entity: Entity, locale: Locale): Promise<string[]> {
-  if (!WITH_SOURCES.has(entity.kind)) return [];
+async function obtainedSentences(
+  entity: Entity,
+  locale: Locale,
+): Promise<{ sentences: string[]; soldBy: string }> {
+  if (!WITH_SOURCES.has(entity.kind)) return { sentences: [], soldBy: "" };
   const [t, format, mentions] = await Promise.all([
     getTranslations(),
     getSiteFormatter(),
     getDataMentions(entity.id),
   ]);
-  return [
-    shopSentence(mentions, t("itemFinder.types.shop"), locale, (value) => format.number(value)),
-    await craftedFrom(entity, locale, t("itemFinder.types.craft")),
-    ...tableSentences(mentions, locale),
-  ];
+  return {
+    sentences: [
+      shopSentence(mentions, t("itemFinder.types.shop"), locale, (value) => format.number(value)),
+      await craftedFrom(entity, locale, t("itemFinder.types.craft")),
+      ...tableSentences(mentions, locale),
+    ],
+    soldBy: shopOffer(mentions, locale)?.shop ?? "",
+  };
 }
 
 export async function entityDescription(entity: Entity, locale: Locale): Promise<string> {
   const name = localize(entity.name, locale);
-  const [[first, ...all], [shop, ...obtained]] = await Promise.all([
+  const [[first, ...all], found] = await Promise.all([
     leadSentences(entity, name, locale),
-    obtainedSentences(entity, locale).then((found) => (found.length > 0 ? found : [""])),
+    obtainedSentences(entity, locale),
   ]);
+  const [shop = "", ...obtained] = found.sentences;
+  const sources = sourceSentences(entity, locale, found.soldBy);
+  const kept = withoutRepeats(obtained, sources);
   const written = entity.description[locale] ?? "";
   const stop = IDEOGRAPHIC_STOP.has(locale) ? "。" : ".";
-  return [first, shop, ...obtained, ...sourceSentences(entity, locale), ...all, written]
+  return [first, shop, ...kept, ...withoutStatedSources(sources, kept), ...all, written]
     .map((text) => sentence(text, stop))
     .filter(Boolean)
     .join(" ");
@@ -372,7 +405,7 @@ export async function entityMetadata(entity: Entity | null): Promise<Metadata> {
                   : `${name} (${kind})`,
       gameName(locale),
     );
-  const href = entityHref(entity);
+  const href = entityPath(entity);
   const openGraph = shareMeta(locale, { title: shown, description: summary, href });
   return {
     title,
@@ -380,6 +413,6 @@ export async function entityMetadata(entity: Entity | null): Promise<Metadata> {
     alternates: alternatesFor(href, locale),
     openGraph,
     twitter: twitterCard(openGraph.images),
-    robots: robotsFor(href, locale),
+    robots: isInspoCard(entity) ? UNINDEXED_ROBOTS : robotsFor(href, locale),
   };
 }

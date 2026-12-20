@@ -16,6 +16,7 @@ import {
   SEGMENT_KINDS,
   type RouteSegment,
 } from "@/lib/entity-links";
+import { inspoCardPath } from "@/lib/inspo";
 import { localize } from "@/lib/localize";
 import { currentPath } from "@/lib/moved-routes";
 import { getDataTable } from "@/lib/data-tables";
@@ -462,7 +463,10 @@ export async function search(
     const found = (await backendGetFresh<SearchResponse>(path))?.groups ?? [];
     return found.map((group) => ({
       ...group,
-      results: group.results.map((result) => ({ ...result, href: currentPath(result.href) })),
+      results: group.results.map((result) => ({
+        ...result,
+        href: (result.kind === "recipe" && inspoCardPath(result.slug)) || currentPath(result.href),
+      })),
     }));
   }
   const groups: (SearchGroup & { best: number })[] = [];

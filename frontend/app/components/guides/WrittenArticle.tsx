@@ -233,12 +233,12 @@ export async function WrittenArticle({
       <header className="mt-2 max-w-[46rem]">
         <h1 className="text-balance">{name}</h1>
         {summary && <p className="mt-3 max-w-measure text-lead">{summary}</p>}
-        <p className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-small text-muted">
+        <div className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-small text-muted">
           {tag && <Tag>{tag}</Tag>}
           <span>{t("guides.updated", { date: day(page.updatedAt) })}</span>
           {page.authors.length > 0 && <span>{t("guides.by", { names: page.authors.join(", ") })}</span>}
           <SharePage title={name} />
-        </p>
+        </div>
       </header>
 
       {lead}

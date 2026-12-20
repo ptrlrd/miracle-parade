@@ -72,9 +72,10 @@ export interface IconTileProps {
   tone?: string;
   label?: string;
   className?: string;
+  eager?: boolean;
 }
 
-export function IconTile({ entity, size = "md", round, tone, label, className }: IconTileProps) {
+export function IconTile({ entity, size = "md", round, tone, label, className, eager }: IconTileProps) {
   if (!entity) {
     return (
       <span
@@ -102,6 +103,7 @@ export function IconTile({ entity, size = "md", round, tone, label, className }:
       <SpecimenArt
         source={entity}
         label={label}
+        eager={eager}
         className={entity.kind === "islet" && entity.icon ? "size-full" : "size-[78%]"}
       />
     </span>

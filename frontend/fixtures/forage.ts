@@ -8,6 +8,7 @@ export const forage: Forage[] = [
       jpn: "流木",
       description: "Smooth, sun-bleached wood washed up by the tide. A basic crafting material.",
     }),
+    subCategory: "materials",
     locations: [ref("planetoid", "pearl-shoal"), ref("planetoid", "clover-hollow")],
     sellPrice: known(15),
   },

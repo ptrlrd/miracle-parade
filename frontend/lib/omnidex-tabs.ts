@@ -3,7 +3,7 @@ import { FORAGE_SUB_CATEGORIES, type ForageSubCategory, type OmnidexEntity } fro
 
 export const OMNIDEX_CATEGORIES = [
   { key: "fauna", tabs: ["aquatic", "land", "shore"] },
-  { key: "plants", tabs: ["crops", "flowers", "wild", "forageables"] },
+  { key: "plants", tabs: ["crops", "flowers", "wild", "forageables", "materials"] },
   { key: "food", tabs: ["dishes"] },
 ] as const;
 
@@ -41,20 +41,17 @@ export function omnidexCategoryOf(tab: string): OmnidexCategory | null {
   return OMNIDEX_CATEGORIES.find((category) => (category.tabs as readonly string[]).includes(tab))?.key ?? null;
 }
 
-const FORAGE_TABS: Readonly<Record<Exclude<ForageSubCategory, "materials">, OmnidexTab>> = {
+const FORAGE_TABS: Readonly<Record<ForageSubCategory, OmnidexTab>> = {
   flowers: "flowers",
   wild: "wild",
   forageables: "forageables",
+  materials: "materials",
 };
 
 function forageSubCategory(e: OmnidexEntity): ForageSubCategory | null {
   if (e.kind !== "forage") return null;
   const value: unknown = e.subCategory;
   return FORAGE_SUB_CATEGORIES.find((each) => each === value) ?? null;
-}
-
-export function isOmnidexMaterial(e: { kind: string; subCategory?: unknown }): boolean {
-  return e.kind === "forage" && e.subCategory === "materials";
 }
 
 function typeText(e: OmnidexEntity): string {
@@ -72,7 +69,7 @@ export function omnidexTab(e: OmnidexEntity): OmnidexTab {
       return "dishes";
     case "forage": {
       const sub = forageSubCategory(e);
-      if (sub) return sub === "materials" ? "forageables" : FORAGE_TABS[sub];
+      if (sub) return FORAGE_TABS[sub];
       const type = typeText(e);
       if (FLOWER_TYPES.has(type)) return "flowers";
       if (WILD_TYPES.has(type)) return "wild";

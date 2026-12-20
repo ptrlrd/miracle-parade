@@ -23,7 +23,7 @@ import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { rarityTier } from "@/lib/rarity";
 import { typeWithClass } from "@/lib/creature-class";
-import { isOmnidexMaterial, omnidexTab } from "@/lib/omnidex-tabs";
+import { omnidexTab } from "@/lib/omnidex-tabs";
 import { entityHref, KIND_SEGMENT, sectionTitleKey, entitySegment } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
 import { sharedPrefix } from "@/lib/name-prefix";
@@ -82,8 +82,9 @@ export function Crumbs({ entity }: { entity: Entity }) {
   const locale = useLocale() as Locale;
   const t = useTranslations();
   const s = useDetailStrings();
-  const type = useTypeLabel(entity);
   const segment = entitySegment(entity);
+  const galleryTab =
+    entity.kind === "critter" || entity.kind === "crop" || entity.kind === "forage" ? omnidexTab(entity) : null;
   const crumb = "link relative inline-flex min-h-9 items-center after:absolute after:inset-x-0 after:-inset-y-1";
   const sep = (
     <li aria-hidden className="shrink-0 text-muted">
@@ -104,23 +105,12 @@ export function Crumbs({ entity }: { entity: Entity }) {
             {t(sectionTitleKey(segment))}
           </Link>
         </li>
-        {segment === "gallery" && (
+        {galleryTab && (
           <>
             {sep}
             <li className="shrink-0 max-[26rem]:hidden">
-              <Link
-                href={
-                  isOmnidexMaterial(entity)
-                    ? "/gallery"
-                    : `/gallery?type=${
-                        entity.kind === "critter" || entity.kind === "crop" || entity.kind === "forage"
-                          ? omnidexTab(entity)
-                          : entity.kind
-                      }`
-                }
-                className={crumb}
-              >
-                {type}
+              <Link href={`/gallery?type=${galleryTab}`} className={crumb}>
+                {t(`omnidex.tabs.${galleryTab}`)}
               </Link>
             </li>
             <li aria-hidden className="shrink-0 text-muted max-[26rem]:hidden">

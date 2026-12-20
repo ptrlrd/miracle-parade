@@ -1,8 +1,10 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { DEFAULT_LOCALE, isLocale } from "@/i18n/locales";
+import { isIndexedLocale, UNINDEXED_HEADER } from "@/lib/index-policy";
 import { hasCommunitySection, hasEntityPage, movedEntitySlug } from "@/lib/api";
 import { COMMUNITY_ROOT } from "@/lib/community";
+import { inspoCardItemSlug, CRAFT_SECTION_ID } from "@/lib/inspo";
 import { ROUTE_SEGMENTS, SECTION_PAGES } from "@/lib/entity-links";
 import { isPageRoute } from "@/lib/route-table";
 import { findSystem } from "@/lib/systems";
@@ -15,10 +17,18 @@ const DETAIL_SEGMENTS = [...ROUTE_SEGMENTS, "guides", "news"] as const;
 type DetailSegment = (typeof DETAIL_SEGMENTS)[number];
 const NPC_DETAIL = /^\/npcs\/([^/]+)\/?$/;
 const DETAIL = new RegExp(`^/(${DETAIL_SEGMENTS.join("|")})/([^/]+)/?$`);
+const INSPO_CARD = /^\/recipes\/([^/]+)\/?$/;
 const SYSTEM = /^\/systems\/([^/]+)\/?$/;
 const COMMUNITY = new RegExp(`^${COMMUNITY_ROOT}/([^/]+)(?:/([^/]+))?/?$`);
 
 export async function proxy(req: NextRequest) {
+  const response = await route(req);
+  const first = req.nextUrl.pathname.split("/")[1];
+  if (isLocale(first) && !isIndexedLocale(first)) response.headers.set("x-robots-tag", UNINDEXED_HEADER);
+  return response;
+}
+
+async function route(req: NextRequest) {
   const { pathname } = req.nextUrl;
   const first = pathname.split("/")[1];
   if (first === DEFAULT_LOCALE) {
@@ -38,6 +48,18 @@ export async function proxy(req: NextRequest) {
     const url = req.nextUrl.clone();
     url.pathname = `${isLocale(first) ? `/${first}` : ""}/neighbors/${npc[1]}`;
     return NextResponse.redirect(url, 308);
+  }
+
+  const inspo = INSPO_CARD.exec(path);
+  if (inspo) {
+    const card = safeDecode(inspo[1]);
+    const item = inspoCardItemSlug(card);
+    if (item && (await hasEntityPage("recipes", card)) && (await hasEntityPage("furniture", item))) {
+      const url = req.nextUrl.clone();
+      url.pathname = `${isLocale(first) ? `/${first}` : ""}/furniture/${encodeURIComponent(item)}`;
+      url.hash = CRAFT_SECTION_ID;
+      return NextResponse.redirect(url, 308);
+    }
   }
 
   const detail = SECTION_PAGES.has(path.replace(/\/$/, "")) ? null : DETAIL.exec(path);

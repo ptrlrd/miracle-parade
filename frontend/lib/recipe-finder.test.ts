@@ -136,7 +136,7 @@ describe("building the finder", () => {
       key: "110",
       name: "Harvest Chair",
       mode: "crafting",
-      href: "/recipes/inspo-card-harvest-chair",
+      href: "/furniture/harvest-chair#craft",
       kind: "furniture",
       icon: "https://cdn.example/10.webp",
       needs: [

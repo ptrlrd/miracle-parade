@@ -9,7 +9,6 @@ import {
   omnidexOrder,
   omnidexTab,
   omnidexTabForType,
-  isOmnidexMaterial,
   OMNIDEX_LEGACY_TYPES,
 } from "./omnidex-tabs";
 import { listedIn } from "./entity-links";
@@ -23,7 +22,7 @@ const critter = (category: string) => ({ kind: "critter", category, catalogNo: 1
 describe("Omnidex tab mapping", () => {
   it("keeps the game's category and tab order", () => {
     expect(OMNIDEX_CATEGORIES.map((category) => category.key)).toEqual(["fauna", "plants", "food"]);
-    expect(OMNIDEX_TABS).toEqual(["aquatic", "land", "shore", "crops", "flowers", "wild", "forageables", "dishes"]);
+    expect(OMNIDEX_TABS).toEqual(["aquatic", "land", "shore", "crops", "flowers", "wild", "forageables", "materials", "dishes"]);
   });
 
   it("maps creatures by their category", () => {
@@ -49,20 +48,16 @@ describe("Omnidex tab mapping", () => {
     expect(omnidexTab(sub("flowers", "Tree"))).toBe("flowers");
     expect(omnidexTab(sub("wild", "Flower"))).toBe("wild");
     expect(omnidexTab(sub("forageables", "Flower"))).toBe("forageables");
-    expect(omnidexTab(sub("materials", "Tree"))).toBe("forageables");
+    expect(omnidexTab(sub("materials", "Tree"))).toBe("materials");
     expect(omnidexTab(sub("unknown", "Tree"))).toBe("wild");
     expect(omnidexTab(sub("", "Flower"))).toBe("flowers");
     expect(omnidexTab(forage("Tree"))).toBe("wild");
   });
 
-  it("flags materials so the gallery leaves them out of every tab", () => {
-    expect(isOmnidexMaterial({ kind: "forage", subCategory: "materials" })).toBe(true);
-    expect(isOmnidexMaterial({ kind: "forage", subCategory: "wild" })).toBe(false);
-    expect(isOmnidexMaterial({ kind: "forage" })).toBe(false);
-    expect(isOmnidexMaterial({ kind: "crop", subCategory: "materials" })).toBe(false);
-    expect(listedIn("gallery", { kind: "forage", id: "forage.1", subCategory: "materials" })).toBe(false);
-    expect(listedIn("gallery", { kind: "forage", id: "forage.2", subCategory: "forageables" })).toBe(true);
-    expect(listedIn("gallery", { kind: "forage", id: "forage.3" })).toBe(true);
+  it("lists materials in their own tab", () => {
+    expect(omnidexCategoryOf("materials")).toBe("plants");
+    expect(listedIn("gallery", { kind: "forage", id: "forage.1", subCategory: "materials" } as never)).toBe(true);
+    expect(omnidexTabForType("forage")).toBe("forageables");
   });
 
   it("puts every listed fixture entry in exactly one known tab", () => {

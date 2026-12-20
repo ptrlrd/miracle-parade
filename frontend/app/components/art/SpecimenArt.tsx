@@ -657,13 +657,16 @@ function draw(spec: ArtSpec): ReactNode {
   return DRAWINGS[spec.glyph];
 }
 
+const ICON_SIZE = 96;
+
 export interface SpecimenArtProps {
   source: ArtSource;
   label?: string;
   className?: string;
+  eager?: boolean;
 }
 
-export function SpecimenArt({ source, label, className }: SpecimenArtProps) {
+export function SpecimenArt({ source, label, className, eager = false }: SpecimenArtProps) {
   if (source.icon === KOOKOO_ART) {
     return <KookooBig label={label} className={cn("own-art", className ?? "size-full")} />;
   }
@@ -673,7 +676,9 @@ export function SpecimenArt({ source, label, className }: SpecimenArtProps) {
       <img
         src={source.icon}
         alt={label ?? ""}
-        loading="lazy"
+        width={ICON_SIZE}
+        height={ICON_SIZE}
+        loading={eager ? "eager" : "lazy"}
         decoding="async"
         className={cn("block", source.kind === "islet" ? "object-cover" : "object-contain", className ?? "size-full")}
       />

@@ -161,6 +161,38 @@ def test_a_player_is_mapped_to_site_shapes(login, market, monkeypatch):
     assert sent["follow"] is False
 
 
+def test_a_style_the_wiki_does_not_know_is_not_counted_as_left_out(login, market, monkeypatch):
+    Upstream(
+        monkeypatch,
+        player(
+            social_limbs_data=[{"config_id": 90001}, {"config_id": 99999}],
+            appearance_attrib_data={
+                "equiped_attrib_list": [
+                    {"style_info": {"style_id": 90003}},
+                    {"style_info": {"style_id": 60651}},
+                ]
+            },
+        ),
+    )
+    body = ask(login("member")).json()
+    assert body["look"] == {"pieces": [90001, 90003]}
+    assert body["dropped"]["pieces"] == 1
+
+
+def test_a_body_look_in_both_lists_is_taken_from_the_attributes():
+    reduced = uid_import.reduce(
+        {
+            "player_info": {
+                "social_limbs_data": [{"config_id": 60535}, {"config_id": 90001}],
+                "appearance_attrib_data": {
+                    "equiped_attrib_list": [{"style_info": {"style_id": 60535}}]
+                },
+            }
+        }
+    )
+    assert reduced["pieces"] == [90001, 60535]
+
+
 def test_unreadable_shapes_do_not_break_the_preview(login, market, monkeypatch):
     Upstream(
         monkeypatch,

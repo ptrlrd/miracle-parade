@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/locales";
 import { cn } from "@/lib/cn";
-import { entityHref, sectionTitleKey, entitySegment } from "@/lib/entity-links";
+import { entityPath, sectionTitleKey, entitySegment } from "@/lib/entity-links";
 import { localize } from "@/lib/localize";
 import { absoluteUrl, GAME_NAME, jsonLd, localePath } from "@/lib/seo";
 import { fullIcon } from "@/lib/site";
@@ -57,10 +57,10 @@ async function Breadcrumbs({ entity }: { entity: Entity }) {
   const trail = [
     { name: t("seo.home"), href: "/" },
     { name: t(sectionTitleKey(segment)), href: `/${segment}` },
-    { name: localize(entity.name, locale), href: entityHref(entity) },
+    { name: localize(entity.name, locale), href: entityPath(entity) },
   ];
   const name = localize(entity.name, locale);
-  const url = absoluteUrl(localePath(entityHref(entity), locale));
+  const url = absoluteUrl(localePath(entityPath(entity), locale));
   const image = fullIcon(entity.icon);
   const names = Object.values(entity.name).filter((other) => other && other !== name);
   const description = await entityDescription(entity, locale);
