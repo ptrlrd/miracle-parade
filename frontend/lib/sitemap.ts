@@ -11,6 +11,9 @@ import { localePath } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import { systemPaths } from "@/lib/systems";
 
+export const SITEMAP_STYLESHEET_PATH = "/sitemap.xsl";
+const XML_HEAD = `<?xml version="1.0" encoding="UTF-8"?>\n<?xml-stylesheet type="text/xsl" href="${SITEMAP_STYLESHEET_PATH}"?>\n`;
+
 export const URLS_PER_FILE = 40_000;
 
 export const STATIC_PATHS = [
@@ -193,7 +196,7 @@ export function sitemapIndexXml(pathCount: number, allLocales = false): string {
   const entries = sitemapFiles(pathCount, allLocales ? LOCALES : INDEXED_LOCALES)
     .map((file) => `<sitemap><loc>${SITE_URL}/${directory}/${file}</loc></sitemap>`)
     .join("\n");
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</sitemapindex>\n`;
+  return `${XML_HEAD}<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</sitemapindex>\n`;
 }
 
 export function sitemapXml(
@@ -211,7 +214,7 @@ export function sitemapXml(
       return `<url>${loc}${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}</url>`;
     })
     .join("\n");
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
+  return `${XML_HEAD}<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
 }
 
 export function mainSitemapXml(entries: SitemapEntry[], limit = URLS_PER_FILE): string {

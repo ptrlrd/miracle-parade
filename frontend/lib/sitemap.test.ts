@@ -1,12 +1,14 @@
 import { INDEXED_LOCALES, isIndexedPath } from "@/lib/index-policy";
 import { LOCALES } from "@/i18n/locales";
 import robots from "@/app/robots";
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   detailPaths,
   lastmodValue,
   parseSitemapFile,
   sitemapFiles,
+  SITEMAP_STYLESHEET_PATH,
   sitemapIndexXml,
   sitemapXml,
   STATIC_PATHS,
@@ -117,5 +119,35 @@ describe("sitemaps", () => {
     expect(lastmodValue("2026-02-31T10:00:00Z")).toBeUndefined();
     expect(lastmodValue("yesterday")).toBeUndefined();
     expect(lastmodValue(undefined)).toBeUndefined();
+  });
+});
+
+describe("the sitemap stylesheet", () => {
+  const stylesheetLine = '<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>';
+
+  it("is referenced right after the declaration and the file still reads as a urlset", () => {
+    const xml = sitemapXml(plain(["/about", "/tools"]), "eng", 1)!;
+    const lines = xml.split("\n");
+    expect(lines[0]).toBe('<?xml version="1.0" encoding="UTF-8"?>');
+    expect(lines[1]).toBe(stylesheetLine);
+    expect(lines[2]).toBe('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">');
+    expect(lines.at(-2)).toBe("</urlset>");
+    expect(xml.match(/<url>/g)).toHaveLength(2);
+    expect(xml.match(/<\/url>/g)).toHaveLength(2);
+    expect(sitemapIndexXml(10).split("\n")[1]).toBe(stylesheetLine);
+  });
+
+  it("is a same-origin file that robots.txt allows and the sitemap does not list", () => {
+    expect(SITEMAP_STYLESHEET_PATH).toBe("/sitemap.xsl");
+    const file = readFileSync(new URL("../public/sitemap.xsl", import.meta.url), "utf8");
+    expect(file).toContain("http://www.sitemaps.org/schemas/sitemap/0.9");
+    expect(file).not.toMatch(/https?:\/\/(?!www\.w3\.org|www\.sitemaps\.org)/);
+    for (const group of robots().rules as { disallow?: string | string[] }[]) {
+      for (const rule of [group.disallow ?? []].flat()) {
+        expect(SITEMAP_STYLESHEET_PATH.startsWith(rule.replace(/\*\?$/, "\u0000"))).toBe(false);
+      }
+    }
+    expect(STATIC_PATHS).not.toContain(SITEMAP_STYLESHEET_PATH);
+    expect(sitemapXml(plain(STATIC_PATHS), "eng", 1)).not.toContain("sitemap.xsl</loc>");
   });
 });

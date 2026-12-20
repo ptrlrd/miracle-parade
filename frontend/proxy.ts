@@ -117,6 +117,6 @@ function safeDecode(value: string): string {
 
 export const config = {
   matcher: [
-    "/((?!api/|_next/|_vercel/|\.well-known/|.*\.(?:ico|png|jpe?g|gif|webp|avif|svg|css|js|map|txt|xml|json|woff2?|ttf|webmanifest|glb)$).*)",
+    "/((?!api/|_next/|_vercel/|\.well-known/|.*\.(?:ico|png|jpe?g|gif|webp|avif|svg|css|js|map|txt|xml|xsl|json|woff2?|ttf|webmanifest|glb)$).*)",
   ],
 };
