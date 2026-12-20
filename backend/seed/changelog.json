@@ -6,6 +6,13 @@
       {
         "date": "2026-12-19",
         "title": {
+          "eng": "The Omnidex has a Materials tab for ores, woods, sap and shells that were missing from every list"
+        },
+        "href": "/gallery?type=materials"
+      },
+      {
+        "date": "2026-12-19",
+        "title": {
           "eng": "Every list page now links all of its items by name under the grid, and furniture descriptions read correctly (an outdoor piece, an interior fixture)"
         },
         "href": "/furniture"
