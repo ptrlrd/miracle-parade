@@ -3925,6 +3925,11 @@
       "crafting": "Add more materials to see items. Items one material short are listed below."
     },
     "noAlmost": "Nothing is exactly one away.",
+    "index": {
+      "label": "Every recipe in the finder",
+      "cooking": "All dishes and their ingredients",
+      "unrecorded": "Ingredients not recorded yet."
+    },
     "groups": "Groups we count together",
     "groupsNote": "Some recipes ask for any fruit or any fish. Tap one to count any item in that group.",
     "sections": {

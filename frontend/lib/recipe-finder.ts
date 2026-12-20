@@ -117,9 +117,20 @@ export interface FinderRecipe {
   priceRange?: PriceRange;
 }
 
+export interface UnrecordedDish {
+  key: string;
+  name: string;
+  href: string;
+  chef?: number;
+}
+
 export interface RecipeFinderData {
   recipes: FinderRecipe[];
   ingredients: FinderIngredient[];
+}
+
+export interface RecipeFinderIndex extends RecipeFinderData {
+  unrecorded: UnrecordedDish[];
 }
 
 export interface FinderState {
@@ -225,7 +236,7 @@ export interface RecipeFinderInput {
   locale: Locale;
 }
 
-export function buildRecipeFinder(input: RecipeFinderInput): RecipeFinderData {
+export function buildRecipeFinder(input: RecipeFinderInput): RecipeFinderIndex {
   const { locale } = input;
   const byId = new Map(input.entities.map((entity) => [entity.id, entity]));
   const named = new Map<string, Entity>();
@@ -281,6 +292,7 @@ export function buildRecipeFinder(input: RecipeFinderInput): RecipeFinderData {
   }
 
   const recipes: FinderRecipe[] = [];
+  const unrecorded: UnrecordedDish[] = [];
   for (const recipe of input.recipes) {
     const made = recipe.output ? byId.get(recipe.output.id) : undefined;
     const shown = made ?? recipe;
@@ -316,7 +328,18 @@ export function buildRecipeFinder(input: RecipeFinderInput): RecipeFinderData {
     }
     const listed = extraValue(recipe.extra, INGREDIENTS);
     const english = ingredientGroups(listed?.eng ?? "");
-    if (english.length === 0) continue;
+    if (english.length === 0) {
+      if ((recipe.extra?.length ?? 0) > 0) {
+        const chef = facts.get(recipe.id)?.chef;
+        unrecorded.push({
+          key: described.key,
+          name: described.name,
+          href: described.href,
+          ...(chef === undefined ? {} : { chef }),
+        });
+      }
+      continue;
+    }
     const local = ingredientGroups(localize(listed, locale));
     const aligned =
       local.length === english.length &&
@@ -362,6 +385,7 @@ export function buildRecipeFinder(input: RecipeFinderInput): RecipeFinderData {
 
   return {
     recipes,
+    unrecorded,
     ingredients: [...ingredients.values()].sort(
       (a, b) => (uses.get(b.key) ?? 0) - (uses.get(a.key) ?? 0) || a.name.localeCompare(b.name),
     ),

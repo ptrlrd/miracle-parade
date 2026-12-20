@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { PageData } from "@/app/components/server/PageData";
 import { RecipeFinder } from "@/app/components/tools/RecipeFinder";
+import { RecipeFinderList } from "@/app/components/tools/RecipeFinderList";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { CHEF_LEVELS_PATH } from "@/lib/chef-levels";
@@ -55,6 +56,11 @@ async function RecipeFinderPage() {
           </p>
         </header>
         <RecipeFinder recipes={data.recipes} ingredients={data.ingredients} currency={currency} />
+        <RecipeFinderList
+          recipes={data.recipes}
+          ingredients={data.ingredients}
+          unrecorded={data.unrecorded}
+        />
       </div>
     </div>
   );

@@ -94,6 +94,9 @@ const PIE = dish("201", "Garden Pie", "Wheat + Fruit / Flower", "Blé + Fruit (f
 const SALAD = dish("202", "Petal Salad", "Fruit / Flower + Flower");
 const STEW = dish("203", "Long Stew", "Wheat + Fish + Roots");
 const MESS = recipe("204", "Burnt Mess");
+const FEAST = recipe("205", "Feast Stew", {
+  extra: [{ label: { eng: "Quality" }, value: { eng: "Stellar" } }],
+});
 
 const COOKING: DataTable = {
   title: { eng: "Cooking" },
@@ -107,6 +110,7 @@ const COOKING: DataTable = {
         { dish: [{ ref: PIE.id, name: PIE.name }], chef: 4, strength: 70, priceLow: 25 },
         { dish: [{ ref: SALAD.id, name: SALAD.name }], strength: 50, priceLow: 40, priceHigh: 60 },
         { dish: [{ ref: STEW.id, name: STEW.name }], strength: 60, price: 10 },
+        { dish: [{ ref: FEAST.id, name: FEAST.name }], chef: 9 },
       ],
     },
   ],
@@ -114,7 +118,7 @@ const COOKING: DataTable = {
 
 const build = (locale: "eng" | "fra" = "eng") =>
   buildRecipeFinder({
-    recipes: [CHAIR_CARD, TABLE_CARD, BROKEN_CARD, BREAD, PIE, SALAD, STEW, MESS],
+    recipes: [CHAIR_CARD, TABLE_CARD, BROKEN_CARD, BREAD, PIE, SALAD, STEW, MESS, FEAST],
     entities: [WOOD, STONE, WHEAT, CHAIR, TABLE],
     cooking: COOKING,
     locale,
@@ -170,6 +174,13 @@ describe("building the finder", () => {
     ]);
     expect(byName("Petal Salad").chef).toBeUndefined();
     expect(DATA.recipes.some((each) => each.name === "Burnt Mess")).toBe(false);
+  });
+
+  it("keeps dishes with facts but no ingredient list apart from the finder", () => {
+    expect(DATA.unrecorded).toEqual([
+      { key: "205", name: "Feast Stew", href: "/recipes/feast-stew", chef: 9 },
+    ]);
+    expect(DATA.recipes.some((each) => each.name === "Feast Stew")).toBe(false);
   });
 
   it("lists ingredients by how many recipes use them and where", () => {
