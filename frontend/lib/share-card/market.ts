@@ -1,5 +1,5 @@
-import { withoutSymbols } from "./symbols";
 import { isTrustedPictureUrl } from "./hosts";
+import { withoutSymbols } from "./symbols";
 import { cardPictureUrl } from "./model";
 import type { Translate } from "./model";
 
@@ -91,6 +91,10 @@ export function cardPhotoUrl(url: string | null | undefined): string | null {
   return url && PHOTO_URL.test(url) && isTrustedPictureUrl(url) ? url : null;
 }
 
+export function withoutNameSymbols(model: MarketCardModel): MarketCardModel {
+  return { ...model, player: withoutSymbols(model.player), typedName: withoutSymbols(model.typedName) };
+}
+
 export function minimalCard(model: MarketCardModel): MarketCardModel {
   return { ...model, kind: "minimal", photo: null, uid: null, friends: [], favorite: null };
 }
@@ -114,7 +118,7 @@ export function marketCardModel(
   const model: MarketCardModel = {
     kind: wanted === "passport" && (photo || favorite) ? "passport" : "minimal",
     photo,
-    typedName: shorten(withoutSymbols(source.name), PLAYER_ROOM),
+    typedName: shorten(source.name, PLAYER_ROOM),
     kicker: t("marketBoard.card.kicker"),
     heading: t("marketBoard.card.heading"),
     stamp: { top: t("marketBoard.card.stampTop"), bottom: t("marketBoard.card.stampBottom") },
@@ -128,7 +132,7 @@ export function marketCardModel(
       favorite: t("marketBoard.card.favorite"),
     },
     note: t("marketBoard.card.note"),
-    player: shorten(withoutSymbols(source.name).trim() || t("marketBoard.card.anonymous"), PLAYER_ROOM),
+    player: shorten(source.name.trim() || t("marketBoard.card.anonymous"), PLAYER_ROOM),
     uid: UID.test(uid) ? uid : null,
     starCode: source.starCode,
     issued,
