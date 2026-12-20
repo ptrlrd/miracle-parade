@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
@@ -9,6 +9,7 @@ import { loadBrowseData } from "@/lib/browse-load";
 import { sectionTitleKey, type RouteSegment } from "@/lib/entity-links";
 import { PageMessages } from "@/app/components/shell/PageMessages";
 import { BrowseDirectory } from "./BrowseDirectory";
+import { BrowseShell } from "./BrowseShell";
 import { NameIndex } from "./NameIndex";
 import { shownItems, unlistedItems } from "./name-index";
 
@@ -36,7 +37,15 @@ export interface BrowsePageProps {
   showcaseOnly?: boolean;
 }
 
-export async function BrowsePage({ segment, showcase, showcaseOnly = false }: BrowsePageProps) {
+export function BrowsePage(props: BrowsePageProps) {
+  return (
+    <Suspense fallback={<BrowseShell segment={props.segment} />}>
+      <BrowseContent {...props} />
+    </Suspense>
+  );
+}
+
+async function BrowseContent({ segment, showcase, showcaseOnly = false }: BrowsePageProps) {
   const [t, locale] = await Promise.all([getTranslations(), getLocale() as Promise<Locale>]);
   const data = await loadBrowseData(segment, locale);
   const url = absoluteUrl(localePath(`/${segment}`, locale));
