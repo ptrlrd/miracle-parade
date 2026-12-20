@@ -5,9 +5,12 @@ import {
   MAX_HELD_QTY,
   buildRecipeFinder,
   chefLevels,
+  echoQuery,
   dishFacts,
   findRecipes,
   inMode,
+  ingredientSection,
+  sectionIngredients,
   matchRecipe,
   parseFinderState,
   setHeldQty,
@@ -92,6 +95,9 @@ const PIE = dish("201", "Garden Pie", "Wheat + Fruit / Flower", "Blé + Fruit (f
 const SALAD = dish("202", "Petal Salad", "Fruit / Flower + Flower");
 const STEW = dish("203", "Long Stew", "Wheat + Fish + Roots");
 const MESS = recipe("204", "Burnt Mess");
+const FEAST = recipe("205", "Feast Stew", {
+  extra: [{ label: { eng: "Quality" }, value: { eng: "Stellar" } }],
+});
 
 const COOKING: DataTable = {
   title: { eng: "Cooking" },
@@ -105,6 +111,7 @@ const COOKING: DataTable = {
         { dish: [{ ref: PIE.id, name: PIE.name }], chef: 4, strength: 70, priceLow: 25 },
         { dish: [{ ref: SALAD.id, name: SALAD.name }], strength: 50, priceLow: 40, priceHigh: 60 },
         { dish: [{ ref: STEW.id, name: STEW.name }], strength: 60, price: 10 },
+        { dish: [{ ref: FEAST.id, name: FEAST.name }], chef: 9 },
       ],
     },
   ],
@@ -112,7 +119,7 @@ const COOKING: DataTable = {
 
 const build = (locale: "eng" | "fra" = "eng") =>
   buildRecipeFinder({
-    recipes: [CHAIR_CARD, TABLE_CARD, BROKEN_CARD, BREAD, PIE, SALAD, STEW, MESS],
+    recipes: [CHAIR_CARD, TABLE_CARD, BROKEN_CARD, BREAD, PIE, SALAD, STEW, MESS, FEAST],
     entities: [WOOD, STONE, WHEAT, CHAIR, TABLE],
     cooking: COOKING,
     locale,
@@ -168,6 +175,13 @@ describe("building the finder", () => {
     ]);
     expect(byName("Petal Salad").chef).toBeUndefined();
     expect(DATA.recipes.some((each) => each.name === "Burnt Mess")).toBe(false);
+  });
+
+  it("keeps dishes with facts but no ingredient list apart from the finder", () => {
+    expect(DATA.unrecorded).toEqual([
+      { key: "205", name: "Feast Stew", href: "/recipes/feast-stew", chef: 9 },
+    ]);
+    expect(DATA.recipes.some((each) => each.name === "Feast Stew")).toBe(false);
   });
 
   it("lists ingredients by how many recipes use them and where", () => {
@@ -528,5 +542,66 @@ describe("matching cost", () => {
       ],
     };
     expect(matchRecipe(recipe, { a: 1, b: 1 }, true).missing).toEqual([]);
+  });
+});
+
+describe("picker sections", () => {
+  it("files single ingredients by category first and by the group they count as next", () => {
+    expect(ingredientSection({ category: "fish", groups: ["class:fish"] })).toBe("fish");
+    expect(ingredientSection({ category: "critter", groups: ["class:crab"] })).toBe("seafood");
+    expect(ingredientSection({ category: "bug" })).toBe("bugs");
+    expect(ingredientSection({ groups: ["class:rice", "class:grain"] })).toBe("grains");
+    expect(ingredientSection({ groups: ["class:melon", "class:fruit"] })).toBe("fruitFlowers");
+    expect(ingredientSection({ groups: ["class:flower"] })).toBe("fruitFlowers");
+    expect(ingredientSection({ groups: ["class:potato", "class:vegetable"] })).toBe("vegetables");
+    expect(ingredientSection({ groups: ["class:milk"] })).toBe("dairy");
+    expect(ingredientSection({ groups: ["class:egg"] })).toBe("eggs");
+    expect(ingredientSection({ groups: ["class:meat"] })).toBe("meat");
+  });
+
+  it("falls back to other for anything the data does not place", () => {
+    expect(ingredientSection({})).toBe("other");
+    expect(ingredientSection({ groups: ["class:mushroom"] })).toBe("other");
+  });
+
+  it("orders sections as listed, keeps item order inside each, and drops empty ones", () => {
+    const items = [
+      { key: "a", groups: ["class:vegetable"] },
+      { key: "b", category: "fish" },
+      { key: "c" },
+      { key: "d", groups: ["class:vegetable"] },
+    ];
+    expect(sectionIngredients(items).map((each) => [each.section, each.items.map((i) => i.key)])).toEqual([
+      ["fish", ["b"]],
+      ["vegetables", ["a", "d"]],
+      ["other", ["c"]],
+    ]);
+    expect(sectionIngredients([])).toEqual([]);
+  });
+});
+
+describe("inherited category names", () => {
+  it("never maps an inherited object member to a section", () => {
+    for (const category of ["constructor", "toString", "__proto__", "hasOwnProperty"]) {
+      expect(ingredientSection({ category })).toBe("other");
+    }
+  });
+});
+
+describe("echoQuery", () => {
+  it("trims and keeps short text", () => {
+    expect(echoQuery("  rice ")).toBe("rice");
+  });
+
+  it("cuts on a code point boundary", () => {
+    const long = "\u{1F41F}".repeat(50);
+    const echoed = echoQuery(long);
+    expect(echoed).toBe("\u{1F41F}".repeat(40) + "\u2026");
+    expect(echoed.includes("\uFFFD")).toBe(false);
+    expect(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])/.test(echoed)).toBe(false);
+  });
+
+  it("leaves text of exactly the limit alone", () => {
+    expect(echoQuery("a".repeat(40))).toBe("a".repeat(40));
   });
 });

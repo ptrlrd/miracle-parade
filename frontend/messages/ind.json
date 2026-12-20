@@ -3132,7 +3132,6 @@
       "cooking": "Cari bahan",
       "crafting": "Cari material"
     },
-    "noIngredient": "Tidak ada yang bernama itu.",
     "showMore": "Tampilkan {count} lagi",
     "picked": "{count, plural, =0 {Belum ada yang dipilih} other {# dipilih}}",
     "counting": "Hitung jumlah",
@@ -3144,7 +3143,6 @@
     "quantity": "Jumlah {name}",
     "remove": "Hapus {name}",
     "either": " atau ",
-    "times": "{name} ×{count}",
     "missing": "Kurang: {name}",
     "missingQty": "Kurang: {count} {name} lagi",
     "chef": "Level Chef-mu",
@@ -3179,9 +3177,6 @@
     },
     "noReady": "Belum ada yang bisa dibuat hanya dengan yang kamu pilih.",
     "noAlmost": "Tidak ada yang kurang tepat satu.",
-    "groups": "Kelompok",
-    "singles": "Bahan",
-    "groupsNote": "Kelompok menghitung bahan apa pun dari jenis itu. Kelompok ditulis seperti yang tertulis di tiap resep, jadi dua bisa tampak mirip: centang semua yang cocok.",
     "barSummary": "{ready} siap · {almost} kurang satu",
     "seeResults": {
       "cooking": "Lihat hidangan",
@@ -3204,6 +3199,7 @@
     "dishes": "{count, plural, other {# hidangan}}",
     "reach": "Cara mencapainya: {requirement}",
     "ingredients": "Bahan",
+    "needTimes": "{name} ×{count}",
     "share": "Bagikan level ini",
     "shareTitle": "Bagikan {level}",
     "shareAlt": "Gambar semua hidangan di {level}",

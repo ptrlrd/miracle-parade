@@ -37,6 +37,73 @@ export interface FinderIngredient {
   groups?: string[];
 }
 
+export const INGREDIENT_SECTIONS = [
+  "fish",
+  "seafood",
+  "grains",
+  "fruitFlowers",
+  "vegetables",
+  "dairy",
+  "eggs",
+  "meat",
+  "bugs",
+  "other",
+] as const;
+export type IngredientSection = (typeof INGREDIENT_SECTIONS)[number];
+
+const SECTION_BY_CATEGORY: Record<string, IngredientSection> = {
+  fish: "fish",
+  critter: "seafood",
+  bug: "bugs",
+};
+
+const SECTION_BY_GROUP: [string, IngredientSection][] = [
+  [`${CLASS_KEY}grain`, "grains"],
+  [`${CLASS_KEY}fruit`, "fruitFlowers"],
+  [`${CLASS_KEY}flower`, "fruitFlowers"],
+  [`${CLASS_KEY}vegetable`, "vegetables"],
+  [`${CLASS_KEY}milk`, "dairy"],
+  [`${CLASS_KEY}egg`, "eggs"],
+  [`${CLASS_KEY}meat`, "meat"],
+];
+
+const ECHO_LIMIT = 40;
+
+export function echoQuery(query: string): string {
+  const text = query.trim();
+  const points = Array.from(text);
+  return points.length > ECHO_LIMIT ? `${points.slice(0, ECHO_LIMIT).join("")}\u2026` : text;
+}
+
+export function ingredientSection(item: Pick<FinderIngredient, "category" | "groups">): IngredientSection {
+  const byCategory =
+    item.category && Object.hasOwn(SECTION_BY_CATEGORY, item.category)
+      ? SECTION_BY_CATEGORY[item.category]
+      : undefined;
+  if (byCategory) return byCategory;
+  const groups = item.groups ?? [];
+  return SECTION_BY_GROUP.find(([group]) => groups.includes(group))?.[1] ?? "other";
+}
+
+export interface IngredientSectionList<T> {
+  section: IngredientSection;
+  items: T[];
+}
+
+export function sectionIngredients<T extends Pick<FinderIngredient, "category" | "groups">>(
+  items: readonly T[],
+): IngredientSectionList<T>[] {
+  const buckets = new Map<IngredientSection, T[]>();
+  for (const item of items) {
+    const section = ingredientSection(item);
+    buckets.set(section, [...(buckets.get(section) ?? []), item]);
+  }
+  return INGREDIENT_SECTIONS.flatMap((section) => {
+    const found = buckets.get(section);
+    return found ? [{ section, items: found }] : [];
+  });
+}
+
 export function inMode(item: Pick<FinderIngredient, "modes">, mode: RecipeMode): boolean {
   return item.modes ? item.modes.includes(mode) : mode === "cooking";
 }
@@ -61,9 +128,20 @@ export interface FinderRecipe {
   priceRange?: PriceRange;
 }
 
+export interface UnrecordedDish {
+  key: string;
+  name: string;
+  href: string;
+  chef?: number;
+}
+
 export interface RecipeFinderData {
   recipes: FinderRecipe[];
   ingredients: FinderIngredient[];
+}
+
+export interface RecipeFinderIndex extends RecipeFinderData {
+  unrecorded: UnrecordedDish[];
 }
 
 export interface FinderState {
@@ -169,7 +247,7 @@ export interface RecipeFinderInput {
   locale: Locale;
 }
 
-export function buildRecipeFinder(input: RecipeFinderInput): RecipeFinderData {
+export function buildRecipeFinder(input: RecipeFinderInput): RecipeFinderIndex {
   const { locale } = input;
   const byId = new Map(input.entities.map((entity) => [entity.id, entity]));
   const named = new Map<string, Entity>();
@@ -225,6 +303,7 @@ export function buildRecipeFinder(input: RecipeFinderInput): RecipeFinderData {
   }
 
   const recipes: FinderRecipe[] = [];
+  const unrecorded: UnrecordedDish[] = [];
   for (const recipe of input.recipes) {
     const made = recipe.output ? byId.get(recipe.output.id) : undefined;
     const shown = made ?? recipe;
@@ -260,7 +339,18 @@ export function buildRecipeFinder(input: RecipeFinderInput): RecipeFinderData {
     }
     const listed = extraValue(recipe.extra, INGREDIENTS);
     const english = ingredientGroups(listed?.eng ?? "");
-    if (english.length === 0) continue;
+    if (english.length === 0) {
+      if ((recipe.extra?.length ?? 0) > 0) {
+        const chef = facts.get(recipe.id)?.chef;
+        unrecorded.push({
+          key: described.key,
+          name: described.name,
+          href: described.href,
+          ...(chef === undefined ? {} : { chef }),
+        });
+      }
+      continue;
+    }
     const local = ingredientGroups(localize(listed, locale));
     const aligned =
       local.length === english.length &&
@@ -306,6 +396,7 @@ export function buildRecipeFinder(input: RecipeFinderInput): RecipeFinderData {
 
   return {
     recipes,
+    unrecorded,
     ingredients: [...ingredients.values()].sort(
       (a, b) => (uses.get(b.key) ?? 0) - (uses.get(a.key) ?? 0) || a.name.localeCompare(b.name),
     ),

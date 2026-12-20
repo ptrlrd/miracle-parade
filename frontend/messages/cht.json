@@ -3132,7 +3132,6 @@
       "cooking": "搜尋食材",
       "crafting": "搜尋素材"
     },
-    "noIngredient": "沒有這個名稱的東西。",
     "showMore": "再顯示 {count} 件",
     "picked": "{count, plural, =0 {還沒有選擇} other {已選 # 種}}",
     "counting": "計算數量",
@@ -3144,7 +3143,6 @@
     "quantity": "{name}的數量",
     "remove": "移除{name}",
     "either": "或",
-    "times": "{name} ×{count}",
     "missing": "缺少：{name}",
     "missingQty": "缺少：還需 {count} 個{name}",
     "chef": "你的廚師等級",
@@ -3179,9 +3177,6 @@
     },
     "noReady": "只靠你選的東西還做不出什麼。",
     "noAlmost": "沒有剛好只差一種的。",
-    "groups": "類別",
-    "singles": "食材",
-    "groupsNote": "類別可以用該類的任何食材。類別按各個食譜的寫法列出，所以可能有兩個看起來很像：符合的都勾選起來。",
     "barSummary": "{ready} 道可做 · {almost} 道差一種",
     "seeResults": {
       "cooking": "查看料理",
@@ -3204,6 +3199,7 @@
     "dishes": "{count, plural, other {#道料理}}",
     "reach": "升級條件：{requirement}",
     "ingredients": "食材",
+    "needTimes": "{name} ×{count}",
     "share": "分享這個等級",
     "shareTitle": "分享{level}",
     "shareAlt": "{level}全部料理的圖片",

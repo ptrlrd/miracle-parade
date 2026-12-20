@@ -3132,7 +3132,6 @@
       "cooking": "Yemek malzemesi ara",
       "crafting": "Üretim malzemesi ara"
     },
-    "noIngredient": "Bu adda bir şey yok.",
     "showMore": "{count} tane daha göster",
     "picked": "{count, plural, =0 {Henüz bir şey seçilmedi} other {# seçildi}}",
     "counting": "Miktarları say",
@@ -3144,7 +3143,6 @@
     "quantity": "{name} adedi",
     "remove": "{name}: kaldır",
     "either": " veya ",
-    "times": "{name} ×{count}",
     "missing": "Eksik: {name}",
     "missingQty": "Eksik: {count} tane daha {name}",
     "chef": "Aşçı Seviyen",
@@ -3179,9 +3177,6 @@
     },
     "noReady": "Yalnızca seçtiklerinle henüz yapılabilecek bir şey yok.",
     "noAlmost": "Tam olarak bir eksiği olan yok.",
-    "groups": "Gruplar",
-    "singles": "Malzemeler",
-    "groupsNote": "Bir grup, o türden her malzemeyi sayar. Gruplar her tarifin yazdığı gibi listelenir, bu yüzden ikisi birbirine benzeyebilir: uyanların hepsini işaretle.",
     "barSummary": "{ready} hazır · {almost} bir eksik",
     "seeResults": {
       "cooking": "Yemekleri gör",
@@ -3204,6 +3199,7 @@
     "dishes": "{count, plural, other {# yemek}}",
     "reach": "Ulaşmak için: {requirement}",
     "ingredients": "Malzemeler",
+    "needTimes": "{name} ×{count}",
     "share": "Bu seviyeyi paylaş",
     "shareTitle": "Paylaş: {level}",
     "shareAlt": "{level} için tüm yemeklerin görseli",
