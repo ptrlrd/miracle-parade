@@ -1855,11 +1855,13 @@
     "pairSentence": "{color} and {other} dye {result}"
   },
   "flowerBreeding": {
-    "sentence": "{first} crossed with {second} gives {result}"
+    "sentence": "{first} crossed with {second} gives {result}",
+    "other": "Other"
   },
   "creatureSizes": {
     "scale": "Every bar in a section shares one scale, from 0 to {max}.",
-    "range": "Size {min} to {max}"
+    "range": "Size {min} to {max}",
+    "missing": "Size not recorded"
   },
   "install": {
     "title": "Keep Miracle Parade on your home screen",
