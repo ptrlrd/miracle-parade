@@ -1,23 +1,11 @@
 import { getTranslations } from "next-intl/server";
-import { cn } from "@/lib/cn";
 import { englishName, indexPairs, pairKey, uniqueKeys } from "@/lib/color-matrix";
 import type { DataCell, DataItem } from "@/lib/data-tables";
 import { localize } from "@/lib/localize";
 import type { Localized } from "@/types/game-data";
+import { DyeBadge, DyeDot } from "./DyeMark";
+import { HairDyeChooser, type DyeChoice, type DyePairing } from "./HairDyeChooser";
 import type { DataVisualProps } from "./types";
-
-const SWATCH: Partial<Record<string, string>> = {
-  White: "bg-dye-white",
-  Red: "bg-dye-red",
-  Pink: "bg-dye-pink",
-  Purple: "bg-dye-purple",
-  Blue: "bg-dye-blue",
-  Teal: "bg-dye-teal",
-  Green: "bg-dye-green",
-  Yellow: "bg-dye-yellow",
-  Orange: "bg-dye-orange",
-  Black: "bg-dye-black",
-};
 
 const FLOWERS = "flowers";
 
@@ -73,37 +61,43 @@ export async function HairDyeGrid({ table, section, locale, lookup }: DataVisual
     .map((key, at) => ({ key, at, rank: rank(key) }))
     .sort((x, y) => x.rank - y.rank || x.at - y.at)
     .map(({ key }) => key);
-  const results = indexPairs(pairs.map(({ a, b, value }) => ({ a, b, value })));
+  const dyed = indexPairs(pairs.map(({ a, b, value }) => ({ a, b, value })));
 
-  const swatch = (key: string, size: string) => (
-    <span
-      aria-hidden
-      className={cn(size, "flex-none rounded-full border-2 border-line-strong", SWATCH[key] ?? "bg-line")}
-    />
+  const choices: DyeChoice[] = colors.map((key) => ({
+    key,
+    label: labels.get(key) ?? key,
+    icon: icons.get(key) ?? null,
+  }));
+  const pairings: Record<string, DyePairing[]> = Object.fromEntries(
+    colors.map((picked) => [
+      picked,
+      colors
+        .filter((other) => other !== picked)
+        .map((other) => {
+          const result = dyed.get(pairKey(picked, other));
+          return {
+            other: { key: other, label: labels.get(other) ?? other, icon: icons.get(other) ?? null },
+            result: result ? { key: result.key, label: result.label } : null,
+          };
+        }),
+    ]),
   );
 
   const identity = (key: string) => (
     <span className="flex min-w-0 flex-col items-center gap-1.5 text-center">
-      {icons.has(key) ? (
-        <span className="flex size-10 items-center justify-center rounded-full border-2 border-line bg-chip">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={icons.get(key)} alt="" width={32} height={32} loading="lazy" decoding="async" className="size-8 object-contain" />
-        </span>
-      ) : (
-        swatch(key, "size-10")
-      )}
+      <DyeBadge dye={key} icon={icons.get(key) ?? null} />
       <span className="font-display text-fine leading-tight font-extrabold break-words">{labels.get(key) ?? key}</span>
     </span>
   );
 
   return (
     <div className="flex flex-col gap-2">
-      <p className="text-fine text-muted sm:hidden">{t("scrollHint")}</p>
+      <HairDyeChooser choices={choices} pairings={pairings} className="sm:hidden" />
       <div
         role="region"
         aria-label={t("region")}
         tabIndex={0}
-        className="relative overflow-x-auto rounded-ctl border-2 border-line bg-paper"
+        className="relative hidden overflow-x-auto rounded-ctl border-2 border-line bg-paper sm:block"
       >
         <table className="w-full min-w-[68rem] border-collapse text-small">
           <caption className="sr-only">{t("caption")}</caption>
@@ -139,7 +133,7 @@ export async function HairDyeGrid({ table, section, locale, lookup }: DataVisual
                       </td>
                     );
                   }
-                  const result = results.get(pairKey(rowKey, colKey));
+                  const result = dyed.get(pairKey(rowKey, colKey));
                   if (!result) {
                     return (
                       <td key={colKey} className="p-2">
@@ -150,7 +144,7 @@ export async function HairDyeGrid({ table, section, locale, lookup }: DataVisual
                   return (
                     <td key={colKey} className="p-2 align-middle">
                       <span className="flex items-center gap-2">
-                        {swatch(result.key, "size-5")}
+                        <DyeDot dye={result.key} className="size-5" />
                         <span className="font-bold break-words">{result.label}</span>
                       </span>
                     </td>

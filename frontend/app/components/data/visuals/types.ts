@@ -11,6 +11,6 @@ export interface DataVisualProps {
 }
 
 export interface DataVisual {
-  section: string;
+  sections: readonly string[];
   View: (props: DataVisualProps) => Promise<ReactNode>;
 }

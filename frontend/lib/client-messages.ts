@@ -15,6 +15,7 @@ export const SHELL_MESSAGES = [
   "friendBoard",
   "furnitureCategory",
   "galaxy",
+  "hairDye",
   "install",
   "itemCategory",
   "kinds",
