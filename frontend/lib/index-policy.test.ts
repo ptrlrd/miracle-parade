@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { GOOGLE_ONLY_ROBOTS, isIndexedPath, robotsFor } from "@/lib/index-policy";
+import { LOCALES } from "@/i18n/locales";
+import { PAGE_ROUTES } from "@/lib/route-table";
 import { detailPaths } from "@/lib/sitemap";
 
 describe("index policy", () => {
@@ -36,5 +38,13 @@ describe("index policy", () => {
   it("drops left-out articles from the sitemap paths", () => {
     const paths = detailPaths({ clothing: ["starry-curls"], recipes: ["mount-veggie-mash"], items: ["shovel"] }).filter(isIndexedPath);
     expect(paths).toEqual(["/recipes/mount-veggie-mash"]);
+  });
+
+  it("never leaves a translated page without a directive", () => {
+    for (const route of PAGE_ROUTES) {
+      for (const locale of LOCALES.filter((each) => each !== "eng")) {
+        expect(robotsFor(route.replace(/\[[^\]]+\]/g, "sample"), locale), `${locale}${route}`).toBeDefined();
+      }
+    }
   });
 });

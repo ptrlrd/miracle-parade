@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { DEFAULT_LOCALE, isLocale } from "@/i18n/locales";
+import { isIndexedLocale, UNINDEXED_HEADER } from "@/lib/index-policy";
 import { hasCommunitySection, hasEntityPage, movedEntitySlug } from "@/lib/api";
 import { COMMUNITY_ROOT } from "@/lib/community";
 import { inspoCardItemSlug, CRAFT_SECTION_ID } from "@/lib/inspo";
@@ -21,6 +22,13 @@ const SYSTEM = /^\/systems\/([^/]+)\/?$/;
 const COMMUNITY = new RegExp(`^${COMMUNITY_ROOT}/([^/]+)(?:/([^/]+))?/?$`);
 
 export async function proxy(req: NextRequest) {
+  const response = await route(req);
+  const first = req.nextUrl.pathname.split("/")[1];
+  if (isLocale(first) && !isIndexedLocale(first)) response.headers.set("x-robots-tag", UNINDEXED_HEADER);
+  return response;
+}
+
+async function route(req: NextRequest) {
   const { pathname } = req.nextUrl;
   const first = pathname.split("/")[1];
   if (first === DEFAULT_LOCALE) {

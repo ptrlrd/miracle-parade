@@ -32,14 +32,7 @@ export function disallowedPaths(): string[] {
   );
 }
 
-export const SEARCH_ENGINE_WITHOUT_TRANSLATIONS = "Googlebot";
-
-export function translatedFolders(): string[] {
-  return LOCALES.filter((locale) => locale !== DEFAULT_LOCALE).flatMap((locale) => [
-    `/${locale}/`,
-    `/${locale}$`,
-  ]);
-}
+export const GOOGLE_CRAWLER = "Googlebot";
 
 type RobotsGroup = { userAgent: string | string[]; allow?: string[]; disallow: string[] };
 
@@ -56,9 +49,9 @@ export function robotsRules(): [RobotsGroup, RobotsGroup, RobotsGroup] {
       disallow: [...disallow, SHARE_PICTURE_PATH],
     },
     {
-      userAgent: SEARCH_ENGINE_WITHOUT_TRANSLATIONS,
+      userAgent: GOOGLE_CRAWLER,
       allow: ["/", ...PARAMETER_EXCEPTIONS],
-      disallow: [...PRIVATE_PATHS, ...translatedFolders(), PARAMETER_PATHS],
+      disallow,
     },
   ];
 }

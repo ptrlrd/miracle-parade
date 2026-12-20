@@ -15,6 +15,8 @@ vi.mock("@/lib/api", () => ({
   hasCommunitySection: async () => false,
 }));
 
+import { LOCALES } from "@/i18n/locales";
+import { PAGE_ROUTES } from "@/lib/route-table";
 import { proxy } from "./proxy";
 
 afterEach(() => vi.unstubAllGlobals());
@@ -59,5 +61,46 @@ describe("Inspo Card recipes", () => {
     vi.stubGlobal("fetch", async () => new Response("<html>missing</html>", { status: 200 }));
     const response = await visit("/recipes/inspo-card-hidden-only");
     expect(response.status).toBe(404);
+  });
+});
+
+describe("noindex header for translated folders", () => {
+  const translated = LOCALES.filter((locale) => locale !== "eng");
+  const sample = (route: string) => route.replace(/\[\.\.\.?\w+\]|\[\w+\]/g, "sample");
+
+  it.each([
+    "/jpn",
+    "/jpn/",
+    "/fra/recipes",
+    "/fra/furniture/old-chair",
+    "/fra/furniture/not-a-real-thing",
+    "/jpn/recipes/inspo-card-old-chair",
+    "/jpn/no-such-page",
+    "/kor/guides/life-guide",
+  ])("%s carries noindex, follow", async (path) => {
+    vi.stubGlobal("fetch", async () => new Response("<html>missing</html>", { status: 200 }));
+    const response = await visit(path);
+    expect(response.headers.get("x-robots-tag")).toBe("noindex, follow");
+  });
+
+  it.each(["/", "/recipes", "/furniture/old-chair", "/guides/life-guide", "/no-such-page", "/jpnx"])(
+    "%s carries no robots header",
+    async (path) => {
+      vi.stubGlobal("fetch", async () => new Response("<html>missing</html>", { status: 200 }));
+      const response = await visit(path);
+      expect(response.headers.get("x-robots-tag")).toBeNull();
+    },
+  );
+
+  it("marks every page route in every translated folder and none in English", async () => {
+    vi.stubGlobal("fetch", async () => new Response("<html>missing</html>", { status: 200 }));
+    for (const route of PAGE_ROUTES) {
+      const path = sample(route);
+      expect((await visit(path)).headers.get("x-robots-tag"), path).toBeNull();
+      for (const locale of translated) {
+        const localized = `/${locale}${path === "/" ? "" : path}`;
+        expect((await visit(localized)).headers.get("x-robots-tag"), localized).toBe("noindex, follow");
+      }
+    }
   });
 });

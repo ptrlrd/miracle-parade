@@ -4,7 +4,7 @@ import {
   PARAMETER_EXCEPTIONS,
   PARAMETER_PATHS,
   SHARE_PICTURE_CRAWLERS_TO_KEEP_OUT,
-  SEARCH_ENGINE_WITHOUT_TRANSLATIONS,
+  GOOGLE_CRAWLER,
   disallowedPaths,
   robotsRules,
 } from "./robots";
@@ -53,30 +53,20 @@ describe("robots", () => {
     expect(wildcard.disallow).not.toContain("/og/");
   });
 
-  it("keeps Google out of the translated folders and leaves the other rules in place", () => {
+  it("lets Google crawl the translated folders so their noindex is seen", () => {
     const [wildcard, , google] = robotsRules();
     expect(google.userAgent).toBe("Googlebot");
-    expect(SEARCH_ENGINE_WITHOUT_TRANSLATIONS).toBe("Googlebot");
+    expect(GOOGLE_CRAWLER).toBe("Googlebot");
     const translated = LOCALES.filter((locale) => locale !== DEFAULT_LOCALE);
     expect(translated.length).toBeGreaterThan(0);
     for (const locale of translated) {
-      expect(google.disallow).toContain(`/${locale}/`);
-      expect(google.disallow).toContain(`/${locale}$`);
-      expect(wildcard.disallow).not.toContain(`/${locale}/`);
-      expect(wildcard.disallow).not.toContain(`/${locale}$`);
+      expect(google.disallow).not.toContain(`/${locale}/`);
+      expect(google.disallow).not.toContain(`/${locale}$`);
+      expect(google.disallow).toContain(`/${locale}/account`);
+      expect(google.disallow).toContain(`/${locale}/contribute`);
     }
-    expect(google.disallow).not.toContain(`/${DEFAULT_LOCALE}/`);
     expect(google.allow).toEqual(["/", ...PARAMETER_EXCEPTIONS]);
-  });
-
-  it("covers every wildcard disallow for Google", () => {
-    const [wildcard, , google] = robotsRules();
-    const folders = google.disallow.filter((path) => path.endsWith("/") && path.length === 5);
-    for (const path of wildcard.disallow) {
-      const covered =
-        google.disallow.includes(path) || folders.some((folder) => path.startsWith(folder));
-      expect(covered, path).toBe(true);
-    }
+    expect(google.disallow).toEqual(wildcard.disallow);
     expect(google.disallow).toContain(PARAMETER_PATHS);
   });
 });
