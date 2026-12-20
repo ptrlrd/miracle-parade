@@ -8,16 +8,27 @@ vi.mock("@/lib/backend", () => ({
 }));
 
 import { GET as indexRoute } from "@/app/sitemap.xml/route";
+import { GET as childRoute } from "@/app/sitemaps/[file]/route";
 import { GET as allIndexRoute } from "@/app/sitemap-all.xml/route";
-import { modifiedTimes, sitemapEntries, sitemapXml, TIMESTAMP_SOURCE_TIMEOUT_MS } from "./sitemap";
+import {
+  mainSitemapXml,
+  modifiedTimes,
+  sitemapEntries,
+  sitemapXml,
+  TIMESTAMP_SOURCE_TIMEOUT_MS,
+} from "./sitemap";
 
-const SLUGS = { slugs: { guides: ["making-money"], recipes: ["mount-veggie-mash"] }, redirects: {} };
+const SLUGS = {
+  slugs: { guides: ["making-money"], recipes: ["mount-veggie-mash"] },
+  redirects: {},
+};
 
 function respond(overrides: Record<string, () => unknown> = {}) {
   backend.get.mockImplementation(async (path: string) => {
     if (overrides[path]) return overrides[path]();
     if (path === "/api/slugs") return SLUGS;
-    if (path === "/api/guide") return [{ slug: "making-money", updatedAt: "2026-12-01T08:30:00+00:00" }];
+    if (path === "/api/guide")
+      return [{ slug: "making-money", updatedAt: "2026-12-01T08:30:00+00:00" }];
     if (path === "/api/page") return [];
     if (path === "/api/datasets") return [{ key: "crops", updatedAt: "2026-11-02T00:00:00+00:00" }];
     return null;
@@ -47,9 +58,12 @@ describe("sitemap timestamps", () => {
 
   it.each([
     ["rejects", () => Promise.reject(new Error("500"))],
-    ["throws", () => {
-      throw new Error("500");
-    }],
+    [
+      "throws",
+      () => {
+        throw new Error("500");
+      },
+    ],
     ["returns a non-array", () => ({ detail: "nope" })],
     ["returns nothing", () => null],
   ])("still lists every URL when the guide source %s", async (_name, behavior) => {
@@ -71,9 +85,8 @@ describe("sitemap timestamps", () => {
     expect(modified.get("/guides/making-money")).toBe("2026-12-01T08:30:00+00:00");
   });
 
-  it("builds the index files without asking for timestamps", async () => {
+  it("builds the all-languages index without asking for timestamps", async () => {
     respond();
-    await indexRoute();
     await allIndexRoute();
     const asked = backend.get.mock.calls.map(([path]) => path);
     expect(asked).not.toContain("/api/guide");
@@ -85,5 +98,44 @@ describe("sitemap timestamps", () => {
     respond();
     await sitemapEntries();
     expect(backend.get.mock.calls.map(([path]) => path)).not.toContain("/api/datasets/news");
+  });
+
+  it("serves a flat urlset with lastmod at /sitemap.xml", async () => {
+    respond();
+    const xml = await (await indexRoute()).text();
+    expect(xml).toContain('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">');
+    expect(xml).not.toContain("<sitemapindex");
+    expect(xml).toContain(
+      "<url><loc>https://miracleparade.com/guides/making-money</loc><lastmod>2026-12-01T08:30:00+00:00</lastmod></url>",
+    );
+    expect(xml).not.toMatch(/changefreq|priority/);
+    expect(xml).not.toContain("/fra/");
+  });
+
+  it("still serves the flat list when dates do not load", async () => {
+    respond({
+      "/api/guide": () => null,
+      "/api/page": () => null,
+      "/api/datasets": () => null,
+    });
+    const xml = await (await indexRoute()).text();
+    expect(xml).toContain("<urlset");
+    expect(xml).toContain("<loc>https://miracleparade.com/guides/making-money</loc></url>");
+  });
+
+  it("falls back to an index when the list exceeds the per-file limit", () => {
+    const entries = [{ path: "/a" }, { path: "/b" }, { path: "/c" }];
+    expect(mainSitemapXml(entries, 3)).toContain("<urlset");
+    const xml = mainSitemapXml(entries, 2);
+    expect(xml).toContain("<sitemapindex");
+    expect(xml).toContain("/sitemaps/eng-1.xml");
+  });
+
+  it("answers 404 for the child sitemap while the flat file is in use", async () => {
+    respond();
+    const response = await childRoute(new Request("https://miracleparade.com/sitemaps/eng-1.xml"), {
+      params: Promise.resolve({ file: "eng-1.xml" }),
+    });
+    expect(response.status).toBe(404);
   });
 });
