@@ -1,7 +1,7 @@
 import type { Localized } from "@/types/game-data";
 
 export function englishName(name: Localized | undefined): string {
-  return name?.eng?.trim() ?? "";
+  return typeof name?.eng === "string" ? name.eng.trim() : "";
 }
 
 export function pairKey(a: string, b: string): string {

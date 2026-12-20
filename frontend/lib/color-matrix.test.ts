@@ -48,3 +48,11 @@ describe("color matrix", () => {
     expect(pairState(index, "Red", "Blue")).toEqual({ kind: "missing" });
   });
 });
+
+describe("hostile names", () => {
+  it("returns an empty name for values that are not text", () => {
+    expect(englishName({ eng: 5 } as never)).toBe("");
+    expect(englishName({ eng: ["Red"] } as never)).toBe("");
+    expect(englishName({ eng: null } as never)).toBe("");
+  });
+});

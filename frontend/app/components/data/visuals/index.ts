@@ -10,7 +10,7 @@ const VISUALS: Partial<Record<string, DataVisual>> = {
 };
 
 export function visualFor(key: string, sectionId: string): DataVisual | undefined {
-  const visual = VISUALS[key];
+  const visual = Object.hasOwn(VISUALS, key) ? VISUALS[key] : undefined;
   return visual && visual.sections.includes(sectionId) ? visual : undefined;
 }
 

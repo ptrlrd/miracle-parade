@@ -26,7 +26,8 @@ export interface PairingGroup {
 }
 
 function nameOf(cell: DataCell | undefined): Localized {
-  return typeof cell === "object" && cell !== null && !Array.isArray(cell) ? cell : {};
+  if (typeof cell !== "object" || cell === null || Array.isArray(cell)) return {};
+  return Object.fromEntries(Object.entries(cell).filter(([, value]) => typeof value === "string"));
 }
 
 function itemsOf(cell: DataCell | undefined): DataItem[] {
@@ -49,11 +50,19 @@ export function groupPairings(
     return {
       key: englishName(names),
       label: localize(names, locale),
-      icon: item?.ref ? iconOf(item.ref) : null,
+      icon: typeof item?.ref === "string" && item.ref ? iconOf(item.ref) : null,
     };
   };
 
   const named = new Map<string, PairingGroup>();
+  const usedIds = new Set<string>(["breed-other-species"]);
+  const uniqueId = (english: string): string => {
+    const base = `breed-${slug(english)}`;
+    let id = base;
+    for (let n = 2; usedIds.has(id); n += 1) id = `${base}-${n}`;
+    usedIds.add(id);
+    return id;
+  };
   const unsorted: PairingGroup = { id: "breed-other-species", label: otherLabel, rows: [] };
   rows.forEach((row, at) => {
     const species = nameOf(row.species);
@@ -65,7 +74,7 @@ export function groupPairings(
       unsorted.rows.push(pairing);
       return;
     }
-    const group = named.get(english) ?? { id: `breed-${slug(english)}`, label: localize(species, locale), rows: [] };
+    const group = named.get(english) ?? { id: uniqueId(english), label: localize(species, locale), rows: [] };
     group.rows.push(pairing);
     named.set(english, group);
   });

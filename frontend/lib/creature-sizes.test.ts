@@ -66,3 +66,20 @@ describe("creature sizes", () => {
     expect(hasRecordedSize(readSizeRows([{ creature: creature("A"), min: 1, max: 2 }], "eng", icon))).toBe(true);
   });
 });
+
+describe("malformed rows", () => {
+  it("reads creatures whose names or refs are not text", () => {
+    const rows = [
+      { creature: [{ name: { eng: 5, fra: ["x"] }, ref: 8 }], min: 1, max: 2 },
+      { creature: [{ name: 4 }], min: "1", max: null },
+      { creature: "x" },
+    ] as never;
+    const sizes = readSizeRows(rows, "eng", icon);
+    expect(sizes).toHaveLength(2);
+    for (const row of sizes) {
+      expect(typeof row.label).toBe("string");
+      expect(row.icon).toBeNull();
+    }
+    expect(sizes[1].range).toBeNull();
+  });
+});

@@ -19,7 +19,8 @@ export interface SizeRow {
 }
 
 function nameOf(cell: DataCell | undefined): Localized {
-  return typeof cell === "object" && cell !== null && !Array.isArray(cell) ? cell : {};
+  if (typeof cell !== "object" || cell === null || Array.isArray(cell)) return {};
+  return Object.fromEntries(Object.entries(cell).filter(([, value]) => typeof value === "string"));
 }
 
 function itemsOf(cell: DataCell | undefined): DataItem[] {
@@ -45,7 +46,7 @@ export function readSizeRows(
     sizes.push({
       key: `${englishName(names) || item.ref || "row"}-${at}`,
       label: localize(names, locale),
-      icon: item.ref ? iconOf(item.ref) : null,
+      icon: typeof item.ref === "string" && item.ref ? iconOf(item.ref) : null,
       range: min !== null && max !== null && max >= min ? { min, max } : null,
     });
   });
