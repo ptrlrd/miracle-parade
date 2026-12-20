@@ -6,6 +6,7 @@ import { LeafHeading } from "@/app/components/ui";
 import { HTML_LANG, type Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { absoluteUrl, GAME_NAME, jsonLd, localePath, pageMetadata } from "@/lib/seo";
+import { listEntities } from "@/lib/api";
 import { SITE_URL } from "@/lib/site";
 
 const REPOSITORY = "https://github.com/ptrlrd/miracle-parade";
@@ -57,11 +58,15 @@ const LINKS = {
 };
 
 export default async function AboutPage() {
-  const [t, site, locale] = await Promise.all([
+  const [t, site, locale, neighbors, furniture, recipes] = await Promise.all([
     getTranslations("about"),
     getTranslations("site"),
     getLocale() as Promise<Locale>,
+    listEntities("neighbor"),
+    listEntities("furniture"),
+    listEntities("recipe"),
   ]);
+  const playableNeighbors = neighbors.filter((person) => person.role !== "npc");
   const data = {
     "@context": "https://schema.org",
     "@type": "AboutPage",
@@ -85,7 +90,25 @@ export default async function AboutPage() {
           <p className="mt-3 text-lead">{t("lead")}</p>
         </header>
 
-        <section aria-labelledby="about-why" className="panel mt-6 max-w-measure">
+        <section aria-labelledby="about-intro" className="panel mt-6 max-w-measure">
+          <LeafHeading id="about-intro" title={t("introTitle")} tone="neighbors" variant="article" />
+          <p>{t("introGame")}</p>
+          <p className="mt-2">
+            {t("introCounts", {
+              neighbors: playableNeighbors.length,
+              furniture: furniture.length,
+              recipes: recipes.length,
+            })}
+          </p>
+          <p className="mt-2">
+            {t.rich("introTools", {
+              market: inside("/market"),
+              passport: inside("/tools/passport"),
+            })}
+          </p>
+        </section>
+
+        <section aria-labelledby="about-why" className="panel mt-4 max-w-measure">
           <LeafHeading id="about-why" title={t("whyTitle")} tone="neighbors" variant="article" />
           <p className="text-lead">{t("whyBody")}</p>
         </section>

@@ -314,6 +314,15 @@ async function HomePage() {
             {t("homeIntro.heroName")}
           </h1>
           <h2 className="mt-1.5 max-w-[14em] text-hero text-balance text-shadow-hero">{title}</h2>
+          <p className="mt-2 max-w-[34em] px-1 text-small text-muted">
+            {t.rich("homeIntro.oneLine", {
+              link: (chunks) => (
+                <Link href="/about" className="link">
+                  {chunks}
+                </Link>
+              ),
+            })}
+          </p>
           {seasonal.length > 0 && (
             <SeasonStrip
               season={season}
@@ -339,24 +348,6 @@ async function HomePage() {
           </ul>
         </section>
         <div className="flex min-w-0 flex-col gap-3 px-1 text-small text-muted lg:col-start-1 lg:row-start-2 lg:mt-4 lg:max-w-[34em]">
-          <div className="flex flex-col gap-2">
-            <p>
-              {t("homeIntro.introGame", {
-                neighbors: neighbors.length,
-                furniture: furniture.length,
-                recipes: recipes.length,
-              })}
-            </p>
-            <p>
-              {t.rich("homeIntro.introSite", {
-                link: (chunks) => (
-                  <Link href="/about" className="link">
-                    {chunks}
-                  </Link>
-                ),
-              })}
-            </p>
-          </div>
           <p className="max-sm:hidden">
             {t("home.trustLine")}{" "}
             <Link href="/about#about-honest" className="link">
