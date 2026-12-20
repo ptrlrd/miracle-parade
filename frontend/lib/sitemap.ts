@@ -100,7 +100,10 @@ export function lastmodValue(raw: unknown): string | undefined {
   return new Date(`${day}T00:00:00Z`).toISOString().startsWith(day) ? value : undefined;
 }
 
-export function withLastmod(paths: string[], modified: Map<string, string | undefined>): SitemapEntry[] {
+export function withLastmod(
+  paths: string[],
+  modified: Map<string, string | undefined>,
+): SitemapEntry[] {
   return paths.map((path) => {
     const lastmod = lastmodValue(modified.get(path));
     return lastmod ? { path, lastmod } : { path };
@@ -193,9 +196,14 @@ export function sitemapIndexXml(pathCount: number, allLocales = false): string {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</sitemapindex>\n`;
 }
 
-export function sitemapXml(all: SitemapEntry[], locale: Locale, part: number): string | null {
-  const start = (part - 1) * URLS_PER_FILE;
-  const chunk = all.slice(start, start + URLS_PER_FILE);
+export function sitemapXml(
+  all: SitemapEntry[],
+  locale: Locale,
+  part: number,
+  perFile = URLS_PER_FILE,
+): string | null {
+  const start = (part - 1) * perFile;
+  const chunk = all.slice(start, start + perFile);
   if (chunk.length === 0) return null;
   const body = chunk
     .map(({ path, lastmod }) => {
@@ -204,6 +212,11 @@ export function sitemapXml(all: SitemapEntry[], locale: Locale, part: number): s
     })
     .join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
+}
+
+export function mainSitemapXml(entries: SitemapEntry[], limit = URLS_PER_FILE): string {
+  if (entries.length > limit) return sitemapIndexXml(entries.length);
+  return sitemapXml(entries, "eng", 1) ?? sitemapIndexXml(entries.length);
 }
 
 export const SITEMAP_HEADERS = {
