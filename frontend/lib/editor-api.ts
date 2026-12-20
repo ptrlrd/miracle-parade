@@ -695,6 +695,7 @@ export interface AnonymousPassportBody {
 export interface ClaimedPassport extends PassportState {
   player: PlayerProfile | null;
   planetName: string;
+  character?: Look | null;
   friendsRefused?: string;
 }
 

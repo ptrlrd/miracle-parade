@@ -295,6 +295,7 @@ def claim(
         **market.passport_state(session, user),
         "player": players.stored_player(user.planet),
         "planetName": (user.planet or {}).get("name") or "",
+        "character": (user.planet or {}).get("character") or None,
     }
     if refused:
         answer["friendsRefused"] = refused

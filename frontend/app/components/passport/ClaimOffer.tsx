@@ -3,15 +3,19 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { announcePlanetSaved } from "@/app/components/account/planet-saved";
-import { setPlayer } from "@/app/components/account/player-store";
 import { reloadSocial } from "@/app/components/blueprints/social-store";
 import { Notice } from "@/app/components/contribute/shared";
-import { setPlanetName } from "@/app/components/planet/my-planet";
 import { readMarketToken } from "@/app/components/tools/market-store";
 import { Button } from "@/app/components/ui";
+import { readCharacter } from "@/app/components/character/character-store";
+import type { Look } from "@/lib/character";
+import { applyClaim } from "./apply-claim";
 import { ApiError, editorApi, type AnonymousPassportState } from "@/lib/editor-api";
 import { announcePhotoChange } from "@/lib/passport-photo";
-import { readPlayerProfile } from "@/lib/player-profile";
+
+function hasPieces(look: Look | null): boolean {
+  return look !== null && Object.keys(look.pieces).length > 0;
+}
 
 type Phase = "ready" | "moving" | "conflict" | "done" | "failed" | "later";
 
@@ -38,8 +42,7 @@ export function ClaimOffer() {
     setPhase("moving");
     try {
       const answer = await editorApi.claimAnonymousPassport(readMarketToken(), overwrite);
-      setPlayer(readPlayerProfile(answer.player));
-      setPlanetName(answer.planetName);
+      applyClaim(answer);
       reloadSocial();
       announcePlanetSaved();
       announcePhotoChange();

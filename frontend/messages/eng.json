@@ -4786,6 +4786,7 @@
       "move": "Move it to my account",
       "moving": "Moving",
       "conflict": "Your account already has passport details. Replace them with the passport from this device?",
+      "conflictOutfit": "Your account already has passport details and a saved outfit. Replace them, and the outfit, with the passport from this device?",
       "replace": "Replace what is on my account",
       "keep": "Not now",
       "done": "Moved. It is on your account now.",
