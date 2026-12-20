@@ -20,7 +20,7 @@ export async function BrowseShell({ segment }: { segment: RouteSegment }) {
             </p>
           </div>
         </header>
-        <div aria-hidden className="h-72 rounded-ctl bg-panel motion-safe:animate-pulse" />
+        <div aria-hidden className="min-h-svh rounded-ctl bg-panel motion-safe:animate-pulse" />
       </div>
     </div>
   );
