@@ -3132,7 +3132,6 @@
       "cooking": "Tìm nguyên liệu nấu ăn",
       "crafting": "Tìm nguyên liệu chế tạo"
     },
-    "noIngredient": "Không có gì mang tên đó.",
     "showMore": "Xem thêm {count}",
     "picked": "{count, plural, =0 {Chưa chọn gì} other {Đã chọn #}}",
     "counting": "Đếm số lượng",

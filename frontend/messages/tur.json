@@ -3132,7 +3132,6 @@
       "cooking": "Yemek malzemesi ara",
       "crafting": "Üretim malzemesi ara"
     },
-    "noIngredient": "Bu adda bir şey yok.",
     "showMore": "{count} tane daha göster",
     "picked": "{count, plural, =0 {Henüz bir şey seçilmedi} other {# seçildi}}",
     "counting": "Miktarları say",

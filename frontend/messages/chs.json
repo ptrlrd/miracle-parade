@@ -3132,7 +3132,6 @@
       "cooking": "搜索食材",
       "crafting": "搜索材料"
     },
-    "noIngredient": "没有这个名字的东西。",
     "showMore": "再显示 {count} 件",
     "picked": "{count, plural, =0 {还没有选择} other {已选 # 种}}",
     "counting": "计算数量",

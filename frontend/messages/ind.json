@@ -3132,7 +3132,6 @@
       "cooking": "Cari bahan",
       "crafting": "Cari material"
     },
-    "noIngredient": "Tidak ada yang bernama itu.",
     "showMore": "Tampilkan {count} lagi",
     "picked": "{count, plural, =0 {Belum ada yang dipilih} other {# dipilih}}",
     "counting": "Hitung jumlah",

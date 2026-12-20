@@ -3873,7 +3873,8 @@
       "cooking": "Search ingredients",
       "crafting": "Search materials"
     },
-    "noIngredient": "Nothing by that name.",
+    "noIngredient": "No ingredient matches \"{query}\". Try a shorter word.",
+    "clearSearch": "Clear search",
     "showMore": "Show {count} more",
     "picked": "{count, plural, =0 {Nothing picked yet} one {# picked} other {# picked}}",
     "counting": "Count quantities",
@@ -3919,6 +3920,10 @@
       "crafting": "One material short ({count})"
     },
     "noReady": "Nothing yet with only what you picked.",
+    "noReadyHint": {
+      "cooking": "Add more ingredients to see dishes. Dishes one ingredient short are listed below.",
+      "crafting": "Add more materials to see items. Items one material short are listed below."
+    },
     "noAlmost": "Nothing is exactly one away.",
     "groups": "Groups we count together",
     "groupsNote": "Some recipes ask for any fruit or any fish. Tap one to count any item in that group.",

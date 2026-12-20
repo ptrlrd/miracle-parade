@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
+import { useId, useMemo, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { useSiteFormatter } from "@/i18n/use-site-formatter";
 import { Check, X } from "lucide-react";
@@ -161,7 +161,7 @@ export function RecipeFinder({
           className="mt-1"
         />
         <span className="flex min-w-0 flex-1 flex-col items-start gap-0.5 pb-1">
-          <Link href={recipe.href} className="link flex min-h-10 items-center leading-tight font-extrabold">
+          <Link href={recipe.href} className="link flex min-h-11 items-center leading-tight font-extrabold">
             {recipe.name}
           </Link>
           <ul className="flex flex-wrap gap-x-3 gap-y-1 text-fine text-muted">
@@ -198,7 +198,7 @@ export function RecipeFinder({
           changeFinder((current) => ({ held: toggleHeld(current.held, item.key) }));
           resetPages();
         }}
-        className={chipClasses({ pressed, roomy: true })}
+        className={chipClasses({ pressed, touch: true })}
       >
         {pressed && <Check aria-hidden className="size-4" strokeWidth={3} />}
         {art && <IconTile entity={art} size="xs" className="-ms-1.5" />}
@@ -213,7 +213,7 @@ export function RecipeFinder({
     matches: RecipeMatch[],
     shown: number,
     more: () => void,
-    empty: string,
+    empty: ReactNode,
   ) => (
     <section aria-labelledby={id} className="flex flex-col gap-2">
       <LeafHeading id={id} title={title} tone="recipes" className="mb-0" />
@@ -228,7 +228,7 @@ export function RecipeFinder({
         <button
           type="button"
           onClick={more}
-          className={cn(chipClasses({ roomy: true }), "self-start")}
+          className={cn(chipClasses({ touch: true }), "self-start")}
         >
           {t("showMore", { count: matches.length - shown })}
         </button>
@@ -279,7 +279,20 @@ export function RecipeFinder({
             enterKeyHint="search"
           />
           {offered.length === 0 ? (
-            <p className="rounded-ctl bg-note px-3.5 py-2.5 font-bold">{t("noIngredient")}</p>
+            <div className="flex flex-col items-start gap-2 rounded-ctl bg-note px-3.5 py-2.5">
+              <p className="font-bold">{t("noIngredient", { query: query.trim() })}</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setQuery("");
+                  setOpened({});
+                  setGroupChips(GROUP_PAGE);
+                }}
+                className={cn(buttonClasses({ variant: "secondary", size: "sm" }), "min-h-11")}
+              >
+                {t("clearSearch")}
+              </button>
+            </div>
           ) : (
             <>
               {sections.map(({ section, items }) => {
@@ -319,7 +332,7 @@ export function RecipeFinder({
                     <button
                       type="button"
                       onClick={() => setGroupChips(groups.length)}
-                      className={cn(chipClasses({ roomy: true }), "self-start")}
+                      className={cn(chipClasses({ touch: true }), "self-start")}
                     >
                       {t("showMore", { count: groups.length - groupChips })}
                     </button>
@@ -336,7 +349,7 @@ export function RecipeFinder({
               type="button"
               aria-pressed={counting}
               onClick={() => changeFinder((current) => ({ counting: !current.counting }))}
-              className={chipClasses({ pressed: counting, roomy: true })}
+              className={chipClasses({ pressed: counting, touch: true })}
             >
               {t("counting")}
             </button>
@@ -355,7 +368,7 @@ export function RecipeFinder({
                     ),
                   }))
                 }
-                className={cn(buttonClasses({ variant: "secondary", size: "sm" }), "min-h-10")}
+                className={cn(buttonClasses({ variant: "secondary", size: "sm" }), "min-h-11")}
               >
                 {t("clear")}
               </button>
@@ -474,7 +487,10 @@ export function RecipeFinder({
               results.ready,
               shownReady,
               () => setShownReady((count) => count + RESULT_PAGE * 2),
-              t("noReady"),
+              <>
+                <span className="block">{t("noReady")}</span>
+                <span className="block">{t(`noReadyHint.${mode}`)}</span>
+              </>,
             )}
             {resultList(
               `${uid}-almost`,

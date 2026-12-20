@@ -3132,7 +3132,6 @@
       "cooking": "Cerca ingredienti",
       "crafting": "Cerca materiali"
     },
-    "noIngredient": "Niente con quel nome.",
     "showMore": "Mostra altri {count}",
     "picked": "{count, plural, =0 {Ancora niente di scelto} one {# scelto} other {# scelti}}",
     "counting": "Conta le quantità",

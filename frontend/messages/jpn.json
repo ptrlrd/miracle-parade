@@ -3366,7 +3366,6 @@
       "cooking": "食材を検索",
       "crafting": "素材を検索"
     },
-    "noIngredient": "その名前のものはありません。",
     "showMore": "あと{count}件を表示",
     "picked": "{count, plural, =0 {まだ何も選んでいません} other {#件を選択中}}",
     "counting": "個数を数える",
