@@ -7,7 +7,7 @@ import {
   readCharacter,
   setCharacter,
 } from "@/app/components/character/character-store";
-import { DAILY_EVENT, readDaily, writeDaily } from "@/app/components/daily/daily-store";
+import { DAILY_EVENT, writeDaily } from "@/app/components/daily/daily-store";
 import {
   FOUND_EVENT,
   clearFoundPending,
@@ -22,19 +22,17 @@ import {
 } from "@/app/components/found/found-store";
 import {
   PLANET_EVENT,
-  readMyPlanet,
-  readPlanetName,
   setMyPlanet,
   setPlanetName,
 } from "@/app/components/planet/my-planet";
-import { EMPTY_LOOK } from "@/lib/character";
 import { setSyncedUser } from "@/lib/synced-user";
 import { syncRetryDelay } from "@/lib/sync-retry";
 import { editorApi, type PlanetProfile } from "@/lib/editor-api";
 import type { EntityKind } from "@/types/game-data";
 import { EMPTY_PLAYER, mergePlayer } from "@/lib/player-profile";
 import { setSignOutSteps, useAccount } from "./account-store";
-import { PLAYER_EVENT, readPlayer, setPlayer } from "./player-store";
+import { planetPayload } from "./planet-payload";
+import { PLAYER_EVENT, setPlayer } from "./player-store";
 
 const SYNC_KEY = "mp-sync";
 const EMPTY_DAILY = { day: "", done: [], custom: [] };
@@ -72,16 +70,6 @@ function forgetSync(): void {
 
 function hasPendingFound(): boolean {
   return Object.keys(readFoundPending()).length > 0;
-}
-
-function localProfile(): Omit<PlanetProfile, "found"> {
-  return {
-    name: readPlanetName(),
-    galaxy: readMyPlanet(),
-    daily: readDaily(),
-    character: readCharacter() ?? EMPTY_LOOK,
-    player: readPlayer(),
-  };
 }
 
 export function PlanetSync() {
@@ -133,7 +121,7 @@ export function PlanetSync() {
       const sent = changes;
       try {
         await flushFound();
-        const saved = await editorApi.savePlanet(localProfile());
+        const saved = await editorApi.savePlanet(planetPayload());
         if (stopped) return;
         adoptFound(saved.found);
         if (sent === changes) writeSync({ user: userId, dirty: false });
@@ -159,7 +147,7 @@ export function PlanetSync() {
         return false;
       }
       if (stopped) return true;
-      const mine = localProfile();
+      const mine = planetPayload();
       if (!known) {
         keepAddsOnly();
         queueFoundAdds(readFound(), server.found);

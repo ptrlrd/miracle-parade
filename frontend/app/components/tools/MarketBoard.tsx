@@ -76,6 +76,7 @@ import {
   buildMarketSearch,
   cropArt,
   goodKinds,
+  keptDeviceToken,
   nextTurn,
   readMarketAddress,
   rememberGoods,
@@ -559,7 +560,7 @@ export function MarketBoard({
     if (!memory || ownerKey === null) return fb("errors.failed");
     try {
       const saved = await editorApi.saveMarketListing(fields, token);
-      const kept = userId ? "" : (saved.token ?? token);
+      const kept = keptDeviceToken(token, saved.token);
       saveMarketMemory({
         starCode: saved.listing.starCode,
         server: saved.listing.server,

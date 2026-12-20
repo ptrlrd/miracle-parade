@@ -44,7 +44,7 @@ export function MarketShareCard({
   recipe?: PhotoRecipe | null;
   heading?: boolean;
   photoControls?: ReactNode;
-  uid: { available: boolean; shown: boolean; onChange: (shown: boolean) => Promise<boolean> } | null;
+  uid: { available: boolean; shown: boolean; missing?: string; onChange: (shown: boolean) => Promise<boolean> } | null;
   shape?: { value: MarketCardFormat; onChange: (shape: MarketCardFormat) => Promise<boolean> };
   theme?: { value: CardThemeId; onChange: (theme: CardThemeId) => Promise<SaveOutcome> };
 }) {
@@ -223,7 +223,7 @@ export function MarketShareCard({
             />
             {t("showUid")}
           </label>
-          <p className="text-fine text-muted">{uid.available ? t("showUidHint") : t("uidMissing")}</p>
+          <p className="text-fine text-muted">{uid.available ? t("showUidHint") : (uid.missing ?? t("uidMissing"))}</p>
           {uidFailed && (
             <p role="alert" className="text-fine font-bold text-danger">
               {t("uidFailed")}

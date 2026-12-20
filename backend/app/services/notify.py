@@ -156,6 +156,18 @@ def market_report_message(report: dict[str, Any], frontend_url: str) -> dict[str
     return {"content": "\n".join(lines), "allowed_mentions": {"parse": []}}
 
 
+def passport_report_message(report: dict[str, Any], frontend_url: str) -> dict[str, Any]:
+    name = _plain(report["name"], 40) or "no name"
+    reason = REPORT_REASONS.get(report["reason"], "other")
+    lines = [f"Passport picture reported ({reason}): **{name}**."]
+    if report["note"]:
+        lines.append(f"> {_plain(report['note'])}")
+    state = "hidden until an admin reviews it" if report["hidden"] else "still visible"
+    lines.append(f"Reports: {report['reports']} ({state}).")
+    lines.append(f"Review: {frontend_url.rstrip('/')}/account#market")
+    return {"content": "\n".join(lines), "allowed_mentions": {"parse": []}}
+
+
 def code_report_message(code: str, frontend_url: str) -> dict[str, Any]:
     lines = [
         f"Redeem code reported as not working: `{_plain(code, 40)}`.",

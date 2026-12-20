@@ -305,7 +305,7 @@ cd infrastructure/ansible
 - Every page has a canonical URL and an alternate for each of the fifteen languages, plus `x-default`.
 - Titles lead with the game's name; every entry has a description of its own.
 - Structured data: site, breadcrumbs, articles for guides, news articles for news.
-- `/sitemap.xml` is an index of one sitemap per language (`/sitemaps/<code>-<n>.xml`, split before the 50,000 URL limit); together they list every public entry, guide and news item in every language. `/robots.txt` points to the index.
+- `/sitemap.xml` is one flat sitemap of the English URLs with their last-modified dates; it becomes an index of `/sitemaps/<code>-<n>.xml` files only if the list ever passes the per-file limit. `/robots.txt` points to `/sitemap.xml`.
 - A share image is drawn by the site itself.
 
 ## Roadmap

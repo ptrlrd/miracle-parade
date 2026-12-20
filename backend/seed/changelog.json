@@ -13,6 +13,13 @@
       {
         "date": "2026-12-19",
         "title": {
+          "eng": "Passports made without an account now draw your imported character on the page, and trying different themes and shapes no longer runs into the save limit"
+        },
+        "href": "/tools/passport"
+      },
+      {
+        "date": "2026-12-19",
+        "title": {
           "eng": "The Planet Passport is free for everyone: make one without signing in, import your player from your UID to put your character on it, and move it to your account whenever you sign in"
         },
         "href": "/tools/passport"

@@ -674,12 +674,13 @@ export interface PassportState {
   kind: "passport" | "minimal";
 }
 
-export interface AnonymousPassportState extends PassportState {
+export interface AnonymousPassportState extends Omit<PassportState, "photo" | "recipe"> {
   player: PlayerProfile;
   planetName: string;
   friends: string[];
   expiresAt: string;
-  photosAvailable: boolean;
+  look: Look | null;
+  hidden?: boolean;
 }
 
 export interface AnonymousPassportBody {
@@ -689,11 +690,26 @@ export interface AnonymousPassportBody {
   showUid: boolean;
   shape: "wide" | "tall";
   theme: CardThemeId;
+  look?: Look;
+}
+
+export interface VisitorPassportRow {
+  id: string;
+  token: string;
+  name: string;
+  starCode: string;
+  server: string;
+  createdAt: string;
+  savedAt: string;
+  expiresAt: string;
+  reports: number;
+  hidden: boolean;
 }
 
 export interface ClaimedPassport extends PassportState {
   player: PlayerProfile | null;
   planetName: string;
+  character?: Look | null;
   friendsRefused?: string;
 }
 
@@ -770,20 +786,6 @@ export const editorApi = {
       body,
       marketToken(token),
     ),
-  setAnonymousPassportPhoto: (data: string, token: string) =>
-    call<{ passport: AnonymousPassportState }>(
-      "POST",
-      "/api/editor/market/anonymous-passport/photo",
-      { data },
-      marketToken(token),
-    ),
-  removeAnonymousPassportPhoto: (token: string) =>
-    call<{ passport: AnonymousPassportState }>(
-      "POST",
-      "/api/editor/market/anonymous-passport/photo/remove",
-      {},
-      marketToken(token),
-    ),
   deleteAnonymousPassport: (token: string) =>
     call<{ passport: null }>(
       "POST",
@@ -818,6 +820,10 @@ export const editorApi = {
     ),
   marketDashboard: (params: { server: string; crop: string; days: number }) =>
     call<MarketDashboard>("GET", `/api/editor/market/dashboard${query(params)}`),
+  visitorPassports: () =>
+    call<{ passports: VisitorPassportRow[]; hideAt: number }>("GET", "/api/editor/market/anonymous-passports"),
+  deleteVisitorPassport: (token: string) =>
+    call<{ deleted: string }>("POST", `/api/editor/market/anonymous-passports/${enc(token)}/delete`, {}),
   marketReports: () =>
     call<{ listings: ReportedListing[]; hideAt: number }>("GET", "/api/editor/market/reports"),
   dismissMarketReports: (listingId: string) =>
