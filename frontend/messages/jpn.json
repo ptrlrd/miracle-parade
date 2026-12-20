@@ -3378,7 +3378,6 @@
     "quantity": "{name}の個数",
     "remove": "{name}を取り除く",
     "either": "または",
-    "times": "{name} ×{count}",
     "missing": "不足：{name}",
     "missingQty": "不足：{name}があと{count}個",
     "chef": "あなたのシェフLv.",

@@ -42,6 +42,10 @@ const RESULT_PAGE = 12;
 const PICK_ANCHOR = "pick-ingredients";
 const RESULTS_ANCHOR = "recipe-results";
 
+function pictured(item: FinderIngredient | undefined) {
+  return item?.kind && item.icon ? ingredientArt(item) : undefined;
+}
+
 function ingredientArt(item: FinderIngredient) {
   return item.kind
     ? {
@@ -101,8 +105,22 @@ export function RecipeFinder({
   };
   const needName = (need: RecipeNeed) =>
     need.options.map((key) => names.get(key)?.name ?? key).join(t("either"));
-  const needLabel = (need: RecipeNeed) =>
-    need.qty > 1 ? t("times", { name: needName(need), count: need.qty }) : needName(need);
+  const needLabel = (need: RecipeNeed) => (
+    <span className="inline-flex flex-wrap items-center gap-x-1 gap-y-0.5">
+      {need.options.map((key, at) => {
+        const item = names.get(key);
+        const art = pictured(item);
+        return (
+          <span key={key} className="inline-flex items-center gap-1">
+            {at > 0 && <span>{t("either")}</span>}
+            {art && <IconTile entity={art} size="xs" />}
+            <span>{item?.name ?? key}</span>
+          </span>
+        );
+      })}
+      {need.qty > 1 && <span className="tabular-nums">{t("times", { count: need.qty })}</span>}
+    </span>
+  );
   const missingLabel = ({ need, short }: MissingNeed) =>
     counting && short > 1
       ? t("missingQty", { name: needName(need), count: short })
@@ -137,7 +155,11 @@ export function RecipeFinder({
           <Link href={recipe.href} className="link flex min-h-10 items-center leading-tight font-extrabold">
             {recipe.name}
           </Link>
-          <span className="text-fine text-muted">{recipe.needs.map(needLabel).join(" + ")}</span>
+          <ul className="flex flex-wrap gap-x-3 gap-y-1 text-fine text-muted">
+            {recipe.needs.map((need) => (
+              <li key={need.options.join("|")}>{needLabel(need)}</li>
+            ))}
+          </ul>
           {facts.length > 0 && (
             <span className="text-fine font-bold tabular-nums">{facts.join(" · ")}</span>
           )}
@@ -157,6 +179,7 @@ export function RecipeFinder({
 
   const ingredientChip = (item: FinderIngredient) => {
     const pressed = held[item.key] > 0;
+    const art = pictured(item);
     return (
       <button
         key={item.key}
@@ -169,6 +192,7 @@ export function RecipeFinder({
         className={chipClasses({ pressed, roomy: true })}
       >
         {pressed && <Check aria-hidden className="size-4" strokeWidth={3} />}
+        {art && <IconTile entity={art} size="xs" className="-ms-1.5" />}
         {item.name}
       </button>
     );

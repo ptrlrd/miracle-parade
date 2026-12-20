@@ -3885,7 +3885,7 @@
     "quantity": "How many {name} you have",
     "remove": "Remove {name}",
     "either": " or ",
-    "times": "{name} ×{count}",
+    "times": "×{count}",
     "missing": "Missing: {name}",
     "missingQty": "Missing: {count} more {name}",
     "chef": "Your Chef Level",
