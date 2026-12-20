@@ -146,7 +146,7 @@ def test_a_player_is_mapped_to_site_shapes(login, market, monkeypatch):
         "look": {"pieces": [90001, 90003]},
         "market": {
             "open": True,
-            "crops": [{"id": "tomato", "price": 31}, {"id": "wheat", "price": 6}],
+            "crops": [{"id": "tomato", "price": 32}, {"id": "wheat", "price": 6}],
             "shop": [
                 {"id": "furniture.30219", "price": 6},
                 {"id": "furniture.30220", "price": None},
@@ -667,3 +667,20 @@ def test_unknown_accounts_do_not_spend_limits_or_create_limiter_keys(
     for number in range(10):
         assert bot.post(LOOK_URL.format(id=f"id-nobody{number}"), {"uid": UID}).status_code == 404
     assert set(write_limiter._hits) == before
+
+
+@pytest.mark.parametrize(
+    ("base", "multiplier", "low", "high", "shown"),
+    [
+        (12, 142, 6, 24, 18),
+        (24, 45, 12, 48, 12),
+        (24, 108, 12, 48, 26),
+        (12, 146, 6, 24, 18),
+        (24, 57, 12, 48, 14),
+        (24, 69, 12, 48, 17),
+        (24, 1000, 12, 48, 48),
+        (6, 1, 6, 24, 6),
+    ],
+)
+def test_a_crop_price_rounds_up_and_stays_in_range(base, multiplier, low, high, shown):
+    assert uid_import.crop_price(base, multiplier, low, high) == shown
