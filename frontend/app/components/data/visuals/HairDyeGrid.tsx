@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import { englishName, indexPairs, pairKey, uniqueKeys } from "@/lib/color-matrix";
+import { englishName, indexPairs, pairKey, pairState, uniqueKeys } from "@/lib/color-matrix";
 import type { DataCell, DataItem } from "@/lib/data-tables";
 import { localize } from "@/lib/localize";
 import type { Localized } from "@/types/game-data";
@@ -117,7 +117,7 @@ export async function HairDyeGrid({ table, section, locale, lookup }: DataVisual
             </tr>
           </thead>
           <tbody>
-            {colors.map((rowKey, rowAt) => (
+            {colors.map((rowKey) => (
               <tr key={rowKey} className="border-t-2 border-dashed border-line">
                 <th
                   scope="row"
@@ -125,18 +125,19 @@ export async function HairDyeGrid({ table, section, locale, lookup }: DataVisual
                 >
                   {identity(rowKey)}
                 </th>
-                {colors.map((colKey, colAt) => {
-                  if (rowAt === colAt) {
+                {colors.map((colKey) => {
+                  const state = pairState(dyed, rowKey, colKey);
+                  if (state.kind === "same") {
                     return (
                       <td key={colKey} className="p-2">
                         <span className="sr-only">{t("same")}</span>
                       </td>
                     );
                   }
-                  const result = dyed.get(pairKey(rowKey, colKey));
-                  if (!result) {
+                  if (state.kind === "missing") {
                     return (
-                      <td key={colKey} className="p-2">
+                      <td key={colKey} className="p-2 align-middle">
+                        <span aria-hidden className="font-extrabold text-muted">?</span>
                         <span className="sr-only">{t("none")}</span>
                       </td>
                     );
@@ -144,8 +145,8 @@ export async function HairDyeGrid({ table, section, locale, lookup }: DataVisual
                   return (
                     <td key={colKey} className="p-2 align-middle">
                       <span className="flex items-center gap-2">
-                        <DyeDot dye={result.key} className="size-5" />
-                        <span className="font-bold break-words">{result.label}</span>
+                        <DyeDot dye={state.value.key} className="size-5" />
+                        <span className="font-bold break-words">{state.value.label}</span>
                       </span>
                     </td>
                   );

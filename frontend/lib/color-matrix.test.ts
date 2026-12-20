@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { englishName, indexPairs, pairKey, uniqueKeys } from "./color-matrix";
+import { englishName, indexPairs, pairKey, pairState, uniqueKeys } from "./color-matrix";
 
 describe("color matrix", () => {
   it("reads the English name as the key and ignores other locales", () => {
@@ -39,5 +39,12 @@ describe("color matrix", () => {
       "Pink",
       "Black",
     ]);
+  });
+
+  it("tells the diagonal, a recorded pair and a missing pair apart", () => {
+    const index = indexPairs([{ a: "Red", b: "Teal", value: "White" }]);
+    expect(pairState(index, "Red", "Red")).toEqual({ kind: "same" });
+    expect(pairState(index, "Teal", "Red")).toEqual({ kind: "pair", value: "White" });
+    expect(pairState(index, "Red", "Blue")).toEqual({ kind: "missing" });
   });
 });

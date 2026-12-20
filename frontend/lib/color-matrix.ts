@@ -27,3 +27,11 @@ export function indexPairs<T>(pairs: KeyedPair<T>[]): Map<string, T> {
 export function uniqueKeys(...lists: string[][]): string[] {
   return [...new Set(lists.flat())].filter(Boolean);
 }
+
+export type PairState<T> = { kind: "same" } | { kind: "missing" } | { kind: "pair"; value: T };
+
+export function pairState<T>(index: Map<string, T>, a: string, b: string): PairState<T> {
+  if (a === b) return { kind: "same" };
+  const value = index.get(pairKey(a, b));
+  return value === undefined ? { kind: "missing" } : { kind: "pair", value };
+}
