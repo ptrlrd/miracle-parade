@@ -127,3 +127,16 @@ def test_a_create_only_seed_import_still_fills_a_fresh_database(anon, db, monkey
     ]
     assert {row["slug"] for row in public} <= {row["slug"] for row in anon.get("/v1/guide").json()}
     assert anon.get("/v1/guide/neighbor-gift-strategy").status_code == 404
+
+
+def test_a_create_only_seed_import_keeps_tables_changed_since(db, monkeypatch):
+    from app import cli
+    from app.models import Dataset
+
+    import_data(db, json.loads(SEED.read_text(encoding="utf-8")))
+    newer_table = {"title": {"eng": "Redeem Codes"}, "sections": []}
+    import_data(db, {"format": 1, "datasets": {"redeem-codes": newer_table}})
+    db.commit()
+    monkeypatch.setattr(cli, "SessionLocal", lambda: db)
+    assert cli.main(["import-data", "--create-only", str(SEED)]) == 0
+    assert db.get(Dataset, "redeem-codes").data == newer_table
