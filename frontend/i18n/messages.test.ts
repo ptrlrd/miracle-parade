@@ -112,7 +112,7 @@ describe("own message values", () => {
     expect(hasOwnValue({ a: {} }, "a.b")).toBe(false);
     expect(hasOwnValue({ a: "x" }, "a.b.c")).toBe(false);
     expect(await hasOwnMessage("eng", "browse.metaDescriptions.gallery")).toBe(true);
-    expect(await hasOwnMessage("fra", "browse.metaDescriptions.gallery")).toBe(false);
+    expect(await hasOwnMessage("fra", "browse.metaDescriptions.noSuchEntry")).toBe(false);
     expect(await hasOwnMessage("fra", "site.name")).toBe(true);
   });
 });
