@@ -19,7 +19,18 @@ export async function retryOnce<T>(attempt: () => Promise<T>, pauseMs = RETRY_PA
   }
 }
 
-async function request<T>(path: string, init?: RequestInit): Promise<T | null> {
+const running = new Map<string, Promise<unknown>>();
+
+function request<T>(path: string, init?: RequestInit): Promise<T | null> {
+  if (init) return fetchJson<T>(path, init);
+  const shared = running.get(path) as Promise<T | null> | undefined;
+  if (shared) return shared;
+  const started = fetchJson<T>(path).finally(() => running.delete(path));
+  running.set(path, started);
+  return started;
+}
+
+async function fetchJson<T>(path: string, init?: RequestInit): Promise<T | null> {
   return retryOnce(async () => {
     const response = await fetch(`${backendUrl()}${path}`, {
       ...init,

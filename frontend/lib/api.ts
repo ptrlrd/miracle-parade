@@ -12,6 +12,8 @@ import {
 import { readCommunitySections, sectionSlugsIn, type CommunitySection } from "@/lib/community";
 import {
   entityHref,
+  entitySegment,
+  inSegment,
   ROUTE_SEGMENTS,
   SEGMENT_KINDS,
   type RouteSegment,
@@ -287,6 +289,30 @@ export async function getEntity<K extends EntityKind>(
   }
   const found = (PUBLIC[kind] as Entity[]).find((e) => e.slug === slug);
   return (found as EntityByKind[K] | undefined) ?? null;
+}
+
+export interface Siblings {
+  prev: Entity | null;
+  next: Entity | null;
+}
+
+export async function getSiblings(entity: Entity): Promise<Siblings> {
+  if (remote()) {
+    const found = await backendGet<{ prev: Entity | null; next: Entity | null }>(
+      `/api/${entity.kind}/${encodeURIComponent(entity.id)}/siblings`,
+    );
+    const present = [found?.prev, found?.next].flatMap((other) => (other ? [other] : []));
+    const derived = new Map((await withDerivedFields(present)).map((other) => [other.id, other]));
+    return {
+      prev: found?.prev ? (derived.get(found.prev.id) ?? null) : null,
+      next: found?.next ? (derived.get(found.next.id) ?? null) : null,
+    };
+  }
+  const segment = entitySegment(entity);
+  const all = (PUBLIC[entity.kind] as Entity[]).filter((other) => inSegment(segment, other));
+  const index = all.findIndex((other) => other.id === entity.id);
+  if (index < 0) return { prev: null, next: null };
+  return { prev: all[index - 1] ?? null, next: all[index + 1] ?? null };
 }
 
 export async function listGallery(opts: ListOptions = {}): Promise<GalleryEntity[]> {

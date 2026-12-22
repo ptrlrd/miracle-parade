@@ -32,13 +32,17 @@ def crawl(client) -> dict[str, object]:
     for kind in ENTITY_KINDS:
         urls += [f"/api/{kind}", f"/api/{kind}?sort=name", f"/api/{kind}?q=a"]
     for kind, key, slug in HIDDEN:
-        urls += [f"/api/{kind}/{slug}", f"/api/{kind}/{key}/backlinks"]
+        urls += [
+            f"/api/{kind}/{slug}",
+            f"/api/{kind}/{key}/backlinks",
+            f"/api/{kind}/{key}/siblings",
+        ]
     for kind, key in [
         ("planetoid", "planetoid.pearl-shoal"),
         ("critter", "critter.starlit-koi"),
         ("furniture", "furniture.moon-lamp"),
     ]:
-        urls.append(f"/api/{kind}/{key}/backlinks")
+        urls += [f"/api/{kind}/{key}/backlinks", f"/api/{kind}/{key}/siblings"]
     for term in ["void", "ray", "throne", "nebula", "hidden", "moon", "secret", "a", "30106"]:
         urls += [f"/api/search?q={term}&lang=eng&limit=20", f"/api/search?q={term}&lang=jpn"]
     out = {}
@@ -94,6 +98,48 @@ def test_hidden_entities_are_absent_from_each_route(anon, seeded):
     updates = anon.get("/api/updates").json()
     assert [u["id"] for u in updates] == ["upd-001"]
     assert updates[0]["target"]["id"] == updates[0]["entity"]["id"] == "critter.starlit-koi"
+
+
+def test_siblings_are_the_neighbors_in_the_public_list(anon, seeded):
+    checked = 0
+    for kind in ENTITY_KINDS:
+        listed = anon.get(f"/api/{kind}").json()
+        for at, entry in enumerate(listed):
+            found = anon.get(f"/api/{kind}/{entry['id']}/siblings").json()
+            before = listed[at - 1]["id"] if at > 0 else None
+            after = listed[at + 1]["id"] if at + 1 < len(listed) else None
+            assert (found["prev"] or {}).get("id") == before, entry["id"]
+            assert (found["next"] or {}).get("id") == after, entry["id"]
+            checked += 1
+    assert checked > 5
+    assert anon.get("/api/critter/critter.starlit-koi/siblings").json()["prev"] is None
+
+
+def test_siblings_keep_neighbors_and_characters_apart(anon, db, seeded):
+    rows = [
+        {
+            "key": f"neighbor.{name}",
+            "kind": "neighbor",
+            "visibility": "public",
+            "slug": name,
+            "name": {"eng": name.title()},
+            "game": {"role": role},
+        }
+        for name, role in [("ada", "npc"), ("bea", "neighbor"), ("cy", "npc"), ("dee", "neighbor")]
+    ]
+    import_data(db, {"format": 1, "entities": rows})
+    db.commit()
+    around = anon.get("/api/neighbor/neighbor.cy/siblings").json()
+    assert around["prev"]["id"] == "neighbor.ada"
+    assert around["next"] is None
+    around = anon.get("/api/neighbor/neighbor.bea/siblings").json()
+    assert around["prev"]["id"] == "neighbor.mochi"
+    assert around["next"]["id"] == "neighbor.dee"
+
+
+def test_siblings_of_an_unknown_or_hidden_entry_are_empty(anon, seeded):
+    assert anon.get("/api/critter/critter.nope/siblings").json() == {"prev": None, "next": None}
+    assert anon.get("/api/nonsense/x/siblings").status_code == 404
 
 
 def test_refs_to_hidden_entities_are_scrubbed(anon, seeded):

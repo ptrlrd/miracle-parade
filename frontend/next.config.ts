@@ -34,6 +34,7 @@ const nextConfig: NextConfig = {
     ];
   },
   output: "standalone",
+  cacheHandlers: { default: require.resolve("./cache-handlers/use-cache.cjs") },
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,

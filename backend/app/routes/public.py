@@ -414,3 +414,14 @@ def backlinks(
     kind: str, entity_id: str, langs: str | None = LANGS, db: Session = Depends(get_session)
 ) -> list[dict[str, Any]]:
     return _only(public.backlinks(db, _kind(kind), entity_id), langs)
+
+
+@router.get(
+    "/{kind}/{entity_id}/siblings",
+    description="The entry before and the entry after this one in its list, as `prev` and `next` "
+    "(null at either end). Neighbors and non-player characters are listed apart.",
+)
+def siblings(
+    kind: str, entity_id: str, langs: str | None = LANGS, db: Session = Depends(get_session)
+) -> dict[str, Any]:
+    return _only(public.siblings(db, _kind(kind), entity_id), langs)
